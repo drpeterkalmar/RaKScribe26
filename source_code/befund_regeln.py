@@ -1913,6 +1913,14 @@ def _daumen(zeilen, dk, aend):
 _KOMBI_TITEL = re.compile(r"^## Beckenübersicht und Hüfte (rechts|links)(?: in 2 Ebenen)?[ \t]*$")
 KOMBI_TITEL = "## Becken sowie Hüftgelenk in 2 Ebenen {seite}"
 
+# KaiScribe lernt W47 (Vorschlag 01_b, Peter-Ok 20.11.2026, geprüft kai-sonntag-kaiscribe-n1): diktiert der Arzt „HWS“, steht
+# im Titel „HWS in 2 Ebenen“ statt der ausgeschriebenen Vorlage „Halswirbelsäule in 2 Ebenen“ (8× so im endgültigen Brief,
+# kp 2, rg 6). Nur wenn „HWS“ diktiert und „Halswirbelsäule“ NICHT diktiert ist. LWS/BWS (W48, Vorschläge 02_b/03_b)
+# vorbereitet, aus bis Peters Ok. Sync: befundRegeln.ts WS_KURZ
+WS_KURZ = {"HWS": {"aktiv": True, "lang": "Halswirbelsäule"}, "LWS": {"aktiv": False, "lang": "Lendenwirbelsäule"},
+           "BWS": {"aktiv": False, "lang": "Brustwirbelsäule"}}
+_WS_KURZ_TITEL = re.compile(r"^## (Halswirbelsäule|Lendenwirbelsäule|Brustwirbelsäule) in 2 Ebenen(?![a-zäöüß])")
+
 
 _SEITE_ADJ = re.compile(r"((?:^|[.!?]\s+|\n)(?:Rechts|Links|Beidseits)\s+)(Degenerative[nrs]?|Geringe[nrs]?|Geringgradige[nrs]?|"
                         r"Mäßige[nrs]?|Mäßiggradige[nrs]?|Deutliche[nrs]?|Ausgeprägte[nrs]?|Beginnende[nrs]?|"
@@ -1944,6 +1952,13 @@ def grundregeln(report, diktat="", templates=None):
             zeilen[i] = KOMBI_TITEL.format(seite=m.group(1))
             aend.append(f"Titel {zeilen[i][3:]}")
     dk = (diktat or "").lower()
+    for i, z in enumerate(zeilen):
+        m = _WS_KURZ_TITEL.match(z.strip())
+        kurz = next((k for k, v in WS_KURZ.items() if m and v["lang"] == m.group(1)), None)
+        if kurz and WS_KURZ[kurz]["aktiv"] and re.search(r"(?<![a-zäöüß])" + kurz.lower() + r"(?![a-zäöüß])", dk) \
+                and m.group(1).lower() not in dk:
+            zeilen[i] = z.replace(m.group(1), kurz, 1)
+            aend.append(f"Titel {kurz} wie diktiert")
     _daumen(zeilen, dk, aend)
     for a, e in reversed(_abschnitt(zeilen, "befund")):
         titel = _titel_vor(zeilen, a - 1)

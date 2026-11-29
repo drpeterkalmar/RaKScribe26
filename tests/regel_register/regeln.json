@@ -2331,6 +2331,50 @@
      "if not LEKTOR_SCHALTER.an_fuer(kz):"
     ]
    }
+  },
+  {
+   "id": "kombi-ein-titel",
+   "titel": "Kombibefund Becken + Hüfte (auch mit Prothese): liefert die KI trotz Kombi-Abschnitt zwei Untersuchungs-Titel, werden sie vor allen Wächtern zu EINEM Teil (Kombi-Titel, Seite laut CAS, Normalsätze der Becken-/Hüft-Vorlagen nicht doppelt); Rho bleibt eigener Teil",
+   "quelle": "Abend-Abnahme 24.11.2026 F1 (Kanban #566), Auftrag Peter 29.11.2026 (kai-sonntag-kaiscribe-n1)",
+   "datum": "2026-11-29",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/pipeline.py": [
+     "out = _kombi_ein_titel(out, seg, template_key, wahl, ctx)",
+     "neu, zus = br.teile_zusammenlegen(\"\\n\\n\\n\".join(bloecke), seg)"
+    ]
+   }
+  },
+  {
+   "id": "kl-markierung-ersetzen",
+   "titel": "Markierung im Ergebnis überdiktiert: K&L-Klammer folgt dem diktierten Grad-Adjektiv (beginnend 1, gering 2, mäßig 3, hochgradig 4), K&L-Standardsatz im Befund desselben Teils zieht mit (Vorsatz bleibt), nie doppelt; ohne Adjektiv wird nie ein Grad geraten",
+   "quelle": "Abend-Abnahme 24.11.2026 E4b (Kanban #567), Georg Punkt 70; Auftrag Peter 29.11.2026 (kai-sonntag-kaiscribe-n1)",
+   "datum": "2026-11-29",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befundfeld.py": [
+     "def kl_nach_ersetzen(text, von, bis, cursor=None, ersetzt=\"\"):",
+     "g = br._kl_grad_zeile(zeilen[i][:m.start()])"
+    ],
+    "source_code/RaKScribe.py": [
+     "neu2, cursor2, aend = _bf.kl_nach_ersetzen(neu, von, cursor, cursor, ersetzt=gemerkt)"
+    ]
+   }
+  },
+  {
+   "id": "lernen-w47-hws-titel",
+   "titel": "Titel „HWS in 2 Ebenen“, wenn „HWS“ diktiert und „Halswirbelsäule“ nicht diktiert ist (statt der ausgeschriebenen Vorlage); LWS/BWS vorbereitet, aus bis Peters Ok (W48)",
+   "quelle": "KaiScribe lernt W47, Vorschlag 01_b (8× im endgültigen Brief, kp 2, rg 6), Peter-Ok 20.11.2026 (Kanban #437), geprüft 29.11.2026 kai-sonntag-kaiscribe-n1",
+   "datum": "2026-11-29",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "WS_KURZ = {\"HWS\": {\"aktiv\": True, \"lang\": \"Halswirbelsäule\"}, \"LWS\": {\"aktiv\": False"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "HWS: { aktiv: true, lang: 'Halswirbelsäule' }, LWS: { aktiv: false"
+    ]
+   }
   }
  ]
 }

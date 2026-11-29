@@ -1537,6 +1537,13 @@ const daumen = (zeilen: string[], dk: string, aend: string[]): void => {
 // 26 (RH 49, Georg): Titel der Kombi Becken + Hüfte mit einer Seite (Sync: befund_regeln.py)
 const KOMBI_TITEL_RE = /^## Beckenübersicht und Hüfte (rechts|links)(?: in 2 Ebenen)?[ \t]*$/u;
 export const KOMBI_TITEL = '## Becken sowie Hüftgelenk in 2 Ebenen {seite}';
+// KaiScribe lernt W47 (Vorschlag 01_b, Peter-Ok 20.11.2026): diktiertes „HWS“ → Titel „HWS in 2 Ebenen“; LWS/BWS (W48) aus
+// bis Peters Ok (Sync: befund_regeln.py WS_KURZ)
+export const WS_KURZ: Record<string, { aktiv: boolean; lang: string }> = {
+  HWS: { aktiv: true, lang: 'Halswirbelsäule' }, LWS: { aktiv: false, lang: 'Lendenwirbelsäule' },
+  BWS: { aktiv: false, lang: 'Brustwirbelsäule' },
+};
+const WS_KURZ_TITEL = /^## (Halswirbelsäule|Lendenwirbelsäule|Brustwirbelsäule) in 2 Ebenen(?![a-zäöüß])/u;
 
 const SEITE_ADJ = /((?:^|[.!?]\s+|\n)(?:Rechts|Links|Beidseits)\s+)(Degenerative[nrs]?|Geringe[nrs]?|Geringgradige[nrs]?|Mäßige[nrs]?|Mäßiggradige[nrs]?|Deutliche[nrs]?|Ausgeprägte[nrs]?|Beginnende[nrs]?|Fortgeschrittene[nrs]?|Zarte[nrs]?|Kleine[nrs]?|Diskrete[nrs]?)(?=\s+[A-ZÄÖÜ])/gu;
 const SKOL_DIKTIERT = /(?<![a-zäöüß])skoliose(?![a-zäöüß])/u;
@@ -1556,6 +1563,15 @@ export function grundregeln(report: string, diktat = '', templates?: VorlagenMap
     if (m) { zeilen[i] = KOMBI_TITEL.replace('{seite}', m[1]); aend.push(`Titel ${zeilen[i].slice(3)}`); }
   });
   const dk = (diktat || '').toLowerCase();
+  zeilen.forEach((z, i) => {
+    const m = WS_KURZ_TITEL.exec(z.trim());
+    const kurz = m ? Object.keys(WS_KURZ).find((k) => WS_KURZ[k].lang === m[1]) : undefined;
+    if (m && kurz && WS_KURZ[kurz].aktiv && new RegExp(`(?<![a-zäöüß])${kurz.toLowerCase()}(?![a-zäöüß])`, 'u').test(dk)
+        && !dk.includes(m[1].toLowerCase())) {
+      zeilen[i] = z.replace(m[1], kurz);
+      aend.push(`Titel ${kurz} wie diktiert`);
+    }
+  });
   daumen(zeilen, dk, aend);
   for (const [a, e] of abschnitt(zeilen, 'befund').reverse()) {
     const titel = titelVor(zeilen, a - 1);

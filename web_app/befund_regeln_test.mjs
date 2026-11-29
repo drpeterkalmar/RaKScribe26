@@ -31,6 +31,10 @@ for (const c of F.georg_2311.faelle) {   // kaiscribe-schulter-ergebnis-n1 (Geor
   const g = grundregeln(c.in, c.diktat, TPL)[0]; check(g === c.out, 'georg_2311: ' + c.name, g);
   check(grundregeln(g, c.diktat, TPL)[0] === g, 'georg_2311 zweimal gleich: ' + c.name.slice(0, 50), 'nicht idempotent');
 }
+for (const c of F.lernen_w47.faelle) {   // KaiScribe lernt W47 (Vorschlag 01_b, Peter-Ok 20.11.2026): HWS im Titel wie diktiert
+  const g = grundregeln(c.in, c.diktat, TPL)[0]; check(g === c.out, 'lernen_w47: ' + c.name, g);
+  check(grundregeln(g, c.diktat, TPL)[0] === g, 'lernen_w47 zweimal gleich: ' + c.name.slice(0, 50), 'nicht idempotent');
+}
 for (const c of F.ursula_2011.faelle) {   // kaiscribe-ursula-2011-text-n1 (Ursula 20.11.2026, Punkte 3/4/7/10)
   const g = grundregeln(c.in, c.diktat, TPL)[0]; check(g === c.out, 'ursula_2011: ' + c.name, g);
   check(grundregeln(g, c.diktat, TPL)[0] === g, 'ursula_2011 zweimal gleich: ' + c.name.slice(0, 50), 'nicht idempotent');

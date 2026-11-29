@@ -1825,7 +1825,7 @@
     "name": "RH 81 HWS: kein K&L-Grad an der Wirbelsäule",
     "diktat": "HWS. Geringe Unkovertebralgelenksarthrose C5/C6.",
     "in": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nDegenerative Veränderungen der Unkovertebralgelenke C5/C6 mit Gelenkspaltverschmälerung, subchondraler Sklerosierung und Osteophytenbildung.\n\n## Ergebnis\nGeringe Unkovertebralgelenksarthrose C5/C6 (Arthrose Grad 2 nach Kellgren & Lawrence).",
-    "out": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nDegenerative Veränderungen der Unkovertebralgelenke C5/C6 mit Gelenkspaltverschmälerung, subchondraler Sklerosierung und Osteophytenbildung.\n\n## Ergebnis\nGeringe Unkovertebralgelenksarthrose C5/C6."
+    "out": "## HWS in 2 Ebenen\n\n## Befund\nDegenerative Veränderungen der Unkovertebralgelenke C5/C6 mit Gelenkspaltverschmälerung, subchondraler Sklerosierung und Osteophytenbildung.\n\n## Ergebnis\nGeringe Unkovertebralgelenksarthrose C5/C6."
    },
    {
     "name": "20 „flachbogige skoliotische Asymmetrie“ wird nicht zur Skoliose",
@@ -2290,6 +2290,35 @@
     "name": "5 Gegenprobe: nur eine leere Überschrift (nichts sonst) bleibt",
     "in": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\n\n## Ergebnis\n",
     "out": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\n\n## Ergebnis\n"
+   }
+  ]
+ },
+ "lernen_w47": {
+  "_doc": "KaiScribe lernt W47 (Vorschlag 01_b, Peter-Ok 20.11.2026, kai-sonntag-kaiscribe-n1): diktiertes „HWS“ → Titel „HWS in 2 Ebenen“ (Befundtext bleibt); LWS/BWS (W48) aus bis Peters Ok. Sync: befund_regeln.py WS_KURZ = befundRegeln.ts WS_KURZ",
+  "faelle": [
+   {
+    "name": "HWS diktiert → Titel HWS in 2 Ebenen",
+    "in": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Halswirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Halswirbelsäule.",
+    "diktat": "HWS in zwei Ebenen. Unauffällig.",
+    "out": "## HWS in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Halswirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Halswirbelsäule."
+   },
+   {
+    "name": "Halswirbelsäule diktiert → Titel bleibt ausgeschrieben",
+    "in": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Halswirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Halswirbelsäule.",
+    "diktat": "Halswirbelsäule in zwei Ebenen, HWS unauffällig.",
+    "out": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Halswirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Halswirbelsäule."
+   },
+   {
+    "name": "ohne HWS im Diktat → Titel bleibt",
+    "in": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Halswirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Halswirbelsäule.",
+    "diktat": "Hals in zwei Ebenen unauffällig.",
+    "out": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Halswirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Halswirbelsäule."
+   },
+   {
+    "name": "LWS diktiert → bleibt (W48, Schalter aus)",
+    "in": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Lendenwirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Lendenwirbelsäule.",
+    "diktat": "LWS in zwei Ebenen. Unauffällig.",
+    "out": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Lendenwirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Lendenwirbelsäule."
    }
   ]
  }
