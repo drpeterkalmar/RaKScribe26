@@ -6,6 +6,8 @@ Ebenen“, obwohl KaiScribe EINEN Kombi-Abschnitt gebaut hatte). Deterministisch
 und falsch (zwei volle Teile / zwei Titel direkt hintereinander / Seite nur im KI-Titel) antwortet: jeder Lauf ergibt
 genau EINEN Befund „Becken sowie Hüftgelenk in 2 Ebenen rechts“ mit der Coxarthrose im Befund und im Ergebnis, ohne
 doppelte Sätze. Dazu: getrennt diktierte Teile bleiben zwei, Rho bleibt eigener Teil, Prothesen-Kombi.
+kai-sonntag-kaiscribe-n2 (Abnahme 29.11. F1, 1 von 16 Läufen): EIN Titel, aber ohne „Becken“ („Hüftgelenk rechts in 2
+Ebenen“) → vorher strich abschnitte_bereinigen den ISG-/Symphysensatz als fremd; jetzt Kombi-Titel, ISG-Satz bleibt.
 Keine Patientendaten (Diktate nachgebaut).  Aufruf: python3 tests/offline/test_kombi_ein_titel.py"""
 import json, pathlib, random, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -66,6 +68,11 @@ ANTWORTEN = {
     "zwei_teile_doppelt": (f"## Beckenübersicht stehend\n\n## Befund\n{COX} {BECKEN_BODY}\n\n## Ergebnis\nBeginnende "
                            f"Coxarthrose rechts.\n\n\n## Hüftgelenk rechts\n\n## Befund\n{COX} {HUEFTE_BODY}\n\n## Ergebnis\n"
                            "Beginnende Coxarthrose rechts."),
+    # Abnahme 29.11. F1 (3.33.3, P5 17:48): EIN Titel ohne Becken, Kombi-Vorlage im Befund
+    "nur_huefte": (f"## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\n{KOMBI_BODY.replace('Keine Coxarthrosezeichen.', COX)}"
+                   "\n\n## Ergebnis\nBeginnende Coxarthrose rechts."),
+    "nur_huefte_ohne_seite": (f"## Hüftgelenk in 2 Ebenen\n\n## Befund\n{KOMBI_BODY.replace('Keine Coxarthrosezeichen.', COX)}"
+                              "\n\n## Ergebnis\nBeginnende Coxarthrose rechts."),
 }
 
 
@@ -82,8 +89,8 @@ def saetze_doppelt(report):
 
 # ───────────────────────────── 20 Läufe ─────────────────────────────
 rnd = random.Random(566)
-arten = ["richtig", "zwei_teile", "titel_gestapelt", "zwei_teile_doppelt"]
-folge = arten * 5                      # 20 Läufe, jede Antwortart 5×, gemischt
+arten = ["richtig", "zwei_teile", "titel_gestapelt", "zwei_teile_doppelt", "nur_huefte", "nur_huefte_ohne_seite"]
+folge = (arten * 4)[:20]               # 20 Läufe, jede Antwortart 3–4×, gemischt
 rnd.shuffle(folge)
 gruen = 0
 for n, art in enumerate(folge, 1):
@@ -97,12 +104,16 @@ for n, art in enumerate(folge, 1):
           and r.count("## Ergebnis") == 1 and "Osteophytenbildung" in r.split("## Ergebnis")[0]
           and "Coxarthrose rechts (Arthrose Grad 1 nach Kellgren & Lawrence)" in erg_teil
           and r.count("Im Übrigen") + r.count("im Übrigen") <= 1 and "Regelrechte Darstellung des Beckens" not in erg_teil
-          and not saetze_doppelt(r))
+          and "Iliosakralgelenk" in r and "Symphysenspalt" in r and not saetze_doppelt(r))
     gruen += ok
     check(f"Lauf {n:2d}/20 ({art}): EIN Kombi-Befund, Titel „Becken sowie Hüftgelenk in 2 Ebenen rechts“, "
-          "K&L-Satz im Befund, Coxarthrose Grad 1 im Ergebnis, „Im Übrigen“ höchstens 1×, kein Satz doppelt", ok,
+          "K&L-Satz und ISG-Satz im Befund, Coxarthrose Grad 1 im Ergebnis, „Im Übrigen“ höchstens 1×, kein Satz doppelt", ok,
           f"Titel {t}\nDoppelt: {saetze_doppelt(r)}\n{r}\nLog: {LOG}")
-    if art != "richtig":
+    if art.startswith("nur_huefte"):
+        check(f"Lauf {n:2d}: Protokoll nennt den Titel-Nachlauf, kein ISG-Satz als fremd gestrichen",
+              any("KI-Titel ohne Becken → Kombi-Titel" in z for z in LOG)
+              and not any("fremder Vorlagensatz weg: Iliosakral" in z for z in LOG), str(LOG))
+    elif art != "richtig":
         check(f"Lauf {n:2d}: Protokoll nennt den Nachlauf (ohne Diktatinhalt)",
               any("[CAS] Kombi beckenübersicht_und_hüfte: KI lieferte 2 Titel → 1 Befund" in z for z in LOG), str(LOG))
 check("20/20 Läufe ein Titel (vorher 4/5)", gruen == 20, f"{gruen}/20")
@@ -128,6 +139,21 @@ erg = pl.befund_aus_diktat("Beckenübersicht und Hüftgelenk rechts nach Hüft-T
 check("Prothesen-Kombi mit zwei KI-Titeln → EIN Teil „Becken sowie Hüftgelenk in 2 Ebenen rechts nach Hüft-TEP“",
       titel(erg.report) == ["Becken sowie Hüftgelenk in 2 Ebenen rechts nach Hüft-TEP"] and erg.report.count("## Befund") == 1
       and "Kein Lockerungszeichen" in erg.report, erg.report + "\n" + str(LOG))
+
+LOG.clear()
+erg = pl.befund_aus_diktat(F1, kontext(lambda p: ANTWORTEN["richtig"].replace("## Beckenübersicht und Hüfte rechts",
+                                                                             "## Becken sowie Hüftgelenk in 2 Ebenen rechts"),
+                                       [BUE, HUE_R]))
+check("ein Titel MIT Becken bleibt unangetastet (kein Titel-Nachlauf)",
+      not any("KI-Titel ohne Becken" in z for z in LOG) and titel(erg.report) == ["Becken sowie Hüftgelenk in 2 Ebenen rechts"],
+      erg.report + "\n" + str(LOG))
+
+LOG.clear()
+TEP1 = "## Hüftprothese rechts\n\n## Befund\nRegelrechter Sitz der Hüft-TEP rechts. Kein Lockerungszeichen.\n\n## Ergebnis\nRegelrechter Sitz der Hüft-TEP rechts."
+erg = pl.befund_aus_diktat("Beckenübersicht und Hüftgelenk rechts nach Hüft-TEP. Kein Lockerungszeichen.",
+                           kontext(lambda p: TEP1, [BUE, HUEOP]))
+check("Prothesen-Kombi mit EINEM Titel ohne Becken → „Becken sowie Hüftgelenk in 2 Ebenen rechts nach Hüft-TEP“",
+      titel(erg.report) == ["Becken sowie Hüftgelenk in 2 Ebenen rechts nach Hüft-TEP"], erg.report + "\n" + str(LOG))
 
 print(f"\nFEHLER: {fails}" if fails else "\nALLE GRÜN")
 sys.exit(1 if fails else 0)

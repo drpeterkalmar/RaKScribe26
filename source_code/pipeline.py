@@ -433,7 +433,7 @@ def _kombi_ein_titel(out, seg, template_key, wahl, ctx):
     zusammen (Befundsätze und Ergebnispunkte ohne Doppel, Normal-Ergebnis fällt neben einem Befund weg). Rho bleibt."""
     zeilen = (out or "").split("\n")
     idx = [i for i, z in enumerate(zeilen) if _untersuchungs_titel(z)]
-    if len(idx) < 2:
+    if not idx:
         return out
     alt = [zeilen[i].strip()[3:].strip() for i in idx]
     seite = wahl.leistung.seite if (wahl is not None and wahl.leistung is not None
@@ -442,6 +442,15 @@ def _kombi_ein_titel(out, seg, template_key, wahl, ctx):
         seiten = {br.wid_seite(t) for t in alt} - {""}
         seite = seiten.pop() if len(seiten) == 1 and next(iter(seiten), "") in ("rechts", "links") else ""
     titel = _KOMBI_KOPF[template_key] + (f" {seite}" if seite and template_key == KOMBI_BECKEN_HUEFTE else "")
+    if len(idx) == 1:
+        # kai-sonntag-kaiscribe-n2 (Abnahme 29.11. F1, 1 von 16 Läufen): EIN Titel, aber ohne „Becken“ („Hüftgelenk rechts
+        # in 2 Ebenen“) → abschnitte_bereinigen hielt den ISG-/Symphysensatz der Kombi-Vorlage für fremd und strich ihn.
+        # Titel hier (vor allen Wächtern) auf den Kombi-Titel setzen; ein Titel mit „Becken“ bleibt wie er ist.
+        if "becken" in alt[0].lower():
+            return out
+        zeilen[idx[0]] = titel
+        ctx.log(f"[CAS] Kombi {template_key}: KI-Titel ohne Becken → Kombi-Titel ({alt[0][:40]})")
+        return "\n".join(zeilen)
     weg = set()
     for n, i in enumerate(idx):
         zeilen[i] = titel
