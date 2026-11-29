@@ -44,6 +44,11 @@ FAELLE = {
     "H1": ("hws", ["Halswirbelsäule in zwei Ebenen. 50-prozentige Höhenminderung C5/6, Unkovertebralarthrose beidseits. "
                    "Im Übrigen unauffällige Wirbelkörper. Im Übrigen keine Fehlstellung."], False),
     "K1": ("knier", ["Kniegelenk in zwei Ebenen. Beginnende Gonarthrose. Kein Erguss."], False),
+    # 3.33.x-Abnahme (kai-sonntag-kaiscribe-n1-einspielen): HWS-Titel W47 (#437), HIPPO Fall 52 ohne BLD-Prüfzeile (#527)
+    "W0": ("hws", ["HWS in zwei Ebenen. Unauffällig."], False),
+    "W1": ("hws", ["HWS in zwei Ebenen. Osteochondrose C5/6."], False),
+    "W2": ("hws", ["Halswirbelsäule in zwei Ebenen. Osteochondrose C5/6."], False),
+    "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, ohne Seite)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
     "R3": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 6."], False),
@@ -156,6 +161,15 @@ def pruefen(fall, txt):
     elif fall == "F1":
         t = titel(txt)
         p["ein_kombititel"] = len(t) == 1 and "becken" in t[0].lower() and "hüft" in t[0].lower()
+    elif fall in ("W0", "W1", "W2"):
+        t = titel(txt)
+        p["ein_titel"] = len(t) == 1
+        if fall == "W1":
+            p["titel_hws_kurz"] = bool(t) and "hws in 2 ebenen" in t[0].lower()
+        elif fall == "W2":
+            p["titel_ausgeschrieben"] = bool(t) and "halswirbelsäule" in t[0].lower()
+    elif fall == "H52":
+        p["bld_ohne_seite"] = "beinlängendifferenz von 1 mm" in low and "kürzer" not in low
     elif fall == "F2":
         p["zwei_teile"] = len(titel(txt)) == 2
     elif fall == "G":
