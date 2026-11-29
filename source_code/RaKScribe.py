@@ -2777,6 +2777,18 @@ class RaKScribeApp(ctk.CTk):
         except Exception:
             log_exception("[EINFÜGEN] Markierung wiederherstellen")
 
+    def _kl_nachziehen(self, neu, von, cursor, gemerkt):
+        """kai-sonntag-kaiscribe-n1 (Kanban #567): nach dem Ersetzen einer Markierung K&L-Klammer und Standardsatz des
+        Teils passend zum diktierten Grad-Adjektiv (befundfeld.kl_nach_ersetzen). Fehler → Text bleibt wie ersetzt."""
+        try:
+            neu2, cursor2, aend = _bf.kl_nach_ersetzen(neu, von, cursor, cursor, ersetzt=gemerkt)
+        except Exception:
+            log_exception("[EINFÜGEN] K&L nachziehen")
+            return neu, cursor
+        if aend:
+            log("[EINFÜGEN] K&L nachgezogen: " + " · ".join(aend))
+        return neu2, cursor2
+
     def _einfuegen_an_ziel(self, gen, ziel, text):
         """Läuft im UI-Thread: korrigierten Text an der gemerkten Stelle einsetzen, Cursor dahinter."""
         if not self._job.aktuell(gen):
@@ -2796,6 +2808,8 @@ class RaKScribeApp(ctk.CTk):
         # die folgenden rücken nach (nie doppelte Nummern, nie überschreiben); mit Markierung bleibt es beim Ersetzen
         e = _bf.ergebnis_einfuegen(vorher, text, gross, cursor=ziel[0]) if ziel[0] == ziel[1] else None
         neu, cursor = e if e is not None else _einf.einfuegen(vorher, ziel[0], ziel[1], text, gross=gross)
+        if gemerkt:   # Kanban #567: Markierung überdiktiert → K&L-Grad/Standardsatz nachziehen
+            neu, cursor = self._kl_nachziehen(neu, ziel[0], cursor, gemerkt)
         self._feld_setzen(neu, vorher)   # 3.19.16: Strg+Z im Befundfeld holt den Stand davor zurück
         self._einfuegen_ziel = self._einbau = None  # v3.18.9: verbraucht — danach wieder die normalen Statusmeldungen
         self._ziel_text = ""
@@ -2925,6 +2939,8 @@ class RaKScribeApp(ctk.CTk):
             von, bis = max(0, min(von, len(vorher))), max(0, min(bis, len(vorher)))
             e = _bf.ergebnis_einfuegen(vorher, text, gross, cursor=von) if von == bis else None
             neu, cursor = e if e is not None else _einf.einfuegen(vorher, von, bis, text, gross=gross)
+            if gemerkt:   # Kanban #567: Markierung überdiktiert → K&L-Grad/Standardsatz nachziehen
+                neu, cursor = self._kl_nachziehen(neu, von, cursor, gemerkt)
             if getattr(self, "_erg_vorher", None) is None:
                 self._erg_vorher = vorher
             self._feld_setzen(neu, vorher)

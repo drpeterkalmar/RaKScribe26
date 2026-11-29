@@ -576,3 +576,111 @@ def _doppelte_punkte_weg(teil, andere):
             continue
         aus.append(z)
     return "\n".join(aus)
+
+
+# ── kai-sonntag-kaiscribe-n1 (Kanban #567, Abend-Abnahme 24.11. E4b): Markierung im Ergebnis überdiktiert ────────────────
+# „Beginnende Gonarthrose“ markiert, „Mäßige Gonarthrose …“ darübergesprochen → das Ersetzen lief wörtlich, die Klammer
+# blieb „(Arthrose Grad 1 nach Kellgren & Lawrence)“ und der alte K&L-Standardsatz blieb im Befund (danach doppelt).
+# Nachlauf nur für den Teil, in dem ersetzt wurde (nur EXE, das Web hat kein Markierung-Ersetzen):
+#   - Ergebnis-Zeile im ersetzten Bereich nennt eine Arthrose mit Grad-Adjektiv (beginnend 1, gering 2, mäßig 3,
+#     hochgradig 4 – Regel kl_adjektiv_grade) und eine K&L-Klammer mit anderem Grad → Klammer auf den Adjektiv-Grad;
+#   - im Befund desselben Teils der K&L-Standardsatz des alten Grads → Standardsatz des neuen (Vorsatz wie „Medial“ bleibt);
+#   - K&L-Standardsätze nie doppelt (gleicher Satz zweimal → einmal).
+# Der diktierte Wortlaut bleibt; ohne Klammer/Grad-Adjektiv passiert nichts (der Grad wird nie geraten).
+_KL_KLAMMER_FELD = re.compile(r"\(\s*(?:Arthrose\s+)?Grad\s+([0-4])\s+nach\s+Kellgren(?:\s*(?:&|und)\s*Lawrence)?\s*\)", re.I)
+
+
+def _kl_tabellensatz(satz):
+    """Satz → (Grad, Vorsatz) wenn er ein K&L-Standardsatz ist („Medial geringe Osteophytenbildung, …“), sonst None."""
+    s = satz.strip()
+    for g in sorted(br.KL_TABELLE, key=lambda k: -len(br.KL_TABELLE[k])):
+        if not g:
+            continue
+        kern = br.KL_TABELLE[g][:-1]
+        i = s.lower().find(kern.lower())
+        if i >= 0 and s[i + len(kern):].strip() in ("", ".") and len(s[:i].split()) <= 2:
+            return g, s[:i]
+    return None
+
+
+def _kl_satz(g, vorsatz):
+    t = br.KL_TABELLE[g]
+    return (vorsatz + t[:1].lower() + t[1:]) if vorsatz.strip() else t
+
+
+def kl_nach_ersetzen(text, von, bis, cursor=None, ersetzt=""):
+    """Nach dem Ersetzen einer Markierung (neuer Text steht in text[von:bis], ersetzt = der markierte alte Text) K&L-Grad
+    und Standardsatz nachziehen. Hatte die Markierung die Klammer mitgenommen und nennt die neue Zeile eine Arthrose mit
+    Grad-Adjektiv, kommt die Klammer mit dem Adjektiv-Grad wieder dazu. → (Text, Cursor, Änderungen)."""
+    text = text or ""
+    cursor = bis if cursor is None else cursor
+    zeilen = text.split("\n")
+    z0, z1 = text[:von].count("\n"), text[:max(von, bis)].count("\n")
+    cz = text[:cursor].count("\n")
+    cs = cursor - _zeilen_offset(zeilen, cz)
+    aend, wechsel = [], {}
+    for b in bloecke(text):
+        if not b["ergebnis"] or not (b["start"] <= z1 and z0 < b["ende"]):
+            continue
+        a, e = b["ergebnis"]
+        alt_klammer = _KL_KLAMMER_FELD.search(ersetzt or "")
+        for i in range(max(a, z0), min(e, z1 + 1)):
+            m = _KL_KLAMMER_FELD.search(zeilen[i])
+            if not m and alt_klammer and br._ARTHROSE_KI.search(zeilen[i]) and br._kl_grad_zeile(zeilen[i]):
+                g = br._kl_grad_zeile(zeilen[i])
+                kern = zeilen[i].rstrip()
+                punkt = kern.endswith(".")
+                kern = kern[:-1].rstrip() if punkt else kern
+                zeilen[i] = f"{kern} {br.kl_klammer(g)}" + ("." if punkt else "")
+                if i == cz and cs > len(kern):
+                    cs = len(zeilen[i])
+                if int(alt_klammer.group(1)) != int(g):
+                    wechsel[int(alt_klammer.group(1))] = int(g)
+                aend.append(f"K&L-Klammer ergänzt (Grad {g}, Adjektiv)")
+                continue
+            if not m:
+                continue
+            g = br._kl_grad_zeile(zeilen[i][:m.start()])
+            if not g or g == m.group(1):
+                continue
+            neu = br.kl_klammer(g)
+            if i == cz and m.start() < cs:
+                cs += len(neu) - (m.end() - m.start())
+            zeilen[i] = zeilen[i][:m.start()] + neu + zeilen[i][m.end():]
+            wechsel[int(m.group(1))] = int(g)
+            aend.append(f"K&L-Klammer Grad {m.group(1)} → {g} (Adjektiv)")
+        if not b["befund"]:
+            continue
+        gesehen = set()
+        ba, be = b["befund"]
+        for i in range(ba, be):
+            z = zeilen[i]
+            behalten, geaendert = [], False
+            for sa, se in br.saetze_mit_lage(z):
+                satz = z[sa:se].strip()
+                kl = _kl_tabellensatz(satz)
+                if kl:
+                    g, vor = kl
+                    if g in wechsel:
+                        satz = _kl_satz(wechsel[g], vor)
+                        geaendert = True
+                        aend.append(f"K&L-Standardsatz Grad {g} → {wechsel[g]}")
+                    schluessel = br.vorlage_normalisieren(satz)
+                    if schluessel in gesehen:
+                        geaendert = True
+                        aend.append("doppelter K&L-Standardsatz entfernt")
+                        continue
+                    gesehen.add(schluessel)
+                behalten.append(satz)
+            if not geaendert:
+                continue
+            neu = z[:len(z) - len(z.lstrip())] + " ".join(behalten)
+            zeilen[i] = neu
+    if not aend:
+        return text, cursor, []
+    # Cursor: Zeilen davor können sich geändert haben (Befund steht vor dem Ergebnis)
+    alt = text.split("\n")
+    verschiebung = sum(len(zeilen[i]) - len(alt[i]) for i in range(min(cz, len(zeilen))))
+    neu_text = "\n".join(zeilen)
+    neu_cursor = _zeilen_offset(alt, cz) + verschiebung + cs
+    return neu_text, max(0, min(neu_cursor, len(neu_text))), aend
