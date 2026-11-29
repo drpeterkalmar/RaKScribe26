@@ -202,6 +202,8 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
     out = br.nachbearbeiten(roh)
     if ctx.umbau_weg:   # 3.19.16: gestrichene Normalsätze nicht wörtlich zurück (sonst machte der Wächter „Im Übrigen …“)
         out = bf.streichen(out, ctx.umbau_weg)
+    if template_key in (KOMBI_BECKEN_HUEFTE, KOMBI_PROTHESE):   # Kanban #566: KI liefert trotz Kombi zwei Titel →
+        out = _kombi_ein_titel(out, seg, template_key, wahl, ctx)  # vor allen Wächtern zu EINEM Teil
     out, koala = _koala_frueh(out, seg, template_key, ctx)   # 18.11.2026: KOALA-Kniebefund vor den Wächtern
     # v3.15.5: übrig gebliebene widersprechende Normalsätze → „Im Übrigen …“, Befund/Ergebnis nennen den Befund
     out, aend = br.widersprueche_bereinigen(out, seg)
@@ -412,6 +414,64 @@ KOMBI_LISTE = {"becken_huefte": {"aktiv": True,
                "knie_ganzbein": {"aktiv": False, "signal": r"knie\w*\s+(?:und|sowie)\s+ganzbein"}}
 _KOMBI_SIGNAL = re.compile(KOMBI_LISTE["becken_huefte"]["signal"], re.I)
 _PROTHESE_DIKTAT = re.compile(r"(?<![a-zäöüß])tep(?![a-zäöüß])|prothes|endoprothes", re.I)
+
+
+_KOMBI_KOPF = {KOMBI_BECKEN_HUEFTE: "## Beckenübersicht und Hüfte", KOMBI_PROTHESE: "## Beckenübersicht mit einseitiger Hüftprothese"}
+
+
+def _untersuchungs_titel(z):
+    s = z.strip()
+    return s.startswith("## ") and s[3:].strip().lower().rstrip(":") not in ("befund", "ergebnis") \
+        and s[3:].strip() != br.RHO_TITEL
+
+
+def _kombi_ein_titel(out, seg, template_key, wahl, ctx):
+    """kai-sonntag-kaiscribe-n1 (Kanban #566, Abend-Abnahme 24.11. F1, 1 von 5 Läufen): der Abschnitt ist schon EIN
+    Kombi-Befund (Becken + Hüfte, ggf. mit Prothese), die KI schreibt trotzdem zwei Untersuchungs-Titel („Beckenübersicht
+    stehend rechts“ + „Hüftgelenk rechts in 2 Ebenen“). Deterministischer Nachlauf: alle Titel → der Kombi-Titel (Seite
+    laut CAS, sonst die eine Seite aus den KI-Titeln, nie geraten), danach legt teile_zusammenlegen die Teile zu EINEM
+    zusammen (Befundsätze und Ergebnispunkte ohne Doppel, Normal-Ergebnis fällt neben einem Befund weg). Rho bleibt."""
+    zeilen = (out or "").split("\n")
+    idx = [i for i, z in enumerate(zeilen) if _untersuchungs_titel(z)]
+    if len(idx) < 2:
+        return out
+    alt = [zeilen[i].strip()[3:].strip() for i in idx]
+    seite = wahl.leistung.seite if (wahl is not None and wahl.leistung is not None
+                                    and wahl.leistung.seite in ("rechts", "links")) else ""
+    if not seite:
+        seiten = {br.wid_seite(t) for t in alt} - {""}
+        seite = seiten.pop() if len(seiten) == 1 and next(iter(seiten), "") in ("rechts", "links") else ""
+    titel = _KOMBI_KOPF[template_key] + (f" {seite}" if seite and template_key == KOMBI_BECKEN_HUEFTE else "")
+    weg = set()
+    for n, i in enumerate(idx):
+        zeilen[i] = titel
+        # Titel direkt hintereinander (nur Leerzeilen dazwischen) → der zweite fällt weg
+        if n and all(not zeilen[k].strip() for k in range(idx[n - 1] + 1, i)):
+            weg.add(i)
+    neu = "\n".join(z for k, z in enumerate(zeilen) if k not in weg)
+    # ab dem zweiten Teil nur die eigenen Sätze dazu – Normalsätze der Becken-/Hüft-Vorlagen (auch mit „Im Übrigen“,
+    # umgestellt) stehen sinngemäß schon im ersten Teil
+    normal = {br._worte(br.UEBRIGEN_ANFANG.sub("", t[a:b].strip()))
+              for k in _BECKEN_FAMILIE for t in [((ctx.templates or {}).get(k) or {}).get("body") or ""]
+              for a, b in br.saetze_mit_lage(t)}
+    bloecke = re.split(r"\n{2,}(?=## (?!Befund\b|Ergebnis\b))", neu.strip())
+    for n in range(1, len(bloecke)):
+        bz, im_befund = [], False
+        for z in bloecke[n].split("\n"):
+            s = z.strip()
+            if s.startswith("## "):
+                im_befund = s[3:].strip().lower().rstrip(":") == "befund"
+            elif im_befund and s:
+                z = " ".join(x for x in (z[a:b].strip() for a, b in br.saetze_mit_lage(z))
+                             if br._worte(br.UEBRIGEN_ANFANG.sub("", x)) not in normal)
+            bz.append(z)
+        bloecke[n] = "\n".join(bz)
+    neu, zus = br.teile_zusammenlegen("\n\n\n".join(bloecke), seg)
+    neu = re.sub(r"\n{4,}", "\n\n\n", neu)
+    rest = sum(1 for z in neu.split("\n") if _untersuchungs_titel(z))
+    ctx.log(f"[CAS] Kombi {template_key}: KI lieferte {len(idx)} Titel → {rest} Befund ("
+            + " · ".join(a[:40] for a in alt) + ")")
+    return neu
 
 
 def _becken_huefte_kombi(segmente, wahlen, inhalt_hinweise, ctx):
