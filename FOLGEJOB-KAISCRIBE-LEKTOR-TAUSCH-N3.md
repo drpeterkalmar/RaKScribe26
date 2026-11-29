@@ -2,6 +2,19 @@
 
 Vorgeschichte: `BERICHT-KAISCRIBE-LEKTOR-EINSPIELEN-TAUSCH-N2.md`. Voraussetzung: Peter hat die Sitzung `cas` am Büro-PC abgemeldet (Kanban #531, Karte Peter vorort); prüfen per query user / keine KaiScribe-Prozesse.
 
+**Nachtrag 2 29.11.2026 21:00 (kai-sonntag-kaiscribe-n2): Ziel ist jetzt 3.33.5** (Release, latest; enthält 3.33.0–3.33.4):
+`-Tag 3.33.5 -Sha 891ea2d2809fc30e9808ac76a94b6347321acbab429045a158a4e5d7e9e1d434` (56.896.167 B; liegt geprüft in W\v3.33.5).
+Abnahme 451898 grün (BERICHT-KAI-SONNTAG-KAISCRIBE-N2-KOMBI-TITEL.md). Lage 29.11. 20:44: Wächter, Live-KaiScribe, CasMed UND der
+Ordi-Hermes-Gateway laufen alle in Sitzung 2 (cas, Mac-RDP), kein Autologon. Peters Bedingung (Go 18:45): ist der Ordi-Hermes in
+dieser Sitzung → nicht abmelden. Daher erst nach Peters Go auf Karte #531 (Variante „Ablauf“):
+  a. Vorab (Ordi, Sitzung bleibt): Skript + geplante Aufgabe „einmalig“ als cas (läuft ohne Gateway weiter): CasMed sanft schließen
+     (Dialog → abbrechen, Ablauf endet ohne Abmelden), `logoff 2`; danach (Aufgabe als SYSTEM bzw. mit UNC \\casmed\casmed$ statt X:)
+     Tausch wie im Skript (umbenennen → .alt, neue EXE, SHA-Prüfung), lektor.json AUS, Protokoll nach W\tausch_ablauf.log.
+  b. Mac-Peer: `rdp_ordi.sh verbinden cas` (Bericht ergebnis_cas_autologin_neustart_f2_20261114.md) → Autostart: Gateway, Wächter,
+     KaiScribe, CAS-Anmeldung, Formatierer. Prüfen: Wächter-PID, KaiScribe 3.33.5, ein Lauf am 451898, Brücke ok.
+  c. Klappt b nicht: `-Schritt zurueck` (3.31.0), Wächter starten; geht auch das nicht bis 06:30: Peter (DM) eine Zeile.
+  Nur ordifrei (Mo ab 17:30, nie Mo 06:30–17:30). Danach Kanban #566/#567/#437/#527 fertig, #541 Morgenkontrolle (Punkt 5).
+
 **Nachtrag 29.11.2026 (kai-sonntag-kaiscribe-n1):** 3.33.0 enthält 3.32.0 (Lektor, Schalter AUS) und dazu #566/#567/#541/#437.
 Ist 3.33.0 abgenommen und als Release veröffentlicht (Folgejob `kai-sonntag-kaiscribe-n1-einspielen`, Teil A/B), dann direkt
 auf **3.33.0** tauschen: `-Tag 3.33.0 -Sha 268f5adec585ce138b17c48505f15d01abc3c81b3ba890339474e7785f2c0e3e`. Sonst wie unten 3.32.0.
