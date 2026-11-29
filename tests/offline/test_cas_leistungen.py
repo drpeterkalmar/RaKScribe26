@@ -396,7 +396,7 @@ prompts = []
 erg = pl.befund_aus_diktat(RH97, kontext(cv.CasHinweis([HWSMF, SCHULTERR], T), prompts))
 funk_block = erg.report.split("## Funktionsaufnahmen der Halswirbelsäule", 1)[-1]
 check("RH 97: Schulter + HWS in 2 Ebenen + Funktionsaufnahmen (eigener Abschnitt NACH der HWS, Normaltext ohne KI)",
-      titel_von(erg.report) == ["Schultergelenk rechts in 2 Ebenen", "Halswirbelsäule in 2 Ebenen",   # Seite laut CAS (Punkt 6)
+      titel_von(erg.report) == ["Schultergelenk rechts in 2 Ebenen", "HWS in 2 Ebenen",   # Seite laut CAS (Punkt 6); W47: HWS wie diktiert
                                 "Funktionsaufnahmen der Halswirbelsäule"]
       and erg.vorlagen == ["schultergelenk_in_2_ebenen", "halswirbelsäule_in_2_ebenen", FHWS]
       and "Regelrechte Stellung in maximaler Ante- und Retroflexion" in funk_block
@@ -431,7 +431,8 @@ for leist, diktat, soll, ki_funk in (
     funk_prompts = [p for p in prompts if f"<untersuchung>{T.get(FHWS)['display_name']}" in p
                     or f"<untersuchung>{T.get(FLWS)['display_name']}" in p]
     soll_titel = [T[k]["display_name"] for k in soll]
-    titel = [t.replace(" rechts", "") for t in titel_von(erg.report)]
+    # KaiScribe lernt W47 (lernen-w47-hws-titel): diktiertes „HWS“ → Titel „HWS in 2 Ebenen“ (zählt als Vorlagen-Titel)
+    titel = [t.replace(" rechts", "").replace("HWS in 2 Ebenen", "Halswirbelsäule in 2 Ebenen") for t in titel_von(erg.report)]
     hinweis_ok = (erg.cas_hinweise == ["HWS ap u. seitl. incl.Funktion laut CAS, nicht diktiert"]
                   if diktat.startswith("Schulter rechts: Omarthrose") else erg.cas_hinweise == [])
     check(f"Funktion: {leist[0]['kurz']} + „{diktat[:40]}…“ → {soll}", erg.vorlagen == soll and titel == soll_titel
@@ -573,13 +574,13 @@ app.transcript_text.text = "HWS: Steilstellung. Schulter rechts: Bursitis subacr
 app.befund_aus_text(kontrolle=True)
 bis_ruhe(app)
 check("Befund aus Text mit CAS: zwei Befunde (HWS Röntgen, Schulter Sono), zur Kontrolle, nichts eingefügt",
-      "## Halswirbelsäule in 2 Ebenen" in app.result_text.text and "## Sonographie des Schultergelenkes" in app.result_text.text
+      "## HWS in 2 Ebenen" in app.result_text.text and "## Sonographie des Schultergelenkes" in app.result_text.text   # W47: HWS wie diktiert
       and app._status_raw == "KONTROLLE" and S.AUFZ.tasten == [], app.result_text.text[:120])
 check("… Gen-Prompt bekam die CAS-Untersuchungen", LLM_PROMPTS and all("<cas_untersuchungen>" in p for p in LLM_PROMPTS))
 app.befund_fertig()
 check("EOL: an CAS, grüne Bestätigung mit Nummer und Titeln (Band sichtbar, CAS-Band weg)",
       antwort("x1").get("status") == "fertig" and app.bestaetigung_band.sichtbar and not app.cas_band.sichtbar
-      and app._bestaetigung_text == "✓  An CAS übergeben: 20261014003  ·  Halswirbelsäule in 2 Ebenen · Sonographie des "
+      and app._bestaetigung_text == "✓  An CAS übergeben: 20261014003  ·  HWS in 2 Ebenen · Sonographie des "
                                     "Schultergelenkes rechts" and app.bestaetigung_label.cget("text") == app._bestaetigung_text,
       getattr(app, "_bestaetigung_text", ""))
 

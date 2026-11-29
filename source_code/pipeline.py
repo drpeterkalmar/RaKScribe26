@@ -246,13 +246,13 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
                           and wahl.leistung.seite in ("rechts", "links") else "")
         out = re.sub(r"(?m)^## Beckenübersicht mit einseitiger Hüftprothese[^\n]*$",
                      "## Becken sowie Hüftgelenk in 2 Ebenen" + (f" {seite}" if seite else "") + " nach Hüft-TEP", out, count=1)
-    return _grundregeln(out, seg, ctx)
+    return _grundregeln(out, seg, ctx, ws_kurz=not normal)   # W47-Titel nur im KI-Weg (Bypass = Web)
 
 
-def _grundregeln(out, diktat, ctx):
+def _grundregeln(out, diktat, ctx, ws_kurz=True):
     """kaiscribe-georg-2011-n1 (Georg 20.11.2026): Befund nie mit „Im Übrigen/Ansonsten“, widersprechende Normalsätze zu
     diktierter/KI-Pathologie weg, KI-Hinweise nie im Ergebnis, SI-Gelenksarthrose, Wirbelsäule ohne K&L (Sync: pipeline.ts)."""
-    out, aend = br.grundregeln(out, diktat, ctx.templates)
+    out, aend = br.grundregeln(out, diktat, ctx.templates, ws_kurz=ws_kurz)
     if aend:
         ctx.log(f"[GRUNDREGEL] {len(aend)} Korrektur(en): " + " · ".join(a[:50] for a in aend))
     return out

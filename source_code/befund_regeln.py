@@ -1940,7 +1940,7 @@ def _seiten_rang(z):
     return 0 if sd == "rechts" else 2 if sd == "links" else 1
 
 
-def grundregeln(report, diktat="", templates=None):
+def grundregeln(report, diktat="", templates=None, ws_kurz=True):
     """→ (report, Änderungen). Siehe Kopf dieses Abschnitts."""
     if not report or "## " not in report:
         return report, []
@@ -1955,7 +1955,7 @@ def grundregeln(report, diktat="", templates=None):
     for i, z in enumerate(zeilen):
         m = _WS_KURZ_TITEL.match(z.strip())
         kurz = next((k for k, v in WS_KURZ.items() if m and v["lang"] == m.group(1)), None)
-        if kurz and WS_KURZ[kurz]["aktiv"] and re.search(r"(?<![a-zäöüß])" + kurz.lower() + r"(?![a-zäöüß])", dk) \
+        if ws_kurz and kurz and WS_KURZ[kurz]["aktiv"] and re.search(r"(?<![a-zäöüß])" + kurz.lower() + r"(?![a-zäöüß])", dk) \
                 and m.group(1).lower() not in dk:
             zeilen[i] = z.replace(m.group(1), kurz, 1)
             aend.append(f"Titel {kurz} wie diktiert")
