@@ -5965,6 +5965,23 @@ def sm_waechter_main(nachfolger=False):
                 log(m)
         except Exception:
             log_exception("[SM] Autostart Wächter")
+        # kai-sonntag-kaiscribe-n1 (#541): auch den Fenster-Starter nachziehen (sonst bleibt an PCs ohne Fenster-Start
+        # der alte Starter liegen, der den Wächter als „KaiScribe läuft“ zählt) und einmal das Fenster sichern.
+        try:
+            fenster = _bs.Autostart(USER_KEY_DIR, log=log)
+            m = _bs.waechter_starter_nachziehen(fenster, exe)
+            if m:
+                log(m)
+        except Exception:
+            log_exception("[AUTOSTART] Nachziehen (Wächter)")
+            return
+        time.sleep(_bs.FENSTER_NACH_WAECHTER_S)
+        try:
+            m = _bs.waechter_fenster_starten(fenster, exe, umgebung=_sme.kind_umgebung(os.environ))
+            if m:
+                log(m)
+        except Exception:
+            log_exception("[AUTOSTART] Fenster-Start (Wächter)")
     threading.Thread(target=autostart, daemon=True).start()
 
     root = tk.Tk()                                       # nur für die Warnung; selbst nie sichtbar

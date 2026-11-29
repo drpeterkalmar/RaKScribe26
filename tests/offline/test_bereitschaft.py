@@ -282,6 +282,56 @@ check("… Umstellung scheitert (Script Host gesperrt) → gemeldet, alte Verkn�
 ok, text = au5.entfernen()
 check("… Haken aus entfernt auch die alte RaKScribe.lnk", ok and not ALT_LNK.exists() and not au5.an(), text)
 
+# kai-sonntag-kaiscribe-n1 (#541, waechter-zaehlt-nicht-n2): nur der Wächter läuft (kein Fenster-Start seit dem Fix), der
+# alte Starter zählt den Wächter als „KaiScribe läuft“ → nach dem Wächter-Start steht der neue Starter da.
+DA = {X_EXE}
+au6 = bs.Autostart(str(DATEN), startup_ordner=str(STARTUP), ausfuehren=WshAttrappe(), wscript="w.exe",
+                   existiert=lambda p: p in DA, ordner_da=lambda o: True)
+check("Wächter allein, Fenster-Autostart aus → nichts nachgezogen, nichts angelegt",
+      bs.waechter_starter_nachziehen(au6, X_EXE) is None and not (DATEN / "warte_auf_x.vbs").exists()
+      and not au6.an())
+au6.einrichten(X_EXE)
+alt_starter = bs.starter_vbs(X_EXE).replace('If InStr(zeile, "--sm-waechter") = 0 Then', "If True Then")
+check("(Attrappe alter Starter zählt den Wächter mit)", alt_starter != bs.starter_vbs(X_EXE))
+bs.vbs_schreiben(str(DATEN / "warte_auf_x.vbs"), alt_starter)
+m = bs.waechter_starter_nachziehen(au6, X_EXE)
+check("Wächter allein, alter Starter → nach dem Wächter-Start steht der neue Starter da (Protokoll „(Wächter)“)",
+      m and "Vorlage" in m and m.endswith("(Wächter)")
+      and bs.vbs_lesen(str(DATEN / "warte_auf_x.vbs")) == bs.starter_vbs(X_EXE), str(m))
+check("… zweiter Wächter-Start: nichts mehr zu tun", bs.waechter_starter_nachziehen(au6, X_EXE) is None)
+check("… ohne EXE-Pfad (Quelltext): nichts", bs.waechter_starter_nachziehen(au6, None) is None)
+
+starts = []
+def _popen(befehl, **kw):
+    starts.append((befehl, kw))
+check("Fenster-Start nach dem Wächter: Fenster läuft schon (Mutex da) → nichts",
+      bs.waechter_fenster_starten(au6, X_EXE, laeuft=lambda: True, popen=_popen) is None and starts == [])
+check("… unbekannt (kein Windows) → nichts",
+      bs.waechter_fenster_starten(au6, X_EXE, laeuft=lambda: None, popen=_popen) is None and starts == [])
+m = bs.waechter_fenster_starten(au6, X_EXE, laeuft=lambda: False, popen=_popen, umgebung={"A": "1"})
+check("… kein Fenster, Autostart an → EXE --minimiert gestartet (Ziel des Starters, losgelöst, Umgebung übergeben)",
+      m and "minimiert gestartet" in m and len(starts) == 1 and starts[0][0] == [X_EXE, "--minimiert"]
+      and starts[0][1]["env"] == {"A": "1"} and starts[0][1]["stdin"] == subprocess.DEVNULL, str((m, starts)))
+DA.clear()
+m = bs.waechter_fenster_starten(au6, X_EXE, laeuft=lambda: False, popen=_popen)
+check("… EXE nicht erreichbar (X: weg) → nichts gestartet, gemeldet", m and "nicht erreichbar" in m and len(starts) == 1,
+      str(m))
+DA.add(X_EXE)
+def _popen_kaputt(befehl, **kw):
+    raise OSError("verweigert")
+m = bs.waechter_fenster_starten(au6, X_EXE, laeuft=lambda: False, popen=_popen_kaputt)
+check("… Start scheitert → gemeldet, kein Absturz", m and "gescheitert" in m, str(m))
+au6.entfernen()
+check("… Fenster-Autostart aus → nie ein Fenster vom Wächter",
+      bs.waechter_fenster_starten(au6, X_EXE, laeuft=lambda: False, popen=_popen) is None and len(starts) == 1)
+check("Fenster-Mutex abfragen außerhalb von Windows: unbekannt (None), legt nichts an", bs.fenster_laeuft() is None)
+_wm = (ROOT_SRC := pathlib.Path(__file__).resolve().parents[2] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
+_wm = _wm[_wm.index("def sm_waechter_main("):_wm.index("def main():")]
+check("sm_waechter_main: nach WaechterAutostart.sichern auch Fenster-Starter nachziehen, dann nach 120 s Fenster sichern",
+      _wm.index("WaechterAutostart(USER_KEY_DIR") < _wm.index("_bs.waechter_starter_nachziehen(fenster, exe)")
+      < _wm.index("time.sleep(_bs.FENSTER_NACH_WAECHTER_S)") < _wm.index("_bs.waechter_fenster_starten(fenster, exe")
+      and "[AUTOSTART] Nachziehen (Wächter)" in _wm and bs.FENSTER_NACH_WAECHTER_S == 120)
+
 check("Einzelinstanz außerhalb von Windows: immer erste Instanz", bs.einzelinstanz_sichern() is True)
 SIG = TMP / "localappdata" / "RaKScribe"
 uhr = [1000.0]

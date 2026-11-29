@@ -576,6 +576,68 @@ class WaechterAutostart:
             _weg(p)
 
 
+# ── kai-sonntag-kaiscribe-n1 (#541, Fix waechter-zaehlt-nicht-n2): der Wächter hält auch den FENSTER-Starter auf Stand ──
+# Befund 25.11. (Morgenkontrolle): der korrigierte Starter (ab 3.25.1 zählt --sm-waechter nicht als „KaiScribe läuft“)
+# wurde nur vom Fenster geschrieben (RaKScribe.py _autostart_nachziehen). An PCs, an denen seit dem Fix nur der Wächter
+# lief (CASWS10: letzter Fenster-Start 23.11. 17:33), blieb der alte Starter liegen → er sah den Wächter, startete nie
+# ein Fenster. Darum zieht jetzt auch der Wächter beim Start nach und startet – einmal, nach FENSTER_NACH_WAECHTER_S –
+# das Fenster minimiert, wenn der Fenster-Autostart an ist und in dieser Sitzung kein Fenster läuft (Mutex fehlt).
+# Das ist dieselbe Regel wie im Starter; der Mutex verhindert ein zweites Fenster (ein Doppelstart endet still).
+FENSTER_NACH_WAECHTER_S = 120
+
+
+def fenster_laeuft(name=MUTEX):
+    """Läuft in dieser Windows-Sitzung ein KaiScribe-Fenster (Mutex vorhanden)? Außerhalb von Windows: None (unbekannt).
+    Fragt nur ab, legt den Mutex nie an (sonst könnte das Fenster danach nicht starten)."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    except (ImportError, AttributeError, OSError):
+        return None
+    k32.OpenMutexW.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.LPCWSTR]
+    k32.OpenMutexW.restype = wintypes.HANDLE
+    k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    h = k32.OpenMutexW(0x00100000, False, name)    # SYNCHRONIZE
+    if h:
+        k32.CloseHandle(h)
+        return True
+    return False
+
+
+def waechter_starter_nachziehen(autostart, exe):
+    """Wächter-Start: Fenster-Starter auf die aktuelle Vorlage bringen – nur wenn der Fenster-Autostart an ist (der
+    Haken wird nie vom Wächter gesetzt). → Text fürs Protokoll oder None."""
+    if not exe or not autostart.an():
+        return None
+    m = autostart.nachziehen(exe)
+    return f"{m} (Wächter)" if m else None
+
+
+def waechter_fenster_starten(autostart, exe, laeuft=fenster_laeuft, popen=None, umgebung=None):
+    """Einmal nach dem Wächter-Start: Autostart an, kein Fenster in dieser Sitzung → EXE --minimiert starten (dieselbe
+    EXE, auf die der Starter wartet). Unbekannt (kein Windows), Autostart aus oder EXE nicht erreichbar → nichts.
+    → Text fürs Protokoll oder None."""
+    if not exe or not autostart.an():
+        return None
+    if laeuft() is not False:
+        return None
+    ziel = autostart.ziel() or exe
+    if not autostart.existiert(ziel):
+        return f"[AUTOSTART] Wächter: kein Fenster, aber {ziel} nicht erreichbar – nichts gestartet"
+    import subprocess
+    popen = popen or subprocess.Popen
+    flags = 0
+    for n in ("DETACHED_PROCESS", "CREATE_NEW_PROCESS_GROUP"):
+        flags |= getattr(subprocess, n, 0)
+    try:
+        popen([ziel, MINIMIERT], creationflags=flags, close_fds=True, cwd=ntpath.dirname(ziel) or None,
+              env=umgebung, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, ValueError) as e:
+        return f"[AUTOSTART] Wächter: Fenster-Start gescheitert ({type(e).__name__}: {e})"
+    return f"[AUTOSTART] Wächter: kein KaiScribe-Fenster in dieser Sitzung → minimiert gestartet ({ziel})"
+
+
 # ── Einzelinstanz ──────────────────────────────────────────────────────────────────────────────────────────────────────
 _MUTEX = []
 
