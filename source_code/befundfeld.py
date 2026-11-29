@@ -653,6 +653,10 @@ def kl_nach_ersetzen(text, von, bis, cursor=None, ersetzt=""):
             continue
         gesehen = set()
         ba, be = b["befund"]
+        # 3.33.3 (Abnahme 29.11., E2E m1): Schrieb die KI selbst einen weiteren Standardsatz eines anderen Grads (hier Grad 2 zu
+        # „Beginnende“ Grad 1), blieb er neben dem neuen stehen. Ein Standardsatz, dessen Grad keine Klammer im Ergebnis dieses
+        # Teils mehr nennt, ist verwaist → weg. Nur wenn dieser Nachlauf überhaupt einen Grad gewechselt hat.
+        klammer_grade = {m2.group(1) for i in range(a, e) for m2 in _KL_KLAMMER_FELD.finditer(zeilen[i])}
         for i in range(ba, be):
             z = zeilen[i]
             behalten, geaendert = [], False
@@ -665,6 +669,10 @@ def kl_nach_ersetzen(text, von, bis, cursor=None, ersetzt=""):
                         satz = _kl_satz(wechsel[g], vor)
                         geaendert = True
                         aend.append(f"K&L-Standardsatz Grad {g} → {wechsel[g]}")
+                    if wechsel and klammer_grade and str(g) not in klammer_grade and g not in wechsel:
+                        geaendert = True
+                        aend.append(f"verwaister K&L-Standardsatz Grad {g} entfernt")
+                        continue
                     schluessel = br.vorlage_normalisieren(satz)
                     if schluessel in gesehen:
                         geaendert = True

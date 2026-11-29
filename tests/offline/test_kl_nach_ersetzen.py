@@ -60,6 +60,20 @@ bef = neu.split("## Befund")[1].split("## Ergebnis")[0]
 check("E4b: K&L-Standardsatz stand zweimal → einmal, auf Grad 3", bef.count("Osteophyt") == 1 and f"Medial {klein(K3)}" in bef
       and "(Arthrose Grad 3 nach" in neu, neu)
 
+# Abnahme 29.11. (E2E m1): KI schrieb zu „Beginnende“ (Grad 1) zusätzlich den Grad-2-Satz → nach „Mäßige“ bleibt er verwaist
+VERWAIST = befund(f" Medial {klein(K2)}", "Beginnende Gonarthrose rechts medial (Arthrose Grad 1 nach Kellgren & Lawrence).")
+t, von, bis = ersetzen(VERWAIST, "Beginnende Gonarthrose", "Mäßige Gonarthrose")
+neu_t, cur, aend = bf.kl_nach_ersetzen(t, von, bis, ersetzt="Beginnende Gonarthrose")
+bef = neu_t.split("## Befund")[1].split("## Ergebnis")[0]
+check("E2E m1: Grad-2-Satz der KI neben dem Grad-3-Satz → verwaist, entfernt; genau ein K&L-Standardsatz (Grad 3)",
+      bef.count("Osteophyt") == 1 and K2[:-1].lower() not in bef.lower() and f"Medial {klein(K3)}" in bef
+      and "(Arthrose Grad 3 nach" in neu_t, neu_t)
+GEGEN = befund(f" Medial {klein(K2)}", "Mäßige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence).\n"
+               "Geringe Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).")
+t, von, bis = ersetzen(GEGEN, "Mäßige Gonarthrose", "Hochgradige Gonarthrose")
+check("Grad 2 wird im Ergebnis noch genannt → Grad-2-Satz bleibt",
+      K2[:-1].lower() in bf.kl_nach_ersetzen(t, von, bis, ersetzt="Mäßige Gonarthrose")[0].lower())
+
 # Markierung nahm die Klammer mit („Beginnende Gonarthrose rechts medial (Arthrose Grad 1 …).“ ganz markiert)
 GANZ = "Beginnende Gonarthrose rechts medial (Arthrose Grad 1 nach Kellgren & Lawrence)."
 t, von, bis = ersetzen(ALT, GANZ, "Mäßige Gonarthrose rechts medial.")
