@@ -4,7 +4,7 @@ Gebaut und getestet am Hetzner-Server. An Büro-PC, Befund-PCs, CAS und X: wurde
 Gelesen wurde nur auf der Automaten-VM: die Lern-Vorschläge, einmal und ohne Last.
 Version **3.33.0** auf main (`a0a0f6c`). Test-Build `test-46234555092` (Vorabversion): `KaiScribe.exe` 56.895.617 B, sha256
 `268f5adec585ce138b17c48505f15d01abc3c81b3ba890339474e7785f2c0e3e`. GitHub: Tests grün, Build Windows EXE grün, Web-Deploy grün.
-Der Windows-UI-Test lief bei Berichtsschluss noch (Lauf 46234689237); Teil 2 prüft ihn vor der Abnahme.
+Windows-UI-Test (EXE) für 3.33.0 ebenfalls **grün** (Lauf 46234689237).
 Einspielen, Abnahme an 451898, Release und Tausch macht Teil 2: `FOLGEJOB-KAI-SONNTAG-KAISCRIBE-N1-EINSPIELEN.md`.
 
 ## 1. #566 Kombibefund Becken + Hüfte: KI liefert manchmal zwei Titel

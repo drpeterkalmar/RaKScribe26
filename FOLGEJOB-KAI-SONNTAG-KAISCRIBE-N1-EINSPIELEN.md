@@ -2,8 +2,8 @@
 
 Bericht Teil 1: `BERICHT-KAI-SONNTAG-KAISCRIBE-N1.md`. Code auf main `a0a0f6c` (v3.33.0, enthält 3.32.0 Lektor mit Schalter AUS
 und alles davor). Test-Build (Vorabversion) **test-46234555092**: `KaiScribe.exe` 56.895.617 B, sha256
-`268f5adec585ce138b17c48505f15d01abc3c81b3ba890339474e7785f2c0e3e`. Tests + Build grün; Windows-UI-Test lief bei Teil-1-Ende
-noch (Lauf 46234689237) → zuerst prüfen (Werkzeug `~/cj/work/kai-sonntag-kaiscribe-n1/ghruns.py a0a0f6c…`).
+`268f5adec585ce138b17c48505f15d01abc3c81b3ba890339474e7785f2c0e3e`. Tests, Build und Windows-UI-Test (Lauf 46234689237) grün
+(Werkzeuge `~/cj/work/kai-sonntag-kaiscribe-n1/ghruns.py <sha>`, `ghrel.py`).
 
 ## Regeln (Auftrag Peter 29.11.2026)
 - Ordifreie Fenster: jetzt bis Mo 30.11. 06:30, dann Mo 17:30 bis Di 01.12. 06:30. Büro-PC nie Mo 06:30–09:30.
