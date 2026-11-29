@@ -383,7 +383,8 @@ def anzeige_hinweise(bausteine):
     for b in bausteine:
         hs = [h if h.lower().startswith((b.name.lower(), (b.modul_name or "-").lower())) else f"{b.name}: {h}"
               for h in b.hinweise]
-        if b.modul == "squirrel":          # 20.11.2026: Metall, Verlauf nicht zuordenbar, Konvexität fehlt = rote Prüfzeile
+        if b.modul in ("squirrel", "hippo"):   # 20.11.2026: Metall, Verlauf nicht zuordenbar, Konvexität fehlt = rote Prüfzeile;
+            # HIPPO (Kanban #527, 29.11.2026, Abholer ≥ 1.3.17): BLD-Seite am Bild prüfen, Prothese, Ganzbein ebenso rot
             hs = [f"⚠ {h}" if "prüfen" in h and not h.startswith("⚠") else h for h in hs]
         elif b.modul == "frog":            # 3.20.1 (Georg 20.11., RH 30; Abholer 1.3.15): Widerspruch der Winkel bzw. Messwerte
             hs = [f"⚠ {h}" if FROG_KI_BILD in h and not h.startswith("⚠") else h for h in hs]   # ohne Diagnose = rot

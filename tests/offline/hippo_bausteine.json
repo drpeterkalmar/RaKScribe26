@@ -28,14 +28,16 @@
     "Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes. Coxa valga beidseits.",
     "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 7 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 1 mm, links kürzer.",
+     "Beinlängendifferenz von 1 mm.",
      "Der LCE-Winkel beträgt rechts 23° und links 22°.",
      "Der AI-Winkel beträgt rechts 13°.",
      "Der CCD-Winkel beträgt rechts 145° und links 146°."
@@ -43,7 +45,8 @@
     "ergebnis": "Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes. Coxa valga beidseits.",
     "schluss": "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 45
   }
@@ -76,19 +79,22 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 2 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 1 mm, rechts kürzer."
+     "Beinlängendifferenz von 1 mm."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 20
   }
@@ -109,6 +115,7 @@
     "links"
    ],
    "befundteil": [
+    "Becken a.p.:",
     "LCE-Winkel nach Wiberg rechts 23,3° (IB Lab HIPPO).",
     "CCD-Winkel rechts 130,9° (IB Lab HIPPO).",
     "Pfannendachwinkel nach Tönnis (Acetabulumindex) rechts 8,3° (IB Lab HIPPO).",
@@ -121,7 +128,9 @@
     "LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
    "hinweise": [
-    "IB Lab HIPPO links: Hüftprothese – Winkel dieser Seite nicht im Text, bitte prüfen."
+    "IB Lab HIPPO links: Werte aus 2 Aufnahmen derselben Seite – die Becken-Aufnahme gilt.",
+    "IB Lab HIPPO links: Hüftprothese – Winkel dieser Seite nicht im Text, bitte prüfen.",
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
    ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
@@ -129,13 +138,14 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 4 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 6 mm, links kürzer.",
+     "Beinlängendifferenz von 6 mm.",
      "Der LCE-Winkel beträgt rechts 23°."
     ],
     "ergebnis": "Grenzwertige Überdachung des rechten Hüftkopfes.",
     "schluss": "LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 74
   }
@@ -167,22 +177,28 @@
    ],
    "ergebnis": [
     "Coxa valga rechts.",
+    "Beinlängendifferenz von 11 mm.",
     "CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, links tieferstehend.",
-     "Beinlängendifferenz von 11 mm, rechts kürzer.",
+     "Beinlängendifferenz von 11 mm.",
      "Der CCD-Winkel beträgt rechts 141°."
     ],
     "ergebnis": "Coxa valga rechts.",
     "schluss": "CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": [
+     "Beinlängendifferenz von 11 mm."
+    ]
    },
    "alter": 46
   }
@@ -216,20 +232,23 @@
     "Vermehrte Überdachung des rechten Hüftkopfes.",
     "AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 6 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 2 mm, links kürzer.",
+     "Beinlängendifferenz von 2 mm.",
      "Der AI-Winkel beträgt rechts −2°."
     ],
     "ergebnis": "Vermehrte Überdachung des rechten Hüftkopfes.",
     "schluss": "AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 26
   }
@@ -262,19 +281,22 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 4 mm, rechts kürzer."
+     "Beinlängendifferenz von 4 mm."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 52
   }
@@ -313,7 +335,8 @@
     "ergebnis": "Vermehrte Überdachung des linken Hüftkopfes.",
     "schluss": "AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": false
+    "becken": false,
+    "ergebnis_becken": []
    },
    "alter": 89
   }
@@ -406,19 +429,22 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 9 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 3 mm, links kürzer."
+     "Beinlängendifferenz von 3 mm."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 68
   }
@@ -504,21 +530,24 @@
     "Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes.",
     "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 2 mm, links kürzer.",
+     "Beinlängendifferenz von 2 mm.",
      "Der LCE-Winkel beträgt rechts 21° und links 21°.",
      "Der AI-Winkel beträgt rechts 13°."
     ],
     "ergebnis": "Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes.",
     "schluss": "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 16
   }
@@ -551,19 +580,22 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 4 mm, links tieferstehend.",
-     "Beinlängendifferenz von 3 mm, rechts kürzer."
+     "Beinlängendifferenz von 3 mm."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 68
   }
@@ -596,14 +628,16 @@
    "ergebnis": [
     "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 2 mm, rechts kürzer.",
+     "Beinlängendifferenz von 2 mm.",
      "Der LCE-Winkel beträgt rechts 18° und links 17°.",
      "Der AI-Winkel beträgt rechts 13° und links 15°.",
      "Der CCD-Winkel beträgt rechts 148° und links 160°."
@@ -611,7 +645,8 @@
     "ergebnis": "",
     "schluss": "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": true,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 7
   }
@@ -644,19 +679,22 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [],
+   "hinweise": [
+    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+   ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, links tieferstehend.",
-     "Beinlängendifferenz von 1 mm, rechts kürzer."
+     "Beinlängendifferenz von 1 mm."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
     "kind": false,
-    "becken": true
+    "becken": true,
+    "ergebnis_becken": []
    },
    "alter": 49
   }
