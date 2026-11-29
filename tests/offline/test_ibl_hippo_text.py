@@ -57,17 +57,18 @@ check("Fall 61: kein Ergebnispunkt aus HIPPO – Normal-Ergebnis bleibt, Schluss
       e.report.endswith("## Ergebnis\nRegelrechte Darstellung des Beckens.\n" + ENDE), e.report)
 check("Fall 61: keine Prüfzeile, keine Messzeile", not e.hinweise and "(IB Lab HIPPO)" not in e.report, e.hinweise)
 
-# ── Kanban #527 (29.11.2026, Abholer ≥ 1.3.17, hippo-bld-seite-n1): BLD ohne Seite + rote Prüfzeile in der Anzeige ──
-BLD_PZ = "⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-check("Fall 61: BLD-Prüfzeile des Abholers rot (⚠) in der Anzeige", BLD_PZ in I.anzeige_hinweise(B61),
-      I.anzeige_hinweise(B61))
-check("Alle Fälle: kein „rechts/links kürzer“ mehr (Seite vorläufig aus, Abholer bld_seite = aus)",
+# ── Kanban #527 (29.11.2026, Abholer 1.3.21, Peter 29.11.): BLD ohne Seite UND ohne Prüfzeile ──
+BLD_PZ = "Seite am Bild prüfen"
+check("Alle Fälle: keine BLD-Prüfzeile „Seite am Bild prüfen“ in der Anzeige (Peter 29.11.: „Seite prüfen bringt uns nix, "
+      "weil wir es auch nicht checken.“)",
+      not [(f["nr"], h) for f in FAELLE for h in I.anzeige_hinweise(baustein(f["nr"])) if BLD_PZ in h])
+check("Fall 61: BLD steht weiter ohne Seite im Satz, keine Prüfzeile", not I.anzeige_hinweise(B61)
+      or not any(BLD_PZ in h for h in I.anzeige_hinweise(B61)), I.anzeige_hinweise(B61))
+check("Alle Fälle: kein „rechts/links kürzer“ (Seite aus, Abholer bld_seite = aus)",
       not [s for f in FAELLE for s in (f["baustein"].get("befundtext") or {}).get("saetze", []) + (
           f["baustein"].get("befundtext") or {}).get("ergebnis_becken", []) if "kürzer" in s])
-check("Fälle mit BLD: Prüfzeile rot, sonst ohne", all(
-    (BLD_PZ in I.anzeige_hinweise(baustein(f["nr"]))) == any(
-        s.startswith("Beinlängendifferenz") for s in (f["baustein"].get("befundtext") or {}).get("saetze", []))
-    for f in FAELLE), [(f["nr"], I.anzeige_hinweise(baustein(f["nr"]))) for f in FAELLE])
+check("Fälle mit BLD: Satz „Beinlängendifferenz von … mm.“ bleibt", any(
+    s.startswith("Beinlängendifferenz") for f in FAELLE for s in (f["baustein"].get("befundtext") or {}).get("saetze", [])))
 _h54 = I.anzeige_hinweise(baustein(54))
 check("Fall 54: Prothesen-Prüfzeile rot, Hinweis ohne „prüfen“ (2 Aufnahmen) bleibt schwarz",
       any(h.startswith("⚠ ") and "Hüftprothese" in h for h in _h54)

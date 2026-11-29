@@ -28,9 +28,7 @@
     "Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes. Coxa valga beidseits.",
     "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -79,9 +77,7 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -129,8 +125,7 @@
    ],
    "hinweise": [
     "IB Lab HIPPO links: Werte aus 2 Aufnahmen derselben Seite – die Becken-Aufnahme gilt.",
-    "IB Lab HIPPO links: Hüftprothese – Winkel dieser Seite nicht im Text, bitte prüfen.",
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
+    "IB Lab HIPPO links: Hüftprothese – Winkel dieser Seite nicht im Text, bitte prüfen."
    ],
    "nicht_zugeordnet": [],
    "vorwerte": [],
@@ -180,9 +175,7 @@
     "Beinlängendifferenz von 11 mm.",
     "CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -232,9 +225,7 @@
     "Vermehrte Überdachung des rechten Hüftkopfes.",
     "AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -281,9 +272,7 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -429,9 +418,7 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -530,9 +517,7 @@
     "Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes.",
     "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -580,9 +565,7 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -628,9 +611,7 @@
    "ergebnis": [
     "LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {
@@ -679,9 +660,7 @@
    "ergebnis": [
     "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
-   "hinweise": [
-    "IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger)."
-   ],
+   "hinweise": [],
    "nicht_zugeordnet": [],
    "vorwerte": [],
    "befundtext": {

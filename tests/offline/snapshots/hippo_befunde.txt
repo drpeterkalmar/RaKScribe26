@@ -7,7 +7,7 @@ Geringer Beckenschiefstand von 7 mm, rechts tieferstehend. Beinlängendifferenz 
 ## Ergebnis
 Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes. Coxa valga beidseits.
 LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.“ widerspricht IB Lab – bitte prüfen | HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt | ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.“ widerspricht IB Lab – bitte prüfen | HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt
 
 ### Fall 53 (18.11., beckenübersicht_stehend)
 ## Beckenübersicht stehend
@@ -18,7 +18,7 @@ Geringer Beckenschiefstand von 2 mm, rechts tieferstehend. Beinlängendifferenz 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
 Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: 
 
 ### Fall 54 (18.11., beckenübersicht_mit_einseitiger_hüftprothese)
 ## Beckenübersicht mit einseitiger Hüftprothese
@@ -35,7 +35,7 @@ Weichteile: Keine pathologischen Verkalkungen.
 1. Grenzwertige Überdachung des rechten Hüftkopfes.
 2. Regelrechte Lage der Hüftprothese ohne Lockerungszeichen.
 LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: IB Lab HIPPO links: Werte aus 2 Aufnahmen derselben Seite – die Becken-Aufnahme gilt. | ⚠ IB Lab HIPPO links: Hüftprothese – Winkel dieser Seite nicht im Text, bitte prüfen. | ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: IB Lab HIPPO links: Werte aus 2 Aufnahmen derselben Seite – die Becken-Aufnahme gilt. | ⚠ IB Lab HIPPO links: Hüftprothese – Winkel dieser Seite nicht im Text, bitte prüfen.
 
 ### Fall 55 (18.11., beckenübersicht_stehend)
 ## Beckenübersicht stehend
@@ -47,7 +47,7 @@ Geringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz v
 1. Coxa valga rechts.
 2. Beinlängendifferenz von 11 mm.
 CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt | ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt
 
 ### Fall 56 (18.11., beckenübersicht_stehend)
 ## Beckenübersicht stehend
@@ -58,7 +58,7 @@ Geringer Beckenschiefstand von 6 mm, rechts tieferstehend. Beinlängendifferenz 
 ## Ergebnis
 Vermehrte Überdachung des rechten Hüftkopfes.
 AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.“ widerspricht IB Lab – bitte prüfen | HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt | ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.“ widerspricht IB Lab – bitte prüfen | HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt
 
 ### Fall 57 (18.11., beckenübersicht_stehend)
 ## Beckenübersicht stehend
@@ -69,7 +69,7 @@ Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
 Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: 
 
 ### Fall 58 (18.11., hüftgelenk_in_2_ebenen)
 ## Hüftgelenk in 2 Ebenen
@@ -111,7 +111,7 @@ Geringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
 Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: 
 
 ### Fall 62 (18.11., hüftgelenk_in_2_ebenen)
 ## Hüftgelenk in 2 Ebenen
@@ -142,7 +142,7 @@ Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz 
 ## Ergebnis
 Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes.
 LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.“ widerspricht IB Lab – bitte prüfen | HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt | ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.“ widerspricht IB Lab – bitte prüfen | HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt
 
 ### Fall 65 (18.11., beckenübersicht_stehend)
 ## Beckenübersicht stehend
@@ -153,7 +153,7 @@ Geringer Beckenschiefstand von 4 mm, links tieferstehend. Beinlängendifferenz v
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
 Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: 
 
 ### Fall 66 (18.11., beckenübersicht_stehend)
 ## Beckenübersicht stehend
@@ -164,7 +164,7 @@ Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
 LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: 
 
 ### Fall 67 (18.11., beckenübersicht_stehend)
 ## Beckenübersicht stehend
@@ -175,4 +175,4 @@ Geringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz v
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
 Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
-Hinweise: ⚠ IB Lab HIPPO-Beinlängendifferenz: Seite am Bild prüfen (Trochanter minor tiefer = länger).
+Hinweise: 
