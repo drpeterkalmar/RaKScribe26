@@ -74,6 +74,26 @@ t, von, bis = ersetzen(GEGEN, "Mäßige Gonarthrose", "Hochgradige Gonarthrose")
 check("Grad 2 wird im Ergebnis noch genannt → Grad-2-Satz bleibt",
       K2[:-1].lower() in bf.kl_nach_ersetzen(t, von, bis, ersetzt="Mäßige Gonarthrose")[0].lower())
 
+# kai-sonntag-kaiscribe-n2 (Abnahme 29.11. A1, M1/M3, 3.33.4): Lage HINTER dem Standardsatz („… Gelenksspaltverschmälerung
+# medial.“) → wurde nicht umgestellt, Grad-1-Satz blieb neben Klammer Grad 3/4 stehen. Befund wörtlich aus A1 M1 (synthetisch).
+A1M1 = ("## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Stellung der dargestellten Skelettabschnitte. Patella in regelrechter "
+        "Position. Mineralgehalt und Knochenstruktur sind regelrecht. Kleine Osteophyten am medialen Tibiaplateau. Ansonsten glatte "
+        "und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe "
+        "Osteophytenbildung, fragliche Gelenksspaltverschmälerung medial. Ansonsten sind die Gelenkflächen normal geformt und "
+        "kongruent. Lateral normal weiter Gelenkspalt. Kein Hinweis auf freie Gelenkkörper.\n\n## Ergebnis\n"
+        "Beginnende Gonarthrose rechts medial (Arthrose Grad 1 nach Kellgren & Lawrence).")
+for adj, g, satz in (("Geringe", 2, K2), ("Mäßige", 3, K3), ("Hochgradige", 4, K4)):
+    t, von, bis = ersetzen(A1M1, "Beginnende Gonarthrose", f"{adj} Gonarthrose")
+    neu, cur, aend = bf.kl_nach_ersetzen(t, von, bis, ersetzt="Beginnende Gonarthrose")
+    bef = neu.split("## Befund")[1].split("## Ergebnis")[0]
+    check(f"A1 M1: „… Gelenksspaltverschmälerung medial.“ + „{adj}“ → Standardsatz Grad {g} mit „medial“ hinten, Grad-1-Satz weg",
+          satz[:-1] + " medial." in bef and K1[:-1] not in bef and f"(Arthrose Grad {g} nach" in neu
+          and "Kleine Osteophyten am medialen Tibiaplateau." in bef and "Lateral normal weiter Gelenkspalt." in bef,
+          neu + "\n" + str(aend))
+for gegen in ("Geringe Osteophytenbildung, fragliche Gelenksspaltverschmälerung und Erguss.",
+              "Geringe Osteophytenbildung, fragliche Gelenksspaltverschmälerung bei Zustand nach Meniskusoperation."):
+    check(f"kein Tabellensatz mit Inhalt dahinter: {gegen[:60]}…", bf._kl_tabellensatz(gegen) is None)
+
 # Markierung nahm die Klammer mit („Beginnende Gonarthrose rechts medial (Arthrose Grad 1 …).“ ganz markiert)
 GANZ = "Beginnende Gonarthrose rechts medial (Arthrose Grad 1 nach Kellgren & Lawrence)."
 t, von, bis = ersetzen(ALT, GANZ, "Mäßige Gonarthrose rechts medial.")

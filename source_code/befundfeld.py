@@ -590,22 +590,35 @@ def _doppelte_punkte_weg(teil, andere):
 _KL_KLAMMER_FELD = re.compile(r"\(\s*(?:Arthrose\s+)?Grad\s+([0-4])\s+nach\s+Kellgren(?:\s*(?:&|und)\s*Lawrence)?\s*\)", re.I)
 
 
+# kai-sonntag-kaiscribe-n2 (Abnahme 29.11. A1, M1/M3): die KI stellt die Lage auch HINTER den Standardsatz („Geringe
+# Osteophytenbildung, fragliche Gelenksspaltverschmälerung medial.“) – höchstens drei Lage-Wörter, sonst kein Tabellensatz
+_KL_NACHSATZ = re.compile(r"(?:\s*,?\s*(?:medial|lateral|medialseitig|lateralseitig|femorotibial|femoropatellar|retropatellar"
+                          r"|beidseits|rechts|links|betont|im|am|medialen|lateralen|kompartiment|gelenkspalt))*\s*\.?", re.I)
+
+
 def _kl_tabellensatz(satz):
-    """Satz → (Grad, Vorsatz) wenn er ein K&L-Standardsatz ist („Medial geringe Osteophytenbildung, …“), sonst None."""
+    """Satz → (Grad, Vorsatz, Nachsatz) wenn er ein K&L-Standardsatz ist („Medial geringe Osteophytenbildung, …“,
+    „… Gelenksspaltverschmälerung medial.“), sonst None."""
     s = satz.strip()
     for g in sorted(br.KL_TABELLE, key=lambda k: -len(br.KL_TABELLE[k])):
         if not g:
             continue
         kern = br.KL_TABELLE[g][:-1]
         i = s.lower().find(kern.lower())
-        if i >= 0 and s[i + len(kern):].strip() in ("", ".") and len(s[:i].split()) <= 2:
-            return g, s[:i]
+        if i < 0 or len(s[:i].split()) > 2:
+            continue
+        rest = s[i + len(kern):]
+        if rest.strip() in ("", "."):
+            return g, s[:i], ""
+        if _KL_NACHSATZ.fullmatch(rest) and len(rest.split()) <= 3:
+            return g, s[:i], rest.rstrip().rstrip(".").rstrip()
     return None
 
 
-def _kl_satz(g, vorsatz):
+def _kl_satz(g, vorsatz, nachsatz=""):
     t = br.KL_TABELLE[g]
-    return (vorsatz + t[:1].lower() + t[1:]) if vorsatz.strip() else t
+    t = (vorsatz + t[:1].lower() + t[1:]) if vorsatz.strip() else t
+    return (t[:-1] + nachsatz + ".") if nachsatz else t
 
 
 def kl_nach_ersetzen(text, von, bis, cursor=None, ersetzt=""):
@@ -664,9 +677,9 @@ def kl_nach_ersetzen(text, von, bis, cursor=None, ersetzt=""):
                 satz = z[sa:se].strip()
                 kl = _kl_tabellensatz(satz)
                 if kl:
-                    g, vor = kl
+                    g, vor, nach = kl
                     if g in wechsel:
-                        satz = _kl_satz(wechsel[g], vor)
+                        satz = _kl_satz(wechsel[g], vor, nach)
                         geaendert = True
                         aend.append(f"K&L-Standardsatz Grad {g} → {wechsel[g]}")
                     if wechsel and klammer_grade and str(g) not in klammer_grade and g not in wechsel:
