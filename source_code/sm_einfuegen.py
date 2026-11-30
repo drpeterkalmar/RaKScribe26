@@ -160,8 +160,10 @@ NACH_MAX_S = 900           # … bis 15 min nach dem Öffnen
 _V_SCHLUESSEL = re.compile(r"^senf:v(\d+)$")
 
 
-def senf_zeilen(d, ibl_an=False):
+def senf_zeilen(d, ibl_an=False, leistungen=None):
     """Ablage-Inhalt (dict) → ("fertig", [Zeilen fürs Diktat]) | ("warten", []) | ("nichts", []).
+    kaiscribe-senf-titel-n1 (Peter 30.11.2026): vor den Zeilen jeder Untersuchung genau eine Titelzeile
+    „[SENF] LWS und Hüfte:“, unauffällig „[SENF] LWS: unauffällig“ (Untersuchung unbekannt: „[SENF] unauffällig“).
     Nur „fertig“ ergibt Text; solange weitere Serien laufen, wird gewartet. Abgleich mit IB Lab/Vara (Eintrag a_…):
     bei „unauffällig“ kommen dessen Zeilen nach „[SENF] unauffällig“. Zeilen „IB Lab: …“ NIE, wenn SM_IBL für den
     Benutzer aktiv ist (der IB-Lab-Satz kommt schon über SM_IBL → keine Dopplung)."""
@@ -182,14 +184,29 @@ def senf_zeilen(d, ibl_an=False):
     zeilen += [z for z in az + zus if z not in zeilen and not _MESS.match(z)]
     if ibl_an:
         zeilen = [z for z in zeilen if not IBL_PRAEFIX.match(z)]
-    zeilen = [z for z in (senf_kuerzen(senf_inhalt(x)) for x in zeilen) if z][:6]
-    if bef == "unauffaellig":
-        return "fertig", [SENF_UNAUFFAELLIG] + [SENF_FOLGE + z for z in zeilen]
-    if bef == "nicht_beurteilbar":
-        return "fertig", [SENF_NICHT_BEURTEILBAR] + [SENF_FOLGE + z for z in zeilen]
-    if not zeilen:
+    # kaiscribe-senf-titel-n1: Inhalt wie bisher (ohne „RH xx · Untersuchung ·“, gekürzt, höchstens 6 Zeilen); der Kopf
+    # der Rohzeile bestimmt nur noch die Titelzeile „[SENF] <Untersuchung>:“ davor (senf_anzeige.gliederung)
+    paare = [(x, i) for x, i in ((x, senf_kuerzen(senf_inhalt(x))) for x in zeilen) if i][:6]
+    inhalt = dict(paare)
+    if not paare and bef not in _senf.STATUS_WORT:
         return "nichts", []
-    return "fertig", [SENF_FOLGE + z for z in zeilen]
+    out = []
+    for art, x in _senf.gliederung(d, [r for r, _ in paare], leistungen,
+                                   bef if bef in _senf.STATUS_WORT else None):
+        if art == "status":
+            out.append(f"{SENF_FOLGE}{x[0]}: {x[1]}" if x[0] else MARKE_KURZ + " " + x[1])
+        elif art == "titel":
+            out.append(f"{SENF_FOLGE}{x}:")
+        else:
+            out.append(SENF_FOLGE + inhalt[x])
+    return "fertig", out
+
+
+def ist_titel(z):
+    """Titel-/Statuszeile der Gliederung („[SENF] LWS:“, „[SENF] LWS: unauffällig“, „[SENF] unauffällig“)?"""
+    z = " ".join(str(z or "").split())
+    return z in (SENF_UNAUFFAELLIG, SENF_NICHT_BEURTEILBAR) or z.startswith(SENF_FOLGE) and (
+        z.endswith(":") or any(z.endswith(": " + w) for w in _senf.STATUS_WORT.values()))
 
 
 def _texte(x):
@@ -678,8 +695,11 @@ class Waechter:
                     if zust == "fertig":
                         da = _zeilen_im_text(s.text)
                         nach = [z for z in zeilen if z not in s.senf_bekannt
-                                and z not in (SENF_UNAUFFAELLIG, SENF_NICHT_BEURTEILBAR)
+                                and not (ist_titel(z) and not z.endswith(":"))     # Status nie ein zweites Mal
                                 and " ".join(z.replace(SENF_FOLGE, "").split()) not in da]
+                        # kaiscribe-senf-titel-n1: Titel nur mit mindestens einer neuen Zeile dahinter, nie allein
+                        nach = [z for i, z in enumerate(nach)
+                                if not ist_titel(z) or i + 1 < len(nach) and not ist_titel(nach[i + 1])]
                         s.senf_bekannt |= set(zeilen)
                         k = f"senf:v{v}"
                         s.senf_v = v

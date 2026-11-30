@@ -699,11 +699,32 @@ def _ziel(text, unters):
     return None, "leer"
 
 
+REGION_NAMEN = {"lws": "LWS", "bws": "BWS", "hws": "HWS", "becken": "Becken/Hüfte", "huefte": "Becken/Hüfte", "knie": "Knie",
+                "schulter": "Schulter", "ellbogen": "Ellbogen", "hand": "Hand", "fuss": "Fuß", "sprunggelenk": "Sprunggelenk",
+                "thorax": "Thorax", "schaedel": "Schädel", "nnh": "NNH"}
+
+
 def _region_name(reg):
-    namen = {"lws": "LWS", "bws": "BWS", "hws": "HWS", "becken": "Becken/Hüfte", "huefte": "Becken/Hüfte", "knie": "Knie",
-             "schulter": "Schulter", "ellbogen": "Ellbogen", "hand": "Hand", "fuss": "Fuß", "sprunggelenk": "Sprunggelenk",
-             "thorax": "Thorax", "schaedel": "Schädel", "nnh": "NNH"}
-    return "/".join(dict.fromkeys(namen.get(r, r) for r in sorted(reg)))
+    return "/".join(dict.fromkeys(REGION_NAMEN.get(r, r) for r in sorted(reg)))
+
+
+def kuerzel_name(kurz, leistungen=None):
+    """kaiscribe-senf-titel-n1 (Peter 30.11.2026): lesbarer Name EINES CAS-Kürzels für den Senf-Titel.
+    1. Leistung mit diesem Kürzel im CAS-Auftrag → label() wie im Band („Hüftgelenke bds. ap/ax.“).
+    2. sonst genau eine Region mit eindeutigem Namen (REGION_NAMEN, ohne „/“) → „LWS“, „Knie“ (Seite nie geraten).
+    3. sonst das Kürzel selbst (lieber roh als falsch)."""
+    k = " ".join(str(kurz or "").split())
+    if not k:
+        return ""
+    for l in leistungen or []:
+        if isinstance(l, dict) and str(l.get("kurz") or "").strip().lower() == k.lower() and str(l.get("text") or "").strip():
+            return label(l.get("text"), l.get("kurz"), l.get("modalitaet"))
+    if " " not in k:
+        reg = regionen(k)
+        name = REGION_NAMEN.get(next(iter(reg))) if len(reg) == 1 else None
+        if name and "/" not in name:
+            return name
+    return k
 
 
 def inhalt_zuordnen(segmente, cas, templates, erkennen):

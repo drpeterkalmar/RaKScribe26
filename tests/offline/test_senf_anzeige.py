@@ -31,6 +31,9 @@ def check(name, ok, detail=""):
 
 SENF_ZEILE = "RH 12 · Knie re · Gelenkerguss, Verdacht auf Chondrokalzinose"
 SENF_ZEILE2 = "RH 12 · Knie re · Fabella"
+TITEL = "Knie re:"          # kaiscribe-senf-titel-n1: je Untersuchung genau EIN Titel vor ihren Senf-Zeilen
+FELD1 = TITEL + "\n" + SENF_ZEILE
+FELD2 = FELD1 + "\n" + SENF_ZEILE2
 
 # ───────────────────────────── Teil 1: Modul ─────────────────────────────
 check("Kürzel: kp / 'kp, MH' / [kp] / aus / leer / None=Standard",
@@ -91,18 +94,19 @@ check("lesen schreibt/löscht nichts in der Ablage",
 
 T = senf.anzeige
 check("Anzeige laeuft → „Senf läuft…“", T({"status": "laeuft"}) == ("laeuft", "Senf läuft…"))
-check("Anzeige unauffällig → „Senf: unauffällig“",
+check("Anzeige unauffällig → „Knie: unauffällig“ (senf-titel-n1), ohne Untersuchung „Senf: unauffällig“",
       T({"status": "fertig", "befund": "unauffaellig", "zeilen": ["RH 5 · Knie · unauffällig"]})
-      == ("fertig", "Senf: unauffällig"))
+      == ("fertig", "Knie: unauffällig")
+      and T({"status": "fertig", "befund": "unauffaellig", "zeilen": []}) == ("fertig", "Senf: unauffällig"))
 check("Anzeige auffällig → die Zeile(n)",
       T({"status": "fertig", "befund": "auffaellig", "zeilen": [SENF_ZEILE, SENF_ZEILE2]})
-      == ("fertig", SENF_ZEILE + "\n" + SENF_ZEILE2))
+      == ("fertig", FELD2))
 check("Anzeige fehler / uebersprungen → „Senf: kein Ergebnis“",
       T({"status": "fehler"}) == ("kein", "Senf: kein Ergebnis")
       and T({"status": "uebersprungen"}) == ("kein", "Senf: kein Ergebnis"))
 check("Anzeige nicht beurteilbar + weitere Serie läuft",
       T({"status": "fertig", "befund": "nicht_beurteilbar", "zeilen": ["RH 3 · HWS · Bild unscharf"],
-         "weitere_laufen": True}) == ("fertig", "Senf: nicht beurteilbar\nRH 3 · HWS · Bild unscharf\n"
+         "weitere_laufen": True}) == ("fertig", "HWS: nicht beurteilbar\nRH 3 · HWS · Bild unscharf\n"
                                                 "(weitere Serie läuft…)"))
 
 
@@ -136,7 +140,7 @@ v = senf.Verfolgung("a", "20261121003", A, 1000.0, lese=Lese(("da", {"status": "
                                                                    "zeilen": [SENF_ZEILE]})), starte=sofort)
 out, ende = lauf(v)
 check("Verfolgung: Ergebnis gleich da → Zeile; danach nur noch Nachlese alle 15 s bis 15 min (Abgleich später), keine neue Anzeige",
-      out == [(0, ("fertig", SENF_ZEILE))] and ende == 900.0, (out, ende))
+      out == [(0, ("fertig", FELD1))] and ende == 900.0, (out, ende))
 le = Lese(("fehlt", None), ("da", {"status": "laeuft"}), ("da", {"status": "laeuft"}),
           ("da", {"status": "fertig", "befund": "unauffaellig", "zeilen": []}))
 v = senf.Verfolgung("a", "20261121004", A, 1000.0, lese=le, starte=sofort)
@@ -381,7 +385,7 @@ ablegen("20261121011", "s1")
 app._cas_einmal()
 S.pump(app, lambda: app.senf_zeile.sichtbar, 3)
 check("kp öffnet Diktat → Senf-Feld sichtbar mit den Zeilen, Band bleibt",
-      app._cas is not None and app.senf_zeile.sichtbar and app.senf_box.text == SENF_ZEILE + "\n" + SENF_ZEILE2
+      app._cas is not None and app.senf_zeile.sichtbar and app.senf_box.text == FELD2
       and app.senf_box.cget("state") == "disabled", (app.senf_zeile.sichtbar, app.senf_box.text))
 check("Senf nicht im Diktat- oder Befundfeld, Zwischenablage unberührt",
       SENF_ZEILE not in app.transcript_text.text and SENF_ZEILE not in app.result_text.text
@@ -394,7 +398,7 @@ S.pump(app, lambda: app._aufnahme is not None and len(app._aufnahme.puffer) >= 1
 app.toggle_recording()
 bis_ruhe(app)
 check("Diktat (Fokus im Senf-Feld): Befund rechts, Senf-Feld unverändert, Befund ohne Senf",
-      app.result_text.text.startswith("## Kniegelenk") and app.senf_box.text == SENF_ZEILE + "\n" + SENF_ZEILE2
+      app.result_text.text.startswith("## Kniegelenk") and app.senf_box.text == FELD2
       and "RH 12" not in app.result_text.text and "RH 12" not in app.transcript_text.text,
       (app.result_text.text[:60], app.senf_box.text))
 check("… und nichts davon in der Zwischenablage", S.CLIPBOARD.data.get(13) == "ALTER INHALT", S.CLIPBOARD.data)
@@ -427,18 +431,18 @@ tb = app.senf_box._textbox
 tb.binds["<Control-a>"](None)
 tb.binds["<Control-c>"](None)
 check("Strg+A + Strg+C im Senf-Feld → ganzer Senf in der Zwischenablage (Nachtrag 20.11.)",
-      S.CLIPBOARD.data.get(13) == SENF_ZEILE + "\n" + SENF_ZEILE2, S.CLIPBOARD.data)
-tb.sel = (0, len(SENF_ZEILE))
+      S.CLIPBOARD.data.get(13) == FELD2, S.CLIPBOARD.data)
+tb.sel = (len(TITEL) + 1, len(TITEL) + 1 + len(SENF_ZEILE))
 r = tb.binds["<Control-c>"](None)
 check("Markierung + Strg+C → nur die markierte Zeile, Tk-Standard unterdrückt (break)",
       S.CLIPBOARD.data.get(13) == SENF_ZEILE and r == "break", S.CLIPBOARD.data)
 tb.sel = None
 S.CLIPBOARD.data = {13: "x"}
 check("Knopf „Kopieren“ → ganzer Senf, Hinweis „Senf kopiert“",
-      app.senf_kopieren(aus_knopf=True) and S.CLIPBOARD.data.get(13) == SENF_ZEILE + "\n" + SENF_ZEILE2
+      app.senf_kopieren(aus_knopf=True) and S.CLIPBOARD.data.get(13) == FELD2
       and getattr(app, "_letzter_hinweis", "") == "Senf kopiert")
 check("Kopieren ändert das Feld nicht, Befundfeld ohne Senf",
-      app.senf_box.text == SENF_ZEILE + "\n" + SENF_ZEILE2 and "RH 12" not in app.result_text.text)
+      app.senf_box.text == FELD2 and "RH 12" not in app.result_text.text)
 S.CLIPBOARD.gesperrt = True
 check("Zwischenablage gesperrt → False + Hinweis, kein Absturz",
       app.senf_kopieren(aus_knopf=True) is False and "gesperrt" in app._letzter_hinweis)
@@ -465,7 +469,7 @@ mod.CFG.senf_anzeige = ["kp"]
 
 # Status je Fall im echten Ablauf
 for nr, d, soll in (("20261121014", {"status": "fertig", "befund": "unauffaellig", "zeilen": ["RH 1 · Knie · unauffällig"]},
-                     "Senf: unauffällig"),
+                     "Knie: unauffällig"),
                     ("20261121015", {"status": "uebersprungen"}, "Senf: kein Ergebnis"),
                     ("20261121016", {"status": "fehler", "grund": "zeit"}, "Senf: kein Ergebnis"),
                     ("20261121017", {"status": "laeuft"}, "Senf läuft…"),
@@ -484,8 +488,8 @@ for nr, d, soll in (("20261121014", {"status": "fertig", "befund": "unauffaellig
         check("… vor Ablauf der 15 s bleibt „läuft“ stehen (kein Dauerlesen)", app.senf_box.text == "Senf läuft…"
               and len(app._spaet) == 1, (app.senf_box.text, len(app._spaet)))
         nachladen(app)
-        S.pump(app, lambda: app.senf_box.text == SENF_ZEILE, 3)
-        check("… Ergebnis kommt nach → wird eingeblendet", app.senf_box.text == SENF_ZEILE, app.senf_box.text)
+        S.pump(app, lambda: app.senf_box.text == FELD1, 3)
+        check("… Ergebnis kommt nach → wird eingeblendet", app.senf_box.text == FELD1, app.senf_box.text)
     app._cas_beenden()
     check("… Auftrag zu → Feld weg, keine Verfolgung mehr", not app.senf_zeile.sichtbar and app._senf is None)
     S.pump(app, lambda: False, 0.1)
@@ -593,7 +597,7 @@ if (RIS / "vm_senf.py").exists():
     if r.returncode == 0 and dateien:
         art, d = senf.lesen(str(dateien[0].parent), "20261121031")
         check("Teil 3: echte Ablage-Datei von vm_senf.Ablage → „RH 7 · Knie · Erguss“",
-              art == "da" and senf.anzeige(d) == ("fertig", "RH 7 · Knie · Erguss"), (art, d))
+              art == "da" and senf.anzeige(d) == ("fertig", "Knie:\nRH 7 · Knie · Erguss"), (art, d))
     else:
         print("(Teil 3 übersprungen: vm_senf.Ablage hier nicht aufrufbar –", (r.stderr or "").strip()[-200:], ")")
 else:

@@ -4873,7 +4873,9 @@ class RaKScribeApp(ctk.CTk):
         liste = getattr(CFG, "senf_anzeige", list(_senf.SENF_ANZEIGE_STANDARD))
         if a is None or not _senf.aktiv(a.benutzer, liste):
             return
-        v = _senf.Verfolgung(a.auftrag_id, a.nr, getattr(CFG, "senf_ordner", _senf.SENF_ORDNER_STANDARD), time.time())
+        # kaiscribe-senf-titel-n1: CAS-Leistungen (kommen Sekunden nach dem Auftrag) für lesbare Untersuchungs-Titel
+        v = _senf.Verfolgung(a.auftrag_id, a.nr, getattr(CFG, "senf_ordner", _senf.SENF_ORDNER_STANDARD), time.time(),
+                             leistungen=lambda: getattr(a, "leistungen", None))
         self._senf = v
         log(f"[SENF] Auftrag {a.nr}: Anzeige an ({a.benutzer})")
         self.after(10, lambda: self._senf_takt(v))

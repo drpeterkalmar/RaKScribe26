@@ -41,17 +41,19 @@ SENF = {"v": 1, "nr": NR, "status": "fertig", "zeit": "2026-11-21T20:00:00", "be
         "zeilen": ["RH 31 · Knie re · Gelenkerguss", "RH 31 · Knie re · Fabella", "MESSUNG {\"a\": 1}"],
         "weitere_laufen": False}
 z = M.senf_zeilen(SENF)
-check("Nachtrag 21:13: Senf befundtauglich (ohne „RH xx · Untersuchung ·“), nur kurze Marke [SENF], ohne Messblock",
-      z == ("fertig", ["[SENF] Gelenkerguss", "[SENF] Fabella"]), z)
+check("Nachtrag 21:13: Senf befundtauglich (ohne „RH xx · Untersuchung ·“), nur kurze Marke [SENF], ohne Messblock; "
+      "senf-titel-n1: davor genau EINE Titelzeile mit der Untersuchung",
+      z == ("fertig", ["[SENF] Knie re:", "[SENF] Gelenkerguss", "[SENF] Fabella"]), z)
 check("senf_inhalt: RH-Zeile ohne Untersuchung, mehrteilige Pathologie bleibt, fremde Zeile unverändert",
       M.senf_inhalt("RH 31 · Knie re · Gelenkerguss") == "Gelenkerguss"
       and M.senf_inhalt("RH 7 · LWS · Spondylolisthese L5/S1 · Meyerding I") == "Spondylolisthese L5/S1 · Meyerding I"
       and M.senf_inhalt("RH 7 · Gelenkerguss") == "Gelenkerguss" and M.senf_inhalt("Kleiner Erguss.") == "Kleiner Erguss.")
 check("ohne_marken: nur die Marken weg, Inhalt bleibt",
       M.ohne_marken("Diktat.\r\n[SENF] Gelenkerguss\r\n[SENF]Fabella") == "Diktat.\r\nGelenkerguss\r\nFabella")
-check("Senf unauffällig → „[SENF] unauffällig“",
+check("Senf unauffällig → „[SENF] Knie: unauffällig“ (senf-titel-n1; Untersuchung unbekannt → „[SENF] unauffällig“)",
       M.senf_zeilen(dict(SENF, befund="unauffaellig", zeilen=["RH 31 · Knie · unauffällig (…)"]))
-      == ("fertig", ["[SENF] unauffällig"]))
+      == ("fertig", ["[SENF] Knie: unauffällig"])
+      and M.senf_zeilen(dict(SENF, befund="unauffaellig", zeilen=[])) == ("fertig", ["[SENF] unauffällig"]))
 check("Senf läuft / weitere Serie läuft → warten; Fehler/übersprungen → nichts",
       M.senf_zeilen(dict(SENF, status="laeuft"))[0] == "warten" and M.senf_zeilen(dict(SENF, weitere_laufen=True))[0]
       == "warten" and M.senf_zeilen(dict(SENF, status="fehler"))[0] == "nichts"
@@ -310,7 +312,7 @@ LANG = ("Gelenkerguss im oberen Rezessus mit synovialer Verdickung, Fabella ohne
         + "Vergleich zur Voruntersuchung stationär. (Verlauf empfohlen)")
 assert 300 < len(LANG) < M.SENF_ZEILE_MAX
 z = M.senf_zeilen(dict(SENF, zeilen=["RH 146 · Knie re · " + LANG]))
-check("Senf über 300 Zeichen kommt vollständig an (kein „(V“-Abriss)", z == ("fertig", ["[SENF] " + LANG]), z)
+check("Senf über 300 Zeichen kommt vollständig an (kein „(V“-Abriss)", z == ("fertig", ["[SENF] Knie re:", "[SENF] " + LANG]), z)
 check("genau 300 / 301 Zeichen bleiben ganz", M.senf_kuerzen("a" * 300) == "a" * 300 and M.senf_kuerzen("b" * 301) == "b" * 301)
 RIESIG = ("Erster langer Satz mit Befund. " * 30) + "Zweiter Teil; " * 20 + "Schluss ohne Punkt " * 30
 k = M.senf_kuerzen(RIESIG)
@@ -468,7 +470,7 @@ takte(w, uhr, 20)
 t = api.texte["E100"]
 check("Nachkontrolle: sofort drin, 1 s später überschrieben → nach 3 s erkannt, wiederholt, am Ende genau einmal drin",
       n1 == 1 and len(api.einfuege_aufrufe) == 2 and t.count(SENF_Z[0]) == 1
-      and any("Kontrolle nach 3 s – 2 Zeile(n) nicht mehr im Text – Versuch 1/3" in l for l in logs), (t, logs))
+      and any("Kontrolle nach 3 s – 3 Zeile(n) nicht mehr im Text – Versuch 1/3" in l for l in logs), (t, logs))
 # Arzt bearbeitet in den 3 s (übernimmt = Marken weg) → zählt als da, kein zweites Einfügen
 w, api, uhr, logs, warn, box = neu_laedt()
 takte(w, uhr, 1)
@@ -570,7 +572,7 @@ t = api.texte["E100"]
 check("Übernehmen: Marken entfernt, Senf-Inhalt + Diktat + IB-Lab-Sätze bleiben wörtlich",
       "[SENF" not in t and "Gelenkerguss" in t and "Fabella" in t and t.startswith("Kniegelenk rechts: kein Erguss.")
       and "Pes cavus links" in t, t)
-check("… Log nennt die Zahl der Marken (ohne Text)", any("Übernehmen – 2 Marke(n) entfernt" in l for l in logs), logs)
+check("… Log nennt die Zahl der Marken (ohne Text)", any("Übernehmen – 3 Marke(n) entfernt" in l for l in logs), logs)
 api.texte["E100"] += "\nGelenkerguss mit Begleitsynovitis."      # Peter ergänzt frei
 takte(w, uhr, 6)
 schliessen(api)
@@ -579,6 +581,64 @@ check("… übernommen und frei ergänzt → beim Schließen KEINE Warnung (nur 
 w.uebernehmen_anfordern()
 takte(w, uhr, 1)
 check("Übernehmen ohne offenes Diktat → nur Log, nichts geändert", any("kein offenes SpeechMagic-Diktat" in l for l in logs))
+
+# ── kaiscribe-senf-titel-n1 (Peter 30.11.2026): Titelzeile je Untersuchung; Übernehmen + Wiederöffnen → nie doppelt ──
+SENF_ZWEI = {"v": 4, "nr": NR, "status": "fertig", "zeit": "2026-11-30T10:00:00", "befund": "auffaellig",
+             "zeilen": ["RH 31 · lws,knie2 · Osteochondrose L4/5", "RH 32 · mams, uso · Herdbefund links"],
+             "weitere_laufen": False,
+             "eintraege": [{"id": "f_000000000001", "status": "fertig", "art": "Röntgen", "untersuchung": "lws,knie2",
+                            "befund": "auffaellig", "zeilen": ["RH 31 · lws,knie2 · Osteochondrose L4/5"]},
+                           {"id": "f_000000000002", "status": "fertig", "art": "Mammo", "untersuchung": "mams, uso",
+                            "befund": "auffaellig", "zeilen": ["RH 32 · mams, uso · Herdbefund links"]}]}
+TITEL_ZWEI = ["[SENF] LWS und Knie:", "[SENF] Osteochondrose L4/5", "[SENF] mams und uso:", "[SENF] Herdbefund links"]
+w, api, uhr, logs, warn, senf_box = neu_waechter(senf=SENF_ZWEI)
+takte(w, uhr, 1)
+oeffnen(api, uhr)
+takte(w, uhr, 6)
+t = api.texte["E100"]
+check("senf-titel: zwei Untersuchungen im SpeechMagic-Diktat → je genau EIN Titel vor ihrem Senf",
+      [z for z in t.replace("\r", "").split("\n") if z.startswith("[SENF]")] == TITEL_ZWEI
+      and t.count("[SENF] LWS und Knie:") == 1, t)
+w.uebernehmen_anfordern()
+takte(w, uhr, 1)
+t = api.texte["E100"]
+check("senf-titel: Übernehmen → nur Marken weg, Titel bleibt als Zwischenüberschrift „LWS und Knie:“",
+      "[SENF" not in t and "LWS und Knie:" in t and "mams und uso:" in t and "Osteochondrose L4/5" in t, t)
+schliessen(api)
+takte(w, uhr, 2)
+uhr.t += 120
+oeffnen(api, uhr, hwnd=101, pid=8, text=t)
+takte(w, uhr, 50, 1.0)
+check("senf-titel: Wiederöffnen nach Übernehmen (gleicher Merker) → nichts doppelt",
+      len(api.einfuege_aufrufe) == 1 and api.texte["E101"].count("LWS und Knie:") == 1, api.einfuege_aufrufe)
+# anderer PC / Merker verloren: nur die Wiedererkennung im Text schützt (neue_zeilen) – Titel zählt als „schon da“
+w2, api2, uhr2, logs2, warn2, _ = neu_waechter(senf=SENF_ZWEI)
+takte(w2, uhr2, 1)
+oeffnen(api2, uhr2, text=t)
+takte(w2, uhr2, 50, 1.0)
+check("senf-titel: Wiederöffnen ohne Merker (anderer PC) → Titel + Senf erkannt, nichts eingefügt",
+      api2.einfuege_aufrufe == [] and api2.texte["E100"] == t
+      and any("steht schon im Diktat" in l for l in logs2), (api2.einfuege_aufrufe, logs2[-3:]))
+check("senf-titel: neue_zeilen erkennt Titel ohne Marke, Titel allein im Text deckt den Senf NICHT ab",
+      M.neue_zeilen(TITEL_ZWEI, M.ohne_marken("\r\n".join(TITEL_ZWEI))) == []
+      and M.neue_zeilen(TITEL_ZWEI, "LWS und Knie:\r\nmams und uso:") == ["[SENF] Osteochondrose L4/5",
+                                                                           "[SENF] Herdbefund links"])
+
+# senf-titel: Abgleich kommt später (v steigt) → nur die neue Zeile, bekannter Titel nicht noch einmal; eine neue
+# Untersuchung bringt ihren Titel mit; ein Titel, dessen Zeile schon im Text steht, kommt nie allein
+w, api, uhr, logs, warn, senf_box = neu_waechter(senf=SENF_ZWEI)
+takte(w, uhr, 1)
+oeffnen(api, uhr)
+takte(w, uhr, 6)
+api.texte["E100"] += "\r\nSteilstellung"                              # Peter hat das schon selbst diktiert
+senf_box["d"] = dict(SENF_ZWEI, v=5, zeilen=SENF_ZWEI["zeilen"] + ["RH 33 · hws · Steilstellung"],
+                     eintraege=SENF_ZWEI["eintraege"] + [{"id": "a_0123456789ab", "zeilen": ["RH 32 · Vara: Score 80"],
+                                                          "abgleich": []}])
+takte(w, uhr, 40, 1.0)
+t = api.texte["E100"]
+check("senf-titel: später v 5 → nur „[SENF] Vara: Score 80“ nachgefügt; kein zweiter Titel, kein Titel allein (HWS)",
+      t.count("[SENF] Vara: Score 80") == 1 and t.count("mams und uso:") == 1 and "[SENF] HWS:" not in t
+      and len(api.einfuege_aufrufe) == 2, (t, api.einfuege_aufrufe))
 
 # Auslöser-Datei (live L2: injizierte Tasten erreichen den keyboard-Hook nicht) → derselbe Weg wie die Taste
 w, api, uhr, logs, warn, senf_box = neu_waechter(senf=SENF)

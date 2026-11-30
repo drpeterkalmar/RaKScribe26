@@ -155,8 +155,137 @@ def abgleich_extras(d):
     return zeilen, zus
 
 
-def anzeige(d):
-    """Ablage-Inhalt → (zustand, text). zustand: laeuft | fertig | kein."""
+# ── kaiscribe-senf-titel-n1 (Peter 30.11.2026): „vor dem Befund-Senf die Art der Untersuchung als kleiner Titel“ ──
+# EINE Gliederung für beide Wege (SpeechMagic-Einfügen sm_einfuegen.senf_zeilen und dieses Feld): je Untersuchung genau
+# eine Titelzeile vor ihren Senf-Zeilen, bei „unauffällig“/„nicht beurteilbar“ „<Untersuchung>: unauffällig“. Die
+# Untersuchung steht im Kopf jeder Senf-Zeile („RH 31 · lws,hü2 · …“, VM kürzt auf 60 Zeichen) bzw. im Eintrag
+# („untersuchung“ = CAS-Kürzel). Lesbar über cas_vorlagen.kuerzel_name (CAS-Leistung → label, sonst Region, sonst roh).
+STATUS_WORT = {"unauffaellig": "unauffällig", "nicht_beurteilbar": "nicht beurteilbar"}
+_KOPF = re.compile(r"^\s*RH\s*(\d*)\s*·\s*([^·]*?)\s*·")
+_RH_NR = re.compile(r"^\s*RH\s*(\d+)\s*·")
+_TEILE = re.compile(r"\s*[,;+]\s*")
+
+
+def zeile_kopf(z):
+    """„RH 31 · lws,hü2 · Erguss“ → ("31", "lws,hü2"); „RH 31 · IB Lab: KL 3“ / „Vara: …“ → ("31" bzw. "", "")."""
+    z = " ".join(str(z or "").split())
+    m = _KOPF.match(z)
+    if m and m.group(2) and ":" not in m.group(2):
+        return m.group(1), m.group(2)
+    m = _RH_NR.match(z)
+    return (m.group(1) if m else ""), ""
+
+
+def untersuchung_name(roh, leistungen=None):
+    """„lws,hü2“ → „LWS und hü2“; „mams, uso“ mit CAS-Leistungen → „Mammographie bds. und Mamma (Sono)“.
+    Nie leer, solange roh nicht leer ist; nicht Auflösbares bleibt als Kürzel stehen."""
+    t = " ".join(str(roh or "").split()).rstrip("…").strip(" ,;+")
+    if not t:
+        return ""
+    try:
+        import cas_vorlagen as _cv
+        namen = [_cv.kuerzel_name(x, leistungen) for x in _TEILE.split(t) if x.strip()]
+    except Exception:
+        namen = [x for x in _TEILE.split(t) if x.strip()]
+    namen = list(dict.fromkeys(n.strip() for n in namen if n and n.strip(" .")))
+    if not namen:
+        return t
+    name = namen[0] if len(namen) == 1 else ", ".join(namen[:-1]) + " und " + namen[-1]
+    return name.rstrip(".").strip() or name          # steht vor „:“ – „ap/ax.:“ → „ap/ax:“
+
+
+def _faelle(d):
+    """Fertige Senf-Einträge (keine a_…-Abgleiche) in Ablage-Reihenfolge."""
+    return [e for e in (d.get("eintraege") if isinstance(d, dict) else None) or []
+            if isinstance(e, dict) and str(e.get("status") or FERTIG).strip().lower() == FERTIG
+            and not str(e.get("id") or "").startswith("a_")]
+
+
+def _voll(kopf, faelle):
+    """Kopf der Zeile von der VM auf 60 Zeichen gekürzt (endet mit „…“) → volle „untersuchung“ des passenden Eintrags."""
+    k = kopf.rstrip("…").strip()
+    for e in faelle:
+        u = " ".join(str(e.get("untersuchung") or "").split())
+        if u and kopf.endswith("…") and u.startswith(k):
+            return u
+    return kopf
+
+
+def _eintrag_name(e, leistungen):
+    return untersuchung_name(e.get("untersuchung"), leistungen) or " ".join(str(e.get("art") or "").split())
+
+
+def gliederung(d, zeilen, leistungen=None, status=None):
+    """Gemeinsame Hilfsfunktion beider Wege → [(art, text)], art = "status" | "titel" | "zeile".
+    status („unauffaellig“/„nicht_beurteilbar“): zuerst je Untersuchung ("status", (name, wort)) – name "" = unbekannt.
+    Dann die Zeilen (Reihenfolge bleibt) unter genau EINEM ("titel", name) je Untersuchung; Zeilen ohne eigenen Kopf
+    (Abgleich „Vara: …“, „RH 31 · IB Lab: …“) gehören zur Untersuchung mit derselben RH-Nummer bzw. der davor.
+    Wirft nie: unerwartete Daten → Senf wie vor 3.33.6 (ohne Titel)."""
+    try:
+        return _gliederung(d, zeilen, leistungen, status)
+    except Exception:
+        return ([("status", ("", STATUS_WORT[status]))] if status in STATUS_WORT else []) + [("zeile", z) for z in zeilen]
+
+
+def _gliederung(d, zeilen, leistungen, status):
+    faelle = _faelle(d)
+    out, gezeigt = [], set()
+    if status in STATUS_WORT:
+        st = []
+        for e in faelle:
+            b = str(e.get("befund") or "").strip().lower()
+            if b in STATUS_WORT:
+                st.append((_eintrag_name(e, leistungen), STATUS_WORT[b]))
+        if not st:                           # Datei ohne Einträge: Untersuchung aus den Zeilenköpfen
+            st = [(untersuchung_name(_voll(k, faelle), leistungen), STATUS_WORT[status])
+                  for k in dict.fromkeys(zeile_kopf(z)[1] for z in _zeilen(d)) if k]
+        st = list(dict.fromkeys(x for x in st if x[0])) or [("", STATUS_WORT[status])]
+        for name, wort in st:
+            out.append(("status", (name, wort)))
+            gezeigt.add(name)
+    gruppen, nach_rh = [], {}                # [schlüssel, name, [zeilen]]
+    for z in zeilen:
+        rh, kopf = zeile_kopf(z)
+        if kopf:
+            g = next((g for g in gruppen if g[0] == kopf.lower()), None)
+            if g is None:
+                g = [kopf.lower(), untersuchung_name(_voll(kopf, faelle), leistungen), []]
+                gruppen.append(g)
+            if rh:
+                nach_rh.setdefault(rh, g)
+        elif rh in nach_rh:
+            g = nach_rh[rh]
+        elif gruppen:
+            g = gruppen[-1]
+        else:                                # Zeilen ohne Kopf ganz vorne: Titel nur, wenn es genau EINE Untersuchung gibt
+            namen = list(dict.fromkeys(n for n in (_eintrag_name(e, leistungen) for e in faelle) if n))
+            g = [None, namen[0] if len(namen) == 1 else "", []]
+            gruppen.append(g)
+        g[2].append(z)
+    for _, name, zs in gruppen:
+        if name and name not in gezeigt:
+            out.append(("titel", name))
+            gezeigt.add(name)
+        out += [("zeile", z) for z in zs]
+    return out
+
+
+def _feld_text(teile):
+    """gliederung → Zeilen fürs Senf-Feld (ohne Marken): „LWS:“ / „LWS: unauffällig“ / Zeile wie in der Ablage."""
+    out = []
+    for art, x in teile:
+        if art == "status":
+            out.append(f"{x[0]}: {x[1]}" if x[0] else f"Senf: {x[1]}")
+        elif art == "titel":
+            out.append(f"{x}:")
+        else:
+            out.append(x)
+    return out
+
+
+def anzeige(d, leistungen=None):
+    """Ablage-Inhalt → (zustand, text). zustand: laeuft | fertig | kein. leistungen: CAS-Leistungen des Auftrags (für
+    lesbare Untersuchungs-Titel, optional)."""
     if not isinstance(d, dict):
         return LAEUFT, TEXT_LAEUFT
     st = str(d.get("status") or "").strip().lower()
@@ -166,19 +295,16 @@ def anzeige(d):
         return KEIN, TEXT_KEIN            # fehler, uebersprungen, unbekannt
     bef = str(d.get("befund") or "").strip().lower()
     zeilen = _zeilen(d)
-    if bef == "unauffaellig":
-        text = TEXT_UNAUFFAELLIG
-    elif bef == "auffaellig":
-        text = "\n".join(zeilen) if zeilen else "Senf: auffällig"
-    elif bef == "nicht_beurteilbar":
-        text = "\n".join([TEXT_NICHT_BEURTEILBAR] + zeilen)
-    else:
-        text = "\n".join(zeilen) if zeilen else TEXT_KEIN
     az, zus = abgleich_extras(d)            # Abgleich mit IB Lab/Vara: auch bei „unauffällig“ zeigen (z. B. die Vara-Zeile)
-    vorhanden = set(text.split("\n"))
-    extra = [z for z in az + zus if z not in vorhanden]
-    if extra:
-        text += "\n" + "\n".join(extra)
+    basis = [] if bef == "unauffaellig" else zeilen
+    extra = [z for z in az + zus if z not in basis]
+    teile = gliederung(d, basis + extra, leistungen, bef if bef in STATUS_WORT else None)
+    if not basis and bef not in STATUS_WORT:
+        # wie bisher: ohne Senf-Zeilen „Senf: auffällig“ bzw. „Senf: kein Ergebnis“, Abgleich-Zeilen dahinter
+        kopf = "Senf: auffällig" if bef == "auffaellig" else TEXT_KEIN
+        text = "\n".join([kopf] + [z for a, z in teile if a == "zeile"])
+    else:
+        text = "\n".join(_feld_text(teile))
     if d.get("weitere_laufen"):
         text += "\n" + TEXT_WEITERE
     return FERTIG, text[:MAX_ZEICHEN]
@@ -196,8 +322,9 @@ class Verfolgung:
     weiter_ms = None → fertig, sonst nächster Takt in ms."""
 
     def __init__(self, auftrag_id, nr, ordner, jetzt, lese=lesen, starte=_thread_starten,
-                 frist=LESE_FRIST_S, nachladen=NACHLADEN_S, max_s=NACHLADEN_MAX_S):
+                 frist=LESE_FRIST_S, nachladen=NACHLADEN_S, max_s=NACHLADEN_MAX_S, leistungen=None):
         self.auftrag_id, self.nr, self.ordner = auftrag_id, str(nr or ""), ordner
+        self.leistungen = leistungen   # kaiscribe-senf-titel-n1: () → CAS-Leistungen des Auftrags (kommen Sekunden später)
         self.t0, self.lese, self.starte = jetzt, lese, starte
         self.frist, self.nachladen, self.max_s = frist, nachladen, max_s
         self._lauf = None          # [start, ergebnis|None, fertig?]
@@ -207,6 +334,13 @@ class Verfolgung:
         self.lesungen = 0
         self.zeitueberschreitungen = 0
         self.fertig_v = None       # Datei-Feld „v“ der zuletzt angezeigten fertigen Fassung (None = noch keine)
+
+    def _anzeige(self, d):
+        try:
+            l = self.leistungen() if callable(self.leistungen) else self.leistungen
+        except Exception:
+            l = None
+        return anzeige(d, l)
 
     def _lesen_starten(self, jetzt):
         lauf = {"start": jetzt, "ergebnis": None, "fertig": False}
@@ -243,7 +377,7 @@ class Verfolgung:
             return self._setzen(("aus", "")), None     # keine Ablage/kein Laufwerk → Feld aus, nicht weiter nachfragen
         if art == "fehlt":
             return self._weiter(jetzt, (LAEUFT, TEXT_LAEUFT))
-        zustand, text = anzeige(d)
+        zustand, text = self._anzeige(d)
         if zustand == FERTIG and isinstance(d, dict) and d.get("weitere_laufen"):
             return self._weiter(jetzt, (zustand, text))
         if zustand == LAEUFT:
@@ -259,7 +393,7 @@ class Verfolgung:
         if neu is not None:
             anz = self._setzen(neu)
         elif art == "da" and isinstance(d, dict) and datei_v(d) > self.fertig_v:
-            zustand, text = anzeige(d)
+            zustand, text = self._anzeige(d)
             if zustand == FERTIG:
                 self.fertig_v = datei_v(d)
                 anz = self._setzen((zustand, text))
