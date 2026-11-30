@@ -214,5 +214,54 @@ check("Web: Befund-Änderung → entprellt (NUMMERN_ENTPRELLEN_MS = 300) nummern
 check("Web: alles, was kopiert/per EOL weitergeht, läuft durch ergebnisLueckenlos (copyTextToClipboard)",
       "const brief = ergebnisLueckenlos(text, nummernStandRef.current);" in app_tsx)
 
+# 9) Abnahme-Werkzeug (kaiscribe-nummern-zeller-n1-abnahme): Selbsttest-Trigger ergebnis_loeschen#/ergebnis_tippen# ändern
+#    das Feld wie von Hand (ganze Zeilen, Fortsetzungszeilen mit), danach nummeriert der normale Lauf lückenlos
+class TkText2(TkText):
+    def _o(self, i):
+        m = re.fullmatch(r"(\S+) (linestart|lineend)", i)
+        if m:
+            p = self._o(m.group(1))
+            return self.text.rfind("\n", 0, p) + 1 if m.group(2) == "linestart" else (
+                self.text.find("\n", p) if "\n" in self.text[p:] else len(self.text))
+        m = re.fullmatch(r"(\d+)\.end", i)
+        if m:
+            return self._o(f"{m.group(1)}.999999")
+        return super()._o(i)
+
+    def mark_set(self, k, i):
+        self.marks[k] = self._o(i)
+
+    def index(self, i):
+        p = self._o(i)
+        return f"{self.text.count(chr(10), 0, p) + 1}.{p - (self.text.rfind(chr(10), 0, p) + 1)}"
+
+    focus_set = lambda self: None   # noqa: E731
+    tag_remove = lambda self, *a: None   # noqa: E731
+
+
+VOLL = BEFUND + ("## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose,\n   mäßig.\n3. Facettengelenksarthrose L5/S1.\n"
+                 "4. Skoliose.\n5. Kein Frakturnachweis.")
+app = app_mit(VOLL)
+app.result_text = Box(TkText2(VOLL))
+app._st_ergebnis_edit("ergebnis_loeschen#2,4")
+tb = app.result_text._textbox
+check("ergebnis_loeschen#2,4: Punkt 2 samt Fortsetzungszeile und Punkt 4 weg, Cursor am Anfang der Löschstelle",
+      tb.text.endswith("## Ergebnis\n1. Osteochondrose L4/L5.\n3. Facettengelenksarthrose L5/S1.\n5. Kein Frakturnachweis.")
+      and app._st_edit["cursor_nach"] == "3. Facettengelenksarthrose L5/S1." and app._st_cursor()["index"].endswith(".0"),
+      (tb.text[-120:], app._st_edit))
+app._nummern_jetzt()
+check("… danach lückenlos 1., 2., 3., Cursor bleibt in der Zeile", tb.text.endswith(
+    "## Ergebnis\n1. Osteochondrose L4/L5.\n2. Facettengelenksarthrose L5/S1.\n3. Kein Frakturnachweis.")
+    and app._st_cursor()["zeile"] == "2. Facettengelenksarthrose L5/S1.", (tb.text[-120:], app._st_cursor()))
+app._st_ergebnis_edit("ergebnis_loeschen#2,3")
+app._nummern_jetzt()
+check("bis auf einen Punkt gelöscht (letzte Zeile mit) → Nummer weg", tb.text.endswith("## Ergebnis\nOsteochondrose L4/L5."),
+      tb.text[-80:])
+app._st_ergebnis_edit("ergebnis_tippen#Spondylose.")
+app._nummern_jetzt()
+check("ergebnis_tippen → Zeile am Ende, wieder 1./2.", tb.text.endswith("## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose.")
+      and app._st_cursor()["zeile"] == "2. Spondylose.", tb.text[-80:])
+check("Befundtext bleibt bei allen Trigger-Änderungen gleich", tb.text.split("## Ergebnis")[0] == BEFUND)
+
 print(f"\nFEHLER: {fails}")
 sys.exit(1 if fails else 0)

@@ -1720,6 +1720,10 @@ class RaKScribeApp(ctk.CTk):
                     "dialoge": list(_WAV_DIALOGE),
                     "audio_datei": getattr(self, "_audio_datei_info", None),
                     "markiert": getattr(self, "_st_markiert", None),
+                    # kaiscribe-nummern-zeller-n1-abnahme: Cursor im Befund, letzte Hand-Änderung, kopierter Text
+                    "cursor": self._st_cursor(),
+                    "ergebnis_edit": getattr(self, "_st_edit", None),
+                    "kopiert": getattr(self, "_st_kopiert", None),
                 }
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False, indent=1)
@@ -1814,6 +1818,14 @@ class RaKScribeApp(ctk.CTk):
                     tb.tag_remove("sel", "1.0", "end")
                     tb.tag_remove(MARKIERUNG_TAG, "1.0", "end")   # „kein Ziel“ wie bisher (auch keine Markierung)
                     self.transcript_text._textbox.focus_set()
+                dump(phase)
+            elif phase.startswith(("ergebnis_loeschen#", "ergebnis_tippen#")):
+                # kaiscribe-nummern-zeller-n1-abnahme: wie von Hand im Befund rechts – ganze Zeilen der Ergebnis-Punkte
+                # löschen (ergebnis_loeschen#2,4) bzw. am Ende des Ergebnisses eine Zeile tippen (ergebnis_tippen#Text)
+                self._st_ergebnis_edit(phase)
+                dump(phase)
+            elif phase == "befund_kopieren":   # Knopf „Befund kopieren“ (WAV-Modus: Text nur gemerkt, nicht in die Ablage)
+                self.copy_formatted_report(aus_knopf=True)
                 dump(phase)
             elif phase.startswith("diktat_setzen#"):
                 # v3.15.4: bisheriges Diktat links (wie nach einem früheren Diktat) — ohne INS
@@ -1992,6 +2004,64 @@ class RaKScribeApp(ctk.CTk):
                 return
         self._st_markiert = {"wo": art, "feld": i, "fehlt": teile}
         log(f"[SELBSTTEST] {art}: nichts gefunden")
+
+    def _st_cursor(self):
+        """Selbsttest: Cursor im Befund rechts (Index + Zeile), None ohne echtes Textfeld."""
+        try:
+            tb = self.result_text._textbox
+            return {"index": tb.index("insert"), "zeile": tb.get("insert linestart", "insert lineend")}
+        except Exception:
+            return None
+
+    def _st_ergebnis_edit(self, phase):
+        """kaiscribe-nummern-zeller-n1-abnahme: Hand-Änderung im Ergebnis wie mit Maus+Entf bzw. Tippen (echte Tk-
+        Löschungen/Einfügungen → <<Modified>> → entprellte Neunummerierung). ergebnis_loeschen#2,4 löscht die ganzen
+        Zeilen der Punkte 2 und 4 (mit Fortsetzungszeilen), Cursor danach an der ersten Löschstelle;
+        ergebnis_tippen#Text hängt eine Zeile ans Ende des Ergebnisses, Cursor dahinter."""
+        art, _, wert = phase.partition("#")
+        tb = self.result_text._textbox
+        zeilen = tb.get("1.0", "end-1c").split("\n")
+        kopf = [i for i, z in enumerate(zeilen) if z.lstrip().startswith("#")
+                and z.strip().lstrip("#").strip().rstrip(":").strip().lower() == "ergebnis"]
+        if not kopf:
+            self._st_edit = {"art": art, "fehlt": "Ergebnis"}
+            log("[SELBSTTEST] Ergebnis-Änderung: kein Ergebnis-Abschnitt")
+            return
+        start = kopf[-1] + 1
+        ende = next((i for i in range(start, len(zeilen)) if zeilen[i].lstrip().startswith("#")), len(zeilen))
+        tb.focus_set()
+        tb.tag_remove("sel", "1.0", "end")
+        if art == "ergebnis_tippen":
+            letzte = max((i for i in range(start, ende) if zeilen[i].strip()), default=start - 1)
+            tb.mark_set("insert", f"{letzte + 1}.end")
+            tb.insert("insert", "\n" + wert)
+            self._st_edit = {"art": art, "text": wert}
+            log(f"[SELBSTTEST] Ergebnis: Zeile getippt ({len(wert)} Zeichen)")
+            return
+        nummern = {int(n) for n in wert.replace(" ", "").split(",") if n.isdigit()}
+        bereiche, i = [], start
+        while i < ende:
+            m = re.match(r"\s*(\d+)\.\s", zeilen[i])
+            j = i + 1
+            while j < ende and zeilen[j].strip() and not re.match(r"\s*\d+\.\s", zeilen[j]):
+                j += 1                                 # Fortsetzungszeilen gehören zum Punkt
+            if m and int(m.group(1)) in nummern:
+                if bereiche and bereiche[-1][1] == i:   # direkt aufeinanderfolgende Punkte = ein Block
+                    bereiche[-1] = (bereiche[-1][0], j)
+                else:
+                    bereiche.append((i, j))
+            i = j if m else i + 1
+        for a, b in reversed(bereiche):
+            if b < len(zeilen):
+                tb.delete(f"{a + 1}.0", f"{b + 1}.0")     # ganze Zeilen samt Zeilenumbruch
+            else:
+                tb.delete(f"{a}.end", f"{b}.end")        # letzte Zeile: Umbruch davor mit weg
+        if bereiche:
+            a = bereiche[0][0]
+            tb.mark_set("insert", f"{a + 1}.0" if bereiche[0][1] < len(zeilen) else f"{a}.end")
+        self._st_edit = {"art": art, "nummern": sorted(nummern), "geloescht": [[a + 1, b] for a, b in bereiche],
+                         "cursor_nach": tb.get("insert linestart", "insert lineend")}
+        log(f"[SELBSTTEST] Ergebnis: {len(bereiche)} Punkt(e) gelöscht")
 
     def _wav_fehler_setzen(self, art):
         global _WAV_FEHLER
@@ -3667,6 +3737,7 @@ class RaKScribeApp(ctk.CTk):
         if not md_text:
             return False
         if wav_modus():   # v3.16.0: die Zwischenablage gehört dem Menschen am PC
+            self._st_kopiert = md_text   # Abnahme: was in die Ablage ginge
             log("[WAV] Zwischenablage nicht angefasst.")
             return True
         ok = _cb.clipboard_set(md_text, cb=win32clipboard, md_to_html=markdown.markdown, log=log)
