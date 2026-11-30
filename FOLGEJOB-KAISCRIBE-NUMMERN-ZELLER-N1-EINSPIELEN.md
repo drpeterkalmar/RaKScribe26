@@ -1,7 +1,6 @@
 # Teil 2 zu kaiscribe-nummern-zeller-n1: einspielen + Abnahme an 451898 (rg und kp)
 
-Bericht Teil 1: `BERICHT-KAISCRIBE-NUMMERN-ZELLER-N1.md`. Die Version legt `cj zusammenfuehren` fest (nächste Patch-Version
-nach 3.33.8). Sie enthält alles davor. Ist bis zum Einspielen schon ein anderer KaiScribe-Stand freigegeben, wird nur
+Bericht Teil 1: `BERICHT-KAISCRIBE-NUMMERN-ZELLER-N1.md`. Version **__VERSION__** (auf main). Sie enthält alles davor. Ist bis zum Einspielen schon ein anderer KaiScribe-Stand freigegeben, wird nur
 EINMAL getauscht, und zwar auf den neuesten main-Stand, der beides enthält.
 
 Neu (Georg 30.11.2026):
@@ -34,8 +33,8 @@ echter CAS-Auftrag, echte Spracherkennung aus einer WAV der Teststrecke (LWS-Dik
    **Brieftext als Beleg:** `<nr>.rakscribe.txt` in der Ablage, Abschnitt Ergebnis lückenlos.
 2. **N2:** Bis auf 1 Punkt löschen, dann ist die Nummer weg. Einen Punkt tippen, dann steht wieder „1.“/„2.“. Danach
    „Befund kopieren“: In der Zwischenablage ist das Ergebnis lückenlos.
-3. **N3 (Unklar-Gate):** Ein LWS-Diktat, das das Wort „Zeller-Ortens-Sklerose“ hervorbringt (oder Fall per WAV mit
-   „neue Zeller Ortens Sklerose“ in der Fehlhör-/STT-Attrappe der Kopie). Erwartet: Der Satz fehlt im Befund, rechts
+3. **N3 (Unklar-Gate):** Ein LWS-Diktat, dessen Transkript „neue Zeller-Ortens-Sklerose“ enthält. Das liefert z. B. eine
+   STT-Attrappe der Kopie mit genau diesem Rohtext: Im Original-Fall 20261130139 kam der Begriff schon aus Chirp. Erwartet: Der Satz fehlt im Befund, rechts
    steht die rote Zeile „… nicht übernommen – „Zeller-Ortens-Sklerose“ unbekannt (Hörfehler?), bitte prüfen“, und im Log
    steht `[UNKLAR] 1 Satz/Sätze …` ohne den Wortlaut.
 4. Im Log der Kopie: `[BEFUNDFELD] Ergebnis lückenlos neu nummeriert (…)` bzw. `(…, vor dem Weiterschicken)`.
