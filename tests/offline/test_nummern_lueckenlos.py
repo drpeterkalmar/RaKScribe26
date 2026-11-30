@@ -170,6 +170,13 @@ kopiert = S.CLIPBOARD.data.get(S.CLIPBOARD.CF_UNICODETEXT, "")
 check("Befund kopieren → Zwischenablage lückenlos 1–6", ok and "4. Skoliose." in kopiert and "6. Skoliose." not in kopiert
       and "9. Kein" not in kopiert, kopiert[-160:])
 check("… und das Befundfeld selbst ist auch lückenlos", app.result_text.get("1.0", "end-1c") == SOLL)
+app = app_mit(FOTO)
+app._job.zustand = js.PAUSED          # Pause einer Ergänzung: Feld bleibt (gemerkte Einfügestellen), Kopie lückenlos
+S.CLIPBOARD.data = {}
+app.copy_formatted_report(aus_knopf=True)
+check("Kopieren in der Pause: Zwischenablage lückenlos, Feld unverändert (Weiter-Diktieren trifft die Stelle)",
+      "4. Skoliose." in S.CLIPBOARD.data.get(S.CLIPBOARD.CF_UNICODETEXT, "")
+      and app.result_text.get("1.0", "end-1c") == FOTO)
 
 # 6) EOL an die CAS-Brücke: der Brief ist lückenlos (auch wenn das Feld eben erst geändert wurde, ohne 300 ms Pause)
 app = app_mit(FOTO)
@@ -192,7 +199,7 @@ src = (pathlib.Path(__file__).resolve().parents[2] / "source_code" / "RaKScribe.
 check("Befundfeld: <<Modified>> + <KeyRelease> → _nummern_planen (add=\"+\", Formatierung bleibt)",
       'for ev in ("<<Modified>>", "<KeyRelease>"):\n            self.result_text._textbox.bind(ev, self._nummern_planen, add="+")' in src)
 check("EOL (_eol_vorbereiten), Kopieren und CAS-Brief nummerieren vorher",
-      src.count("self._nummern_jetzt(sofort=True)") >= 2
+      src.count("self._nummern_jetzt(sofort=True)") >= 1
       and 'text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))' in src
       and "md_text = br.ergebnis_lueckenlos(" in src)
 

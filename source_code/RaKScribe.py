@@ -3660,7 +3660,9 @@ class RaKScribeApp(ctk.CTk):
     def copy_formatted_report(self, aus_knopf=False):
         """Befund (Markdown + HTML für Word) in die Zwischenablage. v3.2.3 (Gutachten P1-1): gibt True/False zurück,
         versucht es mehrmals (RIS/Teams halten die Zwischenablage oft kurz fest) und liest gegen (clipboard_win.py)."""
-        self._nummern_jetzt(sofort=True)   # kaiscribe-nummern-zeller-n1: kopiert wird nur lückenlos nummeriert
+        # kaiscribe-nummern-zeller-n1: kopiert wird nur lückenlos nummeriert (das Feld selbst nur in Ruhe – in der Pause
+        # einer Ergänzung fügt das Weiter-Diktieren an gemerkten Stellen ein)
+        self._nummern_jetzt()
         md_text = br.ergebnis_lueckenlos(self.result_text.get("1.0", "end-1c"), getattr(self, "_nummern_stand", None)).strip()
         if not md_text:
             return False
