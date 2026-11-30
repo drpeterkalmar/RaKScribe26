@@ -85,3 +85,25 @@ Optional: „Word“ lädt die Datei aufs Gerät. Die Ablage auf X: gibt es weit
 - Getestet am iPhone-Format und am PC, jeweils der ganze Ablauf, 0 Fehler. Die Korrekturen lassen sich anonym als Liste für Regel-Vorschläge einsammeln.
 - **Noch nicht live:** Einspielen darf erst nach Ordi-Schluss und nach der Auffrischung um 18:05 laufen. Ein Folgeauftrag spielt es
   heute Abend ein und macht die Live-Probe am Handy.
+
+## Eingespielt (kaiscribe-uebung-n2-einspielen, 30.11.2026 18:37, erneut 18:44)
+- **Regelstand:** Der Cron 702c89533711 hatte die Web-App auf 3.33.5 gebaut (main = 3.33.8). Eingespielt wurde daher aus einem
+  Arbeitsordner `~/dev/RaKScribe26-work/stand335` = Stand v3.33.5 + n2-Patch (Commit d0c4dd8 für tools/web_app/tests).
+  Versions-Chip der Seite nach dem Einspielen: **v3.33.5** (wie vorher).
+- **Gefundener Fehler (Handy):** Das Lösungs-Fenster ließ sich auf dem Handy nicht scrollen (Stufen-Knöpfe außerhalb des Bildschirms).
+  Fix: `uebung-korr-gate` auch am Lösungs-Fenster (web_app/src/App.tsx, 1 Zeile), auf main und im Stand 3.33.5; Paket neu eingespielt.
+- **beleg:** `KERN 1.1.0`, `KORREKTUR_PY=True VORHER=True`, `TAGE 20261123,20261124,20261126,20261127`,
+  `STATUS {"dienst": "kaiscribe-uebung", "version": "1.1.0", "variante": "anonym", "kuerzel": ["kp", "rg"]}`, Aufgabe läuft, Port 8555 nur über serve.
+- **curl** (Tailscale-Name, --resolve 100.76.169.124): `/api/status` → version 1.1.0; `/` liefert index.html.
+- **Live-Probe iPhone (kp, Testeintrag, Tag 27.11., Fall 4):** alle ✅ bis Korrektur gespeichert (2 Fassungen), Lösung in drei Stufen,
+  Stufen umschaltbar, Word-Download, Sperre; `FEHLER: 0`. ERGEBNIS: `{"kuerzel":"kp","groesse":"handy","faelle":[{"fall":1,"art":"text","s":4.9,"ablage":"RH43_kp.docx"}],"sperre_versuche":0,"anfragen":17,"fremd":0}`.
+  Ein früherer Lauf (letzter Fall, **RH70**) brach an dem oben genannten Handy-Fehler ab, hinterließ aber Abgabe + Korrektur als Testeintrag.
+  Beide Fälle (RH43, RH70) gelten für kp nun als abgegeben (Lösung frei).
+- **korrekturen:** `KORREKTUREN 0`; `--mit-probe` zeigt 2 Proben (RH43, RH70; statt 1, wegen des abgebrochenen Laufs).
+- Rückweg: `vm_uebung.py zurueck` (voriges Paket in `C:\RaK\kaiscribe_uebung\vorher\`).
+- Der Praxis-Schlüssel wurde für die Probe von der VM nach `~/dev/RaKScribe26-work/schluessel/praxis-key.json` (Rechte 600) kopiert.
+
+## Abschluss
+Der Übungsdienst 1.1.0 läuft seit 30.11. 18:44 auf der Automaten-VM, die Übungs-Seite bleibt auf Regelstand 3.33.5 (Tag 27.11.).
+Am iPhone getestet (kp, Testeintrag): Fall bis Korrektur gespeichert, Lösung in drei Stufen, keine Fehler.
+Dabei einen Handy-Fehler im Lösungs-Fenster (nicht scrollbar) gefunden und behoben. Offen: nichts.

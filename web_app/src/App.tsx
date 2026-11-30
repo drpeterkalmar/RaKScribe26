@@ -1888,7 +1888,7 @@ export default function App() {
 
       {/* Übung: Lösung (echter vidierter Befund) mit markierten Unterschieden – erst nach der Abgabe */}
       {UEBUNG_BASIS && ueLoesung && (
-        <div className="gate gate-top" role="dialog" aria-modal="true" onMouseDown={e => { if (e.target === e.currentTarget) setUeLoesung(null); }}>
+        <div className="gate gate-top uebung-korr-gate" role="dialog" aria-modal="true" onMouseDown={e => { if (e.target === e.currentTarget) setUeLoesung(null); }}>
           <div className="gate-card uebung-loesung">
             <button className="icon-button gate-close" onClick={() => setUeLoesung(null)} aria-label="Schließen"><X size={18} /></button>
             <h1>Lösung {ueFall?.id}</h1>
