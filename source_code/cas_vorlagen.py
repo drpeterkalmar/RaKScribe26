@@ -708,14 +708,19 @@ def _region_name(reg):
     return "/".join(dict.fromkeys(REGION_NAMEN.get(r, r) for r in sorted(reg)))
 
 
-def kuerzel_name(kurz, leistungen=None):
+def kuerzel_name(kurz, leistungen=None, titel=None):
     """kaiscribe-senf-titel-n1 (Peter 30.11.2026): lesbarer Name EINES CAS-Kürzels für den Senf-Titel.
+    0. senf-titel-langform-n1 (Peter 30.11.2026, „z. B. ‚Röntgen der LWS in 2 Ebenen‘“): Titel der Senf-VM (titel =
+       {kürzel: Titel} aus dem Ablage-Eintrag, Quelle Befundtitel-Katalog in ris-mods) → in SpeechMagic und im Feld gleich.
     1. Leistung mit diesem Kürzel im CAS-Auftrag → label() wie im Band („Hüftgelenke bds. ap/ax.“).
     2. sonst genau eine Region mit eindeutigem Namen (REGION_NAMEN, ohne „/“) → „LWS“, „Knie“ (Seite nie geraten).
     3. sonst das Kürzel selbst (lieber roh als falsch)."""
     k = " ".join(str(kurz or "").split())
     if not k:
         return ""
+    t = " ".join(str((titel or {}).get(k.lower()) or "").split()) if isinstance(titel, dict) else ""
+    if t:
+        return t
     for l in leistungen or []:
         if isinstance(l, dict) and str(l.get("kurz") or "").strip().lower() == k.lower() and str(l.get("text") or "").strip():
             return label(l.get("text"), l.get("kurz"), l.get("modalitaet"))

@@ -177,22 +177,41 @@ def zeile_kopf(z):
     return (m.group(1) if m else ""), ""
 
 
-def untersuchung_name(roh, leistungen=None):
+def untersuchung_name(roh, leistungen=None, titel=None):
     """„lws,hü2“ → „LWS und hü2“; „mams, uso“ mit CAS-Leistungen → „Mammographie bds. und Mamma (Sono)“.
-    Nie leer, solange roh nicht leer ist; nicht Auflösbares bleibt als Kürzel stehen."""
+    senf-titel-langform-n1: titel = {kürzel: Titel} der VM (Ablage-Eintrag „titel“) geht vor → „Röntgen der LWS in
+    2 Ebenen und Röntgen des Beckens“. Nie leer, solange roh nicht leer ist; nicht Auflösbares bleibt als Kürzel."""
     t = " ".join(str(roh or "").split()).rstrip("…").strip(" ,;+")
     if not t:
         return ""
     try:
         import cas_vorlagen as _cv
-        namen = [_cv.kuerzel_name(x, leistungen) for x in _TEILE.split(t) if x.strip()]
+        namen = [_cv.kuerzel_name(x, leistungen, titel) for x in _TEILE.split(t) if x.strip()]
     except Exception:
         namen = [x for x in _TEILE.split(t) if x.strip()]
     namen = list(dict.fromkeys(n.strip() for n in namen if n and n.strip(" .")))
     if not namen:
         return t
     name = namen[0] if len(namen) == 1 else ", ".join(namen[:-1]) + " und " + namen[-1]
+    if _ABK_ENDE.search(name):                       # „Röntgen des Thorax p.-a.“ bleibt („p.-a.:“)
+        return name
     return name.rstrip(".").strip() or name          # steht vor „:“ – „ap/ax.:“ → „ap/ax:“
+
+
+_ABK_ENDE = re.compile(r"(?<![\w.])[a-z]\.-?[a-z]\.$")
+
+
+def senf_titel(faelle):
+    """senf-titel-langform-n1: {kürzel (klein): Titel} aus allen Einträgen (VM ab opus_senf 1.17 schreibt „titel“)."""
+    out = {}
+    for e in faelle:
+        t = e.get("titel") if isinstance(e, dict) else None
+        if isinstance(t, dict):
+            for k, v in t.items():
+                v = " ".join(str(v or "").split())
+                if str(k).strip() and v:
+                    out.setdefault(str(k).strip().lower(), v)
+    return out
 
 
 def _faelle(d):
@@ -212,8 +231,8 @@ def _voll(kopf, faelle):
     return kopf
 
 
-def _eintrag_name(e, leistungen):
-    return untersuchung_name(e.get("untersuchung"), leistungen) or " ".join(str(e.get("art") or "").split())
+def _eintrag_name(e, leistungen, titel=None):
+    return untersuchung_name(e.get("untersuchung"), leistungen, titel) or " ".join(str(e.get("art") or "").split())
 
 
 def gliederung(d, zeilen, leistungen=None, status=None):
@@ -288,6 +307,7 @@ def _kuerzel(u):
 
 def _gliederung(d, zeilen, leistungen, status):
     faelle = _faelle(d)
+    tm = senf_titel(faelle)                  # senf-titel-langform-n1: Titel der VM vor CAS-Leistung/Region/Kürzel
     bloecke = []                             # {key, name, wort, zeilen} in Anzeige-Reihenfolge
 
     def block(key, name):
@@ -306,11 +326,11 @@ def _gliederung(d, zeilen, leistungen, status):
                 continue
             ks = _kuerzel(e.get("untersuchung"))
             if str(e.get("art") or "") == "Röntgen" and len(ks) > 1:      # senf-je-untersuchung-n1: je Untersuchung
-                st += [(k.lower(), untersuchung_name(k, leistungen), STATUS_WORT[b]) for k in ks]
+                st += [(k.lower(), untersuchung_name(k, leistungen, tm), STATUS_WORT[b]) for k in ks]
             else:
-                st.append((",".join(ks).lower() or None, _eintrag_name(e, leistungen), STATUS_WORT[b]))
+                st.append((",".join(ks).lower() or None, _eintrag_name(e, leistungen, tm), STATUS_WORT[b]))
         if not st:                           # Datei ohne Einträge: Untersuchung aus den Zeilenköpfen
-            st = [(k.lower(), untersuchung_name(_voll(k, faelle), leistungen), STATUS_WORT[status])
+            st = [(k.lower(), untersuchung_name(_voll(k, faelle), leistungen, tm), STATUS_WORT[status])
                   for k in dict.fromkeys(zeile_kopf(z)[1] for z in _zeilen(d)) if k]
         st = [x for x in st if x[1]] or [(None, "", STATUS_WORT[status])]
         for key, name, wort in st:
@@ -323,7 +343,7 @@ def _gliederung(d, zeilen, leistungen, status):
         if kopf:
             key = kopf.lower()
             b = next((b for b in bloecke if b["key"] == key), None) or block(
-                key, untersuchung_name(_voll(kopf, faelle), leistungen))
+                key, untersuchung_name(_voll(kopf, faelle), leistungen, tm))
             if rh:
                 nach_rh.setdefault(rh, b)
             w = block_status(z)
@@ -336,13 +356,13 @@ def _gliederung(d, zeilen, leistungen, status):
                 [x for b in bloecke if b["key"] for x in b["key"].split(",")] + alle_k)))
             if k:
                 b = next((b for b in bloecke if b["key"] and k.lower() in [x.strip() for x in b["key"].split(",")]),
-                         None) or block(k.lower(), untersuchung_name(k, leistungen))
+                         None) or block(k.lower(), untersuchung_name(k, leistungen, tm))
             elif rh in nach_rh:
                 b = nach_rh[rh]
             elif letzter is not None:
                 b = letzter
             else:                            # Zeilen ohne Kopf ganz vorne: Titel nur, wenn es genau EINE Untersuchung gibt
-                namen = list(dict.fromkeys(n for n in (_eintrag_name(e, leistungen) for e in faelle) if n))
+                namen = list(dict.fromkeys(n for n in (_eintrag_name(e, leistungen, tm) for e in faelle) if n))
                 b = block(None, namen[0] if len(namen) == 1 else "")
         erg = [i for i, x in enumerate(b["zeilen"]) if ist_ergebnis(x)]
         if erg and not ist_ergebnis(z):

@@ -166,5 +166,51 @@ check("ist_titel: Titel/Status ja, Senf-Zeile nein",
       M.ist_titel("LWS:") and M.ist_titel("LWS: unauffällig") and M.ist_titel("unauffällig")
       and not M.ist_titel("Osteochondrose L4/5") and M.ist_titel("[SENF] LWS:") and not M.ist_titel("————Senf————"))
 
+# ── senf-titel-langform-n1 (Peter 30.11.2026): „Verbessere die Senf-Untersuchungstitel, z. B. ‚Röntgen der LWS in 2 Ebenen‘“
+# Die VM (ris-mods opus_senf ≥ 1.17, Tabelle aus Peters Befundtitel-Katalog) schreibt je Eintrag „titel“ = {kürzel: Titel};
+# KaiScribe nimmt ihn vor CAS-Leistung/Region/Kürzel – SpeechMagic und Senf-Feld gleich.
+TL = {"lws": "Röntgen der LWS in 2 Ebenen", "bü": "Röntgen des Beckens", "mams": "Mammographie beidseits – Screening",
+      "uso": "Mammasonographie beidseits", "th12": "Röntgen des Thorax p.-a.",
+      "phlebor": "Aszendierende Pressphlebographie des rechten Beins"}
+
+
+def tfall(i, unters, befund="auffaellig", zeilen=(), art="Röntgen"):
+    e = fall(i, unters, befund, zeilen, art)
+    e["titel"] = {k.strip().lower(): TL[k.strip().lower()] for k in unters.split(",") if k.strip().lower() in TL}
+    return e
+
+
+check("kuerzel_name: Titel der VM vor CAS-Leistung, Region und Kürzel (Groß/Klein egal)",
+      CV.kuerzel_name("lws", None, TL) == "Röntgen der LWS in 2 Ebenen"
+      and CV.kuerzel_name("MAMS", LEISTUNGEN, TL) == "Mammographie beidseits – Screening"
+      and CV.kuerzel_name("knie2", None, TL) == "Knie" and CV.kuerzel_name("xy7", None, TL) == "xy7"
+      and CV.kuerzel_name("lws", None, {"lws": "  "}) == "LWS" and CV.kuerzel_name("lws", None, "kaputt") == "LWS")
+check("untersuchung_name: Langtitel, Liste mit „und“, Abkürzungspunkt am Ende bleibt (p.-a.)",
+      S.untersuchung_name("lws,bü", None, TL) == "Röntgen der LWS in 2 Ebenen und Röntgen des Beckens"
+      and S.untersuchung_name("th12", None, TL) == "Röntgen des Thorax p.-a."
+      and S.untersuchung_name("lws,xy7", None, TL) == "Röntgen der LWS in 2 Ebenen und xy7")
+LT = ablage("auffaellig", ["RH 102 · lws · Befund: Osteochondrose L5/S1.", "RH 102 · lws · Ergebnis: Osteochondrosis L5/S1.",
+                           "RH 102 · bü · bü: unauffällig"], [tfall(1, "lws,bü")])
+check("zwei Untersuchungen: SpeechMagic mit Langtitel je Block, unauffälliger Block als eine Zeile",
+      sm(LT) == ("fertig", ["Röntgen der LWS in 2 Ebenen:", "Befund: Osteochondrose L5/S1.",
+                            "Ergebnis: Osteochondrosis L5/S1.", "Röntgen des Beckens: unauffällig"]), sm(LT))
+check("Senf-Feld zeigt denselben Titel wie SpeechMagic – auch mit CAS-Leistungen (Titel der VM geht vor)",
+      [x for x in feld(LT, leistungen=[{"kurz": "lws", "text": "LWS", "modalitaet": "Röntgen"}])[1].split("\n")
+       if not x.startswith("RH ")] == ["Röntgen der LWS in 2 Ebenen:", "Röntgen des Beckens: unauffällig"],
+      feld(LT, leistungen=[{"kurz": "lws", "text": "LWS", "modalitaet": "Röntgen"}]))
+LM = ablage("auffaellig", ["RH 31 · mams,uso · Herdbefund links"], [tfall(1, "mams,uso", art="Mammo")])
+check("Mammo + Sono: „Mammographie beidseits – Screening und Mammasonographie beidseits:“ statt „mams und uso:“",
+      sm(LM)[1][0] == "Mammographie beidseits – Screening und Mammasonographie beidseits:", sm(LM))
+LU = ablage("unauffaellig", ["RH 7 · phlebor · unauffällig"], [tfall(1, "phlebor", befund="unauffaellig")])
+check("alles unauffällig: „Aszendierende Pressphlebographie des rechten Beins: unauffällig“",
+      sm(LU) == ("fertig", ["Aszendierende Pressphlebographie des rechten Beins: unauffällig"]), sm(LU))
+LA = ablage("auffaellig", ["RH 9 · lws · Befund: Spondylose."], [fall(1, "lws")])
+check("Ablage ohne „titel“ (VM älter als 1.17): wie 3.33.7 („LWS:“)", sm(LA)[1][0] == "LWS:", sm(LA))
+LX = ablage("auffaellig", ["RH 9 · xy7 · Befund: Spondylose."], [tfall(1, "xy7")])
+check("unbekanntes Kürzel: Kürzel als Titel, nie leer", sm(LX)[1][0] == "xy7:", sm(LX))
+nach_lt = M.ohne_marken("Diktat.\r\n" + "\r\n".join(M.senf_zeilen(LT)[1]))
+check("Übernehmen + Wiederöffnen mit Langtitel: nichts doppelt", M.neue_zeilen(sm(LT)[1], nach_lt) == [],
+      M.neue_zeilen(sm(LT)[1], nach_lt))
+
 print(f"\n{'ALLE GRÜN' if not fails else f'{fails} FEHLER'}")
 sys.exit(1 if fails else 0)
