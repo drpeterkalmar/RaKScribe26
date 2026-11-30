@@ -2,6 +2,8 @@
 
 Vorgeschichte: `BERICHT-KAISCRIBE-LEKTOR-EINSPIELEN-TAUSCH-N2.md`. Voraussetzung: Peter hat die Sitzung `cas` am Büro-PC abgemeldet (Kanban #531, Karte Peter vorort); prüfen per query user / keine KaiScribe-Prozesse.
 
+**Nachtrag 3 30.11.2026 23:30 (kaiscribe-nummern-zeller-n1-abnahme): Ziel ist jetzt 3.33.10** (Release, latest; enthält 3.33.5 + Ergebnis lückenlos + Unklar-Gate): `-Tag 3.33.10 -Sha 0b4e504cc2024ae803e47b4f2a659f813fd7705b8949f1cd395e28c0105c58a7` (56.695.443 B; liegt geprüft in W\v3.33.10). Abnahme 451898 grün (N1 rg/kp, N2, N3; BERICHT-KAISCRIBE-NUMMERN-ZELLER-N1.md). Ablauf sonst wie Nachtrag 2 (Go #531). Nur EINMAL tauschen, direkt auf 3.33.10.
+
 **Nachtrag 2 29.11.2026 21:00 (kai-sonntag-kaiscribe-n2): Ziel ist jetzt 3.33.5** (Release, latest; enthält 3.33.0–3.33.4):
 `-Tag 3.33.5 -Sha 891ea2d2809fc30e9808ac76a94b6347321acbab429045a158a4e5d7e9e1d434` (56.896.167 B; liegt geprüft in W\v3.33.5).
 Abnahme 451898 grün (BERICHT-KAI-SONNTAG-KAISCRIBE-N2-KOMBI-TITEL.md). Lage 29.11. 20:44: Wächter, Live-KaiScribe, CasMed UND der
