@@ -1,5 +1,7 @@
 # kaiscribe-senf-titel-n1-einspielen – KaiScribe 3.33.6 (Senf mit Untersuchung als kleiner Titel) bauen, abnehmen, einspielen
 
+> **ERSETZT** durch `FOLGEJOB-KAISCRIBE-SENF-JE-UNTERSUCHUNG-N1-EINSPIELEN.md` (3.33.7 enthält 3.33.6) – diesen Folgejob nicht mehr ausführen.
+
 Von `kaiscribe-senf-titel-n1` (30.11.2026, Bericht `BERICHT-KAISCRIBE-SENF-TITEL-N1.md`). main `1a4f6a8` = 3.33.6, CI grün
 (Tests 46408085679, Pages 46408808722). Release 3.33.6 ist **noch nicht** gebaut.
 
