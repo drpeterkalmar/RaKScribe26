@@ -59,7 +59,7 @@ LEISTUNGEN = [{"kurz": "lws", "text": "LWS in 2 Ebenen", "modalitaet": "Röntgen
 
 # ── zwei Untersuchungen: eine auffällig, eine unauffällig ──
 D = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1 mit Höhenminderung. (ohne Voraufnahme)",
-                          "RH 102 · bü · unauffällig"], [fall(1, "lws,bü")])
+                          "RH 102 · bü · bü: unauffällig"], [fall(1, "lws,bü")])
 z = sm(D)
 check("zwei Untersuchungen getrennt: eigener Titel je Block, unauffälliger Block als EINE Zeile",
       z == ("fertig", ["LWS:", "Osteochondrose L5/S1 mit Höhenminderung. (ohne Voraufnahme)",
@@ -75,7 +75,9 @@ check("unauffällig-Erkennung: nur „unauffällig“ (+ Klammer), kein Befundte
       S.block_status("RH 1 · bü · unauffällig (ohne Voraufnahme)") == "unauffaellig"
       and S.block_status("RH 1 · bü · Ohne Besonderheiten.") == "unauffaellig"
       and S.block_status("RH 1 · bü · unauffällig bis auf Phlebolithen") is None
-      and S.block_status("unauffällig") is None)
+      and S.block_status("unauffällig") is None
+      and S.block_status("RH 1 · bü · bü: unauffällig") == "unauffaellig"
+      and S.block_status("RH 1 · bü · lws: unauffällig") is None)
 
 # ── drei Untersuchungen + Sonstiges, Reihenfolge wie die Kürzel ──
 D3 = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1", "RH 102 · bü · Coxarthrose li. gering",
@@ -152,7 +154,7 @@ check("… Statuszeile „[SENF] bü: unauffällig“ gilt als Titel", M.ist_tit
 BE = ablage("auffaellig", ["RH 102 · lws · Befund: Osteochondrose L5/S1 mit Höhenminderung. (ohne Voraufnahme)",
                            "RH 102 · lws · Ergebnis: Osteochondrosis L5/S1.",
                            "RH 102 · bü · Befund: Coxarthrose re. mäßig.", "RH 102 · bü · Ergebnis: Coxarthrosis dextra.",
-                           "RH 102 · knie2 · unauffällig"],
+                           "RH 102 · knie2 · knie2: unauffällig"],
             [fall(1, "lws,bü,knie2"), abgl([], ["IB Lab: HIPPO Coxa valga rechts.", "IB Lab: KL 2 re."])])
 z = sm(BE)
 check("Befund + Ergebnis je Block untereinander, unauffälliger Block eine Zeile, IB Lab VOR dem Ergebnis",

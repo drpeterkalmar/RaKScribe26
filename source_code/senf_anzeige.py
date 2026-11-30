@@ -251,11 +251,15 @@ _MODUL_KUERZEL = {"hippo": re.compile(r"h[üu]|beck|cox|^bü"), "koala": re.comp
 
 
 def block_status(z):
-    """„RH 102 · bü · unauffällig“ / „… · unauffällig (ohne Voraufnahme)“ → "unauffaellig"; anderes → None."""
+    """„RH 102 · bü · bü: unauffällig“ (VM schreibt den Teil davor, damit ältere KaiScribe nicht nur „unauffällig“ zeigen) /
+    „RH 102 · bü · unauffällig“ / „… · unauffällig (ohne Voraufnahme)“ → "unauffaellig"; anderes → None."""
     z = " ".join(str(z or "").split())
-    if not zeile_kopf(z)[1]:
+    kopf = zeile_kopf(z)[1]
+    if not kopf:
         return None
     t = re.sub(r"\s*\([^()]*\)\s*$", "", _INHALT.sub("", z, count=1)).strip().rstrip(".").strip().lower()
+    if t.startswith(kopf.lower() + ":"):
+        t = t[len(kopf) + 1:].strip()
     return _STATUS_INHALT.get(t)
 
 
