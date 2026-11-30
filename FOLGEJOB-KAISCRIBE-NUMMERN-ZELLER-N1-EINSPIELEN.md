@@ -1,6 +1,6 @@
 # Teil 2 zu kaiscribe-nummern-zeller-n1: einspielen + Abnahme an 451898 (rg und kp)
 
-Bericht Teil 1: `BERICHT-KAISCRIBE-NUMMERN-ZELLER-N1.md`. Version **__VERSION__** (auf main). Sie enthält alles davor. Ist bis zum Einspielen schon ein anderer KaiScribe-Stand freigegeben, wird nur
+Bericht Teil 1: `BERICHT-KAISCRIBE-NUMMERN-ZELLER-N1.md`. Version **3.33.9** (auf main). Sie enthält alles davor. Ist bis zum Einspielen schon ein anderer KaiScribe-Stand freigegeben, wird nur
 EINMAL getauscht, und zwar auf den neuesten main-Stand, der beides enthält.
 
 Neu (Georg 30.11.2026):

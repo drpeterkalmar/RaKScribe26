@@ -1,6 +1,6 @@
 # Bericht kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis sofort lückenlos + „Zeller-Ortens-Sklerose“
 
-Stand: auf main als **v__VERSION__**, **nicht eingespielt**. Einspielen + Abnahme an 451898 macht der Folgejob
+Stand: auf main als **v3.33.9**, **nicht eingespielt**. Einspielen + Abnahme an 451898 macht der Folgejob
 (`FOLGEJOB-KAISCRIBE-NUMMERN-ZELLER-N1-EINSPIELEN.md`).
 
 ## 1. Automatische Neunummerierung (Georg: „Wenn wir Punkte ändern, musst du direkt die Punkte darunter auch ändern“)
