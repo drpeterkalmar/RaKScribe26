@@ -16,7 +16,7 @@ import { compileMisheard, misheardPromptBlock, applyMisheard, type MisheardFile 
 import genPromptRaw from '../../radiology_prompt.txt?raw';
 // Umbau Schritt 21 (Gutachten P2-12): Versionsnummer aus der Datei /VERSION (eine Quelle für EXE, Web, Release)
 import appVersionRaw from '../../VERSION?raw';
-import { stripPromptMarker, type VorrangDaten } from './befundRegeln';
+import { stripPromptMarker, ergebnisLueckenlos, nummernEdits, editsAnwenden, cursorNachEdits, type VorrangDaten } from './befundRegeln';
 import vorrangData from '../../vorlagen_vorrang.json';
 // Umbau Schritt 17: Vorlagen-Erkennung + Befundtitel (src/detect.ts); Bypass/Regeln nutzt src/pipeline.ts
 import { type TemplatesMap } from './detect.ts';
@@ -37,6 +37,7 @@ const ERGAENZUNG_PAUSE = `${ERGAENZUNG} · Pause – steht rechts · Record: wei
 const ERGAENZUNG_LAEUFT = `${ERGAENZUNG} wird eingefügt… – ${ERGAENZUNG_REST}`;
 const ERGAENZUNG_EOL = 'Ergänzung wird eingefügt – danach EOL nochmals zum Abschließen';
 const ERGAENZUNG_EOL_FERTIG = 'Ergänzung eingefügt – EOL nochmals zum Abschließen';
+const NUMMERN_ENTPRELLEN_MS = 300;   // kaiscribe-nummern-zeller-n1: Ergebnis-Nummern ~300 ms nach der letzten Änderung (Sync: RaKScribe.py)
 // 3.19.16 (Peter 20.11.2026, kaiscribe-befundfeld-sicher-n1): steht rechts schon Text, ist jedes Diktat eine Ergänzung
 // (Titel und Text bleiben); neuer Befund nur bei leerem Feld. Statuszeilen = RaKScribe.py EINBAU_STATUS.
 const EINBAU_STATUS: Partial<Record<Modus, { aufnahme: string; pause: string }>> = {
@@ -285,6 +286,7 @@ export default function App() {
   // v3.5.0 (Peter 07.10.): Befund bearbeitbar; Diktat an der Cursor-Stelle einfügen bzw. Markierung überschreiben
   const structuredReportRef = useLatest(structuredReport);
   const reportEditorRef = useRef<HTMLTextAreaElement>(null);
+  const nummernStandRef = useRef<string | null>(null);   // kaiscribe-nummern-zeller-n1: Stand beim letzten Nummern-Lauf („wieder ≥ 2“)
   const einfuegeZielRef = useRef<[number, number] | null>(null);    // beim Start der Aufnahme gemerkte Stelle
   // ergaenzung-ohne-ins-n1: abschnittsweises Einfügen je Pause (Stand dieser Aufnahme)
   const ergBisRef = useRef(0);                                      // bis hierher (Samples) erkannt/eingefügt
@@ -301,15 +303,16 @@ export default function App() {
   // Auto-copy helper with fallback
   const copyTextToClipboard = async (text: string, nachholen = true): Promise<boolean> => {
     if (!text || UEBUNG_BASIS) return false;   // Übung: nie in die Zwischenablage (der Weg ins CAS) – hart gesperrt
+    const brief = ergebnisLueckenlos(text, nummernStandRef.current);   // kaiscribe-nummern-zeller-n1: was hinausgeht, ist lückenlos nummeriert
     try {
       if (typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
-        const html = `<html><head><meta charset="utf-8"></head><body>${reportToHtml(text)}</body></html>`;
+        const html = `<html><head><meta charset="utf-8"></head><body>${reportToHtml(brief)}</body></html>`;
         await navigator.clipboard.write([new ClipboardItem({
-          'text/plain': new Blob([text], { type: 'text/plain' }),
+          'text/plain': new Blob([brief], { type: 'text/plain' }),
           'text/html': new Blob([html], { type: 'text/html' }),
         })]);
       } else {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(brief);
       }
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 3000);
@@ -317,7 +320,7 @@ export default function App() {
       return true;
     } catch (err) {
       console.warn("Auto-copy failed, saving for when tab is focused:", err);
-      if (nachholen) setPendingCopyText(text); // Save for later when window is focused (EOL: nicht nachholen, Hinweis)
+      if (nachholen) setPendingCopyText(brief); // Save for later when window is focused (EOL: nicht nachholen, Hinweis)
       return false;
     }
   };
@@ -570,6 +573,26 @@ export default function App() {
     setReportView('text');
     setCursorSetzen([a, b]);
   };
+  // kaiscribe-nummern-zeller-n1 (Georg 30.11.2026, Foto 3.31.0 LWS „1, 2, 3, 6, 8, 9“; Sync: RaKScribe.py _nummern_jetzt):
+  // nach jeder Änderung des Befunds (getippt, diktiert, Reset, Restructure) ~300 ms entprellt die Ergebnis-Punkte lückenlos
+  // neu nummerieren – nur die Nummern, Cursor/Markierung bleiben an denselben Wörtern. Nicht während einer Verarbeitung
+  // (Restructure verwirft sonst „währenddessen geändert“); Kopieren/EOL nummerieren zusätzlich in copyTextToClipboard.
+  useEffect(() => {
+    if (status === 'processing') return;
+    const t = window.setTimeout(() => {
+      if (statusRef.current === 'processing') return;
+      const akt = structuredReportRef.current;
+      const e = nummernEdits(akt, nummernStandRef.current);
+      const neu = e.length ? editsAnwenden(akt, e) : akt;
+      nummernStandRef.current = neu;
+      if (!e.length) return;
+      const ed = reportEditorRef.current;
+      if (ed && document.activeElement === ed) setCursorSetzen([cursorNachEdits(ed.selectionStart, e), cursorNachEdits(ed.selectionEnd, e)]);
+      structuredReportRef.current = neu;
+      setStructuredReport(neu);
+    }, NUMMERN_ENTPRELLEN_MS);
+    return () => window.clearTimeout(t);
+  }, [structuredReport, status, structuredReportRef, statusRef]);
   useEffect(() => {
     const ed = reportEditorRef.current;
     if (!cursorSetzen || !ed) return;

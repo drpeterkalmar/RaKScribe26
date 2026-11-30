@@ -153,8 +153,12 @@ check("v3.18.5 (Nachtrag RH 99): Lauf-Protokoll schon VOR EOL – <Nr>_<Zeit>.js
       and ld.get("prompt_version") and ld.get("nr") == "20261013007" and ld.get("vorlagen_stand", "").startswith("sha1:"),
       f"{lauf} {str(ld)[:300]}")
 check("Aufnahme des Diktats gesammelt", len(app._cas_aufnahmen) == 1 and app._cas_aufnahmen[0] is app._aufnahme)
+app._nummern_jetzt()   # wie <<Modified>> im echten Befundfeld nach dem Befund (Stand für „wieder ≥ 2“)
 app.result_text.text += "\nVon Hand ergänzt."
-sichtbar = app.result_text.text.strip()
+# kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): zweiter Ergebnispunkt von Hand → der Brief ist lückenlos „1.“/„2.“
+sichtbar = mod.br.ergebnis_lueckenlos(app.result_text.text.strip(), app._nummern_stand)
+check("Von Hand ergänzter 2. Ergebnispunkt wird nummeriert", sichtbar.endswith(
+    "## Ergebnis\n1. Regelrechte Darstellung des Kniegelenkes rechts.\n2. Von Hand ergänzt."), sichtbar[-120:])
 erg = app._cas_taste("eol")
 an = antwort("b1")
 check("F12 = EOL: Ergebnis-Datei = sichtbarer (geänderter) Befund", erg == "break" and ergebnis("20261013007") == sichtbar,

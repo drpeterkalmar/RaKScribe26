@@ -11,10 +11,10 @@ for (const c of F.split) { const g = splitRegionen(c.in); check(JSON.stringify(g
 for (const c of F.nummerieren) { const g = ergebnisNummerieren(c.in); check(g === c.out, 'num: ' + c.name, g); }
 // kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis sofort lückenlos
 for (const c of F.lueckenlos.faelle) {
-  const g = ergebnisLueckenlos(c.in); check(g === c.out, 'lückenlos: ' + c.name, g);
+  const g = ergebnisLueckenlos(c.in, c.vorher ?? null); check(g === c.out, 'lückenlos: ' + c.name, g);
   check(ergebnisLueckenlos(g) === g, 'lückenlos zweimal gleich: ' + c.name.slice(0, 50), 'nicht idempotent');
 }
-for (const c of F.lueckenlos.cursor) { const e = nummernEdits(c.in); const g = c.pos.map(p => cursorNachEdits(p, e)); check(JSON.stringify(g) === JSON.stringify(c.out), 'lückenlos Cursor: ' + c.name, g); }
+for (const c of F.lueckenlos.cursor) { const e = nummernEdits(c.in, c.vorher ?? null); const g = c.pos.map(p => cursorNachEdits(p, e)); check(JSON.stringify(g) === JSON.stringify(c.out), 'lückenlos Cursor: ' + c.name, g); }
 for (const c of F.csa) { const g = csaBereinigen(c.in); check(g === c.out, 'csa: ' + c.name, g); }
 for (const c of F.befund_sichern) { const g = befundUeberschriftSichern(c.in); check(g === c.out, 'sichern: ' + c.name, g); }
 for (const c of F.ergebnis_seite) { const g = ergebnisMitSeite(c.ergebnis, c.raw); check(g === c.out, 'ergebnis: ' + c.raw, g); }

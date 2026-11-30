@@ -35,13 +35,13 @@ for c in F["nummerieren"]:
     check(got == c["out"], c["name"], f"got {got!r}")
 print("── PY: Ergebnis sofort lückenlos (kaiscribe-nummern-zeller-n1, Georg 30.11.2026)")
 for c in F["lueckenlos"]["faelle"]:
-    got = br.ergebnis_lueckenlos(c["in"])
+    got = br.ergebnis_lueckenlos(c["in"], c.get("vorher"))
     check(got == c["out"], f"lückenlos: {c['name']}", f"got {got!r}")
     check(br.ergebnis_lueckenlos(got) == got, f"lückenlos zweimal gleich: {c['name'][:50]}", "nicht idempotent")
     vor, nach = c["in"].split("## Ergebnis")[0], got.split("## Ergebnis")[0]
     check(vor == nach, f"lückenlos: Text vor dem Ergebnis unverändert: {c['name'][:40]}", nach)
 for c in F["lueckenlos"]["cursor"]:
-    e = br.nummern_edits(c["in"])
+    e = br.nummern_edits(c["in"], c.get("vorher"))
     got = [br.cursor_nach_edits(p, e) for p in c["pos"]]
     check(got == c["out"], f"lückenlos Cursor: {c['name']}", got)
 print("── PY: CSA-Regel (Skill 3ac)")

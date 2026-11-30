@@ -271,53 +271,69 @@ function listenNr(zeile: string): ListenNr | null {
     mehrdeutig: m[3] === '.' && ORDINAL_NOMEN.test(zeile.slice(ende)) };
 }
 export type NummernEdit = [number, number, string];
-export function nummernEdits(text: string): NummernEdit[] {
-  if (!text || !text.includes('rgebnis')) return [];
-  const zeilen = text.split('\n');
+type ErgPunkt = { k: number; m: ListenNr | null; zaehlt: boolean; mehrdeutig: boolean; absatz: number; inhalt: string };
+// Punkte je Abschnitt „## Ergebnis“; Fortsetzung (eingerückt / hinter Zeile ohne Satzende) gehört zum Punkt davor. Sync: _ergebnis_punkte
+function ergebnisPunkte(text: string): [ErgPunkt[][], string[], number[]] {
+  const zeilen = (text || '').split('\n');
   const offs: number[] = [];
   let o = 0;
   for (const z of zeilen) { offs.push(o); o += z.length + 1; }
-  const edits: NummernEdit[] = [];
+  const abschnitte: ErgPunkt[][] = [];
   let i = 0;
   while (i < zeilen.length) {
     if (!/^#{1,6}\s*\**\s*ergebnis(?![\p{L}\p{N}_])/iu.test(zeilen[i].trim())) { i++; continue; }
     let j = i + 1;
     while (j < zeilen.length && !zeilen[j].trimStart().startsWith('#')) j++;
-    const punkte: [number, ListenNr | null, boolean][] = [];
-    let vorige: string | null = null;
+    const punkte: ErgPunkt[] = [];
+    let vorige: string | null = null, absatz = 0;
     for (let k = i + 1; k < j; k++) {
       const z = zeilen[k];
-      if (!z.trim()) { vorige = null; continue; }
+      if (!z.trim()) { if (vorige !== null) absatz++; vorige = null; continue; }
       const m = listenNr(z);
-      if ((m === null || m.mehrdeutig) && vorige !== null && (z[0] === ' ' || z[0] === '\t'
+      const mehrdeutig = !!m && m.mehrdeutig;
+      if ((m === null || mehrdeutig) && vorige !== null && (z[0] === ' ' || z[0] === '\t'
         || !PUNKT_ENDE.test(vorige.trimEnd().replace(/\*+$/, '').trimEnd()))) { vorige = z; continue; }
-      const rest = m && !m.mehrdeutig ? z.slice(m.ende) : z.replace(LISTE_PUNKT, '').trimStart();
-      punkte.push([k, m, !UNNUM_RE.test(rest.trim())]);
+      const rest = (m && !mehrdeutig ? z.slice(m.ende) : z.replace(LISTE_PUNKT, '')).trim();
+      punkte.push({ k, m, zaehlt: !UNNUM_RE.test(rest), mehrdeutig, absatz,
+        inhalt: rest.toLowerCase().replace(/[.!?:;* ]+$/, '').split(/\s+/).filter(Boolean).join(' ') });
       vorige = z;
     }
-    const mehrere = punkte.filter(p => p[2]).length >= 2;
+    abschnitte.push(punkte);
+    i = j;
+  }
+  return [abschnitte, zeilen, offs];
+}
+// Nummeriert wird nur ein Absatz mit schon nummerierten Punkten; ein Absatz ganz ohne Nummern bleibt (Ordi-Baustein v3.7.2,
+// IB-Lab-Absatz) – außer „wieder ≥ 2“: vorher stand in diesem Ergebnis genau EIN Punkt, und der steht noch da. Sync: nummern_edits
+export function nummernEdits(text: string, vorher: string | null = null): NummernEdit[] {
+  if (!text || !text.includes('rgebnis')) return [];
+  const [abschnitte, zeilen, offs] = ergebnisPunkte(text);
+  const alt = vorher ? ergebnisPunkte(vorher)[0] : [];
+  const edits: NummernEdit[] = [];
+  abschnitte.forEach((punkte, s) => {
+    const nummeriert = new Set(punkte.filter(p => p.m && !p.mehrdeutig).map(p => p.absatz));
+    const einzel = s < alt.length ? alt[s].filter(p => p.zaehlt) : [];
+    const wieder = einzel.length === 1 && punkte.some(p => p.inhalt === einzel[0].inhalt);
+    const aktiv = punkte.filter(p => wieder || nummeriert.has(p.absatz));
+    const mehrere = aktiv.filter(p => p.zaehlt).length >= 2;
     let nr = 0;
-    for (const [k, m, zaehlt] of punkte) {
-      const z = zeilen[k], a = offs[k];
-      if (m && m.mehrdeutig) {   // „5. Rippe …“: stimmt die Zahl an dieser Stelle → Nummer, sonst Text
-        if (zaehlt && mehrere) {
-          nr++;
-          if (m.n !== nr) { const lead = z.length - z.replace(/^[ \t]+/, '').length; edits.push([a + lead, a + lead, `${nr}. `]); }
-        }
+    for (const p of aktiv) {
+      const z = zeilen[p.k], a = offs[p.k], m = p.m;
+      const lead = z.length - z.replace(/^[ \t]+/, '').length;
+      if (m && p.mehrdeutig) {   // „5. Rippe …“: stimmt die Zahl an dieser Stelle → Nummer, sonst Text
+        if (p.zaehlt && mehrere) { nr++; if (m.n !== nr) edits.push([a + lead, a + lead, `${nr}. `]); }
         continue;
       }
-      if (zaehlt && mehrere) {
+      if (p.zaehlt && mehrere) {
         nr++;
         if (m) { if (m.n !== nr) edits.push([a + m.nStart, a + m.nEnde, String(nr)]); }
         else {
           const b = LISTE_PUNKT.exec(z);
-          if (b) edits.push([a, a + b[0].length, `${nr}. `]);
-          else { const lead = z.length - z.replace(/^[ \t]+/, '').length; edits.push([a + lead, a + lead, `${nr}. `]); }
+          edits.push(b ? [a, a + b[0].length, `${nr}. `] : [a + lead, a + lead, `${nr}. `]);
         }
       } else if (m) edits.push([m.vorFett ? a : a + m.nStart, a + m.ende, '']);
     }
-    i = j;
-  }
+  });
   return edits;
 }
 export const editsAnwenden = (text: string, edits: NummernEdit[]): string => {
@@ -336,8 +352,8 @@ export function cursorNachEdits(pos: number, edits: NummernEdit[]): number {
   }
   return pos + d;
 }
-export const ergebnisLueckenlos = (text: string): string => {
-  const e = nummernEdits(text);
+export const ergebnisLueckenlos = (text: string, vorher: string | null = null): string => {
+  const e = nummernEdits(text, vorher);
   return e.length ? editsAnwenden(text, e) : text;
 };
 

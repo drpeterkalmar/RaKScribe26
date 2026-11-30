@@ -2375,6 +2375,35 @@
      "HWS: { aktiv: true, lang: 'Halswirbelsäule' }, LWS: { aktiv: false"
     ]
    }
+  },
+  {
+   "id": "ergebnis-lueckenlos",
+   "titel": "Ergebnis im rechten Befundfeld sofort lückenlos: wird ein nummerierter Punkt gelöscht, eingefügt oder verschoben, stehen alle Punkte gleich wieder 1., 2., 3. … (Tippen ~300 ms entprellt, Diktat-Ergänzung, Reset, Restructure, und vor Kopieren/EOL/CAS-Brief immer); ein Punkt übrig → ohne Nummer, wieder ≥ 2 → nummeriert; nur die Nummern im Abschnitt Ergebnis, Befundtext/Messwerte/Datum/„5. Rippe“ bleiben; ein Absatz ganz ohne Nummern (wörtlicher Ordi-Baustein v3.7.2, IB-Lab-Absatz) bleibt unnummeriert",
+   "quelle": "Georg Riegler 30.11.2026 (Foto KaiScribe 3.31.0 LWS, Ergebnis 1, 2, 3, 6, 8, 9): „Wenn wir Punkte ändern, musst du direkt die Punkte darunter auch ändern“ (kaiscribe-nummern-zeller-n1)",
+   "datum": "2026-11-30",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "def nummern_edits(text, vorher=None):",
+     "def ergebnis_lueckenlos(text, vorher=None):"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "export function nummernEdits(text: string, vorher: string | null = null): NummernEdit[] {",
+     "export const ergebnisLueckenlos = (text: string, vorher: string | null = null): string => {"
+    ],
+    "source_code/RaKScribe.py": [
+     "self._nummern_jetzt(sofort=True)",
+     "text = br.ergebnis_lueckenlos(text, getattr(self, \"_nummern_stand\", None))"
+    ],
+    "web_app/src/App.tsx": [
+     "const brief = ergebnisLueckenlos(text, nummernStandRef.current);"
+    ],
+    "befund_regeln_fixtures.json": [
+     "Georg 30.11. Foto: 1,2,3,6,8,9 → 1–6",
+     "Ordi-Baustein: mehrere Ergebnis-Zeilen ohne Nummer bleiben unnummeriert (v3.7.2)"
+    ]
+   },
+   "notiz": "Ergänzt die Regel ergebnis-format (ein Punkt ohne Nummer, v3.18.3) um das Nachziehen beim Bearbeiten; ändert keinen Prompt."
   }
  ]
 }

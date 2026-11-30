@@ -683,6 +683,7 @@ ERGAENZUNG_STATUS = {"RECORDING": f"{ERGAENZUNG} · Aufnahme läuft · Pause = e
                      "PAUSED": f"{ERGAENZUNG} · Pause – steht rechts · Record: weiter · EOL: abschließen",
                      "PROCESSING": f"{ERGAENZUNG} wird eingefügt… – {ERGAENZUNG_REST}"}
 ERGAENZUNG_EOL = "Ergänzung wird eingefügt – danach EOL nochmals zum Abschließen"
+NUMMERN_ENTPRELLEN_MS = 300   # kaiscribe-nummern-zeller-n1: Ergebnis-Nummern ~300 ms nach der letzten Änderung
 ERGAENZUNG_EOL_FERTIG = "Ergänzung eingefügt – EOL nochmals zum Abschließen"
 # kaiscribe-sammel-2311 (Peter 23.11.2026, Videos RH 156/165: „funzt ned“): markierter Text im Befund wird durch das
 # Diktat ERSETZT – auch wenn die Markierung (Tk-„sel“) in der Pause durch PLAY, Fokuswechsel o. ä. verschwindet. Die
@@ -1434,6 +1435,11 @@ class RaKScribeApp(ctk.CTk):
         self._setup_report_formatting()
         for k in ("<Control-z>", "<Control-Z>"):     # 3.19.16: ein Schritt zurück im Befundfeld
             self.result_text._textbox.bind(k, self._rueckgaengig)
+        # kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis-Punkte nach jeder Änderung (getippt, diktiert, Reset,
+        # Restructure) entprellt lückenlos neu nummerieren; vor Kopieren/EOL zusätzlich sofort (_nummern_jetzt)
+        self._nummern_after = self._nummern_stand = None
+        for ev in ("<<Modified>>", "<KeyRelease>"):
+            self.result_text._textbox.bind(ev, self._nummern_planen, add="+")
         try:   # kaiscribe-sammel-2311: Markierung als eigener Tag (sichtbar, auch wenn „sel“ weg ist)
             tb = self.result_text._textbox
             tb.tag_configure(MARKIERUNG_TAG, background=MARKIERUNG_FARBE)
@@ -3073,6 +3079,7 @@ class RaKScribeApp(ctk.CTk):
         if self._job.vorschau("eol") is None or not _sm.sendefaehig(self.result_text.get("1.0", "end-1c").strip()):
             self._kurzhinweis("Erst INS, Befund prüfen, dann EOL")
             return False
+        self._nummern_jetzt(sofort=True)   # kaiscribe-nummern-zeller-n1: was nach CAS geht, ist lückenlos nummeriert
         return True
 
     def _ergaenzung_offen(self):
@@ -3171,6 +3178,49 @@ class RaKScribeApp(ctk.CTk):
         self._stand_erst = self._stand_ks = self._transkript_ks = self._fehl_stand = None
         self._stand_erst_geruest = False
         self._rueck = None
+
+    # ── kaiscribe-nummern-zeller-n1 (Georg 30.11.2026, Foto 3.31.0 LWS: nach Löschen „1, 2, 3, 6, 8, 9“): „Wenn wir
+    # Punkte ändern, musst du direkt die Punkte darunter auch ändern.“ Nur die Nummern am Zeilenanfang im Abschnitt
+    # „## Ergebnis“ (befund_regeln.nummern_edits), Zeichen für Zeichen – Cursor, Markierung, Tags bleiben stehen.
+    def _nummern_planen(self, _evt=None):
+        try:
+            if getattr(self, "_nummern_after", None) is not None:
+                self.after_cancel(self._nummern_after)
+            self._nummern_after = self.after(NUMMERN_ENTPRELLEN_MS, self._nummern_jetzt)
+        except Exception:
+            pass
+
+    def _nummern_jetzt(self, sofort=False):
+        """Ergebnis lückenlos nummerieren. sofort = letzte Sicherung vor Kopieren/EOL/Brücke (auch während einer
+        Verarbeitung). Während Verarbeitung/Mammo-Maske sonst nicht (Restructure verwirft sonst „währenddessen
+        geändert“). → True, wenn etwas geändert wurde."""
+        self._nummern_after = None
+        if not sofort and (self._job.zustand == _js.PROCESSING or getattr(self, "_maske_lauf", False)):
+            return False
+        try:
+            text = self.result_text.get("1.0", "end-1c")
+            edits = br.nummern_edits(text, getattr(self, "_nummern_stand", None))   # Stand des letzten Laufs: „wieder ≥ 2“
+            self._nummern_stand = br.edits_anwenden(text, edits) if edits else text
+            if not edits:
+                return False
+            n, tb = len(edits), getattr(self.result_text, "_textbox", None)
+            if tb is None:                           # (Attrappe ohne Tk-Text) ganzer Text
+                self.result_text.delete("1.0", "end")
+                self.result_text.insert("1.0", br.edits_anwenden(text, edits))
+                edits = []
+            for a, b, neu in reversed(edits):        # absteigend: frühere Positionen bleiben gültig
+                zeile = text.count("\n", 0, a) + 1
+                sp = a - (text.rfind("\n", 0, a) + 1)
+                if neu:                              # erst neu dahinter, dann alt weg: Cursor davor bleibt davor
+                    tb.insert(f"{zeile}.{sp + b - a}", neu)
+                if b > a:
+                    tb.delete(f"{zeile}.{sp}", f"{zeile}.{sp + b - a}")
+            log(f"[BEFUNDFELD] Ergebnis lückenlos neu nummeriert ({n} Nummer(n) angepasst"
+                + (", vor dem Weiterschicken)" if sofort else ")"))
+            return True
+        except Exception:
+            log_exception("[BEFUNDFELD] Ergebnis-Nummern")
+            return False
 
     def _rueckgaengig(self, _evt=None):
         """Strg+Z im Befundfeld: Stand vor dem letzten KaiScribe-Schritt (Diktat, Clear all, Reset, Restructure) zurück;
@@ -3580,7 +3630,8 @@ class RaKScribeApp(ctk.CTk):
     def copy_formatted_report(self, aus_knopf=False):
         """Befund (Markdown + HTML für Word) in die Zwischenablage. v3.2.3 (Gutachten P1-1): gibt True/False zurück,
         versucht es mehrmals (RIS/Teams halten die Zwischenablage oft kurz fest) und liest gegen (clipboard_win.py)."""
-        md_text = self.result_text.get("1.0", "end-1c").strip()
+        self._nummern_jetzt(sofort=True)   # kaiscribe-nummern-zeller-n1: kopiert wird nur lückenlos nummeriert
+        md_text = br.ergebnis_lueckenlos(self.result_text.get("1.0", "end-1c"), getattr(self, "_nummern_stand", None)).strip()
         if not md_text:
             return False
         if wav_modus():   # v3.16.0: die Zwischenablage gehört dem Menschen am PC
@@ -5083,6 +5134,7 @@ class RaKScribeApp(ctk.CTk):
             return
         self._ibl_eol_ok = False
         text = _cas.titel_sichern(text)   # kaiscribe-georg-2011-n1 (RH 67): Titel auch ohne „## “ als Überschrift
+        text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))   # kaiscribe-nummern-zeller-n1: CAS-Brief lückenlos
         pcm = self._cas_pcm()
         self._ibl_eol_pruefen(text)
         try:

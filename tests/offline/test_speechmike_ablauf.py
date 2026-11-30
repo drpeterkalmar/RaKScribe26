@@ -193,11 +193,16 @@ check("INS in Ruhe mit Diktat → Befund erneut aus dem Diktat-Feld (nichts eing
       and app._status_raw == "KONTROLLE" and S.AUFZ.tasten == [])
 
 # 3. von Hand ändern → EOL: genau der geänderte Text, ins zuletzt aktive Fremdfenster, danach alles leer
+app._nummern_jetzt()   # wie <<Modified>> im echten Befundfeld nach dem Befund (Stand für „wieder ≥ 2“)
 GEAENDERT = app.result_text.text + "\nVon Hand ergänzt."
 app.result_text.text = GEAENDERT
+ERWARTET = mod.br.ergebnis_lueckenlos(GEAENDERT.strip(), app._nummern_stand)
 druecke(app, "EOL")
 S.pump(app, lambda: S.AUFZ.tasten, 2)
-check("EOL: genau der sichtbare, geänderte Befund in der Zwischenablage", S.CLIPBOARD.data.get(13) == GEAENDERT.strip(),
+# kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): der von Hand angehängte 2. Ergebnispunkt geht lückenlos „1.“/„2.“ hinaus
+check("EOL: genau der sichtbare, geänderte Befund in der Zwischenablage (Ergebnis lückenlos nummeriert)",
+      S.CLIPBOARD.data.get(13) == ERWARTET
+      and S.CLIPBOARD.data.get(13).endswith("\n2. Von Hand ergänzt."),
       repr(S.CLIPBOARD.data.get(13))[:80])
 check("… SpeechMagic-Fenster aktiviert und genau einmal Strg+V", app._api.aktiviert == [42] and S.AUFZ.tasten == ["ctrl+v"],
       f"{app._api.aktiviert} / {S.AUFZ.tasten}")

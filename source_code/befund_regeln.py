@@ -380,30 +380,28 @@ def _listen_nr(zeile):
     return m, bool(m.group("sep") == "." and _ORDINAL_NOMEN.match(zeile[m.end():]))
 
 
-def nummern_edits(text):
-    """Nötige Änderungen für lückenlose Ergebnis-Nummern → [(start, ende, ersatz)] (Zeichen-Offsets im Text,
-    aufsteigend, nicht überlappend). Leer = schon lückenlos. Nur Zeilenanfänge im Abschnitt „## Ergebnis“."""
-    if not text or "rgebnis" not in text:
-        return []
-    zeilen = text.split("\n")
+def _ergebnis_punkte(text):
+    """Punkte je Abschnitt „## Ergebnis“ → [[{k, m, zaehlt, mehrdeutig, absatz, inhalt}]], dazu Zeilen + Offsets.
+    Fortsetzung (eingerückt oder hinter einer Zeile ohne Satzende) gehört zum Punkt davor; Absatz = Zeilen ohne Leerzeile."""
+    zeilen = (text or "").split("\n")
     offs, o = [], 0
     for z in zeilen:
         offs.append(o)
         o += len(z) + 1
-    edits = []
-    i = 0
+    abschnitte, i = [], 0
     while i < len(zeilen):
-        kopf = zeilen[i].strip()
-        if not re.match(r"^#{1,6}\s*\**\s*ergebnis\b", kopf, re.I):
+        if not re.match(r"^#{1,6}\s*\**\s*ergebnis\b", zeilen[i].strip(), re.I):
             i += 1
             continue
         j = i + 1
         while j < len(zeilen) and not zeilen[j].lstrip().startswith("#"):
             j += 1
-        punkte, vorige = [], None          # vorige = letzte Inhaltszeile (None = Blockanfang/Leerzeile davor)
+        punkte, vorige, absatz = [], None, 0   # vorige = letzte Inhaltszeile (None = Abschnittsanfang/Leerzeile davor)
         for k in range(i + 1, j):
             z = zeilen[k]
             if not z.strip():
+                if vorige is not None:
+                    absatz += 1
                 vorige = None
                 continue
             m, mehrdeutig = _listen_nr(z)
@@ -411,19 +409,41 @@ def nummern_edits(text):
                     z[:1] in (" ", "\t") or not vorige.rstrip().rstrip("*").rstrip().endswith(_PUNKT_ENDE)):
                 vorige = z
                 continue                    # Fortsetzung des Punkts davor
-            rest = z[m.end():] if m and not mehrdeutig else _LISTE_PUNKT.sub("", z).lstrip()
-            punkte.append((k, m, not _UNNUM_RE.match(rest.strip()), mehrdeutig))
+            rest = (z[m.end():] if m and not mehrdeutig else _LISTE_PUNKT.sub("", z)).strip()
+            punkte.append({"k": k, "m": m, "zaehlt": not _UNNUM_RE.match(rest), "mehrdeutig": mehrdeutig,
+                           "absatz": absatz, "inhalt": " ".join(rest.lower().rstrip(".!?:;* ").split())})
             vorige = z
-        zaehl = [p for p in punkte if p[2]]
-        mehrere = len(zaehl) >= 2
+        abschnitte.append(punkte)
+        i = j
+    return abschnitte, zeilen, offs
+
+
+def nummern_edits(text, vorher=None):
+    """Nötige Änderungen für lückenlose Ergebnis-Nummern → [(start, ende, ersatz)] (Zeichen-Offsets im Text,
+    aufsteigend, nicht überlappend). Leer = schon lückenlos. Nur Zeilenanfänge im Abschnitt „## Ergebnis“.
+    Nummeriert wird nur ein Absatz, der schon nummerierte Punkte hat (dort auch eingefügte Zeilen ohne Nummer); ein
+    Absatz ganz ohne Nummern bleibt (wörtlicher Ordi-Baustein v3.7.2, IB-Lab-Absatz) – außer „wieder ≥ 2“: vorher
+    (= Stand beim letzten Lauf) stand in diesem Ergebnis genau EIN Punkt, und der steht noch da."""
+    if not text or "rgebnis" not in text:
+        return []
+    abschnitte, zeilen, offs = _ergebnis_punkte(text)
+    alt = _ergebnis_punkte(vorher)[0] if vorher else []
+    edits = []
+    for s, punkte in enumerate(abschnitte):
+        nummeriert = {p["absatz"] for p in punkte if p["m"] and not p["mehrdeutig"]}
+        einzel = [p for p in alt[s] if p["zaehlt"]] if s < len(alt) else []
+        wieder = len(einzel) == 1 and einzel[0]["inhalt"] in {p["inhalt"] for p in punkte}
+        aktiv = [p for p in punkte if wieder or p["absatz"] in nummeriert]
+        mehrere = sum(p["zaehlt"] for p in aktiv) >= 2
         nr = 0
-        for k, m, zaehlt, mehrdeutig in punkte:
+        for p in aktiv:
+            k, m, zaehlt = p["k"], p["m"], p["zaehlt"]
             z, a = zeilen[k], offs[k]
-            if mehrdeutig:                  # „5. Rippe …“: stimmt die Zahl an dieser Stelle → Nummer, sonst Text
+            lead = len(z) - len(z.lstrip(" \t"))
+            if p["mehrdeutig"]:             # „5. Rippe …“: stimmt die Zahl an dieser Stelle → Nummer, sonst Text
                 if zaehlt and mehrere:
                     nr += 1
                     if int(m.group("n")) != nr:
-                        lead = len(z) - len(z.lstrip(" \t"))
                         edits.append((a + lead, a + lead, f"{nr}. "))
                 continue
             if zaehlt and mehrere:
@@ -433,14 +453,9 @@ def nummern_edits(text):
                         edits.append((a + m.start("n"), a + m.end("n"), str(nr)))
                 else:
                     b = _LISTE_PUNKT.match(z)
-                    if b:
-                        edits.append((a, a + b.end(), f"{nr}. "))
-                    else:
-                        lead = len(z) - len(z.lstrip(" \t"))
-                        edits.append((a + lead, a + lead, f"{nr}. "))
+                    edits.append((a, a + b.end(), f"{nr}. ") if b else (a + lead, a + lead, f"{nr}. "))
             elif m:                         # Einzelpunkt / „Vergleich zur Voruntersuchung …:“ → Nummer weg
                 edits.append((a + m.start("n") if not m.group("vor").strip() else a, a + m.end(), ""))
-        i = j
     return edits
 
 
@@ -473,9 +488,9 @@ def cursor_nach_edits(pos, edits):
     return pos + d
 
 
-def ergebnis_lueckenlos(text):
+def ergebnis_lueckenlos(text, vorher=None):
     """Ergebnis-Punkte lückenlos 1., 2., 3. … (ein Punkt ohne Nummer); sonst bleibt jedes Zeichen."""
-    e = nummern_edits(text)
+    e = nummern_edits(text, vorher)
     return edits_anwenden(text, e) if e else text
 
 

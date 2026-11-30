@@ -2323,7 +2323,7 @@
   ]
  },
  "lueckenlos": {
-  "_doc": "kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis-Punkte im rechten Befundfeld sofort lückenlos (ergebnis_lueckenlos ≡ ergebnisLueckenlos; ein Punkt ohne Nummer; sonst kein Zeichen geändert). cursor: pos → out = cursor_nach_edits ≡ cursorNachEdits.",
+  "_doc": "kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis-Punkte im rechten Befundfeld sofort lückenlos (ergebnis_lueckenlos(in, vorher) ≡ ergebnisLueckenlos; ein Punkt ohne Nummer; ein Absatz ganz ohne Nummern bleibt, außer vorher stand genau dieser eine Punkt da; sonst kein Zeichen geändert). cursor: pos → out = cursor_nach_edits ≡ cursorNachEdits.",
   "faelle": [
    {
     "name": "Georg 30.11. Foto: 1,2,3,6,8,9 → 1–6",
@@ -2351,9 +2351,26 @@
     "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Skoliose.\n2. Osteochondrose L4/L5.\n3. Spondylose."
    },
    {
-    "name": "wieder ≥ 2 Punkte → nummerieren",
+    "name": "wieder ≥ 2 Punkte (vorher genau dieser eine Punkt) → nummerieren",
     "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\nOsteochondrose L4/L5.\nSpondylose",
+    "vorher": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\nOsteochondrose L4/L5.",
     "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose"
+   },
+   {
+    "name": "Ordi-Baustein: mehrere Ergebnis-Zeilen ohne Nummer bleiben unnummeriert (v3.7.2)",
+    "in": "## Schulter\n\n## Befund\nx\n\n## Ergebnis\nRegelrechte Darstellung.\nKein Hinweis auf Fraktur.\nKeine Verkalkungen.",
+    "out": "## Schulter\n\n## Befund\nx\n\n## Ergebnis\nRegelrechte Darstellung.\nKein Hinweis auf Fraktur.\nKeine Verkalkungen."
+   },
+   {
+    "name": "Ordi-Baustein, vorher anderer Befund mit einem Punkt → bleibt unnummeriert",
+    "in": "## Schulter\n\n## Befund\nx\n\n## Ergebnis\nRegelrechte Darstellung.\nKein Hinweis auf Fraktur.",
+    "vorher": "## Knie\n\n## Ergebnis\nErguss.",
+    "out": "## Schulter\n\n## Befund\nx\n\n## Ergebnis\nRegelrechte Darstellung.\nKein Hinweis auf Fraktur."
+   },
+   {
+    "name": "IB-Lab-Absatz ohne Nummer nach Leerzeile bleibt, Anmerkung bleibt",
+    "in": "## Fuß\n\n## Befund\nx\n\n## Ergebnis\n1. Hallux valgus.\n3. Pes planus beidseits.\n\nBeinlängendifferenz von 15 mm, links kürzer.\nVarusfehlstellung rechts (HKA 5,8°).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel.",
+    "out": "## Fuß\n\n## Befund\nx\n\n## Ergebnis\n1. Hallux valgus.\n2. Pes planus beidseits.\n\nBeinlängendifferenz von 15 mm, links kürzer.\nVarusfehlstellung rechts (HKA 5,8°).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel."
    },
    {
     "name": "Befundtext mit „L2/L3“, „12 mm“ und „5.“ bleibt, schon lückenlos = unverändert",
@@ -2442,14 +2459,14 @@
    },
    {
     "name": "getippte neue Zeile: Cursor bleibt am Wortende, Zeilenanfang rückt hinter die Nummer",
-    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\nSpon",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Skoliose.\nSpon",
     "pos": [
-     211,
-     207
+     224,
+     220
     ],
     "out": [
-     214,
-     210
+     227,
+     223
     ]
    }
   ]

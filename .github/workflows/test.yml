@@ -104,6 +104,8 @@ jobs:
         run: python tests/offline/test_einfuegen.py
       - name: Befundfeld nie still überschreiben (Ergänzung, Clear all, Reset, Restructure, Strg+Z — PY = TS) (3.19.16)
         run: python tests/offline/test_befundfeld.py
+      - name: Ergebnis sofort lückenlos nummeriert (kaiscribe-nummern-zeller-n1, Georg 30.11.2026)
+        run: python tests/offline/test_nummern_lueckenlos.py
       - name: Markierung im Befund wird durch das Diktat ersetzt (RH 156/165, kaiscribe-sammel-2311)
         run: python tests/offline/test_markierung.py
       - name: Ursulas Durchsicht 20.11.2026 (Ganzbein-Seite laut CAS, keine leere Überschrift, Ergebnis ohne Leerzeile, HWS ohne Seite, %ig)
