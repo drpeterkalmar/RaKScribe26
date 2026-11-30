@@ -30,7 +30,8 @@ NACHLADEN_MAX_S = 600       # … höchstens 10 min nach dem Öffnen
 NACH_FERTIG_S = 15          # opus-senf-abgleich-ibl-vara-n1-einspielen: auch nach „fertig“ weiterlesen (IB Lab/Vara kommt später,
 NACH_FERTIG_MAX_S = 900     # Datei-Feld „v“ zählt hoch) – alle 15 s, höchstens 15 min nach dem Öffnen
 PRUEF_MS = 100              # wie oft der UI-Takt auf den Lese-Thread schaut (nur Abfrage, kein Warten)
-MAX_ZEICHEN = 2000          # Schutz gegen eine kaputte/riesige Datei
+MAX_ZEICHEN = 4000          # Schutz gegen eine kaputte/riesige Datei (senf-je-untersuchung-n1: war 2000, je Untersuchung
+                            # jetzt Befund + Ergebnis)
 
 LAEUFT = "laeuft"
 FERTIG = "fertig"
@@ -219,7 +220,9 @@ def gliederung(d, zeilen, leistungen=None, status=None):
     """Gemeinsame Hilfsfunktion beider Wege → [(art, text)], art = "status" | "titel" | "zeile".
     status („unauffaellig“/„nicht_beurteilbar“): zuerst je Untersuchung ("status", (name, wort)) – name "" = unbekannt.
     Dann die Zeilen (Reihenfolge bleibt) unter genau EINEM ("titel", name) je Untersuchung; Zeilen ohne eigenen Kopf
-    (Abgleich „Vara: …“, „RH 31 · IB Lab: …“) gehören zur Untersuchung mit derselben RH-Nummer bzw. der davor.
+    (Abgleich „Vara: …“, „RH 31 · IB Lab: …“) gehören zur Untersuchung ihres Moduls (senf-je-untersuchung-n1), sonst
+    zur Untersuchung mit derselben RH-Nummer bzw. der davor. Block nur „unauffällig“ → ("status", (name, wort)) an
+    seiner Stelle; alles unauffällig (Röntgen, mehrere Kürzel) → je Kürzel ein Status.
     Wirft nie: unerwartete Daten → Senf wie vor 3.33.6 (ohne Titel)."""
     try:
         return _gliederung(d, zeilen, leistungen, status)
@@ -227,46 +230,131 @@ def gliederung(d, zeilen, leistungen=None, status=None):
         return ([("status", ("", STATUS_WORT[status]))] if status in STATUS_WORT else []) + [("zeile", z) for z in zeilen]
 
 
+# ── senf-je-untersuchung-n1 (Peter 30.11.2026): „Bitte beim Senf die Untersuchungen voneinander trennen und nicht
+# zusammen mischen.“ Die VM (ris-mods opus_senf, senf-je-untersuchung-n1) schreibt bei mehreren CAS-Kürzeln je Untersuchung eine eigene
+# Zeile mit eigenem Kopf („RH 102 · lws · …“, „RH 102 · bü · unauffällig“, „RH 102 · Sonstiges · …“). Daraus wird je
+# Untersuchung ein Block: Titel + Zeilen, ein Block nur „unauffällig“ als EINE Zeile „Becken: unauffällig“. Abgleich-
+# Zeilen ohne Kopf (IB Lab/Vara/Rho) kommen in den Block der Untersuchung, zu der ihr Modul gehört (KOALA → Knie,
+# HIPPO → Becken/Hüfte …), sonst wie bisher. Alte Ablagen (ein Kopf „lws,bü“) bleiben ein Block wie in 3.33.6.
+_INHALT = re.compile(r"^\s*RH\s*\d*\s*·\s*[^·]*?\s*·\s*")
+_STATUS_INHALT = {"unauffällig": "unauffaellig", "ohne besonderheiten": "unauffaellig",
+                  "nicht beurteilbar": "nicht_beurteilbar"}
+_MODUL_ZEILE = (("hippo", re.compile(r"\bHIPPO\b")), ("frog", re.compile(r"\bFROG\b")),
+                ("lama", re.compile(r"\bLAMA\b")), ("squirrel", re.compile(r"\bSQUIRREL\b")),
+                ("panda", re.compile(r"\bPANDA\b")), ("koala", re.compile(r"\bKOALA\b|\bKL\s*\d")),
+                ("rho", re.compile(r"\bRho\b")), ("vara", re.compile(r"\bVara\b")))
+# Kürzel-Muster wie ris-mods opus_senf/senf_abgleich._UNTERS (+ Rho = LWS-Regel, PANDA = Hand)
+_MODUL_KUERZEL = {"hippo": re.compile(r"h[üu]|beck|cox|^bü"), "koala": re.compile(r"knie"),
+                  "frog": re.compile(r"fu(?:ß|ss)|vorf|vofu"), "lama": re.compile(r"ganzbein|beinachs|gba|^uex"),
+                  "squirrel": re.compile(r"gws|wirbels|skol"), "panda": re.compile(r"hand"),
+                  "rho": re.compile(r"lws"), "vara": re.compile(r"mam")}
+
+
+def block_status(z):
+    """„RH 102 · bü · unauffällig“ / „… · unauffällig (ohne Voraufnahme)“ → "unauffaellig"; anderes → None."""
+    z = " ".join(str(z or "").split())
+    if not zeile_kopf(z)[1]:
+        return None
+    t = re.sub(r"\s*\([^()]*\)\s*$", "", _INHALT.sub("", z, count=1)).strip().rstrip(".").strip().lower()
+    return _STATUS_INHALT.get(t)
+
+
+_ERGEBNIS = re.compile(r"^Ergebnis\s*:", re.I)
+
+
+def ist_ergebnis(z):
+    """Nachtrag 1 (Peter 30.11.2026 13:25, „je Untersuchung Befund und Ergebnis untereinander“): Ergebniszeile eines
+    Blocks („RH 102 · lws · Ergebnis: Osteochondrosis L5/S1.“)? Nur mit Kopf (Abgleich-Zeilen nie)."""
+    z = " ".join(str(z or "").split())
+    return bool(zeile_kopf(z)[1]) and bool(_ERGEBNIS.match(_INHALT.sub("", z, count=1)))
+
+
+def modul_kuerzel(z, kuerzel):
+    """Abgleich-Zeile („IB Lab: HIPPO …“, „(Senf zu KOALA: gering)“, „Rho: …“) → das Kürzel aus kuerzel, zu dem ihr Modul
+    gehört (erstes in CAS-Reihenfolge), sonst None."""
+    for m, rx in _MODUL_ZEILE:
+        if rx.search(str(z or "")):
+            return next((k for k in kuerzel if _MODUL_KUERZEL[m].search(k.lower())), None)
+    return None
+
+
+def _kuerzel(u):
+    return [k.strip() for k in _TEILE.split(" ".join(str(u or "").split()).rstrip("…")) if k.strip()]
+
+
 def _gliederung(d, zeilen, leistungen, status):
     faelle = _faelle(d)
-    out, gezeigt = [], set()
+    bloecke = []                             # {key, name, wort, zeilen} in Anzeige-Reihenfolge
+
+    def block(key, name):
+        b = next((b for b in bloecke if b["key"] == key), None) or \
+            next((b for b in bloecke if name and b["name"] == name), None)
+        if b is None:
+            b = {"key": key, "name": name, "wort": None, "zeilen": []}
+            bloecke.append(b)
+        return b
+
     if status in STATUS_WORT:
         st = []
         for e in faelle:
             b = str(e.get("befund") or "").strip().lower()
-            if b in STATUS_WORT:
-                st.append((_eintrag_name(e, leistungen), STATUS_WORT[b]))
+            if b not in STATUS_WORT:
+                continue
+            ks = _kuerzel(e.get("untersuchung"))
+            if str(e.get("art") or "") == "Röntgen" and len(ks) > 1:      # senf-je-untersuchung-n1: je Untersuchung
+                st += [(k.lower(), untersuchung_name(k, leistungen), STATUS_WORT[b]) for k in ks]
+            else:
+                st.append((",".join(ks).lower() or None, _eintrag_name(e, leistungen), STATUS_WORT[b]))
         if not st:                           # Datei ohne Einträge: Untersuchung aus den Zeilenköpfen
-            st = [(untersuchung_name(_voll(k, faelle), leistungen), STATUS_WORT[status])
+            st = [(k.lower(), untersuchung_name(_voll(k, faelle), leistungen), STATUS_WORT[status])
                   for k in dict.fromkeys(zeile_kopf(z)[1] for z in _zeilen(d)) if k]
-        st = list(dict.fromkeys(x for x in st if x[0])) or [("", STATUS_WORT[status])]
-        for name, wort in st:
-            out.append(("status", (name, wort)))
-            gezeigt.add(name)
-    gruppen, nach_rh = [], {}                # [schlüssel, name, [zeilen]]
+        st = [x for x in st if x[1]] or [(None, "", STATUS_WORT[status])]
+        for key, name, wort in st:
+            b = block(key, name)
+            b["wort"] = b["wort"] or wort
+    alle_k = list(dict.fromkeys(k for e in faelle for k in _kuerzel(e.get("untersuchung"))))
+    nach_rh, letzter = {}, None
     for z in zeilen:
         rh, kopf = zeile_kopf(z)
         if kopf:
-            g = next((g for g in gruppen if g[0] == kopf.lower()), None)
-            if g is None:
-                g = [kopf.lower(), untersuchung_name(_voll(kopf, faelle), leistungen), []]
-                gruppen.append(g)
+            key = kopf.lower()
+            b = next((b for b in bloecke if b["key"] == key), None) or block(
+                key, untersuchung_name(_voll(kopf, faelle), leistungen))
             if rh:
-                nach_rh.setdefault(rh, g)
-        elif rh in nach_rh:
-            g = nach_rh[rh]
-        elif gruppen:
-            g = gruppen[-1]
-        else:                                # Zeilen ohne Kopf ganz vorne: Titel nur, wenn es genau EINE Untersuchung gibt
-            namen = list(dict.fromkeys(n for n in (_eintrag_name(e, leistungen) for e in faelle) if n))
-            g = [None, namen[0] if len(namen) == 1 else "", []]
-            gruppen.append(g)
-        g[2].append(z)
-    for _, name, zs in gruppen:
-        if name and name not in gezeigt:
-            out.append(("titel", name))
-            gezeigt.add(name)
-        out += [("zeile", z) for z in zs]
+                nach_rh.setdefault(rh, b)
+            w = block_status(z)
+            if w and not b["zeilen"] and not b["wort"]:
+                b["wort"] = STATUS_WORT[w]   # Block nur „unauffällig“ → eine Zeile „Becken: unauffällig“
+                letzter = b
+                continue
+        else:
+            k = modul_kuerzel(z, list(dict.fromkeys(
+                [x for b in bloecke if b["key"] for x in b["key"].split(",")] + alle_k)))
+            if k:
+                b = next((b for b in bloecke if b["key"] and k.lower() in [x.strip() for x in b["key"].split(",")]),
+                         None) or block(k.lower(), untersuchung_name(k, leistungen))
+            elif rh in nach_rh:
+                b = nach_rh[rh]
+            elif letzter is not None:
+                b = letzter
+            else:                            # Zeilen ohne Kopf ganz vorne: Titel nur, wenn es genau EINE Untersuchung gibt
+                namen = list(dict.fromkeys(n for n in (_eintrag_name(e, leistungen) for e in faelle) if n))
+                b = block(None, namen[0] if len(namen) == 1 else "")
+        erg = [i for i, x in enumerate(b["zeilen"]) if ist_ergebnis(x)]
+        if erg and not ist_ergebnis(z):
+            b["zeilen"].insert(erg[0], z)    # Nachtrag 1: Ergebniszeile bleibt die letzte Zeile des Blocks
+        else:
+            b["zeilen"].append(z)
+        letzter = b
+    out, gezeigt = [], set()
+    for b in bloecke:
+        if b["wort"]:
+            out.append(("status", (b["name"], b["wort"])))
+            gezeigt.add(b["name"])
+        elif b["name"] and b["zeilen"] and b["name"] not in gezeigt:
+            out.append(("titel", b["name"]))
+            gezeigt.add(b["name"])
+        out += [("zeile", z) for z in b["zeilen"]]
     return out
 
 

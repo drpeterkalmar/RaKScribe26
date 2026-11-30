@@ -186,13 +186,15 @@ def senf_zeilen(d, ibl_an=False, leistungen=None):
         zeilen = [z for z in zeilen if not IBL_PRAEFIX.match(z)]
     # kaiscribe-senf-titel-n1: Inhalt wie bisher (ohne „RH xx · Untersuchung ·“, gekürzt, höchstens 6 Zeilen); der Kopf
     # der Rohzeile bestimmt nur noch die Titelzeile „[SENF] <Untersuchung>:“ davor (senf_anzeige.gliederung)
-    paare = [(x, i) for x, i in ((x, senf_kuerzen(senf_inhalt(x))) for x in zeilen) if i][:6]
+    # senf-je-untersuchung-n1 Nachtrag 1: Zeilengrenze je Block (Befund ≤ 3 + 1 Ergebnis) statt gesamt; Blöcke ohne
+    # Ergebnis (Altformat) teilen sich wie bisher höchstens 6 Zeilen (senf_begrenzen)
+    paare = [(x, i) for x, i in ((x, senf_kuerzen(senf_inhalt(x))) for x in zeilen) if i][:40]
     inhalt = dict(paare)
     if not paare and bef not in _senf.STATUS_WORT:
         return "nichts", []
     out = []
-    for art, x in _senf.gliederung(d, [r for r, _ in paare], leistungen,
-                                   bef if bef in _senf.STATUS_WORT else None):
+    for art, x in senf_begrenzen(_senf.gliederung(d, [r for r, _ in paare], leistungen,
+                                                  bef if bef in _senf.STATUS_WORT else None)):
         if art == "status":
             out.append(f"{SENF_FOLGE}{x[0]}: {x[1]}" if x[0] else MARKE_KURZ + " " + x[1])
         elif art == "titel":
@@ -202,9 +204,40 @@ def senf_zeilen(d, ibl_an=False, leistungen=None):
     return "fertig", out
 
 
+SENF_ALT_MAX = 6          # Altformat (Blöcke ohne Ergebniszeile): höchstens so viele Senf-Zeilen gesamt, wie bisher
+SENF_BLOCK_BEFUND_MAX = 3 # Block mit Ergebniszeile: höchstens 3 Befund-Zeilen + 1 Ergebnis (Nachtrag 1, Peter 30.11.)
+
+
+def senf_begrenzen(teile):
+    """gliederung → dieselbe Liste, Zeilen je Block begrenzt: Block mit Ergebniszeile → ≤ 3 übrige Zeilen + die erste
+    Ergebniszeile (bleibt letzte); Blöcke ohne Ergebnis teilen sich ≤ 6 Zeilen (wie bis 3.33.6). Titel ohne Zeile fällt weg."""
+    bloecke, cur = [], None
+    for art, x in teile:
+        if art in ("status", "titel") or cur is None:
+            cur = [(art, x)] if art != "zeile" else [None]
+            bloecke.append(cur)
+            if art != "zeile":
+                continue
+        cur.append((art, x))
+    out, rest = [], SENF_ALT_MAX
+    for b in bloecke:
+        kopf, zs = b[0], [x for _, x in b[1:]]
+        erg = [z for z in zs if _senf.ist_ergebnis(z)]
+        if erg:
+            zs = [z for z in zs if not _senf.ist_ergebnis(z)][:SENF_BLOCK_BEFUND_MAX] + erg[:1]
+        else:
+            zs, rest = zs[:rest], rest - min(rest, len(zs))
+        if kopf is not None and (kopf[0] == "status" or zs):
+            out.append(kopf)
+        out += [("zeile", z) for z in zs]
+    return out
+
+
 def ist_titel(z):
     """Titel-/Statuszeile der Gliederung („[SENF] LWS:“, „[SENF] LWS: unauffällig“, „[SENF] unauffällig“)?"""
     z = " ".join(str(z or "").split())
+    if re.match(re.escape(SENF_FOLGE) + r"\s*(Befund|Ergebnis)\s*:", z, re.I):
+        return False                        # Nachtrag 1: „[SENF] Befund: …“/„[SENF] Ergebnis: …“ sind Senf-Zeilen
     return z in (SENF_UNAUFFAELLIG, SENF_NICHT_BEURTEILBAR) or z.startswith(SENF_FOLGE) and (
         z.endswith(":") or any(z.endswith(": " + w) for w in _senf.STATUS_WORT.values()))
 
