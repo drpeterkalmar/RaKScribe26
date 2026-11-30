@@ -1019,8 +1019,10 @@ ce("INS → Befund rechts zur Kontrolle, nichts eingefügt/kopiert, LED grün",
    f"{g('ins', 'status')} / {str(g('ins', 'result', ''))[:30]!r} / {g('ins', 'led')} / {str(g('ins', 'zwischenablage', ''))[:30]!r}")
 geaendert = str(g("geaendert", "result", ""))
 ce("Befund von Hand geändert", geaendert.endswith("Von Hand ergänzt."), geaendert[-30:])
-ce("EOL → genau der geänderte Befund in der Windows-Zwischenablage, alles leer, LED aus",
-   g("eol", "zwischenablage") == geaendert.strip() and g("eol", "result") == "" and g("eol", "transcript") == ""
+sys.path.insert(0, str(REPO / "source_code"))
+import befund_regeln as _br  # noqa: E402  kaiscribe-nummern-zeller-n1: von Hand angehängter Punkt geht als „2.“ hinaus
+ce("EOL → genau der geänderte Befund (Ergebnis lückenlos nummeriert) in der Windows-Zwischenablage, alles leer, LED aus",
+   g("eol", "zwischenablage") == _br.ergebnis_lueckenlos(geaendert, str(g("ins", "result", ""))).strip() and g("eol", "result") == "" and g("eol", "transcript") == ""
    and g("eol", "led") == "aus", f"{str(g('eol', 'zwischenablage', ''))[-30:]!r} / {g('eol', 'hinweis')}")
 ce("… Einfügen nur ins sicher aktivierte Fremdfenster, sonst nur kopiert (Hinweis)",
    "eingefügt in" in str(g("eol", "hinweis", "")) or "Befund kopiert" in str(g("eol", "hinweis", "")), str(g("eol", "hinweis")))
