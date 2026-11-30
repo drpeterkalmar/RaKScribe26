@@ -237,8 +237,8 @@ with open(os.path.join(senf_ordner, NR + ".json"), "w", encoding="utf-8") as f: 
 t0 = time.time()
 while time.time() - t0 < 12 and not api.einfuege:
     time.sleep(0.2)
-check("KaiScribe-Fenster ganz zu → SpeechMagic-Diktat → [SENF] eingefügt (Senf kam nach dem Öffnen)",
-      len(api.einfuege) == 1 and "[SENF] Gelenkerguss" in api.texte["E100"], (api.einfuege, LOGS))
+check("KaiScribe-Fenster ganz zu → SpeechMagic-Diktat → Senf im Rahmen eingefügt (Senf kam nach dem Öffnen)",
+      len(api.einfuege) == 1 and "\nGelenkerguss\r\n————Senf Ende————" in api.texte["E100"], (api.einfuege, LOGS))
 check("… Log: erkannt + eingefügt (nur Nummer/Zeilenzahl)",
       any(NR in l and "erkannt" in l for l in LOGS) and any(NR in l and "eingefügt" in l for l in LOGS), LOGS)
 merker = json.load(open(os.path.join(M.MERKER_X_STANDARD, NR + ".json"), encoding="utf-8"))

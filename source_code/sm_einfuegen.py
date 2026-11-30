@@ -40,7 +40,13 @@ Ablauf (eigener Hintergrund-Thread, Takt 0,5 s, blockiert die Oberfläche nie):
 Schalter: SM_SENF / SM_IBL in config.ini (Kürzel, Standard kp, „aus“ = niemand) und zentral die Freigabe
 SM_FREIGABE_DATEI im Brücken-Ordner auf X: (fehlt = AUS, Release-Regel Georg: erst nach dem Lauf an 451898) sowie der
 Notschalter SM_AUS_DATEI (liegt = AUS). Netz: alles bleibt in der Ordination, an keine KI geht etwas.
-Tests: tests/offline/test_sm_einfuegen.py
+senf-je-untersuchung-n1 (Peter 30.11.2026, KaiScribe 3.33.7): Senf je Untersuchung ein eigener Block (Titel, „Befund: …“,
+„Ergebnis: …“, unauffällig als eine Zeile „Becken: unauffällig“) und – Nachtrag 2 – statt „[SENF] “ vor jeder Zeile EIN
+Rahmen „————Senf————“ … „————Senf Ende————“ (SM_SENF_RAHMEN = minus → „----- Senf -----“). Der Rahmen übernimmt alle
+Aufgaben der Marke: Übernehmen löscht genau die zwei Rahmenzeilen, Warnung beim Schließen, Wiedererkennen; später
+nachkommende Senf-Zeilen kommen VOR die Endzeile (Win32.einfuegen_vor), nie ein zweiter Rahmen. „[SENF]“ (Altformat)
+wird weiter erkannt und übernommen.
+Tests: tests/offline/test_sm_einfuegen.py, test_senf_je_untersuchung.py
 """
 import json
 import os
