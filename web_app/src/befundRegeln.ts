@@ -250,6 +250,97 @@ export function ergebnisNummerieren(report: string): string {
   return out.join('\n');
 }
 
+// ── kaiscribe-nummern-zeller-n1 (Georg 30.11.2026, Foto 3.31.0 LWS „1, 2, 3, 6, 8, 9“): Ergebnis-Punkte sofort lückenlos
+// 1., 2., 3. … neu nummerieren, sonst kein Zeichen ändern (kein Satzpunkt, keine Großschreibung). Ein Punkt → Nummer weg
+// (v3.18.3). Befundtext, Messwerte, Datum („12.03.2025 …“) und Ordnungszahlen („5. Rippe …“) bleiben. Sync: befund_regeln.py
+const LISTE_NR = /^([ \t]*(?:\*\*)?[ \t]*)(\d{1,2})([.)])([ \t]*(?:\*\*)?[ \t]*)(?=\S|$)/;
+const LISTE_PUNKT = /^[ \t]*[-•–][ \t]+/;
+const ORDINAL_NOMEN = new RegExp('^(?:Rippe|Zehe|Finger|Strahl|Mittel(?:fuß|fuss|hand|glied)|Meta(?:tars|carp|karp)|Lenden|Brust|Hals|Lumbal|Sakral'
+  + '|Kreuzbein|Steiß|Steiss|Wirbel|Zwischenwirbel|[LBHS]WK|Segment|Interkostal|ICR|Grad|Ebene|Lebens|Woche|Monat|Jahr'
+  + '|Tag|Hälfte|Drittel|Viertel|Sehnenfach|Kompartiment|Phalanx|Grund|End|Keilbein|Os(?![\\p{L}\\p{N}_])|Tarsometatars|Dornfortsatz'
+  + '|Querfortsatz|Bandscheib|Lj(?![\\p{L}\\p{N}_]))', 'iu');
+const PUNKT_ENDE = /[.!?:;]$/;
+type ListenNr = { nStart: number; nEnde: number; ende: number; vorFett: boolean; n: number; mehrdeutig: boolean };
+// Datum „12.03.“ ist keine Nummer; „5. Rippe …“ ist mehrdeutig (in einer Liste Nummer nur, wenn sie an der Stelle stimmt)
+function listenNr(zeile: string): ListenNr | null {
+  const m = LISTE_NR.exec(zeile);
+  if (!m) return null;
+  const nStart = m[1].length, nEnde = nStart + m[2].length, sepEnde = nEnde + 1, ende = m[0].length;
+  if (m[3] === '.' && /\d/.test(zeile.slice(sepEnde, sepEnde + 1))) return null;
+  return { nStart, nEnde, ende, vorFett: m[1].trim() !== '', n: parseInt(m[2], 10),
+    mehrdeutig: m[3] === '.' && ORDINAL_NOMEN.test(zeile.slice(ende)) };
+}
+export type NummernEdit = [number, number, string];
+export function nummernEdits(text: string): NummernEdit[] {
+  if (!text || !text.includes('rgebnis')) return [];
+  const zeilen = text.split('\n');
+  const offs: number[] = [];
+  let o = 0;
+  for (const z of zeilen) { offs.push(o); o += z.length + 1; }
+  const edits: NummernEdit[] = [];
+  let i = 0;
+  while (i < zeilen.length) {
+    if (!/^#{1,6}\s*\**\s*ergebnis(?![\p{L}\p{N}_])/iu.test(zeilen[i].trim())) { i++; continue; }
+    let j = i + 1;
+    while (j < zeilen.length && !zeilen[j].trimStart().startsWith('#')) j++;
+    const punkte: [number, ListenNr | null, boolean][] = [];
+    let vorige: string | null = null;
+    for (let k = i + 1; k < j; k++) {
+      const z = zeilen[k];
+      if (!z.trim()) { vorige = null; continue; }
+      const m = listenNr(z);
+      if ((m === null || m.mehrdeutig) && vorige !== null && (z[0] === ' ' || z[0] === '\t'
+        || !PUNKT_ENDE.test(vorige.trimEnd().replace(/\*+$/, '').trimEnd()))) { vorige = z; continue; }
+      const rest = m && !m.mehrdeutig ? z.slice(m.ende) : z.replace(LISTE_PUNKT, '').trimStart();
+      punkte.push([k, m, !UNNUM_RE.test(rest.trim())]);
+      vorige = z;
+    }
+    const mehrere = punkte.filter(p => p[2]).length >= 2;
+    let nr = 0;
+    for (const [k, m, zaehlt] of punkte) {
+      const z = zeilen[k], a = offs[k];
+      if (m && m.mehrdeutig) {   // „5. Rippe …“: stimmt die Zahl an dieser Stelle → Nummer, sonst Text
+        if (zaehlt && mehrere) {
+          nr++;
+          if (m.n !== nr) { const lead = z.length - z.replace(/^[ \t]+/, '').length; edits.push([a + lead, a + lead, `${nr}. `]); }
+        }
+        continue;
+      }
+      if (zaehlt && mehrere) {
+        nr++;
+        if (m) { if (m.n !== nr) edits.push([a + m.nStart, a + m.nEnde, String(nr)]); }
+        else {
+          const b = LISTE_PUNKT.exec(z);
+          if (b) edits.push([a, a + b[0].length, `${nr}. `]);
+          else { const lead = z.length - z.replace(/^[ \t]+/, '').length; edits.push([a + lead, a + lead, `${nr}. `]); }
+        }
+      } else if (m) edits.push([m.vorFett ? a : a + m.nStart, a + m.ende, '']);
+    }
+    i = j;
+  }
+  return edits;
+}
+export const editsAnwenden = (text: string, edits: NummernEdit[]): string => {
+  let out = '', pos = 0;
+  for (const [a, b, s] of edits) { out += text.slice(pos, a) + s; pos = b; }
+  return out + text.slice(pos);
+};
+// Cursor/Markierung nach den Edits wie die Tk-Marke „insert“ (Sync: befund_regeln.py cursor_nach_edits)
+export function cursorNachEdits(pos: number, edits: NummernEdit[]): number {
+  let d = 0;
+  for (const [a, b, s] of edits) {
+    if (a === b) { if (pos < a) break; d += s.length; continue; }
+    if (pos <= a) break;
+    if (pos < b) return a + d;
+    d += s.length - (b - a);
+  }
+  return pos + d;
+}
+export const ergebnisLueckenlos = (text: string): string => {
+  const e = nummernEdits(text);
+  return e.length ? editsAnwenden(text, e) : text;
+};
+
 export function befundUeberschriftSichern(report: string): string {
   if (!report || !report.includes('## Ergebnis')) return report;
   const out: string[] = [];

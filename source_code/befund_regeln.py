@@ -353,6 +353,132 @@ def ergebnis_nummerieren(report):
     return "\n".join(out)
 
 
+# ── kaiscribe-nummern-zeller-n1 (Georg 30.11.2026, Foto KaiScribe 3.31.0 LWS: nach Löschen „1, 2, 3, 6, 8, 9“): „Wenn
+# wir Punkte ändern, musst du direkt die Punkte darunter auch ändern.“ Lückenlos neu nummerieren, OHNE sonst etwas am
+# Text zu ändern (kein Satzpunkt, keine Großschreibung – der Arzt tippt gerade): nur die Nummer am Zeilenanfang der
+# Punkte im Abschnitt „## Ergebnis“. Ein Punkt → Nummer weg (v3.18.3), ≥ 2 → 1., 2., 3. Befundtext, Messwerte
+# („L2/L3“, „12 mm“), Datumsangaben („12.03.2025 …“) und Ordnungszahlen der Anatomie („5. Rippe …“) bleiben.
+# Fortsetzungszeile ohne Nummer (eingerückt oder hinter einer Zeile ohne Satzende) gehört zum Punkt davor.
+# Sync: befundRegeln.ts ergebnisLueckenlos / nummernEdits / cursorNachEdits; Fixtures „lueckenlos“.
+_LISTE_NR = re.compile(r"^(?P<vor>[ \t]*(?:\*\*)?[ \t]*)(?P<n>\d{1,2})(?P<sep>[.)])(?P<nach>[ \t]*(?:\*\*)?[ \t]*)(?=\S|$)")
+_LISTE_PUNKT = re.compile(r"^[ \t]*[-•–][ \t]+")
+# „5. Rippe“, „3. Zehe“, „4. Lendenwirbel“, „2. Grades“ … am Zeilenanfang ist eine Ordnungszahl, keine Listennummer
+_ORDINAL_NOMEN = re.compile(
+    r"(?:Rippe|Zehe|Finger|Strahl|Mittel(?:fuß|fuss|hand|glied)|Meta(?:tars|carp|karp)|Lenden|Brust|Hals|Lumbal|Sakral"
+    r"|Kreuzbein|Steiß|Steiss|Wirbel|Zwischenwirbel|[LBHS]WK|Segment|Interkostal|ICR|Grad|Ebene|Lebens|Woche|Monat|Jahr"
+    r"|Tag|Hälfte|Drittel|Viertel|Sehnenfach|Kompartiment|Phalanx|Grund|End|Keilbein|Os\b|Tarsometatars|Dornfortsatz"
+    r"|Querfortsatz|Bandscheib|Lj\b)", re.I)
+_PUNKT_ENDE = (".", "!", "?", ":", ";")
+
+
+def _listen_nr(zeile):
+    """Listennummer am Zeilenanfang → (Match, mehrdeutig) oder (None, False). Ein Datum „12.03.“ ist keine Nummer;
+    „5. Rippe …“ ist mehrdeutig: in einer Liste nur dann Nummer, wenn sie an der Stelle stimmt, sonst Ordnungszahl."""
+    m = _LISTE_NR.match(zeile)
+    if not m or (m.group("sep") == "." and zeile[m.end("sep"):m.end("sep") + 1].isdigit()):
+        return None, False
+    return m, bool(m.group("sep") == "." and _ORDINAL_NOMEN.match(zeile[m.end():]))
+
+
+def nummern_edits(text):
+    """Nötige Änderungen für lückenlose Ergebnis-Nummern → [(start, ende, ersatz)] (Zeichen-Offsets im Text,
+    aufsteigend, nicht überlappend). Leer = schon lückenlos. Nur Zeilenanfänge im Abschnitt „## Ergebnis“."""
+    if not text or "rgebnis" not in text:
+        return []
+    zeilen = text.split("\n")
+    offs, o = [], 0
+    for z in zeilen:
+        offs.append(o)
+        o += len(z) + 1
+    edits = []
+    i = 0
+    while i < len(zeilen):
+        kopf = zeilen[i].strip()
+        if not re.match(r"^#{1,6}\s*\**\s*ergebnis\b", kopf, re.I):
+            i += 1
+            continue
+        j = i + 1
+        while j < len(zeilen) and not zeilen[j].lstrip().startswith("#"):
+            j += 1
+        punkte, vorige = [], None          # vorige = letzte Inhaltszeile (None = Blockanfang/Leerzeile davor)
+        for k in range(i + 1, j):
+            z = zeilen[k]
+            if not z.strip():
+                vorige = None
+                continue
+            m, mehrdeutig = _listen_nr(z)
+            if (m is None or mehrdeutig) and vorige is not None and (
+                    z[:1] in (" ", "\t") or not vorige.rstrip().rstrip("*").rstrip().endswith(_PUNKT_ENDE)):
+                vorige = z
+                continue                    # Fortsetzung des Punkts davor
+            rest = z[m.end():] if m and not mehrdeutig else _LISTE_PUNKT.sub("", z).lstrip()
+            punkte.append((k, m, not _UNNUM_RE.match(rest.strip()), mehrdeutig))
+            vorige = z
+        zaehl = [p for p in punkte if p[2]]
+        mehrere = len(zaehl) >= 2
+        nr = 0
+        for k, m, zaehlt, mehrdeutig in punkte:
+            z, a = zeilen[k], offs[k]
+            if mehrdeutig:                  # „5. Rippe …“: stimmt die Zahl an dieser Stelle → Nummer, sonst Text
+                if zaehlt and mehrere:
+                    nr += 1
+                    if int(m.group("n")) != nr:
+                        lead = len(z) - len(z.lstrip(" \t"))
+                        edits.append((a + lead, a + lead, f"{nr}. "))
+                continue
+            if zaehlt and mehrere:
+                nr += 1
+                if m:
+                    if int(m.group("n")) != nr:
+                        edits.append((a + m.start("n"), a + m.end("n"), str(nr)))
+                else:
+                    b = _LISTE_PUNKT.match(z)
+                    if b:
+                        edits.append((a, a + b.end(), f"{nr}. "))
+                    else:
+                        lead = len(z) - len(z.lstrip(" \t"))
+                        edits.append((a + lead, a + lead, f"{nr}. "))
+            elif m:                         # Einzelpunkt / „Vergleich zur Voruntersuchung …:“ → Nummer weg
+                edits.append((a + m.start("n") if not m.group("vor").strip() else a, a + m.end(), ""))
+        i = j
+    return edits
+
+
+def edits_anwenden(text, edits):
+    out, pos = [], 0
+    for a, b, s in edits:
+        out.append(text[pos:a])
+        out.append(s)
+        pos = b
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def cursor_nach_edits(pos, edits):
+    """Cursor-/Markierungs-Offset nach den Edits, wie die Tk-Marke „insert“ (Rechts-Schwerkraft): eingefügte Nummer
+    vor dem Cursor schiebt ihn nach rechts; ersetzte Nummer (erst neu dahinter, dann alt weg) – Cursor davor bleibt
+    davor, dahinter bleibt dahinter, mitten drin → davor."""
+    d = 0
+    for a, b, s in edits:
+        if a == b:
+            if pos < a:
+                break
+            d += len(s)
+            continue
+        if pos <= a:
+            break
+        if pos < b:
+            return a + d
+        d += len(s) - (b - a)
+    return pos + d
+
+
+def ergebnis_lueckenlos(text):
+    """Ergebnis-Punkte lückenlos 1., 2., 3. … (ein Punkt ohne Nummer); sonst bleibt jedes Zeichen."""
+    e = nummern_edits(text)
+    return edits_anwenden(text, e) if e else text
+
+
 def befund_ueberschrift_sichern(report):
     """Fehlt in einem Block zwischen '## Titel' und '## Ergebnis' die Zeile '## Befund' (Gemini lässt sie
     gelegentlich weg), wird sie direkt nach der Titelzeile ergänzt."""

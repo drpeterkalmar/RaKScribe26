@@ -2,13 +2,19 @@
 // Pendant zu ../befund_regeln_test.py (das ruft dieses Skript auf).
 //   cd web_app && node --experimental-strip-types befund_regeln_test.mjs
 import { readFileSync } from 'node:fs';
-import { csaBereinigen, splitRegionen, ergebnisNummerieren, befundUeberschriftSichern, ergebnisMitSeite, titelMitSeite, mammasonoBeidseits, promptVersion, stripPromptMarker, rhoErkennen, rhoEinfuegen, widersprucheBereinigen, abschnitteBereinigen, satzEinschraenken, widerspruchBefunde, widerspruchPrompt, ohneEmpfehlungen, kurzsaetzeSichern, klGrade, klBereinigen, klAdjektivGrade, arthroseBereinigen, sttSatzzeichen, grundregeln, rhoAnsEnde, rhoRegel, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, nachbearbeiten, befundSchluss } from './src/befundRegeln.ts';
+import { csaBereinigen, splitRegionen, ergebnisNummerieren, befundUeberschriftSichern, ergebnisMitSeite, titelMitSeite, mammasonoBeidseits, promptVersion, stripPromptMarker, rhoErkennen, rhoEinfuegen, widersprucheBereinigen, abschnitteBereinigen, satzEinschraenken, widerspruchBefunde, widerspruchPrompt, ohneEmpfehlungen, kurzsaetzeSichern, klGrade, klBereinigen, klAdjektivGrade, arthroseBereinigen, sttSatzzeichen, grundregeln, rhoAnsEnde, rhoRegel, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, nachbearbeiten, befundSchluss, ergebnisLueckenlos, nummernEdits, cursorNachEdits } from './src/befundRegeln.ts';
 
 const F = JSON.parse(readFileSync(new URL('../befund_regeln_fixtures.json', import.meta.url), 'utf8'));
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)}`); };
 for (const c of F.split) { const g = splitRegionen(c.in); check(JSON.stringify(g) === JSON.stringify(c.out), 'split: ' + c.name, g); }
 for (const c of F.nummerieren) { const g = ergebnisNummerieren(c.in); check(g === c.out, 'num: ' + c.name, g); }
+// kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis sofort lückenlos
+for (const c of F.lueckenlos.faelle) {
+  const g = ergebnisLueckenlos(c.in); check(g === c.out, 'lückenlos: ' + c.name, g);
+  check(ergebnisLueckenlos(g) === g, 'lückenlos zweimal gleich: ' + c.name.slice(0, 50), 'nicht idempotent');
+}
+for (const c of F.lueckenlos.cursor) { const e = nummernEdits(c.in); const g = c.pos.map(p => cursorNachEdits(p, e)); check(JSON.stringify(g) === JSON.stringify(c.out), 'lückenlos Cursor: ' + c.name, g); }
 for (const c of F.csa) { const g = csaBereinigen(c.in); check(g === c.out, 'csa: ' + c.name, g); }
 for (const c of F.befund_sichern) { const g = befundUeberschriftSichern(c.in); check(g === c.out, 'sichern: ' + c.name, g); }
 for (const c of F.ergebnis_seite) { const g = ergebnisMitSeite(c.ergebnis, c.raw); check(g === c.out, 'ergebnis: ' + c.raw, g); }

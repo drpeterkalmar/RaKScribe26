@@ -2321,5 +2321,137 @@
     "out": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung der Lendenwirbelsäule.\n\n## Ergebnis\nRegelrechte Darstellung der Lendenwirbelsäule."
    }
   ]
+ },
+ "lueckenlos": {
+  "_doc": "kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis-Punkte im rechten Befundfeld sofort lückenlos (ergebnis_lueckenlos ≡ ergebnisLueckenlos; ein Punkt ohne Nummer; sonst kein Zeichen geändert). cursor: pos → out = cursor_nach_edits ≡ cursorNachEdits.",
+  "faelle": [
+   {
+    "name": "Georg 30.11. Foto: 1,2,3,6,8,9 → 1–6",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose.\n3. Facettengelenksarthrose L5/S1.\n6. Skoliose.\n8. Hyperlordose.\n9. Kein Frakturnachweis.",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose.\n3. Facettengelenksarthrose L5/S1.\n4. Skoliose.\n5. Hyperlordose.\n6. Kein Frakturnachweis."
+   },
+   {
+    "name": "Löschen bis 1 Punkt → unnummeriert",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n3. Osteochondrose L4/L5.",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\nOsteochondrose L4/L5."
+   },
+   {
+    "name": "Löschen bis 1 Punkt, Leerzeile danach bleibt",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n2. Spondylose.\n",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\nSpondylose.\n"
+   },
+   {
+    "name": "Einfügen in der Mitte (getippte Zeile ohne Nummer) → nummeriert, folgende rücken nach",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\nSpondylose.\n2. Skoliose.",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose.\n3. Skoliose."
+   },
+   {
+    "name": "Verschoben (3 vor 1) → wieder 1., 2., 3.",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n3. Skoliose.\n1. Osteochondrose L4/L5.\n2. Spondylose.",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Skoliose.\n2. Osteochondrose L4/L5.\n3. Spondylose."
+   },
+   {
+    "name": "wieder ≥ 2 Punkte → nummerieren",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\nOsteochondrose L4/L5.\nSpondylose",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose"
+   },
+   {
+    "name": "Befundtext mit „L2/L3“, „12 mm“ und „5.“ bleibt, schon lückenlos = unverändert",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose.",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose."
+   },
+   {
+    "name": "Mehrzeiliger Punkt: Fortsetzung ohne Nummer gehört zum Punkt",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5 mit\nreaktiven Spondylophyten.\n4. Skoliose.\n  eingerückte Zeile 7. bleibt.\n7. Spondylose.",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5 mit\nreaktiven Spondylophyten.\n2. Skoliose.\n  eingerückte Zeile 7. bleibt.\n3. Spondylose."
+   },
+   {
+    "name": "Ordnungszahl „5. Rippe“ als Einzelpunkt ist keine Nummer",
+    "in": "## Thorax\n\n## Befund\nFraktur.\n\n## Ergebnis\n5. Rippe rechts frakturiert.",
+    "out": "## Thorax\n\n## Befund\nFraktur.\n\n## Ergebnis\n5. Rippe rechts frakturiert."
+   },
+   {
+    "name": "Datum am Punktanfang ist keine Nummer (zweiter Punkt → 1. davor)",
+    "in": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n12.03.2025: Befund stabil.\n2. Erguss.",
+    "out": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n1. 12.03.2025: Befund stabil.\n2. Erguss."
+   },
+   {
+    "name": "Einleitung „Vergleich zur Voruntersuchung …:“ zählt nicht, Nummer weg",
+    "in": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n1. Vergleich zur Voruntersuchung vom 01.02.2025:\n2. Erguss.\n5. Gonarthrose.",
+    "out": "## Knie\n\n## Befund\nx\n\n## Ergebnis\nVergleich zur Voruntersuchung vom 01.02.2025:\n1. Erguss.\n2. Gonarthrose."
+   },
+   {
+    "name": "Zwei Abschnitte: jedes Ergebnis für sich",
+    "in": "## Knie rechts\n\n## Befund\nx\n\n## Ergebnis\n1. Erguss.\n3. Gonarthrose.\n\n## Knie links\n\n## Befund\ny\n\n## Ergebnis\n2. Chondrokalzinose.",
+    "out": "## Knie rechts\n\n## Befund\nx\n\n## Ergebnis\n1. Erguss.\n2. Gonarthrose.\n\n## Knie links\n\n## Befund\ny\n\n## Ergebnis\nChondrokalzinose."
+   },
+   {
+    "name": "fett und Klammer-Nummer: nur die Ziffer ändert sich",
+    "in": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n**1.** Erguss.\n**4.** Gonarthrose.\n5) Baker-Zyste.",
+    "out": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n**1.** Erguss.\n**2.** Gonarthrose.\n3) Baker-Zyste."
+   },
+   {
+    "name": "Spiegelstrich wird Nummer",
+    "in": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n1. Erguss.\n- Baker-Zyste",
+    "out": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n1. Erguss.\n2. Baker-Zyste"
+   },
+   {
+    "name": "„5. Rippe“ in einer Liste an falscher Stelle → Nummer davor, Ordnungszahl bleibt",
+    "in": "## Thorax\n\n## Befund\nx\n\n## Ergebnis\n1. Pleuraerguss rechts.\n5. Rippe rechts frakturiert.",
+    "out": "## Thorax\n\n## Befund\nx\n\n## Ergebnis\n1. Pleuraerguss rechts.\n2. 5. Rippe rechts frakturiert."
+   },
+   {
+    "name": "„2. Grad …“ an richtiger Stelle bleibt",
+    "in": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n1. Erguss.\n2. Grad II Chondromalazie.",
+    "out": "## Knie\n\n## Befund\nx\n\n## Ergebnis\n1. Erguss.\n2. Grad II Chondromalazie."
+   },
+   {
+    "name": "ohne Abschnitt Ergebnis: nichts",
+    "in": "Nur Text. 3. Punkt bleibt.\n5. Zeile bleibt.",
+    "out": "Nur Text. 3. Punkt bleibt.\n5. Zeile bleibt."
+   }
+  ],
+  "cursor": [
+   {
+    "name": "Cursor/Markierung: hinter „Hyperlordose“, vor/in/hinter Nummer, im Befund",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Spondylose.\n6. Skoliose.\n8. Hyperlordose.",
+    "pos": [
+     250,
+     222,
+     223,
+     170
+    ],
+    "out": [
+     250,
+     222,
+     223,
+     170
+    ]
+   },
+   {
+    "name": "Einzelpunkt: Nummer weg, Cursor im Text rückt nach links",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n2. Spondylose.",
+    "pos": [
+     196,
+     187
+    ],
+    "out": [
+     193,
+     184
+    ]
+   },
+   {
+    "name": "getippte neue Zeile: Cursor bleibt am Wortende, Zeilenanfang rückt hinter die Nummer",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nMineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig. Diskusraum L4/L5 um 12 mm höhengemindert.\n5. Lendenwirbelkörper unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\nSpon",
+    "pos": [
+     211,
+     207
+    ],
+    "out": [
+     214,
+     210
+    ]
+   }
+  ]
  }
 }
