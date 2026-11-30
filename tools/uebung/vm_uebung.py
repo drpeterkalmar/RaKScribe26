@@ -7,6 +7,10 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
                                                              erzeugen → Vaultwarden, nur Hashes auf die VM
   python3 tools/uebung/vm_uebung.py spiegeln <JJJJMMTT> [--erkunden] [--max N]   als rakauto (X:, CAS nur SELECT)
   python3 tools/uebung/vm_uebung.py beleg | start | aus      Zustand / Neustart / Rückweg (Aufgabe aus, serve off)
+  python3 tools/uebung/vm_uebung.py zurueck                  voriges Paket (vor dem letzten einspielen) zurück + Neustart
+  python3 tools/uebung/vm_uebung.py korrekturen [--seit JJJJMMTT] [--json] [--mit-probe]
+                                                             nur lesen, anonym: je Fall abgegeben → korrigiert (Browser-
+                                                             Korrektur + in Word geänderte docx) = Quelle für Regel-Vorschläge
 
 VM-Zugang wie ris-mods (vmssh.py als rakadmin, Einmal-Aufgabe als rakauto mit Kennwort aus Vaultwarden per stdin).
 Ausgabe: nur Zustände/Zähler – Patientendaten bleiben auf der VM.
@@ -30,7 +34,7 @@ import uebung_kern as K  # noqa: E402
 
 E = 'C:\\RaK\\einrichtung\\uebung'
 B = 'C:\\RaK\\kaiscribe_uebung'
-PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py']
+PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py']
 URL = 'https://dexa.taild969f0.ts.net:8555/'
 VW_NAME = 'KaiScribe-Übung {}'
 VW_NACHBAR = 'DEXA-VM rakauto (Automaten-Konto)'
@@ -110,6 +114,33 @@ def konten_anlegen(t):
     return p
 
 
+def alskonto_py(t, q, skript, argumente, frist=None):
+    """Python-Skript aus prog als rakauto (X: über laufwerke.cmd) → (ok, Ausgabe)."""
+    teile = ", ".join("'%s'" % x for x in argumente)
+    huelle = ("$ErrorActionPreference = 'Continue'\n[Console]::OutputEncoding = [Text.Encoding]::UTF8\n"
+              "$env:PYTHONIOENCODING = 'utf-8'\n"
+              "$a = @('/c', 'C:\\RaK\\laufwerke.cmd', 'C:\\Windows\\py.exe', '-3.12', '-X', 'utf8', '%s\\prog\\%s', %s)\n"
+              "& cmd.exe @a 2>&1 | ForEach-Object { \"$_\" }\n'PY_RC=' + $LASTEXITCODE\n" % (B, skript, teile))
+    p = os.path.join(t, 'lauf.ps1')
+    with open(p, 'w', encoding='utf-8-sig') as f:
+        f.write(huelle)
+    AV.hoch(q, p, E + '\\lauf.ps1')
+    rc, aus = AV.alskonto(q, E + '\\lauf.ps1', frist or int(os.environ.get('VM_FRIST', '1500')))
+    return 'PY_RC=0' in aus, aus
+
+
+def korrekturen(t, q, extra):
+    if any(not re.fullmatch(r'--seit|\d{8}|--json|--mit-probe', x) for x in extra):
+        raise SystemExit('UEBUNG_VM FEHLER Argumente')
+    ok, aus = alskonto_py(t, q, 'korrekturen.py', ['--basis', B] + extra, 600)
+    if '--json' in extra:
+        zeilen = [z for z in aus.splitlines() if z.lstrip().startswith('[')]
+    else:
+        zeilen = [z for z in aus.splitlines() if z.startswith(('KORREKTUR', '  ', 'PY_RC', 'Traceback')) or re.match(r'^\w*Error', z)]
+    print('\n'.join(re.sub(r'\b\d{9,}\b', '<nr>', z) for z in zeilen))
+    return ok
+
+
 def spiegeln(t, q, tag, extra):
     if not K.TAG_RE.match(tag) or any(not re.fullmatch(r'--erkunden|--max|\d{1,3}', x) for x in extra):
         raise SystemExit('UEBUNG_VM FEHLER Argumente')
@@ -131,12 +162,14 @@ def spiegeln(t, q, tag, extra):
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus'):
+    if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen'):
         raise SystemExit(__doc__)
     with tempfile.TemporaryDirectory() as t:
         q = AV.quelle(t)
-        if a[0] in ('lage', 'beleg', 'start', 'aus'):
+        if a[0] in ('lage', 'beleg', 'start', 'aus', 'zurueck'):
             sys.exit(ps(q, a[0]))
+        if a[0] == 'korrekturen':
+            sys.exit(0 if korrekturen(t, q, a[1:]) else 1)
         if a[0] == 'spiegeln':
             sys.exit(0 if spiegeln(t, q, a[1], a[2:]) else 1)
         z = paket(t)

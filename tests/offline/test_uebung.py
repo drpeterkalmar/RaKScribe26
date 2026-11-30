@@ -6,6 +6,9 @@ Teil 2: Dienst über HTTP (echter Server auf 127.0.0.1, Zufallsport): Anmeldung 
 Teil 3: HARTE SPERRE – der Dienst öffnet keine ausgehende Verbindung und startet keinen Unterprozess (0 Aufrufe,
         abgefangen), importiert keinen Ausgang (CAS/Brücke/Roboter/Plaza/ELGA/SpeechMagic); der Spiegel lässt nur
         lesendes SQL zu.
+Teil 4 (kaiscribe-uebung-n2, 30.11.2026): Korrektur im Browser – POST /api/korrektur (nur eigene Abgabe, alle Fassungen,
+        .korrektur.json + .korrektur.html), Lösung mit drei Stufen, in Word geänderte docx wird weiter erkannt,
+        korrekturen.py sammelt anonym (Probe-Einträge zählen nicht). Sperre: /api/korrektur ist der einzige neue Weg.
 Synthetische Daten, keine Patientendaten.  Aufruf: python3 tests/offline/test_uebung.py"""
 import ast
 import http.client
@@ -71,6 +74,21 @@ dt_ = K.docx_text(doc)
 check("Word: CAS-Layout (Kopf, Fallzeile, QR, Titel, Text, ÜBUNG)",
       all(x in dt_ for x in ("Röntgen am Kai", "RH12 · 64 J. · w", "QR", "Kniegelenk rechts in 2 Ebenen", "Kein Erguss.",
                              "1. Unauffällig.", "ÜBUNG – nichts wurde gesendet")), dt_)
+# Word speichert anders: Absatz-Attribute, geteilte Runs, Tab, Änderungsverfolgung (gelöscht zählt nicht)
+xml = zf.read("word/document.xml").decode()
+xml_word = xml.replace("<w:p>", '<w:p w:rsidR="00A1" w14:paraId="1">').replace(
+    "Kein </w:t>", 'Kein </w:t></w:r><w:del w:id="1"><w:r><w:delText>kleiner </w:delText></w:r></w:del><w:r><w:t></w:t>')
+puf = io.BytesIO()
+with zipfile.ZipFile(puf, "w") as zw:
+    for n in zf.namelist():
+        zw.writestr(n, xml_word if n == "word/document.xml" else zf.read(n))
+check("Word gespeichert: Text robust gelesen (Attribute, gelöscht zählt nicht)",
+      "Kein Erguss." in K.docx_text(puf.getvalue()) and "kleiner" not in K.docx_text(puf.getvalue()), K.docx_text(puf.getvalue()))
+bef = K.docx_befund(doc)
+check("Word: Befundteil ohne Kopf/Fuß", bef.startswith("Kniegelenk rechts in 2 Ebenen") and "Röntgen am Kai" not in bef
+      and "ÜBUNG" not in bef and "1. Unauffällig." in bef, bef)
+check("Word: unveränderte docx = abgegebener Befund (keine Korrektur)",
+      K.text_gleich(bef, "## Kniegelenk rechts in 2 Ebenen\n\n## Befund:\nKein **Erguss**.\n\n## Ergebnis:\n1. Unauffällig."))
 check("Word: Titel fett+unterstrichen", '<w:b/><w:u w:val="single"/>' in zf.read("word/document.xml").decode())
 
 e = K.kennwort_hash("geheim-123")
@@ -251,6 +269,79 @@ with tempfile.TemporaryDirectory() as td:
     check("Ablage: zweiter Versuch überschreibt nicht (_2)", st == 200 and j["ablage"] == "RH12_kp_2.docx", j)
     st, j, _h = req("GET", "/api/faelle?tag=20261123", token=tk)
     check("Dienst: Fall als abgegeben markiert", st == 200 and j["faelle"][0]["abgegeben"] is True, j)
+    # ── Teil 4: Korrektur im Browser ──
+    st, j, _h = req("POST", "/api/korrektur", {"tag": "20261123", "id": "RH12", "text": "x"})
+    check("Korrektur: ohne Anmeldung 401", st == 401)
+    korr1 = befund.replace("Kein Erguss.", "Kleiner Erguss.")
+    st, j, _h = req("POST", "/api/korrektur", {"tag": "20261123", "id": "RH12", "text": korr1}, token=tk)
+    kjp = ablage / "20261123" / "kp" / "RH12_kp_2.korrektur.json"
+    khp = ablage / "20261123" / "kp" / "RH12_kp_2.korrektur.html"
+    check("Korrektur: gespeichert neben der (letzten) Abgabe", st == 200 and j["fassung"] == 1 and kjp.is_file()
+          and khp.is_file() and j["ablage"] == "RH12_kp_2.korrektur.json", (j, sorted(x.name for x in kjp.parent.iterdir())))
+    korr2 = korr1 + "\n2. Gonarthrose."
+    st, j, _h = req("POST", "/api/korrektur", {"tag": "20261123", "id": "RH12", "text": korr2}, token=tk)
+    kj = json.loads(kjp.read_text(encoding="utf-8"))
+    check("Korrektur: mehrfach speichern, letzte gilt, alle Fassungen bleiben",
+          st == 200 and j["fassung"] == 2 and kj["korrigiert"] == korr2 and [x["text"] for x in kj["fassungen"]] == [korr1, korr2]
+          and kj["abgegeben"] == befund and kj["rh"] == "RH12" and kj["kuerzel"] == "kp" and kj["versuch"] == 2
+          and all(x["zeit"] for x in kj["fassungen"]), kj)
+    kh = khp.read_text(encoding="utf-8")
+    check("Korrektur-HTML: Diff abgegeben → korrigiert", "<del" in kh and "<ins" in kh and "Kleiner" in kh
+          and "ÜBUNG – nichts wurde gesendet" in kh)
+    st, j, _h = req("GET", "/api/korrektur?tag=20261123&id=RH12", token=tk)
+    check("Korrektur: wieder abrufbar (Heim-PC/Handy später)", st == 200 and j["korrigiert"] == korr2
+          and j["abgegeben"] == befund and j["fassungen"] == 2, j)
+    st, j, _h = req("GET", "/api/loesung?tag=20261123&id=RH12", token=tk)
+    check("Lösung: drei Stufen (Abgabe, Korrektur, damals vidiert) mit Unterschieden",
+          st == 200 and j["abgabe"] == befund and j["korrektur"] == korr2 and "Kleiner Erguss." in j["loesung"]
+          and any(o == "-" for o, _x in j["diff"]) and j["zahlen_korrektur"]["aehnlich_prozent"] > j["zahlen"]["aehnlich_prozent"], j)
+    st, j, _h = req("GET", "/api/faelle?tag=20261123", token=tk)
+    check("Fallliste: korrigiert markiert", st == 200 and j["faelle"][0]["korrigiert"] is True, j)
+    st, j, _h = req("POST", "/api/korrektur", {"tag": "20261123", "id": "RH13", "text": "fremd"}, token=tk)
+    check("Korrektur: fremder/nicht abgegebener Fall → 403", st == 403, (st, j))
+    st, j, _h = req("POST", "/api/korrektur", {"tag": "20261123", "id": "RH12", "text": "  "}, token=tk)
+    st2, j2, _h = req("POST", "/api/korrektur", {"tag": "2026", "id": "../x", "text": "a"}, token=tk)
+    check("Korrektur: leer/ungültig → 400", st == 400 and st2 == 400)
+    # Word bleibt optional – eine nachträglich in Word geänderte docx wird weiter als Korrektur erkannt
+    dx2 = ablage / "20261123" / "kp" / "RH12_kp.docx"
+    zalt = zipfile.ZipFile(io.BytesIO(dx2.read_bytes()))
+    neu_xml = zalt.read("word/document.xml").decode().replace("<w:p>", '<w:p w:rsidR="1">').replace("Unauffällig.", "Leichte Arthrose.")
+    puf = io.BytesIO()
+    with zipfile.ZipFile(puf, "w") as zw:
+        for n in zalt.namelist():
+            zw.writestr(n, neu_xml if n == "word/document.xml" else zalt.read(n))
+    dx2.write_bytes(puf.getvalue())
+    abg = [{"k": "kp", "tag": "20261123", "id": "RH12", "befund": befund, "datei": str(dx2)},   # 1. Versuch, Word geändert
+           *json.loads((basis / "abgaben.json").read_text(encoding="utf-8"))]
+    liste = K.korrekturen_sammeln(abg)
+    quellen = sorted((x["rh"], x["quelle"]) for x in liste)
+    check("Korrekturen: Browser + Word erkannt, unveränderte docx nicht", quellen == [("RH12", "browser"), ("RH12", "word")], liste)
+    w = next(x for x in liste if x["quelle"] == "word")
+    check("Korrekturen: Word-Diff abgegeben → korrigiert", any(o == "+" and "Leichte" in t for o, t in w["diff"])
+          and any(o == "-" and "Unauffällig." in t for o, t in w["diff"]), w)
+    check("Korrekturen: anonym (nur Tag/RH/Kürzel/Quelle/Diff)", set(w) == {"tag", "rh", "kuerzel", "quelle", "zeit",
+                                                                        "fassungen", "zahlen", "diff"})
+    check("Korrekturen: --seit filtert", K.korrekturen_sammeln(abg, seit="20991231") == [])
+    import korrekturen as KO  # noqa: E402
+    import contextlib  # noqa: E402
+    aus = io.StringIO()
+    with contextlib.redirect_stdout(aus):
+        KO.main(["--basis", str(basis)])
+    check("korrekturen.py: Textliste", "KORREKTUREN 1" in aus.getvalue() and "KORREKTUR 20261123 RH12 kp browser Fassungen=2"
+          in aus.getvalue() and "+ Kleiner" in aus.getvalue(), aus.getvalue())
+    # Probe (Live-Beleg des Jobs) zählt nie als Regel-Vorschlag
+    st, j, _h = req("POST", "/api/abgabe", {"tag": "20261123", "id": "RH12", "befund": befund, "probe": True}, token=tk)
+    st, j, _h = req("POST", "/api/korrektur", {"tag": "20261123", "id": "RH12", "text": korr1}, token=tk)
+    kj3 = json.loads((ablage / "20261123" / "kp" / "RH12_kp_3.korrektur.json").read_text(encoding="utf-8"))
+    aus = io.StringIO()
+    with contextlib.redirect_stdout(aus):
+        KO.main(["--basis", str(basis)])
+    check("Probe: als Testeintrag gekennzeichnet, zählt nicht", kj3.get("probe") is True and "KORREKTUREN 0" in aus.getvalue(),
+          aus.getvalue())
+    aus = io.StringIO()
+    with contextlib.redirect_stdout(aus):
+        KO.main(["--basis", str(basis), "--mit-probe", "--json"])
+    check("Probe: mit --mit-probe sichtbar", len(json.loads(aus.getvalue())) == 1)
     st, b, _h = req("GET", "/index.html")
     check("Dienst: Web-App ausgeliefert", st == 200 and b"KaiScribe" in b)
     st, b, _h = req("GET", "/../geheim.txt")
@@ -266,7 +357,7 @@ with tempfile.TemporaryDirectory() as td:
     zz = json.loads((basis / "zaehler.json").read_text(encoding="utf-8"))
     roh_z = json.dumps(zz)
     check("Zähler: nur Zahlen, keine Inhalte", "Erguss" not in roh_z and "RH12" not in roh_z
-          and list(zz.values())[0]["kp"]["abgabe"] == 2, zz)
+          and list(zz.values())[0]["kp"]["abgabe"] == 3 and list(zz.values())[0]["kp"]["korrektur"] == 3, zz)
     # rg sieht nur seinen Fall, Lösung von kp nicht
     st, j, _h = req("POST", "/api/anmelden", {"kuerzel": "rg", "kennwort": "rg-pass-1"})
     tr = j.get("token")
@@ -291,7 +382,7 @@ ERLAUBT = {"__future__", "argparse", "json", "mimetypes", "os", "re", "sys", "th
 AUSGANG = ("casdb", "bruecke", "roboter", "cas_auftrag", "sm_einfuegen", "einfuegen", "plaza", "elga", "marc", "teleimage",
            "speechmagic", "clipboard", "pynetdicom", "pydicom", "smtplib", "urllib.request", "http.client", "requests",
            "subprocess", "socket", "ctypes", "win32", "pywinauto", "ftplib", "ssl")
-for datei in ("uebung_dienst.py", "uebung_kern.py"):
+for datei in ("uebung_dienst.py", "uebung_kern.py", "korrekturen.py"):
     baum = ast.parse((UE / datei).read_text(encoding="utf-8"))
     importe = set()
     for n in ast.walk(baum):
@@ -306,6 +397,12 @@ for datei in ("uebung_dienst.py", "uebung_kern.py"):
     roh = (UE / datei).read_text(encoding="utf-8")
     check(f"SPERRE statisch: {datei} ruft kein exec/eval/os.system/startfile",
           not any(x in roh for x in ("os.system(", "startfile(", "eval(", "exec(", "__import__(")))
+roh_d = (UE / "uebung_dienst.py").read_text(encoding="utf-8")
+import re as _re  # noqa: E402
+api = sorted(set(_re.findall(r'(?:u\.path|pfad) == "(/api/[a-z]+)"', roh_d)))
+check("SPERRE: Dienst kennt genau diese Endpunkte (neu nur /api/korrektur, schreibt nur in die Übungsablage)",
+      api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/faelle", "/api/fall", "/api/korrektur", "/api/loesung",
+              "/api/status", "/api/stt", "/api/tage", "/api/word"], api)
 km = ast.parse((ROOT / "source_code" / "ki_maske.py").read_text(encoding="utf-8"))
 km_imp = {a.name for n in ast.walk(km) if isinstance(n, ast.Import) for a in n.names} | \
          {n.module for n in ast.walk(km) if isinstance(n, ast.ImportFrom)}

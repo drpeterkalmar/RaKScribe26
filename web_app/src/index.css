@@ -321,3 +321,64 @@ kbd {
 .uebung-diff ins, .uebung-loesung ins { background: #e0f4e4; color: #14532d; text-decoration: none; border-bottom: 2px solid #2e7d32; }
 .uebung-echt { font-size: 14px; opacity: .9; }
 @media (max-width: 900px) { .workspace.mit-uebung { grid-template-columns: 1fr; } }
+
+/* kaiscribe-uebung-n2 (Peter 30.11.2026): Korrigieren im Browser (CAS-Befundlayout), Lösung in drei Stufen, Handy */
+.uebung-fall-auswahl { display: none; width: calc(100% - 20px); max-width: none; margin: 0 10px; }
+.uebung-korr { width: min(820px, 100%); text-align: left; max-height: 94vh; max-height: 94dvh; overflow: auto; }
+.cas-blatt {
+  background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.45;
+  border-radius: 6px; padding: 22px 26px 18px; display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.2), 0 6px 18px -8px rgba(0,0,0,.6);
+}
+.cas-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+.cas-qr { width: 58px; height: 58px; border: 1.5px solid #888; color: #888; display: grid; place-items: center; font-weight: 700; flex: none; }
+.cas-praxis { display: flex; flex-direction: column; text-align: right; }
+.cas-praxis strong { font-size: 17px; }
+.cas-praxis small { font-size: 11px; color: #444; }
+.cas-fall { font-size: 13px; }
+.cas-leistung { font-size: 12px; color: #555; margin-bottom: 6px; }
+.cas-abschnitt { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.cas-titel, .cas-text {
+  width: 100%; font: inherit; color: #111; background: #fffdf3; border: 1px dashed #c9c3a8; border-radius: 4px; outline: none;
+}
+.cas-titel { font-weight: 700; text-decoration: underline; padding: 4px 6px; min-height: 40px; }
+.cas-teil { font-weight: 700; padding: 2px 0; }
+.cas-text { padding: 6px; resize: vertical; line-height: 1.45; min-height: 44px; }
+.cas-titel:focus, .cas-text:focus { border: 1px solid #4f8cff; background: #fff; }
+.cas-fuss { margin-top: 12px; font-size: 13px; color: #333; border-top: 1px solid #ddd; padding-top: 6px; }
+.uebung-korr-stand { font-size: 13px; color: var(--text-muted); }
+.uebung-korr-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.uebung-loesung { width: min(1200px, 100%); }
+.uebung-stufen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.uebung-stufe { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; overflow-wrap: anywhere; }
+.uebung-stufe h2 { font-size: 14px; margin-bottom: 6px; }
+.uebung-stufen-wahl { display: none; align-self: flex-start; }
+.uebung-handyleiste { display: none; }
+@media (max-width: 700px) {
+  .is-uebung .uebung-balken { font-size: 12.5px; position: static; }
+  .is-uebung .topbar { position: static; padding: 8px 10px; gap: 8px; }
+  .uebung-fall-auswahl { display: block; height: 44px; font-size: 16px; }
+  .uebung-panel .uebung-liste { display: none; }
+  .uebung-karte { max-height: 40vh; }
+  .is-uebung .workspace { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .is-uebung .panel-head { flex-wrap: wrap; }
+  .is-uebung .btn, .is-uebung .btn-sm, .is-uebung .icon-button { min-height: 44px; height: auto; }
+  .is-uebung .icon-button { min-width: 44px; }
+  .is-uebung .mic-select { height: 44px; }
+  .is-uebung .seg button { min-height: 44px; padding: 4px 12px; font-size: 14px; }
+  .is-uebung .switch { min-height: 44px; }
+  .is-uebung .panel-foot .btn-record { flex: 1 1 100%; }
+  .uebung-handyleiste {
+    display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--bg-elev); border-top: 1px solid var(--line-strong);
+  }
+  .uebung-handyleiste .btn { flex: 1; height: 52px; margin: 0; font-size: 16px; }
+  .uebung-korr-gate { padding: 6px; place-items: start center; overflow: auto; }
+  .uebung-korr, .uebung-loesung { padding: 18px 12px 14px; max-height: none; }
+  .cas-blatt { padding: 14px 12px; font-size: 16px; }
+  .cas-titel, .cas-text { font-size: 16px; }   /* iOS zoomt bei < 16px */
+  .uebung-korr-knoepfe .btn { flex: 1 1 100%; height: 48px; }
+  .uebung-stufen { grid-template-columns: 1fr; }
+  .uebung-stufen-wahl { display: inline-flex; }
+  .uebung-stufe:not(.on) { display: none; }
+}

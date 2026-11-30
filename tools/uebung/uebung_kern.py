@@ -26,7 +26,7 @@ import sys
 import threading
 import zipfile
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"            # 1.1.0 kaiscribe-uebung-n2 (30.11.2026): Korrektur im Browser
 HIER = os.path.dirname(os.path.abspath(__file__))
 for _p in (HIER, os.path.join(HIER, "..", "..", "source_code")):
     if os.path.isfile(os.path.join(_p, "ki_maske.py")) and _p not in sys.path:
@@ -280,12 +280,135 @@ def docx_cas(fall, befund_md, kuerzel, uebungstag):
     return puffer.getvalue()
 
 
+_ABSATZ = re.compile(r"<w:p(?:\s[^>]*)?(?:/>|>(.*?)</w:p>)", re.S)        # auch <w:p w:rsidR=…> (von Word gespeichert)
+_TEXT = re.compile(r"<w:t(?:\s[^>]*)?>(.*?)</w:t>|<w:tab/>|<w:br/>", re.S)  # <w:delText> (gelöscht) zählt nicht
+
+
 def docx_text(daten):
-    """Klartext einer docx (für Tests und für Hermes' spätere Korrektur-Lesung)."""
+    """Klartext einer docx (für Tests und für die Korrektur-Lesung): je Absatz eine Zeile. Robust gegen das, was Word
+    beim Speichern daraus macht (Absatz-Attribute, geteilte Runs, Tabulatoren, Änderungsverfolgung: nur eingefügter
+    Text zählt, gelöschter nicht)."""
     with zipfile.ZipFile(io.BytesIO(daten)) as z:
         x = z.read("word/document.xml").decode("utf-8")
-    absaetze = re.findall(r"<w:p>(.*?)</w:p>", x, flags=re.S)
-    return "\n".join(html.unescape("".join(re.findall(r"<w:t[^>]*>(.*?)</w:t>", a, flags=re.S))) for a in absaetze)
+    zeilen = []
+    for m in _ABSATZ.finditer(x):
+        teile = []
+        for t in _TEXT.finditer(m.group(1) or ""):
+            teile.append(t.group(1) if t.group(1) is not None else ("\t" if t.group(0) == "<w:tab/>" else "\n"))
+        zeilen.append(html.unescape("".join(teile)))
+    return "\n".join(zeilen)
+
+
+def docx_befund(daten):
+    """Nur der Befundteil einer Übungs-docx (zwischen Fall-/Leistungszeile und „Befund: <kürzel> (Übung)“) → Text."""
+    zeilen = docx_text(daten).split("\n")
+    start, ende = 0, len(zeilen)
+    for i, z in enumerate(zeilen):
+        if "Untersuchungstag" in z or z.startswith("Leistung laut CAS:"):
+            start = i + 1
+        elif re.match(r"^Befund: \w+ \(Übung\)", z.strip()):
+            ende = i
+            break
+    return "\n".join(zeilen[start:ende]).strip("\n")
+
+
+def worte(text):
+    """Vergleichs-Wörter (wie wort_diff: Markdown weg, Groß/Klein und Satzzeichen am Rand egal)."""
+    return [w for w in (_wn(x) for x in _WORT.findall(_klar(text))) if w]
+
+
+def text_gleich(a, b):
+    return worte(a) == worte(b)
+
+
+def korrektur_html(abgegeben, korrigiert, kopf, fassungen=1):
+    """Ablage-Datei <RH>_<kürzel>.korrektur.html: abgegeben → korrigiert (rot gestrichen = entfernt, grün = neu)."""
+    e = html.escape
+    ops = wort_diff(korrigiert, abgegeben)
+    teile = []
+    for op, t in ops:
+        t = e(t).replace("\n", "<br>")
+        teile.append(t if op == "=" else f'<del title="abgegeben, in der Korrektur entfernt">{t}</del>' if op == "-"
+                     else f'<ins title="in der Korrektur neu">{t}</ins>')
+    z = diff_zahlen(ops)
+    return f"""<!doctype html><html lang="de"><meta charset="utf-8"><title>Korrektur {e(kopf)}</title>
+<style>body{{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}}
+.balken{{background:#b00020;color:#fff;padding:.4rem .8rem;font-weight:700}}del{{background:#fde2e2;color:#8a1020}}
+ins{{background:#e0f4e4;color:#14532d;text-decoration:none;border-bottom:2px solid #2e7d32}}
+.spalten{{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}pre{{white-space:pre-wrap;background:#f6f6f6;padding:.6rem}}</style>
+<div class="balken">ÜBUNG – nichts wurde gesendet</div>
+<h1>Korrektur {e(kopf)}</h1>
+<p>Fassung {int(fassungen)} · unverändert {z['gleich']} Wörter · <del>entfernt</del> {z['fehlt']} · <ins>neu</ins> {z['neu']}</p>
+<h2>Abgegeben → korrigiert</h2><p>{''.join(' ' + x for x in teile)}</p>
+<div class="spalten"><div><h2>Abgegeben (KaiScribe)</h2><pre>{e(_klar(abgegeben))}</pre></div>
+<div><h2>Korrigiert</h2><pre>{e(_klar(korrigiert))}</pre></div></div>
+<p><small>KaiScribe-Übung {VERSION} · {e(jetzt().strftime('%d.%m.%Y %H:%M'))}</small></p></html>"""
+
+
+def korrektur_lesen(pfad):
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) and isinstance(d.get("fassungen"), list) else None
+    except (OSError, ValueError):
+        return None
+
+
+def korrektur_dazu(pfad, abgegeben, korrigiert, rh, kuerzel, tag, versuch, probe=False, zeit=None):
+    """Neue Fassung an <stamm>.korrektur.json anhängen (alle Fassungen bleiben, die letzte gilt) – atomar. → dict."""
+    d = korrektur_lesen(pfad) or {"rh": rh, "kuerzel": kuerzel, "tag": tag, "versuch": versuch, "abgegeben": abgegeben,
+                                  "fassungen": []}
+    d["abgegeben"] = abgegeben
+    d["fassungen"].append({"zeit": zeit or jetzt().isoformat(timespec="seconds"), "text": korrigiert})
+    d["korrigiert"] = korrigiert
+    d["zeit"] = d["fassungen"][-1]["zeit"]
+    if probe:
+        d["probe"] = True                     # Testeintrag (Live-Probe): zählt nie als Regel-Vorschlag
+    tmp = pfad + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, pfad)
+    return d
+
+
+def korrekturen_sammeln(abgaben, seit=None, mit_probe=False):
+    """Regel-Vorschläge einsammeln (nur lesen): je abgegebenem Fall abgegeben → korrigiert, aus der Browser-Korrektur
+    (<stamm>.korrektur.json) UND aus einer nachträglich geänderten docx der Ablage (Word bleibt erlaubt).
+    abgaben: [{"k", "tag", "id", "befund", "datei", ["probe"]}, …] (abgaben.json des Dienstes). seit: JJJJMMTT
+    (Übungstag ODER Korrekturdatum ab). Anonym: nur RH, Kürzel, Tag, Quelle, Wort-Diff + Zahlen. → Liste."""
+    aus = []
+    for a in abgaben:
+        try:
+            k, tag, rh, befund, datei = a["k"], a["tag"], a["id"], a["befund"], a["datei"]
+        except (KeyError, TypeError):
+            continue
+        if a.get("probe") and not mit_probe:
+            continue
+        stamm = datei[:-5] if datei.endswith(".docx") else datei
+        kandidaten = []
+        kj = korrektur_lesen(stamm + ".korrektur.json")
+        if kj and kj.get("korrigiert") is not None and (mit_probe or not kj.get("probe")):
+            kandidaten.append(("browser", kj.get("abgegeben") or befund, kj["korrigiert"], kj.get("zeit") or "",
+                               len(kj["fassungen"])))
+        try:
+            with open(datei, "rb") as f:
+                roh = f.read()
+            word = docx_befund(roh)
+            wzeit = dt.datetime.fromtimestamp(os.path.getmtime(datei)).isoformat(timespec="seconds")
+            if word.strip() and not text_gleich(word, befund):
+                kandidaten.append(("word", befund, word, wzeit, 1))
+        except (OSError, KeyError, zipfile.BadZipFile, ValueError):
+            pass
+        for quelle, ab, korr, zeit, n in kandidaten:
+            if seit and tag < seit and zeit.replace("-", "")[:8] < seit:
+                continue
+            if text_gleich(ab, korr):
+                continue
+            ops = wort_diff(korr, ab)
+            aus.append({"tag": tag, "rh": rh, "kuerzel": k, "quelle": quelle, "zeit": zeit, "fassungen": n,
+                        "zahlen": diff_zahlen(ops), "diff": ops})
+    aus.sort(key=lambda x: (x["tag"], x["kuerzel"], x["rh"], x["quelle"]))
+    return aus
 
 
 # ───────────────────────────────────────────── Konten ─────────────────────────────────────────────

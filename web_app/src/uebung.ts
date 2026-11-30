@@ -109,13 +109,17 @@ export function sperreEinrichten(w: Record<string, unknown>, dienst: string): Ve
 
 // ───────────────────────────── Dienst ─────────────────────────────
 export type Leistung = { kurz?: string; text?: string; modalitaet?: string | null };
-export type UebungFallKurz = { id: string; zeit?: string; untersuchungen?: string[]; alter?: number | null; geschlecht?: string; abgegeben?: boolean };
+export type UebungFallKurz = { id: string; zeit?: string; untersuchungen?: string[]; alter?: number | null; geschlecht?: string; abgegeben?: boolean; korrigiert?: boolean };
 export type UebungFall = UebungFallKurz & {
   leistungen?: Leistung[]; ibl?: { modul: string; text: string }[]; senf?: string | null;
   vorbefund?: { datum?: string; kurz?: string; text?: string } | null; zuweisung?: string | null; hinweise?: string[];
 };
 export type DiffOp = ['=' | '-' | '+', string];
 export type Zahlen = { gleich: number; fehlt: number; neu: number; aehnlich_prozent: number };
+/** Lösung in drei Stufen (kaiscribe-uebung-n2): KaiScribe-Abgabe, eigene Korrektur, damals vidierter Befund. */
+export type Loesung = { loesung: string; diff: DiffOp[]; zahlen: Zahlen; abgabe?: string; korrektur?: string | null;
+  diff_korrektur?: DiffOp[] | null; zahlen_korrektur?: Zahlen | null };
+export type KorrekturStand = { abgegeben: string; korrigiert: string | null; fassungen: number; zeit: string | null; ablage: string; versuch: number };
 
 export class UebungDienst {
   basis: string;
@@ -123,6 +127,7 @@ export class UebungDienst {
   kuerzel = '';
   variante = 'anonym';
   sttRestS = 0;
+  probe = false;   // Live-Probe des Jobs (?uebung&probe): Abgabe/Korrektur als Testeintrag, zählt nie als Regel-Vorschlag
   private f: typeof fetch;
 
   constructor(basis: string, f: typeof fetch = (...a) => fetch(...a)) {
@@ -157,9 +162,15 @@ export class UebungDienst {
   }
   abgabe(tag: string, id: string, befund: string, diktat: string) {
     return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen: Zahlen }>('/api/abgabe',
-      { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat }) });
+      { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...(this.probe ? { probe: true } : {}) }) });
   }
-  loesung(tag: string, id: string) { return this.rufen<{ loesung: string; diff: DiffOp[]; zahlen: Zahlen }>(`/api/loesung?tag=${tag}&id=${encodeURIComponent(id)}`); }
+  loesung(tag: string, id: string) { return this.rufen<Loesung>(`/api/loesung?tag=${tag}&id=${encodeURIComponent(id)}`); }
+  /** Korrektur im Browser (kaiscribe-uebung-n2): Stand holen bzw. neue Fassung speichern (nur zur eigenen Abgabe). */
+  korrekturHolen(tag: string, id: string) { return this.rufen<KorrekturStand>(`/api/korrektur?tag=${tag}&id=${encodeURIComponent(id)}`); }
+  korrektur(tag: string, id: string, text: string) {
+    return this.rufen<{ ok: boolean; fassung: number; zeit: string; ablage: string; zahlen: Zahlen }>('/api/korrektur',
+      { method: 'POST', body: JSON.stringify({ tag, id, text, ...(this.probe ? { probe: true } : {}) }) });
+  }
   async word(tag: string, id: string): Promise<Blob> {
     const r = await this.f(`${this.basis}/api/word?tag=${tag}&id=${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + this.token } });
     if (!r.ok) throw new Error('Word nicht verfügbar');
@@ -171,3 +182,34 @@ export class UebungDienst {
 export const jetztMs = (): number => Date.now();
 
 export const tagAnzeige = (t: string) => (/^\d{8}$/.test(t) ? `${t.slice(6, 8)}.${t.slice(4, 6)}.${t.slice(0, 4)}` : t);
+
+// ───────────────────────────── Korrigieren (kaiscribe-uebung-n2) ─────────────────────────────
+/** Befund-Abschnitt für die Korrigieren-Ansicht: Überschrift (## …) + Text darunter. titel null = Text vor der ersten
+ *  Überschrift. teil = „Befund:“/„Ergebnis:“ (wie im CAS fett), sonst Untersuchungstitel (fett unterstrichen). */
+export type BefundTeil = { titel: string | null; text: string; teil: boolean };
+const TEIL_RE = /^(befund|ergebnis|zusammenfassung|beurteilung)\s*:?\s*$/i;
+
+export function abschnitte(md: string): BefundTeil[] {
+  const aus: BefundTeil[] = [];
+  let akt: { titel: string | null; zeilen: string[] } | null = null;
+  const schliessen = () => {
+    if (!akt) return;
+    const z = [...akt.zeilen];
+    while (z.length && !z[0].trim()) z.shift();
+    while (z.length && !z[z.length - 1].trim()) z.pop();
+    if (akt.titel !== null || z.length) aus.push({ titel: akt.titel, text: z.join('\n'), teil: akt.titel !== null && TEIL_RE.test(akt.titel) });
+  };
+  for (const zeile of String(md || '').replace(/\r\n?/g, '\n').split('\n')) {
+    const m = /^#{1,6}\s*(.*)$/.exec(zeile);
+    if (m) { schliessen(); akt = { titel: m[1].replace(/\*\*/g, '').trim(), zeilen: [] }; continue; }
+    if (!akt) akt = { titel: null, zeilen: [] };
+    akt.zeilen.push(zeile);
+  }
+  schliessen();
+  return aus;
+}
+
+export function ausAbschnitten(a: BefundTeil[]): string {
+  return a.map(x => [x.titel !== null ? `## ${x.titel.trim()}` : '', x.text.replace(/\s+$/, '')].filter(Boolean).join('\n'))
+    .filter(Boolean).join('\n\n');
+}

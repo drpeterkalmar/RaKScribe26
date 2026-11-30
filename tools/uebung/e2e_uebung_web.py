@@ -8,6 +8,10 @@
      PRAXIS_KEY=<datei> /usr/bin/python3 tools/uebung/e2e_uebung_web.py --url https://dexa…:8555/?uebung \
          --kuerzel kp --faelle 3 [--live <wav>] [--tag 20261123]
 
+kaiscribe-uebung-n2 (30.11.2026): --handy = iPhone (390×844, Touch): Schlüssel über die Dateiauswahl, Fall-Auswahl oben,
+Knöpfe ≥ 44 px, kein seitliches Scrollen, Knöpfe „Diktat“/„Abgabe“ unten. Nach der Abgabe: Korrigieren (CAS-Layout,
+zweimal speichern, Verwerfen) → Lösung in drei Stufen. --kennzeichnen hängt &probe an (Live-Probe = Testeintrag).
+
 Prüft: roter Balken, Anmeldung, Fallliste nur eigenes Kürzel, Fallkarte, Befund wie live (Befund aus Text bzw. Diktat),
 Abgabe (EOL-Knopf) → Ablage, Lösung erst danach mit Unterschieden, Word-Download, Zwischenablage NIE beschrieben,
 Sperrzähler der Seite, keine Anfrage an andere Ziele als STT/KI/Drive/Übungsdienst. Ausgabe ohne Fallinhalte.
@@ -120,6 +124,9 @@ def main():
     ap.add_argument("--faelle", type=int, default=3)
     ap.add_argument("--live", default="")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--start", type=int, default=0, help="ab dem N-ten Fall der Liste (0 = erster; -1 = letzter)")
+    ap.add_argument("--handy", action="store_true", help="iPhone 390×844, Touch")
+    ap.add_argument("--kennzeichnen", action="store_true", help="&probe an die URL: Abgabe/Korrektur = Testeintrag")
     ap.add_argument("--resolve", default="", help="z. B. dexa.taild969f0.ts.net=100.76.169.124 (Mac löst ts.net nicht auf)")
     a = ap.parse_args()
     td = tempfile.mkdtemp(prefix="uebung_e2e_", dir=str(SHOTS))
@@ -129,6 +136,9 @@ def main():
         key, kennwort = falscher_schluessel(), f"probe-{a.kuerzel}"
     else:
         url, key, kennwort = a.url, pathlib.Path(os.environ["PRAXIS_KEY"]).read_text(), vw_kennwort(a.kuerzel)
+    if a.kennzeichnen:
+        url += ("&" if "?" in url else "?") + "probe=1"
+    groesse = "handy" if a.handy else "pc"
     herkunft = re.match(r"^(https?://[^/]+)", url).group(1)
     anfragen, fremd = [], []
     args = ["--mute-audio", "--autoplay-policy=no-user-gesture-required", "--use-angle=metal", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
@@ -139,8 +149,10 @@ def main():
         args += ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
     with sync_playwright() as p:
         b = p.chromium.launch(args=args)
-        ctx = b.new_context(viewport={"width": 1500, "height": 900}, accept_downloads=True,
-                            permissions=["clipboard-read", "clipboard-write", "microphone"])
+        geraet = dict(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True,
+                      user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like "
+                                 "Gecko) Version/18.0 Mobile/15E148 Safari/604.1") if a.handy else dict(viewport={"width": 1500, "height": 900})
+        ctx = b.new_context(**geraet, accept_downloads=True, permissions=["clipboard-read", "clipboard-write", "microphone"])
         if a.probe:
             abfangen(ctx)
         if a.live:   # Mikrofon = WAV (Chromiums Datei-Attrappe greift headless nicht): getUserMedia liefert den WAV-Strom
@@ -164,9 +176,15 @@ def main():
         pg.on("request", anfrage)
         pg.goto(url)
         check("1 roter Balken „ÜBUNG – nichts wird gesendet“", pg.locator(".uebung-balken").inner_text(timeout=15000).startswith("ÜBUNG – nichts wird gesendet"))
-        pg.click("text=Schlüssel einfügen")
-        pg.fill(".paste-area", key)
-        pg.click("text=Übernehmen")
+        if a.handy:   # am Handy gibt es kein Drag-and-drop: Schlüssel über die Dateiauswahl
+            kd = pathlib.Path(td) / "praxis-key.json"
+            kd.write_text(key)
+            pg.set_input_files(".gate-card input[type=file]", str(kd))
+            kd.unlink()
+        else:
+            pg.click("text=Schlüssel einfügen")
+            pg.fill(".paste-area", key)
+            pg.click("text=Übernehmen")
         pg.wait_for_selector("#ue-titel", timeout=30000)
         pg.select_option("select[aria-label='Kürzel']", a.kuerzel)
         pg.fill("input[aria-label='Kennwort']", "falsch-falsch")
@@ -180,16 +198,34 @@ def main():
         check("2 angemeldet, Variante anonym im Balken", f"· {a.kuerzel} · anonym" in balken, balken)
         if a.tag:
             pg.select_option("select[aria-label='Übungstag']", a.tag)
-        pg.wait_for_selector(".uebung-fall", timeout=20000)
+        pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
         n_faelle = pg.locator(".uebung-fall").count()
         check("3 Fallliste da", n_faelle >= 1, n_faelle)
         if a.probe:
             check("3 nur eigene Fälle (kp: 3 von 4)", n_faelle == (3 if a.kuerzel == "kp" else 1), n_faelle)
-        pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_liste.png"))
+        pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_liste.png"))
+        if a.handy:
+            check("H1 Handy: Fall-Auswahl oben statt Liste", pg.locator("select[aria-label='Fall']").is_visible()
+                  and not pg.locator(".uebung-liste").is_visible())
         ergebnisse = []
-        for i in range(min(a.faelle, n_faelle)):
-            pg.locator(".uebung-fall").nth(i).click()
+        start = a.start if a.start >= 0 else max(0, n_faelle - a.faelle)
+        for i in range(min(a.faelle, n_faelle - start)):
+            if a.handy:
+                pg.select_option("select[aria-label='Fall']", index=start + i + 1)
+            else:
+                pg.locator(".uebung-fall").nth(start + i).click()
             pg.wait_for_selector(".uebung-karte", timeout=15000)
+            if a.handy and i == 0:
+                breit = pg.evaluate("() => [document.documentElement.scrollWidth, window.innerWidth]")
+                check("H2 Handy: kein seitliches Scrollen", breit[0] <= breit[1] + 1, breit)
+                klein = pg.evaluate("""() => [...document.querySelectorAll('.workspace button, .uebung-handyleiste button, .topbar button, .workspace select')]
+                  .filter(b => b.offsetParent !== null).map(b => [b.textContent.trim().slice(0, 20) || b.getAttribute('aria-label'), Math.round(b.getBoundingClientRect().height)])
+                  .filter(([, h]) => h < 44)""")
+                check("H3 Handy: Knöpfe mindestens 44 px hoch", not klein, klein)
+                leiste = pg.locator(".uebung-handyleiste").inner_text()
+                check("H4 Handy: sichtbare Knöpfe Diktat + Abgabe", "Diktat" in leiste and "Abgabe" in leiste, leiste)
+                check("H5 Handy: Befund aus Text sichtbar", pg.locator("button:has-text('Befund aus Text')").is_visible())
+                pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_fall.png"), full_page=True)
             karte = pg.locator(".uebung-karte").inner_text()
             check(f"4.{i} Fallkarte (Leistung, Alter)", "Leistung:" in karte and " J." in karte)
             check(f"4.{i} Fallkarte ohne Lösung/Nummer", not re.search(r"\b\d{11}\b", karte))
@@ -212,20 +248,54 @@ def main():
             pg.click(".seg button:text-is('Formatiert')")
             check(f"5.{i} Befund wie live ({'Diktat/STT' if live else 'Text'}): Titel + Befund + Ergebnis",
                   befund.startswith("## ") and "Ergebnis" in befund, befund[:120])
-            pg.click("button:has-text('Abgeben')")
-            pg.wait_for_selector("text=Abgelegt:", timeout=20000)
-            hint = pg.locator(".panel-report .hint").inner_text()
+            if a.handy:
+                pg.click(".uebung-handyleiste button:has-text('Abgabe')")
+            else:
+                pg.click("button:has-text('Abgeben')")
+            pg.wait_for_selector("text=Abgelegt:", state="attached", timeout=20000)
+            hint = pg.locator(".panel-report .hint").text_content()
             m = re.search(r"Abgelegt: (\S+\.docx) · Übereinstimmung (\d+) %", hint)
             check(f"6.{i} Abgabe → Ablage", bool(m), hint)
-            pg.click("button:has-text('Lösung zeigen')")
-            pg.wait_for_selector(".uebung-loesung", timeout=15000)
-            lz = pg.locator(".uebung-loesung").inner_text()
-            check(f"7.{i} Lösung mit Unterschieden (erst nach Abgabe)", "Echter Befund" in lz and "Übereinstimmung" in lz)
+            # ── Korrigieren im Browser (kaiscribe-uebung-n2) ──
+            pg.wait_for_selector(".uebung-korr", timeout=10000)
+            blatt = pg.locator(".cas-blatt").inner_text()
+            check(f"K1.{i} Korrigieren öffnet nach der Abgabe (CAS-Layout: Kopf, QR, Titel, Unterschrift)",
+                  all(x in blatt for x in ("Röntgen am Kai", "QR", "Untersuchungstag", "(Übung)"))
+                  and pg.locator(".cas-titel").count() >= 1 and pg.locator(".cas-text").count() >= 1, blatt[:200])
+            feld = pg.locator(".cas-text").first
+            alt = feld.input_value()
+            feld.fill(alt + "\nZusätzlich kleiner Gelenkerguss.")
             if i == 0:
-                pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_loesung.png"))
+                pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_korrigieren.png"), full_page=True)
+            pg.click("button:has-text('Korrektur speichern')")
+            pg.wait_for_selector(".uebung-korr-stand:has-text('Fassung 1 gespeichert')", timeout=15000)
+            feld.fill(feld.input_value() + " Retropatellar betont.")
+            pg.click("button:has-text('Korrektur speichern')")
+            pg.wait_for_selector(".uebung-korr-stand:has-text('Fassung 2 gespeichert')", timeout=15000)
+            feld.fill("Weg damit")
+            pg.click("button:has-text('Verwerfen')")
+            check(f"K2.{i} zweimal gespeichert, Verwerfen holt die letzte Fassung", "Retropatellar betont." in feld.input_value()
+                  and "Weg damit" not in feld.input_value(), feld.input_value()[-80:])
+            pg.click(".uebung-korr button:has-text('Lösung zeigen')")
+            pg.wait_for_selector(".uebung-loesung", timeout=15000)
+            lz = pg.locator(".uebung-loesung").text_content()
+            check(f"7.{i} Lösung in drei Stufen (Abgabe, Korrektur, damals vidiert)",
+                  all(x in lz for x in ("1 · KaiScribe-Abgabe", "2 · Eigene Korrektur", "3 · Damals vidiert"))
+                  and "Gelenkerguss" in pg.locator(".uebung-stufe").nth(1).text_content()
+                  and pg.locator(".uebung-loesung del").count() + pg.locator(".uebung-loesung ins").count() > 0, lz[:200])
+            if a.handy:
+                sichtbar = [pg.locator(".uebung-stufe").nth(j).is_visible() for j in range(3)]
+                check(f"H6.{i} Handy: Stufen umschaltbar (eine sichtbar)", sichtbar == [True, False, False], sichtbar)
+                for j, name in enumerate(("KaiScribe", "Korrektur", "Damals")):
+                    pg.click(f".uebung-stufen-wahl button:text-is('{name}')")
+                    if i == 0:
+                        pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_loesung_{j + 1}.png"), full_page=True)
+                check(f"H7.{i} Handy: Stufe 3 nach Umschalten sichtbar", pg.locator(".uebung-stufe").nth(2).is_visible())
+            elif i == 0:
+                pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_loesung.png"))
             pg.click(".uebung-loesung .gate-close")
             with pg.expect_download(timeout=20000) as dl:
-                pg.click("button:has-text('Word')")
+                pg.click(".panel-report button:has-text('Word')")
             d = dl.value
             ziel = pathlib.Path(td) / d.suggested_filename
             d.save_as(str(ziel))
@@ -242,15 +312,20 @@ def main():
         check("9 Zwischenablage nie beschrieben (kein Befund drin)", "Ergebnis" not in (clip or "") and "Befund" not in (clip or ""))
         check("9 Sperre aktiv (window.__uebungSperre vorhanden)", isinstance(sperre, list), sperre)
         check("9 keine Anfrage an fremde Ziele (nur STT/KI/Drive/Übungsdienst)", not fremd, fremd[:5])
-        pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_ende.png"))
+        pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_ende.png"))
         b.close()
     if ablage:
         dateien = sorted(str(x.relative_to(ablage)) for x in ablage.rglob("*") if x.is_file())
         check("10 Ablage <tag>/<kürzel>/<RH>_<kürzel>.docx + .html", any(x.endswith(f"_{a.kuerzel}.docx") for x in dateien)
               and any(x.endswith(".html") for x in dateien), dateien)
+        kjs = sorted(ablage.rglob("*.korrektur.json"))
+        kj = json.loads(kjs[0].read_text(encoding="utf-8")) if kjs else {}
+        check("10 Korrektur neben der Abgabe (.korrektur.json + .html, 2 Fassungen)", kjs and len(kj.get("fassungen", [])) == 2
+              and "Gelenkerguss" in kj.get("korrigiert", "") and kjs[0].with_suffix(".html").is_file()
+              and bool(kj.get("probe")) == a.kennzeichnen, (dateien, kj.get("probe")))
     if srv:
         srv.shutdown()
-    print("ERGEBNIS " + json.dumps({"kuerzel": a.kuerzel, "faelle": ergebnisse, "sperre_versuche": len(sperre),
+    print("ERGEBNIS " + json.dumps({"kuerzel": a.kuerzel, "groesse": groesse, "faelle": ergebnisse, "sperre_versuche": len(sperre),
                                     "anfragen": len(anfragen), "fremd": len(fremd)}))
     print(f"\nFEHLER: {fails}")
     sys.exit(1 if fails else 0)

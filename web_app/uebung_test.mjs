@@ -5,7 +5,7 @@
 //   cd web_app && node --experimental-strip-types --no-warnings uebung_test.mjs
 import { readFileSync } from 'node:fs';
 import { geminiNoetig } from './src/llmAnbieter.ts';
-import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN } from './src/uebung.ts';
+import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten } from './src/uebung.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -45,6 +45,8 @@ const AUSGAENGE = [
   'https://evil.googleapis.com.example.com/x',           // ähnlicher Hostname
   'http://eu-speech.googleapis.com/v1/speech:recognize', // erlaubter Host, aber ohne https
   'https://drpeterkalmar.github.io/api/irgendwas',       // eigene Herkunft, aber API-Pfad
+  'https://drpeterkalmar.github.io/api/korrektur',       // kaiscribe-uebung-n2: Korrektur NUR an den Übungsdienst
+  'https://dexa.example.ts.net.boese.example/api/korrektur',
 ];
 for (const ziel of AUSGAENGE) {
   let fehler = null;
@@ -68,7 +70,7 @@ check(versuche.length === AUSGAENGE.length + 6, 'jeder Versuch gezählt', versuc
 const ERLAUBT = ['https://oauth2.googleapis.com/token', 'https://eu-speech.googleapis.com/v1/speech:recognize',
   'https://eu-speech.googleapis.com/v2/projects/rakscribe/locations/eu/recognizers/_:recognize',
   'https://aiplatform.eu.rep.googleapis.com/v1/x', 'https://api.anthropic.com/v1/messages',
-  'https://www.googleapis.com/drive/v3/files?q=x', DIENST + '/api/faelle?tag=20261123',
+  'https://www.googleapis.com/drive/v3/files?q=x', DIENST + '/api/faelle?tag=20261123', DIENST + '/api/korrektur',
   'https://drpeterkalmar.github.io/RaKScribe26/assets/index.js'];
 for (const z of ERLAUBT) await w.fetch(z, {});
 check(echt.length === ERLAUBT.length && echt.every(([a], i) => a === 'fetch' && echt[i][1] === ERLAUBT[i]), 'erlaubte Ziele (STT, KI, Drive, Übungsdienst, Bundle) gehen durch', echt);
@@ -86,6 +88,14 @@ check(unbekannt.length === 0, 'alle Netz-Ziele im Quelltext sind erlaubt oder ge
 check(/if \(!text \|\| UEBUNG_BASIS\) return false;/.test(app), 'App: copyTextToClipboard im Übungsmodus sofort false (nie kopieren)');
 check(/if \(UEBUNG_BASIS\) \{ await uebungAbgeben\(\); return; \}/.test(app), 'App: EOL im Übungsmodus = Abgabe in die Übungsablage');
 check(/if \(UEBUNG_BASIS\) \{ setStatusText\('Übung: bitte diktieren/.test(app), 'App: Audio-Upload im Übungsmodus aus');
+// kaiscribe-uebung-n2: Korrigieren im Browser, Lösung in drei Stufen, Handy-Knöpfe – die Korrektur geht NUR an den Dienst
+check(app.includes('Korrektur speichern') && app.includes('korrVerwerfen') && app.includes('cas-blatt'), 'App: Korrigieren-Ansicht (CAS-Layout, Speichern, Verwerfen)');
+check(app.includes('2 · Eigene Korrektur') && app.includes('3 · Damals vidiert') && app.includes('uebung-stufen-wahl'), 'App: Lösung in drei Stufen, am Handy umschaltbar');
+check(app.includes('uebung-handyleiste') && />\s*Abgabe<\/button>/.test(app) && /> Diktat<\/button>/.test(app), 'App: Handy-Knöpfe „Diktat“ und „Abgabe“');
+check(/e\.key === 'F12' && UEBUNG_BASIS/.test(app), 'App: F12 bleibt am PC');
+const uts = src('uebung.ts');
+check([...new Set((uts.match(/[`']\/api\/[a-z]+/g) || []).map(x => x.slice(1)))].sort().join() === '/api/abgabe,/api/anmelden,/api/faelle,/api/fall,/api/korrektur,/api/loesung,/api/stt,/api/tage',
+  'Client: nur die bekannten Übungsdienst-Pfade, neu nur /api/korrektur', uts.match(/[`']\/api\/[a-z]+/g));
 check(app.includes('uebung-balken') && app.includes('{UEBUNG_BALKEN}'), 'App: roter Dauerbalken');
 const main = src('main.tsx');
 check(main.indexOf('sperreEinrichten(') > 0 && main.indexOf('sperreEinrichten(') < main.indexOf('createRoot('), 'main.tsx: Sperre VOR dem ersten Render');
@@ -113,6 +123,27 @@ check(lf === 'Erst abgeben, dann Lösung', 'Client: Lösung vor Abgabe → Hinwe
 await d.stt(30);
 check(d.sttRestS === 3540 && JSON.parse(rufe.at(-1).init.body).sekunden === 30, 'Client: STT buchen');
 check(!JSON.stringify(rufe).includes('geheim') || rufe[0].u.endsWith('/api/anmelden'), 'Client: Kennwort nur an /api/anmelden');
+await d.korrektur('20261123', 'RH12', '## Knie\nKein Erguss.').catch(() => null);
+check(rufe.at(-1).u === DIENST + '/api/korrektur' && rufe.at(-1).init.method === 'POST' && JSON.parse(rufe.at(-1).init.body).text.includes('Kein Erguss')
+  && !('probe' in JSON.parse(rufe.at(-1).init.body)), 'Client: Korrektur an den Übungsdienst (ohne Probe-Kennzeichen)');
+d.probe = true;
+await d.korrektur('20261123', 'RH12', 'x').catch(() => null);
+await d.abgabe('20261123', 'RH12', 'x', '').catch(() => null);
+check(rufe.slice(-2).every(r => JSON.parse(r.init.body).probe === true), 'Client: Live-Probe kennzeichnet Abgabe + Korrektur als Testeintrag');
+await d.korrekturHolen('20261123', 'RH12').catch(() => null);
+check(rufe.at(-1).u === DIENST + '/api/korrektur?tag=20261123&id=RH12' && !rufe.at(-1).init.method, 'Client: Korrektur-Stand holen (GET)');
+
+// ── Korrigieren: Befund in Abschnitte (Titel/Befund/Ergebnis) und zurück, ohne Verlust ──
+const md = '## Kniegelenk rechts in 2 Ebenen\n\n## Befund:\nKein Erguss.\nGelenkspalt frei.\n\n## Ergebnis:\n1. Unauffällig.';
+const ab = abschnitte(md);
+check(ab.length === 3 && ab[0].titel === 'Kniegelenk rechts in 2 Ebenen' && !ab[0].teil && ab[0].text === ''
+  && ab[1].teil && ab[1].text === 'Kein Erguss.\nGelenkspalt frei.' && ab[2].titel === 'Ergebnis:', 'Abschnitte: Titel, Befund, Ergebnis', ab);
+check(ausAbschnitten(ab) === md, 'Abschnitte: verlustfrei zurück', ausAbschnitten(ab));
+const kombi = 'Vorspann ohne Titel\n## **Hand links**\nText A\n## Hand rechts\n\n## Ergebnis\n1. x\n2. y\n';
+check(ausAbschnitten(abschnitte(kombi)) === 'Vorspann ohne Titel\n\n## Hand links\nText A\n\n## Hand rechts\n\n## Ergebnis\n1. x\n2. y',
+  'Abschnitte: Vorspann, Kombi-Titel, Fett-Titel', ausAbschnitten(abschnitte(kombi)));
+const ab2 = abschnitte(md); ab2[1] = { ...ab2[1], text: 'Kleiner Erguss.' };
+check(ausAbschnitten(ab2).includes('## Befund:\nKleiner Erguss.\n\n## Ergebnis:'), 'Abschnitte: Änderung landet im richtigen Teil');
 
 // ── Gemini-Schlüsselprüfung sperrt die Aufnahme nur noch, wenn Gemini wirklich gebraucht wird (Spend cap 25.11.) ──
 const ki = (o) => ({ anbieter: 'anthropic', korrektur: 'anthropic', modell: 'm', anthropicKey: 'k', fristMs: 45000, rueckfall: false, ...o });

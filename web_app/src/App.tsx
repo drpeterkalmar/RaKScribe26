@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLatest } from './useLatest.ts';
 import {
   Mic, MicOff, Copy, Check, Upload, Download, Sparkles, X, KeyRound, Menu, Trash2,
-  RotateCcw, ShieldCheck, FileKey, LoaderCircle, CircleAlert, AudioLines, WandSparkles, Headset, CirclePause
+  RotateCcw, ShieldCheck, FileKey, LoaderCircle, CircleAlert, AudioLines, WandSparkles, Headset, CirclePause, Pencil
 } from 'lucide-react';
 // Umbau Schritt 20 (Gutachten P2-13): Vorlagen nur noch EINMAL im Repo-Root (wie misheard_words.json)
 import templatesData from '../../templates.json';
@@ -52,7 +52,7 @@ import { diktatAnzeige, type Abschnitt } from './segmente.ts';
 import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav } from './audio.ts';
 import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
-import { uebungBasis, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, type UebungFall, type UebungFallKurz, type DiffOp, type Zahlen } from './uebung.ts';
+import { uebungBasis, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, type UebungFall, type UebungFallKurz, type DiffOp, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
 
@@ -197,6 +197,12 @@ async function loadPraxisKey(pw: string): Promise<boolean> {
     }
   } catch { /* kein JSON */ }
   return false;
+}
+
+// kaiscribe-uebung-n2: Wort-Vergleich anzeigen (= gleich, - fehlt gegenüber dem damals vidierten Befund, + zusätzlich)
+function DiffText({ ops }: { ops: DiffOp[] }) {
+  return <div className="uebung-diff">{ops.map(([op, t], i) => op === '=' || !t.trim() ? <span key={i}>{t} </span>
+    : op === '-' ? <del key={i}>{t} </del> : <ins key={i}>{t} </ins>)}</div>;
 }
 
 // v3.0: Befund formatiert anzeigen/kopieren. Bewusst minimal (nur ##, Listen, Absätze, **fett**), kein HTML aus dem Modell.
@@ -1223,7 +1229,11 @@ export default function App() {
 
   // Refs to avoid stale closures in global keyboard event listeners (Umbau Schritt 19: useLatest)
   // ── kaiscribe-uebung-n1: Übungsmodus ──
-  const ueDienstRef = useRef<UebungDienst | null>(UEBUNG_BASIS ? new UebungDienst(UEBUNG_BASIS) : null);
+  const ueDienstRef = useRef<UebungDienst | null>(UEBUNG_BASIS ? (() => {
+    const d = new UebungDienst(UEBUNG_BASIS);
+    d.probe = new URL(window.location.href).searchParams.has('probe');   // Live-Probe: Testeintrag, kein Regel-Vorschlag
+    return d;
+  })() : null);
   const ueAufnahmeStartRef = useRef<number>(0);
   const ueStoppRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [ueAngemeldet, setUeAngemeldet] = useState<string>('');
@@ -1236,8 +1246,12 @@ export default function App() {
   const [ueFall, setUeFall] = useState<UebungFall | null>(null);
   const ueFallRef = useLatest(ueFall);
   const [ueSttRest, setUeSttRest] = useState<number>(0);
-  const [ueErgebnis, setUeErgebnis] = useState<{ ablage: string; zahlen: Zahlen; befund: string } | null>(null);
-  const [ueLoesung, setUeLoesung] = useState<{ loesung: string; diff: DiffOp[]; zahlen: Zahlen } | null>(null);
+  const [ueErgebnis, setUeErgebnis] = useState<{ ablage: string; zahlen?: Zahlen; befund: string } | null>(null);
+  const [ueLoesung, setUeLoesung] = useState<Loesung | null>(null);
+  const [ueStufe, setUeStufe] = useState<number>(0);   // Handy: welche der drei Lösungs-Stufen sichtbar ist
+  // kaiscribe-uebung-n2 (Peter 30.11.): Korrigieren im Browser statt in Word – abgegebener Befund im CAS-Layout, editierbar
+  const [ueKorr, setUeKorr] = useState<{ abgegeben: string; gespeichert: string | null; fassungen: number; zeit: string | null;
+    abschnitte: BefundTeil[]; meldung: string } | null>(null);
   const [ueVariante, setUeVariante] = useState<string>('anonym');
   const [ueZeitUm, setUeZeitUm] = useState<number>(0);   // Übungs-Kontingent während der Aufnahme erreicht → stoppen
   const uebungAnmelden = async () => {
@@ -1268,9 +1282,16 @@ export default function App() {
     const d = ueDienstRef.current;
     if (!d || statusRef.current !== 'ready') { setStatusText('Erst die laufende Aufnahme/Verarbeitung beenden'); return; }
     handleReset();
-    setUeErgebnis(null); setUeLoesung(null);
-    try { setUeFall((await d.fall(ueTag, id)).fall); setStatusText('Fall geladen – F10 / Record: diktieren'); }
-    catch (err) { setUeFehler(fehlermeldung(err)); }
+    setUeErgebnis(null); setUeLoesung(null); setUeKorr(null);
+    try {
+      setUeFall((await d.fall(ueTag, id)).fall);
+      setStatusText('Fall geladen – Diktat (F10) oder Text tippen + „Befund aus Text“');
+      // schon abgegeben (z. B. in der Ordi, jetzt am Handy/Heim-PC): Korrigieren/Lösung gleich wieder anbieten
+      if (ueFaelle.find(x => x.id === id)?.abgegeben) {
+        const k = await d.korrekturHolen(ueTag, id).catch(() => null);
+        if (k) setUeErgebnis({ ablage: k.ablage, befund: k.korrigiert ?? k.abgegeben });
+      }
+    } catch (err) { setUeFehler(fehlermeldung(err)); }
   };
   const uebungAbgeben = async () => {
     const d = ueDienstRef.current, f = ueFallRef.current;
@@ -1279,9 +1300,11 @@ export default function App() {
     try {
       const j = await d.abgabe(ueTag, f.id, text, transcript);
       setUeErgebnis({ ablage: j.ablage, zahlen: j.zahlen, befund: text });
-      setUeFaelle(l => l.map(x => x.id === f.id ? { ...x, abgegeben: true } : x));
+      setUeFaelle(l => l.map(x => x.id === f.id ? { ...x, abgegeben: true, korrigiert: false } : x));
       setBefundWartet(false);
       setStatusText(`Übung abgelegt (${j.ablage}) – nichts gesendet`);
+      // gleich danach: Korrigieren-Ansicht (Peter 30.11.: alles am Handy/Heim-PC, Word nur noch optional)
+      setUeKorr({ abgegeben: text, gespeichert: null, fassungen: 0, zeit: null, abschnitte: abschnitte(text), meldung: '' });
     } catch (err) {
       setStatusText('Übung: Abgabe fehlgeschlagen – ' + fehlermeldung(err));
     }
@@ -1289,8 +1312,36 @@ export default function App() {
   const uebungLoesung = async () => {
     const d = ueDienstRef.current, f = ueFallRef.current;
     if (!d || !f) return;
-    try { setUeLoesung(await d.loesung(ueTag, f.id)); } catch (err) { setStatusText(fehlermeldung(err)); }
+    try { setUeLoesung(await d.loesung(ueTag, f.id)); setUeStufe(0); setUeKorr(null); } catch (err) { setStatusText(fehlermeldung(err)); }
   };
+  const uebungKorrigieren = async () => {
+    const d = ueDienstRef.current, f = ueFallRef.current;
+    if (!d || !f) return;
+    try {
+      const k = await d.korrekturHolen(ueTag, f.id);
+      setUeKorr({ abgegeben: k.abgegeben, gespeichert: k.korrigiert, fassungen: k.fassungen, zeit: k.zeit,
+        abschnitte: abschnitte(k.korrigiert ?? k.abgegeben), meldung: k.fassungen ? `Fassung ${k.fassungen} geladen` : '' });
+    } catch (err) { setStatusText(fehlermeldung(err)); }
+  };
+  const korrAendern = (i: number, teil: Partial<BefundTeil>) =>
+    setUeKorr(k => k && { ...k, meldung: '', abschnitte: k.abschnitte.map((a, j) => j === i ? { ...a, ...teil } : a) });
+  const korrSpeichern = async () => {
+    const d = ueDienstRef.current, f = ueFallRef.current, k = ueKorr;
+    if (!d || !f || !k) return;
+    const text = ausAbschnitten(k.abschnitte);
+    if (!text.trim()) { setUeKorr({ ...k, meldung: 'Leer – nichts gespeichert' }); return; }
+    try {
+      const j = await d.korrektur(ueTag, f.id, text);
+      setUeKorr({ ...k, gespeichert: text, fassungen: j.fassung, zeit: j.zeit,
+        meldung: `Fassung ${j.fassung} gespeichert · ${j.zahlen.fehlt} Wörter entfernt, ${j.zahlen.neu} neu` });
+      setUeFaelle(l => l.map(x => x.id === f.id ? { ...x, korrigiert: true } : x));
+      setStatusText(`Korrektur gespeichert (Fassung ${j.fassung}) – nichts gesendet`);
+    } catch (err) { setUeKorr({ ...k, meldung: 'Nicht gespeichert – ' + fehlermeldung(err) }); }
+  };
+  const korrVerwerfen = () =>
+    setUeKorr(k => k && { ...k, abschnitte: abschnitte(k.gespeichert ?? k.abgegeben),
+      meldung: k.gespeichert ? `Zurück auf Fassung ${k.fassungen}` : 'Zurück auf die Abgabe' });
+  const korrGeaendert = !!ueKorr && ausAbschnitten(ueKorr.abschnitte) !== ausAbschnitten(abschnitte(ueKorr.gespeichert ?? ueKorr.abgegeben));
   const uebungWord = async () => {
     const d = ueDienstRef.current, f = ueFallRef.current;
     if (!d || !f) return;
@@ -1579,6 +1630,15 @@ export default function App() {
                 </select>
               )}
             </div>
+            {ueAngemeldet && ueFaelle.length > 0 && (
+              <select className="mic-select uebung-fall-auswahl" value={ueFall?.id || ''} aria-label="Fall"
+                onChange={e => { if (e.target.value) void uebungFallWaehlen(e.target.value); }} disabled={status !== 'ready'}>
+                <option value="">Fall wählen ({ueFaelle.length})</option>
+                {ueFaelle.map(f => <option key={f.id} value={f.id}>
+                  {f.id} {f.zeit || ''} · {(f.untersuchungen || []).join('; ') || '—'} · {f.alter ?? '?'} J.{f.korrigiert ? ' ✓✓' : f.abgegeben ? ' ✓' : ''}
+                </option>)}
+              </select>
+            )}
             <div className="uebung-liste" role="list">
               {!ueAngemeldet && <div className="muted">Bitte anmelden.</div>}
               {ueAngemeldet && ueFaelle.length === 0 && <div className="muted">Keine Fälle für {ueAngemeldet} an diesem Tag.</div>}
@@ -1586,6 +1646,7 @@ export default function App() {
                 <button key={f.id} role="listitem" className={`uebung-fall ${ueFall?.id === f.id ? 'on' : ''}`}
                   onClick={() => void uebungFallWaehlen(f.id)} disabled={status !== 'ready'}>
                   <strong>{f.id}</strong> <span className="muted">{f.zeit || ''}</span> {f.abgegeben ? <Check size={13} /> : null}
+                  {f.korrigiert ? <Pencil size={12} aria-label="korrigiert" /> : null}
                   <span className="uebung-fall-text">{(f.untersuchungen || []).join('; ') || '—'} · {f.alter ?? '?'} J. {f.geschlecht || ''}</span>
                 </button>
               ))}
@@ -1707,9 +1768,10 @@ export default function App() {
             <div className="panel-foot">
               {ueErgebnis ? (
                 <>
-                  <span className="hint">Abgelegt: {ueErgebnis.ablage} · Übereinstimmung {ueErgebnis.zahlen.aehnlich_prozent} %</span>
+                  <span className="hint">Abgelegt: {ueErgebnis.ablage}{ueErgebnis.zahlen ? ` · Übereinstimmung ${ueErgebnis.zahlen.aehnlich_prozent} %` : ''}</span>
+                  <button onClick={() => void uebungKorrigieren()} className="btn btn-ghost"><Pencil size={16} /> Korrigieren</button>
                   <button onClick={() => void uebungLoesung()} className="btn btn-ghost">Lösung zeigen</button>
-                  <button onClick={() => void uebungWord()} className="btn btn-ghost"><Download size={16} /> Word</button>
+                  <button onClick={() => void uebungWord()} className="btn btn-ghost" title="Optional: Word-Datei aufs Gerät laden"><Download size={16} /> Word</button>
                 </>
               ) : <span className="hint">Übung: EOL / F12 legt den Befund ab – nichts wird gesendet</span>}
               <button onClick={() => void befundFertig()} disabled={!structuredReport || !ueFall || status !== 'ready'} className="btn btn-primary">
@@ -1726,6 +1788,18 @@ export default function App() {
           )}
         </section>
       </main>
+
+      {/* Übung am Handy (kaiscribe-uebung-n2): F10/F12 gibt es dort nicht → sichtbare Knöpfe Diktat + Abgabe */}
+      {UEBUNG_BASIS && keysReady && ueAngemeldet && (
+        <div className="uebung-handyleiste" role="toolbar" aria-label="Übung">
+          {status === 'recording' || status === 'paused'
+            ? <button className="btn btn-record is-recording" onClick={() => stopRecording()}><MicOff size={18} /> Diktat stoppen</button>
+            : <button className="btn btn-record" onClick={() => startRecording()} disabled={status === 'processing' || !ueFall}><Mic size={18} /> Diktat</button>}
+          {ueErgebnis
+            ? <button className="btn btn-primary" onClick={() => void uebungKorrigieren()}><Pencil size={16} /> Korrigieren</button>
+            : <button className="btn btn-primary" onClick={() => void befundFertig()} disabled={!structuredReport || !ueFall || status !== 'ready'}><Check size={16} /> Abgabe</button>}
+        </div>
+      )}
 
       {/* Key-Gate: App gesperrt, bis der Praxis-Schlüssel geladen ist */}
       {!keysReady && (
@@ -1775,19 +1849,70 @@ export default function App() {
         </div>
       )}
 
+      {/* Übung: Korrigieren im Browser (kaiscribe-uebung-n2) – abgegebener Befund im CAS-Befundlayout, direkt editierbar */}
+      {UEBUNG_BASIS && ueKorr && (
+        <div className="gate gate-top uebung-korr-gate" role="dialog" aria-modal="true" aria-labelledby="korr-titel">
+          <div className="gate-card uebung-korr">
+            <button className="icon-button gate-close" onClick={() => setUeKorr(null)} aria-label="Schließen"><X size={18} /></button>
+            <h1 id="korr-titel">Korrigieren {ueFall?.id}</h1>
+            <p className="gate-text">So wie im CAS: Text direkt ändern, dann „Korrektur speichern“. Mehrfach speichern geht – die letzte Fassung gilt.</p>
+            <div className="cas-blatt" aria-label="Befund (CAS-Layout)">
+              <div className="cas-kopf">
+                <div className="cas-qr" aria-hidden="true">QR</div>
+                <div className="cas-praxis"><strong>Röntgen am Kai</strong><small>Fachärzte für Radiologie</small></div>
+              </div>
+              <div className="cas-fall">{ueFall?.id} · {ueFall?.alter ?? '?'} J. · {ueFall?.geschlecht || '?'} · Untersuchungstag {tagAnzeige(ueTag)}</div>
+              {(ueFall?.untersuchungen || []).length > 0 && <div className="cas-leistung">Leistung laut CAS: {(ueFall?.untersuchungen || []).join('; ')}</div>}
+              {ueKorr.abschnitte.map((a, i) => (
+                <div key={i} className="cas-abschnitt">
+                  {a.titel !== null && (a.teil
+                    ? <div className="cas-teil">{a.titel}</div>
+                    : <input className="cas-titel" value={a.titel} aria-label={`Titel ${i + 1}`} onChange={e => korrAendern(i, { titel: e.target.value })} />)}
+                  {(a.text || a.teil || a.titel === null) && (
+                    <textarea className="cas-text" value={a.text} aria-label={`Text ${a.titel || i + 1}`}
+                      ref={el => { if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 2}px`; } }}
+                      rows={Math.max(2, a.text.split('\n').length + 1)} onChange={e => korrAendern(i, { text: e.target.value })} />)}
+                </div>
+              ))}
+              <div className="cas-fuss">Befund: {ueAngemeldet} (Übung) · Unterschrift</div>
+            </div>
+            <div className="uebung-korr-stand" role="status">{ueKorr.meldung || (ueKorr.fassungen ? `Fassung ${ueKorr.fassungen} gespeichert` : 'Noch nicht korrigiert')}{korrGeaendert ? ' · ungespeicherte Änderung' : ''}</div>
+            <div className="uebung-korr-knoepfe">
+              <button className="btn btn-primary" onClick={() => void korrSpeichern()} disabled={!korrGeaendert && ueKorr.fassungen > 0}><Check size={16} /> Korrektur speichern</button>
+              <button className="btn btn-ghost" onClick={korrVerwerfen} disabled={!korrGeaendert}><RotateCcw size={16} /> Verwerfen</button>
+              <button className="btn btn-ghost" onClick={() => void uebungLoesung()} disabled={korrGeaendert} title={korrGeaendert ? 'Erst speichern oder verwerfen' : ''}>Lösung zeigen</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Übung: Lösung (echter vidierter Befund) mit markierten Unterschieden – erst nach der Abgabe */}
       {UEBUNG_BASIS && ueLoesung && (
         <div className="gate gate-top" role="dialog" aria-modal="true" onMouseDown={e => { if (e.target === e.currentTarget) setUeLoesung(null); }}>
           <div className="gate-card uebung-loesung">
             <button className="icon-button gate-close" onClick={() => setUeLoesung(null)} aria-label="Schließen"><X size={18} /></button>
             <h1>Lösung {ueFall?.id}</h1>
-            <p className="gate-text">Übereinstimmung {ueLoesung.zahlen.aehnlich_prozent} % · <del>nur im echten Befund</del> {ueLoesung.zahlen.fehlt} · <ins>nur in der Übung</ins> {ueLoesung.zahlen.neu}</p>
-            <div className="uebung-diff">
-              {ueLoesung.diff.map(([op, t], i) => op === '=' ? <span key={i}>{t} </span>
-                : op === '-' ? <del key={i}>{t} </del> : <ins key={i}>{t} </ins>)}
+            <p className="gate-text">Markiert gegen den damals vidierten Befund: <del>fehlt</del> · <ins>zusätzlich</ins></p>
+            {/* Handy: umschaltbar; ab 700 px nebeneinander */}
+            <div className="seg uebung-stufen-wahl" role="tablist" aria-label="Stufe">
+              {['KaiScribe', 'Korrektur', 'Damals'].map((t, i) =>
+                <button key={t} role="tab" aria-selected={ueStufe === i} className={ueStufe === i ? 'on' : ''} onClick={() => setUeStufe(i)}>{t}</button>)}
             </div>
-            <h2>Echter Befund</h2>
-            <div className="pre uebung-echt">{ueLoesung.loesung}</div>
+            <div className="uebung-stufen">
+              <section className={`uebung-stufe ${ueStufe === 0 ? 'on' : ''}`} aria-label="KaiScribe-Abgabe">
+                <h2>1 · KaiScribe-Abgabe <span className="muted">{ueLoesung.zahlen.aehnlich_prozent} %</span></h2>
+                <DiffText ops={ueLoesung.diff} />
+              </section>
+              <section className={`uebung-stufe ${ueStufe === 1 ? 'on' : ''}`} aria-label="Eigene Korrektur">
+                <h2>2 · Eigene Korrektur {ueLoesung.zahlen_korrektur && <span className="muted">{ueLoesung.zahlen_korrektur.aehnlich_prozent} %</span>}</h2>
+                {ueLoesung.diff_korrektur ? <DiffText ops={ueLoesung.diff_korrektur} />
+                  : <div className="muted">Noch keine Korrektur gespeichert. <button className="btn btn-ghost btn-sm" onClick={() => { setUeLoesung(null); void uebungKorrigieren(); }}>Jetzt korrigieren</button></div>}
+              </section>
+              <section className={`uebung-stufe ${ueStufe === 2 ? 'on' : ''}`} aria-label="Damals vidiert">
+                <h2>3 · Damals vidiert</h2>
+                <div className="pre uebung-echt">{ueLoesung.loesung}</div>
+              </section>
+            </div>
           </div>
         </div>
       )}

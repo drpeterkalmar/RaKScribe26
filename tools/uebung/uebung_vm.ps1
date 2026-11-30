@@ -1,10 +1,10 @@
-# kaiscribe-uebung-n1 (25.11.2026): Übungsdienst auf der Automaten-VM einrichten/prüfen/abbauen – als rakadmin (vmssh.py).
-#   -Schritt lage | einrichten | start | beleg | aus
+﻿# kaiscribe-uebung-n1 (25.11.2026): Übungsdienst auf der Automaten-VM einrichten/prüfen/abbauen – als rakadmin (vmssh.py).
+#   -Schritt lage | einrichten | start | beleg | aus | zurueck   (zurueck: voriges Paket aus $B\vorher, kaiscribe-uebung-n2)
 # Dateien vorher nach C:\RaK\einrichtung\uebung\ : paket.zip (prog\ + web\), optional konten.json (nur Hashes).
 # Dienst: geplante Aufgabe \RaK\RaK KaiScribe Uebung (rakauto, nur wenn angemeldet; bei Anmeldung + alle 5 min, eine Instanz)
 # → py -3.12 uebung_dienst.py auf 127.0.0.1:18555; tailscale serve --https=8555 → nur im Tailnet (Georg: nur dieser Port).
 # Nichts an CAS, Plaza, Brücke, Roboter. Ausgabe nur Zustände/Zähler.
-param([Parameter(Mandatory = $true)][ValidateSet('lage', 'einrichten', 'start', 'beleg', 'aus')][string]$Schritt)
+param([Parameter(Mandatory = $true)][ValidateSet('lage', 'einrichten', 'start', 'beleg', 'aus', 'zurueck')][string]$Schritt)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $B = 'C:\RaK\kaiscribe_uebung'
@@ -45,6 +45,12 @@ if ($Schritt -eq 'einrichten') {
   $neu = Join-Path $B 'neu'
   if (Test-Path $neu) { Remove-Item -Recurse -Force $neu }
   Expand-Archive -LiteralPath (Join-Path $Z 'paket.zip') -DestinationPath $neu -Force
+  foreach ($teil in 'prog', 'web') {   # kaiscribe-uebung-n2: voriges Paket sichern (Rückweg -Schritt zurueck)
+    if (Test-Path (Join-Path (Join-Path $B $teil) '*')) {
+      robocopy (Join-Path $B $teil) (Join-Path "$B\vorher" $teil) /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+      'VORHER {0} gesichert' -f $teil
+    }
+  }
   foreach ($teil in 'prog', 'web') {
     robocopy (Join-Path $neu $teil) (Join-Path $B $teil) /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
     'KOPIE {0} dateien={1}' -f $teil, @(Get-ChildItem -Recurse -File (Join-Path $B $teil)).Count
@@ -70,6 +76,16 @@ if ($Schritt -eq 'einrichten') {
   $Schritt = 'start'
 }
 
+if ($Schritt -eq 'zurueck') {
+  if (-not (Test-Path "$B\vorher\prog\uebung_dienst.py")) { 'ROT kein voriges Paket'; exit 2 }
+  foreach ($teil in 'prog', 'web') {
+    robocopy (Join-Path "$B\vorher" $teil) (Join-Path $B $teil) /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+    'ZURUECK {0} dateien={1}' -f $teil, @(Get-ChildItem -Recurse -File (Join-Path $B $teil)).Count
+  }
+  Add-Content $AEND ('{0:yyyy-MM-dd HH:mm:ss} kaiscribe-uebung Rückweg: voriges Paket zurück' -f (Get-Date))
+  $Schritt = 'start'
+}
+
 if ($Schritt -eq 'start') {
   foreach ($x in (Dienst)) { Stop-Process -Id $x.ProcessId -Force -ErrorAction SilentlyContinue }
   Start-Sleep 2
@@ -92,6 +108,11 @@ if ($Schritt -eq 'beleg') {
   'SERVE ' + (Serve)
   'TAGE ' + ((@(Get-ChildItem (Join-Path $B 'daten') -Directory -ErrorAction SilentlyContinue) | ForEach-Object { $_.Name }) -join ',')
   'KONTEN=' + (Test-Path (Join-Path $B 'konten.json')) + ' WEB_INDEX=' + (Test-Path (Join-Path $B 'web\index.html'))
+  $kern = Join-Path $B 'prog\uebung_kern.py'
+  if (Test-Path $kern) { 'KERN ' + ((Select-String -Path $kern -Pattern '^VERSION = "([^"]+)"').Matches.Groups[1].Value) }
+  $wi = Join-Path $B 'web\index.html'
+  if (Test-Path $wi) { 'WEB_STAND ' + (Get-Item $wi).LastWriteTime.ToString('yyyy-MM-dd HH:mm') }
+  'KORREKTUR_PY=' + (Test-Path (Join-Path $B 'prog\korrekturen.py')) + ' VORHER=' + (Test-Path "$B\vorher\prog\uebung_dienst.py")
   exit 0
 }
 

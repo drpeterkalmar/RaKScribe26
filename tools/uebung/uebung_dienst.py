@@ -4,6 +4,8 @@ Web-Server (Stdlib) auf 127.0.0.1:<port>; von außen nur über `tailscale serve`
   /            die KaiScribe-Web-App (gebaut mit Basis /, Ordner web\)  → gleiche Herkunft, kein CORS nötig
   /api/…       Übungsdaten aus den gespiegelten Tagesdateien (spiegel.py), Anmeldung je Kürzel (kp/rg)
 Ablage: X:\KaiScribe-Übung\<JJJJMMTT>\<kürzel>\<RH>_<kürzel>.docx + .html (Vergleich); ohne X: → <basis>\ablage\….
+Korrektur im Browser (kaiscribe-uebung-n2, 30.11.2026): POST /api/korrektur → daneben <RH>_<kürzel>.korrektur.json (alle
+Fassungen, die letzte gilt) + .korrektur.html (abgegeben → korrigiert). Word/X: sind optional, nichts setzt sie voraus.
 
 HARTE SPERRE: kein CAS, keine Brücke, kein Roboter, keine Plaza/ELGA/marc/Teleimage, kein SpeechMagic – dieser Prozess
 öffnet keine einzige ausgehende Verbindung und startet keinen Unterprozess (Test: tests/offline/test_uebung.py).
@@ -53,7 +55,8 @@ class Dienst:
         try:
             with open(self.abgaben_pfad, encoding="utf-8") as f:
                 for z in json.load(f):
-                    self.abgaben[(z["k"], z["tag"], z["id"])] = {"befund": z["befund"], "datei": z["datei"]}
+                    self.abgaben[(z["k"], z["tag"], z["id"])] = {x: z[x] for x in ("befund", "datei", "versuch", "probe")
+                                                                 if x in z}
         except (OSError, ValueError, KeyError, TypeError):
             pass
         self.lock = threading.Lock()
@@ -218,7 +221,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(404, {"fehler": "tag nicht gespiegelt"})
             faelle = [{"id": f["id"], "zeit": f.get("zeit"), "untersuchungen": f.get("untersuchungen"),
                        "alter": f.get("alter"), "geschlecht": f.get("geschlecht"),
-                       "abgegeben": (k, tag, f["id"]) in d.abgaben or self._abgabe_datei(tag, k, f["id"]) is not None}
+                       "abgegeben": (k, tag, f["id"]) in d.abgaben or self._abgabe_datei(tag, k, f["id"]) is not None,
+                       "korrigiert": (k, tag, f["id"]) in d.abgaben
+                       and os.path.isfile(self._korrektur_pfad(d.abgaben[(k, tag, f["id"])]))}
                       for f in s.get("faelle") or [] if f.get("kuerzel") == k]
             return self._json(200, {"tag": tag, "variante": var, "faelle": faelle, "senf_fehlt": s.get("senf_fehlt", 0)})
         fid = (q.get("id") or [""])[0]
@@ -235,8 +240,23 @@ class Handler(BaseHTTPRequestHandler):
             if not ab:
                 return self._json(403, {"fehler": "erst abgeben"})
             d.zaehler.zaehlen(k, "loesung")
-            ops = K.wort_diff(ab["befund"], f.get("loesung") or "")
-            return self._json(200, {"loesung": f.get("loesung") or "", "diff": ops, "zahlen": K.diff_zahlen(ops)})
+            echt = f.get("loesung") or ""
+            ops = K.wort_diff(ab["befund"], echt)
+            kj = K.korrektur_lesen(self._korrektur_pfad(ab))
+            korr = kj.get("korrigiert") if kj else None
+            ops_k = K.wort_diff(korr, echt) if korr is not None else None
+            # drei Stufen: KaiScribe-Abgabe, eigene Korrektur, damals vidierter Befund (je gegen den echten markiert)
+            return self._json(200, {"loesung": echt, "diff": ops, "zahlen": K.diff_zahlen(ops), "abgabe": ab["befund"],
+                                    "korrektur": korr, "diff_korrektur": ops_k,
+                                    "zahlen_korrektur": K.diff_zahlen(ops_k) if ops_k is not None else None})
+        if pfad == "/api/korrektur":
+            ab = d.abgaben.get((k, tag, fid))
+            if not ab:
+                return self._json(403, {"fehler": "erst abgeben"})
+            kj = K.korrektur_lesen(self._korrektur_pfad(ab))
+            return self._json(200, {"abgegeben": ab["befund"], "korrigiert": kj.get("korrigiert") if kj else None,
+                                    "fassungen": len(kj["fassungen"]) if kj else 0, "zeit": kj.get("zeit") if kj else None,
+                                    "ablage": os.path.basename(ab["datei"]), "versuch": ab.get("versuch", 1)})
         if pfad == "/api/word":
             p = self._abgabe_datei(tag, k, fid)
             if not p:
@@ -247,6 +267,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._bytes(200, b, "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                                os.path.basename(p))
         return self._json(404, {"fehler": "pfad"})
+
+    @staticmethod
+    def _korrektur_pfad(ab):
+        d = ab["datei"]
+        return (d[:-5] if d.endswith(".docx") else d) + ".korrektur.json"
 
     def _abgabe_datei(self, tag, k, fid):
         ab = self.dienst.abgaben.get((k, tag, fid))
@@ -311,11 +336,36 @@ class Handler(BaseHTTPRequestHandler):
                 kopf = f"{fid} · {'; '.join(f.get('untersuchungen') or [])} · Übung {k} · Tag {tag}"
                 with open(stamm + ".html", "x", encoding="utf-8") as fh:
                     fh.write(K.diff_html(ops, kopf, befund, f.get("loesung") or "", diktat))
-                d.abgaben[(k, tag, fid)] = {"befund": befund, "datei": stamm + ".docx"}
+                d.abgaben[(k, tag, fid)] = {"befund": befund, "datei": stamm + ".docx", "versuch": n,
+                                            **({"probe": True} if body.get("probe") else {})}
                 d.abgaben_sichern()
             d.zaehler.zaehlen(k, "abgabe")
             return self._json(200, {"ok": True, "ablage": os.path.basename(stamm) + ".docx", "versuch": n,
                                     "zahlen": K.diff_zahlen(ops)})
+        if u.path == "/api/korrektur":
+            # Korrektur im Browser: nur zur eigenen Abgabe (Kürzel aus der Anmeldung), schreibt nur in die Übungsablage
+            tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
+            text = str(body.get("text") or "")[:60000]
+            if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid) or not text.strip():
+                return self._json(400, {"fehler": "eingabe"})
+            ab = d.abgaben.get((k, tag, fid))
+            if not ab:
+                return self._json(403, {"fehler": "erst abgeben"})
+            pfad = self._korrektur_pfad(ab)
+            if not os.path.isdir(os.path.dirname(pfad)):
+                return self._json(500, {"fehler": "ablage"})
+            with d.lock:
+                kj = K.korrektur_dazu(pfad, ab["befund"], text, fid, k, tag, ab.get("versuch", 1),
+                                      probe=bool(body.get("probe") or ab.get("probe")))
+                kopf = f"{fid} · Übung {k} · Tag {tag}"
+                tmp = pfad[:-5] + ".html.tmp"
+                with open(tmp, "w", encoding="utf-8") as fh:
+                    fh.write(K.korrektur_html(ab["befund"], text, kopf, len(kj["fassungen"])))
+                os.replace(tmp, pfad[:-5] + ".html")
+            d.zaehler.zaehlen(k, "korrektur")
+            ops = K.wort_diff(text, ab["befund"])
+            return self._json(200, {"ok": True, "fassung": len(kj["fassungen"]), "zeit": kj["zeit"],
+                                    "ablage": os.path.basename(pfad), "zahlen": K.diff_zahlen(ops)})
         return self._json(404, {"fehler": "pfad"})
 
 
