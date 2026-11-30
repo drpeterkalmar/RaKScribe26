@@ -148,11 +148,19 @@ check("Punkt in der Mitte eingefügt → 1., 2., 3.", app.result_text.get("1.0",
     "## Ergebnis\n1. Osteochondrose L4/L5.\n2. Baastrup-Phänomen L4/L5.\n3. Spondylose."), app.result_text.get("1.0", "end-1c")[-90:])
 
 # 4) Während einer Verarbeitung nicht (Restructure prüft „währenddessen geändert“), vor Kopieren/EOL aber immer
-app = app_mit(FOTO)
-app._job.zustand = js.PROCESSING
-check("während Verarbeitung: entprellter Lauf ändert nichts", app._nummern_jetzt() is False and app.result_text.get("1.0", "end-1c") == FOTO)
+for zst in (js.RECORDING, js.PAUSED, js.PROCESSING):   # laufende Ergänzung fügt an gemerkten Stellen ein
+    app = app_mit(FOTO)
+    app._job.zustand = zst
+    check(f"{zst}: entprellter Lauf ändert nichts, versucht es in 1 s erneut", app._nummern_jetzt() is False
+          and app.result_text.get("1.0", "end-1c") == FOTO and app._ms == [1000] and app._nummern_after, app._ms)
 check("sofort (vor Kopieren/EOL) auch während Verarbeitung", app._nummern_jetzt(sofort=True) is True
       and app.result_text.get("1.0", "end-1c") == SOLL)
+app = app_mit(FOTO)
+app._job.zustand = js.PROCESSING
+app._nummern_jetzt()
+app._job.zustand = js.READY
+app._queue[-1][0]()
+check("… nach der Verarbeitung (READY) holt der erneute Versuch es nach", app.result_text.get("1.0", "end-1c") == SOLL)
 
 # 5) „Befund kopieren“: Zwischenablage lückenlos
 app = app_mit(FOTO)
@@ -195,7 +203,7 @@ check("Web: Befund-Änderung → entprellt (NUMMERN_ENTPRELLEN_MS = 300) nummern
       "const NUMMERN_ENTPRELLEN_MS = 300;" in app_tsx and "}, NUMMERN_ENTPRELLEN_MS);" in app_tsx
       and "setCursorSetzen([cursorNachEdits(ed.selectionStart, e), cursorNachEdits(ed.selectionEnd, e)])" in app_tsx
       and "const e = nummernEdits(akt, nummernStandRef.current);" in app_tsx
-      and "if (status === 'processing') return;" in app_tsx)
+      and "if (beschaeftigt(status)) return;" in app_tsx)
 check("Web: alles, was kopiert/per EOL weitergeht, läuft durch ergebnisLueckenlos (copyTextToClipboard)",
       "const brief = ergebnisLueckenlos(text, nummernStandRef.current);" in app_tsx)
 

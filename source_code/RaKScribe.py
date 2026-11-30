@@ -3191,11 +3191,16 @@ class RaKScribeApp(ctk.CTk):
             pass
 
     def _nummern_jetzt(self, sofort=False):
-        """Ergebnis lückenlos nummerieren. sofort = letzte Sicherung vor Kopieren/EOL/Brücke (auch während einer
-        Verarbeitung). Während Verarbeitung/Mammo-Maske sonst nicht (Restructure verwirft sonst „währenddessen
-        geändert“). → True, wenn etwas geändert wurde."""
+        """Ergebnis lückenlos nummerieren. sofort = letzte Sicherung vor Kopieren/EOL/Brücke. Sonst nicht während
+        Aufnahme/Pause/Verarbeitung/Mammo-Maske: eine laufende Ergänzung fügt an gemerkten Stellen ein, Restructure
+        verwirft bei „währenddessen geändert“ – dann in 1 s erneut versuchen. → True, wenn etwas geändert wurde."""
         self._nummern_after = None
-        if not sofort and (self._job.zustand == _js.PROCESSING or getattr(self, "_maske_lauf", False)):
+        if not sofort and (self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING)
+                           or getattr(self, "_maske_lauf", False) or getattr(self, "_erg_offen", 0)):
+            try:
+                self._nummern_after = self.after(1000, self._nummern_jetzt)
+            except Exception:
+                pass
             return False
         try:
             text = self.result_text.get("1.0", "end-1c")

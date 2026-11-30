@@ -577,12 +577,14 @@ export default function App() {
   };
   // kaiscribe-nummern-zeller-n1 (Georg 30.11.2026, Foto 3.31.0 LWS „1, 2, 3, 6, 8, 9“; Sync: RaKScribe.py _nummern_jetzt):
   // nach jeder Änderung des Befunds (getippt, diktiert, Reset, Restructure) ~300 ms entprellt die Ergebnis-Punkte lückenlos
-  // neu nummerieren – nur die Nummern, Cursor/Markierung bleiben an denselben Wörtern. Nicht während einer Verarbeitung
-  // (Restructure verwirft sonst „währenddessen geändert“); Kopieren/EOL nummerieren zusätzlich in copyTextToClipboard.
+  // neu nummerieren – nur die Nummern, Cursor/Markierung bleiben an denselben Wörtern. Nicht während Aufnahme/Pause/
+  // Verarbeitung (Ergänzung fügt an gemerkten Stellen ein, Restructure verwirft „währenddessen geändert“) – danach löst
+  // der Statuswechsel den Lauf aus; Kopieren/EOL nummerieren zusätzlich in copyTextToClipboard.
   useEffect(() => {
-    if (status === 'processing') return;
+    const beschaeftigt = (s: string) => s === 'processing' || s === 'recording' || s === 'paused';
+    if (beschaeftigt(status)) return;
     const t = window.setTimeout(() => {
-      if (statusRef.current === 'processing') return;
+      if (beschaeftigt(statusRef.current)) return;
       const akt = structuredReportRef.current;
       const e = nummernEdits(akt, nummernStandRef.current);
       const neu = e.length ? editsAnwenden(akt, e) : akt;
