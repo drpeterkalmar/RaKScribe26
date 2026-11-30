@@ -696,6 +696,33 @@ MARKIERUNG_STATUS = {"RECORDING": f"{MARKIERUNG} · Aufnahme läuft · Pause = e
                      "PROCESSING": f"{MARKIERUNG} … – {ERGAENZUNG_REST}"}
 
 
+def nummern_in_tk(tb, text, edits):
+    """kaiscribe-nummern-zeller-n1: Nummern-Edits (br.nummern_edits) Zeichen für Zeichen in ein tk.Text – absteigend
+    (frühere Positionen bleiben gültig), je Edit erst neu dahinter, dann alt weg: Cursor/Markierung/Tags bleiben stehen."""
+    for a, b, neu in reversed(edits):
+        zeile = text.count("\n", 0, a) + 1
+        sp = a - (text.rfind("\n", 0, a) + 1)
+        if neu:
+            tb.insert(f"{zeile}.{sp + b - a}", neu)
+        if b > a:
+            tb.delete(f"{zeile}.{sp}", f"{zeile}.{sp + b - a}")
+
+
+def _st_nummern_tk(master):
+    """Selbsttest (Windows-UI-Test): echtes tk.Text – Georgs Foto 1, 2, 3, 6, 8, 9 → 1–6, Cursor bleibt im Wort."""
+    try:
+        t = tk.Text(master)
+        roh = "## T\n\n## Befund\nL2/L3.\n\n## Ergebnis\n1. A.\n2. B.\n3. C.\n6. Skoliose.\n8. Hyperlordose.\n9. D."
+        t.insert("1.0", roh)
+        t.mark_set("insert", f"1.0+{roh.index('Hyperlordose') + 5}c")
+        nummern_in_tk(t, roh, br.nummern_edits(roh))
+        neu, pos = t.get("1.0", "end-1c"), len(t.get("1.0", "insert"))
+        t.destroy()
+        return neu.endswith("4. Skoliose.\n5. Hyperlordose.\n6. D.") and neu[pos - 5:pos + 7] == "Hyperlordose"
+    except Exception:
+        return False
+
+
 def _st_markierung(app):
     """Selbsttest: gemerkte Markierung im Befund als [von, bis] (None = keine)."""
     try:
@@ -1597,6 +1624,7 @@ class RaKScribeApp(ctk.CTk):
                     "multi_region_segmente": len(br.split_regionen(
                         "Schulter rechts Punkt Omarthrose Punkt Ellbogen rechts Punkt Ellbogengelenksarthrose")),
                     "ergebnis_nummeriert": br.ergebnis_nummerieren("## Ergebnis\nOmarthrose.\nKalkdepot.").endswith("2. Kalkdepot."),
+                    "nummern_lueckenlos_tk": _st_nummern_tk(self),   # kaiscribe-nummern-zeller-n1: echtes tk.Text
                     # v3.2.3: gebündelte vorlagen_vorrang.json + Zustandsmodul auf echtem Windows nachweisen
                     "vorlage_vorfuss": detect_template("Vorfuß rechts in 2 Ebenen unauffällig"),
                     "vorlage_mrt_knie": detect_template("MRT Knie rechts unauffällig"),
@@ -3213,13 +3241,7 @@ class RaKScribeApp(ctk.CTk):
                 self.result_text.delete("1.0", "end")
                 self.result_text.insert("1.0", br.edits_anwenden(text, edits))
                 edits = []
-            for a, b, neu in reversed(edits):        # absteigend: frühere Positionen bleiben gültig
-                zeile = text.count("\n", 0, a) + 1
-                sp = a - (text.rfind("\n", 0, a) + 1)
-                if neu:                              # erst neu dahinter, dann alt weg: Cursor davor bleibt davor
-                    tb.insert(f"{zeile}.{sp + b - a}", neu)
-                if b > a:
-                    tb.delete(f"{zeile}.{sp}", f"{zeile}.{sp + b - a}")
+            nummern_in_tk(tb, text, edits)
             log(f"[BEFUNDFELD] Ergebnis lückenlos neu nummeriert ({n} Nummer(n) angepasst"
                 + (", vor dem Weiterschicken)" if sofort else ")"))
             return True

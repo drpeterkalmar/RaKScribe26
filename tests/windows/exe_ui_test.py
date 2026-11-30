@@ -970,6 +970,8 @@ if c:
     check("C_entsperrt", "Vorlagen-Vorrang gebündelt (MRT Knie)", s.get("vorlage_mrt_knie") == "mr_des_kniegelenkes:", str(s.get("vorlage_mrt_knie")))
     check("C_entsperrt", "F10 während Verarbeitung wird ignoriert", s.get("f10_waehrend_verarbeitung") == "ignorieren", str(s.get("f10_waehrend_verarbeitung")))
     check("C_entsperrt", "Ergebnis wird nummeriert", s.get("ergebnis_nummeriert") is True, str(s.get("ergebnis_nummeriert")))
+    check("C_entsperrt", "Ergebnis lückenlos im echten Textfeld (1,2,3,6,8,9 → 1–6, Cursor bleibt; kaiscribe-nummern-zeller-n1)",
+          s.get("nummern_lueckenlos_tk") is True, str(s.get("nummern_lueckenlos_tk")))
     check("C_entsperrt", "Phrasenlisten gebündelt (292 Streaming, 85 chirp_3)", s.get("phrasen") == [292, 85], str(s.get("phrasen")))
     sw_, sh_ = s["screen"]
     gw, gh_ = [int(x) for x in s["geometry"].split("+")[0].split("x")]
