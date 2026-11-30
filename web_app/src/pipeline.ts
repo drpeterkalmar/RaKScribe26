@@ -4,7 +4,7 @@
 import { callGeminiLLM, validateReportConsistency, type GenKontext } from './gemini.ts';
 import { OhneKi, OHNE_KI_ZEILE } from './llmAnbieter.ts';
 import { detectTemplate, deriveUntersuchungsTitel, type TemplatesMap } from './detect.ts';
-import { splitRegionen, nachbearbeiten, befundeZusammenfuegen, ergebnisMitSeite, titelMitSeite, rhoErkennen, rhoEinfuegen, widerspruchBefunde, widerspruchPrompt, widersprucheBereinigen, abschnitteBereinigen, kurzsaetzeSichern, klBereinigen, arthroseBereinigen, saetzeMitLage, vorlageNormalisieren, VORLAGEN_ALTFORMEN, type VorrangDaten, grundregeln, rhoAnsEnde, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, befundSchluss, platzhalterEntfernen } from './befundRegeln.ts';
+import { splitRegionen, nachbearbeiten, befundeZusammenfuegen, ergebnisMitSeite, titelMitSeite, rhoErkennen, rhoEinfuegen, widerspruchBefunde, widerspruchPrompt, widersprucheBereinigen, abschnitteBereinigen, kurzsaetzeSichern, klBereinigen, arthroseBereinigen, saetzeMitLage, vorlageNormalisieren, VORLAGEN_ALTFORMEN, type VorrangDaten, grundregeln, rhoAnsEnde, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, befundSchluss, platzhalterEntfernen, unklareBegriffe } from './befundRegeln.ts';
 import { isPureNormalFinding } from './normalbypass.ts';
 import { diktatLog } from './protokoll.ts';
 import { bloecke, blockText, umbauSegment, umbauBlock, titelUebernehmen, vorrang, saetze, fehlende, ergaenzen, pruefzeile, streichen, ergebnisFehlt, verneintVorrang } from './befundfeld.ts';
@@ -15,6 +15,7 @@ export type PipelineKontext = GenKontext & {
   vorrang: VorrangDaten;
   displayNames: string[];
   bausteine?: Bausteine;  // v3.3: Ordi-Textbausteine (Standard: ordi_bausteine.json)
+  pruefzeilen?: (zeilen: string[]) => void;   // kaiscribe-nummern-zeller-n1: rote Prüfzeilen (Satz nicht übernommen) anzeigen
 };
 
 // v3.2: Befund aus dem (korrigierten) Diktat — dieselbe Kette wie die EXE (RaKScribe.py _befund_fuer_segment):
@@ -130,7 +131,10 @@ export const befundAusDiktat = async (text: string, ctx: PipelineKontext): Promi
   // kaiscribe-dexa-doppelt-rh60-n1 (Sync: pipeline.py _platzhalter): nie ein unbefüllter Platzhalter im Befund
   const [ohnePh, ph] = platzhalterEntfernen(fertig);
   if (ph.length) console.warn(`[PLATZHALTER] ${ph.join(' · ')}`);
-  return ohnePh;
+  // kaiscribe-nummern-zeller-n1 (Sync: pipeline.py _unklar): Satz mit unbekanntem Namens-Begriff nicht übernehmen, Prüfzeile
+  const [ohneUnklar, unklar] = unklareBegriffe(ohnePh, ctx.templates);
+  if (unklar.length) { console.warn(`[UNKLAR] ${unklar.join(' · ')}`); ctx.pruefzeilen?.(unklar); }
+  return ohneUnklar;
 };
 
 // kaiscribe-rho-osteopen-n1 (Georg 22.11.2026): Rho ≥ 7 → „Osteopenischer Knochenaspekt.“ statt Mineralisations-

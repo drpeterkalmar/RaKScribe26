@@ -135,6 +135,11 @@ for c in F["rho"]["ans_ende"]:   # kaiscribe-georg-2011-n1 (Punkt 19): Rho-Befun
 for c in F["abschnitte"]["faelle"]:   # v3.18.13 (Peter 14.11.2026, #314): Abschnittsprüfung
     g = br.abschnitte_bereinigen(c["in"], c["diktat"], TPL)[0]
     check(g == c["out"], f"abschnitte: {c['name']}", g)
+print("── PY: unklare Namens-Begriffe (kaiscribe-nummern-zeller-n1 Teil 2, „Zeller-Ortens-Sklerose“)")
+for c in F["unklare_begriffe"]["faelle"]:
+    g = list(br.unklare_begriffe(c["in"], TPL))
+    check(g == [c["out"], c["zeilen"]], f"unklar: {c['name']}", g)
+    check(br.unklare_begriffe(g[0], TPL) == (g[0], []), f"unklar zweimal: nichts mehr: {c['name'][:40]}", "nicht idempotent")
 print("── PY: Kurzsätze (v3.16.6: Empfehlungen wählen keine Vorlage, diktierte Kurzsätze bleiben erhalten)")
 for c in F["kurzsaetze"]["ohne"]:
     g = br.ohne_empfehlungen(c["in"])

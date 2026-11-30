@@ -2470,5 +2470,47 @@
     ]
    }
   ]
+ },
+ "unklare_begriffe": {
+  "_doc": "kaiscribe-nummern-zeller-n1 Teil 2 (Georg 30.11.2026): unklare_begriffe(in, templates.json) ≡ unklareBegriffe → [out, zeilen]. Unbekannter Namens-Begriff (Eponym) → Satz nicht übernommen, rote Prüfzeile wörtlich; bekannte bleiben bit-gleich.",
+  "faelle": [
+   {
+    "name": "Georg 30.11. LWS: „Neue Zeller-Ortens-Sklerose.“ im Befund → nicht übernommen + Prüfzeile",
+    "in": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Neue Zeller-Ortens-Sklerose. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\nSpondylose L2/L3.",
+    "out": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\nSpondylose L2/L3.",
+    "zeilen": [
+     "Lendenwirbelsäule in 2 Ebenen: „Neue Zeller-Ortens-Sklerose.“ nicht übernommen – „Zeller-Ortens-Sklerose“ unbekannt (Hörfehler?), bitte prüfen"
+    ]
+   },
+   {
+    "name": "… auch als Ergebnispunkt → Zeile weg, Ergebnis lückenlos (ein Punkt ohne Nummer)",
+    "in": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Zeller-Ortens-Sklerose. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\n1. Zeller-Ortens-Sklerose.\n2. Spondylose L2/L3.",
+    "out": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\nSpondylose L2/L3.",
+    "zeilen": [
+     "Lendenwirbelsäule in 2 Ebenen: „Zeller-Ortens-Sklerose.“ nicht übernommen – „Zeller-Ortens-Sklerose“ unbekannt (Hörfehler?), bitte prüfen"
+    ]
+   },
+   {
+    "name": "Ein-Namens-Begriff „Zeller-Sklerose“ ebenso",
+    "in": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Zeller-Sklerose der Deckplatte L3.\n\n## Ergebnis\n1. Spondylose L2/L3.\n2. Zeller-Sklerose L3.\n3. Hyperlordose.",
+    "out": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht.\n\n## Ergebnis\n1. Spondylose L2/L3.\n2. Hyperlordose.",
+    "zeilen": [
+     "Lendenwirbelsäule in 2 Ebenen: „Zeller-Sklerose der Deckplatte L3.“ nicht übernommen – „Zeller-Sklerose“ unbekannt (Hörfehler?), bitte prüfen",
+     "Lendenwirbelsäule in 2 Ebenen: „Zeller-Sklerose L3.“ nicht übernommen – „Zeller-Sklerose“ unbekannt (Hörfehler?), bitte prüfen"
+    ]
+   },
+   {
+    "name": "bekannte Eponyme und Fachwörter bleiben bit-gleich",
+    "in": "## Schultergelenk rechts\n\n## Befund\nHill-Sachs-Läsion. Bankart-Läsion. Rotatorenmanschetten-Läsion. Baker-Zyste. Osgood-Schlatter-Krankheit. Müller-Weiss-Syndrom. Pellegrini-Stieda-Schatten. Kümmell-Verneuil-Krankheit. Meary-Winkel 5°. Weber-B-Fraktur. Facetten-Arthrose.\n\n## Ergebnis\n1. Hill-Sachs-Läsion.\n2. Baker-Zyste.\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie).",
+    "out": "## Schultergelenk rechts\n\n## Befund\nHill-Sachs-Läsion. Bankart-Läsion. Rotatorenmanschetten-Läsion. Baker-Zyste. Osgood-Schlatter-Krankheit. Müller-Weiss-Syndrom. Pellegrini-Stieda-Schatten. Kümmell-Verneuil-Krankheit. Meary-Winkel 5°. Weber-B-Fraktur. Facetten-Arthrose.\n\n## Ergebnis\n1. Hill-Sachs-Läsion.\n2. Baker-Zyste.\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie).",
+    "zeilen": []
+   },
+   {
+    "name": "ohne Namens-Begriff: bit-gleich",
+    "in": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\nSpondylose L2/L3.",
+    "out": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\nSpondylose L2/L3.",
+    "zeilen": []
+   }
+  ]
  }
 }

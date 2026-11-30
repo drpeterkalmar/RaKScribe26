@@ -3560,6 +3560,9 @@ class RaKScribeApp(ctk.CTk):
             report, fehler, ausnahmen = erg.report, erg.fehler, erg.ausnahmen
             if cas is not None or erg.cas_hinweise:
                 self._ui(gen, lambda h=erg.cas_hinweise: self._cas_hinweise_zeigen(h))
+            unklar = [h for h in (erg.cas_hinweise or []) if " nicht übernommen – " in h]
+            if unklar:   # kaiscribe-nummern-zeller-n1: Satz mit unbekanntem Begriff fehlt → deutlich zeigen (auch ohne CAS)
+                self._ui(gen, lambda u=unklar: self._kurzhinweis("⚠ " + u[0], 20000))
             if getattr(self, "_cas", None) is not None:  # v3.13.0: Stand der IB-Lab-Werte gehört zu diesem Befund
                 self._ui(gen, lambda e=erg: self._ibl_nach_lauf(e))
                 self._ui(gen, lambda e=erg, r=stt_roh, i=ibl: self._nachvollzug_merken(e, r, i))
@@ -4318,8 +4321,9 @@ class RaKScribeApp(ctk.CTk):
                           text_color=RECORDING_RED if any("bitte prüfen" in h or "nicht in den CAS-Leistungen" in h
                                                           for h in self._cas_hinweise) else WARN_AMBER)
         if self._cas_hinweise:  # Prüfzeilen mit Diktat-Wortlaut („…“) nur als Zahl ins Protokoll (Umbau Schritt 23)
-            log("[CAS] Hinweis: " + " | ".join(h if not h.startswith("„") else "Prüfzeile Satz-Zuordnung"
-                                               for h in self._cas_hinweise))
+            log("[CAS] Hinweis: " + " | ".join("Prüfzeile Satz-Zuordnung" if h.startswith("„") else
+                                               "Prüfzeile unbekannter Begriff (Satz nicht übernommen)"
+                                               if " nicht übernommen – " in h else h for h in self._cas_hinweise))
 
     # ── v3.13.0: IB-Lab-Vorbefund-Bausteine (Peter 13.10.: „… gleich eventuell vorhandene Bausteine von IBL holt“) ─────────
     # Die Brücke 1.2.0 legt cas_ibl_<id>.json neben den Auftrag (beim Start oder später, neue Fassung = neue Datei).

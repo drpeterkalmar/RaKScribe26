@@ -510,10 +510,22 @@ def _pruefen(erg, ctx):
     „Regelrechte Darstellung“ trotz Pathologie im Befund. Nur Anzeige.
     kaiscribe-dexa-doppelt-rh60-n1: vorher Sätze mit unbefülltem Platzhalter ([Wert_LWS] …) raus + rote Prüfzeile."""
     _platzhalter(erg, ctx)
+    _unklar(erg, ctx)
     if erg.report and not erg.fehler:
         neu = [h for h in br.pruefzeilen_2311(erg.report, erg.raw, ctx.templates) if h not in (erg.cas_hinweise or [])]
         if neu:
             erg.cas_hinweise = list(erg.cas_hinweise or []) + neu
+    return erg
+
+
+def _unklar(erg, ctx):
+    """kaiscribe-nummern-zeller-n1 (Georg 30.11.2026, „Neue Zeller-Ortens-Sklerose.“): Satz mit unbekanntem Namens-
+    Begriff (Eponym, Hörfehler-Verdacht) wird nicht übernommen, rote Prüfzeile nennt ihn wörtlich (br.unklare_begriffe)."""
+    if erg.report and not erg.fehler:
+        erg.report, zeilen = br.unklare_begriffe(erg.report, ctx.templates)
+        if zeilen:
+            ctx.log(f"[UNKLAR] {len(zeilen)} Satz/Sätze mit unbekanntem Namens-Begriff nicht übernommen → rote Prüfzeile")
+            erg.cas_hinweise = list(erg.cas_hinweise or []) + [h for h in zeilen if h not in (erg.cas_hinweise or [])]
     return erg
 
 

@@ -532,9 +532,11 @@ export default function App() {
   // Umbau Schritt 18: Kontext für Gemini-Aufrufe (src/gemini.ts) und Befund-Kette (src/pipeline.ts)
   // ohne-gemini-n1: Befund dieses Laufs ohne KI (Diktat unformatiert) → Prüfzeile statt „Bereit“, nicht kopieren
   const ohneKiRef = useRef(false);
+  const unklarRef = useRef<string[]>([]);   // kaiscribe-nummern-zeller-n1: Prüfzeilen „… nicht übernommen – unbekannt (Hörfehler?)“
   const genKontext = (lauf: Lauf, signal: AbortSignal): PipelineKontext => ({
     apiKey: vertexApiKey, prompt: GEN_PROMPT, signal, status: lauf.nurAktuell(setStatusText), ki: kiAnbieterAusSpeicher(),
     ohneKi: lauf.nurAktuell(() => { ohneKiRef.current = true; }),
+    pruefzeilen: lauf.nurAktuell((zeilen: string[]) => { unklarRef.current = [...unklarRef.current, ...zeilen]; }),
     misheard: { compiled: MISHEARD_COMPILED, block: MISHEARD_PROMPT_BLOCK },
     templates, vorrang: vorrangData as VorrangDaten, displayNames: DISPLAY_NAMES,
   });
@@ -625,12 +627,17 @@ export default function App() {
   };
   const standLeeren = () => { standErstRef.current = standKsRef.current = transkriptKsRef.current = rueckRef.current = null; };
   const ohneKiFertig = (sonst: () => void) => () => {
-    if (!ohneKiRef.current) { sonst(); return; }
+    if (!ohneKiRef.current) {
+      sonst();
+      const u = unklarRef.current;   // kaiscribe-nummern-zeller-n1: rote Prüfzeile sichtbar (Sync: EXE CAS-Hinweise)
+      if (u.length) setStatusText('⚠ ' + u[0] + (u.length > 1 ? ` (+${u.length - 1})` : ''));
+      return;
+    }
     setStatus('ready');
     setStatusText('⚠ ' + OHNE_KI_ZEILE);
   };
   // art: 'neu' = neuer Befund (Stände merken), sonst Ergänzung/Cursor (Peters Text → kein neuer KaiScribe-Stand)
-  const befundUi = (kontrolle = false, art: 'neu' | 'ergaenzung' = 'neu'): BefundUi => (ohneKiRef.current = false, {
+  const befundUi = (kontrolle = false, art: 'neu' | 'ergaenzung' = 'neu'): BefundUi => (ohneKiRef.current = false, unklarRef.current = [], {
     transkript: setTranscript,
     befund: (t: string) => {
       if (art === 'neu') {

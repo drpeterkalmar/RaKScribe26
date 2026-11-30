@@ -2,7 +2,7 @@
 // Pendant zu ../befund_regeln_test.py (das ruft dieses Skript auf).
 //   cd web_app && node --experimental-strip-types befund_regeln_test.mjs
 import { readFileSync } from 'node:fs';
-import { csaBereinigen, splitRegionen, ergebnisNummerieren, befundUeberschriftSichern, ergebnisMitSeite, titelMitSeite, mammasonoBeidseits, promptVersion, stripPromptMarker, rhoErkennen, rhoEinfuegen, widersprucheBereinigen, abschnitteBereinigen, satzEinschraenken, widerspruchBefunde, widerspruchPrompt, ohneEmpfehlungen, kurzsaetzeSichern, klGrade, klBereinigen, klAdjektivGrade, arthroseBereinigen, sttSatzzeichen, grundregeln, rhoAnsEnde, rhoRegel, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, nachbearbeiten, befundSchluss, ergebnisLueckenlos, nummernEdits, cursorNachEdits } from './src/befundRegeln.ts';
+import { csaBereinigen, splitRegionen, ergebnisNummerieren, befundUeberschriftSichern, ergebnisMitSeite, titelMitSeite, mammasonoBeidseits, promptVersion, stripPromptMarker, rhoErkennen, rhoEinfuegen, widersprucheBereinigen, abschnitteBereinigen, satzEinschraenken, widerspruchBefunde, widerspruchPrompt, ohneEmpfehlungen, kurzsaetzeSichern, klGrade, klBereinigen, klAdjektivGrade, arthroseBereinigen, sttSatzzeichen, grundregeln, rhoAnsEnde, rhoRegel, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, nachbearbeiten, befundSchluss, ergebnisLueckenlos, nummernEdits, cursorNachEdits, unklareBegriffe } from './src/befundRegeln.ts';
 
 const F = JSON.parse(readFileSync(new URL('../befund_regeln_fixtures.json', import.meta.url), 'utf8'));
 let fail = 0, n = 0;
@@ -56,6 +56,10 @@ for (const c of F.rho.osteopen) { const g = osteopenErsetzen(c.report, c.diktat)
 for (const c of F.rho.regel) { const g = rhoRegelAnwenden(c.report, c.dexa); check(JSON.stringify(g) === JSON.stringify([c.out, c.grund]), 'rho regel: ' + c.name.slice(0, 50), g); }   // kaiscribe-rho-regel-becken-n1
 for (const c of F.rho.regel_score) { const g = rhoRegel(c.score, c.lws, c.dexa); check(JSON.stringify(g) === JSON.stringify(c.out), `rho regel score: ${c.score}/${c.lws}/${c.dexa}`, g); }
 for (const c of F.rho.ans_ende) { const g = rhoAnsEnde(c.in); check(g === c.out, 'rho ans Ende: ' + c.in.slice(0, 30), g); }
+for (const c of F.unklare_begriffe.faelle) {   // kaiscribe-nummern-zeller-n1 Teil 2: unbekannter Namens-Begriff
+  const g = unklareBegriffe(c.in, TPL); check(JSON.stringify(g) === JSON.stringify([c.out, c.zeilen]), 'unklar: ' + c.name, g);
+  check(JSON.stringify(unklareBegriffe(g[0], TPL)) === JSON.stringify([g[0], []]), 'unklar zweimal: ' + c.name.slice(0, 40), 'nicht idempotent');
+}
 for (const c of F.abschnitte.faelle) { const g = abschnitteBereinigen(c.in, c.diktat, TPL, WD)[0]; check(g === c.out, 'abschnitte: ' + c.name, g); }   // v3.18.13
 // v3.16.6: Kurzsätze (Daten aus vorlagen_vorrang.json, Standard = gebündelte Datei)
 for (const c of F.kurzsaetze.ohne) { const g = ohneEmpfehlungen(c.in); check(g === c.out, 'ohne Empfehlung: ' + c.in.slice(0, 45), g); }

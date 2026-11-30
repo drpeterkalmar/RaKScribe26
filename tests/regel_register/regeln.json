@@ -2404,6 +2404,31 @@
     ]
    },
    "notiz": "Ergänzt die Regel ergebnis-format (ein Punkt ohne Nummer, v3.18.3) um das Nachziehen beim Bearbeiten; ändert keinen Prompt."
+  },
+  {
+   "id": "unklar-eponym",
+   "titel": "Unklar-Gate Namens-Begriffe: ein Eponym „Name-Name-Endung“/„Name-Endung“ (z. B. „Zeller-Ortens-Sklerose“), dessen Namensteil weder im Fachwortschatz (vorlagen_vorrang.json unklare_begriffe.bekannt) noch in den Vorlagen vorkommt, wird nicht übernommen – rote Prüfzeile nennt den Satz wörtlich (nichts still weg), Ergebnis lückenlos; Restructure (Getipptes des Arztes) unberührt",
+   "quelle": "Georg Riegler 30.11.2026 (LWS-Befund „Neue Zeller-Ortens-Sklerose.“ – gibt es nicht; „das Unklar-Gate hätte eine rote Prüfzeile setzen müssen“, kaiscribe-nummern-zeller-n1)",
+   "datum": "2026-11-30",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "def unklare_begriffe(report, templates=None, daten=None):",
+     "UNKLAR_ZEILE = \"{name}: „{satz}“ nicht übernommen – „{begriff}“ unbekannt (Hörfehler?), bitte prüfen\""
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "export const UNKLAR_ZEILE = '{name}: „{satz}“ nicht übernommen – „{begriff}“ unbekannt (Hörfehler?), bitte prüfen';"
+    ],
+    "source_code/pipeline.py": [
+     "    _unklar(erg, ctx)\n"
+    ],
+    "web_app/src/pipeline.ts": [
+     "const [ohneUnklar, unklar] = unklareBegriffe(ohnePh, ctx.templates);"
+    ],
+    "vorlagen_vorrang.json": [
+     "\"unklare_begriffe\": {"
+    ]
+   }
   }
  ]
 }

@@ -2564,3 +2564,64 @@ export function befundSchluss(report: string): [string, string[]] {
   while (zeilen.length && !zeilen[zeilen.length - 1].trim()) zeilen.pop();
   return [zeilen.join('\n'), aend];
 }
+
+// ── kaiscribe-nummern-zeller-n1 Teil 2 (Georg 30.11.2026, LWS: „Neue Zeller-Ortens-Sklerose.“ – gibt es nicht): Namens-
+// Begriff (Eponym) „Name-Name-Endung“ / „Name-Endung“ mit unbekanntem Namensteil (weder vorlagen_vorrang.json
+// „unklare_begriffe.bekannt“ noch ein Vorlagen-Wort mit diesem Stamm) → Satz nicht übernommen, rote Prüfzeile nennt ihn
+// wörtlich; Ergebnis danach lückenlos. Sync: befund_regeln.py unklare_begriffe.
+export const UNKLAR_ZEILE = '{name}: „{satz}“ nicht übernommen – „{begriff}“ unbekannt (Hörfehler?), bitte prüfen';
+type UnklarDaten = { endungen?: string[]; bekannt?: string[] };
+type UnklarTemplates = Record<string, { display_name?: string; body?: string } | undefined>;
+const UNKLAR_CACHE = new Map<unknown, Map<unknown, [RegExp | null, Set<string>, string[]]>>();
+function unklarDaten(templates?: UnklarTemplates | null, daten?: { unklare_begriffe?: UnklarDaten } | null): [RegExp | null, Set<string>, string[]] {
+  const d: UnklarDaten = (daten ?? (vorrangJson as { unklare_begriffe?: UnklarDaten })).unklare_begriffe || {};
+  let proD = UNKLAR_CACHE.get(d);
+  if (!proD) { proD = new Map(); UNKLAR_CACHE.set(d, proD); }
+  let c = proD.get(templates ?? null);
+  if (!c) {
+    const end = [...(d.endungen || [])].map(e => e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|');
+    const rx = end ? new RegExp('(?<![\\p{L}\\p{N}_-])((?:[A-ZÄÖÜ][a-zäöüßéèç]{2,}-){1,3}(?:' + end + '))(?![\\p{L}\\p{N}_-])', 'gu') : null;
+    const vok = Object.values(templates || {}).map(t => ((t?.display_name || '') + ' ' + (t?.body || ''))).join(' ').toLowerCase();
+    const woerter = [...new Set(vok.match(/[a-zäöüßéèç]{4,}/g) || [])].sort();
+    c = [rx, new Set(d.bekannt || []), woerter];
+    proD.set(templates ?? null, c);
+  }
+  return c;
+}
+const unklarStamm = (teil: string): string => {
+  const t = teil.toLowerCase();
+  for (const e of ['en', 'es', 'e', 'n', 's']) if (t.endsWith(e) && t.length - e.length >= 4) return t.slice(0, -e.length);
+  return t;
+};
+export function unklareBegriffe(report: string, templates?: UnklarTemplates | null, daten?: { unklare_begriffe?: UnklarDaten } | null): [string, string[]] {
+  const [rx, bekannt, vok] = unklarDaten(templates, daten);
+  if (!report || !rx || !new RegExp(rx.source, 'u').test(report)) return [report, []];
+  const unbekannt = (begriff: string): boolean => begriff.split('-').slice(0, -1)
+    .some(t => !bekannt.has(t.toLowerCase()) && !vok.some(w => w.startsWith(unklarStamm(t))));
+  const out: string[] = [], zeilen: string[] = [];
+  let titel = 'Befund', weg = false;
+  for (const z of report.split('\n')) {
+    const k = z.trim();
+    if (k.startsWith('## ') && !['befund', 'ergebnis'].includes(k.slice(3).trim().replace(/:$/, '').toLowerCase())) titel = k.slice(3).trim();
+    const treffer = [...z.matchAll(rx)].filter(m => unbekannt(m[1]));
+    if (!treffer.length || k.startsWith('#')) { out.push(z); continue; }
+    const neu: string[] = [];
+    let pos = 0;
+    for (const [a, b] of saetzeMitLage(z)) {
+      const begriffe = treffer.filter(m => a <= m.index! && m.index! < b).map(m => m[1]);
+      if (!begriffe.length) continue;
+      const satz = (a === 0 ? z.slice(a, b).replace(NUM_RE, '') : z.slice(a, b)).trim();
+      const h = UNKLAR_ZEILE.replace('{name}', titel).replace('{satz}', satz).replace('{begriff}', begriffe[0]);
+      if (!zeilen.includes(h)) zeilen.push(h);
+      neu.push(z.slice(pos, a));
+      pos = b;
+      while (pos < z.length && z[pos] === ' ') pos++;
+    }
+    neu.push(z.slice(pos));
+    const rest = neu.join('').trimEnd();
+    weg = true;
+    const nur = NUM_RE.exec(rest + ' ');
+    if (rest.trim() && !(nur && nur[0].length === rest.length + 1)) out.push(rest);
+  }
+  return [weg ? ergebnisLueckenlos(out.join('\n')) : report, zeilen];
+}

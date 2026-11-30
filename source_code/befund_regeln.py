@@ -3190,3 +3190,76 @@ def befund_schluss(report):
     while neu and not neu[-1].strip():
         neu.pop()
     return "\n".join(neu), aend
+
+
+# ── kaiscribe-nummern-zeller-n1 Teil 2 (Georg 30.11.2026, LWS: „Neue Zeller-Ortens-Sklerose.“ – gibt es nicht; das Unklar-
+# Gate hätte eine rote Prüfzeile setzen müssen): ein Namens-Begriff (Eponym) „Name-Name-Endung“ / „Name-Endung“, dessen
+# Namensteil weder in vorlagen_vorrang.json „unklare_begriffe.bekannt“ noch in den Vorlagen vorkommt, ist ein Hörfehler-
+# Verdacht → der Satz wird nicht übernommen (wie nie geratene Werte), rote Prüfzeile nennt ihn wörtlich (nichts still weg).
+# Ergebnis danach lückenlos. Sync: befundRegeln.ts unklareBegriffe; Fixtures „unklare_begriffe“.
+UNKLAR_ZEILE = "{name}: „{satz}“ nicht übernommen – „{begriff}“ unbekannt (Hörfehler?), bitte prüfen"
+_UNKLAR_CACHE = {}
+
+
+def _unklar(templates=None, daten=None):
+    d = (daten if daten is not None else _vorrang_laden()).get("unklare_begriffe") or {}
+    schluessel = (id(d), id(templates))
+    c = _UNKLAR_CACHE.get(schluessel)
+    if c is None:
+        end = "|".join(sorted((re.escape(e) for e in d.get("endungen") or []), key=len, reverse=True))
+        rx = re.compile(r"(?<![\w-])((?:[A-ZÄÖÜ][a-zäöüßéèç]{2,}-){1,3}(?:" + end + r"))(?![\w-])") if end else None
+        vok = " ".join([((t or {}).get("display_name") or "") + " " + ((t or {}).get("body") or "")
+                        for t in (templates or {}).values()]).lower()
+        woerter = sorted(set(re.findall(r"[a-zäöüßéèç]{4,}", vok)))
+        c = _UNKLAR_CACHE[schluessel] = (rx, set(d.get("bekannt") or []), woerter)
+    return c
+
+
+def _stamm(teil):
+    t = teil.lower()
+    for e in ("en", "es", "e", "n", "s"):
+        if t.endswith(e) and len(t) - len(e) >= 4:
+            return t[:-len(e)]
+    return t
+
+
+def unklare_begriffe(report, templates=None, daten=None):
+    """→ (report ohne Sätze mit unbekanntem Namens-Begriff, [Prüfzeilen]). Ohne Treffer bit-gleich."""
+    rx, bekannt, vok = _unklar(templates, daten)
+    if not report or rx is None or not rx.search(report):
+        return report, []
+
+    def unbekannt(begriff):
+        """Ein Namensteil ist bekannt, wenn er in „bekannt“ steht oder ein Wort der Vorlagen mit seinem Stamm beginnt
+        („Rotatorenmanschetten-“ → „rotatorenmanschette…“, „Hüft-“ → „hüftgelenk“)."""
+        return any(t.lower() not in bekannt and not any(w.startswith(_stamm(t)) for w in vok)
+                   for t in begriff.split("-")[:-1])
+
+    out, zeilen, titel, weg = [], [], "Befund", False
+    for z in report.split("\n"):
+        k = z.strip()
+        if k.startswith("## ") and k[3:].strip().rstrip(":").lower() not in ("befund", "ergebnis"):
+            titel = k[3:].strip()
+        treffer = [m for m in rx.finditer(z) if unbekannt(m.group(1))]
+        if not treffer or k.startswith("#"):
+            out.append(z)
+            continue
+        neu, pos = [], 0
+        for a, b in saetze_mit_lage(z):
+            begriffe = [m.group(1) for m in treffer if a <= m.start() < b]
+            if not begriffe:
+                continue
+            satz = _NUM_RE.sub("", z[a:b]).strip() if a == 0 else z[a:b].strip()
+            h = UNKLAR_ZEILE.format(name=titel, satz=satz, begriff=begriffe[0])
+            if h not in zeilen:
+                zeilen.append(h)
+            neu.append(z[pos:a])
+            pos = b
+            while pos < len(z) and z[pos] == " ":
+                pos += 1
+        neu.append(z[pos:])
+        rest = "".join(neu).rstrip()
+        weg = True
+        if rest.strip() and not _NUM_RE.fullmatch(rest + " "):
+            out.append(rest)
+    return (ergebnis_lueckenlos("\n".join(out)) if weg else report), zeilen
