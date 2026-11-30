@@ -82,7 +82,8 @@ class Config:
     # des Lektors je Befunder (lektor.py). Fehlt sie → AUS. „aus“ = nie. Für den Testlauf an 451898 kann eine Gast-Kopie
     # auf eine eigene Datei zeigen, ohne den Schalter der Ordi anzufassen.
     lektor_datei: str = "X:\\KaiScribe\\Daten\\lektor.json"
-    sm_uebernehmen_taste: str = "ctrl+alt+s"   # Nachtrag 21.11. 21:13: „Übernehmen“ = [SENF]-Marken weg (aus = keine Taste)
+    sm_uebernehmen_taste: str = "ctrl+alt+s"   # Nachtrag 21.11. 21:13: „Übernehmen“ = Senf-Rahmen/[SENF]-Marken weg (aus = keine Taste)
+    sm_senf_rahmen: str = "strich"   # senf-je-untersuchung-n1 Nachtrag 2: „strich“ (————Senf————) | „minus“ (----- Senf -----, Rückfall)
     maske_tasten: Dict[str, str] = field(default_factory=dict)  # v3.15.0: [MASKE] NAECHSTES_FELD = FF … (überschreibt masken.json)
     maske_tasten_ambient: Dict[str, str] = field(default_factory=dict)  # v3.15.4: [MASKE] AMBIENT_UEBERNEHMEN = PLAY …
     angelegt: bool = False      # Datei fehlte und wurde mit Standardwerten angelegt
@@ -185,6 +186,8 @@ def load_config(path):
         cfg.stt_tagesdeckel_min = 240
     cfg.lektor_datei = (sek.get("LEKTOR_DATEI", "") or cfg.lektor_datei).strip().strip('"')
     cfg.sm_uebernehmen_taste = (sek.get("SM_UEBERNEHMEN_TASTE", "") or cfg.sm_uebernehmen_taste).strip().lower()
+    r = (sek.get("SM_SENF_RAHMEN", "") or cfg.sm_senf_rahmen).strip().lower()
+    cfg.sm_senf_rahmen = r if r in ("strich", "minus") else "strich"
     # v3.15.0 (Peter 14.10., Mammo-Maske): Tastenbelegung der Maske, z. B. [MASKE] NAECHSTES_FELD = FF INSTR
     if parser.has_section("MASKE"):
         for name in ("NAECHSTES_FELD", "VORIGES_FELD", "UEBERNEHMEN", "MASKE_UMSCHALTEN"):

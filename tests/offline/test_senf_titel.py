@@ -13,6 +13,25 @@ import cas_vorlagen as CV  # noqa: E402
 import senf_anzeige as S  # noqa: E402
 import sm_einfuegen as M  # noqa: E402
 
+
+# senf-je-untersuchung-n1 Nachtrag 2: Senf jetzt EIN Rahmen statt „[SENF] “ je Zeile – sm()/feld() prüfen den Rahmen und
+# geben den Inhalt dazwischen zurück (die Rahmen-Abläufe selbst prüft test_senf_je_untersuchung.py)
+RAHMEN = ("————Senf————", "————Senf Ende————")
+
+
+def sm(*a, **k):
+    z, zs = M.senf_zeilen(*a, **k)
+    if z == "fertig":
+        assert zs[0] == RAHMEN[0] and zs[-1] == RAHMEN[1] and not any("[SENF" in x for x in zs), zs
+        return z, zs[1:-1]
+    return z, zs
+
+
+def feld(*a, **k):
+    z, t = S.anzeige(*a, **k)
+    assert "Senf————" not in t and "[SENF" not in t, t      # Feld: gleiche Gliederung, nie Rahmen/Marke
+    return z, t
+
 fails = 0
 
 
@@ -54,64 +73,65 @@ check("untersuchung_name: Liste → „A und B“ / „A, B und C“, nie leer, 
 # ── SpeechMagic: eine Untersuchung ──
 D1 = ablage("auffaellig", ["RH 31 · lws · Osteochondrose L4/5", "RH 31 · lws · Spondylarthrose L5/S1"],
             [fall(1, "lws", zeilen=["x"])])
-z = M.senf_zeilen(D1)
+z = sm(D1)
 check("eine Untersuchung → genau EINE Titelzeile „[SENF] LWS:“, danach der Senf wie bisher",
-      z == ("fertig", ["[SENF] LWS:", "[SENF] Osteochondrose L4/5", "[SENF] Spondylarthrose L5/S1"]), z)
-check("… Titel trägt die Marke (Sicherheitsnetz + Übernehmen)", all(M.hat_senf(x) for x in z[1]))
+      z == ("fertig", ["LWS:", "Osteochondrose L4/5", "Spondylarthrose L5/S1"]), z)
+check("… Nachtrag 2: der Rahmen trägt die Marke (Sicherheitsnetz + Übernehmen), die Zeilen selbst nicht",
+      M.hat_senf("\r\n".join(M.senf_zeilen(D1)[1])) and not any(M.hat_senf(x) for x in z[1]))
 
 # ── zwei Untersuchungen ──
 D2 = ablage("auffaellig", ["RH 31 · lws,knie2 · Osteochondrose L4/5", "RH 31 · lws,knie2 · Gonarthrose",
                            "RH 32 · mams, uso · Herdbefund links"],
             [fall(1, "lws,knie2"), fall(2, "mams, uso", art="Mammo")])
-z = M.senf_zeilen(D2)
+z = sm(D2)
 check("zwei Untersuchungen → je ein Titel vor ihrem Senf, Reihenfolge bleibt",
-      z == ("fertig", ["[SENF] LWS und Knie:", "[SENF] Osteochondrose L4/5", "[SENF] Gonarthrose",
-                       "[SENF] mams und uso:", "[SENF] Herdbefund links"]), z)
-z = M.senf_zeilen(D2, leistungen=LEISTUNGEN)
+      z == ("fertig", ["LWS und Knie:", "Osteochondrose L4/5", "Gonarthrose",
+                       "mams und uso:", "Herdbefund links"]), z)
+z = sm(D2, leistungen=LEISTUNGEN)
 check("… mit CAS-Leistungen lesbar: „[SENF] Mammographie bds. und Mamma (Sono):“",
-      z[1][3] == "[SENF] Mammographie bds. und Mamma (Sono):", z)
-f = S.anzeige(D2)
+      z[1][3] == "Mammographie bds. und Mamma (Sono):", z)
+f = feld(D2)
 check("Senf-Feld: dieselbe Gliederung ohne Marken, Zeilen wie in der Ablage",
       f == ("fertig", "LWS und Knie:\nRH 31 · lws,knie2 · Osteochondrose L4/5\nRH 31 · lws,knie2 · Gonarthrose\n"
                       "mams und uso:\nRH 32 · mams, uso · Herdbefund links"), f)
 check("Feld mit Leistungen (Verfolgung holt sie beim Anzeigen) → lesbarer Titel",
-      S.anzeige(D2, LEISTUNGEN)[1].split("\n")[3] == "Mammographie bds. und Mamma (Sono):")
+      feld(D2, LEISTUNGEN)[1].split("\n")[3] == "Mammographie bds. und Mamma (Sono):")
 
 # ── unauffällig ──
 U = ablage("unauffaellig", ["RH 40 · phlebo2 · unauffällig"], [fall(1, "phlebo2", "unauffaellig")])
 check("unauffällig → „[SENF] phlebo2: unauffällig“ (Kürzel roh), mit Leistung „[SENF] Phlebographie bds: unauffällig“",
-      M.senf_zeilen(U) == ("fertig", ["[SENF] phlebo2: unauffällig"])
-      and M.senf_zeilen(U, leistungen=LEISTUNGEN) == ("fertig", ["[SENF] Phlebographie bds: unauffällig"]),
-      (M.senf_zeilen(U), M.senf_zeilen(U, leistungen=LEISTUNGEN)))
-check("Feld unauffällig → „phlebo2: unauffällig“", S.anzeige(U) == ("fertig", "phlebo2: unauffällig"), S.anzeige(U))
+      sm(U) == ("fertig", ["phlebo2: unauffällig"])
+      and sm(U, leistungen=LEISTUNGEN) == ("fertig", ["Phlebographie bds: unauffällig"]),
+      (sm(U), sm(U, leistungen=LEISTUNGEN)))
+check("Feld unauffällig → „phlebo2: unauffällig“", feld(U) == ("fertig", "phlebo2: unauffällig"), feld(U))
 U2 = ablage("unauffaellig", [], [fall(1, "lws", "unauffaellig"), fall(2, "hws", "nicht_beurteilbar")])
 check("zwei Untersuchungen, beide ohne Befund → je eine Statuszeile mit eigenem Wort",
-      M.senf_zeilen(U2) == ("fertig", ["[SENF] LWS: unauffällig", "[SENF] HWS: nicht beurteilbar"]), M.senf_zeilen(U2))
+      sm(U2) == ("fertig", ["LWS: unauffällig", "HWS: nicht beurteilbar"]), sm(U2))
 check("Untersuchung unbekannt → wie bisher „[SENF] unauffällig“ / „Senf: unauffällig“",
-      M.senf_zeilen(ablage("unauffaellig", [])) == ("fertig", ["[SENF] unauffällig"])
-      and S.anzeige(ablage("unauffaellig", [])) == ("fertig", "Senf: unauffällig"))
+      sm(ablage("unauffaellig", [])) == ("fertig", ["unauffällig"])
+      and feld(ablage("unauffaellig", [])) == ("fertig", "Senf: unauffällig"))
 NB = ablage("nicht_beurteilbar", ["RH 3 · hws · Bild unscharf"], [fall(1, "hws", "nicht_beurteilbar")])
 check("nicht beurteilbar: Status trägt den Titel, kein zweiter Titel davor",
-      M.senf_zeilen(NB) == ("fertig", ["[SENF] HWS: nicht beurteilbar", "[SENF] Bild unscharf"]), M.senf_zeilen(NB))
+      sm(NB) == ("fertig", ["HWS: nicht beurteilbar", "Bild unscharf"]), sm(NB))
 
 # ── unbekanntes Kürzel, gekürzter Kopf, Zeilen ohne Kopf ──
 X = ablage("auffaellig", ["RH 5 · zz9q · Fremdkörper"], [fall(1, "zz9q")])
-check("unbekanntes Kürzel → Kürzel selbst als Titel, nie leer", M.senf_zeilen(X) == ("fertig", ["[SENF] zz9q:",
-                                                                                                "[SENF] Fremdkörper"]))
+check("unbekanntes Kürzel → Kürzel selbst als Titel, nie leer", sm(X) == ("fertig", ["zz9q:",
+                                                                                                "Fremdkörper"]))
 lang = "lws, " + ", ".join(f"x{i}" for i in range(20))
 K = ablage("auffaellig", ["RH 6 · " + lang[:59] + "… · Befund"], [fall(1, lang)])
 check("Kopf von der VM auf 60 Zeichen gekürzt („…“) → volle Untersuchung aus dem Eintrag",
-      M.senf_zeilen(K)[1][0].startswith("[SENF] LWS, x0,") and M.senf_zeilen(K)[1][0].endswith("x18 und x19:"),
-      M.senf_zeilen(K))
+      sm(K)[1][0].startswith("LWS, x0,") and sm(K)[1][0].endswith("x18 und x19:"),
+      sm(K))
 A = ablage("auffaellig", ["RH 31 · lws · Osteochondrose", "RH 32 · knie2 · Gonarthrose"],
            [fall(1, "lws"), fall(2, "knie2"),
             {"id": "a_0123456789ab", "zeilen": ["RH 31 · Vara: x"], "abgleich": []}])
-z = M.senf_zeilen(A)
+z = sm(A)
 check("Zeile ohne Kopf mit RH-Nummer gehört zur Untersuchung mit dieser Nummer (nicht zur letzten)",
-      z == ("fertig", ["[SENF] LWS:", "[SENF] Osteochondrose", "[SENF] Vara: x", "[SENF] Knie:", "[SENF] Gonarthrose"]), z)
+      z == ("fertig", ["LWS:", "Osteochondrose", "Vara: x", "Knie:", "Gonarthrose"]), z)
 V = ablage("auffaellig", ["⚠ Prüfen: Seite", "RH 31 · lws · Osteochondrose"], [fall(1, "lws")])
 check("Zeile ohne Kopf ganz vorne, genau eine Untersuchung → derselbe Titel, nur einmal",
-      M.senf_zeilen(V) == ("fertig", ["[SENF] LWS:", "[SENF] ⚠ Prüfen: Seite", "[SENF] Osteochondrose"]), M.senf_zeilen(V))
+      sm(V) == ("fertig", ["LWS:", "⚠ Prüfen: Seite", "Osteochondrose"]), sm(V))
 check("Pathologie mit „·“ und „:“ im Kopf-Teil wird nicht als Untersuchung gelesen",
       S.zeile_kopf("RH 7 · IB Lab: KL 3 · Vara: x") == ("7", "") and S.zeile_kopf("Vara: x") == ("", "")
       and S.zeile_kopf("RH 7 · LWS · Spondylolisthese · Meyerding I") == ("7", "LWS"))
@@ -120,19 +140,19 @@ check("Pathologie mit „·“ und „:“ im Kopf-Teil wird nicht als Untersuch
 I = ablage("auffaellig", ["RH 31 · lws · Osteochondrose"], [fall(1, "lws"), {"id": "a_0123456789ab", "zeilen": [],
            "abgleich": [{"art": "zusatz", "text": "IB Lab: KL 3 re."}]}])
 check("IB-Lab-Filter wie bisher: SM_IBL aktiv → kein „IB Lab:“, sonst dabei",
-      M.senf_zeilen(I, True) == ("fertig", ["[SENF] LWS:", "[SENF] Osteochondrose"])
-      and M.senf_zeilen(I, False) == ("fertig", ["[SENF] LWS:", "[SENF] Osteochondrose", "[SENF] IB Lab: KL 3 re."]))
+      sm(I, True) == ("fertig", ["LWS:", "Osteochondrose"])
+      and sm(I, False) == ("fertig", ["LWS:", "Osteochondrose", "IB Lab: KL 3 re."]))
 viele = ablage("auffaellig", [f"RH 31 · lws · Befund {i}" for i in range(9)], [fall(1, "lws")])
-check("höchstens 6 Senf-Zeilen wie bisher (Titel kommt dazu)", M.senf_zeilen(viele)[1] == ["[SENF] LWS:"] + [
-      f"[SENF] Befund {i}" for i in range(6)], M.senf_zeilen(viele))
-check("leere Ablage (auffällig ohne Zeilen) → wie bisher nichts", M.senf_zeilen(ablage("auffaellig", [])) == ("nichts", []))
+check("höchstens 6 Senf-Zeilen wie bisher (Titel kommt dazu)", sm(viele)[1] == ["LWS:"] + [
+      f"Befund {i}" for i in range(6)], sm(viele))
+check("leere Ablage (auffällig ohne Zeilen) → wie bisher nichts", sm(ablage("auffaellig", [])) == ("nichts", []))
 
 _alt = S._gliederung
 S._gliederung = lambda *a: 1 / 0
 try:
     check("Gliederung scheitert (unerwartete Daten) → Senf wie bisher ohne Titel, kein Absturz",
-          M.senf_zeilen(D1) == ("fertig", ["[SENF] Osteochondrose L4/5", "[SENF] Spondylarthrose L5/S1"])
-          and M.senf_zeilen(U) == ("fertig", ["[SENF] unauffällig"]) and S.anzeige(U) == ("fertig", "Senf: unauffällig"))
+          sm(D1) == ("fertig", ["Osteochondrose L4/5", "Spondylarthrose L5/S1"])
+          and sm(U) == ("fertig", ["unauffällig"]) and feld(U) == ("fertig", "Senf: unauffällig"))
 finally:
     S._gliederung = _alt
 
@@ -141,10 +161,10 @@ txt = "Diktat.\r\n" + "\r\n".join(M.senf_zeilen(D2)[1])
 nach = M.ohne_marken(txt)
 check("Übernehmen entfernt nur die Marken, Titel bleibt als Zwischenüberschrift",
       nach == "Diktat.\r\nLWS und Knie:\r\nOsteochondrose L4/5\r\nGonarthrose\r\nmams und uso:\r\nHerdbefund links", nach)
-check("… erneutes Öffnen: neue_zeilen erkennt alles wieder (kein Doppel-Einfügen)", M.neue_zeilen(M.senf_zeilen(D2)[1], nach) == [])
+check("… erneutes Öffnen: neue_zeilen erkennt alles wieder (kein Doppel-Einfügen)", M.neue_zeilen(sm(D2)[1], nach) == [])
 check("ist_titel: Titel/Status ja, Senf-Zeile nein",
-      M.ist_titel("[SENF] LWS:") and M.ist_titel("[SENF] LWS: unauffällig") and M.ist_titel("[SENF] unauffällig")
-      and not M.ist_titel("[SENF] Osteochondrose L4/5") and not M.ist_titel("LWS:"))
+      M.ist_titel("LWS:") and M.ist_titel("LWS: unauffällig") and M.ist_titel("unauffällig")
+      and not M.ist_titel("Osteochondrose L4/5") and M.ist_titel("[SENF] LWS:") and not M.ist_titel("————Senf————"))
 
 print(f"\n{'ALLE GRÜN' if not fails else f'{fails} FEHLER'}")
 sys.exit(1 if fails else 0)

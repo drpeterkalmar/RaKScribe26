@@ -59,8 +59,17 @@ MARKE_KURZ = "[SENF]"      # Nachtrag Peter 21.11. 21:13: nur diese kurze Marke 
 SENF_FOLGE = "[SENF] "
 UEBERNEHMEN_TASTE_STANDARD = "ctrl+alt+s"   # „Übernehmen“: entfernt nur die Marken im offenen Diktat
 UEBERNEHMEN_DATEI = "sm_uebernehmen.txt"     # Auslöser für Tests/Fernwartung (lokaler Ordner, wird sofort gelöscht)
-SENF_UNAUFFAELLIG = "[SENF] unauffällig"
+SENF_UNAUFFAELLIG = "[SENF] unauffällig"           # Altformat (bis 3.33.6) – weiter erkannt
 SENF_NICHT_BEURTEILBAR = "[SENF] nicht beurteilbar"
+# senf-je-untersuchung-n1 Nachtrag 2 (Peter 30.11.2026: „Zu oft ‚Senf‘ 😄 stattdessen bitte ‚————Senf————‘ darunter den
+# Senf und dann so etwas wie ‚——-Senf ende——‘“): EIN Rahmen je Diktat statt „[SENF] “ vor jeder Zeile. Die Rahmenzeilen
+# übernehmen alle Aufgaben der Marke (Übernehmen entfernt genau sie, Warnung beim Schließen/Vidieren, Wiedererkennen).
+# Rückfall „minus“ (config SM_SENF_RAHMEN), falls der Gedankenstrich in SpeechMagic/CAS verstümmelt ankommt.
+RAHMEN_ARTEN = {"strich": ("————Senf————", "————Senf Ende————"),
+                "minus": ("----- Senf -----", "----- Senf Ende -----")}
+RAHMEN_STANDARD = "strich"
+RAHMEN_ZEILEN = tuple(z for paar in RAHMEN_ARTEN.values() for z in paar)
+RAHMEN_ENDEN = tuple(paar[1] for paar in RAHMEN_ARTEN.values())
 TAKT_S = 0.5
 STARTWACHE_S = 0.05        # live 21.11.: der Startprozess beim residenten CASSpeechMagic lebt < 0,5 s → nur die
                            # Prozessliste (Toolhelp) alle 50 ms, Befehlszeile nur für NEUE CASSpeechMagic-PIDs
@@ -88,8 +97,8 @@ SM_FREIGABE_DATEI = "speechmagic_einfuegen_an.txt"
 SM_AUS_DATEI = "speechmagic_einfuegen_aus.txt"
 SCHALTER_ORDNER_STANDARD = "X:\\" + _umzug.NAME + "\\Bruecke"
 MERKER_X_STANDARD = "X:\\" + _umzug.NAME + "\\Daten\\speechmagic"
-WARNUNG = ("Im SpeechMagic-Diktat {nr} stand beim Schließen noch eine [SENF]-Marke.\n"
-           "Bitte vor dem Vidieren übernehmen (Marke löschen) oder den Senf streichen –\n"
+WARNUNG = ("Im SpeechMagic-Diktat {nr} stand beim Schließen noch der Senf-Rahmen („Senf … Senf Ende“).\n"
+           "Bitte vor dem Vidieren übernehmen (Strg+Alt+S, Rahmen löschen) oder den Senf streichen –\n"
            "der Brief wird von KaiScribe nicht geändert.")
 
 _NR = re.compile(r"^\d{11}$")
@@ -160,7 +169,23 @@ NACH_MAX_S = 900           # … bis 15 min nach dem Öffnen
 _V_SCHLUESSEL = re.compile(r"^senf:v(\d+)$")
 
 
-def senf_zeilen(d, ibl_an=False, leistungen=None):
+def rahmen(art=None):
+    """(Startzeile, Endzeile) des Senf-Rahmens: „strich“ (Standard, Gedankenstriche) oder „minus“ (Rückfall)."""
+    return RAHMEN_ARTEN.get(str(art or "").strip().lower(), RAHMEN_ARTEN[RAHMEN_STANDARD])
+
+
+def ist_rahmen(z):
+    """Ist die Zeile eine Rahmenzeile (Start oder Ende, jede Art)?"""
+    return " ".join(str(z or "").split()) in RAHMEN_ZEILEN
+
+
+def rahmen_ende_im_text(text):
+    """Endzeile eines Senf-Rahmens, der im Text steht (als eigene Zeile) → diese Zeile, sonst None (letzte gewinnt)."""
+    zs = [" ".join(z.split()) for z in str(text or "").replace("\r", "\n").split("\n")]
+    return next((z for z in reversed(zs) if z in RAHMEN_ENDEN), None)
+
+
+def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None):
     """Ablage-Inhalt (dict) → ("fertig", [Zeilen fürs Diktat]) | ("warten", []) | ("nichts", []).
     kaiscribe-senf-titel-n1 (Peter 30.11.2026): vor den Zeilen jeder Untersuchung genau eine Titelzeile
     „[SENF] LWS und Hüfte:“, unauffällig „[SENF] LWS: unauffällig“ (Untersuchung unbekannt: „[SENF] unauffällig“).
@@ -196,12 +221,13 @@ def senf_zeilen(d, ibl_an=False, leistungen=None):
     for art, x in senf_begrenzen(_senf.gliederung(d, [r for r, _ in paare], leistungen,
                                                   bef if bef in _senf.STATUS_WORT else None)):
         if art == "status":
-            out.append(f"{SENF_FOLGE}{x[0]}: {x[1]}" if x[0] else MARKE_KURZ + " " + x[1])
+            out.append(f"{x[0]}: {x[1]}" if x[0] else x[1])
         elif art == "titel":
-            out.append(f"{SENF_FOLGE}{x}:")
+            out.append(f"{x}:")
         else:
-            out.append(SENF_FOLGE + inhalt[x])
-    return "fertig", out
+            out.append(inhalt[x])
+    start, ende = rahmen(rahmen_art)                  # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile
+    return "fertig", [start] + out + [ende]
 
 
 SENF_ALT_MAX = 6          # Altformat (Blöcke ohne Ergebniszeile): höchstens so viele Senf-Zeilen gesamt, wie bisher
@@ -234,12 +260,17 @@ def senf_begrenzen(teile):
 
 
 def ist_titel(z):
-    """Titel-/Statuszeile der Gliederung („[SENF] LWS:“, „[SENF] LWS: unauffällig“, „[SENF] unauffällig“)?"""
+    """Titel-/Statuszeile der Gliederung („LWS:“, „LWS: unauffällig“, „unauffällig“; Altformat mit „[SENF] “ davor)?
+    Rahmenzeilen und „Befund: …“/„Ergebnis: …“ (Nachtrag 1) nie."""
     z = " ".join(str(z or "").split())
-    if re.match(re.escape(SENF_FOLGE) + r"\s*(Befund|Ergebnis)\s*:", z, re.I):
-        return False                        # Nachtrag 1: „[SENF] Befund: …“/„[SENF] Ergebnis: …“ sind Senf-Zeilen
-    return z in (SENF_UNAUFFAELLIG, SENF_NICHT_BEURTEILBAR) or z.startswith(SENF_FOLGE) and (
-        z.endswith(":") or any(z.endswith(": " + w) for w in _senf.STATUS_WORT.values()))
+    if ist_rahmen(z):
+        return False
+    if z.startswith(SENF_FOLGE):
+        z = z[len(SENF_FOLGE):]
+    if re.match(r"(Befund|Ergebnis)\s*:", z, re.I):
+        return False
+    w = tuple(_senf.STATUS_WORT.values())
+    return z in w or z.endswith(":") or any(z.endswith(": " + x) for x in w)
 
 
 def _texte(x):
@@ -332,11 +363,13 @@ def _zeilen_im_text(text):
 
 
 def neue_zeilen(zeilen, text):
-    """Zeilen, die noch nicht (als ganze Zeile) im Fenstertext stehen. Eine Senf-Zeile gilt auch ohne ihre Marke als da
-    (nach „Übernehmen“ steht „Gelenkerguss“ statt „[SENF] Gelenkerguss“ – nie noch einmal)."""
+    """Inhaltszeilen, die noch nicht (als ganze Zeile) im Fenstertext stehen. Rahmenzeilen zählen nie (der Rahmen kommt
+    beim Einfügen dazu bzw. steht schon). Altformat: eine Zeile gilt auch ohne ihre Marke als da (nach „Übernehmen“
+    steht „Gelenkerguss“ statt „[SENF] Gelenkerguss“ – nie noch einmal)."""
     da = _zeilen_im_text(text)
     da |= {" ".join(ohne_marken(z).split()) for z in da}
-    return [z for z in zeilen if " ".join(z.split()) not in da and " ".join(ohne_marken(z).split()) not in da]
+    return [z for z in zeilen if not ist_rahmen(z) and " ".join(z.split()) not in da
+            and " ".join(ohne_marken(z).split()) not in da]
 
 
 def block(zeilen, text_vorher):
@@ -349,12 +382,30 @@ def block(zeilen, text_vorher):
 
 
 def hat_senf(text):
-    return MARKE in str(text or "")
+    """Steht noch ein Senf-Rahmen (Start oder Ende, jede Art) oder eine alte „[SENF“-Marke im Text?"""
+    t = str(text or "")
+    return MARKE in t or any(r in t for r in RAHMEN_ZEILEN)
+
+
+_RAHMEN_ODER = "|".join(re.escape(r) for r in RAHMEN_ZEILEN)
+_RAHMEN_MIT_UMBRUCH = re.compile(r"(?m)^[ \t]*(?:" + _RAHMEN_ODER + r")[ \t]*(?:\r\n|\r|\n)")
+_RAHMEN_AM_ENDE = re.compile(r"(?:\r\n|\r|\n)?[ \t]*(?:" + _RAHMEN_ODER + r")[ \t]*$")
 
 
 def ohne_marken(text):
-    """Text nach „Übernehmen“: jede „[SENF] “ bzw. „[SENF]“ weg, sonst nichts geändert."""
-    return str(text or "").replace(SENF_FOLGE, "").replace(MARKE_KURZ, "")
+    """Text nach „Übernehmen“: Rahmenzeilen samt Zeilenumbruch weg, alte „[SENF] “/„[SENF]“ weg, sonst nichts."""
+    t = _RAHMEN_MIT_UMBRUCH.sub("", str(text or ""))
+    t = _RAHMEN_AM_ENDE.sub("", t)
+    return t.replace(SENF_FOLGE, "").replace(MARKE_KURZ, "")
+
+
+def uebernehmen_marken():
+    """Was „Übernehmen“ im Fenster löscht (api.marken_entfernen, erste passende gewinnt): Startzeile mit dem Umbruch
+    danach, Endzeile mit dem Umbruch davor, sonst die Zeile allein; dazu die alten Marken."""
+    out = []
+    for start, ende in RAHMEN_ARTEN.values():
+        out += [start + "\r\n", start + "\r", start + "\n", "\r\n" + ende, "\r" + ende, "\n" + ende]
+    return tuple(out) + RAHMEN_ZEILEN + (SENF_FOLGE, MARKE_KURZ)
 
 
 def kuerzel_liste(roh, standard=SM_STANDARD):
@@ -514,6 +565,9 @@ class Waechter:
         self._uebernehmen = threading.Event()
         self.ausloeser, self.entfernen = ausloeser, entfernen     # live L2 21.11.: injizierte Tasten erreichen den Hook nicht
 
+    def _rahmen_art(self):
+        return getattr(self.cfg, "sm_senf_rahmen", RAHMEN_STANDARD)
+
     def uebernehmen_anfordern(self):
         """Taste „Übernehmen“ (beliebiger Thread): beim nächsten Takt die Marken im offenen Diktat entfernen."""
         self._uebernehmen.set()
@@ -525,10 +579,10 @@ class Waechter:
             return
         s = max(offen, key=lambda x: x.t0)
         t = self.api.text(s.edit)
-        if t is None or MARKE_KURZ not in t:
-            self.log(f"[SM] {s.nr}: Übernehmen – keine [SENF]-Marke im Diktat")
+        if t is None or not hat_senf(t):
+            self.log(f"[SM] {s.nr}: Übernehmen – kein Senf-Rahmen (keine [SENF]-Marke) im Diktat")
             return
-        ok, n, grund = self.api.marken_entfernen(s.edit, (SENF_FOLGE, MARKE_KURZ))
+        ok, n, grund = self.api.marken_entfernen(s.edit, uebernehmen_marken())
         nach = self.api.text(s.edit)
         if nach is not None:
             s.text_neu(nach, self.jetzt())
@@ -705,7 +759,7 @@ class Waechter:
         if not s.senf_fertig and not s.senf_offen and jetzt >= s.senf_naechst:
             s.senf_naechst = jetzt + _senf.NACHLADEN_S
             art, d = self.lese_senf(getattr(self.cfg, "senf_ordner", _senf.SENF_ORDNER_STANDARD), s.nr)
-            zust, zeilen = senf_zeilen(d, s.ibl_an) if art == "da" else (("nichts", []) if art == "aus" else ("warten", []))
+            zust, zeilen = senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art()) if art == "da" else (("nichts", []) if art == "aus" else ("warten", []))
             if zust == "fertig":
                 s.senf_offen = zeilen
                 s.senf_offen_v = _senf.datei_v(d)
@@ -722,12 +776,12 @@ class Waechter:
                 if s.senf_v is None:
                     s.senf_v = s.senf_offen_v if s.senf_offen_v is not None else v     # Grundlage: nichts „nachholen“
                     if s.senf_offen_v is None:
-                        s.senf_bekannt |= set(senf_zeilen(d, s.ibl_an)[1])
+                        s.senf_bekannt |= set(senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art())[1])
                 elif v > s.senf_v:
-                    zust, zeilen = senf_zeilen(d, s.ibl_an)
+                    zust, zeilen = senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art())
                     if zust == "fertig":
                         da = _zeilen_im_text(s.text)
-                        nach = [z for z in zeilen if z not in s.senf_bekannt
+                        nach = [z for z in zeilen if z not in s.senf_bekannt and not ist_rahmen(z)
                                 and not (ist_titel(z) and not z.endswith(":"))     # Status nie ein zweites Mal
                                 and " ".join(z.replace(SENF_FOLGE, "").split()) not in da]
                         # kaiscribe-senf-titel-n1: Titel nur mit mindestens einer neuen Zeile dahinter, nie allein
@@ -763,6 +817,24 @@ class Waechter:
         s.gemeldet.clear()
         s.ruhe_gemeldet = False
         self._einfuegen(s, jetzt)
+
+    def _rahmen_einfuegen(self, s, neu, senf_set, text):
+        """Nachtrag 2: Senf-Zeilen im Rahmen. Steht schon ein Rahmen im Text, kommen neue Senf-Zeilen VOR seine Endzeile
+        (nie ein zweiter Rahmen); sonst ans Ende, eingerahmt. IB-Lab-Sätze (SM_IBL) wie bisher ohne Rahmen ans Ende."""
+        senf = [z for z in neu if z in senf_set]
+        ibl = [z for z in neu if z not in senf_set]
+        ende = rahmen_ende_im_text(text) if senf else None
+        if ende is None:
+            start, e = rahmen(self._rahmen_art())
+            return self.api.einfuegen(s.edit, block(ibl + ([start] + senf + [e] if senf else []), text))
+        ok, grund = True, ""
+        if ibl:
+            ok, grund = self.api.einfuegen(s.edit, block(ibl, text))
+            t2 = self.api.text(s.edit)
+            text = t2 if t2 is not None else text
+        if ok:
+            ok, grund = self.api.einfuegen_vor(s.edit, "\r\n".join(senf), ende)
+        return ok, grund
 
     def _warte(self, s, grund, text):
         if grund not in s.gemeldet:
@@ -885,6 +957,7 @@ class Waechter:
             # vom Arzt bearbeitet) – nie ein zweites Mal
             senf = set(s.senf_offen)
             neu = [z for z in neu if z not in senf]
+        senf_set = set(s.senf_offen) | {z for k, v in s.ibl_offen.items() if k.startswith("senf:") for z in v}
         stand = ({k: list(v) for k, v in s.ibl_offen.items()}, list(s.senf_offen), s.senf_offen_v, s.senf_eingefuegt)
         if not self.merker.schreiben(s.nr, schluessel):
             self.log(f"[SM] {s.nr}: Merker nicht schreibbar – nichts eingefügt (nie doppelt)")
@@ -902,7 +975,7 @@ class Waechter:
             return
         s.versuch += 1
         quelle = ', '.join(k.split('_')[-1] if k != 'senf' else 'Senf' for k in schluessel)
-        ok, grund = self.api.einfuegen(s.edit, block(neu, text))
+        ok, grund = self._rahmen_einfuegen(s, neu, senf_set, text)
         nach = self.api.text(s.edit)
         if nach is not None:
             s.text_neu(nach, jetzt)
@@ -1125,6 +1198,53 @@ class Win32:
         finally:
             try:
                 self._sende(edit, EM_SETSEL, a, e)         # Cursor/Markierung des Arztes (vor dem eingefügten Ende)
+            except Exception:
+                pass
+            self._clip_zurueck(cb, alt)
+
+    def einfuegen_vor(self, edit, text, zeile):
+        """Nachtrag 2: text als eigene Zeile(n) VOR die (letzte) Zeile „zeile“ (Endzeile des Senf-Rahmens) einfügen
+        (EM_SETSEL + WM_PASTE, kein Fokuswechsel); gegenlesen – weicht der Text ab: EM_UNDO und mit rohen Positionen
+        noch einmal. Markierung und Zwischenablage danach wie vorher (Markierung hinter der Stelle verschoben).
+        → (ok, grund)."""
+        import win32clipboard as cb
+        EM_GETSEL, EM_SETSEL, WM_PASTE, EM_UNDO = 0x00B0, 0x00B1, 0x0302, 0x00C7
+        sel = self._sende(edit, EM_GETSEL)
+        if sel is None or sel >= 0xFFFFFFFF or sel < 0:
+            return False, "Markierung nicht lesbar"
+        a, e = sel & 0xFFFF, (sel >> 16) & 0xFFFF
+        alt_text = self.text(edit)
+        if alt_text is None:
+            return False, "Text nicht lesbar"
+        alt = self._clip_sichern(cb)
+        if alt is None:
+            return False, "Zwischenablage belegt"
+        neu_ln = 0
+        try:
+            if not self._clip_text(cb, text + "\r\n"):
+                return False, "Zwischenablage belegt"
+            for cr in (True, False):
+                norm = (lambda t: t.replace("\r\n", "\r")) if cr else (lambda t: t)
+                rt = norm(alt_text)
+                i = rt.rfind(zeile)
+                if i < 0:
+                    return False, "Rahmen-Ende nicht gefunden"
+                pos = max(rt.rfind("\r", 0, i), rt.rfind("\n", 0, i)) + 1
+                ein = norm(text + "\r\n")
+                if self._sende(edit, EM_SETSEL, pos, pos) is None or self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
+                    return False, "Fenster antwortet nicht"
+                nach = self.text(edit)
+                if nach is not None and norm(nach) == rt[:pos] + ein + rt[pos:]:
+                    neu_ln = len(ein)
+                    a, e = (a + neu_ln if a >= pos else a), (e + neu_ln if e >= pos else e)
+                    return True, ""
+                self._sende(edit, EM_UNDO)
+                if not cr:
+                    return False, "Text weicht ab"
+            return False, "Text weicht ab"
+        finally:
+            try:
+                self._sende(edit, EM_SETSEL, a, e)
             except Exception:
                 pass
             self._clip_zurueck(cb, alt)

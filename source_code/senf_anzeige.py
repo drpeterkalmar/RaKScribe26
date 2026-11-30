@@ -393,6 +393,8 @@ def anzeige(d, leistungen=None):
         text = "\n".join([kopf] + [z for a, z in teile if a == "zeile"])
     else:
         text = "\n".join(_feld_text(teile))
+    # senf-je-untersuchung-n1 Nachtrag 2: der Rahmen „————Senf————“ ersetzt die SpeechMagic-Marke „[SENF] “; das Feld hatte
+    # nie eine Marke (eigenes, schreibgeschütztes Widget) – gleiche Gliederung, ohne Rahmen
     if d.get("weitere_laufen"):
         text += "\n" + TEXT_WEITERE
     return FERTIG, text[:MAX_ZEICHEN]
