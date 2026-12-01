@@ -23,14 +23,15 @@ def sm(*a, **k):
     z, zs = M.senf_zeilen(*a, **k)
     if z == "fertig":
         assert zs[0] == RAHMEN[0] and zs[-1] == RAHMEN[1] and not any("[SENF" in x for x in zs), zs
-        return z, zs[1:-1]
+        # senf-struktur-aufraeumen-n1: Leerzeilen zwischen den Blöcken prüft test_senf_struktur.py – hier ohne
+        return z, [x for x in zs[1:-1] if x]
     return z, zs
 
 
 def feld(*a, **k):
     z, t = S.anzeige(*a, **k)
     assert "Senf————" not in t and "[SENF" not in t, t      # Feld: gleiche Gliederung, nie Rahmen/Marke
-    return z, t
+    return z, t.replace("\n\n", "\n")                       # Leerzeilen: test_senf_struktur.py
 
 fails = 0
 
@@ -127,11 +128,14 @@ A = ablage("auffaellig", ["RH 31 · lws · Osteochondrose", "RH 32 · knie2 · G
            [fall(1, "lws"), fall(2, "knie2"),
             {"id": "a_0123456789ab", "zeilen": ["RH 31 · Vara: x"], "abgleich": []}])
 z = sm(A)
-check("Zeile ohne Kopf mit RH-Nummer gehört zur Untersuchung mit dieser Nummer (nicht zur letzten)",
-      z == ("fertig", ["LWS:", "Osteochondrose", "Vara: x", "Knie:", "Gonarthrose"]), z)
+check("Abgleich-Zeile ohne Kopf (auch mit RH-Nummer) → Sammelblock am Ende (senf-struktur-aufraeumen-n1)",
+      z == ("fertig", ["LWS:", "Osteochondrose", "Knie:", "Gonarthrose", "Vara:", "Vara: x"]), z)
 V = ablage("auffaellig", ["⚠ Prüfen: Seite", "RH 31 · lws · Osteochondrose"], [fall(1, "lws")])
-check("Zeile ohne Kopf ganz vorne, genau eine Untersuchung → derselbe Titel, nur einmal",
-      sm(V) == ("fertig", ["LWS:", "⚠ Prüfen: Seite", "Osteochondrose"]), sm(V))
+check("⚠-Zeile ganz vorne (VM ab 1.18 stellt ⚠ zuerst) → Sammelblock am Ende, Titel nur einmal",
+      sm(V) == ("fertig", ["LWS:", "Osteochondrose", "IB Lab:", "⚠ Prüfen: Seite"]), sm(V))
+VO = ablage("auffaellig", ["Befund ohne Kopf", "RH 31 · lws · Osteochondrose"], [fall(1, "lws")])
+check("Senf-Zeile ohne Kopf ganz vorne (keine Abgleich-Zeile), genau eine Untersuchung → derselbe Titel, nur einmal",
+      sm(VO) == ("fertig", ["LWS:", "Befund ohne Kopf", "Osteochondrose"]), sm(VO))
 check("Pathologie mit „·“ und „:“ im Kopf-Teil wird nicht als Untersuchung gelesen",
       S.zeile_kopf("RH 7 · IB Lab: KL 3 · Vara: x") == ("7", "") and S.zeile_kopf("Vara: x") == ("", "")
       and S.zeile_kopf("RH 7 · LWS · Spondylolisthese · Meyerding I") == ("7", "LWS"))
@@ -141,7 +145,7 @@ I = ablage("auffaellig", ["RH 31 · lws · Osteochondrose"], [fall(1, "lws"), {"
            "abgleich": [{"art": "zusatz", "text": "IB Lab: KL 3 re."}]}])
 check("IB-Lab-Filter wie bisher: SM_IBL aktiv → kein „IB Lab:“, sonst dabei",
       sm(I, True) == ("fertig", ["LWS:", "Osteochondrose"])
-      and sm(I, False) == ("fertig", ["LWS:", "Osteochondrose", "IB Lab: KL 3 re."]))
+      and sm(I, False) == ("fertig", ["LWS:", "Osteochondrose", "IB Lab:", "IB Lab: KL 3 re."]))
 viele = ablage("auffaellig", [f"RH 31 · lws · Befund {i}" for i in range(9)], [fall(1, "lws")])
 check("höchstens 6 Senf-Zeilen wie bisher (Titel kommt dazu)", sm(viele)[1] == ["LWS:"] + [
       f"Befund {i}" for i in range(6)], sm(viele))
@@ -160,7 +164,7 @@ finally:
 txt = "Diktat.\r\n" + "\r\n".join(M.senf_zeilen(D2)[1])
 nach = M.ohne_marken(txt)
 check("Übernehmen entfernt nur die Marken, Titel bleibt als Zwischenüberschrift",
-      nach == "Diktat.\r\nLWS und Knie:\r\nOsteochondrose L4/5\r\nGonarthrose\r\nmams und uso:\r\nHerdbefund links", nach)
+      nach == "Diktat.\r\nLWS und Knie:\r\nOsteochondrose L4/5\r\nGonarthrose\r\n\r\nmams und uso:\r\nHerdbefund links", nach)
 check("… erneutes Öffnen: neue_zeilen erkennt alles wieder (kein Doppel-Einfügen)", M.neue_zeilen(sm(D2)[1], nach) == [])
 check("ist_titel: Titel/Status ja, Senf-Zeile nein",
       M.ist_titel("LWS:") and M.ist_titel("LWS: unauffällig") and M.ist_titel("unauffällig")

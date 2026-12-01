@@ -273,8 +273,10 @@ UN1 = {"v": 1, "nr": NR, "status": "fertig", "zeit": "2026-11-24T20:00:00", "bef
        "weitere_laufen": False, "eintraege": []}
 UN2 = dict(UN1, v=2, eintraege=[A_E])
 check("senf_zeilen unauffällig + a_-Eintrag: Vara-Zeile nach „unauffällig“, „IB Lab:“ nur ohne SM_IBL",
-      M.senf_zeilen(UN2, False) == ("fertig", [R0, "unauffällig", "Vara: neutral (Score 50/100)", "IB Lab: KL 3 re.", R1])
-      and M.senf_zeilen(UN2, True) == ("fertig", [R0, "unauffällig", "Vara: neutral (Score 50/100)", R1]), M.senf_zeilen(UN2, True))
+      M.senf_zeilen(UN2, False) == ("fertig", [R0, "unauffällig", "", "IB Lab / Vara:", "Vara: neutral (Score 50/100)",
+                                               "IB Lab: KL 3 re.", R1])
+      and M.senf_zeilen(UN2, True) == ("fertig", [R0, "unauffällig", "", "Vara:", "Vara: neutral (Score 50/100)", R1]),
+      M.senf_zeilen(UN2, True))
 w, api, uhr, logs, warn, senf_box = neu_waechter(senf=UN1)
 takte(w, uhr, 1)
 oeffnen(api, uhr)
@@ -606,14 +608,14 @@ SENF_ZWEI = {"v": 4, "nr": NR, "status": "fertig", "zeit": "2026-11-30T10:00:00"
                             "befund": "auffaellig", "zeilen": ["RH 31 · lws,knie2 · Osteochondrose L4/5"]},
                            {"id": "f_000000000002", "status": "fertig", "art": "Mammo", "untersuchung": "mams, uso",
                             "befund": "auffaellig", "zeilen": ["RH 32 · mams, uso · Herdbefund links"]}]}
-TITEL_ZWEI = ["LWS und Knie:", "Osteochondrose L4/5", "mams und uso:", "Herdbefund links"]
+TITEL_ZWEI = ["LWS und Knie:", "Osteochondrose L4/5", "", "mams und uso:", "Herdbefund links"]   # Leerzeile: senf-struktur
 w, api, uhr, logs, warn, senf_box = neu_waechter(senf=SENF_ZWEI)
 takte(w, uhr, 1)
 oeffnen(api, uhr)
 takte(w, uhr, 6)
 t = api.texte["E100"]
 check("senf-titel: zwei Untersuchungen im SpeechMagic-Diktat → je genau EIN Titel vor ihrem Senf",
-      t.replace("\r", "").split("\n")[-6:] == [R0] + TITEL_ZWEI + [R1]
+      t.replace("\r", "").split("\n")[-7:] == [R0] + TITEL_ZWEI + [R1]
       and t.count("LWS und Knie:") == 1 and t.count(R0) == 1, t)
 w.uebernehmen_anfordern()
 takte(w, uhr, 1)
@@ -1190,7 +1192,7 @@ oeffnen(api, uhr, text="Diktat vom Arzt.")
 takte(w, uhr, 6)
 t = api.texte["E100"].replace("\r", "")
 check("Nachtrag 2: SpeechMagic bekommt EINEN Rahmen, darin Titel/Befund/Ergebnis und „bü: unauffällig“, keine [SENF]",
-      t == f"Diktat vom Arzt.\n{R0}\nLWS:\nBefund: Osteochondrose L5/S1\nErgebnis: Osteochondrosis L5/S1.\n"
+      t == f"Diktat vom Arzt.\n{R0}\nLWS:\nBefund: Osteochondrose L5/S1\nErgebnis: Osteochondrosis L5/S1.\n\n"
            f"bü: unauffällig\n{R1}", t)
 senf_box["d"] = dict(SENF_B, v=2, eintraege=SENF_B["eintraege"] + [{"id": "a_0123456789ab", "zeilen": [],
                                                                       "abgleich": [{"art": "zusatz", "text": "IB Lab: KL 3 re."}]}])
@@ -1205,7 +1207,7 @@ takte(w, uhr, 1)
 t = api.texte["E100"].replace("\r", "")
 check("Nachtrag 2: Übernehmen (Strg+Alt+S) entfernt genau die beiden Rahmenzeilen, Inhalt + Nachdiktat bleiben",
       not M.hat_senf(t) and t == "Diktat vom Arzt.\nLWS:\nBefund: Osteochondrose L5/S1\nErgebnis: Osteochondrosis L5/S1."
-                                  "\nbü: unauffällig\nIB Lab: KL 3 re.\nNachdiktat des Arztes"
+                                  "\n\nbü: unauffällig\n\nIB Lab:\nIB Lab: KL 3 re.\nNachdiktat des Arztes"
       and any("Übernehmen – 2 Marke(n) entfernt" in l for l in logs), (t, logs[-2:]))
 schliessen(api)
 takte(w, uhr, 2)

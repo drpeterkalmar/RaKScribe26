@@ -301,6 +301,40 @@ def modul_kuerzel(z, kuerzel):
     return None
 
 
+# ── senf-struktur-aufraeumen-n1 (Peter 01.12.2026, RH 109): Soll-Bild in SpeechMagic UND Senf-Feld
+#   ————Senf————                       (nur SpeechMagic)
+#   Röntgen der LWS in 2 Ebenen:       je Untersuchung Titel, Befund, (Nebenbefund), Ergebnis
+#   …
+#   <Leerzeile zwischen den Blöcken>
+#   IB Lab / Rho:                      Sammelblock: JEDE Abgleich-Zeile (⚠ Prüfen, IB Lab, RBfracture, Rho, Vara, Senf zu …)
+#   Vergleich: Voraufnahme vor ca. 4,5 J   EINMAL ganz am Ende (VM opus_senf ≥ server_senf 1.12.0: „RH n · Vergleich: …“)
+#   ————Senf Ende————
+_ZUSATZ = re.compile(r"^(?:⚠|Hinweis\s*:|IB\s*Lab\b|RBfracture\b|Rho\s*:|Vara\s*:|\(Senf\b)", re.I)
+_VERGLEICH = re.compile(r"^\s*(?:RH\s*\d*\s*·\s*)?Vergleich\s*:", re.I)
+_RH_VORN = re.compile(r"^\s*RH\s*\d*\s*·\s*")
+SAMMEL_QUELLEN = (("IB Lab", re.compile(r"⚠|Hinweis|IB\s*Lab|RBfracture|HIPPO|KOALA|FROG|LAMA|SQUIRREL|PANDA|Senf zu", re.I)),
+                  ("Rho", re.compile(r"\bRho\b")), ("Vara", re.compile(r"\bVara\b")))
+SAMMEL_TITEL = re.compile(r"^(?:IB Lab|Rho|Vara|Zusätze)(?: / (?:IB Lab|Rho|Vara))*:$")
+
+
+def ist_zusatz(z):
+    """Abgleich-Zeile ohne Untersuchungs-Kopf („⚠ Prüfen: …“, „IB Lab: …“, „Rho: …“, „RH 31 · IB Lab: …“)?"""
+    z = " ".join(str(z or "").split())
+    return not zeile_kopf(z)[1] and bool(_ZUSATZ.match(_RH_VORN.sub("", z, count=1)))
+
+
+def ist_vergleich(z):
+    """„RH 109 · Vergleich: Voraufnahme vor ca. 4,5 J“ bzw. „Vergleich: …“ (ohne Untersuchungs-Kopf)?"""
+    z = " ".join(str(z or "").split())
+    return not zeile_kopf(z)[1] and bool(_VERGLEICH.match(z))
+
+
+def sammel_titel(zeilen):
+    """Titel des Sammelblocks aus den Quellen seiner Zeilen: „IB Lab / Rho“, „Vara“ …; nichts erkannt → „Zusätze“."""
+    t = " ".join(str(z) for z in zeilen)
+    return " / ".join(n for n, rx in SAMMEL_QUELLEN if rx.search(t)) or "Zusätze"
+
+
 def _kuerzel(u):
     return [k.strip() for k in _TEILE.split(" ".join(str(u or "").split()).rstrip("…")) if k.strip()]
 
@@ -338,7 +372,14 @@ def _gliederung(d, zeilen, leistungen, status):
             b["wort"] = b["wort"] or wort
     alle_k = list(dict.fromkeys(k for e in faelle for k in _kuerzel(e.get("untersuchung"))))
     nach_rh, letzter = {}, None
+    sammel, vergleich = [], []                # senf-struktur-aufraeumen-n1
     for z in zeilen:
+        if ist_vergleich(z):
+            vergleich.append(z)
+            continue
+        if ist_zusatz(z):
+            sammel.append(z)
+            continue
         rh, kopf = zeile_kopf(z)
         if kopf:
             key = kopf.lower()
@@ -379,20 +420,35 @@ def _gliederung(d, zeilen, leistungen, status):
             out.append(("titel", b["name"]))
             gezeigt.add(b["name"])
         out += [("zeile", z) for z in b["zeilen"]]
+    if sammel:
+        out.append(("sammel", sammel_titel(sammel)))
+        out += [("zeile", z) for z in sammel]
+    out += [("vergleich", z) for z in vergleich]
+    return out
+
+
+def mit_leerzeilen(teile, text_fn, status_fn):
+    """gliederung → Zeilen mit EINER Leerzeile vor jedem Block (Titel, Status, Sammelblock) außer dem ersten; der
+    Vergleich steht direkt unter dem Sammelblock, ohne Sammelblock mit Leerzeile davor. text_fn(zeile), status_fn(name, wort)."""
+    out, sammel_da = [], False
+    for art, x in teile:
+        if art in ("status", "titel", "sammel") or (art == "vergleich" and not sammel_da):
+            if out and out[-1] != "":
+                out.append("")
+        if art == "status":
+            out.append(status_fn(*x))
+        elif art in ("titel", "sammel"):
+            out.append(f"{x}:")
+            sammel_da = sammel_da or art == "sammel"
+        else:
+            out.append(text_fn(x))
     return out
 
 
 def _feld_text(teile):
-    """gliederung → Zeilen fürs Senf-Feld (ohne Marken): „LWS:“ / „LWS: unauffällig“ / Zeile wie in der Ablage."""
-    out = []
-    for art, x in teile:
-        if art == "status":
-            out.append(f"{x[0]}: {x[1]}" if x[0] else f"Senf: {x[1]}")
-        elif art == "titel":
-            out.append(f"{x}:")
-        else:
-            out.append(x)
-    return out
+    """gliederung → Zeilen fürs Senf-Feld (ohne Marken): „LWS:“ / „LWS: unauffällig“ / Zeile wie in der Ablage,
+    Leerzeile zwischen den Blöcken (senf-struktur-aufraeumen-n1)."""
+    return mit_leerzeilen(teile, lambda z: z, lambda n, w: f"{n}: {w}" if n else f"Senf: {w}")
 
 
 def anzeige(d, leistungen=None):
@@ -414,7 +470,7 @@ def anzeige(d, leistungen=None):
     if not basis and bef not in STATUS_WORT:
         # wie bisher: ohne Senf-Zeilen „Senf: auffällig“ bzw. „Senf: kein Ergebnis“, Abgleich-Zeilen dahinter
         kopf = "Senf: auffällig" if bef == "auffaellig" else TEXT_KEIN
-        text = "\n".join([kopf] + [z for a, z in teile if a == "zeile"])
+        text = "\n".join([kopf] + [z for a, z in teile if a in ("zeile", "vergleich")])
     else:
         text = "\n".join(_feld_text(teile))
     # senf-je-untersuchung-n1 Nachtrag 2: der Rahmen „————Senf————“ ersetzt die SpeechMagic-Marke „[SENF] “; das Feld hatte

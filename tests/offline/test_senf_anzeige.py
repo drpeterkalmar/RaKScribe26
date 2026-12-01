@@ -181,8 +181,8 @@ check("Verfolgung: läuft länger als 10 min → aufhören, „Senf: kein Ergebn
 A_V1 = {"id": "a_0123456789ab", "art": "Abgleich", "befund": "", "zeilen": ["Vara: neutral (Score 50/100)"], "pruefen": False,
         "abgleich": [{"art": "zusatz", "modul": "kl", "text": "IB Lab: KL 3 re."}, {"art": "vara", "modul": "vara", "text": "x"}]}
 d_un = {"status": "fertig", "befund": "unauffaellig", "zeilen": [], "v": 1, "eintraege": [A_V1]}
-check("Anzeige unauffällig + Abgleich: Vara-Zeile und IB-Lab-Übereinstimmung unter „Senf: unauffällig“",
-      senf.anzeige(d_un) == ("fertig", "Senf: unauffällig\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."), senf.anzeige(d_un))
+check("Anzeige unauffällig + Abgleich: Vara-Zeile und IB-Lab-Übereinstimmung im Sammelblock unter „Senf: unauffällig“",
+      senf.anzeige(d_un) == ("fertig", "Senf: unauffällig\n\nIB Lab / Vara:\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."), senf.anzeige(d_un))
 check("Anzeige unauffällig ohne a_-Eintrag bleibt „Senf: unauffällig“",
       senf.anzeige({"status": "fertig", "befund": "unauffaellig", "eintraege": [{"id": "f_1", "zeilen": ["x"]}]})
       == ("fertig", "Senf: unauffällig"))
@@ -199,7 +199,7 @@ v = senf.Verfolgung("a", "20261121008", A, 1000.0, lese=le, starte=sofort)
 out, ende = lauf(v)
 check("Verfolgung: fertig v1 → nach 15 s Nachlese höheres v → Feld zeigt die Vara-Zeile (genau einmal neu)",
       out == [(0, ("fertig", "Senf: unauffällig")),
-              (45.0, ("fertig", "Senf: unauffällig\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."))] and ende == 900.0, (out, ende))
+              (45.0, ("fertig", "Senf: unauffällig\n\nIB Lab / Vara:\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."))] and ende == 900.0, (out, ende))
 le = Lese(("da", d_v2), ("da", d_v1))
 v = senf.Verfolgung("a", "20261121008", A, 1000.0, lese=le, starte=sofort)
 out, ende = lauf(v)

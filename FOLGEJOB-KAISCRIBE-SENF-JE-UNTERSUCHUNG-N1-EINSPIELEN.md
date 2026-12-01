@@ -1,5 +1,16 @@
 # senf-je-untersuchung-n1-einspielen – KaiScribe 3.33.8 (Senf je Untersuchung, Befund/Ergebnis, Senf-Rahmen, Langtitel) bauen, abnehmen, einspielen
 
+**Stand 01.12.2026 (senf-struktur-aufraeumen-n1, Anlass RH 109):** gebündelt zu **3.33.11** (= 3.33.10 + Senf-Struktur). Überall
+unten gilt 3.33.11 statt 3.33.8/3.33.10; nach Tausch #531 (Ziel 3.33.10) als EIN eigener Tausch. Neu in 3.33.11 (Bericht
+`BERICHT-SENF-STRUKTUR-AUFRAEUMEN-N1.md`, Gate `tests/offline/test_senf_struktur.py`): Leerzeile zwischen den Blöcken, Sammelblock
+„IB Lab / Rho:“ (alle Abgleich-Zeilen, „⚠ Prüfen …“ zuerst) vor „Senf Ende“, „Vergleich: …“ einmal als letzte Zeile, Nebenbefund-Zeile
+vor dem Ergebnis; Nachzügler (Abgleich später) kommen im Rahmen VOR die Vergleich-Zeile. Die VM liefert das schon (opus_senf
+server_senf 1.12.1 / vm_senf 1.18.0 / senf_abgleich 1.5.0, live seit 01.12. 13:44/13:58).
+Zusätzliche Abnahme (2.g): synthetische Ablage wie in `test_senf_struktur.py` (3 Blöcke mit `titel`, `RH 1 · lws · Nebenbefund: …`,
+`RH 1 · Vergleich: Voraufnahme vor ca. 4,5 J`), erst ohne a_-Eintrag öffnen → Blöcke + Leerzeile + Vergleich; dann `v` + 1 mit
+a_-Eintrag `⚠ Prüfen: RBfracture meldet Fraktur BWS` + `Rho: …` → `IB Lab / Rho:` + beide Zeilen stehen VOR dem Vergleich, genau eine
+Leerzeile davor; Leerzeilen in SpeechMagic/CAS/Word prüfen (kommen sie an, bleiben sie nach Strg+Alt+S?).
+
 **Stand 30.11.2026 (senf-titel-langform-n1):** gebündelt zu **3.33.8** = 3.33.7 + Senf-Untersuchungstitel wie der Befundtitel
 („Röntgen der LWS in 2 Ebenen:“ statt „LWS:“; Titel kommt von der Senf-VM, Ablage-Eintrag `titel`, opus_senf vm_senf 1.17.0;
 Bericht `BERICHT-SENF-TITEL-LANGFORM-N1.md`). Überall unten gilt 3.33.8 statt 3.33.7. 3.33.7 nie einzeln einspielen.

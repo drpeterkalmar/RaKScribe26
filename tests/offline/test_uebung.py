@@ -137,7 +137,8 @@ for d in ({"status": "fertig", "befund": "auffaellig", "zeilen": ["RH 7 · Knie 
     zu, tx = SA.anzeige(d)
     # kaiscribe-senf-titel-n1: das Feld trägt jetzt je Untersuchung einen Titel („Knie:“); der Spiegel der Übung (läuft
     # auf der VM, eigener Nachbau) bleibt ohne Titel – verglichen wird der Senf-Inhalt
-    tx = "\n".join(z for z in tx.split("\n") if not (z.endswith(":") and "·" not in z))
+    # senf-struktur-aufraeumen-n1: Leerzeilen zwischen den Blöcken sind nur Layout – ebenfalls nicht verglichen
+    tx = "\n".join(z for z in tx.split("\n") if z and not (z.endswith(":") and "·" not in z))
     check(f"Spiegel-Senf = KaiScribe-Anzeige ({d.get('befund') or d['status']})",
           SP.senf_text(d) == (tx if zu == SA.FERTIG else None), (SP.senf_text(d), tx))
 

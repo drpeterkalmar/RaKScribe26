@@ -191,6 +191,25 @@ def rahmen_ende_im_text(text):
     return next((z for z in reversed(zs) if z in RAHMEN_ENDEN), None)
 
 
+def nachtrag_anker(text, ende):
+    """Einfügestelle für Nachzügler im Rahmen → (Zeile, vor der eingefügt wird, steht davor eine Leerzeile?): die letzte
+    „Vergleich: …“-Zeile zwischen Start und Ende des (letzten) Rahmens, sonst die Endzeile."""
+    zs = [" ".join(z.split()) for z in str(text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    roh = str(text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    try:
+        i_ende = max(i for i, z in enumerate(zs) if z == ende)
+    except ValueError:
+        return ende, False
+    i_start = max([i for i, z in enumerate(zs[:i_ende]) if z in RAHMEN_ZEILEN] or [-1])
+    i = i_ende
+    for j in range(i_ende - 1, i_start, -1):
+        if _senf.ist_vergleich(zs[j]):
+            i = j
+            break
+    anker = roh[i].strip() if i != i_ende else ende
+    return anker, i > 0 and not zs[i - 1]
+
+
 def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None):
     """Ablage-Inhalt (dict) → ("fertig", [Zeilen fürs Diktat]) | ("warten", []) | ("nichts", []).
     kaiscribe-senf-titel-n1 (Peter 30.11.2026): vor den Zeilen jeder Untersuchung genau eine Titelzeile
@@ -223,15 +242,10 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None):
     inhalt = dict(paare)
     if not paare and bef not in _senf.STATUS_WORT:
         return "nichts", []
-    out = []
-    for art, x in senf_begrenzen(_senf.gliederung(d, [r for r, _ in paare], leistungen,
-                                                  bef if bef in _senf.STATUS_WORT else None)):
-        if art == "status":
-            out.append(f"{x[0]}: {x[1]}" if x[0] else x[1])
-        elif art == "titel":
-            out.append(f"{x}:")
-        else:
-            out.append(inhalt[x])
+    # senf-struktur-aufraeumen-n1: Leerzeile zwischen den Blöcken, Sammelblock „IB Lab / Rho:“, Vergleich einmal am Ende
+    out = _senf.mit_leerzeilen(senf_begrenzen(_senf.gliederung(d, [r for r, _ in paare], leistungen,
+                                                               bef if bef in _senf.STATUS_WORT else None)),
+                               lambda r: inhalt[r], lambda n, w: f"{n}: {w}" if n else w)
     start, ende = rahmen(rahmen_art)                  # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile
     return "fertig", [start] + out + [ende]
 
@@ -243,9 +257,11 @@ SENF_BLOCK_BEFUND_MAX = 3 # Block mit Ergebniszeile: höchstens 3 Befund-Zeilen 
 def senf_begrenzen(teile):
     """gliederung → dieselbe Liste, Zeilen je Block begrenzt: Block mit Ergebniszeile → ≤ 3 übrige Zeilen + die erste
     Ergebniszeile (bleibt letzte); Blöcke ohne Ergebnis teilen sich ≤ 6 Zeilen (wie bis 3.33.6). Titel ohne Zeile fällt weg."""
+    vergleich = [(art, x) for art, x in teile if art == "vergleich"]     # senf-struktur-aufraeumen-n1: nie begrenzt
+    teile = [(art, x) for art, x in teile if art != "vergleich"]
     bloecke, cur = [], None
     for art, x in teile:
-        if art in ("status", "titel") or cur is None:
+        if art in ("status", "titel", "sammel") or cur is None:
             cur = [(art, x)] if art != "zeile" else [None]
             bloecke.append(cur)
             if art != "zeile":
@@ -262,7 +278,7 @@ def senf_begrenzen(teile):
         if kopf is not None and (kopf[0] == "status" or zs):
             out.append(kopf)
         out += [("zeile", z) for z in zs]
-    return out
+    return out + vergleich
 
 
 def ist_titel(z):
@@ -374,8 +390,20 @@ def neue_zeilen(zeilen, text):
     steht „Gelenkerguss“ statt „[SENF] Gelenkerguss“ – nie noch einmal)."""
     da = _zeilen_im_text(text)
     da |= {" ".join(ohne_marken(z).split()) for z in da}
-    return [z for z in zeilen if not ist_rahmen(z) and " ".join(z.split()) not in da
-            and " ".join(ohne_marken(z).split()) not in da]
+
+    def neu(z):
+        return not ist_rahmen(z) and " ".join(z.split()) not in da and " ".join(ohne_marken(z).split()) not in da
+    # senf-struktur-aufraeumen-n1: Leerzeilen (zwischen den Blöcken) zählen nie selbst – sie gehen nur mit, wenn die
+    # nächste Inhaltszeile neu ist (sonst wären sie immer „neu“ → Kontrolle schlägt fehl, Wiederholung)
+    out = []
+    for i, z in enumerate(zeilen):
+        if not str(z).strip():
+            nxt = next((y for y in zeilen[i + 1:] if str(y).strip() and not ist_rahmen(y)), None)
+            if nxt is not None and neu(nxt) and out[-1:] != [""]:
+                out.append("")
+        elif neu(z):
+            out.append(z)
+    return out
 
 
 def block(zeilen, text_vorher):
@@ -793,6 +821,12 @@ class Waechter:
                         # kaiscribe-senf-titel-n1: Titel nur mit mindestens einer neuen Zeile dahinter, nie allein
                         nach = [z for i, z in enumerate(nach)
                                 if not ist_titel(z) or i + 1 < len(nach) and not ist_titel(nach[i + 1])]
+                        # senf-struktur-aufraeumen-n1: Sammelblock steht schon (Titel evtl. mit anderer Quelle) → kein
+                        # zweiter Titel; ein neuer Block bekommt seine Leerzeile davor
+                        if any(_senf.SAMMEL_TITEL.match(x) for x in da):
+                            nach = [z for z in nach if not _senf.SAMMEL_TITEL.match(z)]
+                        if nach and ist_titel(nach[0]) and nach[0].endswith(":"):
+                            nach = [""] + nach
                         s.senf_bekannt |= set(zeilen)
                         k = f"senf:v{v}"
                         s.senf_v = v
@@ -839,7 +873,12 @@ class Waechter:
             t2 = self.api.text(s.edit)
             text = t2 if t2 is not None else text
         if ok:
-            ok, grund = self.api.einfuegen_vor(s.edit, "\r\n".join(senf), ende)
+            # senf-struktur-aufraeumen-n1: Nachzügler (Abgleich später) vor die Vergleich-Zeile im Rahmen, damit der
+            # Vergleich die letzte Zeile bleibt; steht davor schon eine Leerzeile, keine zweite
+            anker, davor_leer = nachtrag_anker(text, ende)
+            if davor_leer and senf and senf[0] == "":
+                senf = senf[1:]
+            ok, grund = self.api.einfuegen_vor(s.edit, "\r\n".join(senf), anker)
         return ok, grund
 
     def _warte(self, s, grund, text):
