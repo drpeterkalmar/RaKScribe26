@@ -1,5 +1,7 @@
 # senf-je-untersuchung-n1-einspielen – KaiScribe 3.33.8 (Senf je Untersuchung, Befund/Ergebnis, Senf-Rahmen, Langtitel) bauen, abnehmen, einspielen
 
+**ERLEDIGT bis auf die Abnahme 01.12.2026 17:43 (kaiscribe-tausch-531-jetzt):** Release 3.33.12 gebaut (UI-Test grün) und live auf X:. Abnahme 2.g/2.h am 451898 offen → `FOLGEJOB-KAISCRIBE-TAUSCH-531-KONTROLLE.md` Punkt 3.
+
 **Stand 01.12.2026 abends (sm-waechter-nicht-eingefuegt-n1):** gebündelt zu **3.33.12** (= 3.33.11 + SM-Wächter: Zwischenablage
 frei abwarten, bis zu 4 sofortige Wiederholungen, 10 Versuche mit wachsendem Abstand, Nachkontrolle nach 10/30 s; Bericht
 `BERICHT-SM-WAECHTER-NICHT-EINGEFUEGT-N1.md`). Überall unten gilt 3.33.12 statt 3.33.11. Möglichst schon als Ziel von Tausch #531

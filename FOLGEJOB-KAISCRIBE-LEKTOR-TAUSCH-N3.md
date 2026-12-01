@@ -1,5 +1,7 @@
 # Tausch auf KaiScribe 3.33.0 (bzw. 3.32.0) nach Abmeldung der Büro-Sitzung
 
+**ERLEDIGT 01.12.2026 17:43 (kaiscribe-tausch-531-jetzt): Tausch auf 3.33.12** (sha 7c37b972…6292), lektor.json AUS, Wächter 3.33.12 läuft. `BERICHT-KAISCRIBE-TAUSCH-531-JETZT.md`; Kontrolle: `FOLGEJOB-KAISCRIBE-TAUSCH-531-KONTROLLE.md`. Nicht noch einmal tauschen.
+
 Vorgeschichte: `BERICHT-KAISCRIBE-LEKTOR-EINSPIELEN-TAUSCH-N2.md`. Voraussetzung: Peter hat die Sitzung `cas` am Büro-PC abgemeldet (Kanban #531, Karte Peter vorort); prüfen per query user / keine KaiScribe-Prozesse.
 
 **Nachtrag 4 01.12.2026 (sm-waechter-nicht-eingefuegt-n1): Ziel möglichst 3.33.12** (= 3.33.11 Senf-Struktur + SM-Wächter fügt
