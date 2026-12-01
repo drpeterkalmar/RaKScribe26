@@ -2,10 +2,10 @@
 
 Vorgeschichte: `BERICHT-KAISCRIBE-LEKTOR-EINSPIELEN-TAUSCH-N2.md`. Voraussetzung: Peter hat die Sitzung `cas` am Büro-PC abgemeldet (Kanban #531, Karte Peter vorort); prüfen per query user / keine KaiScribe-Prozesse.
 
-**Nachtrag 4 01.12.2026 (sm-waechter-nicht-eingefuegt-n1): Ziel möglichst @@VERSION@@** (= 3.33.11 Senf-Struktur + SM-Wächter fügt
-öfter wirklich ein, `BERICHT-SM-WAECHTER-NICHT-EINGEFUEGT-N1.md`). Ist @@VERSION@@ vor dem Tauschabend als Release gebaut und am 451898
-abgenommen (`FOLGEJOB-KAISCRIBE-SENF-JE-UNTERSUCHUNG-N1-EINSPIELEN.md`, Punkte 2.a–2.h), dann direkt auf @@VERSION@@ tauschen
-(`-Tag @@VERSION@@ -Sha <aus dem Release>`). Sonst wie Nachtrag 3 auf 3.33.10, und @@VERSION@@ kommt als nächster eigener Tausch. Nur EINMAL je Abend.
+**Nachtrag 4 01.12.2026 (sm-waechter-nicht-eingefuegt-n1): Ziel möglichst 3.33.12** (= 3.33.11 Senf-Struktur + SM-Wächter fügt
+öfter wirklich ein, `BERICHT-SM-WAECHTER-NICHT-EINGEFUEGT-N1.md`). Ist 3.33.12 vor dem Tauschabend als Release gebaut und am 451898
+abgenommen (`FOLGEJOB-KAISCRIBE-SENF-JE-UNTERSUCHUNG-N1-EINSPIELEN.md`, Punkte 2.a–2.h), dann direkt auf 3.33.12 tauschen
+(`-Tag 3.33.12 -Sha <aus dem Release>`). Sonst wie Nachtrag 3 auf 3.33.10, und 3.33.12 kommt als nächster eigener Tausch. Nur EINMAL je Abend.
 Nach dem Tausch: im Log `Versuch n/10` und, falls ein Einfügen wiederholt wurde, `eingefügt (beim n. Einfügen)` bzw. der Grund
 eines Fehlschlags (`Zwischenablage belegt von …` / `Feld schreibgeschützt`). Diese Zahlen kommen in den Bericht.
 

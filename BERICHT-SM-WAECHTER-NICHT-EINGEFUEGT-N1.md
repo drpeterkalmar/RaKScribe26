@@ -1,8 +1,8 @@
-# sm-waechter-nicht-eingefuegt-n1 – Senf öfter wirklich ins SpeechMagic (KaiScribe @@VERSION@@)
+# sm-waechter-nicht-eingefuegt-n1 – Senf öfter wirklich ins SpeechMagic (KaiScribe 3.33.12)
 
 ## Abschluss
 Ursache: Das Einfügen verpufft zufällig, etwa bei jedem zweiten ersten Versuch (Zwischenablage kurz belegt, noch nicht live belegt). Am Inhalt und an der Pause lag es nicht. Heute: 33 Diktate sofort drin, 25 erst beim 2. bis 4. Versuch, 5 aufgegeben.
-Version: KaiScribe @@VERSION@@. Bis zu 4 sofortige Wiederholungen, dann bis zu 10 Versuche über etwa 5 min. Nachkontrolle nach 10 und 30 s, neu eingefügt nur wenn SpeechMagic neu geladen hat. Der Grund jedes Fehlschlags steht im Log.
+Version: KaiScribe 3.33.12. Bis zu 4 sofortige Wiederholungen, dann bis zu 10 Versuche über etwa 5 min. Nachkontrolle nach 10 und 30 s, neu eingefügt nur wenn SpeechMagic neu geladen hat. Der Grund jedes Fehlschlags steht im Log.
 Live: nein. Kommt mit dem Tausch #531 am Abend, wenn bis dahin gebaut und abgenommen.
 
 ## Befund (Log X:\KaiScribe\Programm\rakscribe.log, nur [SM]-Zeilen 01.12., über den VM-Task „RaK Diag Senf“)
@@ -19,7 +19,7 @@ Live: nein. Kommt mit dem Tausch #531 am Abend, wenn bis dahin gebaut und abgeno
   (Gutachten 05.10.). Das wurde schon für Strg+V ins RIS behoben, für den SM-Wächter fehlte es.
   Möglich ist auch ein kurz schreibgeschütztes Feld. Live prüfen ließ sich beides heute nicht: Am Büro-PC war kein SpeechMagic-Fenster
   offen, und an die Arzt-PCs kommen wir nicht heran.
-  Deshalb schreibt der Wächter ab @@VERSION@@ bei jedem Fehlschlag den Grund ins Log: „Zwischenablage belegt von <exe>“, „Feld
+  Deshalb schreibt der Wächter ab 3.33.12 bei jedem Fehlschlag den Grund ins Log: „Zwischenablage belegt von <exe>“, „Feld
   schreibgeschützt“ oder „4× ohne Wirkung, Zwischenablage frei, Feld beschreibbar“. Wird er trotzdem nach dem 2. bis 4. Einfügen fertig,
   steht im Log „eingefügt (beim n. Einfügen)“. Das ist der Beleg für die Zwischenablage.
 
@@ -53,7 +53,7 @@ Alte Erwartungen „n/3“ auf `M.VERSUCHE` umgestellt. Mit tkinter-venv sind al
 test_ibl_nur_auffaellig. Die sind auf main genauso rot (Kanban #578).
 
 ## Ausrollen
-Nicht gebaut, nicht eingespielt (Ordi-Zeit; Tausch #531 wartet auf Peters Go). Ziel des Tauschs jetzt @@VERSION@@, falls bis dahin
+Nicht gebaut, nicht eingespielt (Ordi-Zeit; Tausch #531 wartet auf Peters Go). Ziel des Tauschs jetzt 3.33.12, falls bis dahin
 gebaut und abgenommen: Nachtrag 4 in `FOLGEJOB-KAISCRIBE-LEKTOR-TAUSCH-N3.md`, Bau und Abnahme in
 `FOLGEJOB-KAISCRIBE-SENF-JE-UNTERSUCHUNG-N1-EINSPIELEN.md` (Punkt 2.h).
 Arbeitsdateien: `~/cj/work/sm-waechter-nicht-eingefuegt-n1/` (diag_sm.ps1, sm.txt = maskierte [SM]-Zeilen 01.12.).
