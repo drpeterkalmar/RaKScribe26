@@ -1,5 +1,13 @@
 # senf-je-untersuchung-n1-einspielen – KaiScribe 3.33.8 (Senf je Untersuchung, Befund/Ergebnis, Senf-Rahmen, Langtitel) bauen, abnehmen, einspielen
 
+**Stand 01.12.2026 abends (sm-waechter-nicht-eingefuegt-n1):** gebündelt zu **@@VERSION@@** (= 3.33.11 + SM-Wächter: Zwischenablage
+frei abwarten, bis zu 4 sofortige Wiederholungen, 10 Versuche mit wachsendem Abstand, Nachkontrolle nach 10/30 s; Bericht
+`BERICHT-SM-WAECHTER-NICHT-EINGEFUEGT-N1.md`). Überall unten gilt @@VERSION@@ statt 3.33.11. Möglichst schon als Ziel von Tausch #531
+(Nachtrag 4 in `FOLGEJOB-KAISCRIBE-LEKTOR-TAUSCH-N3.md`), dann gibt es nur einen Tausch.
+Zusätzliche Abnahme (2.h) am 451898: ein Diktat mit Senf öffnen. Im Log steht `Versuch 1/10 … eingefügt` und
+`Kontrolle nach 3 s – steht drin`, nach 10 s und 30 s je `Kontrolle nach … – steht drin`. Dann das Diktat schließen, ohne zu
+speichern, und neu öffnen: nichts doppelt. Senf von Hand löschen und weiterschreiben: nach 10/30 s „nichts nachgelegt“.
+
 **Stand 01.12.2026 (senf-struktur-aufraeumen-n1, Anlass RH 109):** gebündelt zu **3.33.11** (= 3.33.10 + Senf-Struktur). Überall
 unten gilt 3.33.11 statt 3.33.8/3.33.10; nach Tausch #531 (Ziel 3.33.10) als EIN eigener Tausch. Neu in 3.33.11 (Bericht
 `BERICHT-SENF-STRUKTUR-AUFRAEUMEN-N1.md`, Gate `tests/offline/test_senf_struktur.py`): Leerzeile zwischen den Blöcken, Sammelblock

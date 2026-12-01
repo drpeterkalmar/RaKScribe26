@@ -450,8 +450,8 @@ check("Ruhe: Feld lädt 1,5 s nach dem Öffnen nach → genau EIN Einfügen, ers
       len(api.einfuege_aufrufe) == 1 and t.startswith("Diktat vom Arzt.") and all(z in t for z in SENF_Z), (zeiten, t, logs))
 check("… frühestens 2 s nach dem Öffnen und ≥ 1 s nach dem Laden (zwei gleiche Lesungen)",
       zeiten and zeiten[0] >= max(M.RUHE_ALTER_S, 1.5 + M.RUHE_GLEICH_S), zeiten)
-check("… Log „Versuch 1/3 … eingefügt“ und „Kontrolle nach 3 s – steht drin“",
-      any("Versuch 1/3" in l and "eingefügt" in l for l in logs) and any("Kontrolle nach 3 s – steht drin" in l for l in logs),
+check("… Log „Versuch 1/N … eingefügt“ und „Kontrolle nach 3 s – steht drin“",
+      any(f"Versuch 1/{M.VERSUCHE}" in l and "eingefügt" in l for l in logs) and any("Kontrolle nach 3 s – steht drin" in l for l in logs),
       logs)
 # Ruhe gilt für jedes Einfügen: solange sich der Text ändert (Arzt tippt), wird nicht eingefügt
 w, api, uhr, logs, warn, box = neu_laedt()
@@ -472,12 +472,12 @@ takte(w, uhr, 1)
 oeffnen_l(api, uhr)
 takte(w, uhr, 6)
 check("Fehlschlag sofort: Merker zurückgenommen (kein „senf“ gemerkt)", "senf" not in w.merker.lesen(NR)["eingefuegt"]
-      and any("Versuch 1/3" in l and "NICHT eingefügt (nicht im Text)" in l and "nächster in 2 s" in l for l in logs), logs)
+      and any(f"Versuch 1/{M.VERSUCHE}" in l and "NICHT eingefügt (nicht im Text)" in l and "nächster in 2 s" in l for l in logs), logs)
 takte(w, uhr, 12)
 t = api.texte["E100"]
-check("… Versuch 2/3 eingefügt, Senf genau einmal, Merker „senf“ wieder gesetzt",
+check("… Versuch 2/N eingefügt, Senf genau einmal, Merker „senf“ wieder gesetzt",
       len(api.einfuege_aufrufe) == 2 and t.count(SENF_Z[0]) == 1 and "senf" in w.merker.lesen(NR)["eingefuegt"]
-      and any("Versuch 2/3" in l and "eingefügt" in l and "NICHT" not in l for l in logs), (t, logs))
+      and any(f"Versuch 2/{M.VERSUCHE}" in l and "eingefügt" in l and "NICHT" not in l for l in logs), (t, logs))
 # Nachtrag 10:49 (a): eingefügt, Prüfung bestanden, 1 s später von SpeechMagic überschrieben → Kontrolle nach 3 s
 w, api, uhr, logs, warn, box = neu_laedt(schlucken=1, sofort=False)
 takte(w, uhr, 1)
@@ -488,7 +488,7 @@ takte(w, uhr, 20)
 t = api.texte["E100"]
 check("Nachkontrolle: sofort drin, 1 s später überschrieben → nach 3 s erkannt, wiederholt, am Ende genau einmal drin",
       n1 == 1 and len(api.einfuege_aufrufe) == 2 and t.count(SENF_Z[0]) == 1
-      and any("Kontrolle nach 3 s – 3 Zeile(n) nicht mehr im Text – Versuch 1/3" in l for l in logs), (t, logs))
+      and any(f"Kontrolle nach 3 s – 3 Zeile(n) nicht mehr im Text – Versuch 1/{M.VERSUCHE}" in l for l in logs), (t, logs))
 # Arzt bearbeitet in den 3 s (übernimmt = Marken weg) → zählt als da, kein zweites Einfügen
 w, api, uhr, logs, warn, box = neu_laedt()
 takte(w, uhr, 1)
@@ -501,12 +501,12 @@ check("Nachkontrolle: Marken in den 3 s übernommen → steht drin, nichts doppe
 
 # 3. alle 3 Versuche scheitern → aufgegeben; nächstes Öffnen desselben Diktats → erneut, einmal
 gem = tempfile.mkdtemp()
-w, api, uhr, logs, warn, box = neu_laedt(schlucken=5, ordner=gem)
+w, api, uhr, logs, warn, box = neu_laedt(schlucken=M.VERSUCHE + 2, ordner=gem)
 takte(w, uhr, 1)
 oeffnen_l(api, uhr)
-takte(w, uhr, 40)
-check("3 Fehlschläge → genau 3 Versuche, „Versuch 3/3, aufgegeben; beim nächsten Öffnen erneut“, Merker ohne senf",
-      len(api.einfuege_aufrufe) == 3 and any("Versuch 3/3, aufgegeben" in l for l in logs)
+takte(w, uhr, 900)
+check("alle Fehlschläge → genau VERSUCHE Versuche, „Versuch N/N, aufgegeben; beim nächsten Öffnen erneut“, Merker ohne senf",
+      len(api.einfuege_aufrufe) == M.VERSUCHE and any(f"Versuch {M.VERSUCHE}/{M.VERSUCHE}, aufgegeben" in l for l in logs)
       and "senf" not in w.merker.lesen(NR)["eingefuegt"], (len(api.einfuege_aufrufe), logs))
 schliessen(api)
 takte(w, uhr, 2)
@@ -516,7 +516,7 @@ uhr.t += 120
 oeffnen_l(api, uhr, hwnd=101, pid=8, text=api.texte["E100"])
 takte(w, uhr, 20)
 check("Wiederöffnen nach Fehlschlag → Senf jetzt eingefügt, genau einmal",
-      len(api.einfuege_aufrufe) == 4 and api.texte["E101"].count(SENF_Z[0]) == 1, (api.einfuege_aufrufe[-1:], logs[-4:]))
+      len(api.einfuege_aufrufe) == M.VERSUCHE + 1 and api.texte["E101"].count(SENF_Z[0]) == 1, (api.einfuege_aufrufe[-1:], logs[-4:]))
 api.texte["E101"] = M.ohne_marken(api.texte["E101"]).split("Gelenkerguss")[0]     # Arzt löscht den Senf
 takte(w, uhr, 3)
 schliessen(api, 101)
@@ -524,7 +524,7 @@ takte(w, uhr, 2)
 uhr.t += 120
 oeffnen_l(api, uhr, hwnd=102, pid=9, text=api.texte["E101"])
 takte(w, uhr, 20)
-check("… danach übernommen/gelöscht und wieder geöffnet → nichts doppelt", len(api.einfuege_aufrufe) == 4, logs[-3:])
+check("… danach übernommen/gelöscht und wieder geöffnet → nichts doppelt", len(api.einfuege_aufrufe) == M.VERSUCHE + 1, logs[-3:])
 
 # 4. Nachtrag 10:49 (b), RH 58: eingefügt + Kontrolle bestanden, geschlossen mit Marke, SpeechMagic hat es nicht gespeichert
 w, api, uhr, logs, warn, box = neu_laedt(lade_s=0.2)
@@ -829,7 +829,7 @@ lauf(w, api, uhr, 30, sprache=lambda t: 0.0)
 t = api.texte["E100"]
 check("RH 58 bei SpeechMagic-Mikrofon „aktiv“: überschrieben → Kontrolle, erneut in der Pause, am Ende genau einmal",
       len(api.einfuege_aufrufe) == 2 and t.count(SENF_Z[0]) == 1
-      and any("nicht mehr im Text – Versuch 1/3" in l for l in logs), (t, logs))
+      and any(f"nicht mehr im Text – Versuch 1/{M.VERSUCHE}" in l for l in logs), (t, logs))
 # … während des Wiederholungs-Abstands wird gesprochen → zweiter Versuch erst in der nächsten Pause
 w, _, uhr, logs, warn, box = neu_waechter(cfg=cfg_s, senf=SENF)
 api = Laedt(uhr, schlucken=1, sofort=False)
@@ -1054,6 +1054,7 @@ check("Win32: Zwischenablage danach wie vorher (Text + eigenes Format), Zwischen
       clip.daten == {13: "Arzt-Text", 49999: b"Format des Arztes"} and not clip.offen, clip.daten)
 check("Win32: Reihenfolge Markierung lesen → ans Ende → WM_PASTE → Markierung zurück",
       [g[0] for g in gesendet] == [0x00B0, 0x00B1, 0x0302, 0x00B1], gesendet)
+check("Win32: Text nicht lesbar → genau EIN WM_PASTE (nie doppelt)", sum(g[0] == 0x0302 for g in gesendet) == 1, gesendet)
 
 
 def sende_haengt(h, msg, wp=0, lp=0, frist=2000):
@@ -1281,6 +1282,158 @@ check("KaiScribe-Fenster startet den Wächter, Warnung über Warteschlange (nie 
 check("EXE-Bau nimmt das Modul mit", "--hidden-import=sm_einfuegen" in (ROOT / ".github/workflows/build-exe.yml").read_text())
 check("Senf im KaiScribe-Diktatweg bleibt unberührt: senf_anzeige wird hier nur gelesen, nicht geändert",
       "Der Senf landet NIE von selbst in Befund" in (ROOT / "source_code/senf_anzeige.py").read_text(encoding="utf-8"))
+
+# ───────────── Teil 5: sm-waechter-nicht-eingefuegt-n1 (01.12.2026) – Paste verpufft, mehr Versuche, 10/30 s ─────────────
+check("Abstände wachsen: 2, 4, 8, 15, 30, 60, dann 60 s; ≥ 8 Versuche, zusammen ≥ 4 min",
+      [M.versuch_abstand(n) for n in range(1, 9)] == [2, 4, 8, 15, 30, 60, 60, 60] and M.VERSUCHE >= 8
+      and sum(M.versuch_abstand(n) for n in range(1, M.VERSUCHE)) >= 240)
+
+# a) erste 4 Versuche verpuffen (wie RH 039/120/121/159/168 am 01.12.) → 5. Versuch klappt, genau einmal drin
+w, api, uhr, logs, warn, box = neu_laedt(schlucken=4)
+takte(w, uhr, 1)
+oeffnen_l(api, uhr)
+takte(w, uhr, 200)
+t = api.texte["E100"]
+check("4 Fehlschläge → wachsender Abstand (2/4/8/15 s), 5. Versuch eingefügt, Senf genau einmal",
+      len(api.einfuege_aufrufe) == 5 and t.count(SENF_Z[1]) == 1
+      and [re.search(r"nächster in (\d+) s", l).group(1) for l in logs if "nächster in" in l] == ["2", "4", "8", "15"]
+      and any("Versuch 5/" in l and "eingefügt" in l and "NICHT" not in l for l in logs), (t, logs))
+
+# b) Nachkontrolle 10 s: SpeechMagic lädt nach bestandener 3-s-Kontrolle neu (Text wie vorher) → erneut, genau einmal
+w, api, uhr, logs, warn, box = neu_laedt()
+takte(w, uhr, 1)
+oeffnen_l(api, uhr, text="Diktat vom Arzt.\r\n")
+takte(w, uhr, 12)                                         # eingefügt + 3-s-Kontrolle bestanden
+n1 = len(api.einfuege_aufrufe)
+api.texte["E100"] = "Diktat vom Arzt.\r\n"                 # SpeechMagic lädt den gespeicherten Stand
+takte(w, uhr, 30)
+t = api.texte["E100"]
+check("10 s: Senf weg, Text wie vor dem Einfügen → „SpeechMagic hat neu geladen“, erneut eingefügt, genau einmal",
+      n1 == 1 and len(api.einfuege_aufrufe) == 2 and t.count(SENF_Z[1]) == 1
+      and any("Kontrolle nach 10 s – Senf weg, Text wie vor dem Einfügen" in l for l in logs)
+      and "senf" in w.merker.lesen(NR)["eingefuegt"], (t, logs))
+takte(w, uhr, 80)
+check("… danach Nachkontrollen 10/30 s „steht drin“, kein drittes Einfügen",
+      len(api.einfuege_aufrufe) == 2 and any("Kontrolle nach 30 s – steht drin" in l for l in logs), logs[-4:])
+# 30 s: neu geladen erst nach der 10-s-Kontrolle
+w, api, uhr, logs, warn, box = neu_laedt()
+takte(w, uhr, 1)
+oeffnen_l(api, uhr, text="Diktat vom Arzt.\r\n")
+takte(w, uhr, 30)                                         # 15 s: 3-s- und 10-s-Kontrolle bestanden
+api.texte["E100"] = "Diktat vom Arzt.\r\n"
+takte(w, uhr, 40)
+check("30 s: erst dann neu geladen → erneut eingefügt, genau einmal",
+      len(api.einfuege_aufrufe) == 2 and api.texte["E100"].count(SENF_Z[1]) == 1
+      and any("Kontrolle nach 30 s – Senf weg, Text wie vor dem Einfügen" in l for l in logs), logs[-5:])
+
+# c) Arzt löscht den Senf selbst (Text sonst verändert) bzw. bearbeitet ihn → nie nachlegen
+w, api, uhr, logs, warn, box = neu_laedt()
+takte(w, uhr, 1)
+oeffnen_l(api, uhr, text="Diktat vom Arzt.\r\n")
+takte(w, uhr, 12)
+api.texte["E100"] = "Diktat vom Arzt.\r\nSelbst ergänzt.\r\n"
+takte(w, uhr, 80)
+check("Arzt löscht den Senf und schreibt weiter → „vom Arzt gelöscht?“, nichts nachgelegt",
+      len(api.einfuege_aufrufe) == 1 and any("Diktat sonst verändert" in l for l in logs), logs[-3:])
+w, api, uhr, logs, warn, box = neu_laedt()
+takte(w, uhr, 1)
+oeffnen_l(api, uhr, text="Diktat vom Arzt.\r\n")
+takte(w, uhr, 12)
+api.texte["E100"] = api.texte["E100"].replace(SENF_Z[2] + "\n", "")      # eine Zeile gestrichen
+takte(w, uhr, 80)
+check("Arzt streicht nur einen Teil → „bearbeitet“, nichts nachgelegt", len(api.einfuege_aufrufe) == 1
+      and any("Senf bearbeitet" in l for l in logs), logs[-3:])
+w, api, uhr, logs, warn, box = neu_laedt()
+takte(w, uhr, 1)
+oeffnen_l(api, uhr, text="Diktat vom Arzt.\r\n")
+takte(w, uhr, 12)
+w.uebernehmen_anfordern()                                 # Übernehmen (Rahmen weg) zählt als „steht drin“
+takte(w, uhr, 80)
+check("Übernehmen vor der 10-s-Kontrolle → steht drin, nichts doppelt", len(api.einfuege_aufrufe) == 1
+      and sum("steht drin" in l for l in logs) == 3, logs[-4:])
+
+# d) Feld schreibgeschützt → zählt nicht als Versuch, einmal geloggt, später eingefügt
+class Gesperrt(Laedt):
+    def __init__(self, uhr, gesperrt_n=0, **kw):
+        super().__init__(uhr, **kw)
+        self.gesperrt_n = gesperrt_n
+
+    def einfuegen(self, edit, text):
+        if self.gesperrt_n > 0:
+            self.gesperrt_n -= 1
+            return False, M.GRUND_GESPERRT
+        return super().einfuegen(edit, text)
+
+
+w, api, uhr, logs, warn, box = neu_waechter(cfg=cfg_s, senf=SENF)
+api = Gesperrt(uhr, gesperrt_n=M.VERSUCHE + 3)
+w.api = api
+takte(w, uhr, 1)
+oeffnen_l(api, uhr)
+takte(w, uhr, 120)
+t = api.texte["E100"]
+check("Feld gesperrt (VERSUCHE+3 mal) → kein „aufgegeben“, danach Versuch 1 eingefügt, Hinweis nur einmal",
+      t.count(SENF_Z[1]) == 1 and not any("aufgegeben" in l for l in logs)
+      and sum(M.GRUND_GESPERRT in l for l in logs) == 1 and any("Versuch 1/" in l and "eingefügt" in l for l in logs),
+      (t, logs[-6:]))
+
+# e) Win32: WM_PASTE verpufft (Zwischenablage kurz von einem anderen Programm belegt) → im selben Versuch wiederholen
+class FeldW:
+    def __init__(self, text="Diktat.", verpufft=0, gesperrt=False):
+        self.text, self.sel, self.verpufft, self.gesperrt, self.pastes = text, (3, 5), verpufft, gesperrt, 0
+
+    def sende(self, h, msg, wp=0, lp=0, frist=2000):
+        if msg == 0x00B0:
+            return self.sel[0] | (self.sel[1] << 16)
+        if msg == 0x00B1:
+            self.sel = (min(wp, len(self.text)), min(lp, len(self.text)))
+        if msg == 0x0302:
+            self.pastes += 1
+            if self.gesperrt:
+                pass                                       # schreibgeschützt: Paste ohne Wirkung
+            elif self.verpufft > 0:
+                self.verpufft -= 1                         # Paste ohne Wirkung (Ablage belegt)
+            else:
+                a, e = self.sel
+                self.text = self.text[:a] + clip.daten[13] + self.text[e:]
+        return 0
+
+
+def win_mit(f, folge=None):
+    wx = object.__new__(M.Win32)
+    wx._sende, wx.text, wx._schlaf = f.sende, (lambda edit: f.text), (lambda s: None)
+    wx._schreibgeschuetzt = lambda edit: f.gesperrt
+    wx._ablage_halter = lambda: "cbdhsvc.exe"
+    wx._ablage_folge = folge or (lambda: None)
+    return wx
+
+
+sys.modules["win32clipboard"] = clip
+clip.daten = {13: "Arzt-Text"}
+f = FeldW(verpufft=2)
+wx = win_mit(f)
+ok, grund = wx.einfuegen(42, "\r\nSenf")
+check("Win32: 2× verpufft → 3. WM_PASTE wirkt, Text genau einmal, Hinweis „beim 3. Einfügen“, Ablage + Markierung zurück",
+      ok and f.text == "Diktat.\r\nSenf" and f.pastes == 3 and wx.hinweis == "beim 3. Einfügen"
+      and clip.daten == {13: "Arzt-Text"} and f.sel == (3, 5) and not clip.offen, (ok, grund, f.text, wx.hinweis))
+f = FeldW(verpufft=99)
+wx = win_mit(f)
+ok, grund = wx.einfuegen(42, "\r\nSenf")
+check("Win32: immer verpufft → (False, „4× ohne Wirkung, Zwischenablage frei, …“), Text unverändert, Ablage zurück",
+      not ok and grund.startswith(f"{1 + len(M.PASTE_WIEDERHOLEN_S)}× ohne Wirkung") and f.text == "Diktat."
+      and clip.daten == {13: "Arzt-Text"}, (ok, grund, f.text))
+f = FeldW(gesperrt=True)
+wx = win_mit(f)
+ok, grund = wx.einfuegen(42, "\r\nSenf")
+check("Win32: Feld schreibgeschützt → ein WM_PASTE ohne Wirkung, dann Grund „Feld schreibgeschützt“, Ablage zurück",
+      (ok, grund) == (False, M.GRUND_GESPERRT) and f.pastes == 1 and f.text == "Diktat."
+      and clip.daten == {13: "Arzt-Text"}, (ok, grund, f.pastes))
+zaehler = iter([5, 6, 7, 7, 7, 7, 7, 7])                    # nach dem Setzen hat jemand die Ablage neu belegt
+f = FeldW(verpufft=1)
+wx = win_mit(f, folge=lambda: next(zaehler))
+ok, grund = wx.einfuegen(42, "\r\nSenf")
+check("Win32: Zwischenablage zwischendurch ersetzt → unser Text neu gesetzt, eingefügt, Hinweis nennt es",
+      ok and f.text == "Diktat.\r\nSenf" and "ersetzt" in wx.hinweis, (ok, grund, f.text, wx.hinweis))
 
 print(f"\n{'ALLE GRÜN' if not fails else f'{fails} FEHLER'}")
 sys.exit(1 if fails else 0)

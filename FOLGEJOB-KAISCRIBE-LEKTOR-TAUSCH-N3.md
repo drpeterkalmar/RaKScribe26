@@ -2,6 +2,13 @@
 
 Vorgeschichte: `BERICHT-KAISCRIBE-LEKTOR-EINSPIELEN-TAUSCH-N2.md`. Voraussetzung: Peter hat die Sitzung `cas` am Büro-PC abgemeldet (Kanban #531, Karte Peter vorort); prüfen per query user / keine KaiScribe-Prozesse.
 
+**Nachtrag 4 01.12.2026 (sm-waechter-nicht-eingefuegt-n1): Ziel möglichst @@VERSION@@** (= 3.33.11 Senf-Struktur + SM-Wächter fügt
+öfter wirklich ein, `BERICHT-SM-WAECHTER-NICHT-EINGEFUEGT-N1.md`). Ist @@VERSION@@ vor dem Tauschabend als Release gebaut und am 451898
+abgenommen (`FOLGEJOB-KAISCRIBE-SENF-JE-UNTERSUCHUNG-N1-EINSPIELEN.md`, Punkte 2.a–2.h), dann direkt auf @@VERSION@@ tauschen
+(`-Tag @@VERSION@@ -Sha <aus dem Release>`). Sonst wie Nachtrag 3 auf 3.33.10, und @@VERSION@@ kommt als nächster eigener Tausch. Nur EINMAL je Abend.
+Nach dem Tausch: im Log `Versuch n/10` und, falls ein Einfügen wiederholt wurde, `eingefügt (beim n. Einfügen)` bzw. der Grund
+eines Fehlschlags (`Zwischenablage belegt von …` / `Feld schreibgeschützt`). Diese Zahlen kommen in den Bericht.
+
 **Nachtrag 3 30.11.2026 23:30 (kaiscribe-nummern-zeller-n1-abnahme): Ziel ist jetzt 3.33.10** (Release, latest; enthält 3.33.5 + Ergebnis lückenlos + Unklar-Gate): `-Tag 3.33.10 -Sha 0b4e504cc2024ae803e47b4f2a659f813fd7705b8949f1cd395e28c0105c58a7` (56.695.443 B; liegt geprüft in W\v3.33.10). Abnahme 451898 grün (N1 rg/kp, N2, N3; BERICHT-KAISCRIBE-NUMMERN-ZELLER-N1.md). Ablauf sonst wie Nachtrag 2 (Go #531). Nur EINMAL tauschen, direkt auf 3.33.10.
 
 **Nachtrag 2 29.11.2026 21:00 (kai-sonntag-kaiscribe-n2): Ziel ist jetzt 3.33.5** (Release, latest; enthält 3.33.0–3.33.4):

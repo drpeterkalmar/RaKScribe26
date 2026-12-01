@@ -46,7 +46,13 @@ Rahmen „————Senf————“ … „————Senf Ende———�
 Aufgaben der Marke: Übernehmen löscht genau die zwei Rahmenzeilen, Warnung beim Schließen, Wiedererkennen; später
 nachkommende Senf-Zeilen kommen VOR die Endzeile (Win32.einfuegen_vor), nie ein zweiter Rahmen. „[SENF]“ (Altformat)
 wird weiter erkannt und übernommen.
-Tests: tests/offline/test_sm_einfuegen.py, test_senf_je_untersuchung.py
+sm-waechter-nicht-eingefuegt-n1 (01.12.2026): „NICHT eingefügt (nicht im Text)“ bei ruhigem Feld war zufällig je
+Versuch (Inhalt egal, derselbe Text klappte 2–10 s später) → Win32.einfuegen wartet auf eine freie Zwischenablage,
+prüft die Wirkung am Fenstertext und schickt WM_PASTE bis zu 4× (Grund im Log: belegt von <exe> / schreibgeschützt /
+ohne Wirkung); schreibgeschütztes Feld zählt nicht als Versuch. Bis zu VERSUCHE Versuche mit wachsendem Abstand;
+Nachkontrolle auch nach 10 s und 30 s – ist der Senf dann ganz weg und der Text wieder genau wie vor dem Einfügen
+(SpeechMagic hat neu geladen), kommt er erneut; sonst (Arzt hat bearbeitet/gelöscht) nie.
+Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py
 """
 import json
 import os
@@ -93,8 +99,19 @@ PEGEL_LUECKE_S = 1.5        # länger keine Messung (z. B. während der Kontroll
 PEGEL_PROBEN = 8            # je Takt so viele Peak-Lesungen …
 PEGEL_ABSTAND_S = 0.02      # … im Abstand von 20 ms (Sprache zwischen zwei Silben nicht „überhören“)
 KONTROLLE_S = 3.0           # nach dem Einfügen so viel später erneut lesen; fehlt es dann → wie Fehlschlag
-VERSUCHE = 3                # je Öffnen höchstens so viele Versuche …
-VERSUCH_ABSTAND_S = 2.0     # … im Abstand von 2 s; danach beim nächsten Öffnen desselben Diktats erneut
+# sm-waechter-nicht-eingefuegt-n1 (01.12.2026: 58 Diktate „steht drin“, 5–11 „Versuch 3/3, aufgegeben“; jeder 2. erste
+# Versuch „NICHT eingefügt (nicht im Text)“ bei ruhigem Feld, derselbe Text klappt Sekunden später): mehr Versuche mit
+# wachsendem Abstand, solange das Diktat offen ist (≈ 5 min), und Nachkontrollen nach 10 s und 30 s.
+VERSUCHE = 10               # je Öffnen höchstens so viele Versuche …
+VERSUCH_ABSTAENDE_S = (2, 4, 8, 15, 30, 60)   # … Abstand nach Versuch n (danach immer der letzte); dann nächstes Öffnen
+VERSUCH_ABSTAND_S = VERSUCH_ABSTAENDE_S[0]
+NACHKONTROLLEN_S = (10.0, 30.0)   # nach bestandener 3-s-Kontrolle noch einmal lesen (SpeechMagic lädt neu)
+# Win32-Einfügen: WM_PASTE verpufft still, wenn ein anderes Programm (Zwischenablage-Verlauf, RIS, Fernwartung …) die
+# Zwischenablage gerade offen hält – genau nach unserem Setzen lesen die Zuhörer sie. Darum: warten, bis sie frei ist,
+# Wirkung am Fenstertext prüfen, kurz wiederholen.
+PASTE_WIEDERHOLEN_S = (0.15, 0.3, 0.6)   # Wartezeiten vor dem 2./3./4. WM_PASTE im selben Versuch
+ABLAGE_FREI_S = 0.3         # so lange höchstens warten, bis die Zwischenablage frei ist
+GRUND_GESPERRT = "Feld schreibgeschützt"
 IBL_NACHLADEN_S = 20
 IBL_MAX_S = 30 * 60         # IB-Lab-Ergebnisse höchstens so lange nach dem Öffnen nachreichen
 SCHALTER_S = 30             # Freigabe-/Notschalter-Datei so oft prüfen
@@ -563,10 +580,14 @@ class Sitzung:
         self.edit = None
         self.text_seit = None                   # Zeit der ERSTEN Lesung des aktuellen Textstands (Ruhe-Prüfung)
         self.ruhe_gemeldet = False
+        self.gemeldet_dauer = set()             # nur einmal je Diktat geloggte Hinweise (z. B. Feld gesperrt)
         self.versuch = 0                        # Einfüge-Versuche seit dem letzten bestätigten Einfügen (≤ VERSUCHE)
         self.versuch_naechst = 0.0
         self.aufgegeben = False                 # VERSUCHE erreicht → in dieser Sitzung nichts mehr (nächstes Öffnen erneut)
         self.kontrolle = None                   # (Zeit, Zeilen, Schlüssel, Rücknahme-Stand) des letzten Einfügens
+        self.nachkontrollen = []                # [{zeiten, zeilen, schluessel, stand, vorher}] nach bestandener 3-s-Kontrolle
+        self.kontrolle_vorher = None            # Fenstertext unmittelbar VOR dem letzten Einfügen (Neu-geladen-Erkennung)
+        self.kontrolle_t0 = 0.0                 # Zeit des letzten Einfügens
         self.wieder_pruefen = False             # Wiederöffnen nach „Marke stand noch drin“: Senf fehlt → erneut einfügen
 
     def text_neu(self, t, jetzt):
@@ -579,6 +600,15 @@ class Sitzung:
         """Fenster ≥ RUHE_ALTER_S alt UND Textfeld seit ≥ RUHE_GLEICH_S unverändert (Lesungen gleich)."""
         return (self.text_seit is not None and jetzt - self.t0 >= RUHE_ALTER_S
                 and self.text_zeit - self.text_seit >= RUHE_GLEICH_S)
+
+
+def versuch_abstand(n):
+    """Wartezeit nach dem n-ten gescheiterten Versuch (wachsend, danach gleichbleibend)."""
+    return float(VERSUCH_ABSTAENDE_S[max(0, min(n, len(VERSUCH_ABSTAENDE_S)) - 1)])
+
+
+def _norm_text(t):
+    return str(t or "").replace("\r\n", "\n").replace("\r", "\n")
 
 
 class Waechter:
@@ -789,6 +819,8 @@ class Waechter:
                 s.text_neu(t, jetzt)
         if s.kontrolle is not None and jetzt >= s.kontrolle[0]:
             self._kontrollieren(s, jetzt)
+        if s.nachkontrollen:
+            self._nachkontrollieren(s, jetzt)
         # Senf
         if not s.senf_fertig and not s.senf_offen and jetzt >= s.senf_naechst:
             s.senf_naechst = jetzt + _senf.NACHLADEN_S
@@ -942,8 +974,9 @@ class Waechter:
             s.aufgegeben = True
             self.log(f"[SM] {s.nr}: {wie} – Versuch {s.versuch}/{VERSUCHE}, aufgegeben; beim nächsten Öffnen erneut")
         else:
-            s.versuch_naechst = jetzt + VERSUCH_ABSTAND_S
-            self.log(f"[SM] {s.nr}: {wie} – Versuch {s.versuch}/{VERSUCHE}, nächster in {VERSUCH_ABSTAND_S:g} s")
+            ab = versuch_abstand(s.versuch)
+            s.versuch_naechst = jetzt + ab
+            self.log(f"[SM] {s.nr}: {wie} – Versuch {s.versuch}/{VERSUCHE}, nächster in {ab:g} s")
 
     def _kontrollieren(self, s, jetzt):
         """≥ KONTROLLE_S nach dem Einfügen: stehen die Zeilen noch drin? Sonst wie Fehlschlag (Wiederholung)."""
@@ -957,6 +990,10 @@ class Waechter:
         if not fehlt:
             self.log(f"[SM] {s.nr}: Kontrolle nach {KONTROLLE_S:g} s – steht drin (Versuch {s.versuch}/{VERSUCHE})")
             s.versuch = 0
+            vorher = s.kontrolle_vorher
+            if vorher is not None:
+                s.nachkontrollen.append({"zeiten": [s.kontrolle_t0 + x for x in NACHKONTROLLEN_S], "zeilen": zeilen,
+                                         "schluessel": schluessel, "stand": stand, "vorher": vorher})
             return
         if len(fehlt) < len(zeilen):
             # nur ein Teil weg → der Arzt hat bearbeitet, SpeechMagic überschreibt immer alles: nicht nachlegen
@@ -967,6 +1004,40 @@ class Waechter:
         self.eingefuegt_n = max(0, self.eingefuegt_n - 1)
         self._fehlschlag(s, jetzt, schluessel, stand,
                          f"Kontrolle nach {KONTROLLE_S:g} s – {len(zeilen)} Zeile(n) nicht mehr im Text")
+
+    def _nachkontrollieren(self, s, jetzt):
+        """10 s / 30 s nach dem Einfügen: steht es noch drin? Ganz weg UND Text wieder genau wie vor dem Einfügen →
+        SpeechMagic hat das Diktat neu geladen → erneut einfügen. Teilweise weg oder Text sonst verändert → der Arzt hat
+        bearbeitet bzw. gelöscht → nie nachlegen."""
+        faellig = [k for k in s.nachkontrollen if k["zeiten"] and jetzt >= k["zeiten"][0] - 1e-6]
+        if not faellig:
+            return
+        t = self.api.text(s.edit)
+        if t is None:
+            return                                  # nicht lesbar → nächster Takt
+        s.text_neu(t, jetzt)
+        for k in faellig:
+            nach_s = NACHKONTROLLEN_S[len(NACHKONTROLLEN_S) - len(k["zeiten"])]
+            k["zeiten"].pop(0)
+            fehlt = neue_zeilen(k["zeilen"], t)
+            if not fehlt:
+                self.log(f"[SM] {s.nr}: Kontrolle nach {nach_s:g} s – steht drin")
+                if not k["zeiten"]:
+                    s.nachkontrollen.remove(k)
+                continue
+            s.nachkontrollen.remove(k)
+            if len(fehlt) < len(k["zeilen"]) or hat_senf(t):
+                self.log(f"[SM] {s.nr}: Kontrolle nach {nach_s:g} s – Senf bearbeitet (teilweise weg) – nichts nachgelegt")
+                continue
+            if _norm_text(t) != _norm_text(k["vorher"]):
+                self.log(f"[SM] {s.nr}: Kontrolle nach {nach_s:g} s – Senf weg, Diktat sonst verändert (vom Arzt "
+                         f"gelöscht?) – nichts nachgelegt")
+                continue
+            self.eingefuegt_n = max(0, self.eingefuegt_n - 1)
+            self._zuruecknehmen(s, k["schluessel"], k["stand"])
+            s.aufgegeben, s.versuch, s.versuch_naechst = False, 0, jetzt
+            self.log(f"[SM] {s.nr}: Kontrolle nach {nach_s:g} s – Senf weg, Text wie vor dem Einfügen (SpeechMagic hat "
+                     f"neu geladen) – füge in der nächsten Pause erneut ein")
 
     def _einfuegen(self, s, jetzt=None):
         jetzt = self.jetzt() if jetzt is None else jetzt
@@ -1025,12 +1096,25 @@ class Waechter:
         if nach is not None:
             s.text_neu(nach, jetzt)
         fehlt = neue_zeilen(neu, nach) if nach is not None else None
+        hinweis = getattr(self.api, "hinweis", "") or ""
         if fehlt == []:
             self.eingefuegt_n += 1
             s.senf_eingefuegt = s.senf_eingefuegt or hatte_senf
             s.kontrolle = (jetzt + KONTROLLE_S, neu, schluessel, stand)
-            self.log(f"[SM] {s.nr}: Versuch {s.versuch}/{VERSUCHE} – {len(neu)} Zeile(n) ({quelle}) eingefügt, "
-                     f"Cursor zurück, Zwischenablage zurück; Kontrolle in {KONTROLLE_S:g} s")
+            s.kontrolle_vorher, s.kontrolle_t0 = text, jetzt
+            self.log(f"[SM] {s.nr}: Versuch {s.versuch}/{VERSUCHE} – {len(neu)} Zeile(n) ({quelle}) eingefügt"
+                     + (f" ({hinweis})" if hinweis else "")
+                     + f", Cursor zurück, Zwischenablage zurück; Kontrolle in {KONTROLLE_S:g} s")
+            return
+        if not ok and str(grund).startswith(GRUND_GESPERRT):
+            # Feld gerade schreibgeschützt (SpeechMagic sperrt es z. B. während der Aufnahme) → zählt nicht als Versuch,
+            # in der nächsten Pause erneut (solange das Diktat offen ist)
+            s.versuch -= 1
+            self._zuruecknehmen(s, schluessel, stand)
+            s.versuch_naechst = jetzt + VERSUCH_ABSTAND_S
+            if "gesperrt" not in s.gemeldet_dauer:
+                s.gemeldet_dauer.add("gesperrt")
+                self.log(f"[SM] {s.nr}: {GRUND_GESPERRT} – zählt nicht als Versuch, nächste Pause erneut")
             return
         wie = f"{len(neu)} Zeile(n) ({quelle}) NICHT eingefügt ({grund or 'nicht im Text'})"
         if fehlt is None:
@@ -1220,26 +1304,119 @@ class Win32:
         ok = self.u.SendMessageTimeoutW(h, msg, wp, lp, 2, frist, self.c.byref(r))
         return (int(r.value) if ok else None)
 
+    # sm-waechter-nicht-eingefuegt-n1: Hilfen gegen das stille Verpuffen von WM_PASTE (alle fehlertolerant: in den
+    # Test-Attrappen fehlen user32/kernel32 → „unbekannt“, Ablauf wie bisher)
+    def _schlaf(self, sek):
+        time.sleep(sek)
+
+    def _schreibgeschuetzt(self, edit):
+        """ES_READONLY am Textfeld gesetzt? → True/False, None = unbekannt."""
+        try:
+            u = self.u
+            u.GetWindowLongW.restype = self.c.c_long
+            u.GetWindowLongW.argtypes = [self.w.HWND, self.c.c_int]
+            return bool(u.GetWindowLongW(edit, -16) & 0x0800)
+        except Exception:
+            return None
+
+    def _exe_von_fenster(self, h):
+        try:
+            p = self.w.DWORD(0)
+            self.u.GetWindowThreadProcessId(h, self.c.byref(p))
+            hp = self.k.OpenProcess(0x1000, False, p.value)
+            if not hp:
+                return f"PID {p.value}"
+            try:
+                buf = self.c.create_unicode_buffer(520)
+                n = self.w.DWORD(520)
+                if self.k.QueryFullProcessImageNameW(hp, 0, buf, self.c.byref(n)):
+                    return os.path.basename(buf.value) or f"PID {p.value}"
+                return f"PID {p.value}"
+            finally:
+                self.k.CloseHandle(hp)
+        except Exception:
+            return None
+
+    def _ablage_halter(self):
+        """Programm, das die Zwischenablage gerade offen hält (GetOpenClipboardWindow) → Name bzw. None."""
+        try:
+            u = self.u
+            u.GetOpenClipboardWindow.restype = self.w.HWND
+            h = u.GetOpenClipboardWindow()
+            return self._exe_von_fenster(h) if h else None
+        except Exception:
+            return None
+
+    def _ablage_folge(self):
+        try:
+            self.u.GetClipboardSequenceNumber.restype = self.w.DWORD
+            return int(self.u.GetClipboardSequenceNumber())
+        except Exception:
+            return None
+
+    def _ablage_frei(self, cb, frist=ABLAGE_FREI_S):
+        """Warten, bis die Zwischenablage frei ist (selbst kurz öffnen/schließen – ändert nichts, keine Meldung an
+        Zuhörer). → (frei, halter): frei False = nach `frist` immer noch belegt (halter = Programmname, falls bekannt)."""
+        n = max(1, int(frist / 0.05))
+        if self._clip_offen(cb, versuche=n):
+            try:
+                cb.CloseClipboard()
+            except Exception:
+                pass
+            return True, None
+        return False, self._ablage_halter()
+
     def einfuegen(self, edit, text):
         """Text ans Ende des Textfelds (WM_PASTE, kein Fokuswechsel); Markierung und Zwischenablage danach wie vorher.
+        sm-waechter-nicht-eingefuegt-n1: vor jedem WM_PASTE warten, bis die Zwischenablage frei ist (sonst verpufft es
+        still), Wirkung am Fenstertext prüfen (Text nicht lesbar → kein zweites WM_PASTE), bis zu 1 + len(PASTE_WIEDERHOLEN_S) Mal. self.hinweis = Wiederholungen.
         → (ok, grund)."""
         import win32clipboard as cb
         EM_GETSEL, EM_SETSEL, WM_PASTE = 0x00B0, 0x00B1, 0x0302
+        self.hinweis = ""
         sel = self._sende(edit, EM_GETSEL)
         if sel is None or sel >= 0xFFFFFFFF or sel < 0:
             return False, "Markierung nicht lesbar"
         a, e = sel & 0xFFFF, (sel >> 16) & 0xFFFF
         alt = self._clip_sichern(cb)
         if alt is None:
-            return False, "Zwischenablage belegt"
+            return False, "Zwischenablage belegt" + (f" von {self._ablage_halter()}" if self._ablage_halter() else "")
         try:
             if not self._clip_text(cb, text):
                 return False, "Zwischenablage belegt"
-            if self._sende(edit, EM_SETSEL, 0x7FFFFFFF, 0x7FFFFFFF) is None:
-                return False, "Ende nicht setzbar"
-            if self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
-                return False, "Fenster antwortet nicht"
-            return True, ""
+            folge = self._ablage_folge()
+            vorher = self.text(edit)
+            halter, ersetzt = None, False
+            for i, warte in enumerate((0.0,) + tuple(PASTE_WIEDERHOLEN_S)):
+                if warte:
+                    self._schlaf(warte)
+                if self._sende(edit, EM_SETSEL, 0x7FFFFFFF, 0x7FFFFFFF) is None:
+                    return False, "Ende nicht setzbar"
+                f2 = self._ablage_folge()
+                if folge is not None and f2 is not None and f2 != folge:
+                    # ein anderes Programm hat die Zwischenablage inzwischen neu belegt → unseren Text erneut setzen
+                    ersetzt = True
+                    if not self._clip_text(cb, text):
+                        return False, "Zwischenablage belegt"
+                    folge = self._ablage_folge()
+                frei, halter = self._ablage_frei(cb)
+                if self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
+                    return False, "Fenster antwortet nicht"
+                # Wirkung am ganzen Text prüfen; nur bei nachweislich UNVERÄNDERTEM Text erneut (nie doppelt)
+                nach = self.text(edit)
+                if vorher is None or nach is None or nach != vorher:
+                    if i:
+                        self.hinweis = f"beim {i + 1}. Einfügen" + (", Zwischenablage war ersetzt" if ersetzt else "")
+                    return True, ""
+                if self._schreibgeschuetzt(edit):
+                    return False, GRUND_GESPERRT     # erst NACH einem wirkungslosen Versuch (nie vorab verweigern)
+            teile = [f"{1 + len(PASTE_WIEDERHOLEN_S)}× ohne Wirkung"]
+            teile.append(f"Zwischenablage belegt von {halter}" if halter else "Zwischenablage frei")
+            if ersetzt:
+                teile.append("Zwischenablage zwischendurch ersetzt")
+            ro = self._schreibgeschuetzt(edit)
+            teile.append("Feld beschreibbar" if ro is False else "Schreibschutz unbekannt")
+            return False, ", ".join(teile)
         finally:
             try:
                 self._sende(edit, EM_SETSEL, a, e)         # Cursor/Markierung des Arztes (vor dem eingefügten Ende)
@@ -1265,6 +1442,7 @@ class Win32:
         if alt is None:
             return False, "Zwischenablage belegt"
         neu_ln = 0
+        self.hinweis = ""
         try:
             if not self._clip_text(cb, text + "\r\n"):
                 return False, "Zwischenablage belegt"
@@ -1276,6 +1454,7 @@ class Win32:
                     return False, "Rahmen-Ende nicht gefunden"
                 pos = max(rt.rfind("\r", 0, i), rt.rfind("\n", 0, i)) + 1
                 ein = norm(text + "\r\n")
+                self._ablage_frei(cb)
                 if self._sende(edit, EM_SETSEL, pos, pos) is None or self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
                     return False, "Fenster antwortet nicht"
                 nach = self.text(edit)
