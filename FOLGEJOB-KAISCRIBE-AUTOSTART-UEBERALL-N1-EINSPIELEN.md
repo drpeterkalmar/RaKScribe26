@@ -1,7 +1,7 @@
 # kaiscribe-autostart-ueberall-n1-einspielen – SM-Wächter überall von selbst: Einspielen + Morgen-Check + Abnahme
 
 Teil 2 von `kaiscribe-autostart-ueberall-n1` (Georg, RaK Senf, 02.12.2026: „Regel: es soll immer überall alles laufen, wenn wir in
-der Früh starten.“). Teil 1 (Bau) ist erledigt: `BERICHT-KAISCRIBE-AUTOSTART-UEBERALL-N1.md`, Version **@VERSION@** in main.
+der Früh starten.“). Teil 1 (Bau) ist erledigt: `BERICHT-KAISCRIBE-AUTOSTART-UEBERALL-N1.md`, Version **3.33.13** in main.
 Repo RaKScribe26. Ressourcen ordi + automaten-vm. Start frühestens Mi 02.12. 17:35.
 
 > Rahmen (unverändert aus dem Auftrag): Änderungen an PCs/VM nur Mo–Do ab 17:30, Fr ab 13:30, WE. Büro-PC CASWS14 nie abmelden, nie
@@ -11,9 +11,9 @@ Repo RaKScribe26. Ressourcen ordi + automaten-vm. Start frühestens Mi 02.12. 17
 > `## Abschluss` des Berichts (die Queue stellt zu), Peter-Aufgaben nur per `kanban.py peter … --grund`.
 
 ## 1. Release + Tausch auf X:
-- Release @VERSION@ per `build-exe.yml` (version=@VERSION@), Windows-UI-Test (EXE) grün, SHA256 notieren.
+- Release 3.33.13 per `build-exe.yml` (version=3.33.13), Windows-UI-Test (EXE) grün, SHA256 notieren.
 - Tausch `X:\KaiScribe\Programm\KaiScribe.exe` (+ `X:\RaKScribe\rakscribe26.exe`) wie beim Tausch #531: `kaiscribe_x_tauschen.ps1`
-  (Sicherung `KaiScribe.exe.vor@VERSION@-….alt`). Die Wächter an allen PCs stellen sich selbst auf den Nachfolger um.
+  (Sicherung `KaiScribe.exe.vor3.33.13-….alt`). Die Wächter an allen PCs stellen sich selbst auf den Nachfolger um.
   Gemeinsamer Tausch: Ist am selben Abend ein anderer RaKScribe26-Tausch dran (z. B. `kaiscribe-lektor-scharf-n4`), dann nur EIN
   Tausch auf die höhere Version, die beide enthält.
 - Rückweg: `kaiscribe_x_tauschen.ps1 -Schritt zurueck` (→ 3.33.12). Geplante Aufgabe je PC: `schtasks /Delete /TN "KaiScribe SM-Waechter (<user>)" /F`.
@@ -27,7 +27,7 @@ Repo RaKScribe26. Ressourcen ordi + automaten-vm. Start frühestens Mi 02.12. 17
 - Auch die Zeile von 07:27:39 (pid 28196) einordnen, wenn möglich (Brücken-Logs/laeufe dieses Zeitraums je PC).
 
 ## 3. Abnahme am Büro-PC (Sitzung cas, nach dem Tausch)
-- rakscribe.log: `[SM] Wächter-Prozess @VERSION@ gestartet (CASWS14/cas, pid …` (bzw. der Nachfolger mit `, Nachfolger`).
+- rakscribe.log: `[SM] Wächter-Prozess 3.33.13 gestartet (CASWS14/cas, pid …` (bzw. der Nachfolger mit `, Nachfolger`).
 - `[SM] Lebenszeichen geschrieben: X:\KaiScribe\Daten\waechter\CASWS14-cas.json`. Die Datei wird jede Minute neuer: zweimal
   im Abstand von 2 min lesen, nur `version`/`zeit_text`/`zustand` ausgeben.
 - `[SM] Autostart Wächter: Starter nachgezogen …; geplante Aufgabe „KaiScribe SM-Waechter (cas)“ angelegt …`. Prüfen mit
@@ -50,7 +50,7 @@ Repo RaKScribe26. Ressourcen ordi + automaten-vm. Start frühestens Mi 02.12. 17
 - `SENF_GRUPPE` in `~/cj/work/opus-senf/einstellungen.conf` gesetzt? (Gleiches Ziel wie die übrigen Senf-Meldungen. Nicht ändern.)
 
 ## 5. Morgen Do 03.12. (Folge-Kontrolle ab 08:20, nur lesen) – „fertig“ laut Auftrag
-- rakscribe.log 03.12. ab 06:00: Start-Zeilen `Wächter-Prozess @VERSION@ gestartet (RAKCLIENT04/plaza, …` UND von einem Peter-PC
+- rakscribe.log 03.12. ab 06:00: Start-Zeilen `Wächter-Prozess 3.33.13 gestartet (RAKCLIENT04/plaza, …` UND von einem Peter-PC
   (`CASWS08/…` oder `CASWS10/…`), jeweils **vor dem ersten Diktat** dieses PCs (erstes `[SM] … erkannt` bzw. erste Brücken-Zeile).
 - `~/cj/work/kaiscribe-morgencheck/lauf.log`: Läufe 07:45 und 08:15 mit Exit 0 (cron.log). Gab es eine Meldung, dann mit Grund.
 - Lebenszeichen-Dateien je PC (nur Name, Version, Alter).
@@ -63,6 +63,6 @@ Repo RaKScribe26. Ressourcen ordi + automaten-vm. Start frühestens Mi 02.12. 17
 
 ## Meldung nach außen (erst wenn belegt live)
 Abschluss in RaK Senf (≤ 4 Zeilen), z. B.:
-„Senf-Wächter @VERSION@ läuft: startet an jedem Diktier-PC bei der Anmeldung von selbst (prüft nach, startet neu, zweiter Weg über
+„Senf-Wächter 3.33.13 läuft: startet an jedem Diktier-PC bei der Anmeldung von selbst (prüft nach, startet neu, zweiter Weg über
 geplante Aufgabe). Jede Start-Zeile nennt den PC. Morgen-Check Mo–Fr 07:45/08:15 meldet hier, wenn an einem benutzten PC der
 Senf fehlt; alles grün = still.“

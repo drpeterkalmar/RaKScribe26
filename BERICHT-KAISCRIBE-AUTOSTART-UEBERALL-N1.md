@@ -19,7 +19,7 @@ Teil 2 = Folgeauftrag `kaiscribe-autostart-ueberall-n1-einspielen` (heute ab 17:
   rakscribe.log vom 02.12. zwischen 08:17 und 08:20. Steht dort `[SM] Autostart Wächter: … Verknüpfung angelegt`, fehlte die
   Verknüpfung (Ursache 1), und sie ist seit Georgs Hand-Start da. Steht dort nichts, war sie da, und es war Ursache 2.
 
-## Was jetzt anders ist (Version @VERSION@)
+## Was jetzt anders ist (Version 3.33.13)
 | Punkt | Umsetzung |
 |---|---|
 | Start-Zeile mit PC | `[SM] Wächter-Prozess <ver> gestartet (<HOST>/<user>, pid …; Senf …)`. Auch End- und Abbruch-Zeilen tragen `(<HOST>/<user>)`, ebenso der Start aus dem Fenster (`vom Fenster, HOST/user`). Neues Modul `source_code/lebenszeichen.py`. |
@@ -71,7 +71,7 @@ Beleg der Ursache (rakscribe.log 02.12. 08:17–08:20), Morgen 03.12. belegen (S
 ersten Diktat, Morgen-Check Exit 0), dann Abschluss in RaK Senf. Details: `FOLGEJOB-KAISCRIBE-AUTOSTART-UEBERALL-N1-EINSPIELEN.md`.
 
 ## Abschluss
-Teil 1 ist fertig. KaiScribe @VERSION@ ist gebaut, getestet und liegt in main. Eingespielt ist noch nichts, das kommt heute ab 17:35.
+Teil 1 ist fertig. KaiScribe 3.33.13 ist gebaut, getestet und liegt in main. Eingespielt ist noch nichts, das kommt heute ab 17:35.
 - Ursache: Der Senf-Wächter hatte nur einen Startweg, die Autostart-Verknüpfung. Der Starter startete einmal und sah nie nach.
   Im gemeinsamen Log stand außerdem nicht, an welchem PC ein Wächter startet.
 - Neu: Der Starter prüft nach 90 s nach und startet bis zu 3× neu. Dazu kommt eine geplante Aufgabe „bei Anmeldung“ als zweiter Weg.
