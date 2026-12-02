@@ -71,8 +71,9 @@ check("diktat_offen: nur erkannte kp-Diktate zählen (ignorierte Fenster = None 
 # ───────────────────────────── Teil 2: Autostart ─────────────────────────────
 vbs = B.waechter_starter_vbs(r"X:\KaiScribe\Programm\KaiScribe.exe")
 check("Starter: wartet auf die EXE (X: nach CAS-Login), startet sie unsichtbar (Fensterstil 0) mit --sm-waechter",
-      r'Const EXE = "X:\KaiScribe\Programm\KaiScribe.exe"' in vbs and 'sh.Run """" & EXE & """ --sm-waechter", 0, False'
-      in vbs and "Do Until fso.FileExists(EXE)" in vbs and "--minimiert" not in vbs, vbs)
+      r'Const EXE = "X:\KaiScribe\Programm\KaiScribe.exe"' in vbs and 'Const ARG = "--sm-waechter"' in vbs
+      and 'sh.Run """" & EXE & """ " & ARG, 0, False' in vbs and "If fso.FileExists(EXE) Then Exit Sub" in vbs
+      and "--minimiert" not in vbs, vbs)
 daten, start = os.path.join(TMP, "appdata"), os.path.join(TMP, "Startup")
 skripte = []
 
@@ -83,7 +84,7 @@ def wsh(skript):
     return 0
 
 
-a = B.WaechterAutostart(daten, startup_ordner=start, ausfuehren=wsh, wscript="wscript.exe")
+a = B.WaechterAutostart(daten, startup_ordner=start, ausfuehren=wsh, wscript="wscript.exe", schtasks=None)
 m1 = a.sichern(r"X:\KaiScribe\Programm\KaiScribe.exe")
 check("Autostart: Starter + eigene Verknüpfung „KaiScribe SM-Waechter.lnk“ angelegt (wscript //B → Starter)",
       os.path.exists(a.lnk) and os.path.exists(a.starter) and "angelegt" in m1 and "Starter neu" in m1
@@ -210,19 +211,20 @@ class Root:
 api = Api()
 roots, autostarts, starts = [], [], []
 cfg = types.SimpleNamespace(sm_senf=["kp"], sm_ibl=["kp"], senf_ordner=senf_ordner, ibl_ablage=os.path.join(TMP, "ibl"),
+                            waechter_ordner=os.path.join(TMP, "waechter"),
                             sm_schalter_ordner=schalter, sm_uebernehmen_taste="ctrl+alt+s")
 alt4 = (M.win32_oder_none, mod._cfg.load_config, mod.tk.Tk, B.WaechterAutostart, B.exe_pfad, M.waechter_starten)
 M.win32_oder_none = lambda: api
 mod._cfg.load_config = lambda p: cfg
 mod.tk.Tk = lambda: (roots.append(Root()), roots[-1])[1]
-B.WaechterAutostart = lambda d, log=None: types.SimpleNamespace(sichern=lambda exe: autostarts.append(exe))
+B.WaechterAutostart = lambda d, log=None, **k: types.SimpleNamespace(sichern=lambda exe: autostarts.append(exe))
 B.exe_pfad = lambda: exe
 M.waechter_starten = lambda e, nachfolger=False: (starts.append((e, nachfolger)), True)[1]
 LOGS.clear()
 mod.sm_waechter_main()
 root = roots[0]
-check("Wächter-Prozess: nur ein verstecktes Tk (kein KaiScribe-Fenster, keine Taskleiste), Log mit pid",
-      not root.sichtbar and any("Wächter-Prozess" in l and "gestartet (pid" in l for l in LOGS), LOGS)
+check("Wächter-Prozess: nur ein verstecktes Tk (kein KaiScribe-Fenster, keine Taskleiste), Log mit PC/Benutzer + pid",
+      not root.sichtbar and any("Wächter-Prozess" in l and f"gestartet ({mod._lz.kennung()}, pid" in l for l in LOGS), LOGS)
 time.sleep(0.2)
 check("… richtet seinen Autostart selbst ein (für die laufende EXE)", autostarts == [exe], autostarts)
 check("… Windows-Abmeldung beendet ihn", "WM_SAVE_YOURSELF" in root.prot)
@@ -257,7 +259,7 @@ time.sleep(1.2)
 pruef = [fn for ms, fn in root.afters if ms == M.PRUEF_S * 1000][-1]
 pruef()
 check("… Diktat zu → Nachfolger (--nachfolger) gestartet, alter Wächter endet",
-      starts == [(exe, True)] and root.zu and any("Wächter-Prozess endet: neue KaiScribe-EXE" in l for l in LOGS),
+      starts == [(exe, True)] and root.zu and any("Wächter-Prozess endet (" in l and "): neue KaiScribe-EXE" in l for l in LOGS),
       (starts, root.zu, LOGS[-3:]))
 M.win32_oder_none, mod._cfg.load_config, mod.tk.Tk, B.WaechterAutostart, B.exe_pfad, M.waechter_starten = alt4
 time.sleep(0.8)

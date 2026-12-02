@@ -82,6 +82,9 @@ class Config:
     # des Lektors je Befunder (lektor.py). Fehlt sie → AUS. „aus“ = nie. Für den Testlauf an 451898 kann eine Gast-Kopie
     # auf eine eigene Datei zeigen, ohne den Schalter der Ordi anzufassen.
     lektor_datei: str = "X:\\KaiScribe\\Daten\\lektor.json"
+    # kaiscribe-autostart-ueberall-n1 (Georg 02.12.2026): Lebenszeichen des SM-Wächters je PC/Benutzer (jede Minute
+    # <HOST>-<benutzer>.json) + Anmeldung des Starters – liest der Morgen-Check. WAECHTER_ORDNER = aus → nichts schreiben.
+    waechter_ordner: str = "X:\\KaiScribe\\Daten\\waechter"
     sm_uebernehmen_taste: str = "ctrl+alt+s"   # Nachtrag 21.11. 21:13: „Übernehmen“ = Senf-Rahmen/[SENF]-Marken weg (aus = keine Taste)
     sm_senf_rahmen: str = "strich"   # senf-je-untersuchung-n1 Nachtrag 2: „strich“ (————Senf————) | „minus“ (----- Senf -----, Rückfall)
     maske_tasten: Dict[str, str] = field(default_factory=dict)  # v3.15.0: [MASKE] NAECHSTES_FELD = FF … (überschreibt masken.json)
@@ -185,6 +188,7 @@ def load_config(path):
                              "Standardwert 240 wird verwendet.")
         cfg.stt_tagesdeckel_min = 240
     cfg.lektor_datei = (sek.get("LEKTOR_DATEI", "") or cfg.lektor_datei).strip().strip('"')
+    cfg.waechter_ordner = (sek.get("WAECHTER_ORDNER", "") or cfg.waechter_ordner).strip().strip('"')
     cfg.sm_uebernehmen_taste = (sek.get("SM_UEBERNEHMEN_TASTE", "") or cfg.sm_uebernehmen_taste).strip().lower()
     r = (sek.get("SM_SENF_RAHMEN", "") or cfg.sm_senf_rahmen).strip().lower()
     cfg.sm_senf_rahmen = r if r in ("strich", "minus") else "strich"

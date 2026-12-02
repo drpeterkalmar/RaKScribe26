@@ -50,6 +50,7 @@ import audiodatei as _ad  # v3.16.0: „Audio laden“ + WAV-Modus (Audio-Datei 
 import stt_deckel as _deckel  # kaiscribe-stt-tagesdeckel-n1: harter Tagesdeckel + Schleifenbremse Google-Spracherkennung
 import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.5, Konto A) nach dem Befund, nur über den Wächter, Schalter AUS
 import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiScribe, X:\\KaiScribe vor X:\\RaKScribe
+import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
 
 # =========================================================================
 # === PFAD-LOGIK ===
@@ -4224,7 +4225,8 @@ class RaKScribeApp(ctk.CTk):
         try:
             if _sme.waechter_noetig(CFG) and _sme.waechter_laeuft() is False:
                 ok = _sme.waechter_starten(self._sm_prozess)
-                log(f"[SM] Wächter-Prozess {'gestartet' if ok else 'NICHT gestartet'} ({_sme.WAECHTER_ARG})")
+                log(f"[SM] Wächter-Prozess {'gestartet' if ok else 'NICHT gestartet'} ({_sme.WAECHTER_ARG}; vom Fenster, "
+                    f"{_lz.kennung()})")
         except Exception:
             log_exception("[SM] Wächter-Prozess prüfen")
         self.after(_sme.PRUEF_S * 1000, self._sm_prozess_sichern)
@@ -6097,6 +6099,7 @@ def sm_waechter_main(nachfolger=False):
     (kein Fenster, keine Taskleiste; nur die rote Sicherheitsnetz-Warnung erscheint bei Bedarf). Genau einer je
     Windows-Sitzung (Mutex). Richtet seinen Autostart selbst ein. Neue EXE → Nachfolger starten, enden."""
     frist = time.time() + (_sme.NACHFOLGER_WARTEN_S if nachfolger else 0)
+    wer = _lz.kennung()      # kaiscribe-autostart-ueberall-n1: rakscribe.log auf X: gilt für alle PCs → jede Zeile mit PC/Benutzer
     while not _sme.waechter_sperre():
         if time.time() >= frist:
             return                                       # es wacht schon einer → still enden
@@ -6105,14 +6108,14 @@ def sm_waechter_main(nachfolger=False):
     try:
         CFG = _cfg.load_config(CONFIG_FILE_PATH)
     except Exception:
-        log_exception("[SM] Wächter-Prozess: config.ini")
+        log_exception(f"[SM] Wächter-Prozess ({wer}): config.ini")
         return
     if not _sme.waechter_noetig(CFG):
-        log("[SM] Wächter-Prozess: SM_SENF und SM_IBL aus – endet")
+        log(f"[SM] Wächter-Prozess ({wer}): SM_SENF und SM_IBL aus – endet")
         return
     api = _sme.win32_oder_none()
     if api is None:
-        log("[SM] Wächter-Prozess: Win32 nicht verfügbar – endet")
+        log(f"[SM] Wächter-Prozess ({wer}): Win32 nicht verfügbar – endet")
         return
     import collections
     exe = _bs.exe_pfad()
@@ -6122,8 +6125,10 @@ def sm_waechter_main(nachfolger=False):
     w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: warnungen.append((nr, text)),
                       ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI))
     t = _sme.Thread(w, log=log).start()
-    log(f"[SM] Wächter-Prozess {app_version()} gestartet (pid {os.getpid()}{', Nachfolger' if nachfolger else ''}; "
+    log(f"[SM] Wächter-Prozess {app_version()} gestartet ({wer}, pid {os.getpid()}{', Nachfolger' if nachfolger else ''}; "
         f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'})")
+    waechter_ordner = getattr(CFG, "waechter_ordner", _lz.ORDNER_STANDARD)
+    lebenszeichen = _lz.Takt(waechter_ordner, app_version(), nachfolger=nachfolger, log=log).starten()
     taste = str(getattr(CFG, "sm_uebernehmen_taste", _sme.UEBERNEHMEN_TASTE_STANDARD) or "").strip().lower()
     if taste and taste not in ("aus", "-", "0", "nein"):
         try:
@@ -6134,7 +6139,7 @@ def sm_waechter_main(nachfolger=False):
 
     def autostart():
         try:
-            m = _bs.WaechterAutostart(USER_KEY_DIR, log=log).sichern(exe)
+            m = _bs.WaechterAutostart(USER_KEY_DIR, log=log, ordner=waechter_ordner).sichern(exe)
             if m:
                 log(m)
         except Exception:
@@ -6164,7 +6169,8 @@ def sm_waechter_main(nachfolger=False):
     pruefung = _sme.Pruefung(_sme.exe_stand(exe))
 
     def ende(grund):
-        log(f"[SM] Wächter-Prozess endet: {grund}")
+        log(f"[SM] Wächter-Prozess endet ({wer}): {grund}")
+        lebenszeichen.beenden(grund)
         t.stop()
         try:
             root.destroy()

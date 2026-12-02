@@ -474,47 +474,221 @@ class Autostart:
 
 
 # ── kaiscribe-sm-waechter-bleibt-n1: Autostart des SpeechMagic-Wächters (eigener Prozess, kein Fenster) ─────────────
+# kaiscribe-autostart-ueberall-n1 (Georg 02.12.2026 „es soll immer überall alles laufen, wenn wir in der Früh starten“):
+# Starter 2 – startete bis 3.33.12 einmal und sah nie nach. Stirbt der Wächter gleich nach dem Start (X: wird beim
+# CAS-Start neu verbunden, config.ini kurz nicht lesbar …) oder war X: noch nicht da, blieb die Sitzung ohne Wächter, bis
+# jemand KaiScribe öffnete (RAKCLIENT04 02.12.: bis 08:17). Jetzt wie der Fenster-Starter: CAS-Anmeldung abwarten, Ruhe,
+# nach PRUEF_S prüfen (Prozess mit --sm-waechter, eigener Benutzer) und bis NACHSTARTS-mal neu starten. Dazu meldet er die
+# Anmeldung auf X: (<HOST>-<benutzer>.anmeldung.txt, für den Morgen-Check) und wird zusätzlich von einer geplanten Aufgabe
+# „bei Anmeldung“ gestartet (unabhängig vom Autostart-Ordner, den Task-Manager/Einstellungen abschalten können).
 WAECHTER_LNK = "KaiScribe SM-Waechter.lnk"
 WAECHTER_STARTER = "sm_waechter_start.vbs"
-WAECHTER_KENNUNG = "KaiScribe-SM-Waechter-Starter 1"
+WAECHTER_KENNUNG = "KaiScribe-SM-Waechter-Starter 2"
 WAECHTER_BESCHREIBUNG = "KaiScribe: Senf/IB Lab ins SpeechMagic-Diktat (unsichtbarer Wächter)"
+WAECHTER_ORDNER = "X:\\KaiScribe\\Daten\\waechter"    # = lebenszeichen.ORDNER_STANDARD (Anmeldung + Lebenszeichen)
+AUFGABE_PRAEFIX = "KaiScribe SM-Waechter"              # geplante Aufgabe je Benutzer: „KaiScribe SM-Waechter (plaza)“
+AUFGABE_VERZOEGERUNG = "PT20S"
+AUFGABE_FRIST = "PT6H"
 
 
-def waechter_starter_vbs(exe, takt_s=TAKT_S, frist_s=FRIST_S, ruhe_s=RUHE_S, arg="--sm-waechter"):
-    """Wartet nach der Anmeldung, bis die EXE erreichbar ist (X: erst nach dem CAS-Login), dann Ruhe (CasmedNeu.bat
-    verbindet X: neu) und startet sie unsichtbar als Wächter. Läuft schon einer, endet der neue sofort (Mutex)."""
+def waechter_starter_vbs(exe, takt_s=TAKT_S, frist_s=FRIST_S, ruhe_s=RUHE_S, arg=WAECHTER_ARG, cas_max_s=CAS_MAX_S,
+                         pruef_s=PRUEF_S, nachstarts=NACHSTARTS, ordner=WAECHTER_ORDNER):
+    """Wartet nach der Anmeldung, bis die EXE erreichbar ist (X: erst nach dem CAS-Login), meldet die Anmeldung auf X:,
+    wartet eine laufende CAS-Anmeldung ab, dann Ruhe (CasmedNeu.bat verbindet X: neu), startet die EXE unsichtbar als
+    Wächter und prüft nach PRUEF_S, ob er läuft – sonst bis NACHSTARTS-mal neu. Läuft schon einer: nichts tun."""
+    wql = ("SELECT * FROM Win32_Process WHERE " + " OR ".join(f"Name LIKE '{_wql(m)}'" for m in PROZESS_MUSTER)
+           + f" OR Name = '{_wql(ntpath.basename(exe))}'")
+    ps = ("powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command "
+          f'"{_cas_ps()}"')
+    ordner = "" if (not ordner or str(ordner).strip().lower() in ("aus", "-", "0", "nein")) else ordner
     zeilen = [
         f"' {WAECHTER_KENNUNG} – angelegt vom KaiScribe-SpeechMagic-Wächter (SM_SENF/SM_IBL in config.ini).",
         "' Startet nach der Windows-Anmeldung den unsichtbaren Wächter, sobald die KaiScribe-EXE erreichbar ist.",
+        "' Gestartet von der Verknüpfung im Autostart UND von der geplanten Aufgabe „bei Anmeldung“ (der Mutex der EXE",
+        "' verhindert einen zweiten Wächter). Meldet die Anmeldung auf X: (für den Morgen-Check).",
+        f"' Meldet sich CAS gerade an: bis {_dauer(cas_max_s)} warten, danach {_dauer(ruhe_s)} Ruhe.",
+        f"' Läuft der Wächter {_dauer(pruef_s)} nach dem Start nicht: bis {nachstarts}× neu starten.",
         f"' Gibt nach {_dauer(frist_s)} still auf. Protokoll: {STARTER_LOG} im selben Ordner.",
         "Option Explicit",
         f'Const EXE = "{_vbs(exe)}"',
+        f'Const ARG = "{_vbs(arg)}"',
+        f'Const ORDNER = "{_vbs(ordner)}"',
         f"Const TAKT_S = {int(takt_s)}",
         f"Const FRIST_S = {int(frist_s)}",
+        f"Const CAS_MAX_S = {int(cas_max_s)}",
         f"Const RUHE_S = {int(ruhe_s)}",
-        "Dim fso, sh, beginn",
+        f"Const PRUEF_S = {int(pruef_s)}",
+        f"Const NACHSTARTS = {int(nachstarts)}",
+        f'Const WQL = "{_vbs(wql)}"',
+        f'Const CAS_PS = "{_vbs(ps)}"',
+        "Dim fso, sh, beginn, versuch, wer, gemeldet",
         'Set fso = CreateObject("Scripting.FileSystemObject")',
         'Set sh = CreateObject("WScript.Shell")',
         "beginn = Now",
-        "Do Until fso.FileExists(EXE)",
-        "  If DateDiff(\"s\", beginn, Now) > FRIST_S Then",
-        '    Notiz "SM-Wächter: EXE nicht erreichbar – aufgegeben"',
+        "versuch = 0",
+        "gemeldet = False",
+        "wer = Kennung()",
+        'Notiz "SM-Wächter-Starter: Anmeldung " & wer',
+        "Do",
+        "  WarteAufExe",
+        "  Anmeldung",
+        "  If WaechterLaeuft() Then",
+        "    If versuch = 0 Then",
+        '      Notiz "SM-Wächter läuft schon – nichts zu tun"',
+        "    Else",
+        '      Notiz "SM-Wächter läuft inzwischen – nichts zu tun"',
+        "    End If",
         "    WScript.Quit 0",
         "  End If",
-        "  WScript.Sleep TAKT_S * 1000",
+        "  WarteAufCas",
+        "  WScript.Sleep RUHE_S * 1000",
+        "  WarteAufExe",
+        "  If WaechterLaeuft() Then",
+        '    Notiz "SM-Wächter läuft inzwischen – nichts zu tun"',
+        "    WScript.Quit 0",
+        "  End If",
+        "  On Error Resume Next",
+        "  Err.Clear",
+        '  sh.Run """" & EXE & """ " & ARG, 0, False',
+        "  If Err.Number <> 0 Then",
+        '    Notiz "SM-Wächter: Start fehlgeschlagen: " & EXE & " (" & Err.Description & ")"',
+        "  Else",
+        '    Notiz "SM-Wächter gestartet: " & EXE & " – " & DateDiff("s", beginn, Now) & " s nach der Anmeldung"'
+        ' & Versuchstext()',
+        "  End If",
+        "  On Error GoTo 0",
+        "  WScript.Sleep PRUEF_S * 1000",
+        "  If WaechterLaeuft() Then",
+        '    Notiz "SM-Wächter läuft " & PRUEF_S & " s nach dem Start" & Versuchstext()',
+        "    WScript.Quit 0",
+        "  End If",
+        "  versuch = versuch + 1",
+        "  If versuch > NACHSTARTS Then",
+        '    Notiz "SM-Wächter: aufgegeben – läuft auch nach " & NACHSTARTS & " Nachstarts nicht"',
+        "    WScript.Quit 0",
+        "  End If",
+        '  Notiz "SM-Wächter läuft " & PRUEF_S & " s nach dem Start nicht – Nachstart " & versuch & "/" & NACHSTARTS',
         "Loop",
-        "WScript.Sleep RUHE_S * 1000",
-        "Do Until fso.FileExists(EXE)",
-        "  WScript.Sleep TAKT_S * 1000",
-        "  If DateDiff(\"s\", beginn, Now) > FRIST_S Then WScript.Quit 0",
-        "Loop",
-        f'sh.Run """" & EXE & """ {arg}", 0, False',
-        'Notiz "SM-Wächter gestartet"',
+        "",
+        "Sub WarteAufExe()",
+        "  ' X: kann nach dem Start wieder fehlen (CAS verbindet neu) → Frist je Runde",
+        "  Dim runde",
+        "  runde = Now",
+        "  Do",
+        "    If Not fso.FileExists(WScript.ScriptFullName) Then",
+        '      Notiz "SM-Wächter-Starter entfernt – beendet"',
+        "      WScript.Quit 0",
+        "    End If",
+        "    If fso.FileExists(EXE) Then Exit Sub",
+        '    If DateDiff("s", runde, Now) >= FRIST_S Then',
+        '      Notiz "SM-Wächter: aufgegeben – " & EXE & " nach " & FRIST_S & " s nicht erreichbar"',
+        "      WScript.Quit 0",
+        "    End If",
+        "    WScript.Sleep TAKT_S * 1000",
+        "  Loop",
+        "End Sub",
+        "",
+        "Sub Anmeldung()",
+        "  ' einmal je Anmeldung: X:\\…\\waechter\\<HOST>-<benutzer>.anmeldung.txt (nur PC, Benutzer, Uhrzeit)",
+        "  Dim f",
+        '  If gemeldet Or ORDNER = "" Then Exit Sub',
+        "  gemeldet = True",
+        "  On Error Resume Next",
+        "  If Not fso.FolderExists(ORDNER) Then fso.CreateFolder ORDNER",
+        '  Set f = fso.CreateTextFile(ORDNER & "\\" & Replace(wer, "/", "-") & ".anmeldung.txt", True, False)',
+        '  f.WriteLine "anmeldung " & Iso(beginn) & " " & wer & " starter 2"',
+        "  f.Close",
+        "  If Err.Number <> 0 Then Notiz \"SM-Wächter: Anmeldung auf X: nicht schreibbar (\" & Err.Description & \")\"",
+        "  On Error GoTo 0",
+        "End Sub",
+        "",
+        "Sub WarteAufCas()",
+        "  ' kein CAS → sofort weiter; CAS ohne Hauptfenster (Anmeldung läuft) → bis CAS_MAX_S warten",
+        "  Dim t, z",
+        "  t = Now",
+        "  z = CasZustand()",
+        "  If z <> 1 Then Exit Sub",
+        '  Notiz "SM-Wächter: CAS meldet sich gerade an – warte auf das Hauptfenster (höchstens " & CAS_MAX_S & " s)"',
+        "  Do",
+        '    If DateDiff("s", t, Now) >= CAS_MAX_S Then Exit Sub',
+        "    WScript.Sleep 3000",
+        "    z = CasZustand()",
+        "    If z <> 1 Then Exit Sub",
+        "  Loop",
+        "End Sub",
+        "",
+        "Function CasZustand()",
+        "  ' 0 = kein CAS, 1 = CAS ohne Hauptfenster, 2 = Hauptfenster da; PowerShell fehlt/gesperrt → 0 (nicht blockieren)",
+        "  Dim rc",
+        "  CasZustand = 0",
+        "  On Error Resume Next",
+        "  rc = sh.Run(CAS_PS, 0, True)",
+        "  If Err.Number = 0 Then",
+        "    If rc = 1 Or rc = 2 Then CasZustand = rc",
+        "  End If",
+        "End Function",
+        "",
+        "Function Versuchstext()",
+        '  Versuchstext = ""',
+        '  If versuch > 0 Then Versuchstext = " (Nachstart " & versuch & "/" & NACHSTARTS & ")"',
+        "End Function",
+        "",
+        "Function WaechterLaeuft()",
+        "  ' nur Prozesse dieses Benutzers mit " + WAECHTER_ARG + " in der Befehlszeile; im Zweifel False — dann verhindert",
+        "  ' der Mutex der EXE einen zweiten Wächter",
+        "  Dim wmi, p, rc, benutzer, domaene, ich, zeile",
+        "  WaechterLaeuft = False",
+        "  On Error Resume Next",
+        '  ich = ""',
+        '  ich = LCase(CreateObject("WScript.Network").UserName)',
+        r'  Set wmi = GetObject("winmgmts:{impersonationLevel=impersonate}!\\.\root\cimv2")',
+        "  If Err.Number <> 0 Then Exit Function",
+        "  For Each p In wmi.ExecQuery(WQL)",
+        '    zeile = ""',
+        '    zeile = LCase(p.CommandLine & "")',
+        "    If InStr(zeile, LCase(ARG)) > 0 Then",
+        '      benutzer = ""',
+        "      rc = -1",
+        "      rc = p.GetOwner(benutzer, domaene)",
+        '      If rc = 0 And ich <> "" And LCase(benutzer) = ich Then WaechterLaeuft = True',
+        "    End If",
+        "  Next",
+        "End Function",
+        "",
+        "Function Sauber(text, standard)",
+        "  ' wie lebenszeichen._sauber: nur A–Z, 0–9, _ und -, höchstens 40 Zeichen",
+        "  ' (Ergebnis erst in einer Variablen: der Funktionsname in einem Ausdruck wäre ein Selbstaufruf)",
+        "  Dim re, s",
+        '  Set re = New RegExp',
+        '  re.Pattern = "[^A-Za-z0-9_-]"',
+        "  re.Global = True",
+        "  s = Left(re.Replace(Trim(text & \"\"), \"_\"), 40)",
+        '  If s = "" Then s = standard',
+        "  Sauber = s",
+        "End Function",
+        "",
+        "Function Kennung()",
+        "  Dim net, h, b",
+        "  On Error Resume Next",
+        '  h = "": b = ""',
+        '  Set net = CreateObject("WScript.Network")',
+        "  h = net.ComputerName",
+        "  b = net.UserName",
+        '  Kennung = Sauber(h, "pc") & "/" & Sauber(b, "benutzer")',
+        "End Function",
+        "",
+        "Function Iso(t)",
+        '  Iso = Year(t) & "-" & Right("0" & Month(t), 2) & "-" & Right("0" & Day(t), 2) & " " & _',
+        '        Right("0" & Hour(t), 2) & ":" & Right("0" & Minute(t), 2) & ":" & Right("0" & Second(t), 2)',
+        "End Function",
         "",
         "Sub Notiz(text)",
-        "  On Error Resume Next",
         "  Dim pfad, f",
-        f'  pfad = fso.BuildPath(fso.GetParentFolderName(WScript.ScriptFullName), "{STARTER_LOG}")',
+        "  On Error Resume Next",
+        f'  pfad = fso.GetParentFolderName(WScript.ScriptFullName) & "\\{STARTER_LOG}"',
+        "  If fso.FileExists(pfad) Then",
+        "    If fso.GetFile(pfad).Size > 65536 Then fso.DeleteFile pfad",
+        "  End If",
         "  Set f = fso.OpenTextFile(pfad, 8, True, -1)",
         '  f.WriteLine Now & "  " & text',
         "  f.Close",
@@ -523,16 +697,146 @@ def waechter_starter_vbs(exe, takt_s=TAKT_S, frist_s=FRIST_S, ruhe_s=RUHE_S, arg
     return "\r\n".join(zeilen) + "\r\n"
 
 
-class WaechterAutostart:
-    """Verknüpfung „KaiScribe SM-Waechter.lnk“ im Benutzer-Autostart → wscript → sm_waechter_start.vbs → EXE --sm-waechter.
-    Unabhängig vom Menü-Haken „Mit Windows starten“ (der startet das Fenster minimiert)."""
+# ── geplante Aufgabe „bei Anmeldung“ (zweiter, unabhängiger Startweg; ohne Admin, nur für den eigenen Benutzer) ─────────
+def _xml(text):
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+            .replace("'", "&apos;"))
 
-    def __init__(self, daten_ordner, startup_ordner=None, log=None, ausfuehren=None, wscript=None):
+
+def windows_konto(umgebung=None):
+    """„DOMÄNE\\benutzer“ der laufenden Sitzung (für Trigger und Principal der Aufgabe); ohne Benutzer None."""
+    umgebung = os.environ if umgebung is None else umgebung
+    b = (umgebung.get("USERNAME") or "").strip()
+    if not b:
+        return None
+    d = (umgebung.get("USERDOMAIN") or "").strip()
+    return f"{d}\\{b}" if d else b
+
+
+def aufgabe_name(umgebung=None):
+    umgebung = os.environ if umgebung is None else umgebung
+    b = re.sub(r"[^A-Za-z0-9_.-]", "_", (umgebung.get("USERNAME") or "").strip())[:40] or "benutzer"
+    return f"{AUFGABE_PRAEFIX} ({b})"
+
+
+def aufgabe_xml(konto, wscript, starter, arbeitsordner, verzoegerung=AUFGABE_VERZOEGERUNG, frist=AUFGABE_FRIST):
+    """Task-Scheduler-XML: bei Anmeldung DIESES Benutzers (LogonTrigger mit UserId – geht ohne Admin) wscript → Starter.
+    Läuft nur interaktiv mit den Rechten des Benutzers, auch im Akkubetrieb, keine zweite Instanz."""
+    return "\r\n".join([
+        '<?xml version="1.0" encoding="UTF-16"?>',
+        '<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">',
+        "  <RegistrationInfo>",
+        "    <Author>KaiScribe</Author>",
+        f"    <Description>{_xml(WAECHTER_BESCHREIBUNG + ' – startet den SM-Wächter bei der Anmeldung')}</Description>",
+        "  </RegistrationInfo>",
+        "  <Triggers>",
+        "    <LogonTrigger>",
+        "      <Enabled>true</Enabled>",
+        f"      <UserId>{_xml(konto)}</UserId>",
+        f"      <Delay>{verzoegerung}</Delay>",
+        "    </LogonTrigger>",
+        "  </Triggers>",
+        "  <Principals>",
+        '    <Principal id="Author">',
+        f"      <UserId>{_xml(konto)}</UserId>",
+        "      <LogonType>InteractiveToken</LogonType>",
+        "      <RunLevel>LeastPrivilege</RunLevel>",
+        "    </Principal>",
+        "  </Principals>",
+        "  <Settings>",
+        "    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>",
+        "    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>",
+        "    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>",
+        "    <AllowHardTerminate>true</AllowHardTerminate>",
+        "    <StartWhenAvailable>false</StartWhenAvailable>",
+        "    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>",
+        "    <IdleSettings>",
+        "      <StopOnIdleEnd>false</StopOnIdleEnd>",
+        "      <RestartOnIdle>false</RestartOnIdle>",
+        "    </IdleSettings>",
+        "    <AllowStartOnDemand>true</AllowStartOnDemand>",
+        "    <Enabled>true</Enabled>",
+        "    <Hidden>false</Hidden>",
+        "    <RunOnlyIfIdle>false</RunOnlyIfIdle>",
+        "    <WakeToRun>false</WakeToRun>",
+        f"    <ExecutionTimeLimit>{frist}</ExecutionTimeLimit>",
+        "    <Priority>7</Priority>",
+        "  </Settings>",
+        '  <Actions Context="Author">',
+        "    <Exec>",
+        f"      <Command>{_xml(wscript)}</Command>",
+        f"      <Arguments>{_xml(f'//B //Nologo \"{starter}\"')}</Arguments>",
+        f"      <WorkingDirectory>{_xml(arbeitsordner)}</WorkingDirectory>",
+        "    </Exec>",
+        "  </Actions>",
+        "</Task>",
+    ]) + "\r\n"
+
+
+def _ausgabe_text(roh):
+    if not roh:
+        return ""
+    if isinstance(roh, str):
+        return roh
+    if roh[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return roh.decode("utf-16", errors="replace")
+    for kod in ("utf-8", "cp850", "cp1252"):
+        try:
+            return roh.decode(kod)
+        except UnicodeDecodeError:
+            continue
+    return roh.decode("latin-1", errors="replace")
+
+
+def _schtasks(args, timeout=30):
+    """schtasks.exe ohne Konsolenfenster → (Rückgabe, Ausgabe-Text)."""
+    import subprocess
+    exe = ntpath.join(os.environ.get("SystemRoot") or "C:\\Windows", "System32", "schtasks.exe")
+    r = subprocess.run([exe] + list(args), timeout=timeout, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return r.returncode, _ausgabe_text(r.stdout)
+
+
+def _reg_lesen_startup_approved(name):
+    """Roh-Wert aus HKCU\\…\\Explorer\\StartupApproved\\StartupFolder (Task-Manager „Autostart“) oder None."""
+    try:
+        import winreg
+    except ImportError:
+        return None
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\"
+                            "StartupApproved\\StartupFolder") as k:
+            wert, _typ = winreg.QueryValueEx(k, name)
+            return bytes(wert)
+    except OSError:
+        return None
+
+
+def lnk_abgeschaltet(name=WAECHTER_LNK, lesen=None):
+    """Hat jemand die Verknüpfung im Task-Manager/in den Einstellungen („Autostart-Apps“) deaktiviert? Erstes Byte
+    gerade (02/06) = an, ungerade (03/07) = aus. Kein Eintrag/kein Windows → False/None."""
+    roh = (lesen or _reg_lesen_startup_approved)(name)
+    if roh is None:
+        return None
+    return bool(roh) and bool(roh[0] & 1)
+
+
+class WaechterAutostart:
+    """Verknüpfung „KaiScribe SM-Waechter.lnk“ im Benutzer-Autostart → wscript → sm_waechter_start.vbs → EXE --sm-waechter,
+    dazu (kaiscribe-autostart-ueberall-n1) die geplante Aufgabe „KaiScribe SM-Waechter (<benutzer>)“ bei Anmeldung →
+    derselbe Starter. Unabhängig vom Menü-Haken „Mit Windows starten“ (der startet das Fenster minimiert)."""
+
+    def __init__(self, daten_ordner, startup_ordner=None, log=None, ausfuehren=None, wscript=None, schtasks=None,
+                 umgebung=None, ordner=WAECHTER_ORDNER, abgeschaltet=None):
         self.daten_ordner = daten_ordner
         self.ordner = startup_ordner or autostart_ordner()
         self.log = log or (lambda *a: None)
         self.wscript = wscript or wscript_pfad()
         self.ausfuehren = ausfuehren or (lambda skript: _wscript_ausfuehren(skript, self.wscript))
+        self.schtasks = schtasks if schtasks is not None else (_schtasks if sys.platform == "win32" else None)
+        self.umgebung = os.environ if umgebung is None else umgebung
+        self.waechter_ordner = ordner
+        self.abgeschaltet = abgeschaltet or lnk_abgeschaltet
 
     @property
     def lnk(self):
@@ -542,11 +846,43 @@ class WaechterAutostart:
     def starter(self):
         return os.path.join(self.daten_ordner, WAECHTER_STARTER)
 
+    def aufgabe_sichern(self):
+        """Geplante Aufgabe anlegen/erneuern, falls sie fehlt oder auf einen anderen Starter zeigt. → Text oder None."""
+        if self.schtasks is None:
+            return None
+        konto = windows_konto(self.umgebung)
+        if not konto:
+            return "geplante Aufgabe: kein Windows-Benutzer bekannt – nicht angelegt"
+        name = aufgabe_name(self.umgebung)
+        try:
+            rc, aus = self.schtasks(["/Query", "/TN", name, "/XML"])
+        except Exception as e:
+            return f"geplante Aufgabe: Abfrage gescheitert ({type(e).__name__})"
+        if rc == 0 and self.starter.lower() in (aus or "").lower() and "<enabled>false</enabled>" not in \
+                (aus or "").lower().replace(" ", ""):
+            return None
+        xml = os.path.join(self.daten_ordner, "sm_waechter_aufgabe.xml")
+        try:
+            os.makedirs(self.daten_ordner, exist_ok=True)
+            with open(xml, "wb") as f:
+                f.write(b"\xff\xfe" + aufgabe_xml(konto, self.wscript, self.starter, self.daten_ordner)
+                        .encode("utf-16-le"))
+            rc2, aus2 = self.schtasks(["/Create", "/TN", name, "/XML", xml, "/F"])
+        except Exception as e:
+            rc2, aus2 = f"{type(e).__name__}", ""
+        finally:
+            _weg(xml)
+        if rc2 == 0:
+            return f"geplante Aufgabe „{name}“ {'erneuert' if rc == 0 else 'angelegt'} (bei Anmeldung von {konto})"
+        grund = " ".join((aus2 or "").split())[:160]
+        return f"geplante Aufgabe „{name}“ NICHT angelegt (Rückgabe {rc2}{': ' + grund if grund else ''})"
+
     def sichern(self, exe):
-        """Starter auf DIESE EXE und Verknüpfung anlegen, falls nötig. → Text fürs Protokoll oder None (alles da)."""
+        """Starter auf DIESE EXE, Verknüpfung und geplante Aufgabe anlegen, falls nötig. → Text fürs Protokoll oder None
+        (alles da)."""
         if not exe:
             return None
-        soll = waechter_starter_vbs(exe)
+        soll = waechter_starter_vbs(exe, ordner=self.waechter_ordner)
         try:
             ist = vbs_lesen(self.starter)
         except OSError:
@@ -569,11 +905,28 @@ class WaechterAutostart:
                 _weg(hilfe)
             meldungen.append(f"Verknüpfung {'angelegt' if os.path.exists(self.lnk) else f'NICHT angelegt (Rückgabe {code})'}"
                              f": {self.lnk}")
+        try:
+            if self.abgeschaltet(WAECHTER_LNK):
+                meldungen.append("Verknüpfung im Task-Manager/in den Einstellungen deaktiviert – die geplante Aufgabe "
+                                 "startet den Wächter trotzdem")
+        except Exception:
+            pass
+        try:
+            m = self.aufgabe_sichern()
+        except Exception as e:
+            m = f"geplante Aufgabe: Fehler ({type(e).__name__})"
+        if m:
+            meldungen.append(m)
         return ("[SM] Autostart Wächter: " + "; ".join(meldungen)) if meldungen else None
 
     def entfernen(self):
         for p in (self.lnk, self.starter):
             _weg(p)
+        if self.schtasks is not None:
+            try:
+                self.schtasks(["/Delete", "/TN", aufgabe_name(self.umgebung), "/F"])
+            except Exception:
+                pass
 
 
 # ── kai-sonntag-kaiscribe-n1 (#541, Fix waechter-zaehlt-nicht-n2): der Wächter hält auch den FENSTER-Starter auf Stand ──
