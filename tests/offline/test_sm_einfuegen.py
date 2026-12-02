@@ -286,8 +286,11 @@ check("v1 unauffällig → nur „unauffällig“ im Rahmen", api.texte["E100"].
 senf_box["d"] = UN2
 takte(w, uhr, 40, 1.0)
 t = api.texte["E100"]
-check("Abgleich kommt später (v 2): GENAU eine Zeile „Vara“ nachgefügt, kein „IB Lab:“ (SM_IBL aktiv), Status nicht doppelt",
-      t.count("Vara: neutral (Score 50/100)") == 1 and "IB Lab" not in t and t.count("unauffällig") == 1
+# senf-struktur-vorrang-n1 (RH 44): SM_IBL liefert hier nur FROG-Sätze → „IB Lab: KL 3 re.“ (KOALA) bleibt im Sammelblock
+check("Abgleich kommt später (v 2): GENAU eine Zeile „Vara“ nachgefügt, KOALA-Zeile im Sammelblock (SM_IBL hat nur FROG), "
+      "Status nicht doppelt",
+      t.count("Vara: neutral (Score 50/100)") == 1 and t.count("IB Lab: KL 3 re.") == 1
+      and t.index("IB Lab: KL 3 re.") > t.index(R0) and t.count("unauffällig") == 1
       and len(api.einfuege_aufrufe) == 2, (t, api.einfuege_aufrufe))
 check("… Merker senf:v1 + senf:v2", {"senf:v1", "senf:v2"} <= set(w.merker.lesen(NR)["eingefuegt"]), w.merker.lesen(NR))
 takte(w, uhr, 60, 1.0)

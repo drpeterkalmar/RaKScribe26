@@ -184,8 +184,11 @@ check("v1 (Senf ohne Abgleich): Blöcke, Leerzeile vor dem Vergleich, Rahmen",
 box["d"] = ablage(2, True)
 takte(40, 1.0)
 t2 = api.texte["E100"].split("\n")
-check("v2 (Abgleich 2 min später): „IB Lab / Rho:“ + ⚠ + Rho VOR dem Vergleich, eine Leerzeile, = Soll-Bild",
-      t2 == ["Diktat vom Arzt."] + SOLL_SM, "\n".join(t2))
+# senf-struktur-vorrang-n1 (RH 44): hier liefert SM_IBL keinen HIPPO-Satz (keine IB-Lab-Ablage) → die HIPPO-Zeile bleibt
+# im Sammelblock (bis 3.33.13 fiel sie bei SM_IBL immer weg, der Rahmen zeigte dann nichts von IB Lab)
+SOLL_SM_V2 = SOLL_SM[:-2] + ["IB Lab: HIPPO Vermehrte Überdachung rechts"] + SOLL_SM[-2:]
+check("v2 (Abgleich 2 min später): „IB Lab / Rho:“ + ⚠ + Rho (+ IB Lab ohne SM_IBL-Satz) VOR dem Vergleich, eine "
+      "Leerzeile, = Soll-Bild", t2 == ["Diktat vom Arzt."] + SOLL_SM_V2, "\n".join(t2))
 check("… nie ein zweiter Rahmen, nichts doppelt", t2.count(R0) == 1 and t2.count(PRUEF) == 1, t2)
 takte(40, 1.0)
 check("… weitere Takte fügen nichts mehr ein", api.texte["E100"].split("\n") == t2)

@@ -187,6 +187,29 @@ def senf_kuerzen(z, grenze=SENF_ZEILE_MAX):
 
 
 IBL_PRAEFIX = re.compile(r"^\s*IB\s*Lab\s*:", re.I)
+# senf-struktur-vorrang-n1 (Peter 02.12.2026, RH 44: „SM-Rahmen ohne Sammelblock IB Lab / Rho“): bei SM_IBL fällt eine
+# „IB Lab: …“-Zeile im Senf-Rahmen nur noch weg, wenn SM_IBL für GENAU dieses Modul selbst einen Satz einfügt (keine
+# Dopplung im Brief). Liefert SM_IBL zum Modul nichts (oder ist das Modul unbekannt), bleibt sie im Sammelblock.
+_IBL_MODUL = (("rbfracture", re.compile(r"\bRBfracture\b", re.I)),) + tuple(
+    (m, rx) for m, rx in _senf._MODUL_ZEILE if m not in ("rho", "vara"))
+
+
+def ibl_modul(z):
+    """„IB Lab: FROG Digitus …“ → "frog"; „IB Lab: KL 3 re.“ → "koala"; unbekannt → None."""
+    return next((m for m, rx in _IBL_MODUL if rx.search(str(z or ""))), None)
+
+
+def ibl_module_von(liste):
+    """ibl_zeilen-Ergebnis → Module, zu denen SM_IBL selbst Sätze einfügt ({"frog", …})."""
+    return {str(k).rsplit("_", 1)[-1].strip().lower() for k, _ in liste or [] if "_" in str(k)}
+
+
+def _ibl_doppelt(z, ibl_module):
+    """Fällt die „IB Lab: …“-Zeile bei aktivem SM_IBL weg? ibl_module None = unbekannt → ja (wie bis 3.33.13)."""
+    if ibl_module is None:
+        return True
+    m = ibl_modul(z)
+    return m is None or m in ibl_module
 NACH_NACHLADEN_S = 15      # opus-senf-abgleich-ibl-vara-n1-einspielen: nach dem Einfügen weiterlesen, alle 15 s …
 NACH_MAX_S = 900           # … bis 15 min nach dem Öffnen
 _V_SCHLUESSEL = re.compile(r"^senf:v(\d+)$")
@@ -227,13 +250,14 @@ def nachtrag_anker(text, ende):
     return anker, i > 0 and not zs[i - 1]
 
 
-def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None):
+def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=None):
     """Ablage-Inhalt (dict) → ("fertig", [Zeilen fürs Diktat]) | ("warten", []) | ("nichts", []).
     kaiscribe-senf-titel-n1 (Peter 30.11.2026): vor den Zeilen jeder Untersuchung genau eine Titelzeile
     „[SENF] LWS und Hüfte:“, unauffällig „[SENF] LWS: unauffällig“ (Untersuchung unbekannt: „[SENF] unauffällig“).
     Nur „fertig“ ergibt Text; solange weitere Serien laufen, wird gewartet. Abgleich mit IB Lab/Vara (Eintrag a_…):
     bei „unauffällig“ kommen dessen Zeilen nach „[SENF] unauffällig“. Zeilen „IB Lab: …“ NIE, wenn SM_IBL für den
-    Benutzer aktiv ist (der IB-Lab-Satz kommt schon über SM_IBL → keine Dopplung)."""
+    Benutzer aktiv ist (der IB-Lab-Satz kommt schon über SM_IBL → keine Dopplung) – senf-struktur-vorrang-n1: mit
+    ibl_module (Module, zu denen SM_IBL Sätze hat) nur für diese Module; die übrigen bleiben im Sammelblock."""
     if not isinstance(d, dict):
         return "warten", []
     st = str(d.get("status") or "").strip().lower()
@@ -250,7 +274,7 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None):
         zeilen = []                         # bisher: nur der feste Text – jetzt zusätzlich der Abgleich (a_…), sonst nichts
     zeilen += [z for z in az + zus if z not in zeilen and not _MESS.match(z)]
     if ibl_an:
-        zeilen = [z for z in zeilen if not IBL_PRAEFIX.match(z)]
+        zeilen = [z for z in zeilen if not (IBL_PRAEFIX.match(z) and _ibl_doppelt(z, ibl_module))]
     # kaiscribe-senf-titel-n1: Inhalt wie bisher (ohne „RH xx · Untersuchung ·“, gekürzt, höchstens 6 Zeilen); der Kopf
     # der Rohzeile bestimmt nur noch die Titelzeile „[SENF] <Untersuchung>:“ davor (senf_anzeige.gliederung)
     # senf-je-untersuchung-n1 Nachtrag 1: Zeilengrenze je Block (Befund ≤ 3 + 1 Ergebnis) statt gesamt; Blöcke ohne
@@ -632,6 +656,18 @@ class Waechter:
     def _rahmen_art(self):
         return getattr(self.cfg, "sm_senf_rahmen", RAHMEN_STANDARD)
 
+    def _ibl_module(self, s):
+        """senf-struktur-vorrang-n1: Module, zu denen SM_IBL in dieser Sitzung Sätze einfügt (None = SM_IBL aus/unklar)."""
+        if not s.ibl_an:
+            return None
+        try:
+            return ibl_module_von(ibl_zeilen(self.lese_ibl(getattr(self.cfg, "ibl_ablage", "X:\\IBL-Vorbefunde"), s.nr)))
+        except Exception:
+            return None
+
+    def _senf_zeilen(self, s, d):
+        return senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art(), ibl_module=self._ibl_module(s))
+
     def uebernehmen_anfordern(self):
         """Taste „Übernehmen“ (beliebiger Thread): beim nächsten Takt die Marken im offenen Diktat entfernen."""
         self._uebernehmen.set()
@@ -825,7 +861,7 @@ class Waechter:
         if not s.senf_fertig and not s.senf_offen and jetzt >= s.senf_naechst:
             s.senf_naechst = jetzt + _senf.NACHLADEN_S
             art, d = self.lese_senf(getattr(self.cfg, "senf_ordner", _senf.SENF_ORDNER_STANDARD), s.nr)
-            zust, zeilen = senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art()) if art == "da" else (("nichts", []) if art == "aus" else ("warten", []))
+            zust, zeilen = self._senf_zeilen(s, d) if art == "da" else (("nichts", []) if art == "aus" else ("warten", []))
             if zust == "fertig":
                 s.senf_offen = zeilen
                 s.senf_offen_v = _senf.datei_v(d)
@@ -842,9 +878,9 @@ class Waechter:
                 if s.senf_v is None:
                     s.senf_v = s.senf_offen_v if s.senf_offen_v is not None else v     # Grundlage: nichts „nachholen“
                     if s.senf_offen_v is None:
-                        s.senf_bekannt |= set(senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art())[1])
+                        s.senf_bekannt |= set(self._senf_zeilen(s, d)[1])
                 elif v > s.senf_v:
-                    zust, zeilen = senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art())
+                    zust, zeilen = self._senf_zeilen(s, d)
                     if zust == "fertig":
                         da = _zeilen_im_text(s.text)
                         nach = [z for z in zeilen if z not in s.senf_bekannt and not ist_rahmen(z)
@@ -868,8 +904,16 @@ class Waechter:
         # IB Lab
         if s.ibl_an and jetzt >= s.ibl_naechst and jetzt - s.t0 <= IBL_MAX_S:
             s.ibl_naechst = jetzt + IBL_NACHLADEN_S
+            # senf-struktur-vorrang-n1: steht die „IB Lab: <MODUL> …“-Zeile schon im Senf-Rahmen (SM_IBL hatte damals
+            # nichts zu dem Modul), kommt derselbe Befund nicht ein zweites Mal als SM_IBL-Satz
+            im_rahmen = {ibl_modul(z) for z in list(s.senf_bekannt) + list(s.senf_offen or []) + list(_zeilen_im_text(s.text))
+                         if IBL_PRAEFIX.match(str(z or "").replace(SENF_FOLGE, ""))} - {None}
             for k, zeilen in ibl_zeilen(self.lese_ibl(getattr(self.cfg, "ibl_ablage", "X:\\IBL-Vorbefunde"), s.nr)):
                 if k not in s.ibl_erledigt and k not in s.ibl_offen:
+                    if ibl_module_von([(k, zeilen)]) & im_rahmen:
+                        s.ibl_erledigt.add(k)
+                        self.log(f"[SM] {s.nr}: IB-Lab-Satz {k.rsplit('_', 1)[-1]} steht schon im Senf-Rahmen – nicht doppelt")
+                        continue
                     s.ibl_offen[k] = zeilen
         if not s.senf_offen and not s.ibl_offen:
             return
