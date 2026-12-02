@@ -6,7 +6,7 @@ kein Block „IB Lab / Rho:“, obwohl das Senf-Feld ihn zeigte.
 Ursache: `sm_einfuegen.senf_zeilen` warf bei aktivem SM_IBL (kp) JEDE Zeile „IB Lab: …“ aus dem Rahmen, damit der
 IB-Lab-Satz nicht doppelt in den Brief kommt. Das galt auch, wenn SM_IBL zu diesem Modul selbst nichts einfügt.
 
-## Geändert (Version beim Zusammenführen, enthält 3.33.13)
+## Geändert (3.33.14, enthält 3.33.13)
 - `senf_zeilen(..., ibl_module=…)`: Bei SM_IBL fällt eine „IB Lab: <MODUL> …“-Zeile nur noch weg, wenn SM_IBL für GENAU
   dieses Modul selbst Sätze hat (Wächter liest dafür dieselbe IB-Lab-Ablage wie SM_IBL). Sonst bleibt sie im Sammelblock.
   Ist das Modul unbekannt (None), gilt wie bisher: die Zeile fällt weg.
