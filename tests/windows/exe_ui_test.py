@@ -407,6 +407,14 @@ def fall_m(state, work, hwnd=None):
     m["knopf"] = ph("maske_knopf#1#m")
     m["ins2"] = ph("sm_INS#m3", 1.0)
     bild("M_befund_ohne_vorbefund.png")
+    # mammo-maske-cursor-rechts-n1 (Peter 03.12.2026, RH091): Maske offen, Klick in den Befund rechts → Record → INS: das
+    # Diktat steht wörtlich an der Klick-Stelle, die Maske bleibt unverändert (kein Neubau aus der Maske)
+    c0 = str((m["ins2"] or {}).get("result_voll") or "").find("Kleinfleckig")
+    ph("chirp#zusätzlich herd rechts unten|")
+    m["c_klick"] = ph(f"befund_klick#{max(c0, 0)}|c1")
+    m["c_rec"] = ph("sm_RECORD#c1")
+    m["c_ins"] = ph("sm_INS#c1", 1.5)
+    bild("M_cursor_rechts.png")
     m["abbrechen"] = ph("cas_abbrechen#m2")
     # v3.15.4 (Peter 15.10.): SpeechMike Ambient ohne F1–F4 (Play/Command), Markieren + Drüberdiktieren, Tippen in der
     # Pause, F3/F4 auf der Tastatur — derselbe Weg wie Gerät/Tastatur (Dekodierer bzw. bind_all-Handler)
@@ -1194,6 +1202,14 @@ cm("INS → Befund ohne Vorbefund: Normalbaustein, getipptes Ergebnis, ACR/BIRAD
    r2.startswith("## Mammographie beidseits – Screening") and "Mammographie: Kleinfleckig strukturierter Drüsenkörper." in r2
    and "## Ergebnis\nUnauffälliger Befund.\nACR: 1\nBIRADS: 1" in r2 and SCREENING_12 in r2, r2[:700])
 
+rc, c0 = str((MM.get("c_ins") or {}).get("result_voll") or ""), r2.find("Kleinfleckig")
+cm("mammo-maske-cursor-rechts-n1: Maske offen + Klick in den Befund rechts → Record „Ergänzung an Cursor-Stelle“ (nicht ins "
+   "Maskenfeld); INS → Diktat wörtlich an der Stelle, Rest gleich, Maske unverändert",
+   c0 > 0 and "Ergänzung an Cursor-Stelle" in str((MM.get("c_rec") or {}).get("status_text"))
+   and gm("c_rec", "abschnitte_offen") == 0 and rc.startswith(r2[:c0]) and rc.endswith(r2[c0:])
+   and "herd rechts unten" in rc.lower() and gm("c_ins", "version") == gm("ins2", "version")
+   and gm("c_ins", "befund_version") == gm("ins2", "befund_version"),
+   json.dumps({k: (MM.get(k) or {}).get("status_text") for k in ("c_rec", "c_ins")}, ensure_ascii=False) + rc[:500])
 A_MAMMO = ("Verglichen mit 05.06.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen sowie Gefäßverkalkungen. "
            "Neu aufgetretener Herd links oben außen. Cutis und Subcutis unauffällig.")
 cm("v3.15.4 SpeechMike Ambient erkannt → Hilfezeile „Play = übernehmen · Command = Maske aus“ (ohne F3/F4)",

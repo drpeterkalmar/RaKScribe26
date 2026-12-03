@@ -523,6 +523,132 @@ check("Text steht schon im Diktat-Feld → Maske offen, aber nicht gezeigt (Hinw
 app.cas_abbrechen()
 check("Abbrechen → Maske zu", app._maske is None)
 
+# ───────────── 4b. mammo-maske-cursor-rechts-n1 (Peter 03.12.2026, RH091): Cursor/Markierung im Befund rechts gewinnt
+# auch mit offener Maske – das Diktat kommt wörtlich an die Stelle, die Maske bleibt, kein Neubau. Fokus in der Maske
+# (Klick/Spulen) → Maskenfeld wie bisher. INS mit Handänderungen rechts → erst Hinweis, zweites INS = Neubau, Strg+Z zurück.
+LOG = []
+_log_alt = mod.log
+mod.log = lambda *a: LOG.append(" ".join(str(x) for x in a))
+app.transcript_text.text = app.result_text.text = ""
+ablegen("20261015010", "m10")
+app._cas_einmal()
+leistungen("m10", "20261015010", [L_MAMS, L_SONO])
+kontext("m10", "20261015010")
+app._cas_einmal()
+m = app._maske
+for i in range(4):
+    app._maske_knopf(i)
+app.sm_ins()
+ruhe()
+B0 = app.result_text.text
+check("Cursor rechts (Vorbereitung): Maske → Befund rechts", B0.startswith("## Mammographie beidseits") and app._maske_an
+      and "Cutis und Subcutis unauffällig." in B0, B0)
+tb = S.FakeTb(app.result_text)
+app.result_text._textbox = tb
+FOKUS = {"f": tb}
+app.focus_get = lambda: FOKUS["f"]
+app.status_badge = S.FakeWidget()
+mod._fokus_ist_eigenes_fenster = lambda: True
+app.nur_text_var = Var(False)
+P = B0.index("Cutis und Subcutis")
+tb.marks["insert"] = P
+app._befund_klick()                       # Klick rechts (ohne Auswahl) → Cursor gilt
+zustand_vor, version_vor = m.zustand(), m.version
+CHIRP[:] = ["zusätzlich kleiner Herd links"]
+KORR.clear(); LOG.clear()
+app.sm_record()
+status_rec = app.status_badge.cfg.get("text", "")
+check("Maske + Cursor rechts (Nur Text aus) → Record: Ergänzung an Cursor-Stelle, kein Masken-Abschnitt",
+      app._job.zustand == "RECORDING" and not app._maske_lauf and app._einfuegen_ziel == (P, P)
+      and "Ergänzung an Cursor-Stelle" in status_rec and not app._maske_abschnitte and not any(f.wartet for f in m.felder),
+      f"{app._maske_lauf} {app._einfuegen_ziel} {status_rec}")
+check("… Log: „[MASKE] Record: Cursor/Markierung im Befund rechts → Ergänzung an Cursor“",
+      any("Ergänzung an Cursor, Maske bleibt" in l for l in LOG), LOG[-6:])
+sprechen()
+app.sm_ins()
+ruhe()
+B1 = app.result_text.text
+EIN = B1[P:len(B1) - (len(B0) - P)]
+check("… INS: Diktat wörtlich an der Cursor-Stelle, übriger Befund Zeichen für Zeichen gleich",
+      B1.startswith(B0[:P]) and B1.endswith(B0[P:]) and "kleiner herd links" in EIN.lower(), repr(B1[P - 20:P + 60]))
+check("… Maske unverändert (Felder, Version), kein Neubau aus der Maske, EOL wäre frei",
+      m.zustand() == zustand_vor and m.version == version_vor and not any("INS: Befund aus" in l for l in LOG)
+      and app._maske_eol_pruefen(), f"{m.zustand()} / {[l for l in LOG if 'MASKE' in l]}")
+check("… KI-Korrektur nur fürs Dazudiktierte (nie der Vorbefund)", KORR == ["zusätzlich kleiner Herd links"], KORR)
+
+# Markierung rechts + Nur Text an → Ersetzen
+app.nur_text_var = Var(True)
+MARK = "Cutis und Subcutis unauffällig."
+A = B1.index(MARK)
+tb.sel = (A, A + len(MARK))
+tb.marks["insert"] = A + len(MARK)
+app._befund_klick()                       # Loslassen mit Auswahl = Markierung
+CHIRP[:] = ["Cutis verdickt"]
+LOG.clear()
+app.sm_record()
+status_rec = app.status_badge.cfg.get("text", "")
+check("Maske + Markierung rechts (Nur Text an) → Record: ersetzt die Markierung",
+      not app._maske_lauf and app._einfuegen_ziel == (A, A + len(MARK))
+      and f"Ersetzt markierten Text ({len(MARK)} Zeichen)" in status_rec, f"{app._einfuegen_ziel} {status_rec}")
+sprechen()
+app.sm_ins()
+ruhe()
+B2 = app.result_text.text
+check("… INS: genau die Markierung ersetzt, Rest gleich, Maske unverändert",
+      B2.startswith(B1[:A]) and B2.endswith(B1[A + len(MARK):]) and "cutis verdickt" in B2.lower() and MARK not in B2
+      and m.zustand() == zustand_vor and m.version == version_vor, repr(B2[A - 10:A + 50]))
+tb.sel = None
+
+# Fokus in der Maske (Klick ins Sono-Feld) – der Tastatur-Fokus steht noch rechts → trotzdem Maskenfeld
+app._maske_klick(2)
+CHIRP[:] = ["keine Herde"]
+LOG.clear()
+app.sm_record()
+status_rec = app.status_badge.cfg.get("text", "")
+check("Klick in die Maske (Fokus rechts noch alt) → Record ins Maskenfeld, Status „Maske: Sonographie“",
+      app._maske_lauf and app._einfuegen_ziel is None and m.felder[2].wartet
+      and f"Maske: {m.felder[2].label}" in status_rec, f"{app._maske_lauf} {status_rec}")
+taste("FF")
+check("… Spulen während der Aufnahme: Status folgt dem Feld", f"Maske: {m.felder[3].label}"
+      in app.status_badge.cfg.get("text", ""), app.status_badge.cfg.get("text", ""))
+taste("REW")
+sprechen()
+app.sm_ins()
+ruhe()
+check("… INS: rechts stehen Ergänzungen von Hand → kein stiller Neubau, Hinweis, bereit",
+      app.result_text.text == B2 and "INS noch einmal baut den Befund neu" in app._letzter_hinweis
+      and app._job.zustand == "READY" and "diktat" in m.zustand(), f"{app._letzter_hinweis} {m.zustand()}")
+app.sm_ins()
+ruhe()
+B3 = app.result_text.text
+check("… zweites INS → Befund neu aus der Maske (Sono diktiert), Ergänzungen weg",
+      B3.startswith("## Mammographie beidseits") and "Herde" in B3 and "kleiner herd links" not in B3.lower()
+      and B3 != B2, B3[:400])
+app._rueckgaengig()
+check("… Strg+Z holt den Stand mit den Ergänzungen zurück", app.result_text.text == B2, app.result_text.text[:200])
+app._rueckgaengig()
+check("… Strg+Z noch einmal = wieder der Maskenbefund", app.result_text.text == B3)
+LOG.clear()
+app.sm_ins()
+S.pump(app, lambda: False, 0.2)
+check("Maskenbefund unverändert + INS → kein Hinweis auf Handänderungen (wie bisher neu gebaut)",
+      not any("Änderungen von Hand" in l for l in LOG), [l for l in LOG if "MASKE" in l])
+ruhe()
+
+# Befund rechts geklickt, aber Fokus inzwischen weg (anderes Fenster) → Maskenfeld wie bisher
+app._befund_klick()
+FOKUS["f"] = None
+mod._fokus_ist_eigenes_fenster = lambda: False
+CHIRP[:] = ["unauffällig"]
+app.sm_record()
+check("Klick rechts, Fokus danach weg → Record ins Maskenfeld (wie bisher)", app._maske_lauf and app._einfuegen_ziel is None)
+app.reset_dictation()
+S.pump(app, lambda: False, 0.3)
+app.cas_abbrechen()
+mod.log = _log_alt
+app.result_text._textbox = None
+del app.focus_get
+
 # ───────────── 5. Tastenbelegung im Protokoll/Konfig ─────────────
 check("Konfig: Belegung aus masken.json (FF/REW/F3/F4)", mod.MASKE_TASTEN == {"FF": "naechstes_feld", "REW": "voriges_feld",
       "F3": "uebernehmen", "F4": "maske_umschalten"}, mod.MASKE_TASTEN)

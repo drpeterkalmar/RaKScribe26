@@ -684,6 +684,11 @@ ERGAENZUNG_STATUS = {"RECORDING": f"{ERGAENZUNG} · Aufnahme läuft · Pause = e
                      "PAUSED": f"{ERGAENZUNG} · Pause – steht rechts · Record: weiter · EOL: abschließen",
                      "PROCESSING": f"{ERGAENZUNG} wird eingefügt… – {ERGAENZUNG_REST}"}
 ERGAENZUNG_EOL = "Ergänzung wird eingefügt – danach EOL nochmals zum Abschließen"
+# mammo-maske-cursor-rechts-n1 (Peter 03.12.2026, RH091): bei offener Mammo-Maske sagt die Statuszeile, wohin das Diktat
+# geht – ins Maskenfeld oder (Cursor/Markierung im Befund rechts) wörtlich an die Stelle rechts („Ergänzung an Cursor“)
+MASKE_STATUS = "Maske: {feld}"
+MASKE_HANDAENDERUNG = ("Rechts stehen Ergänzungen von Hand – INS noch einmal baut den Befund neu aus der Maske "
+                       "(Strg+Z holt die Ergänzungen zurück), EOL schickt ihn so weiter")
 NUMMERN_ENTPRELLEN_MS = 300   # kaiscribe-nummern-zeller-n1: Ergebnis-Nummern ~300 ms nach der letzten Änderung
 ERGAENZUNG_EOL_FERTIG = "Ergänzung eingefügt – EOL nochmals zum Abschließen"
 # kaiscribe-sammel-2311 (Peter 23.11.2026, Videos RH 156/165: „funzt ned“): markierter Text im Befund wird durch das
@@ -1220,6 +1225,12 @@ class RaKScribeApp(ctk.CTk):
         self._stand_erst_geruest = False
         self._rueck = None
         self._vor_lauf = None
+        # mammo-maske-cursor-rechts-n1: wohin geht ein Record bei offener Mammo-Maske? "maske" (Klick/Springen in der
+        # Maske, Standard) oder "rechts" (zuletzt in den Befund rechts geklickt/markiert); Befund, den die Maske zuletzt
+        # gebaut hat (Vergleich: stehen rechts Handänderungen?), INS-Bestätigung für den Neubau trotz Handänderungen
+        self._maske_seite = "maske"
+        self._maske_befund_text = None
+        self._maske_neubau_ok = None
         self._live_aus = False       # Live-Anzeige ausgefallen (Aufnahme läuft weiter)
         # v3.8.0 SpeechMike: Nachdiktat, reparierte Abschnitte, Kontrollschritt (INS → prüfen → EOL)
         self._basis = ""             # bisheriges Diktat, an das eine SpeechMike-Aufnahme anschließt
@@ -1776,6 +1787,7 @@ class RaKScribeApp(ctk.CTk):
                 art, _, rest = phase.partition("#")
                 nr, _, text = rest.partition("|")
                 i = int(nr.split("#")[0])
+                self._maske_seite = "maske"   # mammo-maske-cursor-rechts-n1: wie mit der Maus in der Maske
                 if art == "maske_klick":
                     self._maske_klick(i)
                 elif art == "maske_knopf":
@@ -1798,6 +1810,7 @@ class RaKScribeApp(ctk.CTk):
                     von, _, bis = phase.split("#")[1].partition("|")
                     von, bis = int(von or 0), int(bis or von or 0)
                     self._st_ziel = True
+                    self._maske_seite = "rechts"   # wie ein Maus-Markieren im Befund (endet mit Loslassen)
                     tb.focus_set()
                     tb.tag_remove("sel", "1.0", "end")
                     if bis > von:
@@ -1881,9 +1894,11 @@ class RaKScribeApp(ctk.CTk):
             elif phase.startswith("minimieren"):
                 self.iconify()
                 self.after(800, lambda p=phase: dump(p))
-            elif phase.startswith(("befund_suchen#", "maske_suchen#")):
+            elif phase.startswith(("befund_suchen#", "maske_suchen#", "befund_klick_vor#")):
                 # v3.16.0 (WAV-Ablauf, Korrektur-Diktat): erste Fundstelle eines Suchtexts markieren (Alternativen mit |,
                 # Groß/klein egal) — befund_suchen#Gonarthrose|Erguss bzw. maske_suchen#<Feld>|<Text>|<Text>
+                # mammo-maske-cursor-rechts-n1: befund_klick_vor#<Text>|<Text> = Einzelklick (ohne Auswahl) vor die
+                # Fundstelle im Befund rechts (Abnahme „Diktat an der Cursor-Stelle“ mit offener Mammo-Maske)
                 self._st_suchen_markieren(phase)
                 dump(phase)
             elif phase.startswith("audio_laden#"):
@@ -1990,7 +2005,15 @@ class RaKScribeApp(ctk.CTk):
             if von >= 0:
                 bis = von + len(such)
                 self._st_ziel = True
-                if art == "maske_suchen":
+                self._maske_seite = "maske" if art == "maske_suchen" else "rechts"   # mammo-maske-cursor-rechts-n1
+                if art == "befund_klick_vor":
+                    bis = von
+                    tb = self.result_text._textbox
+                    tb.focus_set()
+                    tb.tag_remove("sel", "1.0", "end")
+                    tb.mark_set("insert", f"1.0+{von}c")
+                    self._befund_klick()
+                elif art == "maske_suchen":
                     self._maske_ui.markieren(i, von, bis)
                 else:
                     tb = self.result_text._textbox
@@ -2391,6 +2414,9 @@ class RaKScribeApp(ctk.CTk):
                 label = ERGAENZUNG_STATUS["PROCESSING"] if not n else MARKIERUNG_STATUS["PROCESSING"].format(n=n)
         elif raw in EINBAU_STATUS.get(getattr(self, "_einbau", None), {}):
             label = EINBAU_STATUS[self._einbau][raw]   # 3.19.16: „Ergänzung“ bzw. „Neuer Befund“
+        elif raw in ("RECORDING", "PAUSED") and getattr(self, "_maske_lauf", False) \
+                and getattr(self, "_maske", None) is not None:
+            label = f"{MASKE_STATUS.format(feld=self._maske.feld.label)} · {label}"   # mammo-maske-cursor-rechts-n1
         if raw == "RECORDING" and getattr(self, "_live_aus", False):
             label += " · Live-Anzeige ausgefallen"  # Umbau Schritt 6: Aufnahme läuft trotzdem weiter
         self.status_badge.configure(text=f"   ●  {label}   ", fg_color=bg, text_color=TEXT_PRIMARY)
@@ -2546,7 +2572,19 @@ class RaKScribeApp(ctk.CTk):
             self._maske_lauf = self._maske_aktiv()   # v3.15.0: Abschnitt je Feld statt eines Diktats
             self._maske_abschnitte, self._maske_offen_k = {}, None
             self._ziel_text = ""
-            self._einfuegen_ziel = None if self._maske_lauf else self._einfuege_ziel_ermitteln()
+            if self._maske_lauf and getattr(self, "_maske_seite", "maske") == "rechts":
+                # mammo-maske-cursor-rechts-n1 (Peter 03.12.2026, RH091): zuletzt in den Befund rechts geklickt bzw.
+                # dort markiert → gleiche Regel wie ohne Maske: Cursor/Markierung rechts gewinnt, das Diktat kommt
+                # wörtlich an diese Stelle, die Maske bleibt unverändert (kein Neubau aus der Maske)
+                self._einfuegen_ziel = self._einfuege_ziel_ermitteln()
+                if self._einfuegen_ziel is not None:
+                    self._maske_lauf = False
+                    log("[MASKE] Record: Cursor/Markierung im Befund rechts → Ergänzung an Cursor, Maske bleibt "
+                        "unverändert")
+                else:
+                    log("[MASKE] Record: Befund rechts ohne Cursor (Fokus weg) → Maskenfeld")
+            else:
+                self._einfuegen_ziel = None if self._maske_lauf else self._einfuege_ziel_ermitteln()
             if self._einfuegen_ziel is not None and self._ziel_text:
                 log(f"[EINFÜGEN] {MARKIERUNG.format(n=len(self._ziel_text))}: Diktat ersetzt Stelle "
                     f"{self._einfuegen_ziel} (wörtlich, Nur Text {'an' if self.nur_text_aktiv() else 'aus'}).")
@@ -2830,6 +2868,7 @@ class RaKScribeApp(ctk.CTk):
 
     def _befund_klick(self, _evt=None):
         """Maustaste im Befund losgelassen: ohne Auswahl = echter Einzelklick → Markierung aufgehoben, Cursor gilt."""
+        self._maske_seite = "rechts"   # mammo-maske-cursor-rechts-n1: mit Mammo-Maske gilt jetzt der Befund rechts
         try:
             tb = self.result_text._textbox
             if not tb.tag_ranges("sel"):
@@ -3307,6 +3346,8 @@ class RaKScribeApp(ctk.CTk):
             self._nummern_stand = br.edits_anwenden(text, edits) if edits else text
             if not edits:
                 return False
+            if text == getattr(self, "_maske_befund_text", None):   # mammo-maske-cursor-rechts-n1: keine Handänderung
+                self._maske_befund_text = self._nummern_stand
             n, tb = len(edits), getattr(self.result_text, "_textbox", None)
             if tb is None:                           # (Attrappe ohne Tk-Text) ganzer Text
                 self.result_text.delete("1.0", "end")
@@ -4396,6 +4437,8 @@ class RaKScribeApp(ctk.CTk):
             self._lektor_zeit = time.monotonic()
             if jetzt == lauf.basis and getattr(self, "_stand_ks", None) == lauf.basis:
                 self._stand_ks = self.result_text.get("1.0", "end-1c")   # Restructure: Lektor-Fassung = KaiScribe-Stand
+            if jetzt == getattr(self, "_maske_befund_text", None):       # mammo-maske-cursor-rechts-n1: wie oben
+                self._maske_befund_text = self.result_text.get("1.0", "end-1c")
         if zeilen:
             self._cas_hinweise_zeigen(list(getattr(self, "_cas_hinweise", []) or []) + zeilen)
         if NUTZUNG is not None:
@@ -5315,6 +5358,8 @@ class RaKScribeApp(ctk.CTk):
             self._sm_sitzung_leeren()
         self._maske, self._maske_an, self._maske_lauf = None, False, False
         self._maske_abschnitte, self._maske_offen_k = {}, None
+        self._maske_seite, self._maske_befund_text, self._maske_neubau_ok = "maske", None, None
+        self._maske_vorher = None
         self._maske_warnung_version = self._maske_befund_version = None
         self._maske_warnung, self._maske_f3_zuletzt, self._maske_ins_warnung = "", None, False
         ui = getattr(self, "_maske_ui", None)
@@ -5358,6 +5403,7 @@ class RaKScribeApp(ctk.CTk):
             log_exception("[MASKE] nicht geöffnet")
             return
         self._maske = m
+        self._maske_seite, self._maske_befund_text, self._maske_neubau_ok = "maske", None, None
         frei = (self._job.zustand in (_js.READY, _js.ERROR) and not self.transcript_text.get("1.0", "end-1c").strip()
                 and (not self.result_text.get("1.0", "end-1c").strip() or self._nur_geruest()))
         self._maske_an = frei
@@ -5381,6 +5427,7 @@ class RaKScribeApp(ctk.CTk):
                               "(es steht schon Text da)", 8000)
 
     def _maske_zeigen(self):
+        self._maske_seite = "maske"   # mammo-maske-cursor-rechts-n1: Maske (wieder) an → Record diktiert ins Feld
         ui = self._maske_ui_holen()
         if ui is not None:
             try:
@@ -5475,6 +5522,9 @@ class RaKScribeApp(ctk.CTk):
                              warnung=self._maske_warnung_text(), gesperrt=gesperrt)
         except Exception:
             log_exception("[MASKE] Anzeige")
+        raw = getattr(self, "_status_raw", "")
+        if getattr(self, "_maske_lauf", False) and raw in ("RECORDING", "PAUSED"):
+            self.update_status(raw)   # mammo-maske-cursor-rechts-n1: „Maske: <Feld>“ folgt dem aktiven Feld
 
     def _maske_warnung_text(self):
         """Warnung nach INS (nur die NOCH offenen Felder — weg, sobald keins mehr offen ist) + Hinweis zum Vorbefund."""
@@ -5557,6 +5607,7 @@ class RaKScribeApp(ctk.CTk):
         if self._job.zustand == _js.PROCESSING:
             self._kurzhinweis("Befund wird erstellt – bitte kurz warten")
             return
+        self._maske_seite = "maske"   # mammo-maske-cursor-rechts-n1: Vorspulen/Rückspulen = zurück in die Maske
         if not (m.naechstes() if richtung > 0 else m.voriges()):
             self._kurzhinweis("Letztes Feld – INS erstellt den Befund" if richtung > 0 else "Erstes Feld", 3000)
             return
@@ -5579,6 +5630,7 @@ class RaKScribeApp(ctk.CTk):
         m = self._maske
         if m is None or self._job.zustand == _js.PROCESSING:
             return
+        self._maske_seite = "maske"   # mammo-maske-cursor-rechts-n1: F3/Knopf am Feld = Arbeit in der Maske
         f = m.felder[i]
         name = name or self._maske_tastenname("uebernehmen")
         if f.quelle in (_mk.DIKTAT, _mk.GETIPPT):
@@ -5616,6 +5668,7 @@ class RaKScribeApp(ctk.CTk):
         m = getattr(self, "_maske", None)
         if m is None or self._job.zustand == _js.PROCESSING:
             return
+        self._maske_seite = "maske"   # mammo-maske-cursor-rechts-n1
         f = m.felder[i]
         if not f.sichtbar:
             m.sichtbar_schalten(i)
@@ -5629,6 +5682,7 @@ class RaKScribeApp(ctk.CTk):
         m = getattr(self, "_maske", None)
         if m is None or self._job.zustand == _js.PROCESSING:
             return None
+        self._maske_seite = "maske"   # mammo-maske-cursor-rechts-n1: Klick in die Maske → Record diktiert ins Feld
         if i != m.aktiv:
             if self._job.zustand == _js.RECORDING:
                 m.gehe_zu(i)
@@ -5826,6 +5880,26 @@ class RaKScribeApp(ctk.CTk):
                               "den Vorbefund", 6000)
             self._maske_anzeigen()
             return
+        # mammo-maske-cursor-rechts-n1 (Peter 03.12.2026): stehen rechts Ergänzungen von Hand (z. B. an der Cursor-Stelle
+        # diktiert), baut INS den Befund nicht still neu aus der Maske – erst Hinweis, INS noch einmal (ohne Änderung)
+        # = Neubau; Strg+Z holt dann den Stand mit den Ergänzungen zurück (3.19.16: nie still überschreiben)
+        rechts = self.result_text.get("1.0", "end-1c")
+        if self._maske_handaenderung(rechts):
+            schluessel = (m.version, rechts)
+            if getattr(self, "_maske_neubau_ok", None) != schluessel:
+                self._maske_neubau_ok = schluessel
+                if nach_aufnahme:
+                    self._job.ereignis("report_done", gen)
+                    self.record_btn.configure(state="normal", text=" Aufnahme Starten (F10) ", fg_color=ACCENT_PURPLE)
+                    self.level_indicator.configure(fg_color=READY_GREEN, width=0)
+                    self.update_status("READY", "ready")
+                log("[MASKE] INS: rechts stehen Änderungen von Hand – kein Neubau, Hinweis (INS noch einmal = neu)")
+                self._kurzhinweis(MASKE_HANDAENDERUNG, 10000)
+                self._maske_anzeigen()
+                return
+            log("[MASKE] INS: Neubau trotz Änderungen von Hand bestätigt (Strg+Z holt sie zurück)")
+        self._maske_neubau_ok = None
+        self._maske_vorher = rechts
         if not nach_aufnahme:
             if self._job.ereignis("ins") is None:
                 return
@@ -5872,12 +5946,25 @@ class RaKScribeApp(ctk.CTk):
     def _maske_befund_zeigen(self, gen, report, hinweise, einsatz, version):
         self.result_text.delete("1.0", "end")
         self.result_text.insert("1.0", report)
+        vorher = getattr(self, "_maske_vorher", None) or ""
+        if vorher.strip() and vorher != report:
+            self._rueck = vorher            # mammo-maske-cursor-rechts-n1: Strg+Z = Stand vor dem Neubau (samt Ergänzungen)
         self._maske_befund_version = version
         self._cas_hinweise_zeigen(hinweise)
         if einsatz is not None or getattr(self, "_cas", None) is not None:
             self._ibl_nach_lauf(type("Erg", (), {"ibl": einsatz})())
         self._lauf_fertig(gen)
+        self._maske_befund_text = self.result_text.get("1.0", "end-1c")   # Vergleich: Änderungen von Hand?
+        self._maske_seite = "maske"     # neuer Befund aus der Maske: Record diktiert wieder ins Feld (bis Klick rechts)
         self._maske_anzeigen()
+
+    def _maske_handaenderung(self, rechts):
+        """mammo-maske-cursor-rechts-n1: Steht rechts Text, den die Maske so nicht gebaut hat (Ergänzung an Cursor,
+        getippt, freier Befund vor dem Einschalten der Maske)? Leeres Feld bzw. unberührtes IB-Lab-Gerüst: nein."""
+        r = (rechts or "").strip()
+        if not r or self._nur_geruest():
+            return False
+        return r != (getattr(self, "_maske_befund_text", None) or "").strip()
 
     def _maske_eol_pruefen(self):
         """EOL mit Maske: nur ein Befund, der aus dem AKTUELLEN Stand der Maske gebaut wurde (sonst erst INS)."""
