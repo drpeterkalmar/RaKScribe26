@@ -12,6 +12,12 @@ Mammographie-Leistung (wie E2a/E2b), damit die Mammo-Maske aufgeht. Fälle:
 Aufruf (py -3.12, nur Standardbibliothek; alle weiteren Argumente gehen unverändert an diktat_e2e.py fall):
   py -3.12 mammo_cursor_abnahme.py --e2e <...\e2e\diktat_e2e.py> MC1 --nr <Nr> --arbeit <A> --rakscribe <Kopie\KaiScribe.exe>
          --bruecke <...> --schluessel <Praxis-Schlüssel.json> [--wiederholung]
+  --nur-auswerten: kein neuer Lauf, nur <arbeit>\<fall>\ergebnis.json eines früheren Laufs neu auswerten (keine GUI,
+  nichts an CAS/DB).
+Bewertung: die eigenen Prüfungen unten + alle Prüfungen von diktat_e2e AUSSER den drei E2b-Prüfungen, die für MC
+nicht passen (Abnahme 03.12.2026): „Ohne Sono-Diktat“ (MC diktiert Sono absichtlich als Klickziel), „E4a Korrektur im
+Feld“ (MC soll das Maskenfeld gerade NICHT ändern) und „EOL → Ablage“ (vergleicht mit dem Befund nach dem ersten INS;
+MC vergleicht die Ablage selbst mit dem Befund nach der Ergänzung, siehe ABLAGE).
 Ausgabe: die Prüfzeilen von diktat_e2e, danach die eingefügte Stelle (synthetisch) und eine Schlusszeile
   MCABN=<ok|rot> FALL=<MC1|MC2> NR=<Nr> STATUS_CURSOR=<ja|nein> KEIN_MASKENFELD=<ja|nein> STELLE=<ja|nein>
          REST_GLEICH=<ja|nein> MASKE_GLEICH=<ja|nein> ABLAGE=<ja|nein> E2E_EXIT=<rc>
@@ -21,6 +27,7 @@ import json
 import os
 import sys
 
+E2B_NICHT_FUER_MC = ("Ohne Sono-Diktat", "E4a Korrektur im Feld", "EOL → Ablage")
 KLICK = "befund_klick_vor#Keine suspekten|mammären|axillären|Sonographie:"   # vor den Sono-Text (e2_sono.wav)
 MARK = "befund_suchen#axillären Herde|axillaeren Herde|Herde"
 
@@ -64,7 +71,9 @@ def main(argv):
         m.FAELLE[name] = {"titel": f"Mammo-Cursor-Abnahme {name}: Diktat an Cursor/Markierung rechts trotz offener Maske",
                           "eol": True, "abschnitte": 1, "maske": True, "werte": {"ACR": "2", "BIRADS": "1"},
                           "ablauf": ablauf}
-    rc = m.main(["fall"] + rest)
+    nur_auswerten = "--nur-auswerten" in rest
+    rest = [x for x in rest if x != "--nur-auswerten"]
+    rc = None if nur_auswerten else m.main(["fall"] + rest)
     a = {rest[k]: rest[k + 1] for k in range(len(rest) - 1) if rest[k].startswith("--")}
     r = m.json_lesen(os.path.join(os.path.abspath(a.get("--arbeit", ".")), fall, "ergebnis.json")) or {}
     z = r.get("zustand") or {}
@@ -88,11 +97,18 @@ def main(argv):
     print("\n--- Stelle ---\n" + json.dumps({k: mk.get(k) for k in ("text", "von", "bis")}, ensure_ascii=False)
           + "\n--- dort jetzt ---\n" + mitte + "\n--- Status bei RECORD ---\n" + str(st.get("status_text"))
           + "\n--- abgelegter Text (<Nr>.rakscribe.txt, synthetisch) ---\n" + txt + "\n--- Ende ---")
-    ok = status_ok and kein_feld and stelle and rest_gleich and maske_gleich and bool(txt) and rc == 0
+    ablage = bool(txt) and m._gleich(txt, erg)
+    pr = r.get("pruefungen") or []
+    e2e_rot = [q["pruefung"] for q in pr if not q.get("ok") and not q["pruefung"].startswith(E2B_NICHT_FUER_MC)]
+    e2e_ok = bool(pr) and not e2e_rot
+    for q in e2e_rot:
+        print("E2E rot: " + q)
+    ok = status_ok and kein_feld and stelle and rest_gleich and maske_gleich and ablage and e2e_ok
     j = lambda b: "ja" if b else "nein"   # noqa: E731
     print(f"MCABN={'ok' if ok else 'rot'} FALL={fall} NR={a.get('--nr')} STATUS_CURSOR={j(status_ok)} "
           f"KEIN_MASKENFELD={j(kein_feld)} STELLE={j(stelle)} REST_GLEICH={j(rest_gleich)} "
-          f"MASKE_GLEICH={j(maske_gleich)} ABLAGE={j(bool(txt))} E2E_EXIT={rc}")
+          f"MASKE_GLEICH={j(maske_gleich)} ABLAGE={j(ablage)} E2E={'ok' if e2e_ok else 'rot'} "
+          f"E2E_EXIT={'-' if rc is None else rc}")
     return 0 if ok else 1
 
 
