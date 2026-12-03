@@ -6143,13 +6143,13 @@ def sm_waechter_main(nachfolger=False):
         if not neustart_sperre.acquire(False):
             return
         try:
-            _sme.uebergabe_schreiben(uebergabe_pfad, zustand["w"].uebergabe())
+            _sme.uebergabe_schreiben(uebergabe_pfad, zustand["w"].uebergabe())     # lokal, keine Texte
         except Exception:
             pass
-        ok = _sme.waechter_starten(exe, nachfolger=True)
-        log(f"[SM] Wächter-Prozess startet neu ({wer}, pid {os.getpid()}): {grund} – Nachfolger "
-            f"{'gestartet' if ok else 'NICHT gestartet (KaiScribe-Fenster/Anmeldung startet ihn)'}")
+        ok = _sme.waechter_starten(exe, nachfolger=True)  # wartet bis NACHFOLGER_WARTEN_S auf den Mutex
         _sme.waechter_sperre_freigeben()
+        _sme.log_kurz(log, f"[SM] Wächter-Prozess startet neu ({wer}, pid {os.getpid()}): {grund} – Nachfolger "
+                      f"{'gestartet' if ok else 'NICHT gestartet (KaiScribe-Fenster/Anmeldung startet ihn)'}")
         os._exit(3)                                       # beendet auch den hängenden Thread → Zwischenablage frei
 
     w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: warnungen.append((nr, text)),

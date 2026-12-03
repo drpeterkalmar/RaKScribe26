@@ -2139,6 +2139,14 @@ class Thread:
                     self.log(f"[SM] Takt-Fehler {type(e).__name__}: {e}")
 
 
+def log_kurz(log, text, frist_s=2.0):
+    """Log-Zeile schreiben, aber höchstens frist_s darauf warten (das Protokoll liegt auf X: – ein Neustart darf nie daran
+    hängen bleiben)."""
+    t = threading.Thread(target=lambda: log(text), name="sm-log", daemon=True)
+    t.start()
+    t.join(frist_s)
+
+
 class Herzschlag:
     """sm-waechter-haenger-n1: eigener Thread prüft alle HERZ_TAKT_S, ob der Takt-Thread noch durchläuft. Steht er länger
     als HERZ_FRIST_S (Hänger irgendwo außerhalb der Einfüge-Frist), Log „Wächter hing seit …, Neustart“ und neustart(grund).
@@ -2164,7 +2172,7 @@ class Herzschlag:
         seit = time.strftime("%H:%M:%S", time.localtime(self.thread.puls_wand))
         w = getattr(self.thread, "w", None)
         wo = w.wo_jetzt() if w is not None and hasattr(w, "wo_jetzt") else ""
-        self.log(f"[SM] Wächter hing seit {seit} ({alter:.0f} s" + (f", bei: {wo}" if wo else "") + "), "
+        log_kurz(self.log, f"[SM] Wächter hing seit {seit} ({alter:.0f} s" + (f", bei: {wo}" if wo else "") + "), "
                  + ("Neustart" if self.neustart else "kein Neustart (läuft im KaiScribe-Fenster)"))
         if self.neustart:
             try:
@@ -2368,13 +2376,18 @@ class Pruefung:
         return None, ""
 
 
-def exe_seit(pfad, stat=os.stat):
-    """Seit wann liegt die EXE an ihrem Platz? max(Änderung, Anlage) – der X:-Tausch kopiert mit alter Änderungszeit."""
+def exe_seit(pfad, stat=os.stat, windows=os.name == "nt"):
+    """Seit wann liegt die EXE an ihrem Platz? max(Änderung, Anlage) – der X:-Tausch kopiert mit der Bauzeit als Änderungszeit;
+    die Anlagezeit kann durch Windows-„Tunneling“ (Umbenennen binnen 15 s) die alte sein. Grenze: wurde die neue EXE vor dem
+    Start des alten Wächters gebaut und gilt Tunneling, erkennt das Fenster ihn nicht (dann hilft Ab-/Anmelden)."""
     if not pfad:
         return None
     try:
         st = stat(pfad)
-        return max(float(st.st_mtime), float(getattr(st, "st_ctime", 0) or 0))
+        anlage = getattr(st, "st_birthtime", None) if windows else None
+        if anlage is None and windows:
+            anlage = getattr(st, "st_ctime", None)          # Windows bis Python 3.11: ctime = Anlage
+        return float(st.st_mtime) if anlage is None else max(float(st.st_mtime), float(anlage))
     except OSError:
         return None
 

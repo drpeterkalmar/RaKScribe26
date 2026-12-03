@@ -441,10 +441,14 @@ bl, beendet = [], []
 api_b = types.SimpleNamespace(eigene_prozesse=lambda name: P if name == "KaiScribe.exe" else [],
                               beenden=lambda pid: beendet.append(pid) or True)
 st = types.SimpleNamespace(st_mtime=seit - 86400, st_ctime=seit)
-M.exe_seit.__defaults__ = (lambda p: st,)
+M.exe_seit.__defaults__ = (lambda p: st, True)
 n = M.alte_waechter_beenden(r"X:\KaiScribe\Programm\KaiScribe.exe".replace("\\", os.sep), api_b, log=bl.append,
                             jetzt=lambda: seit + 700, eigene_pid=99)
-M.exe_seit.__defaults__ = (os.stat,)
+M.exe_seit.__defaults__ = (os.stat, os.name == "nt")
+check("exe_seit: Windows = max(Bauzeit, Anlage); sonst nur Änderungszeit; fehlt → None",
+      M.exe_seit("x", stat=lambda p: st, windows=True) == seit and M.exe_seit("x", stat=lambda p: st, windows=False)
+      == seit - 86400 and M.exe_seit(os.path.join(tmp, "fehlt.exe")) is None and M.exe_seit(None) is None,
+      (M.exe_seit("x", stat=lambda p: st, windows=True), M.exe_seit("x", stat=lambda p: st, windows=False)))
 check("… beenden: beide Prozesse, Log nennt Anzahl und PIDs; Tausch-Zeit = Anlage (Kopie behält alte Änderungszeit)",
       n == 2 and beendet == [11, 12] and bl and "2 von 2 Prozess(en) beendet (pid 11, 12)" in bl[0], (n, beendet, bl))
 check("… ohne EXE/API → 0", M.alte_waechter_beenden(None, api_b) == 0 and M.alte_waechter_beenden("x.exe", None) == 0)
