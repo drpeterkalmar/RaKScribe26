@@ -1,10 +1,10 @@
 # mammo-maske-cursor-rechts-n1 – Mammo-Maske: Diktat an Cursor rechts landet links (KaiScribe 3.33.16)
 
 ## Abschluss
-Bei Mammo landet ein Diktat jetzt dort, wo du rechts in den Befund geklickt oder markiert hast. Das gilt mit und ohne „Nur Text“, genau wie bei den anderen Befunden. Die Maske bleibt dabei unverändert.
-Klickst du in die Maske oder springst mit den Spul-Tasten, geht das Diktat wie bisher ins Maskenfeld. Die Statuszeile zeigt „Maske: <Feld>“ bzw. „Ergänzung an Cursor-Stelle“.
-Hast du rechts etwas ergänzt, baut INS den Befund nicht mehr still neu: erst ein Hinweis, erst ein zweites INS baut neu, Strg+Z holt den alten Stand zurück.
-Ab morgen früh an allen PCs (Tausch heute ab 17:30 zusammen mit dem Senf-Fix 3.33.15, Abnahme am Testpatienten heute ab 20:15).
+Am Testpatienten heute Abend geprüft: Bei offener Mammo-Maske landete das Diktat genau an der Stelle, wo rechts im Befund geklickt war, bzw. ersetzte genau das markierte Wort (2 von 2 Fällen ok).
+Die Maske blieb dabei unverändert, der Befund wurde nicht neu aus der Maske gebaut, und der Brief enthielt die Ergänzung.
+Die neue Version läuft schon an X:. Du erlebst es ab morgen früh, sobald KaiScribe an deinem PC neu gestartet ist.
+Dein Ablauf bleibt gleich: in die Maske klicken = Maskenfeld, rechts klicken oder markieren = genau dort.
 
 ## Ursache
 `_aufnahme_umschalten` (Record-Start, `source_code/RaKScribe.py`): `self._maske_lauf = self._maske_aktiv()` und
@@ -57,10 +57,55 @@ Markierung rechts wurden nie gelesen. Im RL vom 03.12. (CASWS10, RH091) sieht ma
 - Steht beim Einschalten der Maske (F4) schon freier Text rechts, fragt INS jetzt auch erst nach. Bisher wurde er still ersetzt.
 
 ## Offen
-- Abnahme am Testpatienten und Live-Beleg: Folgejobs (siehe oben).
+- Abnahme am Testpatienten: erledigt (siehe „Nachtrag Abnahme 451898“).
+- Live-Beleg im Ordi-Betrieb: Kontrolle `sm-waechter-haenger-n1-kontrolle` (Fr 04.12.) zählt die `[MASKE] Record:`-Zeilen.
 
 Arbeitsdateien: `~/cj/work/mammo-maske-cursor-rechts-n1/` (version.sh, tests.sh, nachtrag_tausch.txt, nachtrag_kontrolle.txt,
 abnahme_brief.md, ci/job_144212844672.log).
 
 ## Nachtrag Tausch
 Do 03.12.2026 21:08–21:10 im Job kaiscribe-autostart-ueberall-n1-einspielen (gemeinsamer Tausch): **Tausch ja**, X: = **KaiScribe 3.33.16**, SHA256 f41b5dd1a7df65683de534899081089b5d229b15aae5254add83cfc4b59e739a, 56890187 B (KaiScribe.exe und rakscribe26.exe). Ruhe vorher 193 min, kein Abmelden. Rückweg 3.33.12 (`.alt`: `KaiScribe.exe.vor3.33.16-20261203-210834.alt`). Büro-Wächter hat sich selbst umgestellt: `Wächter-Prozess 3.33.16 gestartet (CASWS14/cas, pid 47292, Nachfolger …)`. Offen: die SM-Abnahme am 451898 ab 20:10 und die Mammo-Abnahme (eigene Folgejobs) – in diesem Job nicht gemacht. Peters PC (Karte #681, alter hängender 3.33.12-Wächter): Zustand nicht geprüft; 3.33.16 beendet ihn 10 min nach dem Tausch, sobald KaiScribe dort neu startet.
+
+## Nachtrag Abnahme 451898
+Do 03.12.2026 21:25–21:47, Job `mammo-maske-cursor-rechts-n1-abnahme`, nach dem Tausch (X: = 3.33.16 seit 21:10). Gast-Kopie
+3.33.16 (A\exe9, SHA256 f41b5dd1…e739a ok, 56890187 B), echte Spracherkennung, echte KI, Befunder kp, je ein frischer Eintrag
+mit EINER Leistung `mams` (ohne Sono) am Testpatienten 451898: MC1 = 20261203173, MC2 = 20261203174.
+
+**Ergebnis: beide Fälle ok.**
+- MC1 (Nur Text aus, Klick vor den Sono-Text): Stelle (242,242), dort jetzt „Vereinzelte rundliche Verkalkungen, nicht suspekt.“
+  Status bei RECORD: „Ergänzung an Cursor-Stelle · Aufnahme läuft · Pause = einfügen – der übrige Befund bleibt“.
+- MC2 (Nur Text an, Markierung „axillären Herde“ (272,287)): ersetzt durch „Vereinzelte rundliche Verkalkungen, nicht suspekt“.
+  Status: „Ersetzt markierten Text (15 Zeichen) · Aufnahme läuft · Pause = ersetzen – der übrige Befund bleibt“.
+- Schlusszeilen (Nachauswertung mit korrigiertem Werkzeug, siehe unten):
+  `MCABN=ok FALL=MC1 NR=20261203173 STATUS_CURSOR=ja KEIN_MASKENFELD=ja STELLE=ja REST_GLEICH=ja MASKE_GLEICH=ja ABLAGE=ja E2E=ok`
+  `MCABN=ok FALL=MC2 NR=20261203174 STATUS_CURSOR=ja KEIN_MASKENFELD=ja STELLE=ja REST_GLEICH=ja MASKE_GLEICH=ja ABLAGE=ja E2E=ok`
+- Log der Kopie (MC1; MC2 gleich ab 21:33:11):
+  ```
+  21:30:42 [BEFUNDFELD] Record: maske
+  21:31:11 [MASKE] INS: Befund aus inspektion:diktat mammographie:diktat sonographie:diktat ergebnis:diktat
+  21:31:14 [MASKE] Record: Cursor/Markierung im Befund rechts → Ergänzung an Cursor, Maske bleibt unverändert
+  21:31:14 [EINFÜGEN] Ergänzung … eingefügt (wörtlich, Nur Text aus).
+  21:31:19 [EINFÜGEN] Abschnitt (5.3 s) wird erkannt und an der Stelle eingefügt.
+  21:31:22 [EINFÜGEN] Ergänzung an Cursor-Stelle: 50 Zeichen an Stelle (242, 242) eingefügt (ohne INS).
+  ```
+  MC2: `21:33:38 [EINFÜGEN] Ersetzt markierten Text (15 Zeichen): Diktat ersetzt Stelle (272, 287) (wörtlich, Nur Text an).`
+  Das einzige `[MASKE] INS: Befund aus …` je Lauf steht VOR dem Klick → nach dem Klick kein Neubau aus der Maske.
+- Nebenbei: 21:31:02 ein `[CHIRP3] Token-Fehler`, die automatische Wiederholung ging durch (kein Einfluss).
+
+**Werkzeug-Korrektur (Commit 1162912):** Der erste Durchlauf meldete trotz sechsmal „ja“ `MCABN=rot … E2E_EXIT=1`. Grund:
+`diktat_e2e.py` schickt Mammo-Fälle durch den E2b-Zweig, dessen drei Prüfungen für MC nicht passen („Ohne Sono-Diktat“ –
+MC diktiert Sono absichtlich als Klickziel; „E4a Korrektur im Feld“ – MC soll das Feld gerade nicht ändern; „EOL → Ablage,
+Text gleich=False“ – vergleicht mit dem Befund nach dem ersten INS, die Ablage war gleich dem Befund nach der Ergänzung,
+749 bzw. 732 Zeichen). Die übrigen 8 von 11 e2e-Prüfungen waren ok (CAS-Auftrag angenommen, Maske offen, FF hält am
+Sono-Feld, JobFinished, nicht vidiert). `mammo_cursor_abnahme.py` zählt diese drei jetzt nicht mehr, prüft ABLAGE gegen den
+Befund nach der Ergänzung und hat `--nur-auswerten`. Damit wurden die gespeicherten Läufe am Büro-PC ohne neuen Lauf
+nachgewertet → beide ok, keine „E2E rot“. Eine Wiederholung war nicht nötig (kein Spracherkennungs-Rot).
+
+**Aufräumen/Lage 21:34:** beide Einträge storniert (PatNr-Prüfung 451898), offen 0, vidiert 0, OPENLETTERS 0; kein
+Gast-KaiScribe, keine Test-Brücke. Live-KaiScribe 3.33.16 (pid 63576/35784), Wächter 3.33.16 (pid 92856/47292, Sitzung 1),
+Sitzung cas aktiv, X:-EXE unverändert 56890187 B. Testablage M:\Diktate\20261203173.*/…174.* liegt wie bei früheren
+Abnahmen. Kein ESET-/UAC-Dialog.
+
+Belege: Büro-PC `%LOCALAPPDATA%\hermes\work\ks_333\ergebnis_mc.md`, `ergebnis_mcn.md`, `aus_mc_mc1/2.txt`,
+`aus_mcn_mc1/2.txt`; Hetzner `~/cj/work/mammo-maske-cursor-rechts-n1-abnahme/` (mc_auftrag.txt, mc2_auftrag.txt,
+mc_status2.txt, mcn_status.txt).
