@@ -70,12 +70,18 @@ Einspielen (Tausch auf X:), Morgen-Check einrichten, Abnahme am Büro-PC (Starte
 Beleg der Ursache (rakscribe.log 02.12. 08:17–08:20), Morgen 03.12. belegen (Start-Zeilen RAKCLIENT04 + Peter-PC vor dem
 ersten Diktat, Morgen-Check Exit 0), dann Abschluss in RaK Senf. Details: `FOLGEJOB-KAISCRIBE-AUTOSTART-UEBERALL-N1-EINSPIELEN.md`.
 
+## Teil 2: Einspielen + Abnahme (Do 03.12.2026 Abend, Job kaiscribe-autostart-ueberall-n1-einspielen)
+- **Tausch**: gemeinsamer Tausch auf **3.33.16** (enthält 3.33.13 + 3.33.15 + Mammo-Maske, laut Nachträgen eigener Job-Zusammenlegung). Ruhe 193 min, `kaiscribe_x_tauschen.ps1` 2.1 `-Schritt exe` im ersten Anlauf ok um 21:08–21:09.
+  SHA256 f41b5dd1a7df…59e739a, 56890187 B (KaiScribe.exe = rakscribe26.exe). Sicherungen `KaiScribe.exe.vor3.33.16-20261203-210834.alt` und `rakscribe26.exe.vor3.33.16-20261203-210901.alt` (Inhalt = 3.33.12, SHA 7c37b972f441; das Skript hängt die NEUE Version an den Namen). Rückweg: `-Schritt zurueck` (→ 3.33.12).
+  Der alte Wächter am Büro-PC stellte sich selbst um (21:10:15 „Nachfolger gestartet“), kein Abmelden nötig.
+- **Büro-PC (CASWS14/cas) abgenommen**: `Wächter-Prozess 3.33.16 gestartet (CASWS14/cas, pid 47292, Nachfolger; Senf kp, rg; IB Lab kp, rg)`; Lebenszeichen `CASWS14-cas.json` wird jede Minute neuer (21:12:22 → 21:14:22, version 3.33.16, zustand laeuft); geplante Aufgabe „KaiScribe SM-Waechter (cas)“ vom Wächter selbst angelegt (Trigger bei Anmeldung, Benutzer cas, wscript … sm_waechter_start.vbs, Status Bereit; Letztes Ergebnis 267011 = noch nie gelaufen, normal); `sm_waechter_start.vbs` beginnt mit „Starter 2“;
+  Starter-Probe von Hand: starter.log (UTF-16) `SM-Wächter-Starter: Anmeldung CASWS14/cas` + `SM-Wächter läuft schon – nichts zu tun`, `CASWS14-cas.anmeldung.txt` angelegt, weiter nur 1 Wächter (2 Prozesse). Kein Traceback im RL seit dem Tausch. Nicht geprüft: Start nach echter Neuanmeldung (kein Abmelden, kein Peter-Go) – das zeigt erst die Morgen-Kontrolle an den PCs ohne Dauersitzung.
+- **Ursache 02.12. (belegt)**: RL 08:17:49–52: `Wächter-Prozess 3.33.12 gestartet (pid 4984 …)` + `Autostart Wächter: Starter neu …; Verknüpfung angelegt: C:\Users\plaza\…\Startup\KaiScribe SM-Waechter.lnk` (Georgs Hand-Start). Also **Ursache 1**: an RAKCLIENT04 (Konto plaza) fehlte die Autostart-Verknüpfung; Ursache 2 (Verknüpfung da, Start gescheitert) ist an diesem Tag nicht belegt. Zeile 07:27:39 (pid 28196, 3.33.12): Host/Benutzer stehen in 3.33.12-Zeilen nicht (erst ab 3.33.13), keine Ende- und keine Autostart-Zeile → nicht einzuordnen.
+- **Morgen-Check eingerichtet** (`tools/waechter_morgencheck_einrichten.sh`): Skripte in `~/cj/work/kaiscribe-morgencheck/prog`, Leseteil auf `dexa-rakauto:C:\RaK\einrichtung\frogdiag\`, crontab Mo–Fr 07:45/08:15 (Sicherung `crontab.bak-autostart-20261202`; Rückweg `waechter_morgencheck_einrichten.sh zurueck`). `SENF_GRUPPE` in `~/cj/work/opus-senf/einstellungen.conf` ist gesetzt (nicht geändert). Probe `--jetzt 2026-12-03T21:20` (ohne Senden): Exit 0, CASWS14 grün; CASWS10 und RAKCLIENT04 „fehlt“ (dort läuft heute Abend noch kein Wächter 3.33.16 – erwartet; die Folge-Kontrolle zeigt, ob sie morgen von selbst starten).
+- **Offen**: Punkt 5 (Morgen-Beleg RAKCLIENT04 + Peter-PC vor dem ersten Diktat, Morgen-Check 07:45/08:15 Exit 0) = Folgejob `kaiscribe-autostart-ueberall-n1-kontrolle`, ab Fr 04.12. 08:20, nur lesen. Wegen des späten Tauschs (Do 21:09) gilt Fr 04.12. statt Do 03.12. als erster Morgen. Abschluss nach außen erst danach.
+
 ## Abschluss
-Teil 1 ist fertig. KaiScribe 3.33.13 ist gebaut, getestet und liegt in main. Eingespielt ist noch nichts, das kommt heute ab 17:35.
-- Ursache: Der Senf-Wächter hatte nur einen Startweg, die Autostart-Verknüpfung. Der Starter startete einmal und sah nie nach.
-  Im gemeinsamen Log stand außerdem nicht, an welchem PC ein Wächter startet.
-- Neu: Der Starter prüft nach 90 s nach und startet bis zu 3× neu. Dazu kommt eine geplante Aufgabe „bei Anmeldung“ als zweiter Weg.
-- Jede Start-Zeile nennt jetzt PC und Benutzer. Jeder Wächter meldet sich jede Minute auf X:.
-- Morgen-Check Mo–Fr 07:45 und 08:15: Fehlt an einem benutzten PC das Lebenszeichen, kommt eine kurze Meldung hier in RaK Senf.
-  Ordifreie Tage bleiben still.
-- Tests: 71 neue Prüfungen und alle 81 Testdateien grün.
+Eingespielt ist es: Der Senf-Wächter 3.33.16 läuft am Büro-PC und meldet sich jede Minute. Die zweite Startmöglichkeit (geplante Aufgabe bei der Anmeldung) ist dort angelegt, der Probestart war fehlerfrei.
+- Am 02.12. fehlte an RAKCLIENT04 die Autostart-Verknüpfung, erst Georgs Hand-Start hat sie angelegt. Das ist jetzt behoben, und der Wächter prüft nach und startet bis zu 3× neu.
+- Der Morgen-Check läuft Mo–Fr 07:45/08:15 und meldet hier nur, wenn an einem benutzten PC der Senf fehlt.
+- Ob es an RAKCLIENT04 und Peters PC wirklich von selbst startet, sehen wir erst am Fr 04.12. früh; dann kommt die Bestätigung.

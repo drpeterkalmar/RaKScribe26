@@ -81,3 +81,6 @@ Live: noch nicht. Um 10:43 wurde überall diktiert, die nötigen 20 min Diktat-R
 - RH030 selbst: Der Merker sagt „eingefügt“, der Senf steht aber vermutlich nicht im Diktat. Beim nächsten Öffnen von RH030 kommt er nicht von selbst.
 
 Arbeitsdateien: `~/cj/work/sm-waechter-haenger-n1/` (d1/d2/l1-Aufträge und -Antworten, tests.sh, version.sh, logs/).
+
+## Nachtrag Tausch
+Do 03.12.2026 21:08–21:10 im Job kaiscribe-autostart-ueberall-n1-einspielen (gemeinsamer Tausch): **Tausch ja**, X: = **KaiScribe 3.33.16**, SHA256 f41b5dd1a7df65683de534899081089b5d229b15aae5254add83cfc4b59e739a, 56890187 B (KaiScribe.exe und rakscribe26.exe). Ruhe vorher 193 min, kein Abmelden. Rückweg 3.33.12 (`.alt`: `KaiScribe.exe.vor3.33.16-20261203-210834.alt`). Büro-Wächter hat sich selbst umgestellt: `Wächter-Prozess 3.33.16 gestartet (CASWS14/cas, pid 47292, Nachfolger …)`. Offen: die SM-Abnahme am 451898 ab 20:10 und die Mammo-Abnahme (eigene Folgejobs) – in diesem Job nicht gemacht. Peters PC (Karte #681, alter hängender 3.33.12-Wächter): Zustand nicht geprüft; 3.33.16 beendet ihn 10 min nach dem Tausch, sobald KaiScribe dort neu startet.
