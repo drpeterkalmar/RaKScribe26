@@ -3,7 +3,7 @@
 ## Abschluss
 Ursache: Der Senf-Wächter an deinem PC blieb um 09:19 (RH030) beim Einfügen hängen. Windows wartete ohne Frist auf ein anderes Programm, das die Zwischenablage hielt. Seitdem kam bei dir kein Senf mehr.
 Neu in KaiScribe 3.33.15: Jedes Einfügen hat höchstens 10 s Zeit. Hängt es oder der ganze Wächter (über 60 s), startet er sich selbst neu und fügt nie doppelt ein.
-Live: noch nicht. Tagsüber war nie 20 min Ruhe im Diktat-Ordner. Getauscht wird heute ab 17:30 (Tausch-Job von heute Abend, jetzt mit Ziel 3.33.15). Live-Beleg morgen früh.
+Live: noch nicht. Um 10:43 wurde überall diktiert, die nötigen 20 min Diktat-Ruhe für den Tausch gab es nicht. Getauscht wird heute ab 17:30 (Tausch-Job von heute Abend, jetzt mit Ziel 3.33.15). Live-Beleg morgen früh.
 👉 Peter: Melde dich heute einmal an deinem PC in Windows ab und wieder an, dann kommt der Senf schon heute wieder (Karte #681).
 
 ## Befund (nur lesend, Ordi-Hermes, RL X:\KaiScribe\Programm\rakscribe.log, maskiert)
