@@ -4195,6 +4195,7 @@ class RaKScribeApp(ctk.CTk):
                     log("[SM] Win32 nicht verfügbar – Wächter aus")
                 return                                   # kein Windows (Tests am Mac/Linux) → aus
             exe = _bs.exe_pfad()
+            self._sm_api = api
             if exe and not os.environ.get("RAKSCRIBE_SELFTEST"):
                 self._sm_prozess = exe
                 self._sm_prozess_sichern()
@@ -4207,6 +4208,7 @@ class RaKScribeApp(ctk.CTk):
             w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: self._sm_warnungen.append((nr, text)),
                               ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI))
             self._sm_thread = _sme.Thread(w, log=log).start()
+            _sme.Herzschlag(self._sm_thread, neustart=None, log=log).start()   # sm-waechter-haenger-n1: nur Log
             self._sm_waechter = w
             taste = str(getattr(CFG, "sm_uebernehmen_taste", _sme.UEBERNEHMEN_TASTE_STANDARD) or "").strip().lower()
             if taste and taste not in ("aus", "-", "0", "nein") and not gast_selbsttest():
@@ -4223,7 +4225,15 @@ class RaKScribeApp(ctk.CTk):
     def _sm_prozess_sichern(self):
         """Wächter-Prozess da? Sonst starten. Jede Minute wieder (stirbt er, ist er spätestens dann zurück)."""
         try:
-            if _sme.waechter_noetig(CFG) and _sme.waechter_laeuft() is False:
+            laeuft = _sme.waechter_laeuft() if _sme.waechter_noetig(CFG) else None
+            if laeuft:
+                # sm-waechter-haenger-n1: ein Wächter der älteren EXE, der sich nach dem Tausch nicht umgestellt hat, hängt
+                # (live 03.12.: Takt stand seit 09:19) → beenden und als Nachfolger neu starten (wartet auf den Mutex)
+                if _sme.alte_waechter_beenden(self._sm_prozess, getattr(self, "_sm_api", None), log=log):
+                    ok = _sme.waechter_starten(self._sm_prozess, nachfolger=True)
+                    log(f"[SM] Wächter-Prozess {'gestartet' if ok else 'NICHT gestartet'} (Ersatz für den hängenden; "
+                        f"vom Fenster, {_lz.kennung()})")
+            elif laeuft is False:
                 ok = _sme.waechter_starten(self._sm_prozess)
                 log(f"[SM] Wächter-Prozess {'gestartet' if ok else 'NICHT gestartet'} ({_sme.WAECHTER_ARG}; vom Fenster, "
                     f"{_lz.kennung()})")
@@ -6122,11 +6132,35 @@ def sm_waechter_main(nachfolger=False):
     warnungen = collections.deque()
     lokal = os.path.join(_cas.ordner_standard(), "speechmagic")
     merker = _sme.Merker(lokal, _sme.MERKER_X_STANDARD)
+    # sm-waechter-haenger-n1 (03.12.2026): hängt ein Einfügen (Frist) oder der Takt (Herzschlag), startet der Prozess neu –
+    # offene Diktate gehen per Übergabe-Datei an den Nachfolger, der Merker bleibt (nie doppelt)
+    uebergabe_pfad = os.path.join(lokal, _sme.UEBERGABE_DATEI)
+    uebergabe = _sme.uebergabe_lesen(uebergabe_pfad) if nachfolger else []
+    neustart_sperre = threading.Lock()
+    zustand = {}
+
+    def neustart(grund):
+        if not neustart_sperre.acquire(False):
+            return
+        try:
+            _sme.uebergabe_schreiben(uebergabe_pfad, zustand["w"].uebergabe())
+        except Exception:
+            pass
+        ok = _sme.waechter_starten(exe, nachfolger=True)
+        log(f"[SM] Wächter-Prozess startet neu ({wer}, pid {os.getpid()}): {grund} – Nachfolger "
+            f"{'gestartet' if ok else 'NICHT gestartet (KaiScribe-Fenster/Anmeldung startet ihn)'}")
+        _sme.waechter_sperre_freigeben()
+        os._exit(3)                                       # beendet auch den hängenden Thread → Zwischenablage frei
+
     w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: warnungen.append((nr, text)),
-                      ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI))
+                      ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI),
+                      neustart=neustart if exe else None, uebergabe=uebergabe)
+    zustand["w"] = w
     t = _sme.Thread(w, log=log).start()
+    _sme.Herzschlag(t, neustart=neustart if exe else None, log=log).start()
     log(f"[SM] Wächter-Prozess {app_version()} gestartet ({wer}, pid {os.getpid()}{', Nachfolger' if nachfolger else ''}; "
-        f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'})")
+        f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'}"
+        + (f"; {len(uebergabe)} offene(s) Diktat(e) vom Vorgänger" if uebergabe else "") + ")")
     waechter_ordner = getattr(CFG, "waechter_ordner", _lz.ORDNER_STANDARD)
     lebenszeichen = _lz.Takt(waechter_ordner, app_version(), nachfolger=nachfolger, log=log).starten()
     taste = str(getattr(CFG, "sm_uebernehmen_taste", _sme.UEBERNEHMEN_TASTE_STANDARD) or "").strip().lower()
@@ -6195,6 +6229,8 @@ def sm_waechter_main(nachfolger=False):
     def pruef_takt():
         try:
             if not t.laeuft():
+                if exe:
+                    return neustart("Wächter-Thread steht")    # sm-waechter-haenger-n1: nicht still enden
                 return ende("Wächter-Thread steht")
             aktion, grund = pruefung.pruefen(_sme.exe_stand(exe), _sme.waechter_noetig(CFG), _sme.diktat_offen(w))
             if aktion == "nachfolger":

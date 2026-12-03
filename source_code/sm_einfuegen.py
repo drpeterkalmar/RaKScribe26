@@ -52,7 +52,19 @@ prüft die Wirkung am Fenstertext und schickt WM_PASTE bis zu 4× (Grund im Log:
 ohne Wirkung); schreibgeschütztes Feld zählt nicht als Versuch. Bis zu VERSUCHE Versuche mit wachsendem Abstand;
 Nachkontrolle auch nach 10 s und 30 s – ist der Senf dann ganz weg und der Text wieder genau wie vor dem Einfügen
 (SpeechMagic hat neu geladen), kommt er erneut; sonst (Arzt hat bearbeitet/gelöscht) nie.
-Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py
+sm-waechter-haenger-n1 (03.12.2026, RH030 09:19:09): Der Wächter in Peters Sitzung blieb nach „füge ein“ für den Rest
+des Tages stehen – der Merker auf X: war um 09:19:09 schon geschrieben, also hing er IM Einfügen. Dort blockieren nur die
+Zwischenablage-Aufrufe ohne Frist: GetClipboardData (verzögerte Bereitstellung → WM_RENDERFORMAT an das Programm, dem die
+Zwischenablage gehört) und EmptyClipboard (WM_DESTROYCLIPBOARD an dasselbe Programm). Antwortet es nicht, wartet Windows
+ewig – und der hängende Thread hält die Zwischenablage offen. Jetzt: (1) vor dem Anfassen der Zwischenablage wird ihr
+Besitzer/Betrachter mit WM_NULL (SendMessageTimeout 1 s) angepingt, antwortet er nicht → Fehlschlag mit Grund, später
+erneut; (2) jedes Einfügen läuft in einem eigenen Arbeits-Thread mit harter Frist EINFUEGEN_FRIST_S – hängt er, gilt der
+Versuch als abgebrochen (nichts im Text → Merker zurück), der Wächter-Prozess startet neu (Nachfolger, Mutex frei,
+offene Diktate per Übergabe-Datei), damit die Zwischenablage frei wird; (3) Herzschlag: steht der Takt länger als
+HERZ_FRIST_S, Log „Wächter hing seit …, Neustart“ und Neustart. Nie doppelt: der Merker bleibt, der Nachfolger prüft
+den Text vor jedem Einfügen.
+Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
+test_sm_waechter_haenger.py (Teil 6: Frist, Herzschlag, Übergabe)
 """
 import json
 import os
@@ -112,6 +124,16 @@ NACHKONTROLLEN_S = (10.0, 30.0)   # nach bestandener 3-s-Kontrolle noch einmal l
 PASTE_WIEDERHOLEN_S = (0.15, 0.3, 0.6)   # Wartezeiten vor dem 2./3./4. WM_PASTE im selben Versuch
 ABLAGE_FREI_S = 0.3         # so lange höchstens warten, bis die Zwischenablage frei ist
 GRUND_GESPERRT = "Feld schreibgeschützt"
+# sm-waechter-haenger-n1 (03.12.2026): harte Fristen – ein Hänger legt den Wächter nie mehr für den Tag lahm
+EINFUEGEN_FRIST_S = 10.0    # ein Einfüge-Aufruf (Zwischenablage + WM_PASTE) darf höchstens so lange dauern
+HERZ_FRIST_S = 60.0         # steht der Takt länger, startet der Wächter-Prozess neu
+HERZ_TAKT_S = 5.0           # so oft prüft der Herzschlag
+BESITZER_FRIST_MS = 1000    # Besitzer/Betrachter der Zwischenablage muss auf WM_NULL so schnell antworten
+UEBERGABE_DATEI = "uebergabe.json"   # offene Diktate an den Nachfolger (lokal, keine Texte)
+UEBERGABE_MAX_S = 180       # ältere Übergaben gelten nicht mehr
+HAENGER_MAX = 2             # nach so vielen Hängern im selben Diktat-Öffnen: erst beim nächsten Öffnen erneut
+GRUND_HAENGT = "hängt"
+ALT_WAECHTER_S = 600        # Wächter einer älteren EXE, der sich so lange nach dem Tausch nicht umgestellt hat → beenden
 IBL_NACHLADEN_S = 20
 IBL_MAX_S = 30 * 60         # IB-Lab-Ergebnisse höchstens so lange nach dem Öffnen nachreichen
 SCHALTER_S = 30             # Freigabe-/Notschalter-Datei so oft prüfen
@@ -613,6 +635,7 @@ class Sitzung:
         self.kontrolle_vorher = None            # Fenstertext unmittelbar VOR dem letzten Einfügen (Neu-geladen-Erkennung)
         self.kontrolle_t0 = 0.0                 # Zeit des letzten Einfügens
         self.wieder_pruefen = False             # Wiederöffnen nach „Marke stand noch drin“: Senf fehlt → erneut einfügen
+        self.senf_wartet = False                # sm-waechter-haenger-n1: „Senf noch nicht fertig – warte“ schon geloggt
 
     def text_neu(self, t, jetzt):
         """Neue Lesung des Textfelds merken; ändert sich der Text, beginnt die Ruhe-Zeit von vorn."""
@@ -635,12 +658,21 @@ def _norm_text(t):
     return str(t or "").replace("\r\n", "\n").replace("\r", "\n")
 
 
+class Haenger(Exception):
+    """sm-waechter-haenger-n1: ein Einfüge-Aufruf ist nach EINFUEGEN_FRIST_S nicht zurück (Arbeits-Thread hängt weiter)."""
+
+    def __init__(self, was, schritt=""):
+        super().__init__(f"{was} hängt" + (f" ({schritt})" if schritt else ""))
+        self.was, self.schritt = was, schritt
+
+
 class Waechter:
     """Takt-Logik (ohne Windows): api liefert Fenster/Prozesse/Text/Mikrofon und fügt ein (Win32 bzw. Attrappe).
     warnen(nr, text) zeigt die Sicherheitsnetz-Warnung (im KaiScribe-Hauptthread)."""
 
     def __init__(self, api, cfg, merker, log=print, warnen=None, jetzt=time.time, lese_senf=_senf.lesen,
-                 lese_ibl=ibl_bausteine_lesen, existiert=os.path.exists, ausloeser=None, entfernen=os.remove):
+                 lese_ibl=ibl_bausteine_lesen, existiert=os.path.exists, ausloeser=None, entfernen=os.remove,
+                 frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None):
         self.api, self.cfg, self.merker, self.log = api, cfg, merker, log
         self.warnen = warnen or (lambda nr, text: None)
         self.jetzt, self.lese_senf, self.lese_ibl, self.existiert = jetzt, lese_senf, lese_ibl, existiert
@@ -652,6 +684,71 @@ class Waechter:
         self.eingefuegt_n = 0
         self._uebernehmen = threading.Event()
         self.ausloeser, self.entfernen = ausloeser, entfernen     # live L2 21.11.: injizierte Tasten erreichen den Hook nicht
+        # sm-waechter-haenger-n1: Frist je Einfüge-Aufruf (0/None = ohne Arbeits-Thread), neustart(grund) = Wächter-Prozess
+        # neu starten (None: im KaiScribe-Fenster/Selbsttest – dann wartet er, bis der hängende Aufruf zurück ist)
+        self.frist_s, self.neustart = frist_s, neustart
+        self.uebergabe_von = list(uebergabe or [])    # offene Diktate des Vorgängers (nur beim ersten Takt)
+        self.haenger_n = {}            # nr → Hänger in diesem Öffnen (geht mit der Übergabe an den Nachfolger)
+        self.haengt = None             # (Arbeits-Thread, Zeit) eines abgebrochenen, noch nicht zurückgekehrten Aufrufs
+        self.wo = ""                   # wo der Takt gerade steht (Herzschlag-Log)
+        self.unklar = {}               # hwnd → (Zeit, Kürzel) der Fenster „Diktatnummer unklar“ (Dauer beim Schließen loggen)
+
+    # sm-waechter-haenger-n1: jeder Einfüge-Aufruf mit harter Frist
+    def _mit_frist(self, was, fn, *args):
+        if not self.frist_s:
+            return fn(*args)
+        erg = {}
+
+        def lauf():
+            try:
+                erg["r"] = fn(*args)
+            except BaseException as e:      # noqa: BLE001 – im Takt-Thread weiterwerfen
+                erg["e"] = e
+        t = threading.Thread(target=lauf, name=f"sm-{was}", daemon=True)
+        t.start()
+        t.join(self.frist_s)
+        if t.is_alive():
+            self.haengt = (t, self.jetzt())
+            try:
+                self.api.abbruch = True      # der hängende Aufruf schickt danach kein WM_PASTE mehr
+            except Exception:
+                pass
+            raise Haenger(was, str(getattr(self.api, "schritt", "") or ""))
+        if "e" in erg:
+            raise erg["e"]
+        return erg["r"]
+
+    def _api(self, was, *args):
+        self.wo = f"Einfügen ({was})"
+        try:
+            return self._mit_frist(was, getattr(self.api, was), *args)
+        finally:
+            self.wo = ""
+
+    def wo_jetzt(self):
+        """Für den Herzschlag: wo steht der Takt (beim Einfügen mit dem Schritt der Zwischenablage)?"""
+        wo = self.wo
+        schritt = str(getattr(self.api, "schritt", "") or "") if wo.startswith("Einfügen") else ""
+        return wo + (f" – {schritt}" if schritt else "")
+
+    def haengt_noch(self):
+        """Abgebrochener Aufruf noch nicht zurück? (nur ohne Neustart, z. B. im KaiScribe-Fenster) → True = nicht einfügen."""
+        if self.haengt is None:
+            return False
+        if self.haengt[0].is_alive():
+            return True
+        self.haengt = None
+        try:
+            self.api.abbruch = False
+        except Exception:
+            pass
+        self.log("[SM] abgebrochenes Einfügen ist zurück – Einfügen wieder frei")
+        return False
+
+    def uebergabe(self):
+        """Offene Diktate für den Nachfolger (keine Texte): hwnd, Titel, Kürzel, Nummer, Öffnungszeit, Hänger."""
+        return [{"hwnd": s.hwnd, "titel": s.titel, "benutzer": s.benutzer, "nr": s.nr, "t0": s.t0,
+                 "haenger": self.haenger_n.get(s.nr, 0)} for s in self.sitzungen.values() if s is not None]
 
     def _rahmen_art(self):
         return getattr(self.cfg, "sm_senf_rahmen", RAHMEN_STANDARD)
@@ -682,7 +779,15 @@ class Waechter:
         if t is None or not hat_senf(t):
             self.log(f"[SM] {s.nr}: Übernehmen – kein Senf-Rahmen (keine [SENF]-Marke) im Diktat")
             return
-        ok, n, grund = self.api.marken_entfernen(s.edit, uebernehmen_marken())
+        if self.haengt_noch():
+            self.log(f"[SM] {s.nr}: Übernehmen – voriges Einfügen hängt noch, nichts geändert")
+            return
+        try:
+            ok, n, grund = self._api("marken_entfernen", s.edit, uebernehmen_marken())
+        except Haenger as h:
+            self.log(f"[SM] {s.nr}: Übernehmen hängt seit {self.frist_s:g} s ({h.schritt or 'unbekannt'}) – abgebrochen")
+            self._neu_starten(f"Übernehmen hing ({h.schritt or 'unbekannt'})")
+            return
         nach = self.api.text(s.edit)
         if nach is not None:
             s.text_neu(nach, self.jetzt())
@@ -750,12 +855,14 @@ class Waechter:
                 self.log(f"[SM] Übernehmen: Fehler {type(e).__name__} – nichts geändert")
         # 1. Prozesse: Befehlszeilen neuer CASSpeechMagic-Prozesse merken (der Startprozess lebt oft nur kurz – dazwischen
         # erfasst die Startwache alle 50 ms, siehe Thread)
+        self.wo = "Prozesse"
         lebend = self.starts_erfassen()
         for pid in list(self.starts):
             if pid not in lebend and jetzt - self.starts[pid][0] > 2 * START_FENSTER_S:
                 del self.starts[pid]
                 self.vergeben.discard(pid)
         # 2. Fenster
+        self.wo = "Fenster"
         offen = {}
         for hwnd, pid, titel in self.api.fenster():
             if diktat_titel(titel):
@@ -766,15 +873,19 @@ class Waechter:
                 self._ende(hwnd)
         for hwnd, (pid, titel) in offen.items():
             if hwnd not in self.sitzungen:
-                self.sitzungen[hwnd] = None if self.erster else self._neu(hwnd, titel, senf_l, ibl_l, jetzt)
+                self.sitzungen[hwnd] = (self._aus_uebergabe(hwnd, titel, senf_l, ibl_l, jetzt) if self.erster
+                                        else self._neu(hwnd, titel, senf_l, ibl_l, jetzt))
         self.erster = False
+        self.uebergabe_von = []
         # 3. je Diktat
         for s in [s for s in self.sitzungen.values() if s is not None]:
+            self.wo = f"Diktat {s.nr}"
             try:
                 self._sitzung(s, jetzt)
             except Exception as e:      # nie weiterwerfen – Diktat geht vor
                 self.log(f"[SM] {s.nr}: Fehler {type(e).__name__} – nichts eingefügt")
                 s.senf_fertig, s.ibl_an = True, False
+        self.wo = ""
 
     def _neu(self, hwnd, titel, senf_l, ibl_l, jetzt):
         benutzer = diktat_titel(titel)
@@ -786,12 +897,41 @@ class Waechter:
                 if p and p["benutzer"] == benutzer and pid not in self.vergeben and -5 <= jetzt - erst <= START_FENSTER_S]
         if not kand:
             self.log(f"[SM] SpeechMagic-Diktat ({benutzer}) erkannt, Diktatnummer unklar – nichts eingefügt")
+            self.unklar[hwnd] = (jetzt, benutzer)
             return None
         erst, pid, p = max(kand)
         self.vergeben.add(pid)
+        return self._anlegen(hwnd, titel, benutzer, p["nr"], senf_an, ibl_an, jetzt)
+
+    def _aus_uebergabe(self, hwnd, titel, senf_l, ibl_l, jetzt):
+        """sm-waechter-haenger-n1: erster Takt nach einem Neustart – dasselbe Fenster (hwnd + Titel) wie beim Vorgänger →
+        dieselbe Diktatnummer weiter bedienen (sonst wie bisher: beim Start offene Fenster nie anfassen)."""
+        e = next((x for x in self.uebergabe_von if x.get("hwnd") == hwnd and x.get("titel") == titel), None)
+        if e is None:
+            return None
+        benutzer, nr = diktat_titel(titel), str(e.get("nr") or "")
+        if not _NR.match(nr) or benutzer != e.get("benutzer"):
+            return None
+        senf_an, ibl_an = _senf.aktiv(benutzer, senf_l), _senf.aktiv(benutzer, ibl_l)
+        if not senf_an and not ibl_an:
+            return None
+        n = int(e.get("haenger") or 0)
+        if n >= HAENGER_MAX:
+            self.log(f"[SM] {nr}: nach {n} Hängern in diesem Öffnen nicht mehr – beim nächsten Öffnen erneut")
+            return None
+        self.haenger_n[nr] = n
+        try:
+            t0 = float(e.get("t0"))
+        except (TypeError, ValueError):
+            t0 = jetzt
+        return self._anlegen(hwnd, titel, benutzer, nr, senf_an, ibl_an, jetzt, t0=min(t0, jetzt),
+                             zusatz=", vom Vorgänger übernommen")
+
+    def _anlegen(self, hwnd, titel, benutzer, nr, senf_an, ibl_an, jetzt, t0=None, zusatz=""):
+        p = {"nr": nr}
         d = self.merker.lesen(p["nr"])
-        s = Sitzung(hwnd, titel, benutzer, p["nr"], jetzt, senf_an, ibl_an)
-        wieder = ""
+        s = Sitzung(hwnd, titel, benutzer, p["nr"], jetzt if t0 is None else t0, senf_an, ibl_an)
+        wieder = zusatz
         senf_k = [k for k in d["eingefuegt"] if k == "senf" or _V_SCHLUESSEL.match(k)]
         if senf_an and d.get("senf_offen") and senf_k:
             # Nachtrag Peter 24.11. 10:49 (RH 58): zuletzt mit „[SENF]-Marke steht noch drin“ geschlossen – der Arzt hat
@@ -804,7 +944,7 @@ class Waechter:
             for k in senf_k:
                 d["eingefuegt"].pop(k, None)
             s.wieder_pruefen = True
-            wieder = ", zuletzt mit [SENF]-Marke geschlossen – fehlt der Senf im Text, kommt er erneut"
+            wieder = zusatz + ", zuletzt mit [SENF]-Marke geschlossen – fehlt der Senf im Text, kommt er erneut"
         if "senf" in d["eingefuegt"]:
             s.senf_fertig = True
             s.senf_eingefuegt = True
@@ -818,7 +958,11 @@ class Waechter:
 
     def _ende(self, hwnd):
         s = self.sitzungen.pop(hwnd, None)
+        u = self.unklar.pop(hwnd, None)
         if s is None:
+            if u is not None:
+                # sm-waechter-haenger-n1: kurz (≈ 1 s) = Zwischenfenster beim Schließen; lang = echtes Diktat ohne Nummer
+                self.log(f"[SM] SpeechMagic-Fenster ({u[1]}) ohne Diktatnummer wieder zu nach {self.jetzt() - u[0]:.0f} s")
             return
         if s.kontrolle is not None and neue_zeilen(s.kontrolle[1], s.text):
             # vor der Nachkontrolle zu und die Zeilen fehlen in der letzten Lesung → nicht als eingefügt merken
@@ -836,7 +980,12 @@ class Waechter:
             except Exception:
                 pass
         else:
-            self.log(f"[SM] {s.nr}: Diktat geschlossen" + (" (Senf übernommen bzw. gelöscht)" if s.senf_eingefuegt else ""))
+            # sm-waechter-haenger-n1: zu, bevor der Senf fertig war bzw. bevor er eingefügt werden konnte → Tagesbilanz
+            zusatz = (" (Senf übernommen bzw. gelöscht)" if s.senf_eingefuegt
+                      else ", Senf war noch nicht fertig – beim nächsten Öffnen" if s.senf_an and not s.senf_fertig
+                      and not s.senf_offen and s.senf_wartet
+                      else ", Senf fertig, aber noch nicht eingefügt – beim nächsten Öffnen" if s.senf_offen else "")
+            self.log(f"[SM] {s.nr}: Diktat geschlossen{zusatz}")
             if s.senf_eingefuegt:
                 try:
                     self.merker.schreiben(s.nr, senf_offen=False)
@@ -869,6 +1018,11 @@ class Waechter:
             elif zust == "nichts" or jetzt - s.t0 > _senf.NACHLADEN_MAX_S:
                 s.senf_fertig = True
                 self.log(f"[SM] {s.nr}: kein Senf zum Einfügen ({art if zust != 'nichts' else 'kein Ergebnis'})")
+            elif not s.senf_wartet:
+                # sm-waechter-haenger-n1: Diktat offen, Senf noch nicht da/fertig → einmal ins Log (Tagesbilanz)
+                s.senf_wartet = True
+                self.log(f"[SM] {s.nr}: Senf noch nicht fertig ({'noch keine Ablage' if art != 'da' else 'läuft noch'})"
+                         f" – warte")
         # Abgleich später (IB Lab/Vara kam nach dem Senf): „v“ steigt → nur neue Zeilen nachfügen, Merker senf:v<v>
         if s.senf_an and s.senf_fertig and not s.senf_offen and jetzt >= s.senf_nach and jetzt - s.t0 <= NACH_MAX_S:
             s.senf_nach = jetzt + NACH_NACHLADEN_S
@@ -919,6 +1073,12 @@ class Waechter:
             return
         if s.aufgegeben or s.kontrolle is not None or jetzt < s.versuch_naechst:
             return
+        if self.haengt_noch():
+            if "haengt" not in s.gemeldet:
+                s.gemeldet.add("haengt")
+                self.log(f"[SM] {s.nr}: voriges Einfügen hängt noch – warte mit dem Einfügen")
+            return
+        self.wo = f"Diktat {s.nr} (Pegel)"
         pause = self._pause(s, jetzt)
         if pause is None:
             return
@@ -942,10 +1102,10 @@ class Waechter:
         ende = rahmen_ende_im_text(text) if senf else None
         if ende is None:
             start, e = rahmen(self._rahmen_art())
-            return self.api.einfuegen(s.edit, block(ibl + ([start] + senf + [e] if senf else []), text))
+            return self._api("einfuegen", s.edit, block(ibl + ([start] + senf + [e] if senf else []), text))
         ok, grund = True, ""
         if ibl:
-            ok, grund = self.api.einfuegen(s.edit, block(ibl, text))
+            ok, grund = self._api("einfuegen", s.edit, block(ibl, text))
             t2 = self.api.text(s.edit)
             text = t2 if t2 is not None else text
         if ok:
@@ -954,7 +1114,7 @@ class Waechter:
             anker, davor_leer = nachtrag_anker(text, ende)
             if davor_leer and senf and senf[0] == "":
                 senf = senf[1:]
-            ok, grund = self.api.einfuegen_vor(s.edit, "\r\n".join(senf), anker)
+            ok, grund = self._api("einfuegen_vor", s.edit, "\r\n".join(senf), anker)
         return ok, grund
 
     def _warte(self, s, grund, text):
@@ -1022,6 +1182,40 @@ class Waechter:
             s.versuch_naechst = jetzt + ab
             self.log(f"[SM] {s.nr}: {wie} – Versuch {s.versuch}/{VERSUCHE}, nächster in {ab:g} s")
 
+    def _haenger(self, s, jetzt, h, neu, schluessel, stand, hatte_senf, quelle, text):
+        """sm-waechter-haenger-n1: Einfügen nach EINFUEGEN_FRIST_S nicht zurück. Text lesen (SendMessageTimeout, hängt nie):
+        stehen die Zeilen drin → wie eingefügt (Kontrolle läuft); nichts drin → Merker zurück, zählt nicht als Versuch
+        (der Nachfolger bzw. die nächste Pause fügt ein); Text nicht lesbar → gemerkt lassen (lieber nichts als doppelt).
+        Danach Neustart des Wächter-Prozesses (der hängende Thread hält sonst die Zwischenablage offen)."""
+        self.haenger_n[s.nr] = self.haenger_n.get(s.nr, 0) + 1
+        nach = self.api.text(s.edit)
+        if nach is not None:
+            s.text_neu(nach, jetzt)
+        fehlt = neue_zeilen(neu, nach) if nach is not None else None
+        if fehlt == []:
+            self.eingefuegt_n += 1
+            s.senf_eingefuegt = s.senf_eingefuegt or hatte_senf
+            s.kontrolle = (jetzt + KONTROLLE_S, neu, schluessel, stand)
+            s.kontrolle_vorher, s.kontrolle_t0 = text, jetzt
+            wie = f"{len(neu)} Zeile(n) ({quelle}) stehen trotzdem drin"
+        elif fehlt is None:
+            wie = "Text nicht lesbar – bleibt gemerkt (nie doppelt)"
+        else:
+            s.versuch -= 1
+            self._zuruecknehmen(s, schluessel, stand)
+            s.versuch_naechst = jetzt + VERSUCH_ABSTAND_S
+            wie = "nichts im Text, Merker zurückgenommen"
+        self.log(f"[SM] {s.nr}: Einfügen hängt seit {self.frist_s:g} s ({h.schritt or 'unbekannt'}) – abgebrochen, {wie}; "
+                 + ("Wächter startet neu" if self.neustart else "nächster Versuch, wenn der Aufruf zurück ist"))
+        self._neu_starten(f"Einfügen hing ({h.schritt or 'unbekannt'})")
+
+    def _neu_starten(self, grund):
+        if self.neustart:
+            try:
+                self.neustart(grund)
+            except Exception as e:
+                self.log(f"[SM] Neustart gescheitert ({type(e).__name__}: {e})")
+
     def _kontrollieren(self, s, jetzt):
         """≥ KONTROLLE_S nach dem Einfügen: stehen die Zeilen noch drin? Sonst wie Fehlschlag (Wiederholung)."""
         _, zeilen, schluessel, stand = s.kontrolle
@@ -1087,6 +1281,7 @@ class Waechter:
         jetzt = self.jetzt() if jetzt is None else jetzt
         # kaiscribe-sm-waechter-bleibt-n1: Merker unmittelbar vor dem Einfügen neu lesen – hat eine andere KaiScribe
         # (anderer Prozess, z. B. Gast-Selbsttest oder der vorige stille Wächter) dasselbe schon eingefügt, nicht noch einmal
+        self.wo = f"Diktat {s.nr} (Merker)"
         try:
             schon = set(self.merker.lesen(s.nr).get("eingefuegt") or {})
         except Exception:
@@ -1135,7 +1330,11 @@ class Waechter:
             return
         s.versuch += 1
         quelle = ', '.join(k.split('_')[-1] if k != 'senf' else 'Senf' for k in schluessel)
-        ok, grund = self._rahmen_einfuegen(s, neu, senf_set, text)
+        try:
+            ok, grund = self._rahmen_einfuegen(s, neu, senf_set, text)
+        except Haenger as h:
+            self._haenger(s, jetzt, h, neu, schluessel, stand, hatte_senf, quelle, text)
+            return
         nach = self.api.text(s.edit)
         if nach is not None:
             s.text_neu(nach, jetzt)
@@ -1200,6 +1399,8 @@ class Win32:
         k.QueryFullProcessImageNameW.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR,
                                                  ctypes.POINTER(wintypes.DWORD)]
         k.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+        k.ProcessIdToSessionId.argtypes = [wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
+        k.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.UINT]
         k.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
         k.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
         self.nt.NtQueryInformationProcess.argtypes = [wintypes.HANDLE, ctypes.c_ulong, ctypes.c_void_p, ctypes.c_ulong,
@@ -1262,6 +1463,48 @@ class Win32:
             return erstellt, cmd
         finally:
             k.CloseHandle(h)
+
+    def eigene_prozesse(self, exe_name):
+        """sm-waechter-haenger-n1: [(pid, erstellt, befehlszeile)] aller Prozesse namens exe_name in DIESER Windows-Sitzung."""
+        c, k = self.c, self.k
+        sitzung = self.w.DWORD(0)
+        if not k.ProcessIdToSessionId(os.getpid(), c.byref(sitzung)):
+            return []
+        h = k.CreateToolhelp32Snapshot(0x2, 0)
+        pids = []
+        if not h or h == self.w.HANDLE(-1).value:
+            return []
+        try:
+            e = self.PE32()
+            e.dwSize = c.sizeof(self.PE32)
+            ok = k.Process32FirstW(h, c.byref(e))
+            while ok:
+                if e.szExeFile.lower() == exe_name.lower():
+                    pids.append(int(e.th32ProcessID))
+                ok = k.Process32NextW(h, c.byref(e))
+        finally:
+            k.CloseHandle(h)
+        out = []
+        for pid in pids:
+            s = self.w.DWORD(0)
+            if not k.ProcessIdToSessionId(pid, c.byref(s)) or s.value != sitzung.value:
+                continue
+            try:
+                erstellt, cmd = self._cmd_und_zeit(pid)
+            except Exception:
+                continue
+            out.append((pid, erstellt, cmd))
+        return out
+
+    def beenden(self, pid):
+        """Prozess hart beenden (TerminateProcess) → True/False."""
+        h = self.k.OpenProcess(0x0001, False, pid)        # PROCESS_TERMINATE
+        if not h:
+            return False
+        try:
+            return bool(self.k.TerminateProcess(h, 3))
+        finally:
+            self.k.CloseHandle(h)
 
     def sm_pids(self):
         pids = self._pids()
@@ -1410,6 +1653,35 @@ class Win32:
             return True, None
         return False, self._ablage_halter()
 
+    # sm-waechter-haenger-n1: Schritt merken (Log beim Hänger), nach Fristablauf kein WM_PASTE mehr, hängenden
+    # Besitzer/Betrachter der Zwischenablage vorab erkennen (dann gar nicht erst öffnen)
+    def _schritt(self, was):
+        self.schritt = was
+
+    def _abgebrochen(self):
+        return bool(getattr(self, "abbruch", False))
+
+    def _ablage_haengt(self):
+        """Besitzer bzw. erster Betrachter der Zwischenablage (fremder Prozess) antwortet nicht binnen BESITZER_FRIST_MS
+        auf WM_NULL → sein Programmname (GetClipboardData/EmptyClipboard würden auf ihn ewig warten), sonst None."""
+        try:
+            c, w, u = self.c, self.w, self.u
+            u.GetClipboardOwner.restype = w.HWND
+            u.GetClipboardViewer.restype = w.HWND
+            for h in (u.GetClipboardOwner(), u.GetClipboardViewer()):
+                if not h:
+                    continue
+                p = w.DWORD(0)
+                u.GetWindowThreadProcessId(h, c.byref(p))
+                if p.value == os.getpid():
+                    continue
+                r = c.c_size_t(0)
+                if not u.SendMessageTimeoutW(h, 0x0000, 0, 0, 0x0002, BESITZER_FRIST_MS, c.byref(r)):   # WM_NULL
+                    return self._exe_von_fenster(h) or "unbekannt"
+        except Exception:
+            return None
+        return None
+
     def einfuegen(self, edit, text):
         """Text ans Ende des Textfelds (WM_PASTE, kein Fokuswechsel); Markierung und Zwischenablage danach wie vorher.
         sm-waechter-nicht-eingefuegt-n1: vor jedem WM_PASTE warten, bis die Zwischenablage frei ist (sonst verpufft es
@@ -1418,10 +1690,15 @@ class Win32:
         import win32clipboard as cb
         EM_GETSEL, EM_SETSEL, WM_PASTE = 0x00B0, 0x00B1, 0x0302
         self.hinweis = ""
+        self._schritt("Markierung lesen")
         sel = self._sende(edit, EM_GETSEL)
         if sel is None or sel >= 0xFFFFFFFF or sel < 0:
             return False, "Markierung nicht lesbar"
         a, e = sel & 0xFFFF, (sel >> 16) & 0xFFFF
+        self._schritt("Besitzer der Zwischenablage prüfen")
+        h = self._ablage_haengt()
+        if h:
+            return False, f"Zwischenablage: {h} antwortet nicht"
         alt = self._clip_sichern(cb)
         if alt is None:
             return False, "Zwischenablage belegt" + (f" von {self._ablage_halter()}" if self._ablage_halter() else "")
@@ -1444,9 +1721,13 @@ class Win32:
                         return False, "Zwischenablage belegt"
                     folge = self._ablage_folge()
                 frei, halter = self._ablage_frei(cb)
+                if self._abgebrochen():
+                    return False, "abgebrochen (Frist)"
+                self._schritt("WM_PASTE")
                 if self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
                     return False, "Fenster antwortet nicht"
                 # Wirkung am ganzen Text prüfen; nur bei nachweislich UNVERÄNDERTEM Text erneut (nie doppelt)
+                self._schritt("Text lesen")
                 nach = self.text(edit)
                 if vorher is None or nach is None or nach != vorher:
                     if i:
@@ -1463,10 +1744,12 @@ class Win32:
             return False, ", ".join(teile)
         finally:
             try:
+                self._schritt("Markierung zurück")
                 self._sende(edit, EM_SETSEL, a, e)         # Cursor/Markierung des Arztes (vor dem eingefügten Ende)
             except Exception:
                 pass
             self._clip_zurueck(cb, alt)
+            self._schritt("fertig")
 
     def einfuegen_vor(self, edit, text, zeile):
         """Nachtrag 2: text als eigene Zeile(n) VOR die (letzte) Zeile „zeile“ (Endzeile des Senf-Rahmens) einfügen
@@ -1482,6 +1765,10 @@ class Win32:
         alt_text = self.text(edit)
         if alt_text is None:
             return False, "Text nicht lesbar"
+        self._schritt("Besitzer der Zwischenablage prüfen")
+        h = self._ablage_haengt()
+        if h:
+            return False, f"Zwischenablage: {h} antwortet nicht"
         alt = self._clip_sichern(cb)
         if alt is None:
             return False, "Zwischenablage belegt"
@@ -1499,6 +1786,9 @@ class Win32:
                 pos = max(rt.rfind("\r", 0, i), rt.rfind("\n", 0, i)) + 1
                 ein = norm(text + "\r\n")
                 self._ablage_frei(cb)
+                if self._abgebrochen():
+                    return False, "abgebrochen (Frist)"
+                self._schritt("WM_PASTE")
                 if self._sende(edit, EM_SETSEL, pos, pos) is None or self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
                     return False, "Fenster antwortet nicht"
                 nach = self.text(edit)
@@ -1516,6 +1806,7 @@ class Win32:
             except Exception:
                 pass
             self._clip_zurueck(cb, alt)
+            self._schritt("fertig")
 
     def marken_entfernen(self, edit, marken):
         """Nur die Marken löschen (EM_SETSEL + WM_CLEAR, kein Fokuswechsel, keine Zwischenablage), von hinten nach vorn;
@@ -1575,6 +1866,7 @@ class Win32:
 
     def _clip_sichern(self, cb):
         """Alle lesbaren Formate der Zwischenablage → [(format, daten)] bzw. None (belegt)."""
+        self._schritt("Zwischenablage öffnen (sichern)")
         if not self._clip_offen(cb):
             return None
         out = []
@@ -1582,6 +1874,7 @@ class Win32:
             f = cb.EnumClipboardFormats(0)
             while f:
                 if f not in (2, 3, 9, 14, 0x0080, 0x0081, 0x0082, 0x0083, 0x008E):   # GDI-/Owner-Formate auslassen
+                    self._schritt(f"Zwischenablage sichern (Format {f})")   # verzögerte Bereitstellung → WM_RENDERFORMAT
                     try:
                         out.append((f, cb.GetClipboardData(f)))
                     except Exception:
@@ -1597,10 +1890,13 @@ class Win32:
         return out
 
     def _clip_text(self, cb, text):
+        self._schritt("Zwischenablage öffnen (setzen)")
         if not self._clip_offen(cb):
             return False
         try:
+            self._schritt("Zwischenablage leeren (setzen)")             # WM_DESTROYCLIPBOARD an den Besitzer
             cb.EmptyClipboard()
+            self._schritt("Zwischenablage setzen")
             cb.SetClipboardData(cb.CF_UNICODETEXT, text)
             return True
         except Exception:
@@ -1612,9 +1908,11 @@ class Win32:
                 pass
 
     def _clip_zurueck(self, cb, alt):
+        self._schritt("Zwischenablage öffnen (zurück)")
         if not self._clip_offen(cb, versuche=20):
             return
         try:
+            self._schritt("Zwischenablage zurück")
             cb.EmptyClipboard()
             for f, d in alt or []:
                 try:
@@ -1805,6 +2103,7 @@ class Thread:
         self.w, self.log, self.takt_s = waechter, log, takt_s
         self._stop = threading.Event()
         self.t = None
+        self.puls, self.puls_wand = time.monotonic(), time.time()   # sm-waechter-haenger-n1: letzter Takt-Durchlauf
 
     def start(self):
         self.t = threading.Thread(target=self._lauf, name="sm-einfuegen", daemon=True)
@@ -1826,6 +2125,7 @@ class Thread:
         warte = min(STARTWACHE_S, self.takt_s)
         naechst = time.monotonic()
         while not self._stop.wait(warte):
+            self.puls, self.puls_wand = time.monotonic(), time.time()
             try:
                 if time.monotonic() >= naechst:
                     naechst = time.monotonic() + self.takt_s
@@ -1837,6 +2137,87 @@ class Thread:
                 fehler += 1
                 if fehler in (1, 10, 100):
                     self.log(f"[SM] Takt-Fehler {type(e).__name__}: {e}")
+
+
+class Herzschlag:
+    """sm-waechter-haenger-n1: eigener Thread prüft alle HERZ_TAKT_S, ob der Takt-Thread noch durchläuft. Steht er länger
+    als HERZ_FRIST_S (Hänger irgendwo außerhalb der Einfüge-Frist), Log „Wächter hing seit …, Neustart“ und neustart(grund).
+    Ohne neustart (Wächter im KaiScribe-Fenster) nur das Log, einmal je Hänger."""
+
+    def __init__(self, thread, neustart=None, log=print, frist_s=HERZ_FRIST_S, takt_s=HERZ_TAKT_S, jetzt=time.monotonic):
+        self.thread, self.neustart, self.log = thread, neustart, log
+        self.frist_s, self.takt_s, self.jetzt = frist_s, takt_s, jetzt
+        self.gemeldet = False
+        self._stop = threading.Event()
+
+    def pruefen(self):
+        """→ True, wenn der Takt hängt (dann geloggt und ggf. Neustart angestoßen)."""
+        alter = self.jetzt() - self.thread.puls
+        if alter <= self.frist_s:
+            if self.gemeldet:
+                self.log("[SM] Wächter-Takt läuft wieder")
+            self.gemeldet = False
+            return False
+        if self.gemeldet:
+            return True
+        self.gemeldet = True
+        seit = time.strftime("%H:%M:%S", time.localtime(self.thread.puls_wand))
+        w = getattr(self.thread, "w", None)
+        wo = w.wo_jetzt() if w is not None and hasattr(w, "wo_jetzt") else ""
+        self.log(f"[SM] Wächter hing seit {seit} ({alter:.0f} s" + (f", bei: {wo}" if wo else "") + "), "
+                 + ("Neustart" if self.neustart else "kein Neustart (läuft im KaiScribe-Fenster)"))
+        if self.neustart:
+            try:
+                self.neustart(f"Takt hing seit {seit}")
+            except Exception as e:
+                self.log(f"[SM] Neustart gescheitert ({type(e).__name__}: {e})")
+        return True
+
+    def start(self):
+        threading.Thread(target=self._lauf, name="sm-herzschlag", daemon=True).start()
+        return self
+
+    def stop(self):
+        self._stop.set()
+
+    def _lauf(self):
+        while not self._stop.wait(self.takt_s):
+            try:
+                self.pruefen()
+            except Exception:
+                pass
+
+
+def uebergabe_schreiben(pfad, eintraege, jetzt=time.time):
+    """Offene Diktate an den Nachfolger (lokal, nur hwnd/Titel/Kürzel/Nummer/Zeiten – kein Text). → True/False."""
+    try:
+        os.makedirs(os.path.dirname(pfad) or ".", exist_ok=True)
+        tmp = f"{pfad}.{os.getpid()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"zeit": jetzt(), "pid": os.getpid(), "diktate": list(eintraege)}, f, ensure_ascii=False)
+        os.replace(tmp, pfad)
+        return True
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def uebergabe_lesen(pfad, jetzt=time.time, max_s=UEBERGABE_MAX_S):
+    """Übergabe des Vorgängers lesen und löschen (gilt nur einmal und nur, wenn jünger als max_s) → Liste."""
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return []
+    try:
+        os.remove(pfad)
+    except OSError:
+        pass
+    try:
+        if not isinstance(d, dict) or not 0 <= jetzt() - float(d.get("zeit")) <= max_s:
+            return []
+    except (TypeError, ValueError):
+        return []
+    return [x for x in d.get("diktate") or [] if isinstance(x, dict)]
 
 
 # ───────────────────── kaiscribe-sm-waechter-bleibt-n1: eigener Wächter-Prozess ─────────────────────
@@ -1884,6 +2265,16 @@ def waechter_sperre(name=WAECHTER_MUTEX):
         return False
     _SPERRE.append(h)
     return True
+
+
+def waechter_sperre_freigeben():
+    """sm-waechter-haenger-n1: Mutex vor dem Neustart freigeben (der Nachfolger wartet höchstens NACHFOLGER_WARTEN_S)."""
+    while _SPERRE:
+        h = _SPERRE.pop()
+        try:
+            _k32()[1].CloseHandle(h)
+        except Exception:
+            pass
 
 
 def waechter_laeuft(name=WAECHTER_MUTEX):
@@ -1975,6 +2366,49 @@ class Pruefung:
         if not noetig:
             return "ende", "SM_SENF und SM_IBL aus"
         return None, ""
+
+
+def exe_seit(pfad, stat=os.stat):
+    """Seit wann liegt die EXE an ihrem Platz? max(Änderung, Anlage) – der X:-Tausch kopiert mit alter Änderungszeit."""
+    if not pfad:
+        return None
+    try:
+        st = stat(pfad)
+        return max(float(st.st_mtime), float(getattr(st, "st_ctime", 0) or 0))
+    except OSError:
+        return None
+
+
+def alte_waechter(prozesse, seit, jetzt, eigene_pid, frist_s=ALT_WAECHTER_S):
+    """sm-waechter-haenger-n1: Wächter-Prozesse (Befehlszeile mit --sm-waechter) dieser Sitzung, die VOR der aktuellen EXE
+    gestartet sind, obwohl die EXE schon ≥ frist_s liegt. Ein gesunder Wächter stellt sich binnen ~2 min selbst um
+    (Pruefung); wer das nicht tut, hängt (live 03.12.: Takt stand seit 09:19, der Prüf-Takt sah „Diktat offen“ und wartete
+    für immer). → PIDs zum Beenden."""
+    if seit is None or jetzt - seit < frist_s:
+        return []
+    return [pid for pid, erst, cmd in prozesse
+            if pid != eigene_pid and erst is not None and erst < seit - 5 and WAECHTER_ARG in str(cmd or "").lower()]
+
+
+def alte_waechter_beenden(exe, api, log=print, jetzt=time.time, eigene_pid=None):
+    """Im KaiScribe-Fenster (jede Minute): hängende Wächter einer älteren EXE beenden → Anzahl beendeter Prozesse."""
+    if not exe or api is None:
+        return 0
+    try:
+        alt = alte_waechter(api.eigene_prozesse(os.path.basename(exe)), exe_seit(exe), jetzt(),
+                            os.getpid() if eigene_pid is None else eigene_pid)
+    except Exception:
+        return 0
+    n = 0
+    for pid in alt:
+        try:
+            n += bool(api.beenden(pid))
+        except Exception:
+            pass
+    if alt:
+        log(f"[SM] Wächter einer älteren KaiScribe-EXE hat sich nach dem Tausch nicht umgestellt (hängt) – "
+            f"{n} von {len(alt)} Prozess(en) beendet (pid {', '.join(map(str, alt))})")
+    return n
 
 
 def diktat_offen(waechter):
