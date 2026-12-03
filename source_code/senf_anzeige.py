@@ -2,7 +2,8 @@
 Tk/Windows importierbar und testbar.
 
 Peter (Kürzel kp) sieht beim Öffnen eines CAS-Diktats, was der Opus-Senf zur Untersuchung gefunden hat. Die Ablage
-schreibt die VM (ris-mods opus_senf 1.7.0, Job opus-senf-n8-ablage): X:\\RaKScribe\\Daten\\senf\\<Diktatnummer>.json
+schreibt die VM (ris-mods opus_senf 1.7.0, Job opus-senf-n8-ablage): X:\\KaiScribe\\Daten\\senf\\<Diktatnummer>.json
+(bis 03.12.2026 per Übergangs-Spiegel auch X:\\RaKScribe\\…, seit kaiscribe-umzug-n3 archiviert)
 {v, nr, status: laeuft|fertig|fehler|uebersprungen, zeit, befund: auffaellig|unauffaellig|nicht_beurteilbar,
  zeilen: ["RH xx · Untersuchung · Pathologie", …], weitere_laufen, eintraege: […]}.
 
@@ -21,7 +22,7 @@ import threading
 import umzug as _umzug
 
 # Die VM schreibt in den alten Ordner auf X: (ris-mods opus_senf 1.7.0); Name aus umzug (ALT), damit es eine Quelle gibt
-SENF_ORDNER_STANDARD = "X:\\" + _umzug.ALT + "\\Daten\\senf"
+SENF_ORDNER_STANDARD = "X:\\" + _umzug.NAME + "\\Daten\\senf"   # umzug-n3 (03.12.2026): X:\\RaKScribe archiviert
 SENF_ANZEIGE_STANDARD = ("kp",)
 LESE_FRIST_S = 1.0          # länger → wie „keine Ablage“ (Feld aus), der Thread darf im Hintergrund weiterhängen
 NACHLADEN_S = 5             # solange „läuft“ bzw. noch keine Datei: alle 5 s (kaiscribe-sm-waechter-bleibt-n1, vorher
@@ -66,7 +67,7 @@ def aktiv(benutzer, liste):
 
 def ordner_kandidaten(ordner):
     """Konfigurierter Ordner + sein Zwilling (X:\\RaKScribe\\… ↔ X:\\KaiScribe\\…, Umzug 3.19.19). Die VM schreibt nach
-    X:\\RaKScribe\\Daten\\senf; zieht die Ablage einmal um, findet KaiScribe sie ohne neue Version."""
+    X:\\KaiScribe\\Daten\\senf (Standard seit umzug-n3); ein alter Eintrag X:\\RaKScribe\\… in config.ini findet sie über den Zwilling."""
     o = str(ordner or "").strip().strip('"')
     if o.lower() in _AUS:
         return []

@@ -558,10 +558,10 @@ app._cas_beenden()
 # config.ini
 import config as _c  # noqa: E402
 d = tempfile.mkdtemp(prefix="rks_cfg_senf_")
-for inhalt, soll_k, soll_o in (("", ["kp"], "X:\\RaKScribe\\Daten\\senf"),
+for inhalt, soll_k, soll_o in (("", ["kp"], "X:\\KaiScribe\\Daten\\senf"),
                                ("SENF_ANZEIGE = kp, mh\nSENF_ORDNER = \\\\casmed\\x\\senf\n", ["kp", "mh"],
                                 "\\\\casmed\\x\\senf"),
-                               ("SENF_ANZEIGE = aus\n", [], "X:\\RaKScribe\\Daten\\senf")):
+                               ("SENF_ANZEIGE = aus\n", [], "X:\\KaiScribe\\Daten\\senf")):
     p = os.path.join(d, "config.ini")
     with open(p, "w", encoding="utf-8") as f:
         f.write("[SETTINGS]\n" + inhalt)
