@@ -121,3 +121,19 @@ stornieren), C (Betriebsbeleg am Folgetag). Hinweis: Der letzte Tausch (3.29.0) 
 ## Einspielen 3.31.0 – Stand Fr 27.11.2026 00:35 (enthält 3.29.2)
 Abnahme 451898 (Kopie 3.31.0, Konto A): Diktat N1 `Cache neu` (23:47:47), Diktat A1 33 s später **`Cache treffer`** (23:48:17), kein `Cache ohne`. X: seit 00:35 auf 3.31.0 live (EXE-Prüfung am Asset: crlf=0).
 Offen: Betriebsbeleg (Teil C) am nächsten Ordi-Tag ab 17:30 bzw. Fr ab 13:30 – eigener Kontroll-Folgejob `FOLGEJOB-KAISCRIBE-KOSTEN-KONTROLLE-N1.md`; dort Nachtrag „Betrieb nach dem Fix“ inkl. Hochrechnung 3.000 Befunde/Monat.
+
+## Betrieb nach dem Fix – Do 03.12.2026 (kaiscribe-lektor-scharf-n5, nur Zahlen)
+Erster Tag mit Befund-Läufen auf 3.33.12 (LAUF-Zeilen: RAKCLIENT04 09:15 ×1, CASWS10 11:34 ×1 und 11:48–11:49 ×4).
+| PC | Befunde | Aufrufe | $ | ct/Aufruf | Cache treffer/neu/ohne |
+|---|---|---|---|---|---|
+| CASWS10 | 1 | 3 | 0,1497 | 5,0 | 1 / 2 / 0 |
+| RAKCLIENT04 | 1 | 1 | 0,1275 | 12,8 | 0 / 1 / 0 |
+| **Tag** | **2** | **4** | **0,2772** | **6,9** (13,9 ct je Befund) | 1 / 3 / 0 |
+
+Preise aus den Zählern zurückgerechnet (passt auf alle drei Zeilen 01.–03.12. auf 0,1 ct): Input 2 $/M, Cache lesen
+0,2 $/M, Cache schreiben 1h 4 $/M, Output 10 $/M. Damit: Befund-Aufruf **ohne Treffer ≈ 12,6 ct** (29,2k Token Cache
+schreiben), **mit Treffer ≈ 1,6 ct**. Der einzige Treffer heute war ein kleiner Masken-Aufruf (5,6k Token), kein
+Befund-Prompt. Durchschnitt ≤ 2 ct braucht **≥ 25 Treffer je Neuschreibung**, also eine Kette von Diktaten mit Abständen
+< 1 h. Bei der heutigen Nutzung (2 Befunde, 2 h auseinander) ist das unerreichbar; bei 3.000 Befunden/Monat
+(≈ 140 je Ordi-Tag) wäre der Cache praktisch immer warm → ≈ 1,7 ct (Hochrechnung oben, weiter unbelegt).
+`cache_ohne=0` hält (seit 3.29.2 kein einziger Aufruf ohne Cache).
