@@ -1,6 +1,6 @@
 # sm-waechter-haenger-n1 – SM-Wächter hängt beim Einfügen, Senf bei kp fehlt (KaiScribe 3.33.15)
 
-## Abschluss
+### Abschluss Teil 1 (am 03.12. zugestellt)
 Ursache: Der Senf-Wächter an deinem PC blieb um 09:19 (RH030) beim Einfügen hängen. Windows wartete ohne Frist auf ein anderes Programm, das die Zwischenablage hielt. Seitdem kam bei dir kein Senf mehr.
 Neu in KaiScribe 3.33.15: Jedes Einfügen hat höchstens 10 s Zeit. Hängt es oder der ganze Wächter (über 60 s), startet er sich selbst neu und fügt nie doppelt ein.
 Live: noch nicht. Um 10:43 wurde überall diktiert, die nötigen 20 min Diktat-Ruhe für den Tausch gab es nicht. Getauscht wird heute ab 17:30 (Tausch-Job von heute Abend, jetzt mit Ziel 3.33.15). Live-Beleg morgen früh.
@@ -84,3 +84,30 @@ Arbeitsdateien: `~/cj/work/sm-waechter-haenger-n1/` (d1/d2/l1-Aufträge und -Ant
 
 ## Nachtrag Tausch
 Do 03.12.2026 21:08–21:10 im Job kaiscribe-autostart-ueberall-n1-einspielen (gemeinsamer Tausch): **Tausch ja**, X: = **KaiScribe 3.33.16**, SHA256 f41b5dd1a7df65683de534899081089b5d229b15aae5254add83cfc4b59e739a, 56890187 B (KaiScribe.exe und rakscribe26.exe). Ruhe vorher 193 min, kein Abmelden. Rückweg 3.33.12 (`.alt`: `KaiScribe.exe.vor3.33.16-20261203-210834.alt`). Büro-Wächter hat sich selbst umgestellt: `Wächter-Prozess 3.33.16 gestartet (CASWS14/cas, pid 47292, Nachfolger …)`. Offen: die SM-Abnahme am 451898 ab 20:10 und die Mammo-Abnahme (eigene Folgejobs) – in diesem Job nicht gemacht. Peters PC (Karte #681, alter hängender 3.33.12-Wächter): Zustand nicht geprüft; 3.33.16 beendet ihn 10 min nach dem Tausch, sobald KaiScribe dort neu startet.
+
+## Nachtrag Kontrolle 04.12.
+Fr 04.12.2026 09:33–09:36, Job sm-waechter-haenger-n1-kontrolle, nur lesend über den Ordi-Hermes (RL gilt für alle PCs, maskiert). Aufträge und Antworten liegen in `~/cj/work/sm-waechter-haenger-n1-kontrolle/` (k1/k2).
+- **Tausch:** ja, aber auf **3.33.16** (Nachtrag 03.12. 12:45). X:\KaiScribe\Programm\KaiScribe.exe hat 56 890 187 B, SHA f41b5dd1a7df…, Stand 03.12. 21:06. Die erwartete 3.33.15 (56 887 889 B / c41d19602f5f…) war bewusst nie live; 3.33.16 enthält ihren Fix unverändert.
+- **Wächter-Starts heute:** `Wächter-Prozess 3.33.16 gestartet` an CASWS10/cas um 07:35:12 (Peters PC) und an RAKCLIENT04/plaza um 07:39:58. CASWS14/cas läuft seit 03.12. 23:55. Alle drei Lebenszeichen sind frisch, Zustand `laeuft`.
+- **Zeilen ab 06:00 (24 Treffer):** 0× „hängt“, 0× „hing seit“, 0× „startet neu“, 0× „vom Vorgänger übernommen“, 0× „älteren KaiScribe-EXE“, 0× „Zwischenablage: … antwortet nicht“, 0× „aufgegeben“. Es gibt 2 Start-Zeilen, 5× „ohne Diktatnummer wieder zu“ (alle rg), 10× „Senf noch nicht fertig“ und 7× „Senf war noch nicht fertig“ (beides rg, RH002/004/005/007/008/010/015/017).
+- **Live-Beleg kp: noch keiner.** Bis 09:33 kam heute **kein einziges kp-Diktat** im SpeechMagic. Das letzte `(kp) erkannt` ist vom 03.12. um 12:32 (RHg096, „Versuch 1/10 … eingefügt“). „kp“ steht heute nur in den 2 Start-Zeilen und in 1 Lektor-Zeile.
+- **Zählung 04.12. bis 09:33:**
+
+| | erkannt | drin | aufgegeben | hängt | kein Senf | Senf nicht fertig (bis jetzt) |
+|---|---|---|---|---|---|---|
+| kp | 0 | 0 | 0 | 0 | 0 | 0 |
+| rg | 15 | 9 | 0 | 0 | 1 (RH010) | 5 (RH002/004/007/008/017) |
+
+  Bei RH005 und RH015 war der Senf zuerst „noch nicht fertig“. Beim späteren Öffnen kam er doch noch ins Diktat (insgesamt 9× drin). Merker-Dateien mit Nummern vom 04.12. gibt es 8: die 7 drin-Fälle mit 04.12.-Nummer und dazu RH016 (09:35, nach der Abfrage). Die beiden übrigen drin-Fälle RHg127/RHg164 haben Nummern vom 03.12.
+  Senf-Dateien `senf\20261204*.json`: 28, davon 27 `fertig` (RH031 läuft). Für RH002/004/007/008/010 gibt es keine Senf-Datei; diese Diktate wurden geöffnet, bevor es Senf gab, oder ohne Senf-Anlass. Die Dateien tragen kein Arzt-Kürzel, eine Aufteilung nach kp und rg ist deshalb nicht möglich.
+- **„Diktatnummer unklar“:** 5×, alle rg. Die Fenster waren **57, 36, 63, 11 und 19 s** offen (07:38, 07:40, 08:07, 08:49, 09:18). Das ist lang und damit nicht das harmlose 1-s-Zwischenfenster, sondern ein echtes Diktat ohne erkannte Nummer (kein Senf). → Fix-Job **Kanban #699** (Spalte tun). Vermutete Ursache: Es wurde kein Startprozess mit -d/-n erfasst.
+- **Einfügen hängt:** kam nicht vor, deshalb gibt es weder Schritt noch Programm noch Nachfolger zu berichten. Der Fix hat heute also noch keinen Ernstfall gehabt, aber 9 Einfügungen bei rg liefen ohne Fehler.
+- **Mammo-Maske seit dem Tausch (03.12. 21:08):** `[MASKE] Record:` 0×, `[MASKE] INS: rechts stehen Änderungen von Hand` 0×.
+- **Karte #681:** Peters Handgriff (ab-/anmelden) ist nicht mehr nötig, weil CASWS10 seit 07:35 einen frischen 3.33.16-Wächter hat. Die Karte ist noch **nicht** geschlossen, weil der kp-Beleg fehlt; sie steht jetzt auf „wartet“ (Notiz eingetragen).
+  Folgejob **`sm-waechter-haenger-n1-kontrolle2`** ab heute 15:30 (nur lesen, Ressource ordi): erster kp-„steht drin“-Beleg. Findet er ihn, schließt er #681. Gibt es noch kein kp-Diktat, reicht er sich bis höchstens Mi 09.12. an den nächsten Ordi-Tag weiter.
+
+## Abschluss
+Heute hast du bis 09:33 noch nicht diktiert, deshalb gibt es noch keinen Beleg für dich (eingefügt 0 von 0).
+Der neue Senf-Wächter läuft seit 07:35 frisch an deinem PC. Bei Georg kam der Senf heute 9-mal ohne einen einzigen Hänger.
+Ab- und Anmelden ist nicht mehr nötig, du musst nichts tun. Ab 15:30 schaue ich nach deinem ersten Diktat.
+Neu aufgefallen: 5 Diktate von Georg ohne erkannte Nummer (also ohne Senf). Das wird repariert (Karte #699).
