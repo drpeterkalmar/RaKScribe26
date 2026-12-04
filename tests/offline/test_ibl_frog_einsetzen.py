@@ -84,7 +84,8 @@ def ablage(*dateien):
 def abholer_datei(b):
     """Abholer-Datei (Format der Ablage) zu einem Baustein der neuen Brücke – das Feld „befundtext“ steht dort unter
     vorbefund.befundtext.<modul> (ris-mods ibl/vorbefund.py)."""
-    return {"format": I.ABLAGE_FORMAT, "accession_number": b["accno"], "modul": b["modul"], "version": b["version"],
+    return {"format": I.ABLAGE_FORMAT, "programm": "ibl-abholer 1.3.23",   # ibl-altfall-format-n1: aktueller Regelstand
+            "accession_number": b["accno"], "modul": b["modul"], "version": b["version"],
             "vorbefund": {"befundteil": b["befundteil"], "ergebnis_punkte": b["ergebnis"],
                           "befundtext": {b["modul"]: dict(b["befundtext"], format=1)}}}
 
@@ -103,6 +104,8 @@ def ergebnis_teil(report):
 
 # ───────────────────────────── Teil 1: der Fall vom 19.11.2026 ─────────────────────────────
 ALT, NEU, DATEI = F19["bruecke_alt"], F19["bruecke_neu"], F19["abholer_datei"]
+# ibl-altfall-format-n1: der Mitschnitt trägt keine Abholer-Fassung; hier geht es ums Nachladen, nicht um den Regelstand
+DATEI = dict(DATEI, programm="ibl-abholer 1.3.23")
 check("Fixture: alte Brücke ohne „befundtext“, neue mit; Abholer-Datei mit dem Text (anonym, Nummer erfunden)",
       "befundtext" not in ALT and NEU["befundtext"]["stellung"] == [KLEINZEHE] and DATEI["accession_number"].startswith("999")
       and DATEI["vorbefund"]["befundtext"]["frog"]["stellung"] == [KLEINZEHE], json.dumps(NEU, ensure_ascii=False)[:300])

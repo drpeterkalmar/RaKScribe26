@@ -4506,10 +4506,19 @@ class RaKScribeApp(ctk.CTk):
                 log(f"[IBL] Text aus der Ablage nachgeladen (Brücke ohne Text): {', '.join(geholt)}")
         except Exception:
             log_exception("[IBL] Text aus der Ablage")
+        try:   # ibl-altfall-format-n1 (Georg 04.12.2026): Abholer-Fassung je Baustein → Altfall vor Regeländerung erkennen
+            liste, gelesen = _ibl.programm_nachladen(liste, getattr(CFG, "ibl_ablage", ""))
+            if gelesen:
+                log(f"[IBL] Abholer-Fassung aus der Ablage: {', '.join(gelesen)}")
+        except Exception:
+            log_exception("[IBL] Abholer-Fassung aus der Ablage")
         alt = {b.schluessel: b.version for b in self._ibl_bausteine()}
         a.ibl = liste
         neu = self._ibl_bausteine()
         log(f"[IBL] Bausteine {a.nr}: " + (", ".join(f"{b.name} v{b.version} (Ziffer {b.ziffer})" for b in neu) or "keine"))
+        if any(b.altfall for b in neu):
+            log("[IBL] Altfall vor Regeländerung – nicht übernommen: "
+                + ", ".join(f"{b.name} v{b.version} ({b.altfall})" for b in neu if b.altfall))
         self._ibl_band_zeigen(hervorheben=any(alt.get(b.schluessel) != b.version for b in neu))
         if not self._ibl_geruest_pruefen():          # v3.14.0: vor dem Diktat das Gerüst …
             self._ibl_auto_nachtragen()              # … sonst Nachzügler sichtbar in den fertigen Befund
@@ -4812,6 +4821,9 @@ class RaKScribeApp(ctk.CTk):
             zeilen.append(f"{b.label} – Version {b.version}" + ("" if (getattr(self, "_ibl_im_befund", {}) or {}).get(
                 b.schluessel) != b.version else " (im Befund)"))
             zeilen += [f"   {z}" for z in b.befundteil + b.ergebnis]
+            if b.altfall:                                                              # ibl-altfall-format-n1
+                zeilen.append(f"   {_ibl.ALTFALL_HINWEIS} ({b.altfall}):")
+                zeilen += [f"      {z}" for z in b.alt_text]
             zeilen += [f"   Nicht zugeordnet: {z}" for z in b.nicht_zugeordnet]
             zeilen += [f"   Vorwert – {z}" for z in _ibl.vorwert_zeilen(b)]          # v3.18.0
         h = getattr(self, "_ibl_hinweise", []) or []

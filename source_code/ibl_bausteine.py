@@ -125,6 +125,8 @@ class Baustein:
     befundtext: Optional[dict] = None   # v3.19.8: FROG – fertige Sätze + Begriffe des Abholers ≥ 1.3.7 (Georg 17.11.2026)
     text_aus_ablage: bool = False       # kaiscribe-frog-einsetzen-n1: befundtext von KaiScribe aus der Ablage (Brücke zu alt)
     alter: Optional[int] = None         # 18.11.2026: Alter des Patienten in Jahren, wenn die Brücke es liefert (KOALA < 18)
+    altfall: str = ""                   # ibl-altfall-format-n1: Grund („ibl-abholer 1.3.5“), wenn vor dem Regel-Stichtag erzeugt
+    alt_text: List[str] = field(default_factory=list)   # … dann der alte, NICHT übernommene Text (nur IB-Lab-Details)
 
     @property
     def schluessel(self):
@@ -241,6 +243,42 @@ def _rho_anzeigen(texte):
 # Ergebnispunkt und stehen nicht im Befund – sie bleiben nur als Hinweis für den Arzt (Anzeige).
 NUR_HINWEIS = {"rbfracture"}
 
+# ibl-altfall-format-n1 (Georg 04.12.2026, RH 159 vom 16.11.: „Warum stehen hier die IB LAMA drinnen?“): Die Ablage-Datei
+# des Abholers (X:\IBL-Vorbefunde\<AccNo>_<modul>.json) wird nur neu geschrieben, wenn neue Ergebnisse kommen – eine Datei
+# von vor einer Regeländerung behält den alten Text (LAMA 16.11. mit IB Labs eigenen varisch/valgisch-Flags, Einzelwerten).
+# KaiScribe übernimmt einen Baustein darum nur, wenn ihn ein Abholer im aktuellen Regelstand erzeugt hat: je Modul die
+# Abholer-Fassung der letzten Textregel (ris-mods ibl/abholer.py VERSION-Verlauf, *_ergebnis.py, regeln/*.toml).
+# Ältere → nichts in Gerüst, Befund oder Prompt, nur die IB-Lab-Details mit „Altfall vor Regeländerung – nicht übernommen“.
+# Neu rechnen kann KaiScribe nicht (vorbefund.py + Kataloge/Regeln + SR-Eingaben liegen beim Abholer) – das macht der
+# Abholer mit --neu-aufbauen; die neu geschriebene Datei trägt dann die aktuelle Fassung und gilt wieder.
+STICHTAG = {
+    "lama": (1, 3, 15),      # 1.3.6 Ergebnistext Georg 17.11., 1.3.9 ohne Norm, 1.3.15 Mikulicz-Anmerkung (21.11.)
+    "frog": (1, 3, 15),      # 1.3.7 Fuß-Text, 1.3.8 Seite, 1.3.9 ohne Norm, 1.3.15 nie 0 Befundzeilen (21.11.)
+    "hippo": (1, 3, 18),     # 1.3.11 Becken-/Hüfttext, 1.3.17 BLD ohne Seite, 1.3.18 ergebnis_becken ≥ 10 mm (23.11.)
+    "squirrel": (1, 3, 14),  # 1.3.14 Skoliose-Text Georg 20.11. (27.11. nur Bestätigung, Text gleich)
+    "panda": (1, 3, 10),     # 1.3.10 Knochenalter-Ergebnisbefund (19.11.)
+    "koala": (1, 3, 19),     # 1.3.12/1.3.13 Prothese/Metall, 1.3.19 halbe Seite (24.11.; Knie-Automatik ohnehin aus)
+}
+ALTFALL_HINWEIS = "Altfall vor Regeländerung – nicht übernommen"
+_PROGRAMM = re.compile(r"ibl-abholer\s+(\d+)\.(\d+)\.(\d+)")
+
+
+def altfall_grund(d):
+    """Baustein (dict der Brücke bzw. Ablage) → Grund („ibl-abholer 1.3.5“), wenn er vor dem Regel-Stichtag seines Moduls
+    erzeugt wurde, sonst „“. Maßgeblich ist „programm“ der Ablage-Datei (programm_nachladen bzw. sm_einfuegen.
+    ibl_bausteine_lesen); vorhanden, aber leer/fremd = sehr alte Datei → Altfall. Fehlt das Feld (Ablage nicht lesbar –
+    Brücke und KaiScribe lesen dieselbe Datei auf X:, kommt praktisch nicht vor), bleibt es beim Verhalten bis 3.33.16
+    („aktualisiert“ taugt nicht: die Fixtures/Nachläufe tragen beliebige Zeiten, ein neuer Abholer schreibt alte Dateien
+    nicht um)."""
+    modul = str(d.get("modul") or "").strip().lower()
+    if modul not in STICHTAG or "programm" not in d:
+        return ""
+    p = str(d.get("programm") or "").strip()
+    m = _PROGRAMM.search(p)
+    if m is None:
+        return p or "Abholer ohne Fassungsangabe"
+    return p if tuple(int(x) for x in m.groups()) < STICHTAG[modul] else ""
+
 
 def aus_liste(liste):
     """Bausteine aus cas_ibl_<id>.json (Liste von dicts) → [Baustein] — Ungültiges wird still übergangen."""
@@ -283,13 +321,23 @@ def aus_liste(liste):
             if not _rho_anzeigen(befundteil + ergebnis + hinweise):
                 continue
             befundteil, ergebnis = [], []
-        out.append(Baustein(accno=accno, modul=modul, name=str(d.get("name") or modul.upper()), version=version,
+        name = str(d.get("name") or modul.upper())
+        nicht_zugeordnet, befundtext = _texte(d.get("nicht_zugeordnet")), _befundtext(modul, d.get("befundtext"))
+        altfall, alt_text = altfall_grund(d), []
+        if altfall:
+            # ibl-altfall-format-n1: alter Regelstand → nichts davon in Gerüst/Befund/Prompt; alter Text und alte Hinweise
+            # nur in den IB-Lab-Details, sichtbar ein Hinweis
+            alt_text = befundteil + ergebnis + [f"Hinweis: {h}" for h in hinweise]
+            befundteil, ergebnis, nicht_zugeordnet, befundtext = [], [], [], None
+            hinweise = [f"{name}: {ALTFALL_HINWEIS} ({altfall})"]
+        out.append(Baustein(accno=accno, modul=modul, name=name, version=version,
                             ziffer=ziffer, seiten=seiten, befundteil=befundteil,
                             ergebnis=ergebnis, hinweise=hinweise,
-                            nicht_zugeordnet=_texte(d.get("nicht_zugeordnet")),
+                            nicht_zugeordnet=nicht_zugeordnet,
                             modul_name=str(d.get("modul_name") or ""), aktualisiert=str(d.get("aktualisiert") or ""),
-                            vorwerte=_vorwerte(d.get("vorwerte")), befundtext=_befundtext(modul, d.get("befundtext")),
-                            text_aus_ablage=d.get("befundtext_quelle") == "ablage", alter=_alter(d)))
+                            vorwerte=_vorwerte(d.get("vorwerte")), befundtext=befundtext,
+                            text_aus_ablage=d.get("befundtext_quelle") == "ablage" and not altfall, alter=_alter(d),
+                            altfall=altfall, alt_text=alt_text))
     out.sort(key=lambda b: (b.ziffer, b.modul))
     return out
 
@@ -306,8 +354,8 @@ ABLAGE_FORMAT = "ibl-abholer/1"     # = ris-mods ibl/abholer.py ABLAGE_FORMAT
 _ACCNO = re.compile(r"[0-9A-Za-z-]+")
 
 
-def _ablage_befundtext(ablage, accno, modul, version):
-    """Roh-Feld befundtext[modul] aus der Abholer-Datei derselben Fassung, sonst None (fehlt, andere Fassung, kaputt)."""
+def _ablage_lesen(ablage, accno, modul):
+    """Abholer-Datei <AccNo>_<modul>.json als dict (Format, AccNo geprüft), sonst None (fehlt, fremd, kaputt)."""
     try:
         with open(os.path.join(ablage, f"{accno}_{modul}.json"), encoding="utf-8-sig") as f:
             d = json.load(f)
@@ -317,10 +365,20 @@ def _ablage_befundtext(ablage, accno, modul, version):
         return None
     if str(d.get("accession_number") or "").strip() != accno:
         return None
+    return d
+
+
+def _fassung(d):
     try:
-        if int(d.get("version") or 0) != version:
-            return None
+        return int(d.get("version") or 0)
     except (TypeError, ValueError):
+        return None
+
+
+def _ablage_befundtext(ablage, accno, modul, version):
+    """Roh-Feld befundtext[modul] aus der Abholer-Datei derselben Fassung, sonst None (fehlt, andere Fassung, kaputt)."""
+    d = _ablage_lesen(ablage, accno, modul)
+    if d is None or _fassung(d) != version:
         return None
     bt = d["vorbefund"].get("befundtext")
     bt = bt.get(modul) if isinstance(bt, dict) else None
@@ -365,13 +423,40 @@ def text_nachladen(liste, ablage):
     return out, geholt
 
 
+def programm_nachladen(liste, ablage):
+    """ibl-altfall-format-n1: Bausteine der Brücke (Liste von dicts) → (Liste, [„LAMA v1: ibl-abholer 1.3.5“ …]): Module mit
+    Regel-Stichtag bekommen „programm“ (Abholer-Fassung) aus ihrer Ablage-Datei – die Brücke reicht es nicht durch.
+    Gleiche Fassung → deren programm; die Datei ist schon neuer und trotzdem alt → auch die ältere Kopie ist alt; sonst
+    (Datei fehlt, neuer und aktuell) bleibt das Feld weg (dann wie bis 3.33.16). ablage leer/„aus“ → unverändert.
+    Wirft nie."""
+    if not liste or not ablage or str(ablage).strip().lower() == "aus":
+        return liste, []
+    out, gelesen = [], []
+    for d in liste:
+        modul = str(d.get("modul") or "").strip().lower() if isinstance(d, dict) else ""
+        accno = str(d.get("accno") or "").strip() if modul else ""
+        if modul in STICHTAG and "programm" not in d and _ACCNO.fullmatch(accno):
+            try:
+                a = _ablage_lesen(ablage, accno, modul)
+                version = _fassung(d)
+                if a is not None and version is not None and _fassung(a) is not None:
+                    p = str(a.get("programm") or "")
+                    if _fassung(a) == version or (_fassung(a) > version and altfall_grund({"modul": modul, "programm": p})):
+                        d = dict(d, programm=p)
+                        gelesen.append(f"{str(d.get('name') or modul.upper())} v{version}: {p or 'ohne Angabe'}")
+            except Exception:
+                pass
+        out.append(d)
+    return out, gelesen
+
+
 def band_text(bausteine, an=True):
-    """„IB Lab: FROG rechts ✓ · LAMA ✓“ (Übernahme aus: ohne Haken, mit Hinweis aufs Menü)."""
+    """„IB Lab: FROG rechts ✓ · LAMA ✓“ (Übernahme aus: ohne Haken, mit Hinweis aufs Menü). Altfall: „LAMA (Altfall)“."""
     if not bausteine:
         return ""
     if not an:
         return "IB Lab: " + " · ".join(b.label for b in bausteine) + "  (Übernahme aus – Menü)"
-    return "IB Lab: " + " · ".join(f"{b.label} ✓" for b in bausteine)
+    return "IB Lab: " + " · ".join(f"{b.label} (Altfall)" if b.altfall else f"{b.label} ✓" for b in bausteine)
 
 
 FROG_KI_BILD = "am KI-Bild prüfen"   # ris-mods ibl/frog_ergebnis (1.3.15): Widerspruch / „keine Diagnose …“ → rote Prüfzeile

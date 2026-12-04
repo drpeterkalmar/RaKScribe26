@@ -411,7 +411,9 @@ def ibl_bausteine_lesen(ablage, nr, listdir=os.listdir, oeffnen=open):
         b = {"accno": accno, "ziffer": int(accno[-1]), "modul": modul, "name": "", "modul_name":
              str(d.get("modul_name") or ""), "version": d.get("version") or 0, "aktualisiert": str(d.get("aktualisiert") or ""),
              "seiten": _seiten(d, befundteil), "befundteil": befundteil, "ergebnis": _texte(v.get("ergebnis_punkte")),
-             "hinweise": _texte(v.get("hinweise_fuer_befunder")), "nicht_zugeordnet": _texte(v.get("nicht_zugeordnet"))}
+             "hinweise": _texte(v.get("hinweise_fuer_befunder")), "nicht_zugeordnet": _texte(v.get("nicht_zugeordnet")),
+             # ibl-altfall-format-n1: Abholer-Fassung → ein Altfall vor Regeländerung kommt nie in den Senf
+             "programm": str(d.get("programm") or "")}
         b["name"] = {"frog": "FROG", "squirrel": "SQUIRREL", "hippo": "HIPPO", "koala": "KOALA", "lama": "LAMA",
                      "panda": "PANDA", "rho": "Rho", "rbfracture": "RBfracture"}.get(modul, modul.upper())
         bt = v.get("befundtext")

@@ -75,7 +75,7 @@ def ablage_json(b, nr_neu=None):
          "nicht_zugeordnet": b["nicht_zugeordnet"]}
     if b.get("befundtext"):
         v["befundtext"] = {b["modul"]: b["befundtext"]}
-    return acc, {"format": "ibl-abholer/1", "accession_number": acc, "modul": b["modul"], "modul_name": b["modul_name"],
+    return acc, {"format": "ibl-abholer/1", "programm": "ibl-abholer 1.3.23", "accession_number": acc, "modul": b["modul"], "modul_name": b["modul_name"],
                  "version": b["version"], "aktualisiert": b["aktualisiert"], "vorbefund": v,
                  "quellen": [{"seiten": b["seiten"]}]}
 
