@@ -294,6 +294,22 @@ check("nächstes kp-Diktat: gemerkte Vollansicht bleibt", app._cas is not None a
 app._kp_wahl(kp.KOMPAKT)
 check("☰ → Kompaktansicht: wieder kompakt, gemerkt", app._kompakt
       and mod.einstellung_lesen("kp_ansicht", {}).get("kp") == "kompakt")
+
+# ───────────── Schönheitsfehler aus den EXE-Screenshots (kaiscribe-kompakt-handy-n1, 05.12.2026) ─────────────
+app._kp_lampe_text = "Senf ✓ eingebaut 11:21 · IB Lab ✓ eingebaut 11:21 · Vara – nicht zuständig"
+app._kp_tipp(True)
+check("Lämpchen-Detail steht unten in der Statuszeile (verdeckt den Titel nicht mehr)",
+      app._kp_status_text() == app._kp_lampe_text, app._kp_status_text())
+app._kp_tipp(False)
+check("… weg nach dem Verlassen", app._kp_status_text() != app._kp_lampe_text)
+QUELLE = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
+check("Menüpunkt deutsch „Feld leeren“ statt „Clear all“", 'label="Feld leeren"' in QUELLE
+      and "Clear all (Befundfeld leeren)" not in QUELLE)
+check("Standardhöhe kleiner (≤ 520 px statt 720)", int(mod.KP_GEOMETRIE.split("x")[1]) <= 520, mod.KP_GEOMETRIE)
+check("BI-RADS/ACR-Leiste unter dem Kopf (nicht in der Fußleiste, das Menü überdeckt sie nicht) + gewählte Taste markiert",
+      "self.kp_birads = ctk.CTkFrame(rc," in QUELLE and "_kp_leiste_markieren" in QUELLE)
+check("IB-Lab-Satz in Kompakt ohne Sonderfarbe (normale Befundfarbe)",
+      'tag_configure("ibl_auffaellig", foreground=KP_TEXT' in QUELLE)
 app.cas_abbrechen()
 
 print("\n" + ("✅ alle Prüfungen bestanden" if not fails else f"❌ {fails} FAIL"))

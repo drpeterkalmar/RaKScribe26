@@ -533,12 +533,34 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
         i = next((i for i, z in enumerate(zeilen) if z.strip() == f"## {intern}"), None)
         if i is not None:
             zeilen[i] = f"## {titel}"
-    report = "\n".join(zeilen)
+    report = befund_buendig("\n".join(zeilen))
     v.text = report.strip()
     v.vara = any(q == "vara" for _z, q in herkunft)
     v.herkunft = herkunft
     v.teile = len(teile)
     return v
+
+
+def befund_buendig(text):
+    """Leerzeilen im Befundteil weg (kompakt-handy-n1, Peter-Screenshot 05.12.2026: der IB-Lab-Satz stand als eigener
+    Absatz zwischen Befund und Ergebnis) – der IB-Lab-Satz gehört in den Befund. Eine Leerzeile vor der nächsten
+    Überschrift bleibt; Titel- und Ergebnisteil unverändert."""
+    zeilen = (text or "").split("\n")
+    out, im_befund = [], False
+    for i, z in enumerate(zeilen):
+        s = z.strip()
+        if s.startswith("## "):
+            im_befund = s[3:].strip().rstrip(":").lower() == "befund"
+            out.append(z)
+            continue
+        if im_befund and not s:
+            nxt = next((x.strip() for x in zeilen[i + 1:] if x.strip()), "")
+            if nxt and not nxt.startswith("## "):
+                continue
+            if out and not out[-1].strip():
+                continue
+        out.append(z)
+    return "\n".join(out)
 
 
 def herkunft_text(v):
@@ -718,6 +740,20 @@ def lampe_text(zustaende, zeiten=None, gruende=None):
 # ───────────────────────────── BI-RADS-/ACR-Leiste (nur Mammo) ─────────────────────────────
 _ACR_RX = re.compile(r"\b(ACR)([\s:]*)([A-Da-d1-4])(?![\wäöü])")
 _BIRADS_RX = re.compile(r"\b(BI[\s-]?RADS)([\s:]*)([0-6](?:\s?[a-c](?![\wäöü]))?)(?![\wäöü])", re.I)
+
+
+def werte_lesen(text):
+    """Stehender ACR-/BI-RADS-Wert (für die hervorgehobene Taste der Leiste): letzte Stelle im letzten Ergebnis, sonst
+    letzte Stelle im Text. → {"acr": "B", "birads": "2"} (fehlend = "")."""
+    text = text or ""
+    zeilen = text.split("\n")
+    bl = [b for b in _bf.bloecke(text) if b["ergebnis"]]
+    bereich = "\n".join(zeilen[bl[-1]["ergebnis"][0]:bl[-1]["ergebnis"][1]]) if bl else ""
+    out = {}
+    for art, rx in (("acr", _ACR_RX), ("birads", _BIRADS_RX)):
+        t = rx.findall(bereich) or rx.findall(text)
+        out[art] = t[-1][2].replace(" ", "").upper() if t else ""
+    return out
 
 
 def wert_setzen(text, art, wert):

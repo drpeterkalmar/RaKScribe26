@@ -126,6 +126,13 @@ check("Senf-Prüfzeile mit „Calcaneusneigungswinkel 12,4°“ verdrängt den I
       and vp.text.index("Nebenbefund: Kleiner plantarer Fersensporn.") < vp.text.index("⚠ Prüfen: Senf Pes planus"),
       vp.text)
 
+check("IB-Lab-Satz im Befund integriert – kein eigener Absatz zwischen Befund und Ergebnis (Screenshot 05.12.)",
+      "\n\nCalcaneusneigungswinkel" not in vp.text and "## Befund\n" in vp.text
+      and befund_teil(vp.text).strip().split("## Befund\n")[1].count("\n\n") == 0, repr(vp.text))
+check("befund_buendig: Leerzeilen nur im Befundteil weg, vor der nächsten Überschrift bleibt eine",
+      K.befund_buendig("## T\n\n## Befund\nA.\n\nB.\n\n## Ergebnis\n1. X.\n\nAnmerkung: Y.")
+      == "## T\n\n## Befund\nA.\nB.\n\n## Ergebnis\n1. X.\n\nAnmerkung: Y.")
+
 # ───────────────────────────── ohne Senf: Normalgerüst wortgleich + IB Lab ─────────────────────────────
 v3 = K.vorschlag([FUSS2], T, senf=None, ctx=ctx_fuer([FUSS2]), ibl_bausteine=[])
 body = T["fuß_in_2_ebenen"]["body"].split("\n", 2)[2].strip()
@@ -251,6 +258,8 @@ check("Rho erst ab 50 J. (Alter bekannt), nicht mit DEXA im Auftrag; PANDA nur b
       and K.ibl_erwartet([HANDL], T) == {"PANDA"} and "PANDA" not in K.ibl_erwartet([HANDL, KNIE], T))
 
 # ───────────────────────────── BI-RADS-/ACR-Leiste, Prüfzeilen ─────────────────────────────
+check("werte_lesen: stehende Werte für die markierte Taste", K.werte_lesen(t6) == {"acr": "B", "birads": "2"}
+      and K.werte_lesen("## X\n\n## Ergebnis\nBefund.") == {"acr": "", "birads": ""}, K.werte_lesen(t6))
 m1 = K.wert_setzen(t6, "birads", "1")
 check("BI-RADS-Leiste: vorhandener Wert im Ergebnis wird ersetzt (sonst nichts geändert)",
       "ACR B, BI-RADS 1." in m1 and m1.replace("BI-RADS 1.", "BI-RADS 2.") == t6, m1)

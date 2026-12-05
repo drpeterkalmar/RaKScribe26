@@ -788,7 +788,7 @@ KP_SCHRIFT_PX = 13           # Befundtext ≈ 10 pt
 KP_KOPF_PX = 12              # Kopf/Fußleiste ≈ 9 pt
 KP_SCHRIFT_PT = 10
 KP_KOPF_PT = 9
-KP_GEOMETRIE = "560x720"
+KP_GEOMETRIE = "560x500"     # kompakt-handy-n1: Peter-Screenshot 05.12. – 720 war viel zu hoch für den Inhalt
 KP_LAMPE_PX = 10
 KP_PRUEF_TAG = "kp_pruef"
 KP_HINWEIS_MS = 8000
@@ -4772,7 +4772,8 @@ class RaKScribeApp(ctk.CTk):
         try:
             tb = self.result_text._textbox
             if getattr(self, "_kompakt", False):   # kaiscribe-kompakt-n1: helle Ansicht, 10 pt
-                tb.tag_configure("ibl_auffaellig", foreground="#B05A00", font=(UI_FONT, KP_SCHRIFT_PT, "bold"))
+                # kompakt-handy-n1: IB-Lab-Satz gehört zum Befund – normale Farbe/Schrift, Herkunft nur intern
+                tb.tag_configure("ibl_auffaellig", foreground=KP_TEXT, font=(UI_FONT, KP_SCHRIFT_PT))
             else:
                 tb.tag_configure("ibl_auffaellig", foreground="#F5A623", font=(UI_FONT, 14, "bold"))
             tb.tag_remove("ibl_auffaellig", "1.0", "end")
@@ -5119,21 +5120,27 @@ class RaKScribeApp(ctk.CTk):
         for w in (self.kp_lampe, self.kp_version):
             w.bind("<Enter>", lambda e: self._kp_tipp(True), add="+")
             w.bind("<Leave>", lambda e: self._kp_tipp(False), add="+")
+            w.bind("<Button-1>", lambda e: self._kp_tipp(not getattr(self, "_kp_tipp_an", False)), add="+")
         # Text beim Drüberfahren: im selben Fenster (place), kein eigenes Tooltip-Fenster
         self.kp_tipp = tk.Label(self, text="", font=(UI_FONT, KP_KOPF_PT), bg="#FFFBE6", fg=KP_TEXT, bd=1, relief="solid",
                                 justify="left", anchor="w", padx=6, pady=3, wraplength=420)
         self.kp_fuss = ctk.CTkFrame(rc, fg_color=KP_BG, corner_radius=0)
         # BI-RADS/ACR-Leiste (nur Mammo) – Maskenteil inline statt eigener Maske/Popup (Nachtrag 1, Punkt 2)
-        self.kp_birads = ctk.CTkFrame(self.kp_fuss, fg_color=KP_BG, corner_radius=0)
+        # kompakt-handy-n1: Leiste direkt unter dem Kopf (das ⋯-Menü klappt über der Fußleiste auf und überdeckte sie)
+        self.kp_birads = ctk.CTkFrame(rc, fg_color=KP_BG, corner_radius=0)
+        self._kp_wert_knoepfe = {}
         bk = dict(width=24, height=20, font=(UI_FONT, 11), corner_radius=3, fg_color=KP_KNOPF, hover_color=KP_KNOPF_HOVER,
                   text_color=KP_TEXT, border_width=1, border_color=KP_RAND)
         ctk.CTkLabel(self.kp_birads, text="ACR", font=kf, text_color=KP_LEISE).pack(side="left", padx=(8, 3))
         for v in "ABCD":
-            ctk.CTkButton(self.kp_birads, text=v, command=lambda v=v: self._kp_wert("acr", v), **bk).pack(side="left", padx=1)
+            b = ctk.CTkButton(self.kp_birads, text=v, command=lambda v=v: self._kp_wert("acr", v), **bk)
+            b.pack(side="left", padx=1)
+            self._kp_wert_knoepfe[("acr", v)] = b
         ctk.CTkLabel(self.kp_birads, text="BI-RADS", font=kf, text_color=KP_LEISE).pack(side="left", padx=(10, 3))
         for v in "0123456":
-            ctk.CTkButton(self.kp_birads, text=v, command=lambda v=v: self._kp_wert("birads", v), **bk).pack(side="left",
-                                                                                                          padx=1)
+            b = ctk.CTkButton(self.kp_birads, text=v, command=lambda v=v: self._kp_wert("birads", v), **bk)
+            b.pack(side="left", padx=1)
+            self._kp_wert_knoepfe[("birads", v)] = b
         # Ja/Nein-Leiste statt messagebox
         self.kp_frage_leiste = ctk.CTkFrame(self.kp_fuss, fg_color="#FFF4D6", corner_radius=3, border_width=1,
                                             border_color="#E8C46A")
@@ -5295,7 +5302,7 @@ class RaKScribeApp(ctk.CTk):
             self._kp_vordergrund_setzen()
             self._kp_fuss_ordnen()
         else:
-            for w in (self.kp_kopf, self.kp_fuss):
+            for w in (self.kp_kopf, self.kp_fuss, self.kp_birads):
                 w.pack_forget()
             self.kp_tipp.place_forget()
             rc.configure(fg_color=BGC_CARD, corner_radius=14, border_width=1)
@@ -5370,7 +5377,7 @@ class RaKScribeApp(ctk.CTk):
                           command=self._kp_umbau_umschalten)
         m.add_separator()
         m.add_command(label="Befund kopieren", command=self.befund_kopieren_knopf)
-        m.add_command(label="Clear all (Befundfeld leeren)", command=self.befund_leeren)
+        m.add_command(label="Feld leeren", command=self.befund_leeren)   # kompakt-handy-n1: deutsch statt „Clear all“
         if getattr(self, "_cas", None) is not None:
             m.add_command(label=f"CAS-Diktat {self._cas.nr} abbrechen", command=self.cas_abbrechen)
         m.add_separator()
@@ -5432,7 +5439,12 @@ class RaKScribeApp(ctk.CTk):
             if not getattr(self, "_kompakt", False):
                 return
             if self._kp_mammo():
-                self.kp_birads.pack(side="top", fill="x", pady=(3, 0))
+                rt = getattr(self, "result_text", None)
+                if rt is not None and hasattr(rt, "winfo_exists"):
+                    self.kp_birads.pack(side="top", fill="x", pady=(0, 2), before=rt)
+                else:
+                    self.kp_birads.pack(side="top", fill="x", pady=(0, 2))
+                self._kp_leiste_markieren()
             if getattr(self, "_kp_frage_var", None) is not None:
                 self.kp_frage_leiste.pack(side="top", fill="x", padx=6, pady=(3, 0))
             if self._kp_status_text():
@@ -5441,6 +5453,8 @@ class RaKScribeApp(ctk.CTk):
             log_exception("[KOMPAKT] Fußleiste")
 
     def _kp_status_text(self):
+        if getattr(self, "_kp_tipp_an", False):      # kompakt-handy-n1: Lämpchen-Detail unten statt über dem Titel
+            return getattr(self, "_kp_lampe_text", "") or "Senf · IB Lab · Vara: kein CAS-Diktat offen"
         t = getattr(self, "_kp_meldung_text", "")
         if t:
             return t
@@ -5516,18 +5530,16 @@ class RaKScribeApp(ctk.CTk):
             var.set(int(wert))
 
     def _kp_tipp(self, zeigen):
+        """Lämpchen-Detail (Drüberfahren/Klick): in der Statuszeile unten – das frühere Schild oben rechts verdeckte den
+        Befundtitel (Peter-Screenshot 05.12.2026, kaiscribe-kompakt-handy-n1)."""
+        self._kp_tipp_an = bool(zeigen) and getattr(self, "_kompakt", False)
         tip = getattr(self, "kp_tipp", None)
-        if tip is None:
-            return
         try:
-            if zeigen and getattr(self, "_kompakt", False):
-                tip.configure(text=getattr(self, "_kp_lampe_text", "") or "Senf · IB Lab · Vara: kein CAS-Diktat offen")
-                tip.place(relx=1.0, x=-6, y=26, anchor="ne")
-                tip.lift()
-            else:
+            if tip is not None:
                 tip.place_forget()
         except Exception:
             pass
+        self._kp_status_zeigen()
 
     def _kp_rand(self, raw):
         """Aufnahme-Zustand dezent: roter Rand am Textfeld während der Aufnahme, orange in der Pause."""
@@ -5544,6 +5556,8 @@ class RaKScribeApp(ctk.CTk):
         try:
             if getattr(self, "_kompakt", False):
                 self._kp_lampe_aktualisieren()
+                if self._kp_mammo():
+                    self._kp_leiste_markieren()
         finally:
             self.after(2000, self._kp_takt)
 
@@ -5807,7 +5821,26 @@ class RaKScribeApp(ctk.CTk):
             self._feld_setzen(neu, vorher)
             self._befund_wartet, self._gesendet = True, False
             log(f"[KOMPAKT] {'ACR' if art == 'acr' else 'BI-RADS'} {wert} gesetzt (Leiste)")
+            self._kp_leiste_markieren()
             self._kp_meldung(f"{'ACR' if art == 'acr' else 'BI-RADS'} {wert} im Ergebnis · Strg+Z = zurück", "info", 4000)
+
+    def _kp_leiste_markieren(self):
+        """Gewählte ACR-/BI-RADS-Taste sichtbar hervorheben (Wert laut Ergebnis, kompakt.werte_lesen)."""
+        kn = getattr(self, "_kp_wert_knoepfe", None)
+        rt = getattr(self, "result_text", None)
+        if not kn or rt is None:
+            return
+        try:
+            w = _kp.werte_lesen(rt.get("1.0", "end-1c"))
+        except Exception:
+            return
+        for (art, v), b in kn.items():
+            an = str(w.get(art) or "").upper().startswith(v)
+            try:
+                b.configure(fg_color=KP_AKZENT if an else KP_KNOPF, text_color="#FFFFFF" if an else KP_TEXT,
+                            border_color=KP_AKZENT if an else KP_RAND)
+            except Exception:
+                pass
 
     def _kp_auto_umbau(self):
         """Nach einer Ergänzung ohne Cursor (Kompakt, Schalter an): „Neu strukturieren“ – widersprechende Normalsätze
