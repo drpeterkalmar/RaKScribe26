@@ -520,7 +520,7 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
                 if _WIDERSPRUCH.search(h):
                     m = _hinweis_modul(h, ibl_bausteine)
                     titel = erg.ibl.zuordnung.get(m) if m else None
-                    s = PRUEF + h.replace(" – bitte prüfen", "").replace(", bitte prüfen", "")
+                    s = PRUEF + re.sub(r"^\s*⚠\s*", "", h).replace(" – bitte prüfen", "").replace(", bitte prüfen", "")
                     if s not in report:
                         je.setdefault(titel, []).append(s)
                         herkunft.append((s, "pruefen"))

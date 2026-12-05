@@ -133,6 +133,18 @@ check("befund_buendig: Leerzeilen nur im Befundteil weg, vor der nächsten Über
       K.befund_buendig("## T\n\n## Befund\nA.\n\nB.\n\n## Ergebnis\n1. X.\n\nAnmerkung: Y.")
       == "## T\n\n## Befund\nA.\nB.\n\n## Ergebnis\n1. X.\n\nAnmerkung: Y.")
 
+SQ = json.loads((HIER / "squirrel_bausteine.json").read_text(encoding="utf-8"))[0]["baustein"]
+GWS = L("gws", "Gesamte Wirbelsäule a.p.", "ganzaufnahme_der_wirbelsäule_a-p")
+SENF_GWS = {"v": 2, "status": "fertig", "befund": "auffaellig", "zeit": "2026-12-05T08:00:00",
+            "eintraege": [{"id": "f_g", "status": "fertig", "art": "Röntgen", "untersuchung": "gws",
+                           "titel": {"gws": "Ganzaufnahme der Wirbelsäule a.p."}, "befund": "auffaellig", "zeilen": []}],
+            "zeilen": ["RH 4 · gws · Befund: Leichte skoliotische Fehlhaltung der BWS. Beckenkämme gleich hoch.",
+                       "RH 4 · gws · Ergebnis: Leichte Skoliose der BWS."]}
+BS_G = I.aus_liste([SQ])
+vg = K.vorschlag([GWS], T, senf=SENF_GWS, ctx=ctx_fuer([GWS], BS_G), ibl_bausteine=BS_G)
+check("IB-Lab-Hinweis mit eigenem ⚠ → genau ein „⚠ Prüfen:“ (kein „⚠ Prüfen: ⚠ …“)",
+      "⚠ Prüfen: ⚠" not in vg.text and K.pruefzeilen(vg.text), vg.text)
+
 # ───────────────────────────── ohne Senf: Normalgerüst wortgleich + IB Lab ─────────────────────────────
 v3 = K.vorschlag([FUSS2], T, senf=None, ctx=ctx_fuer([FUSS2]), ibl_bausteine=[])
 body = T["fuß_in_2_ebenen"]["body"].split("\n", 2)[2].strip()
