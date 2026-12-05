@@ -51,6 +51,7 @@ import stt_deckel as _deckel  # kaiscribe-stt-tagesdeckel-n1: harter Tagesdeckel
 import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.5, Konto A) nach dem Befund, nur über den Wächter, Schalter AUS
 import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiScribe, X:\\KaiScribe vor X:\\RaKScribe
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
+import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
 
 # =========================================================================
 # === PFAD-LOGIK ===
@@ -769,6 +770,29 @@ BESTAETIGUNG_MS = 4500  # v3.12.0 (Peter 13.10.): grünes Band „An CAS überge
 MINIMIEREN_NACH_EOL_MS = BESTAETIGUNG_MS + 100  # v3.11.0: danach wieder als Symbol in die Taskleiste (erst nach dem Band)
 CAS_GRUEN = "#1E6B43"
 MENU_HAKEN = "#FFFFFF"   # v3.15.4: Häkchen im ☰-Menü weiß statt schwarz (dunkles Menü)
+# kaiscribe-kompakt-n1 (Peter 04.12.2026): Kompaktansicht im SpeechMagic-Stil – hell, ruhig, Segoe UI 9–10 pt.
+# CTk rechnet Schriftgrößen der Widgets in Pixel (13 px ≈ 10 pt, 12 px ≈ 9 pt); Tk-Tags in Punkt.
+KP_BG = "#F3F4F6"            # Fenster/Kopf/Fußleiste
+KP_FELD = "#FFFFFF"          # Befundfeld
+KP_TEXT = "#1F2328"
+KP_LEISE = "#5F6368"
+KP_RAND = "#C7CCD4"
+KP_TITEL = "#1A4E9C"
+KP_KNOPF = "#E4E7EC"
+KP_KNOPF_HOVER = "#D5DAE2"
+KP_AKZENT = "#1F6FD1"
+KP_ROT = "#C5221F"
+KP_GELB = "#9A6700"
+KP_MARKIERUNG = "#CFE0FF"
+KP_SCHRIFT_PX = 13           # Befundtext ≈ 10 pt
+KP_KOPF_PX = 12              # Kopf/Fußleiste ≈ 9 pt
+KP_SCHRIFT_PT = 10
+KP_KOPF_PT = 9
+KP_GEOMETRIE = "560x720"
+KP_LAMPE_PX = 10
+KP_PRUEF_TAG = "kp_pruef"
+KP_HINWEIS_MS = 8000
+KP_BESTAETIGEN_S = 15.0      # zweites „Übernehmen“ trotz Prüfzeile innerhalb dieser Zeit
 KOPF_BREIT_AB = 1150   # v3.12.0: darunter schmale Kopfzeile (Mikrofon-Auswahl + SpeechMike-Hinweis kürzer)
 
 
@@ -962,6 +986,42 @@ class _StilleDialoge:
     def askyesno(self, titel="", text="", **k):
         self._merken("frage", titel, text)
         return False
+
+
+class _DialogWeiche:
+    """kaiscribe-kompakt-n1 (Nachtrag 1, Peter 04.12.2026: „Nur ein einziges Fenster bitte“): im Kompaktmodus keine
+    messagebox – Meldungen in der Statuszeile des Fensters, Ja/Nein als Leiste über der Fußleiste (wartet wie ein Dialog,
+    aber im selben Fenster). In der Vollansicht wie bisher die echten Dialoge (bzw. die stillen im WAV-Modus)."""
+
+    def __init__(self, echt, app=None):
+        self.echt, self.app = echt, app
+
+    def _kp(self):
+        a = self.app
+        return a is not None and getattr(a, "_kompakt", False) and getattr(a, "_kp_widgets", False)
+
+    def showinfo(self, titel="", text="", **k):
+        if self._kp():
+            return self.app._kp_meldung(text or titel, "info")
+        return self.echt.showinfo(titel, text, **k)
+
+    def showwarning(self, titel="", text="", **k):
+        if self._kp():
+            return self.app._kp_meldung(text or titel, "warn")
+        return self.echt.showwarning(titel, text, **k)
+
+    def showerror(self, titel="", text="", **k):
+        if self._kp():
+            return self.app._kp_meldung(text or titel, "fehler")
+        return self.echt.showerror(titel, text, **k)
+
+    def askyesno(self, titel="", text="", **k):
+        if self._kp():
+            return self.app._kp_frage(text or titel)
+        return self.echt.askyesno(titel, text, **k)
+
+    def __getattr__(self, name):
+        return getattr(self.echt, name)
 
 
 def _wav_modus_einrichten():
@@ -1350,7 +1410,9 @@ class RaKScribeApp(ctk.CTk):
                               border_width=0)
         header.pack(fill="x")
         header.pack_propagate(False)
-        ctk.CTkFrame(self, fg_color=BORDER_COLOR, height=1, corner_radius=0).pack(fill="x")
+        self._kopf_frame = header                     # kaiscribe-kompakt-n1: Kompaktansicht blendet die Kopfzeile aus
+        self._kopf_linie = ctk.CTkFrame(self, fg_color=BORDER_COLOR, height=1, corner_radius=0)
+        self._kopf_linie.pack(fill="x")
 
         brand = ctk.CTkFrame(header, fg_color="transparent")
         brand.pack(side="left", padx=(20, 0))
@@ -1409,16 +1471,20 @@ class RaKScribeApp(ctk.CTk):
             head.pack_propagate(False)
             head.titel = ctk.CTkLabel(head, text=title, font=(UI_FONT, 12, "bold"), text_color=TEXT_MUTED)
             head.titel.pack(side="left")
-            ctk.CTkFrame(c, fg_color=BORDER_COLOR, height=1, corner_radius=0).pack(fill="x", padx=1)
+            l1 = ctk.CTkFrame(c, fg_color=BORDER_COLOR, height=1, corner_radius=0)
+            l1.pack(fill="x", padx=1)
             foot = ctk.CTkFrame(c, fg_color=BGC_ELEV, corner_radius=0, height=66)
             foot.pack(side="bottom", fill="x", padx=1, pady=(0, 1))
             foot.pack_propagate(False)
-            ctk.CTkFrame(c, fg_color=BORDER_COLOR, height=1, corner_radius=0).pack(side="bottom", fill="x", padx=1)
+            l2 = ctk.CTkFrame(c, fg_color=BORDER_COLOR, height=1, corner_radius=0)
+            l2.pack(side="bottom", fill="x", padx=1)
+            c.linien = (l1, l2)                       # kaiscribe-kompakt-n1: zum Aus-/Einblenden
             return c, head, foot
 
         left_card, left_head, left_foot = card(0, "DIKTAT")
         self._maske_eltern, self.diktat_titel = left_card, left_head.titel   # v3.15.0: Mammo-Maske statt Diktat-Feld
         right_card, right_head, right_foot = card(1, "BEFUND")
+        self._left_card, self._right_card, self._right_head, self._right_foot = left_card, right_card, right_head, right_foot
 
         # v3.4.0 (Peter 07.10.): „Nur Text“ — rechts nur die korrigierte Spracherkennung, kein strukturierter Befund
         self.nur_text_var = tk.BooleanVar(value=bool(einstellung_lesen("nur_text", False)))
@@ -1586,6 +1652,10 @@ class RaKScribeApp(ctk.CTk):
         # v3.15.4 (Peter 15.10.: „F3 reagiert nicht“ — es war die Tastatur): F3 = übernehmen/verwerfen, F4 = Maske aus/an
         self.bind_all("<F3>", lambda e: self._maske_tastatur_aktion("uebernehmen"))
         self.bind_all("<F4>", lambda e: self._maske_tastatur_aktion("maske_umschalten"))
+        try:   # kaiscribe-kompakt-n1: Kompaktansicht (Kopf, Lämpchen, Fußleiste) – versteckt, bis sie gebraucht wird
+            self._kp_widgets_bauen()
+        except Exception:
+            log_exception("[KOMPAKT] Oberfläche nicht gebaut – nur Vollansicht")
 
     # ── v3.0: Selbsttest-Modus für den automatischen Windows-UI-Test (tests/windows/exe_ui_test.py).
     # NUR aktiv, wenn die Umgebungsvariable RAKSCRIBE_SELFTEST gesetzt ist — im Praxisbetrieb wirkungslos.
@@ -1736,6 +1806,7 @@ class RaKScribeApp(ctk.CTk):
                     "cursor": self._st_cursor(),
                     "ergebnis_edit": getattr(self, "_st_edit", None),
                     "kopiert": getattr(self, "_st_kopiert", None),
+                    "kompakt": self._kp_selbsttest(),   # kaiscribe-kompakt-n1 (Fall K)
                 }
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False, indent=1)
@@ -1905,6 +1976,37 @@ class RaKScribeApp(ctk.CTk):
                 # v3.16.0: Knopf „Audio laden“ mit dieser Datei (ohne Dateidialog): audio_laden#<Pfad>
                 self.audio_laden(phase.partition("#")[2])
                 self.after(1500, lambda p=phase: dump(p))
+            elif phase.startswith("kp_"):
+                # kaiscribe-kompakt-n1 (Fall K): kp_kompakt / kp_voll (Menü-Wahl), kp_uebernehmen, kp_struktur, kp_zurueck,
+                # kp_birads#2, kp_acr#B, kp_tippen#Text (von Hand am Ende), kp_tipp (Lämpchen-Text zeigen), kp_tipp_weg,
+                # kp_frage_ja / kp_frage_nein (Ja/Nein-Leiste beantworten), kp_menue (⋯ öffnen, nach 2,5 s zu)
+                art, _, rest = phase.partition("#")
+                art = art.split("@")[0]
+                if art == "kp_kompakt":
+                    self._kp_wahl(_kp.KOMPAKT)
+                elif art == "kp_voll":
+                    self._kp_wahl(_kp.VOLL)
+                elif art == "kp_uebernehmen":
+                    self._kp_uebernehmen()
+                elif art == "kp_struktur":
+                    self.befund_umbauen()
+                elif art == "kp_zurueck":
+                    self.befund_zuruecksetzen()
+                elif art in ("kp_birads", "kp_acr"):
+                    self._kp_wert(art[3:], rest.split("|")[0])
+                elif art == "kp_tippen":
+                    self.result_text.insert("end", "\n" + rest)
+                elif art == "kp_tipp":
+                    self._kp_tipp(True)
+                elif art == "kp_tipp_weg":
+                    self._kp_tipp(False)
+                elif art in ("kp_frage_ja", "kp_frage_nein"):
+                    self._kp_antwort(1 if art == "kp_frage_ja" else 0)
+                elif art == "kp_menue":
+                    self.after(50, self.kp_menue)
+                    self.after(2500, lambda: getattr(self, "_kp_menue_offen", None) is not None
+                               and self._kp_menue_offen.unpost())
+                self.after(1200, lambda p=phase: dump(p))
             elif phase == "ende":  # v3.13.0: Selbsttest beendet sich selbst (wie Fenster schließen)
                 dump(phase)
                 self._schliessen()
@@ -2202,13 +2304,14 @@ class RaKScribeApp(ctk.CTk):
         # erste – nur „Befund“/„Ergebnis“ sind Zwischenüberschriften; ab dem zweiten Titel mit Abstand nach oben
         tb.tag_configure("md_title_n", font=(UI_FONT, 17, "bold"), foreground=ACCENT_PURPLE, spacing1=22, spacing3=6)
         tb.configure(spacing2=3, padx=10, pady=8)
+        tb.tag_configure(KP_PRUEF_TAG, foreground=RECORDING_RED)   # kaiscribe-kompakt-n1: „⚠ Prüfen …“-Zeilen rot
         self.transcript_text._textbox.configure(spacing2=3, padx=10, pady=8)
 
         def on_modified(_evt=None):
             try:
                 if not tb.edit_modified():
                     return
-                for tag in ("md_hidden", "md_title", "md_title_n", "md_head"):
+                for tag in ("md_hidden", "md_title", "md_title_n", "md_head", KP_PRUEF_TAG):
                     tb.tag_remove(tag, "1.0", "end")
                 first = True
                 last = int(tb.index("end-1c").split(".")[0])
@@ -2229,6 +2332,8 @@ class RaKScribeApp(ctk.CTk):
                         first = False
                     elif stripped:
                         first = False
+                        if stripped.startswith("⚠"):
+                            tb.tag_add(KP_PRUEF_TAG, f"{ln}.0", f"{ln}.end")
                 tb.edit_modified(False)
             except Exception:
                 pass
@@ -2240,6 +2345,9 @@ class RaKScribeApp(ctk.CTk):
         # v3.15.4 (Peter 15.10.: Häkchen schwarz auf dunkelblau): selectcolor = Farbe des Häkchens (Windows-Menü)
         m = tk.Menu(self, tearoff=0, bg=BGC_ELEV, fg=TEXT_PRIMARY, activebackground=BGC_CARD,
                     activeforeground="#FFFFFF", selectcolor=MENU_HAKEN, bd=0, font=(UI_FONT, 11))
+        if getattr(self, "_kp_bereit", False):   # kaiscribe-kompakt-n1: schlanke Zweitoberfläche (gemerkt je Kürzel)
+            m.add_command(label="Kompaktansicht (ein kleines Fenster)", command=lambda: self._kp_wahl(_kp.KOMPAKT))
+            m.add_separator()
         m.add_command(label="Schlüssel-Datei laden…", command=self.load_key_dialog)
         if _praxis_key_path() in _keys.benutzer_schluessel(USER_KEY_PATH):
             m.add_command(label="Gespeicherten Schlüssel entfernen", command=self.remove_user_key)
@@ -2424,6 +2532,7 @@ class RaKScribeApp(ctk.CTk):
         self.status_badge.configure(text_color=dot if raw in ("RECORDING", "PAUSED", "ERROR", "PROCESSING", "LOCKED")
                                     else TEXT_PRIMARY)
         self._led_aktualisieren()  # v3.8.0: SpeechMike-LED folgt dem Zustand
+        self._kp_rand(raw)         # kaiscribe-kompakt-n1: Aufnahme = roter Rand am Befundfeld
 
     def update_recording_timer(self):
         if self.is_recording:
@@ -3309,6 +3418,8 @@ class RaKScribeApp(ctk.CTk):
             tb.see("insert")
         except Exception:
             pass
+        if getattr(self, "_kompakt", False):   # kaiscribe-kompakt-n1: danach Normalsätze/Ergebnis anpassen (Schalter im ⋯-Menü)
+            self.after(400, self._kp_auto_umbau)
 
     def _stand_leeren(self):
         """Fallwechsel/EOL/F1 Neu: erster und letzter KaiScribe-Stand und der Schritt zurück gehören zum alten Fall."""
@@ -3348,6 +3459,8 @@ class RaKScribeApp(ctk.CTk):
                 return False
             if text == getattr(self, "_maske_befund_text", None):   # mammo-maske-cursor-rechts-n1: keine Handänderung
                 self._maske_befund_text = self._nummern_stand
+            if text == getattr(self, "_kp_vorschlag_text", None):   # kaiscribe-kompakt-n1: Nummern sind keine Handänderung
+                self._kp_vorschlag_text = self._nummern_stand
             n, tb = len(edits), getattr(self.result_text, "_textbox", None)
             if tb is None:                           # (Attrappe ohne Tk-Text) ganzer Text
                 self.result_text.delete("1.0", "end")
@@ -3397,6 +3510,7 @@ class RaKScribeApp(ctk.CTk):
         self._einfuegen_ziel = self._einbau = None
         self._stand_ks = self._transkript_ks = self._fehl_stand = None
         self._ibl_geruest_text = None
+        self._kp_vorschlag_text, self._kp_geleert = None, True   # kaiscribe-kompakt-n1: bleibt leer (kein neuer Vorschlag)
         self._sm_sitzung_leeren()
         if getattr(self, "_cas", None) is not None:
             self._cas_hinweise_zeigen([])
@@ -3525,7 +3639,7 @@ class RaKScribeApp(ctk.CTk):
             b = self.result_text.get("1.0", "end-1c")
         except Exception:
             return
-        if (d.strip() or b.strip()) and not self._nur_geruest():
+        if (d.strip() or b.strip()) and not self._nur_geruest() and not self._kp_unberuehrt():
             self._letzter_stand = (d, b)
             btn = getattr(self, "rueckgaengig_btn", None)
             if btn is not None:
@@ -3974,6 +4088,8 @@ class RaKScribeApp(ctk.CTk):
             return
         if not self._eol_vorbereiten():   # ergaenzung-ohne-ins-n1: offene Ergänzung erst einfügen
             return
+        if not self._kp_pruef_schutz():   # kaiscribe-kompakt-n1
+            return
         text = self.result_text.get("1.0", "end-1c").strip()
         if self._gesendet:  # F10 hat genau diesen Befund schon eingefügt → nicht doppelt
             self._job.ereignis("eol")
@@ -4181,6 +4297,8 @@ class RaKScribeApp(ctk.CTk):
         nr, raw = self._hinweis_nr, self._status_raw
         self._letzter_hinweis = text
         log(f"[HINWEIS] {text}")
+        if getattr(self, "_kompakt", False):     # kaiscribe-kompakt-n1: Hinweis einzeilig in der Fußleiste
+            self._kp_meldung(text, "warn" if str(text).startswith("⚠") else "info", max(int(ms), 4000))
         self.status_badge.configure(text=f"   ●  {text}   ")
         self.after(ms, lambda: self._hinweis_nr == nr and self._status_raw == raw and self.update_status(raw, "ready"))
 
@@ -4468,6 +4586,8 @@ class RaKScribeApp(ctk.CTk):
     def _cas_hinweise_zeigen(self, hinweise):
         lbl = getattr(self, "cas_hinweis_label", None)
         self._cas_hinweise = list(hinweise or [])
+        if getattr(self, "_kompakt", False):     # kaiscribe-kompakt-n1: Warnungen einzeilig in der Fußleiste
+            self._kp_warnung_setzen("cas", self._cas_hinweise)
         if lbl is not None:
             text = "⚠  " + "  ·  ".join(self._cas_hinweise) if self._cas_hinweise else ""
             lbl.configure(text=text if len(text) <= 150 else text[:149] + "…",
@@ -4607,7 +4727,10 @@ class RaKScribeApp(ctk.CTk):
 
     def _ibl_geruest_pruefen(self):
         """Gerüst (neu) ins Befund-Feld, wenn ein Auftrag mit IB-Lab-Bausteinen offen ist, noch nicht diktiert wird und
-        im Feld nichts anderes steht. → True, wenn das Feld das Gerüst zeigt (bzw. jetzt zeigt)."""
+        im Feld nichts anderes steht. → True, wenn das Feld das Gerüst zeigt (bzw. jetzt zeigt).
+        kaiscribe-kompakt-n1: in der Kompaktansicht statt des Gerüsts der ganze Vorschlag (Senf + Normalgerüst + IB Lab)."""
+        if getattr(self, "_kompakt", False):
+            return self._kp_vorschlag_pruefen("IB Lab/Leistungen")
         a = getattr(self, "_cas", None)
         if a is None or not self._ibl_an() or not a.ibl:
             return False
@@ -4648,7 +4771,10 @@ class RaKScribeApp(ctk.CTk):
         """Auffällige IB-Lab-Zeilen im Befund-Feld hervorheben (nur Anzeige). → Zahl der markierten Stellen."""
         try:
             tb = self.result_text._textbox
-            tb.tag_configure("ibl_auffaellig", foreground="#F5A623", font=(UI_FONT, 14, "bold"))
+            if getattr(self, "_kompakt", False):   # kaiscribe-kompakt-n1: helle Ansicht, 10 pt
+                tb.tag_configure("ibl_auffaellig", foreground="#B05A00", font=(UI_FONT, KP_SCHRIFT_PT, "bold"))
+            else:
+                tb.tag_configure("ibl_auffaellig", foreground="#F5A623", font=(UI_FONT, 14, "bold"))
             tb.tag_remove("ibl_auffaellig", "1.0", "end")
             n = 0
             if not self._ibl_an():
@@ -4755,6 +4881,8 @@ class RaKScribeApp(ctk.CTk):
 
     def _ibl_hinweise_zeigen(self, hinweise):
         self._ibl_hinweise = sorted(dict.fromkeys(hinweise or []), key=lambda h: not h.startswith("⚠"))   # Prüfzeilen zuerst
+        if getattr(self, "_kompakt", False):     # kaiscribe-kompakt-n1
+            self._kp_warnung_setzen("ibl", [h for h in self._ibl_hinweise if h.startswith("⚠") or "bitte prüfen" in h])
         lbl = getattr(self, "ibl_hinweis_label", None)
         if lbl is not None:
             t = "⚠  " + "  ·  ".join(self._ibl_hinweise) if self._ibl_hinweise else ""
@@ -4848,7 +4976,7 @@ class RaKScribeApp(ctk.CTk):
         m = getattr(self, "_maske", None)
         if m is not None and m.heutiges():   # v3.15.0: übernommene/diktierte/getippte Felder sind Inhalt
             return True
-        if self._nur_geruest():          # v3.14.0: das IB-Lab-Gerüst ist kein Diktat
+        if self._nur_geruest() or self._kp_unberuehrt():   # v3.14.0 / kompakt-n1: Gerüst bzw. Vorschlag ist kein Diktat
             return False
         return bool(self.transcript_text.get("1.0", "end-1c").strip() or self.result_text.get("1.0", "end-1c").strip())
 
@@ -4861,6 +4989,7 @@ class RaKScribeApp(ctk.CTk):
             self._kurzhinweis(f"Neues CAS-Diktat {a.nr} abgelehnt – erst {self._cas.nr} mit EOL abschließen "
                               "oder im Band abbrechen", 10000)
             return
+        self._kp_ansicht_fuer(a)         # kaiscribe-kompakt-n1: Ansicht nach Kürzel (Frage danach schon im Kompaktfenster)
         # kaiscribe-georg-2011-n1 (Georg 20.11.2026, Punkt 23): Fall heute schon diktiert (Lauf-Datei da) → Warnung +
         # Bestätigung; „Nein“ gibt den Auftrag an die Brücke zurück
         frueher = [] if (self._cas is not None and self._cas.nr == a.nr) else \
@@ -4900,13 +5029,14 @@ class RaKScribeApp(ctk.CTk):
         self._cas_band_zeigen()
         self._ibl_band_zeigen()
         self._senf_start(a)              # kaiscribe-senf-anzeige-n1: nur kp, liest im Hintergrund, blockiert nie
+        self._kp_neuer_fall(a)           # kaiscribe-kompakt-n1: Vorschlag aus dem, was schon da ist (Leistungen kommen gleich)
         self._cas_nach_vorne()
         if not keys_ready():  # v3.11.0: minimiert ohne Schlüssel gewartet → Sperre + Hinweis erst jetzt zeigen
             self.refresh_key_state()
             self._kurzhinweis(f"CAS-Diktat {a.nr}: erst den Praxis-Schlüssel laden, dann diktieren", 10000)
 
     def _cas_beenden(self):
-        if self._nur_geruest():          # v3.14.0: ein unberührtes Gerüst gehört zum Auftrag
+        if self._nur_geruest() or self._kp_unberuehrt():   # v3.14.0 / kompakt-n1: unberührter Vorschlag gehört zum Auftrag
             self.result_text.delete("1.0", "end")
         self._maske_leeren()             # v3.15.0: die Maske gehört zum Auftrag
         self._ibl_geruest_text = None
@@ -4929,10 +5059,14 @@ class RaKScribeApp(ctk.CTk):
                 band.pack_forget()
             except Exception:
                 pass
+        self._kp_fall_ende()             # kaiscribe-kompakt-n1
 
     def _cas_band_zeigen(self):
         band = getattr(self, "cas_band", None)
         if band is None or self._cas is None:
+            return
+        if getattr(self, "_kompakt", False):   # kaiscribe-kompakt-n1: statt Band die schmale Kopfzeile
+            self._kp_kopf_aktualisieren()
             return
         try:
             text = "●  " + self._cas.band_text()
@@ -4960,6 +5094,770 @@ class RaKScribeApp(ctk.CTk):
             self._senf_nachpacken()          # Senf-Zeile bleibt direkt unter dem Band
         except Exception:
             log_exception("[CAS] Band")
+
+    # ══════════════ kaiscribe-kompakt-n1 (Peter 04.12.2026): KaiScribe Kompakt – EIN Fenster im SpeechMagic-Stil ══════════════
+    # Gleiche Pipeline, gleiche Regeln, nur eine andere Ansicht derselben Widgets: die Vollansicht bleibt Standard für alle
+    # anderen Kürzel (config.ini KOMPAKT, Standard kp; ⋯-Menü „Vollansicht“/☰-Menü „Kompaktansicht“, gemerkt je Kürzel).
+    # Kompakt = schmale Kopfzeile (RH-Nr. + Untersuchung, Lämpchen oben rechts), EIN Befundfeld, Fußleiste mit 4 Knöpfen
+    # (Übernehmen · Neu strukturieren · Zurück · ⋯). Beim Öffnen steht ein Vorschlag aus Senf + Normalgerüst + IB Lab
+    # (kompakt.vorschlag, ohne Modell); keine Popups (Fragen/Meldungen im Fenster, _DialogWeiche).
+    def _kp_widgets_bauen(self):
+        rc = self._right_card
+        kf = (UI_FONT, KP_KOPF_PX)
+        self.kp_kopf = ctk.CTkFrame(rc, fg_color=KP_BG, corner_radius=0, height=24)
+        self.kp_kopf.pack_propagate(False)
+        self.kp_lampe = tk.Canvas(self.kp_kopf, width=KP_LAMPE_PX + 6, height=KP_LAMPE_PX + 6, bg=KP_BG,
+                                  highlightthickness=0, bd=0)
+        self.kp_lampe_oval = self.kp_lampe.create_oval(3, 3, 3 + KP_LAMPE_PX, 3 + KP_LAMPE_PX,
+                                                       fill=_kp.FARBEN[_kp.GRAU], outline="#7F868F")
+        self.kp_lampe.pack(side="right", padx=(2, 8))
+        self.kp_version = ctk.CTkLabel(self.kp_kopf, text=f"v{app_version()}", font=(UI_FONT, 11), text_color=KP_LEISE,
+                                       height=20)
+        self.kp_version.pack(side="right", padx=(4, 2))
+        self.kp_kopf_label = ctk.CTkLabel(self.kp_kopf, text="KaiScribe", font=kf, text_color=KP_TEXT, height=20, anchor="w")
+        self.kp_kopf_label.pack(side="left", padx=(8, 4), fill="x", expand=True)
+        for w in (self.kp_lampe, self.kp_version):
+            w.bind("<Enter>", lambda e: self._kp_tipp(True), add="+")
+            w.bind("<Leave>", lambda e: self._kp_tipp(False), add="+")
+        # Text beim Drüberfahren: im selben Fenster (place), kein eigenes Tooltip-Fenster
+        self.kp_tipp = tk.Label(self, text="", font=(UI_FONT, KP_KOPF_PT), bg="#FFFBE6", fg=KP_TEXT, bd=1, relief="solid",
+                                justify="left", anchor="w", padx=6, pady=3, wraplength=420)
+        self.kp_fuss = ctk.CTkFrame(rc, fg_color=KP_BG, corner_radius=0)
+        # BI-RADS/ACR-Leiste (nur Mammo) – Maskenteil inline statt eigener Maske/Popup (Nachtrag 1, Punkt 2)
+        self.kp_birads = ctk.CTkFrame(self.kp_fuss, fg_color=KP_BG, corner_radius=0)
+        bk = dict(width=24, height=20, font=(UI_FONT, 11), corner_radius=3, fg_color=KP_KNOPF, hover_color=KP_KNOPF_HOVER,
+                  text_color=KP_TEXT, border_width=1, border_color=KP_RAND)
+        ctk.CTkLabel(self.kp_birads, text="ACR", font=kf, text_color=KP_LEISE).pack(side="left", padx=(8, 3))
+        for v in "ABCD":
+            ctk.CTkButton(self.kp_birads, text=v, command=lambda v=v: self._kp_wert("acr", v), **bk).pack(side="left", padx=1)
+        ctk.CTkLabel(self.kp_birads, text="BI-RADS", font=kf, text_color=KP_LEISE).pack(side="left", padx=(10, 3))
+        for v in "0123456":
+            ctk.CTkButton(self.kp_birads, text=v, command=lambda v=v: self._kp_wert("birads", v), **bk).pack(side="left",
+                                                                                                          padx=1)
+        # Ja/Nein-Leiste statt messagebox
+        self.kp_frage_leiste = ctk.CTkFrame(self.kp_fuss, fg_color="#FFF4D6", corner_radius=3, border_width=1,
+                                            border_color="#E8C46A")
+        self.kp_frage_label = ctk.CTkLabel(self.kp_frage_leiste, text="", font=kf, text_color=KP_TEXT, anchor="w",
+                                           justify="left", wraplength=360)
+        self.kp_frage_label.pack(side="left", padx=8, pady=4, fill="x", expand=True)
+        fk = dict(width=52, height=22, font=kf, corner_radius=3, border_width=1, border_color=KP_RAND)
+        ctk.CTkButton(self.kp_frage_leiste, text="Nein", command=lambda: self._kp_antwort(0), fg_color=KP_KNOPF,
+                      hover_color=KP_KNOPF_HOVER, text_color=KP_TEXT, **fk).pack(side="right", padx=(2, 6))
+        ctk.CTkButton(self.kp_frage_leiste, text="Ja", command=lambda: self._kp_antwort(1), fg_color=KP_AKZENT,
+                      hover_color="#185AB0", text_color="#FFFFFF", **fk).pack(side="right", padx=2)
+        # eine Statuszeile (Warnungen/Hinweise, nur wenn nötig)
+        self.kp_status = ctk.CTkLabel(self.kp_fuss, text="", font=kf, text_color=KP_LEISE, anchor="w", height=18)
+        self.kp_knopfzeile = ctk.CTkFrame(self.kp_fuss, fg_color=KP_BG, corner_radius=0)
+        self.kp_knopfzeile.pack(side="bottom", fill="x", padx=6, pady=(2, 6))
+        kw = dict(height=26, font=kf, corner_radius=3, fg_color=KP_KNOPF, hover_color=KP_KNOPF_HOVER, text_color=KP_TEXT,
+                  border_width=1, border_color=KP_RAND)
+        self.kp_btn_uebernehmen = ctk.CTkButton(self.kp_knopfzeile, text="Übernehmen", width=98,
+                                                command=self._kp_uebernehmen,
+                                                **dict(kw, fg_color=KP_AKZENT, hover_color="#185AB0", text_color="#FFFFFF",
+                                                       border_color=KP_AKZENT))
+        self.kp_btn_struktur = ctk.CTkButton(self.kp_knopfzeile, text="Neu strukturieren", width=122,
+                                             command=self.befund_umbauen, **kw)
+        self.kp_btn_zurueck = ctk.CTkButton(self.kp_knopfzeile, text="Zurück", width=66, command=self.befund_zuruecksetzen,
+                                            **kw)
+        self.kp_btn_menue = ctk.CTkButton(self.kp_knopfzeile, text="⋯", width=34, command=self.kp_menue, **kw)
+        for b in (self.kp_btn_uebernehmen, self.kp_btn_struktur, self.kp_btn_zurueck):
+            b.pack(side="left", padx=(0, 6))
+        self.kp_btn_menue.pack(side="right")
+        self.kp_knoepfe = [self.kp_btn_uebernehmen, self.kp_btn_struktur, self.kp_btn_zurueck, self.kp_btn_menue]
+        self._kp_vordergrund_var = tk.BooleanVar(value=bool(einstellung_lesen("kp_vordergrund", False)))
+        self._kp_umbau_var = tk.BooleanVar(value=bool(einstellung_lesen("kp_nach_diktat_umbauen", True)))
+        self._kp_mic_var = tk.StringVar(value=self.default_device_name)
+        self._kp_widgets = self._kp_bereit = True
+        self.bind("<Configure>", self._kp_geometrie_merken, add="+")
+        self.after(60, self._kp_start)
+        self.after(2000, self._kp_takt)
+
+    # ── Ansicht wählen / umschalten ──
+    def _kp_liste(self):
+        liste = list(getattr(CFG, "kompakt", list(_kp.KOMPAKT_STANDARD)))
+        if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_KOMPAKT") is not None:
+            liste = list(_senf.kuerzel_liste(os.environ.get("KAISCRIBE_KOMPAKT"), standard=()))   # nur UI-Test
+        return liste
+
+    def _kp_gemerkt(self):
+        g = einstellung_lesen("kp_ansicht", {})
+        return g if isinstance(g, dict) else {}
+
+    def _kp_start(self):
+        """Start (auch minimiert wartend): die Ansicht des zuletzt diktierenden Kürzels – kein Umspringen beim Öffnen."""
+        benutzer = str(einstellung_lesen("kp_letzter_benutzer", "") or "")
+        an = _kp.ansicht(benutzer, self._kp_liste(), self._kp_gemerkt()) == _kp.KOMPAKT if benutzer else \
+            self._kp_gemerkt().get("") == _kp.KOMPAKT
+        if an:
+            self._kp_umschalten(True, f"Start, zuletzt {benutzer or '–'}")
+
+    def _kp_ansicht_fuer(self, a):
+        """Neuer CAS-Auftrag: Ansicht nach Kürzel (config.ini KOMPAKT bzw. Peters gemerkte Wahl)."""
+        benutzer = str(getattr(a, "benutzer", "") or "")
+        if benutzer:
+            einstellung_schreiben("kp_letzter_benutzer", benutzer)
+        an = _kp.ansicht(benutzer, self._kp_liste(), self._kp_gemerkt()) == _kp.KOMPAKT
+        self._kp_umschalten(an, f"Kürzel {benutzer or '–'}", vorschlag=False)
+
+    def _kp_neuer_fall(self, a):
+        """Neuer CAS-Auftrag angenommen: Kompakt-Stand des vorigen Falls verwerfen."""
+        self._kp_t0 = time.time()
+        self._kp_vorschlag_text, self._kp_geleert, self._kp_erst_vorschlag = None, False, False
+        self._kp_senf_v, self._kp_senf_gesehen, self._kp_vara_eingebaut = None, set(), False
+        self._kp_zeiten, self._kp_warnungen, self._kp_pruef_zeit = {}, {}, None
+        self._kp_vorschlag_n, self._kp_herkunft_text = 0, ""
+        if getattr(self, "_kompakt", False):
+            self._kp_kopf_aktualisieren()
+            self._kp_vorschlag_pruefen("Auftrag")
+            self._kp_lampe_aktualisieren()
+
+    def _kp_fall_ende(self):
+        """Auftrag zu Ende (EOL/Abbrechen): Kopf „bereit“, Lämpchen grau."""
+        self._kp_vorschlag_text, self._kp_geleert, self._kp_erst_vorschlag = None, False, False
+        self._kp_warnungen = {}
+        if getattr(self, "_kompakt", False):
+            self._kp_kopf_aktualisieren()
+            self._kp_status_zeigen()
+            self._kp_lampe_aktualisieren()
+
+    def _kp_wahl(self, ansicht):
+        """⋯-Menü „Vollansicht“ bzw. ☰-Menü „Kompaktansicht“: wirkt sofort, gemerkt für dieses Kürzel."""
+        a = getattr(self, "_cas", None)
+        k = str(getattr(a, "benutzer", "") or einstellung_lesen("kp_letzter_benutzer", "") or "").strip().lower()
+        g = self._kp_gemerkt()
+        g[k] = ansicht
+        einstellung_schreiben("kp_ansicht", g)
+        self._kp_umschalten(ansicht == _kp.KOMPAKT, f"Menü, gemerkt für {k or 'ohne Kürzel'}")
+
+    def _kp_umschalten(self, an, grund="", vorschlag=True):
+        if not getattr(self, "_kp_bereit", False):
+            return
+        an = bool(an)
+        if an == bool(getattr(self, "_kompakt", False)):
+            return
+        self._kompakt = an
+        if getattr(self, "_kp_widgets", False):
+            try:
+                self._kp_layout(an)
+            except Exception:
+                log_exception("[KOMPAKT] Ansicht umschalten")
+        log(f"[KOMPAKT] Ansicht: {'Kompakt' if an else 'Voll'}" + (f" ({grund})" if grund else ""))
+        if an:
+            self._kp_kopf_aktualisieren()
+            if vorschlag and getattr(self, "_cas", None) is not None:
+                self._kp_vorschlag_pruefen("Ansicht")
+            self._kp_lampe_aktualisieren()
+        elif getattr(self, "_cas", None) is not None:
+            self._cas_band_zeigen()
+            self._ibl_band_zeigen()
+            v = getattr(self, "_senf", None)
+            if v is not None and v.zustand:
+                self._senf_zeigen(v.zustand, v.text)
+            self._cas_hinweise_zeigen(getattr(self, "_cas_hinweise", []))
+
+    def _kp_layout(self, an):
+        rc, rt = self._right_card, self.result_text
+        tb = rt._textbox
+        if an:
+            try:
+                if self.state() == "zoomed":
+                    self.state("normal")
+                self._voll_geo = self.geometry()
+            except Exception:
+                pass
+            for w in (self._kopf_frame, self._kopf_linie, self.cas_band, self.senf_zeile, self.bestaetigung_band,
+                      self._right_head, self._right_foot) + tuple(getattr(rc, "linien", ())):
+                w.pack_forget()
+            self._left_card.grid_remove()
+            rc.grid_configure(column=0, columnspan=2, padx=0)
+            self.main_container.pack_configure(padx=0, pady=0)
+            rc.configure(fg_color=KP_BG, corner_radius=0, border_width=0)
+            self.kp_kopf.pack(fill="x", before=rt)
+            self.kp_fuss.pack(side="bottom", fill="x", before=rt)
+            rt.pack_configure(padx=6, pady=(0, 2))
+            rt.configure(font=(UI_FONT, KP_SCHRIFT_PX), fg_color=KP_FELD, text_color=KP_TEXT, border_width=1,
+                         border_color=KP_RAND, corner_radius=2, scrollbar_button_color=KP_RAND,
+                         scrollbar_button_hover_color=KP_LEISE)
+            tb.configure(spacing2=1, padx=8, pady=6, insertbackground=KP_TEXT, selectbackground=KP_MARKIERUNG,
+                         selectforeground=KP_TEXT)
+            tb.tag_configure("md_title", font=(UI_FONT, KP_SCHRIFT_PT + 1, "bold"), foreground=KP_TITEL, spacing1=2,
+                             spacing3=3)
+            tb.tag_configure("md_title_n", font=(UI_FONT, KP_SCHRIFT_PT + 1, "bold"), foreground=KP_TITEL, spacing1=12,
+                             spacing3=3)
+            tb.tag_configure("md_head", font=(UI_FONT, KP_SCHRIFT_PT, "bold"), foreground="#3C4043", spacing1=6,
+                             spacing3=2)
+            tb.tag_configure(MARKIERUNG_TAG, background=KP_MARKIERUNG)
+            tb.tag_configure(KP_PRUEF_TAG, foreground=KP_ROT)
+            self.configure(fg_color=KP_BG)
+            self.title(f"KaiScribe {app_version()} – Kompakt")
+            self.minsize(380, 360)
+            self.geometry(str(einstellung_lesen("kp_geometrie", KP_GEOMETRIE) or KP_GEOMETRIE))
+            self._kp_vordergrund_setzen()
+            self._kp_fuss_ordnen()
+        else:
+            for w in (self.kp_kopf, self.kp_fuss):
+                w.pack_forget()
+            self.kp_tipp.place_forget()
+            rc.configure(fg_color=BGC_CARD, corner_radius=14, border_width=1)
+            l1, l2 = getattr(rc, "linien", (None, None))
+            if l1 is not None:
+                l1.pack(fill="x", padx=1, before=rt)
+                self._right_head.pack(fill="x", padx=16, pady=(8, 0), before=l1)
+                self._right_foot.pack(side="bottom", fill="x", padx=1, pady=(0, 1), before=rt)
+                l2.pack(side="bottom", fill="x", padx=1, before=rt)
+            rt.pack_configure(padx=10, pady=8)
+            rt.configure(font=(UI_FONT, 15), fg_color="transparent", text_color=TEXT_PRIMARY, border_width=0,
+                         corner_radius=6, scrollbar_button_color=BORDER_STRONG)
+            tb.configure(spacing2=3, padx=10, pady=8, insertbackground=TEXT_PRIMARY)
+            tb.tag_configure("md_title", font=(UI_FONT, 17, "bold"), foreground=ACCENT_PURPLE, spacing1=2, spacing3=6)
+            tb.tag_configure("md_title_n", font=(UI_FONT, 17, "bold"), foreground=ACCENT_PURPLE, spacing1=22, spacing3=6)
+            tb.tag_configure("md_head", font=(UI_FONT, 15, "bold"), foreground="#FFFFFF", spacing1=12, spacing3=4)
+            tb.tag_configure(MARKIERUNG_TAG, background=MARKIERUNG_FARBE)
+            tb.tag_configure(KP_PRUEF_TAG, foreground=RECORDING_RED)
+            self.main_container.pack_configure(padx=18, pady=16)
+            self._left_card.grid()
+            rc.grid_configure(column=1, columnspan=1, padx=(8, 0))
+            self._kopf_frame.pack(fill="x", before=self.main_container)
+            self._kopf_linie.pack(fill="x", before=self.main_container)
+            self.configure(fg_color=BGC_MAIN)
+            self.title(f"KaiScribe {app_version()} – Röntgen am Kai")
+            self.minsize(900, 600)
+            self.geometry(getattr(self, "_voll_geo", None) or "1240x820")
+            self.attributes("-topmost", False)
+
+    def _kp_geometrie_merken(self, evt=None):
+        if not getattr(self, "_kompakt", False) or (evt is not None and evt.widget is not self):
+            return
+        if getattr(self, "_kp_geo_after", None) is not None:
+            try:
+                self.after_cancel(self._kp_geo_after)
+            except Exception:
+                pass
+
+        def speichern():
+            self._kp_geo_after = None
+            try:
+                if getattr(self, "_kompakt", False) and self.state() == "normal":
+                    geo = self.geometry()
+                    if geo != einstellung_lesen("kp_geometrie", None):
+                        einstellung_schreiben("kp_geometrie", geo)   # Position + Größe je Windows-Benutzer
+            except Exception:
+                pass
+        self._kp_geo_after = self.after(800, speichern)
+
+    def _kp_vordergrund_setzen(self):
+        try:
+            self.attributes("-topmost", bool(getattr(self, "_kompakt", False) and self._kp_vordergrund_var.get()))
+        except Exception:
+            pass
+
+    def _kp_vordergrund_umschalten(self):
+        einstellung_schreiben("kp_vordergrund", bool(self._kp_vordergrund_var.get()))
+        self._kp_vordergrund_setzen()
+
+    def _kp_umbau_umschalten(self):
+        einstellung_schreiben("kp_nach_diktat_umbauen", bool(self._kp_umbau_var.get()))
+
+    # ── ⋯-Menü (Dropdown im Fenster) ──
+    def kp_menue(self):
+        mk = dict(tearoff=0, bg="#FFFFFF", fg=KP_TEXT, activebackground=KP_KNOPF_HOVER, activeforeground=KP_TEXT,
+                  selectcolor=KP_TEXT, bd=1, font=(UI_FONT, KP_KOPF_PT))
+        m = tk.Menu(self, **mk)
+        m.add_command(label="Vollansicht", command=lambda: self._kp_wahl(_kp.VOLL))
+        m.add_checkbutton(label="Immer im Vordergrund", variable=self._kp_vordergrund_var,
+                          command=self._kp_vordergrund_umschalten)
+        m.add_checkbutton(label="Nach Diktat neu strukturieren", variable=self._kp_umbau_var,
+                          command=self._kp_umbau_umschalten)
+        m.add_separator()
+        m.add_command(label="Befund kopieren", command=self.befund_kopieren_knopf)
+        m.add_command(label="Clear all (Befundfeld leeren)", command=self.befund_leeren)
+        if getattr(self, "_cas", None) is not None:
+            m.add_command(label=f"CAS-Diktat {self._cas.nr} abbrechen", command=self.cas_abbrechen)
+        m.add_separator()
+        mic = tk.Menu(m, **mk)
+        self._kp_mic_var.set(self.device_dropdown.get())
+        for name in self.device_names:
+            mic.add_radiobutton(label=name, variable=self._kp_mic_var, value=name,
+                                command=lambda n=name: (self.device_dropdown.set(n), self.on_device_changed(n)))
+        m.add_cascade(label="Mikrofon", menu=mic)
+        ein = tk.Menu(m, **mk)
+        ein.add_checkbutton(label="IB-Lab-Bausteine übernehmen", variable=self.ibl_var, command=self._ibl_umgeschaltet)
+        ein.add_checkbutton(label="Diktat in den Befund: Satzanfang groß", variable=self.gross_satzanfang_var,
+                            command=lambda: einstellung_schreiben("gross_satzanfang", bool(self.gross_satzanfang_var.get())))
+        self.autostart_var.set(self._autostart.an())
+        ein.add_checkbutton(label="Mit Windows starten (wartet minimiert)", variable=self.autostart_var,
+                            command=self._autostart_umschalten, state="normal" if self._exe_pfad else "disabled")
+        ein.add_checkbutton(label="Nach CAS-Befund minimieren", variable=self.nach_cas_minimieren_var,
+                            command=lambda: einstellung_schreiben("cas_minimieren", bool(self.nach_cas_minimieren_var.get())))
+        ein.add_checkbutton(label="SpeechMike-Steuerung (Tasten + Lämpchen)", variable=self.speechmike_var,
+                            command=self._speechmike_umschalten)
+        m.add_cascade(label="Einstellungen", menu=ein)
+        m.add_command(label="Schlüssel-Datei laden…", command=self.load_key_dialog)
+        m.add_command(label="Audio-Datei laden… (statt Aufnahme)", command=self.audio_laden)
+        m.add_separator()
+        m.add_command(label=f"KaiScribe {app_version()} · F10 Aufnahme · F9 Neu · SpeechMike wie gewohnt", state="disabled")
+        self._kp_menue_offen = m
+        try:
+            m.update_idletasks()
+            x = self.kp_btn_menue.winfo_rootx() + self.kp_btn_menue.winfo_width() - m.winfo_reqwidth()
+            y = self.kp_btn_menue.winfo_rooty() - m.winfo_reqheight() - 2
+            m.tk_popup(max(0, x), max(0, y))
+        finally:
+            m.grab_release()
+
+    # ── Kopf, Lämpchen, Statuszeile, Fragen ──
+    def _kp_kopf_aktualisieren(self):
+        a = getattr(self, "_cas", None)
+        text = _kp.kopf_text(a.nr, a.labels()) if a is not None else "KaiScribe – bereit"
+        self._kp_kopf = text
+        lbl = getattr(self, "kp_kopf_label", None)
+        if lbl is not None:
+            try:
+                lbl.configure(text=text)
+            except Exception:
+                pass
+        self._kp_fuss_ordnen()
+
+    def _kp_mammo(self):
+        a = getattr(self, "_cas", None)
+        return a is not None and _kp.vara_erwartet(a.leistungen or [])
+
+    def _kp_fuss_ordnen(self):
+        """Leisten über den Knöpfen in fester Reihenfolge: BI-RADS (nur Mammo) · Frage · Statuszeile (nur wenn nötig)."""
+        if not getattr(self, "_kp_widgets", False):
+            return
+        try:
+            for w in (self.kp_birads, self.kp_frage_leiste, self.kp_status):
+                w.pack_forget()
+            if not getattr(self, "_kompakt", False):
+                return
+            if self._kp_mammo():
+                self.kp_birads.pack(side="top", fill="x", pady=(3, 0))
+            if getattr(self, "_kp_frage_var", None) is not None:
+                self.kp_frage_leiste.pack(side="top", fill="x", padx=6, pady=(3, 0))
+            if self._kp_status_text():
+                self.kp_status.pack(side="top", fill="x", padx=8, pady=(2, 0))
+        except Exception:
+            log_exception("[KOMPAKT] Fußleiste")
+
+    def _kp_status_text(self):
+        t = getattr(self, "_kp_meldung_text", "")
+        if t:
+            return t
+        w = [h for k in ("cas", "ibl") for h in (getattr(self, "_kp_warnungen", {}) or {}).get(k, [])]
+        if not w:
+            return ""
+        return "⚠ " + w[0].lstrip("⚠ ").strip() + (f"  (+{len(w) - 1})" if len(w) > 1 else "")
+
+    def _kp_status_zeigen(self):
+        lbl = getattr(self, "kp_status", None)
+        t = self._kp_status_text()
+        if lbl is not None:
+            art = getattr(self, "_kp_meldung_art", "info") if getattr(self, "_kp_meldung_text", "") else "warn"
+            farbe = {"info": KP_LEISE, "ok": "#1E7B3C", "warn": KP_GELB, "fehler": KP_ROT}.get(art, KP_LEISE)
+            if t.startswith("⚠") and art != "fehler":
+                farbe = KP_ROT if ("bitte prüfen" in t or "Prüfzeile" in t) else KP_GELB
+            try:
+                lbl.configure(text=t if len(t) <= 120 else t[:118].rstrip() + "…", text_color=farbe)
+            except Exception:
+                pass
+        self._kp_fuss_ordnen()
+
+    def _kp_meldung(self, text, art="info", ms=None):
+        """Einzeilige Meldung in der Fußleiste (statt messagebox/Statuspille)."""
+        t = " ".join(str(text or "").split())
+        self._kp_meldung_nr = getattr(self, "_kp_meldung_nr", 0) + 1
+        nr = self._kp_meldung_nr
+        self._kp_meldung_text, self._kp_meldung_art = t, art
+        if art in ("warn", "fehler"):
+            log(f"[KOMPAKT] Meldung ({art}): {t[:160]}")
+        self._kp_status_zeigen()
+        ms = ms or (15000 if art == "fehler" else KP_HINWEIS_MS)
+        self.after(ms, lambda: getattr(self, "_kp_meldung_nr", 0) == nr and self._kp_meldung_weg())
+
+    def _kp_meldung_weg(self):
+        self._kp_meldung_text = ""
+        self._kp_status_zeigen()
+
+    def _kp_warnung_setzen(self, art, hinweise):
+        w = getattr(self, "_kp_warnungen", None)
+        if not isinstance(w, dict):
+            w = self._kp_warnungen = {}
+        w[art] = [h for h in (hinweise or []) if h]
+        self._kp_status_zeigen()
+
+    def _kp_frage(self, text):
+        """Ja/Nein im Fenster (statt askyesno): wartet wie ein Dialog (wait_variable), das Fenster bleibt bedienbar."""
+        if getattr(self, "_kp_frage_var", None) is not None:
+            log("[KOMPAKT] Frage übersprungen – eine andere wartet noch")
+            return False
+        var = tk.IntVar(master=self, value=-1)
+        self._kp_frage_var = var
+        t = " ".join(str(text or "").split())
+        self._kp_frage_text = t
+        log(f"[KOMPAKT] Frage im Fenster: {t[:120]}")
+        try:
+            self.kp_frage_label.configure(text=t[:300])
+            self._kp_fuss_ordnen()
+            try:
+                self.deiconify()
+            except Exception:
+                pass
+            self.wait_variable(var)
+        finally:
+            self._kp_frage_var, self._kp_frage_text = None, ""
+            self._kp_fuss_ordnen()
+        log(f"[KOMPAKT] Antwort: {'Ja' if var.get() == 1 else 'Nein'}")
+        return var.get() == 1
+
+    def _kp_antwort(self, wert):
+        var = getattr(self, "_kp_frage_var", None)
+        if var is not None:
+            var.set(int(wert))
+
+    def _kp_tipp(self, zeigen):
+        tip = getattr(self, "kp_tipp", None)
+        if tip is None:
+            return
+        try:
+            if zeigen and getattr(self, "_kompakt", False):
+                tip.configure(text=getattr(self, "_kp_lampe_text", "") or "Senf · IB Lab · Vara: kein CAS-Diktat offen")
+                tip.place(relx=1.0, x=-6, y=26, anchor="ne")
+                tip.lift()
+            else:
+                tip.place_forget()
+        except Exception:
+            pass
+
+    def _kp_rand(self, raw):
+        """Aufnahme-Zustand dezent: roter Rand am Textfeld während der Aufnahme, orange in der Pause."""
+        if not getattr(self, "_kompakt", False) or not getattr(self, "_kp_widgets", False):
+            return
+        farbe, breite = {"RECORDING": (KP_ROT, 2), "PAUSED": ("#E37400", 2), "PROCESSING": (KP_AKZENT, 1)}.get(
+            raw, (KP_RAND, 1))
+        try:
+            self.result_text.configure(border_color=farbe, border_width=breite)
+        except Exception:
+            pass
+
+    def _kp_takt(self):
+        try:
+            if getattr(self, "_kompakt", False):
+                self._kp_lampe_aktualisieren()
+        finally:
+            self.after(2000, self._kp_takt)
+
+    # ── Lämpchen (Nachtrag 2) ──
+    def _kp_lampe_zustaende(self):
+        a = getattr(self, "_cas", None)
+        z = {q: _kp.NICHT for q in _kp.QUELLEN}
+        gruende, zeiten = {}, dict(getattr(self, "_kp_zeiten", {}) or {})
+        if a is None:
+            return z, zeiten, gruende
+        alt = time.time() - float(getattr(self, "_kp_t0", 0) or time.time())
+        v = getattr(self, "_senf", None)
+        d = getattr(v, "daten", None) if v is not None else None
+        if _senf.aktiv(a.benutzer, getattr(CFG, "senf_anzeige", list(_senf.SENF_ANZEIGE_STANDARD))) and v is not None:
+            st = str((d or {}).get("status") or "").strip().lower()
+            if v.zustand == _senf.FERTIG:
+                z["senf"] = _kp.EINGEBAUT if getattr(self, "_kp_senf_v", None) == v.fertig_v else _kp.DA
+            elif v.zustand == _senf.KEIN:
+                if st == "uebersprungen":
+                    gruende["senf"] = "übersprungen"
+                else:
+                    z["senf"], gruende["senf"] = _kp.FEHLER, (st or "Zeitüberschreitung")
+            elif v.zustand == "aus":
+                z["senf"], gruende["senf"] = _kp.FEHLER, "Ablage nicht erreichbar"
+            else:
+                z["senf"] = _kp.WARTET
+        leistungen = a.leistungen or []
+        erw = _kp.ibl_erwartet(leistungen, RADIOLOGY_TEMPLATES) if self._ibl_an() else set()
+        bs = self._ibl_bausteine() if self._ibl_an() else []
+        da = {str(b.modul or "").upper() for b in bs}
+        if bs:
+            im = getattr(self, "_ibl_im_befund", {}) or {}
+            fertig = all(im.get(b.schluessel) == b.version for b in bs if _ibl.hat_inhalt(b))
+            if not fertig:
+                z["ibl"] = _kp.DA
+            elif erw - da:
+                z["ibl"] = _kp.WARTET if alt < _kp.IBL_FRIST_S else _kp.EINGEBAUT
+            else:
+                z["ibl"] = _kp.EINGEBAUT
+        elif erw:
+            z["ibl"] = _kp.WARTET if alt < _kp.IBL_FRIST_S else _kp.FEHLER
+            if z["ibl"] == _kp.FEHLER:
+                gruende["ibl"] = "nach 10 min noch nichts"
+        if _kp.vara_erwartet(leistungen):
+            if d is not None and _kp.senf_hat_vara(d):
+                z["vara"] = _kp.EINGEBAUT if getattr(self, "_kp_vara_eingebaut", False) else _kp.DA
+            elif z["senf"] == _kp.FEHLER:
+                z["vara"], gruende["vara"] = _kp.FEHLER, "kein Senf"
+            elif alt >= _kp.VARA_FRIST_S:
+                z["vara"], gruende["vara"] = _kp.FEHLER, "nach 15 min noch nichts"
+            else:
+                z["vara"] = _kp.WARTET
+        for q, w in z.items():
+            if w == _kp.EINGEBAUT and q not in zeiten:
+                zeiten[q] = time.strftime("%H:%M")
+        self._kp_zeiten = zeiten
+        return z, zeiten, gruende
+
+    def _kp_lampe_aktualisieren(self):
+        try:
+            z, zeiten, gruende = self._kp_lampe_zustaende()
+            farbe = _kp.lampe(z)
+            text = _kp.lampe_text(z, zeiten, gruende)
+        except Exception:
+            log_exception("[KOMPAKT] Lämpchen")
+            return
+        if farbe != getattr(self, "_kp_lampe", None):
+            log(f"[KOMPAKT] Lämpchen {farbe}: {text}")
+        self._kp_lampe, self._kp_lampe_text, self._kp_lampe_z = farbe, text, z
+        c = getattr(self, "kp_lampe", None)
+        if c is not None:
+            try:
+                c.itemconfigure(self.kp_lampe_oval, fill=_kp.FARBEN[farbe])
+                if getattr(self, "kp_tipp", None) is not None and self.kp_tipp.winfo_ismapped():
+                    self.kp_tipp.configure(text=text)
+            except Exception:
+                pass
+
+    # ── Vorbefüllung ──
+    def _kp_unberuehrt(self):
+        """Steht genau der letzte Kompakt-Vorschlag im Feld (nichts editiert, nichts diktiert)?"""
+        v = getattr(self, "_kp_vorschlag_text", None)
+        if not v or not getattr(self, "_kompakt", False):
+            return False
+        try:
+            return (self.result_text.get("1.0", "end-1c") == v
+                    and not self.transcript_text.get("1.0", "end-1c").strip())
+        except Exception:
+            return False
+
+    def _kp_spaeter(self):
+        """Aufnahme/Verarbeitung läuft → nie jetzt umbauen; in 1 s erneut (einmal geplant)."""
+        if getattr(self, "_kp_spaeter_geplant", False):
+            return
+        self._kp_spaeter_geplant = True
+
+        def los():
+            self._kp_spaeter_geplant = False
+            if getattr(self, "_cas", None) is not None and not self._kp_vorschlag_pruefen("nachgeholt"):
+                self._ibl_auto_nachtragen()
+        self.after(1000, los)
+
+    def _kp_senf_daten(self):
+        v = getattr(self, "_senf", None)
+        d = getattr(v, "daten", None) if v is not None else None
+        return d if (isinstance(d, dict) and str(d.get("status") or "").strip().lower() == _senf.FERTIG) else None
+
+    def _kp_vorschlag_pruefen(self, grund=""):
+        """Kompakt + offener CAS-Auftrag: Vorschlag (neu) ins Feld, solange Peter nichts geändert hat. Geändert → sein Text
+        bleibt; neue Senf-Punkte nur als Prüfzeilen (_kp_senf_nachtragen), IB-Lab-Nachzügler über den bisherigen Weg.
+        → True = erledigt (bzw. später), False = Feld gehört Peter (alter Weg darf sichtbar nachtragen)."""
+        if not getattr(self, "_kompakt", False):
+            return False
+        a = getattr(self, "_cas", None)
+        if a is None:
+            return False
+        if (self._job.zustand not in (_js.READY, _js.ERROR) or getattr(self, "_maske_lauf", False)
+                or getattr(self, "_erg_offen", 0)):
+            self._kp_spaeter()
+            return True
+        jetzt = self.result_text.get("1.0", "end-1c")
+        leer = not jetzt.strip() and not self.transcript_text.get("1.0", "end-1c").strip()
+        if not (self._kp_unberuehrt() or leer):
+            self._kp_senf_nachtragen()
+            self._kp_lampe_aktualisieren()
+            return False
+        if leer and getattr(self, "_kp_geleert", False):
+            return False                        # „Clear all“: bleibt leer bis zum nächsten Fall
+        v = self._kp_vorschlag_bauen(a)
+        if v is None or not v.text:
+            self._kp_lampe_aktualisieren()
+            return False
+        if v.text != jetzt:
+            gesichert = self._markierung_sichern()
+            try:
+                cur = self.result_text._textbox.index("insert")
+            except Exception:
+                cur = None
+            self._feld_setzen(v.text, jetzt)      # Strg+Z holt den Stand davor
+            self._markierung_wiederherstellen(gesichert)
+            if cur:
+                try:
+                    self.result_text._textbox.mark_set("insert", cur)
+                except Exception:
+                    pass
+        self._kp_vorschlag_text = v.text
+        self._stand_ks, self._transkript_ks, self._fehl_stand = v.text, "", None
+        if getattr(self, "_stand_erst", None) is None or getattr(self, "_kp_erst_vorschlag", False) \
+                or getattr(self, "_stand_erst_geruest", False):
+            self._stand_erst, self._kp_erst_vorschlag, self._stand_erst_geruest = v.text, True, False
+        self._ibl_lauf_auftrag = a.auftrag_id
+        self._ibl_im_befund = dict(v.ibl.behandelt) if v.ibl is not None else {}
+        self._ibl_zeilen = {k: list(z) for k, z in v.ibl.eingesetzt.items()} if v.ibl is not None else {}
+        self._ibl_geruest_text = None
+        self._befund_wartet, self._gesendet = True, False
+        d = self._kp_senf_daten()
+        self._kp_senf_v = _senf.datei_v(d) if (d is not None and v.senf_v is not None) else None
+        if d is not None:
+            self._kp_senf_v = getattr(getattr(self, "_senf", None), "fertig_v", self._kp_senf_v)
+            self._kp_senf_gesehen = _kp.senf_schluessel(d, a.leistungen)
+        self._kp_vara_eingebaut = bool(v.vara)
+        self._kp_warnung_setzen("ibl", [h for h in v.hinweise if h.startswith("⚠") or "bitte prüfen" in h])
+        self._ibl_markieren()
+        self._kp_vorschlag_n = getattr(self, "_kp_vorschlag_n", 0) + 1
+        self._kp_herkunft, self._kp_herkunft_text = list(v.herkunft), _kp.herkunft_text(v)
+        log(f"[KOMPAKT] Vorschlag {a.nr}" + (f" neu aufgebaut ({grund})" if self._kp_vorschlag_n > 1 and grund else "")
+            + f": {len(v.text.splitlines())} Zeilen – {self._kp_herkunft_text}")
+        self._kp_lampe_aktualisieren()
+        return True
+
+    def _kp_vorschlag_bauen(self, a):
+        bausteine = self._ibl_bausteine() if self._ibl_an() else []
+        try:
+            ctx = _pipeline_kontext(self._cas_hinweis_fuer_lauf(), self._ibl_fuer_lauf())
+            ctx.log = log
+            return _kp.vorschlag(a.leistungen or [], RADIOLOGY_TEMPLATES, senf=self._kp_senf_daten(), ctx=ctx,
+                                 ibl_bausteine=bausteine)
+        except Exception:
+            self._kp_fehler = getattr(self, "_kp_fehler", 0) + 1
+            log_exception("[KOMPAKT] Vorschlag nicht gebaut")
+            return None
+
+    def _kp_senf_nachtragen(self):
+        """Senf kam, nachdem Peter editiert/diktiert hat: sein Text bleibt; neue Senf-Punkte als „⚠ Prüfen: Senf …“-Zeilen
+        am passenden Abschnitt (Tk-Einfügung: Cursor/Markierung bleiben stehen), nie doppelt, nie während der Aufnahme."""
+        d = self._kp_senf_daten()
+        a = getattr(self, "_cas", None)
+        if d is None or a is None:
+            return 0
+        v = getattr(self, "_senf", None)
+        fv = getattr(v, "fertig_v", None)
+        text = self.result_text.get("1.0", "end-1c")
+        einf, keys = _kp.senf_nachtrag(text, d, a.leistungen, getattr(self, "_kp_senf_gesehen", set()))
+        self._kp_senf_gesehen = set(getattr(self, "_kp_senf_gesehen", set()) or set()) | keys | \
+            _kp.senf_schluessel(d, a.leistungen)
+        self._kp_senf_v = fv
+        if _kp.senf_hat_vara(d):
+            self._kp_vara_eingebaut = True
+        if not einf:
+            return 0
+        tb = getattr(self.result_text, "_textbox", None)
+        if tb is None:
+            self.result_text.delete("1.0", "end")
+            self.result_text.insert("1.0", _kp.einfuegungen_anwenden(text, einf))
+        else:
+            n_zeilen = len(text.split("\n"))
+            for pos, z in sorted(einf, key=lambda x: x[0], reverse=True):
+                if pos >= n_zeilen:
+                    tb.insert("end-1c", "\n" + z)
+                else:
+                    tb.insert(f"{pos + 1}.0", z + "\n")
+        self._befund_wartet, self._gesendet = True, False
+        log(f"[KOMPAKT] Senf nach Änderungen: {len(einf)} Prüfzeile(n) ergänzt, Text unverändert")
+        self._kp_meldung(f"Senf nachgekommen – {len(einf)} Prüfzeile(n) ergänzt, dein Text bleibt", "warn")
+        return len(einf)
+
+    def _kp_senf_neu(self):
+        if getattr(self, "_kompakt", False) and getattr(self, "_cas", None) is not None:
+            if not self._kp_vorschlag_pruefen("Senf"):
+                self._ibl_auto_nachtragen()
+            self._kp_lampe_aktualisieren()
+
+    # ── Fußleiste: Übernehmen (mit Prüfzeilen-Schutz), BI-RADS ──
+    def _kp_uebernehmen(self):
+        self.befund_fertig()
+
+    def _kp_pruef_schutz(self):
+        """Stehen noch „⚠ Prüfen“-Zeilen im Befund? → erstes Übernehmen warnt (und zeigt die Zeile), ein zweites innerhalb
+        KP_BESTAETIGEN_S schickt trotzdem. Nie löscht KaiScribe eine Prüfzeile selbst."""
+        if not getattr(self, "_kompakt", False):
+            return True
+        zeilen = _kp.pruefzeilen(self.result_text.get("1.0", "end-1c"))
+        if not zeilen:
+            self._kp_pruef_zeit = None
+            return True
+        t = getattr(self, "_kp_pruef_zeit", None)
+        if t is not None and time.monotonic() - t < KP_BESTAETIGEN_S:
+            self._kp_pruef_zeit = None
+            log(f"[KOMPAKT] Übernehmen trotz {len(zeilen)} Prüfzeile(n) bestätigt")
+            return True
+        self._kp_pruef_zeit = time.monotonic()
+        self._kp_pruef_angehalten = getattr(self, "_kp_pruef_angehalten", 0) + 1
+        log(f"[KOMPAKT] Übernehmen angehalten: {len(zeilen)} Prüfzeile(n) im Befund")
+        self._kp_meldung(f"⚠ Noch {len(zeilen)} Prüfzeile(n) im Befund – bitte prüfen/löschen · "
+                         "nochmals „Übernehmen“ = trotzdem senden", "warn", int(KP_BESTAETIGEN_S * 1000))
+        try:
+            tb = self.result_text._textbox
+            pos = tb.search("⚠", "1.0", stopindex="end")
+            if pos:
+                tb.see(pos)
+        except Exception:
+            pass
+        return False
+
+    def _kp_wert(self, art, wert):
+        if not self._befundfeld_frei("BI-RADS" if art == "birads" else "ACR"):
+            return
+        vorher = self.result_text.get("1.0", "end-1c")
+        neu = _kp.wert_setzen(vorher, art, wert)
+        if neu != vorher:
+            self._feld_setzen(neu, vorher)
+            self._befund_wartet, self._gesendet = True, False
+            log(f"[KOMPAKT] {'ACR' if art == 'acr' else 'BI-RADS'} {wert} gesetzt (Leiste)")
+            self._kp_meldung(f"{'ACR' if art == 'acr' else 'BI-RADS'} {wert} im Ergebnis · Strg+Z = zurück", "info", 4000)
+
+    def _kp_auto_umbau(self):
+        """Nach einer Ergänzung ohne Cursor (Kompakt, Schalter an): „Neu strukturieren“ – widersprechende Normalsätze
+        fliegen raus, das Ergebnis passt sich an (Restructure, Peters Diktat hat Vorrang; Strg+Z = Stand davor)."""
+        if not getattr(self, "_kompakt", False) or self._job.zustand != _js.READY or getattr(self, "_erg_offen", 0):
+            return
+        v = getattr(self, "_kp_umbau_var", None)
+        if v is not None and not v.get():
+            return
+        log("[KOMPAKT] Nach Diktat neu strukturieren (Ergänzung ohne Cursor)")
+        self.befund_umbauen()
+
+    def _kp_selbsttest(self):
+        """Selbsttest-Felder für den Windows-UI-Test (tests/windows/exe_ui_test.py Fall K)."""
+        def sichtbar(w):
+            try:
+                return bool(w is not None and w.winfo_ismapped())
+            except Exception:
+                return False
+        try:
+            knoepfe = [str(b.cget("text")) for b in getattr(self, "kp_knoepfe", []) if sichtbar(b)]
+            tops = [w for w in self.winfo_children() if isinstance(w, tk.Toplevel)]
+            return {
+                "an": bool(getattr(self, "_kompakt", False)),
+                "geometrie": self.winfo_geometry(),
+                "kopf": getattr(self, "_kp_kopf", ""),
+                "knoepfe": knoepfe,
+                "schrift_px": KP_SCHRIFT_PX, "schrift_pt": KP_SCHRIFT_PT, "kopf_pt": KP_KOPF_PT,
+                "befund_schrift": str(self.result_text.cget("font")),
+                "lampe": getattr(self, "_kp_lampe", None),
+                "lampe_text": getattr(self, "_kp_lampe_text", ""),
+                "status": self._kp_status_text(),
+                "frage": getattr(self, "_kp_frage_text", ""),
+                "birads_sichtbar": sichtbar(getattr(self, "kp_birads", None)),
+                "vorschlag_n": int(getattr(self, "_kp_vorschlag_n", 0)),
+                "herkunft": getattr(self, "_kp_herkunft_text", ""),
+                "pruefzeilen": len(_kp.pruefzeilen(self.result_text.get("1.0", "end-1c"))),
+                "pruef_angehalten": int(getattr(self, "_kp_pruef_angehalten", 0)),
+                "unberuehrt": bool(self._kp_unberuehrt()),
+                "fehler": int(getattr(self, "_kp_fehler", 0)),
+                "kopfzeile_voll_sichtbar": sichtbar(getattr(self, "_kopf_frame", None)),
+                "diktat_links_sichtbar": sichtbar(getattr(self, "_left_card", None)),
+                "senf_zeile_sichtbar": sichtbar(getattr(self, "senf_zeile", None)),
+                "cas_band_sichtbar": sichtbar(getattr(self, "cas_band", None)),
+                "toplevels": len(tops),
+                "vordergrund": bool(getattr(self, "_kp_vordergrund_var", None) and self._kp_vordergrund_var.get()),
+                "tipp_sichtbar": sichtbar(getattr(self, "kp_tipp", None)),
+            }
+        except Exception as e:
+            return {"fehler_selbsttest": str(e)}
 
     # ── kaiscribe-senf-anzeige-n1 (Peter 20.11.2026): Opus-Senf als schreibgeschützter Hinweis, nur Kürzel aus SENF_ANZEIGE ──
     # Ablage der VM X:\RaKScribe\Daten\senf\<Nr>.json (ris-mods opus_senf 1.7.0), NUR lesen, im Hintergrund-Thread mit
@@ -5096,7 +5994,10 @@ class RaKScribeApp(ctk.CTk):
         if a is None or not _senf.aktiv(a.benutzer, liste):
             return
         # kaiscribe-senf-titel-n1: CAS-Leistungen (kommen Sekunden nach dem Auftrag) für lesbare Untersuchungs-Titel
-        v = _senf.Verfolgung(a.auftrag_id, a.nr, getattr(CFG, "senf_ordner", _senf.SENF_ORDNER_STANDARD), time.time(),
+        ordner = getattr(CFG, "senf_ordner", _senf.SENF_ORDNER_STANDARD)
+        if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_SENF_ORDNER"):
+            ordner = os.environ["KAISCRIBE_SENF_ORDNER"]     # kaiscribe-kompakt-n1: nur UI-Test (Fall K)
+        v = _senf.Verfolgung(a.auftrag_id, a.nr, ordner, time.time(),
                              leistungen=lambda: getattr(a, "leistungen", None))
         self._senf = v
         log(f"[SENF] Auftrag {a.nr}: Anzeige an ({a.benutzer})")
@@ -5138,6 +6039,10 @@ class RaKScribeApp(ctk.CTk):
             if self._senf_sichtbar:
                 box.insert("1.0", text)
             box.configure(state="disabled", text_color=self.SENF_FARBEN.get(zustand, TEXT_MUTED))
+            if getattr(self, "_kompakt", False):   # kaiscribe-kompakt-n1: kein Senf-Feld – der Senf kommt in den Befund
+                zeile.pack_forget()
+                self.after(0, self._kp_senf_neu)
+                return
             if not self._senf_sichtbar:
                 zeile.pack_forget()
                 return
@@ -5153,7 +6058,7 @@ class RaKScribeApp(ctk.CTk):
 
     def _senf_nachpacken(self):
         zeile = getattr(self, "senf_zeile", None)
-        if zeile is None or not getattr(self, "_senf_sichtbar", False):
+        if zeile is None or not getattr(self, "_senf_sichtbar", False) or getattr(self, "_kompakt", False):
             return
         try:
             band = getattr(self, "cas_band", None)
@@ -5232,7 +6137,8 @@ class RaKScribeApp(ctk.CTk):
             self.deiconify()
             self.lift()
             self.attributes("-topmost", True)
-            self.after(500, lambda: self.attributes("-topmost", False))
+            self.after(500, lambda: self.attributes("-topmost", False) if not getattr(self, "_kompakt", False)
+                       else self._kp_vordergrund_setzen())   # kaiscribe-kompakt-n1: „immer im Vordergrund“ bleibt
             self.focus_force()
             import ctypes
             ctypes.windll.user32.SetForegroundWindow(ctypes.windll.user32.GetParent(self.winfo_id()))
@@ -5291,6 +6197,8 @@ class RaKScribeApp(ctk.CTk):
         Die Zwischenablage bekommt den Text zusätzlich (Sicherheitsnetz), es wird NICHT eingefügt."""
         if not self._eol_vorbereiten():   # ergaenzung-ohne-ins-n1: offene Ergänzung erst einfügen
             return
+        if not self._kp_pruef_schutz():   # kaiscribe-kompakt-n1: „⚠ Prüfen“-Zeile noch im Befund → erst warnen
+            return
         text = self.result_text.get("1.0", "end-1c").strip()
         if not self._maske_eol_pruefen():   # v3.15.0: Befund muss zum aktuellen Stand der Maske passen
             return
@@ -5335,6 +6243,9 @@ class RaKScribeApp(ctk.CTk):
         nr = self._bestaetigung_nr
         self._bestaetigung_text = text
         band = getattr(self, "bestaetigung_band", None)
+        if getattr(self, "_kompakt", False):     # kaiscribe-kompakt-n1: Bestätigung in der Fußleiste, kein Band
+            self._kp_meldung(text, "ok", BESTAETIGUNG_MS + 2000)
+            band = None
         if band is not None:
             try:
                 self.bestaetigung_label.configure(text=text)
@@ -5404,6 +6315,8 @@ class RaKScribeApp(ctk.CTk):
         a = getattr(self, "_cas", None)
         d = maske_def()
         if a is None or getattr(self, "_maske", None) is not None or not d or not self._maske_einstellung():
+            return
+        if getattr(self, "_kompakt", False):   # kaiscribe-kompakt-n1: Mammo als Abschnitte im selben Feld + BI-RADS-Leiste
             return
         e = _mk.erkennen(a.leistungen, d)
         if e is None:
@@ -6374,6 +7287,8 @@ def main():
         _wav_modus_einrichten()
     ctk.set_appearance_mode("dark")
     app = RaKScribeApp(minimiert=minimiert)
+    global messagebox
+    messagebox = _DialogWeiche(messagebox, app)   # kaiscribe-kompakt-n1: im Kompaktmodus keine Popups
     _stt.SM_AKTIV = getattr(app, "_chirp_sm_an", None)   # chirp-fachwortliste-n1: Fachwortliste nur für Kürzel in CHIRP_SM
     if minimiert:
         # Nur als Symbol in die Taskleiste, ohne Fenster im Vordergrund (kein Fokus-Klau, z. B. bei der CAS-Anmeldung).

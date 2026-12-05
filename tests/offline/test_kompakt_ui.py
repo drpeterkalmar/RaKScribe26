@@ -1,0 +1,300 @@
+"""Gate kaiscribe-kompakt-n1 – EXE-Ablauf der Kompaktansicht mit Attrappen (exe_stubs, kein Tk-Fenster, kein Google).
+
+Echter CAS-Weg über die Datei-Schnittstelle der Brücke (Auftrag, Leistungen, IB-Lab-Bausteine) + Senf-Ablage:
+1. kp → Kompaktansicht, rg → Vollansicht (config.ini KOMPAKT); Menü-Wahl gemerkt je Kürzel.
+2. Beim Öffnen vorbefüllt: Normalgerüst → IB Lab → Senf eingearbeitet, still neu aufgebaut solange unberührt,
+   KEIN Modellaufruf (Spione auf Befund-KI und Korrektur).
+3. Lämpchen gelb → grün; Senf-Fehler → rot.
+4. „Übernehmen“ mit „⚠ Prüfen“-Zeile: erst Warnung (nichts an CAS), zweites Übernehmen schickt; KaiScribe löscht nie
+   selbst eine Prüfzeile.
+5. Peter hat editiert → neuer Senf nur als „⚠ Prüfen: Senf …“-Zeilen, sein Text bleibt, nie doppelt.
+6. Keine messagebox im Kompaktmodus (Dialog-Weiche → Ja/Nein-Leiste im Fenster), kein Senf-Feld/Band.
+7. Diktat ohne Cursor im Vorschlag → Ergänzung, danach „Neu strukturieren“ (Schalter an).
+Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_kompakt_ui.py"""
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import time
+
+HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+import exe_stubs as S  # noqa: E402
+
+mod = S.lade_rakscribe()
+mod.keys_ready = lambda: True
+mod._get_stt_access_token = lambda: "token"
+mod._fokus_ist_eigenes_fenster = lambda: False
+cas, senf, kp = mod._cas, mod._senf, mod._kp
+MODELL = []
+mod._chirp3_worker = lambda pcm, sr, loc, token: "Zusätzlich Weichteilschwellung am Vorfuß."
+mod._llm_aufruf = lambda p: (MODELL.append("befund"), "## Fuß\n\n## Befund\nX.\n\n## Ergebnis\nX.")[1]
+mod._korr.korrigieren = lambda t, key, block="", log=None: (MODELL.append("korrektur"), t)[1]
+fails = 0
+
+
+def check(name, ok, detail=""):
+    global fails
+    print(("✅" if ok else "❌"), name, "" if ok else f"\n{detail}\n")
+    fails += (not ok)
+
+
+ORDNER = tempfile.mkdtemp(prefix="rks_kp_cas_")
+SENF = os.path.join(tempfile.mkdtemp(prefix="rks_kp_senf_"), "senf")
+os.makedirs(SENF)
+mod.CFG.senf_ordner = SENF
+mod.CFG.senf_anzeige = ["kp"]
+mod.CFG.kompakt = ["kp"]
+mod.CFG.lauf_ordner = os.path.join(tempfile.mkdtemp(prefix="rks_kp_laeufe_"), "laeufe")
+mod.CFG.sm_senf = []
+
+
+class W(S.FakeWidget):
+    def __init__(self):
+        super().__init__()
+        self.sichtbar = False
+
+    def pack(self, *a, **k):
+        self.sichtbar = True
+
+    def pack_forget(self):
+        self.sichtbar = False
+
+    def place_forget(self):
+        self.sichtbar = False
+
+    def winfo_ismapped(self):
+        return self.sichtbar
+
+
+def L(kurz, text, vorlage, seite=None, ziffer=1):
+    return {"kurz": kurz, "text": text, "appc": "", "modalitaet": "Röntgen", "seite": seite, "vorlage": vorlage,
+            "ohne_vorlage": False, "bekannt": True, "ziffer": ziffer}
+
+
+FUSS2 = L("fuss2", "Fuß bds.", "fuß_in_2_ebenen", "beidseits")
+src = (HIER / "test_senf_struktur_vorrang.py").read_text(encoding="utf-8")
+ABL = json.loads(src.split("ABLAGE = json.loads(r'''")[1].split("''')")[0])
+F19 = json.loads((HIER / "snapshots" / "frog_1911_beidseits.json").read_text(encoding="utf-8"))
+
+
+def datei(name, d):
+    p = os.path.join(ORDNER, name)
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False)
+    os.replace(p + ".tmp", p)
+
+
+def auftrag(nr, aid, benutzer="kp"):
+    datei(cas.AUFTRAG, {"protokoll": 1, "auftrag_id": aid, "nr": nr, "benutzer": benutzer, "bruecke_pid": 4242,
+                        "zeit": time.time(), "zeit_text": "", "testbefund": False})
+
+
+def leistungen(aid, nr, liste):
+    datei(f"cas_leistungen_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "leistungen": liste,
+                                         "zeit": time.time()})
+
+
+def ibl(aid, nr, liste):
+    datei(f"cas_ibl_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "quelle": "ibl-abholer/1",
+                                  "bausteine": liste, "zeit": time.time()})
+
+
+def senf_ablage(nr, d):
+    d = dict(d, nr=nr)
+    with open(os.path.join(SENF, nr + ".json"), "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False)
+
+
+def ergebnis(nr):
+    p = os.path.join(ORDNER, f"cas_ergebnis_{nr}.txt")
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else None
+
+
+FRAGEN = []
+
+
+def neue_app():
+    S.AUFZ.tasten.clear()
+    S.AUFZ.dialoge.clear()
+    app = S.baue_app(mod)
+    app._spaet = []
+
+    def after(ms, fn=None, *a):
+        if ms == senf.PRUEF_MS:
+            time.sleep(0.005)
+        (app._spaet if ms >= senf.NACHLADEN_S * 1000 else app._queue).append((fn, a))
+    app.after = after
+    app._cas, app._cas_aufnahmen, app._cas_test = None, [], False
+    app._cas_kanal = cas.Kanal(ORDNER, pid=777, version="3.34.0", prozess_lebt=lambda pid: True)
+    app._fensterziel = mod._fz.Fensterziel(None)
+    app.destroy = lambda: None
+    app.cas_band, app.cas_label, app.main_container = W(), S.FakeWidget(), S.FakeWidget()
+    app.senf_zeile, app.senf_box = W(), W()
+    app.senf_box.delete = app.senf_box.insert = lambda *a, **k: None
+    for n in ("kp_birads", "kp_frage_leiste", "kp_status", "kp_kopf_label", "kp_tipp"):
+        setattr(app, n, W())
+    app._kp_bereit = True          # Kompaktansicht verfügbar (Oberfläche als Attrappe)
+    app._kp_widgets = True         # → Dialog-Weiche leitet in die Fußleiste
+    app._kp_layout = lambda an: None
+    app._kp_frage = lambda text: (FRAGEN.append(text), True)[1]
+    mod.messagebox = mod._DialogWeiche(S.stubs()[1], app)
+    return app
+
+
+def takt(app, s=2.0):
+    S.pump(app, lambda: False, s)
+
+
+def nachladen(app):
+    app._queue.extend(app._spaet)
+    app._spaet.clear()
+
+
+def bis_ruhe(app, timeout=8):
+    S.pump(app, lambda: app._job.zustand in ("READY", "ERROR") and app._status_raw != "PROCESSING", timeout)
+    S.pump(app, lambda: False, 0.3)
+
+
+# ───────────────────────────── 1. Ansicht nach Kürzel ─────────────────────────────
+app = neue_app()
+auftrag("20261205040", "k1", benutzer="rg")
+app._cas_einmal()
+takt(app, 0.5)
+check("rg öffnet CAS-Diktat → Vollansicht (Kompakt nur für KOMPAKT = kp)", app._cas is not None
+      and not getattr(app, "_kompakt", False))
+app.cas_abbrechen()
+takt(app, 0.3)
+
+auftrag("20261205044", "k2")
+app._cas_einmal()
+takt(app, 0.5)
+check("kp öffnet CAS-Diktat → Kompaktansicht", app._cas is not None and app._kompakt, getattr(app, "_kompakt", None))
+check("Kompakt: kein CAS-Band, kein Senf-Feld (alles im einen Feld)", not app.cas_band.sichtbar
+      and not app.senf_zeile.sichtbar)
+check("Kopfzeile: RH-Nr.", app._kp_kopf.startswith("RH 44"), app._kp_kopf)
+leistungen("k2", "20261205044", [FUSS2])
+app._cas_einmal()
+takt(app, 0.5)
+t1 = app.result_text.text
+check("Leistungen da → Feld vorbefüllt mit dem Normalgerüst der CAS-Untersuchung", t1.startswith("## Fuß beidseits in 2 Ebenen")
+      and "## Befund" in t1 and "## Ergebnis" in t1, t1[:200])
+check("Kopfzeile: RH-Nr. + Untersuchung", app._kp_kopf.startswith("RH 44 · ") and "Fuß" in app._kp_kopf, app._kp_kopf)
+check("Lämpchen gelb: Senf und IB Lab (FROG) werden erwartet, liegen noch nicht vor",
+      app._kp_lampe == kp.GELB and "Senf … wartet" in app._kp_lampe_text and "IB Lab … wartet" in app._kp_lampe_text
+      and "Vara – nicht zuständig" in app._kp_lampe_text, app._kp_lampe_text)
+
+ibl("k2", "20261205044", [F19["bruecke_neu"]])
+app._cas_einmal()
+takt(app, 0.5)
+t2 = app.result_text.text
+check("IB Lab kommt (Feld unberührt) → still neu aufgebaut, FROG-Satz wortgleich an der Stelle",
+      "Varusstellung der Kleinzehe beidseits mit einem Metatarsophalangealwinkel V von rechts 17° und links 13°." in t2
+      and "Digitus quintus varus beidseits." in t2 and app._kp_vorschlag_n >= 2, t2)
+check("… Strg+Z holt den Stand davor (Normalgerüst)", app._rueck == t1)
+
+senf_ablage("20261205044", ABL)
+nachladen(app)
+takt(app, 2.5)
+t3 = app.result_text.text
+check("Senf kommt (Feld unberührt) → eingearbeitet: Senf-Titel, Senf-Sätze, Prüfzeile, FROG bleibt",
+      t3.startswith("## Röntgen beider Füße in 2 Ebenen") and "Gelenkspalt MTP I beidseits erhalten." in t3
+      and "⚠ Prüfen: Senf Hallux valgus" in t3 and "Varusstellung der Kleinzehe beidseits" in t3, t3)
+check("kein Modellaufruf beim Öffnen/Vorbefüllen (Befund-KI und Korrektur unberührt)", MODELL == [], MODELL)
+check("Lämpchen grün: Senf + IB Lab eingebaut, Vara nicht zuständig", app._kp_lampe == kp.GRUEN
+      and app._kp_lampe_text.startswith("Senf ✓ eingebaut") and "IB Lab ✓ eingebaut" in app._kp_lampe_text,
+      (app._kp_lampe, app._kp_lampe_text))
+check("Senf-Feld bleibt aus (Senf steht im Befund)", not app.senf_zeile.sichtbar)
+check("Zurück (Reset) = dieser Vorschlag", app._stand_erst == t3)
+check("keine messagebox, kein Fenster", S.AUFZ.dialoge == [] and FRAGEN == [], (S.AUFZ.dialoge, FRAGEN))
+
+# ───────────────────────────── 4. Übernehmen mit Prüfzeile ─────────────────────────────
+app._kp_uebernehmen()
+check("Übernehmen mit „⚠ Prüfen“-Zeile → angehalten, nichts an CAS, Warnung in der Fußleiste",
+      ergebnis("20261205044") is None and app._cas is not None and "Prüfzeile" in app._kp_status_text()
+      and S.AUFZ.dialoge == [], (ergebnis("20261205044"), app._kp_status_text()))
+app._kp_uebernehmen()
+erg = ergebnis("20261205044") or ""
+check("zweites Übernehmen → an CAS (sichtbarer Befund, Prüfzeile nicht von KaiScribe gelöscht)",
+      erg.strip() == t3.strip() and "⚠ Prüfen" in erg and app._cas is None, erg[:200])
+check("nach EOL: Lämpchen grau, Kopf „bereit“, Feld leer", app._kp_lampe == kp.GRAU
+      and app._kp_kopf == "KaiScribe – bereit" and app.result_text.text == "", (app._kp_lampe, app._kp_kopf))
+check("Bestätigung in der Fußleiste statt grünem Band", "An CAS übergeben" in app._kp_status_text(),
+      app._kp_status_text())
+
+# ───────────────────────────── 5. Peter editiert, Senf kommt danach ─────────────────────────────
+auftrag("20261205045", "k3")
+leistungen("k3", "20261205045", [FUSS2])
+app._cas_einmal()
+takt(app, 0.5)
+app._cas_einmal()
+takt(app, 0.5)
+vorschlag = app.result_text.text
+peter = vorschlag.replace("## Ergebnis", "Von Hand: Weichteilschwellung am Vorfuß.\n\n## Ergebnis")
+app.result_text.text = peter
+senf_ablage("20261205045", ABL)
+nachladen(app)
+takt(app, 2.5)
+t5 = app.result_text.text
+check("Senf nach Edit: Peters Text bleibt Zeile für Zeile, neue Senf-Punkte nur als „⚠ Prüfen: Senf …“",
+      all(z in t5.split("\n") for z in peter.split("\n")) and "⚠ Prüfen: Senf Gelenkspalt MTP I" in t5
+      and len(t5.split("\n")) > len(peter.split("\n")), t5)
+n5 = t5.count("⚠")
+app._kp_senf_neu()
+check("nie doppelt (gleicher Senf noch einmal)", app.result_text.text.count("⚠") == n5)
+check("Meldung in der Fußleiste: Senf nachgekommen", "Senf nachgekommen" in app._kp_status_text(), app._kp_status_text())
+
+# ───────────────────────────── 7. Diktat ohne Cursor → Ergänzung + Neu strukturieren ─────────────────────────────
+UMBAU = []
+app.befund_umbauen = lambda: UMBAU.append(app.result_text.text)
+app.toggle_recording()
+S.pump(app, lambda: app._aufnahme is not None and len(app._aufnahme.puffer) >= 15)
+app.toggle_recording()
+bis_ruhe(app)
+S.pump(app, lambda: bool(UMBAU), 3)
+check("Diktat ohne Cursor: Ergänzung im passenden Abschnitt (Text bleibt), danach „Neu strukturieren“",
+      "Zusätzlich Weichteilschwellung am Vorfuß." in app.result_text.text
+      and all(z in app.result_text.text for z in peter.split("\n") if z.strip()) and len(UMBAU) == 1,
+      (app.result_text.text[-400:], UMBAU))
+app.cas_abbrechen()
+takt(app, 0.3)
+
+# ───────────────────────────── 3. Senf-Fehler → rot; Frage im Fenster ─────────────────────────────
+auftrag("20261205046", "k4")
+leistungen("k4", "20261205046", [FUSS2])
+senf_ablage("20261205046", {"v": 1, "status": "fehler", "befund": "", "zeilen": [], "eintraege": [],
+                            "zeit": "2026-12-05T10:00:00"})
+app._cas_einmal()
+takt(app, 0.5)
+app._cas_einmal()
+takt(app, 2.0)
+check("Senf mit Fehler → Lämpchen rot („kein Ergebnis“), Diktieren nicht blockiert", app._kp_lampe == kp.ROT
+      and "Senf ✗ kein Ergebnis" in app._kp_lampe_text and app.result_text.text.startswith("## Fuß"),
+      (app._kp_lampe, app._kp_lampe_text))
+r = mod.messagebox.askyesno("Bereits diktiert", "Fall 20261205046 wurde heute schon diktiert. Trotzdem?")
+check("askyesno im Kompaktmodus → Ja/Nein-Leiste im Fenster, keine messagebox", r is True and FRAGEN
+      and S.AUFZ.dialoge == [], (FRAGEN, S.AUFZ.dialoge))
+mod.messagebox.showinfo("Info", "Kein Text diktiert.")
+check("showinfo im Kompaktmodus → Fußleiste", "Kein Text diktiert." in app._kp_status_text() and S.AUFZ.dialoge == [])
+
+# ───────────────────────────── 1b. Vollansicht per Menü, gemerkt je Kürzel ─────────────────────────────
+app._kp_wahl(kp.VOLL)
+check("⋯ → Vollansicht: wirkt sofort, Band + Senf-Feld wieder da, gemerkt für kp",
+      not app._kompakt and app.cas_band.sichtbar and mod.einstellung_lesen("kp_ansicht", {}).get("kp") == "voll",
+      (app._kompakt, mod.einstellung_lesen("kp_ansicht", {})))
+mod.messagebox.showinfo("Info", "Vollansicht-Dialog")
+check("Vollansicht: Dialoge wie bisher (echte messagebox)", S.AUFZ.dialoge and S.AUFZ.dialoge[-1][0] == "showinfo")
+app.cas_abbrechen()
+takt(app, 0.3)
+auftrag("20261205047", "k5")
+app._cas_einmal()
+takt(app, 0.5)
+check("nächstes kp-Diktat: gemerkte Vollansicht bleibt", app._cas is not None and not app._kompakt)
+app._kp_wahl(kp.KOMPAKT)
+check("☰ → Kompaktansicht: wieder kompakt, gemerkt", app._kompakt
+      and mod.einstellung_lesen("kp_ansicht", {}).get("kp") == "kompakt")
+app.cas_abbrechen()
+
+print("\n" + ("✅ alle Prüfungen bestanden" if not fails else f"❌ {fails} FAIL"))
+sys.exit(1 if fails else 0)

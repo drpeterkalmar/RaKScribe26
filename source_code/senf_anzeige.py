@@ -505,6 +505,7 @@ class Verfolgung:
         self.lesungen = 0
         self.zeitueberschreitungen = 0
         self.fertig_v = None       # Datei-Feld „v“ der zuletzt angezeigten fertigen Fassung (None = noch keine)
+        self.daten = None          # kaiscribe-kompakt-n1: zuletzt gelesene Ablage (dict) – der Kompaktvorschlag baut daraus
 
     def _anzeige(self, d):
         try:
@@ -542,6 +543,8 @@ class Verfolgung:
             return self._weiter(jetzt, ("aus", ""))
         self._lauf = None
         art, d = lauf["ergebnis"] or ("aus", None)
+        if art == "da" and isinstance(d, dict):
+            self.daten = d
         if self.fertig_v is not None:                 # schon fertig angezeigt → nur noch auf höheres „v“ achten
             return self._nach_fertig(jetzt, art, d)
         if art == "aus":

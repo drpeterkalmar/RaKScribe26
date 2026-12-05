@@ -75,6 +75,9 @@ class Config:
     # (kein Google-Streaming, keine Abschnitts-Reparatur je SpeechMike-Pause) – der Text kommt erst nach Stopp/INS aus
     # chirp_3. Standard kp; „aus“ = niemand (alle wieder mit Live-Anzeige = Rollback-Schalter). Ohne CAS-Auftrag → Live an.
     live_anzeige_aus: List[str] = field(default_factory=lambda: ["kp"])
+    # kaiscribe-kompakt-n1 (Peter 04.12.2026): KaiScribe Kompakt – ein kleines Fenster, beim Öffnen vorbefüllt (Senf/IB Lab/
+    # Vara), Lämpchen statt Statusanzeigen. Nur für diese Kürzel (Standard kp; aus = niemand = überall Vollansicht).
+    kompakt: List[str] = field(default_factory=lambda: ["kp"])
     # kaiscribe-stt-tagesdeckel-n1 (Peter 24.11.2026): harter Tagesdeckel Google-Spracherkennung je PC in Minuten Audio
     # (chirp_3 + Live-Anzeige, Wiederholungen mitgezählt; Tageswechsel 00:00 Wien). Normal 15–30 min/Tag → greift nie.
     stt_tagesdeckel_min: int = 240
@@ -182,6 +185,8 @@ def load_config(path):
         cfg.chirp_sm = _senf.kuerzel_liste(sek.get("CHIRP_SM", ""), standard=())   # kp | kp, rg | aus
     if "LIVE_ANZEIGE_AUS" in sek:
         cfg.live_anzeige_aus = _senf.kuerzel_liste(sek.get("LIVE_ANZEIGE_AUS", ""), standard=())  # kp | kp, rg | aus
+    if "KOMPAKT" in sek:                 # kaiscribe-kompakt-n1: kp | kp, rg | aus
+        cfg.kompakt = _senf.kuerzel_liste(sek.get("KOMPAKT", ""), standard=())
     cfg.stt_tagesdeckel_min = _int(sek, "STT_TAGESDECKEL_MIN", 240, cfg.warnungen)
     if cfg.stt_tagesdeckel_min <= 0:      # tagesdeckel-n1: kein „aus“ – ohne Deckel gäbe es bei chirp_3 keine Grenze
         cfg.warnungen.append(f"config.ini: STT_TAGESDECKEL_MIN = {cfg.stt_tagesdeckel_min} — muss > 0 sein, "

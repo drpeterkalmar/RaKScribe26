@@ -142,6 +142,10 @@ jobs:
         run: python tests/offline/test_georg_2011_ui.py
       - name: Opus-Senf als Hinweis im Fenster (nur kp, je Status, kopierbar nur auf Aktion, Befund/EOL ohne Senf, kein Hänger)
         run: python tests/offline/test_senf_anzeige.py
+      - name: KaiScribe Kompakt – Vorschlag (Senf/IB Lab/Gerüst, ohne Modell), Senf nach Edit, Lämpchen, BI-RADS (Peter 04.12.2026)
+        run: python tests/offline/test_kompakt.py
+      - name: KaiScribe Kompakt – EXE-Ablauf (Kürzel, vorbefüllt, Prüfzeilen-Schutz, keine Popups, Vollansicht gemerkt)
+        run: python tests/offline/test_kompakt_ui.py
       - name: Senf + auffällige IB-Lab-Sätze ins SpeechMagic-Fenster (nur kp, einmal je Nr., nie während Aufnahme, Cursor/Zwischenablage zurück, SENF-Warnung)
         run: python tests/offline/test_sm_einfuegen.py
       - name: Senf mit Untersuchung als kleiner Titel (SpeechMagic + Senf-Feld, eine Gliederung, Übernehmen ohne Doppelung)

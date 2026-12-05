@@ -33,6 +33,11 @@ Was geprüft wird (echte EXE aus dem Release, echtes Windows, kein Mikrofon, KEI
      < 1 s → EOL → wieder minimiert; Menü-Haken Autostart → Verknüpfung im echten Autostart-Ordner → wscript → Starter;
      „Anmeldung“ (Verknüpfung öffnen) ohne EXE (X: fehlt) → Starter wartet; EXE erscheint nach 30 s → Start minimiert;
      Starter bei laufender RaKScribe → endet still; Haken aus → alles weg; Starter-Frist (12 s statt 4 h) → endet still
+  K  kaiscribe-kompakt-n1 (Peter 04.12.2026): Kompaktansicht – ein kleines helles Fenster (≈ 560×720), Segoe UI 10/9 pt,
+     höchstens 4 Knöpfe, kein Band/Senf-Feld/Diktatfeld, kein Zweitfenster; CAS-Auftrag kp mit Leistung + IB-Lab-Baustein
+     → vorbefüllt (IB-Lab-Satz wortgleich), Lämpchen gelb; Senf-Ablage kommt → eingearbeitet, Lämpchen grün; Übernehmen
+     mit Prüfzeile → erst Warnung, dann an CAS; Mammo (unauffällig, Vorbefund + Vara im Senf) → vorbefüllt, BI-RADS-Leiste;
+     ⋯ → Vollansicht und zurück. Screenshots K_*.png (leer, vorbefüllt Röntgen gelb/grün, Mammo, Menü, Vollansicht)
 Die EXE schreibt ihren UI-Zustand per Selbsttest-Modus (RAKSCRIBE_SELFTEST) als JSON; dazu je ein Screenshot.
 Ergebnis: <out>/report.md, <out>/results.json, <out>/*.png  — Exit 1 bei FAIL.
 
@@ -514,6 +519,98 @@ def fall_m(state, work, hwnd=None):
     return m
 
 
+# kaiscribe-kompakt-n1 (Fall K): Kompaktansicht – Auftrag kp (Fuß links + FROG), Senf kommt später, Mammo mit Vorbefund
+L_FUSS_K = _l("fussl", "Fuß li.", "Röntgen", "fuß_in_2_ebenen", "links")
+SENF_K = {"v": 2, "status": "fertig", "befund": "auffaellig", "zeit": "2026-12-05T09:40:00", "weitere_laufen": False,
+          "eintraege": [{"id": "f_k1", "status": "fertig", "art": "Röntgen", "untersuchung": "fussl",
+                         "titel": {"fussl": "Röntgen des linken Fußes in 2 Ebenen"}, "befund": "auffaellig", "zeilen": []}],
+          "zeilen": ["RH 44 · fussl · Befund: Abgeflachtes Längsgewölbe. Keine Fraktur, keine Osteolyse.",
+                     "RH 44 · fussl · Nebenbefund: Kleiner plantarer Fersensporn.",
+                     "⚠ Prüfen: Senf Pes planus links – FROG Calcaneusneigungswinkel 12,4°",
+                     "RH 44 · fussl · Ergebnis: Pes planus links."]}
+VB_K = ["Im Vergleich zur Voraufnahme vom 05.06.2024:",
+        "Mammographie: Beidseits unverändert vereinzelte insuspekte Verkalkungen. Cutis und Subcutis unauffällig.",
+        "Ergebnis: Unauffälliger Befund beidseits. ACR B, BI-RADS 2."]
+SENF_MAMMO_K = {"v": 2, "status": "fertig", "befund": "unauffaellig", "zeit": "2026-12-05T09:50:00", "weitere_laufen": False,
+                "eintraege": [{"id": "f_m", "status": "fertig", "art": "Mammographie", "untersuchung": "x-mammo-scr",
+                               "titel": {"x-mammo-scr": "Mammographie beidseits"}, "befund": "unauffaellig",
+                               "zeilen": ["RH 45 · x-mammo-scr · unauffällig"]},
+                              {"id": "a_m", "status": "fertig", "art": "Abgleich", "befund": "",
+                               "zeilen": VB_K + ["Vara: 23 (unauffällig)"], "abgleich": []}],
+                "zeilen": ["RH 45 · x-mammo-scr · unauffällig"], "vorbefund": {"datum": "05.06.2024", "zeilen": VB_K}}
+
+
+def fall_k(state, work, hwnd=None):
+    ordner = work / "localappdata" / "RaKScribe"
+    ordner.mkdir(parents=True, exist_ok=True)
+    senf = work / "senf"
+    senf.mkdir(parents=True, exist_ok=True)
+
+    def datei(name, d, o=ordner):
+        tmp = o / (name + ".tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, o / name)
+
+    def bild(name):
+        try:
+            if hwnd:
+                screenshot(hwnd, OUT / name)
+        except Exception:
+            pass
+
+    def ph(name, warten=0.0):
+        if warten:
+            time.sleep(warten)
+        pathlib.Path(str(state) + ".trigger").write_text(name, encoding="utf-8")
+        return wait_json(state, name, 30)
+
+    def auftrag(nr, aid, liste, ibl=None):
+        datei("cas_auftrag.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "benutzer": "kp",
+                                   "bruecke_pid": os.getpid(), "zeit": time.time(), "zeit_text": "", "testbefund": False})
+        time.sleep(1.5)
+        datei(f"cas_leistungen_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "leistungen": liste,
+                                             "zeit": time.time()})
+        if ibl:
+            datei(f"cas_ibl_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "quelle": "ibl-abholer/1",
+                                          "bausteine": ibl, "zeit": time.time()})
+        time.sleep(2.0)
+
+    k = {}
+    k["leer"] = ph("kp_kompakt#leer", 0.5)
+    bild("K_leer.png")
+    auftrag("20261205044", "kk1", [L_FUSS_K], [IBL_FROG_LI])
+    k["gelb"] = ph("cas_status#kk1", 1.0)
+    bild("K_vorbefuellt_gelb.png")
+    k["tipp_gelb"] = ph("kp_tipp#gelb")
+    bild("K_lampe_gelb.png")
+    ph("kp_tipp_weg#1")
+    datei("20261205044.json", dict(SENF_K, nr="20261205044"), senf)
+    k["gruen"] = ph("cas_status#kk1b", 7.0)        # Senf wird alle 5 s nachgeladen
+    bild("K_vorbefuellt_roentgen.png")
+    k["tipp_gruen"] = ph("kp_tipp#gruen")
+    bild("K_lampe_gruen.png")
+    ph("kp_tipp_weg#2")
+    k["menue"] = ph("kp_menue#1", 0.2)
+    bild("K_menue.png")
+    time.sleep(2.0)
+    k["uebernehmen1"] = ph("kp_uebernehmen#1")
+    k["ergebnis1_vorher"] = (ordner / "cas_ergebnis_20261205044.txt").exists()
+    bild("K_pruefzeile_warnung.png")
+    k["uebernehmen2"] = ph("kp_uebernehmen#2")
+    erg = ordner / "cas_ergebnis_20261205044.txt"
+    k["ergebnis1"] = erg.read_text(encoding="utf-8") if erg.exists() else None
+    auftrag("20261205045", "kk2", [L_MAMS, L_MAMMASONO])
+    datei("20261205045.json", dict(SENF_MAMMO_K, nr="20261205045"), senf)
+    k["mammo"] = ph("cas_status#kk2", 7.0)
+    bild("K_vorbefuellt_mammo.png")
+    k["birads"] = ph("kp_birads#1")
+    ph("cas_abbrechen#kk2")
+    k["voll"] = ph("kp_voll#1", 0.5)
+    bild("K_vollansicht.png")
+    k["zurueck_kompakt"] = ph("kp_kompakt#2", 0.5)
+    return k
+
+
 def menu_foto(zustand, hwnd):
     """☰-Menü der echten EXE öffnen (Mausklick), Bildschirmbereich fotografieren (O_menu_haekchen.png) und die hellen
     Pixel in der Häkchen-Spalte zählen (weiße Häkchen ≠ schwarz auf dunkel); danach ESC."""
@@ -857,7 +954,7 @@ def fall_g():
 
 
 def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False, fake_audio=False, mit_fall_e=False,
-             sm_gesperrt=False, mit_fall_f=False, mit_fall_m=False):
+             sm_gesperrt=False, mit_fall_f=False, mit_fall_m=False, mit_fall_k=False):
     work = pathlib.Path(tempfile.mkdtemp(prefix=f"rks_{case}_"))
     shutil.copy(EXE, work / EXE.name)
     if old_prompt:
@@ -872,7 +969,11 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
     state = work / "selftest.json"
     env = dict(os.environ, APPDATA=str(appdata), LOCALAPPDATA=str(work / "localappdata"), RAKSCRIBE_SELFTEST=str(state),
                RAKSCRIBE_SELFTEST_GEOMETRY="zoomed", RAKSCRIBE_SELFTEST_DEMO="1" if demo else "0",
-               RAKSCRIBE_SELFTEST_FAKEAUDIO="1" if fake_audio else "0")
+               RAKSCRIBE_SELFTEST_FAKEAUDIO="1" if fake_audio else "0",
+               # kaiscribe-kompakt-n1: die bisherigen Fälle prüfen die Vollansicht (Auftrag als kp) – Kompakt nur in Fall K
+               KAISCRIBE_KOMPAKT="kp" if mit_fall_k else "aus", KAISCRIBE_SENF_ORDNER=str(work / "senf"))
+    if mit_fall_k:
+        env["RAKSCRIBE_SELFTEST_GEOMETRY"] = ""
     p = subprocess.Popen([str(work / EXE.name)], cwd=work, env=env)
     try:
         hwnd, t_start = find_window(FENSTER, 90)
@@ -906,6 +1007,7 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
         e = fall_e(state) if mit_fall_e else None
         f = fall_f(state, work, hwnd) if mit_fall_f else None
         mm = fall_m(state, work, hwnd) if mit_fall_m else None
+        kk = fall_k(state, work, hwnd) if mit_fall_k else None
         if e:
             try:
                 screenshot(hwnd, OUT / f"{case}_ende.png")
@@ -917,6 +1019,7 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
                   neu.exists() and alt.exists() and neu.read_bytes() == alt.read_bytes(),
                   f"neu={neu.exists()} alt={alt.exists()}")
         return {"state": st, "after_f10": after, "fall_d": d, "sm_gesperrt": sm, "fall_e": e, "fall_f": f, "fall_m": mm,
+                "fall_k": kk,
                 "screenshot": f"{case}.png",
                 "size": size, "t_start": round(t_start, 1)}
     finally:
@@ -1358,6 +1461,66 @@ cg("CAS meldet sich an → Starter wartet (Test 10 s); KaiScribe nach dem Start 
    f"Protokoll: {G.get('nach_log', '').strip().splitlines()[-4:]}")
 
 
+# K (kaiscribe-kompakt-n1): Kompaktansicht – eigener Lauf mit KAISCRIBE_KOMPAKT=kp, Senf-Ablage in einem Testordner
+k_lauf = run_case("K_kompakt", with_key=True, demo=False, send_f10=False, mit_fall_k=True)
+KK = (k_lauf or {}).get("fall_k") or {}
+
+
+def ck(name, ok_, detail=""):
+    check("K_kompakt", name, ok_, detail)
+
+
+def gk(phase, feld=None, default=None):
+    z = (KK.get(phase) or {}).get("kompakt") or {}
+    return z if feld is None else z.get(feld, default)
+
+
+leer = gk("leer")
+ck("Kompaktansicht an: ein kleines Fenster (≈ 560×720), Kopfzeile/Diktatfeld/Band/Senf-Feld der Vollansicht weg",
+   leer.get("an") is True and leer.get("geometrie", "").startswith(("560x720", "56", "55", "57"))
+   and not leer.get("kopfzeile_voll_sichtbar") and not leer.get("diktat_links_sichtbar")
+   and not leer.get("cas_band_sichtbar") and not leer.get("senf_zeile_sichtbar"), json.dumps(leer, ensure_ascii=False)[:400])
+ck("höchstens 4 Knöpfe: Übernehmen · Neu strukturieren · Zurück · ⋯", leer.get("knoepfe") == ["Übernehmen",
+   "Neu strukturieren", "Zurück", "⋯"], str(leer.get("knoepfe")))
+ck("Schrift: Befund Segoe UI 10 pt (13 px), Kopf 9 pt", leer.get("schrift_pt") == 10 and leer.get("kopf_pt") == 9
+   and "Segoe UI" in str(leer.get("befund_schrift")) and "13" in str(leer.get("befund_schrift")), str(leer.get("befund_schrift")))
+ck("ohne CAS-Diktat: Lämpchen grau, keine Zweitfenster", leer.get("lampe") == "grau" and leer.get("toplevels") == 0,
+   f"{leer.get('lampe')} / {leer.get('toplevels')}")
+gelb = KK.get("gelb") or {}
+ck("CAS-Auftrag kp → vorbefüllt: Titel, Befund, IB-Lab-Satz wortgleich, Ergebnis (ohne Diktat, ohne KI)",
+   "## Fuß links in 2 Ebenen" in str(gelb.get("result_voll")) and "Calcaneusneigungswinkel links 12,4° (IB Lab FROG)."
+   in str(gelb.get("result_voll")) and "## Ergebnis" in str(gelb.get("result_voll")) and gk("gelb", "fehler") == 0,
+   str(gelb.get("result_voll"))[:500])
+ck("Kopfzeile RH-Nr. + Untersuchung, Lämpchen gelb (Senf wartet), IB Lab eingebaut",
+   gk("gelb", "kopf", "").startswith("RH 44") and gk("gelb", "lampe") == "gelb" and "Senf … wartet" in gk("gelb", "lampe_text", "")
+   and "IB Lab ✓ eingebaut" in gk("gelb", "lampe_text", ""), f"{gk('gelb', 'kopf')} / {gk('gelb', 'lampe_text')}")
+ck("Text beim Drüberfahren am Lämpchen sichtbar (im selben Fenster)", gk("tipp_gelb", "tipp_sichtbar") is True
+   and gk("tipp_gelb", "toplevels") == 0)
+gruen = KK.get("gruen") or {}
+rv = str(gruen.get("result_voll"))
+ck("Senf kommt → eingearbeitet (Senf-Titel, Befund + Nebenbefund, Prüfzeile), IB-Lab-Satz bleibt, Lämpchen grün",
+   rv.startswith("## Röntgen des linken Fußes in 2 Ebenen") and "Abgeflachtes Längsgewölbe." in rv
+   and "Nebenbefund: Kleiner plantarer Fersensporn." in rv and "⚠ Prüfen: Senf Pes planus links" in rv
+   and "Calcaneusneigungswinkel links 12,4°" in rv and gk("gruen", "lampe") == "gruen", rv[:600] + " / " + str(gk("gruen", "lampe_text")))
+ck("⋯-Menü öffnet als Dropdown im Fenster (kein Zweitfenster)", gk("menue", "toplevels") == 0)
+ck("Übernehmen mit Prüfzeile → erst Warnung in der Fußleiste, nichts an CAS",
+   gk("uebernehmen1", "pruef_angehalten") == 1 and "Prüfzeile" in gk("uebernehmen1", "status", "")
+   and KK.get("ergebnis1_vorher") is False, f"{gk('uebernehmen1', 'status')} / {KK.get('ergebnis1_vorher')}")
+ck("zweites Übernehmen → Befund an CAS (= sichtbarer Text), danach Lämpchen grau", bool(KK.get("ergebnis1"))
+   and "Abgeflachtes Längsgewölbe." in str(KK.get("ergebnis1")) and gk("uebernehmen2", "lampe") == "grau",
+   str(KK.get("ergebnis1"))[:200])
+mam = KK.get("mammo") or {}
+ck("Mammo unauffällig → Vorbefund-Text + Prüfzeile + Vara-Zeile im Feld, BI-RADS-Leiste sichtbar, Mammo-Maske aus",
+   "Beidseits unverändert vereinzelte insuspekte Verkalkungen." in str(mam.get("result_voll"))
+   and "Vara: 23 (unauffällig)" in str(mam.get("result_voll")) and gk("mammo", "birads_sichtbar") is True
+   and not ((mam.get("maske") or {}).get("sichtbar")), str(mam.get("result_voll"))[:500])
+ck("BI-RADS-Leiste setzt den Wert im Ergebnis", "BI-RADS 1" in str((KK.get("birads") or {}).get("result_voll")),
+   str((KK.get("birads") or {}).get("result_voll"))[-200:])
+ck("⋯ → Vollansicht wirkt sofort (Kopfzeile + Diktatfeld wieder da), ☰ → Kompaktansicht zurück",
+   gk("voll", "an") is False and gk("voll", "kopfzeile_voll_sichtbar") is True and gk("voll", "diktat_links_sichtbar") is True
+   and gk("zurueck_kompakt", "an") is True, f"{gk('voll')} / {gk('zurueck_kompakt', 'an')}")
+
+
 # H (v3.13.0): Selbsttest endet von selbst (RAKSCRIBE_SELFTEST_ENDE) — für den Ordi-Probelauf am Büro-PC
 def fall_h():
     work = pathlib.Path(tempfile.mkdtemp(prefix="rks_H_"))
@@ -1440,7 +1603,7 @@ cw("INS → Befund zur Kontrolle; EOL ohne CAS-Auftrag fügt nichts ein (kein St
    and (WZ.get("nach_eol") or {}).get("einfuegungen") == 0,
    f"{(WZ.get('nach_ins') or {}).get('status')} / {(WZ.get('nach_eol') or {}).get('einfuegungen')}")
 
-ok = all(r["ok"] for r in results) and a and c and e_lauf and m_lauf
+ok = all(r["ok"] for r in results) and a and c and e_lauf and m_lauf and k_lauf
 (OUT / "results.json").write_text(json.dumps({"tag": TAG, "ok": bool(ok), "results": results, "A": a, "C": c, "E": e_lauf,
                                               "G": G}, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 lines = [f"## Windows-UI-Test KaiScribe {TAG}", "",
@@ -1463,7 +1626,9 @@ lines += ["", "Screenshots: `A_gesperrt.png` (ohne Schlüssel), `C_entsperrt.png
           "`G_minimiert.png` / `G_taskleiste.png` (RaKScribe nur als Taskleisten-Symbol), `G_cas_vorne.png` (nach CAS-Auftrag), "
           "`F_ibl_band.png` / `F_ibl_befund.png` / `F_ibl_knopf.png` (v3.13.0 IB-Lab-Zeile, Werte im Befund, Knopf), "
           "`M_maske.png` / `M_warnung.png` / `M_aufnahme.png` / `M_befund.png` / `M_ohne_vorbefund.png` / "
-          "`M_befund_ohne_vorbefund.png` (v3.15.0 Mammo-Maske)."]
+          "`M_befund_ohne_vorbefund.png` (v3.15.0 Mammo-Maske), `K_leer.png` / `K_vorbefuellt_gelb.png` / "
+          "`K_lampe_gelb.png` / `K_vorbefuellt_roentgen.png` / `K_lampe_gruen.png` / `K_menue.png` / "
+          "`K_pruefzeile_warnung.png` / `K_vorbefuellt_mammo.png` / `K_vollansicht.png` (KaiScribe Kompakt)."]
 (OUT / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))
 sys.exit(0 if ok else 1)
