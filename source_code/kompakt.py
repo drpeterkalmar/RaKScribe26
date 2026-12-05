@@ -372,6 +372,43 @@ def _pruef_einsetzen(text, zeilen_je_titel):
     return "\n".join(zeilen)
 
 
+_ABSCHNITTE = {"befund", "nebenbefund", "ergebnis"}
+
+
+def _pruef_heraus(text):
+    """„⚠“-Zeilen vor der IB-Lab-Kette herausnehmen (eine Senf-Prüfzeile mit „Calcaneusneigungswinkel 12,4°“ ließ die
+    Kette sonst den IB-Lab-Satz als „schon im Befund“ weglassen). → (Text ohne ⚠-Zeilen, [(Titel, Zeile davor, Zeile)])"""
+    rest, weg, titel = [], [], None
+    for z in text.split("\n"):
+        s = z.strip()
+        if s.startswith("## ") and s[3:].strip().rstrip(":").lower() not in _ABSCHNITTE:
+            titel = s[3:].strip()
+        if s.startswith("⚠"):
+            weg.append((titel, next((r for r in reversed(rest) if r.strip()), None), z))
+            continue
+        rest.append(z)
+    return "\n".join(rest), weg
+
+
+def _pruef_zurueck(text, weg):
+    """Herausgenommene ⚠-Zeilen wieder hinter dieselbe Zeile im selben Abschnitt (sonst ans Ende des Befundteils)."""
+    zeilen = text.split("\n")
+    rest = {}
+    for titel, vor, z in weg:
+        if z in zeilen:
+            continue
+        start = next((i for i, x in enumerate(zeilen) if titel and x.strip() == f"## {titel}"), 0)
+        i = next((i for i in range(start, len(zeilen)) if vor is not None and zeilen[i] == vor), None)
+        if i is None:
+            rest.setdefault(titel, []).append(z)
+            continue
+        j = i + 1
+        while j < len(zeilen) and zeilen[j].startswith("⚠"):
+            j += 1
+        zeilen.insert(j, z)
+    return _pruef_einsetzen("\n".join(zeilen), rest)
+
+
 def _kein_modell(_prompt):
     raise RuntimeError("KaiScribe Kompakt: beim Öffnen kein Modellaufruf")
 
@@ -472,8 +509,9 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
                 herkunft.append((s, "pruefen"))
         report = _pruef_einsetzen(report, offen)
     if ctx is not None:
-        erg = nachbearbeiten(report, ctx)
-        report = erg.report or report
+        ohne, weg = _pruef_heraus(report)
+        erg = nachbearbeiten(ohne, ctx)
+        report = _pruef_zurueck(erg.report or ohne, weg)
         v.ibl = erg.ibl
         if erg.ibl is not None:
             herkunft += [(z, "ibl") for z in erg.ibl.zeilen]

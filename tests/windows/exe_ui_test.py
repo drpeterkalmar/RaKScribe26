@@ -743,7 +743,8 @@ def fall_g():
     (appdata / "KaiScribe" / "kaiscribe-praxis-key.json").write_text(json.dumps(dummy_key()), encoding="utf-8")
     ordner = work / "localappdata" / "RaKScribe"   # Austausch mit der Brücke bleibt %LOCALAPPDATA%\RaKScribe
     ordner.mkdir(parents=True)
-    umg = {"APPDATA": str(appdata), "LOCALAPPDATA": str(work / "localappdata")}
+    # kaiscribe-kompakt-n1: Bereitschaft prüft die Vollansicht (Band/grüne Bestätigung), Kompakt nur in Fall K
+    umg = {"APPDATA": str(appdata), "LOCALAPPDATA": str(work / "localappdata"), "KAISCRIBE_KOMPAKT": "aus"}
     basis = {k: v for k, v in os.environ.items() if not k.startswith("RAKSCRIBE_")}
     vbs = appdata / "KaiScribe" / bereitschaft.STARTER
     starter_log = appdata / "KaiScribe" / bereitschaft.STARTER_LOG

@@ -105,6 +105,27 @@ check("ohne IB-Lab-Baustein: „siehe IB Lab“ → ⚠-Zeile, Zusatz „IB Lab:
       "⚠ Prüfen: Senf-Ergebnis „siehe IB Lab“" in v2.text and "⚠ Prüfen: IB Lab: FROG Digitus quintus varus rechts"
       in v2.text and "Siehe IB Lab" not in v2.text, v2.text)
 
+# ───────────── Senf-Prüfzeile nennt den IB-Lab-Messwert: IB-Lab-Satz bleibt trotzdem (Windows-UI-Test Fall K) ─────────────
+FUSSL = L("fussl", "Fuß li.", "fuß_in_2_ebenen", "links")
+FROG_LI = {"accno": "T-0101", "ziffer": 1, "modul": "frog", "name": "FROG", "modul_name": "IB Lab FROG", "version": 1,
+           "aktualisiert": "2026-10-13T18:00:00", "seiten": ["links"],
+           "befundteil": ["Calcaneusneigungswinkel links 12,4° (IB Lab FROG)."],
+           "ergebnis": ["Pes planus links (Calcaneusneigungswinkel 12,4°)."], "hinweise": [], "nicht_zugeordnet": []}
+SENF_PL = {"v": 2, "status": "fertig", "befund": "auffaellig", "zeit": "2026-12-05T09:40:00", "weitere_laufen": False,
+           "eintraege": [{"id": "f_k1", "status": "fertig", "art": "Röntgen", "untersuchung": "fussl",
+                          "titel": {"fussl": "Röntgen des linken Fußes in 2 Ebenen"}, "befund": "auffaellig", "zeilen": []}],
+           "zeilen": ["RH 44 · fussl · Befund: Abgeflachtes Längsgewölbe. Keine Fraktur, keine Osteolyse.",
+                      "RH 44 · fussl · Nebenbefund: Kleiner plantarer Fersensporn.",
+                      "⚠ Prüfen: Senf Pes planus links – FROG Calcaneusneigungswinkel 12,4°",
+                      "RH 44 · fussl · Ergebnis: Pes planus links."]}
+BS_L = I.aus_liste([FROG_LI])
+vp = K.vorschlag([FUSSL], T, senf=SENF_PL, ctx=ctx_fuer([FUSSL], BS_L), ibl_bausteine=BS_L)
+check("Senf-Prüfzeile mit „Calcaneusneigungswinkel 12,4°“ verdrängt den IB-Lab-Satz nicht (Kette sieht ⚠-Zeilen nicht)",
+      "Calcaneusneigungswinkel links 12,4° (IB Lab FROG)." in befund_teil(vp.text)
+      and befund_teil(vp.text).count("⚠ Prüfen: Senf Pes planus links") == 1
+      and vp.text.index("Nebenbefund: Kleiner plantarer Fersensporn.") < vp.text.index("⚠ Prüfen: Senf Pes planus"),
+      vp.text)
+
 # ───────────────────────────── ohne Senf: Normalgerüst wortgleich + IB Lab ─────────────────────────────
 v3 = K.vorschlag([FUSS2], T, senf=None, ctx=ctx_fuer([FUSS2]), ibl_bausteine=[])
 body = T["fuß_in_2_ebenen"]["body"].split("\n", 2)[2].strip()
