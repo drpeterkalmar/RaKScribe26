@@ -146,6 +146,8 @@ jobs:
         run: python tests/offline/test_kompakt.py
       - name: KaiScribe Kompakt – EXE-Ablauf (Kürzel, vorbefüllt, Prüfzeilen-Schutz, keine Popups, Vollansicht gemerkt)
         run: python tests/offline/test_kompakt_ui.py
+      - name: KaiScribe Kompakt am Handy – Web-Ansicht (Testfälle = EXE-Vorbefüllung, TS ≡ PY, Testmodus, kaiscribe-kompakt-handy-n1)
+        run: python tests/offline/test_kompakt_web.py
       - name: Senf + auffällige IB-Lab-Sätze ins SpeechMagic-Fenster (nur kp, einmal je Nr., nie während Aufnahme, Cursor/Zwischenablage zurück, SENF-Warnung)
         run: python tests/offline/test_sm_einfuegen.py
       - name: Senf mit Untersuchung als kleiner Titel (SpeechMagic + Senf-Feld, eine Gliederung, Übernehmen ohne Doppelung)

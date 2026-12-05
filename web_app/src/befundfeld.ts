@@ -83,12 +83,12 @@ export function bloecke(report: string): Block[] {
   return out;
 }
 
-const regionen = (text: string): Set<string> => {
+export const regionen = (text: string): Set<string> => {
   const t = (text || '').toLowerCase();
   return new Set([...REGIONEN, ...REGIONEN_OHNE_SEITE].filter(([, pat]) => new RegExp(`(?<![\\p{L}\\d_])(?:${pat})`, 'u').test(t)).map(([k]) => k));
 };
 const zeilenOffset = (zeilen: string[], i: number): number => zeilen.slice(0, i).reduce((s, z) => s + z.length + 1, 0);
-const letzteInhaltszeile = (zeilen: string[], a: number, e: number): number | null => {
+export const letzteInhaltszeile = (zeilen: string[], a: number, e: number): number | null => {
   for (let i = Math.min(e, zeilen.length) - 1; i >= a; i--) if (zeilen[i].trim()) return i;
   return null;
 };

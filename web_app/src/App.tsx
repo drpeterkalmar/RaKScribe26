@@ -27,6 +27,9 @@ import { correctTranscriptionWithGemini, testGeminiAPI } from './gemini.ts';
 import { befundAusDiktat, befundUmbauen, nurTextAusDiktat, type PipelineKontext } from './pipeline.ts';
 import { einfuegen, markdownOffset } from './einfuegen.ts';
 import { ergaenzen, modus, eolAktion, pauseFuegtEin, type Modus } from './befundfeld.ts';
+// kaiscribe-kompakt-handy-n1 (Peter 05.12.2026): Kompaktansicht als Testumgebung fürs Handy (?ansicht=kompakt)
+import Kompakt from './Kompakt.tsx';
+import { ansichtWaehlen, ANSICHT_SPEICHER, type Ansicht } from './kompakt.ts';
 // v3.18.9 (Peter 12.11.): Cursor im Befund beim Record → wörtliche Ergänzung dort (wie RaKScribe.py ERGAENZUNG)
 const ERGAENZUNG = 'Ergänzung an Cursor-Stelle';
 // kaiscribe-ergaenzung-ohne-ins-n1 (Peter 26.11.2026): jede Pause fügt den Abschnitt sofort rechts ein (ohne INS),
@@ -286,6 +289,12 @@ export default function App() {
   // v3.5.0 (Peter 07.10.): Befund bearbeitbar; Diktat an der Cursor-Stelle einfügen bzw. Markierung überschreiben
   const structuredReportRef = useLatest(structuredReport);
   const reportEditorRef = useRef<HTMLTextAreaElement>(null);
+  // kaiscribe-kompakt-handy-n1: Ansicht aus Link ?ansicht=kompakt|voll, sonst gemerkt (Standard: Vollansicht unverändert)
+  const [ansicht, setAnsicht] = useState<Ansicht>(() => UEBUNG_BASIS ? 'voll' : ansichtWaehlen(window.location.href, localStorage.getItem(ANSICHT_SPEICHER)));
+  const [kpOhneSchluessel, setKpOhneSchluessel] = useState<boolean>(false);
+  const [kpUmbauAn, setKpUmbauAn] = useState<boolean>(() => localStorage.getItem('kp_nach_diktat_umbauen') !== '0');
+  const kpUmbauRef = useRef<boolean>(false);
+  const kpVorStatusRef = useRef<string>('ready');
   const nummernStandRef = useRef<string | null>(null);   // kaiscribe-nummern-zeller-n1: Stand beim letzten Nummern-Lauf („wieder ≥ 2“)
   const einfuegeZielRef = useRef<[number, number] | null>(null);    // beim Start der Aufnahme gemerkte Stelle
   // ergaenzung-ohne-ins-n1: abschnittsweises Einfügen je Pause (Stand dieser Aufnahme)
@@ -1259,6 +1268,36 @@ export default function App() {
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && rueckgaengig()) e.preventDefault();
   };
 
+  // ── kaiscribe-kompakt-handy-n1: Kompaktansicht (Testumgebung fürs Handy) – gleiche Kette, nur andere Oberfläche ──
+  const ansichtSetzen = (a: Ansicht) => {
+    localStorage.setItem(ANSICHT_SPEICHER, a);
+    const u = new URL(window.location.href);
+    if (u.searchParams.has('ansicht')) { u.searchParams.set('ansicht', a); window.history.replaceState(null, '', u.toString()); }
+    setMenuOpen(false);
+    setAnsicht(a);
+  };
+  // Vorschlag eines Testfalls = KaiScribe-Stand (Ziel von „Zurück“, Basis für „Neu strukturieren“); neuer Fall = Stände neu
+  const kompaktVorschlagSetzen = (t: string, neuerFall: boolean) => {
+    if (statusRef.current !== 'ready') return;
+    if (neuerFall) { standLeeren(); setTranscript(''); }
+    feldSetzen(t);
+    standErstRef.current = standKsRef.current = t;
+    gesendetRef.current = false;
+    einfuegeZielRef.current = null;
+    einbauRef.current = null;
+    setBefundWartet(false);
+  };
+  // Runder Aufnahme-Knopf: Start/Stopp (statt SpeechMike/F10). Cursor/Markierung → dort wörtlich, sonst Ergänzung im
+  // passenden Abschnitt (danach Neu strukturieren, wenn eingeschaltet). Nie automatisch kopieren (kontrolle = true).
+  const kompaktAufnahme = (ziel: [number, number] | null) => {
+    if (!keysReady) { setKpOhneSchluessel(false); return; }
+    if (status === 'recording' || status === 'paused') { void stopRecording(true); return; }
+    if (status !== 'ready') return;
+    einfuegeZielRef.current = ziel && structuredReportRef.current.trim() ? ziel : null;
+    kpUmbauRef.current = !einfuegeZielRef.current && !!structuredReportRef.current.trim();
+    void startRecording();
+  };
+
   // Refs to avoid stale closures in global keyboard event listeners (Umbau Schritt 19: useLatest)
   // ── kaiscribe-uebung-n1: Übungsmodus ──
   const ueDienstRef = useRef<UebungDienst | null>(UEBUNG_BASIS ? (() => {
@@ -1536,9 +1575,91 @@ export default function App() {
   }, []);
 
 
+  const befundUmbauenKnopfRef = useLatest(befundUmbauenKnopf);
+  // kaiscribe-kompakt-handy-n1: nach einer Ergänzung ohne Cursor automatisch „Neu strukturieren“ (wie EXE _kp_auto_umbau)
+  useEffect(() => {
+    const vor = kpVorStatusRef.current;
+    kpVorStatusRef.current = status;
+    if (ansicht !== 'kompakt' || status !== 'ready' || vor !== 'processing' || !kpUmbauRef.current) return;
+    kpUmbauRef.current = false;
+    if (kpUmbauAn) window.setTimeout(() => { void befundUmbauenKnopfRef.current(); }, 400);
+  }, [status, ansicht, kpUmbauAn]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // iPhone zoomt beim Antippen kleiner Eingabefelder hinein – nur in der Kompaktansicht abschalten
+  useEffect(() => {
+    const m = document.querySelector('meta[name="viewport"]');
+    if (!m) return;
+    const alt = m.getAttribute('content') || '';
+    if (ansicht === 'kompakt') m.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
+    document.documentElement.classList.toggle('kp-modus', ansicht === 'kompakt');
+    return () => { m.setAttribute('content', alt); };
+  }, [ansicht]);
+
   // ── v3.0 Render ────────────────────────────────────────────────────────────
   const stateLabel = !keysReady ? 'Gesperrt' : status === 'recording' ? 'Aufnahme' : status === 'paused' ? 'Pause' : status === 'processing' ? 'Verarbeitung' : status === 'copied' ? 'Kopiert' : 'Bereit';
   const partialKey = !keysReady && (!!vertexApiKey || !!sttKeyJson);
+
+  // Key-Gate: App gesperrt, bis der Praxis-Schlüssel geladen ist (Kompakt: Testfälle auch ohne Schlüssel ansehbar)
+  const schluesselGate = !keysReady && !(ansicht === 'kompakt' && kpOhneSchluessel) && (
+        <div className="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+          <div className="gate-card">
+            <h1 id="gate-title">Praxis-Schlüssel laden</h1>
+            <p className="gate-text">KaiScribe ist gesperrt, bis der Schlüssel geladen ist.</p>
+            <div className="gate-drop">
+              <KeyRound size={26} />
+              <span><strong>Praxis-Schlüssel</strong> (praxis-key.json) hierher ziehen</span>
+              <small>aus dem Praxis-Drive</small>
+            </div>
+            <label className="btn btn-primary btn-wide">
+              <FileKey size={18} /> Schlüssel-Datei wählen
+              <input ref={keyFileRef} type="file" className="visually-hidden" onChange={handleKeyFile} />
+            </label>
+            <button className="btn btn-ghost btn-wide" onClick={() => setPasteOpen(true)}>
+              <KeyRound size={16} /> Schlüssel einfügen
+            </button>
+            {partialKey && !keyError && (
+              <div className="gate-note">
+                <CircleAlert size={15} /> Nur ein Teilschlüssel geladen ({vertexApiKey ? 'Spracherkennung' : 'Befund-KI'} fehlt) — bitte die kombinierte praxis-key.json laden.
+              </div>
+            )}
+            {keyError && <div className="gate-error"><CircleAlert size={15} /> {keyError}</div>}
+            {ansicht === 'kompakt' && (
+              <button className="btn btn-ghost btn-wide kp-ohne-schluessel" onClick={() => setKpOhneSchluessel(true)}>
+                Testfälle ohne Schlüssel ansehen (Diktat gesperrt)
+              </button>)}
+            <p className="gate-foot">Einmal laden genügt — der Schlüssel bleibt in diesem Browser gespeichert.<br />iPhone: im Dateidialog „Durchsuchen → Google Drive“.</p>
+          </div>
+        </div>);
+  // Schlüssel einfügen
+  const schluesselEinfuegen = pasteOpen && (
+        <div className="gate gate-top" role="dialog" aria-modal="true" onMouseDown={e => { if (e.target === e.currentTarget) setPasteOpen(false); }}>
+          <div className="gate-card">
+            <button className="icon-button gate-close" onClick={() => setPasteOpen(false)} aria-label="Schließen"><X size={18} /></button>
+            <h1>Schlüssel einfügen</h1>
+            <p className="gate-text">Inhalt der praxis-key.json (oder Base64 / AQ.-Key) einfügen.</p>
+            <textarea className="paste-area" value={pasteValue} onChange={e => setPasteValue(e.target.value)} placeholder='{"vertex_api_key": …, "stt": {…}}' autoFocus />
+            {keyError && <div className="gate-error"><CircleAlert size={15} /> {keyError}</div>}
+            <button className="btn btn-primary btn-wide" disabled={!pasteValue.trim()} onClick={() => applyKeyText(pasteValue)}>
+              <Check size={16} /> Übernehmen
+            </button>
+          </div>
+        </div>);
+
+  if (ansicht === 'kompakt') {
+    return (
+      <div className="app app-kompakt">
+        <Kompakt version={APP_VERSION} keysReady={keysReady} status={status} statusText={statusText}
+          text={structuredReport} tippen={setStructuredReport} editorRef={reportEditorRef} pegelRef={levelBarRef}
+          vorschlagSetzen={kompaktVorschlagSetzen} feldSetzen={t => feldSetzen(t)}
+          aufnahme={kompaktAufnahme} umbauen={() => void befundUmbauenKnopf()} zurueck={befundZuruecksetzen}
+          leeren={befundLeeren} rueckgaengig={rueckgaengig} kopieren={t => copyTextToClipboard(t, false)}
+          vollansicht={() => ansichtSetzen('voll')}
+          schluessel={() => { if (keysReady) setPasteOpen(true); else setKpOhneSchluessel(false); }}
+          umbauNachDiktat={kpUmbauAn} setUmbauNachDiktat={an => { localStorage.setItem('kp_nach_diktat_umbauen', an ? '1' : '0'); setKpUmbauAn(an); }} />
+        {schluesselGate}
+        {schluesselEinfuegen}
+      </div>
+    );
+  }
 
   return (
     <div className={`app ${keysReady ? '' : 'is-locked'} ${UEBUNG_BASIS ? 'is-uebung' : ''}`}>
@@ -1630,6 +1751,11 @@ export default function App() {
                   }} />
                   Diktat in den Befund: Satzanfang groß
                 </label>
+                {!UEBUNG_BASIS && (
+                  <button className="menu-item" role="menuitem" onClick={() => ansichtSetzen('kompakt')}
+                    title="KaiScribe Kompakt zum Ausprobieren am Handy – synthetische Testfälle, nichts geht ins CAS">
+                    <Sparkles size={16} /> Kompaktansicht (Handy-Test)
+                  </button>)}
                 <div className="menu-sep" />
                 <a className="menu-item" role="menuitem" href={EXE_DOWNLOAD} target="_blank" rel="noopener noreferrer">
                   <Download size={16} /> Windows-App herunterladen
@@ -1833,34 +1959,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Key-Gate: App gesperrt, bis der Praxis-Schlüssel geladen ist */}
-      {!keysReady && (
-        <div className="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-          <div className="gate-card">
-            <h1 id="gate-title">Praxis-Schlüssel laden</h1>
-            <p className="gate-text">KaiScribe ist gesperrt, bis der Schlüssel geladen ist.</p>
-            <div className="gate-drop">
-              <KeyRound size={26} />
-              <span><strong>Praxis-Schlüssel</strong> (praxis-key.json) hierher ziehen</span>
-              <small>aus dem Praxis-Drive</small>
-            </div>
-            <label className="btn btn-primary btn-wide">
-              <FileKey size={18} /> Schlüssel-Datei wählen
-              <input ref={keyFileRef} type="file" className="visually-hidden" onChange={handleKeyFile} />
-            </label>
-            <button className="btn btn-ghost btn-wide" onClick={() => setPasteOpen(true)}>
-              <KeyRound size={16} /> Schlüssel einfügen
-            </button>
-            {partialKey && !keyError && (
-              <div className="gate-note">
-                <CircleAlert size={15} /> Nur ein Teilschlüssel geladen ({vertexApiKey ? 'Spracherkennung' : 'Befund-KI'} fehlt) — bitte die kombinierte praxis-key.json laden.
-              </div>
-            )}
-            {keyError && <div className="gate-error"><CircleAlert size={15} /> {keyError}</div>}
-            <p className="gate-foot">Einmal laden genügt — der Schlüssel bleibt in diesem Browser gespeichert.<br />iPhone: im Dateidialog „Durchsuchen → Google Drive“.</p>
-          </div>
-        </div>
-      )}
+      {schluesselGate}
 
       {/* Übung: Anmeldung je Kürzel */}
       {UEBUNG_BASIS && keysReady && !ueAngemeldet && (
@@ -1949,21 +2048,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Schlüssel einfügen */}
-      {pasteOpen && (
-        <div className="gate gate-top" role="dialog" aria-modal="true" onMouseDown={e => { if (e.target === e.currentTarget) setPasteOpen(false); }}>
-          <div className="gate-card">
-            <button className="icon-button gate-close" onClick={() => setPasteOpen(false)} aria-label="Schließen"><X size={18} /></button>
-            <h1>Schlüssel einfügen</h1>
-            <p className="gate-text">Inhalt der praxis-key.json (oder Base64 / AQ.-Key) einfügen.</p>
-            <textarea className="paste-area" value={pasteValue} onChange={e => setPasteValue(e.target.value)} placeholder='{"vertex_api_key": …, "stt": {…}}' autoFocus />
-            {keyError && <div className="gate-error"><CircleAlert size={15} /> {keyError}</div>}
-            <button className="btn btn-primary btn-wide" disabled={!pasteValue.trim()} onClick={() => applyKeyText(pasteValue)}>
-              <Check size={16} /> Übernehmen
-            </button>
-          </div>
-        </div>
-      )}
+      {schluesselEinfuegen}
 
       {/* Drag-Overlay */}
       {dragActive && (
