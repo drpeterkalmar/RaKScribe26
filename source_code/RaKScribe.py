@@ -5501,9 +5501,9 @@ class RaKScribeApp(ctk.CTk):
             self._kp_fuss_ordnen()
             try:
                 self.deiconify()
-            except Exception:
-                pass
-            self.wait_variable(var)
+                self.wait_variable(var)
+            except Exception:              # Fenster wird gerade geschlossen → wie „Nein“
+                log_exception("[KOMPAKT] Frage im Fenster")
         finally:
             self._kp_frage_var, self._kp_frage_text = None, ""
             self._kp_fuss_ordnen()
