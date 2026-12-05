@@ -71,7 +71,10 @@ Startprozess war schon wieder weg. Jetzt: (1) Startwache als eigener Thread alle
 (2) Befehlszeile eines ganz jungen Prozesses, die noch nicht lesbar war, wird nachgelesen; (3) Fenster ohne Nummer werden
 NACHTRAG_S lang weiter gegen die erfassten Startprozesse geprüft (nur solche, die VOR dem Fenster entstanden, Kürzel passt,
 noch keinem Fenster gegeben) → Log „Nummer nachträglich bestimmt“, dann normal einfügen. Erst danach „Diktatnummer unklar –
-nichts eingefügt“ (wie bisher: lieber nichts als ins falsche Diktat). Die Befehlszeile des residenten CASSpeechMagic bleibt
+nichts eingefügt (<Diagnose>)“ (wie bisher: lieber nichts als ins falsche Diktat); die Diagnose nennt den letzten erfassten
+Startprozess des Kürzels (wie lange vor dem Fenster, schon vergeben?), Startprozesse ohne lesbare Befehlszeile und den
+längsten Takt kurz vor dem Fenster – damit ein verbleibender Fall am Log erklärbar ist (am Büro-PC war er am 05.12. auch
+mit 3.33.17 nicht nachstellbar: Startprozess 103–216 ms, Fenster 0,4–0,7 s danach, jedes Mal erkannt). Die Befehlszeile des residenten CASSpeechMagic bleibt
 ausgeschlossen – sie trägt die Nummer seines ERSTEN Diktats (belegt 21.11., L1: „-n 35“ beim Diktat 036).
 Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
 test_sm_waechter_haenger.py (Teil 6: Frist, Herzschlag, Übergabe), test_sm_nummer_nachtrag.py (#699)
@@ -115,6 +118,7 @@ START_FENSTER_S = 60        # Befehlszeile gilt nur, wenn ihr Prozess so kurz vo
 STARTWACHE_EIGEN_S = 0.025  # eigener Startwache-Thread: so oft die Prozessliste (nur neue PIDs werden geöffnet)
 START_NACHLESEN_S = 3.0     # Befehlszeile eines so jungen Prozesses noch nicht lesbar/ohne -d/-n → erneut lesen
 NACHTRAG_S = 8.0            # Fenster ohne Nummer: so lange nach dem Erscheinen erneut nach seinem Startprozess suchen
+TAKT_LANG_S = 0.3           # Takte ab dieser Dauer werden gemerkt (Diagnose „Diktatnummer unklar … Takt bis n s“)
 NACHTRAG_NACH_S = 0.1       # … der Startprozess muss VOR dem Fenster entstanden sein (Uhr-Spielraum)
 TEXT_LESEN_S = 1.0          # Fenstertext nachlesen (für „steht schon da“ und das Sicherheitsnetz)
 # kaiscribe-sm-einfuegen-wiederholen-n1 (Peter 24.11.2026, CASWS08/CASWS10): SpeechMagic lädt Text/Audio des (wieder)
@@ -715,6 +719,7 @@ class Waechter:
         # „Diktatnummer unklar“; die Dauer kommt beim Schließen ins Log)
         self.unklar = {}
         self.fenster_titel = {}        # #699: hwnd → Titel jedes bekannten Diktatfensters (Titelwechsel erkennen)
+        self.takt_lang = []            # #699: (Zeit, Dauer) langer Takte (Diagnose bei „Diktatnummer unklar“)
         self.nachtrag_n = 0            # #699: Nummern, die erst nachträglich bestimmt wurden (Selbsttest/Log)
         self._starts_sperre = threading.Lock()   # #699: Startwache läuft in einem eigenen Thread
 
@@ -867,6 +872,39 @@ class Waechter:
         return (list(getattr(self.cfg, "sm_senf", SM_STANDARD) or []), list(getattr(self.cfg, "sm_ibl", SM_STANDARD) or []))
 
     def takt(self):
+        """#699: Takt mit Zeitmessung – lange Takte (≥ TAKT_LANG_S) merken, damit „Diktatnummer unklar“ im Log sagt, ob der
+        Takt beim Erscheinen des Fensters stand."""
+        t0 = time.monotonic()
+        try:
+            self._takt()
+        finally:
+            d = time.monotonic() - t0
+            if d >= TAKT_LANG_S:
+                self.takt_lang.append((self.jetzt(), d))
+                del self.takt_lang[:-20]
+
+    def _diagnose(self, benutzer, t_fenster):
+        """#699: Grund für „Diktatnummer unklar“ (ohne Patientendaten): letzter erfasster Startprozess dieses Kürzels,
+        Startprozesse ohne lesbare Befehlszeile, längster Takt kurz vor dem Fenster."""
+        with self._starts_sperre:
+            eig = [(erst, pid) for pid, (erst, p) in self.starts.items() if p and p["benutzer"] == benutzer
+                   and t_fenster - erst <= 2 * START_FENSTER_S]
+            ohne = sum(1 for erst, p in self.starts.values() if p is None and -NACHTRAG_S <= t_fenster - erst <= 10)
+        teile = []
+        if eig:
+            erst, pid = max(eig)
+            teile.append(f"letzter Startprozess ({benutzer}) {t_fenster - erst:.1f} s vor dem Fenster"
+                         + (", schon vergeben" if pid in self.vergeben else ""))
+        else:
+            teile.append(f"kein Startprozess ({benutzer}) in den {2 * START_FENSTER_S // 60} min davor erfasst")
+        if ohne:
+            teile.append(f"{ohne} ohne lesbare Befehlszeile")
+        lang = [d for t, d in self.takt_lang if -10 <= t_fenster - t <= 2]
+        if lang:
+            teile.append(f"Takt bis {max(lang):.1f} s")
+        return "; ".join(teile)
+
+    def _takt(self):
         senf_l, ibl_l = self._listen()
         if not senf_l and not ibl_l:
             return
@@ -977,7 +1015,8 @@ class Waechter:
                            f"Fenster erfasst)")
             elif jetzt - u["t"] >= NACHTRAG_S - 1e-6:
                 u["gemeldet"] = True
-                self.log(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt")
+                self.log(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt "
+                         f"({self._diagnose(u['benutzer'], u['t'])})")
 
     def _aus_uebergabe(self, hwnd, titel, senf_l, ibl_l, jetzt):
         """sm-waechter-haenger-n1: erster Takt nach einem Neustart – dasselbe Fenster (hwnd + Titel) wie beim Vorgänger →
@@ -1040,7 +1079,8 @@ class Waechter:
             if u is not None:
                 if not u.get("gemeldet"):
                     # #699: vor Ablauf der Nachfrist zu (z. B. Zwischenfenster beim Schließen) → wie bisher eine Zeile
-                    self.log(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt")
+                    self.log(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt "
+                             f"({self._diagnose(u['benutzer'], u['t'])})")
                 # sm-waechter-haenger-n1: kurz (≈ 1 s) = Zwischenfenster beim Schließen; lang = echtes Diktat ohne Nummer
                 self.log(f"[SM] SpeechMagic-Fenster ({u['benutzer']}) ohne Diktatnummer wieder zu nach "
                          f"{self.jetzt() - u['t']:.0f} s")

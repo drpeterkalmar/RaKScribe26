@@ -12,7 +12,7 @@ Geprüft mit Attrappen:
   6. Fenster zu vor Ablauf der Nachfrist → wie bisher „unklar“ + „ohne Diktatnummer wieder zu nach n s“.
   7. Thread: Startwache läuft weiter, während der Takt blockiert.
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_sm_nummer_nachtrag.py"""
-import os, pathlib, sys, tempfile, threading, time, types
+import os, pathlib, re, sys, tempfile, threading, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "source_code"))
@@ -201,6 +201,8 @@ check("4. ohne Startprozess: innerhalb der Nachfrist noch keine „unklar“-Zei
 takte(w, uhr, 40)
 check("… danach genau EINE „Diktatnummer unklar – nichts eingefügt“, nichts eingefügt",
       sum("Diktatnummer unklar – nichts eingefügt" in l for l in logs) == 1 and api.einfuege == [], logs)
+check("… Diagnose in derselben Zeile: kein Startprozess erfasst (ohne Patientendaten)",
+      any("Diktatnummer unklar – nichts eingefügt (kein Startprozess (rg) in den 2 min davor erfasst)" in l for l in logs), logs)
 api.wins = []
 takte(w, uhr, 1)
 check("… beim Schließen die Dauer (lang = echtes Diktat ohne Nummer), keine zweite „unklar“-Zeile",
@@ -239,6 +241,8 @@ takte(w, uhr, 30)
 check("5c. vergebener Startprozess (Diktat 1) nie für Diktat 2 → unklar, Senf eins nur einmal, zwei nie",
       not drin(api, "zwei") and sum(("TESTSENF eins" in t) for _, t in api.einfuege) == 1
       and sum("Diktatnummer unklar" in l for l in logs) == 1, logs)
+check("… Diagnose: letzter Startprozess (rg) schon vergeben",
+      any("Diktatnummer unklar" in l and "letzter Startprozess (rg)" in l and "schon vergeben" in l for l in logs), logs)
 
 # 5d. residenter Prozess frisch für Diktat 1 gestartet, Fenster beim Start des Wächters schon offen → seine
 #     Befehlszeile (Diktat 1) nie für das nächste Diktat innerhalb von START_FENSTER_S
@@ -279,6 +283,26 @@ check("5f. Titelwechsel während der Nachfrist → Diktat 2 erkannt (Senf zwei),
       drin(api, "zwei") and not drin(api, "eins") and any(NR2 in l and "erkannt" in l and "nachträglich" not in l
                                                            for l in logs)
       and any("ohne Diktatnummer wieder zu" in l for l in logs), logs)
+
+# 5g. Diagnose „Takt stand“: der Takt, in dem das Fenster erscheint, dauert lange (SendMessageTimeout an SpeechMagic)
+class Langsam(Api):
+    langsam = False
+
+    def fenster(self):
+        if self.langsam:
+            self.langsam = False
+            time.sleep(0.35)
+        return super().fenster()
+
+
+w, api, uhr, logs = neu()
+w.api = api2 = Langsam(uhr)
+api2.procs = api.procs
+zeige(api2, T2)
+api2.langsam = True
+takte(w, uhr, 30)
+check("5g. Diagnose nennt den langen Takt beim Erscheinen des Fensters",
+      any("Diktatnummer unklar" in l and re.search(r"Takt bis 0\.[3-9] s", l) for l in logs), logs)
 
 # 6. Fenster zu vor Ablauf der Nachfrist (Zwischenfenster ~1 s) → wie bisher
 w, api, uhr, logs = neu()
