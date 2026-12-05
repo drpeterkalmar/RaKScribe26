@@ -294,7 +294,14 @@ export default function App() {
   const [kpOhneSchluessel, setKpOhneSchluessel] = useState<boolean>(false);
   const [kpUmbauAn, setKpUmbauAn] = useState<boolean>(() => localStorage.getItem('kp_nach_diktat_umbauen') !== '0');
   const kpUmbauRef = useRef<boolean>(false);
+  const kpVorTextRef = useRef<string>('');
   const kpVorStatusRef = useRef<string>('ready');
+  const ansichtRef = useLatest(ansicht);
+  // Kompakt: keine Popups – Meldung in die Fußleiste (Statuszeile), Vollansicht wie bisher (alert)
+  const hinweis = (meldung: string, kurz?: string) => {
+    if (ansichtRef.current === 'kompakt') setStatusText('⚠ ' + (kurz ?? meldung).replace(/\s+/g, ' ').trim());
+    else alert(meldung);
+  };
   const nummernStandRef = useRef<string | null>(null);   // kaiscribe-nummern-zeller-n1: Stand beim letzten Nummern-Lauf („wieder ≥ 2“)
   const einfuegeZielRef = useRef<[number, number] | null>(null);    // beim Start der Aufnahme gemerkte Stelle
   // ergaenzung-ohne-ins-n1: abschnittsweises Einfügen je Pause (Stand dieser Aufnahme)
@@ -668,7 +675,7 @@ export default function App() {
         ergEolRef.current = false;
       }
       : () => { setStatus('ready'); setStatusText('Bereit'); }),
-    fehler: (meldung: string) => { setStatus('ready'); setStatusText('Fehler bei der Verarbeitung.'); alert(meldung); },
+    fehler: (meldung: string) => { setStatus('ready'); setStatusText('Fehler bei der Verarbeitung.'); hinweis(meldung); },
     kopieren: kontrolle ? () => undefined : async (report: string) => {
       if (ohneKiRef.current) return false;   // ohne-gemini-n1: unformatiertes Diktat nie automatisch weiter
       const ok = await copyTextToClipboard(report);
@@ -751,7 +758,7 @@ export default function App() {
   const startRecording = async (basis = '') => {
     try {
       if (!vertexApiKey) {
-        alert("Fehler: Bitte tragen Sie Ihren Vertex AI API-Key in den Einstellungen ein!");
+        hinweis("Fehler: Bitte tragen Sie Ihren Vertex AI API-Key in den Einstellungen ein!", 'Schlüssel fehlt – ⋯ → Schlüssel einfügen');
         setStatusText("Fehler: Vertex API-Key fehlt");
         setStatus('ready');
         return;
@@ -769,7 +776,8 @@ export default function App() {
           setKeyPruefung({ key: vertexApiKey, stand: 'fehler', meldung: fehlermeldung(verifyErr) });
           setStatus('ready');
           setStatusText('API-Key ungültig');
-          alert("Fehler bei der Key-Verifikation:\n\n" + fehlermeldung(verifyErr) + "\n\nBitte überprüfen Sie Ihren API-Key in den Einstellungen.");
+          hinweis("Fehler bei der Key-Verifikation:\n\n" + fehlermeldung(verifyErr) + "\n\nBitte überprüfen Sie Ihren API-Key in den Einstellungen.",
+            'Schlüssel ungültig: ' + fehlermeldung(verifyErr));
           return;
         }
       }
@@ -875,7 +883,8 @@ export default function App() {
       console.error(err);
       setStatus('ready');
       setStatusText('Fehler beim Mikrofonzugriff.');
-      alert("Mikrofonzugriff verweigert oder nicht verfügbar: " + fehlermeldung(err));
+      hinweis("Mikrofonzugriff verweigert oder nicht verfügbar: " + fehlermeldung(err),
+        'Mikrofon nicht erlaubt – in Safari: aA → Website-Einstellungen → Mikrofon „Erlauben“');
     }
   };
 
@@ -1252,7 +1261,7 @@ export default function App() {
       if (!lauf.aktuell()) return;
       setStatus('ready');
       setStatusText('Restructure fehlgeschlagen.');
-      if (!istAbbruch(err)) alert('Restructure fehlgeschlagen: ' + fehlermeldung(err));
+      if (!istAbbruch(err)) hinweis('Restructure fehlgeschlagen: ' + fehlermeldung(err), 'Neu strukturieren fehlgeschlagen: ' + fehlermeldung(err));
     }
   };
   // Strg+Z im Befund (beide Ansichten): Stand vor dem letzten KaiScribe-Schritt, nochmal = wieder vor
@@ -1295,6 +1304,7 @@ export default function App() {
     if (status !== 'ready') return;
     einfuegeZielRef.current = ziel && structuredReportRef.current.trim() ? ziel : null;
     kpUmbauRef.current = !einfuegeZielRef.current && !!structuredReportRef.current.trim();
+    kpVorTextRef.current = structuredReportRef.current;
     void startRecording();
   };
 
@@ -1582,6 +1592,7 @@ export default function App() {
     kpVorStatusRef.current = status;
     if (ansicht !== 'kompakt' || status !== 'ready' || vor !== 'processing' || !kpUmbauRef.current) return;
     kpUmbauRef.current = false;
+    if (structuredReportRef.current === kpVorTextRef.current) return;   // Diktat ohne Ergebnis (Fehler, nichts erkannt)
     if (kpUmbauAn) window.setTimeout(() => { void befundUmbauenKnopfRef.current(); }, 400);
   }, [status, ansicht, kpUmbauAn]);   // eslint-disable-line react-hooks/exhaustive-deps
   // iPhone zoomt beim Antippen kleiner Eingabefelder hinein – nur in der Kompaktansicht abschalten

@@ -407,7 +407,8 @@ html.kp-modus body { color: #1F2328; }
 }
 .kp-test-balken { padding: 3px 12px; font-size: 11px; color: #8A5A00; background: #FFF4D6; border-bottom: 1px solid #F0E1B0; }
 .kp-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 10px 2px; }
-.kp-leiste-l { font-size: 12px; color: var(--kp-leise); margin: 0 2px 0 6px; }
+.kp-gruppe { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; margin-right: 6px; }
+.kp-leiste-l { font-size: 12px; color: var(--kp-leise); margin: 0 2px 0 2px; min-width: 30px; }
 .kp-leiste button {
   min-width: 30px; height: 30px; border-radius: 4px; border: 1px solid var(--kp-rand); background: var(--kp-knopf);
   color: var(--kp-text); font-size: 13px; padding: 0 6px;
@@ -423,14 +424,20 @@ html.kp-modus body { color: #1F2328; }
   white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; letter-spacing: normal; tab-size: 4;
   box-sizing: border-box; width: 100%;
 }
-.kp-hinter { position: absolute; inset: 0; color: transparent; pointer-events: none; overflow: hidden; }
-.kp-hinter .kp-pz { background: #FDE7E7; box-shadow: inset 3px 0 0 var(--kp-rot); }
-.kp-hinter .kp-h { background: #F2F6FC; }
+/* Text liegt sichtbar im Hintergrund (Farben wie die EXE: Titel blau, „##“ blass, ⚠-Zeilen rot); das Eingabefeld darüber
+   ist durchsichtig (Cursor + Markierung bleiben) – gleiche Schrift/Abstände, daher deckungsgleich */
+.kp-hinter { position: absolute; inset: 0; color: var(--kp-text); pointer-events: none; overflow: hidden; }
+.kp-hinter .kp-pz { color: var(--kp-rot); }
+.kp-hinter .kp-h-titel { color: var(--kp-titel); }
+.kp-hinter .kp-h-abschnitt { color: #3C4043; }
+.kp-hinter .kp-raute { color: #C3C8D0; }
 .kp-text {
   position: relative; display: block; border: 0; outline: none; resize: none; overflow: hidden; background: transparent;
-  color: var(--kp-text); min-height: 160px; -webkit-text-size-adjust: 100%; caret-color: var(--kp-akzent);
+  color: transparent; -webkit-text-fill-color: transparent; min-height: 160px; -webkit-text-size-adjust: 100%;
+  caret-color: var(--kp-text);
 }
-.kp-text::selection { background: #CFE0FF; }
+.kp-text::placeholder { color: var(--kp-leise); -webkit-text-fill-color: var(--kp-leise); }
+.kp-text::selection { background: rgba(31, 111, 209, .28); }
 .kp-unten {
   position: sticky; bottom: 0; z-index: 5; margin-top: auto; background: #F6F7F9; border-top: 1px solid #E1E4E8;
   padding: 4px 10px calc(8px + env(safe-area-inset-bottom));

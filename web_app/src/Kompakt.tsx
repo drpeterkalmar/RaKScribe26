@@ -195,15 +195,23 @@ export default function Kompakt(p: Props) {
       <div className="kp-test-balken">Testmodus · synthetischer Fall · nichts geht ins CAS</div>
       {fall.mammo && (
         <div className="kp-leiste" role="toolbar" aria-label="ACR und BI-RADS">
-          <span className="kp-leiste-l">ACR</span>
-          {'ABCD'.split('').map(v => <button key={v} className={werte.acr.startsWith(v) ? 'an' : ''} aria-pressed={werte.acr.startsWith(v)} onClick={() => wert('acr', v)}>{v}</button>)}
-          <span className="kp-leiste-l">BI-RADS</span>
-          {'0123456'.split('').map(v => <button key={v} className={werte.birads.startsWith(v) ? 'an' : ''} aria-pressed={werte.birads.startsWith(v)} onClick={() => wert('birads', v)}>{v}</button>)}
+          <span className="kp-gruppe"><span className="kp-leiste-l">ACR</span>
+            {'ABCD'.split('').map(v => <button key={v} className={werte.acr.startsWith(v) ? 'an' : ''} aria-pressed={werte.acr.startsWith(v)} onClick={() => wert('acr', v)}>{v}</button>)}</span>
+          <span className="kp-gruppe"><span className="kp-leiste-l">BI-RADS</span>
+            {'0123456'.split('').map(v => <button key={v} className={werte.birads.startsWith(v) ? 'an' : ''} aria-pressed={werte.birads.startsWith(v)} onClick={() => wert('birads', v)}>{v}</button>)}</span>
         </div>
       )}
       <div className={`kp-feld ${aufnahmeLaeuft ? 'kp-feld-aufnahme' : ''} ${beschaeftigt ? 'kp-feld-arbeit' : ''}`}>
         <div className="kp-hinter" ref={hinterRef} aria-hidden="true">
-          {zeilen.map((z, i) => <div key={i} className={z.trimStart().startsWith('⚠') ? 'kp-pz' : z.startsWith('## ') ? 'kp-h' : ''}>{z || '​'}</div>)}
+          {zeilen.map((z, i) => {
+            if (z.trimStart().startsWith('⚠')) return <div key={i} className="kp-pz">{z}</div>;
+            const h = /^(##\s+)(.*)$/.exec(z);
+            if (h) {
+              const abschnitt = /^(befund|ergebnis|nebenbefunde?)\s*:?$/i.test(h[2].trim());
+              return <div key={i} className={abschnitt ? 'kp-h kp-h-abschnitt' : 'kp-h kp-h-titel'}><span className="kp-raute">{h[1]}</span>{h[2]}</div>;
+            }
+            return <div key={i}>{z || '\u200b'}</div>;
+          })}
         </div>
         <textarea ref={p.editorRef} className="kp-text" value={p.text} spellCheck={false} aria-label="Befund"
           placeholder="Feld leer – Aufnahme startet einen neuen Befund"
