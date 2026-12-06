@@ -534,9 +534,10 @@ def _unklar(erg, ctx):
 def _hoerfehler(erg, ctx):
     """kaiscribe-fehlhoer-lernen-n1 (Peter 06.12.2026): unsicherer, nachts gelernter Verhörer (Fehlhör-Liste mode 'hint')
     im Diktat → nichts ersetzen, rote Prüfzeile „Möglicher Hörfehler …“ statt Raten. Sync: pipeline.ts befundAusDiktat."""
-    if erg.raw and not erg.fehler and ctx.hint_pruefung:
+    pruefung = getattr(ctx, "hint_pruefung", None)   # Test-Stubs/ältere Kontexte ohne das Feld = wie bisher
+    if erg.raw and not erg.fehler and pruefung:
         try:
-            zeilen = ctx.hint_pruefung(erg.raw) or []
+            zeilen = pruefung(erg.raw) or []
         except Exception:   # noqa: BLE001 — eine kaputte Liste darf keinen Befund verhindern
             zeilen = []
         if zeilen:
