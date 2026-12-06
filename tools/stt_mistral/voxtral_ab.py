@@ -40,13 +40,18 @@ OUT = ROOT / "docs" / "benchmarks" / "stt_mistral"
 BASIS = OUT / "chirp3_basis_20261004.json"
 SCRATCH = pathlib.Path(os.environ.get("TMPDIR", str(pathlib.Path.home() / ".hermes/cache/scratch"))) / "voxtral_ab"
 API = os.environ.get("MISTRAL_API_BASE", "https://api.mistral.ai")
-MODELL = os.environ.get("MISTRAL_STT_MODEL", "voxtral-mini-latest")
+MODELL = os.environ.get("MISTRAL_STT_MODEL", "voxtral-mini-latest")  # Standard, mit --modell a,b,c mehrere
 VW_NAME = "Mistral API KaiScribe"
 # Listenpreise (stt-quality-testing.md, mistral.ai Nov 2026): Batch 0,004 $/min, Realtime 0,008 $/min
 PREIS_USD_MIN = {"batch": 0.004, "realtime": 0.008}
+# Modellseiten docs.mistral.ai/models (06.12.2026): mini-transcribe-3 0,0035 $/min, small-transcribe-3 0,004 $/min –
+# beide „Premier Public Preview“ (Training-Opt-out gilt laut help.mistral.ai NICHT für Preview-Modelle → nie echte
+# Diktate). Unbekannte Modelle mit 0,004 $/min (Obergrenze) buchen.
+PREIS_MODELL = {"voxtral-mini-transcribe-3": 0.0035, "voxtral-small-transcribe-3": 0.004}
+PREVIEW = re.compile(r"transcribe-3|transcribe-latest")
 USD_EUR = 0.95
 LIMIT_EUR = min(5.0, float(os.environ.get("MISTRAL_TEST_LIMIT_EUR", "5")))
-BIAS_MAX = int(os.environ.get("MISTRAL_BIAS_MAX", "100"))  # Obergrenze Einträge context_bias (API-Grenze prüfen)
+BIAS_MAX = int(os.environ.get("MISTRAL_BIAS_MAX", "500"))  # context_bias: 401 Einträge live angenommen (06.12.2026)
 
 # Peters echte Minuten, Woche 17.–23.11.2026 (SKU-Bericht): Endtext 102 min, Live 125 min
 WOCHE_ENDTEXT_MIN, WOCHE_LIVE_MIN = 102, 125
@@ -172,15 +177,22 @@ def _multipart(felder, datei_feld, pfad):
     return b"".join(teile), f"multipart/form-data; boundary={grenze}"
 
 
-def voxtral(pfad, bias, key, timeout=120):
-    felder = [("model", MODELL), ("language", "de")] + [("context_bias", b) for b in bias]
+def voxtral(pfad, bias, key, timeout=180, modell=None):
+    felder = [("model", modell or MODELL), ("language", "de")] + [("context_bias", b) for b in bias]
     body, ct = _multipart(felder, "file", pfad)
-    req = urllib.request.Request(f"{API}/v1/audio/transcriptions", data=body,
-                                 headers={"Authorization": f"Bearer {key}", "Content-Type": ct})
-    t0 = time.time()
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        d = json.loads(r.read())
-    return d.get("text", "").strip(), round(time.time() - t0, 2), d.get("usage", {})
+    for versuch in range(5):
+        req = urllib.request.Request(f"{API}/v1/audio/transcriptions", data=body,
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": ct})
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                d = json.loads(r.read())
+            return d.get("text", "").strip(), round(time.time() - t0, 2), d.get("usage", {})
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and versuch < 4:
+                time.sleep(5 * (versuch + 1))
+                continue
+            raise
 
 
 def modelle(key):
@@ -198,17 +210,17 @@ class Kostenbuch:
         if pfad.exists():
             self.eur = sum(json.loads(z)["eur"] for z in pfad.read_text().splitlines() if z.strip())
 
-    def vorab(self, minuten, art="batch"):
-        eur = minuten * PREIS_USD_MIN[art] * USD_EUR
+    def vorab(self, minuten, art="batch", modell=None):
+        eur = minuten * max(PREIS_MODELL.get(modell or MODELL, 0), PREIS_USD_MIN[art]) * USD_EUR
         if self.eur + eur > LIMIT_EUR:
             raise SystemExit(f"Mistral-Testdeckel {LIMIT_EUR} € erreicht ({self.eur:.3f} € gebucht) – Abbruch.")
         return eur
 
-    def buche(self, datei, minuten, eur):
+    def buche(self, datei, minuten, eur, modell=None):
         self.eur += eur
         with self.pfad.open("a") as f:
             f.write(json.dumps({"zeit": datetime.datetime.now().isoformat(timespec="seconds"), "datei": datei,
-                                "modell": MODELL, "min": round(minuten, 3), "eur": round(eur, 5)}) + "\n")
+                                "modell": modell or MODELL, "min": round(minuten, 3), "eur": round(eur, 5)}) + "\n")
 
 
 # ─── Audio ────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -249,6 +261,16 @@ def listen():
     ph = json.loads((ROOT / "phrases.json").read_text(encoding="utf-8"))
     chirp, sm = ph["chirp"], [p for p in ph["chirp_sm"] if p not in ph["chirp"]]
     return {"ohne": [], "chirp85": chirp[:BIAS_MAX], "chirp+sm": (chirp + sm)[:BIAS_MAX]}, chirp + sm
+
+
+def einzelwoerter(liste):
+    """Phrasen → eindeutige Einzelwörter (Reihenfolge bleibt), für Modelle mit comma_separated-context_bias."""
+    out = []
+    for p in liste:
+        for w in re.split(r"[\s,]+", p):
+            if w and w not in out:
+                out.append(w)
+    return out[:BIAS_MAX]
 
 
 # ─── Auswertung ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -309,8 +331,17 @@ def main():
     ap.add_argument("--trocken", action="store_true")
     ap.add_argument("--nur-chirp", action="store_true")
     ap.add_argument("--echt")
+    ap.add_argument("--modell", default=MODELL, help="Komma-Liste, z. B. voxtral-mini-transcribe-3,voxtral-small-transcribe-3")
+    ap.add_argument("--varianten", default="ohne,chirp85,chirp+sm")
+    ap.add_argument("--einzelwoerter", action="store_true", help="Phrasen in Einzelwörter zerlegen (mini-2602)")
     a = ap.parse_args()
+    modelle_ = [m.strip() for m in a.modell.split(",") if m.strip()]
+    if a.echt and any(PREVIEW.search(m) for m in modelle_):
+        sys.exit("--echt nicht mit Public-Preview-Modellen (Training-Opt-out gilt dort nicht).")
     varianten, fachliste = listen()
+    varianten = {k: v for k, v in varianten.items() if k in a.varianten.split(",")}
+    if a.einzelwoerter:   # ältere Modelle (voxtral-mini-2602): context_bias nur Einzelwörter ohne Komma/Leerzeichen
+        varianten = {k: einzelwoerter(v) for k, v in varianten.items()}
     chirp = chirp_basis(fachliste)
     if a.nur_chirp:
         print(tabelle(zusammenfassen(chirp)))
@@ -323,33 +354,38 @@ def main():
     stempel = datetime.datetime.now().strftime("%Y%m%d-%H%M")
     buch = Kostenbuch(OUT / "kostenbuch.jsonl") if not a.trocken else None
     zeilen = []
+    abgelehnt = set()
     for name, wav, ref in material(a.echt):
         mi = dauer_min(wav)
-        for v, bias in varianten.items():
-            for lauf in range(min(a.laeufe, 5)):
-                if a.trocken:
-                    txt, dt = ref or "", 0.0
-                else:
-                    eur = buch.vorab(mi)
-                    try:
-                        txt, dt, _ = voxtral(wav, bias, key)
-                    except urllib.error.HTTPError as e:
-                        msg = e.read().decode(errors="replace")[:300]
-                        print(f"HTTP {e.code} {name} {v}: {msg}", file=sys.stderr)
-                        if v != "ohne" and e.code in (400, 422):
-                            txt, dt = None, None  # Liste vom Konto/Modell abgelehnt → Variante nicht messbar
-                        else:
-                            raise
-                    buch.buche(name, mi, eur)
-                if txt is None:
-                    break
-                zeilen.append({"variante": f"voxtral {v}", "datei": name, "lauf": lauf, "dt": dt, "min": mi, "txt": txt,
-                               **bewerte(name, ref, txt, fachliste)})
+        for mod in modelle_:
+            for v, bias in varianten.items():
+                if (mod, v) in abgelehnt:
+                    continue
+                for lauf in range(min(a.laeufe, 5)):
+                    if a.trocken:
+                        txt, dt = ref or "", 0.0
+                    else:
+                        eur = buch.vorab(mi, modell=mod)
+                        try:
+                            txt, dt, _ = voxtral(wav, bias, key, modell=mod)
+                        except urllib.error.HTTPError as e:
+                            msg = e.read().decode(errors="replace")[:300]
+                            print(f"HTTP {e.code} {name} {mod} {v}: {msg}", file=sys.stderr)
+                            if v != "ohne" and e.code in (400, 422):
+                                txt, dt = None, None  # Liste vom Konto/Modell abgelehnt → Variante nicht messbar
+                                abgelehnt.add((mod, v))
+                            else:
+                                raise
+                        buch.buche(name, mi, eur, modell=mod)
+                    if txt is None:
+                        break
+                    zeilen.append({"variante": f"{mod.replace('voxtral-', '')} {v}", "datei": name, "lauf": lauf,
+                                   "dt": dt, "min": mi, "txt": txt, **bewerte(name, ref, txt, fachliste)})
     pub = {r["file"] for r in json.loads(BASIS.read_text(encoding="utf-8"))["laeufe"]}
     vgl = zusammenfassen(chirp + [z for z in zeilen if z["datei"] in pub])
     syn = zusammenfassen([z for z in zeilen if z["datei"] not in pub])
     ziel = OUT / f"voxtral_{'trocken' if a.trocken else stempel}.json"
-    ziel.write_text(json.dumps({"modell": MODELL, "zeilen": zeilen, "vergleich_public": vgl, "synthetik": syn,
+    ziel.write_text(json.dumps({"modelle": modelle_, "zeilen": zeilen, "vergleich_public": vgl, "synthetik": syn,
                                 "kosten_monat": kosten_monat(), "test_eur": round(buch.eur, 4) if buch else 0},
                                ensure_ascii=False, indent=1), encoding="utf-8")
     print("## 6 Sprachnachricht-Diktate (chirp_3 aus Altwerten)\n" + tabelle(vgl))

@@ -1,0 +1,3379 @@
+{
+ "modelle": [
+  "voxtral-small-transcribe-3"
+ ],
+ "zeilen": [
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 0,
+   "dt": 3.04,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie beidseits, thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BI-RADS 2.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 1,
+   "dt": 1.5,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie: Beidseits thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BI-RADS 2.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 2,
+   "dt": 3.13,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie beidseits, thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BI-RADS 2.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 0,
+   "dt": 0.94,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie beidseits, thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BI-RADS 2.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 1,
+   "dt": 1.82,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie beidseits, thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BI-RADS 2.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 2,
+   "dt": 1.22,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie: Beidseits thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BI-RADS 2.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 0,
+   "dt": 1.12,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie beidseits, thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BIRADS 2.",
+   "wer": 7.1,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 1,
+   "dt": 1.23,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie beidseits, thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BIRADS 2.",
+   "wer": 7.1,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 2,
+   "dt": 1.45,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonographie beidseits, thrombosierte Hautvenen links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, BIRADS 2.",
+   "wer": 7.1,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 0,
+   "dt": 1.22,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 10.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 1,
+   "dt": 0.95,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 10.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 2,
+   "dt": 1.17,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 10.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 0,
+   "dt": 1.27,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der lange Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 15.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 1,
+   "dt": 65.68,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der lange Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 15.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 2,
+   "dt": 1.15,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der lange Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 15.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 0,
+   "dt": 1.1,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonographie des linken Schultergelenkes. Tenosynovitis der lange Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 10.0,
+   "termini": [
+    7,
+    7
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 1,
+   "dt": 29.73,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonographie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 5.0,
+   "termini": [
+    7,
+    7
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 2,
+   "dt": 0.98,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonographie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 5.0,
+   "termini": [
+    7,
+    7
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 0,
+   "dt": 1.77,
+   "min": 0.4958916666666667,
+   "txt": "BWS, Röntgen, Flachbogen, rechtskonvexe Skoliose. Der laterale Kopfwinkel beträgt 9,5 Grad. Gemessen an der Oberkante TH4 gegenüber Oberkante TH8. Multisegmentale. Schmorsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 11.1,
+   "termini": [
+    8,
+    10
+   ],
+   "fachwort": [
+    8,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 1,
+   "dt": 1.27,
+   "min": 0.4958916666666667,
+   "txt": "BWS, Röntgen, Flachbogen, rechtskonvexe Skoliose. Der laterale Kopfwinkel beträgt 9,5 Grad. Gemessen an der Oberkante TH4 gegenüber Oberkante TH8. Multisegmentale. Schmorsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 11.1,
+   "termini": [
+    8,
+    10
+   ],
+   "fachwort": [
+    8,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 2,
+   "dt": 1.77,
+   "min": 0.4958916666666667,
+   "txt": "BWS, Röntgen, Flachbogen, rechtskonvexe Skoliose. Der laterale Kopfwinkel beträgt 9,5 Grad. Gemessen an der Oberkante TH4 gegenüber Oberkante TH8. Multisegmentale. Schmorsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 11.1,
+   "termini": [
+    8,
+    10
+   ],
+   "fachwort": [
+    8,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 0,
+   "dt": 1.75,
+   "min": 0.4958916666666667,
+   "txt": "BWS, Röntgen, flachbogig, rechtskonvex, Skoliose. Der laterale Cobb-Winkel beträgt 9,5 Grad. Gemessen an der Oberkante Th4 gegenüber Oberkante Th8. Multisegmentale. Schmorlsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 2.8,
+   "termini": [
+    10,
+    10
+   ],
+   "fachwort": [
+    9,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 1,
+   "dt": 1.58,
+   "min": 0.4958916666666667,
+   "txt": "BWS, Röntgen, flachbogig, rechtskonvex, Skoliose. Der laterale Cobb-Winkel beträgt 9,5 Grad. Gemessen an der Oberkante Th4 gegenüber Oberkante Th8. Multisegmentale. Schmorlsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 2.8,
+   "termini": [
+    10,
+    10
+   ],
+   "fachwort": [
+    9,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 2,
+   "dt": 1.79,
+   "min": 0.4958916666666667,
+   "txt": "BWS, Röntgen, flachbogig, rechtskonvex, Skoliose. Der laterale Cobb-Winkel beträgt 9,5 Grad. Gemessen an der Oberkante Th4 gegenüber Oberkante Th8. Multisegmentale. Schmorlsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 2.8,
+   "termini": [
+    10,
+    10
+   ],
+   "fachwort": [
+    9,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 0,
+   "dt": 7.75,
+   "min": 0.4958916666666667,
+   "txt": "BWS Röntgen, Flachbogig rechtskonvexe Skoliose, der laterale Kopfwinkel beträgt 9,5 Grad, gemessen an der Oberkante Th4 gegenüber Oberkante Th8, Multisegmentale. Schmorlsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 5.6,
+   "termini": [
+    9,
+    10
+   ],
+   "fachwort": [
+    11,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 1,
+   "dt": 4.2,
+   "min": 0.4958916666666667,
+   "txt": "BWS Röntgen, Flachbogig rechtskonvexe Skoliose, der laterale Kopfwinkel beträgt 9,5 Grad, gemessen an der Oberkante Th4 gegenüber Oberkante Th8, Multisegmentale. Schmorlsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 5.6,
+   "termini": [
+    9,
+    10
+   ],
+   "fachwort": [
+    11,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 2,
+   "dt": 2.97,
+   "min": 0.4958916666666667,
+   "txt": "BWS Röntgen, Flachbogig rechtskonvexe Skoliose. Der laterale Kopfwinkel beträgt 9,5 Grad. Gemessen an der Oberkante Th4 gegenüber Oberkante Th8. Multisegmentale. Schmorlsche Impressionen mit Edgren-Vaino-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 5.6,
+   "termini": [
+    9,
+    10
+   ],
+   "fachwort": [
+    11,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test-audio.ogg",
+   "lauf": 0,
+   "dt": 9.68,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression. Punkt.",
+   "wer": 13.2,
+   "termini": [
+    8,
+    9
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test-audio.ogg",
+   "lauf": 1,
+   "dt": 2.14,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression. Punkt.",
+   "wer": 13.2,
+   "termini": [
+    8,
+    9
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test-audio.ogg",
+   "lauf": 2,
+   "dt": 2.81,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression. Punkt.",
+   "wer": 13.2,
+   "termini": [
+    8,
+    9
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test-audio.ogg",
+   "lauf": 0,
+   "dt": 1.5,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression, Punkt.",
+   "wer": 13.2,
+   "termini": [
+    8,
+    9
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test-audio.ogg",
+   "lauf": 1,
+   "dt": 1.46,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression, Punkt.",
+   "wer": 13.2,
+   "termini": [
+    8,
+    9
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test-audio.ogg",
+   "lauf": 2,
+   "dt": 6.12,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression, Punkt.",
+   "wer": 13.2,
+   "termini": [
+    8,
+    9
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test-audio.ogg",
+   "lauf": 0,
+   "dt": 2.34,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittsfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression, Punkt.",
+   "wer": 10.5,
+   "termini": [
+    9,
+    9
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test-audio.ogg",
+   "lauf": 1,
+   "dt": 1.97,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittsfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression, Punkt.",
+   "wer": 10.5,
+   "termini": [
+    9,
+    9
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test-audio.ogg",
+   "lauf": 2,
+   "dt": 1.36,
+   "min": 0.606225,
+   "txt": "Baustein Nervus ulnaris. Deutlich vergrößerte Querschnittsfläche des Nervs am Sulcus nervi ulnaris mit 15 Quadratmillimeter. Punkt. Zusätzlicher hypertropher Musculus anconeus epitrochlearis als anatomische Variante mit Kompression des Nervs am Sulcus. Punkt. Bei Ellbogenflexion, Akkravation der Kompression, Punkt.",
+   "wer": 10.5,
+   "termini": [
+    9,
+    9
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test_diktat.ogg",
+   "lauf": 0,
+   "dt": 2.57,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenk, Röntgen rechts, nicht dislozierte Fraktur der Skaphoid-Teilie, ansonsten unauffälliger Befund.",
+   "wer": 18.2,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    0,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test_diktat.ogg",
+   "lauf": 1,
+   "dt": 1.67,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenk, Röntgen rechts, nicht dislozierte Fraktur der Skaphoid-Teilie, ansonsten unauffälliger Befund.",
+   "wer": 18.2,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    0,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test_diktat.ogg",
+   "lauf": 2,
+   "dt": 0.69,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenk, Röntgen rechts, nicht dislozierte Fraktur der Skaphoid-Teilie, ansonsten unauffälliger Befund.",
+   "wer": 18.2,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    0,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test_diktat.ogg",
+   "lauf": 0,
+   "dt": 0.71,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenkröntgen rechts, nicht dislozierte Fraktur der Scaphoidtaille, ansonsten unauffälliger Befund.",
+   "wer": 18.2,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    1,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test_diktat.ogg",
+   "lauf": 1,
+   "dt": 0.76,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenkröntgen rechts, nicht dislozierte Fraktur der Scaphoidtaille, ansonsten unauffälliger Befund.",
+   "wer": 18.2,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    1,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test_diktat.ogg",
+   "lauf": 2,
+   "dt": 3.08,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenkröntgen rechts, nicht dislozierte Fraktur der Scaphoidtaille, ansonsten unauffälliger Befund.",
+   "wer": 18.2,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    1,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test_diktat.ogg",
+   "lauf": 0,
+   "dt": 1.11,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenk, Röntgen rechts, nicht dislozierte Fraktur der Scaphoidtaille, ansonsten unauffälliger Befund.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    1,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test_diktat.ogg",
+   "lauf": 1,
+   "dt": 1.44,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenk, Röntgen rechts, nicht dislozierte Fraktur der Scaphoidtaille, ansonsten unauffälliger Befund.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    1,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test_diktat.ogg",
+   "lauf": 2,
+   "dt": 1.82,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenk, Röntgen rechts, nicht dislozierte Fraktur der Scaphoidtaille, ansonsten unauffälliger Befund.",
+   "wer": 0.0,
+   "termini": [
+    6,
+    6
+   ],
+   "fachwort": [
+    1,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test_diktat2.ogg",
+   "lauf": 0,
+   "dt": 1.11,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 10.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test_diktat2.ogg",
+   "lauf": 1,
+   "dt": 1.0,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 10.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "test_diktat2.ogg",
+   "lauf": 2,
+   "dt": 1.23,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 10.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test_diktat2.ogg",
+   "lauf": 0,
+   "dt": 3.44,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der lange Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 15.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test_diktat2.ogg",
+   "lauf": 1,
+   "dt": 0.94,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der lange Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 15.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "test_diktat2.ogg",
+   "lauf": 2,
+   "dt": 0.92,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonografie des linken Schultergelenkes. Tenosynovitis der lange Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 15.0,
+   "termini": [
+    6,
+    7
+   ],
+   "fachwort": [
+    8,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test_diktat2.ogg",
+   "lauf": 0,
+   "dt": 1.19,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonographie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 5.0,
+   "termini": [
+    7,
+    7
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test_diktat2.ogg",
+   "lauf": 1,
+   "dt": 4.38,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonographie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 5.0,
+   "termini": [
+    7,
+    7
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "test_diktat2.ogg",
+   "lauf": 2,
+   "dt": 0.96,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und der Sonographie des linken Schultergelenkes. Tenosynovitis der langen Bizepssehne, Tendinopathie und Tendinosis calcarea der Supraspinatussehne mit Begleitbursitis. Ansonsten unauffällig.",
+   "wer": 5.0,
+   "termini": [
+    7,
+    7
+   ],
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_lws",
+   "lauf": 0,
+   "dt": 2.4,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige links konvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Diskopathiezeichen, ansonsten unauffällig.",
+   "wer": 22.2,
+   "fachwort": [
+    5,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_lws",
+   "lauf": 1,
+   "dt": 2.95,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige linkskonvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Diskopathiezeichen, ansonsten unauffällig.",
+   "wer": 11.1,
+   "fachwort": [
+    7,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_lws",
+   "lauf": 2,
+   "dt": 2.38,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige links konvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Diskopathiezeichen, ansonsten unauffällig.",
+   "wer": 22.2,
+   "fachwort": [
+    5,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_lws",
+   "lauf": 0,
+   "dt": 1.09,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige linkskonvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Discopathiezeichen, ansonsten unauffällig.",
+   "wer": 5.6,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_lws",
+   "lauf": 1,
+   "dt": 6.49,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige linkskonvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Discopathiezeichen, ansonsten unauffällig.",
+   "wer": 5.6,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_lws",
+   "lauf": 2,
+   "dt": 4.37,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige linkskonvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Discopathiezeichen, ansonsten unauffällig.",
+   "wer": 5.6,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_lws",
+   "lauf": 0,
+   "dt": 1.45,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, Flachbogige linkskonvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Discopathiezeichen, ansonsten unauffällig.",
+   "wer": 5.6,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_lws",
+   "lauf": 1,
+   "dt": 1.01,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, Flachbogige linkskonvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Discopathiezeichen, ansonsten unauffällig.",
+   "wer": 5.6,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_lws",
+   "lauf": 2,
+   "dt": 7.78,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, Flachbogige linkskonvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Discopathiezeichen, ansonsten unauffällig.",
+   "wer": 5.6,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_knie",
+   "lauf": 0,
+   "dt": 1.28,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_knie",
+   "lauf": 1,
+   "dt": 0.93,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_knie",
+   "lauf": 2,
+   "dt": 6.21,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_knie",
+   "lauf": 0,
+   "dt": 0.77,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_knie",
+   "lauf": 1,
+   "dt": 0.94,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_knie",
+   "lauf": 2,
+   "dt": 3.73,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_knie",
+   "lauf": 0,
+   "dt": 0.84,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_knie",
+   "lauf": 1,
+   "dt": 1.46,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_knie",
+   "lauf": 2,
+   "dt": 2.5,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Gonarthrose Grad 2 nach Kellgren und Lawrence im medialen Femorotibialkompartiment. Geringgradige Retropatellararthrose.",
+   "wer": 5.9,
+   "fachwort": [
+    6,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_fuss",
+   "lauf": 0,
+   "dt": 0.72,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibrostosen am Ansatz, Enthesiopathie. Zustand nach Arthrobrostrum.",
+   "wer": 20.0,
+   "fachwort": [
+    3,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_fuss",
+   "lauf": 1,
+   "dt": 1.08,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibrostosen am Ansatz, Enthesiopathie. Zustand nach Arthrobrostrum.",
+   "wer": 20.0,
+   "fachwort": [
+    3,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_fuss",
+   "lauf": 2,
+   "dt": 19.79,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibrostosen am Ansatz, Enthesiopathie. Zustand nach Arthrobrostrum.",
+   "wer": 20.0,
+   "fachwort": [
+    3,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_fuss",
+   "lauf": 0,
+   "dt": 1.74,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibroostosen am Ansatz, Enthesiopathie. Zustand nach Arthro-Broström.",
+   "wer": 0.0,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_fuss",
+   "lauf": 1,
+   "dt": 0.81,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibroostosen am Ansatz, Enthesiopathie. Zustand nach Arthro-Broström.",
+   "wer": 0.0,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_fuss",
+   "lauf": 2,
+   "dt": 0.84,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibroostosen am Ansatz, Enthesiopathie. Zustand nach Arthro-Broström.",
+   "wer": 0.0,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_fuss",
+   "lauf": 0,
+   "dt": 1.04,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibroostosen am Ansatz, Enthesiopathie. Zustand nach Arthro-Broström.",
+   "wer": 0.0,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_fuss",
+   "lauf": 1,
+   "dt": 6.99,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibroostosen am Ansatz, Enthesiopathie. Zustand nach Arthro-Broström.",
+   "wer": 0.0,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_fuss",
+   "lauf": 2,
+   "dt": 1.1,
+   "min": 0.16411666666666666,
+   "txt": "Sonographie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibroostosen am Ansatz, Enthesiopathie. Zustand nach Arthro-Broström.",
+   "wer": 0.0,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_hand",
+   "lauf": 0,
+   "dt": 1.81,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Skaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_hand",
+   "lauf": 1,
+   "dt": 0.78,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Skaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_hand",
+   "lauf": 2,
+   "dt": 1.32,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Skaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_hand",
+   "lauf": 0,
+   "dt": 1.64,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Scaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_hand",
+   "lauf": 1,
+   "dt": 0.96,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Scaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_hand",
+   "lauf": 2,
+   "dt": 6.58,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Scaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_hand",
+   "lauf": 0,
+   "dt": 4.79,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Scaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_hand",
+   "lauf": 1,
+   "dt": 0.94,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Scaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_hand",
+   "lauf": 2,
+   "dt": 2.86,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rhizarthrose rechts. Keine Fraktur, insbesondere keine Fraktur der Scaphoidteile. Ansonsten unauffällig.",
+   "wer": 6.2,
+   "fachwort": [
+    1,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_schulter_re",
+   "lauf": 0,
+   "dt": 1.49,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_schulter_re",
+   "lauf": 1,
+   "dt": 1.46,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_schulter_re",
+   "lauf": 2,
+   "dt": 0.97,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_schulter_re",
+   "lauf": 0,
+   "dt": 13.75,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_schulter_re",
+   "lauf": 1,
+   "dt": 3.9,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_schulter_re",
+   "lauf": 2,
+   "dt": 1.01,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_schulter_re",
+   "lauf": 0,
+   "dt": 1.22,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_schulter_re",
+   "lauf": 1,
+   "dt": 1.11,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_schulter_re",
+   "lauf": 2,
+   "dt": 1.24,
+   "min": 0.25622291666666663,
+   "txt": "Sonographie der rechten Schulter. Keine Ruptur der Supraspinatussehne. Tendinosis calcarea mit einem Kalkdepot von 12 × 4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 6.5,
+   "fachwort": [
+    8,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_mammo",
+   "lauf": 0,
+   "dt": 5.28,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Infolutionsmame, ACR Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BI-RADS 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    5,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_mammo",
+   "lauf": 1,
+   "dt": 0.9,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Infolutionsmame, ACR Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BI-RADS 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    5,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_mammo",
+   "lauf": 2,
+   "dt": 2.59,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Infolutionsmame, ACR Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BI-RADS 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    5,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_mammo",
+   "lauf": 0,
+   "dt": 2.22,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Infolutionsmame, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BI-RADS 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    5,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_mammo",
+   "lauf": 1,
+   "dt": 1.07,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Infolutionsmame, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BI-RADS 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    5,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_mammo",
+   "lauf": 2,
+   "dt": 0.85,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Infolutionsmame, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BI-RADS 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    5,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_mammo",
+   "lauf": 0,
+   "dt": 1.53,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Involutionsmammae, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BIRADS 2 beidseits.",
+   "wer": 7.4,
+   "fachwort": [
+    7,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_mammo",
+   "lauf": 1,
+   "dt": 17.15,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Involutionsmammae, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BIRADS 2 beidseits.",
+   "wer": 7.4,
+   "fachwort": [
+    7,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_mammo",
+   "lauf": 2,
+   "dt": 1.37,
+   "min": 0.24071355,
+   "txt": "Mammographie beidseits in zwei Ebenen. Involutionsmammae, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. BIRADS 2 beidseits.",
+   "wer": 7.4,
+   "fachwort": [
+    7,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_bws_li",
+   "lauf": 0,
+   "dt": 1.01,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige links konvexe Skoliose mit einem Cobb-Winkel von 14° zwischen TH6 und TH11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 8.7,
+   "fachwort": [
+    9,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_bws_li",
+   "lauf": 1,
+   "dt": 1.76,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige links konvexe Skoliose mit einem Cobb-Winkel von 14° zwischen TH6 und TH11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 8.7,
+   "fachwort": [
+    9,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_bws_li",
+   "lauf": 2,
+   "dt": 1.31,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige links konvexe Skoliose mit einem Cobb-Winkel von 14° zwischen TH6 und TH11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 8.7,
+   "fachwort": [
+    9,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_bws_li",
+   "lauf": 0,
+   "dt": 1.04,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige linkskonvexe Skoliose mit einem Cobb-Winkel von 14° zwischen Th6 und Th11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 0.0,
+   "fachwort": [
+    11,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_bws_li",
+   "lauf": 1,
+   "dt": 11.41,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige linkskonvexe Skoliose mit einem Cobb-Winkel von 14° zwischen Th6 und Th11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 0.0,
+   "fachwort": [
+    11,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_bws_li",
+   "lauf": 2,
+   "dt": 2.73,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige linkskonvexe Skoliose mit einem Cobb-Winkel von 14° zwischen Th6 und Th11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 0.0,
+   "fachwort": [
+    11,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_bws_li",
+   "lauf": 0,
+   "dt": 2.19,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige linkskonvexe Skoliose mit einem Cobb-Winkel von 14° zwischen Th6 und Th11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 0.0,
+   "fachwort": [
+    11,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_bws_li",
+   "lauf": 1,
+   "dt": 1.11,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige linkskonvexe Skoliose mit einem Cobb-Winkel von 14° zwischen Th6 und Th11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 0.0,
+   "fachwort": [
+    11,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_bws_li",
+   "lauf": 2,
+   "dt": 1.85,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige linkskonvexe Skoliose mit einem Cobb-Winkel von 14° zwischen Th6 und Th11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 0.0,
+   "fachwort": [
+    11,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_huefte",
+   "lauf": 0,
+   "dt": 3.63,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Fraktur-Nachweis. Keine periprothetische Lockerung.",
+   "wer": 15.8,
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_huefte",
+   "lauf": 1,
+   "dt": 0.85,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Fraktur-Nachweis. Keine periprothetische Lockerung.",
+   "wer": 15.8,
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_huefte",
+   "lauf": 2,
+   "dt": 1.06,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Fraktur-Nachweis. Keine periprothetische Lockerung.",
+   "wer": 15.8,
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_huefte",
+   "lauf": 0,
+   "dt": 1.84,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Fraktur-Nachweis. Keine periprothetische Lockerung.",
+   "wer": 15.8,
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_huefte",
+   "lauf": 1,
+   "dt": 0.88,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Frakturnachweis. Keine periprothetische Lockerung.",
+   "wer": 5.3,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_huefte",
+   "lauf": 2,
+   "dt": 0.83,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Fraktur-Nachweis. Keine periprothetische Lockerung.",
+   "wer": 15.8,
+   "fachwort": [
+    4,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_huefte",
+   "lauf": 0,
+   "dt": 1.05,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Frakturnachweis. Keine periprothetische Lockerung.",
+   "wer": 5.3,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_huefte",
+   "lauf": 1,
+   "dt": 1.1,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Frakturnachweis. Keine periprothetische Lockerung.",
+   "wer": 5.3,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_huefte",
+   "lauf": 2,
+   "dt": 1.25,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Frakturnachweis. Keine periprothetische Lockerung.",
+   "wer": 5.3,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_ulnaris",
+   "lauf": 0,
+   "dt": 0.9,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_ulnaris",
+   "lauf": 1,
+   "dt": 2.18,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 ohne",
+   "datei": "syn_ulnaris",
+   "lauf": 2,
+   "dt": 21.31,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_ulnaris",
+   "lauf": 0,
+   "dt": 2.82,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_ulnaris",
+   "lauf": 1,
+   "dt": 7.22,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp85",
+   "datei": "syn_ulnaris",
+   "lauf": 2,
+   "dt": 1.12,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_ulnaris",
+   "lauf": 0,
+   "dt": 1.26,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_ulnaris",
+   "lauf": 1,
+   "dt": 2.33,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "small-transcribe-3 chirp+sm",
+   "datei": "syn_ulnaris",
+   "lauf": 2,
+   "dt": 1.16,
+   "min": 0.21558333333333335,
+   "txt": "Sonographie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 Quadratmillimeter, nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinel-Zeichen negativ.",
+   "wer": 0.0,
+   "fachwort": [
+    9,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  }
+ ],
+ "vergleich_public": {
+  "chirp_3 +85 (04.10.)": {
+   "n": 18,
+   "termini": [
+    126,
+    135
+   ],
+   "fachwort": [
+    126,
+    135
+   ],
+   "zahlen": [
+    12,
+    18
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_falsch": 0,
+   "seite_n": 18,
+   "dt": 36.2,
+   "min": 6.507000000000001,
+   "wer_mittel": 5.5,
+   "s_je_min": 5.6
+  },
+  "small-transcribe-3 ohne": {
+   "n": 18,
+   "termini": [
+    117,
+    135
+   ],
+   "fachwort": [
+    111,
+    135
+   ],
+   "zahlen": [
+    18,
+    18
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_falsch": 0,
+   "seite_n": 18,
+   "dt": 38.71999999999999,
+   "min": 6.50505,
+   "wer_mittel": 10.4,
+   "s_je_min": 6.0
+  },
+  "small-transcribe-3 chirp85": {
+   "n": 18,
+   "termini": [
+    126,
+    135
+   ],
+   "fachwort": [
+    117,
+    135
+   ],
+   "zahlen": [
+    18,
+    18
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_falsch": 0,
+   "seite_n": 18,
+   "dt": 96.13000000000001,
+   "min": 6.50505,
+   "wer_mittel": 10.7,
+   "s_je_min": 14.8
+  },
+  "small-transcribe-3 chirp+sm": {
+   "n": 18,
+   "termini": [
+    132,
+    135
+   ],
+   "fachwort": [
+    129,
+    135
+   ],
+   "zahlen": [
+    18,
+    18
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_falsch": 0,
+   "seite_n": 18,
+   "dt": 67.1,
+   "min": 6.50505,
+   "wer_mittel": 5.8,
+   "s_je_min": 10.3
+  }
+ },
+ "synthetik": {
+  "small-transcribe-3 ohne": {
+   "n": 27,
+   "termini": [
+    0,
+    0
+   ],
+   "fachwort": [
+    152,
+    183
+   ],
+   "zahlen": [
+    39,
+    39
+   ],
+   "verneinung": [
+    39,
+    39
+   ],
+   "seite_falsch": 0,
+   "seite_n": 27,
+   "dt": 88.35000000000002,
+   "min": 5.70361885,
+   "wer_mittel": 11.1,
+   "s_je_min": 15.5
+  },
+  "small-transcribe-3 chirp85": {
+   "n": 27,
+   "termini": [
+    0,
+    0
+   ],
+   "fachwort": [
+    172,
+    183
+   ],
+   "zahlen": [
+    39,
+    39
+   ],
+   "verneinung": [
+    39,
+    39
+   ],
+   "seite_falsch": 0,
+   "seite_n": 27,
+   "dt": 82.64999999999999,
+   "min": 5.70361885,
+   "wer_mittel": 6.1,
+   "s_je_min": 14.5
+  },
+  "small-transcribe-3 chirp+sm": {
+   "n": 27,
+   "termini": [
+    0,
+    0
+   ],
+   "fachwort": [
+    180,
+    183
+   ],
+   "zahlen": [
+    39,
+    39
+   ],
+   "verneinung": [
+    39,
+    39
+   ],
+   "seite_falsch": 0,
+   "seite_n": 27,
+   "dt": 69.68,
+   "min": 5.70361885,
+   "wer_mittel": 4.1,
+   "s_je_min": 12.2
+  }
+ },
+ "kosten_monat": {
+  "min_endtext": 444,
+  "min_live": 544,
+  "mistral_batch_usd": 1.77,
+  "mistral_realtime_usd": 4.35
+ },
+ "test_eur": 0.2921
+}

@@ -50,5 +50,13 @@ with tempfile.TemporaryDirectory() as d:
 src = (ROOT / "tools" / "stt_mistral" / "voxtral_ab.py").read_text(encoding="utf-8")
 check("echte Diktate nur mit MISTRAL_AVV_BESTAETIGT", 'if not os.environ.get("MISTRAL_AVV_BESTAETIGT")' in src)
 check("keine Google-Aufrufe im Harness", "googleapis" not in src and "import testkosten" not in src)
+check("Einzelwörter für mini-2602 (keine Leerzeichen/Kommas, eindeutig)",
+      vx.einzelwoerter(["flachbogige Skoliose", "Skoliose", "a,b"]) == ["flachbogige", "Skoliose", "a", "b"])
+check("lange Fachwortliste (85 + 316) passt unter die Bias-Grenze", len(v["chirp+sm"]) == len(fl) <= vx.BIAS_MAX)
+check("Public-Preview-Modelle gesperrt für echte Diktate", bool(vx.PREVIEW.search("voxtral-mini-transcribe-3"))
+      and bool(vx.PREVIEW.search("voxtral-small-transcribe-3")) and not vx.PREVIEW.search("voxtral-mini-latest")
+      and "nicht mit Public-Preview-Modellen" in src)
+check("Kosten je Modell, unbekannt = Obergrenze 0,004 $/min",
+      abs(vx.Kostenbuch(pathlib.Path(tempfile.gettempdir()) / "nix_vx.jsonl").vorab(10, modell="x") - 10 * 0.004 * vx.USD_EUR) < 1e-9)
 print("FAILS:", fails)
 sys.exit(1 if fails else 0)

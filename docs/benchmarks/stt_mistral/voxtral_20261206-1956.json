@@ -1,0 +1,1155 @@
+{
+ "modelle": [
+  "voxtral-mini-latest"
+ ],
+ "zeilen": [
+  {
+   "variante": "mini-latest ohne",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 0,
+   "dt": 0.75,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonocaphil, beidseits, thombosierte Hautvenen, links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, Barrets 2.",
+   "wer": 14.3,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    3,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 1,
+   "dt": 4.08,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonocaphil, beidseits, thombosierte Hautvenen, links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, Barrets 2.",
+   "wer": 14.3,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    3,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "mamma_diktat.ogg",
+   "lauf": 2,
+   "dt": 0.92,
+   "min": 0.3018916666666666,
+   "txt": "Mammasonocaphil, beidseits, thombosierte Hautvenen, links im axillären Quadranten, auslaufend in die linke Axilla bis 18 mm Durchmesser, im Sinne eines Morbus Mondor, ansonsten beidseits unauffällig, Barrets 2.",
+   "wer": 14.3,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    3,
+    5
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 0,
+   "dt": 14.64,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und Sonografie des linken Schultergelenkes. Tenosynoritis der langen Bizepssehne, Tendenopathie und Tendenosis calcarea der Supraospinatussehne mit Begleitbursitis. Ansonsten nur noch fertig.",
+   "wer": 40.0,
+   "termini": [
+    2,
+    7
+   ],
+   "fachwort": [
+    3,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 1,
+   "dt": 1.06,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und Sonografie des linken Schultergelenkes. Tenosynoritis der langen Bizepssehne, Tendenopathie und Tendenosis calcarea der Supraospinatussehne mit Begleitbursitis. Ansonsten nur noch fertig.",
+   "wer": 40.0,
+   "termini": [
+    2,
+    7
+   ],
+   "fachwort": [
+    3,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "schulter_diktat.ogg",
+   "lauf": 2,
+   "dt": 3.33,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und Sonografie des linken Schultergelenkes. Tenosynoritis der langen Bizepssehne, Tendenopathie und Tendenosis calcarea der Supraospinatussehne mit Begleitbursitis. Ansonsten nur noch fertig.",
+   "wer": 40.0,
+   "termini": [
+    2,
+    7
+   ],
+   "fachwort": [
+    3,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 0,
+   "dt": 5.19,
+   "min": 0.4958916666666667,
+   "txt": "BWS Röntgen, flachbogenrechtskonvexe Skoliose, der laterale Kopfwinkel beträgt 9,5 Grad, gemessen an der Oberkante TH4 gegenüber Oberkante TH8, multisegmentale. Schmorsche Impressionen mit Edgren-Veno-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 16.7,
+   "termini": [
+    8,
+    10
+   ],
+   "fachwort": [
+    5,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": false
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 1,
+   "dt": 8.18,
+   "min": 0.4958916666666667,
+   "txt": "BWS Röntgen, flachbogenrechtskonvexe Skoliose, der laterale Kopfwinkel beträgt 9,5 Grad, gemessen an der Oberkante TH4 gegenüber Oberkante TH8, multisegmentale. Schmorsche Impressionen mit Edgren-Veno-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 16.7,
+   "termini": [
+    8,
+    10
+   ],
+   "fachwort": [
+    5,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": false
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test-audio-bws.ogg",
+   "lauf": 2,
+   "dt": 0.89,
+   "min": 0.4958916666666667,
+   "txt": "BWS Röntgen, flachbogenrechtskonvexe Skoliose, der laterale Kopfwinkel beträgt 9,5 Grad, gemessen an der Oberkante TH4 gegenüber Oberkante TH8, multisegmentale. Schmorsche Impressionen mit Edgren-Veno-Zeichen als Zeichen für Zustand nach Morbus Scheuermann. Ansonsten unauffällig.",
+   "wer": 16.7,
+   "termini": [
+    8,
+    10
+   ],
+   "fachwort": [
+    5,
+    12
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": false
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test-audio.ogg",
+   "lauf": 0,
+   "dt": 2.81,
+   "min": 0.606225,
+   "txt": "Paos, teni abusul naris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervulonaris mit 15 Quadratmillimeter Punkt zusätzlicher hypertrofer Musculus anconeus epitrochiaris als anatomische Variante mit Kompression des Nervs am Sulcus Punkt. Bei Ellbogenflexion, Aggravation der Kompression, Punkt.",
+   "wer": 28.9,
+   "termini": [
+    5,
+    9
+   ],
+   "fachwort": [
+    2,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test-audio.ogg",
+   "lauf": 1,
+   "dt": 2.47,
+   "min": 0.606225,
+   "txt": "Paos, teni abusul naris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervulonaris mit 15 Quadratmillimeter Punkt zusätzlicher hypertrofer Musculus anconeus epitrochiaris als anatomische Variante mit Kompression des Nervs am Sulcus Punkt. Bei Ellbogenflexion, Aggravation der Kompression, Punkt.",
+   "wer": 28.9,
+   "termini": [
+    5,
+    9
+   ],
+   "fachwort": [
+    2,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test-audio.ogg",
+   "lauf": 2,
+   "dt": 1.74,
+   "min": 0.606225,
+   "txt": "Paos, teni abusul naris. Deutlich vergrößerte Querschnittfläche des Nervs am Sulcus nervulonaris mit 15 Quadratmillimeter Punkt zusätzlicher hypertrofer Musculus anconeus epitrochiaris als anatomische Variante mit Kompression des Nervs am Sulcus Punkt. Bei Ellbogenflexion, Aggravation der Kompression, Punkt.",
+   "wer": 28.9,
+   "termini": [
+    5,
+    9
+   ],
+   "fachwort": [
+    2,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test_diktat.ogg",
+   "lauf": 0,
+   "dt": 2.3,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenkröntgen rechts, nicht dislozierte Fraktur der Skaphoid-Teilie, ansonsten unauffälliger Befund.",
+   "wer": 36.4,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    0,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test_diktat.ogg",
+   "lauf": 1,
+   "dt": 1.49,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenkröntgen rechts, nicht dislozierte Fraktur der Skaphoid-Teilie, ansonsten unauffälliger Befund.",
+   "wer": 36.4,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    0,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test_diktat.ogg",
+   "lauf": 2,
+   "dt": 1.59,
+   "min": 0.13922500000000002,
+   "txt": "Handgelenkröntgen rechts, nicht dislozierte Fraktur der Skaphoid-Teilie, ansonsten unauffälliger Befund.",
+   "wer": 36.4,
+   "termini": [
+    5,
+    6
+   ],
+   "fachwort": [
+    0,
+    1
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test_diktat2.ogg",
+   "lauf": 0,
+   "dt": 0.82,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und Sonografie des linken Schultergelenkes. Tenosynoritis der langen Bizepssehne, Tendenopathie und Tendenosis calcarea der Supraospinatussehne mit Begleitbursitis. Ansonsten nur noch fertig.",
+   "wer": 40.0,
+   "termini": [
+    2,
+    7
+   ],
+   "fachwort": [
+    3,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test_diktat2.ogg",
+   "lauf": 1,
+   "dt": 0.76,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und Sonografie des linken Schultergelenkes. Tenosynoritis der langen Bizepssehne, Tendenopathie und Tendenosis calcarea der Supraospinatussehne mit Begleitbursitis. Ansonsten nur noch fertig.",
+   "wer": 40.0,
+   "termini": [
+    2,
+    7
+   ],
+   "fachwort": [
+    3,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "test_diktat2.ogg",
+   "lauf": 2,
+   "dt": 0.69,
+   "min": 0.3125583333333333,
+   "txt": "Röntgen und Sonografie des linken Schultergelenkes. Tenosynoritis der langen Bizepssehne, Tendenopathie und Tendenosis calcarea der Supraospinatussehne mit Begleitbursitis. Ansonsten nur noch fertig.",
+   "wer": 40.0,
+   "termini": [
+    2,
+    7
+   ],
+   "fachwort": [
+    3,
+    9
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_lws",
+   "lauf": 0,
+   "dt": 4.37,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige links konvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Diskopathiezeichen, ansonsten unauffällig.",
+   "wer": 22.2,
+   "fachwort": [
+    5,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_lws",
+   "lauf": 1,
+   "dt": 1.32,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige links konvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Diskopathiezeichen, ansonsten unauffällig.",
+   "wer": 22.2,
+   "fachwort": [
+    5,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_lws",
+   "lauf": 2,
+   "dt": 0.7,
+   "min": 0.23645521666666666,
+   "txt": "Lendenwirbelsäule in zwei Ebenen, flachbogige links konvexe Skoliose, Osteochondrose L4-L5, Neoarthrosis interspinosa L3-L5, Diskopathiezeichen, ansonsten unauffällig.",
+   "wer": 22.2,
+   "fachwort": [
+    5,
+    8
+   ],
+   "zahlen": [
+    4,
+    4
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_knie",
+   "lauf": 0,
+   "dt": 0.96,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Bonartrose Grad 2 nach Kellgren und Lorenz im medialen Femoro-Tibial-Kompartiment. Geringgradige Retropatellar-Arthrose.",
+   "wer": 47.1,
+   "fachwort": [
+    2,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_knie",
+   "lauf": 1,
+   "dt": 3.61,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Bonartrose Grad 2 nach Kellgren und Lorenz im medialen Femoro-Tibial-Kompartiment. Geringgradige Retropatellar-Arthrose.",
+   "wer": 47.1,
+   "fachwort": [
+    2,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_knie",
+   "lauf": 2,
+   "dt": 0.8,
+   "min": 0.17520938333333333,
+   "txt": "Kniegelenk links in zwei Ebenen. Bonartrose Grad 2 nach Kellgren und Lorenz im medialen Femoro-Tibial-Kompartiment. Geringgradige Retropatellar-Arthrose.",
+   "wer": 47.1,
+   "fachwort": [
+    2,
+    6
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_fuss",
+   "lauf": 0,
+   "dt": 0.66,
+   "min": 0.16411666666666666,
+   "txt": "Sonografie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibrostosen am Ansatz, Enthesiopathie. Zustand nach Atrobroströmen.",
+   "wer": 26.7,
+   "fachwort": [
+    2,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_fuss",
+   "lauf": 1,
+   "dt": 0.72,
+   "min": 0.16411666666666666,
+   "txt": "Sonografie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibrostosen am Ansatz, Enthesiopathie. Zustand nach Atrobroströmen.",
+   "wer": 26.7,
+   "fachwort": [
+    2,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_fuss",
+   "lauf": 2,
+   "dt": 0.56,
+   "min": 0.16411666666666666,
+   "txt": "Sonografie der Plantarfaszie rechts. Verdickte Plantarfaszie mit Fibrostosen am Ansatz, Enthesiopathie. Zustand nach Atrobroströmen.",
+   "wer": 26.7,
+   "fachwort": [
+    2,
+    5
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    0,
+    0
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_hand",
+   "lauf": 0,
+   "dt": 0.6,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rizartrose rechts. Keine Fraktur, insbesondere keine Fraktur der Skaphoidteile. Ansonsten unauffällig.",
+   "wer": 12.5,
+   "fachwort": [
+    0,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_hand",
+   "lauf": 1,
+   "dt": 1.02,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rizartrose rechts. Keine Fraktur, insbesondere keine Fraktur der Skaphoidteile. Ansonsten unauffällig.",
+   "wer": 12.5,
+   "fachwort": [
+    0,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_hand",
+   "lauf": 2,
+   "dt": 1.93,
+   "min": 0.16329791666666665,
+   "txt": "Handgelenk rechts in zwei Ebenen. Rizartrose rechts. Keine Fraktur, insbesondere keine Fraktur der Skaphoidteile. Ansonsten unauffällig.",
+   "wer": 12.5,
+   "fachwort": [
+    0,
+    2
+   ],
+   "zahlen": [
+    0,
+    0
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_schulter_re",
+   "lauf": 0,
+   "dt": 0.96,
+   "min": 0.25622291666666663,
+   "txt": "Sonografie der rechten Schulter. Keine Ruptur der Supraspinatusene. Tendenosis calcarea mit einem Kalkdepot von 12x4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 22.6,
+   "fachwort": [
+    4,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_schulter_re",
+   "lauf": 1,
+   "dt": 0.98,
+   "min": 0.25622291666666663,
+   "txt": "Sonografie der rechten Schulter. Keine Ruptur der Supraspinatusene. Tendenosis calcarea mit einem Kalkdepot von 12x4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 22.6,
+   "fachwort": [
+    4,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_schulter_re",
+   "lauf": 2,
+   "dt": 2.87,
+   "min": 0.25622291666666663,
+   "txt": "Sonografie der rechten Schulter. Keine Ruptur der Supraspinatusene. Tendenosis calcarea mit einem Kalkdepot von 12x4 mm. Kein Erguss in der Bursa subacromialis. Die lange Bizepssehne liegt regelrecht im Sulcus.",
+   "wer": 22.6,
+   "fachwort": [
+    4,
+    8
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_mammo",
+   "lauf": 0,
+   "dt": 0.73,
+   "min": 0.24071355,
+   "txt": "Mammografie beidseits in zwei Ebenen. Infolutionsmame, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. Birats 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    4,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_mammo",
+   "lauf": 1,
+   "dt": 0.96,
+   "min": 0.24071355,
+   "txt": "Mammografie beidseits in zwei Ebenen. Infolutionsmame, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. Birats 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    4,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_mammo",
+   "lauf": 2,
+   "dt": 8.99,
+   "min": 0.24071355,
+   "txt": "Mammografie beidseits in zwei Ebenen. Infolutionsmame, ACR-Typ B, kein Herdbefund, kein suspekter Mikrokalk. Links bei 2 Uhr eine Zyste mit 8 mm Durchmesser. Birats 2 beidseits.",
+   "wer": 18.5,
+   "fachwort": [
+    4,
+    7
+   ],
+   "zahlen": [
+    2,
+    2
+   ],
+   "verneinung": [
+    2,
+    2
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_bws_li",
+   "lauf": 0,
+   "dt": 0.72,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige links konvexe Skoliose mit einem Kopfwinkel von 14° zwischen TH6 und TH11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 17.4,
+   "fachwort": [
+    8,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_bws_li",
+   "lauf": 1,
+   "dt": 0.67,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige links konvexe Skoliose mit einem Kopfwinkel von 14° zwischen TH6 und TH11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 17.4,
+   "fachwort": [
+    8,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_bws_li",
+   "lauf": 2,
+   "dt": 0.69,
+   "min": 0.24220730000000001,
+   "txt": "Brustwirbelsäule in zwei Ebenen. Flachbogige links konvexe Skoliose mit einem Kopfwinkel von 14° zwischen TH6 und TH11. Keine Wirbelkörperhöhenminderung. Multisegmentale Spondylosis deformans.",
+   "wer": 17.4,
+   "fachwort": [
+    8,
+    11
+   ],
+   "zahlen": [
+    3,
+    3
+   ],
+   "verneinung": [
+    1,
+    1
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_huefte",
+   "lauf": 0,
+   "dt": 0.82,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Frakturnachweis. Keine periprothetische Lockerung.",
+   "wer": 5.3,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_huefte",
+   "lauf": 1,
+   "dt": 2.18,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Frakturnachweis. Keine periprothetische Lockerung.",
+   "wer": 5.3,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_huefte",
+   "lauf": 2,
+   "dt": 0.67,
+   "min": 0.2074,
+   "txt": "Beckenübersicht und Hüftgelenk links axial. Coxarthrose links mit Gelenkspaltverschmälerung auf 2 mm, rechts nicht. Kein Frakturnachweis. Keine periprothetische Lockerung.",
+   "wer": 5.3,
+   "fachwort": [
+    5,
+    5
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_ulnaris",
+   "lauf": 0,
+   "dt": 0.68,
+   "min": 0.21558333333333335,
+   "txt": "Sonografie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 mm², nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinnel-Zeichen negativ.",
+   "wer": 13.6,
+   "fachwort": [
+    7,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_ulnaris",
+   "lauf": 1,
+   "dt": 0.79,
+   "min": 0.21558333333333335,
+   "txt": "Sonografie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 mm², nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinnel-Zeichen negativ.",
+   "wer": 13.6,
+   "fachwort": [
+    7,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  },
+  {
+   "variante": "mini-latest ohne",
+   "datei": "syn_ulnaris",
+   "lauf": 2,
+   "dt": 1.3,
+   "min": 0.21558333333333335,
+   "txt": "Sonografie des Nervus ulnaris links. Querschnittsfläche im Sulcus nervi ulnaris 9 mm², nicht vergrößert. Keine Luxation bei Flexion. Hoffmann-Tinnel-Zeichen negativ.",
+   "wer": 13.6,
+   "fachwort": [
+    7,
+    9
+   ],
+   "zahlen": [
+    1,
+    1
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_ok": true
+  }
+ ],
+ "vergleich_public": {
+  "chirp_3 +85 (04.10.)": {
+   "n": 18,
+   "termini": [
+    126,
+    135
+   ],
+   "fachwort": [
+    126,
+    135
+   ],
+   "zahlen": [
+    12,
+    18
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_falsch": 0,
+   "seite_n": 18,
+   "dt": 36.2,
+   "min": 6.507000000000001,
+   "wer_mittel": 5.5,
+   "s_je_min": 5.6
+  },
+  "mini-latest ohne": {
+   "n": 18,
+   "termini": [
+    81,
+    135
+   ],
+   "fachwort": [
+    48,
+    135
+   ],
+   "zahlen": [
+    18,
+    18
+   ],
+   "verneinung": [
+    3,
+    3
+   ],
+   "seite_falsch": 3,
+   "seite_n": 18,
+   "dt": 53.71000000000001,
+   "min": 6.50505,
+   "wer_mittel": 29.4,
+   "s_je_min": 8.3
+  }
+ },
+ "synthetik": {
+  "mini-latest ohne": {
+   "n": 27,
+   "termini": [
+    0,
+    0
+   ],
+   "fachwort": [
+    111,
+    183
+   ],
+   "zahlen": [
+    39,
+    39
+   ],
+   "verneinung": [
+    39,
+    39
+   ],
+   "seite_falsch": 0,
+   "seite_n": 27,
+   "dt": 41.260000000000005,
+   "min": 5.70361885,
+   "wer_mittel": 20.7,
+   "s_je_min": 7.2
+  }
+ },
+ "kosten_monat": {
+  "min_endtext": 444,
+  "min_live": 544,
+  "mistral_batch_usd": 1.77,
+  "mistral_realtime_usd": 4.35
+ },
+ "test_eur": 0.3408
+}
