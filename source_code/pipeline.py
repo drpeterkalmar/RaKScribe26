@@ -60,6 +60,7 @@ class Kontext:
     llm: Callable[[str], str]                    # Gen-Prompt → Rohbefund (Gemini/OpenAI); wirft bei Fehler
     misheard: Optional[Callable[[str], str]] = None   # deterministische Fehlhör-Korrektur (mode 'auto')
     hinweise: str = ""                           # <stt_hinweise> (Fehlhör-Liste, mode 'llm')
+    hint_pruefung: Optional[Callable[[str], list]] = None  # kaiscribe-fehlhoer-lernen-n1: mode 'hint' → rote Prüfzeilen
     beispiele: Optional[Callable[[str], str]] = None  # RAG-Beispiele je Segment (Standard aus)
     log: Callable[..., Any] = print
     ausnahme_log: Optional[Callable[[str], Any]] = None  # wird IM except-Block gerufen (Traceback)
@@ -511,6 +512,7 @@ def _pruefen(erg, ctx):
     kaiscribe-dexa-doppelt-rh60-n1: vorher Sätze mit unbefülltem Platzhalter ([Wert_LWS] …) raus + rote Prüfzeile."""
     _platzhalter(erg, ctx)
     _unklar(erg, ctx)
+    _hoerfehler(erg, ctx)
     if erg.report and not erg.fehler:
         neu = [h for h in br.pruefzeilen_2311(erg.report, erg.raw, ctx.templates) if h not in (erg.cas_hinweise or [])]
         if neu:
@@ -525,6 +527,20 @@ def _unklar(erg, ctx):
         erg.report, zeilen = br.unklare_begriffe(erg.report, ctx.templates)
         if zeilen:
             ctx.log(f"[UNKLAR] {len(zeilen)} Satz/Sätze mit unbekanntem Namens-Begriff nicht übernommen → rote Prüfzeile")
+            erg.cas_hinweise = list(erg.cas_hinweise or []) + [h for h in zeilen if h not in (erg.cas_hinweise or [])]
+    return erg
+
+
+def _hoerfehler(erg, ctx):
+    """kaiscribe-fehlhoer-lernen-n1 (Peter 06.12.2026): unsicherer, nachts gelernter Verhörer (Fehlhör-Liste mode 'hint')
+    im Diktat → nichts ersetzen, rote Prüfzeile „Möglicher Hörfehler …“ statt Raten. Sync: pipeline.ts befundAusDiktat."""
+    if erg.raw and not erg.fehler and ctx.hint_pruefung:
+        try:
+            zeilen = ctx.hint_pruefung(erg.raw) or []
+        except Exception:   # noqa: BLE001 — eine kaputte Liste darf keinen Befund verhindern
+            zeilen = []
+        if zeilen:
+            ctx.log(f"[MISHEARD] {len(zeilen)} möglicher Hörfehler (hint) → rote Prüfzeile")
             erg.cas_hinweise = list(erg.cas_hinweise or []) + [h for h in zeilen if h not in (erg.cas_hinweise or [])]
     return erg
 

@@ -16,6 +16,7 @@ export type PipelineKontext = GenKontext & {
   displayNames: string[];
   bausteine?: Bausteine;  // v3.3: Ordi-Textbausteine (Standard: ordi_bausteine.json)
   pruefzeilen?: (zeilen: string[]) => void;   // kaiscribe-nummern-zeller-n1: rote Prüfzeilen (Satz nicht übernommen) anzeigen
+  misheardHinweise?: (text: string) => string[];   // kaiscribe-fehlhoer-lernen-n1: Fehlhör-Liste mode 'hint' → rote Prüfzeilen
 };
 
 // v3.2: Befund aus dem (korrigierten) Diktat — dieselbe Kette wie die EXE (RaKScribe.py _befund_fuer_segment):
@@ -134,6 +135,9 @@ export const befundAusDiktat = async (text: string, ctx: PipelineKontext): Promi
   // kaiscribe-nummern-zeller-n1 (Sync: pipeline.py _unklar): Satz mit unbekanntem Namens-Begriff nicht übernehmen, Prüfzeile
   const [ohneUnklar, unklar] = unklareBegriffe(ohnePh, ctx.templates);
   if (unklar.length) { console.warn(`[UNKLAR] ${unklar.join(' · ')}`); ctx.pruefzeilen?.(unklar); }
+  // kaiscribe-fehlhoer-lernen-n1 (Sync: pipeline.py _hoerfehler): unsicherer Verhörer (mode 'hint') → nur Prüfzeile
+  const hoer = ctx.misheardHinweise?.(text) ?? [];
+  if (hoer.length) { console.warn(`[MISHEARD] ${hoer.length} möglicher Hörfehler (hint)`); ctx.pruefzeilen?.(hoer); }
   return ohneUnklar;
 };
 

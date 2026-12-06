@@ -4,11 +4,13 @@
 //   auto-Regeln: deterministische Ersetzung (Wortgrenzen Unicode-sicher, Groß/Klein egal,
 //                Leerzeichen tolerant) — läuft VOR Call 0, greift also auch ohne Gemini.
 //   llm-Regeln : nur als Prompt-Hinweis (Call-0-Tabelle), weil kontextabhängig.
+//   hint-Regeln: kaiscribe-fehlhoer-lernen-n1 – unsichere, nachts gelernte Verhörer: nie ersetzen, eigener
+//                Prompt-Abschnitt „NICHT ersetzen“ + rote Prüfzeile (misheardHinweisZeilen). Sync: misheard.py.
 
 export interface MisheardRule {
   hear: string[];
   mean: string;
-  mode: 'auto' | 'llm';
+  mode: 'auto' | 'llm' | 'hint';
   regex?: boolean;
   show?: string[];
   mean_show?: string;
@@ -30,16 +32,35 @@ const B_RIGHT = '(?![\\p{L}\\p{N}_])';
 const escapeLiteral = (s: string): string =>
   s.trim().split(/\s+/).map(tok => tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
 
+const regel = (r: MisheardRule, h: string, flags: string): RegExp =>
+  new RegExp(B_LEFT + '(?:' + (r.regex ? h : escapeLiteral(h)) + ')' + B_RIGHT, flags);
+
 export function compileMisheard(file: MisheardFile): Compiled[] {
   const out: Compiled[] = [];
   for (const r of file.rules) {
     if (r.mode !== 'auto') continue;
-    for (const h of r.hear) {
-      const core = r.regex ? h : escapeLiteral(h);
-      out.push({ re: new RegExp(B_LEFT + '(?:' + core + ')' + B_RIGHT, 'giu'), repl: r.mean });
-    }
+    for (const h of r.hear) out.push({ re: regel(r, h, 'giu'), repl: r.mean });
   }
   return out;
+}
+
+/** kaiscribe-fehlhoer-lernen-n1: rote Prüfzeilen für hint-Regeln, deren gehörter Text im Diktat steht (je Regel
+ *  höchstens eine Zeile). Ersetzt wird nichts. Sync: misheard.py hint_pruefzeilen. */
+export function misheardHinweisZeilen(text: string, file: MisheardFile): string[] {
+  const zeilen: string[] = [];
+  if (!text) return zeilen;
+  for (const r of file.rules) {
+    if (r.mode !== 'hint') continue;
+    for (const h of r.hear) {
+      const m = regel(r, h, 'iu').exec(text);
+      if (m) {
+        const z = `Möglicher Hörfehler: „${m[0].trim().split(/\s+/).join(' ')}“ – gemeint vielleicht „${r.mean_show ?? r.mean}“? Bitte prüfen (nicht automatisch ersetzt)`;
+        if (!zeilen.includes(z)) zeilen.push(z);
+        break;
+      }
+    }
+  }
+  return zeilen;
 }
 
 export function applyMisheard(text: string, compiled: Compiled[]): string {
@@ -55,13 +76,16 @@ const fmt = (r: MisheardRule): string => {
 
 /** Prompt-Block für Call 0 (ersetzt die frühere handgepflegte Tabelle in App.tsx). */
 export function misheardPromptBlock(file: MisheardFile): string {
-  const stt = file.rules.filter(r => (r.group ?? 'stt') !== 'jargon');
-  const jargon = file.rules.filter(r => r.group === 'jargon');
+  const stt = file.rules.filter(r => (r.group ?? 'stt') !== 'jargon' && r.mode !== 'hint');
+  const jargon = file.rules.filter(r => r.group === 'jargon' && r.mode !== 'hint');
+  const hint = file.rules.filter(r => r.mode === 'hint');
   return [
     '## BEKANNTE STT-FEHLER (automatisch korrigieren):',
     ...stt.map(fmt),
     '',
     '## PRAXIS-JARGON (Dr. Kalmar / Dr. Riegler Shortcut-Phrasen):',
     ...jargon.map(fmt),
+    // kaiscribe-fehlhoer-lernen-n1: nur wenn es hint-Regeln gibt (sonst byte-gleich wie bisher)
+    ...(hint.length ? ['', '## MÖGLICHE STT-FEHLER (NICHT ersetzen – wörtlich lassen, die Stelle wird zum Prüfen markiert):', ...hint.map(fmt)] : []),
   ].join('\n');
 }

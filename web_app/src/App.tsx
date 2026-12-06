@@ -10,7 +10,7 @@ import templatesData from '../../templates.json';
 import phrasesData from '../../phrases.json';
 // v3.1: Fehlhör-Liste — EINE Quelle für Web + EXE (Repo-Root /misheard_words.json, kein Spiegel)
 import misheardData from '../../misheard_words.json';
-import { compileMisheard, misheardPromptBlock, applyMisheard, type MisheardFile } from './misheard';
+import { compileMisheard, misheardPromptBlock, applyMisheard, misheardHinweisZeilen, type MisheardFile } from './misheard';
 // v3.2: EIN Befund-Prompt für Web + EXE (Repo-Root /radiology_prompt.txt, versioniert) + gemeinsame
 // deterministische Regeln (Sync: source_code/befund_regeln.py, Fixtures: befund_regeln_fixtures.json)
 import genPromptRaw from '../../radiology_prompt.txt?raw';
@@ -554,6 +554,7 @@ export default function App() {
     ohneKi: lauf.nurAktuell(() => { ohneKiRef.current = true; }),
     pruefzeilen: lauf.nurAktuell((zeilen: string[]) => { unklarRef.current = [...unklarRef.current, ...zeilen]; }),
     misheard: { compiled: MISHEARD_COMPILED, block: MISHEARD_PROMPT_BLOCK },
+    misheardHinweise: (text: string) => misheardHinweisZeilen(text, MISHEARD),   // kaiscribe-fehlhoer-lernen-n1
     templates, vorrang: vorrangData as VorrangDaten, displayNames: DISPLAY_NAMES,
   });
   // v3.5.0: Steht der Cursor im Befund-Editor (und ist ein Befund da), wird das nächste Diktat dort eingefügt.

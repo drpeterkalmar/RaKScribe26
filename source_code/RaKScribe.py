@@ -289,19 +289,33 @@ RAG_BEISPIELE = 0  # init_runtime(): config.ini RAG_BEISPIELE
 # im chirp_3-Volltranskript, llm-Regeln gehen als <stt_hinweise> in den Gen-Prompt.
 _misheard, MISHEARD_COMPILED, MISHEARD_HINTS = None, [], ""
 MISHEARD_WEB_BLOCK = ""  # v3.4: Fehlhör-Block für Call 0 (Nur-Text-Modus), wortgleich zur Web-App
+MISHEARD_DATEN = {}       # kaiscribe-fehlhoer-lernen-n1: ganze Liste (hint-Regeln → rote Prüfzeilen)
 
 
 def _init_misheard():
-    global _misheard, MISHEARD_COMPILED, MISHEARD_HINTS, MISHEARD_WEB_BLOCK
+    global _misheard, MISHEARD_COMPILED, MISHEARD_HINTS, MISHEARD_WEB_BLOCK, MISHEARD_DATEN
     try:
         import misheard as _mh
         daten = _mh.load(BASE_DIR)
         _misheard, MISHEARD_COMPILED, MISHEARD_HINTS = _mh, _mh.compile_rules(daten), _mh.prompt_block(daten)
         MISHEARD_WEB_BLOCK = _mh.prompt_block_web(daten)
-        print(f"[INIT] Fehlhör-Liste {daten.get('version')}: {len(MISHEARD_COMPILED)} auto-Regeln aus {daten.get('_path')}")
+        MISHEARD_DATEN = daten
+        # kaiscribe-fehlhoer-lernen-n1: „hint-Regeln“ in dieser Zeile = EXE kennt mode 'hint' – daran erkennt der
+        # Nachtlauf (tools/fehlhoer/nacht.py), dass er hint-Regeln nach X: verteilen darf (ältere EXE würden sie im
+        # Nur-Text-Call-0 als „automatisch korrigieren“ lesen).
+        n_hint = sum(1 for r in daten.get("rules", []) if r.get("mode") == "hint")
+        print(f"[INIT] Fehlhör-Liste {daten.get('version')}: {len(MISHEARD_COMPILED)} auto-Regeln, {n_hint} hint-Regeln "
+              f"aus {daten.get('_path')}")
     except Exception as _e_mh:
         print(f"[INIT] Fehlhör-Liste nicht geladen: {_e_mh}")
-        _misheard, MISHEARD_COMPILED, MISHEARD_HINTS = None, [], ""
+        _misheard, MISHEARD_COMPILED, MISHEARD_HINTS, MISHEARD_DATEN = None, [], "", {}
+
+
+def misheard_hint_zeilen(text):
+    """kaiscribe-fehlhoer-lernen-n1: rote Prüfzeilen für unsichere Verhörer (mode 'hint'); nie ersetzen."""
+    if not text or _misheard is None or not MISHEARD_DATEN:
+        return []
+    return _misheard.hint_pruefzeilen(text, MISHEARD_DATEN)
 
 
 def apply_misheard(text):
@@ -606,6 +620,7 @@ def _pipeline_kontext(cas=None, ibl=None):
     v3.13.0: ibl = IB-Lab-Bausteine des offenen Auftrags (ibl_bausteine.IblKontext) oder None (= wie bisher)."""
     return _pl.Kontext(templates=RADIOLOGY_TEMPLATES, display_names=DISPLAY_NAMES, prompt=INITIAL_PROMPT_CONTENT,
                        llm=lambda p: _llm_aufruf(p), misheard=apply_misheard, hinweise=MISHEARD_HINTS,
+                       hint_pruefung=misheard_hint_zeilen,
                        beispiele=_rag_beispiele, log=print, ausnahme_log=log_exception,
                        korrektur=_korrektur,
                        cas=cas, ibl=ibl)

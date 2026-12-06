@@ -4,6 +4,10 @@ Gleiche Semantik wie web_app/src/misheard.ts. Regeln NUR in der JSON pflegen.
   auto-Regeln: deterministische Ersetzung (Unicode-Wortgrenzen, Groß/Klein egal, Leerzeichen
                tolerant) — läuft auf dem chirp_3-Volltranskript VOR Normalbefund-Bypass/LLM.
   llm-Regeln : nur als <stt_hinweise>-Block im Gen-Prompt (kontextabhängig).
+  hint-Regeln: kaiscribe-fehlhoer-lernen-n1 (Peter 06.12.2026) – unsichere, nachts gelernte Verhörer (Seite, Zahl,
+               Verneinung, Maßeinheit, mehrere Ziele): NIE ersetzen, nur Hinweis ans Modell („nicht ersetzen“) und
+               eine rote Prüfzeile, wenn das Diktat den gehörten Text enthält (hint_pruefzeilen). Ältere EXE/Web
+               ignorieren mode 'hint' (weder Regex noch Prompt) – darum sicher über X: verteilbar.
 
 Suchreihenfolge der JSON: neben der EXE (editierbar, gewinnt) → PyInstaller-Bundle (_MEIPASS)
 → Repo-Root (Entwicklung). Fehlt alles: keine Ersetzung, kein Absturz.
@@ -50,6 +54,11 @@ def _escape_literal(s):
     return r"\s+".join(re.escape(tok) for tok in s.strip().split())
 
 
+def _regex(r, h):
+    core = h if r.get("regex") else _escape_literal(h)
+    return re.compile(r"(?<!\w)(?:" + core + r")(?!\w)", re.IGNORECASE)
+
+
 def compile_rules(data):
     out = []
     for r in data.get("rules", []):
@@ -57,9 +66,30 @@ def compile_rules(data):
             continue
         repl = re.sub(r"\$(\d)", r"\\\1", r["mean"])
         for h in r["hear"]:
-            core = h if r.get("regex") else _escape_literal(h)
-            out.append((re.compile(r"(?<!\w)(?:" + core + r")(?!\w)", re.IGNORECASE), repl))
+            out.append((_regex(r, h), repl))
     return out
+
+
+HINT_ZEILE = "Möglicher Hörfehler: „{gehoert}“ – gemeint vielleicht „{mean}“? Bitte prüfen (nicht automatisch ersetzt)"
+
+
+def hint_pruefzeilen(text, data):
+    """kaiscribe-fehlhoer-lernen-n1: rote Prüfzeilen für hint-Regeln, deren gehörter Text im Diktat steht (je Regel
+    höchstens eine Zeile, Reihenfolge der Liste). Ersetzt wird nichts. Sync: misheard.ts misheardHinweisZeilen."""
+    zeilen = []
+    if not text:
+        return zeilen
+    for r in (data or {}).get("rules", []):
+        if r.get("mode") != "hint":
+            continue
+        for h in r.get("hear", []):
+            m = _regex(r, h).search(text)
+            if m:
+                z = HINT_ZEILE.format(gehoert=" ".join(m.group(0).split()), mean=r.get("mean_show") or r["mean"])
+                if z not in zeilen:
+                    zeilen.append(z)
+                break
+    return zeilen
 
 
 def apply(text, compiled):
@@ -77,20 +107,34 @@ def _fmt(r):
 def prompt_block_web(data):
     """Exakt der Block, den die Web-App in Call 0 einsetzt (Spiegel von misheardPromptBlock in misheard.ts)."""
     rules = data.get("rules", [])
-    stt = [r for r in rules if r.get("group", "stt") != "jargon"]
-    jargon = [r for r in rules if r.get("group") == "jargon"]
-    return "\n".join(["## BEKANNTE STT-FEHLER (automatisch korrigieren):", *map(_fmt, stt), "",
-                      "## PRAXIS-JARGON (Dr. Kalmar / Dr. Riegler Shortcut-Phrasen):", *map(_fmt, jargon)])
+    stt = [r for r in rules if r.get("group", "stt") != "jargon" and r.get("mode") != "hint"]
+    jargon = [r for r in rules if r.get("group") == "jargon" and r.get("mode") != "hint"]
+    hint = [r for r in rules if r.get("mode") == "hint"]
+    teile = ["## BEKANNTE STT-FEHLER (automatisch korrigieren):", *map(_fmt, stt), "",
+             "## PRAXIS-JARGON (Dr. Kalmar / Dr. Riegler Shortcut-Phrasen):", *map(_fmt, jargon)]
+    if hint:   # kaiscribe-fehlhoer-lernen-n1: nur wenn es hint-Regeln gibt (sonst Block byte-gleich wie bisher)
+        teile += ["", HINT_KOPF_WEB, *map(_fmt, hint)]
+    return "\n".join(teile)
+
+
+HINT_KOPF_WEB = "## MÖGLICHE STT-FEHLER (NICHT ersetzen – wörtlich lassen, die Stelle wird zum Prüfen markiert):"
+HINT_KOPF = ("Mögliche Verhörer (unsicher): NICHT ersetzen, den diktierten Wortlaut unverändert übernehmen – "
+             "KaiScribe markiert die Stelle zum Prüfen:")
 
 
 def prompt_block(data, only_llm=True):
     """<stt_hinweise> für den Gen-Prompt der EXE (auto-Regeln sind dann schon ersetzt)."""
-    rules = [r for r in data.get("rules", []) if not only_llm or r.get("mode") == "llm"]
-    if not rules:
+    rules = [r for r in data.get("rules", []) if r.get("mode") != "hint" and (not only_llm or r.get("mode") == "llm")]
+    hint = [r for r in data.get("rules", []) if r.get("mode") == "hint"]
+    if not rules and not hint:
         return ""
-    lines = ["<stt_hinweise>",
-             "Bekannte Spracherkennungs-Verhörer (chirp_3). Korrigiere sie NUR, wenn der Kontext passt; "
-             "Zahlen, Seitenangaben und korrekt erkannte Fachbegriffe bleiben unverändert:"]
-    lines += [_fmt(r) for r in rules]
+    lines = ["<stt_hinweise>"]
+    if rules:
+        lines.append("Bekannte Spracherkennungs-Verhörer (chirp_3). Korrigiere sie NUR, wenn der Kontext passt; "
+                     "Zahlen, Seitenangaben und korrekt erkannte Fachbegriffe bleiben unverändert:")
+        lines += [_fmt(r) for r in rules]
+    if hint:   # kaiscribe-fehlhoer-lernen-n1: ohne hint-Regeln bleibt der Block byte-gleich (Prompt-Cache)
+        lines.append(HINT_KOPF)
+        lines += [_fmt(r) for r in hint]
     lines.append("</stt_hinweise>")
     return "\n".join(lines)
