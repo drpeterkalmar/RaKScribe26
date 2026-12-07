@@ -33,6 +33,7 @@ def faelle_eintragen(m):
     basis = m._START + [{"merke": "vorbefuellt"},
                         {"taste": "RECORD"}, {"sprich": "e4_knie.wav"}, {"taste": "INS"},
                         {"warte_auf": "kontrolle", "timeout_s": 300}, {"merke": "nach_diktat"},
+                        {"warte_s": 40}, {"merke": "nach_umbau"},
                         {"trigger": "kp_uebernehmen#1"}, {"merke": "uebernehmen1"}]
     m.FAELLE["K1"] = {"titel": "Kompakt-Abnahme K1: kp, vorbefüllt, Ergänzung, Übernehmen", "eol": True, "abschnitte": 1,
                       "ablauf": basis + [{"warte_auf": "kein_cas", "timeout_s": 90}, {"merke": "nach_eol"}, {"ende": True}]}
@@ -45,7 +46,7 @@ def log_zeilen(pfad):
     if not pfad or not os.path.exists(pfad):
         return []
     with open(pfad, encoding="utf-8", errors="replace") as f:
-        return [z.rstrip() for z in f if "[KOMPAKT]" in z]
+        return [z.rstrip() for z in f if "[KOMPAKT]" in z or "Ergänzung" in z or "[CAS] EOL" in z]
 
 
 def stand(r, name):
@@ -80,9 +81,9 @@ def main(argv):
     zl = log_zeilen(opt.get("--log"))
     print("--- [KOMPAKT]-Zeilen ---\n" + "\n".join(zl) + "\n--- Ende ---")
     gel = "\n".join(zl)
-    ansicht = "ungeprüft" if not zl else ("kompakt" if re.search(r"Ansicht: Kompakt \(Kürzel kp\)", gel) else "voll")
+    ansicht = "ungeprüft" if not zl else ("kompakt" if re.search(r"Ansicht: Kompakt \((Kürzel kp|Start, zuletzt kp)\)", gel) else "voll")
     vorschlag = "ungeprüft" if not zl else ("ja" if re.search(r"Vorschlag \d+", gel) else "nein")
-    erg = "ungeprüft" if not zl else ("ja" if "Ergänzung eingebaut" in gel else "nein")
+    erg = "ungeprüft" if not zl else ("ja" if "Ergänzung:" in gel and "eingebaut" in gel else "nein")
     struk = "ungeprüft" if not zl else ("ja" if "Nach Diktat neu strukturieren" in gel else "nein")
     uebern = "ungeprüft" if not zl else ("angehalten" if "Übernehmen angehalten" in gel else
                                          ("eol" if txt.strip() else "ungeprüft"))
