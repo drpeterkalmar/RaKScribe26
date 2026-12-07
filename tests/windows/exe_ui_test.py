@@ -1495,8 +1495,11 @@ ck("CAS-Auftrag kp → vorbefüllt: Titel, Befund, IB-Lab-Satz wortgleich, Ergeb
 ck("Kopfzeile RH-Nr. + Untersuchung, Lämpchen gelb (Senf wartet), IB Lab eingebaut",
    gk("gelb", "kopf", "").startswith("RH 44") and gk("gelb", "lampe") == "gelb" and "Senf … wartet" in gk("gelb", "lampe_text", "")
    and "IB Lab ✓ eingebaut" in gk("gelb", "lampe_text", ""), f"{gk('gelb', 'kopf')} / {gk('gelb', 'lampe_text')}")
-ck("Text beim Drüberfahren am Lämpchen sichtbar (im selben Fenster)", gk("tipp_gelb", "tipp_sichtbar") is True
-   and gk("tipp_gelb", "toplevels") == 0)
+# 3.35.0 (kaiscribe-kompakt-handy-n1): Lämpchen-Detail steht in der Statuszeile unten (nicht mehr als Schild über dem Titel)
+ck("Text beim Drüberfahren am Lämpchen sichtbar (Statuszeile unten, im selben Fenster)",
+   bool(gk("tipp_gelb", "lampe_text", "")) and gk("tipp_gelb", "status", "") == gk("tipp_gelb", "lampe_text", "")
+   and "Senf" in gk("tipp_gelb", "status", "") and gk("tipp_gelb", "toplevels") == 0,
+   f"{gk('tipp_gelb', 'status')} / {gk('tipp_gelb', 'lampe_text')} / {gk('tipp_gelb', 'toplevels')}")
 gruen = KK.get("gruen") or {}
 rv = str(gruen.get("result_voll"))
 ck("Senf kommt → eingearbeitet (Senf-Titel, Befund + Nebenbefund, Prüfzeile), IB-Lab-Satz bleibt, Lämpchen grün",
