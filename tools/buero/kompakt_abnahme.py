@@ -3,7 +3,7 @@ r"""Pflicht-Abnahme kaiscribe-kompakt-n2-einspielen (Peter 07.12.2026) am Büro-
 Wie fehlhoer_abnahme.py: KaiScribe-Kopie (= Live-EXE 3.35.0 + config.ini + misheard_words.json aus X:\KaiScribe\Programm)
 läuft über diktat_e2e.py als Gast mit Benutzer kp. Ein Fall K1:
   CAS-Auftrag öffnen → Selbsttest-Stand „vorbefuellt“ (Kompakt an, Kopf, Vorschlag, IB-Lab-Satz, Lämpchen)
-  → getipptes Diktat (echte KI, ohne Cursor = Ergänzung) → Stand „nach_diktat“ (Ergänzung eingebaut, Neustrukturierung)
+  → echtes Diktat per Audio (RECORD, e4_knie.wav, INS; ohne Cursor = Ergänzung, Titel bleibt) → Stand „nach_diktat“ (Ergänzung eingebaut, Neustrukturierung)
   → Übernehmen (kp_uebernehmen; mit stehender ⚠-Prüfzeile hält es an = auch ein gültiges Ergebnis, dann Folge-Lauf K2)
   → EOL an CAS → Brieftext <Nr>.rakscribe.txt. Nie vidieren.
 K2 = wie K1, aber zweites Übernehmen unmittelbar danach (bestätigt „trotzdem senden“ der Prüfzeile).
@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-DIKTAT = "Zusätzlich kleine Verkalkung am Calcaneus."
+DIKTAT = "e4_knie.wav (Audio aus e2e\\audio, Knie-Diktat; echte Spracherkennung, 1 Lauf)"
 
 
 def e2e_laden(pfad):
@@ -31,7 +31,7 @@ def e2e_laden(pfad):
 
 def faelle_eintragen(m):
     basis = m._START + [{"merke": "vorbefuellt"},
-                        {"trigger": "text_ins#k1|" + DIKTAT},
+                        {"taste": "RECORD"}, {"sprich": "e4_knie.wav"}, {"taste": "INS"},
                         {"warte_auf": "kontrolle", "timeout_s": 300}, {"merke": "nach_diktat"},
                         {"trigger": "kp_uebernehmen#1"}, {"merke": "uebernehmen1"}]
     m.FAELLE["K1"] = {"titel": "Kompakt-Abnahme K1: kp, vorbefüllt, Ergänzung, Übernehmen", "eol": True, "abschnitte": 1,
