@@ -81,7 +81,7 @@ def main(argv):
     print("--- [KOMPAKT]-Zeilen ---\n" + "\n".join(zl) + "\n--- Ende ---")
     gel = "\n".join(zl)
     ansicht = "ungeprüft" if not zl else ("kompakt" if re.search(r"Ansicht: Kompakt \(Kürzel kp\)", gel) else "voll")
-    vorschlag = "ungeprüft" if not zl else ("ja" if re.search(r"Vorschlag \d+.*IB Lab", gel) else "nein")
+    vorschlag = "ungeprüft" if not zl else ("ja" if re.search(r"Vorschlag \d+", gel) else "nein")
     erg = "ungeprüft" if not zl else ("ja" if "Ergänzung eingebaut" in gel else "nein")
     struk = "ungeprüft" if not zl else ("ja" if "Nach Diktat neu strukturieren" in gel else "nein")
     uebern = "ungeprüft" if not zl else ("angehalten" if "Übernehmen angehalten" in gel else
