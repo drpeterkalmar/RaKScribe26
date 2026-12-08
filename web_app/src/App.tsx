@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLatest } from './useLatest.ts';
 import {
   Mic, MicOff, Copy, Check, Upload, Download, Sparkles, X, KeyRound, Menu, Trash2,
-  RotateCcw, ShieldCheck, FileKey, LoaderCircle, CircleAlert, AudioLines, WandSparkles, Headset, CirclePause, Pencil
+  RotateCcw, ShieldCheck, FileKey, LoaderCircle, CircleAlert, AudioLines, WandSparkles, Headset, CirclePause, Pencil, History
 } from 'lucide-react';
 // Umbau Schritt 20 (Gutachten P2-13): Vorlagen nur noch EINMAL im Repo-Root (wie misheard_words.json)
 import templatesData from '../../templates.json';
@@ -56,7 +56,7 @@ import { diktatAnzeige, type Abschnitt } from './segmente.ts';
 import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav } from './audio.ts';
 import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
-import { uebungBasis, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, type UebungFall, type UebungFallKurz, type DiffOp, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
+import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, type UebungFall, type UebungFallKurz, type DiffOp, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
 
@@ -1336,12 +1336,13 @@ export default function App() {
     abschnitte: BefundTeil[]; meldung: string } | null>(null);
   const [ueVariante, setUeVariante] = useState<string>('anonym');
   const [ueZeitUm, setUeZeitUm] = useState<number>(0);   // Übungs-Kontingent während der Aufnahme erreicht → stoppen
-  const uebungAnmelden = async () => {
+  const uebungAnmelden = async (wechsel?: string) => {
     const d = ueDienstRef.current;
     if (!d) return;
     setUeFehler('');
     try {
-      const j = await d.anmelden(ueKuerzel, ueKennwort);
+      // kaiscribe-uebung-versionen-n1: nach dem Versionswechsel meldet der Einmal-Code der vorigen Seite an (kein Kennwort)
+      const j = wechsel ? await d.wechselAnmelden(wechsel) : await d.anmelden(ueKuerzel, ueKennwort);
       localStorage.setItem('uebung_kuerzel', j.kuerzel);
       setUeKennwort('');
       setUeAngemeldet(j.kuerzel);
@@ -1360,6 +1361,17 @@ export default function App() {
     setUeTag(tag); setUeFall(null); setUeErgebnis(null); setUeLoesung(null);
     try { setUeFaelle((await d.faelle(tag)).faelle); } catch (err) { setUeFehler(fehlermeldung(err)); setUeFaelle([]); }
   };
+  // kaiscribe-uebung-versionen-n1 – Versionswechsel (☰ → Version): ?wechsel=<Einmal-Code> einlösen und aus der Adresse nehmen
+  const uebungAnmeldenRef = useLatest(uebungAnmelden);
+  useEffect(() => {
+    if (!UEBUNG_BASIS) return;
+    const u = new URL(window.location.href);
+    const code = uebungWechselCode(u.href);
+    if (!code) return;
+    u.searchParams.delete('wechsel');
+    window.history.replaceState(null, '', u.pathname + u.search.replace(/=(?=&|$)/g, '') + u.hash);
+    void Promise.resolve().then(() => uebungAnmeldenRef.current(code));
+  }, [uebungAnmeldenRef]);
   const uebungFallWaehlen = async (id: string) => {
     const d = ueDienstRef.current;
     if (!d || statusRef.current !== 'ready') { setStatusText('Erst die laufende Aufnahme/Verarbeitung beenden'); return; }
@@ -1677,7 +1689,7 @@ export default function App() {
     <div className={`app ${keysReady ? '' : 'is-locked'} ${UEBUNG_BASIS ? 'is-uebung' : ''}`}>
       {UEBUNG_BASIS && (
         <div className="uebung-balken" role="status">
-          {UEBUNG_BALKEN}{ueAngemeldet ? ` · ${ueAngemeldet} · ${ueVariante}${ueTag ? ' · Tag ' + tagAnzeige(ueTag) : ''} · STT noch ${Math.floor(ueSttRest / 60)} min` : ''}
+          {UEBUNG_BALKEN} · KaiScribe {APP_VERSION}{ueAngemeldet ? ` · ${ueAngemeldet} · ${ueVariante}${ueTag ? ' · Tag ' + tagAnzeige(ueTag) : ''} · STT noch ${Math.floor(ueSttRest / 60)} min` : ''}
         </div>
       )}
       {/* Top bar */}
@@ -1763,6 +1775,13 @@ export default function App() {
                   }} />
                   Diktat in den Befund: Satzanfang groß
                 </label>
+                {UEBUNG_BASIS && (
+                  // kaiscribe-uebung-versionen-n1: Versionswahl (Liste kommt von der Versionsleiste des Übungsdienstes)
+                  <button className="menu-item uebung-version-wahl" role="menuitem" onClick={() => {
+                    setMenuOpen(false); window.dispatchEvent(new Event(UEBUNG_VERSION_EREIGNIS));
+                  }} title="Heute live · Morgen · ältere Versionen – die Wahl gilt für dein Kürzel">
+                    <History size={16} /> Version (v{APP_VERSION})…
+                  </button>)}
                 {!UEBUNG_BASIS && (
                   <button className="menu-item" role="menuitem" onClick={() => ansichtSetzen('kompakt')}
                     title="KaiScribe Kompakt zum Ausprobieren am Handy – synthetische Testfälle, nichts geht ins CAS">

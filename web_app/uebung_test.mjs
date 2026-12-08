@@ -4,8 +4,9 @@
 // Dazu: Quelltext-Prüfung, dass App.tsx im Übungsmodus nie kopiert/sendet, und der Dienst-Client.
 //   cd web_app && node --experimental-strip-types --no-warnings uebung_test.mjs
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { geminiNoetig } from './src/llmAnbieter.ts';
-import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten } from './src/uebung.ts';
+import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS } from './src/uebung.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -150,6 +151,41 @@ const ki = (o) => ({ anbieter: 'anthropic', korrektur: 'anthropic', modell: 'm',
 check(geminiNoetig(ki({})) === false, 'Claude für Befund+Korrektur mit Schlüssel → Gemini-Prüfung sperrt nicht');
 check(geminiNoetig(ki({ anthropicKey: '' })) && geminiNoetig(ki({ rueckfall: true })) && geminiNoetig(ki({ korrektur: 'gemini' }))
   && geminiNoetig(ki({ anbieter: 'gemini' })) && geminiNoetig(undefined), 'sonst (ohne Schlüssel, Rückfall an, Gemini eingestellt) wie bisher');
+
+// ── Versionswahl (kaiscribe-uebung-versionen-n1, Georg 07.12.2026) ──
+check(uebungWechselCode('https://d.ts.net:8555/v/3.33.19/?uebung&wechsel=Ab_c-12345678') === 'Ab_c-12345678', 'Wechsel-Code aus der Adresse');
+check(uebungWechselCode('https://d.ts.net:8555/?uebung&wechsel=<script>') === null && uebungWechselCode('https://d.ts.net/?uebung') === null,
+  'Wechsel-Code: nur token_urlsafe-Zeichen, sonst keiner');
+{
+  const aufrufe = [];
+  const d = new UebungDienst('https://d.ts.net:8555', async (u, i) => { aufrufe.push([u, i]); return { ok: true, status: 200, json: async () => ({ token: 'T2', kuerzel: 'rg', variante: 'anonym', stt_rest_s: 100 }) }; });
+  await d.wechselAnmelden('Ab_c-12345678');
+  check(d.token === 'T2' && d.kuerzel === 'rg' && aufrufe[0][0] === 'https://d.ts.net:8555/api/anmelden'
+    && JSON.parse(aufrufe[0][1].body).wechsel === 'Ab_c-12345678' && !('kennwort' in JSON.parse(aufrufe[0][1].body)),
+  'Versionswechsel meldet mit dem Einmal-Code an (kein Kennwort)', aufrufe);
+}
+const require = createRequire(import.meta.url);
+const UV = require('../tools/uebung/uebung_version.js');
+const liste = [{ wahl: 'live', tag: '3.35.0', art: 'live', da: true }, { wahl: 'morgen', tag: null, art: 'morgen', da: false },
+  { wahl: '3.33.19', tag: '3.33.19', art: 'aelter', da: true }, { wahl: '3.33.17', tag: '3.33.17', art: 'aelter', da: false }];
+const ein = UV.eintraege(liste, '3.33.19', '3.33.19');
+check(ein.map(e => e.label).join('|') === 'Heute live (3.35.0)|Morgen (keine neue Fassung freigegeben)|3.33.19|3.33.17'
+  && ein[1].aus && !ein[0].aus && ein[2].on && !ein[0].on && ein[3].aus, 'Versionsleiste: Heute live · Morgen ausgegraut · ältere, Wahl markiert', ein);
+check(UV.eintraege([{ wahl: 'morgen', tag: '3.36.0', da: true }], null, 'morgen')[0].label === 'Morgen (3.36.0)', 'Versionsleiste: Morgen mit Nummer');
+check(UV.zielUrl('3.33.19', 'Ab_c-1', false) === '/v/3.33.19/?uebung&wechsel=Ab_c-1' && UV.zielUrl(null, null, true) === '/?uebung&probe',
+  'Versionsleiste: Ziel-Adresse (Version + Einmal-Code, Probe bleibt)');
+check(UV.brauchtWechsel({ aktiv: '3.33.19' }, '3.35.0') && !UV.brauchtWechsel({ aktiv: '3.35.0' }, '3.35.0') && !UV.brauchtWechsel(null, '3.35.0'),
+  'Versionsleiste: nach Anmeldung auf die gewählte Version, sonst bleiben');
+check(UV.neueVersion({ versionen: { live: '3.36.0' } }, '3.35.0', 'live') && !UV.neueVersion({ versionen: { live: '3.35.0' } }, '3.35.0', 'live')
+  && !UV.neueVersion({ versionen: { live: '3.36.0' } }, '3.33.19', 'aelter') && !UV.neueVersion({ versionen: null }, '3.35.0', 'live'),
+  '„Neue Version verfügbar“ nur, wenn Heute live offen ist und sich live geändert hat');
+const uvQuelle = readFileSync('../tools/uebung/uebung_version.js', 'utf8');
+check(!/https?:\/\//.test(uvQuelle) && !/navigator\.clipboard|sendBeacon|WebSocket|window\.open/.test(uvQuelle),
+  'Versionsleiste redet nur mit dem Übungsdienst (keine Adressen, keine Zwischenablage)');
+const appQ = readFileSync('src/App.tsx', 'utf8');
+check(appQ.includes('uebung-version-wahl') && appQ.includes('UEBUNG_VERSION_EREIGNIS') && UEBUNG_VERSION_EREIGNIS === 'uebung-version'
+  && uvQuelle.includes("addEventListener('uebung-version'"), '☰-Menü „Version“ öffnet die Versionsliste der Leiste');
+check(/\{UEBUNG_BALKEN\} · KaiScribe \{APP_VERSION\}/.test(appQ), 'roter Balken nennt die Version');
 
 console.log(`\n${n - fail}/${n} PASS`);
 process.exit(fail ? 1 : 0);

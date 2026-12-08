@@ -1,7 +1,8 @@
 r"""KaiScribe-Übung: Korrekturen einsammeln (kaiscribe-uebung-n2, 30.11.2026) – NUR LESEN, läuft auf der VM.
 
 Je abgegebenem Fall: abgegeben (KaiScribe) → korrigiert (Arzt), aus der Browser-Korrektur (<RH>_<kürzel>.korrektur.json)
-und aus einer nachträglich in Word geänderten <RH>_<kürzel>.docx der Ablage. Anonym: Tag, RH, Kürzel, Quelle, Wort-Diff.
+und aus einer nachträglich in Word geänderten <RH>_<kürzel>.docx der Ablage. Anonym: Tag, RH, Kürzel, KaiScribe-Version der Abgabe, Quelle,
+Wort-Diff.
 Diese Liste ist die Quelle für Regel-Vorschläge – Wortlaute gehen nur über das Regel-Register mit Test live, nie
 automatisch. Probe-Einträge (Live-Proben des Jobs) zählen nicht (außer --mit-probe).
 
@@ -32,7 +33,7 @@ def als_text(liste):
     zeilen = [f"KORREKTUREN {len(liste)}"]
     for x in liste:
         z = x["zahlen"]
-        zeilen.append(f"KORREKTUR {x['tag']} {x['rh']} {x['kuerzel']} {x['quelle']} Fassungen={x['fassungen']} "
+        zeilen.append(f"KORREKTUR {x['tag']} {x['rh']} {x['kuerzel']} v{x.get('version', '?')} {x['quelle']} Fassungen={x['fassungen']} "
                       f"entfernt={z['fehlt']} neu={z['neu']} gleich={z['gleich']}")
         alt = []
         for op, t in x["diff"]:

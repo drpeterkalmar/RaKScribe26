@@ -19,7 +19,7 @@
         var t = e.target, u = t && (t.src || t.href) || '';
         if (u.indexOf('/assets/') < 0 || sessionStorage.getItem('rks_reload')) return;
         sessionStorage.setItem('rks_reload', '1');
-        location.replace(location.pathname + '?v=' + Date.now());
+        location.replace(location.pathname + location.search + (location.search ? '&' : '?') + 'v=' + Date.now());   // ?uebung bleibt
       }, true);
       window.addEventListener('load', function () { setTimeout(function () { sessionStorage.removeItem('rks_reload'); }, 5000); });
     </script>

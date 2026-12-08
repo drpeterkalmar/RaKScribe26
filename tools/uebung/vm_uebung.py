@@ -8,6 +8,12 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
   python3 tools/uebung/vm_uebung.py spiegeln <JJJJMMTT> [--erkunden] [--max N]   als rakauto (X:, CAS nur SELECT)
   python3 tools/uebung/vm_uebung.py beleg | start | aus      Zustand / Neustart / Rückweg (Aufgabe aus, serve off)
   python3 tools/uebung/vm_uebung.py zurueck                  voriges Paket (vor dem letzten einspielen) zurück + Neustart
+  python3 tools/uebung/vm_uebung.py auffrischen [--ohne-spiegel] [--trocken]
+                                                             (kaiscribe-uebung-versionen-n1) fehlende Versionen bauen
+                                                             (Heute live = Release „Latest“, Morgen = neuere Fassung auf
+                                                             main/Tag, die 5 älteren Tags) → <B>\versionen\<tag>, dann
+                                                             auf der VM auffrischen.py (junger voller Tag ≥ 1×/Woche,
+                                                             alte Tage > 8 Wochen weg). Ohne Neustart, nightly 19:30.
   python3 tools/uebung/vm_uebung.py korrekturen [--seit JJJJMMTT] [--json] [--mit-probe]
                                                              nur lesen, anonym: je Fall abgegeben → korrigiert (Browser-
                                                              Korrektur + in Word geänderte docx) = Quelle für Regel-Vorschläge
@@ -15,10 +21,13 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
 VM-Zugang wie ris-mods (vmssh.py als rakadmin, Einmal-Aufgabe als rakauto mit Kennwort aus Vaultwarden per stdin).
 Ausgabe: nur Zustände/Zähler – Patientendaten bleiben auf der VM.
 """
+import datetime as dt
+import hashlib
 import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,7 +43,7 @@ import uebung_kern as K  # noqa: E402
 
 E = 'C:\\RaK\\einrichtung\\uebung'
 B = 'C:\\RaK\\kaiscribe_uebung'
-PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py']
+PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js']
 URL = 'https://dexa.taild969f0.ts.net:8555/'
 VW_NAME = 'KaiScribe-Übung {}'
 VW_NACHBAR = 'DEXA-VM rakauto (Automaten-Konto)'
@@ -46,9 +55,20 @@ def ps(q, schritt, frist=300):
     return rc
 
 
+def nm_quelle():
+    """node_modules zum Verlinken: eigenes Repo, sonst der Hauptordner (Queue-Arbeitskopien haben keins)."""
+    for p in (os.path.join(REPO, 'web_app', 'node_modules'), os.path.expanduser('~/dev/RaKScribe26/web_app/node_modules')):
+        if os.path.isdir(p) and os.path.isfile(os.path.join(os.path.dirname(p), 'package-lock.json')):
+            return p
+    return None
+
+
 def web_bauen(ziel):
     w = os.path.join(REPO, 'web_app')
     env = dict(os.environ)
+    nm = nm_quelle()
+    if not os.path.exists(os.path.join(w, 'node_modules')) and nm:
+        os.symlink(nm, os.path.join(w, 'node_modules'))   # ignoriert (.gitignore), bleibt harmlos liegen
     r = subprocess.run(['npm', 'run', 'build', '--', '--base=/', '--outDir', ziel, '--emptyOutDir'], cwd=w, env=env,
                        capture_output=True, text=True, timeout=600)
     if r.returncode or not os.path.isfile(os.path.join(ziel, 'index.html')):
@@ -69,6 +89,139 @@ def paket(t):
                 p = os.path.join(d, f)
                 zf.write(p, 'web/' + os.path.relpath(p, web).replace(os.sep, '/'))
     return z
+
+
+# ───────────────────────── Versionen (kaiscribe-uebung-versionen-n1) ─────────────────────────
+MENUE_MARKE = 'uebung-version-wahl'        # Bauten mit diesem Menüpunkt haben das ☰-Versionsmenü selbst
+
+
+def git(*a, cwd=REPO, frist=120):
+    r = subprocess.run(['git', *a], cwd=cwd, capture_output=True, text=True, timeout=frist)
+    if r.returncode:
+        raise SystemExit('UEBUNG_VM FEHLER git ' + ' '.join(a[:3]) + ' ' + r.stderr[-300:])
+    return r.stdout.strip()
+
+
+def stand_holen():
+    """live = Release „Latest“ (in der Ordi eingespielt), Tags, VERSION/Commit auf origin/main."""
+    r = subprocess.run(['gh', 'release', 'view', '--json', 'tagName', '-q', '.tagName'], cwd=REPO, capture_output=True,
+                       text=True, timeout=60)
+    live = r.stdout.strip()
+    if r.returncode or not K.VERSION_RE.match(live):
+        raise SystemExit('UEBUNG_VM FEHLER Live-Version (gh release view) ' + (r.stderr or live)[-200:])
+    git('fetch', '--quiet', '--tags', 'origin', 'main', frist=180)
+    tags = [t for t in git('tag', '--list').split() if K.VERSION_RE.match(t)]
+    main_commit = git('rev-parse', 'origin/main')
+    main_version = git('show', 'origin/main:VERSION').strip()
+    return live, tags, main_version, main_commit
+
+
+def soll_versionen(plan, main_commit):
+    """[(tag, art, commit)] in Anzeige-Reihenfolge."""
+    aus = [(plan['live'], 'live', git('rev-parse', plan['live'] + '^{commit}'))]
+    if plan['morgen']:
+        aus.append((plan['morgen'], 'morgen', main_commit if plan['morgen_quelle'] == 'main'
+                    else git('rev-parse', plan['morgen'] + '^{commit}')))
+    aus += [(t, 'aelter', git('rev-parse', t + '^{commit}')) for t in plan['aelter']]
+    return aus
+
+
+def zu_bauen(soll, vm_manifest, vm_da):
+    """Tags, deren Bau auf der VM fehlt oder von einem anderen Commit stammt."""
+    gebaut = (vm_manifest or {}).get('gebaut') or {}
+    return [(t, a, c) for t, a, c in soll if t not in vm_da or (gebaut.get(t) or {}).get('commit') != c]
+
+
+def manifest_neu(plan, soll, alt, gebaut_neu):
+    gebaut = {t: v for t, v in ((alt or {}).get('gebaut') or {}).items() if t in {x[0] for x in soll}}
+    gebaut.update(gebaut_neu)
+    return {'live': plan['live'], 'morgen': plan['morgen'], 'morgen_quelle': plan['morgen_quelle'],
+            'aelter': plan['aelter'], 'gebaut': gebaut, 'stand': dt.datetime.now().isoformat(timespec='seconds')}
+
+
+def _lock_hash(p):
+    try:
+        with open(p, 'rb') as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def version_bauen(tag, commit, ziel, t):
+    """Einen Stand (Tag/Commit) in einer Wegwerf-Arbeitskopie bauen, Vite-Basis /v/<tag>/ → ziel. → menue (bool)."""
+    wt = os.path.join(t, 'wt-' + tag)
+    git('worktree', 'add', '--detach', wt, commit, frist=180)
+    try:
+        w = os.path.join(wt, 'web_app')
+        nm_haupt = nm_quelle()
+        if nm_haupt and _lock_hash(os.path.join(w, 'package-lock.json')) == \
+                _lock_hash(os.path.join(os.path.dirname(nm_haupt), 'package-lock.json')):
+            os.symlink(nm_haupt, os.path.join(w, 'node_modules'))
+        else:
+            r = subprocess.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=w, capture_output=True, text=True, timeout=900)
+            if r.returncode:
+                raise SystemExit('UEBUNG_VM FEHLER npm ci ' + tag + ' ' + (r.stdout + r.stderr)[-500:])
+        r = subprocess.run(['npm', 'run', 'build', '--', f'--base=/v/{tag}/', '--outDir', ziel, '--emptyOutDir'], cwd=w,
+                           capture_output=True, text=True, timeout=900)
+        if r.returncode or not os.path.isfile(os.path.join(ziel, 'index.html')):
+            raise SystemExit('UEBUNG_VM FEHLER Web-Bau ' + tag + ' ' + (r.stdout + r.stderr)[-800:])
+        with open(os.path.join(w, 'src', 'App.tsx'), encoding='utf-8') as f:
+            menue = MENUE_MARKE in f.read()
+        print('VERSION gebaut', tag, commit[:8], 'menue' if menue else 'ohne-menue (Versionsleiste vom Dienst)')
+        return menue
+    finally:
+        subprocess.run(['git', 'worktree', 'remove', '--force', wt], cwd=REPO, capture_output=True, timeout=120)
+
+
+def vm_versionen_lesen(q):
+    rc, aus = AV.ps(q, os.path.join(HIER, 'uebung_vm.ps1'), '-Schritt versionen-lesen', '', 120)
+    m, da = None, []
+    for z in aus.splitlines():
+        if z.startswith('VERSIONEN_JSON '):
+            try:
+                m = json.loads(z[len('VERSIONEN_JSON '):]) or None
+            except ValueError:
+                m = None
+        elif z.startswith('VERSIONEN_DA '):
+            da = [x for x in z[len('VERSIONEN_DA '):].strip().split(',') if K.VERSION_RE.match(x)]
+    if rc:
+        raise SystemExit('UEBUNG_VM FEHLER versionen-lesen ' + aus[-400:])
+    return m, da
+
+
+def versionen_auffrischen(t, q, trocken=False):
+    live, tags, main_version, main_commit = stand_holen()
+    plan = K.versionen_plan(tags, live, main_version)
+    soll = soll_versionen(plan, main_commit)
+    print('VERSIONEN soll live=%s morgen=%s(%s) aelter=%s' % (plan['live'], plan['morgen'] or '-',
+                                                             plan['morgen_quelle'] or '-', ','.join(plan['aelter'])))
+    vm_m, vm_da = vm_versionen_lesen(q)
+    bauen = zu_bauen(soll, vm_m, vm_da)
+    gleich = vm_m and all(vm_m.get(x) == plan[x] for x in ('live', 'morgen', 'aelter'))
+    if not bauen and gleich and not (set(vm_da) - {x[0] for x in soll}):
+        print('VERSIONEN aktuell (nichts zu bauen)')
+        return True
+    print('VERSIONEN zu bauen: ' + (', '.join(f'{x[0]}({x[1]})' for x in bauen) or '-'))
+    if trocken:
+        return True
+    out = os.path.join(t, 'versionen')
+    os.makedirs(out)
+    gebaut_neu = {}
+    for tag, art, commit in bauen:
+        menue = version_bauen(tag, commit, os.path.join(out, tag), t)
+        gebaut_neu[tag] = {'commit': commit, 'menue': menue, 'zeit': dt.datetime.now().isoformat(timespec='seconds')}
+    m = manifest_neu(plan, soll, vm_m, gebaut_neu)
+    with open(os.path.join(out, 'versionen.json'), 'w', encoding='utf-8') as f:
+        json.dump(m, f, ensure_ascii=False)
+    z = os.path.join(t, 'versionen.zip')
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for d, _s, fs in os.walk(out):
+            for fn in fs:
+                p = os.path.join(d, fn)
+                zf.write(p, os.path.relpath(p, out).replace(os.sep, '/'))
+    shutil.rmtree(out, ignore_errors=True)
+    AV.hoch(q, z, E + '\\versionen.zip')
+    return ps(q, 'versionen', 600) == 0
 
 
 def kennwort_neu():
@@ -162,7 +315,8 @@ def spiegeln(t, q, tag, extra):
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen'):
+    if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen',
+                             'auffrischen'):
         raise SystemExit(__doc__)
     with tempfile.TemporaryDirectory() as t:
         q = AV.quelle(t)
@@ -172,13 +326,26 @@ def main():
             sys.exit(0 if korrekturen(t, q, a[1:]) else 1)
         if a[0] == 'spiegeln':
             sys.exit(0 if spiegeln(t, q, a[1], a[2:]) else 1)
+        if a[0] == 'auffrischen':
+            if any(x not in ('--ohne-spiegel', '--trocken') for x in a[1:]):
+                raise SystemExit('UEBUNG_VM FEHLER Argumente')
+            ok = versionen_auffrischen(t, q, '--trocken' in a)
+            if '--ohne-spiegel' not in a:
+                ok2, aus = alskonto_py(t, q, 'auffrischen.py', ['--basis', B] + (['--trocken'] if '--trocken' in a else []))
+                print('\n'.join(re.sub(r'\b\d{9,}\b', '<nr>', z) for z in aus.splitlines()
+                                if z.startswith(('AUFFRISCHEN', 'SPIEGEL', 'PY_RC', 'Traceback')) or re.match(r'^\w*Error', z)))
+                ok = ok and ok2
+            sys.exit(0 if ok else 1)
         z = paket(t)
         AV.hoch(q, z, E + '\\paket.zip')
         if '--konten' in a:
             k = konten_anlegen(t)
             AV.hoch(q, k, E + '\\konten.json')
             os.remove(k)
-        sys.exit(ps(q, 'einrichten', 600))
+        rc = ps(q, 'einrichten', 600)
+        if rc == 0 and '--ohne-versionen' not in a:     # kaiscribe-uebung-versionen-n1: fehlende Versionen gleich mit
+            rc = 0 if versionen_auffrischen(t, q) else 1
+        sys.exit(rc)
 
 
 if __name__ == '__main__':

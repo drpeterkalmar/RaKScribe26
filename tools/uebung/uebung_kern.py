@@ -26,7 +26,8 @@ import sys
 import threading
 import zipfile
 
-VERSION = "1.1.0"            # 1.1.0 kaiscribe-uebung-n2 (30.11.2026): Korrektur im Browser
+VERSION = "1.2.0"            # 1.1.0 kaiscribe-uebung-n2 (30.11.2026): Korrektur im Browser
+#                              1.2.0 kaiscribe-uebung-versionen-n1 (08.12.2026): Versionswahl + Auto-Auffrischen
 HIER = os.path.dirname(os.path.abspath(__file__))
 for _p in (HIER, os.path.join(HIER, "..", "..", "source_code")):
     if os.path.isfile(os.path.join(_p, "ki_maske.py")) and _p not in sys.path:
@@ -354,7 +355,7 @@ def korrektur_lesen(pfad):
         return None
 
 
-def korrektur_dazu(pfad, abgegeben, korrigiert, rh, kuerzel, tag, versuch, probe=False, zeit=None):
+def korrektur_dazu(pfad, abgegeben, korrigiert, rh, kuerzel, tag, versuch, probe=False, zeit=None, version=None):
     """Neue Fassung an <stamm>.korrektur.json anhängen (alle Fassungen bleiben, die letzte gilt) – atomar. → dict."""
     d = korrektur_lesen(pfad) or {"rh": rh, "kuerzel": kuerzel, "tag": tag, "versuch": versuch, "abgegeben": abgegeben,
                                   "fassungen": []}
@@ -362,6 +363,8 @@ def korrektur_dazu(pfad, abgegeben, korrigiert, rh, kuerzel, tag, versuch, probe
     d["fassungen"].append({"zeit": zeit or jetzt().isoformat(timespec="seconds"), "text": korrigiert})
     d["korrigiert"] = korrigiert
     d["zeit"] = d["fassungen"][-1]["zeit"]
+    if version and VERSION_RE.match(str(version)):
+        d["version"] = version                # KaiScribe-Version der Abgabe (kaiscribe-uebung-versionen-n1)
     if probe:
         d["probe"] = True                     # Testeintrag (Live-Probe): zählt nie als Regel-Vorschlag
     tmp = pfad + ".tmp"
@@ -406,9 +409,180 @@ def korrekturen_sammeln(abgaben, seit=None, mit_probe=False):
                 continue
             ops = wort_diff(korr, ab)
             aus.append({"tag": tag, "rh": rh, "kuerzel": k, "quelle": quelle, "zeit": zeit, "fassungen": n,
+                        "version": a.get("version") or (kj or {}).get("version") or "?",
                         "zahlen": diff_zahlen(ops), "diff": ops})
     aus.sort(key=lambda x: (x["tag"], x["kuerzel"], x["rh"], x["quelle"]))
     return aus
+
+
+# ───────────────────────────────────────────── Versionen (kaiscribe-uebung-versionen-n1) ─────────────────────────────────────────────
+# Georg 07.12.2026: „Versionen switchen, z. B. Peters Version für morgen gegen eine ältere“. Jede KaiScribe-Version liegt
+# als eigener Web-Bau unter <basis>/versionen/<tag>/ (Vite-Basis /v/<tag>/), dazu versionen.json (vom Mac geschrieben):
+#   {"live": "3.35.0", "morgen": "3.36.0"|null, "morgen_stand": "<commit>", "aelter": ["3.33.19", …], "gebaut": {tag: {…}}}
+# Wahl je Kürzel: "live" (Standard, folgt jedem Update) · "morgen" · ein fester älterer Tag.
+VERSION_RE = re.compile(r"^\d{1,3}\.\d{1,3}\.\d{1,3}$")
+WAHL_SYMBOLE = ("live", "morgen")
+AELTER_ANZAHL = 5
+UEBUNG_AB = "3.29.0"                   # erste KaiScribe-Version mit Übungsmodus (kaiscribe-uebung-n1)
+WECHSEL_S = 120                        # Einmal-Code für den Versionswechsel ohne neue Anmeldung
+
+
+def version_schluessel(v):
+    try:
+        return tuple(int(x) for x in str(v).split("."))
+    except ValueError:
+        return (-1,)
+
+
+def versionen_plan(tags, live, main_version=None, aelter_n=AELTER_ANZAHL, ab=UEBUNG_AB):
+    """Welche Versionen die Übung anbietet (Mac, vor dem Bauen). tags: Release-Tags, live: Release „Latest“ (= in der
+    Ordi eingespielt), main_version: VERSION auf origin/main (schon zusammengeführt = freigegeben, noch nicht eingespielt).
+    morgen = neueste Fassung über live (Tag vor main), sonst None. aelter = die letzten aelter_n Tags unter live."""
+    if not VERSION_RE.match(str(live or "")):
+        raise ValueError("live-Version unbekannt")
+    gueltig = sorted({t for t in tags if VERSION_RE.match(str(t)) and version_schluessel(t) >= version_schluessel(ab)},
+                     key=version_schluessel)
+    lk = version_schluessel(live)
+    ueber = [t for t in gueltig if version_schluessel(t) > lk]
+    morgen, quelle = (ueber[-1], "tag") if ueber else (None, None)
+    if main_version and VERSION_RE.match(str(main_version)) and version_schluessel(main_version) > lk \
+            and (morgen is None or version_schluessel(main_version) > version_schluessel(morgen)):
+        morgen, quelle = main_version, "main"
+    aelter = [t for t in reversed(gueltig) if version_schluessel(t) < lk][:aelter_n]
+    return {"live": live, "morgen": morgen, "morgen_quelle": quelle, "aelter": aelter}
+
+
+def manifest_lesen(ordner):
+    """<basis>/versionen/versionen.json → dict (nur gültige Einträge) oder None."""
+    try:
+        with open(os.path.join(ordner, "versionen.json"), encoding="utf-8") as f:
+            m = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(m, dict) or not VERSION_RE.match(str(m.get("live") or "")):
+        return None
+    morgen = m.get("morgen") if VERSION_RE.match(str(m.get("morgen") or "")) else None
+    aelter = [t for t in (m.get("aelter") or []) if VERSION_RE.match(str(t)) and t not in (m["live"], morgen)]
+    return {**m, "morgen": morgen, "aelter": aelter}
+
+
+def version_da(ordner, tag):
+    return bool(VERSION_RE.match(str(tag or ""))) and os.path.isfile(os.path.join(ordner, tag, "index.html"))
+
+
+def version_art(manifest, tag):
+    if not manifest or not tag:
+        return None
+    if tag == manifest.get("live"):
+        return "live"
+    if tag == manifest.get("morgen"):
+        return "morgen"
+    return "aelter" if tag in manifest.get("aelter", []) else None
+
+
+def wahl_gueltig(wahl, manifest):
+    return wahl in WAHL_SYMBOLE or bool(manifest and wahl in manifest.get("aelter", []))
+
+
+def wahl_aufloesen(wahl, manifest, ordner=None):
+    """Gespeicherte Wahl → konkreter Tag. live folgt jedem Update; morgen ohne freigegebene Fassung → live; ein nicht
+    mehr angebotener/nicht gebauter Tag → live. Ohne Manifest None (alte Einzel-App unter web/)."""
+    if not manifest:
+        return None
+    live = manifest["live"]
+    if wahl == "morgen":
+        t = manifest.get("morgen") or live
+    elif wahl in manifest.get("aelter", []):
+        t = wahl
+    else:
+        t = live
+    if ordner is not None and not version_da(ordner, t):
+        return live
+    return t
+
+
+def versionen_liste(manifest, ordner):
+    """Menü ☰ → Version: Heute live · Morgen (ausgegraut, wenn keine) · die älteren Tags."""
+    if not manifest:
+        return []
+    aus = [{"wahl": "live", "tag": manifest["live"], "art": "live", "da": version_da(ordner, manifest["live"])}]
+    m = manifest.get("morgen")
+    aus.append({"wahl": "morgen", "tag": m, "art": "morgen", "da": bool(m) and version_da(ordner, m)})
+    aus += [{"wahl": t, "tag": t, "art": "aelter", "da": version_da(ordner, t)} for t in manifest.get("aelter", [])]
+    return aus
+
+
+class WahlSpeicher:
+    """Versionswahl je Kürzel auf dem Server (versionen_wahl.json), nicht im Browser – gilt an jedem Gerät."""
+
+    def __init__(self, pfad):
+        self.pfad = pfad
+        self.lock = threading.Lock()
+        try:
+            with open(pfad, encoding="utf-8") as f:
+                d = json.load(f)
+            self.d = {k: v for k, v in d.items() if k in KUERZEL and isinstance(v, str)} if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            self.d = {}
+
+    def holen(self, kuerzel):
+        return self.d.get(kuerzel, "live")
+
+    def setzen(self, kuerzel, wahl):
+        with self.lock:
+            self.d[kuerzel] = wahl
+            tmp = self.pfad + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.d, f)
+            os.replace(tmp, self.pfad)
+
+
+def index_mit_versionsleiste(html_roh, tag, art):
+    """index.html eines Versions-Baus ausliefern: vor allen anderen Skripten die Versionsleiste des Dienstes
+    (/uebung-version.js: Version im roten Balken, ☰ Version, „Neue Version verfügbar“) einhängen – geht auch in
+    alten Bauten, die das Menü noch nicht kennen."""
+    s = html_roh.decode("utf-8", "replace") if isinstance(html_roh, bytes) else str(html_roh)
+    tag_s = tag if VERSION_RE.match(str(tag or "")) else ""
+    art_s = art if art in ("live", "morgen", "aelter") else ""
+    zeile = f'<script src="/uebung-version.js" data-version="{tag_s}" data-art="{art_s}"></script>'
+    m = re.search(r"<head[^>]*>", s, re.I)
+    s = (s[:m.end()] + zeile + s[m.end():]) if m else zeile + s
+    return s.encode("utf-8")
+
+
+# ───────────────────────────────────────────── Spiegel automatisch (kaiscribe-uebung-versionen-n1) ─────────────────────────────────────────────
+SPIEGEL_FRISCH_TAGE = 7                # mindestens 1×/Woche ein junger Tag
+SPIEGEL_RUECK_TAGE = 10                # Senf-Ablage hält nur ca. 14 Tage → nur junge Tage
+SPIEGEL_MIN_FAELLE = 30                # „voller“ Ordi-Tag: ≥ 30 kp/rg-Fälle
+SPIEGEL_MAX = 200
+TAGE_AUFHEBEN = 56                     # alte Tage bleiben ≥ 4 Wochen (hier 8), die neuesten 3 immer
+
+
+def _tag_datum(t):
+    return dt.date(int(t[:4]), int(t[4:6]), int(t[6:8]))
+
+
+def spiegel_faellig(vorhanden, heute, frisch=SPIEGEL_FRISCH_TAGE):
+    """True, wenn der jüngste gespiegelte Tag älter als `frisch` Tage ist (oder keiner da)."""
+    ds = [_tag_datum(t) for t in vorhanden if TAG_RE.match(t)]
+    return not ds or (heute - max(ds)).days >= frisch
+
+
+def spiegel_kandidaten(vorhanden, heute, rueck=SPIEGEL_RUECK_TAGE):
+    """Werktage (Mo–Fr) von gestern rückwärts, noch nicht gespiegelt – jüngster zuerst."""
+    aus = []
+    for n in range(1, rueck + 1):
+        d = heute - dt.timedelta(days=n)
+        t = d.strftime("%Y%m%d")
+        if d.weekday() < 5 and t not in vorhanden:
+            aus.append(t)
+    return aus
+
+
+def tage_veraltet(vorhanden, heute, frist=TAGE_AUFHEBEN, behalten=3):
+    """Tage älter als `frist` Tage – die neuesten `behalten` bleiben immer."""
+    gueltig = sorted((t for t in vorhanden if TAG_RE.match(t)), reverse=True)
+    return [t for t in gueltig[behalten:] if (heute - _tag_datum(t)).days > frist]
 
 
 # ───────────────────────────────────────────── Konten ─────────────────────────────────────────────
@@ -435,6 +609,7 @@ class Sitzungen:
         self.uhr = uhr or (lambda: dt.datetime.now().timestamp())
         self.token = {}
         self.fehl = {}
+        self.wechsel = {}
         self.lock = threading.Lock()
 
     def anmelden(self, kuerzel, kennwort):
@@ -465,6 +640,28 @@ class Sitzungen:
     def abmelden(self, token):
         with self.lock:
             self.token.pop(str(token or ""), None)
+
+    def wechsel_code(self, token):
+        """Versionswechsel (kaiscribe-uebung-versionen-n1): Einmal-Code (WECHSEL_S s) für die neu geladene Seite, damit
+        sie ohne neue Kennwort-Eingabe weitermacht. Nur für eine gültige Sitzung."""
+        k = self.wer(token)
+        if not k:
+            return None
+        c = secrets.token_urlsafe(18)
+        with self.lock:
+            self.wechsel = {x: v for x, v in self.wechsel.items() if v[1] > self.uhr()}
+            self.wechsel[c] = (k, self.uhr() + WECHSEL_S)
+        return c
+
+    def wechsel_einloesen(self, code):
+        """Code → neues Token (einmalig, abgelaufen/unbekannt → None)."""
+        with self.lock:
+            e = self.wechsel.pop(str(code or ""), None)
+            if not e or e[1] < self.uhr():
+                return None
+            t = secrets.token_urlsafe(32)
+            self.token[t] = (e[0], self.uhr() + TOKEN_STUNDEN * 3600)
+            return t
 
 
 # ───────────────────────────────────────────── Zähler + Deckel (nur Zahlen) ─────────────────────────────────────────────

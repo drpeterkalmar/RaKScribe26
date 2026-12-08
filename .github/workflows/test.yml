@@ -223,6 +223,8 @@ jobs:
         run: node --experimental-strip-types --no-warnings uebung_test.mjs
       - name: Übungsdienst VM (Maske anonym, Ablage Word+Vergleich, Lösung erst nach Abgabe, Sperre 0 Ausgänge) (kaiscribe-uebung-n1)
         run: python tests/offline/test_uebung.py
+      - name: Übung – Versionen umschalten + automatisch aktuell (kaiscribe-uebung-versionen-n1)
+        run: python tests/offline/test_uebung_versionen.py
       - name: Typprüfung Web
         working-directory: web_app
         run: npx tsc -p tsconfig.app.json --noEmit

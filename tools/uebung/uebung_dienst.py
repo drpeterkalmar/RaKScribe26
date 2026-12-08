@@ -6,6 +6,11 @@ Web-Server (Stdlib) auf 127.0.0.1:<port>; von außen nur über `tailscale serve`
 Ablage: X:\KaiScribe-Übung\<JJJJMMTT>\<kürzel>\<RH>_<kürzel>.docx + .html (Vergleich); ohne X: → <basis>\ablage\….
 Korrektur im Browser (kaiscribe-uebung-n2, 30.11.2026): POST /api/korrektur → daneben <RH>_<kürzel>.korrektur.json (alle
 Fassungen, die letzte gilt) + .korrektur.html (abgegeben → korrigiert). Word/X: sind optional, nichts setzt sie voraus.
+Versionen (kaiscribe-uebung-versionen-n1, 08.12.2026, Georg „Versionen switchen“): jede KaiScribe-Version als eigener
+Web-Bau unter <basis>\versionen\<tag>\ (URL /v/<tag>/), versionen.json sagt live/morgen/ältere. „/“ liefert die
+gewählte Version des Kürzels (Hinweis-Cookie uebung_k = nur das Kürzel; Wahl selbst auf dem Server in
+versionen_wahl.json), sonst „Heute live“. Jede index.html bekommt die Versionsleiste /uebung-version.js eingehängt.
+Abgaben/Korrekturen speichern die Version mit (Kopf X-Uebung-Version, sonst die gewählte).
 
 HARTE SPERRE: kein CAS, keine Brücke, kein Roboter, keine Plaza/ELGA/marc/Teleimage, kein SpeechMagic – dieser Prozess
 öffnet keine einzige ausgehende Verbindung und startet keinen Unterprozess (Test: tests/offline/test_uebung.py).
@@ -55,12 +60,39 @@ class Dienst:
         try:
             with open(self.abgaben_pfad, encoding="utf-8") as f:
                 for z in json.load(f):
-                    self.abgaben[(z["k"], z["tag"], z["id"])] = {x: z[x] for x in ("befund", "datei", "versuch", "probe")
+                    self.abgaben[(z["k"], z["tag"], z["id"])] = {x: z[x] for x in ("befund", "datei", "versuch", "probe", "version")
                                                                  if x in z}
         except (OSError, ValueError, KeyError, TypeError):
             pass
         self.lock = threading.Lock()
         self._cache = {}
+        self.versionen = os.path.join(basis, "versionen")
+        self.wahl = K.WahlSpeicher(os.path.join(basis, "versionen_wahl.json"))
+        self._manifest = (None, None)
+
+    def manifest(self):
+        p = os.path.join(self.versionen, "versionen.json")
+        try:
+            mt = os.path.getmtime(p)
+        except OSError:
+            return None
+        if self._manifest[0] != mt:
+            self._manifest = (mt, K.manifest_lesen(self.versionen))
+        return self._manifest[1]
+
+    def aktiv(self, kuerzel):
+        """Konkrete Version, die das Kürzel gewählt hat (None ohne Versions-Bauten)."""
+        return K.wahl_aufloesen(self.wahl.holen(kuerzel), self.manifest(), self.versionen)
+
+    def versions_info(self, kuerzel=None):
+        m = self.manifest()
+        if not m:
+            return None
+        aus = {"live": m["live"], "morgen": m.get("morgen"), "liste": K.versionen_liste(m, self.versionen)}
+        if kuerzel:
+            aus["wahl"] = self.wahl.holen(kuerzel)
+            aus["aktiv"] = self.aktiv(kuerzel)
+        return aus
 
     def abgaben_sichern(self):
         tmp = self.abgaben_pfad + ".tmp"
@@ -125,18 +157,20 @@ class Handler(BaseHTTPRequestHandler):
         if o == PAGES_HERKUNFT:
             self.send_header("Access-Control-Allow-Origin", o)
             self.send_header("Vary", "Origin")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Uebung-Version")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Cache-Control", "no-store")
 
-    def _json(self, code, obj):
+    def _json(self, code, obj, extra=None):
         b = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(b)))
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self._kopf_sicher()
         self.end_headers()
         self.wfile.write(b)
@@ -182,10 +216,36 @@ class Handler(BaseHTTPRequestHandler):
             return self._api_get(u.path, q)
         return self._statisch(u.path)
 
+    def _kuerzel_hinweis(self):
+        """Nur ein Hinweis, welches Kürzel diesen Browser zuletzt benutzt hat (kein Zugang!) → dessen Versionswahl für „/“."""
+        m = re.search(r"(?:^|;\s*)uebung_k=([a-z]{2})(?:;|$)", self.headers.get("Cookie") or "")
+        return m.group(1) if m and m.group(1) in K.KUERZEL else None
+
     def _statisch(self, pfad):
+        d = self.dienst
         rel = urllib.parse.unquote(pfad).lstrip("/") or "index.html"
-        voll = os.path.realpath(os.path.join(self.dienst.web, rel))
-        wurzel = os.path.realpath(self.dienst.web)
+        if rel == "uebung-version.js":          # Versionsleiste (liegt beim Programm, nicht im Web-Bau)
+            try:
+                with open(os.path.join(HIER, "uebung_version.js"), "rb") as f:
+                    return self._bytes(200, f.read(), "application/javascript; charset=utf-8")
+            except OSError:
+                return self._json(404, {"fehler": "nicht da"})
+        m = d.manifest()
+        tag, wurzel = None, os.path.realpath(d.web)
+        mv = re.match(r"^v/([0-9.]+)(?:/(.*))?$", rel)
+        if mv and m and K.version_art(m, mv.group(1)) and K.version_da(d.versionen, mv.group(1)):
+            tag, rel = mv.group(1), (mv.group(2) or "index.html")
+        elif m and (mv or rel == "index.html" or not os.path.isfile(os.path.join(wurzel, rel))):
+            # „/“, unbekannte Seiten und nicht (mehr) angebotene Versionen: gewählte Version des Kürzels, sonst Heute live
+            k = self._kuerzel_hinweis()
+            tag = d.aktiv(k) if k else K.wahl_aufloesen("live", m, d.versionen)
+            if K.version_da(d.versionen, tag):
+                rel = "index.html"
+            else:
+                tag = None                      # Versions-Bau fehlt → alte Einzel-App unter web/
+        if tag:
+            wurzel = os.path.realpath(os.path.join(d.versionen, tag))
+        voll = os.path.realpath(os.path.join(wurzel, rel))
         if not voll.startswith(wurzel + os.sep) and voll != wurzel:
             return self._json(404, {"fehler": "nicht da"})
         if not os.path.isfile(voll):
@@ -198,18 +258,31 @@ class Handler(BaseHTTPRequestHandler):
         typ = mimetypes.guess_type(voll)[0] or "application/octet-stream"
         if typ.startswith("text/") or typ in ("application/javascript", "application/json"):
             typ += "; charset=utf-8"
+        if tag and os.path.basename(voll) == "index.html":
+            b = K.index_mit_versionsleiste(b, tag, K.version_art(m, tag))
         self._bytes(200, b, typ)
+
+    def _version_der_anfrage(self, k, body=None):
+        """KaiScribe-Version, aus der eine Abgabe/Korrektur kommt: Kopf der Versionsleiste, sonst Angabe im Körper,
+        sonst die gewählte Version des Kürzels."""
+        for v in (self.headers.get("X-Uebung-Version"), (body or {}).get("version")):
+            if v and K.VERSION_RE.match(str(v)):
+                return str(v)
+        return self.dienst.aktiv(k)
 
     def _api_get(self, pfad, q):
         d = self.dienst
         if pfad == "/api/status":
             return self._json(200, {"dienst": "kaiscribe-uebung", "version": K.VERSION, "variante": self._variante(q),
-                                    "kuerzel": list(K.KUERZEL)})
+                                    "kuerzel": list(K.KUERZEL), "versionen": d.versions_info()})
         k = self._wer()
         if not k:
             return self._json(401, {"fehler": "anmelden"})
         tag = (q.get("tag") or [""])[0]
         var = self._variante(q)
+        if pfad == "/api/version":
+            vi = d.versions_info(k)
+            return self._json(200, vi or {"liste": [], "wahl": "live", "aktiv": None})
         if pfad == "/api/tage":
             return self._json(200, {"tage": K.tage(d.daten), "variante": var, "kuerzel": k,
                                     "stt_rest_s": d.zaehler.stt_rest_s(k)})
@@ -286,13 +359,19 @@ class Handler(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(u.query)
         body = self._koerper()
         if u.path == "/api/anmelden":
-            t, fehler = d.sitzungen.anmelden(body.get("kuerzel"), body.get("kennwort") or "")
-            if not t:
-                return self._json(403 if fehler == "falsch" else 429, {"fehler": fehler})
+            if body.get("wechsel"):            # Versionswechsel: Einmal-Code der vorigen Seite statt Kennwort
+                t = d.sitzungen.wechsel_einloesen(body.get("wechsel"))
+                if not t:
+                    return self._json(403, {"fehler": "wechsel abgelaufen"})
+            else:
+                t, fehler = d.sitzungen.anmelden(body.get("kuerzel"), body.get("kennwort") or "")
+                if not t:
+                    return self._json(403 if fehler == "falsch" else 429, {"fehler": fehler})
             k = d.sitzungen.wer(t)
             d.zaehler.zaehlen(k, "anmeldung")
             return self._json(200, {"token": t, "kuerzel": k, "variante": self._variante(q),
-                                    "stt_rest_s": d.zaehler.stt_rest_s(k)})
+                                    "stt_rest_s": d.zaehler.stt_rest_s(k), "versionen": d.versions_info(k)},
+                              {"Set-Cookie": f"uebung_k={k}; Path=/; Max-Age=31536000; SameSite=Strict; Secure; HttpOnly"})
         k = self._wer()
         if not k:
             return self._json(401, {"fehler": "anmelden"})
@@ -300,6 +379,21 @@ class Handler(BaseHTTPRequestHandler):
             a = self.headers.get("Authorization") or ""
             d.sitzungen.abmelden(a[7:])
             return self._json(200, {"ok": True})
+        if u.path == "/api/version":
+            # Versionswahl je Kürzel speichern (Server, gilt an jedem Gerät) → Einmal-Code fürs Neuladen ohne Kennwort
+            m = d.manifest()
+            wahl = str(body.get("wahl") or "")
+            if not m or not K.wahl_gueltig(wahl, m):
+                return self._json(400, {"fehler": "version"})
+            if wahl == "morgen" and not (m.get("morgen") and K.version_da(d.versionen, m["morgen"])):
+                return self._json(409, {"fehler": "keine Morgen-Version"})
+            if wahl not in K.WAHL_SYMBOLE and not K.version_da(d.versionen, wahl):
+                return self._json(409, {"fehler": "version nicht gebaut"})
+            d.wahl.setzen(k, wahl)
+            d.zaehler.zaehlen(k, "version")
+            a = self.headers.get("Authorization") or ""
+            return self._json(200, {"ok": True, "wahl": wahl, "aktiv": d.aktiv(k), "wechsel": d.sitzungen.wechsel_code(a[7:]),
+                                    "ziel": f"/v/{d.aktiv(k)}/?uebung"})
         if u.path == "/api/stt":
             # Vor jeder Aufnahme: Rest abfragen ("sekunden": 0) bzw. nach der Aufnahme buchen ("sekunden": Audio-s)
             s = body.get("sekunden")
@@ -333,15 +427,18 @@ class Handler(BaseHTTPRequestHandler):
                 with open(stamm + ".docx", "xb") as fh:
                     fh.write(docx)
                 ops = K.wort_diff(befund, f.get("loesung") or "")
-                kopf = f"{fid} · {'; '.join(f.get('untersuchungen') or [])} · Übung {k} · Tag {tag}"
+                version = self._version_der_anfrage(k, body)
+                kopf = (f"{fid} · {'; '.join(f.get('untersuchungen') or [])} · Übung {k} · Tag {tag}"
+                        + (f" · KaiScribe {version}" if version else ""))
                 with open(stamm + ".html", "x", encoding="utf-8") as fh:
                     fh.write(K.diff_html(ops, kopf, befund, f.get("loesung") or "", diktat))
                 d.abgaben[(k, tag, fid)] = {"befund": befund, "datei": stamm + ".docx", "versuch": n,
+                                            **({"version": version} if version else {}),
                                             **({"probe": True} if body.get("probe") else {})}
                 d.abgaben_sichern()
             d.zaehler.zaehlen(k, "abgabe")
             return self._json(200, {"ok": True, "ablage": os.path.basename(stamm) + ".docx", "versuch": n,
-                                    "zahlen": K.diff_zahlen(ops)})
+                                    "version": version, "zahlen": K.diff_zahlen(ops)})
         if u.path == "/api/korrektur":
             # Korrektur im Browser: nur zur eigenen Abgabe (Kürzel aus der Anmeldung), schreibt nur in die Übungsablage
             tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
@@ -356,7 +453,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(500, {"fehler": "ablage"})
             with d.lock:
                 kj = K.korrektur_dazu(pfad, ab["befund"], text, fid, k, tag, ab.get("versuch", 1),
-                                      probe=bool(body.get("probe") or ab.get("probe")))
+                                      probe=bool(body.get("probe") or ab.get("probe")),
+                                      version=ab.get("version") or self._version_der_anfrage(k, body))
                 kopf = f"{fid} · Übung {k} · Tag {tag}"
                 tmp = pfad[:-5] + ".html.tmp"
                 with open(tmp, "w", encoding="utf-8") as fh:

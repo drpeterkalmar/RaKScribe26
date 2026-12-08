@@ -212,33 +212,31 @@ def fall_bauen(b, ausk, pat, tag):
     return haus, anonym
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", required=True)
-    ap.add_argument("--basis", default=r"C:\RaK\kaiscribe_uebung")
-    ap.add_argument("--max", type=int, default=120)
-    ap.add_argument("--erkunden", action="store_true", help="nur Spalten/Zähler, nichts schreiben")
-    a = ap.parse_args()
-    if not K.TAG_RE.match(a.tag):
-        sys.exit("tag JJJJMMTT")
+def verbinden():
+    """casdb + Einstellungen + frage(sql) – None ohne sqlplus/Anmeldung."""
     import casdb
     e = casdb.Einstellungen({})
     befehl = [casdb.sqlplus_finden(e.sqlplus)]
     anm = casdb.anmeldung_lesen(e.anmeldung)
     if not befehl[0] or not anm:
         print("SPIEGEL FEHLER kein sqlplus/keine Anmeldung")
-        sys.exit(1)
+        return None
 
     def frage(sql, frist=180):
         _c, aus = casdb.sqlplus_ausfuehren(befehl, e.ziel, anm[0], anm[1], sql_sicher(sql), frist_s=frist)
         _v, _f, abs_, fehler = casdb.abschnitte(aus)
         return abs_, fehler
 
+    return casdb, e, frage
+
+
+def final_besuche(casdb, frage, tag):
+    """Vidierte/gedruckte Befunde der Kürzel kp/rg an einem Tag (ohne Testpatient) → (Liste, Geschlechts-Spalte)."""
     abs_, fehler = frage(spalten_sql(casdb))
     spalten = [str(z).strip().upper() for z in abs_.get("spalten") or [] if str(z).strip()]
     sex_spalte = next((s for s in GESCHLECHT_SPALTEN if s in spalten), None)
     print(f"SPIEGEL spalten geschlecht={sex_spalte or '-'} geb={'BIRTHDATEDATE' in spalten} fehler={','.join(fehler) or '-'}")
-    abs_, fehler = frage(liste_sql(casdb, a.tag))
+    abs_, fehler = frage(liste_sql(casdb, tag))
     besuche = [b for b in casdb._json_zeilen(abs_.get("liste"))
                if re.fullmatch(r"\d{11}", str(b.get("nr") or "")) and str(b.get("wer") or "") in K.KUERZEL
                and str(b.get("pid") or "").lstrip("0") != TESTPATIENT and str(b.get("rh") or "").isdigit()]
@@ -246,9 +244,26 @@ def main():
              or str(b.get("ob") or "") == "B"]
     print(f"SPIEGEL liste={len(besuche)} final={len(final)} " +
           " ".join(f"{k}={sum(1 for b in final if b['wer'] == k)}" for k in K.KUERZEL) + f" fehler={','.join(fehler) or '-'}")
-    if a.erkunden:
-        return
-    final = final[:a.max]
+    return final, sex_spalte
+
+
+def zaehlen(tag, verbindung=None):
+    """Wie viele fertige kp/rg-Fälle hat der Tag? (nur SELECT, schreibt nichts) → {kürzel: n} oder None."""
+    v = verbindung or verbinden()
+    if not v:
+        return None
+    final, _s = final_besuche(v[0], v[2], tag)
+    return {k: sum(1 for b in final if b["wer"] == k) for k in K.KUERZEL}
+
+
+def tag_spiegeln(tag, basis, max_n=120, verbindung=None):
+    """Einen Tag spiegeln → Zähler-dict (None bei Fehler). Schreibt nur <basis>\\daten\\<tag>\\."""
+    v = verbindung or verbinden()
+    if not v:
+        return None
+    casdb, e, frage = v
+    final, sex_spalte = final_besuche(casdb, frage, tag)
+    final = final[:max_n]
     pats = {}
     pids = sorted({b["pid"] for b in final})
     for i in range(0, len(pids), 200):
@@ -262,7 +277,7 @@ def main():
         if not ant.ok or not (ant.daten or {}).get("gefunden"):
             z["fehler"] += 1
             continue
-        h, an = fall_bauen(b, ant.daten, pats.get(str(b["pid"]), {}), a.tag)
+        h, an = fall_bauen(b, ant.daten, pats.get(str(b["pid"]), {}), tag)
         haus_l.append(h)
         anon_l.append(an)
         z["ok"] += 1
@@ -271,17 +286,32 @@ def main():
         z["vorbefund"] += bool(an.get("vorbefund"))
         z["loesung"] += bool(an.get("loesung"))
         z["ausgeblendet"] += len(an.get("hinweise") or [])
-    ziel = os.path.join(a.basis, "daten", a.tag)
+    ziel = os.path.join(basis, "daten", tag)
     os.makedirs(ziel, exist_ok=True)
     stand = K.jetzt().isoformat(timespec="seconds")
     for name, faelle in (("haus", haus_l), ("anonym", anon_l)):
-        d = {"tag": a.tag, "variante": name, "stand": stand, "version": K.VERSION, "faelle": faelle,
+        d = {"tag": tag, "variante": name, "stand": stand, "version": K.VERSION, "faelle": faelle,
              "senf_fehlt": sum(1 for f in faelle if not f.get("senf"))}
         tmp = os.path.join(ziel, name + ".tmp")
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False)
         os.replace(tmp, os.path.join(ziel, name + ".json"))
     print("SPIEGEL " + json.dumps(z) + " " + " ".join(f"{k}={sum(1 for f in anon_l if f['kuerzel'] == k)}" for k in K.KUERZEL))
+    return z
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--basis", default=r"C:\RaK\kaiscribe_uebung")
+    ap.add_argument("--max", type=int, default=120)
+    ap.add_argument("--erkunden", action="store_true", help="nur Spalten/Zähler, nichts schreiben")
+    a = ap.parse_args()
+    if not K.TAG_RE.match(a.tag):
+        sys.exit("tag JJJJMMTT")
+    if a.erkunden:
+        sys.exit(0 if zaehlen(a.tag) is not None else 1)
+    sys.exit(0 if tag_spiegeln(a.tag, a.basis, a.max) is not None else 1)
 
 
 if __name__ == "__main__":

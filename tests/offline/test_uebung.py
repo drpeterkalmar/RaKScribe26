@@ -320,15 +320,15 @@ with tempfile.TemporaryDirectory() as td:
     w = next(x for x in liste if x["quelle"] == "word")
     check("Korrekturen: Word-Diff abgegeben → korrigiert", any(o == "+" and "Leichte" in t for o, t in w["diff"])
           and any(o == "-" and "Unauffällig." in t for o, t in w["diff"]), w)
-    check("Korrekturen: anonym (nur Tag/RH/Kürzel/Quelle/Diff)", set(w) == {"tag", "rh", "kuerzel", "quelle", "zeit",
-                                                                        "fassungen", "zahlen", "diff"})
+    check("Korrekturen: anonym (nur Tag/RH/Kürzel/Version/Quelle/Diff)", set(w) == {"tag", "rh", "kuerzel", "quelle", "zeit",
+                                                                                "fassungen", "version", "zahlen", "diff"})
     check("Korrekturen: --seit filtert", K.korrekturen_sammeln(abg, seit="20991231") == [])
     import korrekturen as KO  # noqa: E402
     import contextlib  # noqa: E402
     aus = io.StringIO()
     with contextlib.redirect_stdout(aus):
         KO.main(["--basis", str(basis)])
-    check("korrekturen.py: Textliste", "KORREKTUREN 1" in aus.getvalue() and "KORREKTUR 20261123 RH12 kp browser Fassungen=2"
+    check("korrekturen.py: Textliste", "KORREKTUREN 1" in aus.getvalue() and "KORREKTUR 20261123 RH12 kp v? browser Fassungen=2"
           in aus.getvalue() and "+ Kleiner" in aus.getvalue(), aus.getvalue())
     # Probe (Live-Beleg des Jobs) zählt nie als Regel-Vorschlag
     st, j, _h = req("POST", "/api/abgabe", {"tag": "20261123", "id": "RH12", "befund": befund, "probe": True}, token=tk)
@@ -401,9 +401,9 @@ for datei in ("uebung_dienst.py", "uebung_kern.py", "korrekturen.py"):
 roh_d = (UE / "uebung_dienst.py").read_text(encoding="utf-8")
 import re as _re  # noqa: E402
 api = sorted(set(_re.findall(r'(?:u\.path|pfad) == "(/api/[a-z]+)"', roh_d)))
-check("SPERRE: Dienst kennt genau diese Endpunkte (neu nur /api/korrektur, schreibt nur in die Übungsablage)",
+check("SPERRE: Dienst kennt genau diese Endpunkte (n2: /api/korrektur, versionen-n1: /api/version)",
       api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/faelle", "/api/fall", "/api/korrektur", "/api/loesung",
-              "/api/status", "/api/stt", "/api/tage", "/api/word"], api)
+              "/api/status", "/api/stt", "/api/tage", "/api/version", "/api/word"], api)
 km = ast.parse((ROOT / "source_code" / "ki_maske.py").read_text(encoding="utf-8"))
 km_imp = {a.name for n in ast.walk(km) if isinstance(n, ast.Import) for a in n.names} | \
          {n.module for n in ast.walk(km) if isinstance(n, ast.ImportFrom)}

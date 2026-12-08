@@ -32,11 +32,32 @@ auch von zuhause mit der Web-App.“
    Tag, RH, Kürzel, Quelle (browser/word), Wort-Diff. Wortlaute gehen nur über das Regel-Register mit Test live, nie
    automatisch. Live-Proben (`?uebung&probe`) sind als Testeintrag gekennzeichnet und zählen nicht (`--mit-probe`).
 
+10. **Versionen umschalten** (kaiscribe-uebung-versionen-n1, Georg 07.12.2026: „Peters Version für morgen gegen eine
+    ältere“): ☰ → **Version** bzw. der rote Knopf unten rechts („KaiScribe 3.35.0 · heute live ☰“). Zur Wahl:
+    **Heute live** (Standard, folgt jedem Update) · **Morgen** (neuere, schon zusammengeführte, aber noch nicht in der
+    Ordi eingespielte Fassung; ausgegraut, wenn es keine gibt) · die **5 älteren** Release-Tags. Jede Version ist ein
+    eigener Web-Bau unter `C:\RaK\kaiscribe_uebung\versionen\<tag>\` (URL `/v/<tag>/`, gleiche Sperre, roter Balken
+    nennt die Version). Die Wahl speichert der Dienst je Kürzel (`versionen_wahl.json`, gilt an jedem Gerät); „/“
+    öffnet die gewählte Version (Hinweis-Cookie `uebung_k` = nur das Kürzel, ohne Cookie: Heute live, nach der
+    Anmeldung wechselt die Seite selbst). Wechsel = Seite lädt neu, neue Bauten melden sich mit einem Einmal-Code
+    (120 s) ohne Kennwort an, ältere Bauten einmal mit Kennwort. Abgaben/Korrekturen speichern die Version
+    (`abgaben.json`, `.korrektur.json`, Vergleich-HTML „KaiScribe x.y.z“), `korrekturen.py` zeigt sie (`v3.35.0`).
+    Die Versionsleiste `/uebung-version.js` liefert der Dienst selbst und hängt sie in jede index.html ein – so geht
+    das Umschalten auch in alten Bauten ohne eigenes Menü.
+11. **Automatisch aktuell**: Hermes-Cron „KaiScribe-Übung auffrischen“ 05:30 + 19:30 (ordifrei) →
+    `vm_uebung.py auffrischen`: Heute live = GitHub-Release „Latest“ (= in der Ordi eingespielt), Morgen = VERSION auf
+    `origin/main` bzw. neuerer Tag, dazu 5 ältere Tags; fehlende oder von anderem Commit stammende Bauten werden am Mac
+    gebaut (Wegwerf-Arbeitskopie, Vite-Basis `/v/<tag>/`) und hochgeladen, nicht mehr angebotene gelöscht – **ohne
+    Neustart** (der Dienst liest `versionen.json` je Anfrage). Danach auf der VM `auffrischen.py`: ist der jüngste Tag
+    ≥ 7 Tage alt, wird der jüngste Werktag der letzten 10 Tage mit ≥ 30 fertigen kp/rg-Fällen gespiegelt (`--max 200`,
+    CAS nur SELECT); Tage älter als 8 Wochen gehen weg (die neuesten 3 bleiben immer, alte Tage also ≥ 4 Wochen).
+    Hat sich die Live-Version geändert, zeigt die offene App „Neue Version verfügbar – neu laden“ (Abfrage alle 5 min).
+
 ## Harte Sperre (Code, keine Einstellung)
 
 - Web: `sperreEinrichten()` vor dem ersten Render – Zwischenablage, sendBeacon, WebSocket, window.open und jedes
   fetch/XHR-Ziel außer STT/Befund-KI/Drive-Schlüssel/Übungsdienst werden abgefangen und gezählt (`uebung_test.mjs`).
-- Dienst: einziger neuer Weg seit n2 ist `POST /api/korrektur` (schreibt nur neben die eigene Abgabe; Test kennt die
+- Dienst: neue Wege seit n2 `POST /api/korrektur` und seit versionen-n1 `GET/POST /api/version` (Wahl je Kürzel) (schreibt nur neben die eigene Abgabe; Test kennt die
   vollständige Endpunkt-Liste). Keine ausgehende Verbindung, kein Unterprozess, kein CAS/Brücke/Roboter/Plaza/ELGA/SpeechMagic-Import
   (`tests/offline/test_uebung.py`, 0 Aufrufe abgefangen). Der Spiegel lässt nur `SET TRANSACTION READ ONLY` + SELECT +
   ROLLBACK zu.
@@ -52,6 +73,8 @@ python3 tools/uebung/vm_uebung.py spiegeln 20261123          # Tag spiegeln (CAS
 /usr/bin/python3 tools/uebung/e2e_uebung_web.py --probe      # Browser-Probe lokal, ohne Geld
 ```
 `python3 tools/uebung/vm_uebung.py korrekturen --seit 20261127`   # Korrekturen (nur lesen, anonym)
+`python3 tools/uebung/vm_uebung.py auffrischen [--trocken] [--ohne-spiegel]`   # Versionen bauen/hochladen + junger Tag
+`python3 tools/uebung/vm_uebung.py einspielen` baut seit versionen-n1 fehlende Versionen gleich mit (`--ohne-versionen`: nicht)
 `python3 tools/uebung/vm_uebung.py zurueck`   # voriges Paket (vor dem letzten einspielen) zurück + Neustart
 `/usr/bin/python3 tools/uebung/e2e_uebung_web.py --probe --handy`   # iPhone-Größe (390×844, Touch), lokal ohne Geld
 

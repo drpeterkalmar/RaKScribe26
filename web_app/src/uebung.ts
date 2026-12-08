@@ -37,6 +37,20 @@ export function uebungBasis(href: string): string | null {
   }
 }
 
+/** kaiscribe-uebung-versionen-n1: Ereignis, mit dem das ☰-Menü die Versionsliste der Versionsleiste
+ *  (/uebung-version.js, vom Übungsdienst in jede Version eingehängt) öffnet. */
+export const UEBUNG_VERSION_EREIGNIS = 'uebung-version';
+
+/** Einmal-Code nach einem Versionswechsel (?wechsel=…) – nur Zeichen eines token_urlsafe, sonst null. */
+export function uebungWechselCode(href: string): string | null {
+  try {
+    const c = new URL(href).searchParams.get('wechsel') || '';
+    return /^[A-Za-z0-9_-]{8,64}$/.test(c) ? c : null;
+  } catch {
+    return null;
+  }
+}
+
 export type Versuch = { art: string; ziel: string };
 
 /** Sperre an einem Fenster-Objekt (Browser: window; Test: Attrappe) einrichten. Gibt die Liste der abgefangenen
@@ -141,7 +155,7 @@ export class UebungDienst {
     if (init.body) kopf['Content-Type'] = 'application/json';
     const r = await this.f(this.basis + pfad, { ...init, headers: kopf });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(({ 401: 'Bitte neu anmelden', 403: j.fehler === 'erst abgeben' ? 'Erst abgeben, dann Lösung' : 'Kennwort falsch',
+    if (!r.ok) throw new Error(({ 401: 'Bitte neu anmelden', 403: j.fehler === 'erst abgeben' ? 'Erst abgeben, dann Lösung' : j.fehler === 'wechsel abgelaufen' ? 'Bitte anmelden (Versionswechsel abgelaufen)' : 'Kennwort falsch',
       429: 'Zu viele Versuche – 15 min gesperrt', 404: 'Nicht gefunden' } as Record<number, string>)[r.status] || `Übungsdienst: Fehler ${r.status}`);
     return j as T;
   }
@@ -149,6 +163,13 @@ export class UebungDienst {
   async anmelden(kuerzel: string, kennwort: string) {
     const j = await this.rufen<{ token: string; kuerzel: string; variante: string; stt_rest_s: number }>('/api/anmelden',
       { method: 'POST', body: JSON.stringify({ kuerzel, kennwort }) });
+    this.token = j.token; this.kuerzel = j.kuerzel; this.variante = j.variante; this.sttRestS = j.stt_rest_s;
+    return j;
+  }
+  /** Versionswechsel: Einmal-Code der vorigen Seite statt Kennwort (kaiscribe-uebung-versionen-n1). */
+  async wechselAnmelden(code: string) {
+    const j = await this.rufen<{ token: string; kuerzel: string; variante: string; stt_rest_s: number }>('/api/anmelden',
+      { method: 'POST', body: JSON.stringify({ wechsel: code }) });
     this.token = j.token; this.kuerzel = j.kuerzel; this.variante = j.variante; this.sttRestS = j.stt_rest_s;
     return j;
   }
