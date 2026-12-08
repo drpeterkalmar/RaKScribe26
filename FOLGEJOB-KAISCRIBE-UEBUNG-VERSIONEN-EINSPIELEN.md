@@ -32,9 +32,10 @@ und belegt live.
    - Roter Balken / Leiste: Browser-Probe (schwere Spur, ein Browser, stumm) gegen die Live-URL am Mac oder
      `e2e_uebung_web.py --probe`: Knopf „KaiScribe 3.35.0 · heute live ☰“ sichtbar, Liste öffnet, Wechsel auf 3.33.19
      und zurück. Screenshot in den Bericht (keine Patientendaten – Probe-Fall bzw. nur Startseite vor Fallwahl).
-5. Hermes-Cron „KaiScribe-Übung auffrischen“ prüfen (`hermes cron list`, 05:30 + 19:30, Zustellung local) – legt der
-   Bau-Job an; fehlt er: `hermes cron create "30 5,19 * * *" --name "KaiScribe-Übung auffrischen" --script
-   kaiscribe_uebung_auffrischen.sh --no-agent --deliver local`.
+5. Auffrisch-Lauf prüfen: Server-Cron `dca0d148f07b` (05:30 + 19:30, local, `ssh standby '~/.local/bin/hermes cron list'`)
+   → Werkbank-Lauf `kaiscribe_uebung_auffrischen.sh` am Mac (steht in `~/.hermes/fleet/werkbank/lauf_erlaubt.txt`).
+   Einmal von Hand probieren: `~/.hermes/scripts/mac_werkbank.sh lauf kaiscribe_uebung_auffrischen.sh` → muss
+   „VERSIONEN aktuell“ + AUFFRISCHEN-Zeilen zeigen (geht `gh` im Lauf nicht, nimmt er den neuesten Tag als live).
 6. Nur nach echtem Beleg: kurze Mail von hermes@roentgen-am-kai.at („Hermi“) an g.riegler@pucmed.at, Cc
    dr.peter.kalmar@gmail.com, Betreff „KaiScribe-Übung: Versionswahl ist da“, Text sinngemäß: „Versionswahl ist da:
    ☰ → Version (oder roter Knopf unten rechts). Heute live ist Standard und zieht Updates selbst nach – im Browser

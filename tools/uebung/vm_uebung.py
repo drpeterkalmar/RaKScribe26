@@ -107,10 +107,14 @@ def stand_holen():
     r = subprocess.run(['gh', 'release', 'view', '--json', 'tagName', '-q', '.tagName'], cwd=REPO, capture_output=True,
                        text=True, timeout=60)
     live = r.stdout.strip()
-    if r.returncode or not K.VERSION_RE.match(live):
-        raise SystemExit('UEBUNG_VM FEHLER Live-Version (gh release view) ' + (r.stderr or live)[-200:])
     git('fetch', '--quiet', '--tags', 'origin', 'main', frist=180)
     tags = [t for t in git('tag', '--list').split() if K.VERSION_RE.match(t)]
+    if r.returncode or not K.VERSION_RE.match(live):
+        # gh ohne Anmeldung (z. B. im Werkbank-Lauf): Release-Tags entstehen beim Einspielen → neuester Tag
+        if not tags:
+            raise SystemExit('UEBUNG_VM FEHLER Live-Version (gh release view) ' + (r.stderr or live)[-200:])
+        live = max(tags, key=K.version_schluessel)
+        print('VERSIONEN live aus dem neuesten Tag (gh nicht lesbar):', live)
     main_commit = git('rev-parse', 'origin/main')
     main_version = git('show', 'origin/main:VERSION').strip()
     return live, tags, main_version, main_commit

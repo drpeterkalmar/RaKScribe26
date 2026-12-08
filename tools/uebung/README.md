@@ -44,7 +44,8 @@ auch von zuhause mit der Web-App.“
     (`abgaben.json`, `.korrektur.json`, Vergleich-HTML „KaiScribe x.y.z“), `korrekturen.py` zeigt sie (`v3.35.0`).
     Die Versionsleiste `/uebung-version.js` liefert der Dienst selbst und hängt sie in jede index.html ein – so geht
     das Umschalten auch in alten Bauten ohne eigenes Menü.
-11. **Automatisch aktuell**: Hermes-Cron „KaiScribe-Übung auffrischen“ 05:30 + 19:30 (ordifrei) →
+11. **Automatisch aktuell**: Hermes-Cron „KaiScribe-Übung auffrischen“ 05:30 + 19:30 (ordifrei; Server-Cron `dca0d148f07b`
+    → Werkbank-Lauf am Mac `~/.hermes/scripts/kaiscribe_uebung_auffrischen.sh` im Hauptordner) →
     `vm_uebung.py auffrischen`: Heute live = GitHub-Release „Latest“ (= in der Ordi eingespielt), Morgen = VERSION auf
     `origin/main` bzw. neuerer Tag, dazu 5 ältere Tags; fehlende oder von anderem Commit stammende Bauten werden am Mac
     gebaut (Wegwerf-Arbeitskopie, Vite-Basis `/v/<tag>/`) und hochgeladen, nicht mehr angebotene gelöscht – **ohne

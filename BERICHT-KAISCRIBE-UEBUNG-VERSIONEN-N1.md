@@ -15,7 +15,8 @@ für morgen gegen eine ältere“. Umsetzung zentral im Übungsdienst der VM (ke
   zeigt `v3.35.0`. Einziger neuer Endpunkt `GET/POST /api/version`; Befund-KI/STT-Deckel unverändert.
 - **Automatisch aktuell**: `vm_uebung.py auffrischen` (Release „Latest“ = live, fehlende Bauten bauen + hochladen ohne
   Neustart) + `auffrischen.py` auf der VM (≥ 1×/Woche junger voller Tag ≥ 30 kp/rg, `--max 200`; Tage > 8 Wochen weg,
-  neueste 3 bleiben). Hermes-Cron 05:30 + 19:30 (local). `einspielen` baut Versionen gleich mit.
+  neueste 3 bleiben). Server-Cron `dca0d148f07b` 05:30 + 19:30 (local) → Werkbank-Lauf am Mac
+  (`~/.hermes/scripts/kaiscribe_uebung_auffrischen.sh`, Eintrag in `fleet/werkbank/lauf_erlaubt.txt`). `einspielen` baut Versionen gleich mit.
 - App (ab der nächsten Version): Balken „ÜBUNG – nichts wird gesendet · KaiScribe x.y.z“, ☰-Eintrag „Version“,
   Anmeldung per Einmal-Code; `index.html`-Neuladen nach fehlender Datei behält `?uebung`.
 
