@@ -312,6 +312,36 @@ check("IB-Lab-Satz in Kompakt ohne Sonderfarbe (normale Befundfarbe)",
       'tag_configure("ibl_auffaellig", foreground=KP_TEXT' in QUELLE)
 app.cas_abbrechen()
 
+# ───────────── kp-lampe-ibl-n1: echter Weg – Fuß li + Knie li, FROG kommt, KOALA nicht → IB Lab eingebaut ─────────────
+FROG_LI = {"accno": "T-0101", "ziffer": 1, "modul": "frog", "name": "FROG", "modul_name": "IB Lab FROG",
+           "version": 1, "aktualisiert": "2026-10-13T18:00:00", "seiten": ["links"],
+           "befundteil": ["Calcaneusneigungswinkel links 12,4° (IB Lab FROG)."],
+           "ergebnis": ["Pes planus links (Calcaneusneigungswinkel 12,4°)."], "hinweise": [], "nicht_zugeordnet": []}
+app = neue_app()
+auftrag("20261205045", "kk2")                      # wie im Windows-Test: vorher ein anderer Auftrag, abgebrochen
+app._cas_einmal()
+takt(app, 0.5)
+leistungen("kk2", "20261205045", [L("fussl", "Fuß li.", "fuß_in_2_ebenen", "links")])
+ibl("kk2", "20261205045", [FROG_LI])
+app._cas_einmal()
+takt(app, 3.0)
+app.cas_abbrechen()
+takt(app, 0.5)
+auftrag("20261205046", "kk3")
+app._cas_einmal()
+takt(app, 0.5)
+leistungen("kk3", "20261205046", [L("fussl", "Fuß li.", "fuß_in_2_ebenen", "links"),
+                                  L("kniel", "Kniegelenk li.", "kniegelenk_in_2_ebenen", "links")])
+ibl("kk3", "20261205046", [FROG_LI])
+app._cas_einmal()
+takt(app, 4.0)
+check("RH057 echter Weg: FROG im Vorschlag, KOALA nicht gekommen → IB Lab ✓ eingebaut (KOALA nur Info)",
+      "IB Lab ✓ eingebaut" in app._kp_lampe_text and "KOALA nicht gekommen" in app._kp_lampe_text
+      and "Calcaneusneigungswinkel links 12,4°" in app.result_text.text,
+      (app._kp_lampe_text, getattr(app, "_ibl_im_befund", None), app.result_text.text))
+app.cas_abbrechen()
+takt(app, 0.3)
+
 # ───────────── kp-lampe-ibl-n1 (Peter 09.12.2026, RH057): vermutetes KOALA hält das Lämpchen nicht auf gelb ─────────────
 from types import SimpleNamespace as _NS  # noqa: E402
 _hat = mod._ibl.hat_inhalt

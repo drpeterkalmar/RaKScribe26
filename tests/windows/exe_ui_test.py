@@ -600,17 +600,18 @@ def fall_k(state, work, hwnd=None):
     k["uebernehmen2"] = ph("kp_uebernehmen#2")
     erg = ordner / "cas_ergebnis_20261205044.txt"
     k["ergebnis1"] = erg.read_text(encoding="utf-8") if erg.exists() else None
+    # kp-lampe-ibl-n1 (RH057, Peter 09.12.2026): FROG da und eingebaut, KOALA (Knie) vermutet, aber nicht gekommen →
+    # IB-Lab-Anteil eingebaut, KOALA nur als Info – nie „IB Lab … wartet“. Direkt nach dem EOL von kk1 (Feld leer); nach
+    # einem von Hand geänderten, abgebrochenen Fall gehört das Feld Peter und es gibt bewusst keinen neuen Vorschlag.
+    auftrag("20261205046", "kk3", [L_FUSS_K, L_KNIE_K], [dict(IBL_FROG_LI, accno="T-0157")])
+    k["rh057"] = ph("cas_status#kk3", 4.0)
+    ph("cas_abbrechen#kk3")
     auftrag("20261205045", "kk2", [L_MAMS, L_MAMMASONO])
     datei("20261205045.json", dict(SENF_MAMMO_K, nr="20261205045"), senf)
     k["mammo"] = ph("cas_status#kk2", 7.0)
     bild("K_vorbefuellt_mammo.png")
     k["birads"] = ph("kp_birads#1")
     ph("cas_abbrechen#kk2")
-    # kp-lampe-ibl-n1 (RH057, Peter 09.12.2026): FROG da und eingebaut, KOALA (Knie) vermutet, aber nicht gekommen →
-    # IB-Lab-Anteil eingebaut, KOALA nur als Info – nie „IB Lab … wartet“
-    auftrag("20261205046", "kk3", [L_FUSS_K, L_KNIE_K], [IBL_FROG_LI])
-    k["rh057"] = ph("cas_status#kk3", 4.0)
-    ph("cas_abbrechen#kk3")
     k["voll"] = ph("kp_voll#1", 0.5)
     bild("K_vollansicht.png")
     k["zurueck_kompakt"] = ph("kp_kompakt#2", 0.5)
