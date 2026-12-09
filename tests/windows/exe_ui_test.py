@@ -521,6 +521,7 @@ def fall_m(state, work, hwnd=None):
 
 # kaiscribe-kompakt-n1 (Fall K): Kompaktansicht – Auftrag kp (Fuß links + FROG), Senf kommt später, Mammo mit Vorbefund
 L_FUSS_K = _l("fussl", "Fuß li.", "Röntgen", "fuß_in_2_ebenen", "links")
+L_KNIE_K = _l("kniel", "Kniegelenk li.", "Röntgen", "kniegelenk_in_2_ebenen", "links")
 SENF_K = {"v": 2, "status": "fertig", "befund": "auffaellig", "zeit": "2026-12-05T09:40:00", "weitere_laufen": False,
           "eintraege": [{"id": "f_k1", "status": "fertig", "art": "Röntgen", "untersuchung": "fussl",
                          "titel": {"fussl": "Röntgen des linken Fußes in 2 Ebenen"}, "befund": "auffaellig", "zeilen": []}],
@@ -605,6 +606,11 @@ def fall_k(state, work, hwnd=None):
     bild("K_vorbefuellt_mammo.png")
     k["birads"] = ph("kp_birads#1")
     ph("cas_abbrechen#kk2")
+    # kp-lampe-ibl-n1 (RH057, Peter 09.12.2026): FROG da und eingebaut, KOALA (Knie) vermutet, aber nicht gekommen →
+    # IB-Lab-Anteil eingebaut, KOALA nur als Info – nie „IB Lab … wartet“
+    auftrag("20261205046", "kk3", [L_FUSS_K, L_KNIE_K], [IBL_FROG_LI])
+    k["rh057"] = ph("cas_status#kk3", 4.0)
+    ph("cas_abbrechen#kk3")
     k["voll"] = ph("kp_voll#1", 0.5)
     bild("K_vollansicht.png")
     k["zurueck_kompakt"] = ph("kp_kompakt#2", 0.5)
@@ -1520,6 +1526,9 @@ ck("Mammo unauffällig → Vorbefund-Text + Prüfzeile + Vara-Zeile im Feld, BI-
    and not ((mam.get("maske") or {}).get("sichtbar")), str(mam.get("result_voll"))[:500])
 ck("BI-RADS-Leiste setzt den Wert im Ergebnis", "BI-RADS 1" in str((KK.get("birads") or {}).get("result_voll")),
    str((KK.get("birads") or {}).get("result_voll"))[-200:])
+ck("RH057: FROG eingebaut, KOALA nicht gekommen → IB Lab ✓ eingebaut (KOALA nur Info), kein „IB Lab … wartet“",
+   "IB Lab ✓ eingebaut" in gk("rh057", "lampe_text", "") and "KOALA nicht gekommen" in gk("rh057", "lampe_text", "")
+   and "IB Lab … wartet" not in gk("rh057", "lampe_text", ""), str(gk("rh057", "lampe_text")))
 ck("⋯ → Vollansicht wirkt sofort (Kopfzeile + Diktatfeld wieder da), ☰ → Kompaktansicht zurück",
    gk("voll", "an") is False and gk("voll", "kopfzeile_voll_sichtbar") is True and gk("voll", "diktat_links_sichtbar") is True
    and gk("zurueck_kompakt", "an") is True, f"{gk('voll')} / {gk('zurueck_kompakt', 'an')}")
