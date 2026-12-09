@@ -537,6 +537,10 @@ check("Testfall: zu alte Datei → None (bleibt liegen)", M.testfall_lesen(tf, j
       and os.path.exists(tf))
 open(tf, "w", encoding="utf-8").write("irgendwas")
 check("Testfall: unbekannter Inhalt → None", M.testfall_lesen(tf) is None)
+_src = (ROOT / "source_code" / "sm_einfuegen.py").read_text(encoding="utf-8")
+check("Testfall „absturz“: nativer Thread statt ctypes.string_at (das fängt ctypes als OSError ab)",
+      "k.CreateThread(None, 0, 1, None, 0, None)" in _src and "TerminateProcess" in _src
+      and "ctypes.string_at(1, 1)  " not in _src.replace("ctypes.string_at(1, 1) fängt", ""))
 check("Win32.einfuegen ruft den Testfall vor dem ersten Schritt auf",
       "self._testfall()\n        self._schritt(\"Markierung lesen\")" in (ROOT / "source_code" / "sm_einfuegen.py").read_text(encoding="utf-8"))
 

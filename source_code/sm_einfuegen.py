@@ -1990,7 +1990,21 @@ class Win32:
         if art == "einfrieren":
             ctypes.PyDLL("kernel32").Sleep(0xFFFFFFFF)       # PyDLL hält den GIL → der ganze Prozess steht
         else:
-            ctypes.string_at(1, 1)                           # Zugriffsverletzung → nativer Absturz
+            # Abnahme 09.12. (AA rot): ctypes.string_at(1, 1) fängt die Zugriffsverletzung selbst ab (→ OSError, der Prozess
+            # lebt weiter). Darum ein nativer Thread mit ungültiger Startadresse: die Verletzung passiert außerhalb jedes
+            # ctypes-Aufrufs (faulthandler schreibt das Absturz-Protokoll, Windows beendet den Prozess). Hilfsweise
+            # TerminateProcess mit dem Ausnahmecode, falls der Prozess wider Erwarten noch lebt.
+            k = ctypes.WinDLL("kernel32")
+            k.CreateThread.restype = ctypes.c_void_p
+            k.CreateThread.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_void_p,
+                                       ctypes.c_uint32, ctypes.c_void_p]
+            k.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+            h = k.CreateThread(None, 0, 1, None, 0, None)
+            if h:
+                k.WaitForSingleObject(h, 10000)
+            k.GetCurrentProcess.restype = ctypes.c_void_p
+            k.TerminateProcess.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+            k.TerminateProcess(k.GetCurrentProcess(), 0xC0000005)
 
     def _ablage(self):
         """sm-waechter-eingefroren-n1: Zwischenablage über ctypes (Ablage, unter Windows in __init__ gesetzt); ohne sie
