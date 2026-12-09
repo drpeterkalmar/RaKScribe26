@@ -316,7 +316,7 @@ def main():
             d.save_as(str(ziel))
             check(f"8.{i} Word-Download (docx)", ziel.read_bytes()[:2] == b"PK" and ziel.suffix == ".docx", d.suggested_filename)
             ergebnisse.append({"fall": i + 1, "art": "live-STT" if live else "text", "s": round(dauer, 1),
-                               "ablage": m.group(1) if m else None, "aehnlich": int(m.group(2)) if m else None})
+                               "ablage": m.group(1) if m else None, "aehnlich": None})
             pg.keyboard.press("F9")
             time.sleep(0.5)
         sperre = pg.evaluate("() => (window.__uebungSperre || []).map(v => v.art)")
