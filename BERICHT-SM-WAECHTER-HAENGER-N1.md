@@ -106,8 +106,37 @@ Fr 04.12.2026 09:33–09:36, Job sm-waechter-haenger-n1-kontrolle, nur lesend ü
 - **Karte #681:** Peters Handgriff (ab-/anmelden) ist nicht mehr nötig, weil CASWS10 seit 07:35 einen frischen 3.33.16-Wächter hat. Die Karte ist noch **nicht** geschlossen, weil der kp-Beleg fehlt; sie steht jetzt auf „wartet“ (Notiz eingetragen).
   Folgejob **`sm-waechter-haenger-n1-kontrolle2`** ab heute 15:30 (nur lesen, Ressource ordi): erster kp-„steht drin“-Beleg. Findet er ihn, schließt er #681. Gibt es noch kein kp-Diktat, reicht er sich bis höchstens Mi 09.12. an den nächsten Ordi-Tag weiter.
 
+## Nachtrag Kontrolle 09.12.
+Mi 09.12.2026, Abfrage 11:34, Job sm-waechter-haenger-n1-kontrolle2, nur lesend über den Ordi-Hermes (RL gilt für alle PCs, maskiert `20261209(\d{3})` → RH$1). Auftrag und Antwort liegen in `~/cj/work/sm-waechter-haenger-n1-kontrolle2/` (k3_auftrag.txt, k3_out.txt).
+- **Stand X:** KaiScribe **3.35.0** (56 979 324 B, SHA 6816cc381e7e, seit 07.12. 10:22). Sie enthält die Fixes 3.33.15/16 (Hänger) und 3.33.19 (#699) unverändert.
+- **Wächter je PC (Startzeilen):** CASWS10/cas (kp) 07:27:28 pid 21036, ab **09:15:10 pid 4068** (vom Fenster neu gestartet, siehe unten). RAKCLIENT04/plaza (rg) 07:28:41, CASWS08/cas 07:29:25, CASWS14/cas seit 07.12. 10:24 (Nachfolger nach dem Tausch). Alle vier Lebenszeichen sind frisch (11:33–11:34), Zustand `laeuft`. 3.33.19 läuft nirgends mehr, überall der Nachfolger 3.35.0.
+- **kp-Beleg: da.** Erstes `RH001: SpeechMagic-Diktat (kp) erkannt` um 08:05:43, `Versuch 1/10 – 9 Zeile(n) … eingefügt` um 08:07:28, `Kontrolle nach 3 s – steht drin` um 08:07:31.
+- **Zählung 09.12. 06:00–11:34:**
+
+| | erkannt | nachträglich | drin | aufgegeben | hängt | kein Senf | Senf nicht fertig (RH zuletzt) | [SENF]-Marke blieb |
+|---|---|---|---|---|---|---|---|---|
+| kp | 17 | 0 | 13 | 0 | 0 | 0 | 3 (RH002, RH090, RH098) | 2 |
+| rg | 0 | – | – | – | – | – | – | – |
+
+  Offen ist RH030 (08:46): Das ist der Absturz um 08:47:38, siehe unten. Bei 7 RH war der Senf zeitweise „noch nicht fertig“; 4 davon kamen beim späteren Öffnen doch noch ins Diktat (Zählung laut Ordi-Hermes). Senf-Dateien `20261209*.json`: 62, davon 60 fertig. Merker `speechmagic\20261209*.json`: 14, keiner „unbestaetigt“.
+- **Hänger (Zweck dieser Kontrolle):** 0× „hängt“, 0× „hing seit“, 0× „startet neu“, 0× „vom Vorgänger übernommen“, 0× „Zwischenablage: … antwortet nicht“, 0× „aufgegeben“. Der Hänger vom 03.12. kam nicht wieder.
+  **Aber:** Um 08:47:38 (RH030, „füge ein“) ist der Wächter an CASWS10 **nativ abgestürzt**: keine Zeile, Prozess weg. Weder Frist noch Herzschlag konnten greifen, weil sie im selben Prozess laufen. Peter hat KaiScribe um 09:15 neu gestartet, das Fenster startete daraufhin den Wächter neu. Der Absturz ist eine eigene Ursache (Lesen der Zwischenablage über pywin32). Den Fix hat **3.35.2** (sm-waechter-eingefroren-n1: sicheres Lesen und Wachhund von außen); eingespielt wird heute ab 17:30 (`sm-waechter-eingefroren-n1-einspielen`). Kein `absturz_*.log` (das gibt es erst ab 3.35.2), kein Notschalter `speechmagic_einfuegen_aus.txt`.
+- **Karte #681 geschlossen:** kp hat 13× „steht drin“, kein Hänger. Der Absturz läuft getrennt unter sm-waechter-eingefroren-n1.
+
+### #699 / Fehlerliste 07.12. Punkt 8 (Diktatnummer unklar)
+- **„Diktatnummer unklar – nichts eingefügt“: kp 16×** (rg 0, weil rg bis 11:34 kein SM-Diktat hatte). **„Nummer nachträglich bestimmt“: 0×.** Ziel war ≤ 2 je Kürzel und Tag → **verfehlt.** Vergleich kp: 01.12. 67×, 03.12. 17× (ganzer Tag); heute 16× schon bis 11:34.
+- **Diagnose-Verteilung:**
+  - 12× `kein Startprozess (kp) in den 2 min davor erfasst; Takt bis 0.5 s` (einmal 0.6 s). Die eigene Startwache sieht gar keinen Startprozess; der Takt ist nicht schuld.
+  - 4× `letzter Startprozess (kp) 46.0 / 63.3 / 96.1 / 98.8 s vor dem Fenster, schon vergeben`.
+- **Fensterdauer (n s):** 21, 2, 20, 62, 53, 39, 3, 39, 112, 17, 92, 88, 15, 4, 34, 44. 11 von 16 sind ≥ 17 s, also echte Diktate ohne Senf. Die Fenster kommen oft in Ketten 0–8 s nach dem Schließen des vorigen (10:49–10:51, 10:53, 11:21–11:24, 11:31–11:32). Das spricht für Weiterschalten oder Wiederöffnen im laufenden SpeechMagic ohne neuen Startprozess mit -d/-n.
+- **Fehl-Einfügungen: 0.** Es gibt keine RH mit „nachträglich“ (also kein Risiko aus dem neuen Pfad). Keine RH wurde mehrfach ohne „Diktat geschlossen“ befüllt, und keine Senf-Datei gehört zu zwei RH. Der Rückweg ist deshalb nicht nötig.
+- **Startwache-Fehler / Takt-Fehler / Traceback seit 05.12. 08:28:** 0 / 0 / 0.
+- **Folge:** Kanban **#699 → tun** (Notiz mit Zahlen). Fix-Job **`sm-diktatnummer-unklar-n2`** ist eingereiht (Ressource ordi, nach dem 3.35.2-Einspielen, frühestens Do 10.12. 12:00), Brief `FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N2.md`. Häufigste Diagnose und damit nächster Fix: „kein Startprozess erfasst“. Die Nummer muss ohne Startprozess eindeutig bestimmt werden, z. B. über Fenstertitel/Felder, die Brücke oder Dateien im Diktat-Ordner; nie raten.
+- **Mammo-Cursor (mammo-maske-cursor-rechts-n1):** Nicht belegbar. Im RL stehen am 09.12. 0 Zeilen `[MASKE] Record:`, und auch in den heutigen Logs unter X:\KaiScribe\Daten gibt es keine. Ins gemeinsame RL schreiben derzeit nur die Wächter; die Fenster-Logs der Arzt-PCs sind von hier nicht sichtbar.
+
 ## Abschluss
-Heute hast du bis 09:33 noch nicht diktiert, deshalb gibt es noch keinen Beleg für dich (eingefügt 0 von 0).
-Der neue Senf-Wächter läuft seit 07:35 frisch an deinem PC. Bei Georg kam der Senf heute 9-mal ohne einen einzigen Hänger.
-Ab- und Anmelden ist nicht mehr nötig, du musst nichts tun. Ab 15:30 schaue ich nach deinem ersten Diktat.
-Neu aufgefallen: 5 Diktate von Georg ohne erkannte Nummer (also ohne Senf). Das wird repariert (Karte #699).
+Heute kam der Senf bei dir 13-mal von 17 erkannten Diktaten (3× war er noch nicht fertig).
+Der Hänger vom 03.12. kam nicht wieder. Um 08:47 ist der Wächter aber abgestürzt (RH030). Das ist ein anderer Fehler, die Reparatur 3.35.2 wird heute ab 17:30 eingespielt.
+Neu: 16-mal öffnete ein Diktat ohne erkannte Nummer, dort kam kein Senf. Falscher Senf kam nirgends hin.
+Das wird ab morgen repariert (Karte #699). Wahrscheinlich passiert es, wenn du in SpeechMagic direkt zum nächsten Diktat weiterschaltest.
+Du musst nichts tun.
