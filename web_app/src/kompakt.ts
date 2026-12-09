@@ -40,7 +40,7 @@ export function lampe(z: Zustaende): Farbe {
 export function lampeText(z: Zustaende, zeiten: Partial<Record<Quelle, string>> = {}, gruende: Partial<Record<Quelle, string>> = {}): string {
   return QUELLEN.map(q => {
     const s = z[q] ?? 'nicht', n = NAMEN[q];
-    if (s === 'eingebaut') return `${n} ✓ eingebaut` + (zeiten[q] ? ` ${zeiten[q]}` : '');
+    if (s === 'eingebaut') return `${n} ✓ eingebaut` + (zeiten[q] ? ` ${zeiten[q]}` : '') + (gruende[q] ? ` (${gruende[q]})` : '');
     if (s === 'da') return `${n} ✓ liegt vor – wird eingebaut`;
     if (s === 'wartet') return `${n} … wartet`;
     if (s === 'fehler') return `${n} ✗ kein Ergebnis` + (gruende[q] ? ` (${gruende[q]})` : '');

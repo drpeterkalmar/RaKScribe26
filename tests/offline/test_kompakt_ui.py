@@ -312,5 +312,37 @@ check("IB-Lab-Satz in Kompakt ohne Sonderfarbe (normale Befundfarbe)",
       'tag_configure("ibl_auffaellig", foreground=KP_TEXT' in QUELLE)
 app.cas_abbrechen()
 
+# ───────────── kp-lampe-ibl-n1 (Peter 09.12.2026, RH057): vermutetes KOALA hält das Lämpchen nicht auf gelb ─────────────
+from types import SimpleNamespace as _NS  # noqa: E402
+_hat = mod._ibl.hat_inhalt
+mod._ibl.hat_inhalt = lambda b: True
+app._ibl_an = lambda: True
+app._senf = None
+app._kp_zeiten = {}
+app._cas = _NS(benutzer="kp", leistungen=[
+    L("kniepatr", "Knie re. 2 Ebenen + Patella axial", "kniegelenk_in_2_ebenen_mit_patella_axial", "rechts"),
+    L("ganzbein", "Ganzbeinaufnahme im Stand", "ganzbeinaufnahme_im_stand"),
+    L("kniel", "Kniegelenk li.", "kniegelenk_in_2_ebenen", "links")])
+BS = [_NS(modul="lama", schluessel="lama1", version=1), _NS(modul="rbfracture", schluessel="rbf1", version=2)]
+app._ibl_bausteine = lambda: BS
+app._kp_t0 = time.time() - 290
+app._ibl_im_befund = {}
+z, _zt, g = app._kp_lampe_zustaende()
+check("RH057: LAMA + RBfracture da, noch nicht im Befund → IB Lab gelb (liegt vor)", z["ibl"] == kp.DA, (z, g))
+app._ibl_im_befund = {"lama1": 1, "rbf1": 2}
+z, _zt, g = app._kp_lampe_zustaende()
+check("RH057: beide im Befund, KOALA (KNIEL) nicht gekommen → IB Lab eingebaut (grün), KOALA nur als Info",
+      z["ibl"] == kp.EINGEBAUT and g.get("ibl", "") in ("", "KOALA nicht gekommen"), (z, g))
+app._ibl_bausteine = lambda: []
+app._kp_t0 = time.time() - 30
+z, _zt, g = app._kp_lampe_zustaende()
+check("Gegenprobe: nichts da, LAMA erwartet → gelb (wartet)", z["ibl"] == kp.WARTET, (z, g))
+app._kp_t0 = time.time() - kp.IBL_FRIST_S - 1
+z, _zt, g = app._kp_lampe_zustaende()
+check("… nach 10 min rot („nach 10 min noch nichts“)", z["ibl"] == kp.FEHLER and g.get("ibl") == "nach 10 min noch nichts",
+      (z, g))
+mod._ibl.hat_inhalt = _hat
+app._cas = None
+
 print("\n" + ("✅ alle Prüfungen bestanden" if not fails else f"❌ {fails} FAIL"))
 sys.exit(1 if fails else 0)

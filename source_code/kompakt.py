@@ -654,12 +654,38 @@ def pruefzeilen(text):
 # ───────────────────────────── Lämpchen ─────────────────────────────
 _IBL_REGELN = (   # Weichen-Regeln (ris-mods weiche/regeln/module.toml, Stand 02.12.2026) – Röntgen, Region → Modul
     ("HIPPO", lambda l, t: bool(l.regionen & {"becken", "huefte"})),
-    ("KOALA", lambda l, t: "knie" in l.regionen),
+    ("KOALA", lambda l, t: "knie" in l.regionen and _knie_frontal(l, t)),
     ("FROG", lambda l, t: "fuss" in l.regionen and not (re.search(r"zehe|calcaneus|kalkaneus|ferse", t)
                                                        and not re.search(r"fu(?:ß|ss)", t))),
     ("LAMA", lambda l, t: "ganzbein" in t),
     ("SQUIRREL", lambda l, t: l.vorlage in (cv.GWS_AP, cv.GWS_GESAMT) or bool(re.search(r"gesamte wirbels|ganz\w* (?:ws|wirbels)", t))),
 )
+
+
+# kp-lampe-ibl-n1 (Peter 09.12.2026, RH057): KOALA nur, wo die Weiche ihn wirklich schickt (ris-mods weiche/knie.py
+# struktur + senden.knie_gruppenregel/PROTHESE_WORT): nur Knie a.p. – nie reine Patella-/Defilee-/Seit-Aufnahmen, nie Knie
+# mit Prothese (ganze Studie), und nicht neben einer Ganzbein-Aufnahme im selben Auftrag (Bildzahl/Gruppenregel passt
+# dort nicht sicher). KOALA bleibt trotzdem nur „vermutet“ (Modellschwelle, Metall) → hält das Lämpchen nie auf (ibl_zustand).
+_KNIE_KUERZEL = {"kniel", "knier", "knie2", "kniepat", "kniepatl", "kniepatr", "kniepat2"}
+_NUR_PATELLA = {"pa", "pa1", "pa2", "ptl", "ptr", "patdef", "patdef1", "patdef2"}
+_PATELLA_ZUSATZ = re.compile(r"(?:mit\s+|\+\s*)?patella\w*\.?\s*(?:ax|tang|defil)\w*\.?|(?:axial|tangential)\w*\s+patella\w*", re.I)
+_PROTHESE_WORT = re.compile(r"(?<![a-zäöüß])(k-?tep|knie-?tep|tep|tka|uka|hemi(-?tep|schlitten)?|schlitten\w*|"
+                            r"\w*prothe(s|t)\w*|oberflächenersatz)(?![a-zäöüß])", re.I)
+
+
+def _knie_frontal(l, t):
+    kurz = str(l.kurz or "").strip().casefold()
+    if kurz in _NUR_PATELLA:
+        return False
+    if kurz in _KNIE_KUERZEL:
+        return True
+    rest = _PATELLA_ZUSATZ.sub(" ", t)
+    if not re.search(r"knie|gonarthr", rest):
+        return False                                   # nur Patella
+    if re.search(r"seitl|lateral|\blat\b|axial|tangential|defil", rest) and not re.search(
+            r"ebene|a\.?\s?p\b|a\.\s?p\.|p\.\s?a\.|frontal|stehend|belast", rest):
+        return False                                   # nur seitlich/axial
+    return True
 
 
 def ibl_erwartet(leistungen, templates, alter=None):
@@ -677,6 +703,10 @@ def ibl_erwartet(leistungen, templates, alter=None):
         for modul, regel in _IBL_REGELN:
             if regel(l, t):
                 out.add(modul)
+    if "KOALA" in out:
+        alle_t = " ".join(f"{x.get('kurz') or ''} {x.get('text') or ''}" for x in leistungen if isinstance(x, dict))
+        if "ganzbein" in alle_t.lower() or "LAMA" in out or _PROTHESE_WORT.search(alle_t):
+            out.discard("KOALA")
     kurz = [str(x.get("kurz") or "").strip().lower() for x in leistungen if isinstance(x, dict) and not x.get("ohne_vorlage")]
     if kurz and all(k == "handl" for k in kurz):
         out.add("PANDA")
@@ -704,6 +734,27 @@ def senf_hat_vara(d):
     return any(re.match(r"^\s*(?:RH\s*\d*\s*·\s*)?Vara\s*:", z, re.I) for z in zeilen)
 
 
+def ibl_zustand(erwartet, da, fertig, alt_s):
+    """kp-lampe-ibl-n1 (Peter 09.12.2026, RH057): IB-Lab-Anteil des Lämpchens → (zustand, grund).
+    erwartet = vermutete Module (ibl_erwartet), da = Module der vorliegenden Bausteine, fertig = alle vorliegenden
+    (mit Inhalt) stehen im Befund, alt_s = Sekunden seit Auftragsbeginn.
+    Liegen Bausteine vor und sind alle eingebaut → EINGEBAUT (grün); nicht gekommene, nur vermutete Module halten das
+    Lämpchen nie auf gelb, sie stehen nur als Info im Text („KOALA nicht gekommen“). Gelb nur, solange gar kein Baustein
+    da ist und einer erwartet wird (bis IBL_FRIST_S, danach rot) oder ein vorhandener noch nicht eingebaut ist."""
+    erwartet = {str(m).upper() for m in erwartet or ()}
+    da = {str(m).upper() for m in da or ()}
+    if da:
+        if not fertig:
+            return DA, ""
+        fehlt = sorted(erwartet - da)
+        return EINGEBAUT, (", ".join(fehlt) + " nicht gekommen") if fehlt else ""
+    if erwartet:
+        if alt_s < IBL_FRIST_S:
+            return WARTET, ""
+        return FEHLER, "nach 10 min noch nichts"
+    return NICHT, ""
+
+
 def lampe(zustaende):
     """{quelle: zustand} → Farbe. grau: nichts zu erwarten · rot: ein erwartetes Ergebnis mit Fehler/Zeitüberschreitung ·
     gelb: etwas fehlt noch bzw. wird gerade eingebaut · grün: alles Erwartete liegt vor und ist eingebaut."""
@@ -725,7 +776,8 @@ def lampe_text(zustaende, zeiten=None, gruende=None):
         z = zustaende.get(q, NICHT)
         n = NAMEN[q]
         if z == EINGEBAUT:
-            out.append(f"{n} ✓ eingebaut" + (f" {zeiten[q]}" if zeiten.get(q) else ""))
+            out.append(f"{n} ✓ eingebaut" + (f" {zeiten[q]}" if zeiten.get(q) else "")
+                       + (f" ({gruende[q]})" if gruende.get(q) else ""))
         elif z == DA:
             out.append(f"{n} ✓ liegt vor – wird eingebaut")
         elif z == WARTET:

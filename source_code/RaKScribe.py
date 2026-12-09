@@ -5611,19 +5611,13 @@ class RaKScribeApp(ctk.CTk):
         erw = _kp.ibl_erwartet(leistungen, RADIOLOGY_TEMPLATES) if self._ibl_an() else set()
         bs = self._ibl_bausteine() if self._ibl_an() else []
         da = {str(b.modul or "").upper() for b in bs}
+        fertig = False
         if bs:
             im = getattr(self, "_ibl_im_befund", {}) or {}
             fertig = all(im.get(b.schluessel) == b.version for b in bs if _ibl.hat_inhalt(b))
-            if not fertig:
-                z["ibl"] = _kp.DA
-            elif erw - da:
-                z["ibl"] = _kp.WARTET if alt < _kp.IBL_FRIST_S else _kp.EINGEBAUT
-            else:
-                z["ibl"] = _kp.EINGEBAUT
-        elif erw:
-            z["ibl"] = _kp.WARTET if alt < _kp.IBL_FRIST_S else _kp.FEHLER
-            if z["ibl"] == _kp.FEHLER:
-                gruende["ibl"] = "nach 10 min noch nichts"
+        z["ibl"], g = _kp.ibl_zustand(erw, da, fertig, alt)   # kp-lampe-ibl-n1: vermutete Module halten nie auf gelb
+        if g:
+            gruende["ibl"] = g
         if _kp.vara_erwartet(leistungen):
             if d is not None and _kp.senf_hat_vara(d):
                 z["vara"] = _kp.EINGEBAUT if getattr(self, "_kp_vara_eingebaut", False) else _kp.DA

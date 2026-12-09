@@ -269,6 +269,39 @@ check("Rho erst ab 50 J. (Alter bekannt), nicht mit DEXA im Auftrag; PANDA nur b
       and "RHO" not in K.ibl_erwartet([LWS, L("dexa", "Knochendichtemessung DEXA", "knochendichtemessung_dexa")], T, alter=60)
       and K.ibl_erwartet([HANDL], T) == {"PANDA"} and "PANDA" not in K.ibl_erwartet([HANDL, KNIE], T))
 
+# kp-lampe-ibl-n1 (Peter 09.12.2026, RH057): KOALA nur, wo die Weiche ihn schickt (Knie a.p., ohne Prothese, ohne Ganzbein)
+KNIEPAT = L("kniepatr", "Knie re. 2 Ebenen + Patella axial", "kniegelenk_in_2_ebenen_mit_patella_axial", "rechts")
+GANZBEIN = L("ganzbein", "Ganzbeinaufnahme im Stand", "ganzbeinaufnahme_im_stand")
+PAT_ALLEIN = L("ptr", "Patella re. axial", "kniegelenk_in_2_ebenen", "rechts")
+KNIE_SEITL = L("kniesl", "Knie re. seitlich", "kniegelenk_in_2_ebenen", "rechts")
+KNIE_TEP = L("knier", "Knie re. 2 Ebenen bei Knie-TEP", "knieprothese", "rechts")
+check("IB Lab erwartet: Knie 2 Ebenen + Patella axial → KOALA", K.ibl_erwartet([KNIEPAT], T) == {"KOALA"},
+      K.ibl_erwartet([KNIEPAT], T))
+check("RH057: Knie + Patella axial + Ganzbein → LAMA, kein KOALA (Weiche schickt ihn neben Ganzbein nicht sicher)",
+      K.ibl_erwartet([KNIEPAT, GANZBEIN], T) == {"LAMA"}, K.ibl_erwartet([KNIEPAT, GANZBEIN], T))
+check("Kein KOALA: Patella allein, Knie nur seitlich, Knie mit Prothese",
+      "KOALA" not in K.ibl_erwartet([PAT_ALLEIN], T) and "KOALA" not in K.ibl_erwartet([KNIE_SEITL], T)
+      and "KOALA" not in K.ibl_erwartet([KNIE_TEP], T),
+      (K.ibl_erwartet([PAT_ALLEIN], T), K.ibl_erwartet([KNIE_SEITL], T), K.ibl_erwartet([KNIE_TEP], T)))
+
+# Lämpchen-Anteil IB Lab (ibl_zustand): vermutete, nicht gekommene Module halten nie auf gelb
+z, g = K.ibl_zustand({"KOALA", "LAMA"}, {"LAMA", "RBFRACTURE"}, True, 290)
+check("RH057: LAMA + RBfracture da und eingebaut, KOALA nicht gekommen → eingebaut (grün), Info „KOALA nicht gekommen“",
+      z == E and g == "KOALA nicht gekommen" and K.lampe({"senf": E, "ibl": z}) == K.GRUEN, (z, g))
+txt = K.lampe_text({"senf": E, "ibl": z}, {"ibl": "12:27"}, {"ibl": g})
+check("… Drüberfahr-Text nennt KOALA nur als Info", "IB Lab ✓ eingebaut 12:27 (KOALA nicht gekommen)" in txt, txt)
+check("… vorhandener Baustein noch nicht eingebaut → gelb (liegt vor)",
+      K.ibl_zustand({"KOALA"}, {"LAMA"}, False, 30) == (D, "") and K.lampe({"senf": E, "ibl": D}) == K.GELB)
+check("… alle erwarteten da und eingebaut → grün ohne Info", K.ibl_zustand({"LAMA"}, {"LAMA"}, True, 30) == (E, ""))
+check("Gegenprobe: nichts da, KOALA erwartet → gelb (wartet), nach 10 min rot",
+      K.ibl_zustand({"KOALA"}, set(), False, 0) == (W, "") and K.ibl_zustand({"KOALA"}, set(), False, K.IBL_FRIST_S - 1)[0] == W
+      and K.ibl_zustand({"KOALA"}, set(), False, K.IBL_FRIST_S) == (F, "nach 10 min noch nichts")
+      and K.lampe({"senf": E, "ibl": F}) == K.ROT)
+check("Nichts erwartet, nichts da → nicht zuständig", K.ibl_zustand(set(), set(), False, 9999) == (N, ""))
+check("Modul kommt später doch (nach Einbau von LAMA) → kurz gelb, nach Einbau wieder grün",
+      K.ibl_zustand({"KOALA", "LAMA"}, {"LAMA", "KOALA"}, False, 400)[0] == D
+      and K.ibl_zustand({"KOALA", "LAMA"}, {"LAMA", "KOALA"}, True, 420) == (E, ""))
+
 # ───────────────────────────── BI-RADS-/ACR-Leiste, Prüfzeilen ─────────────────────────────
 check("werte_lesen: stehende Werte für die markierte Taste", K.werte_lesen(t6) == {"acr": "B", "birads": "2"}
       and K.werte_lesen("## X\n\n## Ergebnis\nBefund.") == {"acr": "", "birads": ""}, K.werte_lesen(t6))
