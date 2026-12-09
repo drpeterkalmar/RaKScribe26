@@ -279,6 +279,11 @@ check("IB Lab erwartet: Knie 2 Ebenen + Patella axial → KOALA", K.ibl_erwartet
       K.ibl_erwartet([KNIEPAT], T))
 check("RH057: Knie + Patella axial + Ganzbein → LAMA, kein KOALA (Weiche schickt ihn neben Ganzbein nicht sicher)",
       K.ibl_erwartet([KNIEPAT, GANZBEIN], T) == {"LAMA"}, K.ibl_erwartet([KNIEPAT, GANZBEIN], T))
+UEX = L("uex", "Untere Extremität im Stand", "ganzbeinaufnahme_im_stand")
+UEX_OHNE = dict(L("uex2", "Untere Extremitäten bds. stehend", "ganzbeinaufnahme_im_stand"), vorlage=None)
+check("Ganzbein auch über die CAS-Kürzel uex/bld (ohne das Wort „Ganzbein“) → LAMA, kein KOALA",
+      K.ibl_erwartet([KNIEPAT, UEX], T) == {"LAMA"} and "LAMA" in K.ibl_erwartet([UEX_OHNE], T),
+      (K.ibl_erwartet([KNIEPAT, UEX], T), K.ibl_erwartet([UEX_OHNE], T)))
 check("Kein KOALA: Patella allein, Knie nur seitlich, Knie mit Prothese",
       "KOALA" not in K.ibl_erwartet([PAT_ALLEIN], T) and "KOALA" not in K.ibl_erwartet([KNIE_SEITL], T)
       and "KOALA" not in K.ibl_erwartet([KNIE_TEP], T),

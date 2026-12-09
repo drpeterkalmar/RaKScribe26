@@ -657,7 +657,7 @@ _IBL_REGELN = (   # Weichen-Regeln (ris-mods weiche/regeln/module.toml, Stand 02
     ("KOALA", lambda l, t: "knie" in l.regionen and _knie_frontal(l, t)),
     ("FROG", lambda l, t: "fuss" in l.regionen and not (re.search(r"zehe|calcaneus|kalkaneus|ferse", t)
                                                        and not re.search(r"fu(?:ß|ss)", t))),
-    ("LAMA", lambda l, t: "ganzbein" in t),
+    ("LAMA", lambda l, t: _ganzbein(l, t)),
     ("SQUIRREL", lambda l, t: l.vorlage in (cv.GWS_AP, cv.GWS_GESAMT) or bool(re.search(r"gesamte wirbels|ganz\w* (?:ws|wirbels)", t))),
 )
 
@@ -671,6 +671,15 @@ _NUR_PATELLA = {"pa", "pa1", "pa2", "ptl", "ptr", "patdef", "patdef1", "patdef2"
 _PATELLA_ZUSATZ = re.compile(r"(?:mit\s+|\+\s*)?patella\w*\.?\s*(?:ax|tang|defil)\w*\.?|(?:axial|tangential)\w*\s+patella\w*", re.I)
 _PROTHESE_WORT = re.compile(r"(?<![a-zäöüß])(k-?tep|knie-?tep|tep|tka|uka|hemi(-?tep|schlitten)?|schlitten\w*|"
                             r"\w*prothe(s|t)\w*|oberflächenersatz)(?![a-zäöüß])", re.I)
+
+
+# Weiche regionen.toml [Ganzbein]: Kürzel uex/uex1/uex2/bld/bld1/bld2, Organprogramm ganzbein/beinachse/beinlänge
+_GANZBEIN_KUERZEL = {"uex", "uex1", "uex2", "bld", "bld1", "bld2"}
+
+
+def _ganzbein(l, t):
+    return (str(l.kurz or "").strip().casefold() in _GANZBEIN_KUERZEL
+            or bool(re.search(r"ganzbein|beinachse|beinl(?:ä|ae)nge", t)))
 
 
 def _knie_frontal(l, t):
@@ -705,7 +714,7 @@ def ibl_erwartet(leistungen, templates, alter=None):
                 out.add(modul)
     if "KOALA" in out:
         alle_t = " ".join(f"{x.get('kurz') or ''} {x.get('text') or ''}" for x in leistungen if isinstance(x, dict))
-        if "ganzbein" in alle_t.lower() or "LAMA" in out or _PROTHESE_WORT.search(alle_t):
+        if "LAMA" in out or _PROTHESE_WORT.search(alle_t):
             out.discard("KOALA")
     kurz = [str(x.get("kurz") or "").strip().lower() for x in leistungen if isinstance(x, dict) and not x.get("ohne_vorlage")]
     if kurz and all(k == "handl" for k in kurz):
