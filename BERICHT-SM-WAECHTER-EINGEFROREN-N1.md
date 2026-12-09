@@ -93,8 +93,28 @@ Die eigenen ctypes-Aufrufe (Fenster, Prozesse, Core Audio) habe ich auf Signatur
 Arbeitsdateien: `~/cj/work/sm-waechter-eingefroren-n1/` (d1/d2-Aufträge + Antworten, tests.sh, version.sh, rel.py,
 pywin32-Quelle unter ext/).
 
+## Nachtrag Einspielen (Mi 09.12.2026 abends, Job sm-waechter-eingefroren-n1-einspielen)
+**Stand: LIVE ist 3.35.3** (= 3.35.2 mit korrigiertem Abnahme-Auslöser). „Latest“ = 3.35.3; 3.35.1 und 3.35.2 bleiben Vorabversionen.
+X:\KaiScribe\Programm\KaiScribe.exe = 57 036 854 B, SHA256 `968dbcbb9f04…c302` (main f630e95; Tests 90 Gates, Build und Windows-UI-Test grün).
+Rückweg: `KaiScribe.exe.vor3.35.3-20261209-210555.alt` (= 3.35.2), davor `…vor3.35.2-20261209-181408.alt` (= 3.35.0).
+Arbeitsdateien (Aufträge + Antworten t1…t3, an/ae/aa/aa2): `~/cj/work/sm-waechter-eingefroren-n1-einspielen/`.
+
+- **Tausch auf 3.35.2:** 18:14 durch `kaiscribe_x_tauschen.ps1` 2.1 (Ruhe 38 min gegeben; `-Trotzdem` nur gegen die Zeitsperre Mo–Fr 06:30–20:10, laut Brief „Updates Mo–Do ab 17:30“).
+  Umstellung binnen 2 min: CASWS14 und CASWS08 je 1 Wächter-Paar 3.35.2 (Nachfolger) + 1 Wachhund-Paar. CASWS10 und RAKCLIENT04 waren abgemeldet und holen 3.35.2/3.35.3 beim nächsten Start.
+- **Abnahme 451898 (Kürzel kp, Test-Anmeldung, synthetischer Senf, alles storniert, 0 vidiert; RH206 Fehlversuch, RH207–RH210):**
+  - **N Normalfall (3.35.2, RH207): grün.** `Versuch 1/10 – 8 Zeile(n) eingefügt`, `Kontrolle nach 3 s – steht drin`, Merker ohne `unbestaetigt`, Senf genau einmal; Wiederöffnen: `steht schon im Diktat – nur gemerkt`, kein zweites „eingefügt“.
+  - **E Einfrieren (3.35.2, RH208): grün.** „füge ein“ 20:28:21, danach Stille; Wachhund 20:30:24 (**123 s**, Grenze 150 s + 20-s-Takt): `Wächter pid … stand seit … (168 s), beendet und neu gestartet`, Nachfolger 20:30:34. Wiederöffnen: `… Einfügen beim letzten Mal ohne Abschluss (…; Absturz?) – fehlt es im Text, kommt es erneut`, genau 1× eingefügt, Senf 1×. Keine zweite Instanz.
+  - **A Absturz (3.35.2, RH209): rot – Fehler im Auslöser, nicht im Wachhund.** `ctypes.string_at(1,1)` fängt die Zugriffsverletzung selbst ab (→ `OSError`, „Fehler OSError – nichts eingefügt“), der Wächter lief weiter. Das Absturz-Protokoll hatte die Verletzung samt Stack (`_testfall`, `einfuegen`) trotzdem.
+    → Fix (`f630e95`): „absturz“ startet jetzt einen nativen Thread mit ungültiger Startadresse (hilfsweise `TerminateProcess` 0xC0000005); Gate ergänzt. Release 3.35.3, Tausch 21:06 (Ruhe 26 min, ohne `-Trotzdem`), UI-Test grün.
+  - **A Absturz (3.35.3, RH210): grün.** „füge ein“ 21:10:32, Wächter weg; Wachhund 21:11:12 (**40 s**): `Wächter pid … ist weg (Absturz?) … – neu gestartet; Ereignisanzeige: Name des fehlerhaften Moduls: ntdll.dll; Ausnahmecode: 0xc0000409; Fehleroffset: …` (Auszug kommt also auf deutschem Windows), Nachfolger 21:11:17. `absturz_CASWS14.log`: `Windows fatal exception: access violation`, Stack `_testfall` ← `einfuegen` ← `lauf`. Wiederöffnen: `… ohne Abschluss … kommt es erneut`, genau 1× eingefügt, Senf 1×, Merker danach ohne `unbestaetigt`. Je 1 Paar, kein WER-Dialog, keine .dmp.
+- **Beobachtungen (kein Rollback-Grund):**
+  1. Ereignisanzeige meldet 0xc0000409 (Fail-Fast), nicht 0xc0000005: Im Protokoll folgt auf die erste Verletzung eine zweite beim Auflisten der Threads (`_pids`, abgeschnittene Zeile). Der echte Absturz vom 08:47 wird also vermutlich ähnlich aussehen; Ursachenzeile ab dem nächsten Mal im RL.
+  2. **Vorbestehend, nicht neu:** Scheitert `einfuegen` mit einer Ausnahme (z. B. `OSError`, Zwischenablage nicht zu öffnen), gilt der Senf als eingefügt (`_bestaetigen` im `except` in `_einfuegen`) und kommt nie wieder – „lieber nichts als doppelt“. Kein Folgejob angelegt; falls Peter in den Logs „Fehler … nichts eingefügt“ sieht, ansehen.
+  3. Nur der Wächter dieser Sitzung wurde eingefroren/abgestürzt, Live-Fenster und FREI blieben unberührt.
+- **Kontrolle Do 10.12. vormittags:** Folgejob `sm-waechter-eingefroren-n1-kontrolle` (nur lesen, ab 09:30 über den Ordi-Hermes): je PC Wächter + Wachhund 3.35.3, alle `[SM] Wachhund`-Zeilen, `absturz_*.log`, kp erkannt/eingefügt/steht drin.
+
 ## Abschluss
 1. Ursache: Der Senf-Wächter an deinem PC ist um 08:47 beim Einfügen für RH030 abgestürzt, nicht hängen geblieben. Er las dabei den Inhalt der Windows-Zwischenablage mit einem fremden Baustein, der über das Datenende hinaus lesen kann. Danach war er weg, und niemand hat ihn neu gestartet.
 2. Neu in KaiScribe 3.35.2: Die Zwischenablage wird jetzt sicher gelesen. Ein eigener kleiner Wachhund prüft den Wächter alle 20 s und startet ihn neu: nach einem Absturz in unter 1 min, wenn er ganz steht, in höchstens 3 min. Ein Absturz hinterlässt jetzt eine Protokolldatei. Hat ein Einfügen nicht fertig werden können, kommt der Senf beim nächsten Öffnen, aber nie doppelt.
-3. Eingespielt: noch nicht. Updates gibt es erst ab 17:30. Heute Abend wird getauscht, danach am Testpatienten geprüft, auch mit einem absichtlich herbeigeführten Absturz. Geht etwas schief, kommt die alte Version zurück.
-4. Dein Handgriff: keiner.
+3. Eingespielt: ja, heute Abend als Version 3.35.3 (Update ab 17:30 laut Regel). Am Testpatienten geprüft: normales Einfügen, eingefrorener und abgestürzter Wächter – jeweils kam ein neuer Wächter von selbst (nach 40 s bzw. 2 min) und der Senf stand danach genau einmal im Diktat. Nichts vidiert, Einträge storniert.
+4. Dein Handgriff: keiner. Der Absturz-Test war beim ersten Mal wegen eines Fehlers im Test rot und wurde mit 3.35.3 wiederholt (grün). Morgen früh Kontrolle der echten Diktate.
