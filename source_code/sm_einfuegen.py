@@ -1,5 +1,5 @@
 """Senf + auffällige IB-Lab-Sätze automatisch ins SpeechMagic-Diktatfenster (senf-ibl-speechmagic-paste-n1, Peter
-21.11.2026) — Logik ohne Tk/Windows importierbar und testbar; Win32 nur in der Klasse Win32 (ctypes + win32clipboard).
+21.11.2026) — Logik ohne Tk/Windows importierbar und testbar; Win32 nur in den Klassen Win32/Ablage (ctypes; seit sm-waechter-eingefroren-n1 ohne win32clipboard).
 
 Peter 21.11.2026: „um unnötige klicks zu ersparen kopier gleich den senf ins speechmagic Fenster. Du kannst auch
 pathologische ibl Befunde (zB pes planus usw) ins speechmagic pasten“. Das ändert bewusst seine Regel vom 19./20.11.
@@ -76,6 +76,17 @@ Startprozess des Kürzels (wie lange vor dem Fenster, schon vergeben?), Startpro
 längsten Takt kurz vor dem Fenster – damit ein verbleibender Fall am Log erklärbar ist (am Büro-PC war er am 05.12. auch
 mit 3.33.17 nicht nachstellbar: Startprozess 103–216 ms, Fenster 0,4–0,7 s danach, jedes Mal erkannt). Die Befehlszeile des residenten CASSpeechMagic bleibt
 ausgeschlossen – sie trägt die Nummer seines ERSTEN Diktats (belegt 21.11., L1: „-n 35“ beim Diktat 036).
+sm-waechter-eingefroren-n1 (09.12.2026, RH030 08:47:38): Der Wächter an Peters PC war nach „füge ein“ still WEG (Taskmanager
+leer, keine Log-Zeile, kein Traceback, Lebenszeichen stand) – ein nativer Absturz im Einfüge-Schritt, gegen den keine Frist im
+selben Prozess hilft. Verdacht am Code (pywin32 312, win32clipboardmodule.cpp): _clip_sichern las JEDES Format der
+Zwischenablage über win32clipboard.GetClipboardData – Text liest es bis zur ersten Null (PyUnicode_FromWideChar(.., -1),
+fehlt sie, liest es über das Ende des Speicherblocks hinaus), CF_HDROP über DragQueryFile, private/GDI-Formate (0x200–0x3FF)
+per GlobalLock auf Griffe, die gar kein Speicher sind. Jetzt: Zwischenablage im Wächter nur noch über ctypes (Ablage) mit
+vollständigen argtypes/restype (64-bit-Griffe), Daten genau GlobalSize Bytes kopiert (nie über das Ende), nur
+Speicher-Formate gesichert (GDI/privat/Owner-Display ausgelassen), Größe begrenzt; nach erfolgreichem SetClipboardData
+gehört der Speicher Windows (nie freigeben), bei Fehlschlag wird er freigegeben. Dazu: Absturz-Protokoll (absturz.py,
+faulthandler), Wachhund von außen (wachhund.py) und ein Merker mit „unbestätigt“ (Einfügen ohne Abschluss → beim
+nächsten Öffnen erneut, außer der Senf-Rahmen steht schon im Text).
 Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
 test_sm_waechter_haenger.py (Teil 6: Frist, Herzschlag, Übergabe), test_sm_nummer_nachtrag.py (#699)
 """
@@ -155,6 +166,14 @@ UEBERGABE_DATEI = "uebergabe.json"   # offene Diktate an den Nachfolger (lokal, 
 UEBERGABE_MAX_S = 180       # ältere Übergaben gelten nicht mehr
 HAENGER_MAX = 2             # nach so vielen Hängern im selben Diktat-Öffnen: erst beim nächsten Öffnen erneut
 GRUND_HAENGT = "hängt"
+# sm-waechter-eingefroren-n1: nur Speicher-Formate sichern (GDI-Griffe, Owner-Display, private Formate sind kein HGLOBAL)
+ABLAGE_NICHT_SICHERN = frozenset((2, 3, 9, 14, 0x0080, 0x0081, 0x0082, 0x0083, 0x008E))
+ABLAGE_MAX_BYTES = 64 * 1024 * 1024     # größere Formate (z. B. riesige Bilder) nicht sichern
+
+
+def ablage_format_sichern(f):
+    """Darf Format f der Zwischenablage gesichert/wiederhergestellt werden? (nur HGLOBAL-Formate)"""
+    return bool(f) and f not in ABLAGE_NICHT_SICHERN and not 0x0200 <= f <= 0x03FF
 ALT_WAECHTER_S = 600        # Wächter einer älteren EXE, der sich so lange nach dem Tausch nicht umgestellt hat → beenden
 IBL_NACHLADEN_S = 20
 IBL_MAX_S = 30 * 60         # IB-Lab-Ergebnisse höchstens so lange nach dem Öffnen nachreichen
@@ -548,7 +567,7 @@ class Merker:
         return out
 
     def lesen(self, nr):
-        d = {"nr": nr, "eingefuegt": {}, "senf_offen": False}
+        d = {"nr": nr, "eingefuegt": {}, "senf_offen": False, "unbestaetigt": {}}
         for o in self._ordner():
             try:
                 with open(os.path.join(o, f"{nr}.json"), encoding="utf-8") as f:
@@ -557,15 +576,24 @@ class Merker:
                 continue
             if isinstance(x, dict):
                 d["eingefuegt"].update(x.get("eingefuegt") or {})
+                d["unbestaetigt"].update(x.get("unbestaetigt") or {})
                 d["senf_offen"] = d["senf_offen"] or bool(x.get("senf_offen"))
+        # bestätigt ist, was in KEINER Stelle mehr als unbestätigt steht (bestaetigen schreibt alle Stellen)
+        d["unbestaetigt"] = {k: v for k, v in d["unbestaetigt"].items() if k in d["eingefuegt"]}
         return d
 
-    def schreiben(self, nr, schluessel=(), senf_offen=None):
-        """Einträge ergänzen → True, wenn mindestens eine Stelle geschrieben wurde."""
+    def schreiben(self, nr, schluessel=(), senf_offen=None, unbestaetigt=False):
+        """Einträge ergänzen → True, wenn mindestens eine Stelle geschrieben wurde. sm-waechter-eingefroren-n1:
+        unbestaetigt=True = unmittelbar VOR dem Einfügen (bestaetigen() nach dem Einfügen-Aufruf; bleibt es stehen, ist
+        der Wächter mitten im Einfügen abgestürzt → beim nächsten Öffnen prüft er den Text und fügt ggf. erneut ein)."""
         d = self.lesen(nr)
         z = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(self.jetzt()))
         for k in schluessel:
             d["eingefuegt"].setdefault(k, z)
+            if unbestaetigt:
+                d["unbestaetigt"][k] = z
+        if not d["unbestaetigt"]:
+            d.pop("unbestaetigt", None)
         if senf_offen is not None:
             d["senf_offen"] = bool(senf_offen)
         d["zeit"] = z
@@ -599,7 +627,37 @@ class Merker:
             if not isinstance(x, dict):
                 continue
             x["eingefuegt"] = {k: v for k, v in (x.get("eingefuegt") or {}).items() if k not in weg}
+            if "unbestaetigt" in x:
+                x["unbestaetigt"] = {k: v for k, v in (x.get("unbestaetigt") or {}).items() if k not in weg}
+                if not x["unbestaetigt"]:
+                    x.pop("unbestaetigt")
             x["zeit"] = z
+            try:
+                tmp = f"{p}.{os.getpid()}.tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(x, f, ensure_ascii=False)
+                os.replace(tmp, p)
+                ok = True
+            except OSError:
+                continue
+        return ok
+
+    def bestaetigen(self, nr, schluessel):
+        """sm-waechter-eingefroren-n1: Einfügen-Aufruf ist zurück (egal wie) → „unbestätigt“ an jeder Stelle austragen."""
+        weg = set(schluessel)
+        ok = False
+        for o in self._ordner():
+            p = os.path.join(o, f"{nr}.json")
+            try:
+                with open(p, encoding="utf-8") as f:
+                    x = json.load(f)
+            except (OSError, ValueError):
+                continue
+            if not isinstance(x, dict) or not set(x.get("unbestaetigt") or {}) & weg:
+                continue
+            x["unbestaetigt"] = {k: v for k, v in (x.get("unbestaetigt") or {}).items() if k not in weg}
+            if not x["unbestaetigt"]:
+                x.pop("unbestaetigt")
             try:
                 tmp = f"{p}.{os.getpid()}.tmp"
                 with open(tmp, "w", encoding="utf-8") as f:
@@ -1060,6 +1118,21 @@ class Waechter:
                 d["eingefuegt"].pop(k, None)
             s.wieder_pruefen = True
             wieder = zusatz + ", zuletzt mit [SENF]-Marke geschlossen – fehlt der Senf im Text, kommt er erneut"
+        offen_k = [k for k in (d.get("unbestaetigt") or {}) if k in d["eingefuegt"]]
+        if offen_k:
+            # sm-waechter-eingefroren-n1 (RH030 09.12.): der vorige Wächter ist mitten im Einfügen abgestürzt (kein Abschluss)
+            # → Merker zurücknehmen; der Text entscheidet: steht ein Senf-Rahmen bzw. stehen die Zeilen schon drin, wird nur
+            # gemerkt (nie doppelt), sonst kommt es in der nächsten Pause erneut
+            try:
+                self.merker.zuruecknehmen(p["nr"], offen_k)
+            except Exception:
+                pass
+            for k in offen_k:
+                d["eingefuegt"].pop(k, None)
+            if any(k == "senf" or _V_SCHLUESSEL.match(k) for k in offen_k):
+                s.wieder_pruefen = True
+            wieder += (f", Einfügen beim letzten Mal ohne Abschluss ({', '.join(offen_k)}; Absturz?) – fehlt es im Text, "
+                       f"kommt es erneut")
         if "senf" in d["eingefuegt"]:
             s.senf_fertig = True
             s.senf_eingefuegt = True
@@ -1330,6 +1403,12 @@ class Waechter:
                  + ("Wächter startet neu" if self.neustart else "nächster Versuch, wenn der Aufruf zurück ist"))
         self._neu_starten(f"Einfügen hing ({h.schritt or 'unbekannt'})")
 
+    def _bestaetigen(self, nr, schluessel):
+        try:
+            self.merker.bestaetigen(nr, schluessel)
+        except Exception:
+            pass
+
     def _neu_starten(self, grund):
         if self.neustart:
             try:
@@ -1435,7 +1514,7 @@ class Waechter:
             neu = [z for z in neu if z not in senf]
         senf_set = set(s.senf_offen) | {z for k, v in s.ibl_offen.items() if k.startswith("senf:") for z in v}
         stand = ({k: list(v) for k, v in s.ibl_offen.items()}, list(s.senf_offen), s.senf_offen_v, s.senf_eingefuegt)
-        if not self.merker.schreiben(s.nr, schluessel):
+        if not self.merker.schreiben(s.nr, schluessel, unbestaetigt=True):
             self.log(f"[SM] {s.nr}: Merker nicht schreibbar – nichts eingefügt (nie doppelt)")
             s.senf_offen, s.ibl_offen, s.senf_fertig, s.ibl_an = [], {}, True, False
             return
@@ -1446,6 +1525,7 @@ class Waechter:
             s.senf_fertig = True
             s.wieder_pruefen = False
         if not neu:
+            self._bestaetigen(s.nr, schluessel)
             self.log(f"[SM] {s.nr}: {', '.join(schluessel)} steht schon im Diktat – nur gemerkt")
             s.senf_eingefuegt = s.senf_eingefuegt or hatte_senf
             return
@@ -1454,8 +1534,13 @@ class Waechter:
         try:
             ok, grund = self._rahmen_einfuegen(s, neu, senf_set, text)
         except Haenger as h:
+            self._bestaetigen(s.nr, schluessel)
             self._haenger(s, jetzt, h, neu, schluessel, stand, hatte_senf, quelle, text)
             return
+        except Exception:
+            self._bestaetigen(s.nr, schluessel)
+            raise
+        self._bestaetigen(s.nr, schluessel)
         nach = self.api.text(s.edit)
         if nach is not None:
             s.text_neu(nach, jetzt)
@@ -1489,6 +1574,107 @@ class Waechter:
 
 
 # ───────────────────────────── Windows ─────────────────────────────
+class Ablage:
+    """sm-waechter-eingefroren-n1: Zwischenablage nur über ctypes, gleiche Aufrufe wie win32clipboard (OpenClipboard …
+    SetClipboardData), aber ohne die Absturzstellen von pywin32: alle Signaturen mit 64-bit-Griffen, Daten genau
+    GlobalSize Bytes (Text nie bis „zur ersten Null“ gelesen), nur Speicher-Formate. Fehler → OSError (wie pywin32
+    win32clipboard.error: der Aufrufer fängt Exception). Text wird als str geliefert/gesetzt, alles andere als bytes."""
+    CF_UNICODETEXT = 13
+
+    def __init__(self, user32=None, kernel32=None):
+        import ctypes
+        from ctypes import wintypes as w
+        self.c = ctypes
+        u = user32 or ctypes.WinDLL("user32", use_last_error=True)
+        k = kernel32 or ctypes.WinDLL("kernel32", use_last_error=True)
+        h = ctypes.c_void_p                                  # HANDLE/HGLOBAL/HWND: zeigerbreit (64 bit)
+        u.OpenClipboard.argtypes, u.OpenClipboard.restype = [h], w.BOOL
+        u.CloseClipboard.argtypes, u.CloseClipboard.restype = [], w.BOOL
+        u.EmptyClipboard.argtypes, u.EmptyClipboard.restype = [], w.BOOL
+        u.EnumClipboardFormats.argtypes, u.EnumClipboardFormats.restype = [w.UINT], w.UINT
+        u.IsClipboardFormatAvailable.argtypes, u.IsClipboardFormatAvailable.restype = [w.UINT], w.BOOL
+        u.GetClipboardData.argtypes, u.GetClipboardData.restype = [w.UINT], h
+        u.SetClipboardData.argtypes, u.SetClipboardData.restype = [w.UINT, h], h
+        k.GlobalAlloc.argtypes, k.GlobalAlloc.restype = [w.UINT, ctypes.c_size_t], h
+        k.GlobalFree.argtypes, k.GlobalFree.restype = [h], h
+        k.GlobalLock.argtypes, k.GlobalLock.restype = [h], h
+        k.GlobalUnlock.argtypes, k.GlobalUnlock.restype = [h], w.BOOL
+        k.GlobalSize.argtypes, k.GlobalSize.restype = [h], ctypes.c_size_t
+        self.u, self.k = u, k
+
+    def _fehler(self, was):
+        return OSError(f"{was} gescheitert (Fehler {getattr(self.c, 'get_last_error', lambda: 0)()})")
+
+    def OpenClipboard(self, hwnd=None):
+        if not self.u.OpenClipboard(hwnd):
+            raise self._fehler("OpenClipboard")
+
+    def CloseClipboard(self):
+        if not self.u.CloseClipboard():
+            raise self._fehler("CloseClipboard")
+
+    def EmptyClipboard(self):
+        if not self.u.EmptyClipboard():
+            raise self._fehler("EmptyClipboard")
+
+    def EnumClipboardFormats(self, f=0):
+        return int(self.u.EnumClipboardFormats(f))
+
+    def GetClipboardData(self, f=CF_UNICODETEXT):
+        """Daten des Formats f als Kopie: CF_UNICODETEXT → str (bis zur ersten Null, aber nie über GlobalSize hinaus),
+        sonst bytes (genau GlobalSize). Nur Speicher-Formate (ablage_format_sichern)."""
+        if not ablage_format_sichern(f):
+            raise OSError(f"Format {f} wird nicht gesichert")
+        if not self.u.IsClipboardFormatAvailable(f):
+            raise OSError(f"Format {f} nicht vorhanden")
+        g = self.u.GetClipboardData(f)
+        if not g:
+            raise self._fehler("GetClipboardData")
+        n = int(self.k.GlobalSize(g))
+        if n <= 0 or n > ABLAGE_MAX_BYTES:
+            raise OSError(f"Format {f}: Größe {n} nicht sicherbar")
+        p = self.k.GlobalLock(g)
+        if not p:
+            raise self._fehler("GlobalLock")
+        try:
+            roh = self.c.string_at(p, n)                     # genau n Bytes – nie über das Ende des Blocks
+        finally:
+            self.k.GlobalUnlock(g)
+        if f == self.CF_UNICODETEXT:
+            t = roh[: n - (n % 2)].decode("utf-16-le", errors="replace")
+            return t.split("\x00", 1)[0]
+        return roh
+
+    def SetClipboardData(self, f, daten):
+        """Kopie in neuen beweglichen Speicher und an Windows übergeben. Danach gehört er Windows (nie freigeben);
+        scheitert SetClipboardData, wird er wieder freigegeben. → Griff (int)."""
+        if isinstance(daten, str):
+            roh = daten.encode("utf-16-le") + b"\x00\x00"
+        elif isinstance(daten, (bytes, bytearray, memoryview)):
+            roh = bytes(daten)
+        else:
+            raise TypeError(f"Format {f}: Daten vom Typ {type(daten).__name__} nicht setzbar")
+        if len(roh) > ABLAGE_MAX_BYTES:
+            raise OSError(f"Format {f}: zu groß")
+        g = self.k.GlobalAlloc(0x0002, max(1, len(roh)))     # GMEM_MOVEABLE
+        if not g:
+            raise self._fehler("GlobalAlloc")
+        p = self.k.GlobalLock(g)
+        if not p:
+            self.k.GlobalFree(g)
+            raise self._fehler("GlobalLock")
+        try:
+            self.c.memmove(p, roh, len(roh))
+        finally:
+            self.k.GlobalUnlock(g)
+        r = self.u.SetClipboardData(f, g)
+        if not r:
+            e = self._fehler("SetClipboardData")
+            self.k.GlobalFree(g)
+            raise e
+        return int(r)
+
+
 class Win32:
     """Fenster/Prozesse über user32/kernel32/ntdll (ctypes), Zwischenablage über win32clipboard, Mikrofon über die
     Windows-Datenschutzanzeige (Registry CapabilityAccessManager, nur lesen), Sprachpegel über Core Audio (ole32,
@@ -1539,6 +1725,7 @@ class Win32:
         k.Process32NextW.argtypes = [wintypes.HANDLE, ctypes.POINTER(PE32)]
         self.eigene_pid = os.getpid() if eigene_pid is None else eigene_pid
         self._sm_pids = set()
+        self._cb = Ablage()                 # sm-waechter-eingefroren-n1: Zwischenablage ohne pywin32
 
     # Prozesse
     def _pids(self):
@@ -1774,6 +1961,14 @@ class Win32:
             return True, None
         return False, self._ablage_halter()
 
+    def _ablage(self):
+        """sm-waechter-eingefroren-n1: Zwischenablage über ctypes (Ablage, unter Windows in __init__ gesetzt); ohne sie
+        (Test-Attrappen) das Modul win32clipboard (in den Tests eine Attrappe)."""
+        cb = getattr(self, "_cb", None)
+        if cb is None:
+            import win32clipboard as cb
+        return cb
+
     # sm-waechter-haenger-n1: Schritt merken (Log beim Hänger), nach Fristablauf kein WM_PASTE mehr, hängenden
     # Besitzer/Betrachter der Zwischenablage vorab erkennen (dann gar nicht erst öffnen)
     def _schritt(self, was):
@@ -1808,7 +2003,7 @@ class Win32:
         sm-waechter-nicht-eingefuegt-n1: vor jedem WM_PASTE warten, bis die Zwischenablage frei ist (sonst verpufft es
         still), Wirkung am Fenstertext prüfen (Text nicht lesbar → kein zweites WM_PASTE), bis zu 1 + len(PASTE_WIEDERHOLEN_S) Mal. self.hinweis = Wiederholungen.
         → (ok, grund)."""
-        import win32clipboard as cb
+        cb = self._ablage()
         EM_GETSEL, EM_SETSEL, WM_PASTE = 0x00B0, 0x00B1, 0x0302
         self.hinweis = ""
         self._schritt("Markierung lesen")
@@ -1877,7 +2072,7 @@ class Win32:
         (EM_SETSEL + WM_PASTE, kein Fokuswechsel); gegenlesen – weicht der Text ab: EM_UNDO und mit rohen Positionen
         noch einmal. Markierung und Zwischenablage danach wie vorher (Markierung hinter der Stelle verschoben).
         → (ok, grund)."""
-        import win32clipboard as cb
+        cb = self._ablage()
         EM_GETSEL, EM_SETSEL, WM_PASTE, EM_UNDO = 0x00B0, 0x00B1, 0x0302, 0x00C7
         sel = self._sende(edit, EM_GETSEL)
         if sel is None or sel >= 0xFFFFFFFF or sel < 0:
@@ -1994,7 +2189,7 @@ class Win32:
         try:
             f = cb.EnumClipboardFormats(0)
             while f:
-                if f not in (2, 3, 9, 14, 0x0080, 0x0081, 0x0082, 0x0083, 0x008E):   # GDI-/Owner-Formate auslassen
+                if ablage_format_sichern(f):         # GDI-/Owner-/private Formate auslassen (kein HGLOBAL)
                     self._schritt(f"Zwischenablage sichern (Format {f})")   # verzögerte Bereitstellung → WM_RENDERFORMAT
                     try:
                         out.append((f, cb.GetClipboardData(f)))

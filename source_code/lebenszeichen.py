@@ -7,6 +7,8 @@ PC noch Benutzer nannten. Darum:
   - jede Start-/End-Zeile des Wächters nennt „<HOST>/<benutzer>“ (kennung()),
   - der Wächter schreibt jede Minute X:\\KaiScribe\\Daten\\waechter\\<HOST>-<benutzer>.json (Version, Zeit, pid),
   - der Wächter-Starter (Autostart/geplante Aufgabe) legt bei der Anmeldung <HOST>-<benutzer>.anmeldung.txt daneben.
+sm-waechter-eingefroren-n1 (09.12.2026): zusätzlich eine lokale Kopie (%LOCALAPPDATA%\\RaKScribe\\speechmagic) – der
+Wachhund (wachhund.py) nimmt die jüngere der beiden, damit ein kurz fehlendes X: nie einen gesunden Wächter beenden lässt.
 Der Morgen-Check (tools/waechter_morgencheck.py, Hetzner, no-agent) liest beides über die Automaten-VM und meldet einen PC
 mit Anmeldung/Nutzung seit 06:00, aber ohne frisches Lebenszeichen. Keine Patientendaten in diesen Dateien.
 """
@@ -66,6 +68,30 @@ def daten(version, pid, start, nachfolger=False, jetzt=None, environ=None, zusta
     return d
 
 
+def lesen(ordner, environ=None):
+    """Lebenszeichen dieses PCs/Benutzers aus ordner → dict | None (fehlt/kaputt/X: nicht erreichbar)."""
+    import json
+    if aus(ordner):
+        return None
+    try:
+        with open(pfad(ordner, environ), encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return d if isinstance(d, dict) else None
+
+
+def juengstes(ordner_liste, environ=None):
+    """Das jüngste Lebenszeichen (Feld zeit) aus mehreren Ordnern (lokal + X:) → dict | None."""
+    alle = [d for d in (lesen(o, environ) for o in ordner_liste if o) if d is not None]
+    def zeit(d):
+        try:
+            return float(d.get("zeit") or 0)
+        except (TypeError, ValueError):
+            return 0.0
+    return max(alle, key=zeit) if alle else None
+
+
 def schreiben(ordner, inhalt, environ=None):
     """Atomar schreiben (tmp + replace). → True/False; X: fehlt → False (nie eine Ausnahme)."""
     import json
@@ -92,8 +118,9 @@ class Takt:
     (erstes Mal geschrieben / X: nicht erreichbar / wieder da) — nicht jede Minute eine Zeile."""
 
     def __init__(self, ordner, version, pid=None, nachfolger=False, log=None, takt_s=TAKT_S, uhr=time.time,
-                 environ=None, schreiber=schreiben):
+                 environ=None, schreiber=schreiben, lokal=None):
         self.ordner, self.version, self.nachfolger = ordner, version, nachfolger
+        self.lokal = lokal          # sm-waechter-eingefroren-n1: lokale Kopie für den Wachhund (None = keine)
         self.pid = os.getpid() if pid is None else pid
         self.log = log or (lambda *a: None)
         self.takt_s, self.uhr, self.environ, self.schreiber = takt_s, uhr, environ, schreiber
@@ -109,6 +136,11 @@ class Takt:
         inhalt = daten(self.version, self.pid, self.start, self.nachfolger, jetzt=self.uhr(), environ=self.environ,
                        zustand=zustand, grund=grund)
         ok = bool(self.schreiber(self.ordner, inhalt, self.environ))
+        if self.lokal and not aus(self.lokal):
+            try:
+                self.schreiber(self.lokal, inhalt, self.environ)
+            except Exception:
+                pass
         if ok:
             self.anzahl += 1
         if ok != self.ok:

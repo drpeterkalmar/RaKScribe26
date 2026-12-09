@@ -3,6 +3,12 @@
 # Diese Datei = Oberfläche + main() (Umbau 06.10.2026). Logik ohne UI in: config, keys, detect, stt, gemini, pipeline,
 # aufnahme, jobstate, clipboard_win, befund_regeln, normalbypass, misheard. Beim Import passiert nichts (init_runtime).
 
+import sys as _sys_start
+if __name__ == "__main__" and "--sm-waechter-wachhund" in [str(_a).lower() for _a in _sys_start.argv[1:]]:
+    # sm-waechter-eingefroren-n1: der Wachhund des SM-Wächters ist ein schlanker eigener Prozess – ohne Tk, Audio, KI
+    import wachhund as _wh_start
+    _sys_start.exit(_wh_start.main(_sys_start.argv[1:]) or 0)
+
 import keyboard
 import tkinter as tk
 from tkinter import messagebox
@@ -52,6 +58,8 @@ import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.5, Konto A) n
 import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiScribe, X:\\KaiScribe vor X:\\RaKScribe
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
+import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
+import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
 
 # =========================================================================
 # === PFAD-LOGIK ===
@@ -7191,6 +7199,9 @@ def sm_waechter_main(nachfolger=False):
     exe = _bs.exe_pfad()
     warnungen = collections.deque()
     lokal = os.path.join(_cas.ordner_standard(), "speechmagic")
+    # sm-waechter-eingefroren-n1 (09.12.2026, RH030): nativer Absturz ohne jede Spur → faulthandler + Ausnahme-Haken
+    _abs.einrichten(os.path.join(_umzug.x_pfad("X:\\" + _umzug.NAME + "\\Daten"), "protokolle"), lokal, _lz.host(),
+                    app_version(), wer, log=log)
     merker = _sme.Merker(lokal, _sme.MERKER_X_STANDARD)
     # sm-waechter-haenger-n1 (03.12.2026): hängt ein Einfügen (Frist) oder der Takt (Herzschlag), startet der Prozess neu –
     # offene Diktate gehen per Übergabe-Datei an den Nachfolger, der Merker bleibt (nie doppelt)
@@ -7222,7 +7233,16 @@ def sm_waechter_main(nachfolger=False):
         f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'}"
         + (f"; {len(uebergabe)} offene(s) Diktat(e) vom Vorgänger" if uebergabe else "") + ")")
     waechter_ordner = getattr(CFG, "waechter_ordner", _lz.ORDNER_STANDARD)
-    lebenszeichen = _lz.Takt(waechter_ordner, app_version(), nachfolger=nachfolger, log=log).starten()
+    lebenszeichen = _lz.Takt(waechter_ordner, app_version(), nachfolger=nachfolger, log=log, lokal=lokal).starten()
+
+    def wachhund_sichern():
+        # sm-waechter-eingefroren-n1: Wachhund von außen (eigener Prozess) – stürzt der Wächter ab oder steht er ganz,
+        # startet der Wachhund ihn neu
+        try:
+            _wh.sichern(exe, waechter_ordner, log=log)
+        except Exception:
+            log_exception("[SM] Wachhund starten")
+    wachhund_sichern()
     taste = str(getattr(CFG, "sm_uebernehmen_taste", _sme.UEBERNEHMEN_TASTE_STANDARD) or "").strip().lower()
     if taste and taste not in ("aus", "-", "0", "nein"):
         try:
@@ -7292,6 +7312,7 @@ def sm_waechter_main(nachfolger=False):
                 if exe:
                     return neustart("Wächter-Thread steht")    # sm-waechter-haenger-n1: nicht still enden
                 return ende("Wächter-Thread steht")
+            wachhund_sichern()
             aktion, grund = pruefung.pruefen(_sme.exe_stand(exe), _sme.waechter_noetig(CFG), _sme.diktat_offen(w))
             if aktion == "nachfolger":
                 ok = _sme.waechter_starten(exe, nachfolger=True)
