@@ -8,6 +8,10 @@ nur das Projekt im URL wird auf das Testprojekt umgebogen.
 Ausgabe: nur Summen je Kürzel × Bedingung (WER, Fachwort-Fehler, Seiten/Zahlen, Minuten). Hypothesen bleiben auf der VM
 (%LOCALAPPDATA%\chirp_fw\mess_<bed>.jsonl, für den späteren Mistral-Vergleich).
   py -3.12 cfw_messen.py <bedingungen z. B. ohne,sm5,sm10> [max_minuten_gesamt]
+  py -3.12 cfw_messen.py ohne,sm5 60 20261125 _n2    (n2, 09.12.2026: nur Diktatnummern ab 20261125, Dateien
+                                                    mess_<bed>_n2.jsonl – die n1-Dateien bleiben unangetastet)
+Ohne 3. Argument wie bisher: alle WAVs seit 02.11. (Dateidatum). M:\Diktate fehlt (Lauf über x_lauf_hetzner) →
+\\casmed\speech$\Diktate.
 """
 import array
 import collections
@@ -29,12 +33,14 @@ import sm  # noqa: E402
 AUS = os.path.expandvars(r"%LOCALAPPDATA%\chirp_fw")
 DB = r"C:\RaK\kaiscribe_lernen\daten\lernen.db"
 LAEUFE = r"X:\KaiScribe\Daten\laeufe"
-DIKTATE = "M:\\Diktate"
+DIKTATE = "M:\\Diktate" if os.path.isdir("M:\\Diktate") else r"\\casmed\speech$\Diktate"
 TESTPAT = "451898"
 PREIS_EUR_MIN = 0.022
 os.makedirs(AUS, exist_ok=True)
 BED = (sys.argv[1] if len(sys.argv) > 1 else "ohne,sm5").split(",")
 MAX_MIN = float(sys.argv[2]) if len(sys.argv) > 2 else 200.0      # 200 min × 0,022 € = 4,40 € < Deckel 5 €
+AB_NR = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] not in ("", "-") else ""   # n2: "ab Nummer"
+ZUSATZ = sys.argv[4] if len(sys.argv) > 4 else ("_n2" if AB_NR else "")   # Dateinamen-Zusatz, nie n1 überschreiben
 TOKF = os.path.join(HIER, "tok.json")
 tok = json.load(open(TOKF, encoding="utf-8"))
 try:
@@ -99,6 +105,8 @@ faelle = []
 for nr, ben, st, final, stt_roh in db.execute("SELECT nr, benutzer, status, final, stt FROM faelle "
                                               "WHERE status IN ('final','offen') AND benutzer IN ('kp','rg')"):
     p = os.path.join(DIKTATE, nr + ".wav")
+    if AB_NR and nr < AB_NR:
+        continue
     if not os.path.exists(p) or os.path.getmtime(p) < seit:
         continue
     ref = final if st == "final" and final else befundtext_doc(nr)
@@ -114,7 +122,7 @@ faelle = [f for f in faelle if f["nr"] in audio]
 minuten = sum(len(audio[f["nr"]][0]) / audio[f["nr"]][1] for f in faelle) / 60
 z = collections.Counter((f["ben"], f["st"]) for f in faelle)
 print("FAELLE", dict(("%s/%s" % k, v) for k, v in z.items()), "Audio-Minuten %.1f" % minuten,
-      "Bedingungen", BED, "Kosten-Schaetzung %.2f EUR" % (minuten * len(BED) * PREIS_EUR_MIN))
+      "ab_nr", AB_NR or "-", "Bedingungen", BED, "Kosten-Schaetzung %.2f EUR" % (minuten * len(BED) * PREIS_EUR_MIN))
 if minuten * len(BED) > MAX_MIN:   # (obere Schranke; schon gemessene Bedingungen kosten nichts)
     print("CFW ABBRUCH Kostendeckel: %.0f min > %.0f min" % (minuten * len(BED), MAX_MIN))
     sys.exit(2)
@@ -231,7 +239,7 @@ for bed in BED:
         stt.CHIRP_SM_BOOST = float(bed.lstrip("smr"))
         stt.chirp_sm_phrases = sm_selten if bed.startswith("smr") else _sm_voll
         print("PHRASEN", bed, len(stt.chirp_sm_phrases()), "Boost", stt.CHIRP_SM_BOOST)
-    pf = os.path.join(AUS, "mess_%s.jsonl" % bed)
+    pf = os.path.join(AUS, "mess_%s%s.jsonl" % (bed, ZUSATZ))
     alt = {}
     if os.path.exists(pf):        # schon gemessen (früherer Teil-Lauf) → nicht noch einmal bezahlen
         for zl in open(pf, encoding="utf-8"):
@@ -244,7 +252,7 @@ for bed in BED:
         neu = dict(zip([f["nr"] for f in offen], ex.map(lambda f: lauf(bed, f), offen)))
     hyps = [alt.get(f["nr"]) if f["nr"] in alt else neu[f["nr"]] for f in faelle]
     erg[bed] = hyps
-    with open(os.path.join(AUS, "mess_%s.jsonl" % bed), "w", encoding="utf-8") as fh:
+    with open(os.path.join(AUS, "mess_%s%s.jsonl" % (bed, ZUSATZ)), "w", encoding="utf-8") as fh:
         for f, h in zip(faelle, hyps):
             fh.write(json.dumps({"nr": f["nr"], "ben": f["ben"], "hyp": h}, ensure_ascii=False) + "\n")
     print("LAUF", bed, "neu", len(offen), "Fehler", sum(1 for h in hyps if h.startswith("\x00")),
