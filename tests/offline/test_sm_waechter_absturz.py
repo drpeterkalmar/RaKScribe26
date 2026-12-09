@@ -526,6 +526,21 @@ check("Absturz-Protokoll: gar nichts schreibbar → None, Log-Zeile, keine Ausna
       pfad3 is None and any("nicht schreibbar" in l for l in logs))
 
 
+# ───────────────────────── 6b. Abnahme-Auslöser ─────────────────────────
+tf = os.path.join(tmp, "sm_testfall.txt")
+open(tf, "w", encoding="utf-8").write("einfrieren\n")
+check("Testfall: „einfrieren“ gelesen und Datei sofort gelöscht (einmalig)", M.testfall_lesen(tf) == "einfrieren"
+      and not os.path.exists(tf))
+check("Testfall: ohne Datei → None", M.testfall_lesen(tf) is None)
+open(tf, "w", encoding="utf-8").write("absturz")
+check("Testfall: zu alte Datei → None (bleibt liegen)", M.testfall_lesen(tf, jetzt=lambda: time.time() + 1000) is None
+      and os.path.exists(tf))
+open(tf, "w", encoding="utf-8").write("irgendwas")
+check("Testfall: unbekannter Inhalt → None", M.testfall_lesen(tf) is None)
+check("Win32.einfuegen ruft den Testfall vor dem ersten Schritt auf",
+      "self._testfall()\n        self._schritt(\"Markierung lesen\")" in (ROOT / "source_code" / "sm_einfuegen.py").read_text(encoding="utf-8"))
+
+
 # ───────────────────────── 7. Lebenszeichen lokal ─────────────────────────
 xw, lw = os.path.join(tmp, "Xw"), os.path.join(tmp, "lw")
 env = {"COMPUTERNAME": "CASWS10", "USERNAME": "cas"}

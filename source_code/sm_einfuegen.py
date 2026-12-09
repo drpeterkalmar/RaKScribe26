@@ -169,6 +169,24 @@ GRUND_HAENGT = "hängt"
 # sm-waechter-eingefroren-n1: nur Speicher-Formate sichern (GDI-Griffe, Owner-Display, private Formate sind kein HGLOBAL)
 ABLAGE_NICHT_SICHERN = frozenset((2, 3, 9, 14, 0x0080, 0x0081, 0x0082, 0x0083, 0x008E))
 ABLAGE_MAX_BYTES = 64 * 1024 * 1024     # größere Formate (z. B. riesige Bilder) nicht sichern
+# Abnahme (451898): liegt %LOCALAPPDATA%\\RaKScribe\\sm_testfall.txt (höchstens TESTFALL_MAX_S alt) mit „einfrieren“ bzw.
+# „absturz“, friert der Wächter beim nächsten Einfügen ganz ein (hält den GIL wie ein blockierender Aufruf) bzw. stürzt nativ
+# ab – genau wie live am 09.12. Die Datei wird vorher gelöscht (einmalig). Ohne Datei: nichts.
+TESTFALL_DATEI = "sm_testfall.txt"
+TESTFALL_MAX_S = 900
+
+
+def testfall_lesen(pfad, jetzt=time.time, stat=os.stat, oeffnen=open, entfernen=os.remove):
+    """Abnahme-Auslöser lesen und sofort löschen → "einfrieren" | "absturz" | None."""
+    try:
+        if jetzt() - stat(pfad).st_mtime > TESTFALL_MAX_S:
+            return None
+        with oeffnen(pfad, encoding="utf-8") as f:
+            art = f.read().strip().lower()
+        entfernen(pfad)
+    except OSError:
+        return None
+    return art if art in ("einfrieren", "absturz") else None
 
 
 def ablage_format_sichern(f):
@@ -1961,6 +1979,19 @@ class Win32:
             return True, None
         return False, self._ablage_halter()
 
+    def _testfall(self):
+        """Abnahme-Auslöser (TESTFALL_DATEI, siehe oben) – nur mit Datei, nur einmal."""
+        basis = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
+        art = testfall_lesen(os.path.join(basis, "RaKScribe", TESTFALL_DATEI))
+        if art is None:
+            return
+        import ctypes
+        self._schritt(f"Testfall {art}")
+        if art == "einfrieren":
+            ctypes.PyDLL("kernel32").Sleep(0xFFFFFFFF)       # PyDLL hält den GIL → der ganze Prozess steht
+        else:
+            ctypes.string_at(1, 1)                           # Zugriffsverletzung → nativer Absturz
+
     def _ablage(self):
         """sm-waechter-eingefroren-n1: Zwischenablage über ctypes (Ablage, unter Windows in __init__ gesetzt); ohne sie
         (Test-Attrappen) das Modul win32clipboard (in den Tests eine Attrappe)."""
@@ -2006,6 +2037,7 @@ class Win32:
         cb = self._ablage()
         EM_GETSEL, EM_SETSEL, WM_PASTE = 0x00B0, 0x00B1, 0x0302
         self.hinweis = ""
+        self._testfall()
         self._schritt("Markierung lesen")
         sel = self._sende(edit, EM_GETSEL)
         if sel is None or sel >= 0xFFFFFFFF or sel < 0:
