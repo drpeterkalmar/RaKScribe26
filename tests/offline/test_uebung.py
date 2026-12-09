@@ -1,7 +1,7 @@
 """Gate kaiscribe-uebung-n1 (Peter/Georg 25.11.2026): KaiScribe-Übungsmodus – Übungsdienst der VM (tools/uebung).
 
 Teil 1: Kern – Anzeige-Maske (anonym), Wort-Vergleich, Word im CAS-Layout, Konten, STT-Deckel der Übung, Varianten.
-Teil 2: Dienst über HTTP (echter Server auf 127.0.0.1, Zufallsport): Anmeldung kp/rg, nur eigene Fälle, Lösung erst
+Teil 2: Dienst über HTTP (echter Server auf 127.0.0.1, Zufallsport): Anmeldung kp/rg, alle Fälle für beide, Lösung erst
         nach der Abgabe, Ablage .docx + .html, Variante „haus“ von außen nie, Pfad-Ausbruch, STT-Buchung.
 Teil 3: HARTE SPERRE – der Dienst öffnet keine ausgehende Verbindung und startet keinen Unterprozess (0 Aufrufe,
         abgefangen), importiert keinen Ausgang (CAS/Brücke/Roboter/Plaza/ELGA/SpeechMagic); der Spiegel lässt nur
@@ -236,8 +236,9 @@ with tempfile.TemporaryDirectory() as td:
     check("Dienst: Übungstage", st == 200 and j["tage"] == ["20261123"], j)
     st, j, _h = req("GET", "/api/faelle?tag=20261123&variante=haus", token=tk,
                     kopf={"Tailscale-User-Login": "peter@example"})
-    check("Dienst: nur eigene Fälle, Tailscale → anonym", st == 200 and [f["id"] for f in j["faelle"]] == ["RH12"]
-          and j["variante"] == "anonym", j)
+    # kaiscribe-uebung-ordi-setting-n1 (Georg 08.12.): alle Fälle eines Tags für kp UND rg (wer damals diktiert hat, ist egal)
+    check("Dienst: alle Fälle des Tags (kp und rg), Tailscale → anonym", st == 200
+          and [f["id"] for f in j["faelle"]] == ["RH12", "RH13"] and j["variante"] == "anonym", j)
     st, j, _h = req("GET", "/api/fall?tag=20261123&id=RH12&variante=haus", token=tk)
     roh = json.dumps(j, ensure_ascii=False)
     check("Dienst: Fallkarte mit Senf/IB Lab/Vorbefund", st == 200 and j["fall"]["senf"].startswith("RH 12")
@@ -245,7 +246,10 @@ with tempfile.TemporaryDirectory() as td:
     check("Dienst: Fallkarte ohne Lösung, ohne Name/Nr (auch bei Wunsch haus)",
           "Kleiner Erguss" not in roh and "Huber" not in roh and "20261123012" not in roh, roh)
     st, j, _h = req("GET", "/api/fall?tag=20261123&id=RH13", token=tk)
-    check("Dienst: fremder Fall (rg) für kp 404", st == 404)
+    check("Dienst: Fall, den damals rg diktiert hat, steht auch kp offen (ordi-setting-n1)", st == 200
+          and j["fall"]["id"] == "RH13" and "kuerzel" not in j["fall"], j)
+    st, j, _h = req("GET", "/api/fall?tag=20261123&id=RH99", token=tk)
+    check("Dienst: unbekannter Fall 404", st == 404)
     st, j, _h = req("GET", "/api/loesung?tag=20261123&id=RH12", token=tk)
     check("Dienst: Lösung vor Abgabe gesperrt (403)", st == 403)
     st, j, _h = req("POST", "/api/stt", {"sekunden": 30}, token=tk)
@@ -258,11 +262,13 @@ with tempfile.TemporaryDirectory() as td:
     hx = ablage / "20261123" / "kp" / "RH12_kp.html"
     check("Ablage: <tag>\\<kürzel>\\<RH>_<kürzel>.docx + .html", dx.is_file() and hx.is_file())
     check("Ablage: Word enthält Übungsbefund", dx.is_file() and "Kein Erguss." in K.docx_text(dx.read_bytes()))
-    check("Ablage: Vergleich markiert Unterschiede", hx.is_file() and "<del" in hx.read_text(encoding="utf-8")
-          and "Kleiner" in hx.read_text(encoding="utf-8"))
+    # ordi-setting-n1 (Georg 08./09.12.): kein Vergleich mit dem damals vidierten Befund – Lösung bleibt sichtbar
+    check("Ablage: HTML ohne Vergleich (kein del, kein echter Befund), mit Abgabe + Diktat", hx.is_file()
+          and "<del" not in hx.read_text(encoding="utf-8") and "Kleiner" not in hx.read_text(encoding="utf-8")
+          and "Kein Erguss." in hx.read_text(encoding="utf-8") and "kein erguss" in hx.read_text(encoding="utf-8"))
     st, j, _h = req("GET", "/api/loesung?tag=20261123&id=RH12", token=tk)
-    check("Dienst: Lösung nach Abgabe + Vergleich", st == 200 and "Kleiner Erguss." in j["loesung"]
-          and any(o == "-" for o, _x in j["diff"]), j)
+    check("Dienst: Lösung nach Abgabe sichtbar, ohne Vergleich", st == 200 and "Kleiner Erguss." in j["loesung"]
+          and j["vergleich"] is False and all(o == "=" for o, _x in j["diff"]), j)
     st, b, hd = req("GET", "/api/word?tag=20261123&id=RH12", token=tk)
     check("Dienst: Word-Download", st == 200 and isinstance(b, bytes) and b[:2] == b"PK"
           and "RH12_kp.docx" in hd.get("Content-Disposition", ""), (st, hd))
@@ -293,9 +299,9 @@ with tempfile.TemporaryDirectory() as td:
     check("Korrektur: wieder abrufbar (Heim-PC/Handy später)", st == 200 and j["korrigiert"] == korr2
           and j["abgegeben"] == befund and j["fassungen"] == 2, j)
     st, j, _h = req("GET", "/api/loesung?tag=20261123&id=RH12", token=tk)
-    check("Lösung: drei Stufen (Abgabe, Korrektur, damals vidiert) mit Unterschieden",
+    check("Lösung: damals vidierter Befund + eigene Korrektur, ohne Markierung/Prozent (ordi-setting-n1)",
           st == 200 and j["abgabe"] == befund and j["korrektur"] == korr2 and "Kleiner Erguss." in j["loesung"]
-          and any(o == "-" for o, _x in j["diff"]) and j["zahlen_korrektur"]["aehnlich_prozent"] > j["zahlen"]["aehnlich_prozent"], j)
+          and all(o == "=" for o, _x in j["diff"] + j["diff_korrektur"]) and j["zahlen"]["aehnlich_prozent"] == "–", j)
     st, j, _h = req("GET", "/api/faelle?tag=20261123", token=tk)
     check("Fallliste: korrigiert markiert", st == 200 and j["faelle"][0]["korrigiert"] is True, j)
     st, j, _h = req("POST", "/api/korrektur", {"tag": "20261123", "id": "RH13", "text": "fremd"}, token=tk)
@@ -438,14 +444,15 @@ for boese in ("UPDATE sysadm.warterow SET status='x'", "DELETE FROM sysadm.lette
 check("Spiegel: Patient-SQL nimmt nur Ziffern-IDs", "1; DROP" not in SP.patient_sql(cas, ["1; DROP TABLE x", "7"], "SEX"))
 check("Spiegel: Geschlecht-Spalte nur aus Liste", "a.BOESE" not in SP.patient_sql(cas, ["7"], "BOESE"))
 with tempfile.TemporaryDirectory() as td_ibl:
-    for n in ("202611230121_frog.txt", "202611230121_frog.json", "20261123012_koala.txt", "202611230131_rho.txt"):
-        pathlib.Path(td_ibl, n).write_text("Text " + n, encoding="utf-8")
+    # ordi-setting-n1: die Abholer-Ablage ist JSON (<AccNo>_<modul>.json); .txt zählt nicht mehr
+    for n in ("202611230121_frog.txt", "202611230121_frog.json", "202611230122_koala.json", "202611230131_rho.json"):
+        pathlib.Path(td_ibl, n).write_text("{}", encoding="utf-8")
     alt_ibl, SP.IBL_ORDNER = SP.IBL_ORDNER, td_ibl
-    ib = SP.ibl_lesen("20261123012")
+    ib = SP.ibl_module("20261123012")
     SP.IBL_ORDNER = alt_ibl
-    check("Spiegel: IB Lab je Accession (<nr><z>_<modul>.txt), fremde Nummer nicht", sorted(x["modul"] for x in ib) == ["FROG", "KOALA"], ib)
+    check("Spiegel: IB Lab je Accession (<nr><z>_<modul>.json), fremde Nummer nicht", ib == ["FROG", "KOALA"], ib)
 check("Spiegel: Alter am Untersuchungstag", SP.alter_am("24.11.1960", "20261123") == 65 and SP.alter_am("23.11.1960", "20261123") == 66)
-an_h, an_a = SP.fall_bauen({"nr": "20261123012", "rh": "12", "wer": "kp", "rt": "08:10"},
+an_h, an_a, an_r = SP.fall_bauen({"nr": "20261123012", "rh": "12", "wer": "kp", "rt": "08:10"},
                            {"besuch": {"zuweiser": "Dr. Gruber Franz", "info": "Knieschmerz re. seit 2 Wo, Huber"},
                             "leistungen": [{"untersuchung": True, "text": "Röntgen Kniegelenk re.", "kurz": "RK"}],
                             "vorbefund": {"datum": "2024-03-12", "kurz": "RK", "text": "Frau Huber, Erguss 2024."},
@@ -457,6 +464,8 @@ check("Spiegel anonym: kein Name/Zuweiser/Nr/Geburtsdatum", not any(x in roh_a f
 check("Spiegel anonym: RH-Pseudonym, Alter, Geschlecht, Leistung", an_a["id"] == "RH12" and an_a["alter"] == 68
       and an_a["geschlecht"] == "w" and an_a["untersuchungen"] == ["Röntgen Kniegelenk re."], an_a)
 check("Spiegel haus: Name + Diktatnummer (nur Haus)", an_h["patient"] == "Huber Maria" and an_h["nr"] == "20261123012")
+check("Spiegel roh (nur VM, fürs Gerüst): Nummer, Leistungen, Namen nur für die Maske", an_r["nr"] == "20261123012"
+      and an_r["leistungen"] and "Huber" in an_r["namen"] and an_r["id"] == "RH12", an_r)
 
 print(f"\nFEHLER: {fails}")
 sys.exit(1 if fails else 0)

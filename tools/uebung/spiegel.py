@@ -1,7 +1,8 @@
 r"""KaiScribe-Übung: einen vergangenen Ordi-Tag spiegeln (kaiscribe-uebung-n1, 25.11.2026) – Automaten-VM, rakauto.
 
 NUR LESEN: CAS ausschließlich per SELECT über casdb (sqlplus, READ ONLY, am Ende ROLLBACK), dazu die Senf-Ablage
-(C:\RaK\opus_senf\senf\<nr>.json bzw. X:\RaKScribe\Daten\senf\) und die IB-Lab-Bausteine (X:\IBL-Vorbefunde\<nr>_*.txt).
+(C:\RaK\opus_senf\senf\<nr>.json bzw. X:\RaKScribe\Daten\senf\) und die IB-Lab-Bausteine (X:\IBL-Vorbefunde\<AccNo>_<modul>.json;
+seit kaiscribe-uebung-ordi-setting-n1 JSON statt .txt, Sätze rechnet geruest.py mit den aktuellen Regeln).
 Keine Bilder, kein C-MOVE/C-STORE, kein Header, nichts an Befund-PCs. Testpatient 451898 nie.
 
 Ergebnis (bleibt auf der VM): <basis>\daten\<JJJJMMTT>\anonym.json + haus.json – je Fall (nur vidierte/gedruckte
@@ -18,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import glob
 import json
 import os
 import re
@@ -37,7 +37,6 @@ IBL_ORDNER = r"X:\IBL-Vorbefunde"
 VERBOTEN_SQL = re.compile(r"\b(INSERT|UPDATE|DELETE|MERGE|CREATE|ALTER|DROP|TRUNCATE|GRANT|REVOKE|COMMIT|EXECUTE|EXEC|CALL|LOCK)\b",
                           re.I)
 GESCHLECHT_SPALTEN = ("SEX", "GESCHLECHT", "SEXUS", "GENDER")
-IBL_MAX = 1500
 TEXT_MAX = 6000
 
 
@@ -141,25 +140,78 @@ def senf_lesen(nr):
     return None, None
 
 
-def ibl_lesen(nr):
-    """Abholer-Dateien heißen nach der Accession-Nummer (Diktatnummer + 1 Ziffer je Leistung): <nr><z>_<modul>.txt."""
-    out, gesehen = [], set()
-    for p in sorted(glob.glob(os.path.join(IBL_ORDNER, nr + "*_*.txt"))):
-        m = re.fullmatch(re.escape(nr) + r"\d?_([a-z0-9]{2,20})\.txt", os.path.basename(p), re.I)
-        if not m:
-            continue
-        modul = m.group(1).upper()
-        if modul in gesehen:
-            continue
-        gesehen.add(modul)
+_IBL_DATEI = re.compile(r"^(\d{12})_([a-z0-9]{2,20})\.json$", re.I)
+IBL_NAMEN = {"frog": "FROG", "squirrel": "SQUIRREL", "hippo": "HIPPO", "koala": "KOALA", "lama": "LAMA", "panda": "PANDA",
+             "rho": "Rho", "rbfracture": "RBfracture"}
+
+
+def ibl_module(nr, listdir=os.listdir):
+    """kaiscribe-uebung-ordi-setting-n1: Die Abholer-Ablage heißt <AccNo>_<modul>.json (AccNo = Diktatnummer + 1 Ziffer je
+    Leistung; bis 08.12. suchte der Spiegel .txt → immer 0 Fälle mit IB Lab). Hier nur, WELCHE Module da sind (für die
+    Fallkarte); die Sätze rechnet geruest.py mit den aktuellen Regeln und dem KaiScribe-Code."""
+    try:
+        namen = sorted(listdir(IBL_ORDNER))
+    except OSError:
+        return []
+    out = []
+    for n in namen:
+        m = _IBL_DATEI.match(n)
+        if m and m.group(1).startswith(nr):
+            name = IBL_NAMEN.get(m.group(2).lower(), m.group(2).upper())
+            if name not in out:
+                out.append(name)
+    return out
+
+
+UEBUNG_MODULE = ("hippo", "lama", "frog", "squirrel")     # Becken/Hüfte, Ganzbein, Fuß, GWS (Georg 08.12.)
+
+
+def tag_bewertung(tag, listdir=os.listdir):
+    """Wie gut taugt ein Tag zum Üben? (kaiscribe-uebung-ordi-setting-n1) Zählt Diktatnummern des Tags mit IB-Lab-Baustein
+    der eingeübten Module und mit Senf-Datei – nur Dateinamen, nichts geöffnet. → {ibl, senf, punkte = 2·ibl + senf}."""
+    ibl, senf = set(), set()
+    try:
+        for n in listdir(IBL_ORDNER):
+            m = _IBL_DATEI.match(n)
+            if m and m.group(1).startswith(tag) and m.group(2).lower() in UEBUNG_MODULE:
+                ibl.add(m.group(1)[:11])
+    except OSError:
+        pass
+    for o in SENF_ORDNER:
         try:
-            with open(p, encoding="utf-8-sig", errors="replace") as f:
-                t = f.read().strip()
+            senf |= {n[:11] for n in listdir(o) if n.startswith(tag) and re.fullmatch(r"\d{11}\.json", n)}
         except OSError:
             continue
-        if t:
-            out.append({"modul": modul, "text": t[:IBL_MAX]})
-    return out
+    return {"ibl": len(ibl), "senf": len(senf), "punkte": 2 * len(ibl) + len(senf)}
+
+
+def leistungen_bruecke(db_leistungen):
+    """CAS-Leistungen der Datenbank → Format der Brücke (kurz, text, appc, modalitaet, seite, vorlage, ohne_vorlage, ziffer …)
+    – genau das, was KaiScribe am Diktier-PC bekommt (ris-mods bruecke/leistungen.aus_datenbank + Katalog/Zuordnung).
+    Ohne Brücken-Modul: Minimalform (Vorlage erkennt KaiScribe dann aus dem Text)."""
+    try:
+        import leistungen as LB  # noqa: PLC0415 – Brücke (C:\\RaK\\kaiscribe_lernen\\prog\\bruecke)
+        kd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(LB.__file__))), "katalog")
+        kat = LB.katalog_laden([LB.KATALOG_LIVE, os.path.join(kd, LB.KATALOG_PAKET)])
+        try:
+            zu = LB.zuordnung_lesen(os.path.join(kd, LB.ZUORDNUNG))
+        except (OSError, ValueError):
+            zu = {}
+        return [dict(x) for x in LB.aus_datenbank(db_leistungen or [], kat, zu)]
+    except Exception:   # noqa: BLE001
+        return [{"kurz": l.get("kurz"), "text": l.get("text") or "", "appc": "", "modalitaet": l.get("modalitaet"),
+                 "seite": None, "vorlage": None, "ohne_vorlage": False, "bekannt": bool(l.get("text")),
+                 "ziffer": l.get("ziffer")} for l in db_leistungen or [] if l.get("untersuchung")]
+
+
+VARA = re.compile(r"\bvara\b", re.I)
+
+
+def ohne_vara(text):
+    """Vara-Ergebnisse nie in der Übung (Brief: „Vara-Ergebnisse nie in Übung, Log oder Chat“)."""
+    if not text:
+        return text
+    return "\n".join(z for z in str(text).split("\n") if not VARA.search(z)).strip("\n") or None
 
 
 def untersuchungen(leistungen):
@@ -173,7 +225,9 @@ def untersuchungen(leistungen):
 
 
 def fall_bauen(b, ausk, pat, tag):
-    """→ (haus, anonym) für einen Besuch. ausk = casdb-Auskunft (besuch, leistungen, vorbefund, befundtext)."""
+    """→ (haus, anonym, roh) für einen Besuch. ausk = casdb-Auskunft (besuch, leistungen, vorbefund, befundtext).
+    roh (nur VM, nie ausgeliefert): Eingaben für geruest.py – Leistungen im Brücken-Format, Senf-Ablage, Nummer, Alter,
+    Namen/Geburtsdatum nur für die Maske."""
     rh = int(b["rh"])
     fid = f"RH{rh}"
     namen = [x for x in (pat.get("name"), pat.get("vorname")) if x and len(str(x).strip()) >= 2]
@@ -185,8 +239,9 @@ def fall_bauen(b, ausk, pat, tag):
     leist = [{"kurz": l.get("kurz"), "text": l.get("text"), "modalitaet": l.get("modalitaet")}
              for l in ausk.get("leistungen") or [] if l.get("untersuchung")]
     vb = ausk.get("vorbefund") or None
-    senf, _roh = senf_lesen(b["nr"])
-    ibl = ibl_lesen(b["nr"])
+    senf, senf_roh = senf_lesen(b["nr"])
+    senf = ohne_vara(senf)
+    ibl = [{"modul": m, "text": ""} for m in ibl_module(b["nr"])]
     loesung = (ausk.get("befundtext") or "")[:TEXT_MAX]
     gemeinsam = {"id": fid, "kuerzel": b["wer"], "zeit": b.get("rt"), "untersuchungen": untersuchungen(ausk.get("leistungen")),
                  "leistungen": leist, "alter": alter_am(geb, tag), "geschlecht": geschlecht(pat.get("sex"))}
@@ -202,14 +257,16 @@ def fall_bauen(b, ausk, pat, tag):
             return ""
         return t
     anonym = dict(gemeinsam,
-                  ibl=[{"modul": x["modul"], "text": anon(x["text"], "IB Lab " + x["modul"])} for x in ibl],
+                  ibl=ibl,
                   senf=(anon(senf, "Senf") if senf else None),
                   loesung=anon(loesung, "Lösung"),
                   zuweisung=(anon(bes.get("info") or "", "Zuweisung")[:300] or None),
                   vorbefund=({"datum": vb.get("datum"), "kurz": vb.get("kurz"), "text": anon(vb.get("text"), "Vorbefund")}
                              if vb else None))
     anonym["hinweise"] = hinweise
-    return haus, anonym
+    roh = {"id": fid, "nr": b["nr"], "kuerzel": b["wer"], "alter": gemeinsam["alter"], "namen": alle_namen, "geb": geb,
+           "leistungen": leistungen_bruecke(ausk.get("leistungen")), "senf": senf_roh}
+    return haus, anonym, roh
 
 
 def verbinden():
@@ -256,7 +313,7 @@ def zaehlen(tag, verbindung=None):
     return {k: sum(1 for b in final if b["wer"] == k) for k in K.KUERZEL}
 
 
-def tag_spiegeln(tag, basis, max_n=120, verbindung=None):
+def tag_spiegeln(tag, basis, max_n=120, verbindung=None, geruest=True):
     """Einen Tag spiegeln → Zähler-dict (None bei Fehler). Schreibt nur <basis>\\daten\\<tag>\\."""
     v = verbindung or verbinden()
     if not v:
@@ -271,15 +328,16 @@ def tag_spiegeln(tag, basis, max_n=120, verbindung=None):
         for z in casdb._json_zeilen(abs_.get("patient")):
             pats[str(z.get("pid"))] = z
     direkt = casdb.Direkt(e)
-    haus_l, anon_l, z = [], [], {"ok": 0, "fehler": 0, "senf": 0, "ibl": 0, "vorbefund": 0, "loesung": 0, "ausgeblendet": 0}
+    haus_l, anon_l, roh_l, z = [], [], [], {"ok": 0, "fehler": 0, "senf": 0, "ibl": 0, "vorbefund": 0, "loesung": 0, "ausgeblendet": 0}
     for b in final:
         ant = direkt.fragen(b["nr"], teile=("besuch", "leistungen", "vorbefund", "mammo", "brief"), frist_s=120)
         if not ant.ok or not (ant.daten or {}).get("gefunden"):
             z["fehler"] += 1
             continue
-        h, an = fall_bauen(b, ant.daten, pats.get(str(b["pid"]), {}), tag)
+        h, an, r = fall_bauen(b, ant.daten, pats.get(str(b["pid"]), {}), tag)
         haus_l.append(h)
         anon_l.append(an)
+        roh_l.append(r)
         z["ok"] += 1
         z["senf"] += bool(an.get("senf"))
         z["ibl"] += bool(an.get("ibl"))
@@ -289,7 +347,7 @@ def tag_spiegeln(tag, basis, max_n=120, verbindung=None):
     ziel = os.path.join(basis, "daten", tag)
     os.makedirs(ziel, exist_ok=True)
     stand = K.jetzt().isoformat(timespec="seconds")
-    for name, faelle in (("haus", haus_l), ("anonym", anon_l)):
+    for name, faelle in (("roh", roh_l), ("haus", haus_l), ("anonym", anon_l)):
         d = {"tag": tag, "variante": name, "stand": stand, "version": K.VERSION, "faelle": faelle,
              "senf_fehlt": sum(1 for f in faelle if not f.get("senf"))}
         tmp = os.path.join(ziel, name + ".tmp")
@@ -297,6 +355,9 @@ def tag_spiegeln(tag, basis, max_n=120, verbindung=None):
             json.dump(d, f, ensure_ascii=False)
         os.replace(tmp, os.path.join(ziel, name + ".json"))
     print("SPIEGEL " + json.dumps(z) + " " + " ".join(f"{k}={sum(1 for f in anon_l if f['kuerzel'] == k)}" for k in K.KUERZEL))
+    if geruest:                 # kaiscribe-uebung-ordi-setting-n1: Gerüst wie in der Ordi (eigener Prozess je Fassung)
+        import geruest as G  # noqa: PLC0415
+        z["geruest_fehler"] = G.alle(basis, [tag])
     return z
 
 

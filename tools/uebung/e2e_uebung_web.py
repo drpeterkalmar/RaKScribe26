@@ -10,10 +10,11 @@
 
 kaiscribe-uebung-n2 (30.11.2026): --handy = iPhone (390×844, Touch): Schlüssel über die Dateiauswahl, Fall-Auswahl oben,
 Knöpfe ≥ 44 px, kein seitliches Scrollen, Knöpfe „Diktat“/„Abgabe“ unten. Nach der Abgabe: Korrigieren (CAS-Layout,
-zweimal speichern, Verwerfen) → Lösung in drei Stufen. --kennzeichnen hängt &probe an (Live-Probe = Testeintrag).
+zweimal speichern, Verwerfen) → Lösung (damals vidiert, seit ordi-setting-n1 ohne Vergleich); Gerüst wie in der Ordi beim
+Öffnen (Probe: RH12 mit HIPPO-Satz). --kennzeichnen hängt &probe an (Live-Probe = Testeintrag).
 
 Prüft: roter Balken, Anmeldung, Fallliste nur eigenes Kürzel, Fallkarte, Befund wie live (Befund aus Text bzw. Diktat),
-Abgabe (EOL-Knopf) → Ablage, Lösung erst danach mit Unterschieden, Word-Download, Zwischenablage NIE beschrieben,
+Abgabe (EOL-Knopf) → Ablage, Lösung erst danach (ohne Vergleich), Word-Download, Zwischenablage NIE beschrieben,
 Sperrzähler der Seite, keine Anfrage an andere Ziele als STT/KI/Drive/Übungsdienst. Ausgabe ohne Fallinhalte.
 """
 import argparse
@@ -49,6 +50,11 @@ def check(name, ok, detail=""):
     fails += (not ok)
 
 
+IBL_SATZ = "Der LCE-Winkel beträgt rechts 23° und links 22°."
+GERUEST_RH12 = ("## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 7 mm, rechts tieferstehend. " + IBL_SATZ
+                + " Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nCoxa valga beidseits.")
+
+
 def probe_aufbauen(td):
     import uebung_kern as K
     import uebung_dienst as D
@@ -69,6 +75,15 @@ def probe_aufbauen(td):
                        "loesung": "Kniegelenk rechts in 2 Ebenen\nBefund:\nKein Erguss. Mäßige Gonarthrose medial.\n"
                                   "Ergebnis:\n1. Mäßige Gonarthrose medial."})
     (basis / "daten" / "20261123" / "anonym.json").write_text(json.dumps({"tag": "20261123", "faelle": faelle}))
+    # kaiscribe-uebung-ordi-setting-n1: Gerüst wie in der Ordi (sonst geruest.py) – auffälliger IB-Lab-Testfall RH12
+    geruest = {f["id"]: {k: {"ansicht": "kompakt" if k == "kp" else "voll", "text": "", "senf": None, "ibl": {}, "hinweise": []}
+                         for k in ("kp", "rg")} for f in faelle}
+    for k in ("kp", "rg"):
+        geruest["RH12"][k].update(text=GERUEST_RH12, ibl={"band": "IB Lab: HIPPO beidseits ✓", "module": ["HIPPO beidseits"],
+                                                         "hinweise": []})
+    (basis / "daten" / "20261123" / "geruest").mkdir()
+    (basis / "daten" / "20261123" / "geruest" / "prog.json").write_text(json.dumps(
+        {"tag": "20261123", "version": "prog", "faelle": geruest}, ensure_ascii=False), encoding="utf-8")
     ablage = pathlib.Path(td) / "ablage"
     dienst = D.Dienst(str(basis), ablage=str(ablage))
     srv = D.server(dienst, "127.0.0.1", 0)
@@ -202,7 +217,7 @@ def main():
         n_faelle = pg.locator(".uebung-fall").count()
         check("3 Fallliste da", n_faelle >= 1, n_faelle)
         if a.probe:
-            check("3 nur eigene Fälle (kp: 3 von 4)", n_faelle == (3 if a.kuerzel == "kp" else 1), n_faelle)
+            check("3 alle Fälle des Tags für kp UND rg (4 von 4, ordi-setting-n1)", n_faelle == 4, n_faelle)
         pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_liste.png"))
         if a.handy:
             check("H1 Handy: Fall-Auswahl oben statt Liste", pg.locator("select[aria-label='Fall']").is_visible()
@@ -229,6 +244,11 @@ def main():
             karte = pg.locator(".uebung-karte").inner_text()
             check(f"4.{i} Fallkarte (Leistung, Alter)", "Leistung:" in karte and " J." in karte)
             check(f"4.{i} Fallkarte ohne Lösung/Nummer", not re.search(r"\b\d{11}\b", karte))
+            if a.probe and karte.strip().startswith("RH12"):
+                rv = pg.locator(".report-view").inner_text()
+                check(f"G1.{i} Gerüst wie in der Ordi steht beim Öffnen im Befund (IB-Lab-Satz HIPPO)", IBL_SATZ in rv, rv[:200])
+                check(f"G2.{i} Fallkarte nennt Ansicht + IB-Lab-Band", "Ansicht:" in karte and "HIPPO" in karte, karte[:300])
+                pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_geruest.png"), full_page=True)
             live = bool(a.live) and i == 0
             t0 = time.time()
             if live:
@@ -254,8 +274,9 @@ def main():
                 pg.click("button:has-text('Abgeben')")
             pg.wait_for_selector("text=Abgelegt:", state="attached", timeout=20000)
             hint = pg.locator(".panel-report .hint").text_content()
-            m = re.search(r"Abgelegt: (\S+\.docx) · Übereinstimmung (\d+) %", hint)
-            check(f"6.{i} Abgabe → Ablage", bool(m), hint)
+            m = re.search(r"Abgelegt: (\S+\.docx)", hint)
+            check(f"6.{i} Abgabe → Ablage, ohne Übereinstimmungs-Zahl (kein Vergleich mit damals)", bool(m)
+                  and "Übereinstimmung" not in hint, hint)
             # ── Korrigieren im Browser (kaiscribe-uebung-n2) ──
             pg.wait_for_selector(".uebung-korr", timeout=10000)
             blatt = pg.locator(".cas-blatt").inner_text()
@@ -279,20 +300,14 @@ def main():
             pg.click(".uebung-korr button:has-text('Lösung zeigen')")
             pg.wait_for_selector(".uebung-loesung", timeout=15000)
             lz = pg.locator(".uebung-loesung").text_content()
-            check(f"7.{i} Lösung in drei Stufen (Abgabe, Korrektur, damals vidiert)",
-                  all(x in lz for x in ("1 · KaiScribe-Abgabe", "2 · Eigene Korrektur", "3 · Damals vidiert"))
-                  and "Gelenkerguss" in pg.locator(".uebung-stufe").nth(1).text_content()
-                  and pg.locator(".uebung-loesung del").count() + pg.locator(".uebung-loesung ins").count() > 0, lz[:200])
-            if a.handy:
-                sichtbar = [pg.locator(".uebung-stufe").nth(j).is_visible() for j in range(3)]
-                check(f"H6.{i} Handy: Stufen umschaltbar (eine sichtbar)", sichtbar == [True, False, False], sichtbar)
-                for j, name in enumerate(("KaiScribe", "Korrektur", "Damals")):
-                    pg.click(f".uebung-stufen-wahl button:text-is('{name}')")
-                    if i == 0:
-                        pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_loesung_{j + 1}.png"), full_page=True)
-                check(f"H7.{i} Handy: Stufe 3 nach Umschalten sichtbar", pg.locator(".uebung-stufe").nth(2).is_visible())
-            elif i == 0:
-                pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_loesung.png"))
+            # NACHTRAG Georg 09.12.2026: Lösung weiter zeigen (auch Handy), aber NICHT vergleichen
+            check(f"7.{i} Lösung = damals vidierter Befund, sichtbar", "Mäßige Gonarthrose" in lz
+                  and pg.locator(".uebung-echt").is_visible(), lz[:200])
+            check(f"7b.{i} Lösung ohne Vergleich (keine Markierung, keine Stufen)",
+                  pg.locator(".uebung-loesung del").count() + pg.locator(".uebung-loesung ins").count() == 0
+                  and "1 · KaiScribe-Abgabe" not in lz and pg.locator(".uebung-stufen-wahl").count() == 0, lz[:200])
+            if i == 0:
+                pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_loesung.png"), full_page=bool(a.handy))
             pg.click(".uebung-loesung .gate-close")
             with pg.expect_download(timeout=20000) as dl:
                 pg.click(".panel-report button:has-text('Word')")

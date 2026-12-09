@@ -127,12 +127,17 @@ export type UebungFallKurz = { id: string; zeit?: string; untersuchungen?: strin
 export type UebungFall = UebungFallKurz & {
   leistungen?: Leistung[]; ibl?: { modul: string; text: string }[]; senf?: string | null;
   vorbefund?: { datum?: string; kurz?: string; text?: string } | null; zuweisung?: string | null; hinweise?: string[];
+  /** kaiscribe-uebung-ordi-setting-n1 (Georg 08.12.2026): Befund-Vorschlag wie am Diktier-PC – vom Übungsdienst mit dem
+   *  KaiScribe-Code der gewählten Version gerechnet (kp: Kompakt-Vorschlag, rg: IB-Lab-Gerüst); steht beim Öffnen im
+   *  Befundfeld, das Diktat ergänzt ihn (wie in der Ordi). */
+  geruest?: string; ansicht?: 'kompakt' | 'voll'; ibl_band?: string; ibl_hinweise?: string[]; geruest_version?: string;
 };
 export type DiffOp = ['=' | '-' | '+', string];
 export type Zahlen = { gleich: number; fehlt: number; neu: number; aehnlich_prozent: number };
-/** Lösung in drei Stufen (kaiscribe-uebung-n2): KaiScribe-Abgabe, eigene Korrektur, damals vidierter Befund. */
-export type Loesung = { loesung: string; diff: DiffOp[]; zahlen: Zahlen; abgabe?: string; korrektur?: string | null;
-  diff_korrektur?: DiffOp[] | null; zahlen_korrektur?: Zahlen | null };
+/** Lösung (NACHTRAG Georg 09.12.2026): der damals vidierte Befund zum Nachlesen – OHNE Vergleich (keine Markierung,
+ *  keine Gegenüberstellung mit der Abgabe). Die übrigen Felder liefert der Dienst nur noch für ältere Bauten. */
+export type Loesung = { loesung: string; vergleich?: boolean; diff?: DiffOp[]; zahlen?: Zahlen; abgabe?: string;
+  korrektur?: string | null; diff_korrektur?: DiffOp[] | null; zahlen_korrektur?: Zahlen | null };
 export type KorrekturStand = { abgegeben: string; korrigiert: string | null; fassungen: number; zeit: string | null; ablage: string; versuch: number };
 
 export class UebungDienst {
@@ -182,7 +187,7 @@ export class UebungDienst {
     return j;
   }
   abgabe(tag: string, id: string, befund: string, diktat: string) {
-    return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen: Zahlen }>('/api/abgabe',
+    return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen }>('/api/abgabe',
       { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...(this.probe ? { probe: true } : {}) }) });
   }
   loesung(tag: string, id: string) { return this.rufen<Loesung>(`/api/loesung?tag=${tag}&id=${encodeURIComponent(id)}`); }
@@ -198,6 +203,13 @@ export class UebungDienst {
     return r.blob();
   }
 }
+
+/** kaiscribe-uebung-ordi-setting-n1: Gerüst eines Falls fürs Befundfeld ("" = leer lassen). */
+export const geruestText = (f: UebungFall | null | undefined): string => (f && typeof f.geruest === 'string' ? f.geruest.trim() : '');
+
+/** Kurzinfo zur Ansicht wie in der Ordi (Fallkarte). */
+export const ansichtText = (f: UebungFall | null | undefined): string =>
+  !f?.ansicht ? '' : f.ansicht === 'kompakt' ? 'Kompakt (Senf + IB Lab vorbefüllt, wie in der Ordi)' : 'Vollansicht (IB-Lab-Gerüst, wie in der Ordi)';
 
 /** Uhrzeit in ms (eigene Funktion: Aufnahmedauer für den Übungs-Deckel). */
 export const jetztMs = (): number => Date.now();

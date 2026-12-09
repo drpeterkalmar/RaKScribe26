@@ -3,7 +3,11 @@ r"""KaiScribe-Übungsdienst (kaiscribe-uebung-n1, 25.11.2026) – läuft NUR auf
 Web-Server (Stdlib) auf 127.0.0.1:<port>; von außen nur über `tailscale serve` (HTTPS im Tailnet). Liefert
   /            die KaiScribe-Web-App (gebaut mit Basis /, Ordner web\)  → gleiche Herkunft, kein CORS nötig
   /api/…       Übungsdaten aus den gespiegelten Tagesdateien (spiegel.py), Anmeldung je Kürzel (kp/rg)
-Ablage: X:\KaiScribe-Übung\<JJJJMMTT>\<kürzel>\<RH>_<kürzel>.docx + .html (Vergleich); ohne X: → <basis>\ablage\….
+Ablage: X:\KaiScribe-Übung\<JJJJMMTT>\<kürzel>\<RH>_<kürzel>.docx + .html (Abgabe + Diktat, seit ordi-setting-n1 ohne
+Vergleich mit damals); ohne X: → <basis>\ablage\….
+Gerüst wie in der Ordi (kaiscribe-uebung-ordi-setting-n1, Georg 08.12.2026): /api/fall liefert zusätzlich den Befund-
+Vorschlag, den der angemeldete Arzt am Diktier-PC sähe (<basis>\daten\<tag>\geruest\<version>.json, gerechnet von
+geruest.py mit dem KaiScribe-Code der Fassung). Alle Fälle eines Tags stehen kp UND rg zur Verfügung.
 Korrektur im Browser (kaiscribe-uebung-n2, 30.11.2026): POST /api/korrektur → daneben <RH>_<kürzel>.korrektur.json (alle
 Fassungen, die letzte gilt) + .korrektur.html (abgegeben → korrigiert). Word/X: sind optional, nichts setzt sie voraus.
 Versionen (kaiscribe-uebung-versionen-n1, 08.12.2026, Georg „Versionen switchen“): jede KaiScribe-Version als eigener
@@ -125,13 +129,32 @@ class Dienst:
             self._cache[k] = (mt, d)
         return self._cache[k][1]
 
-    def fall(self, tag, variante, fid, kuerzel):
+    def fall(self, tag, variante, fid, kuerzel=None):
+        """kaiscribe-uebung-ordi-setting-n1 (Georg 08.12.): jeder Fall steht kp UND rg zur Verfügung – wer damals diktiert
+        hat, ist egal (Abgaben/Korrekturen bleiben je angemeldetem Kürzel getrennt)."""
         s = self.spiegel(tag, variante)
         if not s:
             return None
         for f in s.get("faelle") or []:
-            if f.get("id") == fid and f.get("kuerzel") == kuerzel:
+            if f.get("id") == fid:
                 return f
+        return None
+
+    def geruest(self, tag, version=None):
+        """Gerüst wie in der Ordi (geruest.py) für die KaiScribe-Fassung der Anfrage, sonst das der eingespielten."""
+        for v in ([version] if version else []) + [None]:
+            p = K.geruest_pfad(self.daten, tag, v)
+            try:
+                mt = os.path.getmtime(p) if p else None
+            except OSError:
+                continue
+            k = ("geruest", tag, v)
+            if k not in self._cache or self._cache[k][0] != mt:
+                g = K.geruest_lesen(self.daten, tag, v)
+                if g is None or (v and g.get("version") != v):
+                    continue
+                self._cache[k] = (mt, g)
+            return self._cache[k][1]
         return None
 
 
@@ -224,6 +247,8 @@ class Handler(BaseHTTPRequestHandler):
     def _statisch(self, pfad):
         d = self.dienst
         rel = urllib.parse.unquote(pfad).lstrip("/") or "index.html"
+        if any(t.startswith("_ks") for t in re.split(r"[\\/]", rel)):
+            return self._json(404, {"fehler": "nicht da"})       # ordi-setting-n1: source_code der Versionen nie ausliefern
         if rel == "uebung-version.js":          # Versionsleiste (liegt beim Programm, nicht im Web-Bau)
             try:
                 with open(os.path.join(HIER, "uebung_version.js"), "rb") as f:
@@ -297,7 +322,7 @@ class Handler(BaseHTTPRequestHandler):
                        "abgegeben": (k, tag, f["id"]) in d.abgaben or self._abgabe_datei(tag, k, f["id"]) is not None,
                        "korrigiert": (k, tag, f["id"]) in d.abgaben
                        and os.path.isfile(self._korrektur_pfad(d.abgaben[(k, tag, f["id"])]))}
-                      for f in s.get("faelle") or [] if f.get("kuerzel") == k]
+                      for f in s.get("faelle") or []]          # ordi-setting-n1: alle Fälle für kp UND rg
             return self._json(200, {"tag": tag, "variante": var, "faelle": faelle, "senf_fehlt": s.get("senf_fehlt", 0)})
         fid = (q.get("id") or [""])[0]
         if not K.FALL_RE.match(fid):
@@ -307,21 +332,27 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(404, {"fehler": "fall"})
         if pfad == "/api/fall":
             d.zaehler.zaehlen(k, "fall")
-            return self._json(200, {"tag": tag, "variante": var, "fall": K.fall_ohne_loesung(f)})
+            # kaiscribe-uebung-ordi-setting-n1: Gerüst wie in der Ordi – Fassung der Seite (Versionsleiste), Konfiguration
+            # des angemeldeten Kürzels (kp Kompakt-Vorschlag, rg IB-Lab-Gerüst)
+            v = self._version_der_anfrage(k)
+            return self._json(200, {"tag": tag, "variante": var,
+                                    "fall": K.fall_mit_geruest(K.fall_ohne_loesung(f), d.geruest(tag, v), k, v)})
         if pfad == "/api/loesung":
             ab = d.abgaben.get((k, tag, fid))
             if not ab:
                 return self._json(403, {"fehler": "erst abgeben"})
             d.zaehler.zaehlen(k, "loesung")
             echt = f.get("loesung") or ""
-            ops = K.wort_diff(ab["befund"], echt)
             kj = K.korrektur_lesen(self._korrektur_pfad(ab))
             korr = kj.get("korrigiert") if kj else None
-            ops_k = K.wort_diff(korr, echt) if korr is not None else None
-            # drei Stufen: KaiScribe-Abgabe, eigene Korrektur, damals vidierter Befund (je gegen den echten markiert)
-            return self._json(200, {"loesung": echt, "diff": ops, "zahlen": K.diff_zahlen(ops), "abgabe": ab["befund"],
-                                    "korrektur": korr, "diff_korrektur": ops_k,
-                                    "zahlen_korrektur": K.diff_zahlen(ops_k) if ops_k is not None else None})
+            # NACHTRAG Georg 09.12.: die Lösung (damals vidierter Befund) weiter zeigen, aber NICHT vergleichen – keine
+            # Unterschieds-Markierung, keine Gegenüberstellung. Für ältere Bauten (Versionswahl) kommen Abgabe/Korrektur
+            # als unmarkierter Text, ohne Prozentzahl.
+            ohne = {"gleich": 0, "fehlt": 0, "neu": 0, "aehnlich_prozent": "–"}
+            return self._json(200, {"loesung": echt, "vergleich": False, "diff": [["=", ab["befund"]]], "zahlen": ohne,
+                                    "abgabe": ab["befund"], "korrektur": korr,
+                                    "diff_korrektur": [["=", korr]] if korr is not None else None,
+                                    "zahlen_korrektur": ohne if korr is not None else None})
         if pfad == "/api/korrektur":
             ab = d.abgaben.get((k, tag, fid))
             if not ab:
@@ -426,19 +457,18 @@ class Handler(BaseHTTPRequestHandler):
                 docx = K.docx_cas(f, befund, k, tag)
                 with open(stamm + ".docx", "xb") as fh:
                     fh.write(docx)
-                ops = K.wort_diff(befund, f.get("loesung") or "")
                 version = self._version_der_anfrage(k, body)
                 kopf = (f"{fid} · {'; '.join(f.get('untersuchungen') or [])} · Übung {k} · Tag {tag}"
                         + (f" · KaiScribe {version}" if version else ""))
                 with open(stamm + ".html", "x", encoding="utf-8") as fh:
-                    fh.write(K.diff_html(ops, kopf, befund, f.get("loesung") or "", diktat))
+                    fh.write(K.abgabe_html(kopf, befund, diktat))     # ordi-setting-n1: ohne Vergleich mit damals
                 d.abgaben[(k, tag, fid)] = {"befund": befund, "datei": stamm + ".docx", "versuch": n,
                                             **({"version": version} if version else {}),
                                             **({"probe": True} if body.get("probe") else {})}
                 d.abgaben_sichern()
             d.zaehler.zaehlen(k, "abgabe")
             return self._json(200, {"ok": True, "ablage": os.path.basename(stamm) + ".docx", "versuch": n,
-                                    "version": version, "zahlen": K.diff_zahlen(ops)})
+                                    "version": version})
         if u.path == "/api/korrektur":
             # Korrektur im Browser: nur zur eigenen Abgabe (Kürzel aus der Anmeldung), schreibt nur in die Übungsablage
             tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")

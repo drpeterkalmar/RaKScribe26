@@ -6,24 +6,29 @@ auch von zuhause mit der Web-App.“
 ## Ablauf
 
 1. **Spiegel** (`spiegel.py`, VM, rakauto, nur SELECT): ein vergangener Tag → `C:\RaK\kaiscribe_uebung\daten\<JJJJMMTT>\`
-   `anonym.json` (Pseudonym RH<Tageslisten-Nr.>, Alter, Geschlecht, CAS-Leistung, IB Lab, Senf, Vorbefund/Lösung maskiert)
-   und `haus.json` (wie CAS; nur für einen ausdrücklich eingeschalteten LAN-Zugang, Standard aus).
+   `anonym.json` (Pseudonym RH<Tageslisten-Nr.>, Alter, Geschlecht, CAS-Leistung, IB-Lab-Module, Senf ohne Vara,
+   Vorbefund/Lösung maskiert), `haus.json` (wie CAS; nur für einen ausdrücklich eingeschalteten LAN-Zugang, Standard aus)
+   und seit ordi-setting-n1 `roh.json` (nie ausgeliefert: Leistungen im Brücken-Format, Senf-Ablage, Nummer – Eingabe
+   für das Gerüst). Danach rechnet der Spiegel gleich das Gerüst (Punkt 12).
 2. **Übungsdienst** (`uebung_dienst.py`, VM, Aufgabe `\RaK\RaK KaiScribe Uebung`): liefert die Web-App + `/api/…` auf
    127.0.0.1:18555, im Tailnet über `tailscale serve` als **https://dexa.taild969f0.ts.net:8555/?uebung**.
    Anmeldung je Kürzel (kp/rg, Kennwörter in Vaultwarden „KaiScribe-Übung kp|rg“), über Tailscale immer „anonym“.
-3. **Web-App** (`web_app/src/uebung.ts`): roter Dauerbalken, Fallliste links, Fallkarte (Leistung, Alter, IB Lab, Senf,
-   Vorbefund), Diktat wie live (Browser-Mikro/Headset/SpeechMike, F10, Befund aus Text), **EOL/F12 = Abgabe** statt
-   Kopieren. Danach „Lösung zeigen“ (echter vidierter Befund, maskiert, Unterschiede markiert) und „Word“.
+3. **Web-App** (`web_app/src/uebung.ts`): roter Dauerbalken, Fallliste links (alle Fälle des Tags, für kp UND rg),
+   Fallkarte (Leistung, Alter, Ansicht, IB-Lab-Band, Senf nur wie in der Ordi, Vorbefund), **Gerüst wie in der Ordi steht
+   beim Öffnen im Befundfeld** (Punkt 12), Diktat wie live ergänzt es (Browser-Mikro/Headset/SpeechMike, F10, Befund aus
+   Text), **EOL/F12 = Abgabe** statt Kopieren. Danach „Lösung zeigen“ (damals vidierter Befund, maskiert, nur zum
+   Nachlesen – ohne Vergleich) und „Word“.
 4. **Ablage**: `X:\KaiScribe-Übung\<JJJJMMTT>\<kürzel>\<RH>_<kürzel>.docx` (CAS-Befundlayout, QR-Platzhalter) +
-   `.html` (Vergleich, Diktat). Weitere Versuche `_2`, `_3`. Ohne X: → `C:\RaK\kaiscribe_uebung\ablage\…`.
+   `.html` (Abgabe + Diktat; seit ordi-setting-n1 ohne Vergleich mit damals). Weitere Versuche `_2`, `_3`. Ohne X: → `C:\RaK\kaiscribe_uebung\ablage\…`.
 5. **Korrigieren im Browser** (kaiscribe-uebung-n2, 30.11.2026, Peter: „nicht nachher in der Ordi Word öffnen“): nach der
    Abgabe öffnet „Korrigieren“ den Befund im CAS-Layout (Kopf, QR-Platzhalter, Titel fett unterstrichen, Befund:,
    Ergebnis:, Unterschrift), jeder Abschnitt direkt editierbar. „Korrektur speichern“ (mehrfach, die letzte gilt, alle
    Fassungen bleiben) → `POST /api/korrektur` → daneben `<RH>_<kürzel>.korrektur.json` (abgegeben, Fassungen mit Zeit,
    korrigiert, Versuch) + `.korrektur.html` (abgegeben → korrigiert). „Verwerfen“ = zurück auf die letzte Fassung.
    Ein schon abgegebener Fall (z. B. in der Ordi) lässt sich später am Handy/Heim-PC wieder öffnen und korrigieren.
-6. **Lösung zeigen**: drei Stufen – KaiScribe-Abgabe, eigene Korrektur, damals vidierter Befund (1 und 2 gegen den
-   echten markiert). Am PC nebeneinander, am Handy umschaltbar.
+6. **Lösung zeigen** (NACHTRAG Georg 09.12.2026): nur der damals vidierte Befund zum Nachlesen, auch am Handy – KEIN
+   Vergleich (keine Unterschieds-Markierung, keine Gegenüberstellung Abgabe ↔ damals, keine Übereinstimmungs-%). Ältere
+   Bauten (Versionswahl) bekommen vom Dienst Abgabe/Korrektur unmarkiert. Eigene Korrektur speichern bleibt.
 7. **Handy** (iPhone 390 px): Fall-Auswahl oben, Knöpfe ≥ 44 px, unten fest „Diktat“ und „Abgabe“ (danach
    „Korrigieren“), Schlüssel über „Schlüssel-Datei wählen“ (Dateiauswahl → Google Drive). F10/F12 bleiben am PC.
 8. **Word nur optional**: „Word“ lädt die docx aufs Gerät, die Ablage auf X: bleibt. Wird die docx in X: trotzdem in
@@ -54,6 +59,24 @@ auch von zuhause mit der Web-App.“
     CAS nur SELECT); Tage älter als 8 Wochen gehen weg (die neuesten 3 bleiben immer, alte Tage also ≥ 4 Wochen).
     Hat sich die Live-Version geändert, zeigt die offene App „Neue Version verfügbar – neu laden“ (Abfrage alle 5 min).
 
+12. **Gerüst wie in der Ordi** (kaiscribe-uebung-ordi-setting-n1, Georg 08.12.2026: „Die Fälle sollen genauso
+    aufbereitet sein wie wir sie in der Ordination bekommen … Das Setting muss gleich sein wie in der Arbeit.“):
+    `geruest.py` (VM, eigener Prozess je Fassung) rechnet je Fall und Kürzel mit DEMSELBEN Code wie die Live-EXE
+    (`prog\ks` = source_code der eingespielten Fassung, je Version `versionen\<tag>\_ks` – der Dienst liefert `_ks` nie aus):
+    Ansicht nach `config.ini` auf X: (KOMPAKT, SENF_ANZEIGE); **kp/Kompakt** = `kompakt.vorschlag` (Senf-Basis,
+    Normalgerüst/Titel je CAS-Leistung, IB-Lab-Kette nach Regel-Register, Rho, Vorbefund-Vergleich, Mammo-Vorbefund),
+    **rg/Voll** = `ibl_bausteine.geruest` + `anmerkung_absetzen` (IB-Lab-Gerüst vor dem ersten Wort), Senf-Feld nur für
+    Kürzel in SENF_ANZEIGE. IB Lab: `X:\IBL-Vorbefunde\<AccNo>_<modul>.json` (vorher suchte der Spiegel `.txt` → nie
+    etwas), Vorbefund **mit den aktuellen Abholer-Regeln neu gerechnet** (`C:\RaK\ibl\prog\ibl\vorbefund.py`, nur im
+    Speicher, Ablage unberührt); geht das nicht, gilt die Datei (Altfall → wie live nichts im Befund). Vara fällt immer
+    weg; alles maskiert wie Vorbefund/Senf. Ergebnis `daten\<tag>\geruest\<version>.json` (prog.json = eingespielt);
+    `/api/fall` nimmt die Fassung der Seite (Kopf `X-Uebung-Version`), sonst prog. Nachrechnen: `vm_uebung.py geruest
+    [JJJJMMTT]`; `auffrischen` rechnet fehlende/veraltete selbst (Fingerabdruck Code + roh.json). Tage vor 1.3.0 haben
+    kein `roh.json` → kein Gerüst, neu spiegeln. Tagauswahl beim Auffrischen: unter den vollen Tagen der mit den meisten
+    IB-Lab-Fällen (HIPPO/LAMA/FROG/SQUIRREL) und Senf. Am Handy/PC: Gerüst = erster Vorschlag (Reset), Diktat = Ergänzung.
+    Unterschied zur EXE (rg): dort baut ein Diktat auf dem unberührten Gerüst einen neuen Befund + setzt IB Lab wieder
+    ein; die Web-App ergänzt das Gerüst (die IB-Lab-Sätze bleiben stehen).
+
 ## Harte Sperre (Code, keine Einstellung)
 
 - Web: `sperreEinrichten()` vor dem ersten Render – Zwischenablage, sendBeacon, WebSocket, window.open und jedes
@@ -77,6 +100,7 @@ python3 tools/uebung/vm_uebung.py spiegeln 20261123          # Tag spiegeln (CAS
 `python3 tools/uebung/vm_uebung.py auffrischen [--trocken] [--ohne-spiegel]`   # Versionen bauen/hochladen + junger Tag
 `python3 tools/uebung/vm_uebung.py einspielen` baut seit versionen-n1 fehlende Versionen gleich mit (`--ohne-versionen`: nicht)
 `python3 tools/uebung/vm_uebung.py zurueck`   # voriges Paket (vor dem letzten einspielen) zurück + Neustart
+`python3 tools/uebung/vm_uebung.py geruest [JJJJMMTT]`   # Gerüst wie in der Ordi neu rechnen (alle Tage × Versionen)
 `/usr/bin/python3 tools/uebung/e2e_uebung_web.py --probe --handy`   # iPhone-Größe (390×844, Touch), lokal ohne Geld
 
 Rückweg: `vm_uebung.py zurueck` (voriges Paket) bzw. `vm_uebung.py aus` (Aufgabe aus, `tailscale serve --https=8555 off`). Live-Betrieb (EXE, Brücke, Roboter) ist

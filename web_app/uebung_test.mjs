@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { geminiNoetig } from './src/llmAnbieter.ts';
-import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS } from './src/uebung.ts';
+import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, geruestText, ansichtText } from './src/uebung.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -91,7 +91,15 @@ check(/if \(UEBUNG_BASIS\) \{ await uebungAbgeben\(\); return; \}/.test(app), 'A
 check(/if \(UEBUNG_BASIS\) \{ setStatusText\('Übung: bitte diktieren/.test(app), 'App: Audio-Upload im Übungsmodus aus');
 // kaiscribe-uebung-n2: Korrigieren im Browser, Lösung in drei Stufen, Handy-Knöpfe – die Korrektur geht NUR an den Dienst
 check(app.includes('Korrektur speichern') && app.includes('korrVerwerfen') && app.includes('cas-blatt'), 'App: Korrigieren-Ansicht (CAS-Layout, Speichern, Verwerfen)');
-check(app.includes('2 · Eigene Korrektur') && app.includes('3 · Damals vidiert') && app.includes('uebung-stufen-wahl'), 'App: Lösung in drei Stufen, am Handy umschaltbar');
+// NACHTRAG Georg 09.12.2026 (kaiscribe-uebung-ordi-setting-n1): Lösung weiter zeigen (auch Handy), aber NICHT vergleichen
+check(app.includes('Lösung zeigen') && app.includes('aria-label="Damals vidiert"') && app.includes('ohne Vergleich'),
+  'App: „Lösung zeigen“ bleibt (damals vidierter Befund zum Nachlesen)');
+check(!app.includes('<del') && !app.includes('<ins') && !app.includes('DiffText') && !app.includes('uebung-stufen-wahl')
+  && !app.includes('1 · KaiScribe-Abgabe') && !app.includes('Übereinstimmung'),
+  'App: kein Vergleich mit damals – keine Markierung, keine Stufen-Gegenüberstellung, keine Übereinstimmungs-Zahl');
+// kaiscribe-uebung-ordi-setting-n1: Gerüst wie in der Ordi steht beim Öffnen im Befundfeld (Reset = dieses Gerüst)
+check(/const g = geruestText\(fall\);\s*if \(g\) kompaktVorschlagSetzen\(g, true\);/.test(app),
+  'App: Gerüst des Falls beim Öffnen ins Befundfeld (erster Vorschlag)');
 check(app.includes('uebung-handyleiste') && />\s*Abgabe<\/button>/.test(app) && /> Diktat<\/button>/.test(app), 'App: Handy-Knöpfe „Diktat“ und „Abgabe“');
 check(/e\.key === 'F12' && UEBUNG_BASIS/.test(app), 'App: F12 bleibt am PC');
 const uts = src('uebung.ts');
@@ -186,6 +194,12 @@ const appQ = readFileSync('src/App.tsx', 'utf8');
 check(appQ.includes('uebung-version-wahl') && appQ.includes('UEBUNG_VERSION_EREIGNIS') && UEBUNG_VERSION_EREIGNIS === 'uebung-version'
   && uvQuelle.includes("addEventListener('uebung-version'"), '☰-Menü „Version“ öffnet die Versionsliste der Leiste');
 check(/\{UEBUNG_BALKEN\} · KaiScribe \{APP_VERSION\}/.test(appQ), 'roter Balken nennt die Version');
+
+// ── Gerüst wie in der Ordi (kaiscribe-uebung-ordi-setting-n1) ──
+check(geruestText({ id: 'RH1', geruest: '  ## Becken\nLCE 23°  ' }) === '## Becken\nLCE 23°' && geruestText({ id: 'RH1' }) === ''
+  && geruestText(null) === '', 'geruestText: Gerüst getrimmt, ohne Gerüst leer');
+check(ansichtText({ id: 'RH1', ansicht: 'kompakt' }).startsWith('Kompakt') && ansichtText({ id: 'RH1', ansicht: 'voll' }).startsWith('Vollansicht')
+  && ansichtText({ id: 'RH1' }) === '', 'ansichtText: Kompakt/Voll wie in der Ordi');
 
 console.log(`\n${n - fail}/${n} PASS`);
 process.exit(fail ? 1 : 0);

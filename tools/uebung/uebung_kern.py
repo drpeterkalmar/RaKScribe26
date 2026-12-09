@@ -26,7 +26,7 @@ import sys
 import threading
 import zipfile
 
-VERSION = "1.2.0"            # 1.1.0 kaiscribe-uebung-n2 (30.11.2026): Korrektur im Browser
+VERSION = "1.3.0"            # 1.3.0 kaiscribe-uebung-ordi-setting-n1 (09.12.2026): Gerüst wie in der Ordi, Fälle für kp+rg, Lösung ohne Vergleich; 1.1.0 kaiscribe-uebung-n2 (30.11.2026): Korrektur im Browser
 #                              1.2.0 kaiscribe-uebung-versionen-n1 (08.12.2026): Versionswahl + Auto-Auffrischen
 HIER = os.path.dirname(os.path.abspath(__file__))
 for _p in (HIER, os.path.join(HIER, "..", "..", "source_code")):
@@ -732,13 +732,74 @@ def tage(ordner):
         return []
 
 
-FALL_OEFFENTLICH = ("id", "kuerzel", "zeit", "untersuchungen", "leistungen", "alter", "geschlecht", "zuweisung", "ibl",
-                    "vara", "senf", "vorbefund", "hinweise", "patient", "audio")
+# kaiscribe-uebung-ordi-setting-n1: „vara“ nie (Vara-Ergebnisse nie in der Übung); „kuerzel“ (wer damals diktiert hat)
+# bleibt intern – jeder Fall steht kp UND rg zur Verfügung (Georg 08.12.)
+FALL_OEFFENTLICH = ("id", "zeit", "untersuchungen", "leistungen", "alter", "geschlecht", "zuweisung", "ibl",
+                    "senf", "vorbefund", "hinweise", "patient", "audio")
 
 
 def fall_ohne_loesung(fall):
     """Fallkarte für die Anzeige: nur freigegebene Felder, NIE die Lösung (echter Befund) und nie die Diktatnummer."""
     return {k: fall[k] for k in FALL_OEFFENTLICH if k in fall}
+
+
+# ───────────────────────────── Gerüst wie in der Ordi (kaiscribe-uebung-ordi-setting-n1) ─────────────────────────────
+def geruest_pfad(ordner, tag, version=None):
+    """<daten>/<tag>/geruest/<version>.json (geruest.py) – Version der KaiScribe-Fassung, sonst prog (eingespielt)."""
+    if not TAG_RE.match(str(tag or "")) or (version is not None and not VERSION_RE.match(str(version))):
+        return None
+    return os.path.join(ordner, tag, "geruest", (version or "prog") + ".json")
+
+
+def geruest_lesen(ordner, tag, version=None):
+    """Gerüst-Datei der Fassung, sonst die der eingespielten (prog) → dict oder None."""
+    for v in ([version] if version else []) + [None]:
+        p = geruest_pfad(ordner, tag, v)
+        if not p:
+            continue
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and isinstance(d.get("faelle"), dict):
+            return d
+    return None
+
+
+def fall_mit_geruest(fall, g, kuerzel, version=None):
+    """Fallkarte (fall_ohne_loesung) + Gerüst des angemeldeten Kürzels: geruest (Text fürs Befundfeld), ansicht
+    (kompakt/voll wie in der Ordi), senf nur, wenn die Ordi ihn diesem Kürzel zeigt, IB-Lab-Band/-Hinweise.
+    Ohne Gerüst-Datei bleibt die Karte wie bisher (Senf/IB-Lab-Module aus dem Spiegel)."""
+    aus = dict(fall)
+    e = ((g or {}).get("faelle") or {}).get(str(fall.get("id") or "")) or {}
+    k = e.get(kuerzel) if isinstance(e, dict) else None
+    if not isinstance(k, dict):
+        return aus
+    aus["geruest"] = str(k.get("text") or "")
+    aus["ansicht"] = k.get("ansicht") if k.get("ansicht") in ("kompakt", "voll") else "voll"
+    aus["senf"] = k.get("senf") or None
+    ib = k.get("ibl") if isinstance(k.get("ibl"), dict) else {}
+    aus["ibl"] = [{"modul": str(m), "text": ""} for m in ib.get("module") or []][:10]
+    aus["ibl_band"] = ib.get("band") or ""
+    aus["ibl_hinweise"] = [str(h) for h in ib.get("hinweise") or []][:20]
+    aus["hinweise"] = list(fall.get("hinweise") or []) + [str(h) for h in k.get("hinweise") or []][:20]
+    aus["geruest_version"] = (g or {}).get("version") or version or "prog"
+    return aus
+
+
+def abgabe_html(kopf, uebung_md, diktat=""):
+    """Ablage-Datei zur Abgabe (eigenständiges HTML) – OHNE Vergleich mit dem damals vidierten Befund (Georg 08.12.:
+    „Ein Befundvergleich mit dem damals gemachten Befund ist nicht sinnvoll“)."""
+    e = html.escape
+    return f"""<!doctype html><html lang="de"><meta charset="utf-8"><title>Übung {e(kopf)}</title>
+<style>body{{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}}
+.balken{{background:#b00020;color:#fff;padding:.4rem .8rem;font-weight:700}}pre{{white-space:pre-wrap;background:#f6f6f6;padding:.6rem}}</style>
+<div class="balken">ÜBUNG – nichts wurde gesendet</div>
+<h1>{e(kopf)}</h1>
+<h2>Übung (abgegeben)</h2><pre>{e(_klar(uebung_md))}</pre>
+<h2>Diktat (Spracherkennung)</h2><pre>{e(diktat or '')}</pre>
+<p><small>KaiScribe-Übung {VERSION} · {e(jetzt().strftime('%d.%m.%Y %H:%M'))}</small></p></html>"""
 
 
 def ablage_name(fall_id, kuerzel):

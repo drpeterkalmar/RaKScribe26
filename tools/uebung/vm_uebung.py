@@ -14,6 +14,8 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
                                                              main/Tag, die 5 älteren Tags) → <B>\versionen\<tag>, dann
                                                              auf der VM auffrischen.py (junger voller Tag ≥ 1×/Woche,
                                                              alte Tage > 8 Wochen weg). Ohne Neustart, nightly 19:30.
+  python3 tools/uebung/vm_uebung.py geruest [JJJJMMTT]       (ordi-setting-n1) Gerüst wie in der Ordi für einen bzw. alle
+                                                             gespiegelten Tage × jede Version neu rechnen (als rakauto, X:)
   python3 tools/uebung/vm_uebung.py korrekturen [--seit JJJJMMTT] [--json] [--mit-probe]
                                                              nur lesen, anonym: je Fall abgegeben → korrigiert (Browser-
                                                              Korrektur + in Word geänderte docx) = Quelle für Regel-Vorschläge
@@ -43,7 +45,7 @@ import uebung_kern as K  # noqa: E402
 
 E = 'C:\\RaK\\einrichtung\\uebung'
 B = 'C:\\RaK\\kaiscribe_uebung'
-PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js']
+PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js', 'geruest.py']
 URL = 'https://dexa.taild969f0.ts.net:8555/'
 VW_NAME = 'KaiScribe-Übung {}'
 VW_NACHBAR = 'DEXA-VM rakauto (Automaten-Konto)'
@@ -76,6 +78,19 @@ def web_bauen(ziel):
     print('WEB gebaut', sum(len(f) for _d, _s, f in os.walk(ziel)), 'Dateien')
 
 
+KS_DATEN = ('config.ini', 'radiology_prompt.txt')    # + alle *.json der Repo-Wurzel (Vorlagen, Regeln, Bausteine)
+KS_OHNE = ('RaKScribe.py',)                         # die Tk-Oberfläche braucht das Gerüst nicht
+
+
+def ks_dateien(wurzel):
+    """kaiscribe-uebung-ordi-setting-n1: source_code + Daten einer Fassung fürs Gerüst (geruest.py) → [(Pfad, Name)]."""
+    sc = os.path.join(wurzel, 'source_code')
+    aus = [(os.path.join(sc, n), n) for n in sorted(os.listdir(sc)) if n.endswith('.py') and n not in KS_OHNE]
+    aus += [(os.path.join(wurzel, n), n) for n in sorted(os.listdir(wurzel))
+            if (n.endswith('.json') or n in KS_DATEN) and os.path.isfile(os.path.join(wurzel, n))]
+    return aus
+
+
 def paket(t):
     web = os.path.join(t, 'web')
     web_bauen(web)
@@ -84,6 +99,8 @@ def paket(t):
         for n in PROG:
             zf.write(os.path.join(HIER, n), 'prog/' + n)
         zf.write(os.path.join(REPO, 'source_code', 'ki_maske.py'), 'prog/ki_maske.py')
+        for p, n in ks_dateien(REPO):                   # Gerüst wie in der Ordi: KaiScribe-Code der eingespielten Fassung
+            zf.write(p, 'prog/ks/' + n)
         for d, _s, fs in os.walk(web):
             for f in fs:
                 p = os.path.join(d, f)
@@ -131,9 +148,11 @@ def soll_versionen(plan, main_commit):
 
 
 def zu_bauen(soll, vm_manifest, vm_da):
-    """Tags, deren Bau auf der VM fehlt oder von einem anderen Commit stammt."""
+    """Tags, deren Bau auf der VM fehlt, von einem anderen Commit stammt oder noch keinen source_code fürs Gerüst hat
+    (ordi-setting-n1: Bauten davor werden einmal neu gebaut)."""
     gebaut = (vm_manifest or {}).get('gebaut') or {}
-    return [(t, a, c) for t, a, c in soll if t not in vm_da or (gebaut.get(t) or {}).get('commit') != c]
+    return [(t, a, c) for t, a, c in soll if t not in vm_da or (gebaut.get(t) or {}).get('commit') != c
+            or not (gebaut.get(t) or {}).get('ks')]
 
 
 def manifest_neu(plan, soll, alt, gebaut_neu):
@@ -171,6 +190,10 @@ def version_bauen(tag, commit, ziel, t):
             raise SystemExit('UEBUNG_VM FEHLER Web-Bau ' + tag + ' ' + (r.stdout + r.stderr)[-800:])
         with open(os.path.join(w, 'src', 'App.tsx'), encoding='utf-8') as f:
             menue = MENUE_MARKE in f.read()
+        ks = os.path.join(ziel, '_ks')                  # ordi-setting-n1: Gerüst mit dem Code DIESER Fassung (nie ausgeliefert)
+        os.makedirs(ks, exist_ok=True)
+        for p, n in ks_dateien(wt):
+            shutil.copy2(p, os.path.join(ks, n))
         print('VERSION gebaut', tag, commit[:8], 'menue' if menue else 'ohne-menue (Versionsleiste vom Dienst)')
         return menue
     finally:
@@ -213,7 +236,8 @@ def versionen_auffrischen(t, q, trocken=False):
     gebaut_neu = {}
     for tag, art, commit in bauen:
         menue = version_bauen(tag, commit, os.path.join(out, tag), t)
-        gebaut_neu[tag] = {'commit': commit, 'menue': menue, 'zeit': dt.datetime.now().isoformat(timespec='seconds')}
+        gebaut_neu[tag] = {'commit': commit, 'menue': menue, 'ks': True,
+                           'zeit': dt.datetime.now().isoformat(timespec='seconds')}
     m = manifest_neu(plan, soll, vm_m, gebaut_neu)
     with open(os.path.join(out, 'versionen.json'), 'w', encoding='utf-8') as f:
         json.dump(m, f, ensure_ascii=False)
@@ -298,6 +322,15 @@ def korrekturen(t, q, extra):
     return ok
 
 
+def geruest(t, q, extra):
+    if any(not K.TAG_RE.match(x) for x in extra) or len(extra) > 1:
+        raise SystemExit('UEBUNG_VM FEHLER Argumente')
+    ok, aus = alskonto_py(t, q, 'geruest.py', ['--alle', '--basis', B] + (['--tag', extra[0]] if extra else []), 1500)
+    print('\n'.join(re.sub(r'\b\d{9,}\b', '<nr>', z) for z in aus.splitlines()
+                    if z.startswith(('GERUEST', 'PY_RC', 'Traceback')) or re.match(r'^\w*Error', z)))
+    return ok
+
+
 def spiegeln(t, q, tag, extra):
     if not K.TAG_RE.match(tag) or any(not re.fullmatch(r'--erkunden|--max|\d{1,3}', x) for x in extra):
         raise SystemExit('UEBUNG_VM FEHLER Argumente')
@@ -311,7 +344,7 @@ def spiegeln(t, q, tag, extra):
         f.write(huelle)
     AV.hoch(q, p, E + '\\spiegel_lauf.ps1')
     rc, aus = AV.alskonto(q, E + '\\spiegel_lauf.ps1', int(os.environ.get('VM_FRIST', '1500')))
-    zeilen = [z for z in aus.splitlines() if z.lstrip().startswith(('SPIEGEL', 'PY_RC', 'ALSKONTO', 'Traceback', '  File'))
+    zeilen = [z for z in aus.splitlines() if z.lstrip().startswith(('SPIEGEL', 'GERUEST', 'PY_RC', 'ALSKONTO', 'Traceback', '  File'))
               or re.match(r'^\w*Error', z)]
     print('\n'.join(re.sub(r'\b\d{9,}\b', '<nr>', z) for z in zeilen)[-4000:])
     return 'PY_RC=0' in aus
@@ -320,7 +353,7 @@ def spiegeln(t, q, tag, extra):
 def main():
     a = sys.argv[1:]
     if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen',
-                             'auffrischen'):
+                             'auffrischen', 'geruest'):
         raise SystemExit(__doc__)
     with tempfile.TemporaryDirectory() as t:
         q = AV.quelle(t)
@@ -330,6 +363,8 @@ def main():
             sys.exit(0 if korrekturen(t, q, a[1:]) else 1)
         if a[0] == 'spiegeln':
             sys.exit(0 if spiegeln(t, q, a[1], a[2:]) else 1)
+        if a[0] == 'geruest':
+            sys.exit(0 if geruest(t, q, a[1:]) else 1)
         if a[0] == 'auffrischen':
             if any(x not in ('--ohne-spiegel', '--trocken') for x in a[1:]):
                 raise SystemExit('UEBUNG_VM FEHLER Argumente')
@@ -337,7 +372,8 @@ def main():
             if '--ohne-spiegel' not in a:
                 ok2, aus = alskonto_py(t, q, 'auffrischen.py', ['--basis', B] + (['--trocken'] if '--trocken' in a else []))
                 print('\n'.join(re.sub(r'\b\d{9,}\b', '<nr>', z) for z in aus.splitlines()
-                                if z.startswith(('AUFFRISCHEN', 'SPIEGEL', 'PY_RC', 'Traceback')) or re.match(r'^\w*Error', z)))
+                                if z.startswith(('AUFFRISCHEN', 'SPIEGEL', 'GERUEST', 'PY_RC', 'Traceback'))
+                                or re.match(r'^\w*Error', z)))
                 ok = ok and ok2
             sys.exit(0 if ok else 1)
         z = paket(t)
