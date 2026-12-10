@@ -1644,10 +1644,10 @@ const daumen = (zeilen: string[], dk: string, aend: string[]): void => {
 // 26 (RH 49, Georg): Titel der Kombi Becken + Hüfte mit einer Seite (Sync: befund_regeln.py)
 const KOMBI_TITEL_RE = /^## Beckenübersicht und Hüfte (rechts|links)(?: in 2 Ebenen)?[ \t]*$/u;
 export const KOMBI_TITEL = '## Becken sowie Hüftgelenk in 2 Ebenen {seite}';
-// KaiScribe lernt W47 (Vorschlag 01_b, Peter-Ok 20.11.2026): diktiertes „HWS“ → Titel „HWS in 2 Ebenen“; LWS/BWS (W48) aus
-// bis Peters Ok (Sync: befund_regeln.py WS_KURZ)
+// KaiScribe lernt W47/W48: W47 HWS-Kurzform am 10.12.2026 von Peter zurückgenommen, W48 LWS/BWS verworfen – Titel immer
+// Langform. Kürzungen im Endbrief sind Bequemlichkeit, kein Lernsignal. Schalter bleibt, Standard = aus (Sync: befund_regeln.py WS_KURZ)
 export const WS_KURZ: Record<string, { aktiv: boolean; lang: string }> = {
-  HWS: { aktiv: true, lang: 'Halswirbelsäule' }, LWS: { aktiv: false, lang: 'Lendenwirbelsäule' },
+  HWS: { aktiv: false, lang: 'Halswirbelsäule' }, LWS: { aktiv: false, lang: 'Lendenwirbelsäule' },
   BWS: { aktiv: false, lang: 'Brustwirbelsäule' },
 };
 const WS_KURZ_TITEL = /^## (Halswirbelsäule|Lendenwirbelsäule|Brustwirbelsäule) in 2 Ebenen(?![a-zäöüß])/u;

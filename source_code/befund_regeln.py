@@ -2054,11 +2054,10 @@ def _daumen(zeilen, dk, aend):
 _KOMBI_TITEL = re.compile(r"^## Beckenübersicht und Hüfte (rechts|links)(?: in 2 Ebenen)?[ \t]*$")
 KOMBI_TITEL = "## Becken sowie Hüftgelenk in 2 Ebenen {seite}"
 
-# KaiScribe lernt W47 (Vorschlag 01_b, Peter-Ok 20.11.2026, geprüft kai-sonntag-kaiscribe-n1): diktiert der Arzt „HWS“, steht
-# im Titel „HWS in 2 Ebenen“ statt der ausgeschriebenen Vorlage „Halswirbelsäule in 2 Ebenen“ (8× so im endgültigen Brief,
-# kp 2, rg 6). Nur wenn „HWS“ diktiert und „Halswirbelsäule“ NICHT diktiert ist. LWS/BWS (W48, Vorschläge 02_b/03_b)
-# vorbereitet, aus bis Peters Ok. Sync: befundRegeln.ts WS_KURZ
-WS_KURZ = {"HWS": {"aktiv": True, "lang": "Halswirbelsäule"}, "LWS": {"aktiv": False, "lang": "Lendenwirbelsäule"},
+# KaiScribe lernt W47/W48 (Wirbelsäulen-Titel): W47 HWS-Kurzform am 10.12.2026 von Peter zurückgenommen, W48 LWS/BWS
+# verworfen – Titel immer Langform („Halswirbelsäule in 2 Ebenen“). Kürzungen im Endbrief sind Bequemlichkeit, kein
+# Lernsignal. Mechanik (Schalter) bleibt, Standard = aus. Sync: befundRegeln.ts WS_KURZ
+WS_KURZ = {"HWS": {"aktiv": False, "lang": "Halswirbelsäule"}, "LWS": {"aktiv": False, "lang": "Lendenwirbelsäule"},
            "BWS": {"aktiv": False, "lang": "Brustwirbelsäule"}}
 _WS_KURZ_TITEL = re.compile(r"^## (Halswirbelsäule|Lendenwirbelsäule|Brustwirbelsäule) in 2 Ebenen(?![a-zäöüß])")
 

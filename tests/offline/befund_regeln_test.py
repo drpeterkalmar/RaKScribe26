@@ -95,7 +95,7 @@ for c in F["georg_2311"]["faelle"]:   # kaiscribe-schulter-ergebnis-n1 (Georg 22
     g = br.grundregeln(c["in"], c["diktat"], TPL)[0]
     check(g == c["out"], f"georg_2311: {c['name']}", g)
     check(br.grundregeln(g, c["diktat"], TPL)[0] == g, f"georg_2311 zweimal gleich: {c['name'][:50]}", "nicht idempotent")
-for c in F["lernen_w47"]["faelle"]:   # KaiScribe lernt W47 (Vorschlag 01_b, Peter-Ok 20.11.2026): HWS im Titel wie diktiert
+for c in F["lernen_w47"]["faelle"]:   # W47 zurückgenommen (Peter 10.12.2026): Wirbelsäulen-Titel immer Langform
     g = br.grundregeln(c["in"], c["diktat"], TPL)[0]
     check(g == c["out"], f"lernen_w47: {c['name']}", g)
     check(br.grundregeln(g, c["diktat"], TPL)[0] == g, f"lernen_w47 zweimal gleich: {c['name'][:50]}", "nicht idempotent")

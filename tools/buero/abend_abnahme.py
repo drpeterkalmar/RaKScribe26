@@ -44,7 +44,8 @@ FAELLE = {
     "H1": ("hws", ["Halswirbelsäule in zwei Ebenen. 50-prozentige Höhenminderung C5/6, Unkovertebralarthrose beidseits. "
                    "Im Übrigen unauffällige Wirbelkörper. Im Übrigen keine Fehlstellung."], False),
     "K1": ("knier", ["Kniegelenk in zwei Ebenen. Beginnende Gonarthrose. Kein Erguss."], False),
-    # 3.33.x-Abnahme (kai-sonntag-kaiscribe-n1-einspielen): HWS-Titel W47 (#437), HIPPO Fall 52 ohne BLD-Prüfzeile (#527)
+    # 3.33.x-Abnahme (kai-sonntag-kaiscribe-n1-einspielen): HWS-Titel (#437; W47-Kurzform am 10.12.2026 zurückgenommen →
+    # Titel immer „Halswirbelsäule in 2 Ebenen“, kaiscribe-hws-titel-langform-n1), HIPPO Fall 52 ohne BLD-Prüfzeile (#527)
     "W0": ("hws", ["HWS in zwei Ebenen. Unauffällig."], False),
     "W1": ("hws", ["HWS in zwei Ebenen. Osteochondrose C5/6."], False),
     "W2": ("hws", ["Halswirbelsäule in zwei Ebenen. Osteochondrose C5/6."], False),
@@ -164,10 +165,8 @@ def pruefen(fall, txt):
     elif fall in ("W0", "W1", "W2"):
         t = titel(txt)
         p["ein_titel"] = len(t) == 1
-        if fall == "W1":
-            p["titel_hws_kurz"] = bool(t) and "hws in 2 ebenen" in t[0].lower()
-        elif fall == "W2":
-            p["titel_ausgeschrieben"] = bool(t) and "halswirbelsäule" in t[0].lower()
+        # W47 zurückgenommen (Peter 10.12.2026): auch bei diktiertem „HWS“ (W0/W1) Langform im Titel
+        p["titel_ausgeschrieben"] = bool(t) and t[0].lower().startswith("halswirbelsäule in 2 ebenen")
     elif fall == "H52":
         # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
         # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)

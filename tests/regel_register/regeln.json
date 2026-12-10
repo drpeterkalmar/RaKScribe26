@@ -2383,16 +2383,18 @@
   },
   {
    "id": "lernen-w47-hws-titel",
-   "titel": "Titel „HWS in 2 Ebenen“, wenn „HWS“ diktiert und „Halswirbelsäule“ nicht diktiert ist (statt der ausgeschriebenen Vorlage); LWS/BWS vorbereitet, aus bis Peters Ok (W48)",
-   "quelle": "KaiScribe lernt W47, Vorschlag 01_b (8× im endgültigen Brief, kp 2, rg 6), Peter-Ok 20.11.2026 (Kanban #437), geprüft 29.11.2026 kai-sonntag-kaiscribe-n1",
-   "datum": "2026-11-29",
+   "titel": "Wirbelsäulen-Titel immer in Langform („Halswirbelsäule in 2 Ebenen“), auch wenn „HWS“ diktiert ist; HWS-Kurzform (W47) zurückgenommen, LWS/BWS-Kurzform (W48) verworfen – Schalter WS_KURZ bleibt, alle aus",
+   "quelle": "Peter 10.12.2026 zurückgenommen (W48 #607): „Schöner ist Brustwirbelsäule in 2 Ebenen“ + „Ja“ zur Rücknahme der HWS-Kurzform; vorher KaiScribe lernt W47, Vorschlag 01_b, Peter-Ok 20.11.2026 (Kanban #437)",
+   "datum": "2026-12-10",
    "status": "ergänzt",
    "pruefwort": {
     "source_code/befund_regeln.py": [
-     "WS_KURZ = {\"HWS\": {\"aktiv\": True, \"lang\": \"Halswirbelsäule\"}, \"LWS\": {\"aktiv\": False"
+     "WS_KURZ = {\"HWS\": {\"aktiv\": False, \"lang\": \"Halswirbelsäule\"}, \"LWS\": {\"aktiv\": False",
+     "\"BWS\": {\"aktiv\": False, \"lang\": \"Brustwirbelsäule\"}}"
     ],
     "web_app/src/befundRegeln.ts": [
-     "HWS: { aktiv: true, lang: 'Halswirbelsäule' }, LWS: { aktiv: false"
+     "HWS: { aktiv: false, lang: 'Halswirbelsäule' }, LWS: { aktiv: false",
+     "BWS: { aktiv: false, lang: 'Brustwirbelsäule' },"
     ]
    }
   },

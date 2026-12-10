@@ -45,7 +45,9 @@ PFLICHT = SKILL + ["kl-0", "kl-1", "kl-2", "kl-3", "kl-4", "kl-wann", "kl-rh38",
                    # kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis beim Bearbeiten sofort lückenlos
                    "ergebnis-lueckenlos", "unklar-eponym",
                    # kaiscribe-bld-laenger-register-n1 (Georg 10.12.2026 „+ heißt länger“, Salzer/IB Lab 30.11.2026)
-                   "ibl-bld-laenger"]
+                   "ibl-bld-laenger",
+                   # kaiscribe-hws-titel-langform-n1 (Peter 10.12.2026): Wirbelsäulen-Titel immer Langform (W47 zurückgenommen)
+                   "lernen-w47-hws-titel"]
 
 regeln = REG["regeln"]
 ids = [r["id"] for r in regeln]
@@ -80,6 +82,17 @@ print(f"   {sum(len(w) for r in regeln for w in r['pruefwort'].values())} Prüfw
 # Die Web-App lädt denselben Gen-Prompt (Vite ?raw) – sonst gälte der Wächter fürs Web nicht
 web = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "web_app" / "src").glob("*.ts*"))
 check("Web-App lädt den Gen-Prompt aus radiology_prompt.txt (?raw)", re.search(r"radiology_prompt\.txt\?raw", web) is not None)
+
+# lernen-w47-hws-titel (Peter 10.12.2026 „Ja“): diktiertes „HWS“/„LWS“/„BWS“ lässt den Titel in Langform – rot, sobald ein
+# Wirbelsäulen-Titel wieder zur Kurzform wird (Schalter WS_KURZ oder neue Kürzung an anderer Stelle der Grundregeln)
+sys.path.insert(0, str(ROOT / "source_code"))
+import befund_regeln as br  # noqa: E402
+for lang, kurz in (("Halswirbelsäule", "HWS"), ("Lendenwirbelsäule", "LWS"), ("Brustwirbelsäule", "BWS")):
+    vor = f"## {lang} in 2 Ebenen\n\n## Befund\nRegelrechte Stellung.\n\n## Ergebnis\nUnauffällig."
+    raus = br.grundregeln(vor, f"{kurz} in zwei Ebenen. Unauffällig.")[0]
+    check(f"Regel lernen-w47-hws-titel: „{kurz}“ diktiert → Titel „{lang} in 2 Ebenen“",
+          raus.split("\n")[0] == f"## {lang} in 2 Ebenen", raus.split("\n")[0])
+check("Regel lernen-w47-hws-titel: WS_KURZ alle aus", not any(v["aktiv"] for v in br.WS_KURZ.values()), br.WS_KURZ)
 
 print(f"\nFEHLER: {fails}")
 sys.exit(1 if fails else 0)
