@@ -113,7 +113,37 @@ Arbeitsdateien (Aufträge + Antworten t1…t3, an/ae/aa/aa2): `~/cj/work/sm-waec
   3. Nur der Wächter dieser Sitzung wurde eingefroren/abgestürzt, Live-Fenster und FREI blieben unberührt.
 - **Kontrolle Do 10.12. vormittags:** Folgejob `sm-waechter-eingefroren-n1-kontrolle` (nur lesen, ab 09:30 über den Ordi-Hermes): je PC Wächter + Wachhund 3.35.3, alle `[SM] Wachhund`-Zeilen, `absturz_*.log`, kp erkannt/eingefügt/steht drin.
 
+## Nachtrag Kontrolle 10.12. (Do 10.12.2026 09:33–09:37, Job sm-waechter-eingefroren-n1-kontrolle, nur lesend über den Ordi-Hermes)
+**Live ist inzwischen 3.35.5** (Tausch 09.12. 22:20 durch Job kp-lampe-ibl-n1; enthält 3.35.3 unverändert). X:\KaiScribe\Programm\KaiScribe.exe = 57 038 472 B, 09.12. 22:19:53, SHA256 `4e76028fbef4…`.
+Arbeitsdateien (Aufträge k1–k3 + Antworten): `~/cj/work/sm-waechter-eingefroren-n1-kontrolle/`.
+
+1. **Wächter + Wachhund je PC: alle vier mit 3.35.5, Lebenszeichen frisch (09:32–09:33, `zustand: laeuft`).**
+   | PC | Wächter (RL) | Wachhund (RL) | Lebenszeichen |
+   |---|---|---|---|
+   | CASWS10 (kp) | 10.12. 07:26:08 3.35.5, pid 4212 | 07:26:13, pid 51064 | 09:33:12, v3.35.5, pid 4212 |
+   | RAKCLIENT04 (rg) | 10.12. 07:27:20 3.35.5, pid 22224 | 07:27:24, pid 19788 | 09:33:23, v3.35.5, pid 22224 |
+   | CASWS08 | 10.12. 07:28:04 3.35.5, pid 14192 | 07:28:17, pid 4780 | 09:33:07, v3.35.5, pid 14192 |
+   | CASWS14 | 09.12. 22:22:27 3.35.5 (Nachfolger), pid 66200 | 09.12. 22:21:00 (neue EXE), pid 67344 | 09:32:44, v3.35.5, pid 66200 |
+   Am 10.12. **keine** Zeile `Wachhund (…): … beendet/ist weg/neue EXE`, kein `Wachhund-Fehler`, kein `Wachhund endet` → der Wachhund musste nichts tun. CASWS14 hat am 10.12. gar nichts ins RL geschrieben (läuft seit gestern Abend durch).
+   Randnotiz CASWS08: Beim Tausch 09.12. 22:22:01 `Wächter-Prozess endet … Nachfolger gestartet`, danach kein Nachfolger-Start im RL und keine Startmarke im Absturz-Protokoll; CASWS08 war um 22:34 per Ping nicht erreichbar → PC wurde offenbar gerade ausgeschaltet. Am Morgen normal gestartet. Kein Handlungsbedarf (bei einem künftigen Tausch an einem laufenden PC mit ansehen). Ebenso die Zeile `Wachhund gestartet` 22:22:00 ohne eigene Wachhund-Zeile danach (gleiche Ursache).
+2. **Absturz-Protokolle: kein Absturz am 10.12.** `absturz_CASWS10.log` (103 B), `absturz_RAKCLIENT04.log` (110 B), `absturz_CASWS08.log` (311 B) am 10.12. nur durch die Startmarke geändert (`=== … KaiScribe 3.35.5 Wächter pid … – Absturz-Protokoll an ===`), keine `Windows fatal exception`. `absturz_CASWS14.log` (5104 B, 09.12.) enthält nur die beiden Abnahme-Abstürze vom 09.12. (`access violation` in `sm_einfuegen.py` `_testfall` ← `einfuegen` ← `lauf`, 20:30 mit 3.35.2 und 21:10 mit 3.35.3). Kein Wachhund-Neustart bei kp → kein Ereignisanzeige-Auszug; Ereignisanzeige am Ordi-PC: keine KaiScribe-Einträge.
+3. **kp am 10.12. ab 06:00 (bis 09:36): 20 Diktate mit Nummer erkannt, 19 eingefügt, 18× `Kontrolle nach 3 s – steht drin`** (+1 `3 von 4 Zeilen noch da (bearbeitet) – nichts nachgelegt`, RH022). Erstes kp-Diktat **08:01:43 RHg166** (Nummer vom 09.12.), eingefügt 08:02:07, Kontrolle 3 s/10 s steht drin; erstes mit heutiger Nummer 08:15:37 RH003.
+   - `ohne Abschluss` 0 · `Fehler … nichts eingefügt` 0 · `hängt` 0 · `aufgegeben` 0 · `kein Senf` 0.
+   - 2× `nicht mehr im Text – Versuch 1/10` → Versuch 2/10 steht drin (RHg152, RH017).
+   - `Senf noch nicht fertig` 5× (RH012, RH022, RH035, RH033, RH038): vier kamen danach von selbst (RH035/033/038 im offenen Diktat, RH022 beim Wiederöffnen 09:09). **RH012 offen:** 08:21:43 geschlossen, bevor der Senf fertig war, bis 09:36 nicht wieder geöffnet – kommt beim nächsten Öffnen (Senf-Ablage RH012 = fertig). Kein Fehler.
+   - Wiederöffnen ohne Doppel: RH016/RH022 `schon einmal eingefügt`; RH017 mehrmals (Senf vom Arzt herausgenommen → je einmal neu, `[SENF]-Marke`-Weg).
+   - Zusätzlich **11× `Diktatnummer unklar – nichts eingefügt`** (kp; 6× „kein Startprozess in den 2 min davor“, 5× „letzter Startprozess … schon vergeben“). Das ist der bekannte, getrennte Punkt #699 (sm-diktatnummer-unklar-n2), nicht der Wächter.
+   - **rg:** am 10.12. noch keine Erkennung.
+   - Senf-Ablagen 20261210*: 25, alle `fertig`.
+4. **Bewertung: grün.** Kein Absturz, kein Hänger, Wachhund ohne Einsatz, Einfügen verlässlich (19/20, Rest wartet aufs Wiederöffnen). Keine Kanban-Karte nötig.
+
 ## Abschluss
+Der Senf kam heute verlässlich: 20 deiner Diktate erkannt, bei 19 steht der Senf drin, keiner doppelt, kein Fehler. Bei einem (RH012) hast du das Diktat geschlossen, bevor der Senf fertig war; er kommt beim nächsten Öffnen.
+Der Wachhund musste nichts tun: kein Absturz, kein Hänger, auf allen vier PCs läuft der Wächter (jetzt Version 3.35.5).
+Bekannt und eigenes Thema: 11-mal war beim Öffnen die Diktatnummer unklar, dann fügt KaiScribe nichts ein.
+Du musst nichts tun.
+
+## Abschluss vom Einspielen (09.12.)
 1. Ursache: Der Senf-Wächter an deinem PC ist um 08:47 beim Einfügen für RH030 abgestürzt, nicht hängen geblieben. Er las dabei den Inhalt der Windows-Zwischenablage mit einem fremden Baustein, der über das Datenende hinaus lesen kann. Danach war er weg, und niemand hat ihn neu gestartet.
 2. Neu in KaiScribe 3.35.2: Die Zwischenablage wird jetzt sicher gelesen. Ein eigener kleiner Wachhund prüft den Wächter alle 20 s und startet ihn neu: nach einem Absturz in unter 1 min, wenn er ganz steht, in höchstens 3 min. Ein Absturz hinterlässt jetzt eine Protokolldatei. Hat ein Einfügen nicht fertig werden können, kommt der Senf beim nächsten Öffnen, aber nie doppelt.
 3. Eingespielt: ja, heute Abend als Version 3.35.3 (Update ab 17:30 laut Regel). Am Testpatienten geprüft: normales Einfügen, eingefrorener und abgestürzter Wächter – jeweils kam ein neuer Wächter von selbst (nach 40 s bzw. 2 min) und der Senf stand danach genau einmal im Diktat. Nichts vidiert, Einträge storniert.
