@@ -74,7 +74,7 @@ RL, Registry), gates.sh, sm_tests.sh, version.sh, gh.py und rel.py.
   zählen, wie oft Fortsetzung, „nichts zu tun“ und „unklar“ samt Grund vorkamen. Fehl-Einfügungen über den .srd-Zeitpunkt
   ausschließen. Bei Ziel ≤ 2 je Kürzel und Tag und 0 Fehl-Einfügungen #699 schließen. Brief: `FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N2-KONTROLLE.md`.
 
-## Abschluss
+## Abschluss (Bau, 10.12. vormittags)
 Die SpeechMagic-Fenster „ohne Diktatnummer“ sind kein neues Diktat. SpeechMagic zeigt dasselbe Diktat nur in einem neuen Fenster weiter.
 Belegt ist das an 13 Fällen von gestern und heute: Die Diktat-Datei entsteht erst, wenn das letzte dieser Fenster zugeht.
 Heute bis Mittag kam die Meldung 17 Mal, gestern 16 Mal, immer bei kp.
@@ -82,4 +82,24 @@ Neu in KaiScribe 3.35.6: Steht im neuen Fenster derselbe Text, bedient KaiScribe
 Die rote Warnung „Senf-Rahmen steht noch drin“ kommt nur noch beim echten Schließen, nicht mehr bei jedem Fensterwechsel.
 Alle Tests sind grün, auch der Windows-Test der neuen Version.
 Eingespielt wird heute ab 17:30, danach folgt die Abnahme am Testpatienten. Morgen ab 11:30 wird im echten Betrieb gezählt.
+Dein Handgriff: keiner.
+
+## Nachtrag Einspielen (Do 10.12.2026 20:25–20:52)
+- CI auf 0069ddc grün (Tests, Build, Windows UI-Test). EXE per Ordi-Hermes direkt von GitHub geholt, SHA stimmt (6c827122e6bd).
+- Tausch 20:25 (Ruhe 80 min, ohne `-Trotzdem`): X:\KaiScribe\Programm\KaiScribe.exe = 3.35.6, Sicherung `KaiScribe.exe.vor3.35.6-20261210-202539.alt` (= 3.35.5, Rückweg). Wächter 3.35.6 (pid 59352) + Wachhund (51300) liefen 20:26:49 an CASWS14, Lebenszeichen `version 3.35.6`, RL ohne Fehler. Andere PCs waren abgemeldet (stellen beim nächsten Start um).
+- Abnahme 451898 (RH181–183, alle storniert, 0 vidiert, Merker/Senf-Dateien gelöscht):
+  - N kp + rg: erkannt, Versuch 1/10 eingefügt, Kontrolle nach 3 s steht drin, Senf genau einmal; Warnung genau einmal 2,7 s / 3,1 s nach dem echten Schließen; Wiederöffnen „steht schon im Diktat – nur gemerkt“.
+  - G: RH182 zu 20:49:31, RH183 auf 0,9 s später: beide eigener Startprozess, keine Fortsetzung über die Grenze, Senf nur im eigenen Diktat.
+  - Probe: 7 Startprozesse, 7 Fenster, 0 Titelwechsel, 0 „Fortsetzung“, 0 „unklar“, 7 Warnungen bei 7 echten Schließvorgängen.
+  - W (Fensterwechsel im offenen Diktat) am Büro-PC NICHT auslösbar. SM-Fenster hat nur Win32-Knöpfe: Word, Befund fertig, SpAT, Digital, namenloser Knopf (öffnet „Einstellungen“), Entwurf, Abbruch, Fertig stellen, Fortschrittsbalken; keine Menüs/Tabs. Minimieren/Wiederherstellen = gleiches hwnd, kein Titelwechsel. „Entwurf“ schließt das Diktat; dabei zeigte SM einen Fehlerdialog (NullReferenceException in saveSpeech, CASSpeechMagic.cs:1889), mit OK geschlossen, keine Dateien geschrieben. Word/SpAT/Digital/Befund fertig bewusst nicht gedrückt (schließen das Diktat). Beleg für den Live-Fall bleibt die Live-Kontrolle.
+- Release 3.35.6 ist jetzt „Latest“ (Vorabversion-Markierung entfernt). Abnahme-Auftragstexte: ~/cj/work/sm-diktatnummer-unklar-n2-einspielen/.
+- Offen: Live-Kontrolle `sm-diktatnummer-unklar-n2-kontrolle` (Fr 11.12. ab 11:30). #699 bleibt offen.
+
+## Abschluss
+KaiScribe 3.35.6 läuft seit 20:26 am Büro-PC und ist jetzt die aktuelle Version.
+Die Abnahme am Testpatienten 451898 war für kp und rg in Ordnung: Der Senf kam genau einmal, die Warnung nur beim echten Schließen.
+Zwei Einträge direkt hintereinander wurden getrennt erkannt, nichts wurde über die Grenze vermischt.
+Den Fensterwechsel aus dem Live-Betrieb konnte ich am Büro-PC nicht nachstellen, SpeechMagic bietet dafür keinen Knopf. Den Beleg bringt die Live-Kontrolle morgen ab 11:30.
+Alle Testeinträge sind storniert, nichts vidiert.
+Die anderen PCs stellen beim nächsten Start um.
 Dein Handgriff: keiner.
