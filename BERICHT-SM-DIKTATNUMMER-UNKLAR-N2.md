@@ -65,3 +65,21 @@ heute ab 17:30/20:10 der Folgejob `sm-diktatnummer-unklar-n2-einspielen`, die Li
 
 Arbeitsdateien: `~/cj/work/sm-diktatnummer-unklar-n2/`. Dort liegen die Lese-Aufträge und Antworten a1/a2 (Diktat-Ordner,
 RL, Registry), gates.sh, sm_tests.sh, version.sh, gh.py und rel.py.
+
+## Weiter
+- Folgejob `sm-diktatnummer-unklar-n2-einspielen` (Ressource ordi, frühestens heute 17:30): Tausch auf 3.35.6 mit Rückweg
+  3.35.5. Abnahme am 451898 ab 20:10 für kp und rg (Normalfall, Fensterwechsel im SpeechMagic mit Fenster-Probe, Gegenprobe zwei
+  Einträge hintereinander). Danach „Latest“. Brief: `FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N2-EINSPIELEN.md`.
+- Folgejob `sm-diktatnummer-unklar-n2-kontrolle` (nach dem Einspielen, frühestens Fr 11.12. 11:30, nur lesen): Je Kürzel
+  zählen, wie oft Fortsetzung, „nichts zu tun“ und „unklar“ samt Grund vorkamen. Fehl-Einfügungen über den .srd-Zeitpunkt
+  ausschließen. Bei Ziel ≤ 2 je Kürzel und Tag und 0 Fehl-Einfügungen #699 schließen. Brief: `FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N2-KONTROLLE.md`.
+
+## Abschluss
+Die SpeechMagic-Fenster „ohne Diktatnummer“ sind kein neues Diktat. SpeechMagic zeigt dasselbe Diktat nur in einem neuen Fenster weiter.
+Belegt ist das an 13 Fällen von gestern und heute: Die Diktat-Datei entsteht erst, wenn das letzte dieser Fenster zugeht.
+Heute bis Mittag kam die Meldung 17 Mal, gestern 16 Mal, immer bei kp.
+Neu in KaiScribe 3.35.6: Steht im neuen Fenster derselbe Text, bedient KaiScribe dasselbe Diktat weiter. Sonst fügt es wie bisher nichts ein.
+Die rote Warnung „Senf-Rahmen steht noch drin“ kommt nur noch beim echten Schließen, nicht mehr bei jedem Fensterwechsel.
+Alle Tests sind grün, auch der Windows-Test der neuen Version.
+Eingespielt wird heute ab 17:30, danach folgt die Abnahme am Testpatienten. Morgen ab 11:30 wird im echten Betrieb gezählt.
+Dein Handgriff: keiner.
