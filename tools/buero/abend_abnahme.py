@@ -48,7 +48,7 @@ FAELLE = {
     "W0": ("hws", ["HWS in zwei Ebenen. Unauffällig."], False),
     "W1": ("hws", ["HWS in zwei Ebenen. Osteochondrose C5/6."], False),
     "W2": ("hws", ["Halswirbelsäule in zwei Ebenen. Osteochondrose C5/6."], False),
-    "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, ohne Seite)
+    "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, Seite = längeres Bein)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
     "R3": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 6."], False),
@@ -169,7 +169,10 @@ def pruefen(fall, txt):
         elif fall == "W2":
             p["titel_ausgeschrieben"] = bool(t) and "halswirbelsäule" in t[0].lower()
     elif fall == "H52":
-        p["bld_ohne_seite"] = "beinlängendifferenz von 1 mm" in low and "kürzer" not in low
+        # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
+        # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)
+        p["bld_seite_laenger"] = bool(re.search(r"beinlängendifferenz von 1 mm, (rechts|links) länger\.", low)) \
+            and "kürzer" not in low
     elif fall == "F2":
         p["zwei_teile"] = len(titel(txt)) == 2
     elif fall == "G":

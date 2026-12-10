@@ -298,8 +298,8 @@
   },
   {
    "name": "LAMA-Schlussanmerkung unnummeriert, zwei Punkte nummeriert (Georg 17.11.2026)",
-   "in": "## Ergebnis\nBeinlängendifferenz von 7 mm, rechts kürzer.\nValgusfehlstellung links (HKA −0,6°, MAD −2,1 mm).\nHKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "out": "## Ergebnis\n1. Beinlängendifferenz von 7 mm, rechts kürzer.\n2. Valgusfehlstellung links (HKA −0,6°, MAD −2,1 mm).\nHKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+   "in": "## Ergebnis\nBeinlängendifferenz von 7 mm, links länger.\nValgusfehlstellung links (HKA −0,6°, MAD −2,1 mm).\nHKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "out": "## Ergebnis\n1. Beinlängendifferenz von 7 mm, links länger.\n2. Valgusfehlstellung links (HKA −0,6°, MAD −2,1 mm).\nHKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
   },
   {
    "name": "LAMA: ein Punkt + Schlussanmerkung → beide ohne Nummer",
@@ -1984,21 +1984,21 @@
    },
    {
     "name": "58b/60b HIPPO 12 mm → Ergebnis „Beckenschiefstand von 12 mm, links tiefer.“ (BLD 9 mm nur Beschreibung), Normal-Ergebnis weg",
-    "in": "## Beckenübersicht stehend\n\n## Befund\nBeckenschiefstand von 12 mm, links tieferstehend. Beinlängendifferenz von 9 mm, rechts kürzer. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.",
+    "in": "## Beckenübersicht stehend\n\n## Befund\nBeckenschiefstand von 12 mm, links tieferstehend. Beinlängendifferenz von 9 mm, links länger. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.",
     "diktat": "",
-    "out": "## Beckenübersicht stehend\n\n## Befund\nBeckenschiefstand von 12 mm, links tieferstehend. Beinlängendifferenz von 9 mm, rechts kürzer. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nBeckenschiefstand von 12 mm, links tiefer."
+    "out": "## Beckenübersicht stehend\n\n## Befund\nBeckenschiefstand von 12 mm, links tieferstehend. Beinlängendifferenz von 9 mm, links länger. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nBeckenschiefstand von 12 mm, links tiefer."
    },
    {
     "name": "58b HIPPO 4 mm → nicht ins Ergebnis",
-    "in": "## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm, links kürzer. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.",
+    "in": "## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.",
     "diktat": "",
-    "out": "## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm, links kürzer. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens."
+    "out": "## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens."
    },
    {
     "name": "58b RH 59: HIPPO-Sätze im LWS-Ergebnis → in die Beckenübersicht",
-    "in": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule.\n\n## Ergebnis\n1. Osteochondrose L5/S1.\n2. Geringer Beckenschiefstand von 4 mm, rechts tieferstehend.\n3. Beinlängendifferenz von 4 mm, links kürzer.",
+    "in": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule.\n\n## Ergebnis\n1. Osteochondrose L5/S1.\n2. Geringer Beckenschiefstand von 4 mm, rechts tieferstehend.\n3. Beinlängendifferenz von 4 mm, rechts länger.",
     "diktat": "",
-    "out": "## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm, links kürzer. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule.\n\n## Ergebnis\nOsteochondrose L5/S1."
+    "out": "## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule.\n\n## Ergebnis\nOsteochondrose L5/S1."
    },
    {
     "name": "68 LCE 18° rechts → Hüftkopf-Satz nur noch links",
@@ -2369,8 +2369,8 @@
    },
    {
     "name": "IB-Lab-Absatz ohne Nummer nach Leerzeile bleibt, Anmerkung bleibt",
-    "in": "## Fuß\n\n## Befund\nx\n\n## Ergebnis\n1. Hallux valgus.\n3. Pes planus beidseits.\n\nBeinlängendifferenz von 15 mm, links kürzer.\nVarusfehlstellung rechts (HKA 5,8°).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel.",
-    "out": "## Fuß\n\n## Befund\nx\n\n## Ergebnis\n1. Hallux valgus.\n2. Pes planus beidseits.\n\nBeinlängendifferenz von 15 mm, links kürzer.\nVarusfehlstellung rechts (HKA 5,8°).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel."
+    "in": "## Fuß\n\n## Befund\nx\n\n## Ergebnis\n1. Hallux valgus.\n3. Pes planus beidseits.\n\nBeinlängendifferenz von 15 mm, rechts länger.\nVarusfehlstellung rechts (HKA 5,8°).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel.",
+    "out": "## Fuß\n\n## Befund\nx\n\n## Ergebnis\n1. Hallux valgus.\n2. Pes planus beidseits.\n\nBeinlängendifferenz von 15 mm, rechts länger.\nVarusfehlstellung rechts (HKA 5,8°).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel."
    },
    {
     "name": "Befundtext mit „L2/L3“, „12 mm“ und „5.“ bleibt, schon lückenlos = unverändert",

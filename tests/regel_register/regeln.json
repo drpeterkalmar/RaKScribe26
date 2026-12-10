@@ -312,6 +312,26 @@
    }
   },
   {
+   "id": "ibl-bld-laenger",
+   "titel": "IB Lab Beinlängendifferenz (LAMA und HIPPO): genannt wird das LÄNGERE Bein („+“ = beschriebene Seite länger) – „Beinlängendifferenz von 15 mm, links länger.“; KaiScribe reicht den Abholer-Satz wörtlich durch, dreht die Seite nie um, nie „… kürzer.“",
+   "quelle": "Georg Riegler 10.12.2026 („+ heißt länger (das kannst du übrigens in die Kaiscribe regel aufnehmen)“) + Salzer (IB Lab) 30.11.2026 („Das + bedeutet, dass die beschriebene Seite länger ist.“); ris-mods ibl-lama-bld-plus-seite-n1 (Abholer 1.3.25, HIPPO bld_seite = hippo)",
+   "datum": "2026-12-10",
+   "status": "ergänzt",
+   "pruefwort": {
+    "tests/offline/test_ibl_bausteine.py": [
+     "ergebnis=[\"Beinlängendifferenz von 15 mm, links länger.\", LAMA_SCHLUSS])",
+     "check(\"BLD „+ = länger“: Abholer-Satz „…, links länger.“ unverändert im Ergebnis, kein „kürzer“, keine Gegenseite\","
+    ],
+    "tests/offline/test_ibl_hippo_text.py": [
+     "check(\"Alle Fälle: kein „rechts/links kürzer“ mehr (Abholer bld_seite = hippo, „+“ = länger)\","
+    ],
+    "tools/buero/abend_abnahme.py": [
+     "p[\"bld_seite_laenger\"] = bool(re.search(r\"beinlängendifferenz von 1 mm, (rechts|links) länger\\.\", low))"
+    ]
+   },
+   "notiz": "Vorher LAMA „…, rechts kürzer.“ (kürzeres Bein), HIPPO ab 23.11.2026 ohne Seite (Annahme „longerLeg vertauscht“, durch Georg/Salzer widerlegt). Fixtures/Snapshots mit Abholer-Text auf „… länger.“ (Gegenseite) nachgezogen; diktierte Sätze unverändert. Kein Prompt-/Code-Wortlaut in KaiScribe – der Satz kommt fertig vom Abholer."
+  },
+  {
    "id": "ibl-panda",
    "titel": "PANDA: Knochenalter (Messzeilen wörtlich, Thema der Vorlage)",
    "quelle": "Peter Kalmar",

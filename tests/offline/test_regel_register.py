@@ -43,7 +43,9 @@ PFLICHT = SKILL + ["kl-0", "kl-1", "kl-2", "kl-3", "kl-4", "kl-wann", "kl-rh38",
                    # kaiscribe-lektor-einbau-n1 (Peter 26.11.2026 „Go: a“): Lektor nur mit Schalter, nur über den Wächter
                    "lektor-schalter-aus",
                    # kaiscribe-nummern-zeller-n1 (Georg 30.11.2026): Ergebnis beim Bearbeiten sofort lückenlos
-                   "ergebnis-lueckenlos", "unklar-eponym"]
+                   "ergebnis-lueckenlos", "unklar-eponym",
+                   # kaiscribe-bld-laenger-register-n1 (Georg 10.12.2026 „+ heißt länger“, Salzer/IB Lab 30.11.2026)
+                   "ibl-bld-laenger"]
 
 regeln = REG["regeln"]
 ids = [r["id"] for r in regeln]

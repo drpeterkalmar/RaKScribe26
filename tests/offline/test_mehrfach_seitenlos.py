@@ -137,7 +137,7 @@ HIPPO = I.aus_liste([{
     "ergebnis": ["Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."],
     "hinweise": [], "nicht_zugeordnet": [], "vorwerte": [],
     "befundtext": {"format": 1, "saetze": ["Beckenschiefstand von 1 mm, rechts tieferstehend.",
-                                           "Beinlängendifferenz von 1 mm, rechts kürzer."],
+                                           "Beinlängendifferenz von 1 mm, links länger."],
                    "ergebnis": "", "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
                    "kind": False, "becken": True},
     "alter": 70}])
@@ -179,7 +179,7 @@ for name, diktat, leistungen in (("Georg (Überschriften)", GEORG, [LWS, BUE]),
           set(b) == {"Lendenwirbelsäule in 2 Ebenen", becken_titel} and erg.vollstaendig and len(prompts) == 2,
           f"{list(b)} {erg.fehler}\n{erg.report}")
     check(f"{name}: HIPPO-Sätze + Schlusssatz nur im Beckenbefund",
-          "Beckenschiefstand von 1 mm, rechts tieferstehend." in bk_t and "Beinlängendifferenz von 1 mm, rechts kürzer." in bk_t
+          "Beckenschiefstand von 1 mm, rechts tieferstehend." in bk_t and "Beinlängendifferenz von 1 mm, links länger." in bk_t
           and SCHLUSS in bk_t and "Beckenschiefstand" not in lws_t and SCHLUSS not in lws_t
           and erg.ibl is not None and erg.ibl.zuordnung.get("hippo") == becken_titel, erg.report)
     check(f"{name}: Coxarthrose (K&L-Tabellensatz Grad 2 links) + Fibroostosen nur im Beckentext, LWS ohne Becken-Befund",

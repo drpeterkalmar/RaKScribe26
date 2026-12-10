@@ -54,7 +54,7 @@ LAMA_D = {"accno": "T-0023", "ziffer": 3, "modul": "lama", "name": "LAMA", "modu
           "befundteil": ["Beinlänge rechts 86,4 cm (IB Lab LAMA).", "HKA-Winkel rechts 174,2° (IB Lab LAMA).",
                          "Beinlänge links 84,9 cm (IB Lab LAMA).", "HKA-Winkel links 179,1° (IB Lab LAMA).",
                          "Beinlängendifferenz 15 mm (IB Lab LAMA)."],
-          "ergebnis": ["Beinlängendifferenz von 15 mm, links kürzer.",
+          "ergebnis": ["Beinlängendifferenz von 15 mm, rechts länger.",
                        "Varusfehlstellung rechts (HKA 5,8°). Regelrechte Beinachse links (HKA 0,9°).",
                        LAMA_SCHLUSS],
           "hinweise": [], "nicht_zugeordnet": []}
@@ -135,7 +135,7 @@ fuss, bein = abschnitt_von(e.report, "Fuß"), abschnitt_von(e.report, "Ganzbein"
 check("b) zwei Module/zwei Untersuchungen: FROG → Fuß, LAMA → Ganzbein (Region), je am richtigen Ort",
       "Calcaneusneigungswinkel rechts 10,0° (IB Lab FROG)." in fuss and "HKA" not in fuss
       and "HKA-Winkel" not in bein and "Calcaneus" not in bein
-      and "1. Beinlängendifferenz von 15 mm, links kürzer.\n2. Varusfehlstellung rechts (HKA 5,8°" in bein
+      and "1. Beinlängendifferenz von 15 mm, rechts länger.\n2. Varusfehlstellung rechts (HKA 5,8°" in bein
       and "3. Genu varum rechts.\n" + LAMA_SCHLUSS in bein
       and e.zuordnung == {"frog": "Fuß rechts in 2 Ebenen", "lama": "Ganzbeinaufnahme im Stand"}, e.report)
 check("   … Abschnitte bleiben durch zwei Leerzeilen getrennt, Gate ok", e.report.count("\n\n\n") == 1
@@ -314,7 +314,7 @@ prompts = []
 GANZBEIN_CAS = cv.CasHinweis([L("x-gb", "Ganzbein", "Röntgen", "ganzbeinaufnahme_im_stand")], T)
 erg = pl.befund_aus_diktat("Ganzbein: Genu varum rechts.", kontext(prompts, I.IblKontext(B(LAMA_D)), GANZBEIN_CAS))
 check("Pipeline LAMA Ganzbein: LAMA-Ergebnis zuerst, Diktat als nächster Punkt, Schlussanmerkung, keine Befundzeilen",
-      "HKA-Winkel" not in erg.report and "1. Beinlängendifferenz von 15 mm, links kürzer." in erg.report
+      "HKA-Winkel" not in erg.report and "1. Beinlängendifferenz von 15 mm, rechts länger." in erg.report
       and "\n3. Genu varum rechts" in erg.report and erg.report.rstrip().endswith(LAMA_SCHLUSS), erg.report)
 
 # ── LAMA-Ergebnistext (Georg Riegler 17.11.2026, Brief kaiscribe-lama-ergebnistext-n1) ──
@@ -324,13 +324,13 @@ LAMA_BSP = dict(LAMA_D, accno="T-0031", ziffer=1, befundteil=[
     "Mechanische Achsabweichung (MAD) rechts 8,3 mm (IB Lab LAMA).", "Beinlänge links 83,0 cm (IB Lab LAMA).",
     "HKA-Winkel links -0,6° (IB Lab LAMA).", "Mechanische Achsabweichung (MAD) links -2,1 mm (IB Lab LAMA).",
     "Beinlängendifferenz 0,7 cm (IB Lab LAMA)."],
-    ergebnis=["Beinlängendifferenz von 7 mm, rechts kürzer.",
+    ergebnis=["Beinlängendifferenz von 7 mm, links länger.",
               "Regelrechte Beinachse rechts (HKA 2,1°, MAD 8,3 mm). Valgusfehlstellung links "
               "(HKA −0,6°, MAD −2,1 mm).", LAMA_SCHLUSS])
 GB = "Ganzbeinaufnahme im Stand"
 g = I.geruest(B(LAMA_BSP), [L("x-gb", "Ganzbein", "Röntgen", "ganzbeinaufnahme_im_stand")], T)
 check("LAMA Gerüst (sofort EOL = fertiger Befund): nur Ergebnis, nummeriert, Schlussanmerkung ohne Nummer, keine Werte-Zeilen",
-      g is not None and g.report == f"## {GB}\n\n## Ergebnis\n1. Beinlängendifferenz von 7 mm, rechts kürzer.\n"
+      g is not None and g.report == f"## {GB}\n\n## Ergebnis\n1. Beinlängendifferenz von 7 mm, links länger.\n"
       "2. Regelrechte Beinachse rechts (HKA 2,1°, MAD 8,3 mm). Valgusfehlstellung links "
       "(HKA −0,6°, MAD −2,1 mm).\n" + LAMA_SCHLUSS and I.gate(g.report, g.zeilen) == [],
       g.report if g else None)
@@ -345,7 +345,7 @@ ki = bericht(GB, "Extremität: Regelrechte Form und Stellung des Beines.\nGelenk
 e = I.einsetzen(ki, B(LAMA_BSP), diktat="Ganzbein, keine Fraktur.")
 erg_teil = e.report.split("## Ergebnis\n", 1)[1]
 check("LAMA mit Diktat: LAMA-Punkte zuerst, diktierter Punkt als nächster, KI-Normalsatz zur Achse ersetzt, "
-      "Schlussanmerkung ganz unten", erg_teil == "1. Beinlängendifferenz von 7 mm, rechts kürzer.\n2. Regelrechte "
+      "Schlussanmerkung ganz unten", erg_teil == "1. Beinlängendifferenz von 7 mm, links länger.\n2. Regelrechte "
       "Beinachse rechts (HKA 2,1°, MAD 8,3 mm). Valgusfehlstellung links (HKA −0,6°, "
       "MAD −2,1 mm).\n3. Kein Hinweis auf eine Fraktur.\n" + LAMA_SCHLUSS
       and "IB Lab LAMA" not in e.report and any("durch das IB-Lab-Ergebnis ersetzt" in h for h in e.hinweise)
@@ -355,6 +355,16 @@ check("   … dieselbe Fassung noch einmal → nichts doppelt", e2.report == e.r
 e3 = I.einsetzen(e.report, B(dict(LAMA_BSP, version=2)), diktat="Ganzbein, keine Fraktur.", entfernen=e.zeilen)
 check("   … neue Fassung ersetzt die alte (Schlussanmerkung nur einmal)", e3.report == e.report
       and e3.report.count(LAMA_SCHLUSS) == 1, e3.report)
+# Regel ibl-bld-laenger (Georg Riegler 10.12.2026 „+ heißt länger“, Salzer/IB Lab 30.11.2026, Abholer 1.3.25): genannt wird
+# das LÄNGERE Bein – KaiScribe reicht den Abholer-Satz wörtlich durch, dreht die Seite nie um, macht kein „kürzer“ daraus
+LANG = dict(LAMA_BSP, accno="T-0032", befundteil=["Beinlänge rechts 84,9 cm (IB Lab LAMA).",
+                                                  "Beinlänge links 86,4 cm (IB Lab LAMA).",
+                                                  "Beinlängendifferenz 15 mm (IB Lab LAMA)."],
+            ergebnis=["Beinlängendifferenz von 15 mm, links länger.", LAMA_SCHLUSS])
+g = I.geruest(B(LANG), [L("x-gb", "Ganzbein", "Röntgen", "ganzbeinaufnahme_im_stand")], T)
+check("BLD „+ = länger“: Abholer-Satz „…, links länger.“ unverändert im Ergebnis, kein „kürzer“, keine Gegenseite",
+      g is not None and "Beinlängendifferenz von 15 mm, links länger.\n" in g.report and "kürzer" not in g.report
+      and "rechts länger" not in g.report, g.report if g else None)
 e = I.einsetzen(bericht(GB, "Text.", "Regelrechte Darstellung der Beinachsen."), B(LAMA_BSP),
                 diktat="Ganzbein: Beinachse beidseits regelrecht.")
 check("LAMA: diktierte Achse bleibt (nichts ersetzt), LAMA-Punkte trotzdem vorne",
@@ -596,7 +606,7 @@ app.ibl_einfuegen()
 check("… v1-Zeilen ersetzt, v2 drin, LAMA ohne Ganzbein-Abschnitt → Absatz am Ende + Hinweis (Knopf danach ohne Wirkung)",
       "Hallux-valgus-Winkel rechts 24,3°" not in app.result_text.text
       and "Calcaneusneigungswinkel links 12,4° (IB Lab FROG)." in app.result_text.text
-      and app.result_text.text.rstrip().endswith("Beinlängendifferenz von 15 mm, links kürzer.\nVarusfehlstellung rechts "
+      and app.result_text.text.rstrip().endswith("Beinlängendifferenz von 15 mm, rechts länger.\nVarusfehlstellung rechts "
                                                  "(HKA 5,8°). Regelrechte Beinachse links (HKA 0,9°)"
                                                  ".\n\n" + I.ANMERKUNG + LAMA_SCHLUSS) and not app.ibl_knopf.sichtbar
       and any("LAMA beidseits: keiner Untersuchung eindeutig zuzuordnen" in h for h in app._ibl_hinweise)

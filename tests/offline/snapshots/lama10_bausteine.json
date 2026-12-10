@@ -31,7 +31,7 @@
      "Beinlängendifferenz 0,4 cm (IB Lab LAMA)."
     ],
     "ergebnis": [
-     "Beinlängendifferenz von 4 mm, links kürzer.",
+     "Beinlängendifferenz von 4 mm, rechts länger.",
      "Valgusfehlstellung rechts (HKA −1,2°, MAD −4,4 mm). Regelrechte Beinachse links (HKA 0,5°, MAD −1,9 mm).",
      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
     ],
@@ -101,7 +101,7 @@
      "Beinlängendifferenz 0,6 cm (IB Lab LAMA)."
     ],
     "ergebnis": [
-     "Beinlängendifferenz von 6 mm, rechts kürzer.",
+     "Beinlängendifferenz von 6 mm, links länger.",
      "Beidseits regelrechte Beinachse (rechts HKA 3,5°, MAD 13,2 mm; links HKA 4,0°, MAD 15,4 mm).",
      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
     ],
@@ -140,7 +140,7 @@
      "Beinlängendifferenz 1,7 cm (IB Lab LAMA)."
     ],
     "ergebnis": [
-     "Beinlängendifferenz von 17 mm, rechts kürzer.",
+     "Beinlängendifferenz von 17 mm, links länger.",
      "Beidseits Valgusfehlstellung (rechts HKA −2,3°, MAD −8,8 mm; links HKA −5,4°, MAD −21,5 mm).",
      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
     ],
@@ -179,7 +179,7 @@
      "Beinlängendifferenz 1,1 cm (IB Lab LAMA)."
     ],
     "ergebnis": [
-     "Beinlängendifferenz von 11 mm, links kürzer.",
+     "Beinlängendifferenz von 11 mm, rechts länger.",
      "Beidseits regelrechte Beinachse (rechts HKA 0,4°, MAD −2,0 mm; links HKA 0,7°, MAD 3,1 mm).",
      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
     ],
@@ -216,7 +216,7 @@
      "Beinlängendifferenz 1,4 cm (IB Lab LAMA)."
     ],
     "ergebnis": [
-     "Beinlängendifferenz von 14 mm, links kürzer.",
+     "Beinlängendifferenz von 14 mm, rechts länger.",
      "Beidseits regelrechte Beinachse (rechts MAD 12,4 mm; links MAD −1,1 mm).",
      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
     ],
@@ -348,7 +348,7 @@
      "Beinlängendifferenz 0,4 cm (IB Lab LAMA)."
     ],
     "ergebnis": [
-     "Beinlängendifferenz von 4 mm, rechts kürzer.",
+     "Beinlängendifferenz von 4 mm, links länger.",
      "Varusfehlstellung rechts (HKA 5,0°, MAD 20,3 mm). Regelrechte Beinachse links (HKA 3,0°, MAD 12,0 mm).",
      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
     ],

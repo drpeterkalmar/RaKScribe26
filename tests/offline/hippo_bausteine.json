@@ -35,7 +35,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 7 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 1 mm.",
+     "Beinlängendifferenz von 1 mm, rechts länger.",
      "Der LCE-Winkel beträgt rechts 23° und links 22°.",
      "Der AI-Winkel beträgt rechts 13°.",
      "Der CCD-Winkel beträgt rechts 145° und links 146°."
@@ -84,7 +84,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 2 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 1 mm."
+     "Beinlängendifferenz von 1 mm, links länger."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
@@ -133,7 +133,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 4 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 6 mm.",
+     "Beinlängendifferenz von 6 mm, rechts länger.",
      "Der LCE-Winkel beträgt rechts 23°."
     ],
     "ergebnis": "Grenzwertige Überdachung des rechten Hüftkopfes.",
@@ -172,7 +172,7 @@
    ],
    "ergebnis": [
     "Coxa valga rechts.",
-    "Beinlängendifferenz von 11 mm.",
+    "Beinlängendifferenz von 11 mm, links länger.",
     "CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
    ],
    "hinweise": [],
@@ -182,7 +182,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, links tieferstehend.",
-     "Beinlängendifferenz von 11 mm.",
+     "Beinlängendifferenz von 11 mm, links länger.",
      "Der CCD-Winkel beträgt rechts 141°."
     ],
     "ergebnis": "Coxa valga rechts.",
@@ -190,7 +190,7 @@
     "kind": false,
     "becken": true,
     "ergebnis_becken": [
-     "Beinlängendifferenz von 11 mm."
+     "Beinlängendifferenz von 11 mm, links länger."
     ]
    },
    "alter": 46
@@ -232,7 +232,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 6 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 2 mm.",
+     "Beinlängendifferenz von 2 mm, rechts länger.",
      "Der AI-Winkel beträgt rechts −2°."
     ],
     "ergebnis": "Vermehrte Überdachung des rechten Hüftkopfes.",
@@ -279,7 +279,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 4 mm."
+     "Beinlängendifferenz von 4 mm, links länger."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
@@ -425,7 +425,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 9 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 3 mm."
+     "Beinlängendifferenz von 3 mm, rechts länger."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
@@ -524,7 +524,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 2 mm.",
+     "Beinlängendifferenz von 2 mm, rechts länger.",
      "Der LCE-Winkel beträgt rechts 21° und links 21°.",
      "Der AI-Winkel beträgt rechts 13°."
     ],
@@ -572,7 +572,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 4 mm, links tieferstehend.",
-     "Beinlängendifferenz von 3 mm."
+     "Beinlängendifferenz von 3 mm, links länger."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
@@ -618,7 +618,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, rechts tieferstehend.",
-     "Beinlängendifferenz von 2 mm.",
+     "Beinlängendifferenz von 2 mm, links länger.",
      "Der LCE-Winkel beträgt rechts 18° und links 17°.",
      "Der AI-Winkel beträgt rechts 13° und links 15°.",
      "Der CCD-Winkel beträgt rechts 148° und links 160°."
@@ -667,7 +667,7 @@
     "format": 1,
     "saetze": [
      "Geringer Beckenschiefstand von 1 mm, links tieferstehend.",
-     "Beinlängendifferenz von 1 mm."
+     "Beinlängendifferenz von 1 mm, links länger."
     ],
     "ergebnis": "",
     "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",

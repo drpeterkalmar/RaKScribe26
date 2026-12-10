@@ -6,7 +6,7 @@ die Zeile „Beckenschiefstand: …“ ersetzt), Hüfte, Kind < 16 (nur beschrei
 Vorlagensatz, Normal-Ergebnis ersetzt, Schlussanmerkung ohne Nummer, schon diktiert, zweimal einsetzen, Gerüst,
 Gen-Prompt. Snapshot aller Texte: tests/offline/snapshots/hippo_befunde.txt.
 Aufruf: python3 tests/offline/test_ibl_hippo_text.py [--snapshot-schreiben]"""
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "source_code"))
@@ -50,7 +50,7 @@ B61 = baustein(61)
 e = I.einsetzen(bericht("beckenübersicht_stehend"), B61, diktat="Beckenübersicht.")
 befund = e.report.split("## Befund\n")[1].split("\n\n## Ergebnis")[0]
 check("Fall 61: HIPPO-Sätze am Anfang, danach „Mineralgehalt und Knochenstruktur …“",
-      befund.startswith("Geringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm. "
+      befund.startswith("Geringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm, rechts länger. "
                         "Mineralgehalt und Knochenstruktur sind regelrecht."), befund)
 check("Fall 61: die vier Vorlagen-Sätze entfallen immer (auch ohne Auffälligkeit)", not [s for s in VIER if s in befund], befund)
 check("Fall 61: kein Ergebnispunkt aus HIPPO – Normal-Ergebnis bleibt, Schluss ohne Nummer darunter",
@@ -64,11 +64,14 @@ check("Alle Fälle: keine BLD-Prüfzeile „Seite am Bild prüfen“ in der Anze
       not [(f["nr"], h) for f in FAELLE for h in I.anzeige_hinweise(baustein(f["nr"])) if BLD_PZ in h])
 check("Fall 61: BLD steht weiter ohne Seite im Satz, keine Prüfzeile", not I.anzeige_hinweise(B61)
       or not any(BLD_PZ in h for h in I.anzeige_hinweise(B61)), I.anzeige_hinweise(B61))
-check("Alle Fälle: kein „rechts/links kürzer“ (Seite aus, Abholer bld_seite = aus)",
-      not [s for f in FAELLE for s in (f["baustein"].get("befundtext") or {}).get("saetze", []) + (
-          f["baustein"].get("befundtext") or {}).get("ergebnis_becken", []) if "kürzer" in s])
-check("Fälle mit BLD: Satz „Beinlängendifferenz von … mm.“ bleibt", any(
-    s.startswith("Beinlängendifferenz") for f in FAELLE for s in (f["baustein"].get("befundtext") or {}).get("saetze", [])))
+# Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg Riegler 10.12.2026 „+ heißt länger“, Salzer/IB Lab 30.11.2026 „Das +
+# bedeutet, dass die beschriebene Seite länger ist.“): bld_seite = hippo – genannt wird das LÄNGERE Bein (longerLeg)
+_BLD = [s for f in FAELLE for s in (f["baustein"].get("befundtext") or {}).get("saetze", []) + (
+    f["baustein"].get("befundtext") or {}).get("ergebnis_becken", []) if s.startswith("Beinlängendifferenz")]
+check("Alle Fälle: kein „rechts/links kürzer“ mehr (Abholer bld_seite = hippo, „+“ = länger)",
+      not [s for s in _BLD if "kürzer" in s], _BLD)
+check("Fälle mit BLD: Satz „Beinlängendifferenz von … mm, rechts/links länger.“ (Seite = längeres Bein)",
+      _BLD and all(re.fullmatch(r"Beinlängendifferenz von \d+ mm, (rechts|links) länger\.", s) for s in _BLD), _BLD)
 _h54 = I.anzeige_hinweise(baustein(54))
 check("Fall 54: Prothesen-Prüfzeile rot, Hinweis ohne „prüfen“ (2 Aufnahmen) bleibt schwarz",
       any(h.startswith("⚠ ") and "Hüftprothese" in h for h in _h54)
@@ -115,14 +118,14 @@ check("Fall 52: zweites Einsetzen ändert nichts", e1.report == e2.report, e2.re
 # ── Fall 61 in „Beckenübersicht und Hüfte“: nur die Zeile ersetzt ──
 e = I.einsetzen(bericht("beckenübersicht_und_hüfte"), B61, diktat="Becken und Hüfte.")
 check("Beckenübersicht und Hüfte: Zeile „Beckenschiefstand: Keiner. …“ durch die HIPPO-Sätze ersetzt",
-      "## Befund\nGeringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm.\n"
+      "## Befund\nGeringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm, rechts länger.\n"
       "Skelett: Symmetrische Beckenform." in e.report and "Beckenschiefstand: Keiner" not in e.report, e.report)
 
 # ── Fall 54: einseitige Prothese ──
 B54 = baustein(54)
 e = I.einsetzen(bericht("beckenübersicht_mit_einseitiger_hüftprothese"), B54, diktat="Becken, Prothese links.")
 check("Fall 54 (Prothese links): nur die Zeile ersetzt, Prothesen-Ergebnis bleibt als 2. Punkt",
-      "## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 6 mm. "
+      "## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 6 mm, rechts länger. "
       "Der LCE-Winkel beträgt rechts 23°.\nSkelett:" in e.report
       and e.report.endswith("## Ergebnis\n1. Grenzwertige Überdachung des rechten Hüftkopfes.\n2. Regelrechte Lage der "
                             "Hüftprothese ohne Lockerungszeichen.\nLCE = lateraler Center-Edge-Winkel nach Wiberg. " + ENDE),

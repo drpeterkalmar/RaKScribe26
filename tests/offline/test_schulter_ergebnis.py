@@ -120,7 +120,7 @@ check("55a: Seite diktiert → keine Prüfzeile", not any("Seite weder" in h for
 
 # ───────────────────────────── 60/60b: RH-30-Muster ─────────────────────────────
 STILL = ("## Beckenübersicht stehend\n\n## Befund\nBeckenschiefstand von 12 mm, links tieferstehend. Beinlängendifferenz von "
-         "9 mm, rechts kürzer. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. "
+         "9 mm, links länger. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. "
          "Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits "
          "normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile. Status post "
          "Hüft-TEP rechts, kein sicheres Lockerungszeichen. Unveränderte mäßiggradige Coxarthrose links.\n\n## Ergebnis\n"

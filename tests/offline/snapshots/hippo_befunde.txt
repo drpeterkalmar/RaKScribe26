@@ -2,7 +2,7 @@
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 7 mm, rechts tieferstehend. Beinlängendifferenz von 1 mm. Der LCE-Winkel beträgt rechts 23° und links 22°. Der AI-Winkel beträgt rechts 13°. Der CCD-Winkel beträgt rechts 145° und links 146°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 7 mm, rechts tieferstehend. Beinlängendifferenz von 1 mm, rechts länger. Der LCE-Winkel beträgt rechts 23° und links 22°. Der AI-Winkel beträgt rechts 13°. Der CCD-Winkel beträgt rechts 145° und links 146°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes. Coxa valga beidseits.
@@ -13,7 +13,7 @@ Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.�
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 2 mm, rechts tieferstehend. Beinlängendifferenz von 1 mm. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 2 mm, rechts tieferstehend. Beinlängendifferenz von 1 mm, links länger. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
@@ -24,7 +24,7 @@ Hinweise:
 ## Beckenübersicht mit einseitiger Hüftprothese
 
 ## Befund
-Geringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 6 mm. Der LCE-Winkel beträgt rechts 23°.
+Geringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 6 mm, rechts länger. Der LCE-Winkel beträgt rechts 23°.
 Skelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.
 Iliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.
 Hüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.
@@ -41,11 +41,11 @@ Hinweise: IB Lab HIPPO links: Werte aus 2 Aufnahmen derselben Seite – die Beck
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 11 mm. Der CCD-Winkel beträgt rechts 141°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 11 mm, links länger. Der CCD-Winkel beträgt rechts 141°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 1. Coxa valga rechts.
-2. Beinlängendifferenz von 11 mm.
+2. Beinlängendifferenz von 11 mm, links länger.
 CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.
 Hinweise: HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Ergebnis ersetzt
 
@@ -53,7 +53,7 @@ Hinweise: HIPPO: „Regelrechte Darstellung des Beckens.“ durch das IB-Lab-Erg
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 6 mm, rechts tieferstehend. Beinlängendifferenz von 2 mm. Der AI-Winkel beträgt rechts −2°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 6 mm, rechts tieferstehend. Beinlängendifferenz von 2 mm, rechts länger. Der AI-Winkel beträgt rechts −2°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Vermehrte Überdachung des rechten Hüftkopfes.
@@ -64,7 +64,7 @@ Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.�
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz von 4 mm, links länger. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
@@ -106,7 +106,7 @@ Hinweise:
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm, rechts länger. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
@@ -137,7 +137,7 @@ Hinweise:
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz von 2 mm. Der LCE-Winkel beträgt rechts 21° und links 21°. Der AI-Winkel beträgt rechts 13°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz von 2 mm, rechts länger. Der LCE-Winkel beträgt rechts 21° und links 21°. Der AI-Winkel beträgt rechts 13°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Grenzwertige Überdachung des rechten Hüftkopfes bei steilem Pfannendach. Grenzwertige Überdachung des linken Hüftkopfes.
@@ -148,7 +148,7 @@ Hinweise: ⚠ HIPPO: Befundtext „Regelrechte Abbildung beider Pfannendächer.�
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 4 mm, links tieferstehend. Beinlängendifferenz von 3 mm. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 4 mm, links tieferstehend. Beinlängendifferenz von 3 mm, links länger. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
@@ -159,7 +159,7 @@ Hinweise:
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz von 2 mm. Der LCE-Winkel beträgt rechts 18° und links 17°. Der AI-Winkel beträgt rechts 13° und links 15°. Der CCD-Winkel beträgt rechts 148° und links 160°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 1 mm, rechts tieferstehend. Beinlängendifferenz von 2 mm, links länger. Der LCE-Winkel beträgt rechts 18° und links 17°. Der AI-Winkel beträgt rechts 13° und links 15°. Der CCD-Winkel beträgt rechts 148° und links 160°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
@@ -170,7 +170,7 @@ Hinweise:
 ## Beckenübersicht stehend
 
 ## Befund
-Geringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 1 mm. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
+Geringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 1 mm, links länger. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.
 
 ## Ergebnis
 Regelrechte Darstellung des Beckens.
