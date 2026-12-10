@@ -166,7 +166,7 @@ def pruefen(fall, txt):
         t = titel(txt)
         p["ein_titel"] = len(t) == 1
         # W47 zurückgenommen (Peter 10.12.2026): auch bei diktiertem „HWS“ (W0/W1) Langform im Titel
-        p["titel_ausgeschrieben"] = bool(t) and t[0].lower().startswith("halswirbelsäule in 2 ebenen")
+        p["titel_ausgeschrieben"] = bool(t) and re.sub(r"^#+\s*", "", t[0]).lower().startswith("halswirbelsäule in 2 ebenen")
     elif fall == "H52":
         # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
         # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)
