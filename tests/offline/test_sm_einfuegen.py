@@ -535,7 +535,7 @@ takte(w, uhr, 1)
 oeffnen_l(api, uhr)
 takte(w, uhr, 16)
 schliessen(api)
-takte(w, uhr, 2)
+takte(w, uhr, 6)                                         # sm-diktatnummer-unklar-n2: Warnung erst nach FOLGE_S (keine Fortsetzung)
 check("RH 58: eingefügt, Kontrolle bestanden, zu mit Marke → Warnung, senf_offen", len(api.einfuege_aufrufe) == 1
       and len(warn) == 1 and w.merker.lesen(NR)["senf_offen"] is True, (warn, logs))
 uhr.t += 1000
@@ -680,7 +680,7 @@ takte(w, uhr, 1)
 oeffnen(api, uhr)
 takte(w, uhr, 6)
 schliessen(api)
-takte(w, uhr, 2)
+takte(w, uhr, 6)                                         # sm-diktatnummer-unklar-n2: Warnung erst nach FOLGE_S (keine Fortsetzung)
 check("Sicherheitsnetz: [SENF]-Marke beim Schließen noch drin → Warnung mit Diktatnummer",
       len(warn) == 1 and warn[0][0] == NR and "Senf-Rahmen" in warn[0][1] and "Vidieren" in warn[0][1], warn)
 check("… Merker senf_offen = true (für die spätere Vidierlisten-Prüfung)", w.merker.lesen(NR)["senf_offen"] is True)
@@ -1233,7 +1233,7 @@ oeffnen(api, uhr)
 takte(w, uhr, 6)
 api.texte["E100"] = api.texte["E100"].replace(R0 + "\n", "")       # Peter löscht nur die Startzeile
 schliessen(api)
-takte(w, uhr, 2)
+takte(w, uhr, 6)                                         # sm-diktatnummer-unklar-n2: Warnung erst nach FOLGE_S (keine Fortsetzung)
 check("Nachtrag 2: nur noch die Endzeile im Diktat → trotzdem Warnung (jede Rahmenzeile zählt)",
       len(warn) == 1 and "Senf-Rahmen" in warn[0][1] and w.merker.lesen(NR)["senf_offen"] is True, warn)
 # Altformat: Diktat aus 3.33.6 mit [SENF]-Zeilen → erkannt, übernehmbar, nichts doppelt
