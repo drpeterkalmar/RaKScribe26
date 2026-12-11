@@ -49,6 +49,8 @@ FAELLE = {
     "W0": ("hws", ["HWS in zwei Ebenen. Unauffällig."], False),
     "W1": ("hws", ["HWS in zwei Ebenen. Osteochondrose C5/6."], False),
     "W2": ("hws", ["Halswirbelsäule in zwei Ebenen. Osteochondrose C5/6."], False),
+    # 3.35.8 (kaiscribe-uebung-cas-leistungen-n1-einspielen): „Schulter … Humeruskopf …“ → Schultergelenk, nicht Oberarm
+    "S1": ("schultr", ["Rechte Schulter: Humeruskopf zentriert, AC-Gelenk unauffällig."], False),
     "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, Seite = längeres Bein)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
@@ -167,6 +169,12 @@ def pruefen(fall, txt):
         p["ein_titel"] = len(t) == 1
         # W47 zurückgenommen (Peter 10.12.2026): auch bei diktiertem „HWS“ (W0/W1) Langform im Titel
         p["titel_ausgeschrieben"] = bool(t) and re.sub(r"^#+\s*", "", t[0]).lower().startswith("halswirbelsäule in 2 ebenen")
+    elif fall == "S1":
+        t = titel(txt)
+        p["ein_titel"] = len(t) == 1
+        p["titel_schultergelenk_rechts"] = bool(t) and re.sub(r"^#+\s*", "", t[0]).lower().startswith("schultergelenk rechts in 2 ebenen")
+        p["kein_oberarm"] = "oberarm" not in low
+        p["kein_kortikalis_normaltext"] = "kortikalis: glatte und scharfe kontur" not in low
     elif fall == "H52":
         # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
         # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)
