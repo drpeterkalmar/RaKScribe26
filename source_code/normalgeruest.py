@@ -1,0 +1,714 @@
+"""KaiScribe: Normal-Gerüst vor dem Diktat + Sprachbefehle „Alles/Rest unauffällig“ (kaiscribe-geruest-unauffaellig-plaza-n1).
+
+Georg 11.12.2026 (Leitsatz): „Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf. Es muss alles
+automatisiert sein und eine Arbeitserleichterung für uns!!“ – Rot nur, wenn der Arzt wirklich entscheiden muss.
+Nachtrag 18:21: „Am besten ist es vermutlich wenn alle regionen rechts bereits mit Normalbefund beim öffnen stehen und durch
+diktieren links live geändert werden – dann hat man sowas wie einen check, oder?“
+
+Reine Funktionen (ohne Tk/Windows, ohne Modell), gemeinsam für EXE (RaKScribe.py), Übung (tools/uebung, Python-Kette der
+Version) und Tests:
+- geruest():        Befund beim Öffnen = je CAS-Untersuchung Titel (Langform) + Normaltext + IB Lab (kompakt.vorschlag ohne
+                    Senf, also dieselbe Normalbefund- und IB-Lab-Kette wie nach einem Diktat). Mammo ausgenommen, DEXA nie.
+                    Prüf-/KI-Zeilen nie im Text (Hinweisleiste), Ergebnis Variante (b).
+- befehle():        „Alles unauffällig [rechts]“, „<Region>: <Sätze>. Rest unauffällig.“, „<Region> nicht durchgeführt“ –
+                    STT-tolerant; der Befehl selbst kommt nie in den Befund.
+- ergebnis_b():     Georg „b.“: EIN Ergebnis am Schluss, nummeriert je Untersuchung (1. Unauffälliges Kniegelenk rechts.
+                    2. Regelrechte Beinachse … 3. …); eine Untersuchung → ohne Nummer.
+- ki_pruefzeilen(): KI (IB Lab) widerspricht „unauffällig“ → GENAU EINE Zeile je Modul „<Modul>: <Wert> – bitte prüfen“.
+- graue_stellen():  eingesetzter (nicht diktierter) Text → Stellen für die graue Hinterlegung (nur Anzeige).
+- live_stand():     Live-Stand rechts während des Diktats (lokal, regelbasiert, ohne Modell): Abschnitt finden,
+                    widersprechenden Normalsatz ersetzen; diktierte Sätze farbig, Unverändertes grau.
+- abschluss():      Gerüst-Modus nach dem Diktat (EXE und Übung gleich): IB-Lab-Teile wie bisher erhalten
+                    (befundfeld.geruest_erhalten mit dem IB-Lab-Gerüst), dann Ergebnis (b).
+Tests: tests/offline/test_geruest_unauffaellig.py (Fixtures aus dem Brief), Regel-Register „georg-geruest-unauffaellig“.
+"""
+import dataclasses
+import re
+from dataclasses import dataclass, field
+from typing import List
+
+import befund_regeln as br
+import befundfeld as bf
+import cas_vorlagen as cv
+
+# ───────────────────────────── Schalter / Ausnahmen ─────────────────────────────
+AN = True                       # Phase 1 scharf (Georg 11.12.2026); config.ini GERUEST = aus schaltet die Anzeige ab
+
+
+def ist_mammo(l):
+    """Mammographie/Mamma-Sono: eigene Vorbefund-Regel (Zweitlesung) – kein Gerüst, keine Befehle."""
+    v = (getattr(l, "vorlage", None) or "").lower()
+    return "mamma" in (getattr(l, "regionen", None) or set()) or v.startswith(("mammo", "mamma"))
+
+
+def mammo_auftrag(cas):
+    return cas is not None and any(ist_mammo(l) for l in getattr(cas, "alle", []) or [])
+
+
+def _cas(leistungen, templates):
+    if isinstance(leistungen, cv.CasHinweis):
+        return leistungen
+    return cv.CasHinweis(leistungen or [], templates or {})
+
+
+def untersuchungen(cas, templates):
+    """CAS-Untersuchungen mit eigener Vorlage (ohne Abrechnung/DEXA/Mammo), CAS-Reihenfolge, je Vorlage+Seite einmal."""
+    out, gesehen = [], set()
+    for l in getattr(cas, "alle", []) or []:
+        if not l.spezifisch or l.vorlage not in (templates or {}) or ist_mammo(l):
+            continue
+        key = (l.vorlage, l.seite or "")
+        if key in gesehen:
+            continue
+        gesehen.add(key)
+        out.append(l)
+    return out
+
+
+def aktiv(cas, templates):
+    """Gerüst/Befehle gelten: CAS-Auftrag mit mindestens einer Untersuchung, keine Mammo."""
+    return AN and cas is not None and not mammo_auftrag(cas) and bool(untersuchungen(cas, templates))
+
+
+# ───────────────────────────── Sprachbefehle ─────────────────────────────
+# STT-tolerant: „unauffällig“ auch als „unauffälig“, „unaufällig“, „un auffällig“, „unauffaellig“; „o. B.“, „ohne Befund“,
+# „normal“, „regelrecht“. NIE „auffällig“ ohne „un“ (Gegenteil!).
+_UNAUF = (r"(?:un[\s-]?auf+[\s-]?f?(?:ä|ae|a|e)l+i?e?g\w*|o\.?\s?b\.?(?![a-zäöüß])|ohne\s+(?:path\w*\s+)?befund|"
+          r"normal(?:befund)?|regelrecht)")
+_SEITE = r"(?:rechts|links|beidseits|beidseitig|bds\.?)"
+_VERB = r"(?:\s+(?:ist|sind|war|waren|jeweils|ebenfalls|auch|komplett|ganz|völlig|soweit))*"
+_ALLES = re.compile(r"^(?:und\s+)?(?:alles|ales|alle\s+(?:untersuchungen|regionen|aufnahmen|abschnitte)|"
+                    r"sämtliche(?:s|\s+untersuchungen)?|insgesamt(?:\s+alles)?|beides|beide\s+untersuchungen)"
+                    rf"{_VERB}(?:\s+(?P<s1>{_SEITE}))?{_VERB}\s+{_UNAUF}(?:\s+(?P<s2>{_SEITE}))?$", re.I)
+_REST = re.compile(r"^(?:und\s+)?(?:(?:der|die|das)\s+)?(?:rest(?:e|liche[nrs]?)?|übrige[nrs]?|uebrige[nrs]?|"
+                   r"alles\s+(?:andere|übrige|uebrige|weitere)|alle\s+(?:anderen|übrigen|uebrigen|weiteren)|"
+                   r"(?:sonst|ansonsten)\s+alles)"
+                   r"(?:\s+(?:untersuchungen|regionen|aufnahmen|abschnitte|befunde))?"
+                   rf"{_VERB}\s+{_UNAUF}$", re.I)
+# „<Region> nicht durchgeführt/gemacht/angefertigt“, „<Region> entfällt“, „keine <Region>“ (ganzer Satz)
+_NICHT = re.compile(r"^(?P<reg>.{2,60}?)\s+(?:wurde\s+|wird\s+|ist\s+|wurden\s+|sind\s+)?(?:doch\s+)?(?:nicht|nich|net)\s+"
+                    r"(?:durch\s?ge?f(?:ü|ue|u)hrt|gemacht|angefertigt|erfolgt|aufgenommen|geröntgt|geschallt)$|"
+                    r"^(?P<reg2>.{2,60}?)\s+entf(?:ä|ae)llt$", re.I)
+_OB = re.compile(r"(?<![a-zäöüß])o\.\s?b\.", re.I)
+_OB_PLATZ = "\u2024"            # „one dot leader“ – kommt im Diktat nicht vor
+_SATZ = re.compile(r"[.!?;\n]+|(?<!\w)(?:punkt|neue\s+zeile|neuzeile|absatz)(?!\w)", re.I)
+_KOMMA_REST = re.compile(r",\s*(?=(?:und\s+)?(?:(?:der|die|das)\s+)?(?:rest|übrig|uebrig|alles\s+andere|alle\s+anderen))", re.I)
+
+
+@dataclass
+class Befehle:
+    alles: bool = False
+    rest: bool = False
+    seite: str = ""                                          # „Alles unauffällig rechts“
+    weg: List[object] = field(default_factory=list)          # CAS-Leistungen „nicht durchgeführt“
+    weg_text: List[str] = field(default_factory=list)        # „Schulter“ (wie diktiert, nur Anzeige/Team)
+    text: str = ""                                           # Diktat ohne die Befehle
+
+    @property
+    def aktiv(self):
+        return self.alles or self.rest or bool(self.weg)
+
+    @property
+    def name(self):
+        return "alles" if self.alles else ("rest" if self.rest else ("nicht_durchgefuehrt" if self.weg else ""))
+
+
+def _seite_norm(s):
+    s = (s or "").lower().rstrip(".")
+    return "beidseits" if s in ("beidseitig", "bds") else s
+
+
+def _leistung_zu(text, cas, templates, schon=()):
+    """„Schulter“ / „Schulter-Sono“ / „die rechte Schulter“ → CAS-Leistung (eindeutig) oder None."""
+    reg = cv.regionen(text)
+    if not reg:
+        return None
+    seite = cv.seite_aus_text(text) or ""
+    mod = cv.modalitaet_text(text)
+    k = [l for l in untersuchungen(cas, templates) if (l.regionen & reg) and l not in schon
+         and (not seite or not l.seite or l.seite == seite) and (not mod or not l.modalitaet or l.modalitaet == mod)]
+    return k[0] if len(k) == 1 else None
+
+
+def befehle(diktat, cas=None, templates=None):
+    """Diktat → Befehle (Text ohne Befehls-Sätze). Ohne CAS bzw. Mammo-Auftrag: keine Befehle (Text unverändert)."""
+    roh = (diktat or "").strip()
+    b = Befehle(text=roh)
+    if not roh or cas is None or not aktiv(cas, templates):
+        return b
+    # „o. B.“ / „o.B.“ ist kein Satzende (sonst zerfiele „Alles o. B.“) – vor dem Zerlegen geschützt, danach zurück
+    t = _OB.sub(lambda m: m.group(0).replace(".", _OB_PLATZ), _KOMMA_REST.sub(". ", roh))
+    teile, start, rest_text = [], 0, []
+    for m in _SATZ.finditer(t):
+        teile.append((t[start:m.start()], t[start:m.end()]))
+        start = m.end()
+    if t[start:].strip():
+        teile.append((t[start:], t[start:]))
+    alles_saetze = 0
+    for satz, mit_ende in teile:
+        s = " ".join(satz.replace(_OB_PLATZ, ".").split()).strip(" ,:")
+        if not s:
+            if rest_text and mit_ende.strip():
+                rest_text[-1] += mit_ende[len(satz):]
+            continue
+        m = _ALLES.match(s)
+        if m:
+            alles_saetze += 1
+            b.seite = _seite_norm(m.group("s1") or m.group("s2"))
+            continue
+        if _REST.match(s):
+            b.rest = True
+            continue
+        m = _NICHT.match(s)
+        if m:
+            reg_text = m.group("reg") or m.group("reg2") or ""
+            l = _leistung_zu(reg_text, cas, templates, b.weg)
+            if l is not None:
+                b.weg.append(l)
+                b.weg_text.append(reg_text.strip())
+                continue
+        rest_text.append(mit_ende)
+    b.text = "".join(rest_text).replace(_OB_PLATZ, ".").strip()
+    if alles_saetze:
+        if b.text:
+            b.rest = True                     # „Knie: … . Alles unauffällig“ mit eigenem Text = Rest
+        else:
+            b.alles = True
+    if b.alles:
+        b.rest = False
+    return b
+
+
+def cas_ohne(cas, weg):
+    """CasHinweis ohne die „nicht durchgeführten“ Leistungen (Kopie; dexa bleibt)."""
+    if not weg or cas is None:
+        return cas
+    neu = object.__new__(cv.CasHinweis)
+    neu.alle = [l for l in cas.alle if not any(l is w or (l.kurz == w.kurz and l.vorlage == w.vorlage) for w in weg)]
+    neu.dexa = list(getattr(cas, "dexa", []) or [])
+    return neu
+
+
+STORNO = "{name}: nicht durchgeführt – Abschnitt entfällt · Team: Leistung bitte stornieren"
+
+
+def team_zeilen(b):
+    return [STORNO.format(name=l.label) for l in b.weg]
+
+
+NORMAL_ART = "normal"        # cv.Wahl.art: Normalbefund per Befehl → pipeline nimmt immer den Bypass (Vorlage wörtlich)
+
+
+def normal_segment(l, templates, seite=""):
+    """Segment, das der Normalbefund-Weg (pipeline.bypass_befund) wörtlich aus der Vorlage baut."""
+    name = cv._anzeige(l.vorlage, templates) or l.vorlage
+    s = l.seite if (l.seite and l.regionen & cv.PAARIG) else (seite if (seite and l.regionen & cv.PAARIG) else "")
+    return f"{name}{' ' + s if s else ''} unauffällig."
+
+
+def alles_segmente(cas, templates, seite=""):
+    """„Alles unauffällig“: je Untersuchung ein Normal-Segment + Wahl (CAS-Reihenfolge) – ohne Modell."""
+    segmente, wahlen = [], []
+    for l in untersuchungen(cas, templates):
+        segmente.append(normal_segment(l, templates, seite))
+        wahlen.append(cv.Wahl(l.vorlage, NORMAL_ART, l, l.vorlage))
+    return segmente, wahlen
+
+
+def _cas_index(cas, l):
+    for i, x in enumerate(getattr(cas, "alle", []) or []):
+        if x is l:
+            return i
+    return None
+
+
+def rest_ergaenzen(segmente, wahlen, hinweise, cas, templates):
+    """„Rest unauffällig“: jede nicht diktierte CAS-Untersuchung (Hinweis „<label> laut CAS, nicht diktiert“) bekommt ihren
+    Normalbefund (ohne Modell, ohne Prüfzeile) an ihrer Stelle der CAS-Reihenfolge. Mammo bleibt bei der bisherigen Regel."""
+    segmente, wahlen, hinweise, log = list(segmente), list(wahlen), list(hinweise), []
+    for l in untersuchungen(cas, templates):
+        alt = f"{l.label} laut CAS, nicht diktiert"
+        if alt not in hinweise:
+            continue
+        hinweise.remove(alt)
+        i_l = _cas_index(cas, l)
+        pos = len(segmente)
+        for j, w in enumerate(wahlen):
+            i_w = _cas_index(cas, w.leistung) if (w is not None and w.leistung is not None) else None
+            if i_l is not None and i_w is not None and i_w > i_l:
+                pos = j
+                break
+        segmente.insert(pos, normal_segment(l, templates))
+        wahlen.insert(pos, cv.Wahl(l.vorlage, NORMAL_ART, l, l.vorlage))
+        log.append(f"{l.label}: Rest unauffällig → Normalbefund der Vorlage {l.vorlage}")
+    return segmente, wahlen, hinweise, log
+
+
+# ───────────────────────────── Ergebnis Variante (b) ─────────────────────────────
+_NUM = re.compile(r"^\s*(?:\d+[.)]|[-•*])\s+")
+
+
+def _ist_titel(z):
+    s = (z or "").strip()
+    return s.startswith("## ") and s[3:].strip().rstrip(":").lower() not in ("befund", "ergebnis", "nebenbefund",
+                                                                             "nebenbefunde")
+
+
+def ist_b(report):
+    """Steht der Befund schon in Variante (b) (mehrere Untersuchungen, genau ein Ergebnis ganz unten)?"""
+    zeilen = (report or "").split("\n")
+    titel = [i for i, z in enumerate(zeilen) if _ist_titel(z) and z.strip()[3:].strip() != br.RHO_TITEL]
+    erg = [i for i, z in enumerate(zeilen) if z.strip().lower().rstrip(":") == "## ergebnis"]
+    return len(titel) >= 2 and len(erg) == 1 and erg[0] > titel[-1]
+
+
+def ergebnis_b(report):
+    """Georg 11.12.2026 „b.“: EIN Ergebnis am Schluss, nummeriert je Untersuchung (in Befund-Reihenfolge); die
+    Abschnitte behalten Titel + Befund. Schlussanmerkungen („Anmerkung: …“, LAMA/HIPPO) bleiben unter den Punkten.
+    Rho-Teil (Opportunistisches Knochendichtescreening) bleibt eigener Schluss-Teil. Eine Untersuchung → unverändert."""
+    if not report or "## Ergebnis" not in report or ist_b(report):
+        return report
+    zeilen = report.split("\n")
+    bl = [b for b in bf.bloecke(report) if b["titel"] or b["befund"] or b["ergebnis"]]
+    unters = [b for b in bl if b["titel"] and b["titel"] != br.RHO_TITEL]
+    if len(unters) < 2:
+        return report
+    punkte, anmerkungen, weg = [], [], set()
+    rho = next((b for b in bl if b["titel"] == br.RHO_TITEL), None)
+    for b in bl:
+        if b is rho or not b["ergebnis"]:
+            continue
+        a, e = b["ergebnis"]
+        kopf = a - 1
+        while kopf > b["start"] and zeilen[kopf].strip().lower().rstrip(":") != "## ergebnis":
+            kopf -= 1
+        weg.update(range(kopf, e))
+        for z in zeilen[a:e]:
+            s = z.strip()
+            if not s:
+                continue
+            if s.lower().startswith("anmerkung:") or (anmerkungen and not _NUM.match(z) and z[:1] in (" ", "\t")):
+                anmerkungen.append(s)
+            elif s.startswith("⚠"):
+                anmerkungen.append(s)
+            elif z[:1] in (" ", "\t") and punkte:
+                punkte[-1] += " " + s          # eingerückte Fortsetzung
+            else:
+                punkte.append(_NUM.sub("", s))
+    if not punkte:
+        return report
+    rho_von = rho["start"] if rho is not None else None
+    vorne = [z for i, z in enumerate(zeilen) if i not in weg and (rho_von is None or i < rho_von)]
+    hinten = [z for i, z in enumerate(zeilen) if i not in weg and rho_von is not None and i >= rho_von]
+    while vorne and not vorne[-1].strip():
+        vorne.pop()
+    # Leerzeilen-Reste zwischen den Teilen (vorher „…\n\n## Ergebnis …\n\n\n## Titel“) auf das übliche Maß
+    text = re.sub(r"\n{4,}", "\n\n\n", "\n".join(vorne))
+    erg = br.ergebnis_nummerieren("## Ergebnis\n" + "\n".join(punkte))
+    if anmerkungen:
+        erg += "\n\n" + "\n".join(anmerkungen)
+    out = text + "\n\n## Ergebnis\n" + erg.split("\n", 1)[1]
+    if hinten:
+        out += "\n\n\n" + "\n".join(hinten).strip()
+    return out.strip()
+
+
+def ergebnis_teile(report):
+    """Variante (b) zurück in je Abschnitt ein Ergebnis ist nicht eindeutig – für Merge-Schritte wird der Befund darum
+    VOR ergebnis_b gehalten (pipeline.Ergebnis.teile_report). Hilfsfunktion: die Punkte des Schluss-Ergebnisses."""
+    if not ist_b(report):
+        return []
+    zeilen = report.split("\n")
+    i = max(i for i, z in enumerate(zeilen) if z.strip().lower().rstrip(":") == "## ergebnis")
+    out = []
+    for z in zeilen[i + 1:]:
+        if z.strip().startswith("## "):
+            break
+        if z.strip():
+            out.append(_NUM.sub("", z.strip()))
+    return out
+
+
+# ───────────────────────────── KI widerspricht „unauffällig“ ─────────────────────────────
+PRUEF_KI = "{modul}: {wert} – bitte prüfen"
+_NORMAL_SATZ = re.compile(r"^\s*(?:\d+\.\s*)?(?:regelrecht|normal|unauffällig|kein|keine|beidseits regelrecht|"
+                          r"altersentsprechend|ohne\b|hka\s*=|anmerkung)", re.I)
+_MAD = re.compile(r"MAD\s+(?:rechts\s+|links\s+)?([−-]?\d+(?:,\d+)?)\s*mm", re.I)
+_BLD = re.compile(r"Beinlängendifferenz\s+von\s+(\d+(?:,\d+)?)\s*mm", re.I)
+_FEHLSTELLUNG = re.compile(r"(varus|valgus)\w*", re.I)
+
+
+def _zahl(s):
+    try:
+        return abs(float(str(s).replace("−", "-").replace(",", ".")))
+    except ValueError:
+        return 0.0
+
+
+def _lama_wert(b):
+    """LAMA: Varus/Valgus mit MAD ≥ 5 mm bzw. Beinlängendifferenz ≥ 10 mm (Georg 11.12.2026) → Wert-Text, sonst ""."""
+    for p in b.ergebnis:
+        for teil in re.split(r"(?<=\))\.\s+|(?<=\.)\s+(?=[A-ZÄÖÜ])", p):
+            if _FEHLSTELLUNG.search(teil) and not teil.lower().startswith(("regelrecht", "beidseits regelrecht")):
+                mads = [_zahl(x) for x in _MAD.findall(teil)]
+                if not mads or max(mads) >= 5:
+                    return teil.strip().rstrip(".")
+        m = _BLD.search(p)
+        if m and _zahl(m.group(1)) >= 10:
+            return p.strip().rstrip(".")
+    return ""
+
+
+def ki_wert(b):
+    """Auffälliger KI-Wert eines IB-Lab-Bausteins (Text) oder "" (unauffällig/kein Inhalt)."""
+    import ibl_bausteine as iblb   # noqa: PLC0415 (schwer; nur mit Bausteinen)
+    if b.modul == "lama":
+        return _lama_wert(b)
+    if b.modul in getattr(iblb, "NUR_HINWEIS", set()):      # RBfracture: „KI: Verdacht auf Fraktur …“
+        for z in list(b.befundteil) + list(b.ergebnis) + list(b.hinweise):
+            if re.search(r"verdacht|fraktur", z, re.I) and not re.search(r"\bkein\w*\b", z, re.I):
+                return re.sub(r"^\s*KI:\s*", "", z).strip().rstrip(".")
+        return ""
+    try:
+        zeilen = iblb.auffaellige_zeilen([b])
+    except Exception:   # noqa: BLE001 – ein kaputter Baustein darf nichts verhindern
+        zeilen = []
+    for z in zeilen:
+        if z and not _NORMAL_SATZ.match(z) and not iblb.ist_schluss(z):
+            return z.strip().rstrip(".")
+    return ""
+
+
+def ki_pruefzeilen(bausteine, normal_regionen):
+    """Nicht diktierte (per Befehl normal gesetzte) Untersuchungen, deren KI-Modul auffällig misst → je Modul GENAU EINE
+    Zeile „<Modul>: <Wert> – bitte prüfen“. normal_regionen = Regionen der normal gesetzten Abschnitte (None = alle)."""
+    out, module = [], []
+    for b in bausteine or []:
+        reg = b.regionen
+        if normal_regionen is not None and reg is not None and not (reg & normal_regionen):
+            continue
+        w = ki_wert(b)
+        if not w or b.modul in module:
+            continue
+        module.append(b.modul)
+        if len(w) > 110:
+            w = w[:108].rstrip() + "…"
+        out.append(PRUEF_KI.format(modul=b.name or b.modul.upper(), wert=w))
+    return out, module
+
+
+def ki_hinweise_buendeln(hinweise, module, bausteine):
+    """Weitere „widerspricht/bitte prüfen“-Hinweise derselben Module fallen weg (genau eine Zeile je Modul)."""
+    namen = {(b.name or "").lower() for b in bausteine or [] if b.modul in module} | {m.lower() for m in module}
+    out = []
+    for h in hinweise or []:
+        kopf = re.sub(r"^\s*⚠\s*", "", h).split(":", 1)[0].strip().lower()
+        if kopf in namen and re.search(r"prüfen|widerspr|ersetzt", h, re.I):
+            continue
+        out.append(h)
+    return out
+
+
+# ───────────────────────────── Gerüst beim Öffnen ─────────────────────────────
+@dataclass
+class Geruest:
+    text: str = ""                    # Anzeige (Variante b)
+    intern: str = ""                  # je Untersuchung mit eigenem Ergebnis (für Live-Stand/Abgleich)
+    hinweise: List[str] = field(default_factory=list)   # Hinweisleiste (nie im Text)
+    titel: List[str] = field(default_factory=list)
+    leistungen: List[object] = field(default_factory=list)
+    ibl: object = None                # ibl_bausteine.Einsatz (behandelt/eingesetzt) – EXE: Stand der IB-Lab-Werte
+
+
+def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
+    """Befund beim Öffnen (Phase 1, Quelle CAS-Leistung): je Untersuchung Langform-Titel + Normaltext + IB Lab. Ohne
+    Modell. Mammo-Auftrag → None. ctx = pipeline.Kontext (cas/ibl/vorbefund); er wird nicht verändert."""
+    import kompakt as kp   # noqa: PLC0415 (kompakt importiert pipeline)
+    templates = templates or {}
+    cas = _cas(leistungen, templates)
+    if not aktiv(cas, templates):
+        return None
+    unters = [l for l in untersuchungen(cas, templates) if l not in weg]
+    if not unters:
+        return None
+    roh = [] if isinstance(leistungen, cv.CasHinweis) else [
+        d for d in leistungen or [] if not any(str((d if isinstance(d, dict) else vars(d)).get("kurz") or "") == w.kurz
+                                               for w in weg)]
+    k2 = dataclasses.replace(ctx) if ctx is not None else None
+    if k2 is not None and weg:
+        k2.cas = cas_ohne(k2.cas, weg)
+    v = kp.vorschlag(roh, templates, senf=None, ctx=k2, ibl_bausteine=ibl_bausteine)
+    if not v.text.strip():
+        return None
+    text, pruef = kp._pruef_heraus(v.text)
+    hinweise = [re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", z).strip() for _t, _v, z in pruef]
+    hinweise = [h if "prüfen" in h.lower() else h + " – bitte prüfen" for h in hinweise]
+    hinweise += [h for h in v.hinweise if h not in hinweise]
+    intern = text.strip()
+    titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
+    return Geruest(text=ergebnis_b(intern), intern=intern, hinweise=hinweise, titel=titel, leistungen=unters, ibl=v.ibl)
+
+
+def abschluss(report_teile, ibl_geruest, diktat, b_form=True):
+    """Gerüst-Modus nach dem Diktat (EXE + Übung): IB-Lab-Teile bleiben wie bisher wörtlich (geruest_erhalten NUR mit dem
+    IB-Lab-Gerüst – Normalteile nicht diktierter Untersuchungen folgen der Regel „nicht diktiert“ bzw. „Rest
+    unauffällig“), danach Ergebnis (b). → (report, hinweise)."""
+    report, gh = (bf.geruest_erhalten(ibl_geruest, report_teile, diktat) if (ibl_geruest or "").strip()
+                  else (report_teile, []))
+    return (ergebnis_b(report) if b_form else report), gh
+
+
+# ───────────────────────────── Grau = eingesetzt (nur Anzeige) ─────────────────────────────
+def _norm(s):
+    return br.vorlage_normalisieren(_NUM.sub("", s or "")).strip()
+
+
+def normal_saetze(templates, extra=""):
+    """Normalisierte Sätze aller Vorlagen (Befund + Normal-Ergebnis) + der Sätze aus extra (Gerüst)."""
+    menge = set()
+    for t in (templates or {}).values():
+        if not isinstance(t, dict):
+            continue
+        for quelle in (t.get("body") or "", t.get("ergebnis") or ""):
+            for a, e in br.saetze_mit_lage(quelle):
+                n = _norm(quelle[a:e])
+                if n:
+                    menge.add(n)
+    for z in (extra or "").split("\n"):
+        if _ist_titel(z) or z.strip().startswith("## "):
+            continue
+        for a, e in br.saetze_mit_lage(z):
+            n = _norm(z[a:e])
+            if n:
+                menge.add(n)
+    return menge
+
+
+def graue_stellen(text, saetze_menge):
+    """[(start, ende)] (Zeichen-Offsets in text) der Sätze, die eingesetzt und nicht diktiert sind (normalisiert in
+    saetze_menge). Überschriften nie. Nur Anzeige – nach CAS geht der Text ohne Markierung."""
+    out, pos = [], 0
+    for z in (text or "").split("\n"):
+        if not z.strip().startswith("## "):
+            m = _NUM.match(z)
+            off = m.end() if m else 0
+            rumpf = z[off:]
+            for a, e in br.saetze_mit_lage(rumpf):
+                n = _norm(rumpf[a:e])
+                if n and n in saetze_menge:
+                    s = a + len(rumpf[a:e]) - len(rumpf[a:e].lstrip())
+                    out.append((pos + off + s, pos + off + e))
+        pos += len(z) + 1
+    return out
+
+
+def tk_index(text, offset):
+    """Zeichen-Offset → Tk-Index „Zeile.Spalte“ (Zeilen ab 1)."""
+    vor = (text or "")[:offset]
+    return f"{vor.count(chr(10)) + 1}.{len(vor) - (vor.rfind(chr(10)) + 1)}"
+
+
+# ───────────────────────────── Live-Stand während des Diktats ─────────────────────────────
+@dataclass
+class Live:
+    text: str = ""                          # Anzeige (Variante b)
+    diktiert: List[tuple] = field(default_factory=list)   # [(start, ende)] farbig
+    grau: List[tuple] = field(default_factory=list)       # [(start, ende)] grau (unverändert eingesetzt)
+    hinweise: List[str] = field(default_factory=list)     # Hinweisleiste („nicht zugeordnet“, „nicht durchgeführt“)
+    befehl: str = ""
+
+
+def _abschnitte(intern):
+    """intern → [{titel, zeilen}] je Untersuchung (Zeilen inkl. Titel)."""
+    teile, akt = [], None
+    for z in (intern or "").split("\n"):
+        if _ist_titel(z):
+            akt = {"titel": z.strip()[3:].strip(), "zeilen": [z]}
+            teile.append(akt)
+        elif akt is not None:
+            akt["zeilen"].append(z)
+        elif z.strip():
+            akt = {"titel": "", "zeilen": [z]}
+            teile.append(akt)
+    return teile
+
+
+def _ziel_abschnitt(satz, teile, aktuell):
+    """Satz → (Index des Abschnitts, Satzkopf nennt die Region): Region im Satzkopf („Schulter: …“), sonst Befund-Begriff
+    (Coxarthrose → Hüfte), sonst der zuletzt genannte Abschnitt, sonst der einzige. Index None = nicht zuzuordnen."""
+    kopf_text = satz.split(":", 1)[0] if ":" in satz[:60] else cv.kopf(satz)
+    kopf_reg = cv.regionen(kopf_text)
+    for quelle in (kopf_reg, cv.inhalt_regionen(satz)[0]):
+        if not quelle:
+            continue
+        seite = br.wid_seite(kopf_text)
+        k = [i for i, t in enumerate(teile) if cv.regionen(t["titel"]) & quelle
+             and (seite not in ("rechts", "links") or br.wid_seite(t["titel"]) in ("", seite, "beidseits"))]
+        if len(k) == 1:
+            return k[0], quelle is kopf_reg
+        if len(k) > 1 and aktuell in k:
+            return aktuell, quelle is kopf_reg
+    if aktuell is not None:
+        return aktuell, False
+    return (0, False) if len(teile) == 1 else (None, False)
+
+
+def _ohne_kopf(satz):
+    if ":" in satz[:60]:
+        kopf, rest = satz.split(":", 1)
+        if cv.regionen(kopf) and rest.strip():
+            r = rest.strip()
+            return r[0].upper() + r[1:]
+    return satz.strip()
+
+
+def _nur_normal(satz):
+    s = " ".join((satz or "").lower().split())
+    return bool(re.fullmatch(rf"[\wäöüß .,/-]*?{_UNAUF}[\wäöüß .,]*", s)) and not br.has_pathology(s)
+
+
+def _rest_abschnitt(t):
+    """Befund-/Ergebnis-Zeilen eines Abschnitts → (befund_idx, ergebnis_idx) Listen der Inhaltszeilen."""
+    bef, erg, sek = [], [], None
+    for i, z in enumerate(t["zeilen"]):
+        s = z.strip().lower().rstrip(":")
+        if s == "## befund":
+            sek = "b"
+        elif s == "## ergebnis":
+            sek = "e"
+        elif z.strip() and i:
+            (bef if sek == "b" else erg if sek == "e" else bef).append(i)
+    return bef, erg
+
+
+def live_stand(intern, diktat, templates, cas=None, ibl_saetze=()):
+    """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
+    Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
+    des Befunds), Pathologie ersetzt das Normal-Ergebnis des Abschnitts. Der fertige Befund kommt wie bisher aus der
+    Kette (INS/Pause-Ende); dies ist nur die Anzeige."""
+    b = befehle(diktat, cas, templates) if cas is not None else Befehle(text=(diktat or "").strip())
+    teile = _abschnitte(intern)
+    hinweise = []
+    if b.weg:
+        weg_reg = [(set(l.regionen), l.seite or "") for l in b.weg]
+        neu = []
+        for t in teile:
+            tr, ts = cv.regionen(t["titel"]), br.wid_seite(t["titel"])
+            if any(r & tr and (not s or not ts or s == ts) for r, s in weg_reg):
+                continue
+            neu.append(t)
+        teile = neu
+        hinweise += team_zeilen(b)
+    diktiert_saetze = []                        # (abschnitt-idx, zeilen-idx, satz)
+    aktuell = None
+    for a_s, e_s in br.saetze_mit_lage(b.text):
+        s = " ".join(b.text[a_s:e_s].split())
+        if not s:
+            continue
+        i, hat_kopf = _ziel_abschnitt(s, teile, aktuell)
+        if i is None:
+            if s not in hinweise:
+                hinweise.append(f"„{s[:50]}“ – Abschnitt noch nicht klar (ordnet die KI am Ende zu)")
+            continue
+        aktuell = i
+        rumpf = _ohne_kopf(s)
+        if hat_kopf and len(s.rstrip(".").split()) <= 5 and not br.has_pathology(s) and not _nur_normal(s) \
+                and ":" not in s:
+            continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
+        if hat_kopf and _nur_normal(rumpf):
+            teile[i]["bestaetigt"] = True       # „Knie unauffällig“: Normaltext bestätigt (nicht mehr grau)
+            continue
+        if not rumpf.endswith((".", "!", "?")):
+            rumpf += "."
+        t = teile[i]
+        bef, erg = _rest_abschnitt(t)
+        wid = br.widerspruch_befunde(rumpf)
+        ersetzt = False
+        for zi in bef:
+            z = t["zeilen"][zi]
+            treffer = br.widerspruch_saetze(z, wid) if wid else []
+            if treffer:
+                stuecke, pos = [], 0
+                for n, (a, e, _ids) in enumerate(treffer):
+                    stuecke.append(z[pos:a])
+                    if n == len(treffer) - 1:   # an der Stelle des spezifischsten (letzten) Normalsatzes
+                        stuecke.append(rumpf)
+                    pos = e
+                stuecke.append(z[pos:])
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+                ersetzt = True
+                break
+        if not ersetzt:
+            if bef:
+                letzte = bef[-1]
+                t["zeilen"][letzte] = t["zeilen"][letzte].rstrip() + " " + rumpf
+            else:
+                t["zeilen"].insert(1, rumpf)
+        if (br.has_pathology(rumpf) or wid) and erg and not t.get("erg_ersetzt"):
+            t["zeilen"][erg[0]] = rumpf
+            for zi in erg[1:]:
+                if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
+                    t["zeilen"][zi] = ""
+            t["erg_ersetzt"] = True
+        diktiert_saetze.append(rumpf)
+    intern_neu = "\n\n\n".join("\n".join(z for k, z in enumerate(t["zeilen"])
+                                         if z or k == 0 or (k and t["zeilen"][k - 1].strip())).strip()
+                               for t in teile).strip()
+    intern_neu = re.sub(r"\n{4,}", "\n\n\n", intern_neu)
+    text = ergebnis_b(intern_neu)
+    diktiert = []
+    for s in diktiert_saetze:
+        i = text.find(s)
+        if i >= 0:
+            diktiert.append((i, i + len(s)))
+    bestaetigt_titel = {t["titel"] for t in teile if t.get("bestaetigt")}
+    menge = normal_saetze(templates, intern)
+    grau = [(a, e) for a, e in graue_stellen(text, menge) if not any(a < d2 and d1 < e for d1, d2 in diktiert)
+            and _titel_an(text, a) not in bestaetigt_titel]
+    if b.alles or b.rest:
+        grau = []                               # alles bestätigt: nichts mehr „nur eingesetzt“
+    return Live(text=text, diktiert=diktiert, grau=grau, hinweise=hinweise, befehl=b.name)
+
+
+def iblb_zeile(z, ibl_saetze):
+    return any(s and s in z for s in ibl_saetze or ())
+
+
+def _titel_an(text, offset):
+    """Titel des Abschnitts, in dem offset liegt (im Schluss-Ergebnis: "")."""
+    vor = (text or "")[:offset].split("\n")
+    for z in reversed(vor):
+        s = z.strip()
+        if s.lower().rstrip(":") == "## ergebnis":
+            return ""
+        if _ist_titel(s):
+            return s[3:].strip()
+    return ""
+
+
+# ───────────────────────────── Team-Tagesliste (nie an Peter/Gruppe) ─────────────────────────────
+TEAM_ORDNER_STANDARD = "X:\\KaiScribe\\Daten\\team"
+
+
+def team_zeile(nr, text, rechner="", benutzer="", jetzt=None):
+    """Eine Zeile der Team-Tagesliste (JSON) – ohne Patientendaten: Diktatnummer, Hinweis, PC, Kürzel, Zeit."""
+    import datetime as _dt   # noqa: PLC0415
+    import json as _json     # noqa: PLC0415
+    t = jetzt or _dt.datetime.now()
+    return _json.dumps({"zeit": t.strftime("%Y-%m-%d %H:%M:%S"), "nr": str(nr or ""), "hinweis": text,
+                        "rechner": rechner, "kuerzel": benutzer, "quelle": "kaiscribe"}, ensure_ascii=False)
+
+
+def team_schreiben(ordner, nr, zeilen, rechner="", benutzer="", jetzt=None):
+    """Team-Hinweise (z. B. „Leistung bitte stornieren“) an team_<JJJJMMTT>.jsonl im Ordner anhängen. → Pfad oder None
+    (Ordner fehlt → nichts; die Tagesliste liest das Team bzw. der Abend-Bericht)."""
+    import datetime as _dt   # noqa: PLC0415
+    import os as _os         # noqa: PLC0415
+    if not zeilen or not ordner or not _os.path.isdir(ordner):
+        return None
+    t = jetzt or _dt.datetime.now()
+    pfad = _os.path.join(ordner, f"team_{t.strftime('%Y%m%d')}.jsonl")
+    with open(pfad, "a", encoding="utf-8") as f:
+        for z in zeilen:
+            f.write(team_zeile(nr, z, rechner, benutzer, t) + "\n")
+    return pfad

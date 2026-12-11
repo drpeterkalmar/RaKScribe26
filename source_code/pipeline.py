@@ -22,6 +22,7 @@ import gemini
 import ibl_bausteine as iblb
 import llm_anbieter as la
 import normalbypass as nb
+import normalgeruest as ng
 import protokoll
 import voruntersuchung as vbf
 
@@ -77,6 +78,9 @@ class Kontext:
     vorbefund: Optional[dict] = None
     leistungen: Optional[list] = None
     vorbefund_mammo: bool = True                  # Mammo-Übernahme (Teil 2) – aus für kp (Peters Mammo-Maske)
+    # kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): „Rest unauffällig“ → nicht diktierte CAS-Untersuchungen
+    # bekommen ihren Normalbefund statt Streichen + Prüfzeile (normalgeruest.rest_ergaenzen); gesetzt nur vom Befehl
+    rest_normal: bool = False
 
 
 @dataclass
@@ -91,6 +95,11 @@ class Ergebnis:
     vorlagen: List[str] = field(default_factory=list)      # v3.12.0: gewählte Vorlage je Abschnitt (nur mit CAS)
     ibl: Optional[iblb.Einsatz] = None            # v3.13.0: eingesetzte IB-Lab-Zeilen + Hinweise (nur mit Bausteinen)
     ohne_ki: str = ""                            # ohne-gemini-n1: KI zweimal nicht verfügbar → Grund-Kategorie (report = Diktat)
+    # kaiscribe-geruest-unauffaellig-plaza-n1: Sprachbefehl (alles | rest | nicht_durchgefuehrt), Team-Hinweise (Tagesliste,
+    # z. B. „Leistung bitte stornieren“) und der Befund VOR Ergebnis (b) (je Untersuchung ein Ergebnis – für Merge-Schritte)
+    befehl: str = ""
+    team: List[str] = field(default_factory=list)
+    teile_report: str = ""
 
     @property
     def vollstaendig(self):
@@ -184,7 +193,9 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
     template_key = wahl.vorlage if wahl is not None else detect.detect_template(seg, ctx.templates)
     template_data = ctx.templates.get(template_key) or ctx.templates["allgemein"]  # templates.json enthält „allgemein“
     bds = cv.beidseits(wahl)   # v3.15.4 (Peter 15.10.): CAS-Leistung beidseits → Befund IMMER beidseitig
-    normal = ist_normalbefund(seg, template_key, ctx.display_names) and not ctx.umbau   # Restructure: immer KI
+    # kaiscribe-geruest-unauffaellig-plaza-n1: Abschnitt per Befehl „Alles/Rest unauffällig“ = Normalbefund ohne KI
+    normal = (ist_normalbefund(seg, template_key, ctx.display_names) or (wahl is not None and wahl.art == ng.NORMAL_ART)) \
+        and not ctx.umbau   # Restructure: immer KI
     if normal:
         ctx.log(f"[BYPASS] Normalbefund erkannt: {protokoll.diktat(seg)}. Generiere direkt aus Template '{template_key}'.")
         # v3.15.4: Seite aus CAS nur für paarige Regionen (Wirbelsäule/Becken/Thorax/Schädel nie „beidseits“)
@@ -366,6 +377,9 @@ def cas_wahlen(segmente, ctx):
         ctx.log(f"[CAS] {len(inhalt_hinweise)} Prüfzeile(n) zur Satz-Zuordnung")
     # kaiscribe-funktion-n1 (RH 97): Funktionsaufnahmen laut CAS → eigener Abschnitt nach HWS/LWS in 2 Ebenen
     segmente, wahlen, f_log = cv.funktion_ergaenzen(segmente, wahlen, ctx.cas, ctx.templates)
+    if getattr(ctx, "rest_normal", False):   # kaiscribe-geruest-unauffaellig-plaza-n1: „Rest unauffällig“ → Normalbefund
+        segmente, wahlen, hinweise, r_log = ng.rest_ergaenzen(segmente, wahlen, hinweise, ctx.cas, ctx.templates)
+        f_log = f_log + r_log
     # kaiscribe-nicht-diktiert-streichen-n1 (Georg 26.11.2026, ersetzt die Regel vom 20.11.): nicht diktierte
     # CAS-Untersuchung → gestrichen + EINE rote Prüfzeile; nur ein reiner IB-Lab-Teil (Ganzbein/LAMA) behält seinen Befund
     segmente, wahlen, hinweise, n_log = cv.nicht_diktiert_ergaenzen(segmente, wahlen, hinweise, ctx.cas, ctx.templates,
@@ -664,6 +678,11 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
     raw = bs.saetze_einsetzen(raw, ORDI_BAUSTEINE if ctx.bausteine is None else ctx.bausteine)
     if beim_start:
         beim_start()
+    # kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): Sprachbefehle „Alles unauffällig“, „… Rest unauffällig“,
+    # „<Region> nicht durchgeführt“ (nur mit CAS-Auftrag, nie Mammo). Ohne Befehl bleibt alles bit-gleich.
+    befehl = ng.befehle(raw, ctx.cas, ctx.templates) if ctx.cas else None
+    if befehl is not None and befehl.aktiv:
+        return _befund_mit_befehl(raw, befehl, ctx)
     # v3.2: Diktat mit mehreren Regionen ("Schulter rechts … Ellbogen rechts …") → je Region ein eigener Befund
     # (eigenes Template, eigenes Ergebnis), parallel erzeugt und untereinander ausgegeben.
     segmente = br.split_regionen(raw)
@@ -671,6 +690,12 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
     if ctx.cas:  # v3.12.0: nur mit CAS-Leistungen — ohne bleibt alles wie bisher
         segmente, wahlen, cas_hinweise = cas_wahlen(segmente, ctx)
         wahlen = [None if w.art == "baustein" else w for w in wahlen]
+    return _befund_aus_teilen(raw, segmente, wahlen, cas_hinweise, ctx)
+
+
+def _befund_aus_teilen(raw, segmente, wahlen, cas_hinweise, ctx):
+    """Abschnitte (Segmente + Vorlagenwahl) → Ergebnis: je Abschnitt Befund (Bypass oder KI), danach IB Lab, Vorbefund,
+    Rho, Schluss, Prüfzeilen – für Diktat und Sprachbefehl derselbe Weg."""
     vorlagen = [w.vorlage for w in wahlen if w is not None]
     if len(segmente) <= 1:
         try:
@@ -705,6 +730,58 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
                                                                         ausnahmen=ausnahmen, segmente=segmente,
                                                                         cas_hinweise=cas_hinweise, vorlagen=vorlagen),
                                                                ctx), ctx), ctx), ctx), ctx)
+
+
+def _befund_mit_befehl(raw, befehl, ctx):
+    """kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): Befund mit Sprachbefehl.
+    - „<Region> nicht durchgeführt“: Abschnitt entfällt (Leistung aus dem CAS-Hinweis dieses Laufs), Team-Hinweis „Leistung
+      bitte stornieren“ (erg.team, Tagesliste – nie an Peter/Gruppe).
+    - „Alles unauffällig [Seite]“: je CAS-Untersuchung der Normalbefund (Vorlage wörtlich, kein Modell), IB Lab danach.
+    - „<Sätze>. Rest unauffällig.“: diktierte Abschnitte wie immer, nicht diktierte → Normalbefund, keine Prüfzeile.
+    - KI (IB Lab) misst in einem normal gesetzten Abschnitt Auffälliges → GENAU EINE Zeile „<Modul>: <Wert> – bitte prüfen“.
+    - Ergebnis Variante (b): ein nummeriertes Ergebnis am Schluss (eine Untersuchung → ohne Nummer)."""
+    k = dataclasses.replace(ctx, cas=ng.cas_ohne(ctx.cas, befehl.weg), rest_normal=befehl.rest)
+    if befehl.weg and k.leistungen:
+        k.leistungen = [d for d in k.leistungen if not any(
+            str((d if isinstance(d, dict) else vars(d)).get("kurz") or "") == w.kurz for w in befehl.weg)]
+    team = ng.team_zeilen(befehl)
+    ctx.log(f"[BEFEHL] {befehl.name}" + (f" · nicht durchgeführt: {len(befehl.weg)}" if befehl.weg else "")
+            + (f" · Seite {befehl.seite}" if befehl.seite else ""))
+    if befehl.alles:
+        segmente, wahlen = ng.alles_segmente(k.cas, k.templates, befehl.seite)
+        cas_hinweise = _seite_hinweise(segmente, wahlen, k.ibl.bausteine if k.ibl else None)
+        normal_reg = None                                       # alles normal gesetzt
+    else:
+        text = befehl.text
+        if not text.strip():                                    # nur „X nicht durchgeführt“ → nichts zu befunden
+            return Ergebnis(raw=raw, leer=True, befehl=befehl.name, team=team, cas_hinweise=list(team))
+        segmente = br.split_regionen(text)
+        segmente, wahlen, cas_hinweise = cas_wahlen(segmente, k)
+        wahlen = [None if w.art == "baustein" else w for w in wahlen]
+        normal_reg = set()
+        for seg, w in zip(segmente, wahlen):
+            if w is not None and w.leistung is not None and w.art == ng.NORMAL_ART:
+                normal_reg |= set(w.leistung.regionen)
+    erg = _befund_aus_teilen(raw, segmente, wahlen, cas_hinweise, k)
+    erg.befehl, erg.team = befehl.name, team
+    if erg.ohne_ki or erg.fehler or not erg.report:
+        erg.cas_hinweise = list(erg.cas_hinweise or []) + [t for t in team if t not in (erg.cas_hinweise or [])]
+        return erg
+    if befehl.alles or befehl.rest:
+        bst = k.ibl.bausteine if k.ibl else []
+        zeilen, module = ng.ki_pruefzeilen(bst, normal_reg)
+        if module:
+            ctx.log(f"[BEFEHL] KI widerspricht „unauffällig“: {', '.join(module)} → je eine Prüfzeile")
+            erg.cas_hinweise = ng.ki_hinweise_buendeln(erg.cas_hinweise, module, bst)
+            if erg.ibl is not None:
+                erg.ibl.hinweise = ng.ki_hinweise_buendeln(erg.ibl.hinweise, module, bst)
+        # „nicht diktiert“-Normalteil (IB-Lab-Teil) ist per Befehl bestätigt → keine Prüfzeile dafür
+        erg.cas_hinweise = [h for h in (erg.cas_hinweise or []) if cv.NICHT_DIKTIERT_NORMAL not in h] + \
+            [z for z in zeilen if z not in (erg.cas_hinweise or [])]
+    erg.cas_hinweise = list(erg.cas_hinweise or []) + [t for t in team if t not in (erg.cas_hinweise or [])]
+    erg.teile_report = erg.report
+    erg.report = ng.ergebnis_b(erg.report)
+    return erg
 
 
 def nur_text_aus_diktat(diktat, ctx):

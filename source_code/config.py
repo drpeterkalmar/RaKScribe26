@@ -78,6 +78,11 @@ class Config:
     # kaiscribe-kompakt-n1 (Peter 04.12.2026): KaiScribe Kompakt – ein kleines Fenster, beim Öffnen vorbefüllt (Senf/IB Lab/
     # Vara), Lämpchen statt Statusanzeigen. Nur für diese Kürzel (Standard kp; aus = niemand = überall Vollansicht).
     kompakt: List[str] = field(default_factory=lambda: ["kp"])
+    # kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): Normal-Gerüst beim Öffnen + Live-Check rechts für ALLE
+    # Kürzel (Standard: niemand ausgenommen); Kürzel hier → altes Verhalten (nur IB-Lab-Gerüst); „alle“ = Rollback für alle.
+    geruest_aus: List[str] = field(default_factory=list)
+    # Phase 2 (Plaza-Mitlauf, 1 Woche nur protokollieren): Pfad der Serienliste des Tages (VM-Export, nur lesen); leer = aus
+    plaza_mitlauf: str = r"X:\KaiScribe\Daten\plaza"
     # kaiscribe-stt-tagesdeckel-n1 (Peter 24.11.2026): harter Tagesdeckel Google-Spracherkennung je PC in Minuten Audio
     # (chirp_3 + Live-Anzeige, Wiederholungen mitgezählt; Tageswechsel 00:00 Wien). Normal 15–30 min/Tag → greift nie.
     stt_tagesdeckel_min: int = 240
@@ -187,6 +192,12 @@ def load_config(path):
         cfg.live_anzeige_aus = _senf.kuerzel_liste(sek.get("LIVE_ANZEIGE_AUS", ""), standard=())  # kp | kp, rg | aus
     if "KOMPAKT" in sek:                 # kaiscribe-kompakt-n1: kp | kp, rg | aus
         cfg.kompakt = _senf.kuerzel_liste(sek.get("KOMPAKT", ""), standard=())
+    if "GERUEST_AUS" in sek:             # kaiscribe-geruest-unauffaellig-plaza-n1: rg | alle | (leer = niemand)
+        roh = str(sek.get("GERUEST_AUS", "") or "").strip().lower()
+        cfg.geruest_aus = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())
+    if "PLAZA_MITLAUF" in sek:           # Phase 2 Mitlauf: Ordner der Serienliste (leer/aus = aus)
+        roh = str(sek.get("PLAZA_MITLAUF", "") or "").strip()
+        cfg.plaza_mitlauf = "" if roh.lower() in ("", "aus", "0") else roh
     cfg.stt_tagesdeckel_min = _int(sek, "STT_TAGESDECKEL_MIN", 240, cfg.warnungen)
     if cfg.stt_tagesdeckel_min <= 0:      # tagesdeckel-n1: kein „aus“ – ohne Deckel gäbe es bei chirp_3 keine Grenze
         cfg.warnungen.append(f"config.ini: STT_TAGESDECKEL_MIN = {cfg.stt_tagesdeckel_min} — muss > 0 sein, "

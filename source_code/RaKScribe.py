@@ -57,6 +57,7 @@ import stt_deckel as _deckel  # kaiscribe-stt-tagesdeckel-n1: harter Tagesdeckel
 import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.5, Konto A) nach dem Befund, nur über den Wächter, Schalter AUS
 import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiScribe, X:\\KaiScribe vor X:\\RaKScribe
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
+import normalgeruest as _ng  # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst, Sprachbefehle, Live-Check rechts
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
 import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
@@ -684,6 +685,9 @@ WARN_AMBER = "#F2A93B"
 RECORDING_RED = "#EF4444"
 TEXT_PRIMARY = "#E8EBF1"
 TEXT_MUTED = "#9AA3B5"
+GERUEST_GRAU_BG = "#3A3F4B"      # kaiscribe-geruest-unauffaellig-plaza-n1: eingesetzter Normaltext grau hinterlegt
+GERUEST_DIKTIERT = "#8AB4F8"     # … diktierte Sätze im Live-Check farbig
+GERUEST_LIVE_MS = 1500           # Live-Check rechts: entprellt nach Satzende/Pause
 TEXT_FAINT = "#8791A6"
 UI_FONT = "Segoe UI"
 STATUS_STYLE = {  # Status → (Anzeigetext, Punktfarbe, Pill-Hintergrund)
@@ -2606,6 +2610,7 @@ class RaKScribeApp(ctk.CTk):
         self.transcript_text.delete("1.0", "end")
         self.result_text.delete("1.0", "end")
         self._ibl_geruest_text = None
+        self._live_rechts_aus = False    # kaiscribe-geruest-unauffaellig-plaza-n1: Gerüst kommt gleich neu
         if getattr(self, "_maske", None) is not None:   # v3.15.0: Maske wieder wie beim Öffnen (Vorschläge)
             self._maske.neu()
             self._maske_lauf, self._maske_abschnitte, self._maske_offen_k = False, {}, None
@@ -2935,6 +2940,7 @@ class RaKScribeApp(ctk.CTk):
             live[0] += transcript + " "
             live[1] = ""
         self._diktat_anzeigen()
+        self._live_rechts_planen()   # kaiscribe-geruest-unauffaellig-plaza-n1: Live-Check rechts (entprellt, ohne Modell)
         if getattr(self, "_maske_lauf", False):
             self._maske_anzeigen()
 
@@ -3423,6 +3429,8 @@ class RaKScribeApp(ctk.CTk):
         """UI-Thread: Ergebnis eines Befund-Laufs (neuer Befund bzw. Gerüst ausgebaut) ins Feld, Stände merken."""
         vorher = getattr(self, "_vor_lauf", None)
         self._feld_setzen(report, vorher if vorher is not None else "")
+        if self._normalgeruest_aktuell() is not None:   # Georg 11.12.2026: was noch Normaltext ist, bleibt grau (Check)
+            self.after(0, self._grau_markieren)
         if fehler:
             self._fehl_stand = report
             return
@@ -3832,6 +3840,15 @@ class RaKScribeApp(ctk.CTk):
                 vor = (getattr(self, "_vor_lauf", "") or "").rstrip()
                 if vor and vor not in ("... Befund wird geladen ...", "... Text wird korrigiert ..."):
                     erg.report = vor + "\n\n" + erg.report
+            elif getattr(self, "_einbau", None) == _bf.GERUEST and erg.report and not erg.fehler \
+                    and self._normalgeruest_aktuell() is not None:
+                # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst – IB-Lab-Teile wie bisher erhalten (nur das IB-Lab-
+                # Gerüst), nicht diktierte Normalteile nach Regel „nicht diktiert“ bzw. „Rest unauffällig“, Ergebnis (b)
+                erg.report, gh = _ng.abschluss(erg.teile_report or erg.report, self._ibl_geruest_fuer_abschluss(),
+                                               self.final_transcript)
+                if gh:
+                    erg.cas_hinweise = list(erg.cas_hinweise or []) + gh
+                    log(f"[BEFUNDFELD] Gerüst-Teile behalten/wiederhergestellt: {len(gh)}")
             elif getattr(self, "_einbau", None) == _bf.GERUEST and erg.report and not erg.fehler:
                 # kaiscribe-schulter-ergebnis-n1 (Georg 23.11.2026, Punkte 63/67, RH 120/130): Diktat zu EINER Region
                 # ändert nur diesen Teil – die übrigen Gerüst-Teile (LAMA-Sätze, GWS-Teile) bleiben wörtlich
@@ -3840,6 +3857,8 @@ class RaKScribeApp(ctk.CTk):
                     erg.cas_hinweise = list(erg.cas_hinweise or []) + gh
                     log(f"[BEFUNDFELD] Gerüst-Teile behalten/wiederhergestellt: {len(gh)}")
             report, fehler, ausnahmen = erg.report, erg.fehler, erg.ausnahmen
+            if getattr(erg, "team", None):   # „<Region> nicht durchgeführt“ → Team-Tagesliste (nie an Peter/Gruppe)
+                self._team_hinweise(erg.team)
             if cas is not None or erg.cas_hinweise:
                 self._ui(gen, lambda h=erg.cas_hinweise: self._cas_hinweise_zeigen(h))
             unklar = [h for h in (erg.cas_hinweise or []) if " nicht übernommen – " in h]
@@ -4672,6 +4691,33 @@ class RaKScribeApp(ctk.CTk):
         if not self._ibl_geruest_pruefen():          # v3.14.0: vor dem Diktat das Gerüst …
             self._ibl_auto_nachtragen()              # … sonst Nachzügler sichtbar in den fertigen Befund
 
+    def _ibl_geruest_fuer_abschluss(self):
+        """IB-Lab-Gerüst des Auftrags (wie früher vor dem Diktat) – nur dessen Teile bleiben im Gerüst-Modus wörtlich."""
+        a = getattr(self, "_cas", None)
+        if a is None or not a.ibl or not self._ibl_an():
+            return ""
+        try:
+            e = _ibl.geruest(self._ibl_bausteine(), list(a.leistungen or []), RADIOLOGY_TEMPLATES)
+            return _ibl.anmerkung_absetzen(e.report) if e is not None else ""
+        except Exception:
+            log_exception("[GERÜST] IB-Lab-Gerüst für den Abschluss")
+            return ""
+
+    def _team_hinweise(self, zeilen):
+        """Team-Tagesliste (X:\\KaiScribe\\Daten\\team\\team_<Tag>.jsonl): z. B. „Leistung bitte stornieren“. Im
+        Hintergrund, Fehler nur als Zeile im Log."""
+        a = getattr(self, "_cas", None)
+        nr, kz = (a.nr, a.benutzer) if a is not None else ("", "")
+        ordner = _umzug.x_pfad(getattr(CFG, "team_ordner", _ng.TEAM_ORDNER_STANDARD))
+
+        def schreiben():
+            try:
+                pfad = _ng.team_schreiben(ordner, nr, list(zeilen), os.environ.get("COMPUTERNAME", ""), kz)
+                log(f"[TEAM] {len(zeilen)} Hinweis(e) für die Tagesliste" + (" geschrieben" if pfad else " – Ordner fehlt"))
+            except Exception as e:
+                log(f"[TEAM] nicht geschrieben ({type(e).__name__})")
+        threading.Thread(target=schreiben, daemon=True).start()
+
     def _ibl_fuer_lauf(self):
         """Für pipeline.befund_aus_diktat: nur mit offenem Auftrag, Bausteinen mit Inhalt und Menü-Schalter an."""
         a = getattr(self, "_cas", None)
@@ -4760,6 +4806,8 @@ class RaKScribeApp(ctk.CTk):
         kaiscribe-kompakt-n1: in der Kompaktansicht statt des Gerüsts der ganze Vorschlag (Senf + Normalgerüst + IB Lab)."""
         if getattr(self, "_kompakt", False):
             return self._kp_vorschlag_pruefen("IB Lab/Leistungen")
+        if self._normalgeruest_pruefen():            # Georg 11.12.2026: alle Untersuchungen mit Normaltext vorab
+            return True
         a = getattr(self, "_cas", None)
         if a is None or not self._ibl_an() or not a.ibl:
             return False
@@ -4795,6 +4843,152 @@ class RaKScribeApp(ctk.CTk):
         self._kurzhinweis("IB-Lab-Werte stehen schon im Befund (auffällige markiert) – diktieren wie gewohnt"
                           if not neu else "IB-Lab-Werte aktualisiert – im Befund markiert", 6000)
         return True
+
+    # ── kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): „alle regionen rechts bereits mit Normalbefund beim
+    # öffnen … durch diktieren links live geändert – dann hat man sowas wie einen check“. Logik: normalgeruest.py.
+    def _normalgeruest_an(self):
+        a = getattr(self, "_cas", None)
+        liste = getattr(CFG, "geruest_aus", []) or []
+        kz = str(getattr(a, "benutzer", "") or "").strip().lower() if a is not None else ""
+        return a is not None and "*" not in liste and kz not in liste
+
+    def _normalgeruest_aktuell(self):
+        """Gerüst des offenen Auftrags (normalgeruest.Geruest) oder None."""
+        ng = getattr(self, "_normal_geruest", None)
+        a = getattr(self, "_cas", None)
+        if ng is None or a is None or ng[0] != getattr(a, "auftrag_id", None):
+            return None
+        return ng[1]
+
+    def _normalgeruest_pruefen(self):
+        """Normal-Gerüst (neu) ins Befund-Feld: offener CAS-Auftrag mit Untersuchungen (keine Mammo), Feld leer bzw. noch
+        das unberührte Gerüst, keine Aufnahme. IB Lab, Vorbefund-Datum usw. wie nach einem Diktat (kompakt.vorschlag ohne
+        Senf), kein Modell. → True, wenn das Feld das Gerüst zeigt."""
+        a = getattr(self, "_cas", None)
+        if a is None or not a.leistungen or not self._normalgeruest_an():
+            return False
+        if self._job.zustand not in (_js.READY, _js.ERROR) or getattr(self, "_maske", None) is not None:
+            return False
+        frei = not self.result_text.get("1.0", "end-1c").strip() and not self.transcript_text.get("1.0", "end-1c").strip()
+        if not (frei or self._nur_geruest()):
+            return False
+        cas = self._cas_hinweis_fuer_lauf()
+        if cas is None or not _ng.aktiv(cas, RADIOLOGY_TEMPLATES):
+            return False
+        ibl = self._ibl_fuer_lauf()
+        try:
+            ctx = _pipeline_kontext(cas, ibl, a)
+            ctx.log = log
+            g = _ng.geruest(list(a.leistungen or []), RADIOLOGY_TEMPLATES, ctx, self._ibl_bausteine() if ibl else None)
+        except Exception:
+            log_exception("[GERÜST] Normal-Gerüst nicht gebaut")
+            return False
+        if g is None:
+            return False
+        self._normal_geruest = (a.auftrag_id, g)
+        if self._nur_geruest() and g.text.strip() == (self._ibl_geruest_text or "").strip():
+            return True
+        neu = not frei
+        gesichert = self._markierung_sichern()
+        self.result_text.delete("1.0", "end")
+        self.result_text.insert("1.0", g.text)
+        self._markierung_wiederherstellen(gesichert)
+        self._ibl_geruest_text = g.text
+        self._live_letzter, self._live_rechts_aus = g.text, False
+        self._stand_ks, self._transkript_ks = g.text, ""
+        if getattr(self, "_stand_erst", None) is None or getattr(self, "_stand_erst_geruest", False):
+            self._stand_erst, self._stand_erst_geruest = g.text, True
+        self._ibl_lauf_auftrag = a.auftrag_id
+        e = g.ibl
+        if ibl is not None:          # Statistik wie beim IB-Lab-Gerüst (Gerüst mit IB-Lab-Werten gezeigt)
+            self._ibl_geruest_n = getattr(self, "_ibl_geruest_n", 0) + 1
+        self._ibl_im_befund = dict(e.behandelt) if e is not None else {}
+        self._ibl_zeilen = {k: list(v) for k, v in e.eingesetzt.items()} if e is not None else {}
+        self._befund_wartet, self._gesendet = True, False
+        self._ibl_markieren()
+        self.after(0, self._grau_markieren)
+        self._cas_hinweise_zeigen(g.hinweise)
+        self._geruest_n = getattr(self, "_geruest_n", 0) + 1
+        log(f"[GERÜST] {a.nr}: {len(g.titel)} Untersuchung(en), {len(g.text.splitlines())} Zeilen, "
+            f"{len(g.hinweise)} Hinweis(e)" + (" (aktualisiert)" if neu else ""))
+        self._kurzhinweis("Befund steht schon da (grau = Normaltext) – diktieren Sie nur Abweichungen · "
+                          "„Rest unauffällig“ / „Alles unauffällig“" if not neu else "Gerüst aktualisiert", 6000)
+        return True
+
+    def _grau_markieren(self, live=None):
+        """Grau hinterlegt = eingesetzt, nicht diktiert (nur Anzeige); live = normalgeruest.Live (diktierte Sätze farbig)."""
+        g = self._normalgeruest_aktuell()
+        tb = getattr(self.result_text, "_textbox", None)
+        if tb is None:
+            return 0
+        try:
+            tb.tag_configure("geruest_grau", background=GERUEST_GRAU_BG, foreground=TEXT_MUTED)
+            tb.tag_configure("geruest_diktiert", foreground=GERUEST_DIKTIERT)
+            tb.tag_remove("geruest_grau", "1.0", "end")
+            tb.tag_remove("geruest_diktiert", "1.0", "end")
+            if g is None:
+                return 0
+            text = self.result_text.get("1.0", "end-1c")
+            if live is not None:
+                stellen, diktiert = live.grau, live.diktiert
+            else:
+                menge = getattr(self, "_grau_menge", None)
+                if menge is None or menge[0] is not g:
+                    menge = (g, _ng.normal_saetze(RADIOLOGY_TEMPLATES, g.intern))
+                    self._grau_menge = menge
+                stellen, diktiert = _ng.graue_stellen(text, menge[1]), []
+            for a_, e_ in stellen:
+                tb.tag_add("geruest_grau", _ng.tk_index(text, a_), _ng.tk_index(text, e_))
+            for a_, e_ in diktiert:
+                tb.tag_add("geruest_diktiert", _ng.tk_index(text, a_), _ng.tk_index(text, e_))
+            tb.tag_lower("geruest_grau")
+            return len(stellen)
+        except Exception:
+            log_exception("[GERÜST] Grau-Markierung")
+            return 0
+
+    def _live_rechts_planen(self):
+        """Nach jedem Satzende/Zwischenstand: Live-Check rechts entprellt (GERUEST_LIVE_MS) neu rechnen."""
+        if self._normalgeruest_aktuell() is None or getattr(self, "_einbau", None) != _bf.GERUEST \
+                or getattr(self, "_live_rechts_aus", False):
+            return
+        job = getattr(self, "_live_rechts_job", None)
+        if job is not None:
+            try:
+                self.after_cancel(job)
+            except Exception:
+                pass
+        self._live_rechts_job = self.after(GERUEST_LIVE_MS, self._live_rechts)
+
+    def _live_rechts(self):
+        """Live-Stand rechts (lokal, ohne Modell): betroffener Abschnitt ändert sich, Diktiertes farbig, Rest grau. Hat
+        der Arzt rechts von Hand geändert, bleibt sein Text (Live-Check aus bis zum fertigen Befund)."""
+        self._live_rechts_job = None
+        g = self._normalgeruest_aktuell()
+        if g is None or self._job.zustand not in (_js.RECORDING, _js.PAUSED) or getattr(self, "_einbau", None) != _bf.GERUEST:
+            return
+        jetzt = self.result_text.get("1.0", "end-1c")
+        if jetzt != getattr(self, "_live_letzter", None):
+            self._live_rechts_aus = True
+            log("[GERÜST] Befundfeld von Hand geändert – Live-Check rechts aus (Text bleibt)")
+            return
+        diktat = " ".join(t for t in (self.stream_transcript, self.stream_interim) if t).strip()
+        try:
+            lv = _ng.live_stand(g.intern, diktat, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(),
+                                [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs])
+        except Exception:
+            log_exception("[GERÜST] Live-Stand")
+            self._live_rechts_aus = True
+            return
+        if lv.text != jetzt:
+            gesichert = self._markierung_sichern()
+            self.result_text.delete("1.0", "end")
+            self.result_text.insert("1.0", lv.text)
+            self._markierung_wiederherstellen(gesichert)
+            self._live_letzter = lv.text
+            self._live_rechts_n = getattr(self, "_live_rechts_n", 0) + 1
+        self.after(0, lambda l=lv: self._grau_markieren(l))
+        self._cas_hinweise_zeigen(list(g.hinweise) + [h for h in lv.hinweise if h not in g.hinweise])
 
     def _ibl_markieren(self):
         """Auffällige IB-Lab-Zeilen im Befund-Feld hervorheben (nur Anzeige). → Zahl der markierten Stellen."""
@@ -5070,6 +5264,7 @@ class RaKScribeApp(ctk.CTk):
             self.result_text.delete("1.0", "end")
         self._maske_leeren()             # v3.15.0: die Maske gehört zum Auftrag
         self._ibl_geruest_text = None
+        self._normal_geruest = None      # kaiscribe-geruest-unauffaellig-plaza-n1: gehört zum Auftrag
         self._cas, self._cas_aufnahmen, self._cas_test = None, [], False
         self._cas_nachvollzug = None     # v3.18.4: gehört zum Auftrag
         self._stand_erst, self._stand_erst_geruest = None, False   # 3.19.16: Reset-Stand gehört zum Fall

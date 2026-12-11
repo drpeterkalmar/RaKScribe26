@@ -2662,6 +2662,97 @@
     ]
    },
    "notiz": "Ergänzt ursula-seite-laut-cas / Punkt 55 (RH 60): Beleg = IB-Lab-Messung einer Seite."
+  },
+  {
+   "id": "georg-geruest-vor-diktat",
+   "titel": "Beim Öffnen eines CAS-Diktats steht der Befund schon da: je Untersuchung Langform-Titel + Normaltext + IB-Lab-Werte (Quelle Phase 1: CAS-Leistung), ohne Modell; Prüf-/KI-Zeilen nie im Text (Hinweisleiste); eingesetzter Text grau (nur Anzeige); Mammo ausgenommen, DEXA nie",
+   "quelle": "Georg Riegler 11.12.2026 (Chat RaK Sonstiges, Vorschlag 1–5 „guter Vorschlag“, Ergebnis „b.“; Nachtrag 18:21 „alle regionen rechts bereits mit Normalbefund beim öffnen … live geändert – dann hat man sowas wie einen check“; kaiscribe-geruest-unauffaellig-plaza-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):",
+     "def graue_stellen(text, saetze_menge):",
+     "def ist_mammo(l):"
+    ]
+   },
+   "notiz": "EXE: RaKScribe._normalgeruest_zeigen; Übung: tools/uebung/geruest.py mit der Fassung der Version."
+  },
+  {
+   "id": "georg-befehl-alles-unauffaellig",
+   "titel": "„Alles unauffällig“ (optional mit Seite) → alle Abschnitte Normaltext, keine Prüfzeile, kein Modellaufruf",
+   "quelle": "Georg Riegler 11.12.2026 (Chat RaK Sonstiges, Vorschlag 1–5 „guter Vorschlag“, Ergebnis „b.“; Nachtrag 18:21 „alle regionen rechts bereits mit Normalbefund beim öffnen … live geändert – dann hat man sowas wie einen check“; kaiscribe-geruest-unauffaellig-plaza-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def alles_segmente(cas, templates, seite=\"\"):"
+    ],
+    "source_code/pipeline.py": [
+     "def _befund_mit_befehl(raw, befehl, ctx):"
+    ]
+   }
+  },
+  {
+   "id": "georg-befehl-rest-unauffaellig",
+   "titel": "„<Region>: <Sätze>. Rest unauffällig.“ → diktierte Region bekommt die Sätze, übrige CAS-Untersuchungen Normaltext ohne Prüfzeile (ohne Befehl gilt weiter „bestellt, aber nicht diktiert – bitte prüfen“)",
+   "quelle": "Georg Riegler 11.12.2026 (Chat RaK Sonstiges, Vorschlag 1–5 „guter Vorschlag“, Ergebnis „b.“; Nachtrag 18:21 „alle regionen rechts bereits mit Normalbefund beim öffnen … live geändert – dann hat man sowas wie einen check“; kaiscribe-geruest-unauffaellig-plaza-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def rest_ergaenzen(segmente, wahlen, hinweise, cas, templates):"
+    ]
+   }
+  },
+  {
+   "id": "georg-befehl-nicht-durchgefuehrt",
+   "titel": "„<Region> nicht durchgeführt“ → Abschnitt entfällt; Team-Hinweis (Tagesliste) „Leistung bitte stornieren“, nie an Peter/Gruppe",
+   "quelle": "Georg Riegler 11.12.2026 (Chat RaK Sonstiges, Vorschlag 1–5 „guter Vorschlag“, Ergebnis „b.“; Nachtrag 18:21 „alle regionen rechts bereits mit Normalbefund beim öffnen … live geändert – dann hat man sowas wie einen check“; kaiscribe-geruest-unauffaellig-plaza-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "STORNO = \"{name}: nicht durchgeführt – Abschnitt entfällt · Team: Leistung bitte stornieren\""
+    ]
+   }
+  },
+  {
+   "id": "georg-ergebnis-b",
+   "titel": "Ergebnis Variante (b): EIN Ergebnis am Schluss, nummeriert je Untersuchung („1. Unauffälliges Kniegelenk rechts. 2. Regelrechte Beinachse (HKA …, MAD …). 3. …“); Wortlaute aus den Normal-Ergebnissen; nur 1 Untersuchung → ohne Nummer. Gilt im Gerüst und bei den Befehlen",
+   "quelle": "Georg Riegler 11.12.2026 (Chat RaK Sonstiges, Vorschlag 1–5 „guter Vorschlag“, Ergebnis „b.“; Nachtrag 18:21 „alle regionen rechts bereits mit Normalbefund beim öffnen … live geändert – dann hat man sowas wie einen check“; kaiscribe-geruest-unauffaellig-plaza-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def ergebnis_b(report):"
+    ]
+   }
+  },
+  {
+   "id": "georg-ki-widerspricht-unauffaellig",
+   "titel": "KI widerspricht „unauffällig“ (LAMA Varus/Valgus mit MAD ≥ 5 mm, Beinlängendifferenz ≥ 10 mm, RBfracture positiv, HIPPO/KOALA/… auffällig) → nicht still normal: GENAU EINE Zeile „<Modul>: <Wert> – bitte prüfen“, sonst nichts Rotes",
+   "quelle": "Georg Riegler 11.12.2026 (Chat RaK Sonstiges, Vorschlag 1–5 „guter Vorschlag“, Ergebnis „b.“; Nachtrag 18:21 „alle regionen rechts bereits mit Normalbefund beim öffnen … live geändert – dann hat man sowas wie einen check“; kaiscribe-geruest-unauffaellig-plaza-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "PRUEF_KI = \"{modul}: {wert} – bitte prüfen\"",
+     "def _lama_wert(b):"
+    ]
+   }
+  },
+  {
+   "id": "georg-live-check",
+   "titel": "Während des Diktats ändert sich rechts LIVE der betroffene Abschnitt (lokal, regelbasiert, ohne Modell, entprellt ~1,5 s): diktierte Sätze farbig, Unverändertes grau, Ergebnis-Nummern laufen mit; Eingriffe von Hand rechts stoppen die Live-Anzeige (nie überschreiben)",
+   "quelle": "Georg Riegler 11.12.2026 (Chat RaK Sonstiges, Vorschlag 1–5 „guter Vorschlag“, Ergebnis „b.“; Nachtrag 18:21 „alle regionen rechts bereits mit Normalbefund beim öffnen … live geändert – dann hat man sowas wie einen check“; kaiscribe-geruest-unauffaellig-plaza-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=()):"
+    ]
+   }
   }
  ]
 }

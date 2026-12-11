@@ -74,6 +74,10 @@ jobs:
         run: python tests/offline/test_mehrfach_seitenlos.py
       - name: Phlebographie – CAS-Leistung → Pressphlebographie je Seite, KM-Standard 50 + 50 ml (Georg 11.12.2026)
         run: python tests/offline/test_phlebo_vorlage.py
+      - name: Gerüst vor dem Diktat + „Alles/Rest unauffällig“ + Ergebnis (b) (Georg 11.12.2026)
+        run: python tests/offline/test_geruest_unauffaellig.py
+      - name: Gerüst vor dem Diktat – EXE-Ablauf (Live-Check rechts, Team-Tagesliste, Rollback) (Georg 11.12.2026)
+        run: python tests/offline/test_geruest_ui.py
       - name: Rho ≥ 7 → Osteopenischer Knochenaspekt (Georg 22.11.2026)
         run: python tests/offline/test_rho_osteopen.py
       - name: Rho-Überschrift + Nummerierung (Georg 22.11.2026, Punkt 47 RH 49)
