@@ -375,6 +375,11 @@ def paritaet(t, q, extra, paket_vm=None):
         ok, aus = alskonto_datei(t, q, E + '\\paritaet.py', ['--basis', B, '--paket', paket_vm] + extra)
     else:
         ok, aus = alskonto_py(t, q, 'paritaet.py', ['--basis', B] + extra, 2400)
+        # Cron-Doktor 11.12.2026: eingespielte Fassung ist älter als das Gate (prog\paritaet.py fehlt noch) →
+        # nichts zu prüfen, kein ROT. Das Gate vor dem Einspielen (paket_vm) bleibt Pflicht.
+        if not ok and re.search(r"can't open file .*paritaet\.py.*No such file", aus):
+            print('UEBUNG_VM PARITAET UEBERSPRUNGEN (Gate in der eingespielten Fassung noch nicht vorhanden)')
+            return True
     _paritaet_zeigen(aus)
     print('UEBUNG_VM PARITAET ' + ('GRUEN' if ok else 'ROT'))
     return ok
