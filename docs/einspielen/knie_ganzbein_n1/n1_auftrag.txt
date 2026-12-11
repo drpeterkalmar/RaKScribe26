@@ -1,0 +1,10 @@
+Auftrag vom Hetzner-Job kaiscribe-knie-ganzbein-n1-einspielen (Übung nachziehen: Paket einspielen, alle Übungstage mit dem Brücken-Code neu spiegeln, Paritäts-Gate). Nur Übungsdienst Port 8555 / C:\RaK\kaiscribe_uebung auf der Automaten-VM – KEINE Ordi-Abläufe der VM anfassen, nichts an Büro-PC/Befund-PCs. Keine Meldungen an Peter/Georg, nur Ergebnis zurückgeben. Nie --konten.
+
+Schritte (Bash am Mac, jeder Befehl mit Timeout; Mac hat kein `timeout`: perl -e 'alarm N; exec @ARGV' verwenden):
+1. cd ~/dev/RaKScribe26 && git fetch --quiet --tags origin main && rm -rf /tmp/ks-ue-3511 && git worktree add --detach /tmp/ks-ue-3511 origin/main && cat /tmp/ks-ue-3511/VERSION
+2. cd /tmp/ks-ue-3511 && perl -e 'alarm 3000; exec @ARGV' python3 tools/uebung/vm_uebung.py einspielen --nach-spiegeln
+3. perl -e 'alarm 900; exec @ARGV' python3 tools/uebung/vm_uebung.py paritaet   (Gate über ALLE Tage/Fälle, Heute live)
+4. perl -e 'alarm 300; exec @ARGV' python3 tools/uebung/vm_uebung.py beleg
+5. Aufräumen: cd ~/dev/RaKScribe26 && git worktree remove --force /tmp/ks-ue-3511
+
+Rückgabe: je Schritt Rückgabecode und ALLE Ausgabezeilen, die mit WEB, VERSION, VERSIONEN, GERUEST, SPIEGEL, BELEG, UEBUNG, PARITAET, ROT, FEHLER, PY_RC oder Traceback beginnen, dazu die Zähler des Gates (Fälle geprüft/gleich/abweichend, je Abweichung Tag/RH/Art ohne Patiententext). Keine Patientendaten/Kennwörter. Bei Fehler nichts zurückrollen (außer dem eingebauten Automatik-Zurück), nur melden.

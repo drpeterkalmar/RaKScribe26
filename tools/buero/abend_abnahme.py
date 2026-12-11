@@ -59,6 +59,10 @@ FAELLE = {
     "P1": ("phlebo2", ["Phlebographie unauffällig."], False),
     "P2": ("phlebor", ["Phlebographie rechts, 80 ml Iomeron und nach Öffnen der Staubinde 20 ml. Beim Pressen retrograder "
                        "Blutstrom in die V. saphena magna, komplette Insuffizienz im Stadium III. Sonst unauffällig."], False),
+    # 3.35.11 (kaiscribe-knie-ganzbein-n1, Georg 11.12.2026, Übung RH57): Knie diktiert, Ganzbein nur CAS-Leistung → Knie-Titel
+    # VOR „Ganzbeinaufnahme im Stand“ (CAS-Reihenfolge); ohne IB-Lab-LAMA-Baustein nur Titel/Reihenfolge/Ergebnis prüfbar
+    "KG1": ("kniepatr+uex1", ["Kniegelenk: Geringgradige laterale und mäßige mediale Gonarthrose. Zentrierte Lage der "
+                              "Patella, Sulcusneigungswinkel im Normbereich."], False),
     "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, Seite = längeres Bein)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
@@ -205,6 +209,13 @@ def pruefen(fall, txt):
         p["km_laut_diktat"] = "80 ml iomeron" in bl and "neuerliche applikation von 20 ml" in bl
         p["normalsaetze_da"] = "freier abstrom über die beckenvenen" in bl
         p["magna_im_ergebnis"] = "saphena magna" in el and "iii" in el
+    elif fall == "KG1":
+        t = [re.sub(r"^#+\s*", "", x).lower() for x in titel(txt)]
+        p["titel_knie_zuerst"] = bool(t) and t[0].startswith("kniegelenk rechts in 2 ebenen mit patella axial")
+        p["danach_ganzbein"] = len(t) >= 2 and t[1].startswith("ganzbeinaufnahme im stand")
+        p["knie_vor_ganzbein"] = 0 <= low.find("kniegelenk rechts in 2 ebenen") < low.find("ganzbeinaufnahme im stand")
+        p["gonarthrose_im_ergebnis"] = "gonarthrose" in el
+        p["keine_seite_weder_zeile"] = "seite weder" not in low
     elif fall == "H52":
         # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
         # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)
