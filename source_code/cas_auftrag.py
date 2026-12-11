@@ -288,7 +288,7 @@ class Kanal:
         vb = d.get("vorbefund")
         if isinstance(vb, dict):
             roh_werte = vb.get("werte")
-            vb = {k: vb.get(k) for k in ("nr", "datum", "untersuchung", "text", "zeichen", "gekuerzt")}
+            vb = {k: vb.get(k) for k in ("nr", "datum", "untersuchung", "text", "zeichen", "gekuerzt", "kurz", "mammo")}
             vb["text"] = str(vb.get("text") or "")
             # v3.15.0 (Brücke 2.1.0, Mammo-Maske): ACR/BI-RADS der Doppelbefundung des Vorbefunds (nur Anzeige/Vorschlag)
             if isinstance(roh_werte, dict):

@@ -146,6 +146,8 @@ jobs:
         run: python tests/offline/test_senf_anzeige.py
       - name: KaiScribe Kompakt – Vorschlag (Senf/IB Lab/Gerüst, ohne Modell), Senf nach Edit, Lämpchen, BI-RADS (Peter 04.12.2026)
         run: python tests/offline/test_kompakt.py
+      - name: Datum der Voruntersuchung + Mammo aus dem Vorbefund (Georg 11.12.2026)
+        run: python tests/offline/test_vorbefund_datum.py
       - name: KaiScribe Kompakt – EXE-Ablauf (Kürzel, vorbefüllt, Prüfzeilen-Schutz, keine Popups, Vollansicht gemerkt)
         run: python tests/offline/test_kompakt_ui.py
       - name: KaiScribe Kompakt am Handy – Web-Ansicht (Testfälle = EXE-Vorbefüllung, TS ≡ PY, Testmodus, kaiscribe-kompakt-handy-n1)

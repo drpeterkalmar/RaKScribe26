@@ -184,7 +184,12 @@ class Dienst:
                     if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         kette = ((self._json_tag(tag, "kette.json") or {}).get("faelle") or {}).get(fid) or {}
         leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
-        erg = BK.fassung(quelle).befund(diktat, leist, kette.get("ibl") or None, antworten)
+        # kaiscribe-vorbefund-datum-mammo-n1: Vorbefund des Falls (haus.json, nur VM) → Datum der Voruntersuchung / Mammo
+        haus = next((r for r in ((self._json_tag(tag, "haus.json") or {}).get("faelle") or [])
+                     if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+        vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
+        erg = BK.fassung(quelle).befund(diktat, leist, kette.get("ibl") or None, antworten, vorbefund=vb,
+                                        kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""))
         erg["fassung"] = fassung
         if erg.get("fertig"):
             namen, geb = [x for x in roh.get("namen") or [] if x], roh.get("geb")

@@ -622,16 +622,22 @@ def _datum_kurz(iso):
     return f"{m.group(3)}.{m.group(2)}.{m.group(1)}" if m else str(iso or "")
 
 
-def _pipeline_kontext(cas=None, ibl=None):
+def _pipeline_kontext(cas=None, ibl=None, auftrag=None):
     """Kontext für pipeline.befund_aus_diktat — bei jedem Lauf neu (Prompt kann im Editor geändert werden).
     v3.12.0: cas = CAS-Leistungen des offenen Auftrags (cas_vorlagen.CasHinweis) oder None (= wie bisher).
-    v3.13.0: ibl = IB-Lab-Bausteine des offenen Auftrags (ibl_bausteine.IblKontext) oder None (= wie bisher)."""
+    v3.13.0: ibl = IB-Lab-Bausteine des offenen Auftrags (ibl_bausteine.IblKontext) oder None (= wie bisher).
+    kaiscribe-vorbefund-datum-mammo-n1: auftrag = offener CAS-Auftrag → Vorbefund (Datum der Voruntersuchung, Mammo-
+    Übernahme außer kp) und Leistungen; None = wie bisher. Der Vorbefund geht nie an die KI (voruntersuchung.py, nach der KI)."""
+    vb = auftrag.vorbefund() if auftrag is not None and hasattr(auftrag, "vorbefund") else None
+    kz = str(getattr(auftrag, "benutzer", "") or "").strip().lower()
     return _pl.Kontext(templates=RADIOLOGY_TEMPLATES, display_names=DISPLAY_NAMES, prompt=INITIAL_PROMPT_CONTENT,
                        llm=lambda p: _llm_aufruf(p), misheard=apply_misheard, hinweise=MISHEARD_HINTS,
                        hint_pruefung=misheard_hint_zeilen,
                        beispiele=_rag_beispiele, log=print, ausnahme_log=log_exception,
                        korrektur=_korrektur,
-                       cas=cas, ibl=ibl)
+                       cas=cas, ibl=ibl, vorbefund=vb,
+                       leistungen=list(getattr(auftrag, "leistungen", None) or []) if auftrag is not None else None,
+                       vorbefund_mammo=kz != "kp")
 
 
 # v3.4.0 (Peter 07.10.): Schalter „Nur Text“ — Einstellung überlebt Neustart und Update (%APPDATA%\\KaiScribe)
@@ -3593,7 +3599,7 @@ class RaKScribeApp(ctk.CTk):
 
         def lauf():
             try:
-                erg = _pl.befund_umbauen(aktuell, stand, _pipeline_kontext(cas, ibl))
+                erg = _pl.befund_umbauen(aktuell, stand, _pipeline_kontext(cas, ibl, getattr(self, "_cas", None)))
             except Exception as e:
                 log_exception("[BEFUNDFELD] Restructure")
                 msg = GEMINI_401_TEXT if ("401" in str(e) or "Unauthorized" in str(e)) else f"Restructure fehlgeschlagen:\n{e}"
@@ -3813,7 +3819,7 @@ class RaKScribeApp(ctk.CTk):
             stt_roh = self.final_transcript  # v3.18.4: STT-Rohtext dieses Laufs (Nachvollziehbarkeit, nur CAS-Merkdatei)
             cas = self._cas_hinweis_fuer_lauf()  # v3.12.0: CAS-Leistungen als Vorrang-Hinweis (None = wie bisher)
             ibl = self._ibl_fuer_lauf()  # v3.13.0: IB-Lab-Bausteine, nach der KI wörtlich eingesetzt (None = wie bisher)
-            erg = _pl.befund_aus_diktat(self.final_transcript, _pipeline_kontext(cas, ibl), beim_start=lambda: self._ui(gen, lambda: (
+            erg = _pl.befund_aus_diktat(self.final_transcript, _pipeline_kontext(cas, ibl, getattr(self, "_cas", None)), beim_start=lambda: self._ui(gen, lambda: (
                 self.result_text.delete("1.0", "end"),
                 self.result_text.insert("1.0", "... Befund wird geladen ...")
             )))

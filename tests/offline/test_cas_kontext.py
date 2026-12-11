@@ -297,10 +297,25 @@ check("F9 → Gerüst wieder vorab", app._nur_geruest() and app.result_text.text
 alle = "\n".join(LLM_PROMPTS)
 check("kein Prompt enthält Vorbefund, Zuweiser oder Info", LLM_PROMPTS and "VORBEFUND-GEHEIMTEXT" not in alle
       and "Max Zuweiser" not in alle and "Sturz" not in alle, len(LLM_PROMPTS))
-for name in ("pipeline.py", "gemini.py", "cas_vorlagen.py", "korrektur.py"):
+for name in ("gemini.py", "cas_vorlagen.py", "korrektur.py"):
     text = (ROOT / "source_code" / name).read_text(encoding="utf-8").lower()
     check(f"{name} kennt den Kontext nicht (kein „vorbefund“/„kontext_lesen“/„zuweiser“)",
           "vorbefund" not in text and "kontext_lesen" not in text and "zuweiser" not in text)
+# kaiscribe-vorbefund-datum-mammo-n1 (Georg 11.12.2026): pipeline.py setzt das Datum der Voruntersuchung bzw. den Mammo-
+# Vorbefund NACH der KI ein (_vorbefund → voruntersuchung.py). Vorher (Prompt, KI-Aufruf) darf nichts den Vorbefund sehen.
+import ast  # noqa: E402
+_pl_text = (ROOT / "source_code" / "pipeline.py").read_text(encoding="utf-8")
+_pl_baum = ast.parse(_pl_text)
+_vor_ki = {"gen_prompt", "befund_fuer_segment", "_befund_fuer_segment", "_cas_block", "_ibl_block", "cas_wahlen",
+           "_grundregeln", "_kombi_ein_titel", "nur_text_aus_diktat"}
+for fn in [n for n in ast.walk(_pl_baum) if isinstance(n, ast.FunctionDef) and n.name in _vor_ki]:
+    src = (ast.get_source_segment(_pl_text, fn) or "").lower()
+    check(f"pipeline.{fn.name} (vor/bei der KI) kennt den Vorbefund nicht", "vorbefund" not in src
+          and "voruntersuchung" not in src)
+check("pipeline.py kennt Zuweiser/Info-Kontext nicht", "kontext_lesen" not in _pl_text.lower()
+      and "zuweiser" not in _pl_text.lower())
+check("Vorbefund nur über _vorbefund (nach ibl_anwenden, vor den Wächtern)",
+      "_vorbefund(ibl_anwenden(" in _pl_text.replace("\n", "").replace(" ", ""))
 
 print("FEHLER:", fails)
 sys.exit(1 if fails else 0)

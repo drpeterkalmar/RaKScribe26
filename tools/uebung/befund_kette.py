@@ -126,7 +126,7 @@ class Fassung:
             return []
         return self.mh.hint_pruefzeilen(text, self.mh_daten)
 
-    def kontext(self, leistungen, ibl_liste, llm):
+    def kontext(self, leistungen, ibl_liste, llm, vorbefund=None, kuerzel=""):
         """pipeline.Kontext wie RaKScribe._pipeline_kontext(cas=_cas_hinweis_fuer_lauf(), ibl=_ibl_fuer_lauf())."""
         cas = None
         if leistungen:
@@ -142,9 +142,17 @@ class Fassung:
                       misheard=self._misheard, hinweise=self.mh_hinweise, log=lambda *a, **k: None, cas=cas, ibl=ik)
         if "hint_pruefung" in getattr(self.pl.Kontext, "__dataclass_fields__", {}):
             felder["hint_pruefung"] = self._hint
+        # kaiscribe-vorbefund-datum-mammo-n1: Vorbefund wie die Brücke (Datum, Kürzel, Text) – nur Fassungen, die ihn kennen
+        if "vorbefund" in getattr(self.pl.Kontext, "__dataclass_fields__", {}):
+            vb = dict(vorbefund) if isinstance(vorbefund, dict) and str(vorbefund.get("text") or "").strip() else None
+            if vb is not None and not vb.get("untersuchung"):
+                vb["untersuchung"] = next((str(l.get("text") or "") for l in leistungen or []
+                                           if vb.get("kurz") and l.get("kurz") == vb.get("kurz")), "")
+            felder.update(vorbefund=vb, leistungen=list(leistungen or []),
+                          vorbefund_mammo=str(kuerzel or "").strip().lower() != "kp")
         return self.pl.Kontext(**felder)
 
-    def befund(self, diktat, leistungen=None, ibl_liste=None, antworten=None):
+    def befund(self, diktat, leistungen=None, ibl_liste=None, antworten=None, vorbefund=None, kuerzel=""):
         """Diktat → {fertig: False, prompts: [{id, prompt}], system} (Modell-Antworten fehlen) bzw.
         {fertig: True, report, hinweise, vorlagen, ohne_ki, fehler} (Ergebnis der EXE-Kette)."""
         antworten = antworten or {}
@@ -163,7 +171,7 @@ class Fassung:
             raise Ausstehend()
 
         with self._eingesetzt():
-            ctx = self.kontext(leistungen, ibl_liste, llm)
+            ctx = self.kontext(leistungen, ibl_liste, llm, vorbefund, kuerzel)
             try:
                 erg = self.pl.befund_aus_diktat(diktat, ctx)
             except Ausstehend:

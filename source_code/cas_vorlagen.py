@@ -819,6 +819,9 @@ def hinweise(segmente, wahlen, cas, templates):
             # kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026, RH9): gleiche Region, andere Untersuchungsart
             # (Schulter Röntgen diktiert, Schulter-Sono nicht) ist NICHT diktiert → Prüfzeile statt still geschluckt
             art_gleich = _art_passt(l, w.vorlage, templates)
+            if _sono_im_befund(l, w.vorlage, seg):
+                diktiert = True          # Georg 11.12.2026 (Übung RH1): Mammo-Befund mit diktierter Sonographie
+                break
             if w.leistung is l or (l.vorlage and w.vorlage == l.vorlage) or \
                     (l.regionen & regionen(vorlagen_text(w.vorlage, templates)) and art_gleich):
                 diktiert = True
@@ -844,6 +847,16 @@ def hinweise(segmente, wahlen, cas, templates):
 
 
 _ARTEN = ("Sono", "Röntgen", "CT", "MR")
+
+
+# Vorlage, deren Befund eine zweite Untersuchung als eigenen Absatz enthält (Mammographie: „Sonographie: …“) – diktiert
+# der Abschnitt diese Untersuchung, ist die Leistung erledigt (seit 3.35.8 sonst „Mammasonographie … nicht diktiert“).
+_SONO_IM_BEFUND = {"mammographie_beidseits": "mammasonographie_beidseits"}
+_SONO_WORT = re.compile(r"\b(?:sono\w*|ultraschall\w*|mammasono\w*)", re.I)
+
+
+def _sono_im_befund(l, vorlage, seg):
+    return bool(l.vorlage and _SONO_IM_BEFUND.get(vorlage) == l.vorlage and _SONO_WORT.search(seg or ""))
 
 
 def _art_passt(l, vorlage, templates):

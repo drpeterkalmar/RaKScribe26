@@ -2482,6 +2482,50 @@
     ]
    },
    "notiz": "Nur EXE-Kette (die Übung rechnet seit kaiscribe-uebung-cas-leistungen-n1 mit ihr); Test tests/offline/test_uebung_befund_kette.py"
+  },
+  {
+   "id": "vorbefund-datum",
+   "titel": "Diktierte Voruntersuchung OHNE Datum („im Vergleich zur Voruntersuchung …“, „unverändert zur Voraufnahme“) → Datum der passenden Voruntersuchung (gleiche CAS-Leistung, Mammo↔Mammo, Seite) einsetzen; diktiertes Datum gilt immer; kein eindeutiger Treffer → nichts raten, rote Prüfzeile „Datum der Voruntersuchung bitte prüfen“; je Abschnitt",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH1, Tag 09.12., Mammo-Screening + US: „wenn ich sage im vergleich zur Voruntersuchung befundänderung sollst das Datum der Voruntersuchung korrekt eintragen … Bei der Mamma kannst du dann den Vorbefund übernehmen und jene Teile ändern die diktiert wurden“, kaiscribe-vorbefund-datum-mammo-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/voruntersuchung.py": [
+     "PRUEF_DATUM = \"Datum der Voruntersuchung bitte prüfen\"",
+     "def datum_einsetzen(report, raw, vb, leistungen, vorlagen, templates, log=None):"
+    ],
+    "source_code/pipeline.py": [
+     "def _vorbefund(erg, ctx, mammo=True):"
+    ]
+   },
+   "notiz": "Deterministisch nach der KI (der Vorbefund geht nie an die KI). EXE (rg + kp) und Übung (dieselbe Kette). Test tests/offline/test_vorbefund_datum.py"
+  },
+  {
+   "id": "vorbefund-mammo-uebernahme",
+   "titel": "Mammographie (nicht kp – Peters Mammo-Maske bleibt): unauffälliger Mammo-Vorbefund (BI-RADS 1/2, Brief = Doppelbefundung) ist der Ausgangstext; je Feld nicht diktiert → Vorbefund wörtlich (altes Vergleichsdatum → Datum des Vorbefunds), „unverändert“ → Vergleichssatz, diktiert → Diktat; ACR/BI-RADS diktiert gilt, sonst aus dem Vorbefund mit „bitte prüfen“; ohne Gruß/Unterschrift/Befunder/Sprachzeilen; Kontrollsatz des Vorbefunds bleibt, wenn BI-RADS gleich und nichts anderes diktiert; Vorbefund BI-RADS ≥3/0/unklar → keine Übernahme + Prüfzeile; Übernahme immer mit Prüfzeile „… übernommen – bitte prüfen“",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH1, Tag 09.12., Mammo-Screening + US: „wenn ich sage im vergleich zur Voruntersuchung befundänderung sollst das Datum der Voruntersuchung korrekt eintragen … Bei der Mamma kannst du dann den Vorbefund übernehmen und jene Teile ändern die diktiert wurden“, kaiscribe-vorbefund-datum-mammo-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/voruntersuchung.py": [
+     "def mammo_uebernehmen(report, raw, vb, leistungen, vorlagen, templates, definition=None, log=None):",
+     "\" – nicht übernommen, bitte prüfen\""
+    ]
+   },
+   "notiz": "Nutzt maske.zerlegen/vorschlag_mit_datum/vergleich (dieselben Regeln wie die Maske). Senf/Vara kennt die Befundkette nicht – die Ausnahmen „auffälliger Senf“/„Vara ≥ 76“ gelten weiter nur in Kompakt (kp). Test tests/offline/test_vorbefund_datum.py"
+  },
+  {
+   "id": "mammo-sono-im-befund",
+   "titel": "CAS: Mammographie-Befund mit diktierter Sonographie erledigt die Leistung Mammasonographie (kein „… bestellt, aber nicht diktiert“); ohne Sono im Diktat weiter Prüfzeile",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH1, Tag 09.12., Mammo-Screening + US: „wenn ich sage im vergleich zur Voruntersuchung befundänderung sollst das Datum der Voruntersuchung korrekt eintragen … Bei der Mamma kannst du dann den Vorbefund übernehmen und jene Teile ändern die diktiert wurden“, kaiscribe-vorbefund-datum-mammo-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/cas_vorlagen.py": [
+     "_SONO_IM_BEFUND = {\"mammographie_beidseits\": \"mammasonographie_beidseits\"}"
+    ]
+   },
+   "notiz": "Folge von cas-andere-art-nicht-diktiert (3.35.8): Mammo-Vorlage ist Röntgen, Mammasono Sono."
   }
  ]
 }

@@ -23,6 +23,7 @@ import ibl_bausteine as iblb
 import llm_anbieter as la
 import normalbypass as nb
 import protokoll
+import voruntersuchung as vbf
 
 ORDI_BAUSTEINE = bs.laden()  # v3.3 (Peter 06.10.): gebündelt, keine Extradatei
 
@@ -71,6 +72,11 @@ class Kontext:
     ibl: Optional[iblb.IblKontext] = None         # v3.13.0: IB-Lab-Bausteine des Auftrags (nach der KI einsetzen); None = wie bisher
     umbau: str = ""                               # 3.19.16 Restructure: <umbau>-Hinweis (befundfeld.umbau_block); "" = wie bisher
     umbau_weg: tuple = ()                         # 3.19.16 Restructure: vorher gestrichene Normalsätze (vor den Wächtern raus)
+    # kaiscribe-vorbefund-datum-mammo-n1 (Georg 11.12.2026): Vorbefund der Brücke {nr, datum, untersuchung, text, …} und
+    # die CAS-Leistungen im Brücken-Format → Datum der Voruntersuchung / Mammo aus dem Vorbefund (nach der KI, nie an sie)
+    vorbefund: Optional[dict] = None
+    leistungen: Optional[list] = None
+    vorbefund_mammo: bool = True                  # Mammo-Übernahme (Teil 2) – aus für kp (Peters Mammo-Maske)
 
 
 @dataclass
@@ -556,6 +562,26 @@ def _platzhalter(erg, ctx):
     return erg
 
 
+def _vorbefund(erg, ctx, mammo=True):
+    """kaiscribe-vorbefund-datum-mammo-n1 (Georg 11.12.2026): „im Vergleich zur Voruntersuchung …“ ohne Datum → Datum der
+    passenden Voruntersuchung (sonst rote Prüfzeile); Mammographie (nicht kp): unauffälliger Vorbefund als Ausgangstext,
+    nur Diktiertes ersetzt, immer „bitte prüfen“. Deterministisch nach der KI (voruntersuchung.py). Ohne Bezug bit-gleich."""
+    if not erg.report or erg.fehler:
+        return erg
+    vb = getattr(ctx, "vorbefund", None)
+    try:
+        erg.report, zeilen = vbf.anwenden(erg.report, erg.raw, vb, getattr(ctx, "leistungen", None) or [], erg.vorlagen,
+                                          ctx.templates, mammo=mammo and getattr(ctx, "vorbefund_mammo", True),
+                                          log=ctx.log)
+    except Exception:   # noqa: BLE001 — nie ein Befund verloren wegen des Datums
+        if ctx.ausnahme_log:
+            ctx.ausnahme_log("Vorbefund-Datum")
+        return erg
+    if zeilen:
+        erg.cas_hinweise = list(erg.cas_hinweise or []) + [h for h in zeilen if h not in (erg.cas_hinweise or [])]
+    return erg
+
+
 def _rho_dexa(ctx):
     """kaiscribe-rho-regel-becken-n1: DEXA-Auskunft für die Rho-Regel. KaiScribe kennt die DEXA der letzten 2 Jahre nicht –
     eine DEXA-Leistung im selben CAS-Auftrag sperrt („gesperrt“), sonst gilt das diktierte „Rho“ als Arzt-Auskunft („frei“)."""
@@ -630,8 +656,9 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
             teil = befund_fuer_segment(segmente[0] if segmente else raw, ctx, wahlen[0] if wahlen else None)
         except la.OhneKi as e:
             return _ohne_ki(raw, e, segmente, cas_hinweise, vorlagen, ctx)
-        return _pruefen(_schluss(_osteopen(ibl_anwenden(Ergebnis(raw=raw, report=br.teile_zusammenlegen(teil, raw)[0],
-            segmente=segmente, cas_hinweise=cas_hinweise, vorlagen=vorlagen), ctx), ctx), ctx), ctx)
+        return _pruefen(_schluss(_osteopen(_vorbefund(ibl_anwenden(Ergebnis(raw=raw,
+            report=br.teile_zusammenlegen(teil, raw)[0], segmente=segmente, cas_hinweise=cas_hinweise,
+            vorlagen=vorlagen), ctx), ctx), ctx), ctx), ctx)
     ctx.log(f"[MULTI] {len(segmente)} Regionen")
     with ThreadPoolExecutor(max_workers=len(segmente)) as ex:
         futures = [ex.submit(befund_fuer_segment, seg, ctx, w) for seg, w in zip(segmente, wahlen)]
@@ -653,9 +680,10 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
         if zus:
             ctx.log("[MULTI] " + " · ".join(zus))
     report = br.rho_ans_ende(report)   # kaiscribe-georg-2011-n1 (Georg 20.11., Punkt 19): Rho-Befund immer am Schluss
-    return _pruefen(_schluss(_osteopen(ibl_anwenden(Ergebnis(raw=raw, report=report, fehler=fehler, ausnahmen=ausnahmen,
-                                                             segmente=segmente, cas_hinweise=cas_hinweise,
-                                                             vorlagen=vorlagen), ctx), ctx), ctx), ctx)
+    return _pruefen(_schluss(_osteopen(_vorbefund(ibl_anwenden(Ergebnis(raw=raw, report=report, fehler=fehler,
+                                                                        ausnahmen=ausnahmen, segmente=segmente,
+                                                                        cas_hinweise=cas_hinweise, vorlagen=vorlagen),
+                                                               ctx), ctx), ctx), ctx), ctx)
 
 
 def nur_text_aus_diktat(diktat, ctx):
@@ -712,7 +740,10 @@ def befund_umbauen(aktuell, stand, ctx):
     if len(teile) == len(titel):
         report = bf.titel_uebernehmen(report, titel)
     erg = _osteopen(ibl_anwenden(Ergebnis(raw=text, report=report, segmente=segmente), ctx), ctx, " ".join(vor))
-    hinweise = []
+    # kaiscribe-vorbefund-datum-mammo-n1: auch im Restructure das Datum der Voruntersuchung (nur Teil 1, keine Übernahme)
+    vb_zeilen = _vorbefund(Ergebnis(raw=" ".join(vor) if vor else text, report=erg.report, vorlagen=[]), ctx, mammo=False)
+    erg.report = vb_zeilen.report
+    hinweise = list(vb_zeilen.cas_hinweise or [])
     fehlt = bf.fehlende(vor, erg.report)
     for s in fehlt:               # Peters Angabe ging verloren → wörtlich zurück, rot zum Prüfen
         erg.report = bf.ergaenzen(erg.report, s)[0]
