@@ -50,3 +50,26 @@ KaiScribe 3.35.7 ist eingespielt (Do 10.12., 22:34, Büro-PC; die anderen PCs st
 Diktiertes „HWS“ gibt jetzt wieder den Titel „Halswirbelsäule in 2 Ebenen“, wie bei LWS und BWS.
 Testpatient grün: 3 von 3 Läufen mit Langform, ohne KI (Normalbefund) und mit KI. Alles storniert, nichts vidiert.
 Live-Beleg am echten Befund folgt Freitag ab 12:00.
+
+## Nachtrag Live-Beleg (Fr 11.12.2026 12:02–12:05, nur lesen, Job kaiscribe-hws-titel-langform-n1-kontrolle)
+- Alle 4 PCs laufen mit 3.35.7 (Lebenszeichen 12:04): CASWS08, CASWS10, CASWS14, RAKCLIENT04. X:\KaiScribe\Programm\KaiScribe.exe
+  = 57 044 172 B, SHA babd5562c882.
+- **Kein Live-Fall:** In `\\casmed\speech$\diktate` gibt es am 11.12. keine `.rakscribe.txt`. Die jüngste ist vom 10.12. 22:08, also
+  vor dem Tausch (Gast-Abnahme), und hat die Titelzeile `## Halswirbelsäule in 2 Ebenen`. Vortage: 1–4 Ablagen je Tag.
+- Wirbelsäulen-Fälle 11.12. laut DB (nur SELECT): 15, davon 4 mit HWS-Leistung (RH008, RH024, RH063, RH076). 13 Fälle haben Status U
+  und noch kein Diktat. 2 (RH049, RH079, beide nur LWS) wurden per SpeechMagic von einem anderen Arzt diktiert, ohne KaiScribe-Ablage.
+  RL am 11.12.: 18 Zeilen (nur Wächter-Starts), 0 `[INIT]`, 0 `[KI]`, 0 `[BYPASS]`, 0 Zeilen mit einer der 15 Nummern.
+  Passt zum Befund der SM-Kontrolle von heute: kp/rg haben heute nicht mit KaiScribe diktiert.
+- Gut zu wissen: Die `.rakscribe.txt` enthält nur das Befund-Markdown (Titel/Befund/Ergebnis), kein Diktat und keine Metadaten. Ob „HWS“
+  diktiert wurde, lässt sich daraus nicht ablesen, dafür braucht es RL, `.srr` oder den Verlauf am PC. An CASWS14 erscheint jeder
+  KaiScribe-Prozess doppelt. Das liegt am Entpacken der EXE (Eltern- und Kindprozess), es ist kein Doppelstart.
+- Punkt 4 des Briefs: einmaliger zweiter Versuch `kaiscribe-hws-titel-langform-n1-kontrolle2` ist eingereiht (Ordi, nur lesen, ab Mo 14.12.
+  12:00), Brief `FOLGEJOB-KAISCRIBE-HWS-TITEL-LANGFORM-N1-KONTROLLE2.md`. Gibt es wieder keinen Fall, bleibt es bei der Notiz „kein Fall“.
+  Dann ist die Abnahme am Testpatienten der Beleg.
+- Lese-Auftrag und Antwort: `~/cj/work/kaiscribe-hws-titel-langform-n1-kontrolle/` (k1_auftrag.txt, k1_out.txt).
+
+## Abschluss (Live-Beleg 11.12.)
+Heute gab es noch keinen echten HWS-Befund aus KaiScribe: kp und rg haben bis 12 Uhr nicht damit diktiert (0 Ablagen).
+Alle 4 PCs laufen mit 3.35.7. Die letzte Ablage (Testpatient, gestern) hat den Titel „Halswirbelsäule in 2 Ebenen“.
+Ein zweiter Versuch ist für Montag, 14.12., ab 12 Uhr eingeplant.
+Dein Handgriff: keiner.
