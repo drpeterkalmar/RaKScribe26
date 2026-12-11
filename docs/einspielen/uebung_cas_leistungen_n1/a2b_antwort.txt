@@ -1,0 +1,43 @@
+status=completed
+KaiScribe 3.35.8 ist auf X: getauscht und läuft. Eine Abweichung: Die zweite EXE `X:\RaKScribe\rakscribe26.exe` gibt es nicht, deshalb wurde nur `KaiScribe.exe` getauscht und gesichert.
+
+0. Lage (20:18)
+- Uhrzeit: Fr 11.12. 20:18:02, das Tauschfenster war offen. Kein anderer Mac-Auftrag lief an diesem PC.
+- `kaiscribe_x_tauschen.ps1`: Version 2.1, SHA256 ca2d2aac8e852e7a7948bfd837a736f6381185beeed3839ee2f9cc25d3c71b2a.
+- Neue EXE in `W\v3.35.8`: 57.051.755 Bytes, SHA stimmt mit dem erwarteten Wert überein.
+- `-Schritt lage`: X: hatte babd5562c882. Die letzte Diktat-Ablage war 328 min her, keine Brücke lief.
+- Fenster an diesem PC: PID 9780 „KaiScribe 3.35.7 – Kompakt“.
+- Aufnahme: keine. Die letzte [RECORD]-Zeile ist vom 09.12. 12:31 („Mikrofon geschlossen“).
+- CASSpeech und WINWORD: 0. Es läuft nur CASSpeechMagic, ohne Fenster und seit 05.12. Das ist der Hintergrunddienst, keine Benutzung. Ich habe ihn nicht angefasst.
+
+1. Tausch (gleich der erste Versuch ging, ohne -Trotzdem, Frist 5 min)
+- Schlusszeile wörtlich: `20:19:39 KS_TAUSCH=ok SCHRITT=exe neu=fbd802909ed2 KaiScribe.exe alt=babd5562c882 sicherung=KaiScribe.exe.vor3.35.8-20261211-201908.alt neu_gestartet=True titel='20:19:14 KaiScribe per Autostart-Verknuepfung gestartet KaiScribe 3.35.8 – Kompakt'`
+- Sicherung der alten 3.35.7: `KaiScribe.exe.vor3.35.8-20261211-201908.alt`.
+- Für `rakscribe26.exe` gibt es keine Sicherung. Die Datei fehlt in `X:\RaKScribe`, und dort liegen auch keine `rakscribe26*.alt`. Das Skript nimmt sie nur mit, wenn sie vorhanden ist.
+- Der Eingriff steht in `aenderungen.log`.
+
+2. Nach dem Neustart (geprüft um 20:20)
+- Fenstertitel: PID 86108 „KaiScribe 3.35.8 – Kompakt“.
+- rakscribe.log, 30 neue Zeilen: 0 Treffer für WinError, 10013, Firewall, Netz, Traceback oder Fehler.
+- ESET: kein neuer Dialog. Es gibt nur das unsichtbare Fenster „ESET Proxy“.
+- [INIT] um 20:19:36–37, 20 Zeilen (hier gekürzt, nicht wörtlich): Google Speech geladen und initialisiert [OK], LLM gemini-3.5-flash, Befund-KI anthropic/claude-sonnet-5-5 maskiert mit Frist 45 s, Gemini- und STT-Key geladen, Live-Anzeige über eu-speech (EU), Befund-Prompt 2026-11-24-ac-gelenk-artikel, Fehlhör-Liste 147 Regeln, 144 Vorlagen, Masken mammographie, Lektor claude-opus-5-5 (Schalter fehlt, also aus), Phrasen 292/85. Die vollen Zeilen schicke ich bei Bedarf nach.
+- [SM] wörtlich:
+  `[2026-12-11 20:19:48] [SM] Wachhund (CASWS14/cas): neue KaiScribe-EXE – Wachhund neu gestartet`
+  `[2026-12-11 20:19:52] [SM] Wachhund gestartet (CASWS14/cas, pid 3244; prüft alle 20 s, Grenze 150 s)`
+
+3. Wächter
+- In Sitzung 1 laufen um 20:21 vier --sm-waechter-Prozesse: ein Wächter-Paar (2308/66484) und ein Wachhund-Paar (71240/3244).
+- Der Wächter hat sich um 20:20:18 selbst als Nachfolger neu gestartet.
+- SHA auf X: `X:\KaiScribe\Programm\KaiScribe.exe` = fbd802909ed2…45d1, stimmt mit SHA überein. `X:\RaKScribe\rakscribe26.exe` fehlt.
+- Lebenszeichen (Version, Zustand, Alter):
+
+| PC | Version | Zustand | Alter |
+|---|---|---|---|
+| CASWS14-cas | 3.35.8 | läuft | 1 min |
+| CASWS08-cas | 3.35.7 | beendet | 357 min |
+| CASWS10-cas | 3.35.7 | beendet | 453 min |
+| RAKCLIENT04-plaza | 3.35.7 | beendet | 458 min |
+
+An anderen PCs habe ich nichts geändert.
+
+KS358T=ok TAUSCH=KS_TAUSCH=ok neu=fbd802909ed2 alt=babd5562c882 (nur KaiScribe.exe, rakscribe26.exe fehlt auf X:) TITEL=KaiScribe 3.35.8 – Kompakt NETZFEHLER=0 ESET=nein WAECHTER_PROZESSE=4 SHA_X=ok AUFNAHME_LAEUFT=nein
