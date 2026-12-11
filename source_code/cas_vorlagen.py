@@ -229,13 +229,58 @@ def gws_vorlage(v, text, templates):
     return v
 
 
+# kaiscribe-phlebo-vorlage-n1 (Georg 11.12.2026, Übung 09.12. RH46: „es wurde nur der diktierte Text übernommen und nicht
+# ein Standardbefund eingepflegt“): Die Brücke kennt für die Phlebographie-Leistungen der Praxis keine Vorlage (Zuordnung
+# „?“, weil der Katalog sie als Sono führt) bzw. nur die alte Beinphlebographie. Jede Phlebographie-Leistung der Beine
+# (Leistungstext „Phlebographie …“, nicht obere Extremität) → Aszendierende Pressphlebographie mit der Seite der Leistung:
+# beidseits → „… beider Beine“ (Abschnitte Rechts/Links, Ergebnis je Seite), rechts/links → „… des rechten/linken Beins“.
+# Ohne Seite bleibt die Leistung wie sie ist (die Erkennung aus dem Diktat entscheidet, nie geraten).
+PHLEBO = {"rechts": "aszendierende_pressphlebographie", "links": "aszendierende_pressphlebographie_links",
+          "beidseits": "aszendierende_pressphlebographie_beider_beine"}
+PHLEBO_FAMILIE = set(PHLEBO.values()) | {"beinphlebographie"}
+_PHLEBO_LEISTUNG = re.compile(r"phlebogra|phlebogr\.|venogra", re.I)
+_PHLEBO_OBEN = re.compile(r"obere|\barm|hals|becken|cava", re.I)
+_SEITE_KURZ = re.compile(r"(?<![a-zäöüß])(re|rechts?|li|links?)(?![a-zäöüß])", re.I)
+
+
+def phlebo_vorlage(v, text, seite, templates):
+    """CAS-Vorlage v einer Phlebographie-Leistung der Beine → Pressphlebographie der Seite, sonst v."""
+    t = text or ""
+    if v not in (None, "beinphlebographie") and v not in PHLEBO.values():
+        return v
+    if not _PHLEBO_LEISTUNG.search(t) or _PHLEBO_OBEN.search(t):
+        return v
+    s = seite if seite in PHLEBO else seite_aus_text(t)
+    if not s:
+        m = _SEITE_KURZ.search(t)
+        s = ("rechts" if m.group(1).lower().startswith("re") else "links") if m else None
+    k = PHLEBO.get(s)
+    return k if k in templates else v
+
+
+def phlebo_block(key):
+    """<phlebographie> für den Gen-Prompt – nur bei den Pressphlebographie-Vorlagen (sonst bleibt der Prompt bit-gleich)."""
+    bds = key == PHLEBO["beidseits"]
+    return ("<phlebographie>\n"
+            "Grundstruktur = Vorlage. Technik-Satz: diktierte Kontrastmittelmenge bzw. diktiertes Präparat ersetzen den "
+            "Standard (50 ml, nach Öffnen der Staubinde 50 ml); ohne Diktat bleibt der Standard; kein Präparat nennen, das "
+            "nicht diktiert wurde („Kontrastmittel“). Jede diktierte Pathologie ersetzt genau den betroffenen Normalsatz "
+            "(z. B. Saphena-Satz bei Stammvarikose, Unterschenkelvenen-Satz bei Thrombose); mehrere Pathologien alle "
+            "einfügen; Stadium/Grad/Höhe nur wenn diktiert. "
+            + ("BEIDE BEINE: Abschnitte „Rechts:“ und „Links:“ wie in der Vorlage; eine Pathologie steht nur bei ihrer Seite, "
+               "die andere Seite behält ihre Normalsätze. Ergebnis je Seite als nummerierte Punkte mit Seite "
+               "(„Unauffälliger Befund rechts.“ für eine unauffällige Seite)."
+               if bds else "Seite wie in der Überschrift der Vorlage.")
+            + "\n</phlebographie>")
+
+
 def leistung_vorlage(l, templates):
     """Vorlage einer CAS-Leistung (dict der Brücke) wie in CasHinweis (Zusatz „Patella axial“, GWS seitlich) – ohne
     Funktions-Teilung; für das IB-Lab-Gerüst."""
     v = l.get("vorlage")
     if v is not None and v not in templates:
         v = None
-    return zusatz_vorlage(v, l.get("text") or "", templates)
+    return phlebo_vorlage(zusatz_vorlage(v, l.get("text") or "", templates), l.get("text") or "", l.get("seite"), templates)
 
 
 # kaiscribe-funktion-n1 (RH 97, Peter 17.11.2026: „KaiScribe hat Funktion vergessen“): Die Brücke ordnet „HWS ap u. seitl.
@@ -368,7 +413,7 @@ class CasHinweis:
             if v is not None and v not in templates:
                 v = None                     # Key aus einer neueren Zuordnung, den diese RaKScribe nicht kennt
             text = d.get("text") or ""
-            v = zusatz_vorlage(v, text, templates)
+            v = phlebo_vorlage(zusatz_vorlage(v, text, templates), text, d.get("seite"), templates)
             fr = funktion_region(text, v, templates)
             if fr:                           # kaiscribe-funktion-n1: Grund-Untersuchung + Funktionsaufnahmen
                 grund, funk = FUNKTION_VORLAGEN[fr]
@@ -436,6 +481,10 @@ def abgleich(key, text, cas, templates):
     for l in cas.alle:   # kaiscribe-funktion-n1: Diktat „HWS …“ ↔ nur „Funktionsaufnahmen HWS“ laut CAS → Funktions-Vorlage
         if l.funktion_grund and l.funktion_grund == key:
             return l, l.vorlage
+    if key in PHLEBO_FAMILIE:   # kaiscribe-phlebo-vorlage-n1: Seite (Vorlage) der Phlebographie gibt die CAS-Leistung vor
+        for l in cas.alle:
+            if l.vorlage in PHLEBO.values():
+                return l, l.vorlage
     if key in WS_TEILE:  # kaiscribe-gws-seitlich-vorlage-n1: GWS mit Seitaufnahmen laut CAS – Diktat GWS/HWS/LWS … → Gesamt
         for l in cas.alle:
             if l.gws_seitlich:

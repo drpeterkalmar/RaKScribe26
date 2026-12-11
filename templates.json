@@ -679,8 +679,18 @@
   },
   "aszendierende_pressphlebographie": {
     "display_name": "Aszendierende Pressphlebographie des rechten Beins",
-    "body": "Aszendierende Pressphlebographie des rechten Beins\n\nAnlegen einer Staubinde in Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Iomeron. Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar.",
+    "body": "Aszendierende Pressphlebographie des rechten Beins\n\nAnlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml über das oberflächliche Venensystem.\nDie tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar.",
     "ergebnis": "Unauffälliger Befund."
+  },
+  "aszendierende_pressphlebographie_links": {
+    "display_name": "Aszendierende Pressphlebographie des linken Beins",
+    "body": "Aszendierende Pressphlebographie des linken Beins\n\nAnlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml über das oberflächliche Venensystem.\nDie tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar.",
+    "ergebnis": "Unauffälliger Befund."
+  },
+  "aszendierende_pressphlebographie_beider_beine": {
+    "display_name": "Aszendierende Pressphlebographie beider Beine",
+    "body": "Aszendierende Pressphlebographie beider Beine\n\nAnlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel je Bein. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml je Bein über das oberflächliche Venensystem.\nRechts: Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar.\nLinks: Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar.",
+    "ergebnis": "Unauffälliger Befund rechts.\nUnauffälliger Befund links."
   },
   "sonografie_bauchdecke": {
     "display_name": "Sonographie der Bauchdecke",

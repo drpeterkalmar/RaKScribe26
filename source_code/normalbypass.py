@@ -39,6 +39,7 @@ SYNONYME = {
     "unterschenkel", "oberschenkel", "unterarm", "oberarm", "venen", "beinvenen", "halsgefäße", "carotis",
     "carotiden", "duplex", "rippen", "sternum", "kreuzbein", "steißbein", "calcaneus", "ferse", "kahnbein",
     "skaphoid", "scaphoid", "orbita", "orbitae", "jochbein", "jochbogen", "nasenbein", "kiefer", "opg",
+    "phlebographie", "phlebografie", "phlebo", "beine", "bein",  # kaiscribe-phlebo-vorlage-n1
 }
 WORTTEILE = {"röntgen", "roentgen", "aufnahme", "aufnahmen", "sonographie", "sonografie", "sono", "schall",
              "ultraschall", "gelenk", "gelenks", "gelenke", "bild", "untersuchung"}

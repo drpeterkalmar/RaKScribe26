@@ -2526,6 +2526,47 @@
     ]
    },
    "notiz": "Folge von cas-andere-art-nicht-diktiert (3.35.8): Mammo-Vorlage ist Röntgen, Mammasono Sono."
+  },
+  {
+   "id": "phlebo-vorlage-cas",
+   "titel": "CAS-Leistung Phlebographie (bds./re./li., auch alte „unt. Extrem.“) → Aszendierende Pressphlebographie beider Beine / des rechten / des linken Beins (Seite aus CAS); beide Beine mit Abschnitten „Rechts:“/„Links:“ und Ergebnis je Seite nummeriert; obere Extremität bzw. ohne Seite unverändert",
+   "quelle": "Georg Riegler 11.12.2026 (Übung Tag 09.12. RH46: „Gibt es für die Phlebographie schon einen Standardbefund?“; KM: „50ml und nach öffnen 50ml je bein. Wenn was anderes diktiert wird immer ändern.“, kaiscribe-phlebo-vorlage-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/cas_vorlagen.py": [
+     "def phlebo_vorlage(v, text, seite, templates):",
+     "def phlebo_block(key):"
+    ],
+    "source_code/detect.py": [
+     "def phlebo_seite(text_lower):"
+    ],
+    "web_app/src/detect.ts": [
+     "export function phleboSeite(textLower: string): string {"
+    ],
+    "templates.json": [
+     "\"aszendierende_pressphlebographie_beider_beine\": {",
+     "\"aszendierende_pressphlebographie_links\": {"
+    ]
+   },
+   "notiz": "Test tests/offline/test_phlebo_vorlage.py (EXE-Kette); Erkennung EXE = Web über vorlagen_erreichbar_test"
+  },
+  {
+   "id": "phlebo-km-standard",
+   "titel": "Phlebographie-Kontrastmittel: Standard „Applikation von 50 ml Kontrastmittel. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml über das oberflächliche Venensystem.“ (bds.: „je Bein“); diktierte Menge/Präparat ersetzt den Standard IMMER; Präparat nur wenn diktiert (sonst „Kontrastmittel“); keine Prüfzeile „KM-Menge bitte prüfen“, wenn nichts diktiert ist",
+   "quelle": "Georg Riegler 11.12.2026 (Übung Tag 09.12. RH46: „Gibt es für die Phlebographie schon einen Standardbefund?“; KM: „50ml und nach öffnen 50ml je bein. Wenn was anderes diktiert wird immer ändern.“, kaiscribe-phlebo-vorlage-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "templates.json": [
+     "Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml über das oberflächliche Venensystem.",
+     "Applikation von 50 ml Kontrastmittel je Bein. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml je Bein über das oberflächliche Venensystem."
+    ],
+    "source_code/befund_regeln.py": [
+     "def phlebo_km(report, diktat):"
+    ]
+   },
+   "notiz": "Nur EXE-Kette (Übung rechnet seit 3.35.8 mit ihr); ersetzt den Brief-Punkt „rote Prüfzeile Kontrastmittelmenge“ (Georg 11.12.2026 17:47)"
   }
  ]
 }

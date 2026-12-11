@@ -70,6 +70,24 @@ def humeruskopf_schulter(text_lower):
     return "schulter" in text_lower and "oberarm" not in text_lower and not _HUMERUS_SCHAFT.search(text_lower)
 
 
+# kaiscribe-phlebo-vorlage-n1 (Georg 11.12.2026): Pressphlebographie je Seite – beide Beine / linkes Bein / sonst rechts
+PHLEBO_RECHTS = "aszendierende_pressphlebographie"
+PHLEBO_LINKS = "aszendierende_pressphlebographie_links"
+PHLEBO_BDS = "aszendierende_pressphlebographie_beider_beine"
+
+
+def phlebo_seite(text_lower):
+    """Pressphlebographie-Vorlage nach der Seite im (kleingeschriebenen) Diktat (Sync: detect.ts phleboSeite)."""
+    if re.search(r"beide[rn]? beine|beidseit|(?<![a-zäöüß])bds(?![a-zäöüß])", text_lower):
+        return PHLEBO_BDS
+    if re.search(r"linke[ns]? bein", text_lower):
+        return PHLEBO_LINKS
+    if re.search(r"rechte[ns]? bein", text_lower):
+        return PHLEBO_RECHTS
+    m = re.search(r"(?<![a-zäöüß])(links|rechts)(?![a-zäöüß])", text_lower)   # erste genannte Seite
+    return PHLEBO_LINKS if m and m.group(1) == "links" else PHLEBO_RECHTS
+
+
 def detect_template(text, templates):
     """Untersuchungstyp (Vorlagen-Key) eines Diktat-Abschnitts – nie die DEXA-Vorlage (siehe DEXA_WORTE)."""
     key = _detect_template(text, templates)
@@ -310,7 +328,8 @@ def _detect_template(text, templates):
         return "intravenöses_urogramm"
     if "phlebographie" in text_lower or "phlebo" in text_lower:
         if any(x in text_lower for x in ["press", "aszendier", "aufsteigend"]):
-            return "aszendierende_pressphlebographie"
+            # kaiscribe-phlebo-vorlage-n1 (Georg 11.12.2026): Vorlage je Seite (rechts = bisheriger Key)
+            return phlebo_seite(text_lower)
         return "beinphlebographie"
     if "hsg" in text_lower or "hysterosalpingographie" in text_lower:
         return "hysterosalpingographie"

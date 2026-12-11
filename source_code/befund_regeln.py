@@ -3262,3 +3262,49 @@ def unklare_begriffe(report, templates=None, daten=None):
         if rest.strip() and not _NUM_RE.fullmatch(rest + " "):
             out.append(rest)
     return (ergebnis_lueckenlos("\n".join(out)) if weg else report), zeilen
+
+
+# ── kaiscribe-phlebo-vorlage-n1: Kontrastmittel der Pressphlebographie (Georg 11.12.2026) ─────────────────────────────
+# Georg wörtlich: „50ml und nach öffnen 50ml je bein. Wenn was anderes diktiert wird immer ändern.“ Präparat nur, wenn
+# diktiert (sonst „Kontrastmittel“, nie Iomeron/Optiray erfinden). Nach der KI deterministisch (nur EXE-Kette; die
+# Vorlagen tragen den Standardsatz): 1. diktierte Menge → erste Applikation, 2. diktierte Menge → nach Öffnen der Staubinde
+# („zweimal 60 ml“ = beide); diktiertes Präparat ersetzt „Kontrastmittel“, ein nicht diktiertes Präparat → „Kontrastmittel“.
+KM_PRAEPARATE = ("Iomeron", "Imeron", "Optiray", "Ultravist", "Omnipaque", "Visipaque", "Xenetix", "Solutrast",
+                 "Telebrix", "Accupaque", "Imagopaque")
+_KM_PRAEP_RE = re.compile(r"(?<![a-zäöüß])(" + "|".join(KM_PRAEPARATE) + r")(?![a-zäöüß])", re.I)
+_KM_ML = re.compile(r"(?<![\d,.])(\d{1,3})\s*(?:ml|milliliter)(?![a-zäöüß])", re.I)
+_KM_ZWEIMAL = re.compile(r"(?:zweimal|2\s*(?:x|×|mal))\s*(\d{1,3})\s*(?:ml|milliliter)(?![a-zäöüß])", re.I)
+_KM_ERSTE = re.compile(r"(Fußrückenvene sowie Applikation von )(\d{1,3})( ml )(Kontrastmittel|[A-ZÄÖÜ][a-zäöüß]+)")
+_KM_ZWEITE = re.compile(r"(neuerliche Applikation von )(\d{1,3})( ml)")
+
+
+def phlebo_km(report, diktat):
+    """Pressphlebographie: KM-Menge/Präparat laut Diktat in den Technik-Satz, sonst Standard. → (report, Änderungen)."""
+    d = diktat or ""
+    zm = _KM_ZWEIMAL.search(d)
+    mengen = [zm.group(1)] * 2 if zm else _KM_ML.findall(d)
+    pm = _KM_PRAEP_RE.search(d)
+    praep = next((p for p in KM_PRAEPARATE if p.lower() == pm.group(1).lower()), None) if pm else None
+    aend = []
+
+    def erste(m):
+        menge = mengen[0] if mengen else m.group(2)
+        wort = m.group(4)
+        if praep:
+            wort = praep
+        elif wort.lower() in {p.lower() for p in KM_PRAEPARATE}:
+            wort = "Kontrastmittel"        # nicht diktiertes Präparat (KI/alte Vorlage) → neutral
+        neu = f"{m.group(1)}{menge}{m.group(3)}{wort}"
+        if neu != m.group(0):
+            aend.append(f"KM erste Applikation: {m.group(2)} ml {m.group(4)} → {menge} ml {wort}")
+        return neu
+
+    def zweite(m):
+        if len(mengen) < 2 or mengen[1] == m.group(2):
+            return m.group(0)
+        aend.append(f"KM nach Öffnen: {m.group(2)} ml → {mengen[1]} ml")
+        return f"{m.group(1)}{mengen[1]}{m.group(3)}"
+
+    out = _KM_ERSTE.sub(erste, report or "", count=1)
+    out = _KM_ZWEITE.sub(zweite, out, count=1)
+    return out, aend

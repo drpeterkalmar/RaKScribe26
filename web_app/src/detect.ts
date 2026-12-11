@@ -48,6 +48,15 @@ export const MAMMOGRAPHIE_RE = /(?<![a-zäöüß])mammo(?:gra(?:ph|f|mm)|(?![a-z
 export const DEXA_VORLAGE = 'knochendichtemessung_dexa';
 export const DEXA_WORTE = /\(?\s*(?:dexa|dxa)\s*\)?|(?:osteo)?densitometri[\wäöüß]*|knochendichte[\wäöüß]*|(?<![a-zäöüß])odm(?![a-zäöüß])/gi;
 
+// kaiscribe-phlebo-vorlage-n1 (Georg 11.12.2026): Pressphlebographie je Seite (Sync: detect.py phlebo_seite)
+export function phleboSeite(textLower: string): string {
+  if (/beide[rn]? beine|beidseit|(?<![a-zäöüß])bds(?![a-zäöüß])/.test(textLower)) return "aszendierende_pressphlebographie_beider_beine";
+  if (/linke[ns]? bein/.test(textLower)) return "aszendierende_pressphlebographie_links";
+  if (/rechte[ns]? bein/.test(textLower)) return "aszendierende_pressphlebographie";
+  const m = /(?<![a-zäöüß])(links|rechts)(?![a-zäöüß])/.exec(textLower);  // erste genannte Seite
+  return m && m[1] === "links" ? "aszendierende_pressphlebographie_links" : "aszendierende_pressphlebographie";
+}
+
 export function detectTemplate(text: string, templates: TemplatesMap, vorrangDaten: VorrangDaten): string {
   const key = detectTemplateRoh(text, templates, vorrangDaten);
   if (key !== DEXA_VORLAGE) return key;
@@ -310,7 +319,7 @@ function detectTemplateRoh(text: string, templates: TemplatesMap, vorrangDaten: 
   }
   if (textLower.includes("phlebographie") || textLower.includes("phlebo")) {
     if (textLower.includes("press") || textLower.includes("aszendier") || textLower.includes("aufsteigend")) {
-      return "aszendierende_pressphlebographie";
+      return phleboSeite(textLower);  // kaiscribe-phlebo-vorlage-n1 (Georg 11.12.2026): Vorlage je Seite
     }
     return "beinphlebographie";
   }

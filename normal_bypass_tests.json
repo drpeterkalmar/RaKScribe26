@@ -31,6 +31,10 @@
     {"in": "HWS mit Osteochondrose C5/C6", "bypass": false},
     {"in": "Thorax unauffällig bis auf eine Aortensklerose", "bypass": false},
     {"in": "Lungenröntgen", "bypass": false},
-    {"in": "", "bypass": false}
+    {"in": "", "bypass": false},
+    {"in": "Phlebographie unauffällig.", "bypass": true},
+    {"in": "Phlebographie beider Beine unauffällig", "bypass": true},
+    {"in": "Phlebographie links, Stammvarikose der V. saphena magna", "bypass": false},
+    {"in": "Phlebographie unauffällig, 80 ml Iomeron", "bypass": false}
   ]
 }

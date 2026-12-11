@@ -194,6 +194,8 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
     else:
         beispiele = ctx.beispiele(seg) if ctx.beispiele else ""
         cas_block = _cas_block(ctx) + ("\n" + cv.beidseits_block(wahl) if bds else "")
+        if template_key in cv.PHLEBO.values():   # kaiscribe-phlebo-vorlage-n1: Seiten-Abschnitte + KM laut Diktat
+            cas_block = (cas_block + "\n" if cas_block else "") + cv.phlebo_block(template_key)
         # v3.15.5 (Peter 15.10.): diktierte umschriebene Befunde + die widersprechenden Normalsätze der Vorlage — an der
         # Stelle {examples} wie in der Web-App (pipeline.ts)
         wid_block = br.widerspruch_prompt(br.widerspruch_befunde(seg), template_data["body"])
@@ -253,6 +255,11 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
                           and wahl.leistung.seite in ("rechts", "links") else "")
         out = re.sub(r"(?m)^## Beckenübersicht mit einseitiger Hüftprothese[^\n]*$",
                      "## Becken sowie Hüftgelenk in 2 Ebenen" + (f" {seite}" if seite else "") + " nach Hüft-TEP", out, count=1)
+    if template_key in cv.PHLEBO.values():
+        # kaiscribe-phlebo-vorlage-n1 (Georg 11.12.2026): KM-Menge/Präparat laut Diktat, sonst Standard 50 + 50 ml
+        out, km = br.phlebo_km(out, seg)
+        if km:
+            ctx.log("[PHLEBO] " + " · ".join(km))
     return _grundregeln(out, seg, ctx, ws_kurz=not normal)   # W47-Titel nur im KI-Weg (Bypass = Web)
 
 
