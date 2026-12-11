@@ -103,3 +103,28 @@ Den Fensterwechsel aus dem Live-Betrieb konnte ich am Büro-PC nicht nachstellen
 Alle Testeinträge sind storniert, nichts vidiert.
 Die anderen PCs stellen beim nächsten Start um.
 Dein Handgriff: keiner.
+
+## Nachtrag Live-Kontrolle (Fr 11.12.2026 11:32–11:40, nur lesen, Job sm-diktatnummer-unklar-n2-kontrolle)
+- Live seit 10.12. 22:02 ist 3.35.7 (EXE 57 044 172 B, SHA babd5562c882). Sie enthält 3.35.6, denn `source_code/sm_einfuegen.py` ist
+  seit 0069ddc unverändert (auch in 3.35.8). Alle 4 Wächter laufen mit 3.35.7 und frischem Lebenszeichen (11:33): CASWS08, CASWS10 (kp),
+  CASWS14, RAKCLIENT04 (rg). Start 07:26–07:27 mit Wachhund.
+- **Heute nichts messbar:** Bis 11:35 sind 37 .srd entstanden (RH001–RH087), aber das RL hat am 11.12. nur 18 Zeilen, alle davon
+  Wächter-Starts. Es gibt 0 `erkannt`, 0 Fortsetzung, 0 „nichts zu tun“, 0 „unklar“, 0 Senf-Warnung und 0 `eingefügt`, je kp, rg
+  und andere. Die Hauptanwendung ist auf keinem PC gestartet: 0 `[INIT]`/`[KOMPAKT]`/`[SPEECHMIKE]` (am 10.12. 07:43 an CASWS10 noch
+  66 `[INIT]`). Der Wächter loggt nur Diktate von kp/rg, und die Senf-Dateien unter `Daten\senf` schreibt die VM für alle. Daraus
+  folgt: kp und rg haben heute nicht diktiert, diktiert haben andere Ärzte. Das passt zum Freitag 04.12., da hatte kp ebenfalls 0 Erkennungen.
+- Tageszählung `erkannt – Senf` kp/rg (RL + RL.1): 01.12. 138/41, 02.12. 97/34, 03.12. 31/52, 04.12. 0/114, 09.12. 32/0,
+  10.12. 56/3, 11.12. 0/0. „Diktatnummer unklar“ kp: 67, 37, 17, 0, –, 18, 21, 0.
+- Fehl-Einfügungen: keine möglich, weil es keine Einfügung gab. Kein Notschalter.
+- #699 bleibt offen. Folgejob `sm-diktatnummer-unklar-n2-kontrolle2` (ordi, nur lesen, ab Mo 14.12. 11:30) ist eingereiht. Brief:
+  `FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N2-KONTROLLE2.md`. Neu darin: Vorprüfung „waren kp/rg da?“. Ist der Tag wieder leer, wird
+  neu eingereiht, nach dem 3. leeren Ordi-Tag gibt es stattdessen eine Karte.
+- Lese-Aufträge und Antworten: `~/cj/work/sm-diktatnummer-unklar-n2-kontrolle/` (k1/k2_auftrag.txt, k1/k2_out.txt).
+
+## Abschluss (Live-Kontrolle 11.12.)
+Heute ließ sich die Änderung nicht prüfen: kp und rg haben bis 11:35 nicht diktiert.
+Es sind zwar 37 Diktate entstanden, aber von anderen Ärzten. KaiScribe selbst wurde heute auf keinem PC gestartet.
+Alle 4 Wächter laufen mit der aktuellen Version 3.35.7. Darin steckt die Änderung aus 3.35.6 unverändert.
+Es gab keine Einfügung, also auch keine falsche.
+Die Kontrolle ist neu eingeplant für Montag, 14.12., ab 11:30. Die Karte #699 bleibt bis dahin offen.
+Dein Handgriff: keiner.
