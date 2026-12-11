@@ -12,7 +12,7 @@ Diktierte Pathologien ersetzen den betroffenen Normalsatz, alles andere bleibt N
 Die Satz-Bibliothek mit 15 Pathologien stammt aus 4.542 eigenen Phlebo-Befunden. Sie liegt als Vorschlag bereit und ist noch AUS.
 Passt das so? Dann schalte ich sie frei.
 In Ordi und Übung kommt die neue Version 3.35.10 nach dem Tausch von 3.35.9 (Folgejob, ab 20:15 bzw. am Wochenende).
-👉 Georg: Satz-Bibliothek ansehen (docs/phlebo_satzbibliothek_vorschlag.md) und „passt“ oder Änderungen sagen, bis 18.12.
+👉 Georg: Satz-Bibliothek ansehen (docs/phlebo_satzbibliothek_vorschlag.md) und „passt“ oder Änderungen sagen, bis 16.12.
 
 ## Ursache RH46
 Die Brücken-Zuordnung (ris-mods `katalog/kuerzel_vorlage.tsv`) führt phlebo2, phlebol und phlebor mit „?“, weil der
