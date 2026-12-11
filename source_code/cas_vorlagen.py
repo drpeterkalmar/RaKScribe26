@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from typing import List, Optional
 
 import befund_regeln as br
+import phlebo
 
 # Region einer Vorlage bzw. Leistung (Schlüssel + Anzeigename bzw. Kurztext). Allgemeine Anatomie, keine Praxisdaten.
 REGIONEN = [
@@ -258,9 +259,11 @@ def phlebo_vorlage(v, text, seite, templates):
     return k if k in templates else v
 
 
-def phlebo_block(key):
-    """<phlebographie> für den Gen-Prompt – nur bei den Pressphlebographie-Vorlagen (sonst bleibt der Prompt bit-gleich)."""
+def phlebo_block(key, diktat=""):
+    """<phlebographie> für den Gen-Prompt – nur bei den Pressphlebographie-Vorlagen (sonst bleibt der Prompt bit-gleich).
+    Satz-Bibliothek (phlebo.py) erst nach Georgs Freigabe aktiv; bis dahin bleibt der Block ohne sie."""
     bds = key == PHLEBO["beidseits"]
+    bib = phlebo.block(diktat, beidseits=bds)
     return ("<phlebographie>\n"
             "Grundstruktur = Vorlage. Technik-Satz: diktierte Kontrastmittelmenge bzw. diktiertes Präparat ersetzen den "
             "Standard (50 ml, nach Öffnen der Staubinde 50 ml); ohne Diktat bleibt der Standard; kein Präparat nennen, das "
@@ -271,6 +274,7 @@ def phlebo_block(key):
                "die andere Seite behält ihre Normalsätze. Ergebnis je Seite als nummerierte Punkte mit Seite "
                "(„Unauffälliger Befund rechts.“ für eine unauffällige Seite)."
                if bds else "Seite wie in der Überschrift der Vorlage.")
+            + ("\n" + bib if bib else "")
             + "\n</phlebographie>")
 
 

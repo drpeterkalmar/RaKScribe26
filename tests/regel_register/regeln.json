@@ -2536,7 +2536,7 @@
    "pruefwort": {
     "source_code/cas_vorlagen.py": [
      "def phlebo_vorlage(v, text, seite, templates):",
-     "def phlebo_block(key):"
+     "def phlebo_block(key, diktat=\"\"):"
     ],
     "source_code/detect.py": [
      "def phlebo_seite(text_lower):"

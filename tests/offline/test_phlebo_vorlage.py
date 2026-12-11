@@ -166,5 +166,32 @@ pl.befund_aus_diktat("Kniegelenk rechts: Gonarthrose.", ctx("## Kniegelenk recht
                                                             []))
 check("andere Region: kein <phlebographie>-Block", prompts and "<phlebographie>" not in prompts[0])
 
+# ───────────────────────────── 6. Satz-Bibliothek (phlebo.py) – inaktiv bis Georgs „passt“ ─────────────────────────────
+import phlebo  # noqa: E402
+
+check("Bibliothek ist AUS (AKTIV = False) → kein Zusatz im Prompt", phlebo.AKTIV is False
+      and "Satz-Bibliothek" not in cv.phlebo_block(BDS, "Links Stammvarikose der V. saphena magna im Stadium III."))
+check("Ziel-Normalsätze stehen wörtlich in allen drei Vorlagen",
+      all(n in T[k]["body"] for n in phlebo.NORMAL.values() for k in (RE, LI, BDS)))
+check("jede Pathologie: Quelle, Ziel, Art, Befund-Muster", all(p["quelle"] and p["befund"] and p["art"] in ("ersetzt", "nach")
+                                                                and (p["ziel"] in phlebo.NORMAL or p["ziel"] == "etage")
+                                                                for p in phlebo.PATHOLOGIEN))
+DREI = ("Rechts unauffällig. Links Thrombose der V. poplitea. Links komplette Insuffizienz der V. saphena magna im Stadium "
+        "III. Zusätzlich links Cockett-Perforansinsuffizienz 12 cm proximal der Innenknöchelspitze.")
+t = phlebo.erkennen(DREI)
+check("3 Pathologien links erkannt (TVT popliteal → Poplitea-Satz, Magna → Stammvenen-Satz, Perforans danach)",
+      [(x["id"], x["ziel"], x["seite"]) for x in t] == [("tvt", "poplitea_femoralis", "links"),
+                                                       ("magna", "stammvenen", "links"),
+                                                       ("perforans", "stammvenen", "links")], t)
+for d in ("Kein Hinweis auf Thrombose.", "Keine Perforansinsuffizienz.", "Beim Pressen kein retrograder Blutstrom in die "
+          "V. saphena magna.", "Zustand nach Thrombose vor Jahren, unauffällig.", "Unauffällig."):
+    check(f"verneint/anamnestisch nicht als Pathologie: „{d}“", phlebo.erkennen(d) == [], phlebo.erkennen(d))
+check("Postthrombotisch ≠ frische Thrombose", [x["id"] for x in phlebo.erkennen("Postthrombotische Veränderungen der "
+                                                                               "Unterschenkelvenen.")] == ["postthrombotisch"])
+b6 = phlebo.block(DREI, beidseits=True, aktiv=True)
+check("aktiv (Test): Block nennt Seite, Ziel-Normalsatz, Musterformulierung und Nummerierung",
+      "auf der Seite links, ersetzt „Die V. poplitea sowie" in b6 and "Komplette Insuffizienz der V. saphena magna" in b6
+      and "nach „Beim Pressen kein retrograder" in b6 and "Ergebnis nummeriert" in b6, b6)
+
 print(f"\n{'❌ ' + str(fails) + ' Fehler' if fails else '✅ alle grün'}")
 sys.exit(1 if fails else 0)

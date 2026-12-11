@@ -195,7 +195,7 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
         beispiele = ctx.beispiele(seg) if ctx.beispiele else ""
         cas_block = _cas_block(ctx) + ("\n" + cv.beidseits_block(wahl) if bds else "")
         if template_key in cv.PHLEBO.values():   # kaiscribe-phlebo-vorlage-n1: Seiten-Abschnitte + KM laut Diktat
-            cas_block = (cas_block + "\n" if cas_block else "") + cv.phlebo_block(template_key)
+            cas_block = (cas_block + "\n" if cas_block else "") + cv.phlebo_block(template_key, seg)
         # v3.15.5 (Peter 15.10.): diktierte umschriebene Befunde + die widersprechenden Normalsätze der Vorlage — an der
         # Stelle {examples} wie in der Web-App (pipeline.ts)
         wid_block = br.widerspruch_prompt(br.widerspruch_befunde(seg), template_data["body"])
