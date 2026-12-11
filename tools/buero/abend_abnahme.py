@@ -54,6 +54,11 @@ FAELLE = {
     # 3.35.9 (kaiscribe-vorbefund-datum-mammo-n1): „unverändert zur Voruntersuchung“ → Datum der Voruntersuchung (HWS-
     # Vorbefund des Testpatienten laut --test-db) bzw. ohne passenden Vorbefund KEIN Datum (Prüfzeile in der EXE)
     "V1": ("hws", ["Halswirbelsäule in zwei Ebenen. Unverändert zur Voruntersuchung Osteochondrose C5/6."], False),
+    # 3.35.10 (kaiscribe-phlebo-vorlage-n1, Georg 11.12.2026, Übung RH46): CAS-Leistung Phlebographie → Pressphlebographie
+    # mit Normalvorlage je Seite, KM-Standard 50 + 50 ml (je Bein), diktierte Menge/Präparat ersetzt ihn
+    "P1": ("phlebo2", ["Phlebographie unauffällig."], False),
+    "P2": ("phlebor", ["Phlebographie rechts, 80 ml Iomeron und nach Öffnen der Staubinde 20 ml. Beim Pressen retrograder "
+                       "Blutstrom in die V. saphena magna, komplette Insuffizienz im Stadium III. Sonst unauffällig."], False),
     "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, Seite = längeres Bein)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
@@ -187,6 +192,19 @@ def pruefen(fall, txt):
         p["kein_platzhalter"] = "[" not in txt and "tt.mm" not in low
         p["datum_plausibel_oder_keins"] = all(2000 <= int(j) <= 2026 and 1 <= int(m) <= 12 and 1 <= int(d) <= 31
                                               for d, m, j in daten)
+    elif fall == "P1":
+        t = titel(txt)
+        p["titel_beider_beine"] = len(t) == 1 and "aszendierende pressphlebographie beider beine" in t[0].lower()
+        p["km_standard_je_bein"] = "50 ml kontrastmittel je bein" in bl and "neuerliche applikation von 50 ml je bein" in bl
+        p["rechts_und_links"] = bool(re.search(r"(?m)^\s*rechts:", bef, re.I)) and bool(re.search(r"(?m)^\s*links:", bef, re.I))
+        p["kein_praeparat"] = not re.search(r"iomeron|optiray", low)
+        p["ergebnis_je_seite"] = "unauffälliger befund rechts" in el and "unauffälliger befund links" in el
+    elif fall == "P2":
+        t = titel(txt)
+        p["titel_rechtes_bein"] = len(t) == 1 and "aszendierende pressphlebographie des rechten beins" in t[0].lower()
+        p["km_laut_diktat"] = "80 ml iomeron" in bl and "neuerliche applikation von 20 ml" in bl
+        p["normalsaetze_da"] = "freier abstrom über die beckenvenen" in bl
+        p["magna_im_ergebnis"] = "saphena magna" in el and "iii" in el
     elif fall == "H52":
         # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
         # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)
