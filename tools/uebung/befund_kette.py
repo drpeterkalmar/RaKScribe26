@@ -152,9 +152,12 @@ class Fassung:
                           vorbefund_mammo=str(kuerzel or "").strip().lower() != "kp")
         return self.pl.Kontext(**felder)
 
-    def befund(self, diktat, leistungen=None, ibl_liste=None, antworten=None, vorbefund=None, kuerzel=""):
+    def befund(self, diktat, leistungen=None, ibl_liste=None, antworten=None, vorbefund=None, kuerzel="", geruest=""):
         """Diktat → {fertig: False, prompts: [{id, prompt}], system} (Modell-Antworten fehlen) bzw.
-        {fertig: True, report, hinweise, vorlagen, ohne_ki, fehler} (Ergebnis der EXE-Kette)."""
+        {fertig: True, report, hinweise, vorlagen, ohne_ki, fehler} (Ergebnis der EXE-Kette).
+        geruest (kaiscribe-knie-ganzbein-n1): stand beim Diktat-Start das unberührte IB-Lab-Gerüst im Befundfeld
+        (EXE-Modus GERUEST), gilt danach wie in RaKScribe.py: nicht diktierte Gerüst-Teile bleiben wörtlich
+        (befundfeld.geruest_erhalten der Fassung, kaiscribe-schulter-ergebnis-n1) – ohne KI-Ausfall/Fehler."""
         antworten = antworten or {}
         offen = {}
         strip = getattr(self.gem, "strip_fences", lambda t: t)
@@ -181,6 +184,17 @@ class Fassung:
                     "system": self.system}
         if erg is None:
             raise RuntimeError("Kette ohne Ergebnis")
+        ohne_ki = getattr(erg, "ohne_ki", "") or ""
+        if geruest and geruest.strip() and erg.report and not erg.fehler and not ohne_ki:
+            with self._eingesetzt():
+                try:
+                    import befundfeld as bf  # noqa: PLC0415
+                except ImportError:          # sehr alte Fassungen ohne Gerüst-Erhalt
+                    bf = None
+                if bf is not None and hasattr(bf, "geruest_erhalten"):
+                    erg.report, gh = bf.geruest_erhalten(geruest, erg.report, diktat)
+                    if gh:
+                        erg.cas_hinweise = list(erg.cas_hinweise or []) + list(gh)
         return {"fertig": True, "report": erg.report or "", "hinweise": list(erg.cas_hinweise or []),
                 "vorlagen": list(erg.vorlagen or []), "ohne_ki": getattr(erg, "ohne_ki", "") or "",
                 "fehler": [str(x) for x in (erg.fehler or [])], "leer": bool(getattr(erg, "leer", False))}

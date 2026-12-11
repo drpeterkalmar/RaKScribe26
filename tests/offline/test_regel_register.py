@@ -49,7 +49,10 @@ PFLICHT = SKILL + ["kl-0", "kl-1", "kl-2", "kl-3", "kl-4", "kl-wann", "kl-rh38",
                    # kaiscribe-bld-laenger-register-n1 (Georg 10.12.2026 „+ heißt länger“, Salzer/IB Lab 30.11.2026)
                    "ibl-bld-laenger",
                    # kaiscribe-hws-titel-langform-n1 (Peter 10.12.2026): Wirbelsäulen-Titel immer Langform (W47 zurückgenommen)
-                   "lernen-w47-hws-titel"]
+                   "lernen-w47-hws-titel",
+                   # kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026 „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!!“)
+                   "leitsatz-arzt-diktiert-nur-saetze", "uebung-geruest-neuer-befund", "geruest-neuer-teil-cas-reihenfolge",
+                   "uebung-ueberschriften-fett", "uebung-paritaet-gate", "ibl-seite-beleg"]
 
 regeln = REG["regeln"]
 ids = [r["id"] for r in regeln]

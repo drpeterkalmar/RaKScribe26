@@ -12,7 +12,7 @@ import type { KetteAntwort, KetteAntworten } from './uebung.ts';
 
 export const KETTE_RUNDEN = 6;   // Diktat mit Regionen = 1 Runde, + Abschluss; mehr gibt es in der EXE-Kette nicht
 
-export type KetteDienst = { befund: (tag: string, id: string, diktat: string, antworten: KetteAntworten) => Promise<KetteAntwort> };
+export type KetteDienst = { befund: (tag: string, id: string, diktat: string, antworten: KetteAntworten, geruest?: string) => Promise<KetteAntwort> };
 export type Modell = (prompt: string, system: string) => Promise<string>;
 
 const abbruch = () => { const e = new Error('Abgebrochen'); e.name = 'AbortError'; return e; };
@@ -20,11 +20,11 @@ const abbruch = () => { const e = new Error('Abgebrochen'); e.name = 'AbortError
 /** Befund eines Übungsfalls mit der EXE-Kette des Übungsdienstes → Befundtext. Rote Prüfzeilen der EXE (CAS-Hinweise,
  *  „… bestellt, aber nicht diktiert“, Hörfehler, unklare Begriffe) gehen an ctx.pruefzeilen, „ohne KI“ an ctx.ohneKi. */
 export async function befundUeberDienst(d: KetteDienst, tag: string, id: string, diktat: string, ctx: PipelineKontext,
-  modell: Modell = (p, s) => genAufruf(p, ctx, s)): Promise<string> {
+  modell: Modell = (p, s) => genAufruf(p, ctx, s), geruest = ''): Promise<string> {
   const antworten: KetteAntworten = {};
   for (let runde = 0; runde < KETTE_RUNDEN; runde++) {
     if (ctx.signal?.aborted) throw abbruch();
-    const r = await d.befund(tag, id, diktat, antworten);
+    const r = geruest ? await d.befund(tag, id, diktat, antworten, geruest) : await d.befund(tag, id, diktat, antworten);
     if (r.fertig) {
       if (r.ohne_ki) ctx.ohneKi?.(r.ohne_ki);
       const zeilen = (r.hinweise || []).filter(h => h && h !== OHNE_KI_ZEILE);

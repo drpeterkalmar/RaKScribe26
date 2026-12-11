@@ -195,8 +195,9 @@ export class UebungDienst {
       { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...(this.probe ? { probe: true } : {}) }) });
   }
   /** Befund wie in der Ordi: Diktat + bisherige Modell-Antworten → fehlende Prompts oder fertiger Befund (uebungKette.ts). */
-  befund(tag: string, id: string, diktat: string, antworten: KetteAntworten) {
-    return this.rufen<KetteAntwort>('/api/befund', { method: 'POST', body: JSON.stringify({ tag, id, diktat, antworten }) });
+  // kaiscribe-knie-ganzbein-n1: geruest = unberührtes IB-Lab-Gerüst beim Diktat-Start (EXE-Modus GERUEST)
+  befund(tag: string, id: string, diktat: string, antworten: KetteAntworten, geruest = '') {
+    return this.rufen<KetteAntwort>('/api/befund', { method: 'POST', body: JSON.stringify({ tag, id, diktat, antworten, ...(geruest ? { geruest } : {}) }) });
   }
   loesung(tag: string, id: string) { return this.rufen<Loesung>(`/api/loesung?tag=${tag}&id=${encodeURIComponent(id)}`); }
   /** Korrektur im Browser (kaiscribe-uebung-n2): Stand holen bzw. neue Fassung speichern (nur zur eigenen Abgabe). */
@@ -214,6 +215,15 @@ export class UebungDienst {
 
 /** kaiscribe-uebung-ordi-setting-n1: Gerüst eines Falls fürs Befundfeld ("" = leer lassen). */
 export const geruestText = (f: UebungFall | null | undefined): string => (f && typeof f.geruest === 'string' ? f.geruest.trim() : '');
+/** kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026, Übung 09.12. RH57: „ich diktier das kniegelenk. Keine Überschrift
+ *  anstattdessen ganzbeinaufnahme oben“) = RaKScribe._nur_geruest: Vollansicht (nicht Kompakt), im Befundfeld steht genau
+ *  das unberührte IB-Lab-Gerüst und links noch kein Diktat → das Diktat baut einen NEUEN Befund mit der Ordi-Kette (IB-Lab-
+ *  Werte setzt die Kette wieder ein, nicht diktierte Gerüst-Teile bleiben) – nicht „Ergänzung“ ans Ganzbein-Gerüst.
+ *  Eine Markierung im Gerüst wird wie in der EXE ersetzt (kein Gerüst-Modus). */
+export const nurGeruest = (f: UebungFall | null | undefined, befund: string, diktat: string, markierung = false): boolean => {
+  const g = geruestText(f);
+  return !!g && f?.ansicht !== 'kompakt' && (befund || '').trim() === g && !(diktat || '').trim() && !markierung;
+};
 
 /** Kurzinfo zur Ansicht wie in der Ordi (Fallkarte). */
 export const ansichtText = (f: UebungFall | null | undefined): string =>

@@ -1,0 +1,321 @@
+r"""KaiScribe-Übung: Paritäts-Gate Ordi-Kette ↔ Übungs-Kette (kaiscribe-knie-ganzbein-n1, Georg 11.12.2026).
+
+Georg (Übung 09.12., RH57, Knie + Ganzbein): „Keine Überschrift … dann ist das üben sinnlos. ES MUSS SO EINE UMGEBUNG
+WIE IN DER ORDINATION SEIN!! … Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf.“
+
+Pflicht vor jedem Einspielen (vm_uebung.py einspielen / auffrischen / paritaet): für ALLE Fälle aller Übungstage
+dieselben Eingaben durch zwei Wege, Ergebnis muss gleich sein:
+
+  Ordi   = wie die EXE am Diktier-PC mit der Brücke HEUTE: Leistungen frisch aus den CAS-Rohdaten (roh.json
+           „db_leistungen“) mit dem Brücken-Code (leistungen.aus_datenbank + Katalog + Zuordnung), als
+           cas_leistungen_/cas_kontext_-Datei geschrieben und mit cas_auftrag.Kanal der Fassung gelesen; IB Lab frisch aus
+           der Ablage (wie geruest.py); Kontext wie RaKScribe._pipeline_kontext/_cas_hinweis_fuer_lauf/_ibl_fuer_lauf.
+  Übung  = genau das, was der Übungsdienst für POST /api/befund nimmt (uebung_dienst.Dienst.befund: roh.json,
+           kette.json, haus.json → befund_kette).
+
+Diktat je Fall = Text-Diktat aus dem damals vidierten Befund (Befundsätze + Ergebnis, Titel als „Region: …“), Modell =
+deterministische Attrappe (Titel + Normal-Ergebnis aus dem Prompt) – beide Wege bekommen dieselbe Antwort je Prompt.
+Zusätzlich: jede CAS-Leistung (ohne Abrechnungsposten/DEXA) hat im Ordi-Befund ihren Abschnitt oder steht in einer
+Prüfzeile („… bestellt, aber nicht diktiert – bitte prüfen“ u. a.). Abweichung oder Lücke = ROT (rc 1).
+
+Ausgabe nur Zähler, Fall-Kennungen (RH…), Kürzel und Vorlagen-Namen – keine Patientendaten, keine Befundtexte.
+Tests: tests/offline/test_uebung_paritaet.py
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+import zipfile
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+for _p in (r"C:\RaK\kaiscribe_lernen\prog\bruecke", r"C:\RaK\kaiscribe_lernen\prog", r"C:\RaKScribe-Py\ris-mods\bruecke"):
+    if os.path.isdir(_p):
+        sys.path.insert(0, _p)
+
+# Zeilen des vidierten Befunds, die kein Diktat sind (Gruß, Unterschrift, Kopf)
+_KEIN_DIKTAT = re.compile(r"^(?:mit\s+(?:freundlichen|kollegialen)|mfg|befund(?:er|et)?\s*:?$|ergebnis\s*:?$|dr\.|prim\.|"
+                          r"univ\.|elektronisch|vidiert|diktiert|geschrieben|\(?befund\s+von|seite\s+\d)", re.I)
+_UEBERSCHRIFT = re.compile(r"^#{1,6}\s*")
+
+
+def diktat_aus_loesung(text):
+    """Vidierter Befund → Text-Diktat, wie ein Arzt es spricht: „Kniegelenk: Satz. Satz. Ergebnis: …“ (ohne Gruß)."""
+    teile, titel, ergebnis = [], None, False
+    for roh in str(text or "").splitlines():
+        z = _UEBERSCHRIFT.sub("", roh).strip().strip("*_").strip()
+        if not z or _KEIN_DIKTAT.match(z):
+            if re.match(r"^ergebnis\s*:?$", z, re.I):
+                ergebnis = True
+            continue
+        if re.match(r"^befund\s*:", z, re.I):
+            z = z.split(":", 1)[1].strip()
+            if not z:
+                continue
+        if re.match(r"^ergebnis\s*:", z, re.I):
+            ergebnis, z = True, z.split(":", 1)[1].strip()
+            if not z:
+                continue
+        satz = z.endswith((".", "!", "?", ":"))
+        kurz = len(z.split()) <= 9 and not satz and not re.match(r"^\d+[.)]", z)
+        if kurz and not ergebnis:
+            titel = z
+            continue
+        z = re.sub(r"^\d+[.)]\s*", "", z)
+        if ergebnis:
+            teile.append(("Ergebnis: " if not any(t.startswith("Ergebnis: ") for t in teile) else "") + z)
+        elif titel:
+            teile.append(f"{titel}: {z}")
+            titel = None
+        else:
+            teile.append(z)
+    return " ".join(t if t.endswith((".", "!", "?")) else t + "." for t in teile).strip()
+
+
+def attrappe(prompt):
+    """Modell-Attrappe (deterministisch): Titel aus <untersuchung>, Ergebnis = <normal_ergebnis> des Prompts."""
+    titel = prompt.rsplit("<untersuchung>", 1)[1].split("</untersuchung>")[0] if "<untersuchung>" in prompt else "Befund"
+    erg = prompt.rsplit("<normal_ergebnis>", 1)[1].split("</normal_ergebnis>")[0] if "<normal_ergebnis>" in prompt \
+        else "Unauffälliger Befund."
+    return f"## {titel}\n\n## Befund\nBefund laut Diktat zur Untersuchung {titel}.\n\n## Ergebnis\n{erg}"
+
+
+def runden(rechne, max_runden=8):
+    """rechne(antworten) → Ergebnis wie befund_kette.Fassung.befund; Modell-Runden mit der Attrappe bis fertig."""
+    import befund_kette as BK  # noqa: PLC0415
+    antworten = {}
+    for _ in range(max_runden):
+        r = rechne(antworten)
+        if r is None or r.get("fertig"):
+            return r
+        for p in r["prompts"]:
+            antworten[p["id"]] = attrappe(p["prompt"])
+            if BK.schluessel(p["prompt"]) != p["id"]:
+                raise RuntimeError("Schlüssel")
+    raise RuntimeError("zu viele Runden")
+
+
+# ───────────────────────────── Ordi-Weg (wie EXE + Brücke) ─────────────────────────────
+def bruecke_leistungen(db_leistungen):
+    """CAS-Rohdaten → Leistungen wie die Brücke HEUTE (spiegel.leistungen_bruecke, ohne Rückfall)."""
+    import spiegel as S  # noqa: PLC0415
+    return S.leistungen_bruecke(db_leistungen, streng=True)
+
+
+def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner):
+    """pipeline.Kontext wie RaKScribe._pipeline_kontext(cas=_cas_hinweis_fuer_lauf(), ibl=_ibl_fuer_lauf(), auftrag=_cas)
+    – der Auftrag kommt über die Dateien der Brücke (cas_leistungen_/cas_kontext_<id>.json) und cas_auftrag.Kanal."""
+    import cas_auftrag as ca  # noqa: PLC0415 – Modul der Fassung (eingesetzt)
+    aid, nr = "paritaet", "20990101001"
+    with open(os.path.join(ordner, f"cas_leistungen_{aid}.json"), "w", encoding="utf-8") as fh:
+        json.dump({"auftrag_id": aid, "nr": nr, "leistungen": leistungen}, fh, ensure_ascii=False)
+    with open(os.path.join(ordner, f"cas_kontext_{aid}.json"), "w", encoding="utf-8") as fh:
+        json.dump({"auftrag_id": aid, "nr": nr, "vorbefund": vorbefund}, fh, ensure_ascii=False)
+    kanal = ca.Kanal(ordner=ordner, pid=0, version="paritaet", log=lambda *a: None)
+    a = ca.Auftrag({"auftrag_id": aid, "nr": nr, "benutzer": kuerzel})
+    a.leistungen = kanal.leistungen_lesen(a)
+    a.kontext = kanal.kontext_lesen(a)
+    a.ibl = list(ibl_liste or [])
+    cas = None
+    if a.leistungen:                                           # _cas_hinweis_fuer_lauf
+        h = f.cv.CasHinweis(a.leistungen, f.templates)
+        cas = h if (h or h.dexa) else None
+    ik = None
+    if a.ibl and f.ibl is not None:                            # _ibl_fuer_lauf (Menü-Schalter IB Lab an)
+        k = f.ibl.IblKontext(f.ibl.aus_liste([dict(x) for x in a.ibl]), cas_leistungen=list(a.leistungen or []))
+        ik = k if k else None
+    felder = dict(templates=f.templates, display_names=f.display, prompt=f.prompt, llm=llm, misheard=f._misheard,
+                  hinweise=f.mh_hinweise, log=lambda *x, **y: None, cas=cas, ibl=ik)
+    fs = getattr(f.pl.Kontext, "__dataclass_fields__", {})
+    if "hint_pruefung" in fs:
+        felder["hint_pruefung"] = f._hint
+    if "vorbefund" in fs:                                      # _pipeline_kontext(auftrag)
+        felder.update(vorbefund=a.vorbefund(), leistungen=list(a.leistungen or []),
+                      vorbefund_mammo=str(a.benutzer or "").strip().lower() != "kp")
+    return f.pl.Kontext(**felder), a
+
+
+def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel):
+    import befund_kette as BK  # noqa: PLC0415
+
+    def rechne(antworten):
+        offen = {}
+
+        def llm(prompt):
+            k = BK.schluessel(prompt)
+            if k in antworten:
+                return getattr(f.gem, "strip_fences", lambda t: t)(str(antworten[k]))
+            offen[k] = prompt
+            raise BK.Ausstehend()
+        with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
+            ctx, a = ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, td)
+            try:
+                erg = f.pl.befund_aus_diktat(diktat, ctx)
+            except BK.Ausstehend:
+                erg = None
+            cas = ctx.cas
+        if offen:
+            return {"fertig": False, "prompts": [{"id": k, "prompt": p} for k, p in offen.items()]}
+        return {"fertig": True, "report": erg.report or "", "hinweise": list(erg.cas_hinweise or []),
+                "vorlagen": list(erg.vorlagen or []), "cas": cas, "leistungen": a.leistungen}
+    return runden(rechne)
+
+
+def luecken(r, templates, cv):
+    """Jede CAS-Leistung (ohne Abrechnungsposten/DEXA) hat ihren Abschnitt oder steht in einer Prüfzeile → [Lücken]."""
+    out = []
+    cas = r.get("cas")
+    if cas is None:
+        return out
+    vorl = set(r.get("vorlagen") or [])
+    pruef = " ".join(r.get("hinweise") or [])
+    for l in cas.alle:
+        if l.vorlage and l.vorlage in vorl:
+            continue
+        if l.label and l.label in pruef:
+            continue
+        if l.vorlage is None and any(cv.regionen(cv.vorlagen_text(v, templates)) & set(l.regionen) for v in vorl if v):
+            continue                       # Leistung ohne Vorlage, Abschnitt mit passender Region steht
+        out.append(f"{l.kurz}→{l.vorlage or 'ohne Vorlage'}")
+    return out
+
+
+def ohne_vorlage(leistungen, f):
+    """Fehlerfälle der Zuordnung: Untersuchungs-Leistungen, denen die Brücke keine Vorlage gibt (nicht „ohne“)."""
+    return [str(l.get("kurz") or "") for l in leistungen or []
+            if not l.get("ohne_vorlage") and not l.get("vorlage") and not f.cv.ist_dexa(l, l.get("vorlage"))]
+
+
+# ───────────────────────────── Prüfung ─────────────────────────────
+def _lies(p):
+    try:
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def tag_pruefen(basis, tag, quelle, version=None, ablage=None, rechner=None, nur=None):
+    """→ dict mit Zählern + Listen (abweichend, luecken, ohne_vorlage, alt). Schreibt nichts."""
+    import befund_kette as BK  # noqa: PLC0415
+    import uebung_dienst as D  # noqa: PLC0415
+    import geruest as G  # noqa: PLC0415
+    d = os.path.join(basis, "daten", tag)
+    roh, haus = _lies(os.path.join(d, "roh.json")), _lies(os.path.join(d, "haus.json"))
+    z = {"tag": tag, "faelle": 0, "gleich": 0, "abweichend": [], "luecken": [], "ohne_vorlage": {}, "alt": [],
+         "fehler": []}
+    if not roh or not haus:
+        z["alt"].append("roh.json/haus.json fehlt – Tag neu spiegeln")
+        return z
+    f = BK.fassung(quelle)
+    dienst = D.Dienst(basis)                     # nur der Befund-Weg des Dienstes (kein Server)
+    dienst.ks_quelle = lambda _v=None: (quelle, version or "prog")
+    hfaelle = {str(h.get("id")): h for h in haus.get("faelle") or [] if isinstance(h, dict)}
+    sm = None
+    with f._eingesetzt():
+        import sm_einfuegen as sm  # noqa: PLC0415,F811
+    rechner = rechner or G.Neurechner(None)
+    for r in roh.get("faelle") or []:
+        fid = str(r.get("id") or "")
+        if nur and fid not in nur:
+            continue
+        h = hfaelle.get(fid) or {}
+        diktat = diktat_aus_loesung(h.get("loesung"))
+        if not diktat:
+            continue
+        z["faelle"] += 1
+        try:
+            if "db_leistungen" not in r:
+                z["alt"].append(fid)
+                continue
+            leist = bruecke_leistungen(r.get("db_leistungen"))
+            for k in ohne_vorlage(leist, f):
+                z["ohne_vorlage"][k] = z["ohne_vorlage"].get(k, 0) + 1
+            ibl = G.ibl_liste(sm, ablage or G.IBL_ABLAGE, str(r.get("nr") or ""), rechner)
+            for b in ibl:
+                if r.get("alter") is not None and "alter" not in b:
+                    b["alter"] = r.get("alter")
+            ibl = json.loads(json.dumps(ibl, ensure_ascii=False, default=lambda o: float(o) if hasattr(o, "as_tuple") else str(o)))
+            vb = h.get("vorbefund") if isinstance(h.get("vorbefund"), dict) else None
+            kz = str(r.get("kuerzel") or h.get("kuerzel") or "")
+            o = ordi_befund(f, diktat, leist, ibl, vb, kz)
+            u = runden(lambda ant: dienst.befund(tag, fid, diktat, ant, version))
+        except Exception as ex:   # noqa: BLE001
+            z["fehler"].append(f"{fid}: {type(ex).__name__}")
+            continue
+        namen, geb = [x for x in r.get("namen") or [] if x], r.get("geb")
+        import uebung_kern as K  # noqa: PLC0415
+        o_rep = K.anzeige_maske(o["report"], namen, geb)
+        o_hin = [K.anzeige_maske(str(x), namen, geb) for x in o["hinweise"]]
+        if o_rep == u.get("report") and o_hin == u.get("hinweise") and o["vorlagen"] == u.get("vorlagen"):
+            z["gleich"] += 1
+        else:
+            grund = ("Vorlagen " + "/".join(o["vorlagen"]) + " ≠ " + "/".join(u.get("vorlagen") or [])
+                     if o["vorlagen"] != u.get("vorlagen") else "Prüfzeilen" if o_hin != u.get("hinweise") else "Text")
+            z["abweichend"].append(f"{fid}: {grund}")
+        for x in luecken(o, f.templates, f.cv):
+            z["luecken"].append(f"{fid}: {x}")
+    return z
+
+
+def ks_aus_paket(paket, ziel):
+    """paket.zip (vm_uebung.paket) → (prog-Ordner, ks-Ordner) zum Prüfen VOR dem Einspielen."""
+    with zipfile.ZipFile(paket) as zf:
+        for n in zf.namelist():
+            if n.startswith("prog/") and ".." not in n:
+                zf.extract(n, ziel)
+    return os.path.join(ziel, "prog"), os.path.join(ziel, "prog", "ks")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--basis", default=r"C:\RaK\kaiscribe_uebung")
+    ap.add_argument("--quelle", default=None, help="KaiScribe-Fassung (Standard prog\\ks)")
+    ap.add_argument("--version", default=None)
+    ap.add_argument("--tag", default=None)
+    ap.add_argument("--paket", default=None, help="paket.zip: mit dessen prog + ks prüfen (vor dem Einspielen)")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    import uebung_kern as K  # noqa: PLC0415
+    quelle = a.quelle or os.path.join(a.basis, "prog", "ks")
+    if a.version and not a.quelle:
+        quelle = os.path.join(a.basis, "versionen", a.version, "_ks")
+    td = None
+    if a.paket:
+        td = tempfile.mkdtemp(prefix="paritaet_")
+        prog, quelle = ks_aus_paket(a.paket, td)
+        sys.path.insert(0, prog)
+        for m in ("befund_kette", "uebung_dienst", "uebung_kern", "geruest", "spiegel"):
+            sys.modules.pop(m, None)
+    tage = [a.tag] if a.tag else K.tage(os.path.join(a.basis, "daten"))
+    gesamt = {"tage": 0, "faelle": 0, "gleich": 0, "abweichend": 0, "luecken": 0, "alt": 0, "fehler": 0}
+    ohne = {}
+    rot = False
+    for tag in tage:
+        z = tag_pruefen(a.basis, tag, quelle, a.version)
+        gesamt["tage"] += 1
+        for k in ("faelle", "gleich"):
+            gesamt[k] += z[k]
+        for k in ("abweichend", "luecken", "alt", "fehler"):
+            gesamt[k] += len(z[k])
+        for k, n in z["ohne_vorlage"].items():
+            ohne[k] = ohne.get(k, 0) + n
+        rot = rot or bool(z["abweichend"] or z["luecken"] or z["alt"] or z["fehler"])
+        print(f"PARITAET {tag} faelle={z['faelle']} gleich={z['gleich']} abweichend={len(z['abweichend'])} "
+              f"luecken={len(z['luecken'])} alt={len(z['alt'])} fehler={len(z['fehler'])}")
+        for k in ("abweichend", "luecken", "alt", "fehler"):
+            for x in z[k][:40]:
+                print(f"PARITAET   {k}: {x}")
+    print("PARITAET OHNE_VORLAGE " + json.dumps(dict(sorted(ohne.items(), key=lambda kv: -kv[1])), ensure_ascii=False))
+    print("PARITAET GESAMT " + json.dumps(gesamt) + (" ROT" if rot else " GRUEN"))
+    if a.json:
+        print(json.dumps(gesamt))
+    sys.exit(1 if rot else 0)
+
+
+if __name__ == "__main__":
+    main()

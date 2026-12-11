@@ -2,6 +2,12 @@
 
 > **Name:** Seit Version 3.17.0 (Oktober 2026) heißt das Programm **KaiScribe** (Familie: KaiScribe = Diktat/Befund, KaiView = Viewer, KaiRad = Dachname). Seit dem Umzug im November 2026 auch technisch: `KaiScribe.exe`, `%APPDATA%\KaiScribe`, `kaiscribe-praxis-key.json`, `X:\KaiScribe`. Übergang: Das Release enthält zusätzlich `rakscribe26.exe` (dieselbe Datei); alter Schlüsselname, alter Benutzer-Ordner (wird einmal kopiert) und `X:\RaKScribe` gehen als Rückfall weiter. Unverändert: Repo `RaKScribe26`, Pages-Pfad `/RaKScribe26/`, der Austausch-Ordner mit der Brücke `%LOCALAPPDATA%\RaKScribe`.
 
+> **Leitsatz (Georg Riegler 11.12.2026, oberste Prämisse):** Der Arzt diktiert nur Befundsätze und Ergebnisse. Titel,
+> Normaltext, Struktur, Nummerierung, Seite und Datum der Voruntersuchung baut KaiScribe – „Wir diktieren einzelne Sätze
+> Ergebnisse und Kaiscribe baut alles drum herum auf. Es muss alles automatisiert sein und eine Arbeitserleichterung für
+> uns!!“ Die Übung (`tools/uebung`) rechnet dafür mit demselben Code wie die Ordi; das Paritäts-Gate
+> (`tools/uebung/paritaet.py`, Regel-Register `uebung-paritaet-gate`) prüft das vor jedem Einspielen.
+
 **Intelligentes Reporting und strukturiertes radiologisches Befunden** – blitzschnell, hochpräzise und maßgeschneidert für den klinischen Alltag.
 
 KaiScribe ist ein hocheffizienter radiologischer Befundungsassistent. Es kombiniert die unglaubliche Geschwindigkeit und Qualität moderner Online-KI-Modelle mit dem bewährten lokalen Workflow, um Diktate in Sekundenschnelle in strukturierte Berichte (mit *Befund* und *Beurteilung*) zu übersetzen und direkt in Ihr RIS oder Word einzufügen.

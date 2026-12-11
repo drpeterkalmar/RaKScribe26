@@ -515,13 +515,16 @@ def geruest_erhalten(geruest, neu, diktat=""):
     dk = (diktat or "").lower()
     dreg = _regionen(dk)
     benutzt, out, hinweise = set(), [], []
+    nr = []                      # je Teil in out: Stelle des Gegenstücks im neuen Befund (Kette = CAS-Reihenfolge) | None
     for g in gb:
         k = next((j for j, n in enumerate(nb) if j not in benutzt and _passt(g, n)), None)
         gt = _teil_text(g_text, g)
         if k is None:
             out.append(("g", gt, g))
+            nr.append(None)
             continue
         benutzt.add(k)
+        nr.append(k)
         nt = _teil_text(n_text, nb[k])
         diktiert = bool(_teil_schluessel(g["titel"])[0] & dreg) or ("ganzbein" in dk and "ganzbein" in (g["titel"] or "").lower())
         if not diktiert:
@@ -544,8 +547,16 @@ def geruest_erhalten(geruest, neu, diktat=""):
                 nt = streichen_wort(nt, s)
         nt = _doppelte_punkte_weg(nt, [t for art, t, _b in out if art == "g"])
         reg = _teil_schluessel(n["titel"])[0]
-        stelle = max((i for i, (_a, _t, b) in enumerate(out) if reg & _teil_schluessel(b["titel"])[0]), default=len(out) - 1)
-        out.insert(stelle + 1, ("n", nt, n))
+        gleich = [i for i, (_a, _t, b) in enumerate(out) if reg & _teil_schluessel(b["titel"])[0]]
+        if gleich:
+            stelle = max(gleich) + 1          # z. B. „Funktionsaufnahmen der LWS“ hinter den LWS-Teil
+        else:
+            # kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026, Übung 09.12. RH57: Gerüst „Ganzbeinaufnahme“, Knie diktiert →
+            # Knie stand UNTER dem Ganzbein): eigener neuer Teil an seine Stelle in der Kette (CAS-Reihenfolge), d. h. vor
+            # den ersten Teil, dessen Gegenstück im neuen Befund später kommt – sonst ans Ende wie bisher
+            stelle = next((i for i, x in enumerate(nr) if x is not None and x > j), len(out))
+        out.insert(stelle, ("n", nt, n))
+        nr.insert(stelle, j)
     ergebnis = "\n\n\n".join(t.strip() for _a, t, _b in out)
     if ergebnis.strip() == n_text:
         return neu, []

@@ -361,7 +361,7 @@ def cas_wahlen(segmente, ctx):
         wahlen.append(w)
     segmente, wahlen, inhalt_hinweise = _becken_huefte_kombi(segmente, wahlen, inhalt_hinweise, ctx)
     hinweise = cv.hinweise(segmente, wahlen, ctx.cas, ctx.templates) + inhalt_hinweise + _strahl_hinweise(segmente, wahlen) \
-        + _seite_hinweise(segmente, wahlen)
+        + _seite_hinweise(segmente, wahlen, ctx.ibl.bausteine if ctx.ibl else None)
     if inhalt_hinweise:   # Protokoll ohne Diktatinhalt (Umbau Schritt 23): nur die Zahl
         ctx.log(f"[CAS] {len(inhalt_hinweise)} Prüfzeile(n) zur Satz-Zuordnung")
     # kaiscribe-funktion-n1 (RH 97): Funktionsaufnahmen laut CAS → eigener Abschnitt nach HWS/LWS in 2 Ebenen
@@ -371,7 +371,7 @@ def cas_wahlen(segmente, ctx):
     segmente, wahlen, hinweise, n_log = cv.nicht_diktiert_ergaenzen(segmente, wahlen, hinweise, ctx.cas, ctx.templates,
                                                                     ctx.ibl.bausteine if ctx.ibl else None)
     # kaiscribe-ursula-2011-text-n1 (Punkt 6): auch ein nicht diktierter Teil ohne Seite (Ganzbein) → rote Prüfzeile
-    hinweise += [h for h in _seite_hinweise(segmente, wahlen) if h not in hinweise]
+    hinweise += [h for h in _seite_hinweise(segmente, wahlen, ctx.ibl.bausteine if ctx.ibl else None) if h not in hinweise]
     for z in f_log + n_log:
         ctx.log("[CAS] " + z)
     for i, w in enumerate(wahlen, 1):
@@ -391,13 +391,27 @@ STRAHL_FEHLT = "{name}: Nummer (I–V) nicht diktiert – bitte im Befund ergän
 SEITE_FEHLT = "{name}: Seite weder in der CAS-Leistung noch im Diktat – bitte prüfen (wird nicht geraten)"
 
 
-def _seite_hinweise(segmente, wahlen):
+def _ibl_eine_seite(l, bausteine):
+    """kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026, Übung RH57 „Untere Extrem.steh.Ganzaufn.1“ + LAMA rechts): ein
+    IB-Lab-Baustein derselben Region mit Inhalt hat GENAU EINE Seite gemessen = Beleg aus dem Bild (nicht geraten)."""
+    for b in bausteine or []:
+        reg = b.regionen or set()
+        seiten = {str(x).lower() for x in (b.seiten or [])}
+        if reg & set(l.regionen) and len(seiten) == 1 and seiten <= {"rechts", "links"} and (b.befundteil or b.ergebnis):
+            return True
+    return False
+
+
+def _seite_hinweise(segmente, wahlen, bausteine=None):
     """kaiscribe-schulter-ergebnis-n1 (Georg 23.11.2026, Punkt 55, RH 60): seitenlose CAS-Leistung einer paarigen Region
-    (z. B. „Hüft-OP“) und keine Seite im Diktat → rote Prüfzeile (Bildkopf/Ausschluss nur mit Beleg, sonst nie raten)."""
+    (z. B. „Hüft-OP“) und keine Seite im Diktat → rote Prüfzeile (Bildkopf/Ausschluss nur mit Beleg, sonst nie raten).
+    Beleg: IB Lab hat genau eine Seite gemessen (LAMA bei Ganzbein einseitig) → keine Zeile."""
     out = []
     for seg, w in zip(segmente, wahlen):
         l = w.leistung if w is not None else None
         if l is None or l.seite or not (l.regionen & cv.PAARIG) or br.diktierte_seite(seg) or w.art == "kombi":
+            continue
+        if _ibl_eine_seite(l, bausteine):
             continue
         h = SEITE_FEHLT.format(name=l.label)
         if h not in out:

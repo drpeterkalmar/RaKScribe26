@@ -36,8 +36,13 @@ def main(argv=None, spiegel_modul=None, heute=None):
     ap.add_argument("--trocken", action="store_true", help="nur sagen, was passieren würde")
     ap.add_argument("--ohne-spiegel", action="store_true", help="nur alte Tage aufräumen")
     ap.add_argument("--ohne-geruest", action="store_true", help="Gerüst nicht nachrechnen")
+    ap.add_argument("--tage-auflisten", action="store_true", help="nur die vorhandenen Übungstage nennen (vm_uebung neu-spiegeln)")
     a = ap.parse_args(argv)
     daten = os.path.join(a.basis, "daten")
+    if a.tage_auflisten:            # kaiscribe-knie-ganzbein-n1: alle Tage mit dem Brücken-Code neu erzeugen
+        for t in K.tage(daten):
+            print(f"AUFFRISCHEN TAG {t}")
+        return 0
     heute = heute or K.jetzt().date()
     vorhanden = K.tage(daten)
     p = plan(vorhanden, heute)

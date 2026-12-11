@@ -1,5 +1,9 @@
 # KaiScribe-Übungsmodus (kaiscribe-uebung-n1, 25.11.2026)
 
+**Leitsatz (Georg Riegler 11.12.2026):** Der Arzt diktiert nur Befundsätze und Ergebnisse. Titel, Normaltext, Struktur,
+Nummerierung, Seite und Datum der Voruntersuchung baut KaiScribe. „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!!“ –
+die Übung ist nur dann richtig, wenn sie für dieselben Eingaben denselben Befund liefert wie die Ordi (Punkt 14).
+
 Georg 24./25.11.: „Man spiegelt einen Tag … nichts wird irgendwo hin geschickt.“ Peter 25.11.: „1a mit Senf, 2 rg und kp,
 auch von zuhause mit der Web-App.“
 
@@ -85,6 +89,26 @@ auch von zuhause mit der Web-App.“
     die Prompts, Browser schickt die Antworten), der Dienst öffnet weiter keine Verbindung und startet keinen Prozess.
     Bauten vor 3.35.8 rechnen noch mit der Web-Kette. Test: `tests/offline/test_uebung_befund_kette.py`.
 
+14. **Gleich wie in der Ordi – Paritäts-Gate** (kaiscribe-knie-ganzbein-n1, Georg 11.12.2026, Übung 09.12. RH57:
+    Knie diktiert → nur „Ganzbeinaufnahme“ oben, nicht fett):
+    - **Gerüst-Modus wie die EXE:** Vollansicht, unberührtes IB-Lab-Gerüst im Befundfeld, links noch kein Diktat
+      (`uebung.ts nurGeruest` = `RaKScribe._nur_geruest`) → das Diktat baut einen NEUEN Befund mit der Ordi-Kette
+      (vorher: Ergänzung ans Gerüst → Knie-Sätze unter dem Ganzbein-Titel, kein Knie-Abschnitt). Nicht diktierte
+      Gerüst-Teile bleiben wörtlich (`befundfeld.geruest_erhalten` der Fassung, im Dienst); neue Teile in CAS-Reihenfolge.
+      Kompakt (kp) bleibt wie in der EXE Ergänzung des Vorschlags.
+    - **Titel fett:** fertiger Befund/Ergänzung/geladener Fall → Ansicht „Formatiert“ (vorher blieb „Bearbeiten“ = „## …“).
+    - **Übungsdaten nur mit Brücken-Code:** `spiegel.leistungen_bruecke` hat keinen stillen Rückfall mehr (ohne Brücke,
+      Katalog oder Zuordnung → `SPIEGEL FEHLER`, nichts geschrieben); `roh.json` trägt zusätzlich `db_leistungen`
+      (nur Kürzel/Tarif-Text/Modalität/Ziffer/Accession) für das Gate. Alte Tage: `vm_uebung.py neu-spiegeln`.
+    - **Gate** `paritaet.py` (VM): je Fall aller Tage Text-Diktat aus dem damals vidierten Befund, Modell-Attrappe;
+      **Ordi** = Leistungen frisch mit der Brücke aus `db_leistungen` → `cas_leistungen_/cas_kontext_`-Datei →
+      `cas_auftrag.Kanal` der Fassung, IB Lab frisch aus der Ablage, Kontext wie `RaKScribe._pipeline_kontext`;
+      **Übung** = `Dienst.befund` (roh/kette/haus). Rot bei Abweichung, Lücke (Leistung ohne Abschnitt und ohne
+      Prüfzeile), Tag ohne CAS-Rohdaten, Fehler. Ausgabe nur Zähler/RH/Kürzel. **Pflicht:** `vm_uebung.py einspielen`
+      prüft das neue Paket VOR dem Einspielen (rot → nichts eingespielt; `--nach-spiegeln` nur bei veralteten Daten:
+      einspielen, alle Tage neu, Gate, rot → automatisch `zurueck`); `auffrischen` prüft danach die eingespielte Fassung;
+      vor einem EXE-Release `vm_uebung.py paritaet --version <neu>`. Test: `tests/offline/test_uebung_paritaet.py`.
+
 ## Harte Sperre (Code, keine Einstellung)
 
 - Web: `sperreEinrichten()` vor dem ersten Render – Zwischenablage, sendBeacon, WebSocket, window.open und jedes
@@ -109,6 +133,8 @@ python3 tools/uebung/vm_uebung.py spiegeln 20261123          # Tag spiegeln (CAS
 `python3 tools/uebung/vm_uebung.py einspielen` baut seit versionen-n1 fehlende Versionen gleich mit (`--ohne-versionen`: nicht)
 `python3 tools/uebung/vm_uebung.py zurueck`   # voriges Paket (vor dem letzten einspielen) zurück + Neustart
 `python3 tools/uebung/vm_uebung.py geruest [JJJJMMTT]`   # Gerüst wie in der Ordi neu rechnen (alle Tage × Versionen)
+`python3 tools/uebung/vm_uebung.py paritaet [--version X.Y.Z] [--tag JJJJMMTT]`   # Paritäts-Gate Ordi ↔ Übung (nur lesen)
+`python3 tools/uebung/vm_uebung.py neu-spiegeln`   # alle vorhandenen Tage mit dem Brücken-Code neu erzeugen (CAS nur SELECT)
 `/usr/bin/python3 tools/uebung/e2e_uebung_web.py --probe --handy`   # iPhone-Größe (390×844, Touch), lokal ohne Geld
 
 Rückweg: `vm_uebung.py zurueck` (voriges Paket) bzw. `vm_uebung.py aus` (Aufgabe aus, `tailscale serve --https=8555 off`). Live-Betrieb (EXE, Brücke, Roboter) ist

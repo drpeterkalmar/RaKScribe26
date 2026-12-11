@@ -46,6 +46,8 @@ const NUMMERN_ENTPRELLEN_MS = 300;   // kaiscribe-nummern-zeller-n1: Ergebnis-Nu
 const EINBAU_STATUS: Partial<Record<Modus, { aufnahme: string; pause: string }>> = {
   ergaenzung: { aufnahme: 'Ergänzung · Aufnahme läuft', pause: 'Ergänzung · Pause – Record: weiter · INS: einbauen' },
   neu: { aufnahme: 'Neuer Befund · Aufnahme läuft', pause: 'Neuer Befund · Pause – Record: weiter · INS: Befund erstellen' },
+  geruest: { aufnahme: 'Neuer Befund (IB-Lab-Gerüst) · Aufnahme läuft',
+    pause: 'Neuer Befund (IB-Lab-Gerüst) · Pause – Record: weiter · INS: Befund erstellen' },
 };
 import { transcribeAudio, transcribeFullAudioWithGoogle, mitFallback, getSttToken, type SttKontext, type SttSchluessel, type Phrasen } from './stt.ts';
 import { LaufVerwaltung, befundLauf, uiAktion, type Lauf, type BefundUi, type AppZustand } from './lauf.ts';
@@ -57,7 +59,7 @@ import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav 
 import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
-import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, ansichtText, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
+import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
 
@@ -382,6 +384,7 @@ export default function App() {
   // 3.19.16 Befundfeld (Sync: RaKScribe.py): Art des laufenden Diktats, erster/letzter KaiScribe-Stand des Falls
   // (Reset / Restructure-Diff), ein Schritt zurück (Strg+Z), Feldinhalt vor dem Lauf
   const einbauRef = useRef<Modus | null>(null);
+  const geruestLaufRef = useRef<string>('');   // kaiscribe-knie-ganzbein-n1: Gerüst beim Start (EXE _vor_lauf im GERUEST-Modus)
   const standErstRef = useRef<string | null>(null);
   const standKsRef = useRef<string | null>(null);
   const transkriptKsRef = useRef<string | null>(null);
@@ -643,6 +646,9 @@ export default function App() {
   const ohneKiFertig = (sonst: () => void) => () => {
     if (!ohneKiRef.current) {
       sonst();
+      // kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026: Überschrift „nicht fett“): fertiger Befund steht wie in der EXE
+      // formatiert da (Titel fett) – nicht als Rohtext „## …“ der Ansicht „Bearbeiten“
+      setReportView('formatiert');
       const u = unklarRef.current;   // kaiscribe-nummern-zeller-n1: rote Prüfzeile sichtbar (Sync: EXE CAS-Hinweise)
       if (u.length) setStatusText('⚠ ' + u[0] + (u.length > 1 ? ` (+${u.length - 1})` : ''));
       return;
@@ -802,7 +808,13 @@ export default function App() {
       setRepariert('');
       setTranscript(basis);
       // 3.19.16: das rechte Feld wird beim Start nie mehr geleert — Text rechts = Ergänzung (befundfeld.ts modus)
-      einbauRef.current = modus(structuredReportRef.current, false, !!einfuegeZielRef.current, false, abgeschlossen);
+      // kaiscribe-knie-ganzbein-n1: Übung mit unberührtem IB-Lab-Gerüst = EXE-Modus GERUEST (neuer Befund, Ordi-Kette)
+      const zielJetzt = einfuegeZielRef.current;
+      const geruest = !!UEBUNG_BASIS && nurGeruest(ueFallRef.current, structuredReportRef.current, basis,
+        !!zielJetzt && zielJetzt[0] !== zielJetzt[1]);
+      if (geruest) einfuegeZielRef.current = null;   // Cursor im Gerüst: wie die EXE neuer Befund statt Einfügen
+      geruestLaufRef.current = geruest ? structuredReportRef.current : '';
+      einbauRef.current = modus(structuredReportRef.current, geruest, !!einfuegeZielRef.current, false, abgeschlossen);
       vorLaufRef.current = structuredReportRef.current;
       ergBisRef.current = 0; ergOffenRef.current = 0; ergKetteRef.current = Promise.resolve();
       ergZielRef.current = einfuegeZielRef.current; ergLetztRef.current = null; ergVorherRef.current = null;
@@ -1047,6 +1059,7 @@ export default function App() {
         einfuegeZielRef.current = null;
         einbauRef.current = null;
         setStatus('ready');
+        setReportView('formatiert');   // kaiscribe-knie-ganzbein-n1: Ergänzung fertig → Titel wieder fett (wie EXE)
         if (kontrolle) { setBefundWartet(true); setStatusText(ergEolRef.current ? ERGAENZUNG_EOL_FERTIG : `${ERGAENZUNG} eingefügt`); }
         else if (await copyTextToClipboard(structuredReportRef.current)) { gesendetRef.current = true; setStatusText(`${ERGAENZUNG} eingefügt`); }
         ergEolRef.current = false;
@@ -1334,7 +1347,8 @@ export default function App() {
   const befundKette = (text: string, ctx: PipelineKontext): Promise<string> => {
     const d = ueDienstRef.current, f = ueFallRef.current;
     if (!ueEXEKette() || !d || !f) return befundAusDiktat(text, ctx);
-    return befundUeberDienst(d, ueTagRef.current, f.id, text, ctx);
+    const g = einbauRef.current === 'geruest' ? geruestLaufRef.current : '';   // kaiscribe-knie-ganzbein-n1
+    return befundUeberDienst(d, ueTagRef.current, f.id, text, ctx, undefined, g);
   };
   const [ueSttRest, setUeSttRest] = useState<number>(0);
   const [ueErgebnis, setUeErgebnis] = useState<{ ablage: string; zahlen?: Zahlen; befund: string } | null>(null);
@@ -1392,6 +1406,7 @@ export default function App() {
       // der Arzt am Diktier-PC beim Öffnen sieht, steht schon im Befundfeld (Reset = dieses Gerüst); das Diktat ergänzt es
       const g = geruestText(fall);
       if (g) kompaktVorschlagSetzen(g, true);
+      setReportView('formatiert');   // kaiscribe-knie-ganzbein-n1: Gerüst wie in der EXE mit fetten Titeln
       setStatusText(g ? 'Fall geladen – Gerüst wie in der Ordi steht im Befund · Diktat (F10) ergänzt es'
         : 'Fall geladen – Diktat (F10) oder Text tippen + „Befund aus Text“');
       // schon abgegeben (z. B. in der Ordi, jetzt am Handy/Heim-PC): Korrigieren/Lösung gleich wieder anbieten

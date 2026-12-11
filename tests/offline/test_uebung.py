@@ -418,7 +418,8 @@ bk_imp = {a.name for n in ast.walk(bk) if isinstance(n, ast.Import) for a in n.n
          {n.module for n in ast.walk(bk) if isinstance(n, ast.ImportFrom)}
 check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs-Modul)",
       bk_imp <= {"__future__", "hashlib", "json", "os", "sys", "threading", "befund_regeln", "cas_vorlagen", "gemini",
-                 "llm_anbieter", "pipeline", "ibl_bausteine", "misheard"}, bk_imp)
+                 "llm_anbieter", "pipeline", "ibl_bausteine", "misheard",
+                 "befundfeld"}, bk_imp)   # knie-ganzbein-n1: Gerüst-Teile behalten wie die EXE (nur re + befund_regeln)
 km = ast.parse((ROOT / "source_code" / "ki_maske.py").read_text(encoding="utf-8"))
 km_imp = {a.name for n in ast.walk(km) if isinstance(n, ast.Import) for a in n.names} | \
          {n.module for n in ast.walk(km) if isinstance(n, ast.ImportFrom)}

@@ -175,8 +175,9 @@ class Dienst:
         q = getattr(self, "ks_prog", None) or KS_PROG
         return (q, "prog") if os.path.isfile(os.path.join(q, "pipeline.py")) else (None, None)
 
-    def befund(self, tag, fid, diktat, antworten, version=None):
-        """Befund-Kette der EXE für einen Übungsfall (befund_kette) → dict für /api/befund (Befund maskiert)."""
+    def befund(self, tag, fid, diktat, antworten, version=None, geruest=""):
+        """Befund-Kette der EXE für einen Übungsfall (befund_kette) → dict für /api/befund (Befund maskiert).
+        geruest = unberührtes IB-Lab-Gerüst im Befundfeld (EXE-Modus GERUEST, kaiscribe-knie-ganzbein-n1)."""
         quelle, fassung = self.ks_quelle(version)
         if not quelle:
             return None
@@ -189,7 +190,7 @@ class Dienst:
                      if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
         erg = BK.fassung(quelle).befund(diktat, leist, kette.get("ibl") or None, antworten, vorbefund=vb,
-                                        kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""))
+                                        kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), geruest=geruest)
         erg["fassung"] = fassung
         if erg.get("fertig"):
             namen, geb = [x for x in roh.get("namen") or [] if x], roh.get("geb")
@@ -497,6 +498,9 @@ class Handler(BaseHTTPRequestHandler):
             # Befund wie in der Ordi: EXE-Kette der Fassung, Modell-Antworten vom Browser (Runden bis fertig)
             tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
             diktat = str(body.get("diktat") or "")[:20000]
+            # kaiscribe-knie-ganzbein-n1: unberührtes IB-Lab-Gerüst (Vollansicht) = EXE-Modus GERUEST → neuer Befund,
+            # nicht diktierte Gerüst-Teile bleiben (befundfeld.geruest_erhalten der Fassung)
+            geruest = str(body.get("geruest") or "")[:20000]
             ant = body.get("antworten") or {}
             if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid) or not isinstance(ant, dict) or len(ant) > MAX_ANTWORTEN:
                 return self._json(400, {"fehler": "eingabe"})
@@ -513,7 +517,7 @@ class Handler(BaseHTTPRequestHandler):
             if not d.fall(tag, self._variante(q), fid, k):
                 return self._json(404, {"fehler": "fall"})
             try:
-                erg = d.befund(tag, fid, diktat, antworten, self._version_der_anfrage(k, body))
+                erg = d.befund(tag, fid, diktat, antworten, self._version_der_anfrage(k, body), geruest=geruest)
             except Exception as ex:   # noqa: BLE001 – nie Inhalte ins Protokoll/an den Browser, nur die Art
                 d.zaehler.zaehlen(k, "befund_fehler")
                 return self._json(500, {"fehler": "kette", "art": type(ex).__name__})

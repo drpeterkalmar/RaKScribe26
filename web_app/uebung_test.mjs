@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { geminiNoetig } from './src/llmAnbieter.ts';
-import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, geruestText, ansichtText } from './src/uebung.ts';
+import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, geruestText, nurGeruest, ansichtText } from './src/uebung.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -261,11 +261,43 @@ check(ansichtText({ id: 'RH1', ansicht: 'kompakt' }).startsWith('Kompakt') && an
   check(rr.report === 'R' && rufe[0][0] === 'https://d.example/api/befund' && rufe[0][1].method === 'POST'
     && body.tag === '20261204' && body.id === 'RH9' && body.diktat === 'diktat' && body.antworten['a'.repeat(64)] === 'x'
     && rufe[0][1].headers.Authorization === 'Bearer T', 'Client: POST /api/befund mit Diktat und Antworten', rufe);
-  check(/befundUeberDienst\(d, ueTagRef\.current, f\.id, text, ctx\)/.test(appQ) && /if \(!ueEXEKette\(\) \|\| !d \|\| !f\) return befundAusDiktat\(text, ctx\)/.test(appQ)
+  check(/befundUeberDienst\(d, ueTagRef\.current, f\.id, text, ctx, undefined, g\)/.test(appQ) && /if \(!ueEXEKette\(\) \|\| !d \|\| !f\) return befundAusDiktat\(text, ctx\)/.test(appQ)
     && /: befundKette\(text, ctx\);/.test(appQ) && /\(t, signal\) => befundKette\(t, genKontext\(lauf, signal\)\)/.test(appQ),
   'App: Übung = EXE-Kette über den Dienst (Diktat und Befund aus Text), ohne Übung/Fall Web-Kette wie bisher');
   check(/ueEXEKette\(!!ziel \|\| ergaenzung\) \? async text => text/.test(appQ) && /ueEXEKette\(\) \? async t => t/.test(appQ),
     'App: in der Übung kein Call 0 / keine doppelte Fehlhör-Korrektur vor der EXE-Kette');
+}
+
+// ── kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026, Übung 09.12. RH57: Knie diktiert → nur „Ganzbeinaufnahme“ oben, nicht fett) ──
+{
+  const G = '## Ganzbeinaufnahme im Stand\n\n## Befund\nHKA-Winkel rechts 179,2°.\n\n## Ergebnis\nRegelrechte Beinachse rechts.';
+  const rg = { id: 'RH57', ansicht: 'voll', geruest: G }, kp = { id: 'RH57', ansicht: 'kompakt', geruest: G };
+  check(nurGeruest(rg, G + '\n', '') === true, 'Gerüst-Modus: Vollansicht, unberührtes IB-Lab-Gerüst, noch kein Diktat → neuer Befund (EXE _nur_geruest)');
+  check(nurGeruest(rg, G + '\nKniegelenk: Gonarthrose.', '') === false, 'Gerüst geändert → kein Gerüst-Modus (Ergänzung wie EXE)');
+  check(nurGeruest(rg, G, 'Kniegelenk: Gonarthrose.') === false, 'links steht schon Diktat → kein Gerüst-Modus (Nachdiktat)');
+  check(nurGeruest(rg, G, '', true) === false, 'Markierung im Gerüst → ersetzt (kein Gerüst-Modus, wie EXE)');
+  check(nurGeruest(kp, G, '') === false, 'Kompakt (kp) → wie die EXE Ergänzung des Vorschlags, kein Gerüst-Modus');
+  check(nurGeruest({ id: 'RH1', ansicht: 'voll' }, '', '') === false && nurGeruest(null, G, '') === false, 'ohne Gerüst/Fall → nie');
+  check(/const geruest = !!UEBUNG_BASIS && nurGeruest\(ueFallRef\.current, structuredReportRef\.current, basis,/.test(appQ)
+    && /einbauRef\.current = modus\(structuredReportRef\.current, geruest, !!einfuegeZielRef\.current, false, abgeschlossen\)/.test(appQ),
+  'App: Aufnahme-Start fragt den Gerüst-Modus ab (vorher fest „false“ → Knie-Diktat als Ergänzung ans Ganzbein-Gerüst)');
+  check(/const g = einbauRef\.current === 'geruest' \? geruestLaufRef\.current : ''/.test(appQ),
+    'App: im Gerüst-Modus geht das Gerüst an die Ordi-Kette (Gerüst-Teile behalten wie die EXE)');
+  check((appQ.match(/setReportView\('formatiert'\)/g) || []).length >= 4 && /sonst\(\);\s*\/\/[^\n]*\n[^\n]*\n\s*setReportView\('formatiert'\)/.test(appQ),
+    'App: fertiger Befund/Ergänzung/Fall-Laden → Ansicht „Formatiert“ (Titel fett wie EXE, nicht „## …“)');
+  const { befundUeberDienst } = await import('./src/uebungKette.ts');
+  const gesehen = [];
+  const d = { befund: async (tag, id, diktat, ant, geruest) => { gesehen.push(geruest); return { fertig: true, report: 'R' }; } };
+  const ctx = { status: () => {}, pruefzeilen: () => {}, ohneKi: () => {} };
+  await befundUeberDienst(d, 't', 'RH57', 'Knie', ctx, async () => 'x', G);
+  await befundUeberDienst(d, 't', 'RH57', 'Knie', ctx, async () => 'x');
+  check(gesehen[0] === G && gesehen[1] === undefined, 'Kette: Gerüst nur im Gerüst-Modus an den Dienst', gesehen);
+  const rufe = [];
+  const cli = new UebungDienst('https://d.example', async (u, o) => { rufe.push([u, o]); return { ok: true, status: 200, json: async () => ({ fertig: true }) }; });
+  cli.token = 'T';
+  await cli.befund('t', 'RH57', 'Knie', {}, G);
+  await cli.befund('t', 'RH57', 'Knie', {});
+  check(JSON.parse(rufe[0][1].body).geruest === G && !('geruest' in JSON.parse(rufe[1][1].body)), 'Client: geruest nur wenn gesetzt', rufe.map(r => r[1].body));
 }
 
 console.log(`\n${n - fail}/${n} PASS`);

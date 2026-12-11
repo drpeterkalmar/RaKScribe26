@@ -16,6 +16,15 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
                                                              alte Tage > 8 Wochen weg). Ohne Neustart, nightly 19:30.
   python3 tools/uebung/vm_uebung.py geruest [JJJJMMTT]       (ordi-setting-n1) Gerüst wie in der Ordi für einen bzw. alle
                                                              gespiegelten Tage × jede Version neu rechnen (als rakauto, X:)
+  python3 tools/uebung/vm_uebung.py paritaet [--version X.Y.Z] [--tag JJJJMMTT]
+                                                             (kaiscribe-knie-ganzbein-n1) Paritäts-Gate: alle Fälle aller
+                                                             Übungstage durch Ordi-Kette (Brücke + EXE-Kontext) und Übungs-
+                                                             Kette (Dienst) → gleich? + jede Leistung Abschnitt/Prüfzeile
+  python3 tools/uebung/vm_uebung.py einspielen [--nach-spiegeln]
+                                                             Gate PFLICHT: vorher mit dem neuen Paket (rot → kein Einspielen).
+                                                             --nach-spiegeln (nur wenn die Übungsdaten selbst veraltet sind):
+                                                             einspielen, alle Tage neu spiegeln + Gerüst, dann Gate – rot →
+                                                             automatisch zurück auf das vorige Paket
   python3 tools/uebung/vm_uebung.py korrekturen [--seit JJJJMMTT] [--json] [--mit-probe]
                                                              nur lesen, anonym: je Fall abgegeben → korrigiert (Browser-
                                                              Korrektur + in Word geänderte docx) = Quelle für Regel-Vorschläge
@@ -45,7 +54,8 @@ import uebung_kern as K  # noqa: E402
 
 E = 'C:\\RaK\\einrichtung\\uebung'
 B = 'C:\\RaK\\kaiscribe_uebung'
-PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js', 'geruest.py', 'befund_kette.py']
+PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js', 'geruest.py', 'befund_kette.py',
+        'paritaet.py']
 URL = 'https://dexa.taild969f0.ts.net:8555/'
 VW_NAME = 'KaiScribe-Übung {}'
 VW_NACHBAR = 'DEXA-VM rakauto (Automaten-Konto)'
@@ -331,6 +341,56 @@ def geruest(t, q, extra):
     return ok
 
 
+def alskonto_datei(t, q, pfad_vm, argumente, frist=None):
+    """Python-Datei (voller VM-Pfad) als rakauto (X: über laufwerke.cmd) → (ok, Ausgabe)."""
+    teile = ", ".join("'%s'" % x for x in [pfad_vm] + list(argumente))
+    huelle = ("$ErrorActionPreference = 'Continue'\n[Console]::OutputEncoding = [Text.Encoding]::UTF8\n"
+              "$env:PYTHONIOENCODING = 'utf-8'\n"
+              "$a = @('/c', 'C:\\RaK\\laufwerke.cmd', 'C:\\Windows\\py.exe', '-3.12', '-X', 'utf8', %s)\n"
+              "& cmd.exe @a 2>&1 | ForEach-Object { \"$_\" }\n'PY_RC=' + $LASTEXITCODE\n" % teile)
+    p = os.path.join(t, 'datei_lauf.ps1')
+    with open(p, 'w', encoding='utf-8-sig') as f:
+        f.write(huelle)
+    AV.hoch(q, p, E + '\\datei_lauf.ps1')
+    rc, aus = AV.alskonto(q, E + '\\datei_lauf.ps1', frist or int(os.environ.get('VM_FRIST', '2400')))
+    return 'PY_RC=0' in aus, aus
+
+
+def _paritaet_zeigen(aus):
+    print('\n'.join(re.sub(r'\b\d{9,}\b', '<nr>', z) for z in aus.splitlines()
+                    if z.startswith(('PARITAET', 'PY_RC', 'Traceback')) or re.match(r'^\w*Error', z)))
+
+
+def paritaet(t, q, extra, paket_vm=None):
+    """kaiscribe-knie-ganzbein-n1: Paritäts-Gate auf der VM (eingespielt, eine Version oder ein hochgeladenes Paket)."""
+    i = 0
+    while i < len(extra):
+        if extra[i] == '--version' and i + 1 < len(extra) and K.VERSION_RE.match(extra[i + 1]) \
+                or extra[i] == '--tag' and i + 1 < len(extra) and K.TAG_RE.match(extra[i + 1]):
+            i += 2
+            continue
+        raise SystemExit('UEBUNG_VM FEHLER Argumente')
+    if paket_vm:
+        AV.hoch(q, os.path.join(HIER, 'paritaet.py'), E + '\\paritaet.py')
+        ok, aus = alskonto_datei(t, q, E + '\\paritaet.py', ['--basis', B, '--paket', paket_vm] + extra)
+    else:
+        ok, aus = alskonto_py(t, q, 'paritaet.py', ['--basis', B] + extra, 2400)
+    _paritaet_zeigen(aus)
+    print('UEBUNG_VM PARITAET ' + ('GRUEN' if ok else 'ROT'))
+    return ok
+
+
+def alle_neu_spiegeln(t, q):
+    """Alle vorhandenen Übungstage mit dem eingespielten Spiegel (Brücken-Code) neu erzeugen (CAS nur SELECT) + Gerüst."""
+    ok, aus = alskonto_py(t, q, 'auffrischen.py', ['--basis', B, '--tage-auflisten'], 300)
+    tage = sorted({m for m in re.findall(r'AUFFRISCHEN TAG (\d{8})', aus)})
+    print('UEBUNG_VM neu spiegeln: ' + (' '.join(tage) or '-'))
+    alle_ok = ok and bool(tage)
+    for tag in tage:
+        alle_ok = spiegeln(t, q, tag, ['--max', '200']) and alle_ok
+    return alle_ok
+
+
 def spiegeln(t, q, tag, extra):
     if not K.TAG_RE.match(tag) or any(not re.fullmatch(r'--erkunden|--max|\d{1,3}', x) for x in extra):
         raise SystemExit('UEBUNG_VM FEHLER Argumente')
@@ -353,7 +413,7 @@ def spiegeln(t, q, tag, extra):
 def main():
     a = sys.argv[1:]
     if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen',
-                             'auffrischen', 'geruest'):
+                             'auffrischen', 'geruest', 'paritaet', 'neu-spiegeln'):
         raise SystemExit(__doc__)
     with tempfile.TemporaryDirectory() as t:
         q = AV.quelle(t)
@@ -365,6 +425,10 @@ def main():
             sys.exit(0 if spiegeln(t, q, a[1], a[2:]) else 1)
         if a[0] == 'geruest':
             sys.exit(0 if geruest(t, q, a[1:]) else 1)
+        if a[0] == 'paritaet':
+            sys.exit(0 if paritaet(t, q, a[1:]) else 1)
+        if a[0] == 'neu-spiegeln':
+            sys.exit(0 if alle_neu_spiegeln(t, q) else 1)
         if a[0] == 'auffrischen':
             if any(x not in ('--ohne-spiegel', '--trocken') for x in a[1:]):
                 raise SystemExit('UEBUNG_VM FEHLER Argumente')
@@ -375,9 +439,17 @@ def main():
                                 if z.startswith(('AUFFRISCHEN', 'SPIEGEL', 'GERUEST', 'PY_RC', 'Traceback'))
                                 or re.match(r'^\w*Error', z)))
                 ok = ok and ok2
+            if not ('--trocken' in a):   # kaiscribe-knie-ganzbein-n1: Gate für die eingespielte Fassung (rot = melden)
+                ok = paritaet(t, q, []) and ok
             sys.exit(0 if ok else 1)
+        if any(x not in ('--konten', '--ohne-versionen', '--nach-spiegeln') for x in a[1:]):
+            raise SystemExit('UEBUNG_VM FEHLER Argumente')
         z = paket(t)
         AV.hoch(q, z, E + '\\paket.zip')
+        nach = '--nach-spiegeln' in a
+        if not nach and not paritaet(t, q, [], paket_vm=E + '\\paket.zip'):   # Gate PFLICHT vor dem Einspielen
+            print('UEBUNG_VM EINSPIELEN ABGEBROCHEN: Paritäts-Gate rot (nichts eingespielt)')
+            sys.exit(1)
         if '--konten' in a:
             k = konten_anlegen(t)
             AV.hoch(q, k, E + '\\konten.json')
@@ -385,6 +457,12 @@ def main():
         rc = ps(q, 'einrichten', 600)
         if rc == 0 and '--ohne-versionen' not in a:     # kaiscribe-uebung-versionen-n1: fehlende Versionen gleich mit
             rc = 0 if versionen_auffrischen(t, q) else 1
+        if rc == 0 and nach:            # Übungsdaten neu (Brücken-Code), dann Gate – rot → voriges Paket zurück
+            alle_neu_spiegeln(t, q)
+            if not paritaet(t, q, []):
+                print('UEBUNG_VM PARITAET ROT nach dem Neu-Spiegeln → zurück auf das vorige Paket')
+                ps(q, 'zurueck')
+                rc = 1
         sys.exit(rc)
 
 

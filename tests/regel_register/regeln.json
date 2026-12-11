@@ -2275,12 +2275,13 @@
      "def report_seite(report, seite):"
     ],
     "source_code/pipeline.py": [
-     "hinweise += [h for h in _seite_hinweise(segmente, wahlen) if h not in hinweise]"
+     "hinweise += [h for h in _seite_hinweise(segmente, wahlen, ctx.ibl.bausteine if ctx.ibl else None) if h not in hinweise]"
     ],
     "tests/offline/test_ursula_2011.py": [
      "6: nicht diktierter Ganzbein-Teil MIT LAMA (reiner IB-Lab-Teil)"
     ]
-   }
+   },
+   "notiz": "11.12.2026 (kaiscribe-knie-ganzbein-n1): Prüfwort nachgezogen – _seite_hinweise kennt die IB-Lab-Bausteine (Regel ibl-seite-beleg)."
   },
   {
    "id": "nie-dexa-vorlage",
@@ -2567,6 +2568,100 @@
     ]
    },
    "notiz": "Nur EXE-Kette (Übung rechnet seit 3.35.8 mit ihr); ersetzt den Brief-Punkt „rote Prüfzeile Kontrastmittelmenge“ (Georg 11.12.2026 17:47)"
+  },
+  {
+   "id": "leitsatz-arzt-diktiert-nur-saetze",
+   "titel": "LEITSATZ: Der Arzt diktiert nur Befundsätze und Ergebnisse. Titel, Normaltext, Struktur, Nummerierung, Seite und Datum der Voruntersuchung baut KaiScribe – in der Ordi und in der Übung gleich.",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH57, Tag 09.12., Knie re. mit Patella axial + Ganzbein mit LAMA: „ich diktier das kniegelenk. Keine Überschrift anstattdessen ganzbeinaufnahme oben als überschrift und diese nicht fett“; Nachtrag 17:57: „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!! … Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf.“, kaiscribe-knie-ganzbein-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "readme.md": [
+     "Der Arzt diktiert nur Befundsätze und Ergebnisse"
+    ],
+    "tools/uebung/README.md": [
+     "Der Arzt diktiert nur Befundsätze und Ergebnisse"
+    ]
+   },
+   "notiz": "Oberste Prämisse (Georg). Jede Abweichung Übung ↔ Ordi ist ein Fehler, den das Paritäts-Gate (uebung-paritaet-gate) vor dem Einspielen findet."
+  },
+  {
+   "id": "uebung-geruest-neuer-befund",
+   "titel": "Übung (Vollansicht): steht das unberührte IB-Lab-Gerüst im Befundfeld und links noch kein Diktat, baut das Diktat wie die EXE (_nur_geruest, Modus GERUEST) einen NEUEN Befund mit der Ordi-Kette – keine Ergänzung ans Gerüst",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH57, Tag 09.12., Knie re. mit Patella axial + Ganzbein mit LAMA: „ich diktier das kniegelenk. Keine Überschrift anstattdessen ganzbeinaufnahme oben als überschrift und diese nicht fett“; Nachtrag 17:57: „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!! … Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf.“, kaiscribe-knie-ganzbein-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "web_app/src/uebung.ts": [
+     "export const nurGeruest = "
+    ],
+    "web_app/src/App.tsx": [
+     "const geruest = !!UEBUNG_BASIS && nurGeruest(ueFallRef.current, structuredReportRef.current, basis,"
+    ],
+    "tools/uebung/befund_kette.py": [
+     "erg.report, gh = bf.geruest_erhalten(geruest, erg.report, diktat)"
+    ]
+   },
+   "notiz": "Ursache RH57: App.tsx gab modus(…, geruest=false) fest → Knie-Diktat als Ergänzung unter „## Ganzbeinaufnahme im Stand“, kein Knie-Abschnitt."
+  },
+  {
+   "id": "geruest-neuer-teil-cas-reihenfolge",
+   "titel": "Gerüst-Modus (EXE + Übung): ein neu diktierter Abschnitt ohne Gerüst-Gegenstück und ohne gleiche Region kommt an seine Stelle der Kette (CAS-Reihenfolge), nicht ans Ende – Knie re. mit Patella axial VOR Ganzbeinaufnahme",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH57, Tag 09.12., Knie re. mit Patella axial + Ganzbein mit LAMA: „ich diktier das kniegelenk. Keine Überschrift anstattdessen ganzbeinaufnahme oben als überschrift und diese nicht fett“; Nachtrag 17:57: „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!! … Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf.“, kaiscribe-knie-ganzbein-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befundfeld.py": [
+     "stelle = next((i for i, x in enumerate(nr) if x is not None and x > j), len(out))"
+    ]
+   },
+   "notiz": "Ergänzt georg-geruest-bleibt (23.11.): Gerüst-Teile bleiben wörtlich, nur die Reihenfolge der neuen Teile folgt der Kette."
+  },
+  {
+   "id": "uebung-ueberschriften-fett",
+   "titel": "Übung/Web: fertiger Befund, fertige Ergänzung und geladener Fall stehen in der Ansicht „Formatiert“ (Titel fett wie die EXE), nicht als Rohtext „## …“",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH57, Tag 09.12., Knie re. mit Patella axial + Ganzbein mit LAMA: „ich diktier das kniegelenk. Keine Überschrift anstattdessen ganzbeinaufnahme oben als überschrift und diese nicht fett“; Nachtrag 17:57: „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!! … Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf.“, kaiscribe-knie-ganzbein-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "web_app/src/App.tsx": [
+     "setReportView('formatiert');   // kaiscribe-knie-ganzbein-n1: Ergänzung fertig → Titel wieder fett (wie EXE)"
+    ]
+   },
+   "notiz": "Ursache: Ergänzung/Cursor schalten auf „Bearbeiten“ (Textfeld, rohe „##“) und blieben dort. Wie georg-ueberschriften-fett (23.11.) für die EXE."
+  },
+  {
+   "id": "uebung-paritaet-gate",
+   "titel": "Paritäts-Gate Pflicht vor jedem Einspielen (Übung; vor EXE-Releases für die neue Fassung): alle Fälle aller Übungstage durch Ordi-Kette (Brücke frisch, Auftrag/Kontext wie EXE) und Übungs-Kette (Dienst) → gleicher Befund; jede CAS-Leistung hat Abschnitt oder Prüfzeile; Übungsdaten nur mit Brücken-Code (kein stiller Rückfall)",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH57, Tag 09.12., Knie re. mit Patella axial + Ganzbein mit LAMA: „ich diktier das kniegelenk. Keine Überschrift anstattdessen ganzbeinaufnahme oben als überschrift und diese nicht fett“; Nachtrag 17:57: „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!! … Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf.“, kaiscribe-knie-ganzbein-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "tools/uebung/paritaet.py": [
+     "def tag_pruefen(basis, tag, quelle"
+    ],
+    "tools/uebung/vm_uebung.py": [
+     "if not nach and not paritaet(t, q, [], paket_vm=E + '\\\\paket.zip'):   # Gate PFLICHT vor dem Einspielen"
+    ],
+    "tools/uebung/spiegel.py": [
+     "raise BrueckeFehlt("
+    ]
+   },
+   "notiz": "Test: tests/offline/test_uebung_paritaet.py (synthetisch). Lauf auf der VM: vm_uebung.py paritaet [--version X]."
+  },
+  {
+   "id": "ibl-seite-beleg",
+   "titel": "Seitenlose CAS-Leistung einer paarigen Region (z. B. „Untere Extrem.steh.Ganzaufn.1“): misst IB Lab (LAMA) derselben Region genau EINE Seite, ist das der Beleg aus dem Bild → keine Prüfzeile „Seite weder in der CAS-Leistung noch im Diktat“; zwei oder keine Seite → Prüfzeile wie bisher (nie raten)",
+   "quelle": "Georg Riegler 11.12.2026 (Übung RH57, Tag 09.12., Knie re. + Ganzbein mit LAMA rechts; Leitsatz „Kaiscribe baut alles drum herum auf“, kaiscribe-knie-ganzbein-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/pipeline.py": [
+     "def _ibl_eine_seite(l, bausteine):",
+     "if _ibl_eine_seite(l, bausteine):"
+    ]
+   },
+   "notiz": "Ergänzt ursula-seite-laut-cas / Punkt 55 (RH 60): Beleg = IB-Lab-Messung einer Seite."
   }
  ]
 }

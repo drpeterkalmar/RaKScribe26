@@ -185,23 +185,39 @@ def tag_bewertung(tag, listdir=os.listdir):
     return {"ibl": len(ibl), "senf": len(senf), "punkte": 2 * len(ibl) + len(senf)}
 
 
-def leistungen_bruecke(db_leistungen):
+class BrueckeFehlt(RuntimeError):
+    """Brücken-Modul (leistungen.py + Katalog + Zuordnung) nicht da – dann wird NICHT gespiegelt."""
+
+
+def leistungen_bruecke(db_leistungen, streng=True):
     """CAS-Leistungen der Datenbank → Format der Brücke (kurz, text, appc, modalitaet, seite, vorlage, ohne_vorlage, ziffer …)
     – genau das, was KaiScribe am Diktier-PC bekommt (ris-mods bruecke/leistungen.aus_datenbank + Katalog/Zuordnung).
-    Ohne Brücken-Modul: Minimalform (Vorlage erkennt KaiScribe dann aus dem Text)."""
+    kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026 „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN“): KEIN stiller
+    Rückfall mehr auf eine Minimalform ohne Vorlage (die Übung hätte dann anders gerechnet als die Ordi) – ohne Brücke,
+    Katalog oder Zuordnung wirft streng=True BrueckeFehlt. streng=False nur für Tests ohne Brücke."""
     try:
         import leistungen as LB  # noqa: PLC0415 – Brücke (C:\\RaK\\kaiscribe_lernen\\prog\\bruecke)
         kd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(LB.__file__))), "katalog")
         kat = LB.katalog_laden([LB.KATALOG_LIVE, os.path.join(kd, LB.KATALOG_PAKET)])
-        try:
-            zu = LB.zuordnung_lesen(os.path.join(kd, LB.ZUORDNUNG))
-        except (OSError, ValueError):
-            zu = {}
+        zu = LB.zuordnung_lesen(os.path.join(kd, LB.ZUORDNUNG))
+        if not zu:
+            raise BrueckeFehlt("Zuordnung leer")
         return [dict(x) for x in LB.aus_datenbank(db_leistungen or [], kat, zu)]
-    except Exception:   # noqa: BLE001
+    except Exception as e:   # noqa: BLE001
+        if streng:
+            raise BrueckeFehlt(f"{type(e).__name__}: {e}"[:200]) from e
         return [{"kurz": l.get("kurz"), "text": l.get("text") or "", "appc": "", "modalitaet": l.get("modalitaet"),
                  "seite": None, "vorlage": None, "ohne_vorlage": False, "bekannt": bool(l.get("text")),
                  "ziffer": l.get("ziffer")} for l in db_leistungen or [] if l.get("untersuchung")]
+
+
+DB_FELDER = ("kurz", "text", "modalitaet", "untersuchung", "ziffer", "accession", "mammo", "seq")
+
+
+def db_roh(db_leistungen):
+    """CAS-Rohdaten der Leistungen (nur Kürzel/Tarif-Text/Modalität/Ziffer – keine Patientendaten) für das Paritäts-Gate
+    (paritaet.py rechnet daraus die Leistungen mit der Brücke von HEUTE neu und vergleicht mit roh.json)."""
+    return [{k: l.get(k) for k in DB_FELDER if k in l} for l in db_leistungen or [] if isinstance(l, dict)]
 
 
 VARA = re.compile(r"\bvara\b", re.I)
@@ -265,7 +281,8 @@ def fall_bauen(b, ausk, pat, tag):
                              if vb else None))
     anonym["hinweise"] = hinweise
     roh = {"id": fid, "nr": b["nr"], "kuerzel": b["wer"], "alter": gemeinsam["alter"], "namen": alle_namen, "geb": geb,
-           "leistungen": leistungen_bruecke(ausk.get("leistungen")), "senf": senf_roh}
+           "leistungen": leistungen_bruecke(ausk.get("leistungen")), "db_leistungen": db_roh(ausk.get("leistungen")),
+           "senf": senf_roh}
     return haus, anonym, roh
 
 
@@ -372,7 +389,11 @@ def main():
         sys.exit("tag JJJJMMTT")
     if a.erkunden:
         sys.exit(0 if zaehlen(a.tag) is not None else 1)
-    sys.exit(0 if tag_spiegeln(a.tag, a.basis, a.max) is not None else 1)
+    try:
+        sys.exit(0 if tag_spiegeln(a.tag, a.basis, a.max) is not None else 1)
+    except BrueckeFehlt as e:          # kaiscribe-knie-ganzbein-n1: ohne Brücken-Code kein Spiegel (nichts geschrieben)
+        print(f"SPIEGEL FEHLER Brücke nicht verfügbar – nichts geschrieben ({e})")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

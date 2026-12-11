@@ -161,6 +161,20 @@ N120b = N120.replace("Regelrechte Stellung des Beines. Unauffällige Hüftköpfe
 r, h = bf.geruest_erhalten(G120, N120b, "Knie links: geringe Gonarthrose. Ganzbein: geringe Varusstellung.")
 check("63: Ganzbein diktiert, LAMA-Satz fehlt im neuen Teil → Satz zurück + Prüfzeile (Diff-Wächter)",
       "HKA = 178,5°" in r and "Geringe Varusstellung." in r and any("wiederhergestellt" in x for x in h), f"{h}\n{r}")
+# kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026, Übung 09.12. RH57): Gerüst nur Ganzbein (LAMA), Knie diktiert → neuer
+# Knie-Teil steht an seiner Stelle der Kette (CAS: Knie vor Ganzbein), nicht unter dem Ganzbein
+G57 = "## Ganzbeinaufnahme im Stand\n\n## Ergebnis\nRegelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm)."
+N57 = ("## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nMediale Gonarthrose.\n\n## Ergebnis\nMäßige mediale "
+       "Gonarthrose rechts.\n\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nNormal.\n\n## Ergebnis\nRegelrechte Beinachse rechts "
+       "(HKA 0,8°, MAD 0,3 mm).")
+r, h = bf.geruest_erhalten(G57, N57, "Kniegelenk: mäßige mediale Gonarthrose.")
+tt = [z[3:] for z in r.splitlines() if z.startswith("## ") and z[3:] not in ("Befund", "Ergebnis")]
+check("RH57: Gerüst Ganzbein, Knie diktiert → Knie-Teil VOR dem Ganzbein (CAS-Reihenfolge), Ganzbein-Teil wörtlich",
+      tt == ["Kniegelenk rechts in 2 Ebenen mit Patella axial", "Ganzbeinaufnahme im Stand"] and G57.split("\n")[-1] in r, r)
+r, h = bf.geruest_erhalten(G120, N120, "Knie links: geringe Gonarthrose.")
+check("RH 120 unverändert: Gerüst-Reihenfolge Knie → Ganzbein bleibt",
+      [z[3:] for z in r.splitlines() if z.startswith("## ") and z[3:] not in ("Befund", "Ergebnis")]
+      == ["Kniegelenk links in 2 Ebenen", "Ganzbeinaufnahme im Stand"], r)
 SQ = "Rechtskonvexe skoliotische Krümmung der BWS und LWS (Th5–L1) mit einem Cobb-Winkel von 14°."
 G130 = ("## Halswirbelsäule a.p.\n\n## Befund\nNormale Stellung der HWS.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.\n\n\n"
         "## Brustwirbelsäule a.p.\n\n## Befund\n" + SQ + "\n\n## Ergebnis\nGeringgradige rechtskonvexe Skoliose der BWS und LWS."

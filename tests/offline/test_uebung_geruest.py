@@ -86,9 +86,25 @@ with tempfile.TemporaryDirectory() as t:
     bew = S.tag_bewertung(TAG)
     check("spiegel.tag_bewertung: 1 IB-Lab-Fall (HIPPO) + 1 Senf → Punkte 3", bew == {"ibl": 1, "senf": 1, "punkte": 3}, bew)
     check("spiegel.ohne_vara: Vara-Zeile fällt weg", S.ohne_vara("Senf: auffällig\nVara: x\nCoxarthrose") == "Senf: auffällig\nCoxarthrose")
-    lb = S.leistungen_bruecke([{"kurz": "becken", "text": "Beckenübersicht", "modalitaet": "Röntgen", "untersuchung": True},
-                               {"kurz": "ab", "text": "Abrechnung", "untersuchung": False}])
-    check("spiegel.leistungen_bruecke ohne Brücke: Minimalform nur Untersuchungen", [x["kurz"] for x in lb] == ["becken"], lb)
+    _db = [{"kurz": "becken", "text": "Beckenübersicht", "modalitaet": "Röntgen", "untersuchung": True},
+           {"kurz": "ab", "text": "Abrechnung", "untersuchung": False}]
+    lb = S.leistungen_bruecke(_db, streng=False)
+    check("spiegel.leistungen_bruecke ohne Brücke (nur Tests, streng=False): Minimalform nur Untersuchungen",
+          [x["kurz"] for x in lb] == ["becken"], lb)
+    try:                    # kaiscribe-knie-ganzbein-n1: im Spiegel KEIN stiller Rückfall ohne Vorlage
+        import leistungen as _lb_da  # noqa: F401
+        _bruecke = True
+    except ImportError:
+        _bruecke = False
+    if not _bruecke:
+        try:
+            S.leistungen_bruecke(_db)
+            check("spiegel.leistungen_bruecke ohne Brücke (streng): wirft BrueckeFehlt", False)
+        except S.BrueckeFehlt:
+            check("spiegel.leistungen_bruecke ohne Brücke (streng): wirft BrueckeFehlt – kein Spiegel ohne Vorlage", True)
+    check("spiegel.db_roh: nur Leistungs-Felder (keine Patientendaten)",
+          S.db_roh([dict(_db[0], name="X", geb="1.1.1960")]) == [{"kurz": "becken", "text": "Beckenübersicht",
+                                                                   "modalitaet": "Röntgen", "untersuchung": True}])
 
     # ── roh.json (wie spiegel.py ihn schreibt) ──
     roh = {"tag": TAG, "variante": "roh", "faelle": [
