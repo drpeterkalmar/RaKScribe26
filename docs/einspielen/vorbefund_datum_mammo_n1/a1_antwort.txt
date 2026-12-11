@@ -1,0 +1,80 @@
+status=completed
+Die Abnahme von KaiScribe 3.35.9 ist durch: alle fünf Fälle grün, alle Testeinträge storniert, nichts vidiert. Kein Abbruchgrund lag vor, aber auf X: läuft schon 3.35.8 (fbd802909ed2), nicht 3.35.7 wie im Auftrag angenommen. Das ist der Stand nach dem Tausch von vorhin; X: habe ich nicht angefasst.
+
+0. Lage (20:33)
+Keine Aufnahme (letzte [RECORD]-Zeile 09.12. 12:31 „Mikrofon geschlossen“), CASSpeech und WINWORD 0, keine Brücke, kein anderer Mac-Auftrag.
+451898 hat einen offenen Eintrag vom 05.12. (20261205014, Status F, kp). Er stammt nicht von Dritten, ich habe ihn nicht angefasst.
+
+1. Holen: W\v3.35.9\KaiScribe.exe, 57.072.342 Bytes, SHA f59681843168… stimmt.
+
+2. Kopie: A\exe mit EXE (SHA stimmt), config.ini und misheard_words.json, nur lesend kopiert.
+
+3. Werkzeug: abend_abnahme.py (cb2c8678c3a7) enthält S1 und V1. Laut „liste“: W0, W1, W2, V1 = hws, S1 = schultr.
+Brücke, Schlüssel und e2e wie bei 3.35.7 (q_e384203). Einen Formatierer gab es bei 3.35.7 nicht, deshalb auch hier keinen („Fettdruck Word-Brief: keine Formatierer-Kopie“, FETT=-).
+
+4. Fälle (Kopie meldet in allen ergebnis.json 3.35.9; in den Kopie-Logs 0 Traceback/Fehler)
+
+W0 (20261211105), KI-Weg: [BYPASS] Normalbefund, direkt aus Template
+[CAS] Leistungen 20261211105: hws(halswirbelsäule_in_2_ebenen)
+Text:
+## Halswirbelsäule in 2 Ebenen
+## Befund
+Normale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.
+Die prävertebralen Weichteile unauffällig.
+## Ergebnis
+Regelrechte Darstellung der HWS.
+Titel/Überschriften: ## Halswirbelsäule in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=W0 NR=20261211105 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+W1 (20261211106), KI-Weg: anthropic claude-sonnet-5-5 maskiert, 4,6 s
+[CAS] Leistungen 20261211106: hws(halswirbelsäule_in_2_ebenen)
+Text:
+## Halswirbelsäule in 2 Ebenen
+## Befund
+Normale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Verschmälerung des Intervertebralraums C5/C6 mit subchondraler Sklerosierung der Abschlussplatten. Im Übrigen sind die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die übrigen Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.
+Die prävertebralen Weichteile unauffällig.
+## Ergebnis
+Osteochondrose C5/6.
+Titel/Überschriften wie W0.
+ABENDABN=ok FALL=W1 NR=20261211106 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+W2 (20261211107), KI-Weg: sonnet-5-5 maskiert, 2,9 s, Cache-Treffer
+[CAS] Leistungen 20261211107: hws(halswirbelsäule_in_2_ebenen)
+Text: wörtlich wie W1, nur im Befund „C5/6“ statt „C5/C6“. Titel/Überschriften wie W0.
+ABENDABN=ok FALL=W2 NR=20261211107 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+S1 (20261211108), KI-Weg: sonnet-5-5 maskiert, 3,1 s
+[CAS] Leistungen 20261211108: schultr(schultergelenk_in_2_ebenen)
+Text:
+## Schultergelenk rechts in 2 Ebenen
+## Befund
+Normale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.
+Unauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.
+Normale Weichteile.
+## Ergebnis
+Regelrechte Darstellung des Schultergelenkes rechts.
+Titel/Überschriften: ## Schultergelenk rechts in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=S1 NR=20261211108 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_schultergelenk_rechts=ja,kein_oberarm=ja,kein_kortikalis_normaltext=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+V1 (20261211109), KI-Weg: sonnet-5-5 maskiert, 2,9 s
+Vorbefund vorher, per Brücken-casdb gelesen: nein. Die Brücke schreibt keine „[kontext]“-Zeile, weil es weder Zuweiser, Info noch Vorbefund gibt. Ihre [db]-Zeile wörtlich:
+[db] 20261211109: 1 Untersuchung(en) (hws), 0 Einzelleistung(en), Dosiszeilen 0, Stand -, Mammo -, Vorbefund nein  ms=335 (direkt)
+[2026-12-11 20:43:47] [VORBEFUND] 1 Prüfzeile(n) Datum – kein Vorbefund
+[CAS] Leistungen 20261211109: hws(halswirbelsäule_in_2_ebenen)
+Text: Befund wörtlich wie W2, dann
+## Ergebnis
+1. Unveränderter Befund im Vergleich zur Voruntersuchung.
+2. Osteochondrose C5/6.
+Kein Datum im Text. Titel/Überschriften wie W0.
+ABENDABN=ok FALL=V1 NR=20261211109 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,voruntersuchung_genannt=ja,kein_platzhalter=ja,datum_plausibel_oder_keins=ja ABLAGE=ja FETT=- E2E_EXIT=0
+Damit grün: kein Vorbefund, kein Datum, Prüfzeile im Log.
+
+Storno: 20261211105 bis 109 je sofort nach dem Lauf mit storno.ps1 direkt (Patientennummer vorher geprüft), alle Status „!“.
+
+5. Nachher (20:44)
+Keine Testkopie und keine Brücke läuft. Echte KaiScribe und Wächter unverändert (PIDs 2308, 3244, 44864, 66484, 71240, 86108). X:-EXE unverändert fbd802909ed2.
+451898: alle heutigen Einträge storniert, 0 vidiert. Offen ist nur der Eintrag vom 05.12. von oben.
+Kein ESET-Dialog, nur das unsichtbare Fenster „ESET Proxy“.
+Anlegen und Storno stehen in aenderungen.log.
+
+KS359ABN=ok W0=ok W1=ok W2=ok S1=ok V1=ok V1_VORBEFUND=nein STORNO=ok VIDIERT=0 KOPIE_VERSION=3.35.9

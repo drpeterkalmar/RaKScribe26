@@ -1,0 +1,41 @@
+status=completed
+KaiScribe 3.35.9 ist auf X: getauscht und läuft. Wie beim 3.35.8-Tausch fehlt `X:\RaKScribe\rakscribe26.exe`, deshalb gibt es nur die Sicherung von `KaiScribe.exe`.
+
+0. Lage (20:46)
+- Skript `kaiscribe_x_tauschen.ps1`: Version 2.1, SHA256 ca2d2aac8e852e7a7948bfd837a736f6381185beeed3839ee2f9cc25d3c71b2a.
+- Neue EXE in `W\v3.35.9`: 57.072.342 Bytes, SHA stimmt.
+- Vorher auf X: fbd802909ed2 (3.35.8). Fenster an diesem PC: PID 86108 „KaiScribe 3.35.8 – Kompakt“.
+- Keine Aufnahme: letzte [RECORD]-Zeile vom 09.12. 12:31, „Mikrofon geschlossen“.
+- CASSpeech und WINWORD 0. Es läuft nur der Hintergrunddienst CASSpeechMagic, ohne Fenster, seit 05.12. Keine Brücke, kein anderer Mac-Auftrag.
+
+1. Tausch
+- Versuche 1 bis 6 (20:46 bis 21:02) meldeten „belegt“, weil die letzte Ablage im Diktat-Ordner jünger als 20 min war. Das war die Ablage unserer eigenen Abnahme um 20:43. Die Ruhe-Prüfung habe ich nicht umgangen.
+- Versuch 7 um 21:05 ging durch. Schlusszeile wörtlich:
+  21:06:09 KS_TAUSCH=ok SCHRITT=exe neu=f59681843168 KaiScribe.exe alt=fbd802909ed2 sicherung=KaiScribe.exe.vor3.35.9-20261211-210538.alt neu_gestartet=True titel='21:05:45 KaiScribe per Autostart-Verknuepfung gestartet KaiScribe 3.35.9 – Kompakt'
+- Der Tausch steht in `aenderungen.log`.
+
+2. Nach dem Neustart (21:07)
+- Fenstertitel: PID 86328 „KaiScribe 3.35.9 – Kompakt“.
+- rakscribe.log, 30 neue Zeilen: 0 Treffer für WinError, 10013, Firewall, Netz, Traceback oder Fehler.
+- ESET: kein neuer Dialog, nur das unsichtbare Fenster „ESET Proxy“.
+- Die 20 [INIT]-Zeilen (21:06:07–08) bringe ich hier gekürzt, nicht wörtlich, sonst sprengt die Antwort die 40 Zeilen. Inhaltlich wie beim 3.35.8-Start: Google Speech geladen und initialisiert [OK], LLM gemini-3.5-flash, Befund-KI anthropic/claude-sonnet-5-5 maskiert mit Frist 45 s, Keys geladen, Live-Anzeige über eu-speech (EU), Befund-Prompt 2026-11-24-ac-gelenk-artikel, 147 Fehlhör-Regeln, 144 Vorlagen, Masken mammographie, Phrasen 292/85.
+- Abweichung bei den [INIT]-Zeilen: Der Lektor meldet „56 Register-Wortlaute“ statt 54.
+- [SM] wörtlich:
+  [2026-12-11 21:06:14] [SM] Wachhund (CASWS14/cas): neue KaiScribe-EXE – Wachhund neu gestartet
+  [2026-12-11 21:06:21] [SM] Wachhund gestartet (CASWS14/cas, pid 74716; prüft alle 20 s, Grenze 150 s)
+
+3. Wächter
+- Um 21:08 laufen in Sitzung 1 vier --sm-waechter-Prozesse: ein Wachhund-Paar (88760/74716) und ein Wächter-Paar (51792/16536). Der Wächter hat sich um 21:07:28 selbst neu gestartet.
+- SHA auf X: `X:\KaiScribe\Programm\KaiScribe.exe` stimmt (f59681843168…df00). `X:\RaKScribe\rakscribe26.exe` fehlt, genau wie beim 3.35.8-Tausch.
+- Lebenszeichen:
+
+| PC | Version | Zustand | Alter |
+|---|---|---|---|
+| CASWS14-cas | 3.35.9 | läuft | unter 1 min (21:08) |
+| CASWS08-cas | 3.35.7 | beendet | 405 min |
+| CASWS10-cas | 3.35.7 | beendet | 500 min |
+| RAKCLIENT04-plaza | 3.35.7 | beendet | 505 min |
+
+An anderen PCs habe ich nichts geändert.
+
+KS359T=ok TAUSCH=KS_TAUSCH=ok neu=f59681843168 alt=fbd802909ed2 (nur KaiScribe.exe, rakscribe26.exe fehlt auf X:) TITEL=KaiScribe 3.35.9 – Kompakt NETZFEHLER=0 ESET=nein WAECHTER_PROZESSE=4 SHA_X=ok AUFNAHME_LAEUFT=nein

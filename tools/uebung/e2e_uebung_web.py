@@ -140,6 +140,10 @@ def main():
     ap.add_argument("--live", default="")
     ap.add_argument("--tag", default="")
     ap.add_argument("--start", type=int, default=0, help="ab dem N-ten Fall der Liste (0 = erster; -1 = letzter)")
+    ap.add_argument("--diktat", default="", help="eigener Diktattext für alle Fälle dieses Laufs (statt der Standard-Diktate)")
+    ap.add_argument("--fall", default="", help="nur dieser Fall (Name am Anfang der Fallkarte, z. B. RH1)")
+    ap.add_argument("--version", default="", help="Version im ☰-Menü wählen (live|morgen|X.Y.Z); ohne --version-bleibt wird die vorige Wahl am Ende wiederhergestellt")
+    ap.add_argument("--version-bleibt", action="store_true", help="gewählte Version nicht zurückstellen")
     ap.add_argument("--handy", action="store_true", help="iPhone 390×844, Touch")
     ap.add_argument("--kennzeichnen", action="store_true", help="&probe an die URL: Abgabe/Korrektur = Testeintrag")
     ap.add_argument("--resolve", default="", help="z. B. dexa.taild969f0.ts.net=100.76.169.124 (Mac löst ts.net nicht auf)")
@@ -211,6 +215,37 @@ def main():
         pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
         balken = pg.locator(".uebung-balken").inner_text()
         check("2 angemeldet, Variante anonym im Balken", f"· {a.kuerzel} · anonym" in balken, balken)
+        vorige = {"art": None}
+
+        def version_waehlen(ziel):
+            """☰/Versionsknopf → Eintrag, dessen Text mit ziel (live → „Heute live“, morgen → „Morgen“, sonst Nummer) passt."""
+            pg.wait_for_selector("#uv-knopf", timeout=20000)
+            pg.click("#uv-knopf")
+            pg.wait_for_selector("#uv-panel button", timeout=10000)
+            texte = pg.locator("#uv-panel button").all_inner_texts()
+            on = pg.locator("#uv-panel button.on").all_inner_texts()
+            vorige["art"] = vorige["art"] or (on[0] if on else None)
+            such = {"live": "Heute live", "morgen": "Morgen"}.get(ziel, ziel)
+            ziel_knopf = pg.locator("#uv-panel button", has_text=such).first
+            check(f"V0 Version „{ziel}“ im Menü (Einträge: {len(texte)})", ziel_knopf.count() > 0, texte)
+            with pg.expect_navigation(timeout=30000):
+                ziel_knopf.click()
+            pg.wait_for_load_state("domcontentloaded")
+            time.sleep(1.5)
+            return on
+
+        if a.version:
+            ein = pg.locator("#uv-knopf")
+            ein.wait_for(timeout=20000)
+            # Auto-Wechsel nach der Anmeldung (gewählte Version ≠ Seite) abwarten
+            time.sleep(4)
+            pg.wait_for_selector(".uebung-balken", timeout=20000)
+            titel = pg.locator("#uv-knopf").inner_text() if pg.locator("#uv-knopf").count() else ""
+            print("VERSIONSKNOPF:", titel)
+            vorher_on = version_waehlen(a.version)
+            print("VORIGE_WAHL:", vorher_on)
+            pg.wait_for_selector(".uebung-balken", timeout=20000)
+            print("VERSIONSKNOPF_NEU:", pg.locator("#uv-knopf").inner_text())
         if a.tag:
             pg.select_option("select[aria-label='Übungstag']", a.tag)
         pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
@@ -225,7 +260,9 @@ def main():
         ergebnisse = []
         start = a.start if a.start >= 0 else max(0, n_faelle - a.faelle)
         for i in range(min(a.faelle, n_faelle - start)):
-            if a.handy:
+            if a.fall:
+                pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(a.fall) + r"\b")).first.click()
+            elif a.handy:
                 pg.select_option("select[aria-label='Fall']", index=start + i + 1)
             else:
                 pg.locator(".uebung-fall").nth(start + i).click()
@@ -258,7 +295,7 @@ def main():
                 pg.wait_for_function("() => document.querySelector('.editor-report, .report-view:not(.report-empty)') !== null"
                                      " && !document.querySelector('.panel-report .spin')", timeout=180000)
             else:
-                pg.locator("textarea.editor").first.fill(DIKTATE[i % len(DIKTATE)])
+                pg.locator("textarea.editor").first.fill(a.diktat or DIKTATE[i % len(DIKTATE)])
                 pg.click("button:has-text('Befund aus Text')")
             pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));"
                                  " return b && !b.disabled; }", timeout=180000)
@@ -266,6 +303,10 @@ def main():
             pg.click(".seg button:text-is('Bearbeiten')")
             befund = pg.input_value(".editor-report")
             pg.click(".seg button:text-is('Formatiert')")
+            if a.diktat:
+                print("BEFUND_BEGINN>>>\n" + befund + "\n<<<BEFUND_ENDE")
+                body = pg.locator("body").inner_text()
+                print("PRUEFZEILEN>>>", [z.strip() for z in body.splitlines() if re.search(r"Vorbefund|Voruntersuchung|nicht diktiert|bitte prüfen|⚠", z)][:12])
             check(f"5.{i} Befund wie live ({'Diktat/STT' if live else 'Text'}): Titel + Befund + Ergebnis",
                   befund.startswith("## ") and "Ergebnis" in befund, befund[:120])
             if a.handy:
@@ -328,6 +369,10 @@ def main():
         check("9 Sperre aktiv (window.__uebungSperre vorhanden)", isinstance(sperre, list), sperre)
         check("9 keine Anfrage an fremde Ziele (nur STT/KI/Drive/Übungsdienst)", not fremd, fremd[:5])
         pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_ende.png"))
+        if a.version and not a.version_bleibt and vorige["art"]:
+            # Georgs/Peters gespeicherte Versionswahl (gilt je Kürzel an jedem Gerät) wiederherstellen
+            version_waehlen(vorige["art"].splitlines()[0].lstrip("● ").strip())
+            print("VERSION_ZURUECK:", pg.locator("#uv-knopf").inner_text())
         b.close()
     if ablage:
         dateien = sorted(str(x.relative_to(ablage)) for x in ablage.rglob("*") if x.is_file())

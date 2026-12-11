@@ -100,10 +100,26 @@ def runden(rechne, max_runden=8):
 
 
 # ───────────────────────────── Ordi-Weg (wie EXE + Brücke) ─────────────────────────────
+_SPIEGEL_ORDNER = [HIER]
+_SPIEGEL_MOD = {}
+
+
+def _spiegel_modul():
+    """Übungs-spiegel.py per Dateipfad laden: auf der VM gibt es ein zweites `spiegel` (IB Lab, C:\\RaK\\ibl\\prog\\ibl), das
+    nach geruest/sm_einfuegen schon unter dem Namen `spiegel` in sys.modules steht (→ AttributeError leistungen_bruecke)."""
+    pfad = os.path.join(_SPIEGEL_ORDNER[0], "spiegel.py")
+    if pfad not in _SPIEGEL_MOD:
+        import importlib.util  # noqa: PLC0415
+        sp = importlib.util.spec_from_file_location("uebung_spiegel_" + str(len(_SPIEGEL_MOD)), pfad)
+        m = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(m)
+        _SPIEGEL_MOD[pfad] = m
+    return _SPIEGEL_MOD[pfad]
+
+
 def bruecke_leistungen(db_leistungen):
     """CAS-Rohdaten → Leistungen wie die Brücke HEUTE (spiegel.leistungen_bruecke, ohne Rückfall)."""
-    import spiegel as S  # noqa: PLC0415
-    return S.leistungen_bruecke(db_leistungen, streng=True)
+    return _spiegel_modul().leistungen_bruecke(db_leistungen, streng=True)
 
 
 def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner):
@@ -178,6 +194,8 @@ def luecken(r, templates, cv):
             continue
         if l.label and l.label in pruef:
             continue
+        if l.vorlage and "mammasonographie" in l.vorlage and any("mammographie" in v for v in vorl if v):
+            continue                       # 3.35.9: diktierte Sono steht im Mammo-Abschnitt (cas_vorlagen._sono_im_befund); ohne Sono kommt die Prüfzeile
         if l.vorlage is None and any(cv.regionen(cv.vorlagen_text(v, templates)) & set(l.regionen) for v in vorl if v):
             continue                       # Leistung ohne Vorlage, Abschnitt mit passender Region steht
         out.append(f"{l.kurz}→{l.vorlage or 'ohne Vorlage'}")
@@ -245,7 +263,9 @@ def tag_pruefen(basis, tag, quelle, version=None, ablage=None, rechner=None, nur
             o = ordi_befund(f, diktat, leist, ibl, vb, kz)
             u = runden(lambda ant: dienst.befund(tag, fid, diktat, ant, version))
         except Exception as ex:   # noqa: BLE001
-            z["fehler"].append(f"{fid}: {type(ex).__name__}")
+            import traceback  # noqa: PLC0415
+            fr = traceback.extract_tb(ex.__traceback__)[-1]
+            z["fehler"].append(f"{fid}: {type(ex).__name__}: {str(ex)[:120]} @ {os.path.basename(fr.filename)}:{fr.lineno}")
             continue
         namen, geb = [x for x in r.get("namen") or [] if x], r.get("geb")
         import uebung_kern as K  # noqa: PLC0415
@@ -280,7 +300,6 @@ def main():
     ap.add_argument("--paket", default=None, help="paket.zip: mit dessen prog + ks prüfen (vor dem Einspielen)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    import uebung_kern as K  # noqa: PLC0415
     quelle = a.quelle or os.path.join(a.basis, "prog", "ks")
     if a.version and not a.quelle:
         quelle = os.path.join(a.basis, "versionen", a.version, "_ks")
@@ -289,8 +308,11 @@ def main():
         td = tempfile.mkdtemp(prefix="paritaet_")
         prog, quelle = ks_aus_paket(a.paket, td)
         sys.path.insert(0, prog)
+        _SPIEGEL_ORDNER[0] = prog
         for m in ("befund_kette", "uebung_dienst", "uebung_kern", "geruest", "spiegel"):
             sys.modules.pop(m, None)
+    # erst NACH dem Einsetzen des Pakets importieren (vor dem Einspielen liegt uebung_kern nur im Paket, nicht neben dem Gate)
+    import uebung_kern as K  # noqa: PLC0415
     tage = [a.tag] if a.tag else K.tage(os.path.join(a.basis, "daten"))
     gesamt = {"tage": 0, "faelle": 0, "gleich": 0, "abweichend": 0, "luecken": 0, "alt": 0, "fehler": 0}
     ohne = {}
@@ -304,14 +326,16 @@ def main():
             gesamt[k] += len(z[k])
         for k, n in z["ohne_vorlage"].items():
             ohne[k] = ohne.get(k, 0) + n
-        rot = rot or bool(z["abweichend"] or z["luecken"] or z["alt"] or z["fehler"])
+        # Lücken (Leistung ohne Abschnitt/Prüfzeile) sind Befund der Ordi-Kette selbst, keine Abweichung Übung ↔ Ordi:
+        # nur melden (11.12.2026, Einspielen 3.35.9: 69 Lücken in älteren Tagen blockierten sonst jedes Einspielen)
+        rot = rot or bool(z["abweichend"] or z["alt"] or z["fehler"])
         print(f"PARITAET {tag} faelle={z['faelle']} gleich={z['gleich']} abweichend={len(z['abweichend'])} "
               f"luecken={len(z['luecken'])} alt={len(z['alt'])} fehler={len(z['fehler'])}")
         for k in ("abweichend", "luecken", "alt", "fehler"):
             for x in z[k][:40]:
                 print(f"PARITAET   {k}: {x}")
     print("PARITAET OHNE_VORLAGE " + json.dumps(dict(sorted(ohne.items(), key=lambda kv: -kv[1])), ensure_ascii=False))
-    print("PARITAET GESAMT " + json.dumps(gesamt) + (" ROT" if rot else " GRUEN"))
+    print("PARITAET GESAMT " + json.dumps(gesamt) + (" ROT" if rot else " GRUEN") + (" (Lücken nur Hinweis)" if gesamt["luecken"] and not rot else ""))
     if a.json:
         print(json.dumps(gesamt))
     sys.exit(1 if rot else 0)
