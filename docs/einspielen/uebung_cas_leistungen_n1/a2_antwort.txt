@@ -1,0 +1,21 @@
+status=completed
+Ich habe nicht getauscht: Das Tauschskript sperrt Mo–Fr 06:30–20:10. Es ist nichts verändert, auf X: läuft weiter 3.35.7.
+
+Das Skript meldete wörtlich:
+"14:55:08 KS_TAUSCH=gesperrt SCHRITT=exe Mo-Fr 06:30-20:10 nichts tauschen (nur mit -Trotzdem auf Peters Wort)" (Exit 1)
+
+Laut Auftrag habe ich hier gestoppt, -Trotzdem nicht verwendet und keine Wiederholung versucht. Die Praxisregel im Auftrag („Fr ab 13:30“) passt nicht zur Sperre im Skript (bis 20:10). Außerdem zeigt die PC-Uhr 14:55, nicht nach 15:00. Tauschen ginge also heute ab 20:10, oder jetzt nur mit Peters ausdrücklichem -Trotzdem.
+
+Lage um 14:54:
+- Das Skript ist W\kaiscribe_x_tauschen.ps1 Version 2.1, SHA256 ca2d2aac8e852e7a7948bfd837a736f6381185beeed3839ee2f9cc25d3c71b2a (gleich wie q_c5a71f9).
+- W\v3.35.8\KaiScribe.exe hat 57.051.755 Byte, SHA fbd802909ed2, passt.
+- -Schritt lage: KS_TAUSCH=gelesen. Jüngste Ablage vor 4 min (das waren meine Abnahme-Ablagen), keine Brücke läuft.
+- Fenster an diesem PC: PID 9780 „KaiScribe 3.35.7 – Kompakt“, dazu PID 47980 ohne Titel.
+- Aufnahme: letzte [RECORD]-Zeile ist vom 09.12. 12:31 „Mikrofon geschlossen“, es läuft also keine.
+- Word: 0. CASSpeechMagic läuft seit 05.12. 07:29 im Hintergrund ohne Fenster. Das werte ich nicht als „in Benutzung“.
+- Wächter in Sitzung 1: 4 Prozesse, 2 Wächter (43536/43052) und 2 Wachhunde (48540/26036), wie seit 10.12.
+- X:\KaiScribe\Programm\KaiScribe.exe ist unverändert babd5562c882 (3.35.7). Es gibt keine neue .alt-Sicherung.
+- X:\RaKScribe\rakscribe26.exe gibt es nicht mehr. Eine zweite Sicherung dafür wäre also auch nach 20:10 nicht zu erwarten.
+- Punkt 2 und 3 (Neustart, INIT, SM-Zeilen, Lebenszeichen) entfallen, weil nicht getauscht wurde.
+
+KS358T=zeit TAUSCH=KS_TAUSCH=gesperrt SCHRITT=exe TITEL=KaiScribe 3.35.7 – Kompakt NETZFEHLER=0 ESET=nein WAECHTER_PROZESSE=4 SHA_X=abweichend AUFNAHME_LAEUFT=nein

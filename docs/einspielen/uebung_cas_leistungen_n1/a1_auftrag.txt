@@ -1,0 +1,21 @@
+[Mac-Hermes] Auftrag "KaiScribe 3.35.8: Abnahme am Testpatienten 451898 (Kopie als Gast: HWS-Regression W0 W1 W2 + Schulter S1)" (Job kaiscribe-uebung-cas-leistungen-n1-einspielen, Fr 11.12.2026 nachmittags, Update-Fenster Fr ab 13:30). Läuft gerade ein anderer Mac-Auftrag am Büro-PC: nur "KS358 BELEGT". Peter/Personal arbeitet in CAS oder Word/CASSpeech in Benutzung, oder Aufnahme läuft: nichts tun, "KS358 PETER".
+
+LEITPLANKEN: schreibend NUR am Testpatienten 451898 (vor jedem schreibenden Schritt per SELECT), NIE vidieren, Datenbank nur SELECT, X: und die laufende KaiScribe/Wächter NICHT anfassen (Abnahme läuft in einer KOPIE als Gast, kein Tausch), CASSpeechMagic/Formatierer-Dienst/DB-Dienst/bruecke.ini/benutzer.txt nicht anfassen, keine Patientendaten in der Antwort (451898 ist synthetisch, Texte dürfen wörtlich rein), KEIN Computer Use, ESET-Dialoge nicht anklicken. Jeder Befehl mit Frist.
+
+W = %LOCALAPPDATA%\hermes\work\ks_tausch. A = %LOCALAPPDATA%\hermes\work\ks358_abnahme (neu; gibt es A schon, nach A-alt-<HHMM> umbenennen). Als Vorlage für Aufbau, Pfade, Brücke, Schlüssel und Formatierer dient die Abnahme 3.35.7 vom 10.12. abends (HWS-Fälle W0–W2, abend_abnahme.py, ~22:02) bzw. kk_abnahme/fh_abnahme: gleiche Brücken-EXE, gleicher Schlüssel, gleiche Formatierer-Kopie.
+URL = https://github.com/drpeterkalmar/RaKScribe26/releases/download/3.35.8/KaiScribe.exe . Erwartet: 57.051.755 Bytes, SHA256 fbd802909ed226c3b9bcfa7258d1f28f1612069e36c3dbb39a24ef59ffbd45d1 (SHA).
+
+0. Lage (nur lesen): Uhrzeit; keine laufende Aufnahme (letzte [RECORD]-Zeile im rakscribe.log der Live-Instanz); CASSpeech/WINWORD 0; keine Brücke läuft; X:\KaiScribe\Programm\KaiScribe.exe SHA (erwartet 3.35.7 = babd5562c882…). Abbruch (nur Antwort, nichts ändern): Aufnahme läuft, Word/CASSpeech offen, 451898 hat offenen Eintrag von Dritten.
+1. Holen: URL nach W\v3.35.8\KaiScribe.exe (Invoke-WebRequest -UseBasicParsing, $ProgressPreference='SilentlyContinue', Frist 10 min; neuer Ordner, nie überschreiben, gibt es ihn schon mit passender Größe+SHA: nicht neu holen). Größe und SHA256 müssen stimmen, sonst Datei löschen, STOPP.
+2. Kopie: neuer Ordner A\exe, W\v3.35.8\KaiScribe.exe dorthin kopieren (SHA prüfen) + config.ini + misheard_words.json aus X:\KaiScribe\Programm (nur lesend kopieren; config.ini nicht ändern).
+3. Werkzeuge (neue Dateinamen, nie überschreiben): https://mac-mini.taild969f0.ts.net:8451/quelle/kaiscribe/datei?pfad=tools/buero/abend_abnahme.py&ref=main → A\abend_abnahme.py (muss den Fall "S1" enthalten, sonst STOPP "KS358=rot GRUND=Werkzeug"); diktat_e2e.py (E2E) und Formatierer wie bei der Abnahme 3.35.7.
+   Zuerst "py -3.12 A\abend_abnahme.py liste" (Ausgabe kurz: Fälle W0 W1 W2 S1 mit CAS-Kürzel).
+4. Je Fall nacheinander W0, W1, W2, S1 (ein roter Fall wird NICHT wiederholt, weiter mit dem nächsten):
+   a) Testeintrag anlegen (cas_w.ps1, 451898, Diktierender kp) mit dem Kürzel aus "liste" (hws für W0–W2, schultr für S1). Per SELECT: Nr, Leistung.
+   b) py -3.12 A\abend_abnahme.py --e2e E2E <FALL> --nr <Nr> --arbeit A\abend --rakscribe A\exe\KaiScribe.exe --bruecke <wie 3.35.7> --schluessel <wie 3.35.7> --formatierer <wie 3.35.7> > A\abend_<FALL>.log 2>&1 (Frist 15 min je Fall). Vorher prüfen: die Kopie meldet im Titel/ergebnis.json Version 3.35.8.
+   c) WÖRTLICH in die Antwort: Text zwischen "--- abgelegter Text" und "--- Ende ---", "Titel/Überschriften", Schlusszeile ABENDABN=...; aus dem rakscribe.log der Kopie: [CAS] Leistungen-Zeile, Traceback/Fehler (Zeit + 200 Zeichen). KI-Weg (Bypass oder Modell) je Fall kurz.
+   d) Storno des Testeintrags sofort (storno.ps1 mit PatNr-Prüfung 451898; strecke.py storno hing am 10.12. an "fremde RDP-Sitzung hermes-standby" → dann storno.ps1 direkt). Per SELECT: storniert, nicht vidiert.
+5. Nachher nur lesen: keine Testkopie/Brücke läuft mehr (sonst nur diesen Prozess per PID beenden und melden); echte KaiScribe + Wächter laufen unverändert (PIDs); X:-EXE SHA unverändert; 451898: alle Einträge von heute von uns storniert, 0 vidiert; kein ESET-Dialog.
+6. Antwort höchstens 70 Zeilen. Letzte Zeile genau so:
+   KS358ABN=<ok|teilweise|rot|belegt|peter> W0=<ok|rot> W1=<ok|rot> W2=<ok|rot> S1=<ok|rot> STORNO=<ok|rot> VIDIERT=<0|n> KOPIE_VERSION=<x.y.z>
+Danach nichts weiter tun.

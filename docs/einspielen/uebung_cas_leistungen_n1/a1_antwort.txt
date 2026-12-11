@@ -1,0 +1,75 @@
+status=completed
+3.35.8 hat am Testpatienten 451898 alle vier Fälle bestanden (W0, W1, W2, S1, je 6/6 Prüfungen). Alle Testeinträge sind storniert, keiner vidiert. Die Abnahme lief nur in der Gast-Kopie; die EXE auf X: ist unverändert 3.35.7.
+
+Lage um 14:3x: keine Aufnahme, kein CASSpeech, kein Word, keine Brücke, kein anderer Auftrag. X:-EXE war babd5562c882 (3.35.7).
+
+3.35.8 heruntergeladen nach W\v3.35.8: 57.051.755 Byte, SHA fbd802909ed2, Größe und SHA stimmen. Ordner A war neu, nichts musste umbenannt werden. A\exe enthält KaiScribe.exe (SHA ok), config.ini und misheard_words.json (nur kopiert).
+
+Werkzeuge: abend_abnahme.py (SHA 5e6f7128564f) enthält S1. Die Liste ergab W0, W1, W2 mit hws und S1 mit schultr. E2E, Brücke und Schlüssel sind dieselben wie bei 3.35.7. Eine Formatierer-Kopie war nicht dabei, deshalb steht in jedem Fall FETT=-. Die Version 3.35.8 der Kopie ist in allen vier ergebnis.json bestätigt.
+
+W0, Nr 20261211101, hws, KI-Weg: [BYPASS] Normalbefund aus der Vorlage halswirbelsäule_in_2_ebenen
+--- abgelegter Text
+## Halswirbelsäule in 2 Ebenen
+
+## Befund
+
+Normale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.
+
+Die prävertebralen Weichteile unauffällig.
+
+## Ergebnis
+Regelrechte Darstellung der HWS.
+--- Ende ---
+Titel/Überschriften: ## Halswirbelsäule in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=W0 NR=20261211101 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+RL: [2026-12-11 14:45:07] [CAS] Leistungen 20261211101: hws(halswirbelsäule_in_2_ebenen)
+
+W1, Nr 20261211102, hws, KI-Weg: anthropic claude-sonnet-5-5 maskiert, 4,3 s
+W2, Nr 20261211103, hws, KI-Weg: anthropic claude-sonnet-5-5 maskiert, 3,6 s, aus dem Cache
+W1 und W2 haben genau denselben Text:
+--- abgelegter Text
+## Halswirbelsäule in 2 Ebenen
+
+## Befund
+Normale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Verschmälerung des Intervertebralraums C5/6 mit subchondraler Sklerosierung der Abschlussplatten. Im Übrigen sind die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die übrigen Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.
+
+Die prävertebralen Weichteile unauffällig.
+
+## Ergebnis
+Osteochondrose C5/6.
+--- Ende ---
+Titel/Überschriften (beide): ## Halswirbelsäule in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=W1 NR=20261211102 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+ABENDABN=ok FALL=W2 NR=20261211103 (Prüfungen wie W1) ABLAGE=ja FETT=- E2E_EXIT=0
+RL: [14:46:57] [CAS] Leistungen 20261211102: hws(halswirbelsäule_in_2_ebenen) / [14:48:44] [CAS] Leistungen 20261211103: hws(halswirbelsäule_in_2_ebenen)
+
+S1, Nr 20261211104, schultr, KI-Weg: anthropic claude-sonnet-5-5 maskiert, 3,0 s
+--- abgelegter Text
+## Schultergelenk rechts in 2 Ebenen
+
+## Befund
+Normale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.
+
+Unauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.
+
+Normale Weichteile.
+
+## Ergebnis
+Regelrechte Darstellung des Schultergelenkes rechts.
+--- Ende ---
+Titel/Überschriften: ## Schultergelenk rechts in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=S1 NR=20261211104 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_schultergelenk_rechts=ja,kein_oberarm=ja,kein_kortikalis_normaltext=ja ABLAGE=ja FETT=- E2E_EXIT=0
+RL: [14:50:30] [CAS] Leistungen 20261211104: schultr(schultergelenk_in_2_ebenen)
+
+Im rakscribe.log der Kopie gibt es in allen vier Fällen 0 Traceback/Fehler/WinError.
+
+Storno: Alle vier Einträge (101 bis 104) direkt per storno.ps1 storniert und per SELECT als '!' bestätigt, 0 vidiert. Jeder Storno steht in aenderungen.log. strecke.py war nicht nötig.
+
+Nachher, 14:51:
+- Keine Gast-Kopie, keine Brücke und kein Abnahme-Prozess läuft mehr. Ich habe nichts beendet.
+- Die echte KaiScribe läuft unverändert mit den PIDs 9780, 26036, 43052, 43536, 47980 und 48540.
+- Die X:-EXE ist unverändert babd5562c882.
+- Kein ESET- oder UAC-Dialog, kein CASSpeech, kein Word.
+- Bei 451898 ist noch ein Eintrag offen: 20261205014 vom 05.12., Status F, kp. Er ist nicht von heute und nicht von uns, ich habe ihn nicht angefasst.
+
+KS358ABN=ok W0=ok W1=ok W2=ok S1=ok STORNO=ok VIDIERT=0 KOPIE_VERSION=3.35.8
