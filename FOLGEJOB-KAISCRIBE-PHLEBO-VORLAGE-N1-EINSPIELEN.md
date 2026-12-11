@@ -5,7 +5,7 @@ Standardbefund?“, Übung Tag 09.12. RH46). Bericht: `BERICHT-KAISCRIBE-PHLEBO-
 `kaiscribe-vorbefund-datum-mammo-n1-einspielen` (3.35.9-Tausch), denn 3.35.10 enthält 3.35.9. Dessen Ergebnis wird
 nicht überschrieben, nur darauf aufgebaut.
 
-Stand: main = **3.35.10**. Release 3.35.10 von build-exe.yml (SHA siehe Bericht) ist bewusst **nicht** „Latest“.
+Stand: main = **3.35.10**. Release 3.35.10 von build-exe.yml (Run 48837181565 grün, SHA256 `506410fe1122e1ed3e59a056e363c7e237237747b9092b8074f239207bc89338`, 57.084.491 Bytes) ist bewusst **nicht** „Latest“ (Latest = 3.35.8). Zuerst Ergebnis „Windows UI-Test (EXE)“ Run 48837668432 prüfen (lief beim Abschluss noch); rot → erst beheben.
 „Latest“ bleibt beim Stand vor diesem Job, damit die Vorgänger-Tausche und die Übung „Heute live“ ihre Version sehen.
 
 ## Was 3.35.10 an der EXE ändert
