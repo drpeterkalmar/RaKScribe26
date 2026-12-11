@@ -45,7 +45,7 @@ import uebung_kern as K  # noqa: E402
 
 E = 'C:\\RaK\\einrichtung\\uebung'
 B = 'C:\\RaK\\kaiscribe_uebung'
-PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js', 'geruest.py']
+PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js', 'geruest.py', 'befund_kette.py']
 URL = 'https://dexa.taild969f0.ts.net:8555/'
 VW_NAME = 'KaiScribe-Übung {}'
 VW_NACHBAR = 'DEXA-VM rakauto (Automaten-Konto)'

@@ -699,6 +699,17 @@ def _ziel(text, unters):
     return None, "leer"
 
 
+def _nur_art_verschieden(text, unters):
+    """Kandidaten eines unklaren Teilsatzes, wenn sie dieselbe Region haben und sich nur in der Untersuchungsart
+    unterscheiden (Schultergelenk rechts + Sonographie der Schulter) – sonst []."""
+    genau, allgemein = inhalt_regionen(text)
+    reg = genau or allgemein
+    k = [u for u in unters if u.regionen & reg] if reg else []
+    if len(k) < 2 or len({frozenset(u.regionen) for u in k}) != 1 or len({u.modalitaet for u in k}) != len(k):
+        return []
+    return k
+
+
 REGION_NAMEN = {"lws": "LWS", "bws": "BWS", "hws": "HWS", "becken": "Becken/Hüfte", "huefte": "Becken/Hüfte", "knie": "Knie",
                 "schulter": "Schulter", "ellbogen": "Ellbogen", "hand": "Hand", "fuss": "Fuß", "sprunggelenk": "Sprunggelenk",
                 "thorax": "Thorax", "schaedel": "Schädel", "nnh": "NNH"}
@@ -756,7 +767,9 @@ def inhalt_zuordnen(segmente, cas, templates, erkennen):
             elif aktuell is not None and art in ("unklar", "fremd"):
                 t = " ".join(seg[a:b].strip(" ,;:.").split())
                 kurz_t = t if len(t) <= 40 else t[:39].rstrip() + "…"
-                if art == "unklar":
+                if art == "unklar" and aktuell in _nur_art_verschieden(seg[a:b], unters):
+                    pass         # kaiscribe-uebung-cas-leistungen-n1: Schulter Rö + Sono, Teilsatz „Rechte Schulter“
+                elif art == "unklar":
                     hinweise.append(f"„{kurz_t}“: nicht eindeutig zuzuordnen, steht bei {aktuell.label} – bitte prüfen")
                 else:
                     hinweise.append(f"„{kurz_t}“: {_region_name(inhalt_regionen(t)[0])} nicht im CAS-Auftrag, steht bei "
@@ -803,15 +816,18 @@ def hinweise(segmente, wahlen, cas, templates):
             continue                     # kaiscribe-funktion-n1: folgt der Grund-Untersuchung (funktion_ergaenzen)
         diktiert = erwaehnt = False
         for seg, w in zip(segmente, wahlen):
+            # kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026, RH9): gleiche Region, andere Untersuchungsart
+            # (Schulter Röntgen diktiert, Schulter-Sono nicht) ist NICHT diktiert → Prüfzeile statt still geschluckt
+            art_gleich = _art_passt(l, w.vorlage, templates)
             if w.leistung is l or (l.vorlage and w.vorlage == l.vorlage) or \
-                    (l.regionen & regionen(vorlagen_text(w.vorlage, templates))):
+                    (l.regionen & regionen(vorlagen_text(w.vorlage, templates)) and art_gleich):
                 diktiert = True
                 break
             if l.regionen & regionen(seg):
                 if not l.spezifisch or generisch(w.vorlage, templates):
                     diktiert = True      # unsichere Leistung bzw. Sammel-Vorlage: Region im Text genügt (wie bisher)
                     break
-                erwaehnt = True
+                erwaehnt = erwaehnt or art_gleich or modalitaet_text(seg) == l.modalitaet
         if diktiert:
             continue
         # v3.13.1: Region steht im Diktat, hat aber keinen eigenen Befund bekommen → nicht mehr still schlucken
@@ -825,6 +841,17 @@ def hinweise(segmente, wahlen, cas, templates):
         elif beidseits(w) and br.diktierte_seite(seg) in _SEITE_GEGEN:
             out.append(f"Laut CAS beidseits ({w.leistung.label}): Befund beidseits, diktiert nur {br.diktierte_seite(seg)}")
     return out
+
+
+_ARTEN = ("Sono", "Röntgen", "CT", "MR")
+
+
+def _art_passt(l, vorlage, templates):
+    """kaiscribe-uebung-cas-leistungen-n1: Untersuchungsart der Leistung und der gewählten Vorlage gleich (bzw. eine davon
+    unbekannt/Sammel-Vorlage) – Schulter-Sono ist mit einem Schulter-Röntgen-Befund nicht erledigt."""
+    la = l.modalitaet if l.modalitaet in _ARTEN else None
+    va = modalitaet_key(vorlage, templates) if vorlage and not generisch(vorlage, templates) else None
+    return not la or not va or la == va
 
 
 def _funktion_teil(l, cas):

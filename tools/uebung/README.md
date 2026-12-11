@@ -77,6 +77,14 @@ auch von zuhause mit der Web-App.“
     Unterschied zur EXE (rg): dort baut ein Diktat auf dem unberührten Gerüst einen neuen Befund + setzt IB Lab wieder
     ein; die Web-App ergänzt das Gerüst (die IB-Lab-Sätze bleiben stehen).
 
+13. **Befund wie in der Ordi** (kaiscribe-uebung-cas-leistungen-n1, Georg 11.12.2026 „das muss so funktionieren wie in
+    echt“, ab 3.35.8): Ein neuer Befund (Diktat, „Befund aus Text“) entsteht in der Übung NICHT mit der Web-Kette
+    (pipeline.ts kennt keine CAS-Leistungen), sondern mit `pipeline.befund_aus_diktat` der gewählten Fassung im Dienst
+    (`befund_kette.py`, `POST /api/befund`): Leistungen im Brücken-Format aus `roh.json`, IB-Lab-Bausteine aus
+    `kette.json` (geruest.py), Fehlhör-Liste und Prompt der Fassung. Das Modell ruft der Browser (Runden: Dienst nennt
+    die Prompts, Browser schickt die Antworten), der Dienst öffnet weiter keine Verbindung und startet keinen Prozess.
+    Bauten vor 3.35.8 rechnen noch mit der Web-Kette. Test: `tests/offline/test_uebung_befund_kette.py`.
+
 ## Harte Sperre (Code, keine Einstellung)
 
 - Web: `sperreEinrichten()` vor dem ersten Render – Zwischenablage, sendBeacon, WebSocket, window.open und jedes

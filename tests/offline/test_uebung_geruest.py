@@ -152,6 +152,16 @@ with tempfile.TemporaryDirectory() as t:
     check("Senf-Feld nur für Kürzel in SENF_ANZEIGE (hier rg), kp hat Senf im Vorschlag",
           f11["kp"]["senf"] is None and f11["rg"]["senf"] and "Coxarthrose" in f11["rg"]["senf"], f11)
     check("IB-Lab-Band wie in der EXE („IB Lab: HIPPO … ✓“)", "HIPPO" in f11["rg"]["ibl"]["band"], f11["rg"]["ibl"])
+    # kaiscribe-uebung-cas-leistungen-n1: kette.json (nur VM) = IB-Lab-Bausteine je Fall für die Befund-Kette des Dienstes
+    kj = json.loads(pathlib.Path(basis, "daten", TAG, "kette.json").read_text(encoding="utf-8"))
+    check("kette.json: IB-Lab-Bausteine je Fall (mit Inhalt), Fall ohne IB Lab fehlt",
+          kj["faelle"].get("RH11", {}).get("ibl") and "RH13" not in kj["faelle"], list(kj["faelle"]))
+    sys.path.insert(0, str(UE))
+    import befund_kette as BK  # noqa: E402
+    fk = BK.fassung(str(ROOT / "source_code"))
+    rk = fk.befund("Becken unauffällig.", roh["faelle"][0]["leistungen"], kj["faelle"]["RH11"]["ibl"], {})
+    check("Befund-Kette mit kette.json: IB-Lab-Winkelsatz im Befund wie in der EXE (ibl_anwenden)",
+          rk["fertig"] and "Der LCE-Winkel beträgt rechts 23° und links 22°." in rk["report"], rk)
     check("Maske: kein Name aus roh.json im Gerüst", "Mustermann" not in json.dumps(g, ensure_ascii=False))
     check("Fall ohne IB Lab/Senf: rg leer, kp Normalgerüst der LWS", g["faelle"]["RH13"]["rg"]["text"] == ""
           and "## " in g["faelle"]["RH13"]["kp"]["text"], g["faelle"]["RH13"])

@@ -60,6 +60,16 @@ DEXA_WORTE = re.compile(r"\(?\s*(?:dexa|dxa)\s*\)?|(?:osteo)?densitometri\w*|kno
                         re.I)
 
 
+# kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026, Übung RH9): „Humeruskopf“ enthält „humerus“ → Oberarm-Vorlage
+# (Kortikalis/Kompakta …) statt Schultergelenk, obwohl „Schulter“ im Diktat steht. Steht „Schulter“ im Diktat, kein
+# „Oberarm“ und „Humerus“ nur als Humeruskopf/-hals (Schulter-Anatomie), gilt das Schultergelenk. Sync: detect.ts
+_HUMERUS_SCHAFT = re.compile(r"humerus(?!kopf|hals)")
+
+
+def humeruskopf_schulter(text_lower):
+    return "schulter" in text_lower and "oberarm" not in text_lower and not _HUMERUS_SCHAFT.search(text_lower)
+
+
 def detect_template(text, templates):
     """Untersuchungstyp (Vorlagen-Key) eines Diktat-Abschnitts – nie die DEXA-Vorlage (siehe DEXA_WORTE)."""
     key = _detect_template(text, templates)
@@ -356,6 +366,8 @@ def _detect_template(text, templates):
     
     # 1. Prüfe die priorisierten Schlagwort-Mappings
     for key, keywords in mappings:
+        if key == "oberarm_in_2_ebenen" and humeruskopf_schulter(text_lower):
+            continue   # kaiscribe-uebung-cas-leistungen-n1: „Schulter … Humeruskopf …“ = Schultergelenk, nicht Oberarm
         for kw in keywords:
             if kw in text_lower:
                 return key

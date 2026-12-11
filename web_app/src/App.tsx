@@ -56,6 +56,7 @@ import { diktatAnzeige, type Abschnitt } from './segmente.ts';
 import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav } from './audio.ts';
 import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
+import { befundUeberDienst } from './uebungKette.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, ansichtText, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
@@ -630,7 +631,7 @@ export default function App() {
       setCursorSetzen([cursor, cursor]);
       return Promise.resolve(neu);
     }
-    return nurTextRef.current ? Promise.resolve(nurTextAusDiktat(text, ctx)) : befundAusDiktat(text, ctx);
+    return nurTextRef.current ? Promise.resolve(nurTextAusDiktat(text, ctx)) : befundKette(text, ctx);
   };
   // v3.8.0: kontrolle = SpeechMike-INS → Ergebnis nur anzeigen, NICHT kopieren (EOL schickt es weiter)
   // 3.19.16: Befundfeld setzen, vorher (Standard: jetziger Inhalt) holt Strg+Z zurück
@@ -958,7 +959,9 @@ export default function App() {
         if (!finalRawText.trim() && sttFehler) throw sttFehler;
         return nurNeu ? finalRawText : mitBasis(finalRawText);  // v3.8.0: Nachdiktat hängt an (Ergänzung: nur neu)
       },
-      korrigieren: (text, signal) => correctTranscriptionWithGemini(text, genKontext(lauf, signal)),
+      // kaiscribe-uebung-cas-leistungen-n1: Übung = EXE-Kette (kein Call 0; die Fehlhör-Liste wendet die Kette selbst an)
+      korrigieren: ueEXEKette(!!ziel || ergaenzung) ? async text => text
+        : (text, signal) => correctTranscriptionWithGemini(text, genKontext(lauf, signal)),
       // v3.2: gleiche Kette wie die EXE (Regionen trennen → je Region Bypass oder Gemini → Ergebnis nummerieren)
       befundErstellen: (text, signal) => befundOderText(text, genKontext(lauf, signal), ziel, ergaenzung),
     }, { ...befundUi(kontrolle, nurNeu ? 'ergaenzung' : 'neu'), transkript: (t: string) => {
@@ -1164,10 +1167,11 @@ export default function App() {
       transkribieren: async () => text,
       korrigieren: nurTextKette
         ? (t, signal) => correctTranscriptionWithGemini(t, genKontext(lauf, signal))
-        : async t => applyMisheard(t, MISHEARD_COMPILED),
+        : ueEXEKette() ? async t => t   // Übung: die EXE-Kette wendet die Fehlhör-Liste selbst an (nicht doppelt)
+          : async t => applyMisheard(t, MISHEARD_COMPILED),
       befundErstellen: nurTextKette
         ? async t => nurTextAusDiktat(t, genKontext(lauf, lauf.signal))
-        : (t, signal) => befundAusDiktat(t, genKontext(lauf, signal)),
+        : (t, signal) => befundKette(t, genKontext(lauf, signal)),
     }, befundUi(kontrolle), { statusVorBefund: 'KI-Strukturierung läuft (Gemini Flash)...', fehlerPrefix: 'Fehler bei der KI-Strukturierung: ' });
   };
 
@@ -1321,6 +1325,17 @@ export default function App() {
   const [ueFaelle, setUeFaelle] = useState<UebungFallKurz[]>([]);
   const [ueFall, setUeFall] = useState<UebungFall | null>(null);
   const ueFallRef = useLatest(ueFall);
+  const ueTagRef = useLatest(ueTag);
+  // kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026 „das muss so funktionieren wie in echt“): in der Übung rechnet
+  // der Übungsdienst den Befund mit der EXE-Kette der gewählten Fassung (CAS-Leistungen des Falls, IB Lab) – das Modell
+  // ruft weiter der Browser (uebungKette.ts). Ohne Übung bzw. ohne Fall: Web-Kette wie bisher.
+  const ueEXEKette = (nurText = false): boolean =>
+    !!UEBUNG_BASIS && !!ueDienstRef.current && !!ueFallRef.current && !!ueTagRef.current && !nurText && !nurTextRef.current;
+  const befundKette = (text: string, ctx: PipelineKontext): Promise<string> => {
+    const d = ueDienstRef.current, f = ueFallRef.current;
+    if (!ueEXEKette() || !d || !f) return befundAusDiktat(text, ctx);
+    return befundUeberDienst(d, ueTagRef.current, f.id, text, ctx);
+  };
   const [ueSttRest, setUeSttRest] = useState<number>(0);
   const [ueErgebnis, setUeErgebnis] = useState<{ ablage: string; zahlen?: Zahlen; befund: string } | null>(null);
   const [ueLoesung, setUeLoesung] = useState<Loesung | null>(null);

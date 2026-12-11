@@ -219,9 +219,6 @@ export const callGeminiLLM = async (rawText: string, templateBody: string, regio
     throw new Error("Es ist kein Vertex AI API-Key konfiguriert. Bitte in den Einstellungen eintragen.");
   }
 
-  const url = VERTEX_ENDPOINT;
-  const authHeaders: Record<string, string> = { 'Content-Type': 'application/json', 'x-goog-api-key': ctx.apiKey };
-
   ctx.status("Strukturiere mit Gemini...");
 
   // v2.10.13 (K3-Review Befund 2): Der LLM-Pfad bekommt die KANONISCHE Bezeichnung
@@ -246,8 +243,20 @@ export const callGeminiLLM = async (rawText: string, templateBody: string, regio
   } else {
     promptText = promptText + "\n\n" + examples;
   }
-  const anth = await versucheAnthropic('gen', promptText, SYS_MSG, ctx.ki, isCompleteReport, ctx.signal);
+  return genAufruf(promptText, ctx);
+};
+
+// kaiscribe-uebung-cas-leistungen-n1: der Modell-Aufruf allein (fertiger Gen-Prompt → Rohbefund) – Anthropic maskiert,
+// sonst Gemini mit Vollständigkeits-Prüfung. Die Übung ruft ihn mit den Prompts der EXE-Kette (Übungsdienst) und deren
+// Systemtext auf (Sync: RaKScribe._llm_aufruf mit KI_GEN rolle "gen", pruefen=report_complete).
+export const genAufruf = async (promptText: string, ctx: GenKontext, sysMsg: string = SYS_MSG): Promise<string> => {
+  const url = VERTEX_ENDPOINT;
+  const authHeaders: Record<string, string> = { 'Content-Type': 'application/json', 'x-goog-api-key': ctx.apiKey };
+  const anth = await versucheAnthropic('gen', promptText, sysMsg, ctx.ki, isCompleteReport, ctx.signal);
   if (anth !== null) return anth;
+  if (!ctx.apiKey) {
+    throw new Error("Es ist kein Vertex AI API-Key konfiguriert. Bitte in den Einstellungen eintragen.");
+  }
 
 
   const lastGenBody = JSON.stringify({
@@ -259,7 +268,7 @@ export const callGeminiLLM = async (rawText: string, templateBody: string, regio
       }],
       systemInstruction: {
         parts: [{
-          text: SYS_MSG
+          text: sysMsg
         }]
       },
       generationConfig: {

@@ -103,8 +103,8 @@ check(/const g = geruestText\(fall\);\s*if \(g\) kompaktVorschlagSetzen\(g, true
 check(app.includes('uebung-handyleiste') && />\s*Abgabe<\/button>/.test(app) && /> Diktat<\/button>/.test(app), 'App: Handy-Knöpfe „Diktat“ und „Abgabe“');
 check(/e\.key === 'F12' && UEBUNG_BASIS/.test(app), 'App: F12 bleibt am PC');
 const uts = src('uebung.ts');
-check([...new Set((uts.match(/[`']\/api\/[a-z]+/g) || []).map(x => x.slice(1)))].sort().join() === '/api/abgabe,/api/anmelden,/api/faelle,/api/fall,/api/korrektur,/api/loesung,/api/stt,/api/tage',
-  'Client: nur die bekannten Übungsdienst-Pfade, neu nur /api/korrektur', uts.match(/[`']\/api\/[a-z]+/g));
+check([...new Set((uts.match(/[`']\/api\/[a-z]+/g) || []).map(x => x.slice(1)))].sort().join() === '/api/abgabe,/api/anmelden,/api/befund,/api/faelle,/api/fall,/api/korrektur,/api/loesung,/api/stt,/api/tage',
+  'Client: nur die bekannten Übungsdienst-Pfade (n2: /api/korrektur, cas-leistungen-n1: /api/befund)', uts.match(/[`']\/api\/[a-z]+/g));
 check(app.includes('uebung-balken') && app.includes('{UEBUNG_BALKEN}'), 'App: roter Dauerbalken');
 const main = src('main.tsx');
 check(main.indexOf('sperreEinrichten(') > 0 && main.indexOf('sperreEinrichten(') < main.indexOf('createRoot('), 'main.tsx: Sperre VOR dem ersten Render');
@@ -200,6 +200,73 @@ check(geruestText({ id: 'RH1', geruest: '  ## Becken\nLCE 23°  ' }) === '## Bec
   && geruestText(null) === '', 'geruestText: Gerüst getrimmt, ohne Gerüst leer');
 check(ansichtText({ id: 'RH1', ansicht: 'kompakt' }).startsWith('Kompakt') && ansichtText({ id: 'RH1', ansicht: 'voll' }).startsWith('Vollansicht')
   && ansichtText({ id: 'RH1' }) === '', 'ansichtText: Kompakt/Voll wie in der Ordi');
+
+// ── Befund-Kette wie in der Ordi (kaiscribe-uebung-cas-leistungen-n1, Georg 11.12.2026) ──
+{
+  const { befundUeberDienst, KETTE_RUNDEN } = await import('./src/uebungKette.ts');
+  const { OhneKi, OHNE_KI_ZEILE } = await import('./src/llmAnbieter.ts');
+  const { SYS_MSG } = await import('./src/gemini.ts');
+  const ctxLog = () => { const l = { status: [], pruef: [], ohne: [] };
+    return [l, { status: t => l.status.push(t), pruefzeilen: z => l.pruef.push(...z), ohneKi: g => l.ohne.push(g) }]; };
+  // Attrappe des Übungsdienstes: Runde 1 → zwei Prompts, Runde 2 (beide beantwortet) → fertig
+  const aufrufe = [];
+  const dienst = { befund: async (tag, id, diktat, antworten) => {
+    aufrufe.push({ tag, id, diktat, antworten: { ...antworten } });
+    if (!antworten.a || !antworten.b) return { fertig: false, system: 'SYS-DER-FASSUNG', prompts: [{ id: 'a', prompt: 'P-HWS' }, { id: 'b', prompt: 'P-SCHULTER' }] };
+    return { fertig: true, fassung: '3.35.8', cas: 3, report: '## Halswirbelsäule in 2 Ebenen\n…', vorlagen: ['x'],
+      hinweise: ['Schulter (Sono) bestellt, aber nicht diktiert – bitte prüfen'] };
+  } };
+  const modellRufe = [];
+  const modell = async (p, s) => { modellRufe.push([p, s]); return 'ANTWORT-' + p; };
+  const [l, ctx] = ctxLog();
+  const out = await befundUeberDienst(dienst, '20261204', 'RH9', 'HWS … Schulter …', ctx, modell);
+  check(out.startsWith('## Halswirbelsäule in 2 Ebenen') && aufrufe.length === 2 && aufrufe[1].antworten.a === 'ANTWORT-P-HWS'
+    && aufrufe[1].antworten.b === 'ANTWORT-P-SCHULTER' && aufrufe[0].tag === '20261204' && aufrufe[0].id === 'RH9',
+  'Kette: Dienst nennt Prompts → Modell im Browser → Antworten zurück → Befund der EXE-Kette', aufrufe);
+  check(modellRufe.length === 2 && modellRufe.every(([, s]) => s === 'SYS-DER-FASSUNG'), 'Kette: Modell mit dem Systemtext der Fassung, je Prompt einmal', modellRufe);
+  check(l.pruef.length === 1 && l.pruef[0].startsWith('Schulter (Sono) bestellt') && l.ohne.length === 0,
+    'Kette: Prüfzeilen der EXE (CAS-Hinweise) als rote Prüfzeile', l);
+  // ohne KI: OhneKi im Browser → {ohne_ki} an den Dienst, Ergebnis-Flag → ctx.ohneKi, OHNE_KI_ZEILE nicht doppelt
+  const ant2 = [];
+  const d2 = { befund: async (_t, _i, diktat, antworten) => { ant2.push({ ...antworten });
+    return antworten.k ? { fertig: true, report: diktat, ohne_ki: antworten.k.ohne_ki, hinweise: [OHNE_KI_ZEILE] }
+      : { fertig: false, system: '', prompts: [{ id: 'k', prompt: 'P' }] }; } };
+  const sysGesehen = [];
+  const [l2, ctx2] = ctxLog();
+  const out2 = await befundUeberDienst(d2, 't', 'RH1', 'Knie rechts', ctx2, async (_p, s) => { sysGesehen.push(s); throw new OhneKi('zeit', 'gen'); });
+  check(out2 === 'Knie rechts' && ant2[1].k.ohne_ki === 'zeit' && l2.ohne[0] === 'zeit' && l2.pruef.length === 0 && sysGesehen[0] === SYS_MSG,
+    'Kette: KI nicht verfügbar → Diktat unformatiert + ohne-KI-Zeile einmal (wie EXE); leerer Systemtext → SYS_MSG', { ant2, l2 });
+  // anderer Modell-Fehler bricht ab (kein stiller Befund), Dienst hängt → Fehler, Abbruch-Signal
+  let f3 = '';
+  try { await befundUeberDienst(d2, 't', 'RH1', 'x', ctxLog()[1], async () => { throw new Error('HTTP 500'); }); } catch (e) { f3 = e.message; }
+  check(f3 === 'HTTP 500', 'Kette: anderer Modell-Fehler wird gemeldet (kein Befund)', f3);
+  let f4 = '';
+  const haengt = { befund: async () => ({ fertig: false, prompts: [{ id: 'a', prompt: 'P' }] }) };
+  try { await befundUeberDienst(haengt, 't', 'RH1', 'x', ctxLog()[1], async () => 'A'); } catch (e) { f4 = e.message; }
+  check(/kommt nicht weiter/.test(f4), 'Kette: Dienst fragt dieselben Prompts erneut → Fehler statt Endlosschleife', f4);
+  let zaehl = 0, f5 = '';
+  const immerNeu = { befund: async () => ({ fertig: false, prompts: [{ id: 'p' + (zaehl++), prompt: 'P' }] }) };
+  try { await befundUeberDienst(immerNeu, 't', 'RH1', 'x', ctxLog()[1], async () => 'A'); } catch (e) { f5 = e.message; }
+  check(/zu viele Runden/.test(f5) && zaehl === KETTE_RUNDEN, 'Kette: höchstens KETTE_RUNDEN Runden', [f5, zaehl]);
+  const ab = new AbortController(); ab.abort();
+  let f6 = null;
+  try { await befundUeberDienst(dienst, 't', 'RH1', 'x', { ...ctxLog()[1], signal: ab.signal }, modell); } catch (e) { f6 = e; }
+  check(f6?.name === 'AbortError', 'Kette: abgebrochener Lauf fragt den Dienst nicht mehr', f6?.name);
+  // Client + App: /api/befund mit Antworten, App rechnet in der Übung über den Dienst, ohne Übung wie bisher
+  const rufe = [];
+  const cli = new UebungDienst('https://d.example', async (u, init) => { rufe.push([u, init]); return { ok: true, status: 200, json: async () => ({ fertig: true, report: 'R' }) }; });
+  cli.token = 'T';
+  const rr = await cli.befund('20261204', 'RH9', 'diktat', { ['a'.repeat(64)]: 'x' });
+  const body = JSON.parse(rufe[0][1].body);
+  check(rr.report === 'R' && rufe[0][0] === 'https://d.example/api/befund' && rufe[0][1].method === 'POST'
+    && body.tag === '20261204' && body.id === 'RH9' && body.diktat === 'diktat' && body.antworten['a'.repeat(64)] === 'x'
+    && rufe[0][1].headers.Authorization === 'Bearer T', 'Client: POST /api/befund mit Diktat und Antworten', rufe);
+  check(/befundUeberDienst\(d, ueTagRef\.current, f\.id, text, ctx\)/.test(appQ) && /if \(!ueEXEKette\(\) \|\| !d \|\| !f\) return befundAusDiktat\(text, ctx\)/.test(appQ)
+    && /: befundKette\(text, ctx\);/.test(appQ) && /\(t, signal\) => befundKette\(t, genKontext\(lauf, signal\)\)/.test(appQ),
+  'App: Übung = EXE-Kette über den Dienst (Diktat und Befund aus Text), ohne Übung/Fall Web-Kette wie bisher');
+  check(/ueEXEKette\(!!ziel \|\| ergaenzung\) \? async text => text/.test(appQ) && /ueEXEKette\(\) \? async t => t/.test(appQ),
+    'App: in der Übung kein Call 0 / keine doppelte Fehlhör-Korrektur vor der EXE-Kette');
+}
 
 console.log(`\n${n - fail}/${n} PASS`);
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,192 @@
+r"""KaiScribe-Übung: Befund mit DERSELBEN Python-Kette wie die Ordi-EXE (kaiscribe-uebung-cas-leistungen-n1, Georg 11.12.2026).
+
+Georg (Übung Tag 04.12., RH9): „warum schreibst du bei der Überschrift nicht 2 Ebenen? Welchen Standardtext für die Schulter
+verwendest du?“ – und 11.12.: „das muss so funktionieren wie in echt. Ansonst bringt das üben nichts.“
+Ursache: Die Web-App rechnete den Befund mit ihrer eigenen TypeScript-Kette (pipeline.ts). Die kennt keine CAS-Leistungen
+(cas_vorlagen.py: Vorlage je Leistung, Funktions-Teilung HWS/LWS, Seite laut CAS, „… bestellt, aber nicht diktiert“),
+keine IB-Lab-Bausteine im Befund und macht Call 0/Call 2, die die EXE nicht macht. Die Leistungen wurden nur angezeigt.
+
+Lösung = eine Quelle der Wahrheit: Der Übungsdienst ruft pipeline.befund_aus_diktat der GEWÄHLTEN KaiScribe-Fassung
+(versionen\<tag>\_ks bzw. prog\ks – source_code + Daten, die vm_uebung mitliefert) mit den Leistungen im Brücken-Format
+(roh.json des Spiegels) und den IB-Lab-Bausteinen (kette.json von geruest.py) – genau wie RaKScribe.py. Jede neue
+Ordi-Version wirkt damit in der Übung 1:1, ohne Nachbau.
+
+Das Modell ruft weiter der Browser (Praxis-Schlüssel nur dort; der Dienst öffnet keine einzige ausgehende Verbindung und
+startet keinen Unterprozess): Die Kette läuft deterministisch bis zum ersten Modell-Aufruf (ctx.llm), der Dienst gibt die
+fehlenden Prompts zurück, der Browser schickt die Antworten mit, die Kette läuft erneut (ohne Modell schnell, gleiche
+Prompts → gleiche Schlüssel) – bis kein Prompt mehr fehlt. Mehrere Regionen = mehrere Prompts in einer Runde.
+
+Fassungen nebeneinander in EINEM Prozess: Die Module einer Fassung werden einmal geladen und danach unter einer Sperre in
+sys.modules eingesetzt (die Module halten ihre Nachbarn ohnehin direkt; nur späte „import x“ in Funktionen brauchen das).
+Tests: tests/offline/test_uebung_befund_kette.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import threading
+
+MAX_RUNDEN_PROMPTS = 24        # Schutz: so viele offene Modell-Aufrufe gibt es in keinem Diktat
+_SPERRE = threading.RLock()
+_FASSUNGEN = {}
+
+
+class Ausstehend(BaseException):
+    """Modell-Antwort fehlt noch (BaseException: kein „except Exception“ der Kette darf sie schlucken)."""
+
+
+def schluessel(prompt):
+    return hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+
+
+def _lies(pfad):
+    with open(pfad, encoding="utf-8") as f:
+        return f.read()
+
+
+class Fassung:
+    """source_code + Daten EINER KaiScribe-Fassung (Ordner wie vm_uebung.ks_dateien: *.py, *.json, radiology_prompt.txt)."""
+
+    def __init__(self, quelle):
+        if not os.path.isfile(os.path.join(quelle, "pipeline.py")):
+            raise FileNotFoundError("pipeline.py")
+        self.quelle = quelle
+        self.namen = {n[:-3] for n in os.listdir(quelle) if n.endswith(".py")}
+        self.module = {}
+        with self._eingesetzt():
+            import befund_regeln as br  # noqa: PLC0415
+            import cas_vorlagen as cv  # noqa: PLC0415
+            import gemini as gem  # noqa: PLC0415
+            import llm_anbieter as la  # noqa: PLC0415
+            import pipeline as pl  # noqa: PLC0415
+            try:
+                import ibl_bausteine as ibl  # noqa: PLC0415
+            except ImportError:      # sehr alte Fassungen
+                ibl = None
+            try:
+                import misheard as mh  # noqa: PLC0415
+            except ImportError:
+                mh = None
+        self.br, self.cv, self.gem, self.la, self.pl, self.ibl, self.mh = br, cv, gem, la, pl, ibl, mh
+        self.templates = json.loads(_lies(self._datei("templates.json")))
+        self.display = [v.get("display_name", "") for v in self.templates.values()]
+        roh = _lies(self._datei("radiology_prompt.txt"))
+        # wie RaKScribe.load_prompt_template: eingebauter Prompt, LF-Zeilenenden (br.waehle_prompt ohne lokale Datei)
+        self.prompt = br.waehle_prompt(roh, [])[0] if hasattr(br, "waehle_prompt") else roh
+        self.system = getattr(gem, "SYS_MSG", "")
+        self.mh_daten, self.mh_regeln, self.mh_hinweise = {}, [], ""
+        if mh is not None:
+            try:
+                d = mh.load(quelle)
+                self.mh_daten, self.mh_regeln, self.mh_hinweise = d, mh.compile_rules(d), mh.prompt_block(d)
+            except Exception:   # noqa: BLE001 – ohne Liste wie die EXE („Fehlhör-Liste nicht geladen“)
+                pass
+
+    def _datei(self, name):
+        for p in (os.path.join(self.quelle, name), os.path.join(os.path.dirname(self.quelle), name)):
+            if os.path.isfile(p):
+                return p
+        raise FileNotFoundError(name)
+
+    class _eingesetzt_cm:
+        def __init__(self, fassung):
+            self.f = fassung
+
+        def __enter__(self):
+            _SPERRE.acquire()
+            f = self.f
+            self.gesichert = {n: sys.modules.pop(n) for n in list(sys.modules) if n in f.namen}
+            sys.modules.update(f.module)
+            sys.path.insert(0, f.quelle)
+            return f
+
+        def __exit__(self, *_a):
+            f = self.f
+            try:
+                sys.path.remove(f.quelle)
+            except ValueError:
+                pass
+            for n in list(sys.modules):
+                if n in f.namen:
+                    f.module[n] = sys.modules.pop(n)
+            sys.modules.update(self.gesichert)
+            _SPERRE.release()
+            return False
+
+    def _eingesetzt(self):
+        return Fassung._eingesetzt_cm(self)
+
+    def _misheard(self, text):
+        return self.mh.apply(text, self.mh_regeln) if (self.mh is not None and self.mh_regeln and text) else text
+
+    def _hint(self, text):
+        if not text or self.mh is None or not self.mh_daten or not hasattr(self.mh, "hint_pruefzeilen"):
+            return []
+        return self.mh.hint_pruefzeilen(text, self.mh_daten)
+
+    def kontext(self, leistungen, ibl_liste, llm):
+        """pipeline.Kontext wie RaKScribe._pipeline_kontext(cas=_cas_hinweis_fuer_lauf(), ibl=_ibl_fuer_lauf())."""
+        cas = None
+        if leistungen:
+            h = self.cv.CasHinweis(leistungen, self.templates)
+            cas = h if (h or getattr(h, "dexa", None)) else None
+        ik = None
+        if ibl_liste and self.ibl is not None:
+            bausteine = self.ibl.aus_liste([dict(x) for x in ibl_liste])
+            if bausteine and any(self.ibl.hat_inhalt(b) for b in bausteine):
+                k = self.ibl.IblKontext(bausteine, cas_leistungen=list(leistungen or []))
+                ik = k if k else None
+        felder = dict(templates=self.templates, display_names=self.display, prompt=self.prompt, llm=llm,
+                      misheard=self._misheard, hinweise=self.mh_hinweise, log=lambda *a, **k: None, cas=cas, ibl=ik)
+        if "hint_pruefung" in getattr(self.pl.Kontext, "__dataclass_fields__", {}):
+            felder["hint_pruefung"] = self._hint
+        return self.pl.Kontext(**felder)
+
+    def befund(self, diktat, leistungen=None, ibl_liste=None, antworten=None):
+        """Diktat → {fertig: False, prompts: [{id, prompt}], system} (Modell-Antworten fehlen) bzw.
+        {fertig: True, report, hinweise, vorlagen, ohne_ki, fehler} (Ergebnis der EXE-Kette)."""
+        antworten = antworten or {}
+        offen = {}
+        strip = getattr(self.gem, "strip_fences", lambda t: t)
+
+        def llm(prompt):
+            k = schluessel(prompt)
+            if k in antworten:
+                a = antworten[k]
+                if isinstance(a, dict):        # Browser: KI auch im zweiten Versuch nicht verfügbar (ohne-gemini-n1)
+                    raise self.la.OhneKi(str(a.get("ohne_ki") or "ki_fehler")[:40])
+                return strip(str(a))
+            if len(offen) < MAX_RUNDEN_PROMPTS:
+                offen[k] = prompt
+            raise Ausstehend()
+
+        with self._eingesetzt():
+            ctx = self.kontext(leistungen, ibl_liste, llm)
+            try:
+                erg = self.pl.befund_aus_diktat(diktat, ctx)
+            except Ausstehend:
+                erg = None
+        if offen:
+            return {"fertig": False, "prompts": [{"id": k, "prompt": p} for k, p in offen.items()],
+                    "system": self.system}
+        if erg is None:
+            raise RuntimeError("Kette ohne Ergebnis")
+        return {"fertig": True, "report": erg.report or "", "hinweise": list(erg.cas_hinweise or []),
+                "vorlagen": list(erg.vorlagen or []), "ohne_ki": getattr(erg, "ohne_ki", "") or "",
+                "fehler": [str(x) for x in (erg.fehler or [])], "leer": bool(getattr(erg, "leer", False))}
+
+
+def fassung(quelle):
+    """Fassung je Ordner einmal laden (danach aus dem Speicher). Neu eingespielter Ordner → neu laden."""
+    quelle = os.path.abspath(quelle)
+    try:
+        stand = os.path.getmtime(os.path.join(quelle, "pipeline.py"))
+    except OSError as e:
+        raise FileNotFoundError(quelle) from e
+    with _SPERRE:
+        alt = _FASSUNGEN.get(quelle)
+        if alt is None or alt[0] != stand:
+            _FASSUNGEN[quelle] = (stand, Fassung(quelle))
+        return _FASSUNGEN[quelle][1]

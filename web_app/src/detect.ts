@@ -358,6 +358,7 @@ function detectTemplateRoh(text: string, templates: TemplatesMap, vorrangDaten: 
   ];
 
   for (const [key, keywords] of mappings) {
+    if (key === "oberarm_in_2_ebenen" && humeruskopfSchulter(textLower)) continue;  // kaiscribe-uebung-cas-leistungen-n1
     for (const kw of keywords) {
       if (textLower.includes(kw)) {
         return key;
@@ -374,3 +375,8 @@ function detectTemplateRoh(text: string, templates: TemplatesMap, vorrangDaten: 
 
   return "allgemein";
 }
+
+// kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026, Übung RH9): „Schulter … Humeruskopf …“ = Schultergelenk, nicht
+// Oberarm („Humeruskopf“ enthält „humerus“). Nur Humeruskopf/-hals, kein „Oberarm“. Sync: detect.py humeruskopf_schulter
+export const humeruskopfSchulter = (textLower: string): boolean =>
+  textLower.includes("schulter") && !textLower.includes("oberarm") && !/humerus(?!kopf|hals)/.test(textLower);

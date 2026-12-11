@@ -16,6 +16,11 @@ gewählte Version des Kürzels (Hinweis-Cookie uebung_k = nur das Kürzel; Wahl 
 versionen_wahl.json), sonst „Heute live“. Jede index.html bekommt die Versionsleiste /uebung-version.js eingehängt.
 Abgaben/Korrekturen speichern die Version mit (Kopf X-Uebung-Version, sonst die gewählte).
 
+Befund wie in der Ordi (kaiscribe-uebung-cas-leistungen-n1, Georg 11.12.2026 „das muss so funktionieren wie in echt“):
+POST /api/befund rechnet den Befund mit pipeline.befund_aus_diktat der gewählten KaiScribe-Fassung (befund_kette.py,
+Leistungen im Brücken-Format aus roh.json, IB-Lab aus kette.json) – im eigenen Prozess, ohne Unterprozess. Die Modell-
+Aufrufe macht der Browser: Antwort {fertig: false, prompts} → Browser ruft das Modell, schickt die Antworten mit → bis
+{fertig: true, report, hinweise}. Der Befund wird wie Vorbefund/Senf maskiert.
 HARTE SPERRE: kein CAS, keine Brücke, kein Roboter, keine Plaza/ELGA/marc/Teleimage, kein SpeechMagic – dieser Prozess
 öffnet keine einzige ausgehende Verbindung und startet keinen Unterprozess (Test: tests/offline/test_uebung.py).
 Variante: über Tailscale immer „anonym“ (erzwungen); „haus“ nur über einen ausdrücklich eingeschalteten LAN-Zugang.
@@ -38,10 +43,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import uebung_kern as K  # noqa: E402
+import befund_kette as BK  # noqa: E402 – lädt KaiScribe-Code der Fassung im eigenen Prozess, ohne Ausgang
 
 PORT_STANDARD = 8555
 X_ABLAGE = "X:\\KaiScribe-Übung"
 MAX_KOERPER = 400_000
+MAX_ANTWORTEN = 24                                     # Modell-Antworten je /api/befund (Regionen eines Diktats)
+_SCHLUESSEL_RE = re.compile(r"^[0-9a-f]{64}$")
+KS_PROG = os.path.join(HIER, "ks")                     # KaiScribe-Code der eingespielten Fassung (vm_uebung paket)
 PAGES_HERKUNFT = "https://drpeterkalmar.github.io"     # Web-App auf GitHub Pages darf (mit Anmeldung) auch fragen
 
 
@@ -139,6 +148,50 @@ class Dienst:
             if f.get("id") == fid:
                 return f
         return None
+
+    # ── Befund wie in der Ordi (kaiscribe-uebung-cas-leistungen-n1) ──
+    def _json_tag(self, tag, name):
+        """<daten>/<tag>/<name> (roh.json, kette.json – nur VM, nie ausgeliefert), nach Änderungszeit gepuffert."""
+        p = os.path.join(self.daten, tag, name)
+        try:
+            mt = os.path.getmtime(p)
+        except OSError:
+            return None
+        k = ("tagdatei", tag, name)
+        if k not in self._cache or self._cache[k][0] != mt:
+            try:
+                with open(p, encoding="utf-8") as f:
+                    self._cache[k] = (mt, json.load(f))
+            except (OSError, ValueError):
+                return None
+        return self._cache[k][1]
+
+    def ks_quelle(self, version=None):
+        """KaiScribe-Code der Fassung: versionen/<tag>/_ks (vm_uebung baut ihn mit), sonst prog/ks (eingespielt)."""
+        if version and K.VERSION_RE.match(str(version)):
+            q = os.path.join(self.versionen, str(version), "_ks")
+            if os.path.isfile(os.path.join(q, "pipeline.py")):
+                return q, str(version)
+        q = getattr(self, "ks_prog", None) or KS_PROG
+        return (q, "prog") if os.path.isfile(os.path.join(q, "pipeline.py")) else (None, None)
+
+    def befund(self, tag, fid, diktat, antworten, version=None):
+        """Befund-Kette der EXE für einen Übungsfall (befund_kette) → dict für /api/befund (Befund maskiert)."""
+        quelle, fassung = self.ks_quelle(version)
+        if not quelle:
+            return None
+        roh = next((r for r in ((self._json_tag(tag, "roh.json") or {}).get("faelle") or [])
+                    if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+        kette = ((self._json_tag(tag, "kette.json") or {}).get("faelle") or {}).get(fid) or {}
+        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+        erg = BK.fassung(quelle).befund(diktat, leist, kette.get("ibl") or None, antworten)
+        erg["fassung"] = fassung
+        if erg.get("fertig"):
+            namen, geb = [x for x in roh.get("namen") or [] if x], roh.get("geb")
+            erg["report"] = K.anzeige_maske(erg.get("report") or "", namen, geb)
+            erg["hinweise"] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get("hinweise") or []]
+            erg["cas"] = len(leist)
+        return erg
 
     def geruest(self, tag, version=None):
         """Gerüst wie in der Ordi (geruest.py) für die KaiScribe-Fassung der Anfrage, sonst das der eingespielten."""
@@ -435,6 +488,35 @@ class Handler(BaseHTTPRequestHandler):
             if s:
                 d.zaehler.zaehlen(k, "stt_s", s * K.STT_FAKTOR)
             return self._json(200, {"stt_rest_s": d.zaehler.stt_rest_s(k), "faktor": K.STT_FAKTOR})
+        if u.path == "/api/befund":
+            # Befund wie in der Ordi: EXE-Kette der Fassung, Modell-Antworten vom Browser (Runden bis fertig)
+            tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
+            diktat = str(body.get("diktat") or "")[:20000]
+            ant = body.get("antworten") or {}
+            if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid) or not isinstance(ant, dict) or len(ant) > MAX_ANTWORTEN:
+                return self._json(400, {"fehler": "eingabe"})
+            antworten = {}
+            for kk, vv in ant.items():
+                if not _SCHLUESSEL_RE.match(str(kk)):
+                    return self._json(400, {"fehler": "eingabe"})
+                if isinstance(vv, dict):
+                    antworten[kk] = {"ohne_ki": str(vv.get("ohne_ki") or "ki_fehler")[:40]}
+                elif isinstance(vv, str):
+                    antworten[kk] = vv[:60000]
+                else:
+                    return self._json(400, {"fehler": "eingabe"})
+            if not d.fall(tag, self._variante(q), fid, k):
+                return self._json(404, {"fehler": "fall"})
+            try:
+                erg = d.befund(tag, fid, diktat, antworten, self._version_der_anfrage(k, body))
+            except Exception as ex:   # noqa: BLE001 – nie Inhalte ins Protokoll/an den Browser, nur die Art
+                d.zaehler.zaehlen(k, "befund_fehler")
+                return self._json(500, {"fehler": "kette", "art": type(ex).__name__})
+            if erg is None:
+                return self._json(409, {"fehler": "keine Fassung"})
+            if erg.get("fertig"):
+                d.zaehler.zaehlen(k, "befund")
+            return self._json(200, erg)
         if u.path == "/api/abgabe":
             tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
             befund, diktat = str(body.get("befund") or "")[:60000], str(body.get("diktat") or "")[:60000]

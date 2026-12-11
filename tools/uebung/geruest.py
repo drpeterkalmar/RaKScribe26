@@ -182,6 +182,7 @@ class Ks:
         for d in liste:                                  # KOALA < 18 u. a.: Alter wie die Brücke
             if roh.get("alter") is not None and "alter" not in d:
                 d["alter"] = roh.get("alter")
+        self.letzte_ibl = liste                          # cas-leistungen-n1: für kette.json (Befund-Kette im Dienst)
         bausteine = self.ibl.aus_liste(liste)
         mit_inhalt = [b for b in bausteine if self.ibl.hat_inhalt(b)]
         ibl_info = {"band": self.ibl.band_text(bausteine) if bausteine else "",
@@ -250,6 +251,7 @@ def tag_rechnen(tag, basis, quelle=None, version=None, config=None, ablage=IBL_A
         return None
     ks = Ks(quelle or KS_STANDARD, config)
     rechner = Neurechner(ibl_prog)
+    kette = {}
     faelle, z = {}, {"faelle": 0, "mit_geruest": 0, "ibl": 0, "kompakt": 0, "voll": 0, "ausgeblendet": 0, "fehler": 0}
     for r in roh.get("faelle") or []:
         fid = str(r.get("id") or "")
@@ -260,6 +262,9 @@ def tag_rechnen(tag, basis, quelle=None, version=None, config=None, ablage=IBL_A
         except Exception:   # noqa: BLE001
             z["fehler"] += 1
             continue
+        if getattr(ks, "letzte_ibl", None):
+            kette[fid] = {"ibl": json.loads(json.dumps(ks.letzte_ibl, ensure_ascii=False,
+                                                       default=lambda o: float(o) if isinstance(o, Decimal) else str(o)))}
         namen = [x for x in r.get("namen") or [] if x]
         m = {k: maskieren(v, namen, r.get("geb")) for k, v in g.items()}
         faelle[fid] = m
@@ -280,6 +285,12 @@ def tag_rechnen(tag, basis, quelle=None, version=None, config=None, ablage=IBL_A
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False)
     os.replace(tmp, os.path.join(ziel, name))
+    # kaiscribe-uebung-cas-leistungen-n1: IB-Lab-Bausteine je Fall für die Befund-Kette des Dienstes (wie _ibl_fuer_lauf
+    # der EXE; nur VM, nie ausgeliefert – der Befund wird im Dienst maskiert). Leistungen liest der Dienst aus roh.json.
+    tmp = os.path.join(basis, "daten", tag, "kette.json.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"tag": tag, "stand": d["stand"], "faelle": kette}, f, ensure_ascii=False)
+    os.replace(tmp, os.path.join(basis, "daten", tag, "kette.json"))
     z["ibl_neu_gerechnet"], z["ibl_neu_fehler"] = rechner.ok, rechner.fehler
     print(f"GERUEST {tag} {version or 'prog'} " + json.dumps(z))
     return z

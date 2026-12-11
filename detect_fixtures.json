@@ -1722,7 +1722,7 @@
     ],
     [
       "Schulter rechts, Röntgen, Omarthrose, Kalzifikation Supraspinatussehne, Humeruskopfhochstand. Ansonsten unauffällig.",
-      "oberarm_in_2_ebenen"
+      "schultergelenk_in_2_ebenen"
     ],
     [
       "Ellbogen rechts, Epicondylitis, Schmerzen ausstrahlend bis in die Schulter rechts",
@@ -1978,7 +1978,7 @@
     ],
     [
       "Schulter: Hochstand des Humeruskopfes, sonst unauffällig",
-      "oberarm_in_2_ebenen"
+      "schultergelenk_in_2_ebenen"
     ],
     [
       "LWS: Spina bifida occulta, sonst unauffällig",
@@ -2835,6 +2835,30 @@
     [
       "Osteodensitometrie: T-Wert -2,6",
       "allgemein"
+    ],
+    [
+      "Schultergelenk rechts in 2 Ebenen. Humeruskopf zentriert, keine Fraktur.",
+      "schultergelenk_in_2_ebenen"
+    ],
+    [
+      "Rechte Schulter: Humeruskopf steht regelrecht in der Pfanne, AC-Gelenk unauffällig.",
+      "schultergelenk_in_2_ebenen"
+    ],
+    [
+      "Schulter links, Humeruskopfhochstand bei Rotatorenmanschettenruptur.",
+      "schultergelenk_in_2_ebenen"
+    ],
+    [
+      "Humerus rechts in 2 Ebenen: Schaftfraktur, Schultergelenk unauffällig.",
+      "oberarm_in_2_ebenen"
+    ],
+    [
+      "Oberarm links: Humeruskopf und Schaft unauffällig, Schulter frei.",
+      "oberarm_in_2_ebenen"
+    ],
+    [
+      "Humeruskopf rechts unauffällig.",
+      "oberarm_in_2_ebenen"
     ]
   ]
 }

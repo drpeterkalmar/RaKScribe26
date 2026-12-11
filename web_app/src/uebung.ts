@@ -138,6 +138,10 @@ export type Zahlen = { gleich: number; fehlt: number; neu: number; aehnlich_proz
  *  keine Gegenüberstellung mit der Abgabe). Die übrigen Felder liefert der Dienst nur noch für ältere Bauten. */
 export type Loesung = { loesung: string; vergleich?: boolean; diff?: DiffOp[]; zahlen?: Zahlen; abgabe?: string;
   korrektur?: string | null; diff_korrektur?: DiffOp[] | null; zahlen_korrektur?: Zahlen | null };
+/** kaiscribe-uebung-cas-leistungen-n1: Antwort von POST /api/befund (EXE-Kette der Fassung im Übungsdienst). */
+export type KetteAntwort = { fertig: boolean; prompts?: { id: string; prompt: string }[]; system?: string; report?: string;
+  hinweise?: string[]; vorlagen?: string[]; ohne_ki?: string; fehler?: string[]; fassung?: string; cas?: number; leer?: boolean };
+export type KetteAntworten = Record<string, string | { ohne_ki: string }>;
 export type KorrekturStand = { abgegeben: string; korrigiert: string | null; fassungen: number; zeit: string | null; ablage: string; versuch: number };
 
 export class UebungDienst {
@@ -189,6 +193,10 @@ export class UebungDienst {
   abgabe(tag: string, id: string, befund: string, diktat: string) {
     return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen }>('/api/abgabe',
       { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...(this.probe ? { probe: true } : {}) }) });
+  }
+  /** Befund wie in der Ordi: Diktat + bisherige Modell-Antworten → fehlende Prompts oder fertiger Befund (uebungKette.ts). */
+  befund(tag: string, id: string, diktat: string, antworten: KetteAntworten) {
+    return this.rufen<KetteAntwort>('/api/befund', { method: 'POST', body: JSON.stringify({ tag, id, diktat, antworten }) });
   }
   loesung(tag: string, id: string) { return this.rufen<Loesung>(`/api/loesung?tag=${tag}&id=${encodeURIComponent(id)}`); }
   /** Korrektur im Browser (kaiscribe-uebung-n2): Stand holen bzw. neue Fassung speichern (nur zur eigenen Abgabe). */

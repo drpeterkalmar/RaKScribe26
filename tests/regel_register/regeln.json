@@ -2451,6 +2451,37 @@
      "\"unklare_begriffe\": {"
     ]
    }
+  },
+  {
+   "id": "schulter-humeruskopf",
+   "titel": "Vorlagenwahl: „Schulter … Humeruskopf …“ = Schultergelenk in 2 Ebenen, nicht Oberarm („Humeruskopf“ enthält „humerus“); Oberarm nur bei „Oberarm“ oder Humerus als Schaft/allein",
+   "quelle": "Georg Riegler 11.12.2026 (Übung Tag 04.12. RH9: „warum schreibst du bei der Überschrift nicht 2 Ebenen? Welchen Standardtext für die Schulter verwendest du?“, kaiscribe-uebung-cas-leistungen-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/detect.py": [
+     "def humeruskopf_schulter(text_lower):",
+     "_HUMERUS_SCHAFT = re.compile(r\"humerus(?!kopf|hals)\")"
+    ],
+    "web_app/src/detect.ts": [
+     "export const humeruskopfSchulter = (textLower: string): boolean =>"
+    ]
+   },
+   "notiz": "Fixtures in detect_fixtures.json (EXE = Web)"
+  },
+  {
+   "id": "cas-andere-art-nicht-diktiert",
+   "titel": "CAS: gleiche Region, andere Untersuchungsart (Schulter Röntgen diktiert, Schulter-Sono nicht) zählt NICHT als diktiert → Prüfzeile „Schulter (Sono) bestellt, aber nicht diktiert – bitte prüfen“ statt still geschluckt",
+   "quelle": "Georg Riegler 11.12.2026 (Übung Tag 04.12. RH9: „warum schreibst du bei der Überschrift nicht 2 Ebenen? Welchen Standardtext für die Schulter verwendest du?“, kaiscribe-uebung-cas-leistungen-n1)",
+   "datum": "2026-12-11",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/cas_vorlagen.py": [
+     "def _art_passt(l, vorlage, templates):",
+     "def _nur_art_verschieden(text, unters):"
+    ]
+   },
+   "notiz": "Nur EXE-Kette (die Übung rechnet seit kaiscribe-uebung-cas-leistungen-n1 mit ihr); Test tests/offline/test_uebung_befund_kette.py"
   }
  ]
 }

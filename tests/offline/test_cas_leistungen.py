@@ -106,8 +106,11 @@ segs, w, h = wahlen([USKNIE], "Knie rechts: Baker-Zyste 3 cm.")
 check("h) Diktat nennt nur die Region, CAS sagt Sono → Sono-Vorlage statt Röntgen-Knie",
       w[0].vorlage == "sonografie_allgemein" and w[0].erkannt == "kniegelenk_in_2_ebenen" and h == [])
 segs, w, h = wahlen([USKNIE], "Röntgen Knie rechts: Gonarthrose.")
-check("   … nennt das Diktat selbst „Röntgen“ → Diktat gewinnt + Hinweis", w[0].vorlage == "kniegelenk_in_2_ebenen"
-      and h == ["Kniegelenk in 2 Ebenen: nicht in den CAS-Leistungen"], str(h))
+# kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026, RH9): gleiche Region, andere Untersuchungsart → die Sono ist mit dem
+# Röntgen-Befund NICHT erledigt (vorher still geschluckt) → zusätzlich „… laut CAS, nicht diktiert“
+check("   … nennt das Diktat selbst „Röntgen“ → Diktat gewinnt + Hinweis, Sono laut CAS nicht diktiert",
+      w[0].vorlage == "kniegelenk_in_2_ebenen"
+      and h == ["Kniegelenk in 2 Ebenen: nicht in den CAS-Leistungen", "Knie (Sono) laut CAS, nicht diktiert"], str(h))
 segs, w, h = wahlen([FUSSL], "Fuß rechts: unauffällig.")
 check("i) Seite widerspricht CAS → Hinweis (Diktat-Seite bleibt)", w[0].vorlage == "fuß_in_2_ebenen"
       and h == ["Seite: diktiert rechts, laut CAS links (Fuß links)"], str(h))
