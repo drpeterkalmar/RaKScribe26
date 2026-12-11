@@ -35,8 +35,7 @@ PATHOLOGIEN = [
                r"umspült",
      "nicht_wenn": r"zustand nach|z\.\s?n\.|anamnestisch|postthromb|muskelvene|gastrocnem|soleus|oberflächlich",
      "ziel": "etage", "art": "ersetzt",
-     "befund": "Kontrastmittelaussparung bzw. fehlende Kontrastierung der {Vene/Etage} als Hinweis auf eine "
-               "{frische/ältere} Thrombose.",
+     "befund": "Fehlende Kontrastierung der {Vene/Etage} als Hinweis auf eine {frische/ältere} Thrombose.",
      "ergebnis": "Tiefe Beinvenenthrombose der {Etage}.",
      "quelle": "eigen (kp 2025/26: „Partiell fehlende Kontrastierung der distalen Tibialis-Posteriorgruppe als Hinweis auf "
                "älteren Verschluss.“) + Internet (AWMF S2k Venenthrombose 065-002: Füllungsdefekt/„Kuppelzeichen“)"},
@@ -215,7 +214,8 @@ def block(diktat, beidseits=False, aktiv=None):
     if not treffer:
         return ""
     z = ["Satz-Bibliothek (eigene Befunde der Praxis): Für jede diktierte Pathologie den genannten Normalsatz ersetzen "
-         "(bzw. danach ergänzen) mit dieser Formulierung; {…} nur aus dem Diktat füllen, sonst weglassen:"]
+         "(bzw. danach ergänzen) mit dieser Formulierung; {…} nur aus dem Diktat füllen, sonst weglassen; nicht betroffene "
+         "Venen desselben Normalsatzes bleiben normal beschrieben:"]
     for t in treffer:
         wo = f"{'auf der Seite ' + t['seite'] + ', ' if beidseits and t['seite'] else ''}" \
              f"{'ersetzt' if t['art'] == 'ersetzt' else 'nach'} „{NORMAL[t['ziel']]}“"
