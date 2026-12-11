@@ -1,0 +1,48 @@
+status=completed
+KaiScribe 3.35.10 ist auf X: getauscht und läuft. Wie bei den Tauschen vorher fehlt `X:\RaKScribe\rakscribe26.exe`, deshalb gibt es nur die Sicherung von `KaiScribe.exe`.
+
+0. Lage (23:08): Skript `kaiscribe_x_tauschen.ps1` ist Version 2.1, SHA256 ca2d2aac8e852e7a7948bfd837a736f6381185beeed3839ee2f9cc25d3c71b2a. Neue EXE 57.084.491 Bytes, SHA stimmt. X: hatte f59681843168 (3.35.9), Fenster PID 86328 „KaiScribe 3.35.9 – Kompakt“. Keine Aufnahme (letzte [RECORD]-Zeile 09.12. 12:31 „Mikrofon geschlossen“). CASSpeech und WINWORD 0, nur der Hintergrunddienst CASSpeechMagic läuft. Keine Brücke, kein anderer Mac-Auftrag.
+
+1. Tausch: Versuche 1 bis 6 (23:08 bis 23:24) meldeten „belegt“, weil die letzte Ablage jünger als 20 min war. Das war die Ablage unserer eigenen Abnahme um 23:05. Die Ruhe-Prüfung habe ich nicht umgangen. Versuch 7 um 23:27 ging durch. Schlusszeile wörtlich:
+23:28:01 KS_TAUSCH=ok SCHRITT=exe neu=506410fe1122 KaiScribe.exe alt=f59681843168 sicherung=KaiScribe.exe.vor3.35.10-20261211-232728.alt neu_gestartet=True titel='23:27:34 KaiScribe per Autostart-Verknuepfung gestartet KaiScribe 3.35.10 – Kompakt'
+Der Tausch steht in `aenderungen.log`.
+
+2. Nach dem Neustart (23:28): Fenstertitel PID 19404 „KaiScribe 3.35.10 – Kompakt“. Im rakscribe.log 35 neue Zeilen, 0 Treffer für WinError, 10013, Firewall, Netz, Traceback oder Fehler. Kein neuer ESET-Dialog, nur das unsichtbare Fenster „ESET Proxy“.
+[INIT] wörtlich (alle 23:27–23:28, ohne Zeitstempel):
+[INIT] Google Cloud Speech Bibliotheken erfolgreich geladen. | [INIT] Konfiguration: LLM gemini / gemini-3.5-flash
+[INIT] Nutzungszähler: X:\KaiScribe\Daten\nutzung (CASWS14)
+[INIT] Tagesdeckel Spracherkennung: 240 min/Tag (C:\Users\cas\AppData\Roaming\KaiScribe\stt_tagesdeckel_CASWS14.json), heute 0.0 min
+[INIT] Befund-KI: anthropic/claude-sonnet-5-5, Korrektur: anthropic/claude-sonnet-5-5 — maskiert, Rückfall: aus, Frist 45 s
+[INIT] Gemini-Key aus kaiscribe-praxis-key.json geladen (53 Zeichen) | [INIT] STT-Key aus kaiscribe-praxis-key.json geladen (SA-JSON)
+[INIT] Live-Anzeige (Speech v1) über eu-speech.googleapis.com (EU) | [INIT] Google SpeechClient erfolgreich initialisiert. [OK]
+[INIT] Gemini-Key aus kaiscribe-praxis-key.json geladen (53 Zeichen) | [INIT] STT-Key aus kaiscribe-praxis-key.json geladen (SA-JSON)
+[INIT] Gemini-Client via Vertex AI API-Key konfiguriert (Modell: gemini-3.5-flash) [OK]
+[INIT] Befund-Prompt 2026-11-24-ac-gelenk-artikel aus eingebaut
+[INIT] Fehlhör-Liste 2026-11-23a: 147 auto-Regeln, 0 hint-Regeln aus X:\KaiScribe\Programm\misheard_words.json
+[INIT] Vorlagen: 146 aus C:\Users\cas\AppData\Local\Temp\_MEI<N>\templates.json
+[INIT] Masken: mammographie · Tasten: Vorspulen = nächstes Feld · Rückspulen = voriges Feld · F3 = Vorbefund übernehmen · F4 = Maske aus/an · Ambient: Vorspulen = nächstes Feld · Rückspulen = voriges Feld · Play = Vorbefund übernehmen · Command = Maske aus/an
+[INIT] Lektor: claude-opus-5-5 (lektor-2), Schalter X:\KaiScribe\Daten\lektor.json (fehlt = aus), nur kp/rg, 56 Register-Wortlaute, 2025 Vorlagensätze
+[INIT] Phrasen: 292 Streaming, 85 chirp_3 | [INIT] Gemini-Key aus kaiscribe-praxis-key.json geladen (53 Zeichen) | [INIT] STT-Key aus kaiscribe-praxis-key.json geladen (SA-JSON)
+Gegenüber 3.35.9 neu: 146 Vorlagen statt 144 und 2025 Vorlagensätze statt 2017.
+[SM] wörtlich:
+[2026-12-11 23:28:06] [SM] Wachhund (CASWS14/cas): neue KaiScribe-EXE – Wachhund neu gestartet
+[2026-12-11 23:28:13] [SM] Wachhund gestartet (CASWS14/cas, pid 77788; prüft alle 20 s, Grenze 150 s)
+[2026-12-11 23:28:38] [SM] Wächter-Prozess endet (CASWS14/cas): neue KaiScribe-EXE liegt bereit – Nachfolger gestartet
+[2026-12-11 23:28:46] [SM] Wächter-Prozess 3.35.10 gestartet (CASWS14/cas, pid 12524, Nachfolger; Senf kp, rg; IB Lab kp, rg)
+[2026-12-11 23:28:46] [SM] Lebenszeichen geschrieben: X:\KaiScribe\Daten\waechter\CASWS14-cas.json (jede 60 s)
+[2026-12-11 23:28:46] [SM] Einfügen ins SpeechMagic-Fenster FREIGEGEBEN (speechmagic_einfuegen_an.txt)
+[2026-12-11 23:28:46] [SM] Taste „Übernehmen“: ctrl+alt+s
+
+3. Wächter (23:29): In Sitzung 1 laufen vier --sm-waechter-Prozesse, ein Wachhund-Paar (70356/77788) und ein Wächter-Paar (9168/12524). `X:\KaiScribe\Programm\KaiScribe.exe` = 506410fe1122…9338, stimmt. `X:\RaKScribe\rakscribe26.exe` fehlt.
+Lebenszeichen:
+
+| PC | Version | Zustand | Alter |
+|---|---|---|---|
+| CASWS14-cas | 3.35.10 | läuft | 0 min |
+| CASWS08-cas | 3.35.7 | beendet | 546 min |
+| CASWS10-cas | 3.35.7 | beendet | 642 min |
+| RAKCLIENT04-plaza | 3.35.7 | beendet | 647 min |
+
+An anderen PCs habe ich nichts geändert.
+
+KS3510T=ok TAUSCH=KS_TAUSCH=ok neu=506410fe1122 alt=f59681843168 (nur KaiScribe.exe, rakscribe26.exe fehlt auf X:) TITEL=KaiScribe 3.35.10 – Kompakt NETZFEHLER=0 ESET=nein WAECHTER_PROZESSE=4 SHA_X=ok AUFNAHME_LAEUFT=nein

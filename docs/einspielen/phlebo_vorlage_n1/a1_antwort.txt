@@ -1,0 +1,72 @@
+status=completed
+Die Abnahme von KaiScribe 3.35.10 ist durch: alle sieben Fälle grün, alle Testeinträge storniert, nichts vidiert. Bei P2 meldete das Anlegen einen CAS-Dialog „Phlebographie drucken“ (Exit 1, per Esc geschlossen), der Eintrag war trotzdem korrekt angelegt.
+
+0. Lage (22:52)
+Keine Aufnahme (letzte [RECORD]-Zeile 09.12. 12:31 „Mikrofon geschlossen“), CASSpeech und WINWORD 0. CASSpeechMagic läuft als Hintergrunddienst ohne Fenster. Keine Brücke, kein anderer Mac-Auftrag. X:-EXE f59681843168 (3.35.9) wie erwartet.
+451898: offen ist nur der Eintrag vom 05.12. (20261205014, kp), keiner von Dritten.
+
+1. Holen: W\v3.35.10\KaiScribe.exe, 57.084.491 Bytes, SHA 506410fe1122… stimmt.
+
+2. Kopie: A\exe mit EXE (SHA stimmt), config.ini und misheard_words.json, nur lesend kopiert.
+
+3. Werkzeug: abend_abnahme.py von GitHub (cb2c8678c3a7, gleich wie bei der 3.35.9-Abnahme) enthält S1, V1, P1 und P2. Laut „liste“: W0–W2 und V1 = hws, S1 = schultr, P1 = phlebo2, P2 = phlebor.
+Brücke q_e384203, Schlüssel und e2e wie bei 3.35.7. Bei 3.35.7 lief kein Formatierer mit, deshalb hier auch keiner („Fettdruck Word-Brief: keine Formatierer-Kopie“, FETT=-).
+
+4. Fälle
+In allen ergebnis.json meldet die Kopie 3.35.10. Alle Fälle 6/6 Prüfungen ok, in den Kopie-Logs 0 Traceback/Fehler.
+
+W0 (20261211110), KI-Weg [BYPASS] Normalbefund
+[CAS] Leistungen 20261211110: hws(halswirbelsäule_in_2_ebenen)
+Text: ## Halswirbelsäule in 2 Ebenen / ## Befund / Normale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken. / Die prävertebralen Weichteile unauffällig. / ## Ergebnis / Regelrechte Darstellung der HWS.
+Titel/Überschriften: ## Halswirbelsäule in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=W0 NR=20261211110 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+W1 (20261211111), KI-Weg sonnet-5-5 maskiert, 3,9 s
+[CAS] Leistungen 20261211111: hws(halswirbelsäule_in_2_ebenen)
+Text: ## Halswirbelsäule in 2 Ebenen / ## Befund / Normale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Verschmälerung des Intervertebralraums C5/6 mit subchondraler Sklerosierung der Abschlussplatten. Im Übrigen sind die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die übrigen Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken. / Die prävertebralen Weichteile unauffällig. / ## Ergebnis / Osteochondrose C5/6.
+Titel/Überschriften wie W0.
+ABENDABN=ok FALL=W1 NR=20261211111 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+W2 (20261211112), KI-Weg sonnet-5-5 maskiert, 2,7 s
+[CAS] Leistungen 20261211112: hws(halswirbelsäule_in_2_ebenen)
+Text wörtlich wie W1, nur im Befund „C5/C6“ statt „C5/6“. Titel/Überschriften wie W0.
+ABENDABN=ok FALL=W2 NR=20261211112 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+S1 (20261211113), KI-Weg sonnet-5-5 maskiert, 3,0 s
+[CAS] Leistungen 20261211113: schultr(schultergelenk_in_2_ebenen)
+Text: ## Schultergelenk rechts in 2 Ebenen / ## Befund / Normale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation. / Unauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette. / Normale Weichteile. / ## Ergebnis / Regelrechte Darstellung des Schultergelenkes rechts.
+Titel/Überschriften: ## Schultergelenk rechts in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=S1 NR=20261211113 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_schultergelenk_rechts=ja,kein_oberarm=ja,kein_kortikalis_normaltext=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+V1 (20261211114), KI-Weg sonnet-5-5 maskiert, 2,9 s
+Vorher per Brücken-casdb gelesen: kein Vorbefund („… Stand -, Mammo -, Vorbefund nein ms=350 (direkt)“).
+Eine „[kontext]“-Zeile gibt es nicht: Die Brücke schreibt sie nur, wenn Zuweiser, Info oder ein Vorbefund vorhanden sind.
+[2026-12-11 23:01:56] [VORBEFUND] 1 Prüfzeile(n) Datum – kein Vorbefund
+[CAS] Leistungen 20261211114: hws(halswirbelsäule_in_2_ebenen)
+Text: Befund wörtlich wie W1, dann ## Ergebnis / 1. Unveränderter Befund im Vergleich zur Voruntersuchung. / 2. Osteochondrose C5/6. Kein Datum im Text, damit grün. Titel/Überschriften wie W0.
+ABENDABN=ok FALL=V1 NR=20261211114 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,voruntersuchung_genannt=ja,kein_platzhalter=ja,datum_plausibel_oder_keins=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+P1 (20261211115), KI-Weg [BYPASS] Normalbefund, Template aszendierende_pressphlebographie_beider_beine
+[CAS] Leistungen 20261211115: phlebo2(?)
+Eine [PHLEBO]-Zeile gibt es nicht. Stattdessen: [CAS] Abschnitt 1/1: Vorlage aszendierende_pressphlebographie_beider_beine (bestaetigt, Diktat allein: beinphlebographie, CAS phlebo2)
+Text: ## Aszendierende Pressphlebographie beider Beine / ## Befund / Anlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel je Bein. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml je Bein über das oberflächliche Venensystem. / Rechts: Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar. / Links: (wörtlich gleich wie Rechts) / ## Ergebnis / 1. Unauffälliger Befund rechts. / 2. Unauffälliger Befund links.
+Titel/Überschriften: ## Aszendierende Pressphlebographie beider Beine | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=P1 NR=20261211115 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_beider_beine=ja,km_standard_je_bein=ja,rechts_und_links=ja,kein_praeparat=ja,ergebnis_je_seite=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+P2 (20261211116), KI-Weg sonnet-5-5 maskiert, 3,3 s
+Anlegen: Eintrag angelegt trotz Exit 1 und Dialog (siehe oben), per SELECT phlebor, Status D.
+[CAS] Leistungen 20261211116: phlebor(?)
+Auch hier keine [PHLEBO]-Zeile, stattdessen: [CAS] Abschnitt 1/1: Vorlage aszendierende_pressphlebographie (bestaetigt, CAS phlebor)
+Text: ## Aszendierende Pressphlebographie des rechten Beins / ## Befund / Anlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 80 ml Iomeron. Danach Öffnen der Staubinde sowie neuerliche Applikation von 20 ml über das oberflächliche Venensystem. / Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen retrograder Blutstrom in die V. saphena magna mit kompletter Insuffizienz im Stadium III. Kein retrograder Blutstrom im Bereich der V. saphena parva nachweisbar. / ## Ergebnis / Komplette Insuffizienz der V. saphena magna im Stadium III rechts.
+Titel/Überschriften: ## Aszendierende Pressphlebographie des rechten Beins | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=P2 NR=20261211116 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_rechtes_bein=ja,km_laut_diktat=ja,normalsaetze_da=ja,magna_im_ergebnis=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+Storno: 20261211110 bis 116 je sofort nach dem Lauf mit storno.ps1 direkt (PatNr vorher geprüft), alle Status „!“.
+
+5. Nachher (23:06)
+Keine Testkopie und keine Brücke läuft. Echte KaiScribe und Wächter unverändert (PIDs 16536, 51792, 74716, 80136, 86328, 88760). X:-EXE unverändert f59681843168.
+451898: 16 Einträge von heute, alle storniert, 0 vidiert. Offen ist nur der Eintrag vom 05.12. von oben.
+Kein ESET-Dialog, nur das unsichtbare Fenster „ESET Proxy“.
+Anlegen und Storno stehen in aenderungen.log. Die Hinweise zum Ablauf habe ich in der Skill-Referenz mac-hermes-auftraege/references/kaiscribe-abnahme-tausch.md abgelegt.
+
+KS3510ABN=ok W0=ok W1=ok W2=ok S1=ok V1=ok P1=ok P2=ok V1_VORBEFUND=nein STORNO=ok VIDIERT=0 KOPIE_VERSION=3.35.10
