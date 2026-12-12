@@ -226,8 +226,8 @@ function reportToHtml(md: string): string {
   }
   closeList();
   // kaiscribe-geruest-n2: Marken aus markenEinsetzen (grau = eingesetzt, farbig = diktiert) – nur Anzeige
-  return out.join('').replace(/\u0001/g, '<span class="ks-grau">').replace(/\u0002/g, '<span class="ks-diktiert">')
-    .replace(/\u0003/g, '</span>');
+  return out.join('').split('\u0001').join('<span class="ks-grau">').split('\u0002').join('<span class="ks-diktiert">')
+    .split('\u0003').join('</span>');
 }
 
 export default function App() {

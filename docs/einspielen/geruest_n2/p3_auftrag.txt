@@ -1,0 +1,9 @@
+Auftrag vom Hetzner-Job kaiscribe-geruest-n2 (Plaza-Mitlauf: neue plaza_mitlauf.py hochladen – Gerät = Modalität – und Freitag neu exportieren). NUR LESEN an der Plaza (C-FIND, Serienebene), keine Bilder, nichts an Plaza/CAS/Weiche-Dienst/Abholer ändern. Keine Meldungen an Peter/Georg.
+
+Schritte (Bash am Mac, Frist per perl -e 'alarm N; exec @ARGV'):
+1. cd ~/dev/ris-mods && git fetch -q origin main && git log -1 --format=%h origin/main (erwartet 903b6bc oder neuer); git show origin/main:automaten_vm/mac/weiche_vm.py > ~/.hermes/cache/scratch/wvm_plaza.py
+2. perl -e 'alarm 900; exec @ARGV' python3 ~/.hermes/cache/scratch/wvm_plaza.py plaza_start 2026-12-19
+   (lädt die neue plaza_mitlauf.py hoch, Aufgabe bleibt gleich, Export heute)
+3. Danach EINMAL der Export für Freitag 11.12. (schreibt nur X:\KaiScribe\Daten\plaza\serien_20261211.json):
+   cd ~/.hermes/cache/scratch && perl -e 'alarm 900; exec @ARGV' python3 -c "import sys,tempfile; sys.argv=['x']; import importlib.util as u; s=u.spec_from_file_location('w','wvm_plaza.py'); w=u.module_from_spec(s); s.loader.exec_module(w); t=tempfile.mkdtemp(); q=w.quelle(t); print('OK' if w.lauf(t,q,'export --tag 20261211',600,w.PLAZA) else 'ROT')"
+Rückgabe: Rückgabecodes und ALLE Zeilen, die mit PLAZA, WEICHE_VM, PY_RC, ALSKONTO, FEHLER, OK, ROT oder Traceback beginnen (nur Zähler, keine Patientendaten).
