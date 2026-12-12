@@ -58,6 +58,7 @@ import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.5, Konto A) n
 import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiScribe, X:\\KaiScribe vor X:\\RaKScribe
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
 import normalgeruest as _ng  # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst, Sprachbefehle, Live-Check rechts
+import plaza_mitlauf as _plaza  # kaiscribe-geruest-n2: Plaza-Mitlauf (nur lesen/protokollieren)
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
 import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
@@ -4518,6 +4519,20 @@ class RaKScribeApp(ctk.CTk):
         self._cas_band_zeigen()
         self._ibl_geruest_pruefen()             # v3.14.0: mit den Leistungen bekommt das Gerüst die richtigen Titel
         self._maske_pruefen()                   # v3.15.0: Mammographie-Leistung → Mammo-Maske
+        self._plaza_mitlauf("offen")            # kaiscribe-geruest-n2: Plaza-Mitlauf (nur Protokoll, Hintergrund)
+
+    def _plaza_mitlauf(self, ereignis, diktat=None):
+        """kaiscribe-geruest-n2 (Phase 2, Georg 11.12.2026): CAS vs. Plaza vs. Diktat nur protokollieren – Thread, nie
+        warten, keine Wirkung im Befund. Schalter config.ini PLAZA_MITLAUF (aus = nichts)."""
+        try:
+            a = getattr(self, "_cas", None)
+            ordner = str(getattr(CFG, "plaza_mitlauf", "") or "")
+            if a is None or not ordner or a.testbefund or getattr(self, "_cas_test", False):
+                return
+            _plaza.im_hintergrund(ordner, ereignis, a.nr, list(a.leistungen or []), diktat, log=log,
+                                  rechner=os.environ.get("COMPUTERNAME", ""), kuerzel=str(a.benutzer or ""))
+        except Exception:
+            log_exception("[PLAZA] Mitlauf nicht gestartet")
 
     def _cas_hinweis_fuer_lauf(self):
         """Vorrang-Hinweis für pipeline.befund_aus_diktat: nur mit offenem Auftrag UND Leistungen, sonst None."""
@@ -6479,6 +6494,10 @@ class RaKScribeApp(ctk.CTk):
             return
         log(f"[CAS] EOL: Befund ({len(text)} Zeichen) an CAS-Diktat {a.nr} übergeben"
             + (f", Aufnahme {len(pcm) / 2 / self.samplerate:.1f} s" if pcm else ", ohne Aufnahme"))
+        try:
+            self._plaza_mitlauf("befund", self.transcript_text.get("1.0", "end-1c") or self.final_transcript or "")
+        except Exception:
+            log_exception("[PLAZA] Mitlauf Befund")
         self.copy_formatted_report()
         self._job.ereignis("eol")
         self._cas_beenden()
