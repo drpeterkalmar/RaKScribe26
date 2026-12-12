@@ -11,6 +11,9 @@ Quellen (alle auf X:):
   Nutzung         X:\\KaiScribe\\Daten\\protokolle\\bruecke_<HOST>.log (+ X:\\RaKScribe\\…)  CAS-Diktat über die Brücke
                   X:\\KaiScribe\\Daten\\laeufe\\*.json („rechner“)                 KaiScribe-Befund
                   X:\\KaiScribe\\Programm\\rakscribe.log Zeilen „(<HOST>/<benutzer>“ ab 3.33.13 (Wächter/Fenster)
+  Brücken-Stand   (kaiscribe-arzt-pc-selbstupdate-n1, 12.12.2026) Schlüssel „kaiscribe“: Version der Ablage
+                  X:\\KaiScribe\\Py, je PC letzte RaK-Start-Zeile mit „kaiscribe=…“ (X:\\RaK-Start\\protokoll\\<PC>.txt,
+                  RaK-Start ab 1.9) und letzte „[start] v…“-Version aus bruecke_<PC>.log – nur Version/Uhrzeit, nie Nummern.
 """
 import argparse
 import datetime as dt
@@ -30,6 +33,14 @@ START_RL = re.compile(r"\[SM\] Wächter-Prozess (?P<ver>\S+) gestartet \((?P<hos
                       r"(?P<benutzer>[A-Za-z0-9_-]{1,40}), pid")
 ZEIT_RL = re.compile(r"^\[(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)\]")
 BRUECKE = re.compile(r"^bruecke_(?P<host>[A-Za-z0-9_-]{1,40})\.log$", re.I)
+PY_X = r"X:\KaiScribe\Py\diktat\ris-mods\bruecke\bruecke.py"
+RAKSTART_PROT = r"X:\RaK-Start\protokoll"
+VER_PY = re.compile(r'^VERSION = "([0-9A-Za-z._-]{1,20})"', re.M)
+RAK_ZEILE = re.compile(r"^(?P<zeit>\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) (?P<host>[A-Za-z0-9_-]{1,40}) \S+ RaK-Start "
+                       r"(?P<rv>[0-9.]{1,8}) ")
+RAK_KS = re.compile(r" kaiscribe=(?P<ks>.*?)(?: kaiscribe_einrichten=(?P<ke>.*?))? dauer_ms=")
+START_BR = re.compile(r"^(?P<zeit>\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) \[start\] v(?P<v>[0-9A-Za-z._-]{1,20}) ")
+STAND_TAGE = 14
 
 
 def _mtime(p):
@@ -162,6 +173,67 @@ def rakscribe_log(aktiv, ab, tag_iso):
     return starts
 
 
+def _ts(text):
+    try:
+        return round(dt.datetime.strptime(text, "%Y-%m-%d %H:%M:%S").timestamp(), 1)
+    except ValueError:
+        return None
+
+
+def _ende(p, n=256 * 1024):
+    """letzte n Bytes einer Textdatei als Zeilen (Protokolle können groß sein)."""
+    with open(p, "rb") as f:
+        f.seek(0, os.SEEK_END)
+        g = f.tell()
+        f.seek(max(0, g - n))
+        roh = f.read()
+    zeilen = roh.decode("utf-8", errors="replace").splitlines()
+    return zeilen[1:] if g > n else zeilen
+
+
+def kaiscribe_stand(tag_iso, jetzt, py_x=PY_X, rak_prot=RAKSTART_PROT, protokolle=None):
+    """{"x_version", "pcs": {PC: {rak_zeit, rak_version, ks, ke, cas_heute, bruecke_version, bruecke_zeit}}} –
+    nur Versionen, Uhrzeiten und die kurzen Zustandswörter aus RaK-Start (keine Diktatnummern)."""
+    aus = {"x_version": None, "pcs": {}}
+    try:
+        with open(py_x, encoding="utf-8", errors="replace") as f:
+            m = VER_PY.search(f.read(64 * 1024))
+        aus["x_version"] = m.group(1) if m else "?"
+    except OSError:
+        aus["x_version"] = None
+    grenze = jetzt - STAND_TAGE * 86400
+    for p in glob.glob(os.path.join(rak_prot, "*.txt")):
+        t = _mtime(p)
+        if t is None or t < grenze:
+            continue
+        for z in _ende(p, 128 * 1024):
+            m = RAK_ZEILE.match(z)
+            if not m or not NAME.match(m.group("host")):
+                continue
+            pc = aus["pcs"].setdefault(m.group("host").upper(), {})
+            if z.startswith(tag_iso) and not pc.get("cas_heute"):
+                pc["cas_heute"] = _ts(m.group("zeit"))
+            k = RAK_KS.search(z)
+            if k:
+                pc.update({"rak_zeit": _ts(m.group("zeit")), "rak_version": m.group("rv"),
+                           "ks": k.group("ks")[:160], "ke": (k.group("ke") or "")[:80]})
+    for d in protokolle if protokolle is not None else PROTOKOLLE[:1]:
+        for p in glob.glob(os.path.join(d, "bruecke_*.log")):
+            m = BRUECKE.match(os.path.basename(p))
+            t = _mtime(p)
+            if not m or t is None or t < grenze:
+                continue
+            letzte = None
+            for z in _ende(p):
+                s = START_BR.match(z)
+                if s:
+                    letzte = s
+            if letzte:
+                pc = aus["pcs"].setdefault(m.group("host").upper(), {})
+                pc.update({"bruecke_version": letzte.group("v"), "bruecke_zeit": _ts(letzte.group("zeit"))})
+    return aus
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ab", default="06:00")
@@ -192,9 +264,14 @@ def main():
         fehler.append(f"rakscribe_log: {type(e).__name__}")
     for x in an:
         _dazu(aktiv, x["host"], "anmeldung", x["zeit"])
+    try:
+        ks = kaiscribe_stand(tag_iso, jetzt)
+    except Exception as e:  # stört den Wächter-Check nie
+        ks = None
+        fehler.append(f"kaiscribe_stand: {type(e).__name__}")
     aus = {"format": 1, "jetzt": round(jetzt, 1), "tag": tag_iso, "ab": round(ab, 1),
            "x_da": os.path.isdir("X:\\KaiScribe"), "waechter_ordner_da": os.path.isdir(WAECHTER),
-           "lebenszeichen": lz, "anmeldungen": an, "aktiv": aktiv, "starts": starts, "fehler": fehler}
+           "lebenszeichen": lz, "anmeldungen": an, "aktiv": aktiv, "starts": starts, "fehler": fehler, "kaiscribe": ks}
     print("MORGENCHECK_JSON " + json.dumps(aus, ensure_ascii=False, separators=(",", ":")))
 
 

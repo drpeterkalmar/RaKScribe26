@@ -306,7 +306,7 @@ zp = os.path.join(TMP, "mc", "zustand.json")
 
 
 def lauf(daten, jetzt="2026-12-03T07:45", senden=True, frei_tage=frozenset(), sender_ok=True):
-    args = types.SimpleNamespace(jetzt=jetzt, vm_datei=None, senden=senden, ignorieren=None)
+    args = types.SimpleNamespace(jetzt=jetzt, vm_datei=None, senden=senden, ignorieren=None, ohne_titel=True)
     return MC.lauf(args, vm=lambda tag: (daten, 0), sender=lambda z, t: (gesendet.append((z, t)), sender_ok)[1],
                    frei=set(frei_tage), zustand_pfad=zp, ziel="telegram:-100999")
 
@@ -325,13 +325,13 @@ n = len(gesendet)
 check("… alles grün → still", lauf(vm_daten([lz("CASWS10", 30)], {"CASWS10": {"bruecke": J}}),
                                   jetzt="2026-12-04T07:45") == 0 and len(gesendet) == n)
 check("… ordifreier Tag / Wochenende → still, VM wird gar nicht gelesen",
-      MC.lauf(types.SimpleNamespace(jetzt="2026-12-07T07:45", vm_datei=None, senden=True, ignorieren=None),
+      MC.lauf(types.SimpleNamespace(jetzt="2026-12-07T07:45", vm_datei=None, senden=True, ignorieren=None, ohne_titel=True),
               vm=lambda tag: (_ for _ in ()).throw(AssertionError("VM gelesen")), frei={dt.date(2026, 12, 7)},
               zustand_pfad=zp) == 0
-      and MC.lauf(types.SimpleNamespace(jetzt="2026-12-05T07:45", vm_datei=None, senden=True, ignorieren=None),
+      and MC.lauf(types.SimpleNamespace(jetzt="2026-12-05T07:45", vm_datei=None, senden=True, ignorieren=None, ohne_titel=True),
                   vm=lambda tag: (_ for _ in ()).throw(AssertionError("VM gelesen")), frei=set(), zustand_pfad=zp) == 0)
 check("… VM nicht lesbar → Exit 3, keine Meldung", MC.lauf(
-    types.SimpleNamespace(jetzt="2026-12-09T07:45", vm_datei=None, senden=True, ignorieren=None),
+    types.SimpleNamespace(jetzt="2026-12-09T07:45", vm_datei=None, senden=True, ignorieren=None, ohne_titel=True),
     vm=lambda tag: (None, 255), frei=set(), zustand_pfad=zp) == 3 and len(gesendet) == n)
 check("… Zustellung scheitert → Exit 4, PC bleibt ungemeldet (nächster Lauf versucht es wieder)",
       lauf(vm_daten([lz("CASWS14", 30)], {"CASWS09": {"bruecke": J}}), jetzt="2026-12-09T07:45", sender_ok=False) == 4
