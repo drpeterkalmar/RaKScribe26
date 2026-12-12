@@ -338,5 +338,40 @@
    ]
   ],
   "weg": "^(?:ihr\\s+befund|your\\s+findings|mit\\s+(?:freundlichen|kollegialen)|mfg\\b|erstbefunder|zweitbefunder|befunder|dr\\.\\s|univ\\.|prim\\.|oa\\s|fa\\s|elektronisch|diktiert|geschrieben|vidiert|sehr\\s+geehrte|liebe\\s+kolleg|zuweis|klinische\\s+angabe|fragestellung|anamnese|indikation|technik\\s*:|untersuchungstechnik)"
+ },
+ "schreibplatz": {
+  "_doc": "Schreibarbeitsplatz der Damen (kaiscribe-grundgeruest-bau-c, §12, Georg 12.12.2026): Zeile↔Ton, Herkunft nur „diktiert“/„Standard“, Sprachbefehle beim Abspielen übersprungen, „ersetzt“, Umformuliertes mit Original im Tooltip, gelb + „Rückfrage an Arzt“, Sperre/Version bei Nachdiktat nach EOL. Schalter je Arbeitsplatz (schalter_datei, {\"arbeitsplaetze\": {\"CASWS04\": true}}), STANDARD AUS – für die Damen ändert sich nichts, bevor Georg die Einschulung freigibt. Fußschalter/Tasten: vorläufig, erst nach Beleg des Ist-Wegs der Damen (CAS → SpeechMagic/Philips-Player) endgültig. Logik: source_code/schreibplatz.py.",
+  "schalter_datei": "X:\\KaiScribe\\Daten\\schreibplatz.json",
+  "standard": false,
+  "herkunft": {
+   "diktiert": "diktiert – bitte gegen den Ton prüfen (nur Sinnfehler)",
+   "standard": "Standard (Normaltext, Senf, Vorbefund, IB Lab, abgeleitetes Ergebnis) – nur lesen"
+  },
+  "tempo": [
+   0.6,
+   0.75,
+   0.9,
+   1.0,
+   1.15,
+   1.3,
+   1.5
+  ],
+  "tempo_start": 1.0,
+  "ruecksprung_s": 1.5,
+  "spulen_s": 3.0,
+  "tasten": {
+   "F2": "zurueck",
+   "F3": "wiedergabe",
+   "F4": "vor",
+   "F7": "langsamer",
+   "F8": "schneller"
+  },
+  "fusschalter": {
+   "_doc": "Philips ACC2310/2320/2330 (USB-Kennung 0911:1844 / 0911:091A, siehe tools/speechmike_probe.py) – Belegung wie in SpeechExec üblich; endgültig erst nach Beleg an den Schreib-PCs",
+   "links": "zurueck",
+   "mitte": "wiedergabe_halten",
+   "rechts": "vor"
+  },
+  "rueckfrage_knopf": "Rückfrage an Arzt"
  }
 }

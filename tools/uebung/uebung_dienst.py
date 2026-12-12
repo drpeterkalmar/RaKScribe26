@@ -102,6 +102,7 @@ class Dienst:
         self.wahl = K.WahlSpeicher(os.path.join(basis, "versionen_wahl.json"))
         self.basis_teil_b = os.path.join(basis, "teil_b")    # grundgeruest-bau-b: Senf falsch + Tagesliste Vorbefund
         self.nb_ziel_pfad = os.path.join(basis, "nur_befund_ziel.json")   # Nur-Befund: → Vidierliste/Schreibraum je Kürzel
+        self.basis_sp = os.path.join(basis, "schreibplatz")   # grundgeruest-bau-c §12: Schreibarbeitsplatz (Ton + Fassungen)
         self._manifest = (None, None)
 
     def manifest(self):
@@ -343,6 +344,71 @@ class Dienst:
                 json.dump(d, f, ensure_ascii=False, indent=1)
             os.replace(tmp, self.nb_ziel_pfad)
 
+    # ── kaiscribe-grundgeruest-bau-c §12: Schreibarbeitsplatz (Übung zuerst; Damen-PCs erst nach Georgs Freigabe) ──
+    def sp_pfad(self, tag, kuerzel, fid, endung=".json"):
+        if not (K.TAG_RE.match(tag) and K.FALL_RE.match(fid) and re.fullmatch(r"[a-z]{1,6}", kuerzel or "")):
+            raise ValueError("eingabe")
+        return os.path.join(self.basis_sp, tag, kuerzel, re.sub(r"[^\w-]", "_", fid) + endung)
+
+    def sp_modul(self, version=None):
+        quelle, _f = self.ks_quelle(version)
+        return BK.fassung(quelle).schreibplatz() if quelle else None
+
+    def sp_lesen(self, tag, kuerzel, fid, version=None):
+        sp = self.sp_modul(version)
+        return (sp, sp.laden(self.sp_pfad(tag, kuerzel, fid))) if sp else (None, None)
+
+    def sp_schreiben(self, sp, tag, kuerzel, fid, d):
+        p = self.sp_pfad(tag, kuerzel, fid)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        sp.speichern(p, d)
+
+    def sp_abgabe(self, tag, fid, kuerzel, befund, ereignisse, basis="", version=None):
+        """Nur-Befund-Abgabe → neue Fassung im Schreibarbeitsplatz (Bereiche aus nur_befund, wenn das Feld = Rechenstand,
+        sonst Herkunft über den Satz-Vergleich). → Version oder None."""
+        sp = self.sp_modul(version)
+        if sp is None:
+            return None
+        stand = None
+        try:
+            st = self.nur_befund(tag, fid, ereignisse, version, basis=basis, kuerzel=kuerzel)
+            if st and st.get("text", "").strip() == befund.strip():
+                stand = {k: st.get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen")}
+            elif st:
+                stand = {"notizen": st.get("notizen") or []}
+        except Exception:   # noqa: BLE001 – Schreibplatz ist Zusatz, die Abgabe gilt trotzdem
+            stand = None
+        with self.lock:
+            d = sp.laden(self.sp_pfad(tag, kuerzel, fid))
+            d = sp.abgabe(d, befund, ereignisse, stand)
+            self.sp_schreiben(sp, tag, kuerzel, fid, d)
+        return d["version"]
+
+    def sp_liste(self, kuerzel):
+        out = []
+        wurzel = self.basis_sp
+        try:
+            tage = sorted(os.listdir(wurzel), reverse=True)
+        except OSError:
+            return out
+        for tag in tage[:14]:
+            ordner = os.path.join(wurzel, tag, kuerzel)
+            try:
+                namen = sorted(n for n in os.listdir(ordner) if n.endswith(".json"))
+            except OSError:
+                continue
+            for n in namen:
+                try:
+                    with open(os.path.join(ordner, n), encoding="utf-8") as f:
+                        d = json.load(f)
+                except (OSError, ValueError):
+                    continue
+                out.append({"tag": tag, "id": n[:-5], "version": d.get("version"), "zustand": d.get("zustand"),
+                            "rueckfragen": sum(1 for r in d.get("rueckfragen") or [] if r.get("offen")),
+                            "ton": any(os.path.isfile(os.path.join(ordner, f"{n[:-5]}.v{x.get('v')}.wav"))
+                                       for x in d.get("fassungen") or [])})
+        return out
+
     def geruest(self, tag, version=None):
         """Gerüst wie in der Ordi (geruest.py) für die KaiScribe-Fassung der Anfrage, sonst das der eingespielten."""
         for v in ([version] if version else []) + [None]:
@@ -368,6 +434,44 @@ def herkunft(handler, lan_an):
     if lan_an and ip.startswith("10.168.110.") and not handler.headers.get("Tailscale-User-Login"):
         return "lan"
     return "tailscale"
+
+
+MAX_TON = 9_000_000          # grundgeruest-bau-c: Ton einer Abgabe (16 kHz mono, ≈ 4,5 min)
+
+
+def _zahl_s(x):
+    try:
+        v = float(x)
+        return round(v, 3) if 0 <= v < 7200 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _ereignisse(ev):
+    """Nur-Befund-Ereignisse prüfen (art/text/alt/nr; grundgeruest-bau-c: ton [von, bis] s + Wortzeitstempel) → Liste
+    oder None (Eingabefehler)."""
+    if not isinstance(ev, list) or len(ev) > 400:
+        return None
+    out = []
+    for e in ev:
+        if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen"):
+            return None
+        x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}
+        if x["art"] == "ersetzen":
+            x["alt"] = str(e.get("alt") or "")[:4000]
+            x["nr"] = int(e["nr"]) if isinstance(e.get("nr"), int) and 0 <= e["nr"] < 1000 else None
+        t = e.get("ton")
+        if isinstance(t, list) and len(t) == 2 and None not in (_zahl_s(t[0]), _zahl_s(t[1])):
+            x["ton"] = [_zahl_s(t[0]), _zahl_s(t[1])]
+        w = e.get("woerter")
+        if isinstance(w, list):
+            ww = [{"w": str(y.get("w") or "")[:60], "von": _zahl_s(y.get("von")), "bis": _zahl_s(y.get("bis"))}
+                  for y in w[:600] if isinstance(y, dict)]
+            ww = [y for y in ww if y["von"] is not None and y["bis"] is not None]
+            if ww:
+                x["woerter"] = ww
+        out.append(x)
+    return out
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -516,6 +620,8 @@ class Handler(BaseHTTPRequestHandler):
         if pfad == "/api/tage":
             return self._json(200, {"tage": K.tage(d.daten), "variante": var, "kuerzel": k,
                                     "stt_rest_s": d.zaehler.stt_rest_s(k)})
+        if pfad == "/api/schreibplatz/liste":     # grundgeruest-bau-c §12: Nur-Befund-Abgaben mit Schreibplatz-Daten
+            return self._json(200, {"faelle": d.sp_liste(k)})
         if not K.TAG_RE.match(tag):
             return self._json(400, {"fehler": "tag"})
         if pfad == "/api/faelle":
@@ -566,6 +672,28 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"abgegeben": ab["befund"], "korrigiert": kj.get("korrigiert") if kj else None,
                                     "fassungen": len(kj["fassungen"]) if kj else 0, "zeit": kj.get("zeit") if kj else None,
                                     "ablage": os.path.basename(ab["datei"]), "versuch": ab.get("versuch", 1)})
+        if pfad in ("/api/schreibplatz", "/api/schreibplatz/ton"):
+            try:
+                sp, sd = d.sp_lesen(tag, k, fid, self._version_der_anfrage(k))
+            except ValueError:
+                return self._json(400, {"fehler": "eingabe"})
+            if sp is None or not sd or not sd.get("fassungen"):
+                return self._json(404, {"fehler": "kein schreibplatz"})
+            try:
+                v = int((q.get("v") or ["0"])[0]) or sd["version"]
+            except ValueError:
+                return self._json(400, {"fehler": "eingabe"})
+            if pfad == "/api/schreibplatz/ton":
+                p = d.sp_pfad(tag, k, fid, f".v{v}.wav")
+                if not os.path.isfile(p):
+                    return self._json(404, {"fehler": "kein ton"})
+                with open(p, "rb") as fh:
+                    return self._bytes(200, fh.read(), "audio/wav")
+            a = sp.ansicht(sd, v)
+            a["ton"] = os.path.isfile(d.sp_pfad(tag, k, fid, f".v{a['v']}.wav"))
+            a["regeln"] = {x: sp.regeln().get(x) for x in ("tempo", "tempo_start", "ruecksprung_s", "spulen_s", "tasten",
+                                                         "fusschalter", "rueckfrage_knopf", "herkunft")}
+            return self._json(200, a)
         if pfad == "/api/word":
             p = self._abgabe_datei(tag, k, fid)
             if not p:
@@ -576,6 +704,39 @@ class Handler(BaseHTTPRequestHandler):
             return self._bytes(200, b, "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                                os.path.basename(p))
         return self._json(404, {"fehler": "pfad"})
+
+    def _sp_ton(self, q):
+        """grundgeruest-bau-c §12: Ton (WAV, 16 kHz) zur Fassung v einer eigenen Nur-Befund-Abgabe ablegen. Die Datei
+        bleibt vollständig (auch die Sprachbefehle) – übersprungen wird erst beim Abspielen."""
+        d = self.dienst
+        k = self._wer()
+        n = int(self.headers.get("Content-Length") or 0)
+        if not k:
+            return self._json(401, {"fehler": "anmelden"})
+        if n <= 44 or n > MAX_TON:
+            return self._json(413 if n > MAX_TON else 400, {"fehler": "ton"})
+        b = self.rfile.read(n)
+        tag, fid = (q.get("tag") or [""])[0], (q.get("id") or [""])[0]
+        try:
+            v = int((q.get("v") or ["0"])[0])
+            p = d.sp_pfad(tag, k, fid, f".v{v}.wav")
+        except ValueError:
+            return self._json(400, {"fehler": "eingabe"})
+        if not b.startswith(b"RIFF") or b[8:12] != b"WAVE":
+            return self._json(400, {"fehler": "ton"})
+        sp, sd = d.sp_lesen(tag, k, fid, self._version_der_anfrage(k))
+        if sp is None or not any(x.get("v") == v for x in (sd or {}).get("fassungen") or []):
+            return self._json(404, {"fehler": "kein schreibplatz"})
+        with d.lock:
+            with open(p + ".tmp", "wb") as fh:
+                fh.write(b)
+            os.replace(p + ".tmp", p)
+            sd = sp.laden(d.sp_pfad(tag, k, fid))
+            for x in sd.get("fassungen") or []:
+                if x.get("v") == v:
+                    x["ton"] = {"datei": os.path.basename(p), "dauer": round(max(0, n - 44) / 32000.0, 2)}
+            d.sp_schreiben(sp, tag, k, fid, sd)
+        return self._json(200, {"ok": True, "v": v})
 
     @staticmethod
     def _korrektur_pfad(ab):
@@ -593,6 +754,8 @@ class Handler(BaseHTTPRequestHandler):
         d = self.dienst
         u = urllib.parse.urlsplit(self.path)
         q = urllib.parse.parse_qs(u.query)
+        if u.path == "/api/schreibplatz/ton":
+            return self._sp_ton(q)
         body = self._koerper()
         if u.path == "/api/anmelden":
             if body.get("wechsel"):            # Versionswechsel: Einmal-Code der vorigen Seite statt Kennwort
@@ -694,15 +857,9 @@ class Handler(BaseHTTPRequestHandler):
             basis = str(body.get("basis") or "")[:60000]
             if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid) or not isinstance(ev, list) or len(ev) > 400:
                 return self._json(400, {"fehler": "eingabe"})
-            ereignisse = []
-            for e in ev:
-                if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen"):
-                    return self._json(400, {"fehler": "eingabe"})
-                x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}
-                if x["art"] == "ersetzen":
-                    x["alt"] = str(e.get("alt") or "")[:4000]
-                    x["nr"] = int(e["nr"]) if isinstance(e.get("nr"), int) and 0 <= e["nr"] < 1000 else None
-                ereignisse.append(x)
+            ereignisse = _ereignisse(ev)
+            if ereignisse is None:
+                return self._json(400, {"fehler": "eingabe"})
             if not d.fall(tag, self._variante(q), fid, k):
                 return self._json(404, {"fehler": "fall"})
             try:
@@ -759,8 +916,49 @@ class Handler(BaseHTTPRequestHandler):
                                             **({"probe": True} if body.get("probe") else {})}
                 d.abgaben_sichern()
             d.zaehler.zaehlen(k, "abgabe")
+            sp_v = None
+            if isinstance(body.get("ereignisse"), list):     # grundgeruest-bau-c §12: Nur-Befund → Schreibarbeitsplatz
+                ev = _ereignisse(body["ereignisse"])
+                if ev is not None:
+                    try:
+                        sp_v = d.sp_abgabe(tag, fid, k, befund, ev, str(body.get("basis") or "")[:60000], version)
+                    except (OSError, ValueError):
+                        sp_v = None
             return self._json(200, {"ok": True, "ablage": os.path.basename(stamm) + ".docx", "versuch": n,
-                                    "version": version})
+                                    "version": version, **({"sp_version": sp_v} if sp_v else {})})
+        if u.path == "/api/schreibplatz/aktion":
+            # grundgeruest-bau-c §12: öffnen (Schreibkraft) / erledigt / Rückfrage an Arzt / Nachdiktat nach EOL (Sperre)
+            tag, fid, art = str(body.get("tag") or ""), str(body.get("id") or ""), str(body.get("aktion") or "")
+            try:
+                sp, sd = d.sp_lesen(tag, k, fid, self._version_der_anfrage(k, body))
+            except ValueError:
+                return self._json(400, {"fehler": "eingabe"})
+            if sp is None:
+                return self._json(409, {"fehler": "keine Fassung"})
+            ok, meldung = True, ""
+            with d.lock:
+                sd = sp.laden(d.sp_pfad(tag, k, fid))
+                if art == "oeffnen":
+                    sd, ok, meldung = sp.oeffnen(sd, k)
+                elif art == "erledigt":
+                    sd, ok = sp.erledigt(sd, k)
+                    meldung = "" if ok else "Gesperrt – Arzt diktiert nach"
+                elif art == "rueckfrage":
+                    if not sd.get("fassungen"):
+                        return self._json(404, {"fehler": "kein schreibplatz"})
+                    z = body.get("zeile")
+                    if not isinstance(z, int) or not 0 <= z < 2000:
+                        return self._json(400, {"fehler": "eingabe"})
+                    sd = sp.rueckfrage(sd, z, str(body.get("text") or "")[:500], str(body.get("frage") or "")[:500], k)
+                    meldung = "Rückfrage an den Arzt gestellt"
+                elif art == "nachdiktat":
+                    sd = sp.nachdiktat(sd)
+                    meldung = sd.get("hinweis") or ""
+                else:
+                    return self._json(400, {"fehler": "eingabe"})
+                if sd.get("fassungen"):
+                    d.sp_schreiben(sp, tag, k, fid, sd)
+            return self._json(200, {"ok": ok, "meldung": meldung, "zustand": sd.get("zustand"), "version": sd.get("version")})
         if u.path == "/api/korrektur":
             # Korrektur im Browser: nur zur eigenen Abgabe (Kürzel aus der Anmeldung), schreibt nur in die Übungsablage
             tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")

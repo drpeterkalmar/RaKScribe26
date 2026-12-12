@@ -286,6 +286,25 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
 Fassung.nur_befund = _nb_fassung
 
 
+def _sp_modul(self):
+    """kaiscribe-grundgeruest-bau-c (§12 Schreibarbeitsplatz): schreibplatz.py DER Fassung (wie nur_befund), ältere
+    Fassungen ohne das Modul → die aus diesem Repo (reine Anzeige-Logik, ändert keinen Befund)."""
+    if "schreibplatz" in self.namen:
+        with self._eingesetzt():
+            import schreibplatz as sp  # noqa: PLC0415
+        return sp
+    hier = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "source_code")
+    eigen = fassung(hier) if os.path.isfile(os.path.join(hier, "pipeline.py")) else None
+    if eigen is None or "schreibplatz" not in eigen.namen:
+        return None
+    with eigen._eingesetzt():
+        import schreibplatz as sp  # noqa: PLC0415
+    return sp
+
+
+Fassung.schreibplatz = _sp_modul
+
+
 def fassung(quelle):
     """Fassung je Ordner einmal laden (danach aus dem Speicher). Neu eingespielter Ordner → neu laden."""
     quelle = os.path.abspath(quelle)
