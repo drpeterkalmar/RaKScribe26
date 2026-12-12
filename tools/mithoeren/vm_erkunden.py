@@ -9,6 +9,8 @@ import os
 import re
 import sqlite3
 import time
+import functools
+print = functools.partial(print, flush=True)  # noqa: A001
 
 DB = r"C:\RaK\kaiscribe_lernen\daten\lernen.db"
 LAEUFE = r"X:\KaiScribe\Daten\laeufe"
@@ -28,9 +30,9 @@ for k, v in sorted(z.items()):
     print("FALL", k, v)
 lauf = collections.Counter()
 try:
-    for n in os.listdir(LAEUFE):
-        p = os.path.join(LAEUFE, n)
-        if os.path.getmtime(p) < seit or not n.endswith(".json"):
+    for e in os.scandir(LAEUFE):
+        n, p = e.name, e.path
+        if not n.endswith(".json") or e.stat().st_mtime < seit:
             continue
         try:
             j = json.load(open(p, encoding="utf-8-sig"))
@@ -44,10 +46,27 @@ for k, v in sorted(lauf.items()):
     print("LAUF", k, v)
 w = collections.Counter()
 try:
-    for n in os.listdir(DIKTATE):
-        m = re.match(r"^(\d{11})\.wav$", n, re.I)
-        if m and os.path.getmtime(os.path.join(DIKTATE, n)) >= seit:
-            w[time.strftime("%m-%d", time.localtime(os.path.getmtime(os.path.join(DIKTATE, n))))] += 1
+    t0 = time.time()
+    for e in os.scandir(DIKTATE):  # scandir: mtime kommt beim Auflisten mit (SMB, viele Dateien)
+        if time.time() - t0 > 120:
+            print("WAV-ABBRUCH nach 120 s")
+            break
+        if re.match(r"^(\d{11})\.wav$", e.name, re.I):
+            mt = e.stat().st_mtime
+            if mt >= seit:
+                w[time.strftime("%m-%d", time.localtime(mt))] += 1
 except OSError as e:
     print("DIKTATE-FEHLER", type(e).__name__)
 print("WAV", sorted(w.items()), "ORDNER", DIKTATE)
+# Nachtrag Mitlauf (12.12. abends): Nacht-Läufe von kaiscribe_lernen, rg-Fälle mit EOL+final, Programm-Ordner
+for row in db.execute("SELECT start, ende FROM naechte ORDER BY start DESC LIMIT 3"):
+    print("NACHT", [time.strftime("%m-%d %H:%M", time.localtime(float(x))) if isinstance(x, (int, float)) else str(x)[:16]
+                    for x in row])
+print("RG_EOL_FINAL", db.execute("SELECT COUNT(*), SUM(LENGTH(eol)>0), SUM(LENGTH(stt)>0), MIN(nr) FROM faelle "
+                                 "WHERE benutzer='rg' AND status='final' AND LENGTH(final)>0").fetchone()[:3])
+for d in (r"C:\RaK\kaiscribe_lernen\prog\bruecke", r"C:\RaK\kaiscribe_uebung\prog", r"C:\RaK\kaiscribe_uebung",
+          r"C:\RaK\chirp_fw\prog"):
+    try:
+        print("ORDNER", d, sorted(n for n in os.listdir(d) if n.endswith(".py"))[:40])
+    except OSError as e:
+        print("ORDNER", d, "fehlt", type(e).__name__)

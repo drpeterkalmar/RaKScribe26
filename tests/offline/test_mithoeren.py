@@ -63,6 +63,44 @@ def test_kennzahl():
     assert K.kennzahl([])["anteil_gefunden"] is None
 
 
+
+# ── Läufer (tools/mithoeren/lauf.py, kaiscribe-grundgeruest-bau-c-mitlauf) ──
+import lauf as L  # noqa: E402
+
+
+def _vm_fall(k, tag, abw_ka=("A ⟪ x ⟫", "")):
+    return {"k": k, "tag": tag, "dauer_s": 60, "chirp_usd": 0.016,
+            "korr": [{"art": "hoerfehler"}], "zu": [{"gefunden": True, "richtig": True, "abw": 0}],
+            "abw": [{"art": "hoerfehler", "ka": ka, "kb": ka.replace("x", "y")} for ka in abw_ka]}
+
+
+def test_vm_zeilen_und_stapel():
+    aus = ("rauschen\nMITLAUF_FALL " + __import__("json").dumps(_vm_fall("a1", "20261214")) +
+           "\nMITLAUF_FALL {kaputt\nMITLAUF_ZAEHLER {\"neu\": 1}\nMINUTEN_GESENDET 1.50\nPY_RC=0")
+    faelle, z, m = L.vm_zeilen(aus)
+    assert [f["k"] for f in faelle] == ["a1"] and z == {"neu": 1} and m == 1.5
+    # nur Abweichungen MIT Kontext gehen zum Lektor (ausgeblendete nie)
+    st = L.stapel(faelle * 3, max_stellen=2)
+    assert [len(s) for s in st] == [2, 1] and st[0][0] == (1, 0, 0) and st[1][0] == (1, 2, 0)
+
+
+def test_buch_satz_ohne_text_und_bericht():
+    f = _vm_fall("a1", "20261214")
+    s = L.buch_satz(f, {0: {"urteil": "sinnrelevant", "besser": "B"}}, 0.004, "x")
+    assert "ka" not in __import__("json").dumps(s)          # kein Kontexttext im Buch
+    assert [a["urteil"] for a in s["abw"]] == ["sinnrelevant", "nicht_geprueft"]
+    vor = L.buch_satz(_vm_fall("b2", "20261123"), {}, 0.0, "x")
+    t = L.bericht([s, vor], start="20261212")
+    assert "14.12.2026: 1 Diktate" in t and "KI gefunden 1 (100 %)" in t
+    assert "SUMME Mitlauf ab 12.12.2026: 1 Diktate" in t and "Vorlauf" in t
+    assert "Fehlalarme 0" in t
+
+
+def test_monat_lektor_usd():
+    assert L.monat_lektor_usd([{"zeit": "2026-12-13T22:30", "lektor_usd": 0.5},
+                               {"zeit": "2027-01-01T22:30", "lektor_usd": 9}], "2026-12") == 0.5
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
