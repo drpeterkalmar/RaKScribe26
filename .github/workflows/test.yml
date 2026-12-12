@@ -249,6 +249,10 @@ jobs:
         run: python tests/offline/test_uebung_paritaet.py
       - name: Soll-Fälle je Regel – EXE-Kette wörtlich, Übung-Gerüst beim Öffnen, jede Regel mit Fall (Georg 12.12.2026)
         run: python tests/offline/test_soll_faelle.py
+      - name: X:-Tausch nur mit grünem Freigabe-Beleg (Georg 12.12.2026 „erst testen, dann freigeben“)
+        run: python tests/offline/test_tausch_auftrag.py
+      - name: Abnahme-Bausteine tragen die Abholer-Fassung (kein Altfall in der EXE)
+        run: python tests/offline/test_ibl_abnahme_bausteine.py
       - name: Typprüfung Web
         working-directory: web_app
         run: npx tsc -p tsconfig.app.json --noEmit

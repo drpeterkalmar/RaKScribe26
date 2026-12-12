@@ -319,6 +319,9 @@ def main():
 })();""" % b64)
         pg = ctx.new_page()
         pg.on("dialog", lambda d: (print("DIALOG:", d.message[:120]), d.dismiss()))
+        konsole = []    # kaiscribe-uebung-geruest-fehlt-n2: Diagnose „Befund aus Text“ gesperrt (Konsolenfehler mitschreiben)
+        pg.on("console", lambda m: konsole.append(f"{m.type}: {m.text[:200]}") if m.type in ("error", "warning") else None)
+        pg.on("pageerror", lambda e: konsole.append(f"pageerror: {str(e)[:200]}"))
 
         def anfrage(r):
             u = r.url
@@ -407,12 +410,20 @@ def main():
         start = a.start if a.start >= 0 else max(0, n_faelle - a.faelle)
         for i in range(min(a.faelle, n_faelle - start)):
             if a.fall:
-                pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(a.fall) + r"\b")).first.click()
+                el = pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(a.fall) + r"\b")).first
+                soll_id = el.locator("strong").inner_text().strip()
+                el.click()
             elif a.handy:
                 pg.select_option("select[aria-label='Fall']", index=start + i + 1)
+                soll_id = pg.eval_on_selector("select[aria-label='Fall']", "s => s.value")
             else:
-                pg.locator(".uebung-fall").nth(start + i).click()
-            pg.wait_for_selector(".uebung-karte", timeout=15000)
+                el = pg.locator(".uebung-fall").nth(start + i)
+                soll_id = el.locator("strong").inner_text().strip()
+                el.click()
+            # kaiscribe-uebung-geruest-fehlt-n2 (Freigabe 3.35.14 rot, 2 von 3 Läufen): die Karte des VORIGEN Falls steht noch,
+            # bis der neue Fall geladen ist – erst dann tippen (das Gerüst leert beim Laden das Textfeld, Knopf wieder gesperrt)
+            pg.wait_for_function("id => { const k = document.querySelector('.uebung-karte strong');"
+                                 " return !!k && k.textContent.trim() === id; }", arg=soll_id, timeout=20000)
             if a.handy and i == 0:
                 breit = pg.evaluate("() => [document.documentElement.scrollWidth, window.innerWidth]")
                 check("H2 Handy: kein seitliches Scrollen", breit[0] <= breit[1] + 1, breit)
@@ -444,15 +455,25 @@ def main():
                 # kaiscribe-uebung-geruest-fehlt-n1: der Fall lädt asynchron fertig (Gerüst, Status) und kann das eben
                 # getippte Feld wieder leeren → Knopf gesperrt; dann erneut tippen, bis „Befund aus Text“ frei ist
                 knopf = pg.locator("button:has-text('Befund aus Text')")
+                frei = False
                 for _v in range(4):
                     pg.locator("textarea.editor").first.fill(a.diktat or DIKTATE[i % len(DIKTATE)])
                     try:
                         pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x =>"
                                              " x.textContent.includes('Befund aus Text')); return b && !b.disabled; }",
                                              timeout=15000)
+                        frei = True
                         break
                     except Exception:  # noqa: BLE001
+                        # kaiscribe-uebung-geruest-fehlt-n2 (Freigabe 3.35.14 rot: Knopf blieb gesperrt) – warum?
+                        print(f"KNOPF_GESPERRT {i}.{_v} " + json.dumps(pg.evaluate(
+                            "() => { const p = document.querySelector('.state-pill'); const t = document.querySelector('textarea.editor');"
+                            " return {pill: p ? p.className : null, titel: p ? p.title : null, text: t ? t.value.length : null,"
+                            " karte: (document.querySelector('.uebung-karte')||{}).innerText?.slice(0, 40)}; }"), ensure_ascii=False))
                         time.sleep(2)
+                if not frei:
+                    pg.screenshot(path=str(SHOTS / f"uebung_{a.kuerzel}_{groesse}_knopf_gesperrt_{i}.png"), full_page=True)
+                    print("KONSOLE " + json.dumps(konsole[-15:], ensure_ascii=False))
                 knopf.click()
             pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));"
                                  " return b && !b.disabled; }", timeout=180000)

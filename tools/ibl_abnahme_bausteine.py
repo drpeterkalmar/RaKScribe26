@@ -34,10 +34,20 @@ ABNAHME = ROOT / "tests" / "offline" / "abnahme_georg_2011"
 SQUIRREL = ROOT / "tests" / "offline" / "squirrel_bausteine.json"
 
 
+# kaiscribe-uebung-geruest-fehlt-n2 (Abnahme 3.35.14, 12.12.2026): seit 3.33.17 (STICHTAG je Modul, ibl_bausteine.
+# altfall_grund) gilt ein Baustein ohne „programm“ (Abholer-Fassung) als „Altfall vor Regeländerung – nicht übernommen“.
+# Die Test-Bausteine tragen deshalb die Abholer-Fassung: Vorrat-Dateien ihre eigene (_abholer), die übrigen die Fassung
+# der letzten Textregel aller Module (ibl_bausteine.STICHTAG, höchster Wert).
+ABHOLER_AKTUELL = "1.3.19"
+
+
 def vorrat_datei(name, accno, version):
     d = json.loads((ABNAHME / f"{name}.json").read_text(encoding="utf-8"))
+    abholer = str(d.get("_abholer") or "").strip()
     for k in [k for k in d if k.startswith("_")]:
         d.pop(k)
+    if abholer:
+        d["programm"] = f"ibl-abholer {abholer}"
     d.update(accession_number=accno, version=version, aktualisiert=time.strftime("%Y-%m-%dT%H:%M:%S"))
     return d
 
@@ -81,6 +91,8 @@ def hippo_becken_datei(accno, version, mm=13):
 
 
 def schreiben(ordner, d):
+    d = dict(d)
+    d.setdefault("programm", f"ibl-abholer {ABHOLER_AKTUELL}")
     p = os.path.join(ordner, f"{d['accession_number']}_{d['modul']}.json")
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
