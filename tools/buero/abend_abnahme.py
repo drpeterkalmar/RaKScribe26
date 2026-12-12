@@ -63,6 +63,11 @@ FAELLE = {
     # VOR „Ganzbeinaufnahme im Stand“ (CAS-Reihenfolge); ohne IB-Lab-LAMA-Baustein nur Titel/Reihenfolge/Ergebnis prüfbar
     "KG1": ("kniepatr+uex1", ["Kniegelenk: Geringgradige laterale und mäßige mediale Gonarthrose. Zentrierte Lage der "
                               "Patella, Sulcusneigungswinkel im Normbereich."], False),
+    # kaiscribe-geruest-n2 (Georg 11.12.2026, Gerüst vor dem Diktat): Diktierender NICHT kp (Vollansicht, z. B. rg) – beim
+    # Öffnen steht das Normal-Gerüst aller drei Untersuchungen im Feld, das getippte Diktat ist nur der Sprachbefehl
+    "GA": ("kniepatr+uex1+schultr", ["Alles unauffällig."], False),
+    "GR": ("kniepatr+uex1+schultr", ["Schulter: geringgradige Omarthrose. Rest unauffällig."], False),
+    "GN": ("kniepatr+uex1+schultr", ["Schulter nicht durchgeführt. Alles unauffällig."], False),
     "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, Seite = längeres Bein)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
@@ -218,6 +223,24 @@ def pruefen(fall, txt):
             0 <= low.find("kniegelenk rechts in 2 ebenen") < low.find("ganzbeinaufnahme im stand")
         p["gonarthrose_im_ergebnis"] = "gonarthrose" in el
         p["keine_seite_weder_zeile"] = "seite weder" not in low
+    elif fall in ("GA", "GR", "GN"):
+        t = [re.sub(r"^#+\s*", "", x).lower() for x in titel(txt)]
+        punkte_b = re.findall(r"(?m)^\s*(\d)\.\s", erg)
+        p["titel_knie_zuerst"] = bool(t) and t[0].startswith("kniegelenk rechts in 2 ebenen mit patella axial")
+        p["ganzbein_zweites"] = len(t) > 1 and t[1].startswith("ganzbeinaufnahme im stand")
+        p["ein_ergebnis"] = low.count("ergebnis") >= 1 and len(re.findall(r"(?mi)^#*\s*\**ergebnis", txt)) == 1
+        p["normaltext_knie"] = "patella in regelrechter position" in bl
+        p["kein_befehlswort"] = "unauffällig." not in bl.replace("weitgehend unauffällig.", "") or "alles" not in bl
+        p["keine_pruefzeile_im_text"] = "bitte prüfen" not in low and "nicht diktiert" not in low
+        if fall == "GN":
+            p["schulter_weg"] = len(t) == 2 and "schulter" not in " ".join(t)
+            p["ergebnis_2_punkte"] = punkte_b == ["1", "2"]
+        else:
+            p["schulter_drittes"] = len(t) == 3 and t[2].startswith("schultergelenk rechts")
+            p["ergebnis_3_punkte"] = punkte_b == ["1", "2", "3"]
+            p["normaltext_schulter"] = "humeruskopf steht in regelrechter artikulation" in bl or fall == "GR"
+        if fall == "GR":
+            p["omarthrose_im_ergebnis"] = "omarthrose" in el
     elif fall == "H52":
         # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
         # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)

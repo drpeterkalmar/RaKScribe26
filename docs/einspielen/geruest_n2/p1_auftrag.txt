@@ -1,0 +1,10 @@
+Auftrag vom Hetzner-Job kaiscribe-geruest-n2 (Sa 12.12.2026 nachts, Wochenende): Plaza-Mitlauf auf der Automaten-VM einrichten – NUR LESEN an der Plaza (C-FIND auf Serienebene), keine Bilder, kein C-MOVE/C-GET/C-STORE, nichts an der Plaza, CAS, Weiche-Dienst oder Abholer ändern. Keine Meldungen an Peter/Georg, nur Ergebnis zurückgeben.
+
+Schritte (Bash am Mac, jeder Befehl mit Frist; Mac hat kein `timeout`: perl -e 'alarm N; exec @ARGV'):
+1. cd ~/dev/ris-mods && git fetch -q origin main && git log -1 --format=%h origin/main   (erwartet bcb3f22 oder neuer)
+2. perl -e 'alarm 900; exec @ARGV' python3 ~/dev/ris-mods/automaten_vm/mac/weiche_vm.py plaza_start 2026-12-19
+   (der Code kommt aus origin/main; legt C:\RaK\weiche\plaza\plaza_mitlauf.py ab, Aufgabe \RaK\RaK Plaza-Mitlauf als rakauto Mo–Fr 06:45 bis 19.12., und führt einmal „export“ aus → X:\KaiScribe\Daten\plaza\serien_20261212.json)
+   Hinweis: weiche_vm.py liest ~/dev/ris-mods nur per fetch/git archive origin/main, kein checkout nötig. Falls das Skript in ~/dev/ris-mods (Arbeitsstand) noch keine plaza_start kennt: mit `git -C ~/dev/ris-mods show origin/main:automaten_vm/mac/weiche_vm.py > /tmp/wvm_plaza.py` und `python3 /tmp/wvm_plaza.py plaza_start 2026-12-19` aufrufen (REPO bleibt ~/dev/ris-mods).
+3. perl -e 'alarm 300; exec @ARGV' python3 <dasselbe weiche_vm.py> plaza_stand
+
+Rückgabe: je Schritt Rückgabecode und ALLE Ausgabezeilen, die mit PLAZA, WEICHE_VM, PY_RC, ALSKONTO, FEHLER, hochladen oder Traceback beginnen (keine Patientendaten – das Skript gibt nur Zähler aus). Bei Fehler nichts zurückrollen, nur melden.
