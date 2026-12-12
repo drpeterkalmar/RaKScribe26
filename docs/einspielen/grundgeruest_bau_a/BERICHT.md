@@ -22,7 +22,7 @@ Befehle, Leiste und Kopplung stehen an EINER Stelle: `nur_befund_regeln.json`; R
 - Freigabe-Beleg mit VM-Gate (`tools/uebung/freigabe.py pruefen`): Folgejob `kaiscribe-grundgeruest-bau-a-freigabe`
   (heute vor 19:30, damit die Übung „Morgen“ den Stand bekommt).
 
-## Freigabe (Folgejob kaiscribe-grundgeruest-bau-a-freigabe, 12.12. 14:58) – GRÜN
+## Freigabe (Folgejob kaiscribe-grundgeruest-bau-a-freigabe, 12.12. 14:58 + 15:14) – GRÜN
 - `tools/uebung/freigabe.py pruefen` mit VM-Gate auf main f99ce0b (Teil A + Teil B): **FREIGEGEBEN 3.35.15**,
   Beleg `docs/freigabe/3.35.15.json` + `.md` (Code 46a40ecb6d90-2d87a3239bf5-33b620de50d0-db64c4c9e394).
 - Soll-Fälle EXE-Kette 38/38, Browser gerendertes Befundfeld = Soll 35/35 (alle 19 NB-Fälle: 11 Teil A + 8 Teil B),
@@ -30,6 +30,10 @@ Befehle, Leiste und Kopplung stehen an EINER Stelle: `nur_befund_regeln.json`; R
   Soll 38/38), alle 7 Georg-Fälle wörtlich = Soll.
 - Erster Lauf rot nur wegen Arbeitskopie: `web_app/node_modules` war nicht verlinkt („Web-Bau rot“) → verlinkt, zweiter
   Lauf grün. Kein Code geändert.
+- Inzwischen lag auf main ein älterer 3.35.15-Beleg (13:42, Stand a35b1d7 = vor Teil A/B, Code-Stand passt nicht mehr)
+  und neue Soll-Fälle „Altbestand Teil 1“ (5d931b7, +10 Fälle). Beleg durch den neuen ersetzt und auf dem Stand inkl.
+  5d931b7 nochmals geprüft (15:14): **FREIGEGEBEN**, Soll EXE 48/48, Browser 35+10 = 45/45, Probe grün, VM-Gate grün
+  (Soll 48/48, 618/618, 1238/1238), Georg-Fälle 7/7. Dieser zweite Lauf ist der gültige Beleg.
 - Damit bekommt das nächtliche Auffrischen (19:30) die Übung „Morgen“ mit Nur Befund für rg. Ordi-EXE unverändert
   (erst nach Georgs Ok).
 
@@ -54,7 +58,7 @@ Weitere Sprachbefehle: „Korrigiere mäßige statt geringe“ · „Streiche de
 
 ## Abschluss
 Nur Befund für rg (Teil A und Teil B) hat die große Freigabe-Prüfung bestanden: Version 3.35.15 ist freigegeben.
-Geprüft: 38 von 38 Soll-Fällen, 35 von 35 Fällen im Browser wörtlich richtig (davon 19 Nur-Befund-Fälle),
+Geprüft: 48 von 48 Soll-Fällen, 45 von 45 Fällen im Browser wörtlich richtig (davon 19 Nur-Befund-Fälle),
 618 von 618 Befunden der letzten 7 Übungstage gleich wie in der Ordi.
 Heute Abend um 19:30 kommt der Stand in die Übung unter „Morgen“ zum Ausprobieren.
 In der Ordi ändert sich noch nichts – das kommt erst nach Georgs Ok aus der Übung.

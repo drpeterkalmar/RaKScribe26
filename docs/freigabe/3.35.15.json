@@ -1,16 +1,16 @@
 {
  "version": "3.35.15",
- "commit": "f99ce0b07086068b6d97ffc6b8f92050e0b05355",
+ "commit": "dcc85a393e53bbdfa252462dc0312ee747289161",
  "code_stand": "46a40ecb6d90-2d87a3239bf5-33b620de50d0-db64c4c9e394",
- "zeit": "2026-12-12T14:58:11",
+ "zeit": "2026-12-12T15:13:58",
  "soll_exe": {
-  "faelle": 38,
-  "gruen": 38,
+  "faelle": 48,
+  "gruen": 48,
   "regeln_ohne_fall": []
  },
  "browser_soll": {
-  "faelle": 35,
-  "gruen": 35
+  "faelle": 45,
+  "gruen": 45
  },
  "browser_probe": true,
  "gate_vm": {
@@ -26,7 +26,7 @@
    "PARITAET   luecken: RH157: b�\u001abecken�bersicht_stehend",
    "PARITAET   luecken: RH167: uslk\u001asonografie_weichteile",
    "PARITAET GERUEST faelle=3 gleich=3 abweichend=0 fehler=0",
-   "PARITAET SOLL faelle=38 gruen=38 rot=[]",
+   "PARITAET SOLL faelle=48 gruen=48 rot=[]",
    "PARITAET OHNE_VORLAGE {\"usob\": 11, \"volukneu\": 5, \"FDVPriv\": 4, \"volokneu\": 4, \"phlebo2\": 2, \"dxaneu\": 2, \"abd\": 1, \"phlebol\": 1, \"kahn\": 1}",
    "PARITAET GESAMT {\"tage\": 7, \"faelle\": 618, \"gleich\": 618, \"abweichend\": 0, \"luecken\": 69, \"alt\": 0, \"fehler\": 0, \"oeffnen_faelle\": 1238, \"oeffnen_gleich\": 1238, \"oeffnen_abweichend\": 0, \"oeffnen_luecken\": 0} GRUEN (L�cken nur Hinweis)"
   ]
