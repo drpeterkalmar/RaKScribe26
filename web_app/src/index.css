@@ -533,14 +533,15 @@ html.kp-modus body { color: #1F2328; }
 .nb-spick .nb-z { font-size: 18px; font-weight: 700; width: 36px; text-align: center; }
 @media (max-width: 900px) { .workspace.mit-uebung.nb-an { grid-template-columns: 1fr; } .nb-knopf { width: 44px; height: 44px; } }
 
-/* kaiscribe-grundgeruest-bau-b §8: Senf nummeriert je Untersuchung (Nur Befund) */
-.nb-senf { margin-top: 6px; border: 1px solid #e2d6a8; background: #fffbea; border-radius: 6px; padding: 6px 8px; font-size: 0.9em; }
-.nb-senf-titel { font-weight: 600; margin: 2px 0; color: #6b5a12; }
-.nb-senf-punkt { display: flex; gap: 6px; align-items: baseline; padding: 1px 0; }
-.nb-senf-punkt.drin .nb-senf-text { color: #2ead5b; }
-.nb-senf-punkt.falsch .nb-senf-text { text-decoration: line-through; color: #999; }
-.nb-senf-nr { min-width: 1.4em; text-align: right; }
-.nb-senf-sperre { color: #d93025; }
-.nb-senf-text { flex: 1; }
-.nb-senf-knopf { font-size: 0.85em; padding: 0 6px; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer; }
-.nb-senf-knopf:disabled { opacity: 0.5; cursor: default; }
+/* kaiscribe-grundgeruest-bau-b §8: Senf nummeriert je Untersuchung (Nur Befund) – eigene Farben, auf hell und dunkel lesbar */
+.nb-senf { margin-top: 6px; border: 1px solid #c9b56a; background: #fff8dc; color: #2b2610; border-radius: 6px; padding: 6px 8px; font-size: 0.9em; }
+.nb-senf-titel { font-weight: 700; margin: 2px 0; color: #5c4a00; }
+.nb-senf-punkt { display: flex; gap: 6px; align-items: baseline; padding: 2px 0; }
+.nb-senf-punkt.drin .nb-senf-text { color: #1e7a3c; font-weight: 600; }
+.nb-senf-punkt.falsch .nb-senf-text { text-decoration: line-through; color: #8a8270; }
+.nb-senf-nr { min-width: 1.4em; text-align: right; color: #2b2610; }
+.nb-senf-sperre { color: #c5221f; font-weight: 700; }
+.nb-senf-text { flex: 1; color: #2b2610; }
+.nb-senf-knopf { font-size: 0.85em; padding: 1px 8px; border: 1px solid #8f7d3a; border-radius: 4px; background: #ffffff; color: #2b2610; cursor: pointer; }
+.nb-senf-knopf:hover:not(:disabled) { background: #f3e7b5; }
+.nb-senf-knopf:disabled { opacity: 0.55; cursor: default; }

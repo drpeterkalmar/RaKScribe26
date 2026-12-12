@@ -200,6 +200,8 @@ def nb_soll_fall(pg, fa):
         _nb_warten(pg)
     text, fett = feld_lesen(pg)
     notizen = [x.replace("📝 Notiz fürs Sekretariat:", "").strip() for x in pg.locator(".nb-notiz").all_inner_texts()]
+    senf_nr = [int(t) for t in pg.locator(".nb-senf-punkt .nb-senf-nr").all_inner_texts() if t.strip().isdigit()]   # Teil B §8
+    senf_falsch = [int(t) for t in pg.locator(".nb-senf-punkt.falsch .nb-senf-nr").all_inner_texts() if t.strip().isdigit()]
     zk = pg.get_attribute(".nb-ziel", "class") or ""
     ziel = "schreibraum" if "schreibraum" in zk else "vidierliste" if "vidierliste" in zk else None
     abgegeben = False
@@ -211,7 +213,7 @@ def nb_soll_fall(pg, fa):
             abgegeben = True
         except Exception:  # noqa: BLE001
             abgegeben = False
-    return text, fett, {"notizen": notizen, "ziel": ziel, "abgegeben": abgegeben}
+    return text, fett, {"notizen": notizen, "ziel": ziel, "abgegeben": abgegeben, "senf_nr": senf_nr, "senf_falsch": senf_falsch}
 
 
 def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
@@ -260,6 +262,10 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
                 gruende.append(f"Notizen ≠ Soll: {x.get('notizen')}")
             if fa.get("soll_ziel") and x.get("ziel") != fa["soll_ziel"]:
                 gruende.append(f"Ziel ≠ Soll: {x.get('ziel')}")
+            if isinstance(fa.get("senf"), dict) and not x.get("senf_nr"):
+                gruende.append("Senf-Liste (nummeriert) nicht sichtbar")
+            if "soll_senf_falsch" in fa and x.get("senf_falsch") != list(fa["soll_senf_falsch"]):
+                gruende.append(f"Senf falsch ≠ Soll: {x.get('senf_falsch')}")
             if fa.get("soll_fertig") and not x.get("abgegeben"):
                 gruende.append("„Fertig“ hat nicht abgegeben")
             if x.get("grund"):

@@ -1228,7 +1228,9 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
     if st.vorbefund_nachladen:
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
     st.intern = intern_neu
-    st.text = ng.ergebnis_b(intern_neu)
+    # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
+    # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
+    st.text = br.ergebnis_nummerieren(ng.ergebnis_b(intern_neu))
     st.hinweise = list(lv.hinweise) if lv is not None else []
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None

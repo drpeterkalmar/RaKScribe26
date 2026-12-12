@@ -87,7 +87,8 @@ check("B1 Satz ersetzt den Normalsatz an seiner Stelle", "Die Gelenkflächen sin
 check("B2 nicht-pathologischer Satz ohne Ergebnis-Punkt, Normal-Ergebnis ersetzt", erg(s["text"]) == "Gelenkspalt medial gering verschmälert.",
       erg(s["text"]))
 s = nb(["Geringgradige Gonarthrose medial. Kleiner Gelenkerguss."])
-check("B3 jeder ergebnisrelevante Satz = eigener Punkt", erg(s["text"]) == "Geringgradige Gonarthrose medial.\nKleiner Gelenkerguss.", erg(s["text"]))
+check("B3 jeder ergebnisrelevante Satz = eigener Punkt (ab 2 Punkten nummeriert wie das Befundfeld)",
+      erg(s["text"]) == "1. Geringgradige Gonarthrose medial.\n2. Kleiner Gelenkerguss.", erg(s["text"]))
 check("B4 Marken: diktiert farbig, Rest grau", s["diktiert"] and s["grau"] and s["saetze"] == 2)
 
 # ── C Korrektur zieht Beschreibung und Ergebnis mit ──
@@ -252,12 +253,12 @@ check("K6 ohne Senf → Meldung", any("nicht da" in m for m in s["meldungen"]))
 s = nb(["Unverändert zur Voruntersuchung."], vorbefund=VB_KNIE)
 check("K7 unverändert: Vorbefund in unserem Schema, Titel von heute, Ergebnis 1. Punkt Vergleich + Vorbefund-Ergebnis, ohne Empfehlung",
       s["text"].startswith("## Kniegelenk rechts in 2 Ebenen") and "Patella ohne Besonderheiten." in bef(s["text"])
-      and erg(s["text"]).split("\n") == ["Unveränderter Befund im Vergleich zur Voruntersuchung vom 04.05.2023.", "Geringgradige Gonarthrose medial."]
+      and erg(s["text"]).split("\n") == ["1. Unveränderter Befund im Vergleich zur Voruntersuchung vom 04.05.2023.", "2. Geringgradige Gonarthrose medial."]
       and "Kontrolle" not in s["text"] and "01.01.2020" not in s["text"] and "Dr." not in s["text"], s["text"])
 s2 = nb(["Kleiner Gelenkerguss.", "Unverändert zur Voruntersuchung."], vorbefund=VB_KNIE)
 s3 = nb(["Unverändert zur Voruntersuchung.", "Kleiner Gelenkerguss."], vorbefund=VB_KNIE)
 check("K8 Diktat gewinnt – egal ob vor oder nach dem Befehl", s2["text"] == s3["text"] and "Kleiner Gelenkerguss." in erg(s2["text"])
-      and erg(s2["text"]).startswith("Im Übrigen unveränderter Befund"), s2["text"])
+      and erg(s2["text"]).startswith("1. Im Übrigen unveränderter Befund"), s2["text"])
 s = nb(["Gelenkspalt medial mäßiggradig verschmälert.", "Unverändert zur Voruntersuchung."], vorbefund=VB_KNIE)
 check("K9 Diktat-Grad gilt auch im übernommenen Ergebnis (Kopplung)", "Mäßiggradige Gonarthrose medial." in erg(s["text"])
       and "geringgradig" not in s["text"].lower(), s["text"])
