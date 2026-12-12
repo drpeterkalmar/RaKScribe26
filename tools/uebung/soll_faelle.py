@@ -75,7 +75,10 @@ def exe_ist(f, fall):
     diktat = fall.get("diktat") or ""
     if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
         st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz) or {}
-        return {"text": st.get("text", ""), "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
+        with f._eingesetzt():                       # Befundfeld nummeriert das Ergebnis ab 2 Punkten (wie EXE/Web, nummern-zeller)
+            import befund_regeln as br  # noqa: PLC0415
+            text = br.ergebnis_nummerieren(st.get("text", ""))
+        return {"text": text, "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
                 "ziel": st.get("ziel"), "fertig": bool(st.get("fertig"))}
     if fall.get("art") == "live":                   # RaKScribe._live_rechts = normalgeruest.live_stand (ohne Modell)
         g = f.geruest_live(diktat, leist, ibl, vorbefund=vb, kuerzel=kz)

@@ -163,15 +163,69 @@ def feld_lesen(pg):
     return text, fett
 
 
-def soll_lauf(pg, ids, ergebnis_datei, nur=""):
-    """Je Soll-Fall: Fall öffnen → Befundfeld beim Öffnen bzw. nach „Befund aus Text“ wörtlich = Soll? → Liste."""
+def _nb_warten(pg):
+    """Nur Befund: warten, bis alles eingearbeitet ist (Statuszeile nicht mehr „läuft“)."""
+    time.sleep(0.4)
+    pg.wait_for_function("() => { const z = document.querySelector('.nb-zustand'); return z && !z.classList.contains('laeuft'); }",
+                         timeout=60000)
+    time.sleep(0.3)
+
+
+def _nb_markieren(pg, alt, nr=0):
+    """Nur Befund §5: Text im Befund markieren (Bearbeiten-Ansicht, wie mit der Maus), danach wird der Satz überdiktiert."""
+    pg.click(".seg button:text-is('Bearbeiten')")
+    ok = pg.evaluate("""([alt, nr]) => { const t = document.querySelector('.editor-report'); let i = -1;
+        for (let k = 0; k <= nr; k++) { i = t.value.indexOf(alt, i + 1); if (i < 0) return false; }
+        t.focus(); t.setSelectionRange(i, i + alt.length); t.dispatchEvent(new Event('select', { bubbles: true }));
+        document.dispatchEvent(new Event('selectionchange')); return true; }""", [alt, nr])
+    time.sleep(0.3)
+    return ok
+
+
+def nb_soll_fall(pg, fa):
+    """kaiscribe-grundgeruest-bau-a: Ereignisse wie diktiert in die Nur-Befund-Zeile tippen (Markierung im Befund +
+    Satz), dann Befundfeld/Notizen/Ziel/EOL lesen. „Fertig“ (EOL) als letztes Ereignis: Befundfeld davor lesen, danach
+    muss die Abgabe erfolgt sein."""
+    pg.wait_for_selector(".nb-tippen", timeout=15000)
+    _nb_warten(pg)
+    evs = list(fa.get("ereignisse") or [])
+    eol = bool(evs) and evs[-1].get("art", "diktat") == "diktat" and re.fullmatch(r"\s*fertig[.!]?\s*", evs[-1]["text"], re.I)
+    if eol:
+        evs = evs[:-1]
+    for e in evs:
+        if e.get("art") == "ersetzen" and not _nb_markieren(pg, e["alt"], e.get("nr", 0)):
+            return "", 0, {"grund": f"Markierung nicht gefunden: {e['alt'][:40]}"}
+        pg.fill(".nb-tippen", e["text"])
+        pg.press(".nb-tippen", "Enter")
+        _nb_warten(pg)
+    text, fett = feld_lesen(pg)
+    notizen = [x.replace("📝 Notiz fürs Sekretariat:", "").strip() for x in pg.locator(".nb-notiz").all_inner_texts()]
+    zk = pg.get_attribute(".nb-ziel", "class") or ""
+    ziel = "schreibraum" if "schreibraum" in zk else "vidierliste" if "vidierliste" in zk else None
+    abgegeben = False
+    if eol:
+        pg.fill(".nb-tippen", fa["ereignisse"][-1]["text"])
+        pg.press(".nb-tippen", "Enter")
+        try:
+            pg.wait_for_function("() => /Übung abgelegt/.test(document.body.innerText)", timeout=30000)
+            abgegeben = True
+        except Exception:  # noqa: BLE001
+            abgegeben = False
+    return text, fett, {"notizen": notizen, "ziel": ziel, "abgegeben": abgegeben}
+
+
+def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
+    """Je Soll-Fall: Fall öffnen → Befundfeld beim Öffnen bzw. nach „Befund aus Text“ wörtlich = Soll? → Liste.
+    Nur-Befund-Fälle (art nurbefund) danach auf der Seite mit Nur Befund (nb_seite() lädt sie neu und meldet an)."""
     import soll_faelle as S
     aus = []
     pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
     pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
-    for fa in S.faelle_lesen():
-        if fa.get("browser") is False or (nur and fa["id"] != nur):
-            continue
+    alle = [fa for fa in S.faelle_lesen() if fa.get("browser") is not False and not (nur and fa["id"] != nur)]
+    nbf = [fa for fa in alle if fa.get("art") == "nurbefund"]
+    for fa in nbf if nb_seite else []:
+        alle.remove(fa)
+    for fa in alle:
         rh = ids[fa["id"]]
         pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
         pg.wait_for_selector(".uebung-karte", timeout=15000)
@@ -189,6 +243,36 @@ def soll_lauf(pg, ids, ergebnis_datei, nur=""):
         check(f"S {fa['id']}: Titel fett (Formatiert)", fett >= 1 or titel == 0, fett)
         aus.append({"id": fa["id"], "rh": rh, "ok": ok, "grund": "" if ok else "Befundfeld ≠ Soll", "text": text, "fett": fett})
         pg.screenshot(path=str(SHOTS / f"soll_{fa['id']}.png"), full_page=True)
+    if nbf and nb_seite:
+        nb_seite()
+        pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
+        pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+        for fa in nbf:
+            rh = ids[fa["id"]]
+            pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
+            pg.wait_for_selector(".uebung-karte", timeout=15000)
+            time.sleep(0.8)
+            text, fett, x = nb_soll_fall(pg, fa)
+            gruende = []
+            if S.norm(text) != S.norm(fa["soll"]):
+                gruende.append("Befundfeld ≠ Soll")
+            if "soll_notizen" in fa and x.get("notizen") != list(fa["soll_notizen"]):
+                gruende.append(f"Notizen ≠ Soll: {x.get('notizen')}")
+            if fa.get("soll_ziel") and x.get("ziel") != fa["soll_ziel"]:
+                gruende.append(f"Ziel ≠ Soll: {x.get('ziel')}")
+            if fa.get("soll_fertig") and not x.get("abgegeben"):
+                gruende.append("„Fertig“ hat nicht abgegeben")
+            if x.get("grund"):
+                gruende.append(x["grund"])
+            ok = not gruende
+            check(f"S {fa['id']} ({rh}, Nur Befund): Befundfeld/Notiz/Ziel/EOL = Soll", ok,
+                  "; ".join(gruende) + "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(fa["soll"]))
+            aus.append({"id": fa["id"], "rh": rh, "ok": ok, "grund": "; ".join(gruende), "text": text, "fett": fett})
+            pg.screenshot(path=str(SHOTS / f"soll_{fa['id']}.png"), full_page=True)
+            if fa.get("soll_fertig"):      # nach der Abgabe (EOL) frisch laden, damit der nächste Fall frei wählbar ist
+                nb_seite()
+                pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
+                pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
     if ergebnis_datei:
         pathlib.Path(ergebnis_datei).write_text(json.dumps(aus, ensure_ascii=False, indent=1), encoding="utf-8")
     return aus
@@ -277,6 +361,7 @@ def main():
     ids = {}
     if a.soll:
         srv, url, ids = soll_aufbauen(td)
+        url += "&nurbefund=0"     # klassische Soll-Fälle ohne Nur Befund; NB-Fälle danach mit nurbefund=1
         a.kuerzel = "rg"
         key, kennwort = falscher_schluessel(), "probe-rg"
     elif a.probe:
@@ -384,7 +469,25 @@ def main():
             print("VERSIONSKNOPF_NEU:", pg.locator("#uv-knopf").inner_text())
         if a.soll or a.oeffnen:
             if a.soll:
-                erg = soll_lauf(pg, ids, a.soll_json, a.soll_fall)
+                def nb_seite():   # Nur-Befund-Fälle: Seite mit Nur Befund (rg) neu laden + anmelden
+                    pg.goto(url.replace("nurbefund=0", "nurbefund=1"))
+                    pg.locator(".uebung-balken").wait_for(timeout=15000)
+                    time.sleep(1)
+                    if pg.locator("text=Schlüssel einfügen").count():
+                        pg.click("text=Schlüssel einfügen")
+                        pg.fill(".paste-area", key)
+                        pg.click("text=Übernehmen")
+                    try:
+                        pg.wait_for_selector("#ue-titel", timeout=6000)
+                        anmelden = True
+                    except Exception:  # noqa: BLE001 – Sitzung blieb bestehen
+                        anmelden = False
+                    if anmelden:
+                        pg.select_option("select[aria-label='Kürzel']", a.kuerzel)
+                        pg.fill("input[aria-label='Kennwort']", kennwort)
+                        pg.click("button:has-text('Anmelden')")
+                        pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
+                erg = soll_lauf(pg, ids, a.soll_json, a.soll_fall, nb_seite)
                 print("SOLL_BROWSER " + json.dumps({"faelle": len(erg), "gruen": sum(e["ok"] for e in erg)}))
             else:
                 t, fall = a.oeffnen.split(":")
