@@ -78,6 +78,8 @@ jobs:
         run: python tests/offline/test_geruest_unauffaellig.py
       - name: Gerüst vor dem Diktat – EXE-Ablauf (Live-Check rechts, Team-Tagesliste, Rollback) (Georg 11.12.2026)
         run: python tests/offline/test_geruest_ui.py
+      - name: Gerüst + IB-Lab-LAMA im EXE-Ablauf – Knie diktiert, Ganzbein behält Normaltext, ein Ergebnis (Georg 12.12.2026, RH57)
+        run: python tests/offline/test_geruest_ibl_ui.py
       - name: Plaza-Mitlauf – CAS vs. Plaza vs. Diktat nur protokollieren (kaiscribe-geruest-n2)
         run: python tests/offline/test_plaza_mitlauf.py
       - name: Übung gleich wie EXE – Gerüst beim Öffnen, Live-Check, Abschluss, Paritäts-Fälle GA/GR/GN (kaiscribe-geruest-n2)
