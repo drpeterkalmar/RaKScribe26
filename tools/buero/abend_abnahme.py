@@ -68,6 +68,12 @@ FAELLE = {
     "GA": ("kniepatr+uex1+schultr", ["Alles unauffällig."], False),
     "GR": ("kniepatr+uex1+schultr", ["Schulter: geringgradige Omarthrose. Rest unauffällig."], False),
     "GN": ("kniepatr+uex1+schultr", ["Schulter nicht durchgeführt. Alles unauffällig."], False),
+    # 3.35.14 (kaiscribe-uebung-geruest-fehlt-n2, Georg 12.12.2026 Übung RH57 „rechts wieder nur Ganzbein“): Diktierender rg
+    # (Vollansicht, Gerüst), IB-Lab-LAMA-Baustein auf <Nr>2 (uex1: ibl_abnahme_bausteine.py --lama) – nach dem Diktat behält die
+    # Ganzbeinaufnahme ihren Normaltext (ibl_teile_aus_normal), Knie davor, Ergebnis 1./2.
+    "KL": ("kniepatr+uex1", ["Kniegelenk: Geringgradige laterale und mäßige mediale Gonarthrose. Zentrierte Lage der "
+                             "Patella, Sulcusneigungswinkel im Normbereich."], False),
+    "GL": ("kniepatr+uex1", ["Alles unauffällig."], False),
     "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, Seite = längeres Bein)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
@@ -241,6 +247,24 @@ def pruefen(fall, txt):
             p["normaltext_schulter"] = "humeruskopf steht in regelrechter artikulation" in bl or fall == "GR"
         if fall == "GR":
             p["omarthrose_im_ergebnis"] = "omarthrose" in el
+    elif fall in ("KL", "GL"):
+        t = [re.sub(r"^#+\s*", "", x).lower() for x in titel(txt)]
+        p["titel_knie_zuerst"] = bool(t) and t[0].startswith("kniegelenk rechts in 2 ebenen mit patella axial")
+        p["ganzbein_zweites"] = len(t) == 2 and t[1].startswith("ganzbeinaufnahme im stand")
+        gb = low[low.find("ganzbeinaufnahme im stand"):] if "ganzbeinaufnahme im stand" in low else ""
+        gb = gb[:gb.find("## ergebnis")] if "## ergebnis" in gb else gb
+        # Kern des Fixes: der Ganzbein-Teil trägt den Normaltext der Vorlage, nicht nur Titel + IB-Lab-Ergebnis
+        p["ganzbein_normaltext"] = "regelrechte artikulation in articulatio coxae" in gb and "weichteilmantel" in gb
+        p["ein_ergebnis"] = len(re.findall(r"(?mi)^#*\s*\**ergebnis", txt)) == 1
+        p["ergebnis_1_2"] = [re.match(r"\s*(\d)", z).group(1) for z in punkte(erg)][:2] == ["1", "2"]
+        p["lama_beinachse_im_ergebnis"] = "beinachse" in el and "hka" in el
+        p["keine_seite_weder_zeile"] = "seite weder" not in low
+        p["keine_pruefzeile_im_text"] = "bitte prüfen" not in low and "nicht diktiert" not in low
+        if fall == "KL":
+            p["gonarthrose_im_ergebnis"] = "gonarthrose" in el
+        else:
+            p["normaltext_knie"] = "patella in regelrechter position" in bl
+            p["kein_befehlswort"] = "alles unauffällig" not in bl
     elif fall == "H52":
         # Abholer 1.3.25 (ibl-lama-bld-plus-seite-n1, Georg 10.12.2026 „+ heißt länger“, bld_seite = hippo): BLD nennt das
         # LÄNGERE Bein („…, rechts länger.“), nie mehr „kürzer“ (vorher: ohne Seite, Prüfung „kürzer“ fehlt)
