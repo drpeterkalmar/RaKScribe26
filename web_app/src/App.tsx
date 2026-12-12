@@ -1174,7 +1174,11 @@ export default function App() {
     }
     const lauf = laeufeRef.current.neu();
     einfuegeZielRef.current = null;
-    einbauRef.current = 'neu';
+    // kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall RH57, Georg 12.12.2026) = RaKScribe.befund_aus_text: steht rechts noch
+    // das unberührte Gerüst, gilt auch beim getippten Text der Gerüst-Modus (neuer Befund, Gerüst-Teile, Ergebnis (b))
+    const geruest = !!UEBUNG_BASIS && nurGeruest(ueFallRef.current, rechts, '', false);
+    geruestLaufRef.current = geruest ? rechts : '';
+    einbauRef.current = geruest ? 'geruest' : 'neu';
     vorLaufRef.current = rechts;
     transkriptKsRef.current = text;
     gesendetRef.current = false;

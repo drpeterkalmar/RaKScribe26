@@ -279,10 +279,11 @@ _BULLET_RE = re.compile(r"^\s*[-*•–]\s+")
 # v3.19.13 (Georg 18.11.2026, IB Lab HIPPO): ebenso „LCE = lateraler Center-Edge-Winkel …“ / „AI = …“ / „CCD = …“.
 # kaiscribe-schulter-ergebnis-n1 (Georg 23.11.2026, Punkt 65): unnummeriert bleibt nur die Einleitung „Vergleich zur
 # Voruntersuchung vom …:“ (endet mit Doppelpunkt); ein Verlaufsvergleich als Aussage ist der 1. Punkt (georg_2311).
+# kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall RH1 Mammo): „ACR: B“/„BIRADS: 2“ sind keine Ergebnispunkte (sonst „3. ACR: B“)
 _UNNUM_RE = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hüft-Knie-Sprunggelenk-Winkel"
                        r"|^Weitere Winkelmessungen sind den KI-Auswertungsbildern"
                        r"|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)"
-                       r"|^Anmerkung:", re.I)   # kaiscribe-georg-2011-n1 (Punkt 9): „Anmerkung: …“-Block
+                       r"|^Anmerkung:|^(?:ACR|BI-?RADS)\s*:", re.I)   # kaiscribe-georg-2011-n1 (Punkt 9): „Anmerkung: …“-Block
 
 _SATZENDE = (".", "!", "?", ":", ";")
 

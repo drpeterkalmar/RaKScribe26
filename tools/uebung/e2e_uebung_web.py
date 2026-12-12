@@ -86,9 +86,128 @@ def probe_aufbauen(td):
         {"tag": "20261123", "version": "prog", "faelle": geruest}, ensure_ascii=False), encoding="utf-8")
     ablage = pathlib.Path(td) / "ablage"
     dienst = D.Dienst(str(basis), ablage=str(ablage))
+    dienst.ks_prog = str(ROOT / "source_code")      # Befund-Kette der EXE (am Mac: source_code des Repos)
     srv = D.server(dienst, "127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/?uebung", ablage
+
+
+def soll_aufbauen(td):
+    """kaiscribe-uebung-geruest-fehlt-n1 (Georg 12.12.2026): Übungsdienst mit den Soll-Fällen je Regel
+    (tests/regel_register/soll_faelle.json) – Gerüst/kette.json über geruest.py, Befund-Kette = source_code."""
+    import uebung_kern as K
+    import uebung_dienst as D
+    import soll_faelle as S
+    basis = pathlib.Path(td) / "basis"
+    web = basis / "web"
+    basis.mkdir(parents=True)
+    r = subprocess.run(["npm", "run", "build", "--", "--base=/", "--outDir", str(web), "--emptyOutDir"],
+                       cwd=ROOT / "web_app", capture_output=True, text=True, timeout=600)
+    if r.returncode:
+        sys.exit("Web-Bau rot " + r.stderr[-500:])
+    (basis / "konten.json").write_text(json.dumps({"kp": K.kennwort_hash("probe-kp"), "rg": K.kennwort_hash("probe-rg")}))
+    ids = S.basis_bauen(str(basis))
+    ablage = pathlib.Path(td) / "ablage"
+    dienst = D.Dienst(str(basis), ablage=str(ablage))
+    dienst.ks_prog = str(ROOT / "source_code")
+    srv = D.server(dienst, "127.0.0.1", 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/?uebung", ids
+
+
+def soll_abfangen(ctx):
+    """Modell im Browser = Attrappe der Soll-Fälle (gleiche Antwort wie in der EXE-Kette, soll_faelle.attrappe)."""
+    import soll_faelle as S
+
+    def text_aus(route):
+        try:
+            j = json.loads(route.request.post_data or "{}")
+        except ValueError:
+            return ""
+        teile = []
+
+        def sammeln(o):
+            if isinstance(o, str):
+                teile.append(o)
+            elif isinstance(o, dict):
+                for v in o.values():
+                    sammeln(v)
+            elif isinstance(o, list):
+                for v in o:
+                    sammeln(v)
+        sammeln(j)
+        return "\n".join(teile)
+
+    def gem(route):
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(
+            {"candidates": [{"content": {"parts": [{"text": S.attrappe(text_aus(route))}]}, "finishReason": "STOP"}]}))
+
+    def anth(route):
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(
+            {"stop_reason": "end_turn", "content": [{"type": "text", "text": S.attrappe(text_aus(route))}],
+             "usage": {"input_tokens": 1, "output_tokens": 1}}))
+    ctx.route("https://oauth2.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                                                                     body='{"access_token":"t","expires_in":3600}'))
+    ctx.route("https://aiplatform.eu.rep.googleapis.com/**", gem)
+    ctx.route("https://api.anthropic.com/**", anth)
+    ctx.route("https://www.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json", body='{"files":[]}'))
+
+
+def feld_lesen(pg):
+    """Befundfeld so, wie es dasteht: Text (Bearbeiten) + Zahl der fett gesetzten Titel (Formatiert)."""
+    pg.click(".seg button:text-is('Bearbeiten')")
+    text = pg.input_value(".editor-report")
+    pg.click(".seg button:text-is('Formatiert')")
+    time.sleep(0.3)
+    fett = pg.evaluate("() => { const r = document.querySelector('.report-view'); return r ? r.querySelectorAll('h1,h2,h3,h4,strong,b').length : 0; }")
+    return text, fett
+
+
+def soll_lauf(pg, ids, ergebnis_datei, nur=""):
+    """Je Soll-Fall: Fall öffnen → Befundfeld beim Öffnen bzw. nach „Befund aus Text“ wörtlich = Soll? → Liste."""
+    import soll_faelle as S
+    aus = []
+    pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
+    pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+    for fa in S.faelle_lesen():
+        if fa.get("browser") is False or (nur and fa["id"] != nur):
+            continue
+        rh = ids[fa["id"]]
+        pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
+        pg.wait_for_selector(".uebung-karte", timeout=15000)
+        time.sleep(0.8)
+        if fa.get("diktat"):
+            pg.locator("textarea.editor").first.fill(fa["diktat"])
+            pg.click("button:has-text('Befund aus Text')")
+            pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));"
+                                 " return b && !b.disabled; }", timeout=180000)
+        text, fett = feld_lesen(pg)
+        ok = S.norm(text) == S.norm(fa["soll"])
+        titel = len([z for z in S.norm(fa["soll"]).split("\n") if z.startswith("## ")])
+        check(f"S {fa['id']} ({rh}): gerendertes Befundfeld wörtlich = Soll", ok,
+              "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(fa["soll"]))
+        check(f"S {fa['id']}: Titel fett (Formatiert)", fett >= 1 or titel == 0, fett)
+        aus.append({"id": fa["id"], "rh": rh, "ok": ok, "grund": "" if ok else "Befundfeld ≠ Soll", "text": text, "fett": fett})
+        pg.screenshot(path=str(SHOTS / f"soll_{fa['id']}.png"), full_page=True)
+    if ergebnis_datei:
+        pathlib.Path(ergebnis_datei).write_text(json.dumps(aus, ensure_ascii=False, indent=1), encoding="utf-8")
+    return aus
+
+
+def oeffnen_lesen(pg, tag, fall, datei):
+    """Echte Übung (VM): einen Fall öffnen und das Befundfeld beim Öffnen wörtlich ausgeben (Beleg für Georgs Fälle)."""
+    pg.select_option("select[aria-label='Übungstag']", tag)
+    pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+    pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(fall) + r"\b")).first.click()
+    pg.wait_for_selector(".uebung-karte", timeout=15000)
+    time.sleep(1.5)
+    text, fett = feld_lesen(pg)
+    print(f"OEFFNEN {tag} {fall} fett={fett}\nBEFUNDFELD>>>\n{text}\n<<<BEFUNDFELD")
+    pg.screenshot(path=str(SHOTS / f"oeffnen_{tag}_{fall}.png"), full_page=True)
+    if datei:
+        pathlib.Path(datei).write_text(json.dumps({"tag": tag, "fall": fall, "text": text, "fett": fett}, ensure_ascii=False),
+                                       encoding="utf-8")
+    return text
 
 
 def falscher_schluessel():
@@ -147,12 +266,24 @@ def main():
     ap.add_argument("--handy", action="store_true", help="iPhone 390×844, Touch")
     ap.add_argument("--kennzeichnen", action="store_true", help="&probe an die URL: Abgabe/Korrektur = Testeintrag")
     ap.add_argument("--resolve", default="", help="z. B. dexa.taild969f0.ts.net=100.76.169.124 (Mac löst ts.net nicht auf)")
+    ap.add_argument("--soll", action="store_true", help="Soll-Fälle je Regel im Browser (lokal, rg): Befundfeld wörtlich = Soll")
+    ap.add_argument("--soll-json", default="", help="Ergebnis der Soll-Probe als JSON (für freigabe.py)")
+    ap.add_argument("--soll-fall", default="", help="nur dieser Soll-Fall")
+    ap.add_argument("--oeffnen", default="", help="echte Übung: TAG:FALL öffnen, Befundfeld beim Öffnen ausgeben (z. B. 20261209:RH57)")
+    ap.add_argument("--oeffnen-json", default="")
     a = ap.parse_args()
     td = tempfile.mkdtemp(prefix="uebung_e2e_", dir=str(SHOTS))
     srv = ablage = None
-    if a.probe:
+    ids = {}
+    if a.soll:
+        srv, url, ids = soll_aufbauen(td)
+        a.kuerzel = "rg"
+        key, kennwort = falscher_schluessel(), "probe-rg"
+    elif a.probe:
         srv, url, ablage = probe_aufbauen(td)
         key, kennwort = falscher_schluessel(), f"probe-{a.kuerzel}"
+    elif a.oeffnen:      # nur Öffnen (kein Modell): ein Probe-Schlüssel genügt
+        url, key, kennwort = a.url, falscher_schluessel(), vw_kennwort(a.kuerzel)
     else:
         url, key, kennwort = a.url, pathlib.Path(os.environ["PRAXIS_KEY"]).read_text(), vw_kennwort(a.kuerzel)
     if a.kennzeichnen:
@@ -172,7 +303,9 @@ def main():
                       user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like "
                                  "Gecko) Version/18.0 Mobile/15E148 Safari/604.1") if a.handy else dict(viewport={"width": 1500, "height": 900})
         ctx = b.new_context(**geraet, accept_downloads=True, permissions=["clipboard-read", "clipboard-write", "microphone"])
-        if a.probe:
+        if a.soll:
+            soll_abfangen(ctx)
+        elif a.probe:
             abfangen(ctx)
         if a.live:   # Mikrofon = WAV (Chromiums Datei-Attrappe greift headless nicht): getUserMedia liefert den WAV-Strom
             import base64
@@ -246,6 +379,19 @@ def main():
             print("VORIGE_WAHL:", vorher_on)
             pg.wait_for_selector(".uebung-balken", timeout=20000)
             print("VERSIONSKNOPF_NEU:", pg.locator("#uv-knopf").inner_text())
+        if a.soll or a.oeffnen:
+            if a.soll:
+                erg = soll_lauf(pg, ids, a.soll_json, a.soll_fall)
+                print("SOLL_BROWSER " + json.dumps({"faelle": len(erg), "gruen": sum(e["ok"] for e in erg)}))
+            else:
+                t, fall = a.oeffnen.split(":")
+                oeffnen_lesen(pg, t, fall, a.oeffnen_json)
+            check("9 keine Anfrage an fremde Ziele", not fremd, fremd[:5])
+            b.close()
+            if srv:
+                srv.shutdown()
+            print(f"\nFEHLER: {fails}")
+            sys.exit(1 if fails else 0)
         if a.tag:
             pg.select_option("select[aria-label='Übungstag']", a.tag)
         pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
