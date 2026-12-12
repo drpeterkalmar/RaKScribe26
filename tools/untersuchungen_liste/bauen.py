@@ -39,11 +39,14 @@ _GWS = sorted(glob.glob(os.path.expanduser("~/.nvm/versions/node/*/bin/gws")))
 GWS = _GWS[-1] if _GWS else "gws"
 
 AEHNLICH = 0.90
+ROT = {"red": 0.8, "green": 0.0, "blue": 0.0}
+GELB = {"red": 1.0, "green": 0.97, "blue": 0.7}
+GRUPPE_FARBEN = [{"red": 1.0, "green": 0.95, "blue": 0.75}, {"red": 0.85, "green": 0.93, "blue": 1.0}]
 SPALTEN_U = ["Kürzel", "CAS-Text", "Häufigkeit 12 Mon.", "Modalität", "Vorlage(n)", "Titel (Langform)", "Normaltext (voll)",
-             "Normal-Ergebnis", "Zugehörige Regeln (Region)", "Status", "Vorschlag Hermes", "Georg: ok / ändern / neu",
+             "Ähnliche Vorlage (Titel + Ähnlichkeit)", "Ähnlicher Normaltext (voll)", "Normal-Ergebnis", "Zugehörige Regeln (Region)", "Status", "Vorschlag Hermes", "Georg: ok / ändern / neu",
              "Georg: Korrektur (Freitext)"]
-SPALTEN_V = ["Vorlage (Schlüssel)", "Anzeigename", "Leistungen, die sie nutzen", "Häufigkeit 12 Mon. (Summe)", "Status",
-             "Ähnlich/doppelt zu (Text ≥ 0,9)", "Normaltext (voll)", "Normal-Ergebnis", "Georg: ok / ändern / neu",
+SPALTEN_V = ["Vorlage (Schlüssel)", "Gruppe (ähnlich)", "Anzeigename", "Leistungen, die sie nutzen", "Häufigkeit 12 Mon. (Summe)", "Status",
+             "Ähnlich/doppelt zu (Titel + Ähnlichkeit)", "Normaltext (voll)", "Normal-Ergebnis", "Georg: ok / ändern / neu",
              "Georg: Korrektur (Freitext)"]
 SPALTEN_R = ["Regel-ID", "Region", "Wortlaut / Titel", "Quelle", "Datum", "Status", "Soll-Fall", "Widerspruch / Hinweis",
              "Georg: ok / ändern / neu", "Georg: Korrektur (Freitext)"]
@@ -60,6 +63,30 @@ ERKLAERUNG = [
     ["Spalte „Vorschlag Hermes“: nur aus vorhandenen Bausteinen/Vorlagen abgeleitet (Quelle genannt), nichts erfunden. "
      "Nichts wird ohne Georgs Wort eingespielt; keine Patientendaten in dieser Liste."],
 ]
+
+
+def wortdiff(a, b):
+    """Wortweiser Vergleich → (bereiche_a, bereiche_b, identisch). Bereiche = [(start, ende)] in Zeichen des Originaltexts."""
+    ta = [(m.start(), m.end(), m.group()) for m in re.finditer(r"\S+", a or "")]
+    tb = [(m.start(), m.end(), m.group()) for m in re.finditer(r"\S+", b or "")]
+    sm = difflib.SequenceMatcher(None, [t[2] for t in ta], [t[2] for t in tb], autojunk=False)
+    ra, rb = [], []
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            continue
+        if i2 > i1:
+            ra.append((ta[i1][0], ta[i2 - 1][1]))
+        if j2 > j1:
+            rb.append((tb[j1][0], tb[j2 - 1][1]))
+    return ra, rb, not ra and not rb
+
+
+def u16(s, i):
+    return len(s[:i].encode("utf-16-le")) // 2
+
+
+def titel_key(T, k):
+    return "%s (%s)" % (T[k].get("display_name") or k, k)
 
 
 def tsv(pfad, enc="utf-8"):
@@ -192,6 +219,7 @@ def baue(haeufig_pfad):
 
         # Status
         st, flags = [], []
+        aepaare = []
         ist_abr = v0 == "-"
         tarif = (not z and ku not in kat and bool(re.fullmatch(r"r?\d{2,4}[a-z]?", ku)))
         if tarif:
@@ -207,9 +235,16 @@ def baue(haeufig_pfad):
             st.append("⚠ ohne Vorlage")
         else:
             st.append("✅ vorhanden")
-            ae = sorted({b for v in vorl for b, _q in aehnl.get(v, [])})
-            if ae:
-                st.append("⚠ doppelt/ähnlich (Vorlage ähnlich zu %s)" % ", ".join(ae[:3]))
+            paare = {}
+            for v in vorl:
+                for b, q in aehnl.get(v, []):
+                    if b not in vorl and q > paare.get(b, (0, ""))[0]:
+                        paare[b] = (q, v)
+            aepaare = sorted(((b, q, v) for b, (q, v) in paare.items()), key=lambda x: (-x[1], x[0]))
+            if aepaare:
+                ident = bodies[aepaare[0][2]] == bodies[aepaare[0][0]]
+                st.append("⚠ doppelt/ähnlich (%s zu %s; Vergleich rechts neben dem Normaltext)" % (
+                    "IDENTISCH" if ident else "%d %% ähnlich" % min(99, int(aepaare[0][1] * 100)), titel_key(T, aepaare[0][0])))
             rl = CV.regionen(text)
             rv = set()
             for v in vorl:
@@ -250,7 +285,7 @@ def baue(haeufig_pfad):
         zeilen.append({"kuerzel": ku, "text": text, "haeufig": haeuf.get(ku, 0), "modalitaet": modal, "vorlagen": vorl,
                        "zuordnung": v0, "titel": titel, "status": st, "regeln_text": regtext,
                        "vorschlag": " | ".join(vorschlag), "ohne_vorlage": (not ist_abr and not vorl),
-                       "aehnlich": any(s.startswith("⚠ doppelt") for s in st),
+                       "aehnlich": any(s.startswith("⚠ doppelt") for s in st), "aepaare": aepaare,
                        "widerspruch": any(s.startswith("⚠ widersprüchlich") for s in st),
                        "ohne_soll": any("ohne Soll-Fall" in s for s in st), "abrechnung": ist_abr})
     zeilen.sort(key=lambda r: (-r["haeufig"], r["kuerzel"]))
@@ -282,24 +317,97 @@ def zahlen(D):
             "leistungen_ohne_vorlage_haeufig": sum(x["haeufig"] for x in L if x["ohne_vorlage"])}
 
 
+def _klemme(ranges, n):
+    return [(x, min(y, n)) for x, y in ranges if x < n]
+
+
 def zeilen_u(D, T):
-    out = [SPALTEN_U]
+    """→ (Zeilen, rich) ; rich = [(zeile, spalte, [(start, ende)])] Zeichenbereiche, die rot/fett werden."""
+    iA, iB = SPALTEN_U.index("Ähnliche Vorlage (Titel + Ähnlichkeit)"), SPALTEN_U.index("Ähnlicher Normaltext (voll)")
+    iN = SPALTEN_U.index("Normaltext (voll)")
+    out, rich = [SPALTEN_U], []
     for x in D["leistungen"]:
-        vnamen = "; ".join("%s (%s)" % (T[v].get("display_name"), v) for v in x["vorlagen"]) or ("–" if x["abrechnung"] else "(keine)")
-        body = "\n\n=== ".join(T[v].get("body") or "" for v in x["vorlagen"])
+        vnamen = "; ".join(titel_key(T, v) for v in x["vorlagen"]) or ("–" if x["abrechnung"] else "(keine)")
+        bodies = [T[v].get("body") or "" for v in x["vorlagen"]]
+        body = "\n\n=== ".join(bodies)
         erg = "\n".join(T[v].get("ergebnis") or "" for v in x["vorlagen"])
-        out.append([x["kuerzel"], x["text"], x["haeufig"], x["modalitaet"], vnamen, x["titel"], zelle(body), zelle(erg),
-                    zelle(x["regeln_text"], 4000), "\n".join(x["status"]), zelle(x["vorschlag"], 3000), "", ""])
-    return out
+        spA = spB = ""
+        zi = len(out)
+        if x["aepaare"]:
+            partner, q, eigene = x["aepaare"][0]
+            ba, bb = T[eigene].get("body") or "", T[partner].get("body") or ""
+            ra, rb, ident = wortdiff(ba, bb)
+            off = 0
+            for v in x["vorlagen"]:
+                if v == eigene:
+                    break
+                off += len(T[v].get("body") or "") + len("\n\n=== ")
+            kopf_a = ("IDENTISCH – " if ident else "") + "%s – %s" % (
+                titel_key(T, partner), "Wortlaut gleich" if ident else "%d %% ähnlich" % min(99, int(q * 100)))
+            weitere = ["%s – %d %%" % (titel_key(T, b), min(100, int(qq * 100))) for b, qq, _v in x["aepaare"][1:6]]
+            if weitere:
+                kopf_a += "\nweitere ähnliche: " + "; ".join(weitere)
+            spA = kopf_a
+            pre = "IDENTISCH – gleicher Wortlaut wie links\n\n" if ident else ""
+            spB = pre + bb
+            if ident:
+                rich.append((zi, iA, [(0, len("IDENTISCH"))]))
+                rich.append((zi, iB, [(0, len("IDENTISCH"))]))
+            rich.append((zi, iN, _klemme([(s0 + off, e0 + off) for s0, e0 in ra], 45000)))
+            rich.append((zi, iB, _klemme([(s0 + len(pre), e0 + len(pre)) for s0, e0 in rb], 45000)))
+        out.append([x["kuerzel"], x["text"], x["haeufig"], x["modalitaet"], vnamen, x["titel"], zelle(body), zelle(spA, 3000),
+                    zelle(spB), zelle(erg), zelle(x["regeln_text"], 4000), "\n".join(x["status"]), zelle(x["vorschlag"], 3000), "", ""])
+    return out, [r for r in rich if r[2]]
 
 
-def zeilen_v(D):
-    out = [SPALTEN_V]
+def vorlagen_gruppen(D):
+    """Vereinigt ähnliche Vorlagen zu Gruppen → (Gruppen-Nr je Schlüssel, Reihenfolge der Vorlagen: Gruppen zuerst)."""
+    par = {v["key"]: v["key"] for v in D["vorlagen"]}
+
+    def f(k):
+        while par[k] != k:
+            par[k] = par[par[k]]
+            k = par[k]
+        return k
     for v in D["vorlagen"]:
-        out.append([v["key"], v["name"], ", ".join(v["nutzer"][:40]) + (" …" if len(v["nutzer"]) > 40 else ""), v["haeufig"],
-                    "\n".join(v["status"]), "; ".join("%s (%.2f)" % (k, q) for k, q in v["aehnlich"][:4]), zelle(v["body"]),
-                    zelle(v["ergebnis"]), "", ""])
-    return out
+        for k, _q in v["aehnlich"]:
+            par[f(v["key"])] = f(k)
+    mitglieder = {}
+    for v in D["vorlagen"]:
+        mitglieder.setdefault(f(v["key"]), []).append(v)
+    gr = [m for m in mitglieder.values() if len(m) > 1]
+    gr.sort(key=lambda m: (-max(v["haeufig"] for v in m), m[0]["key"]))
+    nr, reihe = {}, []
+    for i, m in enumerate(gr, 1):
+        # ähnlichste direkt hintereinander: mit dem häufigsten beginnen, dann nach Ähnlichkeit zum Vorgänger
+        m = sorted(m, key=lambda v: (-v["haeufig"], v["key"]))
+        for v in m:
+            nr[v["key"]] = i
+        reihe += m
+    reihe += [v for v in D["vorlagen"] if v["key"] not in nr]
+    return nr, reihe
+
+
+def zeilen_v(D, T):
+    iN = SPALTEN_V.index("Normaltext (voll)")
+    nr, reihe = vorlagen_gruppen(D)
+    bodies = {v["key"]: v["body"] for v in D["vorlagen"]}
+    out, rich, gruppen_zeilen = [SPALTEN_V], [], []
+    for v in reihe:
+        zi = len(out)
+        gr = nr.get(v["key"], "")
+        if v["aehnlich"]:
+            k, q = sorted(v["aehnlich"], key=lambda x: -x[1])[0]
+            ra, _rb, ident = wortdiff(v["body"], bodies[k])
+            if ra:
+                rich.append((zi, iN, _klemme(ra, 45000)))
+        aeh = "; ".join("%s – %s" % (titel_key(T, k), "IDENTISCH" if bodies[k] == v["body"] else "%d %%" % min(99, int(q * 100)))
+                        for k, q in sorted(v["aehnlich"], key=lambda x: -x[1])[:6])
+        if gr:
+            gruppen_zeilen.append((zi, gr))
+        out.append([v["key"], gr, v["name"], ", ".join(v["nutzer"][:40]) + (" …" if len(v["nutzer"]) > 40 else ""), v["haeufig"],
+                    "\n".join(v["status"]), aeh, zelle(v["body"]), zelle(v["ergebnis"]), "", ""])
+    return out, rich, gruppen_zeilen
 
 
 def zeilen_r(D):
@@ -326,11 +434,72 @@ def gws(args, body=None, params=None):
     return json.loads(o) if o.strip().startswith(("{", "[")) else o
 
 
+def georg_lesen(sid):
+    """Georgs Einträge aus dem laufenden Sheet: {Blatt: {id: {Spaltenname: Wert}}} (nur nicht-leere Zellen der „Georg…“-Spalten)."""
+    out = {}
+    for name in ("Untersuchungen", "Vorlagen", "Regeln"):
+        r = gws(["sheets", "spreadsheets", "values", "get"], params={"spreadsheetId": sid, "range": "'%s'!A1:Z5000" % name})
+        rows = r.get("values", []) if isinstance(r, dict) else []
+        d = {}
+        if rows:
+            kopf = rows[0]
+            gi = [i for i, h in enumerate(kopf) if h.startswith("Georg")]
+            for z in rows[1:]:
+                for i in gi:
+                    if i < len(z) and str(z[i]).strip() and z:
+                        d.setdefault(str(z[0]), {})[kopf[i]] = z[i]
+        out[name] = d
+    return out
+
+
+def georg_zaehlen(g):
+    return {n: sum(len(v) for v in d.values()) for n, d in g.items()}
+
+
+def georg_uebernehmen(rows, eintraege):
+    """Trägt Georgs Einträge je Schlüssel (Spalte A) in die neuen Zeilen ein → (übernommen, nicht zuordenbar)."""
+    kopf = rows[0]
+    ok, rest = 0, dict((k, dict(v)) for k, v in eintraege.items())
+    for z in rows[1:]:
+        e = rest.pop(str(z[0]), None)
+        for h, w in (e or {}).items():
+            if h in kopf:
+                z[kopf.index(h)] = w
+                ok += 1
+    return ok, rest
+
+
+def rich_requests(shid, rows, rich):
+    reqs = []
+    for zi, ci, bereiche in rich:
+        text = rows[zi][ci]
+        runs, pos = [], 0
+        for s0, e0 in sorted(bereiche):
+            if s0 < pos or s0 >= len(text):
+                continue
+            e0 = min(e0, len(text))
+            if s0 > pos or not runs:
+                runs.append({"startIndex": u16(text, pos), "format": {}})
+            runs.append({"startIndex": u16(text, s0), "format": {"bold": True, "foregroundColor": ROT}})
+            if e0 < len(text):
+                runs.append({"startIndex": u16(text, e0), "format": {}})
+            pos = e0
+        if not runs:
+            continue
+        reqs.append({"updateCells": {"start": {"sheetId": shid, "rowIndex": zi, "columnIndex": ci},
+                                     "rows": [{"values": [{"userEnteredValue": {"stringValue": text}, "textFormatRuns": runs}]}],
+                                     "fields": "userEnteredValue,textFormatRuns"}})
+    return reqs
+
+
 def ins_sheet(D, T, sid):
-    blaetter = [("Erklärung", [[x[0]] for x in ERKLAERUNG], None),
-                ("Untersuchungen", zeilen_u(D, T), (11, 12)),
-                ("Vorlagen", zeilen_v(D), (8, 9)),
-                ("Regeln", zeilen_r(D), (8, 9))]
+    uz, urich = zeilen_u(D, T)
+    vz, vrich, vgruppen = zeilen_v(D, T)
+    blaetter = [("Erklärung", [[x[0]] for x in ERKLAERUNG], "Georg: ok / ändern / neu"),
+                ("Untersuchungen", uz, "Georg: ok / ändern / neu"),
+                ("Vorlagen", vz, "Georg: ok / ändern / neu"),
+                ("Regeln", zeilen_r(D), "Georg: ok / ändern / neu")]
+    alt = None
     if sid == "neu":
         titel = "Untersuchungen ↔ Standardbefunde ↔ Regeln (KaiScribe, Stand 12.12.2026)"
         r = gws(["sheets", "spreadsheets", "create"], body={"properties": {"title": titel},
@@ -338,8 +507,32 @@ def ins_sheet(D, T, sid):
         sid = r["spreadsheetId"]
         gws(["drive", "files", "update"], params={"fileId": sid, "addParents": STANDARDBEFUNDE_ORDNER, "removeParents": "root",
                                                  "fields": "id,parents"})
-    info = gws(["sheets", "spreadsheets", "get"], params={"spreadsheetId": sid, "fields": "sheets(properties(sheetId,title))"})
-    ids = {s["properties"]["title"]: s["properties"]["sheetId"] for s in info["sheets"]}
+    else:
+        alt = georg_lesen(sid)          # Georgs Einträge VOR dem Umbau
+    belege = {"vorher": georg_zaehlen(alt) if alt else {}, "uebernommen": {}, "nicht_zuordenbar": {}}
+    if alt:
+        for name, rows, _dd in blaetter[1:]:
+            ok, rest = georg_uebernehmen(rows, alt.get(name, {}))
+            belege["uebernommen"][name] = ok
+            belege["nicht_zuordenbar"][name] = rest
+        if any(belege["nicht_zuordenbar"].values()):
+            # nichts verlieren: nicht mehr zuordenbare Einträge als Zeilen unten im Blatt „Regeln“ NICHT mischen, sondern ins Beleg-JSON
+            os.makedirs(ARBEIT, exist_ok=True)
+            json.dump(belege["nicht_zuordenbar"], open(os.path.join(ARBEIT, "georg_nicht_zuordenbar.json"), "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
+    info = gws(["sheets", "spreadsheets", "get", ], params={"spreadsheetId": sid,
+               "fields": "sheets(properties(sheetId,title),conditionalFormats)"})
+    ids = {x["properties"]["title"]: x["properties"]["sheetId"] for x in info["sheets"]}
+    cf_alt = {x["properties"]["title"]: len(x.get("conditionalFormats") or []) for x in info["sheets"]}
+    vorher_req = []
+    for name, rows, dd in blaetter:       # alte Rich-Text-Läufe, Hintergründe und Regeln entfernen
+        shid = ids[name]
+        vorher_req.append({"updateCells": {"range": {"sheetId": shid, "startRowIndex": 1, "endRowIndex": 2000},
+                                           "fields": "textFormatRuns,userEnteredFormat.backgroundColor"}})
+        vorher_req.append({"setDataValidation": {"range": {"sheetId": shid, "startRowIndex": 1}}})   # alte Dropdown-Spalten weg
+        for _ in range(cf_alt.get(name, 0)):
+            vorher_req.append({"deleteConditionalFormatRule": {"sheetId": shid, "index": 0}})
+    gws(["sheets", "spreadsheets", "batchUpdate"], params={"spreadsheetId": sid}, body={"requests": vorher_req})
     for name, rows, dd in blaetter:
         gws(["sheets", "spreadsheets", "values", "clear"], params={"spreadsheetId": sid, "range": "'%s'!A1:Z5000" % name})
         for i in range(0, len(rows), 120):
@@ -347,6 +540,13 @@ def ins_sheet(D, T, sid):
             gws(["sheets", "spreadsheets", "values", "update"],
                 params={"spreadsheetId": sid, "range": "'%s'!A%d" % (name, i + 1), "valueInputOption": "RAW"},
                 body={"values": teil})
+    breiten = {"Untersuchungen": {"Kürzel": 80, "CAS-Text": 200, "Häufigkeit 12 Mon.": 80, "Modalität": 90, "Vorlage(n)": 220,
+                                  "Titel (Langform)": 220, "Normaltext (voll)": 460, "Ähnliche Vorlage (Titel + Ähnlichkeit)": 240,
+                                  "Ähnlicher Normaltext (voll)": 460, "Normal-Ergebnis": 200, "Zugehörige Regeln (Region)": 260,
+                                  "Status": 260, "Vorschlag Hermes": 260},
+               "Vorlagen": {"Vorlage (Schlüssel)": 200, "Gruppe (ähnlich)": 70, "Anzeigename": 220, "Leistungen, die sie nutzen": 220,
+                            "Häufigkeit 12 Mon. (Summe)": 90, "Status": 200, "Ähnlich/doppelt zu (Titel + Ähnlichkeit)": 260,
+                            "Normaltext (voll)": 500, "Normal-Ergebnis": 200}}
     req = []
     for name, rows, dd in blaetter:
         shid = ids[name]
@@ -356,27 +556,58 @@ def ins_sheet(D, T, sid):
             req.append({"updateDimensionProperties": {"range": {"sheetId": shid, "dimension": "COLUMNS", "startIndex": 0, "endIndex": 1},
                                                       "properties": {"pixelSize": 900}, "fields": "pixelSize"}})
             continue
-        n = len(rows[0])
+        kopf = rows[0]
+        n = len(kopf)
         req += [{"updateSheetProperties": {"properties": {"sheetId": shid, "gridProperties": {"frozenRowCount": 1, "frozenColumnCount": 1}},
                                            "fields": "gridProperties(frozenRowCount,frozenColumnCount)"}},
                 {"repeatCell": {"range": {"sheetId": shid, "startRowIndex": 0, "endRowIndex": 1},
-                                "cell": {"userEnteredFormat": {"textFormat": {"bold": True},
+                                "cell": {"userEnteredFormat": {"textFormat": {"bold": True}, "wrapStrategy": "WRAP",
                                                                "backgroundColor": {"red": .85, "green": .9, "blue": 1}}},
-                                "fields": "userEnteredFormat(textFormat,backgroundColor)"}},
-                {"repeatCell": {"range": {"sheetId": shid, "startRowIndex": 1}, "cell": {"userEnteredFormat": {"wrapStrategy": "CLIP",
+                                "fields": "userEnteredFormat(textFormat,backgroundColor,wrapStrategy)"}},
+                {"repeatCell": {"range": {"sheetId": shid, "startRowIndex": 1}, "cell": {"userEnteredFormat": {"wrapStrategy": "WRAP",
                                 "verticalAlignment": "TOP"}}, "fields": "userEnteredFormat(wrapStrategy,verticalAlignment)"}},
                 {"updateDimensionProperties": {"range": {"sheetId": shid, "dimension": "COLUMNS", "startIndex": 0, "endIndex": n},
                                                "properties": {"pixelSize": 170}, "fields": "pixelSize"}},
                 {"setBasicFilter": {"filter": {"range": {"sheetId": shid, "startRowIndex": 0, "endRowIndex": len(rows),
                                                         "startColumnIndex": 0, "endColumnIndex": n}}}}]
-        if dd:
+        for h, w in breiten.get(name, {}).items():
+            if h in kopf:
+                i = kopf.index(h)
+                req.append({"updateDimensionProperties": {"range": {"sheetId": shid, "dimension": "COLUMNS", "startIndex": i,
+                            "endIndex": i + 1}, "properties": {"pixelSize": w}, "fields": "pixelSize"}})
+        if dd and dd in kopf:
+            ci = kopf.index(dd)
             req.append({"setDataValidation": {"range": {"sheetId": shid, "startRowIndex": 1, "endRowIndex": len(rows) + 200,
-                                                        "startColumnIndex": dd[0] if name == "Untersuchungen" else dd[0],
-                                                        "endColumnIndex": (dd[0] + 1)},
+                                                        "startColumnIndex": ci, "endColumnIndex": ci + 1},
                                               "rule": {"condition": {"type": "ONE_OF_LIST", "values": [
                                                   {"userEnteredValue": "ok"}, {"userEnteredValue": "ändern"},
                                                   {"userEnteredValue": "neu"}]}, "showCustomUi": True, "strict": False}}})
+        if name == "Untersuchungen":       # ⚠ doppelt/ähnlich → ganze Zeile hellgelb
+            si = kopf.index("Status")
+            col = chr(ord("A") + si)
+            req.append({"addConditionalFormatRule": {"index": 0, "rule": {
+                "ranges": [{"sheetId": shid, "startRowIndex": 1, "endRowIndex": len(rows) + 200, "startColumnIndex": 0, "endColumnIndex": n}],
+                "booleanRule": {"condition": {"type": "CUSTOM_FORMULA", "values": [
+                    {"userEnteredValue": '=REGEXMATCH($%s2;"doppelt/ähnlich")' % col}]},
+                    "format": {"backgroundColor": GELB}}}}})
+        if name == "Vorlagen":              # Gruppen: gleiche Nr. = gleiche Farbe, abwechselnd
+            for zi, gr in vgruppen:
+                req.append({"repeatCell": {"range": {"sheetId": shid, "startRowIndex": zi, "endRowIndex": zi + 1, "startColumnIndex": 0,
+                                                     "endColumnIndex": n},
+                                           "cell": {"userEnteredFormat": {"backgroundColor": GRUPPE_FARBEN[gr % 2]}},
+                                           "fields": "userEnteredFormat.backgroundColor"}})
     gws(["sheets", "spreadsheets", "batchUpdate"], params={"spreadsheetId": sid}, body={"requests": req})
+    rr = rich_requests(ids["Untersuchungen"], uz, urich) + rich_requests(ids["Vorlagen"], vz, vrich)
+    for i in range(0, len(rr), 40):
+        gws(["sheets", "spreadsheets", "batchUpdate"], params={"spreadsheetId": sid}, body={"requests": rr[i:i + 40]})
+    if alt is not None:
+        nach = georg_zaehlen(georg_lesen(sid))
+        belege["nachher"] = nach
+        belege["gleich"] = belege["vorher"] == nach
+        os.makedirs(ARBEIT, exist_ok=True)
+        json.dump({k: v for k, v in belege.items() if k != "nicht_zuordenbar"}, open(os.path.join(ARBEIT, "georg_beleg.json"), "w"),
+                  ensure_ascii=False, indent=1)
+        print("GEORG-EINTRÄGE vorher=%s nachher=%s gleich=%s" % (belege["vorher"], nach, belege["gleich"]))
     return sid
 
 
@@ -388,6 +619,8 @@ def main():
     a = ap.parse_args()
     D = baue(a.haeufig)
     T = json.load(open(os.path.join(REPO, "templates.json"), encoding="utf-8"))
+    if not a.sheet:
+        zeilen_u(D, T), zeilen_v(D, T)       # Probelauf der Zeilenbildung
     os.makedirs(a.ausgabe, exist_ok=True)
     json.dump(D, open(os.path.join(a.ausgabe, "liste.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     Z = zahlen(D)

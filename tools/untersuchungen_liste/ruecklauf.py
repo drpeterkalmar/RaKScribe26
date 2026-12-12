@@ -2,7 +2,8 @@
 r"""Rücklauf der Übersichtsliste (untersuchungen-vorlagen-regeln-liste-n2, Georg 12.12.2026: „falls was fehlt gleich direkt
 zu korrigieren“).
 
-Liest Georgs Einträge aus dem Google-Sheet (Spalten „Georg: ok / ändern / neu“ + „Georg: Korrektur“) und macht daraus einen
+Liest Georgs Einträge aus dem Google-Sheet (Spalten werden über die Kopfzeile gefunden, nicht über die Position –
+neue Spalten wie „Ähnliche Vorlage…“ stören nicht) (Spalten „Georg: ok / ändern / neu“ + „Georg: Korrektur“) und macht daraus einen
 ÄNDERUNGSPLAN – er ändert NIE die echte templates.json und spielt nichts ein:
   Blatt Untersuchungen / Vorlagen:  ändern → Normaltext der Vorlage ersetzen (Korrektur = neuer Normaltext; eine Zeile
                                      „Ergebnis: …“ am Ende setzt das Normal-Ergebnis, „Titel: …“ in der ersten Zeile den
@@ -93,6 +94,9 @@ def plan_aus_zeilen(blaetter, templates):
         if ent == "ändern" and len(keys) == 1:
             plan.append({"art": "vorlage_aendern", "quelle": "Untersuchungen/" + str(ku), "vorlage": keys[0], "titel": titel,
                          "normaltext": body, "ergebnis": erg})
+            ae = (z.get("Ähnliche Vorlage (Titel + Ähnlichkeit)") or "").strip()
+            if ae:      # Spalte neben dem Normaltext: ähnliche/doppelte Vorlage mitnennen, damit sie ggf. angeglichen wird
+                plan[-1]["hinweis_aehnlich"] = ae.split("\n")[0]
         elif ent == "ändern" and len(keys) > 1:
             ignoriert.append({"blatt": "Untersuchungen", "kuerzel": ku,
                               "grund": "mehrere Vorlagen (%s) – bitte im Blatt Vorlagen korrigieren" % ", ".join(keys)})
@@ -161,7 +165,8 @@ def anwenden_kopie(plan, templates):
 def bericht_md(plan, fehler):
     z = ["# Rücklauf-Plan (nichts eingespielt)", ""]
     for p in plan["aenderungen"]:
-        z.append("- **%s** (%s): %s" % (p["art"], p["quelle"], p.get("vorlage") or p.get("regel")))
+        z.append("- **%s** (%s): %s%s" % (p["art"], p["quelle"], p.get("vorlage") or p.get("regel"),
+                 "  – ⚠ ähnlich zu: " + p["hinweis_aehnlich"] if p.get("hinweis_aehnlich") else ""))
     for i in plan["ignoriert"]:
         z.append("- übersprungen (%s %s): %s" % (i["blatt"], i["kuerzel"], i["grund"]))
     z += ["", "Prüfung der Kopie: " + ("grün" if not fehler else "; ".join(fehler))]

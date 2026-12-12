@@ -46,5 +46,27 @@ check("Kopie angewandt, Prüfung grün",
       str(fehler))
 check("Original-templates unverändert", T[key]["body"] != neu[key]["body"] and "sonographie_beispiel" not in T)
 check("andere Vorlagen unverändert", all(neu[k] == T[k] for k in T if k != key))
+# ── neue Spalten (Ähnliche Vorlage …) + Wortdiff + Übernahme der Einträge
+import bauen as B  # noqa: E402
+bl2 = {"Untersuchungen": [["Kürzel", "CAS-Text", "Vorlage(n)", "Normaltext (voll)", "Ähnliche Vorlage (Titel + Ähnlichkeit)",
+                           "Ähnlicher Normaltext (voll)", "Status", K, F],
+                          ["lws", "LWS", "Röntgen der LWS (%s)" % key, "alt", "Andere Vorlage (x) – 96 % ähnlich\nweitere: …", "anders",
+                           "⚠ doppelt/ähnlich", "ändern", "Neuer Text."]]}
+p2 = R.plan_aus_zeilen(bl2, T)
+check("Rücklauf mit neuen Spalten", len(p2["aenderungen"]) == 1 and p2["aenderungen"][0]["normaltext"] == "Neuer Text."
+      and p2["aenderungen"][0]["hinweis_aehnlich"].startswith("Andere Vorlage"), str(p2))
+ra, rb, ident = B.wortdiff("Die Leber ist normal groß.", "Die Leber ist normal klein.")
+check("Wortdiff markiert nur abweichendes Wort", not ident and ra == [(21, 26)] and rb == [(21, 27)], str((ra, rb)))
+check("Wortdiff identisch", B.wortdiff("a  b\nc", "a b c")[2])
+check("UTF-16-Versatz (Emoji)", B.u16("⚠😀x", 2) == 3)
+rows = [["Kürzel", "Status", K, F], ["lws", "x", "", ""], ["bws", "x", "", ""]]
+ok, rest = B.georg_uebernehmen(rows, {"lws": {K: "ändern", F: "Text"}, "weg": {K: "neu"}})
+check("Georgs Einträge je Schlüssel übernommen, Rest bleibt erhalten",
+      ok == 2 and rows[1][2] == "ändern" and rows[1][3] == "Text" and rest == {"weg": {K: "neu"}}, str((ok, rows, rest)))
+nr, reihe = B.vorlagen_gruppen({"vorlagen": [
+    {"key": "a", "aehnlich": [("c", .95)], "haeufig": 1}, {"key": "b", "aehnlich": [], "haeufig": 9},
+    {"key": "c", "aehnlich": [("a", .95)], "haeufig": 5}]})
+check("ähnliche Vorlagen stehen als Gruppe zusammen, Gruppen zuerst",
+      nr == {"c": 1, "a": 1} and [v["key"] for v in reihe] == ["c", "a", "b"], str((nr, reihe)))
 print("FEHLER" if fails else "ALLE GRÜN")
 sys.exit(1 if fails else 0)
