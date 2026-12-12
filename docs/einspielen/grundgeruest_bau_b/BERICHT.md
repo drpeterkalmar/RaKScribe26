@@ -23,6 +23,8 @@ Regeln im Regel-Register (`nur-befund-senf-*`, `nur-befund-unveraendert-*`, `nur
   test_ibl_altfall, test_live_anzeige_aus, test_maske_ablauf, test_buero_bau, test_sm_waechter_absturz, test_ibl_nur_auffaellig.
 - Freigabe-Beleg (`tools/uebung/freigabe.py pruefen`, mit VM-Gate): übernimmt der wartende Folgejob
   `kaiscribe-grundgeruest-bau-a-freigabe` für den main-Stand inkl. Teil B (Nachtrag gesetzt).
+- Freigabe-Beleg 12.12. 14:58 auf f99ce0b: **3.35.15 FREIGEGEBEN** (Soll EXE 38/38, Browser 35/35 inkl. 8 Teil-B-Fälle,
+  Probe grün, VM-Gate grün 618/618) – `docs/freigabe/3.35.15.md`.
 
 ## Noch nicht (bewusst)
 - Ordi-EXE: erst nach Georgs Ok aus der Übung (Abnahme 451898, nie vidieren).

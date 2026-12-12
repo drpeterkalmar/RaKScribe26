@@ -22,6 +22,17 @@ Befehle, Leiste und Kopplung stehen an EINER Stelle: `nur_befund_regeln.json`; R
 - Freigabe-Beleg mit VM-Gate (`tools/uebung/freigabe.py pruefen`): Folgejob `kaiscribe-grundgeruest-bau-a-freigabe`
   (heute vor 19:30, damit die Übung „Morgen“ den Stand bekommt).
 
+## Freigabe (Folgejob kaiscribe-grundgeruest-bau-a-freigabe, 12.12. 14:58) – GRÜN
+- `tools/uebung/freigabe.py pruefen` mit VM-Gate auf main f99ce0b (Teil A + Teil B): **FREIGEGEBEN 3.35.15**,
+  Beleg `docs/freigabe/3.35.15.json` + `.md` (Code 46a40ecb6d90-2d87a3239bf5-33b620de50d0-db64c4c9e394).
+- Soll-Fälle EXE-Kette 38/38, Browser gerendertes Befundfeld = Soll 35/35 (alle 19 NB-Fälle: 11 Teil A + 8 Teil B),
+  Browser-Probe Übung grün (0 Fehler), VM-Gate grün (7 Tage, 618/618 Befunde und 1238/1238 Gerüste Übung ≡ EXE,
+  Soll 38/38), alle 7 Georg-Fälle wörtlich = Soll.
+- Erster Lauf rot nur wegen Arbeitskopie: `web_app/node_modules` war nicht verlinkt („Web-Bau rot“) → verlinkt, zweiter
+  Lauf grün. Kein Code geändert.
+- Damit bekommt das nächtliche Auffrischen (19:30) die Übung „Morgen“ mit Nur Befund für rg. Ordi-EXE unverändert
+  (erst nach Georgs Ok).
+
 ## Noch nicht (bewusst)
 - Ordi-EXE: erst nach Georgs Ok aus der Übung (Abnahme 451898, nie vidieren). Dazu gehört der Roboter-Weg für den
   CAS-Status je Befund (Schreibraum = bleibt „diktiert“) – Ist-Weg belegen, beide Wege an 451898 zeigen.
@@ -42,10 +53,9 @@ Weitere Sprachbefehle: „Korrigiere mäßige statt geringe“ · „Streiche de
 „Ergebnis: …“ (Beschreibung zieht mit) · „Notiz: …“ (nur fürs Sekretariat) · „Zur Korrektur“ / „Direkt vidieren“.
 
 ## Abschluss
-Nur Befund für rg ist gebaut und auf main: Befund rechts allein, Sätze werden sofort eingearbeitet, Korrektur per Sprache,
-Markierung überdiktieren, Beschreibung und Ergebnis ziehen gemeinsam mit, Kurzbefehl-Leiste links (7 Zeichen),
-„Notiz: …“ fürs Sekretariat und Umschalter Vidierliste/Schreibraum (bleibt je Arzt gemerkt).
-Prüfung: 27 von 27 Soll-Fällen grün, Browser-Probe 26 von 26 grün.
-Die große Freigabe-Prüfung läuft heute noch als eigener Schritt; danach steht es in der Übung unter „Morgen“ zum Ausprobieren.
+Nur Befund für rg (Teil A und Teil B) hat die große Freigabe-Prüfung bestanden: Version 3.35.15 ist freigegeben.
+Geprüft: 38 von 38 Soll-Fällen, 35 von 35 Fällen im Browser wörtlich richtig (davon 19 Nur-Befund-Fälle),
+618 von 618 Befunden der letzten 7 Übungstage gleich wie in der Ordi.
+Heute Abend um 19:30 kommt der Stand in die Übung unter „Morgen“ zum Ausprobieren.
 In der Ordi ändert sich noch nichts – das kommt erst nach Georgs Ok aus der Übung.
 👉 Georg: Nur Befund in der Übung (rg) ausprobieren und Ok geben, ab 13.12.
