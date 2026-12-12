@@ -143,6 +143,11 @@ class Ks:
         import senf_anzeige as senf  # noqa: PLC0415
         import sm_einfuegen as sm  # noqa: PLC0415
         self.cv, self.ibl, self.kp, self.pl, self.senf, self.sm = cv, ibl, kp, pl, senf, sm
+        try:     # kaiscribe-geruest-n2: Fassungen ab 3.35.12 – Normal-Gerüst aller Untersuchungen beim Öffnen (Vollansicht)
+            import normalgeruest as ng  # noqa: PLC0415
+        except ImportError:
+            ng = None
+        self.ng = ng
         tp = next((p for p in (os.path.join(quelle, "templates.json"), os.path.join(os.path.dirname(quelle), "templates.json"))
                    if os.path.isfile(p)), None)
         with open(tp, encoding="utf-8") as f:
@@ -160,6 +165,11 @@ class Ks:
 
     def ansicht(self, kuerzel):
         return self.kp.ansicht(kuerzel, getattr(self.cfg, "kompakt", ["kp"]))
+
+    def normal_an(self, kuerzel):
+        """RaKScribe._normalgeruest_an: GERUEST_AUS = alle bzw. Kürzel → aus."""
+        aus = getattr(self.cfg, "geruest_aus", []) or []
+        return self.ng is not None and "*" not in aus and str(kuerzel or "").strip().lower() not in aus
 
     def senf_aktiv(self, kuerzel):
         return self.senf.aktiv(kuerzel, getattr(self.cfg, "senf_anzeige", ["kp"]))
@@ -191,7 +201,7 @@ class Ks:
         aus = {}
         for k in kuerzel_liste:
             a = self.ansicht(k)
-            text, senf_text, hinweise = "", None, []
+            text, senf_text, hinweise, normal = "", None, [], False
             if a == self.kp.KOMPAKT:
                 try:
                     v = self.kp.vorschlag(leist, self.templates, senf=fertig, ctx=self.kontext(leist, bausteine),
@@ -200,8 +210,17 @@ class Ks:
                 except Exception as ex:   # noqa: BLE001
                     hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
             else:
+                g = None
+                if self.normal_an(k):      # kaiscribe-geruest-n2 = RaKScribe._normalgeruest_pruefen (vor dem IB-Lab-Gerüst)
+                    try:
+                        ctx = self.kontext(leist, bausteine)     # = _ibl_fuer_lauf (IblKontext nur mit Inhalt)
+                        g = self.ng.geruest(leist, self.templates, ctx, bausteine if ctx.ibl is not None else None)
+                    except Exception as ex:   # noqa: BLE001
+                        hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
+                if g is not None:
+                    text, hinweise, normal = g.text, list(g.hinweise), True
                 try:
-                    e = self.ibl.geruest(bausteine, leist, self.templates) if mit_inhalt else None
+                    e = self.ibl.geruest(bausteine, leist, self.templates) if (mit_inhalt and g is None) else None
                     if e is not None:
                         text = self.ibl.anmerkung_absetzen(e.report) if hasattr(self.ibl, "anmerkung_absetzen") else e.report
                 except Exception as ex:   # noqa: BLE001
@@ -213,6 +232,8 @@ class Ks:
                         senf_text = None
             aus[k] = {"ansicht": a, "text": ohne_vara(text), "senf": ohne_vara(senf_text) if senf_text else None,
                       "ibl": ibl_info, "hinweise": [h for h in hinweise if not VARA.search(h)]}
+            if normal and text:
+                aus[k]["normal"] = True     # Normal-Gerüst: Browser holt Grau/Live-Stand per /api/live
         return aus, len(mit_inhalt)
 
 
@@ -229,7 +250,7 @@ def maskieren(g, namen, geb):
             return ""
         return t
     ib = g.get("ibl") or {}
-    return {"ansicht": g.get("ansicht"), "text": anon(g.get("text"), "Gerüst"),
+    return {"ansicht": g.get("ansicht"), "text": anon(g.get("text"), "Gerüst"), **({"normal": True} if g.get("normal") else {}),
             "senf": anon(g.get("senf"), "Senf") or None,
             "ibl": {"band": anon(ib.get("band"), "IB Lab"), "module": list(ib.get("module") or []),
                     "hinweise": [x for x in (anon(h, "IB-Lab-Hinweis") for h in ib.get("hinweise") or []) if x]},

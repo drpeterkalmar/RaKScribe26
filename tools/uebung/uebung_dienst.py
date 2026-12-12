@@ -199,6 +199,32 @@ class Dienst:
             erg["cas"] = len(leist)
         return erg
 
+    def geruest_live(self, tag, fid, diktat, version=None):
+        """kaiscribe-geruest-n2: Live-Ansicht rechts wie die EXE (normalgeruest der Fassung, ohne Modell) → dict (maskiert)
+        oder None (keine Fassung / kein Normal-Gerüst). Grau/farbig als Zeichen-Bereiche im Text."""
+        quelle, fassung = self.ks_quelle(version)
+        if not quelle:
+            return None
+        roh = next((r for r in ((self._json_tag(tag, "roh.json") or {}).get("faelle") or [])
+                    if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+        kette = ((self._json_tag(tag, "kette.json") or {}).get("faelle") or {}).get(fid) or {}
+        haus = next((r for r in ((self._json_tag(tag, "haus.json") or {}).get("faelle") or [])
+                     if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+        vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
+        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+        erg = BK.fassung(quelle).geruest_live(diktat, leist, kette.get("ibl") or None, vorbefund=vb,
+                                              kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""))
+        if erg is None:
+            return None
+        namen, geb = [x for x in roh.get("namen") or [] if x], roh.get("geb")
+        t = K.anzeige_maske(erg["text"], namen, geb)
+        if t != erg["text"]:            # Maske hat etwas ersetzt → Bereiche passen nicht mehr: ohne Markierung
+            erg["grau"], erg["diktiert"] = [], []
+        erg["text"] = t
+        erg["hinweise"] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get("hinweise") or []]
+        erg["fassung"] = fassung
+        return erg
+
     def geruest(self, tag, version=None):
         """Gerüst wie in der Ordi (geruest.py) für die KaiScribe-Fassung der Anfrage, sonst das der eingespielten."""
         for v in ([version] if version else []) + [None]:
@@ -525,6 +551,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(409, {"fehler": "keine Fassung"})
             if erg.get("fertig"):
                 d.zaehler.zaehlen(k, "befund")
+            return self._json(200, erg)
+        if u.path == "/api/live":
+            # kaiscribe-geruest-n2: Gerüst beim Öffnen + Live-Check rechts (grau/farbig) wie die EXE, ohne Modell
+            tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
+            diktat = str(body.get("diktat") or "")[:20000]
+            if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid):
+                return self._json(400, {"fehler": "eingabe"})
+            if not d.fall(tag, self._variante(q), fid, k):
+                return self._json(404, {"fehler": "fall"})
+            try:
+                erg = d.geruest_live(tag, fid, diktat, self._version_der_anfrage(k, body))
+            except Exception as ex:   # noqa: BLE001
+                return self._json(500, {"fehler": "geruest", "art": type(ex).__name__})
+            if erg is None:
+                return self._json(409, {"fehler": "kein Gerüst"})
             return self._json(200, erg)
         if u.path == "/api/abgabe":
             tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")

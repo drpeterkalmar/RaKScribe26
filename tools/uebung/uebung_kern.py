@@ -785,6 +785,8 @@ def fall_mit_geruest(fall, g, kuerzel, version=None):
     aus["ibl_hinweise"] = [str(h) for h in ib.get("hinweise") or []][:20]
     aus["hinweise"] = list(fall.get("hinweise") or []) + [str(h) for h in k.get("hinweise") or []][:20]
     aus["geruest_version"] = (g or {}).get("version") or version or "prog"
+    if k.get("normal"):      # kaiscribe-geruest-n2: Normal-Gerüst (Grau/Live-Check per /api/live)
+        aus["geruest_normal"] = True
     return aus
 
 

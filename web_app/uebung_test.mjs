@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { geminiNoetig } from './src/llmAnbieter.ts';
-import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, geruestText, nurGeruest, ansichtText } from './src/uebung.ts';
+import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS } from './src/uebung.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -103,8 +103,8 @@ check(/const g = geruestText\(fall\);\s*if \(g\) kompaktVorschlagSetzen\(g, true
 check(app.includes('uebung-handyleiste') && />\s*Abgabe<\/button>/.test(app) && /> Diktat<\/button>/.test(app), 'App: Handy-Knöpfe „Diktat“ und „Abgabe“');
 check(/e\.key === 'F12' && UEBUNG_BASIS/.test(app), 'App: F12 bleibt am PC');
 const uts = src('uebung.ts');
-check([...new Set((uts.match(/[`']\/api\/[a-z]+/g) || []).map(x => x.slice(1)))].sort().join() === '/api/abgabe,/api/anmelden,/api/befund,/api/faelle,/api/fall,/api/korrektur,/api/loesung,/api/stt,/api/tage',
-  'Client: nur die bekannten Übungsdienst-Pfade (n2: /api/korrektur, cas-leistungen-n1: /api/befund)', uts.match(/[`']\/api\/[a-z]+/g));
+check([...new Set((uts.match(/[`']\/api\/[a-z]+/g) || []).map(x => x.slice(1)))].sort().join() === '/api/abgabe,/api/anmelden,/api/befund,/api/faelle,/api/fall,/api/korrektur,/api/live,/api/loesung,/api/stt,/api/tage',
+  'Client: nur die bekannten Übungsdienst-Pfade (n2: /api/korrektur, cas-leistungen-n1: /api/befund, geruest-n2: /api/live)', uts.match(/[`']\/api\/[a-z]+/g));
 check(app.includes('uebung-balken') && app.includes('{UEBUNG_BALKEN}'), 'App: roter Dauerbalken');
 const main = src('main.tsx');
 check(main.indexOf('sperreEinrichten(') > 0 && main.indexOf('sperreEinrichten(') < main.indexOf('createRoot('), 'main.tsx: Sperre VOR dem ersten Render');
@@ -298,6 +298,29 @@ check(ansichtText({ id: 'RH1', ansicht: 'kompakt' }).startsWith('Kompakt') && an
   await cli.befund('t', 'RH57', 'Knie', {}, G);
   await cli.befund('t', 'RH57', 'Knie', {});
   check(JSON.parse(rufe[0][1].body).geruest === G && !('geruest' in JSON.parse(rufe[1][1].body)), 'Client: geruest nur wenn gesetzt', rufe.map(r => r[1].body));
+}
+
+// kaiscribe-geruest-n2: Live-Check rechts – Bereiche vom Dienst (normalgeruest der Fassung), keine eigene JS-Logik
+{
+  const T = '## Knie\nPatella regelrecht. Kein Erguss.\n## Ergebnis\n1. Regelrecht.';
+  const a = T.indexOf('Patella'), b = T.indexOf('Kein');
+  const m = markenEinsetzen(T, [[b, b + 12]], [[a, a + 19]]);
+  check(m.replace(/[\u0001-\u0003]/g, '') === T && m.includes('\u0002Patella regelrecht.\u0003') && m.includes('\u0001Kein Erguss.\u0003'),
+    'markenEinsetzen: grau/farbig um genau die Bereiche, Text unverändert', m);
+  check(markenEinsetzen(T, [[0, T.length]]) === T && markenEinsetzen(T, [[5, 3], [-1, 2], [0, 999]]) === T,
+    'markenEinsetzen: ungültig/über Zeilen → keine Marke', markenEinsetzen(T, [[0, T.length]]));
+  check(markenEinsetzen(T, [[a, b + 5]], [[b, b + 12]]).split('\u0003').length === 2, 'markenEinsetzen: Überlappung → nur der erste Bereich');
+  check(LIVE_MS === 1500, 'Live-Check entprellt wie die EXE (1,5 s)');
+  const app = readFileSync(new URL('./src/App.tsx', import.meta.url), 'utf8');
+  check(/d\.live\(tag, f\.id, diktat\)/.test(app) && /liveLetzterRef\.current = null; setLiveMarken\(null\)/.test(app)
+    && /markenEinsetzen\(structuredReport, liveMarken\.grau, liveMarken\.diktiert\)/.test(app),
+    'App: Live-Stand vom Dienst, von Hand geändert → Live aus, Marken nur bei gleichem Text');
+  const rufe = [];
+  const cli = new UebungDienst('https://d.example', async (u, o) => { rufe.push([u, o]); return { ok: true, status: 200, json: async () => ({ text: 'X', grau: [], diktiert: [], hinweise: [], befehl: '' }) }; });
+  cli.token = 'T';
+  const lv = await cli.live('20261209', 'RH57', 'Alles unauffällig.');
+  check(rufe[0][0].endsWith('/api/live') && JSON.parse(rufe[0][1].body).diktat === 'Alles unauffällig.' && lv.text === 'X',
+    'Client: POST /api/live {tag, id, diktat}', rufe.map(r => r[0]));
 }
 
 console.log(`\n${n - fail}/${n} PASS`);

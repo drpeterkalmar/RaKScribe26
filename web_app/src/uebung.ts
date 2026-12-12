@@ -131,7 +131,28 @@ export type UebungFall = UebungFallKurz & {
    *  KaiScribe-Code der gewählten Version gerechnet (kp: Kompakt-Vorschlag, rg: IB-Lab-Gerüst); steht beim Öffnen im
    *  Befundfeld, das Diktat ergänzt ihn (wie in der Ordi). */
   geruest?: string; ansicht?: 'kompakt' | 'voll'; ibl_band?: string; ibl_hinweise?: string[]; geruest_version?: string;
+  /** kaiscribe-geruest-n2 (Georg 11.12.2026): Normal-Gerüst aller Untersuchungen (EXE ab 3.35.12) – grau/Live-Check per /api/live. */
+  geruest_normal?: boolean;
 };
+/** kaiscribe-geruest-n2: Live-Stand rechts wie die EXE (normalgeruest.live_stand der Fassung im Übungsdienst, kein Modell).
+ *  grau = eingesetzt und nicht diktiert, diktiert = farbig; Bereiche = Zeichen-Offsets in text. */
+export type LiveStand = { text: string; grau: [number, number][]; diktiert: [number, number][]; hinweise: string[]; befehl: string; fassung?: string };
+/** Marken für die formatierte Ansicht: \u0001 = Anfang grau, \u0002 = Anfang farbig, \u0003 = Ende (reportToHtml setzt
+ *  daraus <span>). Keine eigene Logik – nur die Bereiche des Dienstes. Überlappende/ungültige Bereiche fallen weg. */
+export const markenEinsetzen = (text: string, grau: [number, number][] = [], diktiert: [number, number][] = []): string => {
+  const b = [...grau.map(([a, e]) => [a, e, '\u0001'] as const), ...diktiert.map(([a, e]) => [a, e, '\u0002'] as const)]
+    .filter(([a, e]) => Number.isInteger(a) && Number.isInteger(e) && 0 <= a && a < e && e <= text.length)
+    .sort((x, y) => x[0] - y[0]);
+  let aus = '', pos = 0;
+  for (const [a, e, m] of b) {
+    if (a < pos || text.slice(a, e).includes('\n')) continue;
+    aus += text.slice(pos, a) + m + text.slice(a, e) + '\u0003';
+    pos = e;
+  }
+  return aus + text.slice(pos);
+};
+/** Live-Check entprellt wie die EXE (GERUEST_LIVE_MS). */
+export const LIVE_MS = 1500;
 export type DiffOp = ['=' | '-' | '+', string];
 export type Zahlen = { gleich: number; fehlt: number; neu: number; aehnlich_prozent: number };
 /** Lösung (NACHTRAG Georg 09.12.2026): der damals vidierte Befund zum Nachlesen – OHNE Vergleich (keine Markierung,
@@ -199,6 +220,10 @@ export class UebungDienst {
   befund(tag: string, id: string, diktat: string, antworten: KetteAntworten, geruest = '') {
     return this.rufen<KetteAntwort>('/api/befund', { method: 'POST', body: JSON.stringify({ tag, id, diktat, antworten, ...(geruest ? { geruest } : {}) }) });
   }
+  /** kaiscribe-geruest-n2: Gerüst (ohne Diktat) bzw. Live-Stand (mit Diktat) wie die EXE. */
+  live(tag: string, id: string, diktat: string) {
+    return this.rufen<LiveStand>('/api/live', { method: 'POST', body: JSON.stringify({ tag, id, diktat }) });
+  }
   loesung(tag: string, id: string) { return this.rufen<Loesung>(`/api/loesung?tag=${tag}&id=${encodeURIComponent(id)}`); }
   /** Korrektur im Browser (kaiscribe-uebung-n2): Stand holen bzw. neue Fassung speichern (nur zur eigenen Abgabe). */
   korrekturHolen(tag: string, id: string) { return this.rufen<KorrekturStand>(`/api/korrektur?tag=${tag}&id=${encodeURIComponent(id)}`); }
@@ -227,7 +252,7 @@ export const nurGeruest = (f: UebungFall | null | undefined, befund: string, dik
 
 /** Kurzinfo zur Ansicht wie in der Ordi (Fallkarte). */
 export const ansichtText = (f: UebungFall | null | undefined): string =>
-  !f?.ansicht ? '' : f.ansicht === 'kompakt' ? 'Kompakt (Senf + IB Lab vorbefüllt, wie in der Ordi)' : 'Vollansicht (IB-Lab-Gerüst, wie in der Ordi)';
+  !f?.ansicht ? '' : f.ansicht === 'kompakt' ? 'Kompakt (Senf + IB Lab vorbefüllt, wie in der Ordi)' : 'Vollansicht (Gerüst wie in der Ordi)';
 
 /** Uhrzeit in ms (eigene Funktion: Aufnahmedauer für den Übungs-Deckel). */
 export const jetztMs = (): number => Date.now();

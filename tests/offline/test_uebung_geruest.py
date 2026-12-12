@@ -156,8 +156,18 @@ with tempfile.TemporaryDirectory() as t:
     liste = SM.ibl_bausteine_lesen(ablage, NR_BECKEN)
     bs = I.aus_liste(liste)
     e = I.geruest(bs, roh["faelle"][0]["leistungen"], T)
-    soll_rg = I.anmerkung_absetzen(e.report)
-    check("rg: Gerüst = ibl_bausteine.geruest + anmerkung_absetzen (wie RaKScribe._ibl_geruest_pruefen)",
+    soll_ibl = I.anmerkung_absetzen(e.report)
+    # kaiscribe-geruest-n2 (ab 3.35.12): Vollansicht = Normal-Gerüst aller Untersuchungen (RaKScribe._normalgeruest_pruefen
+    # vor dem IB-Lab-Gerüst) – IB-Lab-Werte stehen darin wie nach einem Diktat
+    import cas_vorlagen as CV  # noqa: E402
+    import normalgeruest as NG  # noqa: E402
+    import pipeline as PL  # noqa: E402
+    leist11 = roh["faelle"][0]["leistungen"]
+    ik = I.IblKontext(bs, cas_leistungen=list(leist11))
+    ctx11 = PL.Kontext(templates=T, display_names=[v.get("display_name", "") for v in T.values()], prompt="",
+                       llm=lambda _p: "", log=lambda *a: None, cas=CV.CasHinweis(leist11, T), ibl=ik if ik else None)
+    soll_rg = NG.geruest(leist11, T, ctx11, bs if ik else None).text
+    check("rg: Gerüst = normalgeruest.geruest (wie RaKScribe._normalgeruest_pruefen, Vollansicht ab 3.35.12)",
           f11["rg"]["text"] == soll_rg, f"IST:\n{f11['rg']['text']}\nSOLL:\n{soll_rg}")
     satz = "Der LCE-Winkel beträgt rechts 23° und links 22°."
     check("Becken mit HIPPO: eingeübter Winkelsatz steht im Gerüst (kp und rg)",
@@ -179,7 +189,8 @@ with tempfile.TemporaryDirectory() as t:
     check("Befund-Kette mit kette.json: IB-Lab-Winkelsatz im Befund wie in der EXE (ibl_anwenden)",
           rk["fertig"] and "Der LCE-Winkel beträgt rechts 23° und links 22°." in rk["report"], rk)
     check("Maske: kein Name aus roh.json im Gerüst", "Mustermann" not in json.dumps(g, ensure_ascii=False))
-    check("Fall ohne IB Lab/Senf: rg leer, kp Normalgerüst der LWS", g["faelle"]["RH13"]["rg"]["text"] == ""
+    check("Fall ohne IB Lab/Senf: rg Normal-Gerüst der LWS (Merker normal), kp Normalgerüst der LWS",
+          "## " in g["faelle"]["RH13"]["rg"]["text"] and g["faelle"]["RH13"]["rg"].get("normal")
           and "## " in g["faelle"]["RH13"]["kp"]["text"], g["faelle"]["RH13"])
     f12 = g["faelle"]["RH12"]
     check("Altfall (Abholer 1.3.5) mit aktuellen Regeln neu gerechnet → aktueller Satz, nicht der alte",
@@ -187,7 +198,7 @@ with tempfile.TemporaryDirectory() as t:
     r2 = rechnen(ibl_prog=os.path.join(t, "fehlt"))
     g2 = json.loads(pathlib.Path(basis, "daten", TAG, "geruest", "prog.json").read_text(encoding="utf-8"))
     check("ohne Abholer: Altfall bleibt Altfall → nichts davon im Gerüst (wie live)", r2.returncode == 0
-          and g2["faelle"]["RH12"]["rg"]["text"] == "" and "ALTER SATZ" not in json.dumps(g2, ensure_ascii=False),
+          and "ALTER SATZ" not in json.dumps(g2, ensure_ascii=False),
           g2["faelle"]["RH12"])
     rechnen()
     r3 = rechnen("3.35.2")
@@ -246,8 +257,8 @@ with tempfile.TemporaryDirectory() as t:
     check("/api/fall kp: kein Senf-Feld (Senf steckt im Kompakt-Vorschlag)", fk.get("senf") is None, fk.get("senf"))
     c, j = rufen(f"/api/fall?tag={TAG}&id=RH11", token=tok["rg"])
     fr = j.get("fall") or {}
-    check("/api/fall rg: IB-Lab-Gerüst (Vollansicht) + Senf-Feld laut SENF_ANZEIGE", fr.get("ansicht") == "voll"
-          and fr.get("geruest") == soll_rg and "Coxarthrose" in (fr.get("senf") or ""), fr)
+    check("/api/fall rg: Normal-Gerüst (Vollansicht, geruest_normal) + Senf-Feld laut SENF_ANZEIGE", fr.get("ansicht") == "voll"
+          and fr.get("geruest_normal") is True and fr.get("geruest") == soll_rg and "Coxarthrose" in (fr.get("senf") or ""), fr)
     pathlib.Path(basis, "daten", TAG, "geruest", "3.35.2.json").write_text(json.dumps(
         {"tag": TAG, "version": "3.35.2", "faelle": {"RH11": {"rg": {"ansicht": "voll", "text": "## V-Gerüst", "ibl": {}}}}}),
         encoding="utf-8")

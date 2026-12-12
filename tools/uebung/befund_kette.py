@@ -185,7 +185,18 @@ class Fassung:
         if erg is None:
             raise RuntimeError("Kette ohne Ergebnis")
         ohne_ki = getattr(erg, "ohne_ki", "") or ""
+        normal = None
         if geruest and geruest.strip() and erg.report and not erg.fehler and not ohne_ki:
+            normal = self._normal(leistungen, ibl_liste, vorbefund, kuerzel)
+        if normal is not None:
+            # kaiscribe-geruest-n2 = RaKScribe (Gerüst-Modus mit Normal-Gerüst): IB-Lab-Teile bleiben wörtlich (nur das
+            # IB-Lab-Gerüst), nicht diktierte Normalteile nach „nicht diktiert“/„Rest unauffällig“, Ergebnis (b)
+            ng, _g, ibl_geruest = normal
+            with self._eingesetzt():
+                erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_geruest, diktat)
+            if gh:
+                erg.cas_hinweise = list(erg.cas_hinweise or []) + list(gh)
+        elif geruest and geruest.strip() and erg.report and not erg.fehler and not ohne_ki:
             with self._eingesetzt():
                 try:
                     import befundfeld as bf  # noqa: PLC0415
@@ -198,6 +209,50 @@ class Fassung:
         return {"fertig": True, "report": erg.report or "", "hinweise": list(erg.cas_hinweise or []),
                 "vorlagen": list(erg.vorlagen or []), "ohne_ki": getattr(erg, "ohne_ki", "") or "",
                 "fehler": [str(x) for x in (erg.fehler or [])], "leer": bool(getattr(erg, "leer", False))}
+
+
+    # ── kaiscribe-geruest-n2: Normal-Gerüst (Fassungen ab 3.35.12) – dieselben Funktionen wie die EXE ──
+    def _normal(self, leistungen, ibl_liste=None, vorbefund=None, kuerzel=""):
+        """(normalgeruest, Geruest, IB-Lab-Gerüsttext) wie RaKScribe._normalgeruest_pruefen/_ibl_geruest_fuer_abschluss,
+        None ohne Normal-Gerüst (alte Fassung, Mammo, keine Untersuchung)."""
+        if "normalgeruest" not in self.namen or not leistungen:
+            return None
+        with self._eingesetzt():
+            import normalgeruest as ng  # noqa: PLC0415
+            ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel)
+            if ctx.cas is None or not ng.aktiv(ctx.cas, self.templates):
+                return None
+            bausteine = self.ibl.aus_liste([dict(x) for x in ibl_liste]) if (ibl_liste and self.ibl is not None) else []
+            g = ng.geruest(list(leistungen), self.templates, ctx, bausteine if ctx.ibl is not None else None)
+            if g is None:
+                return None
+            ibl_text = ""
+            if bausteine and self.ibl is not None:
+                e = self.ibl.geruest(bausteine, list(leistungen), self.templates)
+                if e is not None:
+                    ibl_text = self.ibl.anmerkung_absetzen(e.report) if hasattr(self.ibl, "anmerkung_absetzen") else e.report
+        return ng, g, ibl_text
+
+    def geruest_live(self, diktat, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel=""):
+        """Browser-Ansicht wie RaKScribe._grau_markieren/_live_rechts: ohne Diktat das Gerüst mit Grau-Stellen, mit Diktat
+        normalgeruest.live_stand (betroffener Abschnitt geändert, Diktiertes farbig, Rest grau). Kein Modell.
+        → {text, grau: [[a, e]], diktiert: [[a, e]], hinweise, befehl} oder None (kein Normal-Gerüst)."""
+        n = self._normal(leistungen, ibl_liste, vorbefund, kuerzel)
+        if n is None:
+            return None
+        ng, g, _i = n
+        with self._eingesetzt():
+            if not (diktat or "").strip():
+                text, diktiert, hinweise, befehl = g.text, [], list(g.hinweise), ""
+                grau = ng.graue_stellen(text, ng.normal_saetze(self.templates, g.intern))
+            else:
+                ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel)
+                ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
+                lv = ng.live_stand(g.intern, diktat, self.templates, ctx.cas, ibl_saetze)
+                text, grau, diktiert, befehl = lv.text, list(lv.grau), list(lv.diktiert), lv.befehl
+                hinweise = list(g.hinweise) + [h for h in lv.hinweise if h not in g.hinweise]
+        return {"text": text, "grau": [list(x) for x in grau], "diktiert": [list(x) for x in diktiert],
+                "hinweise": hinweise, "befehl": befehl}
 
 
 def fassung(quelle):

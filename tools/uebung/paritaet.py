@@ -155,7 +155,9 @@ def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner):
     return f.pl.Kontext(**felder), a
 
 
-def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel):
+def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=False):
+    """geruest (kaiscribe-geruest-n2): Diktat-Start mit unberührtem Normal-Gerüst im Feld (EXE-Modus GERUEST) →
+    danach normalgeruest.abschluss wie RaKScribe (IB-Lab-Gerüst = ibl_bausteine.geruest + anmerkung_absetzen)."""
     import befund_kette as BK  # noqa: PLC0415
 
     def rechne(antworten):
@@ -174,6 +176,16 @@ def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel):
             except BK.Ausstehend:
                 erg = None
             cas = ctx.cas
+            if erg is not None and geruest and "normalgeruest" in f.namen and erg.report and not erg.fehler \
+                    and not getattr(erg, "ohne_ki", ""):
+                import normalgeruest as ng  # noqa: PLC0415
+                bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
+                g = ng.geruest(list(a.leistungen or []), f.templates, ctx, bs if ctx.ibl is not None else None)
+                if g is not None:
+                    e = f.ibl.geruest(bs, list(a.leistungen or []), f.templates) if bs else None
+                    ibl_text = f.ibl.anmerkung_absetzen(e.report) if e is not None else ""
+                    erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_text, diktat)
+                    erg.cas_hinweise = list(erg.cas_hinweise or []) + list(gh)
         if offen:
             return {"fertig": False, "prompts": [{"id": k, "prompt": p} for k, p in offen.items()]}
         return {"fertig": True, "report": erg.report or "", "hinweise": list(erg.cas_hinweise or []),
@@ -282,6 +294,45 @@ def tag_pruefen(basis, tag, quelle, version=None, ablage=None, rechner=None, nur
     return z
 
 
+# kaiscribe-geruest-n2 (Georg 11.12.2026): die drei Abnahmefälle des Gerüsts vor dem Diktat – Knie + Ganzbein + Schulter
+def _l(kurz, text, vorlage, seite=None, ziffer=None):
+    return {"kurz": kurz, "text": text, "appc": "", "modalitaet": "Röntgen", "seite": seite, "vorlage": vorlage,
+            "ohne_vorlage": False, "bekannt": True, "ziffer": ziffer}
+
+
+GERUEST_LEISTUNGEN = [_l("kniepatr", "Knie re. 2 Ebenen + Patella axial", "kniegelenk_in_2_ebenen_mit_patella_axial", "rechts", 1),
+                      _l("uex1", "Untere Extremit.steh.Ganzaufn.1", "ganzbeinaufnahme_im_stand", None, 2),
+                      _l("schultr", "Schultergelenk rechts", "schultergelenk_in_2_ebenen", "rechts", 3)]
+GERUEST_FAELLE = {"GA": "Alles unauffällig.", "GR": "Schulter: geringgradige Omarthrose. Rest unauffällig.",
+                  "GN": "Schulter nicht durchgeführt. Alles unauffällig."}
+
+
+def geruest_pruefen(quelle):
+    """Ordi (EXE-Kette + normalgeruest.abschluss) ↔ Übung (befund_kette mit Gerüst) für GA/GR/GN → Zähler-dict;
+    None = Fassung ohne Normal-Gerüst (≤ 3.35.11)."""
+    import befund_kette as BK  # noqa: PLC0415
+    f = BK.fassung(quelle)
+    if "normalgeruest" not in f.namen:
+        return None
+    g = f.geruest_live("", GERUEST_LEISTUNGEN)
+    z = {"faelle": 0, "gleich": 0, "abweichend": [], "fehler": []}
+    for name, diktat in GERUEST_FAELLE.items():
+        z["faelle"] += 1
+        try:
+            o = ordi_befund(f, diktat, GERUEST_LEISTUNGEN, None, None, "rg", geruest=True)
+            u = runden(lambda ant, d=diktat: f.befund(d, GERUEST_LEISTUNGEN, None, ant, kuerzel="rg",
+                                                       geruest=(g or {}).get("text", "")))
+        except Exception as ex:  # noqa: BLE001
+            z["fehler"].append(f"{name} {type(ex).__name__}")
+            continue
+        if g and o["report"] == u["report"] and o["hinweise"] == u["hinweise"]:
+            z["gleich"] += 1
+        else:
+            z["abweichend"].append(f"{name} " + ("ohne Gerüst" if not g else "report" if o["report"] != u["report"]
+                                                 else "hinweise"))
+    return z
+
+
 def ks_aus_paket(paket, ziel):
     """paket.zip (vm_uebung.paket) → (prog-Ordner, ks-Ordner) zum Prüfen VOR dem Einspielen."""
     with zipfile.ZipFile(paket) as zf:
@@ -334,6 +385,17 @@ def main():
         for k in ("abweichend", "luecken", "alt", "fehler"):
             for x in z[k][:40]:
                 print(f"PARITAET   {k}: {x}")
+    zg = geruest_pruefen(quelle)
+    if zg is not None:
+        rot = rot or bool(zg["abweichend"] or zg["fehler"])
+        gesamt["faelle"] += zg["faelle"]
+        gesamt["gleich"] += zg["gleich"]
+        gesamt["abweichend"] += len(zg["abweichend"])
+        gesamt["fehler"] += len(zg["fehler"])
+        print(f"PARITAET GERUEST faelle={zg['faelle']} gleich={zg['gleich']} abweichend={len(zg['abweichend'])} "
+              f"fehler={len(zg['fehler'])}")
+        for x in zg["abweichend"] + zg["fehler"]:
+            print(f"PARITAET   geruest: {x}")
     print("PARITAET OHNE_VORLAGE " + json.dumps(dict(sorted(ohne.items(), key=lambda kv: -kv[1])), ensure_ascii=False))
     print("PARITAET GESAMT " + json.dumps(gesamt) + (" ROT" if rot else " GRUEN") + (" (Lücken nur Hinweis)" if gesamt["luecken"] and not rot else ""))
     if a.json:

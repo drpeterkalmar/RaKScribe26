@@ -59,7 +59,7 @@ import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav 
 import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
-import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
+import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
 
@@ -225,7 +225,9 @@ function reportToHtml(md: string): string {
     else { closeList(); out.push(`<p>${inline(line)}</p>`); }
   }
   closeList();
-  return out.join('');
+  // kaiscribe-geruest-n2: Marken aus markenEinsetzen (grau = eingesetzt, farbig = diktiert) – nur Anzeige
+  return out.join('').replace(/\u0001/g, '<span class="ks-grau">').replace(/\u0002/g, '<span class="ks-diktiert">')
+    .replace(/\u0003/g, '</span>');
 }
 
 export default function App() {
@@ -384,7 +386,11 @@ export default function App() {
   // 3.19.16 Befundfeld (Sync: RaKScribe.py): Art des laufenden Diktats, erster/letzter KaiScribe-Stand des Falls
   // (Reset / Restructure-Diff), ein Schritt zurück (Strg+Z), Feldinhalt vor dem Lauf
   const einbauRef = useRef<Modus | null>(null);
-  const geruestLaufRef = useRef<string>('');   // kaiscribe-knie-ganzbein-n1: Gerüst beim Start (EXE _vor_lauf im GERUEST-Modus)
+  const geruestLaufRef = useRef<string>('');
+  // kaiscribe-geruest-n2 (Georg 11.12.2026): Live-Check rechts wie die EXE – Stand vom Übungsdienst (normalgeruest der
+  // Fassung), entprellt; von Hand geändert → aus bis zum fertigen Befund (RaKScribe._live_rechts)
+  const [liveMarken, setLiveMarken] = useState<LiveStand | null>(null);
+  const liveLetzterRef = useRef<string | null>(null);   // kaiscribe-knie-ganzbein-n1: Gerüst beim Start (EXE _vor_lauf im GERUEST-Modus)
   const standErstRef = useRef<string | null>(null);
   const standKsRef = useRef<string | null>(null);
   const transkriptKsRef = useRef<string | null>(null);
@@ -1339,6 +1345,25 @@ export default function App() {
   const [ueFall, setUeFall] = useState<UebungFall | null>(null);
   const ueFallRef = useLatest(ueFall);
   const ueTagRef = useLatest(ueTag);
+  // kaiscribe-geruest-n2: Live-Check rechts während der Aufnahme im Gerüst-Modus (nur Normal-Gerüst, entprellt LIVE_MS)
+  useEffect(() => {
+    if (!UEBUNG_BASIS || (status !== 'recording' && status !== 'paused') || !geruestLaufRef.current
+      || !ueFallRef.current?.geruest_normal || liveLetzterRef.current === null) return;
+    const d = ueDienstRef.current, f = ueFallRef.current, tag = ueTagRef.current, diktat = transcript;
+    const t = window.setTimeout(() => {
+      const jetzt = structuredReportRef.current;
+      if (jetzt !== liveLetzterRef.current) { liveLetzterRef.current = null; setLiveMarken(null); return; }  // von Hand geändert
+      if (!d || !f) return;
+      void d.live(tag, f.id, diktat).then(lv => {
+        if (structuredReportRef.current !== jetzt || liveLetzterRef.current !== jetzt) return;
+        if (statusRef.current !== 'recording' && statusRef.current !== 'paused') return;
+        liveLetzterRef.current = lv.text;
+        setStructuredReport(lv.text);
+        setLiveMarken(lv);
+      }).catch(() => undefined);
+    }, LIVE_MS);
+    return () => window.clearTimeout(t);
+  }, [transcript, status]);   // eslint-disable-line react-hooks/exhaustive-deps
   // kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026 „das muss so funktionieren wie in echt“): in der Übung rechnet
   // der Übungsdienst den Befund mit der EXE-Kette der gewählten Fassung (CAS-Leistungen des Falls, IB Lab) – das Modell
   // ruft weiter der Browser (uebungKette.ts). Ohne Übung bzw. ohne Fall: Web-Kette wie bisher.
@@ -1406,6 +1431,12 @@ export default function App() {
       // der Arzt am Diktier-PC beim Öffnen sieht, steht schon im Befundfeld (Reset = dieses Gerüst); das Diktat ergänzt es
       const g = geruestText(fall);
       if (g) kompaktVorschlagSetzen(g, true);
+      setLiveMarken(null); liveLetzterRef.current = null;
+      if (g && fall.geruest_normal) {   // kaiscribe-geruest-n2: grau = eingesetzter Normaltext (wie die EXE)
+        void d.live(ueTag, id, '').then(lv => {
+          if (structuredReportRef.current.trim() === lv.text.trim()) { liveLetzterRef.current = structuredReportRef.current; setLiveMarken(lv); }
+        }).catch(() => undefined);
+      }
       setReportView('formatiert');   // kaiscribe-knie-ganzbein-n1: Gerüst wie in der EXE mit fetten Titeln
       setStatusText(g ? 'Fall geladen – Gerüst wie in der Ordi steht im Befund · Diktat (F10) ergänzt es'
         : 'Fall geladen – Diktat (F10) oder Text tippen + „Befund aus Text“');
@@ -1978,7 +2009,8 @@ export default function App() {
           </div>
           {reportView === 'formatiert' ? (
             structuredReport
-              ? <div className="report-view" tabIndex={0} onKeyDown={strgZ} title="Klicken zum Bearbeiten oder um an dieser Stelle zu diktieren" onMouseUp={formatiertAngeklickt} dangerouslySetInnerHTML={{ __html: reportToHtml(structuredReport) }} />
+              ? <div className="report-view" tabIndex={0} onKeyDown={strgZ} title="Klicken zum Bearbeiten oder um an dieser Stelle zu diktieren" onMouseUp={formatiertAngeklickt} dangerouslySetInnerHTML={{ __html: reportToHtml(liveMarken && liveMarken.text === structuredReport
+                ? markenEinsetzen(structuredReport, liveMarken.grau, liveMarken.diktiert) : structuredReport) }} />
               : <div className="report-view report-empty">Der strukturierte Befund erscheint hier nach dem Diktat und wird automatisch kopiert.</div>
           ) : (
             <textarea ref={reportEditorRef} value={structuredReport} onChange={e => setStructuredReport(e.target.value)} onKeyDown={strgZ}

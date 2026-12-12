@@ -410,7 +410,7 @@ api = sorted(set(_re.findall(r'(?:u\.path|pfad) == "(/api/[a-z]+)"', roh_d)))
 check("SPERRE: Dienst kennt genau diese Endpunkte (n2: /api/korrektur, versionen-n1: /api/version, "
       "cas-leistungen-n1: /api/befund)",
       api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/befund", "/api/faelle", "/api/fall", "/api/korrektur",
-              "/api/loesung", "/api/status", "/api/stt", "/api/tage", "/api/version", "/api/word"], api)
+              "/api/live", "/api/loesung", "/api/status", "/api/stt", "/api/tage", "/api/version", "/api/word"], api)
 # cas-leistungen-n1: befund_kette.py selbst importiert nur Stdlib + den KaiScribe-Code der Fassung (der kein Netz öffnet,
 # weil der Modell-Aufruf übergeben wird – Laufzeit-Beleg: tests/offline/test_uebung_befund_kette.py)
 bk = ast.parse((UE / "befund_kette.py").read_text(encoding="utf-8"))
@@ -419,7 +419,7 @@ bk_imp = {a.name for n in ast.walk(bk) if isinstance(n, ast.Import) for a in n.n
 check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs-Modul)",
       bk_imp <= {"__future__", "hashlib", "json", "os", "sys", "threading", "befund_regeln", "cas_vorlagen", "gemini",
                  "llm_anbieter", "pipeline", "ibl_bausteine", "misheard",
-                 "befundfeld"}, bk_imp)   # knie-ganzbein-n1: Gerüst-Teile behalten wie die EXE (nur re + befund_regeln)
+                 "befundfeld", "normalgeruest"}, bk_imp)   # knie-ganzbein-n1: Gerüst-Teile behalten wie die EXE (nur re + befund_regeln)
 km = ast.parse((ROOT / "source_code" / "ki_maske.py").read_text(encoding="utf-8"))
 km_imp = {a.name for n in ast.walk(km) if isinstance(n, ast.Import) for a in n.names} | \
          {n.module for n in ast.walk(km) if isinstance(n, ast.ImportFrom)}

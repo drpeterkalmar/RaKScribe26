@@ -280,6 +280,9 @@ kbd {
 }
 .report-view h3 { font-size: 15px; font-weight: 700; color: #fff; margin: 18px 0 6px; letter-spacing: 0.1px; }
 .report-view h3:first-child { margin-top: 0; font-size: 17px; color: var(--accent); }
+/* kaiscribe-geruest-n2 (Georg 11.12.2026): grau = eingesetzter Normaltext, farbig = diktiert (wie die EXE, nur Anzeige) */
+.report-view .ks-grau { background: rgba(255, 255, 255, 0.12); border-radius: 2px; }
+.report-view .ks-diktiert { color: #8fd0ff; }
 .report-view p { margin: 0 0 10px; }
 .report-view ol, .report-view ul { margin: 0 0 10px 22px; }
 .report-view li { margin: 3px 0; padding-left: 2px; }
