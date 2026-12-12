@@ -1,0 +1,12 @@
+status=completed
+Ich habe den Auftrag nicht ausgeführt. Er ist für den Mac geschrieben („Bash am Mac“, `~/dev/ris-mods`, Steuerung über `weiche_vm.py` vom Mac aus). Ich bin aber der Büro-PC CASWS14: Hier gibt es kein `~/dev/ris-mods` und kein `weiche_vm.py`, und ich habe keinen Zugang zum Mac.
+
+1. `git log -1 origin/main` lief nicht, Rückgabecode -, keine Ausgabezeilen. FEHLER: `~/dev/ris-mods` gibt es auf CASWS14 nicht.
+2. `weiche_vm.py plaza_start 2026-12-19` lief nicht, Rückgabecode -. Damit ist auf der Automaten-VM nichts eingerichtet: keine Aufgabe, kein `plaza_mitlauf.py`, kein Export.
+3. `weiche_vm.py plaza_stand` lief nicht, Rückgabecode -.
+
+Ich habe nichts verändert, an der Plaza ist nichts gelaufen, und es ging keine Meldung an Peter oder Georg.
+
+Der Auftrag muss an den Mac-Hermes gehen.
+
+PLAZA_START=nicht_ausgefuehrt GRUND=Auftrag ist für den Mac (~/dev/ris-mods, weiche_vm.py) und kam am Büro-PC CASWS14 an, dort gibt es beides nicht.
