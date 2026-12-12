@@ -79,10 +79,13 @@ def exe_ist(f, fall):
         with f._eingesetzt():                       # Befundfeld nummeriert das Ergebnis ab 2 Punkten (wie EXE/Web, nummern-zeller)
             import befund_regeln as br  # noqa: PLC0415
             text = br.ergebnis_nummerieren(st.get("text", ""))
-        return {"text": text, "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
-                "ziel": st.get("ziel"), "fertig": bool(st.get("fertig")),
-                "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
-                "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
+        aus = {"text": text, "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
+               "ziel": st.get("ziel"), "fertig": bool(st.get("fertig")),
+               "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
+               "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
+        if "soll_schreibplatz" in fall:             # grundgeruest-bau-c §12: Schreibarbeitsplatz aus demselben Stand
+            aus["schreibplatz"] = schreibplatz_ist(f, st, [dict(e) for e in fall.get("ereignisse") or []])
+        return aus
     if fall.get("art") == "live":                   # RaKScribe._live_rechts = normalgeruest.live_stand (ohne Modell)
         g = f.geruest_live(diktat, leist, ibl, vorbefund=vb, kuerzel=kz)
         return {"text": (g or {}).get("text", ""), "hinweise": list((g or {}).get("hinweise") or [])}
@@ -120,6 +123,25 @@ def exe_ist(f, fall):
     return {"text": r["report"], "hinweise": list(r["hinweise"])}
 
 
+def schreibplatz_ist(f, st, ereignisse):
+    """grundgeruest-bau-c §12: was die Schreibkraft sieht (schreibplatz.py der Fassung) → vergleichbare Zusammenfassung."""
+    sp = f.schreibplatz()
+    z = sp.zeilen(st.get("text", ""), st, ereignisse)
+    t = lambda x: x["text"].strip()  # noqa: E731
+    d = sp.abgabe(sp.neu(), st.get("text", ""), ereignisse, st, jetzt=0)
+    d = sp.nachdiktat(sp.oeffnen(d, "sk", jetzt=1)[0], jetzt=2)
+    gesperrt = not sp.oeffnen(d, "sk")[1]
+    d2 = sp.abgabe(d, st.get("text", "") + "\n", ereignisse, st, jetzt=3)
+    return {"diktiert": [t(x) for x in z if x["herkunft"] == sp.DIKTIERT],
+            "ton": {t(x): x["ton"] for x in z if x["ton"]},
+            "ersetzt": [t(x) for x in z if x["ersetzt"]], "umformuliert": [t(x) for x in z if x["umformuliert"]],
+            "gelb": [t(x) for x in z if x["gelb"]], "befehle": sp.ton_plan(ereignisse)["befehle"],
+            "cas_gleich": sp.cas_text(st.get("text", ""))[0] == "\n".join(
+                y for y in st.get("text", "").split("\n") if not y.strip().startswith("⚠")).strip("\n").replace("\n\n\n", "\n\n"),
+            "sperre_version": gesperrt and d2["version"] == 2 and "neue Fassung v2" in d2["hinweis"],
+            "schalter_aus": not sp.aktiv("CASWS04", os.path.join(os.path.dirname(os.path.abspath(__file__)), "gibt-es-nicht.json"))}
+
+
 def vergleichen(fall, ist):
     """→ (grün?, Grund)."""
     if norm(ist.get("text")) != norm(fall.get("soll")):
@@ -142,6 +164,9 @@ def vergleichen(fall, ist):
     if "soll_standardisiert" in fall and [list(x) for x in ist.get("standardisiert") or []] != \
             [list(x) for x in fall["soll_standardisiert"]]:
         return False, f"Tagesliste (alt → Standard) ≠ Soll: {ist.get('standardisiert')}"
+    for k, v in (fall.get("soll_schreibplatz") or {}).items():          # grundgeruest-bau-c §12
+        if (ist.get("schreibplatz") or {}).get(k) != v:
+            return False, f"Schreibplatz {k} ≠ Soll: {(ist.get('schreibplatz') or {}).get(k)}"
     return True, ""
 
 

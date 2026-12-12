@@ -1953,6 +1953,342 @@
    "diktat": "Handgelenk rechts: Distale Radiusfraktur. Im Übrigen normale Form und Stellung. Im Übrigen unauffällige Weichteile.",
    "kuerzel": "rg",
    "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nDistale Radiusfraktur. Im Übrigen normale Form und Stellung. Unauffällige Weichteile.\n\n## Ergebnis\nDistale Radiusfraktur."
+  },
+  {
+   "id": "NB-SCHREIB-HERKUNFT-TON",
+   "herkunft": "Konzept Nur Befund §12 Schreibarbeitsplatz (Georg 12.12.2026), kaiscribe-grundgeruest-bau-c",
+   "regeln": [
+    "nur-befund-schreibplatz-herkunft",
+    "nur-befund-schreibplatz-zeile-ton",
+    "nur-befund-schreibplatz-farben-nie-cas",
+    "nur-befund-schreibplatz-sperre-version",
+    "nur-befund-schreibplatz-schalter"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Gelenkspaltverschmälerung medial.",
+     "ton": [
+      0.0,
+      3.0
+     ],
+     "woerter": [
+      {
+       "w": "Mäßige",
+       "von": 0.3,
+       "bis": 0.8
+      },
+      {
+       "w": "Gelenkspaltverschmälerung",
+       "von": 0.8,
+       "bis": 2.1
+      },
+      {
+       "w": "medial",
+       "von": 2.1,
+       "bis": 2.6
+      }
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Ergebnis: Mäßige Gonarthrose medial.",
+     "ton": [
+      3.4,
+      5.8
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Fertig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll_schreibplatz": {
+    "diktiert": [
+     "Mäßige Gelenkspaltverschmälerung medial.",
+     "Mäßige Gonarthrose medial."
+    ],
+    "ton": {
+     "Mäßige Gelenkspaltverschmälerung medial.": [
+      [
+       0.3,
+       2.6
+      ]
+     ],
+     "Mäßige Gonarthrose medial.": [
+      [
+       3.4,
+       5.8
+      ]
+     ]
+    },
+    "cas_gleich": true,
+    "sperre_version": true,
+    "schalter_aus": true
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßige Gelenkspaltverschmälerung medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose medial.",
+   "soll_notizen": [],
+   "soll_fertig": true
+  },
+  {
+   "id": "NB-SCHREIB-BEFEHLE-NOTIZ",
+   "herkunft": "Konzept Nur Befund §12 Schreibarbeitsplatz (Georg 12.12.2026), kaiscribe-grundgeruest-bau-c",
+   "regeln": [
+    "nur-befund-schreibplatz-befehle-ueberspringen",
+    "nur-befund-schreibplatz-notiz",
+    "nur-befund-schreibplatz-ersetzt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkerguss. Notiz: bitte Vorbefund anfordern.",
+     "ton": [
+      0.0,
+      6.0
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Korrigiere mäßiger statt kleiner.",
+     "ton": [
+      6.5,
+      8.5
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Fertig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll_schreibplatz": {
+    "diktiert": [
+     "Mäßiger Gelenkerguss."
+    ],
+    "befehle": [
+     [
+      2.333,
+      6.0
+     ],
+     [
+      6.5,
+      8.5
+     ]
+    ],
+    "ersetzt": [
+     "Mäßiger Gelenkerguss."
+    ],
+    "umformuliert": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Mäßiger Gelenkerguss.\n\n## Ergebnis\nMäßiger Gelenkerguss.",
+   "soll_notizen": [
+    "Bitte Vorbefund anfordern"
+   ],
+   "soll_fertig": true
+  },
+  {
+   "id": "NB-SCHREIB-MARKIERUNG",
+   "herkunft": "Konzept Nur Befund §12 Schreibarbeitsplatz (Georg 12.12.2026), kaiscribe-grundgeruest-bau-c",
+   "regeln": [
+    "nur-befund-schreibplatz-ersetzt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "ersetzen",
+     "alt": "Unauffällige Weichteile.",
+     "nr": 0,
+     "text": "Weichteilschwellung prätibial.",
+     "ton": [
+      0.0,
+      2.5
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Fertig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll_schreibplatz": {
+    "diktiert": [
+     "Weichteilschwellung prätibial."
+    ],
+    "ersetzt": [
+     "Weichteilschwellung prätibial."
+    ]
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Weichteilschwellung prätibial.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "soll_notizen": [],
+   "soll_fertig": true
+  },
+  {
+   "id": "NB-SCHREIB-ANGEGLICHEN",
+   "herkunft": "Konzept Nur Befund §12 Schreibarbeitsplatz (Georg 12.12.2026), kaiscribe-grundgeruest-bau-c",
+   "regeln": [
+    "nur-befund-schreibplatz-umformuliert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Gelenkspaltverschmälerung medial.",
+     "ton": [
+      0.0,
+      3.0
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Ergebnis: geringe Gonarthrose.",
+     "ton": [
+      3.5,
+      5.0
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Fertig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll_schreibplatz": {
+    "diktiert": [
+     "Geringe Gelenkspaltverschmälerung medial.",
+     "Geringe Gonarthrose."
+    ],
+    "umformuliert": [
+     "Geringe Gelenkspaltverschmälerung medial."
+    ],
+    "ton": {
+     "Geringe Gelenkspaltverschmälerung medial.": [
+      [
+       0.0,
+       3.0
+      ]
+     ],
+     "Geringe Gonarthrose.": [
+      [
+       3.5,
+       5.0
+      ]
+     ]
+    }
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Gelenkspaltverschmälerung medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Gonarthrose.",
+   "soll_notizen": [],
+   "soll_fertig": true
+  },
+  {
+   "id": "NB-SCHREIB-GELB",
+   "herkunft": "Konzept Nur Befund §12 Schreibarbeitsplatz (Georg 12.12.2026), kaiscribe-grundgeruest-bau-c",
+   "regeln": [
+    "nur-befund-schreibplatz-gelb-rueckfrage"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkerguss.",
+     "ton": [
+      0.0,
+      2.0
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Korrigiere hochgradige statt Zyste.",
+     "ton": [
+      2.5,
+      4.5
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Fertig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll_schreibplatz": {
+    "diktiert": [
+     "Kleiner Gelenkerguss."
+    ],
+    "gelb": [
+     "⚠ Prüfen: Korrigiert „Zyste“ → „hochgradige“ nicht gefunden – bitte klären"
+    ],
+    "befehle": [
+     [
+      2.5,
+      4.5
+     ]
+    ]
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss.\n⚠ Prüfen: Korrigiert „Zyste“ → „hochgradige“ nicht gefunden – bitte klären\n\n## Ergebnis\nKleiner Gelenkerguss.",
+   "soll_notizen": [],
+   "soll_fertig": true
   }
  ]
 }

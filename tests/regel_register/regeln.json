@@ -3119,6 +3119,153 @@
      "def liste(eintraege):"
     ]
    }
+  },
+  {
+   "id": "nur-befund-schreibplatz-zeile-ton",
+   "titel": "Schreibarbeitsplatz: Diktat ↔ Befundzeile in beide Richtungen – Klick auf eine Zeile spielt den Ton an dieser Stelle, beim Abspielen ist die gerade gesprochene Zeile hervorgehoben; Zeiten aus den Wortzeitstempeln (chirp_3), sonst anteilig im gemessenen Abschnitt; gilt auch für angeglichene Stellen („Zeilen-Match trotzdem“, Ärzte diktieren fast nur Ergebnisse)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "def diktat_saetze(ereignisse):",
+     "def zeile_bei(zeilen_, t):",
+     "def ton_von(zeilen_, nr):"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export function spStelleBei("
+    ],
+    "web_app/src/stt.ts": [
+     "enableWordTimeOffsets: true"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-herkunft",
+   "titel": "Herkunft je Zeile NUR 2 Klassen: „diktiert“ (prüfen) und „Standard“ (Senf, Vorbefund, IB Lab, Normaltext, abgeleitetes Ergebnis – nur lesen); die Damen prüfen nur diktierte Zeilen, vor dem Vidieren fehlerfrei",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "DIKTIERT = \"diktiert\"",
+     "STANDARD = \"standard\""
+    ],
+    "nur_befund_regeln.json": [
+     "\"herkunft\": {"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-befehle-ueberspringen",
+   "titel": "Sprachbefehle im Ton werden beim Abspielen übersprungen; die Audiodatei bleibt vollständig",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "def ton_plan(ereignisse, dauer=None):",
+     "def ueberspringen(t, plan):"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export function spUeberspringen("
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-ersetzt",
+   "titel": "Überdiktierte (markierte) Passagen und per Sprache korrigierte Stellen („korrigiere … statt …“) sind als „ersetzt“ markiert, der Vorher-Text steht im Tooltip",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "info.update(ersetzt=True"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-umformuliert",
+   "titel": "Umformuliertes (Ordi-Wortlaut, an Ergebnis/Beschreibung angeglichen) zeigt das Original-Diktat im Tooltip; Regel für die Damen: nur Sinnfehler korrigieren",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "def tooltip(z):",
+     "nur Sinnfehler korrigieren"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-notiz",
+   "titel": "Anweisungen ans Sekretariat („Notiz: …“) sind eigene Hinweiszeilen für die Damen, nie im Befund (auch im Ton übersprungen)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "web_app/src/Schreibplatz.tsx": [
+     "Notiz fürs Sekretariat"
+    ],
+    "source_code/schreibplatz.py": [
+     "\"notizen\": list((f.get(\"stand\") or {}).get(\"notizen\") or [])"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-gelb-rueckfrage",
+   "titel": "Rote/unklare Stellen sind für die Damen gelb markiert mit Knopf „Rückfrage an Arzt“ statt raten",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "def rueckfrage(d, zeile, text, frage=\"\", wer=\"\", jetzt=None):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"rueckfrage_knopf\": \"Rückfrage an Arzt\""
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-sperre-version",
+   "titel": "Diktiert der Arzt nach EOL nach, ist der Befund für die Schreibkraft gesperrt (nur lesen), bis die neue Fassung da ist; neue Fassung = Version +1 mit Hinweis und Änderungen, alte Fassung bleibt lesbar",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "def nachdiktat(d, jetzt=None):",
+     "neue Fassung v"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-farben-nie-cas",
+   "titel": "Farben/Marken der Ansicht und Prüfzeilen gehen nie nach CAS – nach CAS nur der Text",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "def cas_text(text):"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-schreibplatz-schalter",
+   "titel": "Für die Damen ändert sich nichts, bevor Georg die Einschulung freigibt: Schreibarbeitsplatz-Ansicht per Schalter je Arbeitsplatz (zentral auf X:), Standard AUS; SpeechMagic-Rückfall unverändert",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §12 + Antworten (1)–(11); Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-c)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/schreibplatz.py": [
+     "def aktiv(arbeitsplatz, datei=None):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"schalter_datei\": \"X:\\\\KaiScribe\\\\Daten\\\\schreibplatz.json\""
+    ]
+   }
   }
  ]
 }

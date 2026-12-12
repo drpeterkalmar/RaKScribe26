@@ -227,10 +227,11 @@ def zeilen(text, stand=None, ereignisse=None):
                 for alt, neu_ in korrekturen:
                     o = _korr(o, alt, neu_)
                 return o
-            kand = sorted(((_aehnlich(vergleich(s), roh), k) for k, s in enumerate(saetze_d)), reverse=True)
-            treffer = [k for r, k in kand if r >= 0.5]
-            if not treffer and kand and kand[0][0] >= (0.6 if ohne_bereiche else 0.34):
-                treffer = [kand[0][1]]
+            kand = sorted(((_aehnlich(vergleich(s), roh), k) for k, s in enumerate(saetze_d)), key=lambda x: (-x[0], x[1]))
+            # der ähnlichste Satz (≥ 0,5; ohne Bereiche ≥ 0,6; als einziger Kandidat ≥ 0,34), weitere nur fast gleich (≥ 0,85)
+            treffer = []
+            if kand and kand[0][0] >= (0.6 if ohne_bereiche else 0.5 if len(kand) > 1 else 0.34):
+                treffer = [kand[0][1]] + [k for r, k in kand[1:] if r >= 0.85]
             treffer.sort()
             if ohne_bereiche and treffer:
                 diktiert = True
@@ -244,11 +245,29 @@ def zeilen(text, stand=None, ereignisse=None):
             if treffer and diktiert:
                 info["original"] = " ".join(_satz_rein(saetze_d[k]["text"]) for k in treffer)
                 info["umformuliert"] = _norm(" ".join(vergleich(saetze_d[k]) for k in treffer)) != _norm(roh)
+            info["_treffer"] = treffer
+            info["_gekoppelt"] = gekoppelt and not diktiert and not ohne_bereiche
+            info["_aehnlich"] = kand[0][0] if kand else 0.0
         orig_f = nb._falten(" ".join(saetze_d[k]["text"] for k in treffer))
         for alt, neu_ in korrekturen:      # Sprachkorrektur „korrigiere X statt Y“ / „ersetze Y durch X“
-            if neu_ and nb._falten(neu_) in nb._falten(roh) and (not treffer or nb._falten(alt) in orig_f):
+            if neu_ and nb._falten(neu_) in nb._falten(roh) and (
+                    (treffer and nb._falten(alt) in orig_f) or (diktiert and not treffer)):
                 info.update(ersetzt=True, vorher=(info["vorher"] + " · " if info["vorher"] else "") + f"„{alt}“ → „{neu_}“")
         out.append(info)
+    # Angeglichene Stelle (Kopplung Beschreibung↔Ergebnis): steht ihr Diktat-Satz NIRGENDS sonst als diktierte Stelle,
+    # ist sie der diktierte Satz selbst (nur angeglichen) → „diktiert“ + Original im Tooltip. Steht er schon woanders
+    # (z. B. Beschreibung diktiert → Ergebnis abgeleitet), bleibt sie „Standard“ (Georg (1): abgeleitetes Ergebnis).
+    schon = {k for z in out if z["herkunft"] == DIKTIERT for k in z.get("_treffer") or []}
+    for z in out:
+        tr = z.get("_treffer") or []
+        if z.get("_gekoppelt") and tr and z.get("_aehnlich", 0) >= 0.5 and not (set(tr) & schon):
+            z.update(herkunft=DIKTIERT, angeglichen=True, umformuliert=True,
+                     original=" ".join(_satz_rein(saetze_d[k]["text"]) for k in tr))
+            schon |= set(tr)
+    for z in out:
+        for k in ("_treffer", "_gekoppelt", "_aehnlich"):
+            z.pop(k, None)
+        z.setdefault("angeglichen", False)
     return out
 
 
@@ -296,7 +315,10 @@ def zusammenfassung(zeilen_):
 def tooltip(z):
     """Tooltip einer Zeile (Georg (3): nur Sinnfehler korrigieren)."""
     t = [f"Herkunft: {HERKUNFT_NAME.get(z.get('herkunft'), z.get('herkunft'))}"]
-    if z.get("umformuliert") and z.get("original"):
+    if z.get("angeglichen") and z.get("original"):
+        t.append(f"Original diktiert: „{z['original']}“ – ans Ergebnis/die Beschreibung angeglichen (Kopplung), "
+                 "nur Sinnfehler korrigieren")
+    elif z.get("umformuliert") and z.get("original"):
         t.append(f"Original diktiert: „{z['original']}“ – in Ordi-Wortlaut gebracht, nur Sinnfehler korrigieren")
     if z.get("ersetzt"):
         t.append(f"Ersetzt (überdiktiert/korrigiert) – vorher: {z.get('vorher') or '?'}")

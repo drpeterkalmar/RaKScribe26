@@ -141,7 +141,7 @@ export default function Schreibplatz({ dienst, onClose }: { dienst: UebungDienst
                       <span key={x.nr} data-nr={x.nr}
                         className={`sp-st ${x.herkunft} ${x.ersetzt ? 'ersetzt' : ''} ${x.umformuliert ? 'umformuliert' : ''} ${x.gelb ? 'gelb' : ''} ${aktiv === x.nr ? 'spielt' : ''} ${x.ton.length ? 'mit-ton' : ''}`}
                         title={a.tooltips[x.nr]} onClick={() => springen(x.nr)}>
-                        {x.text}{' '}
+                        {x.herkunft === 'titel' ? x.text.replace(/^\s*#+\s*/, '') : x.text}{' '}
                         {x.gelb && !gesperrt && <button className="sp-rueckfrage" onClick={ev => { ev.stopPropagation(); setFrage({ nr: x.nr, text: x.text }); }}>
                           {a.regeln?.rueckfrage_knopf || 'Rückfrage an Arzt'}</button>}
                       </span>

@@ -216,6 +216,41 @@ def nb_soll_fall(pg, fa):
     return text, fett, {"notizen": notizen, "ziel": ziel, "abgegeben": abgegeben, "senf_nr": senf_nr, "senf_falsch": senf_falsch}
 
 
+def schreibraum_lesen(pg, rh):
+    """grundgeruest-bau-c §12: ☰ → „Schreibraum (Übung)“ → Fall wählen → Stellen je Klasse lesen (diktiert/ersetzt/
+    umformuliert/gelb) + Ton-Hinweis; danach schließen. → dict oder {"grund": …}."""
+    schritt = "Korrigieren-Fenster schließen"
+    try:
+        if pg.locator(".uebung-korr-gate .gate-close").count():      # nach der Abgabe öffnet „Korrigieren“
+            pg.click(".uebung-korr-gate .gate-close", timeout=5000)
+        schritt = "Menü"
+        pg.click("button[aria-label='Menü']", timeout=10000)
+        schritt = "Menüpunkt"
+        pg.click("button.uebung-schreibraum", timeout=10000)
+        schritt = "Ansicht"
+        pg.wait_for_selector(".sp-overlay", timeout=10000)
+        schritt = "Fall in der Liste"
+        pg.locator(".sp-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click(timeout=15000)
+        schritt = "Text"
+        pg.wait_for_selector(".sp-text", timeout=15000)
+        time.sleep(0.5)
+        lies = lambda k: [t.strip() for t in pg.locator(f".sp-text .sp-st.{k}").all_inner_texts()]  # noqa: E731
+        aus = {"diktiert": lies("diktiert"), "ersetzt": lies("ersetzt"), "umformuliert": lies("umformuliert"),
+               "gelb": [t.replace("Rückfrage an Arzt", "").strip() for t in lies("gelb")],
+               "standard": len(lies("standard")), "tooltip": pg.locator(".sp-text .sp-st.diktiert").first.get_attribute("title") or "",
+               "rueckfrage_knopf": pg.locator(".sp-rueckfrage").count()}
+        pg.screenshot(path=str(SHOTS / f"schreibraum_{rh}.png"), full_page=True)
+        pg.click(".sp-zu")
+        return aus
+    except Exception as e:  # noqa: BLE001
+        pg.screenshot(path=str(SHOTS / f"schreibraum_{rh}_fehler.png"), full_page=True)
+        try:
+            pg.click(".sp-zu", timeout=2000)
+        except Exception:  # noqa: BLE001
+            pass
+        return {"grund": f"Schreibraum nicht lesbar ({schritt}): {type(e).__name__}"}
+
+
 def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
     """Je Soll-Fall: Fall öffnen → Befundfeld beim Öffnen bzw. nach „Befund aus Text“ wörtlich = Soll? → Liste.
     Nur-Befund-Fälle (art nurbefund) danach auf der Seite mit Nur Befund (nb_seite() lädt sie neu und meldet an)."""
@@ -270,6 +305,17 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
                 gruende.append("„Fertig“ hat nicht abgegeben")
             if x.get("grund"):
                 gruende.append(x["grund"])
+            if fa.get("soll_schreibplatz") and x.get("abgegeben"):      # grundgeruest-bau-c §12: Schreibraum der Übung
+                sr = schreibraum_lesen(pg, rh)
+                if sr.get("grund"):
+                    gruende.append(sr["grund"])
+                for k in ("diktiert", "ersetzt", "umformuliert", "gelb"):
+                    if k in fa["soll_schreibplatz"] and sr.get(k) != fa["soll_schreibplatz"][k]:
+                        gruende.append(f"Schreibraum {k} ≠ Soll: {sr.get(k)}")
+                if not sr.get("grund") and not sr.get("standard"):
+                    gruende.append("Schreibraum: keine Standard-Stellen")
+                if fa["soll_schreibplatz"].get("gelb") and not sr.get("rueckfrage_knopf"):
+                    gruende.append("Schreibraum: Knopf „Rückfrage an Arzt“ fehlt")
             ok = not gruende
             check(f"S {fa['id']} ({rh}, Nur Befund): Befundfeld/Notiz/Ziel/EOL = Soll", ok,
                   "; ".join(gruende) + "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(fa["soll"]))
