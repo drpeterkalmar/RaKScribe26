@@ -16,7 +16,11 @@ export type SttKontext = {
   phrasen: Phrasen;
   signal?: AbortSignal;
   status?: (text: string) => void;
+  // kaiscribe-grundgeruest-bau-c §12 (nur Nur-Befund der Übung): Wortzeitstempel sammeln (Sekunden ab Stückbeginn).
+  // Nur bei EINEM chirp_3-Aufruf (≤ 59 s); lehnt Google das Merkmal ab, gleicher Aufruf ohne (Text unverändert).
+  woerter?: SttWort[];
 };
+export type SttWort = { w: string; von: number; bis: number };
 
 // ── Base64 ohne FileReader (gleiches Ergebnis wie readAsDataURL, auch in Node testbar) ──
 export function base64AusBytes(bytes: Uint8Array): string {
@@ -84,7 +88,19 @@ export async function getSttToken(keyJson: SttSchluessel | null, signal?: AbortS
   return data.access_token;
 }
 
-type SttErgebnis = { results?: { alternatives?: { transcript?: string }[] }[]; error?: { message?: string } };
+type SttZeit = string | { seconds?: string | number; nanos?: number } | undefined;
+type SttErgebnis = { results?: { alternatives?: { transcript?: string; words?: { word?: string; startOffset?: SttZeit; endOffset?: SttZeit }[] }[] }[];
+  error?: { message?: string } };
+/** Google-Dauer („1.200s“ bzw. {seconds, nanos}) → Sekunden. */
+export const sttSekunden = (z: SttZeit): number => {
+  if (typeof z === 'string') return parseFloat(z.replace(/s$/, '')) || 0;
+  if (z && typeof z === 'object') return (Number(z.seconds) || 0) + (Number(z.nanos) || 0) / 1e9;
+  return 0;
+};
+/** Wortzeitstempel aus der chirp_3-Antwort (alle Ergebnisse, erste Alternative). */
+export const woerterAus = (data: SttErgebnis): SttWort[] =>
+  (data?.results || []).flatMap(r => (r?.alternatives?.[0]?.words || []).map(w => ({ w: String(w.word || ''), von: sttSekunden(w.startOffset), bis: sttSekunden(w.endOffset) })))
+    .filter(w => w.w);
 // v3.16.8 (wie stt.py transkript_aus): Stücke ohne transcript/alternatives (Stille) zählen als leer statt abzustürzen
 export const transkriptAus = (data: SttErgebnis): string =>
   (data?.results || []).map(r => (r?.alternatives?.[0]?.transcript || '').trim()).filter(Boolean).join(' ');
@@ -118,9 +134,10 @@ export async function transcribeChunkWithGoogle(wavBlob: Blob, ctx: SttKontext):
 // FULL-AUDIO Transkription (v2.9.10): chirp_3 via STT v2 (Location eu).
 // WER-Test 04.09.: chirp_3 = 2,4% (auch bei Echo/Daempfung) vs latest_long = 16,7%.
 // v2.10.15: kuratiertes chirp_3-PhraseSet (Speech Adaptation), BEWUSST KURZ — die 692er-Liste verschlechterte chirp_3.
-export async function chirp3Recognize(token: string, wavB64: string, chirpPhrasen: string[], signal?: AbortSignal): Promise<string> {
+export async function chirp3Recognize(token: string, wavB64: string, chirpPhrasen: string[], signal?: AbortSignal,
+  woerter?: SttWort[]): Promise<string> {
   const url = 'https://eu-speech.googleapis.com/v2/projects/rakscribe/locations/eu/recognizers/_:recognize';
-  const response = await fetchWithRetry(url, {
+  const anfrage = (mitWoertern: boolean) => fetchWithRetry(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
     body: JSON.stringify({
@@ -128,15 +145,17 @@ export async function chirp3Recognize(token: string, wavB64: string, chirpPhrase
         languageCodes: ['de-DE'],
         model: 'chirp_3',
         autoDecodingConfig: {},
-        features: { enableAutomaticPunctuation: true },
+        features: mitWoertern ? { enableAutomaticPunctuation: true, enableWordTimeOffsets: true } : { enableAutomaticPunctuation: true },
         adaptation: { phraseSets: [{ inlinePhraseSet: { phrases: chirpPhrasen.map(value => ({ value, boost: 10 })) } }] },
       },
       content: wavB64,
     }),
     signal,
   }, 120_000, 3);
-  const data: SttErgebnis = await response.json();
+  let data: SttErgebnis = await (await anfrage(!!woerter)).json();
+  if (data.error && woerter) data = await (await anfrage(false)).json();   // Merkmal abgelehnt → wie bisher, ohne Wörter
   if (data.error) throw new Error(data.error.message || 'chirp_3 Fehler.');
+  if (woerter) woerter.push(...woerterAus(data));
   return transkriptAus(data);
 }
 
@@ -164,7 +183,7 @@ export async function transcribeFullAudioWithGoogle(wavBlob: Blob, ctx: SttKonte
 
   if (estimatedDurationSec <= 59) {
     ctx.status?.('Volltranskription läuft (chirp_3, komplettes Diktat)...');
-    return await chirp3Recognize(token, base64Data, ctx.phrasen.chirp, ctx.signal);
+    return await chirp3Recognize(token, base64Data, ctx.phrasen.chirp, ctx.signal, ctx.woerter);
   }
 
   console.log('[FULL-AUDIO] chirp_3 Segmentierung (>60s)');

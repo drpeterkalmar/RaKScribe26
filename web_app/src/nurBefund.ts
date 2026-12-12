@@ -5,7 +5,9 @@
 // Test: web_app/nur_befund_test.mjs, E2E: tools/uebung/e2e_uebung_web.py --soll (NB-Fälle) / --nurbefund.
 import regelnJson from '../../nur_befund_regeln.json' with { type: 'json' };
 
-export type NbEreignis = { art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number };
+// grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
+export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
+export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }) & NbTon;
 export type NbStand = {
   text: string; diktiert: [number, number][]; grau: [number, number][]; gekoppelt: [number, number][]; rot: [number, number][];
   hinweise: string[]; notizen: string[]; meldungen: string[]; ziel: 'vidierliste' | 'schreibraum' | null; fertig: boolean;
@@ -151,4 +153,43 @@ export function sttPhrasen<T extends { medical: string[]; chirp: string[] }>(bas
   const h = (hinweise || []).filter(w => w && !basis.chirp.includes(w));
   const befehle = ['Senf übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
   return { ...basis, medical: [...basis.medical, ...h, ...befehle], chirp: [...basis.chirp, ...h.slice(0, 20), ...befehle] };
+}
+
+
+// ── kaiscribe-grundgeruest-bau-c §12: Schreibarbeitsplatz (Ansicht der Damen; Logik = source_code/schreibplatz.py im Dienst) ──
+export type SpStelle = { nr: number; zeile: number; text: string; a: number; e: number; herkunft: 'diktiert' | 'standard' | 'titel' | 'leer';
+  ton: [number, number][]; original: string; umformuliert: boolean; ersetzt: boolean; vorher: string; gelb: boolean; rueckfrage: boolean; abschnitt: string };
+export type SpPlan = { befehle: [number, number][]; abspielen: [number, number][] };
+export type SpRegeln = { tempo: number[]; tempo_start: number; ruecksprung_s: number; spulen_s: number; tasten: Record<string, string>;
+  fusschalter: Record<string, string>; rueckfrage_knopf: string; herkunft: Record<string, string> };
+export type SpAnsicht = { v: number; version: number; zustand: string; hinweis: string; aenderung: ['+' | '-', string][]; zeilen: SpStelle[];
+  zahlen: Record<string, number>; tooltips: string[]; plan: SpPlan; notizen: string[]; cas: string; ton: boolean; regeln: SpRegeln;
+  rueckfragen: { zeile: number; text: string; frage: string; wer: string; zeit: string; v: number; offen: boolean }[] };
+export type SpFallKurz = { tag: string; id: string; version: number; zustand: string; rueckfragen: number; ton: boolean };
+
+/** ≡ schreibplatz.ueberspringen: Abspielposition in einem Sprachbefehl → Ende des Befehls (Datei bleibt vollständig). */
+export function spUeberspringen(t: number, plan: SpPlan | null | undefined): number {
+  for (const [a, e] of plan?.befehle || []) if (a <= t && t < e) return e;
+  return t;
+}
+/** ≡ schreibplatz.zeile_bei: Abspielen → Stelle (diktierte zuerst), sonst null. */
+export function spStelleBei(z: SpStelle[], t: number): number | null {
+  let beste: number | null = null;
+  for (const x of z) for (const [a, e] of x.ton || []) if (a <= t && t < e) { if (x.herkunft === 'diktiert') return x.nr; if (beste === null) beste = x.nr; }
+  return beste;
+}
+/** ≡ schreibplatz.ton_von: Klick auf eine Stelle → Ton-Beginn, sonst null. */
+export const spTonVon = (x: SpStelle | undefined): number | null => (x && x.ton.length ? Math.min(...x.ton.map(t => t[0])) : null);
+/** Stellen je Textzeile (für die Anzeige). */
+export function spZeilen(z: SpStelle[]): SpStelle[][] {
+  const out: SpStelle[][] = [];
+  for (const x of z) { (out[x.zeile] ||= []).push(x); }
+  return Array.from(out, x => x || []);
+}
+/** Nächste Tempo-Stufe (Taste schneller/langsamer). */
+export function spTempo(stufen: number[], jetzt: number, richtung: 1 | -1): number {
+  const s = [...(stufen && stufen.length ? stufen : [1])].sort((a, b) => a - b);
+  const i = s.findIndex(x => Math.abs(x - jetzt) < 1e-6);
+  const j = Math.max(0, Math.min(s.length - 1, (i < 0 ? s.indexOf(1) : i) + richtung));
+  return s[j] ?? 1;
 }

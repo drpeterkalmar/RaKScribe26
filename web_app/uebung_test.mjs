@@ -103,8 +103,8 @@ check(/const g = geruestText\(fall\);\s*if \(g\) kompaktVorschlagSetzen\(g, true
 check(app.includes('uebung-handyleiste') && />\s*Abgabe<\/button>/.test(app) && /> Diktat<\/button>/.test(app), 'App: Handy-Knöpfe „Diktat“ und „Abgabe“');
 check(/e\.key === 'F12' && UEBUNG_BASIS/.test(app), 'App: F12 bleibt am PC');
 const uts = src('uebung.ts');
-check([...new Set((uts.match(/[`']\/api\/[a-z]+/g) || []).map(x => x.slice(1)))].sort().join() === '/api/abgabe,/api/anmelden,/api/befund,/api/faelle,/api/fall,/api/korrektur,/api/live,/api/loesung,/api/nbziel,/api/nurbefund,/api/stt,/api/tage',
-  'Client: nur die bekannten Übungsdienst-Pfade (n2: /api/korrektur, cas-leistungen-n1: /api/befund, geruest-n2: /api/live, grundgeruest-bau-a: /api/nurbefund + /api/nbziel)', uts.match(/[`']\/api\/[a-z]+/g));
+check([...new Set((uts.match(/[`']\/api\/[a-z]+/g) || []).map(x => x.slice(1)))].sort().join() === '/api/abgabe,/api/anmelden,/api/befund,/api/faelle,/api/fall,/api/korrektur,/api/live,/api/loesung,/api/nbziel,/api/nurbefund,/api/schreibplatz,/api/stt,/api/tage',
+  'Client: nur die bekannten Übungsdienst-Pfade (n2: /api/korrektur, cas-leistungen-n1: /api/befund, geruest-n2: /api/live, grundgeruest-bau-a: /api/nurbefund + /api/nbziel, bau-c: /api/schreibplatz)', uts.match(/[`']\/api\/[a-z]+/g));
 check(app.includes('uebung-balken') && app.includes('{UEBUNG_BALKEN}'), 'App: roter Dauerbalken');
 const main = src('main.tsx');
 check(main.indexOf('sperreEinrichten(') > 0 && main.indexOf('sperreEinrichten(') < main.indexOf('createRoot('), 'main.tsx: Sperre VOR dem ersten Render');

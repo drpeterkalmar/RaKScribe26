@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLatest } from './useLatest.ts';
 import {
   Mic, MicOff, Copy, Check, Upload, Download, Sparkles, X, KeyRound, Menu, Trash2,
-  RotateCcw, ShieldCheck, FileKey, LoaderCircle, CircleAlert, AudioLines, WandSparkles, Headset, CirclePause, Pencil, History
+  RotateCcw, ShieldCheck, FileKey, LoaderCircle, CircleAlert, AudioLines, WandSparkles, Headset, CirclePause, Pencil, History, FileText
 } from 'lucide-react';
 // Umbau Schritt 20 (Gutachten P2-13): Vorlagen nur noch EINMAL im Repo-Root (wie misheard_words.json)
 import templatesData from '../../templates.json';
@@ -29,6 +29,7 @@ import { einfuegen, markdownOffset } from './einfuegen.ts';
 import { ergaenzen, modus, eolAktion, pauseFuegtEin, type Modus } from './befundfeld.ts';
 // kaiscribe-kompakt-handy-n1 (Peter 05.12.2026): Kompaktansicht als Testumgebung fürs Handy (?ansicht=kompakt)
 import Kompakt from './Kompakt.tsx';
+import Schreibplatz from './Schreibplatz.tsx';   // grundgeruest-bau-c §12 (Übung zuerst)
 import { ansichtWaehlen, ANSICHT_SPEICHER, type Ansicht } from './kompakt.ts';
 // v3.18.9 (Peter 12.11.): Cursor im Befund beim Record → wörtliche Ergänzung dort (wie RaKScribe.py ERGAENZUNG)
 const ERGAENZUNG = 'Ergänzung an Cursor-Stelle';
@@ -49,7 +50,7 @@ const EINBAU_STATUS: Partial<Record<Modus, { aufnahme: string; pause: string }>>
   geruest: { aufnahme: 'Neuer Befund (IB-Lab-Gerüst) · Aufnahme läuft',
     pause: 'Neuer Befund (IB-Lab-Gerüst) · Pause – Record: weiter · INS: Befund erstellen' },
 };
-import { transcribeAudio, transcribeFullAudioWithGoogle, mitFallback, getSttToken, type SttKontext, type SttSchluessel, type Phrasen } from './stt.ts';
+import { transcribeAudio, transcribeFullAudioWithGoogle, mitFallback, getSttToken, type SttKontext, type SttWort, type SttSchluessel, type Phrasen } from './stt.ts';
 import { LaufVerwaltung, befundLauf, uiAktion, type Lauf, type BefundUi, type AppZustand } from './lauf.ts';
 // v3.8.0 (Peter 11.10.): SpeechMike-Tasten + LEDs direkt über WebHID (Sync: source_code/speechmike.py)
 import { SpeechMikeVerbindung, webHid, BELEGUNG, ledFuer, sendefaehig } from './speechmike.ts';
@@ -60,7 +61,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbStand, type NbZiel } from './nurBefund.ts';
+import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel } from './nurBefund.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
@@ -238,6 +239,7 @@ export default function App() {
   // v3.0 Key-Gate (ersetzt den Login)
   const [keyError, setKeyError] = useState<string>('');
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [spDienst, setSpDienst] = useState<UebungDienst | null>(null);   // grundgeruest-bau-c §12: Schreibraum (Übung) offen
   const [dragActive, setDragActive] = useState<boolean>(false);
   const [pasteOpen, setPasteOpen] = useState<boolean>(false);
   const [pasteValue, setPasteValue] = useState<string>('');
@@ -1515,8 +1517,15 @@ export default function App() {
     const text = structuredReportRef.current.trim();
     if (!d || !f || !text) { setStatusText('Übung: erst einen Fall wählen und einen Befund erstellen'); return; }
     try {
+      const nbJetzt = nbAnRef.current;
       const j = await d.abgabe(ueTag, f.id, text, transcript,
-        nbAnRef.current ? { ziel: nbZielRef.current, notizen: nbStand?.notizen || [] } : {});
+        nbJetzt ? { ziel: nbZielRef.current, notizen: nbStand?.notizen || [], ereignisse: nbEvRef.current,   // bau-c §12
+          ...(nbBasisRef.current ? { basis: nbBasisRef.current } : {}) } : {});
+      // grundgeruest-bau-c §12: ganze Aufnahme (Datei vollständig, auch Sprachbefehle) zur Schreibplatz-Fassung ablegen
+      const ton = pufferRef.current.ansicht();
+      if (nbJetzt && j.sp_version && ton.length > 1600) {
+        void d.spTonHoch(ueTag, f.id, j.sp_version, wavFromInt16(ton)).catch(() => setStatusText('⚠ Ton für den Schreibraum nicht abgelegt'));
+      }
       setUeErgebnis({ ablage: j.ablage, zahlen: j.zahlen, befund: text });
       setUeFaelle(l => l.map(x => x.id === f.id ? { ...x, abgegeben: true, korrigiert: false } : x));
       setBefundWartet(false);
@@ -1566,9 +1575,15 @@ export default function App() {
     if (ev.art === 'ersetzen') setNbMarke(null);
     nbAnwenden(st);
   };
+  const nbNachdiktatRef = useRef<string>('');
   const nbSchritt = (quelle: Promise<NbEreignis | null>) => {
     nbOffenSetzen(nbOffenRef.current + 1);
     const fall = ueFallRef.current;
+    // grundgeruest-bau-c §12: Arzt diktiert nach EOL nach → Schreibraum sperrt den Befund bis zur neuen Fassung
+    if (fall && nbNachdiktatRef.current !== ueTagRef.current + '/' + fall.id && ueFaelle.find(x => x.id === fall.id)?.abgegeben) {
+      nbNachdiktatRef.current = ueTagRef.current + '/' + fall.id;
+      void ueDienstRef.current?.spAktion(ueTagRef.current, fall.id, 'nachdiktat').catch(() => undefined);
+    }
     nbKetteRef.current = nbKetteRef.current.then(async () => {
       const ev = await quelle.catch(() => null);
       if (ev && fall === ueFallRef.current) await nbRechnen(ev);
@@ -1611,8 +1626,8 @@ export default function App() {
     const t = e.currentTarget;
     nbAuswahlRef.current = t.selectionEnd > t.selectionStart ? { von: t.selectionStart, bis: t.selectionEnd, zeit: jetztMs() } : null;
   };
-  const nbEreignisAus = (text: string, marke: { alt: string; nr: number } | null): NbEreignis =>
-    marke ? { art: 'ersetzen', alt: marke.alt, nr: marke.nr, text } : { art: 'diktat', text };
+  const nbEreignisAus = (text: string, marke: { alt: string; nr: number } | null, ton?: NbTon): NbEreignis =>
+    ({ ...(marke ? { art: 'ersetzen' as const, alt: marke.alt, nr: marke.nr, text } : { art: 'diktat' as const, text }), ...(ton || {}) });
   /** Getippter Satz (Übung ohne Mikrofon, Handy): genau wie ein diktierter Abschnitt. */
   const nbTippenSenden = () => {
     const t = nbTippen.trim();
@@ -1647,11 +1662,15 @@ export default function App() {
       const wav = sliceWav(pufferRef.current.ansicht(), s0, ende);
       const marke = nbMarkeRef.current;
       nbSchritt((async () => {
-        const roh = (await transcribeAudio(wav, true, sttKontext(lauf))).trim();
+        // grundgeruest-bau-c §12: Abschnitt-Zeiten in der Aufnahme + Wortzeitstempel (Zeile ↔ Ton im Schreibraum)
+        const woerter: SttWort[] = [];
+        const roh = (await transcribeAudio(wav, true, { ...sttKontext(lauf), woerter })).trim();
         const t = applyMisheard(roh, MISHEARD_COMPILED).trim();
         if (!t) { setStatusText('⚠ Abschnitt nicht erkannt – bitte noch einmal diktieren'); return null; }
         setTranscript(x => (x ? x + ' ' : '') + t);
-        return nbEreignisAus(t, marke);
+        const v0 = s0 / 16000;
+        return nbEreignisAus(t, marke, { ton: [Math.round(v0 * 1000) / 1000, Math.round(ende / 16) / 1000],
+          ...(woerter.length ? { woerter: woerter.map(w => ({ w: w.w, von: Math.round((v0 + w.von) * 1000) / 1000, bis: Math.round((v0 + w.bis) * 1000) / 1000 })) } : {}) });
       })());
     }
     if (fertig) {
@@ -2078,6 +2097,12 @@ export default function App() {
                   }} title="Heute live · Morgen · ältere Versionen – die Wahl gilt für dein Kürzel">
                     <History size={16} /> Version (v{APP_VERSION})…
                   </button>)}
+                {UEBUNG_BASIS && ueAngemeldet && (
+                  // kaiscribe-grundgeruest-bau-c §12: Schreibarbeitsplatz der Damen – zuerst in der Übung (Ordi erst nach Georgs Ok)
+                  <button className="menu-item uebung-schreibraum" role="menuitem" onClick={() => { setMenuOpen(false); setSpDienst(ueDienstRef.current); }}
+                    title="Nur-Befund-Abgaben wie am Schreibplatz: Zeile anklicken = Ton, diktiert/Standard, Rückfrage an Arzt">
+                    <FileText size={16} /> Schreibraum (Übung)…
+                  </button>)}
                 {!UEBUNG_BASIS && (
                   <button className="menu-item" role="menuitem" onClick={() => ansichtSetzen('kompakt')}
                     title="KaiScribe Kompakt zum Ausprobieren am Handy – synthetische Testfälle, nichts geht ins CAS">
@@ -2455,6 +2480,8 @@ export default function App() {
       )}
 
       {schluesselEinfuegen}
+
+      {UEBUNG_BASIS && spDienst && <Schreibplatz dienst={spDienst} onClose={() => setSpDienst(null)} />}
 
       {/* Drag-Overlay */}
       {dragActive && (

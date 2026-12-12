@@ -6,7 +6,7 @@
 // der Befund-KI (Claude maskiert / Gemini EU), dem Schlüssel-Nachladen (Drive, nur lesen) und dem Übungsdienst reden.
 // Alles andere – Zwischenablage (der Weg ins CAS), sendBeacon, WebSocket, XHR/fetch zu anderen Zielen (lokaler Whisper,
 // Brücke, Plaza …), window.open – wird abgefangen, nicht ausgeführt und gezählt. Test: web_app/uebung_test.mjs.
-import type { NbEreignis, NbStand, NbZiel } from './nurBefund.ts';
+import type { NbEreignis, NbStand, NbZiel, SpAnsicht, SpFallKurz } from './nurBefund.ts';
 
 export const UEBUNG_BALKEN = 'ÜBUNG – nichts wird gesendet';
 export const UEBUNG_KUERZEL = ['kp', 'rg'] as const;
@@ -213,8 +213,9 @@ export class UebungDienst {
     return j;
   }
   // kaiscribe-grundgeruest-bau-a: Nur-Befund gibt Ziel (Vidierliste/Schreibraum) + Notizen fürs Sekretariat mit (nie im Befund)
-  abgabe(tag: string, id: string, befund: string, diktat: string, extra: { ziel?: string; notizen?: string[] } = {}) {
-    return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen }>('/api/abgabe',
+  // grundgeruest-bau-c §12: Nur-Befund gibt zusätzlich die Ereignisse (mit Ton-Zeiten) + Basis mit → Schreibplatz-Fassung
+  abgabe(tag: string, id: string, befund: string, diktat: string, extra: { ziel?: string; notizen?: string[]; ereignisse?: NbEreignis[]; basis?: string } = {}) {
+    return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen; sp_version?: number }>('/api/abgabe',
       { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...extra, ...(this.probe ? { probe: true } : {}) }) });
   }
   /** kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Befund der Nur-Befund-Ansicht = nur_befund.rendern der Fassung im
@@ -240,6 +241,27 @@ export class UebungDienst {
   korrektur(tag: string, id: string, text: string) {
     return this.rufen<{ ok: boolean; fassung: number; zeit: string; ablage: string; zahlen: Zahlen }>('/api/korrektur',
       { method: 'POST', body: JSON.stringify({ tag, id, text, ...(this.probe ? { probe: true } : {}) }) });
+  }
+  // ── grundgeruest-bau-c §12 Schreibarbeitsplatz ──
+  spListe() { return this.rufen<{ faelle: SpFallKurz[] }>('/api/schreibplatz/liste'); }
+  spAnsicht(tag: string, id: string, v = 0) {
+    return this.rufen<SpAnsicht>(`/api/schreibplatz?tag=${tag}&id=${encodeURIComponent(id)}${v ? `&v=${v}` : ''}`);
+  }
+  spAktion(tag: string, id: string, aktion: 'oeffnen' | 'erledigt' | 'rueckfrage' | 'nachdiktat', extra: { zeile?: number; text?: string; frage?: string } = {}) {
+    return this.rufen<{ ok: boolean; meldung: string; zustand: string; version: number }>('/api/schreibplatz/aktion',
+      { method: 'POST', body: JSON.stringify({ tag, id, aktion, ...extra }) });
+  }
+  /** Ton der Fassung v (vollständige Datei) hochladen. */
+  async spTonHoch(tag: string, id: string, v: number, wav: Blob) {
+    const r = await this.f(`${this.basis}/api/schreibplatz/ton?tag=${tag}&id=${encodeURIComponent(id)}&v=${v}`,
+      { method: 'POST', body: wav, headers: { Authorization: 'Bearer ' + this.token, 'Content-Type': 'audio/wav' } });
+    if (!r.ok) throw new Error(`Ton nicht abgelegt (${r.status})`);
+    return r.json();
+  }
+  async spTon(tag: string, id: string, v: number): Promise<Blob> {
+    const r = await this.f(`${this.basis}/api/schreibplatz/ton?tag=${tag}&id=${encodeURIComponent(id)}&v=${v}`, { headers: { Authorization: 'Bearer ' + this.token } });
+    if (!r.ok) throw new Error('Kein Ton');
+    return r.blob();
   }
   async word(tag: string, id: string): Promise<Blob> {
     const r = await this.f(`${this.basis}/api/word?tag=${tag}&id=${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + this.token } });

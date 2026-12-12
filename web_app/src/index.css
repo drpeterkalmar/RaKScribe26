@@ -545,3 +545,40 @@ html.kp-modus body { color: #1F2328; }
 .nb-senf-knopf { font-size: 0.85em; padding: 1px 8px; border: 1px solid #8f7d3a; border-radius: 4px; background: #ffffff; color: #2b2610; cursor: pointer; }
 .nb-senf-knopf:hover:not(:disabled) { background: #f3e7b5; }
 .nb-senf-knopf:disabled { opacity: 0.55; cursor: default; }
+
+/* kaiscribe-grundgeruest-bau-c §12: Schreibraum (Übung) – Farben nur in der Ansicht, nie nach CAS */
+.sp-overlay { position: fixed; inset: 0; z-index: 60; background: var(--bg, #0f1115); color: var(--text); display: flex; flex-direction: column; }
+.sp-kopf { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.sp-info { color: var(--text-muted); font-size: 13px; }
+.sp-zu { margin-left: auto; background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.sp-rumpf { display: flex; flex: 1; min-height: 0; }
+.sp-liste { width: 260px; overflow: auto; border-right: 1px solid var(--line); padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.sp-fall { text-align: left; background: transparent; border: 1px solid transparent; color: var(--text); border-radius: 8px; padding: 6px 8px; cursor: pointer; font: inherit; }
+.sp-fall small { display: block; color: var(--text-muted); }
+.sp-fall.aktiv, .sp-fall:hover { border-color: var(--accent); }
+.sp-leer { color: var(--text-muted); font-size: 13px; }
+.sp-haupt { flex: 1; overflow: auto; padding: 12px 18px; display: flex; flex-direction: column; gap: 10px; }
+.sp-meldung { color: #f0b429; }
+.sp-hinweis { border: 1px solid #f0b429; border-radius: 8px; padding: 8px 10px; color: #f0b429; }
+.sp-aenderung { margin: 6px 0 0; padding-left: 18px; color: var(--text); }
+.sp-aenderung .neu { color: #4fd18b; } .sp-aenderung .weg { color: #ff8a8a; text-decoration: line-through; }
+.sp-leiste { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sp-ton { height: 34px; min-width: 320px; }
+.sp-zahlen, .sp-ohne-ton { color: var(--text-muted); font-size: 13px; }
+.sp-legende { display: flex; gap: 10px; font-size: 12px; }
+.sp-text { font-size: 15px; line-height: 1.7; }
+.sp-text.gesperrt { opacity: .55; pointer-events: none; }
+.sp-zeile.titel { font-weight: 700; margin-top: 6px; }
+.sp-st { border-radius: 4px; padding: 0 1px; }
+.sp-st.standard { color: var(--text-muted); }
+.sp-st.diktiert { color: var(--text); background: rgba(79, 140, 255, .14); }
+.sp-st.umformuliert { border-bottom: 2px dotted #4f8cff; }
+.sp-st.ersetzt { box-shadow: inset 0 -2px 0 #b07cff; }
+.sp-st.gelb { background: rgba(240, 208, 0, .28); color: var(--text); }
+.sp-st.mit-ton { cursor: pointer; }
+.sp-st.spielt { outline: 2px solid var(--accent); background: rgba(79, 140, 255, .32); }
+.sp-rueckfrage { margin-left: 4px; font-size: 12px; background: #f0d000; color: #111; border: 0; border-radius: 6px; padding: 1px 6px; cursor: pointer; }
+.sp-frage { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 1px solid #f0d000; border-radius: 8px; padding: 8px; }
+.sp-frage input { flex: 1; min-width: 200px; }
+.sp-rueckfragen { font-size: 13px; color: var(--text-muted); }
+.sp-fuss { display: flex; gap: 12px; align-items: center; }

@@ -89,6 +89,9 @@ def diktat_saetze(ereignisse):
             a0 = e0 = None
         ww = [w for w in (ev.get("woerter") or []) if isinstance(w, dict)
               and _zeit(w.get("von")) is not None and _zeit(w.get("bis")) is not None]
+        n_text = sum(len(_woerter(s)) for s in ss)
+        if ww and abs(n_text - len(ww)) > max(2, 0.2 * len(ww)):
+            ww = []                         # Fehlhör-Liste hat Wörter zusammengezogen/geteilt → anteilig (sicher)
         zeiten = []
         if ww:
             i = 0
