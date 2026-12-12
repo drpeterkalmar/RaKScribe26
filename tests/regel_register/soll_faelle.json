@@ -1721,6 +1721,238 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Vorbefund-Brief sehr groß – wird nachgeladen; „unverändert“ noch nicht übernommen\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts."
+  },
+  {
+   "id": "AB-PROZENT",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "ursula-prozent"
+   ],
+   "leistungen": [
+    {
+     "kurz": "dupl",
+     "text": "Duplex Halsgefäße",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Halsgefäße: 50 %-ige Stenose der ACI rechts, 30prozentige Stenose links.",
+   "kuerzel": "rg",
+   "soll": "## Farbcodierte Duplexsonographie der Halsgefäße\n\n## Befund\n50%ige Stenose der ACI rechts, 30%ige Stenose links.\n\n## Ergebnis\n50%ige Stenose der ACI rechts, 30%ige Stenose links."
+  },
+  {
+   "id": "AB-TH-NUMMER",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "ursula-th-wirbel",
+    "5",
+    "ergebnis-format"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "BWS: Keilwirbel TH 12. Osteochondrose Th 11/12.",
+   "kuerzel": "rg",
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nKeilwirbel Th12. Osteochondrose Th11/12.\n\n## Ergebnis\n1. Keilwirbel Th12.\n2. Osteochondrose Th11/12."
+  },
+  {
+   "id": "AB-KONKREMENT",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "5a"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Abdomen: Kongrement in der Gallenblase, 8 mm.",
+   "kuerzel": "rg",
+   "soll": "## Sonografie Abdomen (Komplett)\n\n## Befund\nKonkrement in der Gallenblase, 8 mm.\n\n## Ergebnis\nKonkrement in der Gallenblase, 8 mm."
+  },
+  {
+   "id": "AB-SI-SCHREIBWEISE",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "georg-si-gelenksarthrose"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sig",
+     "text": "ISG",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "iliosakralgelenke_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Iliosakralgelenke: Geringe SI Gelenksarthrose beidseits.",
+   "kuerzel": "rg",
+   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nGeringe SI-Gelenksarthrose beidseits.\n\n## Ergebnis\nGeringe SI-Gelenksarthrose beidseits."
+  },
+  {
+   "id": "AB-PLATZHALTER",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "kein-platzhalter"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "LWS: T-Wert [Wert_LWS]. Geringe Osteochondrose L5/S1.",
+   "soll_hinweise": [
+    "Platzhalter [Wert_LWS] nicht befüllt"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nT-Wert …. Geringe Osteochondrose L5/S1.\n\n## Ergebnis\n1. T-Wert ….\n2. Geringe Osteochondrose L5/S1."
+  },
+  {
+   "id": "AB-TROCHANTAER",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "ursula-schreibweisen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hüre",
+     "text": "Hüfte rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Hüfte rechts: Kleine trochantere Verklakung. Bursitis trochanterica.",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nKleine trochantäre Verkalkung. Bursitis trochanterica.\n\n## Ergebnis\nKleine trochantäre Verkalkung."
+  },
+  {
+   "id": "AB-SEITE-CAS-KL",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "ursula-seite-laut-cas",
+    "kl-wann",
+    "kl-ergebnis",
+    "kl-2"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hgl",
+     "text": "Handgelenk links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Handgelenk: Geringe Radiokarpalarthrose.",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nGeringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\n\n## Ergebnis\nGeringe Radiokarpalarthrose (Arthrose Grad 2 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "AB-RHO-8",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "5b",
+    "ibl-rho",
+    "georg-rho-einzelbefund",
+    "rho-titel-nummer",
+    "rho-eine-regel"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "LWS: Geringe Osteochondrose L5/S1. Rho 8.",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Osteochondrose L5/S1.\n\n## Ergebnis\nGeringe Osteochondrose L5/S1.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 8 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen."
+  },
+  {
+   "id": "AB-RHO-6",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "rho-eine-regel"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "LWS: Geringe Osteochondrose L5/S1. Rho 6.",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Osteochondrose L5/S1.\n\n## Ergebnis\nGeringe Osteochondrose L5/S1."
+  },
+  {
+   "id": "AB-IM-UEBRIGEN-FOLGE",
+   "herkunft": "Altbestand nachgerüstet (kaiscribe-uebung-geruest-fehlt-n4, 12.12.2026), Modell-Attrappe",
+   "regeln": [
+    "ursula-im-uebrigen-folge"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hgr",
+     "text": "Handgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Handgelenk rechts: Distale Radiusfraktur. Im Übrigen normale Form und Stellung. Im Übrigen unauffällige Weichteile.",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nDistale Radiusfraktur. Im Übrigen normale Form und Stellung. Unauffällige Weichteile.\n\n## Ergebnis\nDistale Radiusfraktur."
   }
  ]
 }
