@@ -83,6 +83,17 @@ def exe_ist(f, fall):
     if fall.get("art") == "live":                   # RaKScribe._live_rechts = normalgeruest.live_stand (ohne Modell)
         g = f.geruest_live(diktat, leist, ibl, vorbefund=vb, kuerzel=kz)
         return {"text": (g or {}).get("text", ""), "hinweise": list((g or {}).get("hinweise") or [])}
+    if not diktat and kz == "kp" and "kompakt" in f.namen:
+        # kaiscribe-uebung-geruest-fehlt-n3 (RH57 kp): Kompakt beim Öffnen = RaKScribe._kp_vorschlag_bauen
+        # (kompakt.vorschlag mit Senf-Ablage, Kontext wie _pipeline_kontext, Bausteine bei IB Lab an)
+        with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
+            import kompakt as kp  # noqa: PLC0415
+            ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td)
+            bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
+            senf = fall.get("senf")
+            v = kp.vorschlag(list(a.leistungen or []), f.templates, senf=dict(senf) if isinstance(senf, dict) else None,
+                             ctx=ctx, ibl_bausteine=bs)
+        return {"text": v.text, "hinweise": list(v.hinweise)}
     if not diktat:                                  # beim Öffnen: RaKScribe._normalgeruest_pruefen (sonst IB-Lab-Gerüst)
         with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
             ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td)
@@ -168,7 +179,8 @@ def basis_bauen(ziel, quelle=None, faelle=None, tag=SOLL_TAG):
         leist = [dict(x) for x in fa.get("leistungen") or []]
         nr = f"{tag}{i:03d}"
         roh.append({"id": fid, "nr": nr, "kuerzel": fa.get("kuerzel") or "rg", "alter": 60, "namen": [], "geb": None,
-                    "leistungen": leist, "ibl_liste": [dict(x) for x in fa.get("ibl") or []], "senf": None})
+                    "leistungen": leist, "ibl_liste": [dict(x) for x in fa.get("ibl") or []],
+                    "senf": fa.get("senf") if isinstance(fa.get("senf"), dict) else None})
         karte = {"id": fid, "kuerzel": fa.get("kuerzel") or "rg", "zeit": f"08:{i:02d}",
                  "untersuchungen": [str(x.get("text") or "") for x in leist], "leistungen":
                  [{k: x.get(k) for k in ("kurz", "text", "modalitaet", "seite", "vorlage")} for x in leist],
