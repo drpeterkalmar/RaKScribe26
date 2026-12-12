@@ -49,7 +49,9 @@ for fa in faelle:
     if fa.get("diktat") or fa.get("art") == "nurbefund":   # Nur Befund: eigener Weg (nur_befund.rendern), soll_faelle.py
         continue
     e = g["faelle"][ids[fa["id"]]]
-    check(f"3 Übung-Gerüst beim Öffnen {fa['id']} (rg, Vollansicht) = Soll", S.norm(e["rg"]["text"]) == S.norm(fa["soll"])
+    kz = "kp" if (fa.get("kuerzel") or "rg") == "kp" else "rg"   # n3: kp-Fälle = Kompakt-Vorschlag mit Senf
+    check(f"3 Übung-Gerüst beim Öffnen {fa['id']} ({kz}, {'Kompakt' if kz == 'kp' else 'Vollansicht'}) = Soll",
+          S.norm(e[kz]["text"]) == S.norm(fa["soll"])
           and e["rg"].get("normal") is True, e["rg"]["text"])
     check(f"3 {fa['id']}: kp-Eintrag da (Kompakt wie die EXE)", e["kp"]["ansicht"] == "kompakt" and bool(e["kp"]["text"]))
 
