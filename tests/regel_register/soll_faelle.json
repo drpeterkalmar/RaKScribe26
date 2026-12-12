@@ -2289,6 +2289,135 @@
    "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss.\n⚠ Prüfen: Korrigiert „Zyste“ → „hochgradige“ nicht gefunden – bitte klären\n\n## Ergebnis\nKleiner Gelenkerguss.",
    "soll_notizen": [],
    "soll_fertig": true
+  },
+  {
+   "id": "NB-BIB-UNVERAENDERT",
+   "herkunft": "Wortlaut-Liste Auto-Übernahme (Go Georg 12.12.2026 „ja mach mal so“), wortlaut-auto-uebernahme-n1",
+   "regeln": [
+    "satz-bibliothek-auto",
+    "nur-befund-unveraendert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-03-01",
+    "kurz": "becken",
+    "text": "Beckenübersicht stehend\n\nISG-Arthrose bds. Osteopenischer Knochenaspekt. Unauffällige Weichteile.\n\nIhr Befund ist unauffällig.\nDr. Muster"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "soll_standardisiert": [
+    [
+     "bds.",
+     "beidseits"
+    ],
+    [
+     "ISG-Arthrose beidseits.",
+     "SI-Gelenksarthrose beidseits."
+    ]
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nSI-Gelenksarthrose beidseits. Osteopenischer Knochenaspekt. Unauffällige Weichteile.\n\n## Ergebnis\n1. Unveränderter Befund im Vergleich zur Voruntersuchung vom 01.03.2024.\n2. SI-Gelenksarthrose beidseits.\n3. Osteopenie."
+  },
+  {
+   "id": "NB-BIB-SATZ-FALSCH",
+   "herkunft": "Wortlaut-Liste Auto-Übernahme (Go Georg 12.12.2026 „ja mach mal so“), wortlaut-auto-uebernahme-n1",
+   "regeln": [
+    "satz-bibliothek-satz-falsch"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-03-01",
+    "kurz": "becken",
+    "text": "Beckenübersicht stehend\n\nMäßige Gefäßsklerose. Unauffällige Weichteile.\n\nIhr Befund ist unauffällig.\nDr. Muster"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung. Satz 25 falsch."
+    }
+   ],
+   "soll_standardisiert": [],
+   "soll_satz_falsch": [
+    25
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMäßige Gefäßsklerose. Unauffällige Weichteile.\n\n## Ergebnis\n1. Unveränderter Befund im Vergleich zur Voruntersuchung vom 01.03.2024.\n2. Mäßige Gefäßsklerose."
+  },
+  {
+   "id": "NB-BIB-SENF",
+   "herkunft": "Wortlaut-Liste Auto-Übernahme (Go Georg 12.12.2026 „ja mach mal so“), wortlaut-auto-uebernahme-n1",
+   "regeln": [
+    "satz-bibliothek-auto",
+    "nur-befund-senf-alle"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "senf": {
+    "v": 3,
+    "nr": "209912120002",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 7 · becken · Geringe ISG-Arthrose bds.",
+     "RH 7 · becken · Osteochondrosis pubica."
+    ],
+    "eintraege": [
+     {
+      "id": "e1",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "becken",
+      "befund": "auffaellig"
+     }
+    ]
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Senf übernehmen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose beidseits. Das Os sacrum ist unauffällig. Unauffällige Weichteile. Osteochondrosis pubis.\n\n## Ergebnis\n1. Geringe SI-Gelenksarthrose beidseits.\n2. Osteochondrosis pubis."
   }
  ]
 }

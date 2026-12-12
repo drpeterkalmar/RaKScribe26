@@ -32,6 +32,11 @@ import befund_regeln as br
 import cas_vorlagen as cv
 import normalgeruest as ng
 
+try:                                   # Satz-Bibliothek (wortlaut-auto-uebernahme-n1); ältere Fassungen ohne → wie vorher
+    import satz_bibliothek as sb
+except ImportError:                    # pragma: no cover
+    sb = None
+
 _HIER = os.path.dirname(os.path.abspath(__file__))
 _REGELN: Dict = {}
 
@@ -129,7 +134,8 @@ def befehl(satz) -> Optional[Befehl]:
         return None
     m_ = regeln()["befehle"]
     for art in ("notiz", "streiche_letzten", "streiche_wort", "rueckgaengig", "seite_wechseln", "seite",
-                "zur_korrektur", "direkt_vidieren", "fertig", "senf_nr", "senf_alle", "senf_falsch", "unveraendert",
+                "zur_korrektur", "direkt_vidieren", "fertig", "senf_nr", "senf_alle", "senf_falsch", "satz_falsch",
+                "unveraendert",
                 "korrigiere", "ersetze", "statt"):
         if art not in m_:
             continue
@@ -137,7 +143,7 @@ def befehl(satz) -> Optional[Befehl]:
         if not m:
             continue
         g = m.groupdict()
-        if art in ("senf_nr", "senf_falsch"):            # Teil B §8
+        if art in ("senf_nr", "senf_falsch", "satz_falsch"):   # Teil B §8 / Satz-Bibliothek „Satz N falsch“
             n = tuple(x for x in (_zahl(g.get("nr")), _zahl(g.get("nr2"))) if x)
             return Befehl(art, nummern=n) if n else None
         if art == "unveraendert":                         # Teil B §9: „Unverändert zur Voruntersuchung“ / „Knie unverändert“
@@ -529,9 +535,12 @@ def intern_aus_text(text):
 
 
 # ───────────────────────────── Ordi-Wortlaut (Teil B §8/§9) ─────────────────────────────
-def standardisieren(satz):
+def standardisieren(satz, teil=None, region=None, seite=None, bib=None):
     """Satz → (Ordi-Wortlaut, [(alt, neu)]) über vorbefund_standard.ersetzen (o.B. → ohne Besonderheiten, re. → rechts …).
-    Jede Änderung wird zurückgegeben (Tagesliste „alter Wortlaut → Standard“)."""
+    Jede Änderung wird zurückgegeben (Tagesliste „alter Wortlaut → Standard“). teil "B"/"E" (ganzer Satz der
+    Beschreibung/des Ergebnisses): danach Satz-Bibliothek (wortlaut-auto-uebernahme-n1) – sagt ein Eintrag GENAU dasselbe,
+    gilt sein Standard-Wortlaut (Seite/Grad/Höhe/Wert aus dem Satz). bib (Liste) sammelt die Treffer (nr, alt, text,
+    ergebnis) für die Ergebnis-Kopplung und „Satz N falsch“."""
     s = " ".join(str(satz or "").split())
     geaendert = []
     for muster, neu in (regeln().get("vorbefund_standard") or {}).get("ersetzen") or []:
@@ -545,6 +554,14 @@ def standardisieren(satz):
             return n
         s = re.sub(muster, _rep, s, flags=re.I)
     s = re.sub(r"\s{2,}", " ", s).strip()
+    if teil and sb is not None:
+        t = sb.treffer(s, teil, region, seite)
+        if t:
+            if bib is not None:
+                bib.append(t)
+            if t["text"] != s:
+                geaendert.append((s, t["text"]))
+                s = t["text"]
     return s, geaendert
 
 
@@ -571,6 +588,7 @@ class SenfPunkt:
     befund: str = ""
     ergebnis: str = ""
     sperre: str = ""          # "" | "warnung" | "trauma" | "tumor" – „Senf übernehmen“ (ohne Nummer) lässt sie aus
+    satz_nr: int = 0          # Nummer in der Satz-Bibliothek (Wortlaut daher), 0 = keine
 
     def als_dict(self):
         return dict(self.__dict__)
@@ -596,11 +614,17 @@ def senf_punkte(senf, leistungen=None):
         return []
     out = []
     for b in st.bloecke:
-        punkte = [[standardisieren(x)[0], ""] for x in list(b.befund) + list(b.neben) if str(x).strip()]
+        reg = sb.region_von(b.name) if sb is not None else None
+        punkte = []
+        for x in list(b.befund) + list(b.neben):
+            if not str(x).strip():
+                continue
+            bb = []
+            punkte.append([standardisieren(x, "B", reg, bib=bb)[0], "", bb[0] if bb else None])
         for e in b.ergebnis:
             if kp._SIEHE_IBL.match(e):
                 continue
-            e = standardisieren(e)[0]
+            e = standardisieren(e, "E", reg)[0]
             frei = [i for i, p in enumerate(punkte) if p[0] and not p[1]]
             k = next((i for i in frei if _familie_paar(punkte[i][0], e)), None)
             if k is None:
@@ -609,10 +633,12 @@ def senf_punkte(senf, leistungen=None):
                 punkte.append(["", e])
             else:
                 punkte[k][1] = e
-        for bef, e in punkte:
+        for bef, e, tr in punkte:
             if not (bef or e):
                 continue
-            out.append(SenfPunkt(len(out) + 1, b.name, bef, e, _sperre(bef + " " + e)))
+            if bef and not e and tr is not None and tr.get("ergebnis"):
+                e = tr["ergebnis"]                        # Satz-Bibliothek: gekoppelter Ergebnis-Wortlaut
+            out.append(SenfPunkt(len(out) + 1, b.name, bef, e, _sperre(bef + " " + e), int(tr["nr"]) if tr else 0))
     return out
 
 
@@ -651,6 +677,8 @@ def _senf_ergebnis(intern, befund_satz, erg_satz):
         return intern
     if not erg_satz.endswith((".", "!", "?")):
         erg_satz += "."
+    if _norm_satz(erg_satz) == _norm_satz(befund_satz):
+        return intern               # Ergebnis = Beschreibungssatz (Satz-Bibliothek): der Live-Punkt ist schon richtig
     teile = ng._abschnitte(intern)
     schluessel = befund_satz.rstrip(".").strip()
     for t in teile:
@@ -848,13 +876,17 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
         dikt_hier = [d for d in diktiert if any(d.rstrip(".") in t["zeilen"][i] for i in bef_i)]
         normal_heute = [s for _i, s in heute_saetze if s not in dikt_hier and s not in ibl_s and not s.startswith("⚠")
                         and not br.has_pathology(s)]
-        # ── Befund: Vorbefund-Sätze im Ordi-Wortlaut ──
+        # ── Befund: Vorbefund-Sätze im Ordi-Wortlaut (+ Satz-Bibliothek: Region/Seite des heutigen Abschnitts) ──
         saetze, mess_abw, mess_alt = [], [], []
         info["standard"] += blk.standard
+        b_reg = sb.region_von(t["titel"]) if sb is not None else None
+        m_seite = re.search(r"\b(rechts|links|beidseits)\b", t["titel"] or "", re.I)
+        b_seite = m_seite.group(1).lower() if m_seite else None
+        bib_hier, bib_erg = [], set()       # bib_erg: gekoppelte Ergebnis-Punkte = ergebnisrelevant (kein Normal-Ergebnis dazu)
         for s in blk.befund:
             if _VB_VERGLEICH.search(s) or cv._empfehlung(s) or _VB_WERT.match(s):
                 continue
-            s2, gd = standardisieren(s)
+            s2, gd = standardisieren(s, "B", b_reg, b_seite, bib_hier)
             info["standard"] += gd
             bester = max(((difflib.SequenceMatcher(None, _falten(s2), _falten(n)).ratio(), n) for n in normal_heute),
                          default=(0.0, ""))
@@ -891,7 +923,7 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
         for s in blk.ergebnis:
             if _VB_VERGLEICH.search(s) or cv._empfehlung(s) or _VB_WERT.match(s):
                 continue
-            s2, gd = standardisieren(s)
+            s2, gd = standardisieren(s, "E", b_reg, b_seite, info.setdefault("bibliothek", []))
             info["standard"] += gd
             if _MESS.search(s2) and _mess_partner(s2, ibl_mess):          # Messwerte von heute (IB Lab) gelten
                 if sorted(_zahlen(s2)) != sorted(_zahlen(" ".join(_mess_partner(s2, ibl_mess)))):
@@ -910,7 +942,23 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
             if any(br.has_pathology(x) for x in vb_saetze) and not any(br.has_pathology(x) for x in erg_vb):
                 pz.append("Beschreibung der Voruntersuchung hat Befunde, ihr Ergebnis nicht")
         else:
-            erg_vb = [x for x in saetze if x not in dikt_hier and br.has_pathology(x)]
+            # aus dem Text abgeleitet: Satz der Satz-Bibliothek → sein gekoppelter Ergebnis-Wortlaut ("" = kein
+            # Ergebnispunkt); sonst wie bisher jeder pathologische Satz
+            gekoppelt = {}
+            for tr in bib_hier:
+                gekoppelt.setdefault(_norm_satz(tr["text"]), tr)
+            erg_vb = []
+            for x in saetze:
+                if x in dikt_hier:
+                    continue
+                tr = gekoppelt.get(_norm_satz(x))
+                if tr is not None and tr.get("ergebnis") is not None:
+                    if tr["ergebnis"]:
+                        erg_vb.append(tr["ergebnis"])
+                        bib_erg.add(_norm_satz(tr["ergebnis"]))
+                elif br.has_pathology(x):
+                    erg_vb.append(x)
+        info.setdefault("bibliothek", []).extend(bib_hier)
         if mess_abw:
             pz.insert(0, f"Messwerte heute anders als in der Voruntersuchung{vom}, heutige Werte übernommen")
         if mess_alt:
@@ -923,7 +971,7 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
                                                 for d in dikt_hier)]
         erg_ibl = [z for z in erg_heute if ibl_saetze and ng.iblb_zeile(z, ibl_saetze) and z not in erg_dikt]
         punkte = erg_vb + [z for z in erg_dikt + erg_ibl if z not in erg_vb]
-        if not any(br.has_pathology(p) for p in punkte):
+        if not any(br.has_pathology(p) or _norm_satz(p) in bib_erg for p in punkte):
             normal = [z for z in erg_heute if z not in erg_dikt and z not in erg_ibl and not br.has_pathology(z)
                       and not z.startswith("⚠")]
             punkte = [p for p in punkte if br.has_pathology(p)] + normal[:1] + [p for p in punkte if not br.has_pathology(p)
@@ -981,6 +1029,8 @@ class Stand:
     stt_hinweise: List[str] = field(default_factory=list)    # §8 Fachwörter aus dem Senf für die Spracherkennung
     standardisiert: List[list] = field(default_factory=list)  # §9 [alt, neu] (Tagesliste „alter Wortlaut → Standard“)
     vorbefund_nachladen: bool = False                        # §9 Brief zu groß → Aufrufer lädt nach und rechnet neu
+    bibliothek: List[dict] = field(default_factory=list)     # Satz-Bibliothek: genutzte Einträge {nr, alt, neu}
+    satz_falsch: List[dict] = field(default_factory=list)    # „Satz N falsch“ → Aufrufer schaltet Eintrag N aus (Schalter)
 
     def als_dict(self):
         return dict(self.__dict__)
@@ -1009,8 +1059,31 @@ def _bereiche(text, stuecke):
     return out
 
 
+def _satz_falsch_nummern(ereignisse):
+    """„Satz N falsch“ irgendwo in den Ereignissen → Nummern (gelten schon für diesen Befund)."""
+    out = []
+    for ev in ereignisse or []:
+        for s in saetze(str((ev or {}).get("text") or "")):
+            b = befehl(s)
+            if b is not None and b.art == "satz_falsch":
+                out += list(b.nummern)
+    return out
+
+
 def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
             leistungen=None):
+    """Wie _rendern; „Satz N falsch“ (Satz-Bibliothek) gilt sofort für den ganzen Befund (Senf/Vorbefund-Wortlaut)."""
+    if sb is None:
+        return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen)
+    sb.lokal_aus(_satz_falsch_nummern(ereignisse))
+    try:
+        return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen)
+    finally:
+        sb.lokal_aus(())
+
+
+def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
+             leistungen=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
     auch Leisten-Klicks als Befehlstext) bzw. {"art": "ersetzen", "alt": <markierter Text>, "text": <Diktat>, "nr": k}
     (Markierung überdiktiert). ziel_start = gemerkte Einstellung des Arztes (Vidierliste/Schreibraum).
@@ -1197,6 +1270,18 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
                                                "ergebnis": p.ergebnis})
                         rueck.append(lambda: st.senf_falsch.pop())
                     st.meldungen.append(f"✓ Senf {n} als falsch gemerkt (gesammelt, nicht im Befund)")
+            elif b.art == "satz_falsch":                  # Satz-Bibliothek (wortlaut-auto-uebernahme-n1, Regel E)
+                for n in b.nummern:
+                    e = sb.eintrag(n) if sb is not None else None
+                    if e is None:
+                        st.meldungen.append(f"⚠ Satz {n} gibt es in der Satz-Bibliothek nicht")
+                        continue
+                    if not any(x["nr"] == n for x in st.satz_falsch):
+                        st.satz_falsch.append({"nr": n, "region": e.get("region", ""), "beschreibung": e["beschreibung"],
+                                               "ergebnis": e.get("ergebnis", "")})
+                    kurz = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", e["beschreibung"])).strip()
+                    st.meldungen.append(f"✓ Satz {n} als falsch gemeldet – „{kurz}“ kommt nicht mehr "
+                                        f"aus der Satz-Bibliothek (ausgeschaltet, nicht gelöscht)")
             elif b.art == "unveraendert":
                 ops.append(("unveraendert", b.regionen or None, None, None, ordnung))
                 rueck.append(lambda: ops.pop())
@@ -1224,6 +1309,15 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
     if st.rot:
         intern_neu = _rot_einsetzen(intern_neu, [r for r in st.rot if r not in rot_k and r not in intern_neu])
     st.standardisiert = [list(x) for x in dict.fromkeys(tuple(x) for x in vb_info["standard"])]
+    bib_alle = list(vb_info.get("bibliothek") or [])
+    senf_nr = {s.nr for s in D if s.herkunft == "senf"}
+    bib = {}
+    for tr in bib_alle:
+        bib.setdefault(tr["nr"], {"nr": tr["nr"], "alt": tr["alt"], "neu": tr["text"]})
+    for p in punkte:
+        if p.satz_nr and p.nr in senf_nr:
+            bib.setdefault(p.satz_nr, {"nr": p.satz_nr, "alt": "", "neu": p.befund})
+    st.bibliothek = [bib[k] for k in sorted(bib)]
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
@@ -1323,6 +1417,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
             vb_info["pruef"] += [p for p in inf["pruef"] if p not in vb_info["pruef"]]
             vb_info["standard"] += inf["standard"]
             vb_info["nachladen"] = vb_info["nachladen"] or inf["nachladen"]
+            vb_info.setdefault("bibliothek", []).extend(inf.get("bibliothek") or [])
     if mit_live:
         if lv is None:
             lv = ng.Live()

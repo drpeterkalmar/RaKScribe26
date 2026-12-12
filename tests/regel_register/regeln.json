@@ -3266,6 +3266,42 @@
      "\"schalter_datei\": \"X:\\\\KaiScribe\\\\Daten\\\\schreibplatz.json\""
     ]
    }
+  },
+  {
+   "id": "satz-bibliothek-auto",
+   "titel": "Satz-Bibliothek aus der Wortlaut-Jahresauswertung: Eindeutiges (≥ 10 Befunde, kein ⚠, nichts Neues an Aussage – kein neuer Grad, keine feste Seite, keine Empfehlung/Verneinung –, nie schärfer, kein Widerspruch zu Normaltext/Baustein; Mammo/DEXA nie) automatisch übernommen: Senf- und Vorbefund-Sätze, deren eigene Original-Formulierung GENAU dasselbe sagt, kommen im Standard-Wortlaut (Seite/Grad/Höhe/Wert nur aus dem Satz) mit gekoppeltem Ergebnis-Wortlaut; alles andere bleibt wörtlich; Rest als Kurzliste für Georg",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges: „die ist genial aber ewig lang … glaubst du kann man das meiste in unsere Standardbefunde einpflegen und die widersprüchlichen rausfiltern?“ → Vorschlag Hermes, Georg: „ja mach mal so“; wortlaut-auto-uebernahme-n1)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "def treffer(satz, teil=\"B\", region=None, seite=None):"
+    ],
+    "source_code/nur_befund.py": [
+     "def standardisieren(satz, teil=None, region=None, seite=None, bib=None):"
+    ],
+    "satz_bibliothek.json": [
+     "\"eintraege\":"
+    ]
+   }
+  },
+  {
+   "id": "satz-bibliothek-satz-falsch",
+   "titel": "Rücknahme „Satz N falsch“ (Sprachbefehl bzw. Meldung): Eintrag N der Satz-Bibliothek wird ausgeschaltet (Schalter-Datei bzw. \"aktiv\": false), nie gelöscht; gilt sofort für den laufenden Befund (Satz bleibt wörtlich), Liste der Ausgeschalteten im Bericht",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges: „die ist genial aber ewig lang … glaubst du kann man das meiste in unsere Standardbefunde einpflegen und die widersprüchlichen rausfiltern?“ → Vorschlag Hermes, Georg: „ja mach mal so“; wortlaut-auto-uebernahme-n1)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "elif b.art == \"satz_falsch\":"
+    ],
+    "tools/uebung/uebung_dienst.py": [
+     "def satz_falsch_schalten(self, tag, fid, kuerzel, erg):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"satz_falsch\":"
+    ]
+   }
   }
  ]
 }

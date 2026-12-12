@@ -103,6 +103,9 @@ class Dienst:
         self.basis_teil_b = os.path.join(basis, "teil_b")    # grundgeruest-bau-b: Senf falsch + Tagesliste Vorbefund
         self.nb_ziel_pfad = os.path.join(basis, "nur_befund_ziel.json")   # Nur-Befund: → Vidierliste/Schreibraum je Kürzel
         self.basis_sp = os.path.join(basis, "schreibplatz")   # grundgeruest-bau-c §12: Schreibarbeitsplatz (Ton + Fassungen)
+        # Satz-Bibliothek (wortlaut-auto-uebernahme-n1): „Satz N falsch“ schaltet Eintrag N für die Übung aus (Schalter-Datei)
+        self.satz_aus_pfad = os.path.join(basis, "satz_bibliothek_aus.json")
+        os.environ["KAISCRIBE_SATZ_AUS"] = self.satz_aus_pfad
         self._manifest = (None, None)
 
     def manifest(self):
@@ -285,6 +288,10 @@ class Dienst:
             self.teil_b_sammeln(tag, fid, kuerzel, erg)
         except OSError:
             pass
+        try:
+            self.satz_falsch_schalten(tag, fid, kuerzel, erg)
+        except OSError:
+            pass
         erg["fassung"] = fassung
         return erg
 
@@ -317,6 +324,31 @@ class Dienst:
             with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, indent=1)
             os.replace(tmp, p)
+
+    def satz_falsch_schalten(self, tag, fid, kuerzel, erg):
+        """„Satz N falsch“ (Satz-Bibliothek, Regel E): Eintrag N in der Schalter-Datei der Übung aus – nie gelöscht.
+        Ohne Patientendaten (Nummer, Standard-Wortlaut, Fall-Kennung RHn, Kürzel). Liste: tools/wortlaut/bibliothek_schalter.py."""
+        import datetime as _dt  # noqa: PLC0415
+        neu = [x for x in erg.get("satz_falsch") or [] if isinstance(x, dict) and x.get("nr")]
+        if not neu:
+            return
+        with self.lock:
+            try:
+                with open(self.satz_aus_pfad, encoding="utf-8") as f:
+                    d = json.load(f)
+                d = d if isinstance(d, dict) else {}
+            except (OSError, ValueError):
+                d = {}
+            aus = d.setdefault("aus", {})
+            for x in neu:
+                aus.setdefault(str(int(x["nr"])), {"grund": "Satz falsch (Sprachbefehl)", "wer": kuerzel,
+                                                   "fall": f"{tag}/{fid}", "beschreibung": x.get("beschreibung", ""),
+                                                   "zeit": _dt.datetime.now().isoformat(timespec="seconds")})
+            os.makedirs(os.path.dirname(self.satz_aus_pfad), exist_ok=True)
+            tmp = self.satz_aus_pfad + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, self.satz_aus_pfad)
 
     def nb_ziel(self, kuerzel):
         """Zuletzt gewählte Einstellung → Vidierliste/→ Schreibraum des Kürzels (zentral, an jedem Gerät gleich)."""

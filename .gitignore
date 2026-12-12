@@ -61,6 +61,9 @@ Befundvorlagen/
 !ordi_bausteine.json
 !ordi_bausteine_tests.json
 !masken.json
+!nur_befund_regeln.json
+!satz_bibliothek.json
+!satz_bibliothek_tests.json
 
 # Web-App key injector - embeds private key, never commit
 web_app/public/inject-key.js

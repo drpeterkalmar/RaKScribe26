@@ -82,6 +82,7 @@ def exe_ist(f, fall):
         aus = {"text": text, "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
                "ziel": st.get("ziel"), "fertig": bool(st.get("fertig")),
                "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
+               "satz_falsch": [x.get("nr") for x in st.get("satz_falsch") or []],          # Satz-Bibliothek „Satz N falsch“
                "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
         if "soll_schreibplatz" in fall:             # grundgeruest-bau-c §12: Schreibarbeitsplatz aus demselben Stand
             aus["schreibplatz"] = schreibplatz_ist(f, st, [dict(e) for e in fall.get("ereignisse") or []])
@@ -161,6 +162,8 @@ def vergleichen(fall, ist):
         return False, "EOL-Wunsch („Fertig“) ≠ Soll"
     if "soll_senf_falsch" in fall and list(ist.get("senf_falsch") or []) != list(fall["soll_senf_falsch"]):
         return False, f"Senf falsch ≠ Soll: {ist.get('senf_falsch')}"
+    if "soll_satz_falsch" in fall and list(ist.get("satz_falsch") or []) != list(fall["soll_satz_falsch"]):
+        return False, f"Satz falsch ≠ Soll: {ist.get('satz_falsch')}"
     if "soll_standardisiert" in fall and [list(x) for x in ist.get("standardisiert") or []] != \
             [list(x) for x in fall["soll_standardisiert"]]:
         return False, f"Tagesliste (alt → Standard) ≠ Soll: {ist.get('standardisiert')}"

@@ -420,7 +420,8 @@ bk_imp = {a.name for n in ast.walk(bk) if isinstance(n, ast.Import) for a in n.n
 check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs-Modul)",
       bk_imp <= {"__future__", "hashlib", "json", "os", "sys", "threading", "befund_regeln", "cas_vorlagen", "gemini",
                  "llm_anbieter", "pipeline", "ibl_bausteine", "misheard",
-                 "befundfeld", "normalgeruest", "nur_befund"}, bk_imp)   # knie-ganzbein-n1: Gerüst-Teile behalten wie die EXE (nur re + befund_regeln)
+                 "befundfeld", "normalgeruest", "nur_befund",
+                 "schreibplatz"}, bk_imp)   # grundgeruest-bau-c §12: Schreibplatz der Fassung (reine Funktionen)   # knie-ganzbein-n1: Gerüst-Teile behalten wie die EXE (nur re + befund_regeln)
 # grundgeruest-bau-a: nur_befund (Nur-Befund-Ansicht rg) = reine Funktionen ohne Netz/Unterprozess
 nbm = ast.parse((ROOT / "source_code" / "nur_befund.py").read_text(encoding="utf-8"))
 nb_imp = {a.name.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.Import) for a in n.names} | \
@@ -430,7 +431,14 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "cas_vorlagen", "normalgeruest",
                  # grundgeruest-bau-b: Senf-Gliederung (kompakt.senf_stand, nur Lesen der übergebenen Ablage) und die
                  # Mammo-Regel (voruntersuchung.mammo_uebernehmen) – beide reine Funktionen ohne Netz/Unterprozess
-                 "kompakt", "voruntersuchung"}, nb_imp)
+                 "kompakt", "voruntersuchung",
+                 # wortlaut-auto-uebernahme-n1: Satz-Bibliothek (Lesen satz_bibliothek.json + Schalter-Datei, ohne Netz)
+                 "satz_bibliothek"}, nb_imp)
+sbm = ast.parse((ROOT / "source_code" / "satz_bibliothek.py").read_text(encoding="utf-8"))
+sb_imp = {a.name.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: satz_bibliothek nur Stdlib (ohne Netz/Unterprozess)",
+      sb_imp <= {"__future__", "json", "os", "re", "sys", "threading", "unicodedata", "datetime"}, sb_imp)
 km = ast.parse((ROOT / "source_code" / "ki_maske.py").read_text(encoding="utf-8"))
 km_imp = {a.name for n in ast.walk(km) if isinstance(n, ast.Import) for a in n.names} | \
          {n.module for n in ast.walk(km) if isinstance(n, ast.ImportFrom)}
