@@ -7,7 +7,7 @@ diesen Auftrags-Bauer angestoßen. Er prüft VOR jedem Text:
   2. Release-Asset KaiScribe.exe: Größe + SHA256 (aus GitHub, `--groesse`/`--sha` angeben – der Bauer rechnet nichts nach)
 
   python3 tools/buero/tausch_auftrag.py <Version> --commit <sha|tag> --groesse <Bytes> --sha <sha256> --alt <Version> \
-      --alt-sha <12 Zeichen> [--job <name>] > auftrag.txt
+      --alt-sha <12 Zeichen> [--job <name>] [--abnahme <Kurztext>] > auftrag.txt
 
 rc 0 = Auftragstext auf stdout, rc 1 = nicht freigegeben (Grund auf stderr), rc 2 = Argumente.
 """
@@ -22,7 +22,7 @@ REPO = os.path.dirname(os.path.dirname(HIER))
 sys.path.insert(0, os.path.join(REPO, "tools", "uebung"))
 import freigabe as FG  # noqa: E402
 
-VORLAGE = """[Mac-Hermes] Auftrag "KaiScribe {v}: Lage, EXE auf X: tauschen, Start prüfen" (Job {job}). Freigabe-Beleg {v} grün (tools/uebung/freigabe.py ok {v}: {grund}); Abnahme am Testpatienten 451898 grün. Läuft gerade ein anderer Auftrag am Büro-PC: nur "KST BELEGT". Aufnahme läuft / Word oder CASSpeech in Benutzung: nichts tun, "KST PETER".
+VORLAGE = """Auftrag "KaiScribe {v}: Lage, EXE auf X: tauschen, Start prüfen" (Job {job}). Freigabe-Beleg {v} grün (tools/uebung/freigabe.py ok {v}: {grund}); Abnahme am Testpatienten 451898: {abnahme}. Läuft gerade ein anderer Auftrag am Büro-PC: nur "KST BELEGT". Aufnahme läuft / Word oder CASSpeech in Benutzung: nichts tun, "KST PETER".
 
 LEITPLANKEN: schreibend nichts an CAS (hier nicht nötig), NIE vidieren, Datenbank nur SELECT, KaiScribe nie hart beenden (nur das Skript schließt sanft; Fenster an ANDEREN Befund-PCs nicht anfassen), CASSpeechMagic/Formatierer/DB-Dienst/bruecke.ini/benutzer.txt nicht anfassen, config.ini NICHT ändern, keine Patientendaten in der Antwort, KEIN Computer Use. Auf X: schreibt nur kaiscribe_x_tauschen.ps1. Jeder Befehl mit Frist. -Trotzdem NICHT verwenden. Das RL (rakscribe.log) gilt für alle PCs – nur lokale Fenster/Brücke zählen.
 
@@ -59,11 +59,12 @@ def main(a):
     alt = argument(a, "--alt", r"\d+\.\d+\.\d+")
     alt_sha = argument(a, "--alt-sha", r"[0-9a-f]{12,64}")
     job = argument(a, "--job", r"[\w.-]+") if "--job" in a else "einspielen"
+    abnahme = argument(a, "--abnahme", r"[^\n]{2,300}") if "--abnahme" in a else "grün"
     gut, grund = FG.ok(v, commit)
     if not gut:
         print(f"TAUSCH_AUFTRAG {v} NICHT FREIGEGEBEN – {grund} (kein Tausch)", file=sys.stderr)
         return 1
-    sys.stdout.write(VORLAGE.format(v=v, job=job, grund=grund, groesse=f"{int(groesse):,}".replace(",", "."), sha=sha,
+    sys.stdout.write(VORLAGE.format(v=v, job=job, grund=grund, abnahme=abnahme, groesse=f"{int(groesse):,}".replace(",", "."), sha=sha,
                                     alt=alt, alt_sha=alt_sha[:12]))
     return 0
 
