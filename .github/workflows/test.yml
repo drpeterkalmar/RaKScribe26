@@ -247,6 +247,8 @@ jobs:
         run: python tests/offline/test_uebung_befund_kette.py
       - name: Übung – Paritäts-Gate Ordi-Kette = Übungs-Kette, Gerüst-Modus wie EXE, RH57 Knie + Ganzbein (kaiscribe-knie-ganzbein-n1)
         run: python tests/offline/test_uebung_paritaet.py
+      - name: Soll-Fälle je Regel – EXE-Kette wörtlich, Übung-Gerüst beim Öffnen, jede Regel mit Fall (Georg 12.12.2026)
+        run: python tests/offline/test_soll_faelle.py
       - name: Typprüfung Web
         working-directory: web_app
         run: npx tsc -p tsconfig.app.json --noEmit

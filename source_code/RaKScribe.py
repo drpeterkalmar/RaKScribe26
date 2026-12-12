@@ -3846,7 +3846,7 @@ class RaKScribeApp(ctk.CTk):
                 # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst – IB-Lab-Teile wie bisher erhalten (nur das IB-Lab-
                 # Gerüst), nicht diktierte Normalteile nach Regel „nicht diktiert“ bzw. „Rest unauffällig“, Ergebnis (b)
                 erg.report, gh = _ng.abschluss(erg.teile_report or erg.report, self._ibl_geruest_fuer_abschluss(),
-                                               self.final_transcript)
+                                               self.final_transcript, normal_intern=self._normalgeruest_aktuell().intern)
                 if gh:
                     erg.cas_hinweise = list(erg.cas_hinweise or []) + gh
                     log(f"[BEFUNDFELD] Gerüst-Teile behalten/wiederhergestellt: {len(gh)}")

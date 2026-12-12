@@ -232,6 +232,9 @@ with tempfile.TemporaryDirectory() as td:
         f"sys.path.insert(0, {str(UE)!r}); sys.path.insert(0, {str(pathlib.Path(__file__).parent)!r})\n"
         "import test_uebung_paritaet_hilfe as H\nH.bruecke(sys.argv.pop(1))\n"
         "import geruest as G\nG.IBL_ABLAGE = sys.argv.pop(1)\n"
+        # kaiscribe-uebung-geruest-fehlt-n1: das Gate prüft auch das Gerüst beim Öffnen → Gerüst-Datei wie auf der VM rechnen
+        "import uebung_kern as K\na = sys.argv; b = a[a.index('--basis') + 1]; q = a[a.index('--quelle') + 1]\n"
+        "[G.tag_rechnen(t, b, q, ablage=G.IBL_ABLAGE) for t in K.tage(b + '/daten')]\n"
         f"sys.argv = ['paritaet.py'] + sys.argv[1:]\nrunpy.run_path({str(UE / 'paritaet.py')!r}, run_name='__main__')\n",
         encoding="utf-8")
     hilfe = pathlib.Path(__file__).parent / "test_uebung_paritaet_hilfe.py"

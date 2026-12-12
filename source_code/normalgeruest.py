@@ -446,13 +446,45 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
     hinweise += [h for h in v.hinweise if h not in hinweise]
     intern = text.strip()
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
-    return Geruest(text=ergebnis_b(intern), intern=intern, hinweise=hinweise, titel=titel, leistungen=unters, ibl=v.ibl)
+    text_b = ergebnis_b(intern)
+    if text_b == intern and len(unters) == 1:
+        # kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall Phlebo bds.): eine Untersuchung mit mehreren Ergebnis-Zeilen
+        # (Phlebographie beider Beine: je Seite) → nummeriert wie nach dem Diktat („Alles unauffällig“), Regel phlebo-vorlage-cas
+        text_b = br.ergebnis_nummerieren(intern)
+    return Geruest(text=text_b, intern=intern, hinweise=hinweise, titel=titel, leistungen=unters, ibl=v.ibl)
 
 
-def abschluss(report_teile, ibl_geruest, diktat, b_form=True):
-    """Gerüst-Modus nach dem Diktat (EXE + Übung): IB-Lab-Teile bleiben wie bisher wörtlich (geruest_erhalten NUR mit dem
-    IB-Lab-Gerüst – Normalteile nicht diktierter Untersuchungen folgen der Regel „nicht diktiert“ bzw. „Rest
-    unauffällig“), danach Ergebnis (b). → (report, hinweise)."""
+def ibl_teile_aus_normal(ibl_geruest, normal_intern):
+    """kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall RH57, 12.12.2026): Die IB-Lab-Teile, die nach dem Diktat wörtlich
+    bleiben, sind die Teile, die rechts STEHEN – seit 3.35.12 die des Normal-Gerüsts (Normaltext + IB-Lab-Werte), nicht
+    mehr das nackte IB-Lab-Gerüst (Titel + Ergebnis). Sonst verlor z. B. die Ganzbeinaufnahme bei „Alles unauffällig“
+    bzw. „Kniegelenk: …“ ihren ganzen Normaltext. Je IB-Lab-Teil der passende Teil des Normal-Gerüsts (intern, Ergebnis
+    je Teil), ohne Gegenstück bleibt der IB-Lab-Teil."""
+    g_text, n_text = (ibl_geruest or "").strip(), (normal_intern or "").strip()
+    if not g_text or not n_text:
+        return ibl_geruest
+    gb = [b for b in bf.bloecke(g_text) if b["titel"] and (b["befund"] or b["ergebnis"])]
+    nb = [b for b in bf.bloecke(n_text) if b["titel"] and (b["befund"] or b["ergebnis"])]
+    if not gb or not nb:
+        return ibl_geruest
+    teile, benutzt = [], set()
+    for g in gb:
+        k = next((j for j, n in enumerate(nb) if j not in benutzt and bf._passt(g, n)), None)
+        if k is None:
+            teile.append(bf._teil_text(g_text, g).strip())
+            continue
+        benutzt.add(k)
+        teile.append(bf._teil_text(n_text, nb[k]).strip())
+    return "\n\n\n".join(teile)
+
+
+def abschluss(report_teile, ibl_geruest, diktat, b_form=True, normal_intern=None):
+    """Gerüst-Modus nach dem Diktat (EXE + Übung): IB-Lab-Teile bleiben wie bisher wörtlich (geruest_erhalten NUR mit den
+    IB-Lab-Teilen – Normalteile nicht diktierter Untersuchungen folgen der Regel „nicht diktiert“ bzw. „Rest
+    unauffällig“), danach Ergebnis (b). normal_intern = Geruest.intern: die IB-Lab-Teile so, wie sie im Normal-Gerüst
+    stehen (mit Normaltext, ibl_teile_aus_normal). → (report, hinweise)."""
+    if normal_intern and (ibl_geruest or "").strip():
+        ibl_geruest = ibl_teile_aus_normal(ibl_geruest, normal_intern)
     report, gh = (bf.geruest_erhalten(ibl_geruest, report_teile, diktat) if (ibl_geruest or "").strip()
                   else (report_teile, []))
     return (ergebnis_b(report) if b_form else report), gh

@@ -84,8 +84,9 @@ def attrappe(prompt):
     return f"## {titel}\n\n## Befund\nBefund laut Diktat zur Untersuchung {titel}.\n\n## Ergebnis\n{erg}"
 
 
-def runden(rechne, max_runden=8):
-    """rechne(antworten) → Ergebnis wie befund_kette.Fassung.befund; Modell-Runden mit der Attrappe bis fertig."""
+def runden(rechne, max_runden=8, modell=None):
+    """rechne(antworten) → Ergebnis wie befund_kette.Fassung.befund; Modell-Runden mit der Attrappe bis fertig
+    (modell = eigene Attrappe, z. B. soll_faelle.attrappe)."""
     import befund_kette as BK  # noqa: PLC0415
     antworten = {}
     for _ in range(max_runden):
@@ -93,7 +94,7 @@ def runden(rechne, max_runden=8):
         if r is None or r.get("fertig"):
             return r
         for p in r["prompts"]:
-            antworten[p["id"]] = attrappe(p["prompt"])
+            antworten[p["id"]] = (modell or attrappe)(p["prompt"])
             if BK.schluessel(p["prompt"]) != p["id"]:
                 raise RuntimeError("Schlüssel")
     raise RuntimeError("zu viele Runden")
@@ -155,7 +156,7 @@ def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner):
     return f.pl.Kontext(**felder), a
 
 
-def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=False):
+def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=False, modell=None):
     """geruest (kaiscribe-geruest-n2): Diktat-Start mit unberührtem Normal-Gerüst im Feld (EXE-Modus GERUEST) →
     danach normalgeruest.abschluss wie RaKScribe (IB-Lab-Gerüst = ibl_bausteine.geruest + anmerkung_absetzen)."""
     import befund_kette as BK  # noqa: PLC0415
@@ -184,13 +185,14 @@ def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=Fa
                 if g is not None:
                     e = f.ibl.geruest(bs, list(a.leistungen or []), f.templates) if bs else None
                     ibl_text = f.ibl.anmerkung_absetzen(e.report) if e is not None else ""
-                    erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_text, diktat)
+                    kw = {"normal_intern": g.intern} if "normal_intern" in ng.abschluss.__code__.co_varnames else {}
+                    erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_text, diktat, **kw)
                     erg.cas_hinweise = list(erg.cas_hinweise or []) + list(gh)
         if offen:
             return {"fertig": False, "prompts": [{"id": k, "prompt": p} for k, p in offen.items()]}
         return {"fertig": True, "report": erg.report or "", "hinweise": list(erg.cas_hinweise or []),
                 "vorlagen": list(erg.vorlagen or []), "cas": cas, "leistungen": a.leistungen}
-    return runden(rechne)
+    return runden(rechne, modell=modell)
 
 
 def luecken(r, templates, cv):
@@ -227,6 +229,99 @@ def _lies(p):
             return json.load(fh)
     except (OSError, ValueError):
         return None
+
+
+# ───────────── Gerüst beim Öffnen (kaiscribe-uebung-geruest-fehlt-n1, Georg 12.12.2026: „rechts nur Ganzbein“) ─────────────
+_TITEL = re.compile(r"^##\s+(.+?)\s*$")
+
+
+def titel_liste(text):
+    """Untersuchungs-Titel eines Befundfelds (ohne Befund/Ergebnis/Rho-Teil)."""
+    out = []
+    for z in str(text or "").split("\n"):
+        m = _TITEL.match(z.strip())
+        if m and m.group(1).strip().rstrip(":").lower() not in ("befund", "ergebnis", "opportunistisches knochendichtescreening"):
+            out.append(m.group(1).strip())
+    return out
+
+
+def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
+    """Befundfeld beim Öffnen wie die EXE mit der Brücke HEUTE → {ansicht, text (maskiert), unters (Zahl der CAS-
+    Untersuchungen mit Vorlage, Normal-Gerüst aktiv)}. Vollansicht: soll_faelle.exe_ist (Auftrag über cas_auftrag.Kanal,
+    RaKScribe._normalgeruest_pruefen, sonst IB-Lab-Gerüst); Kompakt: kompakt.vorschlag (= geruest.Ks.fall, wie
+    RaKScribe._kp_vorschlag_bauen) – beide mit den frisch gerechneten Brücken-Leistungen."""
+    import geruest as G  # noqa: PLC0415
+    import soll_faelle as SF  # noqa: PLC0415
+    ansicht = ks.ansicht(kuerzel)
+    namen, geb = [x for x in r.get("namen") or [] if x], r.get("geb")
+    unters = 0
+    if ansicht == ks.kp.KOMPAKT:
+        g, _n = ks.fall(dict(r, leistungen=leist, ibl_liste=ibl), [kuerzel], ablage, rechner)
+        text = G.maskieren(g[kuerzel], namen, geb)["text"]
+    else:
+        ist = SF.exe_ist(f, {"leistungen": leist, "ibl": ibl, "kuerzel": kuerzel, "diktat": ""}) if ks.normal_an(kuerzel) \
+            else {"text": ""}
+        text = G.maskieren({"text": ist["text"]}, namen, geb)["text"]
+        if not ks.normal_an(kuerzel) or not text:
+            g, _n = ks.fall(dict(r, leistungen=leist, ibl_liste=ibl), [kuerzel], ablage, rechner)
+            text = G.maskieren(g[kuerzel], namen, geb)["text"]
+        with f._eingesetzt():
+            if "normalgeruest" in f.namen and ks.normal_an(kuerzel):
+                import normalgeruest as ng  # noqa: PLC0415
+                cas = f.cv.CasHinweis(leist, f.templates)
+                if ng.aktiv(cas, f.templates):
+                    unters = len(ng.untersuchungen(cas, f.templates))
+    return {"ansicht": ansicht, "text": text, "unters": unters}
+
+
+def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None, nur=None, ks=None):
+    """Gerüst beim Öffnen: Übung (geruest/<version>.json, genau das, was /api/fall ausliefert und der Browser zeigt) ≡ EXE
+    (oeffnen_soll) für JEDEN Fall × kp/rg; dazu Plausibilität „jede CAS-Leistung mit Vorlage hat ihren Abschnitt“.
+    → {faelle, gleich, abweichend: [], luecken: [], fehlt: []}."""
+    import befund_kette as BK  # noqa: PLC0415
+    import geruest as G  # noqa: PLC0415
+    import uebung_kern as K  # noqa: PLC0415
+    z = {"faelle": 0, "gleich": 0, "abweichend": [], "luecken": [], "fehlt": []}
+    datei = K.geruest_lesen(os.path.join(basis, "daten"), tag, version) if version else K.geruest_lesen(os.path.join(basis, "daten"), tag, None)
+    if not datei or (version and datei.get("version") != version):
+        z["fehlt"].append(f"geruest/{version or 'prog'}.json fehlt")
+        return z
+    f = BK.fassung(quelle)
+    ks = ks or G.Ks(quelle)
+    rechner = rechner or G.Neurechner(None)
+    with f._eingesetzt():
+        import sm_einfuegen as sm  # noqa: PLC0415
+    for r in roh.get("faelle") or []:
+        fid = str(r.get("id") or "")
+        if (nur and fid not in nur) or "db_leistungen" not in r:
+            continue
+        try:
+            leist = bruecke_leistungen(r.get("db_leistungen"))
+            ibl = [dict(x) for x in r["ibl_liste"]] if isinstance(r.get("ibl_liste"), list) else \
+                G.ibl_liste(sm, ablage or G.IBL_ABLAGE, str(r.get("nr") or ""), rechner)
+            for b in ibl:
+                if r.get("alter") is not None and "alter" not in b:
+                    b["alter"] = r.get("alter")
+            ibl = json.loads(json.dumps(ibl, ensure_ascii=False, default=lambda o: float(o) if hasattr(o, "as_tuple") else str(o)))
+        except Exception as ex:   # noqa: BLE001
+            z["abweichend"].append(f"{fid}: Eingaben ({type(ex).__name__})")
+            continue
+        for k in K.KUERZEL:
+            z["faelle"] += 1
+            ist = (((datei.get("faelle") or {}).get(fid) or {}).get(k) or {}).get("text") or ""
+            try:
+                soll = oeffnen_soll(f, ks, r, leist, ibl, k, ablage, rechner)
+            except Exception as ex:   # noqa: BLE001
+                z["abweichend"].append(f"{fid}/{k}: EXE-Weg {type(ex).__name__}")
+                continue
+            if soll["text"].strip() == ist.strip():
+                z["gleich"] += 1
+            else:
+                ts, ti = titel_liste(soll["text"]), titel_liste(ist)
+                z["abweichend"].append(f"{fid}/{k}: " + (f"Titel EXE {len(ts)} ≠ Übung {len(ti)}" if ts != ti else "Text"))
+            if soll["ansicht"] != "kompakt" and soll["unters"] and len(titel_liste(ist)) < soll["unters"]:
+                z["luecken"].append(f"{fid}/{k}: {soll['unters']} Untersuchung(en), Übung zeigt {len(titel_liste(ist))} Abschnitt(e)")
+    return z
 
 
 def tag_pruefen(basis, tag, quelle, version=None, ablage=None, rechner=None, nur=None):
@@ -360,7 +455,7 @@ def main():
         prog, quelle = ks_aus_paket(a.paket, td)
         sys.path.insert(0, prog)
         _SPIEGEL_ORDNER[0] = prog
-        for m in ("befund_kette", "uebung_dienst", "uebung_kern", "geruest", "spiegel"):
+        for m in ("befund_kette", "uebung_dienst", "uebung_kern", "geruest", "spiegel", "soll_faelle"):
             sys.modules.pop(m, None)
     # erst NACH dem Einsetzen des Pakets importieren (vor dem Einspielen liegt uebung_kern nur im Paket, nicht neben dem Gate)
     import uebung_kern as K  # noqa: PLC0415
@@ -368,7 +463,29 @@ def main():
     gesamt = {"tage": 0, "faelle": 0, "gleich": 0, "abweichend": 0, "luecken": 0, "alt": 0, "fehler": 0}
     ohne = {}
     rot = False
+    ks_oeffnen = None
     for tag in tage:
+        roh_tag = _lies(os.path.join(a.basis, "daten", tag, "roh.json"))
+        if roh_tag:                     # Gerüst beim Öffnen (Übung ≡ EXE) + jede Leistung mit Vorlage hat ihren Abschnitt
+            import geruest as G  # noqa: PLC0415
+            ks_oeffnen = ks_oeffnen or G.Ks(quelle)
+            ob = a.basis
+            if a.paket:                 # vor dem Einspielen: Übungs-Gerüst mit dem NEUEN Paket frisch rechnen (temp. Basis)
+                import shutil  # noqa: PLC0415
+                ob = tempfile.mkdtemp(prefix="paritaet_oeffnen_")
+                os.makedirs(os.path.join(ob, "daten", tag))
+                shutil.copy(os.path.join(a.basis, "daten", tag, "roh.json"), os.path.join(ob, "daten", tag, "roh.json"))
+                G.tag_rechnen(tag, ob, quelle, a.version)
+            zo = oeffnen_pruefen(ob, tag, quelle, a.version, roh_tag, ks=ks_oeffnen)
+            rot = rot or bool(zo["abweichend"] or zo["luecken"] or zo["fehlt"])
+            gesamt["oeffnen_faelle"] = gesamt.get("oeffnen_faelle", 0) + zo["faelle"]
+            gesamt["oeffnen_gleich"] = gesamt.get("oeffnen_gleich", 0) + zo["gleich"]
+            gesamt["oeffnen_abweichend"] = gesamt.get("oeffnen_abweichend", 0) + len(zo["abweichend"]) + len(zo["fehlt"])
+            gesamt["oeffnen_luecken"] = gesamt.get("oeffnen_luecken", 0) + len(zo["luecken"])
+            print(f"PARITAET OEFFNEN {tag} faelle={zo['faelle']} gleich={zo['gleich']} abweichend={len(zo['abweichend'])} "
+                  f"luecken={len(zo['luecken'])} fehlt={len(zo['fehlt'])}")
+            for x in (zo["fehlt"] + zo["abweichend"] + zo["luecken"])[:40]:
+                print(f"PARITAET   oeffnen: {x}")
         z = tag_pruefen(a.basis, tag, quelle, a.version)
         gesamt["tage"] += 1
         for k in ("faelle", "gleich"):
@@ -396,6 +513,16 @@ def main():
               f"fehler={len(zg['fehler'])}")
         for x in zg["abweichend"] + zg["fehler"]:
             print(f"PARITAET   geruest: {x}")
+    try:                                # Soll-Fälle je Regel (Georg 12.12.2026) mit der geprüften Fassung
+        import soll_faelle as SF  # noqa: PLC0415
+        if os.path.isfile(SF.SOLL):
+            es = SF.alle(quelle)
+            rot_s = [e["id"] for e in es if not e["ok"]]
+            rot = rot or bool(rot_s)
+            print(f"PARITAET SOLL faelle={len(es)} gruen={len(es) - len(rot_s)} rot={rot_s}")
+    except Exception as ex:   # noqa: BLE001
+        rot = True
+        print(f"PARITAET SOLL FEHLER {type(ex).__name__}: {str(ex)[:120]}")
     print("PARITAET OHNE_VORLAGE " + json.dumps(dict(sorted(ohne.items(), key=lambda kv: -kv[1])), ensure_ascii=False))
     print("PARITAET GESAMT " + json.dumps(gesamt) + (" ROT" if rot else " GRUEN") + (" (Lücken nur Hinweis)" if gesamt["luecken"] and not rot else ""))
     if a.json:

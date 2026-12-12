@@ -193,7 +193,8 @@ class Fassung:
             # IB-Lab-Gerüst), nicht diktierte Normalteile nach „nicht diktiert“/„Rest unauffällig“, Ergebnis (b)
             ng, _g, ibl_geruest = normal
             with self._eingesetzt():
-                erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_geruest, diktat)
+                kw = {"normal_intern": _g.intern} if "normal_intern" in ng.abschluss.__code__.co_varnames else {}
+                erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_geruest, diktat, **kw)
             if gh:
                 erg.cas_hinweise = list(erg.cas_hinweise or []) + list(gh)
         elif geruest and geruest.strip() and erg.report and not erg.fehler and not ohne_ki:

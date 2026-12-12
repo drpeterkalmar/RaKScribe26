@@ -188,7 +188,9 @@ class Ks:
         leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
         senf_d = senf_ohne_vara(roh.get("senf")) if isinstance(roh.get("senf"), dict) else None
         fertig = senf_d if (senf_d and str(senf_d.get("status") or "").strip().lower() == "fertig") else None
-        liste = ibl_liste(self.sm, ablage, str(roh.get("nr") or ""), rechner)
+        # roh["ibl_liste"]: Bausteine schon im Brücken-Format (Soll-Fälle/Gate) – der Spiegel schreibt das Feld nie
+        liste = [dict(x) for x in roh["ibl_liste"]] if isinstance(roh.get("ibl_liste"), list) else \
+            ibl_liste(self.sm, ablage, str(roh.get("nr") or ""), rechner)
         for d in liste:                                  # KOALA < 18 u. a.: Alter wie die Brücke
             if roh.get("alter") is not None and "alter" not in d:
                 d["alter"] = roh.get("alter")

@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+r"""Soll-Fälle je KaiScribe-Regel (kaiscribe-uebung-geruest-fehlt-n1, Georg 12.12.2026).
+
+Georg 12.12.2026: „Du solltest es immer vor der Freigabe vorher testen ob es so ist wie es sein soll. Erst dann die neue
+Version freigeben“ – „Das gilt auch für alle anderen Regeln!“
+
+tests/regel_register/soll_faelle.json: je Fall Eingabe (CAS-Leistungen im Brücken-Format, IB-Lab-Bausteine, Vorbefund,
+Diktat) + erwartetes Befundfeld WÖRTLICH. Jeder Fall läuft
+  - hier durch die EXE-Kette (wie RaKScribe.py mit Brücke: Auftrag über cas_auftrag.Kanal, Kontext wie
+    _pipeline_kontext, Gerüst beim Öffnen wie _normalgeruest_pruefen, nach dem Diktat normalgeruest.abschluss)
+  - und im Browser durch die Übung (tools/uebung/e2e_uebung_web.py --soll: Übungsdienst + Web-App, gerendertes Feld).
+Modell = deterministische Attrappe (paritaet.attrappe), in beiden Wegen gleich; die meisten Fälle brauchen gar keins.
+
+Regel ohne Soll-Fall = rot: jede Regel im Register braucht einen Fall, ausgenommen der eingefrorene Altbestand
+(tests/regel_register/soll_altbestand.json – darf nur schrumpfen, nie wachsen; Nachrüsten = Folgejob).
+
+  python3 tools/uebung/soll_faelle.py [--quelle source_code] [--bericht datei.md] [--json]
+Exit 0 = alle Fälle gleich Soll und jede Regel abgedeckt.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import re
+import tempfile
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HIER))
+sys.path.insert(0, HIER)
+SOLL = os.path.join(REPO, "tests", "regel_register", "soll_faelle.json")
+if not os.path.isfile(SOLL):          # Übungs-VM: vm_uebung legt die Soll-Fälle neben prog (prog\soll_faelle.json)
+    SOLL = os.path.join(HIER, "soll_faelle.json")
+ALT = os.path.join(REPO, "tests", "regel_register", "soll_altbestand.json")
+REGISTER = os.path.join(REPO, "tests", "regel_register", "regeln.json")
+
+
+def _lies(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def faelle_lesen(pfad=SOLL):
+    return _lies(pfad)["faelle"]
+
+
+def norm(t):
+    """Vergleich wörtlich bis auf Zeilenend-Leerzeichen und Leerzeilen am Rand."""
+    return "\n".join(z.rstrip() for z in str(t or "").replace("\r\n", "\n").split("\n")).strip("\n")
+
+
+def attrappe(prompt):
+    """Modell-Attrappe der Soll-Fälle (deterministisch, EXE und Browser gleich): Titel = <untersuchung>, Befund = die
+    diktierten Sätze (ohne „Region:“), Ergebnis = erster diktierter Satz."""
+    u = prompt.rsplit("<untersuchung>", 1)[1].split("</untersuchung>")[0].strip() if "<untersuchung>" in prompt else "Befund"
+    d = prompt.rsplit("<diktat>", 1)[1].split("</diktat>")[0] if "<diktat>" in prompt else ""
+    d = " ".join(d.split())
+    if ":" in d[:40]:
+        d = d.split(":", 1)[1].strip()
+    d = d or "Unauffälliger Befund."
+    erg = d.split(". ")[0].rstrip(".") + "."
+    return f"## {u}\n\n## Befund\n{d}\n\n## Ergebnis\n{erg}"
+
+
+def exe_ist(f, fall):
+    """Befundfeld der EXE-Kette für einen Soll-Fall → {text, hinweise}. f = befund_kette.Fassung (source_code)."""
+    import paritaet as P  # noqa: PLC0415
+    leist = [dict(x) for x in fall.get("leistungen") or []]
+    ibl = [dict(x) for x in fall.get("ibl") or []] or None
+    vb = fall.get("vorbefund")
+    kz = fall.get("kuerzel") or "rg"
+    diktat = fall.get("diktat") or ""
+    if fall.get("art") == "live":                   # RaKScribe._live_rechts = normalgeruest.live_stand (ohne Modell)
+        g = f.geruest_live(diktat, leist, ibl, vorbefund=vb, kuerzel=kz)
+        return {"text": (g or {}).get("text", ""), "hinweise": list((g or {}).get("hinweise") or [])}
+    if not diktat:                                  # beim Öffnen: RaKScribe._normalgeruest_pruefen (sonst IB-Lab-Gerüst)
+        with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
+            ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td)
+            text, hinweise = "", []
+            g = None
+            if "normalgeruest" in f.namen and ctx.cas is not None:
+                import normalgeruest as ng  # noqa: PLC0415
+                if ng.aktiv(ctx.cas, f.templates):
+                    bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
+                    g = ng.geruest(list(a.leistungen or []), f.templates, ctx, bs if ctx.ibl is not None else None)
+            if g is not None:
+                text, hinweise = g.text, list(g.hinweise)
+            elif a.ibl and f.ibl is not None:
+                bs = f.ibl.aus_liste([dict(x) for x in a.ibl])
+                e = f.ibl.geruest(bs, list(a.leistungen or []), f.templates) if any(f.ibl.hat_inhalt(b) for b in bs) else None
+                if e is not None:
+                    text = f.ibl.anmerkung_absetzen(e.report)
+        return {"text": text, "hinweise": hinweise}
+    r = P.ordi_befund(f, diktat, leist, ibl, vb, kz, geruest=bool(fall.get("geruest_im_feld", True)),
+                      modell=attrappe)
+    return {"text": r["report"], "hinweise": list(r["hinweise"])}
+
+
+def vergleichen(fall, ist):
+    """→ (grün?, Grund)."""
+    if norm(ist.get("text")) != norm(fall.get("soll")):
+        return False, "Befundfeld ≠ Soll"
+    hin = " | ".join(ist.get("hinweise") or [])
+    for h in fall.get("soll_hinweise") or []:
+        if h not in hin:
+            return False, f"Hinweis fehlt: {h}"
+    for h in fall.get("nicht_hinweise") or []:
+        if h in hin:
+            return False, f"Hinweis darf nicht: {h}"
+    return True, ""
+
+
+def abdeckung(faelle, register=REGISTER, alt=ALT):
+    """→ (ohne_fall: Regeln ohne Soll-Fall außerhalb des Altbestands, unbekannt: Fall-Regeln, die es nicht gibt,
+    altbestand: Zahl der Altbestand-Regeln weiterhin ohne Fall)."""
+    ids = [r["id"] for r in _lies(register)["regeln"]]
+    alt_ids = set(_lies(alt)["regeln"]) if os.path.isfile(alt) else set()
+    gedeckt = {r for fa in faelle for r in fa.get("regeln") or []}
+    ohne = [i for i in ids if i not in gedeckt and i not in alt_ids]
+    unbekannt = sorted(gedeckt - set(ids))
+    return ohne, unbekannt, sorted(i for i in alt_ids if i not in gedeckt and i in ids)
+
+
+def alle(quelle=None, pfad=SOLL):
+    import befund_kette as BK  # noqa: PLC0415
+    f = BK.fassung(quelle or os.path.join(REPO, "source_code"))
+    aus = []
+    for fall in faelle_lesen(pfad):
+        try:
+            ist = exe_ist(f, fall)
+            ok, grund = vergleichen(fall, ist)
+        except Exception as ex:   # noqa: BLE001
+            ist, ok, grund = {"text": "", "hinweise": []}, False, f"{type(ex).__name__}: {ex}"[:200]
+        aus.append({"id": fall["id"], "regeln": fall.get("regeln") or [], "ok": ok, "grund": grund, "ist": ist})
+    return aus
+
+
+SOLL_TAG = "20991212"
+
+
+def basis_bauen(ziel, quelle=None, faelle=None, tag=SOLL_TAG):
+    """Übungs-Basis aus den Soll-Fällen (Browser-Probe): daten/<tag>/roh.json, anonym.json, haus.json + geruest/prog.json
+    und kette.json über geruest.tag_rechnen (derselbe Weg wie auf der VM). → {Soll-id: RH-Kennung}."""
+    import geruest as G  # noqa: PLC0415
+    faelle = faelle if faelle is not None else faelle_lesen()
+    d = os.path.join(ziel, "daten", tag)
+    os.makedirs(d, exist_ok=True)
+    roh, anon, haus, ids = [], [], [], {}
+    for i, fa in enumerate(faelle, 1):
+        fid = f"RH{i}"
+        ids[fa["id"]] = fid
+        leist = [dict(x) for x in fa.get("leistungen") or []]
+        nr = f"{tag}{i:03d}"
+        roh.append({"id": fid, "nr": nr, "kuerzel": fa.get("kuerzel") or "rg", "alter": 60, "namen": [], "geb": None,
+                    "leistungen": leist, "ibl_liste": [dict(x) for x in fa.get("ibl") or []], "senf": None})
+        karte = {"id": fid, "kuerzel": fa.get("kuerzel") or "rg", "zeit": f"08:{i:02d}",
+                 "untersuchungen": [str(x.get("text") or "") for x in leist], "leistungen":
+                 [{k: x.get(k) for k in ("kurz", "text", "modalitaet", "seite", "vorlage")} for x in leist],
+                 "alter": 60, "geschlecht": "w", "ibl": [], "senf": None, "loesung": "Soll-Fall " + fa["id"],
+                 "vorbefund": fa.get("vorbefund"), "hinweise": []}
+        anon.append(karte)
+        haus.append(dict(karte, nr=nr, vorbefund=fa.get("vorbefund")))
+    for name, liste in (("roh", roh), ("anonym", anon), ("haus", haus)):
+        with open(os.path.join(d, name + ".json"), "w", encoding="utf-8") as fh:
+            json.dump({"tag": tag, "variante": name, "faelle": liste}, fh, ensure_ascii=False)
+    G.tag_rechnen(tag, ziel, quelle or os.path.join(REPO, "source_code"))
+    return ids
+
+
+def bericht_md(faelle, erg_exe, erg_browser=None):
+    """Markdown je Regel: Fall, Soll, Ist EXE, Ist Übung (Browser) wörtlich, grün/rot."""
+    br = {e["id"]: e for e in (erg_browser or [])}
+    ex = {e["id"]: e for e in erg_exe}
+    z = []
+    for fa in faelle:
+        e, b = ex.get(fa["id"]) or {}, br.get(fa["id"])
+        gruen = e.get("ok") and (b is None or b.get("ok"))
+        z.append(f"### {fa['id']} – {'🟢 grün' if gruen else '🔴 rot'}")
+        z.append(f"Regeln: {', '.join(fa.get('regeln') or [])} · Herkunft: {fa.get('herkunft', '-')}"
+                 + (f" · Diktat: „{fa['diktat']}“" if fa.get("diktat") else " · beim Öffnen"))
+        z.append("\nSoll:\n```\n" + norm(fa.get("soll")) + "\n```")
+        if not e.get("ok"):
+            z.append(f"Ist EXE-Kette ({e.get('grund')}):\n```\n" + norm((e.get("ist") or {}).get("text")) + "\n```")
+        else:
+            z.append("Ist EXE-Kette: = Soll")
+        if b is not None:
+            if b.get("ok"):
+                z.append("Ist Übung (Browser, gerendert): = Soll")
+            else:
+                z.append(f"Ist Übung (Browser, {b.get('grund')}):\n```\n" + norm(b.get("text")) + "\n```")
+        z.append("")
+    return "\n".join(z)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--quelle", default=None)
+    ap.add_argument("--bericht", default=None)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    faelle = faelle_lesen()
+    erg = alle(a.quelle)
+    rot = False
+    for e in erg:
+        print(("✅ " if e["ok"] else "❌ ") + f"SOLL {e['id']} [{', '.join(e['regeln'])}]" + ("" if e["ok"] else f"  {e['grund']}"))
+        if not e["ok"]:
+            rot = True
+            print("   IST>>>\n" + norm(e["ist"]["text"]) + "\n   <<<IST")
+    ohne, unbekannt, alt = abdeckung(faelle)
+    print(f"{'✅' if not ohne else '❌'} SOLL Abdeckung: Regeln ohne Soll-Fall (außer Altbestand) = {len(ohne)} {ohne[:20]}")
+    print(f"{'✅' if not unbekannt else '❌'} SOLL Fälle nennen nur bekannte Regeln {unbekannt}")
+    print(f"ℹ️  SOLL Altbestand ohne Soll-Fall (Nachrüsten = Folgejob): {len(alt)}")
+    rot = rot or bool(ohne) or bool(unbekannt)
+    if a.bericht:
+        with open(a.bericht, "w", encoding="utf-8") as fh:
+            fh.write(bericht_md(faelle, erg))
+    if a.json:
+        print(json.dumps({"faelle": len(erg), "gruen": sum(e["ok"] for e in erg), "ohne_fall": ohne}, ensure_ascii=False))
+    print(f"SOLL GESAMT faelle={len(erg)} gruen={sum(e['ok'] for e in erg)} " + ("ROT" if rot else "GRUEN"))
+    sys.exit(1 if rot else 0)
+
+
+if __name__ == "__main__":
+    main()

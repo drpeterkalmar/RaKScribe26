@@ -114,6 +114,9 @@ def has_pathology(text):
 
 # ── Seite in der Bypass-Überschrift ──────────────────────────────────────────
 _SEITE_IN_TITEL = re.compile(r"(?<!\w)(rechts|links|beidseits|bds\.?)(?!\w)", re.I)
+# kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall Phlebo bds., 12.12.2026): „… beider Beine“ / „… des rechten Beins“ trägt die
+# Seite schon im Namen → kein „beidseits“/„rechts“ dahinter („Pressphlebographie beider Beine beidseits“)
+_SEITE_ADJ_IN_TITEL = re.compile(r"(?<!\w)(?:beider|(?:des|der) (?:rechten|linken))(?!\w)", re.I)
 
 
 def diktierte_seite(raw):
@@ -143,7 +146,7 @@ def ergebnis_mit_seite(ergebnis, raw):
 def titel_mit_seite(titel, raw):
     """'Kniegelenk in 2 Ebenen' + Diktat 'Knie links unauffällig' → 'Kniegelenk links in 2 Ebenen'."""
     seite = diktierte_seite(raw)
-    if not seite or not titel or _SEITE_IN_TITEL.search(titel):
+    if not seite or not titel or _SEITE_IN_TITEL.search(titel) or _SEITE_ADJ_IN_TITEL.search(titel):
         return titel
     m = re.search(r"\s+in\s+(?:\d|zwei|einer|drei)\b", titel, re.I)
     if m:

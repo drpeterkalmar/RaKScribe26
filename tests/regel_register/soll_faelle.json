@@ -1,0 +1,691 @@
+{
+ "_doc": "Soll-Fälle je KaiScribe-Regel (kaiscribe-uebung-geruest-fehlt-n1, Georg 12.12.2026: „immer vor der Freigabe testen ob es so ist wie es sein soll … Das gilt auch für alle anderen Regeln!“). Je Fall Eingabe (CAS-Leistungen im Brücken-Format, IB-Lab-Bausteine, Vorbefund, Diktat) + Befundfeld WÖRTLICH (soll). Läuft vor jeder Freigabe in der EXE-Kette (tools/uebung/soll_faelle.py) und in der Übung im Browser (tools/uebung/e2e_uebung_web.py --soll). Diktat-Fälle: Modell = Attrappe (soll_faelle.attrappe: Befund = diktierte Sätze) – geprüft wird, was KaiScribe um das Diktat baut (Titel, Reihenfolge, Normaltext, Ergebnis (b), IB Lab, Datum, Prüfzeilen), nicht der KI-Wortlaut. Soll von Hand geprüft – nie blind aus dem Ist übernehmen. Neue Regel im Register = neuer Fall hier (sonst Gate rot).",
+ "faelle": [
+  {
+   "id": "RH57-OEFFNEN",
+   "herkunft": "Übung Tag 09.12., RH57 (Georg 12.12.: „rechts nur Ganzbein“)",
+   "regeln": [
+    "georg-geruest-vor-diktat",
+    "geruest-neuer-teil-cas-reihenfolge",
+    "ibl-seite-beleg",
+    "uebung-paritaet-gate",
+    "uebung-ueberschriften-fett"
+   ],
+   "georg_fall": true,
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "nicht_hinweise": [
+    "Seite weder"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Regelrechte Darstellung des Kniegelenkes rechts.\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "RH57-KNIE-DIKTIERT",
+   "herkunft": "Übung Tag 09.12., RH57 (Georg 11.12.: Knie unter Ganzbein)",
+   "regeln": [
+    "uebung-geruest-neuer-befund",
+    "geruest-neuer-teil-cas-reihenfolge",
+    "leitsatz-arzt-diktiert-nur-saetze"
+   ],
+   "georg_fall": true,
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "diktat": "Kniegelenk: Kleiner Gelenkerguss.",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nKleiner Gelenkerguss.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Kleiner Gelenkerguss.\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "GA-ALLES-UNAUFFAELLIG",
+   "herkunft": "Abnahme GA (Georg 11.12.)",
+   "regeln": [
+    "georg-befehl-alles-unauffaellig",
+    "georg-ergebnis-b"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "diktat": "Alles unauffällig.",
+   "nicht_hinweise": [
+    "bitte prüfen"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\n\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Schultergelenk rechts in 2 Ebenen\n\n## Befund\n\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\n\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\n\nNormale Weichteile.\n\n## Ergebnis\n1. Regelrechte Darstellung des Kniegelenkes rechts.\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n3. Regelrechte Darstellung des Schultergelenkes rechts.\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "GR-REST-UNAUFFAELLIG",
+   "herkunft": "Abnahme GR (Georg 11.12.)",
+   "regeln": [
+    "georg-befehl-rest-unauffaellig"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "diktat": "Schulter: geringgradige Omarthrose. Rest unauffällig.",
+   "nicht_hinweise": [
+    "bestellt, aber nicht diktiert"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\n\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nGeringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\n\n## Ergebnis\n1. Regelrechte Darstellung des Kniegelenkes rechts.\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n3. Geringgradige Omarthrose (Arthrose Grad 2 nach Kellgren & Lawrence).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "GN-NICHT-DURCHGEFUEHRT",
+   "herkunft": "Abnahme GN (Georg 11.12.)",
+   "regeln": [
+    "georg-befehl-nicht-durchgefuehrt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "diktat": "Schulter nicht durchgeführt. Alles unauffällig.",
+   "soll_hinweise": [
+    "nicht durchgeführt – Abschnitt entfällt"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\n\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Regelrechte Darstellung des Kniegelenkes rechts.\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "KI-WIDERSPRICHT",
+   "herkunft": "Georg 11.12. (LAMA Varus + alles unauffällig)",
+   "regeln": [
+    "georg-ki-widerspricht-unauffaellig"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Varusfehlstellung rechts (HKA 4,6°, MAD 7,0 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "diktat": "Alles unauffällig.",
+   "soll_hinweise": [
+    "LAMA: Varusfehlstellung rechts (HKA 4,6°, MAD 7,0 mm) – bitte prüfen"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\n\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Regelrechte Darstellung des Kniegelenkes rechts.\n2. Varusfehlstellung rechts (HKA 4,6°, MAD 7,0 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "LIVE-CHECK",
+   "herkunft": "Georg 11.12. 18:21 (rechts live)",
+   "regeln": [
+    "georg-live-check"
+   ],
+   "art": "live",
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "diktat": "Kniegelenk: Kleiner Gelenkerguss.",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Kleiner Gelenkerguss.\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "RH46-PHLEBO-BDS",
+   "herkunft": "Übung Tag 09.12., RH46 (Georg 11.12.)",
+   "regeln": [
+    "phlebo-vorlage-cas",
+    "phlebo-km-standard"
+   ],
+   "georg_fall": true,
+   "leistungen": [
+    {
+     "kurz": "phlebo2",
+     "text": "Phlebographie bds.",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": null,
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Aszendierende Pressphlebographie beider Beine\n\n## Befund\nAnlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel je Bein. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml je Bein über das oberflächliche Venensystem.\nRechts: Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar.\nLinks: Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar.\n\n## Ergebnis\n1. Unauffälliger Befund rechts.\n2. Unauffälliger Befund links."
+  },
+  {
+   "id": "RH9-SCHULTER",
+   "herkunft": "Übung Tag 04.12., RH9 (Georg: „2 Ebenen“, Standardtext Schulter)",
+   "regeln": [
+    "schulter-humeruskopf"
+   ],
+   "georg_fall": true,
+   "leistungen": [
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Schulter rechts: Kleine Zyste im Humeruskopf.",
+   "kuerzel": "rg",
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nKleine Zyste im Humeruskopf.\n\n## Ergebnis\nKleine Zyste im Humeruskopf."
+  },
+  {
+   "id": "RH9-SCHULTER-OEFFNEN",
+   "herkunft": "Übung Tag 04.12., RH9",
+   "regeln": [
+    "georg-geruest-vor-diktat"
+   ],
+   "georg_fall": true,
+   "leistungen": [
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Schultergelenkes rechts."
+  },
+  {
+   "id": "HWS-FUNKTION",
+   "herkunft": "3.35.8 Funktionsaufnahmen (Georg 04.12.)",
+   "regeln": [
+    "lernen-w47-hws-titel"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hwsf",
+     "text": "HWS Funktionsaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Funktionsaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\n\n## Ergebnis\n1. Regelrechte Darstellung der HWS.\n2. Regelrechte Darstellung der HWS. Kein Hinweis auf eine segmentale Instabilität."
+  },
+  {
+   "id": "HWS-DIKTAT-KURZ",
+   "herkunft": "Peter 10.12. (HWS-Titel Langform)",
+   "regeln": [
+    "lernen-w47-hws-titel"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "HWS unauffällig.",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\n\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\n\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS."
+  },
+  {
+   "id": "BLD-LAENGER",
+   "herkunft": "Georg 10.12. („+ heißt länger“)",
+   "regeln": [
+    "ibl-bld-laenger"
+   ],
+   "leistungen": [
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts",
+      "links"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Beinlängendifferenz von 11 mm, rechts länger.",
+      "Beidseits regelrechte Beinachse (rechts HKA 0,4°, MAD −2,0 mm; links HKA 0,7°, MAD 3,1 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Beinlängendifferenz von 11 mm, rechts länger.\n2. Beidseits regelrechte Beinachse (rechts HKA 0,4°, MAD −2,0 mm; links HKA 0,7°, MAD 3,1 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "RH1-VU-DATUM",
+   "herkunft": "Übung Tag 09.12., RH1 (3.35.9)",
+   "regeln": [
+    "vorbefund-datum"
+   ],
+   "georg_fall": true,
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": {
+    "datum": "2023-12-05",
+    "kurz": "hws",
+    "text": "HWS: Osteochondrose C5/6."
+   },
+   "diktat": "HWS: Unverändert zur Voruntersuchung Osteochondrose C5/6.",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nUnverändert zur Voruntersuchung vom 05.12.2023 Osteochondrose C5/6.\n\n## Ergebnis\nUnverändert zur Voruntersuchung vom 05.12.2023 Osteochondrose C5/6."
+  },
+  {
+   "id": "RH1-MAMMO-VORBEFUND",
+   "herkunft": "Übung Tag 09.12., RH1 (3.35.9, Mammo aus Vorbefund)",
+   "regeln": [
+    "vorbefund-mammo-uebernahme",
+    "mammo-sono-im-befund"
+   ],
+   "georg_fall": true,
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "diktat": "Mammographie und Sonographie unverändert. Sonographie rechts bei 10 Uhr neue einfache Zyste 6 mm. BI-RADS 2.",
+   "nicht_hinweise": [
+    "Mammasonographie beidseits bestellt"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Mammographie beidseits\n\n## Befund\nMammographie und Sonographie unverändert. Sonographie rechts bei 10 Uhr neue einfache Zyste 6 mm. BI-RADS 2.\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\n1. Mammographie und Sonographie unverändert.\n2. Bei 10 Uhr neue einfache Zyste 6 mm rechts.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert."
+  },
+  {
+   "id": "SCHULTER-SONO-NICHT-DIKTIERT",
+   "herkunft": "CAS gleiche Region andere Art (11.12.)",
+   "regeln": [
+    "cas-andere-art-nicht-diktiert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "soschr",
+     "text": "Sonographie Schulter re.",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Schulter rechts: Kleine Zyste im Humeruskopf.",
+   "geruest_im_feld": false,
+   "soll_hinweise": [
+    "bestellt, aber nicht diktiert"
+   ],
+   "kuerzel": "rg",
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nKleine Zyste im Humeruskopf.\n\n## Ergebnis\nKleine Zyste im Humeruskopf."
+  }
+ ]
+}

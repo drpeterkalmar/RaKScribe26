@@ -55,7 +55,7 @@ import uebung_kern as K  # noqa: E402
 E = 'C:\\RaK\\einrichtung\\uebung'
 B = 'C:\\RaK\\kaiscribe_uebung'
 PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js', 'geruest.py', 'befund_kette.py',
-        'paritaet.py']
+        'paritaet.py', 'soll_faelle.py']
 URL = 'https://dexa.taild969f0.ts.net:8555/'
 VW_NAME = 'KaiScribe-Übung {}'
 VW_NACHBAR = 'DEXA-VM rakauto (Automaten-Konto)'
@@ -109,6 +109,7 @@ def paket(t):
         for n in PROG:
             zf.write(os.path.join(HIER, n), 'prog/' + n)
         zf.write(os.path.join(REPO, 'source_code', 'ki_maske.py'), 'prog/ki_maske.py')
+        zf.write(os.path.join(REPO, 'tests', 'regel_register', 'soll_faelle.json'), 'prog/soll_faelle.json')   # Gate: Soll-Fälle
         for p, n in ks_dateien(REPO):                   # Gerüst wie in der Ordi: KaiScribe-Code der eingespielten Fassung
             zf.write(p, 'prog/ks/' + n)
         for d, _s, fs in os.walk(web):
