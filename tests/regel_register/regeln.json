@@ -2914,6 +2914,26 @@
      "def nb_ziel_setzen(self, kuerzel, ziel):"
     ]
    }
+  },
+  {
+   "id": "exe-befund-aus-text-geruest",
+   "titel": "EXE + Übung: „Befund aus Text“/INS mit getipptem Text bei unberührtem Gerüst im Befundfeld rechnet im Gerüst-Modus wie eine Aufnahme (ein Ergebnis 1./2./3., Gerüst-Teile mit Normaltext/LAMA bleiben) – nicht als neuer Befund mit je Abschnitt einem Ergebnis",
+   "quelle": "Abnahme KL am 451898 (12.12.2026, kaiscribe-uebung-geruest-fehlt-n2): Knie-Gonarthrose + Ganzbein mit LAMA über getippten Text + INS → zwei „## Ergebnis“; Georg 12.12.2026: „Erst testen, dann freigeben“ (kaiscribe-uebung-geruest-fehlt-n3)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/RaKScribe.py": [
+     "geruest = self._feld_ist_geruest()",
+     "self._einbau = _bf.GERUEST if geruest else _bf.NEU"
+    ],
+    "web_app/src/App.tsx": [
+     "if (kontrolle && rechts.trim() && !geruest) {"
+    ],
+    "tests/offline/test_geruest_ibl_ui.py": [
+     "getippter Text bei unberührtem Gerüst → Gerüst-Modus"
+    ]
+   },
+   "notiz": "Ursache: _nur_geruest() verlangt ein leeres Diktat-Feld; beim getippten Text steht dort der Text → Einbau NEU. Jetzt _feld_ist_geruest() (nur das Befundfeld)."
   }
  ]
 }

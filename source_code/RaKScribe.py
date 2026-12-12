@@ -3744,7 +3744,11 @@ class RaKScribeApp(ctk.CTk):
             self.refresh_key_state()
             return "break"
         rechts = self.result_text.get("1.0", "end-1c")
-        if kontrolle and rechts.strip() and self._job.vorschau("ins") is not None and not self._nur_geruest():
+        # kaiscribe-uebung-geruest-fehlt-n3 (Abnahme KL 12.12.2026): steht rechts noch das unberührte Gerüst, gilt auch
+        # beim getippten Text (Diktat-Feld links gefüllt) der Gerüst-Modus wie nach einer Aufnahme – ein Ergebnis, nicht
+        # je Abschnitt eines (= Übung nurGeruest(…, diktat='')).
+        geruest = self._feld_ist_geruest()
+        if kontrolle and rechts.strip() and self._job.vorschau("ins") is not None and not geruest:
             # 3.19.16 (Peter 20.11.2026): SpeechMike-INS ohne neue Aufnahme baut einen stehenden Befund nicht still neu
             # (zweimal INS gedrückt → neuer Titel). Neu nur, wenn das Diktat links seit diesem Befund geändert wurde
             # und rechts nichts von Hand dazukam; sonst Hinweis auf Restructure bzw. F1 Neu.
@@ -3759,7 +3763,8 @@ class RaKScribeApp(ctk.CTk):
             return "break"
         gen = self._job.gen
         self._vor_lauf = rechts      # 3.19.16: Strg+Z holt den Befund davor zurück
-        self._einbau = _bf.GERUEST if self._nur_geruest() else _bf.NEU
+        self._einbau = _bf.GERUEST if geruest else _bf.NEU
+        log(f"[BEFUNDFELD] Befund aus Text: Einbau {self._einbau}.")
         # v3.8.0 SpeechMike-INS: Ergebnis nur anzeigen (EOL schickt weiter); bei „Nur Text“ der korrigierte Text
         self._kontroll_gen = gen if kontrolle else None
         self._befund_wartet = self._gesendet = False
@@ -4806,12 +4811,18 @@ class RaKScribeApp(ctk.CTk):
     # auf Diktieren klicke“): Gerüst vor dem ersten Wort, auffällige Werte markiert, Nachzügler bis EOL sichtbar eingefügt.
     def _nur_geruest(self):
         """Steht im Befund-Feld genau das unberührte IB-Lab-Gerüst (und kein Diktat)?"""
+        try:
+            return self._feld_ist_geruest() and not self.transcript_text.get("1.0", "end-1c").strip()
+        except Exception:
+            return False
+
+    def _feld_ist_geruest(self):
+        """Steht im Befund-Feld genau das unberührte Gerüst (Diktat-Feld links egal, z. B. getippter Text vor INS)?"""
         g = getattr(self, "_ibl_geruest_text", None)
         if not g:
             return False
         try:
-            return (self.result_text.get("1.0", "end-1c").strip() == g.strip()
-                    and not self.transcript_text.get("1.0", "end-1c").strip())
+            return self.result_text.get("1.0", "end-1c").strip() == g.strip()
         except Exception:
             return False
 

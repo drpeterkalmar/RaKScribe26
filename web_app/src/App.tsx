@@ -1182,7 +1182,11 @@ export default function App() {
       return;
     }
     const rechts = structuredReportRef.current;
-    if (kontrolle && rechts.trim()) {
+    // kaiscribe-uebung-geruest-fehlt-n1/n3 (Soll-Fall RH57, Abnahme KL 12.12.2026) = RaKScribe.befund_aus_text
+    // (_feld_ist_geruest): steht rechts noch das unberührte Gerüst, gilt auch beim getippten Text der Gerüst-Modus
+    // (neuer Befund, Gerüst-Teile, Ergebnis (b)) – auch bei INS ohne den „geänderter Befund“-Riegel
+    const geruest = !!UEBUNG_BASIS && nurGeruest(ueFallRef.current, rechts, '', false);
+    if (kontrolle && rechts.trim() && !geruest) {
       // 3.19.16 (Sync: RaKScribe.py befund_aus_text): SpeechMike-INS ohne neue Aufnahme baut einen stehenden Befund
       // nicht still neu — nur, wenn links seit diesem Befund geändert wurde und rechts nichts von Hand dazukam
       if (standKsRef.current === null || rechts.trim() !== standKsRef.current.trim()) {
@@ -1193,9 +1197,6 @@ export default function App() {
     }
     const lauf = laeufeRef.current.neu();
     einfuegeZielRef.current = null;
-    // kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall RH57, Georg 12.12.2026) = RaKScribe.befund_aus_text: steht rechts noch
-    // das unberührte Gerüst, gilt auch beim getippten Text der Gerüst-Modus (neuer Befund, Gerüst-Teile, Ergebnis (b))
-    const geruest = !!UEBUNG_BASIS && nurGeruest(ueFallRef.current, rechts, '', false);
     geruestLaufRef.current = geruest ? rechts : '';
     einbauRef.current = geruest ? 'geruest' : 'neu';
     vorLaufRef.current = rechts;

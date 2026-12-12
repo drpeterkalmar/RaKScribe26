@@ -117,6 +117,58 @@
    "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nKleiner Gelenkerguss.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Kleiner Gelenkerguss.\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
   },
   {
+   "id": "KL-KNIE-GETIPPT-INS",
+   "herkunft": "Abnahme KL 12.12.2026 (getippter Text + INS, Knie-Gonarthrose + Ganzbein mit LAMA; Browser: „Befund aus Text“)",
+   "regeln": [
+    "exe-befund-aus-text-geruest"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "diktat": "Kniegelenk: Geringgradige laterale und mäßige mediale Gonarthrose. Zentrierte Lage der Patella.",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nLateral mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Zentrierte Lage der Patella.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Geringgradige laterale und mäßige mediale Gonarthrose (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
    "id": "GA-ALLES-UNAUFFAELLIG",
    "herkunft": "Abnahme GA (Georg 11.12.)",
    "regeln": [

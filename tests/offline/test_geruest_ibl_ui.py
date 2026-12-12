@@ -4,8 +4,8 @@ Georg 12.12.2026 (Übung RH57, „rechts wieder nur Ganzbein“) im echten EXE-A
 Ganzbein, der IB-Lab-LAMA-Baustein kommt über die Brücken-Datei cas_ibl_<id>.json → Gerüst mit LAMA-Ergebnis; dann
 Aufnahme (SpeechMike/F10) „Kniegelenk: …“ → Gerüst-Modus, EIN Ergebnis (1./2./3.), Ganzbein behält seinen Normaltext
 (normalgeruest.ibl_teile_aus_normal, 3.35.14), LAMA-Satz bleibt, Knie vor Ganzbein.
-Dazu (Stand 3.35.14, bekannt – Folgejob): „Befund aus Text“/INS mit getipptem Text bei unberührtem Gerüst rechnet in der
-EXE als NEUER Befund (je Abschnitt ein Ergebnis) – so lief die Abnahme KL am 12.12.; die Übung rechnet dort im Gerüst-Modus.
+Dazu (kaiscribe-uebung-geruest-fehlt-n3, Abnahme KL 12.12.): „Befund aus Text“/INS mit getipptem Text bei unberührtem
+Gerüst rechnet wie die Aufnahme und die Übung im Gerüst-Modus (bis 3.35.14: neuer Befund, je Abschnitt ein Ergebnis).
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_geruest_ibl_ui.py"""
 import json
 import os
@@ -158,10 +158,10 @@ FALL = [x for x in (F["faelle"] if isinstance(F, dict) else F) if x["id"] == "RH
 ZWEI = [dict(x, ziffer=x.get("ziffer") or i + 1) for i, x in enumerate(FALL["leistungen"])]
 
 
-def geoeffnet(aid):
+def geoeffnet(aid, nr="20261212027"):
     app = neue_app()
-    oeffnen(app, "20261212027", aid, ZWEI)
-    datei(f"cas_ibl_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": "20261212027", "bausteine": FALL["ibl"],
+    oeffnen(app, nr, aid, ZWEI)
+    datei(f"cas_ibl_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "bausteine": FALL["ibl"],
                                   "zeit": time.time()})
     app._cas_einmal()
     S.pump(app, lambda: False, 0.5)
@@ -192,16 +192,24 @@ check("2: EIN Ergebnis, Gonarthrose 1./2., LAMA-Beinachse 3.", t2.count("## Erge
       "Gonarthrose" in erg and "3. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm)." in erg, erg[:400])
 check("2: Anmerkung (Traglinie) bleibt unter dem Ergebnis", "Traglinie des Ganzbeines" in erg, erg[-200:])
 
-# ─────────── 3. Stand 3.35.14: getippter Text + INS (Abnahme text_ins) = neuer Befund (Folgejob, nur festhalten) ───────────
-app = geoeffnet("k2")
-app.transcript_text.delete("1.0", "end")
-app.transcript_text.insert("1.0", DIKTAT[0])
-app.befund_aus_text(kontrolle=True)
-einbau = app._einbau
-bis_ruhe(app)
-t3 = app.result_text.text
-print(f"INFO 3: getippter Text + INS → Einbau {einbau}, Titel {titel(t3)}, Ergebnis-Abschnitte {t3.count('## Ergebnis')} "
-      "(Übung: Gerüst-Modus; Angleichen = Folgejob)")
+# ─────────── 3. getippter Text + INS (Abnahme text_ins, KL 12.12.) = Gerüst-Modus wie die Aufnahme (n3) ───────────
+for kontrolle in (True, False):
+    app = geoeffnet(f"k3{int(kontrolle)}", f"2026121203{int(kontrolle)}")
+    app.transcript_text.delete("1.0", "end")
+    app.transcript_text.insert("1.0", DIKTAT[0])
+    app.befund_aus_text(kontrolle=kontrolle)
+    einbau = app._einbau
+    bis_ruhe(app)
+    t3 = app.result_text.text
+    wie = "INS" if kontrolle else "Knopf"
+    erg3 = t3.rsplit("## Ergebnis", 1)[-1]
+    gb3 = t3.split("## Ganzbeinaufnahme im Stand", 1)[-1].split("## Ergebnis")[0]
+    check(f"3 ({wie}): getippter Text bei unberührtem Gerüst → Gerüst-Modus", einbau == mod._bf.GERUEST, einbau)
+    check(f"3 ({wie}): Knie vor Ganzbein, EIN Ergebnis 1./2./3. (LAMA)",
+          titel(t3) == ["Kniegelenk rechts in 2 Ebenen mit Patella axial", "Ganzbeinaufnahme im Stand"]
+          and t3.count("## Ergebnis") == 1 and "1. Geringgradige laterale Gonarthrose" in erg3
+          and "3. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm)." in erg3, t3)
+    check(f"3 ({wie}): Ganzbein behält den Normaltext", "Unauffälliger Weichteilmantel" in gb3, gb3[:300])
 
 print(f"\nFEHLER: {fails}")
 sys.exit(1 if fails else 0)

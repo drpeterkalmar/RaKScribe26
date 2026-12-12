@@ -1,0 +1,56 @@
+{
+ "_doc": "KaiScribe „Nur Befund“ (kaiscribe-grundgeruest-bau-a, Georg Riegler 12.12.2026): Sprachbefehle, Kurzbefehl-Leiste und Kopplung Beschreibung↔Ergebnis – EINE Stelle, leicht änderbar. Gilt für die Kürzel in config.ini NUR_BEFUND (Standard rg; kp unverändert). Befehle nur als eigener Satz (Muster gegen den ganzen Satz, klein, ohne Schlusspunkt). Regel-Register: tests/regel_register/regeln.json (nur-befund-*), Soll-Fälle: tests/regel_register/soll_faelle.json (NB-*). Muster = Python-re (re.I).",
+ "kuerzel_standard": ["rg"],
+ "befehle": {
+  "notiz": "^(?:notiz|notitz|notis|nottiz)(?:\\s+(?:an|für|fuer)\\s+(?:das\\s+|die\\s+)?(?:sekretariat|schreibkraft|schreibkräfte|damen|schreibraum))?\\s*(?:[:,]|doppelpunkt)?\\s*(?P<text>.+)$",
+  "korrigiere": "^(?:korrigiere|korrigier|korrigieren|korrektur)\\s*:?\\s+(?P<neu>.+?)\\s+(?:statt|anstatt|anstelle\\s+von|an\\s+stelle\\s+von|anstelle)\\s+(?P<alt>.+)$",
+  "statt": "^(?:korrigiere\\s+|korrigier\\s+)?(?:statt|anstatt)\\s+(?P<roh>.+)$",
+  "ersetze": "^(?:ersetze|ersetz|ersetzen)\\s+(?P<alt>.+?)\\s+(?:durch|mit)\\s+(?P<neu>.+)$",
+  "streiche_letzten": "^(?:streiche|streich|streichen|lösche|lösch|loesche|entferne)\\s+(?:den\\s+|der\\s+)?letzten?\\s+satz$",
+  "streiche_wort": "^(?:streiche|streich|streichen|lösche|lösch|loesche|entferne)\\s+(?:den\\s+satz\\s+(?:mit|über|ueber)\\s+(?:der\\s+|dem\\s+|den\\s+|die\\s+|das\\s+)?(?P<wort1>.+)|(?:den\\s+|die\\s+|das\\s+)?(?P<wort2>.+?)[\\s-]?satz)$",
+  "rueckgaengig": "^(?:rückgängig|rueckgaengig|rückgängig\\s+machen|mach(?:e)?\\s+(?:das\\s+)?rückgängig|letzten\\s+schritt\\s+rückgängig(?:\\s+machen)?)$",
+  "seite": "^(?:seite|seitenangabe|die\\s+seite\\s+ist)\\s+(?P<seite>links|rechts)$",
+  "seite_wechseln": "^(?:seite\\s+wechseln|seite\\s+tauschen|seitenwechsel|andere\\s+seite)$",
+  "zur_korrektur": "^(?:zur|zu\\s+r|zu)\\s+korrektur(?:\\s+(?:bitte|geben|senden|schicken))?$",
+  "direkt_vidieren": "^(?:direkt\\s+(?:vidieren|vidiert|fidieren|widieren|zum\\s+vidieren|in\\s+die\\s+vidierliste)|vidierliste)$",
+  "fertig": "^(?:fertig|befund\\s+fertig|ende\\s+des\\s+befundes)$",
+  "ergebnis_kopf": "^(?:im\\s+)?(?:ergebnis|zusammenfassend|beurteilung)\\s*(?::|doppelpunkt|,)?\\s+(?P<rest>.+)$"
+ },
+ "leiste": [
+  {"zeichen": "✓", "name": "Alles/Rest unauffällig", "wirkung": "Alles unauffällig (noch nichts diktiert) bzw. alle nicht diktierten Abschnitte unauffällig", "sprache": "„Alles unauffällig“ / „Rest unauffällig“", "taste": "–", "ereignis": "unauffaellig"},
+  {"zeichen": "≡", "name": "Unverändert zur Voruntersuchung", "wirkung": "Vorbefund in unser Schema übernehmen (folgt mit Teil B)", "sprache": "„Unverändert zur Voruntersuchung“", "taste": "–", "ereignis": "", "folgt": "Teil B"},
+  {"zeichen": "⊘", "name": "Nicht durchgeführt", "wirkung": "Abschnitt am Cursor entfällt (Team: Leistung stornieren)", "sprache": "„<Region> nicht durchgeführt“", "taste": "–", "ereignis": "nicht_durchgefuehrt"},
+  {"zeichen": "S", "name": "Senf übernehmen", "wirkung": "Senf-Punkte im Ordi-Wortlaut übernehmen (folgt mit Teil B)", "sprache": "„Senf 2 übernehmen“ / „Senf übernehmen“", "taste": "–", "ereignis": "", "folgt": "Teil B"},
+  {"zeichen": "⇄", "name": "Seite wechseln", "wirkung": "rechts ↔ links überall (Titel, Befund, Ergebnis)", "sprache": "„Seite wechseln“ / „Seite links“ / „Seite rechts“", "taste": "–", "ereignis": "seite_wechseln"},
+  {"zeichen": "↶", "name": "Rückgängig", "wirkung": "letzten Schritt (Satz, Korrektur, Befehl) zurücknehmen", "sprache": "„Rückgängig“", "taste": "Strg+Z", "ereignis": "rueckgaengig"},
+  {"zeichen": "⏎", "name": "Fertig (EOL)", "wirkung": "Befund abschließen – grau, solange noch eingearbeitet wird (EOL wird dann vorgemerkt)", "sprache": "„Fertig“", "taste": "EOL / F12", "ereignis": "fertig"}
+ ],
+ "spickzettel_sprache": [
+  ["„Korrigiere mäßige statt geringe“", "ersetzt im Befund (auch „statt geringe mäßige“, „ersetze geringe durch mäßige“)"],
+  ["„Streiche den letzten Satz“", "nimmt den zuletzt diktierten Satz heraus"],
+  ["„Streiche Erguss-Satz“", "nimmt den Satz mit dem Stichwort heraus"],
+  ["„Rückgängig“", "letzten Schritt zurück"],
+  ["„Seite links“ / „Seite rechts“ / „Seite wechseln“", "Seite überall gleich"],
+  ["„Notiz: …“", "Hinweis für das Sekretariat – nie im Befund"],
+  ["„Zur Korrektur“ / „Direkt vidieren“", "dieser Befund in den Schreibraum bzw. in die Vidierliste (bleibt als Einstellung gemerkt)"],
+  ["„Alles unauffällig“ / „Rest unauffällig“ / „<Region> nicht durchgeführt“", "wie bisher"],
+  ["„Ergebnis: …“", "geht ins Ergebnis, die Beschreibung zieht mit"],
+  ["„Fertig“", "EOL (wartet, bis alles eingearbeitet ist)"]
+ ],
+ "grade": {
+  "1": {"stamm": "gering", "formen": ["gering", "geringgradig", "leicht", "leichtgradig", "beginnend", "diskret"]},
+  "2": {"stamm": "mäßig", "formen": ["mäßig", "mäßiggradig", "maessig", "mässig", "mittelgradig", "moderat"]},
+  "3": {"stamm": "hoch", "formen": ["hochgradig", "ausgeprägt", "fortgeschritten", "deutlich", "schwer", "schwergradig"]}
+ },
+ "kopplung": [
+  {"id": "gonarthrose", "region": "knie", "ergebnis": "gon-?arthros|kniegelenks?arthros|pangonarthros", "beschreibung": "gelenkspalt|osteophyt|subchondral|arthrot|knorpel"},
+  {"id": "retropatellararthrose", "region": "knie", "ergebnis": "retropatellar\\w*arthros|femoropatellar\\w*arthros", "beschreibung": "femoropatellar|retropatellar"},
+  {"id": "coxarthrose", "region": "huefte", "ergebnis": "co[xk]arthros|hüftgelenks?arthros", "beschreibung": "gelenkspalt|osteophyt|subchondral|arthrot"},
+  {"id": "omarthrose", "region": "schulter", "ergebnis": "omarthros|schultergelenks?arthros", "beschreibung": "glenohumeral|gelenkspalt|osteophyt|arthrot"},
+  {"id": "ac-arthrose", "region": "schulter", "ergebnis": "ac-?gelenks?arthros|ac-arthros|acromioclavicular\\w*arthros", "beschreibung": "ac-gelenk|acromioclavicular"},
+  {"id": "rhizarthrose", "region": "hand", "ergebnis": "rhizarthros", "beschreibung": "daumensattel|trapezio|cmc"},
+  {"id": "osg-arthrose", "region": "sprunggelenk", "ergebnis": "sprunggelenks?arthros|osg-arthros", "beschreibung": "gelenkspalt|osteophyt|arthrot"},
+  {"id": "osteochondrose", "region": "", "ergebnis": "osteochondros", "beschreibung": "bandscheibenfach|zwischenwirbel|höhenminder|deckplatt|grundplatt"},
+  {"id": "spondylarthrose", "region": "", "ergebnis": "spondylarthros|facettengelenks?arthros", "beschreibung": "facettengelenk|wirbelgelenk|intervertebralgelenk"}
+ ]
+}
