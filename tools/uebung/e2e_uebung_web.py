@@ -441,8 +441,19 @@ def main():
                 pg.wait_for_function("() => document.querySelector('.editor-report, .report-view:not(.report-empty)') !== null"
                                      " && !document.querySelector('.panel-report .spin')", timeout=180000)
             else:
-                pg.locator("textarea.editor").first.fill(a.diktat or DIKTATE[i % len(DIKTATE)])
-                pg.click("button:has-text('Befund aus Text')")
+                # kaiscribe-uebung-geruest-fehlt-n1: der Fall lädt asynchron fertig (Gerüst, Status) und kann das eben
+                # getippte Feld wieder leeren → Knopf gesperrt; dann erneut tippen, bis „Befund aus Text“ frei ist
+                knopf = pg.locator("button:has-text('Befund aus Text')")
+                for _v in range(4):
+                    pg.locator("textarea.editor").first.fill(a.diktat or DIKTATE[i % len(DIKTATE)])
+                    try:
+                        pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x =>"
+                                             " x.textContent.includes('Befund aus Text')); return b && !b.disabled; }",
+                                             timeout=15000)
+                        break
+                    except Exception:  # noqa: BLE001
+                        time.sleep(2)
+                knopf.click()
             pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));"
                                  " return b && !b.disabled; }", timeout=180000)
             dauer = time.time() - t0

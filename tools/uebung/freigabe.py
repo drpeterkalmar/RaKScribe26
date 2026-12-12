@@ -90,6 +90,9 @@ def pruefen(ohne_vm=False):
     if rc_s or not browser or not all(b["ok"] for b in browser):
         grund.append("Browser-Probe Soll rot")
     rc_p, aus_p = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--probe"], 1500)
+    for n, aus in (("soll", aus_s), ("probe", aus_p)):          # Beleg/Fehlersuche: Ausgabe der Browser-Läufe
+        with open(os.path.join(ARBEIT, f"browser_{n}_{version}.log"), "w", encoding="utf-8") as f:
+            f.write(aus)
     if rc_p:
         grund.append("Browser-Probe Übung rot")
     # (3) VM-Gate mit dem Paket dieses Stands
