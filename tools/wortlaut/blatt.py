@@ -167,16 +167,25 @@ def main():
         f = dr.files().create(body={"name": TITEL, "mimeType": "application/vnd.google-apps.spreadsheet",
                                     "parents": [ordner]}, fields="id,webViewLink").execute()
         sid = f["id"]
-        sh.spreadsheets().batchUpdate(spreadsheetId=sid, body={"requests": [
-            {"updateSpreadsheetProperties": {"properties": {"locale": "de_AT"}, "fields": "locale"}},
-            {"updateSheetProperties": {"properties": {"sheetId": 0, "title": tabs[0]}, "fields": "title"}}]}).execute()
-        s = {"spreadsheetUrl": f"https://docs.google.com/spreadsheets/d/{sid}/edit"}
+        meta = {"id": sid, "url": f"https://docs.google.com/spreadsheets/d/{sid}/edit", "ordner": ordner, "freigabe": False}
+        json.dump(meta, open(os.path.join(DATEN, "sheet.json"), "w"))     # sofort: nie ein zweites Sheet anlegen
+    info = sh.spreadsheets().get(spreadsheetId=sid, fields="properties.locale,sheets.properties").execute()
+    vorhanden = {x["properties"]["title"]: x["properties"]["sheetId"] for x in info["sheets"]}
+    erste = [r for r in vorhanden if r not in tabs]
+    vorab = []
+    if info["properties"].get("locale") != "de_DE":
+        vorab.append({"updateSpreadsheetProperties": {"properties": {"locale": "de_DE"}, "fields": "locale"}})
+    if tabs[0] not in vorhanden and erste:      # Standard-Blatt (Tabellenblatt1/Sheet1) wird „Erklärung“
+        vorab.append({"updateSheetProperties": {"properties": {"sheetId": vorhanden[erste[0]], "title": tabs[0]},
+                                                "fields": "title"}})
+        vorhanden[tabs[0]] = vorhanden.pop(erste[0])
+    if vorab:
+        sh.spreadsheets().batchUpdate(spreadsheetId=sid, body={"requests": vorab}).execute()
+    if not meta.get("freigabe"):
         dr.permissions().create(fileId=sid, body={"type": "user", "role": "writer", "emailAddress": GEORG},
                                 sendNotificationEmail=False).execute()
-        meta = {"id": sid, "url": s["spreadsheetUrl"], "ordner": ordner}
+        meta["freigabe"] = True
         json.dump(meta, open(os.path.join(DATEN, "sheet.json"), "w"))
-    info = sh.spreadsheets().get(spreadsheetId=sid, fields="sheets.properties").execute()
-    vorhanden = {x["properties"]["title"]: x["properties"]["sheetId"] for x in info["sheets"]}
     neu = [t for t in tabs if t not in vorhanden]
     if neu:
         r = sh.spreadsheets().batchUpdate(spreadsheetId=sid, body={"requests": [
