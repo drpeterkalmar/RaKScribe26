@@ -283,7 +283,8 @@ _BULLET_RE = re.compile(r"^\s*[-*•–]\s+")
 _UNNUM_RE = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hüft-Knie-Sprunggelenk-Winkel"
                        r"|^Weitere Winkelmessungen sind den KI-Auswertungsbildern"
                        r"|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)"
-                       r"|^Anmerkung:|^(?:ACR|BI-?RADS)\s*:", re.I)   # kaiscribe-georg-2011-n1 (Punkt 9): „Anmerkung: …“-Block
+                       r"|^(?:ACR|BI-?RADS)\s*:"
+                       r"|^Anmerkung:", re.I)   # kaiscribe-georg-2011-n1 (Punkt 9): „Anmerkung: …“-Block
 
 _SATZENDE = (".", "!", "?", ":", ";")
 

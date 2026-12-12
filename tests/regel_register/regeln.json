@@ -2753,6 +2753,24 @@
      "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=()):"
     ]
    }
+  },
+  {
+   "id": "freigabe-erst-nach-soll",
+   "titel": "Freigabe erst nach Test: eine KaiScribe-Version wird in der Übung erst „Heute live“/„Morgen“ und in der Ordi erst getauscht, wenn Soll-Fälle (EXE-Kette), Browser-Probe der Übung (gerendertes Befundfeld wörtlich = Soll), VM-Gate (Gerüst beim Öffnen Übung ≡ EXE, jede Leistung mit Vorlage hat ihren Abschnitt) grün sind und jeder gemeldete Georg-Fall wörtlich im Bericht steht; jede Regel im Register braucht einen Soll-Fall (sonst rot). Sonst bleibt die alte Version („nicht freigegeben“ + Grund)",
+   "quelle": "Georg Riegler 12.12.2026 08:21 („Du solltest es immer vor der Freigabe vorher testen ob es so ist wie es sein soll. Erst dann die neue Version freigeben“ – „Das gilt auch für alle anderen Regeln!“; kaiscribe-uebung-geruest-fehlt-n1)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "tools/uebung/freigabe.py": [
+     "def ok(version, commit=None):"
+    ],
+    "tools/uebung/soll_faelle.py": [
+     "def abdeckung(faelle, register=REGISTER, alt=ALT):"
+    ],
+    "tools/uebung/vm_uebung.py": [
+     "NICHT FREIGEGEBEN"
+    ]
+   }
   }
  ]
 }

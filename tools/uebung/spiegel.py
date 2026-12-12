@@ -252,7 +252,12 @@ def fall_bauen(b, ausk, pat, tag):
     zw_namen = [w for w in re.findall(r"[A-ZÄÖÜ][a-zäöüß\-]{2,}", zw) if w.lower() not in ("dr", "med", "univ", "prof")]
     alle_namen = namen + zw_namen
     geb = pat.get("geb") or None
-    leist = [{"kurz": l.get("kurz"), "text": l.get("text"), "modalitaet": l.get("modalitaet")}
+    # kaiscribe-uebung-geruest-fehlt-n1: Fallkarte zeigt die Leistungen wie die Brücke (mit Vorlage/Seite) – gerechnet wird
+    # weiter aus roh.json (Brücken-Format); anonym.json enthält keine Patientendaten der Leistungen
+    bru = {str(x.get("kurz") or ""): x for x in leistungen_bruecke(ausk.get("leistungen"), streng=False)}
+    leist = [{"kurz": l.get("kurz"), "text": l.get("text"), "modalitaet": l.get("modalitaet"),
+              "vorlage": (bru.get(str(l.get("kurz") or "")) or {}).get("vorlage"),
+              "seite": (bru.get(str(l.get("kurz") or "")) or {}).get("seite")}
              for l in ausk.get("leistungen") or [] if l.get("untersuchung")]
     vb = ausk.get("vorbefund") or None
     senf, senf_roh = senf_lesen(b["nr"])

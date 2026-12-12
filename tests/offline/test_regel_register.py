@@ -52,7 +52,9 @@ PFLICHT = SKILL + ["kl-0", "kl-1", "kl-2", "kl-3", "kl-4", "kl-wann", "kl-rh38",
                    "lernen-w47-hws-titel",
                    # kaiscribe-knie-ganzbein-n1 (Georg 11.12.2026 „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!!“)
                    "leitsatz-arzt-diktiert-nur-saetze", "uebung-geruest-neuer-befund", "geruest-neuer-teil-cas-reihenfolge",
-                   "uebung-ueberschriften-fett", "uebung-paritaet-gate", "ibl-seite-beleg"]
+                   "uebung-ueberschriften-fett", "uebung-paritaet-gate", "ibl-seite-beleg",
+                   # kaiscribe-uebung-geruest-fehlt-n1 (Georg 12.12.2026): erst testen, dann freigeben; jede Regel mit Soll-Fall
+                   "freigabe-erst-nach-soll"]
 
 regeln = REG["regeln"]
 ids = [r["id"] for r in regeln]

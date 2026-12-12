@@ -25,6 +25,9 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
                                                              --nach-spiegeln (nur wenn die Übungsdaten selbst veraltet sind):
                                                              einspielen, alle Tage neu spiegeln + Gerüst, dann Gate – rot →
                                                              automatisch zurück auf das vorige Paket
+  python3 tools/uebung/vm_uebung.py gate-paket [--tag JJJJMMTT]   (kaiscribe-uebung-geruest-fehlt-n1) Gate mit dem Paket des
+                                                             Arbeitsstands (Gerüst beim Öffnen frisch gerechnet ≡ EXE, Soll-
+                                                             Fälle) – für freigabe.py, ohne Einspielen
   python3 tools/uebung/vm_uebung.py korrekturen [--seit JJJJMMTT] [--json] [--mit-probe]
                                                              nur lesen, anonym: je Fall abgegeben → korrigiert (Browser-
                                                              Korrektur + in Word geänderte docx) = Quelle für Regel-Vorschläge
@@ -230,10 +233,28 @@ def vm_versionen_lesen(q):
 def versionen_auffrischen(t, q, trocken=False):
     live, tags, main_version, main_commit = stand_holen()
     plan = K.versionen_plan(tags, live, main_version)
+    vm_m, vm_da = vm_versionen_lesen(q)
+    # kaiscribe-uebung-geruest-fehlt-n1 (Georg 12.12.2026 „erst testen, dann freigeben“): eine Version wird erst „Heute
+    # live“/„Morgen“, wenn ihr Freigabe-Beleg grün ist (tools/uebung/freigabe.py) – sonst bleibt die bisherige
+    import freigabe as FG  # noqa: PLC0415
+    for art in ('live', 'morgen'):
+        v = plan[art]
+        if not v or (vm_m or {}).get(art) == v:
+            continue
+        gut, grund = FG.ok(v, main_commit if (art == 'morgen' and plan['morgen_quelle'] == 'main') else v)
+        if gut:
+            print(f'VERSIONEN {art} {v} freigegeben')
+            continue
+        alt = (vm_m or {}).get(art)
+        print(f'VERSIONEN {art} {v} NICHT FREIGEGEBEN ({grund}) → bleibt {alt or "-"}')
+        if art == 'live' and not alt:
+            continue                    # erste Einrichtung ohne bisherige Version: nichts anderes da
+        plan[art] = alt
+        if art == 'morgen':
+            plan['morgen_quelle'] = (vm_m or {}).get('morgen_quelle') if alt else None
     soll = soll_versionen(plan, main_commit)
     print('VERSIONEN soll live=%s morgen=%s(%s) aelter=%s' % (plan['live'], plan['morgen'] or '-',
                                                              plan['morgen_quelle'] or '-', ','.join(plan['aelter'])))
-    vm_m, vm_da = vm_versionen_lesen(q)
     bauen = zu_bauen(soll, vm_m, vm_da)
     gleich = vm_m and all(vm_m.get(x) == plan[x] for x in ('live', 'morgen', 'aelter'))
     if not bauen and gleich and not (set(vm_da) - {x[0] for x in soll}):
@@ -419,7 +440,7 @@ def spiegeln(t, q, tag, extra):
 def main():
     a = sys.argv[1:]
     if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen',
-                             'auffrischen', 'geruest', 'paritaet', 'neu-spiegeln'):
+                             'auffrischen', 'geruest', 'paritaet', 'neu-spiegeln', 'gate-paket'):
         raise SystemExit(__doc__)
     with tempfile.TemporaryDirectory() as t:
         q = AV.quelle(t)
@@ -433,6 +454,10 @@ def main():
             sys.exit(0 if geruest(t, q, a[1:]) else 1)
         if a[0] == 'paritaet':
             sys.exit(0 if paritaet(t, q, a[1:]) else 1)
+        if a[0] == 'gate-paket':        # Freigabe (freigabe.py): Gate mit dem Paket dieses Stands, ohne Einspielen
+            z = paket(t)
+            AV.hoch(q, z, E + '\\paket.zip')
+            sys.exit(0 if paritaet(t, q, a[1:], paket_vm=E + '\\paket.zip') else 1)
         if a[0] == 'neu-spiegeln':
             sys.exit(0 if alle_neu_spiegeln(t, q) else 1)
         if a[0] == 'auffrischen':
