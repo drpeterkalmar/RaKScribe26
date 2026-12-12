@@ -11,7 +11,7 @@ Vorlagen · Regeln. Georg-Spalten „ok / ändern / neu“ (Dropdown) + „Korre
 ## Zahlen (Stand 12.12., Häufigkeit = CAS-Leistungen der letzten 365 Tage, casdb nur SELECT, nur Zähler)
 | | |
 |---|---|
-| Zeilen im Blatt Untersuchungen | 801 (CAS-Katalog 592 + 209 Codes, die in CAS vorkommen, aber nicht im Katalog stehen) |
+| Zeilen im Blatt Untersuchungen | 801 (CAS-Katalog (588 eindeutige Kürzel) + 213 Codes, die in CAS vorkommen, aber nicht im Katalog stehen) |
 | davon Abrechnung/Tarifnummer (keine Vorlage nötig) | 221 |
 | ⚠ ohne Vorlage | 194 (zusammen 16 597 Leistungen in 12 Monaten) |
 | ⚠ doppelt/ähnlich (Vorlage ≥ 0,9 ähnlich) | 62 Leistungen · 15 Vorlagen (z. B. Sono Abdomen komplett/weiblich/männlich 0,96–0,99, Sono Nerv allgemein/Nerven 0,99, Sprunggelenk/Mortise 0,98) |
