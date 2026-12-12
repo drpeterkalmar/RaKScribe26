@@ -492,3 +492,43 @@ html.kp-modus body { color: #1F2328; }
 .kp-klein { font-size: 12px; color: var(--kp-leise); padding: 4px 2px 8px; }
 .kp-rueck .kp-knoepfe { margin-top: 4px; }
 @media (min-width: 700px) { .kp-app { border-left: 1px solid #E1E4E8; border-right: 1px solid #E1E4E8; } }
+
+/* kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Diktatfenster aus, Leiste LINKS vom Befund */
+.workspace.mit-uebung.nb-an { grid-template-columns: minmax(240px, 320px) 1fr; }
+.workspace .panel.nb-versteckt { display: none; }
+.nb-reihe { display: flex; flex: 1; min-height: 0; }
+.nb-ohne { display: contents; }
+.nb-feld { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.nb-ohne .nb-feld { display: contents; }
+.nb-leiste { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px 6px; border-right: 1px solid var(--line); }
+.nb-knopf {
+  width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; color: var(--text);
+  font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.nb-knopf:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.nb-knopf:disabled { opacity: .3; cursor: default; }
+.nb-knopf.wartet { opacity: .45; }
+.nb-menue {
+  position: absolute; left: 52px; bottom: 6px; z-index: 30; display: flex; flex-direction: column; min-width: 230px;
+  background: var(--panel, #1b2230); border: 1px solid var(--line-strong); border-radius: 10px; padding: 4px;
+}
+.nb-menue button { text-align: left; background: transparent; border: 0; color: var(--text); padding: 8px 10px; border-radius: 8px; cursor: pointer; font: inherit; }
+.nb-menue button:hover { background: rgba(255, 255, 255, .08); }
+.nb-status { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 4px 14px; font-size: 13px; border-bottom: 1px solid var(--line); }
+.nb-zustand { font-weight: 700; color: var(--ok); }
+.nb-zustand.laeuft { color: #f0b429; }
+.nb-zustand.auf { color: #ff6b6b; }
+.nb-meldung { color: var(--text-muted); }
+.nb-marke-info { color: #f0d000; }
+.nb-unten { display: flex; flex-direction: column; gap: 4px; padding: 6px 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.nb-notiz { color: #9ad29a; }
+.nb-hinweis { color: var(--text-muted); }
+.nb-tippen { width: 100%; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); padding: 0 10px; font: inherit; }
+.nb-ziel.schreibraum { border-color: #f0b429; color: #f0b429; }
+.report-view .ks-gekoppelt { background: rgba(120, 200, 120, .22); border-radius: 2px; }
+.report-view .ks-rot { color: #ff6b6b; font-weight: 600; }
+.report-view .ks-markiert { background: #f0d000; color: #111; border-radius: 2px; }
+.nb-spick { width: min(720px, 100%); text-align: left; max-height: 90vh; overflow: auto; }
+.nb-spick td { padding: 4px 8px; vertical-align: top; }
+.nb-spick .nb-z { font-size: 18px; font-weight: 700; width: 36px; text-align: center; }
+@media (max-width: 900px) { .workspace.mit-uebung.nb-an { grid-template-columns: 1fr; } .nb-knopf { width: 44px; height: 44px; } }

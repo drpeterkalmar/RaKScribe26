@@ -548,6 +548,7 @@ class Live:
     grau: List[tuple] = field(default_factory=list)       # [(start, ende)] grau (unverändert eingesetzt)
     hinweise: List[str] = field(default_factory=list)     # Hinweisleiste („nicht zugeordnet“, „nicht durchgeführt“)
     befehl: str = ""
+    intern: str = ""                                      # Stand vor ergebnis_b (je Abschnitt ein Ergebnis; nur_befund)
 
 
 def _abschnitte(intern):
@@ -613,11 +614,13 @@ def _rest_abschnitt(t):
     return bef, erg
 
 
-def live_stand(intern, diktat, templates, cas=None, ibl_saetze=()):
+def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
     des Befunds), Pathologie ersetzt das Normal-Ergebnis des Abschnitts. Der fertige Befund kommt wie bisher aus der
-    Kette (INS/Pause-Ende); dies ist nur die Anzeige."""
+    Kette (INS/Pause-Ende); dies ist nur die Anzeige.
+    alle_punkte (Nur-Befund, kaiscribe-grundgeruest-bau-a): jeder weitere pathologische Satz = eigener Ergebnis-Punkt
+    (Georg 12.12.: „Neuer ergebnisrelevanter Befund → neuer Punkt“); ohne: nur der erste ersetzt das Ergebnis."""
     b = befehle(diktat, cas, templates) if cas is not None else Befehle(text=(diktat or "").strip())
     teile = _abschnitte(intern)
     hinweise = []
@@ -682,6 +685,10 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=()):
                 if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                     t["zeilen"][zi] = ""
             t["erg_ersetzt"] = True
+            t["erg_letzt"] = erg[0]
+        elif alle_punkte and (br.has_pathology(rumpf) or wid) and erg and t.get("erg_ersetzt"):
+            t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
+            t["zeilen"].insert(t["erg_letzt"], rumpf)
         diktiert_saetze.append(rumpf)
     intern_neu = "\n\n\n".join("\n".join(z for k, z in enumerate(t["zeilen"])
                                          if z or k == 0 or (k and t["zeilen"][k - 1].strip())).strip()
@@ -699,7 +706,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=()):
             and _titel_an(text, a) not in bestaetigt_titel]
     if b.alles or b.rest:
         grau = []                               # alles bestätigt: nichts mehr „nur eingesetzt“
-    return Live(text=text, diktiert=diktiert, grau=grau, hinweise=hinweise, befehl=b.name)
+    return Live(text=text, diktiert=diktiert, grau=grau, hinweise=hinweise, befehl=b.name, intern=intern_neu)
 
 
 def iblb_zeile(z, ibl_saetze):

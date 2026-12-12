@@ -256,6 +256,32 @@ class Fassung:
                 "hinweise": hinweise, "befehl": befehl}
 
 
+def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel="", basis="", ziel=None):
+    """kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): „Nur Befund“ wie die EXE – Befund rechts = nur_befund.rendern
+    (Gerüst beim Öffnen bzw. basis = von Hand geänderter Stand + Ereignisse). Kein Modell, 0 $.
+    → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
+    if "nur_befund" not in self.namen:
+        return None
+    n = self._normal(leistungen, ibl_liste, vorbefund, kuerzel)
+    with self._eingesetzt():
+        import nur_befund as nb  # noqa: PLC0415
+        ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None
+        if basis.strip():
+            intern, ibl_saetze = nb.intern_aus_text(basis), []
+        elif n is not None:
+            _ng, g, _i = n
+            intern = g.intern
+            ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
+        else:
+            return None
+        st = nb.rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None, ibl_saetze,
+                        ziel_start=ziel)
+    return st.als_dict()
+
+
+Fassung.nur_befund = _nb_fassung
+
+
 def fassung(quelle):
     """Fassung je Ordner einmal laden (danach aus dem Speicher). Neu eingespielter Ordner → neu laden."""
     quelle = os.path.abspath(quelle)

@@ -2750,7 +2750,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/normalgeruest.py": [
-     "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=()):"
+     "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False):"
     ]
    }
   },
@@ -2769,6 +2769,149 @@
     ],
     "tools/uebung/vm_uebung.py": [
      "NICHT FREIGEGEBEN"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-ansicht",
+   "titel": "Ansicht „Nur Befund“ je Arzt (Schalter NUR_BEFUND, Standard rg; kp unverändert): Diktatfenster ausgeblendet (für Diagnose einblendbar), schmale Statuszeile „● Aufnahme / ⟳ wird eingearbeitet (n) / ✓ fertig“, Audio + Diktattext werden weiter gespeichert, INS ohne Funktion (wird nach jeder Pause automatisch eingearbeitet)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def aktiv(kuerzel, schalter=None):"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export function nbAktiv(kuerzel: string, href: string): boolean {"
+    ],
+    "web_app/src/App.tsx": [
+     "INS nicht nötig – wird nach jeder Pause automatisch eingearbeitet"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-live-einarbeitung",
+   "titel": "Live-Einarbeitung: nach Satzende/Pause wird der Abschnitt ohne Modell (0 $) in den passenden Untersuchungsabschnitt eingearbeitet – ersetzt den passenden Normalsatz an seiner Stelle, jeder ergebnisrelevante Satz wird eigener Ergebnis-Punkt; während des Sprechens Vorschau rechts",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None):",
+     "def normalsatz_ersetzen(intern, diktiert):"
+    ],
+    "source_code/normalgeruest.py": [
+     "alle_punkte (Nur-Befund, kaiscribe-grundgeruest-bau-a)"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-eol-vorgemerkt",
+   "titel": "EOL während der Einarbeitung wird vorgemerkt („EOL vorgemerkt“) und automatisch ausgeführt, sobald alles eingearbeitet ist; nie EOL mit nicht eingearbeitetem Diktat; rote Zeilen blockieren EOL nicht (gehen an die Schreibkraft); Sprachbefehl „Fertig“ = EOL",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "class EolVormerkung:"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export class EolVormerkung {"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-sprachkorrektur",
+   "titel": "Sprachkorrektur nur als eigener Satz, nie Befundtext, STT-tolerant: „Korrigiere X statt Y“ / „statt Y X“ / „ersetze Y durch X“ (Ziel unscharf gesucht, Grad-Wörter in passender Form; nicht eindeutig/nicht gefunden → rote Zeile, nichts geraten), „Streiche den letzten Satz“, „Streiche <Stichwort>-Satz“, „Rückgängig“, „Seite links/rechts/wechseln“ (Titel, Befund, Ergebnis; Abschnitte ohne Seite bleiben)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"korrigiere\":",
+     "\"streiche_wort\":",
+     "\"seite_wechseln\":"
+    ],
+    "source_code/nur_befund.py": [
+     "def finden(text, such, nr=None):",
+     "def seite_setzen(intern, ziel=None):"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-markierung",
+   "titel": "Markierung beim Record festhalten (eigene Marke statt Auswahl, gelb hinterlegt bis ersetzt): Klick/Pause dazwischen zerstört sie nicht; ersetzt genau die markierte Stelle (auch wenn der Text mehrfach vorkommt), Status „Ersetzt markierten Text (N Zeichen)“; ist der neue Text ergebnisrelevant, zieht das Ergebnis nach",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "web_app/src/nurBefund.ts": [
+     "export function markeAus(text: string, von: number, bis: number)"
+    ],
+    "source_code/nur_befund.py": [
+     "def _ergebnis_nachziehen(intern, satz):"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-kopplung",
+   "titel": "Beschreibung ↔ Ergebnis gekoppelt (Familien im Regel-Register nur_befund_regeln.json, z. B. Gonarthrose ↔ Gelenkspalt/Osteophyten): Grad zuletzt ausdrücklich diktiert gewinnt, der Partner zieht nach (kurz grün markiert, kein Rot); „Ergebnis: …“ ohne passende Beschreibung → Satz in der Beschreibung ergänzt; Beschreibung wird normal → Punkt entfällt bzw. Normal-Ergebnis; im selben Diktat widersprüchlich diktiert → rote Zeile (Schreibkraft)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def koppeln(intern, herkunft):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"kopplung\":"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-leiste",
+   "titel": "Kurzbefehl-Leiste LINKS vom Befund: 7 Zeichen (✓ Alles/Rest unauffällig · ≡ Unverändert zur VU · ⊘ Nicht durchgeführt · S Senf · ⇄ Seite wechseln · ↶ Rückgängig · ⏎ Fertig/EOL) + ⋯ (Reset, Clear all, Restructure, ? Spickzettel); Tooltip mit Name, Wirkung, Sprachbefehl, Taste; nicht anwendbar → grau; jeder Klick = derselbe Sprachbefehl",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"leiste\":"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export function leistenText(ereignis: string"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-notiz",
+   "titel": "Sprachbefehl „Notiz: …“ → Hinweis fürs Sekretariat in der Hinweisleiste und mit der Abgabe als eigene Datei neben dem Befund – nie im Befund",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"notiz\":"
+    ],
+    "tools/uebung/uebung_dienst.py": [
+     "Nur-Befund: Ziel + Notizen je Befund"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-ziel",
+   "titel": "Umschalter „→ Vidierliste / → Schreibraum“ neben ⏎ Fertig + Sprachbefehle „Zur Korrektur“ / „Direkt vidieren“: merkt IMMER die letzte Einstellung je Arzt zentral (über Neustart/PC-Wechsel); je Befund Ziel-Datei <Nr>.ziel.json für den Roboter (Schreibraum = Roboter lässt liegen, Status bleibt „diktiert“, Damen öffnen mit T; nie DB-Schreiben)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-a)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def ziel_schreiben(datei, kuerzel, ziel, jetzt=None):",
+     "def ziel_datei_befund(ordner, nr, ziel, notizen=()):"
+    ],
+    "tools/uebung/uebung_dienst.py": [
+     "def nb_ziel_setzen(self, kuerzel, ziel):"
     ]
    }
   }

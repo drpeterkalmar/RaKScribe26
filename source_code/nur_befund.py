@@ -1,0 +1,928 @@
+"""KaiScribe „Nur Befund“ (kaiscribe-grundgeruest-bau-a, Georg Riegler 12.12.2026).
+
+Georg: „unsere Aufgabe ist es Bilder korrekt zu befunden. Wir wollen uns nicht mit dem Befund/der Befundstruktur
+beschäftigen. Am liebsten würde ich nie auf das Diktat schauen …“ – Bau-Go 12.12.2026: „Und hiermit gibts das Go zum
+Bauen für die Punkte von Kaiscribe.“ Konzept: ~/.hermes/claude-jobs/briefs/kaiscribe-nur-befund-KONZEPT.md §1–6, 7, 11.
+
+Reine Funktionen (ohne Tk/Browser, ohne Modell), gemeinsam für EXE (RaKScribe.py, Folgejob) und Übung (Übungsdienst
+/api/nurbefund mit DEM source_code der Fassung → Paritaet EXE ≡ Übung von selbst). Kosten je Befund: 0 $ (lokal).
+
+Grundidee „Ereignisse“: Der Befund rechts ist eine reine Funktion aus (Gerüst beim Öffnen, Ereignisliste). Ein Ereignis
+ist ein eingearbeiteter Diktat-Abschnitt (nach Satzende/Pause), ein Leisten-Klick (als derselbe Sprachbefehl) oder
+„markierten Text überdiktieren“. rendern() spielt alle Ereignisse der Reihe nach ab:
+- Befundsatz → Liste D der diktierten Sätze → normalgeruest.live_stand (Abschnitt finden, Normalsatz ersetzen,
+  Ergebnis: jeder ergebnisrelevante Satz ein Punkt) – derselbe Weg wie der Live-Check (georg-live-check).
+- Sprachbefehl (nur als eigener Satz, nie Befundtext): korrigiere/ersetze/statt, streiche, rückgängig, Seite,
+  Notiz (Hinweisleiste), zur Korrektur / direkt vidieren (Ziel des Befunds), fertig (EOL).
+- danach Kopplung Beschreibung↔Ergebnis (Grad zuletzt diktiert gewinnt; im selben Diktat widersprüchlich → rote Zeile).
+Weil alles aus D folgt, ziehen Korrekturen in Beschreibung UND Ergebnis mit; Rückgängig nimmt das letzte Ereignis-Stück
+zurück. Regeln (Muster, Leiste, Grad-Stufen, Kopplungs-Familien): nur_befund_regeln.json (Repo-Wurzel) – eine Stelle, leicht änderbar.
+Tests: tests/offline/test_nur_befund.py, Soll-Fälle NB-* (tests/regel_register/soll_faelle.json).
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional
+
+import befund_regeln as br
+import cas_vorlagen as cv
+import normalgeruest as ng
+
+_HIER = os.path.dirname(os.path.abspath(__file__))
+_REGELN: Dict = {}
+
+
+def _regeln_datei():
+    """nur_befund_regeln.json: neben dem Code (Übungs-Fassung prog/ks), eine Ebene höher (Repo-Wurzel wie templates.json)
+    oder im EXE-Bündel (PyInstaller --add-data)."""
+    import sys as _sys   # noqa: PLC0415
+    for d in (_HIER, os.path.dirname(_HIER), getattr(_sys, "_MEIPASS", "")):
+        p = os.path.join(d, "nur_befund_regeln.json") if d else ""
+        if p and os.path.isfile(p):
+            return p
+    raise FileNotFoundError("nur_befund_regeln.json")
+
+ZIEL_VIDIERLISTE = "vidierliste"
+ZIEL_SCHREIBRAUM = "schreibraum"
+ZIELE = (ZIEL_VIDIERLISTE, ZIEL_SCHREIBRAUM)
+ZIEL_NAME = {ZIEL_VIDIERLISTE: "→ Vidierliste", ZIEL_SCHREIBRAUM: "→ Schreibraum"}
+PRUEF = "⚠ Prüfen: "
+
+
+def regeln():
+    if not _REGELN:
+        with open(_regeln_datei(), encoding="utf-8") as f:
+            _REGELN.update(json.load(f))
+    return _REGELN
+
+
+def aktiv(kuerzel, schalter=None):
+    """Nur-Befund für dieses Kürzel? schalter = config.ini NUR_BEFUND („rg“, „rg,kp“, „aus“); None = Standard (rg)."""
+    k = (kuerzel or "").strip().lower()
+    if not k:
+        return False
+    if schalter is None:
+        liste = regeln().get("kuerzel_standard") or []
+    else:
+        s = str(schalter).strip().lower()
+        if s in ("aus", "nein", "0", "niemand", ""):
+            return False
+        liste = [x.strip() for x in re.split(r"[,;\s]+", s) if x.strip()]
+    return k in liste
+
+
+# ───────────────────────────── Satz-Zerlegung + Sprachbefehle ─────────────────────────────
+_BEFEHL_ANFANG = (r"notiz|notitz|korrigier|ersetz|streich|lösch|loesch|entferne|rückgängig|rueckgaengig|seite\s|"
+                  r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:")
+_TRENN = re.compile(r"(?<=[.!?])\s+(?=(?:" + _BEFEHL_ANFANG + r"))", re.I)
+_PUNKT_WORT = re.compile(r"\s+(?:punkt)(?=\s|$)", re.I)
+_DOPPELPUNKT = re.compile(r"\s+doppelpunkt(?=\s|$)", re.I)
+_KOMMA_WORT = re.compile(r"\s+komma(?=\s|$)", re.I)
+
+
+def saetze(text):
+    """Diktat-Abschnitt → Sätze (STT-Wörter „Punkt“/„Doppelpunkt“/„Komma“ als Zeichen; Befehle beginnen nach einer
+    Abkürzung wie „li.“ trotzdem einen eigenen Satz)."""
+    t = _DOPPELPUNKT.sub(":", _PUNKT_WORT.sub(".", _KOMMA_WORT.sub(",", " ".join((text or "").split()))))
+    out = []
+    for a, e in br.saetze_mit_lage(t):
+        for teil in _TRENN.split(t[a:e]):
+            s = teil.strip()
+            if s:
+                out.append(s)
+    return out
+
+
+@dataclass
+class Befehl:
+    art: str
+    alt: str = ""
+    neu: str = ""
+    wort: str = ""
+    seite: str = ""
+    text: str = ""
+    roh: str = ""
+
+
+def _ohne_schluss(s):
+    return re.sub(r"[\s.!?;,]+$", "", " ".join((s or "").split()))
+
+
+def befehl(satz) -> Optional[Befehl]:
+    """Ein Satz → Befehl oder None (dann ist es ein Befundsatz). Nur der GANZE Satz ist ein Befehl."""
+    s = _ohne_schluss(satz)
+    if not s:
+        return None
+    m_ = regeln()["befehle"]
+    for art in ("notiz", "streiche_letzten", "streiche_wort", "rueckgaengig", "seite_wechseln", "seite",
+                "zur_korrektur", "direkt_vidieren", "fertig", "korrigiere", "ersetze", "statt"):
+        m = re.match(m_[art], s, re.I)
+        if not m:
+            continue
+        g = m.groupdict()
+        if art == "notiz":
+            t = (g.get("text") or "").strip(" :,")
+            return Befehl("notiz", text=t[:1].upper() + t[1:]) if t else None
+        if art == "streiche_wort":
+            w = (g.get("wort1") or g.get("wort2") or "").strip(" -")
+            if not w or w.lower() in ("letzten", "letzte", "den letzten"):
+                continue
+            return Befehl("streiche_wort", wort=w)
+        if art == "seite":
+            return Befehl("seite", seite=g["seite"].lower())
+        if art in ("korrigiere", "ersetze"):
+            return Befehl("ersetzen", alt=g["alt"].strip(), neu=g["neu"].strip())
+        if art == "statt":
+            return Befehl("statt", roh=g["roh"].strip())
+        return Befehl(art)
+    return None
+
+
+def ergebnis_kopf(satz):
+    """„Ergebnis: Mäßige Gonarthrose.“ → „Mäßige Gonarthrose.“ (sonst None)."""
+    m = re.match(regeln()["befehle"]["ergebnis_kopf"], " ".join((satz or "").split()), re.I)
+    if not m:
+        return None
+    r = m.group("rest").strip()
+    return (r[:1].upper() + r[1:]) if r else None
+
+
+# ───────────────────────────── Grad-Wörter ─────────────────────────────
+_SUFFIX = r"(e|er|en|es|em)?"
+
+
+def _grad_tabelle():
+    t = []
+    for stufe, g in sorted(regeln()["grade"].items()):
+        for f in g["formen"]:
+            t.append((f.lower(), int(stufe)))
+    return sorted(t, key=lambda x: -len(x[0]))
+
+
+def grad_wort(token):
+    """Token → (Stufe 1–3, Grundform, Endung) oder None. „Geringgradige“ → (1, 'geringgradig', 'e')."""
+    w = (token or "").lower()
+    for form, stufe in _grad_tabelle():
+        m = re.fullmatch(re.escape(form) + _SUFFIX, w)
+        if m:
+            return stufe, form, m.group(1) or ""
+    return None
+
+
+def grad_form(stufe, alt_token):
+    """Grad-Wort in der Form des alten Tokens: „geringgradige“ + 2 → „mäßiggradige“, „geringe“ + 3 → „hochgradige“."""
+    g = grad_wort(alt_token)
+    endung = g[2] if g else ""
+    gradig = bool(g) and g[1].endswith("gradig")
+    stamm = regeln()["grade"][str(stufe)]["stamm"]
+    if stufe == 3:
+        neu = "hochgradig"
+    elif gradig:
+        neu = stamm + "gradig"
+    else:
+        neu = stamm
+    neu += endung
+    return neu[:1].upper() + neu[1:] if alt_token[:1].isupper() else neu
+
+
+_WORT = re.compile(r"[A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]*")
+
+
+def grade_in(text):
+    """[(start, ende, stufe)] der Grad-Wörter im Text."""
+    return [(m.start(), m.end(), g[0]) for m in _WORT.finditer(text or "") for g in [grad_wort(m.group(0))] if g]
+
+
+# ───────────────────────────── Finden (STT-tolerant) ─────────────────────────────
+def _falten(s):
+    s = (s or "").lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        s = s.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def finden(text, such, nr=None):
+    """Stellen von such im Text → [(a, e)]. Erst wörtlich (ohne Groß/klein), dann ein einzelnes Wort über den Stamm
+    („geringe“ trifft „geringgradige“, Grad-Wörter über die Stufe), dann unscharf über Wortfenster (≥ 0,82).
+    nr = gewünschte Fundstelle (Markierung) – wird nur beim wörtlichen Treffer genutzt."""
+    such = " ".join((such or "").split()).strip(" .,:;")
+    if not such or not text:
+        return []
+    if nr is not None:                     # Markierung: genau dieser Text, die nr-te Fundstelle (wie die Oberfläche zählt)
+        wo = [(m.start(), m.end()) for m in re.finditer(re.escape(such), text)]
+        if 0 <= nr < len(wo):
+            return [wo[nr]]
+    wo = [(m.start(), m.end()) for m in re.finditer(re.escape(such), text, re.I)]
+    if wo:
+        if nr is not None and 0 <= nr < len(wo):
+            return [wo[nr]]
+        return wo
+    worte = [(m.start(), m.end(), m.group(0)) for m in _WORT.finditer(text)]
+    if " " not in such:
+        g = grad_wort(such)
+        if g:
+            return [(a, e) for a, e, w in worte if (grad_wort(w) or (0,))[0] == g[0]]
+        stamm = re.sub(_SUFFIX + "$", "", such.lower())
+        if len(stamm) >= 4:
+            k = [(a, e) for a, e, w in worte if w.lower().startswith(stamm)]
+            if k:
+                return k
+    ziel = _falten(such)
+    n = max(1, len(ziel.split()))
+    beste, liste = 0.0, []
+    for laenge in {max(1, n - 1), n, n + 1}:
+        for i in range(0, max(0, len(worte) - laenge + 1)):
+            a, e = worte[i][0], worte[i + laenge - 1][1]
+            q = difflib.SequenceMatcher(None, _falten(text[a:e]), ziel).ratio()
+            if q >= 0.82:
+                liste.append((q, a, e))
+                beste = max(beste, q)
+    liste = [(a, e) for q, a, e in sorted(liste, reverse=True) if q >= beste - 1e-9]
+    # überlappende Fenster derselben Stelle zusammenfassen
+    out = []
+    for a, e in liste:
+        if not any(a < e2 and a2 < e for a2, e2 in out):
+            out.append((a, e))
+    return out
+
+
+def _ersetzen_text(text, a, e, neu):
+    alt = text[a:e]
+    if neu.endswith(".") and text[e:e + 1] == ".":
+        neu = neu[:-1]
+    if grad_wort(alt) and grad_wort(neu.split()[0] if neu.split() else ""):
+        g_neu = grad_wort(neu.split()[0])
+        rest = " ".join(neu.split()[1:])
+        neu = grad_form(g_neu[0], alt) + (" " + rest if rest else "")
+    elif alt[:1].isupper() and neu[:1].islower() and (a == 0 or text[:a].rstrip()[-1:] in ("", ".", ":", "\n")):
+        neu = neu[:1].upper() + neu[1:]
+    elif alt[:1].islower() and neu[:1].isupper() and a > 0 and text[:a].rstrip()[-1:] not in (".", ":", "\n"):
+        if not (len(neu) > 1 and neu[1:2].isupper()):
+            neu = neu[:1].lower() + neu[1:]
+    return text[:a] + neu + text[e:]
+
+
+# ───────────────────────────── Seite ─────────────────────────────
+_SEITE_WORT = re.compile(r"(?<![\wÄÖÜäöüß])(rechts|links|re\.|li\.|rechte|linke|rechten|linken|rechter|linker|rechtes|linkes|"
+                         r"rechtsseitig\w*|linksseitig\w*)(?![\wÄÖÜäöüß])", re.I)
+
+
+def _seite_tausch(wort, ziel=None):
+    w = wort.lower()
+    ist_r = w.startswith("re")
+    if ziel == "rechts" and ist_r or ziel == "links" and not ist_r:
+        return wort
+    if w.startswith("rechts"):
+        neu = "links" + wort[6:]
+    elif w.startswith("links"):
+        neu = "rechts" + wort[5:]
+    elif w == "re.":
+        neu = "li."
+    elif w == "li.":
+        neu = "re."
+    elif w.startswith("recht"):
+        neu = "link" + wort[5:]
+    else:
+        neu = "recht" + wort[4:]
+    return neu[:1].upper() + neu[1:] if wort[:1].isupper() else neu
+
+
+def seite_setzen(intern, ziel=None):
+    """Seite in allen Abschnitten mit paariger Region (Titel, Befund, Ergebnis des Abschnitts) auf ziel („rechts“/„links“)
+    bzw. tauschen (ziel None). Abschnitte ohne Seite (Becken, WS …) bleiben – „rechts tieferstehend“ ist dort Befund."""
+    teile = ng._abschnitte(intern)
+    for t in teile:
+        if not (cv.regionen(t["titel"]) & cv.PAARIG):
+            continue
+        t["zeilen"] = [_SEITE_WORT.sub(lambda m: _seite_tausch(m.group(0), ziel), z) for z in t["zeilen"]]
+    return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip()
+
+
+# ───────────────────────────── Kopplung Beschreibung ↔ Ergebnis ─────────────────────────────
+def _familien(titel):
+    reg = cv.regionen(titel or "")
+    for f in regeln()["kopplung"]:
+        if not f.get("region") or f["region"] in reg:
+            yield f
+
+
+@dataclass
+class _Glied:
+    zeile: int
+    a: int
+    e: int
+    stufe: int
+    ergebnis: bool
+    ordnung: tuple            # (Ereignis, Satz) des diktierten Ursprungs; (-1, -1) = eingesetzt (Normaltext/IB Lab)
+    abschnitt: int
+
+
+def koppeln(intern, herkunft):
+    """Kopplung je Abschnitt und Familie (z. B. Gonarthrose ↔ Gelenkspalt-/Osteophyten-Satz): Grad-Wörter angleichen.
+    herkunft(satz) → (Ereignis-Nr, Satz-Nr) des diktierten Ursprungs oder None. Gewinner = zuletzt diktiert; im selben
+    Diktat-Abschnitt widersprüchlich diktiert → rote Zeile (nichts angleichen). → (intern, gekoppelt_saetze, rot_zeilen)."""
+    teile = ng._abschnitte(intern)
+    gekoppelt, rot = [], []
+    for ti, t in enumerate(teile):
+        _ergebnis_aufraeumen(t)
+        for f in _familien(t["titel"]):
+            glieder, sek = [], None
+            for zi, z in enumerate(t["zeilen"]):
+                s = z.strip().lower().rstrip(":")
+                if s == "## befund":
+                    sek = "b"
+                    continue
+                if s == "## ergebnis":
+                    sek = "e"
+                    continue
+                if zi == 0 or not z.strip() or z.strip().startswith(("## ", "⚠")):
+                    continue
+                for a, e in br.saetze_mit_lage(z):
+                    satz = z[a:e]
+                    erg_m = re.search(f["ergebnis"], satz, re.I)
+                    if sek == "e" and not erg_m:
+                        continue
+                    if sek != "e" and not (erg_m or re.search(f["beschreibung"], satz, re.I)):
+                        continue
+                    gr = grade_in(satz)
+                    if not gr:
+                        continue
+                    h = herkunft(satz)
+                    for ga, ge, stufe in gr[:1]:
+                        glieder.append(_Glied(zi, a + ga, a + ge, stufe, sek == "e", tuple(h) if h else (-1, -1), ti))
+            if len({g.stufe for g in glieder}) < 2:
+                continue
+            sieger = max(glieder, key=lambda g: (g.ordnung, g.ergebnis))
+            gegen = [g for g in glieder if g.stufe != sieger.stufe and g.ordnung[0] == sieger.ordnung[0]
+                     and g.ordnung[0] >= 0]
+            if gegen:
+                z_s, z_g = t["zeilen"][sieger.zeile], t["zeilen"][gegen[0].zeile]
+                rot.append((ti, f"{PRUEF}Ergebnis und Beschreibung widersprechen sich im Grad "
+                                f"(„{z_s[sieger.a:sieger.e]}“ / „{z_g[gegen[0].a:gegen[0].e]}“) – bitte klären"))
+                continue
+            for g in sorted(glieder, key=lambda g: (g.zeile, -g.a)):
+                if g.stufe == sieger.stufe:
+                    continue
+                z = t["zeilen"][g.zeile]
+                neu = grad_form(sieger.stufe, z[g.a:g.e])
+                t["zeilen"][g.zeile] = z[:g.a] + neu + z[g.e:]
+                satz_neu = next((t["zeilen"][g.zeile][a:e] for a, e in br.saetze_mit_lage(t["zeilen"][g.zeile])
+                                 if a <= g.a < e), "")
+                if satz_neu:
+                    gekoppelt.append(satz_neu.strip())
+    if rot:
+        for ti, zeile in rot:
+            t = teile[ti]
+            erg = next((i for i, z in enumerate(t["zeilen"]) if z.strip().lower().rstrip(":") == "## ergebnis"), None)
+            pos = erg if erg is not None else len(t["zeilen"])
+            while pos > 1 and not t["zeilen"][pos - 1].strip():
+                pos -= 1
+            t["zeilen"].insert(pos, zeile)
+    out = "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip()
+    return out, gekoppelt, [z for _ti, z in rot]
+
+
+def _ergebnis_aufraeumen(t):
+    """Steht im Ergebnis eines Abschnitts der Ergebnis-Begriff einer Familie (Gonarthrose), fliegen reine
+    Beschreibungssätze derselben Familie (Gelenkspalt verschmälert) aus dem Ergebnis – sie bleiben im Befund."""
+    ei = next((i for i, z in enumerate(t["zeilen"]) if z.strip().lower().rstrip(":") == "## ergebnis"), None)
+    if ei is None:
+        return
+    erg = [i for i in range(ei + 1, len(t["zeilen"])) if t["zeilen"][i].strip()]
+    weg = set()
+    for f in _familien(t["titel"]):
+        if not any(re.search(f["ergebnis"], t["zeilen"][i], re.I) for i in erg):
+            continue
+        for i in erg:
+            z = t["zeilen"][i]
+            if re.search(f["beschreibung"], z, re.I) and not re.search(f["ergebnis"], z, re.I) \
+                    and not any(re.search(g["ergebnis"], z, re.I) for g in regeln()["kopplung"]):
+                weg.add(i)
+    if weg and len(weg) < len(erg):
+        t["zeilen"] = [z for i, z in enumerate(t["zeilen"]) if i not in weg]
+
+
+_STOPP = {"darstellung", "skelettabschnitte", "skelettanteile", "abschnitte", "befund", "ergebnis", "stellung"}
+_NORMAL_WORT = re.compile(r"\b(?:normal\w*|regelrecht\w*|unauffällig\w*|kein\w*|altersentsprechend\w*|"
+                          r"allseits|glatt\w*|regulär\w*|ordnungsgemäß\w*)\b", re.I)
+
+
+def _nomen(satz):
+    return [w for w in re.findall(r"\b[A-ZÄÖÜ][a-zäöüß]{5,}\w*", satz or "") if w.lower() not in _STOPP]
+
+
+def normalsatz_ersetzen(intern, diktiert):
+    """Diktierter Satz ohne Treffer im Widerspruchs-Katalog (steht am Ende des Befunds): teilt er ein Hauptwort mit
+    GENAU EINEM Normalsatz desselben Abschnitts („Gelenkspalt medial gering verschmälert.“ ↔ „Der Gelenkspalt ist
+    allseits normal weit.“), ersetzt er diesen Normalsatz an seiner Stelle (Georg: „ersetzt Normalsatz“)."""
+    teile = ng._abschnitte(intern)
+    for t in teile:
+        bef = []
+        sek = None
+        for zi, z in enumerate(t["zeilen"]):
+            s = z.strip().lower().rstrip(":")
+            if s in ("## befund", "## ergebnis"):
+                sek = s
+                continue
+            if zi and z.strip() and sek != "## ergebnis" and not z.strip().startswith(("## ", "⚠")):
+                bef.append(zi)
+        for d in diktiert:
+            d = d.strip()
+            if not d or not br.has_pathology(d):
+                continue
+            wo = next(((zi, z.find(d)) for zi in bef for z in [t["zeilen"][zi]] if d in z), None)
+            if wo is None:
+                continue
+            n_d = [w.lower() for w in _nomen(d)]
+            treffer = []
+            for zi in bef:
+                z = t["zeilen"][zi]
+                for a, e in br.saetze_mit_lage(z):
+                    x = z[a:e]
+                    if x.strip() == d or not _NORMAL_WORT.search(x) or br.has_pathology(x):
+                        continue
+                    n_x = [w.lower() for w in _nomen(x)]
+                    if any(a_ == b_ or (len(b_) >= 8 and a_.startswith(b_)) for a_ in n_d for b_ in n_x):
+                        treffer.append((zi, a, e))
+            if len(treffer) != 1:
+                continue
+            zi_n, a, e = treffer[0]
+            # erst den diktierten Satz an seiner alten Stelle weg, dann an die Stelle des Normalsatzes
+            zi_d, i_d = wo
+            if zi_d == zi_n and i_d < a:
+                continue                         # steht schon vor dem Normalsatz (ersetzt) – nichts tun
+            z = t["zeilen"][zi_n]
+            t["zeilen"][zi_n] = z[:a] + d + z[e:]
+            z2 = t["zeilen"][zi_d]
+            i2 = z2.rfind(d)
+            if i2 >= 0 and not (zi_d == zi_n and z2.find(d) == i2):
+                t["zeilen"][zi_d] = re.sub(r"[ \t]{2,}", " ", z2[:i2] + z2[i2 + len(d):]).rstrip()
+    return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
+
+
+# ───────────────────────────── Befund (b) → intern ─────────────────────────────
+def intern_aus_text(text):
+    """Angezeigter Befund (ggf. Ergebnis (b) am Schluss) → intern (je Abschnitt ein Ergebnis), z. B. nach Änderung von
+    Hand. Punkte → Abschnitte: gleiche Zahl 1:1, sonst über die Region des Punkts, sonst der letzte Abschnitt."""
+    if not ng.ist_b(text or ""):
+        return (text or "").strip()
+    zeilen = text.split("\n")
+    ei = max(i for i, z in enumerate(zeilen) if z.strip().lower().rstrip(":") == "## ergebnis")
+    punkte, rest = [], []
+    for z in zeilen[ei + 1:]:
+        if not z.strip():
+            continue
+        if ng._NUM.match(z) or not punkte:
+            punkte.append(ng._NUM.sub("", z.strip()))
+        else:
+            rest.append(z.strip())
+    teile = ng._abschnitte("\n".join(zeilen[:ei]).rstrip())
+    zuordnung = [[] for _ in teile]
+    for k, p in enumerate(punkte):
+        if len(punkte) == len(teile):
+            zuordnung[k].append(p)
+            continue
+        reg = cv.regionen(p) | cv.inhalt_regionen(p)[0]
+        ziel = next((i for i, t in enumerate(teile) if reg & cv.regionen(t["titel"])), None)
+        zuordnung[ziel if ziel is not None else len(teile) - 1].append(p)
+    out = []
+    for t, pk in zip(teile, zuordnung):
+        z = "\n".join(t["zeilen"]).rstrip()
+        if pk:
+            z += "\n\n## Ergebnis\n" + "\n".join(pk)
+        out.append(z)
+    if rest and out:
+        out[-1] += "\n" + "\n".join(rest)
+    return "\n\n\n".join(out).strip()
+
+
+# ───────────────────────────── Rendern ─────────────────────────────
+@dataclass
+class Stand:
+    text: str = ""
+    intern: str = ""
+    diktiert: List[list] = field(default_factory=list)
+    grau: List[list] = field(default_factory=list)
+    gekoppelt: List[list] = field(default_factory=list)
+    rot: List[list] = field(default_factory=list)
+    hinweise: List[str] = field(default_factory=list)
+    notizen: List[str] = field(default_factory=list)
+    meldungen: List[str] = field(default_factory=list)
+    ziel: Optional[str] = None
+    fertig: bool = False
+    saetze: int = 0
+    befehle: int = 0
+
+    def als_dict(self):
+        return dict(self.__dict__)
+
+
+@dataclass
+class _Satz:
+    text: str
+    ordnung: tuple
+    nur_ergebnis: bool = False
+
+
+def _bereiche(text, stuecke):
+    out = []
+    for s in stuecke:
+        s = (s or "").strip()
+        if not s:
+            continue
+        i = text.find(s)
+        if i >= 0 and not any(a <= i < e for a, e in out):
+            out.append([i, i + len(s)])
+    return out
+
+
+def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None):
+    """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
+    auch Leisten-Klicks als Befehlstext) bzw. {"art": "ersetzen", "alt": <markierter Text>, "text": <Diktat>, "nr": k}
+    (Markierung überdiktiert). ziel_start = gemerkte Einstellung des Arztes (Vidierliste/Schreibraum)."""
+    st = Stand(ziel=ziel_start if ziel_start in ZIELE else None)
+    D: List[_Satz] = []
+    ops = []                                   # Overlays auf intern: ("ersetzen", alt, neu, nr) / ("streiche", wort) / ("seite", ziel)
+    rueck = []                                 # Rückgängig-Stapel: Funktionen, die den letzten Schritt zurücknehmen
+
+    def aktuell():
+        return _intern_stand(intern, D, ops, templates, cas, ibl_saetze)
+
+    def ersetzen(alt, neu, ordnung, nr=None, quelle="Korrigiert"):
+        neu = " ".join((neu or "").split()).strip()
+        exakt = nr is not None
+        kand = [(i, s) for i, s in enumerate(D) if (alt.strip() in s.text if exakt else finden(s.text, alt))]
+        if len(kand) > 1 and not exakt and grad_wort(alt.split()[0] if alt.split() else ""):
+            kand = kand[-1:]       # Grad: im zuletzt diktierten Satz ändern – die Kopplung zieht die anderen nach
+        if len(kand) == 1:
+            i, s = kand[0]
+            wo = finden(s.text, alt, 0 if exakt else None)
+            if len(wo) == 1:
+                alt_satz = D[i]
+                D[i] = _Satz(_ersetzen_text(s.text, wo[0][0], wo[0][1], neu), ordnung, s.nur_ergebnis)
+                rueck.append(lambda i=i, a=alt_satz: D.__setitem__(i, a))
+                st.meldungen.append(f"✓ {quelle}: „{s.text[wo[0][0]:wo[0][1]]}“ → „{neu}“")
+                return True
+        jetzt = aktuell()
+        wo = finden(jetzt, alt, nr)
+        if len(wo) == 1:
+            ops.append(("ersetzen", jetzt[wo[0][0]:wo[0][1]], neu, nr if exakt else None, ordnung))
+            rueck.append(lambda: ops.pop())
+            st.meldungen.append(f"✓ {quelle}: „{jetzt[wo[0][0]:wo[0][1]]}“ → „{neu}“")
+            return True
+        grund = "nicht gefunden" if not wo else f"{len(wo)}× gefunden – nicht eindeutig"
+        st.rot.append(f"{PRUEF}{quelle} „{alt}“ → „{neu}“ {grund} – bitte klären")
+        st.meldungen.append(f"⚠ {quelle}: „{alt}“ {grund}")
+        return False
+
+    for ei, ev in enumerate(ereignisse or []):
+        art = (ev or {}).get("art") or "diktat"
+        text = str((ev or {}).get("text") or "")
+        if art == "ersetzen":
+            alt = str(ev.get("alt") or "")
+            befund_teil = []
+            for si, s in enumerate(saetze(text)):
+                b = befehl(s)
+                if b is None:
+                    befund_teil.append(s)
+            neu = " ".join(befund_teil).strip()
+            if alt.strip() and neu:
+                if not ersetzen(alt, neu.rstrip(".") if not alt.rstrip().endswith(".") else neu, (ei, 0),
+                                ev.get("nr"), "Ersetzt markierten Text"):
+                    pass
+            # Befehle im selben Abschnitt wie ein normales Diktat
+            text = " ".join(s for s in saetze(text) if befehl(s) is not None)
+            if not text:
+                continue
+        for si, s in enumerate(saetze(text)):
+            ordnung = (ei, si)
+            b = befehl(s)
+            if b is None:
+                nur_e = ergebnis_kopf(s)
+                D.append(_Satz(nur_e or s, ordnung, bool(nur_e)))
+                rueck.append(lambda: D.pop())
+                st.saetze += 1
+                continue
+            st.befehle += 1
+            if b.art == "notiz":
+                st.notizen.append(b.text)
+                rueck.append(lambda: st.notizen.pop())
+                st.meldungen.append(f"✓ Notiz fürs Sekretariat: „{b.text}“")
+            elif b.art == "ersetzen":
+                ersetzen(b.alt, b.neu, ordnung)
+            elif b.art == "statt":
+                teile = b.roh.split()
+                if "," in b.roh:
+                    alt, neu = [x.strip() for x in b.roh.split(",", 1)]
+                    ersetzen(alt, neu, ordnung)
+                else:
+                    # „statt geringe mäßige“: Trennstelle = kürzeste Wortfolge vorne, die im Diktat bzw. Befund steht
+                    jetzt = aktuell()
+                    wahl = None
+                    for k in range(1, len(teile)):
+                        alt = " ".join(teile[:k])
+                        if any(finden(x.text, alt) for x in D) or len(finden(jetzt, alt)) == 1:
+                            wahl = (alt, " ".join(teile[k:]))
+                            break
+                    if wahl:
+                        ersetzen(wahl[0], wahl[1], ordnung)
+                    else:
+                        st.rot.append(f"{PRUEF}Korrektur „statt {b.roh}“ nicht eindeutig – bitte klären")
+                        st.meldungen.append(f"⚠ Korrektur „statt {b.roh}“ nicht eindeutig")
+            elif b.art == "streiche_letzten":
+                if D:
+                    weg = D.pop()
+                    rueck.append(lambda w=weg: D.append(w))
+                    st.meldungen.append(f"✓ Gestrichen: „{weg.text}“")
+                else:
+                    st.meldungen.append("Nichts zu streichen – noch kein Satz diktiert")
+            elif b.art == "streiche_wort":
+                kand = [i for i, x in enumerate(D) if finden(x.text, b.wort)]
+                if len(kand) >= 1:
+                    i = kand[-1]
+                    weg = D.pop(i)
+                    rueck.append(lambda i=i, w=weg: D.insert(i, w))
+                    st.meldungen.append(f"✓ Gestrichen: „{weg.text}“")
+                else:
+                    jetzt = aktuell()
+                    treffer = [z for z in _befund_saetze(jetzt) if finden(z, b.wort)]
+                    if len(treffer) == 1:
+                        ops.append(("streiche", treffer[0], None, None, ordnung))
+                        rueck.append(lambda: ops.pop())
+                        st.meldungen.append(f"✓ Gestrichen: „{treffer[0]}“")
+                    else:
+                        g = "nicht gefunden" if not treffer else f"{len(treffer)} Sätze passen"
+                        st.rot.append(f"{PRUEF}„Streiche {b.wort}-Satz“: {g} – bitte klären")
+                        st.meldungen.append(f"⚠ Streichen „{b.wort}“: {g}")
+            elif b.art == "rueckgaengig":
+                if rueck:
+                    rueck.pop()()
+                    st.meldungen.append("✓ Rückgängig")
+                else:
+                    st.meldungen.append("Nichts rückgängig zu machen")
+            elif b.art in ("seite", "seite_wechseln"):
+                ziel = b.seite or None
+                ops.append(("seite", ziel, None, None, ordnung))
+                rueck.append(lambda: ops.pop())
+                st.meldungen.append(f"✓ Seite {ziel or 'gewechselt'} – überall angepasst")
+            elif b.art in ("zur_korrektur", "direkt_vidieren"):
+                alt_ziel = st.ziel
+                st.ziel = ZIEL_SCHREIBRAUM if b.art == "zur_korrektur" else ZIEL_VIDIERLISTE
+                rueck.append(lambda a=alt_ziel: setattr(st, "ziel", a))
+                st.meldungen.append(f"✓ Dieser Befund {ZIEL_NAME[st.ziel]}")
+            elif b.art == "fertig":
+                st.fertig = True
+                st.meldungen.append("✓ Fertig – EOL")
+
+    # ── Endstand ──
+    intern_neu, lv = _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=True)
+
+    def herkunft(satz):
+        n = _norm_satz(satz)
+        best = None
+        for s in D:
+            if _norm_satz(s.text) and (_norm_satz(s.text) in n or n in _norm_satz(s.text)):
+                best = max(best, s.ordnung) if best else s.ordnung
+        for op in ops:
+            if op[0] == "ersetzen" and op[2] and _norm_satz(op[2]) in n:
+                best = max(best, op[4]) if best else op[4]
+        return best
+
+    intern_neu, gek, rot_k = koppeln(intern_neu, herkunft)
+    gek = list(getattr(lv, "nachgezogen", []) or []) + gek
+    st.rot = rot_k + st.rot
+    if st.rot:
+        intern_neu = _rot_einsetzen(intern_neu, [r for r in st.rot if r not in rot_k])
+    st.intern = intern_neu
+    st.text = ng.ergebnis_b(intern_neu)
+    st.hinweise = list(lv.hinweise) if lv is not None else []
+    if lv is not None and not lv.text and not lv.hinweise:
+        lv = None
+    st.diktiert = _bereiche(st.text, [s.text for s in D] + [op[2] for op in ops if op[0] == "ersetzen"])
+    st.gekoppelt = _bereiche(st.text, gek)
+    st.rot = _bereiche(st.text, st.rot)
+    menge = ng.normal_saetze(templates, intern)
+    st.grau = [[a, e] for a, e in ng.graue_stellen(st.text, menge)
+               if not any(a < d2 and d1 < e for d1, d2 in st.diktiert + st.gekoppelt)]
+    if lv is not None and lv.befehl in ("alles", "rest"):
+        st.grau = []
+    return st
+
+
+def _norm_satz(s):
+    return _falten(ng._NUM.sub("", s or ""))
+
+
+def _befund_saetze(intern):
+    out, sek = [], None
+    for z in (intern or "").split("\n"):
+        s = z.strip().lower().rstrip(":")
+        if s in ("## befund", "## ergebnis"):
+            sek = s
+            continue
+        if not z.strip() or z.strip().startswith("## ") or z.strip().startswith("⚠"):
+            continue
+        for a, e in br.saetze_mit_lage(z):
+            out.append(z[a:e].strip())
+    return out
+
+
+def _rot_einsetzen(intern, zeilen):
+    """Rote Prüfzeilen ans Ende des Befundteils des letzten Abschnitts (gehen mit an die Schreibkraft, blockieren EOL nicht)."""
+    if not zeilen:
+        return intern
+    teile = ng._abschnitte(intern)
+    if not teile:
+        return (intern + "\n" + "\n".join(zeilen)).strip()
+    t = teile[-1]
+    erg = next((i for i, z in enumerate(t["zeilen"]) if z.strip().lower().rstrip(":") == "## ergebnis"), None)
+    pos = erg if erg is not None else len(t["zeilen"])
+    while pos > 1 and not t["zeilen"][pos - 1].strip():
+        pos -= 1
+    for k, z in enumerate(zeilen):
+        t["zeilen"].insert(pos + k, z)
+    return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
+
+
+def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False):
+    """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live)."""
+    diktat = " ".join(s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "." for s in D)
+    lv = None
+    if diktat.strip():
+        lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True)
+        neu = normalsatz_ersetzen(lv.intern or intern, [s.text if s.text.rstrip().endswith((".", "!", "?"))
+                                                        else s.text.rstrip() + "." for s in D])
+    else:
+        neu = (intern or "").strip()
+    # „Ergebnis: …“ nur ins Ergebnis, wenn die Beschreibung schon einen Satz derselben Familie hat (sonst ergänzt)
+    for s in D:
+        if s.nur_ergebnis:
+            neu = _ergebnis_nicht_doppelt(neu, s.text)
+    nachgezogen = []
+    for art, a, b, nr, _o in ops:
+        if art == "ersetzen":
+            wo = finden(neu, a, nr)
+            if len(wo) >= 1:
+                neu = _ersetzen_text(neu, wo[0][0], wo[0][1], b)
+                neu, nz = _ergebnis_nachziehen(neu, b)
+                nachgezogen += nz
+        elif art == "streiche":
+            neu = _satz_streichen(neu, a)
+        elif art == "seite":
+            neu = seite_setzen(neu, a)
+    if mit_live:
+        if lv is None:
+            lv = ng.Live()
+        lv.nachgezogen = nachgezogen
+        return neu, lv
+    return ng.ergebnis_b(neu)
+
+
+def _ergebnis_nachziehen(intern, satz):
+    """Überdiktierter/ersetzter Text im Befund ist ergebnisrelevant (Pathologie) → Ergebnis des Abschnitts zieht nach:
+    Normal-Ergebnis wird ersetzt, sonst neuer Punkt (Georg 12.12.: „Neuer ergebnisrelevanter Befund → neuer Punkt“)."""
+    satz = " ".join((satz or "").split()).strip()
+    if not satz or not br.has_pathology(satz):
+        return intern, []
+    if not satz.endswith((".", "!", "?")):
+        satz += "."
+    teile = ng._abschnitte(intern)
+    for t in teile:
+        ei = next((i for i, z in enumerate(t["zeilen"]) if z.strip().lower().rstrip(":") == "## ergebnis"), None)
+        if ei is None or not any(satz.rstrip(".") in z for z in t["zeilen"][1:ei]):
+            continue
+        erg = [i for i in range(ei + 1, len(t["zeilen"])) if t["zeilen"][i].strip()]
+        if any(_norm_satz(satz) == _norm_satz(t["zeilen"][i]) for i in erg):
+            return intern, []
+        if erg and not any(br.has_pathology(t["zeilen"][i]) for i in erg):
+            t["zeilen"][erg[0]] = satz
+            for i in erg[1:]:
+                t["zeilen"][i] = ""
+        else:
+            t["zeilen"].insert((erg[-1] + 1) if erg else ei + 1, satz)
+        out = "\n\n\n".join("\n".join(z for k, z in enumerate(x["zeilen"]) if z or k == 0 or x["zeilen"][k - 1].strip()).strip()
+                             for x in teile).strip()
+        return out, [satz]
+    return intern, []
+
+
+def _ergebnis_nicht_doppelt(intern, satz):
+    """Diktiertes „Ergebnis: X“: steht X auch im Befundteil, obwohl dort schon ein Satz derselben Familie steht
+    (z. B. „Gelenkspalt medial gering verschmälert.“), dann X aus dem Befundteil nehmen (bleibt im Ergebnis)."""
+    teile = ng._abschnitte(intern)
+    for t in teile:
+        fams = [f for f in _familien(t["titel"]) if re.search(f["ergebnis"], satz, re.I)]
+        if not fams:
+            continue
+        sek, zeile_x, partner = None, None, None
+        for zi, z in enumerate(t["zeilen"]):
+            s = z.strip().lower().rstrip(":")
+            if s in ("## befund", "## ergebnis"):
+                sek = s
+                continue
+            if sek == "## ergebnis" or zi == 0:
+                continue
+            for a, e in br.saetze_mit_lage(z):
+                x = z[a:e].strip()
+                if _norm_satz(x) == _norm_satz(satz):
+                    zeile_x = (zi, a, e)
+                elif any(re.search(f["beschreibung"], x, re.I) and grade_in(x) for f in fams):
+                    partner = (zi, a, e, x)
+        if zeile_x and partner:
+            zi, a, e = zeile_x
+            pz, pa, pe, px = partner
+            z = t["zeilen"][zi]
+            if (pz, pa) > (zi, a):          # Beschreibung hing am Ende → an die Stelle des Ergebnis-Satzes (Normalsatz-Platz)
+                zp = t["zeilen"][pz]
+                t["zeilen"][pz] = re.sub(r"[ \t]{2,}", " ", zp[:pa] + zp[pe:]).rstrip()
+                z = t["zeilen"][zi]
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + px + z[e:])).strip()
+            else:
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + z[e:])).strip()
+    return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
+
+
+def _satz_streichen(intern, satz):
+    out = []
+    for z in (intern or "").split("\n"):
+        i = z.find(satz)
+        if i >= 0:
+            z = re.sub(r"[ \t]{2,}", " ", z[:i] + z[i + len(satz):]).rstrip()
+            if not z.strip() and out and not out[-1].strip():
+                continue
+        out.append(z)
+    return "\n".join(out).strip()
+
+
+# ───────────────────────────── EOL vormerken ─────────────────────────────
+class EolVormerkung:
+    """§3: EOL während der Einarbeitung → vorgemerkt, automatisch ausgeführt, sobald alles drin ist. Nie EOL mit nicht
+    eingearbeitetem Diktat. Rote Zeilen blockieren nicht (gehen an die Schreibkraft)."""
+
+    def __init__(self):
+        self.vorgemerkt = False
+
+    def eol(self, offen):
+        """EOL gedrückt; offen = Zahl noch nicht eingearbeiteter Abschnitte → 'jetzt' | 'vorgemerkt'."""
+        if offen > 0:
+            self.vorgemerkt = True
+            return "vorgemerkt"
+        self.vorgemerkt = False
+        return "jetzt"
+
+    def eingearbeitet(self, offen):
+        """Nach jeder Einarbeitung: True = jetzt die vorgemerkte EOL ausführen."""
+        if self.vorgemerkt and offen <= 0:
+            self.vorgemerkt = False
+            return True
+        return False
+
+
+# ───────────────────────────── Ziel je Arzt (zentral gemerkt) ─────────────────────────────
+def ziel_lesen(datei, kuerzel, standard=ZIEL_VIDIERLISTE):
+    """Zuletzt gewählte Einstellung „→ Vidierliste / → Schreibraum“ je Arzt (zentrale Datei, z. B.
+    X:\\KaiScribe\\Daten\\nur_befund_ziel.json bzw. Übungsdienst basis/nur_befund_ziel.json). Fehlt sie: standard."""
+    try:
+        with open(datei, encoding="utf-8") as f:
+            d = json.load(f)
+        z = ((d.get(str(kuerzel or "").lower()) or {}).get("ziel"))
+        return z if z in ZIELE else standard
+    except (OSError, ValueError, AttributeError):
+        return standard
+
+
+def ziel_schreiben(datei, kuerzel, ziel, jetzt=None):
+    """Einstellung merken (IMMER die letzte, Georg 12.12.) – atomar (tmp + replace), andere Kürzel bleiben."""
+    import datetime as _dt   # noqa: PLC0415
+    if ziel not in ZIELE or not kuerzel:
+        raise ValueError("ziel")
+    try:
+        with open(datei, encoding="utf-8") as f:
+            d = json.load(f)
+        if not isinstance(d, dict):
+            d = {}
+    except (OSError, ValueError):
+        d = {}
+    d[str(kuerzel).lower()] = {"ziel": ziel, "zeit": (jetzt or _dt.datetime.now()).isoformat(timespec="seconds")}
+    os.makedirs(os.path.dirname(os.path.abspath(datei)), exist_ok=True)
+    tmp = datei + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, datei)
+    return d
+
+
+def ziel_datei_befund(ordner, nr, ziel, notizen=()):
+    """Je Befund neben <Nr>.rakscribe.txt: <Nr>.ziel.json {ziel, notizen} – der Roboter (ris-mods) lässt einen
+    Schreibraum-Befund liegen (Status bleibt „diktiert“, Damen öffnen mit T). Nie DB-Schreiben."""
+    if ziel not in ZIELE or not nr:
+        raise ValueError("ziel/nr")
+    p = os.path.join(ordner, f"{nr}.ziel.json")
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump({"ziel": ziel, "notizen": list(notizen or [])}, f, ensure_ascii=False)
+    os.replace(p + ".tmp", p)
+    return p

@@ -1,0 +1,123 @@
+// kaiscribe-grundgeruest-bau-a (Georg Riegler 12.12.2026, Bau-Go): Ansicht „Nur Befund“ (rg) in der Übung.
+// Die Befund-Logik (Einarbeiten, Sprachbefehle, Kopplung Beschreibung↔Ergebnis) rechnet der Übungsdienst mit
+// source_code/nur_befund.py DER Fassung (wie die EXE, ohne Modell) → hier nur Oberfläche: Leiste, Statuszeile,
+// EOL-Vormerkung, Markierung, Marken. Regeln/Leiste/Spickzettel: nur_befund_regeln.json (eine Stelle).
+// Test: web_app/nur_befund_test.mjs, E2E: tools/uebung/e2e_uebung_web.py --soll (NB-Fälle) / --nurbefund.
+import regelnJson from '../../nur_befund_regeln.json' with { type: 'json' };
+
+export type NbEreignis = { art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number };
+export type NbStand = {
+  text: string; diktiert: [number, number][]; grau: [number, number][]; gekoppelt: [number, number][]; rot: [number, number][];
+  hinweise: string[]; notizen: string[]; meldungen: string[]; ziel: 'vidierliste' | 'schreibraum' | null; fertig: boolean;
+  saetze: number; befehle: number; fassung?: string;
+};
+export type NbZiel = 'vidierliste' | 'schreibraum';
+export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string };
+
+const R = regelnJson as unknown as { kuerzel_standard: string[]; leiste: LeistenZeichen[]; spickzettel_sprache: [string, string][] };
+export const LEISTE: LeistenZeichen[] = R.leiste;
+export const SPICKZETTEL: [string, string][] = R.spickzettel_sprache;
+export const ZIEL_NAME: Record<NbZiel, string> = { vidierliste: '→ Vidierliste', schreibraum: '→ Schreibraum' };
+
+/** Nur-Befund für dieses Kürzel? Standard laut Regeln (rg); ?nurbefund=0/1 in der Adresse übersteuert (Diagnose/Tests). */
+export function nbAktiv(kuerzel: string, href: string): boolean {
+  try {
+    const p = new URL(href).searchParams.get('nurbefund');
+    if (p === '0') return false;
+    if (p === '1') return true;
+  } catch { /* keine URL */ }
+  return R.kuerzel_standard.includes((kuerzel || '').toLowerCase());
+}
+
+/** Tooltip je Leisten-Zeichen: Name, Wirkung, Sprachbefehl, SpeechMike-Taste (Georg: „Jedes Zeichen muss mit einer
+ *  sichtbaren Beschreibung – wenn man drüberfährt – belegt sein“). */
+export const tooltip = (z: LeistenZeichen): string =>
+  `${z.name}\n${z.wirkung}\nSprache: ${z.sprache}\nTaste: ${z.taste}${z.folgt ? `\n(folgt mit ${z.folgt})` : ''}`;
+
+/** Leisten-Klick = derselbe Sprachbefehl als Ereignis (ein Weg für Klick und Sprache). null = nicht anwendbar. */
+export function leistenText(ereignis: string, o: { saetze: number; titelAmCursor: string }): string | null {
+  switch (ereignis) {
+    case 'unauffaellig': return o.saetze > 0 ? 'Rest unauffällig.' : 'Alles unauffällig.';
+    case 'nicht_durchgefuehrt': return o.titelAmCursor ? `${o.titelAmCursor} nicht durchgeführt.` : null;
+    case 'seite_wechseln': return 'Seite wechseln.';
+    case 'rueckgaengig': return 'Rückgängig.';
+    default: return null;
+  }
+}
+
+/** Titel (## …) des Abschnitts, in dem pos liegt ("" = keiner / Ergebnis am Schluss). */
+export function titelAmCursor(text: string, pos: number): string {
+  const vor = (text || '').slice(0, Math.max(0, pos)).split('\n').reverse();
+  for (const z of vor) {
+    const s = z.trim();
+    if (/^##\s*ergebnis:?$/i.test(s)) return '';
+    const m = /^##\s+(.+)$/.exec(s);
+    if (m && !/^(befund|ergebnis|nebenbefunde?):?$/i.test(m[1].trim())) return m[1].trim();
+  }
+  return '';
+}
+
+/** §3 EOL vormerken (≡ nur_befund.EolVormerkung): EOL während der Einarbeitung → vorgemerkt, sobald alles drin ist
+ *  automatisch. Nie EOL mit nicht eingearbeitetem Diktat; rote Zeilen blockieren nicht. */
+export class EolVormerkung {
+  vorgemerkt = false;
+  eol(offen: number): 'jetzt' | 'vorgemerkt' {
+    if (offen > 0) { this.vorgemerkt = true; return 'vorgemerkt'; }
+    this.vorgemerkt = false;
+    return 'jetzt';
+  }
+  eingearbeitet(offen: number): boolean {
+    if (this.vorgemerkt && offen <= 0) { this.vorgemerkt = false; return true; }
+    return false;
+  }
+}
+
+/** Statuszeile §1: „● Aufnahme“ / „⟳ wird eingearbeitet (n)“ / „EOL vorgemerkt“ / „✓ fertig“. */
+export function nbStatus(o: { aufnahme: boolean; pause: boolean; offen: number; eolVorgemerkt: boolean }): string {
+  if (o.eolVorgemerkt) return `⟳ wird eingearbeitet (${Math.max(1, o.offen)}) · EOL vorgemerkt`;
+  if (o.offen > 0) return `⟳ wird eingearbeitet (${o.offen})`;
+  if (o.aufnahme) return o.pause ? '❚❚ Pause – alles eingearbeitet' : '● Aufnahme';
+  return '✓ fertig';
+}
+
+/** Marken für die formatierte Ansicht (wie uebung.markenEinsetzen): \u0001 grau, \u0002 diktiert, \u0004 automatisch
+ *  nachgezogen (Kopplung), \u0005 rot, \u0006 markiert (gelb, wird überdiktiert), \u0003 Ende. Vorrang bei Überlappung:
+ *  rot > markiert > nachgezogen > diktiert > grau. */
+export function nbMarken(text: string, b: { grau?: [number, number][]; diktiert?: [number, number][]; gekoppelt?: [number, number][];
+  rot?: [number, number][]; markiert?: [number, number][] }): string {
+  const alle: [number, number, string, number][] = [];
+  const dazu = (l: [number, number][] | undefined, m: string, p: number) => (l || []).forEach(([a, e]) => alle.push([a, e, m, p]));
+  dazu(b.rot, '\u0005', 5); dazu(b.markiert, '\u0006', 4); dazu(b.gekoppelt, '\u0004', 3); dazu(b.diktiert, '\u0002', 2); dazu(b.grau, '\u0001', 1);
+  const gut = alle.filter(([a, e]) => Number.isInteger(a) && Number.isInteger(e) && 0 <= a && a < e && e <= text.length)
+    .sort((x, y) => y[3] - x[3] || x[0] - y[0]);
+  const gewaehlt: [number, number, string][] = [];
+  for (const [a, e, m] of gut) {
+    const teil = text.slice(a, e);
+    if (gewaehlt.some(([a2, e2]) => a < e2 && a2 < e)) continue;
+    if (teil.includes('\n')) {   // über mehrere Zeilen (z. B. Markierung): je Zeile einzeln
+      let pos = a;
+      for (const z of teil.split('\n')) { if (z) gewaehlt.push([pos, pos + z.length, m]); pos += z.length + 1; }
+      continue;
+    }
+    gewaehlt.push([a, e, m]);
+  }
+  gewaehlt.sort((x, y) => x[0] - y[0]);
+  let aus = '', pos = 0;
+  for (const [a, e, m] of gewaehlt) {
+    if (a < pos) continue;
+    aus += text.slice(pos, a) + m + text.slice(a, e) + '\u0003';
+    pos = e;
+  }
+  return aus + text.slice(pos);
+}
+
+/** Markierung beim Record festhalten (§5): Text + Fundstelle (die wievielte gleiche Stelle) – Klick/Pause danach
+ *  ändern sie nicht mehr. null = keine Markierung. */
+export function markeAus(text: string, von: number, bis: number): { alt: string; nr: number; von: number; bis: number } | null {
+  if (!(bis > von) || von < 0 || bis > text.length) return null;
+  const alt = text.slice(von, bis);
+  if (!alt.trim()) return null;
+  let nr = 0, i = text.indexOf(alt);
+  while (i >= 0 && i < von) { nr++; i = text.indexOf(alt, i + 1); }
+  return { alt, nr, von, bis };
+}

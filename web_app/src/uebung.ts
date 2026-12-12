@@ -6,6 +6,7 @@
 // der Befund-KI (Claude maskiert / Gemini EU), dem Schlüssel-Nachladen (Drive, nur lesen) und dem Übungsdienst reden.
 // Alles andere – Zwischenablage (der Weg ins CAS), sendBeacon, WebSocket, XHR/fetch zu anderen Zielen (lokaler Whisper,
 // Brücke, Plaza …), window.open – wird abgefangen, nicht ausgeführt und gezählt. Test: web_app/uebung_test.mjs.
+import type { NbEreignis, NbStand, NbZiel } from './nurBefund.ts';
 
 export const UEBUNG_BALKEN = 'ÜBUNG – nichts wird gesendet';
 export const UEBUNG_KUERZEL = ['kp', 'rg'] as const;
@@ -211,10 +212,19 @@ export class UebungDienst {
     this.sttRestS = j.stt_rest_s;
     return j;
   }
-  abgabe(tag: string, id: string, befund: string, diktat: string) {
+  // kaiscribe-grundgeruest-bau-a: Nur-Befund gibt Ziel (Vidierliste/Schreibraum) + Notizen fürs Sekretariat mit (nie im Befund)
+  abgabe(tag: string, id: string, befund: string, diktat: string, extra: { ziel?: string; notizen?: string[] } = {}) {
     return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen }>('/api/abgabe',
-      { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...(this.probe ? { probe: true } : {}) }) });
+      { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...extra, ...(this.probe ? { probe: true } : {}) }) });
   }
+  /** kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Befund der Nur-Befund-Ansicht = nur_befund.rendern der Fassung im
+   *  Dienst (Gerüst + Ereignisse; basis = von Hand geänderter Stand). Kein Modell. */
+  nurBefund(tag: string, id: string, ereignisse: NbEreignis[], basis = '') {
+    return this.rufen<NbStand>('/api/nurbefund', { method: 'POST', body: JSON.stringify({ tag, id, ereignisse, ...(basis ? { basis } : {}) }) });
+  }
+  /** → Vidierliste / → Schreibraum: zuletzt gewählte Einstellung je Kürzel (zentral, an jedem Gerät gleich). */
+  nbZiel() { return this.rufen<{ ziel: NbZiel }>('/api/nbziel'); }
+  nbZielSetzen(ziel: NbZiel) { return this.rufen<{ ziel: NbZiel }>('/api/nbziel', { method: 'POST', body: JSON.stringify({ ziel }) }); }
   /** Befund wie in der Ordi: Diktat + bisherige Modell-Antworten → fehlende Prompts oder fertiger Befund (uebungKette.ts). */
   // kaiscribe-knie-ganzbein-n1: geruest = unberührtes IB-Lab-Gerüst beim Diktat-Start (EXE-Modus GERUEST)
   befund(tag: string, id: string, diktat: string, antworten: KetteAntworten, geruest = '') {

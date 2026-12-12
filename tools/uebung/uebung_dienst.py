@@ -73,7 +73,8 @@ class Dienst:
         try:
             with open(self.abgaben_pfad, encoding="utf-8") as f:
                 for z in json.load(f):
-                    self.abgaben[(z["k"], z["tag"], z["id"])] = {x: z[x] for x in ("befund", "datei", "versuch", "probe", "version")
+                    self.abgaben[(z["k"], z["tag"], z["id"])] = {x: z[x] for x in ("befund", "datei", "versuch", "probe", "version",
+                                                                                       "ziel", "notizen")
                                                                  if x in z}
         except (OSError, ValueError, KeyError, TypeError):
             pass
@@ -81,6 +82,7 @@ class Dienst:
         self._cache = {}
         self.versionen = os.path.join(basis, "versionen")
         self.wahl = K.WahlSpeicher(os.path.join(basis, "versionen_wahl.json"))
+        self.nb_ziel_pfad = os.path.join(basis, "nur_befund_ziel.json")   # Nur-Befund: → Vidierliste/Schreibraum je Kürzel
         self._manifest = (None, None)
 
     def manifest(self):
@@ -224,6 +226,62 @@ class Dienst:
         erg["hinweise"] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get("hinweise") or []]
         erg["fassung"] = fassung
         return erg
+
+    def nur_befund(self, tag, fid, ereignisse, version=None, basis="", kuerzel=""):
+        """kaiscribe-grundgeruest-bau-a: Befund rechts in der Nur-Befund-Ansicht (rg) mit nur_befund der Fassung (wie die
+        EXE, ohne Modell) → dict (maskiert) oder None. ziel_start = zuletzt gemerkte Einstellung des Kürzels."""
+        quelle, fassung = self.ks_quelle(version)
+        if not quelle:
+            return None
+        roh = next((r for r in ((self._json_tag(tag, "roh.json") or {}).get("faelle") or [])
+                    if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+        kette = ((self._json_tag(tag, "kette.json") or {}).get("faelle") or {}).get(fid) or {}
+        haus = next((r for r in ((self._json_tag(tag, "haus.json") or {}).get("faelle") or [])
+                     if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+        vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
+        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+        erg = BK.fassung(quelle).nur_befund(ereignisse, leist, kette.get("ibl") or None, vorbefund=vb,
+                                            kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
+                                            ziel=self.nb_ziel(kuerzel))
+        if erg is None:
+            return None
+        namen, geb = [x for x in roh.get("namen") or [] if x], roh.get("geb")
+        t = K.anzeige_maske(erg["text"], namen, geb)
+        if t != erg["text"]:
+            for x in ("grau", "diktiert", "gekoppelt", "rot"):
+                erg[x] = []
+        erg["text"] = t
+        erg.pop("intern", None)
+        for x in ("hinweise", "notizen", "meldungen"):
+            erg[x] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get(x) or []]
+        erg["fassung"] = fassung
+        return erg
+
+    def nb_ziel(self, kuerzel):
+        """Zuletzt gewählte Einstellung → Vidierliste/→ Schreibraum des Kürzels (zentral, an jedem Gerät gleich)."""
+        if not kuerzel:
+            return None
+        try:
+            with open(self.nb_ziel_pfad, encoding="utf-8") as f:
+                z = ((json.load(f).get(kuerzel) or {}).get("ziel"))
+            return z if z in ("vidierliste", "schreibraum") else None
+        except (OSError, ValueError, AttributeError):
+            return None
+
+    def nb_ziel_setzen(self, kuerzel, ziel):
+        import datetime as _dt  # noqa: PLC0415
+        with self.lock:
+            try:
+                with open(self.nb_ziel_pfad, encoding="utf-8") as f:
+                    d = json.load(f)
+                d = d if isinstance(d, dict) else {}
+            except (OSError, ValueError):
+                d = {}
+            d[kuerzel] = {"ziel": ziel, "zeit": _dt.datetime.now().isoformat(timespec="seconds")}
+            tmp = self.nb_ziel_pfad + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, self.nb_ziel_pfad)
 
     def geruest(self, tag, version=None):
         """Gerüst wie in der Ordi (geruest.py) für die KaiScribe-Fassung der Anfrage, sonst das der eingespielten."""
@@ -393,6 +451,8 @@ class Handler(BaseHTTPRequestHandler):
         if pfad == "/api/version":
             vi = d.versions_info(k)
             return self._json(200, vi or {"liste": [], "wahl": "live", "aktiv": None})
+        if pfad == "/api/nbziel":
+            return self._json(200, {"ziel": d.nb_ziel(k) or "vidierliste"})
         if pfad == "/api/tage":
             return self._json(200, {"tage": K.tage(d.daten), "variante": var, "kuerzel": k,
                                     "stt_rest_s": d.zaehler.stt_rest_s(k)})
@@ -567,6 +627,38 @@ class Handler(BaseHTTPRequestHandler):
             if erg is None:
                 return self._json(409, {"fehler": "kein Gerüst"})
             return self._json(200, erg)
+        if u.path == "/api/nurbefund":
+            # kaiscribe-grundgeruest-bau-a: Nur-Befund (rg) – Befund aus Gerüst + Ereignissen mit nur_befund der Fassung
+            tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
+            ev = body.get("ereignisse") or []
+            basis = str(body.get("basis") or "")[:60000]
+            if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid) or not isinstance(ev, list) or len(ev) > 400:
+                return self._json(400, {"fehler": "eingabe"})
+            ereignisse = []
+            for e in ev:
+                if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen"):
+                    return self._json(400, {"fehler": "eingabe"})
+                x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}
+                if x["art"] == "ersetzen":
+                    x["alt"] = str(e.get("alt") or "")[:4000]
+                    x["nr"] = int(e["nr"]) if isinstance(e.get("nr"), int) and 0 <= e["nr"] < 1000 else None
+                ereignisse.append(x)
+            if not d.fall(tag, self._variante(q), fid, k):
+                return self._json(404, {"fehler": "fall"})
+            try:
+                erg = d.nur_befund(tag, fid, ereignisse, self._version_der_anfrage(k, body), basis=basis, kuerzel=k)
+            except Exception as ex:   # noqa: BLE001
+                return self._json(500, {"fehler": "nurbefund", "art": type(ex).__name__})
+            if erg is None:
+                return self._json(409, {"fehler": "kein Gerüst"})
+            return self._json(200, erg)
+        if u.path == "/api/nbziel":
+            # Einstellung → Vidierliste/→ Schreibraum: IMMER die letzte merken (Georg 12.12.), je Kürzel zentral
+            z = str(body.get("ziel") or "")
+            if z not in ("vidierliste", "schreibraum"):
+                return self._json(400, {"fehler": "eingabe"})
+            d.nb_ziel_setzen(k, z)
+            return self._json(200, {"ziel": z})
         if u.path == "/api/abgabe":
             tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
             befund, diktat = str(body.get("befund") or "")[:60000], str(body.get("diktat") or "")[:60000]
@@ -594,7 +686,15 @@ class Handler(BaseHTTPRequestHandler):
                         + (f" · KaiScribe {version}" if version else ""))
                 with open(stamm + ".html", "x", encoding="utf-8") as fh:
                     fh.write(K.abgabe_html(kopf, befund, diktat))     # ordi-setting-n1: ohne Vergleich mit damals
-                d.abgaben[(k, tag, fid)] = {"befund": befund, "datei": stamm + ".docx", "versuch": n,
+                nb = {}
+                if str(body.get("ziel") or "") in ("vidierliste", "schreibraum"):   # Nur-Befund: Ziel + Notizen je Befund
+                    nb["ziel"] = str(body["ziel"])
+                if isinstance(body.get("notizen"), list) and body["notizen"]:
+                    nb["notizen"] = [str(x)[:500] for x in body["notizen"][:20]]
+                if nb:
+                    with open(stamm + ".ziel.json", "x", encoding="utf-8") as fh:
+                        json.dump(nb, fh, ensure_ascii=False)
+                d.abgaben[(k, tag, fid)] = {"befund": befund, "datei": stamm + ".docx", "versuch": n, **nb,
                                             **({"version": version} if version else {}),
                                             **({"probe": True} if body.get("probe") else {})}
                 d.abgaben_sichern()

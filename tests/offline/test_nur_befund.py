@@ -1,0 +1,236 @@
+"""Gate kaiscribe-grundgeruest-bau-a – „Nur Befund“ (Georg Riegler 12.12.2026, Bau-Go; Konzept §1–6, 7, 11).
+
+source_code/nur_befund.py rechnet den Befund rechts aus Gerüst + Ereignissen (ohne Modell, 0 $), gleich für EXE und Übung:
+ A  Sprachbefehle nur als eigener Satz, STT-tolerant (korrigiere/statt/ersetze, streiche, rückgängig, Seite, Notiz,
+    zur Korrektur / direkt vidieren, fertig) – ein Befehl kommt nie in den Befund
+ B  Live-Einarbeitung: Satz ersetzt den passenden Normalsatz, jeder ergebnisrelevante Satz = Ergebnis-Punkt
+ C  Korrigieren/Streichen/Rückgängig ziehen Beschreibung UND Ergebnis mit
+ D  Kopplung Beschreibung↔Ergebnis: zuletzt diktiert gewinnt (Grad), im selben Diktat widersprüchlich → rote Zeile
+ E  Seite überall (Titel, Befund, Ergebnis), Becken/WS ohne Seite bleiben
+ F  Markierung überdiktieren (genau die markierte Stelle, auch wenn der Text zweimal vorkommt)
+ G  EOL vormerken, Ziel je Arzt zentral (immer die letzte Einstellung), Ziel-Datei je Befund für den Roboter
+ H  Übungsdienst /api/nurbefund + /api/nbziel + Abgabe mit Ziel/Notizen; Schalter je Kürzel (rg an, kp aus)
+Aufruf: python3 tests/offline/test_nur_befund.py"""
+import json
+import pathlib
+import sys
+import tempfile
+import threading
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "uebung"))
+import befund_kette as BK  # noqa: E402
+
+fails = 0
+
+
+def check(name, ok, detail=""):
+    global fails
+    print(("✅ " if ok else "❌ ") + name + ("" if ok else f"  → {str(detail)[:900]}"))
+    fails += 0 if ok else 1
+
+
+def L(kurz, text, vorlage, seite=None):
+    return {"kurz": kurz, "text": text, "appc": "", "modalitaet": "Röntgen", "seite": seite, "vorlage": vorlage,
+            "ohne_vorlage": False, "bekannt": True}
+
+
+KNIE = [L("knie2r", "Kniegelenk re. 2 Ebenen", "kniegelenk_in_2_ebenen", "rechts")]
+F = BK.fassung(str(ROOT / "source_code"))
+
+
+def nb(evs, leist=KNIE, **kw):
+    return F.nur_befund([{"art": "diktat", "text": e} if isinstance(e, str) else e for e in evs], leist, None, None, "rg", **kw)
+
+
+def bef(text):
+    return text.split("## Befund", 1)[1].split("## Ergebnis")[0]
+
+
+def erg(text):
+    return text.rsplit("## Ergebnis", 1)[1].strip()
+
+
+with F._eingesetzt():
+    import nur_befund as M  # noqa: E402
+
+    # ── A Sprachbefehle ──
+    B = M.befehl
+    check("A1 korrigiere X statt Y", (B("Korrigiere mäßige statt geringe.").art, B("Korrigiere mäßige statt geringe.").alt,
+                                     B("Korrigiere mäßige statt geringe.").neu) == ("ersetzen", "geringe", "mäßige"))
+    check("A2 STT-Varianten: korrigier / anstelle von / ersetze … durch", B("korrigier hochgradige anstelle von mäßige").alt == "mäßige"
+          and B("Ersetze Erguss durch Zyste").neu == "Zyste" and B("ersetze lateral mit medial").alt == "lateral")
+    check("A3 „statt Y X“ (Trennstelle später)", B("Statt geringe mäßige.").art == "statt" and B("Statt geringe mäßige.").roh == "geringe mäßige")
+    check("A4 streiche den letzten Satz / streiche Erguss-Satz / den Satz mit Erguss",
+          B("Streiche den letzten Satz.").art == "streiche_letzten" and B("Streiche Erguss-Satz.").wort == "Erguss"
+          and B("Lösche den Satz mit dem Erguss").wort == "Erguss")
+    check("A5 Rückgängig / Seite links / Seite wechseln", B("Rückgängig.").art == "rueckgaengig" and B("Seite links.").seite == "links"
+          and B("Seite wechseln").art == "seite_wechseln")
+    check("A6 Notiz (auch „Notiz Doppelpunkt“)", B("Notiz: bitte Vorbefund anfordern.").text == "Bitte Vorbefund anfordern"
+          and M.befehl(M.saetze("Notiz Doppelpunkt Patientin ruft an")[0]).text == "Patientin ruft an")
+    check("A7 zur Korrektur / direkt vidieren / fertig", B("Zur Korrektur.").art == "zur_korrektur"
+          and B("Direkt vidieren.").art == "direkt_vidieren" and B("Fertig.").art == "fertig")
+    check("A8 Befundsätze sind keine Befehle", all(B(s) is None for s in (
+        "Kein Hinweis auf eine Fraktur.", "Seitengleiche Gelenkspalten.", "Statthafte Stellung.", "Fertigteil nicht erkennbar.",
+        "Hinweis auf geringen Erguss.", "Streifige Verdichtung.", "Notwendige Kontrolle in 6 Wochen.")))
+    check("A9 Befehl nach Abkürzung bekommt eigenen Satz („… li. Notiz: …“)",
+          M.saetze("Seite li. Notiz: bitte anrufen.") == ["Seite li.", "Notiz: bitte anrufen."], M.saetze("Seite li. Notiz: bitte anrufen."))
+    check("A10 „Ergebnis: …“ wird erkannt", M.ergebnis_kopf("Ergebnis: mäßige Gonarthrose.") == "Mäßige Gonarthrose.")
+    check("A11 Grad-Wörter in der Form des alten Worts", (M.grad_form(2, "Geringgradige"), M.grad_form(3, "geringe"),
+                                                       M.grad_form(1, "mäßig")) == ("Mäßiggradige", "hochgradige", "gering"))
+
+# ── B Live-Einarbeitung ──
+s = nb(["Gelenkspalt medial gering verschmälert. Kein Gelenkerguss."])
+check("B1 Satz ersetzt den Normalsatz an seiner Stelle", "Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial gering "
+      "verschmälert. Kein Hinweis auf freie Gelenkkörper." in s["text"] and "Der Gelenkspalt ist allseits normal weit" not in s["text"], s["text"])
+check("B2 nicht-pathologischer Satz ohne Ergebnis-Punkt, Normal-Ergebnis ersetzt", erg(s["text"]) == "Gelenkspalt medial gering verschmälert.",
+      erg(s["text"]))
+s = nb(["Geringgradige Gonarthrose medial. Kleiner Gelenkerguss."])
+check("B3 jeder ergebnisrelevante Satz = eigener Punkt", erg(s["text"]) == "Geringgradige Gonarthrose medial.\nKleiner Gelenkerguss.", erg(s["text"]))
+check("B4 Marken: diktiert farbig, Rest grau", s["diktiert"] and s["grau"] and s["saetze"] == 2)
+
+# ── C Korrektur zieht Beschreibung und Ergebnis mit ──
+s = nb(["Geringgradige Gonarthrose medial.", "Korrigiere mäßiggradige statt geringgradige."])
+check("C1 korrigiere → Befund UND Ergebnis", "Mäßiggradige Gonarthrose medial." in bef(s["text"]) and erg(s["text"]) == "Mäßiggradige Gonarthrose medial."
+      and "Korrigiere" not in s["text"], s["text"])
+s = nb(["Geringgradige Gonarthrose medial.", "Statt geringe mäßige."])
+check("C2 „statt geringe mäßige“ (Stamm + Grad-Form)", erg(s["text"]) == "Mäßiggradige Gonarthrose medial.", s["text"])
+s = nb(["Kleiner Gelenkerguss.", "Streiche den letzten Satz."])
+check("C3 streiche den letzten Satz → Normalbefund + Normal-Ergebnis zurück", erg(s["text"]) == "Regelrechte Darstellung des Kniegelenkes rechts."
+      and "Erguss" not in s["text"], s["text"])
+s = nb(["Kleiner Gelenkerguss. Geringgradige Gonarthrose medial.", "Streiche Erguss-Satz."])
+check("C4 streiche <Stichwort>-Satz", "Erguss" not in s["text"] and "Gonarthrose" in erg(s["text"]), s["text"])
+s = nb(["Streiche Weichteile-Satz."])
+check("C5 streiche einen Normalsatz (Stichwort)", "Unauffällige Weichteile" not in s["text"], s["text"])
+s = nb(["Kleiner Gelenkerguss. Geringgradige Gonarthrose medial. Rückgängig."])
+check("C6 Rückgängig nimmt den letzten Schritt zurück", "Gonarthrose" not in s["text"] and "Kleiner Gelenkerguss." in erg(s["text"]), s["text"])
+s = nb(["Geringgradige Gonarthrose medial.", "Korrigiere Zyste statt Erguss."])
+check("C7 Korrektur ohne Treffer → rote Zeile, nichts geraten", s["rot"] and "⚠ Prüfen: Korrigiert „Erguss“ → „Zyste“ nicht gefunden" in s["text"], s["text"])
+
+# ── D Kopplung ──
+s = nb(["Gelenkspalt medial geringgradig verschmälert.", "Ergebnis: mäßiggradige Gonarthrose medial."])
+check("D1 Ergebnis später diktiert → Beschreibung zieht nach (nachgezogen markiert)",
+      "Gelenkspalt medial mäßiggradig verschmälert." in bef(s["text"]) and erg(s["text"]) == "Mäßiggradige Gonarthrose medial."
+      and s["gekoppelt"] and not s["rot"], s["text"])
+s = nb(["Ergebnis: geringgradige Gonarthrose medial. Gelenkspalt medial geringgradig verschmälert.", "Korrigiere hochgradig statt geringgradig."])
+check("D2 Beschreibung später geändert → Ergebnis zieht nach", erg(s["text"]) == "Hochgradige Gonarthrose medial."
+      and "hochgradig verschmälert" in s["text"], s["text"])
+s = nb(["Gelenkspalt medial geringgradig verschmälert. Ergebnis: mäßiggradige Gonarthrose medial."])
+check("D3 im selben Diktat widersprüchlich → rote Zeile (Schreibkraft), nichts angeglichen",
+      "⚠ Prüfen: Ergebnis und Beschreibung widersprechen sich im Grad" in bef(s["text"]) and "geringgradig verschmälert" in s["text"], s["text"])
+s = nb(["Ergebnis: mäßiggradige Gonarthrose medial."])
+check("D4 Ergebnis ohne passende Beschreibung → Satz in der Beschreibung ergänzt", "Mäßiggradige Gonarthrose medial." in bef(s["text"])
+      and erg(s["text"]) == "Mäßiggradige Gonarthrose medial.", s["text"])
+
+# ── E Seite ──
+s = nb(["Geringgradige Gonarthrose medial. Seite links."])
+check("E1 Seite links: Titel + Normal-Ergebnis", s["text"].startswith("## Kniegelenk links in 2 Ebenen") and "rechts" not in s["text"], s["text"])
+s = nb(["Seite wechseln."])
+check("E2 Seite wechseln (⇄)", "Kniegelenk links" in s["text"] and "Kniegelenkes links" in s["text"], s["text"])
+s = nb(["Seite wechseln.", "Rückgängig."])
+check("E3 Seite rückgängig", "Kniegelenk rechts" in s["text"], s["text"])
+BECKEN_KNIE = [L("bue", "Beckenübersicht", "beckenuebersicht"), L("knie2r", "Kniegelenk re. 2 Ebenen", "kniegelenk_in_2_ebenen", "rechts")]
+with F._eingesetzt():
+    import nur_befund as M  # noqa: E402,F811
+    i2 = "## Beckenübersicht\n\n## Befund\nBeckenschiefstand 7 mm rechts tieferstehend.\n\n## Ergebnis\nBeckenschiefstand rechts.\n\n\n## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormal.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts."
+    t2 = M.seite_setzen(i2, "links")
+    check("E4 Abschnitt ohne Seite (Becken) bleibt", "rechts tieferstehend" in t2 and "Beckenschiefstand rechts." in t2
+          and "Kniegelenk links" in t2 and "Kniegelenkes links" in t2, t2)
+
+# ── F Markierung überdiktieren ──
+s0 = nb([])
+t0 = s0["text"]
+s = nb([{"art": "ersetzen", "alt": "Unauffällige Weichteile.", "text": "Weichteilschwellung prätibial.", "nr": 0}])
+check("F1 markierter Normalsatz ersetzt (wörtlich das Diktat)", "Weichteilschwellung prätibial." in s["text"]
+      and "Unauffällige Weichteile" not in s["text"] and any("Ersetzt markierten Text" in m for m in s["meldungen"]), s["text"])
+s = nb(["Kleiner Gelenkerguss.", {"art": "ersetzen", "alt": "Kleiner", "text": "Mäßiger", "nr": 0}])
+check("F2 Markierung in diktiertem Satz → Befund und Ergebnis", "Mäßiger Gelenkerguss." in bef(s["text"]) and erg(s["text"]) == "Mäßiger Gelenkerguss.", s["text"])
+s = nb([{"art": "ersetzen", "alt": "regelrecht", "text": "vermindert", "nr": 1}])
+check("F3 mehrfach vorhandener Text: genau die markierte (2.) Stelle", "Mineralgehalt und Knochenstruktur sind vermindert." in s["text"]
+      and "Patella in regelrechter Position" in s["text"]
+      and s["text"].count("regelrecht") == t0.count("regelrecht") - 1, s["text"])
+
+# ── G EOL, Ziel ──
+with F._eingesetzt():
+    import nur_befund as M  # noqa: E402,F811
+    e = M.EolVormerkung()
+    check("G1 EOL während Einarbeitung vorgemerkt, danach automatisch", e.eol(2) == "vorgemerkt" and not e.eingearbeitet(1)
+          and e.eingearbeitet(0) and not e.eingearbeitet(0) and e.eol(0) == "jetzt")
+    with tempfile.TemporaryDirectory() as td:
+        p = str(pathlib.Path(td) / "Daten" / "nur_befund_ziel.json")
+        check("G2 Ziel fehlt → Vidierliste", M.ziel_lesen(p, "rg") == "vidierliste")
+        M.ziel_schreiben(p, "rg", "schreibraum")
+        M.ziel_schreiben(p, "kp", "vidierliste")
+        check("G3 Ziel je Arzt zentral gemerkt (letzte Einstellung)", M.ziel_lesen(p, "RG") == "schreibraum" and M.ziel_lesen(p, "kp") == "vidierliste")
+        q = M.ziel_datei_befund(td, "451898001", "schreibraum", ["Bitte Vorbefund anfordern"])
+        check("G4 Ziel-Datei je Befund für den Roboter", json.load(open(q, encoding="utf-8")) == {"ziel": "schreibraum", "notizen": ["Bitte Vorbefund anfordern"]})
+    check("G5 Schalter: rg an, kp aus; config NUR_BEFUND übersteuert", M.aktiv("rg") and not M.aktiv("kp") and M.aktiv("kp", "rg,kp")
+          and not M.aktiv("rg", "aus"))
+s = nb(["Geringgradige Gonarthrose medial. Notiz: bitte Vorbefund anfordern. Zur Korrektur."])
+check("G6 Notiz nur Hinweisleiste, Ziel Schreibraum", s["notizen"] == ["Bitte Vorbefund anfordern"] and "Notiz" not in s["text"]
+      and "Vorbefund" not in s["text"] and s["ziel"] == "schreibraum", s)
+s = nb(["Direkt vidieren.", "Rückgängig."], ziel="schreibraum")
+check("G7 Ziel-Befehl rückgängig → gemerkte Einstellung", s["ziel"] == "schreibraum", s["ziel"])
+s = nb(["Fertig."])
+check("G8 „Fertig“ = EOL-Wunsch, nie Text", s["fertig"] and "Fertig" not in s["text"])
+
+# ── B/C Befund von Hand geändert → weiter ──
+with F._eingesetzt():
+    import nur_befund as M  # noqa: E402,F811
+    zwei = ("## Beckenübersicht\n\n## Befund\nNormal.\n\n\n## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormal.\n\n## Ergebnis\n"
+            "1. Regelrechte Darstellung des Beckens.\n2. Regelrechte Darstellung des Kniegelenkes rechts.")
+    it = M.intern_aus_text(zwei)
+    check("H0 Ergebnis (b) → je Abschnitt (1:1)", it.count("## Ergebnis") == 2 and "Kniegelenkes rechts." in it.split("## Kniegelenk")[1], it)
+
+# ── H Übungsdienst ──
+import uebung_dienst as D  # noqa: E402
+import uebung_kern as K  # noqa: E402
+import soll_faelle as S  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    basis = pathlib.Path(td) / "basis"
+    basis.mkdir()
+    (basis / "konten.json").write_text(json.dumps({"rg": K.kennwort_hash("x-rg"), "kp": K.kennwort_hash("x-kp")}))
+    fa = [{"id": "NB-T", "kuerzel": "rg", "leistungen": KNIE, "soll": ""}]
+    ids = S.basis_bauen(str(basis), faelle=fa)
+    dienst = D.Dienst(str(basis), ablage=str(pathlib.Path(td) / "ablage"))
+    dienst.ks_prog = str(ROOT / "source_code")
+    srv = D.server(dienst, "127.0.0.1", 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}"
+
+    def post(pfad, body, token=""):
+        r = urllib.request.Request(url + pfad, data=json.dumps(body).encode(), method="POST",
+                                   headers={"Content-Type": "application/json", **({"Authorization": "Bearer " + token} if token else {})})
+        with urllib.request.urlopen(r, timeout=60) as h:
+            return json.loads(h.read())
+
+    def get(pfad, token):
+        r = urllib.request.Request(url + pfad, headers={"Authorization": "Bearer " + token})
+        with urllib.request.urlopen(r, timeout=60) as h:
+            return json.loads(h.read())
+    tok = post("/api/anmelden", {"kuerzel": "rg", "kennwort": "x-rg"})["token"]
+    rh = ids["NB-T"]
+    j = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "ereignisse": [{"art": "diktat", "text": "Geringgradige Gonarthrose medial. Notiz: bitte anrufen."}]}, tok)
+    direkt = nb(["Geringgradige Gonarthrose medial. Notiz: bitte anrufen."])
+    check("H1 /api/nurbefund ≡ EXE-Kette (nur_befund der Fassung)", j["text"] == direkt["text"] and j["notizen"] == ["Bitte anrufen"]
+          and "intern" not in j, j)
+    check("H2 Ziel ohne Wahl = Vidierliste", get("/api/nbziel", tok)["ziel"] == "vidierliste")
+    post("/api/nbziel", {"ziel": "schreibraum"}, tok)
+    tok2 = post("/api/anmelden", {"kuerzel": "rg", "kennwort": "x-rg"})["token"]
+    j2 = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "ereignisse": []}, tok2)
+    check("H3 Ziel zentral gemerkt (neue Anmeldung/anderes Gerät)", get("/api/nbziel", tok2)["ziel"] == "schreibraum" and j2["ziel"] == "schreibraum")
+    tok_kp = post("/api/anmelden", {"kuerzel": "kp", "kennwort": "x-kp"})["token"]
+    check("H4 je Kürzel getrennt (kp bleibt Vidierliste)", get("/api/nbziel", tok_kp)["ziel"] == "vidierliste")
+    a = post("/api/abgabe", {"tag": S.SOLL_TAG, "id": rh, "befund": j["text"], "diktat": "", "ziel": "schreibraum",
+                             "notizen": ["Bitte anrufen"]}, tok)
+    zj = list((pathlib.Path(td) / "ablage").rglob("*.ziel.json"))
+    check("H5 Abgabe legt Ziel + Notizen neben den Befund (nie im Befund)", a["ok"] and zj
+          and json.loads(zj[0].read_text(encoding="utf-8")) == {"ziel": "schreibraum", "notizen": ["Bitte anrufen"]}, zj)
+    j3 = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "basis": j["text"].replace("medial", "lateral"),
+                                 "ereignisse": [{"art": "diktat", "text": "Kleiner Gelenkerguss."}]}, tok)
+    check("H6 nach Änderung von Hand: geänderter Stand ist die Basis", "lateral" in j3["text"] and "Kleiner Gelenkerguss." in j3["text"], j3["text"])
+    srv.shutdown()
+
+print(f"\nFEHLER: {fails}")
+sys.exit(1 if fails else 0)

@@ -10,6 +10,8 @@ Diktat) + erwartetes Befundfeld WÖRTLICH. Jeder Fall läuft
     _pipeline_kontext, Gerüst beim Öffnen wie _normalgeruest_pruefen, nach dem Diktat normalgeruest.abschluss)
   - und im Browser durch die Übung (tools/uebung/e2e_uebung_web.py --soll: Übungsdienst + Web-App, gerendertes Feld).
 Modell = deterministische Attrappe (paritaet.attrappe), in beiden Wegen gleich; die meisten Fälle brauchen gar keins.
+art „nurbefund“ (kaiscribe-grundgeruest-bau-a): Ereignisfolge (Diktat-Abschnitte/Sprachbefehle, Markierung überdiktiert) →
+nur_befund.rendern; im Browser getippt in die Nur-Befund-Zeile (bzw. Markierung im Befund + Satz), dazu Notizen/Ziel/EOL.
 
 Regel ohne Soll-Fall = rot: jede Regel im Register braucht einen Fall, ausgenommen der eingefrorene Altbestand
 (tests/regel_register/soll_altbestand.json – darf nur schrumpfen, nie wachsen; Nachrüsten = Folgejob).
@@ -71,6 +73,10 @@ def exe_ist(f, fall):
     vb = fall.get("vorbefund")
     kz = fall.get("kuerzel") or "rg"
     diktat = fall.get("diktat") or ""
+    if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
+        st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz) or {}
+        return {"text": st.get("text", ""), "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
+                "ziel": st.get("ziel"), "fertig": bool(st.get("fertig"))}
     if fall.get("art") == "live":                   # RaKScribe._live_rechts = normalgeruest.live_stand (ohne Modell)
         g = f.geruest_live(diktat, leist, ibl, vorbefund=vb, kuerzel=kz)
         return {"text": (g or {}).get("text", ""), "hinweise": list((g or {}).get("hinweise") or [])}
@@ -108,6 +114,12 @@ def vergleichen(fall, ist):
     for h in fall.get("nicht_hinweise") or []:
         if h in hin:
             return False, f"Hinweis darf nicht: {h}"
+    if "soll_notizen" in fall and list(ist.get("notizen") or []) != list(fall["soll_notizen"]):
+        return False, f"Notizen ≠ Soll: {ist.get('notizen')}"
+    if fall.get("art") == "nurbefund" and (ist.get("ziel") or None) != (fall.get("soll_ziel") or None):
+        return False, f"Ziel ≠ Soll: {ist.get('ziel')}"
+    if fall.get("art") == "nurbefund" and bool(ist.get("fertig")) != bool(fall.get("soll_fertig")):
+        return False, "EOL-Wunsch („Fertig“) ≠ Soll"
     return True, ""
 
 
@@ -177,8 +189,13 @@ def bericht_md(faelle, erg_exe, erg_browser=None):
         e, b = ex.get(fa["id"]) or {}, br.get(fa["id"])
         gruen = e.get("ok") and (b is None or b.get("ok"))
         z.append(f"### {fa['id']} – {'🟢 grün' if gruen else '🔴 rot'}")
+        ev = " → ".join((f"„{e.get('text')}“" if e.get("art", "diktat") == "diktat"
+                         else f"markiert „{e.get('alt')}“ + diktiert „{e.get('text')}“") for e in fa.get("ereignisse") or [])
         z.append(f"Regeln: {', '.join(fa.get('regeln') or [])} · Herkunft: {fa.get('herkunft', '-')}"
-                 + (f" · Diktat: „{fa['diktat']}“" if fa.get("diktat") else " · beim Öffnen"))
+                 + (f" · Nur Befund: {ev}" if ev else f" · Diktat: „{fa['diktat']}“" if fa.get("diktat") else " · beim Öffnen")
+                 + (f" · Notiz: {fa['soll_notizen']}" if fa.get("soll_notizen") else "")
+                 + (f" · Ziel: {fa['soll_ziel']}" if fa.get("soll_ziel") else "")
+                 + (" · EOL vorgemerkt" if fa.get("soll_fertig") else ""))
         z.append("\nSoll:\n```\n" + norm(fa.get("soll")) + "\n```")
         if not e.get("ok"):
             z.append(f"Ist EXE-Kette ({e.get('grund')}):\n```\n" + norm((e.get("ist") or {}).get("text")) + "\n```")
