@@ -2934,6 +2934,34 @@
     ]
    },
    "notiz": "Ursache: _nur_geruest() verlangt ein leeres Diktat-Feld; beim getippten Text steht dort der Text → Einbau NEU. Jetzt _feld_ist_geruest() (nur das Befundfeld)."
+  },
+  {
+   "id": "kp-senf-ohne-vermerke",
+   "titel": "Kompakt (kp): Senf als Basis ohne Senf-Vermerke – kein Status-Präfix („unauffällig:“, „Nachaufnahme: unauffällig:“), keine Sätze über die gezeigten Bilder/CAS-Platzhalter („[uex1] … nicht enthalten“), kein „Einschränkung: …“, kein „(Vergleich: …)“ am Satzende",
+   "quelle": "Übung Tag 09.12.2026, RH57 kp (Bericht kaiscribe-uebung-geruest-fehlt-n2 §4; Brief n3 Punkt 2, Georg 12.12.2026: „Erst testen, dann freigeben“)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/kompakt.py": [
+     "def senf_meta_weg(text):",
+     "            text = senf_meta_weg(text)"
+    ]
+   },
+   "notiz": "Senf als Basis in kp bleibt gewollt (kompakt.py Kopf, Peters Freigabe); nur die Arbeitsvermerke der VM fallen weg."
+  },
+  {
+   "id": "kp-senf-je-untersuchung",
+   "titel": "Kompakt (kp): ein Senf-Block für mehrere CAS-Untersuchungen (Kopf „kniepatr,uex1“) wird je Untersuchung aufgeteilt – eigener Senf-Titel je Untersuchung in CAS-Reihenfolge, keine Untersuchung doppelt (Kombi-Titel + eigener Abschnitt); fehlt dem Senf-Abschnitt das Ergebnis, rote Prüfzeile statt erfundenem Ergebnis",
+   "quelle": "Übung Tag 09.12.2026, RH57 kp (Bericht kaiscribe-uebung-geruest-fehlt-n2 §4; Brief n3 Punkt 2, Georg 12.12.2026: „Erst testen, dann freigeben“)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/kompakt.py": [
+     "def _bloecke_aufteilen(bloecke, unters, leistungen, titel_map, templates):",
+     "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+    ]
+   },
+   "notiz": "Zuordnung je Senf-Zeile über die Titelwörter der Untersuchung („Ganzbein rechts stehend …“ → Ganzbeinaufnahme), sonst erste Untersuchung. Mammo/Vorbefund/Vara-Blöcke unverändert."
   }
  ]
 }

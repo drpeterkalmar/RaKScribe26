@@ -169,6 +169,211 @@
    "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nLateral mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Zentrierte Lage der Patella.\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\n1. Geringgradige laterale und mäßige mediale Gonarthrose (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
   },
   {
+   "id": "RH57-KP-OEFFNEN",
+   "herkunft": "Übung Tag 09.12., RH57 kp (Kompakt mit Senf, Bericht n2 §4)",
+   "regeln": [
+    "kp-senf-ohne-vermerke",
+    "kp-senf-je-untersuchung"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "kniepatr",
+     "text": "Kniegelenk rechts mit axialer Patella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912090571",
+     "ziffer": 2,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "aktualisiert": "2026-12-09T10:00:00"
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991209057",
+    "eintraege": [
+     {
+      "id": "f_1ef89ead9a2b",
+      "status": "fertig",
+      "zeit": "2026-12-09T09:47:57",
+      "art": "Röntgen",
+      "untersuchung": "kniepatr,uex1",
+      "titel": {
+       "kniepatr": "Röntgen des rechten Kniegelenks in 2 Ebenen mit Patella axial",
+       "uex1": "Ganzbeinaufnahme im Stand"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 57 · kniepatr,uex1 · unauffällig: Keine Fraktur, auch nicht am medialen Tibiaplateau. Knie-TEP rechts (neu gegenüber der Voraufnahme vor 4 Monaten) regelrecht einliegend, ohne Lockerungszeichen. Patella zentriert. Die Ganzbeinaufnahme [uex1] ist unter den gezeigten Bildern nicht enthalten. (Vergleich: Voraufnahme vor 4 M)"
+      ]
+     },
+     {
+      "id": "f_d8958b771bc8",
+      "status": "fertig",
+      "zeit": "2026-12-09T10:13:03",
+      "art": "Röntgen",
+      "untersuchung": "kniepatr,uex1",
+      "titel": {
+       "kniepatr": "Röntgen des rechten Kniegelenks in 2 Ebenen mit Patella axial",
+       "uex1": "Ganzbeinaufnahme im Stand"
+      },
+      "nachaufnahme": 1,
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 57 · kniepatr,uex1 · Nachaufnahme: unauffällig: Ganzbein rechts stehend, nur a.p.: KTEP rechts (neu gegenüber Voraufnahme) regelrecht einliegend, ohne erkennbare Lockerungszeichen. Am medialen Tibiaplateau bzw. Schraubeneintrittsort keine Fraktur erkennbar. Beinachse grob gerade, Hüfte und OSG ohne Besonderheiten. Einschränkung: nur 1 Ebene und Übersichtsmaßstab. (Vergleich: Voraufnahme vor 4 M)"
+      ]
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 57 · kniepatr,uex1 · unauffällig: Keine Fraktur, auch nicht am medialen Tibiaplateau. Knie-TEP rechts (neu gegenüber der Voraufnahme vor 4 Monaten) regelrecht einliegend, ohne Lockerungszeichen. Patella zentriert. Die Ganzbeinaufnahme [uex1] ist unter den gezeigten Bildern nicht enthalten. (Vergleich: Voraufnahme vor 4 M)",
+     "RH 57 · kniepatr,uex1 · Nachaufnahme: unauffällig: Ganzbein rechts stehend, nur a.p.: KTEP rechts (neu gegenüber Voraufnahme) regelrecht einliegend, ohne erkennbare Lockerungszeichen. Am medialen Tibiaplateau bzw. Schraubeneintrittsort keine Fraktur erkennbar. Beinachse grob gerade, Hüfte und OSG ohne Besonderheiten. Einschränkung: nur 1 Ebene und Übersichtsmaßstab. (Vergleich: Voraufnahme vor 4 M)"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2026-12-09T10:13:03"
+   },
+   "nicht_hinweise": [
+    "Platzhalter [uex1]"
+   ],
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Browser-Probe meldet sich als rg an (Vollansicht); die kp-Ansicht der Übung ist geruest.json[kp] = kompakt.vorschlag derselben Fassung (Dienst rechnet nicht selbst) – geprüft in der EXE-Kette",
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen mit Patella axial\n\n## Befund\nKeine Fraktur, auch nicht am medialen Tibiaplateau. Knie-TEP rechts (neu gegenüber der Voraufnahme vor 4 Monaten) regelrecht einliegend, ohne Lockerungszeichen. Patella zentriert.\n⚠ Prüfen: Senf ohne Ergebnis – Ergebnis bitte ergänzen\n\n## Ganzbeinaufnahme im Stand\n\n## Befund\nGanzbein rechts stehend, nur a.p.: KTEP rechts (neu gegenüber Voraufnahme) regelrecht einliegend, ohne erkennbare Lockerungszeichen. Am medialen Tibiaplateau bzw. Schraubeneintrittsort keine Fraktur erkennbar. Beinachse grob gerade, Hüfte und OSG ohne Besonderheiten.\n\n## Ergebnis\nRegelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm).\n\nAnmerkung: HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "RH80-KP-OEFFNEN",
+   "herkunft": "Übung Tag 03.12., RH80 kp (Senf mit Marken „[hüop] Befund: …“ je CAS-Untersuchung; vorher Kombi-Titel, „… Befund:“, Hüfte links doppelt)",
+   "regeln": [
+    "kp-senf-ohne-vermerke",
+    "kp-senf-je-untersuchung"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "1.0.0.5-2-1",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "hül",
+     "text": "Hüfte links",
+     "appc": "1.2.0.5-2-1",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991203080",
+    "eintraege": [
+     {
+      "id": "f_2e0b2cb44ff2",
+      "status": "fertig",
+      "zeit": "2026-12-03T11:13:04",
+      "art": "Röntgen",
+      "untersuchung": "hüop,hül",
+      "titel": {
+       "hüop": "Röntgen des Hüftgelenks bei Endoprothese",
+       "hül": "Röntgen des linken Hüftgelenks in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 80 · hüop,hül · [hüop] Befund: Hüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich. Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar. [hüop] Nebenbefund: Phlebolithen im kleinen Becken. [hüop] Ergebnis: Hüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche… (Voraufnahme vorhanden, ohne verwertbares Bild)"
+      ]
+     },
+     {
+      "id": "a_9681db6baae9",
+      "status": "fertig",
+      "zeit": "2026-12-03T11:13:05",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "pruefen": false,
+      "abgleich": [
+       {
+        "art": "klammer",
+        "modul": "rbfracture",
+        "text": "RBfracture: keine Fraktur"
+       }
+      ],
+      "sig": "c38d538587c0f0d9",
+      "vorrang": {
+       "basis": "29865036f583",
+       "zeilen": [
+        "RH 80 · hüop,hül · [hüop] Befund: Hüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich (RBfracture: keine Fraktur). Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar. [hüop] Nebenbefund: Phlebolithen im kleinen Becken. [hüop] Ergebnis: Hüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche… (Voraufnahme vorhanden, ohne verwertbares Bild)"
+       ],
+       "feld": [
+        "RH 80 · hüop,hül · [hüop] Befund: Hüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich (RBfracture: keine Fraktur). Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar. [hüop] Nebenbefund: Phlebolithen im kleinen Becken. [hüop] Ergebnis: Hüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche… (Voraufnahme vorhanden, ohne verwertbares Bild)"
+       ],
+       "auffaellig": false,
+       "module": [
+        "rbfracture"
+       ],
+       "gestrichen": 0
+      }
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 80 · hüop,hül · [hüop] Befund: Hüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich (RBfracture: keine Fraktur). Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar. [hüop] Nebenbefund: Phlebolithen im kleinen Becken. [hüop] Ergebnis: Hüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche… (Voraufnahme vorhanden, ohne verwertbares Bild)"
+    ],
+    "senf_original": [
+     "RH 80 · hüop,hül · [hüop] Befund: Hüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich. Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar. [hüop] Nebenbefund: Phlebolithen im kleinen Becken. [hüop] Ergebnis: Hüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche… (Voraufnahme vorhanden, ohne verwertbares Bild)"
+    ],
+    "zeilen_feld": [
+     "RH 80 · hüop,hül · [hüop] Befund: Hüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich (RBfracture: keine Fraktur). Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar. [hüop] Nebenbefund: Phlebolithen im kleinen Becken. [hüop] Ergebnis: Hüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche… (Voraufnahme vorhanden, ohne verwertbares Bild)"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2026-12-03T11:13:05"
+   },
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = geruest.json[kp] = kompakt.vorschlag)",
+   "soll": "## Röntgen des Hüftgelenks bei Endoprothese\n\n## Befund\nHüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich (RBfracture: keine Fraktur). Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar.\nNebenbefund: Phlebolithen im kleinen Becken.\n\n## Ergebnis\nHüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche….\n\n## Röntgen des linken Hüftgelenks in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes links."
+  },
+  {
    "id": "GA-ALLES-UNAUFFAELLIG",
    "herkunft": "Abnahme GA (Georg 11.12.)",
    "regeln": [

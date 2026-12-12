@@ -96,6 +96,7 @@ class SenfBlock:
     zusatz: List[str] = field(default_factory=list)     # „IB Lab: …“, „Rho: …“, „RBfracture …“ (Abgleich)
     vara: List[str] = field(default_factory=list)       # „Vara: …“
     vorbefund: List[str] = field(default_factory=list)  # unauffällige Mammo: Text des Vorbefunds (VM senf_vorbefund)
+    kurz_je_zeile: dict = field(default_factory=dict)   # n3: Zeile → CAS-Kürzel aus der VM-Marke „[hüop] Befund: …“
 
     @property
     def inhalt(self):
@@ -183,22 +184,26 @@ def senf_stand(d, leistungen=None):
             if z in vb_zeilen or inhalt in vb_zeilen:
                 akt.vorbefund.append(inhalt)
                 continue
-            m = _LABEL.match(inhalt)
-            art_z = (m.group(1).lower() if m else "befund")
-            text = inhalt[m.end():] if m else inhalt
             if kopf and _senf.block_status(z):           # „RH 1 · bü · unauffällig“ als einzige Zeile
                 akt.status = akt.status or "unauffällig"
                 continue
-            text, weg = _ohne_empfehlung(_rein(text))
-            stand.empfehlungen_weg += weg
-            if not text:
-                continue
-            if art_z.startswith("neben"):
-                akt.neben.append(text)
-            elif art_z in ("ergebnis", "beurteilung"):
-                akt.ergebnis.append(text)
-            else:
-                akt.befund.append(text)
+            for kurz_seg, seg in _segmente(inhalt):
+                m = _LABEL.match(seg)
+                art_z = (m.group(1).lower() if m else "befund")
+                text = seg[m.end():] if m else seg
+                text = senf_meta_weg(text)
+                text, weg = _ohne_empfehlung(_rein(text))
+                stand.empfehlungen_weg += weg
+                if not text:
+                    continue
+                if art_z.startswith("neben"):
+                    akt.neben.append(text)
+                elif art_z in ("ergebnis", "beurteilung"):
+                    akt.ergebnis.append(text)
+                else:
+                    akt.befund.append(text)
+                if kurz_seg:
+                    akt.kurz_je_zeile[text] = kurz_seg
     alle_k = [k for b in stand.bloecke for k in b.kuerzel]
     for z in sammel:
         inhalt = _RH_VORN.sub("", z, count=1)
@@ -213,6 +218,112 @@ def senf_stand(d, leistungen=None):
         else:
             ziel.zusatz.append(inhalt)
     return stand
+
+
+# ── kaiscribe-uebung-geruest-fehlt-n3 (RH57 kp, Übung 09.12.2026): Senf-Vermerke gehören nicht in den Befund ─────────
+# Der Senf ist im Kompaktmodus die Basis (oben), aber seine Arbeitsvermerke sind kein Befundtext: Status-Präfix
+# („unauffällig:“, „Nachaufnahme: unauffällig:“), Sätze über die gezeigten Bilder („Die Ganzbeinaufnahme [uex1] ist unter
+# den gezeigten Bildern nicht enthalten.“ – mit CAS-Kürzel als Platzhalter), „Einschränkung: …“ und „(Vergleich: …)“ am
+# Satzende, „(ohne Voraufnahme)“/„(Voraufnahme vorhanden, …)“ (der Vergleich steht als eigene Senf-Zeile bzw. im Satz).
+_PRAEFIX = re.compile(r"^\s*(?:(?:Nachaufnahme|Nachtrag|Ergänzung|Zusatzaufnahme)\s*:\s*)?"
+                      r"(?:(?:unauffällig|auffällig|unauffaellig|auffaellig|nicht beurteilbar)\s*:\s*)", re.I)
+_PRAEFIX_NUR = re.compile(r"^\s*(?:Nachaufnahme|Nachtrag|Ergänzung|Zusatzaufnahme)\s*:\s*", re.I)
+_VERGLEICH_KLAMMER = re.compile(r"\s*\(\s*(?:Vergleich\s*:|ohne\s+Voraufnahme|Voraufnahme\s+vorhanden)[^()]*\)", re.I)
+_META_SATZ = re.compile(r"\b(?:gezeigten|vorliegenden|übermittelten|übertragenen)\s+Bilder|\bnicht\s+(?:mit\s+)?enthalten\b"
+                        r"|\[[a-zäöüß0-9]{2,12}\]|^\s*Einschränkung\s*:", re.I)
+
+
+_SEGMENT = re.compile(r"\[([^\[\]\s]{1,12})\]\s*(?=(?:Befund|Nebenbefunde?|Ergebnis|Beurteilung)\s*:)", re.I)
+
+
+def _segmente(inhalt):
+    """„[hüop] Befund: … [hüop] Nebenbefund: … [hül] Ergebnis: …“ (VM-Marke je CAS-Untersuchung, RH80 03.12.) →
+    [(kürzel, „Befund: …“), …]; ohne Marke [(None, inhalt)]. Die Marke ist kein Platzhalter (sonst „… Befund:“)."""
+    out, pos, akt = [], 0, None
+    for m in _SEGMENT.finditer(inhalt):
+        vor = inhalt[pos:m.start()].strip()
+        if vor:
+            out.append((akt, vor))
+        akt, pos = m.group(1), m.end()
+    rest = inhalt[pos:].strip()
+    if rest:
+        out.append((akt, rest))
+    return out or [(None, inhalt)]
+
+
+def senf_meta_weg(text):
+    """Senf-Zeile (ohne „RH · Kürzel ·“-Kopf) → Text ohne Status-Präfix, ohne „(Vergleich: …)“ und ohne Meta-Sätze."""
+    t = " ".join(str(text or "").split())
+    for _ in range(3):
+        n = _PRAEFIX.sub("", t, count=1)
+        n = _PRAEFIX_NUR.sub("", n, count=1)
+        if n == t:
+            break
+        t = n
+    t = _VERGLEICH_KLAMMER.sub("", t).strip()
+    lagen = br.saetze_mit_lage(t)
+    if not lagen:
+        return "" if _META_SATZ.search(t) else t
+    for a, b_ in reversed(lagen):          # nur die Meta-Sätze herausschneiden – alles andere bleibt Zeichen für Zeichen
+        if _META_SATZ.search(t[a:b_]):
+            t = t[:a].rstrip() + (" " if t[:a].strip() and t[b_:].strip() else "") + t[b_:].lstrip()
+    return " ".join(t.split()).strip()
+
+
+_TITEL_WORT = re.compile(r"[a-zäöüß]{4,}")
+_TITEL_FUELL = {"röntgen", "roentgen", "ebenen", "ebene", "rechts", "links", "beidseits", "rechten", "linken", "rechte",
+                "linke", "beider", "aufnahme", "aufnahmen", "untersuchung", "stand", "liegend", "stehend", "seitlich"}
+
+
+def _woerter(t):
+    return {w for w in _TITEL_WORT.findall(str(t or "").lower()) if w not in _TITEL_FUELL}
+
+
+def _bloecke_aufteilen(bloecke, unters, leistungen, titel_map, templates):
+    """Ein Senf-Block für mehrere CAS-Untersuchungen (Kopf „kniepatr,uex1“, ein Kombi-Titel) → je Untersuchung ein Block
+    mit eigenem Senf-Titel (titel_map) in CAS-Reihenfolge – sonst stand die Ganzbeinaufnahme doppelt (Kombi-Titel +
+    eigener Normal-Abschnitt). Jede Senf-Zeile geht zu der Untersuchung, deren Titelwörter sie nennt („Ganzbein rechts
+    stehend …“ → Ganzbeinaufnahme), sonst zur ersten. Mammo/Vorbefund/Vara-Blöcke bleiben unverändert."""
+    out = []
+    for b in bloecke:
+        ls = [l for l in unters if any(k.lower() == (l.kurz or "").lower() for k in b.kuerzel)]
+        if len(ls) < 2 or b.vorbefund or b.vara or any("mamma" in (l.regionen or set()) for l in ls):
+            out.append(b)
+            continue
+        woerter = []
+        for l in ls:
+            w = _woerter(" ".join([titel_map.get((l.kurz or "").lower(), ""), (templates.get(l.vorlage) or {})
+                                   .get("display_name", ""), l.label or "", l.vorlage or ""]).replace("_", " "))
+            woerter.append(w)
+        eigen = [w - set().union(*(x for j, x in enumerate(woerter) if j != i)) for i, w in enumerate(woerter)]
+
+        def ziel(z):
+            k = b.kurz_je_zeile.get(z)
+            if k and k.lower() in [x.lower() for x in (l.kurz or "" for l in ls)]:
+                return [x.lower() for x in (l.kurz or "" for l in ls)].index(k.lower())
+            tok = _woerter(z)
+            punkte = [sum(1 for t in tok if any(w.startswith(t) or t.startswith(w) for w in e)) for e in eigen]
+            return punkte.index(max(punkte)) if max(punkte) > 0 else 0
+
+        neu = [SenfBlock(name=titel_map.get((l.kurz or "").lower(), ""), kuerzel=[l.kurz], status=b.status) for l in ls]
+        for z in b.befund:
+            neu[ziel(z)].befund.append(z)
+        for z in b.neben:
+            neu[ziel(z)].neben.append(z)
+        for z in b.ergebnis:
+            neu[ziel(z)].ergebnis.append(z)
+        kurz = [l.kurz for l in ls]
+
+        def ziel_modul(z):                  # „(Senf zu FROG: …)“, „IB Lab: FROG …“ → Untersuchung des Moduls (Fuß)
+            k = _senf.modul_kuerzel(z, kurz)
+            return kurz.index(k) if k in kurz else ziel(z)
+
+        for z in b.pruef:
+            neu[ziel_modul(z)].pruef.append(z)
+        for z in b.zusatz:
+            neu[ziel_modul(z)].zusatz.append(z)
+        out += neu
+    return out
 
 
 # ───────────────────────────── Normalgerüst aus der CAS-Untersuchung ─────────────────────────────
@@ -439,8 +550,11 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
     teile, herkunft = [], []
     benutzt = set()
     titel_tausch = []                                   # (Titel für die IB-Lab-Zuordnung, Senf-Titel) – am Ende getauscht
+    ohne_ergebnis = []                                  # n3 (RH57): Senf-Abschnitte ohne Ergebnis-Zeile (Titel intern)
     ibl_da = bool(ibl_bausteine)
     vergleich = list(st.vergleich) if st is not None else []
+    if st is not None:                                  # n3 (RH57): Kombi-Block je CAS-Untersuchung aufteilen
+        st.bloecke = _bloecke_aufteilen(st.bloecke, unters, leistungen, tm, templates)
 
     def senf_block_fuer(l):
         if st is None:
@@ -466,6 +580,8 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
             vergleich = []
             teile.append(t)
             herkunft += h
+            if not b.ergebnis:
+                ohne_ergebnis.append(intern)
             continue
         n = normal_teil(l, templates)
         if not n:
@@ -528,6 +644,14 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
                     v.hinweise.append(h)
             report = _pruef_einsetzen(report, je)
         v.hinweise += [h for h in (erg.cas_hinweise or []) if h not in v.hinweise]
+    if ohne_ergebnis:   # n3 (RH57 kp: Knie fehlte im Ergebnis): nie ein erfundenes Ergebnis – rote Prüfzeile am Abschnitt
+        fehlt = {}
+        for bl in _bf.bloecke(report):
+            if bl["titel"] in ohne_ergebnis and bl["befund"] and not bl["ergebnis"]:
+                s = PRUEF + "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+                fehlt.setdefault(bl["titel"], []).append(s)
+                herkunft.append((s, "pruefen"))
+        report = _pruef_einsetzen(report, fehlt)
     zeilen = report.split("\n")                       # Senf-Titel (Peter übernimmt sie) erst nach der IB-Lab-Kette
     for intern, titel in titel_tausch:
         i = next((i for i, z in enumerate(zeilen) if z.strip() == f"## {intern}"), None)
