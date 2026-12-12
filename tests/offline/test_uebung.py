@@ -462,6 +462,11 @@ with tempfile.TemporaryDirectory() as td_ibl:
     SP.IBL_ORDNER = alt_ibl
     check("Spiegel: IB Lab je Accession (<nr><z>_<modul>.json), fremde Nummer nicht", ib == ["FROG", "KOALA"], ib)
 check("Spiegel: Alter am Untersuchungstag", SP.alter_am("24.11.1960", "20261123") == 65 and SP.alter_am("23.11.1960", "20261123") == 66)
+try:      # CI ohne ris-mods (kein Brücken-Code): Leistungen ohne Brücke, sonst bricht der Lauf hier ab (seit 11.12.2026)
+    import leistungen as _lb  # noqa: F401
+except ImportError:
+    _lb_streng = SP.leistungen_bruecke
+    SP.leistungen_bruecke = lambda d, streng=True: _lb_streng(d, streng=False)
 an_h, an_a, an_r = SP.fall_bauen({"nr": "20261123012", "rh": "12", "wer": "kp", "rt": "08:10"},
                            {"besuch": {"zuweiser": "Dr. Gruber Franz", "info": "Knieschmerz re. seit 2 Wo, Huber"},
                             "leistungen": [{"untersuchung": True, "text": "Röntgen Kniegelenk re.", "kurz": "RK"}],
