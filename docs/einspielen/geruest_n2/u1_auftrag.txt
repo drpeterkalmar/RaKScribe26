@@ -1,0 +1,11 @@
+Auftrag vom Hetzner-Job kaiscribe-geruest-n2-einspielen (KaiScribe 3.35.13 ist seit 02:18 auf X: und GitHub „Latest“; Übung „Heute live“ nachziehen, Gate, Browser-Probe). Nur Übungsdienst Port 8555 / C:\RaK\kaiscribe_uebung auf der Automaten-VM – KEINE Ordi-Abläufe der VM anfassen, nichts an Büro-PC/Befund-PCs. Keine Meldungen an Peter/Georg, nur Ergebnis zurückgeben. Nie --konten.
+
+Schritte (Bash am Mac, jeder Befehl mit Timeout; Mac hat kein `timeout`: perl -e 'alarm N; exec @ARGV' verwenden):
+1. cd ~/dev/RaKScribe26 && git fetch --quiet --tags origin main && rm -rf /tmp/ks-ue-3513 && git worktree add --detach /tmp/ks-ue-3513 origin/main && cat /tmp/ks-ue-3513/VERSION
+2. cd /tmp/ks-ue-3513 && perl -e 'alarm 2400; exec @ARGV' python3 tools/uebung/vm_uebung.py auffrischen --ohne-spiegel   (Gate läuft am Ende mit)
+3. perl -e 'alarm 300; exec @ARGV' python3 tools/uebung/vm_uebung.py beleg   (erwartet: Heute live = 3.35.13)
+4. Browser-Probe, genau EIN Browser, stumm (--mute-audio muss in e2e_uebung_web.py gesetzt sein, sonst vorher ergänzen): cd /tmp/ks-ue-3513 && perl -e 'alarm 900; exec @ARGV' /usr/bin/python3 tools/uebung/e2e_uebung_web.py --probe   → Ergebniszeilen (grün/rot, Zähler).
+5. Aufräumen: cd ~/dev/RaKScribe26 && git worktree remove --force /tmp/ks-ue-3513
+
+Zusätzlich nach Schritt 3: PARITAET-Zeilen für 20261211 (RH57/RH9 sind darin) nennen; GERUEST-Zeilen mit GA/GR/GN, falls vorhanden.
+Rückgabe: je Schritt Rückgabecode und die Ausgabezeilen, die mit WEB, VERSION, VERSIONEN, GERUEST, SPIEGEL, BELEG, UEBUNG, PARITAET, STATUS, ROT, FEHLER, PY_RC oder Traceback beginnen, bei Schritt 4 die Ergebniszeilen. Keine Patientendaten/Kennwörter. Bei Fehler nichts zurückrollen, nur melden.

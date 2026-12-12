@@ -1,0 +1,46 @@
+status=completed
+KaiScribe 3.35.13 ist auf X: getauscht und läuft; der Tausch ging im ersten Versuch durch. Wie bei den Tauschen vorher fehlt X:\RaKScribe\rakscribe26.exe, deshalb gibt es nur die Sicherung von KaiScribe.exe.
+
+0. Lage (Sa 02:16):
+- Skript ist Version 2.1, SHA256 ca2d2aac8e852e7a7948bfd837a736f6381185beeed3839ee2f9cc25d3c71b2a.
+- `-Schritt lage`: KS_TAUSCH=gelesen. Die neue EXE in W hat 57.135.138 Bytes, SHA stimmt.
+- Auf X: lief 3.35.11 (bbc812d94290), nicht 3.35.10 wie im Auftrag erwartet. Fenster PID 34632 „KaiScribe 3.35.11 – Kompakt“.
+- Keine Aufnahme (letzte [RECORD]-Zeile 09.12. 12:31 „Mikrofon geschlossen“). CASSpeech und WINWORD 0; mein Lageskript zählte 1, das war nur der Hintergrunddienst CASSpeechMagic.
+- Ruhe: letzte Ablage vor 22 min, keine Brücke.
+
+1. Tausch, Schlusszeile wörtlich:
+02:18:14 KS_TAUSCH=ok SCHRITT=exe neu=480e1f036e34 KaiScribe.exe alt=bbc812d94290 sicherung=KaiScribe.exe.vor3.35.13-20261212-021706.alt neu_gestartet=True titel='02:17:12 KaiScribe per Autostart-Verknuepfung gestartet '
+
+Der Titel ist leer, weil der Autostart KaiScribe erst um 02:19:30 gestartet hat, nach dem Prüffenster des Skripts. Wie beim letzten Tausch habe ich nichts nachgestartet. Der Tausch steht in aenderungen.log.
+
+2. Nach dem Neustart (02:20):
+- Fenster PID 53824 „KaiScribe 3.35.13 – Kompakt“. Der Auftrag erwartete hier „3.35.11“; gemeint ist wohl die neue 3.35.13.
+- rakscribe.log: 35 neue Zeilen, 0 Treffer für WinError, 10013, Firewall, Netz, Traceback oder Fehler.
+- ESET: kein neuer Dialog, nur das unsichtbare Fenster „ESET Proxy“.
+- [INIT]-Zeilen (02:19:36–37): wörtlich wie beim 3.35.11-Start, nur der Temp-Ordner `_MEI…` ist anders. Darin unter anderem 146 Vorlagen, 56 Register-Wortlaute, 2025 Vorlagensätze, Befund-KI anthropic/claude-sonnet-5-5 maskiert mit Frist 45 s.
+
+[SM] wörtlich:
+[2026-12-12 02:17:46] [SM] Wachhund (CASWS14/cas): neue KaiScribe-EXE – Wachhund neu gestartet
+[2026-12-12 02:17:51] [SM] Wachhund gestartet (CASWS14/cas, pid 85416; prüft alle 20 s, Grenze 150 s)
+[2026-12-12 02:18:59] [SM] Wächter-Prozess endet (CASWS14/cas): neue KaiScribe-EXE liegt bereit – Nachfolger gestartet
+[2026-12-12 02:19:05] [SM] Wächter-Prozess 3.35.13 gestartet (CASWS14/cas, pid 88136, Nachfolger; Senf kp, rg; IB Lab kp, rg)
+[2026-12-12 02:19:05] [SM] Lebenszeichen geschrieben: X:\KaiScribe\Daten\waechter\CASWS14-cas.json (jede 60 s)
+[2026-12-12 02:19:05] [SM] Einfügen ins SpeechMagic-Fenster FREIGEGEBEN (speechmagic_einfuegen_an.txt)
+[2026-12-12 02:19:05] [SM] Taste „Übernehmen“: ctrl+alt+s
+
+3. Wächter:
+- In Sitzung 1 laufen 4 --sm-waechter-Prozesse: Wachhund-Paar 52972/85416 und Wächter-Paar 12300/88136.
+- X:\KaiScribe\Programm\KaiScribe.exe = 480e1f036e34…f85a, stimmt.
+
+Lebenszeichen:
+
+| PC | Version | Zustand | Alter |
+|---|---|---|---|
+| CASWS14-cas | 3.35.13 | läuft | 0 min |
+| CASWS08-cas | 3.35.7 | beendet | 717 min |
+| CASWS10-cas | 3.35.7 | beendet | 813 min |
+| RAKCLIENT04-plaza | 3.35.7 | beendet | 818 min |
+
+An anderen PCs habe ich nichts geändert.
+
+KS3513T=ok TAUSCH=KS_TAUSCH=ok neu=480e1f036e34 alt=bbc812d94290 (nur KaiScribe.exe, rakscribe26.exe fehlt auf X:) TITEL=KaiScribe 3.35.13 – Kompakt NETZFEHLER=0 ESET=nein WAECHTER_PROZESSE=4 SHA_X=ok AUFNAHME_LAEUFT=nein

@@ -1,0 +1,60 @@
+status=completed
+KaiScribe 3.35.13 ist nur teilweise abgenommen: GA, GR, GN, W0 und KG1 sind grün, MC1 (Mammo) ist rot, weil die Mammo-Maske nicht aufging. Alle sechs Testeinträge sind storniert, keiner vidiert. Die Kopie meldet 3.35.13.
+
+Zwei Abweichungen vom Auftrag:
+- Für GA/GR/GN habe ich den Diktierenden rg über eine Kopie diktat_e2e_rg.py (BENUTZER = "rg") gesetzt; das Original ist unverändert. Mein SELECT liefert Nr, Status und Leistungen, aber kein Feld für den Diktierenden. Dass rg diktiert hat, zeigen das Log der Kopie „[KOMPAKT] Ansicht: Voll (Kürzel rg)“ (01:37:44, beim GA-Lauf) und die Team-Zeile mit "kuerzel": "rg". W0, KG1 und MC1 liefen mit kp.
+- GA, GR und GN melden E2E_EXIT=1, weil die Prüfung „Befund rechts nach INS“ NEIN zeigt (Befund steht im Status KONTROLLE). ABENDABN ist trotzdem ok und alle Prüfzeilen stehen auf ja.
+
+0. Lage (01:34): keine Aufnahme (letzte [RECORD] 09.12. 12:31 „Mikrofon geschlossen“), CASSpeech/WINWORD 0 (nur CASSpeechMagic), keine Brücke, X:-EXE bbc812d94290. In config.ini gibt es keine Zeile mit KOMPAKT, GERUEST_AUS, PLAZA_MITLAUF oder TEAM, auch keine auskommentierte. Daten\team gab es nicht, ich habe ihn um 01:35 leer angelegt. Daten\plaza: ja, darin serien_20261212.json. Bei 451898 ist nur der eigene Eintrag vom 05.12. (kp) offen.
+1.–3. EXE 57.135.138 Bytes, SHA 480e1f036e34… stimmt; Kopie in A\exe stimmt. abend_abnahme.py (c5406b62bbd1) enthält GA, GR, GN, W0 und KG1; mammo_cursor_abnahme.py ist 88e922fe09a7. „liste“: GA, GR und GN = kniepatr+uex1+schultr, W0 = hws, KG1 = kniepatr+uex1.
+
+4. Fälle
+GA (20261212010, rg). Leistungen per SELECT: kniepatr, uex1, schultr.
+[CAS] Leistungen 20261212010: kniepatr(kniegelenk_in_2_ebenen), uex1(ganzbeinaufnahme_im_stand), schultr(schultergelenk_in_2_ebenen)
+[2026-12-12 01:37:46] [GERÜST] 20261212010: 3 Untersuchung(en), 28 Zeilen, 0 Hinweis(e)
+[2026-12-12 01:37:46] [PLAZA] 20261212010 offen: CAS=knie re,schulter re Plaza=- stimmt=nein Geräte=- lesen=24.4 ms Liste_alt=120.8 s
+[2026-12-12 01:37:50] [PLAZA] 20261212010 befund: CAS=knie re,schulter re Plaza=- Diktat=- nicht_diktiert=knie re,schulter re stimmt=nein Geräte=- lesen=3.9 ms Liste_alt=124.7 s
+KI-Weg: 3× [BYPASS] Normalbefund (Knie, Ganzbein, Schulter), kein Modellaufruf. Keine [BEFUNDFELD]-Zeile, kein Traceback/Fehler.
+Text:
+## Kniegelenk rechts in 2 Ebenen mit Patella axial / ## Befund / Normale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.
+## Ganzbeinaufnahme im Stand / ## Befund / Extremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal. / Gelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis. / Lange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung. / Hüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach. / Kniegelenk: Kongruenz der Gelenkflächen. / Oberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel. / Gelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. / Weichteile: Unauffälliger Weichteilmantel.
+## Schultergelenk rechts in 2 Ebenen / ## Befund / Normale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation. / Unauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette. / Normale Weichteile.
+## Ergebnis / 1. Regelrechte Darstellung des Kniegelenkes rechts. / 2. Regelrechte Darstellung der Beinachsen. / 3. Regelrechte Darstellung des Schultergelenkes rechts.
+Titel/Überschriften: ## Kniegelenk rechts in 2 Ebenen mit Patella axial | ## Befund | ## Ganzbeinaufnahme im Stand | ## Befund | ## Schultergelenk rechts in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=GA NR=20261212010 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_knie_zuerst=ja,ganzbein_zweites=ja,ein_ergebnis=ja,normaltext_knie=ja,kein_befehlswort=ja,keine_pruefzeile_im_text=ja,schulter_drittes=ja,ergebnis_3_punkte=ja,normaltext_schulter=ja ABLAGE=ja FETT=- E2E_EXIT=1
+
+GR (…011, rg). [CAS] Leistungen und [GERÜST] wie GA (3 Untersuchung(en), 28 Zeilen, 0 Hinweis(e)).
+[PLAZA] 20261212011 befund: CAS=knie re,schulter re Plaza=- Diktat=schulter nicht_diktiert=knie re stimmt=nein Geräte=- lesen=4.4 ms Liste_alt=270.3 s
+KI-Weg: [BYPASS] für Knie und Ganzbein, für die Schulter „[KI] gen: Anbieter=anthropic claude-sonnet-5-5 maskiert (3.6 s, 1 Platzhalter, Cache neu)“.
+Text: Knie und Ganzbein wörtlich wie GA. Schulter-Befund: „Normale Stellung der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Das AC-Gelenk ist altersentsprechend, keine Luxation.“ Der Rest der Schulter ist wie GA. Ergebnis: 1. und 2. wie GA, „3. Geringgradige Omarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).“
+Titel/Überschriften wie GA.
+ABENDABN=ok FALL=GR NR=20261212011 PRUEFUNGEN=(wie GA),omarthrose_im_ergebnis=ja ABLAGE=ja FETT=- E2E_EXIT=1
+
+GN (…012, rg). [GERÜST] 20261212012: 3 Untersuchung(en), 28 Zeilen, 0 Hinweis(e)
+[PLAZA] 20261212012 befund: CAS=knie re,schulter re Plaza=- Diktat=schulter nicht_diktiert=knie re stimmt=nein Geräte=- lesen=3.7 ms Liste_alt=413.1 s
+KI-Weg: 2× [BYPASS] (Knie, Ganzbein), kein Modellaufruf.
+Text: Knie und Ganzbein wörtlich wie GA, kein Schulter-Abschnitt. Ergebnis: 1. Regelrechte Darstellung des Kniegelenkes rechts. / 2. Regelrechte Darstellung der Beinachsen.
+Titel/Überschriften: ## Kniegelenk rechts in 2 Ebenen mit Patella axial | ## Befund | ## Ganzbeinaufnahme im Stand | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=GN NR=20261212012 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_knie_zuerst=ja,ganzbein_zweites=ja,ein_ergebnis=ja,normaltext_knie=ja,kein_befehlswort=ja,keine_pruefzeile_im_text=ja,schulter_weg=ja,ergebnis_2_punkte=ja ABLAGE=ja FETT=- E2E_EXIT=1
+Team-Zeile in team_20261212.jsonl: {"zeit": "2026-12-12 01:42:35", "nr": "20261212012", "hinweis": "Schultergelenk rechts: nicht durchgeführt – Abschnitt entfällt · Team: Leistung bitte stornieren", "rechner": "CASWS14", "kuerzel": "rg", "quelle": "kaiscribe"}
+
+W0 (…013, kp, hws). [BYPASS] Normalbefund, kein [GERÜST].
+[PLAZA] 20261212013 befund: CAS=hws Plaza=- Diktat=hws stimmt=nein Geräte=- lesen=4.2 ms Liste_alt=513.7 s
+Text unverändert gegenüber 3.35.11 („Normale Lordose der HWS. …“, Ergebnis „Regelrechte Darstellung der HWS.“).
+ABENDABN=ok FALL=W0 NR=20261212013 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+KG1 (…014, kp). [CAS] Leistungen 20261212014: kniepatr(kniegelenk_in_2_ebenen), uex1(ganzbeinaufnahme_im_stand). Kein [GERÜST].
+[PLAZA] 20261212014 befund: CAS=knie re Plaza=- Diktat=knie stimmt=nein Geräte=- lesen=4.8 ms Liste_alt=118.3 s
+KI-Weg: [KI] gen: Anbieter=anthropic claude-sonnet-5-5 maskiert (3.0 s, 1 Platzhalter, Cache treffer)
+Text: ## Kniegelenk rechts in 2 Ebenen mit Patella axial / ## Befund / Stellung der dargestellten Skelettabschnitte normal. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager, Sulcusneigungswinkel im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Lateral geringgradige Gelenkspaltverschmälerung mit geringer Osteophytenbildung und geringer Randzuschärfung. Medial mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile. / ## Ergebnis / 1. Geringgradige Gonarthrose rechts lateral (Arthrose Grad 3 nach Kellgren & Lawrence). / 2. Mäßige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence).
+ABENDABN=ok FALL=KG1 NR=20261212014 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_knie_zuerst=ja,ganzbein_nie_vor_knie=ja,gonarthrose_im_ergebnis=ja,keine_seite_weder_zeile=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+5. MC1 (…015, kp, mams wie am 03.12.), rot:
+MCABN=rot FALL=MC1 NR=20261212015 STATUS_CURSOR=nein KEIN_MASKENFELD=nein STELLE=nein REST_GLEICH=nein MASKE_GLEICH=nein ABLAGE=nein E2E=rot E2E_EXIT=1
+Keine [GERÜST]-Zeilen. Das Log der Kopie zeigt aber „[KOMPAKT] Vorschlag 20261212015: 9 Zeilen – Gerüst 4“ und danach „[WAV] Schritt 4 warte_auf maske: FEHLER (Zeitgrenze 30 s)“: Statt der Mammo-Maske kam der Kompakt-Vorschlag. Am 03.12. war MC1 bei der Wiederholung grün. Das sieht nach einer Regression in 3.35.13 aus. Nicht wiederholt.
+
+Storno: 010 bis 015 je sofort nach dem Lauf mit storno.ps1 (PatNr 451898 geprüft), alle Status „!“, keiner vidiert.
+
+6. Nachher (01:49): Keine Testkopie und keine Brücke läuft. Echte KaiScribe und Wächter laufen unverändert (PIDs 17004, 21304, 22828, 34632, 79884, 83404). X:-EXE unverändert bbc812d94290. 451898: offen nur der Eintrag vom 05.12., vidiert 0. Kein ESET-Dialog. Alles steht in aenderungen.log.
+
+KS3513ABN=teilweise GA=ok GR=ok GN=ok W0=ok KG1=ok MC1=rot TEAM_ZEILE=ja GERUEST_LOG=ja PLAZA_LOG=ja STORNO=ok VIDIERT=0 KOPIE_VERSION=3.35.13 DIKTIERENDER_G=rg

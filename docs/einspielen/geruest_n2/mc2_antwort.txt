@@ -1,0 +1,47 @@
+status=completed
+Die Mammo-Maske geht nicht auf, und zwar mit 3.35.13 und genauso mit der laufenden 3.35.11. Alle drei MC1-Läufe sind rot, also ist das keine Regression von 3.35.13. In allen drei Läufen startet die Gast-Kopie mit kp in der Kompaktansicht, zeigt statt der Maske den Vorschlag „9 Zeilen – Gerüst 4“, und das Werkzeug wartet vergeblich auf die Maske (Zeitgrenze 30 s). Vermutlich passt `mammo_cursor_abnahme.py` nicht zur Kompaktansicht bei kp; am 03.12. gab es die noch nicht, das ist aber nicht geprüft.
+
+Welche Version lief, steht weder im Log noch in ergebnis.json (dort nur die Werkzeugversion „1.2.0“). Sie ergibt sich nur aus der verwendeten EXE: `A\exe` = 3.35.13 (480e1f036e34), `A\exe_alt` = 3.35.11 (bbc812d94290).
+
+0. Lage (02:08): keine Aufnahme (letzte [RECORD] 09.12. 12:31), CASSpeech/WINWORD 0 (nur CASSpeechMagic), keine Brücke, X:-EXE bbc812d94290. Bei 451898 ist nur der Eintrag vom 05.12. offen.
+
+1. NEU1 (20261212017, 3.35.13, mams, kp), 02:09–02:10:
+MCABN=rot FALL=MC1 NR=20261212017 STATUS_CURSOR=nein KEIN_MASKENFELD=nein STELLE=nein REST_GLEICH=nein MASKE_GLEICH=nein ABLAGE=nein E2E=rot E2E_EXIT=1
+[GERÜST]: keine. [KOMPAKT]:
+[02:09:24] [KOMPAKT] Ansicht: Kompakt (Start, zuletzt kp)
+[02:09:24] [KOMPAKT] Lämpchen grau: Senf – nicht zuständig · IB Lab – nicht zuständig · Vara – nicht zuständig
+[02:09:27] [KOMPAKT] Lämpchen gelb: Senf … wartet · IB Lab – nicht zuständig · Vara – nicht zuständig
+[02:09:28] [KOMPAKT] Vorschlag 20261212017: 9 Zeilen – Gerüst 4
+Die 15 Zeilen vor der Masken-Zeile:
+[02:09:27] [CAS] 20261212017: angenommen
+[02:09:27] [CAS] Auftrag 20261212017 (kp) angenommen
+[02:09:27] [SENF] Auftrag 20261212017: Anzeige an (kp)
+[02:09:27] [KOMPAKT] Lämpchen gelb: Senf … wartet · IB Lab – nicht zuständig · Vara – nicht zuständig
+[02:09:27] [INIT] Gemini-Key aus kaiscribe-praxis-key.json geladen (53 Zeichen)
+[02:09:27] [INIT] STT-Key aus kaiscribe-praxis-key.json geladen (SA-JSON)
+[02:09:27] [SENF] 20261212017: laeuft
+[02:09:27] [WAV] Schritt 1 warte_auf cas: ok – 1.4 s
+[02:09:28] [CAS] Leistungen 20261212017: mams(mammographie_beidseits)
+[02:09:28] [KOMPAKT] Vorschlag 20261212017: 9 Zeilen – Gerüst 4
+[02:09:28] [WAV] Schritt 2 warte_auf leistungen: ok – 0.5 s
+[02:09:28] [INIT] Gemini-Key aus kaiscribe-praxis-key.json geladen (53 Zeichen)
+[02:09:28] [INIT] STT-Key aus kaiscribe-praxis-key.json geladen (SA-JSON)
+[02:09:28] [PLAZA] 20261212017 offen: CAS=mamma bds Plaza=- stimmt=nein Geräte=- lesen=4.5 ms Liste_alt=1502.1 s
+[02:09:28] [WAV] Schritt 3 merke auftrag: ok – 0.0 s
+[02:09:58] [WAV] Schritt 4 warte_auf maske: FEHLER (Zeitgrenze 30 s) – 30.2 s
+
+NEU2 (20261212018, 3.35.13), 02:11–02:12:
+MCABN=rot FALL=MC1 NR=20261212018 STATUS_CURSOR=nein KEIN_MASKENFELD=nein STELLE=nein REST_GLEICH=nein MASKE_GLEICH=nein ABLAGE=nein E2E=rot E2E_EXIT=1
+[GERÜST]: keine. [KOMPAKT] und die 15 Zeilen davor wörtlich wie NEU1, nur mit Nr 20261212018 und um +2:07 min versetzt (02:11:31–02:11:35). [PLAZA] Liste_alt=1629.6 s. Masken-Zeile:
+[02:12:05] [WAV] Schritt 4 warte_auf maske: FEHLER (Zeitgrenze 30 s) – 30.2 s
+
+2. ALT, Kontrolle mit `A\exe_alt` (3.35.11, bbc812d94290, dazu config.ini und misheard_words.json), Nr 20261212019, 02:13–02:14:
+MCABN=rot FALL=MC1 NR=20261212019 STATUS_CURSOR=nein KEIN_MASKENFELD=nein STELLE=nein REST_GLEICH=nein MASKE_GLEICH=nein ABLAGE=nein E2E=rot E2E_EXIT=1
+[GERÜST]: keine. [KOMPAKT] (02:13:38–02:13:42) wörtlich wie NEU1, auch „Vorschlag 20261212019: 9 Zeilen – Gerüst 4“. Die 15 Zeilen davor sind dieselbe Abfolge wie bei NEU1 (cas/leistungen/merke ok), mit einem Unterschied: Es gibt **keine [PLAZA]-Zeile**, dafür steht eine zusätzliche [INIT] STT-Key-Zeile (02:13:40) am Anfang. Masken-Zeile:
+[02:14:12] [WAV] Schritt 4 warte_auf maske: FEHLER (Zeitgrenze 30 s) – 30.2 s
+
+Storno: 017, 018 und 019 je direkt nach dem Lauf mit storno.ps1 (PatNr 451898 geprüft), alle Status „!“.
+
+3. Nachher (02:15): keine Testkopie und keine Brücke läuft, X:-EXE unverändert bbc812d94290. Bei 451898 ist nur der Eintrag vom 05.12. offen, vidiert 0. Kein ESET-Dialog. Eingetragen in aenderungen.log.
+
+MCW=rot NEU1=rot NEU2=rot ALT=rot STORNO=ok VIDIERT=0
