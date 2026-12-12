@@ -1,0 +1,9 @@
+LEIST [('kniepatr', 'kniegelenk_in_2_ebenen', 'rechts'), ('uex1', 'ganzbeinaufnahme_im_stand', None)]
+IBL-Bausteine 2
+GERUEST-Datei 3.35.11
+GERUEST Zeichen 296 Titel ['Ganzbeinaufnahme im Stand']
+FASSUNG 3.35.11/_ks TITEL ['Kniegelenk rechts in 2 Ebenen mit Patella axial', 'Ganzbeinaufnahme im Stand']
+  VORLAGEN ['kniegelenk_in_2_ebenen_mit_patella_axial', 'ganzbeinaufnahme_im_stand'] HINWEISE ['Untere Extremit.steh.Ganzaufn.1 laut CAS, nicht diktiert – Normalbefund der Vorlage eingesetzt, bitte prüfen', 'Ganzbeinaufnahme im Stand: nicht diktiert – Teil aus dem Gerüst unverändert behalten']
+FASSUNG prog/ks TITEL ['Kniegelenk rechts in 2 Ebenen mit Patella axial', 'Ganzbeinaufnahme im Stand']
+  VORLAGEN ['kniegelenk_in_2_ebenen_mit_patella_axial', 'ganzbeinaufnahme_im_stand'] HINWEISE ['Untere Extremit.steh.Ganzaufn.1 laut CAS, nicht diktiert – Normalbefund der Vorlage eingesetzt, bitte prüfen', 'Ganzbeinaufnahme im Stand: nicht diktiert – Teil aus dem Gerüst unverändert behalten']
+

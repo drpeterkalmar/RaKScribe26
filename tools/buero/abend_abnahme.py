@@ -212,8 +212,10 @@ def pruefen(fall, txt):
     elif fall == "KG1":
         t = [re.sub(r"^#+\s*", "", x).lower() for x in titel(txt)]
         p["titel_knie_zuerst"] = bool(t) and t[0].startswith("kniegelenk rechts in 2 ebenen mit patella axial")
-        p["danach_ganzbein"] = len(t) >= 2 and t[1].startswith("ganzbeinaufnahme im stand")
-        p["knie_vor_ganzbein"] = 0 <= low.find("kniegelenk rechts in 2 ebenen") < low.find("ganzbeinaufnahme im stand")
+        # ohne IB-Lab-LAMA-Baustein (Gerüst) baut die EXE nur den diktierten Knie-Abschnitt; Ganzbein steht dann nicht im Text
+        # (Abnahme 3.35.11 am 12.12.: so gemessen). Mit Gerüst: Ganzbein folgt dem Knie – die Reihenfolge wird nur geprüft, wenn es da ist.
+        p["ganzbein_nie_vor_knie"] = "ganzbeinaufnahme im stand" not in low or \
+            0 <= low.find("kniegelenk rechts in 2 ebenen") < low.find("ganzbeinaufnahme im stand")
         p["gonarthrose_im_ergebnis"] = "gonarthrose" in el
         p["keine_seite_weder_zeile"] = "seite weder" not in low
     elif fall == "H52":

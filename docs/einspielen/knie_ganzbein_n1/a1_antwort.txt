@@ -1,0 +1,51 @@
+status=completed
+Die Abnahme von KaiScribe 3.35.11 ist nur teilweise grün: sieben Fälle ok, KG1 (Knie vor Ganzbein) ist rot. Der Ganzbein-Teil fehlt im Text, obwohl CAS beide Leistungen meldet. Alle Testeinträge sind storniert, nichts vidiert.
+
+Abweichung: Die Fälle W1 bis KG1 habe ich ein zweites Mal gestartet. Im ersten Durchgang sind sie vor dem Anlegen abgebrochen, KaiScribe lief dabei gar nicht. Ursache war ein hängender Tooltip „Filter deaktivieren“, den der Storno nach W0 offen ließ. cas_w.ps1 hielt ihn für ein offenes CAS-Fenster („vorher sind weitere CAS-Fenster offen“), Mausbewegung schloss ihn nicht. Ich habe deshalb eine lokale Kopie A\cas_w_tt.ps1 genommen, die solche Tooltips überspringt; das Original ist unverändert. Bei KG1 fehlte dieser Kopie zuerst das Hilfsskript für die zweite Leistung. Dabei entstand Eintrag 20261212008 nur mit kniepatr, den ich sofort storniert habe. Nach der Korrektur lief KG1 einmal echt (009); diesen roten Lauf habe ich nicht wiederholt.
+
+0. Lage (00:08): Keine Aufnahme (letzte [RECORD]-Zeile 09.12. 12:31 „Mikrofon geschlossen“). CASSpeech und WINWORD 0, nur der Hintergrunddienst CASSpeechMagic läuft. Keine Brücke, kein anderer Mac-Auftrag. X:-EXE 506410fe1122 (3.35.10). Bei 451898 ist nur der Eintrag vom 05.12. offen (kp), keiner von Dritten.
+1./2. Neue EXE 57.085.818 Bytes, SHA bbc812d94290… stimmt. Kopie in A\exe (SHA stimmt) mit config.ini und misheard_words.json.
+3. abend_abnahme.py von GitHub (7c57f3a70db8) enthält S1, V1, P1, P2 und KG1. „liste“: W0–W2/V1 = hws, S1 = schultr, P1 = phlebo2, P2 = phlebor, KG1 = kniepatr+uex1. Brücke, Schlüssel und e2e wie 3.35.7, kein Formatierer (FETT=-).
+
+4. Fälle
+In allen ergebnis.json meldet die Kopie 3.35.11. In den Kopie-Logs 0 Traceback/Fehler.
+
+W0 (20261212001), [BYPASS] Normalbefund. Text wörtlich wie bei der 3.35.10-Abnahme gemeldet.
+[CAS] Leistungen 20261212001: hws(halswirbelsäule_in_2_ebenen) | Titel/Überschriften: ## Halswirbelsäule in 2 Ebenen | ## Befund | ## Ergebnis
+ABENDABN=ok FALL=W0 NR=20261212001 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+W1 (…002), sonnet-5-5 maskiert, 4,2 s. Text wörtlich wie W1 bei 3.35.10 („Verschmälerung des Intervertebralraums C5/6 …“, Ergebnis „Osteochondrose C5/6.“).
+ABENDABN=ok FALL=W1 NR=20261212002 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_ausgeschrieben=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+W2 (…003), sonnet maskiert, 2,8 s. Text wie W1, nur „C5/C6“ im Befund.
+ABENDABN=ok FALL=W2 NR=20261212003 PRUEFUNGEN=(wie W1) ABLAGE=ja FETT=- E2E_EXIT=0
+
+S1 (…004), sonnet maskiert, 3,0 s. Text wörtlich wie S1 bei 3.35.10 („## Schultergelenk rechts in 2 Ebenen“ … „Regelrechte Darstellung des Schultergelenkes rechts.“).
+ABENDABN=ok FALL=S1 NR=20261212004 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,titel_schultergelenk_rechts=ja,kein_oberarm=ja,kein_kortikalis_normaltext=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+V1 (…005), sonnet maskiert, 2,9 s. Vorher gelesen: kein Vorbefund. Eine [kontext]-Zeile gibt es nicht, deshalb die [db]-Zeile: „[db] 20261212005: 1 Untersuchung(en) (hws), … Vorbefund nein ms=325 (direkt)“
+[2026-12-12 00:21:48] [VORBEFUND] 1 Prüfzeile(n) Datum – kein Vorbefund
+Text: Befund wie W1, Ergebnis „1. Unveränderter Befund im Vergleich zur Voruntersuchung. 2. Osteochondrose C5/6.“ Kein Datum im Text, damit grün.
+ABENDABN=ok FALL=V1 NR=20261212005 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,ein_titel=ja,voruntersuchung_genannt=ja,kein_platzhalter=ja,datum_plausibel_oder_keins=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+P1 (…006), [BYPASS] Normalbefund. Text wörtlich wie P1 bei 3.35.10 (50 ml je Bein, Rechts/Links, Ergebnis je Seite unauffällig). Eine [PHLEBO]-Zeile gibt es nicht, stattdessen:
+[CAS] Abschnitt 1/1: Vorlage aszendierende_pressphlebographie_beider_beine (bestaetigt, Diktat allein: beinphlebographie, CAS phlebo2)
+ABENDABN=ok FALL=P1 NR=20261212006 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_beider_beine=ja,km_standard_je_bein=ja,rechts_und_links=ja,kein_praeparat=ja,ergebnis_je_seite=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+P2 (…007), sonnet maskiert, 3,4 s. CAS zeigte beim Anlegen wieder den Dialog „Phlebographie drucken“ (per Esc geschlossen), der Eintrag ist trotzdem korrekt angelegt. Statt [PHLEBO]: [CAS] Abschnitt 1/1: Vorlage aszendierende_pressphlebographie (bestaetigt, CAS phlebor)
+Text wie bei 3.35.10 (80 ml Iomeron, 20 ml), mit zwei Unterschieden: Der Parva-Satz fehlt, und das Ergebnis lautet „Komplette Insuffizienz der V. saphena magna rechts im Stadium III.“
+ABENDABN=ok FALL=P2 NR=20261212007 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_rechtes_bein=ja,km_laut_diktat=ja,normalsaetze_da=ja,magna_im_ergebnis=ja ABLAGE=ja FETT=- E2E_EXIT=0
+
+KG1 (…009), sonnet maskiert, 3,0 s, ROT
+[CAS] Leistungen 20261212009: kniepatr(kniegelenk_in_2_ebenen), uex1(ganzbeinaufnahme_im_stand)
+[CAS] Abschnitt 1/1: Vorlage kniegelenk_in_2_ebenen_mit_patella_axial (bestaetigt, Diktat allein: kniegelenk_in_2_ebenen, CAS kniepatr)
+Text: ## Kniegelenk rechts in 2 Ebenen mit Patella axial / ## Befund / Normale Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Sulcusneigungswinkel im Normbereich. Lateral geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Medial mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Im Übrigen Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. / Unauffällige Weichteile. / ## Ergebnis / 1. Geringgradige Gonarthrose rechts lateral (Arthrose Grad 3 nach Kellgren & Lawrence). / 2. Mäßige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence).
+Titel/Überschriften: ## Kniegelenk rechts in 2 Ebenen mit Patella axial | ## Befund | ## Ergebnis
+ABENDABN=rot FALL=KG1 NR=20261212009 PRUEFUNGEN=keine_leere_ueberschrift=ja,im_uebrigen_nie_doppelt=ja,titel_knie_zuerst=ja,danach_ganzbein=nein,knie_vor_ganzbein=nein,gonarthrose_im_ergebnis=ja,keine_seite_weder_zeile=ja ABLAGE=ja FETT=- E2E_EXIT=0
+Rot heißt hier: CAS meldet beide Leistungen, KaiScribe baut aber nur 1 Abschnitt (Knie), die Ganzbeinaufnahme fehlt im Text. Auffällig ist außerdem „rechts“ im Titel und Ergebnis und „Grad 3“ auch bei der geringgradigen Gonarthrose; die Prüfung bewertet das nicht.
+
+Storno: 20261212001 bis 009 je sofort nach dem Lauf mit storno.ps1 (PatNr geprüft), alle Status „!“.
+
+5. Nachher (00:30): Keine Testkopie und keine Brücke läuft. Echte KaiScribe und Wächter laufen (PIDs 9168, 12524, 19404, 31472, 70356, 77788). X:-EXE unverändert 506410fe1122. 451898: alle 9 Einträge von heute storniert, 0 vidiert, offen nur der Eintrag vom 05.12. Kein ESET-Dialog. Steht in aenderungen.log; den Tooltip-Fix habe ich in der Skill-Referenz notiert.
+
+KS3511ABN=teilweise W0=ok W1=ok W2=ok S1=ok V1=ok P1=ok P2=ok KG1=rot V1_VORBEFUND=nein STORNO=ok VIDIERT=0 KOPIE_VERSION=3.35.11

@@ -1,0 +1,50 @@
+Die Übung auf der VM läuft jetzt mit 3.35.11 als „Heute live“, das Paritäts-Gate ist grün. Die Browser-Probe (Schritt 4) ist aber rot, mit RC=1. Ordi-Abläufe, Büro-PC und Befund-PCs habe ich nicht angefasst. Es gab keine Meldungen an Peter/Georg, kein --konten und kein Zurückrollen.
+
+1. Worktree (Sa 12.12. 00:54): fetch RC=0, worktree add RC=0. origin/main steht auf d3df2ac, VERSION = 3.35.12. main liegt also eine Version über Latest 3.35.11, deshalb wurde 3.35.12 als „morgen“ gebaut.
+
+2. auffrischen --ohne-spiegel: RC=0
+VERSIONEN soll live=3.35.11 morgen=3.35.12(main) aelter=3.35.10,3.35.9,3.35.8,3.35.7,3.35.6
+VERSIONEN zu bauen: 3.35.12(morgen)
+VERSION gebaut 3.35.12 d3df2ac7 menue
+VERSION neu 3.35.12
+VERSIONEN live=3.35.11 morgen=3.35.12 aelter=3.35.10,3.35.9,3.35.8,3.35.7,3.35.6 da=3.35.10,3.35.11,3.35.12,3.35.6,3.35.7,3.35.8,3.35.9
+STATUS {"dienst": "kaiscribe-uebung", "version": "1.3.0", "variante": "anonym", "kuerzel": ["kp","rg"], "versionen": {"live": "3.35.11", "morgen": "3.35.12", …alle 7 da: true}}
+PARITAET 20261209 faelle=36 gleich=36 abweichend=0 luecken=0 alt=0 fehler=0
+PARITAET 20261204 faelle=100 gleich=100 abweichend=0 luecken=10 alt=0 fehler=0
+PARITAET 20261203 faelle=101 gleich=101 abweichend=0 luecken=13 alt=0 fehler=0
+PARITAET 20261127 faelle=5 gleich=5 abweichend=0 luecken=0 alt=0 fehler=0
+PARITAET 20261126 faelle=34 gleich=34 abweichend=0 luecken=3 alt=0 fehler=0
+PARITAET 20261124 faelle=165 gleich=165 abweichend=0 luecken=17 alt=0 fehler=0
+PARITAET 20261123 faelle=174 gleich=174 abweichend=0 luecken=26 alt=0 fehler=0
+PARITAET OHNE_VORLAGE {"usob": 11, "volukneu": 5, "FDVPriv": 4, "volokneu": 4, "phlebo2": 2, "dxaneu": 2, "abd": 1, "phlebol": 1, "kahn": 1}
+PARITAET GESAMT {"tage": 7, "faelle": 615, "gleich": 615, "abweichend": 0, "luecken": 69, "alt": 0, "fehler": 0} GRUEN (L?cken nur Hinweis)
+PY_RC=0
+UEBUNG_VM PARITAET GRUEN
+Dazu kamen 69 Hinweiszeilen „PARITAET luecken: RH…“, zum Beispiel b?/Beckenübersicht stehend, usabdf/Sono Abdomen weiblich, sig/ISG, h?2/Hüfte 2 Ebenen, hand2, uslk. Die sind nur Hinweise, nicht rot. GERUEST- und SPIEGEL-Zeilen gab es keine (--ohne-spiegel).
+
+3. beleg: RC=0
+STATUS … live 3.35.11, morgen 3.35.12, alle 7 Versionen da
+WEB_STAND 2026-12-11 23:48
+VERSIONEN_DA 3.35.10,3.35.11,3.35.12,3.35.6,3.35.7,3.35.8,3.35.9 WAHL={"kp":"live","rg":"morgen"}
+
+4. Browser-Probe: rot, RC=1. --mute-audio war schon gesetzt. Es lief immer nur ein Browser, insgesamt dreimal nacheinander.
+
+Lauf a: „Web-Bau rot“, weil im frischen Worktree web_app/node_modules fehlte. Danach habe ich im Worktree npm ci ausgeführt (RC=0).
+
+Lauf b, genau nach Vorgabe:
+✅ 1, ✅ 2 (zweimal), ✅ 3 (zweimal, 4 von 4 Fällen kp UND rg), ✅ 4.0 (zweimal)
+DIALOG: Fehler bei der KI-Strukturierung: Übungsdienst: Fehler 409
+Traceback: Page.wait_for_function Timeout 180000ms beim Warten auf „Abgeben“
+Zähler: 7 grün, dann Abbruch.
+
+Ursache von Lauf b: --probe startet einen eigenen Dienst am Mac, nicht den auf der VM. Diesem Dienst fehlt in probe_aufbauen der KaiScribe-Code, den der Befund seit 5f4541d („EXE-Kette der Fassung“) braucht. Deshalb liefert er 409 „keine Fassung“. Das ist eine Lücke im Probe-Skript, kein Fehler der eingespielten VM-Übung.
+
+Lauf c, nur zur Diagnose: Ich habe in die Kopie im Worktree eine Zeile eingefügt, die den Code aus dem Repo nimmt. Die Änderung ist nicht committet und mit dem Worktree wieder gelöscht.
+24 grün: 1–3, dann für Fall 0 und 1 jeweils 4.x, 5.x Befund wie live, 6.x Abgabe, K1.x/K2.x Korrektur, 7.x/7b.x Lösung, 8.x docx, dazu 4.2 (zweimal).
+Traceback beim dritten Fall: Page.click Timeout 30000ms, Knopf „Befund aus Text“ blieb gesperrt („element is not enabled“). Die Prüfungen G1/G2 (Gerüst RH12 mit HIPPO-Satz) wurden nicht ausgegeben. Vermutlich landet beim Fall mit Gerüst der Text nicht im Diktatfeld, weil textarea.editor.first ein anderes Feld trifft. Das ist ungeprüft, ich habe nicht weiter gesucht.
+
+Für das Repo gibt es damit zwei Bau-Punkte in e2e_uebung_web.py: im Probe-Aufbau ks_prog auf den Repo-Code setzen und das Füllen beim Gerüst-Fall RH12 reparieren.
+
+5. Aufräumen: git worktree remove RC=0, /tmp/ks-ue-3511b ist weg.
+
+Die Logs liegen in ~/.hermes/cache/scratch/: ks-ue-3511b-auffr.log, ks-ue-3511b-beleg.log, ks-ue-3511b-probe.log und ks-ue-3511b-probe2.log.
