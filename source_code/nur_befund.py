@@ -77,7 +77,8 @@ def aktiv(kuerzel, schalter=None):
 
 # ───────────────────────────── Satz-Zerlegung + Sprachbefehle ─────────────────────────────
 _BEFEHL_ANFANG = (r"notiz|notitz|korrigier|ersetz|streich|lösch|loesch|entferne|rückgängig|rueckgaengig|seite\s|"
-                  r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:")
+                  r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:|senf\s|"
+                  r"unverändert\s+zur|unveraendert\s+zur")
 _TRENN = re.compile(r"(?<=[.!?])\s+(?=(?:" + _BEFEHL_ANFANG + r"))", re.I)
 _PUNKT_WORT = re.compile(r"\s+(?:punkt)(?=\s|$)", re.I)
 _DOPPELPUNKT = re.compile(r"\s+doppelpunkt(?=\s|$)", re.I)
@@ -106,6 +107,15 @@ class Befehl:
     seite: str = ""
     text: str = ""
     roh: str = ""
+    nummern: tuple = ()
+    regionen: frozenset = frozenset()
+
+
+def _zahl(w):
+    w = (w or "").strip().lower()
+    if w.isdigit():
+        return int(w)
+    return (regeln().get("zahlwoerter") or {}).get(w)
 
 
 def _ohne_schluss(s):
@@ -119,11 +129,29 @@ def befehl(satz) -> Optional[Befehl]:
         return None
     m_ = regeln()["befehle"]
     for art in ("notiz", "streiche_letzten", "streiche_wort", "rueckgaengig", "seite_wechseln", "seite",
-                "zur_korrektur", "direkt_vidieren", "fertig", "korrigiere", "ersetze", "statt"):
+                "zur_korrektur", "direkt_vidieren", "fertig", "senf_nr", "senf_alle", "senf_falsch", "unveraendert",
+                "korrigiere", "ersetze", "statt"):
+        if art not in m_:
+            continue
         m = re.match(m_[art], s, re.I)
         if not m:
             continue
         g = m.groupdict()
+        if art in ("senf_nr", "senf_falsch"):            # Teil B §8
+            n = tuple(x for x in (_zahl(g.get("nr")), _zahl(g.get("nr2"))) if x)
+            return Befehl(art, nummern=n) if n else None
+        if art == "unveraendert":                         # Teil B §9: „Unverändert zur Voruntersuchung“ / „Knie unverändert“
+            r = (g.get("region") or "").strip()
+            if re.search(r"vergleich|vorunters|voraufn|vorbefund", r, re.I):
+                r = re.sub(r"^.*?(?:vergleich\s+(?:zur|zu\s+der)\s+\S+)\s*", "", r, flags=re.I).strip()
+            if not r or r.lower() in ("im", "befund", "der befund", "alles", "sonst", "im übrigen", "im uebrigen", "rest"):
+                return Befehl(art)
+            if len(r.split()) > 4:
+                return None
+            reg = cv.regionen(r)
+            if not reg:                                    # „Gelenkspalt unverändert“ ist ein Befundsatz
+                return None
+            return Befehl(art, regionen=frozenset(reg), wort=r)
         if art == "notiz":
             t = (g.get("text") or "").strip(" :,")
             return Befehl("notiz", text=t[:1].upper() + t[1:]) if t else None
@@ -500,6 +528,436 @@ def intern_aus_text(text):
     return "\n\n\n".join(out).strip()
 
 
+# ───────────────────────────── Ordi-Wortlaut (Teil B §8/§9) ─────────────────────────────
+def standardisieren(satz):
+    """Satz → (Ordi-Wortlaut, [(alt, neu)]) über vorbefund_standard.ersetzen (o.B. → ohne Besonderheiten, re. → rechts …).
+    Jede Änderung wird zurückgegeben (Tagesliste „alter Wortlaut → Standard“)."""
+    s = " ".join(str(satz or "").split())
+    geaendert = []
+    for muster, neu in (regeln().get("vorbefund_standard") or {}).get("ersetzen") or []:
+        def _rep(m, neu=neu):
+            alt = m.group(0)
+            n = neu[:1].upper() + neu[1:] if alt[:1].isupper() and m.start() == 0 else neu
+            geaendert.append((alt, n))
+            rest = m.string[m.end():]
+            if alt.endswith(".") and (not rest.strip() or re.match(r"\s+[A-ZÄÖÜ]", rest)) and not n.endswith("."):
+                n += "."                                   # „Patella o.B. Mineralgehalt …“: der Punkt war auch Satzende
+            return n
+        s = re.sub(muster, _rep, s, flags=re.I)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s, geaendert
+
+
+def _nomen_klein(satz):
+    return [w.lower() for w in _nomen(satz)]
+
+
+def _teilt_nomen(a, b):
+    na, nb_ = _nomen_klein(a), _nomen_klein(b)
+    return any(x == y or (len(y) >= 8 and x.startswith(y)) or (len(x) >= 8 and y.startswith(x)) for x in na for y in nb_)
+
+
+def _familie_paar(befund, ergebnis):
+    return any(re.search(f["ergebnis"], ergebnis, re.I) and (re.search(f["beschreibung"], befund, re.I)
+                                                             or re.search(f["ergebnis"], befund, re.I))
+               for f in regeln()["kopplung"])
+
+
+# ───────────────────────────── §8 Senf per Sprache ─────────────────────────────
+@dataclass
+class SenfPunkt:
+    nr: int
+    untersuchung: str
+    befund: str = ""
+    ergebnis: str = ""
+    sperre: str = ""          # "" | "warnung" | "trauma" | "tumor" – „Senf übernehmen“ (ohne Nummer) lässt sie aus
+
+    def als_dict(self):
+        return dict(self.__dict__)
+
+
+def _sperre(text):
+    for art, muster in (regeln().get("senf_sperre") or {}).items():
+        if not art.startswith("_") and re.search(muster, text or "", re.I):
+            return art
+    return ""
+
+
+def senf_punkte(senf, leistungen=None):
+    """Senf-Ablage (fertig) → nummerierte Punkte, gruppiert je Untersuchung (Nummern laufen über alle Untersuchungen,
+    damit „Senf 3 übernehmen“ eindeutig ist). Je Befundzeile ein Punkt; die Ergebniszeile des Senf-Blocks hängt am
+    passenden Befund-Punkt (gleiches Hauptwort bzw. Kopplungs-Familie), sonst eigener Punkt (nur Ergebnis). Prüf-/
+    Abgleich-/Vara-Zeilen sind keine Punkte. Wortlaut schon standardisiert (Ordi-Wortlaut, ohne Empfehlungen)."""
+    if not isinstance(senf, dict):
+        return []
+    import kompakt as kp  # noqa: PLC0415
+    st = kp.senf_stand(senf, leistungen)
+    if st is None:
+        return []
+    out = []
+    for b in st.bloecke:
+        punkte = [[standardisieren(x)[0], ""] for x in list(b.befund) + list(b.neben) if str(x).strip()]
+        for e in b.ergebnis:
+            if kp._SIEHE_IBL.match(e):
+                continue
+            e = standardisieren(e)[0]
+            frei = [i for i, p in enumerate(punkte) if p[0] and not p[1]]
+            k = next((i for i in frei if _familie_paar(punkte[i][0], e)), None)
+            if k is None:
+                k = next((i for i in frei if _teilt_nomen(punkte[i][0], e)), None)
+            if k is None:
+                punkte.append(["", e])
+            else:
+                punkte[k][1] = e
+        for bef, e in punkte:
+            if not (bef or e):
+                continue
+            out.append(SenfPunkt(len(out) + 1, b.name, bef, e, _sperre(bef + " " + e)))
+    return out
+
+
+def senf_stt_hinweise(senf, leistungen=None, max_n=60):
+    """STT-Hinweisliste aus den Senf-Fachwörtern (Phrasen für die Spracherkennung): Hauptwörter ≥ 6 Zeichen und
+    Fachbegriffe der Senf-Punkte, je einmal, höchstens max_n. Ohne Befundinhalt außerhalb dieses Falls."""
+    out = []
+    for p in senf_punkte(senf, leistungen):
+        for w in re.findall(r"[A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]{5,}", p.befund + " " + p.ergebnis):
+            if w.lower() in _STOPP or w.lower() in _STT_WEG or grad_wort(w):
+                continue
+            if not (w[:1].isupper() or re.search(r"(?:ose|itis|ie|om)$", w)):
+                continue
+            if w not in out:
+                out.append(w)
+    return out[:max_n]
+
+
+_STT_WEG = {"kleiner", "kleine", "kleines", "großer", "große", "großes", "deutlicher", "deutliche", "neuer", "neue",
+            "regelrechte", "regelrechter", "normale", "normaler", "unauffällige", "unauffälliger", "kein", "keine",
+            "rechts", "links", "beidseits", "medial", "lateral", "ventral", "dorsal", "fraglich", "fragliche"}
+
+
+def _senf_kopf(name):
+    """Untersuchungsname als Satzkopf für die Zuordnung zum Abschnitt („Röntgen des Kniegelenks rechts: …“)."""
+    k = re.sub(r"[.:;]", " ", name or "")
+    k = " ".join(k.split())
+    return k if k and cv.regionen(k) else ""
+
+
+def _senf_ergebnis(intern, befund_satz, erg_satz):
+    """Senf-Punkt mit eigenem Ergebnis-Satz: im Abschnitt, in dessen Befund der Senf-Satz steht, wird der aus dem Satz
+    entstandene Ergebnis-Punkt durch den Senf-Ergebnis-Satz ersetzt (sonst: Normal-Ergebnis ersetzt bzw. neuer Punkt)."""
+    erg_satz = " ".join((erg_satz or "").split()).strip()
+    if not erg_satz:
+        return intern
+    if not erg_satz.endswith((".", "!", "?")):
+        erg_satz += "."
+    teile = ng._abschnitte(intern)
+    schluessel = befund_satz.rstrip(".").strip()
+    for t in teile:
+        ei = next((i for i, z in enumerate(t["zeilen"]) if z.strip().lower().rstrip(":") == "## ergebnis"), None)
+        if ei is None or (schluessel and not any(schluessel in z for z in t["zeilen"][1:ei])):
+            continue
+        erg = [i for i in range(ei + 1, len(t["zeilen"])) if t["zeilen"][i].strip()]
+        if any(_norm_satz(erg_satz) == _norm_satz(t["zeilen"][i]) for i in erg):
+            weg = [i for i in erg if schluessel and _norm_satz(befund_satz) == _norm_satz(t["zeilen"][i])]
+            for i in weg:
+                t["zeilen"][i] = ""
+        else:
+            gleich = [i for i in erg if schluessel and _norm_satz(befund_satz) == _norm_satz(t["zeilen"][i])]
+            if gleich:
+                t["zeilen"][gleich[0]] = erg_satz
+            elif erg and not any(br.has_pathology(t["zeilen"][i]) for i in erg):
+                t["zeilen"][erg[0]] = erg_satz
+                for i in erg[1:]:
+                    t["zeilen"][i] = ""
+            else:
+                t["zeilen"].insert((erg[-1] + 1) if erg else ei + 1, erg_satz)
+        break
+    return "\n\n\n".join("\n".join(z for k, z in enumerate(x["zeilen"]) if z or k == 0 or x["zeilen"][k - 1].strip()).strip()
+                         for x in teile).strip()
+
+
+# ───────────────────────────── §9 „Unverändert zur Voruntersuchung“ ─────────────────────────────
+_VB_TITEL_WORT = re.compile(r"^(?:röntgen|rö\.?|rx|mrt|mr|ct|sonograph|sonografie|ultraschall|us\b|dexa|osteodensit|"
+                            r"knochendichte|mammo|durchleucht)", re.I)
+_VB_ERGEBNIS = re.compile(r"^\s*(?:ergebnis|beurteilung|zusammenfassung|befundergebnis|diagnose)\s*:?\s*", re.I)
+_VB_BEFUND = re.compile(r"^\s*(?:befund|befundbeschreibung|beschreibung)\s*:\s*", re.I)
+_VB_VERGLEICH = re.compile(r"voruntersuchung|voraufnahme|vorbefund|verglichen|im\s+vergleich|vergleich\s+zu|"
+                           r"unverändert|unveraendert|befundkonstan|keine\s+befundänderung|stationär", re.I)
+_VB_WERT = re.compile(r"^\s*(?:ACR|BI-?RADS|T-?Score|Z-?Score)\s*:", re.I)
+_MESS = re.compile(r"\d+(?:[,.]\d+)?\s*(?:mm|cm|°|%|ml|grad)(?![\wäöüß])|\b(?:HKA|MAD|KL)\s*[−-]?\d", re.I)
+_ZAHL = re.compile(r"[−-]?\d+(?:[,.]\d+)?")
+BRIEF_GROSS = "brief sehr groß"
+
+
+@dataclass
+class VbBlock:
+    titel: str = ""
+    befund: List[str] = field(default_factory=list)
+    ergebnis: List[str] = field(default_factory=list)
+    standard: List[tuple] = field(default_factory=list)      # (alt, neu) beim Zerlegen (Abkürzungen vor dem Satz-Teilen)
+
+
+def vorbefund_zerlegen(text):
+    """Vorbefund-Brief (Klartext der Brücke) → [VbBlock] je Untersuchung (Titelzeile ohne Schlusspunkt mit Region bzw.
+    „Röntgen …“), Befund- und Ergebnis-Sätze getrennt. Gruß, Unterschrift, Patienten-Sprachzeilen, Anamnese/Zuweisung
+    fallen weg (vorbefund_standard.weg)."""
+    weg = re.compile((regeln().get("vorbefund_standard") or {}).get("weg") or r"^$", re.I)
+    bloecke, akt, im_erg = [], None, False
+    for roh in str(text or "").replace("\r", "").split("\n"):
+        z = " ".join(roh.replace("\t", " ").split())
+        if not z:
+            continue
+        if weg.match(z):
+            continue
+        kurz = len(z.split()) <= 12 and not re.search(r"[.!?]$", z.rstrip(":")) and not _VB_ERGEBNIS.match(z) \
+            and not _VB_BEFUND.match(z)
+        if kurz and (cv.regionen(z.rstrip(":")) or _VB_TITEL_WORT.match(z)) and (z.endswith(":") is False or len(z.split()) <= 8):
+            akt = VbBlock(titel=z.rstrip(":").strip())
+            bloecke.append(akt)
+            im_erg = False
+            continue
+        if akt is None:
+            akt = VbBlock()
+            bloecke.append(akt)
+        m = _VB_ERGEBNIS.match(z)
+        if m and (z[:m.end()].rstrip().endswith(":") or len(z[m.end():].split()) == 0 or m.end() == len(z)
+                  or re.match(r"^\s*(?:ergebnis|beurteilung|zusammenfassung)\s*:", z, re.I)):
+            im_erg = True
+            z = z[m.end():].strip()
+            if not z:
+                continue
+        b = _VB_BEFUND.match(z)
+        if b:
+            z = z[b.end():].strip()
+            im_erg = False
+            if not z:
+                continue
+        if _VB_WERT.match(z):
+            (akt.ergebnis if im_erg else akt.befund).append(z)
+            continue
+        z, gd = standardisieren(ng._NUM.sub("", z).strip())   # erst Ordi-Wortlaut („ggr.“, „o.B.“), dann Sätze
+        akt.standard += gd
+        for a, e in br.saetze_mit_lage(z) or [(0, len(z))]:
+            for s in re.split(r"(?:(?<=\bmm\.)|(?<=\bcm\.)|(?<=\bml\.)|(?<=°\.))\s+(?=[A-ZÄÖÜ])", z[a:e]):
+                s = s.strip()
+                if s:
+                    (akt.ergebnis if im_erg else akt.befund).append(s)
+    bloecke = [b for b in bloecke if b.befund or b.ergebnis]
+    # Ein Ergebnis am Briefende für mehrere Untersuchungen (Variante b): Punkte je Region auf die Blöcke verteilen
+    mit_titel = [b for b in bloecke if b.titel and cv.regionen(b.titel)]
+    if len(mit_titel) >= 2 and bloecke[-1].ergebnis and not any(b.ergebnis for b in bloecke[:-1]):
+        punkte, bloecke[-1].ergebnis = bloecke[-1].ergebnis, []
+        for pk in punkte:
+            reg = cv.regionen(pk) | cv.inhalt_regionen(pk)[0]
+            ziel = [b for b in mit_titel if cv.regionen(b.titel) & reg]
+            if not ziel and _MESS.search(pk):
+                ziel = [b for b in mit_titel if any(set(_mess_label(pk)) & set(_mess_label(x)) for x in b.befund)]
+            (ziel[0] if ziel else bloecke[-1]).ergebnis.append(pk)
+    return bloecke
+
+
+def _mess_label(s):
+    """Beschriftung der Messwerte („HKA 3,5°“, „MAD 12 mm“, „KL 3“) → {"hka", "mad", "kl"}."""
+    return {m.lower() for m in re.findall(r"\b([A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]{1,})\s*[=:]?\s*[−-]?\d", s or "")
+            if m.lower() not in ("von", "bis", "ca", "etwa", "um", "auf", "mit", "und", "seit", "vor", "nach", "in")}
+
+
+def _mess_partner(s, kandidaten):
+    """Heutige Messwert-Sätze (IB Lab), die denselben Messwert beschreiben (gleiche Beschriftung bzw. Hauptwort)."""
+    lab = _mess_label(s)
+    return [x for x in kandidaten if (lab & _mess_label(x)) or _teilt_nomen(x, s)]
+
+
+def _vb_block(bloecke, titel, n_abschnitte):
+    """Vorbefund-Block zum heutigen Abschnitt: gleiche Region (Seite passt), sonst der einzige Block ohne Region im
+    Titel (die Brücke sucht den Vorbefund über dieselbe CAS-Leistung) bzw. der einzige Block bei einem Abschnitt.
+    → (Block oder None, Grund)."""
+    reg = cv.regionen(titel)
+    seite = br.wid_seite(titel)
+    k = [b for b in bloecke if b.titel and cv.regionen(b.titel) & reg]
+    gleich = [b for b in k if br.wid_seite(b.titel) in ("", seite, "beidseits") or seite in ("", "beidseits")]
+    if len(gleich) >= 1:
+        return gleich[0], ""
+    if k:
+        return None, "andere Seite"
+    ohne = [b for b in bloecke if not (b.titel and cv.regionen(b.titel))]
+    if len(ohne) == 1 and (len(bloecke) == 1 or n_abschnitte == 1):
+        return ohne[0], ""
+    return None, "kein passender Teil"
+
+
+def _zahlen(s):
+    return [x.replace(",", ".").replace("−", "-") for x in _ZAHL.findall(s or "")]
+
+
+def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(), templates=None, leistungen=None):
+    """§9 „Unverändert zur Voruntersuchung“ (Georg 12.12.: „alles standardisiert“) auf die Abschnitte (alle bzw. nur die
+    mit diesen Regionen, „Knie unverändert“): Vorbefund nach Region zerlegt, Sätze im Ordi-Wortlaut (vorbefund_standard,
+    fast gleich einem Normalsatz der heutigen Vorlage → Vorlagen-Satz), Titel von heute, Messwerte von heute (IB Lab;
+    Abweichung → EINE Prüfzeile), Diktat gewinnt (diktierter Satz ersetzt den Vorbefund-Satz mit demselben Hauptwort),
+    Ergebnis = 1. Punkt „Unveränderter Befund im Vergleich zur Voruntersuchung vom …“ + Ergebnis des Vorbefunds (fehlt
+    es: aus dem Text abgeleitet) mit Konsistenzprüfung. Mammographie: eigene Regel (voruntersuchung.mammo_uebernehmen).
+    → (intern, info) info = {pruef: [Zeilen], standard: [(alt, neu)], abschnitte: n, nachladen: bool}."""
+    info = {"pruef": [], "standard": [], "abschnitte": 0, "nachladen": False}
+    text = str((vb or {}).get("text") or "") if isinstance(vb, dict) else ""
+    if not text.strip():
+        info["pruef"].append(PRUEF + "Keine Voruntersuchung vorhanden – „unverändert“ nicht übernommen")
+        return intern, info
+    if (vb or {}).get("brief_gross") or BRIEF_GROSS in text.lower():
+        info["nachladen"] = True
+        info["pruef"].append(PRUEF + "Vorbefund-Brief sehr groß – wird nachgeladen; „unverändert“ noch nicht übernommen")
+        return intern, info
+    import voruntersuchung as vu  # noqa: PLC0415
+    datum = vu.datum_kurz((vb or {}).get("datum")) or ""
+    vom = f" vom {datum}" if datum else ""
+    bloecke = vorbefund_zerlegen(text)
+    teile = ng._abschnitte(intern)
+    n_abschn = len([t for t in teile if t["titel"] and t["titel"] != br.RHO_TITEL])
+    diktiert = [" ".join(d.split()).strip() for d in diktiert or () if d and d.strip()]
+    vgl_schon = set()
+    for t in teile:
+        if not t["titel"] or t["titel"] == br.RHO_TITEL:
+            continue
+        reg = cv.regionen(t["titel"])
+        if regionen and not (reg & set(regionen)):
+            continue
+        sek_text = "\n".join(t["zeilen"])
+        if "mamma" in reg:                                   # Mammo: eigene Regel (Felder, BI-RADS, Prüfzeile)
+            try:
+                neu, h = vu.mammo_uebernehmen(sek_text, " ".join(diktiert), vb, leistungen or [], None, templates or {})
+            except Exception as e:   # noqa: BLE001 – nie ein Befund verloren
+                neu, h = sek_text, [f"Mammographie: Vorbefund nicht übernommen ({type(e).__name__})"]
+            t["zeilen"] = neu.split("\n")
+            info["pruef"] += [PRUEF + x if not x.startswith("⚠") else x for x in h]
+            info["abschnitte"] += 1
+            continue
+        blk, grund = _vb_block(bloecke, t["titel"], n_abschn)
+        if blk is None:
+            info["pruef"].append(f"{PRUEF}{t['titel']}: Voruntersuchung{vom} hat {grund or 'keinen passenden Teil'} "
+                                 f"– nicht übernommen")
+            continue
+        bef_i, erg_i = ng._rest_abschnitt(t)
+        bef_i = [i for i in bef_i if t["zeilen"][i].strip().lower().rstrip(":") not in ("## befund",)]
+        heute_saetze = [(i, t["zeilen"][i][a:e].strip()) for i in bef_i for a, e in br.saetze_mit_lage(t["zeilen"][i])]
+        ibl_zeilen = [t["zeilen"][i] for i in bef_i if ibl_saetze and ng.iblb_zeile(t["zeilen"][i], ibl_saetze)]
+        ibl_s = [s for _i, s in heute_saetze if any(s and s in z for z in ibl_zeilen) or s in (ibl_saetze or ())]
+        ibl_erg = [t["zeilen"][i].strip() for i in erg_i if ibl_saetze and ng.iblb_zeile(t["zeilen"][i], ibl_saetze)]
+        ibl_mess = [x for x in ibl_s + ibl_erg if _MESS.search(x)]
+        pruef_alt = [t["zeilen"][i] for i in bef_i if t["zeilen"][i].strip().startswith("⚠")]
+        dikt_hier = [d for d in diktiert if any(d.rstrip(".") in t["zeilen"][i] for i in bef_i)]
+        normal_heute = [s for _i, s in heute_saetze if s not in dikt_hier and s not in ibl_s and not s.startswith("⚠")
+                        and not br.has_pathology(s)]
+        # ── Befund: Vorbefund-Sätze im Ordi-Wortlaut ──
+        saetze, mess_abw, mess_alt = [], [], []
+        info["standard"] += blk.standard
+        for s in blk.befund:
+            if _VB_VERGLEICH.search(s) or cv._empfehlung(s) or _VB_WERT.match(s):
+                continue
+            s2, gd = standardisieren(s)
+            info["standard"] += gd
+            bester = max(((difflib.SequenceMatcher(None, _falten(s2), _falten(n)).ratio(), n) for n in normal_heute),
+                         default=(0.0, ""))
+            if 0.86 <= bester[0] < 1.0 and _falten(s2) != _falten(bester[1]):
+                info["standard"].append((s2, bester[1]))
+                s2 = bester[1]
+            if _MESS.search(s2):
+                heute = _mess_partner(s2, ibl_mess)
+                if heute:
+                    if sorted(_zahlen(s2)) != sorted(_zahlen(" ".join(heute))):
+                        mess_abw.append(s2)
+                    continue                                 # Messwerte von heute (IB Lab) stehen schon drin
+                mess_alt.append(s2)
+            if not s2.endswith((".", "!", "?", ":")):
+                s2 += "."
+            saetze.append(s2)
+        vb_saetze = list(saetze)                             # Stand des Vorbefunds (für die Konsistenzprüfung)
+        # Diktat gewinnt: diktierter Satz ersetzt den Vorbefund-Satz mit demselben Hauptwort (bzw. Widerspruch)
+        for d in dikt_hier:
+            d2 = d if d.endswith((".", "!", "?")) else d + "."
+            wid = br.widerspruch_befunde(d2)
+            treffer = [k for k, s in enumerate(saetze) if _teilt_nomen(s, d2) or (wid and br.widerspruch_saetze(s, wid))]
+            if treffer:
+                saetze[treffer[0]] = d2
+                for k in reversed(treffer[1:]):
+                    saetze.pop(k)
+            elif d2 not in saetze:
+                saetze.append(d2)
+        bef_neu = [" ".join(saetze).strip()] if saetze else []
+        bef_neu += [z for z in ibl_zeilen if z.strip() and z not in bef_neu]
+        pz = []
+        # ── Ergebnis: Vorbefund-Ergebnis (bzw. aus dem Text abgeleitet) + Konsistenz ──
+        erg_vb = []
+        for s in blk.ergebnis:
+            if _VB_VERGLEICH.search(s) or cv._empfehlung(s) or _VB_WERT.match(s):
+                continue
+            s2, gd = standardisieren(s)
+            info["standard"] += gd
+            if _MESS.search(s2) and _mess_partner(s2, ibl_mess):          # Messwerte von heute (IB Lab) gelten
+                if sorted(_zahlen(s2)) != sorted(_zahlen(" ".join(_mess_partner(s2, ibl_mess)))):
+                    mess_abw.append(s2)
+                continue
+            erg_vb.append(s2 if s2.endswith((".", "!", "?")) else s2 + ".")
+        bef_vb_text = " ".join(vb_saetze)
+        if erg_vb:
+            erg_text = " ".join(erg_vb)
+            for f in _familien(t["titel"]):
+                if re.search(f["ergebnis"], erg_text, re.I) and not (re.search(f["beschreibung"], bef_vb_text, re.I)
+                                                                     or re.search(f["ergebnis"], bef_vb_text, re.I)):
+                    pz.append(f"Ergebnis der Voruntersuchung nennt „{re.search(f['ergebnis'], erg_text, re.I).group(0)}“, "
+                              f"die Beschreibung nicht")
+                    break
+            if any(br.has_pathology(x) for x in vb_saetze) and not any(br.has_pathology(x) for x in erg_vb):
+                pz.append("Beschreibung der Voruntersuchung hat Befunde, ihr Ergebnis nicht")
+        else:
+            erg_vb = [x for x in saetze if x not in dikt_hier and br.has_pathology(x)]
+        if mess_abw:
+            pz.insert(0, f"Messwerte heute anders als in der Voruntersuchung{vom}, heutige Werte übernommen")
+        if mess_alt:
+            pz.insert(len(pz) and 1 if mess_abw else 0,
+                      f"Messwert aus der Voruntersuchung{vom} übernommen, heute nicht gemessen")
+        dikt_path = [d for d in dikt_hier if br.has_pathology(d) or br.widerspruch_befunde(d)]
+        erg_vb = [x for x in erg_vb if not any(_teilt_nomen(x, d) for d in dikt_path)]   # Grad: Kopplung gleicht an
+        erg_heute = [t["zeilen"][i].strip() for i in erg_i if t["zeilen"][i].strip()]
+        erg_dikt = [z for z in erg_heute if any(_norm_satz(z) == _norm_satz(d) or _norm_satz(d) in _norm_satz(z)
+                                                for d in dikt_hier)]
+        erg_ibl = [z for z in erg_heute if ibl_saetze and ng.iblb_zeile(z, ibl_saetze) and z not in erg_dikt]
+        punkte = erg_vb + [z for z in erg_dikt + erg_ibl if z not in erg_vb]
+        if not any(br.has_pathology(p) for p in punkte):
+            normal = [z for z in erg_heute if z not in erg_dikt and z not in erg_ibl and not br.has_pathology(z)
+                      and not z.startswith("⚠")]
+            punkte = [p for p in punkte if br.has_pathology(p)] + normal[:1] + [p for p in punkte if not br.has_pathology(p)
+                                                                                 and p not in normal[:1]]
+        vgl = ("Im Übrigen unveränderter" if dikt_path else "Unveränderter") + f" Befund im Vergleich zur Voruntersuchung{vom}."
+        if regionen and n_abschn >= 2:                       # nur ein Teil unverändert („Knie unverändert“)
+            vgl = f"{t['titel']}: " + vgl[:1].lower() + vgl[1:]
+        elif vgl in vgl_schon:                               # alle Teile: der Vergleich steht EINMAL (1. Punkt)
+            vgl = ""
+        vgl_schon.add(vgl)
+        punkte = ([vgl] if vgl else []) + [p for p in dict.fromkeys(punkte) if p and _norm_satz(p) != _norm_satz(vgl)]
+        pruef_z = [PRUEF + "; ".join(pz) + " – bitte prüfen"] if pz else []
+        info["pruef"] += pruef_z
+        t["zeilen"] = [t["zeilen"][0], "", "## Befund"] + bef_neu + pruef_alt + pruef_z + ["", "## Ergebnis"] + punkte
+        info["abschnitte"] += 1
+    if regionen and not info["abschnitte"] and not info["pruef"]:
+        info["pruef"].append(PRUEF + "„unverändert“: kein Abschnitt dieser Region – nicht übernommen")
+    out = "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip()
+    return out, info
+
+
+def braucht_vorbefund_voll(ereignisse, vb):
+    """True, wenn ein „unverändert“-Befehl diktiert ist, der Vorbefund-Brief aber zu groß war (Brücke: brief_gross) –
+    dann holt der Aufrufer (EXE: Brücke, Übung: Spiegel) den ganzen Text nach und rechnet neu („DEXA: Brief sehr groß“)."""
+    if not isinstance(vb, dict) or not (vb.get("brief_gross") or BRIEF_GROSS in str(vb.get("text") or "").lower()):
+        return False
+    for ev in ereignisse or []:
+        for s in saetze(str((ev or {}).get("text") or "")):
+            b = befehl(s)
+            if b is not None and b.art == "unveraendert":
+                return True
+    return False
+
+
 # ───────────────────────────── Rendern ─────────────────────────────
 @dataclass
 class Stand:
@@ -516,6 +974,13 @@ class Stand:
     fertig: bool = False
     saetze: int = 0
     befehle: int = 0
+    standard: List[list] = field(default_factory=list)       # Teil B: übernommene Senf-/Vorbefund-Stellen (Herkunft „Standard“)
+    senf: List[dict] = field(default_factory=list)           # §8 nummerierte Senf-Punkte {nr, untersuchung, befund, ergebnis,
+                                                             #    sperre, uebernommen, falsch}
+    senf_falsch: List[dict] = field(default_factory=list)    # §8 „Senf n falsch“ (gesammelt, nie im Befund)
+    stt_hinweise: List[str] = field(default_factory=list)    # §8 Fachwörter aus dem Senf für die Spracherkennung
+    standardisiert: List[list] = field(default_factory=list)  # §9 [alt, neu] (Tagesliste „alter Wortlaut → Standard“)
+    vorbefund_nachladen: bool = False                        # §9 Brief zu groß → Aufrufer lädt nach und rechnet neu
 
     def als_dict(self):
         return dict(self.__dict__)
@@ -526,6 +991,10 @@ class _Satz:
     text: str
     ordnung: tuple
     nur_ergebnis: bool = False
+    herkunft: str = "diktat"      # "diktat" | "senf" (Teil B: Herkunft „Standard“, nicht als diktiert markiert)
+    kopf: str = ""                # Satzkopf nur für die Zuordnung zum Abschnitt (Senf: Untersuchung)
+    erg: str = ""                 # Senf: eigener Ergebnis-Satz (gekoppelt)
+    nr: int = 0                   # Senf-Nummer
 
 
 def _bereiche(text, stuecke):
@@ -540,17 +1009,53 @@ def _bereiche(text, stuecke):
     return out
 
 
-def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None):
+def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
+            leistungen=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
     auch Leisten-Klicks als Befehlstext) bzw. {"art": "ersetzen", "alt": <markierter Text>, "text": <Diktat>, "nr": k}
-    (Markierung überdiktiert). ziel_start = gemerkte Einstellung des Arztes (Vidierliste/Schreibraum)."""
+    (Markierung überdiktiert). ziel_start = gemerkte Einstellung des Arztes (Vidierliste/Schreibraum).
+    Teil B: senf = Senf-Ablage des Falls (§8 „Senf n übernehmen“), vorbefund = Vorbefund der Brücke (§9 „unverändert“),
+    leistungen = CAS-Leistungen (Senf-Titel, Mammo)."""
     st = Stand(ziel=ziel_start if ziel_start in ZIELE else None)
+    punkte = senf_punkte(senf, leistungen) if senf else []
+    st.stt_hinweise = senf_stt_hinweise(senf, leistungen) if senf else []
+    vb_ctx = {"vb": vorbefund, "leistungen": leistungen}
     D: List[_Satz] = []
     ops = []                                   # Overlays auf intern: ("ersetzen", alt, neu, nr) / ("streiche", wort) / ("seite", ziel)
     rueck = []                                 # Rückgängig-Stapel: Funktionen, die den letzten Schritt zurücknehmen
 
     def aktuell():
-        return _intern_stand(intern, D, ops, templates, cas, ibl_saetze)
+        return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx)
+
+    def senf_rein(nummern, ordnung, alle=False):
+        if not punkte:
+            st.meldungen.append("⚠ Senf ist (noch) nicht da – nichts übernommen")
+            return
+        schon = {x.nr for x in D if x.herkunft == "senf"}
+        if alle:
+            wahl = [p for p in punkte if not p.sperre and p.nr not in schon]
+            aus = [p.nr for p in punkte if p.sperre and p.nr not in schon]
+        else:
+            fehlt = [n for n in nummern if not any(p.nr == n for p in punkte)]
+            if fehlt:
+                st.meldungen.append(f"⚠ Senf {', '.join(map(str, fehlt))} gibt es nicht (1–{len(punkte)})")
+            wahl = [p for p in punkte if p.nr in nummern and p.nr not in schon]
+            aus = []
+        n_vor = len(D)
+        for p in wahl:
+            kopf = _senf_kopf(p.untersuchung)
+            if p.befund:
+                D.append(_Satz(p.befund, ordnung, False, "senf", kopf, p.ergebnis, p.nr))
+            else:
+                D.append(_Satz(p.ergebnis, ordnung, True, "senf", kopf, "", p.nr))
+        dazu = len(D) - n_vor
+        if dazu:
+            rueck.append(lambda n=dazu: [D.pop() for _ in range(n)])
+            st.meldungen.append(f"✓ Senf {', '.join(str(p.nr) for p in wahl)} übernommen"
+                                + (f" (nicht dabei: {', '.join(map(str, aus))} – ⚠/Trauma/Tumor, nur einzeln)" if aus else ""))
+        elif not st.meldungen or not st.meldungen[-1].startswith("⚠ Senf"):
+            st.meldungen.append("Senf: nichts (mehr) zu übernehmen"
+                                + (f" – {', '.join(map(str, aus))} nur einzeln (⚠/Trauma/Tumor)" if aus else ""))
 
     def ersetzen(alt, neu, ordnung, nr=None, quelle="Korrigiert"):
         neu = " ".join((neu or "").split()).strip()
@@ -677,9 +1182,30 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
             elif b.art == "fertig":
                 st.fertig = True
                 st.meldungen.append("✓ Fertig – EOL")
+            elif b.art == "senf_nr":
+                senf_rein(b.nummern, ordnung)
+            elif b.art == "senf_alle":
+                senf_rein((), ordnung, alle=True)
+            elif b.art == "senf_falsch":
+                for n in b.nummern:
+                    p = next((x for x in punkte if x.nr == n), None)
+                    if p is None:
+                        st.meldungen.append(f"⚠ Senf {n} gibt es nicht")
+                        continue
+                    if not any(x["nr"] == n for x in st.senf_falsch):
+                        st.senf_falsch.append({"nr": n, "untersuchung": p.untersuchung, "befund": p.befund,
+                                               "ergebnis": p.ergebnis})
+                        rueck.append(lambda: st.senf_falsch.pop())
+                    st.meldungen.append(f"✓ Senf {n} als falsch gemerkt (gesammelt, nicht im Befund)")
+            elif b.art == "unveraendert":
+                ops.append(("unveraendert", b.regionen or None, None, None, ordnung))
+                rueck.append(lambda: ops.pop())
+                st.meldungen.append("✓ Unverändert zur Voruntersuchung" + (f" ({b.wort})" if b.wort else "")
+                                    + " – Vorbefund übernommen, Titel und Messwerte von heute")
 
     # ── Endstand ──
-    intern_neu, lv = _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=True)
+    intern_neu, lv = _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=True, vb_ctx=vb_ctx)
+    vb_info = getattr(lv, "vb_info", None) or {"pruef": [], "standard": [], "nachladen": False}
 
     def herkunft(satz):
         n = _norm_satz(satz)
@@ -694,20 +1220,29 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
 
     intern_neu, gek, rot_k = koppeln(intern_neu, herkunft)
     gek = list(getattr(lv, "nachgezogen", []) or []) + gek
-    st.rot = rot_k + st.rot
+    st.rot = rot_k + list(vb_info["pruef"]) + st.rot
     if st.rot:
-        intern_neu = _rot_einsetzen(intern_neu, [r for r in st.rot if r not in rot_k])
+        intern_neu = _rot_einsetzen(intern_neu, [r for r in st.rot if r not in rot_k and r not in intern_neu])
+    st.standardisiert = [list(x) for x in dict.fromkeys(tuple(x) for x in vb_info["standard"])]
+    st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
+    if st.vorbefund_nachladen:
+        st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
     st.intern = intern_neu
     st.text = ng.ergebnis_b(intern_neu)
     st.hinweise = list(lv.hinweise) if lv is not None else []
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None
-    st.diktiert = _bereiche(st.text, [s.text for s in D] + [op[2] for op in ops if op[0] == "ersetzen"])
+    st.diktiert = _bereiche(st.text, [s.text for s in D if s.herkunft != "senf"]
+                            + [op[2] for op in ops if op[0] == "ersetzen"])
+    st.standard = _bereiche(st.text, [s.text for s in D if s.herkunft == "senf"] + [s.erg for s in D if s.erg])
+    uebernommen = {s.nr for s in D if s.herkunft == "senf"}
+    falsch = {x["nr"] for x in st.senf_falsch}
+    st.senf = [dict(p.als_dict(), uebernommen=p.nr in uebernommen, falsch=p.nr in falsch) for p in punkte]
     st.gekoppelt = _bereiche(st.text, gek)
     st.rot = _bereiche(st.text, st.rot)
     menge = ng.normal_saetze(templates, intern)
     st.grau = [[a, e] for a, e in ng.graue_stellen(st.text, menge)
-               if not any(a < d2 and d1 < e for d1, d2 in st.diktiert + st.gekoppelt)]
+               if not any(a < d2 and d1 < e for d1, d2 in st.diktiert + st.gekoppelt + st.standard)]
     if lv is not None and lv.befehl in ("alles", "rest"):
         st.grau = []
     return st
@@ -748,9 +1283,11 @@ def _rot_einsetzen(intern, zeilen):
     return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
 
 
-def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False):
+def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None):
     """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live)."""
-    diktat = " ".join(s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "." for s in D)
+    def _mit_punkt(s):
+        return s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "."
+    diktat = " ".join(((s.kopf + ": ") if s.kopf else "") + _mit_punkt(s) for s in D)
     lv = None
     if diktat.strip():
         lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True)
@@ -762,7 +1299,10 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False):
     for s in D:
         if s.nur_ergebnis:
             neu = _ergebnis_nicht_doppelt(neu, s.text)
+        if s.erg:                                   # Senf-Punkt: Ergebnis-Satz des Senfs gekoppelt (§8)
+            neu = _senf_ergebnis(neu, s.text, s.erg)
     nachgezogen = []
+    vb_info = {"pruef": [], "standard": [], "nachladen": False}
     for art, a, b, nr, _o in ops:
         if art == "ersetzen":
             wo = finden(neu, a, nr)
@@ -774,10 +1314,18 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False):
             neu = _satz_streichen(neu, a)
         elif art == "seite":
             neu = seite_setzen(neu, a)
+        elif art == "unveraendert":
+            ctx = vb_ctx or {}
+            neu, inf = unveraendert_anwenden(neu, ctx.get("vb"), a, [_mit_punkt(s) for s in D], ibl_saetze, templates,
+                                             ctx.get("leistungen"))
+            vb_info["pruef"] += [p for p in inf["pruef"] if p not in vb_info["pruef"]]
+            vb_info["standard"] += inf["standard"]
+            vb_info["nachladen"] = vb_info["nachladen"] or inf["nachladen"]
     if mit_live:
         if lv is None:
             lv = ng.Live()
         lv.nachgezogen = nachgezogen
+        lv.vb_info = vb_info
         return neu, lv
     return ng.ergebnis_b(neu)
 

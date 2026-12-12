@@ -40,8 +40,8 @@ KNIE = [L("knie2r", "Kniegelenk re. 2 Ebenen", "kniegelenk_in_2_ebenen", "rechts
 F = BK.fassung(str(ROOT / "source_code"))
 
 
-def nb(evs, leist=KNIE, **kw):
-    return F.nur_befund([{"art": "diktat", "text": e} if isinstance(e, str) else e for e in evs], leist, None, None, "rg", **kw)
+def nb(evs, leist=KNIE, vorbefund=None, **kw):
+    return F.nur_befund([{"art": "diktat", "text": e} if isinstance(e, str) else e for e in evs], leist, None, vorbefund, "rg", **kw)
 
 
 def bef(text):
@@ -187,11 +187,101 @@ with F._eingesetzt():
 import uebung_dienst as D  # noqa: E402
 import uebung_kern as K  # noqa: E402
 import soll_faelle as S  # noqa: E402
+# ════════════════════ Teil B (kaiscribe-grundgeruest-bau-b): §8 Senf per Sprache, §9 „unverändert“ ════════════════════
+SENF = {"v": 3, "nr": "209912120001", "status": "fertig", "befund": "auffaellig",
+        "zeilen": ["RH 5 · knie2r · Gelenkspalt medial ggr. verschmälert.",
+                   "RH 5 · knie2r · Kleiner Gelenkerguss im Recessus suprapatellaris.",
+                   "RH 5 · knie2r · Fissur am Tibiaplateau lateral fraglich.",
+                   "RH 5 · knie2r · Ergebnis: Geringgradige Gonarthrose medial."],
+        "eintraege": [{"id": "e1", "status": "fertig", "art": "Röntgen", "untersuchung": "knie2r", "befund": "auffaellig"}]}
+VB_KNIE = {"datum": "2023-05-04", "kurz": "knie2r", "text": "Röntgen Kniegelenk re. in 2 Ebenen\n\nNormale Stellung. Gelenkspalt medial "
+           "ggr. verschmälert, kleine Osteophyten. Patella o.B. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile. "
+           "Verglichen mit der Voruntersuchung vom 01.01.2020 keine Änderung.\n\nErgebnis:\n1. Geringgradige Gonarthrose medial.\n"
+           "2. Kontrolle in 2 Jahren empfohlen.\n\nIhr Befund ist unauffällig. Your findings are normal.\nDr. Muster"}
+with F._eingesetzt():
+    B = M.befehl
+    check("J1 Senf-Befehle (Ziffer/Zahlwort, zwei Nummern, alle, falsch)", (B("Senf 2 übernehmen.").nummern, B("Senf zwei übernehmen").nummern,
+          B("Senf 1 und 3 übernehmen").nummern, B("Senf übernehmen.").art, B("Senf 3 falsch.").nummern) == ((2,), (2,), (1, 3), "senf_alle", (3,)))
+    check("J2 „unverändert“: ganz / Region / Befundsatz bleibt Befundsatz", B("Unverändert zur Voruntersuchung.").art == "unveraendert"
+          and B("Knie unverändert.").regionen == frozenset({"knie"}) and B("Im Vergleich zur Voruntersuchung unverändert.").art == "unveraendert"
+          and B("Gelenkspalt unverändert.") is None and B("Senfgelb.") is None)
+    check("J3 Ordi-Wortlaut: Abkürzungen (Satzende bleibt)", M.standardisieren("Patella o.B. Gelenkspalt li. ggr. verschmälert.")[0]
+          == "Patella ohne Besonderheiten. Gelenkspalt links geringgradig verschmälert.", M.standardisieren("Patella o.B. Gelenkspalt li. ggr. verschmälert."))
+    pk = M.senf_punkte(SENF, KNIE)
+    check("J4 Senf-Punkte: je Befundzeile, Ergebnis am passenden Punkt, ⚠/fraglich gesperrt",
+          [(p.nr, p.ergebnis, p.sperre) for p in pk] == [(1, "Geringgradige Gonarthrose medial.", ""), (2, "", ""), (3, "", "warnung")]
+          and pk[0].befund == "Gelenkspalt medial geringgradig verschmälert.", pk)
+    check("J5 Sperre Trauma/Tumor", M._sperre("Distale Radiusfraktur.") == "trauma" and M._sperre("Osteolyse im Femur.") == "tumor"
+          and M._sperre("Kleiner Erguss.") == "")
+    check("J6 STT-Hinweise: Fachwörter, keine Füllwörter", "Gonarthrose" in M.senf_stt_hinweise(SENF) and "Tibiaplateau" in M.senf_stt_hinweise(SENF)
+          and not {"medial", "Kleiner", "Geringgradige"} & set(M.senf_stt_hinweise(SENF)), M.senf_stt_hinweise(SENF))
+    bl = M.vorbefund_zerlegen("Röntgen Kniegelenk rechts\nGelenkspalt eng.\n\nGanzbeinaufnahme im Stand\nVarus, HKA 3,5°, MAD 12 mm. "
+                              "Regelrechte Artikulation.\n\nErgebnis:\n1. Gonarthrose rechts.\n2. Varusfehlstellung (HKA 3,5°).\nDr. X")
+    check("J7 Vorbefund zerlegen: Blöcke je Titel, Ergebnis am Briefende je Region verteilt, Unterschrift weg",
+          [b.titel for b in bl] == ["Röntgen Kniegelenk rechts", "Ganzbeinaufnahme im Stand"] and bl[0].ergebnis == ["Gonarthrose rechts."]
+          and bl[1].ergebnis == ["Varusfehlstellung (HKA 3,5°)."] and "Regelrechte Artikulation." in bl[1].befund, [b.__dict__ for b in bl])
+    check("J8 braucht_vorbefund_voll: nur bei „unverändert“ + großem Brief", M.braucht_vorbefund_voll([{"text": "Knie unverändert."}],
+          {"text": "x", "brief_gross": True}) and not M.braucht_vorbefund_voll([{"text": "Kleiner Erguss."}], {"text": "x", "brief_gross": True})
+          and not M.braucht_vorbefund_voll([{"text": "Knie unverändert."}], VB_KNIE))
+    import json as _j  # noqa: PLC0415
+    T = _j.loads((ROOT / "templates.json").read_text(encoding="utf-8"))
+    vbm = {"nr": "1", "datum": "2024-12-05", "untersuchung": "Mammographie Screening", "mammo": True, "werte": {"acr": "B", "birads": "2"},
+           "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig.\n\nMammographie: Involutiver Drüsenkörper.\n\n"
+                   "Sonographie: Keine suspekten Veränderungen.\n\nErgebnis:\nMastopathie.\nACR: B\nBIRADS: 2"}
+    mi = "## Mammographie beidseits – Screening\n\n## Befund\n" + T["mammographie_beidseits"]["body"] + "\n\n## Ergebnis\n" + (T["mammographie_beidseits"].get("ergebnis") or "")
+    mo, mf = M.unveraendert_anwenden(mi, vbm, None, [], (), T, [])
+    check("J9 Mammo: eigene Regel (Felder aus dem Vorbefund, ACR/BI-RADS mit Prüfzeile)", "Involutiver Drüsenkörper" in mo and "BIRADS: 2" in mo
+          and any("Mammographie: Vorbefund vom 05.12.2024 übernommen" in x for x in mf["pruef"]), (mo, mf))
+
+s = nb(["Senf 1 übernehmen."], senf=SENF)
+check("K1 Senf 1: Ordi-Wortlaut im Befund (Normalsatz ersetzt), Senf-Ergebnis gekoppelt, Herkunft Standard (nicht diktiert)",
+      "Gelenkspalt medial geringgradig verschmälert." in bef(s["text"]) and "Der Gelenkspalt ist allseits normal weit" not in s["text"]
+      and erg(s["text"]) == "Geringgradige Gonarthrose medial." and s["standard"] and not s["diktiert"], s)
+s = nb(["Senf übernehmen."], senf=SENF)
+check("K2 „Senf übernehmen“: alle außer ⚠/Trauma/Tumor", "Kleiner Gelenkerguss im Recessus suprapatellaris." in s["text"]
+      and "Fissur" not in s["text"] and any("nicht dabei: 3" in m for m in s["meldungen"]), s["meldungen"])
+s = nb(["Senf 3 übernehmen."], senf=SENF)
+check("K3 gesperrter Punkt einzeln per Nummer", "Fissur am Tibiaplateau lateral fraglich." in erg(s["text"]), s["text"])
+s = nb(["Senf 2 falsch.", "Senf 1 übernehmen.", "Rückgängig."], senf=SENF)
+check("K4 „Senf 2 falsch“ gesammelt (nie im Befund), Rückgängig nimmt Senf-Übernahme zurück", [x["nr"] for x in s["senf_falsch"]] == [2]
+      and "Gonarthrose" not in s["text"] and s["senf"][1]["falsch"] and not s["senf"][0]["uebernommen"], s)
+s = nb(["Senf 9 übernehmen."], senf=SENF)
+check("K5 Nummer gibt es nicht → Meldung, Befund unverändert", any("gibt es nicht" in m for m in s["meldungen"]) and "Gonarthrose" not in s["text"])
+s = nb(["Senf übernehmen."], senf=None)
+check("K6 ohne Senf → Meldung", any("nicht da" in m for m in s["meldungen"]))
+s = nb(["Unverändert zur Voruntersuchung."], vorbefund=VB_KNIE)
+check("K7 unverändert: Vorbefund in unserem Schema, Titel von heute, Ergebnis 1. Punkt Vergleich + Vorbefund-Ergebnis, ohne Empfehlung",
+      s["text"].startswith("## Kniegelenk rechts in 2 Ebenen") and "Patella ohne Besonderheiten." in bef(s["text"])
+      and erg(s["text"]).split("\n") == ["Unveränderter Befund im Vergleich zur Voruntersuchung vom 04.05.2023.", "Geringgradige Gonarthrose medial."]
+      and "Kontrolle" not in s["text"] and "01.01.2020" not in s["text"] and "Dr." not in s["text"], s["text"])
+s2 = nb(["Kleiner Gelenkerguss.", "Unverändert zur Voruntersuchung."], vorbefund=VB_KNIE)
+s3 = nb(["Unverändert zur Voruntersuchung.", "Kleiner Gelenkerguss."], vorbefund=VB_KNIE)
+check("K8 Diktat gewinnt – egal ob vor oder nach dem Befehl", s2["text"] == s3["text"] and "Kleiner Gelenkerguss." in erg(s2["text"])
+      and erg(s2["text"]).startswith("Im Übrigen unveränderter Befund"), s2["text"])
+s = nb(["Gelenkspalt medial mäßiggradig verschmälert.", "Unverändert zur Voruntersuchung."], vorbefund=VB_KNIE)
+check("K9 Diktat-Grad gilt auch im übernommenen Ergebnis (Kopplung)", "Mäßiggradige Gonarthrose medial." in erg(s["text"])
+      and "geringgradig" not in s["text"].lower(), s["text"])
+s = nb(["Unverändert zur Voruntersuchung."], vorbefund=None)
+check("K10 ohne Vorbefund → Prüfzeile, Gerüst bleibt", "⚠ Prüfen: Keine Voruntersuchung vorhanden" in s["text"]
+      and erg(s["text"]) == "Regelrechte Darstellung des Kniegelenkes rechts.", s["text"])
+s = nb(["Unverändert zur Voruntersuchung."], vorbefund={"datum": "2022-03-03", "text": "Brief sehr groß – Vorbefund bitte in CAS ansehen", "brief_gross": True})
+check("K11 großer Brief → nachladen (nichts Halbes übernommen)", s["vorbefund_nachladen"] and "wird nachgeladen" in s["text"]
+      and "Unveränderter Befund" not in s["text"], s["text"])
+s = nb(["Unverändert zur Voruntersuchung.", "Rückgängig."], vorbefund=VB_KNIE)
+check("K12 Rückgängig nimmt „unverändert“ zurück", "Voruntersuchung" not in s["text"], s["text"])
+VB_LI = dict(VB_KNIE, text=VB_KNIE["text"].replace("re. in 2", "links in 2"))
+s = nb(["Unverändert zur Voruntersuchung."], vorbefund=VB_LI)
+check("K13 Vorbefund andere Seite → nicht übernommen, Prüfzeile", "andere Seite" in s["text"] and "Unveränderter Befund" not in s["text"], s["text"])
+s = nb(["Unverändert zur Voruntersuchung."], vorbefund=dict(VB_KNIE, text="Röntgen Kniegelenk rechts\nGelenkspalt medial ggr. verschmälert.\n\n"
+                                                                         "Ergebnis:\nRegelrechte Darstellung des Kniegelenkes."))
+check("K14 Konsistenzprüfung: Beschreibung hat Befunde, Ergebnis nicht → Prüfzeile", "Beschreibung der Voruntersuchung hat Befunde, ihr Ergebnis nicht" in s["text"], s["text"])
+
 with tempfile.TemporaryDirectory() as td:
     basis = pathlib.Path(td) / "basis"
     basis.mkdir()
     (basis / "konten.json").write_text(json.dumps({"rg": K.kennwort_hash("x-rg"), "kp": K.kennwort_hash("x-kp")}))
-    fa = [{"id": "NB-T", "kuerzel": "rg", "leistungen": KNIE, "soll": ""}]
+    fa = [{"id": "NB-T", "kuerzel": "rg", "leistungen": KNIE, "soll": ""},
+          {"id": "NB-TB", "kuerzel": "rg", "leistungen": KNIE, "soll": "", "senf": SENF, "vorbefund": VB_KNIE}]   # Teil B
     ids = S.basis_bauen(str(basis), faelle=fa)
     dienst = D.Dienst(str(basis), ablage=str(pathlib.Path(td) / "ablage"))
     dienst.ks_prog = str(ROOT / "source_code")
@@ -230,6 +320,25 @@ with tempfile.TemporaryDirectory() as td:
     j3 = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "basis": j["text"].replace("medial", "lateral"),
                                  "ereignisse": [{"art": "diktat", "text": "Kleiner Gelenkerguss."}]}, tok)
     check("H6 nach Änderung von Hand: geänderter Stand ist die Basis", "lateral" in j3["text"] and "Kleiner Gelenkerguss." in j3["text"], j3["text"])
+    # ── Teil B über den Dienst: Senf aus roh.json, Vorbefund aus haus.json, Sammeln je Tag ──
+    rb = ids["NB-TB"]
+    jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": []}, tok)
+    check("I1 Dienst: Senf-Punkte nummeriert + STT-Hinweise (ohne Befundänderung beim Öffnen)",
+          [x["nr"] for x in jb["senf"]] == [1, 2, 3] and "Gonarthrose" in jb["stt_hinweise"] and "Senf" not in jb["text"], jb.get("senf"))
+    jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": [{"art": "diktat", "text": "Senf 1 übernehmen. Senf 2 falsch."}]}, tok)
+    direkt = nb(["Senf 1 übernehmen. Senf 2 falsch."], senf=SENF)
+    check("I2 Dienst ≡ EXE-Kette (Senf)", jb["text"] == direkt["text"] and jb["senf"][0]["uebernommen"] and jb["senf"][1]["falsch"], jb)
+    jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": [{"art": "diktat", "text": "Unverändert zur Voruntersuchung."}]}, tok)
+    check("I3 Dienst: „unverändert“ mit Vorbefund aus haus.json", "Unveränderter Befund im Vergleich zur Voruntersuchung vom 04.05.2023." in jb["text"]
+          and jb["standardisiert"], jb["text"])
+    import datetime as _dt  # noqa: PLC0415
+    sammel = json.loads((basis / "teil_b" / (_dt.date.today().isoformat() + ".json")).read_text(encoding="utf-8"))
+    check("I4 Gesammelt je Tag: Senf falsch + alter Wortlaut → Standard (Fall-Kennung, keine Patientendaten)",
+          any(x["nr"] == 2 for x in sammel["senf_falsch"].values()) and any(e["alt"] == "o.B." and e["faelle"] for e in sammel["standard"].values()), sammel)
+    import tagesliste_vorbefund as TL  # noqa: PLC0415
+    tl = TL.text(sammel, _dt.date.today().isoformat())
+    check("I5 Tagesliste: nummeriert zum Abhaken, alt → Standard, Häufigkeit, Senf falsch", "1. ☐ „" in tl and "(1×)" in tl
+          and "Senf als falsch markiert: 1" in tl, tl)
     srv.shutdown()
 
 print(f"\nFEHLER: {fails}")

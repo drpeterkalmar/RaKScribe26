@@ -60,7 +60,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, type NbEreignis, type NbStand, type NbZiel } from './nurBefund.ts';
+import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbStand, type NbZiel } from './nurBefund.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
@@ -552,7 +552,8 @@ export default function App() {
   // „Neu“/F9 bricht ab; ein abgebrochener oder überholter Lauf schreibt nichts mehr und kopiert nichts.
   const laeufeRef = useRef(new LaufVerwaltung());
   const aufnahmeLaufRef = useRef<Lauf | null>(null);
-  const sttKontext = (lauf: Lauf): SttKontext => ({ sttKey: sttKeyJson, phrasen: PHRASEN, signal: lauf.signal, status: lauf.nurAktuell(setStatusText) });
+  const sttKontext = (lauf: Lauf): SttKontext => ({ sttKey: sttKeyJson, phrasen: sttPhrasen(PHRASEN, nbSttRef.current, !!nbAnRef.current),   // grundgeruest-bau-b §8
+    signal: lauf.signal, status: lauf.nurAktuell(setStatusText) });
   // Umbau Schritt 18: Kontext für Gemini-Aufrufe (src/gemini.ts) und Befund-Kette (src/pipeline.ts)
   // ohne-gemini-n1: Befund dieses Laufs ohne KI (Diktat unformatiert) → Prüfzeile statt „Bereit“, nicht kopieren
   const ohneKiRef = useRef(false);
@@ -1380,6 +1381,7 @@ export default function App() {
     && !!ueFall?.geruest_normal;
   const nbAnRef = useLatest(nbAn);
   const [nbStand, setNbStand] = useState<NbStand | null>(null);
+  const nbSttRef = useLatest<string[] | undefined>(nbStand?.stt_hinweise);   // Teil B §8: Senf-Fachwörter für die Spracherkennung
   const [nbOffen, setNbOffen] = useState<number>(0);
   const [nbEolVor, setNbEolVor] = useState<boolean>(false);
   const [nbZiel, setNbZiel] = useState<NbZiel>('vidierliste');
@@ -2297,6 +2299,26 @@ export default function App() {
             <div className="nb-unten">
               {(nbStand?.notizen || []).map((n, i) => <div key={'n' + i} className="nb-notiz">📝 Notiz fürs Sekretariat: {n}</div>)}
               {(nbStand?.hinweise || []).map((h, i) => <div key={'h' + i} className="nb-hinweis">{h}</div>)}
+              {!!nbStand?.senf?.length && (   /* Teil B §8: Senf nummeriert je Untersuchung – Knopf = Sprachbefehl */
+                <div className="nb-senf" aria-label="Senf">
+                  {senfGruppen(nbStand.senf).map(g => (
+                    <div key={g.untersuchung} className="nb-senf-gruppe">
+                      <div className="nb-senf-titel">Senf · {g.untersuchung}</div>
+                      {g.punkte.map(x => (
+                        <div key={x.nr} className={`nb-senf-punkt ${x.uebernommen ? 'drin' : ''} ${x.falsch ? 'falsch' : ''}`}>
+                          <b className="nb-senf-nr">{x.nr}</b>
+                          {x.sperre && <span className="nb-senf-sperre" title={'Nur einzeln übernehmen (' + x.sperre + ')'}>⚠</span>}
+                          <span className="nb-senf-text">{senfZeile(x)}</span>
+                          <button className="nb-senf-knopf" disabled={x.uebernommen || !ueFall || status === 'processing'} title={`„${senfText(x.nr, 'uebernehmen')}“`}
+                            onMouseDown={e => e.preventDefault()} onClick={() => nbSchritt(Promise.resolve({ art: 'diktat', text: senfText(x.nr, 'uebernehmen') }))}>{x.uebernommen ? '✓' : 'übernehmen'}</button>
+                          <button className="nb-senf-knopf" disabled={x.falsch || !ueFall || status === 'processing'} title={`„${senfText(x.nr, 'falsch')}“ – wird gesammelt`}
+                            onMouseDown={e => e.preventDefault()} onClick={() => nbSchritt(Promise.resolve({ art: 'diktat', text: senfText(x.nr, 'falsch') }))}>{x.falsch ? '✗ falsch' : 'falsch'}</button>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
               <div className="nb-tippen-zeile">
                 <input className="nb-tippen" value={nbTippen} placeholder="Satz oder Sprachbefehl tippen (Enter) – wie diktiert"
                   aria-label="Satz tippen" onChange={e => setNbTippen(e.target.value)} disabled={!ueFall || status === 'processing'}

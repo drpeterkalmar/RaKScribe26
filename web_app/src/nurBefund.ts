@@ -10,7 +10,11 @@ export type NbStand = {
   text: string; diktiert: [number, number][]; grau: [number, number][]; gekoppelt: [number, number][]; rot: [number, number][];
   hinweise: string[]; notizen: string[]; meldungen: string[]; ziel: 'vidierliste' | 'schreibraum' | null; fertig: boolean;
   saetze: number; befehle: number; fassung?: string;
+  // Teil B (kaiscribe-grundgeruest-bau-b): §8 Senf per Sprache, §9 „Unverändert zur Voruntersuchung“
+  standard?: [number, number][]; senf?: SenfPunkt[]; senf_falsch?: { nr: number }[]; stt_hinweise?: string[];
+  standardisiert?: [string, string][]; vorbefund_nachladen?: boolean;
 };
+export type SenfPunkt = { nr: number; untersuchung: string; befund: string; ergebnis: string; sperre: string; uebernommen: boolean; falsch: boolean };
 export type NbZiel = 'vidierliste' | 'schreibraum';
 export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string };
 
@@ -41,6 +45,8 @@ export function leistenText(ereignis: string, o: { saetze: number; titelAmCursor
     case 'nicht_durchgefuehrt': return o.titelAmCursor ? `${o.titelAmCursor} nicht durchgeführt.` : null;
     case 'seite_wechseln': return 'Seite wechseln.';
     case 'rueckgaengig': return 'Rückgängig.';
+    case 'senf_alle': return 'Senf übernehmen.';                          // Teil B §8 (ohne ⚠/Trauma/Tumor)
+    case 'unveraendert': return 'Unverändert zur Voruntersuchung.';       // Teil B §9
     default: return null;
   }
 }
@@ -120,4 +126,29 @@ export function markeAus(text: string, von: number, bis: number): { alt: string;
   let nr = 0, i = text.indexOf(alt);
   while (i >= 0 && i < von) { nr++; i = text.indexOf(alt, i + 1); }
   return { alt, nr, von, bis };
+}
+
+/** Teil B §8: Senf-Punkt-Knöpfe = derselbe Sprachbefehl („Senf 2 übernehmen.“ / „Senf 2 falsch.“). */
+export const senfText = (nr: number, art: 'uebernehmen' | 'falsch'): string => `Senf ${nr} ${art === 'falsch' ? 'falsch' : 'übernehmen'}.`;
+
+/** Gruppen je Untersuchung für die Anzeige (Nummern laufen über alle Untersuchungen). */
+export function senfGruppen(p: SenfPunkt[] | undefined): { untersuchung: string; punkte: SenfPunkt[] }[] {
+  const out: { untersuchung: string; punkte: SenfPunkt[] }[] = [];
+  for (const x of p || []) {
+    const g = out.find(o => o.untersuchung === x.untersuchung);
+    if (g) g.punkte.push(x); else out.push({ untersuchung: x.untersuchung, punkte: [x] });
+  }
+  return out;
+}
+
+/** Kurztext eines Senf-Punkts: Befund (→ Ergebnis). */
+export const senfZeile = (x: SenfPunkt): string => (x.befund || '') + (x.ergebnis ? (x.befund ? ' → ' : '') + x.ergebnis : '');
+
+/** Teil B §8 STT-Hinweisliste: Senf-Fachwörter des Falls + die Senf-Befehle zusätzlich zu den festen Phrasen (chirp_3
+ *  bewusst kurz: höchstens 20 Fall-Wörter). */
+export function sttPhrasen<T extends { medical: string[]; chirp: string[] }>(basis: T, hinweise: string[] | undefined, nb: boolean): T {
+  if (!nb) return basis;
+  const h = (hinweise || []).filter(w => w && !basis.chirp.includes(w));
+  const befehle = ['Senf übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
+  return { ...basis, medical: [...basis.medical, ...h, ...befehle], chirp: [...basis.chirp, ...h.slice(0, 20), ...befehle] };
 }

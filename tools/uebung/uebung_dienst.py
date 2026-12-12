@@ -45,6 +45,24 @@ sys.path.insert(0, HIER)
 import uebung_kern as K  # noqa: E402
 import befund_kette as BK  # noqa: E402 – lädt KaiScribe-Code der Fassung im eigenen Prozess, ohne Ausgang
 
+
+_VARA = re.compile(r"\bvara\b", re.I)
+
+
+def _senf_ohne_vara(d):
+    """Senf der Übung ohne Vara-Zeilen/-Abgleich (wie geruest.senf_ohne_vara – Vara kommt nie in die Übung)."""
+    if not isinstance(d, dict):
+        return d
+    d = json.loads(json.dumps(d))
+    d["zeilen"] = [z for z in d.get("zeilen") or [] if not _VARA.search(str(z))]
+    for e in d.get("eintraege") or []:
+        if not isinstance(e, dict):
+            continue
+        e["zeilen"] = [z for z in e.get("zeilen") or [] if not _VARA.search(str(z))]
+        if isinstance(e.get("abgleich"), list):
+            e["abgleich"] = [a for a in e["abgleich"] if not _VARA.search(json.dumps(a, ensure_ascii=False))]
+    return d
+
 PORT_STANDARD = 8555
 X_ABLAGE = "X:\\KaiScribe-Übung"
 MAX_KOERPER = 400_000
@@ -82,6 +100,7 @@ class Dienst:
         self._cache = {}
         self.versionen = os.path.join(basis, "versionen")
         self.wahl = K.WahlSpeicher(os.path.join(basis, "versionen_wahl.json"))
+        self.basis_teil_b = os.path.join(basis, "teil_b")    # grundgeruest-bau-b: Senf falsch + Tagesliste Vorbefund
         self.nb_ziel_pfad = os.path.join(basis, "nur_befund_ziel.json")   # Nur-Befund: → Vidierliste/Schreibraum je Kürzel
         self._manifest = (None, None)
 
@@ -240,22 +259,63 @@ class Dienst:
                      if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
         leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+        senf = _senf_ohne_vara(roh.get("senf")) if isinstance(roh.get("senf"), dict) else None   # grundgeruest-bau-b §8
+        kw = {"senf": senf} if "senf" in BK.fassung(quelle).nur_befund.__code__.co_varnames else {}
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, kette.get("ibl") or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
-                                            ziel=self.nb_ziel(kuerzel))
+                                            ziel=self.nb_ziel(kuerzel), **kw)
         if erg is None:
             return None
         namen, geb = [x for x in roh.get("namen") or [] if x], roh.get("geb")
         t = K.anzeige_maske(erg["text"], namen, geb)
         if t != erg["text"]:
-            for x in ("grau", "diktiert", "gekoppelt", "rot"):
+            for x in ("grau", "diktiert", "gekoppelt", "rot", "standard"):
                 erg[x] = []
         erg["text"] = t
         erg.pop("intern", None)
-        for x in ("hinweise", "notizen", "meldungen"):
+        for x in ("hinweise", "notizen", "meldungen", "stt_hinweise"):
             erg[x] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get(x) or []]
+        for x in ("senf", "senf_falsch"):
+            erg[x] = [{k2: (K.anzeige_maske(v, namen, geb) if isinstance(v, str) else v) for k2, v in p.items()}
+                      for p in erg.get(x) or [] if isinstance(p, dict)]
+        erg["standardisiert"] = [[K.anzeige_maske(str(a), namen, geb), K.anzeige_maske(str(n), namen, geb)]
+                                 for a, n in erg.get("standardisiert") or []]
+        try:
+            self.teil_b_sammeln(tag, fid, kuerzel, erg)
+        except OSError:
+            pass
         erg["fassung"] = fassung
         return erg
+
+    def teil_b_sammeln(self, tag, fid, kuerzel, erg):
+        """grundgeruest-bau-b: „Senf n falsch“ (§8) und „alter Wortlaut → Standard“ (§9) je Tag sammeln – ohne
+        Patientendaten (nur Fall-Kennung RHn, Kürzel, Senf-/Vorbefund-Wortlaut maskiert). Tagesliste: tagesliste_vorbefund.py."""
+        import datetime as _dt  # noqa: PLC0415
+        if not (erg.get("senf_falsch") or erg.get("standardisiert")):
+            return
+        heute = _dt.date.today().isoformat()
+        p = os.path.join(self.basis_teil_b, heute + ".json")
+        with self.lock:
+            os.makedirs(self.basis_teil_b, exist_ok=True)
+            try:
+                with open(p, encoding="utf-8") as f:
+                    d = json.load(f)
+                d = d if isinstance(d, dict) else {}
+            except (OSError, ValueError):
+                d = {}
+            fall = f"{tag}/{fid}/{kuerzel}"
+            sf = d.setdefault("senf_falsch", {})
+            for x in erg.get("senf_falsch") or []:
+                sf[f"{fall}#{x.get('nr')}"] = {k2: x.get(k2) for k2 in ("nr", "untersuchung", "befund", "ergebnis")}
+            st = d.setdefault("standard", {})
+            for a, n in erg.get("standardisiert") or []:
+                e = st.setdefault(f"{a} → {n}", {"alt": a, "neu": n, "faelle": []})
+                if fall not in e["faelle"]:
+                    e["faelle"].append(fall)
+            tmp = p + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, p)
 
     def nb_ziel(self, kuerzel):
         """Zuletzt gewählte Einstellung → Vidierliste/→ Schreibraum des Kürzels (zentral, an jedem Gerät gleich)."""

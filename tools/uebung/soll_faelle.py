@@ -74,12 +74,15 @@ def exe_ist(f, fall):
     kz = fall.get("kuerzel") or "rg"
     diktat = fall.get("diktat") or ""
     if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
-        st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz) or {}
+        st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
+                          senf=fall.get("senf")) or {}
         with f._eingesetzt():                       # Befundfeld nummeriert das Ergebnis ab 2 Punkten (wie EXE/Web, nummern-zeller)
             import befund_regeln as br  # noqa: PLC0415
             text = br.ergebnis_nummerieren(st.get("text", ""))
         return {"text": text, "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
-                "ziel": st.get("ziel"), "fertig": bool(st.get("fertig"))}
+                "ziel": st.get("ziel"), "fertig": bool(st.get("fertig")),
+                "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
+                "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
     if fall.get("art") == "live":                   # RaKScribe._live_rechts = normalgeruest.live_stand (ohne Modell)
         g = f.geruest_live(diktat, leist, ibl, vorbefund=vb, kuerzel=kz)
         return {"text": (g or {}).get("text", ""), "hinweise": list((g or {}).get("hinweise") or [])}
@@ -134,6 +137,11 @@ def vergleichen(fall, ist):
         return False, f"Ziel ≠ Soll: {ist.get('ziel')}"
     if fall.get("art") == "nurbefund" and bool(ist.get("fertig")) != bool(fall.get("soll_fertig")):
         return False, "EOL-Wunsch („Fertig“) ≠ Soll"
+    if "soll_senf_falsch" in fall and list(ist.get("senf_falsch") or []) != list(fall["soll_senf_falsch"]):
+        return False, f"Senf falsch ≠ Soll: {ist.get('senf_falsch')}"
+    if "soll_standardisiert" in fall and [list(x) for x in ist.get("standardisiert") or []] != \
+            [list(x) for x in fall["soll_standardisiert"]]:
+        return False, f"Tagesliste (alt → Standard) ≠ Soll: {ist.get('standardisiert')}"
     return True, ""
 
 

@@ -427,7 +427,10 @@ nb_imp = {a.name.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.Impor
     {n.module.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
       nb_imp <= {"__future__", "difflib", "json", "os", "re", "sys", "datetime", "dataclasses", "typing", "befund_regeln",
-                 "cas_vorlagen", "normalgeruest"}, nb_imp)
+                 "cas_vorlagen", "normalgeruest",
+                 # grundgeruest-bau-b: Senf-Gliederung (kompakt.senf_stand, nur Lesen der übergebenen Ablage) und die
+                 # Mammo-Regel (voruntersuchung.mammo_uebernehmen) – beide reine Funktionen ohne Netz/Unterprozess
+                 "kompakt", "voruntersuchung"}, nb_imp)
 km = ast.parse((ROOT / "source_code" / "ki_maske.py").read_text(encoding="utf-8"))
 km_imp = {a.name for n in ast.walk(km) if isinstance(n, ast.Import) for a in n.names} | \
          {n.module for n in ast.walk(km) if isinstance(n, ast.ImportFrom)}

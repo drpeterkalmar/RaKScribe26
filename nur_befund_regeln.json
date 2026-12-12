@@ -1,6 +1,8 @@
 {
- "_doc": "KaiScribe „Nur Befund“ (kaiscribe-grundgeruest-bau-a, Georg Riegler 12.12.2026): Sprachbefehle, Kurzbefehl-Leiste und Kopplung Beschreibung↔Ergebnis – EINE Stelle, leicht änderbar. Gilt für die Kürzel in config.ini NUR_BEFUND (Standard rg; kp unverändert). Befehle nur als eigener Satz (Muster gegen den ganzen Satz, klein, ohne Schlusspunkt). Regel-Register: tests/regel_register/regeln.json (nur-befund-*), Soll-Fälle: tests/regel_register/soll_faelle.json (NB-*). Muster = Python-re (re.I).",
- "kuerzel_standard": ["rg"],
+ "_doc": "KaiScribe „Nur Befund“ (kaiscribe-grundgeruest-bau-a, Georg Riegler 12.12.2026): Sprachbefehle, Kurzbefehl-Leiste und Kopplung Beschreibung↔Ergebnis – EINE Stelle, leicht änderbar. Gilt für die Kürzel in config.ini NUR_BEFUND (Standard rg; kp unverändert). Befehle nur als eigener Satz (Muster gegen den ganzen Satz, klein, ohne Schlusspunkt). Regel-Register: tests/regel_register/regeln.json (nur-befund-*), Soll-Fälle: tests/regel_register/soll_faelle.json (NB-*). Muster = Python-re (re.I). Teil B (kaiscribe-grundgeruest-bau-b, 12.12.2026): Senf per Sprache (§8: senf_nr/senf_alle/senf_falsch, senf_sperre, zahlwoerter) und „Unverändert zur Voruntersuchung“ (§9: unveraendert, vorbefund_standard = alter Wortlaut → Ordi-Wortlaut, Tagesliste).",
+ "kuerzel_standard": [
+  "rg"
+ ],
  "befehle": {
   "notiz": "^(?:notiz|notitz|notis|nottiz)(?:\\s+(?:an|für|fuer)\\s+(?:das\\s+|die\\s+)?(?:sekretariat|schreibkraft|schreibkräfte|damen|schreibraum))?\\s*(?:[:,]|doppelpunkt)?\\s*(?P<text>.+)$",
   "korrigiere": "^(?:korrigiere|korrigier|korrigieren|korrektur)\\s*:?\\s+(?P<neu>.+?)\\s+(?:statt|anstatt|anstelle\\s+von|an\\s+stelle\\s+von|anstelle)\\s+(?P<alt>.+)$",
@@ -14,43 +16,327 @@
   "zur_korrektur": "^(?:zur|zu\\s+r|zu)\\s+korrektur(?:\\s+(?:bitte|geben|senden|schicken))?$",
   "direkt_vidieren": "^(?:direkt\\s+(?:vidieren|vidiert|fidieren|widieren|zum\\s+vidieren|in\\s+die\\s+vidierliste)|vidierliste)$",
   "fertig": "^(?:fertig|befund\\s+fertig|ende\\s+des\\s+befundes)$",
-  "ergebnis_kopf": "^(?:im\\s+)?(?:ergebnis|zusammenfassend|beurteilung)\\s*(?::|doppelpunkt|,)?\\s+(?P<rest>.+)$"
+  "ergebnis_kopf": "^(?:im\\s+)?(?:ergebnis|zusammenfassend|beurteilung)\\s*(?::|doppelpunkt|,)?\\s+(?P<rest>.+)$",
+  "senf_nr": "^(?:den\\s+)?senf(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)(?:\\s+(?:und|,)\\s+(?P<nr2>\\d{1,2}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn))?\\s+(?:übernehmen|uebernehmen|übernommen|nehmen|einsetzen|einfügen)$",
+  "senf_alle": "^(?:den\\s+)?(?:ganzen\\s+|gesamten\\s+)?senf\\s+(?:übernehmen|uebernehmen|übernommen|nehmen|einsetzen)$",
+  "senf_falsch": "^(?:der\\s+)?senf(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)\\s+(?:ist\\s+)?(?:falsch|stimmt\\s+nicht|nicht\\s+richtig|unrichtig)$",
+  "unveraendert": "^(?:(?P<region>[a-zäöüß][\\wäöüß.\\- ]{1,40}?)\\s+)?(?:(?:im\\s+)?vergleich\\s+(?:zur|zu\\s+der)\\s+(?:voruntersuchung|voraufnahme|vorbefund)\\s+)?(?:unverändert|unveraendert|unveränderter\\s+befund)(?:\\s+(?:zur|zu\\s+der|zum|wie\\s+(?:bei\\s+)?der|im\\s+vergleich\\s+zur)\\s+(?:voruntersuchung|voraufnahme|vorbefund|vorbild|letzten\\s+untersuchung))?$"
  },
  "leiste": [
-  {"zeichen": "✓", "name": "Alles/Rest unauffällig", "wirkung": "Alles unauffällig (noch nichts diktiert) bzw. alle nicht diktierten Abschnitte unauffällig", "sprache": "„Alles unauffällig“ / „Rest unauffällig“", "taste": "–", "ereignis": "unauffaellig"},
-  {"zeichen": "≡", "name": "Unverändert zur Voruntersuchung", "wirkung": "Vorbefund in unser Schema übernehmen (folgt mit Teil B)", "sprache": "„Unverändert zur Voruntersuchung“", "taste": "–", "ereignis": "", "folgt": "Teil B"},
-  {"zeichen": "⊘", "name": "Nicht durchgeführt", "wirkung": "Abschnitt am Cursor entfällt (Team: Leistung stornieren)", "sprache": "„<Region> nicht durchgeführt“", "taste": "–", "ereignis": "nicht_durchgefuehrt"},
-  {"zeichen": "S", "name": "Senf übernehmen", "wirkung": "Senf-Punkte im Ordi-Wortlaut übernehmen (folgt mit Teil B)", "sprache": "„Senf 2 übernehmen“ / „Senf übernehmen“", "taste": "–", "ereignis": "", "folgt": "Teil B"},
-  {"zeichen": "⇄", "name": "Seite wechseln", "wirkung": "rechts ↔ links überall (Titel, Befund, Ergebnis)", "sprache": "„Seite wechseln“ / „Seite links“ / „Seite rechts“", "taste": "–", "ereignis": "seite_wechseln"},
-  {"zeichen": "↶", "name": "Rückgängig", "wirkung": "letzten Schritt (Satz, Korrektur, Befehl) zurücknehmen", "sprache": "„Rückgängig“", "taste": "Strg+Z", "ereignis": "rueckgaengig"},
-  {"zeichen": "⏎", "name": "Fertig (EOL)", "wirkung": "Befund abschließen – grau, solange noch eingearbeitet wird (EOL wird dann vorgemerkt)", "sprache": "„Fertig“", "taste": "EOL / F12", "ereignis": "fertig"}
+  {
+   "zeichen": "✓",
+   "name": "Alles/Rest unauffällig",
+   "wirkung": "Alles unauffällig (noch nichts diktiert) bzw. alle nicht diktierten Abschnitte unauffällig",
+   "sprache": "„Alles unauffällig“ / „Rest unauffällig“",
+   "taste": "–",
+   "ereignis": "unauffaellig"
+  },
+  {
+   "zeichen": "≡",
+   "name": "Unverändert zur Voruntersuchung",
+   "wirkung": "Vorbefund (Voruntersuchung) in unser Schema übernehmen – Titel und Messwerte von heute, Diktat gewinnt; auch nur ein Teil („Knie unverändert“)",
+   "sprache": "„Unverändert zur Voruntersuchung“ / „Knie unverändert“",
+   "taste": "–",
+   "ereignis": "unveraendert"
+  },
+  {
+   "zeichen": "⊘",
+   "name": "Nicht durchgeführt",
+   "wirkung": "Abschnitt am Cursor entfällt (Team: Leistung stornieren)",
+   "sprache": "„<Region> nicht durchgeführt“",
+   "taste": "–",
+   "ereignis": "nicht_durchgefuehrt"
+  },
+  {
+   "zeichen": "S",
+   "name": "Senf übernehmen",
+   "wirkung": "alle Senf-Punkte im Ordi-Wortlaut übernehmen – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)",
+   "sprache": "„Senf übernehmen“ / „Senf 2 übernehmen“ / „Senf 2 falsch“",
+   "taste": "–",
+   "ereignis": "senf_alle"
+  },
+  {
+   "zeichen": "⇄",
+   "name": "Seite wechseln",
+   "wirkung": "rechts ↔ links überall (Titel, Befund, Ergebnis)",
+   "sprache": "„Seite wechseln“ / „Seite links“ / „Seite rechts“",
+   "taste": "–",
+   "ereignis": "seite_wechseln"
+  },
+  {
+   "zeichen": "↶",
+   "name": "Rückgängig",
+   "wirkung": "letzten Schritt (Satz, Korrektur, Befehl) zurücknehmen",
+   "sprache": "„Rückgängig“",
+   "taste": "Strg+Z",
+   "ereignis": "rueckgaengig"
+  },
+  {
+   "zeichen": "⏎",
+   "name": "Fertig (EOL)",
+   "wirkung": "Befund abschließen – grau, solange noch eingearbeitet wird (EOL wird dann vorgemerkt)",
+   "sprache": "„Fertig“",
+   "taste": "EOL / F12",
+   "ereignis": "fertig"
+  }
  ],
  "spickzettel_sprache": [
-  ["„Korrigiere mäßige statt geringe“", "ersetzt im Befund (auch „statt geringe mäßige“, „ersetze geringe durch mäßige“)"],
-  ["„Streiche den letzten Satz“", "nimmt den zuletzt diktierten Satz heraus"],
-  ["„Streiche Erguss-Satz“", "nimmt den Satz mit dem Stichwort heraus"],
-  ["„Rückgängig“", "letzten Schritt zurück"],
-  ["„Seite links“ / „Seite rechts“ / „Seite wechseln“", "Seite überall gleich"],
-  ["„Notiz: …“", "Hinweis für das Sekretariat – nie im Befund"],
-  ["„Zur Korrektur“ / „Direkt vidieren“", "dieser Befund in den Schreibraum bzw. in die Vidierliste (bleibt als Einstellung gemerkt)"],
-  ["„Alles unauffällig“ / „Rest unauffällig“ / „<Region> nicht durchgeführt“", "wie bisher"],
-  ["„Ergebnis: …“", "geht ins Ergebnis, die Beschreibung zieht mit"],
-  ["„Fertig“", "EOL (wartet, bis alles eingearbeitet ist)"]
+  [
+   "„Senf 2 übernehmen“ / „Senf 1 und 3 übernehmen“",
+   "Senf-Punkt(e) mit dieser Nummer in den Befund, Ergebnis gleich dazu"
+  ],
+  [
+   "„Senf übernehmen“",
+   "alle Senf-Punkte – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)"
+  ],
+  [
+   "„Senf 2 falsch“",
+   "Senf-Punkt als falsch merken (wird gesammelt, kommt nicht in den Befund)"
+  ],
+  [
+   "„Unverändert zur Voruntersuchung“ / „Knie unverändert“",
+   "Vorbefund in unser Schema (ganz oder nur dieser Teil), Titel und Messwerte von heute, Diktat gewinnt"
+  ],
+  [
+   "„Korrigiere mäßige statt geringe“",
+   "ersetzt im Befund (auch „statt geringe mäßige“, „ersetze geringe durch mäßige“)"
+  ],
+  [
+   "„Streiche den letzten Satz“",
+   "nimmt den zuletzt diktierten Satz heraus"
+  ],
+  [
+   "„Streiche Erguss-Satz“",
+   "nimmt den Satz mit dem Stichwort heraus"
+  ],
+  [
+   "„Rückgängig“",
+   "letzten Schritt zurück"
+  ],
+  [
+   "„Seite links“ / „Seite rechts“ / „Seite wechseln“",
+   "Seite überall gleich"
+  ],
+  [
+   "„Notiz: …“",
+   "Hinweis für das Sekretariat – nie im Befund"
+  ],
+  [
+   "„Zur Korrektur“ / „Direkt vidieren“",
+   "dieser Befund in den Schreibraum bzw. in die Vidierliste (bleibt als Einstellung gemerkt)"
+  ],
+  [
+   "„Alles unauffällig“ / „Rest unauffällig“ / „<Region> nicht durchgeführt“",
+   "wie bisher"
+  ],
+  [
+   "„Ergebnis: …“",
+   "geht ins Ergebnis, die Beschreibung zieht mit"
+  ],
+  [
+   "„Fertig“",
+   "EOL (wartet, bis alles eingearbeitet ist)"
+  ]
  ],
  "grade": {
-  "1": {"stamm": "gering", "formen": ["gering", "geringgradig", "leicht", "leichtgradig", "beginnend", "diskret"]},
-  "2": {"stamm": "mäßig", "formen": ["mäßig", "mäßiggradig", "maessig", "mässig", "mittelgradig", "moderat"]},
-  "3": {"stamm": "hoch", "formen": ["hochgradig", "ausgeprägt", "fortgeschritten", "deutlich", "schwer", "schwergradig"]}
+  "1": {
+   "stamm": "gering",
+   "formen": [
+    "gering",
+    "geringgradig",
+    "leicht",
+    "leichtgradig",
+    "beginnend",
+    "diskret"
+   ]
+  },
+  "2": {
+   "stamm": "mäßig",
+   "formen": [
+    "mäßig",
+    "mäßiggradig",
+    "maessig",
+    "mässig",
+    "mittelgradig",
+    "moderat"
+   ]
+  },
+  "3": {
+   "stamm": "hoch",
+   "formen": [
+    "hochgradig",
+    "ausgeprägt",
+    "fortgeschritten",
+    "deutlich",
+    "schwer",
+    "schwergradig"
+   ]
+  }
  },
  "kopplung": [
-  {"id": "gonarthrose", "region": "knie", "ergebnis": "gon-?arthros|kniegelenks?arthros|pangonarthros", "beschreibung": "gelenkspalt|osteophyt|subchondral|arthrot|knorpel"},
-  {"id": "retropatellararthrose", "region": "knie", "ergebnis": "retropatellar\\w*arthros|femoropatellar\\w*arthros", "beschreibung": "femoropatellar|retropatellar"},
-  {"id": "coxarthrose", "region": "huefte", "ergebnis": "co[xk]arthros|hüftgelenks?arthros", "beschreibung": "gelenkspalt|osteophyt|subchondral|arthrot"},
-  {"id": "omarthrose", "region": "schulter", "ergebnis": "omarthros|schultergelenks?arthros", "beschreibung": "glenohumeral|gelenkspalt|osteophyt|arthrot"},
-  {"id": "ac-arthrose", "region": "schulter", "ergebnis": "ac-?gelenks?arthros|ac-arthros|acromioclavicular\\w*arthros", "beschreibung": "ac-gelenk|acromioclavicular"},
-  {"id": "rhizarthrose", "region": "hand", "ergebnis": "rhizarthros", "beschreibung": "daumensattel|trapezio|cmc"},
-  {"id": "osg-arthrose", "region": "sprunggelenk", "ergebnis": "sprunggelenks?arthros|osg-arthros", "beschreibung": "gelenkspalt|osteophyt|arthrot"},
-  {"id": "osteochondrose", "region": "", "ergebnis": "osteochondros", "beschreibung": "bandscheibenfach|zwischenwirbel|höhenminder|deckplatt|grundplatt"},
-  {"id": "spondylarthrose", "region": "", "ergebnis": "spondylarthros|facettengelenks?arthros", "beschreibung": "facettengelenk|wirbelgelenk|intervertebralgelenk"}
- ]
+  {
+   "id": "gonarthrose",
+   "region": "knie",
+   "ergebnis": "gon-?arthros|kniegelenks?arthros|pangonarthros",
+   "beschreibung": "gelenkspalt|osteophyt|subchondral|arthrot|knorpel"
+  },
+  {
+   "id": "retropatellararthrose",
+   "region": "knie",
+   "ergebnis": "retropatellar\\w*arthros|femoropatellar\\w*arthros",
+   "beschreibung": "femoropatellar|retropatellar"
+  },
+  {
+   "id": "coxarthrose",
+   "region": "huefte",
+   "ergebnis": "co[xk]arthros|hüftgelenks?arthros",
+   "beschreibung": "gelenkspalt|osteophyt|subchondral|arthrot"
+  },
+  {
+   "id": "omarthrose",
+   "region": "schulter",
+   "ergebnis": "omarthros|schultergelenks?arthros",
+   "beschreibung": "glenohumeral|gelenkspalt|osteophyt|arthrot"
+  },
+  {
+   "id": "ac-arthrose",
+   "region": "schulter",
+   "ergebnis": "ac-?gelenks?arthros|ac-arthros|acromioclavicular\\w*arthros",
+   "beschreibung": "ac-gelenk|acromioclavicular"
+  },
+  {
+   "id": "rhizarthrose",
+   "region": "hand",
+   "ergebnis": "rhizarthros",
+   "beschreibung": "daumensattel|trapezio|cmc"
+  },
+  {
+   "id": "osg-arthrose",
+   "region": "sprunggelenk",
+   "ergebnis": "sprunggelenks?arthros|osg-arthros",
+   "beschreibung": "gelenkspalt|osteophyt|arthrot"
+  },
+  {
+   "id": "osteochondrose",
+   "region": "",
+   "ergebnis": "osteochondros",
+   "beschreibung": "bandscheibenfach|zwischenwirbel|höhenminder|deckplatt|grundplatt"
+  },
+  {
+   "id": "spondylarthrose",
+   "region": "",
+   "ergebnis": "spondylarthros|facettengelenks?arthros",
+   "beschreibung": "facettengelenk|wirbelgelenk|intervertebralgelenk"
+  }
+ ],
+ "zahlwoerter": {
+  "eins": 1,
+  "ein": 1,
+  "einen": 1,
+  "zwei": 2,
+  "drei": 3,
+  "vier": 4,
+  "fünf": 5,
+  "fuenf": 5,
+  "sechs": 6,
+  "sieben": 7,
+  "acht": 8,
+  "neun": 9,
+  "zehn": 10,
+  "elf": 11,
+  "zwölf": 12,
+  "zwoelf": 12
+ },
+ "senf_sperre": {
+  "_doc": "„Senf übernehmen“ (ohne Nummer) nimmt diese Punkte NICHT mit (Georg: ohne ⚠/Trauma/Tumor) – nur einzeln per Nummer.",
+  "warnung": "⚠|prüfen|unklar|fraglich|verdacht|v\\.\\s*a\\.",
+  "trauma": "fraktur|fissur|infraktion|luxation|subluxation|avulsion|ausriss|kontusion|trauma|ruptur|bone\\s*bruise|knochenmarködem|dislokation",
+  "tumor": "tumor|raumforderung|metasta|malign|karzinom|neoplas|lymphom|myelom|osteolys|osteolytisch|suspekt|sarkom|tumorös|herdbefund"
+ },
+ "vorbefund_standard": {
+  "_doc": "§9 alter Wortlaut → Ordi-Wortlaut (Georg: „alles standardisiert“). Muster = Python-re (re.I, Wortgrenzen selbst setzen). Jede Anwendung landet in der Tagesliste (alt → Standard, Häufigkeit). Zusätzlich: Satz fast gleich (≥ 0,86) einem Normalsatz der heutigen Vorlage → Vorlagen-Wortlaut.",
+  "ersetzen": [
+   [
+    "(?<![\\wäöüß])o\\.\\s?B\\.",
+    "ohne Besonderheiten"
+   ],
+   [
+    "\\bohne Befund\\b",
+    "ohne Besonderheiten"
+   ],
+   [
+    "(?<![\\wäöüß])bds\\.",
+    "beidseits"
+   ],
+   [
+    "(?<![\\wäöüß])re\\.(?=\\s)",
+    "rechts"
+   ],
+   [
+    "(?<![\\wäöüß])li\\.(?=\\s)",
+    "links"
+   ],
+   [
+    "(?<![\\wäöüß])Z\\.\\s?n\\.",
+    "Zustand nach"
+   ],
+   [
+    "(?<![\\wäöüß])V\\.\\s?a\\.",
+    "Verdacht auf"
+   ],
+   [
+    "(?<![\\wäöüß])geringgr\\.",
+    "geringgradig"
+   ],
+   [
+    "(?<![\\wäöüß])mäßiggr\\.",
+    "mäßiggradig"
+   ],
+   [
+    "(?<![\\wäöüß])hochgr\\.",
+    "hochgradig"
+   ],
+   [
+    "(?<![\\wäöüß])ggr\\.",
+    "geringgradig"
+   ],
+   [
+    "(?<![\\wäöüß])mgr\\.",
+    "mäßiggradig"
+   ],
+   [
+    "(?<![\\wäöüß])hgr\\.",
+    "hochgradig"
+   ],
+   [
+    "(?<![\\wäöüß])li\\.-?seitig",
+    "linksseitig"
+   ],
+   [
+    "(?<![\\wäöüß])re\\.-?seitig",
+    "rechtsseitig"
+   ],
+   [
+    "(?<![\\wäöüß])regelr\\.",
+    "regelrecht"
+   ],
+   [
+    "(?<![\\wäöüß])unauff\\.",
+    "unauffällig"
+   ],
+   [
+    "(?<![\\wäöüß])Pat\\.(?=\\s)",
+    "Patient"
+   ],
+   [
+    "\\bnormal konfiguriert\\b",
+    "normal geformt"
+   ],
+   [
+    "\\bKnochenstruktur und Mineralgehalt\\b",
+    "Mineralgehalt und Knochenstruktur"
+   ]
+  ],
+  "weg": "^(?:ihr\\s+befund|your\\s+findings|mit\\s+(?:freundlichen|kollegialen)|mfg\\b|erstbefunder|zweitbefunder|befunder|dr\\.\\s|univ\\.|prim\\.|oa\\s|fa\\s|elektronisch|diktiert|geschrieben|vidiert|sehr\\s+geehrte|liebe\\s+kolleg|zuweis|klinische\\s+angabe|fragestellung|anamnese|indikation|technik\\s*:|untersuchungstechnik)"
+ }
 }

@@ -256,7 +256,8 @@ class Fassung:
                 "hinweise": hinweise, "befehl": befehl}
 
 
-def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel="", basis="", ziel=None):
+def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel="", basis="", ziel=None,
+                senf=None):
     """kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): „Nur Befund“ wie die EXE – Befund rechts = nur_befund.rendern
     (Gerüst beim Öffnen bzw. basis = von Hand geänderter Stand + Ereignisse). Kein Modell, 0 $.
     → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
@@ -274,8 +275,11 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
         else:
             return None
+        kw = {}
+        if "senf" in nb.rendern.__code__.co_varnames:   # Teil B (grundgeruest-bau-b): Senf §8, Vorbefund §9 (ältere Fassung ohne)
+            kw = {"senf": senf, "vorbefund": vorbefund, "leistungen": list(leistungen or [])}
         st = nb.rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None, ibl_saetze,
-                        ziel_start=ziel)
+                        ziel_start=ziel, **kw)
     return st.als_dict()
 
 

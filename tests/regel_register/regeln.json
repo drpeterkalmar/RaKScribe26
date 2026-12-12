@@ -2798,7 +2798,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/nur_befund.py": [
-     "def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None):",
+     "def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,",
      "def normalsatz_ersetzen(intern, diktiert):"
     ],
     "source_code/normalgeruest.py": [
@@ -2962,6 +2962,163 @@
     ]
    },
    "notiz": "Zuordnung je Senf-Zeile über die Titelwörter der Untersuchung („Ganzbein rechts stehend …“ → Ganzbeinaufnahme), sonst erste Untersuchung. Mammo/Vorbefund/Vara-Blöcke unverändert."
+  },
+  {
+   "id": "nur-befund-senf-nummer",
+   "titel": "Senf per Sprache: Senf-Punkte nummeriert je Untersuchung (Nummern laufen über alle Untersuchungen), „Senf n übernehmen“ / „Senf 1 und 3 übernehmen“ setzt den Punkt im Ordi-Wortlaut ein (wie ein diktierter Satz: passender Normalsatz ersetzt), Ergebnis-Satz des Senfs gleich dazu (gekoppelt), Herkunft „Standard“ (nicht als diktiert markiert); auch per Knopf neben dem Punkt",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def senf_punkte(senf, leistungen=None):",
+     "def _senf_ergebnis(intern, befund_satz, erg_satz):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"senf_nr\":"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export const senfText = (nr: number"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-senf-alle",
+   "titel": "„Senf übernehmen“ (ohne Nummer, Leisten-Zeichen S) übernimmt alle Senf-Punkte AUSSER ⚠/fraglich, Trauma (Fraktur, Fissur, Luxation …) und Tumor (Raumforderung, Metastase, suspekt …) – die nur einzeln per Nummer; Muster in nur_befund_regeln.json senf_sperre",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "wahl = [p for p in punkte if not p.sperre and p.nr not in schon]"
+    ],
+    "nur_befund_regeln.json": [
+     "\"senf_sperre\":",
+     "\"senf_alle\":"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-senf-falsch",
+   "titel": "„Senf n falsch“: Senf-Punkt als falsch merken – kommt nie in den Befund, wird je Tag gesammelt (Übung: basis/teil_b/<Datum>.json, ohne Patientendaten) für die Senf-Verbesserung",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "elif b.art == \"senf_falsch\":"
+    ],
+    "tools/uebung/uebung_dienst.py": [
+     "def teil_b_sammeln(self, tag, fid, kuerzel, erg):"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-senf-stt",
+   "titel": "STT-Hinweisliste aus den Senf-Fachwörtern des Falls (Hauptwörter/Fachbegriffe der Senf-Punkte, höchstens 20 zusätzlich im chirp_3-PhraseSet) plus die Senf-/unverändert-Befehle – nur in der Nur-Befund-Ansicht",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def senf_stt_hinweise(senf, leistungen=None, max_n=60):"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export function sttPhrasen<T extends"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-unveraendert",
+   "titel": "„Unverändert zur Voruntersuchung“ (Leisten-Zeichen ≡): Vorbefund nach Region zerlegt und in unser Schema übernommen, alles im Ordi-Wortlaut standardisiert (Abkürzungen, fast gleicher Normalsatz → Vorlagen-Satz), Titel von heute, Vergleich und Empfehlungen des alten Briefs weg; Ergebnis 1. Punkt „Unveränderter Befund im Vergleich zur Voruntersuchung vom TT.MM.JJJJ.“ + Ergebnis des Vorbefunds (fehlt es: aus dem Text abgeleitet) mit Konsistenzprüfung (Ergebnis nennt, was die Beschreibung nicht hat → Prüfzeile); ohne Vorbefund → Prüfzeile",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(), templates=None, leistungen=None):",
+     "def vorbefund_zerlegen(text):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"vorbefund_standard\":",
+     "\"unveraendert\":"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-unveraendert-diktat",
+   "titel": "„Unverändert“ + Diktat: Diktat gewinnt – ein diktierter Satz ersetzt den Vorbefund-Satz mit demselben Hauptwort (bzw. Widerspruch), sein Grad gilt auch im Ergebnis (Kopplung), Ergebnis 1. Punkt dann „Im Übrigen unveränderter Befund …“ – egal ob vor oder nach dem Befehl diktiert",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "# Diktat gewinnt: diktierter Satz ersetzt den Vorbefund-Satz mit demselben Hauptwort (bzw. Widerspruch)"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-unveraendert-teil",
+   "titel": "Teilweise unverändert („Knie unverändert“, „Kniegelenk links unverändert zur Voraufnahme“): nur der Abschnitt dieser Region kommt aus dem Vorbefund, die anderen bleiben; bei mehreren Untersuchungen nennt der Vergleichspunkt den Abschnitt",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "# nur ein Teil unverändert („Knie unverändert“)"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-unveraendert-messwerte",
+   "titel": "„Unverändert“: Messwerte von heute (IB Lab) gelten – alte Messwert-Sätze mit derselben Beschriftung/demselben Hauptwort fallen weg; weichen die Werte ab → EINE Prüfzeile je Abschnitt; Messwert nur im Vorbefund (heute nicht gemessen) bleibt mit Prüfzeile",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _mess_partner(s, kandidaten):"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-unveraendert-nachladen",
+   "titel": "Großer Vorbefund-Brief (Brücke: „Brief sehr groß“, z. B. DEXA): „unverändert“ übernimmt nichts Halbes, sondern meldet ⟳ „wird nachgeladen“ + Prüfzeile; braucht_vorbefund_voll() sagt dem Aufrufer, dass er den ganzen Brief holen und neu rechnen soll",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def braucht_vorbefund_voll(ereignisse, vb):"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-unveraendert-mammo",
+   "titel": "Mammographie hat ihre eigene Regel: „unverändert“ in einem Mammo-Abschnitt läuft über voruntersuchung.mammo_uebernehmen (Felder Inspektion/Mammographie/Sonographie, ACR/BI-RADS mit Prüfzeile, nur BI-RADS 1/2)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "vu.mammo_uebernehmen(sek_text"
+    ]
+   }
+  },
+  {
+   "id": "nur-befund-tagesliste",
+   "titel": "Tagesliste „alter Wortlaut → Standard“: jede Standardisierung beim Übernehmen eines Vorbefunds wird je Tag gesammelt (Häufigkeit = Zahl der Fälle) und abends als nummerierte Liste zum Abhaken ausgegeben – ohne Patientendaten (tools/uebung/tagesliste_vorbefund.py)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",
+   "datum": "2026-12-12",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "standardisiert: List[list] = field(default_factory=list)"
+    ],
+    "tools/uebung/tagesliste_vorbefund.py": [
+     "def liste(eintraege):"
+    ]
+   }
   }
  ]
 }

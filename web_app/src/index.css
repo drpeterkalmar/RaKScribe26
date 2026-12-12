@@ -532,3 +532,15 @@ html.kp-modus body { color: #1F2328; }
 .nb-spick td { padding: 4px 8px; vertical-align: top; }
 .nb-spick .nb-z { font-size: 18px; font-weight: 700; width: 36px; text-align: center; }
 @media (max-width: 900px) { .workspace.mit-uebung.nb-an { grid-template-columns: 1fr; } .nb-knopf { width: 44px; height: 44px; } }
+
+/* kaiscribe-grundgeruest-bau-b §8: Senf nummeriert je Untersuchung (Nur Befund) */
+.nb-senf { margin-top: 6px; border: 1px solid #e2d6a8; background: #fffbea; border-radius: 6px; padding: 6px 8px; font-size: 0.9em; }
+.nb-senf-titel { font-weight: 600; margin: 2px 0; color: #6b5a12; }
+.nb-senf-punkt { display: flex; gap: 6px; align-items: baseline; padding: 1px 0; }
+.nb-senf-punkt.drin .nb-senf-text { color: #2ead5b; }
+.nb-senf-punkt.falsch .nb-senf-text { text-decoration: line-through; color: #999; }
+.nb-senf-nr { min-width: 1.4em; text-align: right; }
+.nb-senf-sperre { color: #d93025; }
+.nb-senf-text { flex: 1; }
+.nb-senf-knopf { font-size: 0.85em; padding: 0 6px; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer; }
+.nb-senf-knopf:disabled { opacity: 0.5; cursor: default; }
