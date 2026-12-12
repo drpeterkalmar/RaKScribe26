@@ -2923,7 +2923,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/RaKScribe.py": [
-     "geruest = self._feld_ist_geruest()",
+     "geruest = self._feld_ist_geruest() and (self._ibl_an() or self._normalgeruest_aktuell() is not None)",
      "self._einbau = _bf.GERUEST if geruest else _bf.NEU"
     ],
     "web_app/src/App.tsx": [

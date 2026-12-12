@@ -3747,7 +3747,8 @@ class RaKScribeApp(ctk.CTk):
         # kaiscribe-uebung-geruest-fehlt-n3 (Abnahme KL 12.12.2026): steht rechts noch das unberührte Gerüst, gilt auch
         # beim getippten Text (Diktat-Feld links gefüllt) der Gerüst-Modus wie nach einer Aufnahme – ein Ergebnis, nicht
         # je Abschnitt eines (= Übung nurGeruest(…, diktat='')).
-        geruest = self._feld_ist_geruest()
+        # IB Lab per Menü aus und nur das IB-Lab-Gerüst steht da → wie 3.12.0 ein neuer Befund ohne IB-Lab-Werte
+        geruest = self._feld_ist_geruest() and (self._ibl_an() or self._normalgeruest_aktuell() is not None)
         if kontrolle and rechts.strip() and self._job.vorschau("ins") is not None and not geruest:
             # 3.19.16 (Peter 20.11.2026): SpeechMike-INS ohne neue Aufnahme baut einen stehenden Befund nicht still neu
             # (zweimal INS gedrückt → neuer Titel). Neu nur, wenn das Diktat links seit diesem Befund geändert wurde
