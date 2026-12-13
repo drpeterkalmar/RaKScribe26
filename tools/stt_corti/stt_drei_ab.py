@@ -23,8 +23,8 @@ import requests  # noqa: E402
 OUT = ROOT / "docs" / "benchmarks" / "stt_corti"
 SCR = pathlib.Path(os.environ.get("TMPDIR", str(pathlib.Path.home() / ".hermes/cache/scratch"))) / "stt_drei_ab"
 STIMMEN = ["de-AT-IngridNeural", "de-AT-JonasNeural", "de-DE-KatjaNeural"]
-PREIS_USD_MIN = {"corti": 0.0065, "elevenlabs": 0.25 / 60, "voxtral": 0.004}
-DECKEL_USD = {"corti": 0.90, "elevenlabs": 1.00, "voxtral": 1.00}  # Corti-Startguthaben 1 $, Rest Puffer
+PREIS_USD_MIN = {"corti": 0.0065, "elevenlabs": 0.25 / 60, "voxtral": 0.004, "transcribe1": 0.0032}
+DECKEL_USD = {"corti": 0.90, "elevenlabs": 1.00, "voxtral": 1.00, "transcribe1": 1.00}  # Corti-Startguthaben 1 $, Rest Puffer
 
 
 def env_datei(name):
@@ -123,6 +123,39 @@ class Voxtral:
         return txt, dt
 
 
+# ─── Gemini Transcribe 1 (Vertex, Multi-Region eu, Testprojekt rakscribe-test) — Peter 13.12.2026: „ja“ ─────────────
+class Transcribe1:
+    """gemini-transcribe-1, VERBATIM (wörtlich, kein SMART), de-DE, custom_vocabulary ≤ 1000 Begriffe.
+    Läuft nur über tools/testkosten.py (Testprojekt-Dienstkonto, Kostenbuch, Grenze je Job)."""
+    def __init__(self, modell="gemini-transcribe-1", ort="eu"):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import testkosten
+        self.tk, self.modell, self.ort = testkosten, modell, ort
+
+    def __call__(self, pfad, bias):
+        import base64
+        cfg = {"languageCodes": ["de-DE"], "mode": "VERBATIM"}
+        if bias:
+            cfg["customVocabulary"] = list(dict.fromkeys(bias))[:1000]
+        body = {"contents": [{"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav",
+                 "data": base64.b64encode(pfad.read_bytes()).decode()}}]}],
+                "generationConfig": {"audioTranscriptionConfig": cfg}}
+        for versuch in range(6):   # 429 (Quote des neuen Modells im Testprojekt) → warten, nicht auslassen
+            self.tk.vorab(0.02)
+            t0 = time.time()
+            r = requests.post(self.tk.modell_url(self.modell, self.ort), json=body, timeout=180,
+                              headers={"Authorization": "Bearer " + self.tk.bearer()})
+            if r.status_code != 429:
+                break
+            time.sleep(15 * (versuch + 1))
+        if r.status_code >= 400:
+            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
+        d = r.json()
+        self.tk.buche_vertex(self.modell, self.ort, d)
+        parts = d["candidates"][0]["content"]["parts"]
+        return "".join(x.get("text", "") for x in parts if not x.get("thought")).strip(), round(time.time() - t0, 2)
+
+
 # ─── Material ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 async def _tts(text, stimme, ziel):
     import edge_tts
@@ -157,7 +190,7 @@ def main():
     if "chirp+sm" in varianten:
         ph = json.loads((ROOT / "phrases.json").read_text(encoding="utf-8"))
         varianten["chirp+sm"] = ph["chirp"] + [p for p in ph["chirp_sm"] if p not in ph["chirp"]]
-    erkenner = {"corti": Corti, "elevenlabs": Eleven, "voxtral": Voxtral}
+    erkenner = {"corti": Corti, "elevenlabs": Eleven, "voxtral": Voxtral, "transcribe1": Transcribe1}
     OUT.mkdir(parents=True, exist_ok=True)
     stempel = datetime.datetime.now().strftime("%Y%m%d-%H%M")
     mat = [x for x in material() if not a.nur or a.nur in x[0]]

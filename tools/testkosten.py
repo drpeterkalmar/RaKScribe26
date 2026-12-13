@@ -76,6 +76,7 @@ PREISE = {
     ("gemini-3.1-pro-preview", "global"): (4.00, 0.40, 18.00, 4.50),
     ("gemini-4-carbon", "eu"): (4.40, 0.22, 22.00, 4.50),      # ab 01.12.2026 (vorher 2,20/11,00)
     ("gemini-4-carbon", "global"): (4.00, 0.20, 20.00, 4.50),
+    ("gemini-transcribe-1", "eu"): (1.00, 0.10, 4.00, 0.0),   # Schätzung (≈0,0032 $/min laut Google); Kostenbuch-Deckel
     ("claude-sonnet-5-5", "anthropic"): (2.00, 0.20, 10.00, 0.0),   # Cache-Schreiben 2,50
     ("claude-haiku-5-5", "anthropic"): (0.10, 0.01, 0.50, 0.0),     # bis 100k Prompt; Cache-Schreiben 0,125
     # Preisseite 13.11.2026: Cache-Schreiben 2,0625 (eu) erst ab 12.01.2027; Speicher je Stunde nicht ausgewiesen → wie Flash
@@ -132,6 +133,9 @@ KONTO_B_MONAT_USD = 150.0                  # harte Grenze je Kalendermonat, per 
 # Peter 14.11.2026 (Budgetalarm 20 € gesprengt durch Testläufe 12.11.): KEINE Google-Kosten für Tests mehr.
 # Tests laufen über Anthropic Konto B (maskiert). Google-Guthaben (~9 €/Monat) gehört ausschließlich dem Praxisbetrieb.
 GCP_MONAT_USD = 0.0                        # harte Grenze, per Umgebung nur senkbar – jeder Google-Testaufruf bricht ab
+# Einzige Ausnahmen, je Job mit eigener harter Grenze (nicht per Umgebung änderbar):
+# Peter 13.12.2026 „ja“ zum Vergleich Gemini Transcribe 1 gegen chirp_3 (nur Synthetik + Sprachnachricht-Diktate).
+GCP_JOB_AUSNAHMEN = {"transcribe1-ab-n1": 0.50}
 
 
 def grenze_gcp_monat_usd():
@@ -246,6 +250,8 @@ class _Buch:
                 raise KostenGrenze(EXIT_GRENZE)
         else:
             monat, gm = self.summe_monat(konto or KONTO_GCP_TEST), grenze_gcp_monat_usd()
+            if job_name() in GCP_JOB_AUSNAHMEN:   # Ausnahme zählt nur die eigenen Kosten dieses Jobs
+                monat, gm = job_summe(), GCP_JOB_AUSNAHMEN[job_name()]
             if monat + schaetzung > gm:
                 with self.lock:
                     if not self.gemeldet:
