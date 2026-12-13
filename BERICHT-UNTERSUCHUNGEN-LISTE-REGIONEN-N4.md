@@ -10,7 +10,7 @@ Sheet: https://docs.google.com/spreadsheets/d/1_NywGoLkcGtgp0r5H8QRK_pRiYiByNFf0
 - Spalten wie im Brief; Ähnlich/doppelt mit Titel + Text und rotem Wortvergleich wie n3.
 - Blätter-Reihenfolge: Erklärung → Modalitäten → (Kurzliste Georg, falls vorhanden) → Vorlagen → Regeln → Untersuchungen (alt, unverändert).
 - ruecklauf.py liest die Modalitäts-Blätter über Kopfzeile + Spalte „Schlüssel“: Vorschlag + „ok“ → neue Vorlage + Zuordnung aller Kürzel + Soll-Fall-Gerüst;
-  „ändern“ → Normaltext ersetzen. Test 31 Prüfungen grün, Trockentest an 2 echten Zeilen grün. Nichts eingespielt.
+  „ändern“ → Normaltext ersetzen. Test 25 Prüfungen grün, Trockentest an 2 echten Zeilen grün. Nichts eingespielt.
 
 ## Zahlen
 | Modalität | vorhandene Standardbefunde | neue Vorschläge |
