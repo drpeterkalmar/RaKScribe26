@@ -35,6 +35,7 @@ ARBEIT = os.path.expanduser("~/dev/RaKScribe26-work/untersuchungen_liste")
 SPALTE_ENTSCHEIDUNG = "Georg: ok / ändern / neu"
 SPALTE_KORREKTUR = "Georg: Korrektur (Freitext)"
 AKTIV = {"ändern", "neu"}
+ALT_BLAETTER = ("Untersuchungen", "Vorlagen", "Regeln")
 
 
 def _slug(s):
@@ -77,6 +78,48 @@ def _entscheidung(z):
     return (z.get(SPALTE_ENTSCHEIDUNG) or "").strip().lower(), (z.get(SPALTE_KORREKTUR) or "").strip()
 
 
+def _kuerzel_liste(zelle):
+    return [k.strip() for k in re.split(r"[,;\n]+", re.sub(r"…", "", zelle or "")) if k.strip()]
+
+
+def _standardbefund_zeile(plan, ignoriert, blatt, z, templates):
+    """Eine Zeile der Modalitäts-Blätter („Standardbefunde“, eine Zeile je Vorlage).
+    Vorschlag (Schlüssel VORSCHLAG-…): ok → neue Vorlage aus der Zeile + Zuordnung aller Kürzel → Vorlage; ändern/neu → Korrektur-Text.
+    Vorhandene Vorlage: ändern → Normaltext ersetzen; neu → zusätzliche neue Vorlage aus der Korrektur; ok → nichts."""
+    ent, kor = _entscheidung(z)
+    key = (z.get("Schlüssel") or "").strip()
+    if ent not in AKTIV and not (ent == "ok" and key.startswith("VORSCHLAG-")):
+        return
+    ist_vorschlag = key.startswith("VORSCHLAG-")
+    quelle = "%s/%s" % (blatt, key)
+    titel_zeile = (z.get("Titel (Langform)") or "").strip()
+    if ent == "ok":                     # Vorschlag unverändert übernehmen
+        body, erg, titel = (z.get("Normaltext (voll)") or "").strip(), (z.get("Normal-Ergebnis") or "").strip() or None, titel_zeile
+    else:
+        if not kor:
+            ignoriert.append({"blatt": blatt, "kuerzel": key, "grund": "%s ohne Korrektur-Text" % ent})
+            return
+        titel, body, erg = zerlege(kor)
+        titel = titel or titel_zeile
+    if ent == "ändern" and not ist_vorschlag:
+        if key not in templates:
+            ignoriert.append({"blatt": blatt, "kuerzel": key, "grund": "Schlüssel nicht in templates.json"})
+            return
+        plan.append({"art": "vorlage_aendern", "quelle": quelle, "vorlage": key, "titel": titel if titel != titel_zeile else None,
+                     "normaltext": body, "ergebnis": erg})
+        return
+    nk, n = _slug(titel), 2
+    while nk in templates or any(p.get("vorlage") == nk for p in plan):
+        nk = "%s_%d" % (_slug(titel), n)
+        n += 1
+    kl = _kuerzel_liste(z.get("CAS-Leistungen (Kürzel)")) if ist_vorschlag else []
+    plan.append({"art": "vorlage_neu", "quelle": quelle, "vorlage": nk, "titel": titel, "normaltext": body, "ergebnis": erg,
+                 "ergebnis_default": False,
+                 "zuordnung": {"kuerzel": kl[0] if kl else None, "kuerzel_liste": kl, "kurztext": titel, "vorlage": nk,
+                               "ziel": "ris-mods/katalog/kuerzel_vorlage.tsv"} if kl else None,
+                 "vorschlag": ist_vorschlag})
+
+
 def plan_aus_zeilen(blaetter, templates):
     """blaetter = {"Untersuchungen": rows, "Vorlagen": rows, "Regeln": rows} (rows = Liste von Listen inkl. Kopfzeile).
     → Plan; reine Funktion, ohne Netz/Dateien."""
@@ -110,6 +153,12 @@ def plan_aus_zeilen(blaetter, templates):
                          "normaltext": body, "ergebnis": erg,
                          "zuordnung": {"kuerzel": ku, "kurztext": z.get("CAS-Text"), "vorlage": key,
                                        "ziel": "ris-mods/katalog/kuerzel_vorlage.tsv"}})
+    for bname, rows in blaetter.items():
+        if bname in ALT_BLAETTER or bname in ("Erklärung", "Kurzliste Georg") or not rows or "Schlüssel" not in rows[0] \
+                or "Titel (Langform)" not in rows[0]:
+            continue
+        for z in _zeilen_dict(rows):
+            _standardbefund_zeile(plan, ignoriert, bname, z, templates)
     for z in _zeilen_dict(blaetter.get("Vorlagen")):
         ent, kor = _entscheidung(z)
         if ent not in AKTIV or not kor:
@@ -155,7 +204,9 @@ def anwenden_kopie(plan, templates):
                 v["ergebnis"] = p["ergebnis"]
         else:
             neu[p["vorlage"]] = {"display_name": p["titel"], "body": p["normaltext"],
-                                 "ergebnis": p.get("ergebnis") or "Unauffälliger Befund."}
+                                 "ergebnis": p.get("ergebnis") or ("Unauffälliger Befund." if p.get("ergebnis_default", True) else None)}
+            if neu[p["vorlage"]]["ergebnis"] is None:
+                del neu[p["vorlage"]]["ergebnis"]
     for k, v in neu.items():
         if not {"display_name", "body"} <= set(v) or set(v) - {"display_name", "body", "ergebnis"}:
             fehler.append("%s: Felder %s" % (k, sorted(v)))
@@ -176,7 +227,7 @@ def bericht_md(plan, fehler):
 def sheet_lesen(sid):
     import bauen
     out = {}
-    for name in ("Untersuchungen", "Vorlagen", "Regeln"):
+    for name in [n for n in bauen._sheet_titel(sid) if n not in ("Erklärung", "Kurzliste Georg")]:
         r = bauen.gws(["sheets", "spreadsheets", "values", "get"], params={"spreadsheetId": sid, "range": "'%s'!A1:Z5000" % name})
         out[name] = r.get("values", [])
     return out

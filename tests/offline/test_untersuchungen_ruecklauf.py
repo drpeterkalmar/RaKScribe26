@@ -68,5 +68,41 @@ nr, reihe = B.vorlagen_gruppen({"vorlagen": [
     {"key": "c", "aehnlich": [("a", .95)], "haeufig": 5}]})
 check("ähnliche Vorlagen stehen als Gruppe zusammen, Gruppen zuerst",
       nr == {"c": 1, "a": 1} and [v["key"] for v in reihe] == ["c", "a", "b"], str((nr, reihe)))
+
+# ── Standardbefunde-Blätter (regionen-n4): eine Zeile je Vorlage, Vorschläge, Schlüssel-Spalte
+import standardbefunde as SB  # noqa: E402
+import vorschlaege as VS  # noqa: E402
+KS = ["Modalität", "Region", "Titel (Langform)", "Normaltext (voll)", "Normal-Ergebnis", "CAS-Leistungen (Kürzel)", "Status", K, F, "Kommentar", "Schlüssel"]
+sb = {"Ultraschall": [KS,
+      ["Ultraschall", "Abdomen", "Sonographie des Oberbauchs", "Sonographie des Oberbauchs\n\nLeber: normal.", "Unauffällig.", "usob, soob, us3", "VORSCHLAG", "ok", "", "Quelle: x", "VORSCHLAG-sono_oberbauch"],
+      ["Ultraschall", "Abdomen", "Sonographie des Skrotums", "alt", "e", "sp10", "VORSCHLAG", "ändern", "Titel: Skrotum-Sono\nNeuer Text.\nErgebnis: Gut.", "", "VORSCHLAG-sono_skrotum"],
+      ["Ultraschall", "Gefäße", "Sonografie Schilddrüse", "Sonografie Schilddrüse\n\nalt", "x", "ussd", "✅", "ändern", "Neuer Schilddrüsentext.", "", "sonografie_schilddrüse"],
+      ["Ultraschall", "Gefäße", "Sonographie der Weichteile", "t", "x", "sp6", "✅", "ok", "", "", "sonografie_weichteile"],
+      ["Ultraschall", "Gefäße", "Sonographie der Achillessehne", "t", "x", "", "✅", "ändern", "", "", "sonografie_achillessehne"]]}
+p3 = R.plan_aus_zeilen(sb, T)
+a3 = p3["aenderungen"]
+check("Vorschlag mit ok → neue Vorlage + Zuordnung aller Kürzel",
+      a3[0]["art"] == "vorlage_neu" and a3[0]["vorlage"] == "sonographie_des_oberbauchs" and a3[0]["zuordnung"]["kuerzel_liste"] == ["usob", "soob", "us3"]
+      and a3[0]["normaltext"].startswith("Sonographie des Oberbauchs"), str(a3[:1]))
+check("Vorschlag mit ändern → Korrektur-Text, Titel/Ergebnis zerlegt", a3[1]["titel"] == "Skrotum-Sono" and a3[1]["normaltext"] == "Neuer Text." and a3[1]["ergebnis"] == "Gut.", str(a3[1]))
+check("vorhandene Vorlage ändern → vorlage_aendern; ok wird übersprungen",
+      a3[2]["art"] == "vorlage_aendern" and a3[2]["vorlage"] == "sonografie_schilddrüse" and len(a3) == 3, str(a3))
+check("ändern ohne Korrektur gemeldet", any(i["kuerzel"] == "sonografie_achillessehne" for i in p3["ignoriert"]), str(p3["ignoriert"]))
+neu3, f3 = R.anwenden_kopie(p3, T)
+check("Kopie mit Vorschlägen grün, Vorlage ohne Ergebnis-Zwang", not f3 and "sonographie_des_oberbauchs" in neu3 and "sonographie_des_oberbauchs" not in T, str(f3))
+# Klassifikation: Modalität/Region aller vorhandenen Vorlagen + Vorschläge eindeutig, Vorschläge kollidieren nicht mit templates.json
+fehl = [k for k in T if k != "allgemein" and not k.startswith("baustein:") and SB.modalitaet(k, T[k].get("display_name") or k) not in SB.MODALITAETEN]
+check("jede Vorlage hat eine Modalität", not fehl, str(fehl))
+check("Vorschlags-IDs eindeutig, Titel nicht schon vorhanden",
+      len({v["id"] for v in VS.VORSCHLAEGE}) == len(VS.VORSCHLAEGE) and not {v["titel"] for v in VS.VORSCHLAEGE} & {t.get("display_name") for t in T.values()})
+check("Vorschläge: Modalität/Region bekannt", all((v["mod"].replace("/", "-").replace("Durchleuchtung-Funktion", "Durchleuchtung-Funktion")) in SB.MODALITAETEN for v in VS.VORSCHLAEGE))
+check("Kopf-bis-Fuß-Reihenfolge Röntgen", SB.region_rang("Röntgen", "HWS") < SB.region_rang("Röntgen", "Knie") < SB.region_rang("Röntgen", "Ganzbein/Gesamte WS"))
+check("Regionen: Hüftprothese→Hüfte, Knieprothese→Knie, Nerv→Nerven",
+      SB.region("Röntgen", "hüftprothese", "Hüftprothese") == "Hüfte/Oberschenkel" and SB.region("Röntgen", "knieprothese", "Knieprothese") == "Knie"
+      and SB.region("Ultraschall", "sonografie_nerv_medianus", "Hochauflösende Sonographie des N. medianus") == "Nerven")
+rows = [["Titel", "Georg: ok / ändern / neu", "Kommentar", "Schlüssel"], ["a", "", "", "k1"], ["b", "", "", "k2"]]
+ok, rest = B.georg_uebernehmen(rows, {"k2": {"Georg: ok / ändern / neu": "ok", "Kommentar": "mein Kommentar"}})
+check("Übernahme über Spalte „Schlüssel“", ok == 2 and rows[2][1] == "ok" and rows[2][2] == "mein Kommentar" and not rest, str(rows))
+
 print("FEHLER" if fails else "ALLE GRÜN")
 sys.exit(1 if fails else 0)
