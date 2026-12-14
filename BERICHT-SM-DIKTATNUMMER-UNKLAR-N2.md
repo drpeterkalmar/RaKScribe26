@@ -128,3 +128,44 @@ Alle 4 Wächter laufen mit der aktuellen Version 3.35.7. Darin steckt die Änder
 Es gab keine Einfügung, also auch keine falsche.
 Die Kontrolle ist neu eingeplant für Montag, 14.12., ab 11:30. Die Karte #699 bleibt bis dahin offen.
 Dein Handgriff: keiner.
+
+## Nachtrag Live-Kontrolle 2 (Mo 14.12.2026 14:17–14:25, nur lesen, Job sm-diktatnummer-unklar-n2-kontrolle2)
+- **Weg:** Der Büro-PC CASWS14 ist seit 12.12. 17:49 aus, der Ordi-Hermes antwortet nicht. Gelesen habe ich deshalb über die VM
+  (`tools/vm/umzug_n3/vm.sh`, als rakauto mit X:/M:): RL + RL.1, Lebenszeichen, Metadaten in M:\Diktate. Nichts geändert.
+  Am Büro-PC war nichts nötig, was nur dort ginge.
+- **Vorprüfung:** `git log 0069ddc..origin/main -- source_code/sm_einfuegen.py` ist leer. Live laufen 3 Wächter mit **3.35.15**
+  (CASWS08, CASWS10, RAKCLIENT04, Start 07:24–07:26, Lebenszeichen frisch 14:22). CASWS14 steht auf „beendet“ (12.12. 17:49).
+  Damit steckt der Fortsetzungs-Code aus 3.35.6 unverändert drin.
+- **kp und rg waren da:** `erkannt – Senf` kp 76, rg 84; 52 `[INIT]`; 125 .srd bis 14:19.
+- **Zählung 14.12. (bis 14:19):**
+
+  | | kp | rg |
+  |---|---|---|
+  | RH erkannt (Senf) | 76 | 84 |
+  | Fortsetzung desselben Diktats | 0 | 0 |
+  | … nichts zu tun | 0 | 0 |
+  | Diktatnummer unklar | **2** | **16** |
+  | Diktat geschlossen, [SENF]-Marke steht noch drin | 4 | 11 |
+  | Versuch … eingefügt | 30 | 56 |
+
+- **Diagnosen der 18 „unklar“:** 14× `gleicher Prozess wie <Nr> (Text anders)` (Nr. RH004, RH023 kp, RH035, RH061, RH042, RH080,
+  RH065, RH077, RH072, RH096 kp, RH100, RH115, RH125, RH131), 4× ohne Kandidat (10:29:57, 11:15:24, 11:23:46, 13:24:42 = jeweils
+  das 2. Fenster derselben Kette). Zusätzlich ist 8× „letzter Startprozess … schon vergeben“ vermerkt, die anderen 10× „kein Startprozess in den 2 min davor“.
+  Gründe gezählt: „Text anders“ 14, „Titel anders, keine KaiScribe-Zeile“ 0, „Text vorher zu kurz“ 0, „Startprozess dazwischen“ 0.
+- **Alle 18 sind dieselbe Kette:** „unklar“ kommt 8 s nach „Diktat geschlossen“ der Vorgänger-Nummer. Deren .srd entsteht erst
+  danach (z. B. RH004 zu 08:37:50, unklar 08:37:58, srd 08:38:03; RH061 10:28:45 → 10:28:53 → 10:29:57 → srd 10:31:08). Die
+  Fortsetzung hätte also gepasst, aber der Text-Beleg schlägt live immer fehl. Fortsetzung gab es seit 3.35.6 an keinem Tag.
+- **Fehl-Einfügungen: 0.** Ohne Fortsetzung kann keine Kette eine Einfügung über die Nummer hinaus tragen. Jede `eingefügt`-Zeile
+  steht bei ihrer eigenen Nummer vor deren .srd. Der Notschalter war nicht nötig und ist nicht gesetzt.
+- **Ziel:** Für kp erreicht (2), für rg nicht (16). #699 bleibt offen. Fix-Folgejob `sm-diktatnummer-unklar-n3` ist eingereiht, Brief
+  `FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N3.md`: „Text anders“ ohne Befundtext diagnostizieren, den Beleg lockern, auch das 2. Fenster einer Kette zulassen.
+- Daten: `~/cj/work/sm-diktatnummer-unklar-n2-kontrolle2/` (k3.ps1/k4.ps1, Ausgaben maskiert `k3_aus.u8`, `k4_aus.u8`).
+
+## Abschluss (Live-Kontrolle 2, 14.12.)
+Heute haben kp und rg diktiert (bis 14:19: 76 bzw. 84 Diktate). Alle Wächter laufen mit 3.35.15.
+Falsch eingefügt wurde nichts.
+„Diktatnummer unklar“ kam bei kp 2-mal (Ziel erreicht), bei rg 16-mal (Ziel: höchstens 2).
+Die Erkennung „dasselbe Diktat im neuen Fenster“ hat kein einziges Mal gegriffen. In allen 18 Fällen war es aber genau das.
+Der Grund: Der Text im neuen Fenster sieht anders aus als vorher, und die Prüfung verlangt bisher wortgleichen Text.
+Ein Fix-Auftrag ist eingeplant. Die Karte #699 bleibt offen.
+Dein Handgriff: keiner.
