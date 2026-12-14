@@ -284,11 +284,15 @@ T1_MODELL = "gemini-transcribe-1"
 T1_PROJEKT = "rakscribe"          # Praxis-Projekt (Chirp-Vertrag); Patientenaudio nie ins Testprojekt rakscribe-test
 T1_ORT = "eu"
 T1_FRIST_S = 20                   # je Anfrage; länger → Rückfall auf chirp_3
-T1_WARTEN_S = 2                   # 429/5xx: EIN kurzer zweiter Versuch (Gesamt-Wartezeit ≤ 15 s inkl. Frist-Rest)
+T1_WARTEN_S = 2                   # 5xx/Netz: EIN kurzer zweiter Versuch
+T1_WARTEN_429_S = 10              # 429: Quote im Praxis-Projekt gemessen ≈ 4 Aufrufe/min (14.12.2026) → länger warten;
+                                  # Gesamt-Wartezeit bleibt ≤ 15 s (ein zweiter Versuch, keine weiteren)
+T1_QUOTE_PAUSE_S = 30             # nach einem endgültigen 429: so lange gleich chirp_3 (kein Warten ohne Aussicht)
 T1_GANZ_S = 300                   # bis 5 min am Stück (16 kHz PCM ≈ 9,6 MB → base64 ≈ 12,8 MB < 20 MB Inline-Grenze)
 T1_SEG_S = 240                    # längere Diktate: vorhandene Segmentierung mit 4-min-Stücken + 4 s Rückhören
 T1_MAX_BEGRIFFE = 1000
 WAHL_CHIRP, WAHL_T1 = "chirp", "transcribe1"
+_QUOTE = {"bis": -1.0}
 
 
 def t1_vokabel():
@@ -330,7 +334,7 @@ def t1_request(token, ort, wav_b64_text, timeout=None, urlopen=None, vokabel=Non
                 d = json.loads(resp.read())
         except urllib.error.HTTPError as e:
             if versuch == 1 and (e.code == 429 or e.code >= 500):
-                warten(T1_WARTEN_S)
+                warten(T1_WARTEN_429_S if e.code == 429 else T1_WARTEN_S)
                 continue
             raise T1Fehler(f"HTTP {e.code}")
         except (TimeoutError, OSError) as e:      # URLError ist ein OSError; socket.timeout = TimeoutError
@@ -397,6 +401,11 @@ def endtext_worker(pcm_int16, samplerate, loc, token, request=None, sm=None, t1_
     LETZTE_ART = art
     if art != WAHL_T1:
         return chirp3_worker(pcm_int16, samplerate, loc, token, request=request, sm=sm)
+    if time.monotonic() < _QUOTE["bis"]:      # eben erst Quote erschöpft → nicht wieder 10 s warten
+        LETZTE_ART = "rueckfall"
+        _log("[STT] transcribe1→chirp Grund Quote (Pause nach 429)")
+        _dauer_buchen("rueckfall", 0.0, len(pcm_int16) / float(samplerate), False)
+        return chirp3_worker(pcm_int16, samplerate, loc, token, request=request, sm=sm)
     _SPERRE.grund = _deckel_vorher(pcm_int16)
     if _SPERRE.grund:
         return None
@@ -414,6 +423,8 @@ def endtext_worker(pcm_int16, samplerate, loc, token, request=None, sm=None, t1_
                 grund = "leerer Text"
     except T1Fehler as e:
         grund = str(e) or "Fehler"
+        if grund == "HTTP 429":
+            _QUOTE["bis"] = time.monotonic() + T1_QUOTE_PAUSE_S
     except Exception as e:  # noqa: BLE001 – nie ein Diktat hängen lassen
         grund = type(e).__name__
     dauer = time.monotonic() - t0

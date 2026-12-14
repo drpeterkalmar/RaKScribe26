@@ -80,7 +80,7 @@ check("Frist 20 s je Anfrage", frist == 20, frist)
 check("nie Testprojekt im Code", "rakscribe-test" not in stt.t1_url())
 gesehen.clear()
 t = stt.t1_request("TOK", "eu", "QUJD", urlopen=http(429, 200), vokabel=[], warten=gewartet.append)
-check("429 → ein zweiter Versuch, dann Text", t == "Befund" and len(gesehen) == 2, len(gesehen))
+check("429 → ein zweiter Versuch nach 10 s, dann Text", t == "Befund" and len(gesehen) == 2 and gewartet == [10], (len(gesehen), gewartet))
 check("Wartezeit + 2 Fristen ≤ 15 s Warten (nur 1× warten)", sum(gewartet) <= 15 and len(gewartet) == 1, gewartet)
 for codes, soll in (((503, 503), "HTTP 503"), ((404,), "HTTP 404"), ((401,), "HTTP 401"), (("timeout",), "Frist")):
     gesehen.clear()
@@ -141,7 +141,22 @@ for name, fn, tok, grund in (("Fehler (falscher Ort)", t1_fehler, "T1TOK", "HTTP
     check(f"Rückfall bei {name} → chirp_3-Text, Zeile „[STT] transcribe1→chirp Grund {grund}“",
           r == "chirp text" and chirp_aufrufe == ["CTOK"] and any(z.startswith(f"[STT] transcribe1→chirp Grund {grund}") for z in log)
           and ("rueckfall", False) in dauer and stt.LETZTE_ART == "rueckfall", (r, log, dauer))
+# 429 → danach 30 s gleich chirp_3 (kein erneutes Warten)
 stt.T1_TOKEN = lambda: "T1TOK"
+
+
+def t1_429(token, ort, b64):
+    raise stt.T1Fehler("HTTP 429")
+
+
+stt._QUOTE["bis"] = -1.0
+chirp_aufrufe.clear(); log.clear()
+stt.endtext_worker(pcm, 16000, "eu", "CTOK", request=chirp_req, t1_request_fn=t1_429)
+t1_gerufen = []
+r = stt.endtext_worker(pcm, 16000, "eu", "CTOK", request=chirp_req, t1_request_fn=lambda *a: t1_gerufen.append(1) or "x")
+check("nach 429: nächstes Diktat ohne Transcribe-1-Versuch direkt chirp_3 (Grund Quote)", r == "chirp text"
+      and not t1_gerufen and any("Grund Quote" in z for z in log), (r, t1_gerufen, log))
+stt._QUOTE["bis"] = -1.0
 stt.T1_WAHL = lambda: 1 / 0
 chirp_aufrufe.clear()
 check("Schalter wirft → chirp", stt.endtext_worker(pcm, 16000, "eu", "CTOK", request=chirp_req, t1_request_fn=t1_ok) == "chirp text")
@@ -203,6 +218,8 @@ check("ohne Feld → None (bleibt chirp_3)", keys.load_t1_key(kd, os.path.join(k
 # ── EXE-Verdrahtung (Quelltext) ──
 src = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("alle Aufrufer über die Weiche (_chirp3_worker = stt.endtext_worker)", "_chirp3_worker = _stt.endtext_worker" in src)
+check("Abschnitts-Reparatur der Live-Anzeige bleibt chirp_3", "roh = _anzeige_worker(pcm[start:ende]" in src
+      and "return _stt.chirp3_worker(pcm, sr, loc, token)" in src)
 check("Schalter je Befunder des CAS-Diktats", "_stt.T1_WAHL = getattr(app, \"_endtext_wahl\", None)" in src
       and "STT_WAHL.wahl(getattr(a, \"benutzer\", \"\")" in src)
 check("Token/Log/Dauer gesetzt", "_stt.T1_TOKEN = _get_t1_access_token" in src and "_stt.DAUER = NUTZUNG.stt_aufruf" in src)

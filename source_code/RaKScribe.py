@@ -501,6 +501,15 @@ def _get_stt_access_token():
 _chirp3_request = _stt.chirp3_request
 _stitch_overlaps = _stt.stitch_overlaps
 _chirp3_worker = _stt.endtext_worker
+
+
+def _anzeige_worker(pcm, sr, loc, token):
+    """transcribe1-umstellung-n1: Abschnitts-Reparatur der Live-Anzeige (nur Anzeige, der Endtext kommt danach aus
+    _chirp3_worker) bleibt bei chirp_3 – Live-Anzeige unverändert und die Transcribe-1-Quote (≈ 4/min) bleibt für den
+    Endtext. In Selbsttest/WAV-Modus die dort gesetzte Attrappe."""
+    if _chirp3_worker is _stt.endtext_worker:
+        return _stt.chirp3_worker(pcm, sr, loc, token)
+    return _chirp3_worker(pcm, sr, loc, token)
 # kaiscribe-live-anzeige-aus-kp-n1: ohne Live-Anzeige gibt es keinen Streaming-Text als Rettung → chirp_3 einmal
 # wiederholen (nach kurzer Wartezeit), sonst Audio behalten (WAV hier, Standard %APPDATA%\KaiScribe\nicht_erkannt) +
 # rote Zeile. Nie still leer.
@@ -4265,7 +4274,7 @@ class RaKScribeApp(ctk.CTk):
         try:
             pcm = a.samples()
             token = _get_stt_access_token()
-            roh = _chirp3_worker(pcm[start:ende], self.samplerate, 'eu', token) if (pcm is not None and token) else None
+            roh = _anzeige_worker(pcm[start:ende], self.samplerate, 'eu', token) if (pcm is not None and token) else None
             text = apply_misheard(roh.strip()) if roh and roh.strip() else None
         except Exception:
             log_exception("[SPEECHMIKE] Reparatur des Abschnitts fehlgeschlagen — Live-Text bleibt stehen")
