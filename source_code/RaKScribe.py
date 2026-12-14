@@ -508,8 +508,8 @@ def _anzeige_worker(pcm, sr, loc, token):
     _chirp3_worker) bleibt bei chirp_3 – Live-Anzeige unverändert und die Transcribe-1-Quote (≈ 4/min) bleibt für den
     Endtext. In Selbsttest/WAV-Modus die dort gesetzte Attrappe."""
     if _chirp3_worker is _stt.endtext_worker:
-        return _stt.chirp3_worker(pcm, sr, loc, token)
-    return _chirp3_worker(pcm, sr, loc, token)
+        return _stt.chirp3_worker(pcm, sr, 'eu', token)     # live-anzeige-eu-n1: immer EU
+    return _chirp3_worker(pcm, sr, 'eu', token)
 # kaiscribe-live-anzeige-aus-kp-n1: ohne Live-Anzeige gibt es keinen Streaming-Text als Rettung → chirp_3 einmal
 # wiederholen (nach kurzer Wartezeit), sonst Audio behalten (WAV hier, Standard %APPDATA%\KaiScribe\nicht_erkannt) +
 # rote Zeile. Nie still leer.

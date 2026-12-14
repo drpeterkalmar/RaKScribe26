@@ -219,7 +219,7 @@ check("ohne Feld → None (bleibt chirp_3)", keys.load_t1_key(kd, os.path.join(k
 src = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("alle Aufrufer über die Weiche (_chirp3_worker = stt.endtext_worker)", "_chirp3_worker = _stt.endtext_worker" in src)
 check("Abschnitts-Reparatur der Live-Anzeige bleibt chirp_3", "roh = _anzeige_worker(pcm[start:ende]" in src
-      and "return _stt.chirp3_worker(pcm, sr, loc, token)" in src)
+      and "return _stt.chirp3_worker(pcm, sr, 'eu', token)" in src)
 check("Schalter je Befunder des CAS-Diktats", "_stt.T1_WAHL = getattr(app, \"_endtext_wahl\", None)" in src
       and "STT_WAHL.wahl(getattr(a, \"benutzer\", \"\")" in src)
 check("Token/Log/Dauer gesetzt", "_stt.T1_TOKEN = _get_t1_access_token" in src and "_stt.DAUER = NUTZUNG.stt_aufruf" in src)
