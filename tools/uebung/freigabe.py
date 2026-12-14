@@ -9,6 +9,7 @@ Eine Version wird in der Übung erst „Heute live“/„Morgen“ und in der Or
   (2) Browser-Probe der Übung grün (e2e_uebung_web.py --soll: gerendertes Befundfeld wörtlich = Soll; dazu --probe),
   (3) Gate auf der VM grün (vm_uebung.py gate-paket: alle Fälle aller Übungstage – Gerüst beim Öffnen Übung ≡ EXE,
       jede CAS-Leistung mit Vorlage hat ihren Abschnitt, Befund nach Diktat Ordi ≡ Übung, Soll-Fälle),
+  (2b) Aufnahme im Nur-Befund-Modus im Browser (e2e_uebung_web.py --nb-aufnahme, seit 14.12.2026),
   (4) jeder gemeldete Georg-Fall (georg_fall in soll_faelle.json) steht mit gerendertem Befundfeld wörtlich im Bericht.
 Sonst bleibt die alte Version; der Bericht sagt „nicht freigegeben“ + Grund.
 
@@ -95,6 +96,13 @@ def pruefen(ohne_vm=False):
             f.write(aus)
     if rc_p:
         grund.append("Browser-Probe Übung rot")
+    # (2b) kaiscribe-nb-aufnahme-fehlt-n1 (Georg 14.12.2026 RH57: „Der Button fehlt auch mit Aufnahme starten“): Aufnahme im
+    # Nur-Befund-Modus – Knopf sichtbar, Knopf/F10/SpeechMike (HID-Attrappe) → eingearbeitet, EOL; alte Ansicht diktierbar
+    rc_a, aus_a = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--nb-aufnahme"], 1500)
+    with open(os.path.join(ARBEIT, f"browser_nb_aufnahme_{version}.log"), "w", encoding="utf-8") as f:
+        f.write(aus_a)
+    if rc_a:
+        grund.append("Browser Nur-Befund-Aufnahme rot")
     # (3) VM-Gate mit dem Paket dieses Stands
     vm = {"gelaufen": False}
     if not ohne_vm:
@@ -115,7 +123,7 @@ def pruefen(ohne_vm=False):
              "zeit": dt.datetime.now().isoformat(timespec="seconds"),
              "soll_exe": {"faelle": len(exe), "gruen": sum(e["ok"] for e in exe), "regeln_ohne_fall": ohne},
              "browser_soll": {"faelle": len(browser), "gruen": sum(b["ok"] for b in browser)},
-             "browser_probe": rc_p == 0, "gate_vm": vm, "georg_faelle": georg,
+             "browser_probe": rc_p == 0, "browser_nb_aufnahme": rc_a == 0, "gate_vm": vm, "georg_faelle": georg,
              "freigegeben": not grund, "grund": "; ".join(grund)}
     with open(beleg_pfad(version), "w", encoding="utf-8") as f:
         json.dump(beleg, f, ensure_ascii=False, indent=1)
@@ -126,6 +134,7 @@ def pruefen(ohne_vm=False):
                 + f"- Soll-Fälle EXE-Kette: {beleg['soll_exe']['gruen']}/{beleg['soll_exe']['faelle']}\n"
                 f"- Browser (gerendertes Befundfeld = Soll): {beleg['browser_soll']['gruen']}/{beleg['browser_soll']['faelle']}\n"
                 f"- Browser-Probe Übung: {'grün' if rc_p == 0 else 'rot'}\n"
+                f"- Browser Nur-Befund-Aufnahme (Knopf/F10/SpeechMike): {'grün' if rc_a == 0 else 'rot'}\n"
                 f"- VM-Gate: {('grün' if vm.get('gruen') else 'rot') if vm.get('gelaufen') else 'nicht gelaufen'}\n"
                 + "".join(f"  - `{z}`\n" for z in vm.get("zeilen") or [])
                 + "\n## Je Regel: Fall, Soll, Ist (wörtlich)\n\n" + S.bericht_md(faelle, exe, browser))
