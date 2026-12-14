@@ -135,7 +135,8 @@ KONTO_B_MONAT_USD = 150.0                  # harte Grenze je Kalendermonat, per 
 GCP_MONAT_USD = 0.0                        # harte Grenze, per Umgebung nur senkbar – jeder Google-Testaufruf bricht ab
 # Einzige Ausnahmen, je Job mit eigener harter Grenze (nicht per Umgebung änderbar):
 # Peter 13.12.2026 „ja“ zum Vergleich Gemini Transcribe 1 gegen chirp_3 (nur Synthetik + Sprachnachricht-Diktate).
-GCP_JOB_AUSNAHMEN = {"transcribe1-ab-n1": 0.50}
+# Peter 14.12.2026 „Ja“ zum stillen Mitlauf an echten KaiScribe-Diktaten (VM, Testprojekt eu, 1 Woche).
+GCP_JOB_AUSNAHMEN = {"transcribe1-ab-n1": 0.50, "transcribe1-mitlauf-n1": 3.00}
 
 
 def grenze_gcp_monat_usd():
