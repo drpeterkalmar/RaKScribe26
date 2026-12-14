@@ -74,6 +74,12 @@ FAELLE = {
     "KL": ("kniepatr+uex1", ["Kniegelenk: Geringgradige laterale und mäßige mediale Gonarthrose. Zentrierte Lage der "
                              "Patella, Sulcusneigungswinkel im Normbereich."], False),
     "GL": ("kniepatr+uex1", ["Alles unauffällig."], False),
+    # kaiscribe-transcribe1-umstellung-n1 (14.12.2026): ganz GESPROCHENE Diktate (synthetische Stimme, edge-tts) für die
+    # Endtext-Erkennung per Schalter (Gast-Kopie mit eigener STT_DATEI) – Wirbelhöhen/Zahlen müssen wörtlich ankommen
+    "T1W": ("hws", ["wav:t1_wirbel.wav"], False),   # „HWS in zwei Ebenen. Osteochondrose C5 C6 und C6 C7 mit 30 prozentiger
+                                                    # Höhenminderung … Spondylose Th12 L1. Cobb-Winkel 12 Grad.“
+    "T1L": ("lws", ["wav:t1_lws.wav"], False),      # „LWS in zwei Ebenen. Mäßiggradige Osteochondrose L4 L5 und L5 S1.
+                                                    # Antelisthese L4 Meyerding Grad eins. Fibroostosen.“
     "H52": ("bü", ["Beckenübersicht."], False),      # + ibl_abnahme_bausteine --hippo <AccNo> (Fall 52, BLD 1 mm, Seite = längeres Bein)
     "R1": ("handgell", ["Handgelenk links unauffällig. Rho 9."], False),
     "R2": ("lws", ["LWS: geringe Osteochondrose L5/S1. Rho 8."], False),
@@ -192,6 +198,19 @@ def pruefen(fall, txt):
         p["ein_titel"] = len(t) == 1
         # W47 zurückgenommen (Peter 10.12.2026): auch bei diktiertem „HWS“ (W0/W1) Langform im Titel
         p["titel_ausgeschrieben"] = bool(t) and re.sub(r"^#+\s*", "", t[0]).lower().startswith("halswirbelsäule in 2 ebenen")
+    elif fall == "T1W":
+        p["c5_c6"] = bool(re.search(r"c5\s*/\s*c?6", low))
+        p["c6_c7"] = bool(re.search(r"c6\s*/\s*c?7", low))
+        p["th12_l1"] = bool(re.search(r"th\s?12\s*/\s*l?1", low))
+        p["dreissig_prozent"] = bool(re.search(r"30\s*(%|prozent)", low))
+        p["osteochondrose"] = "osteochondrose" in low
+        p["kein_dh"] = not re.search(r"\bdh\s?\d", low)
+    elif fall == "T1L":
+        p["l4_l5"] = bool(re.search(r"l4\s*/\s*l?5", low))
+        p["l5_s1"] = bool(re.search(r"l5\s*/\s*s1", low))
+        p["antelisthese"] = "antelisthese" in low
+        p["fibroostose"] = "fibroostose" in low
+        p["mäßiggradig"] = "mäßiggradig" in low
     elif fall == "S1":
         t = titel(txt)
         p["ein_titel"] = len(t) == 1
