@@ -335,6 +335,11 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
 NB_TESTDIKTAT = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
 NB_WORT = "femoropatellararthrose"
 
+
+def hat_diktat(text):
+    """Testdiktat im Text? Echte Spracherkennung schreibt auch „femoropatellar Arthrose“ (getrennt) → ohne Leerzeichen/Bindestrich."""
+    return NB_WORT in re.sub(r"[\s\-]+", "", text or "").lower()
+
 # SpeechMike-Attrappe: navigator.hid mit einem Gerät 0911:0C1D (Tastenbericht 0x80, Bits wie speechmike.ts TASTEN);
 # window.__smDruck('RECORD'|'STOP'|'EOL'|'INS') = Taste drücken + nach 120 ms loslassen (wie das echte Gerät).
 HID_ATTRAPPE = """(() => {
@@ -420,7 +425,7 @@ def nb_aufnahme_lauf(pg, nb_fall, alt_fall, wav_s, tag="", vergleich=""):
         txt = feld_lesen(pg)[0]
         diktat = pg.locator("textarea.editor").first.input_value()
         check(f"R2 {alt_fall}: F10 → Diktat erkannt + Befund im Feld (alte Ansicht)", ok and bool(txt.strip())
-              and NB_WORT in diktat.lower(), diktat[:160])
+              and hat_diktat(diktat), diktat[:160])
         beleg["alt"] = {"fall": alt_fall, "diktat": diktat, "befundfeld": txt}
         pg.screenshot(path=str(SHOTS / f"nb_aufnahme_alt_{alt_fall}.png"), full_page=True)
         pg.keyboard.press("F9")
@@ -453,7 +458,7 @@ def nb_aufnahme_lauf(pg, nb_fall, alt_fall, wav_s, tag="", vergleich=""):
     erg["knopf"] = feld_lesen(pg)[0]
     diktat = pg.locator(links).input_value()
     diktat = diktat[len(vor):] if diktat.startswith(vor) else diktat
-    check(f"N3 {nb_fall}: Knopf-Diktat steht im Befund (Gerüst ergänzt, nicht ersetzt)", NB_WORT in erg["knopf"].lower()
+    check(f"N3 {nb_fall}: Knopf-Diktat steht im Befund (Gerüst ergänzt, nicht ersetzt)", hat_diktat(erg["knopf"])
           and erg["knopf"] != geruest and erg["knopf"].split("\n")[0] == geruest.split("\n")[0], erg["knopf"][:300])
     pg.screenshot(path=str(SHOTS / f"nb_aufnahme_{nb_fall}_knopf.png"), full_page=True)
     # wörtlich: derselbe erkannte Satz getippt ergibt dasselbe Befundfeld (ein Weg für Sprache und Tippen)
@@ -473,7 +478,7 @@ def nb_aufnahme_lauf(pg, nb_fall, alt_fall, wav_s, tag="", vergleich=""):
     pg.keyboard.press("F10")
     _nb_bereit(pg)
     erg["f10"] = feld_lesen(pg)[0]
-    check(f"N5 {nb_fall}: F10 → Diktat steht im Befund", NB_WORT in erg["f10"].lower() and erg["f10"] != geruest, erg["f10"][:300])
+    check(f"N5 {nb_fall}: F10 → Diktat steht im Befund", hat_diktat(erg["f10"]) and erg["f10"] != geruest, erg["f10"][:300])
     # 3) SpeechMike (simuliertes HID): Record → Stop (= Pause, Abschnitt eingearbeitet) → EOL (= Abgabe)
     check(f"N6a {nb_fall}: Reset → Gerüst", _nb_reset(pg, geruest))
     pg.evaluate("() => window.__smDruck('RECORD')")
@@ -484,7 +489,7 @@ def nb_aufnahme_lauf(pg, nb_fall, alt_fall, wav_s, tag="", vergleich=""):
     pg.wait_for_function("() => { const b = document.querySelector('.nb-aufnahme'); return b && /Pause/.test(b.textContent); }", timeout=15000)
     _nb_warten(pg)
     erg["sm"] = feld_lesen(pg)[0]
-    check(f"N7 {nb_fall}: SpeechMike Stop → Pause, Abschnitt eingearbeitet (ohne INS)", NB_WORT in erg["sm"].lower()
+    check(f"N7 {nb_fall}: SpeechMike Stop → Pause, Abschnitt eingearbeitet (ohne INS)", hat_diktat(erg["sm"])
           and erg["sm"] != geruest, erg["sm"][:300])
     pg.evaluate("() => window.__smDruck('EOL')")
     try:
