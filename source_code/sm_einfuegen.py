@@ -100,10 +100,18 @@ bedient (nie doppelt: Merker + Textprüfung wie bisher). Kurze Fenster, die vor 
 zeigten, sind „Fortsetzung … nichts zu tun“ statt „unklar“. Die rote Warnung „Senf-Rahmen steht noch drin“ kommt erst,
 wenn keine Fortsetzung folgt (sonst kam sie bei jedem Fensterwechsel). Ohne Beleg wie bisher „Diktatnummer unklar“, die
 Diagnose nennt dann „gleicher Prozess wie <Nr> (Grund)“.
+sm-diktatnummer-unklar-n3 (#699, Live 14.12.: kp 2×, rg 16× „unklar“, 0× Fortsetzung; 14× „Text anders“, 4× zweites Fenster
+derselben Kette ohne Kandidat; alle 18 dasselbe Diktat, die .srd der Vorgänger-Nummer entstand erst danach): Beleg gelockert –
+ganzer Text wörtlich ODER der Text ohne KaiScribe-Zeilen (Senf-Rahmen samt Inhalt, eingefügte Senf-/IB-Lab-Zeilen, Marken)
+wörtlich ODER davon ≥ FOLGE_ANTEIL der Wörter in gleicher Reihenfolge; Prozess, Kürzel, Startprozess-Sperre und FOLGE_S
+bleiben. Bei „Text anders“ nennt das Log nur Zahlen (Längen, gemeinsamer Anfang, Wort-Anteile, Rahmen alt/neu, Anfangsstück),
+nie Text; das Textfeld wird nach jedem Fehlbeleg neu gesucht. Ein „unklar“-Fenster im selben Prozess ohne Startprozess hält
+die Vorgänger-Sitzung als Kandidat fürs nächste Fenster (Beleg gegen IHREN Text); die Warnung kommt dabei wie bisher.
 Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
 test_sm_waechter_haenger.py (Teil 6: Frist, Herzschlag, Übergabe), test_sm_nummer_nachtrag.py (#699),
-test_sm_fortsetzung.py (sm-diktatnummer-unklar-n2)
+test_sm_fortsetzung.py (sm-diktatnummer-unklar-n2), test_sm_fortsetzung_n3.py
 """
+import bisect
 import json
 import os
 import re
@@ -154,6 +162,13 @@ FOLGE_START_VOR_S = 2.0     # irgendein CASSpeechMagic-Startprozess ab so lange 
 FOLGE_MIN_ZEICHEN = 40      # Text der vorigen Sitzung muss so viele Zeichen (ohne Leerraum) haben, sonst kein Beleg
 FOLGE_BELEG_S = 1.0         # Text-Beleg auf zwei Lesungen, die so weit auseinander liegen (Laden/Umschalten abwarten)
 FOLGE_ZEILE_MIN = 15        # Titel anders: mindestens eine von KaiScribe eingefügte Zeile dieser Länge muss im Text stehen
+# sm-diktatnummer-unklar-n3 (#699, Live 14.12.: 18× „unklar“, davon 14× „gleicher Prozess wie <Nr> (Text anders)“, 0×
+# Fortsetzung, alle 18 dieselbe Kette – die .srd der Vorgänger-Nummer entstand erst danach): der Beleg verlangte den GANZEN
+# Text wörtlich. Jetzt zusätzlich (gleicher Prozess, kein Startprozess, Zeitfenster bleiben): Text ohne KaiScribe-Zeilen
+# (Senf-Rahmen samt Inhalt, eingefügte Senf-/IB-Lab-Zeilen, Marken) wörtlich im neuen Fenster, oder davon mindestens
+# FOLGE_ANTEIL der Wörter in gleicher Reihenfolge (Erkennung ändert das Ende, Arzt korrigiert/diktiert weiter).
+FOLGE_ANTEIL = 0.9          # Anteil der Wörter (ohne KaiScribe-Zeilen) von alt, die in gleicher Reihenfolge in neu stehen
+FOLGE_KETTE_S = 600         # „unklar“-Fenster derselben Kette: so lange bleibt die Vorgänger-Sitzung Kandidat fürs nächste
 TEXT_LESEN_S = 1.0          # Fenstertext nachlesen (für „steht schon da“ und das Sicherheitsnetz)
 # kaiscribe-sm-einfuegen-wiederholen-n1 (Peter 24.11.2026, CASWS08/CASWS10): SpeechMagic lädt Text/Audio des (wieder)
 # geöffneten Diktats erst NACH dem Erscheinen des Fensters und überschreibt das Textfeld bzw. speichert ein zu frühes
@@ -783,6 +798,91 @@ def _norm_text(t):
     return str(t or "").replace("\r\n", "\n").replace("\r", "\n")
 
 
+def _flach(t):
+    return " ".join(_norm_text(t).split())
+
+
+def folge_eigen(text, eigene=()):
+    """sm-diktatnummer-unklar-n3: Text ohne alles, was KaiScribe eingefügt hat – Senf-Rahmen samt Inhalt, eingefügte
+    Senf-/IB-Lab-Zeilen (`eigene`), „[SENF]“-Marken – Leerraum normalisiert (= was der Arzt diktiert hat)."""
+    weg = {" ".join(str(z).replace(SENF_FOLGE, "").replace(MARKE_KURZ, "").split()) for z in eigene}
+    weg.discard("")
+    aus, im_rahmen = [], False
+    for z in _norm_text(text).split("\n"):
+        k = z.strip()
+        if k in RAHMEN_ZEILEN:
+            im_rahmen = k not in RAHMEN_ENDEN
+            continue
+        if im_rahmen:
+            continue
+        k = " ".join(k.replace(SENF_FOLGE, "").replace(MARKE_KURZ, "").split())
+        if k and k not in weg:
+            aus.append(k)
+    return " ".join(aus)
+
+
+def _in_folge(a, b):
+    """Wie viele Wörter von a stehen in gleicher Reihenfolge in b? (längste gemeinsame Teilfolge, Wortebene)"""
+    if not a or not b:
+        return 0
+    pos = {}
+    for i, w in enumerate(b):
+        pos.setdefault(w, []).append(i)
+    # Hunt-Szymanski: LCS über die Positionen in b (schnell auch bei langen Texten)
+    spitzen = []
+    for w in a:
+        for j in reversed(pos.get(w, ())):
+            k = bisect.bisect_left(spitzen, j)
+            if k == len(spitzen):
+                spitzen.append(j)
+            else:
+                spitzen[k] = j
+    return len(spitzen)
+
+
+def folge_mass(alt, neu, eigene=()):
+    """sm-diktatnummer-unklar-n3: Vergleich alt/neu NUR als Zahlen (nie Text im Log): Zeichen ohne Leerraum, gemeinsamer
+    Anfang (% von alt), Wörter von alt in neu (% ohne Reihenfolge), Abdeckung in Reihenfolge (% ganzer Text und ohne
+    KaiScribe-Zeilen), Senf-Rahmen alt/neu, neu = Anfangsstück von alt, alt = Anfangsstück von neu."""
+    fa, fn = _flach(alt), _flach(neu)
+    ea, en = folge_eigen(alt, eigene), folge_eigen(neu, eigene)
+    n = 0
+    for x, y in zip(fa, fn):
+        if x != y:
+            break
+        n += 1
+    wa, wn, wea, wen = fa.split(), fn.split(), ea.split(), en.split()
+    rest = {}
+    for w in wn:
+        rest[w] = rest.get(w, 0) + 1
+    drin = 0
+    for w in wa:
+        if rest.get(w):
+            rest[w] -= 1
+            drin += 1
+
+    def pz(x, y):
+        return round(100.0 * x / y) if y else 0
+    return {"alt": len(fa.replace(" ", "")), "neu": len(fn.replace(" ", "")),
+            "alt_eigen": len(ea.replace(" ", "")), "neu_eigen": len(en.replace(" ", "")),
+            "anfang": pz(n, len(fa)), "worte": pz(drin, len(wa)),
+            "folge": pz(_in_folge(wa, wn), len(wa)), "folge_eigen": pz(_in_folge(wea, wen), len(wea)),
+            "eigen_drin": bool(ea) and ea in en, "rahmen_alt": hat_senf(alt), "rahmen_neu": hat_senf(neu),
+            "neu_anfang_von_alt": bool(fn) and len(fn) < len(fa) and fa.startswith(fn),
+            "alt_anfang_von_neu": bool(fa) and len(fa) < len(fn) and fn.startswith(fa)}
+
+
+def folge_mass_text(m):
+    """Kurzform für das Log (nur Zahlen/ja-nein)."""
+    if not m:
+        return ""
+    jn = lambda b: "ja" if b else "nein"  # noqa: E731
+    return (f"alt {m['alt']}/neu {m['neu']} Zeichen, ohne KaiScribe-Zeilen {m['alt_eigen']}/{m['neu_eigen']}, "
+            f"Anfang gleich {m['anfang']} %, Wörter {m['worte']} %, in Reihenfolge {m['folge']} % "
+            f"(ohne KaiScribe-Zeilen {m['folge_eigen']} %), Rahmen alt {jn(m['rahmen_alt'])}/neu {jn(m['rahmen_neu'])}, "
+            f"neu = Anfang von alt {jn(m['neu_anfang_von_alt'])}, alt = Anfang von neu {jn(m['alt_anfang_von_neu'])}")
+
+
 class Haenger(Exception):
     """sm-waechter-haenger-n1: ein Einfüge-Aufruf ist nach EINFUEGEN_FRIST_S nicht zurück (Arbeits-Thread hängt weiter)."""
 
@@ -826,6 +926,7 @@ class Waechter:
         # {s, t, hwnd, pid, titel, text, warnung, senf_offen}; die Warnung „Rahmen steht noch drin“ wartet hier
         self.zu = []
         self.fortsetzung_n = 0
+        self.start_zuletzt = -1e18     # sm-diktatnummer-unklar-n3: Entstehung des jüngsten seit dem Start erfassten Prozesses
         self._starts_sperre = threading.Lock()   # #699: Startwache läuft in einem eigenen Thread
 
     # sm-waechter-haenger-n1: jeder Einfüge-Aufruf mit harter Frist
@@ -970,6 +1071,8 @@ class Waechter:
                         continue
                 info = self.api.prozess_info(pid)
                 if info and info[0] is not None:
+                    if alt is None:
+                        self.start_zuletzt = max(self.start_zuletzt, info[0])
                     self.starts[pid] = (info[0], kommandozeile(info[1]))
             return lebend
 
@@ -1139,9 +1242,10 @@ class Waechter:
 
     # ── sm-diktatnummer-unklar-n2: Fortsetzung desselben Diktats im neuen Fenster ──
     def _start_seit(self, ab):
-        """Irgendein CASSpeechMagic-Prozess (auch ohne lesbare Befehlszeile) seit `ab` entstanden? → CAS öffnet etwas."""
+        """Irgendein CASSpeechMagic-Prozess (auch ohne lesbare Befehlszeile) seit `ab` entstanden? → CAS öffnet etwas.
+        sm-diktatnummer-unklar-n3: auch nach dem Aufräumen von self.starts (Kette länger als 2 min) über start_zuletzt."""
         with self._starts_sperre:
-            return any(erst >= ab for erst, _p in self.starts.values())
+            return self.start_zuletzt >= ab or any(erst >= ab for erst, _p in self.starts.values())
 
     def _folge_kandidat(self, u):
         """Eben beendete Sitzung, deren Fortsetzung dieses Fenster sein kann (gleiches Kürzel, gleicher Prozess, Ende
@@ -1152,16 +1256,30 @@ class Waechter:
                 and e["pid"] == u["pid"] and abs(e["t"] - u["t"]) <= FOLGE_S + 1e-6]
         return max(kand, key=lambda e: e["t"]) if kand else None
 
-    def _folge_beleg(self, e, titel, text):
-        """Steht der ganze Text der vorigen Sitzung im neuen Fenster? → (True | False | None, Grund). None = kein Beleg
-        möglich (vorher zu wenig Text / Text nicht lesbar). Bei anderem Titel zusätzlich eine KaiScribe-Zeile."""
-        fp = " ".join(_norm_text(e["text"]).split())
+    def _folge_beleg(self, e, titel, text, mass=None):
+        """Steht der Text der vorigen Sitzung im neuen Fenster? → (True | False | None, Grund). None = kein Beleg
+        möglich (vorher zu wenig Text / Text nicht lesbar). Bei anderem Titel zusätzlich eine KaiScribe-Zeile.
+        sm-diktatnummer-unklar-n3: Beleg = ganzer Text wörtlich, ODER der Text ohne KaiScribe-Zeilen wörtlich, ODER davon
+        ≥ FOLGE_ANTEIL der Wörter in gleicher Reihenfolge (mindestens FOLGE_MIN_ZEICHEN ohne KaiScribe-Zeilen). Der Weg
+        („wie“) und bei „Text anders“ die Zahlen (folge_mass) kommen in `mass` (dict) zurück – nie Text."""
+        mass = {} if mass is None else mass
+        fp = _flach(e["text"])
         if len(fp.replace(" ", "")) < FOLGE_MIN_ZEICHEN:
             return None, "Text vorher zu kurz"
         if text is None:
             return None, "Text nicht lesbar"
-        if fp not in " ".join(_norm_text(text).split()):
-            return False, "Text anders"
+        if fp in _flach(text):
+            mass["wie"] = "ganzer Text wieder da"
+        else:
+            eigene = e["s"].eigene | e["s"].senf_bekannt
+            m = folge_mass(e["text"], text, eigene)
+            if m["alt_eigen"] >= FOLGE_MIN_ZEICHEN and m["eigen_drin"]:
+                mass["wie"] = "Text ohne KaiScribe-Zeilen wieder da"
+            elif m["alt_eigen"] >= FOLGE_MIN_ZEICHEN and m["folge_eigen"] >= 100 * FOLGE_ANTEIL:
+                mass["wie"] = f"Text zu {m['folge_eigen']} % wieder da"
+            else:
+                mass["m"] = m
+                return False, "Text anders"
         if titel != e["titel"]:
             eigene = [" ".join(str(z).replace(SENF_FOLGE, "").split()) for z in (e["s"].eigene | e["s"].senf_bekannt)
                       if not ist_rahmen(z)]
@@ -1178,17 +1296,21 @@ class Waechter:
             return False
         if u.get("folge") is not e:
             u["folge"], u["belege"] = e, []
-        if self._start_seit(min(e["t"], u["t"]) - FOLGE_START_VOR_S):
+        if self._start_seit(min(e["t"], e.get("kette_t", e["t"]), u["t"]) - FOLGE_START_VOR_S):
             u["folge_grund"], u["belege"] = "Startprozess dazwischen", []
             return False
         if u.get("edit") is None:
             u["edit"] = self.api.textfeld(hwnd)
         t = self.api.text(u["edit"]) if u["edit"] is not None else None
-        ok, grund = self._folge_beleg(e, u["titel"], t)
+        mass = {}
+        ok, grund = self._folge_beleg(e, u["titel"], t, mass)
         if not ok:
-            u["folge_grund"], u["belege"] = grund, []
+            u["folge_grund"], u["belege"], u["folge_mass"] = grund, [], mass.get("m")
+            # sm-diktatnummer-unklar-n3: Textfeld beim nächsten Takt neu suchen (beim ersten Takt war vielleicht ein
+            # anderes RichEdit-Kind das größte – das Fenster baut sich noch auf)
+            u["edit"] = None
             return False
-        u["folge_grund"] = ""
+        u["folge_grund"], u["folge_mass"], u["folge_wie"] = "", None, mass.get("wie", "")
         u["belege"].append(jetzt)
         if jetzt - u["belege"][0] < FOLGE_BELEG_S - 1e-6 or jetzt - u["t"] < FOLGE_BELEG_S - 1e-6:
             return False
@@ -1221,14 +1343,18 @@ class Waechter:
         self.sitzungen[hwnd] = s
         self.fortsetzung_n += 1
         self.log(f"[SM] {s.nr}: SpeechMagic-Diktat ({s.benutzer}) erkannt – Fortsetzung desselben Diktats ({wie}, "
-                 f"gleicher Prozess, ganzer Text wieder da, {abstand:+.1f} s zum Schließen, kein Startprozess)"
+                 f"gleicher Prozess, {u.get('folge_wie') or 'ganzer Text wieder da'}, {abstand:+.1f} s zum Schließen, "
+                 f"kein Startprozess)"
                  + (", Warnung „Rahmen steht noch drin“ entfällt" if e.get("warnung") else ""))
 
     def _folge_diagnose(self, u):
         e = u.get("folge")
         if e is None:
             return ""
-        return f"; gleicher Prozess wie {e['s'].nr} ({u.get('folge_grund') or 'Beleg unvollständig'})"
+        grund = u.get("folge_grund") or "Beleg unvollständig"
+        if grund == "Text anders" and u.get("folge_mass"):
+            grund += ": " + folge_mass_text(u["folge_mass"])      # sm-diktatnummer-unklar-n3: nur Zahlen
+        return f"; gleicher Prozess wie {e['s'].nr} ({grund})"
 
     def _zu_aufraeumen(self, jetzt, alle=False):
         """Beendete Sitzungen ohne Fortsetzung verwerfen; eine wartende Warnung „Rahmen steht noch drin“ jetzt zeigen."""
@@ -1236,7 +1362,18 @@ class Waechter:
             if not alle:
                 if jetzt - e["t"] <= FOLGE_S + 1e-6:
                     continue
-                if any(u.get("folge") is e and not u.get("gemeldet") for u in self.unklar.values()):
+                haengt = [u for u in self.unklar.values() if u.get("folge") is e]
+                if any(not u.get("gemeldet") for u in haengt):
+                    continue
+                if haengt and jetzt - e.get("kette_t", e["t"]) <= FOLGE_KETTE_S:
+                    # sm-diktatnummer-unklar-n3: „unklar“-Fenster derselben Kette noch offen → die Sitzung bleibt
+                    # Kandidat für das NÄCHSTE Fenster (Beleg weiter gegen ihren Text); die Warnung kommt aber jetzt
+                    if e.get("warnung") and not e.get("weiter"):
+                        w, e["warnung"] = e["warnung"], None
+                        try:
+                            self.warnen(*w)
+                        except Exception:
+                            pass
                     continue
             self.zu.remove(e)
             if e.get("warnung") and not e.get("weiter"):
@@ -1328,13 +1465,22 @@ class Waechter:
                     self.log(f"[SM] SpeechMagic-Fenster ({u['benutzer']}) nach {self.jetzt() - u['t']:.0f} s wieder zu – "
                              f"Fortsetzung von {e['s'].nr} (gleicher Prozess, ganzer Text da), nichts zu tun")
                     return
+                kette = (e is not None and e in self.zu and not e.get("weiter") and u.get("pid") == e["pid"]
+                         and u.get("folge_grund") != "Startprozess dazwischen"
+                         and not self._start_seit(min(e["t"], e.get("kette_t", e["t"])) - FOLGE_START_VOR_S))
+                if kette:
+                    # sm-diktatnummer-unklar-n3 (14.12.: 4× zweites Fenster ~60 s nach dem ersten „unklar“, ohne
+                    # Kandidat): das „unklar“-Fenster war im selben Prozess ohne Startprozess → die Vorgänger-Sitzung
+                    # bleibt Kandidat fürs nächste Fenster (Beleg gegen IHREN Text, nie gegen den des „unklar“-Fensters)
+                    e["t"], e["hwnd"] = self.jetzt(), hwnd
                 if not u.get("gemeldet"):
                     # #699: vor Ablauf der Nachfrist zu (z. B. Zwischenfenster beim Schließen) → wie bisher eine Zeile
                     self.log(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt "
                              f"({self._diagnose(u['benutzer'], u['t'])}{self._folge_diagnose(u)})")
                 # sm-waechter-haenger-n1: kurz (≈ 1 s) = Zwischenfenster beim Schließen; lang = echtes Diktat ohne Nummer
                 self.log(f"[SM] SpeechMagic-Fenster ({u['benutzer']}) ohne Diktatnummer wieder zu nach "
-                         f"{self.jetzt() - u['t']:.0f} s")
+                         f"{self.jetzt() - u['t']:.0f} s"
+                         + (f" – {e['s'].nr} bleibt Kandidat fürs nächste Fenster (gleicher Prozess)" if kette else ""))
             return
         if s.kontrolle is not None and neue_zeilen(s.kontrolle[1], s.text):
             # vor der Nachkontrolle zu und die Zeilen fehlen in der letzten Lesung → nicht als eingefügt merken
@@ -1343,7 +1489,7 @@ class Waechter:
         s.kontrolle = None
         # sm-diktatnummer-unklar-n2: Kandidat für eine Fortsetzung im neuen Fenster (gleicher Prozess, Text-Beleg)
         e = {"s": s, "t": self.jetzt(), "hwnd": hwnd, "pid": s.pid, "titel": s.titel, "text": s.text,
-             "warnung": None, "senf_offen": False}
+             "warnung": None, "senf_offen": False, "kette_t": self.jetzt()}
         self.zu.append(e)
         if hat_senf(s.text):
             self.log(f"[SM] {s.nr}: Diktat geschlossen, [SENF]-Marke steht noch drin – Warnung")

@@ -255,8 +255,8 @@ w, api, uhr, logs, warn, box = neu()
 diktat1(w, api, uhr)
 wechsel(api, 100, 101, titel=T1, text=TEXT2)
 takte(w, uhr, 30)
-check("6a. Text anders (anderes Dokument) → „unklar“ mit „gleicher Prozess wie <Nr> (Text anders)“, nichts eingefügt",
-      any("Diktatnummer unklar" in l and f"gleicher Prozess wie {NR1} (Text anders)" in l for l in logs)
+check("6a. Text anders (anderes Dokument) → „unklar“ mit „gleicher Prozess wie <Nr> (Text anders: <Zahlen>)“, nichts eingefügt",
+      any("Diktatnummer unklar" in l and f"gleicher Prozess wie {NR1} (Text anders: " in l for l in logs)
       and len(api.einfuege) == 1 and w.fortsetzung_n == 0, logs)
 check("… Warnung (Rahmen stand beim Schließen von Nr 1) kommt trotzdem, genau einmal", warn == [NR1], warn)
 
