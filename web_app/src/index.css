@@ -515,6 +515,9 @@ html.kp-modus body { color: #1F2328; }
 .nb-menue button { text-align: left; background: transparent; border: 0; color: var(--text); padding: 8px 10px; border-radius: 8px; cursor: pointer; font: inherit; }
 .nb-menue button:hover { background: rgba(255, 255, 255, .08); }
 .nb-status { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 4px 14px; font-size: 13px; border-bottom: 1px solid var(--line); }
+/* kaiscribe-nb-aufnahme-fehlt-n1: Aufnahme-Knopf + SpeechMike in der Statuszeile (Diktatfenster ist im NB-Modus aus) */
+.nb-status .nb-aufnahme { height: 32px; padding: 0 12px; margin-right: 0; font-size: 13px; flex: 0 0 auto; }
+.nb-sm { color: var(--ok); display: inline-flex; gap: 4px; align-items: center; }
 .nb-zustand { font-weight: 700; color: var(--ok); }
 .nb-zustand.laeuft { color: #f0b429; }
 .nb-zustand.auf { color: #ff6b6b; }

@@ -330,6 +330,176 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
     return aus
 
 
+# ── kaiscribe-nb-aufnahme-fehlt-n1 (Georg 14.12.2026: „Es lässt sich nichts diktieren. Der Button fehlt auch mit Aufnahme
+# starten.“) – Aufnahme im Nur-Befund-Modus: Knopf sichtbar, Knopf/F10/SpeechMike (simuliertes HID) → Abschnitt eingearbeitet ──
+NB_TESTDIKTAT = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
+NB_WORT = "femoropatellararthrose"
+
+# SpeechMike-Attrappe: navigator.hid mit einem Gerät 0911:0C1D (Tastenbericht 0x80, Bits wie speechmike.ts TASTEN);
+# window.__smDruck('RECORD'|'STOP'|'EOL'|'INS') = Taste drücken + nach 120 ms loslassen (wie das echte Gerät).
+HID_ATTRAPPE = """(() => {
+  const dev = new EventTarget();
+  Object.assign(dev, { vendorId: 0x0911, productId: 0x0c1d, productName: 'SpeechMike (Attrappe)', opened: false,
+    collections: [{ usagePage: 0xffa0, usage: 1 }], open: async () => { dev.opened = true; }, close: async () => { dev.opened = false; },
+    sendReport: async () => {} });
+  const hid = new EventTarget();
+  hid.getDevices = async () => [dev]; hid.requestDevice = async () => [dev];
+  Object.defineProperty(Navigator.prototype, 'hid', { get() { return hid; }, configurable: true });
+  const sende = (m) => { const d = new Uint8Array(9); d[0] = 0x80; d[7] = m & 255; d[8] = m >> 8;
+    const e = new Event('inputreport'); e.reportId = 0; e.data = new DataView(d.buffer); dev.dispatchEvent(e); };
+  const BIT = { RECORD: 1 << 8, STOP: 1 << 9, EOL: 1 << 13, INS: 1 << 14, F1: 1 << 1 };
+  window.__smDruck = (n) => { sende(BIT[n]); setTimeout(() => sende(0), 120); };
+})();"""
+
+
+def testdiktat_wav(ziel):
+    """Synthetisches Testdiktat (macOS-Stimme Anna, 16 kHz) – keine Patientendaten. → (Pfad, Sekunden)."""
+    aiff = pathlib.Path(ziel).with_suffix(".aiff")
+    subprocess.run(["say", "-v", "Anna", "-r", "165", "-o", str(aiff), NB_TESTDIKTAT], check=True, timeout=60)
+    subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@16000", "-c", "1", str(aiff), str(ziel)], check=True, timeout=60)
+    aiff.unlink()
+    return str(ziel), wav_sekunden(ziel)
+
+
+def wav_sekunden(p):
+    import wave
+    with wave.open(str(p)) as w:
+        return w.getnframes() / float(w.getframerate())
+
+
+def _fall_oeffnen(pg, rh):
+    pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
+    pg.wait_for_function("id => { const k = document.querySelector('.uebung-karte strong');"
+                         " return !!k && k.textContent.trim() === id; }", arg=rh, timeout=20000)
+    time.sleep(1.5)
+
+
+def _nb_reset(pg, geruest):
+    pg.click(".nb-knopf[aria-label='Weitere']")
+    pg.click(".nb-menue button:has-text('Reset')")
+    for _ in range(40):
+        time.sleep(0.25)
+        if feld_lesen(pg)[0] == geruest:
+            return True
+    return False
+
+
+def _nb_bereit(pg):
+    """Aufnahme zu (Knopf „Aufnahme starten“ wieder da) und alles eingearbeitet."""
+    pg.wait_for_selector(".nb-aufnahme:not(.is-recording)", timeout=60000)
+    _nb_warten(pg)
+
+
+def nb_aufnahme_lauf(pg, nb_fall, alt_fall, wav_s, tag="", vergleich=""):
+    """Georgs Fall: RH57 (Nur Befund) → Aufnahme-Knopf sichtbar → Aufnahme (Testdiktat) → Befundfeld enthält das Diktat,
+    wörtlich gleich wie derselbe Satz getippt; F10 ebenso; SpeechMike record → stop (Pause = eingearbeitet) → EOL = Abgabe.
+    Regression alt_fall (z. B. RH56 Mammo, alte Ansicht): Diktatfenster + Aufnahme-Knopf da, F10 → Befund.
+    vergleich = Text, den die Spracherkennung liefert (lokal abgefangen = NB_TESTDIKTAT); echte STT: der erkannte Text
+    (links zeigt das Diktatfeld Live-Vorschau + Endtext, daher nur, wenn er eindeutig ist)."""
+    sprech = wav_s + 2.5
+    if tag:
+        pg.select_option("select[aria-label='Übungstag']", tag)
+    pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+    beleg = {}
+    if alt_fall:                                   # Regression: alte Ansicht diktierbar wie bisher
+        _fall_oeffnen(pg, alt_fall)
+        nb = pg.locator(".nb-status").count()
+        knopf = pg.locator(".panel-foot button.btn-record")
+        check(f"R1 {alt_fall}: alte Ansicht (kein Nur Befund), Diktatfenster + „Aufnahme starten“ sichtbar",
+              nb == 0 and knopf.is_visible() and "Aufnahme starten" in knopf.inner_text(), (nb, knopf.count()))
+        pg.keyboard.press("F10")
+        pg.wait_for_selector(".panel-foot button.is-recording", timeout=15000)
+        time.sleep(sprech)
+        pg.keyboard.press("F10")
+        try:
+            pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));"
+                                 " return b && !b.disabled; }", timeout=180000)
+            ok = True
+        except Exception:  # noqa: BLE001
+            ok = False
+        txt = feld_lesen(pg)[0]
+        diktat = pg.locator("textarea.editor").first.input_value()
+        check(f"R2 {alt_fall}: F10 → Diktat erkannt + Befund im Feld (alte Ansicht)", ok and bool(txt.strip())
+              and NB_WORT in diktat.lower(), diktat[:160])
+        beleg["alt"] = {"fall": alt_fall, "diktat": diktat, "befundfeld": txt}
+        pg.screenshot(path=str(SHOTS / f"nb_aufnahme_alt_{alt_fall}.png"), full_page=True)
+        pg.keyboard.press("F9")
+        time.sleep(0.8)
+    _fall_oeffnen(pg, nb_fall)
+    pg.wait_for_selector(".nb-status", timeout=15000)
+    _nb_warten(pg)
+    geruest = feld_lesen(pg)[0]
+    knopf = pg.locator(".nb-aufnahme")
+    check(f"N1 {nb_fall}: Nur Befund – Aufnahme-Knopf sichtbar (Statuszeile über dem Befund)",
+          knopf.count() == 1 and knopf.is_visible() and "Aufnahme starten" in knopf.inner_text() and knopf.is_enabled(),
+          knopf.count())
+    check(f"N1b {nb_fall}: Diktatfenster ausgeblendet (Nur Befund)", pg.locator("section.nb-versteckt").count() == 1)
+    sm = pg.locator(".nb-sm, .nb-sm-verbinden")
+    check(f"N1c {nb_fall}: SpeechMike-Status in der Statuszeile", sm.count() == 1 and sm.first.is_visible(),
+          sm.all_inner_texts() if sm.count() else None)
+    pg.screenshot(path=str(SHOTS / f"nb_aufnahme_{nb_fall}_offen.png"), full_page=True)
+    erg = {}
+    # 1) Knopf
+    links = "section.nb-versteckt textarea.editor"       # Diktat links (ausgeblendet) – nur den NEUEN Teil vergleichen
+    vor = pg.locator(links).input_value()
+    knopf.click()
+    pg.wait_for_selector(".nb-aufnahme.is-recording", timeout=15000)
+    rot = pg.locator(".nb-aufnahme.is-recording").inner_text()
+    check(f"N2 {nb_fall}: Knopf → Aufnahme läuft (rot)", "Aufnahme läuft" in rot and pg.locator(".nb-zustand.auf").count() == 1, rot)
+    pg.screenshot(path=str(SHOTS / f"nb_aufnahme_{nb_fall}_laeuft.png"), full_page=True)
+    time.sleep(sprech)
+    pg.click(".nb-aufnahme.is-recording")
+    _nb_bereit(pg)
+    erg["knopf"] = feld_lesen(pg)[0]
+    diktat = pg.locator(links).input_value()
+    diktat = diktat[len(vor):] if diktat.startswith(vor) else diktat
+    check(f"N3 {nb_fall}: Knopf-Diktat steht im Befund (Gerüst ergänzt, nicht ersetzt)", NB_WORT in erg["knopf"].lower()
+          and erg["knopf"] != geruest and erg["knopf"].split("\n")[0] == geruest.split("\n")[0], erg["knopf"][:300])
+    pg.screenshot(path=str(SHOTS / f"nb_aufnahme_{nb_fall}_knopf.png"), full_page=True)
+    # wörtlich: derselbe erkannte Satz getippt ergibt dasselbe Befundfeld (ein Weg für Sprache und Tippen)
+    if vergleich:
+        check(f"N3b {nb_fall}: Reset → Gerüst", _nb_reset(pg, geruest))
+        pg.fill(".nb-tippen", vergleich)
+        pg.press(".nb-tippen", "Enter")
+        _nb_warten(pg)
+        getippt = feld_lesen(pg)[0]
+        check(f"N4 {nb_fall}: Befundfeld nach Aufnahme wörtlich = derselbe Text getippt", getippt == erg["knopf"],
+              "\n--- AUFNAHME ---\n" + erg["knopf"] + "\n--- GETIPPT ---\n" + getippt)
+    # 2) F10
+    check(f"N5a {nb_fall}: Reset → Gerüst", _nb_reset(pg, geruest))
+    pg.keyboard.press("F10")
+    pg.wait_for_selector(".nb-aufnahme.is-recording", timeout=15000)
+    time.sleep(sprech)
+    pg.keyboard.press("F10")
+    _nb_bereit(pg)
+    erg["f10"] = feld_lesen(pg)[0]
+    check(f"N5 {nb_fall}: F10 → Diktat steht im Befund", NB_WORT in erg["f10"].lower() and erg["f10"] != geruest, erg["f10"][:300])
+    # 3) SpeechMike (simuliertes HID): Record → Stop (= Pause, Abschnitt eingearbeitet) → EOL (= Abgabe)
+    check(f"N6a {nb_fall}: Reset → Gerüst", _nb_reset(pg, geruest))
+    pg.evaluate("() => window.__smDruck('RECORD')")
+    pg.wait_for_selector(".nb-aufnahme.is-recording", timeout=15000)
+    check(f"N6 {nb_fall}: SpeechMike Record → Aufnahme läuft", True)
+    time.sleep(sprech)
+    pg.evaluate("() => window.__smDruck('STOP')")
+    pg.wait_for_function("() => { const b = document.querySelector('.nb-aufnahme'); return b && /Pause/.test(b.textContent); }", timeout=15000)
+    _nb_warten(pg)
+    erg["sm"] = feld_lesen(pg)[0]
+    check(f"N7 {nb_fall}: SpeechMike Stop → Pause, Abschnitt eingearbeitet (ohne INS)", NB_WORT in erg["sm"].lower()
+          and erg["sm"] != geruest, erg["sm"][:300])
+    pg.evaluate("() => window.__smDruck('EOL')")
+    try:
+        pg.wait_for_function("() => /Übung abgelegt/.test(document.body.innerText)", timeout=60000)
+        abg = True
+    except Exception:  # noqa: BLE001
+        abg = False
+    check(f"N8 {nb_fall}: SpeechMike EOL → Aufnahme zu + abgegeben", abg)
+    pg.screenshot(path=str(SHOTS / f"nb_aufnahme_{nb_fall}_eol.png"), full_page=True)
+    beleg["nb"] = {"fall": nb_fall, "diktat": diktat, "befundfeld_knopf": erg["knopf"], "befundfeld_f10": erg["f10"],
+                   "befundfeld_speechmike": erg["sm"], "abgegeben": abg}
+    print("NB_AUFNAHME_BELEG>>>\n" + json.dumps(beleg, ensure_ascii=False, indent=1) + "\n<<<NB_AUFNAHME_BELEG")
+    return beleg
+
+
 def oeffnen_lesen(pg, tag, fall, datei):
     """Echte Übung (VM): einen Fall öffnen und das Befundfeld beim Öffnen wörtlich ausgeben (Beleg für Georgs Fälle)."""
     pg.select_option("select[aria-label='Übungstag']", tag)
@@ -407,11 +577,30 @@ def main():
     ap.add_argument("--soll-fall", default="", help="nur dieser Soll-Fall")
     ap.add_argument("--oeffnen", default="", help="echte Übung: TAG:FALL öffnen, Befundfeld beim Öffnen ausgeben (z. B. 20261209:RH57)")
     ap.add_argument("--oeffnen-json", default="")
+    ap.add_argument("--nb-aufnahme", action="store_true", help="Aufnahme im Nur-Befund-Modus (Knopf/F10/SpeechMike-HID); lokal "
+                    "(Soll-Basis, STT abgefangen) oder mit --url + --tag + --nb-fall/--alt-fall gegen die echte Übung (echte STT)")
+    ap.add_argument("--nb-fall", default="", help="Nur-Befund-Fall (echte Übung, z. B. RH57)")
+    ap.add_argument("--alt-fall", default="", help="Regressionsfall alte Ansicht (echte Übung, z. B. RH56)")
+    ap.add_argument("--beleg-json", default="", help="Befundfelder der Nur-Befund-Aufnahme als JSON")
     a = ap.parse_args()
     td = tempfile.mkdtemp(prefix="uebung_e2e_", dir=str(SHOTS))
     srv = ablage = None
     ids = {}
-    if a.soll:
+    nb_lokal = a.nb_aufnahme and not a.url
+    if a.nb_aufnahme and not a.live:
+        a.live, _s = testdiktat_wav(pathlib.Path(td) / "nb_testdiktat.wav")
+    if nb_lokal:
+        srv, url, ids = soll_aufbauen(td)
+        url += "&nurbefund=1"
+        a.kuerzel = "rg"
+        key, kennwort = falscher_schluessel(), "probe-rg"
+        import soll_faelle as S
+        a.tag = S.SOLL_TAG
+        a.nb_fall = a.nb_fall or ids["NB-LIVE"]
+        prog = json.loads((pathlib.Path(td) / "basis" / "daten" / S.SOLL_TAG / "geruest" / "prog.json").read_text(encoding="utf-8"))
+        a.alt_fall = a.alt_fall or next(fid for fid, e in sorted(prog["faelle"].items(), key=lambda x: int(x[0][2:]))
+                                        if not (e.get("rg") or {}).get("normal"))
+    elif a.soll:
         srv, url, ids = soll_aufbauen(td)
         url += "&nurbefund=0"     # klassische Soll-Fälle ohne Nur Befund; NB-Fälle danach mit nurbefund=1
         a.kuerzel = "rg"
@@ -440,7 +629,13 @@ def main():
                       user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like "
                                  "Gecko) Version/18.0 Mobile/15E148 Safari/604.1") if a.handy else dict(viewport={"width": 1500, "height": 900})
         ctx = b.new_context(**geraet, accept_downloads=True, permissions=["clipboard-read", "clipboard-write", "microphone"])
-        if a.soll:
+        if a.nb_aufnahme:
+            ctx.add_init_script(HID_ATTRAPPE)
+        if nb_lokal:   # Modell = Soll-Attrappe, STT = das Testdiktat (ohne Geld); echte STT nur mit --url + PRAXIS_KEY
+            soll_abfangen(ctx)
+            ctx.route("https://eu-speech.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                      body=json.dumps({"results": [{"alternatives": [{"transcript": NB_TESTDIKTAT}]}]})))
+        elif a.soll:
             soll_abfangen(ctx)
         elif a.probe:
             abfangen(ctx)
@@ -519,6 +714,18 @@ def main():
             print("VORIGE_WAHL:", vorher_on)
             pg.wait_for_selector(".uebung-balken", timeout=20000)
             print("VERSIONSKNOPF_NEU:", pg.locator("#uv-knopf").inner_text())
+        if a.nb_aufnahme:
+            beleg = nb_aufnahme_lauf(pg, a.nb_fall, a.alt_fall, wav_sekunden(a.live), a.tag, NB_TESTDIKTAT if nb_lokal else "")
+            if a.beleg_json:
+                pathlib.Path(a.beleg_json).write_text(json.dumps(beleg, ensure_ascii=False, indent=1), encoding="utf-8")
+            check("9 keine Anfrage an fremde Ziele", not fremd, fremd[:5])
+            if a.version and not a.version_bleibt and vorige["art"]:
+                version_waehlen(vorige["art"].splitlines()[0].lstrip("● ").strip())
+            b.close()
+            if srv:
+                srv.shutdown()
+            print(f"\nFEHLER: {fails}")
+            sys.exit(1 if fails else 0)
         if a.soll or a.oeffnen:
             if a.soll:
                 def nb_seite():   # Nur-Befund-Fälle: Seite mit Nur Befund (rg) neu laden + anmelden

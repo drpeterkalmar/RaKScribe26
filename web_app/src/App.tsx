@@ -1591,8 +1591,10 @@ export default function App() {
       .finally(() => { nbOffenSetzen(nbOffenRef.current - 1); nbFertigPruefen(); });
   };
   /** §3: vorgemerkte EOL ausführen, sobald alles eingearbeitet ist (rote Zeilen blockieren nicht). */
-  const nbFertigPruefen = () => {
-    const auf = statusRef.current === 'recording' || statusRef.current === 'paused';
+  // zu = Aufnahme ist gerade geschlossen worden (statusRef zieht erst beim nächsten Zeichnen nach) – kaiscribe-nb-aufnahme-fehlt-n1:
+  // SpeechMike Stop (= Pause) → EOL hing sonst für immer (kein offener Abschnitt mehr, der später noch einmal prüft)
+  const nbFertigPruefen = (zu = false) => {
+    const auf = !zu && (statusRef.current === 'recording' || statusRef.current === 'paused');
     if (!auf && nbEolRef.current.eingearbeitet(nbOffenRef.current)) { setNbEolVor(false); void nbAbgeben(); }
     else if (!nbOffenRef.current && !auf) setStatusText(s0 => (s0.startsWith('⟳') ? '✓ fertig' : s0));
   };
@@ -1676,7 +1678,7 @@ export default function App() {
     if (fertig) {
       nbAufnahmeRef.current = false;
       setStatus('ready');
-      if (!nbOffenRef.current) nbFertigPruefen();
+      if (!nbOffenRef.current) nbFertigPruefen(true);
     } else setStatusText(nbStatus({ aufnahme: true, pause: true, offen: nbOffenRef.current, eolVorgemerkt: nbEolRef.current.vorgemerkt }));
   };
   /** Neuer Fall: Ereignisse leeren, gemerktes Ziel, Grau-Marken des Gerüsts. */
@@ -2271,6 +2273,22 @@ export default function App() {
           </div>
           {nbAn && (
             <div className="nb-status" role="status" aria-live="polite">
+              {/* kaiscribe-nb-aufnahme-fehlt-n1 (Georg 14.12.): das Diktatfenster ist im NB-Modus aus → Aufnahme-Knopf HIER */}
+              {status === 'recording' || status === 'paused' ? (
+                <button onClick={() => void stopRecording()} className="btn btn-sm btn-record is-recording nb-aufnahme"
+                  title="Aufnahme beenden – der Rest wird eingearbeitet (F10)">
+                  {status === 'paused' ? <CirclePause size={15} /> : <MicOff size={15} />} {status === 'paused' ? 'Pause – stoppen' : 'Aufnahme läuft – stoppen'} <kbd>F10</kbd>
+                </button>
+              ) : (
+                <button onMouseDown={einfuegeZielMerken} onClick={() => void startRecording()} disabled={status === 'processing' || !keysReady || !ueFall}
+                  className="btn btn-sm btn-record nb-aufnahme" title="Aufnahme starten – jede Pause/jedes Stopp wird automatisch eingearbeitet (F10, SpeechMike Record)">
+                  <Mic size={15} /> Aufnahme starten <kbd>F10</kbd>
+                </button>
+              )}
+              {hidVerfuegbar && smAn && (smVerbunden
+                ? <span className="nb-sm" title={smVerbunden}><Headset size={14} /> SpeechMike verbunden</span>
+                : <button className="btn btn-ghost btn-sm nb-sm-verbinden" onClick={() => void smRef.current?.verbinden()}
+                    title="SpeechMike mit dem Browser verbinden (einmal erlauben)"><Headset size={14} /> SpeechMike verbinden</button>)}
               <span className={`nb-zustand ${nbOffen > 0 || nbEolVor ? 'laeuft' : status === 'recording' ? 'auf' : ''}`}>
                 {nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen, eolVorgemerkt: nbEolVor })}
               </span>
