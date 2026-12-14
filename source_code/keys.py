@@ -97,6 +97,26 @@ def load_anthropic_key(base_dir, user_key_path):
     return ""
 
 
+T1_FELD = "transcribe1"           # kaiscribe-transcribe1-umstellung-n1: eigenes Dienstkonto (nur Vertex-AI-Nutzer)
+T1_VERBOTEN = ("rakscribe-test",)  # Patientenaudio nie ins Testprojekt
+
+
+def load_t1_key(base_dir, user_key_path):
+    """kaiscribe-transcribe1-umstellung-n1: Dienstkonto für Transcribe 1 (Feld "transcribe1" = SA-JSON im selben
+    Praxis-Schlüssel wie der STT-Schlüssel – keine zusätzliche Schlüsseldatei). Fehlt es, gehört es zum Testprojekt oder
+    ist es unvollständig → None (die EXE bleibt dann bei chirp_3)."""
+    p = praxis_key_path(base_dir, user_key_path)
+    try:
+        if p:
+            sa = json.loads(read_text_robust(p)).get(T1_FELD)
+            if (isinstance(sa, dict) and sa.get("private_key") and sa.get("client_email")
+                    and str(sa.get("project_id", "")).strip() not in T1_VERBOTEN):
+                return sa
+    except Exception:
+        pass
+    return None
+
+
 def ist_praxis_schluessel(data):
     """Prüfung beim Laden per Menü: kombinierter Schlüssel (Gemini + STT mit private_key)?"""
     return bool(str(data.get("vertex_api_key", "")).strip() and isinstance(data.get("stt"), dict)
