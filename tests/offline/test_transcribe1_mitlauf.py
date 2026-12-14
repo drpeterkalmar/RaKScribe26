@@ -70,7 +70,7 @@ def test_summe_tabelle_empfehlung():
     assert W.empfehlung([f1] * 30)[0] == "umstellen (mit Fachwortliste)"
     schlecht = json.loads(json.dumps(f1))
     schlecht["w"]["t1"]["fehler"] = 5
-    assert W.empfehlung([schlecht] * 30)[0] == "nicht umstellen"
+    assert W.empfehlung([schlecht] * 30)[0].startswith("nicht umstellen")
 
 
 # ── VM-Teil mit Fake-lernen.db, Fake-WAVs, Fake-Sender ──

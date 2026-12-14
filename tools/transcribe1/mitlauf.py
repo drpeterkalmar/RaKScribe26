@@ -136,6 +136,10 @@ def bericht_text(faelle, paare, kosten_usd, laeufe):
          "Gewertet gegen dasselbe Stück des Endtexts (erster bis letzter Treffer-Block irgendeiner Hörung), weil der Brief "
          "redigiert ist (Gerüst, KaiScribe-Formulierung): maßgeblich ist der Abstand Chirp ↔ Transcribe 1, nicht die absolute WER.",
          "Chirp-Tempo ist in der Produktion nicht je Diktat protokolliert (Labor 13.12.: 5,6 s je Audio-min).",
+         "Gesprochene Diktier-Befehle („Punkt“, {Punkt}, „neue Zeile“) zählen bei keiner Hörung (Chirp liefert sie als Wörter).",
+         "Messbar ist nur der KaiScribe-Weg (Ton als PCM-WAV). Seit Anfang Dezember diktieren kp/rg fast nur noch über "
+         "SpeechMagic; dessen Ton (Philips-CELP) lässt sich auf der VM nicht lesen (kein Codec) und es gibt dazu keinen "
+         "Chirp-Text. Darum stützt sich der Vergleich vor allem auf den Altbestand.",
          ""]
     for name, teil in gruppen(faelle):
         if not teil:

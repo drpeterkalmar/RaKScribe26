@@ -214,4 +214,4 @@ def empfehlung(faelle, min_faelle=30):
     if (t["wer"] <= c["wer"] + 0.5 and fw_t >= fw_c and zl_t >= zl_c and t["seite_falsch"] <= c["seite_falsch"]
             and jf["besser"] >= jf["schlechter"]):
         return ("umstellen (mit Fachwortliste)", gruende)
-    return ("nicht umstellen", gruende)
+    return ("nicht umstellen (kein klarer Vorsprung)", gruende)
