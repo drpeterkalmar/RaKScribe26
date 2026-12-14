@@ -90,6 +90,10 @@ class Config:
     # des Lektors je Befunder (lektor.py). Fehlt sie → AUS. „aus“ = nie. Für den Testlauf an 451898 kann eine Gast-Kopie
     # auf eine eigene Datei zeigen, ohne den Schalter der Ordi anzufassen.
     lektor_datei: str = "X:\\KaiScribe\\Daten\\lektor.json"
+    # kaiscribe-transcribe1-umstellung-n1 (Peter 14.12.2026): Schalter-Datei der Endtext-Spracherkennung je Befunder
+    # ({"befunder": {"kp": "transcribe1", "rg": "chirp"}}), alle 30 s neu gelesen; fehlt sie → chirp. „aus“ = immer chirp.
+    # Eine Gast-Kopie an 451898 kann auf eine eigene Datei zeigen (Abnahme: Ort/Token gestört), ohne die Ordi anzufassen.
+    stt_datei: str = "X:\\KaiScribe\\Daten\\spracherkennung.json"
     # kaiscribe-autostart-ueberall-n1 (Georg 02.12.2026): Lebenszeichen des SM-Wächters je PC/Benutzer (jede Minute
     # <HOST>-<benutzer>.json) + Anmeldung des Starters – liest der Morgen-Check. WAECHTER_ORDNER = aus → nichts schreiben.
     waechter_ordner: str = "X:\\KaiScribe\\Daten\\waechter"
@@ -204,6 +208,7 @@ def load_config(path):
                              "Standardwert 240 wird verwendet.")
         cfg.stt_tagesdeckel_min = 240
     cfg.lektor_datei = (sek.get("LEKTOR_DATEI", "") or cfg.lektor_datei).strip().strip('"')
+    cfg.stt_datei = (sek.get("STT_DATEI", "") or cfg.stt_datei).strip().strip('"')
     cfg.waechter_ordner = (sek.get("WAECHTER_ORDNER", "") or cfg.waechter_ordner).strip().strip('"')
     cfg.sm_uebernehmen_taste = (sek.get("SM_UEBERNEHMEN_TASTE", "") or cfg.sm_uebernehmen_taste).strip().lower()
     r = (sek.get("SM_SENF_RAHMEN", "") or cfg.sm_senf_rahmen).strip().lower()

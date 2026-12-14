@@ -95,6 +95,14 @@ def nutzung(ordner, tage):
                          _n(ki, "ohne_ki"), _n(ki, "zweitversuch"), _n(ki, "verworfen"), _n(tk, "input"),
                          _n(tk, "cache_lesen"), _n(tk, "cache_schreiben_1h"), _n(tk, "cache_schreiben_5m"), _n(tk, "output"),
                          _n(ca, "treffer"), _n(ca, "neu"), _n(ca, "ohne")))
+                for art, a in sorted((td.get("stt_aufrufe") or {}).items()):   # transcribe1-umstellung-n1
+                    if isinstance(a, dict):
+                        try:
+                            print("ENDTEXT %s %s %s art=%s n=%d dauer_s=%.2f max_s=%.2f audio_s=%.1f fehl=%d"
+                                  % (monat, pc, s(tag, 10), s(art, 12), _n(a, "n"), float(a.get("dauer_s", 0) or 0),
+                                     float(a.get("max_s", 0) or 0), float(a.get("audio_s", 0) or 0), _n(a, "fehl")))
+                        except (TypeError, ValueError):
+                            pass
                 lk = td.get("lektor") or {}
                 if lk:
                     try:

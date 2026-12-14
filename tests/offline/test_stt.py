@@ -104,7 +104,7 @@ check("Phrasenlisten aus phrases.json: Streaming 292, chirp_3 85 (Gutachten 68 +
       stt.medical_phrases() == PHR["medical_exe"] and stt.chirp_phrases() == PHR["chirp"]
       and (len(stt.medical_phrases()), len(stt.chirp_phrases())) == (292, 85))
 src = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
-check("EXE nutzt stt.py (keine eigenen Listen/Worker mehr)", "_stt.chirp3_worker" in src and "CHIRP_PHRASES = [" not in src
+check("EXE nutzt stt.py (keine eigenen Listen/Worker mehr)", "_stt.endtext_worker" in src and "CHIRP_PHRASES = [" not in src
       and "MEDICAL_PHRASES = [" not in src and "phrases=_stt.medical_phrases()" in src)
 
 # chirp-fachwortliste-n1 (Peter 24.11.2026): SpeechMagic-Fachwortliste als Schalter je Kürzel, Standard aus

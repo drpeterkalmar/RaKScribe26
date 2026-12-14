@@ -496,9 +496,11 @@ def _get_stt_access_token():
         return None
 
 # Umbau Schritt 13: chirp_3-Aufruf, Segmentierung und Overlap-Stitch in stt.py (Namen hier für die Aufrufer)
+# kaiscribe-transcribe1-umstellung-n1: _chirp3_worker = stt.endtext_worker – je Schalter chirp_3 oder Transcribe 1 (mit
+# Rückfall auf chirp_3); alle Aufrufer (Endtext, Abschnitte, Maske, Kompakt, Wiederholung) bleiben unverändert.
 _chirp3_request = _stt.chirp3_request
 _stitch_overlaps = _stt.stitch_overlaps
-_chirp3_worker = _stt.chirp3_worker
+_chirp3_worker = _stt.endtext_worker
 # kaiscribe-live-anzeige-aus-kp-n1: ohne Live-Anzeige gibt es keinen Streaming-Text als Rettung → chirp_3 einmal
 # wiederholen (nach kurzer Wartezeit), sonst Audio behalten (WAV hier, Standard %APPDATA%\KaiScribe\nicht_erkannt) +
 # rote Zeile. Nie still leer.
@@ -539,6 +541,44 @@ NUTZUNG = None            # kaiscribe-sonnet-n2: nutzung.Zaehler (X:\RaKScribe\D
 LEKTOR_SCHALTER = None    # kaiscribe-lektor-einbau-n1: lektor.Schalter (X:\KaiScribe\Daten\lektor.json, fehlt = AUS)
 LEKTOR_REGISTER = ()      # Regel-Register-Wortlaute (gebündelte regeln.json) – der Wächter lässt sie nie ändern
 LEKTOR_POOL = set()       # Vorlagen-/Bausteinsätze (Wächter + „reiner Normal-/Bausteinbefund → kein Lektor“)
+
+
+STT_WAHL = None           # kaiscribe-transcribe1-umstellung-n1: stt.WahlSchalter (X:\KaiScribe\Daten\spracherkennung.json)
+_T1_CREDS = None
+_T1_TOKEN_CACHE = _keys.SttTokenCache()
+_T1_SPERRE = threading.Lock()
+
+
+def _get_t1_access_token():
+    """kaiscribe-transcribe1-umstellung-n1: Bearer für Transcribe 1 aus dem eigenen Dienstkonto (Feld „transcribe1“ im
+    Praxis-Schlüssel), Cache wie chirp (erneuert 120 s vor Ablauf). Fehlt es → None (→ Rückfall chirp_3)."""
+    global _T1_CREDS
+    with _T1_SPERRE:
+        try:
+            if _T1_CREDS is None:
+                sa = _keys.load_t1_key(BASE_DIR, _schluessel_benutzerpfad())
+                if not sa:
+                    return None
+                _T1_CREDS = _keys.stt_credentials(sa)
+            return _T1_TOKEN_CACHE.get(_T1_CREDS)
+        except Exception:
+            log_exception("[STT] transcribe1 Token-Fehler")
+            return None
+
+
+def _endtext_einrichten():
+    """kaiscribe-transcribe1-umstellung-n1: Schalter-Datei je Befunder (erst je Diktat gelesen – X: fehlt beim Start oft
+    noch), Token, Protokoll und Dauer-Zähler für stt.endtext_worker."""
+    global STT_WAHL
+    STT_WAHL = _stt.WahlSchalter(CFG.stt_datei, x_pfad=_umzug.x_pfad)
+    _stt.T1_TOKEN = _get_t1_access_token
+    _stt.LOG = log
+    if NUTZUNG is not None:
+        _stt.DAUER = NUTZUNG.stt_aufruf
+    sa = _keys.load_t1_key(BASE_DIR, _schluessel_benutzerpfad())
+    print(f"[INIT] Endtext-Spracherkennung: Schalter {CFG.stt_datei} (fehlt = chirp_3), Transcribe 1 "
+          f"{_stt.T1_MODELL}/{_stt.T1_ORT}, Dienstkonto {'da' if sa else 'fehlt → nur chirp_3'}, "
+          f"{len(_stt.t1_vokabel())} Begriffe")
 
 
 def _lektor_einrichten():
@@ -4776,6 +4816,8 @@ class RaKScribeApp(ctk.CTk):
                                     rechner=os.environ.get("COMPUTERNAME", ""))
             if maske:
                 daten["maske"] = str(maske)
+            if _stt.LETZTE_ART:          # transcribe1-umstellung-n1: welche Endtext-Erkennung (chirp/transcribe1/rueckfall)
+                daten["stt_art"] = str(_stt.LETZTE_ART)
             ordner = getattr(CFG, "lauf_ordner", _cas.LAUF_ORDNER_STANDARD)
         except Exception:
             log_exception("[LAUF] Protokoll vorbereiten")
@@ -6201,6 +6243,14 @@ class RaKScribeApp(ctk.CTk):
                 f"Boost {_stt.CHIRP_SM_BOOST})")
         return an
 
+    def _endtext_wahl(self):
+        """kaiscribe-transcribe1-umstellung-n1 (Peter 14.12.2026): Endtext-Spracherkennung für den Befunder des offenen
+        CAS-Diktats aus der Schalter-Datei (STT_DATEI) → (art, info). Ohne CAS-Auftrag oder ohne Datei → chirp_3."""
+        a = getattr(self, "_cas", None)
+        if a is None or STT_WAHL is None:
+            return _stt.WAHL_CHIRP, {}
+        return STT_WAHL.wahl(getattr(a, "benutzer", "") or "")
+
     def _live_anzeige_an(self):
         """kaiscribe-live-anzeige-aus-kp-n1 (Peter 24.11.2026): Live-Anzeige (Google-Streaming + Reparatur je Pause) nur,
         wenn der Befunder des offenen CAS-Diktats NICHT in config.ini LIVE_ANZEIGE_AUS steht (Standard kp; „aus“ =
@@ -7373,6 +7423,10 @@ def init_runtime():
         _lektor_einrichten()
     except Exception:
         log_exception("[INIT] Lektor – bleibt aus")
+    try:
+        _endtext_einrichten()
+    except Exception:
+        log_exception("[INIT] Endtext-Schalter – bleibt bei chirp_3")
     try:  # Umbau Schritt 20: gebündelte phrases.json früh prüfen (sonst fiele erst die Spracherkennung aus)
         print(f"[INIT] Phrasen: {len(_stt.medical_phrases())} Streaming, {len(_stt.chirp_phrases())} chirp_3")
     except Exception:
@@ -7585,6 +7639,7 @@ def main():
     global messagebox
     messagebox = _DialogWeiche(messagebox, app)   # kaiscribe-kompakt-n1: im Kompaktmodus keine Popups
     _stt.SM_AKTIV = getattr(app, "_chirp_sm_an", None)   # chirp-fachwortliste-n1: Fachwortliste nur für Kürzel in CHIRP_SM
+    _stt.T1_WAHL = getattr(app, "_endtext_wahl", None)   # transcribe1-umstellung-n1: Schalter je Befunder des CAS-Diktats
     if minimiert:
         # Nur als Symbol in die Taskleiste, ohne Fenster im Vordergrund (kein Fokus-Klau, z. B. bei der CAS-Anmeldung).
         # CTk 6.0.0 versteckt das Fenster in mainloop() (withdraw für die dunkle Titelleiste) und zeigt es nur ohne

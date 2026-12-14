@@ -183,6 +183,29 @@ def faelle_lesen(ab):
         db.close()
 
 
+def echt_ab_lesen(text):
+    """„kp=20261215,rg=20261215“ → {"kp": epoch, …}"""
+    out = {}
+    for teil in (text or "").split(","):
+        if "=" in teil:
+            k, d = teil.split("=", 1)
+            try:
+                out[k.strip().lower()[:3]] = time.mktime(time.strptime(d.strip(), "%Y%m%d"))
+            except ValueError:
+                continue
+    return out
+
+
+def _fehl_dazu(w, final, hyps, fehl):
+    """transcribe1-umstellung-n1: je Hörung „fehlhoerer“ = [richtig, im Endtext] für die belegten Fehlhörer-Wörter."""
+    if not fehl:
+        return
+    w2 = W.fall_werten(final, hyps, fehl) or {}
+    for q in hyps:
+        if q in w and q in w2:
+            w[q]["fehlhoerer"] = w2[q]["fachwort"]
+
+
 def main(argv=None, senden=t1_senden):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ab", default="20261102")
@@ -190,6 +213,8 @@ def main(argv=None, senden=t1_senden):
     ap.add_argument("--varianten", default="t1,t1_sm")
     ap.add_argument("--nur-auswerten", action="store_true")
     ap.add_argument("--loeschen", action="store_true", help="Ende: Zwischenspeicher mit allen Texten löschen")
+    ap.add_argument("--echt-ab", default="", help="kp=20261215,rg=20261215: ab da erkennt KaiScribe selbst mit "
+                    "Transcribe 1 → nichts senden, Produktionstext als „t1_echt“ werten")
     a = ap.parse_args(argv)
     z = collections.Counter()
     os.makedirs(DATEN, exist_ok=True)
@@ -211,9 +236,14 @@ def main(argv=None, senden=t1_senden):
             os.remove(tokf)
     ph = json.load(open(os.environ.get("T1_PHRASES", os.path.join(HIER, "phrases.json")), encoding="utf-8"))
     chirp_liste = list(dict.fromkeys(ph["chirp"]))
+    t1_liste = list(dict.fromkeys(ph.get("transcribe1") or chirp_liste))
     vokabel = {"t1": chirp_liste[:1000],
-               "t1_sm": (chirp_liste + [p for p in ph.get("chirp_sm", []) if p not in chirp_liste])[:1000]}
+               "t1_sm": (chirp_liste + [p for p in ph.get("chirp_sm", []) if p not in chirp_liste])[:1000],
+               # transcribe1-umstellung-n1: Spezialwortliste (Fehlhörer zuerst) – mittel = die ersten 300, groß = alle
+               "t1_mittel": t1_liste[:300], "t1_gross": t1_liste[:1000]}
     fach = W.liste_norm(ph["chirp"] + ph.get("chirp_sm", []))
+    fehl = W.liste_norm(ph.get("transcribe1_fehlhoerer") or [])
+    echt = echt_ab_lesen(a.echt_ab)
     varianten = [v for v in a.varianten.split(",") if v in vokabel]
     jetzt = time.time()
     z["texte_abgelaufen"] = speicher_aufraeumen(sp, jetzt)
@@ -238,6 +268,20 @@ def main(argv=None, senden=t1_senden):
             z["mehrteilig"] += 1      # Chirp-Rohtext = nur der letzte Lauf, die WAV evtl. mehr → nicht vergleichbar
             continue
         k = kennung(f["nr"])
+        ben = (f["ben"] or "?").lower()[:3]
+        if ben in echt and f["ez"] >= echt[ben]:
+            # transcribe1-umstellung-n1: Produktion lief schon mit Transcribe 1 (Rückfall auf Chirp möglich) → nicht
+            # doppelt senden; stt = Produktionstext
+            z["echt_t1"] += 1
+            w = W.fall_werten(f["final"], {"t1_echt": f["stt"]}, fach)
+            if w is None:
+                z["kein_gemeinsames_stueck"] += 1
+                continue
+            _fehl_dazu(w, f["final"], {"t1_echt": f["stt"]}, fehl)
+            z["gewertet"] += 1
+            aus("T1_FALL", {"tag": time.strftime("%Y-%m-%d", time.localtime(f["ez"])), "ben": ben, "min": None, "w": w,
+                            "dt": {}, "echt": True}, z)
+            continue
         offen = [v for v in varianten if (k, v) not in speicher]
         audio, mi = None, None
         if offen and senden_ok and gestoppt is None:
@@ -295,6 +339,7 @@ def main(argv=None, senden=t1_senden):
         if w is None:
             z["kein_gemeinsames_stueck"] += 1
             continue
+        _fehl_dazu(w, f["final"], hyps, fehl)
         z["gewertet"] += 1
         tag = time.strftime("%Y-%m-%d", time.localtime(f["ez"]))
         aus("T1_FALL", {"tag": tag, "ben": (f["ben"] or "?").lower()[:3], "min": mins, "w": w, "dt": dts}, z)

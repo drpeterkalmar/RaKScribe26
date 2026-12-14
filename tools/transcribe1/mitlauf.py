@@ -38,7 +38,7 @@ BUCH = pathlib.Path(os.environ.get("T1_BUCH", str(pathlib.Path.home() / "cj" / "
 SCHLUESSEL = pathlib.Path(os.environ.get("T1_SCHLUESSEL", str(pathlib.Path.home() / "cj" / "secrets" /
                                                                 "kaiscribe-t1-mitlauf-key.json")))
 PROJEKT = "rakscribe"                 # Praxis-Projekt (Chirp-Vertrag), NIE rakscribe-test
-GRENZE_USD = 3.0
+GRENZE_USD = float(os.environ.get("T1_GRENZE_USD", "3.0"))   # Vergleich der Wortlisten (umstellung-n1): eigenes Buch, 1 $
 USD_JE_MIN = 0.004                    # je gesendeter Audio-Minute und Variante (Listenpreis ~0,0032 $/min)
 MAX_MIN_NACHT = 120.0
 START = "2026-12-14"                  # Mitlauf-Woche ab hier, davor = Altbestand (ab --ab)

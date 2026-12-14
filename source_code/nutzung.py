@@ -27,6 +27,9 @@ Rückfall. Jeder Rückfall wird gezählt, und die an Chirp (Google-Spracherkennu
   {"aufrufe", "usd", "token_in", "token_cache_lesen", "token_cache_schreiben", "token_out", "uebernommen", "pruefzeilen",
   "befunde_korrigiert", "ausfall", "zu_spaet", "deckel", "normal"}; die KaiScribe-Zahlen (Aufrufe, $, Cache, ct je Aufruf)
   bleiben unverfälscht. Tagesbericht-Zeile „Lektor …“, lektor_monat_usd() für den Monatsdeckel.
+- kaiscribe-transcribe1-umstellung-n1 (14.12.2026): stt_s kennt die Art „transcribe1“ (Endtext mit Gemini Transcribe 1);
+  stt_aufruf(art, dauer_s, audio_s, ok) zählt je Endtext-Aufruf (chirp | transcribe1 | rueckfall) Anzahl, Wartezeit
+  (Summe/Höchstwert), Audiosekunden und Fehlschläge → td["stt_aufrufe"]; Tagesbericht-Zeile „Endtext-Erkennung heute …“.
 - Fehler beim Schreiben sind nie fatal (Laufwerk weg → still nichts).
 """
 import calendar
@@ -230,6 +233,25 @@ class Zaehler:
         self._aendern(fn)
 
 
+    def stt_aufruf(self, art, dauer_s, audio_s=0.0, ok=True):
+        """kaiscribe-transcribe1-umstellung-n1: je Endtext-Aufruf (art = chirp | transcribe1 | rueckfall) Anzahl, Summe und
+        Höchstwert der Wartezeit (Sekunden Wanduhr), Audiosekunden und Fehlschläge → td["stt_aufrufe"][art]. Nur Zahlen."""
+        art = re.sub(r"[^a-z0-9]", "", str(art or "?"))[:12] or "?"
+        try:
+            dauer_s, audio_s = max(0.0, float(dauer_s or 0)), max(0.0, float(audio_s or 0))
+        except (TypeError, ValueError):
+            return
+
+        def fn(td):
+            a = td.setdefault("stt_aufrufe", {}).setdefault(art, {})
+            a["n"] = int(a.get("n", 0) or 0) + 1
+            a["dauer_s"] = round(float(a.get("dauer_s", 0) or 0) + dauer_s, 2)
+            a["max_s"] = round(max(float(a.get("max_s", 0) or 0), dauer_s), 2)
+            a["audio_s"] = round(float(a.get("audio_s", 0) or 0) + audio_s, 1)
+            if not ok:
+                a["fehl"] = int(a.get("fehl", 0) or 0) + 1
+        self._aendern(fn)
+
     def stt_deckel(self, art, info=None):
         """Tagesdeckel der Spracherkennung (stt_deckel.Deckel.melden): art = warn80 | grenze | schleife, nur Zahlen."""
         info = info or {}
@@ -426,6 +448,9 @@ def tagesbericht(ordner, tag):
     if lz:
         z.append(lz)
     z.extend(deckel_zeilen(alle, tag))          # tagesdeckel-n1 (vor den PC-Zeilen: der VM-Leser nimmt nur 40 Zeilen)
+    ez = endtext_zeile(alle, tag)              # transcribe1-umstellung-n1 (ebenfalls vor den PC-Zeilen)
+    if ez:
+        z.append(ez)
     for pc in sorted(alle):
         h = heute[pc]
         z.append(f"  {pc}: heute Befunde {h['befunde']}, Claude {h['anthropic']}, Rückfall {h['rueckfall']}, "
@@ -435,6 +460,46 @@ def tagesbericht(ordner, tag):
     if warnung:
         z.append(f"WARNUNG: Google-Spracherkennung (Chirp + Live) hochgerechnet {hoch:.2f} €/Monat > {WARN_EUR:.0f} € (Google-Guthaben ~9 €)")
     return "\n".join(z) + "\n", warnung
+
+
+def endtext_summe(alle, tag=None):
+    """transcribe1-umstellung-n1: td["stt_aufrufe"] über alle PCs (ein Tag oder der ganze Monat) → {art: {n, dauer_s,
+    max_s, audio_s, fehl}}."""
+    aus = {}
+    for d in (alle or {}).values():
+        for t, td in ((d or {}).get("tage") or {}).items():
+            if tag is not None and t != tag:
+                continue
+            for art, a in ((td or {}).get("stt_aufrufe") or {}).items():
+                if not isinstance(a, dict):
+                    continue
+                e = aus.setdefault(art, {"n": 0, "dauer_s": 0.0, "max_s": 0.0, "audio_s": 0.0, "fehl": 0})
+                try:
+                    e["n"] += int(a.get("n", 0) or 0)
+                    e["dauer_s"] += float(a.get("dauer_s", 0) or 0)
+                    e["max_s"] = max(e["max_s"], float(a.get("max_s", 0) or 0))
+                    e["audio_s"] += float(a.get("audio_s", 0) or 0)
+                    e["fehl"] += int(a.get("fehl", 0) or 0)
+                except (TypeError, ValueError):
+                    continue
+    return aus
+
+
+def endtext_zeile(alle, tag):
+    """„Endtext-Erkennung heute: Transcribe 1 a Aufrufe (b min Audio), Ø c s, max d s, Rückfälle auf Chirp e (f %);
+    Chirp g Aufrufe, Ø h s, max i s“ — nur wenn es Zahlen gibt (Dauer = Wartezeit je Aufruf, Wanduhr)."""
+    h = endtext_summe(alle, tag)
+    if not h:
+        return None
+    teile = []
+    t1, rf, ch = h.get("transcribe1"), h.get("rueckfall", {}).get("n", 0), h.get("chirp")
+    if t1 and t1["n"]:
+        teile.append(f"Transcribe 1 {t1['n']} Aufrufe ({t1['audio_s'] / 60:.1f} min Audio), Ø {t1['dauer_s'] / t1['n']:.1f} s, "
+                     f"max {t1['max_s']:.1f} s, Rückfälle auf Chirp {rf} ({rf / t1['n'] * 100:.0f} %)")
+    if ch and ch["n"]:
+        teile.append(f"Chirp {ch['n']} Aufrufe ({ch['audio_s'] / 60:.1f} min Audio), Ø {ch['dauer_s'] / ch['n']:.1f} s, "
+                     f"max {ch['max_s']:.1f} s")
+    return ("Endtext-Erkennung heute: " + "; ".join(teile)) if teile else None
 
 
 def token_zeile(wann, dct, kurz=False):

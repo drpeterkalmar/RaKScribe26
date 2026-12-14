@@ -22,6 +22,8 @@ import json
 import os
 import sys
 import threading
+import time
+import urllib.error
 import urllib.request
 import wave
 
@@ -163,6 +165,14 @@ ZAEHLER = None
 SM_AKTIV = None
 # kaiscribe-stt-tagesdeckel-n1: harter Tagesdeckel + Schleifenbremse (stt_deckel.Deckel), von der EXE gesetzt
 DECKEL = None
+# kaiscribe-transcribe1-umstellung-n1: von der EXE gesetzt – DAUER(art, dauer_s, audio_s, ok) → nutzung.stt_aufruf;
+# T1_WAHL() → (art, info) für das Diktat („chirp“ | „transcribe1“, Befunder + Ort aus der Schalter-Datei);
+# T1_TOKEN() → Bearer des eigenen Dienstkontos (nur Vertex-AI-Nutzer, Praxis-Projekt) oder None; LOG(text) → Protokoll.
+DAUER = None
+LETZTE_ART = None     # „chirp“ | „transcribe1“ | „rueckfall“ des letzten Endtext-Aufrufs (Lauf-Datei „stt_art“)
+T1_WAHL = None
+T1_TOKEN = None
+LOG = None
 _SPERRE = threading.local()
 
 
@@ -187,15 +197,27 @@ def sm_aktiv():
         return False
 
 
-def _buchen(sekunden):
+def _buchen(sekunden, art="chirp"):
     if ZAEHLER is not None:
         try:
-            ZAEHLER(sekunden)
+            if art == "chirp":
+                ZAEHLER(sekunden)               # alte Zähler/Attrappen mit einem Argument bleiben gültig
+            else:
+                ZAEHLER(sekunden, art)
         except Exception:
             pass
     if DECKEL is not None:          # tagesdeckel-n1: auch Fehlversuche/Wiederholungen zählen
         try:
-            DECKEL.buchen(sekunden, "chirp")
+            DECKEL.buchen(sekunden, art)
+        except Exception:
+            pass
+
+
+def _dauer_buchen(art, dauer_s, audio_s, ok):
+    """transcribe1-umstellung-n1: Wartezeit je Endtext-Aufruf (Sekunden Wanduhr) je Art → nutzung.stt_aufruf."""
+    if DAUER is not None:
+        try:
+            DAUER(art, dauer_s, audio_s, ok)
         except Exception:
             pass
 
@@ -207,9 +229,25 @@ def chirp3_worker(pcm_int16, samplerate, loc, token, request=None, sm=None):
     _SPERRE.grund = _deckel_vorher(pcm_int16)        # tagesdeckel-n1: Schleifenbremse + Tagesgrenze vor dem Diktat
     if _SPERRE.grund:
         return None
+    return _chirp_lauf(pcm_int16, samplerate, loc, token, request, sm)
+
+
+def _chirp_lauf(pcm_int16, samplerate, loc, token, request, sm):
     sm = sm_aktiv() if sm is None else bool(sm)
-    SEG = 50 * samplerate      # 50s Segmente
-    OV = 4 * samplerate        # 4s Rueckhoeren
+    t0 = time.monotonic()
+    if sm:
+        txt = _segmentiert(pcm_int16, samplerate, 50, 4, lambda b64: request(token, loc, b64, sm=True), "chirp")
+    else:
+        txt = _segmentiert(pcm_int16, samplerate, 50, 4, lambda b64: request(token, loc, b64), "chirp")
+    _dauer_buchen("chirp", time.monotonic() - t0, len(pcm_int16) / float(samplerate), txt is not None)
+    return txt
+
+
+def _segmentiert(pcm_int16, samplerate, seg_s, ov_s, senden, art):
+    """Segment-Schleife (chirp_3: 50 s + 4 s Rückhören; transcribe1: ganz bis T1_GANZ_S, sonst T1_SEG_S + 4 s),
+    Überlappung per stitch_overlaps. senden(b64) → Text | None. Deckel je weiterem Stück wie bisher."""
+    SEG = int(seg_s * samplerate)
+    OV = int(ov_s * samplerate)
     texts = []
     start = 0
     while start < len(pcm_int16):
@@ -220,9 +258,9 @@ def chirp3_worker(pcm_int16, samplerate, loc, token, request=None, sm=None):
                 return None
         b64 = wav_b64(pcm_int16[start:end], samplerate)
         try:
-            txt = request(token, loc, b64, sm=True) if sm else request(token, loc, b64)
+            txt = senden(b64)
         finally:
-            _buchen((end - start) / float(samplerate))   # auch ein leeres/fehlgeschlagenes Stück hat Google bekommen
+            _buchen((end - start) / float(samplerate), art)   # auch ein leeres/fehlgeschlagenes Stück hat Google bekommen
         if txt is None:
             return None
         texts.append(txt)
@@ -233,3 +271,226 @@ def chirp3_worker(pcm_int16, samplerate, loc, token, request=None, sm=None):
     for nxt in texts[1:]:
         full = stitch_overlaps(full, nxt)
     return full
+
+
+# ───────────────── kaiscribe-transcribe1-umstellung-n1 (Peter 14.12.2026): Endtext per Schalter mit Transcribe 1 ─────────────────
+# Peters ausdrücklicher Wunsch hebt „Google Cloud nur Chirp“ NUR für die Endtext-Spracherkennung auf. Live-Anzeige
+# (Streaming v1) bleibt unverändert. Modell gemini-transcribe-1, Vertex Multi-Region eu, Praxis-Projekt rakscribe (nie
+# das Testprojekt), Modus VERBATIM (nie SMART), de-DE, customVocabulary = phrases.json „transcribe1“ (max. 1000).
+# Fehler, Frist > T1_FRIST_S oder leerer Text → sofort chirp_3 für dieses Diktat (Zeile „[STT] transcribe1→chirp Grund …“).
+# Schalter: Datei X:\KaiScribe\Daten\spracherkennung.json (config.ini STT_DATEI), je Befunder „chirp“ | „transcribe1“,
+# fehlt/unlesbar → chirp. Gelesen höchstens alle 30 s → „Chirp zurück“ wirkt ohne neue EXE beim nächsten Diktat.
+T1_MODELL = "gemini-transcribe-1"
+T1_PROJEKT = "rakscribe"          # Praxis-Projekt (Chirp-Vertrag); Patientenaudio nie ins Testprojekt rakscribe-test
+T1_ORT = "eu"
+T1_FRIST_S = 20                   # je Anfrage; länger → Rückfall auf chirp_3
+T1_WARTEN_S = 2                   # 429/5xx: EIN kurzer zweiter Versuch (Gesamt-Wartezeit ≤ 15 s inkl. Frist-Rest)
+T1_GANZ_S = 300                   # bis 5 min am Stück (16 kHz PCM ≈ 9,6 MB → base64 ≈ 12,8 MB < 20 MB Inline-Grenze)
+T1_SEG_S = 240                    # längere Diktate: vorhandene Segmentierung mit 4-min-Stücken + 4 s Rückhören
+T1_MAX_BEGRIFFE = 1000
+WAHL_CHIRP, WAHL_T1 = "chirp", "transcribe1"
+
+
+def t1_vokabel():
+    """Spezialwortliste für Transcribe 1 (phrases.json → transcribe1; fehlt sie: die chirp-Liste), dedupliziert, ≤ 1000."""
+    ph = _phrasen()
+    liste = ph.get("transcribe1") or ph["chirp"]
+    return list(dict.fromkeys(p for p in liste if isinstance(p, str) and p.strip()))[:T1_MAX_BEGRIFFE]
+
+
+def t1_url(ort=None, projekt=None):
+    ort = (ort or T1_ORT).strip()
+    host = "aiplatform.googleapis.com" if ort == "global" else f"aiplatform.{ort}.rep.googleapis.com"
+    return (f"https://{host}/v1/projects/{projekt or T1_PROJEKT}/locations/{ort}/publishers/google/models/"
+            f"{T1_MODELL}:generateContent")
+
+
+class T1Fehler(Exception):
+    """Grund ohne Text/Zahlen aus dem Diktat (geht ins Protokoll)."""
+
+
+def t1_request(token, ort, wav_b64_text, timeout=None, urlopen=None, vokabel=None, warten=None):
+    """Ein Transcribe-1-Aufruf → Text. 429/5xx/Netz: genau ein zweiter Versuch nach T1_WARTEN_S, wenn danach noch Zeit
+    bis 15 s ist. Jeder andere Fehler → T1Fehler(Grund)."""
+    urlopen = urlopen or urllib.request.urlopen
+    warten = warten or time.sleep
+    timeout = T1_FRIST_S if timeout is None else timeout
+    cfg = {"languageCodes": ["de-DE"], "mode": "VERBATIM"}
+    vok = t1_vokabel() if vokabel is None else vokabel
+    if vok:
+        cfg["customVocabulary"] = list(vok)[:T1_MAX_BEGRIFFE]
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav",
+                       "data": wav_b64_text}}]}],
+                       "generationConfig": {"audioTranscriptionConfig": cfg}}).encode()
+    for versuch in (1, 2):
+        req = urllib.request.Request(t1_url(ort), data=body, method="POST", headers={
+            "Authorization": "Bearer " + token, "Content-Type": "application/json"})
+        try:
+            with urlopen(req, timeout=timeout) as resp:
+                d = json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            if versuch == 1 and (e.code == 429 or e.code >= 500):
+                warten(T1_WARTEN_S)
+                continue
+            raise T1Fehler(f"HTTP {e.code}")
+        except (TimeoutError, OSError) as e:      # URLError ist ein OSError; socket.timeout = TimeoutError
+            grund = "Frist" if "timed out" in str(e).lower() or isinstance(e, TimeoutError) else "Netz"
+            if grund == "Netz" and versuch == 1:
+                warten(T1_WARTEN_S)
+                continue
+            raise T1Fehler(grund)
+        except ValueError:
+            raise T1Fehler("Antwort unlesbar")
+        cands = (d or {}).get("candidates") or []
+        parts = ((cands[0] or {}).get("content") or {}).get("parts") or [] if cands else []
+        return "".join(x.get("text", "") for x in parts if isinstance(x, dict) and not x.get("thought")).strip()
+    raise T1Fehler("Versuche")
+
+
+def _log(text):
+    if LOG is not None:
+        try:
+            LOG(text)
+        except Exception:
+            pass
+
+
+def endtext_wahl():
+    """(art, info) für das aktuelle Diktat – Schalter der EXE (T1_WAHL); jeder Fehler → chirp."""
+    try:
+        if T1_WAHL is None:
+            return WAHL_CHIRP, {}
+        art, info = T1_WAHL()
+        return (WAHL_T1 if art == WAHL_T1 else WAHL_CHIRP), (info or {})
+    except Exception:
+        return WAHL_CHIRP, {}
+
+
+def transcribe1_worker(pcm_int16, samplerate, ort=None, token=None, request=None):
+    """Diktat → Text mit Transcribe 1 (bis T1_GANZ_S am Stück, sonst Segmente). Wirft T1Fehler, nie None-still."""
+    request = request or t1_request
+    sek = len(pcm_int16) / float(samplerate)
+    if sek <= T1_GANZ_S:
+        seg_s, ov_s = sek + 1, 0
+    else:
+        seg_s, ov_s = T1_SEG_S, 4
+    fehler = []
+
+    def senden(b64):
+        try:
+            return request(token, ort or T1_ORT, b64)
+        except T1Fehler as e:
+            fehler.append(str(e))
+            return None
+    txt = _segmentiert(pcm_int16, samplerate, seg_s, ov_s, senden, WAHL_T1)
+    if txt is None:
+        raise T1Fehler(fehler[0] if fehler else "kein Text")
+    return txt
+
+
+def endtext_worker(pcm_int16, samplerate, loc, token, request=None, sm=None, t1_request_fn=None):
+    """kaiscribe-transcribe1-umstellung-n1: Endtext-Erkennung je Schalter. Gleiche Schnittstelle wie chirp3_worker
+    (Text | None; token = chirp-Token). Bei „transcribe1“: eigener Token (T1_TOKEN), Rückfall auf chirp_3 bei Fehler,
+    Frist oder leerem Text – mit Protokollzeile, ohne Meldung an den Arzt. Deckel (Tagesgrenze/Schleife) gilt für beide."""
+    global LETZTE_ART
+    art, info = endtext_wahl()
+    LETZTE_ART = art
+    if art != WAHL_T1:
+        return chirp3_worker(pcm_int16, samplerate, loc, token, request=request, sm=sm)
+    _SPERRE.grund = _deckel_vorher(pcm_int16)
+    if _SPERRE.grund:
+        return None
+    t0 = time.monotonic()
+    audio_s = len(pcm_int16) / float(samplerate)
+    grund = None
+    txt = None
+    try:
+        t1_tok = T1_TOKEN() if T1_TOKEN is not None else None
+        if not t1_tok:
+            grund = "kein Token"
+        else:
+            txt = transcribe1_worker(pcm_int16, samplerate, info.get("ort") or T1_ORT, t1_tok, request=t1_request_fn)
+            if not (txt and txt.strip()):
+                grund = "leerer Text"
+    except T1Fehler as e:
+        grund = str(e) or "Fehler"
+    except Exception as e:  # noqa: BLE001 – nie ein Diktat hängen lassen
+        grund = type(e).__name__
+    dauer = time.monotonic() - t0
+    _dauer_buchen(WAHL_T1, dauer, audio_s, grund is None)
+    if grund is None:
+        _log(f"[STT] transcribe1 ok ({audio_s:.0f} s Audio, {dauer:.1f} s, {len(txt.strip())} Zeichen"
+             f"{', ' + info['befunder'] if info.get('befunder') else ''})")
+        return txt.strip()
+    LETZTE_ART = "rueckfall"
+    _log(f"[STT] transcribe1→chirp Grund {grund} ({audio_s:.0f} s Audio, nach {dauer:.1f} s)")
+    if DAUER is not None:
+        try:
+            DAUER("rueckfall", 0.0, audio_s, False)
+        except Exception:
+            pass
+    # Rückfall: chirp_3 wie bisher; Deckel nur noch Tagesgrenze (die Schleifenbremse hat dieses Diktat schon gezählt).
+    return _chirp_rueckfall(pcm_int16, samplerate, loc, token, request, sm)
+
+
+def _chirp_rueckfall(pcm_int16, samplerate, loc, token, request, sm):
+    request = request or chirp3_request
+    _SPERRE.grund = _deckel_vorher()                 # nur Tagesgrenze (Schleife wurde für dieses Diktat schon gezählt)
+    if _SPERRE.grund:
+        return None
+    if not token:
+        return None
+    return _chirp_lauf(pcm_int16, samplerate, loc, token, request, sm)
+
+
+STT_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\spracherkennung.json"
+_WAHL_AUS = ("", "aus", "-", "0", "nein", "off")
+
+
+def wahl_fuer(d, kuerzel):
+    """{"befunder": {"kp": "transcribe1", "rg": "chirp"}} → „transcribe1“ nur bei ausdrücklichem Eintrag, sonst „chirp“.
+    Auch „t1“ zählt; Groß/Klein egal. Ohne Kürzel (kein CAS-Auftrag) → chirp."""
+    k = str(kuerzel or "").strip().lower()
+    if not k or not isinstance(d, dict) or not isinstance(d.get("befunder"), dict):
+        return WAHL_CHIRP
+    b = {str(x).strip().lower(): v for x, v in d["befunder"].items()}
+    v = str(b.get(k, "") or "").strip().lower()
+    return WAHL_T1 if v in ("transcribe1", "t1", "transcribe-1", "gemini-transcribe-1") else WAHL_CHIRP
+
+
+class WahlSchalter:
+    """Schalter-Datei auf X: (wie lektor.json): gelesen höchstens alle LESE_S Sekunden, jeder Fehler → chirp."""
+    LESE_S = 30
+
+    def __init__(self, pfad, jetzt=time.monotonic, x_pfad=None):
+        self.pfad, self.jetzt, self._x_pfad = pfad, jetzt, x_pfad
+        self._stand, self._zeit = None, -1e9
+
+    def _lesen(self):
+        p = str(self.pfad or "").strip().strip('"')
+        if p.lower() in _WAHL_AUS:
+            return {}
+        if self._x_pfad:
+            p = self._x_pfad(p)
+        try:
+            with open(p, encoding="utf-8-sig") as f:
+                d = json.load(f)
+            return d if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def stand(self):
+        t = self.jetzt()
+        if self._stand is None or t - self._zeit >= self.LESE_S:
+            self._stand, self._zeit = self._lesen(), t
+        return self._stand
+
+    def wahl(self, kuerzel):
+        """→ (art, info) mit info = {"befunder", "ort"} (ort nur, wenn in der Datei gesetzt – für die Abnahme)."""
+        d = self.stand()
+        art = wahl_fuer(d, kuerzel)
+        info = {"befunder": str(kuerzel or "").strip().lower()}
+        ort = d.get("ort") if isinstance(d, dict) else None
+        if isinstance(ort, str) and ort.strip():
+            info["ort"] = ort.strip()
+        return art, info
