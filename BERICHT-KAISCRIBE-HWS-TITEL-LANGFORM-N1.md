@@ -73,3 +73,30 @@ Heute gab es noch keinen echten HWS-Befund aus KaiScribe: kp und rg haben bis 12
 Alle 4 PCs laufen mit 3.35.7. Die letzte Ablage (Testpatient, gestern) hat den Titel „Halswirbelsäule in 2 Ebenen“.
 Ein zweiter Versuch ist für Montag, 14.12., ab 12 Uhr eingeplant.
 Dein Handgriff: keiner.
+
+## Nachtrag Live-Beleg 2 (Mo 14.12.2026 14:44–15:05, nur lesen, Job kaiscribe-hws-titel-langform-n1-kontrolle2)
+- Weg: Der Büro-PC CASWS14 ist seit 12.12. aus (Tailscale offline, Ordi-Hermes nicht erreichbar). Darum über die VM gelesen
+  (`tools/vm/umzug_n3/vm.sh`, rakauto mit X:/M:/D), nichts geändert.
+- Lebenszeichen: CASWS08, CASWS10, RAKCLIENT04 laufen mit **3.35.15** (14.12. 14:44), CASWS14 zuletzt 12.12. 17:49 (3.35.15).
+  X:\KaiScribe\Programm\KaiScribe.exe = 57 180 668 B, SHA 71c31589b372 (12.12. 13:36). Die Titel-Regel ist auf main unverändert
+  (`WS_KURZ` HWS/LWS/BWS `aktiv: False`).
+- kp/rg waren da: RL heute 1202 Zeilen, 52 `[INIT]`, SpeechMagic-Diktate erkannt kp 78 / rg 110. Aber nur **1** `.rakscribe.txt`
+  heute (rg, 08:10, Mammographie, ohne Titel, im CAS abgebrochen) und nur 1 `[KI]`, 0 `[BYPASS]`. kp/rg diktieren derzeit fast nur
+  über SpeechMagic; der KaiScribe-Befundweg wird kaum benutzt.
+- **Kein Live-Fall** mit diktiertem HWS über KaiScribe, weder heute noch seit 11.12. 12:04. Die 46 Ablagen vom 11./12.12. sind
+  Nacht-/Wochenend-Testläufe (hohe Nummern, kein Diktat-.srr, keine RL-Zeile). Darin 18× erste Titelzeile
+  `## Halswirbelsäule in 2 Ebenen`, 1× `## Lendenwirbelsäule in 2 Ebenen`, **0× `## HWS in 2 Ebenen`**.
+- Heute 4 Diktate mit dem Wort „HWS“ (RH028, RH072, RH081 rg; RH034 kp), alle über SpeechMagic, ohne KaiScribe-Befund. Dort gilt
+  die Titel-Regel nicht. Der Arzt diktiert den Text selbst. Nebenbefund: Der eingefügte Senf-Titel kommt von der VM
+  (`eintraege[].titel`, CAS-Leistungsname „Röntgen der HWS in 2 Ebenen“). Das ist ein anderer Weg (senf-titel-langform-n1)
+  und kein Rückfall der W47-Regel. Kein Fix-Job.
+- Punkt 4 des Briefs: zweiter und letzter Versuch ohne Fall → **kein weiterer Versuch**. Beleg bleibt die Abnahme am Testpatienten
+  451898 (W0/W1/W2 Langform), dazu die 18 Testablagen 11./12.12. mit Langform.
+- Lese-Skripte und Ausgaben: `~/cj/work/kaiscribe-hws-titel-langform-n1-kontrolle2/` (h1–h5 .ps1, *_aus.u8; k2_auftrag.txt
+  für Ordi, nicht zugestellt). PowerShell-Falle: Eine Funktion `R` wird vom Alias `R` = Invoke-History überdeckt.
+
+## Abschluss (Live-Beleg 2, 14.12.)
+Auch heute gab es keinen echten HWS-Befund aus KaiScribe. kp und rg haben fast nur über SpeechMagic diktiert, mit KaiScribe gab es heute 1 Befund (Mammographie).
+Alle Testbefunde seit Freitag haben den Titel „Halswirbelsäule in 2 Ebenen“ (18×), die Kurzform kommt 0× vor. Die PCs laufen mit 3.35.15.
+Das war der letzte Versuch. Als Beleg gilt die Abnahme am Testpatienten.
+Dein Handgriff: keiner.
