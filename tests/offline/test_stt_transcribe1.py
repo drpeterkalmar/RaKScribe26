@@ -209,5 +209,17 @@ check("Token/Log/Dauer gesetzt", "_stt.T1_TOKEN = _get_t1_access_token" in src a
 cfgsrc = (ROOT / "source_code" / "config.py").read_text(encoding="utf-8")
 check("config.ini STT_DATEI, Standard X:\\KaiScribe\\Daten\\spracherkennung.json",
       'sek.get("STT_DATEI"' in cfgsrc and 'X:\\\\KaiScribe\\\\Daten\\\\spracherkennung.json' in cfgsrc)
+# ── Mitlauf (nur im Repo; im Praxis-Zweig 3.35.15 gibt es ihn nicht) ──
+if (ROOT / "tools" / "transcribe1" / "mitlauf.py").exists():
+    sys.path.insert(0, str(ROOT / "tools" / "transcribe1"))
+    sys.path.insert(0, str(ROOT / "tools" / "vm" / "transcribe1"))
+    import mitlauf as M  # noqa: E402
+    import t1_mitlauf as TM  # noqa: E402
+    z = M.echt_zahlen("ENDTEXT 2026-12 PC1 2026-12-15 art=transcribe1 n=4 dauer_s=10.00 max_s=4.00 audio_s=240.0 fehl=0\n"
+                      "ENDTEXT 2026-12 PC2 2026-12-15 art=transcribe1 n=1 dauer_s=6.00 max_s=6.00 audio_s=60.0 fehl=0")
+    check("Mitlauf-Bericht: Protokoll-Zahlen je Art summiert", z["transcribe1"]["n"] == 5 and z["transcribe1"]["max_s"] == 6.0, z)
+    check("Mitlauf: kp und rg ab 15.12. Echtbetrieb (nicht doppelt senden)", M.ECHT_AB == {"kp": "20261215", "rg": "20261215"})
+    e = TM.echt_ab_lesen("kp=20261215, rg=20261216,xx")
+    check("--echt-ab gelesen", set(e) == {"kp", "rg"} and e["rg"] > e["kp"], e)
 print("\n✅ TRANSCRIBE1 PASS" if not fails else f"\n❌ {fails} rot")
 sys.exit(1 if fails else 0)

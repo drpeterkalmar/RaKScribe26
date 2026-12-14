@@ -15,7 +15,9 @@ import re
 NEG = re.compile(r"\b(kein\w*|nicht|ohne|negativ)\b", re.I)
 SEITE = re.compile(r"\b(rechts\w*|links\w*|rechte\w*|linke\w*|beidseit\w*)\b", re.I)
 QUELLEN = ("chirp", "t1", "t1_sm")
-NAMEN = {"chirp": "Chirp (Produktion)", "t1": "Transcribe 1 + Chirp-Liste", "t1_sm": "Transcribe 1 + Liste inkl. SM"}
+NAMEN = {"chirp": "Chirp (Produktion)", "t1": "Transcribe 1 + Chirp-Liste", "t1_sm": "Transcribe 1 + Liste inkl. SM",
+         "t1_mittel": "Transcribe 1 + Spezialliste 300", "t1_gross": "Transcribe 1 + Spezialliste 1000",
+         "t1_echt": "Transcribe 1 im Echtbetrieb (Spezialliste 300)"}
 
 
 def norm(t):

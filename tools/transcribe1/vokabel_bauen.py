@@ -2,7 +2,8 @@
 r"""Spezialwortliste für Gemini Transcribe 1 bauen (kaiscribe-transcribe1-umstellung-n1, Peter 14.12.2026).
 
 Transcribe 1 nimmt bis 1000 Begriffe (customVocabulary). EINE Quelle für KaiScribe, Kompakt und Mitlauf:
-phrases.json → „transcribe1“ (Reihenfolge = Rang), „transcribe1_fehlhoerer“ (nur Stufe 1, für die Messung „wie viele der
+phrases.json → „transcribe1“ (die ersten 300 = gemessen beste Länge, 14.12.2026), „transcribe1_gross“ (alle 1000,
+Reihenfolge = Rang), „transcribe1_fehlhoerer“ (nur Stufe 1, für die Messung „wie viele der
 vorher falsch verstandenen Wörter kommen jetzt richtig“).
 
 Stufe 1 – belegte Fehlhörer (jeweils das richtige Wort), Häufigkeit entscheidet:
@@ -31,11 +32,15 @@ WIRBEL = ([f"C{i}" for i in range(1, 8)] + [f"Th{i}" for i in range(1, 13)] + [f
           + ["S1", "C1/C2", "C5/C6", "C6/C7", "Th12/L1", "L3/L4", "L4/L5", "L5/S1", "HWK", "BWK", "LWK"])
 KLASSEN = ["BI-RADS", "ACR", "Kellgren-Lawrence", "Kellgren und Lawrence", "Cobb-Winkel", "Garden", "Weber",
            "Weber A", "Weber B", "Weber C", "Tossy", "Rockwood", "Neer", "AO-Klassifikation", "Salter-Harris",
-           "Meyerding", "Outerbridge", "Bosniak", "Graf", "Tönnis", "CE-Winkel", "LCE-Winkel", "Alpha-Winkel",
-           "Hallux valgus", "Pfannendachwinkel", "Insall-Salvati", "Pasta-Läsion", "Hill-Sachs-Delle", "Bankart-Läsion",
+           "Meyerding", "Outerbridge", "Bosniak", "Graf", "Tönnis", "CE-Winkel", "LCE-Winkel",
+           "Hallux valgus", "Pfannendachwinkel", "Insall-Salvati", "Hill-Sachs-Delle", "Bankart-Läsion",
            "Tendinosis calcarea", "Schmorlsche Impressionen", "Dunn-Aufnahme", "Rosenberg-Aufnahme"]
 PRODUKTE = ["HIPPO", "KOALA", "LAMA", "FROG", "SQUIRREL", "PANDA", "RBfracture", "Rho", "Rho-Score", "Vara", "IB Lab"]
 ANAESTHESIE = ["Xylonest", "Carbostesin", "Lidocain", "Triamcinolon", "Lederlon", "Diprophos", "Volon A"]
+# Wörter aus Regel-/Code-Texten, die kein Diktat-Wortschatz sind, und Begriffe, die die Prüfung „unklarer Begriff“
+# (befund_regeln.unklare_begriffe) nicht kennt (tests/offline/test_unklare_begriffe.py liest phrases.json mit)
+NICHT = {"compile", "function", "templates", "geruest", "bausteine", "kuerzel", "befundtext", "segmente", "vorbefund",
+         "ergebnispunkt", "gegenprobe", "patella-tilt-winkel", "rho-teil", "post-km", "opportunistisches"}
 JARGON_ZIELE = {"unauffällig", "unauffälliger / unauffällig", "im übrigen unauffällig", "unauffällige"}
 
 
@@ -48,8 +53,8 @@ class Liste:
         self.aus, self.schon = [], set()
 
     def add(self, p):
-        p = _nk(p)
-        if len(p) < 2 or p.lower() in self.schon or len(self.aus) >= MAX:
+        p = _nk(p).rstrip(":").strip()
+        if len(p) < 2 or p.lower() in self.schon or p.lower() in NICHT or len(self.aus) >= MAX:
             return False
         self.schon.add(p.lower())
         self.aus.append(p)
@@ -149,7 +154,10 @@ def main():
     if a.schreiben:
         p = ROOT / "phrases.json"
         ph = json.loads(p.read_text(encoding="utf-8"))
-        ph["transcribe1"] = liste
+        # Messung 14.12.2026 (51 echte Diktate, Mitlauf-VM): mittel (300) WER 37,4 %, groß (1000) 37,5 %, 85er 38,5 %
+        # → ins Paket (transcribe1) die ersten MITTEL; die ganze Liste bleibt für spätere Messungen (transcribe1_gross)
+        ph["transcribe1"] = liste[:MITTEL]
+        ph["transcribe1_gross"] = liste
         ph["transcribe1_fehlhoerer"] = stufe1
         p.write_text(json.dumps(ph, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("phrases.json geschrieben")

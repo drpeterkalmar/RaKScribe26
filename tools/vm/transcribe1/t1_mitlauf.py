@@ -236,7 +236,7 @@ def main(argv=None, senden=t1_senden):
             os.remove(tokf)
     ph = json.load(open(os.environ.get("T1_PHRASES", os.path.join(HIER, "phrases.json")), encoding="utf-8"))
     chirp_liste = list(dict.fromkeys(ph["chirp"]))
-    t1_liste = list(dict.fromkeys(ph.get("transcribe1") or chirp_liste))
+    t1_liste = list(dict.fromkeys(ph.get("transcribe1_gross") or ph.get("transcribe1") or chirp_liste))
     vokabel = {"t1": chirp_liste[:1000],
                "t1_sm": (chirp_liste + [p for p in ph.get("chirp_sm", []) if p not in chirp_liste])[:1000],
                # transcribe1-umstellung-n1: Spezialwortliste (Fehlhörer zuerst) – mittel = die ersten 300, groß = alle

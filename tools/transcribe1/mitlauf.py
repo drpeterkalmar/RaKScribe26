@@ -44,8 +44,13 @@ MAX_MIN_NACHT = 120.0
 START = "2026-12-14"                  # Mitlauf-Woche ab hier, davor = Altbestand (ab --ab)
 ENDE = dt.date(2026, 12, 22)          # letzter Ordi-Tag des Mitlaufs
 AB = "20261102"
+# kaiscribe-transcribe1-umstellung-n1: ab diesem Tag erkennt KaiScribe selbst mit Transcribe 1 (Schalter-Datei
+# X:\KaiScribe\Daten\spracherkennung.json; kp sofort, rg nach Georgs Ok in RaK Senf 14.12. 20:41) → für diese Fälle
+# nichts mehr senden, der Produktionstext wird als „t1_echt“ gewertet. Zurück auf Chirp: Eintrag hier entfernen.
+ECHT_AB = {"kp": "20261215", "rg": "20261215"}
 VM_PROG = "C:\\RaK\\t1_mitlauf\\prog"
 VM_SCP = "dexa-rakauto:C:/RaK/t1_mitlauf/prog/"
+VM_NUTZUNG = VM_PROG + "\\kaiscribe_nutzung_lesen.py"
 
 
 # ───────────────────────────── reine Funktionen (tests/offline/test_transcribe1_mitlauf.py) ─────────────────────────────
@@ -128,7 +133,8 @@ def bericht_text(faelle, paare, kosten_usd, laeufe):
     letzte = laeufe[-1] if laeufe else {}
     t = ["# KaiScribe: stiller Mitlauf Gemini Transcribe 1 neben Chirp – Bericht",
          "",
-         f"Stand {dt.datetime.now():%d.%m.%Y %H:%M}. Nur Zahlen, keine Patientendaten. KaiScribe lief die ganze Zeit mit Chirp.",
+         f"Stand {dt.datetime.now():%d.%m.%Y %H:%M}. Nur Zahlen, keine Patientendaten. KaiScribe lief bis 14.12. mit Chirp, "
+         "ab 15.12. bei kp und rg mit Transcribe 1 (Abschnitt Echtbetrieb unten).",
          "",
          "Methode: echte KaiScribe-Diktate (kp/rg) mit vidiertem/gedrucktem Brief und KaiScribe-Ton (PCM) – Chirp = der "
          "Rohtext, den die Produktion damals bekam (keine neuen Chirp-Kosten); Transcribe 1 (eu, VERBATIM, de-DE) hört "
@@ -159,19 +165,65 @@ def bericht_text(faelle, paare, kosten_usd, laeufe):
     return "\n".join(t)
 
 
+def echt_zahlen(text):
+    """ENDTEXT-Zeilen des Nutzungs-Lesers (VM) → {art: {n, dauer_s, max_s, audio_s, fehl}} über alle PCs/Tage."""
+    aus = {}
+    for z in (text or "").splitlines():
+        if not z.startswith("ENDTEXT "):
+            continue
+        d = dict(x.split("=", 1) for x in z.split()[4:] if "=" in x)
+        e = aus.setdefault(d.get("art", "?"), {"n": 0, "dauer_s": 0.0, "max_s": 0.0, "audio_s": 0.0, "fehl": 0})
+        try:
+            e["n"] += int(d.get("n", 0))
+            e["dauer_s"] += float(d.get("dauer_s", 0))
+            e["max_s"] = max(e["max_s"], float(d.get("max_s", 0)))
+            e["audio_s"] += float(d.get("audio_s", 0))
+            e["fehl"] += int(d.get("fehl", 0))
+        except ValueError:
+            continue
+    return aus
+
+
+def echt_text(faelle, zahlen):
+    """Abschnitt „Echtbetrieb“ (umstellung-n1): Fehlerquote der Transcribe-1-Produktionstexte gegen den Endtext und die
+    Protokoll-Zahlen (Aufrufe, Wartezeit, Rückfälle auf Chirp). Vergleich: Chirp-Produktion vor der Umstellung."""
+    echt = [f for f in faelle if f.get("echt")]
+    vorher = [f for f in faelle if not f.get("echt") and "chirp" in (f.get("w") or {})]
+    t = [f"## Echtbetrieb mit Transcribe 1 (ab {min(ECHT_AB.values())[6:8]}.{min(ECHT_AB.values())[4:6]}., "
+         f"{', '.join(sorted(ECHT_AB))})", ""]
+    if echt:
+        s, c = W.summe(echt, "t1_echt"), W.summe(vorher, "chirp")
+        t.append(f"- {s['faelle']} Diktate mit Endtext: Fehlerquote Transcribe 1 {s['wer']} % (Chirp vor der Umstellung "
+                 f"{c['wer']} % an {c['faelle']} Diktaten; andere Diktate, nur Richtwert), Fachwörter {W._q(s['fachwort'])}, "
+                 f"Zahlen/Wirbelhöhen {W._q(s['zahlen'])}.")
+    else:
+        t.append("- Noch keine Diktate mit Endtext und KaiScribe-Ton (SpeechMagic-Diktate sind nicht messbar).")
+    t1, rf, ch = zahlen.get("transcribe1"), zahlen.get("rueckfall", {}).get("n", 0), zahlen.get("chirp")
+    if t1 and t1["n"]:
+        t.append(f"- Protokoll: Transcribe 1 {t1['n']} Aufrufe ({t1['audio_s'] / 60:.1f} min Ton), Wartezeit Ø "
+                 f"{t1['dauer_s'] / t1['n']:.1f} s (max {t1['max_s']:.1f} s), Rückfälle auf Chirp {rf} "
+                 f"({rf / t1['n'] * 100:.0f} %).")
+    if ch and ch["n"]:
+        t.append(f"- Chirp im selben Zeitraum: {ch['n']} Aufrufe, Wartezeit Ø {ch['dauer_s'] / ch['n']:.1f} s "
+                 f"(max {ch['max_s']:.1f} s).")
+    if not (t1 and t1["n"]) and not (ch and ch["n"]):
+        t.append("- Protokoll: keine Endtext-Zahlen gelesen.")
+    return "\n".join(t + [""])
+
+
 def abschluss_text(faelle, kosten_usd):
     kurz, grund = W.empfehlung(faelle)
     teil = [f for f in faelle if "t1" in (f.get("w") or {})]
     c, s = W.summe(teil, "chirp"), W.summe(teil, "t1")
     woche = [f for f in teil if f.get("tag", "") >= START]
-    z = ["KaiScribe-Mitlauf Transcribe 1 neben Chirp ist zu Ende (KaiScribe blieb bei Chirp).",
+    z = ["KaiScribe-Mitlauf Transcribe 1 ist zu Ende. Seit 15.12. erkennt KaiScribe bei kp und rg selbst mit Transcribe 1.",
          f"Verglichen: {len(teil)} echte KaiScribe-Diktate, {s['min']:.0f} Minuten Ton (davon {len(woche)} aus der Mitlauf-Woche).",
          f"Fehlerquote gegen den Endtext: Transcribe 1 {s['wer']} %, Chirp {c['wer']} %.",
          f"Fachwörter: Transcribe 1 {W._q(s['fachwort'])}, Chirp {W._q(c['fachwort'])}. "
          f"Zahlen/Wirbelhöhen: {W._q(s['zahlen'])} gegen {W._q(c['zahlen'])}.",
          f"Tempo Transcribe 1: {s['s_je_min'] or '–'} s je Minute Ton. Kosten gesamt {kosten_usd:.2f} $.",
          f"Empfehlung: {kurz} ({grund}).",
-         "👉 Peter: Umstellung auf Transcribe 1 ja/nein entscheiden, Bericht ~/cj/work/kaiscribe-transcribe1-mitlauf/"
+         "👉 Peter: Transcribe 1 behalten oder „Chirp zurück“ – Bericht ~/cj/work/kaiscribe-transcribe1-mitlauf/"
          "BERICHT-transcribe1-mitlauf.md"]
     return "\n".join(z)
 
@@ -259,7 +311,8 @@ def lauf(a):
             kanban_tun(f"KaiScribe-Mitlauf Transcribe 1: Kostengrenze {GRENZE_USD:.0f} $ erreicht – Mitlauf sendet nichts mehr "
                        f"(Buch {kp}). Bericht am 22.12. kommt trotzdem.")
         print(f"Kostengrenze erreicht ({GRENZE_USD - rest:.2f} $ von {GRENZE_USD:.0f} $) – nur Auswertung.")
-    args = ["--ab", a.ab, "--max-min", str(mm), "--varianten", a.varianten]
+    args = ["--ab", a.ab, "--max-min", str(mm), "--varianten", a.varianten,
+            "--echt-ab", ",".join(f"{k}={v}" for k, v in ECHT_AB.items())]
     if mm <= 0:
         args.append("--nur-auswerten")
     text = vm_lauf(args, mit_token=mm > 0)
@@ -287,13 +340,34 @@ def lauf(a):
     return 0
 
 
+def nutzung_lesen(bis=None):
+    """Nutzungs-Leser auf der VM (X: nur lesen) für die Tage ab ECHT_AB → Text (nur Zahlen). Fehler → ""."""
+    try:
+        ab = dt.datetime.strptime(min(ECHT_AB.values()), "%Y%m%d").date()
+        bis = bis or dt.date.today()
+        tage = ",".join(str(ab + dt.timedelta(days=i)) for i in range((bis - ab).days + 1))
+        if not tage:
+            return ""
+        r = sh(["scp", "-q", "-o", "BatchMode=yes", str(ROOT / "tools" / "vm" / "kaiscribe_nutzung_lesen.py"), VM_SCP],
+               timeout=120)
+        if r.returncode:
+            return ""
+        r = sh([sys.executable, str(ROOT / "tools" / "vm" / "x_lauf_hetzner.py"), VM_NUTZUNG, "--tage", tage],
+               timeout=600, env=dict(os.environ, VM_TIMEOUT="480"))
+        return r.stdout
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def bericht(a):
     faelle = json.loads((BUCH / "faelle.json").read_text(encoding="utf-8")) if (BUCH / "faelle.json").exists() else []
     paare = json.loads((BUCH / "paare.json").read_text(encoding="utf-8")) if (BUCH / "paare.json").exists() else []
     usd = kosten_summe(BUCH / "kosten.jsonl")
+    echt = echt_text(faelle, echt_zahlen(nutzung_lesen()))
     (BUCH / "BERICHT-transcribe1-mitlauf.md").write_text(
-        bericht_text(faelle, paare, usd, lesen_jsonl(BUCH / "laeufe.jsonl")), encoding="utf-8")
+        bericht_text(faelle, paare, usd, lesen_jsonl(BUCH / "laeufe.jsonl")) + "\n" + echt, encoding="utf-8")
     print(abschluss_text(faelle, usd))
+    print("\n".join(z[2:] for z in echt.splitlines() if z.startswith("- ")))
     return 0
 
 
