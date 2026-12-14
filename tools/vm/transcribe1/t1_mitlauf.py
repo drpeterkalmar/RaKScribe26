@@ -1,20 +1,26 @@
-r"""transcribe1-mitlauf-n1 (Peter 14.12.2026: „Ja“ zum stillen Mitlauf) – läuft auf der Automaten-VM als rakauto.
+r"""Stiller Mitlauf Gemini Transcribe 1 neben Chirp – VM-Teil (kaiscribe-transcribe1-mitlauf-n1, Peter 14.12.2026 „Ja“).
 
-Echte KaiScribe-Diktate (kp/rg, vidiert, PCM-WAV in M:\Diktate bzw. \\casmed\speech$\Diktate, seit 02.11., keine
-Testpatienten) gehen ein zweites Mal an Gemini Transcribe 1 – Testprojekt, Multi-Region eu, VERBATIM, de-DE,
-Fachwortliste = die Chirp-Liste der Produktion (phrases.json "chirp"). KaiScribe selbst bleibt unverändert bei chirp_3.
-Verglichen wird mit dem Chirp-Rohtext der Produktion (lernen.db stt, 0 € extra) gegen die vidierte Endfassung.
+Läuft auf der Automaten-VM als rakauto, gestartet vom Hetzner (tools/transcribe1/mitlauf.py, Nachtlauf 22:00 nach der
+Lern-Nacht 21:30). KaiScribe selbst bleibt bei chirp_3; dieser Lauf liefert NIE Text in einen Befund.
 
-Jedes Diktat wird nur EINMAL geschickt (Ergebnis bleibt auf der VM: %LOCALAPPDATA%\t1_mitlauf\hyp.jsonl).
-Ausgabe nur Summen/Zähler – keine Texte, keine Diktatnummern.
-  py -3.12 t1_mitlauf.py <max_neue_minuten> [ab_JJJJMMTT_fuer_teilsumme]
-Daneben: tok.json (1-h-Token des Testprojekts, wird nach dem Lesen gelöscht), phrases.json, misheard.py,
-misheard_words.json, de_50k.txt.
+Je KaiScribe-Diktat (kaiscribe_lernen lernen.db: status final, stt = Chirp-Rohtext der Produktion, final = vidierter bzw.
+gedruckter Brief aus CAS; Testpatient zählt nicht) mit KaiScribe-WAV in M:\Diktate (PCM 16 bit – SpeechMagic-WAVs sind
+Philips-CELP und werden nie gelesen; 1-s-Stille-WAVs übersprungen; nur lesen):
+  1. Transcribe 1 (gemini-transcribe-1, Vertex Multi-Region eu, Praxis-Projekt rakscribe, eigenes Dienstkonto
+     kaiscribe-t1-mitlauf nur mit Vertex-AI-Nutzerrolle, 1-h-Token), VERBATIM, de-DE, customVocabulary = die
+     Chirp-Liste der Produktion (phrases.json „chirp“); Variante t1_sm zusätzlich mit der SM-Liste.
+     Jedes Diktat geht je Variante nur EINMAL hinaus (Zwischenspeicher C:\RaK\t1_mitlauf\daten, 30 Tage).
+  2. Wertung (t1_wertung.py) gegen das eingegrenzte Endtext-Stück: Chirp-Rohtext vs. Transcribe 1.
+Ausgabe nach außen nur Zahlen je Fall (Tag, Kürzel, Minuten, Kennzahlen – keine Nummer, kein Text) und Fachwort-
+Paare aus der Fachwortliste; jede Zeile mit Ziffern ≥ 5 oder Datum wird verworfen (wie vm_sammeln.ausgabe).
+
+  py -3.12 t1_mitlauf.py --ab 20261102 --max-min 60 [--varianten t1,t1_sm] [--nur-auswerten] [--loeschen]
 """
+import argparse
 import array
 import base64
 import collections
-import difflib
+import hashlib
 import io
 import json
 import os
@@ -29,45 +35,55 @@ import wave
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
-AUS = os.path.expandvars(r"%LOCALAPPDATA%\t1_mitlauf")
-DB = r"C:\RaK\kaiscribe_lernen\daten\lernen.db"
-DIKTATE = "M:\\Diktate" if os.path.isdir("M:\\Diktate") else r"\\casmed\speech$\Diktate"
+sys.path.insert(1, os.path.join(HIER, "..", "..", "transcribe1"))   # im Repo (Tests); auf der VM liegt sie daneben
+import t1_wertung as W  # noqa: E402
+
+DB = os.environ.get("T1_DB", r"C:\RaK\kaiscribe_lernen\daten\lernen.db")
+DATEN = os.environ.get("T1_DATEN", r"C:\RaK\t1_mitlauf\daten")
 TESTPAT = "451898"
 MODELL, HOST = "gemini-transcribe-1", "https://aiplatform.eu.rep.googleapis.com"
-MAX_MIN_JE_DIKTAT = 7.0          # Inline-Grenze 20 MB (16 kHz PCM, base64)
-os.makedirs(AUS, exist_ok=True)
-MAX_NEU_MIN = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
-TEIL_AB = sys.argv[2] if len(sys.argv) > 2 else "20261214"
-TOKF = os.path.join(HIER, "tok.json")
-tok = json.load(open(TOKF, encoding="utf-8"))
-try:
-    os.remove(TOKF)
-except OSError:
-    pass
-PROJEKT, TOKEN = tok["projekt"], tok["token"]
-URL = "%s/v1/projects/%s/locations/eu/publishers/google/models/%s:generateContent" % (HOST, PROJEKT, MODELL)
-WORT = re.compile(r"[0-9]+(?:[.,][0-9]+)?|[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*")
-PH = json.load(open(os.path.join(HIER, "phrases.json"), encoding="utf-8"))
-VOKABEL = list(dict.fromkeys(PH["chirp"]))[:1000]
+MIN_S, MAX_MIN = 2.5, 7.0            # Stille-WAVs (1 s) / Inline-Grenze 20 MB (16 kHz PCM, base64)
+AUFBEWAHREN_S = 30 * 86400
+SPERRE = re.compile(r"\d{5,}|\b\d{1,2}\.\d{1,2}\.")
 
 
-def wav_info(p):
-    b = open(p, "rb").read()
+def diktate():
+    p = os.environ.get("T1_DIKTATE")
+    if p:
+        return p
+    return "M:\\Diktate" if os.path.isdir("M:\\Diktate") else r"\\casmed\speech$\Diktate"
+
+
+def aus(art, d, z):
+    """Eine Zeile nach außen – mit Ziffern-/Datumssperre."""
+    t = json.dumps(d, ensure_ascii=False)
+    if SPERRE.search(t):
+        z["zeile_gesperrt"] += 1
+        return
+    print(art + " " + t, flush=True)
+
+
+def wav_lesen(p):
+    """→ (int16-Array mono, Rate) oder (None, Grund). Nur PCM 16 bit."""
+    try:
+        b = open(p, "rb").read()
+    except OSError:
+        return None, "unlesbar"
     if b[:4] != b"RIFF":
-        return None
-    i, sr, ch, bits, data = 12, 16000, 1, 16, None
+        return None, "kein_riff"
+    i, sr, ch, data = 12, 16000, 1, None
     while i + 8 <= len(b):
         cid, n = b[i:i + 4], struct.unpack("<I", b[i + 4:i + 8])[0]
         if cid == b"fmt ":
             tag, ch, sr = struct.unpack("<HHI", b[i + 8:i + 16])
             bits = struct.unpack("<H", b[i + 22:i + 24])[0]
             if tag != 1 or bits != 16:
-                return None
+                return None, "nicht_pcm"
         elif cid == b"data":
             data = b[i + 8:i + 8 + n]
         i += 8 + n + (n & 1)
     if data is None:
-        return None
+        return None, "ohne_data"
     a = array.array("h")
     a.frombytes(data[:len(data) // 2 * 2])
     if ch == 2:
@@ -75,7 +91,7 @@ def wav_info(p):
     return a, sr
 
 
-def als_wav_bytes(a, sr):
+def wav_bytes(a, sr):
     f = io.BytesIO()
     w = wave.open(f, "wb")
     w.setnchannels(1)
@@ -86,175 +102,217 @@ def als_wav_bytes(a, sr):
     return f.getvalue()
 
 
-def t1(a, sr):
-    body = {"contents": [{"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav",
-             "data": base64.b64encode(als_wav_bytes(a, sr)).decode()}}]}],
-            "generationConfig": {"audioTranscriptionConfig": {"languageCodes": ["de-DE"], "mode": "VERBATIM",
-                                                              "customVocabulary": VOKABEL}}}
-    req = urllib.request.Request(URL, data=json.dumps(body).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + TOKEN})
-    for versuch in range(6):
+def kennung(nr):
+    return hashlib.sha256(("t1-mitlauf:" + str(nr)).encode()).hexdigest()[:16]
+
+
+class Fehler(Exception):
+    def __init__(self, code):
+        super().__init__(str(code))
+        self.code = code
+
+
+def t1_senden(url, token, audio, vokabel):
+    """→ (Text, Sekunden, usageMetadata). Wirft Fehler(code) bei endgültigem HTTP-Fehler."""
+    cfg = {"languageCodes": ["de-DE"], "mode": "VERBATIM"}
+    if vokabel:
+        cfg["customVocabulary"] = vokabel
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav",
+                       "data": base64.b64encode(audio).decode()}}]}],
+                       "generationConfig": {"audioTranscriptionConfig": cfg}}).encode()
+    for versuch in range(5):
+        req = urllib.request.Request(url, data=body, method="POST",
+                                     headers={"Content-Type": "application/json", "Authorization": "Bearer " + token})
         t0 = time.time()
         try:
             with urllib.request.urlopen(req, timeout=240) as r:
                 d = json.loads(r.read())
-            parts = d["candidates"][0]["content"]["parts"]
-            txt = "".join(x.get("text", "") for x in parts if not x.get("thought")).strip()
-            return txt, round(time.time() - t0, 2), d.get("usageMetadata", {})
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and versuch < 5:
-                time.sleep(15 * (versuch + 1))
+            if e.code in (429, 500, 503) and versuch < 4:
+                time.sleep(10 * (versuch + 1))
                 continue
-            return "\x00FEHLER HTTP %s" % e.code, 0, {}
-        except Exception as e:  # noqa: BLE001
-            return "\x00FEHLER " + type(e).__name__, 0, {}
-
-
-# ── Fälle ──
-seit = time.mktime(time.strptime("20261102", "%Y%m%d"))
-db = sqlite3.connect("file:" + DB + "?mode=ro", uri=True)
-faelle, z_aus = [], collections.Counter()
-for nr, ben, final, stt_roh in db.execute("SELECT nr, benutzer, final, stt FROM faelle "
-                                          "WHERE status = 'final' AND benutzer IN ('kp','rg')"):
-    p = os.path.join(DIKTATE, nr + ".wav")
-    if not os.path.exists(p) or os.path.getmtime(p) < seit:
-        z_aus["ohne_wav"] += 1
-        continue
-    if not final or TESTPAT in final or not (stt_roh or "").strip():
-        z_aus["ohne_ref_oder_chirp"] += 1
-        continue
-    faelle.append({"nr": nr, "ben": ben, "ref": final, "chirp": stt_roh, "wav": p,
-                   "neu": time.strftime("%Y%m%d", time.localtime(os.path.getmtime(p))) >= TEIL_AB})
-
-HYP = os.path.join(AUS, "hyp.jsonl")
-alt = {}
-if os.path.exists(HYP):
-    for zl in open(HYP, encoding="utf-8"):
-        d = json.loads(zl)
-        if not d["hyp"].startswith("\x00"):
-            alt[d["nr"]] = d
-offen = [f for f in faelle if f["nr"] not in alt]
-gesendet_min, usage, n_neu = 0.0, collections.Counter(), 0
-for f in offen:
-    w = wav_info(f["wav"])
-    if w is None:
-        z_aus["wav_unlesbar"] += 1
-        continue
-    a, sr = w
-    m = len(a) / sr / 60
-    if m < 1 / 60 or m > MAX_MIN_JE_DIKTAT:
-        z_aus["zu_kurz_oder_lang"] += 1
-        continue
-    if gesendet_min + m > MAX_NEU_MIN:
-        z_aus["deckel_naechstes_mal"] += 1
-        continue
-    hyp, dt, um = t1(a, sr)
-    gesendet_min += m
-    for k in ("promptTokenCount", "candidatesTokenCount", "totalTokenCount"):
-        usage[k] += int(um.get(k, 0) or 0)
-    n_neu += 1
-    with open(HYP, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"nr": f["nr"], "hyp": hyp, "dt": dt, "min": round(m, 3)}, ensure_ascii=False) + "\n")
-    if not hyp.startswith("\x00"):
-        alt[f["nr"]] = {"nr": f["nr"], "hyp": hyp, "dt": dt, "min": round(m, 3)}
-    else:
-        z_aus["fehler_" + hyp[1:30]] += 1
-
-print("FAELLE gesamt %d mit_t1 %d neu_gesendet %d ausgelassen %s" % (len(faelle), len(alt), n_neu, dict(z_aus)))
-print("MINUTEN_GESENDET %.2f" % gesendet_min)
-print("USAGE " + json.dumps(dict(usage)))
-
-
-# ── Auswertung (nur Summen) ──
-def norm(t):
-    return [w.lower() for w in WORT.findall(t or "")]
-
-
-def lev(a, b):
-    prev = list(range(len(b) + 1))
-    for i, x in enumerate(a, 1):
-        cur = [i] + [0] * len(b)
-        for j, y in enumerate(b, 1):
-            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y))
-        prev = cur
-    return prev[-1]
-
-
-LISTE = set()
-for p in PH["chirp"] + PH.get("chirp_sm", []):
-    for w in norm(p):
-        if len(w) >= 5 and not w.isdigit():
-            LISTE.add(w)
-de = {}
-for i, zl in enumerate(open(os.path.join(HIER, "de_50k.txt"), encoding="utf-8")):
-    t = zl.split()
-    if t:
-        de.setdefault(t[0].lower(), i)
-SEITE = {"links", "rechts", "beidseits", "li", "re", "linke", "linken", "linker", "linkes", "rechte", "rechten",
-         "rechter", "rechtes", "beidseitig"}
-VERNEIN = {"kein", "keine", "keinen", "keiner", "keines", "keinem", "nicht", "ohne", "frei", "unauffällig"}
-KLASSEN = (("liste", lambda w: w in LISTE),
-           ("selten", lambda w: len(w) >= 6 and not w.isdigit() and de.get(w, 10 ** 9) >= 20000),
-           ("seite", lambda w: w in SEITE), ("zahl", lambda w: w[:1].isdigit()), ("vernein", lambda w: w in VERNEIN))
-
-
-def fehlhoerer(h, r, max_len=4, min_ahnl=0.45):
-    out = {k: [0, 0] for k, _ in KLASSEN}
-    out["alle"] = [0, 0]
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, h, r, autojunk=False).get_opcodes():
-        if op == "equal":
-            for w in r[j1:j2]:
-                out["alle"][0] += 1
-                for k, sel in KLASSEN:
-                    if sel(w):
-                        out[k][0] += 1
-        elif op == "replace" and (i2 - i1) <= max_len and (j2 - j1) <= max_len:
-            a, b = "".join(h[i1:i2]), "".join(r[j1:j2])
-            if a != b and difflib.SequenceMatcher(None, a, b).ratio() < min_ahnl:
+            raise Fehler(e.code)
+        except (urllib.error.URLError, TimeoutError, OSError):
+            if versuch < 4:
+                time.sleep(10 * (versuch + 1))
                 continue
-            for w in r[j1:j2]:
-                out["alle"][1] += 1
-                for k, sel in KLASSEN:
-                    if sel(w):
-                        out[k][1] += 1
+            raise Fehler("netz")
+        parts = ((d.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        txt = "".join(x.get("text", "") for x in parts if not x.get("thought")).strip()
+        return txt, round(time.time() - t0, 2), d.get("usageMetadata") or {}
+    raise Fehler("versuche")
+
+
+def speicher_lesen(p):
+    out = {}
+    if os.path.exists(p):
+        for z in open(p, encoding="utf-8"):
+            try:
+                d = json.loads(z)
+            except ValueError:
+                continue
+            out[(d["k"], d["v"])] = d
     return out
 
 
-import misheard  # noqa: E402
-MH = misheard.compile_rules(misheard.load(HIER))
-QUELLEN = {"chirp_prod": lambda f: f["chirp"], "t1_liste": lambda f: alt[f["nr"]]["hyp"]}
+def speicher_aufraeumen(p, jetzt):
+    """Texte älter als 30 Tage löschen; die Merke „gesendet“ (ohne Text) bleibt, damit nichts zweimal hinausgeht."""
+    if not os.path.exists(p):
+        return 0
+    zeilen, n = [], 0
+    for d in speicher_lesen(p).values():
+        if d.get("hyp") is not None and jetzt - float(d.get("zeit") or jetzt) > AUFBEWAHREN_S:
+            d = {"k": d["k"], "v": d["v"], "zeit": d.get("zeit"), "min": d.get("min"), "abgelaufen": True}
+            n += 1
+        zeilen.append(json.dumps(d, ensure_ascii=False))
+    tmp = p + ".neu"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write("\n".join(zeilen) + ("\n" if zeilen else ""))
+    os.replace(tmp, p)
+    return n
 
-mit = [f for f in faelle if f["nr"] in alt]
-gruppen = [("alle", mit), ("kp", [f for f in mit if f["ben"] == "kp"]), ("rg", [f for f in mit if f["ben"] == "rg"]),
-           ("seit_%s" % TEIL_AB, [f for f in mit if f["neu"]])]
-for g, idx in gruppen:
-    mins = sum(alt[f["nr"]]["min"] for f in idx)
-    dts = sum(alt[f["nr"]]["dt"] for f in idx)
-    print("GRUPPE %s faelle %d min %.1f t1_s_je_min %.1f" % (g, len(idx), mins, dts / max(mins, 1e-9)))
-    for mh in (False, True):
-        for q, hol in QUELLEN.items():
-            s, fh = collections.Counter(), collections.defaultdict(lambda: [0, 0])
-            for f in idx:
-                h = hol(f)
-                if mh:
-                    h = misheard.apply(h, MH)
-                hh, rr = norm(h), norm(f["ref"])
-                s["lev"] += lev(hh, rr)
-                s["n_ref"] += len(rr)
-                for k, v in fehlhoerer(hh, rr).items():
-                    fh[k][0] += v[0]
-                    fh[k][1] += v[1]
-            t = "%s%s WER=%.1f%%" % (q, "+fehlhoer" if mh else "", 100 * s["lev"] / max(1, s["n_ref"]))
-            for k in ("alle", "liste", "selten", "seite", "zahl", "vernein"):
-                ok_, f_ = fh[k]
-                t += " FH_%s=%d/%d" % (k, f_, ok_ + f_)
-            print("ERG %s %s" % (g, t))
+
+def faelle_lesen(ab):
+    seit = time.mktime(time.strptime(ab, "%Y%m%d"))
+    db = sqlite3.connect("file:" + DB + "?mode=ro", uri=True)
+    try:
+        return [dict(zip(("nr", "ben", "stt", "final", "laeufe", "ez"), r)) for r in db.execute(
+            "SELECT nr, benutzer, stt, final, laeufe, erst_zeit FROM faelle WHERE status='final' AND erst_zeit >= ? "
+            "ORDER BY erst_zeit", (seit,))]
+    finally:
+        db.close()
+
+
+def main(argv=None, senden=t1_senden):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ab", default="20261102")
+    ap.add_argument("--max-min", type=float, default=0.0, help="höchstens so viele NEUE Audio-Minuten je Lauf (alle Varianten)")
+    ap.add_argument("--varianten", default="t1,t1_sm")
+    ap.add_argument("--nur-auswerten", action="store_true")
+    ap.add_argument("--loeschen", action="store_true", help="Ende: Zwischenspeicher mit allen Texten löschen")
+    a = ap.parse_args(argv)
     z = collections.Counter()
-    for f in idx:
-        a0 = fehlhoerer(norm(misheard.apply(f["chirp"], MH)), norm(f["ref"]))
-        a1 = fehlhoerer(norm(misheard.apply(alt[f["nr"]]["hyp"], MH)), norm(f["ref"]))
-        for k in ("alle", "seite", "zahl"):
-            z[k + "_" + ("t1_besser" if a1[k][1] < a0[k][1] else "t1_schlechter" if a1[k][1] > a0[k][1]
-                         else "gleich")] += 1
-    print("JEFALL %s %s" % (g, dict(sorted(z.items()))))
-print("T1_OK")
+    os.makedirs(DATEN, exist_ok=True)
+    sp = os.path.join(DATEN, "hyp.jsonl")
+    if a.loeschen:
+        n = 0
+        for name in os.listdir(DATEN):
+            os.remove(os.path.join(DATEN, name))
+            n += 1
+        print("T1_GELOESCHT %d" % n)
+        print("T1_OK")
+        return 0
+    tokf = os.environ.get("T1_TOK", os.path.join(HIER, "tok.json"))
+    tok = {}
+    if os.path.exists(tokf):
+        try:
+            tok = json.load(open(tokf, encoding="utf-8"))
+        finally:
+            os.remove(tokf)
+    ph = json.load(open(os.environ.get("T1_PHRASES", os.path.join(HIER, "phrases.json")), encoding="utf-8"))
+    chirp_liste = list(dict.fromkeys(ph["chirp"]))
+    vokabel = {"t1": chirp_liste[:1000],
+               "t1_sm": (chirp_liste + [p for p in ph.get("chirp_sm", []) if p not in chirp_liste])[:1000]}
+    fach = W.liste_norm(ph["chirp"] + ph.get("chirp_sm", []))
+    varianten = [v for v in a.varianten.split(",") if v in vokabel]
+    jetzt = time.time()
+    z["texte_abgelaufen"] = speicher_aufraeumen(sp, jetzt)
+    speicher = speicher_lesen(sp)
+    url = "%s/v1/projects/%s/locations/eu/publishers/google/models/%s:generateContent" % (
+        HOST, tok.get("projekt", ""), MODELL)
+    senden_ok = bool(tok.get("token")) and not a.nur_auswerten and a.max_min > 0
+    d_ordner = diktate()
+    gesendet_min = collections.Counter()
+    usage = collections.defaultdict(collections.Counter)
+    gestoppt = None
+    paare = collections.Counter()
+    for f in faelle_lesen(a.ab):
+        z["faelle_final"] += 1
+        if not (f["stt"] or "").strip() or not (f["final"] or "").strip():
+            z["ohne_stt_oder_final"] += 1
+            continue
+        if TESTPAT in f["final"]:
+            z["testpatient"] += 1
+            continue
+        if (f["laeufe"] or 1) > 1:
+            z["mehrteilig"] += 1      # Chirp-Rohtext = nur der letzte Lauf, die WAV evtl. mehr → nicht vergleichbar
+            continue
+        k = kennung(f["nr"])
+        offen = [v for v in varianten if (k, v) not in speicher]
+        audio, mi = None, None
+        if offen and senden_ok and gestoppt is None:
+            wp = os.path.join(d_ordner, f["nr"] + ".wav")
+            if not os.path.exists(wp):
+                z["ohne_wav"] += 1
+            else:
+                au, sr = wav_lesen(wp)
+                if au is None:
+                    z["wav_" + sr] += 1
+                else:
+                    mi = len(au) / float(sr) / 60.0
+                    if mi * 60 < MIN_S:
+                        z["wav_stille"] += 1
+                    elif mi > MAX_MIN:
+                        z["wav_zu_lang"] += 1
+                    else:
+                        audio = wav_bytes(au, sr)
+                        if os.path.exists(os.path.join(d_ordner, f["nr"] + ".rakscribe.json")):
+                            z["mit_merkdatei"] += 1
+        for v in offen:
+            if audio is None or gestoppt is not None:
+                break
+            if sum(gesendet_min.values()) + mi > a.max_min:
+                z["deckel_naechste_nacht"] += 1
+                break
+            try:
+                txt, dt, um = senden(url, tok["token"], audio, vokabel[v])
+            except Fehler as e:
+                z["fehler_%s_%s" % (v, e.code)] += 1
+                if e.code in (400, 401, 403, 404):
+                    gestoppt = e.code          # Zugang/Anfrage falsch → heute nichts weiter senden
+                gesendet_min[v] += mi        # evtl. schon berechnet
+                continue
+            gesendet_min[v] += mi
+            for kk in ("promptTokenCount", "candidatesTokenCount", "totalTokenCount"):
+                usage[v][kk] += int(um.get(kk) or 0)
+            d = {"k": k, "v": v, "hyp": txt, "dt": dt, "min": round(mi, 3), "zeit": jetzt}
+            with open(sp, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(d, ensure_ascii=False) + "\n")
+            speicher[(k, v)] = d
+            z["neu_" + v] += 1
+        # Wertung (aus dem Zwischenspeicher, jede Nacht neu – Spät-Vidierte kommen dazu)
+        hyps = {"chirp": f["stt"]}
+        dts, mins = {}, None
+        for v in varianten:
+            d = speicher.get((k, v))
+            if d and d.get("hyp"):
+                hyps[v] = d["hyp"]
+                dts[v] = d.get("dt")
+                mins = d.get("min")
+        if len(hyps) < 2:
+            continue
+        w = W.fall_werten(f["final"], hyps, fach)
+        if w is None:
+            z["kein_gemeinsames_stueck"] += 1
+            continue
+        z["gewertet"] += 1
+        tag = time.strftime("%Y-%m-%d", time.localtime(f["ez"]))
+        aus("T1_FALL", {"tag": tag, "ben": (f["ben"] or "?").lower()[:3], "min": mins, "w": w, "dt": dts}, z)
+        if "t1" in hyps:
+            ref_w = W.stueck(f["final"], hyps)[0]
+            for p, art in W.wortpaare(ref_w, hyps["chirp"], hyps["t1"], fach):
+                paare[(re.sub(r"\d", "#", p), art)] += 1
+    aus("T1_PAARE", [[p, art, n] for (p, art), n in paare.most_common(60)], z)
+    print("T1_GESENDET " + json.dumps({"min": {v: round(m, 3) for v, m in gesendet_min.items()},
+                                       "usage": {v: dict(u) for v, u in usage.items()}, "gestoppt": gestoppt}))
+    print("T1_ZAEHLER " + json.dumps(dict(z), ensure_ascii=False))
+    print("T1_OK")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:  # noqa: BLE001
+        print("T1_FEHLER " + type(e).__name__ + " " + re.sub(r"\d{5,}", "#", str(e)[:200]))
+        sys.exit(1)
