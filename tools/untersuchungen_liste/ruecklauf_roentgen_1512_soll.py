@@ -6,7 +6,7 @@ import os
 import sys
 
 REPO = sys.argv[1]
-HIER = os.path.dirname(os.path.abspath(__file__))
+HIER = os.path.expanduser("~/dev/RaKScribe26-work/roentgen_ruecklauf_n1")  # Arbeitsordner (roentgen.json, plan.json)
 sys.path.insert(0, os.path.join(REPO, "tools", "uebung"))
 import befund_kette as BK  # noqa: E402
 import soll_faelle as SF  # noqa: E402

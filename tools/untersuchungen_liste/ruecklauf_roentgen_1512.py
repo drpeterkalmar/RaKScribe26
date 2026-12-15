@@ -6,7 +6,7 @@ import os
 import re
 import sys
 
-HIER = os.path.dirname(os.path.abspath(__file__))
+HIER = os.path.expanduser("~/dev/RaKScribe26-work/roentgen_ruecklauf_n1")  # Arbeitsordner (roentgen.json, plan.json)
 REPO = sys.argv[1]
 ANWENDEN = "--anwenden" in sys.argv
 rows = json.load(open(os.path.join(HIER, "roentgen.json"), encoding="utf-8"))
