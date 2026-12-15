@@ -969,7 +969,11 @@ check("config.ini nicht lesbar (None) → letzter Stand bleibt",
       w.pegel_basis("rg") == 0.035 and w._pegel_cfg[1] == uhr.t, w._pegel_cfg)
 check("Wächter-Prozess liest die Schwellen aus config.ini neu und nennt sie in der Startzeile",
       "pegel_lesen=lambda: _cfg.pegel_still_lesen(CONFIG_FILE_PATH)" in (ROOT / "source_code/RaKScribe.py").read_text(
-          encoding="utf-8") and "Stille-Schwelle" in (ROOT / "source_code/RaKScribe.py").read_text(encoding="utf-8"))
+          encoding="utf-8") and "_sme.schwellen_text(CFG)" in (ROOT / "source_code/RaKScribe.py").read_text(encoding="utf-8"))
+check("Startzeile: „Stille-Schwelle 0.020, rg 0.035 + Rauschboden“; cfg ohne Felder → Standard",
+      M.schwellen_text(types.SimpleNamespace(sm_pegel_still=0.02, sm_pegel_still_kuerzel={"rg": 0.035}))
+      == "Stille-Schwelle 0.020, rg 0.035 + Rauschboden"
+      and M.schwellen_text(types.SimpleNamespace()) == "Stille-Schwelle 0.020 + Rauschboden")
 
 # Senf kommt später: läuft → fertig (nachladen alle 15 s)
 w, api, uhr, logs, warn, senf_box = neu_waechter(senf=dict(SENF, status="laeuft"))

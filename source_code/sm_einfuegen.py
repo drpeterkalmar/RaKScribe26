@@ -805,6 +805,13 @@ class Sitzung:
                 and self.text_zeit - self.text_seit >= RUHE_GLEICH_S)
 
 
+def schwellen_text(cfg):
+    """Startzeile des Wächters: „Stille-Schwelle 0.020, rg 0.035 + Rauschboden“ (cfg ohne Felder → Standard)."""
+    je = dict(getattr(cfg, "sm_pegel_still_kuerzel", None) or {})
+    return (f"Stille-Schwelle {float(getattr(cfg, 'sm_pegel_still', PEGEL_STILL) or PEGEL_STILL):.3f}"
+            + "".join(f", {k} {v:.3f}" for k, v in sorted(je.items())) + " + Rauschboden")
+
+
 def rauschboden(peaks, jetzt=None):
     """20.-Perzentil der Peaks [(t, p)] der letzten RAUSCH_FENSTER_S (None bei < RAUSCH_MIN_PROBEN Peaks)."""
     w = sorted(p for t, p in peaks if jetzt is None or jetzt - t <= RAUSCH_FENSTER_S + 1e-6)
