@@ -110,9 +110,14 @@ wörtlich ODER davon ≥ FOLGE_ANTEIL der Wörter in gleicher Reihenfolge; Proze
 bleiben. Bei „Text anders“ nennt das Log nur Zahlen (Längen, gemeinsamer Anfang, Wort-Anteile, Rahmen alt/neu, Anfangsstück),
 nie Text; das Textfeld wird nach jedem Fehlbeleg neu gesucht. Ein „unklar“-Fenster im selben Prozess ohne Startprozess hält
 die Vorgänger-Sitzung als Kandidat fürs nächste Fenster (Beleg gegen IHREN Text); die Warnung kommt dabei wie bisher.
+sm-diktatnummer-unklar-n4 (#699, Live 15.12.: kp 4× „unklar“, 2× Text der vorigen Sitzung GANZ aus KaiScribe-Zeilen, weil kp den
+Senf als Befund übernimmt): vierter Beleg-Weg, nur wenn der Text ohne KaiScribe-Zeilen < FOLGE_MIN_ZEICHEN hat – eigene
+Senf-/IB-Lab-Zeilen der Sitzung (keine Titel/Floskeln/Abgleich-Bausteine) zu ≥ FOLGE_EIGEN_ANTEIL wörtlich im neuen Fenster
+(zusammen ≥ FOLGE_MIN_ZEICHEN), oder ≥ 1 davon + ganzer Text ≥ FOLGE_GANZ_ANTEIL in Reihenfolge. Diagnose zusätzlich „eigene
+Zeilen alt N / davon in neu M“.
 Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
 test_sm_waechter_haenger.py (Teil 6: Frist, Herzschlag, Übergabe), test_sm_nummer_nachtrag.py (#699),
-test_sm_fortsetzung.py (sm-diktatnummer-unklar-n2), test_sm_fortsetzung_n3.py
+test_sm_fortsetzung.py (sm-diktatnummer-unklar-n2), test_sm_fortsetzung_n3.py, test_sm_fortsetzung_n4.py
 """
 import bisect
 import json
@@ -171,6 +176,15 @@ FOLGE_ZEILE_MIN = 15        # Titel anders: mindestens eine von KaiScribe eingef
 # (Senf-Rahmen samt Inhalt, eingefügte Senf-/IB-Lab-Zeilen, Marken) wörtlich im neuen Fenster, oder davon mindestens
 # FOLGE_ANTEIL der Wörter in gleicher Reihenfolge (Erkennung ändert das Ende, Arzt korrigiert/diktiert weiter).
 FOLGE_ANTEIL = 0.9          # Anteil der Wörter (ohne KaiScribe-Zeilen) von alt, die in gleicher Reihenfolge in neu stehen
+# sm-diktatnummer-unklar-n4 (#699, Live 15.12.: kp 4× „unklar“, davon 2× Text der vorigen Sitzung GANZ aus KaiScribe-Zeilen
+# – kp übernimmt den Senf als Befund → ohne KaiScribe-Zeilen 0 Zeichen, Weg 2/3 unmöglich): vierter Weg, nur wenn der Text
+# ohne KaiScribe-Zeilen < FOLGE_MIN_ZEICHEN hat. Die eigenen Zeilen dieser Sitzung (eingefügt/gesehen, je ≥ FOLGE_ZEILE_MIN,
+# ohne Rahmen, Titel „LWS:“, „…: unauffällig“, „Senf: …“, „Vergleich: …“) sind patientenbezogen: stehen davon mindestens
+# FOLGE_EIGEN_ANTEIL wörtlich im neuen Fenster und zusammen ≥ FOLGE_MIN_ZEICHEN → Beleg; oder mindestens eine davon steht
+# drin UND der ganze Text ist zu ≥ FOLGE_GANZ_ANTEIL (Wörter in Reihenfolge) wieder da (Arzt hat Senf-Zeilen umgestellt/
+# bearbeitet und weiter diktiert). Prozess, Kürzel, Startprozess-Sperre, FOLGE_S und zwei Lesungen bleiben.
+FOLGE_EIGEN_ANTEIL = 0.5    # Anteil der eigenen (Nicht-Floskel-)Zeilen von alt, die wörtlich im neuen Fenster stehen
+FOLGE_GANZ_ANTEIL = 0.85    # … oder: ganzer Text in Reihenfolge (mit mindestens einer eigenen Zeile wörtlich)
 FOLGE_KETTE_S = 600         # „unklar“-Fenster derselben Kette: so lange bleibt die Vorgänger-Sitzung Kandidat fürs nächste
 TEXT_LESEN_S = 1.0          # Fenstertext nachlesen (für „steht schon da“ und das Sicherheitsnetz)
 # kaiscribe-sm-einfuegen-wiederholen-n1 (Peter 24.11.2026, CASWS08/CASWS10): SpeechMagic lädt Text/Audio des (wieder)
@@ -877,6 +891,29 @@ def _in_folge(a, b):
     return len(spitzen)
 
 
+_FLOSKEL = re.compile(r"^(?:[^:]{0,60}:|(?:[^:]{0,60}:\s*)?(?:unauffällig|nicht beurteilbar|ohne besonderheiten|auffällig|"
+                      r"kein ergebnis)\.?|senf\b.*|vergleich\s*:.*|\(weitere serie läuft…?\))$", re.I)
+
+
+def folge_floskel(z):
+    """sm-diktatnummer-unklar-n4: Zeile, die bei vielen Patienten gleich ist (Titel „LWS und Hüfte:“, Sammel-Titel „IB Lab /
+    Rho:“, „LWS: unauffällig“, „Senf: …“, „Vergleich: …“, Rahmen) oder Abgleich-Zeile („IB Lab: …“, „⚠ …“, „Rho: …“ –
+    Bausteinsätze, oft gleich) → zählt nie als Beleg."""
+    k = " ".join(str(z or "").replace(SENF_FOLGE, "").replace(MARKE_KURZ, "").split())
+    return not k or k in RAHMEN_ZEILEN or bool(_FLOSKEL.match(k)) or _senf.ist_zusatz(k) or bool(IBL_PRAEFIX.match(k))
+
+
+def folge_eigene_zeilen(alt, neu, eigene=()):
+    """sm-diktatnummer-unklar-n4: eigene Zeilen dieser Sitzung (≥ FOLGE_ZEILE_MIN, keine Floskel), die als Zeile im Text
+    der vorigen Sitzung stehen → (N, M, Zeichen der M ohne Leerraum): M = davon wörtlich im neuen Fenster."""
+    zeilen_alt = {" ".join(z.replace(SENF_FOLGE, "").replace(MARKE_KURZ, "").split()) for z in _norm_text(alt).split("\n")}
+    fn = " " + " ".join(_flach(neu).replace(SENF_FOLGE, "").replace(MARKE_KURZ, "").split()) + " "
+    kand = {" ".join(str(z).replace(SENF_FOLGE, "").replace(MARKE_KURZ, "").split()) for z in eigene}
+    kand = [z for z in kand if len(z) >= FOLGE_ZEILE_MIN and not folge_floskel(z) and z in zeilen_alt]
+    drin = [z for z in kand if f" {z} " in fn]
+    return len(kand), len(drin), sum(len(z.replace(" ", "")) for z in drin)
+
+
 def folge_mass(alt, neu, eigene=()):
     """sm-diktatnummer-unklar-n3: Vergleich alt/neu NUR als Zahlen (nie Text im Log): Zeichen ohne Leerraum, gemeinsamer
     Anfang (% von alt), Wörter von alt in neu (% ohne Reihenfolge), Abdeckung in Reihenfolge (% ganzer Text und ohne
@@ -906,7 +943,8 @@ def folge_mass(alt, neu, eigene=()):
             "folge": pz(_in_folge(wa, wn), len(wa)), "folge_eigen": pz(_in_folge(wea, wen), len(wea)),
             "eigen_drin": bool(ea) and ea in en, "rahmen_alt": hat_senf(alt), "rahmen_neu": hat_senf(neu),
             "neu_anfang_von_alt": bool(fn) and len(fn) < len(fa) and fa.startswith(fn),
-            "alt_anfang_von_neu": bool(fa) and len(fa) < len(fn) and fn.startswith(fa)}
+            "alt_anfang_von_neu": bool(fa) and len(fa) < len(fn) and fn.startswith(fa),
+            **dict(zip(("eigene_alt", "eigene_neu", "eigene_zeichen"), folge_eigene_zeilen(alt, neu, eigene)))}
 
 
 def folge_mass_text(m):
@@ -917,7 +955,8 @@ def folge_mass_text(m):
     return (f"alt {m['alt']}/neu {m['neu']} Zeichen, ohne KaiScribe-Zeilen {m['alt_eigen']}/{m['neu_eigen']}, "
             f"Anfang gleich {m['anfang']} %, Wörter {m['worte']} %, in Reihenfolge {m['folge']} % "
             f"(ohne KaiScribe-Zeilen {m['folge_eigen']} %), Rahmen alt {jn(m['rahmen_alt'])}/neu {jn(m['rahmen_neu'])}, "
-            f"neu = Anfang von alt {jn(m['neu_anfang_von_alt'])}, alt = Anfang von neu {jn(m['alt_anfang_von_neu'])}")
+            f"neu = Anfang von alt {jn(m['neu_anfang_von_alt'])}, alt = Anfang von neu {jn(m['alt_anfang_von_neu'])}, "
+            f"eigene Zeilen alt {m.get('eigene_alt', 0)} / davon in neu {m.get('eigene_neu', 0)}")
 
 
 class Haenger(Exception):
@@ -1317,6 +1356,14 @@ class Waechter:
                 mass["wie"] = "Text ohne KaiScribe-Zeilen wieder da"
             elif m["alt_eigen"] >= FOLGE_MIN_ZEICHEN and m["folge_eigen"] >= 100 * FOLGE_ANTEIL:
                 mass["wie"] = f"Text zu {m['folge_eigen']} % wieder da"
+            elif (m["alt_eigen"] < FOLGE_MIN_ZEICHEN and m["eigene_zeichen"] >= FOLGE_MIN_ZEICHEN
+                  and m["eigene_neu"] >= FOLGE_EIGEN_ANTEIL * m["eigene_alt"] - 1e-9):
+                # sm-diktatnummer-unklar-n4: Text fast nur KaiScribe-Zeilen → eigene (patientenbezogene) Zeilen als Beleg
+                mass["wie"] = f"eigene Zeilen {m['eigene_neu']} von {m['eigene_alt']} wieder da"
+            elif (m["alt_eigen"] < FOLGE_MIN_ZEICHEN and m["eigene_neu"] >= 1
+                  and m["folge"] >= 100 * FOLGE_GANZ_ANTEIL):
+                mass["wie"] = (f"Text zu {m['folge']} % wieder da (fast nur KaiScribe-Zeilen, "
+                               f"eigene Zeilen {m['eigene_neu']} von {m['eigene_alt']})")
             else:
                 mass["m"] = m
                 return False, "Text anders"
