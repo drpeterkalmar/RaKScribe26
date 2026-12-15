@@ -281,7 +281,11 @@ def gemeinsam(fj):
                     g["wert_setzen"].append({"text": text, "art": art, "wert": wert, "neu": K.wert_setzen(text, art, wert)})
     for text in ("## Mammographie beidseits\n\n## Befund\nUnauffällig.\n\n## Ergebnis\nUnauffälliger Befund.",
                  "## Mammographie beidseits\n\n## Befund\nUnauffällig.\n\n## Ergebnis\n1. Zyste rechts.\n2. ACR B.",
-                 "Freitext ohne Abschnitte, BI-RADS 3.", ""):
+                 "Freitext ohne Abschnitte, BI-RADS 3.", "",
+                 # kaiscribe-kompakt-mammo-n1: Hausform alter Briefe „ACR: 3 BIRADS: 2“ / „ACR: 22 BIRADS: 22“ (re/li gleich)
+                 "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR c\n\n## Ergebnis\nMastopathie. ACR: 3 BIRADS: 2",
+                 "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR d\n\n## Ergebnis\nUnauffällig. ACR: 22 BIRADS: 22",
+                 "## Mammographie beidseits\n\n## Befund\nX.\n\n## Ergebnis\nBefund. ACR: 23 BIRADS: 12"):
         for art, wert in (("birads", "2"), ("acr", "D")):
             g["wert_setzen"].append({"text": text, "art": art, "wert": wert, "neu": K.wert_setzen(text, art, wert)})
         g["werte_lesen"].append({"text": text, "werte": K.werte_lesen(text)})

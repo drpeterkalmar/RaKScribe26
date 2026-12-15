@@ -176,6 +176,19 @@ check("eigene Titelzeile der VM fällt weg, „Im Vergleich …:“ bleibt",
       == ["Im Vergleich zur Voraufnahme vom 01.02.2023:", "Mammographie: Keine Herde."])
 check("echte Überschrift „Mammographie beidseits: …“ bleibt unverändert",
       K.vorbefund_absaetze(["Mammographie beidseits: Keine Herde."])[0] == ["Mammographie beidseits: Keine Herde."])
+check("VM-Titelzeile einer anderen Untersuchung („Röntgen des Thorax in 2 Ebenen“) fällt weg, „Im Vergleich …:“ + Überschrift getrennt",
+      K.vorbefund_absaetze(["Vorbefund vom 01.02.2023 übernommen – bitte prüfen", "Röntgen des Thorax in 2 Ebenen",
+                            "Im Vergleich zur Voraufnahme vom 01.02.2023: Inspektion und Palpation: Unauffällig."])[0]
+      == ["Im Vergleich zur Voraufnahme vom 01.02.2023:", "Inspektion und Palpation: Unauffällig."])
+check("VM-Titel vorn an einem Satz ohne Trenner („… beidseits Die Patientin …“) fällt weg, „Inspektion & Palpation“ erkannt",
+      K.vorbefund_absaetze(["Mammographie beidseits und Mammasonographie beidseits Die Patientin kommt zur Kontrolle.",
+                            "Inspektion & Palpation: Unauffällig."])[0]
+      == ["Die Patientin kommt zur Kontrolle.", "Inspektion & Palpation: Unauffällig."]
+      and K.vorbefund_absaetze(["Mammographie beidseits – Screening und Mammasonographie beidseits Inspektion & Palpation: "
+                                "Unauffällig."])[0] == ["Inspektion & Palpation: Unauffällig."])
+check("Leiste liest Hausform „ACR: 22 BIRADS: 22“ (re/li gleich) als ACR B / BI-RADS 2, nicht die Vara-Dichte",
+      K.werte_lesen("## M\n\n## Befund\nVara: neutral, Dichte ACR d\n\n## Ergebnis\nUnauffällig. ACR: 22 BIRADS: 22")
+      == {"acr": "B", "birads": "2"})
 check("Vorbefund-Feld: oben oder im Abgleich-Eintrag", K.vorbefund_ablage(RH60) == VB and K.vorbefund_ablage(NEU) == VB
       and K.vorbefund_ablage({}) == {})
 

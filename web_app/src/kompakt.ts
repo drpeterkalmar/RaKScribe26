@@ -64,8 +64,8 @@ export function kopfText(nr: string, labels: string[]): string {
 export const pruefzeilen = (text: string): string[] => (text || '').split('\n').filter(z => PRUEF_RX.test(z));
 
 // ── BI-RADS-/ACR-Leiste (nur Mammo) ──
-const ACR_RX = () => /(?<![\p{L}\d_])(ACR)([\s:]*)([A-Da-d1-4])(?![\p{L}\d_])/gu;
-const BIRADS_RX = () => /(?<![\p{L}\d_])(BI[\s-]?RADS)([\s:]*)([0-6](?:\s?[a-c](?![\p{L}\d_]))?)(?![\p{L}\d_])/giu;
+const ACR_RX = () => /(?<![\p{L}\d_])(ACR)([\s:]*)([A-Da-d1-4])(?:(?<=[1-4])\3)?(?![\p{L}\d_])/gu;   // „ACR: 22“ = re/li gleich
+const BIRADS_RX = () => /(?<![\p{L}\d_])(BI[\s-]?RADS)([\s:]*)([0-6](?:\s?[a-c](?![\p{L}\d_]))?)(?:(?<=\d)\3)?(?![\p{L}\d_])/giu;
 export type Art = 'acr' | 'birads';
 const ACR_ZIFFER: Record<string, string> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
 

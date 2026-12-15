@@ -145,9 +145,19 @@ def _ohne_empfehlung(text):
 # Kopfzeile „Vorbefund vom … übernommen – bitte prüfen“ (ohne ⚠, also nicht rot).
 _VB_KOPF = re.compile(r"^\s*Vorbefund\s+vom\s+(\S+?)\s+übernommen\b", re.I)
 _VB_TITELWORT = re.compile(r"mammogra|sonogra|mamma|screening", re.I)
-_VB_VERBINDER = {"und", "oder", "der", "die", "des", "beider", "von", "zur", "zum"}
+_VB_VERBINDER = {"und", "oder", "&", "/", "der", "die", "des", "beider", "von", "zur", "zum"}
 _VB_KEIN_KOPF = re.compile(r"^(?:ACR|BI[\s-]?RADS|Dichte|Kategorie|Score)\b", re.I)
-_VB_ABSATZ = re.compile(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ][\wäöüß\-]*(?:\s+(?:und|oder|[A-ZÄÖÜ][\wäöüß\-]*)){0,3}\s*:(?:\s|$))")
+_VB_ABSATZ = re.compile(r"(?<=[.!?:])\s+(?=[A-ZÄÖÜ][\wäöüß\-]*(?:\s+(?:und|oder|&|[A-ZÄÖÜ][\wäöüß\-]*)){0,3}\s*:(?:\s|$))")
+
+
+# VM-Titel vorn an einem Absatz ohne Trenner: „Mammographie beidseits und Mammasonographie beidseits Die Patientin …“
+_VB_TITEL_VORN = re.compile(r"^((?:Mammogra|Mammasonogra|Sonogra|Mamma)[^.:!?]*?\b(?:beidseits|bds\.?|rechts|links|Screening))"
+                            r"\s+(?=[A-ZÄÖÜ])")
+
+
+def _vb_titelzeile(z):
+    """Erste Zeile nach der VM-Kopfzeile ohne Doppelpunkt und ohne Satzende = Titel der VM (heute_titel)."""
+    return ":" not in z and not re.search(r"[.!?]$", z) and len(z) <= 140
 
 
 def vorbefund_ablage(d):
@@ -190,8 +200,11 @@ def vorbefund_titel(zeilen):
         z = " ".join(str(z).split())
         if not z or _VB_KOPF.match(z):
             continue
-        if ":" not in z and not re.search(r"[.!?]$", z) and _VB_TITELWORT.search(z) and len(z) <= 140:
+        if _vb_titelzeile(z):
             return z
+        m = _VB_TITEL_VORN.match(z)
+        if m:
+            return m.group(1).strip()
         rest = _vb_kopf_heraus(z)
         return z[:len(z) - len(rest)].strip() if rest != z else ""
     return ""
@@ -210,10 +223,11 @@ def vorbefund_absaetze(zeilen):
         if m:
             datum = datum or m.group(1).rstrip(".,;")
             continue
-        if not out and ":" not in z and not re.search(r"[.!?]$", z) and _VB_TITELWORT.search(z) and len(z) <= 140:
-            continue                                   # reine Titelzeile der VM (heute_titel)
+        if not out and _vb_titelzeile(z):
+            continue                                   # reine Titelzeile der VM (heute_titel, auch „Röntgen des Thorax …“)
         if not out:
-            z = _vb_kopf_heraus(z)
+            m = _VB_TITEL_VORN.match(z)
+            z = z[m.end():] if m else _vb_kopf_heraus(z)
         teile, pos = [], 0
         for m2 in _VB_ABSATZ.finditer(z):
             kopf = z[m2.end():]
@@ -761,8 +775,9 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
             if i in benutzt or not (b.inhalt or b.pruef or b.vara):
                 continue
             name = b.name
-            if b.vorbefund or (b.vara and re.fullmatch(r"\s*mammo\w*\s*", name or "", re.I)):
-                name = vorbefund_titel(b.vorbefund) or "Mammographie"   # n1: CAS-Leistungen fehlen noch – nie „Mammo“
+            if b.vorbefund or re.fullmatch(r"\s*mammo\w*\s*", name or "", re.I):
+                vt = vorbefund_titel(b.vorbefund)                     # n1: CAS-Leistungen fehlen noch – nie „Mammo“
+                name = vt if _VB_TITELWORT.search(vt or "") else "Mammographie"
             t, h = _senf_teil(b, name, vergleich, st.vorbefund_datum, ibl_da)
             vergleich = []
             teile.append(t)
@@ -1083,8 +1098,8 @@ def lampe_text(zustaende, zeiten=None, gruende=None):
 
 
 # ───────────────────────────── BI-RADS-/ACR-Leiste (nur Mammo) ─────────────────────────────
-_ACR_RX = re.compile(r"\b(ACR)([\s:]*)([A-Da-d1-4])(?![\wäöü])")
-_BIRADS_RX = re.compile(r"\b(BI[\s-]?RADS)([\s:]*)([0-6](?:\s?[a-c](?![\wäöü]))?)(?![\wäöü])", re.I)
+_ACR_RX = re.compile(r"\b(ACR)([\s:]*)([A-Da-d1-4])(?:(?<=[1-4])\3)?(?![\wäöü])")   # „ACR: 22“ = re/li gleich
+_BIRADS_RX = re.compile(r"\b(BI[\s-]?RADS)([\s:]*)([0-6](?:\s?[a-c](?![\wäöü]))?)(?:(?<=\d)\3)?(?![\wäöü])", re.I)
 
 
 _ACR_ZIFFER = {"1": "A", "2": "B", "3": "C", "4": "D"}

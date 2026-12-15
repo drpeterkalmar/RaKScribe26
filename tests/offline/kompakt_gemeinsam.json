@@ -693,6 +693,42 @@
    "art": "acr",
    "wert": "D",
    "neu": "ACR D."
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR c\n\n## Ergebnis\nMastopathie. ACR: 3 BIRADS: 2",
+   "art": "birads",
+   "wert": "2",
+   "neu": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR c\n\n## Ergebnis\nMastopathie. ACR: 3 BIRADS: 2"
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR c\n\n## Ergebnis\nMastopathie. ACR: 3 BIRADS: 2",
+   "art": "acr",
+   "wert": "D",
+   "neu": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR c\n\n## Ergebnis\nMastopathie. ACR: D BIRADS: 2"
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR d\n\n## Ergebnis\nUnauffällig. ACR: 22 BIRADS: 22",
+   "art": "birads",
+   "wert": "2",
+   "neu": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR d\n\n## Ergebnis\nUnauffällig. ACR: 22 BIRADS: 2"
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR d\n\n## Ergebnis\nUnauffällig. ACR: 22 BIRADS: 22",
+   "art": "acr",
+   "wert": "D",
+   "neu": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR d\n\n## Ergebnis\nUnauffällig. ACR: D BIRADS: 22"
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nX.\n\n## Ergebnis\nBefund. ACR: 23 BIRADS: 12",
+   "art": "birads",
+   "wert": "2",
+   "neu": "## Mammographie beidseits\n\n## Befund\nX.\n\n## Ergebnis\n1. Befund. ACR: 23 BIRADS: 12.\n2. BI-RADS 2."
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nX.\n\n## Ergebnis\nBefund. ACR: 23 BIRADS: 12",
+   "art": "acr",
+   "wert": "D",
+   "neu": "## Mammographie beidseits\n\n## Befund\nX.\n\n## Ergebnis\n1. Befund. ACR: 23 BIRADS: 12.\n2. ACR D."
   }
  ],
  "werte_lesen": [
@@ -859,6 +895,27 @@
   },
   {
    "text": "",
+   "werte": {
+    "acr": "",
+    "birads": ""
+   }
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR c\n\n## Ergebnis\nMastopathie. ACR: 3 BIRADS: 2",
+   "werte": {
+    "acr": "C",
+    "birads": "2"
+   }
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nVara: neutral, Dichte ACR d\n\n## Ergebnis\nUnauffällig. ACR: 22 BIRADS: 22",
+   "werte": {
+    "acr": "B",
+    "birads": "2"
+   }
+  },
+  {
+   "text": "## Mammographie beidseits\n\n## Befund\nX.\n\n## Ergebnis\nBefund. ACR: 23 BIRADS: 12",
    "werte": {
     "acr": "",
     "birads": ""
