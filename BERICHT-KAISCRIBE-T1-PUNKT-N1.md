@@ -1,7 +1,7 @@
 # kaiscribe-t1-punkt-n1 — gesprochenes „Punkt“ → „.“ (Teil 1: Bau)
 
 **Auftrag:** Peter 15.12.2026 (RaK Senf): „Bitte ‚.‘ statt ‚Punkt‘“ – LWS in 2 Ebenen, Befundzeile „…skonvexe Skoliose Punkt“, KaiScribe Kompakt, kp.
-**Version:** VERSION_NEU (auf main, enthält 3.35.20–3.35.23). **Live:** noch nicht – Einspielen/Abnahme macht der Folgeauftrag
+**Version:** 3.35.24 (auf main, enthält 3.35.20–3.35.23). **Live:** noch nicht – Einspielen/Abnahme macht der Folgeauftrag
 `kaiscribe-t1-punkt-n1-einspielen` (Peters Wort 15.12. 10:31: heute in der Ordi-Zeit tauschen, nicht bis 20:10 warten).
 
 ## Ursache
@@ -40,5 +40,5 @@
 ## Abschluss
 „Punkt“ wird jetzt zu „.“ – direkt nach der Spracherkennung und noch einmal im fertigen Befund (auch Doppelpunkt,
 Semikolon, Fragezeichen, Komma; „2 Komma 5“ wird „2,5“). Wörter wie Punktion oder „am Punkt“ bleiben.
-Version VERSION_NEU ist fertig gebaut und getestet. Das Einspielen läuft gleich anschließend als eigener Schritt
+Version 3.35.24 ist fertig gebaut und getestet. Das Einspielen läuft gleich anschließend als eigener Schritt
 (heute in der Ordi-Zeit, mit Sicherung, nie während eines Diktats); die Arzt-PCs holen es beim nächsten CAS-Start.

@@ -1,6 +1,6 @@
-# kaiscribe-t1-punkt-n1-einspielen – KaiScribe VERSION_NEU („Punkt“ → „.“) freigeben, auf X: tauschen, abnehmen
+# kaiscribe-t1-punkt-n1-einspielen – KaiScribe 3.35.24 („Punkt“ → „.“) freigeben, auf X: tauschen, abnehmen
 
-Folge von `kaiscribe-t1-punkt-n1` (Bericht `BERICHT-KAISCRIBE-T1-PUNKT-N1.md`). main = **VERSION_NEU**, enthält 3.35.20–3.35.22
+Folge von `kaiscribe-t1-punkt-n1` (Bericht `BERICHT-KAISCRIBE-T1-PUNKT-N1.md`). main = **3.35.24**, enthält 3.35.20–3.35.22
 (Nur-Befund, SM-Wächter-Pausenschwelle, Phlebo-Satzbibliothek) – nichts davon zurückdrehen.
 
 **ZEIT (Peter 15.12.2026 10:31, RaK Senf): „Bitte alles gleich fixen, ich arbeite heute bis abends und würde gerne noch
@@ -8,8 +8,8 @@ optimieren.“** = Peters ausdrückliches Wort für den Tausch in der Ordi-Zeit.
 Diktats tauschen (laufende Aufnahme/Wächter-Diktat prüfen, sonst kurz warten). Kein Gemini-Notschalter.
 
 ## Ablauf
-1. **Freigabe-Beleg** (Pflicht, Georg 12.12.): `tools/uebung/freigabe.py pruefen` für VERSION_NEU → `docs/freigabe/VERSION_NEU.json`
-   grün. Release VERSION_NEU per `build-exe.yml` (workflow_dispatch) bauen, Windows-UI-Test grün.
+1. **Freigabe-Beleg** (Pflicht, Georg 12.12.): `tools/uebung/freigabe.py pruefen` für 3.35.24 → `docs/freigabe/3.35.24.json`
+   grün. Release 3.35.24 per `build-exe.yml` (workflow_dispatch) bauen, Windows-UI-Test grün.
 2. **Sicherung + Rollback**: wie beim letzten Tausch (NB-Aufnahme 3.35.18/3.35.19 über die VM: `vm_tausch.py`, Rückweg
    `vm_tausch.py zurueck`). Alte EXE auf X: sichern, dann tauschen. Arzt-PCs holen das Update beim nächsten CAS-Start.
 3. **Browser-/UI-Probe** (ein Browser, `--mute-audio`) und **Probe mit echter Aufnahme**: Testpatient 451898 (nie vidieren,
