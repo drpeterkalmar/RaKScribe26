@@ -1,5 +1,8 @@
 # kaiscribe-sm-becken-n1-einspielen – KaiScribe 3.35.28 + ris-mods (Abholer 1.3.27, opus_senf) einspielen und abnehmen
 
+**Stand 15.12. 20:47:** main ist inzwischen **3.35.29** (14c3798, enthält 3.35.28 + Standardbefunde/Schreibraum). Zuerst prüfen,
+ob 3.35.29 schon eingespielt ist (anderer Folgeauftrag); sonst die aktuelle main-Version einspielen, nicht 3.35.28 allein.
+
 Folge von `kaiscribe-sm-becken-n1` (Bericht `BERICHT-KAISCRIBE-SM-BECKEN-N1.md`, Teil 1 = Bau, alles auf main).
 - RaKScribe26 main = **3.35.28** (fc4a3ef), enthält 3.35.27 – nichts davon zurückdrehen.
 - ris-mods main **ed484e2e**: `ibl/abholer.py` 1.3.27 + `ibl/vorbefund.py` (Hersteller-Ausschluss), `opus_senf/senf_abgleich.py`
