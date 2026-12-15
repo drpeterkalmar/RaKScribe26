@@ -1,4 +1,4 @@
-# Bericht kaiscribe-transcribe1-umstellung-n2 (Stand 15.12.2026 03:40)
+# Bericht kaiscribe-transcribe1-umstellung-n2 (Stand 15.12.2026 04:25)
 
 Folgeauftrag FOLGEJOB-ABNAHME-EINSPIELEN.md: 3.35.19 abnehmen und einspielen, Transcribe 1 für kp und rg, Rückfall Chirp.
 
@@ -35,12 +35,14 @@ Folgeauftrag FOLGEJOB-ABNAHME-EINSPIELEN.md: 3.35.19 abnehmen und einspielen, Tr
    Transcribe 1 mit 300er-Liste 102 richtig → 11 mehr richtig (17 neu richtig, 6 neu falsch). Vorsicht: die Liste stammt teils aus denselben Diktaten.
 
 ## Übung
-Siehe Nachtrag unten (Mac-Lauf `einspielen --nach-spiegeln` nach grünem Beleg).
+Mac 04:20 aus dem Beleg-Stand (4fb91bf): `vm_uebung.py einspielen --nach-spiegeln` rc 0 → **Heute live = 3.35.19**, Morgen leer,
+älter 3.35.18/17/15/14/13 (3.35.11 entfernt). 7 Tage neu gespiegelt (0 Fehler), Gerüst 0 Fehler, Gate 618/618 gleich, Öffnen 1238/1238,
+Soll 56/56. Offen nur Hinweis: rg hat in der Übung die Wahl „morgen“ (Morgen ist leer) – nicht geprüft, ob er dann live sieht.
 
 ## Abschluss
 KaiScribe 3.35.19 läuft seit heute 03:25 auf X:, ab dem nächsten Start nehmen Peter und Georg Transcribe 1 statt Chirp (auch in Kompakt).
 Geprüft auf der Automaten-VM mit Testdiktaten (Büro-PC ist aus): kp und rg mit Transcribe 1 richtig, Wirbelhöhen und Zahlen stimmen; bei einer Störung springt Chirp von selbst ein.
-Freigabe-Prüfung grün (56/56 Soll-Fälle, Übung 618/618 gleich).
+Freigabe-Prüfung grün (56/56 Soll-Fälle, Übung 618/618 gleich); die Übung läuft ebenfalls auf 3.35.19.
 Zurück auf Chirp: „Chirp zurück“ in RaK Senf – nur der Schalter, ohne neue Version, wirkt beim nächsten Diktat.
 Fachwortliste 300 Wörter. Fehlerquote an 49 echten Diktaten: Chirp 41,3 %, Transcribe 1 mit 85er-Liste 38,5 %, 300er 37,4 %, 1000er 37,5 %.
 Von 120 früher falsch verstandenen Fachwörtern kamen mit Chirp 91 richtig, mit Transcribe 1 jetzt 102.
