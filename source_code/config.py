@@ -17,6 +17,9 @@ from typing import Dict, List, Optional
 
 import senf_anzeige as _senf
 
+PEGEL_STILL_STANDARD = 0.02     # sm-pause-pegel-rg-n1: Stille-Schwelle der SM-Pausenerkennung (Peak 0…1)
+PEGEL_STILL_DECKEL = 0.06       # … höher nie (Sprache am SpeechMike 0,1–0,8 bleibt sicher darüber)
+
 STANDARD_INHALT = (
     "[SETTINGS]\n"
     "# Befund-KI: gemini (Vertex AI, gemini-3.5-flash am EU-Endpoint — Schlüssel aus kaiscribe-praxis-key.json)\n"
@@ -106,10 +109,58 @@ class Config:
     waechter_ordner: str = "X:\\KaiScribe\\Daten\\waechter"
     sm_uebernehmen_taste: str = "ctrl+alt+s"   # Nachtrag 21.11. 21:13: „Übernehmen“ = Senf-Rahmen/[SENF]-Marken weg (aus = keine Taste)
     sm_senf_rahmen: str = "strich"   # senf-je-untersuchung-n1 Nachtrag 2: „strich“ (————Senf————) | „minus“ (----- Senf -----, Rückfall)
+    # sm-pause-pegel-rg-n1 (15.12.2026, Georg RH 39): Stille-Schwelle der SM-Pausenerkennung (Peak 0…1), Standard und je
+    # Kürzel (PEGEL_STILL_rg = 0.035); der Wächter liest sie alle 30 s neu (wirkt ohne EXE-Tausch/Neustart)
+    sm_pegel_still: float = PEGEL_STILL_STANDARD
+    sm_pegel_still_kuerzel: Dict[str, float] = field(default_factory=dict)
     maske_tasten: Dict[str, str] = field(default_factory=dict)  # v3.15.0: [MASKE] NAECHSTES_FELD = FF … (überschreibt masken.json)
     maske_tasten_ambient: Dict[str, str] = field(default_factory=dict)  # v3.15.4: [MASKE] AMBIENT_UEBERNEHMEN = PLAY …
     angelegt: bool = False      # Datei fehlte und wurde mit Standardwerten angelegt
     warnungen: List[str] = field(default_factory=list)
+
+
+def _pegel_wert(roh, name, warnungen):
+    """„0.035“ / „0,035“ → float in (0, PEGEL_STILL_DECKEL]; darüber gedeckelt, sonst None (Warnung)."""
+    roh = str(roh or "").strip().replace(",", ".")
+    if not roh:
+        return None
+    try:
+        x = float(roh)
+    except ValueError:
+        x = None
+    if x is None or not x > 0:
+        warnungen.append(f"config.ini: {name} = {roh!r} ist keine Schwelle > 0 — wird ignoriert.")
+        return None
+    if x > PEGEL_STILL_DECKEL:
+        warnungen.append(f"config.ini: {name} = {roh} über {PEGEL_STILL_DECKEL} (Sprache) — gedeckelt.")
+        x = PEGEL_STILL_DECKEL
+    return x
+
+
+def pegel_still_aus(sek, warnungen):
+    """[SETTINGS] PEGEL_STILL (Standard) und PEGEL_STILL_<kürzel> → (Standard, {kürzel: Schwelle})."""
+    standard = _pegel_wert(sek.get("PEGEL_STILL", ""), "PEGEL_STILL", warnungen) or PEGEL_STILL_STANDARD
+    je = {}
+    for k in sek:
+        kl = str(k).lower()
+        if kl.startswith("pegel_still_") and len(kl) > len("pegel_still_"):
+            x = _pegel_wert(sek.get(k, ""), k.upper(), warnungen)
+            if x is not None:
+                je[kl[len("pegel_still_"):]] = x
+    return standard, je
+
+
+def pegel_still_lesen(path):
+    """Für den Wächter (alle 30 s): config.ini neu lesen → (Standard, {kürzel: Schwelle}) bzw. None (fehlt/fehlerhaft)."""
+    parser = configparser.ConfigParser()
+    try:
+        with open(path, "r", encoding="utf-8-sig", errors="replace") as f:
+            parser.read_file(f)
+    except (OSError, configparser.Error):
+        return None
+    if not parser.has_section("SETTINGS"):
+        return None
+    return pegel_still_aus(parser["SETTINGS"], [])
 
 
 def _int(sek, name, standard, warnungen):
@@ -224,6 +275,7 @@ def load_config(path):
     cfg.sm_uebernehmen_taste = (sek.get("SM_UEBERNEHMEN_TASTE", "") or cfg.sm_uebernehmen_taste).strip().lower()
     r = (sek.get("SM_SENF_RAHMEN", "") or cfg.sm_senf_rahmen).strip().lower()
     cfg.sm_senf_rahmen = r if r in ("strich", "minus") else "strich"
+    cfg.sm_pegel_still, cfg.sm_pegel_still_kuerzel = pegel_still_aus(sek, cfg.warnungen)
     # v3.15.0 (Peter 14.10., Mammo-Maske): Tastenbelegung der Maske, z. B. [MASKE] NAECHSTES_FELD = FF INSTR
     if parser.has_section("MASKE"):
         for name in ("NAECHSTES_FELD", "VORIGES_FELD", "UEBERNEHMEN", "MASKE_UMSCHALTEN"):

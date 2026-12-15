@@ -34,6 +34,9 @@ Ablauf (eigener Hintergrund-Thread, Takt 0,5 s, blockiert die Oberfläche nie):
      Pause jetzt über den SPRACHPEGEL: Core-Audio-Peak der Aufnahme-Sitzung(en) von CASSpeechMagic (alle aktiven
      Aufnahmegeräte). Einfügen nur, wenn ≥ PAUSE_S kein Pegel ≥ PEGEL_STILL UND das Textfeld ≥ RUHE_GLEICH_S unverändert
      (Erkennung fertig). Pegel nicht messbar → nie. Die Mikrofonanzeige zählt nur noch für FREMDE Apps (dann warten).
+     sm-pause-pegel-rg-n1 (15.12.2026): Schwelle einstellbar (config.ini PEGEL_STILL, je Kürzel PEGEL_STILL_<kürzel>, alle
+     30 s neu gelesen) und adaptiv: still = Peak < max(Schwelle, Rauschboden × 1,6), höchstens 0,06; Rauschboden =
+     20.-Perzentil der Peaks der letzten 10 s dieses Diktats. Log nennt Schwelle und Rauschboden.
   4. Sicherheitsnetz (nur wegen der Marke, nie wegen des Inhalts): Schließt das Diktatfenster, während noch eine
      „[SENF“-Marke drinsteht → deutliche Warnung im
      KaiScribe-Fenster + Merker „senf_offen“ (für eine spätere Prüfung der Vidierliste). KaiScribe ändert den Brief nie.
@@ -178,6 +181,16 @@ RUHE_GLEICH_S = 2.0         # … und das Textfeld ≥ 2 s unverändert (Erkennu
 # kaiscribe-sm-senf-diktatpause-n1 (Nachtrag 24.11. 14:30): echte Diktatpause = Sprachpegel, nicht die Mikrofonanzeige
 PAUSE_S = 2.0               # so lange ununterbrochen still (gemessen), bevor eingefügt wird
 PEGEL_STILL = 0.02          # Peak (0…1) darunter = still (≈ −34 dBFS; Sprache am SpeechMike typ. 0,1–0,8)
+# sm-pause-pegel-rg-n1 (15.12.2026, Georg RH 39: Grundrauschen ~0,02 → 3× geöffnet, nie „Pause erkannt“): Schwelle aus
+# config.ini (PEGEL_STILL, je Kürzel PEGEL_STILL_<kürzel>, alle PEGEL_CFG_S neu gelesen) und adaptiv je Diktat: Rauschboden =
+# RAUSCH_PERZENTIL der Peaks der letzten RAUSCH_FENSTER_S; still = Peak < max(Schwelle, Boden × RAUSCH_FAKTOR), höchstens
+# PEGEL_DECKEL. Die zweite Bedingung (Feld ≥ RUHE_GLEICH_S unverändert) bleibt unverändert Pflicht.
+PEGEL_DECKEL = 0.06         # Schwelle nie höher (Sprache bleibt sicher darüber)
+RAUSCH_FENSTER_S = 10.0     # Peaks so weit zurück für den Rauschboden
+RAUSCH_PERZENTIL = 0.2      # … davon das 20.-Perzentil
+RAUSCH_FAKTOR = 1.6         # still = unter Boden × 1,6
+RAUSCH_MIN_PROBEN = 6       # weniger Peaks im Fenster (< 3 s gemessen) → nur die eingestellte Schwelle
+PEGEL_CFG_S = 30            # config.ini-Schwellen so oft neu lesen
 PEGEL_LUECKE_S = 1.5        # länger keine Messung (z. B. während der Kontrolle) → Pause beginnt neu
 PEGEL_PROBEN = 8            # je Takt so viele Peak-Lesungen …
 PEGEL_ABSTAND_S = 0.02      # … im Abstand von 20 ms (Sprache zwischen zwei Silben nicht „überhören“)
@@ -760,6 +773,9 @@ class Sitzung:
         self.still_seit = None                  # Beginn der aktuell gemessenen Stille (None = spricht/unbekannt)
         self.still_max = 0.0                    # höchster Peak in der aktuellen Stille (Log, Schwelle einstellen)
         self.pegel_zeit = None                  # Zeit der letzten Pegel-Messung
+        self.peaks = []                         # sm-pause-pegel-rg-n1: [(Zeit, Peak)] der letzten RAUSCH_FENSTER_S
+        self.schwelle = PEGEL_STILL             # … zuletzt verwendete Stille-Schwelle und Rauschboden (Log)
+        self.boden = None
         self.gemeldet = set()                   # Warte-Gründe, die schon geloggt sind (je Einfüge-Runde einmal)
         self.edit = None
         self.text_seit = None                   # Zeit der ERSTEN Lesung des aktuellen Textstands (Ruhe-Prüfung)
@@ -787,6 +803,20 @@ class Sitzung:
         """Fenster ≥ RUHE_ALTER_S alt UND Textfeld seit ≥ RUHE_GLEICH_S unverändert (Lesungen gleich)."""
         return (self.text_seit is not None and jetzt - self.t0 >= RUHE_ALTER_S
                 and self.text_zeit - self.text_seit >= RUHE_GLEICH_S)
+
+
+def rauschboden(peaks, jetzt=None):
+    """20.-Perzentil der Peaks [(t, p)] der letzten RAUSCH_FENSTER_S (None bei < RAUSCH_MIN_PROBEN Peaks)."""
+    w = sorted(p for t, p in peaks if jetzt is None or jetzt - t <= RAUSCH_FENSTER_S + 1e-6)
+    if len(w) < RAUSCH_MIN_PROBEN:
+        return None
+    return w[int(RAUSCH_PERZENTIL * (len(w) - 1))]
+
+
+def still_schwelle(basis, boden):
+    """Verwendete Schwelle: max(eingestellte Schwelle, Rauschboden × RAUSCH_FAKTOR), gedeckelt bei PEGEL_DECKEL."""
+    x = basis if boden is None else max(basis, boden * RAUSCH_FAKTOR)
+    return min(x, PEGEL_DECKEL)
 
 
 def versuch_abstand(n):
@@ -897,7 +927,7 @@ class Waechter:
 
     def __init__(self, api, cfg, merker, log=print, warnen=None, jetzt=time.time, lese_senf=_senf.lesen,
                  lese_ibl=ibl_bausteine_lesen, existiert=os.path.exists, ausloeser=None, entfernen=os.remove,
-                 frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None):
+                 frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None, pegel_lesen=None):
         self.api, self.cfg, self.merker, self.log = api, cfg, merker, log
         self.warnen = warnen or (lambda nr, text: None)
         self.jetzt, self.lese_senf, self.lese_ibl, self.existiert = jetzt, lese_senf, lese_ibl, existiert
@@ -928,6 +958,9 @@ class Waechter:
         self.fortsetzung_n = 0
         self.start_zuletzt = -1e18     # sm-diktatnummer-unklar-n3: Entstehung des jüngsten seit dem Start erfassten Prozesses
         self._starts_sperre = threading.Lock()   # #699: Startwache läuft in einem eigenen Thread
+        # sm-pause-pegel-rg-n1: pegel_lesen() → (Standard, {kürzel: Schwelle}) | None – config.ini alle PEGEL_CFG_S neu
+        self.pegel_lesen = pegel_lesen
+        self._pegel_cfg = (None, -1e9)
 
     # sm-waechter-haenger-n1: jeder Einfüge-Aufruf mit harter Frist
     def _mit_frist(self, was, fn, *args):
@@ -1609,7 +1642,7 @@ class Waechter:
                          f"warte mit dem Einfügen")
                 s.ruhe_gemeldet = True
             return
-        self.log(f"[SM] {s.nr}: Pause erkannt ({pause:.1f} s still, Peak ≤ {s.still_max:.3f}), Feld "
+        self.log(f"[SM] {s.nr}: Pause erkannt ({pause:.1f} s still, Peak ≤ {s.still_max:.3f}, {self._schwelle_text(s)}), Feld "
                  f"{s.text_zeit - s.text_seit:.1f} s unverändert – füge ein")
         s.gemeldet.clear()
         s.ruhe_gemeldet = False
@@ -1638,10 +1671,37 @@ class Waechter:
             ok, grund = self._api("einfuegen_vor", s.edit, "\r\n".join(senf), anker)
         return ok, grund
 
+    @staticmethod
+    def _schwelle_text(s):
+        """Log: verwendete Schwelle + Rauschboden (sm-pause-pegel-rg-n1)."""
+        b = "–" if s.boden is None else f"{s.boden:.3f}"
+        return f"Schwelle {s.schwelle:.3f}, Rauschboden {b}"
+
     def _warte(self, s, grund, text):
         if grund not in s.gemeldet:
             s.gemeldet.add(grund)
             self.log(f"[SM] {s.nr}: {text} – warte mit dem Einfügen")
+
+    def pegel_basis(self, benutzer):
+        """Eingestellte Stille-Schwelle für dieses Kürzel (config.ini PEGEL_STILL_<kürzel>, sonst PEGEL_STILL)."""
+        wert, zeit = self._pegel_cfg
+        jetzt = self.jetzt()
+        if self.pegel_lesen is not None and (wert is None or jetzt - zeit >= PEGEL_CFG_S):
+            try:
+                neu = self.pegel_lesen()
+            except Exception:
+                neu = None
+            neu = neu or wert                       # nicht lesbar → letzter Stand
+            if neu is not None and wert is not None and neu != wert:
+                self.log(f"[SM] Stille-Schwelle aus config.ini neu: Standard {neu[0]:.3f}"
+                         + "".join(f", {k} {v:.3f}" for k, v in sorted(neu[1].items())))
+            self._pegel_cfg = (neu, jetzt)
+            wert = neu
+        if wert is None:
+            wert = (getattr(self.cfg, "sm_pegel_still", PEGEL_STILL) or PEGEL_STILL,
+                    dict(getattr(self.cfg, "sm_pegel_still_kuerzel", None) or {}))
+        standard, je = wert
+        return min(float(je.get(str(benutzer or "").lower(), standard)), PEGEL_DECKEL)
 
     def _pause(self, s, jetzt):
         """Echte Diktatpause? → Dauer der gemessenen Stille (≥ PAUSE_S) oder None (warten, Grund einmal geloggt).
@@ -1667,9 +1727,14 @@ class Waechter:
             s.still_seit = None
             self._warte(s, "unbekannt", f"Mikrofon {m}, Sprachpegel nicht messbar")
             return None
-        if p >= PEGEL_STILL:
+        if n > 0:                                   # nur echte Messungen (nicht „keine Sitzung = 0“) zählen zum Boden
+            s.peaks.append((jetzt, p))
+        s.peaks = [x for x in s.peaks if jetzt - x[0] <= RAUSCH_FENSTER_S + 1e-6]
+        s.boden = rauschboden(s.peaks, jetzt)
+        s.schwelle = still_schwelle(self.pegel_basis(s.benutzer), s.boden)
+        if p >= s.schwelle:
             s.still_seit = None
-            self._warte(s, "spricht", f"Mikrofon aktiv, es wird gesprochen (Peak {p:.3f})")
+            self._warte(s, "spricht", f"Mikrofon aktiv, es wird gesprochen (Peak {p:.3f}, {self._schwelle_text(s)})")
             return None
         if s.still_seit is None or luecke:
             s.still_seit, s.still_max = jetzt, p

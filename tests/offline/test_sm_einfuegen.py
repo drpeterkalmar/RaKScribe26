@@ -853,6 +853,124 @@ check("Selbsttest zeigt den Sprachpegel (für die Abnahme am PC)",
 check("Konstanten: Pause 2 s, Feld 2 s, Schwelle < 0,05", M.PAUSE_S == 2.0 and M.RUHE_GLEICH_S == 2.0
       and 0 < M.PEGEL_STILL < 0.05)
 
+# ── sm-pause-pegel-rg-n1 (15.12.2026, Georg RH 39): Grundrauschen ~0,02 → 3× geöffnet, nie „Pause erkannt“ ──────────
+# Schwelle einstellbar (config.ini PEGEL_STILL, je Kürzel PEGEL_STILL_<kürzel>) + adaptiver Rauschboden je Diktat
+check("rauschboden: < 6 Peaks → None; 20.-Perzentil der letzten 10 s (ältere zählen nicht)",
+      M.rauschboden([(0, 0.02)] * 5, 0) is None
+      and M.rauschboden([(t, v) for t, v in enumerate([0.019, 0.021, 0.022, 0.025, 0.03, 0.4, 0.5, 0.3, 0.2, 0.6])], 9)
+      == 0.021
+      and M.rauschboden([(-30 + i, 0.5) for i in range(10)] + [(i, 0.02) for i in range(6)], 5) == 0.02)
+check("still_schwelle: max(Schwelle, Boden × 1,6), gedeckelt bei 0,06; ohne Boden = Schwelle",
+      M.still_schwelle(0.02, None) == 0.02 and abs(M.still_schwelle(0.02, 0.021) - 0.0336) < 1e-9
+      and M.still_schwelle(0.035, 0.018) == 0.035 and M.still_schwelle(0.02, 0.3) == M.PEGEL_DECKEL
+      and M.still_schwelle(0.2, None) == M.PEGEL_DECKEL and M.PEGEL_DECKEL == 0.06)
+
+pp = os.path.join(tmp, "pegel.ini")
+open(pp, "w", encoding="utf-8").write("[SETTINGS]\nPEGEL_STILL_rg = 0,035\nPEGEL_STILL_mh = 0.2\nPEGEL_STILL_xy = abc\n")
+c = C.load_config(pp)
+check("config: PEGEL_STILL Standard 0.02; PEGEL_STILL_rg = 0,035 (Komma) → rg 0.035; > 0,06 gedeckelt; Unsinn ignoriert, "
+      "beides mit Warnung", C.Config().sm_pegel_still == 0.02 and c.sm_pegel_still == 0.02
+      and c.sm_pegel_still_kuerzel == {"rg": 0.035, "mh": 0.06}
+      and sum("PEGEL_STILL_" in x for x in c.warnungen) == 2, (c.sm_pegel_still_kuerzel, c.warnungen))
+open(pp, "w", encoding="utf-8").write("[SETTINGS]\nPEGEL_STILL = 0.025\nPEGEL_STILL_RG = 0.04\n")
+check("config: PEGEL_STILL = 0.025 gilt für alle; Kürzel groß geschrieben → klein; pegel_still_lesen liest neu; "
+      "Datei fehlt → None", C.pegel_still_lesen(pp) == (0.025, {"rg": 0.04})
+      and C.load_config(pp).sm_pegel_still == 0.025 and C.pegel_still_lesen(pp + ".fehlt") is None)
+check("config.ini-Beispiel nennt PEGEL_STILL und PEGEL_STILL_rg",
+      "# PEGEL_STILL = 0.02" in (ROOT / "config.ini").read_text(encoding="utf-8")
+      and "# PEGEL_STILL_rg = 0.035" in (ROOT / "config.ini").read_text(encoding="utf-8"))
+
+CMD_RG = CMD.replace("-u kp", "-u rg")
+TITEL_RG = TITEL.replace("User: kp", "User: rg")
+RAUSCHEN = (0.021, 0.030, 0.019, 0.022, 0.025, 0.020, 0.028, 0.018)     # Georg 15.12.: Peaks 0,016–0,030 ohne Sprache
+
+
+def rauschen(t):
+    return RAUSCHEN[int(round(t * 2)) % len(RAUSCHEN)]
+
+
+def neu_pegel(kuerzel="rg", standard=0.02, je=None, pegel_lesen=None, text=""):
+    cfg = types.SimpleNamespace(sm_senf=["kp", "rg"], sm_ibl=[], senf_ordner="S", ibl_ablage=ABL,
+                                sm_schalter_ordner=os.path.join(tmp, "Bruecke"), sm_pegel_still=standard,
+                                sm_pegel_still_kuerzel=dict(je or {}))
+    w, api, uhr, logs, warn, box = neu_waechter(cfg=cfg, senf=SENF)
+    w.pegel_lesen = pegel_lesen
+    api.mikro = SM_MIK
+    takte(w, uhr, 1)
+    if kuerzel == "rg":
+        oeffnen(api, uhr, cmd=CMD_RG, titel=TITEL_RG, text=text)
+    else:
+        oeffnen(api, uhr, text=text)
+    api.t_auf = uhr.t
+    return w, api, uhr, logs
+
+
+# Gegenprobe: ohne Rauschboden (alte feste Schwelle 0,02) wäre RH 39 nie eingefügt worden
+alt = M.RAUSCH_MIN_PROBEN
+M.RAUSCH_MIN_PROBEN = 10 ** 6
+w, api, uhr, logs = neu_pegel(text="Diktat vom Arzt.\r\n")
+z = lauf(w, api, uhr, 100, sprache=rauschen)
+M.RAUSCH_MIN_PROBEN = alt
+check("RH 39 nachgestellt, alte feste Schwelle 0,02: Grundrauschen 0,018–0,030 → 100 s nie „Pause erkannt“ (Fehlerbild)",
+      z == [] and any("es wird gesprochen (Peak 0.0" in l for l in logs), (z, logs[-3:]))
+# rg mit PEGEL_STILL_rg = 0.035 → eingefügt, Log nennt Schwelle und Rauschboden
+w, api, uhr, logs = neu_pegel(je={"rg": 0.035}, text="Diktat vom Arzt.\r\n")
+z = lauf(w, api, uhr, 30, sprache=rauschen)
+check("RH 39 mit PEGEL_STILL_rg = 0.035: Grundrauschen → eingefügt (genau einmal, ≥ 2 s nach dem Öffnen)",
+      len(z) == 1 and z[0] >= M.PAUSE_S and api.texte["E100"].count(SENF_Z[1]) == 1, (z, logs))
+check("… Log „Pause erkannt (… Schwelle 0.035, Rauschboden 0.0xx)“",
+      any(re.search(r"Pause erkannt \(.*Schwelle 0\.035, Rauschboden (–|0\.0[12]\d)\)", l) for l in logs), logs)
+# ohne Kürzel-Wert, nur adaptiv: Rauschboden × 1,6 hebt die Schwelle über Georgs Grundrauschen
+w, api, uhr, logs = neu_pegel(text="Diktat vom Arzt.\r\n")
+z = lauf(w, api, uhr, 30, sprache=rauschen)
+check("RH 39 nur mit Rauschboden (Schwelle 0,02): eingefügt, sobald ≥ 6 Peaks gemessen sind (Boden × 1,6 > 0,030)",
+      len(z) == 1 and z[0] <= 10 and any(re.search(r"Pause erkannt .*Schwelle 0\.03\d, Rauschboden 0\.0", l)
+                                          for l in logs), (z, logs))
+# kp bleibt bei 0,02, auch wenn rg 0,035 hat
+w, api, uhr, logs = neu_pegel(kuerzel="kp", je={"rg": 0.035})
+check("Schwelle je Kürzel: kp → Standard 0.02, rg → 0.035, unbekannt → Standard; nie über 0,06",
+      w.pegel_basis("kp") == 0.02 and w.pegel_basis("rg") == 0.035 and w.pegel_basis("RG") == 0.035
+      and w.pegel_basis("xy") == 0.02 and neu_pegel(je={"rg": 0.5})[0].pegel_basis("rg") == M.PEGEL_DECKEL)
+
+# Sicherheit: Georg spricht (0,1–0,4) mit Grundrauschen in den Wortlücken → nie eingefügt (Schwelle höchstens 0,06)
+w, api, uhr, logs = neu_pegel(je={"rg": 0.035})
+sprechen = lambda t: rauschen(t) if t < 1.0 or (t % 3.0) >= 2.0 else (0.1, 0.25, 0.4, 0.15)[int(t * 2) % 4]  # noqa: E731
+z = lauf(w, api, uhr, 60, sprache=sprechen, erkennung=lambda t: t > 1.5)
+s_rg = next(x for x in w.sitzungen.values() if x is not None)
+check("Sprechen 0,1–0,4 mit 1-s-Lücken im Grundrauschen, 60 s → nie eingefügt; Schwelle blieb ≤ 0,06",
+      z == [] and s_rg.schwelle <= M.PEGEL_DECKEL, (z, s_rg.schwelle, logs[-3:]))
+check("… Log „es wird gesprochen (Peak …, Schwelle …, Rauschboden …)“",
+      any(re.search(r"es wird gesprochen \(Peak 0\.\d{3}, Schwelle 0\.0\d\d, Rauschboden", l) for l in logs), logs)
+# Sprechen bis 20 s, dann Pause im Grundrauschen (Erkennung fertig bei 20,5 s) → in der Pause eingefügt
+w, api, uhr, logs = neu_pegel(je={"rg": 0.035})
+z = lauf(w, api, uhr, 40, sprache=lambda t: (0.3 if 1.0 <= t < 20.0 else rauschen(t)), erkennung=lambda t: 1.5 <= t < 20.5)
+check("Sprechen bis 20 s, danach Grundrauschen → eingefügt nach ≥ 2 s Pegel-Stille und ≥ 2 s ruhigem Feld",
+      len(z) == 1 and z[0] >= 20.0 + M.PAUSE_S and z[0] >= 20.5 + M.RUHE_GLEICH_S - 0.5, (z, logs))
+# lauter Raum über dem Deckel (0,07) → nie (Sprache und Rauschen nicht mehr trennbar)
+w, api, uhr, logs = neu_pegel(je={"rg": 0.035})
+z = lauf(w, api, uhr, 30, sprache=lambda t: 0.07)
+check("Grundrauschen 0,07 (über dem Deckel 0,06) → nie eingefügt", z == [], (z, logs[-2:]))
+
+# config.ini wird alle 30 s neu gelesen: PEGEL_STILL_rg erst später eingetragen → wirkt ohne Neustart
+box_cfg = {"w": (0.02, {})}
+M_alt = M.RAUSCH_MIN_PROBEN
+M.RAUSCH_MIN_PROBEN = 10 ** 6                    # nur die eingestellte Schwelle prüfen
+w, api, uhr, logs = neu_pegel(pegel_lesen=lambda: box_cfg["w"], text="Diktat vom Arzt.\r\n")
+z1 = lauf(w, api, uhr, 20, sprache=rauschen)
+box_cfg["w"] = (0.02, {"rg": 0.035})
+z2 = lauf(w, api, uhr, 45, sprache=rauschen)
+M.RAUSCH_MIN_PROBEN = M_alt
+check("config.ini neu gelesen (alle 30 s): PEGEL_STILL_rg nachgetragen → ohne Neustart eingefügt, Log „Stille-Schwelle … neu“",
+      z1 == [] and len(z2) == 1 and any("Stille-Schwelle aus config.ini neu: Standard 0.020, rg 0.035" in l for l in logs),
+      (z1, z2, logs[-4:]))
+w.pegel_lesen = lambda: None
+w._pegel_cfg = (w._pegel_cfg[0], uhr.t - 60)     # Lesen fällig
+check("config.ini nicht lesbar (None) → letzter Stand bleibt",
+      w.pegel_basis("rg") == 0.035 and w._pegel_cfg[1] == uhr.t, w._pegel_cfg)
+check("Wächter-Prozess liest die Schwellen aus config.ini neu und nennt sie in der Startzeile",
+      "pegel_lesen=lambda: _cfg.pegel_still_lesen(CONFIG_FILE_PATH)" in (ROOT / "source_code/RaKScribe.py").read_text(
+          encoding="utf-8") and "Stille-Schwelle" in (ROOT / "source_code/RaKScribe.py").read_text(encoding="utf-8"))
+
 # Senf kommt später: läuft → fertig (nachladen alle 15 s)
 w, api, uhr, logs, warn, senf_box = neu_waechter(senf=dict(SENF, status="laeuft"))
 takte(w, uhr, 1)

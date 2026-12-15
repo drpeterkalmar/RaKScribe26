@@ -8317,12 +8317,15 @@ def sm_waechter_main(nachfolger=False):
 
     w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: warnungen.append((nr, text)),
                       ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI),
-                      neustart=neustart if exe else None, uebergabe=uebergabe)
+                      neustart=neustart if exe else None, uebergabe=uebergabe,
+                      pegel_lesen=lambda: _cfg.pegel_still_lesen(CONFIG_FILE_PATH))   # sm-pause-pegel-rg-n1: alle 30 s
     zustand["w"] = w
     t = _sme.Thread(w, log=log).start()
     _sme.Herzschlag(t, neustart=neustart if exe else None, log=log).start()
     log(f"[SM] Wächter-Prozess {app_version()} gestartet ({wer}, pid {os.getpid()}{', Nachfolger' if nachfolger else ''}; "
-        f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'}"
+        f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'}; Stille-Schwelle "
+        f"{CFG.sm_pegel_still:.3f}" + "".join(f", {k} {v:.3f}" for k, v in sorted(CFG.sm_pegel_still_kuerzel.items()))
+        + " + Rauschboden"
         + (f"; {len(uebergabe)} offene(s) Diktat(e) vom Vorgänger" if uebergabe else "") + ")")
     waechter_ordner = getattr(CFG, "waechter_ordner", _lz.ORDNER_STANDARD)
     lebenszeichen = _lz.Takt(waechter_ordner, app_version(), nachfolger=nachfolger, log=log, lokal=lokal).starten()
