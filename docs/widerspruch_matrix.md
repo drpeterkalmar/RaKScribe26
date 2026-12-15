@@ -2,12 +2,12 @@
 
 Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widersprechender Normalsatz der Vorlage erkannt und nach der KI eingeschränkt (Befund im Befundtext, Ergebnis nennt ihn), – = die Vorlage hat für diesen Befund keinen widersprechenden Normalsatz (Ergebnis trotzdem geprüft), ✗ = Fehler, leer = Kategorie passt nicht zur Region. Gegenprobe je Vorlage (ohne bzw. mit verneintem Befund): Text Zeichen für Zeichen unverändert.
 
-**99 Vorlagen/Bausteine · 1074 Kombinationen · ✓ 728 · – 346 · ✗ 0 · Gegenproben 202/202 unverändert · Web = EXE: ja**
+**99 Vorlagen/Bausteine · 1074 Kombinationen · ✓ 730 · – 344 · ✗ 0 · Gegenproben 204/204 unverändert · Web = EXE: ja**
 
 | Vorlage | fibroostose | exostose | osteophyt | arthrose | spondylose | osteochondrose | spondylarthrose | unkovertebralarthrose | baastrup | dish | verkalkung | chondrokalzinose | accessorium | enostose | zyste | fraktur | fehlstellung | osteopenie | skoliose | sklerose |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | schädel_in_2_ebenen |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
-| orthopantomogramm_des_kiefer-_und_gesichtsschädels |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | – | – | ✓ |  | – |  | – |
+| orthopantomogramm_des_kiefer-_und_gesichtsschädels |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
 | nasenbein |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
 | jochbogen |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
 | ganzaufnahme_der_wirbelsäule_a-p | ✓ |  |  |  | ✓ | ✓ | – | – |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |
@@ -21,7 +21,7 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | iliosakralgelenke_a-p | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | kreuzbein_und_steißbein_in_2_ebenen | – | – | ✓ | ✓ |  |  |  |  |  |  | – |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | knöcherner_hemithorax | ✓ | ✓ |  |  |  |  |  |  |  |  | – |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| sternum_in_2_ebenen | ✓ | ✓ |  |  |  |  |  |  |  |  | – |  |  | – | – | ✓ | ✓ | – |  | – |
+| sternum_in_2_ebenen | ✓ | ✓ |  |  |  |  |  |  |  |  | – |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | schultergelenke_a-p_unter_belastung | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | clavicula | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | akromioklavikulargelenk | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
@@ -32,14 +32,14 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | ellbogengelenk_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | axialaufnahme_des_ellbogens | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | unterarm_in_2_ebenen | ✓ | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| hand_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| handgelenk_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| hand_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| handgelenk_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | karpaltunnelaufnahme | ✓ | ✓ | ✓ | – |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| naviculareserie | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| naviculareserie | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | finger_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | ganzbeinaufnahme_im_stand | ✓ | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | hüftgelenk_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| konturaufnahmen_des_femurkopfes | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | – |  | ✓ |
+| konturaufnahmen_des_femurkopfes | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – |  | – | – | ✓ | ✓ | – |  | – |
 | oberschenkel_in_2_ebenen | ✓ | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | kniegelenk_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | kniegelenk_in_2_ebenen_mit_patella_axial | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
@@ -76,7 +76,7 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | hüftprothese | ✓ | ✓ | – | – |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | – |  | ✓ |
 | beckenübersicht_und_hüfte | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | beckenübersicht_mit_einseitiger_hüftprothese | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| beckenübersicht_mit_beidseitiger_hüftprothese | ✓ | ✓ | ✓ | – |  |  |  |  |  |  | ✓ | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| beckenübersicht_mit_beidseitiger_hüftprothese | – | – | – | – |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | wirbelsäule_gesamt | ✓ |  |  |  | ✓ | ✓ | ✓ | – |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |
 | hws_und_lws | ✓ |  |  |  | ✓ | ✓ | ✓ | – |  |  |  |  |  | ✓ | ✓ | ✓ |  | – | ✓ | ✓ |
 | sonografie_schultergelenk | – | – | ✓ | ✓ |  |  |  |  |  |  | – | ✓ |  | – | – | – | – | – |  | – |
@@ -106,14 +106,14 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | baustein:Schulter mit Plexus | – | – | ✓ | ✓ |  |  |  |  |  |  | – | ✓ |  | – | – | – | – | – |  | – |
 | baustein:Sprunggelenk mit Nerven | – | – | – | ✓ |  |  |  |  |  |  | – |  | – | – | – | – | – | – |  | – |
 
-Ohne Region (nur Gegenprobe): baustein:gel, baustein:nnhp
+Ohne Region (nur Gegenprobe): nasennebenhöhlen, baustein:gel, baustein:nnhp
 
 ## Beispiele (Diktat → Normalsätze, die eingeschränkt werden)
 
 - `beckenübersicht_stehend` · Beckenübersicht stehend: Fibroostose am Tuber ischiadicum, ansonsten unauffällig: „Anatomisch normale und symmetrische Form des Beckenskeletts.“ / „Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen.“
 - `beckenübersicht_stehend` · Beckenübersicht stehend: Osteophyt am Iliosakralgelenk, ansonsten unauffällig: „Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen.“ / „Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt.“ / „Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt.“
-- `ellbogengelenk_in_2_ebenen` · Ellbogengelenk in 2 Ebenen: Fibroostose am Olecranon, ansonsten unauffällig: „Kompakta und Kortikalis nach Breite und Kontur regelrecht.“
-- `ellbogengelenk_in_2_ebenen` · Ellbogengelenk in 2 Ebenen: Osteophyt am Processus coronoideus, ansonsten unauffällig: „Artikulierende Flächen regelrecht konfiguriert, glatt und scharf begrenzt, allseits normal weit zueinander.“ / „Kompakta und Kortikalis nach Breite und Kontur regelrecht.“
+- `ellbogengelenk_in_2_ebenen` · Ellbogengelenk in 2 Ebenen: Fibroostose am Olecranon, ansonsten unauffällig: „Normale Form und Stellung von distalem Humerus, Ulna und Radius.“
+- `ellbogengelenk_in_2_ebenen` · Ellbogengelenk in 2 Ebenen: Osteophyt am Processus coronoideus, ansonsten unauffällig: „Die artikulierenden Gelenkflächen sind regelrecht konfiguriert, glatt und scharf begrenzt und stehen allseits normal weit zueinander.“
 - `hüftgelenk_in_2_ebenen` · Hüftgelenk in 2 Ebenen: Fibroostose am Trochanter major, ansonsten unauffällig: „Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen.“
 - `hüftgelenk_in_2_ebenen` · Hüftgelenk in 2 Ebenen: Osteophyt am Pfannenerker, ansonsten unauffällig: „Anatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne.“ / „Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen.“ / „Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt.“ / „Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne.“
 - `kniegelenk_in_2_ebenen` · Kniegelenk in 2 Ebenen: Fibroostose am Patellaoberpol, ansonsten unauffällig: „Normale Form und Stellung der dargestellten Skelettabschnitte.“ / „Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung.“

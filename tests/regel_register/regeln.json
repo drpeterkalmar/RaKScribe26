@@ -3334,6 +3334,22 @@
      "IB Lab {name}: Patientenalter außerhalb der Herstellergrenze – Messwerte nur orientierend."
     ]
    }
+  },
+  {
+   "id": "georg-standardbefunde-roentgen-1512",
+   "titel": "Röntgen-Standardbefunde nach Georgs Korrektur (Sheet Standardbefunde, Blatt Röntgen, 15.12.2026): 17 Vorlagen mit Georgs Normaltext/Ergebnis wörtlich (OPG, NNH, Hand, Handgelenk, Ellbogen, Unterarm, Clavicula, Oberarm, Karpaltunnel, Naviculareserie, Schultergelenke unter Belastung, Sternum, ISG, Oberschenkel, Becken mit beidseitiger Hüftprothese, Femurkopf-Konturaufnahmen, Defilee Patella); Titel/Schlüssel unverändert; „ordnungsgemäß“ gilt im Widerspruchs-Merkmal Mineral/Struktur als Normalwort",
+   "quelle": "Georg 15.12.2026 ~19:00 („Ich hab die Standardbefunde Röntgen mal korrigiert. Du kannst diese gleich einarbeiten.“) + 19:1x („nur bei den Auffälligen ändern … Korrekturen im Freitextfeld“), standardbefunde-roentgen-ruecklauf-n1",
+   "datum": "2026-12-15",
+   "status": "ergänzt",
+   "pruefwort": {
+    "vorlagen_vorrang.json": [
+     "(?:regelrecht|normal|unauffällig|regulär|ordnungsgemäß)"
+    ],
+    "templates.json": [
+     "Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna.",
+     "Regelrechter Befund des Ellbogens."
+    ]
+   }
   }
  ]
 }
