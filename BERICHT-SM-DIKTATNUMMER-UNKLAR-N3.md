@@ -88,3 +88,47 @@ Eingespielt wird erst nach Georgs Ok zur Satz-Bibliothek, denn 3.35.17 enthält 
 KaiScribe 3.35.17 wurde nicht extra eingespielt. Seit heute 00:18 läuft in der Ordi schon 3.35.18, und die enthält den Fix.
 Die Abnahme mit dem Testpatienten fehlt noch, weil der Büro-PC aus ist.
 Heute um 11:30 prüft ein Lese-Job, ob „Diktatnummer unklar“ jetzt höchstens 2× je Kürzel vorkommt.
+
+## Nachtrag Live-Kontrolle (Di 15.12.2026, gelesen 12:42 über die VM)
+- Wächter **3.35.19** an CASWS08 und CASWS10 (seit 08:02, enthält 3.35.18/3.35.17-Fix), Lebenszeichen frisch, Notschalter aus.
+  Gezählt 08:02–12:25. Skript und Ausgabe: `~/cj/work/sm-diktatnummer-unklar-n3-kontrolle/k5.ps1`, `k5_aus.u8` (nur Zahlen).
+
+| heute | kp | rg | 14.12. kp/rg |
+|---|---|---|---|
+| erkannt – Senf | 59 | 50 | 76/139 |
+| Fortsetzung desselben Diktats | 18 | 0 | 0/0 |
+| – ganzer Text wieder da | 2 | – | |
+| – Text ohne KaiScribe-Zeilen wieder da | 3 | – | |
+| – Text zu NN % wieder da (91/94/95/96×3/97/98×3/99×3) | 13 | – | |
+| „nichts zu tun“ (kurzes Fenster) | 0 | 0 | |
+| bleibt Kandidat fürs nächste Fenster | 4 | 0 | |
+| **Diktatnummer unklar** | **4** | **0** | 2/16 |
+| [SENF]-Marke steht noch drin – Warnung | 5 (davon 3 mitten in einer Kette) | 0 | 5 in Ketten |
+
+- Alle 18 Fortsetzungen: „selbes Fenster, Titel gleich, gleicher Prozess, +0,1 s zum Schließen, kein Startprozess“.
+- **Fehl-Einfügungen: 0.** Bei allen 14 Nummern mit Fortsetzung entsteht die .srd erst beim Schließen des letzten Fensters
+  (z. B. RH030: Fenster bis 09:08:23, .srd 09:08:22,8), und in keinem Fortsetzungs-Fenster wurde eingefügt (alle Einfügungen
+  vor der Fortsetzung). Kein Senf in einem Fenster mit eigenem Startprozess.
+- Die 4× „unklar“ (alle kp, alle letztes Fenster derselben Kette, .srd 8–53 s danach):
+
+| Zeit | Vorgänger | Grund | alt/neu | ohne KS alt/neu | Anfang | Wörter | Reihenfolge (ohne KS) | Rahmen alt/neu | neu = Anfang von alt |
+|---|---|---|---|---|---|---|---|---|---|
+| 09:58:45 | RH048 | Text anders | 526/469 | 0/0 | 89 % | 85 % | 85 % (0 %) | ja/nein | ja |
+| 10:37:30 | RH066 | Text anders | 90/157 | 90/157 | 29 % | 80 % | 80 % (80 %) | nein/nein | nein |
+| 10:47:21 | RH061 | Text anders | 596/533 | 0/59 | 48 % | 87 % | 87 % (0 %) | nein/nein | nein |
+| 11:52:36 | RH100 | Text vorher zu kurz | – | – | – | – | – | – | – |
+
+- Deutung: rg ist gelöst (16 → 0). Bei kp scheitern 2 Fälle daran, dass der Text **nur aus KaiScribe-Zeilen** besteht (ohne sie
+  bleiben 0 Zeichen, also kein Beleg über Weg 2/3). Einmal hat der Arzt einen kurzen Text weiterdiktiert (Anfang umgeschrieben),
+  einmal war der Text unter 40 Zeichen.
+- **Ziel nicht ganz erreicht** (kp 4 > 2), daher #699 offen. Fix-Folgejob `sm-diktatnummer-unklar-n4` eingereiht
+  (`FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N4.md`): zusätzlicher Beleg über die eigenen Senf-Zeilen im neuen Fenster.
+  Mit ihm wären es heute kp 2.
+
+## Abschluss
+Die Kontrolle von heute Vormittag zeigt: Der Fix wirkt.
+Bei Georg (rg) gab es keinmal mehr „Diktatnummer unklar“, gestern waren es 16.
+Bei kp hat KaiScribe 18-mal richtig erkannt, dass dasselbe Diktat weiterläuft.
+Es gab keine einzige falsche Einfügung.
+Bei kp blieb es noch 4-mal „unklar“, erlaubt sind höchstens 2.
+In 2 dieser Fälle bestand der Text nur aus KaiScribes eigenen Zeilen. Dafür kommt ein kleiner Nachfix (n4).
