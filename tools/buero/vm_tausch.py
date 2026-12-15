@@ -7,8 +7,11 @@ Mo–Fr 06:30–20:10, nie hart beenden). Ausgabe nur Zeiten/Größen/SHA256/Ver
 
   python3 tools/buero/vm_tausch.py lage                       nur lesen: EXE auf X:, Sicherungen, Wächter-Lebenszeichen je PC,
                                                               welche Sicherung „zurueck“ nähme
-  python3 tools/buero/vm_tausch.py exe <Tag> <sha256> <datei>  EXE (geprüft) auf die VM, dann -Schritt exe (nur mit grünem
-                                                              Freigabe-Beleg: tools/uebung/freigabe.py ok <Tag> --commit <Tag>)
+  python3 tools/buero/vm_tausch.py exe <Tag> <sha256> <datei> [--trotzdem]
+                                                              EXE (geprüft) auf die VM, dann -Schritt exe (nur mit grünem
+                                                              Freigabe-Beleg: tools/uebung/freigabe.py ok <Tag> --commit <Tag>;
+                                                              --trotzdem = auch Mo–Fr 06:30–20:10, nur auf Peters Wort –
+                                                              Ruhe-Sperre 20 min und „nicht umbenennbar“ gelten weiter)
   python3 tools/buero/vm_tausch.py zurueck [--trotzdem]       RÜCKWEG: jüngste KaiScribe.exe.vor*.alt wieder an ihren Platz
                                                               (--trotzdem = auch Mo–Fr 06:30–20:10, nur auf Peters/Georgs Wort)
 rc 0 = ok/gelesen.
@@ -91,8 +94,9 @@ def main(a):
     ps = (r"""$v = Join-Path $W 'v%(tag)s'
 New-Item -ItemType Directory -Force -Path $v | Out-Null
 Copy-Item -LiteralPath 'C:\RaK\einrichtung\ks_tausch\%(name)s' -Destination (Join-Path $v 'KaiScribe.exe') -Force
-T @('-Schritt', 'exe', '-Tag', '%(tag)s', '-Sha', '%(sha)s')
-""" % {'tag': tag, 'sha': sha, 'name': os.path.basename(datei)}) + LAGE
+T @('-Schritt', 'exe', '-Tag', '%(tag)s', '-Sha', '%(sha)s'%(trotzdem)s)
+""" % {'tag': tag, 'sha': sha, 'name': os.path.basename(datei),
+       'trotzdem': ", '-Trotzdem'" if '--trotzdem' in a else ''}) + LAGE
     aus = lauf(ps, hoch=[datei])
     return 0 if re.search(r'KS_TAUSCH=(ok|schon) SCHRITT=exe', aus) else 1
 
