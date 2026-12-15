@@ -74,3 +74,17 @@ Auch das zweite Fenster derselben Kette wird jetzt erkannt. Patientendaten komme
 Ein fremdes Diktat wird weiterhin nie erkannt: Das prüfen 33 neue Tests, alle grün.
 Eingespielt wird erst nach Georgs Ok zur Satz-Bibliothek, denn 3.35.17 enthält auch 3.35.16.
 👉 Georg: Ok zur Satz-Bibliothek (Kanban #783), bis 19.12.; danach kommt der Fix automatisch abends in die Ordi.
+
+## Nachtrag Einspielen (15.12.2026 04:40)
+- Kein Tausch auf 3.35.17: Auf Georgs Wort (14.12. 20:25) ist **3.35.18** (= 3.35.17 + Nur-Befund-Aufnahme-Fix der Übung)
+  seit 15.12. 00:18 auf X: (sha 6ba7216684ae…, Rückweg `KaiScribe.exe.vor3.35.18-20261215-001816.alt` = 3.35.15,
+  Freigabe-Beleg `docs/freigabe/3.35.18.json` grün). Der #699-Fix ist damit schon in der Ordi. 3.35.17 bleibt Vorabversion,
+  keine Freigabe 3.35.17 (wäre ein Rückschritt). Sperre #783 damit durch das Ok von Georg überholt.
+- Abnahme 451898 nicht gemacht: Büro-PC ist aus (kommt nach, sobald er wieder an ist).
+- Live-Kontrolle eingereiht: `sm-diktatnummer-unklar-n3-kontrolle`, Di 15.12. 11:30, nur lesen über die VM,
+  „3.35.17“ im Brief als „3.35.18“ lesen. Ziel: höchstens 2× „Diktatnummer unklar“ je Kürzel und Tag, 0 Fehl-Einfügungen.
+
+## Abschluss
+KaiScribe 3.35.17 wurde nicht extra eingespielt. Seit heute 00:18 läuft in der Ordi schon 3.35.18, und die enthält den Fix.
+Die Abnahme mit dem Testpatienten fehlt noch, weil der Büro-PC aus ist.
+Heute um 11:30 prüft ein Lese-Job, ob „Diktatnummer unklar“ jetzt höchstens 2× je Kürzel vorkommt.
