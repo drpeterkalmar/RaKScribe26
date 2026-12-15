@@ -86,3 +86,29 @@ Ordi: ja, seit 00:18 läuft 3.35.18 (enthält 3.35.16). Du musst morgen nichts t
 Wichtig: In der Ordi diktierst du wie gewohnt – die Nur-Befund-Ansicht gibt es vorerst nur in der Übung.
 Übung „Heute live“ ist jetzt auch 3.35.18; einmal „SpeechMike verbinden“ klicken, falls er nicht verbunden ist.
 Rückweg auf 3.35.15 ist vorbereitet (ein Befehl), falls morgen etwas klemmt.
+
+## Nachtrag Kontrolle (Di 15.12.2026 09:43, Folgejob `kaiscribe-nb-aufnahme-fehlt-n1-kontrolle`, nur lesen)
+Gelesen über die VM (DEXA, rakauto, X:/M:) mit `vm.sh` und eigenen Leseskripten `k1.ps1`/`k2.ps1` (Arbeitsordner
+`~/cj/work/kaiscribe-nb-aufnahme-fehlt-n1-kontrolle/`). `tools/buero/vm_tausch.py lage` geht vom Hetzner nicht
+(`scp: Connection closed` beim Hochladen von kaiscribe_x_tauschen.ps1, bekannt seit transcribe1-umstellung-n2).
+
+- **X: = 3.35.19** (sha `838d0ad02606`, 03:25 durch `kaiscribe-transcribe1-umstellung-n2`). Das ist 3.35.18 plus Transcribe 1
+  für kp/rg. Damit ist der #699-Fix in der Ordi. Sicherungen: `…vor3.35.18-20261215-001816.alt` (= 3.35.15) und
+  `…vor3.35.19-20261215-032530.alt` (= 3.35.18).
+- **Lebenszeichen:** CASWS08-cas und CASWS10-cas: `version=3.35.19, zustand=laeuft`, Wächter gestartet um 08:02:45 bzw. 08:02:42,
+  alter_min 0. RAKCLIENT04-plaza: letztes Lebenszeichen 14.12. 16:28 (3.35.15, beendet), heute noch nicht gestartet. Es lief
+  also kein PC mit der alten Version weiter. CASWS14 (Büro-PC) ist aus.
+- **rakscribe.log seit 06:30:** 410 Zeilen. `[SM] Wächter-Prozess 3.35.19 gestartet` 2×. **Traceback/EXCEPTION/WinError/Fehler: 0.**
+  SM: erkannt kp 31 / rg 23, eingefügt 22, **Fortsetzung desselben Diktats 8×** (Mo 14.12.: 0×, 14× „Text anders“) → der
+  #699-Fix wirkt, Diktatnummer unklar 0. Einmal „Text weicht ab“ (5 Versuche), danach trotzdem Fortsetzung erkannt. 7×
+  „geschlossen, Senf fertig, beim nächsten Öffnen“ (wie bisher üblich). Wachhund an beiden PCs gestartet, kein Absturz.
+- **KaiScribe-Hauptprogramm:** einmal gestartet (CASWS10, kp, 09:08). Ein Diktat mit 3 Abschnitten: `[STT] transcribe1 ok`
+  3×, KI-Korrektur ok, EOL → „An CAS übergeben“ (568 Zeichen). Ein zweiter Auftrag wurde im CAS geschlossen (fenster_zu).
+- **Bewertung: grün.** Ein Rückweg ist nicht nötig. Notiz auf #783 und #785.
+
+### Abschluss
+Die Ordi läuft heute mit 3.35.19. Das ist 3.35.18 plus Transcribe 1.
+CASWS08 und CASWS10 laufen seit 08:02 mit der neuen Version. RAKCLIENT04 war heute noch nicht an.
+Seit 06:30 gab es keinen Fehler. Erkannt wurden 31 Diktate von kp und 23 von rg.
+Der #699-Fix wirkt: Die Fortsetzung desselben Diktats wurde 8 Mal erkannt, gestern kein einziges Mal.
+Ein Rückweg auf 3.35.15 ist nicht nötig.
