@@ -67,6 +67,9 @@ check("Kopfzeile: „RH 44 · Fuß bds.“ (RH-Nr. + Untersuchung)",
       and K.rh_text("4711") == "4711")
 
 # ───────────────────────────── Vorschlag Röntgen: Senf + IB Lab FROG (RH-44-artig) ─────────────────────────────
+# Die Abschnitte bis „Lämpchen“ prüfen den Senf-als-Basis-Weg = Rückweg config.ini KOMPAKT_SENF = befund. Standard seit
+# kaiscribe-kompakt-lws-becken-n1 (15.12.2026): Senf nie im Befund → eigener Abschnitt am Ende und test_kompakt_lws_becken.py.
+K.SENF_IM_BEFUND = True
 src = (HIER / "test_senf_struktur_vorrang.py").read_text(encoding="utf-8")
 ABL = json.loads(src.split("ABLAGE = json.loads(r'''")[1].split("''')")[0])
 F19 = json.loads((HIER / "snapshots" / "frog_1911_beidseits.json").read_text(encoding="utf-8"))
@@ -239,6 +242,8 @@ check("Punkte, die schon (aus dem Vorschlag) dastehen, kommen nicht noch einmal"
       not any("Gelenkspalt MTP I" in z for _p, z in einf4), einf4)
 check("senf_schluessel: alle Senf-Punkte des Vorschlags (für „nie doppelt“)", len(K.senf_schluessel(ABL, [FUSS2])) >= 3)
 
+K.SENF_IM_BEFUND = False
+
 # ───────────────────────────── Lämpchen ─────────────────────────────
 N, W, D, E, F = K.NICHT, K.WARTET, K.DA, K.EINGEBAUT, K.FEHLER
 check("Lämpchen grau: nichts erwartet", K.lampe({}) == K.GRAU and K.lampe({"senf": N, "ibl": N, "vara": N}) == K.GRAU)
@@ -321,6 +326,25 @@ m3 = K.wert_setzen(ohne, "birads", "2")
 check("BI-RADS fehlt → eigene Zeile am Ende des Ergebnisses (nummeriert wie das Ergebnis)",
       m3.split("## Ergebnis")[1].strip().split("\n")[-1].endswith("BI-RADS 2."), m3)
 check("Prüfzeilen im Text gefunden (Übernehmen warnt)", len(K.pruefzeilen(t)) >= 1 and K.pruefzeilen(v3.text) == [])
+
+# ───────────── Standard (lws-becken-n1): Senf nie im Befund – Normaltext, Senf → Hinweisleiste, auffällig → Prüfzeile ─────────────
+v8 = K.vorschlag([LWS, BUE], T, senf=ZWEI, ctx=ctx_fuer([LWS, BUE]), ibl_bausteine=[])
+check("Standard: kein Senf-Satz im Befund/Ergebnis (Osteochondrose, Aortensklerose nur in der Hinweisleiste)",
+      "Osteochondrose" not in v8.text and "Aortensklerose" not in v8.text
+      and any("Osteochondrose L5/S1" in h and "Aortensklerose" in h for h in v8.senf_hinweise), v8.text + str(v8.senf_hinweise))
+check("… auffälliger Senf → rote Prüfzeile „Senf auffällig – Befund bitte diktieren“ im LWS-Abschnitt, Becken ohne",
+      v8.text.split("## Röntgen des Beckens")[0].count(K.PRUEF + K.SENF_AUFFAELLIG) == 1
+      and K.SENF_AUFFAELLIG not in v8.text.split("## Röntgen des Beckens")[1], v8.text)
+check("… Titel weiter vom Senf, Normaltext + Normal-Ergebnis je Untersuchung",
+      "## Röntgen der LWS in 2 Ebenen" in v8.text and "Regelrechte Darstellung der LWS." in v8.text
+      and "## Röntgen des Beckens" in v8.text and K.herkunft_text(v8).startswith("Gerüst"), v8.text)
+v9 = K.vorschlag([FUSS2], T, senf=ABL, ctx=ctx_fuer([FUSS2], BS), ibl_bausteine=BS)
+check("Standard mit FROG: IB-Lab-Sätze bleiben, Senf-Sätze nicht, Abgleich-Prüfzeile bleibt",
+      "Varusstellung der Kleinzehe beidseits" in v9.text and "Gelenkspalt MTP I beidseits erhalten" not in v9.text
+      and "⚠ Prüfen: Senf Hallux valgus beidseits" in v9.text, v9.text)
+check("Rückweg senf_im_befund=True (KOMPAKT_SENF = befund) = alter Weg",
+      "Osteochondrose L5/S1" in K.vorschlag([LWS, BUE], T, senf=ZWEI, ctx=ctx_fuer([LWS, BUE]), ibl_bausteine=[],
+                                            senf_im_befund=True).text)
 
 print("\n" + ("✅ alle Prüfungen bestanden" if not fails else f"❌ {fails} FAIL"))
 sys.exit(1 if fails else 0)

@@ -6570,7 +6570,7 @@ class RaKScribeApp(ctk.CTk):
         t = getattr(self, "_kp_meldung_text", "")
         if t:
             return t
-        w = [h for k in ("cas", "ibl") for h in (getattr(self, "_kp_warnungen", {}) or {}).get(k, [])]
+        w = [h for k in ("cas", "ibl", "senf") for h in (getattr(self, "_kp_warnungen", {}) or {}).get(k, [])]
         if not w:
             return ""
         return "⚠ " + w[0].lstrip("⚠ ").strip() + (f"  (+{len(w) - 1})" if len(w) > 1 else "")
@@ -6823,9 +6823,10 @@ class RaKScribeApp(ctk.CTk):
         self._kp_senf_v = _senf.datei_v(d) if (d is not None and v.senf_v is not None) else None
         if d is not None:
             self._kp_senf_v = getattr(getattr(self, "_senf", None), "fertig_v", self._kp_senf_v)
-            self._kp_senf_gesehen = _kp.senf_schluessel(d, a.leistungen)
+            self._kp_senf_gesehen = _kp.senf_schluessel(d, a.leistungen) | _kp.senf_auffaellig_schluessel(d, a.leistungen)
         self._kp_vara_eingebaut = bool(v.vara)
         self._kp_warnung_setzen("ibl", [h for h in v.hinweise if h.startswith("⚠") or "bitte prüfen" in h])
+        self._kp_warnung_setzen("senf", list(getattr(v, "senf_hinweise", []) or []))   # lws-becken-n1: Senf → Fußleiste
         self._ibl_markieren()
         self._kp_vorschlag_n = getattr(self, "_kp_vorschlag_n", 0) + 1
         self._kp_herkunft, self._kp_herkunft_text = list(v.herkunft), _kp.herkunft_text(v)
@@ -6840,7 +6841,8 @@ class RaKScribeApp(ctk.CTk):
             ctx = _pipeline_kontext(self._cas_hinweis_fuer_lauf(), self._ibl_fuer_lauf())
             ctx.log = log
             return _kp.vorschlag(a.leistungen or [], RADIOLOGY_TEMPLATES, senf=self._kp_senf_daten(), ctx=ctx,
-                                 ibl_bausteine=bausteine)
+                                 ibl_bausteine=bausteine,
+                                 senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False)))
         except Exception:
             self._kp_fehler = getattr(self, "_kp_fehler", 0) + 1
             log_exception("[KOMPAKT] Vorschlag nicht gebaut")
@@ -6856,7 +6858,13 @@ class RaKScribeApp(ctk.CTk):
         v = getattr(self, "_senf", None)
         fv = getattr(v, "fertig_v", None)
         text = self.result_text.get("1.0", "end-1c")
-        einf, keys = _kp.senf_nachtrag(text, d, a.leistungen, getattr(self, "_kp_senf_gesehen", set()))
+        senf_text = bool(getattr(CFG, "kompakt_senf_befund", False))
+        einf, keys = _kp.senf_nachtrag(text, d, a.leistungen, getattr(self, "_kp_senf_gesehen", set()),
+                                       nur_pruef=not senf_text)
+        if not senf_text:                    # lws-becken-n1: Senf-Text nie in den Befund → Fußleiste
+            v_neu = self._kp_vorschlag_bauen(a)
+            if v_neu is not None:
+                self._kp_warnung_setzen("senf", list(getattr(v_neu, "senf_hinweise", []) or []))
         self._kp_senf_gesehen = set(getattr(self, "_kp_senf_gesehen", set()) or set()) | keys | \
             _kp.senf_schluessel(d, a.leistungen)
         self._kp_senf_v = fv

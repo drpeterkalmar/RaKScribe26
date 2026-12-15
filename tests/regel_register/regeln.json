@@ -2966,7 +2966,7 @@
      "            text = senf_meta_weg(text)"
     ]
    },
-   "notiz": "Senf als Basis in kp bleibt gewollt (kompakt.py Kopf, Peters Freigabe); nur die Arbeitsvermerke der VM fallen weg."
+   "notiz": "Senf als Basis in kp bleibt gewollt (kompakt.py Kopf, Peters Freigabe); nur die Arbeitsvermerke der VM fallen weg. Seit kaiscribe-kompakt-lws-becken-n1 (15.12.2026) nur noch im Rückweg KOMPAKT_SENF = befund bzw. für die Hinweisleiste (je Satz der Untersuchung zugeordnet, LWS-Sätze nie beim Becken)."
   },
   {
    "id": "kp-senf-je-untersuchung",
@@ -2980,7 +2980,7 @@
      "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
     ]
    },
-   "notiz": "Zuordnung je Senf-Zeile über die Titelwörter der Untersuchung („Ganzbein rechts stehend …“ → Ganzbeinaufnahme), sonst erste Untersuchung. Mammo/Vorbefund/Vara-Blöcke unverändert."
+   "notiz": "Zuordnung je Senf-Zeile über die Titelwörter der Untersuchung („Ganzbein rechts stehend …“ → Ganzbeinaufnahme), sonst erste Untersuchung. Mammo/Vorbefund/Vara-Blöcke unverändert. Seit kaiscribe-kompakt-lws-becken-n1 (15.12.2026) nur noch im Rückweg KOMPAKT_SENF = befund bzw. für die Hinweisleiste (je Satz der Untersuchung zugeordnet, LWS-Sätze nie beim Becken)."
   },
   {
    "id": "nur-befund-senf-nummer",
@@ -3349,6 +3349,36 @@
      "Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna.",
      "Regelrechter Befund des Ellbogens.",
      "Kein Hinweis auf pathologisch vergrößerte oder suspekt konfigurierte Lymphknoten."
+    ]
+   }
+  },
+  {
+   "id": "kp-senf-nie-im-befund",
+   "titel": "Kompakt (kp): Senf-Sätze nie in Befund/Ergebnis – jede CAS-Untersuchung bekommt ihren Normaltext (Gerüst-Regeln, Titel weiter vom Senf), der Senf-Text steht in der Hinweisleiste (Fußleiste); auffälliger Senf → rote Prüfzeile „Senf auffällig – Befund bitte diktieren“; Status „unauffällig: …“ in der Senf-Zeile zählt als unauffällig; nie „Senf ohne Ergebnis“. Ausnahmen: Mammo-Vorbefund der VM, Vara-Zeile, ⚠-Prüfzeilen des Abgleichs. Rückweg config.ini KOMPAKT_SENF = befund",
+   "quelle": "Peter 15.12.2026, RH 137 kp Kompakt („Hier ging was schief“), Brief kaiscribe-kompakt-lws-becken-n1; Entscheid 10.12.2026 „kein Senf im Befund“",
+   "datum": "2026-12-15",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/kompakt.py": [
+     "SENF_IM_BEFUND = False",
+     "SENF_AUFFAELLIG = \"Senf auffällig – Befund bitte diktieren\"",
+     "def senf_hinweis(b, titel, vergleich=()):"
+    ],
+    "source_code/config.py": [
+     "KOMPAKT_SENF"
+    ]
+   }
+  },
+  {
+   "id": "kp-funktion-ein-abschnitt",
+   "titel": "Kompakt (kp): LWS/HWS mit Funktionsaufnahmen (eine CAS-Leistung) = EIN Abschnitt „… in 2 Ebenen mit Funktionsaufnahmen“ – Befund Normaltext 2 Ebenen + Funktion, EIN Ergebnis („Regelrechte Darstellung der LWS. Kein Hinweis auf eine segmentale Instabilität.“); nie zwei Abschnitte mit gleichem Titel. Das Gerüst von rg bleibt bei zwei Abschnitten (wie nach dem Diktat, kaiscribe-funktion-n1)",
+   "quelle": "Peter 15.12.2026, RH 137 kp Kompakt („Hier ging was schief“), Brief kaiscribe-kompakt-lws-becken-n1; Entscheid 10.12.2026 „kein Senf im Befund“",
+   "datum": "2026-12-15",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/kompakt.py": [
+     "def funktion_normal(grund, funk, templates):",
+     "nie zwei gleiche Titel"
     ]
    }
   }

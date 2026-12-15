@@ -437,7 +437,7 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
     k2 = dataclasses.replace(ctx) if ctx is not None else None
     if k2 is not None and weg:
         k2.cas = cas_ohne(k2.cas, weg)
-    v = kp.vorschlag(roh, templates, senf=None, ctx=k2, ibl_bausteine=ibl_bausteine)
+    v = kp.vorschlag(roh, templates, senf=None, ctx=k2, ibl_bausteine=ibl_bausteine, funktion_ein=False)
     if not v.text.strip():
         return None
     text, pruef = kp._pruef_heraus(v.text)

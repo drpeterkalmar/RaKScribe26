@@ -198,9 +198,13 @@ senf_ablage("20261205044", ABL)
 nachladen(app)
 takt(app, 2.5)
 t3 = app.result_text.text
-check("Senf kommt (Feld unberührt) → eingearbeitet: Senf-Titel, Senf-Sätze, Prüfzeile, FROG bleibt",
-      t3.startswith("## Röntgen beider Füße in 2 Ebenen") and "Gelenkspalt MTP I beidseits erhalten." in t3
-      and "⚠ Prüfen: Senf Hallux valgus" in t3 and "Varusstellung der Kleinzehe beidseits" in t3, t3)
+check("Senf kommt (Feld unberührt) → Senf-Titel, Normaltext + FROG, Abgleich-Prüfzeile, „Senf auffällig“-Prüfzeile; "
+      "Senf-Sätze NICHT im Befund (lws-becken-n1, kein Senf im Befund)",
+      t3.startswith("## Röntgen beider Füße in 2 Ebenen") and "Gelenkspalt MTP I beidseits erhalten." not in t3
+      and "⚠ Prüfen: Senf Hallux valgus" in t3 and "Varusstellung der Kleinzehe beidseits" in t3
+      and "⚠ Prüfen: " + kp.SENF_AUFFAELLIG in t3, t3)
+check("… Senf-Text in der Fußleiste (Warnungen „senf“)",
+      any("Gelenkspalt MTP I beidseits erhalten." in h for h in app._kp_warnungen.get("senf", [])), app._kp_warnungen)
 check("kein Modellaufruf beim Öffnen/Vorbefüllen (Befund-KI und Korrektur unberührt)", MODELL == [], MODELL)
 check("Lämpchen grün: Senf + IB Lab eingebaut, Vara nicht zuständig", app._kp_lampe == kp.GRUEN
       and app._kp_lampe_text.startswith("Senf ✓ eingebaut") and "IB Lab ✓ eingebaut" in app._kp_lampe_text,
@@ -237,9 +241,12 @@ senf_ablage("20261205045", ABL)
 nachladen(app)
 takt(app, 2.5)
 t5 = app.result_text.text
-check("Senf nach Edit: Peters Text bleibt Zeile für Zeile, neue Senf-Punkte nur als „⚠ Prüfen: Senf …“",
-      all(z in t5.split("\n") for z in peter.split("\n")) and "⚠ Prüfen: Senf Gelenkspalt MTP I" in t5
-      and len(t5.split("\n")) > len(peter.split("\n")), t5)
+check("Senf nach Edit: Peters Text bleibt Zeile für Zeile, nur Prüfzeilen (Abgleich + „Senf auffällig“), Senf-Sätze "
+      "nicht im Text, sondern in der Fußleiste (lws-becken-n1)",
+      all(z in t5.split("\n") for z in peter.split("\n")) and "Gelenkspalt MTP I" not in t5
+      and "⚠ Prüfen: " + kp.SENF_AUFFAELLIG in t5 and "⚠ Prüfen: Senf Hallux valgus" in t5
+      and len(t5.split("\n")) > len(peter.split("\n"))
+      and any("Gelenkspalt MTP I" in h for h in app._kp_warnungen.get("senf", [])), t5)
 n5 = t5.count("⚠")
 app._kp_senf_neu()
 check("nie doppelt (gleicher Senf noch einmal)", app.result_text.text.count("⚠") == n5)

@@ -1602,16 +1602,18 @@ ck("Text beim Drüberfahren am Lämpchen sichtbar (Statuszeile unten, im selben 
    f"{gk('tipp_gelb', 'status')} / {gk('tipp_gelb', 'lampe_text')} / {gk('tipp_gelb', 'toplevels')}")
 gruen = KK.get("gruen") or {}
 rv = str(gruen.get("result_voll"))
-ck("Senf kommt → eingearbeitet (Senf-Titel, Befund + Nebenbefund, Prüfzeile), IB-Lab-Satz bleibt, Lämpchen grün",
-   rv.startswith("## Röntgen des linken Fußes in 2 Ebenen") and "Abgeflachtes Längsgewölbe." in rv
-   and "Nebenbefund: Kleiner plantarer Fersensporn." in rv and "⚠ Prüfen: Senf Pes planus links" in rv
+# kaiscribe-kompakt-lws-becken-n1 (15.12.2026): Senf-Sätze nie im Befund – Normaltext + IB Lab, Senf → Fußleiste
+ck("Senf kommt → Senf-Titel, Normaltext, Prüfzeilen (Abgleich + „Senf auffällig“), KEINE Senf-Sätze, IB-Lab-Satz bleibt, grün",
+   rv.startswith("## Röntgen des linken Fußes in 2 Ebenen") and "Abgeflachtes Längsgewölbe." not in rv
+   and "Kleiner plantarer Fersensporn" not in rv and "⚠ Prüfen: Senf Pes planus links" in rv
+   and "⚠ Prüfen: Senf auffällig – Befund bitte diktieren" in rv
    and "Calcaneusneigungswinkel links 12,4°" in rv and gk("gruen", "lampe") == "gruen", rv[:600] + " / " + str(gk("gruen", "lampe_text")))
 ck("⋯-Menü öffnet als Dropdown im Fenster (kein Zweitfenster)", gk("menue", "toplevels") == 0)
 ck("Übernehmen mit Prüfzeile → erst Warnung in der Fußleiste, nichts an CAS",
    gk("uebernehmen1", "pruef_angehalten") == 1 and "Prüfzeile" in gk("uebernehmen1", "status", "")
    and KK.get("ergebnis1_vorher") is False, f"{gk('uebernehmen1', 'status')} / {KK.get('ergebnis1_vorher')}")
 ck("zweites Übernehmen → Befund an CAS (= sichtbarer Text), danach Lämpchen grau", bool(KK.get("ergebnis1"))
-   and "Abgeflachtes Längsgewölbe." in str(KK.get("ergebnis1")) and gk("uebernehmen2", "lampe") == "grau",
+   and "Calcaneusneigungswinkel links 12,4°" in str(KK.get("ergebnis1")) and gk("uebernehmen2", "lampe") == "grau",
    str(KK.get("ergebnis1"))[:200])
 mam = KK.get("mammo") or {}
 ck("Mammo unauffällig → Vorbefund-Text + Prüfzeile + Vara-Zeile im Feld, BI-RADS-Leiste sichtbar, Mammo-Maske aus",

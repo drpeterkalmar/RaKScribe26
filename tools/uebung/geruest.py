@@ -208,7 +208,7 @@ class Ks:
                 try:
                     v = self.kp.vorschlag(leist, self.templates, senf=fertig, ctx=self.kontext(leist, bausteine),
                                           ibl_bausteine=bausteine)
-                    text, hinweise = v.text or "", list(v.hinweise or [])
+                    text, hinweise = v.text or "", list(v.hinweise or []) + list(getattr(v, "senf_hinweise", []) or [])  # lws-becken-n1
                 except Exception as ex:   # noqa: BLE001
                     hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
             else:

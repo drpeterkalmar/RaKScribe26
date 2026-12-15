@@ -173,9 +173,12 @@ with tempfile.TemporaryDirectory() as t:
     check("Becken mit HIPPO: eingeübter Winkelsatz steht im Gerüst (kp und rg)",
           satz in f11["rg"]["text"] and satz in f11["kp"]["text"], f11["kp"]["text"])
     check("Becken: Titel je Untersuchung (## Beckenübersicht …)", f11["rg"]["text"].startswith("## Becken"), f11["rg"]["text"][:80])
-    check("kp: Senf-Basis im Vorschlag (Coxarthrose), Vara nie", "Coxarthrose" in f11["kp"]["text"]
-          and "vara" not in json.dumps(g, ensure_ascii=False).lower(), f11["kp"]["text"])
-    check("Senf-Feld nur für Kürzel in SENF_ANZEIGE (hier rg), kp hat Senf im Vorschlag",
+    # kaiscribe-kompakt-lws-becken-n1 (15.12.2026): Senf nie im Befund – kp: Normaltext + Prüfzeile, Senf in den Hinweisen
+    check("kp: Senf NICHT im Vorschlag (Coxarthrose nur in den Hinweisen), „Senf auffällig“-Prüfzeile, Vara nie",
+          "Coxarthrose" not in f11["kp"]["text"] and "Senf auffällig – Befund bitte diktieren" in f11["kp"]["text"]
+          and any("Coxarthrose" in h for h in f11["kp"]["hinweise"])
+          and "vara" not in json.dumps(g, ensure_ascii=False).lower(), f11["kp"])
+    check("Senf-Feld nur für Kürzel in SENF_ANZEIGE (hier rg), kp hat Senf in den Hinweisen",
           f11["kp"]["senf"] is None and f11["rg"]["senf"] and "Coxarthrose" in f11["rg"]["senf"], f11)
     check("IB-Lab-Band wie in der EXE („IB Lab: HIPPO … ✓“)", "HIPPO" in f11["rg"]["ibl"]["band"], f11["rg"]["ibl"])
     # kaiscribe-uebung-cas-leistungen-n1: kette.json (nur VM) = IB-Lab-Bausteine je Fall für die Befund-Kette des Dienstes

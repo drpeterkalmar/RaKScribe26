@@ -100,7 +100,7 @@ def exe_ist(f, fall):
             senf = fall.get("senf")
             v = kp.vorschlag(list(a.leistungen or []), f.templates, senf=dict(senf) if isinstance(senf, dict) else None,
                              ctx=ctx, ibl_bausteine=bs)
-        return {"text": v.text, "hinweise": list(v.hinweise)}
+        return {"text": v.text, "hinweise": list(v.hinweise) + list(getattr(v, "senf_hinweise", []) or [])}
     if not diktat:                                  # beim Öffnen: RaKScribe._normalgeruest_pruefen (sonst IB-Lab-Gerüst)
         with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
             ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td)
