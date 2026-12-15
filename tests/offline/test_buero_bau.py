@@ -62,7 +62,10 @@ check("Auftrag ruft kaiscribe_bauen.py mit Abgabe", "tools\\buero\\kaiscribe_bau
       and "/kaiscribe/ablage" in auf)
 check("Auftrag: letzte Zeile KSBAU=", "KSBAU=<fehler|belegt> COMMIT={COMMIT} TAG={TAG}" in auf)
 
-anonym = re.compile(r"raw\.githubusercontent\.com|github\.com/drpeterkalmar|api\.github\.com|github\.io")
+# Release-Downloads (…/releases/download/<Tag>/KaiScribe.exe + SHA-Prüfung) sind der belegte Tauschweg seit 13.11.2026
+# (Repo öffentlich, tausch_auftrag.py df7803c) – ausgenommen; alles andere bleibt verboten (kaiscribe-nur-befund-exe-n1)
+anonym = re.compile(r"raw\.githubusercontent\.com|github\.com/drpeterkalmar(?!/RaKScribe26/releases/download/)|"
+                    r"api\.github\.com|github\.io")
 for p in sorted((ROOT / "tools" / "buero").iterdir()):
     if p.suffix in (".py", ".txt", ".ps1", ".cmd"):
         check(f"{p.name}: kein anonymer GitHub-Abruf", not anonym.search(p.read_text(encoding="utf-8")))
