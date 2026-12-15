@@ -166,6 +166,12 @@ print("── PY: Chirp-Satzzeichen-Marken (v3.18.11, Echttest 14.11.)")
 for c in F["stt_satzzeichen"]["faelle"]:
     g = br.stt_satzzeichen(c["in"])
     check(g == c["out"], f"stt-marken: {c['in'][:45]!r}", g)
+print("── PY: Satzzeichen-Wort im fertigen Befund (kaiscribe-t1-punkt-n1)")
+for c in F["stt_woerter_befund"]["faelle"]:
+    g = br.stt_woerter_befund(c["in"])
+    check(g == c["out"], f"stt-befund: {c['name']}", g)
+    g = br.nachbearbeiten(c["in"])
+    check(c["out"].split("## Befund")[1].split("## Ergebnis")[0] in g, f"stt-befund über nachbearbeiten: {c['name']}", g)
 
 print("── PY: EXE-Prompt-Auswahl (waehle_prompt)")
 NEU = "<!-- RAKSCRIBE_PROMPT_VERSION: 2026-10-05-a -->\nNEU"

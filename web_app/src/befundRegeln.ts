@@ -402,8 +402,8 @@ export const mammasonoBeidseits = (report: string): string => (report || '').rep
 
 // v3.7.2 (Peter 07.10.): wörtliche Ordi-Bausteine bleiben unnummeriert (nummerieren = false). Sync: befund_regeln.py
 export const nachbearbeiten = (report: string, nummerieren = true): string => {
-  const r = mammasonoBeidseits(befundUeberschriftSichern(csaBereinigen(nummerieren ? ergebnisTextSichern(report) : report)));
-  return nummerieren ? ergebnisNummerieren(r) : r;
+  const r = sttWoerterBefund(mammasonoBeidseits(befundUeberschriftSichern(csaBereinigen(nummerieren ? ergebnisTextSichern(report) : report))));
+  return nummerieren ? ergebnisNummerieren(r) : r;  // kaiscribe-t1-punkt-n1: „… Skoliose Punkt“ nie im fertigen Befund
 };
 
 // ── v3.9.0 (Georg 13.10.): Rho-Textbaustein (opportunistisches Knochendichtescreening, KI-Software Rho) ──────
@@ -693,15 +693,80 @@ const STT_ZEICHEN: Record<string, string> = {
 };
 const STT_MARKE = /[ \t]*\{[ \t]*([^{}\n]*?)[ \t]*\}([ \t]*)/g;
 export function sttSatzzeichen(text: string): string {
-  if (!text || (!text.includes('{') && !text.includes('}'))) return text;
-  const t = text.replace(STT_MARKE, (_m, wort: string, nach: string) => {
-    const w = ws(wort.replace(/-/g, ' '));
-    const z = STT_ZEICHEN[w.toLowerCase()];
-    if (z === undefined) return (w ? ' ' + w : '') + nach;
-    if (z === '(' || z === '/') return z === '(' ? ' (' : '/';
-    return (z === '-' ? ' -' : z) + nach;
-  }).replace(/[{}]/g, '');
-  return t.replace(/([.,;:!?])\1+/g, '$1');
+  if (!text) return text;
+  if (text.includes('{') || text.includes('}')) {
+    const t = text.replace(STT_MARKE, (_m, wort: string, nach: string) => {
+      const w = ws(wort.replace(/-/g, ' '));
+      const z = STT_ZEICHEN[w.toLowerCase()];
+      if (z === undefined) return (w ? ' ' + w : '') + nach;
+      if (z === '(' || z === '/') return z === '(' ? ' (' : '/';
+      return (z === '-' ? ' -' : z) + nach;
+    }).replace(/[{}]/g, '');
+    text = t.replace(/([.,;:!?])\1+/g, '$1');
+  }
+  return sttWoerter(text);
+}
+
+// kaiscribe-t1-punkt-n1 (Peter 15.12.2026): Transcribe 1 VERBATIM schreibt gesprochene Satzzeichen als NACKTES Wort
+// („… Skoliose Punkt“) → Zeichen. Nie Teilwörter („Punktion“, „Druckpunkt“), nie nach Artikel/Präposition („am Punkt“,
+// „am tiefsten Punkt“), nie vor einer Zahl („Punkt 3“); „2 Komma 5“ → „2,5“, neben einem Zahlwort bleibt „Komma“.
+// Sync: befund_regeln.py stt_woerter/stt_woerter_befund, Fixtures „stt_satzzeichen“ + „stt_woerter_befund“.
+const STT_WORT = /(?<![\p{L}\p{N}_-])(doppelpunkt|semikolon|strichpunkt|fragezeichen|ausrufezeichen|punkt|komma)(?![\p{L}\p{N}_-])/giu;
+const STT_WORT_ZEICHEN: Record<string, string> = {
+  punkt: '.', komma: ',', doppelpunkt: ':', semikolon: ';', strichpunkt: ';', fragezeichen: '?', ausrufezeichen: '!',
+};
+const STT_ARTIKEL = new Set(('am im vom zum beim ans ins aufs der die das den dem des ein eine einen einem eines einer kein keine keinen ' +
+  'keinem keines keiner diesen diesem dieser dieses jeden jedem jeder jedes welchen welchem welcher ' +
+  'an auf in bis um über unter vor hinter neben zwischen durch für ohne gegen nach').split(' '));
+const STT_ZAHLWORT = /^(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|halb|[a-zäöüß]*(?:zehn|zig|ßig|hundert|tausend))$/i;
+const STT_ZEICHEN_ALLE = '.,;:!?';
+const sttWortRein = (w: string): string => w.replace(/^[.,;:!?()"'„“»«]+|[.,;:!?()"'„“»«]+$/g, '').toLowerCase();
+const istKlein = (c: string): boolean => !!c && c === c.toLowerCase() && c !== c.toUpperCase();
+
+export function sttWoerter(text: string, nurSatzende = false): string {
+  if (!text || !text.match(STT_WORT)) return text;
+  let res = '', pos = 0;
+  for (const m of text.matchAll(STT_WORT)) {
+    const start = m.index ?? 0, ende = start + m[0].length;
+    const voll = text.slice(0, start);
+    const toks = voll.split(/\s+/).filter(Boolean);
+    if (!toks.length || !/\s$/.test(voll)) continue;                     // Textanfang bzw. „/Punkt“
+    const roh1 = toks[toks.length - 1];
+    const w1 = sttWortRein(roh1);
+    const zeichenDavor = STT_ZEICHEN_ALLE.includes(roh1.slice(-1));
+    if (!zeichenDavor) {
+      if (STT_ARTIKEL.has(w1)) continue;                                  // „am Punkt“
+      const w2 = toks.length > 1 ? sttWortRein(toks[toks.length - 2]) : '';
+      if (STT_ARTIKEL.has(w2) && istKlein(roh1[0]) && /(?:e|en|em|er|es)$/.test(w1)) continue;   // „am tiefsten Punkt“
+    }
+    const danach = text.slice(ende);
+    const nach = danach.replace(/^[ \t]+/, '');
+    const z = STT_WORT_ZEICHEN[m[1].toLowerCase()];
+    if (z !== ',' && /^\d/.test(nach)) continue;                          // „Punkt 3“
+    if (nurSatzende && !(nach === '' || ('\r\n' + STT_ZEICHEN_ALLE).includes(nach[0]))) continue;
+    if (z === ',') {
+      const n1 = nach.split(/\s+/).filter(Boolean)[0] || '';
+      if (/^\d+$/.test(w1) && !zeichenDavor && /^\d/.test(n1)) {         // „2 Komma 5 mm“ → „2,5 mm“
+        res += text.slice(pos, start).trimEnd() + ',';
+        pos = ende + (danach.length - nach.length);
+        continue;
+      }
+      if (STT_ZAHLWORT.test(w1) || STT_ZAHLWORT.test(sttWortRein(n1))) continue;   // „zwei Komma fünf“: Wort bleibt
+    }
+    res = (res + text.slice(pos, start)).trimEnd();
+    const p = res.slice(-1);
+    if (p && STT_ZEICHEN_ALLE.includes(p)) {                               // „Skoliose. Punkt“, „Skoliose, Punkt“
+      if (p === ',' && z !== ',') res = res.slice(0, -1) + z;
+    } else res += z;
+    const rest = danach.match(/^[ \t]*[.,;:!?]+/);                         // „Punkt.“ → ein Zeichen
+    pos = ende + (rest ? rest[0].length : 0);
+  }
+  return res + text.slice(pos);
+}
+
+export function sttWoerterBefund(report: string): string {
+  if (!report || !report.match(STT_WORT)) return report;
+  return report.split('\n').map((z) => (z.trimStart().startsWith('#') ? z : sttWoerter(z, true))).join('\n');
 }
 
 export function widerspruchBefunde(diktat: string, d?: WiderspruchDaten): WiderspruchBefund[] {

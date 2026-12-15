@@ -1597,7 +1597,7 @@
   ]
  },
  "stt_satzzeichen": {
-  "_doc": "v3.18.11 (Echttest 14.11.2026): Chirp-3-Marken für gesprochene Satzzeichen → Satzzeichen (unbekannte Marke → ihr Wort, übrige Klammern weg). out = stt_satzzeichen(in).",
+  "_doc": "v3.18.11 (Echttest 14.11.2026): Chirp-3-Marken für gesprochene Satzzeichen → Satzzeichen (unbekannte Marke → ihr Wort, übrige Klammern weg). out = stt_satzzeichen(in). kaiscribe-t1-punkt-n1 (15.12.2026): auch NACKTE Wörter aus Transcribe 1 VERBATIM („Skoliose Punkt“ → „Skoliose.“), nie Teilwörter/„am Punkt“/„Punkt 3“, „2 Komma 5“ → „2,5“, neben Zahlwort bleibt „Komma“.",
   "faelle": [
    {
     "in": "Becken im Stehen {Punkt} beginnende degenerative Veränderungen am rechten Hüftgelenk mit kleinen Randanbauten {Komma} links unauffällig {Punkt}",
@@ -1630,6 +1630,82 @@
    {
     "in": "Rest } ohne {Marke",
     "out": "Rest  ohne Marke"
+   },
+   {
+    "in": "Rechtskonvexe Skoliose Punkt",
+    "out": "Rechtskonvexe Skoliose."
+   },
+   {
+    "in": "Linkskonvexe Skoliose Punkt Keine Fraktur Punkt",
+    "out": "Linkskonvexe Skoliose. Keine Fraktur."
+   },
+   {
+    "in": "Rechtskonvexe Skoliose Punkt.",
+    "out": "Rechtskonvexe Skoliose."
+   },
+   {
+    "in": "Skoliose. Punkt Kein Gleitwirbel",
+    "out": "Skoliose. Kein Gleitwirbel"
+   },
+   {
+    "in": "Skoliose, Punkt die Wirbelkörper",
+    "out": "Skoliose. die Wirbelkörper"
+   },
+   {
+    "in": "Druckpunkt am Trochanter, Punktion empfohlen, punktförmige Verkalkung Punkt",
+    "out": "Druckpunkt am Trochanter, Punktion empfohlen, punktförmige Verkalkung."
+   },
+   {
+    "in": "Schmerzpunkt und Messpunkt Punkt",
+    "out": "Schmerzpunkt und Messpunkt."
+   },
+   {
+    "in": "Osteophyt am Punkt der größten Belastung Punkt",
+    "out": "Osteophyt am Punkt der größten Belastung."
+   },
+   {
+    "in": "Messung am tiefsten Punkt Punkt",
+    "out": "Messung am tiefsten Punkt."
+   },
+   {
+    "in": "Siehe Punkt 3 der Empfehlung Punkt",
+    "out": "Siehe Punkt 3 der Empfehlung."
+   },
+   {
+    "in": "Spalt 2 Komma 5 mm Komma links unauffällig Punkt",
+    "out": "Spalt 2,5 mm, links unauffällig."
+   },
+   {
+    "in": "zwei Komma fünf Millimeter Punkt",
+    "out": "zwei Komma fünf Millimeter."
+   },
+   {
+    "in": "Grad 2 Komma geringe Osteophyten Semikolon Rest frei",
+    "out": "Grad 2, geringe Osteophyten; Rest frei"
+   },
+   {
+    "in": "Befund Doppelpunkt Verdacht auf Fraktur Fragezeichen",
+    "out": "Befund: Verdacht auf Fraktur?"
+   },
+   {
+    "in": "Höhe L4 Punkt neue Zeile Kein Gleiten Punkt Absatz",
+    "out": "Höhe L4. neue Zeile Kein Gleiten. Absatz"
+   },
+   {
+    "in": "Punkt am Anfang bleibt",
+    "out": "Punkt am Anfang bleibt"
+   },
+   {
+    "in": "Arthrose Punkt Punkt",
+    "out": "Arthrose."
+   },
+   {
+    "in": "Skoliose\nPunkt",
+    "out": "Skoliose."
+   },
+   {
+    "in": "Gonarthrose {Punkt} Erguss Punkt",
+    "out": "Gonarthrose. Erguss."
    }
   ]
  },
@@ -2510,6 +2586,21 @@
     "in": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\nSpondylose L2/L3.",
     "out": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Mineralgehalt regelrecht. Spondylophytenbildung L2/L3, mäßig.\n\n## Ergebnis\nSpondylose L2/L3.",
     "zeilen": []
+   }
+  ]
+ },
+ "stt_woerter_befund": {
+  "_doc": "kaiscribe-t1-punkt-n1: Absicherung im fertigen Befund (nachbearbeiten): Satzzeichen-Wort am Zeilenende → Zeichen, sonst unverändert. out = stt_woerter_befund(in).",
+  "faelle": [
+   {
+    "name": "Befundzeile mit „Punkt“ am Ende (Senf 15.12.)",
+    "in": "## LWS in 2 Ebenen\n\n## Befund\nRechtskonvexe Skoliose Punkt\nKein Gleitwirbel.\n\n## Ergebnis\nRechtskonvexe Skoliose Punkt.",
+    "out": "## LWS in 2 Ebenen\n\n## Befund\nRechtskonvexe Skoliose.\nKein Gleitwirbel.\n\n## Ergebnis\nRechtskonvexe Skoliose."
+   },
+   {
+    "name": "„Punkt“ mitten im Satz bleibt (am Punkt, Punkt 3)",
+    "in": "## Knie rechts\n\n## Befund\nOsteophyt am Punkt der größten Belastung.\nSiehe Punkt 3.\n\n## Ergebnis\nOsteophyt.",
+    "out": "## Knie rechts\n\n## Befund\nOsteophyt am Punkt der größten Belastung.\nSiehe Punkt 3.\n\n## Ergebnis\nOsteophyt."
    }
   ]
  }

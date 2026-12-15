@@ -127,6 +127,23 @@ check("Lauf-Datei erfährt die Art (LETZTE_ART)", stt.LETZTE_ART == "transcribe1
 check("Protokoll ohne Text", log and log[-1].startswith("[STT] transcribe1 ok") and "t1 text" not in log[-1], log[-1:])
 
 
+# kaiscribe-t1-punkt-n1 (Peter 15.12.2026): VERBATIM liefert „Punkt“ als Wort → zentral nach der Erkennung „.“
+chirp_aufrufe.clear()
+r = stt.endtext_worker(pcm, 16000, "eu", "CTOK", request=chirp_req,
+                       t1_request_fn=lambda *a: "LWS in 2 Ebenen Punkt Rechtskonvexe Skoliose Punkt Punktion nicht nötig Punkt")
+check("Transcribe 1: nacktes „Punkt“ → „.“ (Punktion bleibt)",
+      r == "LWS in 2 Ebenen. Rechtskonvexe Skoliose. Punktion nicht nötig.", r)
+wahl[0] = "chirp"
+r = stt.endtext_worker(pcm, 16000, "eu", "CTOK", request=lambda *a, **k: "Skoliose Punkt Kein Gleiten {Punkt}")
+check("chirp per Schalter: nacktes Wort ebenso, Chirp-Marke bleibt für stt_satzzeichen", r == "Skoliose. Kein Gleiten {Punkt}", r)
+wahl[0] = "transcribe1"
+check("satzzeichen_woerter: None/leer unverändert", stt.satzzeichen_woerter(None) is None and stt.satzzeichen_woerter("") == "")
+import nur_befund as _nb  # noqa: E402
+check("Nur Befund: „Skoliose Punkt.“ (VERBATIM) → „Skoliose.“ (Senf 15.12.)",
+      _nb.saetze("LWS in 2 Ebenen Punkt. Rechtskonvexe Skoliose Punkt. Kein Gleitwirbel Punkt")
+      == ["LWS in 2 Ebenen.", "Rechtskonvexe Skoliose.", "Kein Gleitwirbel."])
+
+
 def t1_fehler(token, ort, b64):
     raise stt.T1Fehler("HTTP 404")
 

@@ -558,6 +558,7 @@ def nachbearbeiten(report, nummerieren=True):
     """Deterministische Nachbearbeitung jedes Befundes (EXE + Web gleich): CSA-Regel, '## Befund' sichern,
     Ergebnis nummerieren. v3.7.2 (Peter 07.10.): wörtliche Ordi-Bausteine bleiben unnummeriert (nummerieren=False)."""
     r = mammasono_beidseits(befund_ueberschrift_sichern(csa_bereinigen(ergebnis_text_sichern(report) if nummerieren else report)))
+    r = stt_woerter_befund(r)                       # kaiscribe-t1-punkt-n1: „… Skoliose Punkt“ nie im fertigen Befund
     return ergebnis_nummerieren(r) if nummerieren else r
 
 
@@ -957,11 +958,96 @@ def _stt_marke(m):
 
 
 def stt_satzzeichen(text):
-    """Chirp-Marken „{Punkt}“, „{Komma}“ … → Satzzeichen; übrige „{“/„}“ weg, doppelte Satzzeichen einfach."""
-    if not text or ("{" not in text and "}" not in text):
+    """Chirp-Marken „{Punkt}“, „{Komma}“ … → Satzzeichen; übrige „{“/„}“ weg, doppelte Satzzeichen einfach.
+    kaiscribe-t1-punkt-n1: danach nackte Wörter „Punkt“, „Komma“ … (Transcribe 1 VERBATIM) → stt_woerter."""
+    if not text:
         return text
-    t = _STT_MARKE.sub(_stt_marke, text).replace("{", "").replace("}", "")
-    return re.sub(r"([.,;:!?])\1+", r"\1", t)
+    if "{" in text or "}" in text:
+        t = _STT_MARKE.sub(_stt_marke, text).replace("{", "").replace("}", "")
+        text = re.sub(r"([.,;:!?])\1+", r"\1", t)
+    return stt_woerter(text)
+
+
+# kaiscribe-t1-punkt-n1 (Peter 15.12.2026, RaK Senf „Bitte ‚.‘ statt ‚Punkt‘“): Transcribe 1 im Modus VERBATIM schreibt
+# gesprochene Satzzeichen als NACKTES Wort („… Skoliose Punkt“), Chirp 3 schrieb „{Punkt}“. stt_woerter macht daraus das
+# Zeichen – zentral direkt nach der Spracherkennung (stt.endtext_worker), als Absicherung in stt_satzzeichen und am
+# Satzende im fertigen Befund (nachbearbeiten → stt_woerter_befund). Nur ganze Wörter („Punktion“, „punktförmig“,
+# „Druckpunkt“, „Messpunkt“ bleiben), nicht nach Artikel/Präposition („am Punkt“, „am tiefsten Punkt“), nicht vor einer
+# Zahl („Punkt 3“). „Komma“ zwischen zwei Ziffern → Dezimalkomma („2 Komma 5 mm“ → „2,5 mm“); neben einem Zahlwort
+# („zwei Komma fünf“) bleibt das Wort stehen – lieber ein Wort zu viel als eine zerstörte Zahl. „neue Zeile“/„Absatz“
+# bleiben (die Zerleger kennen sie). Sync: befundRegeln.ts sttWoerter/sttWoerterBefund, Fixtures „stt_satzzeichen“.
+_STT_WORT = re.compile(r"(?<![\w-])(doppelpunkt|semikolon|strichpunkt|fragezeichen|ausrufezeichen|punkt|komma)(?![\w-])",
+                       re.I)
+_STT_WORT_ZEICHEN = {"punkt": ".", "komma": ",", "doppelpunkt": ":", "semikolon": ";", "strichpunkt": ";",
+                     "fragezeichen": "?", "ausrufezeichen": "!"}
+_STT_ARTIKEL = frozenset(
+    "am im vom zum beim ans ins aufs der die das den dem des ein eine einen einem eines einer kein keine keinen "
+    "keinem keines keiner diesen diesem dieser dieses jeden jedem jeder jedes welchen welchem welcher "
+    "an auf in bis um über unter vor hinter neben zwischen durch für ohne gegen nach".split())
+_STT_ZAHLWORT = re.compile(r"(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|halb"
+                           r"|[a-zäöüß]*(?:zehn|zig|ßig|hundert|tausend))", re.I)
+_STT_ZEICHEN_ALLE = ".,;:!?"
+_STT_ADJ_ENDE = re.compile(r"(?:e|en|em|er|es)$")
+_STT_NACH_ZEICHEN = re.compile(r"[ \t]*[.,;:!?]+")
+
+
+def _stt_wort_rein(w):
+    return w.strip(".,;:!?()\"'„“»«").lower()
+
+
+def stt_woerter(text, nur_satzende=False):
+    """Nackte Satzzeichen-Wörter („Punkt“, „Doppelpunkt“, „Semikolon“, „Fragezeichen“, „Komma“ …) → Zeichen, Leerzeichen
+    davor weg, Großschreibung danach wie diktiert, doppelte Zeichen einfach. nur_satzende=True (fertiger Befund): nur ein
+    Wort, auf das Zeilenende oder ein Satzzeichen folgt."""
+    if not text or not _STT_WORT.search(text):
+        return text
+    res, pos = "", 0
+    for m in _STT_WORT.finditer(text):
+        voll = text[:m.start()]
+        toks = voll.split()
+        if not toks or not voll[-1:].isspace():
+            continue                                         # Textanfang bzw. „/Punkt“
+        roh1 = toks[-1]
+        w1 = _stt_wort_rein(roh1)
+        zeichen_davor = roh1[-1] in _STT_ZEICHEN_ALLE
+        if not zeichen_davor:
+            if w1 in _STT_ARTIKEL:                           # „am Punkt“, „ein Punkt“
+                continue
+            w2 = _stt_wort_rein(toks[-2]) if len(toks) > 1 else ""
+            if w2 in _STT_ARTIKEL and roh1[:1].islower() and _STT_ADJ_ENDE.search(w1):
+                continue                                     # „am tiefsten Punkt“
+        danach = text[m.end():]
+        nach = danach.lstrip(" \t")
+        z = _STT_WORT_ZEICHEN[m.group(1).lower()]
+        if z != "," and nach[:1].isdigit():
+            continue                                         # „Punkt 3“
+        if nur_satzende and not (nach == "" or nach[0] in "\r\n" + _STT_ZEICHEN_ALLE):
+            continue
+        if z == ",":
+            n1 = (nach.split() or [""])[0]
+            if w1.isdigit() and not zeichen_davor and n1[:1].isdigit():   # „2 Komma 5 mm“ → „2,5 mm“
+                res += text[pos:m.start()].rstrip() + ","
+                pos = m.end() + (len(danach) - len(nach))
+                continue
+            if _STT_ZAHLWORT.fullmatch(w1) or _STT_ZAHLWORT.fullmatch(_stt_wort_rein(n1)):
+                continue                                     # Zahlwort daneben („zwei Komma fünf“): Wort bleibt
+        res = (res + text[pos:m.start()]).rstrip()
+        if res[-1:] in tuple(_STT_ZEICHEN_ALLE):             # „Skoliose. Punkt“ → „.“, „Skoliose, Punkt“ → „.“
+            if res[-1] == "," and z != ",":
+                res = res[:-1] + z
+        else:
+            res += z
+        rest = _STT_NACH_ZEICHEN.match(danach)               # „Punkt.“ → ein Zeichen
+        pos = m.end() + (rest.end() if rest else 0)
+    return res + text[pos:]
+
+
+def stt_woerter_befund(report):
+    """Absicherung im fertigen Befund: ein gesprochenes Satzzeichen-Wort am Satz-/Zeilenende („… Skoliose Punkt“,
+    „… Skoliose Punkt.“) → Zeichen. Überschriften bleiben."""
+    if not report or not _STT_WORT.search(report):
+        return report
+    return "\n".join(z if z.lstrip().startswith("#") else stt_woerter(z, nur_satzende=True) for z in report.split("\n"))
 
 
 def widerspruch_befunde(diktat, daten=None):

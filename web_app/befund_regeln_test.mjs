@@ -2,7 +2,7 @@
 // Pendant zu ../befund_regeln_test.py (das ruft dieses Skript auf).
 //   cd web_app && node --experimental-strip-types befund_regeln_test.mjs
 import { readFileSync } from 'node:fs';
-import { csaBereinigen, splitRegionen, ergebnisNummerieren, befundUeberschriftSichern, ergebnisMitSeite, titelMitSeite, mammasonoBeidseits, promptVersion, stripPromptMarker, rhoErkennen, rhoEinfuegen, widersprucheBereinigen, abschnitteBereinigen, satzEinschraenken, widerspruchBefunde, widerspruchPrompt, ohneEmpfehlungen, kurzsaetzeSichern, klGrade, klBereinigen, klAdjektivGrade, arthroseBereinigen, sttSatzzeichen, grundregeln, rhoAnsEnde, rhoRegel, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, nachbearbeiten, befundSchluss, ergebnisLueckenlos, nummernEdits, cursorNachEdits, unklareBegriffe } from './src/befundRegeln.ts';
+import { csaBereinigen, splitRegionen, ergebnisNummerieren, befundUeberschriftSichern, ergebnisMitSeite, titelMitSeite, mammasonoBeidseits, promptVersion, stripPromptMarker, rhoErkennen, rhoEinfuegen, widersprucheBereinigen, abschnitteBereinigen, satzEinschraenken, widerspruchBefunde, widerspruchPrompt, ohneEmpfehlungen, kurzsaetzeSichern, klGrade, klBereinigen, klAdjektivGrade, arthroseBereinigen, sttSatzzeichen, sttWoerterBefund, grundregeln, rhoAnsEnde, rhoRegel, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, nachbearbeiten, befundSchluss, ergebnisLueckenlos, nummernEdits, cursorNachEdits, unklareBegriffe } from './src/befundRegeln.ts';
 
 const F = JSON.parse(readFileSync(new URL('../befund_regeln_fixtures.json', import.meta.url), 'utf8'));
 let fail = 0, n = 0;
@@ -72,6 +72,12 @@ for (const c of F.kl.adjektiv) { const g = klAdjektivGrade(c.in); check(JSON.str
 for (const c of F.arthrose.bereinigen) { const g = arthroseBereinigen(c.in, c.diktat, WD)[0]; check(g === c.out, 'arthrose: ' + c.name, g); }
 // v3.18.11 (Echttest 14.11.): Chirp-Marken {Punkt}/{Komma} … → Satzzeichen
 for (const c of F.stt_satzzeichen.faelle) { const g = sttSatzzeichen(c.in); check(g === c.out, 'stt-marken: ' + c.in.slice(0, 45), g); }
+// kaiscribe-t1-punkt-n1: nacktes „Punkt“ am Zeilenende im fertigen Befund
+for (const c of F.stt_woerter_befund.faelle) {
+  check(sttWoerterBefund(c.in) === c.out, 'stt-befund: ' + c.name, sttWoerterBefund(c.in));
+  const g = nachbearbeiten(c.in);
+  check(g.includes(c.out.split('## Befund')[1].split('## Ergebnis')[0]), 'stt-befund über nachbearbeiten: ' + c.name, g);
+}
 for (const c of F.prompt_version) { const g = [promptVersion(c.in), stripPromptMarker(c.in)]; check(g[0] === c.version && g[1] === c.stripped, 'version: ' + c.in.slice(0, 40), g); }
 console.log(`${n - fail}/${n} PASS (TS)`);
 process.exit(fail ? 1 : 0);

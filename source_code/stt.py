@@ -392,10 +392,29 @@ def transcribe1_worker(pcm_int16, samplerate, ort=None, token=None, request=None
     return txt
 
 
+def satzzeichen_woerter(txt):
+    """kaiscribe-t1-punkt-n1 (Peter 15.12.2026): EINE Stelle direkt nach der Spracherkennung – Transcribe 1 VERBATIM
+    schreibt gesprochene Satzzeichen als nacktes Wort („… Skoliose Punkt“) → „.“, ebenso „Doppelpunkt“, „Semikolon“,
+    „Fragezeichen“, „Komma“ (nie Teilwörter, nie „am Punkt“/„Punkt 3“, nie eine Zahl zerstören). Gilt für jeden Endtext
+    (Transcribe 1, Rückfall chirp_3, chirp_3 per Schalter); Chirp-Marken „{Punkt}“ bleiben wie bisher (stt_satzzeichen)."""
+    if not txt:
+        return txt
+    try:
+        import befund_regeln as _br
+        return _br.stt_woerter(txt)
+    except Exception:  # noqa: BLE001 – nie ein Diktat an der Umwandlung scheitern lassen
+        return txt
+
+
 def endtext_worker(pcm_int16, samplerate, loc, token, request=None, sm=None, t1_request_fn=None):
     """kaiscribe-transcribe1-umstellung-n1: Endtext-Erkennung je Schalter. Gleiche Schnittstelle wie chirp3_worker
     (Text | None; token = chirp-Token). Bei „transcribe1“: eigener Token (T1_TOKEN), Rückfall auf chirp_3 bei Fehler,
-    Frist oder leerem Text – mit Protokollzeile, ohne Meldung an den Arzt. Deckel (Tagesgrenze/Schleife) gilt für beide."""
+    Frist oder leerem Text – mit Protokollzeile, ohne Meldung an den Arzt. Deckel (Tagesgrenze/Schleife) gilt für beide.
+    kaiscribe-t1-punkt-n1: Ergebnis immer durch satzzeichen_woerter."""
+    return satzzeichen_woerter(_endtext_roh(pcm_int16, samplerate, loc, token, request, sm, t1_request_fn))
+
+
+def _endtext_roh(pcm_int16, samplerate, loc, token, request=None, sm=None, t1_request_fn=None):
     global LETZTE_ART
     art, info = endtext_wahl()
     LETZTE_ART = art

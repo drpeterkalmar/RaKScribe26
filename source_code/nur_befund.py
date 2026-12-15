@@ -93,7 +93,9 @@ _KOMMA_WORT = re.compile(r"\s+komma(?=\s|$)", re.I)
 def saetze(text):
     """Diktat-Abschnitt → Sätze (STT-Wörter „Punkt“/„Doppelpunkt“/„Komma“ als Zeichen; Befehle beginnen nach einer
     Abkürzung wie „li.“ trotzdem einen eigenen Satz)."""
-    t = _DOPPELPUNKT.sub(":", _PUNKT_WORT.sub(".", _KOMMA_WORT.sub(",", " ".join((text or "").split()))))
+    # kaiscribe-t1-punkt-n1: Transcribe 1 VERBATIM schreibt auch „Skoliose Punkt.“ – das ließ _PUNKT_WORT stehen
+    t = br.stt_woerter(" ".join((text or "").split()))
+    t = _DOPPELPUNKT.sub(":", _PUNKT_WORT.sub(".", _KOMMA_WORT.sub(",", t)))
     out = []
     for a, e in br.saetze_mit_lage(t):
         for teil in _TRENN.split(t[a:e]):
