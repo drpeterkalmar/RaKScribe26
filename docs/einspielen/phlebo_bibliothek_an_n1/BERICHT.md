@@ -47,3 +47,22 @@ Probe mit echter KI (3 Pathologien links): rechts unauffällig, links Thrombose 
 Magna-Insuffizienz Stadium III, Cockett 12 cm; Ergebnis 1.–4.
 In der Ordi kommt die Version heute Abend nach dem 3.35.20-Tausch (Abnahme am Testpatienten inkl. neuem Fall P3).
 Die Ordi-Bausteine (phlebo, phlebou, phlebo2uk, Phlebo Standardsatz) sind unverändert.
+
+# Teil 2 – Einspielen (Di 15.12.2026 abends, Hetzner)
+
+## Lage
+- Die Bibliothek (3.35.22, f56a2d8) steckt in main; **3.35.30** (b25a8ea, enthält 3.35.29/…/3.35.22) wurde vom Job kaiscribe-kompakt-lws-becken-n1 um 22:35 auf X: getauscht und ist GitHub „Latest“. KaiScribe.exe 57 368 810 B, SHA256 `7dcea36b65847dcde1335627afac348e862679127e8e7fe45a2d1b4dd851fc4a`; Build, Windows-UI-Test und Tests auf b25a8ea grün; Freigabe-Beleg `docs/freigabe/3.35.30.md` (b475e50) grün, enthält PHLEBO-BIB-POPLITEA. **Kein weiterer Tausch nötig/gemacht** (X: unverändert).
+- **CAS-Abnahme 451898 (W0 W1 W2 S1 V1 P1 P2 P3) NICHT gelaufen**: Büro-PC `casws14` seit ~3 Tagen offline im Tailscale (Ordi-Hermes nicht erreichbar, Timeout). Auftrag für 3.35.30 liegt fertig: `a1_auftrag_3.35.30.txt` (per `hermes peer run ordi < Datei`, sobald der Büro-PC wieder da ist).
+- **Übung**: `vm_uebung.py auffrischen --ohne-spiegel` aus main (VERSION 3.35.30) – „Heute live“ = 3.35.30. Paritäts-Gate meldet ROT nur für Fall RH156 (Übungstag 24.11., Feld Text; Öffnen kp/rg + 1× Befund), alle anderen Tage/Soll-Fälle 56/56 grün; kein Phlebo-Bezug, nicht behoben (Auftrag: nur melden).
+- **VM-Probe P3** (Übung, Version 3.35.30, Modell-Attrappe): Ergebnis wörtlich = Ordi-Kette (`GLEICH_WIE_EXE True`): Titel „Aszendierende Pressphlebographie beider Beine“, rechts alle Normalsätze, links Poplitea-Thrombose + Femoralis-Satz bleibt + Magna Stadium III + Cockett 12 cm, Ergebnis 1.–4. (`uebung/vm_p3_aus.u8`). (Die ältere `prog/ks`-Fassung der Übung ohne Versionsordner hat den Femoralis-Satz nicht – maßgeblich ist die Versionsfassung „live“.)
+- Kanban #769: Notiz mit Beleg, Karte bleibt auf tun bis die CAS-Abnahme gelaufen ist.
+
+## Offen
+- CAS-Abnahme P1–P3 + Regression am Testpatienten, sobald casws14 wieder online ist.
+- Übungs-Gate RH156 24.11. rot (nicht Phlebo).
+
+## Abschluss
+Die Phlebo-Satzbibliothek ist live: sie steckt in KaiScribe 3.35.30, das seit 22:35 in der Ordi liegt.
+In der Übung („Heute live“ = 3.35.30) liefert dein Beispiel genau das erwartete Bild: rechts unauffällig; links Thrombose der V. poplitea (Femoralis-Satz bleibt), Magna-Insuffizienz Stadium III, Cockett 12 cm; Ergebnis 1.–4.
+Noch offen: die Abnahme am Testpatienten in CAS – der Büro-PC ist seit etwa 3 Tagen nicht erreichbar. Der Auftrag liegt bereit.
+👉 Büro-PC (casws14) wieder ans Netz bringen, dann läuft die Abnahme.
