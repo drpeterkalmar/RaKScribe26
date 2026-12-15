@@ -133,9 +133,10 @@ check("… SM_IBL aktiv: „IB Lab:“ weg, Sammelblock heißt nur „Rho:“",
 VR = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1", "(Senf zu HIPPO: unauffällig)"], [fall(1, "lws,bü")],
             zeilen_feld=["RH 102 · lws · Osteochondrose L5/S1", "IB Lab: HIPPO Coxa valga rechts. (Senf: unauffällig)"])
 z = sm(VR)
-check("IB Lab ersetzt den Becken-Block → Klammer im Sammelblock, nicht unter LWS",
+# kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65): statt „(Senf zu HIPPO: unauffällig)“ eine klare ⚠-Prüfzeile
+check("IB Lab ersetzt den Becken-Block → ⚠-Prüfzeile im Sammelblock, nicht unter LWS",
       z == ("fertig", ["LWS:", "Osteochondrose L5/S1", "IB Lab:",
-                       "(Senf zu HIPPO: unauffällig)"]), z)
+                       "⚠ Prüfen: Senf unauffällig – HIPPO Coxa valga rechts"]), z)
 N = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1"], [fall(1, "lws"), abgl([], ["IB Lab: KL 3 re."])])
 check("Modul ohne passende Untersuchung → Sammelblock",
       sm(N) == ("fertig", ["LWS:", "Osteochondrose L5/S1", "IB Lab:", "IB Lab: KL 3 re."]),

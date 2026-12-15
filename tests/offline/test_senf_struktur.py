@@ -63,7 +63,11 @@ SOLL_BLOECKE = ["Röntgen der LWS in 2 Ebenen:",
                 "Röntgen des Beckens:",
                 "Befund: Schraubenosteosynthese Schenkelhals rechts, Coxarthrose links mäßig.",
                 "Ergebnis: Z. n. Schraubenosteosynthese rechts, Coxarthrose links."]
-SOLL_SM = [R0] + SOLL_BLOECKE + ["", "IB Lab / Rho:", PRUEF, RHO, "Vergleich: Voraufnahme vor ca. 4,5 J", R1]
+# kaiscribe-sm-becken-n1 (Peter 15.12.2026): im SpeechMagic-Rahmen keine Leerzeilen; HIPPO meldet eine Fehlstellung, die
+# der Senf nicht nennt → ⚠-Prüfzeile im Sammelblock
+HW = "⚠ Prüfen: HIPPO meldet vermehrte Überdachung rechts – im Senf nicht genannt"
+SOLL_BLOECKE_SM = [x for x in SOLL_BLOECKE if x]
+SOLL_SM = [R0] + SOLL_BLOECKE_SM + ["IB Lab / Rho:", PRUEF, RHO, HW, "Vergleich: Voraufnahme vor ca. 4,5 J", R1]
 
 z = M.senf_zeilen(ablage(2, True), True)
 check("SpeechMagic = Soll-Bild RH 109: Rahmen, Titel, Leerzeilen, Nebenbefund vor Ergebnis, Sammelblock, Vergleich am Ende",
@@ -71,7 +75,7 @@ check("SpeechMagic = Soll-Bild RH 109: Rahmen, Titel, Leerzeilen, Nebenbefund vo
 check("… keine „[SENF]“-Marke vor den Zeilen, kein Kürzel-Kopf, Vergleich genau einmal",
       not any("[SENF" in x or " · " in x for x in z[1]) and sum(x.startswith("Vergleich") for x in z[1]) == 1)
 check("… ohne SM_IBL kommt der IB-Lab-Zusatz in den Sammelblock (vor dem Vergleich)",
-      M.senf_zeilen(ablage(2, True), False)[1][-4:-1] == [RHO, "IB Lab: HIPPO Vermehrte Überdachung rechts",
+      M.senf_zeilen(ablage(2, True), False)[1][-5:-1] == [RHO, "IB Lab: HIPPO Vermehrte Überdachung rechts", HW,
                                                         "Vergleich: Voraufnahme vor ca. 4,5 J"])
 zu, t = S.anzeige(ablage(2, True))
 f = t.split("\n")
@@ -80,8 +84,8 @@ check("Senf-Feld: dieselbe Gliederung (Titel, Leerzeilen, Sammelblock, Vergleich
       and f[f.index("IB Lab / Rho:") + 1] == PRUEF and f[-1] == "RH 9 · Vergleich: Voraufnahme vor ca. 4,5 J"
       and "IB Lab: HIPPO Vermehrte Überdachung rechts" in f and "Senf————" not in t, t)
 # Feld mit denselben Blöcken wie SpeechMagic (nur ohne Kürzel-Kopf-Kürzung): Zeilenzahl gleich
-check("… Feld und SpeechMagic haben gleich viele Zeilen (+1 HIPPO-Zusatz im Feld, ohne Rahmen)",
-      len(f) == len(SOLL_SM) - 2 + 1, (len(f), len(SOLL_SM)))
+check("… Feld und SpeechMagic haben gleich viele Zeilen (+1 HIPPO-Zusatz und 3 Leerzeilen im Feld, ohne Rahmen)",
+      len(f) == len(SOLL_SM) - 2 + 1 + 3, (len(f), len(SOLL_SM)))
 
 # ── neue_zeilen: Leerzeilen zählen nie selbst ──
 txt = "Diktat.\r\n" + "\r\n".join(SOLL_SM)
@@ -179,14 +183,14 @@ api.wins.append((100, 7, "CASOnline Diktat - Testpatient *** User: kp"))
 api.texte["E100"] = "Diktat vom Arzt."
 takte(6)
 t1 = api.texte["E100"].split("\n")
-check("v1 (Senf ohne Abgleich): Blöcke, Leerzeile vor dem Vergleich, Rahmen",
-      t1 == ["Diktat vom Arzt.", R0] + SOLL_BLOECKE + ["", "Vergleich: Voraufnahme vor ca. 4,5 J", R1], t1)
+check("v1 (Senf ohne Abgleich): Blöcke, Vergleich direkt darunter (keine Leerzeile), Rahmen",
+      t1 == ["Diktat vom Arzt.", R0] + SOLL_BLOECKE_SM + ["Vergleich: Voraufnahme vor ca. 4,5 J", R1], t1)
 box["d"] = ablage(2, True)
 takte(40, 1.0)
 t2 = api.texte["E100"].split("\n")
 # senf-struktur-vorrang-n1 (RH 44): hier liefert SM_IBL keinen HIPPO-Satz (keine IB-Lab-Ablage) → die HIPPO-Zeile bleibt
 # im Sammelblock (bis 3.33.13 fiel sie bei SM_IBL immer weg, der Rahmen zeigte dann nichts von IB Lab)
-SOLL_SM_V2 = SOLL_SM[:-2] + ["IB Lab: HIPPO Vermehrte Überdachung rechts"] + SOLL_SM[-2:]
+SOLL_SM_V2 = SOLL_SM[:-3] + ["IB Lab: HIPPO Vermehrte Überdachung rechts", HW] + SOLL_SM[-2:]
 check("v2 (Abgleich 2 min später): „IB Lab / Rho:“ + ⚠ + Rho (+ IB Lab ohne SM_IBL-Satz) VOR dem Vergleich, eine "
       "Leerzeile, = Soll-Bild", t2 == ["Diktat vom Arzt."] + SOLL_SM_V2, "\n".join(t2))
 check("… nie ein zweiter Rahmen, nichts doppelt", t2.count(R0) == 1 and t2.count(PRUEF) == 1, t2)

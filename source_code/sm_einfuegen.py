@@ -146,7 +146,10 @@ SENF_NICHT_BEURTEILBAR = "[SENF] nicht beurteilbar"
 RAHMEN_ARTEN = {"strich": ("————Senf————", "————Senf Ende————"),
                 "minus": ("----- Senf -----", "----- Senf Ende -----")}
 RAHMEN_STANDARD = "strich"
-RAHMEN_ZEILEN = tuple(z for paar in RAHMEN_ARTEN.values() for z in paar)
+# kaiscribe-sm-becken-n1 Nachtrag 3 (Peter 15.12.2026, RH 164): passt ein später Nachtrag (v2) nicht mehr in den ersten
+# Rahmen (Text weicht ab / Rahmen weg), kommt er als eigener Block ans Ende – nie still verworfen
+RAHMEN_NACHTRAG = {"strich": "————Senf (Nachtrag)————", "minus": "----- Senf (Nachtrag) -----"}
+RAHMEN_ZEILEN = tuple(z for paar in RAHMEN_ARTEN.values() for z in paar) + tuple(RAHMEN_NACHTRAG.values())
 RAHMEN_ENDEN = tuple(paar[1] for paar in RAHMEN_ARTEN.values())
 TAKT_S = 0.5
 STARTWACHE_S = 0.05        # live 21.11.: der Startprozess beim residenten CASSpeechMagic lebt < 0,5 s → nur die
@@ -216,6 +219,8 @@ VERSUCHE = 10               # je Öffnen höchstens so viele Versuche …
 VERSUCH_ABSTAENDE_S = (2, 4, 8, 15, 30, 60)   # … Abstand nach Versuch n (danach immer der letzte); dann nächstes Öffnen
 VERSUCH_ABSTAND_S = VERSUCH_ABSTAENDE_S[0]
 NACHKONTROLLEN_S = (10.0, 30.0)   # nach bestandener 3-s-Kontrolle noch einmal lesen (SpeechMagic lädt neu)
+UEBERSCHRIEBEN_MAX = 2      # kaiscribe-sm-becken-n1: so oft je Öffnen neu einfügen, wenn SpeechMagic beim Erkennen überschrieb
+UEBERSCHRIEBEN_ANTEIL = 0.9 # … der Text des Arztes von vorher steht zu mindestens 90 % (Wortfolge) im neuen Text
 # Win32-Einfügen: WM_PASTE verpufft still, wenn ein anderes Programm (Zwischenablage-Verlauf, RIS, Fernwartung …) die
 # Zwischenablage gerade offen hält – genau nach unserem Setzen lesen die Zuhörer sie. Darum: warten, bis sie frei ist,
 # Wirkung am Fenstertext prüfen, kurz wiederholen.
@@ -270,6 +275,8 @@ WARNUNG = ("Im SpeechMagic-Diktat {nr} stand beim Schließen noch der Senf-Rahme
            "Bitte vor dem Vidieren übernehmen (Strg+Alt+S, Rahmen löschen) oder den Senf streichen –\n"
            "der Brief wird von KaiScribe nicht geändert.")
 
+WARNUNG_NACHTRAG = ("Im SpeechMagic-Diktat {nr} kam ein auffälliger Senf-Nachtrag, der nicht eingefügt werden konnte:\n"
+                    "{warn}\n\nBitte im KaiScribe-Senf-Feld bzw. im PACS prüfen.")
 _NR = re.compile(r"^\d{11}$")
 _MESS = re.compile(r"^\s*(?:MESSUNG|ZIEL|JSON)\b|^\s*[{\[]", re.I)
 _TITEL = re.compile(r"^\s*casonline\s+diktat\b", re.I)
@@ -396,7 +403,7 @@ def nachtrag_anker(text, ende):
     return anker, i > 0 and not zs[i - 1]
 
 
-def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=None):
+def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=None, ibl_texte=None):
     """Ablage-Inhalt (dict) → ("fertig", [Zeilen fürs Diktat]) | ("warten", []) | ("nichts", []).
     kaiscribe-senf-titel-n1 (Peter 30.11.2026): vor den Zeilen jeder Untersuchung genau eine Titelzeile
     „[SENF] LWS und Hüfte:“, unauffällig „[SENF] LWS: unauffällig“ (Untersuchung unbekannt: „[SENF] unauffällig“).
@@ -419,6 +426,12 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
     if bef == "unauffaellig":
         zeilen = []                         # bisher: nur der feste Text – jetzt zusätzlich der Abgleich (a_…), sonst nichts
     zeilen += [z for z in az + zus if z not in zeilen and not _MESS.match(z)]
+    # kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65/115): Vergleichs-Meta nur in der Vergleichszeile; „(Senf zu HIPPO:
+    # unauffällig)“ → „⚠ Prüfen: Senf unauffällig – HIPPO …“; Fehlstellung nur bei IB Lab → „⚠ Prüfen: FROG meldet …“
+    try:
+        zeilen = _senf.abgleich_klar(_senf.vergleich_meta(zeilen), d, ibl_texte)
+    except Exception:
+        pass
     if ibl_an:
         zeilen = [z for z in zeilen if not (IBL_PRAEFIX.match(z) and _ibl_doppelt(z, ibl_module))]
     # kaiscribe-senf-titel-n1: Inhalt wie bisher (ohne „RH xx · Untersuchung ·“, gekürzt, höchstens 6 Zeilen); der Kopf
@@ -430,9 +443,10 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
     if not paare and bef not in _senf.STATUS_WORT:
         return "nichts", []
     # senf-struktur-aufraeumen-n1: Leerzeile zwischen den Blöcken, Sammelblock „IB Lab / Rho:“, Vergleich einmal am Ende
+    # kaiscribe-sm-becken-n1: im SpeechMagic-Rahmen keine Leerzeilen (Peter 15.12.: „Leerzeile im Block weg“)
     out = _senf.mit_leerzeilen(senf_begrenzen(_senf.gliederung(d, [r for r, _ in paare], leistungen,
                                                                bef if bef in _senf.STATUS_WORT else None)),
-                               lambda r: inhalt[r], lambda n, w: f"{n}: {w}" if n else w)
+                               lambda r: inhalt[r], lambda n, w: f"{n}: {w}" if n else w, leer=False)
     start, ende = rahmen(rahmen_art)                  # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile
     return "fertig", [start] + out + [ende]
 
@@ -550,9 +564,26 @@ def ibl_bausteine_lesen(ablage, nr, listdir=os.listdir, oeffnen=open):
     return out
 
 
+IBL_TITEL = "IB Lab ({}):"
+_IBL_TITEL = re.compile(r"^\s*IB\s*Lab\s*\(([^()]+)\)\s*:\s*$", re.I)
+
+
+def ist_ibl_titel(z):
+    """kaiscribe-sm-becken-n1: Überschrift „IB Lab (FROG):“ eines SM_IBL-Blocks?"""
+    return bool(_IBL_TITEL.match(str(z or "")))
+
+
+def _mit_punkt(z):
+    """Ergebnis-/Befundsatz endet mit Satzzeichen (Peter 15.12. RH 115: „Ergebnis-Zeilen ohne Punkt“)."""
+    z = str(z or "").rstrip()
+    return z if not z or z[-1] in ".:!?…" else z + "."
+
+
 def ibl_zeilen(liste):
-    """Bausteine (Brücken-Format) → [(schlüssel "ibl:<AccNo>_<modul>", [pathologische Zeilen wörtlich])], nur mit Text.
-    Dieselbe Auswahl wie die Markierung „auffällig“ im KaiScribe-Befund (ibl_bausteine.auffaellige_zeilen)."""
+    """Bausteine (Brücken-Format) → [(schlüssel "ibl:<AccNo>_<modul>", [Überschrift, pathologische Zeilen])], nur mit Text.
+    Dieselbe Auswahl wie die Markierung „auffällig“ im KaiScribe-Befund (ibl_bausteine.auffaellige_zeilen).
+    kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65 Becken/RH 115 Fuß: „steht wieder überschriftslos vor dem Senf-Block,
+    Ergebnis-Zeilen ohne Punkt“): erste Zeile „IB Lab (HIPPO):“, jeder Satz mit Punkt – für alle Module gleich."""
     out = []
     try:
         bausteine = _ibl.aus_liste(liste)
@@ -563,9 +594,51 @@ def ibl_zeilen(liste):
             zeilen = [" ".join(z.split()) for z in _ibl.auffaellige_zeilen([b])]
         except Exception:
             continue
-        zeilen = [z for z in zeilen if z and not _ibl.ist_schluss(z)]
+        zeilen = [_mit_punkt(z) for z in zeilen if z and not _ibl.ist_schluss(z)]
         if zeilen:
-            out.append((f"ibl:{b.accno}_{b.modul}", zeilen))
+            out.append((f"ibl:{b.accno}_{b.modul}", [IBL_TITEL.format(b.name or b.modul.upper())] + zeilen))
+    return out
+
+
+AUSWEICH_GRUENDE = ("Text weicht ab", "Rahmen-Ende nicht gefunden")
+VARA_AUFFAELLIG = 76        # Vara-Score ab hier „auffällig“ (Peter 15.12.2026, Nachtrag 3)
+_VARA = re.compile(r"\bVara\s*:\s*([^(,:]+?)\s*\(\s*Score\s*(\d{1,3})\s*/\s*100\s*\)"
+                   r"(?:[^()]*?\bHerd\s+(re\.|li\.|bds\.|rechts|links|beidseits))?", re.I)
+
+
+def nachtrag_warnung(nach, befund_vorher, d):
+    """kaiscribe-sm-becken-n1 Nachtrag 3 (RH 164): sichtbare ⚠-Zeile für einen auffälligen späten Nachtrag →
+    „⚠ Vara suspekt 84/100 re. – Senf-Nachtrag“ (Vara ≥ 76) bzw. „⚠ Senf-Nachtrag: jetzt auffällig – …“ (Senf war beim
+    ersten Einfügen unauffällig, die neue Fassung nicht); sonst None. Gilt für jeden v2-Nachtrag (IB Lab, Vara, Rho)."""
+    for z in nach:
+        m = _VARA.search(str(z or ""))
+        if m and int(m.group(2)) >= VARA_AUFFAELLIG:
+            return f"⚠ Vara {m.group(1).strip()} {int(m.group(2))}/100" + (f" {m.group(3)}" if m.group(3) else "") \
+                + " – Senf-Nachtrag"
+    bef = str((d or {}).get("befund") or "").strip().lower() if isinstance(d, dict) else ""
+    if bef == "auffaellig" and befund_vorher in ("unauffaellig", "nicht_beurteilbar"):
+        erste = next((" ".join(str(z).split()) for z in nach if str(z).strip() and not str(z).startswith("⚠")
+                      and not (ist_titel(z) and str(z).rstrip().endswith(":"))), "")
+        return "⚠ Senf-Nachtrag: jetzt auffällig" + (f" – {senf_kuerzen(erste, 140)}" if erste else "")
+    return None
+
+
+def ibl_stelle(senf):
+    """Wohin der IB-Lab-Block im Senf-Rahmen kommt: vor Sammelblock („IB Lab:“, „Vara:“ …) bzw. Vergleichszeile, sonst ans
+    Ende des Inhalts (Index in senf)."""
+    for i, z in enumerate(senf):
+        z = " ".join(str(z).split())
+        if _senf.SAMMEL_TITEL.match(z) or _senf.ist_vergleich(z):
+            return i
+    return len(senf)
+
+
+def ibl_texte_von(liste):
+    """ibl_zeilen-Ergebnis → {modul: [Sätze ohne Überschrift]} (für die ⚠-Prüfzeilen im Senf-Rahmen)."""
+    out = {}
+    for k, zeilen in liste or []:
+        if "_" in str(k):
+            out.setdefault(str(k).rsplit("_", 1)[-1].lower(), []).extend(z for z in zeilen if not ist_ibl_titel(z))
     return out
 
 
@@ -626,8 +699,10 @@ def uebernehmen_marken():
     """Was „Übernehmen“ im Fenster löscht (api.marken_entfernen, erste passende gewinnt): Startzeile mit dem Umbruch
     danach, Endzeile mit dem Umbruch davor, sonst die Zeile allein; dazu die alten Marken."""
     out = []
-    for start, ende in RAHMEN_ARTEN.values():
+    for art, (start, ende) in RAHMEN_ARTEN.items():
         out += [start + "\r\n", start + "\r", start + "\n", "\r\n" + ende, "\r" + ende, "\n" + ende]
+        n = RAHMEN_NACHTRAG[art]
+        out += [n + "\r\n", n + "\r", n + "\n"]
     return tuple(out) + RAHMEN_ZEILEN + (SENF_FOLGE, MARKE_KURZ)
 
 
@@ -806,6 +881,11 @@ class Sitzung:
         self.senf_wartet = False                # sm-waechter-haenger-n1: „Senf noch nicht fertig – warte“ schon geloggt
         self.pid = None                         # sm-diktatnummer-unklar-n2: CASSpeechMagic-Prozess des Fensters
         self.eigene = set()                     # … von KaiScribe eingefügte/erkannte Zeilen (Beleg bei Titelwechsel)
+        # kaiscribe-sm-becken-n1 Nachtrag 3 (RH 164): auffälliger Nachtrag (Vara ≥ 76, Senf jetzt auffällig) – Schlüssel →
+        # Warntext; bleibt er uneingefügt (aufgegeben/Diktat zu), kommt die Warnung über warnen() + Log, nie still
+        self.warn_offen = {}
+        self.senf_befund = None                 # „befund“ der zuerst eingefügten Senf-Fassung (auffällig erst später?)
+        self.ueberschrieben_n = 0               # Senf von SpeechMagic beim Erkennen überschrieben → so oft neu eingefügt
 
     def text_neu(self, t, jetzt):
         """Neue Lesung des Textfelds merken; ändert sich der Text, beginnt die Ruhe-Zeit von vorn."""
@@ -1068,17 +1148,25 @@ class Waechter:
     def _rahmen_art(self):
         return getattr(self.cfg, "sm_senf_rahmen", RAHMEN_STANDARD)
 
-    def _ibl_module(self, s):
-        """senf-struktur-vorrang-n1: Module, zu denen SM_IBL in dieser Sitzung Sätze einfügt (None = SM_IBL aus/unklar)."""
+    def _ibl_liste(self, s):
+        """ibl_zeilen der Sitzung (Ablage gelesen) bzw. None (SM_IBL aus/unklar)."""
         if not s.ibl_an:
             return None
         try:
-            return ibl_module_von(ibl_zeilen(self.lese_ibl(getattr(self.cfg, "ibl_ablage", "X:\\IBL-Vorbefunde"), s.nr)))
+            return ibl_zeilen(self.lese_ibl(getattr(self.cfg, "ibl_ablage", "X:\\IBL-Vorbefunde"), s.nr))
         except Exception:
             return None
 
+    def _ibl_module(self, s):
+        """senf-struktur-vorrang-n1: Module, zu denen SM_IBL in dieser Sitzung Sätze einfügt (None = SM_IBL aus/unklar)."""
+        liste = self._ibl_liste(s)
+        return None if liste is None else ibl_module_von(liste)
+
     def _senf_zeilen(self, s, d):
-        return senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art(), ibl_module=self._ibl_module(s))
+        liste = self._ibl_liste(s)
+        return senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art(),
+                           ibl_module=None if liste is None else ibl_module_von(liste),
+                           ibl_texte=ibl_texte_von(liste) if liste else None)
 
     def uebernehmen_anfordern(self):
         """Taste „Übernehmen“ (beliebiger Thread): beim nächsten Takt die Marken im offenen Diktat entfernen."""
@@ -1587,6 +1675,7 @@ class Waechter:
             # sm-diktatnummer-unklar-n2: Warnung erst, wenn keine Fortsetzung folgt (_zu_aufraeumen) – sonst kam sie bei
             # jedem Fensterwechsel im laufenden Diktat
             e["warnung"] = (s.nr, WARNUNG.format(nr=s.nr))
+            self._nachtrag_warnen(s, "Diktat zu", e)
         else:
             # sm-waechter-haenger-n1: zu, bevor der Senf fertig war bzw. bevor er eingefügt werden konnte → Tagesbilanz
             zusatz = (" (Senf übernommen bzw. gelöscht)" if s.senf_eingefuegt
@@ -1594,6 +1683,7 @@ class Waechter:
                       and not s.senf_offen and s.senf_wartet
                       else ", Senf fertig, aber noch nicht eingefügt – beim nächsten Öffnen" if s.senf_offen else "")
             self.log(f"[SM] {s.nr}: Diktat geschlossen{zusatz}")
+            self._nachtrag_warnen(s, "Diktat zu", e)
             if s.senf_eingefuegt:
                 try:
                     self.merker.schreiben(s.nr, senf_offen=False)
@@ -1623,6 +1713,7 @@ class Waechter:
                 s.senf_offen = zeilen
                 s.senf_offen_v = _senf.datei_v(d)
                 s.senf_bekannt |= set(zeilen)
+                s.senf_befund = str(d.get("befund") or "").strip().lower()
             elif zust == "nichts" or jetzt - s.t0 > _senf.NACHLADEN_MAX_S:
                 s.senf_fertig = True
                 self.log(f"[SM] {s.nr}: kein Senf zum Einfügen ({art if zust != 'nichts' else 'kein Ergebnis'})")
@@ -1641,6 +1732,8 @@ class Waechter:
                     s.senf_v = s.senf_offen_v if s.senf_offen_v is not None else v     # Grundlage: nichts „nachholen“
                     if s.senf_offen_v is None:
                         s.senf_bekannt |= set(self._senf_zeilen(s, d)[1])
+                    if s.senf_befund is None:
+                        s.senf_befund = str(d.get("befund") or "").strip().lower()
                 elif v > s.senf_v:
                     zust, zeilen = self._senf_zeilen(s, d)
                     if zust == "fertig":
@@ -1655,14 +1748,18 @@ class Waechter:
                         # zweiter Titel; ein neuer Block bekommt seine Leerzeile davor
                         if any(_senf.SAMMEL_TITEL.match(x) for x in da):
                             nach = [z for z in nach if not _senf.SAMMEL_TITEL.match(z)]
-                        if nach and ist_titel(nach[0]) and nach[0].endswith(":"):
-                            nach = [""] + nach
                         s.senf_bekannt |= set(zeilen)
                         k = f"senf:v{v}"
                         s.senf_v = v
                         if k not in s.ibl_erledigt and nach:
+                            # kaiscribe-sm-becken-n1 Nachtrag 3 (RH 164): auffälliger Nachtrag → sichtbare ⚠-Zeile vorn
+                            warn = nachtrag_warnung(nach, s.senf_befund, d)
+                            if warn and warn not in nach:
+                                nach = [warn] + nach
+                                s.warn_offen[k] = warn
                             s.ibl_offen[k] = nach     # läuft über denselben Weg wie IB-Lab-Sätze (Merker, Mikro, Cursor)
-                            self.log(f"[SM] {s.nr}: Senf Abgleich später (v{v}) – {len(nach)} Zeile(n) nachfügen")
+                            self.log(f"[SM] {s.nr}: Senf Abgleich später (v{v}) – {len(nach)} Zeile(n) nachfügen"
+                                     + (f" – {warn}" if warn else ""))
         # IB Lab
         if s.ibl_an and jetzt >= s.ibl_naechst and jetzt - s.t0 <= IBL_MAX_S:
             s.ibl_naechst = jetzt + IBL_NACHLADEN_S
@@ -1702,28 +1799,43 @@ class Waechter:
         s.ruhe_gemeldet = False
         self._einfuegen(s, jetzt)
 
-    def _rahmen_einfuegen(self, s, neu, senf_set, text):
-        """Nachtrag 2: Senf-Zeilen im Rahmen. Steht schon ein Rahmen im Text, kommen neue Senf-Zeilen VOR seine Endzeile
-        (nie ein zweiter Rahmen); sonst ans Ende, eingerahmt. IB-Lab-Sätze (SM_IBL) wie bisher ohne Rahmen ans Ende."""
-        senf = [z for z in neu if z in senf_set]
-        ibl = [z for z in neu if z not in senf_set]
-        ende = rahmen_ende_im_text(text) if senf else None
+    def _nachtrag_start(self):
+        return RAHMEN_NACHTRAG.get(str(self._rahmen_art() or "").strip().lower(), RAHMEN_NACHTRAG[RAHMEN_STANDARD])
+
+    def _rahmen_einfuegen(self, s, neu, senf_set, text, nachtrag=False):
+        """Nachtrag 2: Senf-Zeilen im Rahmen. Steht schon ein Rahmen im Text, kommen neue Zeilen VOR seine Vergleichs- bzw.
+        Endzeile (nie ein zweiter Rahmen); sonst ans Ende, eingerahmt.
+        kaiscribe-sm-becken-n1 (Peter 15.12.2026): IB-Lab-Sätze (SM_IBL) nie mehr überschriftslos VOR dem Rahmen – mit
+        Überschrift „IB Lab (HIPPO):“ in den Rahmen (nach den Untersuchungs-Blöcken, vor Sammelblock/Vergleich); ohne
+        Senf als eigener Block mit Überschrift ans Ende. Nachtrag 3 (RH 164): passt ein Nachtrag nicht in den stehenden
+        Rahmen (Text weicht ab, Rahmen weg), kommt er als eigener Block „————Senf (Nachtrag)————“ ans Ende – nie still."""
+        senf = [z for z in neu if z in senf_set and z != ""]
+        ibl = [z for z in neu if z not in senf_set and z != ""]
+        i = ibl_stelle(senf)
+        inhalt = senf[:i] + ibl + senf[i:]
+        start, e = rahmen(self._rahmen_art())
+        ende = rahmen_ende_im_text(text)
+        if not senf and (ende is None or not s.senf_an):
+            return self._api("einfuegen", s.edit, block(ibl, text))         # IB Lab allein: eigener Block mit Titel
         if ende is None:
-            start, e = rahmen(self._rahmen_art())
-            return self._api("einfuegen", s.edit, block(ibl + ([start] + senf + [e] if senf else []), text))
-        ok, grund = True, ""
-        if ibl:
-            ok, grund = self._api("einfuegen", s.edit, block(ibl, text))
-            t2 = self.api.text(s.edit)
-            text = t2 if t2 is not None else text
-        if ok:
-            # senf-struktur-aufraeumen-n1: Nachzügler (Abgleich später) vor die Vergleich-Zeile im Rahmen, damit der
-            # Vergleich die letzte Zeile bleibt; steht davor schon eine Leerzeile, keine zweite
-            anker, davor_leer = nachtrag_anker(text, ende)
-            if davor_leer and senf and senf[0] == "":
-                senf = senf[1:]
-            ok, grund = self._api("einfuegen_vor", s.edit, "\r\n".join(senf), anker)
-        return ok, grund
+            # erster Rahmen steht nicht mehr da (Übernehmen/gelöscht) und es ist ein Nachtrag → eigener Nachtrag-Block
+            return self._api("einfuegen", s.edit,
+                             block([self._nachtrag_start() if nachtrag else start] + inhalt + [e], text))
+        # senf-struktur-aufraeumen-n1: Nachzügler vor die Vergleich-Zeile im Rahmen, damit der Vergleich die letzte Zeile bleibt
+        anker, _ = nachtrag_anker(text, ende)
+        ok, grund = self._api("einfuegen_vor", s.edit, "\r\n".join(inhalt), anker)
+        if ok or not str(grund).startswith(AUSWEICH_GRUENDE):
+            return ok, grund
+        t2 = self.api.text(s.edit)
+        if t2 is None:
+            return ok, grund
+        rest = neue_zeilen(inhalt, t2)
+        if not rest:
+            return True, ""
+        self.log(f"[SM] {s.nr}: Nachtrag passt nicht in den Senf-Rahmen ({grund}) – kommt als eigener Block ans Ende")
+        if any(z in senf_set for z in rest):
+            rest = [self._nachtrag_start()] + rest + [e]
+        return self._api("einfuegen", s.edit, block(rest, t2))
 
     @staticmethod
     def _schwelle_text(s):
@@ -1812,11 +1924,30 @@ class Waechter:
             s.senf_offen, s.senf_offen_v, s.senf_fertig = list(senf), senf_v, False
         s.senf_eingefuegt = senf_eingefuegt
 
+    def _nachtrag_warnen(self, s, wie, e=None):
+        """kaiscribe-sm-becken-n1 Nachtrag 3: auffälliger Nachtrag nicht eingefügt → Log + Warnung (warnen, bestehender Weg
+        der Rahmen-Warnung). e = Eintrag in self.zu (Diktat zu): Warnung erst, wenn keine Fortsetzung folgt."""
+        offen = [w for k, w in s.warn_offen.items() if k in s.ibl_offen or k not in s.ibl_erledigt]
+        if not offen:
+            return
+        text = WARNUNG_NACHTRAG.format(nr=s.nr, warn="\n".join(offen))
+        self.log(f"[SM] {s.nr}: auffälliger Senf-Nachtrag NICHT eingefügt ({wie}): {'; '.join(offen)} – Warnung")
+        s.warn_offen.clear()
+        if e is not None:
+            alt = e.get("warnung")
+            e["warnung"] = (s.nr, (alt[1] + "\n\n" + text) if alt else text)
+            return
+        try:
+            self.warnen(s.nr, text)
+        except Exception:
+            pass
+
     def _fehlschlag(self, s, jetzt, schluessel, stand, wie):
         self._zuruecknehmen(s, schluessel, stand)
         if s.versuch >= VERSUCHE:
             s.aufgegeben = True
             self.log(f"[SM] {s.nr}: {wie} – Versuch {s.versuch}/{VERSUCHE}, aufgegeben; beim nächsten Öffnen erneut")
+            self._nachtrag_warnen(s, "aufgegeben")
         else:
             ab = versuch_abstand(s.versuch)
             s.versuch_naechst = jetzt + ab
@@ -1875,6 +2006,8 @@ class Waechter:
         if not fehlt:
             self.log(f"[SM] {s.nr}: Kontrolle nach {KONTROLLE_S:g} s – steht drin (Versuch {s.versuch}/{VERSUCHE})")
             s.versuch = 0
+            for k in schluessel:
+                s.warn_offen.pop(k, None)
             vorher = s.kontrolle_vorher
             if vorher is not None:
                 s.nachkontrollen.append({"zeiten": [s.kontrolle_t0 + x for x in NACHKONTROLLEN_S], "zeilen": zeilen,
@@ -1915,6 +2048,22 @@ class Waechter:
                 self.log(f"[SM] {s.nr}: Kontrolle nach {nach_s:g} s – Senf bearbeitet (teilweise weg) – nichts nachgelegt")
                 continue
             if _norm_text(t) != _norm_text(k["vorher"]):
+                # kaiscribe-sm-becken-n1 Nachtrag 2 (RH 107, 15.12.): SpeechMagic schreibt beim Erkennen das ganze Feld neu
+                # – Senf/IB-Lab-Zeile samt Rahmen ganz weg, der Text des Arztes steht aber vollständig (nur länger) da. Das
+                # ist kein Löschen durch den Arzt → in der nächsten Pause erneut (höchstens UEBERSCHRIEBEN_MAX je Öffnen)
+                a = folge_eigen(k["vorher"], s.eigene).split()
+                b = folge_eigen(t, s.eigene).split()
+                a_kern = a[:-1]                     # das letzte Wort darf die Erkennung noch verbessert haben
+                if s.ueberschrieben_n < UEBERSCHRIEBEN_MAX and len(" ".join(b)) > len(" ".join(a)) and \
+                        _in_folge(a_kern, b) >= UEBERSCHRIEBEN_ANTEIL * len(a_kern):
+                    s.ueberschrieben_n += 1
+                    self.eingefuegt_n = max(0, self.eingefuegt_n - 1)
+                    self._zuruecknehmen(s, k["schluessel"], k["stand"])
+                    s.aufgegeben, s.versuch, s.versuch_naechst = False, 0, jetzt
+                    self.log(f"[SM] {s.nr}: Kontrolle nach {nach_s:g} s – Senf weg, Diktat weitergeschrieben (SpeechMagic "
+                             f"hat beim Erkennen überschrieben) – füge in der nächsten Pause erneut ein "
+                             f"({s.ueberschrieben_n}/{UEBERSCHRIEBEN_MAX})")
+                    continue
                 self.log(f"[SM] {s.nr}: Kontrolle nach {nach_s:g} s – Senf weg, Diktat sonst verändert (vom Arzt "
                          f"gelöscht?) – nichts nachgelegt")
                 continue
@@ -1954,6 +2103,9 @@ class Waechter:
             s.text_neu(text, jetzt)                 # hat sich seit der letzten Lesung geändert → noch nicht ruhig
             return
         neu = neue_zeilen(zeilen, text)
+        if neu and all(not str(z).strip() or ist_ibl_titel(z) or ist_titel(z) and str(z).rstrip().endswith(":")
+                       for z in neu):
+            neu = []                # kaiscribe-sm-becken-n1: nur Überschriften neu (Inhalt steht schon da) → nie allein
         if s.wieder_pruefen and s.senf_offen and hat_senf(text):
             # Wiederöffnen nach „Marke stand noch drin“: irgendeine [SENF]-Marke steht noch → der Senf ist da (evtl.
             # vom Arzt bearbeitet) – nie ein zweites Mal
@@ -1979,8 +2131,9 @@ class Waechter:
             return
         s.versuch += 1
         quelle = ', '.join(k.split('_')[-1] if k != 'senf' else 'Senf' for k in schluessel)
+        nachtrag = not hatte_senf and any(_V_SCHLUESSEL.match(k) for k in schluessel)
         try:
-            ok, grund = self._rahmen_einfuegen(s, neu, senf_set, text)
+            ok, grund = self._rahmen_einfuegen(s, neu, senf_set, text, nachtrag=nachtrag)
         except Haenger as h:
             self._bestaetigen(s.nr, schluessel)
             self._haenger(s, jetzt, h, neu, schluessel, stand, hatte_senf, quelle, text)

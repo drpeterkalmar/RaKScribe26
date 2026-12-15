@@ -3321,6 +3321,19 @@
      "\"satz_falsch\":"
     ]
    }
+  },
+  {
+   "id": "ibl-hersteller-ausschluss",
+   "titel": "IB Lab meldet einen Hersteller-Ausschluss („Patientenalter außerhalb der vorgesehenen Altersgrenze“, Anwendungsbereich): KEIN Ergebnissatz ins Diktat (Gerüst, SpeechMagic), nur „IB Lab <MODUL>: Patientenalter außerhalb der Herstellergrenze – Messwerte nur orientierend.“; Messwerte bleiben; alle IB-Lab-Module; Normgrenzen unverändert",
+   "quelle": "Peter 15.12.2026 (RH 107 Ganzbein Kind, SM-Fenster kp: „Aber sehr eigenartiger Senf“), kaiscribe-sm-becken-n1 Nachtrag 2",
+   "datum": "2026-12-15",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/ibl_bausteine.py": [
+     "def hersteller_ausschluss(name, hinweise):",
+     "IB Lab {name}: Patientenalter außerhalb der Herstellergrenze – Messwerte nur orientierend."
+    ]
+   }
   }
  ]
 }

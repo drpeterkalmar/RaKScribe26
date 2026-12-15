@@ -280,6 +280,30 @@ def altfall_grund(d):
     return p if tuple(int(x) for x in m.groups()) < STICHTAG[modul] else ""
 
 
+_AUSSCHLUSS_ALTER = re.compile(r"au(?:ß|ss)erhalb\s+der\s+(?:vorgesehenen\s+)?Altersgrenze", re.I)
+_AUSSCHLUSS_BEREICH = re.compile(r"au(?:ß|ss)erhalb\s+des\s+(?:vorgesehenen\s+)?(?:Anwendungs|Indikations)bereich", re.I)
+AUSSCHLUSS_ALTER = "IB Lab {name}: Patientenalter außerhalb der Herstellergrenze – Messwerte nur orientierend."
+AUSSCHLUSS_BEREICH = "IB Lab {name}: außerhalb des Anwendungsbereichs des Herstellers – Messwerte nur orientierend."
+
+
+def hersteller_ausschluss(name, hinweise):
+    """Hersteller-Ausschluss in den Hinweisen des Bausteins → der Hinweissatz statt eines Ergebnisses, sonst None.
+    Der allgemeine KI-Hinweis („… muss von einer Fachkraft bestätigt werden“) und „Abbildung nicht für diagnostische
+    Zwecke“ (steht bei jedem FROG-Bild) sind KEIN Ausschluss."""
+    t = " ".join(str(h) for h in hinweise or [])
+    if _AUSSCHLUSS_ALTER.search(t):
+        return AUSSCHLUSS_ALTER.format(name=name)
+    if _AUSSCHLUSS_BEREICH.search(t):
+        return AUSSCHLUSS_BEREICH.format(name=name)
+    return None
+
+
+def ist_ausschluss_satz(z):
+    """Ist z ein Hinweissatz aus hersteller_ausschluss (kein Ergebnis, nur Hinweis)?"""
+    return bool(re.match(r"IB Lab \S+: (?:Patientenalter außerhalb der Herstellergrenze|außerhalb des Anwendungsbereichs)",
+                         str(z or "").strip()))
+
+
 def aus_liste(liste):
     """Bausteine aus cas_ibl_<id>.json (Liste von dicts) → [Baustein] — Ungültiges wird still übergangen."""
     out = []
@@ -323,6 +347,12 @@ def aus_liste(liste):
             befundteil, ergebnis = [], []
         name = str(d.get("name") or modul.upper())
         nicht_zugeordnet, befundtext = _texte(d.get("nicht_zugeordnet")), _befundtext(modul, d.get("befundtext"))
+        aus_satz = hersteller_ausschluss(name, hinweise)
+        if aus_satz and modul not in NUR_ANZEIGE:
+            # kaiscribe-sm-becken-n1 Nachtrag 2 (Peter 15.12.2026, RH 107 Ganzbein Kind): meldet der Hersteller „außerhalb
+            # der Altersgrenze“, kommt KEIN Ergebnissatz ins Diktat (weder Gerüst noch SpeechMagic), nur der Hinweis.
+            # Die Messwerte bleiben (nur orientierend). Gilt für alle IB-Lab-Module; Abholer ab 1.3.27 schreibt es selbst so.
+            ergebnis, befundtext = [aus_satz], None
         altfall, alt_text = altfall_grund(d), []
         if altfall:
             # ibl-altfall-format-n1: alter Regelstand → nichts davon in Gerüst/Befund/Prompt; alter Text und alte Hinweise

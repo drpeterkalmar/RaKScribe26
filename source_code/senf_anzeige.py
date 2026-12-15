@@ -428,19 +428,20 @@ def _gliederung(d, zeilen, leistungen, status):
     return out
 
 
-def mit_leerzeilen(teile, text_fn, status_fn):
+def mit_leerzeilen(teile, text_fn, status_fn, leer=True):
     """gliederung → Zeilen mit EINER Leerzeile vor jedem Block (Titel, Status, Sammelblock) außer dem ersten; der
-    Vergleich steht direkt unter dem Sammelblock, ohne Sammelblock mit Leerzeile davor. text_fn(zeile), status_fn(name, wort)."""
-    out, sammel_da = [], False
+    Vergleich steht direkt unter dem letzten Block, nie mit Leerzeile davor (kaiscribe-sm-becken-n1, Peter 15.12.2026
+    RH 115: „keine Leerzeile im Block“). leer=False (SpeechMagic-Rahmen): gar keine Leerzeilen.
+    text_fn(zeile), status_fn(name, wort)."""
+    out = []
     for art, x in teile:
-        if art in ("status", "titel", "sammel") or (art == "vergleich" and not sammel_da):
+        if leer and art in ("status", "titel", "sammel"):
             if out and out[-1] != "":
                 out.append("")
         if art == "status":
             out.append(status_fn(*x))
         elif art in ("titel", "sammel"):
             out.append(f"{x}:")
-            sammel_da = sammel_da or art == "sammel"
         else:
             out.append(text_fn(x))
     return out
@@ -450,6 +451,171 @@ def _feld_text(teile):
     """gliederung → Zeilen fürs Senf-Feld (ohne Marken): „LWS:“ / „LWS: unauffällig“ / Zeile wie in der Ablage,
     Leerzeile zwischen den Blöcken (senf-struktur-aufraeumen-n1)."""
     return mit_leerzeilen(teile, lambda z: z, lambda n, w: f"{n}: {w}" if n else f"Senf: {w}")
+
+
+# ── kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65 Becken + RH 115 Fuß, SM-Fenster kp) ──
+# 1. Vergleichs-Meta gehört nie in den Befundtext („Vorfuß-AP nicht mit Voraufnahme vergleichbar (dort nur seitlich bzw.
+#    LWS).“): der Satz fliegt aus dem Block (fremde Regionen damit auch), die Vergleichszeile bekommt „(nur seitlich, nicht
+#    direkt vergleichbar)“ – genau EINE Vergleichszeile, widerspruchsfrei.
+# 2. „(Senf zu HIPPO: unauffällig)“ war für den Arzt unverständlich, wenn IB Lab gleichzeitig etwas meldet → eine klare
+#    Zeile „⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes“ (Wortwahl wie der
+#    FROG-Widerspruch der VM, senf_abgleich 1.7.0).
+# 3. Meldet IB Lab eine Fehlstellung, die der Senf nicht nennt (RH 115: Metatarsus primus varus, Digitus quintus varus),
+#    nie still: „⚠ Prüfen: FROG meldet … – im Senf nicht genannt“. Kein inhaltlicher Abgleich, nur der Hinweis.
+_VGL_META = re.compile(r"(?:nicht|kaum|eingeschränkt|bedingt|schlecht)\s+(?:direkt\s+|sicher\s+|gut\s+|sinnvoll\s+)?"
+                       r"(?:mit\s+(?:der\s+|den\s+|einer\s+)?Vor(?:aufnahme|untersuchung)\w*\s+)?vergleichbar", re.I)
+_NUR_PROJ = re.compile(r"\bnur\s+(seitlich|a\.\s?p\.|ap|p\.-?a\.|d\.\s?p\.|dp|schräg|axial|tangential|in einer Ebene)",
+                       re.I)
+_ABK = re.compile(r"(?:\b(?:ca|bzw|re|li|ggf|evtl|vs|Nr|bds|z\.\s?B|u\.\s?a|d\.\s?h|a\.\s?p|d\.\s?p|p\.-?a)|\d)\.$", re.I)
+_LABEL_VORN = re.compile(r"(?:Befund|Ergebnis|Nebenbefund)\s*:\s*", re.I)
+
+
+def saetze_teilen(t):
+    """Text → Sätze (Klammern und Abkürzungen „ca.“, „bzw.“, „re.“ trennen nie)."""
+    out, cur, tiefe = [], "", 0
+    t = str(t or "")
+    for i, c in enumerate(t):
+        cur += c
+        tiefe += (c == "(") - (c == ")")
+        tiefe = max(tiefe, 0)
+        if c in ".!?" and tiefe == 0 and (i + 1 == len(t) or t[i + 1] == " ") and not _ABK.search(cur.strip()):
+            out.append(cur.strip())
+            cur = ""
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def vergleich_meta(zeilen):
+    """Ablage-Zeilen → Zeilen ohne Vergleichs-Meta-Sätze im Befund; die Aussage wandert in die (eine) Vergleichszeile."""
+    out, meta = [], []
+    for z in zeilen:
+        z = str(z)
+        m = _INHALT.match(z)
+        if not zeile_kopf(z)[1] or not m or not _VGL_META.search(z):
+            out.append(z)
+            continue
+        vorn, inhalt = z[:m.end()], z[m.end():]
+        ml = _LABEL_VORN.match(inhalt)
+        label = ml.group(0) if ml else ""
+        bleiben = []
+        for s in saetze_teilen(inhalt[len(label):]):
+            (meta if _VGL_META.search(s) else bleiben).append(s)
+        if bleiben:
+            out.append(vorn + label + " ".join(bleiben))
+    if not meta:
+        return out
+    proj = next((m.group(0) for s in meta for m in [_NUR_PROJ.search(s)] if m), "")
+    klammer = f"({proj}, nicht direkt vergleichbar)" if proj else "(nicht direkt vergleichbar)"
+    i = next((i for i, z in enumerate(out) if ist_vergleich(z)), None)
+    if i is None:
+        out.append("Vergleich: Voraufnahme " + klammer[1:-1].replace(", nicht", " – nicht"))
+    elif "vergleichbar" not in out[i]:
+        out[i] = out[i].rstrip(" .") + " " + klammer
+    return out
+
+
+_SENF_ZU = re.compile(r"^\(Senf zu ([A-Za-z]+): (.+)\)$")
+_NORMAL_SENF = re.compile(r"^(?:unauffällig|o\.\s?B\.|ohne Befund|ohne Besonderheiten|regelrecht\w*|normal\w*|kein\w*\b.*)$",
+                          re.I)
+_IBL_KOPF = re.compile(r"^\s*IB\s*Lab\s*:\s*([A-Za-z]+)\s+", re.I)
+# Fehlstellungen, die IB Lab meldet: (Muster im IB-Lab-Satz, Muster, das im Senf als „genannt“ gilt)
+FEHLSTELLUNGEN = (
+    (r"hallux[- ]valgus|valgusstellung der gro(?:ß|ss)zehe",
+     r"hallux[- ]valgus|valgus\w*\s+(?:\w+\s+){0,3}gro(?:ß|ss)zeh|gro(?:ß|ss)zeh\w*\s+(?:\w+\s+){0,4}valgus"),
+    (r"metatarsus primus varus", r"metatarsus primus varus|spreizfu|intermetatarsal"),
+    (r"digitus quintus varus|varusstellung der kleinzehe", r"digitus quintus|kleinzeh|schneiderballen|tailor"),
+    (r"pes planus|plattfu|senkfu|abgeflacht", r"pes planus|plattfu|senkfu|abgeflacht|längsgewölbe"),
+    (r"pes cavus|hohlfu|überhöht", r"pes cavus|hohlfu|überhöht"),
+    (r"pes (?:valgus|varus)|knickfu|rückfu(?:ß|ss)\w* (?:valgus|varus)", r"pes (?:valgus|varus)|knickfu|rückfu"),
+    (r"überdachung|dysplasie|pfannendach", r"überdach|dysplas|pfannendach|lce"),
+    (r"beckenschiefstand", r"beckenschief|beckentief|beckenhoch"),
+    (r"beinlängendifferenz", r"beinlänge|beinverkürz"),
+    (r"skoliose", r"skolio"),
+    (r"genu (?:varum|valgum)|varus|valgus|beinachse", r"genu|varus|valgus|beinachse|varis|valgis"),
+)
+_FEHL = tuple((re.compile(a, re.I), re.compile(b, re.I)) for a, b in FEHLSTELLUNGEN)
+FEHL_MODULE = ("frog", "hippo", "lama", "squirrel")
+_NORMALAUSSAGE = re.compile(r"regelrecht|unauffällig|\bnormal|\bkeine?\b|ohne\b|herstellergrenze|nur orientierend", re.I)
+_MODUL_NAME = {"frog": "FROG", "hippo": "HIPPO", "lama": "LAMA", "squirrel": "SQUIRREL"}
+
+
+def _ibl_saetze(text):
+    """„IB Lab: HIPPO Hüftdysplasie rechts bei steilem Pfannendach. Grenzwertige Überdachun.“ (VM kürzt auf ~80 Zeichen)
+    → vollständige Sätze ohne „IB Lab: MODUL“; der abgeschnittene letzte fällt weg."""
+    t = _IBL_KOPF.sub("", " ".join(str(text or "").split()), count=1)
+    s = saetze_teilen(t)
+    if len(str(text or "")) >= 78 and len(s) > 1:
+        s = s[:-1]
+    return [x.rstrip(" .") for x in s if len(x.rstrip(" .")) > 3]
+
+
+_LATEIN = re.compile(r"^(?:Coxa|Hallux|Pes|Genu|Metatarsus|Digitus|Os|Coxarthrose|Gonarthrose|Skoliose|Hyperkyphose)\b")
+
+
+def _klein(t):
+    """Satzanfang klein für „– HIPPO grenzwertige Überdachung …“; Fachbegriffe (Coxa valga, Hallux valgus) bleiben."""
+    t = str(t or "").strip()
+    if _LATEIN.match(t):
+        return t
+    return t[:1].lower() + t[1:] if t[:1].isupper() and t[1:2].islower() else t
+
+
+def abgleich_klar(zeilen, d, ibl_texte=None):
+    """kaiscribe-sm-becken-n1: Abgleich-Zeilen für den Arzt eindeutig (siehe oben, Punkte 2 und 3). ibl_texte = {modul:
+    [IB-Lab-Sätze wörtlich]} (Wächter: dieselben Sätze, die SM_IBL einfügt); fehlt es, gelten die Abgleich-Texte der VM."""
+    zeilen = [str(z) for z in zeilen]
+    _, zus = abgleich_extras(d)
+    zus_mod = {}
+    feld = [re.sub(r"\s*\(Senf:[^()]*\)\s*$", "", " ".join(str(x).split()))
+            for x in ((d.get("zeilen_feld") if isinstance(d, dict) else None) or [])]
+    for t in zus + feld:
+        m = _IBL_KOPF.match(t)
+        if m and not zus_mod.get(m.group(1).lower()):
+            zus_mod[m.group(1).lower()] = _ibl_saetze(t)
+    ibl_texte = {str(k).lower(): [" ".join(str(x).split()).rstrip(" .") for x in v if str(x).strip()]
+                 for k, v in (ibl_texte or {}).items()}
+
+    def texte(mod):
+        return [x for x in ibl_texte.get(mod) or zus_mod.get(mod) or [] if not re.match(r"(?:Kein|Keine)\b", x)
+                and not x.endswith(":")]
+    out, gewarnt = [], set()
+    for z in zeilen:
+        m = _SENF_ZU.match(" ".join(z.split()))
+        if m and _NORMAL_SENF.match(m.group(2).strip()):
+            mod = m.group(1).lower()
+            t = texte(mod)
+            kurz = (zus_mod.get(mod) or [""])[0] or (t[-1] if t else "")
+            neu = f"⚠ Prüfen: Senf {m.group(2).strip()} – {m.group(1)} " + (_klein(kurz) if kurz else "auffällig")
+            gewarnt.add(mod)
+            if neu not in out:
+                out.append(neu)
+            continue
+        out.append(z)
+    gewarnt |= {mod for z in out if z.startswith("⚠") for mod, n in _MODUL_NAME.items() if n in z}
+    orig = (d.get("senf_original") if isinstance(d, dict) else None) or []
+    senf_text = " ".join(x for x in out + [str(y) for y in orig] if zeile_kopf(x)[1])
+    kuerzel = [k.lower() for e in _faelle(d) for k in _kuerzel(e.get("untersuchung"))] if isinstance(d, dict) else []
+    for mod in FEHL_MODULE:
+        if mod in gewarnt or mod not in set(ibl_texte) | set(zus_mod):
+            continue
+        if not any(_MODUL_KUERZEL[mod].search(k) for k in kuerzel):
+            continue                    # Senf hat die Region des Moduls gar nicht befundet → kein Vergleich
+        je_gruppe = {}
+        for s in texte(mod):
+            if _NORMALAUSSAGE.search(s):
+                continue
+            g = next((i for i, (rx, _) in enumerate(_FEHL) if rx.search(s)), None)
+            if g is None or _FEHL[g][1].search(senf_text):
+                continue
+            if g not in je_gruppe or len(s) < len(je_gruppe[g]):
+                je_gruppe[g] = s
+        if je_gruppe:
+            w = (f"⚠ Prüfen: {_MODUL_NAME[mod]} meldet {', '.join(_klein(je_gruppe[g]) for g in sorted(je_gruppe))}"
+                 f" – im Senf nicht genannt")
+            if w not in out:
+                out.append(w)
+    return out
 
 
 def anzeige(d, leistungen=None):
@@ -467,7 +633,11 @@ def anzeige(d, leistungen=None):
     az, zus = abgleich_extras(d)            # Abgleich mit IB Lab/Vara: auch bei „unauffällig“ zeigen (z. B. die Vara-Zeile)
     basis = [] if bef == "unauffaellig" else zeilen
     extra = [z for z in az + zus if z not in basis]
-    teile = gliederung(d, basis + extra, leistungen, bef if bef in STATUS_WORT else None)
+    try:                                    # kaiscribe-sm-becken-n1: Vergleich nur in der Vergleichszeile, Abgleich klar
+        alle = abgleich_klar(vergleich_meta(basis + extra), d)
+    except Exception:
+        alle = basis + extra
+    teile = gliederung(d, alle, leistungen, bef if bef in STATUS_WORT else None)
     if not basis and bef not in STATUS_WORT:
         # wie bisher: ohne Senf-Zeilen „Senf: auffällig“ bzw. „Senf: kein Ergebnis“, Abgleich-Zeilen dahinter
         kopf = "Senf: auffällig" if bef == "auffaellig" else TEXT_KEIN

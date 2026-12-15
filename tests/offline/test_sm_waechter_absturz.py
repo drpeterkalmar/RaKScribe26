@@ -399,7 +399,7 @@ oeffnen(api, uhr)
 takte(w, uhr, 14)
 m = json.load(open(os.path.join(mo, f"{NR}.json"), encoding="utf-8"))
 check("Normalfall: genau einmal eingefügt, Merker ohne „unbestätigt“", api.pastes == 1 and not m.get("unbestaetigt"), m)
-api.texte["E100"] = "Diktat vom Arzt. Ergänzt.\r\n"     # Arzt löscht den Senf (und schreibt weiter)
+api.texte["E100"] = "Neu formuliert vom Arzt.\r\n"     # Arzt löscht den Senf (und formuliert um)
 takte(w, uhr, 70)
 api.wins = []
 takte(w, uhr, 2)

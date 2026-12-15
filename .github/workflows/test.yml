@@ -180,6 +180,8 @@ jobs:
         run: python tests/offline/test_senf_struktur.py
       - name: SpeechMagic-Wächter überlebt „Fenster zu“ (kp unsichtbar weiter, F9/F10 + SpeechMike frei, neue EXE/Freigabe weg → Ende, rg wie bisher)
         run: python tests/offline/test_sm_waechter_bleibt.py
+      - name: SM-Senf Becken/Fuß/Ganzbein/Mammo-Nachtrag (kaiscribe-sm-becken-n1)
+        run: python tests/offline/test_sm_becken.py
       - name: SM-Wächter startet überall von selbst (Starter 2 prüft nach + Nachstart, geplante Aufgabe bei Anmeldung, Start-Zeile mit PC/Benutzer, Lebenszeichen, Morgen-Check) (kaiscribe-autostart-ueberall-n1)
         run: python tests/offline/test_autostart_ueberall.py
       - name: Morgen-Check Brücken-Stand je Arzt-PC (RaK-Start 1.9 zieht die Brücke selbst nach; Karte bei Technik, Senf nur bei Handgriff vor Ort) (kaiscribe-arzt-pc-selbstupdate-n1)

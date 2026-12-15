@@ -164,7 +164,7 @@ finally:
 txt = "Diktat.\r\n" + "\r\n".join(M.senf_zeilen(D2)[1])
 nach = M.ohne_marken(txt)
 check("Übernehmen entfernt nur die Marken, Titel bleibt als Zwischenüberschrift",
-      nach == "Diktat.\r\nLWS und Knie:\r\nOsteochondrose L4/5\r\nGonarthrose\r\n\r\nmams und uso:\r\nHerdbefund links", nach)
+      nach == "Diktat.\r\nLWS und Knie:\r\nOsteochondrose L4/5\r\nGonarthrose\r\nmams und uso:\r\nHerdbefund links", nach)   # kaiscribe-sm-becken-n1: keine Leerzeile im SM-Rahmen
 check("… erneutes Öffnen: neue_zeilen erkennt alles wieder (kein Doppel-Einfügen)", M.neue_zeilen(sm(D2)[1], nach) == [])
 check("ist_titel: Titel/Status ja, Senf-Zeile nein",
       M.ist_titel("LWS:") and M.ist_titel("LWS: unauffällig") and M.ist_titel("unauffällig")

@@ -2440,6 +2440,50 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose beidseits. Das Os sacrum ist unauffällig. Unauffällige Weichteile. Osteochondrosis pubis.\n\n## Ergebnis\n1. Geringe SI-Gelenksarthrose beidseits.\n2. Osteochondrosis pubis."
+  },
+  {
+   "id": "RH107-LAMA-ALTERSGRENZE",
+   "herkunft": "Peter 15.12.2026 RH 107 (Ganzbein Kind, nur rechtes Bein, SM-Fenster kp „sehr eigenartiger Senf“), kaiscribe-sm-becken-n1 Nachtrag 2 – maskiert",
+   "regeln": [
+    "ibl-hersteller-ausschluss"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "uex1",
+     "text": "Untere Extremit.steh.Ganzaufn.1",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzbeinaufnahme_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912151071",
+     "ziffer": 1,
+     "modul": "lama",
+     "name": "LAMA",
+     "modul_name": "IB Lab LAMA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [],
+     "ergebnis": [
+      "Regelrechte Beinachse rechts (MAD 12,2 mm).",
+      "HKA = Hüft-Knie-Sprunggelenk-Winkel, MAD = mechanische Achsabweichung (Mikulicz-Linie/Traglinie des Ganzbeines). Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [
+      "IB Lab LAMA: Hinweis des Herstellers – Vorsicht: Das Patientenalter liegt außerhalb der vorgesehenen Altersgrenze."
+     ],
+     "aktualisiert": "2026-12-15T13:00:00"
+    }
+   ],
+   "kuerzel": "kp",
+   "soll": "## Ganzbeinaufnahme im Stand\n\n## Befund\nExtremität: Regelrechte Form und Stellung des Beines, anatomische und mechanische Achse normal.\nGelenke: Regelrechte Artikulation in Articulatio coxae, Articulatio genus und Articulatio talocruralis.\nLange Röhrenknochen: Normal geformt. Mineralgehalt und Knochenstruktur regelrecht. Kortikalis: glatte und scharfe Kontur, ohne pathologische Unterbrechung oder Stufenbildung.\nHüftgelenk: Unauffällige Darstellung, gute Überdachung des normal gerundeten Hüftkopfes durch das Pfannendach.\nKniegelenk: Kongruenz der Gelenkflächen.\nOberes Sprunggelenk: Regelrecht geformt, normale Abbildung der Malleolengabel.\nGelenkspalten: Allseits regelrechte Weiten. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\nWeichteile: Unauffälliger Weichteilmantel.\n\n## Ergebnis\nIB Lab LAMA: Patientenalter außerhalb der Herstellergrenze – Messwerte nur orientierend."
   }
  ]
 }
