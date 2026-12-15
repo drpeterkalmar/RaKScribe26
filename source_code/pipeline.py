@@ -23,6 +23,7 @@ import ibl_bausteine as iblb
 import llm_anbieter as la
 import normalbypass as nb
 import normalgeruest as ng
+import phlebo
 import protokoll
 import voruntersuchung as vbf
 
@@ -266,6 +267,14 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
                           and wahl.leistung.seite in ("rechts", "links") else "")
         out = re.sub(r"(?m)^## Beckenübersicht mit einseitiger Hüftprothese[^\n]*$",
                      "## Becken sowie Hüftgelenk in 2 Ebenen" + (f" {seite}" if seite else "") + " nach Hüft-TEP", out, count=1)
+    if template_key in cv.PHLEBO.values() and not normal:
+        # kaiscribe-phlebo-bibliothek-an-n1 (Georg 14.12.2026 „Passt“): Wächter der Satz-Bibliothek nach der KI –
+        # nicht betroffene Normalsätze je Seite (N2 getrennt in Poplitea/Femoralis), Pathologie nur auf ihrer Seite,
+        # keine {…}-Reste, Stadium/Grad/Höhe/Größe nur wenn diktiert
+        out, pw = phlebo.waechter(out, seg, beidseits=template_key == cv.PHLEBO["beidseits"])
+        if pw:
+            out = br.ergebnis_nummerieren(out)
+            ctx.log(f"[PHLEBO] Wächter {len(pw)} Korrektur(en): " + " · ".join(a[:70] for a in pw))
     if template_key in cv.PHLEBO.values():
         # kaiscribe-phlebo-vorlage-n1 (Georg 11.12.2026): KM-Menge/Präparat laut Diktat, sonst Standard 50 + 50 ml
         out, km = br.phlebo_km(out, seg)

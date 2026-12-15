@@ -59,6 +59,11 @@ FAELLE = {
     "P1": ("phlebo2", ["Phlebographie unauffällig."], False),
     "P2": ("phlebor", ["Phlebographie rechts, 80 ml Iomeron und nach Öffnen der Staubinde 20 ml. Beim Pressen retrograder "
                        "Blutstrom in die V. saphena magna, komplette Insuffizienz im Stadium III. Sonst unauffällig."], False),
+    # kaiscribe-phlebo-bibliothek-an-n1 (Georg 14.12.2026 „Passt“): Satz-Bibliothek an – 3 Pathologien links, rechts normal;
+    # links bleibt der Femoralis-Teil von N2 (nur der Poplitea-Teil wird ersetzt), Ergebnis nummeriert
+    "P3": ("phlebo2", ["Rechts unauffällig. Links Thrombose der V. poplitea. Links komplette Insuffizienz der V. saphena "
+                       "magna im Stadium III. Zusätzlich links Cockett-Perforansinsuffizienz 12 cm proximal der "
+                       "Innenknöchelspitze."], False),
     # 3.35.11 (kaiscribe-knie-ganzbein-n1, Georg 11.12.2026, Übung RH57): Knie diktiert, Ganzbein nur CAS-Leistung → Knie-Titel
     # VOR „Ganzbeinaufnahme im Stand“ (CAS-Reihenfolge); ohne IB-Lab-LAMA-Baustein nur Titel/Reihenfolge/Ergebnis prüfbar
     "KG1": ("kniepatr+uex1", ["Kniegelenk: Geringgradige laterale und mäßige mediale Gonarthrose. Zentrierte Lage der "
@@ -239,6 +244,20 @@ def pruefen(fall, txt):
         p["km_laut_diktat"] = "80 ml iomeron" in bl and "neuerliche applikation von 20 ml" in bl
         p["normalsaetze_da"] = "freier abstrom über die beckenvenen" in bl
         p["magna_im_ergebnis"] = "saphena magna" in el and "iii" in el
+    elif fall == "P3":
+        t = titel(txt)
+        re_z = next((z.lower() for z in bef.splitlines() if re.match(r"\s*\**rechts\**\s*:", z, re.I)), "")
+        li_z = next((z.lower() for z in bef.splitlines() if re.match(r"\s*\**links\**\s*:", z, re.I)), "")
+        p["titel_beider_beine"] = len(t) == 1 and "aszendierende pressphlebographie beider beine" in t[0].lower()
+        p["rechts_normal"] = "zeigen unauffälligen klappenapparat" in re_z and "kein retrograder blutstrom" in re_z \
+            and "thromb" not in re_z and "cockett" not in re_z
+        p["links_thrombose_poplitea"] = "poplitea" in li_z and "thromb" in li_z
+        p["links_femoralis_bleibt"] = "v. femoralis superficialis regelrecht verlaufend" in li_z
+        p["links_magna_und_cockett"] = "saphena magna" in li_z and "cockett" in li_z
+        p["links_unterschenkel_becken_normal"] = "die tiefen unterschenkelvenen paarig angelegt" in li_z \
+            and "freier abstrom über die beckenvenen" in li_z
+        p["ergebnis_nummeriert"] = len(re.findall(r"(?m)^\s*\d\.\s", erg)) >= 3 and "unauffälliger befund rechts" in el
+        p["keine_platzhalter"] = "{" not in txt and "}" not in txt
     elif fall == "KG1":
         t = [re.sub(r"^#+\s*", "", x).lower() for x in titel(txt)]
         p["titel_knie_zuerst"] = bool(t) and t[0].startswith("kniegelenk rechts in 2 ebenen mit patella axial")

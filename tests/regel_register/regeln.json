@@ -2570,6 +2570,25 @@
    "notiz": "Nur EXE-Kette (Übung rechnet seit 3.35.8 mit ihr); ersetzt den Brief-Punkt „rote Prüfzeile Kontrastmittelmenge“ (Georg 11.12.2026 17:47)"
   },
   {
+   "id": "phlebo-satzbibliothek",
+   "titel": "Phlebographie-Satzbibliothek (15 Pathologien, Wortlaut = docs/phlebo_satzbibliothek_vorschlag.md unverändert) AN: jede diktierte Pathologie ersetzt genau ihren Normalsatz bzw. kommt nach ihm dazu, mehrere Pathologien alle in einen Befund, bei beiden Beinen nur auf ihrer Seite, Ergebnis nummeriert; Normalsatz N2 getrennt in Poplitea- und Femoralis-Teil (nur der betroffene Teil wird ersetzt); Wächter nach der KI: nicht betroffene Normalsätze je Seite bleiben bzw. kommen zurück (Logzeile [PHLEBO] Wächter), Pathologie der anderen Seite heraus, keine {…}-Reste, Stadium/Grad/Höhe/Größe nur wenn diktiert",
+   "quelle": "Georg Riegler 14.12.2026 „Passt“ (zum Vorschlag docs/phlebo_satzbibliothek_vorschlag.md vom 11.12.2026, kaiscribe-phlebo-vorlage-n1); eingeschaltet kaiscribe-phlebo-bibliothek-an-n1",
+   "datum": "2026-12-14",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/phlebo.py": [
+     "AKTIV = True",
+     "\"poplitea\": \"Die V. poplitea regelrecht verlaufend, zeigt unauffälligen Klappenapparat.\"",
+     "\"femoralis\": \"Die V. femoralis superficialis regelrecht verlaufend, zeigt unauffälligen Klappenapparat.\"",
+     "def waechter(report, diktat, beidseits=False, aktiv=None):"
+    ],
+    "source_code/pipeline.py": [
+     "out, pw = phlebo.waechter(out, seg, beidseits=template_key == cv.PHLEBO[\"beidseits\"])"
+    ]
+   },
+   "notiz": "Test tests/offline/test_phlebo_vorlage.py Teil 6/7 (je Pathologie Erkennung, P3 mit 3 Pathologien links, Gruppen tiefe Venen/Stammvenen/Becken, Übung ≡ EXE); Soll-Fall PHLEBO-BIB-POPLITEA; Abnahme P3 (abend_abnahme.py). Ordi-Bausteine phlebo/phlebou/phlebo2uk/„Phlebo Standardsatz“ bleiben unverändert (Georg hat dazu nichts entschieden)."
+  },
+  {
    "id": "leitsatz-arzt-diktiert-nur-saetze",
    "titel": "LEITSATZ: Der Arzt diktiert nur Befundsätze und Ergebnisse. Titel, Normaltext, Struktur, Nummerierung, Seite und Datum der Voruntersuchung baut KaiScribe – in der Ordi und in der Übung gleich.",
    "quelle": "Georg Riegler 11.12.2026 (Übung RH57, Tag 09.12., Knie re. mit Patella axial + Ganzbein mit LAMA: „ich diktier das kniegelenk. Keine Überschrift anstattdessen ganzbeinaufnahme oben als überschrift und diese nicht fett“; Nachtrag 17:57: „ES MUSS SO EINE UMGEBUNG WIE IN DER ORDINATION SEIN!! … Wir diktieren einzelne Sätze Ergebnisse und Kaiscribe baut alles drum herum auf.“, kaiscribe-knie-ganzbein-n1)",

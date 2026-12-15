@@ -166,32 +166,197 @@ pl.befund_aus_diktat("Kniegelenk rechts: Gonarthrose.", ctx("## Kniegelenk recht
                                                             []))
 check("andere Region: kein <phlebographie>-Block", prompts and "<phlebographie>" not in prompts[0])
 
-# ───────────────────────────── 6. Satz-Bibliothek (phlebo.py) – inaktiv bis Georgs „passt“ ─────────────────────────────
+# ───────────────────────────── 6. Satz-Bibliothek (phlebo.py) – AN seit Georgs „Passt“ (14.12.2026) ─────────────────────────────
 import phlebo  # noqa: E402
 
-check("Bibliothek ist AUS (AKTIV = False) → kein Zusatz im Prompt", phlebo.AKTIV is False
-      and "Satz-Bibliothek" not in cv.phlebo_block(BDS, "Links Stammvarikose der V. saphena magna im Stadium III."))
-check("Ziel-Normalsätze stehen wörtlich in allen drei Vorlagen",
-      all(n in T[k]["body"] for n in phlebo.NORMAL.values() for k in (RE, LI, BDS)))
-check("jede Pathologie: Quelle, Ziel, Art, Befund-Muster", all(p["quelle"] and p["befund"] and p["art"] in ("ersetzt", "nach")
-                                                                and (p["ziel"] in phlebo.NORMAL or p["ziel"] == "etage")
-                                                                for p in phlebo.PATHOLOGIEN))
 DREI = ("Rechts unauffällig. Links Thrombose der V. poplitea. Links komplette Insuffizienz der V. saphena magna im Stadium "
         "III. Zusätzlich links Cockett-Perforansinsuffizienz 12 cm proximal der Innenknöchelspitze.")
+check("Bibliothek ist AN (AKTIV = True, Georg 14.12.2026 „Passt“) → Zusatz im Prompt bei diktierter Pathologie",
+      phlebo.AKTIV is True and "Satz-Bibliothek" in cv.phlebo_block(BDS, DREI))
+check("ohne Pathologie im Diktat: kein Bibliotheks-Zusatz (Prompt wie bisher)",
+      "Satz-Bibliothek" not in cv.phlebo_block(BDS, "Rechts und links unauffällig."))
+check("Ziel-Normalsätze stehen wörtlich in allen drei Vorlagen",
+      all(n in T[k]["body"] for n in phlebo.NORMAL.values() for k in (RE, LI, BDS)))
+check("N2 getrennt: Poplitea- und Femoralis-Teil sind eigene Normalsätze aus dem N2-Wortlaut",
+      phlebo.TEIL["poplitea"] == "Die V. poplitea regelrecht verlaufend, zeigt unauffälligen Klappenapparat."
+      and phlebo.TEIL["femoralis"] == "Die V. femoralis superficialis regelrecht verlaufend, zeigt unauffälligen "
+                                     "Klappenapparat.", phlebo.TEIL)
+ZIELE = set(phlebo.NORMAL) | set(phlebo.TEIL) | {"etage", "leitvene"}
+check("15 Pathologien, jede mit Quelle, Ziel, Art, Befund-Muster", len(phlebo.PATHOLOGIEN) == 15
+      and all(p["quelle"] and p["befund"] and p["art"] in ("ersetzt", "nach") and p["ziel"] in ZIELE
+              for p in phlebo.PATHOLOGIEN))
+# Wortlaut = freigegebener Vorschlag (docs/phlebo_satzbibliothek_vorschlag.md, Georg 14.12.2026 „Passt“) – Befund-Sätze
+# der Bibliothek stehen (bis auf Platzhalter-Schreibweise) im Vorschlag
+VORSCHLAG = (ROOT / "docs" / "phlebo_satzbibliothek_vorschlag.md").read_text(encoding="utf-8")
+_kern = lambda t: [x.strip(" .,") for x in __import__("re").split(r"\{[^}]*\}", t) if len(x.strip(" .,")) > 12]  # noqa: E731
+abw = [(p["id"], k) for p in phlebo.PATHOLOGIEN for k in _kern(p["befund"]) + _kern(p["ergebnis"]) if k not in VORSCHLAG]
+check("Wortlaut der Bibliothek = freigegebener Vorschlag (Befund- und Ergebnis-Sätze)", not abw, abw)
 t = phlebo.erkennen(DREI)
-check("3 Pathologien links erkannt (TVT popliteal → Poplitea-Satz, Magna → Stammvenen-Satz, Perforans danach)",
-      [(x["id"], x["ziel"], x["seite"]) for x in t] == [("tvt", "poplitea_femoralis", "links"),
-                                                       ("magna", "stammvenen", "links"),
+check("3 Pathologien links erkannt (TVT popliteal → nur Poplitea-Teil, Magna → Stammvenen-Satz, Perforans danach)",
+      [(x["id"], x["ziel"], x["seite"]) for x in t] == [("tvt", "poplitea", "links"), ("magna", "stammvenen", "links"),
                                                        ("perforans", "stammvenen", "links")], t)
 for d in ("Kein Hinweis auf Thrombose.", "Keine Perforansinsuffizienz.", "Beim Pressen kein retrograder Blutstrom in die "
           "V. saphena magna.", "Zustand nach Thrombose vor Jahren, unauffällig.", "Unauffällig."):
     check(f"verneint/anamnestisch nicht als Pathologie: „{d}“", phlebo.erkennen(d) == [], phlebo.erkennen(d))
 check("Postthrombotisch ≠ frische Thrombose", [x["id"] for x in phlebo.erkennen("Postthrombotische Veränderungen der "
                                                                                "Unterschenkelvenen.")] == ["postthrombotisch"])
-b6 = phlebo.block(DREI, beidseits=True, aktiv=True)
-check("aktiv (Test): Block nennt Seite, Ziel-Normalsatz, Musterformulierung und Nummerierung",
-      "auf der Seite links, ersetzt „Die V. poplitea sowie" in b6 and "Komplette Insuffizienz der V. saphena magna" in b6
-      and "nach „Beim Pressen kein retrograder" in b6 and "Ergebnis nummeriert" in b6, b6)
+# je Pathologie ein Diktat → richtige Pathologie + Ziel (Gruppen: tiefe Venen, Stammvenen/oberflächlich, Becken/Weichteile)
+JE = [("Thrombose der V. femoralis superficialis.", "tvt", "femoralis"),
+      ("Thrombose der V. poplitea und der V. femoralis.", "tvt", "poplitea_femoralis"),
+      ("Muskelvenenthrombose der medialen Gastrocnemiusgruppe.", "muskelvenenthrombose", "unterschenkel"),
+      ("Postthrombotische Veränderungen der V. poplitea.", "postthrombotisch", "poplitea"),
+      ("Chronischer Verschluss der V. femoralis mit Kollateralen.", "verschluss", "femoralis"),
+      ("Regressiv veränderte tiefe Unterschenkelvenen.", "regressiv", "unterschenkel"),
+      ("Sekundäre Insuffizienz der V. poplitea.", "klappen_tief", "poplitea"),
+      ("Komplette Insuffizienz der V. saphena magna im Stadium III.", "magna", "stammvenen"),
+      ("Insuffizienz der V. saphena parva.", "parva", "stammvenen"),
+      ("Insuffizienz der V. saphena accessoria anterior.", "accessoria", "stammvenen"),
+      ("Dodd'sche Perforansinsuffizienz.", "perforans", "stammvenen"),
+      ("Seitenastvarikose am Unterschenkel.", "seitenast", "stammvenen"),
+      ("Zustand nach Crossektomie, Leistenrezidiv.", "crossektomie", "stammvenen"),
+      ("Kompression der V. iliaca communis links.", "becken", "becken"),
+      ("Die V. femoralis gedoppelt.", "doppelung", "femoralis"),
+      ("Distales Subcutanödem des Unterschenkels.", "oedem", "becken")]
+for d, pid, ziel in JE:
+    t = phlebo.erkennen(d)
+    check(f"Pathologie „{d}“ → {pid} ({ziel})", t and (t[0]["id"], t[0]["ziel"]) == (pid, ziel), t)
+check("alle 15 Pathologien haben ein Erkennungs-Fixture", {p["id"] for p in phlebo.PATHOLOGIEN} == {x[1] for x in JE})
+b6 = phlebo.block(DREI, beidseits=True)
+check("Block nennt Seite, NUR den Poplitea-Teil + bleibenden Femoralis-Satz, Musterformulierung und Nummerierung",
+      "auf der Seite links, ersetzt nur den Poplitea-Teil" in b6 and phlebo.TEIL["femoralis"] in b6
+      and "Komplette Insuffizienz der V. saphena magna" in b6 and "nach „Beim Pressen kein retrograder" in b6
+      and "Ergebnis nummeriert" in b6 and "nie erfinden" in b6, b6)
+
+# ───────────────────────────── 7. Wächter nach der KI + ganze EXE-Kette, Übung ≡ EXE ─────────────────────────────
+TECHNIK_BDS = ("Anlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml "
+               "Kontrastmittel je Bein. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml je Bein über das "
+               "oberflächliche Venensystem.")
+N1, N2, N3, N4 = (phlebo.NORMAL[k] for k in ("unterschenkel", "poplitea_femoralis", "becken", "stammvenen"))
+NORMAL_SEITE = f"{N1} {N2} {N3} {N4}"
+# P3 = Beispiel aus dem Vorschlag: so lieferte die echte KI am 11.12. (Femoralis-Teil links fehlt)
+KI_P3 = ("## Aszendierende Pressphlebographie beider Beine\n\n## Befund\n" + TECHNIK_BDS + "\nRechts: " + NORMAL_SEITE +
+         f"\nLinks: {N1} Fehlende Kontrastierung der V. poplitea als Hinweis auf eine Thrombose. {N3} Beim Pressen retrograder "
+         "Blutstrom in die V. saphena magna, Stadium III. Krurale Perforansinsuffizienz (Cockett) 12 cm proximal der "
+         "Innenknöchelspitze.\n\n## Ergebnis\n1. Unauffälliger Befund rechts.\n2. Thrombose der V. poplitea links.\n"
+         "3. Komplette Insuffizienz der V. saphena magna links im Stadium III.\n4. Cockett-Perforansinsuffizienz links 12 cm "
+         "proximal der Innenknöchelspitze.")
+logs = []
+
+
+def ctx2(antwort, leistungen):
+    def llm(p):
+        prompts.append(p)
+        return antwort
+    return pl.Kontext(templates=T, display_names=DISPLAY, prompt=PROMPT, llm=llm, log=logs.append,
+                      cas=cv.CasHinweis(leistungen, T))
+
+
+def links(rep):
+    return next((z for z in rep.splitlines() if z.startswith("Links: ")), "")
+
+
+def rechts(rep):
+    return next((z for z in rep.splitlines() if z.startswith("Rechts: ")), "")
+
+
+prompts.clear()
+logs.clear()
+P3 = pl.befund_aus_diktat(DREI, ctx2(KI_P3, [PHLEBO2])).report
+check("P3 (3 Pathologien links): Prompt mit Bibliothek (Poplitea-Teil, Femoralis bleibt)",
+      prompts and "ersetzt nur den Poplitea-Teil" in prompts[0] and phlebo.TEIL["femoralis"] in prompts[0], prompts[:1])
+check("P3: Femoralis-Satz links bleibt (Wächter stellt ihn hinter den Poplitea-Satz) + Logzeile [PHLEBO] Wächter",
+      f"Thrombose. {phlebo.TEIL['femoralis']} {N3}" in links(P3) and any("[PHLEBO] Wächter" in x for x in logs),
+      (links(P3), logs))
+check("P3: rechts unverändert alle Normalsätze, links Unterschenkel/Becken normal, Magna + Cockett links",
+      rechts(P3) == "Rechts: " + NORMAL_SEITE and links(P3).startswith("Links: " + N1) and "saphena magna, Stadium III" in
+      links(P3) and "Cockett" in links(P3) and "Cockett" not in rechts(P3), P3)
+check("P3: Ergebnis nummeriert 1.–4. (rechts unauffällig, drei Pathologien links), diktiertes Stadium/Höhe bleiben",
+      P3.split("## Ergebnis\n")[1] == "1. Unauffälliger Befund rechts.\n2. Thrombose der V. poplitea links.\n3. Komplette "
+      "Insuffizienz der V. saphena magna links im Stadium III.\n4. Cockett-Perforansinsuffizienz links 12 cm proximal der "
+      "Innenknöchelspitze.", P3)
+check("P3: keine {…}-Reste", "{" not in P3 and "}" not in P3, P3)
+
+# Gruppe tiefe Venen (phlebol): Thrombose V. femoralis – KI ersetzt den ganzen N2 → Poplitea-Teil zurück
+TECHNIK_1 = STANDARD
+KI_G1 = ("## Aszendierende Pressphlebographie des linken Beins\n\n## Befund\n" + TECHNIK_1 + f"\n{N1} Fehlende "
+         "Kontrastierung der V. femoralis superficialis als Hinweis auf eine frische Thrombose. " + f"{N3} {N4}\n\n## "
+         "Ergebnis\nTiefe Beinvenenthrombose der V. femoralis superficialis links.")
+logs.clear()
+G1 = pl.befund_aus_diktat("Phlebographie links: frische Thrombose der V. femoralis superficialis.",
+                          ctx2(KI_G1, [PHLEBOL])).report
+check("Gruppe tiefe Venen: Femoralis-Thrombose → Poplitea-Teil bleibt vor dem Thrombose-Satz, Rest normal",
+      f"{N1} {phlebo.TEIL['poplitea']} Fehlende Kontrastierung der V. femoralis superficialis" in G1 and N3 in G1
+      and N4 in G1 and N2 not in G1, G1)
+check("Gruppe tiefe Venen: Ergebnis = ein Punkt (unnummeriert)",
+      G1.split("## Ergebnis\n")[1] == "Tiefe Beinvenenthrombose der V. femoralis superficialis links.", G1)
+
+# Gruppe Stammvenen (phlebor): KI erfindet Stadium, Weite und Insuffizienzpunkt, lässt {…} stehen und N3 weg
+KI_G2 = ("## Aszendierende Pressphlebographie des rechten Beins\n\n## Befund\n" + STANDARD + f"\n{N1} {N2} Beim Pressen "
+         "langstreckiger retrograder Blutstrom in die bis zu 9 mm weite V. saphena magna. Der distale Insuffizienzpunkt "
+         "befindet sich 15 cm proximal der Innenknöchelspitze. {Kein retrograder Blutstrom im Bereich der V. saphena "
+         "parva.}\n\n## Ergebnis\nKomplette Insuffizienz der V. saphena magna im Stadium IV.")
+logs.clear()
+G2 = pl.befund_aus_diktat("Phlebographie rechts: langstreckiger Reflux in die V. saphena magna, komplette Insuffizienz.",
+                          ctx2(KI_G2, [PHLEBOR])).report
+check("Gruppe Stammvenen: nicht diktiertes Stadium/Weite/Insuffizienzpunkt weg, keine {…}-Reste",
+      "Stadium" not in G2 and "9 mm" not in G2 and "15 cm" not in G2 and "befindet sich" not in G2 and "{" not in G2
+      and "Beim Pressen langstreckiger retrograder Blutstrom in die V. saphena magna." in G2, G2)
+check("Gruppe Stammvenen: Becken-Normalsatz wiederhergestellt (vor dem Saphena-Satz), Ergebnis ohne Stadium",
+      f"{N2} {N3} Beim Pressen langstreckiger" in G2
+      and G2.split("## Ergebnis\n")[1] == "Komplette Insuffizienz der V. saphena magna.", G2)
+check("Gruppe Stammvenen: Logzeile nennt die Korrekturen", any("nicht diktiert" in x for x in logs), logs)
+
+# Gruppe Becken (phlebo2): Kompression rechts – KI schreibt sie auch links und vergisst „links unauffällig“ im Ergebnis
+KOMP = "Kurzstreckige Kompression der V. iliaca communis."
+KI_G3 = ("## Aszendierende Pressphlebographie beider Beine\n\n## Befund\n" + TECHNIK_BDS + f"\nRechts: {N1} {N2} {KOMP} "
+         f"{N4}\nLinks: {N1} {N2} {KOMP} {N4}\n\n## Ergebnis\n1. Kurzstreckige Kompression der V. iliaca communis rechts.")
+logs.clear()
+G3 = pl.befund_aus_diktat("Rechts kurzstreckige Kompression der V. iliaca communis. Links unauffällig.",
+                          ctx2(KI_G3, [PHLEBO2])).report
+check("Gruppe Becken: Pathologie nur auf ihrer Seite (links entfernt, links Becken-Normalsatz zurück)",
+      rechts(G3) == f"Rechts: {N1} {N2} {KOMP} {N4}" and links(G3) == "Links: " + NORMAL_SEITE, G3)
+check("Gruppe Becken: Ergebnis nummeriert mit „Unauffälliger Befund links.“",
+      G3.split("## Ergebnis\n")[1] == "1. Kurzstreckige Kompression der V. iliaca communis rechts.\n2. Unauffälliger Befund "
+                                      "links.", G3)
+
+# echte KI 15.12.2026 (Probe P3): „Rechts:“/„Links:“ als eigene Ergebnis-Zeilen → nummeriert „1. Rechts:“ … → weg, 1.–4.
+KI_P3b = KI_P3.split("## Ergebnis\n")[0] + ("## Ergebnis\nRechts:\nUnauffälliger Befund rechts.\n\nLinks:\nThrombose der V. "
+                                           "poplitea links.\nKomplette Insuffizienz der V. saphena magna links im Stadium "
+                                           "III.\nCockett-Perforansinsuffizienz links 12 cm proximal der "
+                                           "Innenknöchelspitze.")
+P3b = pl.befund_aus_diktat(DREI, ctx2(KI_P3b, [PHLEBO2])).report
+check("P3 (echte KI 15.12.): Zwischenzeilen „Rechts:“/„Links:“ im Ergebnis weg, lückenlos 1.–4.",
+      P3b.split("## Ergebnis\n")[1] == P3.split("## Ergebnis\n")[1], P3b)
+
+# Nicht anfassen: KI beschreibt eine Pathologie, die die Bibliothek nicht kennt („tiefe Beinvenen“) → nichts ergänzen
+KI_G4 = ("## Aszendierende Pressphlebographie des rechten Beins\n\n## Befund\n" + STANDARD + "\nAusgedehnte Thrombose der "
+         f"tiefen Beinvenen. {N3} {N4}\n\n## Ergebnis\nAusgedehnte tiefe Beinvenenthrombose.")
+G4 = pl.befund_aus_diktat("Phlebographie rechts: ausgedehnte Thrombose der tiefen Beinvenen.", ctx2(KI_G4, [PHLEBOR])).report
+check("tiefe Beinvenen insgesamt betroffen → kein Unterschenkel-/Poplitea-/Femoralis-Normalsatz dazu",
+      N1 not in G4 and N2 not in G4 and phlebo.TEIL["poplitea"] not in G4 and phlebo.TEIL["femoralis"] not in G4, G4)
+# Gute KI-Antwort bleibt Zeichen für Zeichen (5b oben: Magna + Stadium III diktiert)
+check("gute KI-Antwort (phlebor 5b) bleibt unverändert", phlebo.waechter(KI, DIKTAT)[0] == KI, phlebo.waechter(KI, DIKTAT))
+check("Wächter aus, wenn Bibliothek aus (aktiv=False)", phlebo.waechter(KI_G2, "Reflux magna", aktiv=False) == (KI_G2, []))
+
+# Übung ≡ EXE: dieselben Fälle über tools/uebung/befund_kette (Fassung = source_code, Modell-Antwort = dieselbe Attrappe)
+sys.path.insert(0, str(ROOT / "tools" / "uebung"))
+import befund_kette as BK  # noqa: E402
+F = BK.Fassung(str(ROOT / "source_code"))
+for name, diktat, ki, leist, exe in (("P3", DREI, KI_P3, [PHLEBO2], P3),
+                                    ("tiefe Venen", "Phlebographie links: frische Thrombose der V. femoralis superficialis.",
+                                     KI_G1, [PHLEBOL], G1),
+                                    ("Stammvenen", "Phlebographie rechts: langstreckiger Reflux in die V. saphena magna, "
+                                     "komplette Insuffizienz.", KI_G2, [PHLEBOR], G2),
+                                    ("Becken", "Rechts kurzstreckige Kompression der V. iliaca communis. Links unauffällig.",
+                                     KI_G3, [PHLEBO2], G3)):
+    ant = {}
+    for _ in range(4):
+        r = F.befund(diktat, [dict(x) for x in leist], None, ant)
+        if r["fertig"]:
+            break
+        ant.update({p["id"]: ki for p in r["prompts"]})
+    check(f"Übung ≡ EXE: {name} – Übungs-Kette (befund_kette) wörtlich = Ordi-Kette", r.get("report") == exe,
+          (r.get("report"), exe))
 
 print(f"\n{'❌ ' + str(fails) + ' Fehler' if fails else '✅ alle grün'}")
 sys.exit(1 if fails else 0)

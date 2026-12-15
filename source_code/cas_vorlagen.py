@@ -261,7 +261,7 @@ def phlebo_vorlage(v, text, seite, templates):
 
 def phlebo_block(key, diktat=""):
     """<phlebographie> für den Gen-Prompt – nur bei den Pressphlebographie-Vorlagen (sonst bleibt der Prompt bit-gleich).
-    Satz-Bibliothek (phlebo.py) erst nach Georgs Freigabe aktiv; bis dahin bleibt der Block ohne sie."""
+    Satz-Bibliothek (phlebo.py) seit Georgs „Passt“ (14.12.2026) aktiv: je diktierter Pathologie Ziel-Normalsatz + Muster."""
     bds = key == PHLEBO["beidseits"]
     bib = phlebo.block(diktat, beidseits=bds)
     return ("<phlebographie>\n"
