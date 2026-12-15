@@ -31,6 +31,7 @@ from typing import List, Optional, Tuple
 import befund_regeln as br
 import befundfeld as _bf
 import cas_vorlagen as cv
+import normalgeruest as _ng
 import senf_anzeige as _senf
 
 KOMPAKT_STANDARD = ("kp",)
@@ -136,6 +137,95 @@ def _ohne_empfehlung(text):
     return " ".join(teile).strip(), weg
 
 
+# ── kaiscribe-kompakt-mammo-n1 (Peter 15.12.2026, RH 60 kp: „Mammo ist noch etwas durcheinander“) ─────────────────────
+# Die VM (ris-mods opus_senf/senf_vorbefund.anwenden) legt den Vorbefund im Abgleich-Eintrag a_… ab (eintraege[i].vorbefund),
+# nicht oben in der Ablage – der Kompakt-Weg las nur d["vorbefund"] und hielt den Vorbefund für Senf-Befundzeilen. Außerdem
+# packt die VM die Absätze für das SpeechMagic-Feld auf höchstens 6 Zeilen (Titel + erster Absatz in einer Zeile:
+# „Mammographie beidseits – Screening und Mammasonographie beidseits Inspektion und Palpation: …“) und setzt eine eigene
+# Kopfzeile „Vorbefund vom … übernommen – bitte prüfen“ (ohne ⚠, also nicht rot).
+_VB_KOPF = re.compile(r"^\s*Vorbefund\s+vom\s+(\S+?)\s+übernommen\b", re.I)
+_VB_TITELWORT = re.compile(r"mammogra|sonogra|mamma|screening", re.I)
+_VB_VERBINDER = {"und", "oder", "der", "die", "des", "beider", "von", "zur", "zum"}
+_VB_KEIN_KOPF = re.compile(r"^(?:ACR|BI[\s-]?RADS|Dichte|Kategorie|Score)\b", re.I)
+_VB_ABSATZ = re.compile(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ][\wäöüß\-]*(?:\s+(?:und|oder|[A-ZÄÖÜ][\wäöüß\-]*)){0,3}\s*:(?:\s|$))")
+
+
+def vorbefund_ablage(d):
+    """Vorbefund-Feld der Senf-Ablage: oben (ältere Ablage/Test) oder im Abgleich-Eintrag a_… (VM senf_vorbefund 1.0.x).
+    → dict ({} = keiner)."""
+    if not isinstance(d, dict):
+        return {}
+    if isinstance(d.get("vorbefund"), dict) and d["vorbefund"].get("zeilen"):
+        return d["vorbefund"]
+    for e in d.get("eintraege") or []:
+        if isinstance(e, dict) and isinstance(e.get("vorbefund"), dict) and e["vorbefund"].get("zeilen"):
+            return e["vorbefund"]
+    return {}
+
+
+def _vb_kopf_heraus(z):
+    """„<Titel der VM> Inspektion und Palpation: …“ → „Inspektion und Palpation: …“. Nur wenn vor der Überschrift ein
+    Untersuchungstitel (Mammo-/Sono-Wort, kein Satzende) steht; sonst unverändert."""
+    i = z.find(":")
+    if i <= 0:
+        return z
+    vor = z[:i]
+    if re.search(r"[.!?]", vor):
+        return z
+    w = vor.split()
+    j = len(w)
+    while j > 0 and (w[j - 1][:1].isupper() or w[j - 1].lower() in _VB_VERBINDER):
+        j -= 1
+    while j < len(w) and w[j].lower() in _VB_VERBINDER:
+        j += 1
+    if j == 0 or j >= len(w) or not _VB_TITELWORT.search(" ".join(w[:j])):
+        return z
+    return " ".join(w[j:]) + z[i:]
+
+
+def vorbefund_titel(zeilen):
+    """Titel, den die VM vor den Vorbefund gesetzt hat (heute_titel aus den CAS-Kürzeln, Langform) – nur als Ersatz, solange
+    KaiScribe die CAS-Leistungen noch nicht kennt. → "" (keiner)."""
+    for z in zeilen or []:
+        z = " ".join(str(z).split())
+        if not z or _VB_KOPF.match(z):
+            continue
+        if ":" not in z and not re.search(r"[.!?]$", z) and _VB_TITELWORT.search(z) and len(z) <= 140:
+            return z
+        rest = _vb_kopf_heraus(z)
+        return z[:len(z) - len(rest)].strip() if rest != z else ""
+    return ""
+
+
+def vorbefund_absaetze(zeilen):
+    """Vorbefund-Zeilen der VM → (Absätze wörtlich wie im Vorbefund, Datum aus der VM-Kopfzeile). Die VM-Kopfzeile
+    „Vorbefund vom … übernommen – bitte prüfen“ und eine reine Titelzeile fallen weg (Titel/Prüfzeile setzt der Kompakt-
+    Weg selbst), zusammengelegte Absätze werden an „. Überschrift:“ wieder getrennt (ACR/BI-RADS bleiben im Satz)."""
+    out, datum = [], ""
+    for z in zeilen or []:
+        z = " ".join(str(z).split())
+        if not z:
+            continue
+        m = _VB_KOPF.match(z)
+        if m:
+            datum = datum or m.group(1).rstrip(".,;")
+            continue
+        if not out and ":" not in z and not re.search(r"[.!?]$", z) and _VB_TITELWORT.search(z) and len(z) <= 140:
+            continue                                   # reine Titelzeile der VM (heute_titel)
+        if not out:
+            z = _vb_kopf_heraus(z)
+        teile, pos = [], 0
+        for m2 in _VB_ABSATZ.finditer(z):
+            kopf = z[m2.end():]
+            if _VB_KEIN_KOPF.match(kopf):
+                continue
+            teile.append(z[pos:m2.start()].strip())
+            pos = m2.end()
+        teile.append(z[pos:].strip())
+        out += [t for t in teile if t]
+    return out, datum
+
+
 def senf_stand(d, leistungen=None):
     """Fertige Senf-Ablage → SenfStand (je Untersuchung Titel, Befund, Nebenbefund, Ergebnis, Prüf-/Zusatzzeilen) oder
     None (noch nicht fertig / keine Datei / Fehler). Gleiche Gliederung wie das Senf-Feld und der SpeechMagic-Rahmen
@@ -148,7 +238,7 @@ def senf_stand(d, leistungen=None):
     basis = [] if bef == "unauffaellig" else zeilen
     extra = [z for z in az + zus if z not in basis]
     teile = _senf.gliederung(d, basis + extra, leistungen, bef if bef in _senf.STATUS_WORT else None)
-    vb = d.get("vorbefund") if isinstance(d.get("vorbefund"), dict) else {}
+    vb = vorbefund_ablage(d)
     vb_zeilen = {" ".join(str(z).split()) for z in (vb.get("zeilen") or []) if str(z).strip()}
     stand = SenfStand(bloecke=[], vergleich=[], v=_senf.datei_v(d), befund=bef,
                       vorbefund_datum=str(vb.get("datum") or ""))
@@ -409,7 +499,12 @@ def _senf_teil(b, titel, vergleich, vb_datum, ibl_da=False):
         herkunft.append((z, "senf"))
     if b.vorbefund:
         vb_bef, vb_erg, im_erg = [], [], False
-        for z in b.vorbefund:
+        absaetze, kopf_datum = vorbefund_absaetze(b.vorbefund)
+        vb_datum = vb_datum or kopf_datum
+        p = PRUEF + "Vorbefund" + (f" vom {vb_datum}" if vb_datum else "") + " übernommen"
+        befund.append(p)                                # n1 (RH 60): rote Prüfzeile oben, statt der VM-Zeile ohne ⚠
+        herkunft.append((p, "pruefen"))
+        for z in absaetze:
             if _VB_ERGEBNIS.match(z):
                 im_erg = True
                 rest = _VB_ERGEBNIS.sub("", z, count=1).strip()
@@ -420,9 +515,6 @@ def _senf_teil(b, titel, vergleich, vb_datum, ibl_da=False):
         befund += vb_bef
         ergebnis += vb_erg
         herkunft += [(z, "vorbefund") for z in vb_bef + vb_erg]
-        p = PRUEF + "Vorbefund-Text übernommen" + (f" (Vorbefund {vb_datum})" if vb_datum else "") + " – bitte prüfen"
-        befund.append(p)
-        herkunft.append((p, "pruefen"))
     for z in b.befund:
         befund.append(z)
         herkunft.append((z, "senf"))
@@ -520,6 +612,65 @@ def _pruef_zurueck(text, weg):
     return _pruef_einsetzen("\n".join(zeilen), rest)
 
 
+_MAMMO_BLOCK = re.compile(r"mam|^uso|brust", re.I)
+
+
+def _ist_mammo_block(b, mammo_l, leistungen, titel_map):
+    if b.vorbefund or b.vara:
+        return True
+    if any(_passt(b, l, leistungen, titel_map) for l in mammo_l):
+        return True
+    return any(_MAMMO_BLOCK.search(k) for k in b.kuerzel) or bool(re.search(r"mammo|mamma", b.name or "", re.I))
+
+
+def mammo_titel(mammo_l, templates):
+    """Langform aus den CAS-Leistungen: „Mammographie beidseits und Mammasonographie beidseits“ (Vorlagen-Titel mit Seite
+    wie der Normalbefund-Weg, je Titel einmal) – nie der Plaza-Kurzname „Mammo“."""
+    namen = []
+    for l in mammo_l:
+        t = _titel(normal_teil(l, templates)) or (templates.get(l.vorlage) or {}).get("display_name") or l.label or ""
+        t = t.strip().rstrip(":").strip()
+        if t and t not in namen:
+            namen.append(t)
+    return " und ".join(namen)
+
+
+def _mammo_teil(mammo_l, st, templates, leistungen, titel_map, vergleich, ibl_da, benutzt):
+    """kaiscribe-kompakt-mammo-n1 (Peter 15.12.2026, RH 60): Mammographie + Mamma-Sono im Kompakt-Weg.
+    - nie ein Normalgerüst (normalgeruest.ist_mammo: eigene Vorbefund-Regel, Zweitlesung) – auch nicht, wenn der Senf die
+      Studie nur „Mammo“ nennt (Plaza-Name statt CAS-Kürzel → passte zu keiner Leistung → Gerüst für beide + dritter Block);
+    - EIN Abschnitt, Titel in Langform aus den CAS-Leistungen;
+    - unauffällige Mammo mit Vorbefund der VM: rote Prüfzeile „⚠ Prüfen: Vorbefund vom … übernommen“, Vorbefund wörtlich
+      (Absätze/Überschriften wie im Vorbefund), Vara-Zeile, Ergebnis = Vorbefund-Ergebnis (ACR/BI-RADS wie dort);
+    - kein Vorbefund (BI-RADS ≥ 3, auffälliger Senf, Vara ≥ 76, VM wartet noch auf Vara): Senf-Zeilen, sonst nur
+      Titel + Prüfzeile „kein Vorbefund übernommen – Befund bitte diktieren“ (Arzt diktiert selbst). Ohne Senf: nichts.
+    → (Abschnitt, Herkunft); ("", []) = kein Abschnitt."""
+    if st is None:
+        return "", []
+    titel = mammo_titel(mammo_l, templates)
+    bl = [(i, b) for i, b in enumerate(st.bloecke) if i not in benutzt
+          and _ist_mammo_block(b, mammo_l, leistungen, titel_map)]
+    if not bl and len(st.bloecke) == 1 and not st.bloecke[0].kuerzel and 0 not in benutzt:
+        bl = [(0, st.bloecke[0])]                     # Senf ohne Untersuchungs-Kopf, Auftrag nur Mammo
+    if not bl:
+        return "", []
+    m = SenfBlock(name=titel)
+    for i, b in bl:
+        benutzt.add(i)
+        b.name = titel                                # Zusatz-Prüfzeilen dieses Blocks landen im Mammo-Abschnitt
+        for f in ("kuerzel", "befund", "neben", "ergebnis", "pruef", "zusatz", "vara", "vorbefund"):
+            for z in getattr(b, f):
+                if z not in getattr(m, f):
+                    getattr(m, f).append(z)
+        m.status = m.status or b.status
+    if m.inhalt:
+        return _senf_teil(m, titel, vergleich, st.vorbefund_datum, ibl_da)
+    p = PRUEF + "kein Vorbefund übernommen – Befund bitte diktieren"
+    m.pruef = [p] + m.pruef
+    t, h = _senf_teil(m, titel, vergleich, st.vorbefund_datum, ibl_da)
+    return t, h
+
+
 def _kein_modell(_prompt):
     raise RuntimeError("KaiScribe Kompakt: beim Öffnen kein Modellaufruf")
 
@@ -564,11 +715,17 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
                 return i, b
         return None
 
-    mamma_vb = st is not None and any(b.vorbefund for b in st.bloecke)
+    mammo_l = [l for l in unters if _ng.ist_mammo(l)]
     for l in unters:
+        if l in mammo_l:                                # n1 (RH 60): alle Mammo-/Mamma-Sono-Leistungen = EIN Abschnitt
+            if l is mammo_l[0]:
+                t, h = _mammo_teil(mammo_l, st, templates, leistungen, tm, vergleich, ibl_da, benutzt)
+                if t:
+                    vergleich = []
+                    teile.append(t)
+                    herkunft += h
+            continue
         treffer = senf_block_fuer(l)
-        if treffer is None and mamma_vb and "mamma" in (l.regionen or set()):
-            continue                                    # Mamma-Sono steckt im übernommenen Vorbefund (VM: Sono-Absätze)
         if treffer is not None and treffer[1].inhalt:
             i, b = treffer
             benutzt.add(i)
@@ -603,7 +760,10 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None):
         for i, b in enumerate(st.bloecke):
             if i in benutzt or not (b.inhalt or b.pruef or b.vara):
                 continue
-            t, h = _senf_teil(b, b.name, vergleich, st.vorbefund_datum, ibl_da)
+            name = b.name
+            if b.vorbefund or (b.vara and re.fullmatch(r"\s*mammo\w*\s*", name or "", re.I)):
+                name = vorbefund_titel(b.vorbefund) or "Mammographie"   # n1: CAS-Leistungen fehlen noch – nie „Mammo“
+            t, h = _senf_teil(b, name, vergleich, st.vorbefund_datum, ibl_da)
             vergleich = []
             teile.append(t)
             herkunft += h
@@ -927,6 +1087,9 @@ _ACR_RX = re.compile(r"\b(ACR)([\s:]*)([A-Da-d1-4])(?![\wäöü])")
 _BIRADS_RX = re.compile(r"\b(BI[\s-]?RADS)([\s:]*)([0-6](?:\s?[a-c](?![\wäöü]))?)(?![\wäöü])", re.I)
 
 
+_ACR_ZIFFER = {"1": "A", "2": "B", "3": "C", "4": "D"}
+
+
 def werte_lesen(text):
     """Stehender ACR-/BI-RADS-Wert (für die hervorgehobene Taste der Leiste): letzte Stelle im letzten Ergebnis, sonst
     letzte Stelle im Text. → {"acr": "B", "birads": "2"} (fehlend = "")."""
@@ -938,6 +1101,7 @@ def werte_lesen(text):
     for art, rx in (("acr", _ACR_RX), ("birads", _BIRADS_RX)):
         t = rx.findall(bereich) or rx.findall(text)
         out[art] = t[-1][2].replace(" ", "").upper() if t else ""
+    out["acr"] = _ACR_ZIFFER.get(out["acr"], out["acr"])   # n1 (RH 60): „ACR: 3“ (Hausform alter Briefe) = Taste C
     return out
 
 

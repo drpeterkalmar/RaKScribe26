@@ -67,6 +67,7 @@ export const pruefzeilen = (text: string): string[] => (text || '').split('\n').
 const ACR_RX = () => /(?<![\p{L}\d_])(ACR)([\s:]*)([A-Da-d1-4])(?![\p{L}\d_])/gu;
 const BIRADS_RX = () => /(?<![\p{L}\d_])(BI[\s-]?RADS)([\s:]*)([0-6](?:\s?[a-c](?![\p{L}\d_]))?)(?![\p{L}\d_])/giu;
 export type Art = 'acr' | 'birads';
+const ACR_ZIFFER: Record<string, string> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
 
 /** Stehender Wert für die markierte Taste: letzte Stelle im letzten Ergebnis, sonst im Text. */
 export function werteLesen(text: string): Record<Art, string> {
@@ -80,6 +81,7 @@ export function werteLesen(text: string): Record<Art, string> {
     if (!m.length) m = [...t.matchAll(rx())];
     out[art] = m.length ? m[m.length - 1][3].replace(/ /g, '').toUpperCase() : '';
   }
+  out.acr = ACR_ZIFFER[out.acr] ?? out.acr;   // kaiscribe-kompakt-mammo-n1 (RH 60): „ACR: 3“ = Taste C
   return out;
 }
 

@@ -204,13 +204,14 @@ t6 = v6.text
 check("Mammo unauffällig: Vorbefund-Text der VM wörtlich im Befund (bis ACR/BI-RADS im Ergebnis), Titel vom Senf",
       t6.startswith("## Mammographie beidseits") and VB[1] in befund_teil(t6)
       and "Unauffälliger Befund beidseits. ACR B, BI-RADS 2." in t6.split("## Ergebnis")[1], t6)
-check("… mit „⚠ Prüfen: Vorbefund-Text übernommen …“ (bitte prüfen) und der Vara-Zeile",
-      "⚠ Prüfen: Vorbefund-Text übernommen (Vorbefund 05.06.2024) – bitte prüfen" in t6 and "Vara: 23 (unauffällig)" in t6
+check("… mit roter Prüfzeile „⚠ Prüfen: Vorbefund vom … übernommen“ (kompakt-mammo-n1) und der Vara-Zeile",
+      "⚠ Prüfen: Vorbefund vom 05.06.2024 übernommen" in t6 and "Vara: 23 (unauffällig)" in t6
       and v6.vara, t6)
 SONO_M = L("x-mamma-sono", "Ultraschall der Mamma o.V.", "mammasonographie_beidseits", mod="Sono", ziffer=2)
 v7 = K.vorschlag([MAMS, SONO_M], T, senf=MAMMO, ctx=ctx_fuer([MAMS, SONO_M]), ibl_bausteine=[])
-check("Mammo + Mamma-Sono mit übernommenem Vorbefund → kein zweiter (Normal-)Sono-Block (Vorbefund deckt die Sono ab)",
-      v7.text == t6, v7.text)
+check("Mammo + Mamma-Sono mit übernommenem Vorbefund → kein zweiter (Normal-)Sono-Block, EIN Titel in Langform (n1)",
+      v7.text == t6.replace("## Mammographie beidseits\n", "## Mammographie beidseits und Mammasonographie beidseits\n", 1),
+      v7.text)
 check("Mammo im Auftrag → Vara erwartet, IB Lab nicht", K.vara_erwartet([MAMS]) and K.ibl_erwartet([MAMS], T) == set())
 check("Senf mit Vara-Zeile erkannt", K.senf_hat_vara(MAMMO) and not K.senf_hat_vara(ZWEI))
 

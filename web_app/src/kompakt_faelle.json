@@ -215,9 +215,9 @@
    "ibl_da": false,
    "vara": true,
    "mammo": true,
-   "vorschlag": "## Mammographie beidseits\n\n## Befund\nIm Vergleich zur Voraufnahme vom 12.03.2025:\nMammographie: Beidseits unverändert fibroglanduläres Drüsengewebe, keine suspekten Verdichtungen, keine suspekten Mikroverkalkungen. Cutis und Subcutis unauffällig.\n⚠ Prüfen: Vorbefund-Text übernommen (Vorbefund 12.03.2025) – bitte prüfen\nVara: 18 (unauffällig)\n\n## Ergebnis\nUnauffälliger Befund beidseits. ACR B, BI-RADS 2.",
-   "ohne_senf": "## Mammographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\nMammographie: Symmetrisches Drüsenparenchym beidseits ohne suspekte Herdbefunde, Architekturstörungen oder Mikrokalkansammlungen. Keine pathologische Dichtezunahme im Vergleich zu Voraufnahmen. Subcutis und Cutis unauffällig.\nSonographie: Beidseits regelrechter echographischer Befund ohne Nachweis solider oder zystischer Läsionen.\n\n## Ergebnis\nUnauffälliger Befund. BI-RADS 1 beidseits.",
-   "ohne_vara": "## Mammographie beidseits\n\n## Befund\nIm Vergleich zur Voraufnahme vom 12.03.2025:\nMammographie: Beidseits unverändert fibroglanduläres Drüsengewebe, keine suspekten Verdichtungen, keine suspekten Mikroverkalkungen. Cutis und Subcutis unauffällig.\n⚠ Prüfen: Vorbefund-Text übernommen (Vorbefund 12.03.2025) – bitte prüfen\n\n## Ergebnis\nUnauffälliger Befund beidseits. ACR B, BI-RADS 2.",
+   "vorschlag": "## Mammographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 12.03.2025 übernommen\nIm Vergleich zur Voraufnahme vom 12.03.2025:\nMammographie: Beidseits unverändert fibroglanduläres Drüsengewebe, keine suspekten Verdichtungen, keine suspekten Mikroverkalkungen. Cutis und Subcutis unauffällig.\nVara: 18 (unauffällig)\n\n## Ergebnis\nUnauffälliger Befund beidseits. ACR B, BI-RADS 2.",
+   "ohne_senf": "",
+   "ohne_vara": "## Mammographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 12.03.2025 übernommen\nIm Vergleich zur Voraufnahme vom 12.03.2025:\nMammographie: Beidseits unverändert fibroglanduläres Drüsengewebe, keine suspekten Verdichtungen, keine suspekten Mikroverkalkungen. Cutis und Subcutis unauffällig.\n\n## Ergebnis\nUnauffälliger Befund beidseits. ACR B, BI-RADS 2.",
    "senf": [
     {
      "name": "Mammographie beidseits",
@@ -242,9 +242,47 @@
    ]
   },
   {
+   "id": "mammo-plaza-name",
+   "name": "Mammo + Sono – Senf „Mammo“, Vorbefund (ein Abschnitt)",
+   "kopf": "Test 8 · Mammographie bds. Screening · Mamma o.V.",
+   "untersuchungen": [
+    "Mammographie bds. Screening",
+    "Mamma o.V."
+   ],
+   "ibl": [],
+   "ibl_da": false,
+   "vara": true,
+   "mammo": true,
+   "vorschlag": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 20.05.2024 übernommen\nInspektion und Palpation: Unauffällig.\nMammographie: Verglichen zur Voruntersuchung vom 20.05.2024 keine Änderung. Kein suspekter Mikrokalk.\nSonographie: Beidseits einzelne kleine Zysten.\nVara: neutral (Score 40/100), Dichte ACR c\n\n## Ergebnis\nFibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2.",
+   "ohne_senf": "",
+   "ohne_vara": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 20.05.2024 übernommen\nInspektion und Palpation: Unauffällig.\nMammographie: Verglichen zur Voruntersuchung vom 20.05.2024 keine Änderung. Kein suspekter Mikrokalk.\nSonographie: Beidseits einzelne kleine Zysten.\n\n## Ergebnis\nFibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2.",
+   "senf": [
+    {
+     "name": "Mammo",
+     "befund": [],
+     "neben": [],
+     "ergebnis": [],
+     "vara": [
+      "Vara: neutral (Score 40/100), Dichte ACR c"
+     ],
+     "pruef": []
+    }
+   ],
+   "senf_ohne_vara": [
+    {
+     "name": "Mammo",
+     "befund": [],
+     "neben": [],
+     "ergebnis": [],
+     "vara": [],
+     "pruef": []
+    }
+   ]
+  },
+  {
    "id": "mammo-auffaellig",
    "name": "Mammo auffällig – BI-RADS 4, Vara 81",
-   "kopf": "Test 8 · Mammographie bds. Screening",
+   "kopf": "Test 9 · Mammographie bds. Screening",
    "untersuchungen": [
     "Mammographie bds. Screening"
    ],
@@ -253,7 +291,7 @@
    "vara": true,
    "mammo": true,
    "vorschlag": "## Mammographie beidseits\n\n## Befund\nNeu aufgetretene, unscharf begrenzte Verdichtung rechts oben außen von etwa 9 mm. Links unverändert, keine suspekten Mikroverkalkungen.\nVara: 81 (auffällig)\n\n## Ergebnis\nNeue suspekte Verdichtung rechts oben außen. ACR C, BI-RADS 4.",
-   "ohne_senf": "## Mammographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\nMammographie: Symmetrisches Drüsenparenchym beidseits ohne suspekte Herdbefunde, Architekturstörungen oder Mikrokalkansammlungen. Keine pathologische Dichtezunahme im Vergleich zu Voraufnahmen. Subcutis und Cutis unauffällig.\nSonographie: Beidseits regelrechter echographischer Befund ohne Nachweis solider oder zystischer Läsionen.\n\n## Ergebnis\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+   "ohne_senf": "",
    "ohne_vara": "## Mammographie beidseits\n\n## Befund\nNeu aufgetretene, unscharf begrenzte Verdichtung rechts oben außen von etwa 9 mm. Links unverändert, keine suspekten Mikroverkalkungen.\n\n## Ergebnis\nNeue suspekte Verdichtung rechts oben außen. ACR C, BI-RADS 4.",
    "senf": [
     {
@@ -289,7 +327,7 @@
   {
    "id": "mehrfach",
    "name": "LWS + Becken – zwei Untersuchungen",
-   "kopf": "Test 9 · LWS · Beckenübersicht",
+   "kopf": "Test 10 · LWS · Beckenübersicht",
    "untersuchungen": [
     "LWS",
     "Beckenübersicht"

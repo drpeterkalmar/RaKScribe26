@@ -50,8 +50,16 @@ check(F.faelle.every(f => f.vorschlag.startsWith('## ') && f.vorschlag.includes(
   'jeder Vorschlag mit Titel · Befund · Ergebnis', F.faelle.filter(f => !f.vorschlag.includes('## Ergebnis')).map(f => f.id));
 check(fall['fuss-frog'].vorschlag.includes(PRUEF) && fall['fuss-frog'].vorschlag.includes('(IB Lab FROG)'), 'Fuß: FROG-Satz + ⚠-Widerspruch', fall['fuss-frog'].vorschlag);
 check(!/\n\n[^#\n][^\n]*\(IB Lab FROG\)/.test(fall['fuss-frog'].vorschlag), 'Fuß: IB-Lab-Satz im Befund, kein eigener Absatz', fall['fuss-frog'].vorschlag);
-check(fall['mammo-unauffaellig'].vorschlag.includes('Vorbefund-Text übernommen') && fall['mammo-unauffaellig'].vorschlag.includes('Vara: 18'),
+check(fall['mammo-unauffaellig'].vorschlag.includes(PRUEF + 'Vorbefund vom 12.03.2025 übernommen') && fall['mammo-unauffaellig'].vorschlag.includes('Vara: 18'),
   'Mammo unauffällig: Vorbefund + ⚠ + Vara', fall['mammo-unauffaellig'].vorschlag);
+{ // kaiscribe-kompakt-mammo-n1 (RH 60): Senf „Mammo“ + Sono → EIN Abschnitt, Langform-Titel, kein Gerüst, Absätze getrennt
+  const pn = fall['mammo-plaza-name'].vorschlag;
+  check((pn.match(/^## (?!Befund|Ergebnis)/gm) || []).length === 1 && pn.startsWith('## Mammographie beidseits und Mammasonographie beidseits\n')
+    && !pn.includes('BI-RADS 1') && !pn.includes('## Mammo\n') && pn.includes('\nInspektion und Palpation: Unauffällig.\n')
+    && pn.includes(PRUEF + 'Vorbefund vom 20.05.2024 übernommen') && fall['mammo-plaza-name'].ohne_senf === '',
+  'Mammo + Sono, Senf „Mammo“: ein Abschnitt, Langform-Titel, kein Gerüst, rote Vorbefund-Zeile', pn);
+  check(werteLesen(pn).acr === 'C' && werteLesen(pn).birads === '2', 'Mammo: Leiste = Text (ACR: 3 → C, BI-RADS 2)', werteLesen(pn));
+}
 check(fall['mammo-auffaellig'].vorschlag.includes('BI-RADS 4') && !fall['mammo-auffaellig'].vorschlag.includes('Vorbefund') && fall['mammo-auffaellig'].vorschlag.includes('Vara: 81'),
   'Mammo auffällig: BI-RADS 4, Vara 81, keine Vorbefund-Übernahme', fall['mammo-auffaellig'].vorschlag);
 check(!/empfohlen/.test(fall['mammo-auffaellig'].vorschlag + fall['lws-rho'].vorschlag), 'keine erfundene Empfehlung im Vorschlag');

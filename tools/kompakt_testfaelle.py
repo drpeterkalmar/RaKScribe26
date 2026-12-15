@@ -164,6 +164,26 @@ def faelle():
                   vorbefund={"datum": "12.03.2025", "zeilen": vb}),
         bausteine=[]))
 
+    # kaiscribe-kompakt-mammo-n1 (RH-60-artig, 15.12.2026): Senf nennt die Studie nur „Mammo“ (Plaza-Name), Vorbefund im
+    # Abgleich-Eintrag, VM-Titel + erster Absatz in einer Zeile → EIN Abschnitt, Langform-Titel, kein Gerüst
+    mam3 = L("mams", "Mammographie bds. Screening", "mammographie_beidseits", "beidseits", mammo="screening")
+    uso3 = L("uso", "Mamma o.V.", "mammasonographie_beidseits", None, "Sono", 2)
+    vb3 = ["Vorbefund vom 20.05.2024 übernommen – bitte prüfen",
+           "Mammographie beidseits – Screening und Mammasonographie beidseits Inspektion und Palpation: Unauffällig.",
+           "Mammographie: Verglichen zur Voruntersuchung vom 20.05.2024 keine Änderung. Kein suspekter Mikrokalk.",
+           "Sonographie: Beidseits einzelne kleine Zysten.",
+           "Ergebnis: Fibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2"]
+    ab3 = abgleich(["Vara: neutral (Score 40/100), Dichte ACR c"] + vb3)
+    ab3["vorbefund"] = {"datum": "20.05.2024", "vergleich": "20.05.2024", "ersetzt": 1, "sono": True, "zeilen": vb3}
+    out.append(dict(
+        id="mammo-plaza-name", name="Mammo + Sono – Senf „Mammo“, Vorbefund (ein Abschnitt)", leistungen=[mam3, uso3],
+        senf=senf(10, [{"id": "f_mammo", "status": "fertig", "art": "Mammo", "untersuchung": "Mammo",
+                        "befund": "unauffaellig", "zeilen": ["RH 10 · Mammo · unauffällig (Vergleich: Voraufnahme vor 2 J)"]},
+                       ab3],
+                  ["RH 10 · Mammo · unauffällig (Vergleich: Voraufnahme vor 2 J)",
+                   "Vara: neutral (Score 40/100), Dichte ACR c"], befund="unauffaellig"),
+        bausteine=[]))
+
     mam2 = L("mams", "Mammographie bds. Screening", "mammographie_beidseits", "beidseits", mammo="screening")
     out.append(dict(
         id="mammo-auffaellig", name="Mammo auffällig – BI-RADS 4, Vara 81", leistungen=[mam2],

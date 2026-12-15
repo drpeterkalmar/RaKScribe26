@@ -1,0 +1,71 @@
+{
+ "v": 2,
+ "nr": "20261215060",
+ "eintraege": [
+  {
+   "id": "f_000000000060",
+   "status": "fertig",
+   "zeit": "2026-12-15T10:00:01",
+   "art": "Mammo",
+   "untersuchung": "Mammo",
+   "befund": "unauffaellig",
+   "zeilen": [
+    "RH 60 · Mammo · unauffällig (Vergleich: Voraufnahme vor 2 J)"
+   ]
+  },
+  {
+   "id": "a_000000000060",
+   "status": "fertig",
+   "zeit": "2026-12-15T10:00:03",
+   "art": "Abgleich",
+   "befund": "",
+   "zeilen": [
+    "Vara: neutral (Score 55/100), Dichte ACR c",
+    "Vorbefund vom 04.11.2024 übernommen – bitte prüfen",
+    "Mammographie beidseits – Screening und Mammasonographie beidseits Inspektion und Palpation: Unauffälliger Befund.",
+    "Mammographie: Verglichen zur Voruntersuchung vom 04.11.2024 ergibt sich keine Änderung. Drüsenparenchym beidseits inhomogen, vereinzelte punktförmige Verkalkungen. Kein suspekter Mikrokalk. Cutis und Subcutis unauffällig.",
+    "Sonographie: Beidseits einzelne Zysten.",
+    "Ergebnis: Fibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2"
+   ],
+   "pruefen": false,
+   "abgleich": [
+    {
+     "art": "vara",
+     "modul": "vara",
+     "text": "Vara: neutral (Score 55/100), Dichte ACR c",
+     "score": 55,
+     "kategorie": "neutral"
+    },
+    {
+     "art": "vorbefund",
+     "modul": "vorbefund",
+     "text": "Vorbefund vom 04.11.2024 übernommen – bitte prüfen"
+    }
+   ],
+   "sig": "0000000000000060",
+   "vorbefund": {
+    "datum": "04.11.2024",
+    "vergleich": "04.11.2024",
+    "ersetzt": 1,
+    "sono": true,
+    "zeichen": 430,
+    "zeilen": [
+     "Vorbefund vom 04.11.2024 übernommen – bitte prüfen",
+     "Mammographie beidseits – Screening und Mammasonographie beidseits Inspektion und Palpation: Unauffälliger Befund.",
+     "Mammographie: Verglichen zur Voruntersuchung vom 04.11.2024 ergibt sich keine Änderung. Drüsenparenchym beidseits inhomogen, vereinzelte punktförmige Verkalkungen. Kein suspekter Mikrokalk. Cutis und Subcutis unauffällig.",
+     "Sonographie: Beidseits einzelne Zysten.",
+     "Ergebnis: Fibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2"
+    ]
+   }
+  }
+ ],
+ "status": "fertig",
+ "befund": "unauffaellig",
+ "zeilen": [
+  "RH 60 · Mammo · unauffällig (Vergleich: Voraufnahme vor 2 J)",
+  "Vara: neutral (Score 55/100), Dichte ACR c"
+ ],
+ "weitere_laufen": false,
+ "zeit": "2026-12-15T10:00:03",
+ "_hinweis": "kaiscribe-kompakt-mammo-n1: Aufbau 1:1 wie die Senf-Ablage RH 60 vom 15.12.2026 (X:\\KaiScribe\\Daten\\senf, VM senf_vorbefund 1.0.4: Vorbefund im Abgleich-Eintrag, Plaza-Name „Mammo“ statt CAS-Kürzel, Titel + 1. Absatz in einer Zeile). Texte umformuliert, Datum/Score/IDs geändert – keine Patientendaten."
+}
