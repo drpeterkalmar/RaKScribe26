@@ -1,8 +1,8 @@
 {
  "version": "3.35.19",
- "commit": "9d2ab18a654f51756feda0f3c2be3dd9e752b836",
+ "commit": "782be71b3dfb8b102959376a3cf3ff15838b1b3e",
  "code_stand": "5ec060cb48b4-ab79508fc747-33b620de50d0-c7b6e0eda34b",
- "zeit": "2026-12-15T02:39:59",
+ "zeit": "2026-12-15T03:18:56",
  "soll_exe": {
   "faelle": 56,
   "gruen": 56,
@@ -16,8 +16,21 @@
  "browser_nb_aufnahme": true,
  "gate_vm": {
   "gelaufen": true,
-  "gruen": false,
-  "zeilen": []
+  "gruen": true,
+  "zeilen": [
+   "PARITAET   luecken: RH123: usabdf\u001asonografie_abdomen_weiblich",
+   "PARITAET   luecken: RH128: sig\u001ailiosakralgelenke_a-p",
+   "PARITAET   luecken: RH128: h�2\u001ah�ftgelenk_in_2_ebenen",
+   "PARITAET   luecken: RH131: hand2\u001ahand_in_2_ebenen",
+   "PARITAET   luecken: RH132: usabdf\u001asonografie_abdomen_weiblich",
+   "PARITAET   luecken: RH137: usabdfn\u001asonografie_abdomen_weiblich",
+   "PARITAET   luecken: RH157: b�\u001abecken�bersicht_stehend",
+   "PARITAET   luecken: RH167: uslk\u001asonografie_weichteile",
+   "PARITAET GERUEST faelle=3 gleich=3 abweichend=0 fehler=0",
+   "PARITAET SOLL faelle=56 gruen=56 rot=[]",
+   "PARITAET OHNE_VORLAGE {\"usob\": 11, \"volukneu\": 5, \"FDVPriv\": 4, \"volokneu\": 4, \"phlebo2\": 2, \"dxaneu\": 2, \"abd\": 1, \"phlebol\": 1, \"kahn\": 1}",
+   "PARITAET GESAMT {\"tage\": 7, \"faelle\": 618, \"gleich\": 618, \"abweichend\": 0, \"luecken\": 69, \"alt\": 0, \"fehler\": 0, \"oeffnen_faelle\": 1238, \"oeffnen_gleich\": 1238, \"oeffnen_abweichend\": 0, \"oeffnen_luecken\": 0} GRUEN (L�cken nur Hinweis)"
+  ]
  },
  "georg_faelle": [
   {
@@ -63,6 +76,6 @@
    "gleich_soll": true
   }
  ],
- "freigegeben": false,
- "grund": "VM-Gate rot"
+ "freigegeben": true,
+ "grund": ""
 }
