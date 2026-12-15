@@ -61,6 +61,9 @@ import normalgeruest as _ng  # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-G
 import plaza_mitlauf as _plaza  # kaiscribe-geruest-n2: Plaza-Mitlauf (nur lesen/protokollieren)
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
+import nur_befund as _nbf  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Rechnung (gemeinsam mit der Übung)
+import nb_sitzung as _nbs  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ablauf der EXE (Tk-frei)
+import types as _types
 import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
 
 # =========================================================================
@@ -741,6 +744,10 @@ TEXT_MUTED = "#9AA3B5"
 GERUEST_GRAU_BG = "#3A3F4B"      # kaiscribe-geruest-unauffaellig-plaza-n1: eingesetzter Normaltext grau hinterlegt
 GERUEST_DIKTIERT = "#8AB4F8"     # … diktierte Sätze im Live-Check farbig
 GERUEST_LIVE_MS = 1500           # Live-Check rechts: entprellt nach Satzende/Pause
+NB_GEKOPPELT = "#7FD1C8"         # kaiscribe-nur-befund-exe-n1: automatisch nachgezogen (Kopplung, kein Rot)
+NB_STANDARD = "#C9B6FF"          # … übernommen (Senf/Vorbefund = Herkunft „Standard“)
+NB_EINBAU = "nur_befund"         # … _einbau einer Nur-Befund-Aufnahme
+NB_WARTEN_MS = 12000             # … so lange wartet die Nur-Befund-Ansicht nach dem Öffnen auf das Gerüst
 TEXT_FAINT = "#8791A6"
 UI_FONT = "Segoe UI"
 STATUS_STYLE = {  # Status → (Anzeigetext, Punktfarbe, Pill-Hintergrund)
@@ -1344,6 +1351,41 @@ class MaskePanel:
                                      text_color=TEXT_FAINT if f.quelle in _mk.VORSCHLAG else TEXT_PRIMARY)
 
 
+class _Tipp:
+    """kaiscribe-nur-befund-exe-n1: Tooltip (Georg 12.12.: „Jedes Zeichen muss mit einer sichtbaren Beschreibung – wenn
+    man drüberfährt – belegt sein“). Kleines Fenster unter dem Zeiger, nur Anzeige."""
+
+    def __init__(self, w, text):
+        self.w, self.text, self.f = w, text, None
+        try:
+            w.bind("<Enter>", self.zeigen, add="+")
+            w.bind("<Leave>", self.weg, add="+")
+            w.bind("<ButtonPress>", self.weg, add="+")
+        except Exception:
+            pass
+
+    def zeigen(self, _evt=None):
+        self.weg()
+        try:
+            f = tk.Toplevel(self.w)
+            f.wm_overrideredirect(True)
+            f.attributes("-topmost", True)
+            f.geometry(f"+{self.w.winfo_rootx() + self.w.winfo_width() + 6}+{self.w.winfo_rooty()}")
+            tk.Label(f, text=self.text, justify="left", bg="#FFFBE6", fg="#1F2430", relief="solid", bd=1,
+                     font=(UI_FONT, 10), padx=8, pady=5).pack()
+            self.f = f
+        except Exception:
+            self.f = None
+
+    def weg(self, _evt=None):
+        f, self.f = self.f, None
+        if f is not None:
+            try:
+                f.destroy()
+            except Exception:
+                pass
+
+
 class RaKScribeApp(ctk.CTk):
     def __init__(self, minimiert=False):
         super().__init__()
@@ -1743,6 +1785,11 @@ class RaKScribeApp(ctk.CTk):
             self._kp_widgets_bauen()
         except Exception:
             log_exception("[KOMPAKT] Oberfläche nicht gebaut – nur Vollansicht")
+        try:   # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ansicht (Kopf + Leiste) – versteckt, bis ein rg-Fall ein Gerüst hat
+            self._nb_widgets_bauen()
+        except Exception:
+            self._nb_widgets = False
+            log_exception("[NURBEFUND] Oberfläche nicht gebaut – alte Ansicht")
 
     # ── v3.0: Selbsttest-Modus für den automatischen Windows-UI-Test (tests/windows/exe_ui_test.py).
     # NUR aktiv, wenn die Umgebungsvariable RAKSCRIBE_SELFTEST gesetzt ist — im Praxisbetrieb wirkungslos.
@@ -1894,6 +1941,7 @@ class RaKScribeApp(ctk.CTk):
                     "ergebnis_edit": getattr(self, "_st_edit", None),
                     "kopiert": getattr(self, "_st_kopiert", None),
                     "kompakt": self._kp_selbsttest(),   # kaiscribe-kompakt-n1 (Fall K)
+                    "nur_befund": self._nb_selbsttest(),   # kaiscribe-nur-befund-exe-n1 (Fall N)
                 }
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False, indent=1)
@@ -2063,6 +2111,26 @@ class RaKScribeApp(ctk.CTk):
                 # v3.16.0: Knopf „Audio laden“ mit dieser Datei (ohne Dateidialog): audio_laden#<Pfad>
                 self.audio_laden(phase.partition("#")[2])
                 self.after(1500, lambda p=phase: dump(p))
+            elif phase.startswith("nb_"):
+                # kaiscribe-nur-befund-exe-n1 (Fall N): nb_leiste#<ereignis> (Klick auf ✓ ≡ ⊘ S ⇄ ↶ ⏎), nb_alte_ansicht
+                # (⋯ → Alte Ansicht), nb_wieder_an (☰ → Nur-Befund-Ansicht), nb_ziel (Umschalter), nb_diktat (einblenden),
+                # nb_reset (⋯ → Reset), nb_strg_z
+                art = phase.split("#")[0].split("@")[0]
+                if art == "nb_leiste":
+                    self._nb_leiste(phase.partition("#")[2].split("#")[0])
+                elif art == "nb_alte_ansicht":
+                    self._nb_alte_ansicht("Selbsttest")
+                elif art == "nb_wieder_an":
+                    self._nb_wieder_an()
+                elif art == "nb_ziel":
+                    self._nb_ziel_umschalten()
+                elif art == "nb_diktat":
+                    self._nb_diktat_umschalten()
+                elif art == "nb_reset":
+                    self._nb_zuruecksetzen()
+                elif art == "nb_strg_z":
+                    self._rueckgaengig()
+                self.after(1200, lambda p=phase: dump(p))
             elif phase.startswith("kp_"):
                 # kaiscribe-kompakt-n1 (Fall K): kp_kompakt / kp_voll (Menü-Wahl), kp_uebernehmen, kp_struktur, kp_zurueck,
                 # kp_birads#2, kp_acr#B, kp_tippen#Text (von Hand am Ende), kp_tipp (Lämpchen-Text zeigen), kp_tipp_weg,
@@ -2435,6 +2503,10 @@ class RaKScribeApp(ctk.CTk):
         if getattr(self, "_kp_bereit", False):   # kaiscribe-kompakt-n1: schlanke Zweitoberfläche (gemerkt je Kürzel)
             m.add_command(label="Kompaktansicht (ein kleines Fenster)", command=lambda: self._kp_wahl(_kp.KOMPAKT))
             m.add_separator()
+        if getattr(self, "_nb_widgets", False) and not getattr(self, "_nb_ansicht", False):
+            # kaiscribe-nur-befund-exe-n1: Rückweg aus dem Notausgang „Alte Ansicht“ (gilt ab dem nächsten Fall)
+            m.add_command(label="Nur-Befund-Ansicht (wie Übung) wieder an", command=self._nb_wieder_an)
+            m.add_separator()
         m.add_command(label="Schlüssel-Datei laden…", command=self.load_key_dialog)
         if _praxis_key_path() in _keys.benutzer_schluessel(USER_KEY_PATH):
             m.add_command(label="Gespeicherten Schlüssel entfernen", command=self.remove_user_key)
@@ -2620,6 +2692,7 @@ class RaKScribeApp(ctk.CTk):
                                     else TEXT_PRIMARY)
         self._led_aktualisieren()  # v3.8.0: SpeechMike-LED folgt dem Zustand
         self._kp_rand(raw)         # kaiscribe-kompakt-n1: Aufnahme = roter Rand am Befundfeld
+        self._nb_kopf_aktualisieren()   # kaiscribe-nur-befund-exe-n1: Aufnahme-Knopf + Statuszeile über dem Befund
 
     def update_recording_timer(self):
         if self.is_recording:
@@ -2655,6 +2728,7 @@ class RaKScribeApp(ctk.CTk):
         self.stream_transcript = ""
         self.stream_interim = ""
         self._einfuegen_ziel = self._einbau = None
+        self._nb_lauf, self._nb_warten = False, []   # kaiscribe-nur-befund-exe-n1: Gerüst kommt gleich neu (neue Sitzung)
         self._stand_leeren()       # 3.19.16: F1/F9 Neu = ausdrücklich neuer Befund, Reset-Stand dieses Falls verworfen
         self._sm_sitzung_leeren()  # v3.8.0: Nachdiktat/Abschnitte/Kontrollschritt verwerfen
         if getattr(self, "_cas", None) is not None:  # v3.10.0: F9 leert nur das Diktat, der CAS-Auftrag bleibt offen
@@ -2748,7 +2822,8 @@ class RaKScribeApp(ctk.CTk):
         # kaiscribe-georg-2011-n1 (Georg 20.11.2026, RH 7: „Aufnahme starten“ hat den ganzen Text gelöscht): würde der
         # Start noch nicht übergebenen Text verwerfen → erst fragen; der Stand wird gemerkt (Rückgängig-Knopf).
         # Merge 3.20.0: steht rechts ein Befund, ergänzt das Diktat ihn seit 3.19.16 (nichts geht verloren) → keine Frage
-        if aktion == "start" and not basis and not self._maske_aktiv() and self._start_verwirft_text() \
+        nb_start = aktion == "start" and self._nb_aktiv() and not self._maske_aktiv()   # kaiscribe-nur-befund-exe-n1
+        if aktion == "start" and not nb_start and not basis and not self._maske_aktiv() and self._start_verwirft_text() \
                 and self._einfuege_ziel_ermitteln() is None:
             if not messagebox.askyesno("Aufnahme starten",
                                        "Links/rechts steht noch Text, der nicht an CAS übergeben ist.\n\n"
@@ -2789,6 +2864,15 @@ class RaKScribeApp(ctk.CTk):
                 log(f"[EINFÜGEN] {ERGAENZUNG}: Diktat wird an Stelle {self._einfuegen_ziel} in den Befund eingefügt "
                     f"(wörtlich, Nur Text {'an' if self.nur_text_aktiv() else 'aus'}).")
             self._einbau = self._einbau_bestimmen()
+            self._nb_lauf = bool(nb_start)
+            if nb_start:
+                # kaiscribe-nur-befund-exe-n1: jede Pause/jeder Stopp arbeitet den Abschnitt ein (nie INS, nie Neuaufbau);
+                # eine Markierung im Befund wird festgehalten und überdiktiert (§5)
+                self._einfuegen_ziel, self._ziel_text, self._einbau = None, "", NB_EINBAU
+                self._nb_marke_festhalten()
+                self._nb_vorschau_text = ""
+                basis = self.transcript_text.get("1.0", "end-1c").strip()   # links (ausgeblendet) wächst das Diktat
+                log("[NURBEFUND] Aufnahme: Pause/Stopp arbeitet ein (ohne INS)")
             self._erg_zuruecksetzen()   # ergaenzung-ohne-ins-n1: Pause fügt ab jetzt abschnittsweise ein (mit Cursor)
             self._vor_lauf = self.result_text.get("1.0", "end-1c")
             self.final_transcript = ""
@@ -2847,7 +2931,9 @@ class RaKScribeApp(ctk.CTk):
                 raw_est = raw_est[3:-3].strip()
             
             is_normal = _nb.is_pure_normal_finding(raw_est, DISPLAY_NAMES) if raw_est else False
-            if is_normal:
+            if getattr(self, "_nb_lauf", False):
+                self.eta_seconds = 3        # kaiscribe-nur-befund-exe-n1: nur der Rest seit der letzten Pause
+            elif is_normal:
                 self.eta_seconds = 1
             else:
                 self.eta_seconds = 120
@@ -2857,7 +2943,8 @@ class RaKScribeApp(ctk.CTk):
             self.update_processing_timer()
 
             maske_lauf = getattr(self, "_maske_lauf", False)
-            if not maske_lauf and (getattr(self, "_erg_bis", 0) or getattr(self, "_erg_offen", 0)):
+            if not maske_lauf and (getattr(self, "_erg_bis", 0) or getattr(self, "_erg_offen", 0)
+                                   or getattr(self, "_nb_lauf", False)):
                 # ergaenzung-ohne-ins-n1: die Pausen haben schon eingefügt → nur noch der Rest seit der letzten Pause
                 a = self._aufnahme
 
@@ -3209,11 +3296,19 @@ class RaKScribeApp(ctk.CTk):
         if not lang and not fertig:
             log("[EINFÜGEN] Pause ohne neuen Abschnitt (unter 0,5 s) – nichts einzufügen.")
             return
-        job = {"gen": gen, "a": a, "s": start, "e": ende, "ziel": self._erg_ziel_nehmen(), "fertig": fertig,
-               "leer": not lang}
+        nb_lauf = bool(getattr(self, "_nb_lauf", False))   # kaiscribe-nur-befund-exe-n1: Abschnitt wird eingearbeitet
+        nb_s = getattr(self, "_nb", None)
+        job = {"gen": gen, "a": a, "s": start, "e": ende, "ziel": None if nb_lauf else self._erg_ziel_nehmen(),
+               "fertig": fertig, "leer": not lang, "nb": nb_lauf,
+               "marke": (dict(nb_s.marke) if (nb_lauf and nb_s is not None and nb_s.marke and lang) else None)}
+        if job["marke"] is not None:
+            nb_s.marke = None          # gehört jetzt diesem Abschnitt
         self._erg_offen = getattr(self, "_erg_offen", 0) + 1
         self._erg_jobs = getattr(self, "_erg_jobs", []) + [job]
-        if lang:
+        if lang and nb_lauf:
+            log(f"[NURBEFUND] Abschnitt ({(ende - start) / self.samplerate:.1f} s) wird erkannt und eingearbeitet"
+                + (" (ersetzt die Markierung)." if job["marke"] else "."))
+        elif lang:
             log(f"[EINFÜGEN] Abschnitt ({(ende - start) / self.samplerate:.1f} s) wird erkannt und "
                 + ("an der markierten Stelle eingesetzt." if job["ziel"] and job["ziel"]["text"] else
                    "an der Stelle eingefügt." if job["ziel"] else "hinter der Ergänzung angehängt."))
@@ -3240,7 +3335,10 @@ class RaKScribeApp(ctk.CTk):
                     token = _get_stt_access_token()
                     roh = _chirp3_worker(pcm[job["s"]:job["e"]], self.samplerate, 'eu', token) \
                         if (pcm is not None and token) else None
-                    if roh and roh.strip():
+                    if roh and roh.strip() and job.get("nb"):
+                        # kaiscribe-nur-befund-exe-n1: wie die Übung – Spracherkennung + Fehlhör-Liste, dann nur_befund
+                        text = apply_misheard(roh.strip()).strip() or None
+                    elif roh and roh.strip():
                         erg = _pl.nur_text_aus_diktat(roh.strip(), _pipeline_kontext())
                         text = None if erg.leer else erg.report
                 except Exception:
@@ -3260,6 +3358,13 @@ class RaKScribeApp(ctk.CTk):
     def _erg_einsetzen(self, job, text):
         """UI-Thread: erkannten Abschnitt an seiner Stelle einsetzen; Strg+Z holt den Stand vor der ganzen Ergänzung."""
         gen = job["gen"]
+        if job.get("nb") and self._job.aktuell(gen):
+            try:                         # kaiscribe-nur-befund-exe-n1: Abschnitt einarbeiten (nur_befund)
+                return self._nb_abschnitt_fertig(job, text)
+            except Exception:
+                log_exception("[NURBEFUND] Abschnitt nicht eingearbeitet – wird wörtlich angehängt")
+                self._kurzhinweis("⚠ Nur Befund: Abschnitt wörtlich angehängt – bitte prüfen", 10000)
+                job["nb"], job["ziel"] = False, None
         self._erg_offen = max(0, getattr(self, "_erg_offen", 0) - 1)
         self._erg_jobs = [j for j in getattr(self, "_erg_jobs", []) if j is not job]
         if not self._job.aktuell(gen):
@@ -3320,7 +3425,11 @@ class RaKScribeApp(ctk.CTk):
                 return
             self._einfuegen_ziel = self._einbau = None
             self._ziel_text = ""
+            nb_war = getattr(self, "_nb_lauf", False)
+            self._nb_lauf = False
             self._lauf_fertig(gen)
+            if nb_war:
+                self._nb_nach_aufnahme()
             if getattr(self, "_erg_eol", False):
                 self._erg_eol = False
                 self._kurzhinweis(ERGAENZUNG_EOL_FERTIG, 8000)
@@ -3568,6 +3677,8 @@ class RaKScribeApp(ctk.CTk):
     def _rueckgaengig(self, _evt=None):
         """Strg+Z im Befundfeld: Stand vor dem letzten KaiScribe-Schritt (Diktat, Clear all, Reset, Restructure) zurück;
         noch einmal Strg+Z = wieder vor (nichts geht verloren). Ohne gemerkten Stand: normales Strg+Z."""
+        if self._nb_rueckgaengig_taste():   # kaiscribe-nur-befund-exe-n1: Strg+Z = „Rückgängig“ wie gesprochen
+            return "break"
         alt = getattr(self, "_rueck", None)
         if alt is not None and self._erg_abschliessbar():
             self._erg_beenden("Strg+Z")   # ergaenzung-ohne-ins-n1: Pause nach eingefügter Ergänzung → Stand davor
@@ -4176,6 +4287,9 @@ class RaKScribeApp(ctk.CTk):
             return
         if aktion == "stop":
             self._aufnahme_umschalten("ins", "stop", kontrolle=True)
+        elif self._nb_aktiv():                 # kaiscribe-nur-befund-exe-n1: INS entfällt (Befund steht schon rechts)
+            log("[NURBEFUND] INS in Ruhe – ohne Funktion (Befund steht schon rechts)")
+            self._kurzhinweis("Nur Befund: INS nicht nötig – der Befund steht schon rechts · EOL = fertig", 6000)
         elif self._maske_aktiv():              # v3.15.0: Befund aus den Feldern der Mammo-Maske
             self._maske_ins()
         else:
@@ -4188,6 +4302,8 @@ class RaKScribeApp(ctk.CTk):
         ZENTRALE STELLE für den nächsten Schritt: hier kommt später „Formatierung → Vidierliste“ hinein (heute: kopieren
         + Strg+V ins SpeechMagic-/RIS-Fenster, das vor RaKScribe vorne war).
         v3.10.0: Mit offenem CAS-Auftrag geht der Befund als Datei an die RaKScribe-Brücke (kein Strg+V)."""
+        if self._nb_eol_abfangen():     # kaiscribe-nur-befund-exe-n1: EOL vormerken, bis alles eingearbeitet ist
+            return None
         if getattr(self, "_cas", None) is not None:
             return self._cas_senden()
         if wav_modus():   # v3.16.0: unbeaufsichtigt nie in ein fremdes Fenster einfügen
@@ -4256,6 +4372,10 @@ class RaKScribeApp(ctk.CTk):
         log(f"[SPEECHMIKE] Pause nach Abschnitt {k + 1} ({(ende - start) / self.samplerate:.1f} s).")
         self.update_status("PAUSED", "recording")
         self.level_indicator.configure(width=0)
+        if getattr(self, "_nb_lauf", False):   # kaiscribe-nur-befund-exe-n1: Pause = Abschnitt einarbeiten
+            self._erg_abschnitt(gen, a, ende)
+            self._nb_kopf_aktualisieren()
+            return
         if _bf.pause_fuegt_ein(getattr(self, "_einfuegen_ziel", None) is not None):
             # ergaenzung-ohne-ins-n1 (Peter 26.11.2026): Cursor/Markierung rechts → der Abschnitt wird jetzt erkannt
             # und wörtlich an der Stelle eingefügt (kein INS nötig, links wird nichts angehängt, keine Reparatur links)
@@ -4300,6 +4420,9 @@ class RaKScribeApp(ctk.CTk):
             self._aufnahme.fortsetzen()
         if getattr(self, "_maske_lauf", False):     # v3.15.0: weiter im (ggf. in der Pause gewechselten) aktiven Feld
             self._maske_abschnitt_oeffnen()
+        elif getattr(self, "_nb_lauf", False):      # kaiscribe-nur-befund-exe-n1: in der Pause neu markiert → überdiktieren
+            if self._nb is not None and not self._nb.marke:
+                self._nb_marke_festhalten()
         else:
             # v3.15.4 (Peter 15.10.: „warum kann ich nicht mehr rechts … in den Befund reindiktieren?“ — Ordi-Protokoll:
             # Record → Pause → in den Befund geklickt → Record = „weiter“, die Stelle wurde nie gelesen): in der Pause in
@@ -4578,6 +4701,8 @@ class RaKScribeApp(ctk.CTk):
         self._cas_band_zeigen()
         self._ibl_geruest_pruefen()             # v3.14.0: mit den Leistungen bekommt das Gerüst die richtigen Titel
         self._maske_pruefen()                   # v3.15.0: Mammographie-Leistung → Mammo-Maske
+        if getattr(self, "_nb", None) is None:  # kaiscribe-nur-befund-exe-n1: kein Gerüst (Mammo/DEXA/…) → alte Ansicht
+            self._nb_ohne_geruest()
         self._plaza_mitlauf("offen")            # kaiscribe-geruest-n2: Plaza-Mitlauf (nur Protokoll, Hintergrund)
 
     def _plaza_mitlauf(self, ereignis, diktat=None):
@@ -4993,6 +5118,8 @@ class RaKScribeApp(ctk.CTk):
         self._geruest_n = getattr(self, "_geruest_n", 0) + 1
         log(f"[GERÜST] {a.nr}: {len(g.titel)} Untersuchung(en), {len(g.text.splitlines())} Zeilen, "
             f"{len(g.hinweise)} Hinweis(e)" + (" (aktualisiert)" if neu else ""))
+        if self._nb_geruest(a, g):       # kaiscribe-nur-befund-exe-n1: rg → Nur-Befund-Ansicht wie die Übung
+            return True
         self._kurzhinweis("Befund steht schon da (grau = Normaltext) – diktieren Sie nur Abweichungen · "
                           "„Rest unauffällig“ / „Alles unauffällig“" if not neu else "Gerüst aktualisiert", 6000)
         return True
@@ -5031,6 +5158,15 @@ class RaKScribeApp(ctk.CTk):
 
     def _live_rechts_planen(self):
         """Nach jedem Satzende/Zwischenstand: Live-Check rechts entprellt (GERUEST_LIVE_MS) neu rechnen."""
+        if getattr(self, "_nb_lauf", False):     # kaiscribe-nur-befund-exe-n1: Vorschau des laufenden Abschnitts
+            job = getattr(self, "_nb_vorschau_job", None)
+            if job is not None:
+                try:
+                    self.after_cancel(job)
+                except Exception:
+                    pass
+            self._nb_vorschau_job = self.after(GERUEST_LIVE_MS, self._nb_vorschau)
+            return
         if self._normalgeruest_aktuell() is None or getattr(self, "_einbau", None) != _bf.GERUEST \
                 or getattr(self, "_live_rechts_aus", False):
             return
@@ -5071,6 +5207,659 @@ class RaKScribeApp(ctk.CTk):
             self._live_rechts_n = getattr(self, "_live_rechts_n", 0) + 1
         self.after(0, lambda l=lv: self._grau_markieren(l))
         self._cas_hinweise_zeigen(list(g.hinweise) + [h for h in lv.hinweise if h not in g.hinweise])
+
+    # ── kaiscribe-nur-befund-exe-n1 (Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich bei mir
+    # zuhause in der Übung habe“): Nur-Befund-Ansicht wie die Übung „Heute live“ – Diktatfenster aus (einblendbar), Befund
+    # rechts = nur_befund.fall_rendern (EIN Weg mit dem Übungsdienst, nb_sitzung.py), Leiste links, Einarbeiten nach jeder
+    # Pause/jedem Stopp ohne INS, EOL vormerken, Markierung überdiktieren, Ziel Vidierliste/Schreibraum je Arzt zentral.
+    # Ohne Gerüst (Mammo, DEXA, Mamma-Sono, kp) → alte Ansicht. Notausgang: ⋯ → „Alte Ansicht“ / „alte Ansicht“ sagen.
+    def _nb_w(self, name):
+        return getattr(self, name, None)
+
+    def _nb_aktiv(self):
+        """Nur-Befund-Sitzung offen UND Ansicht an (sonst alles wie bisher)."""
+        return getattr(self, "_nb", None) is not None and getattr(self, "_nb_ansicht", False)
+
+    def _nb_schalter_pfad(self):
+        if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NUR_BEFUND_DATEI"):
+            return os.environ["KAISCRIBE_NUR_BEFUND_DATEI"]   # UI-Test/Abnahme: nie der Schalter der Ordi
+        return _umzug.x_pfad(getattr(CFG, "nur_befund_datei", _nbs.SCHALTER_DATEI_STANDARD))
+
+    def _nb_schalter(self):
+        try:
+            return _nbs.schalter_lesen(self._nb_schalter_pfad())
+        except Exception:
+            log_exception("[NURBEFUND] Schalter-Datei")
+            return {}
+
+    def _nb_config(self):
+        if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NUR_BEFUND") is not None:
+            return os.environ.get("KAISCRIBE_NUR_BEFUND")     # nur UI-Test
+        return getattr(CFG, "nur_befund", None)
+
+    def _nb_fuer(self, a):
+        """Nur-Befund für den Befunder des Auftrags? (config.ini NUR_BEFUND bzw. rg, zentraler Schalter „aus“ gewinnt;
+        nie in der Kompaktansicht)."""
+        if a is None or getattr(self, "_kompakt", False):
+            return False
+        try:
+            return _nbs.ansicht_an(getattr(a, "benutzer", "") or "", self._nb_config(), self._nb_schalter())
+        except Exception:
+            log_exception("[NURBEFUND] Schalter")
+            return False
+
+    def _nb_ziel_datei(self):
+        if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"):
+            return os.environ["KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"]   # UI-Test/Abnahme: nie die Einstellung der Ärzte
+        return _umzug.x_pfad(getattr(CFG, "nur_befund_ziel_datei", _nbs.ZIEL_DATEI_STANDARD))
+
+    def _nb_selbsttest(self):
+        """Selbsttest-Zustand (Fall N): Ansicht, sichtbare Teile, Sitzung, Statuszeile, Ziel."""
+        def sichtbar(name):
+            w = getattr(self, name, None)
+            try:
+                return bool(w is not None and w.winfo_ismapped())
+            except Exception:
+                return None
+        s = getattr(self, "_nb", None)
+        st = getattr(s, "stand", None) if s is not None else None
+        try:
+            status = self.nb_status_label.cget("text") if getattr(self, "_nb_widgets", False) else ""
+            knopf = self.nb_record_btn.cget("text") if getattr(self, "_nb_widgets", False) else ""
+        except Exception:
+            status = knopf = ""
+        try:
+            links = bool(self._left_card.winfo_ismapped())
+        except Exception:
+            links = None
+        return {"widgets": bool(getattr(self, "_nb_widgets", False)), "ansicht": bool(getattr(self, "_nb_ansicht", False)),
+                "sitzung": s is not None, "aktiv": self._nb_aktiv(), "diktat_links_sichtbar": links,
+                "leiste_sichtbar": sichtbar("nb_leiste"), "kopf_sichtbar": sichtbar("nb_kopf"),
+                "aufnahme_knopf": knopf, "status": status, "ziel": getattr(s, "ziel", None),
+                "ereignisse": len(getattr(s, "ereignisse", []) or []), "eol_vorgemerkt": bool(s is not None and s.eol.vorgemerkt),
+                "rot": len(getattr(st, "rot", []) or []), "notizen": list(getattr(st, "notizen", []) or []),
+                "leiste": sorted((getattr(self, "nb_knoepfe", {}) or {}).keys()),
+                "schalter": self._nb_schalter(), "einbau": str(getattr(self, "_einbau", "") or "")}
+
+    def _nb_widgets_bauen(self):
+        rc = self._right_card
+        self.nb_kopf = ctk.CTkFrame(rc, fg_color="transparent", height=44)
+        self.nb_kopf.pack_propagate(False)
+        self.nb_record_btn = ctk.CTkButton(self.nb_kopf, text=" ● Aufnahme (F10) ", width=190, height=34,
+                                           font=(UI_FONT, 13, "bold"), fg_color=ACCENT_PURPLE, hover_color=ACCENT_HOVER,
+                                           corner_radius=9, command=self.toggle_recording)
+        self.nb_record_btn.pack(side="left", padx=(6, 8), pady=5)
+        self.nb_sm_label = ctk.CTkLabel(self.nb_kopf, text="", font=(UI_FONT, 12, "bold"), text_color=ACCENT_PURPLE)
+        self.nb_sm_label.pack(side="left", padx=(0, 10))
+        self.nb_status_label = ctk.CTkLabel(self.nb_kopf, text="", font=(UI_FONT, 13, "bold"), text_color=TEXT_PRIMARY)
+        self.nb_status_label.pack(side="left")
+        kopf_kw = dict(height=28, font=(UI_FONT, 12), fg_color="transparent", hover_color=BGC_ELEV, border_width=1,
+                       border_color=BORDER_STRONG, text_color=TEXT_PRIMARY, corner_radius=8)
+        self.nb_diktat_btn = ctk.CTkButton(self.nb_kopf, text="Diktat ▸", width=80, command=self._nb_diktat_umschalten,
+                                           **kopf_kw)
+        self.nb_diktat_btn.pack(side="right", padx=(6, 6))
+        self.nb_ziel_btn = ctk.CTkButton(self.nb_kopf, text=_nbf.ZIEL_NAME[_nbf.ZIEL_VIDIERLISTE], width=130,
+                                         command=self._nb_ziel_umschalten, **kopf_kw)
+        self.nb_ziel_btn.pack(side="right", padx=(6, 0))
+        _Tipp(self.nb_ziel_btn, "Ziel dieses Befunds: Vidierliste oder Schreibraum\nbleibt als Ihre Einstellung gemerkt "
+                                "(alle PCs)\nSprache: „Zur Korrektur“ / „Direkt vidieren“")
+        self.nb_notiz_label = ctk.CTkLabel(rc, text="", font=(UI_FONT, 12, "bold"), text_color=WARN_AMBER, anchor="w",
+                                           justify="left")
+        self.nb_leiste = ctk.CTkFrame(rc, fg_color=BGC_ELEV, width=48, corner_radius=10)
+        self.nb_knoepfe = {}
+        for z in _nbs.leiste():
+            b = ctk.CTkButton(self.nb_leiste, text=z.get("zeichen", "?"), width=38, height=38, corner_radius=8,
+                              font=(UI_FONT, 17, "bold"), fg_color="transparent", hover_color=BGC_CARD,
+                              text_color=TEXT_PRIMARY, command=lambda e=z.get("ereignis"): self._nb_leiste(e))
+            b.pack(padx=4, pady=(6, 0))
+            _Tipp(b, _nbs.tooltip(z))
+            self.nb_knoepfe[z.get("ereignis")] = b
+        b = ctk.CTkButton(self.nb_leiste, text="⋯", width=38, height=38, corner_radius=8, font=(UI_FONT, 17, "bold"),
+                          fg_color="transparent", hover_color=BGC_CARD, text_color=TEXT_PRIMARY, command=self._nb_menue)
+        b.pack(padx=4, pady=(6, 6))
+        _Tipp(b, "Mehr\nReset (Gerüst) · Clear all · Restructure · Diktat ein/aus · Spickzettel\nAlte Ansicht (Notausgang)")
+        self.nb_mehr_btn = b
+        tb = self.result_text._textbox
+        tb.tag_configure("nb_grau", background=GERUEST_GRAU_BG, foreground=TEXT_MUTED)
+        tb.tag_configure("nb_diktiert", foreground=GERUEST_DIKTIERT)
+        tb.tag_configure("nb_gekoppelt", foreground=NB_GEKOPPELT)
+        tb.tag_configure("nb_standard", foreground=NB_STANDARD)
+        tb.tag_configure("nb_rot", foreground=RECORDING_RED)
+        for t in ("nb_grau", "nb_diktiert", "nb_gekoppelt", "nb_standard", "nb_rot"):
+            tb.tag_lower(t)
+        self._nb_widgets = True
+
+    def _nb_layout(self, an):
+        """Ansicht umschalten: an = Diktat-Karte weg, Befund über die ganze Breite, Kopf (Aufnahme) + Leiste links."""
+        an = bool(an)
+        if an == bool(getattr(self, "_nb_ansicht", False)):
+            return
+        self._nb_ansicht = an
+        if not getattr(self, "_nb_widgets", False):
+            return
+        try:
+            rc, rt = self._right_card, self.result_text
+            if an:
+                if not getattr(self, "_nb_diktat_zeigen", False):
+                    self._left_card.grid_remove()
+                    rc.grid_configure(column=0, columnspan=2, padx=0)
+                self.nb_kopf.pack(fill="x", padx=10, pady=(4, 0), before=rt)
+                self.nb_leiste.pack(side="left", fill="y", padx=(8, 0), pady=8, before=rt)
+                try:
+                    self._right_head.titel.configure(text="BEFUND · Nur Befund")
+                except Exception:
+                    pass
+            else:
+                for w in (self.nb_kopf, self.nb_leiste, self.nb_notiz_label):
+                    w.pack_forget()
+                self._left_card.grid()
+                rc.grid_configure(column=1, columnspan=1, padx=(8, 0))
+                self._nb_diktat_zeigen = False
+                tb = self.result_text._textbox
+                for t in ("nb_grau", "nb_diktiert", "nb_gekoppelt", "nb_standard", "nb_rot"):
+                    tb.tag_remove(t, "1.0", "end")
+                try:
+                    self._right_head.titel.configure(text="BEFUND")
+                except Exception:
+                    pass
+        except Exception:
+            log_exception("[NURBEFUND] Ansicht umschalten")
+        log(f"[NURBEFUND] Ansicht: {'Nur Befund' if an else 'alt (Diktat | Befund)'}")
+        self._nb_kopf_aktualisieren()
+
+    def _nb_diktat_umschalten(self):
+        """Diktatfenster für die Diagnose ein-/ausblenden (Georg: „eigentlich sinnlos“ – standardmäßig aus)."""
+        if not getattr(self, "_nb_ansicht", False) or not getattr(self, "_nb_widgets", False):
+            return
+        self._nb_diktat_zeigen = not getattr(self, "_nb_diktat_zeigen", False)
+        try:
+            if self._nb_diktat_zeigen:
+                self._left_card.grid()
+                self._right_card.grid_configure(column=1, columnspan=1, padx=(8, 0))
+            else:
+                self._left_card.grid_remove()
+                self._right_card.grid_configure(column=0, columnspan=2, padx=0)
+            self.nb_diktat_btn.configure(text="◂ Diktat" if self._nb_diktat_zeigen else "Diktat ▸")
+        except Exception:
+            log_exception("[NURBEFUND] Diktat einblenden")
+
+    def _nb_kopf_aktualisieren(self):
+        """Aufnahme-Knopf, SpeechMike-Zustand, Statuszeile (● Aufnahme / ⟳ wird eingearbeitet (n) / ✓ fertig), Ziel."""
+        if not getattr(self, "_nb_widgets", False) or not getattr(self, "_nb_ansicht", False):
+            return
+        try:
+            z = self._job.zustand
+            s = getattr(self, "_nb", None)
+            offen = int(getattr(self, "_erg_offen", 0) or 0) + len(getattr(self, "_nb_warten", []) or [])
+            if z == _js.RECORDING:
+                self.nb_record_btn.configure(text=" ■ Aufnahme läuft (F10) ", fg_color=RECORDING_RED, state="normal")
+            elif z == _js.PAUSED:
+                self.nb_record_btn.configure(text=" ● Weiter (Record) ", fg_color=WARN_AMBER, state="normal")
+            elif z == _js.PROCESSING:
+                self.nb_record_btn.configure(text=" ⟳ wird eingearbeitet ", fg_color=BORDER_STRONG, state="disabled")
+            else:
+                self.nb_record_btn.configure(text=" ● Aufnahme (F10) ", fg_color=ACCENT_PURPLE, state="normal")
+            smk = getattr(self, "_speechmike", None)
+            self.nb_sm_label.configure(text=("🎙 SpeechMike" if smk is not None and getattr(smk, "verbunden", None)
+                                             else "🎙 F10 / SpeechMike"))
+            eol = bool(s is not None and s.eol.vorgemerkt)
+            if s is None:
+                txt = "Alte Ansicht für diesen Fall (kein Gerüst)" if getattr(self, "_cas", None) is not None else ""
+            else:
+                txt = _nbs.status_text(z in (_js.RECORDING, _js.PAUSED), z == _js.PAUSED, offen, eol)
+            farbe = (RECORDING_RED if z == _js.RECORDING else WARN_AMBER if (offen or eol or z == _js.PAUSED)
+                     else READY_GREEN)
+            self.nb_status_label.configure(text=txt, text_color=farbe)
+            if s is not None:
+                self.nb_ziel_btn.configure(text=_nbf.ZIEL_NAME.get(s.ziel, s.ziel),
+                                           text_color=WARN_AMBER if s.ziel == _nbf.ZIEL_SCHREIBRAUM else TEXT_PRIMARY)
+            knopf = self.nb_knoepfe.get("fertig")
+            if knopf is not None:     # ⏎ grau, solange noch eingearbeitet wird (EOL wird dann vorgemerkt)
+                knopf.configure(text_color=TEXT_MUTED if (offen or z == _js.PROCESSING) else READY_GREEN)
+            knopf = self.nb_knoepfe.get("senf_alle")
+            if knopf is not None:
+                n = len(getattr(getattr(s, "stand", None), "senf", None) or []) if s is not None else 0
+                knopf.configure(text=f"S{n}" if n else "S")
+            notizen = list(getattr(getattr(s, "stand", None), "notizen", None) or []) if s is not None else []
+            if notizen:
+                self.nb_notiz_label.configure(text="Notiz: " + " · ".join(notizen))
+                self.nb_notiz_label.pack(fill="x", padx=16, pady=(0, 2), before=self.result_text)
+            else:
+                self.nb_notiz_label.pack_forget()
+        except Exception:
+            log_exception("[NURBEFUND] Kopf")
+
+    def _nb_tipp(self):
+        """Leiste: Text für die Statuszeilen-Bestätigung (kurz)."""
+        return "Nur Befund: diktieren – Pause/Stopp arbeitet ein · ⏎/EOL = fertig"
+
+    # ── Fall ──
+    def _nb_fall_neu(self, a):
+        """Neuer CAS-Auftrag: Stand des vorigen Falls weg. Kürzel ohne Nur Befund → alte Ansicht sofort; sonst bleibt die
+        Ansicht, bis die Leistungen da sind (Gerüst → Sitzung, kein Gerüst → alte Ansicht)."""
+        self._nb, self._nb_warten, self._nb_alt_wunsch = None, [], False
+        self._nb_lauf = False
+        an = self._nb_fuer(a)
+        self._nb_fall_an = an
+        if not an:
+            self._nb_layout(False)
+        else:
+            nr = getattr(a, "nr", "")
+            self.after(NB_WARTEN_MS, lambda: self._nb_ohne_geruest(nr))
+        self._nb_kopf_aktualisieren()
+
+    def _nb_ohne_geruest(self, nr=None):
+        """Leistungen da (bzw. Frist um), aber kein Gerüst (Mammo, DEXA, Mamma-Sono, keine Vorlage) → alte Ansicht."""
+        a = getattr(self, "_cas", None)
+        if a is None or (nr is not None and getattr(a, "nr", None) != nr):
+            return
+        if getattr(self, "_nb", None) is None and getattr(self, "_nb_ansicht", False) \
+                and self._job.zustand in (_js.READY, _js.ERROR):
+            log(f"[NURBEFUND] {a.nr}: kein Gerüst (Mammo/DEXA/Sono ohne Vorlage o. ä.) – alte Ansicht")
+            self._nb_layout(False)
+
+    def _nb_geruest(self, a, g):
+        """Normal-Gerüst steht im Feld (_normalgeruest_pruefen): Nur-Befund-Sitzung starten, Gerüst gerendert zeigen."""
+        if a is None or g is None or not getattr(self, "_nb_fall_an", False) or getattr(self, "_kompakt", False) \
+                or getattr(self, "_maske", None) is not None or self._job.zustand not in (_js.READY, _js.ERROR):
+            return False
+        kz = str(getattr(a, "benutzer", "") or "").strip().lower()
+        try:
+            ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
+            vb = a.vorbefund() if hasattr(a, "vorbefund") else None
+            s = _nbs.Sitzung(g.intern, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(), ibl_saetze,
+                             ziel=_nbf.ziel_lesen(self._nb_ziel_datei(), kz), senf=self._nb_senf(), vorbefund=vb,
+                             leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr)
+            st = s.start()
+        except Exception:
+            log_exception("[NURBEFUND] Sitzung nicht gestartet – alte Ansicht")
+            self._nb = None
+            self._nb_layout(False)
+            return False
+        self._nb, self._nb_warten = s, []
+        self._nb_layout(True)
+        self._nb_anwenden(st, schritt=False)
+        self._ibl_geruest_text = self.result_text.get("1.0", "end-1c")   # unberührtes Gerüst (Fall ohne Diktat)
+        self._live_letzter = self._stand_ks = self._ibl_geruest_text
+        if getattr(self, "_stand_erst_geruest", False):
+            self._stand_erst = self._ibl_geruest_text
+        log(f"[NURBEFUND] {a.nr} ({kz}): Nur Befund an – Gerüst {len(st.text)} Zeichen, Ziel {s.ziel}, "
+            f"Senf {'ja' if s.senf else 'nein'}, Vorbefund {'ja' if vb else 'nein'}")
+        self._kurzhinweis("Nur Befund: Befund steht schon da – diktieren Sie nur Abweichungen · Pause/Stopp = einarbeiten"
+                          " · ⏎/EOL = fertig", 6000)
+        return True
+
+    def _nb_senf(self):
+        try:
+            return self._kp_senf_daten()
+        except Exception:
+            return None
+
+    def _nb_ende(self):
+        """Auftrag zu Ende (EOL/Abbrechen): Sitzung weg, Ansicht bleibt bis zum nächsten Fall."""
+        self._nb, self._nb_warten, self._nb_lauf = None, [], False
+        self._nb_kopf_aktualisieren()
+
+    # ── Anzeige ──
+    def _nb_anwenden(self, st, schritt=True, vorschau=False):
+        """Stand ins Befundfeld (Ergebnis wie immer lückenlos nummeriert), Marken, Hinweise, Ziel/Fertig/Meldung."""
+        s = self._nb
+        anzeige = st.text
+        try:
+            edits = br.nummern_edits(anzeige, None)
+            if edits:
+                anzeige = br.edits_anwenden(anzeige, edits)
+        except Exception:
+            log_exception("[NURBEFUND] Nummern")
+        vorher = self.result_text.get("1.0", "end-1c")
+        gesichert = self._markierung_sichern() if (s is not None and s.marke) else None
+        if anzeige != vorher:
+            self.result_text.delete("1.0", "end")
+            self.result_text.insert("1.0", anzeige)
+            if schritt and not vorschau:
+                self._rueck = vorher
+        self._markierung_wiederherstellen(gesichert)
+        self._nummern_stand = anzeige
+        if s is not None:
+            s.letzter = anzeige
+        self._nb_marken(st, anzeige)
+        if vorschau:
+            return
+        self._befund_wartet, self._gesendet = True, False
+        self._cas_hinweise_zeigen(list(st.hinweise or []))
+        if s is not None:
+            neu = s.ziel_aus_stand(st)
+            if neu:
+                self._nb_ziel_merken(neu, "Sprache")
+            if s.fertig_neu(st):
+                log("[NURBEFUND] „Fertig“ diktiert – EOL vorgemerkt")
+        m = (st.meldungen or [])[-1:] if schritt else []
+        if m:
+            self._kurzhinweis(str(m[0]), 6000)
+        self._nb_kopf_aktualisieren()
+
+    def _nb_marken(self, st, anzeige):
+        tb = getattr(self.result_text, "_textbox", None)
+        if tb is None:
+            return
+        try:
+            for t in ("nb_grau", "nb_diktiert", "nb_gekoppelt", "nb_standard", "nb_rot", "geruest_grau",
+                      "geruest_diktiert"):
+                tb.tag_remove(t, "1.0", "end")
+            for tag, bereiche in _nbs.marken(st, st.text).items():
+                for a_, e_ in bereiche:
+                    stueck = st.text[a_:e_]
+                    if anzeige is not st.text and anzeige[a_:e_] != stueck:   # Nummern davor verschieben die Stelle
+                        i = anzeige.find(stueck, max(0, a_ - 8))
+                        if i < 0:
+                            continue
+                        a_, e_ = i, i + len(stueck)
+                    tb.tag_add(tag, _ng.tk_index(anzeige, a_), _ng.tk_index(anzeige, e_))
+        except Exception:
+            log_exception("[NURBEFUND] Marken")
+
+    # ── Ereignisse ──
+    def _nb_marke_festhalten(self):
+        """Record/Weiter: Markierung im Befund festhalten (§5) – Klick/Pause danach ändern sie nicht mehr."""
+        s = self._nb
+        if s is None:
+            return
+        try:
+            m = self._markierung()
+        except Exception:
+            m = None
+        if m is not None:
+            s.marke = _nbs.marke_aus(self.result_text.get("1.0", "end-1c"), m[0], m[1])
+            if s.marke:
+                log(f"[NURBEFUND] Markierung ({len(s.marke['alt'])} Zeichen) wird überdiktiert")
+                self._kurzhinweis(f"Ersetzt markierten Text ({len(s.marke['alt'])} Zeichen)", 5000)
+
+    def _nb_schritt(self, ev, wodurch=""):
+        """Ereignis einarbeiten (UI-Thread). Läuft noch ein Abschnitt → hinten anstellen (Reihenfolge bleibt)."""
+        s = self._nb
+        if s is None:
+            return None
+        if getattr(self, "_erg_offen", 0):
+            self._nb_warten = list(getattr(self, "_nb_warten", []) or []) + [(ev, wodurch)]
+            self._nb_kopf_aktualisieren()
+            return None
+        s.senf = self._nb_senf() or s.senf
+        feld = self.result_text.get("1.0", "end-1c")
+        if s.hand_geaendert(feld):
+            log("[NURBEFUND] Befundfeld von Hand geändert – das ist ab jetzt die Grundlage")
+        st = s.ereignis(ev, feld)
+        log(f"[NURBEFUND] eingearbeitet ({wodurch or ev.get('art')}): {len(s.ereignisse)} Ereignis(se), "
+            f"{st.saetze} Satz/Sätze, {st.befehle} Befehl(e), rot {len(st.rot)}")
+        if ev.get("art") == "ersetzen":
+            try:
+                self._markierung_setzen(0, 0)
+            except Exception:
+                pass
+        self._nb_anwenden(st)
+        return st
+
+    def _nb_warten_abarbeiten(self):
+        while getattr(self, "_nb_warten", None) and not getattr(self, "_erg_offen", 0) and self._nb is not None:
+            ev, wodurch = self._nb_warten.pop(0)
+            self._nb_schritt(ev, wodurch)
+
+    def _nb_leiste(self, ereignis):
+        """Leisten-Klick = derselbe Sprachbefehl (ein Weg für Klick und Sprache)."""
+        if ereignis == "fertig":
+            return self.befund_fertig()
+        s = self._nb
+        if s is None or not self._nb_aktiv():
+            self._kurzhinweis("Nur Befund: für diesen Fall nicht aktiv (alte Ansicht)")
+            return None
+        feld = self.result_text.get("1.0", "end-1c")
+        try:
+            pos = self._offset("insert")
+        except Exception:
+            pos = 0
+        text = _nbs.leisten_text(ereignis, s.stand.saetze if s.stand is not None else 0,
+                                 _nbs.titel_am_cursor(feld, pos))
+        if not text:
+            self._kurzhinweis("Nicht durchgeführt: erst in den Abschnitt klicken" if ereignis == "nicht_durchgefuehrt"
+                              else "Nicht anwendbar")
+            return None
+        log(f"[NURBEFUND] Leiste: {ereignis}")
+        return self._nb_schritt(_nbs.ereignis_aus(text), "Leiste " + ereignis)
+
+    def _nb_abschnitt_fertig(self, job, text):
+        """Abschnitt erkannt (Pause/Stopp, UI-Thread): einarbeiten. Fehler beim Rechnen → Ausnahme (Aufrufer fügt den
+        Abschnitt dann wörtlich ein, nichts geht verloren)."""
+        s = self._nb
+        st, alt = None, False
+        if text and s is not None:
+            rest, alt = _nbs.alte_ansicht_heraus(text)
+            if rest.strip():
+                s.senf = self._nb_senf() or s.senf
+                feld = self.result_text.get("1.0", "end-1c")
+                ton = {"ton": [round(job["s"] / self.samplerate, 3), round(job["e"] / self.samplerate, 3)]}
+                st = s.ereignis(_nbs.ereignis_aus(rest.strip(), job.get("marke"), ton), feld)
+        # ab hier keine Ausnahme mehr möglich, die den Abschnitt verlieren könnte
+        self._erg_offen = max(0, getattr(self, "_erg_offen", 0) - 1)
+        self._erg_jobs = [j for j in getattr(self, "_erg_jobs", []) if j is not job]
+        if text:
+            try:
+                alt_links = self.transcript_text.get("1.0", "end-1c").strip()
+                self.transcript_text.delete("1.0", "end")
+                self.transcript_text.insert("1.0", (alt_links + " " + text).strip())
+            except Exception:
+                pass
+            self._nb_diktat = (getattr(self, "_nb_diktat", "") + " " + text).strip()
+        if st is not None:
+            if job.get("marke"):
+                try:
+                    self._markierung_setzen(0, 0)
+                except Exception:
+                    pass
+            log(f"[NURBEFUND] Abschnitt eingearbeitet ({(job['e'] - job['s']) / self.samplerate:.1f} s): "
+                f"{len(s.ereignisse)} Ereignis(se), rot {len(st.rot)}" + (" – Markierung ersetzt" if job.get("marke") else ""))
+            self._nb_anwenden(st)
+        elif text and not alt:
+            log("[NURBEFUND] Abschnitt ohne Befundtext")
+        elif not job["leer"] and not text:
+            log("[NURBEFUND] Abschnitt nicht erkannt – nichts eingearbeitet (Aufnahme bleibt erhalten)")
+            self._kurzhinweis("⚠ Abschnitt nicht erkannt – bitte noch einmal diktieren", 10000)
+        if alt:
+            self._nb_alte_ansicht("Sprache")
+        self._nb_warten_abarbeiten()
+        if job["fertig"]:
+            if getattr(self, "_erg_offen", 0):
+                return
+            self._einfuegen_ziel = self._einbau = None
+            self._ziel_text = ""
+            self._nb_lauf = False
+            self._nb_lauf_protokoll()
+            self._lauf_fertig(job["gen"])
+            self._nb_nach_aufnahme()
+            return
+        if self._status_raw == "PAUSED":
+            self.update_status("PAUSED", "recording")
+        self._nb_kopf_aktualisieren()
+
+    def _nb_nach_aufnahme(self):
+        """Aufnahme zu, alles eingearbeitet: vorgemerkte EOL ausführen, Wunsch „alte Ansicht“ umsetzen."""
+        s = self._nb
+        if getattr(self, "_nb_alt_wunsch", False):
+            self._nb_alt_umsetzen()
+            return
+        if s is not None and self._job.zustand in (_js.READY, _js.ERROR) and not getattr(self, "_erg_offen", 0) \
+                and s.eol.eingearbeitet(0):
+            log("[NURBEFUND] alles eingearbeitet – vorgemerkte EOL wird ausgeführt")
+            self.after(50, self.befund_fertig)
+        self._nb_kopf_aktualisieren()
+
+    def _nb_lauf_protokoll(self):
+        """Lauf-Datei wie nach jedem Befund (heute-schon-diktiert-Warnung, Nachvollzug) – ohne Modell."""
+        try:
+            feld = self.result_text.get("1.0", "end-1c")
+            erg = _types.SimpleNamespace(raw=getattr(self, "_nb_diktat", ""), report=feld, vorlagen=[], ibl=None)
+            self._cas_nachvollzug = _cas.nachvollzug(getattr(self, "_nb_diktat", ""), "", "nur_befund (ohne Modell)",
+                                                     "", "", _vorlagen_stand(), [], [], 0, app_version())
+            self._lauf_protokollieren(erg, getattr(self, "_nb_diktat", ""), None, maske="nur_befund")
+        except Exception:
+            log_exception("[NURBEFUND] Lauf-Protokoll")
+
+    def _nb_vorschau(self):
+        """§2 Live während des Sprechens: laufender Abschnitt als Vorschau (nicht gemerkt), nur wenn nichts offen ist."""
+        self._nb_vorschau_job = None
+        s = self._nb
+        if s is None or not getattr(self, "_nb_lauf", False) or self._job.zustand != _js.RECORDING \
+                or getattr(self, "_erg_offen", 0):
+            return
+        try:
+            live = getattr(self, "_live", {}) or {}
+            k = max(live) if live else None
+            t = " ".join(x for x in (live.get(k) or ["", ""]) if x).strip() if k is not None else ""
+            if not t or t == getattr(self, "_nb_vorschau_text", ""):
+                return
+            self._nb_vorschau_text = t
+            st = s.vorschau(apply_misheard(t), self.result_text.get("1.0", "end-1c"))
+            if st is not None:
+                self._nb_anwenden(st, schritt=False, vorschau=True)
+        except Exception:
+            log_exception("[NURBEFUND] Vorschau")
+
+    def _nb_eol_abfangen(self):
+        """EOL in Nur Befund: läuft die Aufnahme bzw. wird noch eingearbeitet → vormerken (Aufnahme wird beendet), sobald
+        alles drin ist, automatisch. Nie EOL mit nicht eingearbeitetem Diktat. → True = EOL jetzt nicht senden."""
+        s = self._nb if self._nb_aktiv() else None
+        if s is None:
+            return False
+        z = self._job.zustand
+        offen = getattr(self, "_erg_offen", 0) or len(getattr(self, "_nb_warten", []) or [])
+        if z in (_js.RECORDING, _js.PAUSED):
+            s.eol.vorgemerkt = True
+            log("[NURBEFUND] EOL während der Aufnahme – vorgemerkt, Aufnahme wird beendet")
+            self._kurzhinweis("EOL vorgemerkt – wird ausgeführt, sobald alles eingearbeitet ist", 8000)
+            if self._job.vorschau("ins") == "stop":
+                self._aufnahme_umschalten("ins", "stop", kontrolle=True)
+            self._nb_kopf_aktualisieren()
+            return True
+        if z == _js.PROCESSING or offen:
+            s.eol.vorgemerkt = True
+            log("[NURBEFUND] EOL während der Einarbeitung – vorgemerkt")
+            self._kurzhinweis("EOL vorgemerkt – wird ausgeführt, sobald alles eingearbeitet ist", 8000)
+            self._nb_kopf_aktualisieren()
+            return True
+        s.eol.vorgemerkt = False
+        return False
+
+    def _nb_eol_extra(self):
+        """Ziel + Notizen für die Brücke (fertig-Antwort; ältere Brücken übergehen die Felder)."""
+        s = self._nb if self._nb_aktiv() else None
+        if s is None:
+            return None
+        notizen = list(getattr(s.stand, "notizen", None) or []) if s.stand is not None else []
+        log(f"[NURBEFUND] EOL: Ziel {s.ziel}" + (f", {len(notizen)} Notiz(en)" if notizen else ""))
+        return {"ziel": s.ziel, "notizen": notizen, "nur_befund": True}
+
+    # ── Ziel, Menü, Rückgängig ──
+    def _nb_ziel_merken(self, ziel, wodurch):
+        s = self._nb
+        kz = s.kuerzel if s is not None else ""
+        try:
+            if kz:
+                _nbf.ziel_schreiben(self._nb_ziel_datei(), kz, ziel)
+        except Exception as e:
+            log(f"[NURBEFUND] Ziel nicht gemerkt ({type(e).__name__}) – gilt für diesen Befund")
+        log(f"[NURBEFUND] Ziel {ziel} ({wodurch}) – als Einstellung für {kz or '?'} gemerkt")
+        self._kurzhinweis(f"Dieser Befund {_nbf.ZIEL_NAME.get(ziel, ziel)} (bleibt als Einstellung gemerkt)", 6000)
+        self._nb_kopf_aktualisieren()
+
+    def _nb_ziel_umschalten(self):
+        s = self._nb
+        if s is None:
+            return
+        self._nb_ziel_merken(s.ziel_umschalten(), "Knopf")
+
+    def _nb_zuruecksetzen(self):
+        s = self._nb
+        if s is None or not self._befundfeld_frei("Reset"):
+            return
+        self._nb_warten = []
+        st = s.zuruecksetzen()
+        self._nb_anwenden(st)
+        log("[NURBEFUND] Reset: Gerüst des Falls, alle Ereignisse weg (Strg+Z = Stand davor)")
+        self._kurzhinweis("Gerüst wiederhergestellt – Strg+Z = Stand davor", 6000)
+
+    def _nb_rueckgaengig_taste(self):
+        """Strg+Z im unveränderten Nur-Befund-Feld = „Rückgängig“ wie gesprochen. → True = erledigt."""
+        s = self._nb if self._nb_aktiv() else None
+        if s is None or not s.ereignisse or self._job.zustand not in (_js.READY, _js.ERROR):
+            return False
+        if s.hand_geaendert(self.result_text.get("1.0", "end-1c")):
+            return False
+        self._nb_leiste("rueckgaengig")
+        return True
+
+    def _nb_menue(self):
+        m = tk.Menu(self, tearoff=0, bg=BGC_ELEV, fg=TEXT_PRIMARY, activebackground=BGC_CARD, activeforeground="#FFFFFF",
+                    selectcolor=MENU_HAKEN, bd=0, font=(UI_FONT, 11))
+        m.add_command(label="Reset (Gerüst des Falls)", command=self._nb_zuruecksetzen)
+        m.add_command(label="Clear all", command=self.befund_leeren)
+        m.add_command(label="Restructure", command=self.befund_umbauen)
+        m.add_separator()
+        m.add_command(label="Diktat ausblenden" if getattr(self, "_nb_diktat_zeigen", False) else "Diktat einblenden",
+                      command=self._nb_diktat_umschalten)
+        m.add_command(label="? Spickzettel (Sprachbefehle)", command=self._nb_spickzettel)
+        m.add_separator()
+        m.add_command(label="Alte Ansicht (Diktat | Befund wie bisher)", command=lambda: self._nb_alte_ansicht("Menü"))
+        try:
+            b = self.nb_mehr_btn
+            m.tk_popup(b.winfo_rootx() + b.winfo_width(), b.winfo_rooty())
+        finally:
+            m.grab_release()
+
+    def _nb_spickzettel(self):
+        zeilen = [f"{a}  –  {b}" for a, b in _nbs.spickzettel()]
+        zeilen += ["", "Leiste: " + " · ".join(f"{z.get('zeichen')} {z.get('name')}" for z in _nbs.leiste()),
+                   "", _nbs.FALLS_ES_KLEMMT]
+        messagebox.showinfo("Nur Befund – Sprachbefehle", "\n".join(zeilen))
+
+    # ── Notausgang „Alte Ansicht“ (Nachtrag Georg 15.12.: „Schau bitte dass es morgen bei mir sicher funktioniert.“) ──
+    def _nb_alte_ansicht(self, wodurch):
+        """Menü ⋯ → „Alte Ansicht“ bzw. Sprachbefehl: zentral für diesen Arzt merken (nächster Fall alt) und jetzt
+        umschalten – läuft gerade eine Aufnahme, sobald sie zu Ende eingearbeitet ist."""
+        a = getattr(self, "_cas", None)
+        kz = str(getattr(a, "benutzer", "") or "").strip().lower() if a is not None else ""
+        if not kz and self._nb is not None:
+            kz = self._nb.kuerzel
+        try:
+            if kz:
+                _nbs.schalter_schreiben(self._nb_schalter_pfad(), kz, _nbs.AUS, wer=os.environ.get("COMPUTERNAME", ""))
+            log(f"[NURBEFUND] Alte Ansicht ({wodurch}) – für {kz or '?'} zentral gemerkt")
+        except Exception as e:
+            log(f"[NURBEFUND] Alte Ansicht ({wodurch}) – Schalter nicht geschrieben ({type(e).__name__}), gilt hier")
+        self._nb_aus_lokal = True
+        if self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING) or getattr(self, "_erg_offen", 0):
+            self._nb_alt_wunsch = True
+            self._kurzhinweis("Alte Ansicht – kommt, sobald das Diktat eingearbeitet ist", 8000)
+            return
+        self._nb_alt_umsetzen()
+
+    def _nb_alt_umsetzen(self):
+        self._nb_alt_wunsch = False
+        self._nb, self._nb_warten, self._nb_lauf, self._nb_fall_an = None, [], False, False
+        self._nb_layout(False)
+        self._kurzhinweis("Alte Ansicht: Diktat links, Befund rechts wie bisher (zurück: ☰ → Nur-Befund-Ansicht)", 10000)
+
+    def _nb_wieder_an(self):
+        """☰ → „Nur-Befund-Ansicht“: Schalter für diesen Arzt wieder an (gilt ab dem nächsten Fall)."""
+        a = getattr(self, "_cas", None)
+        kz = str(getattr(a, "benutzer", "") or einstellung_lesen("kp_letzter_benutzer", "") or "").strip().lower()
+        if not kz:
+            self._kurzhinweis("Nur-Befund-Ansicht: erst ein CAS-Diktat öffnen")
+            return
+        try:
+            _nbs.schalter_schreiben(self._nb_schalter_pfad(), kz, _nbs.AN, wer=os.environ.get("COMPUTERNAME", ""))
+        except Exception as e:
+            log(f"[NURBEFUND] Schalter nicht geschrieben ({type(e).__name__})")
+        self._nb_aus_lokal = False
+        log(f"[NURBEFUND] Nur-Befund-Ansicht für {kz} wieder an (ab dem nächsten Fall)")
+        self._kurzhinweis("Nur-Befund-Ansicht wieder an – gilt ab dem nächsten Fall", 8000)
 
     def _ibl_markieren(self):
         """Auffällige IB-Lab-Zeilen im Befund-Feld hervorheben (nur Anzeige). → Zahl der markierten Stellen."""
@@ -5296,6 +6085,8 @@ class RaKScribeApp(ctk.CTk):
                               "oder im Band abbrechen", 10000)
             return
         self._kp_ansicht_fuer(a)         # kaiscribe-kompakt-n1: Ansicht nach Kürzel (Frage danach schon im Kompaktfenster)
+        if not (self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING) and self._nb_aktiv()):
+            self._nb_fall_neu(a)         # kaiscribe-nur-befund-exe-n1: Ansicht nach Kürzel + zentralem Schalter
         # kaiscribe-georg-2011-n1 (Georg 20.11.2026, Punkt 23): Fall heute schon diktiert (Lauf-Datei da) → Warnung +
         # Bestätigung; „Nein“ gibt den Auftrag an die Brücke zurück
         frueher = [] if (self._cas is not None and self._cas.nr == a.nr) else \
@@ -5367,6 +6158,7 @@ class RaKScribeApp(ctk.CTk):
             except Exception:
                 pass
         self._kp_fall_ende()             # kaiscribe-kompakt-n1
+        self._nb_ende()                  # kaiscribe-nur-befund-exe-n1: Sitzung gehört zum Auftrag
 
     def _cas_band_zeigen(self):
         band = getattr(self, "cas_band", None)
@@ -6332,7 +7124,9 @@ class RaKScribeApp(ctk.CTk):
         self._senf = None
         self._senf_zeigen("aus", "")
         liste = getattr(CFG, "senf_anzeige", list(_senf.SENF_ANZEIGE_STANDARD))
-        if a is None or not _senf.aktiv(a.benutzer, liste):
+        # kaiscribe-nur-befund-exe-n1: Nur Befund (rg) braucht den Senf für „Senf übernehmen“ (§8) – still, ohne Senf-Band
+        self._senf_still = a is not None and not _senf.aktiv(a.benutzer, liste) and self._nb_fuer(a)
+        if a is None or not (_senf.aktiv(a.benutzer, liste) or self._senf_still):
             return
         # kaiscribe-senf-titel-n1: CAS-Leistungen (kommen Sekunden nach dem Auftrag) für lesbare Untersuchungs-Titel
         ordner = getattr(CFG, "senf_ordner", _senf.SENF_ORDNER_STANDARD)
@@ -6371,6 +7165,10 @@ class RaKScribeApp(ctk.CTk):
 
     def _senf_zeigen(self, zustand, text):
         zeile, box = getattr(self, "senf_zeile", None), getattr(self, "senf_box", None)
+        if getattr(self, "_senf_still", False) and zustand != "aus":   # kaiscribe-nur-befund-exe-n1: nur für Nur Befund
+            self._senf_sichtbar = False
+            self._nb_kopf_aktualisieren()
+            return
         self._senf_sichtbar = bool(zeile is not None and box is not None and zustand != "aus" and text)
         if zeile is None or box is None:
             return
@@ -6560,7 +7358,8 @@ class RaKScribeApp(ctk.CTk):
         try:
             test = self._cas_test or text == _cas.TESTBEFUND
             self._cas_kanal.ergebnis_schreiben(a, text, pcm, self.samplerate, test=test,
-                                               nachvollzug=None if test else getattr(self, "_cas_nachvollzug", None))
+                                               nachvollzug=None if test else getattr(self, "_cas_nachvollzug", None),
+                                               extra=self._nb_eol_extra())   # kaiscribe-nur-befund-exe-n1: Ziel/Notizen
         except OSError as e:
             log_exception("[CAS] Ergebnis nicht geschrieben")
             kopiert = self.copy_formatted_report()

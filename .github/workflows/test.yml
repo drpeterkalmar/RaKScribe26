@@ -80,6 +80,10 @@ jobs:
         run: python tests/offline/test_geruest_ui.py
       - name: Gerüst + IB-Lab-LAMA im EXE-Ablauf – Knie diktiert, Ganzbein behält Normaltext, ein Ergebnis (Georg 12.12.2026, RH57)
         run: python tests/offline/test_geruest_ibl_ui.py
+      - name: Nur Befund in der EXE ≡ Übung – Paritäts-Gate NB-Fälle, Testdiktat, Notausgang (kaiscribe-nur-befund-exe-n1)
+        run: python tests/offline/test_nur_befund_exe.py
+      - name: Nur Befund – EXE-Ablauf (Pause arbeitet ein, Leiste, EOL vorgemerkt, Markierung, kp/Mammo alt, Notausgang)
+        run: python tests/offline/test_nur_befund_exe_ui.py
       - name: Plaza-Mitlauf – CAS vs. Plaza vs. Diktat nur protokollieren (kaiscribe-geruest-n2)
         run: python tests/offline/test_plaza_mitlauf.py
       - name: Übung gleich wie EXE – Gerüst beim Öffnen, Live-Check, Abschluss, Paritäts-Fälle GA/GR/GN (kaiscribe-geruest-n2)

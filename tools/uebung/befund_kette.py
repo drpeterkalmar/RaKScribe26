@@ -278,8 +278,12 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
         kw = {}
         if "senf" in nb.rendern.__code__.co_varnames:   # Teil B (grundgeruest-bau-b): Senf §8, Vorbefund §9 (ältere Fassung ohne)
             kw = {"senf": senf, "vorbefund": vorbefund, "leistungen": list(leistungen or [])}
-        st = nb.rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None, ibl_saetze,
-                        ziel_start=ziel, **kw)
+        if hasattr(nb, "fall_rendern"):   # kaiscribe-nur-befund-exe-n1: derselbe Aufruf wie die EXE (nb_sitzung)
+            st = nb.fall_rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None,
+                                 ibl_saetze, ziel_start=ziel, **kw)
+        else:
+            st = nb.rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None, ibl_saetze,
+                            ziel_start=ziel, **kw)
     return st.als_dict()
 
 

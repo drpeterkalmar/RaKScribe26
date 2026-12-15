@@ -450,14 +450,25 @@ S.CLIPBOARD.gesperrt = False
 app.befund_fertig()
 check("EOL nach Kopieren: CAS-Ergebnis ohne Senf", "RH 12" not in (ergebnis("20261121012") or "RH 12"))
 
-# rg sieht nichts
+# rg sieht nichts (Nur Befund aus: kein Lesen; Nur Befund an: still gelesen für „Senf übernehmen“, nie ein Senf-Feld)
+mod.CFG.nur_befund, mod.CFG.nur_befund_datei = "aus", "aus"
 app = neue_app()
 ablage(SENF, "20261121013", status="fertig", befund="auffaellig", zeilen=[SENF_ZEILE])
 ablegen("20261121013", "s3", benutzer="rg")
 app._cas_einmal()
 S.pump(app, lambda: False, 0.3)
-check("rg öffnet Diktat (Senf liegt vor) → kein Feld, kein Lesen", app._cas is not None and not app.senf_zeile.sichtbar
-      and app.senf_box.text == "" and getattr(app, "_senf", None) is None)
+check("rg öffnet Diktat (Senf liegt vor, Nur Befund aus) → kein Feld, kein Lesen", app._cas is not None
+      and not app.senf_zeile.sichtbar and app.senf_box.text == "" and getattr(app, "_senf", None) is None)
+app._cas_beenden()
+mod.CFG.nur_befund = None             # kaiscribe-nur-befund-exe-n1: Standard rg = Nur Befund
+app = neue_app()
+ablegen("20261121013", "s3n", benutzer="rg")
+app._cas_einmal()
+S.pump(app, lambda: getattr(getattr(app, "_senf", None), "zustand", "") == "fertig", 2)
+check("rg mit Nur Befund → Senf still gelesen (für „Senf übernehmen“), kein Senf-Feld, Befund ohne Senf",
+      app._cas is not None and not app.senf_zeile.sichtbar and app.senf_box.text == ""
+      and getattr(app, "_senf", None) is not None and app._senf_still and "RH 12" not in app.result_text.text,
+      f"senf={getattr(app, '_senf', None)} still={getattr(app, '_senf_still', None)}")
 app._cas_beenden()
 mod.CFG.senf_anzeige = []
 ablegen("20261121013", "s3b", benutzer="kp")

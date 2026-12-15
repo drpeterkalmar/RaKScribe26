@@ -1082,6 +1082,16 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
         sb.lokal_aus(())
 
 
+def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="", ziel_start=None, senf=None,
+                 vorbefund=None, leistungen=None):
+    """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
+    basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern."""
+    if (basis or "").strip():
+        intern, ibl_saetze = intern_aus_text(basis), []
+    return rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
+                   vorbefund=vorbefund, leistungen=list(leistungen or []))
+
+
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
              leistungen=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,

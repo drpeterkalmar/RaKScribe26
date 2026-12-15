@@ -44,6 +44,8 @@ mod.CFG.senf_anzeige = ["kp"]
 mod.CFG.sm_senf = []
 mod.CFG.live_anzeige_aus = []
 mod.CFG.geruest_aus = []
+mod.CFG.nur_befund = "aus"   # kaiscribe-nur-befund-exe-n1: bisherige Ansicht (Nur Befund: test_nur_befund_exe_ui.py)
+mod.CFG.nur_befund_datei = "aus"
 mod.CFG.team_ordner = TEAM
 mod.CFG.lauf_ordner = os.path.join(tempfile.mkdtemp(prefix="rks_gu_laeufe_"), "laeufe")
 

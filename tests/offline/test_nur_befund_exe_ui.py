@@ -1,0 +1,364 @@
+"""Gate kaiscribe-nur-befund-exe-n1 – EXE-Ablauf der Nur-Befund-Ansicht mit Attrappen (exe_stubs, kein Tk, kein Google).
+
+Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich bei mir zuhause in der Übung habe“ –
+„Schau bitte dass es morgen bei mir sicher funktioniert.“ Echter CAS-Weg über die Datei-Schnittstelle der Brücke:
+ 1  rg öffnet Knie → Nur-Befund-Ansicht, Befund = Gerüst (nur_befund), kein Modell
+ 2  Aufnahme → Pause: Abschnitt wird eingearbeitet (ohne INS), Testdiktat wörtlich in Beschreibung UND Ergebnis
+ 3  Leiste ⇄ / ↶ / ✓, Strg+Z = Rückgängig, INS in Ruhe ohne Funktion
+ 4  EOL während der Aufnahme → vorgemerkt, Aufnahme endet, Rest eingearbeitet, EOL automatisch → CAS-Ergebnis mit Ziel
+ 5  Markierung + überdiktieren (Beschreibung und Ergebnis ziehen mit)
+ 6  Ziel „Zur Korrektur“ zentral gemerkt (nächster Fall), Notiz nie im Befund
+ 7  kp → alte Ansicht; Mammo → alte Ansicht; zentraler Schalter rg=aus → alte Ansicht
+ 8  Notausgang ⋯ → „Alte Ansicht“ (Schalter geschrieben, sofort alt, nächster Fall alt) und Sprachbefehl „alte Ansicht“
+ 9  Fehler beim Einarbeiten → Abschnitt wörtlich angehängt (nichts geht verloren)
+Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_nur_befund_exe_ui.py"""
+import json
+import os
+import sys
+import tempfile
+import time
+import pathlib
+
+HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+import exe_stubs as S  # noqa: E402
+
+mod = S.lade_rakscribe()
+mod.keys_ready = lambda: True
+mod._get_stt_access_token = lambda: "token"
+mod._fokus_ist_eigenes_fenster = lambda: False
+cas = mod._cas
+MODELL, STT = [], []
+DIKTAT = ["Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."]
+mod._chirp3_worker = lambda pcm, sr, loc, token: (STT.append(len(pcm)), DIKTAT[0])[1]
+mod._llm_aufruf = lambda p: (MODELL.append(p), "## X\n\n## Befund\nX.\n\n## Ergebnis\nX.")[1]
+mod._korr.korrigieren = lambda t, key, block="", log=None: (MODELL.append("korrektur"), t)[1]
+fails = 0
+
+
+def check(name, ok, detail=""):
+    global fails
+    print(("✅" if ok else "❌"), name, "" if ok else f"\n{str(detail)[:1500]}\n")
+    fails += (not ok)
+
+
+ORDNER = tempfile.mkdtemp(prefix="rks_nb_cas_")
+DATEN = tempfile.mkdtemp(prefix="rks_nb_daten_")
+SCHALTER = os.path.join(DATEN, "nur_befund.json")
+ZIEL = os.path.join(DATEN, "nur_befund_ziel.json")
+mod.CFG.kompakt = ["kp"]
+mod.CFG.senf_anzeige = ["kp"]
+mod.CFG.sm_senf = []
+mod.CFG.live_anzeige_aus = ["kp"]
+mod.CFG.geruest_aus = []
+mod.CFG.nur_befund = None
+mod.CFG.nur_befund_datei = SCHALTER
+mod.CFG.nur_befund_ziel_datei = ZIEL
+mod.CFG.team_ordner = tempfile.mkdtemp(prefix="rks_nb_team_")
+mod.CFG.lauf_ordner = os.path.join(tempfile.mkdtemp(prefix="rks_nb_laeufe_"), "laeufe")
+mod.CFG.senf_ordner = tempfile.mkdtemp(prefix="rks_nb_senf_")
+
+
+class W(S.FakeWidget):
+    def pack(self, *a, **k):
+        pass
+
+    def pack_forget(self):
+        pass
+
+    def place_forget(self):
+        pass
+
+    def winfo_ismapped(self):
+        return False
+
+
+class Tb(S.FakeTb):
+    def tag_configure(self, *a, **k):
+        pass
+
+    def tag_lower(self, *a):
+        pass
+
+    def search(self, *a, **k):
+        return ""
+
+    def _o(self, i):
+        if isinstance(i, str) and "." in i and i.split(".")[0].isdigit() and "+" not in i:
+            z, sp = (int(x) for x in i.split("."))
+            zeilen = self.box.text.split("\n")
+            return sum(len(x) + 1 for x in zeilen[:z - 1]) + sp
+        return super()._o(i)
+
+
+def L(kurz, text, vorlage, seite=None, ziffer=1):
+    return {"kurz": kurz, "text": text, "appc": "", "modalitaet": "Röntgen", "seite": seite, "vorlage": vorlage,
+            "ohne_vorlage": False, "bekannt": True, "ziffer": ziffer}
+
+
+KNIE = [L("knie2r", "Kniegelenk re. 2 Ebenen", "kniegelenk_in_2_ebenen", "rechts")]
+MAMMO = [L("mammo", "Mammographie bds.", "mammographie_beidseits", "beidseits")]
+
+
+def datei(name, d):
+    p = os.path.join(ORDNER, name)
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False)
+    os.replace(p + ".tmp", p)
+
+
+def oeffnen(app, nr, aid, liste, benutzer="rg"):
+    datei(cas.AUFTRAG, {"protokoll": 1, "auftrag_id": aid, "nr": nr, "benutzer": benutzer, "bruecke_pid": 4242,
+                        "zeit": time.time(), "zeit_text": "", "testbefund": False})
+    app._cas_einmal()
+    S.pump(app, lambda: False, 0.3)
+    datei(f"cas_leistungen_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "leistungen": liste,
+                                         "zeit": time.time()})
+    app._cas_einmal()
+    S.pump(app, lambda: False, 0.4)
+
+
+def neue_app():
+    app = S.baue_app(mod)
+    app.after_cancel = lambda *a: None
+    app._cas, app._cas_aufnahmen, app._cas_test = None, [], False
+    app._cas_kanal = cas.Kanal(ORDNER, pid=777, version="3.35.20", prozess_lebt=lambda pid: True)
+    app._fensterziel = mod._fz.Fensterziel(None)
+    app.destroy = lambda: None
+    app.cas_band, app.cas_label, app.main_container = W(), S.FakeWidget(), S.FakeWidget()
+    app.senf_zeile, app.senf_box = W(), W()
+    app.senf_box.delete = app.senf_box.insert = lambda *a, **k: None
+    app.cas_hinweis_label = S.FakeWidget()
+    app.result_text._textbox = Tb(app.result_text)
+    app._nach_cas_minimieren = lambda: None
+    app._senf_start = lambda a: setattr(app, "_senf", None)   # Senf-Takt (Netz) hier nicht – pump() kennt keine Wartezeit
+    return app
+
+
+def bis_ruhe(app, timeout=8):
+    S.pump(app, lambda: app._job.zustand in ("READY", "ERROR") and app._status_raw != "PROCESSING"
+           and not getattr(app, "_erg_offen", 0), timeout)
+    S.pump(app, lambda: False, 0.3)
+
+
+def aufnehmen(app, n=15):
+    S.pump(app, lambda: app._aufnahme is not None and len(app._aufnahme.puffer) >= n)
+
+
+def pause(app):
+    app.sm_record()                      # Record während der Aufnahme = Pause
+    S.pump(app, lambda: not getattr(app, "_erg_offen", 0), 6)
+    S.pump(app, lambda: False, 0.2)
+
+
+def antwort(aid):
+    p = os.path.join(ORDNER, f"cas_antwort_{aid}.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except OSError:
+        return {}
+
+
+def bef(t):
+    return t.split("## Befund", 1)[1].split("## Ergebnis")[0]
+
+
+def erg(t):
+    return t.rsplit("## Ergebnis", 1)[1]
+
+
+SATZ = "Mäßige medial betonte Femoropatellararthrose rechts."
+
+# ───────────────────────────── 1. Öffnen ─────────────────────────────
+app = neue_app()
+oeffnen(app, "20261215001", "n1", KNIE)
+t1 = app.result_text.text
+check("1: rg + Knie → Nur-Befund-Ansicht (Sitzung, Ansicht an)", app._nb is not None and app._nb_aktiv(),
+      (app._nb, getattr(app, "_nb_ansicht", None)))
+check("1: Befund = Gerüst wie Übung (Titel, Normaltext, Ergebnis), kein Modell", t1.startswith("## Kniegelenk rechts")
+      and "Patella in regelrechter Position" in t1 and "## Ergebnis" in t1 and not MODELL, t1)
+check("1: Gerüst-Text = Stand der Sitzung (nb_sitzung)", app._nb.letzter == t1)
+uebung = app._nb.rechnen([]).text
+check("1: Feld ≡ nur_befund.fall_rendern ohne Ereignisse", mod.br.edits_anwenden(uebung, mod.br.nummern_edits(uebung, None)) == t1)
+
+# ───────────────────────────── 2. Aufnahme + Pause ─────────────────────────────
+app.toggle_recording()
+aufnehmen(app)
+check("2: Aufnahme ohne Frage, Einbau „nur_befund“, kein Ziel/Cursor", app._einbau == mod.NB_EINBAU and app._nb_lauf
+      and app._einfuegen_ziel is None, (app._einbau, app._einfuegen_ziel))
+pause(app)
+t2 = app.result_text.text
+check("2: Pause → Abschnitt eingearbeitet (ohne INS): Testdiktat wörtlich in Beschreibung UND Ergebnis",
+      SATZ in bef(t2) and SATZ in erg(t2), t2)
+check("2: kein Modellaufruf, genau 1 Spracherkennung (Abschnitt)", not MODELL and len(STT) == 1, (MODELL, STT))
+check("2: Aufnahme läuft weiter (Pause), Diktat links (ausgeblendet) mitgeschrieben",
+      app._job.zustand == "PAUSED" and DIKTAT[0] in app.transcript_text.text, (app._job.zustand, app.transcript_text.text))
+
+# ───────────────────────────── 3. Leiste + Strg+Z + INS ─────────────────────────────
+app._nb_leiste("seite_wechseln")
+t3 = app.result_text.text
+check("3: ⇄ Seite wechseln (Leiste) in der Pause: Titel, Befund, Ergebnis links", "Kniegelenk links" in t3
+      and "Femoropatellararthrose links" in erg(t3) and "rechts" not in t3, t3)
+app._nb_leiste("rueckgaengig")
+check("3: ↶ Rückgängig (Leiste): wieder rechts", app.result_text.text == t2, app.result_text.text)
+app.sm_record()                           # weiter
+aufnehmen(app, len(app._aufnahme.puffer) + 10)
+DIKTAT[0] = "Kein Gelenkerguss."
+app.toggle_recording()                    # F10 = Stopp
+bis_ruhe(app)
+t3b = app.result_text.text
+check("3: Stopp → Rest sofort eingearbeitet, Zustand Ruhe, kein Modell", "Kein Gelenkerguss." in bef(t3b)
+      and SATZ in erg(t3b) and app._job.zustand == "READY" and not MODELL and not app._nb_lauf,
+      (app._job.zustand, t3b))
+app.sm_ins()
+check("3: INS in Ruhe ohne Funktion (kein Neuaufbau, kein Modell)", app.result_text.text == t3b and not MODELL)
+r = app._rueckgaengig()
+check("3: Strg+Z = Rückgängig wie gesprochen (letzter Abschnitt weg)", r == "break" and "Kein Gelenkerguss" not in
+      app.result_text.text and SATZ in app.result_text.text, app.result_text.text)
+app._nb_leiste("unauffaellig")
+check("3: ✓ Rest unauffällig (Leiste) – Befund bleibt, nichts rot", SATZ in app.result_text.text
+      and not app._nb.stand.rot)
+
+# ───────────────────────────── 4. EOL während der Aufnahme ─────────────────────────────
+DIKTAT[0] = "Kein Gelenkerguss."
+app.toggle_recording()
+aufnehmen(app)
+app.befund_fertig()                       # EOL während der Aufnahme
+check("4: EOL während Aufnahme → vorgemerkt, Aufnahme endet", app._nb is None or app._nb.eol.vorgemerkt
+      or bool(antwort("n1")), app._job.zustand)
+bis_ruhe(app)
+S.pump(app, lambda: antwort("n1").get("status") == "fertig", 4)
+a = antwort("n1")
+txt = open(a.get("text_datei", "/nix"), encoding="utf-8").read() if a.get("text_datei") else ""
+check("4: alles eingearbeitet → EOL automatisch: CAS-Ergebnis mit Testdiktat + Nachtrag, Ziel Vidierliste",
+      a.get("status") == "fertig" and SATZ in txt and "Kein Gelenkerguss." in txt and a.get("ziel") == "vidierliste"
+      and a.get("nur_befund") is True, (a, txt))
+check("4: nach EOL Felder leer, Sitzung zu, kein Modell", app._nb is None and not app.result_text.text.strip()
+      and not MODELL)
+laeufe = os.listdir(mod.CFG.lauf_ordner) if os.path.isdir(mod.CFG.lauf_ordner) else []
+check("4: Lauf-Datei je Aufnahme (heute-schon-diktiert-Warnung wie bisher)",
+      any(f.startswith("20261215001_") for f in laeufe), laeufe)
+
+# ───────────────────────────── 5. Markierung überdiktieren ─────────────────────────────
+DIKTAT[0] = "Geringgradige Gonarthrose medial."
+app = neue_app()
+oeffnen(app, "20261215002", "n2", KNIE)
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+t5 = app.result_text.text
+i = t5.index("Geringgradige")
+app.result_text._textbox.sel = (i, i + len("Geringgradige"))
+DIKTAT[0] = "Mäßige"
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+t5b = app.result_text.text
+check("5: Markierung überdiktiert – Beschreibung UND Ergebnis ziehen mit", "Mäßiggradige Gonarthrose medial." in bef(t5b)
+      and "Mäßiggradige Gonarthrose medial." in erg(t5b) and "Geringgradige" not in t5b, t5b)
+
+# ───────────────────────────── 6. Ziel + Notiz ─────────────────────────────
+DIKTAT[0] = "Notiz: bitte Zuweiser anrufen. Zur Korrektur."
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+check("6: „Zur Korrektur“ → Ziel Schreibraum, zentral gemerkt", app._nb.ziel == "schreibraum"
+      and json.load(open(ZIEL, encoding="utf-8")).get("rg", {}).get("ziel") == "schreibraum")
+check("6: Notiz nie im Befund (Hinweisleiste)", "anrufen" not in app.result_text.text
+      and app._nb.stand.notizen == ["Bitte Zuweiser anrufen"], (app._nb.stand.notizen, app.result_text.text[-200:]))
+app.befund_fertig()
+S.pump(app, lambda: antwort("n2").get("status") == "fertig", 3)
+check("6: EOL in Ruhe → sofort, Ziel + Notiz an die Brücke", antwort("n2").get("ziel") == "schreibraum"
+      and antwort("n2").get("notizen") == ["Bitte Zuweiser anrufen"], antwort("n2"))
+app = neue_app()
+oeffnen(app, "20261215003", "n3", KNIE)
+check("6: nächster Fall startet mit der gemerkten Einstellung (Schreibraum)", app._nb is not None
+      and app._nb.ziel == "schreibraum")
+app._nb_ziel_umschalten()
+check("6: Umschalter → Vidierliste, gemerkt", json.load(open(ZIEL, encoding="utf-8"))["rg"]["ziel"] == "vidierliste")
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+
+# ───────────────────────────── 7. alte Ansicht: kp, Mammo, Schalter ─────────────────────────────
+app = neue_app()
+oeffnen(app, "20261215004", "n4", KNIE, benutzer="kp")
+check("7: kp → keine Nur-Befund-Sitzung (alte Ansicht)", app._nb is None and not app._nb_aktiv())
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+app = neue_app()
+app._nb_ansicht = True                    # vom vorigen rg-Fall
+oeffnen(app, "20261215005", "n5", MAMMO)
+check("7: rg + Mammo → kein Gerüst → alte Ansicht", app._nb is None and not app._nb_ansicht)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+with open(SCHALTER, "w", encoding="utf-8") as f:
+    json.dump({"rg": "aus"}, f)
+app = neue_app()
+oeffnen(app, "20261215006", "n6", KNIE)
+check("7: zentraler Schalter rg=aus → alte Ansicht (Gerüst wie bisher)", app._nb is None and not app._nb_aktiv()
+      and "## Kniegelenk rechts" in app.result_text.text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+os.remove(SCHALTER)
+
+# ───────────────────────────── 8. Notausgang ─────────────────────────────
+app = neue_app()
+oeffnen(app, "20261215007", "n7", KNIE)
+check("8: Fall mit Nur Befund", app._nb_aktiv())
+app._nb_alte_ansicht("Menü")
+check("8: ⋯ → Alte Ansicht: sofort alt, Befund bleibt stehen", not app._nb_aktiv() and not app._nb_ansicht
+      and "## Kniegelenk rechts" in app.result_text.text)
+check("8: Schalter zentral rg=aus geschrieben", json.load(open(SCHALTER, encoding="utf-8")).get("rg") == "aus")
+MODELL.clear()
+DIKTAT[0] = "Kniegelenk: geringgradige Gonarthrose. Rest unauffällig."
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+check("8: danach diktieren geht sofort weiter (alter Weg, Einbau ≠ nur_befund)", app._einbau != mod.NB_EINBAU
+      and app._job.zustand == "READY" and "onarthrose" in app.result_text.text, (app._einbau, app.result_text.text))
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+app = neue_app()
+oeffnen(app, "20261215008", "n8", KNIE)
+check("8: nächster Fall alt (Schalter gelesen beim Öffnen)", app._nb is None)
+app._nb_wieder_an()
+check("8: ☰ → Nur-Befund-Ansicht wieder an → Schalter rg=an", json.load(open(SCHALTER, encoding="utf-8")).get("rg") == "an")
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+app = neue_app()
+oeffnen(app, "20261215009", "n9", KNIE)
+DIKTAT[0] = "Gelenkspalt medial gering verschmälert. Alte Ansicht."
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+check("8: Sprachbefehl „alte Ansicht“: Satz eingearbeitet, Befehl nicht im Befund, danach alt",
+      "Gelenkspalt medial gering verschmälert." in app.result_text.text and "Ansicht" not in app.result_text.text
+      and not app._nb_aktiv() and json.load(open(SCHALTER, encoding="utf-8")).get("rg") == "aus", app.result_text.text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+os.remove(SCHALTER)
+
+# ───────────────────────────── 9. Fehler beim Einarbeiten → nichts geht verloren ─────────────────────────────
+app = neue_app()
+oeffnen(app, "20261215010", "n10", KNIE)
+app._nb.ereignis = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("Testfehler"))
+DIKTAT[0] = "Kleiner Satz zum Retten."
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+check("9: Rechenfehler → Abschnitt wörtlich im Befund, Zustand Ruhe", "Kleiner Satz zum Retten" in app.result_text.text
+      and app._job.zustand == "READY", (app._job.zustand, app.result_text.text[-300:]))
+
+src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
+check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",
+      all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht")))
+
+print(f"\n{'ALLES GRÜN' if not fails else f'FEHLER: {fails}'}")
+sys.exit(1 if fails else 0)

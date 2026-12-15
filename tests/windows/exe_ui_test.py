@@ -618,6 +618,95 @@ def fall_k(state, work, hwnd=None):
     return k
 
 
+# kaiscribe-nur-befund-exe-n1 (Fall N, Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich bei mir
+# zuhause in der Übung habe“): Nur-Befund-Ansicht für rg – Fall öffnen → Gerüst sichtbar (Diktatfenster aus, Leiste links)
+# → Testdiktat (Attrappe) → Pause arbeitet ein (wörtlich in Beschreibung UND Ergebnis) → Leiste ⇄ / ↶ / ✓ → EOL an CAS;
+# Regression kp (alte Ansicht) und rg-Mammo (kein Gerüst → alte Ansicht); Notausgang ⋯ → Alte Ansicht (eigene Datei).
+L_KNIE_N = _l("knie2r", "Kniegelenk re. 2 Ebenen", "Röntgen", "kniegelenk_in_2_ebenen", "rechts")
+TESTDIKTAT_N = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
+SATZ_N = "Mäßige medial betonte Femoropatellararthrose rechts."
+
+
+def fall_n(state, work, hwnd=None):
+    ordner = work / "localappdata" / "RaKScribe"
+    ordner.mkdir(parents=True, exist_ok=True)
+
+    def datei(name, d):
+        tmp = ordner / (name + ".tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, ordner / name)
+
+    def bild(name):
+        try:
+            if hwnd:
+                screenshot(hwnd, OUT / name)
+        except Exception:
+            pass
+
+    def ph(name, warten=0.0):
+        if warten:
+            time.sleep(warten)
+        pathlib.Path(str(state) + ".trigger").write_text(name, encoding="utf-8")
+        return wait_json(state, name, 30)
+
+    def auftrag(nr, aid, liste, benutzer="rg"):
+        datei("cas_auftrag.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "benutzer": benutzer,
+                                   "bruecke_pid": os.getpid(), "zeit": time.time(), "zeit_text": "", "testbefund": False})
+        time.sleep(1.5)
+        datei(f"cas_leistungen_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "leistungen": liste,
+                                             "zeit": time.time()})
+        time.sleep(2.0)
+
+    def antwort(aid):
+        try:
+            return json.loads((ordner / f"cas_antwort_{aid}.json").read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+
+    n = {}
+    auftrag("20261215101", "nb1", [L_KNIE_N])
+    n["offen"] = ph("cas_status#nb1", 1.0)
+    bild("N_offen.png")
+    ph("chirp#" + TESTDIKTAT_N)
+    ph("sm_RECORD#nb1a")
+    n["pause"] = ph("sm_RECORD#nb1b", 2.0)          # Record während der Aufnahme = Pause → einarbeiten
+    n["eingearbeitet"] = ph("cas_status#nb1c", 2.0)
+    bild("N_eingearbeitet.png")
+    n["seite"] = ph("nb_leiste#seite_wechseln#1")
+    n["zurueck"] = ph("nb_leiste#rueckgaengig#1")
+    n["unauffaellig"] = ph("nb_leiste#unauffaellig#1")
+    n["eol"] = ph("cas_eol#nb1", 1.0)               # EOL in der Pause → vorgemerkt, Aufnahme zu, dann automatisch
+    n["nach_eol"] = ph("cas_status#nb1d", 3.0)
+    bild("N_bestaetigung.png")
+    n["antwort1"] = antwort("nb1")
+    txt = ordner / "cas_ergebnis_20261215101.txt"
+    n["ergebnis1"] = txt.read_text(encoding="utf-8") if txt.exists() else None
+    # Regression kp: alte Ansicht (Diktat | Befund), INS wie bisher
+    auftrag("20261215102", "nb2", [L_KNIE_N], benutzer="kp")
+    n["kp"] = ph("cas_status#nb2", 1.0)
+    bild("N_kp_alt.png")
+    ph("cas_abbrechen#nb2")
+    # Regression rg-Mammo: kein Gerüst → alte Ansicht (Mammo-Maske wie bisher)
+    auftrag("20261215103", "nb3", [L_MAMS, L_MAMMASONO])
+    n["mammo"] = ph("cas_status#nb3", 1.0)
+    bild("N_mammo_alt.png")
+    ph("cas_abbrechen#nb3")
+    # Notausgang: ⋯ → Alte Ansicht (Schalter in eigener Datei), nächster Fall alt, ☰ → wieder an
+    auftrag("20261215104", "nb4", [L_KNIE_N])
+    n["vor_alt"] = ph("cas_status#nb4", 1.0)
+    n["alt"] = ph("nb_alte_ansicht#1")
+    bild("N_alte_ansicht.png")
+    ph("cas_abbrechen#nb4")
+    auftrag("20261215105", "nb5", [L_KNIE_N])
+    n["naechster_alt"] = ph("cas_status#nb5", 1.0)
+    n["wieder_an"] = ph("nb_wieder_an#1")
+    ph("cas_abbrechen#nb5")
+    auftrag("20261215106", "nb6", [L_KNIE_N])
+    n["wieder_nb"] = ph("cas_status#nb6", 1.0)
+    ph("cas_abbrechen#nb6")
+    return n
+
+
 def menu_foto(zustand, hwnd):
     """☰-Menü der echten EXE öffnen (Mausklick), Bildschirmbereich fotografieren (O_menu_haekchen.png) und die hellen
     Pixel in der Häkchen-Spalte zählen (weiße Häkchen ≠ schwarz auf dunkel); danach ESC."""
@@ -962,7 +1051,7 @@ def fall_g():
 
 
 def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False, fake_audio=False, mit_fall_e=False,
-             sm_gesperrt=False, mit_fall_f=False, mit_fall_m=False, mit_fall_k=False):
+             sm_gesperrt=False, mit_fall_f=False, mit_fall_m=False, mit_fall_k=False, mit_fall_n=False):
     work = pathlib.Path(tempfile.mkdtemp(prefix=f"rks_{case}_"))
     shutil.copy(EXE, work / EXE.name)
     if old_prompt:
@@ -982,6 +1071,9 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
                KAISCRIBE_KOMPAKT="kp" if mit_fall_k else "aus", KAISCRIBE_SENF_ORDNER=str(work / "senf"))
     if mit_fall_k:
         env["RAKSCRIBE_SELFTEST_GEOMETRY"] = ""
+    # kaiscribe-nur-befund-exe-n1: Schalter/Ziel der Nur-Befund-Ansicht nie auf X: (eigene Dateien je Lauf)
+    env["KAISCRIBE_NUR_BEFUND_DATEI"] = str(work / "nur_befund.json")
+    env["KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"] = str(work / "nur_befund_ziel.json")
     p = subprocess.Popen([str(work / EXE.name)], cwd=work, env=env)
     try:
         hwnd, t_start = find_window(FENSTER, 90)
@@ -1016,6 +1108,7 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
         f = fall_f(state, work, hwnd) if mit_fall_f else None
         mm = fall_m(state, work, hwnd) if mit_fall_m else None
         kk = fall_k(state, work, hwnd) if mit_fall_k else None
+        nn = fall_n(state, work, hwnd) if mit_fall_n else None
         if e:
             try:
                 screenshot(hwnd, OUT / f"{case}_ende.png")
@@ -1027,7 +1120,7 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
                   neu.exists() and alt.exists() and neu.read_bytes() == alt.read_bytes(),
                   f"neu={neu.exists()} alt={alt.exists()}")
         return {"state": st, "after_f10": after, "fall_d": d, "sm_gesperrt": sm, "fall_e": e, "fall_f": f, "fall_m": mm,
-                "fall_k": kk,
+                "fall_k": kk, "fall_n": nn,
                 "screenshot": f"{case}.png",
                 "size": size, "t_start": round(t_start, 1)}
     finally:
@@ -1533,6 +1626,60 @@ ck("RH057: FROG eingebaut, KOALA nicht gekommen → IB Lab ✓ eingebaut (KOALA 
 ck("⋯ → Vollansicht wirkt sofort (Kopfzeile + Diktatfeld wieder da), ☰ → Kompaktansicht zurück",
    gk("voll", "an") is False and gk("voll", "kopfzeile_voll_sichtbar") is True and gk("voll", "diktat_links_sichtbar") is True
    and gk("zurueck_kompakt", "an") is True, f"{gk('voll')} / {gk('zurueck_kompakt', 'an')}")
+
+
+# N (kaiscribe-nur-befund-exe-n1): Nur-Befund-Ansicht rg – eigener Lauf mit Attrappen-Audio
+n_lauf = run_case("N_nur_befund", with_key=True, demo=False, send_f10=False, fake_audio=True, mit_fall_n=True)
+NN = (n_lauf or {}).get("fall_n") or {}
+
+
+def cn(name, ok_, detail=""):
+    check("N_nur_befund", name, ok_, detail)
+
+
+def gn(phase, feld=None, default=None):
+    z = (NN.get(phase) or {}).get("nur_befund") or {}
+    return z if feld is None else z.get(feld, default)
+
+
+def tn(phase):
+    return str((NN.get(phase) or {}).get("result_voll") or "")
+
+
+o = gn("offen")
+cn("rg + Knie → Nur-Befund-Ansicht: Diktatfenster aus, Leiste links + Aufnahme-Knopf über dem Befund sichtbar",
+   o.get("aktiv") is True and o.get("diktat_links_sichtbar") is False and o.get("leiste_sichtbar") is True
+   and o.get("kopf_sichtbar") is True and "Aufnahme" in str(o.get("aufnahme_knopf")), json.dumps(o, ensure_ascii=False)[:500])
+cn("Gerüst beim Öffnen sichtbar (Titel, Normaltext, Ergebnis)", tn("offen").startswith("## Kniegelenk rechts")
+   and "## Ergebnis" in tn("offen"), tn("offen")[:300])
+cn("Leiste: ✓ ≡ ⊘ S ⇄ ↶ ⏎ (+ ⋯)", sorted(o.get("leiste") or []) == sorted(
+   ["unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "seite_wechseln", "rueckgaengig", "fertig"]),
+   str(o.get("leiste")))
+te = tn("eingearbeitet")
+cn("Pause → Testdiktat ohne INS eingearbeitet: wörtlich in Beschreibung UND Ergebnis",
+   SATZ_N in te.split("## Ergebnis")[0] and SATZ_N in te.split("## Ergebnis")[-1] and gn("eingearbeitet", "ereignisse") == 1,
+   te)
+cn("Statuszeile über dem Befund (Pause – alles eingearbeitet)", "Pause" in str(gn("eingearbeitet", "status"))
+   or "fertig" in str(gn("eingearbeitet", "status")), str(gn("eingearbeitet", "status")))
+cn("Leiste ⇄: Seite überall links", "Kniegelenk links" in tn("seite") and "Femoropatellararthrose links" in tn("seite"),
+   tn("seite")[:300])
+cn("Leiste ↶: wieder rechts", tn("zurueck") == te, tn("zurueck")[:300])
+cn("Leiste ✓: Rest unauffällig, Testdiktat bleibt", SATZ_N in tn("unauffaellig") and gn("unauffaellig", "rot") == 0)
+a1 = NN.get("antwort1") or {}
+cn("EOL in der Pause → Aufnahme zu, alles eingearbeitet, an CAS (Ziel Vidierliste)", a1.get("status") == "fertig"
+   and a1.get("ziel") == "vidierliste" and SATZ_N in str(NN.get("ergebnis1")), json.dumps(a1, ensure_ascii=False)[:400])
+cn("kp → alte Ansicht (Diktat | Befund), keine Nur-Befund-Sitzung", gn("kp", "aktiv") is False
+   and gn("kp", "diktat_links_sichtbar") is True, json.dumps(gn("kp"), ensure_ascii=False)[:300])
+cn("rg + Mammo → alte Ansicht (kein Gerüst)", gn("mammo", "aktiv") is False and gn("mammo", "ansicht") is False,
+   json.dumps(gn("mammo"), ensure_ascii=False)[:300])
+cn("Notausgang ⋯ → Alte Ansicht: sofort Diktat | Befund, Befund bleibt, Schalter rg=aus",
+   gn("vor_alt", "aktiv") is True and gn("alt", "aktiv") is False and gn("alt", "diktat_links_sichtbar") is True
+   and (gn("alt", "schalter") or {}).get("rg") == "aus" and tn("alt").startswith("## Kniegelenk"),
+   json.dumps(gn("alt"), ensure_ascii=False)[:400])
+cn("nächster Fall alt; ☰ → Nur-Befund-Ansicht wieder an → übernächster Fall wieder Nur Befund",
+   gn("naechster_alt", "aktiv") is False and (gn("wieder_an", "schalter") or {}).get("rg") == "an"
+   and gn("wieder_nb", "aktiv") is True, f"{gn('naechster_alt', 'aktiv')} / {gn('wieder_an', 'schalter')} / "
+                                         f"{gn('wieder_nb', 'aktiv')}")
 
 
 # H (v3.13.0): Selbsttest endet von selbst (RAKSCRIBE_SELFTEST_ENDE) — für den Ordi-Probelauf am Büro-PC

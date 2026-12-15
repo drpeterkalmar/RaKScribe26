@@ -13,7 +13,7 @@ import hashlib
 import json
 import os
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import senf_anzeige as _senf
 
@@ -94,6 +94,13 @@ class Config:
     # ({"befunder": {"kp": "transcribe1", "rg": "chirp"}}), alle 30 s neu gelesen; fehlt sie → chirp. „aus“ = immer chirp.
     # Eine Gast-Kopie an 451898 kann auf eine eigene Datei zeigen (Abnahme: Ort/Token gestört), ohne die Ordi anzufassen.
     stt_datei: str = "X:\\KaiScribe\\Daten\\spracherkennung.json"
+    # kaiscribe-nur-befund-exe-n1 (Georg 15.12.2026): Nur-Befund-Ansicht wie die Übung „Heute live“ für diese Kürzel
+    # (None = Standard aus nur_befund_regeln.json „kuerzel_standard“ = rg; „aus“ = niemand). Notausgang je Arzt zentral:
+    # NUR_BEFUND_DATEI ({"rg": "aus"} = alte Ansicht, gelesen beim Fall-Öffnen), Ziel Vidierliste/Schreibraum je Arzt:
+    # NUR_BEFUND_ZIEL_DATEI (immer die letzte Einstellung, Georg 12.12.).
+    nur_befund: Optional[str] = None
+    nur_befund_datei: str = "X:\\KaiScribe\\Daten\\nur_befund.json"
+    nur_befund_ziel_datei: str = "X:\\KaiScribe\\Daten\\nur_befund_ziel.json"
     # kaiscribe-autostart-ueberall-n1 (Georg 02.12.2026): Lebenszeichen des SM-Wächters je PC/Benutzer (jede Minute
     # <HOST>-<benutzer>.json) + Anmeldung des Starters – liest der Morgen-Check. WAECHTER_ORDNER = aus → nichts schreiben.
     waechter_ordner: str = "X:\\KaiScribe\\Daten\\waechter"
@@ -210,6 +217,10 @@ def load_config(path):
     cfg.lektor_datei = (sek.get("LEKTOR_DATEI", "") or cfg.lektor_datei).strip().strip('"')
     cfg.stt_datei = (sek.get("STT_DATEI", "") or cfg.stt_datei).strip().strip('"')
     cfg.waechter_ordner = (sek.get("WAECHTER_ORDNER", "") or cfg.waechter_ordner).strip().strip('"')
+    if "NUR_BEFUND" in sek:              # kaiscribe-nur-befund-exe-n1: rg | rg, kp | aus
+        cfg.nur_befund = str(sek.get("NUR_BEFUND", "") or "").strip() or None
+    cfg.nur_befund_datei = (sek.get("NUR_BEFUND_DATEI", "") or cfg.nur_befund_datei).strip().strip('"')
+    cfg.nur_befund_ziel_datei = (sek.get("NUR_BEFUND_ZIEL_DATEI", "") or cfg.nur_befund_ziel_datei).strip().strip('"')
     cfg.sm_uebernehmen_taste = (sek.get("SM_UEBERNEHMEN_TASTE", "") or cfg.sm_uebernehmen_taste).strip().lower()
     r = (sek.get("SM_SENF_RAHMEN", "") or cfg.sm_senf_rahmen).strip().lower()
     cfg.sm_senf_rahmen = r if r in ("strich", "minus") else "strich"

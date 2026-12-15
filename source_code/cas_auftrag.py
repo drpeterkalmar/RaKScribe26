@@ -321,7 +321,7 @@ class Kanal:
         liste = d.get("bausteine")
         return [b for b in liste if isinstance(b, dict)] if isinstance(liste, list) else []
 
-    def ergebnis_schreiben(self, a, text, pcm_bytes=None, rate=16000, test=False, nachvollzug=None):
+    def ergebnis_schreiben(self, a, text, pcm_bytes=None, rate=16000, test=False, nachvollzug=None, extra=None):
         """EOL: Befund (+ Aufnahme) ablegen, DANACH „fertig“ melden — die Brücke liest nie eine halbe Datei.
         v3.18.4: nachvollzug = Block aus nachvollzug() (oder None = ohne, z. B. Testbefund)."""
         os.makedirs(self.ordner, exist_ok=True)
@@ -333,8 +333,11 @@ class Kanal:
             wav = os.path.join(self.ordner, f"cas_ergebnis_{a.nr}.wav")
             with open(wav, "wb") as f:
                 f.write(wav_aus_pcm(pcm_bytes, rate))
+        # kaiscribe-nur-befund-exe-n1: extra = {"ziel": "vidierliste"|"schreibraum", "notizen": [...]} (Nur Befund) –
+        # ältere Brücken übergehen unbekannte Felder
         self.antworten(a, "fertig", text_datei=txt, wav_datei=wav, zeichen=len(text), test=bool(test),
-                       nachvollzug=nachvollzug or None)
+                       nachvollzug=nachvollzug or None,
+                       **{k: v for k, v in (extra or {}).items() if k not in ("text_datei", "wav_datei", "status")})
         return txt, wav
 
 
