@@ -1,5 +1,7 @@
 # kaiscribe-sm-becken-n1-einspielen – KaiScribe 3.35.28 + ris-mods (Abholer 1.3.27, opus_senf) einspielen und abnehmen
 
+**Stand 15.12. 22:36 (kaiscribe-kompakt-lws-becken-n1):** Auf X: läuft jetzt **3.35.30** (sha 7dcea36b6584, enthält 3.35.29 und 3.35.28; Freigabe-Beleg `docs/freigabe/3.35.30.md` grün, Windows-UI-Test 159/159). Die EXE also NICHT noch einmal tauschen (nie zurück auf 3.35.28/29) – nur ris-mods auf die VM, Wächter-Belege und Abnahme. Rückweg EXE: `vm_tausch.py zurueck` = 3.35.29.
+
 **Stand 15.12. 20:47:** main ist inzwischen **3.35.29** (14c3798, enthält 3.35.28 + Standardbefunde/Schreibraum). Zuerst prüfen,
 ob 3.35.29 schon eingespielt ist (anderer Folgeauftrag); sonst die aktuelle main-Version einspielen, nicht 3.35.28 allein.
 
