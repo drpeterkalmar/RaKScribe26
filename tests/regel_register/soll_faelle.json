@@ -2841,6 +2841,90 @@
    ],
    "kuerzel": "rg",
    "soll": "## Defileeaufnahmen der Patella in 30°, 60° und 90°\n\n## Befund\nAnatomisch normale Form von Patella und Femurkondylen bei regelrechter Stellung der Patella. Knochenstruktur und Mineralgehalt sind regelrecht. Glatte und scharf berandete, normal breite Kortikalis ohne pathologische Konturunterbrechung. Glatte und scharfe Abgrenzbarkeit der Patellarückfläche und der femoralen Gelenkfläche bei normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffälliger Weichteilmantel.\n\n## Ergebnis\nUnauffällige Darstellung der Patella und des Femoropatellargelenkes."
+  },
+  {
+   "id": "STB-US-SONOGRAFIE_HALSWEICHTEILE",
+   "herkunft": "Georg Rücklauf Standardbefunde Ultraschall 15.12.2026 (Ultraschall Z3 (Sonographie der Halsweichteile))",
+   "regeln": [
+    "georg-standardbefunde-roentgen-1512"
+   ],
+   "leistungen": [
+    {
+     "kurz": "ushals",
+     "text": "Sonographie der Halsweichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_halsweichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Sonographie der Halsweichteile\n\n## Befund\nDie Glandula parotis und Glandula submandibularis mit homogener Echotextur. Kein Nachweis von Duktektasien. Unauffällige Darstellung des Mundbodens.\nEntlang des jugulären Gefäßnervenstranges beidseits zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. Kein Hinweis auf pathologisch vergrößerte oder suspekt konfigurierte Lymphknoten.\nSymmetrische Darstellung der übrigen Halsweichteile, kein Nachweis pathologischer Raumforderungen.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "STB-US-SONOGRAFIE_ABDOMEN_WEIBLICH",
+   "herkunft": "Georg Rücklauf Standardbefunde Ultraschall 15.12.2026 (Ultraschall Z5 (Sonografie Abdomen (weiblich)))",
+   "regeln": [
+    "georg-standardbefunde-roentgen-1512"
+   ],
+   "leistungen": [
+    {
+     "kurz": "usabdf",
+     "text": "Sonografie Abdomen (weiblich)",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_weiblich",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Sonografie Abdomen (weiblich)\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "STB-US-SONOGRAFIE_ABDOMEN_MAENNLICH",
+   "herkunft": "Georg Rücklauf Standardbefunde Ultraschall 15.12.2026 (Ultraschall Z7 (Sonografie Abdomen (männlich)))",
+   "regeln": [
+    "georg-standardbefunde-roentgen-1512"
+   ],
+   "leistungen": [
+    {
+     "kurz": "usabdm",
+     "text": "Sonografie Abdomen (männlich)",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_maennlich",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Sonografie Abdomen (männlich)\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "STB-US-SONOGRAFIE_ABDOMEN_KOMPLETT",
+   "herkunft": "Georg Rücklauf Standardbefunde Ultraschall 15.12.2026 (Ultraschall Z10 (Sonografie Abdomen (Komplett)))",
+   "regeln": [
+    "georg-standardbefunde-roentgen-1512"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sabo",
+     "text": "Sonografie Abdomen (Komplett)",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Sonografie Abdomen (Komplett)\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund."
   }
  ]
 }

@@ -11,8 +11,10 @@ sys.path.insert(0, os.path.join(REPO, "tools", "uebung"))
 import befund_kette as BK  # noqa: E402
 import soll_faelle as SF  # noqa: E402
 
-plan = json.load(open(os.path.join(HIER, "plan.json"), encoding="utf-8"))
-rows = json.load(open(os.path.join(HIER, "roentgen.json"), encoding="utf-8"))
+SONO = "--sono" in sys.argv
+plan = json.load(open(os.path.join(HIER, "plan_sono.json" if SONO else "plan.json"), encoding="utf-8"))
+rows = (json.load(open(os.path.join(HIER, "alle_2031.json"), encoding="utf-8"))["Ultraschall"] if SONO
+        else json.load(open(os.path.join(HIER, "roentgen.json"), encoding="utf-8")))
 kopf = rows[0]
 kz = {}
 for r in rows[1:]:
@@ -24,13 +26,15 @@ f = BK.fassung(os.path.join(REPO, "source_code"))
 faelle, rot = [], []
 for p in plan["aenderungen"]:
     key, neu = p["vorlage"], p["neu"]
+    if key.startswith("mammasonographie"):     # Mammo: kein Normalgerüst beim Öffnen (Regel-Register), Maske/Kompakt-Weg
+        continue
     titel, rest = neu["body"].split("\n\n", 1)
     soll = "## %s\n\n## Befund\n%s\n\n## Ergebnis\n%s" % (titel, rest.replace("\n\n", "\n"), neu["ergebnis"])
     ku = (kz.get(key) or [None])[0]
-    fall = {"id": "STB-RO-" + key.upper().replace("Ü", "UE").replace("Ä", "AE").replace("Ö", "OE").replace("ß", "SS")[:40],
-            "herkunft": "Georg Rücklauf Standardbefunde Röntgen 15.12.2026 (%s)" % p["quelle"],
+    fall = {"id": ("STB-US-" if SONO else "STB-RO-") + key.upper().replace("Ü", "UE").replace("Ä", "AE").replace("Ö", "OE").replace("ß", "SS")[:40],
+            "herkunft": "Georg Rücklauf Standardbefunde %s 15.12.2026" % ("Ultraschall" if SONO else "Röntgen") + " (%s)" % p["quelle"],
             "regeln": [REGEL],
-            "leistungen": [{"kurz": ku or key[:8], "text": neu["display_name"], "appc": "", "modalitaet": "Röntgen", "seite": None,
+            "leistungen": [{"kurz": ku or key[:8], "text": neu["display_name"], "appc": "", "modalitaet": "Sono" if SONO else "Röntgen", "seite": None,
                             "vorlage": key, "ohne_vorlage": False, "bekannt": True}],
             "kuerzel": "rg", "soll": soll}
     ist = SF.exe_ist(f, fall)

@@ -411,7 +411,7 @@
   },
   "sonografie_abdomen_komplett": {
     "display_name": "Sonografie Abdomen (Komplett)",
-    "body": "Sonografie Abdomen (Komplett)\n\nLeber: Normal groß, glatt begrenzt, homogenes Parenchymecho. Keine fokalen Läsionen, kein Anhalt für Steatosis hepatis.\nGallenblase/Gallenwege: Gallenblase normal groß, wandglatt, steinfrei. Intra- und extrahepatische Gallenwege nicht erweitert. Ductus choledochus normkalibrig.\nPankreas: Soweit einsehbar regelrecht konfiguriert, Parenchym unauffällig. Keine umschriebenen Raumforderungen. Ductus pancreaticus nicht erweitert.\nMilz: Orthotop, normal groß, homogenes Binnen-Echo.\nNieren: Beidseits regelrecht nach Lage, Form und Größe. Zentrales Reflexband ungestört, kein Aufstau, keine Konkremente. Parenchym-Pyelon-Index im Normbereich.\nGefäße: Aorta abdominalis und Vena cava inferior normkalibrig.\nBlase/Raum: Harnblase gut gefüllt, wandglatt. Kein Nachweis freier intraabdominaler Flüssigkeit (Aszites). Keine pathologisch vergrößerten Lymphknoten.",
+    "body": "Sonografie Abdomen (Komplett)\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.",
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_schilddrüse": {
@@ -441,12 +441,12 @@
   },
   "sonografie_abdomen_weiblich": {
     "display_name": "Sonografie Abdomen (weiblich)",
-    "body": "Sonografie Abdomen (weiblich)\n\nLeber: Normal groß, glatt begrenzt, homogenes Parenchymecho. Keine fokalen Läsionen, kein Anhalt für Steatosis hepatis.\nGallenblase/Gallenwege: Gallenblase normal groß, wandglatt, steinfrei. Intra- und extrahepatische Gallenwege nicht erweitert. Ductus choledochus normkalibrig.\nPankreas: Soweit einsehbar regelrecht konfiguriert, Parenchym unauffällig. Keine umschriebenen Raumforderungen. Ductus pancreaticus nicht erweitert.\nMilz: Orthotop, normal groß, homogenes Binnen-Echo.\nNieren: Beidseits regelrecht nach Lage, Form und Größe. Zentrales Reflexband ungestört, kein Aufstau, keine Konkremente. Parenchym-Pyelon-Index im Normbereich.\nGefäße: Aorta abdominalis und Vena cava inferior normkalibrig.\nBlase/Raum: Harnblase gut gefüllt, wandglatt. Kein Nachweis freier intraabdominaler Flüssigkeit (Aszites). Keine pathologisch vergrößerten Lymphknoten. Der Uterus von normaler Form, Größe und Struktur.",
+    "body": "Sonografie Abdomen (weiblich)\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.",
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_abdomen_maennlich": {
     "display_name": "Sonografie Abdomen (männlich)",
-    "body": "Sonografie Abdomen (männlich)\n\nLeber: Normal groß, glatt begrenzt, homogenes Parenchymecho. Keine fokalen Läsionen, kein Anhalt für Steatosis hepatis.\nGallenblase/Gallenwege: Gallenblase normal groß, wandglatt, steinfrei. Intra- und extrahepatische Gallenwege nicht erweitert. Ductus choledochus normkalibrig.\nPankreas: Soweit einsehbar regelrecht konfiguriert, Parenchym unauffällig. Keine umschriebenen Raumforderungen. Ductus pancreaticus nicht erweitert.\nMilz: Orthotop, normal groß, homogenes Binnen-Echo.\nNieren: Beidseits regelrecht nach Lage, Form und Größe. Zentrales Reflexband ungestört, kein Aufstau, keine Konkremente. Parenchym-Pyelon-Index im Normbereich.\nGefäße: Aorta abdominalis und Vena cava inferior normkalibrig.\nBlase/Raum: Harnblase gut gefüllt, wandglatt. Kein Nachweis freier intraabdominaler Flüssigkeit (Aszites). Keine pathologisch vergrößerten Lymphknoten.",
+    "body": "Sonografie Abdomen (männlich)\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.",
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_halsgefaesse": {
@@ -535,8 +535,8 @@
   },
   "sonografie_halsweichteile": {
     "display_name": "Sonographie der Halsweichteile",
-    "body": "Sonographie der Halsweichteile\n\nUnauffällige Darstellung der normgroßen, ovalär konfigurierten cervicalen Lymphknoten. Die Glandula parotis und Glandula submandibularis mit homogener Echotextur. Kein Nachweis von Duktektasien. Unauffällige Darstellung des Mundbodens.\nDie Glandula parotis und die Glandula submandibularis beidseits stellen sich von homogener Echostruktur und normaler Größe dar, ohne Hinweis auf Duktektasien oder abgrenzbare Raumforderungen. Der Mundboden ist unauffällig.\nEntlang des jugulären Gefäßnervenstranges beidseits zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. Kein Hinweis auf pathologisch vergrößerte oder suspekt konfigurierte Lymphknoten.\nSymmetrische Darstellung der übrigen Halsweichteile, kein Nachweis pathologischer Raumforderungen.",
-    "ergebnis": "Regelrechte Darstellung der Halsweichteile."
+    "body": "Sonographie der Halsweichteile\n\nDie Glandula parotis und Glandula submandibularis mit homogener Echotextur. Kein Nachweis von Duktektasien. Unauffällige Darstellung des Mundbodens.\nEntlang des jugulären Gefäßnervenstranges beidseits zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. Kein Hinweis auf pathologisch vergrößerte oder suspekt konfigurierte Lymphknoten.\nSymmetrische Darstellung der übrigen Halsweichteile, kein Nachweis pathologischer Raumforderungen.",
+    "ergebnis": "Unauffälliger Befund."
   },
   "mammographie_beidseits": {
     "display_name": "Mammographie beidseits",
@@ -619,7 +619,7 @@
   },
   "mammasonographie_beidseits": {
     "display_name": "Mammasonographie beidseits",
-    "body": "Mammasonographie beidseits\n\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider oder zystischer Läsionen oder Architekturstörungen. Subcutis und Cutis beidseits unauffällig. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten.",
+    "body": "Mammasonographie beidseits\n\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider oder zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten.",
     "ergebnis": "Unauffälliger Befund. BI-RADS 1 beidseits."
   },
   "allgemein": {

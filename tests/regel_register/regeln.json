@@ -3337,8 +3337,8 @@
   },
   {
    "id": "georg-standardbefunde-roentgen-1512",
-   "titel": "Röntgen-Standardbefunde nach Georgs Korrektur (Sheet Standardbefunde, Blatt Röntgen, 15.12.2026): 17 Vorlagen mit Georgs Normaltext/Ergebnis wörtlich (OPG, NNH, Hand, Handgelenk, Ellbogen, Unterarm, Clavicula, Oberarm, Karpaltunnel, Naviculareserie, Schultergelenke unter Belastung, Sternum, ISG, Oberschenkel, Becken mit beidseitiger Hüftprothese, Femurkopf-Konturaufnahmen, Defilee Patella); Titel/Schlüssel unverändert; „ordnungsgemäß“ gilt im Widerspruchs-Merkmal Mineral/Struktur als Normalwort",
-   "quelle": "Georg 15.12.2026 ~19:00 („Ich hab die Standardbefunde Röntgen mal korrigiert. Du kannst diese gleich einarbeiten.“) + 19:1x („nur bei den Auffälligen ändern … Korrekturen im Freitextfeld“), standardbefunde-roentgen-ruecklauf-n1",
+   "titel": "Röntgen-Standardbefunde nach Georgs Korrektur (Sheet Standardbefunde, Blatt Röntgen, 15.12.2026): 17 Vorlagen mit Georgs Normaltext/Ergebnis wörtlich (OPG, NNH, Hand, Handgelenk, Ellbogen, Unterarm, Clavicula, Oberarm, Karpaltunnel, Naviculareserie, Schultergelenke unter Belastung, Sternum, ISG, Oberschenkel, Becken mit beidseitiger Hüftprothese, Femurkopf-Konturaufnahmen, Defilee Patella); Titel/Schlüssel unverändert; „ordnungsgemäß“ gilt im Widerspruchs-Merkmal Mineral/Struktur als Normalwort; Nachtrag 2 (Georg 20:29 „Alle Standardbefunde fertig“): Ultraschall Halsweichteile, Mammasonographie beidseits (Maske/Kompakt, ohne Gerüst), Abdomen weiblich/männlich/komplett mit Georgs Text",
+   "quelle": "Georg 15.12.2026 ~19:00 („Ich hab die Standardbefunde Röntgen mal korrigiert. Du kannst diese gleich einarbeiten.“) + 19:1x („nur bei den Auffälligen ändern … Korrekturen im Freitextfeld“), standardbefunde-roentgen-ruecklauf-n1; Georg 15.12.2026 20:29 Gruppe Homepage („Super. Alle standardbefunde. sind fertig. Bitte einbauen …“)",
    "datum": "2026-12-15",
    "status": "ergänzt",
    "pruefwort": {
@@ -3347,7 +3347,8 @@
     ],
     "templates.json": [
      "Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna.",
-     "Regelrechter Befund des Ellbogens."
+     "Regelrechter Befund des Ellbogens.",
+     "Kein Hinweis auf pathologisch vergrößerte oder suspekt konfigurierte Lymphknoten."
     ]
    }
   }
