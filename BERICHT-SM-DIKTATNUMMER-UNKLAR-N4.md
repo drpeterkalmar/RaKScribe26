@@ -60,3 +60,20 @@ Allgemeine Zeilen wie Titel oder „unauffällig“ zählen dabei nie, damit nie
 35 neue Tests sind grün. Mit dem Fix wären es heute bei kp 2-mal „unklar“ gewesen, also im Ziel.
 Die zwei restlichen Fälle (sehr kurzer Text) bleiben bewusst „unklar“.
 Eingespielt wird heute Abend nach den anderen KaiScribe-Updates, die Kontrolle folgt am nächsten Werktag-Vormittag.
+
+## Nachtrag Einspielen (Di 15.12.2026, 23:55, Job `sm-diktatnummer-unklar-n4-einspielen`)
+- **Kein Tausch nötig.** Auf X: liegt schon **3.35.30** (getauscht 22:35 durch `kaiscribe-kompakt-lws-becken-n1`; Release
+  `KaiScribe.exe` = `rakscribe26.exe` 57 368 810 B, SHA256 `7dcea36b…51fc4a`). Main 6638c99 und Code 4917f2c (3.35.25) sind Vorfahren
+  des aktuellen main → 3.35.30 enthält den n4-Fix. `tests/offline/test_sm_fortsetzung_n4.py` auf dem aktuellen Stand: ALLE GRÜN.
+- Freigabe: `docs/freigabe/3.35.30.md` GRÜN (Soll 82/82, Browser 76/76, VM-Gate grün) deckt die laufende EXE. Ein eigener Beleg 3.35.25
+  entfällt, da diese Version nie getauscht wird. Release 3.35.25 bleibt Vorabversion, „Latest“ ist 3.35.30. Übung zeigt schon 3.35.30.
+- Nicht belegt: Wächter-Startzeile `3.35.30/3.35.25 gestartet` je PC und die CAS-Abnahme 451898 (kp/rg) – laut Vorgängerberichten holen die
+  PCs die EXE beim nächsten CAS-Start, Abnahme am ersten kp-Fall. Die Live-Kontrolle prüft das ohnehin lesend.
+- Eingereiht: `sm-diktatnummer-unklar-n4-kontrolle`, nur lesen, **Mi 16.12. 11:30**. Kanban #699 Notiz gesetzt, nicht geschlossen.
+
+## Abschluss
+Die Diktatnummer-Verbesserung ist bereits live: Sie steckt in KaiScribe 3.35.30, die seit 22:35 auf dem Server liegt.
+Ein weiterer Tausch war nicht nötig, darum gab es heute Abend keine Unterbrechung.
+Die Tests dazu sind grün.
+Die Arzt-PCs holen die Version beim nächsten Start.
+Morgen um 11:30 zählt eine reine Lese-Kontrolle nach, wie oft „Diktatnummer unklar“ noch vorkommt (Ziel: höchstens 2 je Kürzel).
