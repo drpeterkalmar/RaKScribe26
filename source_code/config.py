@@ -104,6 +104,10 @@ class Config:
     nur_befund: Optional[str] = None
     nur_befund_datei: str = "X:\\KaiScribe\\Daten\\nur_befund.json"
     nur_befund_ziel_datei: str = "X:\\KaiScribe\\Daten\\nur_befund_ziel.json"
+    # kaiscribe-schreibraum-umschalter-n1 (Georg 15.12.2026): Umschalter „→ Vidierliste / → Schreibraum“ nur sichtbar und
+    # wirksam, wenn die Brücke/der Roboter ihn kann (ris-mods 2.5.46+). SCHREIBRAUM = an | aus (Standard aus: kein Knopf,
+    # „zur Korrektur“ wirkungslos, Ziel immer Vidierliste – wie vor dem Umschalter).
+    schreibraum: str = "aus"
     # kaiscribe-autostart-ueberall-n1 (Georg 02.12.2026): Lebenszeichen des SM-Wächters je PC/Benutzer (jede Minute
     # <HOST>-<benutzer>.json) + Anmeldung des Starters – liest der Morgen-Check. WAECHTER_ORDNER = aus → nichts schreiben.
     waechter_ordner: str = "X:\\KaiScribe\\Daten\\waechter"
@@ -272,6 +276,8 @@ def load_config(path):
         cfg.nur_befund = str(sek.get("NUR_BEFUND", "") or "").strip() or None
     cfg.nur_befund_datei = (sek.get("NUR_BEFUND_DATEI", "") or cfg.nur_befund_datei).strip().strip('"')
     cfg.nur_befund_ziel_datei = (sek.get("NUR_BEFUND_ZIEL_DATEI", "") or cfg.nur_befund_ziel_datei).strip().strip('"')
+    r = str(sek.get("SCHREIBRAUM", "") or cfg.schreibraum).strip().lower()
+    cfg.schreibraum = "an" if r in ("an", "ja", "1", "ein", "true") else "aus"
     cfg.sm_uebernehmen_taste = (sek.get("SM_UEBERNEHMEN_TASTE", "") or cfg.sm_uebernehmen_taste).strip().lower()
     r = (sek.get("SM_SENF_RAHMEN", "") or cfg.sm_senf_rahmen).strip().lower()
     cfg.sm_senf_rahmen = r if r in ("strich", "minus") else "strich"

@@ -5248,6 +5248,13 @@ class RaKScribeApp(ctk.CTk):
             log_exception("[NURBEFUND] Schalter")
             return False
 
+    def _nb_schreibraum_an(self):
+        """kaiscribe-schreibraum-umschalter-n1: config.ini SCHREIBRAUM = an → Umschalter sichtbar/wirksam (Brücke 2.5.46+).
+        Aus (Standard): kein Knopf, „zur Korrektur“ wirkungslos, Ziel immer Vidierliste."""
+        if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_SCHREIBRAUM") is not None:
+            return os.environ.get("KAISCRIBE_SCHREIBRAUM", "").strip().lower() == "an"   # nur UI-Test
+        return str(getattr(CFG, "schreibraum", "aus") or "aus").strip().lower() == "an"
+
     def _nb_ziel_datei(self):
         if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"):
             return os.environ["KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"]   # UI-Test/Abnahme: nie die Einstellung der Ärzte
@@ -5276,6 +5283,7 @@ class RaKScribeApp(ctk.CTk):
                 "sitzung": s is not None, "aktiv": self._nb_aktiv(), "diktat_links_sichtbar": links,
                 "leiste_sichtbar": sichtbar("nb_leiste"), "kopf_sichtbar": sichtbar("nb_kopf"),
                 "aufnahme_knopf": knopf, "status": status, "ziel": getattr(s, "ziel", None),
+                "schreibraum": self._nb_schreibraum_an(), "ziel_knopf_sichtbar": sichtbar("nb_ziel_btn"),
                 "ereignisse": len(getattr(s, "ereignisse", []) or []), "eol_vorgemerkt": bool(s is not None and s.eol.vorgemerkt),
                 "rot": len(getattr(st, "rot", []) or []), "notizen": list(getattr(st, "notizen", []) or []),
                 "leiste": sorted((getattr(self, "nb_knoepfe", {}) or {}).keys()),
@@ -5300,7 +5308,8 @@ class RaKScribeApp(ctk.CTk):
         self.nb_diktat_btn.pack(side="right", padx=(6, 6))
         self.nb_ziel_btn = ctk.CTkButton(self.nb_kopf, text=_nbf.ZIEL_NAME[_nbf.ZIEL_VIDIERLISTE], width=130,
                                          command=self._nb_ziel_umschalten, **kopf_kw)
-        self.nb_ziel_btn.pack(side="right", padx=(6, 0))
+        if self._nb_schreibraum_an():
+            self.nb_ziel_btn.pack(side="right", padx=(6, 0))
         _Tipp(self.nb_ziel_btn, "Ziel dieses Befunds: Vidierliste oder Schreibraum\nbleibt als Ihre Einstellung gemerkt "
                                 "(alle PCs)\nSprache: „Zur Korrektur“ / „Direkt vidieren“")
         self.nb_notiz_label = ctk.CTkLabel(rc, text="", font=(UI_FONT, 12, "bold"), text_color=WARN_AMBER, anchor="w",
@@ -5468,7 +5477,8 @@ class RaKScribeApp(ctk.CTk):
             ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
             vb = a.vorbefund() if hasattr(a, "vorbefund") else None
             s = _nbs.Sitzung(g.intern, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(), ibl_saetze,
-                             ziel=_nbf.ziel_lesen(self._nb_ziel_datei(), kz), senf=self._nb_senf(), vorbefund=vb,
+                             ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
+                                   else _nbf.ZIEL_VIDIERLISTE), senf=self._nb_senf(), vorbefund=vb,
                              leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr)
             st = s.start()
         except Exception:
@@ -5529,7 +5539,10 @@ class RaKScribeApp(ctk.CTk):
         self._cas_hinweise_zeigen(list(st.hinweise or []))
         if s is not None:
             neu = s.ziel_aus_stand(st)
-            if neu:
+            if neu and not self._nb_schreibraum_an():
+                s.ziel = s.ziel_start = _nbf.ZIEL_VIDIERLISTE   # Umschalter aus: Sprachbefehl wirkungslos
+                log(f"[NURBEFUND] Ziel {neu} (Sprache) ignoriert – SCHREIBRAUM aus, bleibt Vidierliste")
+            elif neu:
                 self._nb_ziel_merken(neu, "Sprache")
             if s.fertig_neu(st):
                 log("[NURBEFUND] „Fertig“ diktiert – EOL vorgemerkt")
@@ -5753,8 +5766,9 @@ class RaKScribeApp(ctk.CTk):
         if s is None:
             return None
         notizen = list(getattr(s.stand, "notizen", None) or []) if s.stand is not None else []
-        log(f"[NURBEFUND] EOL: Ziel {s.ziel}" + (f", {len(notizen)} Notiz(en)" if notizen else ""))
-        return {"ziel": s.ziel, "notizen": notizen, "nur_befund": True}
+        ziel = s.ziel if self._nb_schreibraum_an() else _nbf.ZIEL_VIDIERLISTE
+        log(f"[NURBEFUND] EOL: Ziel {ziel}" + (f", {len(notizen)} Notiz(en)" if notizen else ""))
+        return {"ziel": ziel, "notizen": notizen, "nur_befund": True}
 
     # ── Ziel, Menü, Rückgängig ──
     def _nb_ziel_merken(self, ziel, wodurch):
@@ -5771,7 +5785,7 @@ class RaKScribeApp(ctk.CTk):
 
     def _nb_ziel_umschalten(self):
         s = self._nb
-        if s is None:
+        if s is None or not self._nb_schreibraum_an():
             return
         self._nb_ziel_merken(s.ziel_umschalten(), "Knopf")
 

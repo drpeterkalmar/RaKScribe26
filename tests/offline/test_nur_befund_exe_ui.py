@@ -54,6 +54,7 @@ mod.CFG.geruest_aus = []
 mod.CFG.nur_befund = None
 mod.CFG.nur_befund_datei = SCHALTER
 mod.CFG.nur_befund_ziel_datei = ZIEL
+mod.CFG.schreibraum = "an"   # kaiscribe-schreibraum-umschalter-n1: Umschalter an (Teil 6b prüft „aus“)
 mod.CFG.team_ordner = tempfile.mkdtemp(prefix="rks_nb_team_")
 mod.CFG.lauf_ordner = os.path.join(tempfile.mkdtemp(prefix="rks_nb_laeufe_"), "laeufe")
 mod.CFG.senf_ordner = tempfile.mkdtemp(prefix="rks_nb_senf_")
@@ -282,6 +283,31 @@ app._nb_ziel_umschalten()
 check("6: Umschalter → Vidierliste, gemerkt", json.load(open(ZIEL, encoding="utf-8"))["rg"]["ziel"] == "vidierliste")
 app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
+
+# ─────────────── 6b. SCHREIBRAUM aus (Standard, Brücke kann es nicht): kein Knopf, Sprache wirkungslos ───────────────
+mod.CFG.schreibraum = "aus"
+with open(ZIEL, "w", encoding="utf-8") as f:
+    json.dump({"rg": {"ziel": "schreibraum"}}, f)
+app = neue_app()
+oeffnen(app, "20261215016", "n16", KNIE)
+check("6b: aus → Fall startet mit Vidierliste trotz gemerktem Schreibraum", app._nb is not None
+      and app._nb.ziel == "vidierliste", getattr(app._nb, "ziel", None))
+app._nb_ziel_umschalten()
+check("6b: aus → Umschalter wirkungslos", app._nb.ziel == "vidierliste"
+      and json.load(open(ZIEL, encoding="utf-8"))["rg"]["ziel"] == "schreibraum")
+DIKTAT[0] = "Zur Korrektur."
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+check("6b: aus → „Zur Korrektur“ bleibt Vidierliste, nichts gemerkt", app._nb.ziel == "vidierliste"
+      and json.load(open(ZIEL, encoding="utf-8"))["rg"]["ziel"] == "schreibraum", app._nb.ziel)
+app.befund_fertig()
+S.pump(app, lambda: antwort("n16").get("status") == "fertig", 3)
+check("6b: aus → Brücke bekommt Ziel Vidierliste", antwort("n16").get("ziel") == "vidierliste", antwort("n16"))
+mod.CFG.schreibraum = "an"
+with open(ZIEL, "w", encoding="utf-8") as f:
+    json.dump({"rg": {"ziel": "vidierliste"}}, f)
 
 # ───────────────────────────── 7. alte Ansicht: kp, Mammo, Schalter ─────────────────────────────
 app = neue_app()

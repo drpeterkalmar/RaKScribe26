@@ -59,6 +59,11 @@ check("anderer Abschnitt ohne [SETTINGS] → Standardwerte + Warnung", cfg.llm_p
 check("leere Datei → Standardwerte, Datei bleibt unangetastet", c.load_config(datei("")).llm_provider == "gemini"
       and (tmp / "config.ini").read_text() == "")
 
+# kaiscribe-schreibraum-umschalter-n1: SCHREIBRAUM = an | aus (Standard aus, alles andere = aus)
+check("SCHREIBRAUM fehlt → aus", c.load_config(datei("[SETTINGS]\n")).schreibraum == "aus")
+check("SCHREIBRAUM = an → an", c.load_config(datei("[SETTINGS]\nSCHREIBRAUM = an\n")).schreibraum == "an")
+check("SCHREIBRAUM = Quatsch → aus", c.load_config(datei("[SETTINGS]\nSCHREIBRAUM = vielleicht\n")).schreibraum == "aus")
+
 src = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("EXE nutzt config.load_config, kein CHUNK_DURATION/STT_ENGINE mehr",
       "_cfg.load_config(CONFIG_FILE_PATH)" in src and "CHUNK_DURATION" not in src and "STT_ENGINE" not in src
