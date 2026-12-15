@@ -1,12 +1,12 @@
-# sm-pause-pegel-rg-n1-kontrolle – 1 Ordi-Tag mit 3.35.21 (Pausenerkennung rg), nur lesen + Meldung RaK Senf
+# sm-pause-pegel-rg-n1-kontrolle – 1 Ordi-Tag mit 3.35.23 (Pausenerkennung rg), nur lesen + Meldung RaK Senf
 
-Von `sm-pause-pegel-rg-n1` (Bau 15.12.2026, Teil 1). Eingespielt werden soll 3.35.21 am 15.12. abends über den Nachtrag im
+Von `sm-pause-pegel-rg-n1` (Bau 15.12.2026, Teil 1). Eingespielt werden soll 3.35.23 (enthält 3.35.21) am 15.12. abends über den Nachtrag im
 Job `kaiscribe-nur-befund-exe-n1-einspielen` (dort Bericht: eingespielt ja/nein, SHA, Zeile `PEGEL_STILL_rg = 0.035` in
 `X:\KaiScribe\Programm\config.ini` gesetzt ja/nein). Bericht Teil 1: `docs/einspielen/sm_pause_pegel_rg_n1/BERICHT.md`.
 
 ## Vorbedingung
-- Lebenszeichen `X:\KaiScribe\Daten\waechter\RAKCLIENT04-*.json` (rg) zeigt Version **3.35.21** und im RL steht für
-  RAKCLIENT04 eine Startzeile `[SM] Wächter-Prozess 3.35.21 gestartet (…; Stille-Schwelle 0.020, rg 0.035 + Rauschboden)`.
+- Lebenszeichen `X:\KaiScribe\Daten\waechter\RAKCLIENT04-*.json` (rg) zeigt Version **3.35.23** (oder neuer) und im RL steht für
+  RAKCLIENT04 eine Startzeile `[SM] Wächter-Prozess 3.35.23 gestartet (…; Stille-Schwelle 0.020, rg 0.035 + Rauschboden)`.
   Nein (nicht eingespielt / Zeile fehlt / Wächter lief nicht von selbst) → Grund feststellen, nicht melden an Georg; bei
   „nicht eingespielt“ Folgejob `sm-pause-pegel-rg-n1-einspielen` (ordi,automaten-vm, not-before nächster Abend 17:35)
   mit den Punkten aus dem Nachtrag (BERICHT Teil 1) einreihen und enden. Freitags nie auswerten (rg nicht da).
@@ -32,6 +32,6 @@ Für den Ordi-Tag (16.12., sonst der erste Mo–Do nach dem Einspielen), je Kür
 - Hinweis auf Einfügen im Sprechen → `PEGEL_STILL_rg` zurück auf 0,02 (Zeile löschen) und Fix-Folgejob mit Belegen.
 
 ## Abschluss (≤ 3 Zeilen, geht in RaK Senf, keine Patientendaten/Befundtexte)
-Beispiel: „Senf im SpeechMagic bei Georg: seit 3.35.21 erkennt der Wächter die Diktatpause trotz Grundrauschen. 16.12.: rg
+Beispiel: „Senf im SpeechMagic bei Georg: seit dem Update erkennt der Wächter die Diktatpause trotz Grundrauschen. 16.12.: rg
 x von y Diktaten eingefügt (vorher 3 von 15), kp x von y; keine Einfügung beim Sprechen.“
 Bericht als `BERICHT-SM-PAUSE-PEGEL-RG-N1-KONTROLLE.md` ins Repo (zusammenführen mit `--keine-tests`).
