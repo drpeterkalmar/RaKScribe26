@@ -5647,7 +5647,52 @@ class RaKScribeApp(ctk.CTk):
             except Exception:
                 pass
         self._nb_anwenden(st)
+        self._nb_beschreiben(st)
         return st
+
+    def _nb_beschreiben(self, st):
+        """kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): fehlt zu einer
+        diktierten Diagnose die Beschreibung, holt ein Hintergrund-Faden sie bei Claude (maskiert, KI_GEN-Weiche wie der
+        klassische Weg, zweiter Versuch, sonst ohne KI → Hinweisleiste) und setzt sie ein, wenn inzwischen nichts
+        geändert wurde. EOL wartet darauf (wie auf einen offenen Abschnitt)."""
+        s = self._nb
+        if s is None or st is None or not getattr(st, "prompts", None):
+            return
+        weiche = KI_GEN
+        evs = s.ereignisse
+        s.ki_offen += 1
+        self._kurzhinweis("Beschreibung zur Diagnose wird ergänzt …", 6000)
+
+        def kein_gemini(_p, _s=None):
+            raise RuntimeError("kein Gemini")            # Peter 23.11.2026 (ohne-gemini): nie Gemini-Rückfall → ohne KI
+
+        def modell(prompt, system):
+            if weiche is None or weiche.anbieter != "anthropic" or getattr(weiche, "sender", None) is None:
+                raise RuntimeError("kein Claude")       # Gemini-Handschalter / kein Schlüssel: nie Gemini → ohne KI
+            return weiche(prompt, system, rolle="beschreibung", gemini=kein_gemini)
+
+        def lauf():
+            try:
+                st2 = s.beschreiben(st, modell)
+            except Exception:
+                log_exception("[NURBEFUND] Beschreibung")
+                st2 = None
+            self.after(0, lambda: fertig(st2))
+
+        def fertig(st2):
+            s.ki_offen = max(0, s.ki_offen - 1)
+            if st2 is not None and self._nb is s:
+                neu = s.beschreibung_uebernehmen(st2, evs, self.result_text.get("1.0", "end-1c"))
+                if neu is not None:
+                    log(f"[NURBEFUND] Beschreibung: {len(getattr(neu, 'beschrieben', []) or [])} Satz/Sätze ergänzt")
+                    self._nb_anwenden(neu, schritt=True)
+                else:
+                    log("[NURBEFUND] Beschreibung verworfen – inzwischen weiter diktiert/von Hand geändert")
+            if self._nb is s and not getattr(self, "_erg_offen", 0) and self._job.zustand in (_js.READY, _js.ERROR):
+                self._nb_nach_aufnahme()
+            self._nb_kopf_aktualisieren()
+
+        threading.Thread(target=lauf, daemon=True).start()
 
     def _nb_warten_abarbeiten(self):
         while getattr(self, "_nb_warten", None) and not getattr(self, "_erg_offen", 0) and self._nb is not None:
@@ -5708,6 +5753,7 @@ class RaKScribeApp(ctk.CTk):
             log(f"[NURBEFUND] Abschnitt eingearbeitet ({(job['e'] - job['s']) / self.samplerate:.1f} s): "
                 f"{len(s.ereignisse)} Ereignis(se), rot {len(st.rot)}" + (" – Markierung ersetzt" if job.get("marke") else ""))
             self._nb_anwenden(st)
+            self._nb_beschreiben(st)
         elif text and not alt:
             log("[NURBEFUND] Abschnitt ohne Befundtext")
         elif not job["leer"] and not text:
@@ -5737,7 +5783,7 @@ class RaKScribeApp(ctk.CTk):
             self._nb_alt_umsetzen()
             return
         if s is not None and self._job.zustand in (_js.READY, _js.ERROR) and not getattr(self, "_erg_offen", 0) \
-                and s.eol.eingearbeitet(0):
+                and not getattr(s, "ki_offen", 0) and s.eol.eingearbeitet(0):
             log("[NURBEFUND] alles eingearbeitet – vorgemerkte EOL wird ausgeführt")
             self.after(50, self.befund_fertig)
         self._nb_kopf_aktualisieren()
@@ -5780,7 +5826,7 @@ class RaKScribeApp(ctk.CTk):
         if s is None:
             return False
         z = self._job.zustand
-        offen = getattr(self, "_erg_offen", 0) or len(getattr(self, "_nb_warten", []) or [])
+        offen = getattr(self, "_erg_offen", 0) or len(getattr(self, "_nb_warten", []) or []) or getattr(s, "ki_offen", 0)
         if z in (_js.RECORDING, _js.PAUSED):
             s.eol.vorgemerkt = True
             log("[NURBEFUND] EOL während der Aufnahme – vorgemerkt, Aufnahme wird beendet")

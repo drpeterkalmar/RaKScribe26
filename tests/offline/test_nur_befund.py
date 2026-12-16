@@ -88,15 +88,19 @@ check("B2 nicht-pathologischer Satz ohne Ergebnis-Punkt, Normal-Ergebnis ersetzt
       erg(s["text"]))
 s = nb(["Geringgradige Gonarthrose medial. Kleiner Gelenkerguss."])
 check("B3 jeder ergebnisrelevante Satz = eigener Punkt (ab 2 Punkten nummeriert wie das Befundfeld)",
-      erg(s["text"]) == "1. Geringgradige Gonarthrose medial.\n2. Kleiner Gelenkerguss.", erg(s["text"]))
+      erg(s["text"]) == "1. Geringgradige Gonarthrose rechts medial (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Kleiner Gelenkerguss.",
+      erg(s["text"]))   # K&L-Klammer + Seite: feste Regel des klassischen Wegs (diagnose-beschreibung-n1, Parität)
 check("B4 Marken: diktiert farbig, Rest grau", s["diktiert"] and s["grau"] and s["saetze"] == 2)
 
 # ── C Korrektur zieht Beschreibung und Ergebnis mit ──
 s = nb(["Geringgradige Gonarthrose medial.", "Korrigiere mäßiggradige statt geringgradige."])
-check("C1 korrigiere → Befund UND Ergebnis", "Mäßiggradige Gonarthrose medial." in bef(s["text"]) and erg(s["text"]) == "Mäßiggradige Gonarthrose medial."
+# diagnose-beschreibung-n1 (Georg 16.12.2026): Befund = Beschreibung (K&L-Standardsatz), Ergebnis = Diagnose + Seite + K&L
+KL3 = "Medial mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+ERG3 = "Mäßiggradige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence)."
+check("C1 korrigiere → Befund UND Ergebnis", KL3 in bef(s["text"]) and erg(s["text"]) == ERG3
       and "Korrigiere" not in s["text"], s["text"])
 s = nb(["Geringgradige Gonarthrose medial.", "Statt geringe mäßige."])
-check("C2 „statt geringe mäßige“ (Stamm + Grad-Form)", erg(s["text"]) == "Mäßiggradige Gonarthrose medial.", s["text"])
+check("C2 „statt geringe mäßige“ (Stamm + Grad-Form)", erg(s["text"]) == ERG3 and KL3 in bef(s["text"]), s["text"])
 s = nb(["Kleiner Gelenkerguss.", "Streiche den letzten Satz."])
 check("C3 streiche den letzten Satz → Normalbefund + Normal-Ergebnis zurück", erg(s["text"]) == "Regelrechte Darstellung des Kniegelenkes rechts."
       and "Erguss" not in s["text"], s["text"])
@@ -112,7 +116,8 @@ check("C7 Korrektur ohne Treffer → rote Zeile, nichts geraten", s["rot"] and "
 # ── D Kopplung ──
 s = nb(["Gelenkspalt medial geringgradig verschmälert.", "Ergebnis: mäßiggradige Gonarthrose medial."])
 check("D1 Ergebnis später diktiert → Beschreibung zieht nach (nachgezogen markiert)",
-      "Gelenkspalt medial mäßiggradig verschmälert." in bef(s["text"]) and erg(s["text"]) == "Mäßiggradige Gonarthrose medial."
+      "Gelenkspalt medial mäßiggradig verschmälert." in bef(s["text"]) and erg(s["text"]) == ERG3
+      and "Osteophyten" not in bef(s["text"])   # eigene Beschreibung gewinnt: kein K&L-Satz dazu
       and s["gekoppelt"] and not s["rot"], s["text"])
 s = nb(["Ergebnis: geringgradige Gonarthrose medial. Gelenkspalt medial geringgradig verschmälert.", "Korrigiere hochgradig statt geringgradig."])
 check("D2 Beschreibung später geändert → Ergebnis zieht nach", erg(s["text"]) == "Hochgradige Gonarthrose medial."
@@ -121,8 +126,8 @@ s = nb(["Gelenkspalt medial geringgradig verschmälert. Ergebnis: mäßiggradige
 check("D3 im selben Diktat widersprüchlich → rote Zeile (Schreibkraft), nichts angeglichen",
       "⚠ Prüfen: Ergebnis und Beschreibung widersprechen sich im Grad" in bef(s["text"]) and "geringgradig verschmälert" in s["text"], s["text"])
 s = nb(["Ergebnis: mäßiggradige Gonarthrose medial."])
-check("D4 Ergebnis ohne passende Beschreibung → Satz in der Beschreibung ergänzt", "Mäßiggradige Gonarthrose medial." in bef(s["text"])
-      and erg(s["text"]) == "Mäßiggradige Gonarthrose medial.", s["text"])
+check("D4 Ergebnis ohne passende Beschreibung → Beschreibung (K&L-Standardsatz) im Befund ergänzt", KL3 in bef(s["text"])
+      and erg(s["text"]) == ERG3 and "Gonarthrose" not in bef(s["text"]), s["text"])
 
 # ── E Seite ──
 s = nb(["Geringgradige Gonarthrose medial. Seite links."])
@@ -318,9 +323,9 @@ with tempfile.TemporaryDirectory() as td:
     zj = list((pathlib.Path(td) / "ablage").rglob("*.ziel.json"))
     check("H5 Abgabe legt Ziel + Notizen neben den Befund (nie im Befund)", a["ok"] and zj
           and json.loads(zj[0].read_text(encoding="utf-8")) == {"ziel": "schreibraum", "notizen": ["Bitte anrufen"]}, zj)
-    j3 = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "basis": j["text"].replace("medial", "lateral"),
+    j3 = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "basis": j["text"].replace("medial", "lateral").replace("Medial", "Lateral"),
                                  "ereignisse": [{"art": "diktat", "text": "Kleiner Gelenkerguss."}]}, tok)
-    check("H6 nach Änderung von Hand: geänderter Stand ist die Basis", "lateral" in j3["text"] and "Kleiner Gelenkerguss." in j3["text"], j3["text"])
+    check("H6 nach Änderung von Hand: geänderter Stand ist die Basis", "Lateral" in j3["text"] and "Kleiner Gelenkerguss." in j3["text"], j3["text"])
     # ── Teil B über den Dienst: Senf aus roh.json, Vorbefund aus haus.json, Sammeln je Tag ──
     rb = ids["NB-TB"]
     jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": []}, tok)

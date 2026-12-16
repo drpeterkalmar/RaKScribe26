@@ -36,6 +36,10 @@ try:                                   # Satz-Bibliothek (wortlaut-auto-uebernah
     import satz_bibliothek as sb
 except ImportError:                    # pragma: no cover
     sb = None
+try:                                   # Diagnose → Beschreibung (kaiscribe-diagnose-beschreibung-n1)
+    import beschreibung as bs
+except ImportError:                    # pragma: no cover
+    bs = None
 
 _HIER = os.path.dirname(os.path.abspath(__file__))
 _REGELN: Dict = {}
@@ -1033,6 +1037,10 @@ class Stand:
     vorbefund_nachladen: bool = False                        # §9 Brief zu groß → Aufrufer lädt nach und rechnet neu
     bibliothek: List[dict] = field(default_factory=list)     # Satz-Bibliothek: genutzte Einträge {nr, alt, neu}
     satz_falsch: List[dict] = field(default_factory=list)    # „Satz N falsch“ → Aufrufer schaltet Eintrag N aus (Schalter)
+    prompts: List[dict] = field(default_factory=list)        # diagnose-beschreibung-n1: fehlende KI-Antworten [{id, prompt}]
+    beschrieben: List[str] = field(default_factory=list)     # … von der KI ergänzte Beschreibungssätze (farbig wie gekoppelt)
+    beschreibungen: List[dict] = field(default_factory=list)  # … {titel, diktat, alt, neu} → Tagesliste (Wortlaut → Tabelle)
+    hinweise_beschreibung: List[str] = field(default_factory=list)
 
     def als_dict(self):
         return dict(self.__dict__)
@@ -1073,29 +1081,33 @@ def _satz_falsch_nummern(ereignisse):
 
 
 def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
-            leistungen=None):
-    """Wie _rendern; „Satz N falsch“ (Satz-Bibliothek) gilt sofort für den ganzen Befund (Senf/Vorbefund-Wortlaut)."""
+            leistungen=None, antworten=None):
+    """Wie _rendern; „Satz N falsch“ (Satz-Bibliothek) gilt sofort für den ganzen Befund (Senf/Vorbefund-Wortlaut).
+    antworten (kaiscribe-diagnose-beschreibung-n1): KI-Antworten des Beschreibungs-Schritts {schluessel: Text}; None =
+    Schritt aus (alte Aufrufer), {} = Schritt an, fehlende Antworten stehen in Stand.prompts."""
     if sb is None:
-        return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen)
+        return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen,
+                        antworten)
     sb.lokal_aus(_satz_falsch_nummern(ereignisse))
     try:
-        return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen)
+        return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen,
+                        antworten)
     finally:
         sb.lokal_aus(())
 
 
 def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="", ziel_start=None, senf=None,
-                 vorbefund=None, leistungen=None):
+                 vorbefund=None, leistungen=None, antworten=None):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern."""
     if (basis or "").strip():
         intern, ibl_saetze = intern_aus_text(basis), []
     return rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
-                   vorbefund=vorbefund, leistungen=list(leistungen or []))
+                   vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten)
 
 
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
-             leistungen=None):
+             leistungen=None, antworten=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
     auch Leisten-Klicks als Befehlstext) bzw. {"art": "ersetzen", "alt": <markierter Text>, "text": <Diktat>, "nr": k}
     (Markierung überdiktiert). ziel_start = gemerkte Einstellung des Arztes (Vidierliste/Schreibraum).
@@ -1330,6 +1342,25 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         if p.satz_nr and p.nr in senf_nr:
             bib.setdefault(p.satz_nr, {"nr": p.satz_nr, "alt": "", "neu": p.befund})
     st.bibliothek = [bib[k] for k in sorted(bib)]
+    # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026): diktierte Diagnose → Beschreibung (KI-Schritt wie der
+    # klassische Weg, deterministisch geprüft); Ergebnis/Titel bleiben, neue Sätze farbig wie „gekoppelt“ (§6)
+    if bs is not None:
+        dikt = [s.text for s in D if s.herkunft != "senf"] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+        # Fähigkeiten-Parität (Georg 16.12.2026 „Das darf auch nie wieder raus“): die festen Regeln des klassischen Wegs
+        # (br.grundregeln: K&L-Klammer + K&L-Standardsatz je Diagnose, Schulter-Reihenfolge, Verlauf zuerst …) auch hier –
+        # deterministisch VOR dem KI-Schritt, damit der Ordi-Wortlaut der Tabelle nie von der KI abhängt
+        vor_gr = intern_neu
+        normal_menge = ng.normal_saetze(templates, intern)
+        intern_neu = bs.grundregeln_nb(intern_neu, " ".join(dikt), templates, normal_menge)
+        gek = gek + bs.neue_saetze(vor_gr, intern_neu)
+    if antworten is not None and bs is not None:
+        b = bs.schritt(intern_neu, dikt, normal_menge, antworten)
+        intern_neu = b.intern
+        gek = gek + b.neu
+        st.beschrieben = list(b.neu)
+        st.beschreibungen = list(b.beschreibungen)
+        st.prompts = list(b.prompts)
+        st.hinweise_beschreibung = list(b.hinweise)
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
@@ -1337,7 +1368,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
     st.text = br.ergebnis_nummerieren(ng.ergebnis_b(intern_neu))
-    st.hinweise = list(lv.hinweise) if lv is not None else []
+    st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung)
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None
     st.diktiert = _bereiche(st.text, [s.text for s in D if s.herkunft != "senf"]

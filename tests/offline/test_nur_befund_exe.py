@@ -119,17 +119,22 @@ with F._eingesetzt():
     st = s.ereignis(NBS.ereignis_aus("Mäßige", m), s.letzter)
     ueb = F.nur_befund([{"art": "diktat", "text": "Geringgradige Gonarthrose medial."},
                         {"art": "ersetzen", "alt": m["alt"], "nr": m["nr"], "text": "Mäßige"}], KNIE, None, None, "rg")
+    # diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): im Befund steht die Beschreibung
+    # (K&L-Standardsatz des Grades), die Diagnose steht im Ergebnis
     check("P5 Markierung überdiktiert EXE ≡ Übung, Beschreibung UND Ergebnis", gleich(st.als_dict(), ueb)
           and "Mäßiggradige Gonarthrose" in st.text.split("## Ergebnis")[1]
-          and "Mäßiggradige Gonarthrose" in st.text.split("## Ergebnis")[0] and s.marke is None, unterschied(st.als_dict(), ueb))
+          and "mäßiggradige Gelenksspaltverschmälerung" in st.text.split("## Ergebnis")[0] and s.marke is None,
+          unterschied(st.als_dict(), ueb) or st.text)
 
     # ── T Testdiktat des Auftrags ──
     TD = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
     s = sitzung(NBS, KNIE)
     st = s.ereignis(NBS.ereignis_aus(TD), s.letzter)
     bef, erg = st.text.split("## Befund", 1)[1].split("## Ergebnis")[0], st.text.rsplit("## Ergebnis", 1)[1]
-    satz = "Mäßige medial betonte Femoropatellararthrose rechts."
-    check("T1 Testdiktat wörtlich in Beschreibung UND Ergebnis, keine rote Zeile", satz in bef and satz in erg
+    satz = "Mäßige medial betonte Femoropatellararthrose rechts"
+    kl3 = "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+    check("T1 Testdiktat: Beschreibung (K&L Grad 3, femoropatellar) im Befund, Diagnose wörtlich + K&L im Ergebnis, nicht rot",
+          kl3 in bef and "arthrose" not in bef.lower() and erg.strip().startswith(satz + " (Arthrose Grad 3 nach Kellgren")
           and not st.rot, st.text)
     st = s.ereignis(NBS.ereignis_aus(NBS.leisten_text("seite_wechseln")), s.letzter)
     check("T2 ⇄ Seite wechseln: Titel/Befund/Ergebnis links", "Kniegelenk links" in st.text

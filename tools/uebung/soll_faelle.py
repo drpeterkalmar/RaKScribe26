@@ -52,9 +52,35 @@ def norm(t):
     return "\n".join(z.rstrip() for z in str(t or "").replace("\r\n", "\n").split("\n")).strip("\n")
 
 
+# kaiscribe-diagnose-beschreibung-n1: Attrappe des Beschreibungs-Schritts (beschreibung.py) – Arthrose mit Grad-Adjektiv als
+# Diagnose-Satz im Befundtext → Deskriptor der K&L-TABELLE (radiology_prompt.txt), sonst keine Änderung
+_KL = (("beginnend|minimal", "Geringe Osteophytenbildung, fragliche Gelenksspaltverschmälerung."),
+       ("geringgradig|gering|leicht", "Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer "
+                                     "Randzuschärfung."),
+       ("mäßiggradig|mäßig|mittelgradig", "Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und "
+                                          "subchondraler Sklerosierung."),
+       ("hochgradig|ausgeprägt|schwer", "Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, "
+                                        "Zystenbildung und ausgeprägten Osteophyten."))
+
+
+def attrappe_beschreibung(prompt):
+    ers = []
+    for m in re.finditer(r"^\[(\d+)\] \(DIAGNOSE\) (.+)$", prompt.split("<abschnitt>", 1)[-1], re.M):
+        s = m.group(2).lower()
+        if "arthrose" not in s:
+            continue
+        for muster, text in _KL:
+            if re.search(rf"\b(?:{muster})\w*", s):
+                ers.append({"nr": int(m.group(1)), "neu": text})
+                break
+    return json.dumps({"ersetzen": ers, "ergaenzen": []}, ensure_ascii=False)
+
+
 def attrappe(prompt):
     """Modell-Attrappe der Soll-Fälle (deterministisch, EXE und Browser gleich): Titel = <untersuchung>, Befund = die
-    diktierten Sätze (ohne „Region:“), Ergebnis = erster diktierter Satz."""
+    diktierten Sätze (ohne „Region:“), Ergebnis = erster diktierter Satz. Beschreibungs-Schritt: attrappe_beschreibung."""
+    if prompt.lstrip().startswith("Du beschreibst diktierte Diagnosen"):
+        return attrappe_beschreibung(prompt)
     u = prompt.rsplit("<untersuchung>", 1)[1].split("</untersuchung>")[0].strip() if "<untersuchung>" in prompt else "Befund"
     d = prompt.rsplit("<diktat>", 1)[1].split("</diktat>")[0] if "<diktat>" in prompt else ""
     d = " ".join(d.split())
@@ -74,8 +100,18 @@ def exe_ist(f, fall):
     kz = fall.get("kuerzel") or "rg"
     diktat = fall.get("diktat") or ""
     if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
+        # diagnose-beschreibung-n1: Beschreibungs-Schritt an wie in EXE und Übung (Antworten von der Attrappe, ≡ Browser)
+        ant = {}
         st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
-                          senf=fall.get("senf")) or {}
+                          senf=fall.get("senf"), antworten=ant) or {}
+        for _r in range(2):
+            offen = [p for p in st.get("prompts") or [] if p["id"] not in ant]
+            if not offen:
+                break
+            for p in offen:
+                ant[p["id"]] = attrappe(p["prompt"])
+            st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
+                              senf=fall.get("senf"), antworten=ant) or {}
         with f._eingesetzt():                       # Befundfeld nummeriert das Ergebnis ab 2 Punkten (wie EXE/Web, nummern-zeller)
             import befund_regeln as br  # noqa: PLC0415
             text = br.ergebnis_nummerieren(st.get("text", ""))

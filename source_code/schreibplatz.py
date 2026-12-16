@@ -156,8 +156,12 @@ def _norm(s):
     return nb._falten(s)
 
 
+_KL_KLAMMER = re.compile(r"\s*\(Arthrose Grad [^)]*\)", re.I)
+
+
 def _aehnlich(a, b):
-    a, b = _norm(a), _norm(b)
+    # diagnose-beschreibung-n1: K&L-Klammer (feste Regel, nicht diktiert) zählt beim Satz-Vergleich nicht mit
+    a, b = _norm(_KL_KLAMMER.sub("", a or "")), _norm(_KL_KLAMMER.sub("", b or ""))
     if not a or not b:
         return 0.0
     if a in b or b in a:

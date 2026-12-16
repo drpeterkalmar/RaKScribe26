@@ -3017,6 +3017,8 @@ def _kl_ergebnis(punkte, dk):
 
 # eigener Arthrose-Deskriptor der KI („Verschmälerung des medialen Gelenkspaltes mit Osteophyten …“) → Standardsatz statt
 _KL_KOMP = re.compile(r"(?<![a-zäöüß])(medial|lateral|femoropatellar|femorotibial|retropatellar|patellofemoral)")
+# diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)
+_KL_KOMP_FP = re.compile(r"(femoropatellar|retropatellar|patellofemoral)")
 _KL_EIGEN = re.compile(r"osteophyt|gelenks?spalt\w*verschmäler|verschmälerung des [a-zäöüß]+ gelenks?spalt|subchondral")
 
 
@@ -3051,7 +3053,7 @@ def _kl_befund(text, punkte, titel):
                 and not _KL_TAB_RE.search(x) and not _KL_AUSNAHME.search(x) and passt(x)
                 and (not mehr or wid_seite(x) == sd or not wid_seite(x))]
         vor = [sd] if (sd and (mehr or ts != sd)) else []
-        mk = _KL_KOMP.search(s[diag[0]].lower()) if diag else None    # Kompartiment bleibt („Medial …“, kl-knie-betont)
+        mk = (_KL_KOMP_FP.search(s[diag[0]].lower()) or _KL_KOMP.search(s[diag[0]].lower())) if diag else None    # Kompartiment bleibt („Medial …“, kl-knie-betont)
         vor += [mk.group(1)] if mk else []
         neu = (" ".join(vor)[:1].upper() + " ".join(vor)[1:] + " " + satz[:1].lower() + satz[1:]) if vor else satz
         if diag:

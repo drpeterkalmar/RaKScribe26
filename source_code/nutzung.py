@@ -184,6 +184,8 @@ class Zaehler:
                 ki[a] = ki.get(a, 0) + 1
             if info.get("rolle") == "gen":
                 td["befunde"] = td.get("befunde", 0) + 1
+            if info.get("rolle") == "beschreibung":    # diagnose-beschreibung-n1: Diagnose → Beschreibung (Nur Befund)
+                td["beschreibungen"] = td.get("beschreibungen", 0) + 1
             if info.get("usd"):
                 td["anthropic_usd"] = round(td.get("anthropic_usd", 0.0) + float(info["usd"]), 6)
         self._aendern(fn)

@@ -1,0 +1,450 @@
+{
+ "_doc": "kaiscribe-diagnose-beschreibung-n1: Soll-Fälle Diagnose → Beschreibung mit aufgezeichneten Claude-Antworten (tools/beschreibung_probe.py); Offline-Gate tests/offline/test_diagnose_beschreibung.py spielt sie ab.",
+ "faelle": [
+  {
+   "id": "RH123-omarthrose-maessig",
+   "leist": [
+    {
+     "kurz": "sch2r",
+     "text": "Schultergelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Mäßiggradige Omarthrose."
+   ],
+   "muss": [
+    "Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung"
+   ],
+   "nicht": [
+    "Omarthrose"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "omarthrose-links",
+   "leist": [
+    {
+     "kurz": "sch2l",
+     "text": "Schultergelenk li. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Geringe Omarthrose."
+   ],
+   "muss": [
+    "Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung"
+   ],
+   "nicht": [
+    "rechts",
+    "Omarthrose"
+   ],
+   "ki": true,
+   "antworten": [
+    "Die diktierte Omarthrose (gering = Grad 2) ist bereits als BESCHRIEBEN-Satz [3] eingesetzt und darf nicht geändert werden. Widersprechende Normalsätze zur Arthrose gibt es nicht: [1] beschreibt die Artikulation des Humeruskopfes, nicht den Gelenkspalt oder die Gelenkflächen. Das Ergebnis und alle anderen Sätze bleiben unverändert.\n\n```json\n{\"ersetzen\": [], \"ergaenzen\": []}\n```"
+   ]
+  },
+  {
+   "id": "gonarthrose-gering",
+   "leist": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Geringe Gonarthrose."
+   ],
+   "muss": [
+    "eringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung"
+   ],
+   "nicht": [
+    "Gonarthrose",
+    "Der Gelenkspalt ist allseits normal weit"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "gonarthrose-maessig-medial",
+   "leist": [
+    {
+     "kurz": "knie2l",
+     "text": "Kniegelenk li. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Mäßiggradige Gonarthrose medial."
+   ],
+   "muss": [
+    "Medial mäßiggradige Gelenksspaltverschmälerung"
+   ],
+   "nicht": [
+    "Gonarthrose",
+    "rechts"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "gonarthrose-hochgradig",
+   "leist": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Hochgradige Gonarthrose."
+   ],
+   "muss": [
+    "ufgehobener Gelenksspalt"
+   ],
+   "nicht": [
+    "Gonarthrose"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "coxarthrose-maessig",
+   "leist": [
+    {
+     "kurz": "hue2l",
+     "text": "Hüftgelenk li. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Mäßige Coxarthrose."
+   ],
+   "muss": [
+    "äßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten"
+   ],
+   "nicht": [
+    "Coxarthrose",
+    "rechts"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"\"}, {\"nr\": 3, \"neu\": \"\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "osg-arthrose-gering",
+   "leist": [
+    {
+     "kurz": "osg2r",
+     "text": "Sprunggelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Geringe Arthrose des oberen Sprunggelenkes."
+   ],
+   "muss": [
+    "eringe Osteophytenbildung"
+   ],
+   "nicht": [
+    "links"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "rhizarthrose",
+   "leist": [
+    {
+     "kurz": "hand2r",
+     "text": "Hand re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Geringe Rhizarthrose."
+   ],
+   "muss": [
+    "Daumensattelgelenk|Rhizarthrose|Sattelgelenk"
+   ],
+   "nicht": [
+    "links"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 5, \"neu\": \"Am Daumensattelgelenk geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "osteochondrose-hws",
+   "leist": [
+    {
+     "kurz": "hws2",
+     "text": "Halswirbelsäule 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Osteochondrose C5/C6."
+   ],
+   "muss": [
+    "C5/C6|C5/6|C5-C6"
+   ],
+   "nicht": [],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 6, \"neu\": \"Verschmälerung des Intervertebralraums C5/C6 mit subchondraler Sklerosierung der Abschlussplatten.\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "osteochondrose-lws",
+   "leist": [
+    {
+     "kurz": "lws2",
+     "text": "Lendenwirbelsäule 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Mäßige Osteochondrose L4/L5 und L5/S1."
+   ],
+   "muss": [
+    "L4/L5|L4/5|L4 bis S1"
+   ],
+   "nicht": [],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 6, \"neu\": \"Mäßige Osteochondrose und Discopathie L4/L5 und L5/S1. Die übrigen Bandscheibenräume normal hoch.\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "fersensporn",
+   "leist": [
+    {
+     "kurz": "calcsr",
+     "text": "Calcaneus re. seitlich",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "calcaneus_seitlich",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Plantarer Fersensporn."
+   ],
+   "muss": [
+    "plantar|Plantar"
+   ],
+   "nicht": [
+    "links"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 3, \"neu\": \"Plantarer knöcherner Sporn am Tuber calcanei.\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "RH59-arthrodese",
+   "leist": [
+    {
+     "kurz": "fuss2l",
+     "text": "Fuß li. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Zustand nach Arthrodese des Großzehengrundgelenkes."
+   ],
+   "muss": [
+    "rthrodese|Großzehengrundgelenk|MTP"
+   ],
+   "nicht": [
+    "ordnungsgemäßen Gelenkwinkeln",
+    "knöchern"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\":[{\"nr\":1,\"neu\":\"Das Fußskelett ist nach Form, Größe, Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.\"},{\"nr\":2,\"neu\":\"Das Fußgewölbe ist regulär ausgebildet.\"},{\"nr\":6,\"neu\":\"Im Übrigen sind die gelenkbildenden Flächen regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander.\"},{\"nr\":9,\"neu\":\"Zustand nach Arthrodese des Großzehengrundgelenkes.\"}],\"ergaenzen\":[]}"
+   ]
+  },
+  {
+   "id": "hallux-valgus",
+   "leist": [
+    {
+     "kurz": "fuss2r",
+     "text": "Fuß re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Hallux valgus."
+   ],
+   "muss": [
+    "algus|Valgus|Großzehe|Os metatarsale I"
+   ],
+   "nicht": [
+    "links"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [{\"nr\": 7, \"neu\": \"Hallux-valgus-Stellung.\"}], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "mehrere-diagnosen",
+   "leist": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Mäßiggradige Gonarthrose.",
+    "Geringe Femoropatellararthrose."
+   ],
+   "muss": [
+    "äßiggradige Gelenksspaltverschmälerung",
+    "Femoropatellar"
+   ],
+   "nicht": [
+    "Gonarthrose"
+   ],
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "eigene-beschreibung-gewinnt",
+   "leist": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Medial Gelenkspaltverschmälerung mit Osteophyten.",
+    "Mäßige Gonarthrose."
+   ],
+   "muss": [
+    "Medial Gelenkspaltverschmälerung mit Osteophyten"
+   ],
+   "nicht": [],
+   "doppelt_nicht": "Osteophyt",
+   "ki": true,
+   "antworten": [
+    "{\"ersetzen\": [], \"ergaenzen\": []}"
+   ]
+  },
+  {
+   "id": "rest-unauffaellig",
+   "leist": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": [
+    "Unauffälliger Befund."
+   ],
+   "muss": [],
+   "nicht": [],
+   "ki": false,
+   "antworten": []
+  }
+ ]
+}

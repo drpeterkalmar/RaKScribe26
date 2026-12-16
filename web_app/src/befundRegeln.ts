@@ -2244,6 +2244,8 @@ const klErgebnis = (punkte: string[], dk: string): [string[], string[]] => {
 
 // eigener Arthrose-Deskriptor der KI → Standardsatz statt (Sync: befund_regeln.py _KL_EIGEN)
 const KL_KOMP = /(?<![a-zäöüß])(medial|lateral|femoropatellar|femorotibial|retropatellar|patellofemoral)/u;
+// diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)
+const KL_KOMP_FP = /(femoropatellar|retropatellar|patellofemoral)/u;
 const KL_EIGEN = /osteophyt|gelenks?spalt[a-zäöüß]*verschmäler|verschmälerung des [a-zäöüß]+ gelenks?spalt|subchondral/u;
 const klBefund = (text: string, punkte: string[], titel: string): [string, string[]] => {
   const je: [string, number][] = [];
@@ -2269,7 +2271,7 @@ const klBefund = (text: string, punkte: string[], titel: string): [string, strin
     const diag = s.map((x, i) => ((bejaht(x.toLowerCase(), ARTHROSE_KI) || bejaht(x.toLowerCase(), KL_EIGEN)) && !new RegExp(KL_TAB_RE.source, 'iu').test(x) && !KL_AUSNAHME.test(x) && passt(x)
       && (!mehr || widSeite(x) === sd || !widSeite(x)) ? i : -1)).filter(i => i >= 0);
     const vor: string[] = sd && (mehr || ts !== sd) ? [sd] : [];
-    const mk = diag.length ? KL_KOMP.exec(s[diag[0]].toLowerCase()) : null;   // Kompartiment bleibt (kl-knie-betont)
+    const mk = diag.length ? (KL_KOMP_FP.exec(s[diag[0]].toLowerCase()) ?? KL_KOMP.exec(s[diag[0]].toLowerCase())) : null;   // Kompartiment bleibt (kl-knie-betont)
     if (mk) vor.push(mk[1]);
     const vj = vor.join(' ');
     const neu = vor.length ? `${vj[0].toUpperCase()}${vj.slice(1)} ${satz[0].toLowerCase()}${satz.slice(1)}` : satz;

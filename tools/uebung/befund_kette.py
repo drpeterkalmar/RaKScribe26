@@ -257,7 +257,7 @@ class Fassung:
 
 
 def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel="", basis="", ziel=None,
-                senf=None):
+                senf=None, antworten=None):
     """kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): „Nur Befund“ wie die EXE – Befund rechts = nur_befund.rendern
     (Gerüst beim Öffnen bzw. basis = von Hand geänderter Stand + Ereignisse). Kein Modell, 0 $.
     → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
@@ -278,6 +278,8 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
         kw = {}
         if "senf" in nb.rendern.__code__.co_varnames:   # Teil B (grundgeruest-bau-b): Senf §8, Vorbefund §9 (ältere Fassung ohne)
             kw = {"senf": senf, "vorbefund": vorbefund, "leistungen": list(leistungen or [])}
+        if antworten is not None and "antworten" in nb.fall_rendern.__code__.co_varnames:
+            kw["antworten"] = antworten   # diagnose-beschreibung-n1: KI-Beschreibung (ältere Fassungen ohne)
         if hasattr(nb, "fall_rendern"):   # kaiscribe-nur-befund-exe-n1: derselbe Aufruf wie die EXE (nb_sitzung)
             st = nb.fall_rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None,
                                  ibl_saetze, ziel_start=ziel, **kw)

@@ -250,7 +250,7 @@ class Dienst:
         erg["fassung"] = fassung
         return erg
 
-    def nur_befund(self, tag, fid, ereignisse, version=None, basis="", kuerzel=""):
+    def nur_befund(self, tag, fid, ereignisse, version=None, basis="", kuerzel="", antworten=None):
         """kaiscribe-grundgeruest-bau-a: Befund rechts in der Nur-Befund-Ansicht (rg) mit nur_befund der Fassung (wie die
         EXE, ohne Modell) → dict (maskiert) oder None. ziel_start = zuletzt gemerkte Einstellung des Kürzels."""
         quelle, fassung = self.ks_quelle(version)
@@ -265,6 +265,8 @@ class Dienst:
         leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
         senf = _senf_ohne_vara(roh.get("senf")) if isinstance(roh.get("senf"), dict) else None   # grundgeruest-bau-b §8
         kw = {"senf": senf} if "senf" in BK.fassung(quelle).nur_befund.__code__.co_varnames else {}
+        if antworten is not None:          # diagnose-beschreibung-n1 (Fassung entscheidet, ob sie den Schritt kennt)
+            kw["antworten"] = antworten
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, kette.get("ibl") or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
@@ -284,6 +286,16 @@ class Dienst:
                       for p in erg.get(x) or [] if isinstance(p, dict)]
         erg["standardisiert"] = [[K.anzeige_maske(str(a), namen, geb), K.anzeige_maske(str(n), namen, geb)]
                                  for a, n in erg.get("standardisiert") or []]
+        # diagnose-beschreibung-n1: Prompts gehen maskiert an den Browser (id = Schlüssel des ungemaskten Prompts, damit
+        # die Antwort beim nächsten Aufruf passt); Beschreibungen wie die übrigen Texte maskiert
+        erg["prompts"] = [{"id": str(p.get("id") or ""), "prompt": K.anzeige_maske(str(p.get("prompt") or ""), namen, geb)}
+                          for p in erg.get("prompts") or [] if isinstance(p, dict)]
+        for x in ("beschrieben", "hinweise_beschreibung"):
+            erg[x] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get(x) or []]
+        erg["beschreibungen"] = [{k2: (K.anzeige_maske(v, namen, geb) if isinstance(v, str) else v) for k2, v in b.items()}
+                                 for b in erg.get("beschreibungen") or [] if isinstance(b, dict)]
+        if erg.get("prompts"):
+            erg["system_beschreibung"] = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
         try:
             self.teil_b_sammeln(tag, fid, kuerzel, erg)
         except OSError:
@@ -477,6 +489,26 @@ def _zahl_s(x):
         return round(v, 3) if 0 <= v < 7200 else None
     except (TypeError, ValueError):
         return None
+
+
+def _nb_antworten(roh):
+    """diagnose-beschreibung-n1: {id(64 hex): Text | {"ohne_ki": Grund}} → dict, None (Schritt aus: alter Browser) bzw.
+    False (kaputt)."""
+    if roh is None:
+        return None
+    if not isinstance(roh, dict) or len(roh) > 40:
+        return False
+    out = {}
+    for k_, v in roh.items():
+        if not _SCHLUESSEL_RE.match(str(k_)):
+            return False
+        if isinstance(v, dict):
+            out[str(k_)] = {"ohne_ki": str(v.get("ohne_ki") or "ki_fehler")[:40]}
+        elif isinstance(v, str) and len(v) <= 8000:
+            out[str(k_)] = v
+        else:
+            return False
+    return out
 
 
 def _ereignisse(ev):
@@ -889,13 +921,17 @@ class Handler(BaseHTTPRequestHandler):
             basis = str(body.get("basis") or "")[:60000]
             if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid) or not isinstance(ev, list) or len(ev) > 400:
                 return self._json(400, {"fehler": "eingabe"})
+            antworten = _nb_antworten(body.get("antworten"))   # diagnose-beschreibung-n1: KI-Antworten des Browsers
+            if antworten is False:
+                return self._json(400, {"fehler": "eingabe"})
             ereignisse = _ereignisse(ev)
             if ereignisse is None:
                 return self._json(400, {"fehler": "eingabe"})
             if not d.fall(tag, self._variante(q), fid, k):
                 return self._json(404, {"fehler": "fall"})
             try:
-                erg = d.nur_befund(tag, fid, ereignisse, self._version_der_anfrage(k, body), basis=basis, kuerzel=k)
+                erg = d.nur_befund(tag, fid, ereignisse, self._version_der_anfrage(k, body), basis=basis, kuerzel=k,
+                                   antworten=antworten)
             except Exception as ex:   # noqa: BLE001
                 return self._json(500, {"fehler": "nurbefund", "art": type(ex).__name__})
             if erg is None:

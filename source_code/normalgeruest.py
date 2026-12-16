@@ -595,6 +595,36 @@ def _ohne_kopf(satz):
     return satz.strip()
 
 
+# kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): diktierte Diagnosen, die
+# br.has_pathology nicht kennt (Fersensporn, Hallux valgus, Zustand nach Arthrodese …), sind trotzdem ergebnisrelevant –
+# vorher blieben sie als „Regionsname“ ganz weg bzw. das Ergebnis blieb „Regelrechte Darstellung …“ (Widerspruch).
+_RELEVANT_ZUSATZ = re.compile(
+    r"sporn|hallux|valgus|varus|valgum|varum|valga|vara\b|arthrodes|zustand nach|status post|\bz\.\s?n\.|fibroost|"
+    r"enthesi|exostos|akzessori|os (?:tibiale|trigonum|peroneum|naviculare|vesalianum)|prothes|\btep\b|"
+    r"osteosynth|zyste|enostos|ganglion|\bpes\b|plattfu|spreizfu|senkfu|knickfu|hohlfu|fehlstellung|fehlhaltung|"
+    r"hochstand|tiefstand|asymmetr|steilstell|streckhaltung|wiberg|dysplas|ankylos|blockwirbel|lyse|usur|erosion",
+    re.I)
+_RELEVANT_NEG = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,30}$", re.I)
+
+
+def ergebnisrelevant(satz):
+    """Diktierter Satz ist ein Befund fürs Ergebnis: br.has_pathology oder eine Diagnose aus _RELEVANT_ZUSATZ (nicht
+    verneint)."""
+    if br.has_pathology(satz):
+        return True
+    for m in _RELEVANT_ZUSATZ.finditer(satz or ""):
+        if not _RELEVANT_NEG.search((satz or "")[:m.start()]):
+            return True
+    return False
+
+
+def _nur_region(satz):
+    """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
+    worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
+    worte = [w for w in worte if w]
+    return bool(worte) and all(w in cv._FUELL or cv.regionen(w) for w in worte)
+
+
 def _nur_normal(satz):
     s = " ".join((satz or "").lower().split())
     return bool(re.fullmatch(rf"[\wäöüß .,/-]*?{_UNAUF}[\wäöüß .,]*", s)) and not br.has_pathology(s)
@@ -647,8 +677,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             continue
         aktuell = i
         rumpf = _ohne_kopf(s)
-        if hat_kopf and len(s.rstrip(".").split()) <= 5 and not br.has_pathology(s) and not _nur_normal(s) \
-                and ":" not in s:
+        if hat_kopf and len(s.rstrip(".").split()) <= 5 and not ergebnisrelevant(s) and not _nur_normal(s) \
+                and ":" not in s and _nur_region(s):
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
         if hat_kopf and _nur_normal(rumpf):
             teile[i]["bestaetigt"] = True       # „Knie unauffällig“: Normaltext bestätigt (nicht mehr grau)
@@ -679,14 +709,14 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"][letzte] = t["zeilen"][letzte].rstrip() + " " + rumpf
             else:
                 t["zeilen"].insert(1, rumpf)
-        if (br.has_pathology(rumpf) or wid) and erg and not t.get("erg_ersetzt"):
+        if (ergebnisrelevant(rumpf) or wid) and erg and not t.get("erg_ersetzt"):
             t["zeilen"][erg[0]] = rumpf
             for zi in erg[1:]:
                 if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                     t["zeilen"][zi] = ""
             t["erg_ersetzt"] = True
             t["erg_letzt"] = erg[0]
-        elif alle_punkte and (br.has_pathology(rumpf) or wid) and erg and t.get("erg_ersetzt"):
+        elif alle_punkte and (ergebnisrelevant(rumpf) or wid) and erg and t.get("erg_ersetzt"):
             t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
             t["zeilen"].insert(t["erg_letzt"], rumpf)
         diktiert_saetze.append(rumpf)

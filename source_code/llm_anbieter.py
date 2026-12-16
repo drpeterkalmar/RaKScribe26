@@ -61,6 +61,8 @@ DENKEN_AUS = {"claude-sonnet-5-5": {"type": "between_tools"}}
 _PH = re.compile(ki_maske.KLAMMER_AUF + r"[PDNAE]\d+" + ki_maske.KLAMMER_ZU)
 _KORR_ANFANG = "Du bist ein medizinischer Lektor für radiologische Diktate"
 _VAL_ANFANG = "Du bist ein radiologischer Qualitätskontrolleur"
+_BESCHR_ANFANG = "Du beschreibst diktierte Diagnosen im Befundtext"   # beschreibung.py (diagnose-beschreibung-n1)
+_BESCHR_MARKE = "\n<abschnitt>\n"
 
 
 class Rueckfall(Exception):
@@ -144,6 +146,9 @@ def fester_anfang(prompt):
     kosten-je-befund-n1: Die Marke wird auch mit CRLF gefunden (EXE-Prompt aus dem Windows-Checkout) — vorher lieferte
     der Gen-Prompt der EXE hier immer "" → nie Cache, voller Input-Preis (RaKScribe.py normalisiert jetzt zusätzlich)."""
     p = prompt or ""
+    if p.startswith(_BESCHR_ANFANG):     # Beschreibungs-Schritt: Auftrag + Regeln fest, ab <abschnitt> Patientendaten
+        i = p.find(_BESCHR_MARKE)
+        return p[:i + 1] if i > 0 else ""
     if p.startswith(_KORR_ANFANG):
         i = p.rfind("\n\nRoh: ")
         return p[:i + 7] if i > 0 else ""
@@ -216,6 +221,8 @@ def maskieren(prompt, namen=(), geburtsdatum=None):
     rest = m.maskieren(rest)
     m.restpruefung([rest])
     pflicht = sorted(p for p in set(_PH.findall(diktat_teil(rest))) if p[1] in PFLICHT_ARTEN)
+    if fest.startswith(_BESCHR_ANFANG):  # Antwort = JSON mit Satznummern, nennt keine Daten (nichts Pflicht)
+        pflicht = []
     return fest, rest, m, pflicht
 
 

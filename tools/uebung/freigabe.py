@@ -84,6 +84,11 @@ def pruefen(ohne_vm=False):
         grund.append("Soll-Fälle EXE rot: " + ", ".join(e["id"] for e in exe if not e["ok"]))
     if ohne or unbekannt:
         grund.append(f"Regeln ohne Soll-Fall: {len(ohne)}")
+    # (1b) kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Das darf auch nie wieder raus!!!“): Diagnose → Beschreibung
+    # (Soll-Fälle mit aufgezeichneten Claude-Antworten, deterministische Prüfung) – rot = keine Freigabe
+    rc_d, aus_d = _lauf([sys.executable, "tests/offline/test_diagnose_beschreibung.py"], 600)
+    if rc_d:
+        grund.append("Diagnose → Beschreibung rot: " + "; ".join(z for z in aus_d.splitlines() if z.startswith("❌"))[:300])
     # (2) Browser (genau EIN Browser nacheinander, stumm – e2e startet mit --mute-audio)
     bj = os.path.join(ARBEIT, f"soll_browser_{version}.json")
     rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 1500)
@@ -123,6 +128,7 @@ def pruefen(ohne_vm=False):
              "zeit": dt.datetime.now().isoformat(timespec="seconds"),
              "soll_exe": {"faelle": len(exe), "gruen": sum(e["ok"] for e in exe), "regeln_ohne_fall": ohne},
              "browser_soll": {"faelle": len(browser), "gruen": sum(b["ok"] for b in browser)},
+             "diagnose_beschreibung": rc_d == 0,
              "browser_probe": rc_p == 0, "browser_nb_aufnahme": rc_a == 0, "gate_vm": vm, "georg_faelle": georg,
              "freigegeben": not grund, "grund": "; ".join(grund)}
     with open(beleg_pfad(version), "w", encoding="utf-8") as f:
@@ -132,6 +138,7 @@ def pruefen(ohne_vm=False):
                 f"Stand {beleg['zeit']}, Commit {beleg['commit'][:10]}, Code {beleg['code_stand']}\n\n"
                 + (f"**Grund:** {beleg['grund']}\n\n" if grund else "")
                 + f"- Soll-Fälle EXE-Kette: {beleg['soll_exe']['gruen']}/{beleg['soll_exe']['faelle']}\n"
+                f"- Diagnose → Beschreibung (Soll-Fälle + Prüfung): {'grün' if rc_d == 0 else 'rot'}\n"
                 f"- Browser (gerendertes Befundfeld = Soll): {beleg['browser_soll']['gruen']}/{beleg['browser_soll']['faelle']}\n"
                 f"- Browser-Probe Übung: {'grün' if rc_p == 0 else 'rot'}\n"
                 f"- Browser Nur-Befund-Aufnahme (Knopf/F10/SpeechMike): {'grün' if rc_a == 0 else 'rot'}\n"

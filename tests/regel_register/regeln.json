@@ -3474,6 +3474,49 @@
      "fussWinkelStreichen("
     ]
    }
+  },
+  {
+   "id": "diagnose-beschreibt",
+   "titel": "Diagnose diktiert → Beschreibung im Befundtext, bei jeder Untersuchung (auch Nur-Befund-Weg): der Normalsatz der betroffenen Struktur wird durch die Beschreibung im Ordi-Wortlaut ersetzt (K&L-Tabelle bzw. Satz-Bibliothek), Grad/Seite exakt laut Diktat, nie schärfer, nichts Unbelegtes, Ergebnis/Titel unverändert; eigene diktierte Beschreibung gewinnt; KI-Schritt (maskiertes Claude wie der klassische Weg, 2. Versuch, sonst ohne KI + Hinweisleiste) mit deterministischer Prüfung (sonst verworfen + Hinweis). EXE ≡ Übung (nur_befund.fall_rendern → beschreibung.schritt). Darf nie wieder raus: Gate tests/offline/test_diagnose_beschreibung.py (Soll-Fälle RH123 Omarthrose, Gon-/Cox-/OSG-/Rhizarthrose, Osteochondrose HWS/LWS, Fersensporn, Arthrodese RH59, Hallux valgus, mehrere Diagnosen, eigene Beschreibung, Rest unauffällig) + Freigabe-Gate.",
+   "quelle": "Georg 16.12.2026 17:35 („Wir sagen diagnose und du beschreibst. Bei jeder Untersuchung“, RH123 09.12.), 17:4x („Wie ich im Oktober und November mit dir geübt habe hat das schon gut geklappt“), 17:5x („Das darf auch nie wieder raus!!!“); Konzept §6; kaiscribe-diagnose-beschreibung-n1",
+   "datum": "2026-12-16",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/beschreibung.py": [
+     "def schritt(intern, diktiert, normal, antworten=None, roh=None):",
+     "def pruefen(antwort, saetze, ergebnis, diktat, titel):",
+     "## KONFLIKT-REGELN"
+    ],
+    "source_code/nur_befund.py": [
+     "b = bs.schritt(intern_neu, dikt, normal_menge, antworten)", "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_menge)"
+    ],
+    "source_code/nb_sitzung.py": [
+     "def beschreiben(self, st, modell):",
+     "antworten=self.antworten"
+    ],
+    "source_code/RaKScribe.py": [
+     "self._nb_beschreiben(st)"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export async function nbBeschreiben("
+    ],
+    "web_app/src/App.tsx": [
+     "await nbBeschreiben(st, ant,"
+    ],
+    "tools/uebung/uebung_dienst.py": [
+     "antworten = _nb_antworten(body.get(\"antworten\"))"
+    ],
+    "tools/uebung/freigabe.py": [
+     "tests/offline/test_diagnose_beschreibung.py"
+    ],
+    ".github/workflows/test.yml": [
+     "python tests/offline/test_diagnose_beschreibung.py"
+    ],
+    "radiology_prompt.txt": [
+     "## KONFLIKT-REGELN",
+     "## GRUNDREGELN DR. RIEGLER"
+    ]
+   }
   }
  ]
 }

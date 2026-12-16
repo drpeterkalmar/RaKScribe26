@@ -433,7 +433,16 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  # Mammo-Regel (voruntersuchung.mammo_uebernehmen) – beide reine Funktionen ohne Netz/Unterprozess
                  "kompakt", "voruntersuchung",
                  # wortlaut-auto-uebernahme-n1: Satz-Bibliothek (Lesen satz_bibliothek.json + Schalter-Datei, ohne Netz)
-                 "satz_bibliothek"}, nb_imp)
+                 "satz_bibliothek",
+                 # diagnose-beschreibung-n1: Beschreibungs-Schritt – rein (Prompt bauen, Antwort prüfen), das Netz macht der
+                 # Aufrufer (EXE-Weiche bzw. Browser); eigene Sperre direkt darunter
+                 "beschreibung"}, nb_imp)
+bsm = ast.parse((ROOT / "source_code" / "beschreibung.py").read_text(encoding="utf-8"))
+bs_imp = {a.name.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: beschreibung ohne Netz (Stdlib + Befund-Regeln)",
+      bs_imp <= {"__future__", "hashlib", "json", "os", "re", "sys", "befund_regeln", "normalgeruest", "satz_bibliothek",
+                 "nur_befund"}, bs_imp)
 sbm = ast.parse((ROOT / "source_code" / "satz_bibliothek.py").read_text(encoding="utf-8"))
 sb_imp = {a.name.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.ImportFrom) and n.module}

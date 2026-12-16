@@ -15,7 +15,36 @@ export type NbStand = {
   // Teil B (kaiscribe-grundgeruest-bau-b): §8 Senf per Sprache, §9 „Unverändert zur Voruntersuchung“
   standard?: [number, number][]; senf?: SenfPunkt[]; senf_falsch?: { nr: number }[]; stt_hinweise?: string[];
   standardisiert?: [string, string][]; vorbefund_nachladen?: boolean;
+  // kaiscribe-diagnose-beschreibung-n1: fehlende KI-Antworten (Diagnose → Beschreibung) und ergänzte Sätze
+  prompts?: { id: string; prompt: string }[]; system_beschreibung?: string; beschrieben?: string[];
+  beschreibungen?: { titel: string; diktat: string; alt: string; neu: string }[];
 };
+
+export const BESCHREIBUNG_SYSTEM = 'Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON.';
+export type NbAntworten = Record<string, string | { ohne_ki: string }>;
+
+/** kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): fehlende Antworten des
+ *  Beschreibungs-Schritts beim Modell holen (maskiertes Claude wie der klassische Weg, zweiter Versuch, sonst ohne KI →
+ *  Hinweisleiste) und den Stand neu rechnen lassen. rechnen(antworten) = /api/nurbefund mit denselben Ereignissen.
+ *  modell(prompt, system) wirft OhneKi bzw. liefert null (Gemini-Handschalter → hier nie Gemini: ohne KI). */
+export async function nbBeschreiben(st: NbStand, antworten: NbAntworten, rechnen: (a: NbAntworten) => Promise<NbStand>,
+  modell: (prompt: string, system: string) => Promise<string | null>, runden = 2): Promise<NbStand> {
+  for (let r = 0; r < runden && st.prompts && st.prompts.length; r++) {
+    const offen = st.prompts.filter(p => !(p.id in antworten));
+    if (!offen.length) break;
+    await Promise.all(offen.map(async p => {
+      try {
+        const t = await modell(p.prompt, st.system_beschreibung || BESCHREIBUNG_SYSTEM);
+        antworten[p.id] = t === null ? { ohne_ki: 'kein Anthropic' } : t;
+      } catch (e: unknown) {
+        if (e instanceof Error && e.name === 'AbortError') throw e;
+        antworten[p.id] = { ohne_ki: (e instanceof Error ? e.name : 'ki_fehler').slice(0, 40) };
+      }
+    }));
+    st = await rechnen(antworten);
+  }
+  return st;
+}
 export type SenfPunkt = { nr: number; untersuchung: string; befund: string; ergebnis: string; sperre: string; uebernommen: boolean; falsch: boolean };
 export type NbZiel = 'vidierliste' | 'schreibraum';
 export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string };

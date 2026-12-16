@@ -58,7 +58,13 @@ export const zweiterVersuchSinnvoll = (e: unknown): boolean => {
   return true;
 };
 
+// kaiscribe-diagnose-beschreibung-n1: Beschreibungs-Schritt (source_code/beschreibung.py) – fester Anfang bis vor <abschnitt>
+export const BESCHR_ANFANG = 'Du beschreibst diktierte Diagnosen im Befundtext';
 export const festerAnfang = (p: string): string => {
+  if (p.startsWith(BESCHR_ANFANG)) {
+    const i = p.indexOf('\n<abschnitt>\n');
+    return i > 0 ? p.slice(0, i + 1) : '';
+  }
   if (p.startsWith(KORR_ANFANG)) {
     const i = p.lastIndexOf('\n\nRoh: ');
     return i > 0 ? p.slice(0, i + 7) : '';
@@ -96,7 +102,8 @@ export const maskieren = (prompt: string, namen: string[] = []): { fest: string;
   const maske = new Maske(namen);
   const rest = maske.maskieren(roh);
   maske.restpruefung([rest]);
-  const pflicht = [...new Set(diktatTeil(rest).match(PLATZHALTER) || [])].filter(p => p[1] === 'D').sort();
+  const pflicht = fest.startsWith(BESCHR_ANFANG) ? []
+    : [...new Set(diktatTeil(rest).match(PLATZHALTER) || [])].filter(p => p[1] === 'D').sort();
   return { fest, rest, maske, pflicht };
 };
 

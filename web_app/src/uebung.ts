@@ -220,8 +220,11 @@ export class UebungDienst {
   }
   /** kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Befund der Nur-Befund-Ansicht = nur_befund.rendern der Fassung im
    *  Dienst (Gerüst + Ereignisse; basis = von Hand geänderter Stand). Kein Modell. */
-  nurBefund(tag: string, id: string, ereignisse: NbEreignis[], basis = '') {
-    return this.rufen<NbStand>('/api/nurbefund', { method: 'POST', body: JSON.stringify({ tag, id, ereignisse, ...(basis ? { basis } : {}) }) });
+  // kaiscribe-diagnose-beschreibung-n1: antworten = KI-Antworten des Beschreibungs-Schritts (fehlende kommen als
+  // st.prompts zurück, nbBeschreiben in nurBefund.ts holt sie beim Modell)
+  nurBefund(tag: string, id: string, ereignisse: NbEreignis[], basis = '', antworten?: KetteAntworten) {
+    return this.rufen<NbStand>('/api/nurbefund', { method: 'POST', body: JSON.stringify({ tag, id, ereignisse, ...(basis ? { basis } : {}),
+      ...(antworten ? { antworten } : {}) }) });
   }
   /** → Vidierliste / → Schreibraum: zuletzt gewählte Einstellung je Kürzel (zentral, an jedem Gerät gleich). */
   nbZiel() { return this.rufen<{ ziel: NbZiel }>('/api/nbziel'); }

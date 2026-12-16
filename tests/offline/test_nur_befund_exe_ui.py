@@ -169,7 +169,9 @@ def erg(t):
     return t.rsplit("## Ergebnis", 1)[1]
 
 
-SATZ = "Mäßige medial betonte Femoropatellararthrose rechts."
+SATZ = "Mäßige medial betonte Femoropatellararthrose rechts"   # Ergebnis: + „(Arthrose Grad 3 nach Kellgren & Lawrence).“
+# diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): im Befund die Beschreibung
+KL3 = "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
 
 # ───────────────────────────── 1. Öffnen ─────────────────────────────
 app = neue_app()
@@ -190,8 +192,8 @@ check("2: Aufnahme ohne Frage, Einbau „nur_befund“, kein Ziel/Cursor", app._
       and app._einfuegen_ziel is None, (app._einbau, app._einfuegen_ziel))
 pause(app)
 t2 = app.result_text.text
-check("2: Pause → Abschnitt eingearbeitet (ohne INS): Testdiktat wörtlich in Beschreibung UND Ergebnis",
-      SATZ in bef(t2) and SATZ in erg(t2), t2)
+check("2: Pause → Abschnitt eingearbeitet (ohne INS): Beschreibung (K&L) im Befund, Testdiktat wörtlich im Ergebnis",
+      KL3 in bef(t2) and SATZ in erg(t2) and "arthrose" not in bef(t2).lower(), t2)
 check("2: kein Modellaufruf, genau 1 Spracherkennung (Abschnitt)", not MODELL and len(STT) == 1, (MODELL, STT))
 check("2: Aufnahme läuft weiter (Pause), Diktat links (ausgeblendet) mitgeschrieben",
       app._job.zustand == "PAUSED" and DIKTAT[0] in app.transcript_text.text, (app._job.zustand, app.transcript_text.text))
@@ -258,8 +260,9 @@ aufnehmen(app)
 app.toggle_recording()
 bis_ruhe(app)
 t5b = app.result_text.text
-check("5: Markierung überdiktiert – Beschreibung UND Ergebnis ziehen mit", "Mäßiggradige Gonarthrose medial." in bef(t5b)
-      and "Mäßiggradige Gonarthrose medial." in erg(t5b) and "Geringgradige" not in t5b, t5b)
+check("5: Markierung überdiktiert – Beschreibung UND Ergebnis ziehen mit", "Medial mäßiggradige Gelenksspaltverschmälerung"
+      in bef(t5b) and "Mäßiggradige Gonarthrose rechts medial (Arthrose Grad 3" in erg(t5b) and "Geringgradige" not in t5b
+      and "eringe Osteophytenbildung" not in t5b, t5b)
 
 # ───────────────────────────── 6. Ziel + Notiz ─────────────────────────────
 DIKTAT[0] = "Notiz: bitte Zuweiser anrufen. Zur Korrektur."

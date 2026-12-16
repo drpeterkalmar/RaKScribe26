@@ -57,11 +57,11 @@ import { SpeechMikeVerbindung, webHid, BELEGUNG, ledFuer, sendefaehig } from './
 import { diktatAnzeige, type Abschnitt } from './segmente.ts';
 // Umbau Schritt 9 (Gutachten P2-8): 16 kHz Int16 schon im Audio-Callback, WAV per Ausschnitt
 import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav } from './audio.ts';
-import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
+import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig, versucheAnthropic } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel } from './nurBefund.ts';
+import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten } from './nurBefund.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
@@ -1387,6 +1387,7 @@ export default function App() {
     && !!ueFall?.geruest_normal;
   const nbAnRef = useLatest(nbAn);
   const [nbStand, setNbStand] = useState<NbStand | null>(null);
+  const nbAntRef = useRef<NbAntworten>({});   // diagnose-beschreibung-n1: KI-Antworten des Falls (Beschreibung aus Diagnose)
   const nbSttRef = useLatest<string[] | undefined>(nbStand?.stt_hinweise);   // Teil B §8: Senf-Fachwörter für die Spracherkennung
   const [nbOffen, setNbOffen] = useState<number>(0);
   const [nbEolVor, setNbEolVor] = useState<boolean>(false);
@@ -1573,11 +1574,22 @@ export default function App() {
       nbEvRef.current = [];
     }
     const evs = [...nbEvRef.current, ev];
-    const st = await d.nurBefund(ueTagRef.current, f.id, evs, nbBasisRef.current);
+    const basis = nbBasisRef.current, ant = nbAntRef.current;
+    const st = await d.nurBefund(ueTagRef.current, f.id, evs, basis, ant);
     if (f !== ueFallRef.current) return;
     nbEvRef.current = evs;
     if (ev.art === 'ersetzen') setNbMarke(null);
     nbAnwenden(st);
+    // kaiscribe-diagnose-beschreibung-n1: diktierte Diagnose → Beschreibung (KI wie der klassische Weg, Dienst prüft)
+    if (st.prompts && st.prompts.length) {
+      setStatusText('Beschreibung zur Diagnose wird ergänzt …');
+      const ki = kiAnbieterAusSpeicher();
+      const st2 = await nbBeschreiben(st, ant, a => d.nurBefund(ueTagRef.current, f.id, evs, basis, a),
+        (p, sys) => versucheAnthropic('gen', p, sys, ki ? { ...ki, anbieter: 'anthropic' } : ki));
+      if (f !== ueFallRef.current || structuredReportRef.current !== nbLetzterRef.current || nbEvRef.current !== evs) return;
+      nbAnwenden(st2);
+      if (st2.beschrieben && st2.beschrieben.length) setStatusText('Beschreibung aus der Diagnose ergänzt – bitte prüfen');
+    }
   };
   const nbNachdiktatRef = useRef<string>('');
   const nbSchritt = (quelle: Promise<NbEreignis | null>) => {
@@ -1687,7 +1699,7 @@ export default function App() {
   };
   /** Neuer Fall: Ereignisse leeren, gemerktes Ziel, Grau-Marken des Gerüsts. */
   const nbFallStart = (tag: string, id: string) => {
-    nbEvRef.current = []; nbBasisRef.current = ''; nbLetzterRef.current = structuredReportRef.current;
+    nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
     nbOffenSetzen(0); nbEolRef.current = new EolVormerkung(); setNbEolVor(false); nbFertigRef.current = false;
     setNbMarke(null); nbAuswahlRef.current = null; setNbStand(null); setNbTippen('');
     setNbZiel(nbZielGemerkt); nbZielServerRef.current = nbZielGemerkt;
@@ -1713,7 +1725,7 @@ export default function App() {
       if (!live || live === nbVorschauRef.current) return;
       nbVorschauRef.current = live;
       const m = nbMarkeRef.current;
-      void d.nurBefund(ueTagRef.current, f.id, [...nbEvRef.current, nbEreignisAus(applyMisheard(live, MISHEARD_COMPILED), m)], nbBasisRef.current)
+      void d.nurBefund(ueTagRef.current, f.id, [...nbEvRef.current, nbEreignisAus(applyMisheard(live, MISHEARD_COMPILED), m)], nbBasisRef.current, nbAntRef.current)
         .then(st => {
           if (nbOffenRef.current > 0 || statusRef.current !== 'recording' || f !== ueFallRef.current
             || structuredReportRef.current !== nbLetzterRef.current) return;

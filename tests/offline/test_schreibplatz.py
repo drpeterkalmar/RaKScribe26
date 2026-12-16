@@ -74,7 +74,8 @@ inhalt = [z for z in Z if z["herkunft"] in (SP.DIKTIERT, SP.STANDARD)]
 check("S3a nur zwei Klassen (diktiert/Standard) für Befundstellen", {z["herkunft"] for z in inhalt} == {SP.DIKTIERT, SP.STANDARD})
 dz = [z for z in Z if z["herkunft"] == SP.DIKTIERT]
 check("S3b diktiert = genau die 2 diktierten Sätze (Befund + Ergebnis), Normaltext = Standard",
-      [z["text"].strip() for z in dz] == ["Geringe Gelenkspaltverschmälerung medial.", "Geringe Gonarthrose."]
+      [z["text"].strip() for z in dz] == ["Geringe Gelenkspaltverschmälerung medial.",
+                                          "Geringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."]
       and any(z["text"].startswith("Patella in regelrechter Position") and z["herkunft"] == SP.STANDARD for z in Z), [z["text"] for z in dz])
 check("S3c Zahlen: nur diktierte prüfen", SP.zusammenfassung(Z)["diktiert"] == 2 and SP.zusammenfassung(Z)["standard"] >= 6, SP.zusammenfassung(Z))
 check("S4a Zeile → Ton (Klick)", SP.ton_von(Z, dz[0]["nr"]) == 0.0 and SP.ton_von(Z, dz[1]["nr"]) == 9.0)
@@ -114,11 +115,13 @@ d = SP.nachdiktat(d, jetzt=20)
 d2, ok2, m2 = SP.oeffnen(d, "jh")
 check("S8c Arzt diktiert nach EOL nach → gesperrt (nur lesen)", d["zustand"] == SP.GESPERRT and not ok2 and "gesperrt" in m2.lower(), m2)
 check("S8d gesperrt → „erledigt“ geht nicht", not SP.erledigt(d, "uh")[1])
-neu_text = st["text"].replace("Geringe Gonarthrose.", "Mäßige Gonarthrose.")
+ALT_E = "Geringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."   # K&L-Klammer (diagnose-beschreibung-n1)
+NEU_E = "Mäßige Gonarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence)."
+neu_text = st["text"].replace(ALT_E, NEU_E)
 d = SP.abgabe(d, neu_text, EV, None, jetzt=30)
 check("S8e neue Fassung v2 mit Hinweis + Änderungen, Schreibkraft wird gewarnt", d["version"] == 2 and d["zustand"] == SP.ABGEGEBEN
       and "neue Fassung v2" in d["hinweis"] and "geöffnet" in d["hinweis"]
-      and ["-", "Geringe Gonarthrose."] in d["aenderung"] and ["+", "Mäßige Gonarthrose."] in d["aenderung"], d["hinweis"])
+      and ["-", ALT_E] in d["aenderung"] and ["+", NEU_E] in d["aenderung"], d["hinweis"])
 check("S8f alte Fassung bleibt lesbar", SP.ansicht(d, 1)["v"] == 1 and SP.ansicht(d)["v"] == 2)
 d = SP.rueckfrage(d, 7, "Geringe Gelenkspaltverschmälerung medial.", "Grad?", "uh")
 check("S8g Rückfrage gespeichert (offen, mit Fassung)", d["rueckfragen"][0]["offen"] and d["rueckfragen"][0]["v"] == 2)

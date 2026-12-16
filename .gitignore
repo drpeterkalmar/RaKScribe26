@@ -58,6 +58,7 @@ Befundvorlagen/
 !detect_fixtures.json
 !sync_fixtures.json
 !phrases.json
+!tests/offline/beschreibung_faelle.json
 !ordi_bausteine.json
 !ordi_bausteine_tests.json
 !masken.json

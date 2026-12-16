@@ -186,6 +186,9 @@ def status_text(aufnahme, pause, offen, eol_vorgemerkt):
 
 
 # ───────────────────────────── Sitzung je Fall ─────────────────────────────
+BESCHREIBUNG_SYSTEM = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."   # ≡ nurBefund.ts
+
+
 class Sitzung:
     """Nur-Befund-Stand eines Falls (≡ App.tsx nbFallStart/nbRechnen/nbZuruecksetzen). Keine Oberfläche, kein Modell."""
 
@@ -205,11 +208,36 @@ class Sitzung:
         self.fertig_gemerkt = False
         self.ziel = self.ziel_start or nb.ZIEL_VIDIERLISTE
         self.ziel_dienst = self.ziel_start   # zuletzt vom Stand gemeldetes Ziel („zur Korrektur“ diktiert)
+        self.antworten = {}          # diagnose-beschreibung-n1: KI-Antworten (Diagnose → Beschreibung) dieses Falls
+        self.ki_offen = 0            # … laufende KI-Aufrufe (EOL wartet wie auf einen offenen Abschnitt)
 
     def rechnen(self, ereignisse, basis=None):
         return nb.fall_rendern(self.intern, list(ereignisse), self.templates, self.cas, self.ibl_saetze,
                                basis=self.basis if basis is None else basis, ziel_start=self.ziel_start,
-                               senf=self.senf, vorbefund=self.vorbefund, leistungen=self.leistungen)
+                               senf=self.senf, vorbefund=self.vorbefund, leistungen=self.leistungen,
+                               antworten=self.antworten)
+
+    def beschreiben(self, st, modell):
+        """diagnose-beschreibung-n1 (≡ nurBefund.ts nbBeschreiben): fehlende Antworten holen (modell(prompt, system) →
+        Text, wirft bei „ohne KI“) und neu rechnen. Läuft im Hintergrund-Faden; gibt den neuen Stand zurück (oder st)."""
+        for _r in range(2):
+            offen = [p for p in (st.prompts or []) if p["id"] not in self.antworten]
+            if not offen:
+                break
+            for p in offen:
+                try:
+                    self.antworten[p["id"]] = modell(p["prompt"], BESCHREIBUNG_SYSTEM)
+                except Exception as e:   # noqa: BLE001 – ohne KI: Hinweisleiste, Befund bleibt wie eingearbeitet
+                    self.antworten[p["id"]] = {"ohne_ki": type(e).__name__[:40]}
+            st = self.rechnen(self.ereignisse)
+        return st
+
+    def beschreibung_uebernehmen(self, st, ereignisse, feld):
+        """Neuer Stand nach dem KI-Schritt nur, wenn inzwischen nichts passiert ist (gleiche Ereignisse, Feld unverändert)."""
+        if ereignisse is not self.ereignisse or self.hand_geaendert(feld):
+            return None
+        self.stand, self.letzter = st, st.text
+        return st
 
     def start(self):
         """Fall geöffnet: Gerüst gerendert (Marken grau), keine Ereignisse."""

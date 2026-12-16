@@ -1038,7 +1038,8 @@
    "id": "NB-KORRIGIERE",
    "herkunft": "Konzept Nur Befund (Georg 12.12.2026), kaiscribe-grundgeruest-bau-a",
    "regeln": [
-    "nur-befund-sprachkorrektur"
+    "nur-befund-sprachkorrektur",
+    "diagnose-beschreibt"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -1064,13 +1065,14 @@
      "text": "Korrigiere mäßiggradige statt geringgradige."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßiggradige Gonarthrose medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Gonarthrose medial."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Medial mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence)."
   },
   {
    "id": "NB-STREICHE",
    "herkunft": "Konzept Nur Befund (Georg 12.12.2026), kaiscribe-grundgeruest-bau-a",
    "regeln": [
-    "nur-befund-sprachkorrektur"
+    "nur-befund-sprachkorrektur",
+    "diagnose-beschreibt"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -1100,13 +1102,14 @@
      "text": "Kein Gelenkerguss. Streiche den letzten Satz."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringgradige Gonarthrose medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose medial."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Medial geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose rechts medial (Arthrose Grad 2 nach Kellgren & Lawrence)."
   },
   {
    "id": "NB-SEITE",
    "herkunft": "Konzept Nur Befund (Georg 12.12.2026), kaiscribe-grundgeruest-bau-a",
    "regeln": [
-    "nur-befund-sprachkorrektur"
+    "nur-befund-sprachkorrektur",
+    "diagnose-beschreibt"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -1132,7 +1135,7 @@
      "text": "Seite links."
     }
    ],
-   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringgradige Gonarthrose medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose medial."
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Medial geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose links medial (Arthrose Grad 2 nach Kellgren & Lawrence)."
   },
   {
    "id": "NB-MARKIERUNG",
@@ -1172,7 +1175,8 @@
    "id": "NB-KOPPLUNG-ERGEBNIS",
    "herkunft": "Konzept Nur Befund (Georg 12.12.2026), kaiscribe-grundgeruest-bau-a",
    "regeln": [
-    "nur-befund-kopplung"
+    "nur-befund-kopplung",
+    "diagnose-beschreibt"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -1198,7 +1202,7 @@
      "text": "Ergebnis: mäßiggradige Gonarthrose medial."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial mäßiggradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Gonarthrose medial."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial mäßiggradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence)."
   },
   {
    "id": "NB-KOPPLUNG-BESCHREIBUNG",
@@ -1236,7 +1240,8 @@
    "id": "NB-WIDERSPRUCH-ROT",
    "herkunft": "Konzept Nur Befund (Georg 12.12.2026), kaiscribe-grundgeruest-bau-a",
    "regeln": [
-    "nur-befund-kopplung"
+    "nur-befund-kopplung",
+    "diagnose-beschreibt"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -1258,7 +1263,7 @@
      "text": "Gelenkspalt medial geringgradig verschmälert. Ergebnis: mäßiggradige Gonarthrose medial."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Ergebnis und Beschreibung widersprechen sich im Grad („Mäßiggradige“ / „geringgradig“) – bitte klären\n\n## Ergebnis\nMäßiggradige Gonarthrose medial."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Ergebnis und Beschreibung widersprechen sich im Grad („Mäßiggradige“ / „geringgradig“) – bitte klären\n\n## Ergebnis\nMäßiggradige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence)."
   },
   {
    "id": "NB-LEISTE",
@@ -1315,7 +1320,8 @@
    "herkunft": "Konzept Nur Befund (Georg 12.12.2026), kaiscribe-grundgeruest-bau-a",
    "regeln": [
     "nur-befund-notiz",
-    "nur-befund-ziel"
+    "nur-befund-ziel",
+    "diagnose-beschreibt"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -1337,7 +1343,7 @@
      "text": "Geringgradige Gonarthrose medial. Notiz: bitte Vorbefund anfordern. Zur Korrektur."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringgradige Gonarthrose medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose medial.",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Medial geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose rechts medial (Arthrose Grad 2 nach Kellgren & Lawrence).",
    "soll_notizen": [
     "Bitte Vorbefund anfordern"
    ],
@@ -1987,7 +1993,8 @@
     "nur-befund-schreibplatz-zeile-ton",
     "nur-befund-schreibplatz-farben-nie-cas",
     "nur-befund-schreibplatz-sperre-version",
-    "nur-befund-schreibplatz-schalter"
+    "nur-befund-schreibplatz-schalter",
+    "diagnose-beschreibt"
    ],
    "leistungen": [
     {
@@ -2045,7 +2052,7 @@
    "soll_schreibplatz": {
     "diktiert": [
      "Mäßige Gelenkspaltverschmälerung medial.",
-     "Mäßige Gonarthrose medial."
+     "Mäßige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence)."
     ],
     "ton": {
      "Mäßige Gelenkspaltverschmälerung medial.": [
@@ -2054,7 +2061,7 @@
        2.6
       ]
      ],
-     "Mäßige Gonarthrose medial.": [
+     "Mäßige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence).": [
       [
        3.4,
        5.8
@@ -2065,7 +2072,7 @@
     "sperre_version": true,
     "schalter_aus": true
    },
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßige Gelenkspaltverschmälerung medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose medial.",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßige Gelenkspaltverschmälerung medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence).",
    "soll_notizen": [],
    "soll_fertig": true
   },
@@ -2190,7 +2197,8 @@
    "id": "NB-SCHREIB-ANGEGLICHEN",
    "herkunft": "Konzept Nur Befund §12 Schreibarbeitsplatz (Georg 12.12.2026), kaiscribe-grundgeruest-bau-c",
    "regeln": [
-    "nur-befund-schreibplatz-umformuliert"
+    "nur-befund-schreibplatz-umformuliert",
+    "diagnose-beschreibt"
    ],
    "leistungen": [
     {
@@ -2231,10 +2239,11 @@
    "soll_schreibplatz": {
     "diktiert": [
      "Geringe Gelenkspaltverschmälerung medial.",
-     "Geringe Gonarthrose."
+     "Geringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
     ],
     "umformuliert": [
-     "Geringe Gelenkspaltverschmälerung medial."
+     "Geringe Gelenkspaltverschmälerung medial.",
+     "Geringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
     ],
     "ton": {
      "Geringe Gelenkspaltverschmälerung medial.": [
@@ -2243,7 +2252,7 @@
        3.0
       ]
      ],
-     "Geringe Gonarthrose.": [
+     "Geringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).": [
       [
        3.5,
        5.0
@@ -2251,7 +2260,7 @@
      ]
     }
    },
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Gelenkspaltverschmälerung medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Gonarthrose.",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Gelenkspaltverschmälerung medial. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
    "soll_notizen": [],
    "soll_fertig": true
   },
@@ -3796,6 +3805,63 @@
    "kuerzel": "rg",
    "diktat": "Fuß rechts: Kein Hallux valgus. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.",
    "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nKein Hallux valgus. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.\n\n## Ergebnis\nKein Hallux valgus."
+  },
+  {
+   "id": "RH123-DIAGNOSE-BESCHREIBT",
+   "herkunft": "Übung 09.12., RH123 (Georg 16.12.2026: „Ich sage mäßiggradige Omarthrose. Warum schreibst du dann oben keine Beschreibung hin? … Wir sagen diagnose und du beschreibst. Bei jeder Untersuchung“)",
+   "regeln": [
+    "diagnose-beschreibt"
+   ],
+   "georg_fall": true,
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "sch2r",
+     "text": "Schultergelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Omarthrose."
+    }
+   ],
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nDer Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\nMäßiggradige Omarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "DIAGNOSE-BESCHREIBT-KNIE-GERING-LINKS",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n1, Soll-Fall Gonarthrose gering, Seite links",
+   "regeln": [
+    "diagnose-beschreibt"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "knie2l",
+     "text": "Kniegelenk li. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Gonarthrose."
+    }
+   ],
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Gonarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence)."
   }
  ]
 }

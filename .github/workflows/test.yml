@@ -228,6 +228,12 @@ jobs:
         run: python tests/offline/test_lektor.py
       - name: Regel-Register (jede freigegebene Befundregel mit Wortlaut in Prompt/Validator/Regeln, Skill 1–13/3a–3af)
         run: python tests/offline/test_regel_register.py
+      - name: Diagnose diktiert → Beschreibung (Soll-Fälle, Prüfung, EXE ≡ Übung) (kaiscribe-diagnose-beschreibung-n1, Georg 16.12.2026 „nie wieder raus“)
+        run: python tests/offline/test_diagnose_beschreibung.py
+      - name: Nur Befund – Einarbeitung, Kopplung, K&L, Dienst (kaiscribe-grundgeruest-bau-a; seit diagnose-beschreibung-n1 in CI)
+        run: python tests/offline/test_nur_befund.py
+      - name: Schreibarbeitsplatz – Herkunft, Ton, Fassungen (grundgeruest-bau-c; seit diagnose-beschreibung-n1 in CI)
+        run: python tests/offline/test_schreibplatz.py
       - name: KI-Mithören stiller Mitlauf (Kern + Läufer, nur Zahlen ins Buch) (kaiscribe-grundgeruest-bau-c-mitlauf)
         run: python tests/offline/test_mithoeren.py
       - name: Stiller Mitlauf Transcribe 1 neben Chirp (Fake-Audio/-lernen.db, nur Zahlen nach außen) (kaiscribe-transcribe1-mitlauf-n1)
