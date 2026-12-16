@@ -327,21 +327,30 @@ check("BI-RADS fehlt → eigene Zeile am Ende des Ergebnisses (nummeriert wie da
       m3.split("## Ergebnis")[1].strip().split("\n")[-1].endswith("BI-RADS 2."), m3)
 check("Prüfzeilen im Text gefunden (Übernehmen warnt)", len(K.pruefzeilen(t)) >= 1 and K.pruefzeilen(v3.text) == [])
 
-# ───────────── Standard (lws-becken-n1): Senf nie im Befund – Normaltext, Senf → Hinweisleiste, auffällig → Prüfzeile ─────────────
+# ───────────── Standard seit senf-vorschlag-wie-sm-n1 (Peter 16.12.2026): auffälliger Senf = Befund-Vorschlag des Abschnitts ─────────────
 v8 = K.vorschlag([LWS, BUE], T, senf=ZWEI, ctx=ctx_fuer([LWS, BUE]), ibl_bausteine=[])
-check("Standard: kein Senf-Satz im Befund/Ergebnis (Osteochondrose, Aortensklerose nur in der Hinweisleiste)",
-      "Osteochondrose" not in v8.text and "Aortensklerose" not in v8.text
-      and any("Osteochondrose L5/S1" in h and "Aortensklerose" in h for h in v8.senf_hinweise), v8.text + str(v8.senf_hinweise))
-check("… auffälliger Senf → rote Prüfzeile „Senf auffällig – Befund bitte diktieren“ im LWS-Abschnitt, Becken ohne",
-      v8.text.split("## Röntgen des Beckens")[0].count(K.PRUEF + K.SENF_AUFFAELLIG) == 1
-      and K.SENF_AUFFAELLIG not in v8.text.split("## Röntgen des Beckens")[1], v8.text)
-check("… Titel weiter vom Senf, Normaltext + Normal-Ergebnis je Untersuchung",
-      "## Röntgen der LWS in 2 Ebenen" in v8.text and "Regelrechte Darstellung der LWS." in v8.text
-      and "## Röntgen des Beckens" in v8.text and K.herkunft_text(v8).startswith("Gerüst"), v8.text)
+lws8, bk8 = v8.text.split("## Röntgen des Beckens")
+check("Standard: LWS (Senf auffällig) = Senf-Befund + Nebenbefund + Senf-Ergebnis wie im SM-Fenster, kein Normaltext",
+      "Osteochondrose L5/S1 mit Höhenminderung des Bandscheibenfachs. Lot ohne Besonderheiten." in lws8
+      and "Nebenbefund: Aortensklerose." in lws8 and "Osteochondrose L5/S1." in lws8.split("## Ergebnis")[1]
+      and "Normale Lordose" not in lws8 and "Regelrechte Darstellung der LWS" not in lws8, v8.text)
+check("… keine „Senf auffällig“-Prüfzeile mehr, keine Empfehlung, Becken (unauffällig) = Normaltext ohne Senf",
+      K.SENF_AUFFAELLIG not in v8.text and "empfohlen" not in v8.text and "Regelrechte Darstellung des Beckens." in bk8
+      and "Osteochondrose" not in bk8, v8.text)
+check("… Fußleiste „Senf übernommen – bitte prüfen (Titel)“, nie im Text; Senf-Zeilen für die Farbe",
+      "Senf übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen)" in v8.senf_hinweise
+      and K.SENF_UEBERNOMMEN not in v8.text and "Nebenbefund: Aortensklerose." in v8.senf_zeilen
+      and all(z in v8.text for z in v8.senf_zeilen) and not any("Lordose" in z for z in v8.senf_zeilen),
+      str(v8.senf_hinweise) + str(v8.senf_zeilen))
 v9 = K.vorschlag([FUSS2], T, senf=ABL, ctx=ctx_fuer([FUSS2], BS), ibl_bausteine=BS)
-check("Standard mit FROG: IB-Lab-Sätze bleiben, Senf-Sätze nicht, Abgleich-Prüfzeile bleibt",
-      "Varusstellung der Kleinzehe beidseits" in v9.text and "Gelenkspalt MTP I beidseits erhalten" not in v9.text
-      and "⚠ Prüfen: Senf Hallux valgus beidseits" in v9.text, v9.text)
+check("Standard mit FROG: Senf-Sätze + IB-Lab-Sätze, Abgleich-Prüfzeile bleibt rot, IB-Lab-Satz nicht senf-markiert",
+      "Varusstellung der Kleinzehe beidseits" in v9.text and "Gelenkspalt MTP I beidseits erhalten" in v9.text
+      and "⚠ Prüfen: Senf Hallux valgus beidseits" in v9.text
+      and not any("Varusstellung" in z for z in v9.senf_zeilen), v9.text + str(v9.senf_zeilen))
+v10 = K.vorschlag([LWS, BUE], T, senf=ZWEI, ctx=ctx_fuer([LWS, BUE]), ibl_bausteine=[], senf_vorschlag=False)
+check("Rückweg senf_vorschlag=False (KOMPAKT_SENF = hinweis) = 3.35.30: Normaltext + „Senf auffällig“-Prüfzeile",
+      "Osteochondrose" not in v10.text and K.PRUEF + K.SENF_AUFFAELLIG in v10.text
+      and any("Osteochondrose L5/S1" in h for h in v10.senf_hinweise), v10.text)
 check("Rückweg senf_im_befund=True (KOMPAKT_SENF = befund) = alter Weg",
       "Osteochondrose L5/S1" in K.vorschlag([LWS, BUE], T, senf=ZWEI, ctx=ctx_fuer([LWS, BUE]), ibl_bausteine=[],
                                             senf_im_befund=True).text)

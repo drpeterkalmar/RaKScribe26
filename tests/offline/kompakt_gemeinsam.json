@@ -62,27 +62,10 @@
   },
   {
    "fall": "fuss-frog",
-   "text": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: „Pes planus links (Calcaneusneigungswinkel 13,1°).“ nicht ins Ergebnis übernommen – Ergebnis unauffällig\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts links.",
-   "einf": [
-    [
-     8,
-     "⚠ Prüfen: Senf Längsgewölbe regelrecht. Beginnende Arthrose im Großzehengrundgelenk. Keine Fraktur, keine Osteolyse."
-    ],
-    [
-     8,
-     "⚠ Prüfen: Senf – Nebenbefund: Kleiner dorsaler Fersensporn."
-    ],
-    [
-     8,
-     "⚠ Prüfen: Senf Ergebnis: Beginnende Arthrose im Großzehengrundgelenk links."
-    ]
-   ],
-   "neu": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: „Pes planus links (Calcaneusneigungswinkel 13,1°).“ nicht ins Ergebnis übernommen – Ergebnis unauffällig\n⚠ Prüfen: Senf Ergebnis: Beginnende Arthrose im Großzehengrundgelenk links.\n⚠ Prüfen: Senf – Nebenbefund: Kleiner dorsaler Fersensporn.\n⚠ Prüfen: Senf Längsgewölbe regelrecht. Beginnende Arthrose im Großzehengrundgelenk. Keine Fraktur, keine Osteolyse.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts links.",
-   "keys": [
-    "beginnende arthrose im grosszehengrundgelenk links",
-    "kleiner dorsaler fersensporn",
-    "laengsgewoelbe regelrecht beginnende arthrose im grosszehengrundgelenk keine fraktur keine osteolyse"
-   ],
+   "text": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nLängsgewölbe regelrecht. Beginnende Arthrose im Großzehengrundgelenk. Keine Fraktur, keine Osteolyse.\nNebenbefund: Kleiner dorsaler Fersensporn.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: Befundtext „Längsgewölbe regelrecht.“ widerspricht IB Lab\n\n## Ergebnis\n1. Beginnende Arthrose im Großzehengrundgelenk links.\n2. Pes planus links (Calcaneusneigungswinkel 13,1°).",
+   "einf": [],
+   "neu": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nLängsgewölbe regelrecht. Beginnende Arthrose im Großzehengrundgelenk. Keine Fraktur, keine Osteolyse.\nNebenbefund: Kleiner dorsaler Fersensporn.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: Befundtext „Längsgewölbe regelrecht.“ widerspricht IB Lab\n\n## Ergebnis\n1. Beginnende Arthrose im Großzehengrundgelenk links.\n2. Pes planus links (Calcaneusneigungswinkel 13,1°).",
+   "keys": [],
    "zweiter": []
   },
   {
@@ -127,22 +110,10 @@
   },
   {
    "fall": "becken-hippo",
-   "text": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "einf": [
-    [
-     5,
-     "⚠ Prüfen: Senf Mäßige Coxarthrose beidseits mit Gelenkspaltverschmälerung und randständigen Osteophyten. Iliosakralgelenke unauffällig."
-    ],
-    [
-     5,
-     "⚠ Prüfen: Senf Ergebnis: Mäßige Coxarthrose beidseits."
-    ]
-   ],
-   "neu": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Senf Ergebnis: Mäßige Coxarthrose beidseits.\n⚠ Prüfen: Senf Mäßige Coxarthrose beidseits mit Gelenkspaltverschmälerung und randständigen Osteophyten. Iliosakralgelenke unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "keys": [
-    "maessige coxarthrose beidseits",
-    "maessige coxarthrose beidseits mit gelenkspaltverschmaelerung und randstaendigen osteofyten iliosakralgelenke unauffaellig"
-   ],
+   "text": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mäßige Coxarthrose beidseits mit Gelenkspaltverschmälerung und randständigen Osteophyten. Iliosakralgelenke unauffällig.\n\n## Ergebnis\nMäßige Coxarthrose beidseits.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "einf": [],
+   "neu": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mäßige Coxarthrose beidseits mit Gelenkspaltverschmälerung und randständigen Osteophyten. Iliosakralgelenke unauffällig.\n\n## Ergebnis\nMäßige Coxarthrose beidseits.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "keys": [],
    "zweiter": []
   },
   {
@@ -187,22 +158,10 @@
   },
   {
    "fall": "knie-koala",
-   "text": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
-   "einf": [
-    [
-     5,
-     "⚠ Prüfen: Senf Medial betonte Gelenkspaltverschmälerung mit kleinen Osteophyten. Kein Erguss."
-    ],
-    [
-     5,
-     "⚠ Prüfen: Senf Ergebnis: Mediale Gonarthrose rechts."
-    ]
-   ],
-   "neu": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Senf Ergebnis: Mediale Gonarthrose rechts.\n⚠ Prüfen: Senf Medial betonte Gelenkspaltverschmälerung mit kleinen Osteophyten. Kein Erguss.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
-   "keys": [
-    "medial betonte gelenkspaltverschmaelerung mit kleinen osteofyten kein erguss",
-    "mediale gonarthrose rechts"
-   ],
+   "text": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nMedial betonte Gelenkspaltverschmälerung mit kleinen Osteophyten. Kein Erguss.\n\n## Ergebnis\nMediale Gonarthrose rechts.",
+   "einf": [],
+   "neu": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nMedial betonte Gelenkspaltverschmälerung mit kleinen Osteophyten. Kein Erguss.\n\n## Ergebnis\nMediale Gonarthrose rechts.",
+   "keys": [],
    "zweiter": []
   },
   {
@@ -247,22 +206,10 @@
   },
   {
    "fall": "gws-squirrel",
-   "text": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Alignementlinien regelrecht.\nWirbelkörper: Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Kortikale Randkonturen, einschließlich Platae terminales, glatt und scharf begrenzt.\nBogenwurzeln und Querfortsätze: Regelrecht konfiguriert.\nZwischenwirbelräume und Spinalkanal: Normal weit.\nRippen: Mitdargestellte Anteile unauffällig.\nWeichteile: Keine radiopaken Fremdkörper.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nGeringgradige rechtskonvexe Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "einf": [
-    [
-     10,
-     "⚠ Prüfen: Senf Leichte skoliotische Fehlhaltung der BWS. Wirbelkörper regelrecht konfiguriert. Beckenkämme gleich hoch."
-    ],
-    [
-     10,
-     "⚠ Prüfen: Senf Ergebnis: Leichte Skoliose der BWS."
-    ]
-   ],
-   "neu": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Alignementlinien regelrecht.\nWirbelkörper: Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Kortikale Randkonturen, einschließlich Platae terminales, glatt und scharf begrenzt.\nBogenwurzeln und Querfortsätze: Regelrecht konfiguriert.\nZwischenwirbelräume und Spinalkanal: Normal weit.\nRippen: Mitdargestellte Anteile unauffällig.\nWeichteile: Keine radiopaken Fremdkörper.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Senf Ergebnis: Leichte Skoliose der BWS.\n⚠ Prüfen: Senf Leichte skoliotische Fehlhaltung der BWS. Wirbelkörper regelrecht konfiguriert. Beckenkämme gleich hoch.\n\n## Ergebnis\nGeringgradige rechtskonvexe Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "keys": [
-    "leichte skoliose der bws",
-    "leichte skoliotische fehlhaltung der bws wirbelkoerper regelrecht konfiguriert beckenkaemme gleich hoch"
-   ],
+   "text": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Leichte skoliotische Fehlhaltung der BWS. Wirbelkörper regelrecht konfiguriert. Beckenkämme gleich hoch.\n⚠ Prüfen: SQUIRREL: Befundtext „Leichte skoliotische Fehlhaltung der BWS.“ nennt schon eine Krümmung (nicht diktiert)\n\n## Ergebnis\n1. Geringgradige rechtskonvexe Skoliose der BWS.\n2. Leichte Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "einf": [],
+   "neu": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Leichte skoliotische Fehlhaltung der BWS. Wirbelkörper regelrecht konfiguriert. Beckenkämme gleich hoch.\n⚠ Prüfen: SQUIRREL: Befundtext „Leichte skoliotische Fehlhaltung der BWS.“ nennt schon eine Krümmung (nicht diktiert)\n\n## Ergebnis\n1. Geringgradige rechtskonvexe Skoliose der BWS.\n2. Leichte Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "keys": [],
    "zweiter": []
   },
   {
@@ -307,22 +254,10 @@
   },
   {
    "fall": "lws-rho",
-   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
-   "einf": [
-    [
-     7,
-     "⚠ Prüfen: Senf Osteochondrose L4/5 mit Höhenminderung des Bandscheibenfachs. Spondylarthrose der unteren LWS. Lot ohne Besonderheiten."
-    ],
-    [
-     7,
-     "⚠ Prüfen: Senf Ergebnis: Osteochondrose L4/5, Spondylarthrose."
-    ]
-   ],
-   "neu": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n⚠ Prüfen: Senf Ergebnis: Osteochondrose L4/5, Spondylarthrose.\n⚠ Prüfen: Senf Osteochondrose L4/5 mit Höhenminderung des Bandscheibenfachs. Spondylarthrose der unteren LWS. Lot ohne Besonderheiten.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
-   "keys": [
-    "osteochondrose l4 5 mit hoehenminderung des bandscheibenfachs spondylarthrose der unteren lws lot ohne besonderheiten",
-    "osteochondrose l4 5 spondylarthrose"
-   ],
+   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nOsteochondrose L4/5 mit Höhenminderung des Bandscheibenfachs. Spondylarthrose der unteren LWS. Lot ohne Besonderheiten.\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n\n## Ergebnis\nOsteochondrose L4/5, Spondylarthrose.",
+   "einf": [],
+   "neu": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nOsteochondrose L4/5 mit Höhenminderung des Bandscheibenfachs. Spondylarthrose der unteren LWS. Lot ohne Besonderheiten.\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n\n## Ergebnis\nOsteochondrose L4/5, Spondylarthrose.",
+   "keys": [],
    "zweiter": []
   },
   {
@@ -377,27 +312,10 @@
   },
   {
    "fall": "thorax",
-   "text": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nUnauffälliger Befund.",
-   "einf": [
-    [
-     5,
-     "⚠ Prüfen: Senf Herz normal groß. Keine Infiltrate, keine Stauungszeichen. Sinus frei."
-    ],
-    [
-     5,
-     "⚠ Prüfen: Senf – Nebenbefund: Degenerative Veränderungen der BWS."
-    ],
-    [
-     5,
-     "⚠ Prüfen: Senf Ergebnis: Kein Hinweis auf ein akutes kardiopulmonales Geschehen."
-    ]
-   ],
-   "neu": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Senf Ergebnis: Kein Hinweis auf ein akutes kardiopulmonales Geschehen.\n⚠ Prüfen: Senf – Nebenbefund: Degenerative Veränderungen der BWS.\n⚠ Prüfen: Senf Herz normal groß. Keine Infiltrate, keine Stauungszeichen. Sinus frei.\n\n## Ergebnis\nUnauffälliger Befund.",
-   "keys": [
-    "degenerative veraenderungen der bws",
-    "herz normal gross keine infiltrate keine stauungszeichen sinus frei",
-    "kein hinweis auf ein akutes kardiopulmonales geschehen"
-   ],
+   "text": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nHerz normal groß. Keine Infiltrate, keine Stauungszeichen. Sinus frei.\nNebenbefund: Degenerative Veränderungen der BWS.\n\n## Ergebnis\nKein Hinweis auf ein akutes kardiopulmonales Geschehen.",
+   "einf": [],
+   "neu": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nHerz normal groß. Keine Infiltrate, keine Stauungszeichen. Sinus frei.\nNebenbefund: Degenerative Veränderungen der BWS.\n\n## Ergebnis\nKein Hinweis auf ein akutes kardiopulmonales Geschehen.",
+   "keys": [],
    "zweiter": []
   },
   {
@@ -576,22 +494,10 @@
   },
   {
    "fall": "mehrfach",
-   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung der LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "einf": [
-    [
-     6,
-     "⚠ Prüfen: Senf Mehrsegmentale Osteochondrose L3–S1. Aortensklerose."
-    ],
-    [
-     6,
-     "⚠ Prüfen: Senf Ergebnis: Mehrsegmentale Osteochondrose der unteren LWS."
-    ]
-   ],
-   "neu": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Senf Ergebnis: Mehrsegmentale Osteochondrose der unteren LWS.\n⚠ Prüfen: Senf Mehrsegmentale Osteochondrose L3–S1. Aortensklerose.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "keys": [
-    "mehrsegmentale osteochondrose der unteren lws",
-    "mehrsegmentale osteochondrose l3 s1 aortensklerose"
-   ],
+   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nMehrsegmentale Osteochondrose L3–S1. Aortensklerose.\n\n## Ergebnis\nMehrsegmentale Osteochondrose der unteren LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "einf": [],
+   "neu": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nMehrsegmentale Osteochondrose L3–S1. Aortensklerose.\n\n## Ergebnis\nMehrsegmentale Osteochondrose der unteren LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "keys": [],
    "zweiter": []
   }
  ],
@@ -827,7 +733,7 @@
  ],
  "werte_lesen": [
   {
-   "text": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: „Pes planus links (Calcaneusneigungswinkel 13,1°).“ nicht ins Ergebnis übernommen – Ergebnis unauffällig\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts links.",
+   "text": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nLängsgewölbe regelrecht. Beginnende Arthrose im Großzehengrundgelenk. Keine Fraktur, keine Osteolyse.\nNebenbefund: Kleiner dorsaler Fersensporn.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: Befundtext „Längsgewölbe regelrecht.“ widerspricht IB Lab\n\n## Ergebnis\n1. Beginnende Arthrose im Großzehengrundgelenk links.\n2. Pes planus links (Calcaneusneigungswinkel 13,1°).",
    "werte": {
     "acr": "",
     "birads": ""
@@ -841,7 +747,7 @@
    }
   },
   {
-   "text": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "text": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mäßige Coxarthrose beidseits mit Gelenkspaltverschmälerung und randständigen Osteophyten. Iliosakralgelenke unauffällig.\n\n## Ergebnis\nMäßige Coxarthrose beidseits.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
    "werte": {
     "acr": "",
     "birads": ""
@@ -855,7 +761,7 @@
    }
   },
   {
-   "text": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "text": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nMedial betonte Gelenkspaltverschmälerung mit kleinen Osteophyten. Kein Erguss.\n\n## Ergebnis\nMediale Gonarthrose rechts.",
    "werte": {
     "acr": "",
     "birads": ""
@@ -869,7 +775,7 @@
    }
   },
   {
-   "text": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Alignementlinien regelrecht.\nWirbelkörper: Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Kortikale Randkonturen, einschließlich Platae terminales, glatt und scharf begrenzt.\nBogenwurzeln und Querfortsätze: Regelrecht konfiguriert.\nZwischenwirbelräume und Spinalkanal: Normal weit.\nRippen: Mitdargestellte Anteile unauffällig.\nWeichteile: Keine radiopaken Fremdkörper.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nGeringgradige rechtskonvexe Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "text": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Leichte skoliotische Fehlhaltung der BWS. Wirbelkörper regelrecht konfiguriert. Beckenkämme gleich hoch.\n⚠ Prüfen: SQUIRREL: Befundtext „Leichte skoliotische Fehlhaltung der BWS.“ nennt schon eine Krümmung (nicht diktiert)\n\n## Ergebnis\n1. Geringgradige rechtskonvexe Skoliose der BWS.\n2. Leichte Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
    "werte": {
     "acr": "",
     "birads": ""
@@ -883,7 +789,7 @@
    }
   },
   {
-   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nOsteochondrose L4/5 mit Höhenminderung des Bandscheibenfachs. Spondylarthrose der unteren LWS. Lot ohne Besonderheiten.\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n\n## Ergebnis\nOsteochondrose L4/5, Spondylarthrose.",
    "werte": {
     "acr": "",
     "birads": ""
@@ -897,7 +803,7 @@
    }
   },
   {
-   "text": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nUnauffälliger Befund.",
+   "text": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nHerz normal groß. Keine Infiltrate, keine Stauungszeichen. Sinus frei.\nNebenbefund: Degenerative Veränderungen der BWS.\n\n## Ergebnis\nKein Hinweis auf ein akutes kardiopulmonales Geschehen.",
    "werte": {
     "acr": "",
     "birads": ""
@@ -953,7 +859,7 @@
    }
   },
   {
-   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung der LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nMehrsegmentale Osteochondrose L3–S1. Aortensklerose.\n\n## Ergebnis\nMehrsegmentale Osteochondrose der unteren LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
    "werte": {
     "acr": "",
     "birads": ""
@@ -1268,11 +1174,10 @@
  ],
  "pruefzeilen": [
   {
-   "text": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: „Pes planus links (Calcaneusneigungswinkel 13,1°).“ nicht ins Ergebnis übernommen – Ergebnis unauffällig\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts links.",
+   "text": "## Röntgen des linken Fußes in 2 Ebenen\n\n## Befund\nLängsgewölbe regelrecht. Beginnende Arthrose im Großzehengrundgelenk. Keine Fraktur, keine Osteolyse.\nNebenbefund: Kleiner dorsaler Fersensporn.\n⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)\nCalcaneusneigungswinkel links 13,1° (IB Lab FROG).\n⚠ Prüfen: FROG: Befundtext „Längsgewölbe regelrecht.“ widerspricht IB Lab\n\n## Ergebnis\n1. Beginnende Arthrose im Großzehengrundgelenk links.\n2. Pes planus links (Calcaneusneigungswinkel 13,1°).",
    "zeilen": [
     "⚠ Prüfen: Senf Längsgewölbe regelrecht – FROG Calcaneusneigungswinkel 13,1° (abgeflacht)",
-    "⚠ Prüfen: Senf auffällig – Befund bitte diktieren",
-    "⚠ Prüfen: FROG: „Pes planus links (Calcaneusneigungswinkel 13,1°).“ nicht ins Ergebnis übernommen – Ergebnis unauffällig"
+    "⚠ Prüfen: FROG: Befundtext „Längsgewölbe regelrecht.“ widerspricht IB Lab"
    ]
   },
   {
@@ -1282,29 +1187,25 @@
    ]
   },
   {
-   "text": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "zeilen": [
-    "⚠ Prüfen: Senf auffällig – Befund bitte diktieren"
-   ]
+   "text": "## Röntgen des Beckens\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mäßige Coxarthrose beidseits mit Gelenkspaltverschmälerung und randständigen Osteophyten. Iliosakralgelenke unauffällig.\n\n## Ergebnis\nMäßige Coxarthrose beidseits.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "zeilen": []
   },
   {
    "text": "## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 5 mm, links tieferstehend. Der LCE-Winkel beträgt rechts 31° und links 29°. Der CCD-Winkel beträgt rechts 131° und links 133°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, CCD = Caput-Collum-Diaphysen-Winkel. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
    "zeilen": []
   },
   {
-   "text": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
-   "zeilen": [
-    "⚠ Prüfen: Senf auffällig – Befund bitte diktieren"
-   ]
+   "text": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nMedial betonte Gelenkspaltverschmälerung mit kleinen Osteophyten. Kein Erguss.\n\n## Ergebnis\nMediale Gonarthrose rechts.",
+   "zeilen": []
   },
   {
    "text": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
    "zeilen": []
   },
   {
-   "text": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Alignementlinien regelrecht.\nWirbelkörper: Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Kortikale Randkonturen, einschließlich Platae terminales, glatt und scharf begrenzt.\nBogenwurzeln und Querfortsätze: Regelrecht konfiguriert.\nZwischenwirbelräume und Spinalkanal: Normal weit.\nRippen: Mitdargestellte Anteile unauffällig.\nWeichteile: Keine radiopaken Fremdkörper.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nGeringgradige rechtskonvexe Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "text": "## Ganzaufnahme der Wirbelsäule a.p.\n\n## Befund\nWirbelsäule: Rechtskonvexe skoliotische Krümmung der BWS (Th6–Th11) mit einem Cobb-Winkel von 18°. Leichte skoliotische Fehlhaltung der BWS. Wirbelkörper regelrecht konfiguriert. Beckenkämme gleich hoch.\n⚠ Prüfen: SQUIRREL: Befundtext „Leichte skoliotische Fehlhaltung der BWS.“ nennt schon eine Krümmung (nicht diktiert)\n\n## Ergebnis\n1. Geringgradige rechtskonvexe Skoliose der BWS.\n2. Leichte Skoliose der BWS.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
    "zeilen": [
-    "⚠ Prüfen: Senf auffällig – Befund bitte diktieren"
+    "⚠ Prüfen: SQUIRREL: Befundtext „Leichte skoliotische Fehlhaltung der BWS.“ nennt schon eine Krümmung (nicht diktiert)"
    ]
   },
   {
@@ -1312,9 +1213,8 @@
    "zeilen": []
   },
   {
-   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nOsteochondrose L4/5 mit Höhenminderung des Bandscheibenfachs. Spondylarthrose der unteren LWS. Lot ohne Besonderheiten.\n⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen\n\n## Ergebnis\nOsteochondrose L4/5, Spondylarthrose.",
    "zeilen": [
-    "⚠ Prüfen: Senf auffällig – Befund bitte diktieren",
     "⚠ Prüfen: Rho: Score 8 von 10 (LWS) – Rho-Regel erfüllt, DEXA-Abklärung prüfen"
    ]
   },
@@ -1323,10 +1223,8 @@
    "zeilen": []
   },
   {
-   "text": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nUnauffälliger Befund.",
-   "zeilen": [
-    "⚠ Prüfen: Senf auffällig – Befund bitte diktieren"
-   ]
+   "text": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nHerz normal groß. Keine Infiltrate, keine Stauungszeichen. Sinus frei.\nNebenbefund: Degenerative Veränderungen der BWS.\n\n## Ergebnis\nKein Hinweis auf ein akutes kardiopulmonales Geschehen.",
+   "zeilen": []
   },
   {
    "text": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nUnauffälliger Befund.",
@@ -1361,10 +1259,8 @@
    "zeilen": []
   },
   {
-   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung der LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "zeilen": [
-    "⚠ Prüfen: Senf auffällig – Befund bitte diktieren"
-   ]
+   "text": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nMehrsegmentale Osteochondrose L3–S1. Aortensklerose.\n\n## Ergebnis\nMehrsegmentale Osteochondrose der unteren LWS.\n\n## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "zeilen": []
   },
   {
    "text": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.\n\n## Beckenübersicht stehend\n\n## Befund\nDer LCE-Winkel beträgt rechts 33° und links 32°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",

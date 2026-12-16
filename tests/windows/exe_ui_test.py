@@ -1602,11 +1602,12 @@ ck("Text beim Drüberfahren am Lämpchen sichtbar (Statuszeile unten, im selben 
    f"{gk('tipp_gelb', 'status')} / {gk('tipp_gelb', 'lampe_text')} / {gk('tipp_gelb', 'toplevels')}")
 gruen = KK.get("gruen") or {}
 rv = str(gruen.get("result_voll"))
-# kaiscribe-kompakt-lws-becken-n1 (15.12.2026): Senf-Sätze nie im Befund – Normaltext + IB Lab, Senf → Fußleiste
-ck("Senf kommt → Senf-Titel, Normaltext, Prüfzeilen (Abgleich + „Senf auffällig“), KEINE Senf-Sätze, IB-Lab-Satz bleibt, grün",
-   rv.startswith("## Röntgen des linken Fußes in 2 Ebenen") and "Abgeflachtes Längsgewölbe." not in rv
-   and "Kleiner plantarer Fersensporn" not in rv and "⚠ Prüfen: Senf Pes planus links" in rv
-   and "⚠ Prüfen: Senf auffällig – Befund bitte diktieren" in rv
+# kaiscribe-senf-vorschlag-wie-sm-n1 (16.12.2026): auffälliger Senf = Befund-Vorschlag (wie im SM-Fenster), senf-gelb markiert
+ck("Senf kommt (auffällig) → Senf-Titel, Senf-Befund + Nebenbefund als Vorschlag, Abgleich-Prüfzeile, keine „Senf auffällig“-"
+   "Zeile, IB-Lab-Satz bleibt, Senf-Zeilen markiert, grün",
+   rv.startswith("## Röntgen des linken Fußes in 2 Ebenen") and "Abgeflachtes Längsgewölbe." in rv
+   and "Kleiner plantarer Fersensporn" in rv and "⚠ Prüfen: Senf Pes planus links" in rv
+   and "Senf auffällig – Befund bitte diktieren" not in rv and int(gk("gruen", "senf_markiert", 0) or 0) >= 1
    and "Calcaneusneigungswinkel links 12,4°" in rv and gk("gruen", "lampe") == "gruen", rv[:600] + " / " + str(gk("gruen", "lampe_text")))
 ck("⋯-Menü öffnet als Dropdown im Fenster (kein Zweitfenster)", gk("menue", "toplevels") == 0)
 ck("Übernehmen mit Prüfzeile → erst Warnung in der Fußleiste, nichts an CAS",

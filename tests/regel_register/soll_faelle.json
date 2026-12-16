@@ -274,11 +274,12 @@
   },
   {
    "id": "RH80-KP-OEFFNEN",
-   "herkunft": "Übung Tag 03.12., RH80 kp (Senf mit Marken „[hüop] Befund: …“ je CAS-Untersuchung; vorher Kombi-Titel, „… Befund:“, Hüfte links doppelt); Soll ab kaiscribe-kompakt-lws-becken-n1 (15.12.2026): Senf nie im Befund → Normaltext",
+   "herkunft": "Übung Tag 03.12., RH80 kp (Senf mit Marken „[hüop] Befund: …“ je CAS-Untersuchung; vorher Kombi-Titel, „… Befund:“, Hüfte links doppelt); Soll ab kaiscribe-kompakt-lws-becken-n1 (15.12.2026): Senf nie im Befund → Normaltext; Soll ab kaiscribe-senf-vorschlag-wie-sm-n1 (16.12.2026): auffälliger Senf = Befund-Vorschlag",
    "regeln": [
     "kp-senf-je-untersuchung",
     "kp-senf-nie-im-befund",
-    "kp-senf-ohne-vermerke"
+    "kp-senf-ohne-vermerke",
+    "kp-senf-vorschlag-auffaellig"
    ],
    "georg_fall": false,
    "leistungen": [
@@ -373,7 +374,7 @@
    "kuerzel": "kp",
    "browser": false,
    "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = geruest.json[kp] = kompakt.vorschlag)",
-   "soll": "## Röntgen des Hüftgelenks bei Endoprothese\n\n## Befund\nHüftgelenk: Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation, keine Sinterung des Schaftes). Kein Anhaltspunkt für eine periprothetische Fraktur oder Luxation. Regelrechte knöcherne Integration bzw. intakter Zementmantel. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.\n\n## Röntgen des linken Hüftgelenks in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes links."
+   "soll": "## Röntgen des Hüftgelenks bei Endoprothese\n\n## Befund\nHüft-TEP rechts mit langem Revisionsschaft, schraubenfixierter Pfanne und 3 Cerclagen. Ausgedehnte heterotope Ossifikationen periartikulär und um die Trochanter-major-Region; dieser wirkt fragmentiert, ehemalige Fraktur/Osteotomie möglich. Artikulation regelrecht, keine Luxation. Kein sicherer Lockerungssaum, keine frische periprothetische Fraktur erkennbar.\nNebenbefund: Phlebolithen im kleinen Becken.\n\n## Ergebnis\nHüft-TEP rechts (Revisionsschaft, Cerclagen) ohne sichere Lockerungszeiche….\n\n## Röntgen des linken Hüftgelenks in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes links."
   },
   {
    "id": "GA-ALLES-UNAUFFAELLIG",
@@ -2998,10 +2999,11 @@
   },
   {
    "id": "KP-LWS-FUNKTION",
-   "herkunft": "Peter 15.12.2026 RH 137 kp Kompakt („Hier ging was schief“: LWS-Titel doppelt, Senf-Satz als Becken-Befund), maskiert – Kombi LWS + Funktion allein, Senf auffällig",
+   "herkunft": "Peter 15.12.2026 RH 137 kp Kompakt („Hier ging was schief“: LWS-Titel doppelt, Senf-Satz als Becken-Befund), maskiert – Kombi LWS + Funktion allein, Senf auffällig; Soll ab kaiscribe-senf-vorschlag-wie-sm-n1 (16.12.2026): auffälliger Senf = Befund-Vorschlag",
    "regeln": [
     "kp-funktion-ein-abschnitt",
-    "kp-senf-nie-im-befund"
+    "kp-senf-nie-im-befund",
+    "kp-senf-vorschlag-auffaellig"
    ],
    "georg_fall": false,
    "leistungen": [
@@ -3047,12 +3049,12 @@
     "zeit": "2099-12-15T14:28:04"
    },
    "soll_hinweise": [
-    "Senf Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen: Osteochondrose L4/5"
+    "Senf übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen)"
    ],
    "kuerzel": "kp",
    "browser": false,
    "browser_grund": "wie RH57-KP-OEFFNEN",
-   "soll": "## Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\n⚠ Prüfen: Senf auffällig – Befund bitte diktieren\n\n## Ergebnis\nRegelrechte Darstellung der LWS. Kein Hinweis auf eine segmentale Instabilität."
+   "soll": "## Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nOsteochondrose L4/5. In Inklination/Reklination keine Instabilität.\n\n## Ergebnis\nOsteochondrose L4/5 ohne Instabilität."
   },
   {
    "id": "KP-LWS-FUNKTION-BECKEN",
@@ -3111,6 +3113,382 @@
    "diktat": "Schulter rechts: Kleine Zyste im Humeruskopf - DD älteres Trauma Punkt",
    "kuerzel": "kp",
    "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nKleine Zyste im Humeruskopf - DD älteres Trauma.\n\n## Ergebnis\nKleine Zyste im Humeruskopf - DD älteres Trauma."
+  },
+  {
+   "id": "RH79-KP-SENF-VORSCHLAG",
+   "herkunft": "Peter 16.12.2026 RH 79 kp clavl (Kompakt zeigte Normaltext + „Senf auffällig“, SM-Fenster den Senf als Befund – „Warum machst du es nicht so wie im SpeechMagic-Senf?“), maskiert",
+   "regeln": [
+    "kp-senf-vorschlag-auffaellig",
+    "kp-senf-nie-im-befund"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "clavl",
+     "text": "Clavicula li.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "clavicula",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991216079",
+    "eintraege": [
+     {
+      "id": "f_61b58cb68483",
+      "status": "fertig",
+      "zeit": "2099-12-16T10:56:04",
+      "art": "Röntgen",
+      "untersuchung": "clavl",
+      "titel": {
+       "clavl": "Röntgen der linken Clavicula"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 79 · clavl · Befund: AC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).",
+       "RH 79 · clavl · Ergebnis: AC-Gelenksarthrose links.",
+       "RH 79 · Vergleich: ohne Voraufnahme"
+      ]
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 79 · clavl · Befund: AC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).",
+     "RH 79 · clavl · Ergebnis: AC-Gelenksarthrose links.",
+     "RH 79 · Vergleich: ohne Voraufnahme"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2099-12-16T10:56:04"
+   },
+   "soll_hinweise": [
+    "Senf übernommen – bitte prüfen (Röntgen der linken Clavicula)"
+   ],
+   "nicht_hinweise": [
+    "Senf auffällig"
+   ],
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen der linken Clavicula\n\n## Befund\nAC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).\n\n## Ergebnis\nAC-Gelenksarthrose links."
+  },
+  {
+   "id": "RH91-KP-SENF-VORSCHLAG",
+   "herkunft": "Peter 16.12.2026 RH 91 kp fingl (Senf auffällig, Kompakt zeigte Normaltext), maskiert",
+   "regeln": [
+    "kp-senf-vorschlag-auffaellig"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "fingl",
+     "text": "Finger li.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "finger_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991216091",
+    "eintraege": [
+     {
+      "id": "f_465ce0285c92",
+      "status": "fertig",
+      "zeit": "2099-12-16T11:20:32",
+      "art": "Röntgen",
+      "untersuchung": "fingl",
+      "titel": {
+       "fingl": "Röntgen des Fingers links in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 91 · fingl · Befund: Kleine punktförmige, sehr dichte (metalldichte) Verschattung im Weichteil seitlich am Caput ossis metacarpalis I links, in beiden Ebenen; am ehesten Fremdkörper, DD kleines knöchernes Ausrissfragment am MCP-I-Gelenk.",
+       "RH 91 · fingl · Ergebnis: Fraglicher kleiner Fremdkörper DD Ausrissfragment am MCP-I-Gelenk links.",
+       "RH 91 · Vergleich: ohne Voraufnahme"
+      ]
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 91 · fingl · Befund: Kleine punktförmige, sehr dichte (metalldichte) Verschattung im Weichteil seitlich am Caput ossis metacarpalis I links, in beiden Ebenen; am ehesten Fremdkörper, DD kleines knöchernes Ausrissfragment am MCP-I-Gelenk.",
+     "RH 91 · fingl · Ergebnis: Fraglicher kleiner Fremdkörper DD Ausrissfragment am MCP-I-Gelenk links.",
+     "RH 91 · Vergleich: ohne Voraufnahme"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2099-12-16T11:20:32"
+   },
+   "soll_hinweise": [
+    "Senf übernommen – bitte prüfen"
+   ],
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN",
+   "soll": "## Röntgen des Fingers links in 2 Ebenen\n\n## Befund\nKleine punktförmige, sehr dichte (metalldichte) Verschattung im Weichteil seitlich am Caput ossis metacarpalis I links, in beiden Ebenen; am ehesten Fremdkörper, DD kleines knöchernes Ausrissfragment am MCP-I-Gelenk.\n\n## Ergebnis\nFraglicher kleiner Fremdkörper DD Ausrissfragment am MCP-I-Gelenk links."
+  },
+  {
+   "id": "RH42-KP-SENF-FROG",
+   "herkunft": "Peter 16.12.2026 RH 42 kp fuss2 (Fuß bds., Senf auffällig) + IB Lab FROG beidseits (Baustein maskiert aus frog_1911_beidseits): Senf-Befund + FROG-Winkelzeilen bleiben",
+   "regeln": [
+    "kp-senf-vorschlag-auffaellig"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "fuss2",
+     "text": "Fuß bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001190011",
+     "ziffer": 1,
+     "modul": "frog",
+     "name": "FROG",
+     "modul_name": "IB Lab FROG",
+     "version": 3,
+     "aktualisiert": "2026-11-19T12:00:00",
+     "seiten": [
+      "rechts",
+      "links"
+     ],
+     "befundteil": [
+      "Fuß rechts (Aufnahme 1):",
+      "Hallux-valgus-Winkel rechts 6° (IB Lab FROG).",
+      "Intermetatarsalwinkel I/II rechts 9° (IB Lab FROG).",
+      "Distaler metatarsaler Gelenkflächenwinkel rechts 1° (IB Lab FROG).",
+      "Talocalcanealwinkel d.p. rechts 32° (IB Lab FROG).",
+      "Vorfußadduktionswinkel rechts 8° (IB Lab FROG).",
+      "Intermetatarsalwinkel I/V rechts 31° (IB Lab FROG).",
+      "Intermetatarsalwinkel IV/V rechts 10° (IB Lab FROG).",
+      "Metatarsophalangealwinkel V rechts 17° (IB Lab FROG).",
+      "Fuß links (Aufnahme 2):",
+      "Hallux-valgus-Winkel links 5° (IB Lab FROG).",
+      "Intermetatarsalwinkel I/II links 9° (IB Lab FROG).",
+      "Distaler metatarsaler Gelenkflächenwinkel links -1° (IB Lab FROG).",
+      "Talocalcanealwinkel d.p. links 35° (IB Lab FROG).",
+      "Vorfußadduktionswinkel links 9° (IB Lab FROG).",
+      "Intermetatarsalwinkel I/V links 31° (IB Lab FROG).",
+      "Intermetatarsalwinkel IV/V links 11° (IB Lab FROG).",
+      "Metatarsophalangealwinkel V links 13° (IB Lab FROG).",
+      "Fuß rechts (Aufnahme 3):",
+      "Calcaneusneigungswinkel rechts 22° (IB Lab FROG).",
+      "Längsgewölbewinkel nach Djian-Annonier rechts 120° (IB Lab FROG).",
+      "Meary-Winkel rechts -5° (IB Lab FROG).",
+      "Talocalcanealwinkel seitlich rechts 55° (IB Lab FROG).",
+      "Talusneigungswinkel rechts 33° (IB Lab FROG).",
+      "Neigungswinkel Metatarsale I rechts 28° (IB Lab FROG).",
+      "Fuß links (Aufnahme 4):",
+      "Calcaneusneigungswinkel links 22° (IB Lab FROG).",
+      "Längsgewölbewinkel nach Djian-Annonier links 122° (IB Lab FROG).",
+      "Meary-Winkel links -6° (IB Lab FROG).",
+      "Talocalcanealwinkel seitlich links 57° (IB Lab FROG).",
+      "Talusneigungswinkel links 34° (IB Lab FROG).",
+      "Neigungswinkel Metatarsale I links 29° (IB Lab FROG)."
+     ],
+     "ergebnis": [
+      "Digitus quintus varus beidseits.",
+      "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": [],
+     "vorwerte": [],
+     "befundtext": {
+      "format": 1,
+      "stellung": [
+       "Varusstellung der Kleinzehe beidseits mit einem Metatarsophalangealwinkel V von rechts 17° und links 13°."
+      ],
+      "gewoelbe": [
+       "Das Fußgewölbe ist regulär ausgebildet."
+      ],
+      "gewoelbe_weg": false,
+      "gewoelbe_pathologisch": false,
+      "phalangen": true,
+      "ein_fuss": false,
+      "begriffe": [
+       {
+        "art": "dp",
+        "text": "Digitus quintus varus",
+        "seite": "beidseits"
+       }
+      ],
+      "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     }
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991216042",
+    "eintraege": [
+     {
+      "id": "f_4cc3dd5e7f50",
+      "status": "fertig",
+      "zeit": "2099-12-16T09:28:03",
+      "art": "Röntgen",
+      "untersuchung": "fuss2",
+      "titel": {
+       "fuss2": "Röntgen beider Füße in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 42 · fuss2 · Befund: Destruierende Veränderung des Großzehengrundgelenks rechts mit Fragmentation, Sklerose und Deformierung des Metatarsale-I-Köpfchens und der Grundphalanxbasis, am ehesten Arthropathie (DD Arthritis urica, neuropathische Osteoarthropathie), DD Osteomyelitis. Unregelmäßige Kontur der Endphalanx der Großzehe links sowie kleine knöcherne Ausziehung lateral am Metatarsale-V-Köpfchen links. Plantarer Fersensporn beidseits, links betont, kleiner dorsaler Fersensporn beidseits.",
+       "RH 42 · fuss2 · Ergebnis: Destruierende Arthropathie des Großzehengrundgelenks rechts (DD Arthritis urica, neuropathisch, Osteomyelitis); Fersensporn plantar und dorsal beidseits.",
+       "RH 42 · Vergleich: ohne Voraufnahme"
+      ]
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 42 · fuss2 · Befund: Destruierende Veränderung des Großzehengrundgelenks rechts mit Fragmentation, Sklerose und Deformierung des Metatarsale-I-Köpfchens und der Grundphalanxbasis, am ehesten Arthropathie (DD Arthritis urica, neuropathische Osteoarthropathie), DD Osteomyelitis. Unregelmäßige Kontur der Endphalanx der Großzehe links sowie kleine knöcherne Ausziehung lateral am Metatarsale-V-Köpfchen links. Plantarer Fersensporn beidseits, links betont, kleiner dorsaler Fersensporn beidseits.",
+     "RH 42 · fuss2 · Ergebnis: Destruierende Arthropathie des Großzehengrundgelenks rechts (DD Arthritis urica, neuropathisch, Osteomyelitis); Fersensporn plantar und dorsal beidseits.",
+     "RH 42 · Vergleich: ohne Voraufnahme"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2099-12-16T09:28:03"
+   },
+   "soll_hinweise": [
+    "Senf übernommen – bitte prüfen (Röntgen beider Füße in 2 Ebenen)"
+   ],
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN",
+   "soll": "## Röntgen beider Füße in 2 Ebenen\n\n## Befund\nDestruierende Veränderung des Großzehengrundgelenks rechts mit Fragmentation, Sklerose und Deformierung des Metatarsale-I-Köpfchens und der Grundphalanxbasis, am ehesten Arthropathie (DD Arthritis urica, neuropathische Osteoarthropathie), DD Osteomyelitis. Unregelmäßige Kontur der Endphalanx der Großzehe links sowie kleine knöcherne Ausziehung lateral am Metatarsale-V-Köpfchen links. Plantarer Fersensporn beidseits, links betont, kleiner dorsaler Fersensporn beidseits.\nVarusstellung der Kleinzehe beidseits mit einem Metatarsophalangealwinkel V von rechts 17° und links 13°.\n\n## Ergebnis\n1. Digitus quintus varus beidseits.\n2. Destruierende Arthropathie des Großzehengrundgelenks rechts (DD Arthritis urica, neuropathisch, Osteomyelitis); Fersensporn plantar und dorsal beidseits.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "KP-MEHRFACH-EINE-AUFFAELLIG",
+   "herkunft": "kaiscribe-senf-vorschlag-wie-sm-n1 (Peter 16.12.2026): Mehrfach-Untersuchung, nur LWS auffällig – Senf nur in seinem Abschnitt, Becken Normaltext; Metasatz, 🔴, Abgleich-Klammer, Vergleich nie im Befund (synthetisch)",
+   "regeln": [
+    "kp-senf-vorschlag-auffaellig",
+    "kp-senf-nie-im-befund"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "bü",
+     "text": "Beckenübersicht",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 2
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991216902",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-16T08:00:00",
+    "weitere_laufen": false,
+    "eintraege": [
+     {
+      "id": "f_902",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "lws,bü",
+      "titel": {
+       "lws": "Röntgen der LWS in 2 Ebenen",
+       "bü": "Röntgen des Beckens"
+      },
+      "befund": "auffaellig",
+      "zeilen": []
+     }
+    ],
+    "zeilen": [
+     "RH 902 · lws · Befund: Osteochondrose L5/S1 mit Höhenminderung des Bandscheibenfachs (nur visuell, nicht gemessen). 🔴 Spondylarthrose L4–S1 (RBfracture: keine Fraktur).",
+     "RH 902 · lws · Ergebnis: Osteochondrose L5/S1, Spondylarthrose L4–S1.",
+     "RH 902 · bü · unauffällig: Becken ohne Besonderheiten.",
+     "RH 902 · Vergleich: ohne Voraufnahme"
+    ]
+   },
+   "soll_hinweise": [
+    "Senf übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen)",
+    "Senf Röntgen des Beckens (unauffällig)"
+   ],
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN",
+   "soll": "## Röntgen der LWS in 2 Ebenen\n\n## Befund\nOsteochondrose L5/S1 mit Höhenminderung des Bandscheibenfachs. Spondylarthrose L4–S1.\n\n## Ergebnis\nOsteochondrose L5/S1, Spondylarthrose L4–S1.\n\n## Röntgen des Beckens\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens."
+  },
+  {
+   "id": "KP-SENF-OHNE-ERGEBNIS",
+   "herkunft": "kaiscribe-senf-vorschlag-wie-sm-n1: auffälliger Senf ohne Ergebnissatz → Ergebnis leer + rote Prüfzeile, nie aus dem Befund erfunden (synthetisch)",
+   "regeln": [
+    "kp-senf-vorschlag-auffaellig"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "clavl",
+     "text": "Clavicula li.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "clavicula",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991216903",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-16T08:00:00",
+    "weitere_laufen": false,
+    "eintraege": [
+     {
+      "id": "f_903",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "clavl",
+      "titel": {
+       "clavl": "Röntgen der linken Clavicula"
+      },
+      "befund": "auffaellig",
+      "zeilen": []
+     }
+    ],
+    "zeilen": [
+     "RH 903 · clavl · Befund: AC-Gelenksarthrose links mit Randanbauten."
+    ]
+   },
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN",
+   "soll": "## Röntgen der linken Clavicula\n\n## Befund\nAC-Gelenksarthrose links mit Randanbauten.\n⚠ Prüfen: Senf ohne Ergebnis – Ergebnis bitte ergänzen"
   }
  ]
 }

@@ -87,7 +87,8 @@ check("C: keine „Senf ohne Ergebnis“-Zeile, überhaupt keine Prüfzeile (Sen
 check("B: Senf-Text steht in der Hinweisleiste, je Untersuchung getrennt (LWS-Satz bei LWS, Becken-Satz bei Becken)",
       len(v.senf_hinweise) == 2 and v.senf_hinweise[0].startswith("Senf Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen")
       and "Inklination" in v.senf_hinweise[0] and "Becken" not in v.senf_hinweise[0].split(":", 1)[1]
-      and v.senf_hinweise[1].startswith("Senf Röntgen des Beckens") and "nur visuell" in v.senf_hinweise[1], v.senf_hinweise)
+      and v.senf_hinweise[1].startswith("Senf Röntgen des Beckens") and "Beckenschiefstand" in v.senf_hinweise[1]
+      and "nur visuell" not in v.senf_hinweise[1], v.senf_hinweise)   # senf-vorschlag-wie-sm-n1: Metasatz-Klammer weg
 check("Herkunft = nur Gerüst (Log „Gerüst N“ ohne „Senf“)", K.herkunft_text(v).startswith("Gerüst")
       and "Senf" not in K.herkunft_text(v), K.herkunft_text(v))
 
@@ -107,12 +108,13 @@ SENF_A = {"v": 1, "status": "fertig", "befund": "auffaellig", "zeit": "2099-12-1
           "zeilen": ["RH 901 · lwsmf · Befund: Osteochondrose L4/5. In Inklination/Reklination keine Instabilität.",
                      "RH 901 · lwsmf · Ergebnis: Osteochondrose L4/5 ohne Instabilität."]}
 v2 = K.vorschlag([LWSMF], T, senf=SENF_A, ctx=ctx([LWSMF]), ibl_bausteine=[])
-check("LWS + Funktion, Senf auffällig: ein Abschnitt (Senf-Titel), Normaltext, rote Prüfzeile, Senf nur in der Leiste",
-      titel(v2.text) == ["Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen"]
-      and K.pruefzeilen(v2.text) == [K.PRUEF + K.SENF_AUFFAELLIG] and "Osteochondrose" not in v2.text
-      and any("Osteochondrose L4/5" in h for h in v2.senf_hinweise), v2.text + str(v2.senf_hinweise))
-check("… Prüfzeile im Befund (vor dem Ergebnis)",
-      v2.text.index(K.SENF_AUFFAELLIG) < v2.text.index("## Ergebnis"), v2.text)
+check("LWS + Funktion, Senf auffällig (seit senf-vorschlag-wie-sm-n1): ein Abschnitt (Senf-Titel), Senf-Befund + Senf-Ergebnis",
+      titel(v2.text) == ["Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen"] and K.pruefzeilen(v2.text) == []
+      and v2.text.split("## Ergebnis")[1].strip() == "Osteochondrose L4/5 ohne Instabilität."
+      and "Osteochondrose L4/5. In Inklination/Reklination keine Instabilität." in v2.text.split("## Ergebnis")[0]
+      and "Normale Lordose" not in v2.text, v2.text)
+check("… Fußleiste „Senf übernommen – bitte prüfen“",
+      any(h.startswith(K.SENF_UEBERNOMMEN) for h in v2.senf_hinweise), v2.senf_hinweise)
 
 # ── LWS + Funktion + Becken ohne Senf ──
 v3 = K.vorschlag([LWSMF, BUE], T, senf=None, ctx=ctx([LWSMF, BUE]), ibl_bausteine=[])
@@ -157,6 +159,7 @@ finally:
 src = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("EXE: Schalter an kompakt.vorschlag, Senf-Hinweise in die Fußleiste",
       'senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False))' in src
+      and 'senf_vorschlag=bool(getattr(CFG, "kompakt_senf_vorschlag", True))' in src
       and '_kp_warnung_setzen("senf"' in src and '("cas", "ibl", "senf")' in src)
 
 print("\n" + ("✅ alle Prüfungen bestanden" if not fails else f"❌ {fails} FAIL"))

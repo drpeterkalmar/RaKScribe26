@@ -85,6 +85,9 @@ class Config:
     # Kürzel (Standard: niemand ausgenommen); Kürzel hier → altes Verhalten (nur IB-Lab-Gerüst); „alle“ = Rollback für alle.
     geruest_aus: List[str] = field(default_factory=list)
     kompakt_senf_befund: bool = False    # lws-becken-n1: KOMPAKT_SENF = befund → Senf wieder als Basis im Befund (Rückweg)
+    # senf-vorschlag-wie-sm-n1 (Peter 16.12.2026): Standard = auffälliger Senf als Befund-Vorschlag des Abschnitts;
+    # KOMPAKT_SENF = hinweis → Rückweg auf 3.35.30 (Normaltext + „Senf auffällig“-Prüfzeile, Senf nur in der Fußleiste)
+    kompakt_senf_vorschlag: bool = True
     # Phase 2 (Plaza-Mitlauf, 1 Woche nur protokollieren): Pfad der Serienliste des Tages (VM-Export, nur lesen); leer = aus
     plaza_mitlauf: str = r"X:\KaiScribe\Daten\plaza"
     # kaiscribe-stt-tagesdeckel-n1 (Peter 24.11.2026): harter Tagesdeckel Google-Spracherkennung je PC in Minuten Audio
@@ -261,6 +264,7 @@ def load_config(path):
         cfg.kompakt = _senf.kuerzel_liste(sek.get("KOMPAKT", ""), standard=())
     if "KOMPAKT_SENF" in sek:            # kaiscribe-kompakt-lws-becken-n1: hinweis (Standard) | befund (alter Weg)
         cfg.kompakt_senf_befund = str(sek.get("KOMPAKT_SENF", "") or "").strip().lower() == "befund"
+        cfg.kompakt_senf_vorschlag = str(sek.get("KOMPAKT_SENF", "") or "").strip().lower() != "hinweis"
     if "GERUEST_AUS" in sek:             # kaiscribe-geruest-unauffaellig-plaza-n1: rg | alle | (leer = niemand)
         roh = str(sek.get("GERUEST_AUS", "") or "").strip().lower()
         cfg.geruest_aus = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())

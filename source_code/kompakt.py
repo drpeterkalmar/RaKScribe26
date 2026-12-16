@@ -59,6 +59,17 @@ VARA_FRIST_S = 900         # Vara kommt über den Senf-Abgleich (VM wartet bis 1
 SENF_IM_BEFUND = False
 SENF_AUFFAELLIG = "Senf auffällig – Befund bitte diktieren"
 
+# kaiscribe-senf-vorschlag-wie-sm-n1 (Peter 16.12.2026, RH 79 clavl: „Warum machst du es nicht so wie im SpeechMagic-Senf?“
+# – ersetzt „kein Senf im Befund“ vom 10.12. für den Kompakt-Vorschlag): Ist der Senf einer Untersuchung AUFFÄLLIG, steht in
+# DIESEM Abschnitt statt des Normaltexts der Senf-Befund als Befund und der Senf-Ergebnissatz als Ergebnis (wie im
+# SM-Fenster), sichtbar als Vorschlag (eigene Farbe im Feld, Vorschlag.senf_zeilen) + Fußleiste „Senf übernommen – bitte
+# prüfen“ (nie im Text). Kein Senf-Ergebnis → Ergebnis leer + rote Prüfzeile (nie aus dem Befund erfunden). Unauffälliger
+# Senf → Normalgerüst wie bisher. Nie in den Befund: ⚠-/Abgleich-Zeilen (IB Lab/Rho/RBfracture/Vara), „(Vergleich: …)“,
+# Status-Präfix, Senf-Metasätze („(nur visuell, nicht gemessen)“), 🔴, Senf anderer Untersuchungen. Mammo/DEXA unverändert.
+SENF_VORSCHLAG = True
+SENF_UEBERNOMMEN = "Senf übernommen – bitte prüfen"
+SENF_OHNE_ERGEBNIS = "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+
 
 # ───────────────────────────── Ansicht je Kürzel ─────────────────────────────
 def ansicht(benutzer, liste, gemerkt=None):
@@ -354,6 +365,12 @@ _STATUS_PRAEFIX = re.compile(r"^\s*(?:(?:Nachaufnahme|Nachtrag|Ergänzung|Zusatz
 _VERGLEICH_KLAMMER = re.compile(r"\s*\(\s*(?:Vergleich\s*:|ohne\s+Voraufnahme|Voraufnahme\s+vorhanden)[^()]*\)", re.I)
 _META_SATZ = re.compile(r"\b(?:gezeigten|vorliegenden|übermittelten|übertragenen)\s+Bilder|\bnicht\s+(?:mit\s+)?enthalten\b"
                         r"|\[[a-zäöüß0-9]{2,12}\]|^\s*Einschränkung\s*:", re.I)
+# senf-vorschlag-wie-sm-n1: Klammern, die kein Befundtext sind – Senf-Arbeitsvermerk („(nur visuell, nicht gemessen)“) und
+# Abgleich-Einschub der VM („(RBfracture: keine Fraktur)“, „(IB Lab: …)“, „(Rho …)“, „(Vara …)“, „(Senf zu FROG: …)“)
+_META_KLAMMER = re.compile(r"\s*\(\s*(?:nur\s+visuell|visuell\s+(?:geschätzt|beurteilt)|nicht\s+gemessen|ohne\s+Messung"
+                           r"|geschätzt\b|IB\s*-?\s*Lab\b|RB\s*-?\s*fracture\b|Rho\b|Vara\b|Senf\s+zu\b"
+                           r"|(?:FROG|LAMA|HIPPO|KOALA|SQUIRREL|PANDA)\s*:)[^()]*\)", re.I)
+_MARKEN = re.compile(r"[🔴🟠🟡🟢⚠️]\s*|❗\s*")
 
 
 _SEGMENT = re.compile(r"\[([^\[\]\s]{1,12})\]\s*(?=(?:Befund|Nebenbefunde?|Ergebnis|Beurteilung)\s*:)", re.I)
@@ -384,6 +401,8 @@ def senf_meta_weg(text):
             break
         t = n
     t = _VERGLEICH_KLAMMER.sub("", t).strip()
+    t = " ".join(_MARKEN.sub("", _META_KLAMMER.sub("", t)).split())     # senf-vorschlag-wie-sm-n1
+    t = re.sub(r"\s+([.,;:])", r"\1", t)
     lagen = br.saetze_mit_lage(t)
     if not lagen:
         return "" if _META_SATZ.search(t) else t
@@ -590,6 +609,9 @@ class Vorschlag:
     vara: bool = False                                              # Vara-Zeile eingebaut
     teile: int = 0
     senf_hinweise: List[str] = field(default_factory=list)          # lws-becken-n1: Senf-Text für die Hinweisleiste
+    senf_zeilen: List[str] = field(default_factory=list)            # senf-vorschlag-wie-sm-n1: Zeilen aus dem Senf (Farbe)
+    senf_texte: List[str] = field(default_factory=list)             # … Senf-Text je Abschnitt für die Fußleiste, wenn
+    #                                                                 Peter schon geändert hat (dann nichts „übernommen“)
 
     def zaehlen(self):
         z = {}
@@ -809,11 +831,46 @@ def nachbearbeiten(report, ctx):
     return erg
 
 
-def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, funktion_ein=True, senf_im_befund=None):
+def _senf_vorschlag_block(b):
+    """senf-vorschlag-wie-sm-n1: nur Befund-, Nebenbefund- und Ergebnissätze + Abgleich-⚠ (bleiben rote Prüfzeilen) des
+    Senf-Blocks; Vara/Zusatz/Vorbefund nicht (Zusatz → Prüfzeile bzw. IB-Lab-Kette, Vara → Fußleiste)."""
+    return SenfBlock(name=b.name, kuerzel=list(b.kuerzel), status=b.status, befund=list(b.befund), neben=list(b.neben),
+                     ergebnis=list(b.ergebnis), pruef=list(b.pruef), kurz_je_zeile=dict(b.kurz_je_zeile))
+
+
+def _hat_ergebnis(b):
+    return any(z.strip() and not _SIEHE_IBL.match(z) for z in b.ergebnis)
+
+
+def senf_zeilen_im_text(text, titel, ibl_zeilen=()):
+    """Zeilen der Abschnitte `titel` (Senf-Vorschlag), die aus dem Senf stammen: Befund-/Ergebniszeilen ohne Überschriften,
+    ⚠-Zeilen, IB-Lab-Sätze und „Anmerkung:“ → für die Farbe im Feld (nur Anzeige)."""
+    titel = {t.strip() for t in titel if t}
+    ibl = {" ".join(str(z).split()) for z in ibl_zeilen or [] if str(z).strip()}
+    zeilen, out = (text or "").split("\n"), []
+    for bl in _bf.bloecke(text or ""):
+        if (bl["titel"] or "").strip() not in titel:
+            continue
+        for teil in ("befund", "ergebnis"):
+            if not bl[teil]:
+                continue
+            a, e = bl[teil]
+            for z in zeilen[a:e]:
+                s = z.strip()
+                if (not s or s.startswith(("⚠", "#")) or s.lower().startswith("anmerkung:")
+                        or any(x and x in s for x in ibl) or s in out):
+                    continue
+                out.append(s)
+    return out
+
+
+def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, funktion_ein=True, senf_im_befund=None,
+              senf_vorschlag=None):
     """Befundvorschlag beim Öffnen (Kompakt). leistungen = CAS-Leistungen (dicts der Brücke), senf = Senf-Ablage (dict,
     nur „fertig“ zählt), ctx = pipeline.Kontext mit cas/ibl (llm wird gesperrt), ibl_bausteine = Bausteine (für die
     Zuordnung der Prüfzeilen). funktion_ein = Grund + Funktionsaufnahmen derselben CAS-Leistung als EIN Abschnitt
-    (Kompakt; das Gerüst von rg bleibt bei zwei Abschnitten wie nach dem Diktat), senf_im_befund = None → SENF_IM_BEFUND.
+    (Kompakt; das Gerüst von rg bleibt bei zwei Abschnitten wie nach dem Diktat), senf_im_befund = None → SENF_IM_BEFUND,
+    senf_vorschlag = None → SENF_VORSCHLAG (auffälliger Senf = Befund-Vorschlag des Abschnitts, wie im SM-Fenster).
     → Vorschlag (text "" = nichts zu zeigen)."""
     templates = templates or {}
     unters = _untersuchungen(leistungen, templates)
@@ -830,7 +887,9 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
     zweite = {id(x) for x in paare.values()}
     unters = [l for l in unters if id(l) not in zweite]
     senf_text = SENF_IM_BEFUND if senf_im_befund is None else senf_im_befund
-    if st is not None:                                  # n3 (RH57): Kombi-Block je CAS-Untersuchung aufteilen
+    senf_vs = SENF_VORSCHLAG if senf_vorschlag is None else senf_vorschlag
+    senf_abschnitte = []                                # senf-vorschlag-wie-sm-n1: (interner Titel, Senf-Titel)
+    if st is not None:                                 # n3 (RH57): Kombi-Block je CAS-Untersuchung aufteilen
         st.bloecke = _bloecke_aufteilen(st.bloecke, unters, leistungen, tm, templates)
 
     def senf_block_fuer(l):
@@ -867,6 +926,27 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
             if not b.ergebnis:
                 ohne_ergebnis.append(intern)
             continue
+        if (senf_vs and treffer is not None and senf_auffaellig(treffer[1], st)
+                and (treffer[1].befund or treffer[1].neben or treffer[1].ergebnis)):
+            # senf-vorschlag-wie-sm-n1: auffälliger Senf = Vorschlag dieses Abschnitts (wie im SpeechMagic-Fenster)
+            i, b = treffer
+            benutzt.add(i)
+            intern = funktion_titel(l, templates) if id(l) in paare else (
+                _titel(normal_teil(l, templates)) or (templates.get(l.vorlage) or {}).get("display_name") or l.label)
+            titel = b.name or intern
+            if titel != intern:
+                titel_tausch.append((intern, titel))
+            t, h = _senf_teil(_senf_vorschlag_block(b), intern, [], st.vorbefund_datum, ibl_da)
+            teile.append(t)
+            herkunft += h
+            senf_abschnitte.append((intern, titel))
+            v.senf_hinweise.append(f"{SENF_UEBERNOMMEN} ({titel})")
+            v.senf_hinweise += [f"Senf {z}" for z in vergleich if z] + list(b.vara)
+            v.senf_texte += [x for x in [senf_hinweis(b, titel, vergleich)] + list(b.vara) if x]
+            vergleich = []
+            if not _hat_ergebnis(b):
+                ohne_ergebnis.append(intern)
+            continue
         n = funktion_normal(l, paare[id(l)], templates) if id(l) in paare else normal_teil(l, templates)
         if not n:
             continue
@@ -882,6 +962,7 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
                 vergleich = []
                 if h:
                     v.senf_hinweise.append(h)
+                    v.senf_texte.append(h)
                 if senf_auffaellig(b, st):
                     extra.append(PRUEF + SENF_AUFFAELLIG)
             if extra:
@@ -899,6 +980,7 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
             if not senf_text and not mammo:           # lws-becken-n1: kein eigener Senf-Abschnitt → Hinweisleiste
                 h = senf_hinweis(b, name)
                 v.senf_hinweise += [x for x in [h] + [re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", z) for z in b.pruef] if x]
+                v.senf_texte += [x for x in [h] + [re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", z) for z in b.pruef] if x]
                 continue
             if b.vorbefund or re.fullmatch(r"\s*mammo\w*\s*", name or "", re.I):
                 vt = vorbefund_titel(b.vorbefund)                     # n1: CAS-Leistungen fehlen noch – nie „Mammo“
@@ -948,7 +1030,7 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
         fehlt = {}
         for bl in _bf.bloecke(report):
             if bl["titel"] in ohne_ergebnis and bl["befund"] and not bl["ergebnis"]:
-                s = PRUEF + "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+                s = PRUEF + SENF_OHNE_ERGEBNIS
                 fehlt.setdefault(bl["titel"], []).append(s)
                 herkunft.append((s, "pruefen"))
         report = _pruef_einsetzen(report, fehlt)
@@ -959,6 +1041,9 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
             zeilen[i] = f"## {titel}"
     report = befund_buendig("\n".join(zeilen))
     v.text = report.strip()
+    if senf_abschnitte:
+        v.senf_zeilen = senf_zeilen_im_text(v.text, [t for p in senf_abschnitte for t in p],
+                                            getattr(v.ibl, "zeilen", None) or [])
     v.vara = any(q == "vara" for _z, q in herkunft)
     v.herkunft = herkunft
     v.teile = len(teile)

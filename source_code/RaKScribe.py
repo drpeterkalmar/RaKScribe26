@@ -884,6 +884,8 @@ KP_KOPF_PT = 9
 KP_GEOMETRIE = "560x500"     # kompakt-handy-n1: Peter-Screenshot 05.12. – 720 war viel zu hoch für den Inhalt
 KP_LAMPE_PX = 10
 KP_PRUEF_TAG = "kp_pruef"
+KP_SENF_TAG = "kp_senf"         # senf-vorschlag-wie-sm-n1: aus dem Senf übernommener Vorschlag (nur Anzeige)
+KP_SENF_BG = "#FFF1C2"          # helles Senf-Gelb hinterlegt (wie das graue Gerüst, eigene Farbe)
 KP_HINWEIS_MS = 8000
 KP_BESTAETIGEN_S = 15.0      # zweites „Übernehmen“ trotz Prüfzeile innerhalb dieser Zeit
 KOPF_BREIT_AB = 1150   # v3.12.0: darunter schmale Kopfzeile (Mikrofon-Auswahl + SpeechMike-Hinweis kürzer)
@@ -2489,6 +2491,7 @@ class RaKScribeApp(ctk.CTk):
                         first = False
                         if stripped.startswith("⚠"):
                             tb.tag_add(KP_PRUEF_TAG, f"{ln}.0", f"{ln}.end")
+                self._kp_senf_markieren()
                 tb.edit_modified(False)
             except Exception:
                 pass
@@ -6360,6 +6363,7 @@ class RaKScribeApp(ctk.CTk):
         self._kp_senf_v, self._kp_senf_gesehen, self._kp_vara_eingebaut = None, set(), False
         self._kp_zeiten, self._kp_warnungen, self._kp_pruef_zeit = {}, {}, None
         self._kp_vorschlag_n, self._kp_herkunft_text = 0, ""
+        self._kp_senf_zeilen = []
         if getattr(self, "_kompakt", False):
             self._kp_kopf_aktualisieren()
             self._kp_vorschlag_pruefen("Auftrag")
@@ -6369,6 +6373,7 @@ class RaKScribeApp(ctk.CTk):
         """Auftrag zu Ende (EOL/Abbrechen): Kopf „bereit“, Lämpchen grau."""
         self._kp_vorschlag_text, self._kp_geleert, self._kp_erst_vorschlag = None, False, False
         self._kp_warnungen = {}
+        self._kp_senf_zeilen = []
         if getattr(self, "_kompakt", False):
             self._kp_kopf_aktualisieren()
             self._kp_status_zeigen()
@@ -6801,6 +6806,29 @@ class RaKScribeApp(ctk.CTk):
                 self._ibl_auto_nachtragen()
         self.after(1000, los)
 
+    def _kp_senf_markieren(self):
+        """senf-vorschlag-wie-sm-n1: Zeilen, die noch genau so dastehen wie aus dem Senf übernommen, senf-gelb hinterlegen
+        (nur Anzeige; Geändertes/Diktiertes verliert die Farbe). → Zahl der markierten Zeilen."""
+        tb = getattr(getattr(self, "result_text", None), "_textbox", None)
+        if tb is None:
+            return 0
+        try:
+            tb.tag_configure(KP_SENF_TAG, background=KP_SENF_BG)
+            tb.tag_remove(KP_SENF_TAG, "1.0", "end")
+            zeilen = set(getattr(self, "_kp_senf_zeilen", ()) or ()) if getattr(self, "_kompakt", False) else set()
+            n = 0
+            if zeilen:
+                last = int(tb.index("end-1c").split(".")[0])
+                for ln in range(1, last + 1):
+                    if tb.get(f"{ln}.0", f"{ln}.end").strip() in zeilen:
+                        tb.tag_add(KP_SENF_TAG, f"{ln}.0", f"{ln}.end")
+                        n += 1
+                tb.tag_lower(KP_SENF_TAG)
+            self._kp_senf_markiert = n
+            return n
+        except Exception:
+            return 0
+
     def _kp_senf_daten(self):
         v = getattr(self, "_senf", None)
         d = getattr(v, "daten", None) if v is not None else None
@@ -6831,6 +6859,7 @@ class RaKScribeApp(ctk.CTk):
         if v is None or not v.text:
             self._kp_lampe_aktualisieren()
             return False
+        self._kp_senf_zeilen = list(getattr(v, "senf_zeilen", []) or [])   # senf-vorschlag-wie-sm-n1: Farbe
         if v.text != jetzt:
             gesichert = self._markierung_sichern()
             try:
@@ -6863,6 +6892,7 @@ class RaKScribeApp(ctk.CTk):
         self._kp_warnung_setzen("ibl", [h for h in v.hinweise if h.startswith("⚠") or "bitte prüfen" in h])
         self._kp_warnung_setzen("senf", list(getattr(v, "senf_hinweise", []) or []))   # lws-becken-n1: Senf → Fußleiste
         self._ibl_markieren()
+        self._kp_senf_markieren()
         self._kp_vorschlag_n = getattr(self, "_kp_vorschlag_n", 0) + 1
         self._kp_herkunft, self._kp_herkunft_text = list(v.herkunft), _kp.herkunft_text(v)
         log(f"[KOMPAKT] Vorschlag {a.nr}" + (f" neu aufgebaut ({grund})" if self._kp_vorschlag_n > 1 and grund else "")
@@ -6877,7 +6907,8 @@ class RaKScribeApp(ctk.CTk):
             ctx.log = log
             return _kp.vorschlag(a.leistungen or [], RADIOLOGY_TEMPLATES, senf=self._kp_senf_daten(), ctx=ctx,
                                  ibl_bausteine=bausteine,
-                                 senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False)))
+                                 senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False)),
+                                 senf_vorschlag=bool(getattr(CFG, "kompakt_senf_vorschlag", True)))
         except Exception:
             self._kp_fehler = getattr(self, "_kp_fehler", 0) + 1
             log_exception("[KOMPAKT] Vorschlag nicht gebaut")
@@ -6899,7 +6930,9 @@ class RaKScribeApp(ctk.CTk):
         if not senf_text:                    # lws-becken-n1: Senf-Text nie in den Befund → Fußleiste
             v_neu = self._kp_vorschlag_bauen(a)
             if v_neu is not None:
-                self._kp_warnung_setzen("senf", list(getattr(v_neu, "senf_hinweise", []) or []))
+                # senf-vorschlag-wie-sm-n1: Peter hat schon geändert → nichts „übernommen“, der Senf-Text in die Fußleiste
+                self._kp_warnung_setzen("senf", list(getattr(v_neu, "senf_texte", None)
+                                                     or getattr(v_neu, "senf_hinweise", []) or []))
         self._kp_senf_gesehen = set(getattr(self, "_kp_senf_gesehen", set()) or set()) | keys | \
             _kp.senf_schluessel(d, a.leistungen)
         self._kp_senf_v = fv
@@ -7027,6 +7060,7 @@ class RaKScribeApp(ctk.CTk):
                 "vorschlag_n": int(getattr(self, "_kp_vorschlag_n", 0)),
                 "herkunft": getattr(self, "_kp_herkunft_text", ""),
                 "pruefzeilen": len(_kp.pruefzeilen(self.result_text.get("1.0", "end-1c"))),
+                "senf_markiert": int(getattr(self, "_kp_senf_markiert", 0)),
                 "pruef_angehalten": int(getattr(self, "_kp_pruef_angehalten", 0)),
                 "unberuehrt": bool(self._kp_unberuehrt()),
                 "fehler": int(getattr(self, "_kp_fehler", 0)),

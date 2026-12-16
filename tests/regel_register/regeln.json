@@ -3354,15 +3354,15 @@
   },
   {
    "id": "kp-senf-nie-im-befund",
-   "titel": "Kompakt (kp): Senf-Sätze nie in Befund/Ergebnis – jede CAS-Untersuchung bekommt ihren Normaltext (Gerüst-Regeln, Titel weiter vom Senf), der Senf-Text steht in der Hinweisleiste (Fußleiste); auffälliger Senf → rote Prüfzeile „Senf auffällig – Befund bitte diktieren“; Status „unauffällig: …“ in der Senf-Zeile zählt als unauffällig; nie „Senf ohne Ergebnis“. Ausnahmen: Mammo-Vorbefund der VM, Vara-Zeile, ⚠-Prüfzeilen des Abgleichs. Rückweg config.ini KOMPAKT_SENF = befund",
+   "titel": "Kompakt (kp): UNAUFFÄLLIGER Senf → nie Senf-Sätze in Befund/Ergebnis, die Untersuchung bekommt ihren Normaltext (Gerüst-Regeln, Titel weiter vom Senf), Senf-Text in der Fußleiste; Status „unauffällig: …“ zählt als unauffällig. Nie in den Befund (auch beim auffälligen Senf-Vorschlag): ⚠-/Abgleichzeilen als Text, „(Vergleich: …)“, Status-Präfix, Metasätze „(nur visuell, nicht gemessen)“, Abgleich-Klammern „(RBfracture: …)“, 🔴, Senf anderer Untersuchungen. Ausnahmen: Mammo-Vorbefund der VM, Vara-Zeile, ⚠-Prüfzeilen des Abgleichs. Rückweg config.ini KOMPAKT_SENF = hinweis (3.35.30) bzw. befund",
    "quelle": "Peter 15.12.2026, RH 137 kp Kompakt („Hier ging was schief“), Brief kaiscribe-kompakt-lws-becken-n1; Entscheid 10.12.2026 „kein Senf im Befund“",
    "datum": "2026-12-15",
    "status": "ergänzt",
    "pruefwort": {
     "source_code/kompakt.py": [
      "SENF_IM_BEFUND = False",
-     "SENF_AUFFAELLIG = \"Senf auffällig – Befund bitte diktieren\"",
-     "def senf_hinweis(b, titel, vergleich=()):"
+     "def senf_hinweis(b, titel, vergleich=()):",
+     "_META_KLAMMER = re.compile("
     ],
     "source_code/config.py": [
      "KOMPAKT_SENF"
@@ -3411,6 +3411,24 @@
     ]
    },
    "notiz": "Ändert keinen Prompt; Regel greift nach der KI (Ergänzung) bzw. vor der Übergabe (EOL)."
+  },
+  {
+   "id": "kp-senf-vorschlag-auffaellig",
+   "titel": "Kompakt (kp): AUFFÄLLIGER Senf einer Untersuchung → in DIESEM Abschnitt statt Normaltext der Senf-Befund (+ „Nebenbefund: …“) als Befund und der Senf-Ergebnissatz als Ergebnis (wie im SpeechMagic-Fenster), Titel vom Senf, IB-Lab-/FROG-Sätze über die Kette wie bisher; im Feld senf-gelb markiert, Fußleiste „Senf übernommen – bitte prüfen (Titel)“ (nie im Text). Kein Senf-Ergebnis → Ergebnis leer + rote Prüfzeile „Senf ohne Ergebnis – Ergebnis bitte ergänzen“ (nie erfunden). „Übernehmen“ ohne Diktat übernimmt den Vorschlag; Diktat ersetzt/ergänzt nach den bestehenden Regeln. Mammo/DEXA unverändert. Rückweg config.ini KOMPAKT_SENF = hinweis",
+   "quelle": "Peter 16.12.2026 RaK Senf, RH 79 clavl („Warum machst du es nicht so wie im SpeechMagic-Senf?“, „So kann ich KaiScribe Kompakt nicht verwenden, bitte endlich fixen.“), Brief kaiscribe-senf-vorschlag-wie-sm-n1",
+   "datum": "2026-12-16",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/kompakt.py": [
+     "SENF_VORSCHLAG = True",
+     "SENF_UEBERNOMMEN = \"Senf übernommen – bitte prüfen\"",
+     "def senf_zeilen_im_text("
+    ],
+    "source_code/RaKScribe.py": [
+     "KP_SENF_TAG = \"kp_senf\"",
+     "def _kp_senf_markieren(self):"
+    ]
+   }
   }
  ]
 }
