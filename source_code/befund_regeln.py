@@ -995,6 +995,16 @@ def _stt_wort_rein(w):
     return w.strip(".,;:!?()\"'„“»«").lower()
 
 
+# kaiscribe-punkt-satzende-n1 (Peter 16.12.2026, RH 22 „… DD älteres Trauma Punkt“ + Absatz): im fertigen Befund gilt als
+# Satzende auch ein geschütztes Leerzeichen am Zeilenende und eine schließende Klammer/ein Anführungszeichen am
+# Zeilenende („(DD Trauma Punkt)“ → „(DD Trauma.)“). Sync: befundRegeln.ts STT_SATZENDE.
+_STT_SATZENDE = re.compile(r"[ \t\u00a0\u202f]*(?:$|[\r\n.,;:!?]|[)\]“”\"»«]+[ \t\u00a0\u202f]*(?:$|[\r\n]))")
+
+
+def _stt_satzende(nach):
+    return bool(_STT_SATZENDE.match(nach))
+
+
 def stt_woerter(text, nur_satzende=False):
     """Nackte Satzzeichen-Wörter („Punkt“, „Doppelpunkt“, „Semikolon“, „Fragezeichen“, „Komma“ …) → Zeichen, Leerzeichen
     davor weg, Großschreibung danach wie diktiert, doppelte Zeichen einfach. nur_satzende=True (fertiger Befund): nur ein
@@ -1021,7 +1031,7 @@ def stt_woerter(text, nur_satzende=False):
         z = _STT_WORT_ZEICHEN[m.group(1).lower()]
         if z != "," and nach[:1].isdigit():
             continue                                         # „Punkt 3“
-        if nur_satzende and not (nach == "" or nach[0] in "\r\n" + _STT_ZEICHEN_ALLE):
+        if nur_satzende and not _stt_satzende(nach):
             continue
         if z == ",":
             n1 = (nach.split() or [""])[0]
@@ -1048,6 +1058,52 @@ def stt_woerter_befund(report):
     if not report or not _STT_WORT.search(report):
         return report
     return "\n".join(z if z.lstrip().startswith("#") else stt_woerter(z, nur_satzende=True) for z in report.split("\n"))
+
+
+def stt_woerter_edits(report):
+    """kaiscribe-punkt-satzende-n1: stt_woerter_befund als Edits [(a, b, neu)] (aufsteigend, je Edit innerhalb einer
+    Zeile) – für die letzte Sicherung vor EOL/Brücke, damit Cursor/Fett/Farben im Befundfeld stehen bleiben
+    (wie nummern_edits). edits_anwenden(report, edits) == stt_woerter_befund(report)."""
+    if not report or not _STT_WORT.search(report):
+        return []
+    import difflib
+    edits, pos = [], 0
+    for z in report.split("\n"):
+        neu = z if z.lstrip().startswith("#") else stt_woerter(z, nur_satzende=True)
+        if neu != z:
+            for op, a1, a2, b1, b2 in difflib.SequenceMatcher(None, z, neu, autojunk=False).get_opcodes():
+                if op != "equal":
+                    edits.append((pos + a1, pos + a2, neu[b1:b2]))
+        pos += len(z) + 1
+    return edits
+
+
+def stt_woerter_anschluss(vor, text):
+    """kaiscribe-punkt-satzende-n1: Ergänzung/Nachdiktat an einer Stelle des Befunds. Beginnt der eben erkannte Abschnitt
+    mit einem Satzzeichen-Wort („Punkt“, „Punkt Kleines Os …“ – der Arzt hat nach „… Trauma“ die Pause gedrückt), gehört
+    das Zeichen an das Wort davor: → „.“ bzw. „. Kleines Os …“ (einfuegen klebt ein führendes Zeichen ohne Leerzeichen an).
+    Steht davor schon ein Satzzeichen, fällt das Wort weg („Trauma.“ + „Punkt“ → nichts). Am Zeilen-/Textanfang, nach
+    Artikel („am“ + „Punkt der …“) und vor einer Zahl („Punkt 3“, „Punkt zwei“ = Ergebnispunkt) bleibt alles wie es ist."""
+    t = (text or "").lstrip()
+    m = _STT_WORT.match(t)
+    if not m:
+        return text
+    v = (vor or "").rstrip(" \t\u00a0")
+    if not v or v[-1] in "\r\n":
+        return text
+    nach = t[m.end():].lstrip(" \t")
+    erstes = _stt_wort_rein((nach.split() or [""])[0])
+    if nach[:1].isdigit() or _STT_ZAHLWORT.fullmatch(erstes or "-"):
+        return text
+    letzt = v.split()[-1]
+    if v[-1] in ".;:!?":
+        # „Trauma.“ + „Punkt …“: das Zeichen steht schon, das Wort fällt weg
+        rest = _STT_NACH_ZEICHEN.match(t[m.end():])
+        return t[m.end() + (rest.end() if rest else 0):].lstrip(" \t")
+    probe = stt_woerter(letzt + " " + t)
+    if probe == letzt + " " + t or not probe.startswith(letzt):
+        return text                                       # Regel greift nicht („am“ + „Punkt der …“)
+    return probe[len(letzt):]
 
 
 def widerspruch_befunde(diktat, daten=None):

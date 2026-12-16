@@ -722,6 +722,9 @@ const STT_ZAHLWORT = /^(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|
 const STT_ZEICHEN_ALLE = '.,;:!?';
 const sttWortRein = (w: string): string => w.replace(/^[.,;:!?()"'„“»«]+|[.,;:!?()"'„“»«]+$/g, '').toLowerCase();
 const istKlein = (c: string): boolean => !!c && c === c.toLowerCase() && c !== c.toUpperCase();
+// kaiscribe-punkt-satzende-n1 (RH 22): Satzende im fertigen Befund auch mit geschütztem Leerzeichen am Zeilenende und
+// schließender Klammer/Anführungszeichen am Zeilenende. Sync: befund_regeln.py _STT_SATZENDE.
+const STT_SATZENDE = /^[ \t\u00a0\u202f]*(?:$|[\r\n.,;:!?]|[)\]“”"»«]+[ \t\u00a0\u202f]*(?:$|[\r\n]))/;
 
 export function sttWoerter(text: string, nurSatzende = false): string {
   if (!text || !text.match(STT_WORT)) return text;
@@ -743,7 +746,7 @@ export function sttWoerter(text: string, nurSatzende = false): string {
     const nach = danach.replace(/^[ \t]+/, '');
     const z = STT_WORT_ZEICHEN[m[1].toLowerCase()];
     if (z !== ',' && /^\d/.test(nach)) continue;                          // „Punkt 3“
-    if (nurSatzende && !(nach === '' || ('\r\n' + STT_ZEICHEN_ALLE).includes(nach[0]))) continue;
+    if (nurSatzende && !STT_SATZENDE.test(danach)) continue;
     if (z === ',') {
       const n1 = nach.split(/\s+/).filter(Boolean)[0] || '';
       if (/^\d+$/.test(w1) && !zeichenDavor && /^\d/.test(n1)) {         // „2 Komma 5 mm“ → „2,5 mm“
@@ -767,6 +770,28 @@ export function sttWoerter(text: string, nurSatzende = false): string {
 export function sttWoerterBefund(report: string): string {
   if (!report || !report.match(STT_WORT)) return report;
   return report.split('\n').map((z) => (z.trimStart().startsWith('#') ? z : sttWoerter(z, true))).join('\n');
+}
+
+// kaiscribe-punkt-satzende-n1: Ergänzung an einer Stelle – beginnt der erkannte Abschnitt mit „Punkt“ (Pause nach
+// „… Trauma“), gehört das Zeichen ans Wort davor. Sync: befund_regeln.py stt_woerter_anschluss, Fixtures „stt_woerter_anschluss“.
+export function sttWoerterAnschluss(vor: string, text: string): string {
+  const t = (text || '').trimStart();
+  const m = t.match(new RegExp('^' + STT_WORT.source, 'iu'));
+  if (!m) return text;
+  const v = (vor || '').replace(/[ \t\u00a0]+$/, '');
+  if (!v || '\r\n'.includes(v.slice(-1))) return text;
+  const nach = t.slice(m[0].length).replace(/^[ \t]+/, '');
+  const erstes = sttWortRein(nach.split(/\s+/).filter(Boolean)[0] || '');
+  if (/^\d/.test(nach) || STT_ZAHLWORT.test(erstes || '-')) return text;
+  const tk = v.split(/\s+/).filter(Boolean);
+  const letzt = tk[tk.length - 1];
+  if ('.;:!?'.includes(v.slice(-1))) {
+    const rest = t.slice(m[0].length).match(/^[ \t]*[.,;:!?]+/);
+    return t.slice(m[0].length + (rest ? rest[0].length : 0)).replace(/^[ \t]+/, '');
+  }
+  const probe = sttWoerter(letzt + ' ' + t);
+  if (probe === letzt + ' ' + t || !probe.startsWith(letzt)) return text;
+  return probe.slice(letzt.length);
 }
 
 export function widerspruchBefunde(diktat: string, d?: WiderspruchDaten): WiderspruchBefund[] {

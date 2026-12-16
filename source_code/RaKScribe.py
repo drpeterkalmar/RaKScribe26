@@ -3370,6 +3370,7 @@ class RaKScribeApp(ctk.CTk):
         if not self._job.aktuell(gen):
             log("[EINFÜGEN] Lauf abgebrochen – Abschnitt verworfen, nichts eingefügt.")
             return
+        nur_zeichen = False
         if text:
             v = getattr(self, "gross_satzanfang_var", None)
             gross = bool(v.get()) if v is not None else True
@@ -3384,7 +3385,13 @@ class RaKScribeApp(ctk.CTk):
                 gemerkt = z["text"]
                 von, bis, art = markierung_stelle(vorher, z["von"], z["bis"], gemerkt)
             von, bis = max(0, min(von, len(vorher))), max(0, min(bis, len(vorher)))
-            e = _bf.ergebnis_einfuegen(vorher, text, gross, cursor=von) if von == bis else None
+            # kaiscribe-punkt-satzende-n1 (RH 22, 16.12.2026): Abschnitt beginnt mit „Punkt“ → Zeichen ans Wort davor
+            text = br.stt_woerter_anschluss(vorher[:von], text) or ""
+            if not text.strip():
+                nur_zeichen = True
+                log("[EINFÜGEN] Abschnitt war nur „Punkt“ o. Ä. und das Zeichen steht schon – nichts eingefügt.")
+        if text and text.strip():
+            e =_bf.ergebnis_einfuegen(vorher, text, gross, cursor=von) if von == bis else None
             neu, cursor = e if e is not None else _einf.einfuegen(vorher, von, bis, text, gross=gross)
             if gemerkt:   # Kanban #567: Markierung überdiktiert → K&L-Grad/Standardsatz nachziehen
                 neu, cursor = self._kl_nachziehen(neu, von, cursor, gemerkt)
@@ -3417,7 +3424,7 @@ class RaKScribeApp(ctk.CTk):
                     f"Zeichen an Stelle {(von, bis)} (ohne INS).")
             else:
                 log(f"[EINFÜGEN] {ERGAENZUNG}: {len(text.strip())} Zeichen an Stelle {(von, bis)} eingefügt (ohne INS).")
-        elif not job["leer"]:
+        elif not job["leer"] and not nur_zeichen:
             log("[EINFÜGEN] Abschnitt nicht erkannt – nichts eingefügt (Aufnahme bleibt erhalten).")
             self._kurzhinweis("⚠ Ergänzung nicht erkannt – bitte die Stelle noch einmal diktieren", 10000)
         if job["fertig"]:
@@ -3524,8 +3531,35 @@ class RaKScribeApp(ctk.CTk):
         if self._job.vorschau("eol") is None or not _sm.sendefaehig(self.result_text.get("1.0", "end-1c").strip()):
             self._kurzhinweis("Erst INS, Befund prüfen, dann EOL")
             return False
+        self._satzzeichen_jetzt()          # kaiscribe-punkt-satzende-n1: nie „… Trauma Punkt“ an CAS/RIS
         self._nummern_jetzt(sofort=True)   # kaiscribe-nummern-zeller-n1: was nach CAS geht, ist lückenlos nummeriert
         return True
+
+    def _satzzeichen_jetzt(self):
+        """kaiscribe-punkt-satzende-n1 (Peter 16.12.2026, RH 22): letzte Sicherung vor EOL (CAS-Brücke wie Strg+V) – ein
+        gesprochenes „Punkt“/„Komma“/„Doppelpunkt“ … am Zeilen-/Satzende wird zum Zeichen, egal auf welchem Weg es ins
+        Feld kam (Ergänzung ohne Neuaufbau, getippt, Lektor, Senf …). Zeichen für Zeichen (Fett/Cursor bleiben).
+        → Anzahl geänderter Stellen."""
+        try:
+            text = self.result_text.get("1.0", "end-1c")
+            edits = br.stt_woerter_edits(text)
+            if not edits:
+                return 0
+            neu = br.edits_anwenden(text, edits)
+            for attr in ("_maske_befund_text", "_kp_vorschlag_text"):   # keine Handänderung
+                if text == getattr(self, attr, None):
+                    setattr(self, attr, neu)
+            tb = getattr(self.result_text, "_textbox", None)
+            if tb is None:
+                self.result_text.delete("1.0", "end")
+                self.result_text.insert("1.0", neu)
+            else:
+                nummern_in_tk(tb, text, edits)
+            log(f"[BEFUNDFELD] Gesprochenes Satzzeichen vor dem Weiterschicken ersetzt ({len(edits)} Stelle(n)).")
+            return len(edits)
+        except Exception:
+            log_exception("[BEFUNDFELD] Satzzeichen vor EOL")
+            return 0
 
     def _ergaenzung_offen(self):
         """Steht gerade Diktiertes einer Ergänzung noch NICHT rechts? (Aufnahme läuft, wird eingefügt, Nachdiktat offen)"""
@@ -4109,6 +4143,7 @@ class RaKScribeApp(ctk.CTk):
         # einer Ergänzung fügt das Weiter-Diktieren an gemerkten Stellen ein)
         self._nummern_jetzt()
         md_text = br.ergebnis_lueckenlos(self.result_text.get("1.0", "end-1c"), getattr(self, "_nummern_stand", None)).strip()
+        md_text = br.stt_woerter_befund(md_text)   # kaiscribe-punkt-satzende-n1: nie „… Punkt“ in die Zwischenablage
         if not md_text:
             return False
         if wav_modus():   # v3.16.0: die Zwischenablage gehört dem Menschen am PC
@@ -7375,6 +7410,7 @@ class RaKScribeApp(ctk.CTk):
         self._ibl_eol_ok = False
         text = _cas.titel_sichern(text)   # kaiscribe-georg-2011-n1 (RH 67): Titel auch ohne „## “ als Überschrift
         text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))   # kaiscribe-nummern-zeller-n1: CAS-Brief lückenlos
+        text = br.stt_woerter_befund(text)   # kaiscribe-punkt-satzende-n1: letzte Stelle vor der Brücke (Feld schon in _eol_vorbereiten)
         pcm = self._cas_pcm()
         self._ibl_eol_pruefen(text)
         try:

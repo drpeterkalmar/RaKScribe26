@@ -2590,7 +2590,7 @@
   ]
  },
  "stt_woerter_befund": {
-  "_doc": "kaiscribe-t1-punkt-n1: Absicherung im fertigen Befund (nachbearbeiten): Satzzeichen-Wort am Zeilenende → Zeichen, sonst unverändert. out = stt_woerter_befund(in).",
+  "_doc": "kaiscribe-t1-punkt-n1: Absicherung im fertigen Befund (nachbearbeiten): Satzzeichen-Wort am Zeilenende → Zeichen, sonst unverändert. out = stt_woerter_befund(in). kaiscribe-punkt-satzende-n1 (16.12.2026, RH 22): auch vor Absatz/Anmerkung, mit geschütztem Leerzeichen oder schließender Klammer am Zeilenende; läuft zusätzlich als letzte Stelle vor EOL/Brücke/Zwischenablage.",
   "faelle": [
    {
     "name": "Befundzeile mit „Punkt“ am Ende (Senf 15.12.)",
@@ -2601,6 +2601,91 @@
     "name": "„Punkt“ mitten im Satz bleibt (am Punkt, Punkt 3)",
     "in": "## Knie rechts\n\n## Befund\nOsteophyt am Punkt der größten Belastung.\nSiehe Punkt 3.\n\n## Ergebnis\nOsteophyt.",
     "out": "## Knie rechts\n\n## Befund\nOsteophyt am Punkt der größten Belastung.\nSiehe Punkt 3.\n\n## Ergebnis\nOsteophyt."
+   },
+   {
+    "name": "RH 22: „… DD älteres Trauma Punkt“ + Absatz + KI-Anmerkung (16.12.)",
+    "in": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Enthesiopathie - DD älteres Trauma Punkt\n\n## Ergebnis\nCoxa valga beidseits. Enthesiopathie - DD älteres Trauma Punkt\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+    "out": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Enthesiopathie - DD älteres Trauma.\n\n## Ergebnis\nCoxa valga beidseits. Enthesiopathie - DD älteres Trauma.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+   },
+   {
+    "name": "geschütztes Leerzeichen und Klammer am Zeilenende",
+    "in": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Älteres Trauma Punkt \nKleine Zyste (DD Ganglion Punkt)\n\n## Ergebnis\nZyste (DD Ganglion Punkt)",
+    "out": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Älteres Trauma. \nKleine Zyste (DD Ganglion.)\n\n## Ergebnis\nZyste (DD Ganglion.)"
+   },
+   {
+    "name": "„Punktion“, „Punktum“, „Messpunkt“, „am Punkt“ am Zeilenende bleiben",
+    "in": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Zustand nach Punktion\nMesspunkt lateral. Punktum\nOsteophyt am Punkt\n\n## Ergebnis\nOsteophyt.",
+    "out": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Zustand nach Punktion\nMesspunkt lateral. Punktum\nOsteophyt am Punkt\n\n## Ergebnis\nOsteophyt."
+   }
+  ]
+ },
+ "stt_woerter_anschluss": {
+  "_doc": "kaiscribe-punkt-satzende-n1 (16.12.2026, RH 22): Ergänzung ohne INS – beginnt ein erkannter Abschnitt mit einem Satzzeichen-Wort, gehört das Zeichen ans Wort davor. out = stt_woerter_anschluss(vor, in) ≡ sttWoerterAnschluss.",
+  "faelle": [
+   {
+    "vor": "Enthesiopathie - DD älteres Trauma",
+    "in": "Punkt",
+    "out": "."
+   },
+   {
+    "vor": "DD älteres Trauma",
+    "in": "Punkt Kleines Os acetabuli rechts.",
+    "out": ". Kleines Os acetabuli rechts."
+   },
+   {
+    "vor": "DD älteres Trauma.",
+    "in": "Punkt",
+    "out": ""
+   },
+   {
+    "vor": "DD älteres Trauma.",
+    "in": "Punkt. Kleines Os",
+    "out": "Kleines Os"
+   },
+   {
+    "vor": "Gelenkspalt",
+    "in": "Doppelpunkt regelrecht",
+    "out": ": regelrecht"
+   },
+   {
+    "vor": "Erguss",
+    "in": "Komma kein Ödem.",
+    "out": ", kein Ödem."
+   },
+   {
+    "vor": "Osteophyt am",
+    "in": "Punkt der größten Belastung.",
+    "out": "Punkt der größten Belastung."
+   },
+   {
+    "vor": "Siehe",
+    "in": "Punkt 3.",
+    "out": "Punkt 3."
+   },
+   {
+    "vor": "Ergebnis",
+    "in": "Punkt zwei Coxa valga.",
+    "out": "Punkt zwei Coxa valga."
+   },
+   {
+    "vor": "## Ergebnis\n",
+    "in": "Punkt",
+    "out": "Punkt"
+   },
+   {
+    "vor": "",
+    "in": "Punkt",
+    "out": "Punkt"
+   },
+   {
+    "vor": "Zustand nach",
+    "in": "Punktion.",
+    "out": "Punktion."
+   },
+   {
+    "vor": "Kleiner",
+    "in": "Messpunkt.",
+    "out": "Messpunkt."
    }
   ]
  }

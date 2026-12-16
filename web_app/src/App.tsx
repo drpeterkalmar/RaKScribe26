@@ -16,7 +16,7 @@ import { compileMisheard, misheardPromptBlock, applyMisheard, misheardHinweisZei
 import genPromptRaw from '../../radiology_prompt.txt?raw';
 // Umbau Schritt 21 (Gutachten P2-12): Versionsnummer aus der Datei /VERSION (eine Quelle für EXE, Web, Release)
 import appVersionRaw from '../../VERSION?raw';
-import { stripPromptMarker, ergebnisLueckenlos, nummernEdits, editsAnwenden, cursorNachEdits, type VorrangDaten } from './befundRegeln';
+import { stripPromptMarker, ergebnisLueckenlos, nummernEdits, editsAnwenden, cursorNachEdits, sttWoerterBefund, sttWoerterAnschluss, type VorrangDaten } from './befundRegeln';
 import vorrangData from '../../vorlagen_vorrang.json';
 // Umbau Schritt 17: Vorlagen-Erkennung + Befundtitel (src/detect.ts); Bypass/Regeln nutzt src/pipeline.ts
 import { type TemplatesMap } from './detect.ts';
@@ -324,7 +324,8 @@ export default function App() {
   // Auto-copy helper with fallback
   const copyTextToClipboard = async (text: string, nachholen = true): Promise<boolean> => {
     if (!text || UEBUNG_BASIS) return false;   // Übung: nie in die Zwischenablage (der Weg ins CAS) – hart gesperrt
-    const brief = ergebnisLueckenlos(text, nummernStandRef.current);   // kaiscribe-nummern-zeller-n1: was hinausgeht, ist lückenlos nummeriert
+    // kaiscribe-punkt-satzende-n1: nie „… Trauma Punkt“ hinaus (letzte Stelle vor Zwischenablage/EOL)
+    const brief = sttWoerterBefund(ergebnisLueckenlos(text, nummernStandRef.current));   // kaiscribe-nummern-zeller-n1: was hinausgeht, ist lückenlos nummeriert
     try {
       if (typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
         const html = `<html><head><meta charset="utf-8"></head><body>${reportToHtml(brief)}</body></html>`;
@@ -642,7 +643,8 @@ export default function App() {
       return Promise.resolve(neu);
     }
     if (ziel) {
-      const [neu, cursor] = einfuegen(structuredReportRef.current, ziel[0], ziel[1], nurTextAusDiktat(text, ctx), grossSatzanfangRef.current);
+      const vor = structuredReportRef.current;   // kaiscribe-punkt-satzende-n1: „Punkt“ am Abschnittsanfang → ans Wort davor
+      const [neu, cursor] = einfuegen(vor, ziel[0], ziel[1], sttWoerterAnschluss(vor.slice(0, ziel[0]), nurTextAusDiktat(text, ctx)), grossSatzanfangRef.current);
       setReportView('text');
       setCursorSetzen([cursor, cursor]);
       return Promise.resolve(neu);
@@ -1071,7 +1073,9 @@ export default function App() {
       ergOffenRef.current = Math.max(0, ergOffenRef.current - 1);
       if (!lauf.aktuell()) return;
       const z = ergLetztRef.current !== null ? [ergLetztRef.current, ergLetztRef.current] : ergZielRef.current;
-      if (t && z) {
+      let nurZeichen = false;   // kaiscribe-punkt-satzende-n1: „Punkt“ am Abschnittsanfang → ans Wort davor
+      if (t && z) { t = sttWoerterAnschluss(structuredReportRef.current.slice(0, z[0]), t); nurZeichen = !t.trim(); }
+      if (t.trim() && z) {
         const vorher = structuredReportRef.current;
         const [neu, cursor] = einfuegen(vorher, z[0], z[1], t, grossSatzanfangRef.current);
         if (ergVorherRef.current === null) ergVorherRef.current = vorher;
@@ -1081,7 +1085,7 @@ export default function App() {
         ergLetztRef.current = cursor;
         setReportView('text');
         setCursorSetzen([cursor, cursor]);
-      } else if (wav) setStatusText('⚠ Ergänzung nicht erkannt – bitte die Stelle noch einmal diktieren');
+      } else if (wav && !nurZeichen) setStatusText('⚠ Ergänzung nicht erkannt – bitte die Stelle noch einmal diktieren');
       if (fertig) {
         if (ergOffenRef.current) return;
         einfuegeZielRef.current = null;

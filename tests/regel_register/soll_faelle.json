@@ -3089,6 +3089,28 @@
    "browser": false,
    "browser_grund": "wie RH57-KP-OEFFNEN",
    "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\n\n## Ergebnis\nRegelrechte Darstellung der LWS. Kein Hinweis auf eine segmentale Instabilität.\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens."
+  },
+  {
+   "id": "RH22-PUNKT-SATZENDE",
+   "herkunft": "kp 16.12.2026 RH 22 („… DD älteres Trauma Punkt“ + Absatz, kaiscribe-punkt-satzende-n1), synthetisch an RH9",
+   "regeln": [
+    "punkt-satzende"
+   ],
+   "leistungen": [
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "diktat": "Schulter rechts: Kleine Zyste im Humeruskopf - DD älteres Trauma Punkt",
+   "kuerzel": "kp",
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nKleine Zyste im Humeruskopf - DD älteres Trauma.\n\n## Ergebnis\nKleine Zyste im Humeruskopf - DD älteres Trauma."
   }
  ]
 }

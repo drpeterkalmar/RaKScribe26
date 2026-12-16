@@ -2419,7 +2419,7 @@
      "text = br.ergebnis_lueckenlos(text, getattr(self, \"_nummern_stand\", None))"
     ],
     "web_app/src/App.tsx": [
-     "const brief = ergebnisLueckenlos(text, nummernStandRef.current);"
+     "const brief = sttWoerterBefund(ergebnisLueckenlos(text, nummernStandRef.current));"
     ],
     "befund_regeln_fixtures.json": [
      "Georg 30.11. Foto: 1,2,3,6,8,9 → 1–6",
@@ -3381,6 +3381,36 @@
      "nie zwei gleiche Titel"
     ]
    }
+  },
+  {
+   "id": "punkt-satzende",
+   "titel": "Gesprochene Satzzeichen („Punkt“, „Komma“, „Doppelpunkt“ …) stehen nie als Wort im übergebenen Befund: nach der Spracherkennung → Zeichen; beginnt ein Ergänzungs-Abschnitt (Cursor rechts, ohne INS) mit „Punkt“, gehört das Zeichen ans Wort davor; letzte Sicherung vor EOL/CAS-Brief/Zwischenablage am Zeilen-/Satzende (auch vor Absatz, geschütztem Leerzeichen, schließender Klammer). „Punktion“, „am Punkt“, „Punktum“, „Messpunkt“, „Punkt 3“ bleiben; nie „..“",
+   "quelle": "Peter 15.12.2026 (RaK Senf „Bitte ‚.‘ statt ‚Punkt‘“, kaiscribe-t1-punkt-n1) + 16.12.2026 kp RH 22 „Der Punkt in KaiScribe ist hartnäckig“ (kaiscribe-punkt-satzende-n1)",
+   "datum": "2026-12-16",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "def stt_woerter_anschluss(vor, text):",
+     "def stt_woerter_edits(report):",
+     "def stt_woerter_befund(report):"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "export function sttWoerterAnschluss(vor: string, text: string): string {",
+     "export function sttWoerterBefund(report: string): string {"
+    ],
+    "source_code/RaKScribe.py": [
+     "self._satzzeichen_jetzt()",
+     "br.stt_woerter_anschluss(vorher[:von], text)",
+     "text = br.stt_woerter_befund(text)"
+    ],
+    "web_app/src/App.tsx": [
+     "sttWoerterAnschluss(structuredReportRef.current.slice(0, z[0]), t)"
+    ],
+    "befund_regeln_fixtures.json": [
+     "RH 22: „… DD älteres Trauma Punkt“ + Absatz + KI-Anmerkung (16.12.)"
+    ]
+   },
+   "notiz": "Ändert keinen Prompt; Regel greift nach der KI (Ergänzung) bzw. vor der Übergabe (EOL)."
   }
  ]
 }

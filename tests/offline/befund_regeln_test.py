@@ -172,6 +172,12 @@ for c in F["stt_woerter_befund"]["faelle"]:
     check(g == c["out"], f"stt-befund: {c['name']}", g)
     g = br.nachbearbeiten(c["in"])
     check(c["out"].split("## Befund")[1].split("## Ergebnis")[0] in g, f"stt-befund über nachbearbeiten: {c['name']}", g)
+    e = br.stt_woerter_edits(c["in"])   # kaiscribe-punkt-satzende-n1: Edits fürs Befundfeld ≡ stt_woerter_befund
+    check(br.edits_anwenden(c["in"], e) == c["out"], f"stt-befund als Edits: {c['name']}", e)
+print("── PY: Satzzeichen-Wort am Anfang einer Ergänzung (kaiscribe-punkt-satzende-n1)")
+for c in F["stt_woerter_anschluss"]["faelle"]:
+    g = br.stt_woerter_anschluss(c["vor"], c["in"])
+    check(g == c["out"], f"stt-anschluss: {c['vor'][-20:]!r} + {c['in']!r}", g)
 
 print("── PY: EXE-Prompt-Auswahl (waehle_prompt)")
 NEU = "<!-- RAKSCRIBE_PROMPT_VERSION: 2026-10-05-a -->\nNEU"

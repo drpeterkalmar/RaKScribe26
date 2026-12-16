@@ -212,7 +212,7 @@ check("Web: Befund-Änderung → entprellt (NUMMERN_ENTPRELLEN_MS = 300) nummern
       and "const e = nummernEdits(akt, nummernStandRef.current);" in app_tsx
       and "if (beschaeftigt(status)) return;" in app_tsx)
 check("Web: alles, was kopiert/per EOL weitergeht, läuft durch ergebnisLueckenlos (copyTextToClipboard)",
-      "const brief = ergebnisLueckenlos(text, nummernStandRef.current);" in app_tsx)
+      "const brief = sttWoerterBefund(ergebnisLueckenlos(text, nummernStandRef.current));" in app_tsx)
 
 # 9) Abnahme-Werkzeug (kaiscribe-nummern-zeller-n1-abnahme): Selbsttest-Trigger ergebnis_loeschen#/ergebnis_tippen# ändern
 #    das Feld wie von Hand (ganze Zeilen, Fortsetzungszeilen mit), danach nummeriert der normale Lauf lückenlos
