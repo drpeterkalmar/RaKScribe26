@@ -599,7 +599,15 @@ def _eigene_beschreibung_gewinnt(alt, neu, normal=()):
         bef_alt = _befund_zeilen(teil_alt)
         bef_neu = _befund_zeilen(teil_neu)
         if bef_alt is not None and bef_neu is not None and _eigen_beschrieben(teil_alt[bef_alt[0]:bef_alt[1]], normal):
-            bef = [_ohne_diagnose_satz(z, normal) for z in teil_alt[bef_alt[0]:bef_alt[1]]]
+            # nur den dazugekommenen K&L-Standardsatz wieder weg (übrige feste Regeln – Schreibweisen, Widersprüche –
+            # bleiben), der Diagnose-Satz neben der eigenen Beschreibung fällt weg (steht im Ergebnis)
+            alt_s = [s for z in teil_alt[bef_alt[0]:bef_alt[1]] for s in _saetze(z)]
+            neu_s = {s for z in teil_neu[bef_neu[0]:bef_neu[1]] for s in _saetze(z)}
+            # eigene Beschreibung, die der K&L-Standardsatz ersetzt hat → kommt an seine Stelle zurück
+            fehlt = [s for s in alt_s if s not in neu_s and _EIGEN.search(s) and "arthros" not in s.lower()
+                     and _n(s) not in normal]
+            bef = [_ohne_diagnose_satz(_ohne_neue_kl(z, set(alt_s), fehlt), normal)
+                   for z in teil_neu[bef_neu[0]:bef_neu[1]]]
             teil_neu = teil_neu[:bef_neu[0]] + bef + teil_neu[bef_neu[1]:]
         out += teil_neu
     return "\n".join(out)
@@ -613,6 +621,24 @@ def _eigen_beschrieben(zeilen, normal):
             if s and _EIGEN.search(s) and "arthros" not in s.lower() and _n(s) not in normal:
                 return True
     return False
+
+
+def _saetze(z):
+    return [z[a:e].strip() for a, e in br.saetze_mit_lage(z) if z[a:e].strip()]
+
+
+def _ohne_neue_kl(z, vorher, fehlt):
+    """Neue K&L-Standardsätze weg; an der ersten Stelle kommt die ersetzte eigene Beschreibung zurück (fehlt wird geleert)."""
+    if not z.strip():
+        return z
+    out = []
+    for s in _saetze(z):
+        if _kl_satz(s) and s not in vorher:
+            out += fehlt
+            fehlt.clear()
+            continue
+        out.append(s)
+    return " ".join(out)
 
 
 def _ohne_diagnose_satz(z, normal):

@@ -89,6 +89,10 @@ def pruefen(ohne_vm=False):
     rc_d, aus_d = _lauf([sys.executable, "tests/offline/test_diagnose_beschreibung.py"], 600)
     if rc_d:
         grund.append("Diagnose → Beschreibung rot: " + "; ".join(z for z in aus_d.splitlines() if z.startswith("❌"))[:300])
+    # Fähigkeiten-Parität klassischer Weg ↔ Nur Befund (jede „da“-Fähigkeit muss halten – „Nicht schlechter“)
+    rc_f, aus_f = _lauf([sys.executable, "tests/offline/test_faehigkeiten_paritaet.py"], 600)
+    if rc_f:
+        grund.append("Fähigkeiten-Parität rot: " + "; ".join(z for z in aus_f.splitlines() if z.startswith("❌"))[:300])
     # (2) Browser (genau EIN Browser nacheinander, stumm – e2e startet mit --mute-audio)
     bj = os.path.join(ARBEIT, f"soll_browser_{version}.json")
     rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 1500)
@@ -128,7 +132,7 @@ def pruefen(ohne_vm=False):
              "zeit": dt.datetime.now().isoformat(timespec="seconds"),
              "soll_exe": {"faelle": len(exe), "gruen": sum(e["ok"] for e in exe), "regeln_ohne_fall": ohne},
              "browser_soll": {"faelle": len(browser), "gruen": sum(b["ok"] for b in browser)},
-             "diagnose_beschreibung": rc_d == 0,
+             "diagnose_beschreibung": rc_d == 0, "faehigkeiten_paritaet": rc_f == 0,
              "browser_probe": rc_p == 0, "browser_nb_aufnahme": rc_a == 0, "gate_vm": vm, "georg_faelle": georg,
              "freigegeben": not grund, "grund": "; ".join(grund)}
     with open(beleg_pfad(version), "w", encoding="utf-8") as f:
@@ -139,6 +143,7 @@ def pruefen(ohne_vm=False):
                 + (f"**Grund:** {beleg['grund']}\n\n" if grund else "")
                 + f"- Soll-Fälle EXE-Kette: {beleg['soll_exe']['gruen']}/{beleg['soll_exe']['faelle']}\n"
                 f"- Diagnose → Beschreibung (Soll-Fälle + Prüfung): {'grün' if rc_d == 0 else 'rot'}\n"
+                f"- Fähigkeiten-Parität klassischer Weg ↔ Nur Befund: {'grün' if rc_f == 0 else 'rot'}\n"
                 f"- Browser (gerendertes Befundfeld = Soll): {beleg['browser_soll']['gruen']}/{beleg['browser_soll']['faelle']}\n"
                 f"- Browser-Probe Übung: {'grün' if rc_p == 0 else 'rot'}\n"
                 f"- Browser Nur-Befund-Aufnahme (Knopf/F10/SpeechMike): {'grün' if rc_a == 0 else 'rot'}\n"

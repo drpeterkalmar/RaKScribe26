@@ -3810,7 +3810,8 @@
    "id": "RH123-DIAGNOSE-BESCHREIBT",
    "herkunft": "Übung 09.12., RH123 (Georg 16.12.2026: „Ich sage mäßiggradige Omarthrose. Warum schreibst du dann oben keine Beschreibung hin? … Wir sagen diagnose und du beschreibst. Bei jeder Untersuchung“)",
    "regeln": [
-    "diagnose-beschreibt"
+    "diagnose-beschreibt",
+    "faehigkeiten-paritaet"
    ],
    "georg_fall": true,
    "art": "nurbefund",
@@ -3839,7 +3840,8 @@
    "id": "DIAGNOSE-BESCHREIBT-KNIE-GERING-LINKS",
    "herkunft": "kaiscribe-diagnose-beschreibung-n1, Soll-Fall Gonarthrose gering, Seite links",
    "regeln": [
-    "diagnose-beschreibt"
+    "diagnose-beschreibt",
+    "faehigkeiten-paritaet"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",

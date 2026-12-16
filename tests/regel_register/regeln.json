@@ -3488,7 +3488,8 @@
      "## KONFLIKT-REGELN"
     ],
     "source_code/nur_befund.py": [
-     "b = bs.schritt(intern_neu, dikt, normal_menge, antworten)", "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_menge)"
+     "b = bs.schritt(intern_neu, dikt, normal_menge, antworten)",
+     "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_menge)"
     ],
     "source_code/nb_sitzung.py": [
      "def beschreiben(self, st, modell):",
@@ -3515,6 +3516,29 @@
     "radiology_prompt.txt": [
      "## KONFLIKT-REGELN",
      "## GRUNDREGELN DR. RIEGLER"
+    ]
+   }
+  },
+  {
+   "id": "faehigkeiten-paritaet",
+   "titel": "Fähigkeiten-Parität: jede Fähigkeit des klassischen Wegs (Okt/Nov: Beschreibung aus Diagnose, K&L-Standardsatz + K&L-Klammer + Seite, Fuß-Winkel, Schulter-Reihenfolge, Widerspruchs-Grundregeln, Schreibweisen Th/%ig, kurze Diagnosen …) gilt auch im Nur-Befund-Weg (EXE ≡ Übung). Liste tests/regel_register/faehigkeiten_paritaet.json: „da“ muss halten, „offen“ darf nur schrumpfen; Gate in CI und freigabe.py (rot = keine Freigabe, Übung und Ordi).",
+   "quelle": "Georg 16.12.2026 17:5x („Das darf auch nie wieder raus!!! Ansonst hats keinen Sinn. Wir wollen dich besser machen. Nicht schlechter.“), Nachtrag 2 Stufe 2; kaiscribe-diagnose-beschreibung-n1",
+   "datum": "2026-12-16",
+   "status": "ergänzt",
+   "pruefwort": {
+    "tests/offline/test_faehigkeiten_paritaet.py": [
+     "PFLICHT = [\"kl-befund-standardsatz\""
+    ],
+    "tools/uebung/freigabe.py": [
+     "tests/offline/test_faehigkeiten_paritaet.py"
+    ],
+    ".github/workflows/test.yml": [
+     "python tests/offline/test_faehigkeiten_paritaet.py"
+    ],
+    "source_code/beschreibung.py": [
+     "def grundregeln_nb(intern, diktat, templates=None, normal=()):",
+     "br.fuss_winkel_streichen(intern, diktat)",
+     "br.grundregeln(neu, diktat, templates, ws_kurz=False)"
     ]
    }
   }

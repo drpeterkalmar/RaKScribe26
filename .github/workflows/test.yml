@@ -230,6 +230,8 @@ jobs:
         run: python tests/offline/test_regel_register.py
       - name: Diagnose diktiert → Beschreibung (Soll-Fälle, Prüfung, EXE ≡ Übung) (kaiscribe-diagnose-beschreibung-n1, Georg 16.12.2026 „nie wieder raus“)
         run: python tests/offline/test_diagnose_beschreibung.py
+      - name: Fähigkeiten-Parität klassischer Weg ↔ Nur Befund (Georg 16.12.2026 „nie wieder raus“, Liste darf nur schrumpfen)
+        run: python tests/offline/test_faehigkeiten_paritaet.py
       - name: Nur Befund – Einarbeitung, Kopplung, K&L, Dienst (kaiscribe-grundgeruest-bau-a; seit diagnose-beschreibung-n1 in CI)
         run: python tests/offline/test_nur_befund.py
       - name: Schreibarbeitsplatz – Herkunft, Ton, Fassungen (grundgeruest-bau-c; seit diagnose-beschreibung-n1 in CI)

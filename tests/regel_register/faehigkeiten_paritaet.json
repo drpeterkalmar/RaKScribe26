@@ -1,0 +1,408 @@
+{
+ "_doc": "Fähigkeiten-Parität klassischer Weg ↔ Nur-Befund-Weg (kaiscribe-diagnose-beschreibung-n1, Georg 16.12.2026: „Das darf auch nie wieder raus!!! … Wir wollen dich besser machen. Nicht schlechter.“). Je Fähigkeit des klassischen Wegs ein Diktat durch nur_befund.fall_rendern (EXE ≡ Übung). status da = muss halten (rot = Rückschritt); offen = fehlt noch im Nur-Befund-Weg (Liste darf nur schrumpfen: geht ein offener Fall auf einmal, wird er rot, bis er auf da steht). Prüfwörter: B: = im Befundteil, E: = im Ergebnis, E1: = erster Ergebnispunkt, B0: = Befundteil beginnt mit; sonst irgendwo. tests/offline/test_faehigkeiten_paritaet.py.",
+ "untersuchungen": {
+  "KNIE_R": [
+   {
+    "kurz": "knie2r",
+    "text": "Kniegelenk re. 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "kniegelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "SCHULTER_R": [
+   {
+    "kurz": "sch2r",
+    "text": "Schultergelenk re. 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "schultergelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "LWS": [
+   {
+    "kurz": "lws2",
+    "text": "Lendenwirbelsäule 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "lendenwirbelsäule_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "BWS": [
+   {
+    "kurz": "bws2",
+    "text": "Brustwirbelsäule 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "brustwirbelsäule_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "FUSS_R": [
+   {
+    "kurz": "fuss2r",
+    "text": "Fuß re. 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "fuß_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "THORAX": [
+   {
+    "kurz": "thx2",
+    "text": "Thorax 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "thorax_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "BECKEN": [
+   {
+    "kurz": "beck",
+    "text": "Beckenübersicht stehend",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "beckenübersicht_stehend",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "HAND_R": [
+   {
+    "kurz": "hand2r",
+    "text": "Hand re. 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "hand_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "ISG": [
+   {
+    "kurz": "isg",
+    "text": "Iliosakralgelenke",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "iliosakralgelenke_a-p",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ]
+ },
+ "faehigkeiten": [
+  {
+   "id": "kl-befund-standardsatz",
+   "regel": "diagnose-beschreibt, kl-3",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Mäßiggradige Gonarthrose."
+   ],
+   "muss": [
+    "B:Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+   ],
+   "nicht": [
+    "B:Gonarthrose"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "kl-ergebnis-klammer",
+   "regel": "kl-ergebnis, georg-kl-adjektiv-zeile",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Mäßiggradige Gonarthrose."
+   ],
+   "muss": [
+    "E:(Arthrose Grad 3 nach Kellgren & Lawrence)"
+   ],
+   "nicht": [],
+   "status": "da"
+  },
+  {
+   "id": "kl-seite-ergebnis",
+   "regel": "kl-ergebnis (Format [Diagnose] [Seite] [Kompartiment])",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Geringe Gonarthrose medial."
+   ],
+   "muss": [
+    "E:Geringe Gonarthrose rechts medial (Arthrose Grad 2 nach Kellgren & Lawrence)."
+   ],
+   "nicht": [],
+   "status": "da"
+  },
+  {
+   "id": "kl-femoropatellar",
+   "regel": "kl-knie-fp",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Mäßige medial betonte Femoropatellararthrose."
+   ],
+   "muss": [
+    "B:Femoropatellar mäßiggradige Gelenksspaltverschmälerung"
+   ],
+   "nicht": [
+    "B:Medial mäßiggradige"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "kl-eigene-beschreibung-gewinnt",
+   "regel": "diagnose-beschreibt (Brief Punkt 5)",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Medial Gelenkspaltverschmälerung mit Osteophyten.",
+    "Mäßige Gonarthrose."
+   ],
+   "muss": [
+    "B:Medial Gelenkspaltverschmälerung mit Osteophyten.",
+    "E:(Arthrose Grad 3 nach Kellgren & Lawrence)"
+   ],
+   "nicht": [
+    "B:multiplen Osteophyten",
+    "B:Gonarthrose"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "ws-ohne-kl",
+   "regel": "georg-ws-ohne-kl (Grundregel 42)",
+   "untersuchung": "LWS",
+   "diktat": [
+    "Mäßige Osteochondrose L4/L5."
+   ],
+   "muss": [
+    "E:Osteochondrose"
+   ],
+   "nicht": [
+    "Kellgren"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "fuss-winkel-streichen",
+   "regel": "georg-fuss-winkel-1512",
+   "untersuchung": "FUSS_R",
+   "diktat": [
+    "Hallux valgus."
+   ],
+   "muss": [
+    "E:Hallux valgus"
+   ],
+   "nicht": [
+    "ordnungsgemäßen Gelenkwinkeln",
+    "Stellung der Phalangen"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "kurze-diagnose-ergebnis",
+   "regel": "diagnose-beschreibt (kurze Diagnosen)",
+   "untersuchung": "FUSS_R",
+   "diktat": [
+    "Plantarer Fersensporn."
+   ],
+   "muss": [
+    "E:Fersensporn"
+   ],
+   "nicht": [
+    "E:Regelrechte Darstellung"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "schulter-reihenfolge",
+   "regel": "georg-schulter-reihenfolge",
+   "untersuchung": "SCHULTER_R",
+   "diktat": [
+    "Enthesiopathie am Tuberculum majus.",
+    "Mäßiggradige Omarthrose."
+   ],
+   "muss": [
+    "E1:Mäßiggradige Omarthrose"
+   ],
+   "nicht": [],
+   "status": "da"
+  },
+  {
+   "id": "nie-im-uebrigen-am-anfang",
+   "regel": "7/14b/21a Grundregel",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Kleiner Gelenkerguss."
+   ],
+   "muss": [],
+   "nicht": [
+    "B0:Im Übrigen",
+    "B0:Ansonsten"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "ergebnis-nummeriert",
+   "regel": "ergebnis-format",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Kleiner Gelenkerguss.",
+    "Geringe Gonarthrose."
+   ],
+   "muss": [
+    "E:1. ",
+    "E:2. "
+   ],
+   "nicht": [],
+   "status": "da"
+  },
+  {
+   "id": "th-wirbel",
+   "regel": "ursula-th-wirbel",
+   "untersuchung": "BWS",
+   "diktat": [
+    "Osteochondrose TH 11/12."
+   ],
+   "muss": [
+    "Th11/12"
+   ],
+   "nicht": [
+    "TH 11"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "prozent",
+   "regel": "ursula-prozent",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "50-prozentige Gelenkspaltverschmälerung medial."
+   ],
+   "muss": [
+    "50%ige"
+   ],
+   "nicht": [
+    "prozentig"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "si-gelenksarthrose",
+   "regel": "georg-si-gelenksarthrose",
+   "untersuchung": "ISG",
+   "diktat": [
+    "SI-Gelenksarthrose beidseits."
+   ],
+   "muss": [
+    "E:SI-Gelenksarthrose"
+   ],
+   "nicht": [],
+   "status": "da"
+  },
+  {
+   "id": "pleuraerguss-sinus",
+   "regel": "Grundregel 10 (Georg OK)",
+   "untersuchung": "THORAX",
+   "diktat": [
+    "Kleiner Pleuraerguss rechts."
+   ],
+   "muss": [
+    "B:Ansonsten das Zwerchfell beidseits glatt begrenzt."
+   ],
+   "nicht": [],
+   "status": "da"
+  },
+  {
+   "id": "humeruskopfhochstand",
+   "regel": "Grundregel 14a/18",
+   "untersuchung": "SCHULTER_R",
+   "diktat": [
+    "Humeruskopfhochstand."
+   ],
+   "muss": [
+    "E:Humeruskopfhochstand"
+   ],
+   "nicht": [
+    "regelrechter Artikulation"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "skoliose-achse",
+   "regel": "Grundregel 40a (SQUIRREL/Skoliose)",
+   "untersuchung": "LWS",
+   "diktat": [
+    "Flache rechtskonvexe Skoliose."
+   ],
+   "muss": [
+    "E:Skoliose"
+   ],
+   "nicht": [
+    "Normaler Achsenverlauf",
+    "achsengerechte Stellung"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "erguss-normalsatz-weg",
+   "regel": "wid-erguss",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Mäßiger Gelenkerguss."
+   ],
+   "muss": [
+    "E:Mäßiger Gelenkerguss"
+   ],
+   "nicht": [
+    "Kein Gelenkerguss"
+   ],
+   "status": "da"
+  },
+  {
+   "id": "rest-unauffaellig",
+   "regel": "nur-befund (Normalbefund bleibt)",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Unauffälliger Befund."
+   ],
+   "muss": [
+    "B:Der Gelenkspalt ist allseits normal weit."
+   ],
+   "nicht": [],
+   "status": "da"
+  },
+  {
+   "id": "beckenschiefstand",
+   "regel": "Grundregel 37b",
+   "untersuchung": "BECKEN",
+   "diktat": [
+    "Beckenschiefstand rechts um 6 mm."
+   ],
+   "muss": [
+    "E:Beckenschiefstand"
+   ],
+   "nicht": [
+    "stehen gleich hoch"
+   ],
+   "status": "da"
+  }
+ ]
+}
