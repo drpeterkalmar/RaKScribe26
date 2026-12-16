@@ -14,6 +14,12 @@ def det(d):
     return detect.detect_template(d, T)
 
 faelle = []
+# standardbefunde-ruecklauf-n2 (Georg 15.12.2026): „Sonographie des Abdomens“ heißen drei Vorlagen (weiblich/männlich/komplett) –
+# der Name allein ergibt wie bisher „männlich“, die anderen sind mit ihrem Unterscheidungswort erreichbar
+NAMEN = {}
+for k, v in T.items():
+    NAMEN.setdefault(v["display_name"].strip(), []).append(k)
+GLEICHER_NAME_STANDARD = {"Sonographie des Abdomens": "sonografie_abdomen_maennlich"}
 for k, v in T.items():
     dn = v["display_name"].strip()
     if "(allgemein)" in dn.lower():  # interne Sammel-Vorlage: erreichbar über den Fallback ihrer Gruppe (Vorrang-Fälle)
@@ -21,6 +27,8 @@ for k, v in T.items():
     # kaiscribe-dexa-doppelt-rh60-n1 (Ursula 23.11.2026, RH 60): die DEXA-Vorlage wählt KaiScribe absichtlich NIE
     # (Roboter/Office fügen die DEXA ein) – ihr Name führt zu „allgemein“
     soll = "allgemein" if k == detect.DEXA_VORLAGE else k
+    if len(NAMEN[dn]) > 1 and GLEICHER_NAME_STANDARD.get(dn) != k:
+        dn = f"{dn} {k.rsplit('_', 1)[1]}"
     faelle += [[f"{dn} unauffällig", soll], [f"{dn} rechts unauffällig", soll]]
 n_reach = len(faelle)
 faelle += json.loads((ROOT / "vorlagen_vorrang_tests.json").read_text(encoding="utf-8"))

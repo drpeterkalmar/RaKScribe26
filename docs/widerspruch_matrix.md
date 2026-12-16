@@ -2,7 +2,7 @@
 
 Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widersprechender Normalsatz der Vorlage erkannt und nach der KI eingeschränkt (Befund im Befundtext, Ergebnis nennt ihn), – = die Vorlage hat für diesen Befund keinen widersprechenden Normalsatz (Ergebnis trotzdem geprüft), ✗ = Fehler, leer = Kategorie passt nicht zur Region. Gegenprobe je Vorlage (ohne bzw. mit verneintem Befund): Text Zeichen für Zeichen unverändert.
 
-**99 Vorlagen/Bausteine · 1074 Kombinationen · ✓ 730 · – 344 · ✗ 0 · Gegenproben 204/204 unverändert · Web = EXE: ja**
+**105 Vorlagen/Bausteine · 1110 Kombinationen · ✓ 761 · – 349 · ✗ 0 · Gegenproben 216/216 unverändert · Web = EXE: ja**
 
 | Vorlage | fibroostose | exostose | osteophyt | arthrose | spondylose | osteochondrose | spondylarthrose | unkovertebralarthrose | baastrup | dish | verkalkung | chondrokalzinose | accessorium | enostose | zyste | fraktur | fehlstellung | osteopenie | skoliose | sklerose |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -82,12 +82,18 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | sonografie_schultergelenk | – | – | ✓ | ✓ |  |  |  |  |  |  | – | ✓ |  | – | – | – | – | – |  | – |
 | orbita_pa_aufnahme |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
 | steißbein_in_2_ebenen | – | – | – | – |  |  |  |  |  |  | – |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| sprunggelenk_mortise_view | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | sprunggelenk_gehaltene_aufnahmen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | sprunggelenk_mit_fuss | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | calcaneus_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | calcaneus_seitlich | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | skaphoidaufnahme | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| gesichtsschädel |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| kiefergelenke_beidseits |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| kiefergelenk |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| unterkiefer |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| oberkiefer |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| schädelbasis_sella |  | – |  |  |  |  |  |  |  |  |  |  |  | – | – | – |  | – |  | – |
+| sternoklavikulargelenk | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | baustein:osteokal | – |  |  |  | – | – | – |  | – | – |  |  |  | – | – | – |  | – | – | – |
 | baustein:becken | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – |  |  | ✓ | ✓ | ✓ | ✓ | – |  | ✓ |
 | baustein:BWS-NB - U | ✓ |  |  |  | – | ✓ | ✓ |  |  | – |  |  |  | ✓ | ✓ | ✓ |  | – | ✓ | ✓ |

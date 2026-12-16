@@ -418,5 +418,137 @@
  [
   "Ganzaufnahme der Wirbelsäule ohne seitliche Aufnahme unauffällig",
   "ganzaufnahme_der_wirbelsäule_a-p"
+ ],
+ [
+  "Kiefergelenk bds.",
+  "kiefergelenke_beidseits"
+ ],
+ [
+  "Kiefergelenke beidseits unauffällig",
+  "kiefergelenke_beidseits"
+ ],
+ [
+  "Kiefergelenk links unauffällig",
+  "kiefergelenk"
+ ],
+ [
+  "Linkes Kiefergelenk: beginnende Arthrose",
+  "kiefergelenk"
+ ],
+ [
+  "MRT Kiefergelenk links unauffällig",
+  "mr_des_kiefergelenkes:"
+ ],
+ [
+  "Schläfenbein bds. nach Schülle",
+  "felsenbeine"
+ ],
+ [
+  "Felsenb.(Schläfenb.)bds.Sch.St",
+  "felsenbeine"
+ ],
+ [
+  "Felsenbeine beidseits unauffällig",
+  "felsenbeine"
+ ],
+ [
+  "Kiefer Unterkiefer bds.",
+  "unterkiefer"
+ ],
+ [
+  "Unterkiefer rechts: Fraktur am Kieferwinkel",
+  "unterkiefer"
+ ],
+ [
+  "Kiefer Oberkiefer re.",
+  "oberkiefer"
+ ],
+ [
+  "DVT Unterkiefer unauffällig",
+  "dvt_unterkiefer"
+ ],
+ [
+  "OPG unauffällig",
+  "orthopantomogramm_des_kiefer-_und_gesichtsschädels"
+ ],
+ [
+  "Schädelbasis unauffällig",
+  "schädelbasis_sella"
+ ],
+ [
+  "Sella unauffällig",
+  "schädelbasis_sella"
+ ],
+ [
+  "Schädel Gesicht",
+  "gesichtsschädel"
+ ],
+ [
+  "Gesichtsschädel unauffällig",
+  "gesichtsschädel"
+ ],
+ [
+  "Sternoclavikulargelenk li",
+  "sternoklavikulargelenk"
+ ],
+ [
+  "Sternoklavikulargelenk rechts unauffällig",
+  "sternoklavikulargelenk"
+ ],
+ [
+  "Sono Oberbauch",
+  "sonografie_oberbauch"
+ ],
+ [
+  "Sonographie des Oberbauchs: Steatosis hepatis",
+  "sonografie_oberbauch"
+ ],
+ [
+  "Sono Oberbauch + Niere/Retrop.",
+  "sonografie_oberbauch_nieren"
+ ],
+ [
+  "Sonographie Oberbauch: Leber o. B., Nieren beidseits unauffällig",
+  "sonografie_oberbauch_nieren"
+ ],
+ [
+  "Sonographie beider Nieren unauffällig",
+  "sonografie_nieren"
+ ],
+ [
+  "Nieren beidseits unauffällig",
+  "sonografie_nieren"
+ ],
+ [
+  "Nierenleeraufnahme unauffällig",
+  "allgemein"
+ ],
+ [
+  "Sonographie des Abdomens unauffällig",
+  "sonografie_abdomen_maennlich"
+ ],
+ [
+  "Sonographie Abdomen weiblich unauffällig",
+  "sonografie_abdomen_weiblich"
+ ],
+ [
+  "Sonographie Abdomen komplett unauffällig",
+  "sonografie_abdomen_komplett"
+ ],
+ [
+  "Sprunggelenk rechts Mortise View unauffällig",
+  "sprunggelenk_in_2_ebenen"
+ ],
+ [
+  "Clavikulaaufnahme rechts unauffällig",
+  "clavicula"
+ ],
+ [
+  "Klavikula links: Fraktur im mittleren Drittel",
+  "clavicula"
+ ],
+ [
+  "Kahnbeinserie links unauffällig",
+  "naviculareserie"
  ]
 ]

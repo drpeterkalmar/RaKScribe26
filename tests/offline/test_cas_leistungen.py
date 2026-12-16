@@ -344,9 +344,9 @@ SGRG = L("sgrg", "Sprunggelenk re.gehalt.Aufnah.", "Röntgen", SGH, "rechts")
 SGBG = L("sgbg", "Sprunggelenke bds.gehalt.Aufn.", "Röntgen", SGH, None)
 SPRUFUL = L("spruful", "Sprunggel.li.und ganzer Fuß", "Röntgen", "sprunggelenk_mit_fuss", "links")
 OSGL = L("x-osg-li", "Sprunggelenk links", "Röntgen", "sprunggelenk_in_2_ebenen", "links")
-check("#377 erweitert_von: gehaltene/mit Fuß/Patella axial → Grund-Vorlage; Grund-Vorlage selbst/Mortise → None",
+check("#377 erweitert_von: gehaltene/mit Fuß/Patella axial → Grund-Vorlage; Grund-Vorlage selbst/Calcaneus seitlich → None",
       [cv.erweitert_von(k, T) for k in (SGH, "sprunggelenk_mit_fuss", KPAT, "sprunggelenk_in_2_ebenen",
-                                        "sprunggelenk_mortise_view", "sonografie_nerv_allgemein")]
+                                        "calcaneus_seitlich", "sonografie_nerv_allgemein")]
       == ["sprunggelenk_in_2_ebenen", "sprunggelenk_in_2_ebenen", "kniegelenk_in_2_ebenen", None, None, None])
 for leist, diktat, soll in (
         ([SGLG], "Sprunggelenk links: Weichteilschwellung lateral, keine Fraktur.", [SGH]),

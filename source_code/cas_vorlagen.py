@@ -50,6 +50,9 @@ REGIONEN = [
     ("mamma", r"mamma|mammo"),
     ("schaedel", r"schädel|schaedel|orbita|nasenbein|jochb|sella|felsenbein|schläfenbein|fernröntgen|\bcct\b|gehirn"),
     ("nnh", r"nasennebenhöhle|\bnnh\b"),
+    # standardbefunde-ruecklauf-n2: Kiefergelenk ist paarig (Seite der CAS-Leistung in den Titel, Georg „Röntgen des <Seite>
+    # Kiefergelenks“); Unterkiefer/Oberkiefer/OPG bleiben ohne Seite
+    ("kiefergelenk", r"kiefer ?gelenk"),
     ("kiefer", r"kiefer|zahn|orthopantomogramm|\bopg\b|\bdvt\b|volumentomogr"),
     ("schilddruese", r"schilddrüse"),
     ("halsweichteile", r"halsweichteil|halsorgan"),
@@ -170,7 +173,7 @@ def seite_aus_text(text):
 
 # paarige Regionen (Extremitäten/Gelenke) — Wirbelsäule, Becken, Thorax, Schädel bekommen nie eine Seite
 PAARIG = {"schulter", "oberarm", "ellbogen", "unterarm", "hand", "huefte", "oberschenkel", "knie", "unterschenkel",
-          "sprunggelenk", "fuss"}
+          "sprunggelenk", "fuss", "kiefergelenk"}
 
 
 # #344 (kniepatl/kniepatr/kniepat2 „Knie li mit Patella axial“): Die Brücke ordnet der Leistung die Grund-
@@ -206,7 +209,24 @@ def zusatz_vorlage(v, text, templates):
     for erweitert, (grund, muster) in ZUSATZ_VORLAGEN.items():
         if v == grund and erweitert in templates and muster.search(text or ""):
             return erweitert
-    return gws_vorlage(v, text, templates)
+    return neue_vorlage(gws_vorlage(v, text, templates), text, templates)
+
+
+# standardbefunde-ruecklauf-n2 (Georg 15.12.2026: „ok“ bzw. eigener Text für neue Standardbefunde): Vorlagen, die neuer sind
+# als die Zuordnung der Brücke. Dort stehen ihre Leistungen noch als „allgemein“ (Untersuchung ohne eigene Vorlage) oder
+# „?“ (unklar). Erkennt der Leistungstext genau eine dieser Vorlagen (Erkennung wie beim Diktat, vorlagen_vorrang.json),
+# gilt sie. Nur diese Liste: andere Leistungen bleiben, wie die Brücke sie zuordnet (die Brücken-Zuordnung zieht nach).
+LEISTUNGSTEXT_VORLAGEN = {"gesichtsschädel", "kiefergelenke_beidseits", "kiefergelenk", "felsenbeine", "unterkiefer",
+                          "oberkiefer", "schädelbasis_sella", "sternoklavikulargelenk", "sonografie_oberbauch",
+                          "sonografie_nieren", "sonografie_oberbauch_nieren"}
+
+
+def neue_vorlage(v, text, templates):
+    if (v and not generisch(v, templates)) or not (text or "").strip():
+        return v
+    import detect   # lokal: detect → befund_regeln (kein Kreis), Tests laden cas_vorlagen auch ohne detect-Pfad
+    k = detect.detect_template(text, templates)
+    return k if k in LEISTUNGSTEXT_VORLAGEN and k in templates else v
 
 
 # kaiscribe-gws-seitlich-vorlage-n1 (Georg Riegler 20.11.2026 „A“): Die Brücke ordnet „WS Ganzaufn. ap + stl. geteilt“

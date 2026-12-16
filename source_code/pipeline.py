@@ -226,6 +226,10 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
     if template_key in (KOMBI_BECKEN_HUEFTE, KOMBI_PROTHESE):   # Kanban #566: KI liefert trotz Kombi zwei Titel →
         out = _kombi_ein_titel(out, seg, template_key, wahl, ctx)  # vor allen Wächtern zu EINEM Teil
     out, koala = _koala_frueh(out, seg, template_key, ctx)   # 18.11.2026: KOALA-Kniebefund vor den Wächtern
+    # standardbefunde-ruecklauf-n2 (Georg 15.12.2026): auffällige Fuß-Winkelmessung diktiert → Stellungs-/Gewölbesatz weg
+    out, fw = br.fuss_winkel_streichen(out, seg)
+    if fw:
+        ctx.log(f"[FUSS-WINKEL] {len(fw)} Vorlagensatz/-sätze gestrichen (Diktat: {br.fuss_winkel_befund(seg)})")
     # v3.15.5: übrig gebliebene widersprechende Normalsätze → „Im Übrigen …“, Befund/Ergebnis nennen den Befund
     out, aend = br.widersprueche_bereinigen(out, seg)
     if aend:

@@ -4,7 +4,7 @@
 import { callGeminiLLM, validateReportConsistency, type GenKontext } from './gemini.ts';
 import { OhneKi, OHNE_KI_ZEILE } from './llmAnbieter.ts';
 import { detectTemplate, deriveUntersuchungsTitel, type TemplatesMap } from './detect.ts';
-import { splitRegionen, nachbearbeiten, befundeZusammenfuegen, ergebnisMitSeite, titelMitSeite, rhoErkennen, rhoEinfuegen, widerspruchBefunde, widerspruchPrompt, widersprucheBereinigen, abschnitteBereinigen, kurzsaetzeSichern, klBereinigen, arthroseBereinigen, saetzeMitLage, vorlageNormalisieren, VORLAGEN_ALTFORMEN, type VorrangDaten, grundregeln, rhoAnsEnde, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, befundSchluss, platzhalterEntfernen, unklareBegriffe } from './befundRegeln.ts';
+import { splitRegionen, nachbearbeiten, befundeZusammenfuegen, ergebnisMitSeite, titelMitSeite, rhoErkennen, rhoEinfuegen, widerspruchBefunde, widerspruchPrompt, widersprucheBereinigen, abschnitteBereinigen, kurzsaetzeSichern, klBereinigen, arthroseBereinigen, saetzeMitLage, vorlageNormalisieren, VORLAGEN_ALTFORMEN, type VorrangDaten, grundregeln, rhoAnsEnde, rhoRegelAnwenden, osteopenErsetzen, teileZusammenlegen, nurTextUeberschriften, befundSchluss, platzhalterEntfernen, unklareBegriffe, fussWinkelStreichen } from './befundRegeln.ts';
 import { isPureNormalFinding } from './normalbypass.ts';
 import { diktatLog } from './protokoll.ts';
 import { bloecke, blockText, umbauSegment, umbauBlock, titelUebernehmen, vorrang, saetze, fehlende, ergaenzen, pruefzeile, streichen, ergebnisFehlt, verneintVorrang } from './befundfeld.ts';
@@ -81,7 +81,9 @@ const befundFuerSegmentKern = async (seg: string, ctx: PipelineKontext, umbau = 
   const validatedReport = await validateReportConsistency(seg, structuredText, ctx);
   // v3.15.5: übrig gebliebene widersprechende Normalsätze → „Im Übrigen …“, Befund/Ergebnis nennen den Befund
   const nb = nachbearbeiten(validatedReport);
-  const [bereinigt, aend] = widersprucheBereinigen(weg.length ? streichen(nb, weg) : nb, seg, wid);
+  // standardbefunde-ruecklauf-n2 (Georg 15.12.2026): auffällige Fuß-Winkelmessung → Stellungs-/Gewölbesatz weg (Sync: pipeline.py)
+  const [fw] = fussWinkelStreichen(weg.length ? streichen(nb, weg) : nb, seg);
+  const [bereinigt, aend] = widersprucheBereinigen(fw, seg, wid);
   if (aend.length) console.log(`[WIDERSPRUCH] ${aend.length} Korrektur(en) nach der KI`);
   // v3.18.13 (Peter 14.11.2026, #314): Abschnitt nennt selbst einen Befund ↔ Normalsatz daneben, fremder Vorlagensatz (Sync: pipeline.py)
   const [geprueft, abschn] = abschnitteBereinigen(bereinigt, seg, ctx.templates, wid);

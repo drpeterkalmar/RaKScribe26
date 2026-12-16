@@ -179,6 +179,12 @@ for c in F["stt_woerter_anschluss"]["faelle"]:
     g = br.stt_woerter_anschluss(c["vor"], c["in"])
     check(g == c["out"], f"stt-anschluss: {c['vor'][-20:]!r} + {c['in']!r}", g)
 
+print("── PY: Fuß-Winkel – Stellungs-/Gewölbesatz weg (standardbefunde-ruecklauf-n2, Georg 15.12.2026)")
+for c in F["fuss_winkel"]["faelle"]:
+    g = br.fuss_winkel_streichen(c["in"], c["diktat"])[0]
+    check(g == c["out"], f"fuß-winkel: {c['name']}", g)
+    check(br.fuss_winkel_streichen(g, c["diktat"])[0] == g, f"fuß-winkel zweimal gleich: {c['name'][:40]}", "nicht idempotent")
+
 print("── PY: EXE-Prompt-Auswahl (waehle_prompt)")
 NEU = "<!-- RAKSCRIBE_PROMPT_VERSION: 2026-10-05-a -->\nNEU"
 ALT_V4 = "<role>alter v4-Prompt ohne Nummerierung</role>"

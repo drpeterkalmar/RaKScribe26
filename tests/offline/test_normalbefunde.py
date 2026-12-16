@@ -47,7 +47,7 @@ MAPPING = {
     "Kniegelenk in 2 Ebenen": "kniegelenk_in_2_ebenen",
     "Unterschenkel in 2 Ebenen": "unterschenkel_in_2_ebenen",
     "Sprunggelenk in 2 Ebenen": "sprunggelenk_in_2_ebenen",
-    "Sprunggelenk mit Mortise View in 2 Ebenen": "sprunggelenk_mortise_view",
+    "Sprunggelenk mit Mortise View in 2 Ebenen": "sprunggelenk_in_2_ebenen",
     "Sprunggelenk in 2 Ebenen mit gehaltenen Aufnahmen": "sprunggelenk_gehaltene_aufnahmen",
     "Sprunggelenk in 2 Ebenen mit Fuß": "sprunggelenk_mit_fuss",
     "Calcaneus in 2 Ebenen": "calcaneus_in_2_ebenen",
@@ -153,7 +153,7 @@ DETECT_CASES = [
     ("Orbita p.a. beidseits unauffällig", "orbita_pa_aufnahme"),
     ("Skaphoidaufnahme beidseits", "skaphoidaufnahme"),  # v3.2.3: beigebrachter Block hat eigene Vorlage
     ("Naviculareserie unauffällig", "naviculareserie"),
-    ("Sprunggelenk mit Mortise View unauffällig", "sprunggelenk_mortise_view"),
+    ("Sprunggelenk mit Mortise View unauffällig", "sprunggelenk_in_2_ebenen"),
     ("Sprunggelenk in 2 Ebenen mit gehaltenen Aufnahmen unauffällig", "sprunggelenk_gehaltene_aufnahmen"),
     ("Sprunggelenk in 2 Ebenen mit Fuß unauffällig", "sprunggelenk_mit_fuss"),
     ("Sprunggelenk in 2 Ebenen unauffällig", "sprunggelenk_in_2_ebenen"),

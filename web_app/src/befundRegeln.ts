@@ -74,9 +74,11 @@ export function ergebnisMitSeite(ergebnis: string, raw: string): string {
   return i === -1 ? `${e} ${seite}.` : e.slice(0, i) + ' ' + seite + e.slice(i);
 }
 
+// Sync befund_regeln._SEITE_ADJ_IN_TITEL: „… beider Beine“, „Beide Schultergelenke …“, „… des rechten Beins“ tragen die Seite schon
+const SEITE_ADJ_IN_TITEL = /(?<![\p{L}\d_])(?:beide[rn]?|(?:des|der) (?:rechten|linken))(?![\p{L}\d_])/iu;
 export function titelMitSeite(titel: string, raw: string): string {
   const seite = diktierteSeite(raw);
-  if (!seite || !titel || SEITE_IN_TITEL.test(titel)) return titel;
+  if (!seite || !titel || SEITE_IN_TITEL.test(titel) || SEITE_ADJ_IN_TITEL.test(titel)) return titel;
   const m = /\s+in\s+(?:\d|zwei|einer|drei)\b/i.exec(titel);
   if (m) return titel.slice(0, m.index) + ' ' + seite + titel.slice(m.index);
   return titel + ' ' + seite;
@@ -986,6 +988,53 @@ const satzAusPhrase = (phrase: string, seite = ''): string => {
   if (seite && !/(?<![a-zäöüß])(?:rechts|links|beidseits|beidseitig|bds)(?![a-zäöüß])/iu.test(t)) t = `${t} ${seite}`;
   return t ? t.charAt(0).toUpperCase() + t.slice(1) + '.' : '';
 };
+
+// standardbefunde-ruecklauf-n2 (Georg 15.12.2026, Z62/Z66): Fuß / Sprunggelenk mit Fuß – auffällige Winkelmessung im Diktat →
+// Stellungs- und Gewölbesatz der Vorlage weg. Sync: befund_regeln.fuss_winkel_befund / fuss_winkel_streichen.
+const FW_NEG = '(?<![a-zäöüß])';
+const FUSS_WINKEL = new RegExp(
+  'hallux\\s+(?:valgus|varus|abductovalgus)|digitus\\s+quintus\\s+varus|metatarsus\\s+(?:primus\\s+)?(?:varus|adductus)|' +
+  '(?<![a-zäöüß])pes\\s+(?:planus|plano[a-zäöüß]*|cavus|excavatus|valgus|varus|adductus|transvers[a-zäöüß]*|equinus)|' +
+  '(?:platt|senk|spreiz|knick|hohl|klump|sichel|spitz)-?\\s?fu(?:ß|ss)|' +
+  '(?:abgeflacht|erhöht|überhöht|vermindert|aufgehoben|verstrichen|gesteigert)[a-zäöüß]*\\s+(?:[a-zäöüß]+\\s+)?(?:längs|quer)?gewölbe|' +
+  '(?:längs|quer|fuß|fuss)?gewölbe[a-zäöüß]*\\s+(?:[a-zäöüß]+\\s+){0,2}(?:abgeflacht|erhöht|überhöht|vermindert|aufgehoben|verstrichen)|' +
+  'winkel[a-zäöüß]*\\s+(?:[a-zäöüß0-9,°-]+\\s+){0,4}' + FW_NEG +
+  '(?:vergrößert|verkleinert|erhöht|vermindert|pathologisch|auffällig|abnorm)|' +
+  FW_NEG + '(?:vergrößert|verkleinert|erhöht|vermindert|pathologisch|auffällig|abnorm)[a-zäöüß]*\\s+(?:[a-zäöüß]+\\s+){0,2}' +
+  '[a-zäöüß]*winkel|(?:valgus|varus)(?:fehl)?stellung', 'gu');
+const FW_VERNEINT = /(?<![a-zäöüß])(?:kein[a-zäöüß]*|ohne|nicht)(?![a-zäöüß])/u;
+const FW_BDS = '(?: (?:beidseits|beidseitig|jeweils))?';
+const FW_SAETZE = [
+  new RegExp('(?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)' + FW_BDS + ' (?:ist|sind)' + FW_BDS +
+    ' nach Form[^.\\n]*?Stellung[^.\\n]*\\.[ \\t]*', 'gu'),
+  new RegExp('(?:Das Fu(?:ß|ss)gewölbe|Die Fu(?:ß|ss)gewölbe)' + FW_BDS + ' (?:ist|sind)' + FW_BDS +
+    ' regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln\\.[ \\t]*', 'gu'),
+];
+export function fussWinkelBefund(diktat: string): string | null {
+  for (const satz of (diktat || '').toLowerCase().split(/(?<=[.!?;\n])\s*/u)) {
+    for (const m of satz.matchAll(FUSS_WINKEL)) {
+      if (!FW_VERNEINT.test(satz.slice(0, m.index))) return m[0];
+    }
+  }
+  return null;
+}
+export function fussWinkelStreichen(report: string, diktat: string): [string, string[]] {
+  if (!report || !report.includes('## Befund') || !fussWinkelBefund(diktat)) return [report, []];
+  const zeilen: (string | null)[] = report.split('\n');
+  const aend: string[] = [];
+  for (const [a, e] of abschnitt(zeilen as string[], 'befund')) {
+    for (let i = a; i < e; i++) {
+      let z = zeilen[i] as string;
+      for (const rx of FW_SAETZE) {
+        for (const m of z.matchAll(rx)) aend.push('gestrichen (Fuß-Winkel): ' + m[0].trim().slice(0, 60));
+        z = z.replace(rx, '');
+      }
+      if (z !== zeilen[i]) zeilen[i] = z.trim() ? z.trimEnd() : null;
+    }
+  }
+  if (!aend.length) return [report, []];
+  return [zeilen.filter((z): z is string => z !== null).join('\n'), aend];
+}
 
 export function widersprucheBereinigen(report: string, diktat: string, d?: WiderspruchDaten): [string, string[]] {
   const befunde = widerspruchBefunde(diktat, d);

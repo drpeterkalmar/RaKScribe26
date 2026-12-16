@@ -116,7 +116,8 @@ def has_pathology(text):
 _SEITE_IN_TITEL = re.compile(r"(?<!\w)(rechts|links|beidseits|bds\.?)(?!\w)", re.I)
 # kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall Phlebo bds., 12.12.2026): „… beider Beine“ / „… des rechten Beins“ trägt die
 # Seite schon im Namen → kein „beidseits“/„rechts“ dahinter („Pressphlebographie beider Beine beidseits“)
-_SEITE_ADJ_IN_TITEL = re.compile(r"(?<!\w)(?:beider|(?:des|der) (?:rechten|linken))(?!\w)", re.I)
+# standardbefunde-ruecklauf-n2: Georgs Titel „Beide Schultergelenke a.-p. unter Belastung“ ebenso (Sync: befundRegeln.ts)
+_SEITE_ADJ_IN_TITEL = re.compile(r"(?<!\w)(?:beide[rn]?|(?:des|der) (?:rechten|linken))(?!\w)", re.I)
 
 
 def diktierte_seite(raw):
@@ -1324,6 +1325,64 @@ def _abschnitt(zeilen, name):
                 j += 1
             out.append((i + 1, j))
     return out
+
+
+# standardbefunde-ruecklauf-n2 (Georg 15.12.2026, Standardbefunde Röntgen Z62/Z66): Fuß in 2 Ebenen und Sprunggelenk in
+# 2 Ebenen mit Fuß – „Hier ist es wichtig, dass die ersten 2 Sätze rauskommen, wenn bei den Winkelmessungen Auffälligkeiten
+# sind.“ Nennt das Diktat eine auffällige Winkelmessung bzw. Fußform (Hallux valgus, Pes planus, Spreizfuß, abgeflachtes
+# Längsgewölbe, „Winkel vergrößert“ …, nicht verneint), fallen nach der KI im Befundteil der Stellungssatz („Das Fußskelett
+# ist nach Form, Größe, Anzahl und Stellung … normal.“) und der Gewölbesatz („Das Fußgewölbe ist regulär ausgebildet bei
+# ordnungsgemäßen Gelenkwinkeln.“) weg. IB-Lab FROG ersetzt beide Sätze schon selbst (ibl_bausteine, Abholer ≥ 1.3.7).
+# Sync: befundRegeln.ts fussWinkelStreichen, Fälle befund_regeln_fixtures.json „fuss_winkel“.
+_FW_NEG = r"(?<![a-zäöüß])"
+FUSS_WINKEL = re.compile(
+    r"hallux\s+(?:valgus|varus|abductovalgus)|digitus\s+quintus\s+varus|metatarsus\s+(?:primus\s+)?(?:varus|adductus)|"
+    r"(?<![a-zäöüß])pes\s+(?:planus|plano[a-zäöüß]*|cavus|excavatus|valgus|varus|adductus|transvers[a-zäöüß]*|equinus)|"
+    r"(?:platt|senk|spreiz|knick|hohl|klump|sichel|spitz)-?\s?fu(?:ß|ss)|"
+    r"(?:abgeflacht|erhöht|überhöht|vermindert|aufgehoben|verstrichen|gesteigert)[a-zäöüß]*\s+(?:[a-zäöüß]+\s+)?(?:längs|quer)?gewölbe|"
+    r"(?:längs|quer|fuß|fuss)?gewölbe[a-zäöüß]*\s+(?:[a-zäöüß]+\s+){0,2}(?:abgeflacht|erhöht|überhöht|vermindert|aufgehoben|verstrichen)|"
+    r"winkel[a-zäöüß]*\s+(?:[a-zäöüß0-9,°-]+\s+){0,4}" + _FW_NEG +
+    r"(?:vergrößert|verkleinert|erhöht|vermindert|pathologisch|auffällig|abnorm)|"
+    + _FW_NEG + r"(?:vergrößert|verkleinert|erhöht|vermindert|pathologisch|auffällig|abnorm)[a-zäöüß]*\s+(?:[a-zäöüß]+\s+){0,2}"
+    r"[a-zäöüß]*winkel|(?:valgus|varus)(?:fehl)?stellung")
+_FW_VERNEINT = re.compile(r"(?<![a-zäöüß])(?:kein[a-zäöüß]*|ohne|nicht)(?![a-zäöüß])")
+_FW_BDS = r"(?: (?:beidseits|beidseitig|jeweils))?"
+_FW_SAETZE = [
+    re.compile(r"(?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)" + _FW_BDS + r" (?:ist|sind)" + _FW_BDS
+               + r" nach Form[^.\n]*?Stellung[^.\n]*\.[ \t]*"),
+    re.compile(r"(?:Das Fu(?:ß|ss)gewölbe|Die Fu(?:ß|ss)gewölbe)" + _FW_BDS + r" (?:ist|sind)" + _FW_BDS
+               + r" regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln\.[ \t]*"),
+]
+
+
+def fuss_winkel_befund(diktat):
+    """Erste nicht verneinte auffällige Winkelmessung/Fußform im Diktat (klein) oder None."""
+    for satz in re.split(r"(?<=[.!?;\n])\s*", (diktat or "").lower()):
+        for m in FUSS_WINKEL.finditer(satz):
+            if not _FW_VERNEINT.search(satz[:m.start()]):
+                return m.group(0)
+    return None
+
+
+def fuss_winkel_streichen(report, diktat):
+    """→ (report, Änderungen): Stellungs- und Gewölbesatz der Fuß-Vorlagen weg, wenn das Diktat eine auffällige
+    Winkelmessung nennt (nur im Befundteil; sonst unverändert)."""
+    if not report or "## Befund" not in report or not fuss_winkel_befund(diktat):
+        return report, []
+    zeilen = report.split("\n")
+    aend = []
+    for a, e in _abschnitt(zeilen, "befund"):
+        for i in range(a, e):
+            z = zeilen[i]
+            for rx in _FW_SAETZE:
+                for m in list(rx.finditer(z)):
+                    aend.append("gestrichen (Fuß-Winkel): " + m.group(0).strip()[:60])
+                z = rx.sub("", z)
+            if z != zeilen[i]:
+                zeilen[i] = z.rstrip() if z.strip() else None   # nur aus diesen Sätzen bestehende Zeile fällt weg
+    if not aend:
+        return report, []
+    return "\n".join(z for z in zeilen if z is not None), aend
 
 
 def widersprueche_bereinigen(report, diktat, daten=None):

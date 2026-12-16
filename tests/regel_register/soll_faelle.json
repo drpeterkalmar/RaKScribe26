@@ -1813,7 +1813,7 @@
    ],
    "diktat": "Abdomen: Kongrement in der Gallenblase, 8 mm.",
    "kuerzel": "rg",
-   "soll": "## Sonografie Abdomen (Komplett)\n\n## Befund\nKonkrement in der Gallenblase, 8 mm.\n\n## Ergebnis\nKonkrement in der Gallenblase, 8 mm."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nKonkrement in der Gallenblase, 8 mm.\n\n## Ergebnis\nKonkrement in der Gallenblase, 8 mm."
   },
   {
    "id": "AB-SI-SCHREIBWEISE",
@@ -2612,7 +2612,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Clavicula\n\n## Befund\nAnatomisch regelrechte Form und Stellung der Klavikula. Mineralgehalt und Knochenstruktur sind ordnungsgemäß. Glatte und scharfe Kontur der Kortikalis. Normale Breite der Kompakta. Keine pathologische Konturunterbrechung. Die Gelenkflächen im Akromio- bzw. Sternoklavikulargelenk sind glatt und scharf begrenzt. Normale Weite der Gelenkspalten. Die mitdargestellten Anteile der Rippen, des Schulterblattes und des Oberarmknochens sind unauffällig. Reguläre Abbildung der Weichteile.\n\n## Ergebnis\nUnauffällige Darstellung der Clavikula."
+   "soll": "## Clavikulaaufnahme\n\n## Befund\nAnatomisch regelrechte Form und Stellung der Klavikula. Mineralgehalt und Knochenstruktur sind ordnungsgemäß. Glatte und scharfe Kontur der Kortikalis. Normale Breite der Kompakta. Keine pathologische Konturunterbrechung. Die Gelenkflächen im Akromio- bzw. Sternoklavikulargelenk sind glatt und scharf begrenzt. Normale Weite der Gelenkspalten. Die mitdargestellten Anteile der Rippen, des Schulterblattes und des Oberarmknochens sind unauffällig. Reguläre Abbildung der Weichteile.\n\n## Ergebnis\nUnauffällige Darstellung der Clavikula."
   },
   {
    "id": "STB-RO-OBERARM_IN_2_EBENEN",
@@ -2675,7 +2675,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Naviculareserie\n\n## Befund\nForm, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind normal geformt sowie glatt und scharf begrenzt. Die mitabgebildeten Skelettanteile sind unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Os scaphoideum."
+   "soll": "## Kahnbeinserie\n\n## Befund\nForm, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind normal geformt sowie glatt und scharf begrenzt. Die mitabgebildeten Skelettanteile sind unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Os scaphoideum."
   },
   {
    "id": "STB-RO-SCHULTERGELENKE_A-P_UNTER_BELASTUNG",
@@ -2696,7 +2696,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Schultergelenke a.-p. unter Belastung\n\n## Befund\nNormale, symmetrische Form der an den Schultergelenken beteiligten Skelettabschnitte. Akromion und Klavikula stehen auf beiden Seiten etwa gleich hoch mit normal weiten Gelenkspalten. Auf beiden Seiten symmetrische, regelrechte Artikulation der Humerusköpfe. Seitengleiche, normale Sternoklavikulargelenke. Soweit abgebildet nach Form und Anzahl unauffällige Darstellung der oberen Rippen bei normaler Stellung der unteren HWS und der oberen BWS. Mineralgehalt und Knochenstruktur sind normal. Glatt und scharf begrenzte äußere Knochenkonturen und Gelenkflächen. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nNormaler, symmetrischer Befund beider Schultergelenke."
+   "soll": "## Beide Schultergelenke a.-p. unter Belastung\n\n## Befund\nNormale, symmetrische Form der an den Schultergelenken beteiligten Skelettabschnitte. Akromion und Klavikula stehen auf beiden Seiten etwa gleich hoch mit normal weiten Gelenkspalten. Auf beiden Seiten symmetrische, regelrechte Artikulation der Humerusköpfe. Seitengleiche, normale Sternoklavikulargelenke. Soweit abgebildet nach Form und Anzahl unauffällige Darstellung der oberen Rippen bei normaler Stellung der unteren HWS und der oberen BWS. Mineralgehalt und Knochenstruktur sind normal. Glatt und scharf begrenzte äußere Knochenkonturen und Gelenkflächen. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nNormaler, symmetrischer Befund beider Schultergelenke."
   },
   {
    "id": "STB-RO-STERNUM_IN_2_EBENEN",
@@ -2780,7 +2780,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Beckenübersicht mit beidseitiger Hüftprothese beidseits\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach beidseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen beidseits in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Beidseits ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP bds."
+   "soll": "## Becken a.-p. (im Stand) mit beidseitiger Hüftprothese beidseits\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach beidseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen beidseits in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Beidseits ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP bds."
   },
   {
    "id": "STB-RO-KONTURAUFNAHMEN_DES_FEMURKOPFES",
@@ -2885,7 +2885,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Sonografie Abdomen (weiblich)\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nUnauffälliger Befund."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nUnauffälliger Befund."
   },
   {
    "id": "STB-US-SONOGRAFIE_ABDOMEN_MAENNLICH",
@@ -2906,7 +2906,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Sonografie Abdomen (männlich)\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund."
   },
   {
    "id": "STB-US-SONOGRAFIE_ABDOMEN_KOMPLETT",
@@ -2927,7 +2927,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Sonografie Abdomen (Komplett)\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund."
   },
   {
    "id": "RH137-KP-OEFFNEN",
@@ -3489,6 +3489,313 @@
    "browser": false,
    "browser_grund": "wie RH57-KP-OEFFNEN",
    "soll": "## Röntgen der linken Clavicula\n\n## Befund\nAC-Gelenksarthrose links mit Randanbauten.\n⚠ Prüfen: Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+  },
+  {
+   "id": "STB2-RO-GESICHTSSCHAEDEL",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung schg „Schädel Gesicht“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "schg",
+     "text": "Schädel Gesicht",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Gesichtsschädel\n\n## Befund\nWeitgehend symmetrische, anatomisch regelrechte Ausbildung des dargestellten Gesichtsschädels. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der knöchernen Begrenzungen von Orbitae, Jochbeinen und Maxilla. Kein Nachweis von Frakturlinien oder Stufenbildungen.\nDie Nasennebenhöhlen zeigen — soweit abgebildet — keine Pathologie. Keine Weichteilschwellung oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Gesichtsschädels."
+  },
+  {
+   "id": "STB2-RO-KIEFERGELENKE-BDS",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung kieb „Kiefergelenk bds.“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kieb",
+     "text": "Kiefergelenk bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Röntgen beider Kiefergelenke\n\n## Befund\nDie Gelenkköpfchen der Mandibula beidseits normal konfiguriert, glatt und scharf begrenzt. Die Fossae mandibulares regelrecht ausgebildet. Gelenkspalt beidseits normal weit und seitengleich. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung beider Kiefergelenke."
+  },
+  {
+   "id": "STB2-RO-KIEFERGELENK-LINKS",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung kiel „Kiefergelenk links“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kiel",
+     "text": "Kiefergelenk links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Röntgen des Kiefergelenks links\n\n## Befund\nDas Gelenkköpfchen der Mandibula normal konfiguriert, glatt und scharf begrenzt. Die Fossa mandibularis regelrecht ausgebildet. Gelenkspalt normal weit. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kiefergelenks links."
+  },
+  {
+   "id": "STB2-RO-KIEFERGELENK-RECHTS",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung kiefgelr „Kiefergelenk rechts“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kiefgelr",
+     "text": "Kiefergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Röntgen des Kiefergelenks rechts\n\n## Befund\nDas Gelenkköpfchen der Mandibula normal konfiguriert, glatt und scharf begrenzt. Die Fossa mandibularis regelrecht ausgebildet. Gelenkspalt normal weit. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kiefergelenks rechts."
+  },
+  {
+   "id": "STB2-RO-FELSENBEINE",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung pyrb „Schläfenbein bds. nach Schülle“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "pyrb",
+     "text": "Schläfenbein bds. nach Schülle",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Röntgen beider Felsenbeine (Pyramiden)\n\n## Befund\nDie Felsenbeine beidseits seitengleich, normal konfiguriert. Pneumatisation der Mastoidzellen beidseits regelrecht, ohne Verschattung. Pyramidenoberkanten nach Form und Kontur unauffällig. Der innere Gehörgang beidseits normal weit und seitengleich.\n\n## Ergebnis\nRegelrechte Darstellung beider Felsenbeine."
+  },
+  {
+   "id": "STB2-RO-UNTERKIEFER",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung ukb „Kiefer Unterkiefer bds.“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "ukb",
+     "text": "Kiefer Unterkiefer bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Röntgen des Unterkiefers beidseits\n\n## Befund\nRegelrechte Form und Stellung der Mandibula. Mineralgehalt und Knochenstruktur normal. Glatte und scharfe Kortikalisbegrenzung ohne Konturunterbrechung oder Frakturlinie. Kiefergelenke regelrecht eingestellt. Unauffälliger Zahnstatus, soweit beurteilbar. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Unterkiefers beidseits."
+  },
+  {
+   "id": "STB2-RO-OBERKIEFER",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung okr „Kiefer Oberkiefer re.“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "okr",
+     "text": "Kiefer Oberkiefer re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Röntgen des Oberkiefers rechts\n\n## Befund\nRegelrechte Form und Stellung der Maxilla. Mineralgehalt und Knochenstruktur normal. Glatte und scharfe Kortikalisbegrenzung ohne Konturunterbrechung oder Frakturlinie. Die Kieferhöhlen — soweit abgebildet — frei belüftet. Unauffälliger Zahnstatus, soweit beurteilbar. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Oberkiefers rechts."
+  },
+  {
+   "id": "STB2-RO-SCHAEDELBASIS",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung schb „Schädelbasis“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "schb",
+     "text": "Schädelbasis",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Schädelbasis / Sella\n\n## Befund\nDie dargestellten knöchernen Strukturen der Schädelbasis ohne Auffälligkeiten. Die Sella normal weit, der Sellaboden eben, Dorsum sellae unauffällig. Die mitdargestellten Nebenhöhlen o. B.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "STB2-RO-SELLA",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung sel „Sella“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sel",
+     "text": "Sella",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Schädelbasis / Sella\n\n## Befund\nDie dargestellten knöchernen Strukturen der Schädelbasis ohne Auffälligkeiten. Die Sella normal weit, der Sellaboden eben, Dorsum sellae unauffällig. Die mitdargestellten Nebenhöhlen o. B.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "STB2-RO-STERNOKLAVIKULAR-LINKS",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung stcl „Sternoclavikulargelenk li“, Brücke ordnet sie noch „allgemein“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "stcl",
+     "text": "Sternoclavikulargelenk li",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Röntgen des Sternoklavikulargelenks links\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Mineralgehalt und Knochenstruktur normal. Keine Frakturlinie, keine Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Sternoklavikulargelenks links."
+  },
+  {
+   "id": "STB2-US-OBERBAUCH",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung usob „Sono Oberbauch“, Brücke ordnet sie noch „?“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "usob",
+     "text": "Sono Oberbauch",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": null,
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Sonographie der Oberbauchorgane\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "STB2-US-OBERBAUCH-NIEREN",
+   "herkunft": "Georg Rücklauf Standardbefunde 15.12.2026, neue Vorlage (standardbefunde-ruecklauf-n2): CAS-Leistung usobn „Sono Oberbauch + Nieren Retrop“, Brücke ordnet sie noch „?“ zu",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [
+    {
+     "kurz": "usobn",
+     "text": "Sono Oberbauch + Nieren Retrop",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": null,
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Sonographie der Oberbauchorgane sowie beider Nieren\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "STB2-RO-MORTISE-DIKTAT",
+   "herkunft": "Georg 15.12.2026 Röntgen Z72 „Doppelt weg … nennen es Sprunggelenk in 2 Ebenen“ (Diktat „Mortise View“ ohne CAS → Vorlage Sprunggelenk in 2 Ebenen, Titel der Attrappe = Vorlagenname)",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n2-1612"
+   ],
+   "leistungen": [],
+   "kuerzel": "rg",
+   "diktat": "Sprunggelenk rechts Mortise View: Weichteilschwellung lateral.",
+   "soll": "## Sprunggelenk in 2 Ebenen\n\n## Befund\nWeichteilschwellung lateral.\n\n## Ergebnis\nWeichteilschwellung lateral."
+  },
+  {
+   "id": "STB2-FUSS-WINKEL-HALLUX",
+   "herkunft": "Georg 15.12.2026 Röntgen Z62/Z66 (Fuß: bei auffälligen Winkelmessungen die ersten 2 Sätze raus); Modell-Attrappe lässt die zwei Vorlagensätze stehen",
+   "regeln": [
+    "georg-fuss-winkel-1512"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "diktat": "Fuß rechts: Hallux valgus. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nHallux valgus."
+  },
+  {
+   "id": "STB2-FUSS-WINKEL-VERNEINT",
+   "herkunft": "Gegenprobe zu STB2-FUSS-WINKEL-HALLUX: „kein Hallux valgus“ → Sätze bleiben",
+   "regeln": [
+    "georg-fuss-winkel-1512"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "diktat": "Fuß rechts: Kein Hallux valgus. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nKein Hallux valgus. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.\n\n## Ergebnis\nKein Hallux valgus."
   }
  ]
 }

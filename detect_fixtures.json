@@ -1530,15 +1530,15 @@
     ],
     [
       "Sprunggelenk mit Mortise View in 2 Ebenen unauffällig",
-      "sprunggelenk_mortise_view"
+      "sprunggelenk_in_2_ebenen"
     ],
     [
       "Sprunggelenk mit Mortise View in 2 Ebenen rechts unauffällig",
-      "sprunggelenk_mortise_view"
+      "sprunggelenk_in_2_ebenen"
     ],
     [
       "sprunggelenk mortise view o.B.",
-      "sprunggelenk_mortise_view"
+      "sprunggelenk_in_2_ebenen"
     ],
     [
       "Sprunggelenk in 2 Ebenen mit gehaltenen Aufnahmen unauffällig",
@@ -2374,7 +2374,7 @@
     ],
     [
       "Sprunggelenk mit Mortise View unauffällig",
-      "sprunggelenk_mortise_view"
+      "sprunggelenk_in_2_ebenen"
     ],
     [
       "Sonographie der Bauchdecke, keine Hernie",
@@ -2891,6 +2891,186 @@
     [
       "Humeruskopf rechts unauffällig.",
       "oberarm_in_2_ebenen"
+    ],
+    [
+      "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule unauffällig",
+      "schrägaufnahme_der_halswirbelsäule"
+    ],
+    [
+      "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule rechts unauffällig",
+      "schrägaufnahme_der_halswirbelsäule"
+    ],
+    [
+      "Beide Schultergelenke a.-p. unter Belastung unauffällig",
+      "schultergelenke_a-p_unter_belastung"
+    ],
+    [
+      "Beide Schultergelenke a.-p. unter Belastung rechts unauffällig",
+      "schultergelenke_a-p_unter_belastung"
+    ],
+    [
+      "Clavikulaaufnahme unauffällig",
+      "clavicula"
+    ],
+    [
+      "Clavikulaaufnahme rechts unauffällig",
+      "clavicula"
+    ],
+    [
+      "Kahnbeinserie unauffällig",
+      "naviculareserie"
+    ],
+    [
+      "Kahnbeinserie rechts unauffällig",
+      "naviculareserie"
+    ],
+    [
+      "Sonographie des Abdomens unauffällig",
+      "sonografie_abdomen_maennlich"
+    ],
+    [
+      "Sonographie des Abdomens rechts unauffällig",
+      "sonografie_abdomen_maennlich"
+    ],
+    [
+      "Becken a.-p. (im Stand) mit beidseitiger Hüftprothese unauffällig",
+      "beckenübersicht_mit_beidseitiger_hüftprothese"
+    ],
+    [
+      "Becken a.-p. (im Stand) mit beidseitiger Hüftprothese rechts unauffällig",
+      "beckenübersicht_mit_beidseitiger_hüftprothese"
+    ],
+    [
+      "Gesichtsschädel unauffällig",
+      "gesichtsschädel"
+    ],
+    [
+      "Gesichtsschädel rechts unauffällig",
+      "gesichtsschädel"
+    ],
+    [
+      "gesichtsschädel o.B.",
+      "gesichtsschädel"
+    ],
+    [
+      "Röntgen beider Kiefergelenke unauffällig",
+      "kiefergelenke_beidseits"
+    ],
+    [
+      "Röntgen beider Kiefergelenke rechts unauffällig",
+      "kiefergelenke_beidseits"
+    ],
+    [
+      "kiefergelenke beidseits o.B.",
+      "kiefergelenke_beidseits"
+    ],
+    [
+      "Röntgen des Kiefergelenks unauffällig",
+      "kiefergelenk"
+    ],
+    [
+      "Röntgen des Kiefergelenks rechts unauffällig",
+      "kiefergelenk"
+    ],
+    [
+      "kiefergelenk o.B.",
+      "kiefergelenk"
+    ],
+    [
+      "Röntgen beider Felsenbeine (Pyramiden) unauffällig",
+      "felsenbeine"
+    ],
+    [
+      "Röntgen beider Felsenbeine (Pyramiden) rechts unauffällig",
+      "felsenbeine"
+    ],
+    [
+      "felsenbeine o.B.",
+      "felsenbeine"
+    ],
+    [
+      "Röntgen des Unterkiefers unauffällig",
+      "unterkiefer"
+    ],
+    [
+      "Röntgen des Unterkiefers rechts unauffällig",
+      "unterkiefer"
+    ],
+    [
+      "unterkiefer o.B.",
+      "unterkiefer"
+    ],
+    [
+      "Röntgen des Oberkiefers unauffällig",
+      "oberkiefer"
+    ],
+    [
+      "Röntgen des Oberkiefers rechts unauffällig",
+      "oberkiefer"
+    ],
+    [
+      "oberkiefer o.B.",
+      "oberkiefer"
+    ],
+    [
+      "Schädelbasis / Sella unauffällig",
+      "schädelbasis_sella"
+    ],
+    [
+      "Schädelbasis / Sella rechts unauffällig",
+      "schädelbasis_sella"
+    ],
+    [
+      "schädelbasis sella o.B.",
+      "schädelbasis_sella"
+    ],
+    [
+      "Röntgen des Sternoklavikulargelenks unauffällig",
+      "sternoklavikulargelenk"
+    ],
+    [
+      "Röntgen des Sternoklavikulargelenks rechts unauffällig",
+      "sternoklavikulargelenk"
+    ],
+    [
+      "sternoklavikulargelenk o.B.",
+      "sternoklavikulargelenk"
+    ],
+    [
+      "Sonographie der Oberbauchorgane unauffällig",
+      "sonografie_oberbauch"
+    ],
+    [
+      "Sonographie der Oberbauchorgane rechts unauffällig",
+      "sonografie_oberbauch"
+    ],
+    [
+      "sonografie oberbauch o.B.",
+      "sonografie_oberbauch"
+    ],
+    [
+      "Sonographie beider Nieren unauffällig",
+      "sonografie_nieren"
+    ],
+    [
+      "Sonographie beider Nieren rechts unauffällig",
+      "sonografie_nieren"
+    ],
+    [
+      "sonografie nieren o.B.",
+      "sonografie_nieren"
+    ],
+    [
+      "Sonographie der Oberbauchorgane sowie beider Nieren unauffällig",
+      "sonografie_oberbauch_nieren"
+    ],
+    [
+      "Sonographie der Oberbauchorgane sowie beider Nieren rechts unauffällig",
+      "sonografie_oberbauch_nieren"
+    ],
+    [
+      "sonografie oberbauch nieren o.B.",
+      "sonografie_oberbauch_nieren"
     ]
   ]
 }

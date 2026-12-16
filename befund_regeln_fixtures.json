@@ -2688,5 +2688,64 @@
     "out": "Messpunkt."
    }
   ]
+ },
+ "fuss_winkel": {
+  "_doc": "standardbefunde-ruecklauf-n2 (Georg 15.12.2026, Standardbefunde Röntgen Z62/Z66): Fuß / Sprunggelenk mit Fuß – auffällige Winkelmessung im Diktat (nicht verneint) → Stellungssatz und Gewölbesatz der Vorlage im Befundteil weg. out = fuss_winkel_streichen(in, diktat)[0] ≡ fussWinkelStreichen.",
+  "faelle": [
+   {
+    "name": "Fuß: Hallux valgus diktiert → beide Sätze weg",
+    "diktat": "Fuß rechts: Hallux valgus.",
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus rechts. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus rechts.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus rechts."
+   },
+   {
+    "name": "Sprunggelenk mit Fuß: Pes planus → beide Sätze weg",
+    "diktat": "Sprunggelenk mit Fuß links: Pes planus.",
+    "in": "## Sprunggelenk links in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\nPes planus links.\n\n## Ergebnis\nPes planus links.",
+    "out": "## Sprunggelenk links in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\nPes planus links.\n\n## Ergebnis\nPes planus links."
+   },
+   {
+    "name": "Winkel vergrößert (Zahl dazwischen)",
+    "diktat": "Fuß links: Intermetatarsalwinkel 14 Grad vergrößert.",
+    "in": "## Fuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Vergrößerter Intermetatarsalwinkel von 14°.\n\n## Ergebnis\nMetatarsus primus varus links.",
+    "out": "## Fuß links in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Vergrößerter Intermetatarsalwinkel von 14°.\n\n## Ergebnis\nMetatarsus primus varus links."
+   },
+   {
+    "name": "Spreizfuß beidseits (beidseits in den Sätzen)",
+    "diktat": "Fuß beidseits: Spreizfuß.",
+    "in": "## Fuß beidseits in 2 Ebenen\n\n## Befund\nSpreizfuß beidseits. Das Fußskelett ist beidseits nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist beidseits regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nSpreizfuß beidseits.",
+    "out": "## Fuß beidseits in 2 Ebenen\n\n## Befund\nSpreizfuß beidseits. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nSpreizfuß beidseits."
+   },
+   {
+    "name": "Sätze als eigene Zeilen → Zeilen fallen weg",
+    "diktat": "Fuß rechts: abgeflachtes Längsgewölbe.",
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nAbgeflachtes Längsgewölbe rechts.\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.\nDas Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.\nMineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nPes planus rechts.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nAbgeflachtes Längsgewölbe rechts.\nMineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nPes planus rechts."
+   },
+   {
+    "name": "verneint → unverändert",
+    "diktat": "Fuß rechts: kein Hallux valgus, Fersensporn plantar.",
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nPlantarer Fersensporn. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPlantarer Fersensporn rechts.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nPlantarer Fersensporn. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPlantarer Fersensporn rechts."
+   },
+   {
+    "name": "Winkel unauffällig → unverändert",
+    "diktat": "Fuß links, die Winkel sind unauffällig, Os tibiale externum.",
+    "in": "## Fuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Os tibiale externum.\n\n## Ergebnis\nOs tibiale externum links.",
+    "out": "## Fuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Os tibiale externum.\n\n## Ergebnis\nOs tibiale externum links."
+   },
+   {
+    "name": "normal diktiert → unverändert",
+    "diktat": "Fuß rechts unauffällig.",
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts."
+   },
+   {
+    "name": "Ergebnis bleibt unberührt (Satz nur im Befundteil)",
+    "diktat": "Fuß rechts: Hallux valgus.",
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus rechts. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nHallux valgus rechts. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus rechts. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nHallux valgus rechts. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln."
+   }
+  ]
  }
 }

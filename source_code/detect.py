@@ -302,8 +302,8 @@ def _detect_template(text, templates):
         if "seitlich" in text_lower and "2 ebenen" not in text_lower:
             return "calcaneus_seitlich"
         return "calcaneus_in_2_ebenen"
-    if "mortise" in text_lower:
-        return "sprunggelenk_mortise_view"
+    if "mortise" in text_lower:   # Georg 15.12.2026 (Z72): „Wir machen immer Mortise view aber nennen es Sprunggelenk in 2 Ebenen“
+        return "sprunggelenk_in_2_ebenen"
     if "gehaltene" in text_lower:
         return "sprunggelenk_gehaltene_aufnahmen"
     if ("sprunggelenk" in text_lower or "osg" in text_lower) and ("fuß" in text_lower or "fuss" in text_lower):

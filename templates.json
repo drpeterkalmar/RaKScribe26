@@ -35,8 +35,8 @@
     "ergebnis": "Regelrechte Darstellung der HWS."
   },
   "schrägaufnahme_der_halswirbelsäule": {
-    "display_name": "Schrägaufnahme der Halswirbelsäule",
-    "body": "Schrägaufnahme der Halswirbelsäule\n\nHWS: Regelrechte Stellung.\nHWK: Anzahl, Form, Struktur und Kontur unauffällig. Spatien intervertebralia normal weit.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.",
+    "display_name": "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule",
+    "body": "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule\n\nHWS: Regelrechte Stellung.\nHWK: Anzahl, Form, Struktur und Kontur unauffällig. Spatien intervertebralia normal weit.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.",
     "ergebnis": "Regelrechte Darstellung der HWS."
   },
   "funktionsaufnahmen_der_halswirbelsäule": {
@@ -85,13 +85,13 @@
     "ergebnis": "Regelrechte Darstellung des Sternums und der Sternoklavikulargelenke."
   },
   "schultergelenke_a-p_unter_belastung": {
-    "display_name": "Schultergelenke a.-p. unter Belastung",
-    "body": "Schultergelenke a.-p. unter Belastung\n\nNormale, symmetrische Form der an den Schultergelenken beteiligten Skelettabschnitte. Akromion und Klavikula stehen auf beiden Seiten etwa gleich hoch mit normal weiten Gelenkspalten. Auf beiden Seiten symmetrische, regelrechte Artikulation der Humerusköpfe. Seitengleiche, normale Sternoklavikulargelenke. Soweit abgebildet nach Form und Anzahl unauffällige Darstellung der oberen Rippen bei normaler Stellung der unteren HWS und der oberen BWS. Mineralgehalt und Knochenstruktur sind normal. Glatt und scharf begrenzte äußere Knochenkonturen und Gelenkflächen. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.",
+    "display_name": "Beide Schultergelenke a.-p. unter Belastung",
+    "body": "Beide Schultergelenke a.-p. unter Belastung\n\nNormale, symmetrische Form der an den Schultergelenken beteiligten Skelettabschnitte. Akromion und Klavikula stehen auf beiden Seiten etwa gleich hoch mit normal weiten Gelenkspalten. Auf beiden Seiten symmetrische, regelrechte Artikulation der Humerusköpfe. Seitengleiche, normale Sternoklavikulargelenke. Soweit abgebildet nach Form und Anzahl unauffällige Darstellung der oberen Rippen bei normaler Stellung der unteren HWS und der oberen BWS. Mineralgehalt und Knochenstruktur sind normal. Glatt und scharf begrenzte äußere Knochenkonturen und Gelenkflächen. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.",
     "ergebnis": "Normaler, symmetrischer Befund beider Schultergelenke."
   },
   "clavicula": {
-    "display_name": "Clavicula",
-    "body": "Clavicula\n\nAnatomisch regelrechte Form und Stellung der Klavikula. Mineralgehalt und Knochenstruktur sind ordnungsgemäß. Glatte und scharfe Kontur der Kortikalis. Normale Breite der Kompakta. Keine pathologische Konturunterbrechung. Die Gelenkflächen im Akromio- bzw. Sternoklavikulargelenk sind glatt und scharf begrenzt. Normale Weite der Gelenkspalten. Die mitdargestellten Anteile der Rippen, des Schulterblattes und des Oberarmknochens sind unauffällig. Reguläre Abbildung der Weichteile.",
+    "display_name": "Clavikulaaufnahme",
+    "body": "Clavikulaaufnahme\n\nAnatomisch regelrechte Form und Stellung der Klavikula. Mineralgehalt und Knochenstruktur sind ordnungsgemäß. Glatte und scharfe Kontur der Kortikalis. Normale Breite der Kompakta. Keine pathologische Konturunterbrechung. Die Gelenkflächen im Akromio- bzw. Sternoklavikulargelenk sind glatt und scharf begrenzt. Normale Weite der Gelenkspalten. Die mitdargestellten Anteile der Rippen, des Schulterblattes und des Oberarmknochens sind unauffällig. Reguläre Abbildung der Weichteile.",
     "ergebnis": "Unauffällige Darstellung der Clavikula."
   },
   "akromioklavikulargelenk": {
@@ -150,8 +150,8 @@
     "ergebnis": "Regelrechte Darstellung der Weichteile des Karpaltunnels und seiner knöchernen Begrenzung."
   },
   "naviculareserie": {
-    "display_name": "Naviculareserie",
-    "body": "Naviculareserie\n\nForm, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind normal geformt sowie glatt und scharf begrenzt. Die mitabgebildeten Skelettanteile sind unauffällig. Unauffällige Weichteile.",
+    "display_name": "Kahnbeinserie",
+    "body": "Kahnbeinserie\n\nForm, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind normal geformt sowie glatt und scharf begrenzt. Die mitabgebildeten Skelettanteile sind unauffällig. Unauffällige Weichteile.",
     "ergebnis": "Regelrechte Darstellung des Os scaphoideum."
   },
   "finger_in_2_ebenen": {
@@ -410,8 +410,8 @@
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_abdomen_komplett": {
-    "display_name": "Sonografie Abdomen (Komplett)",
-    "body": "Sonografie Abdomen (Komplett)\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.",
+    "display_name": "Sonographie des Abdomens",
+    "body": "Sonographie des Abdomens\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.",
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_schilddrüse": {
@@ -440,13 +440,13 @@
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_abdomen_weiblich": {
-    "display_name": "Sonografie Abdomen (weiblich)",
-    "body": "Sonografie Abdomen (weiblich)\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.",
+    "display_name": "Sonographie des Abdomens",
+    "body": "Sonographie des Abdomens\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.",
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_abdomen_maennlich": {
-    "display_name": "Sonografie Abdomen (männlich)",
-    "body": "Sonografie Abdomen (männlich)\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.",
+    "display_name": "Sonographie des Abdomens",
+    "body": "Sonographie des Abdomens\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.",
     "ergebnis": "Unauffälliger Befund."
   },
   "sonografie_halsgefaesse": {
@@ -598,8 +598,8 @@
     "ergebnis": "Regelrechte Lage der Hüftprothese ohne Lockerungszeichen."
   },
   "beckenübersicht_mit_beidseitiger_hüftprothese": {
-    "display_name": "Beckenübersicht mit beidseitiger Hüftprothese",
-    "body": "Beckenübersicht mit beidseitiger Hüftprothese\n\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach beidseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen beidseits in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Beidseits ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.",
+    "display_name": "Becken a.-p. (im Stand) mit beidseitiger Hüftprothese",
+    "body": "Becken a.-p. (im Stand) mit beidseitiger Hüftprothese\n\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach beidseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen beidseits in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Beidseits ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.",
     "ergebnis": "Regelrechte Darstellung des Beckens. Unauffällige HTEP bds."
   },
   "wirbelsäule_gesamt": {
@@ -636,11 +636,6 @@
     "display_name": "Steißbein in 2 Ebenen",
     "body": "Steißbein in 2 Ebenen\n\nNormale Form des Steißbeins mit symmetrischer Verjüngung der Steißbeinwirbel nach kaudal. Anatomisch regelrechte Achsstellung ohne stärkere seitliche oder ventrale Abwinkelung. Mineralgehalt und Knochenstruktur sind normal. Die äußere Wirbelkörperkontur ist glatt und scharf abgrenzbar ohne Hinweis auf Konturunterbrechung. Die mitdargestellten Anteile des Os sacrum sind unauffällig. Unauffällige Weichteile.",
     "ergebnis": "Regelrechte Darstellung des Steißbeins."
-  },
-  "sprunggelenk_mortise_view": {
-    "display_name": "Sprunggelenk mit Mortise View in 2 Ebenen",
-    "body": "Sprunggelenk mit Mortise View in 2 Ebenen\n\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.",
-    "ergebnis": "Regelrechte Darstellung des oberen Sprunggelenkes."
   },
   "sprunggelenk_gehaltene_aufnahmen": {
     "display_name": "Sprunggelenk in 2 Ebenen mit gehaltenen Aufnahmen",
@@ -726,5 +721,60 @@
     "display_name": "Sonographie der Achillessehne",
     "body": "Sonographie der Achillessehne\n\nEs zeigt sich eine normale Breite der Achillessehne ohne Nachweis einer Sehnenverdickung in sämtlichen Abschnitten. Die Sehnenfasern sind parallel angeordnet ohne Nachweis einer Ruptur. Kein Nachweis echoarmer Sehnenanteile. Kein Nachweis einer Neoangiogenese.\nNormbreite Plantaris-medialis-Sehne. Keine wesentliche Sehnenverdickung oder vermehrte Flüssigkeitsansammlung an der Sehne oder zwischen Plantarissehne und Achillessehne fassbar. An der Enthese der Achillessehne kein Nachweis einer Sehnenauftreibung. Kein Nachweis intratendinöser Verkalkungen oder einer Spornbildung.\nDie Bursa subachillea/retrocalcanea und die subkutane Bursa unauffällig. Kein Nachweis einer Haglund-Deformität.\nKein Nachweis einer Ergussbildung im oberen dorsalen Sprunggelenk.",
     "ergebnis": "Regelrechte Darstellung der Achillessehne."
+  },
+  "gesichtsschädel": {
+    "display_name": "Gesichtsschädel",
+    "body": "Gesichtsschädel\n\nWeitgehend symmetrische, anatomisch regelrechte Ausbildung des dargestellten Gesichtsschädels. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der knöchernen Begrenzungen von Orbitae, Jochbeinen und Maxilla. Kein Nachweis von Frakturlinien oder Stufenbildungen.\nDie Nasennebenhöhlen zeigen — soweit abgebildet — keine Pathologie. Keine Weichteilschwellung oder röntgenschattengebende Fremdkörper.",
+    "ergebnis": "Regelrechte Darstellung des Gesichtsschädels."
+  },
+  "kiefergelenke_beidseits": {
+    "display_name": "Röntgen beider Kiefergelenke",
+    "body": "Röntgen beider Kiefergelenke\n\nDie Gelenkköpfchen der Mandibula beidseits normal konfiguriert, glatt und scharf begrenzt. Die Fossae mandibulares regelrecht ausgebildet. Gelenkspalt beidseits normal weit und seitengleich. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.",
+    "ergebnis": "Regelrechte Darstellung beider Kiefergelenke."
+  },
+  "kiefergelenk": {
+    "display_name": "Röntgen des Kiefergelenks",
+    "body": "Röntgen des Kiefergelenks\n\nDas Gelenkköpfchen der Mandibula normal konfiguriert, glatt und scharf begrenzt. Die Fossa mandibularis regelrecht ausgebildet. Gelenkspalt normal weit. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.",
+    "ergebnis": "Regelrechte Darstellung des Kiefergelenks."
+  },
+  "felsenbeine": {
+    "display_name": "Röntgen beider Felsenbeine (Pyramiden)",
+    "body": "Röntgen beider Felsenbeine (Pyramiden)\n\nDie Felsenbeine beidseits seitengleich, normal konfiguriert. Pneumatisation der Mastoidzellen beidseits regelrecht, ohne Verschattung. Pyramidenoberkanten nach Form und Kontur unauffällig. Der innere Gehörgang beidseits normal weit und seitengleich.",
+    "ergebnis": "Regelrechte Darstellung beider Felsenbeine."
+  },
+  "unterkiefer": {
+    "display_name": "Röntgen des Unterkiefers",
+    "body": "Röntgen des Unterkiefers\n\nRegelrechte Form und Stellung der Mandibula. Mineralgehalt und Knochenstruktur normal. Glatte und scharfe Kortikalisbegrenzung ohne Konturunterbrechung oder Frakturlinie. Kiefergelenke regelrecht eingestellt. Unauffälliger Zahnstatus, soweit beurteilbar. Unauffällige Weichteile.",
+    "ergebnis": "Regelrechte Darstellung des Unterkiefers."
+  },
+  "oberkiefer": {
+    "display_name": "Röntgen des Oberkiefers",
+    "body": "Röntgen des Oberkiefers\n\nRegelrechte Form und Stellung der Maxilla. Mineralgehalt und Knochenstruktur normal. Glatte und scharfe Kortikalisbegrenzung ohne Konturunterbrechung oder Frakturlinie. Die Kieferhöhlen — soweit abgebildet — frei belüftet. Unauffälliger Zahnstatus, soweit beurteilbar. Unauffällige Weichteile.",
+    "ergebnis": "Regelrechte Darstellung des Oberkiefers."
+  },
+  "schädelbasis_sella": {
+    "display_name": "Schädelbasis / Sella",
+    "body": "Schädelbasis / Sella\n\nDie dargestellten knöchernen Strukturen der Schädelbasis ohne Auffälligkeiten. Die Sella normal weit, der Sellaboden eben, Dorsum sellae unauffällig. Die mitdargestellten Nebenhöhlen o. B.",
+    "ergebnis": "Unauffälliger Befund."
+  },
+  "sternoklavikulargelenk": {
+    "display_name": "Röntgen des Sternoklavikulargelenks",
+    "body": "Röntgen des Sternoklavikulargelenks\n\nNormale Form und Stellung der dargestellten Skelettabschnitte. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Mineralgehalt und Knochenstruktur normal. Keine Frakturlinie, keine Verkalkungen. Unauffällige Weichteile.",
+    "ergebnis": "Regelrechte Darstellung des Sternoklavikulargelenks."
+  },
+  "sonografie_oberbauch": {
+    "display_name": "Sonographie der Oberbauchorgane",
+    "body": "Sonographie der Oberbauchorgane\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig.",
+    "ergebnis": "Unauffälliger Befund."
+  },
+  "sonografie_nieren": {
+    "display_name": "Sonographie beider Nieren",
+    "body": "Sonographie beider Nieren\n\nBeide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Das Nierenbecken normweit.",
+    "ergebnis": "Unauffälliger Befund."
+  },
+  "sonografie_oberbauch_nieren": {
+    "display_name": "Sonographie der Oberbauchorgane sowie beider Nieren",
+    "body": "Sonographie der Oberbauchorgane sowie beider Nieren\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig.",
+    "ergebnis": "Unauffälliger Befund."
   }
 }

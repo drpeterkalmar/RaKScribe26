@@ -3429,6 +3429,51 @@
      "def _kp_senf_markieren(self):"
     ]
    }
+  },
+  {
+   "id": "georg-standardbefunde-ruecklauf-n2-1612",
+   "titel": "Standardbefunde Teil 2 nach Georgs Rücklauf (Sheet 15.12.2026, Stand 16.12. unverändert): 11 neue Vorlagen – Röntgen „ok“ (Vorschlag wörtlich): Gesichtsschädel, beider Kiefergelenke, Kiefergelenk je Seite („Röntgen des <Seite> Kiefergelenks“ = Titel + Seite aus CAS/Diktat), beider Felsenbeine, Unterkiefer, Oberkiefer, Schädelbasis/Sella, Sternoklavikulargelenk; Ultraschall „ändern“ (Georgs Text): Oberbauchorgane, beider Nieren, Oberbauchorgane sowie beider Nieren. Erkennung Diktat + CAS-Leistungstext (vorlagen_vorrang.json, EXE = Web); CAS-Leistungen, die die Brücke noch „allgemein“/„?“ zuordnet, bekommen die neue Vorlage über ihren Leistungstext (cas_vorlagen.neue_vorlage). Georgs Titel: Clavikulaaufnahme, Kahnbeinserie, Beide Schultergelenke a.-p. unter Belastung, Becken a.-p. (im Stand) mit beidseitiger Hüftprothese, Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule, Sonographie des Abdomens (weiblich/männlich/komplett). Mortise View = Sprunggelenk in 2 Ebenen (eigene Vorlage entfernt).",
+   "quelle": "Georg 15.12.2026 Sheet Standardbefunde (Röntgen Z7–Z15, Z40 „ok“; Ultraschall Z6, Z8, Z9 „ändern“; Titel in Z18, Z25, Z32, Z34, Z55, Ultraschall Z5/Z7/Z10; Z72 „Doppelt weg. Wir machen immer Mortise view aber nennen es Sprunggelenk in 2 Ebenen“), standardbefunde-ruecklauf-n2",
+   "datum": "2026-12-16",
+   "status": "ergänzt",
+   "pruefwort": {
+    "templates.json": [
+     "Röntgen beider Kiefergelenke",
+     "Sonographie der Oberbauchorgane sowie beider Nieren",
+     "Clavikulaaufnahme",
+     "Kahnbeinserie"
+    ],
+    "source_code/cas_vorlagen.py": [
+     "LEISTUNGSTEXT_VORLAGEN"
+    ],
+    "source_code/detect.py": [
+     "return \"sprunggelenk_in_2_ebenen\""
+    ],
+    "web_app/src/detect.ts": [
+     "return \"sprunggelenk_in_2_ebenen\""
+    ]
+   }
+  },
+  {
+   "id": "georg-fuss-winkel-1512",
+   "titel": "Fuß in 2 Ebenen / Sprunggelenk in 2 Ebenen mit Fuß: Nennt das Diktat eine auffällige Winkelmessung bzw. Fußform (Hallux valgus, Pes planus, Spreizfuß, abgeflachtes Längsgewölbe, „Winkel vergrößert“ …, nicht verneint), fallen der Stellungssatz („Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.“) und der Gewölbesatz („Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.“) nach der KI weg (EXE = Web). IB-Lab FROG ersetzt beide Sätze schon selbst.",
+   "quelle": "Georg 15.12.2026 Sheet Standardbefunde Röntgen Z62/Z66 („Hier ist es wichtig dass die ersten 2 Sätze rauskommen wenn bei den Winkelmessungen Auffälligkeiten sind.“), standardbefunde-ruecklauf-n2",
+   "datum": "2026-12-16",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "def fuss_winkel_streichen"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "export function fussWinkelStreichen"
+    ],
+    "source_code/pipeline.py": [
+     "br.fuss_winkel_streichen(out, seg)"
+    ],
+    "web_app/src/pipeline.ts": [
+     "fussWinkelStreichen("
+    ]
+   }
   }
  ]
 }

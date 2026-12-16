@@ -259,8 +259,8 @@ function detectTemplateRoh(text: string, templates: TemplatesMap, vorrangDaten: 
     return "calcaneus_in_2_ebenen";
   }
 
-  if (textLower.includes("mortise")) {
-    return "sprunggelenk_mortise_view";
+  if (textLower.includes("mortise")) {   // Georg 15.12.2026 (Z72): Mortise view heißt „Sprunggelenk in 2 Ebenen“
+    return "sprunggelenk_in_2_ebenen";
   }
 
   if (textLower.includes("gehaltene")) {
