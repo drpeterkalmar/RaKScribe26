@@ -2942,99 +2942,99 @@
     ],
     [
       "Gesichtsschädel unauffällig",
-      "gesichtsschädel"
+      "röntgen_gesichtsschädel"
     ],
     [
       "Gesichtsschädel rechts unauffällig",
-      "gesichtsschädel"
+      "röntgen_gesichtsschädel"
     ],
     [
       "gesichtsschädel o.B.",
-      "gesichtsschädel"
+      "röntgen_gesichtsschädel"
     ],
     [
       "Röntgen beider Kiefergelenke unauffällig",
-      "kiefergelenke_beidseits"
+      "röntgen_kiefergelenke_beidseits"
     ],
     [
       "Röntgen beider Kiefergelenke rechts unauffällig",
-      "kiefergelenke_beidseits"
+      "röntgen_kiefergelenke_beidseits"
     ],
     [
       "kiefergelenke beidseits o.B.",
-      "kiefergelenke_beidseits"
+      "röntgen_kiefergelenke_beidseits"
     ],
     [
       "Röntgen des Kiefergelenks unauffällig",
-      "kiefergelenk"
+      "röntgen_kiefergelenk"
     ],
     [
       "Röntgen des Kiefergelenks rechts unauffällig",
-      "kiefergelenk"
+      "röntgen_kiefergelenk"
     ],
     [
       "kiefergelenk o.B.",
-      "kiefergelenk"
+      "röntgen_kiefergelenk"
     ],
     [
       "Röntgen beider Felsenbeine (Pyramiden) unauffällig",
-      "felsenbeine"
+      "röntgen_felsenbeine"
     ],
     [
       "Röntgen beider Felsenbeine (Pyramiden) rechts unauffällig",
-      "felsenbeine"
+      "röntgen_felsenbeine"
     ],
     [
       "felsenbeine o.B.",
-      "felsenbeine"
+      "röntgen_felsenbeine"
     ],
     [
       "Röntgen des Unterkiefers unauffällig",
-      "unterkiefer"
+      "röntgen_unterkiefer"
     ],
     [
       "Röntgen des Unterkiefers rechts unauffällig",
-      "unterkiefer"
+      "röntgen_unterkiefer"
     ],
     [
       "unterkiefer o.B.",
-      "unterkiefer"
+      "röntgen_unterkiefer"
     ],
     [
       "Röntgen des Oberkiefers unauffällig",
-      "oberkiefer"
+      "röntgen_oberkiefer"
     ],
     [
       "Röntgen des Oberkiefers rechts unauffällig",
-      "oberkiefer"
+      "röntgen_oberkiefer"
     ],
     [
       "oberkiefer o.B.",
-      "oberkiefer"
+      "röntgen_oberkiefer"
     ],
     [
       "Schädelbasis / Sella unauffällig",
-      "schädelbasis_sella"
+      "röntgen_schädelbasis_sella"
     ],
     [
       "Schädelbasis / Sella rechts unauffällig",
-      "schädelbasis_sella"
+      "röntgen_schädelbasis_sella"
     ],
     [
       "schädelbasis sella o.B.",
-      "schädelbasis_sella"
+      "röntgen_schädelbasis_sella"
     ],
     [
       "Röntgen des Sternoklavikulargelenks unauffällig",
-      "sternoklavikulargelenk"
+      "röntgen_sternoklavikulargelenk"
     ],
     [
       "Röntgen des Sternoklavikulargelenks rechts unauffällig",
-      "sternoklavikulargelenk"
+      "röntgen_sternoklavikulargelenk"
     ],
     [
       "sternoklavikulargelenk o.B.",
-      "sternoklavikulargelenk"
+      "röntgen_sternoklavikulargelenk"
     ],
     [
       "Sonographie der Oberbauchorgane unauffällig",
@@ -3071,6 +3071,46 @@
     [
       "sonografie oberbauch nieren o.B.",
       "sonografie_oberbauch_nieren"
+    ],
+    [
+      "röntgen gesichtsschädel o.B.",
+      "röntgen_gesichtsschädel"
+    ],
+    [
+      "röntgen kiefergelenke beidseits o.B.",
+      "röntgen_kiefergelenke_beidseits"
+    ],
+    [
+      "röntgen kiefergelenk o.B.",
+      "röntgen_kiefergelenk"
+    ],
+    [
+      "röntgen felsenbeine o.B.",
+      "röntgen_felsenbeine"
+    ],
+    [
+      "röntgen unterkiefer o.B.",
+      "röntgen_unterkiefer"
+    ],
+    [
+      "röntgen oberkiefer o.B.",
+      "röntgen_oberkiefer"
+    ],
+    [
+      "röntgen schädelbasis sella o.B.",
+      "röntgen_schädelbasis_sella"
+    ],
+    [
+      "röntgen sternoklavikulargelenk o.B.",
+      "röntgen_sternoklavikulargelenk"
+    ],
+    [
+      "CT Unterkiefer unauffällig",
+      "allgemein"
+    ],
+    [
+      "CT Kiefergelenke unauffällig",
+      "allgemein"
     ]
   ]
 }

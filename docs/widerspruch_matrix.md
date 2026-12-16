@@ -87,13 +87,13 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | calcaneus_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | calcaneus_seitlich | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | skaphoidaufnahme | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| gesichtsschädel |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
-| kiefergelenke_beidseits |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
-| kiefergelenk |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
-| unterkiefer |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
-| oberkiefer |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
-| schädelbasis_sella |  | – |  |  |  |  |  |  |  |  |  |  |  | – | – | – |  | – |  | – |
-| sternoklavikulargelenk | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| röntgen_gesichtsschädel |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| röntgen_kiefergelenke_beidseits |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| röntgen_kiefergelenk |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| röntgen_unterkiefer |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| röntgen_oberkiefer |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ |  | ✓ |
+| röntgen_schädelbasis_sella |  | – |  |  |  |  |  |  |  |  |  |  |  | – | – | – |  | – |  | – |
+| röntgen_sternoklavikulargelenk | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | baustein:osteokal | – |  |  |  | – | – | – |  | – | – |  |  |  | – | – | – |  | – | – | – |
 | baustein:becken | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – |  |  | ✓ | ✓ | ✓ | ✓ | – |  | ✓ |
 | baustein:BWS-NB - U | ✓ |  |  |  | – | ✓ | ✓ |  |  | – |  |  |  | ✓ | ✓ | ✓ |  | – | ✓ | ✓ |

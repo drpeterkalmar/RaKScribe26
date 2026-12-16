@@ -421,19 +421,19 @@
  ],
  [
   "Kiefergelenk bds.",
-  "kiefergelenke_beidseits"
+  "röntgen_kiefergelenke_beidseits"
  ],
  [
   "Kiefergelenke beidseits unauffällig",
-  "kiefergelenke_beidseits"
+  "röntgen_kiefergelenke_beidseits"
  ],
  [
   "Kiefergelenk links unauffällig",
-  "kiefergelenk"
+  "röntgen_kiefergelenk"
  ],
  [
   "Linkes Kiefergelenk: beginnende Arthrose",
-  "kiefergelenk"
+  "röntgen_kiefergelenk"
  ],
  [
   "MRT Kiefergelenk links unauffällig",
@@ -441,27 +441,27 @@
  ],
  [
   "Schläfenbein bds. nach Schülle",
-  "felsenbeine"
+  "röntgen_felsenbeine"
  ],
  [
   "Felsenb.(Schläfenb.)bds.Sch.St",
-  "felsenbeine"
+  "röntgen_felsenbeine"
  ],
  [
   "Felsenbeine beidseits unauffällig",
-  "felsenbeine"
+  "röntgen_felsenbeine"
  ],
  [
   "Kiefer Unterkiefer bds.",
-  "unterkiefer"
+  "röntgen_unterkiefer"
  ],
  [
   "Unterkiefer rechts: Fraktur am Kieferwinkel",
-  "unterkiefer"
+  "röntgen_unterkiefer"
  ],
  [
   "Kiefer Oberkiefer re.",
-  "oberkiefer"
+  "röntgen_oberkiefer"
  ],
  [
   "DVT Unterkiefer unauffällig",
@@ -473,27 +473,27 @@
  ],
  [
   "Schädelbasis unauffällig",
-  "schädelbasis_sella"
+  "röntgen_schädelbasis_sella"
  ],
  [
   "Sella unauffällig",
-  "schädelbasis_sella"
+  "röntgen_schädelbasis_sella"
  ],
  [
   "Schädel Gesicht",
-  "gesichtsschädel"
+  "röntgen_gesichtsschädel"
  ],
  [
   "Gesichtsschädel unauffällig",
-  "gesichtsschädel"
+  "röntgen_gesichtsschädel"
  ],
  [
   "Sternoclavikulargelenk li",
-  "sternoklavikulargelenk"
+  "röntgen_sternoklavikulargelenk"
  ],
  [
   "Sternoklavikulargelenk rechts unauffällig",
-  "sternoklavikulargelenk"
+  "röntgen_sternoklavikulargelenk"
  ],
  [
   "Sono Oberbauch",

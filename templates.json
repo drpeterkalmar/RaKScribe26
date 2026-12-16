@@ -722,42 +722,42 @@
     "body": "Sonographie der Achillessehne\n\nEs zeigt sich eine normale Breite der Achillessehne ohne Nachweis einer Sehnenverdickung in sämtlichen Abschnitten. Die Sehnenfasern sind parallel angeordnet ohne Nachweis einer Ruptur. Kein Nachweis echoarmer Sehnenanteile. Kein Nachweis einer Neoangiogenese.\nNormbreite Plantaris-medialis-Sehne. Keine wesentliche Sehnenverdickung oder vermehrte Flüssigkeitsansammlung an der Sehne oder zwischen Plantarissehne und Achillessehne fassbar. An der Enthese der Achillessehne kein Nachweis einer Sehnenauftreibung. Kein Nachweis intratendinöser Verkalkungen oder einer Spornbildung.\nDie Bursa subachillea/retrocalcanea und die subkutane Bursa unauffällig. Kein Nachweis einer Haglund-Deformität.\nKein Nachweis einer Ergussbildung im oberen dorsalen Sprunggelenk.",
     "ergebnis": "Regelrechte Darstellung der Achillessehne."
   },
-  "gesichtsschädel": {
+  "röntgen_gesichtsschädel": {
     "display_name": "Gesichtsschädel",
     "body": "Gesichtsschädel\n\nWeitgehend symmetrische, anatomisch regelrechte Ausbildung des dargestellten Gesichtsschädels. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der knöchernen Begrenzungen von Orbitae, Jochbeinen und Maxilla. Kein Nachweis von Frakturlinien oder Stufenbildungen.\nDie Nasennebenhöhlen zeigen — soweit abgebildet — keine Pathologie. Keine Weichteilschwellung oder röntgenschattengebende Fremdkörper.",
     "ergebnis": "Regelrechte Darstellung des Gesichtsschädels."
   },
-  "kiefergelenke_beidseits": {
+  "röntgen_kiefergelenke_beidseits": {
     "display_name": "Röntgen beider Kiefergelenke",
     "body": "Röntgen beider Kiefergelenke\n\nDie Gelenkköpfchen der Mandibula beidseits normal konfiguriert, glatt und scharf begrenzt. Die Fossae mandibulares regelrecht ausgebildet. Gelenkspalt beidseits normal weit und seitengleich. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.",
     "ergebnis": "Regelrechte Darstellung beider Kiefergelenke."
   },
-  "kiefergelenk": {
+  "röntgen_kiefergelenk": {
     "display_name": "Röntgen des Kiefergelenks",
     "body": "Röntgen des Kiefergelenks\n\nDas Gelenkköpfchen der Mandibula normal konfiguriert, glatt und scharf begrenzt. Die Fossa mandibularis regelrecht ausgebildet. Gelenkspalt normal weit. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.",
     "ergebnis": "Regelrechte Darstellung des Kiefergelenks."
   },
-  "felsenbeine": {
+  "röntgen_felsenbeine": {
     "display_name": "Röntgen beider Felsenbeine (Pyramiden)",
     "body": "Röntgen beider Felsenbeine (Pyramiden)\n\nDie Felsenbeine beidseits seitengleich, normal konfiguriert. Pneumatisation der Mastoidzellen beidseits regelrecht, ohne Verschattung. Pyramidenoberkanten nach Form und Kontur unauffällig. Der innere Gehörgang beidseits normal weit und seitengleich.",
     "ergebnis": "Regelrechte Darstellung beider Felsenbeine."
   },
-  "unterkiefer": {
+  "röntgen_unterkiefer": {
     "display_name": "Röntgen des Unterkiefers",
     "body": "Röntgen des Unterkiefers\n\nRegelrechte Form und Stellung der Mandibula. Mineralgehalt und Knochenstruktur normal. Glatte und scharfe Kortikalisbegrenzung ohne Konturunterbrechung oder Frakturlinie. Kiefergelenke regelrecht eingestellt. Unauffälliger Zahnstatus, soweit beurteilbar. Unauffällige Weichteile.",
     "ergebnis": "Regelrechte Darstellung des Unterkiefers."
   },
-  "oberkiefer": {
+  "röntgen_oberkiefer": {
     "display_name": "Röntgen des Oberkiefers",
     "body": "Röntgen des Oberkiefers\n\nRegelrechte Form und Stellung der Maxilla. Mineralgehalt und Knochenstruktur normal. Glatte und scharfe Kortikalisbegrenzung ohne Konturunterbrechung oder Frakturlinie. Die Kieferhöhlen — soweit abgebildet — frei belüftet. Unauffälliger Zahnstatus, soweit beurteilbar. Unauffällige Weichteile.",
     "ergebnis": "Regelrechte Darstellung des Oberkiefers."
   },
-  "schädelbasis_sella": {
+  "röntgen_schädelbasis_sella": {
     "display_name": "Schädelbasis / Sella",
     "body": "Schädelbasis / Sella\n\nDie dargestellten knöchernen Strukturen der Schädelbasis ohne Auffälligkeiten. Die Sella normal weit, der Sellaboden eben, Dorsum sellae unauffällig. Die mitdargestellten Nebenhöhlen o. B.",
     "ergebnis": "Unauffälliger Befund."
   },
-  "sternoklavikulargelenk": {
+  "röntgen_sternoklavikulargelenk": {
     "display_name": "Röntgen des Sternoklavikulargelenks",
     "body": "Röntgen des Sternoklavikulargelenks\n\nNormale Form und Stellung der dargestellten Skelettabschnitte. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Mineralgehalt und Knochenstruktur normal. Keine Frakturlinie, keine Verkalkungen. Unauffällige Weichteile.",
     "ergebnis": "Regelrechte Darstellung des Sternoklavikulargelenks."

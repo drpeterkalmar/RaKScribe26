@@ -25,16 +25,16 @@ def soll_aus(key, titel=None, body_ersatz=None):
 
 
 NEU = [  # (id, Leistung wie die Brücke sie heute liefert, Vorlage, Titel im Befund)
-    ("STB2-RO-GESICHTSSCHAEDEL", L("schg", "Schädel Gesicht", "Röntgen", "allgemein"), "gesichtsschädel", None),
-    ("STB2-RO-KIEFERGELENKE-BDS", L("kieb", "Kiefergelenk bds.", "Röntgen", "allgemein", "beidseits"), "kiefergelenke_beidseits", None),
-    ("STB2-RO-KIEFERGELENK-LINKS", L("kiel", "Kiefergelenk links", "Röntgen", "allgemein", "links"), "kiefergelenk", "Röntgen des Kiefergelenks links"),
-    ("STB2-RO-KIEFERGELENK-RECHTS", L("kiefgelr", "Kiefergelenk rechts", "Röntgen", "allgemein", "rechts"), "kiefergelenk", "Röntgen des Kiefergelenks rechts"),
-    ("STB2-RO-FELSENBEINE", L("pyrb", "Schläfenbein bds. nach Schülle", "Röntgen", "allgemein", "beidseits"), "felsenbeine", None),
-    ("STB2-RO-UNTERKIEFER", L("ukb", "Kiefer Unterkiefer bds.", "Röntgen", "allgemein", "beidseits"), "unterkiefer", None),
-    ("STB2-RO-OBERKIEFER", L("okr", "Kiefer Oberkiefer re.", "Röntgen", "allgemein", "rechts"), "oberkiefer", None),
-    ("STB2-RO-SCHAEDELBASIS", L("schb", "Schädelbasis", "Röntgen", "allgemein"), "schädelbasis_sella", None),
-    ("STB2-RO-SELLA", L("sel", "Sella", "Röntgen", "allgemein"), "schädelbasis_sella", None),
-    ("STB2-RO-STERNOKLAVIKULAR-LINKS", L("stcl", "Sternoclavikulargelenk li", "Röntgen", "allgemein", "links"), "sternoklavikulargelenk", "Röntgen des Sternoklavikulargelenks links"),
+    ("STB2-RO-GESICHTSSCHAEDEL", L("schg", "Schädel Gesicht", "Röntgen", "allgemein"), "röntgen_gesichtsschädel", None),
+    ("STB2-RO-KIEFERGELENKE-BDS", L("kieb", "Kiefergelenk bds.", "Röntgen", "allgemein", "beidseits"), "röntgen_kiefergelenke_beidseits", None),
+    ("STB2-RO-KIEFERGELENK-LINKS", L("kiel", "Kiefergelenk links", "Röntgen", "allgemein", "links"), "röntgen_kiefergelenk", "Röntgen des Kiefergelenks links"),
+    ("STB2-RO-KIEFERGELENK-RECHTS", L("kiefgelr", "Kiefergelenk rechts", "Röntgen", "allgemein", "rechts"), "röntgen_kiefergelenk", "Röntgen des Kiefergelenks rechts"),
+    ("STB2-RO-FELSENBEINE", L("pyrb", "Schläfenbein bds. nach Schülle", "Röntgen", "allgemein", "beidseits"), "röntgen_felsenbeine", None),
+    ("STB2-RO-UNTERKIEFER", L("ukb", "Kiefer Unterkiefer bds.", "Röntgen", "allgemein", "beidseits"), "röntgen_unterkiefer", None),
+    ("STB2-RO-OBERKIEFER", L("okr", "Kiefer Oberkiefer re.", "Röntgen", "allgemein", "rechts"), "röntgen_oberkiefer", None),
+    ("STB2-RO-SCHAEDELBASIS", L("schb", "Schädelbasis", "Röntgen", "allgemein"), "röntgen_schädelbasis_sella", None),
+    ("STB2-RO-SELLA", L("sel", "Sella", "Röntgen", "allgemein"), "röntgen_schädelbasis_sella", None),
+    ("STB2-RO-STERNOKLAVIKULAR-LINKS", L("stcl", "Sternoclavikulargelenk li", "Röntgen", "allgemein", "links"), "röntgen_sternoklavikulargelenk", "Röntgen des Sternoklavikulargelenks links"),
     ("STB2-US-OBERBAUCH", L("usob", "Sono Oberbauch", "Sono", "?"), "sonografie_oberbauch", None),
     ("STB2-US-OBERBAUCH-NIEREN", L("usobn", "Sono Oberbauch + Nieren Retrop", "Sono", "?"), "sonografie_oberbauch_nieren", None),
 ]

@@ -216,8 +216,8 @@ def zusatz_vorlage(v, text, templates):
 # als die Zuordnung der Brücke. Dort stehen ihre Leistungen noch als „allgemein“ (Untersuchung ohne eigene Vorlage) oder
 # „?“ (unklar). Erkennt der Leistungstext genau eine dieser Vorlagen (Erkennung wie beim Diktat, vorlagen_vorrang.json),
 # gilt sie. Nur diese Liste: andere Leistungen bleiben, wie die Brücke sie zuordnet (die Brücken-Zuordnung zieht nach).
-LEISTUNGSTEXT_VORLAGEN = {"gesichtsschädel", "kiefergelenke_beidseits", "kiefergelenk", "felsenbeine", "unterkiefer",
-                          "oberkiefer", "schädelbasis_sella", "sternoklavikulargelenk", "sonografie_oberbauch",
+LEISTUNGSTEXT_VORLAGEN = {"röntgen_gesichtsschädel", "röntgen_kiefergelenke_beidseits", "röntgen_kiefergelenk", "röntgen_felsenbeine", "röntgen_unterkiefer",
+                          "röntgen_oberkiefer", "röntgen_schädelbasis_sella", "röntgen_sternoklavikulargelenk", "sonografie_oberbauch",
                           "sonografie_nieren", "sonografie_oberbauch_nieren"}
 
 
@@ -226,7 +226,10 @@ def neue_vorlage(v, text, templates):
         return v
     import detect   # lokal: detect → befund_regeln (kein Kreis), Tests laden cas_vorlagen auch ohne detect-Pfad
     k = detect.detect_template(text, templates)
-    return k if k in LEISTUNGSTEXT_VORLAGEN and k in templates else v
+    if k not in LEISTUNGSTEXT_VORLAGEN or k not in templates:
+        return v
+    mod = modalitaet_text(text)          # „CT Kiefergelenke“ ist keine Röntgen-Vorlage
+    return k if mod is None or mod == modalitaet_key(k, templates) else v
 
 
 # kaiscribe-gws-seitlich-vorlage-n1 (Georg Riegler 20.11.2026 „A“): Die Brücke ordnet „WS Ganzaufn. ap + stl. geteilt“

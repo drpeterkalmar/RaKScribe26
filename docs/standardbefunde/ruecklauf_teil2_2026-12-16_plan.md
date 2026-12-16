@@ -1,6 +1,6 @@
 # Plan Rücklauf Georg Teil 2 (16.12.2026)
 
-## Röntgen Z7 → `gesichtsschädel` (neu (ok)) Kürzel: gesicht, schg
+## Röntgen Z7 → `röntgen_gesichtsschädel` (neu (ok)) Kürzel: gesicht, schg
 
 
 ```
@@ -11,7 +11,7 @@ Die Nasennebenhöhlen zeigen — soweit abgebildet — keine Pathologie. Keine W
 Ergebnis: Regelrechte Darstellung des Gesichtsschädels.
 ```
 
-## Röntgen Z8 → `kiefergelenke_beidseits` (neu (ok)) Kürzel: kiefgel2, kieb
+## Röntgen Z8 → `röntgen_kiefergelenke_beidseits` (neu (ok)) Kürzel: kiefgel2, kieb
 
 
 ```
@@ -21,7 +21,7 @@ Die Gelenkköpfchen der Mandibula beidseits normal konfiguriert, glatt und schar
 Ergebnis: Regelrechte Darstellung beider Kiefergelenke.
 ```
 
-## Röntgen Z9 → `kiefergelenk` (neu (ok)) Kürzel: kiefgell, kiefgel, kiefgelr, kiel, kier
+## Röntgen Z9 → `röntgen_kiefergelenk` (neu (ok)) Kürzel: kiefgell, kiefgel, kiefgelr, kiel, kier
 
 
 ```
@@ -31,7 +31,7 @@ Das Gelenkköpfchen der Mandibula normal konfiguriert, glatt und scharf begrenzt
 Ergebnis: Regelrechte Darstellung des Kiefergelenks.
 ```
 
-## Röntgen Z10 → `felsenbeine` (neu (ok)) Kürzel: pyrb, schl, wfs2
+## Röntgen Z10 → `röntgen_felsenbeine` (neu (ok)) Kürzel: pyrb, schl, wfs2
 
 
 ```
@@ -41,7 +41,7 @@ Die Felsenbeine beidseits seitengleich, normal konfiguriert. Pneumatisation der 
 Ergebnis: Regelrechte Darstellung beider Felsenbeine.
 ```
 
-## Röntgen Z11 → `unterkiefer` (neu (ok)) Kürzel: ukiefl, ukief2, ukb, ukiefr, ukl, ukr
+## Röntgen Z11 → `röntgen_unterkiefer` (neu (ok)) Kürzel: ukiefl, ukief2, ukb, ukiefr, ukl, ukr
 
 
 ```
@@ -51,7 +51,7 @@ Regelrechte Form und Stellung der Mandibula. Mineralgehalt und Knochenstruktur n
 Ergebnis: Regelrechte Darstellung des Unterkiefers.
 ```
 
-## Röntgen Z14 → `oberkiefer` (neu (ok)) Kürzel: okb, okief2, okiefl, okiefr, okl, okr
+## Röntgen Z14 → `röntgen_oberkiefer` (neu (ok)) Kürzel: okb, okief2, okiefl, okiefr, okl, okr
 
 
 ```
@@ -61,7 +61,7 @@ Regelrechte Form und Stellung der Maxilla. Mineralgehalt und Knochenstruktur nor
 Ergebnis: Regelrechte Darstellung des Oberkiefers.
 ```
 
-## Röntgen Z15 → `schädelbasis_sella` (neu (ok)) Kürzel: schb, schäba, sel
+## Röntgen Z15 → `röntgen_schädelbasis_sella` (neu (ok)) Kürzel: schb, schäba, sel
 
 
 ```
@@ -71,7 +71,7 @@ Die dargestellten knöchernen Strukturen der Schädelbasis ohne Auffälligkeiten
 Ergebnis: Unauffälliger Befund.
 ```
 
-## Röntgen Z40 → `sternoklavikulargelenk` (neu (ok)) Kürzel: steclar, stecla2, steclal, stcb, stcl, stcr
+## Röntgen Z40 → `röntgen_sternoklavikulargelenk` (neu (ok)) Kürzel: steclar, stecla2, steclal, stcb, stcl, stcr
 
 
 ```

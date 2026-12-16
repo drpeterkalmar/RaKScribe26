@@ -26,14 +26,14 @@ hinweise, plan = [], []
 # Röntgen „ok“ → Vorschlag (Spalte „Normaltext (voll)“ + „Normal-Ergebnis“) wörtlich. Schlüssel → (Zeile, Anzeigename).
 # „<Seite>“ im Vorschlag: der Titel bekommt die Seite aus CAS/Diktat (titel_mit_seite) → Anzeigename ohne Platzhalter.
 RO_NEU = {
-    "gesichtsschädel": (7, None),
-    "kiefergelenke_beidseits": (8, None),
-    "kiefergelenk": (9, "Röntgen des Kiefergelenks"),
-    "felsenbeine": (10, None),
-    "unterkiefer": (11, None),
-    "oberkiefer": (14, None),
-    "schädelbasis_sella": (15, None),
-    "sternoklavikulargelenk": (40, None),
+    "röntgen_gesichtsschädel": (7, None),
+    "röntgen_kiefergelenke_beidseits": (8, None),
+    "röntgen_kiefergelenk": (9, "Röntgen des Kiefergelenks"),
+    "röntgen_felsenbeine": (10, None),
+    "röntgen_unterkiefer": (11, None),
+    "röntgen_oberkiefer": (14, None),
+    "röntgen_schädelbasis_sella": (15, None),
+    "röntgen_sternoklavikulargelenk": (40, None),
 }
 for key, (i, name) in RO_NEU.items():
     z = RO[i]

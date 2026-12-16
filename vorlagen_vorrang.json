@@ -25,50 +25,50 @@
   },
   "regeln": [
     {
-      "key": "gesichtsschädel",
+      "key": "röntgen_gesichtsschädel",
       "alle": [
         "^(schaedel gesicht|gesichtsschaedel)"
       ],
       "_info": "standardbefunde-ruecklauf-n2 (Georg 15.12.2026 „ok“): neue Vorlagen, Diktat bzw. CAS-Leistungstext beginnt mit der Region"
     },
     {
-      "key": "kiefergelenke_beidseits",
+      "key": "röntgen_kiefergelenke_beidseits",
       "alle": [
         "^((beide[rn]?|beidseitige[srn]?) kiefergelenk|kiefer ?gelenke( |$)|kiefer ?gelenk\\w* (bds|beidseit\\w*|beide)( |$))"
       ]
     },
     {
-      "key": "kiefergelenk",
+      "key": "röntgen_kiefergelenk",
       "alle": [
         "^((linke[srn]?|rechte[srn]?|beide[rn]?|beidseitige[srn]?) )?kiefer ?gelenk"
       ]
     },
     {
-      "key": "felsenbeine",
+      "key": "röntgen_felsenbeine",
       "alle": [
         "^((linke[srn]?|rechte[srn]?|beide[rn]?|beidseitige[srn]?) )?(felsenb|schlaefenb|pyramide[n ])"
       ]
     },
     {
-      "key": "unterkiefer",
+      "key": "röntgen_unterkiefer",
       "alle": [
         "^((linke[srn]?|rechte[srn]?|beide[rn]?|beidseitige[srn]?) )?(kiefer )?unterkiefer"
       ]
     },
     {
-      "key": "oberkiefer",
+      "key": "röntgen_oberkiefer",
       "alle": [
         "^((linke[srn]?|rechte[srn]?|beide[rn]?|beidseitige[srn]?) )?(kiefer )?oberkiefer"
       ]
     },
     {
-      "key": "schädelbasis_sella",
+      "key": "röntgen_schädelbasis_sella",
       "alle": [
         "^(schaedelbasis|sella)( |$)"
       ]
     },
     {
-      "key": "sternoklavikulargelenk",
+      "key": "röntgen_sternoklavikulargelenk",
       "alle": [
         "^((linke[srn]?|rechte[srn]?|beide[rn]?|beidseitige[srn]?) )?(sterno ?(c|k)lavi(c|k)ular|sc gelenk)"
       ]
