@@ -444,7 +444,14 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "satz_bibliothek",
                  # diagnose-beschreibung-n1: Beschreibungs-Schritt – rein (Prompt bauen, Antwort prüfen), das Netz macht der
                  # Aufrufer (EXE-Weiche bzw. Browser); eigene Sperre direkt darunter
-                 "beschreibung"}, nb_imp)
+                 "beschreibung",
+                 # kaiscribe-nervensono-n1: Nervendiktat §15 – reine Funktionen (nur re/dataclasses/typing)
+                 "nervensono"}, nb_imp)
+_nsm = ast.parse((ROOT / "source_code" / "nervensono.py").read_text(encoding="utf-8"))
+_ns_imp = {a.name.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: nervensono nur Stdlib (ohne Netz/Unterprozess)",
+      _ns_imp <= {"__future__", "re", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest"}, _ns_imp)
 bsm = ast.parse((ROOT / "source_code" / "beschreibung.py").read_text(encoding="utf-8"))
 bs_imp = {a.name.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.ImportFrom) and n.module}
