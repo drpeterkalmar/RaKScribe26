@@ -116,7 +116,7 @@ ABLAGE = json.loads(r'''{
  "zeit": "2026-12-02T09:40:00",
  "senf_befund": "auffaellig"
 }''')
-PRUEF = ("⚠ Prüfen: Senf Hallux valgus beidseits, gering- bis mäßiggradig – FROG Hallux-valgus-Winkel normal "
+PRUEF = ("⚠ Prüfen: Vorschlag Hallux valgus beidseits, gering- bis mäßiggradig – FROG Hallux-valgus-Winkel normal "
          "(re. 14°, li. 14°)")
 FROG = "IB Lab: FROG Digitus quintus varus rechts"
 BLOCK = ["Röntgen beider Füße in 2 Ebenen:",

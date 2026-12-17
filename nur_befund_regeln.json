@@ -17,9 +17,9 @@
   "direkt_vidieren": "^(?:direkt\\s+(?:vidieren|vidiert|fidieren|widieren|zum\\s+vidieren|in\\s+die\\s+vidierliste)|vidierliste)$",
   "fertig": "^(?:fertig|befund\\s+fertig|ende\\s+des\\s+befundes)$",
   "ergebnis_kopf": "^(?:im\\s+)?(?:ergebnis|zusammenfassend|beurteilung)\\s*(?::|doppelpunkt|,)?\\s+(?P<rest>.+)$",
-  "senf_nr": "^(?:den\\s+)?senf(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)(?:\\s+(?:und|,)\\s+(?P<nr2>\\d{1,2}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn))?\\s+(?:übernehmen|uebernehmen|übernommen|nehmen|einsetzen|einfügen)$",
-  "senf_alle": "^(?:den\\s+)?(?:ganzen\\s+|gesamten\\s+)?senf\\s+(?:übernehmen|uebernehmen|übernommen|nehmen|einsetzen)$",
-  "senf_falsch": "^(?:der\\s+)?senf(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)\\s+(?:ist\\s+)?(?:falsch|stimmt\\s+nicht|nicht\\s+richtig|unrichtig)$",
+  "senf_nr": "^(?:den\\s+)?(?:senf|vorschlag)(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)(?:\\s+(?:und|,)\\s+(?P<nr2>\\d{1,2}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn))?\\s+(?:übernehmen|uebernehmen|übernommen|nehmen|einsetzen|einfügen)$",
+  "senf_alle": "^(?:den\\s+)?(?:ganzen\\s+|gesamten\\s+)?(?:senf|vorschlag)\\s+(?:übernehmen|uebernehmen|übernommen|nehmen|einsetzen)$",
+  "senf_falsch": "^(?:der\\s+)?(?:senf|vorschlag)(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)\\s+(?:ist\\s+)?(?:falsch|stimmt\\s+nicht|nicht\\s+richtig|unrichtig)$",
   "satz_falsch": "^(?:der\\s+)?satz(?:\\s+(?:nummer|nr\\.?))?\\s+(?P<nr>\\d{1,3}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)\\s+(?:ist\\s+)?(?:falsch|stimmt\\s+nicht|nicht\\s+richtig|unrichtig)$",
   "unveraendert": "^(?:(?P<region>[a-zäöüß][\\wäöüß.\\- ]{1,40}?)\\s+)?(?:(?:im\\s+)?vergleich\\s+(?:zur|zu\\s+der)\\s+(?:voruntersuchung|voraufnahme|vorbefund)\\s+)?(?:unverändert|unveraendert|unveränderter\\s+befund)(?:\\s+(?:zur|zu\\s+der|zum|wie\\s+(?:bei\\s+)?der|im\\s+vergleich\\s+zur)\\s+(?:voruntersuchung|voraufnahme|vorbefund|vorbild|letzten\\s+untersuchung))?$"
  },
@@ -50,9 +50,9 @@
   },
   {
    "zeichen": "S",
-   "name": "Senf übernehmen",
-   "wirkung": "alle Senf-Punkte im Ordi-Wortlaut übernehmen – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)",
-   "sprache": "„Senf übernehmen“ / „Senf 2 übernehmen“ / „Senf 2 falsch“",
+   "name": "Vorschlag übernehmen",
+   "wirkung": "alle Vorschlag-Punkte im Ordi-Wortlaut übernehmen – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)",
+   "sprache": "„Vorschlag übernehmen“ / „Vorschlag 2 übernehmen“ / „Vorschlag 2 falsch“",
    "taste": "–",
    "ereignis": "senf_alle"
   },
@@ -83,16 +83,16 @@
  ],
  "spickzettel_sprache": [
   [
-   "„Senf 2 übernehmen“ / „Senf 1 und 3 übernehmen“",
-   "Senf-Punkt(e) mit dieser Nummer in den Befund, Ergebnis gleich dazu"
+   "„Vorschlag 2 übernehmen“ / „Vorschlag 1 und 3 übernehmen“",
+   "Vorschlag-Punkt(e) mit dieser Nummer in den Befund, Ergebnis gleich dazu"
   ],
   [
-   "„Senf übernehmen“",
-   "alle Senf-Punkte – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)"
+   "„Vorschlag übernehmen“",
+   "alle Vorschlag-Punkte – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)"
   ],
   [
-   "„Senf 2 falsch“",
-   "Senf-Punkt als falsch merken (wird gesammelt, kommt nicht in den Befund)"
+   "„Vorschlag 2 falsch“",
+   "Vorschlag-Punkt als falsch merken (wird gesammelt, kommt nicht in den Befund)"
   ],
   [
    "„Satz 17 falsch“",
@@ -350,7 +350,7 @@
   "standard": false,
   "herkunft": {
    "diktiert": "diktiert – bitte gegen den Ton prüfen (nur Sinnfehler)",
-   "standard": "Standard (Normaltext, Senf, Vorbefund, IB Lab, abgeleitetes Ergebnis) – nur lesen"
+   "standard": "Standard (Normaltext, Vorschlag, Vorbefund, IB Lab, abgeleitetes Ergebnis) – nur lesen"
   },
   "tempo": [
    0.6,

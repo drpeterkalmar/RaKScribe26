@@ -129,7 +129,7 @@ def leisten_text(ereignis, saetze=0, titel_cursor=""):
             "nicht_durchgefuehrt": f"{titel_cursor} nicht durchgeführt." if titel_cursor else None,
             "seite_wechseln": "Seite wechseln.",
             "rueckgaengig": "Rückgängig.",
-            "senf_alle": "Senf übernehmen.",
+            "senf_alle": "Vorschlag übernehmen.",
             "unveraendert": "Unverändert zur Voruntersuchung."}.get(ereignis)
 
 

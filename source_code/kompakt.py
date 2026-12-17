@@ -45,7 +45,7 @@ GRAU, GELB, GRUEN, ROT = "grau", "gelb", "gruen", "rot"
 FARBEN = {GRAU: "#9AA0A6", GELB: "#E8B10C", GRUEN: "#2EAD5B", ROT: "#D93025"}
 NICHT, WARTET, DA, EINGEBAUT, FEHLER = "nicht", "wartet", "da", "eingebaut", "fehler"
 QUELLEN = ("senf", "ibl", "vara")
-NAMEN = {"senf": "Senf", "ibl": "IB Lab", "vara": "Vara"}
+NAMEN = {"senf": "Vorschlag", "ibl": "IB Lab", "vara": "Vara"}   # senf-rahmen-ohne-wort-n1: nie „Senf“
 IBL_FRIST_S = 600          # IB-Lab-Bausteine erwartet, aber nach 10 min noch keine → „kein Ergebnis“ (rot)
 VARA_FRIST_S = 900         # Vara kommt über den Senf-Abgleich (VM wartet bis 10 min), danach 15 min → rot
 
@@ -57,7 +57,7 @@ VARA_FRIST_S = 900         # Vara kommt über den Senf-Abgleich (VM wartet bis 1
 # Mammo-Vorbefund der VM (3.35.27), Vara-Zeile und die ⚠-Prüfzeilen des Abgleichs.
 # Rückweg ohne neue Version: config.ini KOMPAKT_SENF = befund (alter Weg: Senf als Basis).
 SENF_IM_BEFUND = False
-SENF_AUFFAELLIG = "Senf auffällig – Befund bitte diktieren"
+SENF_AUFFAELLIG = "Vorschlag auffällig – Befund bitte diktieren"
 
 # kaiscribe-senf-vorschlag-wie-sm-n1 (Peter 16.12.2026, RH 79 clavl: „Warum machst du es nicht so wie im SpeechMagic-Senf?“
 # – ersetzt „kein Senf im Befund“ vom 10.12. für den Kompakt-Vorschlag): Ist der Senf einer Untersuchung AUFFÄLLIG, steht in
@@ -67,8 +67,8 @@ SENF_AUFFAELLIG = "Senf auffällig – Befund bitte diktieren"
 # Senf → Normalgerüst wie bisher. Nie in den Befund: ⚠-/Abgleich-Zeilen (IB Lab/Rho/RBfracture/Vara), „(Vergleich: …)“,
 # Status-Präfix, Senf-Metasätze („(nur visuell, nicht gemessen)“), 🔴, Senf anderer Untersuchungen. Mammo/DEXA unverändert.
 SENF_VORSCHLAG = True
-SENF_UEBERNOMMEN = "Senf übernommen – bitte prüfen"
-SENF_OHNE_ERGEBNIS = "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+SENF_UEBERNOMMEN = "Vorschlag übernommen – bitte prüfen"
+SENF_OHNE_ERGEBNIS = "Vorschlag ohne Ergebnis – Ergebnis bitte ergänzen"
 
 # kaiscribe-kompakt-ibl-auffaellig-n1 (Peter 17.12.2026, RH 34 knier+patdef1: Senf „unauffällig“, IB Lab KOALA KL 2 → Kompakt
 # zeigte nur „sonst unauffällig“ + 3 rote Zeilen „(Senf zu KOALA: unauffällig)“, „IB Lab: KL 2“, „Senf ohne Ergebnis“):
@@ -84,11 +84,11 @@ SENF_OHNE_ERGEBNIS = "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
 # Rückweg ohne neue Version: config.ini KOMPAKT_IBL_VORSCHLAG = aus.
 IBL_VORSCHLAG = True
 IBL_UEBERNOMMEN = "IB Lab übernommen – bitte prüfen"
-SENF_IBL_UEBERNOMMEN = "Senf und IB Lab übernommen – bitte prüfen"
+SENF_IBL_UEBERNOMMEN = "Vorschlag und IB Lab übernommen – bitte prüfen"
 _FRAGMENT = re.compile(r"^\s*(?:sonst|ansonsten|im\s+übrigen|übrige[snr]?|rest(?:liche[snr]?)?|der\s+rest|im\s+rest)"
                        r"(?:\s+\w+)?\s+(?:unauffällig\w*|regelrecht\w*|ohne\s+(?:befund|besonderheiten)|o\.\s?b\.)\s*\.?\s*$",
                        re.I)
-_SENF_ZU = re.compile(r"^\s*\(\s*Senf\s+zu\b", re.I)
+_SENF_ZU = re.compile(r"^\s*\(\s*(?:Senf|Vorschlag)\s+zu\b", re.I)
 
 
 # ───────────────────────────── Ansicht je Kürzel ─────────────────────────────
@@ -400,7 +400,7 @@ _META_SATZ = re.compile(r"\b(?:gezeigten|vorliegenden|übermittelten|übertragen
 # senf-vorschlag-wie-sm-n1: Klammern, die kein Befundtext sind – Senf-Arbeitsvermerk („(nur visuell, nicht gemessen)“) und
 # Abgleich-Einschub der VM („(RBfracture: keine Fraktur)“, „(IB Lab: …)“, „(Rho …)“, „(Vara …)“, „(Senf zu FROG: …)“)
 _META_KLAMMER = re.compile(r"\s*\(\s*(?:nur\s+visuell|visuell\s+(?:geschätzt|beurteilt)|nicht\s+gemessen|ohne\s+Messung"
-                           r"|geschätzt\b|IB\s*-?\s*Lab\b|RB\s*-?\s*fracture\b|Rho\b|Vara\b|Senf\s+zu\b"
+                           r"|geschätzt\b|IB\s*-?\s*Lab\b|RB\s*-?\s*fracture\b|Rho\b|Vara\b|(?:Senf|Vorschlag)\s+zu\b"
                            r"|(?:FROG|LAMA|HIPPO|KOALA|SQUIRREL|PANDA)\s*:)[^()]*\)", re.I)
 _MARKEN = re.compile(r"[🔴🟠🟡🟢⚠️]\s*|❗\s*")
 
@@ -618,7 +618,7 @@ def senf_hinweis(b, titel, vergleich=()):
     if not teile:
         return ""
     wort = (b.status or "").strip()
-    kopf = "Senf" + (f" {titel}" if titel else "") + (f" ({wort})" if wort else "")
+    kopf = "Vorschlag" + (f" {titel}" if titel else "") + (f" ({wort})" if wort else "")
     return f"{kopf}: " + " ".join(teile) + "".join(f" ({z})" for z in vergleich if z)
 
 
@@ -706,7 +706,7 @@ def _senf_teil(b, titel, vergleich, vb_datum, ibl_da=False):
     for z in b.ergebnis:
         if _SIEHE_IBL.match(z):
             if not ibl_da:
-                p = PRUEF + "Senf-Ergebnis „siehe IB Lab“, IB-Lab-Werte fehlen noch"
+                p = PRUEF + "Ergebnis des Vorschlags „siehe IB Lab“, IB-Lab-Werte fehlen noch"
                 befund.append(p)
                 herkunft.append((p, "pruefen"))
             continue
@@ -885,7 +885,7 @@ _IBL_ABGLEICH = re.compile(r"\b(?:IB\s*-?\s*Lab|KOALA|HIPPO|FROG|LAMA|SQUIRREL|P
 _UNKLAR = re.compile(r"Seite\s+unklar|widersprüchlich|Seite\s+fehlt", re.I)
 _RBF = re.compile(r"RBfracture\s+meldet\s+(?:eine\s+)?Fraktur\s*(.*?)\s*(?:[–-]\s*bitte\s+prüfen)?\s*\.?\s*$", re.I)
 _VORRANG_SATZ = re.compile(r"^\s*IB\s*Lab\s*:\s*(HIPPO|FROG|LAMA|SQUIRREL|PANDA|KOALA)\s+(.+)$", re.I)
-_KLAMMER_SENF = re.compile(r"\s*\(\s*Senf\s*:[^()]*\)")
+_KLAMMER_SENF = re.compile(r"\s*\(\s*(?:Senf|Vorschlag)\s*:[^()]*\)")
 # Thema, das ein auffälliger Senf schon nennt → IB Lab kommt nicht dazu (wie ris-mods senf_abgleich.REGION_SACH)
 _IBL_THEMA = {"koala": re.compile(r"gonarthr|femorotibial|tibiofemoral|kellgren|osteophyt|gelenks?spalt", re.I),
               "hippo": re.compile(r"cox\w*|dysplas|\blce\b|\bccd\b|überdach|pfannendach|beckenschiefst|beinlängendiff", re.I),
@@ -1203,8 +1203,21 @@ def senf_zeilen_im_text(text, titel, ibl_zeilen=()):
     return out
 
 
-def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, funktion_ein=True, senf_im_befund=None,
-              senf_vorschlag=None, ibl_roh=None, ibl_vorschlag=None):
+def vorschlag(*args, **kwargs):
+    """senf-rahmen-ohne-wort-n1 (Peter 17.12.2026): der Vorschlag (Feld, Hinweis-/Fußleiste, Farbzeilen) enthält nie das
+    Wort „Senf“ – auch nicht aus Texten der VM. Sonst wie _vorschlag_roh."""
+    v = _vorschlag_roh(*args, **kwargs)
+    w = _senf.ohne_senf_wort
+    v.text = w(v.text) or ""
+    v.hinweise = [w(h) for h in v.hinweise]
+    v.senf_hinweise = [w(h) for h in v.senf_hinweise]
+    v.senf_zeilen = [w(z) for z in v.senf_zeilen]
+    v.senf_texte = [w(z) for z in v.senf_texte]
+    return v
+
+
+def _vorschlag_roh(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, funktion_ein=True,
+                   senf_im_befund=None, senf_vorschlag=None, ibl_roh=None, ibl_vorschlag=None):
     """Befundvorschlag beim Öffnen (Kompakt). leistungen = CAS-Leistungen (dicts der Brücke), senf = Senf-Ablage (dict,
     nur „fertig“ zählt), ctx = pipeline.Kontext mit cas/ibl (llm wird gesperrt), ibl_bausteine = Bausteine (für die
     Zuordnung der Prüfzeilen). funktion_ein = Grund + Funktionsaufnahmen derselben CAS-Leistung als EIN Abschnitt
@@ -1308,7 +1321,7 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
                 uebernommen.append((SENF_IBL_UEBERNOMMEN, titel))
             else:
                 uebernommen.append((SENF_UEBERNOMMEN, titel))
-            v.senf_hinweise += [f"Senf {z}" for z in vergleich if z] + list(b.vara)
+            v.senf_hinweise += [f"Vorschlag {z}" for z in vergleich if z] + list(b.vara)
             v.senf_texte += [x for x in [senf_hinweis(b, titel, vergleich)] + list(b.vara) if x]
             vergleich = []
             if not _hat_ergebnis(b):
@@ -1505,7 +1518,7 @@ def _norm(t):
     return br.vorlage_normalisieren(_PRUEF_WEG.sub("", str(t or "")))
 
 
-_PRUEF_WEG = re.compile(r"^\s*⚠\s*Prüfen:\s*(?:Senf\s*)?", re.I)
+_PRUEF_WEG = re.compile(r"^\s*⚠\s*Prüfen:\s*(?:(?:Senf|Vorschlag)\s*)?", re.I)
 
 
 def _schon_da(satz, text_n, text):
@@ -1571,8 +1584,9 @@ def senf_nachtrag(text, senf, leistungen=None, gesehen=None, nur_pruef=False):
             if not key or key in gesehen or key in neu_keys or _schon_da(z, text_n, text):
                 continue
             neu_keys.add(key)
-            zeile = z if z.startswith("⚠") else f"{PRUEF}Senf {vor}{z}".replace("Senf Nebenbefund", "Senf – Nebenbefund")
-            je_pos.setdefault(ziel_pos(b.name), []).append(zeile)
+            zeile = z if z.startswith("⚠") else f"{PRUEF}Vorschlag {vor}{z}".replace("Vorschlag Nebenbefund",
+                                                                                     "Vorschlag – Nebenbefund")
+            je_pos.setdefault(ziel_pos(b.name), []).append(_senf.ohne_senf_wort(zeile))   # senf-rahmen-ohne-wort-n1
     einf = [(pos, z) for pos in sorted(je_pos) for z in je_pos[pos]]
     return einf, neu_keys
 

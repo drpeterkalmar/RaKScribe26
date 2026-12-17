@@ -40,7 +40,7 @@ tmp = tempfile.mkdtemp()
 
 def senf(nr, wort):
     return {"v": 1, "nr": nr, "status": "fertig", "zeit": "2026-12-04T08:00:00", "befund": "auffaellig",
-            "zeilen": [f"RH {int(nr[-3:])} · Knie re · TESTSENF {wort}"], "weitere_laufen": False}
+            "zeilen": [f"RH {int(nr[-3:])} · Knie re · TESTBEFUND {wort}"], "weitere_laufen": False}
 
 
 SENF = {NR1: senf(NR1, "eins"), NR2: senf(NR2, "zwei"), NR3: senf(NR3, "drei")}
@@ -134,7 +134,7 @@ def zeige(api, titel, text="Diktat vom Arzt.", hwnd=100, pid=7):
 
 
 def drin(api, wort):
-    return any(f"TESTSENF {wort}" in t for _, t in api.einfuege)
+    return any(f"TESTBEFUND {wort}" in t for _, t in api.einfuege)
 
 
 # 1. Wechsel bei offenem Diktat – Startwache (eigener Thread) erfasst den Startprozess zwischen zwei Takten
@@ -149,7 +149,7 @@ starter(w, api, uhr, 22, 15)                       # Arzt öffnet das nächste, 
 zeige(api, T2)                                     # SpeechMagic schaltet dasselbe Fenster um (Titelwechsel)
 takte(w, uhr, 8)
 check("1. Wechsel bei offenem Diktat: nächstes Diktat sofort erkannt (ohne Nachtrag), Senf zwei drin, nie eins doppelt",
-      drin(api, "zwei") and sum(drin_ for drin_ in [("TESTSENF eins" in t) for _, t in api.einfuege]) == 1
+      drin(api, "zwei") and sum(drin_ for drin_ in [("TESTBEFUND eins" in t) for _, t in api.einfuege]) == 1
       and any(NR2 in l and "erkannt" in l and "nachträglich" not in l for l in logs)
       and not any("unklar" in l for l in logs), logs)
 
@@ -239,7 +239,7 @@ takte(w, uhr, 8)
 zeige(api, T2)                                     # Wechsel, Startprozess verpasst
 takte(w, uhr, 30)
 check("5c. vergebener Startprozess (Diktat 1) nie für Diktat 2 → unklar, Senf eins nur einmal, zwei nie",
-      not drin(api, "zwei") and sum(("TESTSENF eins" in t) for _, t in api.einfuege) == 1
+      not drin(api, "zwei") and sum(("TESTBEFUND eins" in t) for _, t in api.einfuege) == 1
       and sum("Diktatnummer unklar" in l for l in logs) == 1, logs)
 check("… Diagnose: letzter Startprozess (rg) schon vergeben",
       any("Diktatnummer unklar" in l and "letzter Startprozess (rg)" in l and "schon vergeben" in l for l in logs), logs)

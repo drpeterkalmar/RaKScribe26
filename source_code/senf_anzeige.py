@@ -38,14 +38,30 @@ LAEUFT = "laeuft"
 FERTIG = "fertig"
 KEIN = "kein"               # Fehler, übersprungen oder nach 10 min immer noch nichts
 
-TEXT_LAEUFT = "Senf läuft…"
-TEXT_UNAUFFAELLIG = "Senf: unauffällig"
-TEXT_KEIN = "Senf: kein Ergebnis"
-TEXT_NICHT_BEURTEILBAR = "Senf: nicht beurteilbar"
+# senf-rahmen-ohne-wort-n1 (Peter 17.12.2026): das Wort „Senf“ nirgends mehr, wo Text in SpeechMagic/KaiScribe
+# übernommen werden kann (Befund, Senf-Feld, Hinweis-/Fußleiste, Prüfzeilen) – neutral „Vorschlag“
+TEXT_LAEUFT = "Vorschlag läuft…"
+TEXT_UNAUFFAELLIG = "Vorschlag: unauffällig"
+TEXT_KEIN = "Vorschlag: kein Ergebnis"
+TEXT_NICHT_BEURTEILBAR = "Vorschlag: nicht beurteilbar"
 TEXT_WEITERE = "(weitere Serie läuft…)"
 
 _AUS = ("", "aus", "0", "nein", "off", "-")
 _NR = re.compile(r"^[0-9]{8,14}$")
+_SENF_WORT = re.compile(r"senf(?!korn)", re.I)     # „senfkorngroß“ ist Befundsprache, kein Senf
+
+
+def ohne_senf_wort(t):
+    """senf-rahmen-ohne-wort-n1: sichtbarer Text ohne das Wort „Senf“ (auch in Texten der VM wie „(Senf zu HIPPO: …)“,
+    „⚠ Senf unauffällig – …“, „Vara: … (Senf: unauffällig)“, „im Senf nicht genannt“) → „Vorschlag“ (gleiches Geschlecht,
+    Groß-/Kleinschreibung bleibt). Nur für Text, den KaiScribe selbst erzeugt bzw. von der VM weiterreicht."""
+    if not t:
+        return t
+
+    def wort(m):
+        w = m.group(0)
+        return "VORSCHLAG" if w.isupper() else ("Vorschlag" if w[:1].isupper() else "vorschlag")
+    return _SENF_WORT.sub(wort, str(t))
 _X = re.compile(r"^([A-Za-z]:\\)(" + "|".join((_umzug.ALT, _umzug.NAME)) + r")(\\.*)$", re.I)
 
 
@@ -315,10 +331,10 @@ def modul_kuerzel(z, kuerzel):
 #   IB Lab / Rho:                      Sammelblock: JEDE Abgleich-Zeile (⚠ Prüfen, IB Lab, RBfracture, Rho, Vara, Senf zu …)
 #   Vergleich: Voraufnahme vor ca. 4,5 J   EINMAL ganz am Ende (VM opus_senf ≥ server_senf 1.12.0: „RH n · Vergleich: …“)
 #   ————Senf Ende————
-_ZUSATZ = re.compile(r"^(?:⚠|Hinweis\s*:|IB\s*Lab\b|RBfracture\b|Rho\s*:|Vara\s*:|\(Senf\b)", re.I)
+_ZUSATZ = re.compile(r"^(?:⚠|Hinweis\s*:|IB\s*Lab\b|RBfracture\b|Rho\s*:|Vara\s*:|\((?:Senf|Vorschlag)\b)", re.I)
 _VERGLEICH = re.compile(r"^\s*(?:RH\s*\d*\s*·\s*)?Vergleich\s*:", re.I)
 _RH_VORN = re.compile(r"^\s*RH\s*\d*\s*·\s*")
-SAMMEL_QUELLEN = (("IB Lab", re.compile(r"⚠|Hinweis|IB\s*Lab|RBfracture|HIPPO|KOALA|FROG|LAMA|SQUIRREL|PANDA|Senf zu", re.I)),
+SAMMEL_QUELLEN = (("IB Lab", re.compile(r"⚠|Hinweis|IB\s*Lab|RBfracture|HIPPO|KOALA|FROG|LAMA|SQUIRREL|PANDA|Senf zu|Vorschlag zu", re.I)),
                   ("Rho", re.compile(r"\bRho\b")), ("Vara", re.compile(r"\bVara\b")))
 SAMMEL_TITEL = re.compile(r"^(?:IB Lab|Rho|Vara|Zusätze)(?: / (?:IB Lab|Rho|Vara))*:$")
 
@@ -505,7 +521,7 @@ def mit_leerzeilen(teile, text_fn, status_fn, leer=True):
 def _feld_text(teile):
     """gliederung → Zeilen fürs Senf-Feld (ohne Marken): „LWS:“ / „LWS: unauffällig“ / Zeile wie in der Ablage,
     Leerzeile zwischen den Blöcken (senf-struktur-aufraeumen-n1)."""
-    return mit_leerzeilen(teile, lambda z: z, lambda n, w: f"{n}: {w}" if n else f"Senf: {w}")
+    return mit_leerzeilen(teile, lambda z: z, lambda n, w: f"{n}: {w}" if n else f"Vorschlag: {w}")
 
 
 # ── kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65 Becken + RH 115 Fuß, SM-Fenster kp) ──
@@ -661,7 +677,7 @@ def abgleich_klar(zeilen, d, ibl_texte=None):
             mod = m.group(1).lower()
             t = texte(mod)
             kurz = (zus_mod.get(mod) or [""])[0] or (t[-1] if t else "")
-            neu = f"⚠ Prüfen: Senf {m.group(2).strip()} – {m.group(1)} " + (_klein(kurz) if kurz else "auffällig")
+            neu = f"⚠ Prüfen: Vorschlag {m.group(2).strip()} – {m.group(1)} " + (_klein(kurz) if kurz else "auffällig")
             gewarnt.add(mod)
             if neu not in out:
                 out.append(neu)
@@ -696,7 +712,7 @@ def abgleich_klar(zeilen, d, ibl_texte=None):
         if je_gruppe:
             # Punkt 4: Originalsätze unverändert (kein „meldet geringer …“ mit falschem Kasus/kleinem Substantiv)
             saetze = " ".join(_satz_punkt(je_gruppe[g]) for g in sorted(je_gruppe))
-            w = f"⚠ Prüfen: {_MODUL_NAME[mod]} – {saetze} – im Senf nicht genannt"
+            w = f"⚠ Prüfen: {_MODUL_NAME[mod]} – {saetze} – im Vorschlag nicht genannt"
             if w not in out:
                 out.append(w)
     return out
@@ -729,7 +745,7 @@ def anzeige(d, leistungen=None):
     teile = gliederung(d, alle, leistungen, bef if bef in STATUS_WORT else None)
     if not basis and bef not in STATUS_WORT:
         # wie bisher: ohne Senf-Zeilen „Senf: auffällig“ bzw. „Senf: kein Ergebnis“, Abgleich-Zeilen dahinter
-        kopf = "Senf: auffällig" if bef == "auffaellig" else TEXT_KEIN
+        kopf = "Vorschlag: auffällig" if bef == "auffaellig" else TEXT_KEIN
         text = "\n".join([z for a, z in teile if a == "warnung"] + [kopf]
                          + [z for a, z in teile if a in ("zeile", "vergleich")])
     else:
@@ -738,7 +754,7 @@ def anzeige(d, leistungen=None):
     # nie eine Marke (eigenes, schreibgeschütztes Widget) – gleiche Gliederung, ohne Rahmen
     if d.get("weitere_laufen"):
         text += "\n" + TEXT_WEITERE
-    return FERTIG, text[:MAX_ZEICHEN]
+    return FERTIG, ohne_senf_wort(text)[:MAX_ZEICHEN]       # senf-rahmen-ohne-wort-n1: auch Texte der VM
 
 
 def _thread_starten(ziel):

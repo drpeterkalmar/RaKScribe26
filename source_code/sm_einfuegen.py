@@ -49,6 +49,9 @@ Rahmen „————Senf————“ … „————Senf Ende———�
 Aufgaben der Marke: Übernehmen löscht genau die zwei Rahmenzeilen, Warnung beim Schließen, Wiedererkennen; später
 nachkommende Senf-Zeilen kommen VOR die Endzeile (Win32.einfuegen_vor), nie ein zweiter Rahmen. „[SENF]“ (Altformat)
 wird weiter erkannt und übernommen.
+senf-rahmen-ohne-wort-n1 (Peter 17.12.2026, „die Bindestriche reichen“): Rahmen ohne Wort – Anfang „————————————“,
+Ende „——— ——— ———“ (minus: „------------“ / „--- --- ---“), nur als exakte ganze Zeile erkannt; kein „Senf“ mehr im
+eingefügten Text (senf_anzeige.ohne_senf_wort, auch für Texte der VM). Alte Rahmen mit Wort weiter erkannt/übernommen.
 sm-waechter-nicht-eingefuegt-n1 (01.12.2026): „NICHT eingefügt (nicht im Text)“ bei ruhigem Feld war zufällig je
 Versuch (Inhalt egal, derselbe Text klappte 2–10 s später) → Win32.einfuegen wartet auf eine freie Zwischenablage,
 prüft die Wirkung am Fenstertext und schickt WM_PASTE bis zu 4× (Grund im Log: belegt von <exe> / schreibgeschützt /
@@ -145,14 +148,27 @@ SENF_NICHT_BEURTEILBAR = "[SENF] nicht beurteilbar"
 # Senf und dann so etwas wie ‚——-Senf ende——‘“): EIN Rahmen je Diktat statt „[SENF] “ vor jeder Zeile. Die Rahmenzeilen
 # übernehmen alle Aufgaben der Marke (Übernehmen entfernt genau sie, Warnung beim Schließen/Vidieren, Wiedererkennen).
 # Rückfall „minus“ (config SM_SENF_RAHMEN), falls der Gedankenstrich in SpeechMagic/CAS verstümmelt ankommt.
-RAHMEN_ARTEN = {"strich": ("————Senf————", "————Senf Ende————"),
-                "minus": ("----- Senf -----", "----- Senf Ende -----")}
+# senf-rahmen-ohne-wort-n1 (Peter 17.12.2026: „Bitte zukünftig im Befund das Wort Senf nicht mehr verwenden, die
+# Bindestriche reichen.“): Anfang und Ende nur noch Strichzeilen ohne Wort – Anfang durchgezogen (12 Striche), Ende
+# gestrichelt (3 × 3 Striche). Keine der Zeilen steckt in der anderen (Suche im Fenster/in der Datenbank eindeutig).
+# Erkannt wird nur die EXAKTE Zeile (ist_rahmen, hat_senf, marken_entfernen/einfuegen_vor mit Zeilengrenze) – ein
+# gewöhnlicher Gedanken- oder Bindestrich im Befund zählt nie. Der Nachtrag-Block beginnt mit derselben Anfangszeile.
+RAHMEN_ARTEN = {"strich": ("—" * 12, "——— ——— ———"),
+                "minus": ("-" * 12, "--- --- ---")}
 RAHMEN_STANDARD = "strich"
 # kaiscribe-sm-becken-n1 Nachtrag 3 (Peter 15.12.2026, RH 164): passt ein später Nachtrag (v2) nicht mehr in den ersten
 # Rahmen (Text weicht ab / Rahmen weg), kommt er als eigener Block ans Ende – nie still verworfen
-RAHMEN_NACHTRAG = {"strich": "————Senf (Nachtrag)————", "minus": "----- Senf (Nachtrag) -----"}
-RAHMEN_ZEILEN = tuple(z for paar in RAHMEN_ARTEN.values() for z in paar) + tuple(RAHMEN_NACHTRAG.values())
-RAHMEN_ENDEN = tuple(paar[1] for paar in RAHMEN_ARTEN.values())
+RAHMEN_NACHTRAG = {art: paar[0] for art, paar in RAHMEN_ARTEN.items()}
+# Altformat (KaiScribe 3.33.7 – 3.35.39) mit dem Wort: in offenen/alten Diktaten weiter erkennen, übernehmen, warnen
+RAHMEN_ALT = {"strich": ("————Senf————", "————Senf Ende————"),
+              "minus": ("----- Senf -----", "----- Senf Ende -----")}
+RAHMEN_NACHTRAG_ALT = {"strich": "————Senf (Nachtrag)————", "minus": "----- Senf (Nachtrag) -----"}
+RAHMEN_ZEILEN = tuple(dict.fromkeys(tuple(z for paar in RAHMEN_ARTEN.values() for z in paar)
+                                    + tuple(RAHMEN_NACHTRAG.values())
+                                    + tuple(z for paar in RAHMEN_ALT.values() for z in paar)
+                                    + tuple(RAHMEN_NACHTRAG_ALT.values())))
+RAHMEN_ENDEN = tuple(paar[1] for paar in RAHMEN_ARTEN.values()) + tuple(paar[1] for paar in RAHMEN_ALT.values())
+RAHMEN_NUR_STRICH = tuple(z for z in RAHMEN_ZEILEN if not re.search(r"\w", z))   # neue Zeilen: nur ganze Zeile zählt
 TAKT_S = 0.5
 STARTWACHE_S = 0.05        # live 21.11.: der Startprozess beim residenten CASSpeechMagic lebt < 0,5 s → nur die
                            # Prozessliste (Toolhelp) alle 50 ms, Befehlszeile nur für NEUE CASSpeechMagic-PIDs
@@ -283,12 +299,12 @@ SM_FREIGABE_DATEI = "speechmagic_einfuegen_an.txt"
 SM_AUS_DATEI = "speechmagic_einfuegen_aus.txt"
 SCHALTER_ORDNER_STANDARD = "X:\\" + _umzug.NAME + "\\Bruecke"
 MERKER_X_STANDARD = "X:\\" + _umzug.NAME + "\\Daten\\speechmagic"
-WARNUNG = ("Im SpeechMagic-Diktat {nr} stand beim Schließen noch der Senf-Rahmen („Senf … Senf Ende“).\n"
-           "Bitte vor dem Vidieren übernehmen (Strg+Alt+S, Rahmen löschen) oder den Senf streichen –\n"
+WARNUNG = ("Im SpeechMagic-Diktat {nr} stand beim Schließen noch der Vorschlags-Rahmen (Strichzeilen).\n"
+           "Bitte vor dem Vidieren übernehmen (Strg+Alt+S, Rahmen löschen) oder den Vorschlag streichen –\n"
            "der Brief wird von KaiScribe nicht geändert.")
 
-WARNUNG_NACHTRAG = ("Im SpeechMagic-Diktat {nr} kam ein auffälliger Senf-Nachtrag, der nicht eingefügt werden konnte:\n"
-                    "{warn}\n\nBitte im KaiScribe-Senf-Feld bzw. im PACS prüfen.")
+WARNUNG_NACHTRAG = ("Im SpeechMagic-Diktat {nr} kam ein auffälliger Nachtrag zum Vorschlag, der nicht eingefügt werden "
+                    "konnte:\n{warn}\n\nBitte im Vorschlag-Feld von KaiScribe bzw. im PACS prüfen.")
 _NR = re.compile(r"^\d{11}$")
 _MESS = re.compile(r"^\s*(?:MESSUNG|ZIEL|JSON)\b|^\s*[{\[]", re.I)
 _TITEL = re.compile(r"^\s*casonline\s+diktat\b", re.I)
@@ -462,7 +478,8 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
                                                                ibl_module=sorted(ibl_module or ()) if ibl_an else None)),
                                lambda r: inhalt[r], lambda n, w: f"{n}: {w}" if n else w, leer=False)
     start, ende = rahmen(rahmen_art)                  # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile
-    return "fertig", [start] + out + [ende]
+    # senf-rahmen-ohne-wort-n1: kein „Senf“ im Befund – auch nicht in Texten der VM („(Senf zu …)“, „im Senf nicht genannt“)
+    return "fertig", [start] + [_senf.ohne_senf_wort(z) for z in out] + [ende]
 
 
 SENF_ALT_MAX = 6          # Altformat (Blöcke ohne Ergebniszeile): höchstens so viele Senf-Zeilen gesamt, wie bisher
@@ -631,12 +648,12 @@ def nachtrag_warnung(nach, befund_vorher, d):
         m = _VARA.search(str(z or ""))
         if m and int(m.group(2)) >= VARA_AUFFAELLIG:
             return f"⚠ Vara {m.group(1).strip()} {int(m.group(2))}/100" + (f" {m.group(3)}" if m.group(3) else "") \
-                + " – Senf-Nachtrag"
+                + " – Nachtrag"
     bef = str((d or {}).get("befund") or "").strip().lower() if isinstance(d, dict) else ""
     if bef == "auffaellig" and befund_vorher in ("unauffaellig", "nicht_beurteilbar"):
         erste = next((" ".join(str(z).split()) for z in nach if str(z).strip() and not str(z).startswith("⚠")
                       and not (ist_titel(z) and str(z).rstrip().endswith(":"))), "")
-        return "⚠ Senf-Nachtrag: jetzt auffällig" + (f" – {senf_kuerzen(erste, 140)}" if erste else "")
+        return "⚠ Nachtrag: jetzt auffällig" + (f" – {_senf.ohne_senf_wort(senf_kuerzen(erste, 140))}" if erste else "")
     return None
 
 
@@ -765,6 +782,7 @@ def neue_zeilen(zeilen, text):
     steht „Gelenkerguss“ statt „[SENF] Gelenkerguss“ – nie noch einmal)."""
     da = _zeilen_im_text(text)
     da |= {" ".join(ohne_marken(z).split()) for z in da}
+    da |= {_senf.ohne_senf_wort(z) for z in da}       # senf-rahmen-ohne-wort-n1: Zeile aus der Fassung mit „Senf“ = da
 
     def neu(z):
         return not ist_rahmen(z) and " ".join(z.split()) not in da and " ".join(ohne_marken(z).split()) not in da
@@ -791,14 +809,42 @@ def block(zeilen, text_vorher):
 
 
 def hat_senf(text):
-    """Steht noch ein Senf-Rahmen (Start oder Ende, jede Art) oder eine alte „[SENF“-Marke im Text?"""
+    """Steht noch ein Rahmen (Start oder Ende, jede Art) oder eine alte „[SENF“-Marke im Text? Strich-Rahmen
+    (senf-rahmen-ohne-wort-n1) nur als ganze Zeile – ein gewöhnlicher Strich bzw. eine längere/kürzere Strichzeile nie."""
     t = str(text or "")
-    return MARKE in t or any(r in t for r in RAHMEN_ZEILEN)
+    if MARKE in t or any(r in t for r in RAHMEN_ZEILEN if r not in RAHMEN_NUR_STRICH):
+        return True
+    return any(z in RAHMEN_NUR_STRICH for z in _zeilen_im_text(t))
 
 
-_RAHMEN_ODER = "|".join(re.escape(r) for r in RAHMEN_ZEILEN)
+_RAHMEN_ODER = "|".join(re.escape(r) for r in sorted(RAHMEN_ZEILEN, key=len, reverse=True))
 _RAHMEN_MIT_UMBRUCH = re.compile(r"(?m)^[ \t]*(?:" + _RAHMEN_ODER + r")[ \t]*(?:\r\n|\r|\n)")
-_RAHMEN_AM_ENDE = re.compile(r"(?:\r\n|\r|\n)?[ \t]*(?:" + _RAHMEN_ODER + r")[ \t]*$")
+_RAHMEN_AM_ENDE = re.compile(r"(?:\r\n|\r|\n|\A)[ \t]*(?:" + _RAHMEN_ODER + r")[ \t]*$")
+
+
+def an_zeilengrenze(rt, i, mk):
+    """Treffer der Marke mk an Stelle i in rt – zählt er? Strich-Rahmenzeilen nur als ganze Zeile (davor Zeilenanfang,
+    danach Zeilenende/Textende, Leerzeichen/Tab erlaubt), damit „——————————“ nie aus einer längeren Strichzeile oder
+    einem Text mit Strichen herausgeschnitten wird. Alte Marken (mit Wort) wie bisher überall."""
+    kern = str(mk).strip("\r\n")
+    if kern not in RAHMEN_NUR_STRICH:
+        return True
+    j = i + str(mk).index(kern)
+    a = j
+    while a > 0 and rt[a - 1] in " \t":
+        a -= 1
+    e = j + len(kern)
+    while e < len(rt) and rt[e] in " \t":
+        e += 1
+    return (a == 0 or rt[a - 1] in "\r\n") and (e == len(rt) or rt[e] in "\r\n")
+
+
+def zeile_suchen(rt, zeile):
+    """Letzte Stelle von zeile in rt (wie rfind), Strich-Rahmenzeilen nur als ganze Zeile; -1 = nicht da."""
+    i = rt.rfind(zeile)
+    while i >= 0 and not an_zeilengrenze(rt, i, zeile):
+        i = rt.rfind(zeile, 0, i + len(zeile) - 1) if i > 0 else -1
+    return i
 
 
 def ohne_marken(text):
@@ -812,11 +858,12 @@ def uebernehmen_marken():
     """Was „Übernehmen“ im Fenster löscht (api.marken_entfernen, erste passende gewinnt): Startzeile mit dem Umbruch
     danach, Endzeile mit dem Umbruch davor, sonst die Zeile allein; dazu die alten Marken."""
     out = []
-    for art, (start, ende) in RAHMEN_ARTEN.items():
-        out += [start + "\r\n", start + "\r", start + "\n", "\r\n" + ende, "\r" + ende, "\n" + ende]
-        n = RAHMEN_NACHTRAG[art]
-        out += [n + "\r\n", n + "\r", n + "\n"]
-    return tuple(out) + RAHMEN_ZEILEN + (SENF_FOLGE, MARKE_KURZ)
+    for arten, nachtraege in ((RAHMEN_ARTEN, RAHMEN_NACHTRAG), (RAHMEN_ALT, RAHMEN_NACHTRAG_ALT)):
+        for art, (start, ende) in arten.items():
+            out += [start + "\r\n", start + "\r", start + "\n", "\r\n" + ende, "\r" + ende, "\n" + ende]
+            n = nachtraege[art]
+            out += [n + "\r\n", n + "\r", n + "\n"]
+    return tuple(dict.fromkeys(out)) + RAHMEN_ZEILEN + (SENF_FOLGE, MARKE_KURZ)
 
 
 def kuerzel_liste(roh, standard=SM_STANDARD):
@@ -1087,7 +1134,7 @@ def _in_folge(a, b):
 
 
 _FLOSKEL = re.compile(r"^(?:[^:]{0,60}:|(?:[^:]{0,60}:\s*)?(?:unauffällig|nicht beurteilbar|ohne besonderheiten|auffällig|"
-                      r"kein ergebnis)\.?|senf\b.*|vergleich\s*:.*|\(weitere serie läuft…?\))$", re.I)
+                      r"kein ergebnis)\.?|senf\b.*|vorschlag\b.*|vergleich\s*:.*|\(weitere serie läuft…?\))$", re.I)
 
 
 def folge_floskel(z):
@@ -3044,7 +3091,7 @@ class Win32:
             for cr in (True, False):
                 norm = (lambda t: t.replace("\r\n", "\r")) if cr else (lambda t: t)
                 rt = norm(alt_text)
-                i = rt.rfind(zeile)
+                i = zeile_suchen(rt, zeile)
                 if i < 0:
                     return False, "Rahmen-Ende nicht gefunden"
                 pos = max(rt.rfind("\r", 0, i), rt.rfind("\n", 0, i)) + 1
@@ -3092,7 +3139,7 @@ class Win32:
             i = 0
             while i < len(rt):
                 for mk in marken:
-                    if rt.startswith(mk, i):
+                    if rt.startswith(mk, i) and an_zeilengrenze(rt, i, mk):
                         stellen.append((i, len(mk)))
                         i += len(mk)
                         break

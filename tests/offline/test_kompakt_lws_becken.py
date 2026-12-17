@@ -85,9 +85,9 @@ check("B: Becken = Becken-Normaltext + Normal-Ergebnis, keine Senf-/LWS-Sätze, 
 check("B: kein Senf-Satz irgendwo im Befund/Ergebnis", "Instabilitätszeichen" not in t and "30 Monaten" not in t, t)
 check("C: keine „Senf ohne Ergebnis“-Zeile, überhaupt keine Prüfzeile (Senf unauffällig)", K.pruefzeilen(t) == [], t)
 check("B: Senf-Text steht in der Hinweisleiste, je Untersuchung getrennt (LWS-Satz bei LWS, Becken-Satz bei Becken)",
-      len(v.senf_hinweise) == 2 and v.senf_hinweise[0].startswith("Senf Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen")
+      len(v.senf_hinweise) == 2 and v.senf_hinweise[0].startswith("Vorschlag Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen")
       and "Inklination" in v.senf_hinweise[0] and "Becken" not in v.senf_hinweise[0].split(":", 1)[1]
-      and v.senf_hinweise[1].startswith("Senf Röntgen des Beckens") and "Beckenschiefstand" in v.senf_hinweise[1]
+      and v.senf_hinweise[1].startswith("Vorschlag Röntgen des Beckens") and "Beckenschiefstand" in v.senf_hinweise[1]
       and "nur visuell" not in v.senf_hinweise[1], v.senf_hinweise)   # senf-vorschlag-wie-sm-n1: Metasatz-Klammer weg
 check("Herkunft = nur Gerüst (Log „Gerüst N“ ohne „Senf“)", K.herkunft_text(v).startswith("Gerüst")
       and "Senf" not in K.herkunft_text(v), K.herkunft_text(v))

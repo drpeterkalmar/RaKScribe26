@@ -46,7 +46,7 @@ def senf(nr, wort):
     """Senf mit drei Inhaltszeilen (patientenbezogen) + Abgleich-Zeile (Baustein, bei vielen Patienten gleich)."""
     k = f"RH {int(nr[-3:])} · Knie re · "
     return {"v": 1, "nr": nr, "status": "fertig", "zeit": "2026-12-15T08:00:00", "befund": "auffaellig",
-            "zeilen": [k + f"TESTSENF {wort} Gelenkspalt medial auf drei Millimeter verschmälert",
+            "zeilen": [k + f"TESTBEFUND {wort} Gelenkspalt medial auf drei Millimeter verschmälert",
                        k + f"Retropatellar {wort} osteophytäre Ausziehungen am oberen Patellapol",
                        k + f"Ergebnis: Gonarthrose {wort} medial betont Kellgren zwei",
                        "IB Lab: KOALA Kellgren-Lawrence Grad 2 rechts"],
@@ -150,7 +150,7 @@ def wechsel(api, alt, neu_h, titel=T1, text=None, pid=7):
 
 
 def n_senf(api, wort):
-    return sum(f"TESTSENF {wort}" in t for _, t in api.einfuege)
+    return sum(f"TESTBEFUND {wort}" in t for _, t in api.einfuege)
 
 
 def diktat1(w, api, uhr, text=TEXT1):
@@ -169,7 +169,7 @@ def fortsetzung(logs, nr=NR1, wie=""):
 
 
 def ohne_befundtext(logs):
-    return not any(g in l for l in logs for g in GEHEIM if "TESTSENF" not in l)
+    return not any(g in l for l in logs for g in GEHEIM if "TESTBEFUND" not in l)
 
 
 def ohne_rahmen(text):
@@ -216,7 +216,7 @@ GEHEIM = ("Gelenkspalt", "Retropatellar", "Gonarthrose", "Patellapol", "Millimet
 
 
 def ohne_befundtext(logs):
-    return not any(g in l for l in logs for g in GEHEIM if "TESTSENF" not in l)
+    return not any(g in l for l in logs for g in GEHEIM if "TESTBEFUND" not in l)
 
 
 def kp_uebernimmt(w, api, uhr, start_text=""):
@@ -260,7 +260,7 @@ w, api, uhr, logs, warn, box = neu()
 alt = kp_uebernimmt(w, api, uhr)
 m0 = M.folge_mass(alt, alt, w.sitzungen[100].eigene | w.sitzungen[100].senf_bekannt)
 check("B0. Ausgangslage: Senf eingefügt und übernommen, ohne KaiScribe-Zeilen 0 Zeichen, kein Rahmen",
-      sum("TESTSENF eins" in t for _, t in api.einfuege) == 1 and m0["alt_eigen"] == 0 and not M.hat_senf(alt)
+      sum("TESTBEFUND eins" in t for _, t in api.einfuege) == 1 and m0["alt_eigen"] == 0 and not M.hat_senf(alt)
       and m0["eigene_alt"] == 3, (m0, alt))
 # RH048: neu = Anfangsstück von alt (letzte Zeile[n] noch nicht geladen)
 zs = [z for z in zeilen(alt)]
@@ -271,13 +271,13 @@ check("B1. RH048 nachgebaut: neu = Anfangsstück von alt (2 von 3 eigenen Zeilen
       fortsetzung(logs, wie="eigene Zeilen 2 von 3 wieder da") and zahl(logs, "Diktatnummer unklar") == 0, logs)
 takte(w, uhr, 40)
 check("… nichts nachgefüllt, kein Senf doppelt, keine Warnung",
-      sum("TESTSENF eins" in t for _, t in api.einfuege) == 1 and warn == [], (api.einfuege, warn))
+      sum("TESTBEFUND eins" in t for _, t in api.einfuege) == 1 and warn == [], (api.einfuege, warn))
 
 w, api, uhr, logs, warn, box = neu()
 alt = kp_uebernimmt(w, api, uhr)
 zs = zeilen(alt)
-mit_rahmen = alt + "\n" + M.rahmen()[0] + "\nNachzügler TESTSENF eins\n" + M.rahmen()[1]
-w.sitzungen[100].eigene |= {M.rahmen()[0], "Nachzügler TESTSENF eins", M.rahmen()[1]}
+mit_rahmen = alt + "\n" + M.rahmen()[0] + "\nNachzügler TESTBEFUND eins\n" + M.rahmen()[1]
+w.sitzungen[100].eigene |= {M.rahmen()[0], "Nachzügler TESTBEFUND eins", M.rahmen()[1]}
 api.texte["E100"] = mit_rahmen
 takte(w, uhr, 6)
 wechsel(api, 100, 101, text=alt)
@@ -288,7 +288,7 @@ check("B2. RH048 mit Rahmen alt ja / neu nein (Nachzügler nicht gespeichert) �
 w, api, uhr, logs, warn, box = neu()
 alt = kp_uebernimmt(w, api, uhr)
 zs = zeilen(alt)
-inhalt = [z for z in zs if "TESTSENF" in z or "Retropatellar" in z]
+inhalt = [z for z in zs if "TESTBEFUND" in z or "Retropatellar" in z]
 rest = [z for z in zs if z not in inhalt]
 neu_t = "\n".join([inhalt[1], inhalt[0].replace("drei Millimeter", "3 mm")] + rest
                    + ["Zusätzlich kleiner Erguss im Recessus suprapatellaris, Meniskus intakt."])
@@ -312,7 +312,7 @@ def fremd_text(alt):
     """Fremder Patient, gleiche Titel/Floskeln/IB-Lab-Zeile, andere Inhaltszeilen."""
     aus = []
     for z in zeilen(alt):
-        if "TESTSENF" in z:
+        if "TESTBEFUND" in z:
             aus.append("Knorpelglatze lateral, subchondrale Zyste im Tibiaplateau zwei Zentimeter")
         elif "Retropatellar" in z:
             aus.append("Patella alta, Sulcuswinkel abgeflacht ohne Luxationszeichen links")

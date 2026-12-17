@@ -229,7 +229,7 @@ NR = "20261209030"
 CMD = r'"C:\casmed\SpeechExec4\CASSpeechMagic.exe" -p 451898 -d 20261209 -n 30 -u kp -h wnd_x -a i'
 TITEL = "CASOnline Diktat - Testpatient *** User: kp"
 SENF = {"v": 1, "nr": NR, "status": "fertig", "zeit": "2026-12-09T08:47:31", "befund": "auffaellig",
-        "zeilen": ["RH 30 · Knie re · TESTSENF Gelenkerguss"], "weitere_laufen": False}
+        "zeilen": ["RH 30 · Knie re · TESTBEFUND Gelenkerguss"], "weitere_laufen": False}
 R0, R1 = M.rahmen()
 
 
@@ -356,7 +356,7 @@ oeffnen(api, uhr, hwnd=101, pid=8)        # Peter öffnet das Diktat wieder
 takte(w2, uhr, 14)
 txt = api.texte["E101"]
 check("… nächstes Öffnen: Senf fehlt im Text → eingefügt, genau einmal",
-      txt.count("TESTSENF Gelenkerguss") == 1 and api.pastes == 1, (txt, logs2))
+      txt.count("TESTBEFUND Gelenkerguss") == 1 and api.pastes == 1, (txt, logs2))
 check("… Log nennt „Einfügen beim letzten Mal ohne Abschluss“",
       any("ohne Abschluss" in l and "erkannt" in l for l in logs2), logs2[:3])
 m = json.load(open(os.path.join(mo, f"{NR}.json"), encoding="utf-8"))
@@ -366,7 +366,7 @@ takte(w2, uhr, 2)
 oeffnen(api, uhr, hwnd=102, pid=9, text=txt)
 takte(w2, uhr, 14)
 check("… noch einmal öffnen → nichts mehr eingefügt (nie doppelt)", api.pastes == 1
-      and api.texte["E102"].count("TESTSENF") == 1, api.texte["E102"])
+      and api.texte["E102"].count("TESTBEFUND") == 1, api.texte["E102"])
 
 # 4b. Absturz NACH dem WM_PASTE (Senf-Rahmen steht schon drin) → beim nächsten Öffnen nur gemerkt
 uhr = Uhr()
@@ -383,7 +383,7 @@ api.art = "ok"
 api.wins = []
 w2, logs2, _ = neu(api, mo)
 takte(w2, uhr, 1)
-schon = "Diktat vom Arzt.\r\n" + R0 + "\r\nRH 30 · Knie re · TESTSENF Gelenkerguss (vom Arzt gekürzt)\r\n" + R1
+schon = "Diktat vom Arzt.\r\n" + R0 + "\r\nRH 30 · Knie re · TESTBEFUND Gelenkerguss (vom Arzt gekürzt)\r\n" + R1
 oeffnen(api, uhr, hwnd=101, pid=8, text=schon)
 takte(w2, uhr, 14)
 check("Absturz nach dem Einfügen (Rahmen steht drin) → nächstes Öffnen fügt nichts ein (nie doppelt)",

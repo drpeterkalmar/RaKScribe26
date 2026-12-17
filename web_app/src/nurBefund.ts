@@ -76,7 +76,7 @@ export function leistenText(ereignis: string, o: { saetze: number; titelAmCursor
     case 'nicht_durchgefuehrt': return o.titelAmCursor ? `${o.titelAmCursor} nicht durchgeführt.` : null;
     case 'seite_wechseln': return 'Seite wechseln.';
     case 'rueckgaengig': return 'Rückgängig.';
-    case 'senf_alle': return 'Senf übernehmen.';                          // Teil B §8 (ohne ⚠/Trauma/Tumor)
+    case 'senf_alle': return 'Vorschlag übernehmen.';   // senf-rahmen-ohne-wort-n1                          // Teil B §8 (ohne ⚠/Trauma/Tumor)
     case 'unveraendert': return 'Unverändert zur Voruntersuchung.';       // Teil B §9
     default: return null;
   }
@@ -160,7 +160,7 @@ export function markeAus(text: string, von: number, bis: number): { alt: string;
 }
 
 /** Teil B §8: Senf-Punkt-Knöpfe = derselbe Sprachbefehl („Senf 2 übernehmen.“ / „Senf 2 falsch.“). */
-export const senfText = (nr: number, art: 'uebernehmen' | 'falsch'): string => `Senf ${nr} ${art === 'falsch' ? 'falsch' : 'übernehmen'}.`;
+export const senfText = (nr: number, art: 'uebernehmen' | 'falsch'): string => `Vorschlag ${nr} ${art === 'falsch' ? 'falsch' : 'übernehmen'}.`;
 
 /** Gruppen je Untersuchung für die Anzeige (Nummern laufen über alle Untersuchungen). */
 export function senfGruppen(p: SenfPunkt[] | undefined): { untersuchung: string; punkte: SenfPunkt[] }[] {
@@ -180,7 +180,7 @@ export const senfZeile = (x: SenfPunkt): string => (x.befund || '') + (x.ergebni
 export function sttPhrasen<T extends { medical: string[]; chirp: string[] }>(basis: T, hinweise: string[] | undefined, nb: boolean): T {
   if (!nb) return basis;
   const h = (hinweise || []).filter(w => w && !basis.chirp.includes(w));
-  const befehle = ['Senf übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
+  const befehle = ['Vorschlag übernehmen', 'Vorschlag falsch', 'Senf übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
   return { ...basis, medical: [...basis.medical, ...h, ...befehle], chirp: [...basis.chirp, ...h.slice(0, 20), ...befehle] };
 }
 

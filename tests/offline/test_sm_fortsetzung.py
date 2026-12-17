@@ -44,7 +44,7 @@ tmp = tempfile.mkdtemp()
 
 def senf(nr, wort):
     return {"v": 1, "nr": nr, "status": "fertig", "zeit": "2026-12-10T08:00:00", "befund": "auffaellig",
-            "zeilen": [f"RH {int(nr[-3:])} · Knie re · TESTSENF {wort} Gonarthrose medial betont"],
+            "zeilen": [f"RH {int(nr[-3:])} · Knie re · TESTBEFUND {wort} Gonarthrose medial betont"],
             "weitere_laufen": False}
 
 
@@ -143,7 +143,7 @@ def wechsel(api, alt, neu_h, titel=T1, text=None, pid=7):
 
 
 def n_senf(api, wort):
-    return sum(f"TESTSENF {wort}" in t for _, t in api.einfuege)
+    return sum(f"TESTBEFUND {wort}" in t for _, t in api.einfuege)
 
 
 def diktat1(w, api, uhr, text=TEXT1):

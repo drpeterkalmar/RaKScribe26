@@ -30,7 +30,7 @@ NR = "20261203030"
 CMD = r'"C:\casmed\SpeechExec4\CASSpeechMagic.exe" -p 451898 -d 20261203 -n 30 -u kp -h wnd_x -a i'
 TITEL = "CASOnline Diktat - Testpatient *** User: kp"
 SENF = {"v": 1, "nr": NR, "status": "fertig", "zeit": "2026-12-03T09:19:06", "befund": "auffaellig",
-        "zeilen": ["RH 30 · Knie re · TESTSENF Gelenkerguss"], "weitere_laufen": False}
+        "zeilen": ["RH 30 · Knie re · TESTBEFUND Gelenkerguss"], "weitere_laufen": False}
 R0, R1 = M.rahmen()
 tmp = tempfile.mkdtemp()
 
@@ -170,7 +170,7 @@ api.tor.set()
 time.sleep(0.05)
 takte(w, uhr, 20, 1.0)
 t = api.texte["E100"]
-check("… Aufruf zurück → nächste Pause fügt genau einmal ein", api.aufrufe == 2 and t.count("TESTSENF Gelenkerguss") == 1
+check("… Aufruf zurück → nächste Pause fügt genau einmal ein", api.aufrufe == 2 and t.count("TESTBEFUND Gelenkerguss") == 1
       and any("abgebrochenes Einfügen ist zurück" in l for l in logs), (api.aufrufe, t, logs[-5:]))
 check("… Merker „senf“ jetzt gesetzt", "senf" in w.merker.lesen(NR)["eingefuegt"])
 
@@ -186,7 +186,7 @@ api.tor.set()
 time.sleep(0.05)
 takte(w, uhr, 40, 1.0)
 check("… Kontrolle „steht drin“, kein zweites Einfügen", api.pastes == 1
-      and api.texte["E100"].count("TESTSENF Gelenkerguss") == 1 and any("Kontrolle nach 3 s – steht drin" in l for l in logs),
+      and api.texte["E100"].count("TESTBEFUND Gelenkerguss") == 1 and any("Kontrolle nach 3 s – steht drin" in l for l in logs),
       (api.pastes, logs[-3:]))
 
 # ── 4. Neustart mit Übergabe: Nachfolger bedient das offene Diktat weiter, genau einmal ──
@@ -207,7 +207,7 @@ w2, api2, uhr, logs2, starts2, _ = neu(api=api2, uebergabe=ueb, merker_ordner=mo
 takte(w2, uhr, 20, 0.5)
 t = api2.texte["E100"]
 check("Nachfolger: Diktat „vom Vorgänger übernommen“, Senf genau einmal eingefügt",
-      any("vom Vorgänger übernommen" in l for l in logs2) and t.count("TESTSENF Gelenkerguss") == 1
+      any("vom Vorgänger übernommen" in l for l in logs2) and t.count("TESTBEFUND Gelenkerguss") == 1
       and t.count(R0) == 1 and api2.pastes == 1, (t, logs2))
 takte(w2, uhr, 60, 1.0)
 check("… weitere Takte: nichts doppelt", api2.pastes == 1)
@@ -400,7 +400,7 @@ takte(w, uhr, 20, 1.0)
 check("… Wiederöffnen, Senf läuft noch → „(läuft noch) – warte“", any("Senf noch nicht fertig (läuft noch)" in l for l in logs))
 box["d"] = SENF
 takte(w, uhr, 30, 1.0)
-check("… Senf fertig, Diktat noch offen → eingefügt, genau einmal", api.texte["E101"].count("TESTSENF Gelenkerguss") == 1,
+check("… Senf fertig, Diktat noch offen → eingefügt, genau einmal", api.texte["E101"].count("TESTBEFUND Gelenkerguss") == 1,
       api.texte["E101"])
 # Senf fertig, aber keine Pause bis zum Schließen
 w, api, uhr, logs, starts, box = neu()

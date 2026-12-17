@@ -46,7 +46,7 @@ tmp = tempfile.mkdtemp()
 
 def senf(nr, wort):
     return {"v": 1, "nr": nr, "status": "fertig", "zeit": "2026-12-14T08:00:00", "befund": "auffaellig",
-            "zeilen": [f"RH {int(nr[-3:])} · Knie re · TESTSENF {wort} Gonarthrose medial betont"],
+            "zeilen": [f"RH {int(nr[-3:])} · Knie re · TESTBEFUND {wort} Gonarthrose medial betont"],
             "weitere_laufen": False}
 
 
@@ -147,7 +147,7 @@ def wechsel(api, alt, neu_h, titel=T1, text=None, pid=7):
 
 
 def n_senf(api, wort):
-    return sum(f"TESTSENF {wort}" in t for _, t in api.einfuege)
+    return sum(f"TESTBEFUND {wort}" in t for _, t in api.einfuege)
 
 
 def diktat1(w, api, uhr, text=TEXT1):
@@ -166,7 +166,7 @@ def fortsetzung(logs, nr=NR1, wie=""):
 
 
 def ohne_befundtext(logs):
-    return not any(g in l for l in logs for g in GEHEIM if "TESTSENF" not in l)
+    return not any(g in l for l in logs for g in GEHEIM if "TESTBEFUND" not in l)
 
 
 def ohne_rahmen(text):
@@ -176,11 +176,11 @@ def ohne_rahmen(text):
 
 # ── A. Bausteine ──
 rahmen = M.rahmen()
-mit = TEXT1 + "\n" + rahmen[0] + "\nRH 61 · Knie re · TESTSENF eins Gonarthrose medial betont\n" + rahmen[1] + "\n"
+mit = TEXT1 + "\n" + rahmen[0] + "\nRH 61 · Knie re · TESTBEFUND eins Gonarthrose medial betont\n" + rahmen[1] + "\n"
 check("A1. folge_eigen: Rahmen samt Inhalt weg, Leerraum flach", M.folge_eigen(mit) == " ".join(TEXT1.split()),
       M.folge_eigen(mit))
 check("A2. folge_eigen: eingefügte Zeile ohne Rahmen (übernommen) und alte „[SENF] “-Marke weg",
-      M.folge_eigen(TEXT1 + "\n[SENF] RH 61 · Knie re · TESTSENF eins", {"[SENF] RH 61 · Knie re · TESTSENF eins"})
+      M.folge_eigen(TEXT1 + "\n[SENF] RH 61 · Knie re · TESTBEFUND eins", {"[SENF] RH 61 · Knie re · TESTBEFUND eins"})
       == " ".join(TEXT1.split()))
 m = M.folge_mass(mit, TEXT1.replace("\n", "\r\n\r\n"))
 check("A3. folge_mass: Senf weg, Umbrüche anders → ohne KaiScribe-Zeilen ganz drin, 100 % in Reihenfolge, Rahmen alt ja/neu nein",
@@ -214,7 +214,7 @@ check("B2. Senf-Rahmen weg (Einfügen nicht gespeichert) → Fortsetzung „Text
       fortsetzung(logs, wie="Text ohne KaiScribe-Zeilen wieder da") and zahl(logs, "Diktatnummer unklar") == 0, logs)
 takte(w, uhr, 40)
 check("… danach nur Senf der eigenen Nummer im neuen Fenster, nichts Fremdes",
-      all("TESTSENF eins" in t for _, t in api.einfuege) and n_senf(api, "zwei") == 0, api.einfuege)
+      all("TESTBEFUND eins" in t for _, t in api.einfuege) and n_senf(api, "zwei") == 0, api.einfuege)
 check("… Warnung beim Wechsel nicht gezeigt", warn == [], warn)
 
 w, api, uhr, logs, warn, box = neu()
@@ -253,7 +253,7 @@ check("B6. erstes Textfeld war das falsche (Fenster baut sich auf) → neu gesuc
 # ── C. Nie raten ──
 for name, text in (("fremder Text gleich lang", TEXT2), ("fremder Text, gleicher Anfang (Vorlage)", TEXT1_ANFANG),
                    ("bleibt abgeschnitten", TEXT1[:60]),
-                   ("nur der Senf-Rahmen gleich", TEXT2 + "\n" + rahmen[0] + "\nRH 61 · Knie re · TESTSENF eins "
+                   ("nur der Senf-Rahmen gleich", TEXT2 + "\n" + rahmen[0] + "\nRH 61 · Knie re · TESTBEFUND eins "
                     "Gonarthrose medial betont\n" + rahmen[1])):
     w, api, uhr, logs, warn, box = neu()
     diktat1(w, api, uhr)

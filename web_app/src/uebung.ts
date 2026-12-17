@@ -287,7 +287,7 @@ export const nurGeruest = (f: UebungFall | null | undefined, befund: string, dik
 
 /** Kurzinfo zur Ansicht wie in der Ordi (Fallkarte). */
 export const ansichtText = (f: UebungFall | null | undefined): string =>
-  !f?.ansicht ? '' : f.ansicht === 'kompakt' ? 'Kompakt (Senf + IB Lab vorbefüllt, wie in der Ordi)' : 'Vollansicht (Gerüst wie in der Ordi)';
+  !f?.ansicht ? '' : f.ansicht === 'kompakt' ? 'Kompakt (Vorschlag + IB Lab vorbefüllt, wie in der Ordi)' : 'Vollansicht (Gerüst wie in der Ordi)';
 
 /** Uhrzeit in ms (eigene Funktion: Aufnahmedauer für den Übungs-Deckel). */
 export const jetztMs = (): number => Date.now();

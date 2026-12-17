@@ -16,7 +16,7 @@ import sm_einfuegen as M  # noqa: E402
 
 # senf-je-untersuchung-n1 Nachtrag 2: Senf jetzt EIN Rahmen statt „[SENF] “ je Zeile – sm()/feld() prüfen den Rahmen und
 # geben den Inhalt dazwischen zurück (die Rahmen-Abläufe selbst prüft test_senf_je_untersuchung.py)
-RAHMEN = ("————Senf————", "————Senf Ende————")
+RAHMEN = M.rahmen()   # senf-rahmen-ohne-wort-n1: nur Striche
 
 
 def sm(*a, **k):
@@ -110,7 +110,7 @@ check("zwei Untersuchungen, beide ohne Befund → je eine Statuszeile mit eigene
       sm(U2) == ("fertig", ["LWS: unauffällig", "HWS: nicht beurteilbar"]), sm(U2))
 check("Untersuchung unbekannt → wie bisher „[SENF] unauffällig“ / „Senf: unauffällig“",
       sm(ablage("unauffaellig", [])) == ("fertig", ["unauffällig"])
-      and feld(ablage("unauffaellig", [])) == ("fertig", "Senf: unauffällig"))
+      and feld(ablage("unauffaellig", [])) == ("fertig", "Vorschlag: unauffällig"))
 NB = ablage("nicht_beurteilbar", ["RH 3 · hws · Bild unscharf"], [fall(1, "hws", "nicht_beurteilbar")])
 check("nicht beurteilbar: Status trägt den Titel, kein zweiter Titel davor",
       sm(NB) == ("fertig", ["HWS: nicht beurteilbar", "Bild unscharf"]), sm(NB))
@@ -157,7 +157,7 @@ S._gliederung = lambda *a: 1 / 0
 try:
     check("Gliederung scheitert (unerwartete Daten) → Senf wie bisher ohne Titel, kein Absturz",
           sm(D1) == ("fertig", ["Osteochondrose L4/5", "Spondylarthrose L5/S1"])
-          and sm(U) == ("fertig", ["unauffällig"]) and feld(U) == ("fertig", "Senf: unauffällig"))
+          and sm(U) == ("fertig", ["unauffällig"]) and feld(U) == ("fertig", "Vorschlag: unauffällig"))
 finally:
     S._gliederung = _alt
 

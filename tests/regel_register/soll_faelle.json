@@ -2999,7 +2999,7 @@
     "zeit": "2099-12-15T14:28:04"
    },
    "soll_hinweise": [
-    "Senf Röntgen des Beckens (unauffällig): Becken im Stehen ohne wesentlichen Beckenschiefstand"
+    "Vorschlag Röntgen des Beckens (unauffällig): Becken im Stehen ohne wesentlichen Beckenschiefstand"
    ],
    "kuerzel": "kp",
    "browser": false,
@@ -3058,7 +3058,7 @@
     "zeit": "2099-12-15T14:28:04"
    },
    "soll_hinweise": [
-    "Senf übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen)"
+    "Vorschlag übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen mit Funktionsaufnahmen)"
    ],
    "kuerzel": "kp",
    "browser": false,
@@ -3176,10 +3176,10 @@
     "zeit": "2099-12-16T10:56:04"
    },
    "soll_hinweise": [
-    "Senf übernommen – bitte prüfen (Röntgen der linken Clavicula)"
+    "Vorschlag übernommen – bitte prüfen (Röntgen der linken Clavicula)"
    ],
    "nicht_hinweise": [
-    "Senf auffällig"
+    "Vorschlag auffällig"
    ],
    "kuerzel": "kp",
    "browser": false,
@@ -3238,7 +3238,7 @@
     "zeit": "2099-12-16T11:20:32"
    },
    "soll_hinweise": [
-    "Senf übernommen – bitte prüfen"
+    "Vorschlag übernommen – bitte prüfen"
    ],
    "kuerzel": "kp",
    "browser": false,
@@ -3374,7 +3374,7 @@
     "zeit": "2099-12-16T09:28:03"
    },
    "soll_hinweise": [
-    "Senf übernommen – bitte prüfen (Röntgen beider Füße in 2 Ebenen)"
+    "Vorschlag übernommen – bitte prüfen (Röntgen beider Füße in 2 Ebenen)"
    ],
    "kuerzel": "kp",
    "browser": false,
@@ -3442,8 +3442,8 @@
     ]
    },
    "soll_hinweise": [
-    "Senf übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen)",
-    "Senf Röntgen des Beckens (unauffällig)"
+    "Vorschlag übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen)",
+    "Vorschlag Röntgen des Beckens (unauffällig)"
    ],
    "kuerzel": "kp",
    "browser": false,
@@ -3497,7 +3497,7 @@
    "kuerzel": "kp",
    "browser": false,
    "browser_grund": "wie RH57-KP-OEFFNEN",
-   "soll": "## Röntgen der linken Clavicula\n\n## Befund\nAC-Gelenksarthrose links mit Randanbauten.\n⚠ Prüfen: Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+   "soll": "## Röntgen der linken Clavicula\n\n## Befund\nAC-Gelenksarthrose links mit Randanbauten.\n⚠ Prüfen: Vorschlag ohne Ergebnis – Ergebnis bitte ergänzen"
   },
   {
    "id": "STB2-RO-GESICHTSSCHAEDEL",
@@ -3933,7 +3933,8 @@
    "herkunft": "Peter 17.12.2026 RH 34 kp knier+patdef1 (Foto RaK Senf: Senf „unauffällig“, IB Lab KOALA KL 2 → Kompakt zeigte nur „sonst unauffällig“ + 3 rote Zeilen), echte Senf-Ablage maskiert, KOALA-Baustein synthetisch (KL 2 rechts)",
    "regeln": [
     "kp-ibl-auffaellig-vorschlag",
-    "kp-senf-vorschlag-auffaellig"
+    "kp-senf-vorschlag-auffaellig",
+    "senf-ohne-wort"
    ],
    "leistungen": [
     {
@@ -4061,9 +4062,9 @@
     "IB Lab übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
    ],
    "nicht_hinweise": [
-    "Senf übernommen",
-    "Senf ohne Ergebnis",
-    "Senf zu KOALA"
+    "Vorschlag übernommen",
+    "Vorschlag ohne Ergebnis",
+    "Vorschlag zu KOALA"
    ],
    "georg_fall": false,
    "kuerzel": "kp",
@@ -4183,7 +4184,7 @@
     "IB Lab übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
    ],
    "nicht_hinweise": [
-    "Senf ohne Ergebnis"
+    "Vorschlag ohne Ergebnis"
    ],
    "georg_fall": false,
    "kuerzel": "kp",
@@ -4711,10 +4712,10 @@
     ]
    },
    "soll_hinweise": [
-    "Senf und IB Lab übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
+    "Vorschlag und IB Lab übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
    ],
    "nicht_hinweise": [
-    "Senf zu KOALA"
+    "Vorschlag zu KOALA"
    ],
    "georg_fall": false,
    "kuerzel": "kp",
@@ -4813,7 +4814,7 @@
     ]
    },
    "soll_hinweise": [
-    "Senf übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
+    "Vorschlag übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
    ],
    "nicht_hinweise": [
     "IB Lab übernommen"
@@ -4828,7 +4829,8 @@
    "id": "KP-HIPPO-SENF-UNAUFFAELLIG",
    "herkunft": "synthetisch nach RH 65 (15.12.2026): Senf unauffällig, IB Lab HIPPO grenzwertige Überdachung → Normaltext + HIPPO über die Kette, kein „sonst unauffällig“, keine „(Senf zu HIPPO)“-Zeile",
    "regeln": [
-    "kp-ibl-auffaellig-vorschlag"
+    "kp-ibl-auffaellig-vorschlag",
+    "senf-ohne-wort"
    ],
    "leistungen": [
     {
@@ -4947,8 +4949,8 @@
     "IB Lab übernommen – bitte prüfen (Röntgen des Beckens)"
    ],
    "nicht_hinweise": [
-    "Senf zu HIPPO",
-    "Senf ohne Ergebnis"
+    "Vorschlag zu HIPPO",
+    "Vorschlag ohne Ergebnis"
    ],
    "georg_fall": false,
    "kuerzel": "kp",

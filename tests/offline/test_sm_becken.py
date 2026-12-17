@@ -76,7 +76,7 @@ check("A1 HIPPO-Sätze für SpeechMagic: Überschrift „IB Lab (HIPPO):“, jed
       and "Grenzwertige Überdachung des rechten Hüftkopfes." in ibl_a[0][1], ibl_a)
 zst, za = M.senf_zeilen(SENF_A, True, ibl_module={"hippo"}, ibl_texte=M.ibl_texte_von(ibl_a))
 # senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026): ⚠ ganz oben, keine Überschrift „IB Lab:“ über einer ⚠-Zeile
-SOLL_A_SENF = [R0, "⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+SOLL_A_SENF = [R0, "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
                "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.", R1]
 check("A2 Senf-Rahmen: kein „(Senf zu HIPPO: …)“, eine klare ⚠-Prüfzeile, keine Leerzeile", za == SOLL_A_SENF, "\n".join(za))
 
@@ -180,7 +180,7 @@ takte(w, uhr, 10)
 t = api.texte["E100"].split("\n")
 # senf-sm-ibl-block-doppelt-n1: ⚠ oben; HIPPO-Block unter „Röntgen des Beckens:“; Beckenschiefstand 9 mm und
 # Beinlängendifferenz 4 mm liegen unter der Ergebnis-Schwelle 10 mm → nicht im Senf-Block
-SOLL_A = (["Röntgen Becken.", R0, "⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+SOLL_A = (["Röntgen Becken.", R0, "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
            "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.",
            "IB Lab (HIPPO):", HIPPO_SAETZE[2], "Grenzwertige Überdachung des rechten Hüftkopfes.", R1])
 check("A3 SpeechMagic-Fenster = Soll RH 65: nichts vor dem Rahmen, HIPPO mit Überschrift im Rahmen, ⚠-Zeile, "
@@ -303,13 +303,14 @@ VARA = "Vara: suspekt (Score 84/100), Herd re., Dichte ACR c (Senf: unauffällig
 V2 = dict(V1, v=2, befund="auffaellig", zeilen=[VARA], senf_befund="unauffaellig",
           eintraege=V1["eintraege"] + [{"id": "a_164", "status": "fertig", "art": "Abgleich", "befund": "", "zeilen": [VARA],
                                         "abgleich": [{"art": "vara", "modul": "vara", "text": VARA, "score": 84}]}])
-WARN_D = "⚠ Vara suspekt 84/100 re. – Senf-Nachtrag"
+WARN_D = "⚠ Vara suspekt 84/100 re. – Nachtrag"   # senf-rahmen-ohne-wort-n1: ohne „Senf“
+VARA_SM = M._senf.ohne_senf_wort(VARA)
 check("D1 Warnzeile: Vara ≥ 76 → „⚠ Vara suspekt 84/100 re. – Senf-Nachtrag“; Vara 50 → keine",
       M.nachtrag_warnung([VARA], "unauffaellig", V2) == WARN_D
       and M.nachtrag_warnung(["Vara: neutral (Score 50/100)"], "auffaellig", dict(V2, befund="auffaellig")) is None)
 check("D2 Senf erst unauffällig, Nachtrag auffällig (IB Lab/Rho) → „⚠ Senf-Nachtrag: jetzt auffällig – …“",
       M.nachtrag_warnung(["Rho: Score 8/10"], "unauffaellig", {"befund": "auffaellig"})
-      == "⚠ Senf-Nachtrag: jetzt auffällig – Rho: Score 8/10")
+      == "⚠ Nachtrag: jetzt auffällig – Rho: Score 8/10")
 
 # D3: v1 eingefügt, Arzt diktiert weiter, v2 kommt – Einfügen in den Rahmen scheitert („Text weicht ab“) → Block am Ende
 w, api, uhr, logs, warn, box = waechter(V1, {"vor_weicht_ab": True}, ibl=False)
@@ -322,7 +323,7 @@ takte(w, uhr, 50, 1.0)
 t = api.texte["E100"].split("\n")
 check("D3 RH 164: Nachtrag passt nicht in den Rahmen (Text weicht ab) → eigener Block am Ende mit ⚠-Zeile, im selben "
       "Versuch, nie still",
-      t[-5:] == [RN, WARN_D, "Vara:", VARA, R1] and t.count(R0) == 1 and api.texte["E100"].count(VARA) == 1
+      t[-5:] == [RN, WARN_D, "Vara:", VARA_SM, R1] and t.count(R0) == 1 + (RN == R0) and api.texte["E100"].count(VARA_SM) == 1
       and any("Nachtrag passt nicht in den Senf-Rahmen (Text weicht ab)" in l for l in logs)
       and not any("NICHT eingefügt" in l for l in logs) and warn == [], ("\n".join(t), logs[-6:]))
 check("D4 … Log nennt die ⚠-Zeile beim Nachtrag", any("Senf Abgleich später (v2)" in l and WARN_D in l for l in logs),
@@ -340,7 +341,7 @@ box["d"] = V2
 takte(w, uhr, 50, 1.0)
 t = api.texte["E100"].split("\n")
 check("D5 Text geändert, Rahmen übernommen → Nachtrag als eigener Block „Senf (Nachtrag)“ ans Ende, nie ins Diktat",
-      t[-5:] == [RN, WARN_D, "Vara:", VARA, R1] and "Arzt diktiert weiter." in t and t.index("Arzt diktiert weiter.") < t.index(RN),
+      t[-5:] == [RN, WARN_D, "Vara:", VARA_SM, R1] and "Arzt diktiert weiter." in t and t.index("Arzt diktiert weiter.") < t.index(RN),
       "\n".join(t))
 check("D6 Übernehmen erkennt auch den Nachtrag-Rahmen (nur Rahmenzeilen weg, Inhalt bleibt)",
       M.ohne_marken("\r\n".join([RN, WARN_D, VARA, R1])) == WARN_D + "\r\n" + VARA

@@ -75,7 +75,7 @@ export default function Kompakt(p: Props) {
     gesehenRef.current = da ? senfSchluessel(senfFuer(f, s)) : [];
     warnBisRef.current = 0;
     pRef.current.vorschlagSetzen(v, true);
-    melden(s.senfSpaeter ? 'Senf kommt später (~20 s) – Lämpchen gelb' : '');
+    melden(s.senfSpaeter ? 'Vorschlag kommt später (~20 s) – Lämpchen gelb' : '');
   };
   useEffect(() => { laden(fall, schalter); }, [fallId, schalter]);   // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -88,19 +88,19 @@ export default function Kompakt(p: Props) {
       const senf = senfFuer(fall, schalter);
       setSenfDa(true);
       setZeiten(z => ({ ...z, senf: uhrzeit(), vara: uhrzeit() }));
-      if (geleertRef.current && !q.text.trim()) { melden('Senf eingetroffen – Feld bleibt leer (geleert)'); return; }
+      if (geleertRef.current && !q.text.trim()) { melden('Vorschlag eingetroffen – Feld bleibt leer (geleert)'); return; }
       if (q.text === letzterVorschlagRef.current) {
         const v = vorschlagFuer(fall, schalter, true);
         letzterVorschlagRef.current = v;
         gesehenRef.current = senfSchluessel(senf);
         q.vorschlagSetzen(v, false);
-        melden('Senf eingetroffen – Vorschlag neu aufgebaut', 'ok');
+        melden('Vorschlag eingetroffen – neu aufgebaut', 'ok');
         return;
       }
       const [einf, keys] = senfNachtrag(q.text, senf, gesehenRef.current);
       gesehenRef.current = [...gesehenRef.current, ...keys];
       if (einf.length) q.feldSetzen(einfuegungenAnwenden(q.text, einf));
-      melden(einf.length ? `Senf eingetroffen – dein Text bleibt, ${einf.length} Prüfzeile(n) ergänzt` : 'Senf eingetroffen – steht schon alles da', einf.length ? 'warn' : 'ok');
+      melden(einf.length ? `Vorschlag eingetroffen – dein Text bleibt, ${einf.length} Prüfzeile(n) ergänzt` : 'Vorschlag eingetroffen – steht schon alles da', einf.length ? 'warn' : 'ok');
     }, SENF_SPAETER_MS);
     return () => window.clearTimeout(t);
   }, [senfDa, schalter, fall]);
@@ -172,7 +172,7 @@ export default function Kompakt(p: Props) {
   };
   const rueckText = () => [
     `Testfall: ${fall.id} (${fall.name})`,
-    `Schalter: Senf später ${schalter.senfSpaeter ? 'an' : 'aus'} · Vara fällt aus ${schalter.varaAus ? 'an' : 'aus'}`,
+    `Schalter: Vorschlag später ${schalter.senfSpaeter ? 'an' : 'aus'} · Vara fällt aus ${schalter.varaAus ? 'an' : 'aus'}`,
     `KaiScribe ${p.version} · ${navigator.userAgent.slice(0, 120)}`,
     '', 'Notiz:', notiz.trim() || '–', '', 'Befundtext (synthetischer Testfall):', p.text.trim(),
   ].join('\n');
@@ -245,7 +245,7 @@ export default function Kompakt(p: Props) {
               {FAELLE.map((f, i) => <button key={f.id} role="menuitemradio" aria-checked={f.id === fallId} className={f.id === fallId ? 'an' : ''}
                 onClick={() => fallWaehlen(f.id)}><b>{i + 1}</b> {f.name}</button>)}
             </div>
-            <label className="kp-schalter"><input type="checkbox" checked={schalter.senfSpaeter} onChange={() => schalten('senfSpaeter')} /> Senf kommt später (~20 s)</label>
+            <label className="kp-schalter"><input type="checkbox" checked={schalter.senfSpaeter} onChange={() => schalten('senfSpaeter')} /> Vorschlag kommt später (~20 s)</label>
             <label className="kp-schalter"><input type="checkbox" checked={schalter.varaAus} onChange={() => schalten('varaAus')} /> Vara fällt aus</label>
             <div className="kp-menue-sep" />
             <button role="menuitem" onClick={rueckgaengig}>Rückgängig</button>

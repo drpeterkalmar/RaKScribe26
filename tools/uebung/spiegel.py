@@ -104,11 +104,11 @@ def senf_text(d):
     zeilen = [" ".join(str(z).split()) for z in d.get("zeilen") or [] if str(z).strip()]
     bef = str(d.get("befund") or "").strip().lower()
     if bef == "unauffaellig":
-        text = "Senf: unauffällig"
+        text = "Vorschlag: unauffällig"           # senf-rahmen-ohne-wort-n1: wie senf_anzeige, nie „Senf“
     elif bef == "nicht_beurteilbar":
-        text = "\n".join(["Senf: nicht beurteilbar"] + zeilen)
+        text = "\n".join(["Vorschlag: nicht beurteilbar"] + zeilen)
     else:
-        text = "\n".join(zeilen) if zeilen else ("Senf: auffällig" if bef == "auffaellig" else "Senf: kein Ergebnis")
+        text = "\n".join(zeilen) if zeilen else ("Vorschlag: auffällig" if bef == "auffaellig" else "Vorschlag: kein Ergebnis")
     extra = []
     for e in d.get("eintraege") or []:
         if not isinstance(e, dict) or not str(e.get("id") or "").startswith("a_"):
@@ -125,7 +125,8 @@ def senf_text(d):
     extra = [z for z in extra if z not in text.split("\n")]
     if extra:
         text += "\n" + "\n".join(extra)
-    return text[:2000]
+    return re.sub(r"senf(?!korn)", lambda m: "VORSCHLAG" if m.group(0).isupper() else (
+        "Vorschlag" if m.group(0)[:1].isupper() else "vorschlag"), text, flags=re.I)[:2000]   # = senf_anzeige.ohne_senf_wort
 
 
 def senf_lesen(nr):

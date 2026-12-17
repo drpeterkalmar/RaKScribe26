@@ -2977,7 +2977,7 @@
    "pruefwort": {
     "source_code/kompakt.py": [
      "def _bloecke_aufteilen(bloecke, unters, leistungen, titel_map, templates):",
-     "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
+     "Vorschlag ohne Ergebnis – Ergebnis bitte ergänzen"
     ]
    },
    "notiz": "Zuordnung je Senf-Zeile über die Titelwörter der Untersuchung („Ganzbein rechts stehend …“ → Ganzbeinaufnahme), sonst erste Untersuchung. Mammo/Vorbefund/Vara-Blöcke unverändert. Seit kaiscribe-kompakt-lws-becken-n1 (15.12.2026) nur noch im Rückweg KOMPAKT_SENF = befund bzw. für die Hinweisleiste (je Satz der Untersuchung zugeordnet, LWS-Sätze nie beim Becken)."
@@ -3423,7 +3423,7 @@
    "pruefwort": {
     "source_code/kompakt.py": [
      "SENF_VORSCHLAG = True",
-     "SENF_UEBERNOMMEN = \"Senf übernommen – bitte prüfen\"",
+     "SENF_UEBERNOMMEN = \"Vorschlag übernommen – bitte prüfen\"",
      "def senf_zeilen_im_text("
     ],
     "source_code/RaKScribe.py": [
@@ -3589,6 +3589,30 @@
      "ibl_vorschlag=bool(getattr(CFG, \"kompakt_ibl_vorschlag\", True))"
     ]
    }
+  },
+  {
+   "id": "senf-ohne-wort",
+   "titel": "Das Wort „Senf“ steht nie mehr in Text, der in SpeechMagic oder KaiScribe übernommen werden kann (Befund, SM-Rahmen, Senf-Feld, Kompakt-Feld, Hinweis-/Fußleiste, Prüfzeilen, Nur-Befund-Meldungen/Leiste, Web-Kompakt/Übung) – neutral „Vorschlag“ (auch Texte der VM wie „(Senf zu …)“, „⚠ Senf unauffällig …“, „im Senf nicht genannt“; „senfkorngroß“ bleibt). SpeechMagic-Rahmen nur noch Strichzeilen: Anfang „————————————“ (12 Gedankenstriche), Ende „——— ——— ———“ (Rückfall SM_SENF_RAHMEN = minus: „------------“ / „--- --- ---“); erkannt nur als exakte ganze Zeile (keine Fehlsperre bei gewöhnlichen Strichen). Altformate („————Senf————“, „Senf Ende“, „- Senf -“, „(Nachtrag)“, „[SENF“) werden in bestehenden Diktaten weiter erkannt, übernommen und gewarnt. Sprachbefehle „Vorschlag (n) übernehmen/falsch“, „Senf …“ bleibt verstanden. Nur der interne Telegram-Chat darf „Senf“ sagen.",
+   "quelle": "Peter 17.12.2026 RaK Senf: „Bitte zukünftig im Befund das Wort Senf nicht mehr verwenden, die Bindestriche reichen.“ + Korrektur 11:15 (auch Hinweis-/Fußleiste, überall, wo Text übernommen werden kann); Brief senf-rahmen-ohne-wort-n1",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/sm_einfuegen.py": [
+     "RAHMEN_ARTEN = {\"strich\": (\"—\" * 12, \"——— ——— ———\"),",
+     "def an_zeilengrenze(rt, i, mk):"
+    ],
+    "source_code/senf_anzeige.py": [
+     "def ohne_senf_wort(t):"
+    ],
+    "source_code/kompakt.py": [
+     "NAMEN = {\"senf\": \"Vorschlag\"",
+     "def _vorschlag_roh("
+    ],
+    "tests/offline/test_senf_ohne_wort.py": [
+     "E1 kein „Senf“ in sichtbaren String-Literalen"
+    ]
+   },
+   "notiz": "Gate tests/offline/test_senf_ohne_wort.py (Rahmen, Sicherheitsnetz alt+neu, Fehlsperre, alle Soll-Fälle mit Senf, statische Suche). Reihenfolge beim Ausrollen: zuerst Brücken-Kontrolle (ris-mods casdb SENF_SUCHE erkennt beide Formate), dann KaiScribe."
   }
  ]
 }

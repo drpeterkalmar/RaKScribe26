@@ -2188,7 +2188,7 @@ export default function App() {
                 {ueFall.ibl_band ? <div><span className="muted">{ueFall.ibl_band}</span></div>
                   : (ueFall.ibl || []).map(b => <div key={b.modul}><span className="muted">IB Lab {b.modul}{b.text ? ':' : ''}</span> {b.text && <span className="pre">{b.text}</span>}</div>)}
                 {(ueFall.ibl_hinweise || []).map(h => <div key={h} className="muted">{h}</div>)}
-                {ueFall.senf && <div><span className="muted">Senf:</span> <span className="pre">{ueFall.senf}</span></div>}
+                {ueFall.senf && <div><span className="muted">Vorschlag:</span> <span className="pre">{ueFall.senf}</span></div>}
                 {ueFall.vorbefund && <div><span className="muted">Vorbefund {ueFall.vorbefund.datum || ''}:</span> <span className="pre">{ueFall.vorbefund.text}</span></div>}
                 {(ueFall.hinweise || []).map(h => <div key={h} className="muted">{h}</div>)}
               </div>
@@ -2359,10 +2359,10 @@ export default function App() {
               {(nbStand?.notizen || []).map((n, i) => <div key={'n' + i} className="nb-notiz">📝 Notiz fürs Sekretariat: {n}</div>)}
               {(nbStand?.hinweise || []).map((h, i) => <div key={'h' + i} className="nb-hinweis">{h}</div>)}
               {!!nbStand?.senf?.length && (   /* Teil B §8: Senf nummeriert je Untersuchung – Knopf = Sprachbefehl */
-                <div className="nb-senf" aria-label="Senf">
+                <div className="nb-senf" aria-label="Vorschlag">
                   {senfGruppen(nbStand.senf).map(g => (
                     <div key={g.untersuchung} className="nb-senf-gruppe">
-                      <div className="nb-senf-titel">Senf · {g.untersuchung}</div>
+                      <div className="nb-senf-titel">Vorschlag · {g.untersuchung}</div>
                       {g.punkte.map(x => (
                         <div key={x.nr} className={`nb-senf-punkt ${x.uebernommen ? 'drin' : ''} ${x.falsch ? 'falsch' : ''}`}>
                           <b className="nb-senf-nr">{x.nr}</b>

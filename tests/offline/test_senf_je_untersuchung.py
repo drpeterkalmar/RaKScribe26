@@ -14,7 +14,7 @@ import sm_einfuegen as M  # noqa: E402
 
 # senf-je-untersuchung-n1 Nachtrag 2: Senf jetzt EIN Rahmen statt „[SENF] “ je Zeile – sm()/feld() prüfen den Rahmen und
 # geben den Inhalt dazwischen zurück (die Rahmen-Abläufe selbst prüft test_senf_je_untersuchung.py)
-RAHMEN = ("————Senf————", "————Senf Ende————")
+RAHMEN = M.rahmen()   # senf-rahmen-ohne-wort-n1: nur Striche
 
 
 def sm(*a, **k):
@@ -136,7 +136,7 @@ z = sm(VR)
 # kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65): statt „(Senf zu HIPPO: unauffällig)“ eine klare ⚠-Prüfzeile
 # senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026): ⚠ ganz oben, nie unter LWS, keine Überschrift „IB Lab:“ darüber
 check("IB Lab ersetzt den Becken-Block → ⚠-Prüfzeile ganz oben, nicht unter LWS",
-      z == ("fertig", ["⚠ Prüfen: Senf unauffällig – HIPPO Coxa valga rechts", "LWS:", "Osteochondrose L5/S1"]), z)
+      z == ("fertig", ["⚠ Prüfen: Vorschlag unauffällig – HIPPO Coxa valga rechts", "LWS:", "Osteochondrose L5/S1"]), z)
 N = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1"], [fall(1, "lws"), abgl([], ["IB Lab: KL 3 re."])])
 check("Modul ohne passende Untersuchung → Sammelblock",
       sm(N) == ("fertig", ["LWS:", "Osteochondrose L5/S1", "IB Lab:", "IB Lab: KL 3 re."]),

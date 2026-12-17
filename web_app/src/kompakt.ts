@@ -25,7 +25,10 @@ export type Farbe = 'grau' | 'gelb' | 'gruen' | 'rot';
 export type Zustand = 'nicht' | 'wartet' | 'da' | 'eingebaut' | 'fehler';
 export type Quelle = 'senf' | 'ibl' | 'vara';
 export const QUELLEN: Quelle[] = ['senf', 'ibl', 'vara'];
-export const NAMEN: Record<Quelle, string> = { senf: 'Senf', ibl: 'IB Lab', vara: 'Vara' };
+export const NAMEN: Record<Quelle, string> = { senf: 'Vorschlag', ibl: 'IB Lab', vara: 'Vara' };   // senf-rahmen-ohne-wort-n1
+/** senf-rahmen-ohne-wort-n1 (Peter 17.12.2026): sichtbarer Text nie mit „Senf“ (= Python senf_anzeige.ohne_senf_wort). */
+export const ohneSenfWort = (t: string): string =>
+  t.replace(/senf(?!korn)/gi, w => (w === w.toUpperCase() ? 'VORSCHLAG' : w[0] === w[0].toUpperCase() ? 'Vorschlag' : 'vorschlag'));
 export const FARBEN: Record<Farbe, string> = { grau: '#9AA0A6', gelb: '#E8B10C', gruen: '#2EAD5B', rot: '#D93025' };
 export type Zustaende = Partial<Record<Quelle, Zustand>>;
 
@@ -115,7 +118,7 @@ export function wertSetzen(text: string, art: Art, wert: string): string {
 
 // ── Senf nach Peters Änderungen: nur „⚠ Prüfen: Senf …“-Zeilen (sein Text bleibt Zeichen für Zeichen) ──
 export type SenfBlock = { name: string; befund: string[]; neben: string[]; ergebnis: string[]; vara: string[]; pruef: string[] };
-const PRUEF_WEG = /^\s*⚠\s*Prüfen:\s*(?:Senf\s*)?/i;
+const PRUEF_WEG = /^\s*⚠\s*Prüfen:\s*(?:(?:Senf|Vorschlag)\s*)?/i;
 const norm = (t: string): string => vorlageNormalisieren(String(t ?? '').replace(PRUEF_WEG, ''));
 const schonDa = (satz: string, textN: string, text: string): boolean => {
   const n = norm(satz);
@@ -158,7 +161,7 @@ export function senfNachtrag(textIn: string, senf: SenfBlock[], gesehenIn: Itera
       const key = norm(z);
       if (!key || gesehen.has(key) || neuKeys.has(key) || schonDa(z, textN, text)) continue;
       neuKeys.add(key);
-      const zeile = z.startsWith('⚠') ? z : `${PRUEF}Senf ${vor}${z}`.replace('Senf Nebenbefund', 'Senf – Nebenbefund');
+      const zeile = ohneSenfWort(z.startsWith('⚠') ? z : `${PRUEF}Vorschlag ${vor}${z}`.replace('Vorschlag Nebenbefund', 'Vorschlag – Nebenbefund'));
       const pos = zielPos(b.name);
       if (!jePos.has(pos)) jePos.set(pos, []);
       jePos.get(pos)!.push(zeile);

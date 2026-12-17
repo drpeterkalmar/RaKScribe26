@@ -86,7 +86,7 @@ check("Senf-Befund- und Nebenbefundsätze wörtlich im Befund (Label „Befund:�
       befund_teil(t) and "Nebenbefund: Kleine Ossikel lateral der MTP-V-Gelenke beidseits am ehesten akzessorische "
       "Sesambeine." in befund_teil(t) and "Befund: Gelenkspalt" not in t, t)
 check("Widerspruch IB Lab ↔ Senf (VM-Abgleich) → rote „⚠ Prüfen“-Zeile im Befund, nicht still gelöscht",
-      "⚠ Prüfen: Senf Hallux valgus beidseits, gering- bis mäßiggradig – FROG Hallux-valgus-Winkel normal (re. 14°, li. "
+      "⚠ Prüfen: Vorschlag Hallux valgus beidseits, gering- bis mäßiggradig – FROG Hallux-valgus-Winkel normal (re. 14°, li. "
       "14°)" in befund_teil(t), t)
 frog_saetze = [z for z in F19["abholer_datei"].get("befundtext", {}).get("frog", [])] if isinstance(
     F19["abholer_datei"].get("befundtext"), dict) else []
@@ -105,7 +105,7 @@ check("Senf-Fassung gemerkt (Lämpchen: eingebaut)", v.senf_v == 2, v.senf_v)
 # ohne Baustein: „siehe IB Lab“ → Prüfzeile, IB-Lab-Zusatz → Prüfzeile
 v2 = K.vorschlag([FUSS2], T, senf=ABL, ctx=ctx_fuer([FUSS2]), ibl_bausteine=[])
 check("ohne IB-Lab-Baustein: „siehe IB Lab“ → ⚠-Zeile, Zusatz „IB Lab: FROG …“ → ⚠-Zeile, kein leeres Versprechen",
-      "⚠ Prüfen: Senf-Ergebnis „siehe IB Lab“" in v2.text and "⚠ Prüfen: IB Lab: FROG Digitus quintus varus rechts"
+      "⚠ Prüfen: Ergebnis des Vorschlags „siehe IB Lab“" in v2.text and "⚠ Prüfen: IB Lab: FROG Digitus quintus varus rechts"
       in v2.text and "Siehe IB Lab" not in v2.text, v2.text)
 
 # ───────────── Senf-Prüfzeile nennt den IB-Lab-Messwert: IB-Lab-Satz bleibt trotzdem (Windows-UI-Test Fall K) ─────────────
@@ -125,8 +125,8 @@ BS_L = I.aus_liste([FROG_LI])
 vp = K.vorschlag([FUSSL], T, senf=SENF_PL, ctx=ctx_fuer([FUSSL], BS_L), ibl_bausteine=BS_L)
 check("Senf-Prüfzeile mit „Calcaneusneigungswinkel 12,4°“ verdrängt den IB-Lab-Satz nicht (Kette sieht ⚠-Zeilen nicht)",
       "Calcaneusneigungswinkel links 12,4° (IB Lab FROG)." in befund_teil(vp.text)
-      and befund_teil(vp.text).count("⚠ Prüfen: Senf Pes planus links") == 1
-      and vp.text.index("Nebenbefund: Kleiner plantarer Fersensporn.") < vp.text.index("⚠ Prüfen: Senf Pes planus"),
+      and befund_teil(vp.text).count("⚠ Prüfen: Vorschlag Pes planus links") == 1
+      and vp.text.index("Nebenbefund: Kleiner plantarer Fersensporn.") < vp.text.index("⚠ Prüfen: Vorschlag Pes planus"),
       vp.text)
 
 check("IB-Lab-Satz im Befund integriert – kein eigener Absatz zwischen Befund und Ergebnis (Screenshot 05.12.)",
@@ -227,15 +227,15 @@ check("Senf nach Edit: Peters Text bleibt Zeile für Zeile, nur neue Zeilen „�
       and all(z.startswith("⚠") for _p, z in einf) and len(neu.split("\n")) == len(peter.split("\n")) + len(einf), neu)
 check("… am Ende des Befundteils (vor „Ergebnis“)", all(neu.index(z) < neu.index("## Ergebnis") for _p, z in einf), neu)
 check("… Senf-Punkte als „⚠ Prüfen: Senf …“, VM-Prüfzeile unverändert",
-      any(z.startswith("⚠ Prüfen: Senf Gelenkspalt MTP I") for _p, z in einf)
-      and any(z.startswith("⚠ Prüfen: Senf Hallux valgus") for _p, z in einf), einf)
+      any(z.startswith("⚠ Prüfen: Vorschlag Gelenkspalt MTP I") for _p, z in einf)
+      and any(z.startswith("⚠ Prüfen: Vorschlag Hallux valgus") for _p, z in einf), einf)
 einf2, keys2 = K.senf_nachtrag(neu, ABL, [FUSS2], gesehen=keys)
 check("nie doppelt: zweiter Durchlauf (gleicher Senf) ergänzt nichts", einf2 == [], einf2)
 ABL3 = copy.deepcopy(ABL)
 ABL3["zeilen"].insert(2, "RH 4 · fuss2 · Befund: Os tibiale externum rechts.")
 einf3, _k = K.senf_nachtrag(neu, ABL3, [FUSS2], gesehen=keys | keys2)
 check("neue Senf-Fassung: nur der wirklich neue Punkt kommt dazu",
-      [z for _p, z in einf3] == ["⚠ Prüfen: Senf Os tibiale externum rechts."], einf3)
+      [z for _p, z in einf3] == ["⚠ Prüfen: Vorschlag Os tibiale externum rechts."], einf3)
 schon = v.text
 einf4, _k = K.senf_nachtrag(schon, ABL, [FUSS2])
 check("Punkte, die schon (aus dem Vorschlag) dastehen, kommen nicht noch einmal",
@@ -254,8 +254,8 @@ check("Lämpchen rot: ein erwartetes Ergebnis mit Fehler/Zeitüberschreitung (au
       K.lampe({"senf": F, "ibl": W}) == K.ROT and K.lampe({"senf": E, "vara": F}) == K.ROT)
 txt = K.lampe_text({"senf": E, "ibl": N, "vara": W}, {"senf": "08:12"})
 check("Text beim Drüberfahren: „Senf ✓ eingebaut 08:12 · IB Lab – nicht zuständig · Vara … wartet“",
-      txt == "Senf ✓ eingebaut 08:12 · IB Lab – nicht zuständig · Vara … wartet", txt)
-check("… Fehler mit Grund", "Senf ✗ kein Ergebnis (Zeitüberschreitung)" in K.lampe_text({"senf": F}, {}, {"senf": "Zeitüberschreitung"}))
+      txt == "Vorschlag ✓ eingebaut 08:12 · IB Lab – nicht zuständig · Vara … wartet", txt)
+check("… Fehler mit Grund", "Vorschlag ✗ kein Ergebnis (Zeitüberschreitung)" in K.lampe_text({"senf": F}, {}, {"senf": "Zeitüberschreitung"}))
 check("Farben je Zustand definiert (grau/gelb/grün/rot)", set(K.FARBEN) == {K.GRAU, K.GELB, K.GRUEN, K.ROT})
 
 # erwartete IB-Lab-Module (Weichen-Regeln)
@@ -338,14 +338,14 @@ check("… keine „Senf auffällig“-Prüfzeile mehr, keine Empfehlung, Becken
       K.SENF_AUFFAELLIG not in v8.text and "empfohlen" not in v8.text and "Regelrechte Darstellung des Beckens." in bk8
       and "Osteochondrose" not in bk8, v8.text)
 check("… Fußleiste „Senf übernommen – bitte prüfen (Titel)“, nie im Text; Senf-Zeilen für die Farbe",
-      "Senf übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen)" in v8.senf_hinweise
+      "Vorschlag übernommen – bitte prüfen (Röntgen der LWS in 2 Ebenen)" in v8.senf_hinweise
       and K.SENF_UEBERNOMMEN not in v8.text and "Nebenbefund: Aortensklerose." in v8.senf_zeilen
       and all(z in v8.text for z in v8.senf_zeilen) and not any("Lordose" in z for z in v8.senf_zeilen),
       str(v8.senf_hinweise) + str(v8.senf_zeilen))
 v9 = K.vorschlag([FUSS2], T, senf=ABL, ctx=ctx_fuer([FUSS2], BS), ibl_bausteine=BS)
 check("Standard mit FROG: Senf-Sätze + IB-Lab-Sätze, Abgleich-Prüfzeile bleibt rot, IB-Lab-Satz nicht senf-markiert",
       "Varusstellung der Kleinzehe beidseits" in v9.text and "Gelenkspalt MTP I beidseits erhalten" in v9.text
-      and "⚠ Prüfen: Senf Hallux valgus beidseits" in v9.text
+      and "⚠ Prüfen: Vorschlag Hallux valgus beidseits" in v9.text
       and not any("Varusstellung" in z for z in v9.senf_zeilen), v9.text + str(v9.senf_zeilen))
 v10 = K.vorschlag([LWS, BUE], T, senf=ZWEI, ctx=ctx_fuer([LWS, BUE]), ibl_bausteine=[], senf_vorschlag=False)
 check("Rückweg senf_vorschlag=False (KOMPAKT_SENF = hinweis) = 3.35.30: Normaltext + „Senf auffällig“-Prüfzeile",

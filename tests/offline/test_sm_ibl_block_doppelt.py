@@ -198,7 +198,7 @@ SENF_C = ablage(NR_C, "auffaellig", ["(Senf zu HIPPO: unauffällig)", "RH 87 · 
                               {"art": "klammer", "modul": "hippo", "text": "Senf: unauffällig"}]},
                 senf_original=["RH 87 · bü · unauffällig (Vergleich: Voraufnahme vor 2 J)"])
 t, api_c = fenster(SENF_C, NR_C)
-SOLL_C = ["Diktat.", R0, "⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+SOLL_C = ["Diktat.", R0, "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
           "Röntgen des Beckens:", "IB Lab (HIPPO):", SAETZE_C[0], "Grenzwertige Überdachung des rechten Hüftkopfes.",
           "Vergleich: Voraufnahme vor 2 J", R1]
 check("C1 SpeechMagic-Fenster RH 87 = Soll: ⚠ oben, Titel „Röntgen des Beckens:“, HIPPO darunter, Vergleich zuletzt",
@@ -232,7 +232,7 @@ SENF_E = ablage("20991216043", "auffaellig", ["RH 43 · bü · Befund: Geringe C
                              "IB Lab: HIPPO Beckenschiefstand von 12 mm, rechts tieferstehend."])
 ze = S.abgleich_klar(SENF_E["zeilen"], SENF_E)
 check("E1 Satz steht nirgends im Block → ⚠ mit Originalsatz, kein verbogener Kasus",
-      ze[-1] == "⚠ Prüfen: HIPPO – Beckenschiefstand von 12 mm, rechts tieferstehend. – im Senf nicht genannt"
+      ze[-1] == "⚠ Prüfen: HIPPO – Beckenschiefstand von 12 mm, rechts tieferstehend. – im Vorschlag nicht genannt"
       and not any("meldet" in z for z in ze), ze)
 ze2 = S.abgleich_klar(SENF_E["zeilen"] + ["IB Lab: HIPPO Beckenschiefstand von 12 mm, rechts tieferstehend."], SENF_E)
 check("E2 … steht er als „IB Lab: HIPPO …“-Zeile im Block → keine ⚠-Zeile", not any("⚠" in z for z in ze2), ze2)

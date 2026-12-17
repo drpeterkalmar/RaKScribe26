@@ -59,10 +59,11 @@ check("Senf läuft / weitere Serie läuft → warten; Fehler/übersprungen → n
       M.senf_zeilen(dict(SENF, status="laeuft"))[0] == "warten" and M.senf_zeilen(dict(SENF, weitere_laufen=True))[0]
       == "warten" and M.senf_zeilen(dict(SENF, status="fehler"))[0] == "nichts"
       and M.senf_zeilen(dict(SENF, status="uebersprungen"))[0] == "nichts")
-check("Nachtrag 2: Rahmen „————Senf————“ … „————Senf Ende————“ trägt die Marke (Sicherheitsnetz), Inhalt ohne [SENF]",
+check("senf-rahmen-ohne-wort-n1: Rahmen „————————————“ … „——— ——— ———“ (ohne Wort) trägt die Marke (Sicherheitsnetz), "
+      "Inhalt ohne [SENF]",
       M.hat_senf(z[1][0]) and M.hat_senf(z[1][-1]) and not any("[SENF" in x for x in z[1])
-      and z[1][0] == "————Senf————" and z[1][-1] == "————Senf Ende————"
-      and M.rahmen("minus") == ("----- Senf -----", "----- Senf Ende -----"))
+      and z[1][0] == "————————————" and z[1][-1] == "——— ——— ———"
+      and M.rahmen("minus") == ("------------", "--- --- ---"))
 
 FAELLE = json.loads((ROOT / "tests/offline/snapshots/frog10_bausteine.json").read_text(encoding="utf-8"))["faelle"]
 F = {f["nr"]: f["baustein"] for f in FAELLE}
@@ -687,7 +688,7 @@ takte(w, uhr, 6)
 schliessen(api)
 takte(w, uhr, 6)                                         # sm-diktatnummer-unklar-n2: Warnung erst nach FOLGE_S (keine Fortsetzung)
 check("Sicherheitsnetz: [SENF]-Marke beim Schließen noch drin → Warnung mit Diktatnummer",
-      len(warn) == 1 and warn[0][0] == NR and "Senf-Rahmen" in warn[0][1] and "Vidieren" in warn[0][1], warn)
+      len(warn) == 1 and warn[0][0] == NR and "Vorschlags-Rahmen" in warn[0][1] and "Vidieren" in warn[0][1], warn)
 check("… Merker senf_offen = true (für die spätere Vidierlisten-Prüfung)", w.merker.lesen(NR)["senf_offen"] is True)
 
 # nur kp: rg-Fenster → nichts
@@ -1362,7 +1363,7 @@ api.texte["E100"] = api.texte["E100"].replace(R0 + "\n", "")       # Peter lösc
 schliessen(api)
 takte(w, uhr, 6)                                         # sm-diktatnummer-unklar-n2: Warnung erst nach FOLGE_S (keine Fortsetzung)
 check("Nachtrag 2: nur noch die Endzeile im Diktat → trotzdem Warnung (jede Rahmenzeile zählt)",
-      len(warn) == 1 and "Senf-Rahmen" in warn[0][1] and w.merker.lesen(NR)["senf_offen"] is True, warn)
+      len(warn) == 1 and "Vorschlags-Rahmen" in warn[0][1] and w.merker.lesen(NR)["senf_offen"] is True, warn)
 # Altformat: Diktat aus 3.33.6 mit [SENF]-Zeilen → erkannt, übernehmbar, nichts doppelt
 ALT_TEXT = "Diktat.\r\n[SENF] LWS:\r\n[SENF] Befund: Osteochondrose L5/S1\r\n[SENF] Ergebnis: Osteochondrosis L5/S1.\r\n[SENF] bü: unauffällig"
 w, api, uhr, logs, warn, senf_box = neu_waechter(cfg=cfg_n, senf=SENF_B)
@@ -1384,8 +1385,8 @@ takte(w, uhr, 1)
 oeffnen(api, uhr)
 takte(w, uhr, 6)
 t = api.texte["E100"].replace("\r", "")
-check("Nachtrag 2: SM_SENF_RAHMEN = minus → „----- Senf -----“ … „----- Senf Ende -----“ (Rückfall ohne Gedankenstrich)",
-      t.startswith("----- Senf -----\n") and t.endswith("\n----- Senf Ende -----") and "—" not in t, t)
+check("Nachtrag 2: SM_SENF_RAHMEN = minus → „------------“ … „--- --- ---“ (Rückfall ohne Gedankenstrich, ohne Wort)",
+      t.startswith("------------\n") and t.endswith("\n--- --- ---") and "—" not in t and "Senf" not in t, t)
 
 # ───────────────────────────── Teil 4: Konfiguration + Fenster ─────────────────────────────
 d = tempfile.mkdtemp()

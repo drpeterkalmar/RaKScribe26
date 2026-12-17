@@ -93,17 +93,17 @@ check("lesen schreibt/löscht nichts in der Ablage",
       (sorted(os.listdir(A)), os.path.getmtime(os.path.join(A, "20261121003.json"))) == vorher)
 
 T = senf.anzeige
-check("Anzeige laeuft → „Senf läuft…“", T({"status": "laeuft"}) == ("laeuft", "Senf läuft…"))
+check("Anzeige laeuft → „Vorschlag läuft…“", T({"status": "laeuft"}) == ("laeuft", "Vorschlag läuft…"))
 check("Anzeige unauffällig → „Knie: unauffällig“ (senf-titel-n1), ohne Untersuchung „Senf: unauffällig“",
       T({"status": "fertig", "befund": "unauffaellig", "zeilen": ["RH 5 · Knie · unauffällig"]})
       == ("fertig", "Knie: unauffällig")
-      and T({"status": "fertig", "befund": "unauffaellig", "zeilen": []}) == ("fertig", "Senf: unauffällig"))
+      and T({"status": "fertig", "befund": "unauffaellig", "zeilen": []}) == ("fertig", "Vorschlag: unauffällig"))
 check("Anzeige auffällig → die Zeile(n)",
       T({"status": "fertig", "befund": "auffaellig", "zeilen": [SENF_ZEILE, SENF_ZEILE2]})
       == ("fertig", FELD2))
-check("Anzeige fehler / uebersprungen → „Senf: kein Ergebnis“",
-      T({"status": "fehler"}) == ("kein", "Senf: kein Ergebnis")
-      and T({"status": "uebersprungen"}) == ("kein", "Senf: kein Ergebnis"))
+check("Anzeige fehler / uebersprungen → „Vorschlag: kein Ergebnis“",
+      T({"status": "fehler"}) == ("kein", "Vorschlag: kein Ergebnis")
+      and T({"status": "uebersprungen"}) == ("kein", "Vorschlag: kein Ergebnis"))
 check("Anzeige nicht beurteilbar + weitere Serie läuft",
       T({"status": "fertig", "befund": "nicht_beurteilbar", "zeilen": ["RH 3 · HWS · Bild unscharf"],
          "weitere_laufen": True}) == ("fertig", "HWS: nicht beurteilbar\nRH 3 · HWS · Bild unscharf\n"
@@ -146,7 +146,7 @@ le = Lese(("fehlt", None), ("da", {"status": "laeuft"}), ("da", {"status": "laeu
 v = senf.Verfolgung("a", "20261121004", A, 1000.0, lese=le, starte=sofort)
 out, ende = lauf(v)
 check("Verfolgung: keine Datei → „läuft“, alle 5 s nachladen (sm-waechter-bleibt-n1, vorher 15 s), Ergebnis eingeblendet, dann Nachlese",
-      out == [(0, ("laeuft", "Senf läuft…")), (15.0, ("fertig", "Senf: unauffällig"))] and ende == 900.0 and le.n >= 4,
+      out == [(0, ("laeuft", "Vorschlag läuft…")), (15.0, ("fertig", "Vorschlag: unauffällig"))] and ende == 900.0 and le.n >= 4,
       (out, ende, le.n))
 # kaiscribe-sm-waechter-bleibt-n1 (23.11., RH 20): Auftrag 08:40:13, Senf fertig 08:42:04 (+111 s), EOL 08:42:12 (+119 s).
 # Mit 15 s gelesen bei +105 und +120 → verpasst; mit 5 s spätestens bei +115 → vor EOL im Feld.
@@ -174,18 +174,18 @@ for nach, soll in ((15, False), (senf.NACHLADEN_S, True)):
 le = Lese(("da", {"status": "laeuft"}))
 v = senf.Verfolgung("a", "20261121005", A, 1000.0, lese=le, starte=sofort)
 out, ende = lauf(v)
-check("Verfolgung: läuft länger als 10 min → aufhören, „Senf: kein Ergebnis“, höchstens 121 Lesungen",
-      out[0] == (0, ("laeuft", "Senf läuft…")) and out[-1][1] == ("kein", "Senf: kein Ergebnis")
+check("Verfolgung: läuft länger als 10 min → aufhören, „Vorschlag: kein Ergebnis“, höchstens 121 Lesungen",
+      out[0] == (0, ("laeuft", "Vorschlag läuft…")) and out[-1][1] == ("kein", "Vorschlag: kein Ergebnis")
       and ende is not None and ende <= 600 and le.n <= 121, (out, ende, le.n))
 # opus-senf-abgleich-ibl-vara-n1-einspielen: Abgleich IB Lab/Vara (Eintrag a_…), später v 1 → 2
 A_V1 = {"id": "a_0123456789ab", "art": "Abgleich", "befund": "", "zeilen": ["Vara: neutral (Score 50/100)"], "pruefen": False,
         "abgleich": [{"art": "zusatz", "modul": "kl", "text": "IB Lab: KL 3 re."}, {"art": "vara", "modul": "vara", "text": "x"}]}
 d_un = {"status": "fertig", "befund": "unauffaellig", "zeilen": [], "v": 1, "eintraege": [A_V1]}
 check("Anzeige unauffällig + Abgleich: Vara-Zeile und IB-Lab-Übereinstimmung im Sammelblock unter „Senf: unauffällig“",
-      senf.anzeige(d_un) == ("fertig", "Senf: unauffällig\n\nIB Lab / Vara:\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."), senf.anzeige(d_un))
+      senf.anzeige(d_un) == ("fertig", "Vorschlag: unauffällig\n\nIB Lab / Vara:\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."), senf.anzeige(d_un))
 check("Anzeige unauffällig ohne a_-Eintrag bleibt „Senf: unauffällig“",
       senf.anzeige({"status": "fertig", "befund": "unauffaellig", "eintraege": [{"id": "f_1", "zeilen": ["x"]}]})
-      == ("fertig", "Senf: unauffällig"))
+      == ("fertig", "Vorschlag: unauffällig"))
 d_pr = {"status": "fertig", "befund": "auffaellig", "v": 2, "zeilen": ["⚠ Prüfen: Seite", SENF_ZEILE],
         "eintraege": [dict(A_V1, zeilen=["⚠ Prüfen: Seite", "Vara: suspekt (Score 84/100)"], pruefen=True)]}
 t = senf.anzeige(d_pr)[1].split("\n")
@@ -198,8 +198,8 @@ le = Lese(("da", d_v1), ("da", d_v1), ("da", d_v1), ("da", d_v2))
 v = senf.Verfolgung("a", "20261121008", A, 1000.0, lese=le, starte=sofort)
 out, ende = lauf(v)
 check("Verfolgung: fertig v1 → nach 15 s Nachlese höheres v → Feld zeigt die Vara-Zeile (genau einmal neu)",
-      out == [(0, ("fertig", "Senf: unauffällig")),
-              (45.0, ("fertig", "Senf: unauffällig\n\nIB Lab / Vara:\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."))] and ende == 900.0, (out, ende))
+      out == [(0, ("fertig", "Vorschlag: unauffällig")),
+              (45.0, ("fertig", "Vorschlag: unauffällig\n\nIB Lab / Vara:\nVara: neutral (Score 50/100)\nIB Lab: KL 3 re."))] and ende == 900.0, (out, ende))
 le = Lese(("da", d_v2), ("da", d_v1))
 v = senf.Verfolgung("a", "20261121008", A, 1000.0, lese=le, starte=sofort)
 out, ende = lauf(v)
@@ -212,7 +212,7 @@ out, ende = lauf(v)
 check("Verfolgung: keine Ablage/kein Laufwerk → Feld aus, sofort Schluss", out == [(0, ("aus", ""))] and ende == 0
       and le.n == 1, (out, ende, le.n))
 v = senf.Verfolgung("a", "20261121007", A, 1000.0, lese=Lese(("da", {"status": "fehler"})), starte=sofort)
-check("Verfolgung: fehler → „kein Ergebnis“, Schluss", lauf(v) == ([(0, ("kein", "Senf: kein Ergebnis"))], 0))
+check("Verfolgung: fehler → „kein Ergebnis“, Schluss", lauf(v) == ([(0, ("kein", "Vorschlag: kein Ergebnis"))], 0))
 
 # hängendes Netz: Thread kommt nie zurück → nach 1 s Feld aus, kein zweiter Thread, solange er hängt
 gestartet = []
@@ -440,7 +440,7 @@ tb.sel = None
 S.CLIPBOARD.data = {13: "x"}
 check("Knopf „Kopieren“ → ganzer Senf, Hinweis „Senf kopiert“",
       app.senf_kopieren(aus_knopf=True) and S.CLIPBOARD.data.get(13) == FELD2
-      and getattr(app, "_letzter_hinweis", "") == "Senf kopiert")
+      and getattr(app, "_letzter_hinweis", "") == "Vorschlag kopiert")
 check("Kopieren ändert das Feld nicht, Befundfeld ohne Senf",
       app.senf_box.text == FELD2 and "RH 12" not in app.result_text.text)
 S.CLIPBOARD.gesperrt = True
@@ -481,10 +481,10 @@ mod.CFG.senf_anzeige = ["kp"]
 # Status je Fall im echten Ablauf
 for nr, d, soll in (("20261121014", {"status": "fertig", "befund": "unauffaellig", "zeilen": ["RH 1 · Knie · unauffällig"]},
                      "Knie: unauffällig"),
-                    ("20261121015", {"status": "uebersprungen"}, "Senf: kein Ergebnis"),
-                    ("20261121016", {"status": "fehler", "grund": "zeit"}, "Senf: kein Ergebnis"),
-                    ("20261121017", {"status": "laeuft"}, "Senf läuft…"),
-                    ("20261121018", None, "Senf läuft…")):
+                    ("20261121015", {"status": "uebersprungen"}, "Vorschlag: kein Ergebnis"),
+                    ("20261121016", {"status": "fehler", "grund": "zeit"}, "Vorschlag: kein Ergebnis"),
+                    ("20261121017", {"status": "laeuft"}, "Vorschlag läuft…"),
+                    ("20261121018", None, "Vorschlag läuft…")):
     app = neue_app()
     if d is not None:
         ablage(SENF, nr, **d)
@@ -496,7 +496,7 @@ for nr, d, soll in (("20261121014", {"status": "fertig", "befund": "unauffaellig
     if nr == "20261121018":
         ablage(SENF, nr, status="fertig", befund="auffaellig", zeilen=[SENF_ZEILE])
         S.pump(app, lambda: False, 0.2)
-        check("… vor Ablauf der 15 s bleibt „läuft“ stehen (kein Dauerlesen)", app.senf_box.text == "Senf läuft…"
+        check("… vor Ablauf der 15 s bleibt „läuft“ stehen (kein Dauerlesen)", app.senf_box.text == "Vorschlag läuft…"
               and len(app._spaet) == 1, (app.senf_box.text, len(app._spaet)))
         nachladen(app)
         S.pump(app, lambda: app.senf_box.text == FELD1, 3)

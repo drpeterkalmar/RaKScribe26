@@ -86,7 +86,7 @@ def aktiv(kuerzel, schalter=None):
 
 # ───────────────────────────── Satz-Zerlegung + Sprachbefehle ─────────────────────────────
 _BEFEHL_ANFANG = (r"notiz|notitz|korrigier|ersetz|streich|lösch|loesch|entferne|rückgängig|rueckgaengig|seite\s|"
-                  r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:|senf\s|"
+                  r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:|senf\s|vorschlag\s|"
                   r"unverändert\s+zur|unveraendert\s+zur")
 _TRENN = re.compile(r"(?<=[.!?])\s+(?=(?:" + _BEFEHL_ANFANG + r"))", re.I)
 _PUNKT_WORT = re.compile(r"\s+(?:punkt)(?=\s|$)", re.I)
@@ -636,7 +636,7 @@ def senf_punkte(senf, leistungen=None):
             if k is None:
                 k = next((i for i in frei if _teilt_nomen(punkte[i][0], e)), None)
             if k is None:
-                punkte.append(["", e])
+                punkte.append(["", e, None])     # senf-rahmen-ohne-wort-n1: war 2-teilig → Absturz beim Entpacken
             else:
                 punkte[k][1] = e
         for bef, e, tr in punkte:
@@ -1126,7 +1126,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
 
     def senf_rein(nummern, ordnung, alle=False):
         if not punkte:
-            st.meldungen.append("⚠ Senf ist (noch) nicht da – nichts übernommen")
+            st.meldungen.append("⚠ Vorschlag ist (noch) nicht da – nichts übernommen")
             return
         schon = {x.nr for x in D if x.herkunft == "senf"}
         if alle:
@@ -1135,7 +1135,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         else:
             fehlt = [n for n in nummern if not any(p.nr == n for p in punkte)]
             if fehlt:
-                st.meldungen.append(f"⚠ Senf {', '.join(map(str, fehlt))} gibt es nicht (1–{len(punkte)})")
+                st.meldungen.append(f"⚠ Vorschlag {', '.join(map(str, fehlt))} gibt es nicht (1–{len(punkte)})")
             wahl = [p for p in punkte if p.nr in nummern and p.nr not in schon]
             aus = []
         n_vor = len(D)
@@ -1148,10 +1148,10 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         dazu = len(D) - n_vor
         if dazu:
             rueck.append(lambda n=dazu: [D.pop() for _ in range(n)])
-            st.meldungen.append(f"✓ Senf {', '.join(str(p.nr) for p in wahl)} übernommen"
+            st.meldungen.append(f"✓ Vorschlag {', '.join(str(p.nr) for p in wahl)} übernommen"
                                 + (f" (nicht dabei: {', '.join(map(str, aus))} – ⚠/Trauma/Tumor, nur einzeln)" if aus else ""))
-        elif not st.meldungen or not st.meldungen[-1].startswith("⚠ Senf"):
-            st.meldungen.append("Senf: nichts (mehr) zu übernehmen"
+        elif not st.meldungen or not st.meldungen[-1].startswith("⚠ Vorschlag"):
+            st.meldungen.append("Vorschlag: nichts (mehr) zu übernehmen"
                                 + (f" – {', '.join(map(str, aus))} nur einzeln (⚠/Trauma/Tumor)" if aus else ""))
 
     def ersetzen(alt, neu, ordnung, nr=None, quelle="Korrigiert"):
@@ -1287,13 +1287,13 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                 for n in b.nummern:
                     p = next((x for x in punkte if x.nr == n), None)
                     if p is None:
-                        st.meldungen.append(f"⚠ Senf {n} gibt es nicht")
+                        st.meldungen.append(f"⚠ Vorschlag {n} gibt es nicht")
                         continue
                     if not any(x["nr"] == n for x in st.senf_falsch):
                         st.senf_falsch.append({"nr": n, "untersuchung": p.untersuchung, "befund": p.befund,
                                                "ergebnis": p.ergebnis})
                         rueck.append(lambda: st.senf_falsch.pop())
-                    st.meldungen.append(f"✓ Senf {n} als falsch gemerkt (gesammelt, nicht im Befund)")
+                    st.meldungen.append(f"✓ Vorschlag {n} als falsch gemerkt (gesammelt, nicht im Befund)")
             elif b.art == "satz_falsch":                  # Satz-Bibliothek (wortlaut-auto-uebernahme-n1, Regel E)
                 for n in b.nummern:
                     e = sb.eintrag(n) if sb is not None else None

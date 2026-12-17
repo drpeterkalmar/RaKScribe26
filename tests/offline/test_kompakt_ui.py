@@ -182,7 +182,7 @@ check("Leistungen da → Feld vorbefüllt mit dem Normalgerüst der CAS-Untersuc
       and "## Befund" in t1 and "## Ergebnis" in t1, t1[:200])
 check("Kopfzeile: RH-Nr. + Untersuchung", app._kp_kopf.startswith("RH 44 · ") and "Fuß" in app._kp_kopf, app._kp_kopf)
 check("Lämpchen gelb: Senf und IB Lab (FROG) werden erwartet, liegen noch nicht vor",
-      app._kp_lampe == kp.GELB and "Senf … wartet" in app._kp_lampe_text and "IB Lab … wartet" in app._kp_lampe_text
+      app._kp_lampe == kp.GELB and "Vorschlag … wartet" in app._kp_lampe_text and "IB Lab … wartet" in app._kp_lampe_text
       and "Vara – nicht zuständig" in app._kp_lampe_text, app._kp_lampe_text)
 
 ibl("k2", "20261205044", [F19["bruecke_neu"]])
@@ -201,7 +201,7 @@ t3 = app.result_text.text
 check("Senf kommt (Feld unberührt, Senf auffällig) → Senf-Titel, Senf-Befund als Vorschlag + FROG, Abgleich-Prüfzeile, "
       "keine „Senf auffällig“-Zeile (senf-vorschlag-wie-sm-n1, wie im SM-Fenster)",
       t3.startswith("## Röntgen beider Füße in 2 Ebenen") and "Gelenkspalt MTP I beidseits erhalten." in t3
-      and "⚠ Prüfen: Senf Hallux valgus" in t3 and "Varusstellung der Kleinzehe beidseits" in t3
+      and "⚠ Prüfen: Vorschlag Hallux valgus" in t3 and "Varusstellung der Kleinzehe beidseits" in t3
       and kp.SENF_AUFFAELLIG not in t3 and "Das Fußskelett ist nach Form" not in t3, t3)
 check("… Fußleiste „Senf übernommen – bitte prüfen“ (Warnungen „senf“), nicht im Text",
       any(h.startswith(kp.SENF_UEBERNOMMEN) for h in app._kp_warnungen.get("senf", [])) and kp.SENF_UEBERNOMMEN not in t3,
@@ -211,7 +211,7 @@ check("… Senf-Zeilen im Feld senf-gelb markiert (eigene Farbe, nur Anzeige)",
       and not any("Varusstellung" in z for z in app._kp_senf_zeilen), app._kp_senf_zeilen)
 check("kein Modellaufruf beim Öffnen/Vorbefüllen (Befund-KI und Korrektur unberührt)", MODELL == [], MODELL)
 check("Lämpchen grün: Senf + IB Lab eingebaut, Vara nicht zuständig", app._kp_lampe == kp.GRUEN
-      and app._kp_lampe_text.startswith("Senf ✓ eingebaut") and "IB Lab ✓ eingebaut" in app._kp_lampe_text,
+      and app._kp_lampe_text.startswith("Vorschlag ✓ eingebaut") and "IB Lab ✓ eingebaut" in app._kp_lampe_text,
       (app._kp_lampe, app._kp_lampe_text))
 check("Senf-Feld bleibt aus (Senf steht im Befund)", not app.senf_zeile.sichtbar)
 check("Zurück (Reset) = dieser Vorschlag", app._stand_erst == t3)
@@ -248,13 +248,13 @@ t5 = app.result_text.text
 check("Senf nach Edit: Peters Text bleibt Zeile für Zeile, nur Prüfzeilen (Abgleich + „Senf auffällig“), Senf-Sätze "
       "nicht im Text, sondern in der Fußleiste (lws-becken-n1; Peters Text hat Vorrang, kein „übernommen“)",
       all(z in t5.split("\n") for z in peter.split("\n")) and "Gelenkspalt MTP I" not in t5
-      and "⚠ Prüfen: " + kp.SENF_AUFFAELLIG in t5 and "⚠ Prüfen: Senf Hallux valgus" in t5
+      and "⚠ Prüfen: " + kp.SENF_AUFFAELLIG in t5 and "⚠ Prüfen: Vorschlag Hallux valgus" in t5
       and len(t5.split("\n")) > len(peter.split("\n"))
       and any("Gelenkspalt MTP I" in h for h in app._kp_warnungen.get("senf", [])), t5)
 n5 = t5.count("⚠")
 app._kp_senf_neu()
 check("nie doppelt (gleicher Senf noch einmal)", app.result_text.text.count("⚠") == n5)
-check("Meldung in der Fußleiste: Senf nachgekommen", "Senf nachgekommen" in app._kp_status_text(), app._kp_status_text())
+check("Meldung in der Fußleiste: Senf nachgekommen", "Vorschlag nachgekommen" in app._kp_status_text(), app._kp_status_text())
 
 # ───────────────────────────── 7. Diktat ohne Cursor → Ergänzung + Neu strukturieren ─────────────────────────────
 UMBAU = []
@@ -281,7 +281,7 @@ takt(app, 0.5)
 app._cas_einmal()
 takt(app, 2.0)
 check("Senf mit Fehler → Lämpchen rot („kein Ergebnis“), Diktieren nicht blockiert", app._kp_lampe == kp.ROT
-      and "Senf ✗ kein Ergebnis" in app._kp_lampe_text and app.result_text.text.startswith("## Fuß"),
+      and "Vorschlag ✗ kein Ergebnis" in app._kp_lampe_text and app.result_text.text.startswith("## Fuß"),
       (app._kp_lampe, app._kp_lampe_text))
 r = mod.messagebox.askyesno("Bereits diktiert", "Fall 20261205046 wurde heute schon diktiert. Trotzdem?")
 check("askyesno im Kompaktmodus → Ja/Nein-Leiste im Fenster, keine messagebox", r is True and FRAGEN
@@ -307,7 +307,7 @@ check("☰ → Kompaktansicht: wieder kompakt, gemerkt", app._kompakt
       and mod.einstellung_lesen("kp_ansicht", {}).get("kp") == "kompakt")
 
 # ───────────── Schönheitsfehler aus den EXE-Screenshots (kaiscribe-kompakt-handy-n1, 05.12.2026) ─────────────
-app._kp_lampe_text = "Senf ✓ eingebaut 11:21 · IB Lab ✓ eingebaut 11:21 · Vara – nicht zuständig"
+app._kp_lampe_text = "Vorschlag ✓ eingebaut 11:21 · IB Lab ✓ eingebaut 11:21 · Vara – nicht zuständig"
 app._kp_tipp(True)
 check("Lämpchen-Detail steht unten in der Statuszeile (verdeckt den Titel nicht mehr)",
       app._kp_status_text() == app._kp_lampe_text, app._kp_status_text())

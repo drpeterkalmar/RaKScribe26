@@ -177,7 +177,7 @@ with tempfile.TemporaryDirectory() as t:
     # „Senf übernommen – bitte prüfen“, keine „Senf auffällig“-Zeile; HIPPO-Satz bleibt
     check("kp: auffälliger Senf als Vorschlag (Coxarthrose im Befund), „Senf übernommen“-Hinweis, keine Prüfzeile, Vara nie",
           "Coxarthrose" in f11["kp"]["text"] and "Senf auffällig" not in f11["kp"]["text"]
-          and any(h.startswith("Senf übernommen – bitte prüfen") for h in f11["kp"]["hinweise"])
+          and any(h.startswith("Vorschlag übernommen – bitte prüfen") for h in f11["kp"]["hinweise"])
           and "vara" not in json.dumps(g, ensure_ascii=False).lower(), f11["kp"])
     check("Senf-Feld nur für Kürzel in SENF_ANZEIGE (hier rg), kp hat den Senf im Vorschlag",
           f11["kp"]["senf"] is None and f11["rg"]["senf"] and "Coxarthrose" in f11["rg"]["senf"], f11)

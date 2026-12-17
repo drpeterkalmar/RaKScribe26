@@ -1766,7 +1766,7 @@ class RaKScribeApp(ctk.CTk):
         # EOL oder Zwischenablage; markieren + Strg+C bzw. „Kopieren“ nur auf Peters Aktion (Nachtrag 20.11.).
         self.senf_zeile = ctk.CTkFrame(self, fg_color="#2A2412", corner_radius=0, height=60)
         self.senf_zeile.pack_propagate(False)
-        ctk.CTkLabel(self.senf_zeile, text="Senf\nnur Hinweis", font=(UI_FONT, 11, "bold"), text_color=WARN_AMBER,
+        ctk.CTkLabel(self.senf_zeile, text="Vorschlag\nnur Hinweis", font=(UI_FONT, 11, "bold"), text_color=WARN_AMBER,
                      width=86, justify="left", anchor="w").pack(side="left", padx=(18, 8))
         self.senf_kopier_knopf = ctk.CTkButton(self.senf_zeile, text="⧉ Kopieren", width=100,
                                                command=lambda: self.senf_kopieren(aus_knopf=True), **rand_kw, **band_kw)
@@ -4682,9 +4682,9 @@ class RaKScribeApp(ctk.CTk):
     def _sm_warnung_zeigen(self, nr, text):
         """Deutliche, nicht-modale Warnung (bleibt stehen, bis sie weggeklickt wird) + Statuszeile."""
         try:
-            self._kurzhinweis(f"SENF-Zeile noch im Diktat {nr} – vor dem Vidieren löschen", 15000)
+            self._kurzhinweis(f"Vorschlags-Rahmen noch im Diktat {nr} – vor dem Vidieren löschen", 15000)
             top = tk.Toplevel(self)
-            top.title("KaiScribe – SENF-Zeile noch im Diktat")
+            top.title("KaiScribe – Vorschlags-Rahmen noch im Diktat")
             top.attributes("-topmost", True)
             top.configure(bg="#7A1010")
             tk.Label(top, text=text, bg="#7A1010", fg="white", font=(UI_FONT, 13, "bold"), justify="left",
@@ -6653,7 +6653,7 @@ class RaKScribeApp(ctk.CTk):
 
     def _kp_status_text(self):
         if getattr(self, "_kp_tipp_an", False):      # kompakt-handy-n1: Lämpchen-Detail unten statt über dem Titel
-            return getattr(self, "_kp_lampe_text", "") or "Senf · IB Lab · Vara: kein CAS-Diktat offen"
+            return getattr(self, "_kp_lampe_text", "") or "Vorschlag · IB Lab · Vara: kein CAS-Diktat offen"
         t = getattr(self, "_kp_meldung_text", "")
         if t:
             return t
@@ -6678,7 +6678,7 @@ class RaKScribeApp(ctk.CTk):
 
     def _kp_meldung(self, text, art="info", ms=None):
         """Einzeilige Meldung in der Fußleiste (statt messagebox/Statuspille)."""
-        t = " ".join(str(text or "").split())
+        t = _senf.ohne_senf_wort(" ".join(str(text or "").split()))   # senf-rahmen-ohne-wort-n1
         self._kp_meldung_nr = getattr(self, "_kp_meldung_nr", 0) + 1
         nr = self._kp_meldung_nr
         self._kp_meldung_text, self._kp_meldung_art = t, art
@@ -6696,7 +6696,7 @@ class RaKScribeApp(ctk.CTk):
         w = getattr(self, "_kp_warnungen", None)
         if not isinstance(w, dict):
             w = self._kp_warnungen = {}
-        w[art] = [h for h in (hinweise or []) if h]
+        w[art] = [_senf.ohne_senf_wort(h) for h in (hinweise or []) if h]   # senf-rahmen-ohne-wort-n1: Fußleiste
         self._kp_status_zeigen()
 
     def _kp_frage(self, text):
@@ -6798,7 +6798,7 @@ class RaKScribeApp(ctk.CTk):
             if d is not None and _kp.senf_hat_vara(d):
                 z["vara"] = _kp.EINGEBAUT if getattr(self, "_kp_vara_eingebaut", False) else _kp.DA
             elif z["senf"] == _kp.FEHLER:
-                z["vara"], gruende["vara"] = _kp.FEHLER, "kein Senf"
+                z["vara"], gruende["vara"] = _kp.FEHLER, "kein Vorschlag"
             elif alt >= _kp.VARA_FRIST_S:
                 z["vara"], gruende["vara"] = _kp.FEHLER, "nach 15 min noch nichts"
             else:
@@ -7002,7 +7002,7 @@ class RaKScribeApp(ctk.CTk):
                     tb.insert(f"{pos + 1}.0", z + "\n")
         self._befund_wartet, self._gesendet = True, False
         log(f"[KOMPAKT] Senf nach Änderungen: {len(einf)} Prüfzeile(n) ergänzt, Text unverändert")
-        self._kp_meldung(f"Senf nachgekommen – {len(einf)} Prüfzeile(n) ergänzt, dein Text bleibt", "warn")
+        self._kp_meldung(f"Vorschlag nachgekommen – {len(einf)} Prüfzeile(n) ergänzt, dein Text bleibt", "warn")
         return len(einf)
 
     def _kp_senf_neu(self):
@@ -7174,7 +7174,7 @@ class RaKScribeApp(ctk.CTk):
             return False
         ok = _cb.zwischenablage_setzen(win32clipboard, None, text)
         log(f"[SENF] {'kopiert' if ok else 'NICHT kopiert'} ({len(text)} Zeichen, {'Knopf' if aus_knopf else 'Strg+C'})")
-        self._kurzhinweis("Senf kopiert" if ok else "Senf nicht kopiert – Zwischenablage gesperrt", 3000)
+        self._kurzhinweis("Vorschlag kopiert" if ok else "Vorschlag nicht kopiert – Zwischenablage gesperrt", 3000)
         return ok
 
     def _chirp_sm_an(self):
@@ -8541,7 +8541,7 @@ def sm_waechter_main(nachfolger=False):
             while warnungen:
                 nr, text = warnungen.popleft()
                 top = tk.Toplevel(root)
-                top.title("KaiScribe – SENF-Zeile noch im Diktat")
+                top.title("KaiScribe – Vorschlags-Rahmen noch im Diktat")
                 top.attributes("-topmost", True)
                 top.configure(bg="#7A1010")
                 tk.Label(top, text=text, bg="#7A1010", fg="white", font=(UI_FONT, 13, "bold"), justify="left",
