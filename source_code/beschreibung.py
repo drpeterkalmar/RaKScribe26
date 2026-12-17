@@ -453,6 +453,24 @@ def _anwenden_abschnitt(zeilen, saetze, antwort):
     erg = {}
     for x in antwort["ergaenzen"]:
         erg.setdefault(x["nach"], []).append(x["neu"])
+    # n2-übung 17.12.2026 (Qualitäts-Gate ub:RH9): zwei Diagnosen (Halswirbelarthrose + unkovertebrale Arthrose) bekamen
+    # denselben K&L-Satz → stand doppelt im Befund. Ein Satz, der im Abschnitt schon steht oder schon dazukam, kommt nicht
+    # noch einmal (ersetzter Normalsatz fällt dann weg).
+    def _k(x):
+        return re.sub(r"\s+", " ", (x or "").strip().rstrip(".")).lower()
+    da = {_k(s["text"]) for s in saetze if s["nr"] not in ers}
+    for nr in sorted(ers):
+        if ers[nr] and _k(ers[nr]) in da:
+            ers[nr] = ""
+        elif ers[nr]:
+            da.add(_k(ers[nr]))
+    for nr in sorted(erg):
+        rest = []
+        for x in erg[nr]:
+            if x and _k(x) not in da:
+                da.add(_k(x))
+                rest.append(x)
+        erg[nr] = rest
     je_zeile = {}
     for s in saetze:
         je_zeile.setdefault(s["zeile"], []).append(s)
