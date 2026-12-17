@@ -45,7 +45,7 @@
   Soll 147/147 inkl. `RH59-FUSS-ARTHRODESE-KOPPLUNG` und `RH59-FUSS-OHNE-ARTHRODESE`, Browser 125/125, Nur-Befund-Aufnahme
   im Browser, VM-Gate und Qualitäts-Gate grün. Den Beleg und das Auffrischen der Übung („Morgen“ = 3.35.50) hat
   `kaiscribe-diagnose-beschreibung-n2-uebung` schon erledigt. Hier war deshalb kein neuer Beleg und kein neues Auffrischen nötig.
-- Die Fix-Version dieses Jobs (3.35.51 oder höher, siehe Commit) ändert nur das Protokollieren. Sie bekommt ihren Beleg mit
+- Die Fix-Version dieses Jobs (**3.35.52**, main 6a2dd76) ändert nur das Protokollieren. Sie bekommt ihren Beleg mit
   dem nächsten Freigabe-Lauf. Den Browser-Weg gibt es am Hetzner nicht. Die Typprüfung (tsc/eslint) ist hier nicht nötig,
   weil kein TS/Web-Code geändert wurde.
 - **Ordi: kein Tausch, bleibt 3.35.34.** Georgs Ok aus der Übung liegt nicht vor (Karten #783 und #837 offen).
@@ -54,7 +54,7 @@
 RH59 (Fuß rechts, 16.12.): Die Herkunft ist geklärt.
 1. Den Arthrodese-Satz hat Georg diktiert. Er kam nicht aus dem Senf: Der Senf hatte einen anderen Wortlaut (mit Fersensporn und „MTP I“), und es gab keine Senf-Übernahme.
 2. „Gelenkspaltpunkt“ und „Sto sehr“ kamen direkt aus der Spracherkennung. Die Korrektur aus 3.35.37 greift genau dort.
-3. Neu behoben: Der Fall wurde nur mit Pause diktiert und dann das Fenster geschlossen. Dabei wurde kein Lauf-Protokoll gespeichert. Jetzt wird es auch beim Schließen oder Abbrechen gespeichert.
+3. Neu behoben (3.35.52): Der Fall wurde nur mit Pause diktiert und dann das Fenster geschlossen. Dabei wurde kein Lauf-Protokoll gespeichert. Jetzt wird es auch beim Schließen oder Abbrechen gespeichert.
 In der Übung läuft „Morgen“ 3.35.50, voll geprüft (147/147 Soll-Fälle, beide RH59-Fälle grün).
 In der Ordi läuft weiter 3.35.34. Getauscht wird nach deinem Ok aus der Übung.
 👉 Georg: Übung „Morgen“ (3.35.50) ansehen und Ok für die Ordi geben, bis 19.12. (Karte #837/#783)
