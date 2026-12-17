@@ -360,6 +360,19 @@
   {
    "in": "zusätzlich Don-Aufnahme beidseits",
    "out": "zusätzlich Dunn-Aufnahme beidseits"
+  },
+  {
+   "in": "Sto sehr durchbauter Gelenkspalt. Mäßiggradige Osteophyten.",
+   "out": "Knöchern durchbauter Gelenkspalt. Mäßiggradige Osteophyten."
+  },
+  {
+   "in": "Arthrodese, sto sehr durchbaut. Platte. Sto sehr durchbauter Gelenkspalt",
+   "out": "Arthrodese, knöchern durchbaut. Platte. Knöchern durchbauter Gelenkspalt"
+  },
+  {
+   "in": "Sto sehr gut",
+   "out": "Sto sehr gut",
+   "keep": true
   }
  ]
 }

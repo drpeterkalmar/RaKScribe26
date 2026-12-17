@@ -1006,10 +1006,53 @@ def _stt_satzende(nach):
     return bool(_STT_SATZENDE.match(nach))
 
 
+# kaiscribe-rh59-punkt-senf-kopplung-n1 (Georg 16.12.2026, RH59 Fuß rechts, Transcribe 1): „… durchbauter
+# Gelenkspaltpunkt mäßiggradige Osteophyten … am ehemaligen Gelenkspaltpunkt.“ – das gesprochene „Punkt“ klebte als
+# Wortende am Hauptwort, die Wort-Regel oben (nur ganze Wörter) griff deshalb nicht. Angeklebt = Wort endet auf klein
+# „punkt“, Stamm ≥ 5 Buchstaben ohne Fugen-s/Bindestrich am Ende, und das Wort ist kein echtes Kompositum auf -punkt
+# (_STT_PUNKT_ECHT: Druck-, Schmerz-, Mess-, Zeit-, Mittel-, Schwer-, Trigger-, Ansatz- …punkt bleiben; kurze Stämme wie
+# End-/Fix-/Fußpunkt ohnehin). → „Gelenkspalt.“; ein klein geschriebenes Wort danach beginnt den Satz groß
+# („Gelenkspalt. Mäßiggradige …“), vor einer Zahl bleibt alles. Sync: befundRegeln.ts STT_KLEBEPUNKT.
+_STT_KLEBEPUNKT = re.compile(r"(?<![\w-])([A-Za-zÄÖÜäöüß]{4,}[A-RT-Za-rt-zÄÖÜäöüß])punkt(?![\w-])")
+_STT_PUNKT_ECHT = re.compile(
+    r"(?:druck|schmerz|mess|zeit|mittel|schwer|höhe|tief|tiefst|höchst|end|ansatz|trigger|dreh|kontakt|knoten|schnitt|"
+    r"scheitel|wende|stand|brenn|haupt|null|stütz|angel|kern|treff|start|ziel|umkehr|sammel|einstich|kipp|grenz|"
+    r"rand|bild|licht|farb|siede|gefrier|schmelz|tau|halte|wechsel|stich|tast|referenz|kontroll|lot|eck|fix|"
+    r"doppel|strich|akupunktur|maximal|minimal|gipfel|tender|mcburney|lanz|erb|valleix)punkt$")
+
+
+def _stt_klebepunkt(text, nur_satzende=False):
+    """„Gelenkspaltpunkt mäßiggradige …“ → „Gelenkspalt. Mäßiggradige …“ (siehe _STT_KLEBEPUNKT)."""
+    if not text or "punkt" not in text:
+        return text
+    res, pos = "", 0
+    for m in _STT_KLEBEPUNKT.finditer(text):
+        wort = m.group(0)
+        if _STT_PUNKT_ECHT.search(wort.lower()):
+            continue
+        danach = text[m.end():]
+        nach = danach.lstrip(" \t")
+        if nach[:1].isdigit():
+            continue                                         # „…punkt 3“: nicht anfassen
+        if nur_satzende and not _stt_satzende(nach):
+            continue
+        res += text[pos:m.start()] + m.group(1) + "."
+        rest = _STT_NACH_ZEICHEN.match(danach)               # „Gelenkspaltpunkt.“ → ein Zeichen
+        pos = m.end() + (rest.end() if rest else 0)
+        weiter = text[pos:]
+        nach2 = weiter.lstrip(" \t")
+        if nach2[:1].islower() and nach2[:1].isalpha():     # „Gelenkspalt. Mäßiggradige …“
+            ws = weiter[:len(weiter) - len(nach2)]
+            res += ws + nach2[:1].upper()
+            pos += len(ws) + 1
+    return res + text[pos:] if res else text
+
+
 def stt_woerter(text, nur_satzende=False):
     """Nackte Satzzeichen-Wörter („Punkt“, „Doppelpunkt“, „Semikolon“, „Fragezeichen“, „Komma“ …) → Zeichen, Leerzeichen
     davor weg, Großschreibung danach wie diktiert, doppelte Zeichen einfach. nur_satzende=True (fertiger Befund): nur ein
-    Wort, auf das Zeilenende oder ein Satzzeichen folgt."""
+    Wort, auf das Zeilenende oder ein Satzzeichen folgt. Angeklebtes „…punkt“ („Gelenkspaltpunkt“) → _stt_klebepunkt."""
+    text = _stt_klebepunkt(text, nur_satzende)
     if not text or not _STT_WORT.search(text):
         return text
     res, pos = "", 0
@@ -1056,7 +1099,7 @@ def stt_woerter(text, nur_satzende=False):
 def stt_woerter_befund(report):
     """Absicherung im fertigen Befund: ein gesprochenes Satzzeichen-Wort am Satz-/Zeilenende („… Skoliose Punkt“,
     „… Skoliose Punkt.“) → Zeichen. Überschriften bleiben."""
-    if not report or not _STT_WORT.search(report):
+    if not report or not (_STT_WORT.search(report) or _STT_KLEBEPUNKT.search(report)):
         return report
     return "\n".join(z if z.lstrip().startswith("#") else stt_woerter(z, nur_satzende=True) for z in report.split("\n"))
 
@@ -1065,7 +1108,7 @@ def stt_woerter_edits(report):
     """kaiscribe-punkt-satzende-n1: stt_woerter_befund als Edits [(a, b, neu)] (aufsteigend, je Edit innerhalb einer
     Zeile) – für die letzte Sicherung vor EOL/Brücke, damit Cursor/Fett/Farben im Befundfeld stehen bleiben
     (wie nummern_edits). edits_anwenden(report, edits) == stt_woerter_befund(report)."""
-    if not report or not _STT_WORT.search(report):
+    if not report or not (_STT_WORT.search(report) or _STT_KLEBEPUNKT.search(report)):
         return []
     import difflib
     edits, pos = [], 0
@@ -1364,11 +1407,138 @@ def fuss_winkel_befund(diktat):
     return None
 
 
+# kaiscribe-rh59-punkt-senf-kopplung-n1 (Georg 16.12.2026, RH59 Fuß rechts: „Stellung … normal“ und „Fußgewölbe regulär
+# … ordnungsgemäßen Gelenkwinkeln“ standen neben „Zustand nach Arthrodese des Großzehengrundgelenks …“, der Satz hing
+# hinten an): Grundgerüst-Kopplung Fuß. Diktat UND Befundteil nennen (nicht verneint) eine Arthrodese/Versteifung,
+# Osteosynthese (Platte, Schraube, Draht) oder Fehlstellung/Luxation → wie Georgs Regel im KI-Schritt (beschreibung.py):
+# „Stellung“ fällt im Form-Satz weg („nach Form, Größe und Anzahl der Phalangen …“), „bei ordnungsgemäßen Gelenkwinkeln“
+# fällt weg („Das Fußgewölbe ist regulär ausgebildet.“), Vorfuß: der Stellungssatz der Phalangen fällt weg. Der auslösende
+# Satz (mit direkt folgenden Material-/Durchbau-Sätzen: „Kein Nachweis von Lockerungszeichen …“) steht danach direkt
+# hinter dem Gewölbe- bzw. Form-Satz statt angehängt. Auffällige Winkelmessung (oben) streicht beide Sätze ganz.
+# Sync: befundRegeln.ts fussStellungKoppeln, Fälle befund_regeln_fixtures.json „fuss_winkel“ (koppeln).
+FUSS_STELLUNG = re.compile(
+    r"arthrodes|versteif|ankylos|osteosynth|(?<![a-zäöüß])(?:zug)?schrauben?(?![a-zäöüß])|(?<![a-zäöüß])platten?(?![a-zäöüß])|"
+    r"kirschner|k-dr[aä]ht|fehlstellung|achs(?:en)?(?:fehlstellung|abweichung|knick)|subluxation|luxation|fehlverheil|"
+    r"in\s+(?:fehl|valgus|varus|beuge|streck|krallen|hammer)[a-zäöüß]*stellung")
+_FS_MATERIAL = re.compile(r"arthrodes|osteosynth|implantat|material|lockerung|schraube|platte|draht|durchbau|konsolid|"
+                          r"versteif|fusion", re.I)
+_FS_FORM = re.compile(r"((?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)" + _FW_BDS + r" (?:ist|sind)" + _FW_BDS
+                      + r" nach Form[^.\n]*?)(?:, Anzahl und Stellung| und Stellung)( der[^.\n]*\.)")
+_FS_GEWOELBE = re.compile(r"((?:Das Fu(?:ß|ss)gewölbe|Die Fu(?:ß|ss)gewölbe)" + _FW_BDS + r" (?:ist|sind)" + _FW_BDS
+                          + r" regulär ausgebildet) bei ordnungsgemäßen Gelenkwinkeln\.")
+_FS_VORFUSS = re.compile(r"Die Stellung der Phalangen im Vergleich zu den Ossa metatarsalia ist ordnungsgemäß\.[ \t]*")
+
+
+def _fs_form_neu(m):
+    """„… nach Form, Größe, Anzahl und Stellung der …“ → „… nach Form, Größe und Anzahl der …“; „Form und Stellung der“ →
+    „Form der“."""
+    return m.group(1) + (" und Anzahl" if m.group(0)[len(m.group(1)):].startswith(", Anzahl") else "") + m.group(2)
+
+
+def fuss_stellung_befund(text):
+    """Erste nicht verneinte Arthrodese/Osteosynthese/Fehlstellung im Text (klein) oder None."""
+    for satz in re.split(r"(?<=[.!?;\n])\s*", (text or "").lower()):
+        for m in FUSS_STELLUNG.finditer(satz):
+            if not _FW_VERNEINT.search(satz[:m.start()]):
+                return m.group(0)
+    return None
+
+
+_FS_LEER = "\x00"          # Zeile, die nur aus verschobenen Sätzen bestand (fällt am Ende weg)
+
+
+def _fs_anker(zeilen, a, e):
+    """→ (zeile, ende) hinter dem Gewölbe- bzw. Form-Satz (Vorfuß: Form-Satz) im Befundteil oder None."""
+    form = gew = None
+    for i in range(a, e):
+        z = zeilen[i]
+        for s0, s1 in saetze_mit_lage(z):
+            t = z[s0:s1]
+            if gew is None and re.match(r"(?:Das|Die) Fu(?:ß|ss)gewölbe", t):
+                gew = (i, s1)
+            elif form is None and re.match(r"(?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)\b[^.]*nach Form", t):
+                form = (i, s1)
+    return gew or form
+
+
+def _fs_verschieben(zeilen, a, e):
+    """Auslösende Sätze (Arthrodese …) und Material-/Durchbau-Sätze („Kein Nachweis von Lockerungszeichen …“, „Knöchern
+    durchbauter Gelenkspalt.“) hinter dem Anker → direkt hinter den Anker (ab dem ersten Auslöser in Textreihenfolge,
+    Sätze davor hinten dran) → Beschreibung/None."""
+    anker = _fs_anker(zeilen, a, e)
+    if anker is None:
+        return None
+    ai, ae = anker
+    weg = []                                                 # [(zeile, s0, s1)]
+    for i in range(a, e):
+        z = zeilen[i]
+        for s0, s1 in saetze_mit_lage(z):
+            if (i, s0) <= (ai, ae):
+                continue
+            t = z[s0:s1]
+            if _FS_FORM.search(t) or _FS_GEWOELBE.search(t):
+                continue
+            if fuss_stellung_befund(t) or _FS_MATERIAL.search(t):
+                weg.append((i, s0, s1))
+    if not weg or not any(fuss_stellung_befund(zeilen[i][s0:s1]) for i, s0, s1 in weg):
+        return None
+    k = next(n for n, (i, s0, s1) in enumerate(weg) if fuss_stellung_befund(zeilen[i][s0:s1]))
+    stuecke = [zeilen[i][s0:s1].strip() for i, s0, s1 in weg[k:] + weg[:k]]   # Auslöser zuerst, dann der Rest
+    # steht schon direkt dahinter (nur Leerzeichen dazwischen, gleiche Zeile, lückenlos)?
+    za = zeilen[ai]
+    if all(i == ai for i, _s0, _s1 in weg):
+        folge = za[ae:].split()
+        if " ".join(folge).startswith(" ".join(stuecke)):
+            return None
+    for i, s0, s1 in reversed(weg):
+        z = zeilen[i]
+        zeilen[i] = re.sub(r"[ \t]{2,}", " ", z[:s0] + z[s1:]).rstrip() if z[:s0].strip() or z[s1:].strip() else ""
+    za = zeilen[ai]
+    zeilen[ai] = re.sub(r"[ \t]{2,}", " ", za[:ae] + " " + " ".join(stuecke) + " " + za[ae:]).rstrip()
+    for i, _s0, _s1 in weg:                                  # nur aus diesen Sätzen bestehende Zeile fällt weg
+        if i != ai and not zeilen[i].strip():
+            zeilen[i] = _FS_LEER
+    return "verschoben (Fuß-Stellung): " + " ".join(stuecke)[:60]
+
+
+def fuss_stellung_koppeln(report, diktat):
+    """→ (report, Änderungen): Fuß-Vorlage bei diktierter Arthrodese/Osteosynthese/Fehlstellung – „Stellung“ und „bei
+    ordnungsgemäßen Gelenkwinkeln“ weg, auslösender Satz an die passende Stelle (siehe FUSS_STELLUNG)."""
+    if not report or "## Befund" not in report or not fuss_stellung_befund(diktat):
+        return report, []
+    zeilen = report.split("\n")
+    aend = []
+    for a, e in _abschnitt(zeilen, "befund"):
+        if not any(fuss_stellung_befund(z) for z in zeilen[a:e]):
+            continue                                         # Arthrodese gehört zu einem anderen Abschnitt
+        if _fs_anker(zeilen, a, e) is None:
+            continue                                         # keine Fuß-Vorlage (Form-/Gewölbesatz)
+        for i in range(a, e):
+            z = zeilen[i]
+            for rx, neu, was in ((_FS_FORM, _fs_form_neu, "„Stellung“ weg"),
+                                 (_FS_GEWOELBE, r"\1.", "„bei ordnungsgemäßen Gelenkwinkeln“ weg"),
+                                 (_FS_VORFUSS, "", "Stellungssatz Vorfuß weg")):
+                if rx.search(z):
+                    z = rx.sub(neu, z)
+                    aend.append("eingeschränkt (Fuß-Stellung): " + was)
+            if z != zeilen[i]:
+                zeilen[i] = z.rstrip()
+        v = _fs_verschieben(zeilen, a, e)
+        if v:
+            aend.append(v)
+    if not aend:
+        return report, []
+    return "\n".join(z for z in zeilen if z != _FS_LEER), aend
+
+
 def fuss_winkel_streichen(report, diktat):
     """→ (report, Änderungen): Stellungs- und Gewölbesatz der Fuß-Vorlagen weg, wenn das Diktat eine auffällige
-    Winkelmessung nennt (nur im Befundteil; sonst unverändert)."""
-    if not report or "## Befund" not in report or not fuss_winkel_befund(diktat):
+    Winkelmessung nennt (nur im Befundteil; sonst unverändert). kaiscribe-rh59-punkt-senf-kopplung-n1: sonst bei
+    diktierter Arthrodese/Osteosynthese/Fehlstellung fuss_stellung_koppeln (einschränken + Satz an die Stelle)."""
+    if not report or "## Befund" not in report:
         return report, []
+    if not fuss_winkel_befund(diktat):
+        return fuss_stellung_koppeln(report, diktat)
     zeilen = report.split("\n")
     aend = []
     for a, e in _abschnitt(zeilen, "befund"):

@@ -3807,6 +3807,69 @@
    "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nKein Hallux valgus. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.\n\n## Ergebnis\nKein Hallux valgus."
   },
   {
+   "id": "RH59-FUSS-ARTHRODESE-KOPPLUNG",
+   "herkunft": "Georg 16.12.2026 RH59 rg Fuß rechts, Nur-Befund-Weg (Transcribe 1: „Gelenkspaltpunkt“, Arthrodese hinten angehängt, Stellung/Gelenkwinkel blieben), maskiert, „Sto sehr“ schon als „Knöchern“",
+   "regeln": [
+    "fuss-stellung-kopplung",
+    "punkt-satzende"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube. Kein Nachweis von Lockerungszeichen oder eines Materialbruchs. Knöchern durchbauter Gelenkspalt. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspalt. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspalt.\n2. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube.",
+   "art": "nurbefund",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Knöchern durchbauter Gelenkspaltpunkt mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspaltpunkt."
+    },
+    {
+     "art": "diktat",
+     "text": "Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube Punkt Kein Nachweis von Lockerungszeichen oder eines Materialbruchs Punkt"
+    }
+   ]
+  },
+  {
+   "id": "RH59-FUSS-OHNE-ARTHRODESE",
+   "herkunft": "Gegenprobe zu RH59-FUSS-ARTHRODESE-KOPPLUNG: „Keine Fehlstellung, kein Materialbruch“ → Stellung/Gelenkwinkel bleiben, nichts verschoben",
+   "regeln": [
+    "fuss-stellung-kopplung"
+   ],
+   "georg_fall": false,
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Keine Fehlstellung, kein Materialbruch.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts rechts.",
+   "art": "nurbefund",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Fehlstellung, kein Materialbruch."
+    }
+   ]
+  },
+  {
    "id": "RH123-DIAGNOSE-BESCHREIBT",
    "herkunft": "Übung 09.12., RH123 (Georg 16.12.2026: „Ich sage mäßiggradige Omarthrose. Warum schreibst du dann oben keine Beschreibung hin? … Wir sagen diagnose und du beschreibst. Bei jeder Untersuchung“)",
    "regeln": [

@@ -7,8 +7,32 @@
   "show / mean_show = Anzeige-Texte für den Prompt bei Regex-Regeln. group 'jargon' = Praxis-Kürzel (eigener Prompt-Abschnitt). Reihenfolge zählt.",
   "Kandidaten für neue Einträge: /usr/bin/python3 tools/misheard_mine.py (aus Benchmark-Läufen). Pflicht nach jeder Änderung: /usr/bin/python3 tests/offline/misheard_test.py (prüft Python UND TypeScript-Engine gegen misheard_tests.json)."
  ],
- "version": "2026-11-23a",
+ "version": "2026-12-17a",
  "rules": [
+  {
+   "hear": [
+    "(?:(?<=^)|(?<=[.!?:;]\\s))sto\\s*sehr(?=\\s+durchbaut)"
+   ],
+   "regex": true,
+   "show": [
+    "Sto sehr durchbauter"
+   ],
+   "mean": "Knöchern",
+   "mode": "auto",
+   "source": "RH59 Georg 16.12.2026 (Transcribe 1), nur vor „durchbaut…“ – am Satzanfang groß"
+  },
+  {
+   "hear": [
+    "sto\\s*sehr(?=\\s+durchbaut)"
+   ],
+   "regex": true,
+   "show": [
+    "sto sehr durchbaut"
+   ],
+   "mean": "knöchern",
+   "mode": "auto",
+   "source": "RH59 Georg 16.12.2026 (Transcribe 1), nur vor „durchbaut…“"
+  },
   {
    "hear": [
     "Genusse pinnatus Sehne",

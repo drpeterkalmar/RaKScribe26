@@ -728,7 +728,42 @@ const istKlein = (c: string): boolean => !!c && c === c.toLowerCase() && c !== c
 // schließender Klammer/Anführungszeichen am Zeilenende. Sync: befund_regeln.py _STT_SATZENDE.
 const STT_SATZENDE = /^[ \t\u00a0\u202f]*(?:$|[\r\n.,;:!?]|[)\]“”"»«]+[ \t\u00a0\u202f]*(?:$|[\r\n]))/;
 
+// kaiscribe-rh59-punkt-senf-kopplung-n1 (Georg 16.12.2026, RH59): angeklebtes „…punkt“ („Gelenkspaltpunkt mäßiggradige“)
+// → „Gelenkspalt. Mäßiggradige“; echte Komposita (Druck-, Schmerz-, Mess-, Mittel-, Ansatzpunkt …) und kurze Stämme
+// bleiben. Sync: befund_regeln.py _STT_KLEBEPUNKT/_STT_PUNKT_ECHT/_stt_klebepunkt.
+const STT_KLEBEPUNKT = /(?<![\p{L}\p{N}_-])([A-Za-zÄÖÜäöüß]{4,}[A-RT-Za-rt-zÄÖÜäöüß])punkt(?![\p{L}\p{N}_-])/gu;
+const STT_PUNKT_ECHT = new RegExp('(?:druck|schmerz|mess|zeit|mittel|schwer|höhe|tief|tiefst|höchst|end|ansatz|trigger|dreh|kontakt|knoten|schnitt|' +
+  'scheitel|wende|stand|brenn|haupt|null|stütz|angel|kern|treff|start|ziel|umkehr|sammel|einstich|kipp|grenz|' +
+  'rand|bild|licht|farb|siede|gefrier|schmelz|tau|halte|wechsel|stich|tast|referenz|kontroll|lot|eck|fix|' +
+  'doppel|strich|akupunktur|maximal|minimal|gipfel|tender|mcburney|lanz|erb|valleix)punkt$');
+
+function sttKlebepunkt(text: string, nurSatzende = false): string {
+  if (!text || !text.includes('punkt')) return text;
+  let res = '', pos = 0, geaendert = false;
+  for (const m of text.matchAll(STT_KLEBEPUNKT)) {
+    const start = m.index ?? 0, ende = start + m[0].length;
+    if (STT_PUNKT_ECHT.test(m[0].toLowerCase())) continue;
+    const danach = text.slice(ende);
+    const nach = danach.replace(/^[ \t]+/, '');
+    if (/^\d/.test(nach)) continue;                                      // „…punkt 3“
+    if (nurSatzende && !STT_SATZENDE.test(danach)) continue;
+    res += text.slice(pos, start) + m[1] + '.';
+    geaendert = true;
+    const rest = danach.match(/^[ \t]*[.,;:!?]+/);                        // „Gelenkspaltpunkt.“ → ein Zeichen
+    pos = ende + (rest ? rest[0].length : 0);
+    const weiter = text.slice(pos);
+    const nach2 = weiter.replace(/^[ \t]+/, '');
+    if (istKlein(nach2.slice(0, 1))) {                                    // „Gelenkspalt. Mäßiggradige …“
+      const ws = weiter.slice(0, weiter.length - nach2.length);
+      res += ws + nach2.slice(0, 1).toUpperCase();
+      pos += ws.length + 1;
+    }
+  }
+  return geaendert ? res + text.slice(pos) : text;
+}
+
 export function sttWoerter(text: string, nurSatzende = false): string {
+  text = sttKlebepunkt(text, nurSatzende);
   if (!text || !text.match(STT_WORT)) return text;
   let res = '', pos = 0;
   for (const m of text.matchAll(STT_WORT)) {
@@ -770,7 +805,7 @@ export function sttWoerter(text: string, nurSatzende = false): string {
 }
 
 export function sttWoerterBefund(report: string): string {
-  if (!report || !report.match(STT_WORT)) return report;
+  if (!report || !(report.match(STT_WORT) || report.match(STT_KLEBEPUNKT))) return report;
   return report.split('\n').map((z) => (z.trimStart().startsWith('#') ? z : sttWoerter(z, true))).join('\n');
 }
 
@@ -1018,8 +1053,111 @@ export function fussWinkelBefund(diktat: string): string | null {
   }
   return null;
 }
+// kaiscribe-rh59-punkt-senf-kopplung-n1 (Georg 16.12.2026, RH59): Fuß-Grundgerüst-Kopplung bei diktierter Arthrodese/
+// Osteosynthese/Fehlstellung – „Stellung“ und „bei ordnungsgemäßen Gelenkwinkeln“ weg, Vorfuß-Stellungssatz weg, der
+// auslösende Satz (+ Material-/Durchbau-Sätze) direkt hinter den Gewölbe- bzw. Form-Satz.
+// Sync: befund_regeln.py fuss_stellung_koppeln (FUSS_STELLUNG, _FS_*), Fälle „fuss_winkel“ (koppeln).
+const FUSS_STELLUNG = new RegExp(
+  'arthrodes|versteif|ankylos|osteosynth|(?<![a-zäöüß])(?:zug)?schrauben?(?![a-zäöüß])|(?<![a-zäöüß])platten?(?![a-zäöüß])|' +
+  'kirschner|k-dr[aä]ht|fehlstellung|achs(?:en)?(?:fehlstellung|abweichung|knick)|subluxation|luxation|fehlverheil|' +
+  'in\\s+(?:fehl|valgus|varus|beuge|streck|krallen|hammer)[a-zäöüß]*stellung', 'gu');
+const FS_MATERIAL = /arthrodes|osteosynth|implantat|material|lockerung|schraube|platte|draht|durchbau|konsolid|versteif|fusion/iu;
+const FS_FORM = new RegExp('((?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)' + FW_BDS + ' (?:ist|sind)' + FW_BDS +
+  ' nach Form[^.\\n]*?)(, Anzahl und Stellung| und Stellung)( der[^.\\n]*\\.)', 'u');
+const FS_GEWOELBE = new RegExp('((?:Das Fu(?:ß|ss)gewölbe|Die Fu(?:ß|ss)gewölbe)' + FW_BDS + ' (?:ist|sind)' + FW_BDS +
+  ' regulär ausgebildet) bei ordnungsgemäßen Gelenkwinkeln\\.', 'u');
+const FS_VORFUSS = /Die Stellung der Phalangen im Vergleich zu den Ossa metatarsalia ist ordnungsgemäß\.[ \t]*/u;
+const FS_LEER = '\x00';
+
+export function fussStellungBefund(text: string): string | null {
+  for (const satz of (text || '').toLowerCase().split(/(?<=[.!?;\n])\s*/u)) {
+    for (const m of satz.matchAll(FUSS_STELLUNG)) {
+      if (!FW_VERNEINT.test(satz.slice(0, m.index))) return m[0];
+    }
+  }
+  return null;
+}
+
+function fsAnker(zeilen: string[], a: number, e: number): [number, number] | null {
+  let form: [number, number] | null = null, gew: [number, number] | null = null;
+  for (let i = a; i < e; i++) {
+    const z = zeilen[i];
+    for (const [s0, s1] of saetzeMitLage(z)) {
+      const t = z.slice(s0, s1);
+      if (gew === null && /^(?:Das|Die) Fu(?:ß|ss)gewölbe/u.test(t)) gew = [i, s1];
+      else if (form === null && /^(?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)(?![\p{L}\p{N}_])[^.]*nach Form/u.test(t)) form = [i, s1];
+    }
+  }
+  return gew ?? form;
+}
+
+const vorNach = (i: number, s: number, ai: number, ae: number): boolean => i < ai || (i === ai && s <= ae);
+
+function fsVerschieben(zeilen: string[], a: number, e: number): string | null {
+  const anker = fsAnker(zeilen, a, e);
+  if (anker === null) return null;
+  const [ai, ae] = anker;
+  const weg: [number, number, number][] = [];
+  for (let i = a; i < e; i++) {
+    const z = zeilen[i];
+    for (const [s0, s1] of saetzeMitLage(z)) {
+      if (vorNach(i, s0, ai, ae)) continue;
+      const t = z.slice(s0, s1);
+      if (FS_FORM.test(t) || FS_GEWOELBE.test(t)) continue;
+      if (fussStellungBefund(t) || FS_MATERIAL.test(t)) weg.push([i, s0, s1]);
+    }
+  }
+  const k = weg.findIndex(([i, s0, s1]) => fussStellungBefund(zeilen[i].slice(s0, s1)) !== null);
+  if (k < 0) return null;
+  const stuecke = [...weg.slice(k), ...weg.slice(0, k)].map(([i, s0, s1]) => zeilen[i].slice(s0, s1).trim());
+  if (weg.every(([i]) => i === ai)) {
+    const folge = zeilen[ai].slice(ae).split(/\s+/).filter(Boolean).join(' ');
+    if (folge.startsWith(stuecke.join(' '))) return null;
+  }
+  for (const [i, s0, s1] of [...weg].reverse()) {
+    const z = zeilen[i];
+    zeilen[i] = (z.slice(0, s0).trim() || z.slice(s1).trim()) ? (z.slice(0, s0) + z.slice(s1)).replace(/[ \t]{2,}/g, ' ').trimEnd() : '';
+  }
+  const za = zeilen[ai];
+  zeilen[ai] = (za.slice(0, ae) + ' ' + stuecke.join(' ') + ' ' + za.slice(ae)).replace(/[ \t]{2,}/g, ' ').trimEnd();
+  for (const [i] of weg) if (i !== ai && !zeilen[i].trim()) zeilen[i] = FS_LEER;
+  return 'verschoben (Fuß-Stellung): ' + stuecke.join(' ').slice(0, 60);
+}
+
+export function fussStellungKoppeln(report: string, diktat: string): [string, string[]] {
+  if (!report || !report.includes('## Befund') || !fussStellungBefund(diktat)) return [report, []];
+  const zeilen = report.split('\n');
+  const aend: string[] = [];
+  for (const [a, e] of abschnitt(zeilen, 'befund')) {
+    if (!zeilen.slice(a, e).some((z) => fussStellungBefund(z) !== null)) continue;   // anderer Abschnitt
+    if (fsAnker(zeilen, a, e) === null) continue;                                     // keine Fuß-Vorlage
+    for (let i = a; i < e; i++) {
+      let z = zeilen[i];
+      if (FS_FORM.test(z)) {
+        z = z.replace(new RegExp(FS_FORM.source, 'gu'), (_m, g1: string, mitte: string, g2: string) =>
+          g1 + (mitte.startsWith(', Anzahl') ? ' und Anzahl' : '') + g2);
+        aend.push('eingeschränkt (Fuß-Stellung): „Stellung“ weg');
+      }
+      if (FS_GEWOELBE.test(z)) {
+        z = z.replace(new RegExp(FS_GEWOELBE.source, 'gu'), '$1.');
+        aend.push('eingeschränkt (Fuß-Stellung): „bei ordnungsgemäßen Gelenkwinkeln“ weg');
+      }
+      if (FS_VORFUSS.test(z)) {
+        z = z.replace(new RegExp(FS_VORFUSS.source, 'gu'), '');
+        aend.push('eingeschränkt (Fuß-Stellung): Stellungssatz Vorfuß weg');
+      }
+      if (z !== zeilen[i]) zeilen[i] = z.trimEnd();
+    }
+    const v = fsVerschieben(zeilen, a, e);
+    if (v) aend.push(v);
+  }
+  if (!aend.length) return [report, []];
+  return [zeilen.filter((z) => z !== FS_LEER).join('\n'), aend];
+}
+
 export function fussWinkelStreichen(report: string, diktat: string): [string, string[]] {
-  if (!report || !report.includes('## Befund') || !fussWinkelBefund(diktat)) return [report, []];
+  if (!report || !report.includes('## Befund')) return [report, []];
+  if (!fussWinkelBefund(diktat)) return fussStellungKoppeln(report, diktat);
   const zeilen: (string | null)[] = report.split('\n');
   const aend: string[] = [];
   for (const [a, e] of abschnitt(zeilen as string[], 'befund')) {

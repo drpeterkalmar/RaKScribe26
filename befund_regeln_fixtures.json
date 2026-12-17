@@ -1597,7 +1597,7 @@
   ]
  },
  "stt_satzzeichen": {
-  "_doc": "v3.18.11 (Echttest 14.11.2026): Chirp-3-Marken für gesprochene Satzzeichen → Satzzeichen (unbekannte Marke → ihr Wort, übrige Klammern weg). out = stt_satzzeichen(in). kaiscribe-t1-punkt-n1 (15.12.2026): auch NACKTE Wörter aus Transcribe 1 VERBATIM („Skoliose Punkt“ → „Skoliose.“), nie Teilwörter/„am Punkt“/„Punkt 3“, „2 Komma 5“ → „2,5“, neben Zahlwort bleibt „Komma“.",
+  "_doc": "v3.18.11 (Echttest 14.11.2026): Chirp-3-Marken für gesprochene Satzzeichen → Satzzeichen (unbekannte Marke → ihr Wort, übrige Klammern weg). out = stt_satzzeichen(in). kaiscribe-t1-punkt-n1 (15.12.2026): auch NACKTE Wörter aus Transcribe 1 VERBATIM („Skoliose Punkt“ → „Skoliose.“), nie Teilwörter/„am Punkt“/„Punkt 3“, „2 Komma 5“ → „2,5“, neben Zahlwort bleibt „Komma“. kaiscribe-rh59-punkt-senf-kopplung-n1 (16.12.2026, RH59): angeklebtes „…punkt“ („Gelenkspaltpunkt mäßiggradige“ → „Gelenkspalt. Mäßiggradige“), echte Komposita (Druck-/Schmerz-/Mess-/Mittel-/Ansatzpunkt …) bleiben.",
   "faelle": [
    {
     "in": "Becken im Stehen {Punkt} beginnende degenerative Veränderungen am rechten Hüftgelenk mit kleinen Randanbauten {Komma} links unauffällig {Punkt}",
@@ -1706,6 +1706,30 @@
    {
     "in": "Gonarthrose {Punkt} Erguss Punkt",
     "out": "Gonarthrose. Erguss."
+   },
+   {
+    "in": "Sto sehr durchbauter Gelenkspaltpunkt mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspaltpunkt.",
+    "out": "Sto sehr durchbauter Gelenkspalt. Mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspalt."
+   },
+   {
+    "in": "Knöchern durchbauter Gelenkspaltpunkt Zustand nach Arthrodese Punkt",
+    "out": "Knöchern durchbauter Gelenkspalt. Zustand nach Arthrodese."
+   },
+   {
+    "in": "Gelenkspaltpunkt, mäßige Osteophyten",
+    "out": "Gelenkspalt. Mäßige Osteophyten"
+   },
+   {
+    "in": "Druckpunkt am Ansatz, Schmerzpunkt lateral, Messpunkt 3, Mittelpunkt der Gelenkfläche, Ansatzpunkt der Sehne, Triggerpunkt.",
+    "out": "Druckpunkt am Ansatz, Schmerzpunkt lateral, Messpunkt 3, Mittelpunkt der Gelenkfläche, Ansatzpunkt der Sehne, Triggerpunkt."
+   },
+   {
+    "in": "Gelenkspaltmittelpunkt, Endpunkt, Fußpunkt, McBurney-Punkt, Bezugspunkt, Punktion.",
+    "out": "Gelenkspaltmittelpunkt, Endpunkt, Fußpunkt, McBurney-Punkt, Bezugspunkt, Punktion."
+   },
+   {
+    "in": "Kompaktapunkt 3 mm",
+    "out": "Kompaktapunkt 3 mm"
    }
   ]
  },
@@ -2616,6 +2640,16 @@
     "name": "„Punktion“, „Punktum“, „Messpunkt“, „am Punkt“ am Zeilenende bleiben",
     "in": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Zustand nach Punktion\nMesspunkt lateral. Punktum\nOsteophyt am Punkt\n\n## Ergebnis\nOsteophyt.",
     "out": "## Beckenübersicht stehend\n\n## Befund\nDer CCD-Winkel beträgt rechts 142°. Zustand nach Punktion\nMesspunkt lateral. Punktum\nOsteophyt am Punkt\n\n## Ergebnis\nOsteophyt."
+   },
+   {
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nNormale Breite der Kompakta. Knöchern durchbauter Gelenkspalt. Mäßige Osteophyten am ehemaligen Gelenkspaltpunkt.\nDruckpunkt am Ansatz.\n\n## Ergebnis\nZustand nach Arthrodese.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nNormale Breite der Kompakta. Knöchern durchbauter Gelenkspalt. Mäßige Osteophyten am ehemaligen Gelenkspalt.\nDruckpunkt am Ansatz.\n\n## Ergebnis\nZustand nach Arthrodese.",
+    "name": "RH59: angeklebtes „…punkt“ am Satz-/Zeilenende im fertigen Befund → „.“ (Druckpunkt bleibt)"
+   },
+   {
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nGelenkspaltpunkt mäßiggradige Osteophyten.\n\n## Ergebnis\nOsteophyten.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nGelenkspaltpunkt mäßiggradige Osteophyten.\n\n## Ergebnis\nOsteophyten.",
+    "name": "RH59: angeklebtes „…punkt“ mitten im Satz bleibt im fertigen Befund (nur Satzende)"
    }
   ]
  },
@@ -2690,7 +2724,7 @@
   ]
  },
  "fuss_winkel": {
-  "_doc": "standardbefunde-ruecklauf-n2 (Georg 15.12.2026, Standardbefunde Röntgen Z62/Z66): Fuß / Sprunggelenk mit Fuß – auffällige Winkelmessung im Diktat (nicht verneint) → Stellungssatz und Gewölbesatz der Vorlage im Befundteil weg. out = fuss_winkel_streichen(in, diktat)[0] ≡ fussWinkelStreichen.",
+  "_doc": "standardbefunde-ruecklauf-n2 (Georg 15.12.2026, Standardbefunde Röntgen Z62/Z66): Fuß / Sprunggelenk mit Fuß – auffällige Winkelmessung im Diktat (nicht verneint) → Stellungssatz und Gewölbesatz der Vorlage im Befundteil weg. out = fuss_winkel_streichen(in, diktat)[0] ≡ fussWinkelStreichen. kaiscribe-rh59-punkt-senf-kopplung-n1 (Georg 16.12.2026, RH59): ohne Winkelbefund, aber Arthrodese/Osteosynthese/Fehlstellung (nicht verneint) im Diktat UND im Befundteil des Fuß-Abschnitts → „Stellung“ und „bei ordnungsgemäßen Gelenkwinkeln“ weg (Vorfuß: Stellungssatz weg), Auslöser-Satz + Material-/Durchbau-Sätze direkt hinter den Gewölbe-/Form-Satz (fuss_stellung_koppeln ≡ fussStellungKoppeln).",
   "faelle": [
    {
     "name": "Fuß: Hallux valgus diktiert → beide Sätze weg",
@@ -2745,6 +2779,36 @@
     "diktat": "Fuß rechts: Hallux valgus.",
     "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus rechts. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nHallux valgus rechts. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.",
     "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus rechts. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nHallux valgus rechts. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln."
+   },
+   {
+    "name": "Kopplung RH59 Fuß: Arthrodese angehängt → Stellung/Gelenkwinkel weg, Arthrodese + Material + Durchbau hinter den Gewölbesatz",
+    "diktat": "Knöchern durchbauter Gelenkspalt. Mäßiggradige Osteophyten am ehemaligen Gelenkspalt. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube. Kein Nachweis von Lockerungszeichen oder eines Materialbruchs.",
+    "in": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Knöchern durchbauter Gelenkspalt. Mäßiggradige Osteophyten am ehemaligen Gelenkspalt. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube. Kein Nachweis von Lockerungszeichen oder eines Materialbruchs.\n\n## Ergebnis\nZustand nach Arthrodese des Großzehengrundgelenks rechts.",
+    "out": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube. Kein Nachweis von Lockerungszeichen oder eines Materialbruchs. Knöchern durchbauter Gelenkspalt. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßiggradige Osteophyten am ehemaligen Gelenkspalt. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nZustand nach Arthrodese des Großzehengrundgelenks rechts."
+   },
+   {
+    "name": "Kopplung Fuß: „Keine Fehlstellung, kein Materialbruch“ (verneint) → unverändert",
+    "diktat": "Fuß links: Keine Fehlstellung.",
+    "in": "## Fuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Keine Fehlstellung.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts.",
+    "out": "## Fuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Keine Fehlstellung.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts."
+   },
+   {
+    "name": "Kopplung Knie-Arthrodese, Fuß im selben Befund unauffällig → Fuß-Abschnitt unverändert",
+    "diktat": "Knie rechts: Zustand nach Arthrodese. Fuß rechts unauffällig.",
+    "in": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile. Zustand nach Arthrodese.\n\n## Ergebnis\nZustand nach Arthrodese des Kniegelenkes.\n\n\n## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts.",
+    "out": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile. Zustand nach Arthrodese.\n\n## Ergebnis\nZustand nach Arthrodese des Kniegelenkes.\n\n\n## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts."
+   },
+   {
+    "name": "Kopplung Vorfuß: Osteosynthese MT V → Stellungssatz der Phalangen weg, Satz hinter den Form-Satz",
+    "diktat": "Liegende Plattenosteosynthese am Os metatarsale V.",
+    "in": "## Vorfuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der dargestellten Fußwurzelknochen normal. Die Stellung der Phalangen im Vergleich zu den Ossa metatarsalia ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind normal geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Liegende Plattenosteosynthese am Os metatarsale V.\n\nDie Weichteile sind unauffällig.\n\n## Ergebnis\nLiegende Plattenosteosynthese am Os metatarsale V.",
+    "out": "## Vorfuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der dargestellten Fußwurzelknochen normal. Liegende Plattenosteosynthese am Os metatarsale V. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind normal geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen.\n\nDie Weichteile sind unauffällig.\n\n## Ergebnis\nLiegende Plattenosteosynthese am Os metatarsale V."
+   },
+   {
+    "name": "Kopplung Fuß: Arthrodese steht schon direkt hinter dem Gewölbesatz → nur einschränken",
+    "diktat": "Zustand nach Arthrodese des Großzehengrundgelenks.",
+    "in": "## Fuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Zustand nach Arthrodese des Großzehengrundgelenks. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nZustand nach Arthrodese des Großzehengrundgelenks.",
+    "out": "## Fuß links in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese des Großzehengrundgelenks. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nZustand nach Arthrodese des Großzehengrundgelenks."
    }
   ]
  }

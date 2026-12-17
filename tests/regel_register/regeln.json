@@ -3384,19 +3384,21 @@
   },
   {
    "id": "punkt-satzende",
-   "titel": "Gesprochene Satzzeichen („Punkt“, „Komma“, „Doppelpunkt“ …) stehen nie als Wort im übergebenen Befund: nach der Spracherkennung → Zeichen; beginnt ein Ergänzungs-Abschnitt (Cursor rechts, ohne INS) mit „Punkt“, gehört das Zeichen ans Wort davor; letzte Sicherung vor EOL/CAS-Brief/Zwischenablage am Zeilen-/Satzende (auch vor Absatz, geschütztem Leerzeichen, schließender Klammer). „Punktion“, „am Punkt“, „Punktum“, „Messpunkt“, „Punkt 3“ bleiben; nie „..“",
-   "quelle": "Peter 15.12.2026 (RaK Senf „Bitte ‚.‘ statt ‚Punkt‘“, kaiscribe-t1-punkt-n1) + 16.12.2026 kp RH 22 „Der Punkt in KaiScribe ist hartnäckig“ (kaiscribe-punkt-satzende-n1)",
-   "datum": "2026-12-16",
+   "titel": "Gesprochene Satzzeichen („Punkt“, „Komma“, „Doppelpunkt“ …) stehen nie als Wort im übergebenen Befund: nach der Spracherkennung → Zeichen; beginnt ein Ergänzungs-Abschnitt (Cursor rechts, ohne INS) mit „Punkt“, gehört das Zeichen ans Wort davor; letzte Sicherung vor EOL/CAS-Brief/Zwischenablage am Zeilen-/Satzende (auch vor Absatz, geschütztem Leerzeichen, schließender Klammer). „Punktion“, „am Punkt“, „Punktum“, „Messpunkt“, „Punkt 3“ bleiben; nie „..“; angeklebtes „…punkt“ (Transcribe 1: „Gelenkspaltpunkt mäßiggradige …“) → „Gelenkspalt. Mäßiggradige …“, echte Komposita (Druck-/Schmerz-/Mess-/Mittel-/Ansatzpunkt …) bleiben",
+   "quelle": "Peter 15.12.2026 (RaK Senf „Bitte ‚.‘ statt ‚Punkt‘“, kaiscribe-t1-punkt-n1) + 16.12.2026 kp RH 22 „Der Punkt in KaiScribe ist hartnäckig“ (kaiscribe-punkt-satzende-n1) + Georg 16.12.2026 rg RH59 Fuß rechts („Gelenkspaltpunkt“, kaiscribe-rh59-punkt-senf-kopplung-n1)",
+   "datum": "2026-12-17",
    "status": "ergänzt",
    "pruefwort": {
     "source_code/befund_regeln.py": [
      "def stt_woerter_anschluss(vor, text):",
      "def stt_woerter_edits(report):",
-     "def stt_woerter_befund(report):"
+     "def stt_woerter_befund(report):",
+     "def _stt_klebepunkt(text, nur_satzende=False):"
     ],
     "web_app/src/befundRegeln.ts": [
      "export function sttWoerterAnschluss(vor: string, text: string): string {",
-     "export function sttWoerterBefund(report: string): string {"
+     "export function sttWoerterBefund(report: string): string {",
+     "function sttKlebepunkt(text: string, nurSatzende = false): string {"
     ],
     "source_code/RaKScribe.py": [
      "self._satzzeichen_jetzt()",
@@ -3474,6 +3476,30 @@
      "fussWinkelStreichen("
     ]
    }
+  },
+  {
+   "id": "fuss-stellung-kopplung",
+   "titel": "Fuß in 2 Ebenen / Vorfuß / Sprunggelenk mit Fuß – Grundgerüst-Kopplung: Nennen Diktat UND Befundteil des Fuß-Abschnitts (nicht verneint) eine Arthrodese/Versteifung, Osteosynthese (Platte, Schraube, Draht) oder Fehlstellung/Luxation, fällt „Stellung“ im Form-Satz weg („nach Form, Größe und Anzahl der Phalangen …“), „bei ordnungsgemäßen Gelenkwinkeln“ fällt weg („Das Fußgewölbe ist regulär ausgebildet.“), beim Vorfuß der Stellungssatz der Phalangen. Der auslösende Satz steht mit seinen Material-/Durchbau-Sätzen („Kein Nachweis von Lockerungszeichen …“, „Knöchern durchbauter Gelenkspalt.“) direkt hinter dem Gewölbe- bzw. Form-Satz statt hinten angehängt. Deterministisch, EXE (klassisch + Nur Befund) = Web; auffällige Winkelmessung streicht wie bisher beide Sätze ganz (georg-fuss-winkel-1512).",
+   "quelle": "Georg 16.12.2026 ~09:3x RH59 rg Fuß rechts (Foto: Normaltext komplett, „Zustand nach Arthrodese …“ angehängt; „Stellung … normal“ und „ordnungsgemäßen Gelenkwinkeln“ müssen bei Arthrodese/Osteophyten ersetzt bzw. angepasst werden), kaiscribe-rh59-punkt-senf-kopplung-n1",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "def fuss_stellung_koppeln(report, diktat):",
+     "return fuss_stellung_koppeln(report, diktat)"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "export function fussStellungKoppeln(report: string, diktat: string): [string, string[]] {",
+     "return fussStellungKoppeln(report, diktat);"
+    ],
+    "source_code/beschreibung.py": [
+     "br.fuss_winkel_streichen(intern, diktat)"
+    ],
+    "befund_regeln_fixtures.json": [
+     "Kopplung RH59 Fuß: Arthrodese angehängt"
+    ]
+   },
+   "notiz": "Ändert keinen Prompt. Greift im klassischen Weg nach der KI (pipeline.fuss_winkel_streichen) und im Nur-Befund-Weg vor dem KI-Schritt (beschreibung.grundregeln_nb)."
   },
   {
    "id": "diagnose-beschreibt",
