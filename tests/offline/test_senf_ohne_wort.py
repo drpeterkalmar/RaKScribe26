@@ -253,6 +253,7 @@ ERLAUBT = {
     ("sm_einfuegen.py", " (Senf übernommen bzw. gelöscht)"),                         # Log-Zusatz „Diktat geschlossen“
     ("sm_einfuegen.py", ", Senf war noch nicht fertig – beim nächsten Öffnen"),     # Log-Zusatz
     ("sm_einfuegen.py", ", Senf fertig, aber noch nicht eingefügt – beim nächsten Öffnen"),   # Log-Zusatz
+    ("sm_einfuegen.py", ", Senf noch nicht eingefügt – kommt beim nächsten Öffnen"),   # Log-Zusatz .srd-Weg (RH044)
     ("sm_einfuegen.py", ", zuletzt mit [SENF]-Marke geschlossen – fehlt der Senf im Text, kommt er erneut"),   # Log
 }
 # Literal-ANFANG erlaubt (lange, nie sichtbare Texte)
