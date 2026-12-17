@@ -889,23 +889,36 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
 )]
 
 
-def _nb_tabelle_ersetzen(t, bef, rumpf):
+def _normal_pruef(x):
+    """Normalsatz-Prüfung ohne „…frei“-Wörter („konkrementfrei“ ist kein Konkrement)."""
+    return re.sub(r"[\wäöüß]+frei\b", "", x or "")
+
+
+def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False):
     """Jeder passende Tabellen-Eintrag: der erste Normalsatz wird durch den diktierten Satz ersetzt, Normalsätze weiterer
-    Einträge (z. B. „Intimahyperplasie mit Plaques“: IMT-Normalsatz UND „Carotiden unauffällig“) fallen weg."""
+    Einträge (z. B. „Intimahyperplasie mit Plaques“: IMT-Normalsatz UND „Carotiden unauffällig“) fallen weg.
+    ansonsten=True (der Satz steht schon an Stelle des Sono-Allgemeinsatzes): Normalsatz → „Ansonsten kein …“."""
     if re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
         return False
     gesetzt = False
     for rd, rn in _NB_WID_TABELLE:
-        if not rd.search(rumpf):
+        m = rd.search(rumpf)
+        if not m or _RELEVANT_NEG.search(rumpf[:m.start()]):
             continue
         fertig = False
         for zi in bef:
             z = t["zeilen"][zi]
             for a, e in br.saetze_mit_lage(z, ordinal=True):
                 x = z[a:e]
-                if rn.search(x) and x.strip() != rumpf.strip() and rumpf not in x and not ergebnisrelevant(x) \
-                        and not (_NB_ZUSATZ.search(x) and not re.search(r"\bkein|\bohne", x, re.I)):
-                    t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + ("" if gesetzt else rumpf) + z[e:]).strip()
+                xp = _normal_pruef(x)
+                if rn.search(x) and x.strip() != rumpf.strip() and rumpf not in x and not ergebnisrelevant(xp) \
+                        and not (_NB_ZUSATZ.search(xp) and not re.search(r"\bkein|\bohne", x, re.I)):
+                    if ansonsten and re.match(r"\s*(?:kein|keine|unauffällig)", x, re.I) \
+                            and not re.match(r"\s*(?:ansonsten|im übrigen)", x, re.I):
+                        neu = "Ansonsten " + x.strip()[0].lower() + x.strip()[1:]
+                    else:
+                        neu = "" if (gesetzt or ansonsten) else rumpf
+                    t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
                     gesetzt = fertig = True
                     break
             if fertig:
@@ -982,7 +995,7 @@ def _organ_normalsatz_ersetzen(t, bef, rumpf):
             lage.append((k, e))
         for a, e in lage:
             satz = z[a:e]
-            if _organe(satz) == org and _ORGAN_NORMAL.search(satz) and not ergebnisrelevant(satz):
+            if _organe(satz) == org and _ORGAN_NORMAL.search(satz) and not ergebnisrelevant(_normal_pruef(satz)):
                 t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + rumpf + z[e:])).strip()
                 return True
     return False
@@ -1079,8 +1092,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 ersetzt = True
                 break
         if not ersetzt and alle_punkte and bef and _NB_ORGAN and not br._VERLAUF.search(rumpf):
-            ersetzt = (_prothese_normalsaetze(t, bef, rumpf) or _nb_tabelle_ersetzen(t, bef, rumpf)
-                       or _organ_normalsatz_ersetzen(t, bef, rumpf) or _sono_allgemein_ersetzen(t, bef, rumpf, relevant))
+            ersetzt = _prothese_normalsaetze(t, bef, rumpf)
+            if not ersetzt:
+                allg = _sono_allgemein_ersetzen(t, bef, rumpf, relevant)
+                ersetzt = (_nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=allg) or allg
+                           or _organ_normalsatz_ersetzen(t, bef, rumpf))
         if not ersetzt and alle_punkte and bef and br._VERLAUF.search(rumpf):
             # Regel 9: Voruntersuchungsvergleich OBEN im Befundtext (Ergebnis: 1. Punkt macht georg_2311)
             t["zeilen"][bef[0]] = rumpf + " " + t["zeilen"][bef[0]].lstrip()
