@@ -731,10 +731,17 @@ def _erg_ohne_csa(satz):
     return t if t.endswith(".") else t + "."
 
 
-def _mit_seite(z, seite):
-    """Ergebnis-Punkt ohne Seite im Abschnitt einer Seite → Seite ans Ende („Karpaltunnelsyndrom.“ → „… rechts.“)."""
+def _mit_seite(z, seite, a=None):
+    """Ergebnis-Punkt ohne Seite im Abschnitt einer Seite → Seite ans Ende („Karpaltunnelsyndrom.“ → „… rechts.“); nennt
+    der Punkt weder Nerv noch Diagnose („Im Sulcus deutlich aufgetrieben.“) → Nerv + Seite davor („N. ulnaris rechts im
+    Sulcus deutlich aufgetrieben.“)."""
     t = z.strip()
-    if seite_finden(t) or not t:
+    if not t:
+        return z
+    if a is not None and a.nerv is not None and nerv_finden(t) is None and not _DIAGNOSE_WORT.search(t) \
+            and not t.lower().startswith(("unauffällig", "ultraschall")):
+        return f"{a.nerv.name}{(' ' + seite) if seite else ''} {t[0].lower() + t[1:]}"
+    if seite_finden(t) or not seite:
         return z
     return t.rstrip(". ") + " " + seite + "."
 
@@ -746,9 +753,9 @@ def _ergebnis_fertig(intern_teil, a, rest_unauffaellig, hinweise, templates):
         kopf_t, erg_t = intern_teil.split("## Ergebnis", 1)
         erg_t = "\n".join(_erg_ohne_csa(z) if z.strip() and z.strip() != _SENTINEL else z for z in erg_t.split("\n"))
         intern_teil = kopf_t + "## Ergebnis" + erg_t
-    if a.seite in ("rechts", "links") and "## Ergebnis" in intern_teil:
+    if "## Ergebnis" in intern_teil:
         kopf_t, erg_t = intern_teil.split("## Ergebnis", 1)
-        erg_t = "\n".join(_mit_seite(z, a.seite) if z.strip() and z.strip() != _SENTINEL else z
+        erg_t = "\n".join(_mit_seite(z, a.seite, a) if z.strip() and z.strip() != _SENTINEL else z
                           for z in erg_t.split("\n"))
         intern_teil = kopf_t + "## Ergebnis" + erg_t
     if _SENTINEL not in intern_teil:
@@ -876,8 +883,7 @@ def teil_angleichen(teil, a, rest_unauffaellig, templates):
                   and not (p.lower().startswith("unauffälliger befund am") and a.nerv and a.nerv.name.lower() in p.lower())]
         if not punkte:            # KI ließ nur „Unauffälliger Befund.“ stehen → die diktierten Befund-Sätze
             punkte = [_erg_ohne_csa(x) for x in a.saetze if patho(x)]
-        if a.seite in ("rechts", "links"):
-            punkte = [_mit_seite(p, a.seite) for p in punkte]
+        punkte = [_mit_seite(p, a.seite if a.seite in ("rechts", "links") else "", a) for p in punkte]
     elif a.unauffaellig or rest_unauffaellig:
         punkte = [UNAUFFAELLIG.format(name=_name_ergebnis(a), seite=(" " + a.seite) if a.seite else "")]
     else:
