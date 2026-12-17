@@ -3790,6 +3790,37 @@
      "\"vorschau\": {"
     ]
    }
+  },
+  {
+   "id": "nb-selbst-ueben-1712",
+   "titel": "Nur-Befund-Weg, Stufe 5 (selbst üben an 813 Übungsfällen bis stimmig): kein diktierter Satz geht verloren (nicht zuordenbar → erster Abschnitt + Prüfzeile); „Handgelenk rechts …“ wählt bei Hand + Handgelenk den Handgelenk-Abschnitt; „… 7 mm. Zweitens …“/„… I. Drittens …“ = Satzende, „der II. bis III. Zehe“ nicht; „Zweitens …“ ist immer ein Ergebnispunkt; Fraktur/Status post bleibt neben Osteochondrose im Ergebnis; Knie-/Hüft-TEP ersetzt die Nativ-Gelenk-Normalsätze; Organ-Befund ersetzt den Organ-Normalsatz (Sono Abdomen/Hals/Schilddrüse); Nur-Befund-Widerspruchstabelle (Mineralgehalt systemisch, Reflux, Lymphknoten, Erguss, Raumforderung, AC, Ulna, Hallux, Pfannendach, Facetten, IMT/Plaque, Divertikel, CHE, Hysterektomie, Hämatom); Sono-Allgemeinsatz → Diktat, „Ansonsten unauffällige Darstellung der umgebenden …“; Organ-/Gefäß-Diagnosen ergebnisrelevant (Splenomegalie, Steatose, Hernie …); Beinachse → Ganzbein; „Regelrechte Darstellung des …“ nur Bestätigung; Nervensono: Grad vor KTS, Ergebnis ohne fremden Nerv, unbekannt + nummeriert → Ergebnis ohne „Zweitens“. Alles nur im Nur-Befund-Weg (Schalter NUR_BEFUND rg an, kp aus) bzw. Nervensono-Schalter.",
+   "quelle": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen die wir haben durch … Übe solange bis es stimmig ist“), Nachtrag 17.12. 14:00 „jeder Teil hinter Schalter, rg an/kp aus“; kaiscribe-diagnose-beschreibung-n3",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def _organ_normalsatz_ersetzen(t, bef, rumpf):",
+     "def _prothese_normalsaetze(t, bef, rumpf):",
+     "def _nb_tabelle_ersetzen(t, bef, rumpf):",
+     "def _nb_systemisch(teile, diktiert):",
+     "def _nb_bestaetigung(satz):",
+     "_NB_INHALT_TITEL = ["
+    ],
+    "source_code/nur_befund.py": [
+     "_EIGENE_DIAGNOSE = re.compile("
+    ],
+    "source_code/befund_regeln.py": [
+     "_ORDINAL_NACH = re.compile("
+    ],
+    "source_code/nervensono.py": [
+     "def _unbekannt_aufbereiten(saetze):",
+     "_EIGENE_STRUKTUR = re.compile("
+    ],
+    "tools/uebung/selbst_ueben.py": [
+     "def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):"
+    ]
+   },
+   "notiz": "Soll-Fälle NB-N3-*; Übungslauf tools/uebung/selbst_ueben.py (Bericht BERICHT-KAISCRIBE-DIAGNOSE-BESCHREIBUNG-N3.md)"
   }
  ]
 }

@@ -5959,6 +5959,294 @@
     }
    ],
    "soll": "## Abdomen im Stand\n\n## Befund\nNormal gewölbtes, scharf abgrenzbares und regelrecht gelegenes Zwerchfell. Kein Nachweis freier Luft unterhalb der Zwerchfellkuppen. Regelrechte Abbildung der luftgefüllten Anteile des Gastrointestinaltraktes bei normaler Darmgasverteilung. Kein Hinweis auf geblähte Darmanteile oder Spiegelbildungen. Die abgrenzbaren Weichteilschatten von Leber, Milz, Nieren und Harnblase sind unauffällig. Kein Nachweis pathologischer Verkalkungen oder röntgenschattengebender Fremdkörper in Projektion auf das Abdomen. Regelrechte Muskel- und Weichteilschatten. Unauffällige Darstellung der abgebildeten Skelettabschnitte. Aerobilie.\n\n## Ergebnis\nAerobilie."
+  },
+  {
+   "id": "NB-N3-ORGAN-STEATOSE",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usabdf",
+     "text": "Sono Abdomen",
+     "appc": "4.0.0.4",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_weiblich",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Steatosis hepatis."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens kleine Nierenzyste links. Ansonsten unauffälliger Befund."
+    }
+   ],
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßige Steatosis hepatis. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Kleine Nierenzyste links. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\n1. Mäßige Steatosis hepatis.\n2. Kleine Nierenzyste links."
+  },
+  {
+   "id": "NB-N3-KNIE-TEP",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "kniel",
+     "text": "Kniegelenk links",
+     "appc": "1.2.0.5-2-4",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Intakte Knie-TEP in regelrechter Stellung. Keine Lockerungszeichen."
+    }
+   ],
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Intakte Knie-TEP in regelrechter Stellung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Keine Lockerungszeichen. Unauffällige Weichteile.\n\n## Ergebnis\nIntakte Knie-TEP in regelrechter Stellung."
+  },
+  {
+   "id": "NB-N3-HANDGELENK-ZUORDNEN",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "handr",
+     "text": "Hand inkl.Mittelhand re.",
+     "appc": "1.1.0.5-1-7",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "handgelr",
+     "text": "Handgelenk rechts",
+     "appc": "1.1.0.5-1-7",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Handgelenk rechts."
+    },
+    {
+     "art": "diktat",
+     "text": "Zystische Aufhellung im Os scaphoideum."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens erosive Knochenveränderung am Os hamatum."
+    }
+   ],
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind anatomisch normal geformt und glatt begrenzt. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Abbildung der Weichteile.\n\n## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Zystische Aufhellung im Os scaphoideum. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Erosive Knochenveränderung am Os hamatum. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. Regelrechte Darstellung der Hand rechts.\n2. Zystische Aufhellung im Os scaphoideum.\n3. Erosive Knochenveränderung am Os hamatum."
+  },
+  {
+   "id": "NB-N3-NICHT-ZUORDENBAR",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "Halswirbelsäule",
+     "appc": "1.0.0.5-3-1",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws",
+     "text": "LWS",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Opportunistisches Knochendichtescreening auffällig."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Opportunistisches Knochendichtescreening auffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Opportunistisches Knochendichtescreening auffällig.\n2. Regelrechte Darstellung der LWS."
+  },
+  {
+   "id": "NB-N3-ZWEITENS-NACH-MM",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "uslk",
+     "text": "Sono Lymphknoten,Hämatome,Tumore",
+     "appc": "4.0.0.6-3",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Lymphknoten inguinal rechts mit 23 mm. Zweitens kleines Lipom am Oberschenkel."
+    }
+   ],
+   "soll": "## Sonographie der Weichteile\n\n## Befund\nLymphknoten inguinal rechts mit 23 mm. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kleines Lipom am Oberschenkel. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\n1. Lymphknoten inguinal rechts mit 23 mm.\n2. Kleines Lipom am Oberschenkel."
+  },
+  {
+   "id": "NB-N3-FRAKTUR-NEBEN-OSTEOCHONDROSE",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Status post Wirbelkörperfraktur LWK 3 mit 40%iger Höhenminderung."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens geringe Osteochondrose L4/L5."
+    }
+   ],
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Status post Wirbelkörperfraktur LWK 3 mit 40%iger Höhenminderung. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Osteochondrose L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Status post Wirbelkörperfraktur LWK 3 mit 40%iger Höhenminderung.\n2. Geringe Osteochondrose L4/L5."
+  },
+  {
+   "id": "NB-N3-REFLUX",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "video",
+     "text": "Video Ösoph. Halsorgane Larynx",
+     "appc": "1.0.0.2",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "videokinematographie_schluckakt",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gastrooesophagealer Reflux im Wasser-Siphon-Test."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Gastrooesophagealer Reflux im Wasser-Siphon-Test.\n\n## Ergebnis\nGastrooesophagealer Reflux im Wasser-Siphon-Test."
+  },
+  {
+   "id": "NB-N3-SONO-ALLGEMEIN",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usbewapp",
+     "text": "Sono Bewegungsapparat",
+     "appc": "4.0.0.5",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradiges Ödem am Ursprung der Sartoriussehne rechts."
+    }
+   ],
+   "soll": "## Sonographie\n\n## Befund\nGeringgradiges Ödem am Ursprung der Sartoriussehne rechts. Organ- und Gewebegrenzen glatt abgrenzbar.\nEchotextur: Parenchym homogen, echonormal und altersentsprechend. Keine umschriebenen Herdbefunde, Zysten oder soliden Raumforderungen.\nUmgebung: Ansonsten unauffällige Darstellung der umgebenden Gewebestrukturen, Gefäße und Muskelgruppen. Kein Nachweis freier Flüssigkeit.\n\n## Ergebnis\nGeringgradiges Ödem am Ursprung der Sartoriussehne rechts."
+  },
+  {
+   "id": "NB-N3-CAROTIS-PLAQUE",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "fdcar",
+     "text": "Farbduplex Sono Carotis",
+     "appc": "4.0.1-2.6-1-3-1",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beidseitige Intimahyperplasie mit kleinen Plaques bis 1,3 mm."
+    }
+   ],
+   "soll": "## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nBeidseitige Intimahyperplasie mit kleinen Plaques bis 1,3 mm. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar.\n\n## Ergebnis\nBeidseitige Intimahyperplasie mit kleinen Plaques bis 1,3 mm."
   }
  ]
 }

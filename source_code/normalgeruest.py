@@ -593,7 +593,7 @@ def _abschnitte(intern):
     return teile
 
 
-def _ziel_abschnitt(satz, teile, aktuell):
+def _ziel_abschnitt(satz, teile, aktuell, genau=False):
     """Satz → (Index des Abschnitts, Satzkopf nennt die Region): Region im Satzkopf („Schulter: …“), sonst Befund-Begriff
     (Coxarthrose → Hüfte), sonst der zuletzt genannte Abschnitt, sonst der einzige. Index None = nicht zuzuordnen."""
     kopf_text = satz.split(":", 1)[0] if ":" in satz[:60] else cv.kopf(satz)
@@ -606,7 +606,7 @@ def _ziel_abschnitt(satz, teile, aktuell):
              and (seite not in ("rechts", "links") or br.wid_seite(t["titel"]) in ("", seite, "beidseits"))]
         if len(k) == 1:
             return k[0], quelle is kopf_reg
-        if len(k) > 1 and quelle is kopf_reg:
+        if len(k) > 1 and quelle is kopf_reg and genau:
             # kaiscribe-diagnose-beschreibung-n3 (Stufe 5): „Handgelenk rechts …“ bei Hand + Handgelenk (beide Region
             # hand) → der Abschnitt, dessen Titel das erste Wort des Kopfes trägt
             w1 = (re.findall(r"[a-zäöüß]{3,}", kopf_text.lower()) or [""])[0]
@@ -879,24 +879,70 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
      r"intima-media-komplex\s+.*normbereich"),
     (r"(?<!z\.n\. )(?<!zustand nach )divertik(?!ulose)", r"glatt\s+begrenzt|gut\s+entfaltbar"),
     (r"chole[cz]ystektom|\bche\b", r"gallenblase"),
+    (r"hysterektom", r"\buterus\b"),
+    (r"plaque|intima\w*\s*hyperplas|stenos|verkalk", r"arteri\w*\s+carotis\b.*unauffällig\s+zur\s+darstellung"),
+    (r"intima\w*\s*hyperplas|intima-media\w*\s+(?:\w+\s+){0,3}(?:verdick|verbreiter)|\bimt\b",
+     r"intima-media-komplex\s+.*normbereich"),
+    (r"hämatom|haematom", r"ohne\s+hinweis\s+auf\s+muskelfaserrisse,\s+hämatome"),
+    (r"(?<!kein )(?<!keine )(?<!ohne )(?:lipom|raumforderung|tumor|ganglion|fibrom|hämangiom|haemangiom|neurom|"
+     r"(?<!nieren)(?<!leber)zyste)", r"kein\w*\s+(?:nachweis|hinweis|anhalt)\s+(?:einer|auf|für)?\s*(?:\w+\s+){0,3}raumforderung"),
 )]
 
 
 def _nb_tabelle_ersetzen(t, bef, rumpf):
+    """Jeder passende Tabellen-Eintrag: der erste Normalsatz wird durch den diktierten Satz ersetzt, Normalsätze weiterer
+    Einträge (z. B. „Intimahyperplasie mit Plaques“: IMT-Normalsatz UND „Carotiden unauffällig“) fallen weg."""
     if re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
         return False
+    gesetzt = False
     for rd, rn in _NB_WID_TABELLE:
         if not rd.search(rumpf):
             continue
+        fertig = False
         for zi in bef:
             z = t["zeilen"][zi]
             for a, e in br.saetze_mit_lage(z, ordinal=True):
                 x = z[a:e]
-                if rn.search(x) and x.strip() != rumpf.strip() and not ergebnisrelevant(x) \
+                if rn.search(x) and x.strip() != rumpf.strip() and rumpf not in x and not ergebnisrelevant(x) \
                         and not (_NB_ZUSATZ.search(x) and not re.search(r"\bkein|\bohne", x, re.I)):
-                    t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + rumpf + z[e:]).strip()
-                    return True
-    return False
+                    t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + ("" if gesetzt else rumpf) + z[e:]).strip()
+                    gesetzt = fertig = True
+                    break
+            if fertig:
+                break
+    return gesetzt
+
+
+_SYSTEMISCH = re.compile(r"knochendichte\w*\s+auffällig|osteopen|osteopor|kalksalz\w*\s*(?:minderung|gemindert|vermindert)|"
+                         r"demineralis|kalksalzarm", re.I)
+_MINERAL_NORMAL = re.compile(r"^(?:der\s+)?mineralgehalt\s+und\s+(?:die\s+)?knochenstruktur\s+(?:sind\s+)?(?:unauffällig|"
+                             r"regelrecht|normal)\w*\.?$", re.I)
+_UMGEBUNG_NORMAL = re.compile(r"^(?:Umgebung:\s*)?Unauffällige\s+Darstellung\s+der\s+umgebenden\s+Gewebestrukturen")
+
+
+def _nb_systemisch(teile, diktiert):
+    """kaiscribe-diagnose-beschreibung-n3 (Gutachter): (1) Osteopenie/auffälliges Knochendichtescreening gilt für das ganze
+    Skelett – „Mineralgehalt und Knochenstruktur sind unauffällig.“ fällt in ALLEN Abschnitten weg (der Befund steht im
+    diktierten Abschnitt). (2) Sono-Allgemeinvorlage mit diktiertem Befund: „Unauffällige Darstellung der umgebenden
+    Gewebestrukturen …“ → „Ansonsten unauffällige Darstellung …“ (Ordi-Wortlaut, kein Widerspruch)."""
+    sys_ = any(_SYSTEMISCH.search(d) and not re.match(r"(?:kein|keine|ohne)\b", d, re.I) for d in diktiert)
+    for t in teile:
+        bef, _erg = _rest_abschnitt(t)
+        for zi in bef:
+            z = t["zeilen"][zi]
+            neu, pos = [], 0
+            for a, e in br.saetze_mit_lage(z, ordinal=True):
+                x = z[a:e].strip()
+                if sys_ and _MINERAL_NORMAL.match(x):
+                    neu.append(z[pos:a])
+                    pos = e
+                elif t.get("erg_ersetzt") and _UMGEBUNG_NORMAL.match(x):
+                    k = z.find("Unauffällige Darstellung der umgebenden", a)
+                    neu.append(z[pos:k] + "Ansonsten unauffällige")
+                    pos = k + len("Unauffällige")
+            if pos:
+                neu.append(z[pos:])
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(neu)).strip()
 
 
 _SONO_ALLGEMEIN = re.compile(r"^sonomorphologisch\s+unauffällige\s+verhältnisse\b", re.I)
@@ -970,7 +1016,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         s = " ".join(b.text[a_s:e_s].split())
         if not s:
             continue
-        i, hat_kopf = _ziel_abschnitt(s, teile, aktuell)
+        i, hat_kopf = _ziel_abschnitt(s, teile, aktuell, genau=alle_punkte)
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN:
             for rx_s, rx_t in _NB_INHALT_TITEL:   # „Regelrechte Beinachse (HKA …)“ → Ganzbein-Abschnitt
                 if rx_s.search(s):
@@ -1080,6 +1126,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 for k, satz in enumerate(t["schwach"][1:], 1):
                     t["zeilen"].insert(erg[0] + k, satz)
                 t["erg_ersetzt"] = True
+    if alle_punkte and _NB_ORGAN:
+        _nb_systemisch(teile, diktiert_saetze)
     for t in teiles_mit_ord(teile):
         _, erg = _rest_abschnitt(t)
         erg = [k for k in erg if t["zeilen"][k].strip()]

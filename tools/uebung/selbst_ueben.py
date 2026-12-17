@@ -283,7 +283,24 @@ def main():
             import llm_anbieter as la  # noqa: PLC0415
             weiche = la.Weiche("anthropic", sender=tk._anthropic_test_sender("beschreibung"))
 
+        cache_datei = os.path.join(os.path.dirname(os.path.abspath(a.aus)), "ki_cache.json")
+        try:
+            cache = json.load(open(cache_datei, encoding="utf-8"))
+        except (OSError, ValueError):
+            cache = {}
+
         def frage(prompt):
+            import hashlib  # noqa: PLC0415
+            h = hashlib.sha1(prompt.encode("utf-8")).hexdigest()
+            if h in cache:          # gleicher Prompt → gleiche Antwort (Kostenbremse, ruhige Vergleiche je Runde)
+                return cache[h]
+            a_ = _frage(prompt)
+            if isinstance(a_, str):
+                cache[h] = a_
+                json.dump(cache, open(cache_datei, "w", encoding="utf-8"), ensure_ascii=False)
+            return a_
+
+        def _frage(prompt):
             with F._eingesetzt():
                 try:
                     return weiche(prompt, "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON.",

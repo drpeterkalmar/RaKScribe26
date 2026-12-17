@@ -1247,7 +1247,21 @@ def saetze_mit_lage(text, ordinal=False):
                         and re.match(r" [A-Za-zÄÖÜäöüß]", text[i + 1:i + 3]):
                     i += 1
                     continue
-            if ordinal and ch == "." and _ORDINAL_NACH.match(text, i + 1):
+            _dv = text[start:i].split()
+            if ordinal and ch == "." and _dv and re.fullmatch(r"[IVX]{1,4}", _dv[-1].lstrip("(")) and (
+                    re.match(r" [a-zäöü]", text[i + 1:i + 3])
+                    or (len(_dv) >= 2 and _dv[-2].lower().strip(",.") in (_ORDINAL_VOR | {"bis", "und", "sowie", "oder"})
+                        and re.match(r" [A-ZÄÖÜ][a-zäöü]", text[i + 1:i + 4]) and not _ORDINAL_NACH.match(text, i + 1))):
+                # kaiscribe-diagnose-beschreibung-n3: „der II. bis III. Zehe“ – römische Zahl vor Kleinwort bzw. nach
+                # Artikel/„bis“ vor dem Hauptwort ist kein Satzende (vorher: Ergebnis „Krallenzehen der II.“)
+                i += 1
+                continue
+            if ordinal and ch == "." and re.fullmatch(r"mm|cm|ml|mg|kg|ccm|mm2|mm²|cm2|cm²", wort or "-") \
+                    and re.match(r" [A-ZÄÖÜ]", text[i + 1:i + 3]):
+                # kaiscribe-diagnose-beschreibung-n3: „… mit 16 mm und 7 mm. BWS in 2 Ebenen.“ – Einheit am Satzende
+                out.append((start, i + 1))
+                start = i + 1
+            elif ordinal and ch == "." and _ORDINAL_NACH.match(text, i + 1):
                 # kaiscribe-diagnose-beschreibung-n3: „… mit 2 mm. Zweitens …“ / „… Arthrose I. Drittens …“ – vor einem
                 # Ordinal-Befehl endet der Satz immer (sonst blieb „Zweitens“ im Ergebnispunkt stehen)
                 out.append((start, i + 1))
