@@ -87,7 +87,7 @@ def neu(haken_fn="echt", python_da=True, skript_da=True):
     cfg = types.SimpleNamespace(sm_senf=["kp"], sm_ibl=[], senf_ordner="S", ibl_ablage=os.path.join(lokal, "x"),
                                 sm_schalter_ordner=os.path.join(lokal, "Bruecke"))
     logs, starts = [], []
-    py, sk = r"C:\KaiScribe\Py\python\pythonw.exe", r"X:\KaiScribe\Py\diktat\ris-mods\bruecke\birads_vorbelegen.py"
+    py, sk = r"C:\KaiScribe\Py\python\pythonw.exe", r"C:\KaiScribe\Py\diktat\ris-mods\bruecke\birads_vorbelegen.py"
 
     def ex_haken(p):
         return (p == py and python_da) or (p == sk and skript_da)

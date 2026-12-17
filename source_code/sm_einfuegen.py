@@ -123,7 +123,8 @@ birads-vorbelegen-sm-n1 (Peter 17.12.2026: „ACR und BI-RADS aus dem Mammabefun
 entsteht erst, wenn die Kette zugeht (Median 9 min NACH dem Ok). Den Text kennt in dem Moment nur das SpeechMagic-Fenster –
 und damit dieser Wächter. Beim Schließen einer Sitzung mit Nummer (_ende) legt er den letzten gelesenen Text samt eigener
 Zeilen ab (%LOCALAPPDATA%\\RaKScribe\\speechmagic\\sm_text\\<Nr>.json, lokal, 2 Tage) und startet – nur bei Mammo-Bezug im
-Text – losgelöst „pythonw <X:>\\…\\ris-mods\\bruecke\\birads_vorbelegen.py --sm <json>“ (BIRADS_SKRIPT). Alles Weitere
+Text – losgelöst „pythonw C:\\KaiScribe\\Py\\diktat\\ris-mods\\bruecke\\birads_vorbelegen.py --sm <json>“ (BIRADS_SKRIPT:
+die LOKALE Quellbetrieb-Kopie der Brücke – nur dort liegt bruecke.ini; die X:-Paketkopie hat keine). Alles Weitere
 (Schalter birads_vorbelegen.txt je Kürzel, Auswertung, Knöpfe) macht die Brücke; fehlt Python oder das Skript → nichts.
 Nie blockierend (eigener Thread), jeder Fehler nur ins Log. Kein Text ins Log.
 Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
@@ -149,7 +150,8 @@ SM_TEXT_ORDNER = "sm_text"
 SM_TEXT_TAGE = 2
 BIRADS_PYTHON = ("C:\\" + _umzug.NAME + "\\Py\\python\\pythonw.exe",       # Quellbetrieb der Brücke (quellstart)
                  "C:\\" + _umzug.ALT + "-Py\\python\\pythonw.exe")      # bis 2.5.26
-BIRADS_SKRIPT = r"X:\KaiScribe\Py\diktat\ris-mods\bruecke\birads_vorbelegen.py"
+BIRADS_SKRIPT = ("C:\\" + _umzug.NAME + "\\Py\\diktat\\ris-mods\\bruecke\\birads_vorbelegen.py",   # lokal, mit bruecke.ini
+                 "C:\\" + _umzug.ALT + "-Py\\diktat\\ris-mods\\bruecke\\birads_vorbelegen.py")
 BIRADS_MAMMO = re.compile(r"mamm|bi[\s-]?rads|\bacr\b", re.I)
 EXE_NAME = "casspeechmagic.exe"
 MARKE = "[SENF"            # Sicherheitsnetz: jede noch stehende Marke (auch angefangene) zählt
@@ -3713,8 +3715,8 @@ def birads_haken(lokal, log=print, python=BIRADS_PYTHON, skript=BIRADS_SKRIPT, e
         def start():
             try:
                 py = next((p for p in python if existiert(p)), None)
-                sk = _umzug.x_pfad(skript)
-                if not py or not existiert(sk):
+                sk = next((p for p in ((skript,) if isinstance(skript, str) else skript) if existiert(p)), None)
+                if not py or not sk:
                     log(f"[SM] {nr}: Text für BI-RADS abgelegt – Vorbelegung nicht gestartet "
                         f"({'kein pythonw' if not py else 'Brücken-Skript fehlt'})")
                     return
