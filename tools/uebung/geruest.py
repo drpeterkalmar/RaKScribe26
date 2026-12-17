@@ -44,7 +44,7 @@ KS_STANDARD = os.path.join(HIER, "ks")                 # source_code + Daten der
 IBL_PROG = [r"C:\RaK\ibl\prog\ibl"]                   # Abholer auf der VM (ris-mods ibl, abholer_vm.py)
 IBL_ABLAGE = r"X:\IBL-Vorbefunde"
 CONFIG_KANDIDATEN = [r"X:\KaiScribe\config.ini", r"X:\RaKScribe\config.ini"]
-VARA = re.compile(r"\bvara\b", re.I)
+VARA = re.compile(r"(?<!coxa )(?<!coxa-)(?<!tibia )(?<!tibia-)\bvara\b", re.I)   # Mammo-KI „Vara“, NICHT der Fachbegriff „Coxa vara“/„Tibia vara“ (n2-übung 17.12.2026: RH102 14.12. Ergebnis „Coxa vara links.“ fehlte in der Übung)
 _IBL_DATEI = re.compile(r"^(\d{12})_([a-z0-9]+)\.json$", re.I)
 _ABHOLER_VERSION = re.compile(r'^VERSION\s*=\s*"(\d+\.\d+\.\d+)"', re.M)
 
@@ -265,8 +265,8 @@ class Ks:
             hinweise = nh + [h for h in hinweise if h not in nh]
             aus[k] = {"ansicht": a, "text": ohne_vara(text), "senf": ohne_vara(senf_text) if senf_text else None,
                       "ibl": ibl_info, "hinweise": [h for h in hinweise if not VARA.search(h)]}
-            if normal and text:
-                aus[k]["normal"] = True     # Normal-Gerüst: Browser holt Grau/Live-Stand per /api/live
+            if normal:   # Normal-Gerüst: Browser holt Grau/Live-Stand per /api/live; auch LEER (Nervensono usnerv öffnet leer)
+                aus[k]["normal"] = True     # = EXE RaKScribe._nb_geruest: g da → Nur-Befund-Sitzung (n2-übung 17.12.2026)
         return aus, len(mit_inhalt)
 
 

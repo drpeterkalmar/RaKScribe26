@@ -270,9 +270,11 @@ def schreibraum_lesen(pg, rh):
         return {"grund": f"Schreibraum nicht lesbar ({schritt}): {type(e).__name__}"}
 
 
-def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
+def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
     """Je Soll-Fall: Fall öffnen → Befundfeld beim Öffnen bzw. nach „Befund aus Text“ wörtlich = Soll? → Liste.
-    Nur-Befund-Fälle (art nurbefund) danach auf der Seite mit Nur Befund (nb_seite() lädt sie neu und meldet an)."""
+    Nur-Befund-Fälle (art nurbefund) danach auf der Seite mit Nur Befund (nb_seite() lädt sie neu und meldet an).
+    kp-Fälle (kuerzel kp, z. B. NBF-RH53-KP-SCHALTER-AUS) zuletzt, angemeldet als kp (kp_seite(); n2-übung 17.12.2026 –
+    vorher als rg geprüft = falsches Gerüst)."""
     import soll_faelle as S
     aus = []
     pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
@@ -281,7 +283,11 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
     nbf = [fa for fa in alle if fa.get("art") == "nurbefund"]
     for fa in nbf if nb_seite else []:
         alle.remove(fa)
-    for fa in alle:
+    kpf = [fa for fa in alle if fa.get("kuerzel") == "kp"] if kp_seite else []
+    for fa in kpf:
+        alle.remove(fa)
+
+    def klassisch(fa):
         rh = ids[fa["id"]]
         pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
         pg.wait_for_selector(".uebung-karte", timeout=15000)
@@ -299,6 +305,9 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
         check(f"S {fa['id']}: Titel fett (Formatiert)", fett >= 1 or titel == 0, fett)
         aus.append({"id": fa["id"], "rh": rh, "ok": ok, "grund": "" if ok else "Befundfeld ≠ Soll", "text": text, "fett": fett})
         pg.screenshot(path=str(SHOTS / f"soll_{fa['id']}.png"), full_page=True)
+
+    for fa in alle:
+        klassisch(fa)
     if nbf and nb_seite:
         nb_seite()
         pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
@@ -344,6 +353,12 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
                 nb_seite()
                 pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
                 pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+    if kpf:
+        kp_seite()
+        pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
+        pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+        for fa in kpf:
+            klassisch(fa)
     if ergebnis_datei:
         pathlib.Path(ergebnis_datei).write_text(json.dumps(aus, ensure_ascii=False, indent=1), encoding="utf-8")
     return aus
@@ -850,12 +865,30 @@ def main():
                         pg.fill("input[aria-label='Kennwort']", kennwort)
                         pg.click("button:has-text('Anmelden')")
                         pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
+
+                def kp_seite():   # kp-Soll-Fälle: Seite neu laden (Sitzung nur im Speicher) + als kp anmelden
+                    pg.goto(url)
+                    pg.locator(".uebung-balken").wait_for(timeout=15000)
+                    time.sleep(1)
+                    if pg.locator("text=Schlüssel einfügen").count():
+                        pg.click("text=Schlüssel einfügen")
+                        pg.fill(".paste-area", key)
+                        pg.click("text=Übernehmen")
+                    pg.wait_for_selector("#ue-titel", timeout=20000)
+                    pg.select_option("select[aria-label='Kürzel']", "kp")
+                    pg.fill("input[aria-label='Kennwort']", "probe-kp" if kennwort.startswith("probe-") else vw_kennwort("kp"))
+                    pg.click("button:has-text('Anmelden')")
+                    pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
+                    balken_kp = pg.locator(".uebung-balken").inner_text()
+                    check("S kp angemeldet (kp-Soll-Fälle)", "· kp ·" in balken_kp, balken_kp)
                 if a.vorschau:
                     nb_seite()
                     vorschau_lauf(pg, ids)
                 else:
-                    erg = soll_lauf(pg, ids, a.soll_json, a.soll_fall, nb_seite)
+                    erg = soll_lauf(pg, ids, a.soll_json, a.soll_fall, nb_seite, kp_seite)
                     print("SOLL_BROWSER " + json.dumps({"faelle": len(erg), "gruen": sum(e["ok"] for e in erg)}))
+                    if not all(e["ok"] for e in erg) and konsole:     # Fehlersuche: Konsole des Browsers (Fehler/Warnungen)
+                        print("KONSOLE " + json.dumps(konsole[-15:], ensure_ascii=False))
             else:
                 t, fall = a.oeffnen.split(":")
                 oeffnen_lesen(pg, t, fall, a.oeffnen_json)

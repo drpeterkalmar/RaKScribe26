@@ -1519,7 +1519,8 @@ export default function App() {
         }).catch(() => undefined);
       }
       setReportView('formatiert');   // kaiscribe-knie-ganzbein-n1: Gerüst wie in der EXE mit fetten Titeln
-      if (g && fall.geruest_normal && nbAktiv(ueAngemeldet, window.location.href)) nbFallStart(ueTag, id);   // grundgeruest-bau-a
+      // grundgeruest-bau-a; n2-übung 17.12.2026: auch mit LEEREM Normal-Gerüst (Nervensono öffnet leer) wie die EXE (_nb_geruest)
+      if (fall.geruest_normal && nbAktiv(ueAngemeldet, window.location.href)) nbFallStart(ueTag, id);
       setStatusText(g ? 'Fall geladen – Gerüst wie in der Ordi steht im Befund · Diktat (F10) ergänzt es'
         : 'Fall geladen – Diktat (F10) oder Text tippen + „Befund aus Text“');
       // schon abgegeben (z. B. in der Ordi, jetzt am Handy/Heim-PC): Korrigieren/Lösung gleich wieder anbieten

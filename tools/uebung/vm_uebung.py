@@ -396,6 +396,9 @@ def paritaet(t, q, extra, paket_vm=None):
                 or extra[i] == '--tag' and i + 1 < len(extra) and K.TAG_RE.match(extra[i + 1]):
             i += 2
             continue
+        if extra[i] == '--zeige':      # Diagnose: Wort-Unterschied (maskiert) bei Abweichung beim Öffnen
+            i += 1
+            continue
         raise SystemExit('UEBUNG_VM FEHLER Argumente')
     if paket_vm:
         AV.hoch(q, os.path.join(HIER, 'paritaet.py'), E + '\\paritaet.py')
@@ -442,10 +445,50 @@ def spiegeln(t, q, tag, extra):
     return 'PY_RC=0' in aus
 
 
+ABLAGEN = os.path.join(REPO, 'tests', 'regel_register', 'uebung_ablagen.json')
+
+
+def ablage_referenz(t, q, extra):
+    """n2-übung (17.12.2026): Übungsdienst-Ablagen (Diktat + abgegeben + korrigiert, NUR maskiert, Leistungen ohne Nummern)
+    → tests/regel_register/uebung_ablagen.json (Fälle ub:<id> des Qualitäts-Gates). Nur lesen."""
+    i, arg = 0, []
+    while i < len(extra):
+        if extra[i] in ('--von', '--bis') and i + 1 < len(extra) and K.TAG_RE.match(extra[i + 1]):
+            arg += extra[i:i + 2]
+            i += 2
+            continue
+        raise SystemExit('UEBUNG_VM FEHLER Argumente')
+    AV.hoch(q, os.path.join(HIER, 'ablage_referenz.py'), E + '\\ablage_referenz.py')
+    ok, aus = alskonto_datei(t, q, E + '\\ablage_referenz.py', ['--basis', B] + arg, 900)
+    faelle, zaehler = [], {}
+    for z in aus.splitlines():
+        if z.startswith('ABLAGE {'):
+            faelle.append(json.loads(z[len('ABLAGE '):]))
+        elif z.startswith('ABLAGE_ZAEHLER '):
+            zaehler = json.loads(z[len('ABLAGE_ZAEHLER '):])
+        elif z.startswith(('PY_RC', 'Traceback')) or re.match(r'^\w*Error', z):
+            print(z)
+    if not ok or not zaehler:
+        print('UEBUNG_VM ABLAGE-REFERENZ ROT')
+        return False
+    for f in faelle:          # zweite Sicherung am Mac: keine langen Nummern/E-Mail im Repo
+        for n in ('diktat', 'abgegeben', 'korrigiert'):
+            if f.get(n) and (re.search(r'\d{5,}', f[n]) or '@' in f[n]):
+                raise SystemExit(f'UEBUNG_VM FEHLER Maske {f["id"]} {n}')
+    doc = ('Übungsdienst-Ablagen (Diktat der Übung, abgegeben, korrigiert – maskiert, vm_uebung.py ablage-referenz, '
+           'tools/uebung/ablage_referenz.py). Fälle ub:<id> des Qualitäts-Gates (Nur-Befund-Weg, rg).')
+    with open(ABLAGEN, 'w', encoding='utf-8') as f:
+        json.dump({'_doc': doc, 'zaehler': zaehler, 'faelle': sorted(faelle, key=lambda x: x['id'])}, f,
+                  ensure_ascii=False, indent=1)
+        f.write('\n')
+    print('UEBUNG_VM ABLAGE-REFERENZ', len(faelle), 'Fälle', json.dumps({k: v for k, v in zaehler.items() if k != 'tage'}))
+    return True
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen',
-                             'auffrischen', 'geruest', 'paritaet', 'neu-spiegeln', 'gate-paket'):
+                             'auffrischen', 'geruest', 'paritaet', 'neu-spiegeln', 'gate-paket', 'ablage-referenz'):
         raise SystemExit(__doc__)
     with tempfile.TemporaryDirectory() as t:
         q = AV.quelle(t)
@@ -463,6 +506,8 @@ def main():
             z = paket(t)
             AV.hoch(q, z, E + '\\paket.zip')
             sys.exit(0 if paritaet(t, q, a[1:], paket_vm=E + '\\paket.zip') else 1)
+        if a[0] == 'ablage-referenz':
+            sys.exit(0 if ablage_referenz(t, q, a[1:]) else 1)
         if a[0] == 'neu-spiegeln':
             sys.exit(0 if alle_neu_spiegeln(t, q) else 1)
         if a[0] == 'auffrischen':

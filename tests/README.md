@@ -21,7 +21,11 @@ die Referenz, welche festen Prüfungen die **freigegebene** Fassung bestand (kei
 „Im Übrigen“ am Anfang, nichts Diktiertes verloren, Ergebnis nie „unauffällig“ bei Pathologie, Ergebnis ab 2 Punkten
 nummeriert, Weichteil-Satz am Ende, keine doppelten Sätze) und den Text. Eine neue Version muss jede dieser Prüfungen je
 Fall weiter bestehen. Mit `--gutachter` (in `freigabe.py`) beurteilt Claude (Konto A, nur diese synthetischen Diktate) jeden
-geänderten Text gegen die Referenz; „schlechter“ zählt nur, wenn ein zweiter Lauf es bestätigt.
+geänderten Text gegen die Referenz; „schlechter“ zählt nur, wenn ein zweiter Lauf mit VERTAUSCHTEN Fassungen es bestätigt
+(sagt der Gutachter auch dort „schlechter“ – für die alte Fassung –, widerspricht er sich → „uneinig“, nicht rot; 17.12.2026).
+Fälle `ub:` = Übungsdienst-Ablagen Okt/Nov (`tests/regel_register/uebung_ablagen.json`, nur Diktat + Texte maskiert,
+`python3 tools/uebung/vm_uebung.py ablage-referenz`); neue Fälle kommen mit
+`qualitaet_gate.py --referenz-ergaenzen --quelle <freigegebene Fassung>/source_code` in die Referenz (bestehende bleiben).
 
 Referenz bewusst neu schreiben (nur nach einer gewollten Änderung, Grund in den Commit):
 `python3 tools/uebung/qualitaet_gate.py --referenz-schreiben --quelle <Arbeitskopie der freigegebenen Fassung>/source_code`

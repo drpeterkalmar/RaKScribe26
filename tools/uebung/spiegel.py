@@ -221,7 +221,7 @@ def db_roh(db_leistungen):
     return [{k: l.get(k) for k in DB_FELDER if k in l} for l in db_leistungen or [] if isinstance(l, dict)]
 
 
-VARA = re.compile(r"\bvara\b", re.I)
+VARA = re.compile(r"(?<!coxa )(?<!coxa-)(?<!tibia )(?<!tibia-)\bvara\b", re.I)   # Mammo-KI „Vara“, NICHT der Fachbegriff „Coxa vara“/„Tibia vara“ (n2-übung 17.12.2026: RH102 14.12. Ergebnis „Coxa vara links.“ fehlte in der Übung)
 
 
 def ohne_vara(text):

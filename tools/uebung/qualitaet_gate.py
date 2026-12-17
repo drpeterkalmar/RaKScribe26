@@ -6,6 +6,8 @@ Fester Referenzsatz (tests/regel_register/qualitaet_referenz.json): jeder Fall d
   - fp:<id>  Fähigkeiten-Parität (tests/regel_register/faehigkeiten_paritaet.json – Diktate des klassischen Wegs Okt/Nov),
   - bs:<id>  Diagnose → Beschreibung mit aufgezeichneter KI-Antwort (tests/offline/beschreibung_faelle.json, RH-Fälle),
   - nb:<id>  Soll-Fälle art „nurbefund“ (tests/regel_register/soll_faelle.json, Übungsfälle rg/kp),
+  - ub:<id>  Übungsdienst-Ablagen Okt/Nov (tests/regel_register/uebung_ablagen.json: Diktat der Übung maskiert, rg/kp;
+             vm_uebung.py ablage-referenz),
 mit dem Ergebnis der festen Prüfungen PRUEF (unten) für die damals freigegebene Fassung. Gate: jede Prüfung, die ein Fall
 in der Referenz bestand, muss er weiter bestehen („mindestens gleich gut“) – sonst rot, keine Freigabe.
 Gutachter (optional, --gutachter): Fälle, deren Text sich gegenüber der Referenz geändert hat, beurteilt Claude (Konto A,
@@ -32,6 +34,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 REFERENZ = os.path.join(REPO, "tests", "regel_register", "qualitaet_referenz.json")
 FP = os.path.join(REPO, "tests", "regel_register", "faehigkeiten_paritaet.json")
 BS = os.path.join(REPO, "tests", "offline", "beschreibung_faelle.json")
+UB = os.path.join(REPO, "tests", "regel_register", "uebung_ablagen.json")
 
 _STEUER = re.compile(r"(?<![\wäöüß])(?:neue\s+zeile|neuzeile|absatz|punkt|komma|doppelpunkt)(?![\wäöüß])", re.I)
 _PLATZ = re.compile(r"\[[^\]\n]{1,40}\]")
@@ -161,6 +164,14 @@ def faelle_rechnen(quelle):
                 ist = {"text": f"FEHLER {type(ex).__name__}"}
             ev = [e.get("text", "") for e in f.get("ereignisse") or [] if e.get("art") == "diktat"]
             aus["nb:" + f["id"]] = (ist.get("text") or "", dikt(ev), ev)
+        # n2-übung (17.12.2026): Übungsdienst-Ablagen Okt/Nov – Diktat der Übung (maskiert) durch den Nur-Befund-Weg (rg)
+        for f in (_lies(UB)["faelle"] if os.path.isfile(UB) else []):
+            ev = [z.strip() for z in (f.get("diktat") or "").split("\n") if z.strip()]
+            try:
+                st = F.nur_befund([{"art": "diktat", "text": d} for d in ev], f["leistungen"], None, None, "rg") or {}
+            except Exception as ex:  # noqa: BLE001
+                st = {"text": f"FEHLER {type(ex).__name__}"}
+            aus["ub:" + f["id"]] = (st.get("text", ""), dikt(ev), ev)
         return {k: {"text": t, "diktat": roh, "pruef": pruefungen(t, d, rel)} for k, (t, d, roh) in aus.items()}
 
 
@@ -191,6 +202,11 @@ def gutachter(alt, neu, diktat):
     return json.loads(m.group(0))
 
 
+def _ref_eintrag(v):
+    return {"bestanden": sorted(n for n, ok in v["pruef"].items() if ok),
+            "nicht": sorted(n for n, ok in v["pruef"].items() if not ok), "hash": _hash(v["text"]), "text": v["text"]}
+
+
 def urteil(alt, neu, diktat, g=None):
     """Gutachter-Urteil alt → neu, „schlechter“ nur bestätigt. Gutachter streut und hat eine Reihenfolge-Neigung (n2-übung
     17.12.2026, fp:beckenschiefstand: „B schlechter“ in BEIDEN Reihenfolgen, obwohl die feste Prüfung weichteil_satz_am_ende
@@ -217,19 +233,29 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quelle", default=os.path.join(REPO, "source_code"))
     ap.add_argument("--referenz-schreiben", action="store_true")
+    ap.add_argument("--referenz-ergaenzen", action="store_true",
+                    help="nur Fälle, die noch nicht in der Referenz stehen, mit --quelle (freigegebene Fassung) hinzufügen")
     ap.add_argument("--gutachter", action="store_true")
     ap.add_argument("--json")
     a = ap.parse_args()
     ist = faelle_rechnen(os.path.abspath(a.quelle))
     if a.referenz_schreiben:
         ref = {"_doc": __doc__.split("\n\n")[0] + " Referenz = Prüf-Ergebnis + Text-Hash je Fall der freigegebenen Fassung.",
-               "faelle": {k: {"bestanden": sorted(n for n, ok in v["pruef"].items() if ok),
-                              "nicht": sorted(n for n, ok in v["pruef"].items() if not ok),
-                              "hash": _hash(v["text"]), "text": v["text"]} for k, v in sorted(ist.items())}}
+               "faelle": {k: _ref_eintrag(v) for k, v in sorted(ist.items())}}
         with open(REFERENZ, "w", encoding="utf-8") as f:
             json.dump(ref, f, ensure_ascii=False, indent=1)
             f.write("\n")
         print(f"Referenz geschrieben: {len(ist)} Fälle")
+        return 0
+    if a.referenz_ergaenzen:      # n2-übung 17.12.2026: neue Fälle (ub:) dazu, bestehende Einträge bleiben unberührt
+        voll = _lies(REFERENZ)
+        dazu = {k: _ref_eintrag(v) for k, v in sorted(ist.items()) if k not in voll["faelle"]}
+        voll["faelle"] = dict(sorted({**voll["faelle"], **dazu}.items()))
+        with open(REFERENZ, "w", encoding="utf-8") as f:
+            json.dump(voll, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print(f"Referenz ergänzt: {len(dazu)} neue Fälle ({', '.join(sorted({k.split(':')[0] for k in dazu})) or '-'}), "
+              f"{len(voll['faelle'])} gesamt")
         return 0
     ref = _lies(REFERENZ)["faelle"]
     rot, besser, geaendert = [], [], []

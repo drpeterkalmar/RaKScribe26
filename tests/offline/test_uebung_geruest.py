@@ -307,6 +307,10 @@ with tempfile.TemporaryDirectory() as t:
     check("geruest_pfad: ungültige Version/Tag → None", K.geruest_pfad("/x", "2026", None) is None
           and K.geruest_pfad("/x", TAG, "../1") is None)
     check("geruest.ohne_vara", G.ohne_vara("a\nVara: 3\nb") == "a\nb")
+    # n2-übung 17.12.2026 (Paritäts-Gate RH102 14.12.): der Fachbegriff „Coxa vara“ bleibt (EXE hat ihn im Ergebnis)
+    check("geruest.ohne_vara: „Coxa vara links.“/„Tibia vara“ bleiben, nur die Mammo-KI Vara fällt weg",
+          G.ohne_vara("## Ergebnis\nCoxa vara links.\nTibia vara rechts.\nVara: BI-RADS 2") == "## Ergebnis\nCoxa vara links.\nTibia vara rechts.")
+    check("spiegel.ohne_vara: „Coxa vara“ bleibt", S.ohne_vara("Coxa vara beidseits.\nVara: x") == "Coxa vara beidseits.")
     d = G.senf_ohne_vara(SENF_BECKEN)
     check("geruest.senf_ohne_vara: Kopie ohne Vara-Zeile, Original unverändert",
           not any("Vara" in z for z in d["zeilen"]) and any("Vara" in z for z in SENF_BECKEN["zeilen"]))

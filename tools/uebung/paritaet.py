@@ -284,7 +284,7 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
     return {"ansicht": ansicht, "text": text, "unters": unters}
 
 
-def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None, nur=None, ks=None):
+def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None, nur=None, ks=None, zeigen=False):
     """Gerüst beim Öffnen: Übung (geruest/<version>.json, genau das, was /api/fall ausliefert und der Browser zeigt) ≡ EXE
     (oeffnen_soll) für JEDEN Fall × kp/rg; dazu Plausibilität „jede CAS-Leistung mit Vorlage hat ihren Abschnitt“.
     → {faelle, gleich, abweichend: [], luecken: [], fehlt: []}."""
@@ -329,6 +329,8 @@ def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None,
             else:
                 ts, ti = titel_liste(soll["text"]), titel_liste(ist)
                 z["abweichend"].append(f"{fid}/{k}: " + (f"Titel EXE {len(ts)} ≠ Übung {len(ti)}" if ts != ti else "Text"))
+                if zeigen:      # --zeige (n2-übung 17.12.2026): Wort-Unterschied der MASKIERTEN Texte (beide anonym)
+                    z["abweichend"].append(f"{fid}/{k}:   " + wort_unterschied(soll["text"], ist))
             if soll["ansicht"] != "kompakt" and soll["unters"] and len(titel_liste(ist)) < soll["unters"]:
                 z["luecken"].append(f"{fid}/{k}: {soll['unters']} Untersuchung(en), Übung zeigt {len(titel_liste(ist))} Abschnitt(e)")
     return z
@@ -438,6 +440,17 @@ def geruest_pruefen(quelle):
     return z
 
 
+def wort_unterschied(exe, uebung, n=400):
+    """Kurzer Wort-Unterschied EXE → Übung („-EXE-Wörter +Übungs-Wörter“), Zeilenumbrüche als ⏎."""
+    import difflib  # noqa: PLC0415
+    a, b = exe.replace("\n", " ⏎ ").split(" "), uebung.replace("\n", " ⏎ ").split(" ")
+    teile = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op != "equal":
+            teile.append(f"[-{' '.join(a[i1:i2])}-|+{' '.join(b[j1:j2])}+] @{i1}")
+    return " ".join(teile)[:n] or "(nur Leerraum)"
+
+
 def ks_aus_paket(paket, ziel):
     """paket.zip (vm_uebung.paket) → (prog-Ordner, ks-Ordner) zum Prüfen VOR dem Einspielen."""
     with zipfile.ZipFile(paket) as zf:
@@ -455,6 +468,7 @@ def main():
     ap.add_argument("--tag", default=None)
     ap.add_argument("--paket", default=None, help="paket.zip: mit dessen prog + ks prüfen (vor dem Einspielen)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--zeige", action="store_true", help="bei Abweichung beim Öffnen Wort-Unterschied (maskiert) zeigen")
     a = ap.parse_args()
     quelle = a.quelle or os.path.join(a.basis, "prog", "ks")
     if a.version and not a.quelle:
@@ -486,7 +500,7 @@ def main():
                 os.makedirs(os.path.join(ob, "daten", tag))
                 shutil.copy(os.path.join(a.basis, "daten", tag, "roh.json"), os.path.join(ob, "daten", tag, "roh.json"))
                 G.tag_rechnen(tag, ob, quelle, a.version)
-            zo = oeffnen_pruefen(ob, tag, quelle, a.version, roh_tag, ks=ks_oeffnen)
+            zo = oeffnen_pruefen(ob, tag, quelle, a.version, roh_tag, ks=ks_oeffnen, zeigen=a.zeige)
             rot = rot or bool(zo["abweichend"] or zo["luecken"] or zo["fehlt"])
             gesamt["oeffnen_faelle"] = gesamt.get("oeffnen_faelle", 0) + zo["faelle"]
             gesamt["oeffnen_gleich"] = gesamt.get("oeffnen_gleich", 0) + zo["gleich"]

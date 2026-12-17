@@ -46,7 +46,7 @@ import uebung_kern as K  # noqa: E402
 import befund_kette as BK  # noqa: E402 – lädt KaiScribe-Code der Fassung im eigenen Prozess, ohne Ausgang
 
 
-_VARA = re.compile(r"\bvara\b", re.I)
+_VARA = re.compile(r"(?<!coxa )(?<!coxa-)(?<!tibia )(?<!tibia-)\bvara\b", re.I)   # Mammo-KI „Vara“, NICHT der Fachbegriff „Coxa vara“/„Tibia vara“ (n2-übung 17.12.2026: RH102 14.12. Ergebnis „Coxa vara links.“ fehlte in der Übung)
 
 
 def _senf_ohne_vara(d):

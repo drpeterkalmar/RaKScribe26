@@ -5294,7 +5294,7 @@
     ]
    },
    "kuerzel": "rg",
-   "diktat": "BWS: Geringe Spondylose.",
+   "diktat": "BWS: Geringe Spondylose der mittleren BWS.",
    "soll_hinweise": [
     "HWS 2 Ebenen bereits befundet am 15.12.2026 (kp)"
    ],
@@ -5305,7 +5305,8 @@
     "nachbefund-nur-offene"
    ],
    "georg_fall": true,
-   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Spondylose.\n\n## Ergebnis\nGeringe Spondylose."
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Spondylose der mittleren BWS.\n\n## Ergebnis\nGeringe Spondylose der mittleren BWS.",
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2-uebung: Diktat „… der mittleren BWS“ verlängert – die Modell-Attrappe gab nur „Geringe Spondylose.“ (19 Zeichen) zurück, Web-App und EXE verwerfen Befundtext ≤ 20 Zeichen als unvollständig (report_complete/isCompleteReport) → Browser „ohne KI“; Zweck des Falls unverändert"
   },
   {
    "id": "NBF-RH75-SONO-FERTIG-ROENTGEN-OFFEN",
@@ -5546,7 +5547,7 @@
     ]
    },
    "kuerzel": "rg",
-   "diktat": "HWS nicht durchgeführt. BWS: Geringe Spondylose.",
+   "diktat": "HWS nicht durchgeführt. BWS: Geringe Spondylose der mittleren BWS.",
    "soll_hinweise": [
     "HWS 2 Ebenen: bereits befundet – nicht storniert"
    ],
@@ -5557,7 +5558,8 @@
     "nachbefund-nur-offene"
    ],
    "georg_fall": true,
-   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Spondylose.\n\n## Ergebnis\nGeringe Spondylose."
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Spondylose der mittleren BWS.\n\n## Ergebnis\nGeringe Spondylose der mittleren BWS.",
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2-uebung: Diktat „… der mittleren BWS“ verlängert – die Modell-Attrappe gab nur „Geringe Spondylose.“ (19 Zeichen) zurück, Web-App und EXE verwerfen Befundtext ≤ 20 Zeichen als unvollständig (report_complete/isCompleteReport) → Browser „ohne KI“; Zweck des Falls unverändert"
   },
   {
    "id": "NBF-CAS-AUSFALL",
