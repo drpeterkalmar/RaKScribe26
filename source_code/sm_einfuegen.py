@@ -123,8 +123,10 @@ import bisect
 import json
 import os
 import re
+import sys
 import threading
 import time
+import traceback
 
 import ibl_bausteine as _ibl
 import senf_anzeige as _senf
@@ -244,6 +246,16 @@ ABLAGE_MAX_BYTES = 64 * 1024 * 1024     # größere Formate (z. B. riesige Bilde
 # ab – genau wie live am 09.12. Die Datei wird vorher gelöscht (einmalig). Ohne Datei: nichts.
 TESTFALL_DATEI = "sm_testfall.txt"
 TESTFALL_MAX_S = 900
+# sm-runtimeerror-rg-n1 (17.12.2026, RAKCLIENT04 ab 13:08 jedes rg-Einfügen „Fehler RuntimeError – nichts eingefügt“, danach
+# nie wieder ein Versuch): Fehlerzeile mit Meldung (gekürzt), Traceback je PC in eine eigene Datei, bis zu FEHLER_WIEDERHOLEN
+# neue Versuche in der nächsten Pause; scheitert der Start des Arbeits-Threads (RuntimeError „can't start new thread“),
+# wird direkt im Takt-Thread eingefügt (der Herzschlag wacht weiter über Hänger).
+FEHLER_WIEDERHOLEN = 3      # nach einem Fehler so viele neue Versuche (je in der nächsten Pause), dann aufgegeben
+FEHLER_TEXT_MAX = 160       # Fehlermeldung im Log höchstens so lang
+FEHLER_ORDNER = "fehler"    # neben rakscribe.log: fehler\<PC>.log (Traceback, rotierend)
+FEHLER_DATEI_MAX = 512 * 1024
+FEHLER_DATEI_ALT = 3        # <PC>.log.1 … .3
+FEHLER_MELDEN_AB = 3        # ab so vielen Fehlern in Folge steht „Fehler in Folge N“ im Kopf (Melder am Hetzner)
 
 
 def testfall_lesen(pfad, jetzt=time.time, stat=os.stat, oeffnen=open, entfernen=os.remove):
@@ -988,6 +1000,7 @@ class Sitzung:
         self.warn_offen = {}
         self.senf_befund = None                 # „befund“ der zuerst eingefügten Senf-Fassung (auffällig erst später?)
         self.ueberschrieben_n = 0               # Senf von SpeechMagic beim Erkennen überschrieben → so oft neu eingefügt
+        self.fehler_n = 0                       # sm-runtimeerror-rg-n1: Fehler (Ausnahmen) in diesem Öffnen
 
     def text_neu(self, t, jetzt):
         """Neue Lesung des Textfelds merken; ändert sich der Text, beginnt die Ruhe-Zeit von vorn."""
@@ -1141,6 +1154,122 @@ def folge_mass_text(m):
             f"eigene Zeilen alt {m.get('eigene_alt', 0)} / davon in neu {m.get('eigene_neu', 0)}")
 
 
+_ZITAT = re.compile(r"(['\"“„«])([^'\"“”„«»]{25,})(['\"”“»])")
+
+
+def fehler_kurz(e, grenze=FEHLER_TEXT_MAX):
+    """sm-runtimeerror-rg-n1: „<Typ>: <Meldung>“ für Log und Fehler-Datei – eine Zeile, gekürzt; längere Zitate in der Meldung
+    (könnten Diktat-/Senf-Text sein, z. B. KeyError/ValueError mit dem Wert) werden durch „…“ ersetzt."""
+    m = " ".join(str(e).split())
+    m = _ZITAT.sub(lambda x: f"{x.group(1)}…{x.group(3)}", m)
+    t = type(e).__name__ + (f": {m}" if m else "")
+    return t if len(t) <= grenze else t[: grenze - 1] + "…"
+
+
+def prozess_lage(threads=None, haupt=None):
+    """sm-runtimeerror-rg-n1: Lage des Prozesses für die Fehler-Datei (ohne Patientendaten): Anzahl Threads (je Name),
+    lebt der Hauptthread, unter Windows Speicher des Prozesses und freie Zusage (Commit) des PCs."""
+    teile = []
+    try:
+        ts = list(threads if threads is not None else threading.enumerate())
+        namen = {}
+        for t in ts:
+            n = re.sub(r"\d+", "#", str(getattr(t, "name", "?")))
+            namen[n] = namen.get(n, 0) + 1
+        teile.append(f"Threads {len(ts)} (" + ", ".join(f"{k} ×{v}" if v > 1 else k for k, v in sorted(namen.items()))
+                     + ")")
+        h = haupt if haupt is not None else threading.main_thread()
+        teile.append("Hauptthread " + ("lebt" if h.is_alive() else "BEENDET"))
+    except Exception as e:      # noqa: BLE001
+        teile.append(f"Threads ? ({type(e).__name__})")
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            from ctypes import wintypes as w
+
+            class _Mem(ctypes.Structure):
+                _fields_ = [("dwLength", w.DWORD), ("dwMemoryLoad", w.DWORD)] + [
+                    (n, ctypes.c_uint64) for n in ("tot", "avail", "totPage", "availPage", "totVirt", "availVirt", "ext")]
+
+            class _Pmc(ctypes.Structure):
+                _fields_ = [("cb", w.DWORD), ("PageFaultCount", w.DWORD)] + [
+                    (n, ctypes.c_size_t) for n in ("PeakWS", "WS", "QPPP", "QPP", "QPNPP", "QNPP", "Pagefile", "PeakPagefile")]
+            m = _Mem()
+            m.dwLength = ctypes.sizeof(m)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)):
+                teile.append(f"PC: Speicher {m.dwMemoryLoad} % belegt, Zusage frei {m.availPage // 2 ** 20} MB "
+                             f"von {m.totPage // 2 ** 20} MB")
+            p = _Pmc()
+            p.cb = ctypes.sizeof(p)
+            k = ctypes.windll.kernel32
+            k.GetCurrentProcess.restype = ctypes.c_void_p
+            if ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(k.GetCurrentProcess()), ctypes.byref(p), p.cb):
+                teile.append(f"Wächter: {p.Pagefile // 2 ** 20} MB privat, {p.WS // 2 ** 20} MB Arbeitssatz")
+            hz = w.DWORD(0)
+            if k.GetProcessHandleCount(ctypes.c_void_p(k.GetCurrentProcess()), ctypes.byref(hz)):
+                teile.append(f"{hz.value} Handles")
+        except Exception as e:  # noqa: BLE001
+            teile.append(f"Speicher ? ({type(e).__name__})")
+    return "; ".join(teile)
+
+
+class FehlerProtokoll:
+    """sm-runtimeerror-rg-n1: Traceback je Fehler in <ordner>\\<PC>.log (rotierend, FEHLER_DATEI_MAX × FEHLER_DATEI_ALT).
+    Kopfzeile maschinenlesbar für den Melder am Hetzner (tools/sm_fehler_melder.py):
+      === 2026-12-17 13:08:18 · RAKCLIENT04/plaza · 3.35.40 · pid 2520 · Fehler in Folge 3 · RuntimeError ===
+    Danach „Meldung:“ (fehler_kurz), „Lage:“ (prozess_lage) und der Traceback (nur Code-Zeilen, die letzte Zeile = Meldung
+    gekürzt). Keine Diktatnummer, kein Text. Schreibfehler werden verschluckt (nie den Wächter stören)."""
+
+    def __init__(self, ordner, host, wer, version, jetzt=time.time, lage=prozess_lage):
+        self.ordner, self.host, self.wer, self.version = ordner, host, wer, version
+        self.jetzt, self.lage = jetzt, lage
+        self.pfad = os.path.join(ordner, f"{host}.log")
+
+    def _drehen(self):
+        try:
+            if os.path.getsize(self.pfad) < FEHLER_DATEI_MAX:
+                return
+        except OSError:
+            return
+        for i in range(FEHLER_DATEI_ALT - 1, 0, -1):
+            if os.path.exists(f"{self.pfad}.{i}"):
+                try:
+                    os.replace(f"{self.pfad}.{i}", f"{self.pfad}.{i + 1}")
+                except OSError:
+                    pass
+        try:
+            os.replace(self.pfad, f"{self.pfad}.1")
+        except OSError:
+            pass
+
+    def text(self, e, folge, wo=""):
+        zeit = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(self.jetzt()))
+        kopf = (f"=== {zeit} · {self.wer} · {self.version} · pid {os.getpid()} · Fehler in Folge {folge} · "
+                f"{type(e).__name__} ===")
+        try:
+            tb = "".join(traceback.format_tb(e.__traceback__)) if e.__traceback__ is not None else ""
+        except Exception:       # noqa: BLE001
+            tb = ""
+        try:
+            lage = self.lage()
+        except Exception as x:  # noqa: BLE001
+            lage = f"? ({type(x).__name__})"
+        zeilen = [kopf, f"Meldung: {fehler_kurz(e)}", f"Wo: {wo or '–'}", f"Lage: {lage}"]
+        if tb:
+            zeilen += ["Traceback (most recent call last):", tb.rstrip("\n"), fehler_kurz(e)]
+        return "\n".join(zeilen) + "\n\n"
+
+    def __call__(self, e, folge, wo=""):
+        try:
+            os.makedirs(self.ordner, exist_ok=True)
+            self._drehen()
+            with open(self.pfad, "a", encoding="utf-8") as f:
+                f.write(self.text(e, folge, wo))
+            return True
+        except Exception:       # noqa: BLE001
+            return False
+
+
 class Haenger(Exception):
     """sm-waechter-haenger-n1: ein Einfüge-Aufruf ist nach EINFUEGEN_FRIST_S nicht zurück (Arbeits-Thread hängt weiter)."""
 
@@ -1155,7 +1284,7 @@ class Waechter:
 
     def __init__(self, api, cfg, merker, log=print, warnen=None, jetzt=time.time, lese_senf=_senf.lesen,
                  lese_ibl=ibl_bausteine_lesen, existiert=os.path.exists, ausloeser=None, entfernen=os.remove,
-                 frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None, pegel_lesen=None):
+                 frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None, pegel_lesen=None, fehler_protokoll=None):
         self.api, self.cfg, self.merker, self.log = api, cfg, merker, log
         self.warnen = warnen or (lambda nr, text: None)
         self.jetzt, self.lese_senf, self.lese_ibl, self.existiert = jetzt, lese_senf, lese_ibl, existiert
@@ -1189,6 +1318,13 @@ class Waechter:
         # sm-pause-pegel-rg-n1: pegel_lesen() → (Standard, {kürzel: Schwelle}) | None – config.ini alle PEGEL_CFG_S neu
         self.pegel_lesen = pegel_lesen
         self._pegel_cfg = (None, -1e9)
+        # sm-runtimeerror-rg-n1: fehler_protokoll(e, folge, wo) schreibt den Traceback (FehlerProtokoll); fehler_folge =
+        # Fehler in Folge an diesem PC (zurück auf 0 bei jedem gelungenen Einfügen)
+        self.fehler_protokoll = fehler_protokoll
+        self.fehler_folge = 0
+        self.fehler_n = 0
+        self.ohne_thread = None        # Grund, falls der Arbeits-Thread nicht startbar war (dann direkt im Takt)
+        self.wo_fehler = ""            # Schritt des zuletzt gescheiterten Einfüge-Aufrufs
 
     # sm-waechter-haenger-n1: jeder Einfüge-Aufruf mit harter Frist
     def _mit_frist(self, was, fn, *args):
@@ -1202,7 +1338,16 @@ class Waechter:
             except BaseException as e:      # noqa: BLE001 – im Takt-Thread weiterwerfen
                 erg["e"] = e
         t = threading.Thread(target=lauf, name=f"sm-{was}", daemon=True)
-        t.start()
+        try:
+            t.start()
+        except RuntimeError as e:
+            # sm-runtimeerror-rg-n1: kein neuer Thread möglich (live 17.12. RAKCLIENT04) → direkt im Takt-Thread einfügen,
+            # statt jedes Diktat zu verlieren; einmal je Prozess ins Log, der Herzschlag wacht weiter über Hänger
+            if self.ohne_thread is None:
+                self.ohne_thread = fehler_kurz(e)
+                self.log(f"[SM] Arbeits-Thread nicht startbar ({self.ohne_thread}) – füge ohne Frist direkt ein "
+                         f"({prozess_lage()})")
+            return fn(*args)
         t.join(self.frist_s)
         if t.is_alive():
             self.haengt = (t, self.jetzt())
@@ -1219,6 +1364,9 @@ class Waechter:
         self.wo = f"Einfügen ({was})"
         try:
             return self._mit_frist(was, getattr(self.api, was), *args)
+        except Exception:
+            self.wo_fehler = self.wo_jetzt()        # sm-runtimeerror-rg-n1: Schritt für die Fehler-Datei
+            raise
         finally:
             self.wo = ""
 
@@ -1451,9 +1599,33 @@ class Waechter:
             try:
                 self._sitzung(s, jetzt)
             except Exception as e:      # nie weiterwerfen – Diktat geht vor
-                self.log(f"[SM] {s.nr}: Fehler {type(e).__name__} – nichts eingefügt")
-                s.senf_fertig, s.ibl_an = True, False
+                self._fehler(s, e, jetzt)
         self.wo = ""
+
+    def _fehler(self, s, e, jetzt):
+        """sm-runtimeerror-rg-n1: Ausnahme in einem Diktat. Log mit Meldung (gekürzt), Traceback in die Fehler-Datei des PCs,
+        bis zu FEHLER_WIEDERHOLEN neue Versuche in der nächsten Pause; erst danach für dieses Öffnen aufgegeben."""
+        wo = re.sub(r"\d{6,}", "<Nr>", self.wo_fehler or self.wo or "")
+        self.wo_fehler = ""
+        self.fehler_folge += 1
+        self.fehler_n += 1
+        s.fehler_n += 1
+        if self.fehler_protokoll is not None:
+            try:
+                self.fehler_protokoll(e, self.fehler_folge, wo)
+            except Exception:           # noqa: BLE001
+                pass
+        folge = f"; {self.fehler_folge} Fehler in Folge" if self.fehler_folge >= FEHLER_MELDEN_AB else ""
+        if s.fehler_n <= FEHLER_WIEDERHOLEN:
+            s.still_seit = None         # neue Pause abwarten
+            s.versuch_naechst = max(s.versuch_naechst, jetzt + VERSUCH_ABSTAND_S)
+            self.log(f"[SM] {s.nr}: Fehler {fehler_kurz(e)} – nichts eingefügt; neuer Versuch in der nächsten Pause "
+                     f"({s.fehler_n}/{FEHLER_WIEDERHOLEN}{folge})")
+            return
+        self.log(f"[SM] {s.nr}: Fehler {fehler_kurz(e)} – nichts eingefügt; {FEHLER_WIEDERHOLEN} neue Versuche gescheitert, "
+                 f"aufgegeben (beim nächsten Öffnen erneut{folge})")
+        s.senf_fertig, s.ibl_an, s.aufgegeben = True, False, True
+        self._nachtrag_warnen(s, "Fehler")
 
     def _neu(self, hwnd, titel, senf_l, ibl_l, jetzt, pid=None):
         benutzer = diktat_titel(titel)
@@ -2099,6 +2271,27 @@ class Waechter:
                  + ("Wächter startet neu" if self.neustart else "nächster Versuch, wenn der Aufruf zurück ist"))
         self._neu_starten(f"Einfügen hing ({h.schritt or 'unbekannt'})")
 
+    def _nach_ausnahme(self, s, jetzt, neu, schluessel, stand, hatte_senf, text):
+        """sm-runtimeerror-rg-n1: Ausnahme mitten im Einfügen (Merker schon geschrieben). Text lesen: nichts davon drin →
+        Merker zurück, offene Zeilen wieder offen (zählt nicht als Versuch x/VERSUCHE – der Fehler zählt in _fehler);
+        alles drin → wie eingefügt (Kontrolle läuft); teilweise drin oder nicht lesbar → gemerkt lassen (nie doppelt)."""
+        try:
+            nach = self.api.text(s.edit)
+        except Exception:               # noqa: BLE001
+            nach = None
+        fehlt = neue_zeilen(neu, nach) if nach is not None else None
+        if fehlt is not None and len(fehlt) == len(neu):
+            s.versuch = max(0, s.versuch - 1)
+            self._zuruecknehmen(s, schluessel, stand)
+        elif fehlt == []:
+            s.text_neu(nach, jetzt)
+            self.eingefuegt_n += 1
+            s.eigene |= set(neu)
+            s.senf_eingefuegt = s.senf_eingefuegt or hatte_senf
+            s.kontrolle = (jetzt + KONTROLLE_S, neu, schluessel, stand)
+            s.kontrolle_vorher, s.kontrolle_t0 = text, jetzt
+            self.log(f"[SM] {s.nr}: Fehler beim Einfügen, aber {len(neu)} Zeile(n) stehen drin – gilt als eingefügt")
+
     def _bestaetigen(self, nr, schluessel):
         try:
             self.merker.bestaetigen(nr, schluessel)
@@ -2258,6 +2451,7 @@ class Waechter:
             return
         except Exception:
             self._bestaetigen(s.nr, schluessel)
+            self._nach_ausnahme(s, jetzt, neu, schluessel, stand, hatte_senf, text)
             raise
         self._bestaetigen(s.nr, schluessel)
         nach = self.api.text(s.edit)
@@ -2267,6 +2461,7 @@ class Waechter:
         hinweis = getattr(self.api, "hinweis", "") or ""
         if fehlt == []:
             self.eingefuegt_n += 1
+            self.fehler_folge = 0
             s.eigene |= set(neu)
             s.senf_eingefuegt = s.senf_eingefuegt or hatte_senf
             s.kontrolle = (jetzt + KONTROLLE_S, neu, schluessel, stand)

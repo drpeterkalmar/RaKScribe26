@@ -196,6 +196,10 @@ jobs:
         run: python tests/offline/test_bruecke_stand.py
       - name: SM-Wächter hängt nie mehr den Tag lang (Frist je Einfügen, hängender Zwischenablage-Besitzer, Herzschlag + Neustart, Übergabe, nie doppelt) (sm-waechter-haenger-n1)
         run: python tests/offline/test_sm_waechter_haenger.py
+      - name: SM-Wächter nach Fehler (Meldung + Traceback je PC, 3 neue Versuche, Thread nicht startbar → direkt einfügen) (sm-runtimeerror-rg-n1)
+        run: python tests/offline/test_sm_runtimeerror.py
+      - name: SM-Fehler-Melder (≥3 Fehler in Folge → 1 Zeile RaK Senf je PC/Tag, nie nachts, keine Patientendaten) (sm-runtimeerror-rg-n1)
+        run: python tests/offline/test_sm_fehler_melder.py
       - name: SM-Wächter Absturz (Ablage ctypes, Wachhund, Merker unbestätigt, Absturz-Protokoll)
         run: python tests/offline/test_sm_waechter_absturz.py
       - name: SM-Diktate ohne erkannte Nummer trotzdem mit Senf (eigene Startwache, Befehlszeile nachlesen, Nummer nachträglich, nie ins falsche Diktat) (#699)

@@ -4634,7 +4634,8 @@ class RaKScribeApp(ctk.CTk):
             lokal = os.path.join(_cas.ordner_standard(), "speechmagic")
             merker = _sme.Merker(lokal, _sme.MERKER_X_STANDARD)
             w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: self._sm_warnungen.append((nr, text)),
-                              ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI))
+                              ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI),
+                              fehler_protokoll=_sm_fehler_protokoll(_lz.kennung()))
             self._sm_thread = _sme.Thread(w, log=log).start()
             _sme.Herzschlag(self._sm_thread, neustart=None, log=log).start()   # sm-waechter-haenger-n1: nur Log
             self._sm_waechter = w
@@ -8404,6 +8405,16 @@ def _wav_argumente(argv):
         os.environ["RAKSCRIBE_WAV_SCHLUESSEL"] = os.path.abspath(wert("--schluessel"))
 
 
+def _sm_fehler_protokoll(wer):
+    """sm-runtimeerror-rg-n1: Traceback-Datei je PC neben rakscribe.log (X:\\KaiScribe\\Programm\\fehler\\<PC>.log)."""
+    try:
+        return _sme.FehlerProtokoll(os.path.join(os.path.dirname(LOG_FILE_PATH), _sme.FEHLER_ORDNER), _lz.host(), wer,
+                                    app_version())
+    except Exception:
+        log_exception("[SM] Fehler-Protokoll")
+        return None
+
+
 def sm_waechter_main(nachfolger=False):
     """kaiscribe-sm-waechter-bleibt-n1: KaiScribe.exe --sm-waechter — unsichtbarer SpeechMagic-Wächter ohne KaiScribe-Fenster
     (kein Fenster, keine Taskleiste; nur die rote Sicherheitsnetz-Warnung erscheint bei Bedarf). Genau einer je
@@ -8458,7 +8469,8 @@ def sm_waechter_main(nachfolger=False):
     w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: warnungen.append((nr, text)),
                       ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI),
                       neustart=neustart if exe else None, uebergabe=uebergabe,
-                      pegel_lesen=lambda: _cfg.pegel_still_lesen(CONFIG_FILE_PATH))   # sm-pause-pegel-rg-n1: alle 30 s
+                      pegel_lesen=lambda: _cfg.pegel_still_lesen(CONFIG_FILE_PATH),   # sm-pause-pegel-rg-n1: alle 30 s
+                      fehler_protokoll=_sm_fehler_protokoll(wer))     # sm-runtimeerror-rg-n1: Traceback je PC
     zustand["w"] = w
     t = _sme.Thread(w, log=log).start()
     _sme.Herzschlag(t, neustart=neustart if exe else None, log=log).start()
@@ -8559,7 +8571,14 @@ def sm_waechter_main(nachfolger=False):
     root.protocol("WM_SAVE_YOURSELF", lambda: ende("Windows-Abmeldung"))
     root.after(1000, warn_takt)
     root.after(_sme.PRUEF_S * 1000, pruef_takt)
-    root.mainloop()
+    try:
+        root.mainloop()
+    except BaseException:
+        log_exception(f"[SM] Wächter-Prozess ({wer}): Hauptschleife mit Ausnahme beendet")
+    # sm-runtimeerror-rg-n1: endet die Hauptschleife, ohne dass ende() lief (Takt läuft noch) → Spur im Log (danach endet der
+    # Prozess, der Wachhund startet den Wächter neu)
+    if t.laeuft():
+        log(f"[SM] Wächter-Prozess ({wer}): Hauptschleife beendet, Takt lief noch ({_sme.prozess_lage()})")
 
 
 def main():
