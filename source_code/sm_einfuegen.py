@@ -1347,6 +1347,11 @@ class Waechter:
                 self.ohne_thread = fehler_kurz(e)
                 self.log(f"[SM] Arbeits-Thread nicht startbar ({self.ohne_thread}) – füge ohne Frist direkt ein "
                          f"({prozess_lage()})")
+                if self.fehler_protokoll is not None:
+                    try:                     # Lage + Traceback in die Fehler-Datei (Folge 0: zählt nicht für den Melder)
+                        self.fehler_protokoll(e, 0, f"Arbeits-Thread starten ({was})")
+                    except Exception:        # noqa: BLE001
+                        pass
             return fn(*args)
         t.join(self.frist_s)
         if t.is_alive():
@@ -1554,7 +1559,7 @@ class Waechter:
             try:
                 self._uebernehmen_jetzt()
             except Exception as e:
-                self.log(f"[SM] Übernehmen: Fehler {type(e).__name__} – nichts geändert")
+                self.log(f"[SM] Übernehmen: Fehler {fehler_kurz(e)} – nichts geändert")
         # 1. Prozesse: Befehlszeilen neuer CASSpeechMagic-Prozesse merken (der Startprozess lebt oft nur kurz – dazwischen
         # erfasst die Startwache alle 50 ms, siehe Thread)
         self.wo = "Prozesse"
