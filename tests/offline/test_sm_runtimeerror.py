@@ -28,7 +28,7 @@ NR = "20261217124"
 CMD = r'"C:\casmed\SpeechExec4\CASSpeechMagic.exe" -p 451898 -d 20261217 -n 124 -u rg -h wnd_x -a i'
 TITEL = "CASOnline Diktat - Testpatient *** User: rg"
 SENF = {"v": 1, "nr": NR, "status": "fertig", "zeit": "2026-12-17T13:08:00", "befund": "auffaellig",
-        "zeilen": ["RH 124 · Knie re · TESTSENF Gelenkerguss"], "weitere_laufen": False}
+        "zeilen": ["RH 124 · Knie re · TESTBEFUND Gelenkerguss"], "weitere_laufen": False}
 tmp = tempfile.mkdtemp()
 
 
@@ -124,7 +124,7 @@ def takte(w, uhr, n=3, s=0.5):
 
 
 def zaehle(api, hwnd=100):
-    return api.texte[f"E{hwnd}"].count("TESTSENF Gelenkerguss")
+    return api.texte[f"E{hwnd}"].count("TESTBEFUND Gelenkerguss")
 
 
 # ── 1 + 2. Zwei Fehler, dann klappt es: Meldung im Log, Traceback ins Protokoll, genau einmal eingefügt ──
@@ -243,7 +243,7 @@ check("… Kopf maschinenlesbar (Zeit · PC/Benutzer · Version · pid · Fehler
 check("… Meldung, Wo, Lage und Traceback mit Datei/Zeile", "Meldung: RuntimeError: Set changed size during iteration" in inhalt
       and "Wo: Einfügen (einfuegen) – WM_PASTE" in inhalt and "Lage: Threads 9" in inhalt
       and "Traceback (most recent call last):" in inhalt and "test_sm_runtimeerror.py" in inhalt, inhalt)
-check("… keine Diktatnummer, kein Senf-Text", NR not in inhalt and "TESTSENF" not in inhalt)
+check("… keine Diktatnummer, kein Senf-Text", NR not in inhalt and "TESTBEFUND" not in inhalt)
 M_MAX = M.FEHLER_DATEI_MAX
 M.FEHLER_DATEI_MAX = 300
 try:
