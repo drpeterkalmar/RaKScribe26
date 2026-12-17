@@ -652,6 +652,16 @@ def _klein(t):
     return t[:1].lower() + t[1:] if t[:1].isupper() and t[1:2].islower() else t
 
 
+# senf-becken-ibl-mischen-n1 (Peter 16./17.12.2026, RH 104 Becken/RH 34 Knie: „Senf und IBL-Befund zusammen mischen“): die
+# VM (ris-mods opus_senf senf_abgleich ≥ 1.16.0, IBL_MISCHEN) schreibt HIPPO/KOALA schon in den Senf-Text und meldet die
+# Module im Ablage-Feld „ibl_gemischt“. Für diese Module: kein eigener „IB Lab (X):“-Block (SM_IBL), keine „⚠ … im Senf
+# nicht genannt“-Zeile – der Widerspruch steht als EINE „⚠ Senf … – bitte prüfen“-Zeile in den VM-Zeilen.
+def ibl_gemischt(d):
+    """Ablage-Inhalt → Module, die die VM in den Senf-Text gemischt hat ({"koala", "hippo"} …)."""
+    g = d.get("ibl_gemischt") if isinstance(d, dict) else None
+    return {str(x).strip().lower() for x in g if str(x).strip()} if isinstance(g, list) else set()
+
+
 def abgleich_klar(zeilen, d, ibl_texte=None):
     """kaiscribe-sm-becken-n1: Abgleich-Zeilen für den Arzt eindeutig (siehe oben, Punkte 2 und 3). ibl_texte = {modul:
     [IB-Lab-Sätze wörtlich]} (Wächter: dieselben Sätze, die SM_IBL einfügt); fehlt es, gelten die Abgleich-Texte der VM."""
@@ -695,8 +705,9 @@ def abgleich_klar(zeilen, d, ibl_texte=None):
     def gezeigt(s):
         n = _norm(s)
         return bool(n) and any(n == b or n in b for b in im_block)
+    gemischt = ibl_gemischt(d)
     for mod in FEHL_MODULE:
-        if mod in gewarnt or mod not in set(ibl_texte) | set(zus_mod):
+        if mod in gewarnt or mod in gemischt or mod not in set(ibl_texte) | set(zus_mod):
             continue
         if not any(_MODUL_KUERZEL[mod].search(k) for k in kuerzel):
             continue                    # Senf hat die Region des Moduls gar nicht befundet → kein Vergleich

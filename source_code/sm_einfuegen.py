@@ -337,6 +337,11 @@ def ablage_format_sichern(f):
 ALT_WAECHTER_S = 600        # Wächter einer älteren EXE, der sich so lange nach dem Tausch nicht umgestellt hat → beenden
 IBL_NACHLADEN_S = 20
 IBL_MAX_S = 30 * 60         # IB-Lab-Ergebnisse höchstens so lange nach dem Öffnen nachreichen
+# senf-becken-ibl-mischen-n1: HIPPO/KOALA mischt die VM in den Senf-Text (Ablage-Feld ibl_gemischt). Läuft der Senf noch,
+# wartet SM_IBL für diese Module bis zum Senf (höchstens IBL_SENF_WARTEN_S ab Öffnen) – sonst stünde der IB-Lab-Block schon
+# da, bevor der gemischte Senf kommt (doppelt). Gemischt → kein eigener Block; nicht gemischt → Block wie bisher.
+IBL_MISCH_MODULE = ("hippo", "koala")
+IBL_SENF_WARTEN_S = 4 * 60
 SCHALTER_S = 30             # Freigabe-/Notschalter-Datei so oft prüfen
 MERKER_TAGE = 14
 SM_FREIGABE_DATEI = "speechmagic_einfuegen_an.txt"
@@ -1054,6 +1059,8 @@ class Sitzung:
         self.senf_naechst = 0.0
         self.ibl_offen = {}                     # schlüssel → Zeilen
         self.ibl_orte = {}                      # senf-sm-ibl-block-doppelt-n1: {modul: Titel der Untersuchung}
+        self.ibl_gemischt = set()               # senf-becken-ibl-mischen-n1: Module, die im Senf-Text stehen (VM)
+        self.senf_laeuft = False                # … Senf-Ablage da, aber noch nicht fertig (SM_IBL wartet für HIPPO/KOALA)
         self.ibl_erledigt = set()
         self.ibl_naechst = 0.0
         self.text = ""
@@ -1555,6 +1562,9 @@ class Waechter:
     def _senf_zeilen(self, s, d):
         liste = self._ibl_liste(s)
         s.ibl_orte = _senf.ibl_orte(d)          # senf-sm-ibl-block-doppelt-n1: Untersuchung je IB-Lab-Modul
+        s.ibl_gemischt |= _senf.ibl_gemischt(d)     # senf-becken-ibl-mischen-n1: diese Module nie als eigener Block
+        if liste and s.ibl_gemischt:
+            liste = [(k, z) for k, z in liste if str(k).rsplit("_", 1)[-1].lower() not in s.ibl_gemischt]
         return senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art(),
                            ibl_module=None if liste is None else ibl_module_von(liste),
                            ibl_texte=ibl_texte_von(liste) if liste else None)
@@ -2238,6 +2248,7 @@ class Waechter:
             s.senf_naechst = jetzt + _senf.NACHLADEN_S
             art, d = self.lese_senf(getattr(self.cfg, "senf_ordner", _senf.SENF_ORDNER_STANDARD), s.nr)
             zust, zeilen = self._senf_zeilen(s, d) if art == "da" else (("nichts", []) if art == "aus" else ("warten", []))
+            s.senf_laeuft = art == "da" and zust == "warten"
             if zust == "fertig":
                 s.senf_offen = zeilen
                 s.senf_offen_v = _senf.datei_v(d)
@@ -2298,6 +2309,14 @@ class Waechter:
                          if IBL_PRAEFIX.match(str(z or "").replace(SENF_FOLGE, ""))} - {None}
             for k, zeilen in ibl_zeilen(self.lese_ibl(getattr(self.cfg, "ibl_ablage", "X:\\IBL-Vorbefunde"), s.nr)):
                 if k not in s.ibl_erledigt and k not in s.ibl_offen:
+                    mod = str(k).rsplit("_", 1)[-1].lower()
+                    if mod in s.ibl_gemischt:           # senf-becken-ibl-mischen-n1: steht schon gemischt im Senf-Text
+                        s.ibl_erledigt.add(k)
+                        self.log(f"[SM] {s.nr}: IB-Lab-Satz {mod} steht gemischt im Senf – kein eigener Block")
+                        continue
+                    if mod in IBL_MISCH_MODULE and s.senf_an and not s.senf_fertig and s.senf_laeuft \
+                            and jetzt - s.t0 < IBL_SENF_WARTEN_S:
+                        continue                        # Senf läuft noch → erst sehen, ob die VM HIPPO/KOALA mischt
                     if ibl_module_von([(k, zeilen)]) & im_rahmen:
                         s.ibl_erledigt.add(k)
                         self.log(f"[SM] {s.nr}: IB-Lab-Satz {k.rsplit('_', 1)[-1]} steht schon im Senf-Rahmen – nicht doppelt")
