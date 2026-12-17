@@ -102,12 +102,21 @@ def _hat_region(t):
     return bool(cv.regionen(t))
 
 
+def _nur_region(t):
+    """Titel wählt in KaiScribe nur den Abschnitt (wie „BWS in 2 Ebenen.“) – sonst wäre er ein Befundsatz → weglassen."""
+    try:
+        import normalgeruest as ng  # noqa: PLC0415
+    except ImportError:
+        return _hat_region(t)
+    return _hat_region(t) and ng._nur_region(t.rstrip(":.") + ".")
+
+
 def diktat_aus(bl):
     """Ergebnis-Blöcke → Diktat-Ereignisse wie am Diktier-PC: bei mehreren Blöcken zuerst der Abschnitt
     („BWS in 2 Ebenen.“ – wählt den Abschnitt), 1. Punkt direkt, dann „Zweitens …“."""
     ev = []
     for t, punkte in bl:
-        if len(bl) > 1 and t and _hat_region(t):
+        if len(bl) > 1 and t and _nur_region(t):
             ev.append({"art": "diktat", "text": t.rstrip(":.") + "."})
         for i, p in enumerate(punkte):
             tx = p if i == 0 else f"{_ORD[min(i - 1, len(_ORD) - 1)]} {p[0].lower() + p[1:] if p[:2] != p[:2].upper() else p}"
@@ -173,7 +182,8 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
                     if len(og) != 1 or not rel(pk):
                         continue
                     for x in ss:
-                        if ng._organe(x) == og and ng._ORGAN_NORMAL.search(x) and not rel(x) and "o. B." not in x:
+                        if ng._organe(x) == og and ng._ORGAN_NORMAL.search(x) and not rel(x) and "o. B." not in x \
+                                and "reflexband" not in x.lower():
                             fehler.append(f"widerspruch_organ: {next(iter(og))}")
                             break
     if re.search(r"\b(?:Zweitens|Drittens|Viertens)\b", text):
@@ -182,25 +192,35 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
 
 
 GUTACHTER = """Du bist Radiologe (Röntgen am Kai, Österreich) und prüfst einen Befund, den der Befund-Assistent KaiScribe
-aus einem kurzen Diktat geschrieben hat. Der Arzt hat NUR die Ergebnissätze diktiert; KaiScribe hat dazu den Befundtext
-(Normaltext der Untersuchung, angepasst an das Ergebnis) und das Ergebnis geschrieben.
-Prüfe: (1) Beschreibung passt zum Ergebnis (diktierte Diagnose ist im Befundteil beschrieben oder zumindest nicht verneint),
-(2) nichts erfunden (keine Pathologie, Seite, Höhe, Grad, die nicht diktiert ist), (3) nichts schärfer als diktiert,
-(4) kein Widerspruch zwischen Normalsätzen und Diagnose (z. B. „Gelenkspalt normal weit“ neben „Arthrose“, „unauffällig“
-neben Fraktur), (5) Ordi-Wortlaut (österreichische Radiologie, wie im vidierten Original üblich), (6) Formatierung
-(Ergebnis ab 2 Punkten nummeriert, keine Steuerwörter wie „Zweitens“/„Punkt“, keine Platzhalter, Weichteil-Satz am Ende).
-Das vidierte Original dient nur zur Orientierung: KaiScribe muss NICHT gleich formulieren und kennt nur das Diktat (nicht
-den Befundteil des Originals). Fehlende Detailbefunde, die nur im Original-Befundteil standen, sind KEIN Fehler.
-Dass das Gerüst die Normalsätze der Untersuchung zeigt, ist richtig, solange sie der Diagnose nicht widersprechen.
-Antworte NUR mit JSON: {"urteil": "stimmig"|"nicht stimmig", "fehler": [{"art": "beschreibung|erfunden|schaerfer|
-widerspruch|wortlaut|format", "stelle": "≤ 15 Wörter aus dem KaiScribe-Text", "warum": "≤ 20 Wörter"}]}
-„nicht stimmig“ nur bei einem echten Fehler, den Georg (Radiologe) so nicht vidieren würde."""
+aus einem kurzen Diktat geschrieben hat. Der Arzt hat NUR die Ergebnissätze diktiert; KaiScribe setzt sie in das Gerüst
+(Normaltext je Untersuchung) ein und schreibt das Ergebnis.
+GEWOLLT (kein Fehler): diktierte Sätze stehen WÖRTLICH im Befundteil (statt des passenden Normalsatzes oder am Ende),
+auch Empfehlungen; ein gemeinsames Ergebnis am Ende für alle Untersuchungen (Ordi-Format); verneinte/normale Sätze
+(„Keine …“, „Im Übrigen unauffällig“) müssen nicht ins Ergebnis; Normalsätze anderer, nicht betroffener Strukturen bleiben;
+Detailbefunde, die nur im Original-Befundteil standen, fehlen; andere Formulierung als das Original; Platzhalter der
+Vorlage (z. B. „[X] ml“) bei nicht diktierter Dosis; „Unauffälliger Befund“/„Regelrechte Darstellung …“ als Ergebnis einer
+Untersuchung, zu der nichts Pathologisches diktiert wurde.
+FEHLER (nur diese melden, nur wenn Georg so nicht vidieren würde):
+ widerspruch – ein Normalsatz widerspricht der diktierten Diagnose (z. B. „Gelenkspalt normal weit“ neben Arthrose,
+   „Leber normal“ neben Steatose, Nativ-Gelenk-Normaltext neben TEP);
+ erfunden – Pathologie/Seite/Höhe/Grad/Messwert, die nicht diktiert ist; schaerfer – stärker als diktiert;
+ fehlt – eine diktierte Pathologie steht gar nicht im Text oder das Ergebnis sagt „unauffällig“ trotz Pathologie;
+ abschnitt – diktierter Inhalt steht in der falschen Untersuchung;
+ seite – Seite falsch; format – Steuerwörter („Zweitens“, „Punkt“), kaputte/doppelte Sätze, falsche Nummerierung;
+ beschreibung – KI-Beschreibung einer Diagnose passt nicht (falsche Lage, verliert Lokalisation/Seite).
+Das vidierte Original dient nur zur Orientierung.
+Antworte NUR mit JSON: {"urteil": "stimmig"|"nicht stimmig", "fehler": [{"art": "widerspruch|erfunden|schaerfer|fehlt|
+abschnitt|seite|format|beschreibung", "stelle": "≤ 15 Wörter aus dem KaiScribe-Text", "warum": "≤ 20 Wörter"}]}"""
 
 
 def gutachter(diktat, text, original):
     import wortlaut.ki as ki  # noqa: PLC0415  (Claude Konto A, kein Gemini; Text ist maskiert)
-    o = _DATUM.sub("01.01.2025", original or "")
-    t = f"### Diktat\n{diktat}\n\n### KaiScribe-Befund\n{text}\n\n### Vidiertes Original (nur Orientierung)\n{o}"
+    def m(x):
+        x = re.sub(r"\b\d{1,2}\.\s?\d{1,2}\.\s?(?:\d{4}|\d{2})?(?!\d)", "⟦Datum⟧", x or "")
+        x = re.sub(r"\b(Dr|Prof|Prim|DDr|OA|Herr|Herrn|Frau)\.?\s+(?!⟦)[A-ZÄÖÜ][a-zäöüß]+", r"\1 ⟦Name⟧", x)
+        return re.sub(r"\d{5,}", "⟦Nr⟧", x).replace("@", "(at)")
+    t = (f"### Diktat\n{m(diktat)}\n\n### KaiScribe-Befund\n{m(text)}\n\n### Vidiertes Original (nur Orientierung)\n"
+         f"{m(original)}")
     for _v in range(2):
         antwort = ki.llm(GUTACHTER, t, modell=ki.OPUS if hasattr(ki, "OPUS") else "claude-opus-5-5",
                          stufe="selbst-ueben-n3", max_tokens=900, effort="low")
@@ -217,7 +237,8 @@ def rechnen(F, fall, frage=None):
     """→ (punkte, diktat-ereignisse, stand-dict, ki-antworten)."""
     bl = bloecke(fall["loesung"])
     punkte = [p for _t, pk in bl for p in pk]
-    ev = diktat_aus(bl)
+    with F._eingesetzt():
+        ev = diktat_aus(bl)
     leist = F.leistungen(fall["leistungen"], None, fall["kuerzel"])
     roh = []
     if frage is None:
@@ -245,6 +266,7 @@ def main():
     ap.add_argument("--ki", action="store_true", help="Diagnose → Beschreibung mit Claude (Konto B, maskiert)")
     ap.add_argument("--gutachter", default="", help="N (nur Fälle mit Änderung/ki, max N) | alle")
     ap.add_argument("--nur", default="")
+    ap.add_argument("--teil", default="", help="i/n – nur jeder n-te Fall ab i (Lauf in Teilen)")
     ap.add_argument("--alt", default="", help="Vorlauf-JSON: Gutachter-Urteile unveränderter Texte übernehmen")
     a = ap.parse_args()
     import befund_kette as BK  # noqa: PLC0415
@@ -275,7 +297,11 @@ def main():
     erg = []
     g_max = 10 ** 9 if a.gutachter == "alle" else int(a.gutachter or 0)
     g_n = 0
+    offen = []
     t0 = time.time()
+    if a.teil:
+        i, n = (int(x) for x in a.teil.split("/"))
+        faelle = [f for k, f in enumerate(faelle) if k % n == i - 1]
     for f in faelle:
         key = f"{f['tag']}:{f['id']}:{f['kuerzel']}"
         if nur and key not in nur and f["id"] not in nur:
@@ -291,6 +317,10 @@ def main():
                         "text": ""})
             continue
         text = st.get("text") or ""
+        if not text.strip() and not any(l.get("vorlage") for l in f["leistungen"]):
+            erg.append({"key": key, "art": art(f), "kuerzel": f["kuerzel"], "ohne_vorlage": True, "fehler": [],
+                        "punkte": punkte, "text": ""})
+            continue
         if not text.strip() and art(f) in ("mammo", "dexa"):
             erg.append({"key": key, "art": art(f), "kuerzel": f["kuerzel"], "eigener_weg": True, "fehler": [],
                         "punkte": punkte, "text": ""})
@@ -311,8 +341,19 @@ def main():
             r["gutachter"] = vor["gutachter"]
         elif g_n < g_max:
             g_n += 1
-            r["gutachter"] = gutachter(" / ".join(r["diktat"]), text, f["loesung"])
+            offen.append((r, f["loesung"]))
         erg.append(r)
+    if offen:   # Gutachter parallel (4 gleichzeitig), Text ist maskiert
+        from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+
+        def _g(x):
+            r, lo = x
+            try:
+                r["gutachter"] = gutachter(" / ".join(r["diktat"]), r["text"], lo)
+            except Exception as ex:  # noqa: BLE001
+                r["gutachter"] = {"urteil": "?", "fehler": [{"art": "gutachter", "warum": f"{type(ex).__name__}"}]}
+        with ThreadPoolExecutor(4) as ex:
+            list(ex.map(_g, offen))
     dauer = time.time() - t0
     json.dump({"faelle": erg, "dauer_s": round(dauer)}, open(a.aus, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     kurz(erg)
@@ -320,13 +361,14 @@ def main():
 
 def kurz(erg):
     ew = [r for r in erg if r.get("eigener_weg")]
-    n = [r for r in erg if not r.get("leer") and not r.get("eigener_weg")]
+    ov = [r for r in erg if r.get("ohne_vorlage")]
+    n = [r for r in erg if not r.get("leer") and not r.get("eigener_weg") and not r.get("ohne_vorlage")]
     rot = [r for r in n if r["fehler"]]
     g = [r for r in n if r.get("gutachter")]
     gr = [r for r in g if r["gutachter"].get("urteil") != "stimmig"]
     c = collections.Counter(x.split(":")[0] for r in rot for x in r["fehler"])
     ga = collections.Counter(e.get("art") for r in gr for e in r["gutachter"].get("fehler") or [])
-    print(f"Fälle {len(erg)} (ohne Ergebnis {len(erg) - len(n) - len(ew)}, Mammo/DEXA eigener Weg {len(ew)}), fest grün {len(n) - len(rot)}, fest rot {len(rot)}; "
+    print(f"Fälle {len(erg)} (ohne Ergebnis {len(erg) - len(n) - len(ew) - len(ov)}, Mammo/DEXA eigener Weg {len(ew)}, ohne Vorlage {len(ov)}), fest grün {len(n) - len(rot)}, fest rot {len(rot)}; "
           f"Gutachter {len(g)}: stimmig {len(g) - len(gr)}, nicht stimmig {len(gr)}")
     print("Hauptfehler fest:", ", ".join(f"{k} {v}" for k, v in c.most_common(8)))
     print("Hauptfehler Gutachter:", ", ".join(f"{k} {v}" for k, v in ga.most_common(8)))

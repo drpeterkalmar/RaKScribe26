@@ -668,6 +668,21 @@ _NB_NORMAL_SATZ = re.compile(r"^(?:(?:ansonsten|im übrigen|sonst|übrigens)\s+)
                              r"(?:\s+[\wäöüß-]*befund)?\.?$", re.I)
 
 
+_NB_BESTAETIGUNG = re.compile(r"^(?:(?:im übrigen|ansonsten|sonst)\s+)?(?:regelrechte|unauffällige|normale)\s+"
+                              r"(?:darstellung|abbildung|verhältnisse)\b(.*)$", re.I)
+
+
+def _nb_bestaetigung(satz):
+    """kaiscribe-diagnose-beschreibung-n3: „Regelrechte Darstellung des Handgelenkes links.“ = Normal-Ergebnis bestätigt –
+    nicht zusätzlich als Satz hinter den Weichteil-Satz im Befund (vorher doppelt: Befund-Ende + Ergebnis)."""
+    m = _NB_BESTAETIGUNG.match(" ".join((satz or "").split()).rstrip("."))
+    if not m:
+        return False
+    rest = m.group(1).strip()
+    return not rest or _nur_region(rest) or bool(re.fullmatch(r"(?:des|der|beider|beide[rn]?)?\s*[\wäöüß-]+(?:\s+(?:rechts|"
+                                                                r"links|beidseits))?", rest, re.I) and cv.regionen(rest))
+
+
 _NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|chondrom|hämangiom|haemangiom|neurom|sarkom|"
                         r"karzinom|metasta|schwellung|ödem|verdick|tendinose|tendinitis|tendinopath|bursitis|ruptur|\briss|"
                         r"kalkdepot|konkrement|thromb|\btvt\b|plaque|stenose|aerobilie", re.I)
@@ -729,7 +744,12 @@ def _nur_region(satz):
     """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
     worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
     worte = [w for w in worte if w]
-    return bool(worte) and all(w in cv._FUELL or cv.regionen(w) for w in worte)
+    return bool(worte) and all(w in cv._FUELL or w in _NUR_REGION_FUELL or cv.regionen(w) for w in worte)
+
+
+# kaiscribe-diagnose-beschreibung-n3: „Beckenübersicht stehend.“ / „Ganzbeinaufnahme im Stand.“ wählen nur den Abschnitt
+_NUR_REGION_FUELL = {"stehend", "liegend", "stand", "stehen", "liegen", "belastet", "unbelastet", "übersicht", "axial",
+                     "tangential", "p.-a.", "pa", "a.p.", "ap.", "s", "ebenen.", "nativ"}
 
 
 def _nur_normal(satz):
@@ -756,6 +776,9 @@ def teiles_mit_ord(teile):
 
 
 _NB_ZUORDNEN = True   # Schalter für Tests (kaiscribe-diagnose-beschreibung-n3)
+# kaiscribe-diagnose-beschreibung-n3: Befund-Begriffe, die nur zu einer bestimmten Untersuchung gehören (Satz → Titel)
+_NB_INHALT_TITEL = [(re.compile(r"beinachse|\bhka\b|\bmad\b|mikulicz|genu (?:varum|valgum)|beinlängen|beinlaengen", re.I),
+                     re.compile(r"ganzbein|beinachse|beinlänge", re.I))]
 _NB_ORGAN = True      # Organ-Normalsatz ersetzen (Nur-Befund, kaiscribe-diagnose-beschreibung-n3)
 
 # kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Widerspruch Normaltext ↔ Diagnose“): Sono-/Organ-Vorlagen haben
@@ -780,6 +803,40 @@ _ORGANE = [
 _ORGAN_RE = [(n, re.compile(m, re.I)) for n, m in _ORGANE]
 _ORGAN_NORMAL = re.compile(r"normal|unauffällig|o\.\s?b\.|regelrecht|glatt|konkrementfrei|homogen|nicht (?:ausgeweitet|erweitert"
                            r"|vergrößert)|keine auffälligkeiten|altersentsprechend", re.I)
+
+
+_PROTHESE = re.compile(r"\btep\b|[a-zäöüß-]*prothes|gelenkersatz|gelenksersatz|\bhtep\b|\bktep\b", re.I)
+_NATIV_GELENK = re.compile(r"gelenkspalt|gelenksspalt|gelenkfläche|gelenksfläche|gelenkkörper|gelenkskörper|kongruen|"
+                           r"artikulierend|knorpel|femoropatellar|retropatellar|pfannendach|pfannendächer|hüftkopf|"
+                           r"hüftköpfe|meniskus|menisken|ccd-winkel|freie gelenk", re.I)
+
+
+def _prothese_normalsaetze(t, bef, rumpf):
+    """kaiscribe-diagnose-beschreibung-n3 (Gutachter: „Nativ-Gelenk-Normaltext neben Knie-TEP“): diktierte Prothese ersetzt
+    die Normalsätze des natürlichen Gelenks (Gelenkspalt, Gelenkflächen, Knorpel, Hüftkopf …) im selben Abschnitt; der
+    diktierte Satz kommt an die Stelle des ersten. Einseitige Prothese lässt Sätze über beide Seiten stehen. → True/False"""
+    if not _PROTHESE.search(rumpf) or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
+        return False
+    einseitig = br.wid_seite(rumpf) in ("rechts", "links") or not re.search(r"beid|bds", rumpf, re.I)
+    gesetzt = False
+    for zi in bef:
+        z = t["zeilen"][zi]
+        neu, pos = [], 0
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            x = z[a:e]
+            if _NATIV_GELENK.search(x) and _ORGAN_NORMAL.search(x + " regelrecht" if re.search(r"kongruen|normal|normbereich|regelrecht|"
+                                                                                                r"glatt|ordnungsgem", x, re.I)
+                                                                 else x) \
+                    and not ergebnisrelevant(x) and not (einseitig and re.search(r"\bbeide|\bbeider|beidseits", x, re.I)):
+                neu.append(z[pos:a])
+                if not gesetzt:
+                    neu.append(rumpf + " ")
+                    gesetzt = True
+                pos = e
+        if pos:
+            neu.append(z[pos:])
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(neu)).strip()
+    return gesetzt
 
 
 def _organe(satz):
@@ -837,6 +894,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if not s:
             continue
         i, hat_kopf = _ziel_abschnitt(s, teile, aktuell)
+        if alle_punkte and not hat_kopf and _NB_ZUORDNEN:
+            for rx_s, rx_t in _NB_INHALT_TITEL:   # „Regelrechte Beinachse (HKA …)“ → Ganzbein-Abschnitt
+                if rx_s.search(s):
+                    k = [j for j, tt in enumerate(teile) if rx_t.search(tt["titel"])]
+                    if len(k) == 1:
+                        i = k[0]
+                    break
         if i is None and alle_punkte and teile and _NB_ZUORDNEN:
             # kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Georg „nichts Diktiertes verloren“): im Nur-Befund-Weg ordnet
             # am Ende keine KI zu – der Satz ging bisher ganz verloren. Jetzt: erster Abschnitt + Prüf-Hinweis.
@@ -854,7 +918,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         # kaiscribe-diagnose-beschreibung-n3: „Intakte Knie-TEP in regelrechter Stellung.“ ist kein „Knie unauffällig“
         # (TEP/Prothese/Zustand nach … sind Befunde) – vorher verschwand der Satz ganz
         if (hat_kopf and _nur_normal(rumpf) and not (alle_punkte and relevant(rumpf))) \
-                or (alle_punkte and _NB_NORMAL_SATZ.match(rumpf.strip())):
+                or (alle_punkte and (_NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf))):
             teile[i]["bestaetigt"] = True       # „Knie unauffällig“: Normaltext bestätigt (nicht mehr grau)
             continue
         ord_n = None
@@ -892,7 +956,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 ersetzt = True
                 break
         if not ersetzt and alle_punkte and bef and _NB_ORGAN and not br._VERLAUF.search(rumpf):
-            ersetzt = _organ_normalsatz_ersetzen(t, bef, rumpf)
+            ersetzt = _prothese_normalsaetze(t, bef, rumpf) or _organ_normalsatz_ersetzen(t, bef, rumpf)
         if not ersetzt and alle_punkte and bef and br._VERLAUF.search(rumpf):
             # Regel 9: Voruntersuchungsvergleich OBEN im Befundtext (Ergebnis: 1. Punkt macht georg_2311)
             t["zeilen"][bef[0]] = rumpf + " " + t["zeilen"][bef[0]].lstrip()
