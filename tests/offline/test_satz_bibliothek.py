@@ -54,8 +54,12 @@ check("R2 nie Mammo/DEXA (eigene Regeln)", not [e for e in E if e["region"] in (
 fest = re.compile(r"(?<![<\w])(rechts|links|beidseits|beidseitig)(?![\w>])", re.I)
 check("R3 keine feste Seite (nur <Seite>)", not [e["nr"] for e in E if fest.search(re.sub(r"<[^>]+>", " ", e["beschreibung"] + " " + e["ergebnis"]))])
 check("R4 keine Empfehlung", not [e["nr"] for e in E if re.search(r"empf[oe]hl|kontroll|abklärung", e["beschreibung"] + e["ergebnis"], re.I)])
-check("R5 Quelle „Wortlaut-Jahresauswertung, n Befunde, auto 12.12.2026“",
-      all(re.fullmatch(r"Wortlaut-Jahresauswertung, \d+ Befunde, auto 12\.12\.2026", e["quelle"]) for e in E))
+check("R5 Quelle „Wortlaut-Jahresauswertung, n Befunde, auto 12.12.2026“ bzw. „… Rest ohne Kurzliste Georg 17.12.2026 "
+      "(Regeln geprüft)“ (kaiscribe-diagnose-beschreibung-n2, Stufe 4)",
+      all(re.fullmatch(r"Wortlaut-Jahresauswertung, \d+ Befunde, (?:auto 12\.12\.2026|Rest ohne Kurzliste Georg 17\.12\.2026 "
+                       r"\(Regeln geprüft\))", e["quelle"]) for e in E))
+check("R5b nie Mammo/DEXA-Wortlaut und nie maskierter Platzhalter ⟦…⟧ im Wortlaut",
+      not [e["nr"] for e in E if re.search(r"BI-?RADS|\bACR\b|T-?Score|⟦", e["beschreibung"] + " " + e["ergebnis"])])
 check("R6 Nummern eindeutig + Schalter je Eintrag", len({e["nr"] for e in E}) == len(E) and all("aktiv" in e for e in E))
 check("R7 Region/Struktur/Befund je Eintrag", all(e["region"] and e["struktur"] and e["befund"] for e in E))
 

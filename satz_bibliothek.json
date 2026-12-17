@@ -3205,6 +3205,1939 @@
    "muster_e": [],
    "haeufigkeit": 10,
    "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, auto 12.12.2026"
+  },
+  {
+   "nr": 169,
+   "schluessel": "Knie|patella|patellasporn|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Patella",
+   "befund": "Patellasporn",
+   "art": "patho",
+   "beschreibung": "Kleiner oberer Patellasporn.",
+   "ergebnis": "Oberer Patellasporn <Seite>.",
+   "muster_b": [
+    "kleiner oberer patellasporn"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 222,
+   "quelle": "Wortlaut-Jahresauswertung, 222 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 170,
+   "schluessel": "Knie|kniegelenk|knie-tep|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Kniegelenk",
+   "befund": "Knie-TEP",
+   "art": "patho",
+   "beschreibung": "Intakte Knie-TEP in regelrechter Stellung.",
+   "ergebnis": "Status post Knie-TEP <Seite>.",
+   "muster_b": [
+    "intakte knie tep in regelrechter stellung",
+    "knie tep intakt in regelrechter stellung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 220,
+   "quelle": "Wortlaut-Jahresauswertung, 220 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 171,
+   "schluessel": "Fuß|fußgewölbe|pes planus|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Fußgewölbe",
+   "befund": "Pes planus",
+   "art": "patho",
+   "beschreibung": "Pes planus, Calcaneusneigungswinkel verkleinert auf <Wert>.",
+   "ergebnis": "Pes planus <Seite>.",
+   "muster_b": [
+    "pes planus calcaneusneigungswinkel verkleinert auf <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 190,
+   "quelle": "Wortlaut-Jahresauswertung, 190 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 172,
+   "schluessel": "BWS|wirbelsäule|skoliotische fehlhaltung|False",
+   "aktiv": true,
+   "region": "BWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Skoliotische Fehlhaltung",
+   "art": "patho",
+   "beschreibung": "Angedeutet <Seite>konvexe skoliotische Fehlhaltung.",
+   "ergebnis": "",
+   "muster_b": [
+    "angedeutet linkskonvex skoliotische fehlhaltung",
+    "angedeutet rechtskonvex skoliotische fehlhaltung",
+    "angedeutet rechtskonvexe skoliotische fehlhaltung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 187,
+   "quelle": "Wortlaut-Jahresauswertung, 187 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 173,
+   "schluessel": "LWS|wirbelsäule|torsionsskoliose|False",
+   "aktiv": true,
+   "region": "LWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Torsionsskoliose",
+   "art": "patho",
+   "beschreibung": "Flachbogig <Seite>konvexe Torsionsskoliose.",
+   "ergebnis": "<Seite>konvexe Torsionsskoliose.",
+   "muster_b": [
+    "flachbogig linkskonvexe torsionsskoliose",
+    "flachbogig rechtskonvexe torsionsskoliose"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 185,
+   "quelle": "Wortlaut-Jahresauswertung, 185 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 174,
+   "schluessel": "BWS|wirbelsäule|hyperkyphose|False",
+   "aktiv": true,
+   "region": "BWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Hyperkyphose",
+   "art": "patho",
+   "beschreibung": "Arcuäre Hyperkyphose.",
+   "ergebnis": "Hyperkyphose der BWS.",
+   "muster_b": [
+    "arcuäre hyperkyphose"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 183,
+   "quelle": "Wortlaut-Jahresauswertung, 183 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 175,
+   "schluessel": "Fuß|calcaneus|haglundexostose|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Calcaneus",
+   "befund": "Haglundexostose",
+   "art": "patho",
+   "beschreibung": "Kleine Haglundexostose.",
+   "ergebnis": "Haglundexostose <Seite>.",
+   "muster_b": [
+    "kleine haglundexostose"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 176,
+   "quelle": "Wortlaut-Jahresauswertung, 176 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 176,
+   "schluessel": "Abdomen|allgemein|eingeschränkte beurteilbarkeit|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "allgemein",
+   "befund": "Eingeschränkte Beurteilbarkeit",
+   "art": "neben",
+   "beschreibung": "<Grad> eingeschränkte Beurteilbarkeit aufgrund von Meteorismus.",
+   "ergebnis": "",
+   "muster_b": [
+    "<grad> eingeschränkte beurteilbarkeit aufgrund von meteorismus",
+    "eingeschränkte beurteilbarkeit aufgrund von meteorismus"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 156,
+   "quelle": "Wortlaut-Jahresauswertung, 156 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 177,
+   "schluessel": "Knie|fabella|akzessorische fabella|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Fabella",
+   "befund": "Akzessorische Fabella",
+   "art": "neben",
+   "beschreibung": "Kleine akzessorische Fabella <Seite>.",
+   "ergebnis": "",
+   "muster_b": [
+    "<seite> kleine akzessorische fabella",
+    "kleine akzessorische fabella <seite>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 138,
+   "quelle": "Wortlaut-Jahresauswertung, 138 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 178,
+   "schluessel": "Wirbelsäule gesamt|bandscheibenfach|osteochondrose|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Bandscheibenfach",
+   "befund": "Osteochondrose",
+   "art": "patho",
+   "beschreibung": "<Grad> Osteochondrose und Diskopathie <Höhe>.",
+   "ergebnis": "<Grad> Osteochondrose und Diskopathie <Höhe>.",
+   "muster_b": [
+    "<grad> osteochondrose und discopathie <höhe>",
+    "<grad> osteochondrose und diskopathie <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 136,
+   "quelle": "Wortlaut-Jahresauswertung, 136 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 179,
+   "schluessel": "Fuß|knochen|osteopenie|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Knochen",
+   "befund": "Osteopenie",
+   "art": "patho",
+   "beschreibung": "Strähnige Kalksalzminderung.",
+   "ergebnis": "Osteopenie.",
+   "muster_b": [
+    "strähnige kalksalzminderung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 132,
+   "quelle": "Wortlaut-Jahresauswertung, 132 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 180,
+   "schluessel": "LWS|lendenwirbelsäule|bewegungseinschränkung|False",
+   "aktiv": true,
+   "region": "LWS",
+   "struktur": "Lendenwirbelsäule",
+   "befund": "Bewegungseinschränkung",
+   "art": "patho",
+   "beschreibung": "Gesamthaft <Grad> gehemmtes Bewegungsausmaß in Anteflexion.",
+   "ergebnis": "<Grad> Bewegungseinschränkung der LWS in Anteflexion.",
+   "muster_b": [
+    "<grad> gesamthaft gehemmtes bewegungsausmaß in anteflexion",
+    "gesamthaft <grad> gehemmtes bewegungsausmaß in anteflexion"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 115,
+   "quelle": "Wortlaut-Jahresauswertung, 115 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 181,
+   "schluessel": "BWS|wirbelsäule|rotationsfehlhaltung|False",
+   "aktiv": true,
+   "region": "BWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Rotationsfehlhaltung",
+   "art": "neben",
+   "beschreibung": "Flachbogige nach <Seite> konvexe Rotationsfehlhaltung in Untersuchungsposition.",
+   "ergebnis": "",
+   "muster_b": [
+    "flachbogige nach <seite> konvexe rotationsfehlhaltung in untersuchungsposition"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 112,
+   "quelle": "Wortlaut-Jahresauswertung, 112 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 182,
+   "schluessel": "Schädel/Gesicht|alveolarkamm|alveolarkammatrophie|False",
+   "aktiv": true,
+   "region": "Schädel/Gesicht",
+   "struktur": "Alveolarkamm",
+   "befund": "Alveolarkammatrophie",
+   "art": "patho",
+   "beschreibung": "<Grad> horizontale Alveolarkammatrophie.",
+   "ergebnis": "<Grad> horizontale Alveolarkammatrophie.",
+   "muster_b": [
+    "<grad> horizontale alveolarkammatrophie",
+    "<grad> horizontale atrophie des alveolarkammes"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 106,
+   "quelle": "Wortlaut-Jahresauswertung, 106 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 183,
+   "schluessel": "HWS|knochenstruktur|kalksalzminderung|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Knochenstruktur",
+   "befund": "Kalksalzminderung",
+   "art": "patho",
+   "beschreibung": "Strähnige Kalksalzminderung.",
+   "ergebnis": "Osteopenie.",
+   "muster_b": [
+    "strähnige kalksalzminderung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 102,
+   "quelle": "Wortlaut-Jahresauswertung, 102 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 184,
+   "schluessel": "Hand|daumensattelgelenk und stt-gelenk|arthrose|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "Daumensattelgelenk und STT-Gelenk",
+   "befund": "Arthrose",
+   "art": "patho",
+   "beschreibung": "<Grad> Rhizarthrose sowie <Grad> STT-Gelenksarthrose.",
+   "ergebnis": "<Grad> Rhizarthrose sowie <Grad> STT-Gelenksarthrose <Seite>.",
+   "muster_b": [
+    "<grad> rhizarthrose sowie <grad> stt gelenksarthrose",
+    "<grad> rhizarthrose und <grad> stt gelenksarthrose"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 101,
+   "quelle": "Wortlaut-Jahresauswertung, 101 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 185,
+   "schluessel": "Thorax|aorta|aortenelongation|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Aorta",
+   "befund": "Aortenelongation",
+   "art": "patho",
+   "beschreibung": "<Grad> Aortenelongation.",
+   "ergebnis": "Aortenelongation.",
+   "muster_b": [
+    "<grad> aortenelongation"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 99,
+   "quelle": "Wortlaut-Jahresauswertung, 99 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 186,
+   "schluessel": "Fuß|fußwurzel|os trigonum|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Fußwurzel",
+   "befund": "Os trigonum",
+   "art": "neben",
+   "beschreibung": "Kleines akzessorisches Os trigonum.",
+   "ergebnis": "",
+   "muster_b": [
+    "kleines akzessorisches os trigonum"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 90,
+   "quelle": "Wortlaut-Jahresauswertung, 90 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 187,
+   "schluessel": "Knie|kniegelenk|varusfehlstellung|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Kniegelenk",
+   "befund": "Varusfehlstellung",
+   "art": "patho",
+   "beschreibung": "<Grad> Varusfehlstellung.",
+   "ergebnis": "<Grad> Varusfehlstellung <Seite>.",
+   "muster_b": [
+    "<grad> varusfehlstellung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 90,
+   "quelle": "Wortlaut-Jahresauswertung, 90 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 188,
+   "schluessel": "LWS|bandscheibenfach|höhenminderung|False",
+   "aktiv": true,
+   "region": "LWS",
+   "struktur": "Bandscheibenfach",
+   "befund": "Höhenminderung",
+   "art": "patho",
+   "beschreibung": "<Grad> degenerative Bandscheibenfachhöhenminderung <Höhe>.",
+   "ergebnis": "<Grad> Diskopathie <Höhe>.",
+   "muster_b": [
+    "<grad> degenerative bandscheibenfachhöhenminderung <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 89,
+   "quelle": "Wortlaut-Jahresauswertung, 89 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 189,
+   "schluessel": "Wirbelsäule gesamt|gefäße|gefäßverkalkung|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Gefäße",
+   "befund": "Gefäßverkalkung",
+   "art": "patho",
+   "beschreibung": "<Grad> Gefäßverkalkungen.",
+   "ergebnis": "<Grad> Gefäßverkalkungen.",
+   "muster_b": [
+    "<grad> gefäßverkalkungen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 88,
+   "quelle": "Wortlaut-Jahresauswertung, 88 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 190,
+   "schluessel": "Knie|patella|lateralisation|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Patella",
+   "befund": "Lateralisation",
+   "art": "patho",
+   "beschreibung": "<Grad> Lateralisation der Patella.",
+   "ergebnis": "<Grad> Lateralisation der Patella <Seite>.",
+   "muster_b": [
+    "<grad> lateralisation der patella"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 87,
+   "quelle": "Wortlaut-Jahresauswertung, 87 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 191,
+   "schluessel": "HWS|halswirbelsäule|kyphotische fehlstellung|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Halswirbelsäule",
+   "befund": "Kyphotische Fehlstellung",
+   "art": "patho",
+   "beschreibung": "Kyphotische Fehlstellung <Höhe>.",
+   "ergebnis": "Kyphotische Fehlstellung der HWS.",
+   "muster_b": [
+    "kyphotische fehlstellung <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 84,
+   "quelle": "Wortlaut-Jahresauswertung, 84 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 192,
+   "schluessel": "Hand|knochen|osteopenie|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "Knochen",
+   "befund": "Osteopenie",
+   "art": "patho",
+   "beschreibung": "Osteopenischer Knochenaspekt.",
+   "ergebnis": "Osteopenie.",
+   "muster_b": [
+    "osteopenischer knochenaspekt"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 84,
+   "quelle": "Wortlaut-Jahresauswertung, 84 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 193,
+   "schluessel": "Thorax|lunge|emphysem|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Lunge",
+   "befund": "Emphysem",
+   "art": "patho",
+   "beschreibung": "Emphysemaspekt.",
+   "ergebnis": "Emphysemaspekt.",
+   "muster_b": [
+    "emphysemaspekt"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 83,
+   "quelle": "Wortlaut-Jahresauswertung, 83 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 194,
+   "schluessel": "HWS|arteria carotis|gefäßverkalkung|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Arteria carotis",
+   "befund": "Gefäßverkalkung",
+   "art": "patho",
+   "beschreibung": "Mitabgebildete Carotisverkalkungen <Seite>.",
+   "ergebnis": "Carotisverkalkungen <Seite>.",
+   "muster_b": [
+    "mitabgebildete beidseitige carotisverkalkungen",
+    "mitabgebildete carotisverkalkungen <seite>",
+    "mitabgebildete linksseitige carotisverkalkungen",
+    "mitabgebildete rechtsseitige carotisverkalkungen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 82,
+   "quelle": "Wortlaut-Jahresauswertung, 82 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 195,
+   "schluessel": "HWS|halswirbelsäule|bewegungseinschränkung|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Halswirbelsäule",
+   "befund": "Bewegungseinschränkung",
+   "art": "patho",
+   "beschreibung": "Gesamthaft <Grad> gehemmtes Bewegungsausmaß in Anteflexion.",
+   "ergebnis": "",
+   "muster_b": [
+    "gesamthaft <grad> gehemmtes bewegungsausmaß in anteflexion"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 82,
+   "quelle": "Wortlaut-Jahresauswertung, 82 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 196,
+   "schluessel": "BWS|bandscheibenfach|osteochondrose|False",
+   "aktiv": true,
+   "region": "BWS",
+   "struktur": "Bandscheibenfach",
+   "befund": "Osteochondrose",
+   "art": "patho",
+   "beschreibung": "<Grad> Osteochondrose und Diskopathie <Höhe>.",
+   "ergebnis": "<Grad> Osteochondrose und Diskopathie <Höhe>.",
+   "muster_b": [
+    "<grad> osteochondrose und discopathie <höhe> <höhe>",
+    "<grad> osteochondrose und diskopathie <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 81,
+   "quelle": "Wortlaut-Jahresauswertung, 81 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 197,
+   "schluessel": "Fuß|fußwurzel|os peroneum|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Fußwurzel",
+   "befund": "Os peroneum",
+   "art": "neben",
+   "beschreibung": "Kleines akzessorisches Os peroneum.",
+   "ergebnis": "",
+   "muster_b": [
+    "kleines akzessorisches os peroneum"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 80,
+   "quelle": "Wortlaut-Jahresauswertung, 80 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 198,
+   "schluessel": "Fuß|sprunggelenke|arthrose|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Sprunggelenke",
+   "befund": "Arthrose",
+   "art": "patho",
+   "beschreibung": "<Grad> arthrotische Veränderungen im oberen und unteren Sprunggelenk.",
+   "ergebnis": "<Grad> Arthrose des oberen und unteren Sprunggelenks <Seite>.",
+   "muster_b": [
+    "<grad> arthrotische veränderungen im oberen und unteren sprunggelenk",
+    "inzipient arthrotische veränderungen im oberen und unteren sprunggelenk"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 80,
+   "quelle": "Wortlaut-Jahresauswertung, 80 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 199,
+   "schluessel": "HWS|halswirbelsäule|anterolisthese|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Halswirbelsäule",
+   "befund": "Anterolisthese",
+   "art": "patho",
+   "beschreibung": "<Grad> degenerative Anterolisthese <Höhe> gegenüber <Höhe> um <Wert> mm.",
+   "ergebnis": "Degenerative Anterolisthese <Höhe>.",
+   "muster_b": [
+    "<grad> degenerative anterolisthese <höhe> gegenüber <höhe> <zahl>",
+    "<grad> degenerative anterolisthese <höhe> gegenüber <höhe> um <zahl>",
+    "<grad> degenerative anterolisthese <höhe> versus <höhe> mit <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 80,
+   "quelle": "Wortlaut-Jahresauswertung, 80 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 200,
+   "schluessel": "Wirbelsäule gesamt|wirbelsäule|skoliose|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Wirbelsäule",
+   "befund": "Skoliose",
+   "art": "patho",
+   "beschreibung": "Angedeutet <Seite>konvex skoliotische Fehlhaltung.",
+   "ergebnis": "Angedeutet <Seite>konvexe skoliotische Fehlhaltung.",
+   "muster_b": [
+    "angedeutet linkskonvex skoliotische fehlhaltung",
+    "angedeutet rechtskonvex skoliotische fehlhaltung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 76,
+   "quelle": "Wortlaut-Jahresauswertung, 76 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 201,
+   "schluessel": "Fuß|digitus quintus|varusfehlstellung|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Digitus quintus",
+   "befund": "Varusfehlstellung",
+   "art": "patho",
+   "beschreibung": "<Grad> Digitus quintus varus.",
+   "ergebnis": "<Grad> Varusfehlstellung der Kleinzehe <Seite>.",
+   "muster_b": [
+    "<grad> digitus quintus varus"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 72,
+   "quelle": "Wortlaut-Jahresauswertung, 72 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 202,
+   "schluessel": "Gefäß-Duplex|bulbus caroticus|arteriosklerose|False",
+   "aktiv": true,
+   "region": "Gefäß-Duplex",
+   "struktur": "Bulbus caroticus",
+   "befund": "Arteriosklerose",
+   "art": "patho",
+   "beschreibung": "Im Bulbus caroticus <Seite> zeigen sich <Grad> arteriosklerotische Wandveränderungen und Plaquebildungen.",
+   "ergebnis": "<Grad> Arteriosklerose im Bulbus caroticus <Seite>, derzeit ohne hämodynamische Wirksamkeit.",
+   "muster_b": [
+    "im bulbus caroticus <seite> zeigen sich <grad> arteriosklerotische wandveränderungen und plaquebildungen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 72,
+   "quelle": "Wortlaut-Jahresauswertung, 72 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 203,
+   "schluessel": "Knie|allgemein|voruntersuchungsvergleich|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "allgemein",
+   "befund": "Voruntersuchungsvergleich",
+   "art": "neben",
+   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
+   "ergebnis": "",
+   "muster_b": [
+    "im vergleich zur voruntersuchung <x> befundkonstanz",
+    "im vergleich zur voruntersuchung vom <x> befundkonstanz",
+    "im vergleich zur voruntersuchung vom befundkonstanz"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 69,
+   "quelle": "Wortlaut-Jahresauswertung, 69 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 204,
+   "schluessel": "Fuß|fußwurzel|os tibiale externum|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Fußwurzel",
+   "befund": "Os tibiale externum",
+   "art": "neben",
+   "beschreibung": "Kleines akzessorisches Os tibiale externum.",
+   "ergebnis": "",
+   "muster_b": [
+    "kleines akzessorisches os tibiale externum"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 68,
+   "quelle": "Wortlaut-Jahresauswertung, 68 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 205,
+   "schluessel": "Wirbelsäule gesamt|halswirbelsäule|streckfehlhaltung|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Halswirbelsäule",
+   "befund": "Streckfehlhaltung",
+   "art": "patho",
+   "beschreibung": "Streckhaltung der HWS.",
+   "ergebnis": "Streckfehlhaltung der HWS.",
+   "muster_b": [
+    "streckhaltung der hws"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 67,
+   "quelle": "Wortlaut-Jahresauswertung, 67 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 206,
+   "schluessel": "Abdomen|uterus|eingeschränkte beurteilbarkeit|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Uterus",
+   "befund": "Eingeschränkte Beurteilbarkeit",
+   "art": "neben",
+   "beschreibung": "Das innere Genitale darmgasüberlagert.",
+   "ergebnis": "",
+   "muster_b": [
+    "das innere genital darmgasüberlagert",
+    "das innere genitale darmgasüberlagert"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 66,
+   "quelle": "Wortlaut-Jahresauswertung, 66 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 207,
+   "schluessel": "Thorax|herz|herzverbreiterung|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Herz",
+   "befund": "Herzverbreiterung",
+   "art": "patho",
+   "beschreibung": "Grenzwertig breiter Herzschatten.",
+   "ergebnis": "Grenzwertig breiter Herzschatten.",
+   "muster_b": [
+    "der herzschatten grenzwertig breit",
+    "grenzwertig breiter herzschatten"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 60,
+   "quelle": "Wortlaut-Jahresauswertung, 60 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 208,
+   "schluessel": "Schulter|bursa subacromialis-subdeltoidea|bursitis|False",
+   "aktiv": true,
+   "region": "Schulter",
+   "struktur": "Bursa subacromialis-subdeltoidea",
+   "befund": "Bursitis",
+   "art": "patho",
+   "beschreibung": "Die Bursa-Faszien-Grenzfläche zeigt <Grad> Flüssigkeitseinlagerungen.",
+   "ergebnis": "<Grad> Bursitis subacromialis-subdeltoidea.",
+   "muster_b": [
+    "die bursa faszien grenzfläche zeigt <grad> flüssigkeitseinlagerungen"
+   ],
+   "muster_e": [
+    "<grad> bursitis subacromialis subdeltoidea"
+   ],
+   "haeufigkeit": 58,
+   "quelle": "Wortlaut-Jahresauswertung, 58 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 209,
+   "schluessel": "Wirbelsäule gesamt|knochen|osteopenie|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Knochen",
+   "befund": "Osteopenie",
+   "art": "patho",
+   "beschreibung": "<Grad> osteopenischer Knochenaspekt.",
+   "ergebnis": "<Grad> Osteopenie.",
+   "muster_b": [
+    "<grad> osteopenischer knochenaspekt"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 58,
+   "quelle": "Wortlaut-Jahresauswertung, 58 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 210,
+   "schluessel": "Abdomen|aorta abdominalis|gefäßverkalkung|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Aorta abdominalis",
+   "befund": "Gefäßverkalkung",
+   "art": "patho",
+   "beschreibung": "Verkalkungen der Aorta abdominalis.",
+   "ergebnis": "Aortensklerose.",
+   "muster_b": [
+    "die aorta abdominalis ist wandverkalkt",
+    "verkalkungen der aorta abdominalis"
+   ],
+   "muster_e": [
+    "aortensklerose"
+   ],
+   "haeufigkeit": 57,
+   "quelle": "Wortlaut-Jahresauswertung, 57 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 211,
+   "schluessel": "Knie|eminentia intercondylaris|randausziehung|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Eminentia intercondylaris",
+   "befund": "Randausziehung",
+   "art": "patho",
+   "beschreibung": "<Grad> arthrotische Zuschärfung der Eminentia intercondylaris.",
+   "ergebnis": "",
+   "muster_b": [
+    "<grad> arthrotische zuschärfung der eminentia intercondylaris"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 56,
+   "quelle": "Wortlaut-Jahresauswertung, 56 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 212,
+   "schluessel": "Wirbelsäule gesamt|bandscheibenfach|chondrose|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Bandscheibenfach",
+   "befund": "Chondrose",
+   "art": "patho",
+   "beschreibung": "Chondrosen <Höhe>.",
+   "ergebnis": "Chondrosen <Höhe>.",
+   "muster_b": [
+    "chondrosen <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 56,
+   "quelle": "Wortlaut-Jahresauswertung, 56 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 213,
+   "schluessel": "Fuß|talushals|exostose|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Talushals",
+   "befund": "Exostose",
+   "art": "patho",
+   "beschreibung": "<Wert> mm große dorsale Exostose am Talushals.",
+   "ergebnis": "Talusnase <Seite>.",
+   "muster_b": [
+    "<zahl> große dorsale exostose am talushals",
+    "<zahl> große exostose am dorsalen talushals",
+    "dorsale exostose am talushals von <zahl>",
+    "dorsale exostose des talushalses von <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 55,
+   "quelle": "Wortlaut-Jahresauswertung, 55 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 214,
+   "schluessel": "Fuß|weichteile|weichteilschwellung|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Weichteile",
+   "befund": "Weichteilschwellung",
+   "art": "patho",
+   "beschreibung": "<Grad> Weichteilschwellung.",
+   "ergebnis": "<Grad> Weichteilschwellung.",
+   "muster_b": [
+    "<grad> weichteilschwellung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 55,
+   "quelle": "Wortlaut-Jahresauswertung, 55 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 215,
+   "schluessel": "Knie|menisken|chondrokalzinose|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Menisken",
+   "befund": "Chondrokalzinose",
+   "art": "patho",
+   "beschreibung": "Chondrokalzinose der Menisken.",
+   "ergebnis": "Chondrokalzinose <Seite>.",
+   "muster_b": [
+    "chondrokalzinose der menisci",
+    "chondrokalzinose der menisken",
+    "meniskale chondrokalzinose"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 55,
+   "quelle": "Wortlaut-Jahresauswertung, 55 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 216,
+   "schluessel": "Abdomen|adnexen|eingeschränkte beurteilbarkeit|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Adnexen",
+   "befund": "Eingeschränkte Beurteilbarkeit",
+   "art": "neben",
+   "beschreibung": "Die <Seite> Adnexen darmgasüberlagert.",
+   "ergebnis": "",
+   "muster_b": [
+    "die <seite> adnexen darmgasüberlagert"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 54,
+   "quelle": "Wortlaut-Jahresauswertung, 54 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 217,
+   "schluessel": "Nerven-Sono|n. medianus karpaltunnel|nervenkompression|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "N. medianus Karpaltunnel",
+   "befund": "Nervenkompression",
+   "art": "patho",
+   "beschreibung": "Der Nervus medianus wird <Grad> durch das Ligamentum carpi transversum eingeengt.",
+   "ergebnis": "",
+   "muster_b": [
+    "der nervus medianus wird <grad> durch das ligamentum carpi transversum eingeengt"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 52,
+   "quelle": "Wortlaut-Jahresauswertung, 52 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 218,
+   "schluessel": "Nerven-Sono|sprunggelenk|sekundäre affektion|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "Sprunggelenk",
+   "befund": "Sekundäre Affektion",
+   "art": "patho",
+   "beschreibung": "Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.",
+   "ergebnis": "",
+   "muster_b": [
+    "nachweis einer sekundären affektion auf höhe des sprunggelenks"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 49,
+   "quelle": "Wortlaut-Jahresauswertung, 49 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 219,
+   "schluessel": "Hüfte/Becken|hüftgelenk|abduktion|False",
+   "aktiv": true,
+   "region": "Hüfte/Becken",
+   "struktur": "Hüftgelenk",
+   "befund": "Abduktion",
+   "art": "neben",
+   "beschreibung": "Regelrechte Abduktion.",
+   "ergebnis": "",
+   "muster_b": [
+    "regelrechte abduktion"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 47,
+   "quelle": "Wortlaut-Jahresauswertung, 47 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 220,
+   "schluessel": "Fuß|allgemein|voruntersuchungsvergleich|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "allgemein",
+   "befund": "Voruntersuchungsvergleich",
+   "art": "neben",
+   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
+   "ergebnis": "",
+   "muster_b": [
+    "im vergleich zur voruntersuchung <x> befundkonstanz",
+    "im vergleich zur voruntersuchung vom <x> befundkonstanz",
+    "im vergleich zur voruntersuchung vom befundkonstanz"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 46,
+   "quelle": "Wortlaut-Jahresauswertung, 46 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 221,
+   "schluessel": "Thorax|lunge|überblähung|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Lunge",
+   "befund": "Überblähung",
+   "art": "patho",
+   "beschreibung": "Etwas überbläht imponierende Lungen.",
+   "ergebnis": "",
+   "muster_b": [
+    "etwas überbläht imponierende lungen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 44,
+   "quelle": "Wortlaut-Jahresauswertung, 44 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 222,
+   "schluessel": "Hand|ulna|ulna-minus-variante|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "Ulna",
+   "befund": "Ulna-Minus-Variante",
+   "art": "neben",
+   "beschreibung": "Ulna-Minus-Variante mit <Wert> mm.",
+   "ergebnis": "",
+   "muster_b": [
+    "ulna minus variante mit <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 42,
+   "quelle": "Wortlaut-Jahresauswertung, 42 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 223,
+   "schluessel": "HWS|halswirbelsäule|rotationsfehlhaltung|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Halswirbelsäule",
+   "befund": "Rotationsfehlhaltung",
+   "art": "patho",
+   "beschreibung": "Flachbogige nach <Seite> konvexe Rotationsfehlhaltung in Untersuchungsposition.",
+   "ergebnis": "",
+   "muster_b": [
+    "flachbogige nach <seite> konvexe rotationsfehlhaltung in untersuchungsposition"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 41,
+   "quelle": "Wortlaut-Jahresauswertung, 41 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 224,
+   "schluessel": "Schulter|supraspinatussehne|tendinopathie|False",
+   "aktiv": true,
+   "region": "Schulter",
+   "struktur": "Supraspinatussehne",
+   "befund": "Tendinopathie",
+   "art": "patho",
+   "beschreibung": "<Grad> Tendinose der Supraspinatussehne.",
+   "ergebnis": "<Grad> Tendinopathie der Supraspinatussehne.",
+   "muster_b": [
+    "<grad> tendinose der supraspinatussehne"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 40,
+   "quelle": "Wortlaut-Jahresauswertung, 40 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 225,
+   "schluessel": "Thorax|bronchien|bronchitis|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Bronchien",
+   "befund": "Bronchitis",
+   "art": "patho",
+   "beschreibung": "<Grad> Bronchitis-/Peribronchitiszeichen.",
+   "ergebnis": "<Grad> Bronchitiszeichen.",
+   "muster_b": [
+    "<grad> bronchitis peribronchitiszeichen"
+   ],
+   "muster_e": [
+    "<grad> bronchitiszeichen"
+   ],
+   "haeufigkeit": 39,
+   "quelle": "Wortlaut-Jahresauswertung, 39 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 226,
+   "schluessel": "Hand|ulna|ulna-plus-variante|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "Ulna",
+   "befund": "Ulna-Plus-Variante",
+   "art": "patho",
+   "beschreibung": "Ulna-Plus-Variante mit <Wert> mm.",
+   "ergebnis": "",
+   "muster_b": [
+    "ulna plus variante mit <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 38,
+   "quelle": "Wortlaut-Jahresauswertung, 38 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 227,
+   "schluessel": "LWS|lendenwirbelsäule|lumbosakraler übergangswirbel|False",
+   "aktiv": true,
+   "region": "LWS",
+   "struktur": "Lendenwirbelsäule",
+   "befund": "Lumbosakraler Übergangswirbel",
+   "art": "patho",
+   "beschreibung": "Lumbosacraler Übergangswirbel.",
+   "ergebnis": "Lumbosacraler Übergangswirbel.",
+   "muster_b": [
+    "lumbosacraler übergangswirbel"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 38,
+   "quelle": "Wortlaut-Jahresauswertung, 38 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 228,
+   "schluessel": "Abdomen|niere|parapelvine nierenzyste|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Niere",
+   "befund": "Parapelvine Nierenzyste",
+   "art": "patho",
+   "beschreibung": "Kleine parapelvine Nierenzyste <Seite> mit <Wert> mm.",
+   "ergebnis": "Parapelvine Nierenzyste <Seite>.",
+   "muster_b": [
+    "kleine parapelvine nierenzyste <seite> mit <zahl>"
+   ],
+   "muster_e": [
+    "parapelvine nierenzyste <seite>"
+   ],
+   "haeufigkeit": 36,
+   "quelle": "Wortlaut-Jahresauswertung, 36 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 229,
+   "schluessel": "BWS|rippen|rippenpaar|False",
+   "aktiv": true,
+   "region": "BWS",
+   "struktur": "Rippen",
+   "befund": "Rippenpaar",
+   "art": "neben",
+   "beschreibung": "12 Rippenpaare.",
+   "ergebnis": "",
+   "muster_b": [
+    "<zahl> rippenpaare"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 36,
+   "quelle": "Wortlaut-Jahresauswertung, 36 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 230,
+   "schluessel": "Schulter|allgemein|voruntersuchungsvergleich|False",
+   "aktiv": true,
+   "region": "Schulter",
+   "struktur": "allgemein",
+   "befund": "Voruntersuchungsvergleich",
+   "art": "neben",
+   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundänderung.",
+   "ergebnis": "",
+   "muster_b": [
+    "im vergleich zur voruntersuchung <x> befundänderung",
+    "im vergleich zur voruntersuchung vom <x> befundänderung",
+    "im vergleich zur voruntersuchung vom befundänderung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 33,
+   "quelle": "Wortlaut-Jahresauswertung, 33 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 231,
+   "schluessel": "Hand|dip- und pip-gelenke|heberden- und bouchardarthrose|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "DIP- und PIP-Gelenke",
+   "befund": "Heberden- und Bouchardarthrose",
+   "art": "patho",
+   "beschreibung": "<Grad> Heberden- und Bouchardarthrosen.",
+   "ergebnis": "<Grad> Heberden- und Bouchardarthrose <Seite>.",
+   "muster_b": [
+    "<grad> heberden und bouchardarthrosen",
+    "<grad> heberden und pip arthrosen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 32,
+   "quelle": "Wortlaut-Jahresauswertung, 32 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 232,
+   "schluessel": "Hand|weichteile|weichteilschwellung|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "Weichteile",
+   "befund": "Weichteilschwellung",
+   "art": "patho",
+   "beschreibung": "<Grad> Weichteilschwellung.",
+   "ergebnis": "",
+   "muster_b": [
+    "<grad> weichteilschwellung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 31,
+   "quelle": "Wortlaut-Jahresauswertung, 31 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 233,
+   "schluessel": "Gefäß-Duplex|bulbus caroticus|plaque|False",
+   "aktiv": true,
+   "region": "Gefäß-Duplex",
+   "struktur": "Bulbus caroticus",
+   "befund": "Plaque",
+   "art": "patho",
+   "beschreibung": "Am Carotisbulbus <Seite> zeigt sich eine <Grad> fibrotische Plaquebildung mit einer Tiefe von <Wert> mm.",
+   "ergebnis": "<Grad> Plaquebildung am Carotisbulbus <Seite>.",
+   "muster_b": [
+    "am carotisbulbus <seite> zeigt sich eine <grad> fibrotische plaquebildung mit einer tiefe von <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 30,
+   "quelle": "Wortlaut-Jahresauswertung, 30 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 234,
+   "schluessel": "BWS|bandscheibenfach|osteochondrose und spondylose|False",
+   "aktiv": true,
+   "region": "BWS",
+   "struktur": "Bandscheibenfach",
+   "befund": "Osteochondrose und Spondylose",
+   "art": "patho",
+   "beschreibung": "Multisegmentale Osteochondrosen mit deformierenden Spondylosen.",
+   "ergebnis": "Multisegmentale Osteochondrosen und Spondylosis deformans der BWS.",
+   "muster_b": [
+    "multisegmentale osteochondrosen mit deformierenden spondylosen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 29,
+   "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 235,
+   "schluessel": "LWS|wirbelkörper|deckplattenimpressionsfraktur|False",
+   "aktiv": true,
+   "region": "LWS",
+   "struktur": "Wirbelkörper",
+   "befund": "Deckplattenimpressionsfraktur",
+   "art": "patho",
+   "beschreibung": "Deckplattenimpressionsfraktur <Höhe> mit ca. <Wert>%iger Höhenreduktion des Wirbelkörpers.",
+   "ergebnis": "Deckplattenimpressionsfraktur <Höhe>.",
+   "muster_b": [
+    "deckplattenimpressionsfraktur <höhe> mit ca <zahl> iger höhenreduktion des wirbelkörpers"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 29,
+   "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 236,
+   "schluessel": "Nerven-Sono|n. ulnaris|nervenkompression|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "N. ulnaris",
+   "befund": "Nervenkompression",
+   "art": "patho",
+   "beschreibung": "<Grad> Kompression des Nervs durch die Osborne-Faszie bei Ellbogenflexion.",
+   "ergebnis": "",
+   "muster_b": [
+    "<grad> kompression des nervs durch die osborne faszie bei ellbogenflexion"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 29,
+   "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 237,
+   "schluessel": "Wirbelsäule gesamt|lendenwirbelsäule|hyperlordose|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Lendenwirbelsäule",
+   "befund": "Hyperlordose",
+   "art": "patho",
+   "beschreibung": "Lumbosakrale Hyperlordose (<Wert>°).",
+   "ergebnis": "Lumbosakrale Hyperlordose.",
+   "muster_b": [
+    "lumbosacrale hyperlordose <zahl>",
+    "lumbosakrale hyperlordose <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 29,
+   "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 238,
+   "schluessel": "Abdomen|darm|koprostase|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Darm",
+   "befund": "Koprostase",
+   "art": "patho",
+   "beschreibung": "<Grad> Koprostase am Colonrahmen.",
+   "ergebnis": "",
+   "muster_b": [
+    "<grad> koprostase am colonrahmen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 27,
+   "quelle": "Wortlaut-Jahresauswertung, 27 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 239,
+   "schluessel": "BWS|wirbelsäule|skoliose und rundrücken|False",
+   "aktiv": true,
+   "region": "BWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Skoliose und Rundrücken",
+   "art": "patho",
+   "beschreibung": "Flach s-förmige Skoliose und verstärkte Rundrückenbildung.",
+   "ergebnis": "Flach s-förmige Skoliose und verstärkte Rundrückenbildung.",
+   "muster_b": [
+    "flach s förmige skoliose und verstärkte rundrückenbildung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 27,
+   "quelle": "Wortlaut-Jahresauswertung, 27 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 240,
+   "schluessel": "Nerven-Sono|nerv|motilitätseinschränkung|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "Nerv",
+   "befund": "Motilitätseinschränkung",
+   "art": "patho",
+   "beschreibung": "Die Motilität des Nervs ist <Grad> eingeschränkt.",
+   "ergebnis": "",
+   "muster_b": [
+    "<grad> eingeschränkte motilität des nervs",
+    "<grad> eingeschränkte nerv motilität",
+    "die motilität des nervs ist <grad> eingeschränkt",
+    "die motilität des nervs ist <grad> reduziert",
+    "die nerv motilität ist <grad> eingeschränkt"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 27,
+   "quelle": "Wortlaut-Jahresauswertung, 27 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 241,
+   "schluessel": "Abdomen|leber|fokale minderverfettung|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Leber",
+   "befund": "Fokale Minderverfettung",
+   "art": "neben",
+   "beschreibung": "Nonsteatoseareal im Gallenblasenbett.",
+   "ergebnis": "",
+   "muster_b": [
+    "nonsteatoseareal im gallenblasenbett"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 25,
+   "quelle": "Wortlaut-Jahresauswertung, 25 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 242,
+   "schluessel": "Ganzbein|patella|patellasporn|False",
+   "aktiv": true,
+   "region": "Ganzbein",
+   "struktur": "Patella",
+   "befund": "Patellasporn",
+   "art": "patho",
+   "beschreibung": "Patellasporn <Seite>.",
+   "ergebnis": "",
+   "muster_b": [
+    "beidseitiger patellasporn",
+    "patellasporn <seite>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 24,
+   "quelle": "Wortlaut-Jahresauswertung, 24 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 243,
+   "schluessel": "HWS|bandscheibenfach|bandscheibenfachhöhenminderung|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Bandscheibenfach",
+   "befund": "Bandscheibenfachhöhenminderung",
+   "art": "patho",
+   "beschreibung": "<Grad> Bandscheibenfachhöhenminderung <Höhe>.",
+   "ergebnis": "<Grad> Bandscheibenfachhöhenminderung <Höhe>.",
+   "muster_b": [
+    "<grad> bandscheibenfachhöhenminderung <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 24,
+   "quelle": "Wortlaut-Jahresauswertung, 24 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 244,
+   "schluessel": "Schädel/Gesicht|nasenseptum|septumdeviation|False",
+   "aktiv": true,
+   "region": "Schädel/Gesicht",
+   "struktur": "Nasenseptum",
+   "befund": "Septumdeviation",
+   "art": "patho",
+   "beschreibung": "<Grad> Nasenseptumdeviation nach <Seite>.",
+   "ergebnis": "<Grad> Nasenseptumdeviation nach <Seite>.",
+   "muster_b": [
+    "<grad> nasenseptumdeviation nach <seite>",
+    "<grad> septumdeviation nach <seite>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 24,
+   "quelle": "Wortlaut-Jahresauswertung, 24 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 245,
+   "schluessel": "Hand|daumensattelgelenk|gelenkprothese|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "Daumensattelgelenk",
+   "befund": "Gelenkprothese",
+   "art": "patho",
+   "beschreibung": "Intakte Daumensattelgelenksprothese in regelrechter Stellung.",
+   "ergebnis": "Daumensattelgelenksprothese <Seite> in regelrechter Stellung.",
+   "muster_b": [
+    "intakte daumen sattelprothese in regelrechter stellung",
+    "intakte daumensattelgelenksprothese in regelrechter stellung",
+    "intakte daumensattelprothese in regelrechter stellung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 23,
+   "quelle": "Wortlaut-Jahresauswertung, 23 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 246,
+   "schluessel": "Hüfte/Becken|hüftgelenk|hüftkopfüberdachung vermindert|False",
+   "aktiv": true,
+   "region": "Hüfte/Becken",
+   "struktur": "Hüftgelenk",
+   "befund": "Hüftkopfüberdachung vermindert",
+   "art": "patho",
+   "beschreibung": "Grenzwertige Überdachung des <Seite> Hüftkopfes.",
+   "ergebnis": "Grenzwertige Hüftkopfüberdachung <Seite>.",
+   "muster_b": [
+    "grenzwertige überdachung des <seite> hüftkopfes"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 23,
+   "quelle": "Wortlaut-Jahresauswertung, 23 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 247,
+   "schluessel": "Schilddrüse/Hals|allgemein|voruntersuchungsvergleich|False",
+   "aktiv": true,
+   "region": "Schilddrüse/Hals",
+   "struktur": "allgemein",
+   "befund": "Voruntersuchungsvergleich",
+   "art": "neben",
+   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
+   "ergebnis": "",
+   "muster_b": [
+    "im vergleich zur voruntersuchung vom <x> befundkonstanz",
+    "im vergleich zur voruntersuchung vom befundkonstanz",
+    "verglichen zur voruntersuchung vom <x> befundkonstanz"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 21,
+   "quelle": "Wortlaut-Jahresauswertung, 21 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 248,
+   "schluessel": "Abdomen|darm|darmgasverteilung|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Darm",
+   "befund": "Darmgasverteilung",
+   "art": "neben",
+   "beschreibung": "Unspezifische Darmgasverteilung.",
+   "ergebnis": "",
+   "muster_b": [
+    "unspezifische darmgasverteilung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 20,
+   "quelle": "Wortlaut-Jahresauswertung, 20 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 249,
+   "schluessel": "Ellbogen/Unterarm|olecranon|olecranonsporn|False",
+   "aktiv": true,
+   "region": "Ellbogen/Unterarm",
+   "struktur": "Olecranon",
+   "befund": "Olecranonsporn",
+   "art": "patho",
+   "beschreibung": "Kleiner Olecranonsporn.",
+   "ergebnis": "Olecranonsporn.",
+   "muster_b": [
+    "kleiner olecranonsporn"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 20,
+   "quelle": "Wortlaut-Jahresauswertung, 20 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 250,
+   "schluessel": "Wirbelsäule gesamt|bandscheibenfach|diskopathie|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Bandscheibenfach",
+   "befund": "Diskopathie",
+   "art": "patho",
+   "beschreibung": "<Grad> Diskopathie <Höhe>.",
+   "ergebnis": "<Grad> Diskopathie <Höhe>.",
+   "muster_b": [
+    "<grad> discopathie <höhe>",
+    "<grad> diskopathie <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 19,
+   "quelle": "Wortlaut-Jahresauswertung, 19 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 251,
+   "schluessel": "Knie|femoropatellargelenk|sulcuswinkel|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Femoropatellargelenk",
+   "befund": "Sulcuswinkel",
+   "art": "neben",
+   "beschreibung": "Der Sulcus-Neigungswinkel im Normbereich.",
+   "ergebnis": "",
+   "muster_b": [
+    "der sulcus neigungswinkel im normbereich"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 18,
+   "quelle": "Wortlaut-Jahresauswertung, 18 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 252,
+   "schluessel": "Knie|weichteile|stiedaschatten|False",
+   "aktiv": true,
+   "region": "Knie",
+   "struktur": "Weichteile",
+   "befund": "Stiedaschatten",
+   "art": "patho",
+   "beschreibung": "Stieda-Pellegrini-Schatten.",
+   "ergebnis": "Stieda-Pellegrini-Schatten <Seite>.",
+   "muster_b": [
+    "stieda pellegrini schatten",
+    "stiedaschatten"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 18,
+   "quelle": "Wortlaut-Jahresauswertung, 18 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 253,
+   "schluessel": "Schädel/Gesicht|alveolarkamm|messwert|False",
+   "aktiv": true,
+   "region": "Schädel/Gesicht",
+   "struktur": "Alveolarkamm",
+   "befund": "Messwert",
+   "art": "neben",
+   "beschreibung": "Die Alveolarkammhöhe beträgt <Wert>.",
+   "ergebnis": "",
+   "muster_b": [
+    "die alveolarkammhöhe beträgt <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 18,
+   "quelle": "Wortlaut-Jahresauswertung, 18 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 254,
+   "schluessel": "Fuß|großzehengrundgelenk|hallux rigidus|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Großzehengrundgelenk",
+   "befund": "Hallux rigidus",
+   "art": "patho",
+   "beschreibung": "<Grad> Großzehengrundgelenksarthrose mit Gelenksspaltverschmälerung, Randzuschärfung und subchondraler Sklerosierung bei normalem Halluxwinkel.",
+   "ergebnis": "<Grad> Hallux rigidus <Seite>.",
+   "muster_b": [
+    "<grad> großzehengrundgelenksarthrose mit gelenksspaltverschmälerung randzuschärfung und subchondraler sklerosierung bei normalem halluxwinkel",
+    "großzehengrundgelenksarthrose mit gelenkspaltverschmälerung randzuschärfung und subchondraler sklerosierung bei normalem halluxwinkel hallux rigidus"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 17,
+   "quelle": "Wortlaut-Jahresauswertung, 17 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 255,
+   "schluessel": "Schädel/Gesicht|zähne|dentitio difficilis|False",
+   "aktiv": true,
+   "region": "Schädel/Gesicht",
+   "struktur": "Zähne",
+   "befund": "Dentitio difficilis",
+   "art": "patho",
+   "beschreibung": "Bild einer <Grad> Dentitio difficilis <Höhe>.",
+   "ergebnis": "<Grad> Dentitio difficilis <Höhe>.",
+   "muster_b": [
+    "bild einer <grad> dentitio difficilis <höhe>",
+    "bild einer <grad> dentitio difficilis <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 17,
+   "quelle": "Wortlaut-Jahresauswertung, 17 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 256,
+   "schluessel": "Wirbelsäule gesamt|bandscheibenfach|bandscheibenfachverschmälerung|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Bandscheibenfach",
+   "befund": "Bandscheibenfachverschmälerung",
+   "art": "patho",
+   "beschreibung": "Inzipiente Bandscheibenfachverschmälerung <Höhe>.",
+   "ergebnis": "Inzipiente Bandscheibenfachverschmälerung <Höhe>.",
+   "muster_b": [
+    "inzipiente bandscheibenfachverschmälerung <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 16,
+   "quelle": "Wortlaut-Jahresauswertung, 16 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 257,
+   "schluessel": "Ellbogen/Unterarm|knochen|knochendichtemessung|False",
+   "aktiv": true,
+   "region": "Ellbogen/Unterarm",
+   "struktur": "Knochen",
+   "befund": "Knochendichtemessung",
+   "art": "neben",
+   "beschreibung": "TBS > <Wert> entsprechend einer normalen Mikroarchitektur.",
+   "ergebnis": "",
+   "muster_b": [
+    "tbs > <zahl> entsprechend einer normalen mikroarchitektur"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 15,
+   "quelle": "Wortlaut-Jahresauswertung, 15 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 258,
+   "schluessel": "Wirbelsäule gesamt|uncovertebralgelenke|arthrose|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Uncovertebralgelenke",
+   "befund": "Arthrose",
+   "art": "patho",
+   "beschreibung": "<Grad> multisegmentale Unc- und Spondylarthrosen.",
+   "ergebnis": "<Grad> multisegmentale Unc- und Spondylarthrosen.",
+   "muster_b": [
+    "<grad> multisegmentale unc und spondylarthrosen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 15,
+   "quelle": "Wortlaut-Jahresauswertung, 15 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 259,
+   "schluessel": "Nerven-Sono|nerv|nervenkompression|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "Nerv",
+   "befund": "Nervenkompression",
+   "art": "patho",
+   "beschreibung": "Kompression des Nervs durch die Osborne-Faszie bei Armflexion.",
+   "ergebnis": "Kompression des Nervs durch die Osborne-Faszie bei Armflexion.",
+   "muster_b": [
+    "kompression des nervs durch die osborne faszie bei armflexion"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 14,
+   "quelle": "Wortlaut-Jahresauswertung, 14 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 260,
+   "schluessel": "Thorax|zwerchfell|zwerchfellhochstand|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Zwerchfell",
+   "befund": "Zwerchfellhochstand",
+   "art": "patho",
+   "beschreibung": "<Grad> Zwerchfellhochstand <Seite>.",
+   "ergebnis": "Zwerchfellhochstand <Seite>.",
+   "muster_b": [
+    "<grad> zwerchfellhochstand <seite>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 14,
+   "quelle": "Wortlaut-Jahresauswertung, 14 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 261,
+   "schluessel": "Hand|dip-gelenke|arthrose|False",
+   "aktiv": true,
+   "region": "Hand",
+   "struktur": "DIP-Gelenke",
+   "befund": "Arthrose",
+   "art": "patho",
+   "beschreibung": "<Grad> Heberden´sche Arthrose mit Gelenksspaltverschmälerung und Randzuschärfungen.",
+   "ergebnis": "<Grad> DIP-Gelenksarthrosen <Seite>.",
+   "muster_b": [
+    "<grad> heberden sche arthrose mit gelenkspaltverschmälerung und randzuschärfungen",
+    "<grad> heberden sche arthrose mit gelenksspaltverschmälerung und randzuschärfungen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 13,
+   "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 262,
+   "schluessel": "Hüfte/Becken|becken|horizontal stehende beckenschaufeln|False",
+   "aktiv": true,
+   "region": "Hüfte/Becken",
+   "struktur": "Becken",
+   "befund": "Horizontal stehende Beckenschaufeln",
+   "art": "neben",
+   "beschreibung": "Horizontal stehende Beckenschaufeln.",
+   "ergebnis": "",
+   "muster_b": [
+    "horizontal stehende beckenschaufeln",
+    "horizontale beckenschaufeln"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 13,
+   "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 263,
+   "schluessel": "Hüfte/Becken|caput-collum-übergang|cam-situation|False",
+   "aktiv": true,
+   "region": "Hüfte/Becken",
+   "struktur": "Caput-Collum-Übergang",
+   "befund": "CAM-Situation",
+   "art": "patho",
+   "beschreibung": "<Grad> CAM-Situation <Seite>.",
+   "ergebnis": "<Grad> CAM-Situation <Seite>.",
+   "muster_b": [
+    "<grad> cam situation <seite>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 13,
+   "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 264,
+   "schluessel": "LWS|wirbelsäule|zustand nach spondylodese|False",
+   "aktiv": true,
+   "region": "LWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Zustand nach Spondylodese",
+   "art": "patho",
+   "beschreibung": "Status post dorsale Spondylodese <Höhe> mit Cage-Implantation.",
+   "ergebnis": "Status post dorsale Spondylodese <Höhe>.",
+   "muster_b": [
+    "status post dorsale spondylodese <höhe> mit cage implantation",
+    "status post dorsale spondylodese mit cage implantation <höhe>",
+    "status post dorsale spondylodese und cage implantation <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 13,
+   "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 265,
+   "schluessel": "HWS|halswirbelsäule|osteochondrose, discopathie und spondylose|False",
+   "aktiv": true,
+   "region": "HWS",
+   "struktur": "Halswirbelsäule",
+   "befund": "Osteochondrose, Discopathie und Spondylose",
+   "art": "patho",
+   "beschreibung": "<Grad> Osteochondrose und Discopathie sowie <Grad> deformierende Spondylose <Höhe>.",
+   "ergebnis": "<Grad> Osteochondrose, Discopathie und Spondylose <Höhe>.",
+   "muster_b": [
+    "<grad> osteochondrose und discopathie sowie <grad> deformierende spondylose <höhe>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 12,
+   "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 266,
+   "schluessel": "LWS|wirbelkörper|keilwirbel|False",
+   "aktiv": true,
+   "region": "LWS",
+   "struktur": "Wirbelkörper",
+   "befund": "Keilwirbel",
+   "art": "patho",
+   "beschreibung": "Chronische Keilwirbelbildung des <Höhe> mit einer ventralen Höhenminderung um <Wert>.",
+   "ergebnis": "<Grad> Keilwirbel <Höhe>.",
+   "muster_b": [
+    "chronische keilwirbelbildung des <höhe> mit einer ventralen höhenminderung um <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 12,
+   "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 267,
+   "schluessel": "Nerven-Sono|n. cutaneus femoris lateralis|anatomische variante|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "N. cutaneus femoris lateralis",
+   "befund": "Anatomische Variante",
+   "art": "neben",
+   "beschreibung": "Der Nervus femoris cutaneus lateralis verläuft direkt über die ASIS und zeigt einen direkten Kontakt zum Knochen.",
+   "ergebnis": "",
+   "muster_b": [
+    "der nervus femoris cutaneus lateralis verläuft direkt über die asis und zeigt einen direkten kontakt zum knochen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 12,
+   "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 268,
+   "schluessel": "Schilddrüse/Hals|schilddrüse|atrophie|False",
+   "aktiv": true,
+   "region": "Schilddrüse/Hals",
+   "struktur": "Schilddrüse",
+   "befund": "Atrophie",
+   "art": "patho",
+   "beschreibung": "Das Schilddrüsenvolumen unterhalb der Norm gelegen.",
+   "ergebnis": "Verkleinerte Schilddrüse.",
+   "muster_b": [
+    "das schilddrüsenvolumen unterhalb der norm gelegen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 12,
+   "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 269,
+   "schluessel": "Abdomen|gefäße|arteriosklerose|False",
+   "aktiv": true,
+   "region": "Abdomen",
+   "struktur": "Gefäße",
+   "befund": "Arteriosklerose",
+   "art": "patho",
+   "beschreibung": "<Grad> atherosklerotische Wandveränderungen.",
+   "ergebnis": "<Grad> Arteriosklerose.",
+   "muster_b": [
+    "<grad> atherosklerotische wandveränderungen",
+    "es zeigen sich <grad> atherosklerotische wandveränderungen"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 11,
+   "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 270,
+   "schluessel": "Fuß|vorfuß|intermetatarsalwinkel|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Vorfuß",
+   "befund": "Intermetatarsalwinkel",
+   "art": "neben",
+   "beschreibung": "Der Intermetatarsalwinkel I/II beträgt <Wert>.",
+   "ergebnis": "",
+   "muster_b": [
+    "der imt i ii winkel beträgt <zahl>",
+    "der intermetatarsalwinkel i ii beträgt <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 11,
+   "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 271,
+   "schluessel": "Hüfte/Becken|hüftgelenk|pincer- und cam-situation|False",
+   "aktiv": true,
+   "region": "Hüfte/Becken",
+   "struktur": "Hüftgelenk",
+   "befund": "Pincer- und CAM-Situation",
+   "art": "patho",
+   "beschreibung": "<Grad> Pincer- und CAM-Situation.",
+   "ergebnis": "<Grad> Pincer- und CAM-Situation <Seite>.",
+   "muster_b": [
+    "<grad> pincer und cam situation",
+    "<grad> pinzer und cam situation"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 11,
+   "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 272,
+   "schluessel": "Nerven-Sono|nerv|intranervale narbenbildung|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "Nerv",
+   "befund": "Intranervale Narbenbildung",
+   "art": "patho",
+   "beschreibung": "<Grad> perineurale Narbenbildung.",
+   "ergebnis": "<Grad> perineurale Narbenbildung.",
+   "muster_b": [
+    "<grad> perineurale narbenbildung"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 11,
+   "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 273,
+   "schluessel": "Fuß|gelenke|arthrose|False",
+   "aktiv": true,
+   "region": "Fuß",
+   "struktur": "Gelenke",
+   "befund": "Arthrose",
+   "art": "patho",
+   "beschreibung": "<Grad> arthrotische Zuschärfungen der Gelenkränder.",
+   "ergebnis": "<Grad> Arthrose der Gelenke.",
+   "muster_b": [
+    "<grad> arthrotische zuschärfungen der gelenkränder"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 10,
+   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 274,
+   "schluessel": "Hüfte/Becken|leistenregion|bruchpforte|False",
+   "aktiv": true,
+   "region": "Hüfte/Becken",
+   "struktur": "Leistenregion",
+   "befund": "Bruchpforte",
+   "art": "patho",
+   "beschreibung": "Die Bruchpforte misst <Wert>.",
+   "ergebnis": "",
+   "muster_b": [
+    "die bruchpforte misst <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 10,
+   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 275,
+   "schluessel": "Nerven-Sono|n. ulnaris sulcus nervi ulnaris|musculus anconaeus epitrochlearis|False",
+   "aktiv": true,
+   "region": "Nerven-Sono",
+   "struktur": "N. ulnaris Sulcus nervi ulnaris",
+   "befund": "Musculus anconaeus epitrochlearis",
+   "art": "neben",
+   "beschreibung": "Musculus anconaeus epitrochlearis als anatomische Variante.",
+   "ergebnis": "",
+   "muster_b": [
+    "musculus anconaeus epitrochlearis als anatomische variante"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 10,
+   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 276,
+   "schluessel": "Thorax|lunge|pulmonale stauung|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Lunge",
+   "befund": "Pulmonale Stauung",
+   "art": "patho",
+   "beschreibung": "Basoapikale Blutumverteilung wie bei Stauung Grad I.",
+   "ergebnis": "Zeichen der pulmonalvenösen Druckerhöhung.",
+   "muster_b": [
+    "basoapikale blutumverteilung wie bei stauung grad i"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 10,
+   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 277,
+   "schluessel": "Thorax|pleura|pleuroperikardiale schwielen|False",
+   "aktiv": true,
+   "region": "Thorax",
+   "struktur": "Pleura",
+   "befund": "Pleuroperikardiale Schwielen",
+   "art": "patho",
+   "beschreibung": "Pleuroperikardiale Schwielen <Seite>.",
+   "ergebnis": "Pleuroperikardiale Schwielen <Seite>.",
+   "muster_b": [
+    "pleuroperikardiale schwielen <seite>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 10,
+   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+  },
+  {
+   "nr": 278,
+   "schluessel": "Wirbelsäule gesamt|wirbelsäule|cobb-winkel|False",
+   "aktiv": true,
+   "region": "Wirbelsäule gesamt",
+   "struktur": "Wirbelsäule",
+   "befund": "Cobb-Winkel",
+   "art": "neben",
+   "beschreibung": "Der Cobb-Winkel allseits unter <Wert>°.",
+   "ergebnis": "",
+   "muster_b": [
+    "der cobb winkel allseits unter <zahl>"
+   ],
+   "muster_e": [],
+   "haeufigkeit": 10,
+   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   }
  ]
 }

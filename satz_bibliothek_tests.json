@@ -1176,6 +1176,776 @@
    "eingabe": "Spina bifida occulta S1.",
    "soll": "Spina bifida occulta S1.",
    "soll_ergebnis": ""
+  },
+  {
+   "nr": 169,
+   "region": "Knie",
+   "eingabe": "Kleiner oberer Patellasporn.",
+   "soll": "Kleiner oberer Patellasporn.",
+   "soll_ergebnis": "Oberer Patellasporn."
+  },
+  {
+   "nr": 170,
+   "region": "Knie",
+   "eingabe": "Intakte Knie-TEP in regelrechter Stellung.",
+   "soll": "Intakte Knie-TEP in regelrechter Stellung.",
+   "soll_ergebnis": "Status post Knie-TEP."
+  },
+  {
+   "nr": 171,
+   "region": "Fuß",
+   "eingabe": "Pes planus, Calcaneusneigungswinkel verkleinert auf 14°.",
+   "soll": "Pes planus, Calcaneusneigungswinkel verkleinert auf 14°.",
+   "soll_ergebnis": "Pes planus."
+  },
+  {
+   "nr": 172,
+   "region": "BWS",
+   "eingabe": "Angedeutet rechtskonvexe skoliotische Fehlhaltung.",
+   "soll": "Angedeutet rechtskonvexe skoliotische Fehlhaltung.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 173,
+   "region": "LWS",
+   "eingabe": "Flachbogig rechtskonvexe Torsionsskoliose.",
+   "soll": "Flachbogig rechtskonvexe Torsionsskoliose.",
+   "soll_ergebnis": "Rechtskonvexe Torsionsskoliose."
+  },
+  {
+   "nr": 174,
+   "region": "BWS",
+   "eingabe": "Arcuäre Hyperkyphose.",
+   "soll": "Arcuäre Hyperkyphose.",
+   "soll_ergebnis": "Hyperkyphose der BWS."
+  },
+  {
+   "nr": 175,
+   "region": "Fuß",
+   "eingabe": "Kleine Haglundexostose.",
+   "soll": "Kleine Haglundexostose.",
+   "soll_ergebnis": "Haglundexostose."
+  },
+  {
+   "nr": 176,
+   "region": "Abdomen",
+   "eingabe": "Eingeschränkte Beurteilbarkeit aufgrund von Meteorismus.",
+   "soll": "Eingeschränkte Beurteilbarkeit aufgrund von Meteorismus.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 177,
+   "region": "Knie",
+   "eingabe": "Kleine akzessorische Fabella rechts.",
+   "soll": "Kleine akzessorische Fabella rechts.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 178,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Mäßiggradige Osteochondrose und Discopathie L5/S1.",
+   "soll": "Mäßiggradige Osteochondrose und Diskopathie L5/S1.",
+   "soll_ergebnis": "Mäßiggradige Osteochondrose und Diskopathie L5/S1."
+  },
+  {
+   "nr": 179,
+   "region": "Fuß",
+   "eingabe": "Strähnige Kalksalzminderung.",
+   "soll": "Strähnige Kalksalzminderung.",
+   "soll_ergebnis": "Osteopenie."
+  },
+  {
+   "nr": 180,
+   "region": "LWS",
+   "eingabe": "Gesamthaft deutlich gehemmtes Bewegungsausmaß in Anteflexion.",
+   "soll": "Gesamthaft deutlich gehemmtes Bewegungsausmaß in Anteflexion.",
+   "soll_ergebnis": "Deutliche Bewegungseinschränkung der LWS in Anteflexion."
+  },
+  {
+   "nr": 181,
+   "region": "BWS",
+   "eingabe": "Flachbogige nach rechts konvexe Rotationsfehlhaltung in Untersuchungsposition.",
+   "soll": "Flachbogige nach rechts konvexe Rotationsfehlhaltung in Untersuchungsposition.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 182,
+   "region": "Schädel/Gesicht",
+   "eingabe": "Mäßiggradige horizontale Alveolarkammatrophie.",
+   "soll": "Mäßiggradige horizontale Alveolarkammatrophie.",
+   "soll_ergebnis": "Mäßiggradige horizontale Alveolarkammatrophie."
+  },
+  {
+   "nr": 183,
+   "region": "HWS",
+   "eingabe": "Strähnige Kalksalzminderung.",
+   "soll": "Strähnige Kalksalzminderung.",
+   "soll_ergebnis": "Osteopenie."
+  },
+  {
+   "nr": 184,
+   "region": "Hand",
+   "eingabe": "Mäßiggradige Rhizarthrose sowie geringe STT-Gelenksarthrose.",
+   "soll": "Mäßiggradige Rhizarthrose sowie geringe STT-Gelenksarthrose.",
+   "soll_ergebnis": "Mäßiggradige Rhizarthrose sowie geringe STT-Gelenksarthrose."
+  },
+  {
+   "nr": 185,
+   "region": "Thorax",
+   "eingabe": "Mäßige Aortenelongation.",
+   "soll": "Mäßige Aortenelongation.",
+   "soll_ergebnis": "Aortenelongation."
+  },
+  {
+   "nr": 186,
+   "region": "Fuß",
+   "eingabe": "Kleines akzessorisches Os trigonum.",
+   "soll": "Kleines akzessorisches Os trigonum.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 187,
+   "region": "Knie",
+   "eingabe": "geringe Varusfehlstellung.",
+   "soll": "Geringe Varusfehlstellung.",
+   "soll_ergebnis": "Geringe Varusfehlstellung."
+  },
+  {
+   "nr": 188,
+   "region": "LWS",
+   "eingabe": "Beginnende degenerative Bandscheibenfachhöhenminderung L5/S1.",
+   "soll": "Beginnende degenerative Bandscheibenfachhöhenminderung L5/S1.",
+   "soll_ergebnis": "Beginnende Diskopathie L5/S1."
+  },
+  {
+   "nr": 189,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Fortgeschrittene Gefäßverkalkungen.",
+   "soll": "Fortgeschrittene Gefäßverkalkungen.",
+   "soll_ergebnis": "Fortgeschrittene Gefäßverkalkungen."
+  },
+  {
+   "nr": 190,
+   "region": "Knie",
+   "eingabe": "Geringe Lateralisation der Patella.",
+   "soll": "Geringe Lateralisation der Patella.",
+   "soll_ergebnis": "Geringe Lateralisation der Patella."
+  },
+  {
+   "nr": 191,
+   "region": "HWS",
+   "eingabe": "Kyphotische Fehlstellung L4/L5.",
+   "soll": "Kyphotische Fehlstellung L4/L5.",
+   "soll_ergebnis": "Kyphotische Fehlstellung der HWS."
+  },
+  {
+   "nr": 192,
+   "region": "Hand",
+   "eingabe": "Osteopenischer Knochenaspekt.",
+   "soll": "Osteopenischer Knochenaspekt.",
+   "soll_ergebnis": "Osteopenie."
+  },
+  {
+   "nr": 193,
+   "region": "Thorax",
+   "eingabe": "Emphysemaspekt.",
+   "soll": "Emphysemaspekt.",
+   "soll_ergebnis": "Emphysemaspekt."
+  },
+  {
+   "nr": 194,
+   "region": "HWS",
+   "eingabe": "Mitabgebildete linksseitige Carotisverkalkungen.",
+   "soll": "Mitabgebildete Carotisverkalkungen.",
+   "soll_ergebnis": "Carotisverkalkungen."
+  },
+  {
+   "nr": 195,
+   "region": "HWS",
+   "eingabe": "Gesamthaft geringgradig gehemmtes Bewegungsausmaß in Anteflexion.",
+   "soll": "Gesamthaft geringgradig gehemmtes Bewegungsausmaß in Anteflexion.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 196,
+   "region": "BWS",
+   "eingabe": "Geringe Osteochondrose und Discopathie TH6 – TH8.",
+   "soll": "Geringe Osteochondrose und Diskopathie TH6 – TH8.",
+   "soll_ergebnis": "Geringe Osteochondrose und Diskopathie TH6 – TH8."
+  },
+  {
+   "nr": 197,
+   "region": "Fuß",
+   "eingabe": "Kleines akzessorisches Os peroneum.",
+   "soll": "Kleines akzessorisches Os peroneum.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 198,
+   "region": "Fuß",
+   "eingabe": "geringe arthrotische Veränderungen im oberen und unteren Sprunggelenk.",
+   "soll": "Geringe arthrotische Veränderungen im oberen und unteren Sprunggelenk.",
+   "soll_ergebnis": "Geringe Arthrose des oberen und unteren Sprunggelenks."
+  },
+  {
+   "nr": 199,
+   "region": "HWS",
+   "eingabe": "geringe degenerative Anterolisthese L4/L5 gegenüber L4/L5 um 5 mm.",
+   "soll": "Geringe degenerative Anterolisthese L4/L5 gegenüber L4/L5 um 5 mm.",
+   "soll_ergebnis": "Degenerative Anterolisthese L4/L5."
+  },
+  {
+   "nr": 200,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Angedeutet rechtskonvex skoliotische Fehlhaltung.",
+   "soll": "Angedeutet rechtskonvex skoliotische Fehlhaltung.",
+   "soll_ergebnis": "Angedeutet rechtskonvexe skoliotische Fehlhaltung."
+  },
+  {
+   "nr": 201,
+   "region": "Fuß",
+   "eingabe": "Geringer Digitus quintus varus.",
+   "soll": "Geringe Digitus quintus varus.",
+   "soll_ergebnis": "Geringe Varusfehlstellung der Kleinzehe."
+  },
+  {
+   "nr": 202,
+   "region": "Gefäß-Duplex",
+   "eingabe": "Im Bulbus caroticus rechts zeigen sich geringe arteriosklerotische Wandveränderungen und Plaquebildungen.",
+   "soll": "Im Bulbus caroticus rechts zeigen sich geringe arteriosklerotische Wandveränderungen und Plaquebildungen.",
+   "soll_ergebnis": "Geringe Arteriosklerose im Bulbus caroticus rechts, derzeit ohne hämodynamische Wirksamkeit."
+  },
+  {
+   "nr": 203,
+   "region": "Knie",
+   "eingabe": "Im Vergleich zur Voruntersuchung vom  Befundkonstanz.",
+   "soll": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 204,
+   "region": "Fuß",
+   "eingabe": "Kleines akzessorisches Os tibiale externum.",
+   "soll": "Kleines akzessorisches Os tibiale externum.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 205,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Streckhaltung der HWS.",
+   "soll": "Streckhaltung der HWS.",
+   "soll_ergebnis": "Streckfehlhaltung der HWS."
+  },
+  {
+   "nr": 206,
+   "region": "Abdomen",
+   "eingabe": "Das innere Genital darmgasüberlagert.",
+   "soll": "Das innere Genitale darmgasüberlagert.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 207,
+   "region": "Thorax",
+   "eingabe": "Der Herzschatten grenzwertig breit.",
+   "soll": "Grenzwertig breiter Herzschatten.",
+   "soll_ergebnis": "Grenzwertig breiter Herzschatten."
+  },
+  {
+   "nr": 208,
+   "region": "Schulter",
+   "eingabe": "Die Bursa-Faszien-Grenzfläche zeigt mäßige Flüssigkeitseinlagerungen.",
+   "soll": "Die Bursa-Faszien-Grenzfläche zeigt mäßige Flüssigkeitseinlagerungen.",
+   "soll_ergebnis": "Mäßige Bursitis subacromialis-subdeltoidea."
+  },
+  {
+   "nr": 209,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Deutlich osteopenischer Knochenaspekt.",
+   "soll": "Deutlicher osteopenischer Knochenaspekt.",
+   "soll_ergebnis": "Deutliche Osteopenie."
+  },
+  {
+   "nr": 210,
+   "region": "Abdomen",
+   "eingabe": "Verkalkungen der Aorta abdominalis.",
+   "soll": "Verkalkungen der Aorta abdominalis.",
+   "soll_ergebnis": "Aortensklerose."
+  },
+  {
+   "nr": 211,
+   "region": "Knie",
+   "eingabe": "Beginnende arthrotische Zuschärfung der Eminentia intercondylaris.",
+   "soll": "Beginnende arthrotische Zuschärfung der Eminentia intercondylaris.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 212,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Chondrosen L3-5.",
+   "soll": "Chondrosen L3-5.",
+   "soll_ergebnis": "Chondrosen L3-5."
+  },
+  {
+   "nr": 213,
+   "region": "Fuß",
+   "eingabe": "2 mm große Exostose am dorsalen Talushals.",
+   "soll": "2 mm große dorsale Exostose am Talushals.",
+   "soll_ergebnis": "Talusnase."
+  },
+  {
+   "nr": 214,
+   "region": "Fuß",
+   "eingabe": "geringe Weichteilschwellung.",
+   "soll": "Geringe Weichteilschwellung.",
+   "soll_ergebnis": "Geringe Weichteilschwellung."
+  },
+  {
+   "nr": 215,
+   "region": "Knie",
+   "eingabe": "Meniskale Chondrokalzinose.",
+   "soll": "Chondrokalzinose der Menisken.",
+   "soll_ergebnis": "Chondrokalzinose."
+  },
+  {
+   "nr": 216,
+   "region": "Abdomen",
+   "eingabe": "Die rechts Adnexen darmgasüberlagert.",
+   "soll": "Die rechte Adnexen darmgasüberlagert.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 217,
+   "region": "Nerven-Sono",
+   "eingabe": "Der Nervus medianus wird gering durch das Ligamentum carpi transversum eingeengt.",
+   "soll": "Der Nervus medianus wird gering durch das Ligamentum carpi transversum eingeengt.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 218,
+   "region": "Nerven-Sono",
+   "eingabe": "Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.",
+   "soll": "Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 219,
+   "region": "Hüfte/Becken",
+   "eingabe": "Regelrechte Abduktion.",
+   "soll": "Regelrechte Abduktion.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 220,
+   "region": "Fuß",
+   "eingabe": "Im Vergleich zur Voruntersuchung vom  Befundkonstanz.",
+   "soll": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 221,
+   "region": "Thorax",
+   "eingabe": "Etwas überbläht imponierende Lungen.",
+   "soll": "Etwas überbläht imponierende Lungen.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 222,
+   "region": "Hand",
+   "eingabe": "Ulna-Minus-Variante mit 4 mm.",
+   "soll": "Ulna-Minus-Variante mit 4 mm.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 223,
+   "region": "HWS",
+   "eingabe": "Flachbogige nach links konvexe Rotationsfehlhaltung in Untersuchungsposition.",
+   "soll": "Flachbogige nach links konvexe Rotationsfehlhaltung in Untersuchungsposition.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 224,
+   "region": "Schulter",
+   "eingabe": "Mäßiggradige Tendinose der Supraspinatussehne.",
+   "soll": "Mäßiggradige Tendinose der Supraspinatussehne.",
+   "soll_ergebnis": "Mäßiggradige Tendinopathie der Supraspinatussehne."
+  },
+  {
+   "nr": 225,
+   "region": "Thorax",
+   "eingabe": "Geringgradige Bronchitis-/Peribronchitiszeichen.",
+   "soll": "Geringgradige Bronchitis-/Peribronchitiszeichen.",
+   "soll_ergebnis": "Geringgradige Bronchitiszeichen."
+  },
+  {
+   "nr": 226,
+   "region": "Hand",
+   "eingabe": "Ulna-Plus-Variante mit 3 mm.",
+   "soll": "Ulna-Plus-Variante mit 3 mm.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 227,
+   "region": "LWS",
+   "eingabe": "Lumbosacraler Übergangswirbel.",
+   "soll": "Lumbosacraler Übergangswirbel.",
+   "soll_ergebnis": "Lumbosacraler Übergangswirbel."
+  },
+  {
+   "nr": 228,
+   "region": "Abdomen",
+   "eingabe": "Kleine parapelvine Nierenzyste rechts mit 15 mm.",
+   "soll": "Kleine parapelvine Nierenzyste rechts mit 15 mm.",
+   "soll_ergebnis": "Parapelvine Nierenzyste rechts."
+  },
+  {
+   "nr": 229,
+   "region": "BWS",
+   "eingabe": "12 Rippenpaare.",
+   "soll": "12 Rippenpaare.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 230,
+   "region": "Schulter",
+   "eingabe": "Im Vergleich zur Voruntersuchung vom  Befundänderung.",
+   "soll": "Im Vergleich zur Voruntersuchung vom <Datum> Befundänderung.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 231,
+   "region": "Hand",
+   "eingabe": "geringe Heberden- und Bouchardarthrosen.",
+   "soll": "Geringe Heberden- und Bouchardarthrosen.",
+   "soll_ergebnis": "Geringe Heberden- und Bouchardarthrose."
+  },
+  {
+   "nr": 232,
+   "region": "Hand",
+   "eingabe": "geringe Weichteilschwellung.",
+   "soll": "Geringe Weichteilschwellung.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 233,
+   "region": "Gefäß-Duplex",
+   "eingabe": "Am Carotisbulbus links zeigt sich eine geringgradige fibrotische Plaquebildung mit einer Tiefe von 2,3 mm.",
+   "soll": "Am Carotisbulbus links zeigt sich eine geringgradige fibrotische Plaquebildung mit einer Tiefe von 2,3 mm.",
+   "soll_ergebnis": "Geringgradige Plaquebildung am Carotisbulbus links."
+  },
+  {
+   "nr": 234,
+   "region": "BWS",
+   "eingabe": "Multisegmentale Osteochondrosen mit deformierenden Spondylosen.",
+   "soll": "Multisegmentale Osteochondrosen mit deformierenden Spondylosen.",
+   "soll_ergebnis": "Multisegmentale Osteochondrosen und Spondylosis deformans der BWS."
+  },
+  {
+   "nr": 235,
+   "region": "LWS",
+   "eingabe": "Deckplattenimpressionsfraktur L4/L5 mit ca. 5%iger Höhenreduktion des Wirbelkörpers.",
+   "soll": "Deckplattenimpressionsfraktur L4/L5 mit ca. 5%iger Höhenreduktion des Wirbelkörpers.",
+   "soll_ergebnis": "Deckplattenimpressionsfraktur L4/L5."
+  },
+  {
+   "nr": 236,
+   "region": "Nerven-Sono",
+   "eingabe": "Deutliche Kompression des Nervs durch die Osborne-Faszie bei Ellbogenflexion.",
+   "soll": "Deutliche Kompression des Nervs durch die Osborne-Faszie bei Ellbogenflexion.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 237,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Lumbosacrale Hyperlordose (67°).",
+   "soll": "Lumbosakrale Hyperlordose (67°).",
+   "soll_ergebnis": "Lumbosakrale Hyperlordose."
+  },
+  {
+   "nr": 238,
+   "region": "Abdomen",
+   "eingabe": "Deutliche Koprostase am Colonrahmen.",
+   "soll": "Deutliche Koprostase am Colonrahmen.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 239,
+   "region": "BWS",
+   "eingabe": "Flach s-förmige Skoliose und verstärkte Rundrückenbildung.",
+   "soll": "Flach s-förmige Skoliose und verstärkte Rundrückenbildung.",
+   "soll_ergebnis": "Flach s-förmige Skoliose und verstärkte Rundrückenbildung."
+  },
+  {
+   "nr": 240,
+   "region": "Nerven-Sono",
+   "eingabe": "Die Motilität des Nervs ist deutlich eingeschränkt.",
+   "soll": "Die Motilität des Nervs ist deutlich eingeschränkt.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 241,
+   "region": "Abdomen",
+   "eingabe": "Nonsteatoseareal im Gallenblasenbett.",
+   "soll": "Nonsteatoseareal im Gallenblasenbett.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 242,
+   "region": "Ganzbein",
+   "eingabe": "Beidseitiger Patellasporn.",
+   "soll": "Patellasporn.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 243,
+   "region": "HWS",
+   "eingabe": "Mäßige Bandscheibenfachhöhenminderung C5/C6.",
+   "soll": "Mäßige Bandscheibenfachhöhenminderung C5/C6.",
+   "soll_ergebnis": "Mäßige Bandscheibenfachhöhenminderung C5/C6."
+  },
+  {
+   "nr": 244,
+   "region": "Schädel/Gesicht",
+   "eingabe": "Geringe Nasenseptumdeviation nach links.",
+   "soll": "Geringe Nasenseptumdeviation nach links.",
+   "soll_ergebnis": "Geringe Nasenseptumdeviation nach links."
+  },
+  {
+   "nr": 245,
+   "region": "Hand",
+   "eingabe": "Intakte Daumensattelgelenksprothese in regelrechter Stellung.",
+   "soll": "Intakte Daumensattelgelenksprothese in regelrechter Stellung.",
+   "soll_ergebnis": "Daumensattelgelenksprothese in regelrechter Stellung."
+  },
+  {
+   "nr": 246,
+   "region": "Hüfte/Becken",
+   "eingabe": "Grenzwertige Überdachung des rechten Hüftkopfes.",
+   "soll": "Grenzwertige Überdachung des rechten Hüftkopfes.",
+   "soll_ergebnis": "Grenzwertige Hüftkopfüberdachung rechts."
+  },
+  {
+   "nr": 247,
+   "region": "Schilddrüse/Hals",
+   "eingabe": "Im Vergleich zur Voruntersuchung vom  Befundkonstanz.",
+   "soll": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 248,
+   "region": "Abdomen",
+   "eingabe": "Unspezifische Darmgasverteilung.",
+   "soll": "Unspezifische Darmgasverteilung.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 249,
+   "region": "Ellbogen/Unterarm",
+   "eingabe": "Kleiner Olecranonsporn.",
+   "soll": "Kleiner Olecranonsporn.",
+   "soll_ergebnis": "Olecranonsporn."
+  },
+  {
+   "nr": 250,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Geringe Discopathie L5/S1.",
+   "soll": "Geringe Diskopathie L5/S1.",
+   "soll_ergebnis": "Geringe Diskopathie L5/S1."
+  },
+  {
+   "nr": 251,
+   "region": "Knie",
+   "eingabe": "Der Sulcus-Neigungswinkel im Normbereich.",
+   "soll": "Der Sulcus-Neigungswinkel im Normbereich.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 252,
+   "region": "Knie",
+   "eingabe": "Stiedaschatten.",
+   "soll": "Stieda-Pellegrini-Schatten.",
+   "soll_ergebnis": "Stieda-Pellegrini-Schatten."
+  },
+  {
+   "nr": 253,
+   "region": "Schädel/Gesicht",
+   "eingabe": "Die Alveolarkammhöhe beträgt 3,6 mm.",
+   "soll": "Die Alveolarkammhöhe beträgt 3,6 mm.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 254,
+   "region": "Fuß",
+   "eingabe": "Großzehengrundgelenksarthrose mit Gelenkspaltverschmälerung, Randzuschärfung und subchondraler Sklerosierung bei normalem Halluxwinkel (Hallux rigidus).",
+   "soll": "Großzehengrundgelenksarthrose mit Gelenksspaltverschmälerung, Randzuschärfung und subchondraler Sklerosierung bei normalem Halluxwinkel.",
+   "soll_ergebnis": "Hallux rigidus."
+  },
+  {
+   "nr": 255,
+   "region": "Schädel/Gesicht",
+   "eingabe": "Bild einer geringen Dentitio difficilis 18.",
+   "soll": "Bild einer geringen Dentitio difficilis 18.",
+   "soll_ergebnis": "Geringe Dentitio difficilis 18."
+  },
+  {
+   "nr": 256,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Inzipiente Bandscheibenfachverschmälerung L4/L5.",
+   "soll": "Inzipiente Bandscheibenfachverschmälerung L4/L5.",
+   "soll_ergebnis": "Inzipiente Bandscheibenfachverschmälerung L4/L5."
+  },
+  {
+   "nr": 257,
+   "region": "Ellbogen/Unterarm",
+   "eingabe": "TBS > 1,310 entsprechend einer normalen Mikroarchitektur",
+   "soll": "TBS > 1,310 entsprechend einer normalen Mikroarchitektur.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 258,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "geringe multisegmentale Unc- und Spondylarthrosen.",
+   "soll": "Geringe multisegmentale Unc- und Spondylarthrosen.",
+   "soll_ergebnis": "Geringe multisegmentale Unc- und Spondylarthrosen."
+  },
+  {
+   "nr": 259,
+   "region": "Nerven-Sono",
+   "eingabe": "Kompression des Nervs durch die Osborne Faszie bei Armflexion.",
+   "soll": "Kompression des Nervs durch die Osborne-Faszie bei Armflexion.",
+   "soll_ergebnis": "Kompression des Nervs durch die Osborne-Faszie bei Armflexion."
+  },
+  {
+   "nr": 260,
+   "region": "Thorax",
+   "eingabe": "Geringer Zwerchfellhochstand links.",
+   "soll": "Geringer Zwerchfellhochstand links.",
+   "soll_ergebnis": "Zwerchfellhochstand links."
+  },
+  {
+   "nr": 261,
+   "region": "Hand",
+   "eingabe": "Mäßige Heberden´sche Arthrose mit Gelenkspaltverschmälerung und Randzuschärfungen.",
+   "soll": "Mäßige Heberden´sche Arthrose mit Gelenksspaltverschmälerung und Randzuschärfungen.",
+   "soll_ergebnis": "Mäßige DIP-Gelenksarthrosen."
+  },
+  {
+   "nr": 262,
+   "region": "Hüfte/Becken",
+   "eingabe": "Horizontal stehende Beckenschaufeln.",
+   "soll": "Horizontal stehende Beckenschaufeln.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 263,
+   "region": "Hüfte/Becken",
+   "eingabe": "geringe CAM-Situation rechts.",
+   "soll": "Geringe CAM-Situation rechts.",
+   "soll_ergebnis": "Geringe CAM-Situation rechts."
+  },
+  {
+   "nr": 264,
+   "region": "LWS",
+   "eingabe": "Status post dorsale Spondylodese L4/L5 mit Cage-Implantation.",
+   "soll": "Status post dorsale Spondylodese L4/L5 mit Cage-Implantation.",
+   "soll_ergebnis": "Status post dorsale Spondylodese L4/L5."
+  },
+  {
+   "nr": 265,
+   "region": "HWS",
+   "eingabe": "Mäßiggradige Osteochondrose und Discopathie sowie geringe deformierende Spondylose C4-C6.",
+   "soll": "Mäßiggradige Osteochondrose und Discopathie sowie geringe deformierende Spondylose C4-C6.",
+   "soll_ergebnis": "Mäßiggradige Osteochondrose, Discopathie und Spondylose C4-C6."
+  },
+  {
+   "nr": 266,
+   "region": "LWS",
+   "eingabe": "Chronische Keilwirbelbildung des L1 mit einer ventralen Höhenminderung um 2 mm.",
+   "soll": "Chronische Keilwirbelbildung des L1 mit einer ventralen Höhenminderung um 2 mm.",
+   "soll_ergebnis": "Keilwirbel L1."
+  },
+  {
+   "nr": 267,
+   "region": "Nerven-Sono",
+   "eingabe": "Der Nervus femoris cutaneus lateralis verläuft direkt über die ASIS und zeigt einen direkten Kontakt zum Knochen.",
+   "soll": "Der Nervus femoris cutaneus lateralis verläuft direkt über die ASIS und zeigt einen direkten Kontakt zum Knochen.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 268,
+   "region": "Schilddrüse/Hals",
+   "eingabe": "Das Schilddrüsenvolumen unterhalb der Norm gelegen.",
+   "soll": "Das Schilddrüsenvolumen unterhalb der Norm gelegen.",
+   "soll_ergebnis": "Verkleinerte Schilddrüse."
+  },
+  {
+   "nr": 269,
+   "region": "Abdomen",
+   "eingabe": "geringe atherosklerotische Wandveränderungen.",
+   "soll": "Geringe atherosklerotische Wandveränderungen.",
+   "soll_ergebnis": "Geringe Arteriosklerose."
+  },
+  {
+   "nr": 270,
+   "region": "Fuß",
+   "eingabe": "Der IMT-I/II-Winkel beträgt 15°.",
+   "soll": "Der Intermetatarsalwinkel I/II beträgt 15°.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 271,
+   "region": "Hüfte/Becken",
+   "eingabe": "geringe Pincer- und CAM-Situation.",
+   "soll": "Geringe Pincer- und CAM-Situation.",
+   "soll_ergebnis": "Geringe Pincer- und CAM-Situation."
+  },
+  {
+   "nr": 272,
+   "region": "Nerven-Sono",
+   "eingabe": "Geringe perineurale Narbenbildung.",
+   "soll": "Geringe perineurale Narbenbildung.",
+   "soll_ergebnis": "Geringe perineurale Narbenbildung."
+  },
+  {
+   "nr": 273,
+   "region": "Fuß",
+   "eingabe": "Beginnende arthrotische Zuschärfungen der Gelenkränder.",
+   "soll": "Beginnende arthrotische Zuschärfungen der Gelenkränder.",
+   "soll_ergebnis": "Beginnende Arthrose der Gelenke."
+  },
+  {
+   "nr": 274,
+   "region": "Hüfte/Becken",
+   "eingabe": "Die Bruchpforte misst 22 mm.",
+   "soll": "Die Bruchpforte misst 22 mm.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 275,
+   "region": "Nerven-Sono",
+   "eingabe": "Musculus anconaeus epitrochlearis als anatomische Variante.",
+   "soll": "Musculus anconaeus epitrochlearis als anatomische Variante.",
+   "soll_ergebnis": ""
+  },
+  {
+   "nr": 276,
+   "region": "Thorax",
+   "eingabe": "Basoapikale Blutumverteilung wie bei Stauung Grad I.",
+   "soll": "Basoapikale Blutumverteilung wie bei Stauung Grad I.",
+   "soll_ergebnis": "Zeichen der pulmonalvenösen Druckerhöhung."
+  },
+  {
+   "nr": 277,
+   "region": "Thorax",
+   "eingabe": "Pleuroperikardiale Schwielen links.",
+   "soll": "Pleuroperikardiale Schwielen links.",
+   "soll_ergebnis": "Pleuroperikardiale Schwielen links."
+  },
+  {
+   "nr": 278,
+   "region": "Wirbelsäule gesamt",
+   "eingabe": "Der Cobb-Winkel allseits unter 5°.",
+   "soll": "Der Cobb-Winkel allseits unter 5°.",
+   "soll_ergebnis": ""
   }
  ]
 }
