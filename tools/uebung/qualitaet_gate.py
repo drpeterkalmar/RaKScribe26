@@ -167,8 +167,17 @@ def faelle_rechnen(quelle):
         # n2-übung (17.12.2026): Übungsdienst-Ablagen Okt/Nov – Diktat der Übung (maskiert) durch den Nur-Befund-Weg (rg)
         for f in (_lies(UB)["faelle"] if os.path.isfile(UB) else []):
             ev = [z.strip() for z in (f.get("diktat") or "").split("\n") if z.strip()]
-            try:
-                st = F.nur_befund([{"art": "diktat", "text": d} for d in ev], f["leistungen"], None, None, "rg") or {}
+            try:      # KI-Schritte (Diagnose → Beschreibung) mit der festen Attrappe der Soll-Fälle, wie soll_faelle.exe_ist
+                ant = {}
+                evs = [{"art": "diktat", "text": d} for d in ev]
+                st = F.nur_befund(evs, f["leistungen"], None, None, "rg", antworten=ant) or {}
+                for _r in range(2):
+                    offen = [p for p in st.get("prompts") or [] if p["id"] not in ant]
+                    if not offen:
+                        break
+                    for p in offen:
+                        ant[p["id"]] = S.attrappe(p["prompt"])
+                    st = F.nur_befund(evs, f["leistungen"], None, None, "rg", antworten=ant) or {}
             except Exception as ex:  # noqa: BLE001
                 st = {"text": f"FEHLER {type(ex).__name__}"}
             aus["ub:" + f["id"]] = (st.get("text", ""), dikt(ev), ev)
@@ -235,6 +244,7 @@ def main():
     ap.add_argument("--referenz-schreiben", action="store_true")
     ap.add_argument("--referenz-ergaenzen", action="store_true",
                     help="nur Fälle, die noch nicht in der Referenz stehen, mit --quelle (freigegebene Fassung) hinzufügen")
+    ap.add_argument("--nur", default="", help="mit --referenz-ergaenzen: nur Fälle dieser Art, z. B. ub")
     ap.add_argument("--gutachter", action="store_true")
     ap.add_argument("--json")
     a = ap.parse_args()
@@ -249,7 +259,8 @@ def main():
         return 0
     if a.referenz_ergaenzen:      # n2-übung 17.12.2026: neue Fälle (ub:) dazu, bestehende Einträge bleiben unberührt
         voll = _lies(REFERENZ)
-        dazu = {k: _ref_eintrag(v) for k, v in sorted(ist.items()) if k not in voll["faelle"]}
+        dazu = {k: _ref_eintrag(v) for k, v in sorted(ist.items())
+                if k not in voll["faelle"] and (not a.nur or k.split(":")[0] == a.nur)}
         voll["faelle"] = dict(sorted({**voll["faelle"], **dazu}.items()))
         with open(REFERENZ, "w", encoding="utf-8") as f:
             json.dump(voll, f, ensure_ascii=False, indent=1)

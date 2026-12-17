@@ -8,7 +8,9 @@ Diktat und Texte gehen NUR maskiert hinaus (uebung_kern.anzeige_maske mit Namen/
 Name/Geburtsdatum/lange Nummer/E-Mail erkennbar → Fall weggelassen). Ausgabe je Fall eine Zeile „ABLAGE {json}“, am Ende
 „ABLAGE_ZAEHLER {json}“.
 
-  py -3.12 -X utf8 ablage_referenz.py --basis C:\RaK\kaiscribe_uebung [--von 20261001] [--bis 20261130]
+  py -3.12 -X utf8 ablage_referenz.py --basis C:\RaK\kaiscribe_uebung [--von 20261001] [--bis 20261130] [--ohne-dateien]
+Quelle: abgaben.json UND die Ablage-Ordner X:\KaiScribe-Übung\<tag>\<kürzel>\<RH>_<kürzel>[_n].html (abgaben.json kennt nicht
+alle Abgaben; „_Probe“ und Probe-Korrekturen zählen nicht).
 """
 from __future__ import annotations
 
@@ -21,6 +23,40 @@ import sys
 
 LEIST_FELDER = ("kurz", "text", "appc", "modalitaet", "seite", "vorlage", "ohne_vorlage", "bekannt")
 _DIKTAT = re.compile(r"<h2>Diktat \(Spracherkennung\)</h2><pre>(.*?)</pre>", re.S)
+_ABGEGEBEN = re.compile(r"<h2>Übung \(abgegeben\)</h2><pre>(.*?)</pre>", re.S)
+_DATEI = re.compile(r"^(RH\d{1,4})_(kp|rg)(_\d+)?\.html$")
+X_ABLAGE = "X:\\KaiScribe-Übung"
+
+
+def abgaben_aus_ablage(wurzeln, bekannt):
+    """Abgaben, die nur als Datei in der Ablage liegen (abgaben.json kennt nicht alle) → wie abgaben.json-Einträge.
+    Ordner „_Probe“ und Dateien, die abgaben.json als Probe führt, zählen nicht."""
+    aus = []
+    for w in wurzeln:
+        if not os.path.isdir(w):
+            continue
+        for tag in sorted(os.listdir(w)):
+            if not re.fullmatch(r"\d{8}", tag):
+                continue
+            for k in ("kp", "rg"):
+                d = os.path.join(w, tag, k)
+                if not os.path.isdir(d):
+                    continue
+                for n in sorted(os.listdir(d)):
+                    m = _DATEI.match(n)
+                    if not m or m.group(2) != k:
+                        continue
+                    docx = os.path.join(d, n[:-5] + ".docx")
+                    if os.path.normcase(docx) in bekannt:
+                        continue
+                    try:
+                        with open(os.path.join(d, n), encoding="utf-8") as f:
+                            mm = _ABGEGEBEN.search(f.read())
+                    except OSError:
+                        mm = None
+                    aus.append({"k": k, "tag": tag, "id": m.group(1), "datei": docx, "quelle_datei": True,
+                                "befund": html.unescape(mm.group(1)).strip() if mm else ""})
+    return aus
 
 
 def diktat_aus_html(roh):
@@ -33,6 +69,7 @@ def main(argv=None):
     ap.add_argument("--basis", default=r"C:\RaK\kaiscribe_uebung")
     ap.add_argument("--von", default="20261001")
     ap.add_argument("--bis", default="20261130")
+    ap.add_argument("--ohne-dateien", action="store_true", help="nur abgaben.json (ohne Ablage-Ordner)")
     a = ap.parse_args(argv)
     sys.path.insert(0, os.path.join(a.basis, "prog"))
     import uebung_kern as K  # noqa: PLC0415
@@ -43,10 +80,14 @@ def main(argv=None):
             abgaben = json.load(f)
     except (OSError, ValueError):
         abgaben = []
-    z = {"abgaben": 0, "im_zeitraum": 0, "probe": 0, "ohne_diktat": 0, "ohne_roh": 0, "maske_unsicher": 0, "faelle": 0,
-         "korrigiert": 0, "tage": {}}
+    liste = abgaben if isinstance(abgaben, list) else []
+    bekannt = {os.path.normcase(str(x.get("datei") or "")) for x in liste if isinstance(x, dict)}
+    nur_datei = [] if a.ohne_dateien else abgaben_aus_ablage([X_ABLAGE, os.path.join(a.basis, "ablage")], bekannt)
+    abgaben = liste + nur_datei
+    z = {"nur_in_ablage": len(nur_datei), "abgaben": 0, "im_zeitraum": 0, "probe": 0, "ohne_diktat": 0, "ohne_roh": 0,
+         "maske_unsicher": 0, "faelle": 0, "korrigiert": 0, "tage": {}}
     roh_cache = {}
-    for ab in abgaben if isinstance(abgaben, list) else []:
+    for ab in abgaben:
         z["abgaben"] += 1
         try:
             k, tag, rh, befund, datei = ab["k"], str(ab["tag"]), str(ab["id"]), ab.get("befund") or "", ab["datei"]
@@ -80,6 +121,9 @@ def main(argv=None):
         namen, geb = [x for x in r.get("namen") or [] if x], r.get("geb")
         korr, quelle = None, ""
         kj = K.korrektur_lesen(stamm + ".korrektur.json")
+        if kj and kj.get("probe"):                     # Live-Probe eines Jobs (nur als Datei bekannt) zählt nicht
+            z["probe"] += 1
+            continue
         if kj and kj.get("korrigiert") is not None and not kj.get("probe"):
             korr, quelle = kj["korrigiert"], "browser"
         else:
@@ -109,11 +153,11 @@ def main(argv=None):
         fall = {"id": f"{tag}-{stamm_name}", "tag": tag, "rh": rh, "kuerzel": k, "version": ab.get("version") or "",
                 "leistungen": leist, "diktat": anon["diktat"], "abgegeben": anon["abgegeben"],
                 "korrigiert": anon["korrigiert"], "korrektur_quelle": quelle}
-        print("ABLAGE " + json.dumps(fall, ensure_ascii=False))
+        print("ABLAGE " + json.dumps(fall, ensure_ascii=True))   # \u-Escapes: die VM-Konsole verliert Umlaute
         z["faelle"] += 1
         z["korrigiert"] += korr is not None
         z["tage"][tag] = z["tage"].get(tag, 0) + 1
-    print("ABLAGE_ZAEHLER " + json.dumps(z, ensure_ascii=False))
+    print("ABLAGE_ZAEHLER " + json.dumps(z, ensure_ascii=True))
     return 0
 
 
