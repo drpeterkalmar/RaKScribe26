@@ -479,6 +479,47 @@ app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
 mod.tk = _echtes_tk
 
+# ───── 11. rh59-herkunft (17.12.2026): Pause eingearbeitet, dann Fenster zu bzw. Abbrechen (ohne Stopp) → Lauf-Datei ─────
+def _laeufe(nr):
+    o = mod.CFG.lauf_ordner
+    return [f for f in (os.listdir(o) if os.path.isdir(o) else []) if f.startswith(nr + "_")]
+
+
+def _lauf(nr):
+    with open(os.path.join(mod.CFG.lauf_ordner, sorted(_laeufe(nr))[-1]), encoding="utf-8") as f:
+        return json.load(f)
+
+
+DIKTAT[0] = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
+for weg, nr, aid in (("Fenster zu", "20261215031", "n31"), ("Abbrechen", "20261215032", "n32")):
+    app = neue_app()
+    app._ergaenzung_offen_fragen = lambda *a: False
+    oeffnen(app, nr, aid, KNIE)
+    app.toggle_recording()
+    aufnehmen(app)
+    pause(app)
+    check(f"11 {weg}: nach Pause noch keine Lauf-Datei", not _laeufe(nr), _laeufe(nr))
+    app._job.zustand = "READY"     # Aufnahme steht (Pause), Fenster bzw. Auftrag wird zugemacht
+    if weg == "Fenster zu":
+        app._schliessen()
+    else:
+        app.cas_abbrechen()
+    S.pump(app, lambda: bool(_laeufe(nr)), 3)
+    d = _lauf(nr) if _laeufe(nr) else {}
+    check(f"11 {weg}: genau 1 Lauf-Datei mit STT-Rohtext (Diktat) und Befund, Maske nur_befund",
+          len(_laeufe(nr)) == 1 and SATZ in (d.get("stt_roh") or "") and d.get("maske") == "nur_befund"
+          and SATZ in (d.get("ergebnis_vorschlag") or ""), (_laeufe(nr), d))
+    app._nb_lauf_beim_schliessen()
+    S.pump(app, lambda: False, 0.3)
+    check(f"11 {weg}: zweites Schließen schreibt nichts doppelt", len(_laeufe(nr)) == 1, _laeufe(nr))
+app = neue_app()
+oeffnen(app, "20261215033", "n33", KNIE)
+check("11: neuer Fall → Diktat des vorigen Falls ist weg (nie mitprotokolliert)",
+      not getattr(app, "_nb_diktat", "") and not _laeufe("20261215033"))
+app._nb_diktat, app._nb_protokolliert = "alt", False
+oeffnen(app, "20261215034", "n34", KNIE)
+check("11: Fallwechsel leert _nb_diktat", app._nb_diktat == "")
+
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",
       all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht", "nb_druck", "nb_druck_zu")))

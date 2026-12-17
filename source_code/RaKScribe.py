@@ -4601,6 +4601,7 @@ class RaKScribeApp(ctk.CTk):
                 self._cas_kanal.antworten(self._cas, "abgebrochen", grund="fenster_zu")
         except Exception:
             log_exception("[CAS] Abbruch beim Schließen nicht gemeldet")
+        self._nb_lauf_beim_schliessen()
         try:
             if getattr(self, "_speechmike", None) is not None:
                 self._speechmike.beenden()
@@ -4994,7 +4995,7 @@ class RaKScribeApp(ctk.CTk):
             log_exception("[CAS] Nachvollzug")
             self._cas_nachvollzug = None
 
-    def _lauf_protokollieren(self, erg, stt_roh, ibl, maske=None):
+    def _lauf_protokollieren(self, erg, stt_roh, ibl, maske=None, warten=0.0):
         """v3.18.5 (Peter 12.11.2026, Nachtrag RH 99: Fenster ohne EOL zu → Vorschlag nicht nachvollziehbar): STT-Text,
         Ergebnisvorschlag, Modell und Prompt-Stand dieses Laufs als <Nr>_<Zeit>.json in den Lauf-Ordner (X:, 30 Tage) —
         im Hintergrund (Netzlaufwerk), Fehler nur als Zeile im Log, nie der Inhalt. v3.19.1 (kaiscribe-mammo-lauf-n1):
@@ -5024,7 +5025,10 @@ class RaKScribeApp(ctk.CTk):
                     log(f"[LAUF] protokolliert: {os.path.basename(pfad)}")
             except Exception as e:
                 log(f"[LAUF] nicht geschrieben ({type(e).__name__})")
-        threading.Thread(target=schreiben, daemon=True).start()
+        t = threading.Thread(target=schreiben, daemon=True)
+        t.start()
+        if warten:          # rh59-herkunft: beim Fenster-Schließen kurz warten, sonst endet der Daemon-Thread mit dem Prozess
+            t.join(warten)
 
     def _ibl_nach_lauf(self, erg):
         """UI-Thread nach jedem Befund mit offenem Auftrag: Stand der eingesetzten Werte merken (ohne Bausteine bzw.
@@ -5513,6 +5517,7 @@ class RaKScribeApp(ctk.CTk):
         Ansicht, bis die Leistungen da sind (Gerüst → Sitzung, kein Gerüst → alte Ansicht)."""
         self._nb, self._nb_warten, self._nb_alt_wunsch = None, [], False
         self._nb_lauf = False
+        self._nb_diktat, self._nb_protokolliert = "", False   # rh59-herkunft: Diktat des vorigen Falls nie mitprotokollieren
         an = self._nb_fuer(a)
         self._nb_fall_an = an
         if not an:
@@ -5775,6 +5780,7 @@ class RaKScribeApp(ctk.CTk):
             except Exception:
                 pass
             self._nb_diktat = (getattr(self, "_nb_diktat", "") + " " + text).strip()
+            self._nb_protokolliert = False
         if st is not None:
             if job.get("marke"):
                 try:
@@ -5824,16 +5830,28 @@ class RaKScribeApp(ctk.CTk):
             self.after(50, self.befund_fertig)
         self._nb_kopf_aktualisieren()
 
-    def _nb_lauf_protokoll(self):
+    def _nb_lauf_protokoll(self, warten=0.0):
         """Lauf-Datei wie nach jedem Befund (heute-schon-diktiert-Warnung, Nachvollzug) – ohne Modell."""
+        self._nb_protokolliert = True
         try:
             feld = self.result_text.get("1.0", "end-1c")
             erg = _types.SimpleNamespace(raw=getattr(self, "_nb_diktat", ""), report=feld, vorlagen=[], ibl=None)
             self._cas_nachvollzug = _cas.nachvollzug(getattr(self, "_nb_diktat", ""), "", "nur_befund (ohne Modell)",
                                                      "", "", _vorlagen_stand(), [], [], 0, app_version())
-            self._lauf_protokollieren(erg, getattr(self, "_nb_diktat", ""), None, maske="nur_befund")
+            self._lauf_protokollieren(erg, getattr(self, "_nb_diktat", ""), None, maske="nur_befund", warten=warten)
         except Exception:
             log_exception("[NURBEFUND] Lauf-Protokoll")
+
+    def _nb_lauf_beim_schliessen(self, warten=3.0):
+        """kaiscribe-rh59-punkt-senf-kopplung-n1-herkunft (17.12.2026): RH59 16.12. – Abschnitt mit Pause eingearbeitet, dann
+        Fenster zu (ohne Stopp/EOL) → keine Lauf-Datei, STT-Rohtext nicht nachlesbar. Jetzt: eingearbeitetes, noch nicht
+        protokolliertes Nur-Befund-Diktat beim Schließen/Abbrechen schreiben (Fenster zu: höchstens 3 s warten)."""
+        try:
+            if getattr(self, "_nb_diktat", "") and not getattr(self, "_nb_protokolliert", False):
+                log("[NURBEFUND] Auftrag zu ohne Stopp – Lauf-Protokoll wird geschrieben")
+                self._nb_lauf_protokoll(warten=warten)
+        except Exception:
+            log_exception("[NURBEFUND] Lauf-Protokoll beim Schließen")
 
     def _nb_vorschau(self):
         """§2 Live während des Sprechens: laufender Abschnitt als Vorschau (nicht gemerkt), nur wenn nichts offen ist."""
@@ -6378,6 +6396,7 @@ class RaKScribeApp(ctk.CTk):
             self._kurzhinweis(f"CAS-Diktat {a.nr}: erst den Praxis-Schlüssel laden, dann diktieren", 10000)
 
     def _cas_beenden(self):
+        self._nb_lauf_beim_schliessen(warten=0.0)   # rh59-herkunft: Abbrechen nach Pause (ohne Stopp) → trotzdem Lauf-Datei
         if self._nur_geruest() or self._kp_unberuehrt():   # v3.14.0 / kompakt-n1: unberührter Vorschlag gehört zum Auftrag
             self.result_text.delete("1.0", "end")
         self._maske_leeren()             # v3.15.0: die Maske gehört zum Auftrag
