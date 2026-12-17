@@ -460,7 +460,8 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
         if ns.aktiv(cas, getattr(ctx, "kuerzel", None)):
             # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono öffnet GANZ leer (kein Titel, kein Normaltext,
             # kein Ergebnis) – trotzdem ein Gerüst (leer), damit Nur-Befund/Live wie gewohnt laufen
-            return Geruest(text="", intern="", hinweise=[], titel=[], leistungen=unters, ibl=v.ibl)
+            nh = nbf_hinweise(cas) or nbf_hinweise(ctx.cas if ctx is not None else None)   # §16 „bereits befundet“
+            return Geruest(text="", intern="", hinweise=list(nh), titel=[], leistungen=unters, ibl=v.ibl)
         return None
     text, pruef = kp._pruef_heraus(v.text)
     hinweise = [re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", z).strip() for _t, _v, z in pruef]
