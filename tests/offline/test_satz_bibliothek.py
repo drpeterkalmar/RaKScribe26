@@ -46,7 +46,9 @@ for t in T:
         falsch.append((t["nr"], t["eingabe"], ist, (t["soll"], t["soll_ergebnis"])))
 check(f"S1 {len(T)} Soll-Fälle wörtlich (Beschreibung + gekoppeltes Ergebnis)", not falsch, falsch[:5])
 anwendbar = sum(1 for t in T if t["soll"])
-check(f"S2 Einträge mit ersetzbarem Original: {anwendbar}/{len(T)}", anwendbar >= len(T) - 5, anwendbar)
+n_aus = sum(1 for e in E if not e.get("aktiv", True))     # ausgeschaltete Einträge (Handdurchsicht/„Satz N falsch“)
+check(f"S2 Einträge mit ersetzbarem Original: {anwendbar}/{len(T)} (davon aus: {n_aus})", anwendbar >= len(T) - 5 - n_aus,
+      anwendbar)
 
 # ── R: Regel A in den Daten ──
 check("R1 nur Häufigkeit ≥ 10", all(e["haeufigkeit"] >= 10 for e in E), [e["nr"] for e in E if e["haeufigkeit"] < 10])

@@ -3711,6 +3711,22 @@
      "def pruefungen(text, diktat, relevant):"
     ]
    }
+  },
+  {
+   "id": "satz-bibliothek-rest-1712",
+   "titel": "Wortlaut-Liste Rest → Satz-Bibliothek: alle Zeilen ab 10 Befunden außer Mammo/DEXA, Phlebo/Schluckakt (eigene Bibliothek) und AUSSER allen Zeilen des Blatts „Kurzliste Georg“, wenn die Regeln eingehalten werden (feste Prüfung + KI-Gegenprüfung Opus: nie schärfer, keine feste Seite/Grad, keine Empfehlung, kein Widerspruch, nur gleichbedeutende Original-Schablonen; Handdurchsicht). 104 neue Einträge Nr 169–272 (5 davon nach Handdurchsicht aus), wirkt wie die 168 bisherigen (Senf-/Vorbefund-Übernahme im Nur-Befund-Weg, „Satz N falsch“).",
+   "quelle": "Georg Riegler 16.12.2026 („Werden die definierten Regeln eingehalten, integriere die Kaiscribe Wortlaute ebenso bis auf die Kurzliste Georg.“), kaiscribe-diagnose-beschreibung-n2 Stufe 4",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "tools/wortlaut/uebernahme_rest.py": [
+     "def kandidaten():",
+     "Kurzliste Georg"
+    ],
+    "satz_bibliothek.json": [
+     "Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+    ]
+   }
   }
  ]
 }

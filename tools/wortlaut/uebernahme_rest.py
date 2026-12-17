@@ -170,10 +170,29 @@ def pruefen():
     print("Einteilung Rest:", dict(collections.Counter(x["klasse"] for x in out.values())), "Kosten", ki.kosten_summe(), "$")
 
 
+_ERLAUBT = {"Seite", "Grad", "Höhe", "Wert", "Strahl"}
+_GRAD_W = re.compile(r"^(?:gering|mäßig|mässig|mittel|hochgradig|deutlich|leicht|beginnend|klein|groß)\w*$", re.I)
+
+
 def bibliothek():
+    """Zwei Durchgänge: (1) Einträge bauen, Soll je Eintrag rechnen; (2) Einträge, deren Soll die Grad-Endung verbiegt
+    („Geringer Digitus quintus varus“ → „Geringe …“), wieder weg – lieber weniger als ein falscher Satz."""
+    pfad = os.path.join(REPO, "satz_bibliothek.json")
+    tp = os.path.join(REPO, "satz_bibliothek_tests.json")
+    vorher = (open(pfad, encoding="utf-8").read(), open(tp, encoding="utf-8").read())
+    schlecht = _bibliothek(set())
+    if schlecht:
+        for p_, t_ in ((pfad, vorher[0]), (tp, vorher[1])):
+            with open(p_, "w", encoding="utf-8") as f:
+                f.write(t_)
+        _bibliothek(set(schlecht))
+
+
+def _bibliothek(weg):
     gr, vs = U.laden("gruppen.json", {}), U.laden("vorschlaege.json", {})
     ein = U.laden("einteilung_rest.json", {})
     pfad = os.path.join(REPO, "satz_bibliothek.json")
+    tp = os.path.join(REPO, "satz_bibliothek_tests.json")
     B = json.load(open(pfad, encoding="utf-8"))
     alt = {e["schluessel"]: e for e in B["eintraege"]}
     nr_frei = max(e["nr"] for e in B["eintraege"]) + 1
@@ -185,6 +204,12 @@ def bibliothek():
         g, v, x = gr[key], vs[key], ein[key]
         bes, erg = v["beschreibung"].strip(), v["ergebnis"].strip()
         erg = "" if erg.lower().startswith(U.KEIN_ERGEBNIS) else erg
+        if key in weg:
+            ohne.append((key, "Soll-Probe: Grad-Endung passt nicht zum Original – nicht übernommen"))
+            continue
+        if set(re.findall(r"<([^>]+)>", bes + erg)) - _ERLAUBT:
+            ohne.append((key, "Platzhalter ohne Wert aus dem Satz (z. B. <Datum>) – nicht übernommen"))
+            continue
         if "⟦" in bes + erg:            # maskierter Wert (Datum …) – würde als Platzhalter im Brief landen
             ohne.append((key, "maskierter Platzhalter ⟦…⟧ im Wortlaut – nicht übernommen"))
             continue
@@ -216,19 +241,24 @@ def bibliothek():
     sys.path.insert(0, os.path.join(REPO, "source_code"))
     import satz_bibliothek as SB  # noqa: PLC0415
     SB._CACHE.clear()
-    tp = os.path.join(REPO, "satz_bibliothek_tests.json")
     T = json.load(open(tp, encoding="utf-8"))
+    schlecht = []
     for t in tests:
         e = next(x for x in neu if x["nr"] == t["nr"])
         ein_ = t["eingabe"] or U._beispiel(e["beschreibung"])
         r = SB.treffer(ein_, "B", region=t["region"])
+        if r:
+            w_ein, w_soll = (ein_.split() or [""])[0], (r["text"].split() or [""])[0]
+            if _GRAD_W.match(w_ein) and _GRAD_W.match(w_soll) and w_ein.lower() != w_soll.lower():
+                schlecht.append(e["schluessel"])
         T["faelle"].append({"nr": t["nr"], "region": t["region"], "eingabe": ein_, "soll": r["text"] if r else None,
                             "soll_ergebnis": (r["ergebnis"] if r else None)})
     with open(tp, "w", encoding="utf-8") as f:
         json.dump(T, f, ensure_ascii=False, indent=1)
     U.speichern("bibliothek_rest_ohne.json", ohne)
     print(f"neu {len(neu)} Einträge (Nr {neu[0]['nr'] if neu else '-'}–{neu[-1]['nr'] if neu else '-'}), ohne Schablone {len(ohne)}; "
-          f"Regionen {collections.Counter(e['region'] for e in neu).most_common()}")
+          f"Regionen {collections.Counter(e['region'] for e in neu).most_common()}; Grad-Endung falsch {len(schlecht)}")
+    return schlecht
 
 
 if __name__ == "__main__":

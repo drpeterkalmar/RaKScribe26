@@ -3644,7 +3644,7 @@
   {
    "nr": 194,
    "schluessel": "HWS|arteria carotis|gefäßverkalkung|False",
-   "aktiv": true,
+   "aktiv": false,
    "region": "HWS",
    "struktur": "Arteria carotis",
    "befund": "Gefäßverkalkung",
@@ -3659,7 +3659,8 @@
    ],
    "muster_e": [],
    "haeufigkeit": 82,
-   "quelle": "Wortlaut-Jahresauswertung, 82 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+   "quelle": "Wortlaut-Jahresauswertung, 82 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)",
+   "aus_grund": "Handdurchsicht 17.12.2026: „linksseitige“ ginge verloren"
   },
   {
    "nr": 195,
@@ -3770,23 +3771,6 @@
   },
   {
    "nr": 201,
-   "schluessel": "Fuß|digitus quintus|varusfehlstellung|False",
-   "aktiv": true,
-   "region": "Fuß",
-   "struktur": "Digitus quintus",
-   "befund": "Varusfehlstellung",
-   "art": "patho",
-   "beschreibung": "<Grad> Digitus quintus varus.",
-   "ergebnis": "<Grad> Varusfehlstellung der Kleinzehe <Seite>.",
-   "muster_b": [
-    "<grad> digitus quintus varus"
-   ],
-   "muster_e": [],
-   "haeufigkeit": 72,
-   "quelle": "Wortlaut-Jahresauswertung, 72 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
-  },
-  {
-   "nr": 202,
    "schluessel": "Gefäß-Duplex|bulbus caroticus|arteriosklerose|False",
    "aktiv": true,
    "region": "Gefäß-Duplex",
@@ -3803,26 +3787,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 72 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 203,
-   "schluessel": "Knie|allgemein|voruntersuchungsvergleich|False",
-   "aktiv": true,
-   "region": "Knie",
-   "struktur": "allgemein",
-   "befund": "Voruntersuchungsvergleich",
-   "art": "neben",
-   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
-   "ergebnis": "",
-   "muster_b": [
-    "im vergleich zur voruntersuchung <x> befundkonstanz",
-    "im vergleich zur voruntersuchung vom <x> befundkonstanz",
-    "im vergleich zur voruntersuchung vom befundkonstanz"
-   ],
-   "muster_e": [],
-   "haeufigkeit": 69,
-   "quelle": "Wortlaut-Jahresauswertung, 69 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
-  },
-  {
-   "nr": 204,
+   "nr": 202,
    "schluessel": "Fuß|fußwurzel|os tibiale externum|False",
    "aktiv": true,
    "region": "Fuß",
@@ -3839,7 +3804,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 68 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 205,
+   "nr": 203,
    "schluessel": "Wirbelsäule gesamt|halswirbelsäule|streckfehlhaltung|False",
    "aktiv": true,
    "region": "Wirbelsäule gesamt",
@@ -3856,7 +3821,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 67 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 206,
+   "nr": 204,
    "schluessel": "Abdomen|uterus|eingeschränkte beurteilbarkeit|False",
    "aktiv": true,
    "region": "Abdomen",
@@ -3874,7 +3839,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 66 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 207,
+   "nr": 205,
    "schluessel": "Thorax|herz|herzverbreiterung|False",
    "aktiv": true,
    "region": "Thorax",
@@ -3892,7 +3857,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 60 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 208,
+   "nr": 206,
    "schluessel": "Schulter|bursa subacromialis-subdeltoidea|bursitis|False",
    "aktiv": true,
    "region": "Schulter",
@@ -3911,24 +3876,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 58 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 209,
-   "schluessel": "Wirbelsäule gesamt|knochen|osteopenie|False",
-   "aktiv": true,
-   "region": "Wirbelsäule gesamt",
-   "struktur": "Knochen",
-   "befund": "Osteopenie",
-   "art": "patho",
-   "beschreibung": "<Grad> osteopenischer Knochenaspekt.",
-   "ergebnis": "<Grad> Osteopenie.",
-   "muster_b": [
-    "<grad> osteopenischer knochenaspekt"
-   ],
-   "muster_e": [],
-   "haeufigkeit": 58,
-   "quelle": "Wortlaut-Jahresauswertung, 58 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
-  },
-  {
-   "nr": 210,
+   "nr": 207,
    "schluessel": "Abdomen|aorta abdominalis|gefäßverkalkung|False",
    "aktiv": true,
    "region": "Abdomen",
@@ -3948,7 +3896,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 57 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 211,
+   "nr": 208,
    "schluessel": "Knie|eminentia intercondylaris|randausziehung|False",
    "aktiv": true,
    "region": "Knie",
@@ -3965,7 +3913,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 56 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 212,
+   "nr": 209,
    "schluessel": "Wirbelsäule gesamt|bandscheibenfach|chondrose|False",
    "aktiv": true,
    "region": "Wirbelsäule gesamt",
@@ -3982,7 +3930,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 56 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 213,
+   "nr": 210,
    "schluessel": "Fuß|talushals|exostose|False",
    "aktiv": true,
    "region": "Fuß",
@@ -4002,7 +3950,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 55 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 214,
+   "nr": 211,
    "schluessel": "Fuß|weichteile|weichteilschwellung|False",
    "aktiv": true,
    "region": "Fuß",
@@ -4019,7 +3967,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 55 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 215,
+   "nr": 212,
    "schluessel": "Knie|menisken|chondrokalzinose|False",
    "aktiv": true,
    "region": "Knie",
@@ -4038,9 +3986,9 @@
    "quelle": "Wortlaut-Jahresauswertung, 55 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 216,
+   "nr": 213,
    "schluessel": "Abdomen|adnexen|eingeschränkte beurteilbarkeit|False",
-   "aktiv": true,
+   "aktiv": false,
    "region": "Abdomen",
    "struktur": "Adnexen",
    "befund": "Eingeschränkte Beurteilbarkeit",
@@ -4052,10 +4000,11 @@
    ],
    "muster_e": [],
    "haeufigkeit": 54,
-   "quelle": "Wortlaut-Jahresauswertung, 54 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+   "quelle": "Wortlaut-Jahresauswertung, 54 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)",
+   "aus_grund": "Handdurchsicht 17.12.2026: Grammatik („Die rechte Adnexen“)"
   },
   {
-   "nr": 217,
+   "nr": 214,
    "schluessel": "Nerven-Sono|n. medianus karpaltunnel|nervenkompression|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -4072,7 +4021,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 52 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 218,
+   "nr": 215,
    "schluessel": "Nerven-Sono|sprunggelenk|sekundäre affektion|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -4089,7 +4038,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 49 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 219,
+   "nr": 216,
    "schluessel": "Hüfte/Becken|hüftgelenk|abduktion|False",
    "aktiv": true,
    "region": "Hüfte/Becken",
@@ -4106,26 +4055,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 47 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 220,
-   "schluessel": "Fuß|allgemein|voruntersuchungsvergleich|False",
-   "aktiv": true,
-   "region": "Fuß",
-   "struktur": "allgemein",
-   "befund": "Voruntersuchungsvergleich",
-   "art": "neben",
-   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
-   "ergebnis": "",
-   "muster_b": [
-    "im vergleich zur voruntersuchung <x> befundkonstanz",
-    "im vergleich zur voruntersuchung vom <x> befundkonstanz",
-    "im vergleich zur voruntersuchung vom befundkonstanz"
-   ],
-   "muster_e": [],
-   "haeufigkeit": 46,
-   "quelle": "Wortlaut-Jahresauswertung, 46 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
-  },
-  {
-   "nr": 221,
+   "nr": 217,
    "schluessel": "Thorax|lunge|überblähung|False",
    "aktiv": true,
    "region": "Thorax",
@@ -4142,7 +4072,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 44 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 222,
+   "nr": 218,
    "schluessel": "Hand|ulna|ulna-minus-variante|False",
    "aktiv": true,
    "region": "Hand",
@@ -4159,7 +4089,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 42 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 223,
+   "nr": 219,
    "schluessel": "HWS|halswirbelsäule|rotationsfehlhaltung|False",
    "aktiv": true,
    "region": "HWS",
@@ -4176,7 +4106,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 41 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 224,
+   "nr": 220,
    "schluessel": "Schulter|supraspinatussehne|tendinopathie|False",
    "aktiv": true,
    "region": "Schulter",
@@ -4193,7 +4123,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 40 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 225,
+   "nr": 221,
    "schluessel": "Thorax|bronchien|bronchitis|False",
    "aktiv": true,
    "region": "Thorax",
@@ -4212,7 +4142,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 39 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 226,
+   "nr": 222,
    "schluessel": "Hand|ulna|ulna-plus-variante|False",
    "aktiv": true,
    "region": "Hand",
@@ -4229,7 +4159,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 38 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 227,
+   "nr": 223,
    "schluessel": "LWS|lendenwirbelsäule|lumbosakraler übergangswirbel|False",
    "aktiv": true,
    "region": "LWS",
@@ -4246,7 +4176,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 38 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 228,
+   "nr": 224,
    "schluessel": "Abdomen|niere|parapelvine nierenzyste|False",
    "aktiv": true,
    "region": "Abdomen",
@@ -4265,7 +4195,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 36 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 229,
+   "nr": 225,
    "schluessel": "BWS|rippen|rippenpaar|False",
    "aktiv": true,
    "region": "BWS",
@@ -4282,26 +4212,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 36 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 230,
-   "schluessel": "Schulter|allgemein|voruntersuchungsvergleich|False",
-   "aktiv": true,
-   "region": "Schulter",
-   "struktur": "allgemein",
-   "befund": "Voruntersuchungsvergleich",
-   "art": "neben",
-   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundänderung.",
-   "ergebnis": "",
-   "muster_b": [
-    "im vergleich zur voruntersuchung <x> befundänderung",
-    "im vergleich zur voruntersuchung vom <x> befundänderung",
-    "im vergleich zur voruntersuchung vom befundänderung"
-   ],
-   "muster_e": [],
-   "haeufigkeit": 33,
-   "quelle": "Wortlaut-Jahresauswertung, 33 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
-  },
-  {
-   "nr": 231,
+   "nr": 226,
    "schluessel": "Hand|dip- und pip-gelenke|heberden- und bouchardarthrose|False",
    "aktiv": true,
    "region": "Hand",
@@ -4319,7 +4230,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 32 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 232,
+   "nr": 227,
    "schluessel": "Hand|weichteile|weichteilschwellung|False",
    "aktiv": true,
    "region": "Hand",
@@ -4336,7 +4247,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 31 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 233,
+   "nr": 228,
    "schluessel": "Gefäß-Duplex|bulbus caroticus|plaque|False",
    "aktiv": true,
    "region": "Gefäß-Duplex",
@@ -4353,7 +4264,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 30 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 234,
+   "nr": 229,
    "schluessel": "BWS|bandscheibenfach|osteochondrose und spondylose|False",
    "aktiv": true,
    "region": "BWS",
@@ -4370,7 +4281,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 235,
+   "nr": 230,
    "schluessel": "LWS|wirbelkörper|deckplattenimpressionsfraktur|False",
    "aktiv": true,
    "region": "LWS",
@@ -4387,7 +4298,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 236,
+   "nr": 231,
    "schluessel": "Nerven-Sono|n. ulnaris|nervenkompression|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -4404,7 +4315,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 237,
+   "nr": 232,
    "schluessel": "Wirbelsäule gesamt|lendenwirbelsäule|hyperlordose|False",
    "aktiv": true,
    "region": "Wirbelsäule gesamt",
@@ -4422,7 +4333,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 29 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 238,
+   "nr": 233,
    "schluessel": "Abdomen|darm|koprostase|False",
    "aktiv": true,
    "region": "Abdomen",
@@ -4439,7 +4350,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 27 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 239,
+   "nr": 234,
    "schluessel": "BWS|wirbelsäule|skoliose und rundrücken|False",
    "aktiv": true,
    "region": "BWS",
@@ -4456,7 +4367,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 27 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 240,
+   "nr": 235,
    "schluessel": "Nerven-Sono|nerv|motilitätseinschränkung|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -4477,7 +4388,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 27 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 241,
+   "nr": 236,
    "schluessel": "Abdomen|leber|fokale minderverfettung|False",
    "aktiv": true,
    "region": "Abdomen",
@@ -4494,9 +4405,9 @@
    "quelle": "Wortlaut-Jahresauswertung, 25 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 242,
+   "nr": 237,
    "schluessel": "Ganzbein|patella|patellasporn|False",
-   "aktiv": true,
+   "aktiv": false,
    "region": "Ganzbein",
    "struktur": "Patella",
    "befund": "Patellasporn",
@@ -4509,10 +4420,11 @@
    ],
    "muster_e": [],
    "haeufigkeit": 24,
-   "quelle": "Wortlaut-Jahresauswertung, 24 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+   "quelle": "Wortlaut-Jahresauswertung, 24 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)",
+   "aus_grund": "Handdurchsicht 17.12.2026: „Beidseitiger“ ginge verloren"
   },
   {
-   "nr": 243,
+   "nr": 238,
    "schluessel": "HWS|bandscheibenfach|bandscheibenfachhöhenminderung|False",
    "aktiv": true,
    "region": "HWS",
@@ -4529,7 +4441,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 24 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 244,
+   "nr": 239,
    "schluessel": "Schädel/Gesicht|nasenseptum|septumdeviation|False",
    "aktiv": true,
    "region": "Schädel/Gesicht",
@@ -4547,7 +4459,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 24 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 245,
+   "nr": 240,
    "schluessel": "Hand|daumensattelgelenk|gelenkprothese|False",
    "aktiv": true,
    "region": "Hand",
@@ -4566,7 +4478,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 23 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 246,
+   "nr": 241,
    "schluessel": "Hüfte/Becken|hüftgelenk|hüftkopfüberdachung vermindert|False",
    "aktiv": true,
    "region": "Hüfte/Becken",
@@ -4583,26 +4495,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 23 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 247,
-   "schluessel": "Schilddrüse/Hals|allgemein|voruntersuchungsvergleich|False",
-   "aktiv": true,
-   "region": "Schilddrüse/Hals",
-   "struktur": "allgemein",
-   "befund": "Voruntersuchungsvergleich",
-   "art": "neben",
-   "beschreibung": "Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz.",
-   "ergebnis": "",
-   "muster_b": [
-    "im vergleich zur voruntersuchung vom <x> befundkonstanz",
-    "im vergleich zur voruntersuchung vom befundkonstanz",
-    "verglichen zur voruntersuchung vom <x> befundkonstanz"
-   ],
-   "muster_e": [],
-   "haeufigkeit": 21,
-   "quelle": "Wortlaut-Jahresauswertung, 21 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
-  },
-  {
-   "nr": 248,
+   "nr": 242,
    "schluessel": "Abdomen|darm|darmgasverteilung|False",
    "aktiv": true,
    "region": "Abdomen",
@@ -4619,7 +4512,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 20 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 249,
+   "nr": 243,
    "schluessel": "Ellbogen/Unterarm|olecranon|olecranonsporn|False",
    "aktiv": true,
    "region": "Ellbogen/Unterarm",
@@ -4636,7 +4529,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 20 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 250,
+   "nr": 244,
    "schluessel": "Wirbelsäule gesamt|bandscheibenfach|diskopathie|False",
    "aktiv": true,
    "region": "Wirbelsäule gesamt",
@@ -4654,7 +4547,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 19 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 251,
+   "nr": 245,
    "schluessel": "Knie|femoropatellargelenk|sulcuswinkel|False",
    "aktiv": true,
    "region": "Knie",
@@ -4671,7 +4564,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 18 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 252,
+   "nr": 246,
    "schluessel": "Knie|weichteile|stiedaschatten|False",
    "aktiv": true,
    "region": "Knie",
@@ -4689,7 +4582,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 18 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 253,
+   "nr": 247,
    "schluessel": "Schädel/Gesicht|alveolarkamm|messwert|False",
    "aktiv": true,
    "region": "Schädel/Gesicht",
@@ -4706,7 +4599,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 18 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 254,
+   "nr": 248,
    "schluessel": "Fuß|großzehengrundgelenk|hallux rigidus|False",
    "aktiv": true,
    "region": "Fuß",
@@ -4724,7 +4617,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 17 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 255,
+   "nr": 249,
    "schluessel": "Schädel/Gesicht|zähne|dentitio difficilis|False",
    "aktiv": true,
    "region": "Schädel/Gesicht",
@@ -4742,7 +4635,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 17 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 256,
+   "nr": 250,
    "schluessel": "Wirbelsäule gesamt|bandscheibenfach|bandscheibenfachverschmälerung|False",
    "aktiv": true,
    "region": "Wirbelsäule gesamt",
@@ -4759,9 +4652,9 @@
    "quelle": "Wortlaut-Jahresauswertung, 16 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 257,
+   "nr": 251,
    "schluessel": "Ellbogen/Unterarm|knochen|knochendichtemessung|False",
-   "aktiv": true,
+   "aktiv": false,
    "region": "Ellbogen/Unterarm",
    "struktur": "Knochen",
    "befund": "Knochendichtemessung",
@@ -4773,10 +4666,11 @@
    ],
    "muster_e": [],
    "haeufigkeit": 15,
-   "quelle": "Wortlaut-Jahresauswertung, 15 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+   "quelle": "Wortlaut-Jahresauswertung, 15 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)",
+   "aus_grund": "Handdurchsicht 17.12.2026: DEXA-Wortlaut (TBS) – nie automatisch"
   },
   {
-   "nr": 258,
+   "nr": 252,
    "schluessel": "Wirbelsäule gesamt|uncovertebralgelenke|arthrose|False",
    "aktiv": true,
    "region": "Wirbelsäule gesamt",
@@ -4793,7 +4687,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 15 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 259,
+   "nr": 253,
    "schluessel": "Nerven-Sono|nerv|nervenkompression|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -4810,7 +4704,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 14 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 260,
+   "nr": 254,
    "schluessel": "Thorax|zwerchfell|zwerchfellhochstand|False",
    "aktiv": true,
    "region": "Thorax",
@@ -4827,7 +4721,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 14 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 261,
+   "nr": 255,
    "schluessel": "Hand|dip-gelenke|arthrose|False",
    "aktiv": true,
    "region": "Hand",
@@ -4845,7 +4739,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 262,
+   "nr": 256,
    "schluessel": "Hüfte/Becken|becken|horizontal stehende beckenschaufeln|False",
    "aktiv": true,
    "region": "Hüfte/Becken",
@@ -4863,7 +4757,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 263,
+   "nr": 257,
    "schluessel": "Hüfte/Becken|caput-collum-übergang|cam-situation|False",
    "aktiv": true,
    "region": "Hüfte/Becken",
@@ -4880,7 +4774,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 264,
+   "nr": 258,
    "schluessel": "LWS|wirbelsäule|zustand nach spondylodese|False",
    "aktiv": true,
    "region": "LWS",
@@ -4899,7 +4793,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 13 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 265,
+   "nr": 259,
    "schluessel": "HWS|halswirbelsäule|osteochondrose, discopathie und spondylose|False",
    "aktiv": true,
    "region": "HWS",
@@ -4916,7 +4810,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 266,
+   "nr": 260,
    "schluessel": "LWS|wirbelkörper|keilwirbel|False",
    "aktiv": true,
    "region": "LWS",
@@ -4933,7 +4827,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 267,
+   "nr": 261,
    "schluessel": "Nerven-Sono|n. cutaneus femoris lateralis|anatomische variante|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -4950,7 +4844,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 268,
+   "nr": 262,
    "schluessel": "Schilddrüse/Hals|schilddrüse|atrophie|False",
    "aktiv": true,
    "region": "Schilddrüse/Hals",
@@ -4967,7 +4861,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 12 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 269,
+   "nr": 263,
    "schluessel": "Abdomen|gefäße|arteriosklerose|False",
    "aktiv": true,
    "region": "Abdomen",
@@ -4985,7 +4879,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 270,
+   "nr": 264,
    "schluessel": "Fuß|vorfuß|intermetatarsalwinkel|False",
    "aktiv": true,
    "region": "Fuß",
@@ -5003,7 +4897,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 271,
+   "nr": 265,
    "schluessel": "Hüfte/Becken|hüftgelenk|pincer- und cam-situation|False",
    "aktiv": true,
    "region": "Hüfte/Becken",
@@ -5021,7 +4915,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 272,
+   "nr": 266,
    "schluessel": "Nerven-Sono|nerv|intranervale narbenbildung|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -5038,7 +4932,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 11 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 273,
+   "nr": 267,
    "schluessel": "Fuß|gelenke|arthrose|False",
    "aktiv": true,
    "region": "Fuß",
@@ -5055,7 +4949,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 274,
+   "nr": 268,
    "schluessel": "Hüfte/Becken|leistenregion|bruchpforte|False",
    "aktiv": true,
    "region": "Hüfte/Becken",
@@ -5072,7 +4966,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 275,
+   "nr": 269,
    "schluessel": "Nerven-Sono|n. ulnaris sulcus nervi ulnaris|musculus anconaeus epitrochlearis|False",
    "aktiv": true,
    "region": "Nerven-Sono",
@@ -5089,9 +4983,9 @@
    "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 276,
+   "nr": 270,
    "schluessel": "Thorax|lunge|pulmonale stauung|False",
-   "aktiv": true,
+   "aktiv": false,
    "region": "Thorax",
    "struktur": "Lunge",
    "befund": "Pulmonale Stauung",
@@ -5103,10 +4997,11 @@
    ],
    "muster_e": [],
    "haeufigkeit": 10,
-   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
+   "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)",
+   "aus_grund": "Handdurchsicht 17.12.2026: Regel 3i „Stauung Grad I/II“ – Ergebnis-Wortlaut weicht ab"
   },
   {
-   "nr": 277,
+   "nr": 271,
    "schluessel": "Thorax|pleura|pleuroperikardiale schwielen|False",
    "aktiv": true,
    "region": "Thorax",
@@ -5123,7 +5018,7 @@
    "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   },
   {
-   "nr": 278,
+   "nr": 272,
    "schluessel": "Wirbelsäule gesamt|wirbelsäule|cobb-winkel|False",
    "aktiv": true,
    "region": "Wirbelsäule gesamt",

@@ -5702,6 +5702,46 @@
     }
    ],
    "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nIm Vergleich zur Voruntersuchung vom 12.03.2025 zunehmend. Normale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Mäßiger Gelenkerguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Im Vergleich zur Voruntersuchung vom 12.03.2025 zunehmend.\n2. Mäßiger Gelenkerguss."
+  },
+  {
+   "id": "NB-BIB-REST-1712",
+   "herkunft": "Wortlaute Rest ohne Kurzliste Georg (Georg 16.12.2026), kaiscribe-diagnose-beschreibung-n2 Stufe 4",
+   "regeln": [
+    "satz-bibliothek-rest-1712",
+    "nur-befund-unveraendert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": {
+    "datum": "2025-06-02",
+    "kurz": "knie2r",
+    "text": "Kniegelenk rechts in 2 Ebenen\n\nMeniskale Chondrokalzinose. Kleiner oberer Patellasporn. Unauffällige Weichteile.\n\nIhr Befund ist unauffällig.\nDr. Muster"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nChondrokalzinose der Menisken. Kleiner oberer Patellasporn. Unauffällige Weichteile.\n\n## Ergebnis\n1. Unveränderter Befund im Vergleich zur Voruntersuchung vom 02.06.2025.\n2. Chondrokalzinose rechts.\n3. Oberer Patellasporn rechts.",
+   "soll_standardisiert": [
+    [
+     "Meniskale Chondrokalzinose.",
+     "Chondrokalzinose der Menisken."
+    ]
+   ]
   }
  ]
 }
