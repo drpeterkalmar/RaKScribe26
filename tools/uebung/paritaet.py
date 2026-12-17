@@ -123,13 +123,14 @@ def bruecke_leistungen(db_leistungen):
     return _spiegel_modul().leistungen_bruecke(db_leistungen, streng=True)
 
 
-def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner):
+def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner, befundstand=None):
     """pipeline.Kontext wie RaKScribe._pipeline_kontext(cas=_cas_hinweis_fuer_lauf(), ibl=_ibl_fuer_lauf(), auftrag=_cas)
     – der Auftrag kommt über die Dateien der Brücke (cas_leistungen_/cas_kontext_<id>.json) und cas_auftrag.Kanal."""
     import cas_auftrag as ca  # noqa: PLC0415 – Modul der Fassung (eingesetzt)
     aid, nr = "paritaet", "20990101001"
     with open(os.path.join(ordner, f"cas_leistungen_{aid}.json"), "w", encoding="utf-8") as fh:
-        json.dump({"auftrag_id": aid, "nr": nr, "leistungen": leistungen}, fh, ensure_ascii=False)
+        json.dump({"auftrag_id": aid, "nr": nr, "leistungen": leistungen,
+                   **({"befundstand": befundstand} if befundstand is not None else {})}, fh, ensure_ascii=False)
     with open(os.path.join(ordner, f"cas_kontext_{aid}.json"), "w", encoding="utf-8") as fh:
         json.dump({"auftrag_id": aid, "nr": nr, "vorbefund": vorbefund}, fh, ensure_ascii=False)
     kanal = ca.Kanal(ordner=ordner, pid=0, version="paritaet", log=lambda *a: None)
@@ -137,6 +138,8 @@ def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner):
     a.leistungen = kanal.leistungen_lesen(a)
     a.kontext = kanal.kontext_lesen(a)
     a.ibl = list(ibl_liste or [])
+    if hasattr(ca, "ibl_aufbereiten"):                         # kaiscribe-nachbefund-n1: wie Kanal.ibl_lesen
+        a.ibl = ca.ibl_aufbereiten(a.ibl, getattr(a, "nachbefund", None))
     cas = None
     if a.leistungen:                                           # _cas_hinweis_fuer_lauf
         h = f.cv.CasHinweis(a.leistungen, f.templates)
@@ -156,7 +159,7 @@ def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner):
     return f.pl.Kontext(**felder), a
 
 
-def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=False, modell=None):
+def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=False, modell=None, befundstand=None):
     """geruest (kaiscribe-geruest-n2): Diktat-Start mit unberührtem Normal-Gerüst im Feld (EXE-Modus GERUEST) →
     danach normalgeruest.abschluss wie RaKScribe (IB-Lab-Gerüst = ibl_bausteine.geruest + anmerkung_absetzen)."""
     import befund_kette as BK  # noqa: PLC0415
@@ -171,7 +174,7 @@ def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=Fa
             offen[k] = prompt
             raise BK.Ausstehend()
         with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
-            ctx, a = ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, td)
+            ctx, a = ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, td, befundstand=befundstand)
             try:
                 erg = f.pl.befund_aus_diktat(diktat, ctx)
             except BK.Ausstehend:
@@ -259,7 +262,8 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
         g, _n = ks.fall(dict(r, leistungen=leist, ibl_liste=ibl), [kuerzel], ablage, rechner)
         text = G.maskieren(g[kuerzel], namen, geb)["text"]
     else:
-        ist = SF.exe_ist(f, {"leistungen": leist, "ibl": ibl, "kuerzel": kuerzel, "diktat": ""}) if ks.normal_an(kuerzel) \
+        ist = SF.exe_ist(f, {"leistungen": leist, "ibl": ibl, "kuerzel": kuerzel, "diktat": "",
+                             "befundstand": r.get("befundstand")}) if ks.normal_an(kuerzel) \
             else {"text": ""}
         text = G.maskieren({"text": ist["text"]}, namen, geb)["text"]
         if not ks.normal_an(kuerzel) or not text:
@@ -268,7 +272,7 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
         with f._eingesetzt():
             if "normalgeruest" in f.namen and ks.normal_an(kuerzel):
                 import normalgeruest as ng  # noqa: PLC0415
-                cas = f.cv.CasHinweis(leist, f.templates)
+                cas = f.cv.CasHinweis(f.leistungen(leist, r.get("befundstand"), kuerzel=kuerzel), f.templates)
                 if ng.aktiv(cas, f.templates):
                     unters = len(ng.untersuchungen(cas, f.templates))
     return {"ansicht": ansicht, "text": text, "unters": unters}
@@ -367,7 +371,7 @@ def tag_pruefen(basis, tag, quelle, version=None, ablage=None, rechner=None, nur
             ibl = json.loads(json.dumps(ibl, ensure_ascii=False, default=lambda o: float(o) if hasattr(o, "as_tuple") else str(o)))
             vb = h.get("vorbefund") if isinstance(h.get("vorbefund"), dict) else None
             kz = str(r.get("kuerzel") or h.get("kuerzel") or "")
-            o = ordi_befund(f, diktat, leist, ibl, vb, kz)
+            o = ordi_befund(f, diktat, leist, ibl, vb, kz, befundstand=r.get("befundstand"))
             u = runden(lambda ant: dienst.befund(tag, fid, diktat, ant, version))
         except Exception as ex:   # noqa: BLE001
             import traceback  # noqa: PLC0415

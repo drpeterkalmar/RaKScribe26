@@ -1369,6 +1369,9 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
     st.text = br.ergebnis_nummerieren(ng.ergebnis_b(intern_neu))
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung)
+    nh = ng.nbf_hinweise(cas)            # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
+    if nh:
+        st.hinweise = nh + [h for h in st.hinweise if h not in nh]
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None
     st.diktiert = _bereiche(st.text, [s.text for s in D if s.herkunft != "senf"]

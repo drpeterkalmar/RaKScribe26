@@ -12,7 +12,7 @@ Dateien (gleiche Namen/Felder wie ris-mods bruecke/auftrag.py — Änderungen im
   cas_widerruf_<id>.json      Brücke → RaKScribe: Auftrag zurückgezogen (Zeitgrenze) → Band weg
   cas_leistungen_<id>.json    v3.12.0 (Brücke 1.1.0): CAS-Leistungen des Eintrags, Sekunden NACH dem Auftrag
                               {protokoll, auftrag_id, nr, roh, leistungen:[{kurz, text, appc, modalitaet, seite,
-                              vorlage|null, ohne_vorlage, bekannt}], quelle, katalog, ms, zeit} — optional: ohne Datei
+                              vorlage|null, ohne_vorlage, bekannt}], quelle, katalog, ms, zeit, befundstand} — optional: ohne Datei
                               (ältere Brücke, Abfrage gescheitert) arbeitet RaKScribe wie bisher. Vorrang-Hinweis für die
                               Vorlagenwahl: cas_vorlagen.py.
   cas_ibl_<id>.json           v3.13.0 (Brücke 1.2.0): IB-Lab-Vorbefund-Bausteine des Eintrags, beim Start oder später,
@@ -28,6 +28,9 @@ Dateien (gleiche Namen/Felder wie ris-mods bruecke/auftrag.py — Änderungen im
                               (jedes Mammo-Kürzel) mit werte {acr, birads} der Doppelbefundung → Vorschläge der Mammo-Maske.
                               cas_leistungen kann dann je Leistung „ziffer“ (Accession = Diktatnummer + Ziffer) und
                               „accession“ tragen → exakte Zuordnung der IB-Lab-Bausteine.
+kaiscribe-nachbefund-n1 (Georg 17.12.2026, Konzept §16): cas_leistungen trägt optional „befundstand“ (Brücke prüft beim Öffnen
+in der CAS-Datenbank, welche Untersuchungen schon einen Befund haben) → nur die offenen Leistungen gehen weiter
+(leistungen_aufbereiten/nachbefund.py); „fertig“ trägt dann „nachbefund“ {befundet, offen}.
 v3.18.4 (Peter 12.11.2026, RH 38 – Fall ohne Rohtext nicht nachvollziehbar): „fertig“ trägt den Block „nachvollzug“
 {stt_roh, diktat, modell, prompt_version, prompt_quelle, vorlagen_stand, vorlagen, ibl_baustein, ibl_module,
 ibl_zeilen, kaiscribe, zeit} (nachvollzug()); die Brücke legt ihn in die Merkdatei <Nr>.rakscribe.json auf X: (bleibt in
@@ -129,6 +132,7 @@ class Auftrag:
         self.ibl = None          # v3.13.0: Bausteine aus cas_ibl_<id>.json (Liste von dicts); None = (noch) keine Datei
         self.ibl_signatur = None  # Größe + Änderungszeit der zuletzt gelesenen Datei (nur bei Änderung neu lesen)
         self.kontext = None      # v3.14.0: dict aus cas_kontext_<id>.json; None = (noch) keine Datei
+        self.nachbefund = None   # kaiscribe-nachbefund-n1: nachbefund.Stand (befundete/offene Leistungen) oder None
         # kaiscribe-georg-2011-n1 (Georg 20.11.2026, Punkt 3): von der Schreibkraft zur Befundung zurückgestellter Befund –
         # die Brücke legt ihn selbst ab (Merkdatei korrektur=True, Formatierer ersetzt den Befundteil); KaiScribe zeigt es nur
         self.zurueckgestellt = bool(d.get("zurueckgestellt"))
@@ -205,6 +209,22 @@ def heute_diktiert(ordner, nr, jetzt=time.time):
         return []
 
 
+def leistungen_aufbereiten(liste, befundstand=None, kuerzel=None):
+    """kaiscribe-nachbefund-n1 (Konzept §16, Georg 17.12.2026): Leistungen der Brücken-Datei → nur die OFFENEN Leistungen
+    (nachbefund.Offene mit .nachbefund). Die eine Stelle für EXE (Kanal), Übung und Paritäts-Gate. Ohne Feld
+    „befundstand“ (ältere Brücke) bzw. NACHBEFUND = aus: alle Leistungen, bit-gleich wie bisher."""
+    import nachbefund as nbf
+    roh = [l for l in liste or [] if isinstance(l, dict) and (l.get("kurz") or l.get("text"))]
+    return nbf.offene(roh, befundstand, kuerzel=kuerzel)   # Schalter je Kürzel (NACHBEFUND, Standard rg)
+
+
+def ibl_aufbereiten(liste, nachbefund_stand=None):
+    """kaiscribe-nachbefund-n1: IB-Lab-Bausteine schon befundeter Leistungen fallen weg (sonst brächte das IB-Lab-Gerüst
+    die befundete Untersuchung zurück). Ohne aktiven Befundstand: unverändert."""
+    import nachbefund as nbf
+    return nbf.ibl_filtern(liste, nachbefund_stand)
+
+
 def entscheidung(aktiv, hat_inhalt):
     """Was mit einem neuen Auftrag passiert, wenn schon einer offen ist (Patientensicherheit: ein Diktat für Patient A
     darf nie still bei Patient B landen). annehmen | ersetzen (alter Auftrag ohne Inhalt) | ablehnen."""
@@ -274,7 +294,12 @@ class Kanal:
         liste = d.get("leistungen")
         if not isinstance(liste, list):
             return []
-        return [l for l in liste if isinstance(l, dict) and (l.get("kurz") or l.get("text"))]
+        out = leistungen_aufbereiten(liste, d.get("befundstand"), kuerzel=a.benutzer)
+        st = getattr(out, "nachbefund", None)
+        if st is not None and st.pruefbar is not None:
+            self.log(f"[CAS] Befundstand {a.nr}: {st.protokoll()}")
+        a.nachbefund = st
+        return out
 
     def kontext_lesen(self, a):
         """v3.14.0: Kontext (Zuweiser, Info, Vorbefund) zum Auftrag a. None = (noch) nicht da, halb geschrieben oder nicht
@@ -319,7 +344,8 @@ class Kanal:
             self.log(f"[CAS] IB-Lab-Bausteine verworfen (gehören nicht zu Auftrag {a.nr})")
             return None
         liste = d.get("bausteine")
-        return [b for b in liste if isinstance(b, dict)] if isinstance(liste, list) else []
+        liste = [b for b in liste if isinstance(b, dict)] if isinstance(liste, list) else []
+        return ibl_aufbereiten(liste, getattr(a, "nachbefund", None))
 
     def ergebnis_schreiben(self, a, text, pcm_bytes=None, rate=16000, test=False, nachvollzug=None, extra=None):
         """EOL: Befund (+ Aufnahme) ablegen, DANACH „fertig“ melden — die Brücke liest nie eine halbe Datei.

@@ -29,10 +29,18 @@ from typing import List
 
 import befund_regeln as br
 import befundfeld as bf
+import nachbefund as nbf
 import cas_vorlagen as cv
 
 # ───────────────────────────── Schalter / Ausnahmen ─────────────────────────────
 AN = True                       # Phase 1 scharf (Georg 11.12.2026); config.ini GERUEST = aus schaltet die Anzeige ab
+
+
+def nbf_hinweise(cas):
+    """kaiscribe-nachbefund-n1: Hinweisleiste „<Leistung> bereits befundet am …“ / „Befundstand nicht prüfbar …“ des
+    Auftrags (aus CasHinweis.nachbefund) – [] ohne Befundstand (ältere Brücke)."""
+    st = nbf.stand_von(cas)
+    return st.hinweise() if st is not None else []
 
 
 def ist_mammo(l):
@@ -103,6 +111,9 @@ class Befehle:
     weg: List[object] = field(default_factory=list)          # CAS-Leistungen „nicht durchgeführt“
     weg_text: List[str] = field(default_factory=list)        # „Schulter“ (wie diktiert, nur Anzeige/Team)
     text: str = ""                                           # Diktat ohne die Befehle
+    # kaiscribe-nachbefund-n1: „<Region> nicht durchgeführt“ auf eine schon befundete Leistung → gesperrt (kein Storno),
+    # Hinweis „<Leistung>: bereits befundet – nicht storniert“; der Satz kommt nicht in den Befund
+    gesperrt: List[str] = field(default_factory=list)
 
     @property
     def aktiv(self):
@@ -167,6 +178,11 @@ def befehle(diktat, cas=None, templates=None):
                 b.weg.append(l)
                 b.weg_text.append(reg_text.strip())
                 continue
+            sperre = nbf.gesperrt(reg_text, cas)
+            if sperre:
+                if sperre not in b.gesperrt:
+                    b.gesperrt.append(sperre)
+                continue
         rest_text.append(mit_ende)
     b.text = "".join(rest_text).replace(_OB_PLATZ, ".").strip()
     if alles_saetze:
@@ -186,6 +202,7 @@ def cas_ohne(cas, weg):
     neu = object.__new__(cv.CasHinweis)
     neu.alle = [l for l in cas.alle if not any(l is w or (l.kurz == w.kurz and l.vorlage == w.vorlage) for w in weg)]
     neu.dexa = list(getattr(cas, "dexa", []) or [])
+    neu.nachbefund = getattr(cas, "nachbefund", None)        # kaiscribe-nachbefund-n1
     return neu
 
 
@@ -444,6 +461,8 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
     hinweise = [re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", z).strip() for _t, _v, z in pruef]
     hinweise = [h if "prüfen" in h.lower() else h + " – bitte prüfen" for h in hinweise]
     hinweise += [h for h in v.hinweise if h not in hinweise]
+    nh = nbf_hinweise(cas) or nbf_hinweise(ctx.cas if ctx is not None else None)   # kaiscribe-nachbefund-n1
+    hinweise = nh + [h for h in hinweise if h not in nh]
     intern = text.strip()
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
     text_b = ergebnis_b(intern)
@@ -664,6 +683,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             neu.append(t)
         teile = neu
         hinweise += team_zeilen(b)
+    hinweise += [h for h in b.gesperrt if h not in hinweise]   # kaiscribe-nachbefund-n1
     diktiert_saetze = []                        # (abschnitt-idx, zeilen-idx, satz)
     aktuell = None
     for a_s, e_s in br.saetze_mit_lage(b.text):

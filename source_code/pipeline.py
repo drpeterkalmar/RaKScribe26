@@ -567,10 +567,22 @@ def _pruefen(erg, ctx):
     _platzhalter(erg, ctx)
     _unklar(erg, ctx)
     _hoerfehler(erg, ctx)
+    _nachbefund(erg, ctx)
     if erg.report and not erg.fehler:
         neu = [h for h in br.pruefzeilen_2311(erg.report, erg.raw, ctx.templates) if h not in (erg.cas_hinweise or [])]
         if neu:
             erg.cas_hinweise = list(erg.cas_hinweise or []) + neu
+    return erg
+
+
+def _nachbefund(erg, ctx):
+    """kaiscribe-nachbefund-n1 (Georg 17.12.2026): Hinweisleiste des Auftrags bleibt nach dem Diktat stehen („<Leistung>
+    bereits befundet am …“, „nicht storniert“, „Befundstand nicht prüfbar …“). Ohne Befundstand: nichts."""
+    st = ng.nbf.stand_von(getattr(ctx, "cas", None))
+    zeilen = st.hinweise() if st is not None else []
+    if zeilen:
+        alt = list(erg.cas_hinweise or [])
+        erg.cas_hinweise = [h for h in zeilen if h not in alt] + alt
     return erg
 
 
@@ -696,6 +708,13 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
     befehl = ng.befehle(raw, ctx.cas, ctx.templates) if ctx.cas else None
     if befehl is not None and befehl.aktiv:
         return _befund_mit_befehl(raw, befehl, ctx)
+    if befehl is not None and getattr(befehl, "gesperrt", None):
+        # kaiscribe-nachbefund-n1: „<Region> nicht durchgeführt“ auf schon Befundetes – Satz raus, kein Storno, Hinweis
+        ctx.log(f"[BEFEHL] nicht durchgeführt gesperrt (bereits befundet): {len(befehl.gesperrt)}")
+        if not befehl.text.strip():
+            return Ergebnis(raw=raw, leer=True, befehl="gesperrt", cas_hinweise=list(befehl.gesperrt))
+        raw = befehl.text
+    gesperrt = list(getattr(befehl, "gesperrt", None) or []) if befehl is not None else []
     # v3.2: Diktat mit mehreren Regionen ("Schulter rechts … Ellbogen rechts …") → je Region ein eigener Befund
     # (eigenes Template, eigenes Ergebnis), parallel erzeugt und untereinander ausgegeben.
     segmente = br.split_regionen(raw)
@@ -703,7 +722,10 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
     if ctx.cas:  # v3.12.0: nur mit CAS-Leistungen — ohne bleibt alles wie bisher
         segmente, wahlen, cas_hinweise = cas_wahlen(segmente, ctx)
         wahlen = [None if w.art == "baustein" else w for w in wahlen]
-    return _befund_aus_teilen(raw, segmente, wahlen, cas_hinweise, ctx)
+    erg = _befund_aus_teilen(raw, segmente, wahlen, cas_hinweise, ctx)
+    if gesperrt:                                                # kaiscribe-nachbefund-n1
+        erg.cas_hinweise = [h for h in gesperrt if h not in (erg.cas_hinweise or [])] + list(erg.cas_hinweise or [])
+    return erg
 
 
 def _befund_aus_teilen(raw, segmente, wahlen, cas_hinweise, ctx):
@@ -767,7 +789,8 @@ def _befund_mit_befehl(raw, befehl, ctx):
     else:
         text = befehl.text
         if not text.strip():                                    # nur „X nicht durchgeführt“ → nichts zu befunden
-            return Ergebnis(raw=raw, leer=True, befehl=befehl.name, team=team, cas_hinweise=list(team))
+            return Ergebnis(raw=raw, leer=True, befehl=befehl.name, team=team,
+                            cas_hinweise=list(team) + list(getattr(befehl, "gesperrt", None) or []))
         segmente = br.split_regionen(text)
         segmente, wahlen, cas_hinweise = cas_wahlen(segmente, k)
         wahlen = [None if w.art == "baustein" else w for w in wahlen]
@@ -792,6 +815,8 @@ def _befund_mit_befehl(raw, befehl, ctx):
         erg.cas_hinweise = [h for h in (erg.cas_hinweise or []) if cv.NICHT_DIKTIERT_NORMAL not in h] + \
             [z for z in zeilen if z not in (erg.cas_hinweise or [])]
     erg.cas_hinweise = list(erg.cas_hinweise or []) + [t for t in team if t not in (erg.cas_hinweise or [])]
+    gesperrt = list(getattr(befehl, "gesperrt", None) or [])     # kaiscribe-nachbefund-n1
+    erg.cas_hinweise = list(erg.cas_hinweise or []) + [t for t in gesperrt if t not in (erg.cas_hinweise or [])]
     erg.teile_report = erg.report
     erg.report = ng.ergebnis_b(erg.report)
     return erg

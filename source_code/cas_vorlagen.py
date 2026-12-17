@@ -429,6 +429,9 @@ class CasHinweis:
     def __init__(self, leistungen, templates):
         self.alle = []
         self.dexa = []                       # Kürzel der DEXA-Leistungen (nur Rho-Regel, nie eine Vorlage)
+        # kaiscribe-nachbefund-n1: Befundstand der Liste (nachbefund.Offene) – befundete Leistungen stehen NICHT in
+        # self.alle; die Sprachbefehl-Sperre und die Hinweisleiste lesen sie hier (None = wie bisher)
+        self.nachbefund = getattr(leistungen, "nachbefund", None)
         for l in leistungen or []:
             d = l if isinstance(l, dict) else vars(l)
             if d.get("ohne_vorlage"):

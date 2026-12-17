@@ -5108,6 +5108,496 @@
    "browser": false,
    "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
    "soll": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Verdacht auf Fraktur im Bereich Rippe. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerdacht auf Fraktur im Bereich Rippe."
+  },
+  {
+   "id": "NBF-RH53-WS-TEILBEFUNDET",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), RH53 15.12.: HWS + Foramina fertig (kp), BWS vergessen",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hwsfo",
+     "text": "HWS Foramina schräg",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Halswirbelsäule in 2 Ebenen",
+       "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule"
+      ],
+      "datum": "2026-12-15",
+      "kuerzel": "kp",
+      "text": true,
+      "quelle": "cas"
+     }
+    ]
+   },
+   "kuerzel": "rg",
+   "soll_hinweise": [
+    "HWS 2 Ebenen bereits befundet am 15.12.2026 (kp)",
+    "HWS Foramina schräg bereits befundet am 15.12.2026 (kp)"
+   ],
+   "nicht_hinweise": [
+    "nicht prüfbar"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nRegelrechte Darstellung der BWS."
+  },
+  {
+   "id": "NBF-RH53-KP-SCHALTER-AUS",
+   "herkunft": "Georg 17.12.2026 14:00 „jeder Teil hinter Schalter, rg an / kp aus“: RH53 bei kp → wie bisher alle Leistungen, kein Hinweis",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hwsfo",
+     "text": "HWS Foramina schräg",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Halswirbelsäule in 2 Ebenen",
+       "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule"
+      ],
+      "datum": "2026-12-15",
+      "kuerzel": "kp",
+      "text": true,
+      "quelle": "cas"
+     }
+    ]
+   },
+   "kuerzel": "kp",
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.\n\n## Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung.\nHWK: Anzahl, Form, Struktur und Kontur unauffällig. Spatien intervertebralia normal weit.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.\n\n## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.",
+   "nicht_hinweise": [
+    "bereits befundet",
+    "nicht prüfbar"
+   ]
+  },
+  {
+   "id": "NBF-RH53-DIKTAT-NUR-NACHTRAG",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), RH53: Diktat BWS → EOL nur der BWS-Teil (kein HWS-Normaltext)",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hwsfo",
+     "text": "HWS Foramina schräg",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Halswirbelsäule in 2 Ebenen",
+       "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule"
+      ],
+      "datum": "2026-12-15",
+      "kuerzel": "kp",
+      "text": true,
+      "quelle": "cas"
+     }
+    ]
+   },
+   "kuerzel": "rg",
+   "diktat": "BWS: Geringe Spondylose.",
+   "soll_hinweise": [
+    "HWS 2 Ebenen bereits befundet am 15.12.2026 (kp)"
+   ],
+   "nicht_hinweise": [
+    "laut CAS, nicht diktiert"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Spondylose.\n\n## Ergebnis\nGeringe Spondylose."
+  },
+  {
+   "id": "NBF-RH75-SONO-FERTIG-ROENTGEN-OFFEN",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), RH75 17.12.: Ellbogen-Sono schon diktiert, Röntgen fehlt",
+   "leistungen": [
+    {
+     "kurz": "ellbr",
+     "text": "Ellbogengelenk in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "ellbogengelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usweich",
+     "text": "Sonographie Ellbogen rechts",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Sonographie des Ellbogengelenkes rechts"
+      ],
+      "datum": "2026-12-17",
+      "kuerzel": "rg",
+      "text": true,
+      "quelle": "cas"
+     }
+    ]
+   },
+   "kuerzel": "rg",
+   "soll_hinweise": [
+    "Ellbogen rechts (Sono) bereits befundet am 17.12.2026 (rg)"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Ellbogengelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung von distalem Humerus, Ulna und Radius. Mineralgehalt und Knochenstruktur sind regelrecht. Kompakta und Kortikalis sind nach Breite und Kontur ordnungsgemäß. Die artikulierenden Gelenkflächen sind regelrecht konfiguriert, glatt und scharf begrenzt und stehen allseits normal weit zueinander. Keine intra- oder periartikulären Verkalkungen. Unauffällige Darstellung des Weichteilmantels.\n\n## Ergebnis\nRegelrechter Befund des Ellbogens."
+  },
+  {
+   "id": "NBF-ALLES-FERTIG",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), Soll 5: alle Leistungen schon befundet → kein Gerüst",
+   "leistungen": [
+    {
+     "kurz": "ellbr",
+     "text": "Ellbogengelenk in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "ellbogengelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usweich",
+     "text": "Sonographie Ellbogen rechts",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Ellbogengelenk rechts in 2 Ebenen",
+       "Sonographie des Ellbogengelenkes rechts"
+      ],
+      "datum": "2026-12-17",
+      "kuerzel": "kp",
+      "text": true,
+      "quelle": "cas"
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "Alle Leistungen bereits befundet"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": ""
+  },
+  {
+   "id": "NBF-NICHTS-FERTIG",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), nichts befundet → Gerüst aus allen Leistungen, kein Hinweis",
+   "leistungen": [
+    {
+     "kurz": "ellbr",
+     "text": "Ellbogengelenk in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "ellbogengelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usweich",
+     "text": "Sonographie Ellbogen rechts",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": []
+   },
+   "kuerzel": "rg",
+   "nicht_hinweise": [
+    "bereits befundet",
+    "nicht prüfbar"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Ellbogengelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung von distalem Humerus, Ulna und Radius. Mineralgehalt und Knochenstruktur sind regelrecht. Kompakta und Kortikalis sind nach Breite und Kontur ordnungsgemäß. Die artikulierenden Gelenkflächen sind regelrecht konfiguriert, glatt und scharf begrenzt und stehen allseits normal weit zueinander. Keine intra- oder periartikulären Verkalkungen. Unauffällige Darstellung des Weichteilmantels.\n\n## Sonographie der Weichteile rechts\n\n## Befund\nSonomorphologisch unauffällige Verhältnisse der Weichteile im Bereich der untersuchten Region. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kein Nachweis einer soliden oder zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\n1. Regelrechter Befund des Ellbogens.\n2. Regelrechte Darstellung der Weichteile rechts."
+  },
+  {
+   "id": "NBF-ANDERER-ARZT",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), Teil von einem anderen Arzt-Kürzel befundet (SpeechMagic-Titel ohne Modalitätswort); rg öffnet, kp hat befundet",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "kuerzel": "rg",
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "HWS in 2 Ebenen:"
+      ],
+      "datum": "2026-12-09",
+      "kuerzel": "kp",
+      "text": true,
+      "quelle": "cas"
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "HWS 2 Ebenen bereits befundet am 09.12.2026 (kp)"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nRegelrechte Darstellung der BWS."
+  },
+  {
+   "id": "NBF-NICHT-DURCHGEFUEHRT-GESPERRT",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), Soll 4: „HWS nicht durchgeführt“ auf schon befundete HWS → kein Storno",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hwsfo",
+     "text": "HWS Foramina schräg",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Halswirbelsäule in 2 Ebenen",
+       "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule"
+      ],
+      "datum": "2026-12-15",
+      "kuerzel": "kp",
+      "text": true,
+      "quelle": "cas"
+     }
+    ]
+   },
+   "kuerzel": "rg",
+   "diktat": "HWS nicht durchgeführt. BWS: Geringe Spondylose.",
+   "soll_hinweise": [
+    "HWS 2 Ebenen: bereits befundet – nicht storniert"
+   ],
+   "nicht_hinweise": [
+    "Leistung bitte stornieren"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe Spondylose.\n\n## Ergebnis\nGeringe Spondylose."
+  },
+  {
+   "id": "NBF-CAS-AUSFALL",
+   "herkunft": "Georg 16./17.12.2026 Konzept §16 (kaiscribe-nachbefund-n1), Soll 6: CAS-Datenbank nicht erreichbar → volles Gerüst + Hinweis",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hwsfo",
+     "text": "HWS Foramina schräg",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "befundstand": {
+    "pruefbar": false,
+    "grund": "CAS-Datenbank nicht erreichbar"
+   },
+   "kuerzel": "rg",
+   "soll_hinweise": [
+    "Befundstand nicht prüfbar – bereits Befundetes bitte löschen"
+   ],
+   "regeln": [
+    "nachbefund-nur-offene"
+   ],
+   "georg_fall": true,
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung.\nHWK: Anzahl, Form, Struktur und Kontur unauffällig. Spatien intervertebralia normal weit.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.\n\n## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\n1. Regelrechte Darstellung der HWS.\n2. Regelrechte Darstellung der HWS.\n3. Regelrechte Darstellung der BWS."
   }
  ]
 }

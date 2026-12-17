@@ -209,12 +209,14 @@ class Dienst:
         roh = next((r for r in ((self._json_tag(tag, "roh.json") or {}).get("faelle") or [])
                     if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         kette = ((self._json_tag(tag, "kette.json") or {}).get("faelle") or {}).get(fid) or {}
-        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+        # kaiscribe-nachbefund-n1: nur die offenen Leistungen (Befundstand des Falls, wie die EXE über die Brücke)
+        leist = BK.fassung(quelle).leistungen(roh.get("leistungen"), roh.get("befundstand"),
+                                              kuerzel=str(roh.get("kuerzel") or ""))
         # kaiscribe-vorbefund-datum-mammo-n1: Vorbefund des Falls (haus.json, nur VM) → Datum der Voruntersuchung / Mammo
         haus = next((r for r in ((self._json_tag(tag, "haus.json") or {}).get("faelle") or [])
                      if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
-        erg = BK.fassung(quelle).befund(diktat, leist, kette.get("ibl") or None, antworten, vorbefund=vb,
+        erg = BK.fassung(quelle).befund(diktat, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, antworten, vorbefund=vb,
                                         kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), geruest=geruest)
         erg["fassung"] = fassung
         if erg.get("fertig"):
@@ -236,8 +238,10 @@ class Dienst:
         haus = next((r for r in ((self._json_tag(tag, "haus.json") or {}).get("faelle") or [])
                      if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
-        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
-        erg = BK.fassung(quelle).geruest_live(diktat, leist, kette.get("ibl") or None, vorbefund=vb,
+        # kaiscribe-nachbefund-n1: nur die offenen Leistungen (Befundstand des Falls, wie die EXE über die Brücke)
+        leist = BK.fassung(quelle).leistungen(roh.get("leistungen"), roh.get("befundstand"),
+                                              kuerzel=str(roh.get("kuerzel") or ""))
+        erg = BK.fassung(quelle).geruest_live(diktat, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                               kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""))
         if erg is None:
             return None
@@ -262,12 +266,14 @@ class Dienst:
         haus = next((r for r in ((self._json_tag(tag, "haus.json") or {}).get("faelle") or [])
                      if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
-        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+        # kaiscribe-nachbefund-n1: nur die offenen Leistungen (Befundstand des Falls, wie die EXE über die Brücke)
+        leist = BK.fassung(quelle).leistungen(roh.get("leistungen"), roh.get("befundstand"),
+                                              kuerzel=str(roh.get("kuerzel") or ""))
         senf = _senf_ohne_vara(roh.get("senf")) if isinstance(roh.get("senf"), dict) else None   # grundgeruest-bau-b §8
         kw = {"senf": senf} if "senf" in BK.fassung(quelle).nur_befund.__code__.co_varnames else {}
         if antworten is not None:          # diagnose-beschreibung-n1 (Fassung entscheidet, ob sie den Schritt kennt)
             kw["antworten"] = antworten
-        erg = BK.fassung(quelle).nur_befund(ereignisse, leist, kette.get("ibl") or None, vorbefund=vb,
+        erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
         if erg is None:

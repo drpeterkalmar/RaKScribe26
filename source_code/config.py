@@ -91,6 +91,10 @@ class Config:
     # kaiscribe-kompakt-ibl-auffaellig-n1 (Peter 17.12.2026, RH 34): auffälliges IB Lab = Vorschlag wie auffälliger Senf;
     # KOMPAKT_IBL_VORSCHLAG = aus → Rückweg (IB Lab nur über die Kette/Abgleich-Zeilen wie 3.35.37)
     kompakt_ibl_vorschlag: bool = True
+    # kaiscribe-nachbefund-n1 (Georg 17.12.2026, Konzept §16): Gerüst nur aus den noch nicht befundeten Leistungen (Befundstand
+    # der Brücke aus der CAS-Datenbank), Hinweis „… bereits befundet am …“. Je Kürzel (Georg 17.12. 14:00: rg an, kp aus):
+    # NACHBEFUND = rg (Standard) | kp, rg | alle | aus (→ wie bisher, alle Leistungen).
+    nachbefund: List[str] = field(default_factory=lambda: ["rg"])   # Kürzel; „alle“ = ["*"]; aus = []
     # Phase 2 (Plaza-Mitlauf, 1 Woche nur protokollieren): Pfad der Serienliste des Tages (VM-Export, nur lesen); leer = aus
     plaza_mitlauf: str = r"X:\KaiScribe\Daten\plaza"
     # kaiscribe-stt-tagesdeckel-n1 (Peter 24.11.2026): harter Tagesdeckel Google-Spracherkennung je PC in Minuten Audio
@@ -271,6 +275,9 @@ def load_config(path):
     if "KOMPAKT_IBL_VORSCHLAG" in sek:   # kaiscribe-kompakt-ibl-auffaellig-n1: an (Standard) | aus (Rückweg)
         cfg.kompakt_ibl_vorschlag = str(sek.get("KOMPAKT_IBL_VORSCHLAG", "") or "").strip().lower() not in (
             "aus", "nein", "0", "false", "off")
+    if "NACHBEFUND" in sek:              # kaiscribe-nachbefund-n1: an (Standard) | aus (Rückweg: Gerüst aus allen Leistungen)
+        roh = str(sek.get("NACHBEFUND", "") or "").strip().lower()
+        cfg.nachbefund = ["*"] if roh in ("alle", "*", "an", "ja") else _senf.kuerzel_liste(roh, standard=())
     if "GERUEST_AUS" in sek:             # kaiscribe-geruest-unauffaellig-plaza-n1: rg | alle | (leer = niemand)
         roh = str(sek.get("GERUEST_AUS", "") or "").strip().lower()
         cfg.geruest_aus = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())

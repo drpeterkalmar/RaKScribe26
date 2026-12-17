@@ -162,6 +162,23 @@ class Ks:
             self.cfg = cfg_mod.Config()
         if isinstance(self.cfg, tuple):                 # ältere Fassungen: (cfg, warnungen)
             self.cfg = self.cfg[0]
+        import cas_auftrag as ca  # noqa: PLC0415
+        self.ca = ca
+        try:     # kaiscribe-nachbefund-n1: Schalter NACHBEFUND der config.ini wie die EXE (init_runtime)
+            import nachbefund as nbf  # noqa: PLC0415
+            nbf.AN = getattr(self.cfg, "nachbefund", nbf.AN)
+        except ImportError:
+            pass
+
+    def leistungen(self, roh, kuerzel=None):
+        """kaiscribe-nachbefund-n1: Leistungen wie die EXE nach der Brücken-Datei (nur offene, .nachbefund); ältere
+        Fassungen ohne leistungen_aufbereiten: alle."""
+        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+        if hasattr(self.ca, "leistungen_aufbereiten"):
+            if "kuerzel" in self.ca.leistungen_aufbereiten.__code__.co_varnames:   # Schalter je Kürzel (rg an, kp aus)
+                return self.ca.leistungen_aufbereiten(leist, roh.get("befundstand"), kuerzel=kuerzel)
+            return self.ca.leistungen_aufbereiten(leist, roh.get("befundstand"))
+        return leist
 
     def ansicht(self, kuerzel):
         return self.kp.ansicht(kuerzel, getattr(self.cfg, "kompakt", ["kp"]))
@@ -185,7 +202,6 @@ class Ks:
 
     def fall(self, roh, kuerzel_liste, ablage, rechner):
         """roh (spiegel roh.json) → {kürzel: {ansicht, text, senf, ibl, hinweise}} (unmaskiert) + IB-Lab-Zähler."""
-        leist = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
         senf_d = senf_ohne_vara(roh.get("senf")) if isinstance(roh.get("senf"), dict) else None
         fertig = senf_d if (senf_d and str(senf_d.get("status") or "").strip().lower() == "fertig") else None
         # roh["ibl_liste"]: Bausteine schon im Brücken-Format (Soll-Fälle/Gate) – der Spiegel schreibt das Feld nie
@@ -203,13 +219,22 @@ class Ks:
         aus = {}
         for k in kuerzel_liste:
             a = self.ansicht(k)
+            # kaiscribe-nachbefund-n1: je Kürzel wie die EXE (Auftrag des Befunders) – nur offene Leistungen, IB Lab
+            # befundeter Leistungen weg (Kanal.ibl_lesen); Schalter aus / kein Befundstand → wie bisher
+            leist = self.leistungen(roh, k)
+            liste_k, bausteine_k = liste, bausteine
+            st_k = getattr(leist, "nachbefund", None)
+            if st_k is not None and st_k.aktiv and hasattr(self.ca, "ibl_aufbereiten"):
+                liste_k = self.ca.ibl_aufbereiten(liste, st_k)
+                bausteine_k = self.ibl.aus_liste(liste_k)
+            mit_inhalt_k = [b for b in bausteine_k if self.ibl.hat_inhalt(b)]
             text, senf_text, hinweise, normal = "", None, [], False
             if a == self.kp.KOMPAKT:
                 try:
-                    kw = ({"ibl_roh": [dict(x) for x in liste or []]}            # ibl-auffaellig-n1 (KOALA roh)
+                    kw = ({"ibl_roh": [dict(x) for x in liste_k or []]}          # ibl-auffaellig-n1 (KOALA roh)
                           if "ibl_roh" in self.kp.vorschlag.__code__.co_varnames else {})
-                    v = self.kp.vorschlag(leist, self.templates, senf=fertig, ctx=self.kontext(leist, bausteine),
-                                          ibl_bausteine=bausteine, **kw)
+                    v = self.kp.vorschlag(leist, self.templates, senf=fertig, ctx=self.kontext(leist, bausteine_k),
+                                          ibl_bausteine=bausteine_k, **kw)
                     text, hinweise = v.text or "", list(v.hinweise or []) + list(getattr(v, "senf_hinweise", []) or [])  # lws-becken-n1
                 except Exception as ex:   # noqa: BLE001
                     hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
@@ -217,14 +242,14 @@ class Ks:
                 g = None
                 if self.normal_an(k):      # kaiscribe-geruest-n2 = RaKScribe._normalgeruest_pruefen (vor dem IB-Lab-Gerüst)
                     try:
-                        ctx = self.kontext(leist, bausteine)     # = _ibl_fuer_lauf (IblKontext nur mit Inhalt)
-                        g = self.ng.geruest(leist, self.templates, ctx, bausteine if ctx.ibl is not None else None)
+                        ctx = self.kontext(leist, bausteine_k)   # = _ibl_fuer_lauf (IblKontext nur mit Inhalt)
+                        g = self.ng.geruest(leist, self.templates, ctx, bausteine_k if ctx.ibl is not None else None)
                     except Exception as ex:   # noqa: BLE001
                         hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
                 if g is not None:
                     text, hinweise, normal = g.text, list(g.hinweise), True
                 try:
-                    e = self.ibl.geruest(bausteine, leist, self.templates) if (mit_inhalt and g is None) else None
+                    e = self.ibl.geruest(bausteine_k, leist, self.templates) if (mit_inhalt_k and g is None) else None
                     if e is not None:
                         text = self.ibl.anmerkung_absetzen(e.report) if hasattr(self.ibl, "anmerkung_absetzen") else e.report
                 except Exception as ex:   # noqa: BLE001
@@ -234,11 +259,20 @@ class Ks:
                         _z, senf_text = self.senf.anzeige(senf_d, leist)
                     except Exception:   # noqa: BLE001
                         senf_text = None
+            nh = nbf_hinweise(leist)                    # kaiscribe-nachbefund-n1: wie RaKScribe._cas_leistungen_holen
+            hinweise = nh + [h for h in hinweise if h not in nh]
             aus[k] = {"ansicht": a, "text": ohne_vara(text), "senf": ohne_vara(senf_text) if senf_text else None,
                       "ibl": ibl_info, "hinweise": [h for h in hinweise if not VARA.search(h)]}
             if normal and text:
                 aus[k]["normal"] = True     # Normal-Gerüst: Browser holt Grau/Live-Stand per /api/live
         return aus, len(mit_inhalt)
+
+
+def nbf_hinweise(leist):
+    """kaiscribe-nachbefund-n1: Hinweisleiste des Befundstands (auch ohne Gerüst, z. B. „Alle Leistungen bereits
+    befundet“) – [] ohne Befundstand/ältere Fassung."""
+    st = getattr(leist, "nachbefund", None)
+    return list(st.hinweise()) if st is not None else []
 
 
 def maskieren(g, namen, geb):

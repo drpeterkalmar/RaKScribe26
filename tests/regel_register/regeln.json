@@ -3613,6 +3613,48 @@
     ]
    },
    "notiz": "Gate tests/offline/test_senf_ohne_wort.py (Rahmen, Sicherheitsnetz alt+neu, Fehlsperre, alle Soll-Fälle mit Senf, statische Suche). Reihenfolge beim Ausrollen: zuerst Brücken-Kontrolle (ris-mods casdb SENF_SUCHE erkennt beide Formate), dann KaiScribe."
+  },
+  {
+   "id": "nachbefund-nur-offene",
+   "titel": "Nachbefund / vergessene Leistung (Konzept §16): Beim Öffnen meldet die Brücke aus der CAS-Datenbank (nur SELECT), welche Untersuchungen des Eintrags schon einen Befund haben (Überschriften des vorhandenen Befunds + Datum + Arzt-Kürzel, auch andere Kürzel, auch SpeechMagic). Gerüst, Kompakt-Vorschlag, Nur Befund und Diktat-Kette sehen NUR die offenen Leistungen (eine Stelle: cas_auftrag.leistungen_aufbereiten, EXE ≡ Übung); IB-Lab-Bausteine und Senf-Abschnitte befundeter Untersuchungen fallen weg. Hinweisleiste (nie Befundtext): „<Leistung> bereits befundet am TT.MM.JJJJ (<Kürzel>)“. EOL schickt nur den Nachtrag, „fertig“ trägt nachbefund {befundet, offen} – die Brücke hängt an, überschreibt/dupliziert nie. „<Region> nicht durchgeführt“ auf schon Befundetes → gesperrt, „<Leistung>: bereits befundet – nicht storniert“ (kein Team-Storno). Alles befundet → „Alle Leistungen bereits befundet“, kein Gerüst („Befund kopieren“ bleibt). Befundstand nicht prüfbar (CAS aus, Zuordnung mehrdeutig) → volles Gerüst + „Befundstand nicht prüfbar – bereits Befundetes bitte löschen“. Ältere Brücke ohne Befundstand → wie bisher. Schalter je Befunder-Kürzel config.ini NACHBEFUND = rg (Standard, Georg 17.12.2026 14:00: rg an, kp aus) | kp, rg | alle | aus",
+   "quelle": "Georg 16.12.2026 (RH53 15.12.: HWS + Foramina fertig, BWS vergessen), Bau-Go Georg 17.12.2026 „Unbedingt bauen“ (RH75 17.12.: Ellbogen-Sono fertig, Röntgen offen); Konzept kaiscribe-nur-befund-KONZEPT.md §16; Brief kaiscribe-nachbefund-n1",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nachbefund.py": [
+     "HINWEIS_ALLE = \"Alle Leistungen bereits befundet\"",
+     "HINWEIS_NICHT_PRUEFBAR = \"Befundstand nicht prüfbar – bereits Befundetes bitte löschen\"",
+     "HINWEIS_GESPERRT = \"{label}: bereits befundet – nicht storniert\"",
+     "def ibl_filtern(",
+     "def abschnitte_filtern(",
+     "def gesperrt(",
+     "AN = [\"rg\"]"
+    ],
+    "source_code/cas_auftrag.py": [
+     "def leistungen_aufbereiten(",
+     "def ibl_aufbereiten(",
+     "out = leistungen_aufbereiten(liste, d.get(\"befundstand\"), kuerzel=a.benutzer)"
+    ],
+    "source_code/normalgeruest.py": [
+     "sperre = nbf.gesperrt(reg_text, cas)"
+    ],
+    "source_code/kompakt.py": [
+     "def _nachbefund(v, leistungen, ctx):"
+    ],
+    "source_code/config.py": [
+     "NACHBEFUND"
+    ],
+    "source_code/RaKScribe.py": [
+     "_nachb.AN = list(getattr(CFG, \"nachbefund\", [\"rg\"]))",
+     "extra = dict(extra or {}, nachbefund=nb)"
+    ],
+    "tools/uebung/geruest.py": [
+     "self.ca.leistungen_aufbereiten(leist, roh.get(\"befundstand\")"
+    ],
+    "tools/uebung/befund_kette.py": [
+     "ca.leistungen_aufbereiten(leist, befundstand, kuerzel=kuerzel)"
+    ]
+   }
   }
  ]
 }

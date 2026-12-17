@@ -52,7 +52,7 @@ for fa in faelle:
     kz = "kp" if (fa.get("kuerzel") or "rg") == "kp" else "rg"   # n3: kp-Fälle = Kompakt-Vorschlag mit Senf
     check(f"3 Übung-Gerüst beim Öffnen {fa['id']} ({kz}, {'Kompakt' if kz == 'kp' else 'Vollansicht'}) = Soll",
           S.norm(e[kz]["text"]) == S.norm(fa["soll"])
-          and e["rg"].get("normal") is True, e["rg"]["text"])
+          and (e["rg"].get("normal") is True or not fa["soll"].strip()), (e["rg"], fa["soll"]))   # nachbefund: alles befundet = kein Gerüst
     check(f"3 {fa['id']}: kp-Eintrag da (Kompakt wie die EXE)", e["kp"]["ansicht"] == "kompakt" and bool(e["kp"]["text"]))
 
 # 4 Paritäts-Gate „Gerüst beim Öffnen“

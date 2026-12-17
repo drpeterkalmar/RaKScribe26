@@ -1388,7 +1388,7 @@ def _vorschlag_roh(leistungen, templates, senf=None, ctx=None, ibl_bausteine=Non
             herkunft += h
     report = "\n\n".join(t for t in teile if t.strip()).strip()
     if not report:
-        return v
+        return _nachbefund(v, leistungen, ctx)
     # Zusatz-Zeilen des Abgleichs („IB Lab: …“, „Rho: …“) ohne eigenen Baustein → Prüfzeile; mit Baustein setzt die
     # IB-Lab-Kette selbst den Regel-Register-Wortlaut ein (nie doppelt)
     if st is not None:
@@ -1480,6 +1480,20 @@ def _vorschlag_roh(leistungen, templates, senf=None, ctx=None, ibl_bausteine=Non
     v.vara = any(q == "vara" for _z, q in herkunft)
     v.herkunft = herkunft
     v.teile = len(teile)
+    return _nachbefund(v, leistungen, ctx)
+
+
+def _nachbefund(v, leistungen, ctx):
+    """kaiscribe-nachbefund-n1 (Georg 17.12.2026): Abschnitte schon befundeter Untersuchungen (über Senf/IB Lab
+    hereingekommen) fallen weg; Hinweisleiste „<Leistung> bereits befundet am …“ zuerst. Ohne Befundstand: v unverändert."""
+    import nachbefund as nbf  # noqa: PLC0415
+    st = nbf.stand_von(leistungen) or nbf.stand_von(getattr(ctx, "cas", None) if ctx is not None else None)
+    if st is None:
+        return v
+    if v.text:
+        v.text = "" if st.alle_befundet else nbf.abschnitte_filtern(v.text, st)   # alles befundet: kein Gerüst
+    nh = st.hinweise()
+    v.hinweise = nh + [h for h in v.hinweise if h not in nh]
     return v
 
 

@@ -118,6 +118,27 @@ class Fassung:
     def _eingesetzt(self):
         return Fassung._eingesetzt_cm(self)
 
+    def leistungen(self, roh_leistungen, befundstand=None, kuerzel=None):
+        """kaiscribe-nachbefund-n1: Leistungen eines Falls wie die EXE sie nach der Brücken-Datei sieht – nur die offenen
+        (cas_auftrag.leistungen_aufbereiten der Fassung, mit .nachbefund). Ältere Fassungen: Liste unverändert."""
+        leist = [dict(x) for x in roh_leistungen or [] if isinstance(x, dict)]
+        with self._eingesetzt():
+            import cas_auftrag as ca  # noqa: PLC0415
+            if hasattr(ca, "leistungen_aufbereiten"):
+                return (ca.leistungen_aufbereiten(leist, befundstand, kuerzel=kuerzel)
+                        if "kuerzel" in ca.leistungen_aufbereiten.__code__.co_varnames
+                        else ca.leistungen_aufbereiten(leist, befundstand))
+        return leist
+
+    def ibl_aufbereiten(self, liste, leistungen):
+        """kaiscribe-nachbefund-n1: IB-Lab-Bausteine befundeter Leistungen weg (wie Kanal.ibl_lesen der EXE)."""
+        st = getattr(leistungen, "nachbefund", None)
+        if liste is None or st is None:
+            return liste
+        with self._eingesetzt():
+            import cas_auftrag as ca  # noqa: PLC0415
+            return ca.ibl_aufbereiten(list(liste), st) if hasattr(ca, "ibl_aufbereiten") else liste
+
     def _misheard(self, text):
         return self.mh.apply(text, self.mh_regeln) if (self.mh is not None and self.mh_regeln and text) else text
 

@@ -421,7 +421,15 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
       bk_imp <= {"__future__", "hashlib", "json", "os", "sys", "threading", "befund_regeln", "cas_vorlagen", "gemini",
                  "llm_anbieter", "pipeline", "ibl_bausteine", "misheard",
                  "befundfeld", "normalgeruest", "nur_befund",
-                 "schreibplatz"}, bk_imp)   # grundgeruest-bau-c §12: Schreibplatz der Fassung (reine Funktionen)   # knie-ganzbein-n1: Gerüst-Teile behalten wie die EXE (nur re + befund_regeln)
+                 "schreibplatz",
+                 "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
+# kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
+for _m in ("cas_auftrag.py", "nachbefund.py"):
+    _t = ast.parse((ROOT / "source_code" / _m).read_text(encoding="utf-8"))
+    _imp = {a.name.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.Import) for a in n.names} | \
+        {n.module.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.ImportFrom) and n.module}
+    check(f"SPERRE statisch: {_m} ohne Netz/Unterprozess",
+          not (_imp & {"socket", "urllib", "http", "requests", "subprocess", "ssl", "ftplib", "smtplib"}), _imp)   # grundgeruest-bau-c §12: Schreibplatz der Fassung (reine Funktionen)   # knie-ganzbein-n1: Gerüst-Teile behalten wie die EXE (nur re + befund_regeln)
 # grundgeruest-bau-a: nur_befund (Nur-Befund-Ansicht rg) = reine Funktionen ohne Netz/Unterprozess
 nbm = ast.parse((ROOT / "source_code" / "nur_befund.py").read_text(encoding="utf-8"))
 nb_imp = {a.name.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.Import) for a in n.names} | \

@@ -63,6 +63,7 @@ import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
 import nur_befund as _nbf  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Rechnung (gemeinsam mit der Übung)
 import nb_sitzung as _nbs  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ablauf der EXE (Tk-frei)
+import nachbefund as _nachb  # kaiscribe-nachbefund-n1: Gerüst nur aus den noch nicht befundeten Leistungen (Konzept §16)
 import types as _types
 import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
 
@@ -4737,6 +4738,13 @@ class RaKScribeApp(ctk.CTk):
         self._cas.leistungen = liste
         log(f"[CAS] Leistungen {self._cas.nr}: " + (", ".join(
             f"{l.get('kurz')}({'-' if l.get('ohne_vorlage') else (l.get('vorlage') or '?')})" for l in liste) or "keine"))
+        st = getattr(self._cas, "nachbefund", None)    # kaiscribe-nachbefund-n1: schon befundete Leistungen (CAS)
+        if st is not None and st.aktiv and self._cas.ibl is not None:
+            self._cas.ibl = _cas.ibl_aufbereiten(self._cas.ibl, st)   # IB Lab kam vor den Leistungen
+        if st is not None and st.hinweise():
+            self._cas_hinweise_zeigen(st.hinweise())  # Gerüst (falls eins kommt) zeigt sie wieder mit
+            if st.alle_befundet:
+                self._kurzhinweis(_nachb.HINWEIS_ALLE + " – kein Gerüst („Befund kopieren“ bleibt)", 10000)
         self._cas_band_zeigen()
         self._ibl_geruest_pruefen()             # v3.14.0: mit den Leistungen bekommt das Gerüst die richtigen Titel
         self._maske_pruefen()                   # v3.15.0: Mammographie-Leistung → Mammo-Maske
@@ -5845,6 +5853,17 @@ class RaKScribeApp(ctk.CTk):
         s.eol.vorgemerkt = False
         return False
 
+    def _eol_extra(self):
+        """Zusatz-Felder der fertig-Antwort: Nur Befund (Ziel/Notizen) + kaiscribe-nachbefund-n1 „nachbefund“ {befundet,
+        offen} – die Brücke hängt den Nachtrag an den vorhandenen Befund an (ältere Brücken übergehen die Felder)."""
+        extra = self._nb_eol_extra()
+        st = getattr(getattr(self, "_cas", None), "nachbefund", None)
+        nb = st.eol_extra() if st is not None else None
+        if nb:
+            extra = dict(extra or {}, nachbefund=nb)
+            log(f"[CAS] EOL Nachtrag: {len(nb['befundet'])} schon befundet, {len(nb['offen'])} offen")
+        return extra
+
     def _nb_eol_extra(self):
         """Ziel + Notizen für die Brücke (fertig-Antwort; ältere Brücken übergehen die Felder)."""
         s = self._nb if self._nb_aktiv() else None
@@ -6952,7 +6971,8 @@ class RaKScribeApp(ctk.CTk):
         try:
             ctx = _pipeline_kontext(self._cas_hinweis_fuer_lauf(), self._ibl_fuer_lauf())
             ctx.log = log
-            return _kp.vorschlag(a.leistungen or [], RADIOLOGY_TEMPLATES, senf=self._kp_senf_daten(), ctx=ctx,
+            return _kp.vorschlag(a.leistungen if a.leistungen is not None else [], RADIOLOGY_TEMPLATES,  # Befundstand
+                                 senf=self._kp_senf_daten(), ctx=ctx,
                                  ibl_bausteine=bausteine,
                                  senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False)),
                                  senf_vorschlag=bool(getattr(CFG, "kompakt_senf_vorschlag", True)),
@@ -7500,7 +7520,7 @@ class RaKScribeApp(ctk.CTk):
             test = self._cas_test or text == _cas.TESTBEFUND
             self._cas_kanal.ergebnis_schreiben(a, text, pcm, self.samplerate, test=test,
                                                nachvollzug=None if test else getattr(self, "_cas_nachvollzug", None),
-                                               extra=self._nb_eol_extra())   # kaiscribe-nur-befund-exe-n1: Ziel/Notizen
+                                               extra=self._eol_extra())   # kaiscribe-nur-befund-exe-n1: Ziel/Notizen
         except OSError as e:
             log_exception("[CAS] Ergebnis nicht geschrieben")
             kopiert = self.copy_formatted_report()
@@ -8333,6 +8353,7 @@ def init_runtime():
     for w in CFG.warnungen:
         print(f"[INIT] WARNUNG: {w}")
     LLM_PROVIDER, LLM_MODEL, API_KEY = CFG.llm_provider, CFG.llm_model, CFG.api_key
+    _nachb.AN = list(getattr(CFG, "nachbefund", ["rg"]))   # kaiscribe-nachbefund-n1: Kürzel (Standard rg, aus = niemand)
     print(f"[INIT] Konfiguration: LLM {LLM_PROVIDER} / {LLM_MODEL}")
     KI_GEN, KI_KORR = _ki_weiche(CFG.llm_anbieter), _ki_weiche(CFG.llm_anbieter_korrektur or CFG.llm_anbieter)
     # kaiscribe-sonnet-n2: Zähler je PC/Monat neben dem Lauf-Protokoll; Selbsttest/WAV-Modus und Tests (nicht Windows)

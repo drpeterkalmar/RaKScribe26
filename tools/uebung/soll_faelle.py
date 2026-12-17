@@ -99,6 +99,8 @@ def exe_ist(f, fall):
     vb = fall.get("vorbefund")
     kz = fall.get("kuerzel") or "rg"
     diktat = fall.get("diktat") or ""
+    if fall.get("befundstand") is not None and fall.get("art") in ("nurbefund", "live"):
+        leist = f.leistungen(leist, fall.get("befundstand"), kuerzel=kz)   # kaiscribe-nachbefund-n1: wie Dienst
     if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
         # diagnose-beschreibung-n1: Beschreibungs-Schritt an wie in EXE und Übung (Antworten von der Attrappe, ≡ Browser)
         ant = {}
@@ -131,16 +133,16 @@ def exe_ist(f, fall):
         # (kompakt.vorschlag mit Senf-Ablage, Kontext wie _pipeline_kontext, Bausteine bei IB Lab an)
         with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
             import kompakt as kp  # noqa: PLC0415
-            ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td)
+            ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td, befundstand=fall.get("befundstand"))
             bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
             senf = fall.get("senf")
             kw = {"ibl_roh": [dict(x) for x in a.ibl or []]} if "ibl_roh" in kp.vorschlag.__code__.co_varnames else {}
-            v = kp.vorschlag(list(a.leistungen or []), f.templates, senf=dict(senf) if isinstance(senf, dict) else None,
+            v = kp.vorschlag(a.leistungen if a.leistungen is not None else [], f.templates, senf=dict(senf) if isinstance(senf, dict) else None,
                              ctx=ctx, ibl_bausteine=bs, **kw)
         return {"text": v.text, "hinweise": list(v.hinweise) + list(getattr(v, "senf_hinweise", []) or [])}
     if not diktat:                                  # beim Öffnen: RaKScribe._normalgeruest_pruefen (sonst IB-Lab-Gerüst)
         with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
-            ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td)
+            ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td, befundstand=fall.get("befundstand"))
             text, hinweise = "", []
             g = None
             if "normalgeruest" in f.namen and ctx.cas is not None:
@@ -155,9 +157,12 @@ def exe_ist(f, fall):
                 e = f.ibl.geruest(bs, list(a.leistungen or []), f.templates) if any(f.ibl.hat_inhalt(b) for b in bs) else None
                 if e is not None:
                     text = f.ibl.anmerkung_absetzen(e.report)
+            st = getattr(a, "nachbefund", None)     # kaiscribe-nachbefund-n1: = RaKScribe._cas_leistungen_holen
+            nh = list(st.hinweise()) if st is not None else []
+            hinweise = nh + [h for h in hinweise if h not in nh]
         return {"text": text, "hinweise": hinweise}
     r = P.ordi_befund(f, diktat, leist, ibl, vb, kz, geruest=bool(fall.get("geruest_im_feld", True)),
-                      modell=attrappe)
+                      modell=attrappe, befundstand=fall.get("befundstand"))
     return {"text": r["report"], "hinweise": list(r["hinweise"])}
 
 
@@ -253,7 +258,8 @@ def basis_bauen(ziel, quelle=None, faelle=None, tag=SOLL_TAG):
         nr = f"{tag}{i:03d}"
         roh.append({"id": fid, "nr": nr, "kuerzel": fa.get("kuerzel") or "rg", "alter": 60, "namen": [], "geb": None,
                     "leistungen": leist, "ibl_liste": [dict(x) for x in fa.get("ibl") or []],
-                    "senf": fa.get("senf") if isinstance(fa.get("senf"), dict) else None})
+                    "senf": fa.get("senf") if isinstance(fa.get("senf"), dict) else None,
+                    **({"befundstand": fa["befundstand"]} if fa.get("befundstand") is not None else {})})
         karte = {"id": fid, "kuerzel": fa.get("kuerzel") or "rg", "zeit": f"08:{i:02d}",
                  "untersuchungen": [str(x.get("text") or "") for x in leist], "leistungen":
                  [{k: x.get(k) for k in ("kurz", "text", "modalitaet", "seite", "vorlage")} for x in leist],
