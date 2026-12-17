@@ -20,7 +20,13 @@ PFLICHT = ["kl-befund-standardsatz", "kl-ergebnis-klammer", "kl-seite-ergebnis",
            "kl-eigene-beschreibung-gewinnt", "ws-ohne-kl", "fuss-winkel-streichen", "kurze-diagnose-ergebnis",
            "schulter-reihenfolge", "nie-im-uebrigen-am-anfang", "ergebnis-nummeriert", "th-wirbel", "prozent",
            "si-gelenksarthrose", "pleuraerguss-sinus", "humeruskopfhochstand", "skoliose-achse", "erguss-normalsatz-weg",
-           "rest-unauffaellig"]
+           "rest-unauffaellig",
+           # kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026): Regelprüfung im Nur-Befund-Weg
+           "ergebnis-nie-unauffaellig-sono", "ergebnis-nie-unauffaellig-plaque", "ergebnis-nie-unauffaellig-nof",
+           "ergebnis-nie-unauffaellig-aerobilie", "beschreibung-nicht-im-ergebnis", "ordinal-kein-satzende",
+           "neue-zeile-steuerwort", "unauffaellig-kein-befundsatz", "weichteil-am-ende", "erguss-ansonsten-weichteile",
+           "verlauf-oben-und-erster-punkt", "ergebnis-zweitens", "sprachkorrektur-durch", "mtp-am-fuss", "tvt-nie-dvt",
+           "enthesiopathie-befund", "nerv-unauffaellig", "trochantaer"]
 fails = 0
 
 

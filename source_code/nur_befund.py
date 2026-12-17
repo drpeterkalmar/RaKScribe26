@@ -1365,6 +1365,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         st.beschreibungen = list(b.beschreibungen)
         st.prompts = list(b.prompts)
         st.hinweise_beschreibung = list(b.hinweise)
+    intern_neu = schreibweisen_nb(intern_neu)
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
@@ -1392,6 +1393,31 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     if lv is not None and lv.befehl in ("alles", "rest"):
         st.grau = []
     return st
+
+
+# kaiscribe-diagnose-beschreibung-n2 (Stufe 3, Regeln 3h + 3af aus dem Prompt des klassischen Wegs – im Nur-Befund-Weg
+# schreibt keine KI um): MCP (Finger) vs. MTP (Zehe) je Abschnitt; Venen „TVT“, nie „DVT“ (nur Venen-Abschnitte – DVT
+# heißt sonst Digitale Volumentomographie).
+_FUSS_TITEL = re.compile(r"fuß|fuss|zehe|vorfuß|mittelfuß|großzeh|hallux|calcaneus|sprunggelenk", re.I)
+_HAND_TITEL = re.compile(r"hand|finger|daumen|mittelhand", re.I)
+_VENEN_TITEL = re.compile(r"vene|phlebo|thrombos", re.I)
+
+
+def schreibweisen_nb(intern):
+    zeilen, titel = (intern or "").split("\n"), ""
+    for i, z in enumerate(zeilen):
+        st = z.strip()
+        if st.startswith("## ") and st[3:].strip().lower().rstrip(":") not in ("befund", "ergebnis"):
+            titel = st[3:]
+            continue
+        if _FUSS_TITEL.search(titel) and not _HAND_TITEL.search(titel):
+            z = re.sub(r"(?<![\wäöüß])MCP(?=[\s-]|$)", "MTP", z)
+        elif _HAND_TITEL.search(titel) and not _FUSS_TITEL.search(titel):
+            z = re.sub(r"(?<![\wäöüß])MTP(?=[\s-]|$)", "MCP", z)
+        if _VENEN_TITEL.search(titel):
+            z = re.sub(r"(?<![\wäöüß])DVT(?![\wäöüß])", "TVT", z)
+        zeilen[i] = z
+    return "\n".join(zeilen)
 
 
 def _norm_satz(s):

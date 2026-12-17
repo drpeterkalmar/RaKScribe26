@@ -108,6 +108,126 @@
     "ohne_vorlage": false,
     "bekannt": true
    }
+  ],
+  "NIEREN_SONO": [
+   {
+    "kurz": "nieren_sono",
+    "text": "Sonographie beider Nieren",
+    "appc": "",
+    "modalitaet": "Sono",
+    "seite": null,
+    "vorlage": "sonografie_nieren",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "BEINVENEN_R": [
+   {
+    "kurz": "beinvenen_r",
+    "text": "Farbcodierte Duplexsonographie der Beinvenen",
+    "appc": "",
+    "modalitaet": "Sono",
+    "seite": "rechts",
+    "vorlage": "sonografie_beinvenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "HALSGEF": [
+   {
+    "kurz": "halsgef",
+    "text": "Farbcodierte Duplexsonographie der Halsgefäße",
+    "appc": "",
+    "modalitaet": "Sono",
+    "seite": null,
+    "vorlage": "sonografie_halsgefaesse",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "FINGER_R": [
+   {
+    "kurz": "finger_r",
+    "text": "Finger in 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "finger_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "KNIE_L": [
+   {
+    "kurz": "knie_l",
+    "text": "Kniegelenk in 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "links",
+    "vorlage": "kniegelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "SCHULTER_L": [
+   {
+    "kurz": "schulter_l",
+    "text": "Schultergelenk in 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "links",
+    "vorlage": "schultergelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "ABDOMEN": [
+   {
+    "kurz": "abdomen",
+    "text": "Abdomen im Stand",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "abdomen_im_stand",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "SPRUNG_L": [
+   {
+    "kurz": "sprung_l",
+    "text": "Sprunggelenk in 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "links",
+    "vorlage": "sprunggelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "FUSS_L": [
+   {
+    "kurz": "fuss_l",
+    "text": "Fuß in 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "links",
+    "vorlage": "fuß_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "NERV_MED_R": [
+   {
+    "kurz": "nerv_med_r",
+    "text": "Hochauflösende Sonographie des N. medianus",
+    "appc": "",
+    "modalitaet": "Sono",
+    "seite": "rechts",
+    "vorlage": "sonografie_nerv_medianus",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
   ]
  },
  "faehigkeiten": [
@@ -403,6 +523,336 @@
     "stehen gleich hoch"
    ],
    "status": "da"
+  },
+  {
+   "id": "ergebnis-nie-unauffaellig-sono",
+   "regel": "11 + Widerspruch (Stufe 3)",
+   "untersuchung": "NIEREN_SONO",
+   "diktat": [
+    "Konkrement in der rechten Niere, 5 mm."
+   ],
+   "muss": [
+    "E:Konkrement in der rechten Niere"
+   ],
+   "nicht": [
+    "E:Unauffälliger Befund"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "ergebnis-nie-unauffaellig-plaque",
+   "regel": "11, 3y (Stufe 3)",
+   "untersuchung": "HALSGEF",
+   "diktat": [
+    "Plaque in der ACI rechts mit einer Tiefe von 2,5 mm."
+   ],
+   "muss": [
+    "E:Plaque in der ACI rechts"
+   ],
+   "nicht": [
+    "E:Unauffälliger Befund"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "ergebnis-nie-unauffaellig-nof",
+   "regel": "11, 3l (Stufe 3)",
+   "untersuchung": "KNIE_L",
+   "diktat": [
+    "Nicht ossifizierendes Fibrom im distalen Femur."
+   ],
+   "muss": [
+    "E:Nicht ossifizierendes Fibrom"
+   ],
+   "nicht": [
+    "E:Regelrechte Darstellung"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "ergebnis-nie-unauffaellig-aerobilie",
+   "regel": "11, 3m (Stufe 3)",
+   "untersuchung": "ABDOMEN",
+   "diktat": [
+    "Aerobilie."
+   ],
+   "muss": [
+    "E:Aerobilie."
+   ],
+   "nicht": [
+    "E:Regelrechte Darstellung"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "beschreibung-nicht-im-ergebnis",
+   "regel": "Georg RH59 (Ergebnis = Diagnosen)",
+   "untersuchung": "FUSS_R",
+   "diktat": [
+    "Knöchern durchbauter Gelenkspalt.",
+    "Zustand nach Arthrodese des Großzehengrundgelenks."
+   ],
+   "muss": [
+    "E:Zustand nach Arthrodese"
+   ],
+   "nicht": [
+    "E:Knöchern durchbauter"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "ordinal-kein-satzende",
+   "regel": "georg-bezeichnung-seite (Fingernummer, Text nie verlieren)",
+   "untersuchung": "FINGER_R",
+   "diktat": [
+    "Arthrose im DIP-Gelenk des 3. Fingers."
+   ],
+   "muss": [
+    "B:des 3. Fingers.",
+    "E:Arthrose im DIP-Gelenk des 3. Fingers."
+   ],
+   "nicht": [],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "neue-zeile-steuerwort",
+   "regel": "3x Steuerbefehle",
+   "untersuchung": "LWS",
+   "diktat": [
+    "Osteochondrose L4/L5 neue Zeile Diskopathie L5/S1"
+   ],
+   "muss": [
+    "E:Osteochondrose L4/L5.",
+    "E:Diskopathie L5/S1."
+   ],
+   "nicht": [
+    "neue Zeile"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "unauffaellig-kein-befundsatz",
+   "regel": "1/3ad Normalbefund als Gerüst",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Unauffällig."
+   ],
+   "muss": [
+    "E:Regelrechte Darstellung"
+   ],
+   "nicht": [
+    "B:Unauffällig."
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "weichteil-am-ende",
+   "regel": "6 Weichteil-Satz ans Textende",
+   "untersuchung": "SPRUNG_L",
+   "diktat": [
+    "Os trigonum."
+   ],
+   "muss": [
+    "B:Os trigonum. Unauffällige Weichteile."
+   ],
+   "nicht": [],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "erguss-ansonsten-weichteile",
+   "regel": "wid-erguss",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Kleiner Gelenkerguss."
+   ],
+   "muss": [
+    "B:Kleiner Gelenkerguss. Ansonsten unauffällige Weichteile."
+   ],
+   "nicht": [],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "verlauf-oben-und-erster-punkt",
+   "regel": "9, georg-verlauf-zuerst",
+   "untersuchung": "SCHULTER_L",
+   "diktat": [
+    "Geringe Omarthrose.",
+    "Unverändert zur Voruntersuchung vom 12.03.2025."
+   ],
+   "muss": [
+    "B0:Unverändert zur Voruntersuchung",
+    "E1:Unverändert zur Voruntersuchung"
+   ],
+   "nicht": [],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "ergebnis-zweitens",
+   "regel": "georg-ergebnis-einfuegen",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Geringe Gonarthrose.",
+    "Kleiner Gelenkerguss.",
+    "Zweitens Chondrokalzinose."
+   ],
+   "muss": [
+    "E:2. Chondrokalzinose."
+   ],
+   "nicht": [
+    "Zweitens"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "sprachkorrektur-durch",
+   "regel": "nur-befund-sprachkorrektur",
+   "untersuchung": "KNIE_R",
+   "diktat": [
+    "Kleiner Gelenkerguss.",
+    "Korrigiere klein durch mäßig."
+   ],
+   "muss": [
+    "E:Mäßiger Gelenkerguss."
+   ],
+   "nicht": [
+    "Korrigiere"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "mtp-am-fuss",
+   "regel": "3h MCP (Finger) vs. MTP (Zehe)",
+   "untersuchung": "FUSS_L",
+   "diktat": [
+    "Arthrose im MCP-1-Gelenk."
+   ],
+   "muss": [
+    "MTP-1"
+   ],
+   "nicht": [
+    "MCP"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "tvt-nie-dvt",
+   "regel": "3af Venen TVT, nie DVT",
+   "untersuchung": "BEINVENEN_R",
+   "diktat": [
+    "DVT der Vena poplitea rechts."
+   ],
+   "muss": [
+    "E:TVT der Vena poplitea"
+   ],
+   "nicht": [
+    "DVT"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "enthesiopathie-befund",
+   "regel": "georg-enthesiopathie",
+   "untersuchung": "KNIE_L",
+   "diktat": [
+    "Geringe Enthesiopathie am Tibiakopf."
+   ],
+   "muss": [
+    "B:Geringe kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Tibiakopf.",
+    "E:Geringe Enthesiopathie am Tibiakopf"
+   ],
+   "nicht": [],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "nerv-unauffaellig",
+   "regel": "georg-nerv-unauffaellig",
+   "untersuchung": "NERV_MED_R",
+   "diktat": [
+    "Unauffälliger Befund."
+   ],
+   "muss": [
+    "E:Unauffälliger Befund am N. medianus rechts."
+   ],
+   "nicht": [
+    "B:Kein Nachweis von Muskel-Faszikulationen. Unauffälliger Befund."
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "trochantaer",
+   "regel": "ursula-schreibweisen",
+   "untersuchung": "BECKEN",
+   "diktat": [
+    "Fibroostose trochantere rechts."
+   ],
+   "muss": [
+    "trochantäre"
+   ],
+   "nicht": [
+    "trochantere"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "fraktur-dislokation-ein-punkt",
+   "regel": "georg-zusammengehoerig (Georg bestätigen)",
+   "untersuchung": "SPRUNG_L",
+   "diktat": [
+    "Fraktur der distalen Fibula.",
+    "Geringe Dislokation des distalen Fragments."
+   ],
+   "muss": [
+    "E:Fraktur der distalen Fibula mit"
+   ],
+   "nicht": [],
+   "status": "offen",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "tvt-normalsatz-weg",
+   "regel": "Widerspruch Venen (Thrombose-Normalsatz)",
+   "untersuchung": "BEINVENEN_R",
+   "diktat": [
+    "TVT der Vena poplitea rechts."
+   ],
+   "muss": [],
+   "nicht": [
+    "ohne Hinweis auf Thrombose"
+   ],
+   "status": "offen",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+  },
+  {
+   "id": "csa-patho-ergebnis",
+   "regel": "3ac + 11 (Nerv verdickt mit CSA)",
+   "untersuchung": "NERV_MED_R",
+   "diktat": [
+    "Der N. medianus im Karpaltunnel verdickt mit einer CSA von 14 mm²."
+   ],
+   "muss": [],
+   "nicht": [
+    "E:Unauffälliger Befund"
+   ],
+   "status": "offen",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
   }
  ]
 }
