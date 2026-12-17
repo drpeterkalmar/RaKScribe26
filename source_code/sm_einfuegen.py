@@ -118,6 +118,14 @@ Senf als Befund übernimmt): vierter Beleg-Weg, nur wenn der Text ohne KaiScribe
 Senf-/IB-Lab-Zeilen der Sitzung (keine Titel/Floskeln/Abgleich-Bausteine) zu ≥ FOLGE_EIGEN_ANTEIL wörtlich im neuen Fenster
 (zusammen ≥ FOLGE_MIN_ZEICHEN), oder ≥ 1 davon + ganzer Text ≥ FOLGE_GANZ_ANTEIL in Reihenfolge. Diagnose zusätzlich „eigene
 Zeilen alt N / davon in neu M“.
+birads-vorbelegen-sm-n1 (Peter 17.12.2026: „ACR und BI-RADS aus dem Mammabefund ins CAS-BI-RADS-Fenster – spart gute
+28.000 Mausklicks im Jahr“): Nach SpeechMagic öffnet CAS das BI-RADS-Fenster („Mammo First“) direkt nach dem Diktat; die .srd
+entsteht erst, wenn die Kette zugeht (Median 9 min NACH dem Ok). Den Text kennt in dem Moment nur das SpeechMagic-Fenster –
+und damit dieser Wächter. Beim Schließen einer Sitzung mit Nummer (_ende) legt er den letzten gelesenen Text samt eigener
+Zeilen ab (%LOCALAPPDATA%\\RaKScribe\\speechmagic\\sm_text\\<Nr>.json, lokal, 2 Tage) und startet – nur bei Mammo-Bezug im
+Text – losgelöst „pythonw <X:>\\…\\ris-mods\\bruecke\\birads_vorbelegen.py --sm <json>“ (BIRADS_SKRIPT). Alles Weitere
+(Schalter birads_vorbelegen.txt je Kürzel, Auswertung, Knöpfe) macht die Brücke; fehlt Python oder das Skript → nichts.
+Nie blockierend (eigener Thread), jeder Fehler nur ins Log. Kein Text ins Log.
 Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
 test_sm_waechter_haenger.py (Teil 6: Frist, Herzschlag, Übergabe), test_sm_nummer_nachtrag.py (#699),
 test_sm_fortsetzung.py (sm-diktatnummer-unklar-n2), test_sm_fortsetzung_n3.py, test_sm_fortsetzung_n4.py
@@ -136,6 +144,13 @@ import senf_anzeige as _senf
 import umzug as _umzug
 
 SM_STANDARD = ("kp",)
+# birads-vorbelegen-sm-n1: Text-Ablage beim Schließen + Start der BI-RADS-Vorbelegung der Brücke (ris-mods)
+SM_TEXT_ORDNER = "sm_text"
+SM_TEXT_TAGE = 2
+BIRADS_PYTHON = ("C:\\" + _umzug.NAME + "\\Py\\python\\pythonw.exe",       # Quellbetrieb der Brücke (quellstart)
+                 "C:\\" + _umzug.ALT + "-Py\\python\\pythonw.exe")      # bis 2.5.26
+BIRADS_SKRIPT = r"X:\KaiScribe\Py\diktat\ris-mods\bruecke\birads_vorbelegen.py"
+BIRADS_MAMMO = re.compile(r"mamm|bi[\s-]?rads|\bacr\b", re.I)
 EXE_NAME = "casspeechmagic.exe"
 MARKE = "[SENF"            # Sicherheitsnetz: jede noch stehende Marke (auch angefangene) zählt
 MARKE_KURZ = "[SENF]"      # Nachtrag Peter 21.11. 21:13: nur diese kurze Marke vor dem befundtauglichen Text
@@ -1331,8 +1346,11 @@ class Waechter:
 
     def __init__(self, api, cfg, merker, log=print, warnen=None, jetzt=time.time, lese_senf=_senf.lesen,
                  lese_ibl=ibl_bausteine_lesen, existiert=os.path.exists, ausloeser=None, entfernen=os.remove,
-                 frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None, pegel_lesen=None, fehler_protokoll=None):
+                 frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None, pegel_lesen=None, fehler_protokoll=None,
+                 sm_text=None):
         self.api, self.cfg, self.merker, self.log = api, cfg, merker, log
+        # birads-vorbelegen-sm-n1: sm_text(nr, kürzel, text, eigene) beim Schließen einer Sitzung mit Nummer (None = aus)
+        self.sm_text = sm_text
         self.warnen = warnen or (lambda nr, text: None)
         self.jetzt, self.lese_senf, self.lese_ibl, self.existiert = jetzt, lese_senf, lese_ibl, existiert
         self.sitzungen = {}            # hwnd → Sitzung | None (ignoriert)
@@ -1989,6 +2007,12 @@ class Waechter:
             self._zuruecknehmen(s, s.kontrolle[2], s.kontrolle[3])
             self.log(f"[SM] {s.nr}: Diktat zu vor der Kontrolle, eingefügte Zeilen fehlten – beim nächsten Öffnen erneut")
         s.kontrolle = None
+        if self.sm_text is not None:
+            # birads-vorbelegen-sm-n1: letzter gelesener Text → Ablage + BI-RADS-Vorbelegung der Brücke (nie blockierend)
+            try:
+                self.sm_text(s.nr, s.benutzer, s.text, sorted(s.eigene))
+            except Exception as ex:
+                self.log(f"[SM] {s.nr}: Text-Ablage für BI-RADS: Fehler {type(ex).__name__}")
         # sm-diktatnummer-unklar-n2: Kandidat für eine Fortsetzung im neuen Fenster (gleicher Prozess, Text-Beleg)
         e = {"s": s, "t": self.jetzt(), "hwnd": hwnd, "pid": s.pid, "titel": s.titel, "text": s.text,
              "warnung": None, "senf_offen": False, "kette_t": self.jetzt()}
@@ -3643,6 +3667,76 @@ def kind_umgebung(umgebung):
 
 def waechter_befehl(exe, nachfolger=False):
     return [exe, WAECHTER_ARG] + ([NACHFOLGER_ARG] if nachfolger else [])
+
+
+def sm_text_ablegen(ordner, nr, kuerzel, text, eigene=(), jetzt=time.time):
+    """birads-vorbelegen-sm-n1: {nr, kuerzel, zeit, text, eigene} nach <ordner>\\<Nr>.json (atomar) → Pfad."""
+    os.makedirs(ordner, exist_ok=True)
+    pfad = os.path.join(ordner, f"{nr}.json")
+    tmp = f"{pfad}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"nr": str(nr), "kuerzel": str(kuerzel or "").lower(), "zeit": jetzt(), "text": str(text or ""),
+                   "eigene": list(eigene or ())}, f, ensure_ascii=False)
+    os.replace(tmp, pfad)
+    return pfad
+
+
+def sm_text_aufraeumen(ordner, tage=SM_TEXT_TAGE, jetzt=time.time):
+    n = 0
+    try:
+        namen = os.listdir(ordner)
+    except OSError:
+        return 0
+    for name in namen:
+        p = os.path.join(ordner, name)
+        try:
+            if jetzt() - os.path.getmtime(p) > tage * 86400:
+                os.remove(p)
+                n += 1
+        except OSError:
+            pass
+    return n
+
+
+def birads_haken(lokal, log=print, python=BIRADS_PYTHON, skript=BIRADS_SKRIPT, existiert=os.path.exists, popen=None,
+                 umgebung=None, synchron=False, jetzt=time.time):
+    """birads-vorbelegen-sm-n1: → sm_text(nr, kürzel, text, eigene) für den Waechter. Nur Texte mit Mammo-Bezug; schreibt
+    die Ablage lokal (<lokal>\\sm_text) und startet im eigenen Thread (X: kann hängen) losgelöst
+    „pythonw birads_vorbelegen.py --sm <json>“. Fehlt Python oder das Skript (Brücke nicht da) → nur eine Log-Zeile."""
+    ordner = os.path.join(lokal, SM_TEXT_ORDNER)
+
+    def haken(nr, kuerzel, text, eigene=()):
+        if not nr or not BIRADS_MAMMO.search(str(text or "")):
+            return None
+        pfad = sm_text_ablegen(ordner, nr, kuerzel, text, eigene, jetzt=jetzt)
+
+        def start():
+            try:
+                py = next((p for p in python if existiert(p)), None)
+                sk = _umzug.x_pfad(skript)
+                if not py or not existiert(sk):
+                    log(f"[SM] {nr}: Text für BI-RADS abgelegt – Vorbelegung nicht gestartet "
+                        f"({'kein pythonw' if not py else 'Brücken-Skript fehlt'})")
+                    return
+                import subprocess
+                flags = 0
+                for n in ("DETACHED_PROCESS", "CREATE_NEW_PROCESS_GROUP", "CREATE_NO_WINDOW"):
+                    flags |= getattr(subprocess, n, 0)
+                (popen or subprocess.Popen)([py, sk, "--sm", pfad], creationflags=flags, close_fds=True,
+                                            cwd=os.path.dirname(sk) or None,
+                                            env=kind_umgebung(os.environ if umgebung is None else umgebung),
+                                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                            stderr=subprocess.DEVNULL)
+                log(f"[SM] {nr}: Text für BI-RADS abgelegt, Vorbelegung gestartet")
+                sm_text_aufraeumen(ordner, jetzt=jetzt)
+            except Exception as ex:
+                log(f"[SM] {nr}: BI-RADS-Vorbelegung nicht startbar ({type(ex).__name__})")
+        if synchron:
+            start()
+        else:
+            threading.Thread(target=start, daemon=True, name="birads-sm").start()
+        return pfad
+    return haken
 
 
 def waechter_starten(exe, nachfolger=False, popen=None, umgebung=None):

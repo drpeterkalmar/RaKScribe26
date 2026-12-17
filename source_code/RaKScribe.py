@@ -4636,7 +4636,8 @@ class RaKScribeApp(ctk.CTk):
             merker = _sme.Merker(lokal, _sme.MERKER_X_STANDARD)
             w = _sme.Waechter(api, CFG, merker, log=log, warnen=lambda nr, text: self._sm_warnungen.append((nr, text)),
                               ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI),
-                              fehler_protokoll=_sm_fehler_protokoll(_lz.kennung()))
+                              fehler_protokoll=_sm_fehler_protokoll(_lz.kennung()),
+                              sm_text=_sme.birads_haken(lokal, log=log))   # birads-vorbelegen-sm-n1
             self._sm_thread = _sme.Thread(w, log=log).start()
             _sme.Herzschlag(self._sm_thread, neustart=None, log=log).start()   # sm-waechter-haenger-n1: nur Log
             self._sm_waechter = w
@@ -8491,7 +8492,8 @@ def sm_waechter_main(nachfolger=False):
                       ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI),
                       neustart=neustart if exe else None, uebergabe=uebergabe,
                       pegel_lesen=lambda: _cfg.pegel_still_lesen(CONFIG_FILE_PATH),   # sm-pause-pegel-rg-n1: alle 30 s
-                      fehler_protokoll=_sm_fehler_protokoll(wer))     # sm-runtimeerror-rg-n1: Traceback je PC
+                      fehler_protokoll=_sm_fehler_protokoll(wer),     # sm-runtimeerror-rg-n1: Traceback je PC
+                      sm_text=_sme.birads_haken(lokal, log=log))   # birads-vorbelegen-sm-n1: BI-RADS-Fenster nach SM
     zustand["w"] = w
     t = _sme.Thread(w, log=log).start()
     _sme.Herzschlag(t, neustart=neustart if exe else None, log=log).start()
