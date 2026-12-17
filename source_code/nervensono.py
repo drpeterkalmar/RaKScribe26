@@ -114,6 +114,7 @@ OHNE_VORLAGE = [
 ]
 _DIAGNOSE_WORT = re.compile(r"syndrom|meralgi|\bkts\b|\bcts\b|\bsus\b|\btos\b|wartenberg|piriformis|guyon|"
                             r"tarsal|karpal|carpal|kubital|cubital|supinator|outlet|morton", re.I)
+_DIAGNOSE_NAME = re.compile(r"syndrom|meralgi|\b(?:kts|cts|sus|tos)\b", re.I)   # Diagnose (nicht Ortsangabe)
 _NERV_RE = [(i, name, v, re.compile(m, re.I)) for i, name, v, m in NERVEN]
 _OHNE_RE = [(i, name, None, re.compile(m, re.I)) for i, name, m in OHNE_VORLAGE]
 # „Nervus <Wort>“/„N. <Wort>“ – irgendein Nerv (unbekannt, wenn keines der Muster oben passt)
@@ -731,7 +732,7 @@ def _erg_ohne_csa(satz):
     return t if t.endswith(".") else t + "."
 
 
-def _mit_seite(z, seite, a=None):
+def _mit_seite(z, seite, a=None, einzeln=False):
     """Ergebnis-Punkt ohne Seite im Abschnitt einer Seite → Seite ans Ende („Karpaltunnelsyndrom.“ → „… rechts.“); nennt
     der Punkt weder Nerv noch Diagnose („Im Sulcus deutlich aufgetrieben.“) → Nerv + Seite davor („N. ulnaris rechts im
     Sulcus deutlich aufgetrieben.“)."""
@@ -743,10 +744,12 @@ def _mit_seite(z, seite, a=None):
         return f"{a.nerv.name}{(' ' + seite) if seite else ''} {t[0].lower() + t[1:]}"
     if seite_finden(t) or not seite:
         return z
+    if einzeln and nerv_finden(t) is not None and not _DIAGNOSE_NAME.search(t):   # ein Abschnitt, Seite steht im Titel, Punkt nennt den Nerv selbst
+        return z                                 # („Der N. medianus im Karpaltunnel verdickt.“ – Parität csa-patho-ergebnis)
     return t.rstrip(". ") + " " + seite + "."
 
 
-def _ergebnis_fertig(intern_teil, a, rest_unauffaellig, hinweise, templates):
+def _ergebnis_fertig(intern_teil, a, rest_unauffaellig, hinweise, templates, einzeln=False):
     """Sentinel weg: kein diktierter Befund → „Unauffälliger Befund am N. …“ (nur wenn diktiert) bzw. kein Ergebnis +
     Prüfzeile."""
     if "## Ergebnis" in intern_teil:
@@ -755,7 +758,7 @@ def _ergebnis_fertig(intern_teil, a, rest_unauffaellig, hinweise, templates):
         intern_teil = kopf_t + "## Ergebnis" + erg_t
     if "## Ergebnis" in intern_teil:
         kopf_t, erg_t = intern_teil.split("## Ergebnis", 1)
-        erg_t = "\n".join(_mit_seite(z, a.seite, a) if z.strip() and z.strip() != _SENTINEL else z
+        erg_t = "\n".join(_mit_seite(z, a.seite, a, einzeln) if z.strip() and z.strip() != _SENTINEL else z
                           for z in erg_t.split("\n"))
         intern_teil = kopf_t + "## Ergebnis" + erg_t
     if _SENTINEL not in intern_teil:
@@ -799,7 +802,7 @@ def stand(intern, diktat, templates, cas=None):
                 st.hinweise.append(NERV_UNKLAR.format(satz=(a.saetze[0] if a.saetze else "Blockade")[:80]))
             continue
         teil, dikt = _abschnitt_intern(a, templates)
-        teil = _ergebnis_fertig(teil, a, p.rest_unauffaellig, st.hinweise, templates)
+        teil = _ergebnis_fertig(teil, a, p.rest_unauffaellig, st.hinweise, templates, len(p.abschnitte) == 1)
         teile.append(teil)
         st.diktiert += dikt
         if not a.seite and a.nerv is not None and a.nerv.id not in ("plexus_cervicalis", "pudendus", "iliohypogastricus"):
@@ -862,7 +865,7 @@ def segment_text(a):
     return text
 
 
-def teil_angleichen(teil, a, rest_unauffaellig, templates):
+def teil_angleichen(teil, a, rest_unauffaellig, templates, einzeln=False):
     """KI-Teil eines Nerv-Abschnitts → Titel laut Plan, Ergebnis nur aus dem Diktat (wie stand()). → (teil, hinweise)."""
     import befund_regeln as br   # noqa: PLC0415
     hinweise = []
@@ -883,7 +886,7 @@ def teil_angleichen(teil, a, rest_unauffaellig, templates):
                   and not (p.lower().startswith("unauffälliger befund am") and a.nerv and a.nerv.name.lower() in p.lower())]
         if not punkte:            # KI ließ nur „Unauffälliger Befund.“ stehen → die diktierten Befund-Sätze
             punkte = [_erg_ohne_csa(x) for x in a.saetze if patho(x)]
-        punkte = [_mit_seite(p, a.seite if a.seite in ("rechts", "links") else "", a) for p in punkte]
+        punkte = [_mit_seite(p, a.seite if a.seite in ("rechts", "links") else "", a, einzeln) for p in punkte]
     elif a.unauffaellig or rest_unauffaellig:
         punkte = [UNAUFFAELLIG.format(name=_name_ergebnis(a), seite=(" " + a.seite) if a.seite else "")]
     else:

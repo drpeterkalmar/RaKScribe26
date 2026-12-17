@@ -775,7 +775,8 @@ def _befund_nerven(raw, ctx):
         return _ohne_ki(raw, e, segmente, hinweise, [w.vorlage for _a, _s, w in jobs if w is not None], ctx)
     for i, (a, seg, w) in enumerate(jobs):
         if a.art == "nerv":
-            teile[i], h = ns.teil_angleichen(teile[i], a, plan.rest_unauffaellig, ctx.templates)
+            teile[i], h = ns.teil_angleichen(teile[i], a, plan.rest_unauffaellig, ctx.templates,
+                                                  len(plan.abschnitte) == 1)
         elif a.art == "blockade":
             teile[i], h = ns.blockade_teil(a, ctx.templates)
         else:
