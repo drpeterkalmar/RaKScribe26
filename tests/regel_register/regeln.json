@@ -2690,7 +2690,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/normalgeruest.py": [
-     "def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):",
+     "def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=False):",
      "def graue_stellen(text, saetze_menge):",
      "def ist_mammo(l):"
     ]
@@ -3821,6 +3821,61 @@
     ]
    },
    "notiz": "Soll-Fälle NB-N3-*; Übungslauf tools/uebung/selbst_ueben.py (Bericht BERICHT-KAISCRIBE-DIAGNOSE-BESCHREIBUNG-N3.md)"
+  },
+  {
+   "id": "nb-mammo-geruest",
+   "titel": "Mammo/Mamma-Sono im Nur-Befund-Gerüst (Schalter nur_befund_regeln.json mammo_geruest: rg an, kp aus; nur mit Nur-Befund-Ansicht – sonst alte Ansicht/Mammo-Maske, kp Kompakt-Mammo 3.35.27 unverändert): EIN Abschnitt für alle Mammo-/Mamma-Sono-Leistungen, Titel Langform aus CAS; mit Mammographie: unauffälliger Vorbefund (BI-RADS 1/2, Brief = Doppelbefundung nach der Zweitlesung) WÖRTLICH bis „ACR … BIRADS …“ (altes Vergleichsdatum → Datum des Vorbefunds, Sonographie-Absatz nur mit heutiger Sono, nie Empfehlung/Kontrollsatz/Gruß/Befunder/Sprachzeilen), erste Befundzeile rot „⚠ Prüfen: Vorbefund vom … übernommen – bitte prüfen“; keiner/BI-RADS ≥ 3/0/unklar/Brief ≠ Doppelbefundung/auffälliger Vorschlag/Vara ≥ 76 → nur rote Zeile „⚠ Prüfen: kein Vorbefund übernommen (Grund) – Befund bitte diktieren“ (nie Normalbefund mit BI-RADS 1); Mamma-Sono allein (keine Zweitlesung): Normaltext wie jede Sono. Mammo-Maske öffnet dann nicht. EXE ≡ Übung.",
+   "quelle": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 (Mammo/Mamma-Sono im Nur-Befund-Gerüst, Reihenfolge Sono-Test → Mammo → Mamma-Sono), Mammo-Fakten wie Kompakt-Mammo 3.35.27 und VM senf_vorbefund 1.0.4; Georg 11.12.2026 („Bei der Mamma kannst du dann den Vorbefund übernehmen und jene Teile ändern die diktiert wurden“); Brief kaiscribe-besprochenes-bauen-n2",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "notiz": "Soll-Fälle NB-MAMMO-* / NB-MAMMASONO-ALLEIN; Übung: geruest.Ks.mammo_an + haus.json-Vorbefund, VM-Paritäts-Gate oeffnen_soll mit Vorbefund",
+   "pruefwort": {
+    "source_code/voruntersuchung.py": [
+     "GERUEST_VB_PRUEF = \"⚠ Prüfen: Vorbefund vom {d} übernommen – bitte prüfen\"",
+     "GERUEST_KEIN_VB = \"⚠ Prüfen: kein Vorbefund übernommen{grund} – Befund bitte diktieren\"",
+     "VARA_SCHWELLE = 76",
+     "def senf_sperre(senf):",
+     "def mammo_geruest(vb, leistungen, templates, definition=None):"
+    ],
+    "source_code/normalgeruest.py": [
+     "def mammo_an(kuerzel):",
+     "def mammo_abschnitt(mammo_l, templates, vorbefund=None, leistungen=None):",
+     "return _mammo_geruest(leistungen, templates, cas, ctx, ibl_bausteine, weg)"
+    ],
+    "source_code/nur_befund.py": [
+     "intern = mammo_sperre_anwenden(intern, senf)"
+    ],
+    "source_code/RaKScribe.py": [
+     "mammo = bool(getattr(self, \"_nb_fall_an\", False)) and _ng.mammo_an(getattr(a, \"benutzer\", \"\"))"
+    ],
+    "nur_befund_regeln.json": [
+     "\"mammo_geruest\": {"
+    ]
+   }
+  },
+  {
+   "id": "nb-mammo-diktat",
+   "titel": "Diktat im Mammo-Abschnitt (Nur-Befund, ohne KI): ACR/BI-RADS diktiert → Wert im Ergebnis („ACR: B“/„BIRADS: 2“ ohne Punkt, nie nummeriert); „unverändert“ → Vorbefund bleibt (nichts doppelt); sonst Feld finden (Überschrift im Satz, sonst Tast-/Sono-/Mammo-Wörter, sonst Mammographie), widersprechenden Satz ersetzen bzw. anhängen, fehlendes Feld mit Hausform-Überschrift in Feld-Reihenfolge; Ergebnis: „Ergebnis: …“ gilt allein, BI-RADS anders als im Vorbefund → Vorbefund-Ergebnis weg (Diktat gilt), sonst Vorbefund-Ergebnis + je neuem Befund ein Punkt; rote Zeilen im Abschnitt: BI-RADS ≥ 3/0 diktiert („übernommene Teile des Vorbefunds bitte prüfen“), neuer Befund ohne BI-RADS, BI-RADS fehlt, Ergebnis fehlt; die Zeile „kein Vorbefund …“ fällt nach dem ersten Befundsatz weg. Diagnose→Beschreibung (KI) nie im Mammo-Abschnitt.",
+   "quelle": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 (Mammo/Mamma-Sono im Nur-Befund-Gerüst, Reihenfolge Sono-Test → Mammo → Mamma-Sono), Mammo-Fakten wie Kompakt-Mammo 3.35.27 und VM senf_vorbefund 1.0.4; Georg 11.12.2026 („Bei der Mamma kannst du dann den Vorbefund übernehmen und jene Teile ändern die diktiert wurden“); Brief kaiscribe-besprochenes-bauen-n2",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/voruntersuchung.py": [
+     "def mammo_live(abschnitt, saetze, leistungen=None, definition=None):",
+     "MAMMO_PRUEF_HOCH = \"⚠ Prüfen: BI-RADS {b} diktiert – übernommene Teile des Vorbefunds bitte prüfen\"",
+     "MAMMO_PRUEF_BIRADS_VB = \"⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\""
+    ],
+    "source_code/nur_befund.py": [
+     "neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get(\"leistungen\"))",
+     "# §14: Mammo hat ihre eigene Regel – Diagnose→Beschreibung (Grundregeln, KI) nie im Mammo-Abschnitt"
+    ],
+    "source_code/befund_regeln.py": [
+     "_WERT_ZEILE = re.compile(r\"^(?:ACR|BI-?RADS)\\s*:\\s*\\S{1,6}$\", re.I)   # Sync: befundRegeln.ts WERT_ZEILE"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "const WERT_ZEILE = /^(?:ACR|BI-?RADS)\\s*:\\s*\\S{1,6}$/i; // Sync: befund_regeln.py _WERT_ZEILE"
+    ]
+   }
   }
  ]
 }

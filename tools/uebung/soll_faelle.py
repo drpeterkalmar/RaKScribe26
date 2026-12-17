@@ -147,9 +147,14 @@ def exe_ist(f, fall):
             g = None
             if "normalgeruest" in f.namen and ctx.cas is not None:
                 import normalgeruest as ng  # noqa: PLC0415
-                if ng.aktiv(ctx.cas, f.templates):
+                kw = {}
+                if hasattr(ng, "mammo_an") and ng.mammo_an(kz):   # §14 = RaKScribe._normalgeruest_pruefen (_nb_fall_an)
+                    import nur_befund as nbm  # noqa: PLC0415
+                    if nbm.aktiv(kz, fall.get("nur_befund_schalter")):
+                        kw = {"mammo": True}
+                if ng.aktiv(ctx.cas, f.templates, **kw):
                     bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
-                    g = ng.geruest(list(a.leistungen or []), f.templates, ctx, bs if ctx.ibl is not None else None)
+                    g = ng.geruest(list(a.leistungen or []), f.templates, ctx, bs if ctx.ibl is not None else None, **kw)
             if g is not None:
                 text, hinweise = g.text, list(g.hinweise)
             elif a.ibl and f.ibl is not None:

@@ -236,18 +236,21 @@ class Fassung:
 
 
     # ── kaiscribe-geruest-n2: Normal-Gerüst (Fassungen ab 3.35.12) – dieselben Funktionen wie die EXE ──
-    def _normal(self, leistungen, ibl_liste=None, vorbefund=None, kuerzel=""):
+    def _normal(self, leistungen, ibl_liste=None, vorbefund=None, kuerzel="", nur_befund=False):
         """(normalgeruest, Geruest, IB-Lab-Gerüsttext) wie RaKScribe._normalgeruest_pruefen/_ibl_geruest_fuer_abschluss,
-        None ohne Normal-Gerüst (alte Fassung, Mammo, keine Untersuchung)."""
+        None ohne Normal-Gerüst (alte Fassung, Mammo, keine Untersuchung). nur_befund=True (Nur-Befund-Ansicht des
+        Kürzels): Mammo-Auftrag mit Gerüst, wenn die Fassung es kann und der Schalter mammo_geruest das Kürzel nennt (§14)."""
         if "normalgeruest" not in self.namen or not leistungen:
             return None
         with self._eingesetzt():
             import normalgeruest as ng  # noqa: PLC0415
             ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel)
-            if ctx.cas is None or not ng.aktiv(ctx.cas, self.templates):
+            mammo = bool(nur_befund and hasattr(ng, "mammo_an") and ng.mammo_an(kuerzel))
+            kw = {"mammo": True} if mammo else {}
+            if ctx.cas is None or not ng.aktiv(ctx.cas, self.templates, **kw):
                 return None
             bausteine = self.ibl.aus_liste([dict(x) for x in ibl_liste]) if (ibl_liste and self.ibl is not None) else []
-            g = ng.geruest(list(leistungen), self.templates, ctx, bausteine if ctx.ibl is not None else None)
+            g = ng.geruest(list(leistungen), self.templates, ctx, bausteine if ctx.ibl is not None else None, **kw)
             if g is None:
                 return None
             ibl_text = ""
@@ -286,7 +289,7 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
     → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
     if "nur_befund" not in self.namen:
         return None
-    n = self._normal(leistungen, ibl_liste, vorbefund, kuerzel)
+    n = self._normal(leistungen, ibl_liste, vorbefund, kuerzel, nur_befund=True)
     with self._eingesetzt():
         import nur_befund as nb  # noqa: PLC0415
         ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None

@@ -74,9 +74,62 @@ def untersuchungen(cas, templates):
     return out
 
 
-def aktiv(cas, templates):
-    """Gerüst/Befehle gelten: CAS-Auftrag mit mindestens einer Untersuchung, keine Mammo."""
-    return AN and cas is not None and not mammo_auftrag(cas) and bool(untersuchungen(cas, templates))
+def aktiv(cas, templates, mammo=False):
+    """Gerüst/Befehle gelten: CAS-Auftrag mit mindestens einer Untersuchung, keine Mammo. mammo=True (§14, nur die
+    Nur-Befund-Ansicht eines Arztes mit Schalter mammo_geruest, siehe mammo_an): Mammo-Aufträge bekommen ein Gerüst."""
+    if not AN or cas is None:
+        return False
+    if mammo_auftrag(cas):
+        return bool(mammo) and bool(mammo_leistungen(cas, templates))
+    return bool(untersuchungen(cas, templates))
+
+
+# ── §14 Mammo / Mamma-Sono im Nur-Befund-Gerüst (kaiscribe-besprochenes-bauen-n2, Georg 17.12.2026 Bau-Go) ──
+def mammo_an(kuerzel):
+    """Mammo-Gerüst für dieses Kürzel? nur_befund_regeln.json → mammo_geruest.kuerzel (rg an, kp aus – kp behält die
+    Kompakt-Mammo 3.35.27). Gilt nur zusammen mit der Nur-Befund-Ansicht (Aufrufer prüft sie)."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        import nur_befund as _nb   # noqa: PLC0415 (nur_befund importiert dieses Modul)
+        liste = (_nb.regeln().get("mammo_geruest") or {}).get("kuerzel") or []
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: aus
+        return False
+    return k in [str(x).strip().lower() for x in liste]
+
+
+def mammo_leistungen(cas, templates):
+    """Mammo-/Mamma-Sono-Leistungen des Auftrags mit Vorlage, CAS-Reihenfolge, je Vorlage+Seite einmal."""
+    out, gesehen = [], set()
+    for l in getattr(cas, "alle", []) or []:
+        if not ist_mammo(l) or not l.vorlage or l.vorlage not in (templates or {}):
+            continue
+        key = (l.vorlage, l.seite or "")
+        if key not in gesehen:
+            gesehen.add(key)
+            out.append(l)
+    return out
+
+
+def mammo_abschnitt(mammo_l, templates, vorbefund=None, leistungen=None):
+    """EIN Abschnitt für alle Mammo-/Mamma-Sono-Leistungen (wie Kompakt-Mammo 3.35.27): Titel in Langform aus den
+    CAS-Leistungen. Mit Mammographie: Vorbefund wörtlich bis ACR/BI-RADS + rote Prüfzeile bzw. nur die rote Zeile „kein
+    Vorbefund übernommen – Befund bitte diktieren“ (voruntersuchung.mammo_geruest). Mamma-Sono allein (keine
+    Zweitlesung): Titel + Normaltext der Vorlage wie jede Sono. → (intern-Text, Hinweise)."""
+    import kompakt as kp           # noqa: PLC0415
+    import voruntersuchung as vu   # noqa: PLC0415
+    titel = kp.mammo_titel(mammo_l, templates)
+    if not any((l.vorlage or "").startswith("mammographie") for l in mammo_l):
+        t = (templates or {}).get(mammo_l[0].vorlage) or {}
+        body = "\n".join((t.get("body") or "").split("\n")[1:]).strip()
+        erg = (t.get("ergebnis") or "").strip()
+        return (f"## {titel}\n\n## Befund\n{body}" + (f"\n\n## Ergebnis\n{erg}" if erg else "")), []
+    befund, erg, _ok, _grund = vu.mammo_geruest(vorbefund, list(leistungen or []), templates)
+    text = f"## {titel}\n\n## Befund\n" + "\n".join(befund)
+    if erg:
+        text += "\n\n## Ergebnis\n" + "\n".join(erg)
+    return text, []                # die rote Zeile steht im Befund (wie Kompakt-Mammo), nicht doppelt in der Leiste
 
 
 # ───────────────────────────── Sprachbefehle ─────────────────────────────
@@ -280,6 +333,9 @@ def ist_b(report):
     return len(titel) >= 2 and len(erg) == 1 and erg[0] > titel[-1]
 
 
+_WERT_ZEILE = re.compile(r"^(?:ACR|BI-?RADS)\s*:", re.I)
+
+
 def ergebnis_b(report):
     """Georg 11.12.2026 „b.“: EIN Ergebnis am Schluss, nummeriert je Untersuchung (in Befund-Reihenfolge); die
     Abschnitte behalten Titel + Befund. Schlussanmerkungen („Anmerkung: …“, LAMA/HIPPO) bleiben unter den Punkten.
@@ -291,7 +347,7 @@ def ergebnis_b(report):
     unters = [b for b in bl if b["titel"] and b["titel"] != br.RHO_TITEL]
     if len(unters) < 2:
         return report
-    punkte, anmerkungen, weg = [], [], set()
+    punkte, anmerkungen, weg, werte = [], [], set(), []
     rho = next((b for b in bl if b["titel"] == br.RHO_TITEL), None)
     for b in bl:
         if b is rho or not b["ergebnis"]:
@@ -309,6 +365,8 @@ def ergebnis_b(report):
                 anmerkungen.append(s)
             elif s.startswith("⚠"):
                 anmerkungen.append(s)
+            elif _WERT_ZEILE.match(s):         # §14 Mammo (Kombi): „ACR: B“/„BIRADS: 2“ unter die Punkte, nie nummeriert
+                werte.append(s)
             elif z[:1] in (" ", "\t") and punkte:
                 punkte[-1] += " " + s          # eingerückte Fortsetzung
             else:
@@ -322,7 +380,7 @@ def ergebnis_b(report):
         vorne.pop()
     # Leerzeilen-Reste zwischen den Teilen (vorher „…\n\n## Ergebnis …\n\n\n## Titel“) auf das übliche Maß
     text = re.sub(r"\n{4,}", "\n\n\n", "\n".join(vorne))
-    erg = br.ergebnis_nummerieren("## Ergebnis\n" + "\n".join(punkte))
+    erg = br.ergebnis_nummerieren("## Ergebnis\n" + "\n".join(punkte + werte))
     if anmerkungen:
         erg += "\n\n" + "\n".join(anmerkungen)
     out = text + "\n\n## Ergebnis\n" + erg.split("\n", 1)[1]
@@ -438,14 +496,17 @@ class Geruest:
     ibl: object = None                # ibl_bausteine.Einsatz (behandelt/eingesetzt) – EXE: Stand der IB-Lab-Werte
 
 
-def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
+def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=False):
     """Befund beim Öffnen (Phase 1, Quelle CAS-Leistung): je Untersuchung Langform-Titel + Normaltext + IB Lab. Ohne
-    Modell. Mammo-Auftrag → None. ctx = pipeline.Kontext (cas/ibl/vorbefund); er wird nicht verändert."""
+    Modell. Mammo-Auftrag → None (mammo=True, §14 Nur-Befund: EIN Mammo-Abschnitt, mammo_abschnitt). ctx =
+    pipeline.Kontext (cas/ibl/vorbefund); er wird nicht verändert."""
     import kompakt as kp   # noqa: PLC0415 (kompakt importiert pipeline)
     templates = templates or {}
     cas = _cas(leistungen, templates)
-    if not aktiv(cas, templates):
+    if not aktiv(cas, templates, mammo=mammo):
         return None
+    if mammo and mammo_auftrag(cas):
+        return _mammo_geruest(leistungen, templates, cas, ctx, ibl_bausteine, weg)
     unters = [l for l in untersuchungen(cas, templates) if l not in weg]
     if not unters:
         return None
@@ -479,6 +540,44 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
         # (Phlebographie beider Beine: je Seite) → nummeriert wie nach dem Diktat („Alles unauffällig“), Regel phlebo-vorlage-cas
         text_b = br.ergebnis_nummerieren(intern)
     return Geruest(text=text_b, intern=intern, hinweise=hinweise, titel=titel, leistungen=unters, ibl=v.ibl)
+
+
+def _mammo_geruest(leistungen, templates, cas, ctx, ibl_bausteine, weg):
+    """§14: Mammo-Auftrag im Nur-Befund-Gerüst – Mammo-Abschnitt an der CAS-Stelle der ersten Mammo-Leistung, übrige
+    Untersuchungen (selten, z. B. Mammo + Thorax) wie immer über geruest()."""
+    mammo_l = [l for l in mammo_leistungen(cas, templates) if l not in weg]
+    if not mammo_l:
+        return None
+    vb = getattr(ctx, "vorbefund", None) if ctx is not None else None
+    roh = list(getattr(ctx, "leistungen", None) or []) if ctx is not None else []
+    if not roh and not isinstance(leistungen, cv.CasHinweis):
+        roh = [d if isinstance(d, dict) else vars(d) for d in leistungen or []]
+    m_text, m_hin = mammo_abschnitt(mammo_l, templates, vb, roh)
+    andere = [l for l in untersuchungen(cas, templates) if l not in weg]
+    g = None
+    if andere and not isinstance(leistungen, cv.CasHinweis):
+        mk_kurz = {str(l.kurz or "") for l in mammo_l}
+        ohne = [d for d in leistungen or []
+                if str((d if isinstance(d, dict) else vars(d)).get("kurz") or "") not in mk_kurz]
+        k2 = dataclasses.replace(ctx) if ctx is not None else None
+        if k2 is not None:
+            k2.cas = cas_ohne(k2.cas, mammo_l)
+        g = geruest(ohne, templates, k2, ibl_bausteine, weg)
+    teile = [m_text]
+    hinweise = list(m_hin)
+    titel_andere, ibl = [], None
+    if g is not None and g.intern.strip():
+        pos = {id(l): i for i, l in enumerate(getattr(cas, "alle", []) or [])}
+        vor = pos.get(id(mammo_l[0]), 0) <= min(pos.get(id(l), 0) for l in andere)
+        teile = [m_text, g.intern] if vor else [g.intern, m_text]
+        hinweise += [h for h in g.hinweise if h not in hinweise]
+        titel_andere, ibl = list(g.titel), g.ibl
+    nh = nbf_hinweise(cas) or nbf_hinweise(ctx.cas if ctx is not None else None)   # §16 „bereits befundet“
+    hinweise = nh + [h for h in hinweise if h not in nh]
+    intern = "\n\n\n".join(t.strip() for t in teile if t.strip())
+    titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
+    return Geruest(text=ergebnis_b(intern), intern=intern, hinweise=hinweise, titel=titel or titel_andere,
+                   leistungen=mammo_l + andere, ibl=ibl)
 
 
 def ibl_teile_aus_normal(ibl_geruest, normal_intern):

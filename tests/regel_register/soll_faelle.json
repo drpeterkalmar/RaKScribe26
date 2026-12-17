@@ -6441,6 +6441,511 @@
    "nicht_hinweise": [
     "Nerv nicht erkannt"
    ]
+  },
+  {
+   "id": "NB-MAMMO-OEFFNEN",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27)",
+   "regeln": [
+    "nb-mammo-geruest"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2"
+  },
+  {
+   "id": "NB-MAMMO-NUR-MAMMOGRAPHIE",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); ohne Mamma-Sono heute: Sonographie-Absatz des Vorbefunds fällt weg (wie VM senf_vorbefund)",
+   "regeln": [
+    "nb-mammo-geruest"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\n## Ergebnis\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2"
+  },
+  {
+   "id": "NB-MAMMO-DIKTAT-SONO",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); Übung RH1 09.12. nachgestellt: neue Zyste in der Sonographie, BI-RADS 2 diktiert",
+   "regeln": [
+    "nb-mammo-geruest",
+    "nb-mammo-diktat"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie rechts bei 10 Uhr neue einfache Zyste 6 mm. BI-RADS 2."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen. Rechts bei 10 Uhr neue einfache Zyste 6 mm.\n\n## Ergebnis\n1. Mastopathie mit insuspekten Verkalkungen.\n2. Rechts bei 10 Uhr neue einfache Zyste 6 mm.\nACR: B\nBIRADS: 2"
+  },
+  {
+   "id": "NB-MAMMO-BIRADS4",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); BI-RADS ≥ 3 diktiert: Diktat gilt, Vorbefund-Ergebnis weg, rote Zeile",
+   "regeln": [
+    "nb-mammo-diktat"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mammographie: Neuer unscharf begrenzter Herdbefund links oben außen 9 mm. BI-RADS 4."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\n⚠ Prüfen: BI-RADS 4 diktiert – übernommene Teile des Vorbefunds bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig. Neuer unscharf begrenzter Herdbefund links oben außen 9 mm.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nNeuer unscharf begrenzter Herdbefund links oben außen 9 mm.\nACR: B\nBIRADS: 4"
+  },
+  {
+   "id": "NB-MAMMO-NEU-OHNE-BIRADS",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); neuer Befund ohne BI-RADS: Wert bleibt aus dem Vorbefund, aber rot",
+   "regeln": [
+    "nb-mammo-diktat"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Links bei 2 Uhr neue Zyste 4 mm."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen. Links bei 2 Uhr neue Zyste 4 mm.\n\n## Ergebnis\n1. Mastopathie mit insuspekten Verkalkungen.\n2. Links bei 2 Uhr neue Zyste 4 mm.\nACR: B\nBIRADS: 2"
+  },
+  {
+   "id": "NB-MAMMO-UNVERAENDERT",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); „Unverändert zur Voruntersuchung“: Vorbefund steht schon da, nichts doppelt",
+   "regeln": [
+    "nb-mammo-diktat"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2"
+  },
+  {
+   "id": "NB-MAMMO-ERGEBNIS-DIKTIERT",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); „Ergebnis: …“ + ACR/BI-RADS diktiert gelten allein",
+   "regeln": [
+    "nb-mammo-diktat"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ergebnis: Unauffälliger Befund beidseits. ACR C. BI-RADS 1."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nUnauffälliger Befund beidseits.\nACR: C\nBIRADS: 1"
+  },
+  {
+   "id": "NB-MAMMO-VB-BIRADS3",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); Vorbefund BI-RADS 3 → keine Übernahme, nie Normalbefund",
+   "regeln": [
+    "nb-mammo-geruest"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "3"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 3\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (Vorbefund vom 05.12.2024 mit BI-RADS 3) – Befund bitte diktieren"
+  },
+  {
+   "id": "NB-MAMMO-OHNE-VB-DIKTAT",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); ohne Vorbefund: Diktat in die Felder (Hausform-Überschriften), rote Zeile weg, Ergebnis fehlt → rot",
+   "regeln": [
+    "nb-mammo-geruest",
+    "nb-mammo-diktat"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Inspektion und Palpation unauffällig. Mammographie: Involutiver Drüsenkörper ohne suspekte Herde. Sonographie: Keine suspekten Läsionen. ACR B. BI-RADS 1."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Ergebnis nicht diktiert – bitte ergänzen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Involutiver Drüsenkörper ohne suspekte Herde.\n\nSonographie: Keine suspekten Läsionen.\n\n## Ergebnis\nACR: B\nBIRADS: 1"
+  },
+  {
+   "id": "NB-MAMMO-SENF-AUFFAELLIG",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); auffälliger Vorschlag (Senf der VM) sperrt die Übernahme",
+   "regeln": [
+    "nb-mammo-geruest"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "senf": {
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 1 · Mammo · auffällig"
+    ],
+    "eintraege": []
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (Vorschlag auffällig) – Befund bitte diktieren"
+  },
+  {
+   "id": "NB-MAMMO-VARA-76",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); Vara ≥ 76 (Schwelle der VM) sperrt die Übernahme; nur EXE-Kette: die Übung zeigt nie Vara (geruest.senf_ohne_vara), darum ohne Browser-Probe",
+   "regeln": [
+    "nb-mammo-geruest"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "senf": {
+    "status": "fertig",
+    "befund": "unauffaellig",
+    "zeilen": [
+     "RH 1 · Mammo · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "a_1",
+      "status": "fertig",
+      "art": "Abgleich",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "vara",
+        "modul": "vara",
+        "text": "Vara: auffällig (Score 81/100)",
+        "score": 81,
+        "kategorie": "auffällig"
+       }
+      ]
+     }
+    ]
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (Vara auffällig) – Befund bitte diktieren",
+   "browser": false
+  },
+  {
+   "id": "NB-MAMMASONO-ALLEIN",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); Mamma-Sono allein (ohne Zweitlesung): Normaltext wie jede Sono, Diktat ersetzt das Normal-Ergebnis",
+   "regeln": [
+    "nb-mammo-geruest",
+    "nb-mammo-diktat"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rechts bei 10 Uhr einfache Zyste 6 mm. BI-RADS 2."
+    }
+   ],
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider oder zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Rechts bei 10 Uhr einfache Zyste 6 mm.\n\n## Ergebnis\nRechts bei 10 Uhr einfache Zyste 6 mm.\nBIRADS: 2"
+  },
+  {
+   "id": "NB-MAMMO-KP-AUS",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); Schalter mammo_geruest: kp aus (Kompakt-Mammo 3.35.27 bleibt) – kein Nur-Befund-Gerüst",
+   "regeln": [
+    "nb-mammo-geruest"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [],
+   "soll": ""
   }
  ]
 }

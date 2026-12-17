@@ -5136,13 +5136,17 @@ class RaKScribeApp(ctk.CTk):
         if not (frei or self._nur_geruest()):
             return False
         cas = self._cas_hinweis_fuer_lauf()
-        if cas is None or not _ng.aktiv(cas, RADIOLOGY_TEMPLATES):
+        # kaiscribe-besprochenes-bauen-n2 (§14, Georg 17.12.2026): Mammo/Mamma-Sono bekommt ein Gerüst NUR in der
+        # Nur-Befund-Ansicht und nur für Kürzel im Schalter mammo_geruest (rg an, kp aus) – sonst alte Ansicht/Maske
+        mammo = bool(getattr(self, "_nb_fall_an", False)) and _ng.mammo_an(getattr(a, "benutzer", ""))
+        if cas is None or not _ng.aktiv(cas, RADIOLOGY_TEMPLATES, mammo=mammo):
             return False
         ibl = self._ibl_fuer_lauf()
         try:
             ctx = _pipeline_kontext(cas, ibl, a)
             ctx.log = log
-            g = _ng.geruest(list(a.leistungen or []), RADIOLOGY_TEMPLATES, ctx, self._ibl_bausteine() if ibl else None)
+            g = _ng.geruest(list(a.leistungen or []), RADIOLOGY_TEMPLATES, ctx, self._ibl_bausteine() if ibl else None,
+                            mammo=mammo)
         except Exception:
             log_exception("[GERÜST] Normal-Gerüst nicht gebaut")
             return False
@@ -5519,7 +5523,8 @@ class RaKScribeApp(ctk.CTk):
         self._nb_kopf_aktualisieren()
 
     def _nb_ohne_geruest(self, nr=None):
-        """Leistungen da (bzw. Frist um), aber kein Gerüst (Mammo, DEXA, Mamma-Sono, keine Vorlage) → alte Ansicht."""
+        """Leistungen da (bzw. Frist um), aber kein Gerüst (DEXA, keine Vorlage; Mammo/Mamma-Sono nur ohne Schalter
+        mammo_geruest) → alte Ansicht."""
         a = getattr(self, "_cas", None)
         if a is None or (nr is not None and getattr(a, "nr", None) != nr):
             return
@@ -7744,6 +7749,8 @@ class RaKScribeApp(ctk.CTk):
         if a is None or getattr(self, "_maske", None) is not None or not d or not self._maske_einstellung():
             return
         if getattr(self, "_kompakt", False):   # kaiscribe-kompakt-n1: Mammo als Abschnitte im selben Feld + BI-RADS-Leiste
+            return
+        if getattr(self, "_nb", None) is not None:   # §14 (besprochenes-bauen-n2): Mammo im Nur-Befund-Gerüst statt Maske
             return
         e = _mk.erkennen(a.leistungen, d)
         if e is None:

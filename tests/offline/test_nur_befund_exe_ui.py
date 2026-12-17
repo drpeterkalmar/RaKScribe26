@@ -8,7 +8,8 @@ Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich b
  4  EOL während der Aufnahme → vorgemerkt, Aufnahme endet, Rest eingearbeitet, EOL automatisch → CAS-Ergebnis mit Ziel
  5  Markierung + überdiktieren (Beschreibung und Ergebnis ziehen mit)
  6  Ziel „Zur Korrektur“ zentral gemerkt (nächster Fall), Notiz nie im Befund
- 7  kp → alte Ansicht; Mammo → alte Ansicht; zentraler Schalter rg=aus → alte Ansicht
+ 7  kp → alte Ansicht; Mammo → Nur-Befund-Gerüst (§14, Schalter mammo_geruest leer → alte Ansicht); zentraler
+    Schalter rg=aus → alte Ansicht
  8  Notausgang ⋯ → „Alte Ansicht“ (Schalter geschrieben, sofort alt, nächster Fall alt) und Sprachbefehl „alte Ansicht“
  9  Fehler beim Einarbeiten → Abschnitt wörtlich angehängt (nichts geht verloren)
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_nur_befund_exe_ui.py"""
@@ -321,9 +322,24 @@ S.pump(app, lambda: False, 0.2)
 app = neue_app()
 app._nb_ansicht = True                    # vom vorigen rg-Fall
 oeffnen(app, "20261215005", "n5", MAMMO)
-check("7: rg + Mammo → kein Gerüst → alte Ansicht", app._nb is None and not app._nb_ansicht)
+# kaiscribe-besprochenes-bauen-n2 (§14, Georg 17.12.2026): rg + Mammo → Nur-Befund mit EINEM Mammo-Abschnitt (ohne
+# Vorbefund: nur Titel + rote Zeile, nie Normalbefund), keine Mammo-Maske
+check("7: rg + Mammo → Nur-Befund-Gerüst (Mammo-Abschnitt, rote Zeile, keine Maske)", app._nb is not None
+      and app._nb_aktiv() and "## Mammographie beidseits" in app.result_text.text
+      and "⚠ Prüfen: kein Vorbefund übernommen – Befund bitte diktieren" in app.result_text.text
+      and "BI-RADS 1" not in app.result_text.text and getattr(app, "_maske", None) is None, app.result_text.text)
 app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
+import nur_befund as _NBR  # noqa: E402  (dasselbe Modul wie in der EXE)
+_alt_mg = _NBR.regeln().get("mammo_geruest")
+_NBR.regeln()["mammo_geruest"] = {"kuerzel": []}      # Schalter mammo_geruest leer = alter Weg
+app = neue_app()
+app._nb_ansicht = True
+oeffnen(app, "20261215015", "n15", MAMMO)
+check("7: Schalter mammo_geruest leer → rg + Mammo wie bisher alte Ansicht", app._nb is None and not app._nb_ansicht)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+_NBR.regeln()["mammo_geruest"] = _alt_mg
 with open(SCHALTER, "w", encoding="utf-8") as f:
     json.dump({"rg": "aus"}, f)
 app = neue_app()

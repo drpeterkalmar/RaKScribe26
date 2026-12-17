@@ -874,6 +874,9 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
         if regionen and not (reg & set(regionen)):
             continue
         sek_text = "\n".join(t["zeilen"])
+        if "mamma" in reg and any(vu.ist_geruest_pruefzeile(z) for z in t["zeilen"]):
+            info["abschnitte"] += 1   # §14 Mammo-Gerüst: Vorbefund steht schon da (bzw. bewusst nicht übernommen, rote Zeile)
+            continue
         if "mamma" in reg:                                   # Mammo: eigene Regel (Felder, BI-RADS, Prüfzeile)
             try:
                 neu, h = vu.mammo_uebernehmen(sek_text, " ".join(diktiert), vb, leistungen or [], None, templates or {})
@@ -1131,6 +1134,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     Teil B: senf = Senf-Ablage des Falls (§8 „Senf n übernehmen“), vorbefund = Vorbefund der Brücke (§9 „unverändert“),
     leistungen = CAS-Leistungen (Senf-Titel, Mammo)."""
     st = Stand(ziel=ziel_start if ziel_start in ZIELE else None)
+    intern = mammo_sperre_anwenden(intern, senf)   # §14: Vorschlag auffällig / Vara ≥ 76 → kein Mammo-Vorbefund
     punkte = senf_punkte(senf, leistungen) if senf else []
     st.stt_hinweise = senf_stt_hinweise(senf, leistungen) if senf else []
     vb_ctx = {"vb": vorbefund, "leistungen": leistungen}
@@ -1347,7 +1351,8 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
 
     intern_neu, gek, rot_k = koppeln(intern_neu, herkunft)
     gek = list(getattr(lv, "nachgezogen", []) or []) + gek
-    st.rot = rot_k + list(vb_info["pruef"]) + st.rot
+    m_rot = [z for z in mammo_rot_zeilen(intern_neu) if z not in rot_k]   # §14: Mammo-Prüfzeilen stehen schon im Abschnitt
+    st.rot = rot_k + m_rot + [p for p in vb_info["pruef"] if p not in m_rot] + st.rot
     if st.rot:
         intern_neu = _rot_einsetzen(intern_neu, [r for r in st.rot if r not in rot_k and r not in intern_neu])
     st.standardisiert = [list(x) for x in dict.fromkeys(tuple(x) for x in vb_info["standard"])]
@@ -1362,7 +1367,13 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     st.bibliothek = [bib[k] for k in sorted(bib)]
     # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026): diktierte Diagnose → Beschreibung (KI-Schritt wie der
     # klassische Weg, deterministisch geprüft); Ergebnis/Titel bleiben, neue Sätze farbig wie „gekoppelt“ (§6)
-    if bs is not None:
+    # §14: Mammo hat ihre eigene Regel – Diagnose→Beschreibung (Grundregeln, KI) nie im Mammo-Abschnitt
+    m_teile, m_idx = mammo_teile(intern_neu)
+    if m_idx:
+        intern_neu = _teile_text([t for i, t in enumerate(m_teile) if i not in m_idx])
+    if bs is not None and m_idx and not intern_neu.strip():
+        pass
+    elif bs is not None:
         dikt = [s.text for s in D if s.herkunft != "senf"] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
         # Fähigkeiten-Parität (Georg 16.12.2026 „Das darf auch nie wieder raus“): die festen Regeln des klassischen Wegs
         # (br.grundregeln: K&L-Klammer + K&L-Standardsatz je Diagnose, Schulter-Reihenfolge, Verlauf zuerst …) auch hier –
@@ -1371,7 +1382,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         normal_menge = ng.normal_saetze(templates, intern)
         intern_neu = bs.grundregeln_nb(intern_neu, " ".join(dikt), templates, normal_menge)
         gek = gek + bs.neue_saetze(vor_gr, intern_neu)
-    if antworten is not None and bs is not None:
+    if antworten is not None and bs is not None and intern_neu.strip():
         b = bs.schritt(intern_neu, dikt, normal_menge, antworten)
         intern_neu = b.intern
         gek = gek + b.neu
@@ -1379,6 +1390,15 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         st.beschreibungen = list(b.beschreibungen)
         st.prompts = list(b.prompts)
         st.hinweise_beschreibung = list(b.hinweise)
+    if m_idx:                                   # Mammo-Abschnitte wieder an ihre Stelle
+        rest_t, k, zus = ng._abschnitte(intern_neu), 0, []
+        for i, t in enumerate(m_teile):
+            if i in m_idx:
+                zus.append(t)
+            elif k < len(rest_t):
+                zus.append(rest_t[k])
+                k += 1
+        intern_neu = _teile_text(zus + rest_t[k:])
     intern_neu = schreibweisen_nb(intern_neu)
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
@@ -1469,6 +1489,89 @@ def _rot_einsetzen(intern, zeilen):
     return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
 
 
+# ── §14 Mammo / Mamma-Sono im Nur-Befund-Gerüst (kaiscribe-besprochenes-bauen-n2, Georg 17.12.2026 Bau-Go) ──
+_MAMMO_SATZ = re.compile(r"mamma|mammo|brust|bi-?rads|\bacr\b|axill|mamille|sonogra|zyste|mikrokalk|drüsen", re.I)
+
+
+def _ist_mammo_teil(t):
+    return bool(t.get("titel")) and "mamma" in cv.regionen(t["titel"])
+
+
+def mammo_teile(intern):
+    """→ (Abschnitte, Indizes der Mammo-/Mamma-Sono-Abschnitte)."""
+    teile = ng._abschnitte(intern)
+    return teile, [i for i, t in enumerate(teile) if _ist_mammo_teil(t)]
+
+
+def _teile_text(teile):
+    return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile if "\n".join(t["zeilen"]).strip()).strip()
+
+
+def _mammo_stand(intern, D, templates, cas, ibl_saetze, leistungen):
+    """§14: Diktat in einem Auftrag mit Mammo-Abschnitt. Mammo-Sätze → voruntersuchung.mammo_live (Vorbefund-Felder,
+    ACR/BI-RADS, Ergebnis-Regeln, ohne KI); andere Untersuchungen (selten) wie immer über live_stand. → (intern, Live)."""
+    import voruntersuchung as vu  # noqa: PLC0415
+    teile, idx = mammo_teile(intern)
+    nur_mammo = len(idx) == len([t for t in teile if t.get("titel")])
+    m_saetze, rest, erledigt = [], [], set()
+    for x in D:
+        t = x.text if x.text.rstrip().endswith((".", "!", "?")) else x.text.rstrip() + "."
+        if nur_mammo or _MAMMO_SATZ.search(t) or (x.kopf and "mamma" in cv.regionen(x.kopf)):
+            m_saetze.append((t, bool(x.nur_ergebnis)))
+            erledigt.add(id(x))
+        else:
+            rest.append(((x.kopf + ": ") if x.kopf else "") + t)
+    lv = ng.Live()
+    m_neu, rot = {}, []
+    ziel = idx[0]
+    for i in idx:
+        alt = "\n".join(teile[i]["zeilen"])
+        neu, _dikt, r = vu.mammo_live(alt, m_saetze if i == ziel else [], leistungen)
+        m_neu[i] = neu
+        rot += r
+    ohne = [t for k, t in enumerate(teile) if k not in idx]
+    rest_intern = _teile_text(ohne)
+    if rest and rest_intern:
+        lv = ng.live_stand(rest_intern, " ".join(rest), templates, cas, ibl_saetze, alle_punkte=True)
+        rest_intern = normalsatz_ersetzen(lv.intern or rest_intern, rest)
+    rest_teile = ng._abschnitte(rest_intern)
+    out, k = [], 0
+    for i, t in enumerate(teile):
+        if i in m_neu:
+            out.append({"titel": t["titel"], "zeilen": m_neu[i].split("\n")})
+        elif k < len(rest_teile):
+            out.append(rest_teile[k])
+            k += 1
+    out += rest_teile[k:]
+    lv.mammo_rot = rot
+    lv.mammo_erledigt = erledigt
+    return _teile_text(out), lv
+
+
+def mammo_rot_zeilen(intern):
+    """Rote Zeilen der Mammo-Abschnitte (Gerüst-Prüfzeile + Prüfzeilen der Einarbeitung) – für die Markierung."""
+    _t, idx = mammo_teile(intern)
+    out = []
+    for i in idx:
+        out += [z.strip() for z in _t[i]["zeilen"] if z.strip().startswith("⚠")]
+    return out
+
+
+def mammo_sperre_anwenden(intern, senf):
+    """Vorschlag auffällig / Vara ≥ 76 (Senf-Ablage der VM, kann nach dem Öffnen kommen) → Mammo-Abschnitt ohne
+    Vorbefund (nur Titel + rote Zeile „kein Vorbefund übernommen (…) – Befund bitte diktieren“)."""
+    import voruntersuchung as vu  # noqa: PLC0415
+    grund = vu.senf_sperre(senf) if senf else ""
+    if not grund:
+        return intern
+    teile, idx = mammo_teile(intern)
+    if not idx:
+        return intern
+    for i in idx:
+        teile[i]["zeilen"] = vu.mammo_ohne_vorbefund("\n".join(teile[i]["zeilen"]), grund).split("\n")
+    return _teile_text(teile)
+
+
 def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None, kuerzel=None):
     """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live)."""
     def _mit_punkt(s):
@@ -1481,6 +1584,8 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         # Normaltext der Einzel-Vorlage), Blockade eigener Abschnitt, Ergebnis nur aus dem Diktat
         lv = ns.live(intern, diktat, templates, cas)
         neu = lv.intern
+    elif diktat.strip() and mammo_teile(intern)[1]:
+        neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get("leistungen"))
     elif diktat.strip():
         lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True)
         neu = normalsatz_ersetzen(lv.intern or intern, [s.text if s.text.rstrip().endswith((".", "!", "?"))
@@ -1488,7 +1593,10 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
     else:
         neu = (intern or "").strip()
     # „Ergebnis: …“ nur ins Ergebnis, wenn die Beschreibung schon einen Satz derselben Familie hat (sonst ergänzt)
+    m_erl = getattr(lv, "mammo_erledigt", None) or set()
     for s in D:
+        if id(s) in m_erl:                          # §14: im Mammo-Abschnitt schon eingearbeitet
+            continue
         if s.nur_ergebnis:
             neu = _ergebnis_nicht_doppelt(neu, s.text)
         if s.erg:                                   # Senf-Punkt: Ergebnis-Satz des Senfs gekoppelt (§8)

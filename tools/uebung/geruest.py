@@ -191,6 +191,17 @@ class Ks:
     def senf_aktiv(self, kuerzel):
         return self.senf.aktiv(kuerzel, getattr(self.cfg, "senf_anzeige", ["kp"]))
 
+    def mammo_an(self, kuerzel):
+        """§14 = RaKScribe._normalgeruest_pruefen: Mammo-Gerüst nur mit Nur-Befund-Ansicht (config NUR_BEFUND, Standard
+        rg) UND Schalter mammo_geruest der Fassung (ältere Fassungen ohne → aus)."""
+        if self.ng is None or not hasattr(self.ng, "mammo_an") or not self.ng.mammo_an(kuerzel):
+            return False
+        try:
+            import nur_befund as nbm  # noqa: PLC0415 (Fassung liegt schon im sys.path)
+            return bool(nbm.aktiv(kuerzel, getattr(self.cfg, "nur_befund", None)))
+        except Exception:   # noqa: BLE001
+            return False
+
     def kontext(self, leistungen, bausteine, kuerzel=""):
         cas = None
         if leistungen:
@@ -245,7 +256,14 @@ class Ks:
                 if self.normal_an(k):      # kaiscribe-geruest-n2 = RaKScribe._normalgeruest_pruefen (vor dem IB-Lab-Gerüst)
                     try:
                         ctx = self.kontext(leist, bausteine_k, k)   # = _ibl_fuer_lauf (IblKontext nur mit Inhalt)
-                        g = self.ng.geruest(leist, self.templates, ctx, bausteine_k if ctx.ibl is not None else None)
+                        kw = {}
+                        if self.mammo_an(k):  # §14 (besprochenes-bauen-n2): Mammo im Nur-Befund-Gerüst wie die EXE
+                            kw = {"mammo": True}
+                            vb = roh.get("vorbefund_haus")
+                            if hasattr(ctx, "vorbefund"):
+                                ctx.vorbefund = dict(vb) if isinstance(vb, dict) and str(vb.get("text") or "").strip() else None
+                                ctx.leistungen = [dict(x) for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+                        g = self.ng.geruest(leist, self.templates, ctx, bausteine_k if ctx.ibl is not None else None, **kw)
                     except Exception as ex:   # noqa: BLE001
                         hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
                 if g is not None:
@@ -314,10 +332,19 @@ def tag_rechnen(tag, basis, quelle=None, version=None, config=None, ablage=IBL_A
     rechner = Neurechner(ibl_prog)
     kette = {}
     faelle, z = {}, {"faelle": 0, "mit_geruest": 0, "ibl": 0, "kompakt": 0, "voll": 0, "ausgeblendet": 0, "fehler": 0}
+    haus = {}                       # §14: Vorbefund (haus.json, nur VM) für das Mammo-Gerüst – maskiert wird danach
+    try:
+        with open(os.path.join(basis, "daten", tag, "haus.json"), encoding="utf-8") as f:
+            haus = {str(x.get("id") or ""): x.get("vorbefund") for x in (json.load(f).get("faelle") or [])
+                    if isinstance(x, dict) and isinstance(x.get("vorbefund"), dict)}
+    except (OSError, ValueError, AttributeError):
+        haus = {}
     for r in roh.get("faelle") or []:
         fid = str(r.get("id") or "")
         if not K.FALL_RE.match(fid):
             continue
+        if fid in haus:
+            r = dict(r, vorbefund_haus=haus[fid])
         try:
             g, n_ibl = ks.fall(r, K.KUERZEL, ablage, rechner)
         except Exception:   # noqa: BLE001

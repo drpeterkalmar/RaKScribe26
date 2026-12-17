@@ -463,6 +463,311 @@ def mammo_uebernehmen(report, raw, vb, leistungen, vorlagen, templates, definiti
     return "\n".join(zeilen), hinweise
 
 
+# ───────────────────────────── §14 Mammo im Nur-Befund-Gerüst (kaiscribe-besprochenes-bauen-n2) ─────────────────────
+# Georg 17.12.2026 („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14: Mammographie /
+# Mamma-Sono öffnen in der Nur-Befund-Ansicht mit Befund, wie die Kompakt-Mammo 3.35.27 (kp): EIN Abschnitt (Titel in
+# Langform aus den CAS-Leistungen), unauffälliger Vorbefund (BI-RADS 1/2, Brief = Doppelbefundung nach der Zweitlesung)
+# WÖRTLICH bis „ACR … BI-RADS …“ (altes Vergleichsdatum → Datum des Vorbefunds, Sonographie nur mit heutiger Sono,
+# Empfehlung/Kontrollsatz, Gruß, Befunder, Sprachzeilen nie), erste Befundzeile rot „⚠ Prüfen: Vorbefund vom … übernommen
+# – bitte prüfen“. Kein Vorbefund (keiner, BI-RADS ≥ 3/0/unklar, Brief ≠ Doppelbefundung, auffälliger Vorschlag, Vara ≥ 76)
+# → nur Titel + rote Zeile „kein Vorbefund übernommen – Befund bitte diktieren“ (nie ein Normalbefund mit BI-RADS 1).
+GERUEST_VB_PRUEF = "⚠ Prüfen: Vorbefund vom {d} übernommen – bitte prüfen"
+GERUEST_KEIN_VB = "⚠ Prüfen: kein Vorbefund übernommen{grund} – Befund bitte diktieren"
+VARA_SCHWELLE = 76                     # wie die VM (ris-mods opus_senf/senf_vorbefund.VARA_SCHWELLE, Peter)
+_VB_PRUEF_ZEILE = re.compile(r"^\s*⚠\s*Prüfen:\s*(?:Vorbefund\s+vom\s+\S+\s+übernommen|kein\s+Vorbefund\s+übernommen)")
+
+
+def ist_geruest_pruefzeile(z):
+    """Rote Mammo-Gerüst-Zeile (Vorbefund übernommen / kein Vorbefund)?"""
+    return bool(_VB_PRUEF_ZEILE.match(str(z or "")))
+
+
+def senf_sperre(senf):
+    """Vorschlag (Senf-Ablage der VM) verbietet die Übernahme: auffälliger Mammo-Vorschlag oder Vara ≥ 76 / „suspekt“
+    (gleiche Schwelle wie die VM). → Grund ("" = keine Sperre, auch ohne/unfertigen Vorschlag)."""
+    if not isinstance(senf, dict) or str(senf.get("status") or "").strip().lower() != "fertig":
+        return ""
+    for e in [senf] + [x for x in senf.get("eintraege") or [] if isinstance(x, dict)]:
+        for a in e.get("abgleich") or []:
+            if not isinstance(a, dict) or str(a.get("art") or a.get("modul") or "").lower() != "vara":
+                continue
+            try:
+                score = float(a.get("score"))
+            except (TypeError, ValueError):
+                score = None
+            if (score is not None and score >= VARA_SCHWELLE) or "suspekt" in str(a.get("kategorie") or "").lower():
+                return "Vara auffällig"
+    for z in list(senf.get("zeilen") or []):
+        m = re.search(r"\bVara\b[^\n]*?Score\s*(\d+)", str(z), re.I)
+        if m and int(m.group(1)) >= VARA_SCHWELLE:
+            return "Vara auffällig"
+    bef = str(senf.get("befund") or "").strip().lower()
+    if bef and bef not in ("unauffaellig", "unauffällig"):
+        return "Vorschlag auffällig"
+    return ""
+
+
+def mammo_geruest(vb, leistungen, templates, definition=None):
+    """Befund-Teil des Mammo-Abschnitts beim Öffnen. → (befund_zeilen, ergebnis_zeilen, übernommen: bool, grund).
+    übernommen=False: befund_zeilen = [rote Zeile „kein Vorbefund …“], ergebnis leer. Nur deterministisch, ohne KI."""
+    mdef = _mammo_def(definition)
+
+    def kein(grund=""):
+        return [GERUEST_KEIN_VB.format(grund=f" ({grund})" if grund else "")], [], False, grund
+
+    if not mdef:
+        return kein()
+    if not ist_mammo(vb) or not str((vb or {}).get("text") or "").strip():
+        return kein()
+    d = mk.datum_kurz(vb.get("datum"))
+    z = mk.zerlegen(vb.get("text"), mdef)
+    if not z.felder.get("mammographie"):
+        return kein("Vorbefund ohne Mammographie-Teil")
+    werte_db = {k: str(v).strip() for k, v in (vb.get("werte") or {}).items()
+                if k in ("acr", "birads") and str(v or "").strip() not in ("", "-1", "None", "null")}
+    if werte_db.get("birads") and z.werte.get("birads") and _birads_zahl(werte_db["birads"]) != _birads_zahl(z.werte["birads"]):
+        return kein(f"BI-RADS im Brief {z.werte['birads']}, Doppelbefundung {werte_db['birads']}")
+    vb_birads = _birads_zahl(werte_db.get("birads") or z.werte.get("birads"))
+    if vb_birads not in ("1", "2"):
+        return kein(f"Vorbefund vom {d} mit BI-RADS {vb_birads}" if vb_birads else f"Vorbefund vom {d} ohne BI-RADS")
+    sono = _sono_heute(leistungen, "", mdef)
+    befund = [GERUEST_VB_PRUEF.format(d=d)]
+    absaetze = []
+    for f in mdef.get("felder") or []:
+        if f.get("typ") == "ergebnis" or (f.get("nur_mit_sono") and not sono):
+            continue
+        alt = z.felder.get(f["id"], "")
+        if not alt.strip():
+            continue
+        text = mk.vorschlag_mit_datum(alt, d) if f.get("vergleich") else mk.satz(alt)
+        absaetze.append(f"{f.get('label')}: {text.strip()}")
+    befund += ["\n\n".join(absaetze)] if absaetze else []
+    werte = dict(z.werte)
+    werte.update(werte_db)
+    erg = [mk.satz(z.felder["ergebnis"])] if z.felder.get("ergebnis", "").strip() else []
+    for a in ("acr", "birads"):
+        if werte.get(a):
+            erg.append(f"{((mdef.get('werte') or {}).get(a) or {}).get('label') or a.upper()}: {werte[a]}")
+    return befund, erg, True, ""
+
+
+# ── Diktat im Mammo-Abschnitt (Nur-Befund, ohne KI): „Vorbefund übernehmen und jene Teile ändern die diktiert wurden“
+# (Georg 11.12.2026). Je Satz: ACR/BI-RADS diktiert → Wert im Ergebnis (gilt); „unverändert“ → Vorbefund bleibt
+# (bestätigt); sonst Feld finden (Überschrift im Satz, sonst Stichwort: Sono-/Tast-/Mammo-Wörter, sonst Mammographie)
+# und dort den widersprechenden Vorbefund-Satz ersetzen bzw. anhängen; neues Feld mit Überschrift in Feld-Reihenfolge.
+# Ergebnis: „Ergebnis: …“ diktiert → gilt allein; BI-RADS anders als im Vorbefund → Vorbefund-Ergebnis weg (Diktat gilt);
+# sonst Vorbefund-Ergebnis + je neuem Befund ein Punkt. Prüfzeilen rot im Abschnitt (nie still): BI-RADS nicht diktiert
+# bei neuem Befund, Ergebnis fehlt.
+MAMMO_PRUEF_BIRADS = "⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen"
+MAMMO_PRUEF_BIRADS_VB = "⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen"
+MAMMO_PRUEF_ERGEBNIS = "⚠ Prüfen: BI-RADS geändert – Ergebnis bitte diktieren"
+MAMMO_PRUEF_ERG_FEHLT = "⚠ Prüfen: Ergebnis nicht diktiert – bitte ergänzen"
+MAMMO_PRUEF_HOCH = "⚠ Prüfen: BI-RADS {b} diktiert – übernommene Teile des Vorbefunds bitte prüfen"
+_M_SONO = re.compile(r"sonogra|ultraschall|echo|zyst|solide|hypo\w*echo|hyper\w*echo|anechogen|lymphknoten", re.I)
+_M_INSP = re.compile(r"inspektion|palpation|tastbefund|tastbar|getastet|mamille|narbe|hautbefund|einziehung", re.I)
+_M_MAMMO = re.compile(r"mammogra|mikrokalk|verkalk|verdicht|architektur|asymmetri|drüsen|parenchym|involut|"
+                      r"tomosynth|herdschatten|dichte", re.I)
+_M_PATHO = re.compile(r"zyste|herd|knoten|läsion|raumforderung|verkalk|mikrokalk|verdicht|architekturstör|asymmetri|"
+                      r"lymphknoten|fibroadenom|narbe|befundänderung|neu\w*\b|suspekt|vergrößer|tastbar|einziehung|"
+                      r"mastopath|lipom|hämatom|serom|abszess|ektasie|implantat", re.I)
+_M_NORMAL = re.compile(r"^\s*(?:kein\w*|ohne|unauffällig\w*|regelrecht\w*|normal\w*|altersentsprechend\w*|beidseits\s+"
+                       r"(?:frei|unauffällig)|axillen\s+(?:beidseits\s+)?frei)\b|\binsuspekt|\bnicht\s+suspekt", re.I)
+_M_WERT_ZEILE = re.compile(r"^\s*(?P<k>ACR|BI-?RADS)\s*:\s*(?P<v>.*?)\s*$", re.I)
+
+
+def _m_felder(mdef):
+    """[(fid, label, [Synonyme, Label zuerst])] ohne Ergebnis."""
+    out = []
+    for f in mdef.get("felder") or []:
+        if f.get("typ") == "ergebnis":
+            continue
+        namen = [f.get("label") or ""] + list(f.get("synonyme") or [])
+        out.append((f["id"], f.get("label") or f["id"], sorted({n for n in namen if n}, key=len, reverse=True)))
+    return out
+
+
+def _m_label(absatz, felder):
+    """„Mammographie: …“ → (fid, Rest) bzw. (None, absatz)."""
+    for fid, _lab, namen in felder:
+        for n in namen:
+            m = re.match(r"\s*" + re.escape(n) + r"\s*:\s*", absatz, re.I)
+            if m:
+                return fid, absatz[m.end():]
+    return None, absatz
+
+
+def _m_feld_des_satzes(s, felder, vorhanden, mammo_heute):
+    """Feld eines diktierten Satzes → (fid, Satz ohne Überschrift)."""
+    fid, rest = _m_label(s, felder)
+    if fid:
+        return fid, rest.strip()
+    for fid2, _lab, namen in felder:                # „Inspektion und Palpation unauffällig.“ → Feld, Rest ohne Namen
+        for n in namen:
+            m = re.match(r"\s*" + re.escape(n) + r"\s+(?!und\b|sowie\b|bzw\b|oder\b)(?=\S)", s, re.I)
+            if m and len(s) > m.end() + 2:
+                r = s[m.end():].strip()
+                return fid2, r[:1].upper() + r[1:]
+    w = s.split(":", 1)[0] if ":" in s[:40] else s
+    if _M_INSP.search(w):
+        return "inspektion", s
+    if _M_SONO.search(w) and not re.search(r"mammogra", w, re.I):
+        return "sonographie", s
+    if _M_MAMMO.search(w):
+        return "mammographie", s
+    if mammo_heute:
+        return "mammographie", s
+    return ("sonographie" if "sonographie" in vorhanden or not vorhanden else vorhanden[0]), s
+
+
+_M_VERNEINT = re.compile(r"\b(?:ohne|kein\w*|nicht)\b[^,.;]*", re.I)
+
+
+def _m_relevant(s):
+    import normalgeruest as ng   # noqa: PLC0415 (normalgeruest importiert dieses Modul spät)
+    if _M_NORMAL.search(s) and not re.search(r"\bneu\w*\b|befundänderung|größenprogred|zunahme", s, re.I):
+        return False
+    rest = _M_VERNEINT.sub(" ", s)
+    return bool(_M_PATHO.search(rest)) or ng.ergebnisrelevant_nb(rest)
+
+
+def _m_normal_punkt(p):
+    """Normal-Ergebnis der Vorlage („Unauffälliger Befund. BI-RADS 1 beidseits.“) – wird bei neuem Befund ersetzt."""
+    rest = mk.werte_aus_text(p)[0]
+    return bool(re.match(r"^\s*unauffällige[rs]?\s+(?:befund|mammo\w*|sono\w*)\b", rest, re.I)) and not _m_relevant(rest)
+
+
+def mammo_live(abschnitt, saetze, leistungen=None, definition=None):
+    """Mammo-Abschnitt (intern, ## Titel/## Befund/## Ergebnis) + diktierte Sätze [(text, nur_ergebnis)] → (Abschnitt,
+    [diktierte Stücke im Text], [rote Prüfzeilen]). Ohne KI, deterministisch."""
+    mdef = _mammo_def(definition)
+    if not mdef or not saetze:
+        return abschnitt, [], []
+    felder = _m_felder(mdef)
+    labels = {fid: lab for fid, lab, _n in felder}
+    ordnung = [fid for fid, _l, _n in felder]
+    zeilen = abschnitt.split("\n")
+    kopf, bef_z, erg_z, sek = [], [], [], "kopf"
+    for z in zeilen:
+        k = z.strip().lower().rstrip(":")
+        if k == "## befund":
+            sek = "befund"
+            continue
+        if k == "## ergebnis":
+            sek = "ergebnis"
+            continue
+        {"kopf": kopf, "befund": bef_z, "ergebnis": erg_z}[sek].append(z)
+    pruef = [z.strip() for z in bef_z if z.strip().startswith("⚠")]
+    hat_vb = any(GERUEST_VB_PRUEF.split("{d}")[0] in p for p in pruef)
+    absaetze, akt = [], None                  # [[fid|None, text]]
+    for z in bef_z:
+        if z.strip().startswith("⚠"):
+            continue
+        if not z.strip():
+            akt = None
+            continue
+        fid, rest = _m_label(z.strip(), felder)
+        if akt is None or fid:
+            akt = [fid, rest.strip() if fid else z.strip(), z.strip()[:len(z.strip()) - len(rest)].strip().rstrip(":").strip()
+                   if fid else ""]
+            absaetze.append(akt)
+        else:
+            akt[1] = (akt[1] + " " + z.strip()).strip()
+    werte, punkte_vb = {}, []
+    for z in erg_z:
+        m = _M_WERT_ZEILE.match(z)
+        if m:
+            werte["acr" if m.group("k").upper() == "ACR" else "birads"] = m.group("v").strip()
+        elif z.strip():
+            punkte_vb.append(re.sub(r"^\s*\d+\.\s*", "", z).strip())
+    vb_birads = _birads_zahl(werte.get("birads"))
+    sono_heute = _sono_heute(leistungen, "", mdef) if leistungen else any(a[0] == "sonographie" for a in absaetze)
+    mammo_heute = any(str((x if isinstance(x, dict) else vars(x)).get("vorlage") or "").startswith("mammographie")
+                      for x in leistungen or []) if leistungen else True
+    diktiert, neue_punkte, erg_diktat, d_werte, befund_neu = [], [], [], {}, False
+    for text, nur_erg in saetze:
+        rest, w = mk.werte_aus_text(text)
+        d_werte.update({k: v for k, v in w.items() if v})
+        rest = re.sub(r"^\s*(?:und|sowie)\s+", "", rest).strip()
+        if not rest or _NUR_SEITE.match(rest):
+            continue
+        rest = mk.satz(rest)
+        if nur_erg:
+            erg_diktat.append(rest)
+            continue
+        if hat_vb and _unveraendert_satz(rest, mdef):
+            continue                                  # Vorbefund steht schon da (bestätigt)
+        vorhanden = [a[0] for a in absaetze if a[0]]
+        fid, s = _m_feld_des_satzes(rest, felder, vorhanden, mammo_heute)
+        if fid == "sonographie" and not sono_heute and not leistungen:
+            sono_heute = True
+        s = mk.satz(s[:1].upper() + s[1:]) if s else s
+        ziel = next((a for a in absaetze if a[0] == fid), None)
+        if ziel is None:
+            ziel = [fid, "", ""]
+            pos = len(absaetze)
+            for k, a in enumerate(absaetze):
+                if a[0] in ordnung and fid in ordnung and ordnung.index(a[0]) > ordnung.index(fid):
+                    pos = k
+                    break
+            absaetze.insert(pos, ziel)
+        wid = br.widerspruch_befunde(s)
+        treffer = br.widerspruch_saetze(ziel[1], wid) if (wid and ziel[1]) else []
+        if treffer:
+            a, e, _ids = treffer[-1]
+            ziel[1] = re.sub(r"[ \t]{2,}", " ", (ziel[1][:a] + s + ziel[1][e:])).strip()
+        else:
+            ziel[1] = (ziel[1].rstrip() + " " + s).strip()
+        diktiert.append(s)
+        befund_neu = True
+        if _m_relevant(s):
+            neue_punkte.append(s)
+    # Ergebnis
+    d_birads = _birads_zahl(d_werte.get("birads"))
+    rot = []
+    if erg_diktat:
+        punkte = erg_diktat
+    elif hat_vb and d_birads and d_birads != vb_birads:
+        punkte = neue_punkte
+        if not punkte:
+            rot.append(MAMMO_PRUEF_ERGEBNIS)
+    else:
+        basis = list(punkte_vb)
+        if not hat_vb and (neue_punkte or d_birads):     # Normaltext-Gerüst (Mamma-Sono allein): Normal-Ergebnis weicht
+            basis = [p for p in basis if not (_m_normal_punkt(p) and (neue_punkte or
+                     (_birads_zahl(mk.werte_aus_text(p)[1].get("birads")) not in ("", d_birads))))]
+            if d_birads:
+                basis = [mk.satz(mk.werte_aus_text(p)[0]) if mk.werte_aus_text(p)[1].get("birads") else p for p in basis]
+        punkte = basis + [p for p in neue_punkte if _norm(p) not in {_norm(x) for x in basis}]
+    werte.update({k: v for k, v in d_werte.items() if v})
+    if befund_neu and not hat_vb and not [p for p in punkte if p] and not erg_diktat:
+        rot.append(MAMMO_PRUEF_ERG_FEHLT)
+    if hat_vb and d_birads and d_birads not in ("1", "2"):
+        rot.append(MAMMO_PRUEF_HOCH.format(b=d_birads))     # BI-RADS ≥ 3/0: Vorbefund-Teile nie still stehen lassen
+    if (befund_neu or erg_diktat) and not d_birads:
+        if not werte.get("birads"):
+            rot.append(MAMMO_PRUEF_BIRADS)
+        elif hat_vb and neue_punkte:
+            rot.append(MAMMO_PRUEF_BIRADS_VB)
+    pruef = [p for p in pruef if not (befund_neu and p.startswith(GERUEST_KEIN_VB.split("{grund}")[0]))]
+    erg_out = [p for p in punkte if p] + [f"{((mdef.get('werte') or {}).get(a) or {}).get('label') or a.upper()}: {werte[a]}"
+                                          for a in ("acr", "birads") if werte.get(a)]
+    befund_txt = "\n\n".join((f"{a[2] or labels.get(a[0], a[0])}: {a[1]}" if a[0] else a[1])
+                               for a in absaetze if a[1].strip())
+    teile = ["\n".join(kopf).rstrip(), "", "## Befund"] + pruef + rot + ([befund_txt] if befund_txt else [])
+    if erg_out:
+        teile += ["", "## Ergebnis"] + erg_out
+    return "\n".join(teile).strip(), diktiert + [p for p in erg_diktat], rot
+
+
+def mammo_ohne_vorbefund(abschnitt, grund):
+    """Vorschlag sperrt die Übernahme (auffällig / Vara ≥ 76): Mammo-Abschnitt mit Vorbefund → nur Titel + rote Zeile."""
+    z = abschnitt.split("\n")
+    if not any(GERUEST_VB_PRUEF.split("{d}")[0] in x for x in z):
+        return abschnitt
+    titel = next((x for x in z if x.strip().startswith("## ")), "")
+    return f"{titel}\n\n## Befund\n" + GERUEST_KEIN_VB.format(grund=f" ({grund})" if grund else "")
+
+
 # ───────────────────────────── Einstieg für pipeline.py ─────────────────────────────
 def anwenden(report, raw, vb, leistungen, vorlagen, templates, mammo=True, definition=None, log=None):
     """Teil 2 (nur mammo=True, d. h. nicht kp) und danach Teil 1. → (report, [Prüfzeilen])."""

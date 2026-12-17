@@ -201,6 +201,8 @@ export const satzform = (s: string): string => {
   return t;
 };
 
+const WERT_ZEILE = /^(?:ACR|BI-?RADS)\s*:\s*\S{1,6}$/i; // Sync: befund_regeln.py _WERT_ZEILE
+
 function nummeriereBlock(lines: string[]): string[] {
   const items: number[] = [];
   lines.forEach((ln, i) => {
@@ -224,6 +226,7 @@ function nummeriereBlock(lines: string[]): string[] {
   }
   // v3.7.4: Punkt ans Ende jedes Ergebnis-Punkts (bei eingerückter Fortsetzung an deren letzte Zeile)
   items.forEach((i, k) => {
+    if (WERT_ZEILE.test(texte.get(i)!)) return; // kaiscribe-besprochenes-bauen-n2 (§14 Mammo): „ACR: B“ / „BIRADS: 2“ ohne Punkt
     const ende = k + 1 < items.length ? items[k + 1] : lines.length;
     let letzte = i;
     for (let j = i; j < ende; j++) if (out[j].trim()) letzte = j;

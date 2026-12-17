@@ -389,5 +389,11 @@
    "rg"
   ],
   "muster": "^(?:befund\\s*-?\\s*)?(?:vorschau|druckansicht|druck\\s+ansicht)(?:\\s+(?:zeigen|anzeigen|bitte|öffnen))?$"
+ },
+ "mammo_geruest": {
+  "_doc": "§14 Mammo / Mamma-Sono im Nur-Befund-Gerüst (kaiscribe-besprochenes-bauen-n2, Georg 17.12.2026 Bau-Go „Alles was wir in den letzten Tagen besprochen haben bitte bauen“): Mammo-Auftrag öffnet in der Nur-Befund-Ansicht mit EINEM Abschnitt (Titel Langform aus CAS), unauffälliger Vorbefund (BI-RADS 1/2, Doppelbefundung nach der Zweitlesung) wörtlich bis „ACR … BI-RADS …“ + rote Zeile „⚠ Prüfen: Vorbefund vom … übernommen – bitte prüfen“; kein Vorbefund (keiner, BI-RADS ≥ 3/0/unklar, Brief ≠ Doppelbefundung, auffälliger Vorschlag, Vara ≥ 76) → nur rote Zeile „kein Vorbefund übernommen – Befund bitte diktieren“. Mamma-Sono allein: Normaltext wie jede Sono. Diktat: Sätze ersetzen das passende Feld (Inspektion/Mammographie/Sonographie), BI-RADS/ACR diktiert gilt. Rechnung: normalgeruest.mammo_abschnitt + voruntersuchung.mammo_geruest + nur_befund (EXE ≡ Übung). Schalter je Kürzel (nur mit Nur-Befund-Ansicht): rg an, kp aus (kp behält Kompakt-Mammo 3.35.27). Leere Liste = alter Weg (alte Ansicht für Mammo).",
+  "kuerzel": [
+   "rg"
+  ]
  }
 }

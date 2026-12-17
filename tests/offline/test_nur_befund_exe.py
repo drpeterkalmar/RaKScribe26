@@ -45,8 +45,9 @@ FELDER = ("text", "diktiert", "grau", "gekoppelt", "rot", "standard", "notizen",
 
 def sitzung(nbs, leist, ibl=None, vb=None, kz="rg", senf=None, ziel=None):
     """EXE-Weg: Gerüst wie beim Fall-Öffnen (_normalgeruest_pruefen → _nb_geruest) → nb_sitzung.Sitzung."""
-    n = F._normal(leist, ibl, vb, kz)
-    assert n is not None, "kein Gerüst"
+    n = F._normal(leist, ibl, vb, kz, nur_befund=True)   # §14: Nur-Befund-Fall (_nb_fall_an) → auch Mammo
+    if n is None:
+        return None                                       # kein Gerüst → alte Ansicht (z. B. kp + Mammo)
     _ng, g, _i = n
     ctx = F.kontext(leist, ibl, lambda _p: "", vb, kz)
     ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
@@ -79,6 +80,13 @@ with F._eingesetzt():
         evs = [dict(e) for e in f.get("ereignisse") or []]
         try:
             s = sitzung(NBS, leist, ibl, vb, kz, senf)
+            if s is None:                         # EXE: keine Sitzung (alte Ansicht) ≡ Übung: kein Nur-Befund
+                ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf)
+                if ueb is None and not (f.get("soll") or "").strip():
+                    ok_n += 1
+                else:
+                    rot.append((f["id"], "EXE ohne Gerüst, Übung/Soll mit", False))
+                continue
             for ev in evs:                       # wie die EXE: nach jeder Pause ein Ereignis, Feld = letzter Stand
                 st = s.ereignis(dict(ev), s.letzter)
             exe = (s.stand if evs else s.start()).als_dict()

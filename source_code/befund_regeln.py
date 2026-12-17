@@ -288,6 +288,7 @@ _UNNUM_RE = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hü
                        r"|^Anmerkung:", re.I)   # kaiscribe-georg-2011-n1 (Punkt 9): „Anmerkung: …“-Block
 
 _SATZENDE = (".", "!", "?", ":", ";")
+_WERT_ZEILE = re.compile(r"^(?:ACR|BI-?RADS)\s*:\s*\S{1,6}$", re.I)   # Sync: befundRegeln.ts WERT_ZEILE
 
 
 def satzform(s):
@@ -331,6 +332,8 @@ def _nummeriere_block(lines):
                 out[i] = texte[i]
     # v3.7.4: Punkt ans Ende jedes Ergebnis-Punkts (bei eingerückter Fortsetzung an deren letzte Zeile)
     for k, i in enumerate(items):
+        if _WERT_ZEILE.match(texte[i]):
+            continue   # kaiscribe-besprochenes-bauen-n2 (§14 Mammo): „ACR: B“ / „BIRADS: 2“ bleiben ohne Punkt (Hausform)
         ende = items[k + 1] if k + 1 < len(items) else len(lines)
         letzte = max(j for j in range(i, ende) if out[j].strip())
         einzug = out[letzte][:len(out[letzte]) - len(out[letzte].lstrip())]

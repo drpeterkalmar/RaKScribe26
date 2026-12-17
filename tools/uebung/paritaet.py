@@ -265,7 +265,8 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
         text = G.maskieren(g[kuerzel], namen, geb)["text"]
     else:
         ist = SF.exe_ist(f, {"leistungen": leist, "ibl": ibl, "kuerzel": kuerzel, "diktat": "",
-                             "befundstand": r.get("befundstand")}) if ks.normal_an(kuerzel) \
+                             "befundstand": r.get("befundstand"), "vorbefund": r.get("vorbefund_haus"),
+                             "nur_befund_schalter": getattr(ks.cfg, "nur_befund", None)}) if ks.normal_an(kuerzel) \
             else {"text": ""}
         text = G.maskieren({"text": ist["text"]}, namen, geb)["text"]
         if not ks.normal_an(kuerzel) or not text:
@@ -301,10 +302,19 @@ def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None,
     rechner = rechner or G.Neurechner(None)
     with f._eingesetzt():
         import sm_einfuegen as sm  # noqa: PLC0415
+    haus = {}                       # §14 Mammo-Gerüst: Vorbefund wie geruest.tag_rechnen (haus.json, nur VM)
+    try:
+        with open(os.path.join(basis, "daten", tag, "haus.json"), encoding="utf-8") as fh:
+            haus = {str(x.get("id") or ""): x.get("vorbefund") for x in (json.load(fh).get("faelle") or [])
+                    if isinstance(x, dict) and isinstance(x.get("vorbefund"), dict)}
+    except (OSError, ValueError, AttributeError):
+        haus = {}
     for r in roh.get("faelle") or []:
         fid = str(r.get("id") or "")
         if (nur and fid not in nur) or "db_leistungen" not in r:
             continue
+        if fid in haus:
+            r = dict(r, vorbefund_haus=haus[fid])
         try:
             leist = bruecke_leistungen(r.get("db_leistungen"))
             ibl = [dict(x) for x in r["ibl_liste"]] if isinstance(r.get("ibl_liste"), list) else \
