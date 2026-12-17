@@ -3567,6 +3567,28 @@
      "br.grundregeln(neu, diktat, templates, ws_kurz=False)"
     ]
    }
+  },
+  {
+   "id": "kp-ibl-auffaellig-vorschlag",
+   "titel": "Kompakt (kp): AUFFÄLLIGES IB Lab bei unauffälligem/fehlendem Senf zählt wie auffälliger Senf → der Abschnitt bekommt einen vollständigen Vorschlag (Vorschlagsfarbe): Normaltext, widersprechende Normalsätze weg, Beschreibung + Ergebnis nach Register – KOALA KL ≥ 2: K&L-Tabellensatz an die Stelle des Gelenkspalt-Satzes, Ergebnis „<Geringgradige|Mäßiggradige|Hochgradige> Gonarthrose <Seite aus Leistung> (Arthrose Grad X nach Kellgren & Lawrence).“, je Seite (rechts zuerst), nie schärfer als KOALA, KL 0/1 = Normaltext; FROG/HIPPO/LAMA/SQUIRREL/PANDA mit Baustein über die IB-Lab-Kette (widersprechender Normalsatz weg statt ⚠), ohne Baustein Vorrang-Satz der VM wörtlich; RBfracture positiv → „Verdacht auf Fraktur im Bereich …“. Senf-Reste ohne Bezug („sonst unauffällig“, „Rest unauffällig“) sind kein auffälliger Senf. Auffälliger Senf bleibt Basis, IB Lab kommt nur dazu, wenn der Senf das Thema nicht nennt (keine Doppelung). Nie im Befundfeld: „(Senf zu …)“, Abgleich-Zusatz „IB Lab: KL 2“, ersetzte Abgleich-⚠; „Senf ohne Ergebnis“ entfällt, wenn der Vorschlag ein Ergebnis hat; EINE „bitte prüfen“-Zeile („IB Lab übernommen – bitte prüfen (Titel)“ bzw. „Senf und IB Lab …“) nur in der Hinweisleiste. Echte Widersprüche Senf ↔ IB Lab der VM bleiben rote Prüfzeile. Rückweg config.ini KOMPAKT_IBL_VORSCHLAG = aus",
+   "quelle": "Peter 17.12.2026 RaK Senf (Foto), RH 34 kp knier+patdef1: Befund nur „sonst unauffällig“ + 3 rote Zeilen; Brief kaiscribe-kompakt-ibl-auffaellig-n1",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/kompakt.py": [
+     "IBL_VORSCHLAG = True",
+     "IBL_UEBERNOMMEN = \"IB Lab übernommen – bitte prüfen\"",
+     "def ibl_funde(",
+     "def ibl_einbauen(",
+     "def nur_fragment(b):"
+    ],
+    "source_code/config.py": [
+     "KOMPAKT_IBL_VORSCHLAG"
+    ],
+    "source_code/RaKScribe.py": [
+     "ibl_vorschlag=bool(getattr(CFG, \"kompakt_ibl_vorschlag\", True))"
+    ]
+   }
   }
  ]
 }

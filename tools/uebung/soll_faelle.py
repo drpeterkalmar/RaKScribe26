@@ -134,8 +134,9 @@ def exe_ist(f, fall):
             ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td)
             bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
             senf = fall.get("senf")
+            kw = {"ibl_roh": [dict(x) for x in a.ibl or []]} if "ibl_roh" in kp.vorschlag.__code__.co_varnames else {}
             v = kp.vorschlag(list(a.leistungen or []), f.templates, senf=dict(senf) if isinstance(senf, dict) else None,
-                             ctx=ctx, ibl_bausteine=bs)
+                             ctx=ctx, ibl_bausteine=bs, **kw)
         return {"text": v.text, "hinweise": list(v.hinweise) + list(getattr(v, "senf_hinweise", []) or [])}
     if not diktat:                                  # beim Öffnen: RaKScribe._normalgeruest_pruefen (sonst IB-Lab-Gerüst)
         with f._eingesetzt(), tempfile.TemporaryDirectory() as td:

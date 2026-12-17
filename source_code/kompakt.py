@@ -70,6 +70,26 @@ SENF_VORSCHLAG = True
 SENF_UEBERNOMMEN = "Senf übernommen – bitte prüfen"
 SENF_OHNE_ERGEBNIS = "Senf ohne Ergebnis – Ergebnis bitte ergänzen"
 
+# kaiscribe-kompakt-ibl-auffaellig-n1 (Peter 17.12.2026, RH 34 knier+patdef1: Senf „unauffällig“, IB Lab KOALA KL 2 → Kompakt
+# zeigte nur „sonst unauffällig“ + 3 rote Zeilen „(Senf zu KOALA: unauffällig)“, „IB Lab: KL 2“, „Senf ohne Ergebnis“):
+# Auffälliges IB Lab zählt wie auffälliger Senf – der Abschnitt bekommt einen vollständigen Vorschlag (Farbe wie der
+# Senf-Vorschlag, Vorschlag.senf_zeilen): Normaltext, Widerspruch-Normalsätze weg, Beschreibung + Ergebnis nach dem
+# Register (KOALA: K&L-Tabelle/KL_ADJEKTIV + K&L-Klammer, Seite aus der Leistung; nie schärfer als IB Lab). Module mit
+# eigenem Baustein (FROG/HIPPO/LAMA/SQUIRREL/PANDA) setzt die IB-Lab-Kette ein wie bisher; ohne Baustein der Vorrang-Satz der
+# VM wörtlich; RBfracture positiv → „Verdacht auf Fraktur …“. Gilt nur, wenn der Senf dieses Abschnitts unauffällig ist
+# oder fehlt; auffälliger Senf bleibt Basis, IB Lab kommt nur dazu, wenn der Senf das Thema nicht nennt (keine Doppelung).
+# Senf-Reste ohne Bezug („sonst unauffällig“, „Rest unauffällig“ – bleiben übrig, wenn die VM den Satz zur Region an IB Lab
+# abgibt) sind kein auffälliger Senf. Abgleich-Zeilen „(Senf zu …)“ nie; höchstens EINE „bitte prüfen“-Zeile je Fall, nur
+# in der Hinweisleiste; echte Widersprüche Senf ↔ IB Lab der VM bleiben rote Prüfzeile (halten „Übernehmen“ an).
+# Rückweg ohne neue Version: config.ini KOMPAKT_IBL_VORSCHLAG = aus.
+IBL_VORSCHLAG = True
+IBL_UEBERNOMMEN = "IB Lab übernommen – bitte prüfen"
+SENF_IBL_UEBERNOMMEN = "Senf und IB Lab übernommen – bitte prüfen"
+_FRAGMENT = re.compile(r"^\s*(?:sonst|ansonsten|im\s+übrigen|übrige[snr]?|rest(?:liche[snr]?)?|der\s+rest|im\s+rest)"
+                       r"(?:\s+\w+)?\s+(?:unauffällig\w*|regelrecht\w*|ohne\s+(?:befund|besonderheiten)|o\.\s?b\.)\s*\.?\s*$",
+                       re.I)
+_SENF_ZU = re.compile(r"^\s*\(\s*Senf\s+zu\b", re.I)
+
 
 # ───────────────────────────── Ansicht je Kürzel ─────────────────────────────
 def ansicht(benutzer, liste, gemerkt=None):
@@ -349,7 +369,17 @@ def senf_stand(d, leistungen=None):
             ziel.vara.append(inhalt)
         else:
             ziel.zusatz.append(inhalt)
+    for b in stand.bloecke:                # ibl-auffaellig-n1: nur Senf-Rest („sonst unauffällig“) = unauffällig
+        if nur_fragment(b):
+            b.befund, b.status = [], "unauffällig"
     return stand
+
+
+def nur_fragment(b):
+    """ibl-auffaellig-n1 (RH 34): Senf-Block, dessen Befund nur aus Resten ohne Bezug besteht („sonst unauffällig“, „Rest
+    unauffällig“ – die VM hat den Satz zur Region an IB Lab abgegeben), ohne Nebenbefund/Ergebnis?"""
+    return bool(b.befund) and all(_FRAGMENT.match(z) for z in b.befund) and not b.neben and not b.ergebnis \
+        and not b.vorbefund
 
 
 # ── kaiscribe-uebung-geruest-fehlt-n3 (RH57 kp, Übung 09.12.2026): Senf-Vermerke gehören nicht in den Befund ─────────
@@ -842,6 +872,313 @@ def _hat_ergebnis(b):
     return any(z.strip() and not _SIEHE_IBL.match(z) for z in b.ergebnis)
 
 
+# ───────────────────────────── IB Lab auffällig → Vorschlag (kaiscribe-kompakt-ibl-auffaellig-n1) ─────────────────────────
+_KL_LANG = re.compile(r"Kellgren[\s-]*(?:&|und)?[\s-]*Lawrence[\s-]*(?:Grad|Score)?(?:\s+(rechts|links))?\s*:?\s*([0-4])\b",
+                      re.I)
+_KL_KURZ = re.compile(r"(?<![A-Za-z])KL\s*([0-4])(?:\s+(re|li|rechts|links|bds|beidseits)\b\.?)?", re.I)
+_SEITE_SATZ = re.compile(r"(?<![a-zäöüß])(rechts|links|beidseits|beidseitig)(?![a-zäöüß])", re.I)
+_SEITE_KURZ = {"re": "rechts", "rechts": "rechts", "li": "links", "links": "links", "bds": "beidseits",
+               "beidseits": "beidseits", "beidseitig": "beidseits"}
+_IBL_ABGLEICH = re.compile(r"\b(?:IB\s*-?\s*Lab|KOALA|HIPPO|FROG|LAMA|SQUIRREL|PANDA|RBfracture)\b|\bKL\s*\d", re.I)
+_UNKLAR = re.compile(r"Seite\s+unklar|widersprüchlich|Seite\s+fehlt", re.I)
+_RBF = re.compile(r"RBfracture\s+meldet\s+(?:eine\s+)?Fraktur\s*(.*?)\s*(?:[–-]\s*bitte\s+prüfen)?\s*\.?\s*$", re.I)
+_VORRANG_SATZ = re.compile(r"^\s*IB\s*Lab\s*:\s*(HIPPO|FROG|LAMA|SQUIRREL|PANDA|KOALA)\s+(.+)$", re.I)
+_KLAMMER_SENF = re.compile(r"\s*\(\s*Senf\s*:[^()]*\)")
+# Thema, das ein auffälliger Senf schon nennt → IB Lab kommt nicht dazu (wie ris-mods senf_abgleich.REGION_SACH)
+_IBL_THEMA = {"koala": re.compile(r"gonarthr|femorotibial|tibiofemoral|kellgren|osteophyt|gelenks?spalt", re.I),
+              "hippo": re.compile(r"cox\w*|dysplas|\blce\b|\bccd\b|überdach|pfannendach|beckenschiefst|beinlängendiff", re.I),
+              "lama": re.compile(r"beinachs|genu\s+va|valgisch|varisch|\bhka\b|\bmad\b|beinlängendiff", re.I),
+              "frog": re.compile(r"hallux|gewölb|plattfu|senkfu|hohlfu|spreizfu|knickfu|\bpes\s|metatarsus|digitus", re.I),
+              "squirrel": re.compile(r"skolio|cobb|seitverbieg|lordos|kyphos", re.I),
+              "panda": re.compile(r"knochenalter|skelettalter", re.I),
+              "rbfracture": re.compile(r"fraktur|frakturlinie", re.I)}
+
+
+# Normalsätze der Vorlage zum Thema eines IB-Lab-Moduls (ohne eigenen Baustein, Vorrang-Satz als Ergebnis) → weg
+_IBL_THEMA_NORMAL = {"hippo": re.compile(r"pfannendach|pfannendächer|überdach|deckung\s+der\s+hüftk", re.I),
+                     "lama": re.compile(r"achse|beinlänge", re.I),
+                     "frog": re.compile(r"fu(?:ß|ss)gewölbe|stellung\s+der\s+phalangen|fu(?:ß|ss)skelett", re.I),
+                     "squirrel": re.compile(r"lot\b|skoli|seitverbieg|schwingung|achs", re.I),
+                     "panda": re.compile(r"skelettalter|knochenalter", re.I)}
+_NORMALSATZ = re.compile(r"regelrecht|regulär|\bnorm|ordnungsgemäß|unauffällig|\bgute?\b|gleichhoch|kongruent|symmetrisch",
+                         re.I)
+_KETTE_WIDERSPRUCH = re.compile(r"^\s*⚠\s*Prüfen:\s*([A-Z]+):\s*Befundtext\s*„(.+?)“\s*widerspricht\s+IB\s*Lab", re.I)
+
+
+@dataclass
+class IblFund:
+    modul: str
+    grade: dict = field(default_factory=dict)      # KOALA: Seite („rechts“/„links“/"" = ohne Seite) → K&L-Grad
+    satz: str = ""                                 # Ergebnissatz (Vorrang-Satz der VM wörtlich bzw. RBfracture)
+    unklar: str = ""                               # IB Lab pathologisch, aber Seite/Grad unklar → nur Hinweis
+    quelle: List[str] = field(default_factory=list)   # Abgleich-Zeilen, die dieser Vorschlag ersetzt
+
+
+def _kl_aus(texte):
+    """Texte (IB-Lab-Baustein, Senf-Abgleich) → {seite: K&L-Grad} (höchster je Seite; "" = ohne Seite)."""
+    out = {}
+
+    def setzen(s, g):
+        s = _SEITE_KURZ.get((s or "").lower().rstrip("."), "")
+        s = "" if s == "beidseits" else s              # „KL 3 bds.“ = höchster Grad beider Seiten, nie je Seite
+        out[s] = max(out.get(s, 0), int(g))
+
+    for t in texte or []:
+        for satz in re.split(r"(?<=[.;])\s+", " ".join(str(t or "").split())):
+            seite_satz = {m.lower() for m in _SEITE_SATZ.findall(satz)}
+            for m in _KL_LANG.finditer(satz):
+                setzen(m.group(1) or (next(iter(seite_satz)) if len(seite_satz) == 1 else ""), m.group(2))
+            for m in _KL_KURZ.finditer(satz):
+                setzen(m.group(2) or (next(iter(seite_satz)) if len(seite_satz) == 1 else ""), m.group(1))
+    return out
+
+
+def _vorrang_feld(d):
+    """„IB Lab: KOALA …“-Sätze der VM (Vorrang IB Lab vor Senf: zeilen_feld bzw. eintraege[a_…].vorrang.feld)."""
+    out = []
+    if not isinstance(d, dict):
+        return out
+    quellen = [d.get("zeilen_feld") or []] + [((e.get("vorrang") or {}).get("feld") or []) for e in d.get("eintraege") or []
+                                              if isinstance(e, dict) and isinstance(e.get("vorrang"), dict)]
+    for q in quellen:
+        for z in q:
+            z = _RH_VORN.sub("", " ".join(str(z).split()), count=1)
+            if _VORRANG_SATZ.match(z) and z not in out:
+                out.append(z)
+    return out
+
+
+_NIE = re.compile(r"(?!x)x")
+
+
+def _kette_widerspruch_weg(report, titel):
+    """IB-Lab-Vorschlag-Abschnitt: „⚠ Prüfen: HIPPO: Befundtext „…“ widerspricht IB Lab“ (Kette) → der genannte Normalsatz
+    fällt weg (der Vorschlag folgt IB Lab), die Zeile geht als Info in die Hinweisleiste. → (Text, Infos)."""
+    zeilen = report.split("\n")
+    bl = next((b for b in _bf.bloecke(report) if (b["titel"] or "").strip() == (titel or "").strip()), None)
+    if bl is None or not bl["befund"]:
+        return report, []
+    a, e = bl["befund"]
+    infos, raus = [], []
+    for i in range(a, e):
+        m = _KETTE_WIDERSPRUCH.match(zeilen[i])
+        if not m:
+            continue
+        satz = m.group(2).strip()
+        treffer = False
+        for j in range(a, e):
+            if j != i and satz in zeilen[j]:
+                zeilen[j] = " ".join(zeilen[j].replace(satz, " ").split())
+                treffer = True
+        if treffer:
+            raus.append(i)
+            infos.append(f"{m.group(1)}: „{satz}“ weggelassen – widerspricht IB Lab")
+    for i in reversed(raus):
+        del zeilen[i]
+    return "\n".join(zeilen), infos
+
+
+def _kette_auffaellig(report, titel, kette, normal_erg):
+    """Hat die IB-Lab-Kette (FROG/HIPPO/LAMA/SQUIRREL/PANDA mit eigenem Baustein) in den Normaltext `titel` ein auffälliges
+    Ergebnis gesetzt? (normale Werte wie „Regelrechte Beinachse …“ und der Schlusssatz zählen nicht)"""
+    import ibl_bausteine as _ib
+    bl = next((b for b in _bf.bloecke(report) if (b["titel"] or "").strip() == (titel or "").strip()), None)
+    if bl is None or not bl["ergebnis"] or not kette:
+        return False
+    normal_n = {br.vorlage_normalisieren(re.sub(r"^\s*\d+\.\s*", "", z)) for z in normal_erg or [] if z.strip()}
+    kette_n = [" ".join(str(k).split()) for k in kette if str(k).strip()]
+    zeilen = report.split("\n")
+    for z in zeilen[bl["ergebnis"][0]:bl["ergebnis"][1]]:
+        s = re.sub(r"^\s*\d+\.\s*", "", z).strip()
+        if not s or s.lower().startswith("anmerkung") or br.vorlage_normalisieren(s) in normal_n:
+            continue
+        if not any(k and (k in s or s in k) for k in kette_n):
+            continue
+        if _ib.ist_schluss(s) or _ib._NORMAL.search(s.lower()):
+            continue
+        return True
+    return False
+
+
+def ibl_funde(l, block, st, senf, ibl_roh, module_da, unters):
+    """IB-Lab-Befunde (auffällig) für die CAS-Untersuchung l → [IblFund]. Quellen: rohe IB-Lab-Bausteine der Brücke
+    (KOALA – ibl_bausteine.aus_liste lässt KOALA seit Punkt 61 weg), Senf-Abgleich der VM (Zusatz „IB Lab: KL 2“, Vorrang-
+    Satz „IB Lab: KOALA …“, „⚠ Prüfen: RBfracture meldet Fraktur …“). Module mit eigenem Baustein (module_da) setzt die
+    IB-Lab-Kette selbst ein → hier nicht."""
+    kurz = [x.kurz for x in unters if x.kurz]
+    eigen = (l.kurz or "")
+
+    def gehoert(z):
+        return _senf.modul_kuerzel(z, kurz) == eigen
+
+    zusatz = [z for b in (st.bloecke if st is not None else []) for z in b.zusatz if not _SENF_ZU.match(z)]
+    pruef = [z for b in (st.bloecke if st is not None else []) for z in b.pruef]
+    feld = _vorrang_feld(senf)
+    out = []
+    # KOALA (Knie a.p., nicht neben Ganzbein/Prothese – wie die Weiche)
+    if "knie" in (l.regionen or set()) and _knie_frontal(l, " ".join([l.label or "", l.vorlage or ""]).lower()):
+        texte, quelle = [], []
+        for d in ibl_roh or []:
+            if isinstance(d, dict) and str(d.get("modul") or "").lower() == "koala":
+                texte += [str(x) for x in (d.get("befundteil") or []) + (d.get("ergebnis") or [])]
+                if any(_UNKLAR.search(str(h)) for h in d.get("hinweise") or []):
+                    return [IblFund("koala", unklar="IB Lab KOALA: Seite/Grad unklar")]
+        abgl_feld = [z for z in feld if re.search(r"\bKOALA\b", z) and gehoert(z)]
+        abgl_zus = [z for z in zusatz if re.search(r"\bKOALA\b|\bKL\s*\d", z) and gehoert(z)]
+        quelle = abgl_feld + abgl_zus
+        unklar = [z for z in pruef + zusatz if re.search(r"KOALA|\bKL\s", z) and _UNKLAR.search(z)]
+        if unklar:
+            return [IblFund("koala", unklar=re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", unklar[0]), quelle=unklar + quelle)]
+        # Vorrang: Baustein (je Seite) > Vorrang-Satz der VM (Abholer-Wortlaut) > Kurzform „IB Lab: KL 2 re.“
+        g = _kl_aus(texte) or _kl_aus(abgl_feld) or _kl_aus(abgl_zus)
+        s = l.seite if l.seite in ("rechts", "links", "beidseits") else ""
+        if s in ("rechts", "links"):
+            g = {s: g[s]} if s in g else ({s: g[""]} if "" in g and not ({"rechts", "links"} & set(g)) else {})
+        elif s == "beidseits":
+            if "" in g and not ({"rechts", "links"} & set(g)):
+                g = {}                                   # beide Knie, Grad ohne Seite → nie raten
+            g = {k: v for k, v in g.items() if k in ("rechts", "links")}
+        else:
+            g = {"": max(g.values())} if g and len(set(g.values())) == 1 else {}
+        if any(v >= 2 for v in g.values()):              # VM/Register: KL ≥ 2 auffällig, KL 0/1 Normaltext
+            out.append(IblFund("koala", grade={k: v for k, v in g.items()}, quelle=quelle))
+    # Module ohne eigenen Baustein: Vorrang-Satz der VM wörtlich als Ergebnis
+    for z in feld:
+        m = _VORRANG_SATZ.match(z)
+        mod = m.group(1).lower()
+        if mod == "koala" or mod in module_da or not gehoert(z):
+            continue
+        satz = _KLAMMER_SENF.sub("", m.group(2)).strip()
+        satz = re.sub(r"\s*[–-]\s*bitte\s+(?:am\s+Bild\s+)?prüfen\.?", "", satz).strip()
+        if satz:
+            out.append(IblFund(mod, satz=satz if satz.endswith(".") else satz + ".",
+                               quelle=[z] + [x for x in zusatz if _senf.modul_kuerzel(x, kurz) == eigen
+                                             and re.search(rf"\b{mod}\b", x, re.I)]))
+    # RBfracture positiv (VM: „⚠ Prüfen: RBfracture meldet Fraktur <Region>“) – nur im Block dieser Untersuchung
+    for z in (block.pruef if block is not None else []):
+        m = _RBF.search(z)
+        if m:
+            wo = m.group(1).strip(" .")
+            out.append(IblFund("rbfracture", satz=f"Verdacht auf Fraktur{(' im Bereich ' + wo) if wo else ''}.", quelle=[z]))
+    return out
+
+
+def _kl_text(g, seite_titel):
+    """KOALA-Grade → (Befundsätze K&L-Tabelle, Ergebniszeilen „Geringgradige Gonarthrose rechts (Arthrose Grad 2 …).“)."""
+    teile = sorted(((s, v) for s, v in g.items() if v >= 2), key=lambda x: {"rechts": 0, "links": 1}.get(x[0], 2))
+    if not teile:
+        return [], []
+    tab = br.KL_TABELLE
+    if len(teile) == 2 and teile[0][1] == teile[1][1]:
+        v = teile[0][1]
+        return ([f"Beidseits {tab[v][0].lower()}{tab[v][1:]}"],
+                [f"{br.KL_ADJEKTIV[v]} Gonarthrose beidseits {br.kl_klammer(v)}."])
+    bef, erg = [], []
+    for s, v in teile:
+        s_txt = s or seite_titel
+        if len(teile) == 1:
+            bef.append(tab[v])
+        else:
+            bef.append(f"{s.capitalize()} {tab[v][0].lower()}{tab[v][1:]}")
+        erg.append(f"{br.KL_ADJEKTIV[v]} Gonarthrose{(' ' + s_txt) if s_txt else ''} {br.kl_klammer(v)}.")
+    return bef, erg
+
+
+def fund_text(f, seite_titel=""):
+    """IblFund → (Befundsätze, Ergebniszeilen)."""
+    if f.modul == "koala":
+        return _kl_text(f.grade, seite_titel)
+    if f.modul == "rbfracture":
+        return [f.satz], [f.satz]
+    return [], [f.satz]
+
+
+def _satz_teile(zeile):
+    return [zeile[a:e].strip() for a, e in br.saetze_mit_lage(zeile) if zeile[a:e].strip()] or [zeile.strip()]
+
+
+def ibl_einbauen(report, titel, funde, normal_erg=(), mit_senf=False):
+    """Vorschlag in den Abschnitt `titel` des fertigen Texts (nach der IB-Lab-Kette): mit_senf=False (Normaltext) →
+    Widerspruch-Normalsätze im Befund weg, Beschreibung an ihre Stelle (sonst ans Ende), Normal-Ergebnis → IB-Lab-Ergebnis;
+    mit_senf=True (auffälliger Senf bleibt) → Beschreibung ans Ende des Befunds, Ergebnis dazu. → (Text, neue Zeilen)."""
+    zeilen = report.split("\n")
+    bl = next((b for b in _bf.bloecke(report) if (b["titel"] or "").strip() == titel.strip()), None)
+    if bl is None or not funde:
+        return report, []
+    seite_titel = next(iter({m.lower() for m in _SEITE_SATZ.findall(titel)}), "")
+    bef_neu, erg_neu = [], []
+    for f in funde:
+        b, e = fund_text(f, seite_titel if seite_titel in ("rechts", "links") else "")
+        bef_neu += [x for x in b if x not in bef_neu]
+        erg_neu += [x for x in e if x not in erg_neu]
+    if not (bef_neu or erg_neu):
+        return report, []
+    neu_zeilen = []
+    # Ergebnis zuerst (Zeilennummern des Befunds davor bleiben gültig)
+    normal_n = {br.vorlage_normalisieren(re.sub(r"^\s*\d+\.\s*", "", z)) for z in normal_erg if z.strip()}
+    if bl["ergebnis"] and any(zeilen[i].strip() for i in range(*bl["ergebnis"])):
+        a, e = bl["ergebnis"]
+        inhalt = [i for i in range(a, e) if zeilen[i].strip()]
+        weg = [] if mit_senf else [i for i in inhalt if br.vorlage_normalisieren(re.sub(r"^\s*\d+\.\s*", "", zeilen[i]))
+                                   in normal_n]
+        bleiben = [re.sub(r"^\s*\d+\.\s*", "", zeilen[i]) for i in inhalt if i not in weg]
+        anm = [z for z in bleiben if z.strip().lower().startswith("anmerkung")]
+        bleiben = [z for z in bleiben if z not in anm]
+        neu = (bleiben + erg_neu) if mit_senf else (erg_neu + bleiben)
+        if anm:
+            neu += [""] + anm
+        zeilen[inhalt[0]:inhalt[-1] + 1] = neu
+        neu_zeilen += erg_neu
+    elif erg_neu and bl["ergebnis"]:
+        zeilen[bl["ergebnis"][0]:bl["ergebnis"][0]] = erg_neu
+        neu_zeilen += erg_neu
+    elif erg_neu:
+        ende = bl["ende"]
+        while ende > bl["start"] and not zeilen[ende - 1].strip():
+            ende -= 1
+        zeilen[ende:ende] = ["", "## Ergebnis"] + erg_neu
+        neu_zeilen += erg_neu
+    if bl["befund"] and (bef_neu or not mit_senf):
+        a, e = bl["befund"]
+        inhalt = [i for i in range(a, e) if zeilen[i].strip() and not zeilen[i].strip().startswith("⚠")]
+        stelle = None
+        if not mit_senf:
+            befunde = []
+            for t in erg_neu:
+                befunde += br.widerspruch_befunde(t)
+            thema = [_IBL_THEMA_NORMAL[f.modul] for f in funde if f.modul in _IBL_THEMA_NORMAL
+                     and _IBL_THEMA_NORMAL[f.modul].search(f.satz or "")]       # nur Normalsätze zum selben Thema
+            for i in inhalt:
+                z = zeilen[i]
+                weg = {(x, y) for x, y, _ids in (br.widerspruch_saetze(z, befunde) if befunde else [])}
+                weg |= {(x, y) for x, y in br.saetze_mit_lage(z) if any(rx.search(z[x:y]) for rx in thema)
+                        and _NORMALSATZ.search(z[x:y])}
+                if not weg:
+                    continue
+                saetze, ein = [], None
+                for x, y in br.saetze_mit_lage(z):
+                    if (x, y) in weg:
+                        ein = len(saetze)               # Beschreibung an die Stelle des letzten Widerspruch-Satzes
+                        continue
+                    if z[x:y].strip():
+                        saetze.append(z[x:y].strip())
+                zeilen[i] = " ".join(saetze)
+                stelle = (i, saetze, ein)
+        if stelle is None and inhalt and bef_neu:
+            j = inhalt[-1]
+            stelle = (j, [zeilen[j].strip()], 1)
+        if stelle is not None and bef_neu:
+            i, saetze, ein = stelle
+            saetze = saetze[:ein] + bef_neu + saetze[ein:]
+            zeilen[i] = " ".join(x for x in saetze if x)
+            neu_zeilen.append(zeilen[i])
+    elif bef_neu:
+        k = bl["titel_zeile"] if bl["titel_zeile"] is not None else bl["start"]
+        zeilen[k + 1:k + 1] = ["", "## Befund"] + bef_neu
+        neu_zeilen += bef_neu
+    return br.ergebnis_nummerieren("\n".join(zeilen)), neu_zeilen
+
+
 def senf_zeilen_im_text(text, titel, ibl_zeilen=()):
     """Zeilen der Abschnitte `titel` (Senf-Vorschlag), die aus dem Senf stammen: Befund-/Ergebniszeilen ohne Überschriften,
     ⚠-Zeilen, IB-Lab-Sätze und „Anmerkung:“ → für die Farbe im Feld (nur Anzeige)."""
@@ -865,12 +1202,14 @@ def senf_zeilen_im_text(text, titel, ibl_zeilen=()):
 
 
 def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, funktion_ein=True, senf_im_befund=None,
-              senf_vorschlag=None):
+              senf_vorschlag=None, ibl_roh=None, ibl_vorschlag=None):
     """Befundvorschlag beim Öffnen (Kompakt). leistungen = CAS-Leistungen (dicts der Brücke), senf = Senf-Ablage (dict,
     nur „fertig“ zählt), ctx = pipeline.Kontext mit cas/ibl (llm wird gesperrt), ibl_bausteine = Bausteine (für die
     Zuordnung der Prüfzeilen). funktion_ein = Grund + Funktionsaufnahmen derselben CAS-Leistung als EIN Abschnitt
     (Kompakt; das Gerüst von rg bleibt bei zwei Abschnitten wie nach dem Diktat), senf_im_befund = None → SENF_IM_BEFUND,
     senf_vorschlag = None → SENF_VORSCHLAG (auffälliger Senf = Befund-Vorschlag des Abschnitts, wie im SM-Fenster).
+    ibl_roh = IB-Lab-Bausteine wie von der Brücke (dicts, auch KOALA), ibl_vorschlag = None → IBL_VORSCHLAG (auffälliges IB
+    Lab = Vorschlag wie auffälliger Senf, kaiscribe-kompakt-ibl-auffaellig-n1).
     → Vorschlag (text "" = nichts zu zeigen)."""
     templates = templates or {}
     unters = _untersuchungen(leistungen, templates)
@@ -891,6 +1230,19 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
     senf_abschnitte = []                                # senf-vorschlag-wie-sm-n1: (interner Titel, Senf-Titel)
     if st is not None:                                 # n3 (RH57): Kombi-Block je CAS-Untersuchung aufteilen
         st.bloecke = _bloecke_aufteilen(st.bloecke, unters, leistungen, tm, templates)
+    ibl_vs = IBL_VORSCHLAG if ibl_vorschlag is None else ibl_vorschlag
+    module_da = {getattr(b, "modul", "") for b in ibl_bausteine or []}
+    ibl_aktionen = []                                   # ibl-auffaellig-n1: (interner Titel, Funde, Normal-Ergebnis, mit Senf)
+    ibl_normal = []                                     # … Abschnitte mit Normaltext (IB-Lab-Kette kann auffällig einsetzen)
+    verbraucht = set()                                  # Abgleich-Zeilen, die ein IB-Lab-Vorschlag ersetzt
+    ibl_info = []                                       # IB-Lab-Abgleich für die Hinweisleiste (nie ins Befundfeld)
+    uebernommen = []                                    # (Kopf, Titel) – EINE „bitte prüfen“-Zeile am Ende
+
+    def ibl_pruef_weg(zeilen):
+        """ibl-auffaellig-n1: Abgleich-⚠, die ein IB-Lab-Vorschlag ersetzt (RBfracture, KOALA unklar → Hinweisleiste),
+        nie ins Befundfeld. Echte Widersprüche Senf ↔ IB Lab („⚠ Prüfen: Senf Pes planus – FROG …“) bleiben rote
+        Prüfzeilen (halten „Übernehmen“ an, Register kp-senf-nie-im-befund)."""
+        return [z for z in zeilen if not (ibl_vs and z in verbraucht)]
 
     def senf_block_fuer(l):
         if st is None:
@@ -936,11 +1288,24 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
             titel = b.name or intern
             if titel != intern:
                 titel_tausch.append((intern, titel))
-            t, h = _senf_teil(_senf_vorschlag_block(b), intern, [], st.vorbefund_datum, ibl_da)
+            funde = ibl_funde(l, b, st, senf, ibl_roh, module_da, unters) if ibl_vs else []
+            senf_satz = " ".join(b.befund + b.neben + b.ergebnis)
+            for f in funde:
+                verbraucht.update(f.quelle)
+                if f.unklar:
+                    ibl_info.append(f.unklar)
+            funde = [f for f in funde if not f.unklar and not _IBL_THEMA.get(f.modul, _NIE).search(senf_satz)]
+            sb = _senf_vorschlag_block(b)
+            sb.pruef = ibl_pruef_weg(sb.pruef)
+            t, h = _senf_teil(sb, intern, [], st.vorbefund_datum, ibl_da)
             teile.append(t)
             herkunft += h
             senf_abschnitte.append((intern, titel))
-            v.senf_hinweise.append(f"{SENF_UEBERNOMMEN} ({titel})")
+            if funde:                                   # ibl-auffaellig-n1: Senf + IB Lab gemischt, keine Doppelung
+                ibl_aktionen.append((intern, funde, [], True))
+                uebernommen.append((SENF_IBL_UEBERNOMMEN, titel))
+            else:
+                uebernommen.append((SENF_UEBERNOMMEN, titel))
             v.senf_hinweise += [f"Senf {z}" for z in vergleich if z] + list(b.vara)
             v.senf_texte += [x for x in [senf_hinweis(b, titel, vergleich)] + list(b.vara) if x]
             vergleich = []
@@ -950,13 +1315,28 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
         n = funktion_normal(l, paare[id(l)], templates) if id(l) in paare else normal_teil(l, templates)
         if not n:
             continue
+        funde = ibl_funde(l, treffer[1] if treffer else None, st, senf, ibl_roh, module_da, unters) if ibl_vs else []
+        for f in funde:
+            verbraucht.update(f.quelle)
+            if f.unklar:
+                ibl_info.append(f.unklar)
+        funde = [f for f in funde if not f.unklar]
+        m_nt = _NT.match(n.strip())
+        normal_erg = (m_nt.group("ergebnis") or "").strip().split("\n") if m_nt else []
+        titel_n = _titel(n)
+        if funde:                                     # ibl-auffaellig-n1: auffälliges IB Lab = Vorschlag dieses Abschnitts
+            ibl_aktionen.append((titel_n, funde, normal_erg, False))
+        elif ibl_vs:
+            ibl_normal.append((titel_n, normal_erg, treffer[1].name if treffer is not None else ""))
         if treffer is not None:                       # Senf: „unauffällig“ → Normalgerüst, Titel wie der Senf
             i, b = treffer
             benutzt.add(i)
             if b.name and b.name != _titel(n):
                 titel_tausch.append((_titel(n), b.name))
+            if funde:
+                uebernommen.append((IBL_UEBERNOMMEN, b.name or titel_n))
             extra = [z if z.startswith("⚠") else z for z in b.vara] + \
-                    [z if z.startswith("⚠") else PRUEF + z for z in b.pruef]
+                    [z if z.startswith("⚠") else PRUEF + z for z in ibl_pruef_weg(b.pruef)]
             if b.inhalt:                              # lws-becken-n1: Senf-Text nie in den Befund → Hinweisleiste
                 h = senf_hinweis(b, b.name or _titel(n), vergleich)
                 vergleich = []
@@ -968,6 +1348,8 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
             if extra:
                 n = _pruef_einsetzen(n, {None: extra})
                 herkunft += [(z, "vara" if z in b.vara else "pruefen") for z in extra]
+        elif funde:
+            uebernommen.append((IBL_UEBERNOMMEN, titel_n))
         teile.append(n)
         herkunft += [(z, "geruest") for z in n.split("\n") if z.strip() and not z.startswith("## ")
                      and not any(z == h for h, _q in herkunft)]
@@ -994,13 +1376,19 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
         return v
     # Zusatz-Zeilen des Abgleichs („IB Lab: …“, „Rho: …“) ohne eigenen Baustein → Prüfzeile; mit Baustein setzt die
     # IB-Lab-Kette selbst den Regel-Register-Wortlaut ein (nie doppelt)
-    module_da = {getattr(b, "modul", "") for b in ibl_bausteine or []}
     if st is not None:
         offen = {}
         for b in st.bloecke:
             for z in b.zusatz:
                 m = next((m for m, rx in _senf._MODUL_ZEILE if rx.search(z)), None)
                 if m and m in module_da:
+                    continue
+                neu_weg = ibl_vs and not senf_text     # alter Weg (KOMPAKT_SENF = befund) bleibt wie er war
+                if neu_weg and (_SENF_ZU.match(z) or z in verbraucht):   # ibl-auffaellig-n1: nie „(Senf zu …)“
+                    continue
+                if neu_weg and _IBL_ABGLEICH.search(z):  # IB-Lab-Abgleich ohne Vorschlag → Hinweisleiste, nie ins Feld
+                    if z not in ibl_info:
+                        ibl_info.append(z)
                     continue
                 s = PRUEF + z
                 offen.setdefault(b.name or None, []).append(s)
@@ -1026,6 +1414,22 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
                     v.hinweise.append(h)
             report = _pruef_einsetzen(report, je)
         v.hinweise += [h for h in (erg.cas_hinweise or []) if h not in v.hinweise]
+    ibl_titel = []                                    # ibl-auffaellig-n1: Abschnitte mit IB-Lab-Vorschlag (Farbe)
+    ibl_zeilen = []
+    for titel_i, funde, normal_erg, mit_senf in ibl_aktionen:
+        report, neu = ibl_einbauen(report, titel_i, funde, normal_erg, mit_senf)
+        if neu:
+            ibl_titel.append(titel_i)
+            ibl_zeilen += neu
+            herkunft += [(z, "ibl") for z in neu]
+    kette = getattr(v.ibl, "zeilen", None) or []
+    for titel_i, normal_erg, senf_name in ibl_normal:  # IB-Lab-Kette hat Auffälliges in einen Normaltext gesetzt
+        if _kette_auffaellig(report, titel_i, kette, normal_erg):
+            ibl_titel.append(titel_i)
+            uebernommen.append((IBL_UEBERNOMMEN, senf_name or titel_i))
+    for titel_i in ibl_titel:                         # Vorschlag folgt IB Lab: widersprechender Normalsatz raus, nie ⚠ im Feld
+        report, weg = _kette_widerspruch_weg(report, titel_i)
+        ibl_info += [x for x in weg if x not in ibl_info]
     if ohne_ergebnis:   # n3 (RH57 kp: Knie fehlte im Ergebnis): nie ein erfundenes Ergebnis – rote Prüfzeile am Abschnitt
         fehlt = {}
         for bl in _bf.bloecke(report):
@@ -1044,6 +1448,20 @@ def vorschlag(leistungen, templates, senf=None, ctx=None, ibl_bausteine=None, fu
     if senf_abschnitte:
         v.senf_zeilen = senf_zeilen_im_text(v.text, [t for p in senf_abschnitte for t in p],
                                             getattr(v.ibl, "zeilen", None) or [])
+    if ibl_titel:                                     # ibl-auffaellig-n1: ganzer IB-Lab-Vorschlag in Vorschlagsfarbe
+        namen = set(ibl_titel) | {b for a, b in titel_tausch if a in ibl_titel}
+        v.senf_zeilen += [z for z in senf_zeilen_im_text(v.text, namen) if z not in v.senf_zeilen]
+    if uebernommen:                                   # höchstens EINE „bitte prüfen“-Zeile
+        koepfe = {k for k, _t in uebernommen}
+        kopf = (SENF_IBL_UEBERNOMMEN if SENF_IBL_UEBERNOMMEN in koepfe or len(koepfe) > 1 else next(iter(koepfe)))
+        titel_l = list(dict.fromkeys(t for _k, t in uebernommen if t))
+        v.senf_hinweise.insert(0, f"{kopf} ({'; '.join(titel_l)})" if titel_l else kopf)
+    for z in ibl_info:                                # IB-Lab-Abgleich ohne Vorschlag: Info in der Hinweisleiste
+        t = re.sub(r"\s*[–-]\s*bitte\s+(?:am\s+Bild\s+)?prüfen\.?$", "", z).strip()
+        t = t if uebernommen else (t + " – bitte prüfen" if not any("bitte prüfen" in h for h in v.hinweise
+                                                                     + v.senf_hinweise) else t)
+        if t and t not in v.hinweise:
+            v.hinweise.append(t)
     v.vara = any(q == "vara" for _z, q in herkunft)
     v.herkunft = herkunft
     v.teile = len(teile)

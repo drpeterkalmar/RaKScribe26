@@ -6954,7 +6954,9 @@ class RaKScribeApp(ctk.CTk):
             return _kp.vorschlag(a.leistungen or [], RADIOLOGY_TEMPLATES, senf=self._kp_senf_daten(), ctx=ctx,
                                  ibl_bausteine=bausteine,
                                  senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False)),
-                                 senf_vorschlag=bool(getattr(CFG, "kompakt_senf_vorschlag", True)))
+                                 senf_vorschlag=bool(getattr(CFG, "kompakt_senf_vorschlag", True)),
+                                 ibl_roh=list(getattr(a, "ibl", None) or []) if self._ibl_an() else [],   # ibl-auffaellig-n1
+                                 ibl_vorschlag=bool(getattr(CFG, "kompakt_ibl_vorschlag", True)))
         except Exception:
             self._kp_fehler = getattr(self, "_kp_fehler", 0) + 1
             log_exception("[KOMPAKT] Vorschlag nicht gebaut")

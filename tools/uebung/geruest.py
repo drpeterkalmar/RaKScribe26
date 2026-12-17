@@ -206,8 +206,10 @@ class Ks:
             text, senf_text, hinweise, normal = "", None, [], False
             if a == self.kp.KOMPAKT:
                 try:
+                    kw = ({"ibl_roh": [dict(x) for x in liste or []]}            # ibl-auffaellig-n1 (KOALA roh)
+                          if "ibl_roh" in self.kp.vorschlag.__code__.co_varnames else {})
                     v = self.kp.vorschlag(leist, self.templates, senf=fertig, ctx=self.kontext(leist, bausteine),
-                                          ibl_bausteine=bausteine)
+                                          ibl_bausteine=bausteine, **kw)
                     text, hinweise = v.text or "", list(v.hinweise or []) + list(getattr(v, "senf_hinweise", []) or [])  # lws-becken-n1
                 except Exception as ex:   # noqa: BLE001
                     hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]

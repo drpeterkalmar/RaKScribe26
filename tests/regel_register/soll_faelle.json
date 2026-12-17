@@ -3927,6 +3927,1185 @@
     }
    ],
    "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Gonarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "RH34-KP-IBL-KOALA",
+   "herkunft": "Peter 17.12.2026 RH 34 kp knier+patdef1 (Foto RaK Senf: Senf „unauffällig“, IB Lab KOALA KL 2 → Kompakt zeigte nur „sonst unauffällig“ + 3 rote Zeilen), echte Senf-Ablage maskiert, KOALA-Baustein synthetisch (KL 2 rechts)",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag",
+    "kp-senf-vorschlag-auffaellig"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "patdef1",
+     "text": "Patella Defilee 30/60/90",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "defileeaufnahmen_der_patella_in_30°_60°_und_90°",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 2
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 2 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Geringgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 2)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217034",
+    "eintraege": [
+     {
+      "id": "f_ecd586068953",
+      "status": "fertig",
+      "zeit": "2099-12-17T09:07:03",
+      "start": "2099-12-17T09:06:28",
+      "eingang": "2099-12-17T09:04:02",
+      "art": "Röntgen",
+      "untersuchung": "knier,patdef1",
+      "titel": {
+       "knier": "Röntgen des rechten Kniegelenks in 2 Ebenen",
+       "patdef1": "Defileeaufnahmen der Patella in 30°, 60° und 90°"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 34 · knier,patdef1 · unauffällig (Vergleich: Voraufnahme vor 11 J)"
+      ]
+     },
+     {
+      "id": "a_e6b338ab0172",
+      "status": "fertig",
+      "zeit": "2099-12-17T09:07:04",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "pruefen": false,
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 2"
+       },
+       {
+        "art": "klammer",
+        "modul": "koala",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "sig": "36a80dc30a3888c5",
+      "vorrang": {
+       "basis": "2c57f54bf609",
+       "zeilen": [
+        "RH 34 · knier,patdef1 · sonst unauffällig",
+        "(Senf zu KOALA: unauffällig)"
+       ],
+       "feld": [
+        "RH 34 · knier,patdef1 · sonst unauffällig",
+        "IB Lab: KOALA Geringgradige Gonarthrose (Kellgren-Lawrence-Grad 2). (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "koala"
+       ],
+       "gestrichen": 1
+      }
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 34 · knier,patdef1 · sonst unauffällig",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 34 · knier,patdef1 · unauffällig (Vergleich: Voraufnahme vor 11 J)"
+    ],
+    "zeilen_feld": [
+     "RH 34 · knier,patdef1 · sonst unauffällig",
+     "IB Lab: KOALA Geringgradige Gonarthrose (Kellgren-Lawrence-Grad 2). (Senf: unauffällig)"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2099-12-17T09:07:04",
+    "senf_befund": "unauffaellig"
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
+   ],
+   "nicht_hinweise": [
+    "Senf übernommen",
+    "Senf ohne Ergebnis",
+    "Senf zu KOALA"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n## Defileeaufnahmen der Patella in 30°, 60° und 90°\n\n## Befund\nAnatomisch normale Form von Patella und Femurkondylen bei regelrechter Stellung der Patella. Knochenstruktur und Mineralgehalt sind regelrecht. Glatte und scharf berandete, normal breite Kortikalis ohne pathologische Konturunterbrechung. Glatte und scharfe Abgrenzbarkeit der Patellarückfläche und der femoralen Gelenkfläche bei normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffälliger Weichteilmantel.\n\n## Ergebnis\nUnauffällige Darstellung der Patella und des Femoropatellargelenkes."
+  },
+  {
+   "id": "RH34-KP-IBL-KOALA-NUR-SENF",
+   "herkunft": "wie RH34-KP-IBL-KOALA, aber IB-Lab-Baustein (noch) nicht bei KaiScribe – KL-Grad nur aus dem Senf-Abgleich der VM („IB Lab: KL 2“ / Vorrang-Satz)",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "patdef1",
+     "text": "Patella Defilee 30/60/90",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "defileeaufnahmen_der_patella_in_30°_60°_und_90°",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 2
+    }
+   ],
+   "ibl": [],
+   "senf": {
+    "v": 2,
+    "nr": "20991217034",
+    "eintraege": [
+     {
+      "id": "f_ecd586068953",
+      "status": "fertig",
+      "zeit": "2099-12-17T09:07:03",
+      "start": "2099-12-17T09:06:28",
+      "eingang": "2099-12-17T09:04:02",
+      "art": "Röntgen",
+      "untersuchung": "knier,patdef1",
+      "titel": {
+       "knier": "Röntgen des rechten Kniegelenks in 2 Ebenen",
+       "patdef1": "Defileeaufnahmen der Patella in 30°, 60° und 90°"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 34 · knier,patdef1 · unauffällig (Vergleich: Voraufnahme vor 11 J)"
+      ]
+     },
+     {
+      "id": "a_e6b338ab0172",
+      "status": "fertig",
+      "zeit": "2099-12-17T09:07:04",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "pruefen": false,
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 2"
+       },
+       {
+        "art": "klammer",
+        "modul": "koala",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "sig": "36a80dc30a3888c5",
+      "vorrang": {
+       "basis": "2c57f54bf609",
+       "zeilen": [
+        "RH 34 · knier,patdef1 · sonst unauffällig",
+        "(Senf zu KOALA: unauffällig)"
+       ],
+       "feld": [
+        "RH 34 · knier,patdef1 · sonst unauffällig",
+        "IB Lab: KOALA Geringgradige Gonarthrose (Kellgren-Lawrence-Grad 2). (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "koala"
+       ],
+       "gestrichen": 1
+      }
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 34 · knier,patdef1 · sonst unauffällig",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 34 · knier,patdef1 · unauffällig (Vergleich: Voraufnahme vor 11 J)"
+    ],
+    "zeilen_feld": [
+     "RH 34 · knier,patdef1 · sonst unauffällig",
+     "IB Lab: KOALA Geringgradige Gonarthrose (Kellgren-Lawrence-Grad 2). (Senf: unauffällig)"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2099-12-17T09:07:04",
+    "senf_befund": "unauffaellig"
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
+   ],
+   "nicht_hinweise": [
+    "Senf ohne Ergebnis"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n## Defileeaufnahmen der Patella in 30°, 60° und 90°\n\n## Befund\nAnatomisch normale Form von Patella und Femurkondylen bei regelrechter Stellung der Patella. Knochenstruktur und Mineralgehalt sind regelrecht. Glatte und scharf berandete, normal breite Kortikalis ohne pathologische Konturunterbrechung. Glatte und scharfe Abgrenzbarkeit der Patellarückfläche und der femoralen Gelenkfläche bei normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Unauffälliger Weichteilmantel.\n\n## Ergebnis\nUnauffällige Darstellung der Patella und des Femoropatellargelenkes."
+  },
+  {
+   "id": "KP-KOALA-KL1-901",
+   "herkunft": "synthetisch: KOALA KL 1 (Register: nicht pathologisch) + Senf unauffällig → Normaltext, kein Vorschlag, kein Hinweis",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 1 (IB Lab KOALA)."
+     ],
+     "ergebnis": [],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991217901",
+    "status": "fertig",
+    "befund": "unauffaellig",
+    "zeit": "2099-12-17T09:00:00",
+    "weitere_laufen": false,
+    "zeilen": [
+     "RH 901 · knier · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_x",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knier",
+      "titel": {
+       "knier": "Röntgen des rechten Kniegelenks in 2 Ebenen"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 901 · knier · unauffällig"
+      ]
+     }
+    ]
+   },
+   "nicht_hinweise": [
+    "IB Lab übernommen",
+    "bitte prüfen"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts."
+  },
+  {
+   "id": "KP-KOALA-KL3-LINKS-902",
+   "herkunft": "synthetisch: KOALA KL 3 links, Senf unauffällig (VM-Vorrang) → mäßiggradige Gonarthrose links nach Register",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kniel",
+     "text": "Knie li.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "links"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad links 3 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217902",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:07:04",
+    "weitere_laufen": false,
+    "senf_befund": "unauffaellig",
+    "zeilen": [
+     "RH 902 · kniel · sonst unauffällig",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "zeilen_feld": [
+     "RH 902 · kniel · sonst unauffällig",
+     "IB Lab: KOALA Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3). (Senf: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 902 · kniel · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_902",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "kniel",
+      "titel": {
+       "kniel": "Röntgen des linken Kniegelenks in 2 Ebenen"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 902 · kniel · unauffällig"
+      ]
+     },
+     {
+      "id": "a_902",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 3 li."
+       },
+       {
+        "art": "klammer",
+        "modul": "koala",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "vorrang": {
+       "zeilen": [
+        "RH 902 · kniel · sonst unauffällig",
+        "(Senf zu KOALA: unauffällig)"
+       ],
+       "feld": [
+        "RH 902 · kniel · sonst unauffällig",
+        "IB Lab: KOALA Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3). (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "koala"
+       ]
+      }
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen (Röntgen des linken Kniegelenks in 2 Ebenen)"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des linken Kniegelenks in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Gonarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "KP-KOALA-KL4-903",
+   "herkunft": "synthetisch: KOALA KL 4 rechts, Senf unauffällig → hochgradige Gonarthrose",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 4 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Hochgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 4)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217903",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:07:04",
+    "weitere_laufen": false,
+    "senf_befund": "unauffaellig",
+    "zeilen": [
+     "RH 903 · knier · sonst unauffällig",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "zeilen_feld": [
+     "RH 903 · knier · sonst unauffällig",
+     "IB Lab: KOALA Hochgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 4). (Senf: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 903 · knier · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_903",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knier",
+      "titel": {
+       "knier": "Röntgen des rechten Kniegelenks in 2 Ebenen"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 903 · knier · unauffällig"
+      ]
+     },
+     {
+      "id": "a_903",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 4 re."
+       },
+       {
+        "art": "klammer",
+        "modul": "koala",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "vorrang": {
+       "zeilen": [
+        "RH 903 · knier · sonst unauffällig",
+        "(Senf zu KOALA: unauffällig)"
+       ],
+       "feld": [
+        "RH 903 · knier · sonst unauffällig",
+        "IB Lab: KOALA Hochgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 4). (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "koala"
+       ]
+      }
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nHochgradige Gonarthrose rechts (Arthrose Grad 4 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "KP-KOALA-BDS-904",
+   "herkunft": "synthetisch: Knie beidseits, KOALA rechts KL 2 / links KL 3 → je Seite, rechts zuerst",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2",
+     "text": "Knie bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts",
+      "links"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 2 (IB Lab KOALA).",
+      "Kellgren-Lawrence-Grad links 3 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Geringgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 2).",
+      "Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217904",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:07:04",
+    "weitere_laufen": false,
+    "senf_befund": "unauffaellig",
+    "zeilen": [
+     "RH 904 · knie2 · sonst unauffällig",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "zeilen_feld": [
+     "RH 904 · knie2 · sonst unauffällig",
+     "IB Lab: KOALA Geringgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 2). Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3). (Senf: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 904 · knie2 · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_904",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knie2",
+      "titel": {
+       "knie2": "Röntgen beider Kniegelenke in 2 Ebenen"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 904 · knie2 · unauffällig"
+      ]
+     },
+     {
+      "id": "a_904",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 3 bds."
+       },
+       {
+        "art": "klammer",
+        "modul": "koala",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "vorrang": {
+       "zeilen": [
+        "RH 904 · knie2 · sonst unauffällig",
+        "(Senf zu KOALA: unauffällig)"
+       ],
+       "feld": [
+        "RH 904 · knie2 · sonst unauffällig",
+        "IB Lab: KOALA Geringgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 2). Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3). (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "koala"
+       ]
+      }
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen beider Kniegelenke in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Links mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Gonarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "KP-SENF-KOALA-GEMISCHT",
+   "herkunft": "synthetisch: Senf auffällig (Erguss) + KOALA KL 3 rechts → Senf-Vorschlag + K&L-Beschreibung/Ergebnis dazu, nichts doppelt, EINE Hinweiszeile",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag",
+    "kp-senf-vorschlag-auffaellig"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 3 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Mittelgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 3)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217905",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:00:00",
+    "weitere_laufen": false,
+    "zeilen": [
+     "RH 905 · knier · Befund: Kleiner Gelenkerguss im Recessus suprapatellaris.",
+     "RH 905 · knier · Ergebnis: Kleiner Gelenkerguss rechts.",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "eintraege": [
+     {
+      "id": "f_905",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knier",
+      "titel": {
+       "knier": "Röntgen des rechten Kniegelenks in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": []
+     },
+     {
+      "id": "a_905",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 3 re."
+       }
+      ],
+      "vorrang": {
+       "feld": [
+        "RH 905 · knier · Befund: Kleiner Gelenkerguss im Recessus suprapatellaris.",
+        "RH 905 · knier · Ergebnis: Kleiner Gelenkerguss rechts.",
+        "IB Lab: KOALA Mittelgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 3)."
+       ],
+       "module": [
+        "koala"
+       ]
+      }
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "Senf und IB Lab übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
+   ],
+   "nicht_hinweise": [
+    "Senf zu KOALA"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nKleiner Gelenkerguss im Recessus suprapatellaris. Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\n\n## Ergebnis\n1. Kleiner Gelenkerguss rechts.\n2. Mäßiggradige Gonarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "KP-SENF-NENNT-GONARTHROSE",
+   "herkunft": "synthetisch: Senf nennt die Gonarthrose schon selbst + KOALA KL 3 → nur der Senf (keine Doppelung)",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 3 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Mittelgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 3)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217906",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:00:00",
+    "weitere_laufen": false,
+    "zeilen": [
+     "RH 906 · knier · Befund: Mäßige Gonarthrose medial, kleiner Gelenkerguss.",
+     "RH 906 · knier · Ergebnis: Mäßige Gonarthrose rechts medial, kleiner Gelenkerguss.",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "eintraege": [
+     {
+      "id": "f_905",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knier",
+      "titel": {
+       "knier": "Röntgen des rechten Kniegelenks in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": []
+     },
+     {
+      "id": "a_905",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 3 re."
+       }
+      ],
+      "vorrang": {
+       "feld": [
+        "RH 906 · knier · Befund: Mäßige Gonarthrose medial, kleiner Gelenkerguss.",
+        "RH 906 · knier · Ergebnis: Mäßige Gonarthrose rechts medial, kleiner Gelenkerguss.",
+        "IB Lab: KOALA Mittelgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 3)."
+       ],
+       "module": [
+        "koala"
+       ]
+      }
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "Senf übernommen – bitte prüfen (Röntgen des rechten Kniegelenks in 2 Ebenen)"
+   ],
+   "nicht_hinweise": [
+    "IB Lab übernommen"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nMäßige Gonarthrose medial, kleiner Gelenkerguss.\n\n## Ergebnis\nMäßige Gonarthrose rechts medial, kleiner Gelenkerguss."
+  },
+  {
+   "id": "KP-HIPPO-SENF-UNAUFFAELLIG",
+   "herkunft": "synthetisch nach RH 65 (15.12.2026): Senf unauffällig, IB Lab HIPPO grenzwertige Überdachung → Normaltext + HIPPO über die Kette, kein „sonst unauffällig“, keine „(Senf zu HIPPO)“-Zeile",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Beckenübersicht",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001215651",
+     "ziffer": 1,
+     "modul": "hippo",
+     "name": "HIPPO",
+     "modul_name": "IB Lab HIPPO",
+     "version": 1,
+     "aktualisiert": "2099-12-15T13:00:00",
+     "seiten": [
+      "rechts",
+      "links"
+     ],
+     "befundteil": [
+      "Becken a.p.:",
+      "LCE-Winkel rechts 24° (IB Lab HIPPO).",
+      "LCE-Winkel links 31° (IB Lab HIPPO)."
+     ],
+     "ergebnis": [
+      "Grenzwertige Überdachung des rechten Hüftkopfes."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": [],
+     "befundtext": {
+      "format": 1,
+      "saetze": [
+       "Der LCE-Winkel beträgt rechts 24°."
+      ],
+      "ergebnis": "Grenzwertige Überdachung des rechten Hüftkopfes"
+     }
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217907",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:07:04",
+    "weitere_laufen": false,
+    "senf_befund": "unauffaellig",
+    "zeilen": [
+     "RH 907 · bü · sonst unauffällig",
+     "(Senf zu HIPPO: unauffällig)"
+    ],
+    "zeilen_feld": [
+     "RH 907 · bü · sonst unauffällig",
+     "IB Lab: HIPPO Grenzwertige Überdachung des rechten Hüftkopfes. (Senf: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 907 · bü · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_907",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "bü",
+      "titel": {
+       "bü": "Röntgen des Beckens"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 907 · bü · unauffällig"
+      ]
+     },
+     {
+      "id": "a_907",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "hippo",
+        "text": "IB Lab: HIPPO Grenzwertige Überdachung des rechten Hüftkopfes"
+       },
+       {
+        "art": "klammer",
+        "modul": "hippo",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "vorrang": {
+       "zeilen": [
+        "RH 907 · bü · sonst unauffällig",
+        "(Senf zu HIPPO: unauffällig)"
+       ],
+       "feld": [
+        "RH 907 · bü · sonst unauffällig",
+        "IB Lab: HIPPO Grenzwertige Überdachung des rechten Hüftkopfes. (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "hippo"
+       ]
+      }
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen (Röntgen des Beckens)"
+   ],
+   "nicht_hinweise": [
+    "Senf zu HIPPO",
+    "Senf ohne Ergebnis"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des Beckens\n\n## Befund\nDer LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Ordnungsgemäße Stellung des normal geformten linken Hüftkopfes. Links normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGrenzwertige Überdachung des rechten Hüftkopfes."
+  },
+  {
+   "id": "KP-HIPPO-OHNE-BAUSTEIN",
+   "herkunft": "wie KP-HIPPO-SENF-UNAUFFAELLIG, HIPPO-Baustein fehlt bei KaiScribe → Vorrang-Satz der VM wörtlich als Ergebnis",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Beckenübersicht",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "senf": {
+    "v": 2,
+    "nr": "20991217908",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:07:04",
+    "weitere_laufen": false,
+    "senf_befund": "unauffaellig",
+    "zeilen": [
+     "RH 908 · bü · sonst unauffällig",
+     "(Senf zu HIPPO: unauffällig)"
+    ],
+    "zeilen_feld": [
+     "RH 908 · bü · sonst unauffällig",
+     "IB Lab: HIPPO Grenzwertige Überdachung des rechten Hüftkopfes. (Senf: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 908 · bü · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_907",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "bü",
+      "titel": {
+       "bü": "Röntgen des Beckens"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 908 · bü · unauffällig"
+      ]
+     },
+     {
+      "id": "a_907",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "hippo",
+        "text": "IB Lab: HIPPO Grenzwertige Überdachung des rechten Hüftkopfes"
+       },
+       {
+        "art": "klammer",
+        "modul": "hippo",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "vorrang": {
+       "zeilen": [
+        "RH 908 · bü · sonst unauffällig",
+        "(Senf zu HIPPO: unauffällig)"
+       ],
+       "feld": [
+        "RH 908 · bü · sonst unauffällig",
+        "IB Lab: HIPPO Grenzwertige Überdachung des rechten Hüftkopfes. (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "hippo"
+       ]
+      }
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen (Röntgen des Beckens)"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des Beckens\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGrenzwertige Überdachung des rechten Hüftkopfes."
+  },
+  {
+   "id": "KP-RBFRACTURE-POSITIV",
+   "herkunft": "synthetisch (Format ris-mods senf_abgleich 1.5.0): RBfracture meldet Fraktur, Senf unauffällig → Vorschlag „Verdacht auf Fraktur …“ (nie schärfer), keine rote Zeile",
+   "regeln": [
+    "kp-ibl-auffaellig-vorschlag"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "senf": {
+    "v": 2,
+    "nr": "20991217909",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:00:00",
+    "weitere_laufen": false,
+    "zeilen": [
+     "⚠ Prüfen: RBfracture meldet Fraktur Rippe",
+     "RH 909 · thorax · sonst unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_909",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "thorax",
+      "titel": {
+       "thorax": "Röntgen des Thorax in 2 Ebenen"
+      },
+      "befund": "unauffaellig",
+      "zeilen": []
+     }
+    ]
+   },
+   "soll_hinweise": [
+    "IB Lab übernommen – bitte prüfen"
+   ],
+   "georg_fall": false,
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
+   "soll": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Verdacht auf Fraktur im Bereich Rippe. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerdacht auf Fraktur im Bereich Rippe."
   }
  ]
 }
