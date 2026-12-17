@@ -2,7 +2,7 @@
 
 Stand 17.12.2026 nachmittags (Hetzner, Wiederaufnahme nach Kostenbremse).
 
-## Gebaut (RaKScribe26, auf main)
+## Gebaut (RaKScribe26 3.35.42, auf main)
 - `source_code/nachbefund.py` (neu): Befundstand der Brücke → nur offene Leistungen; Zuordnung Überschrift → Leistung
   deterministisch (Region/Modalität/Seite, Sono ≠ Röntgen, Foramina ≠ HWS 2 Ebenen); Unklar → volles Gerüst + Hinweis.
 - Hinweise: „<Leistung> bereits befundet am <Datum> (<Kürzel>)“, „Alle Leistungen bereits befundet“ (kein Gerüst,
@@ -29,8 +29,13 @@ CAS-Weg aus casdb (SELECT) ermitteln, wie Nachbefunde bisher abgelegt wurden (RH
 Nicht heute, weil VM/casdb erst ab 20:15 erlaubt sind. Datei: `FOLGEJOB-KAISCRIBE-NACHBEFUND-N2-BRUECKE.md`.
 
 ## Abschluss
-Nachbefund (§16), KaiScribe-Seite fertig und auf main: Das Gerüst kommt nur noch aus offenen Leistungen.
+Nachbefund (§16), KaiScribe-Seite fertig und auf main (Version 3.35.42): Das Gerüst kommt nur noch aus offenen Leistungen.
 Bereits befundete Leistungen zeigen nur einen Hinweis „bereits befundet am … (Kürzel)“. „Nicht durchgeführt“ ist dort gesperrt.
 Schalter: rg an, kp aus. Alle 123 Prüfschritte grün.
 In der Ordi ändert sich noch nichts, bis die CAS-Brücke den Befundstand mitschickt. Der Tausch morgen um 04:00 ist damit gefahrlos.
 Die Brücke und die Prüfung, wie bisher Nachbefunde abgelegt wurden, laufen heute ab 20:15 als eigener Auftrag.
+
+## Nachtrag Stand-Datei
+~/.hermes ist am Hetzner nur ein Lese-Spiegel; Stand für ~/.hermes/cache/scratch/kaiscribe_stand_1812.md (Punkt 1) liegt in
+~/cj/work/kaiscribe-nachbefund-n1/kaiscribe_stand_1812.md: „Nachbefund §16 – KaiScribe-Seite grün auf main 3.35.42 (wirkungslos
+ohne Brücke); Brücke + CAS-Weg in Arbeit (kaiscribe-nachbefund-n2-bruecke ab 20:15)“.
