@@ -221,11 +221,23 @@ LEISTUNGSTEXT_VORLAGEN = {"röntgen_gesichtsschädel", "röntgen_kiefergelenke_b
                           "sonografie_nieren", "sonografie_oberbauch_nieren"}
 
 
+# kaiscribe-nervensono-n1-vm (Georg 17.12.2026: „klare Zuordnungen in den Standarddiktaten“): usbot50/usbot100/usinter
+# („ultraschallgez.Botolinumtoxin-Inj.50 IE“, „ultraschallgezielte Intervention“) stehen in der Brücke als „?“ → Vorlage
+# laut Leistungstext; hinter dem Schalter NERVENSONO (gesamt aus → wie bisher „Sonographie (Allgemein)“)
+EINGRIFF_LEISTUNGSTEXT = {"ultraschall_gezielte_botulinumtoxin_injektion", "ultraschall_gezielte_intervention"}
+
+
 def neue_vorlage(v, text, templates):
     if (v and not generisch(v, templates)) or not (text or "").strip():
         return v
     import detect   # lokal: detect → befund_regeln (kein Kreis), Tests laden cas_vorlagen auch ohne detect-Pfad
     k = detect.detect_template(text, templates)
+    if k in EINGRIFF_LEISTUNGSTEXT and k in templates:
+        try:
+            import nervensono as _ns   # noqa: PLC0415
+            return k if _ns.AN else v
+        except ImportError:
+            return v
     if k not in LEISTUNGSTEXT_VORLAGEN or k not in templates:
         return v
     mod = modalitaet_text(text)          # „CT Kiefergelenke“ ist keine Röntgen-Vorlage

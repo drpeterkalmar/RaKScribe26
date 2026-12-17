@@ -3730,8 +3730,8 @@
   },
   {
    "id": "nervensono-system",
-   "titel": "Nervensonographie im ganzen System (EXE Nur-Befund + alte Ansicht, Übung, rg + kp hinter Arzt-Schalter NERVENSONO = rg): usnerv/hnus/usnervkoch öffnen GANZ leer; je diktiertem Nerv (auch „N. medianus links“, „Ulnaris rechts“, Plexus, Verhörer/Kurzformen, Nerven-Diagnose im Satzkopf wie „Karpaltunnelsyndrom rechts“) ein eigener Abschnitt in Diktat-Reihenfolge mit Titel + Normaltext der Einzel-Vorlage (Nerv ohne eigene Vorlage: Allgemein-Normaltext, Titel „Hochauflösende Sonographie des N. <Name> <Seite>“), Seite je Nerv, bds. = je Seite ein Abschnitt; Diagnose → Beschreibung (KTS/SUS/Guyon/Supinator/Tarsaltunnel/Fibulaköpfchen/Meralgie …: widersprechende Normalsätze weg, Diktat an ihrer Stelle; KTS: Vorlagensatz verneint); Blockade „Blockade <Nerv> <Seite>, <Medikamente>“ = eigener Abschnitt aus ultraschall_gezielte_blockade, nur diktierte LA (Xylonest/Carbostesin, Volon A wörtlich), Ergebnis „Ultraschall-gezielte Blockade des N. … <Seite> mit … durchgeführt.“ – nie „Unauffälliger Befund“ (auch usnervbl-Gerüst); Diagnostik + Blockade = zwei Abschnitte; Nerv nicht erkannt → rote Prüfzeile „Nerv nicht erkannt – bitte prüfen“, kein Normaltext, Diktat wörtlich; Ergebnis je Abschnitt nur aus dem Diktat (ohne Messwert), ab 2 Punkten nummeriert, „Unauffälliger Befund am N. … <Seite>.“ nur wenn „unauffällig“/„Rest unauffällig“ diktiert, sonst Prüfzeile.",
-   "quelle": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“, Konzept §15; Foto-Fall 16.12. Blockade → „Unauffälliger Befund“); Nachtrag 17.12. 14:00 „jeder Teil hinter Schalter, rg an/kp aus“; Brief kaiscribe-nervensono-n1",
+   "titel": "Nervensonographie im ganzen System (EXE Nur-Befund + alte Ansicht, Übung, rg + kp hinter Arzt-Schalter NERVENSONO = rg): usnerv/hnus/usnervkoch öffnen GANZ leer; je diktiertem Nerv (auch „N. medianus links“, „Ulnaris rechts“, Plexus, Verhörer/Kurzformen, Nerven-Diagnose im Satzkopf wie „Karpaltunnelsyndrom rechts“) ein eigener Abschnitt in Diktat-Reihenfolge mit Titel + Normaltext der Einzel-Vorlage (Nerv ohne eigene Vorlage: Allgemein-Normaltext, Titel „Hochauflösende Sonographie des N. <Name> <Seite>“), Seite je Nerv, bds. = je Seite ein Abschnitt; Diagnose → Beschreibung (KTS/SUS/Guyon/Supinator/Tarsaltunnel/Fibulaköpfchen/Meralgie …: widersprechende Normalsätze weg, Diktat an ihrer Stelle; KTS: Vorlagensatz verneint); Blockade „Blockade <Nerv> <Seite>, <Medikamente>“ = eigener Abschnitt aus ultraschall_gezielte_blockade, nur diktierte LA (Xylonest/Carbostesin, Volon A wörtlich), Ergebnis „Ultraschall-gezielte Blockade des N. … <Seite> mit … durchgeführt.“ – nie „Unauffälliger Befund“ (auch usnervbl-Gerüst); Diagnostik + Blockade = zwei Abschnitte; Nerv nicht erkannt → rote Prüfzeile „Nerv nicht erkannt – bitte prüfen“, kein Normaltext, Diktat wörtlich; Ergebnis je Abschnitt nur aus dem Diktat (ohne Messwert), ab 2 Punkten nummeriert, „Unauffälliger Befund am N. … <Seite>.“ nur wenn „unauffällig“/„Rest unauffällig“ diktiert, sonst Prüfzeile. Nachtrag kaiscribe-nervensono-n1-vm (Gutachter-Check echter Ordi-Befunde 2026): Befund nach dem Blockade-Satz → Ergebnis des Nervs; Regel 53b nie vor diktierter Narbe/Atrophie/Neurom; usbot50/usbot100 → ultraschall_gezielte_botulinumtoxin_injektion (Standardtext der Praxis, IE laut Diktat bzw. Kürzel, Ergebnis „Ultraschall-gezielte Botulinumtoxin-Injektion des <Ziel> <Seite> durchgeführt.“), usinter → ultraschall_gezielte_intervention (Medikamente laut Diktat), nie „Unauffälliger Befund“.",
+   "quelle": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“, Konzept §15; Foto-Fall 16.12. Blockade → „Unauffälliger Befund“); Nachtrag 17.12. 14:00 „jeder Teil hinter Schalter, rg an/kp aus“; Brief kaiscribe-nervensono-n1; Georg 17.12. „klare Zuordnungen in den Standarddiktaten“ (Brief kaiscribe-nervensono-n1-vm)",
    "datum": "2026-12-17",
    "status": "ergänzt",
    "pruefwort": {
@@ -3739,7 +3739,9 @@
      "NERV_UNKLAR = \"Nerv nicht erkannt – bitte prüfen: „{satz}“\"",
      "BLOCKADE_ERGEBNIS = \"Ultraschall-gezielte Blockade{des}{seite}{mit} durchgeführt.\"",
      "UNAUFFAELLIG = \"Unauffälliger Befund am {name}{seite}.\"",
-     "KUERZEL = {\"rg\"}"
+     "KUERZEL = {\"rg\"}",
+     "BOTOX = \"ultraschall_gezielte_botulinumtoxin_injektion\"",
+     "INTERVENTION = \"ultraschall_gezielte_intervention\""
     ],
     "source_code/normalgeruest.py": [
      "ns.aktiv(cas, getattr(ctx, \"kuerzel\", None))"
@@ -3754,7 +3756,7 @@
      "return _befund_nerven(raw, ctx)"
     ],
     "source_code/befund_regeln.py": [
-     "\"blockade\" not in titel.lower() and punkte"
+     "not re.search(r\"blockade|injektion|intervention\", titel, re.I) and punkte"
     ],
     "tests/offline/test_nervensono.py": [
      "Georgs Foto-Fall 16.12."

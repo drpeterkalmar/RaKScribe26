@@ -268,6 +268,71 @@ st = nb("Unauffälliger Befund.", [L("nerv_med_r", "Hochauflösende Sonographie 
 t = st.get("text", "")
 check("Einzel-Nerv-Gerüst + „Unauffälliger Befund.“: ein Abschnitt, kein Kopf „Hochauflösende Nervensonographie“",
       titel(t) == ["Hochauflösende Sonographie des N. medianus rechts"] and not st.get("hinweise"), t[:400])
+
+# ── kaiscribe-nervensono-n1-vm: usbot50/usbot100/usinter (Georg 17.12.: „klare Zuordnungen in den Standarddiktaten“) ──
+# Standardtext = CAS-Befunde 2026 (casdb, maskiert): „… eine Ultraschall-gezielte Injektion mit 50 IE Botulinumtoxin in den
+# Musculus piriformis links. Kein Nachweis von Komplikationen.“ / Ergebnis „… des Musculus piriformis links durchgeführt.“
+BOT50 = L("usbot50", "ultraschallgez.Botolinumtoxin-Inj.50 IE", "ultraschall_gezielte_botulinumtoxin_injektion")
+BOT100 = L("usbot100", "ultraschallgez. Botolinumtoxin-Inj. 100 IE", "ultraschall_gezielte_botulinumtoxin_injektion")
+INTER = L("usinter", "ultraschallgezielte Intervention", "ultraschall_gezielte_intervention")
+import detect as _det  # noqa: E402
+for txt, key in (("ultraschallgez.Botolinumtoxin-Inj.50 IE", "ultraschall_gezielte_botulinumtoxin_injektion"),
+                 ("ultraschallgez. Botolinumtoxin-Inj. 100 IE", "ultraschall_gezielte_botulinumtoxin_injektion"),
+                 ("ultraschallgezielte Intervention", "ultraschall_gezielte_intervention"),
+                 ("Ultraschall-gezielte Blockade rechts", "ultraschall_gezielte_blockade")):
+    check(f"Leistungstext „{txt}“ → {key}", _det.detect_template(txt, F.templates) == key,
+          _det.detect_template(txt, F.templates))
+import cas_vorlagen as _cv  # noqa: E402
+check("Brücke „?“ (keine Vorlage) + Leistungstext usbot50 → Botox-Vorlage",
+      _cv.neue_vorlage(None, "ultraschallgez.Botolinumtoxin-Inj.50 IE", F.templates)
+      == "ultraschall_gezielte_botulinumtoxin_injektion")
+for lst, ie in (([BOT50], "50"), ([BOT100], "100")):
+    st = nb([], lst)
+    t = st.get("text", "")
+    check(f"{lst[0]['kurz']} öffnet mit dem Standardtext, {ie} IE laut Kürzel, Ergebnis „… durchgeführt“",
+          f"Injektion mit {ie} IE Botulinumtoxin. Kein Nachweis von Komplikationen." in t
+          and "Ultraschall-gezielte Botulinumtoxin-Injektion durchgeführt." in t and "Unauffälliger Befund" not in t, t)
+st = nb("Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links.", [BOT50])
+t = st.get("text", "")
+check("Botox piriformis = CAS-Standardtext wörtlich (Titel, Befund, Ergebnis)",
+      titel(t) == ["Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links"]
+      and "Ultraschall-gezielte Injektion mit 50 IE Botulinumtoxin in den Musculus piriformis links. Kein Nachweis von "
+          "Komplikationen." in t
+      and ergebnis(t) == "Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt.", t)
+st = nb("Nervus ischiadicus links unauffällig. Botox Musculus piriformis links, 50 IE. "
+        "Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt.", [USNERV, BOT50])
+t = st.get("text", "")
+check("Diagnostik + Botox = zwei Abschnitte (kein doppelter Botox-Abschnitt), Ergebnis 1. Nerv 2. Injektion",
+      len(titel(t)) == 2 and "1. Unauffälliger Befund am N. ischiadicus links." in t
+      and "2. Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt." in t, t)
+st = nb("Perineurale Botulinumtoxin-Injektion um den Nervus suralis links mit 30 IE.", [BOT50])
+t = st.get("text", "")
+check("Botox perineural: diktierte IE (30) gelten vor dem Kürzel, kein „Unauffälliger Befund am N. suralis“",
+      "mit 30 IE Botulinumtoxin um den N. suralis links" in t and "Unauffälliger Befund" not in t
+      and ergebnis(t) == "Ultraschall-gezielte perineurale Botulinumtoxin-Injektion um den N. suralis links durchgeführt.", t)
+st = nb("Botox rechts.", [L("usbot", "Botox", "ultraschall_gezielte_botulinumtoxin_injektion")])
+check("Botox ohne Ziel/IE → Prüfzeilen, nichts geraten",
+      any("Ziel der Injektion nicht diktiert" in h for h in st.get("hinweise", []))
+      and any("IE) nicht diktiert" in h for h in st.get("hinweise", [])), st.get("hinweise"))
+st = nb("Ringband-Stenose A1 IV links. Ultraschall-gezielte Cortison-Injektion am Ringband A1 IV links, 1 ml Xylonest "
+        "und 40 mg Volon A.", [INTER])
+t = st.get("text", "")
+check("usinter: Befund + Cortison-Injektion → ein Abschnitt, Medikamente laut Diktat, Ergebnis Befund + Eingriff",
+      titel(t) == ["Ultraschall-gezielte Cortison-Injektion am Ringband A1 IV links"]
+      and "Injektion mit 1 ml Xylonest (1%)/40 mg Volon A." in t
+      and ergebnis(t) == "1. Ringband-Stenose A1 IV links.\n2. Ultraschall-gezielte Cortison-Injektion am Ringband A1 IV "
+                         "links mit 1 ml Xylonest (1%) und 40 mg Volon A durchgeführt."
+      and not st.get("hinweise"), t)
+st = nb([], [INTER])
+t = st.get("text", "")
+check("usinter öffnet mit dem Interventions-Standardtext, nie „Unauffälliger Befund“",
+      "Ultraschall-gezielte Intervention durchgeführt." in t and "Unauffälliger Befund" not in t, t)
+r = klassisch("Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links, 50 IE.", [BOT50])
+t = r.get("text") or r.get("report") or ""
+check("klassischer Weg: Botox ohne KI, Ergebnis „… durchgeführt“",
+      "Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt." in t
+      and "Unauffälliger Befund" not in t, str(r)[:600])
+
 import nervensono as ns  # noqa: E402
 with F._eingesetzt():
     import nervensono as ns_f  # noqa: PLC0415

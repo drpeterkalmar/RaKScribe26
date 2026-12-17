@@ -6946,6 +6946,82 @@
    },
    "ereignisse": [],
    "soll": ""
+  },
+  {
+   "id": "NS-BOTOX-PIRIFORMIS",
+   "herkunft": "kaiscribe-nervensono-n1-vm 17.12.2026 – Georg: „klare Zuordnungen in den Standarddiktaten“; usbot50 + usnerv: Diagnostik + Botox wie die CAS-Befunde 2026 (Standardtext der Praxis, 50 IE laut Kürzel). Soll von Hand geprüft.",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usbot50",
+     "text": "ultraschallgez.Botolinumtoxin-Inj.50 IE",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "ultraschall_gezielte_botulinumtoxin_injektion",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nervus ischiadicus links unauffällig. Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links."
+    }
+   ],
+   "soll": "## Hochauflösende Sonographie des N. ischiadicus links\n\n## Befund\nDarstellung des N. ischiadicus vom Foramen infrapiriforme bis auf Höhe der Aufteilung in den N. peroneus und N. tibialis.\n\nDer N. ischiadicus zeigt am Foramen infrapiriforme ein seitensymmetrisches Kaliber. Der M. piriformis sowie die übrigen Hüftaußenrotatoren stellen sich seitensymmetrisch dar. Kein Nachweis einer Muskelhypertrophie. Soweit methodisch fassbar kein Nachweis eines geteilten N. ischiadicus mit partiellem Verlauf durch den M. piriformis.\n\nSonomorphologisch stellt sich die ischiofemorale Distanz regelrecht dar. Kein Nachweis einer Atrophie des M. quadratus femoris. Kein Nachweis einer Hamstring-Tendinose. Kein Nachweis eines Nerven-Sehnen-Konfliktes. Am gesamten Oberschenkel seitensymmetrisches Kaliber des Nervus ohne Nachweis einer faszikulären oder nervalen Verdickung. Der Nerv teilt sich ca. 5 cm oberhalb der Fossa poplitea in den N. peroneus und N. tibialis.\n\nDie Hamstring-Muskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links\n\n## Befund\nEs erfolgt nach mündlicher Aufklärung des Pat. über mögliche Risiken einer Ultraschall-gezielten Injektion (insbesondere: Infektion, Nervenverletzung, Blutung) sowie Einwilligung des Patienten unter Einhaltung hygienischer Standards (DEGUM Leitlinien 2018) eine Ultraschall-gezielte Injektion mit 50 IE Botulinumtoxin in den Musculus piriformis links. Kein Nachweis von Komplikationen.\n\n## Ergebnis\n1. Unauffälliger Befund am N. ischiadicus links.\n2. Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt.",
+   "georg_fall": false,
+   "nicht_hinweise": [
+    "Unauffälliger Befund.",
+    "Nerv nicht erkannt"
+   ]
+  },
+  {
+   "id": "NS-INTERVENTION-RINGBAND",
+   "herkunft": "kaiscribe-nervensono-n1-vm 17.12.2026 – Georg: „klare Zuordnungen in den Standarddiktaten“; usinter: Befund + Cortison-Injektion wie der CAS-Befund 06/2026 (Medikamente laut Diktat). Soll von Hand geprüft.",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usinter",
+     "text": "ultraschallgezielte Intervention",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "ultraschall_gezielte_intervention",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ringband-Stenose A1 IV links. Ultraschall-gezielte Cortison-Injektion am Ringband A1 IV links, 1 ml Xylonest und 40 mg Volon A."
+    }
+   ],
+   "soll": "## Ultraschall-gezielte Cortison-Injektion am Ringband A1 IV links\n\n## Befund\nRingband-Stenose A1 IV links.\n\nEs erfolgt nach mündlicher Aufklärung des Pat. über mögliche Risiken einer Ultraschall-gezielten Injektion (insbesondere: Infektion, Nervenverletzung, Blutung) sowie Einwilligung des Patienten unter Einhaltung hygienischer Standards (DEGUM Leitlinien 2018) eine Ultraschall-gezielte Injektion mit 1 ml Xylonest (1%)/40 mg Volon A. Kein Nachweis von Komplikationen.\n\n## Ergebnis\n1. Ringband-Stenose A1 IV links.\n2. Ultraschall-gezielte Cortison-Injektion am Ringband A1 IV links mit 1 ml Xylonest (1%) und 40 mg Volon A durchgeführt.",
+   "georg_fall": false,
+   "nicht_hinweise": [
+    "Unauffälliger Befund.",
+    "Nerv nicht erkannt"
+   ]
   }
  ]
 }

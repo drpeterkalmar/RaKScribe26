@@ -3111,6 +3111,30 @@
     [
       "CT Kiefergelenke unauffällig",
       "allgemein"
+    ],
+    [
+      "Ultraschall-gezielte Botulinumtoxin-Injektion unauffällig",
+      "ultraschall_gezielte_botulinumtoxin_injektion"
+    ],
+    [
+      "Ultraschall-gezielte Botulinumtoxin-Injektion rechts unauffällig",
+      "ultraschall_gezielte_botulinumtoxin_injektion"
+    ],
+    [
+      "ultraschall gezielte botulinumtoxin injektion o.B.",
+      "ultraschall_gezielte_botulinumtoxin_injektion"
+    ],
+    [
+      "Ultraschall-gezielte Intervention unauffällig",
+      "ultraschall_gezielte_intervention"
+    ],
+    [
+      "Ultraschall-gezielte Intervention rechts unauffällig",
+      "ultraschall_gezielte_intervention"
+    ],
+    [
+      "ultraschall gezielte intervention o.B.",
+      "ultraschall_gezielte_intervention"
     ]
   ]
 }

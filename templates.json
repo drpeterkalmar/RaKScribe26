@@ -776,5 +776,15 @@
     "display_name": "Sonographie der Oberbauchorgane sowie beider Nieren",
     "body": "Sonographie der Oberbauchorgane sowie beider Nieren\n\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig.",
     "ergebnis": "Unauffälliger Befund."
+  },
+  "ultraschall_gezielte_botulinumtoxin_injektion": {
+    "display_name": "Ultraschall-gezielte Botulinumtoxin-Injektion",
+    "body": "Ultraschall-gezielte Botulinumtoxin-Injektion\n\nEs erfolgt nach mündlicher Aufklärung des Pat. über mögliche Risiken einer Ultraschall-gezielten Injektion (insbesondere: Infektion, Nervenverletzung, Blutung) sowie Einwilligung des Patienten unter Einhaltung hygienischer Standards (DEGUM Leitlinien 2018) eine Ultraschall-gezielte Injektion mit [X] IE Botulinumtoxin. Kein Nachweis von Komplikationen.",
+    "ergebnis": "Ultraschall-gezielte Botulinumtoxin-Injektion durchgeführt."
+  },
+  "ultraschall_gezielte_intervention": {
+    "display_name": "Ultraschall-gezielte Intervention",
+    "body": "Ultraschall-gezielte Intervention\n\nEs erfolgt nach mündlicher Aufklärung des Pat. über mögliche Risiken einer Ultraschall-gezielten Injektion (insbesondere: Infektion, Nervenverletzung, Blutung) sowie Einwilligung des Patienten unter Einhaltung hygienischer Standards (DEGUM Leitlinien 2018) eine Ultraschall-gezielte Injektion mit [X]. Kein Nachweis von Komplikationen.",
+    "ergebnis": "Ultraschall-gezielte Intervention durchgeführt."
   }
 }

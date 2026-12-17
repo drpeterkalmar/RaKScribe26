@@ -59,6 +59,14 @@ def an(kuerzel=None):
 ALLGEMEIN = "sonografie_nerv_allgemein"
 NERVEN_ALT = "sonografie_nerven"            # zweite Allgemein-Vorlage („Hochauflösende Nervensonographie“)
 BLOCKADE = "ultraschall_gezielte_blockade"
+# kaiscribe-nervensono-n1-vm (Georg 17.12.2026: „klare Zuordnungen in den Standarddiktaten“): usbot50/usbot100 und usinter
+# bekommen den Standardtext der Praxis (CAS-Befunde 2026: „Es erfolgt nach mündlicher Aufklärung … eine Ultraschall-gezielte
+# Injektion mit 50 IE Botulinumtoxin in den Musculus piriformis links. Kein Nachweis von Komplikationen.“) – Abschnitt wie die
+# Blockade, Ergebnis „Ultraschall-gezielte Botulinumtoxin-Injektion des … durchgeführt.“, nie „Unauffälliger Befund“
+BOTOX = "ultraschall_gezielte_botulinumtoxin_injektion"
+INTERVENTION = "ultraschall_gezielte_intervention"
+EINGRIFF_VORLAGE = {"blockade": BLOCKADE, "botox": BOTOX, "intervention": INTERVENTION}
+EINGRIFF_VORLAGEN = set(EINGRIFF_VORLAGE.values())
 ALLGEMEIN_VORLAGEN = {ALLGEMEIN, NERVEN_ALT}
 
 # ── Nerven: (id, Name im Titel/Ergebnis, Vorlage, Muster) – Reihenfolge = Vorrang (cutaneus femoris vor femoralis) ──
@@ -123,6 +131,16 @@ _BEFUND_AM = re.compile(r"^\s*(?:[\wäöüß-]+\s+){0,2}(?:befund|bild|darstellu
 _OHNE_SUBJEKT = re.compile(r"^(?:im|am|in|an|auf|entlang|proximal|distal|oberhalb|unterhalb|knapp|mit|ohne|zentral|"
                            r"(?:deutlich|gering\w*|mäßig\w*|mässig\w*|leicht\w*|stark|ausgeprägt\w*|hochgradig\w*|"
                            r"diskret\w*|minimal\w*)\s+(?-i:[a-zäöüß])|verdickt|aufgetrieben|geschwollen|ödematös)", re.I)
+_BOTOX_KOPF = re.compile(r"(?<![a-zäöüß])(?:(?:ultraschall|us|sono)[\s-]*(?:gezielte?|gesteuerte?)?[\s-]*)?(?:perineurale?\s+)?"
+                         r"(?:blockade\s+)?(?:botul\w*|botol\w*|botox\w*)(?:[\s-]*(?:injektion|infiltration)\w*)?", re.I)
+_INTER_KOPF = re.compile(r"(?<![a-zäöüß])(?:(?:ultraschall|us|sono)[\s-]*(?:gezielte?|gesteuerte?)?[\s-]*)?"
+                         r"(intervention\w*|hydrodissektion\w*|(?:cortison|kortison|steroid)[\s-]*injektion\w*)", re.I)
+_MUSKEL = re.compile(r"(?<![a-zäöüß])(?:musculus|muskulus|m\.)\s*([a-zäöüß]{3,}(?:\s+(?!links|rechts|beidseits|mit|und)[a-zäöüß]{4,})?)|"
+                     r"(?<![a-zäöüß])(piriformis|semispinalis\s+capitis|splenius\s+capitis|trapezius|levator\s+scapulae|"
+                     r"scalenus\s+anterior|quadratus\s+lumborum|iliopsoas)(?![a-zäöüß])", re.I)
+_IE = re.compile(r"(\d+)\s*(?:ie|i\.\s?e\.|internationale\w*\s+einheit\w*|einheit\w*)(?![a-zäöüß])", re.I)
+IE_FEHLT = "{titel}: Menge Botulinumtoxin (IE) nicht diktiert – bitte prüfen"
+ZIEL_FEHLT = "{titel}: Ziel der Injektion nicht diktiert – bitte prüfen"
 _KOPFZEILE = re.compile(r"^\s*(?:hochauflösende[rns]?\s+|hochaufloesende[rns]?\s+)?(?:ultraschall|sonogra(?:ph|f)ie|"
                         r"nervensonogra(?:ph|f)ie|nervenultraschall)\b", re.I)
 _EINGRIFF = re.compile(r"blockade|injektion|infiltration|\d\s*(?:ml|mg)\b|xylo|carbo|volon|komplikation", re.I)
@@ -288,6 +306,11 @@ class Abschnitt:
     roh: str = ""                  # unbekannt: Satz wie diktiert
     geruest: str = ""              # Gerüst-Abschnitt (Text) – usnervbl beim Öffnen
     seite_aus: str = ""            # "diktat" | "cas" | ""
+    eingriff: str = "blockade"     # art "blockade": "blockade" | "botox" | "intervention" (kaiscribe-nervensono-n1-vm)
+    ziel: str = ""                 # Botox/Intervention: „Musculus piriformis“, „am Ringband A1 IV“
+    art_name: str = ""             # Intervention: „Intervention“ | „Cortison-Injektion“ | „Hydrodissektion“
+    ie_cas: str = ""               # Botox: IE laut CAS-Kürzel (usbot50 → 50)
+    vorab: List[str] = field(default_factory=list)   # Befund vor dem Eingriff (nur Botox/Intervention gebucht)
 
     @property
     def schluessel(self):
@@ -308,6 +331,35 @@ def _blockade_kopf(s):
     if m is None or m.start() > 50 or not _nur_fuell(s[:m.start()]):
         return None
     return m
+
+
+def _eingriff_kopf(s):
+    """Eingriff am Satzanfang → (eingriff, Match) oder (None, None). Botulinumtoxin vor Intervention vor Blockade
+    („Ultraschall-gezielte Blockade Botulinumtoxin-Injektion des M. semispinalis capitis“ = Botox)."""
+    for art, rx in (("botox", _BOTOX_KOPF), ("intervention", _INTER_KOPF)):
+        m = rx.search(s or "")
+        if m is not None and m.start() <= 50 and _nur_fuell(s[:m.start()]):
+            return art, m
+    m = _blockade_kopf(s)
+    return ("blockade", m) if m is not None else (None, None)
+
+
+def _ziel_finden(art, nach):
+    """Ziel der Botox-Injektion/Intervention aus dem Text nach dem Kopf → (ziel, nerv|None)."""
+    kurz = (nach or "")[:90]
+    m = _MUSKEL.search(kurz)
+    n = nerv_finden(kurz)
+    if m is not None and (n is None or m.start() <= n.start):
+        name = " ".join((m.group(1) or m.group(2)).split()).lower()
+        return "Musculus " + name, None
+    if n is not None:
+        return n.name, n
+    if art == "intervention":
+        z = re.match(r"\s*((?:am|an\s+der|an\s+den|in\s+den|in\s+die|im|des|der)\s+[^,.;:]+?)\s*(?=(?:" + _SEITE_RE.pattern
+                     + r")|[,.;:]|$)", nach or "", re.I)
+        if z:
+            return " ".join(z.group(1).split()), None
+    return "", None
 
 
 def _satz_zerlegen(text):
@@ -342,6 +394,14 @@ def planen(diktat, cas=None, geruest_teile=()):
     p = Plan()
     akt: Optional[Abschnitt] = None
     cas_seite = (_cas_seiten(cas) or [""])[0] if cas is not None else ""
+    cas_v = {getattr(l, "vorlage", None) for l in getattr(cas, "alle", []) or []} if cas is not None else set()
+    cas_ie = next((m.group(1) for l in getattr(cas, "alle", []) or [] if getattr(l, "vorlage", None) == BOTOX
+                   for m in [re.search(r"bot\D*(\d+)", str(getattr(l, "kurz", "") or ""), re.I)] if m), "") \
+        if cas is not None else ""
+    # nur Botox/Intervention gebucht: ein Befund vor dem Eingriff („Ringband-Stenose A1 IV links.“) gehört zum Eingriff
+    # (Ergebnis), kein Abschnitt „Hochauflösende Nervensonographie“ mit „Nerv nicht erkannt“
+    nur_eingriff = bool(cas_v - {None}) and (cas_v - {None}) <= {BOTOX, INTERVENTION}
+    vorab: List[str] = []
 
     def finde_oder_neu(art, nerv, seite):
         nonlocal akt
@@ -374,7 +434,39 @@ def planen(diktat, cas=None, geruest_teile=()):
                 sd = akt.seite
             finde_oder_neu("nerv", n_am, sd).saetze.append(s)
             continue
-        mb = _blockade_kopf(s)
+        eingriff, mb = _eingriff_kopf(s)
+        if eingriff in ("botox", "intervention") or (eingriff == "blockade" and INTERVENTION in cas_v
+                                                     and BLOCKADE not in cas_v and nerv_finden(s[mb.end():][:80]) is None):
+            if eingriff == "blockade":
+                eingriff = "intervention"        # usinter gebucht: „Ultraschall-gezielte Blockade am Ringband A1 IV links“
+            nach = s[mb.end():]
+            ziel, n = _ziel_finden(eingriff, nach)
+            seite = seite_finden(nach[:120]) or seite_finden(s[:mb.start()])
+            if not seite and akt is not None and n is not None and akt.nerv is not None and akt.nerv.id == n.id:
+                seite = akt.seite
+            gleich = next((x for x in p.abschnitte if x.art == "blockade" and x.eingriff == eingriff
+                           and (not ziel or not x.ziel or x.ziel == ziel) and (not seite or not x.seite or x.seite == seite)),
+                          None)
+            if gleich is not None:                # „… Botulinumtoxin-Injektion des M. piriformis links durchgeführt.“
+                gleich.ziel = gleich.ziel or ziel
+                if seite and not gleich.seite:
+                    gleich.seite, gleich.seite_aus = seite, "diktat"
+                if _IE.search(nach) or re.search(r"\d\s*(?:ml|mg)\b|xylo|carbo|volon", nach, re.I):
+                    gleich.medikamente = (gleich.medikamente + " " + nach).strip()
+                akt = gleich
+                continue
+            a = Abschnitt(art="blockade", nerv=n, seite=seite, seite_aus="diktat" if seite else "", eingriff=eingriff,
+                          ziel=ziel, ie_cas=cas_ie if eingriff == "botox" else "")
+            if eingriff == "intervention":
+                w = (mb.group(1) if mb.lastindex else "") or ""
+                a.art_name = ("Hydrodissektion" if w.lower().startswith("hydro") else
+                              "Cortison-Injektion" if re.match(r"(?:cortison|kortison|steroid)", w, re.I) else "Intervention")
+            a.medikamente = nach.strip()
+            a.saetze.append(s)
+            a.vorab, vorab = vorab, []
+            p.abschnitte.append(a)
+            akt = a
+            continue
         if mb is not None:
             nach = s[mb.end():]
             n = nerv_finden(nach[:80])
@@ -403,10 +495,11 @@ def planen(diktat, cas=None, geruest_teile=()):
                 seite = akt.seite
             # kaiscribe-nervensono-n1-vm: dieselbe Blockade nochmals genannt („… Blockade des N. saphenus links
             # durchgeführt.“) = derselbe Abschnitt (vorher zwei gleiche Blockade-Abschnitte)
-            gleich = next((x for x in p.abschnitte if x.art == "blockade" and n is not None and x.nerv is not None
-                           and x.nerv.id == n.id and (x.seite == seite or not seite or not x.seite)), None)
+            gleich = next((x for x in p.abschnitte if x.art == "blockade" and x.eingriff == "blockade" and n is not None
+                           and x.nerv is not None and x.nerv.id == n.id and (x.seite == seite or not seite or not x.seite)),
+                          None)
             if gleich is None and n is None and not unbekannter_nerv(nach):
-                bl = [x for x in p.abschnitte if x.art == "blockade"]     # „Ultraschall-gezielte Blockade durchgeführt.“
+                bl = [x for x in p.abschnitte if x.art == "blockade" and x.eingriff == "blockade"]     # „Ultraschall-gezielte Blockade durchgeführt.“
                 gleich = bl[-1] if len(bl) == 1 and (not seite or bl[-1].seite in ("", seite)) else None
             if gleich is not None:
                 if seite and not gleich.seite:
@@ -462,6 +555,9 @@ def planen(diktat, cas=None, geruest_teile=()):
         if akt is None:
             if _nur_fuell(s.rstrip(".")):
                 continue                         # „Hochauflösende Nervensonographie.“
+            if nur_eingriff:
+                vorab.append(s)
+                continue
             if geruest_teile and _ist_unauffaellig(s):
                 continue                         # „Unauffälliger Befund.“ bestätigt nur das Gerüst (n2-übung 17.12.2026:
                 #                                  vorher eigener Abschnitt „Hochauflösende Nervensonographie“ = doppelter Kopf)
@@ -471,8 +567,9 @@ def planen(diktat, cas=None, geruest_teile=()):
             p.hinweise.append(NERV_UNKLAR.format(satz=s[:80]))
             akt = a
             continue
-        if akt.art == "blockade" and not akt.saetze[1:] and re.search(r"\d\s*(?:ml|milliliter|mg)\b|xylo|carbo|volon|"
-                                                                        r"lidocain|ropivacain|triam|dexa", s, re.I):
+        if akt.art == "blockade" and not akt.saetze[1:] and (re.search(r"\d\s*(?:ml|milliliter|mg)\b|xylo|carbo|volon|"
+                                                                         r"lidocain|ropivacain|triam|dexa", s, re.I)
+                                                               or (akt.eingriff == "botox" and _IE.search(s))):
             akt.medikamente = (akt.medikamente + " " + s).strip()
             akt.saetze.append(s)
             continue
@@ -494,6 +591,11 @@ def planen(diktat, cas=None, geruest_teile=()):
             akt.unauffaellig = True
             continue
         akt.saetze.append(s)
+    for x in vorab:                              # kein Eingriff diktiert: wie bisher (Diktat wörtlich + Prüfzeile)
+        a = Abschnitt(art="unbekannt", roh=x)
+        a.saetze.append(x)
+        p.abschnitte.append(a)
+        p.hinweise.append(NERV_UNKLAR.format(satz=x[:80]))
     # Seite: CAS, wenn nicht diktiert (nur bei EINER Seite im CAS); sonst Prüfzeile
     for a in p.abschnitte:
         if a.art in ("nerv", "blockade") and not a.seite and cas_seite in ("rechts", "links", "beidseits"):
@@ -545,7 +647,7 @@ def _ohne_seite(teil, sd):
 # ───────────────────────────── CAS ─────────────────────────────
 def nerv_leistung(l):
     v = (getattr(l, "vorlage", None) if not isinstance(l, dict) else l.get("vorlage")) or ""
-    return v in ALLGEMEIN_VORLAGEN or v == BLOCKADE or v in {x[2] for x in NERVEN}
+    return v in ALLGEMEIN_VORLAGEN or v in EINGRIFF_VORLAGEN or v in {x[2] for x in NERVEN}
 
 
 def leer_beim_oeffnen(l, kuerzel=None):
@@ -591,6 +693,15 @@ def _vorlage_body(templates, key):
 
 def titel(a, templates):
     sd = (" " + a.seite) if a.seite else ""
+    if a.art == "blockade" and a.eingriff == "botox":
+        if a.nerv is not None:
+            return f"Ultraschall-gezielte perineurale Botulinumtoxin-Injektion um den {a.nerv.name}" + sd
+        return "Ultraschall-gezielte Botulinumtoxin-Injektion" + (f" des {a.ziel}" if a.ziel else "") + sd
+    if a.art == "blockade" and a.eingriff == "intervention":
+        z = a.ziel or (a.nerv.name if a.nerv else "")
+        if z and not re.match(r"(?:am|an|in|im|des|der|um)\b", z, re.I):
+            z = ("am " if a.nerv is None else "des ") + z
+        return f"Ultraschall-gezielte {a.art_name or 'Intervention'}" + (f" {z}" if z else "") + sd
     if a.art == "blockade":
         return BLOCKADE_TITEL + (f" des {a.nerv.name}" if a.nerv else "") + sd
     if a.art == "unbekannt":
@@ -656,7 +767,8 @@ _PATHO_NERV = re.compile(r"verdick|auftreib|aufgetrieben|schwell|kompression|kom
                          r"neurom|ödem|vergrößer|erhöht|hypoechogen|hyperäm|läsion|neuritis|irritation|luxation|instabil|"
                          r"kaliberschwank|kalibersprung|neuropath|syndrom|atroph|denervation|faszikulation|narbe|"
                          r"verwachs|verlagert|schnapp|zyste|ganglion|raumforder|tumor|schwannom|sanduhr|meralgi|"
-                         r"status post|zustand nach|release|tinel|pathologisch|auffällig|affektion|\b(?:cts|kts|sus|tos)\b", re.I)
+                         r"status post|zustand nach|release|tinel|pathologisch|auffällig|affektion|\b(?:cts|kts|sus|tos)\b|"
+                         r"stenose|tendovaginitis|tendinose|bursitis|erguss|ruptur|narbig|verzug", re.I)
 _VERNEINT = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,40}$", re.I)
 
 
@@ -746,7 +858,49 @@ def _zahl(w):
             "halben": "0,5"}.get(str(w).lower(), str(w).replace(".", ","))
 
 
+def _eingriff_text(a, templates, geruest_body=""):
+    """Botox/Intervention (kaiscribe-nervensono-n1-vm): Standardtext der Praxis, nur Diktiertes (IE bzw. Medikamente),
+    Ergebnis „Ultraschall-gezielte … durchgeführt.“ (nie „Unauffälliger Befund“). → (body, ergebnis, hinweise)."""
+    key = EINGRIFF_VORLAGE[a.eingriff]
+    body = geruest_body or _vorlage_body(templates, key)
+    t = titel(a, templates)
+    hinweise = []
+    sd = (" " + a.seite) if a.seite else ""
+    if a.eingriff == "botox":
+        m = _IE.search(a.medikamente or "")
+        ie = m.group(1) if m else a.ie_cas
+        if not ie:
+            hinweise.append(IE_FEHLT.format(titel=t))
+        wohin = (f" um den {a.nerv.name}{sd}" if a.nerv is not None else f" in den {a.ziel}{sd}" if a.ziel else "")
+        body = re.sub(r"Injektion mit (?:\[X\]|…|\d+) IE Botulinumtoxin[^.]*", f"Injektion mit {ie or '[X]'} IE Botulinumtoxin"
+                      + wohin, body, count=1)
+        erg = (f"Ultraschall-gezielte perineurale Botulinumtoxin-Injektion um den {a.nerv.name}{sd} durchgeführt."
+               if a.nerv is not None else
+               "Ultraschall-gezielte Botulinumtoxin-Injektion" + (f" des {a.ziel}" if a.ziel else "") + sd + " durchgeführt.")
+    else:
+        med = _blockade_medikamente(a.medikamente)
+        if med:
+            body = re.sub(r"Injektion mit (?:\[X\]|…)", "Injektion mit " + "/".join(med), body, count=1)
+        else:
+            hinweise.append(MENGE_FEHLT.format(titel=t).replace("des Lokalanästhetikums", "der Medikamente"))
+        mit = [x for x in med if not x.startswith("[X]")]
+        erg = t + (" mit " + " und ".join(mit) if mit else "") + " durchgeführt."
+    if not (a.ziel or a.nerv):
+        hinweise.append(ZIEL_FEHLT.format(titel=t))
+    zusatz = [x for x in a.saetze[1:] if not re.search(r"\d\s*(?:ml|mg)\b", x, re.I) and not _IE.search(x)]
+    if zusatz:
+        body = body.rstrip() + " " + " ".join(zusatz)
+    if a.vorab:                                  # Befund vor dem Eingriff steht vor dem Eingriffs-Text
+        body = " ".join(a.vorab) + "\n\n" + body
+    befunde = [_erg_ohne_csa(x) for x in a.vorab + zusatz if patho(x) and not _EINGRIFF.search(x)]
+    if befunde:
+        erg = "\n".join(befunde + [erg])
+    return body, erg, hinweise
+
+
 def _blockade_text(a, templates, geruest_body=""):
+    if a.eingriff != "blockade":
+        return _eingriff_text(a, templates, geruest_body)
     body = geruest_body or _vorlage_body(templates, BLOCKADE)
     med = _blockade_medikamente(a.medikamente)
     hinweise = []
@@ -875,7 +1029,7 @@ def stand(intern, diktat, templates, cas=None):
     p = planen(diktat, cas, g_teile)
     st = Stand(plan=p, hinweise=list(p.hinweise))
     teile = []
-    blockade_diktiert = any(a.art == "blockade" for a in p.abschnitte)
+    blockade_diktiert = {a.eingriff for a in p.abschnitte if a.art == "blockade"}
     for a in p.abschnitte:
         if a.art == "unbekannt":
             saetze, erg = _unbekannt_aufbereiten(a.saetze)
@@ -886,17 +1040,17 @@ def stand(intern, diktat, templates, cas=None):
         if a.art == "blockade":
             g_body = ""
             for gt, gx in g_teile:
-                if gt.lower().startswith("ultraschall-gezielte blockade") and "## Befund" in gx:
+                if _geruest_eingriff(gt) == a.eingriff and "## Befund" in gx:
                     g_body = gx.split("## Befund", 1)[1].split("## Ergebnis")[0].strip()
                     g_body = re.sub(r"…(?= ml)", "[X]", g_body)
                     break
             body, erg, h = _blockade_text(a, templates, g_body)
             st.hinweise += h
             teile.append(f"## {titel(a, templates)}\n\n## Befund\n{body}\n\n## Ergebnis\n{erg}")
-            st.diktiert += [s for s in a.saetze[1:] if not re.search(r"\d\s*(?:ml|mg)\b", s, re.I)]
+            st.diktiert += list(a.vorab) + [s for s in a.saetze[1:] if not re.search(r"\d\s*(?:ml|mg)\b", s, re.I)]
             if not a.seite:
                 st.hinweise.append(SEITE_UNKLAR.format(titel=titel(a, templates)))
-            if a.nerv is None and not any(NERV_UNKLAR[:18] in h for h in st.hinweise):
+            if a.nerv is None and a.eingriff == "blockade" and not any(NERV_UNKLAR[:18] in h for h in st.hinweise):
                 st.hinweise.append(NERV_UNKLAR.format(satz=(a.saetze[0] if a.saetze else "Blockade")[:80]))
             continue
         teil, dikt = _abschnitt_intern(a, templates)
@@ -907,7 +1061,7 @@ def stand(intern, diktat, templates, cas=None):
             st.hinweise.append(SEITE_UNKLAR.format(titel=titel(a, templates)))
     # Gerüst-Abschnitte, die nicht diktiert wurden (Blockade-Gerüst ohne Blockade-Diktat), bleiben am Schluss
     for gt, gx in g_teile:
-        if gt.lower().startswith("ultraschall-gezielte blockade") and blockade_diktiert:
+        if _geruest_eingriff(gt) in blockade_diktiert:
             continue
         if any(titel(a, templates) == gt for a in p.abschnitte):
             continue
@@ -915,6 +1069,18 @@ def stand(intern, diktat, templates, cas=None):
     st.intern = "\n\n\n".join(x.strip() for x in teile if x.strip()).strip()
     st.hinweise = list(dict.fromkeys(st.hinweise))
     return st
+
+
+def _geruest_eingriff(gt):
+    """Gerüst-Titel → Eingriff („blockade“/„botox“/„intervention“) oder None."""
+    g = (gt or "").lower()
+    if g.startswith("ultraschall-gezielte blockade"):
+        return "blockade"
+    if g.startswith("ultraschall-gezielte botulinumtoxin") or g.startswith("ultraschall-gezielte perineurale botulinumtoxin"):
+        return "botox"
+    if g.startswith("ultraschall-gezielte intervention"):
+        return "intervention"
+    return None
 
 
 def _unbekannt_aufbereiten(saetze):
@@ -950,8 +1116,13 @@ def geruest_anpassen(intern, cas=None):
         return intern
     seite = next((l.seite for l in getattr(cas, "alle", []) or []
                   if getattr(l, "vorlage", None) == BLOCKADE and getattr(l, "seite", None)), "") if cas is not None else ""
+    ie = next((m.group(1) for l in getattr(cas, "alle", []) or [] if getattr(l, "vorlage", None) == BOTOX
+               for m in [re.search(r"bot\D*(\d+)", str(getattr(l, "kurz", "") or ""), re.I)] if m), "") \
+        if cas is not None else ""
     out = []
     for t_titel, t_text in _geruest_teile(intern):
+        if ie and _geruest_eingriff(t_titel) == "botox":      # usbot50 → „mit 50 IE Botulinumtoxin“ (Standardtext)
+            t_text = re.sub(r"mit (?:\[X\]|…) IE Botulinumtoxin", f"mit {ie} IE Botulinumtoxin", t_text)
         if t_titel.lower().startswith(BLOCKADE_TITEL.lower()) and "## Ergebnis" in t_text:
             kopf_t, erg_t = t_text.split("## Ergebnis", 1)
             if re.fullmatch(r"\s*(?:unauffälliger befund|regelrechte darstellung)\.?\s*", erg_t, re.I):

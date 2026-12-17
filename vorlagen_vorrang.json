@@ -298,6 +298,19 @@
       ]
     },
     {
+      "key": "ultraschall_gezielte_botulinumtoxin_injektion",
+      "alle": [
+        "(botul|botol|botox)"
+      ]
+    },
+    {
+      "key": "ultraschall_gezielte_intervention",
+      "alle": [
+        "(intervention|hydrodissektion)",
+        "(ultraschall|sono|(^| )us( |$))"
+      ]
+    },
+    {
       "key": "ultraschall_gezielte_blockade",
       "alle": [
         "(blockade|infiltration|(ultraschall|sono\\w*) ?gezielt)"
