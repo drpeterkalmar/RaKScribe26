@@ -92,6 +92,9 @@ _TRENN = re.compile(r"(?<=[.!?])\s+(?=(?:" + _BEFEHL_ANFANG + r"))", re.I)
 _PUNKT_WORT = re.compile(r"\s+(?:punkt)(?=\s|$)", re.I)
 _DOPPELPUNKT = re.compile(r"\s+doppelpunkt(?=\s|$)", re.I)
 _KOMMA_WORT = re.compile(r"\s+komma(?=\s|$)", re.I)
+# kaiscribe-diagnose-beschreibung-n2 (Regel 3x Steuerbefehle): gesprochenes „neue Zeile“/„Neuzeile“/„Absatz“ ist ein
+# Satzende, nie Befundtext („Osteochondrose L4/L5 neue Zeile Diskopathie L5/S1“)
+_ZEILE_WORT = re.compile(r"[\s,]+(?:neue\s+zeile|neuzeile|absatz)(?=\s|$)[\s.,]*", re.I)
 
 
 def saetze(text):
@@ -100,8 +103,9 @@ def saetze(text):
     # kaiscribe-t1-punkt-n1: Transcribe 1 VERBATIM schreibt auch „Skoliose Punkt.“ – das ließ _PUNKT_WORT stehen
     t = br.stt_woerter(" ".join((text or "").split()))
     t = _DOPPELPUNKT.sub(":", _PUNKT_WORT.sub(".", _KOMMA_WORT.sub(",", t)))
+    t = _ZEILE_WORT.sub(lambda m: ". " if m.end() < len(t) else ".", t).replace(".. ", ". ")
     out = []
-    for a, e in br.saetze_mit_lage(t):
+    for a, e in br.saetze_mit_lage(t, ordinal=True):
         for teil in _TRENN.split(t[a:e]):
             s = teil.strip()
             if s:

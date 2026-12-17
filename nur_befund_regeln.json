@@ -7,7 +7,7 @@
   "notiz": "^(?:notiz|notitz|notis|nottiz)(?:\\s+(?:an|für|fuer)\\s+(?:das\\s+|die\\s+)?(?:sekretariat|schreibkraft|schreibkräfte|damen|schreibraum))?\\s*(?:[:,]|doppelpunkt)?\\s*(?P<text>.+)$",
   "korrigiere": "^(?:korrigiere|korrigier|korrigieren|korrektur)\\s*:?\\s+(?P<neu>.+?)\\s+(?:statt|anstatt|anstelle\\s+von|an\\s+stelle\\s+von|anstelle)\\s+(?P<alt>.+)$",
   "statt": "^(?:korrigiere\\s+|korrigier\\s+)?(?:statt|anstatt)\\s+(?P<roh>.+)$",
-  "ersetze": "^(?:ersetze|ersetz|ersetzen)\\s+(?P<alt>.+?)\\s+(?:durch|mit)\\s+(?P<neu>.+)$",
+  "ersetze": "^(?:ersetze|ersetz|ersetzen|korrigiere|korrigier|korrigieren)\\s+(?P<alt>.+?)\\s+(?:durch|mit|zu|in|auf)\\s+(?P<neu>.+)$",
   "streiche_letzten": "^(?:streiche|streich|streichen|lösche|lösch|loesche|entferne)\\s+(?:den\\s+|der\\s+)?letzten?\\s+satz$",
   "streiche_wort": "^(?:streiche|streich|streichen|lösche|lösch|loesche|entferne)\\s+(?:den\\s+satz\\s+(?:mit|über|ueber)\\s+(?:der\\s+|dem\\s+|den\\s+|die\\s+|das\\s+)?(?P<wort1>.+)|(?:den\\s+|die\\s+|das\\s+)?(?P<wort2>.+?)[\\s-]?satz)$",
   "rueckgaengig": "^(?:rückgängig|rueckgaengig|rückgängig\\s+machen|mach(?:e)?\\s+(?:das\\s+)?rückgängig|letzten\\s+schritt\\s+rückgängig(?:\\s+machen)?)$",

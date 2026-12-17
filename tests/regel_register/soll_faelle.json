@@ -999,7 +999,8 @@
      "text": "Gelenkspalt medial gering verschmälert. Kein Gelenkerguss."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile. Kein Gelenkerguss.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert.",
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
   },
   {
    "id": "NB-EOL-VORGEMERKT",
@@ -1031,8 +1032,9 @@
      "text": "Fertig."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss.\n\n## Ergebnis\nKleiner Gelenkerguss.",
-   "soll_fertig": true
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nKleiner Gelenkerguss.",
+   "soll_fertig": true,
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   {
    "id": "NB-KORRIGIERE",
@@ -1169,7 +1171,8 @@
      "nr": 0
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Periartikuläre Verkalkung am lateralen Femurkondylus. Kleiner Gelenkerguss.\n\n## Ergebnis\n1. Kleiner Gelenkerguss.\n2. Periartikuläre Verkalkung am lateralen Femurkondylus."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Periartikuläre Verkalkung am lateralen Femurkondylus. Kleiner Gelenkerguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Kleiner Gelenkerguss.\n2. Periartikuläre Verkalkung am lateralen Femurkondylus.",
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   {
    "id": "NB-KOPPLUNG-ERGEBNIS",
@@ -1313,7 +1316,8 @@
      "text": "Rückgängig."
     }
    ],
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss.\n\n## Ergebnis\nKleiner Gelenkerguss."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nKleiner Gelenkerguss.",
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   {
    "id": "NB-NOTIZ-ZIEL",
@@ -1446,7 +1450,8 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss im Recessus suprapatellaris.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Kleiner Gelenkerguss im Recessus suprapatellaris."
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss im Recessus suprapatellaris. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Kleiner Gelenkerguss im Recessus suprapatellaris.",
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   {
    "id": "NB-SENF-FALSCH",
@@ -2139,11 +2144,12 @@
     ],
     "umformuliert": []
    },
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Mäßiger Gelenkerguss.\n\n## Ergebnis\nMäßiger Gelenkerguss.",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Mäßiger Gelenkerguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nMäßiger Gelenkerguss.",
    "soll_notizen": [
     "Bitte Vorbefund anfordern"
    ],
-   "soll_fertig": true
+   "soll_fertig": true,
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   {
    "id": "NB-SCHREIB-MARKIERUNG",
@@ -2320,9 +2326,10 @@
      ]
     ]
    },
-   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss.\n⚠ Prüfen: Korrigiert „Zyste“ → „hochgradige“ nicht gefunden – bitte klären\n\n## Ergebnis\nKleiner Gelenkerguss.",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss. Ansonsten unauffällige Weichteile.\n⚠ Prüfen: Korrigiert „Zyste“ → „hochgradige“ nicht gefunden – bitte klären\n\n## Ergebnis\nKleiner Gelenkerguss.",
    "soll_notizen": [],
-   "soll_fertig": true
+   "soll_fertig": true,
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   {
    "id": "NB-BIB-UNVERAENDERT",
@@ -2451,7 +2458,8 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose beidseits. Das Os sacrum ist unauffällig. Unauffällige Weichteile. Osteochondrosis pubis.\n\n## Ergebnis\n1. Geringe SI-Gelenksarthrose beidseits.\n2. Osteochondrosis pubis."
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose beidseits. Das Os sacrum ist unauffällig. Osteochondrosis pubis. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe SI-Gelenksarthrose beidseits.\n2. Osteochondrosis pubis.",
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
   },
   {
    "id": "RH107-LAMA-ALTERSGRENZE",
@@ -3860,14 +3868,15 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig. Keine Fehlstellung, kein Materialbruch.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts rechts.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Keine Fehlstellung, kein Materialbruch. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts rechts.",
    "art": "nurbefund",
    "ereignisse": [
     {
      "art": "diktat",
      "text": "Keine Fehlstellung, kein Materialbruch."
     }
-   ]
+   ],
+   "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
   },
   {
    "id": "RH123-DIAGNOSE-BESCHREIBT",

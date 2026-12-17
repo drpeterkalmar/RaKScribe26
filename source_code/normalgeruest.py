@@ -637,6 +637,56 @@ def ergebnisrelevant(satz):
     return False
 
 
+# kaiscribe-diagnose-beschreibung-n2 (Georg 16.12.2026 „Werden die definierten Regeln eingehalten“, Stufe 3): im
+# Nur-Befund-Weg schreibt keine KI das Ergebnis – ein diktierter Befundsatz, den die Stichwortlisten nicht kennen
+# („Kongrement in der rechten Niere“, „Aerobilie“, „Plaque in der ACI“, „Nicht ossifizierendes Fibrom“, Verlaufsvergleich),
+# ließ das Ergebnis „Unauffälliger Befund.“/„Regelrechte Darstellung …“ stehen (Widerspruch, Regel 11). Hier gilt: jeder
+# diktierte Satz ist ergebnisrelevant, außer er ist eine Normal-/Verneinungsaussage, nur Technik/Anmerkung oder ein
+# CSA-Messwert (3ac: CSA nie ins Ergebnis).
+_NB_NICHT_ERG = re.compile(r"^(?:kein\w*|ohne\b|nicht\b|frei\b|normal\w*|regelrecht\w*|unauffällig\w*|ordnungsgemäß\w*|"
+                           r"altersentsprechend\w*|altersgemäß\w*|physiologisch\w*|intakt\w*|glatt\w*|bitte\s+wenden|"
+                           r"anmerkung\b|hinweis\b|technik\b|aufnahme\w*\s+in\b|darstellung\s+(?:in|von)\b)", re.I)
+_NB_NORMAL_WORT = re.compile(r"(?<![\wäöüß])(?:normal\w*|regelrecht\w*|unauffällig\w*|ordnungsgemäß\w*|altersentsprechend\w*|"
+                             r"intakt\w*|o\.\s?b\.|im\s+normbereich|normweit\w*)(?![\wäöüß])", re.I)
+_NB_CSA = re.compile(r"(?<![\wäöüß])(?:CSA|Querschnittsfläche)(?![\wäöüß])", re.I)
+_NB_NORMAL_SATZ = re.compile(r"^(?:alles\s+)?(?:unauffällig\w*|regelrecht\w*|normal\w*|altersentsprechend\w*)"
+                             r"(?:\s+[\wäöüß-]*befund)?\.?$", re.I)
+
+
+_NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|chondrom|hämangiom|haemangiom|neurom|sarkom|"
+                        r"karzinom|metasta", re.I)
+
+
+def ergebnisrelevant_nb(satz):
+    """Nur-Befund, sicher ergebnisrelevant: Stichwortlisten, Tumor-/NOF-Namen, Verlaufsvergleich (georg-verlauf-zuerst)."""
+    return ergebnisrelevant(satz) or bool(_NB_ZUSATZ.search(satz or "")) or bool(br._VERLAUF.search(satz or ""))
+
+
+def ergebnisrelevant_nb_schwach(satz):
+    """Nur-Befund, „schwach“: ein Befundsatz ohne bekanntes Stichwort (keine Normal-/Verneinungsaussage). Kommt nur ins
+    Ergebnis, wenn der Abschnitt sonst „Regelrechte Darstellung …/Unauffälliger Befund.“ behielte (Widerspruch) – steht
+    schon eine Diagnose im Ergebnis, bleibt die reine Beschreibung im Befund (RH59: „Knöchern durchbauter Gelenkspalt“)."""
+    if ergebnisrelevant_nb(satz):
+        return True
+    s = " ".join((satz or "").split()).strip(" .")
+    if not re.search(r"[A-Za-zÄÖÜäöüß]{4,}", s) or _NB_NICHT_ERG.match(s) or _nur_normal(s) or _NB_CSA.search(s):
+        return False
+    return not _NB_NORMAL_WORT.search(s)
+
+
+def _weichteil_satz(s):
+    return bool(re.search(r"weichteil", s or "", re.I)) and not br.has_pathology(s)
+
+
+def _vor_weichteil_einfuegen(zeile, satz):
+    """Regel 6 (Weichteil-Satz ans Textende): steht am Ende der Zeile ein Weichteil-Normalsatz, kommt der neue Satz davor."""
+    lage = br.saetze_mit_lage(zeile, ordinal=True)
+    if len(lage) >= 2 and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]):
+        a = lage[-1][0]
+        return zeile[:a].rstrip() + " " + satz + " " + zeile[a:].strip()
+    return zeile.rstrip() + " " + satz
+
+
 def _nur_region(satz):
     """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
     worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
@@ -663,6 +713,10 @@ def _rest_abschnitt(t):
     return bef, erg
 
 
+def teiles_mit_ord(teile):
+    return [t for t in teile if t.get("ord")]
+
+
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
@@ -686,7 +740,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     hinweise += [h for h in b.gesperrt if h not in hinweise]   # kaiscribe-nachbefund-n1
     diktiert_saetze = []                        # (abschnitt-idx, zeilen-idx, satz)
     aktuell = None
-    for a_s, e_s in br.saetze_mit_lage(b.text):
+    relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
+    for a_s, e_s in br.saetze_mit_lage(b.text, ordinal=alle_punkte):
         s = " ".join(b.text[a_s:e_s].split())
         if not s:
             continue
@@ -700,9 +755,18 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if hat_kopf and len(s.rstrip(".").split()) <= 5 and not ergebnisrelevant(s) and not _nur_normal(s) \
                 and ":" not in s and _nur_region(s):
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
-        if hat_kopf and _nur_normal(rumpf):
+        if (hat_kopf and _nur_normal(rumpf)) or (alle_punkte and _NB_NORMAL_SATZ.match(rumpf.strip())):
             teile[i]["bestaetigt"] = True       # „Knie unauffällig“: Normaltext bestätigt (nicht mehr grau)
             continue
+        ord_n = None
+        if alle_punkte:                         # georg-ergebnis-einfuegen auch im Nur-Befund-Weg: „Zweitens …“ → Punkt 2
+            try:
+                import befundfeld as _bf  # noqa: PLC0415
+                ord_n, rest = _bf.ergebnis_ordinal(rumpf)
+            except Exception:                   # noqa: BLE001
+                ord_n = None
+            if ord_n:
+                rumpf = rest.strip()[:1].upper() + rest.strip()[1:]
         if not rumpf.endswith((".", "!", "?")):
             rumpf += "."
         t = teile[i]
@@ -713,33 +777,69 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             z = t["zeilen"][zi]
             treffer = br.widerspruch_saetze(z, wid) if wid else []
             if treffer:
+                weg_text = " ".join(z[a:e] for a, e, _ids in treffer)
                 stuecke, pos = [], 0
                 for n, (a, e, _ids) in enumerate(treffer):
                     stuecke.append(z[pos:a])
                     if n == len(treffer) - 1:   # an der Stelle des spezifischsten (letzten) Normalsatzes
                         stuecke.append(rumpf)
+                        # wid-erguss (Skill, Georg): „Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“
+                        if alle_punkte and re.search(r"erguss", rumpf, re.I) and re.search(r"weichteil", weg_text, re.I) \
+                                and not re.search(r"weichteil", rumpf, re.I):
+                            stuecke.append(" Ansonsten unauffällige Weichteile.")
                     pos = e
                 stuecke.append(z[pos:])
                 t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
                 ersetzt = True
                 break
+        if not ersetzt and alle_punkte and bef and br._VERLAUF.search(rumpf):
+            # Regel 9: Voruntersuchungsvergleich OBEN im Befundtext (Ergebnis: 1. Punkt macht georg_2311)
+            t["zeilen"][bef[0]] = rumpf + " " + t["zeilen"][bef[0]].lstrip()
+            ersetzt = True
         if not ersetzt:
             if bef:
                 letzte = bef[-1]
-                t["zeilen"][letzte] = t["zeilen"][letzte].rstrip() + " " + rumpf
+                t["zeilen"][letzte] = (_vor_weichteil_einfuegen(t["zeilen"][letzte], rumpf) if alle_punkte
+                                       else t["zeilen"][letzte].rstrip() + " " + rumpf)
             else:
                 t["zeilen"].insert(1, rumpf)
-        if (ergebnisrelevant(rumpf) or wid) and erg and not t.get("erg_ersetzt"):
+        if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf):
+            t.setdefault("schwach", []).append(rumpf)
+        if (relevant(rumpf) or wid) and erg and not t.get("erg_ersetzt"):
             t["zeilen"][erg[0]] = rumpf
             for zi in erg[1:]:
                 if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                     t["zeilen"][zi] = ""
             t["erg_ersetzt"] = True
             t["erg_letzt"] = erg[0]
-        elif alle_punkte and (ergebnisrelevant(rumpf) or wid) and erg and t.get("erg_ersetzt"):
+        elif alle_punkte and (relevant(rumpf) or wid) and erg and t.get("erg_ersetzt"):
             t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
             t["zeilen"].insert(t["erg_letzt"], rumpf)
+        if ord_n and erg:
+            t.setdefault("ord", []).append((rumpf, ord_n))
         diktiert_saetze.append(rumpf)
+    for t in teile:                             # schwache Befundsätze nur, wenn sonst das Normal-Ergebnis bliebe
+        if t.get("schwach") and not t.get("erg_ersetzt"):
+            _, erg = _rest_abschnitt(t)
+            if erg:
+                t["zeilen"][erg[0]] = t["schwach"][0]
+                for zi in erg[1:]:
+                    if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
+                        t["zeilen"][zi] = ""
+                for k, satz in enumerate(t["schwach"][1:], 1):
+                    t["zeilen"].insert(erg[0] + k, satz)
+                t["erg_ersetzt"] = True
+    for t in teiles_mit_ord(teile):
+        _, erg = _rest_abschnitt(t)
+        erg = [k for k in erg if t["zeilen"][k].strip()]
+        for satz, n in t["ord"]:
+            werte = [t["zeilen"][k] for k in erg]
+            if satz not in werte:
+                continue
+            werte.remove(satz)
+            werte.insert(min(max(n, 1), len(werte) + 1) - 1, satz)
+            for k, w in zip(erg, werte):
+                t["zeilen"][k] = w
     intern_neu = "\n\n\n".join("\n".join(z for k, z in enumerate(t["zeilen"])
                                          if z or k == 0 or (k and t["zeilen"][k - 1].strip())).strip()
                                for t in teile).strip()

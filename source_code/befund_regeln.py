@@ -1218,8 +1218,16 @@ _WID_ABK = {"bzw", "ca", "z", "b", "u", "a", "v", "d", "h", "evtl", "ggf", "inkl
             "dig", "proc"}   # kaiscribe-georg-2011-n1: „Dig. V“, „Proc. …“
 
 
-def saetze_mit_lage(text):
-    """Text → [(start, ende)] je Satz (nicht nach Abkürzungen wie „bzw.“, „a.-p.“, „z. B.“; Zeilen sind Grenzen)."""
+# kaiscribe-diagnose-beschreibung-n2 (Nur-Befund, Stufe 3): Ordinalzahl nach Artikel/Präposition („des 3. Fingers“,
+# „am 5. Strahl“) ist kein Satzende – sonst fiel „Fingers.“ als bloßer Regionsname weg (Text verloren). Nur mit ordinal=True
+# (Nur-Befund-Weg), der klassische Weg bleibt unverändert.
+_ORDINAL_VOR = {"des", "der", "dem", "den", "die", "das", "im", "am", "vom", "zum", "zur", "beim", "ab", "bis", "und", "sowie",
+                "bzw", "an", "in", "von"}
+
+
+def saetze_mit_lage(text, ordinal=False):
+    """Text → [(start, ende)] je Satz (nicht nach Abkürzungen wie „bzw.“, „a.-p.“, „z. B.“; Zeilen sind Grenzen).
+    ordinal=True: „des 3. Fingers“ bleibt ein Satz (Zahl + Punkt nach Artikel/Präposition, danach ein Wort)."""
     out, start, i, n = [], 0, 0, len(text or "")
     while i < n:
         ch = text[i]
@@ -1229,6 +1237,12 @@ def saetze_mit_lage(text):
             start = i + 1
         elif ch in ".!?" and (i + 1 == n or text[i + 1] in " \n"):
             wort = re.split(r"[\s(/]", text[start:i])[-1].lower().strip("-.")
+            if ordinal and ch == "." and re.fullmatch(r"\d{1,2}", wort or "-"):
+                davor = re.split(r"\s+", text[start:i].strip())
+                if len(davor) >= 2 and davor[-2].lower().strip(",.") in _ORDINAL_VOR \
+                        and re.match(r" [A-Za-zÄÖÜäöüß]", text[i + 1:i + 3]):
+                    i += 1
+                    continue
             if ch != "." or not (wort in _WID_ABK or re.fullmatch(r"[a-zäöü](?:\.-?[a-zäöü])*", wort or "-")):
                 out.append((start, i + 1))
                 start = i + 1
