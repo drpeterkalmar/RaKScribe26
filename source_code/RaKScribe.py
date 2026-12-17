@@ -4639,7 +4639,7 @@ class RaKScribeApp(ctk.CTk):
                               ausloeser=os.path.join(_cas.ordner_standard(), _sme.UEBERNEHMEN_DATEI),
                               fehler_protokoll=_sm_fehler_protokoll(_lz.kennung()),
                               sm_text=_sme.birads_haken(lokal, log=log),   # birads-vorbelegen-sm-n1
-                              srd=_sme.SrdLeser(log=log))   # sm-diktatnummer-unklar-n5: .srd beim Schließen
+                              srd=_sme.SrdLeser(log=log).pruefen())   # sm-diktatnummer-unklar-n5: .srd beim Schließen
             self._sm_thread = _sme.Thread(w, log=log).start()
             _sme.Herzschlag(self._sm_thread, neustart=None, log=log).start()   # sm-waechter-haenger-n1: nur Log
             self._sm_waechter = w
@@ -8501,7 +8501,7 @@ def sm_waechter_main(nachfolger=False):
                       pegel_lesen=lambda: _cfg.pegel_still_lesen(CONFIG_FILE_PATH),   # sm-pause-pegel-rg-n1: alle 30 s
                       fehler_protokoll=_sm_fehler_protokoll(wer),     # sm-runtimeerror-rg-n1: Traceback je PC
                       sm_text=_sme.birads_haken(lokal, log=log),   # birads-vorbelegen-sm-n1: BI-RADS-Fenster nach SM
-                      srd=_sme.SrdLeser(log=log))   # sm-diktatnummer-unklar-n5: .srd beim Schließen = letztes Fenster
+                      srd=_sme.SrdLeser(log=log).pruefen())   # sm-diktatnummer-unklar-n5: .srd beim Schließen = letztes Fenster
     zustand["w"] = w
     t = _sme.Thread(w, log=log).start()
     _sme.Herzschlag(t, neustart=neustart if exe else None, log=log).start()

@@ -3915,11 +3915,15 @@ class SrdLeser:
             ok = self._mit_frist(self.isdir, self.ordner) is True
             self._ordner_ok = (ok, self.jetzt())
             if ok != self._gemeldet:
-                if not ok or self._gemeldet is not None:
-                    self.log(f"[SM] {self.ordner} {'lesbar' if ok else 'nicht lesbar'} – .srd-Nachweis fürs letzte "
-                             f"Fenster {'an' if ok else 'aus'}")
+                self.log(f"[SM] {self.ordner} {'lesbar' if ok else 'nicht lesbar'} – .srd-Nachweis fürs letzte "
+                         f"Fenster {'an' if ok else 'aus'}")
                 self._gemeldet = ok
         return ok
+
+    def pruefen(self):
+        """Beim Start einmal: Ordner lesbar? → Log-Zeile (Beleg je PC/Sitzung beim Einspielen). → self"""
+        self._ordner_lesbar()
+        return self
 
     def __call__(self, nr):
         if not _NR.match(str(nr or "")) or not self._ordner_lesbar():

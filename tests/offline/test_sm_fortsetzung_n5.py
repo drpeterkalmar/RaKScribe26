@@ -429,8 +429,10 @@ def stat_ok(p):
 
 
 r = M.SrdLeser("M:\\Diktate", log=log_d.append, stat=stat_ok, isdir=lambda p: True)
-check("D1. vorhanden → (Größe, Zeit); fehlt → None; ungültige Nummer → SRD_FEHLER",
-      r(NR1) == (10, 5.0) and r(NR2) is None and r("abc") == M.SRD_FEHLER and log_d == [], log_d)
+check("D1. vorhanden → (Größe, Zeit); fehlt → None; ungültige Nummer → SRD_FEHLER; Start-Prüfung loggt einmal „lesbar“",
+      r.pruefen() is r and r(NR1) == (10, 5.0) and r(NR2) is None and r("abc") == M.SRD_FEHLER
+      and log_d == ["[SM] M:\\Diktate lesbar – .srd-Nachweis fürs letzte Fenster an"], log_d)
+log_d.clear()
 r = M.SrdLeser("M:\\Diktate", log=log_d.append, stat=stat_ok, isdir=lambda p: False)
 check("D2. Ordner nicht lesbar → SRD_FEHLER, einmal Log", r(NR1) == M.SRD_FEHLER and r(NR1) == M.SRD_FEHLER
       and len(log_d) == 1 and "nicht lesbar" in log_d[0], log_d)
