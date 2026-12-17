@@ -266,7 +266,10 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
     else:
         ist = SF.exe_ist(f, {"leistungen": leist, "ibl": ibl, "kuerzel": kuerzel, "diktat": "",
                              "befundstand": r.get("befundstand"), "vorbefund": r.get("vorbefund_haus"),
-                             "nur_befund_schalter": getattr(ks.cfg, "nur_befund", None)}) if ks.normal_an(kuerzel) \
+                             "nur_befund_schalter": getattr(ks.cfg, "nur_befund", None),
+                             # §14: Senf wie die EXE-Sitzung beim Öffnen (ohne Vara – Vara kommt nie in die Übung)
+                             "senf": G.senf_ohne_vara(r.get("senf")) if isinstance(r.get("senf"), dict) else None}) \
+            if ks.normal_an(kuerzel) \
             else {"text": ""}
         text = G.maskieren({"text": ist["text"]}, namen, geb)["text"]
         if not ks.normal_an(kuerzel) or not text:

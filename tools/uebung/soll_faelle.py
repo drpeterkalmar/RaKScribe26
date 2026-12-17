@@ -157,6 +157,11 @@ def exe_ist(f, fall):
                     g = ng.geruest(list(a.leistungen or []), f.templates, ctx, bs if ctx.ibl is not None else None, **kw)
             if g is not None:
                 text, hinweise = g.text, list(g.hinweise)
+                senf = fall.get("senf")
+                if kw.get("mammo") and isinstance(senf, dict):   # §14: EXE-Sitzung beim Öffnen (nur_befund._rendern mit
+                    import nur_befund as nbm  # noqa: PLC0415   # Senf) – Vorschlag auffällig → kein Vorbefund
+                    if hasattr(nbm, "mammo_sperre_anwenden"):
+                        text = nbm.mammo_sperre_anwenden(text, senf)
             elif a.ibl and f.ibl is not None:
                 bs = f.ibl.aus_liste([dict(x) for x in a.ibl])
                 e = f.ibl.geruest(bs, list(a.leistungen or []), f.templates) if any(f.ibl.hat_inhalt(b) for b in bs) else None
