@@ -134,9 +134,9 @@ VR = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1", "(Senf zu HI
             zeilen_feld=["RH 102 · lws · Osteochondrose L5/S1", "IB Lab: HIPPO Coxa valga rechts. (Senf: unauffällig)"])
 z = sm(VR)
 # kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65): statt „(Senf zu HIPPO: unauffällig)“ eine klare ⚠-Prüfzeile
-check("IB Lab ersetzt den Becken-Block → ⚠-Prüfzeile im Sammelblock, nicht unter LWS",
-      z == ("fertig", ["LWS:", "Osteochondrose L5/S1", "IB Lab:",
-                       "⚠ Prüfen: Senf unauffällig – HIPPO Coxa valga rechts"]), z)
+# senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026): ⚠ ganz oben, nie unter LWS, keine Überschrift „IB Lab:“ darüber
+check("IB Lab ersetzt den Becken-Block → ⚠-Prüfzeile ganz oben, nicht unter LWS",
+      z == ("fertig", ["⚠ Prüfen: Senf unauffällig – HIPPO Coxa valga rechts", "LWS:", "Osteochondrose L5/S1"]), z)
 N = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1"], [fall(1, "lws"), abgl([], ["IB Lab: KL 3 re."])])
 check("Modul ohne passende Untersuchung → Sammelblock",
       sm(N) == ("fertig", ["LWS:", "Osteochondrose L5/S1", "IB Lab:", "IB Lab: KL 3 re."]),

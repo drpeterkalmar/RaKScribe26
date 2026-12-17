@@ -127,17 +127,18 @@ BLOCK = ["Röntgen beider Füße in 2 Ebenen:",
 z = M.senf_zeilen(ABLAGE, True, ibl_module=set())
 check("SM_IBL ohne FROG-Satz: Rahmen = Soll-Bild RH 44 (Befund/Nebenbefund/Ergebnis, Sammelblock mit ⚠ + IB Lab, "
       "Vergleich am Ende)",
-      z == ("fertig", [R0] + BLOCK + ["", "IB Lab:", PRUEF, FROG, "Vergleich: ohne Voraufnahme", R1]), "\n".join(z[1]))
+      # senf-sm-ibl-block-doppelt-n1: ⚠ ganz oben; im SM-Rahmen keine Leerzeilen (kaiscribe-sm-becken-n1)
+      z == ("fertig", [R0, PRUEF] + BLOCK + ["IB Lab:", FROG, "Vergleich: ohne Voraufnahme", R1]), "\n".join(z[1]))
 check("… ohne SM_IBL genauso", M.senf_zeilen(ABLAGE, False) == z, M.senf_zeilen(ABLAGE, False))
 z2 = M.senf_zeilen(ABLAGE, True, ibl_module={"frog"})
 check("SM_IBL fügt FROG selbst ein → nur die FROG-Zeile fehlt im Rahmen, Sammelblock (⚠) bleibt",
-      z2 == ("fertig", [R0] + BLOCK + ["", "IB Lab:", PRUEF, "Vergleich: ohne Voraufnahme", R1]), "\n".join(z2[1]))
+      z2 == ("fertig", [R0, PRUEF] + BLOCK + ["Vergleich: ohne Voraufnahme", R1]), "\n".join(z2[1]))
 check("SM_IBL-Module unbekannt (None) → wie bis 3.33.13 (IB-Lab-Zeile weg)", M.senf_zeilen(ABLAGE, True) == z2)
 zu, t = S.anzeige(ABLAGE)
 f = t.split("\n")
 check("Senf-Feld: dieselbe Gliederung ohne Rahmen (Kopf „RH n · Vergleich“ wie bisher)",
-      zu == "fertig" and f == [BLOCK[0]] + ["RH 4 · fuss2 · " + x for x in BLOCK[1:]]
-      + ["", "IB Lab:", PRUEF, FROG, "RH 4 · Vergleich: ohne Voraufnahme"], f)
+      zu == "fertig" and f == [PRUEF, "", BLOCK[0]] + ["RH 4 · fuss2 · " + x for x in BLOCK[1:]]
+      + ["", "IB Lab:", FROG, "RH 4 · Vergleich: ohne Voraufnahme"], f)
 check("Modul einer Zeile", M.ibl_modul(FROG) == "frog" and M.ibl_modul("IB Lab: KL 3 re.") == "koala"
       and M.ibl_modul("IB Lab: RBfracture Fraktur Radius") == "rbfracture" and M.ibl_modul("IB Lab: xyz") is None
       and M.ibl_module_von([("ibl:202612020441_frog", ["x"])]) == {"frog"})

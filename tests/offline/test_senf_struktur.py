@@ -67,7 +67,9 @@ SOLL_BLOECKE = ["Röntgen der LWS in 2 Ebenen:",
 # der Senf nicht nennt → ⚠-Prüfzeile im Sammelblock
 HW = "⚠ Prüfen: HIPPO meldet vermehrte Überdachung rechts – im Senf nicht genannt"
 SOLL_BLOECKE_SM = [x for x in SOLL_BLOECKE if x]
-SOLL_SM = [R0] + SOLL_BLOECKE_SM + ["IB Lab / Rho:", PRUEF, RHO, HW, "Vergleich: Voraufnahme vor ca. 4,5 J", R1]
+# senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 41): ⚠ ganz oben; keine „HIPPO meldet … im Senf nicht genannt“-Zeile,
+# wenn der HIPPO-Satz im Block steht (SM_IBL bzw. „IB Lab: HIPPO …“) – HW gibt es nicht mehr
+SOLL_SM = [R0, PRUEF] + SOLL_BLOECKE_SM + ["Rho:", RHO, "Vergleich: Voraufnahme vor ca. 4,5 J", R1]
 
 z = M.senf_zeilen(ablage(2, True), True)
 check("SpeechMagic = Soll-Bild RH 109: Rahmen, Titel, Leerzeilen, Nebenbefund vor Ergebnis, Sammelblock, Vergleich am Ende",
@@ -75,17 +77,19 @@ check("SpeechMagic = Soll-Bild RH 109: Rahmen, Titel, Leerzeilen, Nebenbefund vo
 check("… keine „[SENF]“-Marke vor den Zeilen, kein Kürzel-Kopf, Vergleich genau einmal",
       not any("[SENF" in x or " · " in x for x in z[1]) and sum(x.startswith("Vergleich") for x in z[1]) == 1)
 check("… ohne SM_IBL kommt der IB-Lab-Zusatz in den Sammelblock (vor dem Vergleich)",
-      M.senf_zeilen(ablage(2, True), False)[1][-5:-1] == [RHO, "IB Lab: HIPPO Vermehrte Überdachung rechts", HW,
-                                                        "Vergleich: Voraufnahme vor ca. 4,5 J"])
+      M.senf_zeilen(ablage(2, True), False)[1][-5:-1] == ["IB Lab / Rho:", RHO, "IB Lab: HIPPO Vermehrte Überdachung "
+                                                        "rechts", "Vergleich: Voraufnahme vor ca. 4,5 J"]
+      and not any("nicht genannt" in x for x in M.senf_zeilen(ablage(2, True), False)[1]))
 zu, t = S.anzeige(ablage(2, True))
 f = t.split("\n")
 check("Senf-Feld: dieselbe Gliederung (Titel, Leerzeilen, Sammelblock, Vergleich am Ende), ohne Rahmen",
-      zu == "fertig" and f[0] == "Röntgen der LWS in 2 Ebenen:" and f[4] == "" and f.count("") == 3
-      and f[f.index("IB Lab / Rho:") + 1] == PRUEF and f[-1] == "RH 9 · Vergleich: Voraufnahme vor ca. 4,5 J"
+      zu == "fertig" and f[0] == PRUEF and f[1] == "" and f[2] == "Röntgen der LWS in 2 Ebenen:" and f[6] == ""
+      and f.count("") == 4
+      and f[f.index("IB Lab / Rho:") + 1] == RHO and f[-1] == "RH 9 · Vergleich: Voraufnahme vor ca. 4,5 J"
       and "IB Lab: HIPPO Vermehrte Überdachung rechts" in f and "Senf————" not in t, t)
 # Feld mit denselben Blöcken wie SpeechMagic (nur ohne Kürzel-Kopf-Kürzung): Zeilenzahl gleich
-check("… Feld und SpeechMagic haben gleich viele Zeilen (+1 HIPPO-Zusatz und 3 Leerzeilen im Feld, ohne Rahmen)",
-      len(f) == len(SOLL_SM) - 2 + 1 + 3, (len(f), len(SOLL_SM)))
+check("… Feld und SpeechMagic haben gleich viele Zeilen (+1 HIPPO-Zusatz und 4 Leerzeilen im Feld, ohne Rahmen)",
+      len(f) == len(SOLL_SM) - 2 + 1 + 4, (len(f), len(SOLL_SM)))
 
 # ── neue_zeilen: Leerzeilen zählen nie selbst ──
 txt = "Diktat.\r\n" + "\r\n".join(SOLL_SM)
@@ -190,9 +194,11 @@ takte(40, 1.0)
 t2 = api.texte["E100"].split("\n")
 # senf-struktur-vorrang-n1 (RH 44): hier liefert SM_IBL keinen HIPPO-Satz (keine IB-Lab-Ablage) → die HIPPO-Zeile bleibt
 # im Sammelblock (bis 3.33.13 fiel sie bei SM_IBL immer weg, der Rahmen zeigte dann nichts von IB Lab)
-SOLL_SM_V2 = SOLL_SM[:-3] + ["IB Lab: HIPPO Vermehrte Überdachung rechts", HW] + SOLL_SM[-2:]
-check("v2 (Abgleich 2 min später): „IB Lab / Rho:“ + ⚠ + Rho (+ IB Lab ohne SM_IBL-Satz) VOR dem Vergleich, eine "
-      "Leerzeile, = Soll-Bild", t2 == ["Diktat vom Arzt."] + SOLL_SM_V2, "\n".join(t2))
+# senf-sm-ibl-block-doppelt-n1: der späte ⚠ kommt ganz oben in den stehenden Rahmen, der Rest vor den Vergleich
+SOLL_SM_V2 = [R0, PRUEF] + SOLL_BLOECKE_SM + ["IB Lab / Rho:", RHO, "IB Lab: HIPPO Vermehrte Überdachung rechts"] \
+    + SOLL_SM[-2:]
+check("v2 (Abgleich 2 min später): ⚠ ganz oben, „IB Lab / Rho:“ + Rho (+ IB Lab ohne SM_IBL-Satz) VOR dem Vergleich "
+      "= Soll-Bild", t2 == ["Diktat vom Arzt."] + SOLL_SM_V2, "\n".join(t2))
 check("… nie ein zweiter Rahmen, nichts doppelt", t2.count(R0) == 1 and t2.count(PRUEF) == 1, t2)
 takte(40, 1.0)
 check("… weitere Takte fügen nichts mehr ein", api.texte["E100"].split("\n") == t2)

@@ -236,8 +236,13 @@ def _eintrag_name(e, leistungen, titel=None):
     return untersuchung_name(e.get("untersuchung"), leistungen, titel) or " ".join(str(e.get("art") or "").split())
 
 
-def gliederung(d, zeilen, leistungen=None, status=None):
-    """Gemeinsame Hilfsfunktion beider Wege → [(art, text)], art = "status" | "titel" | "zeile".
+def gliederung(d, zeilen, leistungen=None, status=None, ibl_module=None):
+    """Gemeinsame Hilfsfunktion beider Wege → [(art, text)], art = "warnung" | "status" | "titel" | "titel_leer" |
+    "zeile" | "sammel" | "vergleich".
+    senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 41/RH 87): „⚠ …“-Zeilen ganz oben ("warnung", nie unter einer
+    Überschrift); Sammelblock-Überschrift nur, wenn darunter noch etwas steht. ibl_module = Module, deren IB-Lab-Sätze
+    SM_IBL in den Block der Untersuchung setzt → deren Untersuchung bekommt immer ihre Titelzeile ("titel_leer", wenn
+    vom Senf selbst nichts darunter bleibt).
     status („unauffaellig“/„nicht_beurteilbar“): zuerst je Untersuchung ("status", (name, wort)) – name "" = unbekannt.
     Dann die Zeilen (Reihenfolge bleibt) unter genau EINEM ("titel", name) je Untersuchung; Zeilen ohne eigenen Kopf
     (Abgleich „Vara: …“, „RH 31 · IB Lab: …“) gehören zur Untersuchung ihres Moduls (senf-je-untersuchung-n1), sonst
@@ -245,7 +250,7 @@ def gliederung(d, zeilen, leistungen=None, status=None):
     seiner Stelle; alles unauffällig (Röntgen, mehrere Kürzel) → je Kürzel ein Status.
     Wirft nie: unerwartete Daten → Senf wie vor 3.33.6 (ohne Titel)."""
     try:
-        return _gliederung(d, zeilen, leistungen, status)
+        return _gliederung(d, zeilen, leistungen, status, ibl_module)
     except Exception:
         return ([("status", ("", STATUS_WORT[status]))] if status in STATUS_WORT else []) + [("zeile", z) for z in zeilen]
 
@@ -340,7 +345,38 @@ def _kuerzel(u):
     return [k.strip() for k in _TEILE.split(" ".join(str(u or "").split()).rstrip("…")) if k.strip()]
 
 
-def _gliederung(d, zeilen, leistungen, status):
+def ist_warnung(z):
+    """„⚠ Prüfen: …“ / „RH 41 · ⚠ …“ (Abgleich-Zeile ohne Untersuchungs-Kopf) → gehört ganz oben in den Senf-Block."""
+    z = " ".join(str(z or "").split())
+    return not zeile_kopf(z)[1] and _RH_VORN.sub("", z, count=1).startswith("⚠")
+
+
+def modul_kuerzel_von(mod, kuerzel):
+    """IB-Lab-Modul („hippo“) → erstes passendes CAS-Kürzel aus kuerzel (CAS-Reihenfolge), sonst None."""
+    rx = _MODUL_KUERZEL.get(str(mod or "").lower())
+    return next((k for k in kuerzel if rx is not None and rx.search(k.lower())), None)
+
+
+def ibl_orte(d, leistungen=None):
+    """senf-sm-ibl-block-doppelt-n1: {modul: Titel der Untersuchung} – wohin SM_IBL den Block „IB Lab (HIPPO):“ setzt
+    (unter „Röntgen des Beckens:“ bzw. „Röntgen des Beckens: unauffällig“). Wirft nie."""
+    try:
+        faelle = _faelle(d)
+        tm = senf_titel(faelle)
+        alle_k = list(dict.fromkeys(k for e in faelle for k in _kuerzel(e.get("untersuchung"))))
+        out = {}
+        for mod in _MODUL_KUERZEL:
+            k = modul_kuerzel_von(mod, alle_k)
+            if k:
+                n = untersuchung_name(k, leistungen, tm)
+                if n:
+                    out[mod] = n
+        return out
+    except Exception:
+        return {}
+
+
+def _gliederung(d, zeilen, leistungen, status, ibl_module=None):
     faelle = _faelle(d)
     tm = senf_titel(faelle)                  # senf-titel-langform-n1: Titel der VM vor CAS-Leistung/Region/Kürzel
     bloecke = []                             # {key, name, wort, zeilen} in Anzeige-Reihenfolge
@@ -373,10 +409,14 @@ def _gliederung(d, zeilen, leistungen, status):
             b["wort"] = b["wort"] or wort
     alle_k = list(dict.fromkeys(k for e in faelle for k in _kuerzel(e.get("untersuchung"))))
     nach_rh, letzter = {}, None
-    sammel, vergleich = [], []                # senf-struktur-aufraeumen-n1
+    sammel, vergleich, warnung = [], [], []   # senf-struktur-aufraeumen-n1
     for z in zeilen:
         if ist_vergleich(z):
             vergleich.append(z)
+            continue
+        if ist_warnung(z):                    # senf-sm-ibl-block-doppelt-n1: ⚠ ganz oben, nie unter „IB Lab:“
+            if z not in warnung:
+                warnung.append(z)
             continue
         if ist_zusatz(z):
             sammel.append(z)
@@ -412,13 +452,28 @@ def _gliederung(d, zeilen, leistungen, status):
         else:
             b["zeilen"].append(z)
         letzter = b
+    # senf-sm-ibl-block-doppelt-n1 Nachtrag (Peter 16.12.2026, RH 87 bü: „der Titel fehlt im SpeechMagic“): kommen
+    # IB-Lab-Sätze (SM_IBL) unter eine Untersuchung, steht ihr Titel immer da – auch wenn der Vorrang alle Senf-Sätze
+    # der Region gestrichen hat
+    for mod in ibl_module or ():
+        k = modul_kuerzel_von(mod, list(dict.fromkeys(
+            [x for b in bloecke if b["key"] for x in b["key"].split(",")] + alle_k)))
+        if not k:
+            continue
+        b = next((b for b in bloecke if b["key"] and k.lower() in [x.strip() for x in b["key"].split(",")]), None) \
+            or block(k.lower(), untersuchung_name(k, leistungen, tm))
+        b["ibl"] = True
     out, gezeigt = [], set()
+    out += [("warnung", z) for z in warnung]
     for b in bloecke:
         if b["wort"]:
             out.append(("status", (b["name"], b["wort"])))
             gezeigt.add(b["name"])
         elif b["name"] and b["zeilen"] and b["name"] not in gezeigt:
             out.append(("titel", b["name"]))
+            gezeigt.add(b["name"])
+        elif b["name"] and b.get("ibl") and b["name"] not in gezeigt:
+            out.append(("titel_leer", b["name"]))
             gezeigt.add(b["name"])
         out += [("zeile", z) for z in b["zeilen"]]
     if sammel:
@@ -435,12 +490,12 @@ def mit_leerzeilen(teile, text_fn, status_fn, leer=True):
     text_fn(zeile), status_fn(name, wort)."""
     out = []
     for art, x in teile:
-        if leer and art in ("status", "titel", "sammel"):
+        if leer and art in ("status", "titel", "titel_leer", "sammel"):
             if out and out[-1] != "":
                 out.append("")
         if art == "status":
             out.append(status_fn(*x))
-        elif art in ("titel", "sammel"):
+        elif art in ("titel", "titel_leer", "sammel"):
             out.append(f"{x}:")
         else:
             out.append(text_fn(x))
@@ -539,6 +594,26 @@ FEHL_MODULE = ("frog", "hippo", "lama", "squirrel")
 _NORMALAUSSAGE = re.compile(r"regelrecht|unauffällig|\bnormal|\bkeine?\b|ohne\b|herstellergrenze|nur orientierend", re.I)
 _MODUL_NAME = {"frog": "FROG", "hippo": "HIPPO", "lama": "LAMA", "squirrel": "SQUIRREL"}
 
+# senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 41: „Geringer Beckenschiefstand von 1 mm“, „Beinlängendifferenz von
+# 3 mm“ im SM-Senf-Block und als ⚠): Bagatellen. Bestehende Schwelle, keine neue: ris-mods ibl/hippo_ergebnis.py
+# ERGEBNIS_AB_MM = 10 (Georg FINAL 20.11.2026) – erst ab 10 mm wird Beckenschiefstand/Beinlängendifferenz ein
+# Ergebnispunkt, darunter nur Beschreibung („Geringer …“). Im Senf-Block (SM_IBL-Block, ⚠-Zeilen) nur ab dieser Schwelle;
+# der Befund selbst (KaiScribe-Vorlage) bleibt unverändert.
+HIPPO_BECKEN_AB_MM = 10
+_BECKEN_MM = re.compile(r"^(?:Geringer\s+)?(?:Beckenschiefstand|Beinlängendifferenz)\s+von\s+(\d+)\s*mm\b", re.I)
+
+
+def ibl_bagatelle(modul, satz):
+    """HIPPO-Satz „Geringer Beckenschiefstand von 1 mm, …“ / „Beinlängendifferenz von 3 mm, …“ unter 10 mm → True."""
+    if str(modul or "").lower() != "hippo":
+        return False
+    m = _BECKEN_MM.match(" ".join(str(satz or "").split()))
+    return bool(m) and int(m.group(1)) < HIPPO_BECKEN_AB_MM
+
+
+def _norm(t):
+    return " ".join(str(t or "").split()).rstrip(" .").lower()
+
 
 def _ibl_saetze(text):
     """„IB Lab: HIPPO Hüftdysplasie rechts bei steilem Pfannendach. Grenzwertige Überdachun.“ (VM kürzt auf ~80 Zeichen)
@@ -578,7 +653,7 @@ def abgleich_klar(zeilen, d, ibl_texte=None):
 
     def texte(mod):
         return [x for x in ibl_texte.get(mod) or zus_mod.get(mod) or [] if not re.match(r"(?:Kein|Keine)\b", x)
-                and not x.endswith(":")]
+                and not x.endswith(":") and not ibl_bagatelle(mod, x)]
     out, gewarnt = [], set()
     for z in zeilen:
         m = _SENF_ZU.match(" ".join(z.split()))
@@ -596,6 +671,14 @@ def abgleich_klar(zeilen, d, ibl_texte=None):
     orig = (d.get("senf_original") if isinstance(d, dict) else None) or []
     senf_text = " ".join(x for x in out + [str(y) for y in orig] if zeile_kopf(x)[1])
     kuerzel = [k.lower() for e in _faelle(d) for k in _kuerzel(e.get("untersuchung"))] if isinstance(d, dict) else []
+    # senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 41): steht der IB-Lab-Satz schon im Senf-Block (SM_IBL-Block
+    # „IB Lab (HIPPO):“ = ibl_texte, oder eine „IB Lab: …“-Zeile), keine zweite „im Senf nicht genannt“-Zeile
+    im_block = [_norm(x) for v in ibl_texte.values() for x in v] + [_norm(_RH_VORN.sub("", z, count=1)) for z in out
+                                                                    if not z.startswith("⚠")]
+
+    def gezeigt(s):
+        n = _norm(s)
+        return bool(n) and any(n == b or n in b for b in im_block)
     for mod in FEHL_MODULE:
         if mod in gewarnt or mod not in set(ibl_texte) | set(zus_mod):
             continue
@@ -603,7 +686,7 @@ def abgleich_klar(zeilen, d, ibl_texte=None):
             continue                    # Senf hat die Region des Moduls gar nicht befundet → kein Vergleich
         je_gruppe = {}
         for s in texte(mod):
-            if _NORMALAUSSAGE.search(s):
+            if _NORMALAUSSAGE.search(s) or gezeigt(s):
                 continue
             g = next((i for i, (rx, _) in enumerate(_FEHL) if rx.search(s)), None)
             if g is None or _FEHL[g][1].search(senf_text):
@@ -611,11 +694,17 @@ def abgleich_klar(zeilen, d, ibl_texte=None):
             if g not in je_gruppe or len(s) < len(je_gruppe[g]):
                 je_gruppe[g] = s
         if je_gruppe:
-            w = (f"⚠ Prüfen: {_MODUL_NAME[mod]} meldet {', '.join(_klein(je_gruppe[g]) for g in sorted(je_gruppe))}"
-                 f" – im Senf nicht genannt")
+            # Punkt 4: Originalsätze unverändert (kein „meldet geringer …“ mit falschem Kasus/kleinem Substantiv)
+            saetze = " ".join(_satz_punkt(je_gruppe[g]) for g in sorted(je_gruppe))
+            w = f"⚠ Prüfen: {_MODUL_NAME[mod]} – {saetze} – im Senf nicht genannt"
             if w not in out:
                 out.append(w)
     return out
+
+
+def _satz_punkt(s):
+    s = " ".join(str(s or "").split())
+    return s if not s or s[-1] in ".!?…" else s + "."
 
 
 def anzeige(d, leistungen=None):
@@ -641,7 +730,8 @@ def anzeige(d, leistungen=None):
     if not basis and bef not in STATUS_WORT:
         # wie bisher: ohne Senf-Zeilen „Senf: auffällig“ bzw. „Senf: kein Ergebnis“, Abgleich-Zeilen dahinter
         kopf = "Senf: auffällig" if bef == "auffaellig" else TEXT_KEIN
-        text = "\n".join([kopf] + [z for a, z in teile if a in ("zeile", "vergleich")])
+        text = "\n".join([z for a, z in teile if a == "warnung"] + [kopf]
+                         + [z for a, z in teile if a in ("zeile", "vergleich")])
     else:
         text = "\n".join(_feld_text(teile))
     # senf-je-untersuchung-n1 Nachtrag 2: der Rahmen „————Senf————“ ersetzt die SpeechMagic-Marke „[SENF] “; das Feld hatte

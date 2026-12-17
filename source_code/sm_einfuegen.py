@@ -444,8 +444,10 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
         return "nichts", []
     # senf-struktur-aufraeumen-n1: Leerzeile zwischen den Blöcken, Sammelblock „IB Lab / Rho:“, Vergleich einmal am Ende
     # kaiscribe-sm-becken-n1: im SpeechMagic-Rahmen keine Leerzeilen (Peter 15.12.: „Leerzeile im Block weg“)
+    # senf-sm-ibl-block-doppelt-n1: ⚠ ganz oben; Untersuchung, unter die SM_IBL seinen Block setzt, immer mit Titel
     out = _senf.mit_leerzeilen(senf_begrenzen(_senf.gliederung(d, [r for r, _ in paare], leistungen,
-                                                               bef if bef in _senf.STATUS_WORT else None)),
+                                                               bef if bef in _senf.STATUS_WORT else None,
+                                                               ibl_module=sorted(ibl_module or ()) if ibl_an else None)),
                                lambda r: inhalt[r], lambda n, w: f"{n}: {w}" if n else w, leer=False)
     start, ende = rahmen(rahmen_art)                  # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile
     return "fertig", [start] + out + [ende]
@@ -459,10 +461,11 @@ def senf_begrenzen(teile):
     """gliederung → dieselbe Liste, Zeilen je Block begrenzt: Block mit Ergebniszeile → ≤ 3 übrige Zeilen + die erste
     Ergebniszeile (bleibt letzte); Blöcke ohne Ergebnis teilen sich ≤ 6 Zeilen (wie bis 3.33.6). Titel ohne Zeile fällt weg."""
     vergleich = [(art, x) for art, x in teile if art == "vergleich"]     # senf-struktur-aufraeumen-n1: nie begrenzt
-    teile = [(art, x) for art, x in teile if art != "vergleich"]
+    warnung = [(art, x) for art, x in teile if art == "warnung"]         # senf-sm-ibl-block-doppelt-n1: oben, nie begrenzt
+    teile = [(art, x) for art, x in teile if art not in ("vergleich", "warnung")]
     bloecke, cur = [], None
     for art, x in teile:
-        if art in ("status", "titel", "sammel") or cur is None:
+        if art in ("status", "titel", "titel_leer", "sammel") or cur is None:
             cur = [(art, x)] if art != "zeile" else [None]
             bloecke.append(cur)
             if art != "zeile":
@@ -476,10 +479,10 @@ def senf_begrenzen(teile):
             zs = [z for z in zs if not _senf.ist_ergebnis(z)][:SENF_BLOCK_BEFUND_MAX] + erg[:1]
         else:
             zs, rest = zs[:rest], rest - min(rest, len(zs))
-        if kopf is not None and (kopf[0] == "status" or zs):
+        if kopf is not None and (kopf[0] in ("status", "titel_leer") or zs):
             out.append(kopf)
         out += [("zeile", z) for z in zs]
-    return out + vergleich
+    return warnung + out + vergleich
 
 
 def ist_titel(z):
@@ -594,7 +597,9 @@ def ibl_zeilen(liste):
             zeilen = [" ".join(z.split()) for z in _ibl.auffaellige_zeilen([b])]
         except Exception:
             continue
-        zeilen = [_mit_punkt(z) for z in zeilen if z and not _ibl.ist_schluss(z)]
+        # senf-sm-ibl-block-doppelt-n1 (RH 41): HIPPO-Beckenschiefstand/-Beinlängendifferenz < 10 mm = Bagatelle, nicht
+        # in den Senf-Block (bestehende Ergebnis-Schwelle, senf_anzeige.HIPPO_BECKEN_AB_MM)
+        zeilen = [_mit_punkt(z) for z in zeilen if z and not _ibl.ist_schluss(z) and not _senf.ibl_bagatelle(b.modul, z)]
         if zeilen:
             out.append((f"ibl:{b.accno}_{b.modul}", [IBL_TITEL.format(b.name or b.modul.upper())] + zeilen))
     return out
@@ -631,6 +636,102 @@ def ibl_stelle(senf):
         if _senf.SAMMEL_TITEL.match(z) or _senf.ist_vergleich(z):
             return i
     return len(senf)
+
+
+def _ibl_gruppen(ibl):
+    """SM_IBL-Zeilen → [(modul | None, [„IB Lab (HIPPO):“, Sätze …])] je Überschrift."""
+    gruppen = []
+    for z in ibl:
+        m = _IBL_TITEL.match(str(z or ""))
+        if m or not gruppen:
+            gruppen.append((m.group(1).strip().lower() if m else None, [z]))
+        else:
+            gruppen[-1][1].append(z)
+    return gruppen
+
+
+def _block_grenze(z):
+    """Beginnt mit dieser Zeile etwas Neues nach einem Untersuchungs-Block (Titel/Status, Sammelblock, Vergleich, Rahmen)?"""
+    z = " ".join(str(z or "").split())
+    return (ist_rahmen(z) or _senf.ist_vergleich(z) or bool(_senf.SAMMEL_TITEL.match(z))
+            or (ist_titel(z) and not ist_ibl_titel(z)))
+
+
+def _block_ende(zeilen, name, von=0, bis=None):
+    """Index hinter dem Block der Untersuchung name („Röntgen des Beckens:“ / „Röntgen des Beckens: unauffällig“) in
+    zeilen[von:bis], sonst None."""
+    if not name:
+        return None
+    bis = len(zeilen) if bis is None else bis
+    kopf = " ".join(str(name).split())
+    for j in range(von, bis):
+        z = " ".join(str(zeilen[j] or "").split())
+        if z == kopf + ":" or (z.startswith(kopf + ": ") and ist_titel(z)):
+            k = j + 1
+            while k < bis and str(zeilen[k]).strip() and not _block_grenze(zeilen[k]):
+                k += 1
+            return k
+    return None
+
+
+def ibl_einordnen(senf, ibl, orte=None):
+    """senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 87: „je Untersuchung Titel + Senf/IB-Lab-Sätze“): jeder
+    SM_IBL-Block („IB Lab (HIPPO):“ + Sätze) kommt ans Ende des Blocks seiner Untersuchung (orte = {modul: Titel},
+    senf_anzeige.ibl_orte); ohne passenden Titel wie bisher vor Sammelblock/Vergleich bzw. ans Ende."""
+    out, rest = list(senf), []
+    for mod, zs in _ibl_gruppen(ibl):
+        i = _block_ende(out, (orte or {}).get(mod))
+        if i is None:
+            rest += zs
+        else:
+            out[i:i] = zs
+    i = ibl_stelle(out)
+    return out[:i] + rest + out[i:]
+
+
+def ibl_anker(text, ende, ibl, orte=None):
+    """Späte SM_IBL-Sätze in einen stehenden Rahmen: Zeile, vor der eingefügt wird (Ende des Blocks der Untersuchung),
+    wenn alle Gruppen dieselbe eindeutige Stelle haben; sonst None (dann nachtrag_anker wie bisher)."""
+    roh = str(text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    zs = [" ".join(z.split()) for z in roh]
+    try:
+        i_ende = max(i for i, z in enumerate(zs) if z == ende)
+    except ValueError:
+        return None
+    i_start = max([i for i, z in enumerate(zs[:i_ende]) if z in RAHMEN_ZEILEN] or [-1])
+    stellen = set()
+    for mod, _ in _ibl_gruppen(ibl):
+        k = _block_ende(zs, (orte or {}).get(mod), i_start + 1, i_ende + 1)
+        if k is None or k > i_ende:
+            return None
+        stellen.add(k)
+    if len(stellen) != 1:
+        return None
+    k = stellen.pop()
+    while k > i_start + 1 and not zs[k - 1]:
+        k -= 1                                  # Leerzeile davor gehört zum nächsten Block
+    anker = zs[k]
+    if not anker or zs.count(anker) != 1:
+        return None                             # einfuegen_vor sucht die Zeile im Text – nur eindeutig
+    return roh[k].strip()
+
+
+def rahmen_oben(text, ende):
+    """senf-sm-ibl-block-doppelt-n1: erste Inhaltszeile des (letzten) Rahmens – davor kommen späte ⚠-Zeilen („⚠ oben“).
+    Nur wenn sie eindeutig im Text steht (einfuegen_vor sucht sie), sonst None."""
+    roh = str(text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    zs = [" ".join(z.split()) for z in roh]
+    try:
+        i_ende = max(i for i, z in enumerate(zs) if z == ende)
+    except ValueError:
+        return None
+    starts = [i for i, z in enumerate(zs[:i_ende]) if z in RAHMEN_ZEILEN]
+    if not starts or zs[starts[-1]] in RAHMEN_ENDEN:
+        return None
+    k = next((i for i in range(starts[-1] + 1, i_ende + 1) if zs[i]), None)
+    if k is None or zs.count(zs[k]) != 1:
+        return None
+    return roh[k].strip()
 
 
 def ibl_texte_von(liste):
@@ -849,6 +950,7 @@ class Sitzung:
         self.senf_offen = []                    # fertige Senf-Zeilen, die noch eingefügt werden müssen
         self.senf_naechst = 0.0
         self.ibl_offen = {}                     # schlüssel → Zeilen
+        self.ibl_orte = {}                      # senf-sm-ibl-block-doppelt-n1: {modul: Titel der Untersuchung}
         self.ibl_erledigt = set()
         self.ibl_naechst = 0.0
         self.text = ""
@@ -1164,6 +1266,7 @@ class Waechter:
 
     def _senf_zeilen(self, s, d):
         liste = self._ibl_liste(s)
+        s.ibl_orte = _senf.ibl_orte(d)          # senf-sm-ibl-block-doppelt-n1: Untersuchung je IB-Lab-Modul
         return senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art(),
                            ibl_module=None if liste is None else ibl_module_von(liste),
                            ibl_texte=ibl_texte_von(liste) if liste else None)
@@ -1811,8 +1914,8 @@ class Waechter:
         Rahmen (Text weicht ab, Rahmen weg), kommt er als eigener Block „————Senf (Nachtrag)————“ ans Ende – nie still."""
         senf = [z for z in neu if z in senf_set and z != ""]
         ibl = [z for z in neu if z not in senf_set and z != ""]
-        i = ibl_stelle(senf)
-        inhalt = senf[:i] + ibl + senf[i:]
+        orte = getattr(s, "ibl_orte", None) or {}
+        inhalt = ibl_einordnen(senf, ibl, orte)     # senf-sm-ibl-block-doppelt-n1: IB Lab unter seine Untersuchung
         start, e = rahmen(self._rahmen_art())
         ende = rahmen_ende_im_text(text)
         if not senf and (ende is None or not s.senf_an):
@@ -1822,7 +1925,22 @@ class Waechter:
             return self._api("einfuegen", s.edit,
                              block([self._nachtrag_start() if nachtrag else start] + inhalt + [e], text))
         # senf-struktur-aufraeumen-n1: Nachzügler vor die Vergleich-Zeile im Rahmen, damit der Vergleich die letzte Zeile bleibt
+        # senf-sm-ibl-block-doppelt-n1: ein später „⚠ …“ (Abgleich/Nachtrag) gehört ganz oben in den stehenden Rahmen
+        warn = [z for z in inhalt if _senf.ist_warnung(z)]
+        oben = rahmen_oben(text, ende) if warn else None
+        if oben is not None:
+            ok, grund = self._api("einfuegen_vor", s.edit, "\r\n".join(warn), oben)
+            if ok:
+                inhalt = [z for z in inhalt if z not in warn]
+                t2 = self.api.text(s.edit)
+                text = t2 if t2 is not None else text
+                if not inhalt:
+                    return ok, grund
+            elif not str(grund).startswith(AUSWEICH_GRUENDE):
+                return ok, grund
         anker, _ = nachtrag_anker(text, ende)
+        if ibl and not senf:
+            anker = ibl_anker(text, ende, ibl, orte) or anker
         ok, grund = self._api("einfuegen_vor", s.edit, "\r\n".join(inhalt), anker)
         if ok or not str(grund).startswith(AUSWEICH_GRUENDE):
             return ok, grund

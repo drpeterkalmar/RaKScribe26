@@ -75,8 +75,9 @@ check("A1 HIPPO-Sätze für SpeechMagic: Überschrift „IB Lab (HIPPO):“, jed
       len(ibl_a) == 1 and ibl_a[0][1][0] == "IB Lab (HIPPO):" and all(z.endswith(".") for z in ibl_a[0][1][1:])
       and "Grenzwertige Überdachung des rechten Hüftkopfes." in ibl_a[0][1], ibl_a)
 zst, za = M.senf_zeilen(SENF_A, True, ibl_module={"hippo"}, ibl_texte=M.ibl_texte_von(ibl_a))
-SOLL_A_SENF = [R0, "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.", "IB Lab:",
-               "⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes", R1]
+# senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026): ⚠ ganz oben, keine Überschrift „IB Lab:“ über einer ⚠-Zeile
+SOLL_A_SENF = [R0, "⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+               "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.", R1]
 check("A2 Senf-Rahmen: kein „(Senf zu HIPPO: …)“, eine klare ⚠-Prüfzeile, keine Leerzeile", za == SOLL_A_SENF, "\n".join(za))
 
 
@@ -177,9 +178,11 @@ takte(w, uhr, 1)
 oeffnen(api, uhr, NR_A, "Röntgen Becken.\n")
 takte(w, uhr, 10)
 t = api.texte["E100"].split("\n")
-SOLL_A = (["Röntgen Becken.", R0, "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.",
-           "IB Lab (HIPPO):"] + HIPPO_SAETZE + ["Grenzwertige Überdachung des rechten Hüftkopfes.", "IB Lab:",
-           "⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes", R1])
+# senf-sm-ibl-block-doppelt-n1: ⚠ oben; HIPPO-Block unter „Röntgen des Beckens:“; Beckenschiefstand 9 mm und
+# Beinlängendifferenz 4 mm liegen unter der Ergebnis-Schwelle 10 mm → nicht im Senf-Block
+SOLL_A = (["Röntgen Becken.", R0, "⚠ Prüfen: Senf unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+           "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.",
+           "IB Lab (HIPPO):", HIPPO_SAETZE[2], "Grenzwertige Überdachung des rechten Hüftkopfes.", R1])
 check("A3 SpeechMagic-Fenster = Soll RH 65: nichts vor dem Rahmen, HIPPO mit Überschrift im Rahmen, ⚠-Zeile, "
       "keine Leerzeile", t == SOLL_A, "\n".join(t))
 check("A4 … in EINEM Einfügen, nie doppelt", len(api.aufrufe) == 1 and api.texte["E100"].count("LCE-Winkel") == 1,
@@ -217,8 +220,9 @@ oeffnen(api, uhr, NR_B)
 takte(w, uhr, 10)
 t = api.texte["E100"].split("\n")
 SOLL_B = [R0, "Röntgen des linken Fußes in 2 Ebenen:", BEF_B, ERG_B, "IB Lab (FROG):"] + FROG_BT["stellung"] + [
-    "Geringgradiger Hallux valgus links.", "Metatarsus primus varus links.", "Digitus quintus varus links.", "IB Lab:",
-    "⚠ Prüfen: FROG meldet Metatarsus primus varus links, Digitus quintus varus links – im Senf nicht genannt",
+    "Geringgradiger Hallux valgus links.", "Metatarsus primus varus links.", "Digitus quintus varus links.",
+    # senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 41): die Sätze stehen schon im Block „IB Lab (FROG):“ → keine
+    # zusätzliche „⚠ Prüfen: FROG meldet … – im Senf nicht genannt“-Zeile mehr
     "Vergleich: Voraufnahme vor ca. 6,5 J (nur seitlich, nicht direkt vergleichbar)", R1]
 check("B1 SpeechMagic-Fenster = Soll RH 115: FROG mit Überschrift + Punkt im Rahmen, Vergleich nur in EINER Zeile, "
       "⚠ für die nicht genannten Fehlstellungen, keine Leerzeile", t == SOLL_B, "\n".join(t))
@@ -226,9 +230,10 @@ check("B2 … fremde Region (LWS) und „nicht vergleichbar“ nie im Befundtext
       "LWS" not in api.texte["E100"] and sum("vergleichbar" in z for z in t) == 1
       and sum(z.startswith("Vergleich") for z in t) == 1)
 fz, ft = S.anzeige(SENF_B)
-check("B3 Senf-Feld (KaiScribe): dieselbe Vergleichszeile, kein Meta-Satz im Befund, ⚠-Zeile, keine Leerzeile vor "
-      "dem Vergleich", "(nur seitlich, nicht direkt vergleichbar)" in ft and "LWS" not in ft
-      and "⚠ Prüfen: FROG meldet Metatarsus primus varus links" in ft and "\n\nRH 115 · Vergleich" not in ft, ft)
+check("B3 Senf-Feld (KaiScribe): dieselbe Vergleichszeile, kein Meta-Satz im Befund, die FROG-Zeile steht da → keine "
+      "doppelte ⚠-Zeile, keine Leerzeile vor dem Vergleich", "(nur seitlich, nicht direkt vergleichbar)" in ft
+      and "LWS" not in ft and "Metatarsus primus varus links" in ft and "FROG meldet" not in ft
+      and "nicht genannt" not in ft and "\n\nRH 115 · Vergleich" not in ft, ft)
 check("B4 Vergleich-Meta ohne Vergleichszeile → neue Zeile „Vergleich: Voraufnahme nicht direkt vergleichbar“",
       S.vergleich_meta(["RH 1 · fuss · Befund: Arthrose. Nicht mit der Voraufnahme vergleichbar."])
       == ["RH 1 · fuss · Befund: Arthrose.", "Vergleich: Voraufnahme nicht direkt vergleichbar"]

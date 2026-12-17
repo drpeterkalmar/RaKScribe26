@@ -131,8 +131,9 @@ z = sm(A)
 check("Abgleich-Zeile ohne Kopf (auch mit RH-Nummer) → Sammelblock am Ende (senf-struktur-aufraeumen-n1)",
       z == ("fertig", ["LWS:", "Osteochondrose", "Knie:", "Gonarthrose", "Vara:", "Vara: x"]), z)
 V = ablage("auffaellig", ["⚠ Prüfen: Seite", "RH 31 · lws · Osteochondrose"], [fall(1, "lws")])
-check("⚠-Zeile ganz vorne (VM ab 1.18 stellt ⚠ zuerst) → Sammelblock am Ende, Titel nur einmal",
-      sm(V) == ("fertig", ["LWS:", "Osteochondrose", "IB Lab:", "⚠ Prüfen: Seite"]), sm(V))
+# senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026): „⚠-Zeile oben“ – nie unter einer (leeren) Überschrift „IB Lab:“
+check("⚠-Zeile ganz vorne (VM ab 1.18 stellt ⚠ zuerst) → bleibt ganz oben, kein Sammelblock, Titel nur einmal",
+      sm(V) == ("fertig", ["⚠ Prüfen: Seite", "LWS:", "Osteochondrose"]), sm(V))
 VO = ablage("auffaellig", ["Befund ohne Kopf", "RH 31 · lws · Osteochondrose"], [fall(1, "lws")])
 check("Senf-Zeile ohne Kopf ganz vorne (keine Abgleich-Zeile), genau eine Untersuchung → derselbe Titel, nur einmal",
       sm(VO) == ("fertig", ["LWS:", "Befund ohne Kopf", "Osteochondrose"]), sm(VO))

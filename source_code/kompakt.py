@@ -311,6 +311,8 @@ def senf_stand(d, leistungen=None):
             akt = neu(x)
         elif art == "sammel":
             akt = akt                        # Sammelzeilen werden unten je Modul verteilt
+        elif art == "warnung":               # senf-sm-ibl-block-doppelt-n1: ⚠ kommt jetzt getrennt (SM/Feld: ganz oben) –
+            sammel.append(" ".join(str(x).split()))     # im Kompakt-Befund wie bisher je Modul verteilt
         elif art == "vergleich":
             stand.vergleich.append(_RH_VORN.sub("", " ".join(str(x).split()), count=1))
         elif art == "zeile":
