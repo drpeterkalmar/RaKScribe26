@@ -80,3 +80,8 @@ Wäre das heute schon gelaufen, hätte es 0-mal „unklar“ gegeben statt 8-mal
 Heute ab 17:30 wird zusammen mit dem anderen KaiScribe-Update eingespielt.
 Erst dann sieht man, ob der Wächter den Diktat-Ordner lesen kann.
 Die Kontrolle läuft am Montag ab 11:30.
+
+## Nachtrag Einspielen (Do 17.12.2026, 23:05, gebündelt in `sm-runtimeerror-rg-n1-einspielen`) – NICHT getauscht
+Auf X: liegt weiter 3.35.34; es gibt kein Release ≥ 3.35.40 und keinen Freigabe-Beleg für main (nur 3.35.50 mit anderem Code-Stand).
+Details und nächster Handgriff: `BERICHT-SM-RUNTIMEERROR-RG-N1.md`, Nachtrag Einspielen. `M:\Diktate lesbar`-Beleg und Abnahme 451898 daher offen.
+Kontrolle `sm-diktatnummer-unklar-n5-kontrolle` (Mo 21.12.) erst sinnvoll, wenn getauscht ist.

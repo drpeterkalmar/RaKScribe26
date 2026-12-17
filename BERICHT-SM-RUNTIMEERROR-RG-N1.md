@@ -63,3 +63,18 @@ Die genaue Ursache ist noch nicht belegt, weil die alte Version den Fehler nicht
 Die neue Version 3.35.40 schreibt den Fehler jetzt genau mit und versucht es danach bis zu 3× erneut, statt aufzugeben.
 Den wahrscheinlichsten Grund fängt sie ab und fügt trotzdem ein.
 Ab heute 17:30 wird sie eingespielt. Bei 3 Fehlern in Folge an einem PC kommt eine Zeile hier in RaK Senf.
+
+## Nachtrag Einspielen (Do 17.12.2026, 23:05, Job `sm-runtimeerror-rg-n1-einspielen`) – NICHT getauscht
+- **Lage X:** `KaiScribe.exe` = 57 380 911 B, 16.12. 21:16 (= Release 3.35.34). Wächter-Lebenszeichen (alle „beendet“): CASWS08 3.35.34
+  (368 min alt), CASWS10 3.35.34 (306), RAKCLIENT04 3.35.34 (358), CASWS14 3.35.15 (alt). Kein Diktat offen (letzte Ablage vor 319 min).
+  36 Sicherungen, Rückweg = `…vor3.35.34-20261216-211806.alt`.
+- **Grund für „nicht getauscht“:** Es gibt keine gebaute, freigegebene EXE ≥ 3.35.40. Neuestes Release ist 3.35.34 (Build 16.12.);
+  3.35.35–3.35.52 wurden nie per `build-exe.yml` veröffentlicht. Freigabe-Beleg liegt nur bis 3.35.50 vor, und dessen Code-Stand
+  (`fa9d201`) ist kein VERSION-Commit; main 3.35.52 hat keinen Beleg (`freigabe.py ok` → nicht freigegeben). Der Beleg braucht die
+  Browser-Proben am Mac (am Hetzner nicht möglich). Die Freigabe-Regel (Georg 12.12.) habe ich nicht umgangen.
+- **Neu, damit der Tausch vom Hetzner geht:** `tools/buero/vm_tausch_hetzner.py` (+ `vm_tausch_task.ps1`) – wie `vm_tausch.py`, aber
+  Schritt als Interactive-Task (rakauto), weil der Vaultwarden-Eintrag „DEXA-VM rakauto“ am Hetzner fehlt. `lage` getestet, grün.
+- **Nächster Handgriff (Mac):** `python3 tools/uebung/freigabe.py pruefen` für die aktuelle main (≥ 3.35.52, enthält 3.35.40 und 3.35.47),
+  `build-exe.yml` mit release=true, dann `VM_SSH_HOST=dexa-vm-admin python3 tools/buero/vm_tausch_hetzner.py exe <Version> <sha256> <EXE>`
+  (Zeitsperre Mo–Fr 06:30–20:10 beachten), danach Startzeilen je PC (RAKCLIENT04!) und `[SM] M:\Diktate lesbar` belegen, Abnahme 451898.
+- Bis dahin bekommt Georg (rg, RAKCLIENT04) weiter keinen Senf; die Wächter laufen mit 3.35.34.
