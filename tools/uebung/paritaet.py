@@ -276,7 +276,11 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
                 import normalgeruest as ng  # noqa: PLC0415
                 cas = f.cv.CasHinweis(f.leistungen(leist, r.get("befundstand"), kuerzel=kuerzel), f.templates)
                 if ng.aktiv(cas, f.templates):
-                    unters = len(ng.untersuchungen(cas, f.templates))
+                    leer = lambda _l: False  # noqa: E731
+                    if "nervensono" in f.namen:   # nervensono-n1: allgemeine Nervensono öffnet absichtlich leer (§15)
+                        import nervensono as ns  # noqa: PLC0415
+                        leer = lambda l: ns.leer_beim_oeffnen(l, kuerzel)  # noqa: E731
+                    unters = len([l for l in ng.untersuchungen(cas, f.templates) if not leer(l)])
     return {"ansicht": ansicht, "text": text, "unters": unters}
 
 

@@ -5742,6 +5742,195 @@
      "Chondrokalzinose der Menisken."
     ]
    ]
+  },
+  {
+   "id": "NS-1NERV",
+   "herkunft": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“), Konzept §15, kaiscribe-nervensono-n1 – Soll von Hand geprüft: 1 Nerv, Diktat an der Stelle des Sulcus-Normalsatzes",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nervus ulnaris rechts im Sulcus verdickt mit CSA 12 mm²."
+    }
+   ],
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Nervus ulnaris rechts im Sulcus verdickt mit CSA 12 mm². Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nNervus ulnaris rechts im Sulcus verdickt."
+  },
+  {
+   "id": "NS-3NERVEN",
+   "herkunft": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“), Konzept §15, kaiscribe-nervensono-n1 – Soll von Hand geprüft: 3 Nerven, Kurzform",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nervus medianus rechts unauffällig. Ulnaris rechts: im Sulcus deutlich aufgetrieben. N. radialis rechts unauffällig."
+    }
+   ],
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nUnauffällige Darstellung des Karpaltunnels. Der Nervus medianus wird nicht durch das Ligamentum carpi transversum eingeengt. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Im Sulcus deutlich aufgetrieben. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Hochauflösende Sonographie des N. radialis rechts\n\n## Befund\nDarstellung des N. radialis von der Axilla bis distal der Ellenbeuge inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. radialis ohne Nachweis einer faszikulären oder nervalen Auftreibung. Entlang des N. cutaneus brachii lateralis inferior und N. cutaneus antebrachii posterior keine Auffälligkeiten.\n\nRegelrechte Aufteilung des Nervus radialis in einen Ramus profundus und Ramus superficialis in der Ellenbeuge.\n\nDer Ramus profundus zeigt einen normalen Verlauf in der Ellenbeuge. Ein Nerven-Arterien-Konflikt mit der Arteria radialis recurrens lässt sich nicht abgrenzen. Kein Nachweis einer höhergradigen Auftreibung des Nervs an der Frohse-Arkade. Beim Verlauf durch den M. supinator keine Auffälligkeiten. Der Nerv verliert sich distal des Musculus supinator. Am Handgelenk normale Darstellung des Nervs unterhalb des 4. Strecksehnenfaches. Kein Nachweis einer sekundären Nervenaffektion ebendort.\n\nDer Ramus superficialis lässt sich bis nach distal verfolgen. Dieser zeigt über seinen gesamten Verlauf keine Auffälligkeiten. Kein Nachweis einer sekundären Nervenaffektion durch eine Tendovaginitis. Kein Nachweis eines Wartenberg-Syndroms.\n\nDer M. triceps brachii, M. supinator, M. brachioradialis sowie die Handgelenksextensoren seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Unauffälliger Befund am N. medianus rechts.\n2. N. ulnaris rechts im Sulcus deutlich aufgetrieben.\n3. Unauffälliger Befund am N. radialis rechts."
+  },
+  {
+   "id": "NS-BDS",
+   "herkunft": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“), Konzept §15, kaiscribe-nervensono-n1 – Soll von Hand geprüft: bds.",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nervus medianus beidseits. Rechts Karpaltunnelsyndrom mit CSA 15 mm², links unauffällig."
+    }
+   ],
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nDer Nervus medianus wird durch das Ligamentum carpi transversum eingeengt. Karpaltunnelsyndrom mit CSA 15 mm². Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Hochauflösende Sonographie des N. medianus links\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nUnauffällige Darstellung des Karpaltunnels. Der Nervus medianus wird nicht durch das Ligamentum carpi transversum eingeengt. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Karpaltunnelsyndrom rechts.\n2. Unauffälliger Befund am N. medianus links."
+  },
+  {
+   "id": "NS-BLOCKADE-FOTO-1612",
+   "herkunft": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“), Konzept §15, kaiscribe-nervensono-n1 – Soll von Hand geprüft: Georgs Foto-Fall 16.12.",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnervbl",
+     "text": "ultraschallgez. Nervenblockade",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "ultraschall_gezielte_blockade",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Blockade Nervus suralis links, 2 ml Xylonest 1 % und 1 ml Carbostezin."
+    }
+   ],
+   "soll": "## Ultraschall-gezielte Blockade des N. suralis links\n\n## Befund\nEs erfolgt nach mündlicher Aufklärung des Pat. über mögliche Risiken einer Ultraschall-gezielten Injektion (insbesondere: Infektion, Nervenverletzung, Blutung) sowie Einwilligung des Patienten unter Einhaltung hygienischer Standards (DEGUM Leitlinien 2018) eine Ultraschall-gezielte Injektion mit 2 ml Xylonest (1%)/1 ml Carbostesin (0,5%). Kein Nachweis von Komplikationen.\n\n## Ergebnis\nUltraschall-gezielte Blockade des N. suralis links mit 2 ml Xylonest (1%) und 1 ml Carbostesin (0,5%) durchgeführt.",
+   "georg_fall": false,
+   "nicht_hinweise": [
+    "Unauffälliger Befund"
+   ]
+  },
+  {
+   "id": "NS-DIAGNOSTIK-BLOCKADE",
+   "herkunft": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“), Konzept §15, kaiscribe-nervensono-n1 – Soll von Hand geprüft: Diagnostik + Blockade",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usnervbl",
+     "text": "ultraschallgez. Nervenblockade",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "ultraschall_gezielte_blockade",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nervus medianus rechts: Karpaltunnelsyndrom."
+    },
+    {
+     "art": "diktat",
+     "text": "Blockade, 2 ml Carbostesin und 1 ml Volum A."
+    }
+   ],
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nDer Nervus medianus wird durch das Ligamentum carpi transversum eingeengt. Karpaltunnelsyndrom. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ultraschall-gezielte Blockade des N. medianus rechts\n\n## Befund\nEs erfolgt nach mündlicher Aufklärung des Pat. über mögliche Risiken einer Ultraschall-gezielten Injektion (insbesondere: Infektion, Nervenverletzung, Blutung) sowie Einwilligung des Patienten unter Einhaltung hygienischer Standards (DEGUM Leitlinien 2018) eine Ultraschall-gezielte Injektion mit 2 ml Carbostesin (0,5%)/1 ml Volon A. Kein Nachweis von Komplikationen.\n\n## Ergebnis\n1. Karpaltunnelsyndrom rechts.\n2. Ultraschall-gezielte Blockade des N. medianus rechts mit 2 ml Carbostesin (0,5%) und 1 ml Volon A durchgeführt."
+  },
+  {
+   "id": "NS-UNBEKANNT",
+   "herkunft": "Georg Riegler 17.12.2026 („Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“), Konzept §15, kaiscribe-nervensono-n1 – Soll von Hand geprüft: unbekannter Nerv",
+   "regeln": [
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nervus xylophonicus rechts verdickt."
+    }
+   ],
+   "soll": "## Hochauflösende Nervensonographie\n\n## Befund\nNervus xylophonicus rechts verdickt.",
+   "soll_hinweise": [
+    "Nerv nicht erkannt – bitte prüfen"
+   ]
   }
  ]
 }

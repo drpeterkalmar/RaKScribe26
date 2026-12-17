@@ -105,7 +105,7 @@ check("3 Nerven: drei Abschnitte in Diktat-Reihenfolge", titel(t) == [
     "Hochauflösende Sonographie des N. medianus rechts", "Hochauflösende Sonographie des N. ulnaris rechts",
     "Hochauflösende Sonographie des N. radialis rechts"], titel(t))
 check("3 Nerven: Ergebnis nummeriert je Abschnitt, unauffällig nur wie diktiert", ergebnis(t) == (
-    "1. Unauffälliger Befund am N. medianus rechts.\n2. Im Sulcus deutlich aufgetrieben rechts.\n"
+    "1. Unauffälliger Befund am N. medianus rechts.\n2. N. ulnaris rechts im Sulcus deutlich aufgetrieben.\n"
     "3. Unauffälliger Befund am N. radialis rechts."), ergebnis(t))
 check("3 Nerven: keine Prüfzeile", not st.get("hinweise"), st.get("hinweise"))
 
