@@ -98,9 +98,10 @@ Morgen um 11:30 zählt eine reine Lese-Kontrolle nach, wie oft „Diktatnummer u
 
 - Tageszahlen „unklar“ kp/rg: 14.12. 2/23 · 15.12. 9/0 · 16.12. 7/0 · 17.12. (bis 11:32) 8/0.
 - **Fehl-Einfügungen: 0.** Alle 15 Fortsetzungen „selbes Fenster, Titel gleich, gleicher Prozess, +0,1 s, kein Startprozess“. Bei allen
-  13 Nummern mit Fortsetzung entsteht die .srd erst beim Schließen des letzten Fensters der Kette (z. B. RH054: Fenster bis 10:06:51,
+  14 Nummern mit Fortsetzung entsteht die .srd erst beim Schließen des letzten Fensters der Kette (z. B. RH054: Fenster bis 10:06:51,
   .srd 10:06:51,3; RH069: .srd 10:40:34,8 beim Zugehen des „unklar“-Fensters danach). Eingefügt wurde in einem Fortsetzungs-Fenster nur
-  bei RH010 (08:16:00, Senf vorher nicht fertig; .srd 08:16:57) – richtig. Alle 38 Einfügungen liegen vor der .srd ihrer Nummer. Kein
+  bei RH010 (08:16:00, Senf vorher nicht fertig; .srd 08:16:57) – richtig. Alle 38 Einfügungen (kp 36, rg 2) liegen vor der .srd ihrer Nummer
+  (RH077: .srd um 11:32 noch nicht da). Kein
   Senf in einem Fenster mit eigenem Startprozess.
 - Die 8× „unklar“ (alle kp, „Text anders“), neu mit „eigene Zeilen alt N / davon in neu M“:
 
