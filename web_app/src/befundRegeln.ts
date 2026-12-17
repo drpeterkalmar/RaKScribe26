@@ -2077,7 +2077,7 @@ const KL_SEITE_ADJ = new RegExp('(?<![a-zäöüß])(?:rechts|links|beidseits),?\
 const PATHO_EXTRA = /status post|zustand nach|(?<![a-zäöüß])(?:st\.|z\.)\s?[pn]\.|enthesi|unregelmäßig|prothes|(?<![a-zäöüß])tep(?![a-zäöüß])|ausriss|fragment|verdick|bursitis|degenerat|stenose|hypertroph|zyste|erosion|lockerung|sklerosier|osteophyt|randanbau|randzack|dysplas|steiles pfannendach|überdachung|coxa (?:valga|vara)|beckenschief|beinlängen|fibroostos|tendinos|ruptur|ganglion|lipom|tumor|raumforder|hämatom|serom|abszess/u;
 const NERV_TITEL = /(?:sonogra|ultraschall)[^\n]*(?:(?<![a-zäöüß])n\.|nerv)/iu;
 const NERV_NAME = /(?:(?<![a-zäöüß])n\.|nervus|nerv)\s*(medianus|ulnaris|radialis|ischiadicus|peroneus|fibularis|tibialis|femoralis|suralis|pudendus|saphenus|obturatorius|axillaris|musculocutaneus|suprascapularis|iliohypogastricus|ilioinguinalis|cutaneus femoris lateralis|femoralis cutaneus lateralis)/iu;
-const NERV_PATHO = /verdick|auftreib|aufgetrieben|schwell|kompression|engpass|neurom|ödem|vergrößer|erhöht|hypoechogen|hyperäm|läsion|neuritis|irritation|luxation|instabil|einengung|kaliberschwank|neuropath|kompressions/u;
+const NERV_PATHO = /verdick|auftreib|aufgetrieben|schwell|kompression|engpass|neurom|ödem|vergrößer|erhöht|hypoechogen|hyperäm|läsion|neuritis|irritation|luxation|instabil|einengung|kaliberschwank|neuropath|kompressions|syndrom|eingeengt|komprimiert/u;
 const BS_GROSS = /Beckenschiefstand von (\d+) mm(?:,\s*(rechts|links) tiefer(?:stehend)?)?/gu;
 const HIPPO_SATZ = /^(?:Geringer Beckenschiefstand|Beckenschiefstand von|Kein Beckenschiefstand|Beinlängendifferenz von|Keine Beinlängendifferenz)/u;
 const VERLAUF = /unverändert[a-zäöüß0-9_]*[^.]{0,60}(?:vor(?:untersuchung|befund|aufnahme)|vergleich)|vergleich zu[rm]? vor(?:untersuchung|aufnahme|befund)|befund(?:änderung|konstanz|progredienz)|zur voruntersuchung|größenkonstant/iu;
@@ -2502,7 +2502,8 @@ export function georg2311(report: string, diktat = '', templates?: VorlagenMap):
         .sort((x, y) => rang(x[0])! - rang(y[0])! || x[1] - y[1]).map(x => x[0]);
       slots.forEach((k, j) => { punkte[k] = sortiert[j]; });
     }
-    if (NERV_TITEL.test(titel)) {
+    // kaiscribe-nervensono-n1 (Georg 17.12.2026): nie bei einer Blockade, nie ohne Ergebnis (Sync: befund_regeln.py 53b)
+    if (NERV_TITEL.test(titel) && !titel.toLowerCase().includes('blockade') && punkte.length) {
       const mn = NERV_NAME.exec(titel) || NERV_NAME.exec(bef);
       if (mn) {
         const name = mn[1].toLowerCase();

@@ -21,6 +21,7 @@ import detect
 import gemini
 import ibl_bausteine as iblb
 import llm_anbieter as la
+import nervensono as ns
 import normalbypass as nb
 import normalgeruest as ng
 import phlebo
@@ -705,6 +706,10 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
         beim_start()
     # kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): Sprachbefehle „Alles unauffällig“, „… Rest unauffällig“,
     # „<Region> nicht durchgeführt“ (nur mit CAS-Auftrag, nie Mammo). Ohne Befehl bleibt alles bit-gleich.
+    # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono-Auftrag (bzw. ohne CAS ein Diktat mit mehreren Nerven /
+    # Blockade) → je diktiertem Nerv ein Abschnitt (KI mit der Einzel-Vorlage), Blockade ohne KI, Ergebnis nur aus dem Diktat
+    if ns.aktiv(ctx.cas) or (not ctx.cas and ns.diktat_ist_nerv(raw)):
+        return _befund_nerven(raw, ctx)
     befehl = ng.befehle(raw, ctx.cas, ctx.templates) if ctx.cas else None
     if befehl is not None and befehl.aktiv:
         return _befund_mit_befehl(raw, befehl, ctx)
@@ -726,6 +731,56 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
     if gesperrt:                                                # kaiscribe-nachbefund-n1
         erg.cas_hinweise = [h for h in gesperrt if h not in (erg.cas_hinweise or [])] + list(erg.cas_hinweise or [])
     return erg
+
+
+def _befund_nerven(raw, ctx):
+    """kaiscribe-nervensono-n1: Nervendiktat im klassischen Weg (≡ nervensono.stand im Nur-Befund-Weg). Je Nerv EIN
+    Abschnitt mit der Einzel-Vorlage (KI wie jede Region, unauffällig ohne Befund = Vorlage ohne KI), danach Titel und
+    Ergebnis laut Plan (nervensono.teil_angleichen); Blockade und nicht erkannter Nerv ohne KI. Ein Ergebnis am Schluss."""
+    plan = ns.planen(raw, ctx.cas)
+    hinweise = list(plan.hinweise)
+    if not plan.abschnitte:
+        return Ergebnis(raw=raw, leer=True, cas_hinweise=hinweise)
+    ctx.log(f"[NERV] {len(plan.abschnitte)} Abschnitt(e): " + ", ".join(
+        f"{a.art}:{a.nerv.id if a.nerv else '?'}:{a.seite or '-'}" for a in plan.abschnitte))
+    segmente, jobs = [], []
+    for a in plan.abschnitte:
+        if a.art == "nerv":
+            vorlage = a.nerv.vorlage or ns.ALLGEMEIN
+            seg = ns.segment_text(a)
+            art = ng.NORMAL_ART if not any(ns.patho(x) for x in a.saetze) and not [
+                x for x in a.saetze if x.strip()] else "nerv"
+            jobs.append((a, seg, cv.Wahl(vorlage, art, None, vorlage)))
+        else:
+            jobs.append((a, None, None))
+        segmente.append(ns.segment_text(a) if a.art == "nerv" else " ".join(a.saetze))
+    teile, ausnahmen = [None] * len(jobs), []
+    ki = [(i, a, seg, w) for i, (a, seg, w) in enumerate(jobs) if seg is not None]
+    try:
+        if len(ki) > 1:
+            with ThreadPoolExecutor(max_workers=len(ki)) as ex:
+                fut = {i: ex.submit(befund_fuer_segment, seg, ctx, w) for i, _a, seg, w in ki}
+            for i, f in fut.items():
+                teile[i] = f.result()
+        else:
+            for i, _a, seg, w in ki:
+                teile[i] = befund_fuer_segment(seg, ctx, w)
+    except la.OhneKi as e:
+        return _ohne_ki(raw, e, segmente, hinweise, [w.vorlage for _a, _s, w in jobs if w is not None], ctx)
+    for i, (a, seg, w) in enumerate(jobs):
+        if a.art == "nerv":
+            teile[i], h = ns.teil_angleichen(teile[i], a, plan.rest_unauffaellig, ctx.templates)
+        elif a.art == "blockade":
+            teile[i], h = ns.blockade_teil(a, ctx.templates)
+        else:
+            teile[i], h = ns.unbekannt_teil(a, ctx.templates), []
+        hinweise += [x for x in h if x not in hinweise]
+    report = ng.ergebnis_b(br.befunde_zusammenfuegen(teile))
+    if len([a for a in plan.abschnitte if a.art != "unbekannt"]) <= 1:
+        report = br.ergebnis_nummerieren(report)
+    erg = Ergebnis(raw=raw, report=report, segmente=segmente, cas_hinweise=hinweise, ausnahmen=ausnahmen,
+                   vorlagen=[w.vorlage if w is not None else ns.BLOCKADE for _a, _s, w in jobs])
+    return _pruefen(_schluss(_vorbefund(erg, ctx, mammo=False), ctx), ctx)
 
 
 def _befund_aus_teilen(raw, segmente, wahlen, cas_hinweise, ctx):

@@ -31,6 +31,7 @@ from typing import List, Optional, Tuple
 import befund_regeln as br
 import befundfeld as _bf
 import cas_vorlagen as cv
+import nervensono as _ns
 import normalgeruest as _ng
 import senf_anzeige as _senf
 
@@ -1228,6 +1229,9 @@ def _vorschlag_roh(leistungen, templates, senf=None, ctx=None, ibl_bausteine=Non
     → Vorschlag (text "" = nichts zu zeigen)."""
     templates = templates or {}
     unters = _untersuchungen(leistungen, templates)
+    # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): allgemeine Nervensono (usnerv/hnus/usnervkoch) öffnet GANZ leer –
+    # Titel/Normaltext/Ergebnis entstehen erst je diktiertem Nerv (nervensono.py); Blockade (usnervbl) wie bisher
+    unters = [l for l in unters if not _ns.leer_beim_oeffnen(l)]
     st = senf_stand(senf, leistungen) if senf is not None else None
     tm = _senf.senf_titel(_senf._faelle(senf)) if isinstance(senf, dict) else {}
     v = Vorschlag(senf_v=st.v if st is not None else None)

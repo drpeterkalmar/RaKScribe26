@@ -1,0 +1,878 @@
+"""KaiScribe Nervensonographie – Nervendiktat im ganzen System (kaiscribe-nervensono-n1, Georg Riegler 17.12.2026).
+
+Georg 17.12.2026: „Du sollst die Möglichkeit eines Nervendiktates für das gesamte System bauen“ (Konzept §15).
+Vorher: usnerv/hnus/usnervkoch öffneten mit dem Allgemein-Normaltext, jeder diktierte Nerv landete als Satz am Ende dieses
+einen Abschnitts, das Ergebnis blieb „Unauffälliger Befund.“ – auch bei einer Blockade (Georgs Foto 16.12.).
+
+Jetzt (reine Funktionen, ohne Tk/Modell – gemeinsam für Nur-Befund (EXE + Übung), klassischen Weg (pipeline.py) und Tests):
+- leer_beim_oeffnen(): allgemeine Nervensono-Leistung (Vorlage sonografie_nerv_allgemein/sonografie_nerven) → beim Öffnen
+  KEIN Text (keine Überschrift, kein Normaltext, kein Ergebnis). Blockade-Leistung (usnervbl) → Blockade-Gerüst wie bisher.
+- planen(): Diktat → Abschnitte in Diktat-Reihenfolge. Ein Satz, dessen Kopf einen Nerv nennt („Nervus ulnaris rechts …“,
+  „N. medianus links“, „Ulnaris rechts“, „Plexus brachialis“, Verhörer/Kurzformen) oder eine Nerven-Diagnose
+  („Karpaltunnelsyndrom rechts“, „Sulcus-ulnaris-Syndrom“, „Tarsaltunnelsyndrom“ …), beginnt (bzw. wählt) den Abschnitt
+  dieses Nervs und dieser Seite; die folgenden Sätze gehören dazu. „Blockade <Nerv> <Seite>, <Medikamente>“ = eigener
+  Blockade-Abschnitt. Beidseits → je Seite ein eigener Abschnitt (Sätze mit nur einer Seite nur dort).
+- Nerv mit eigener Vorlage → deren Titel + Normaltext; bekannter Nerv ohne eigene Vorlage (N. suralis, saphenus …) →
+  Normaltext der Allgemein-Vorlage mit „Hochauflösende Sonographie des N. <Name>“; unbekannter Nerv → rote Prüfzeile
+  „Nerv nicht erkannt – bitte prüfen“, das Diktat bleibt wörtlich, KEIN Normaltext (nie raten, nie erfinden).
+- Ergebnis je Abschnitt nur aus dem Diktat: Befund (Pathologie/Diagnose) → Punkt; „unauffällig“ bzw. „Rest unauffällig“ →
+  „Unauffälliger Befund am N. <Name> <Seite>.“ (Regel 53b); sonst kein Punkt + Prüfzeile. Blockade → „Ultraschall-gezielte
+  Blockade des N. <Name> <Seite> mit <Medikamente laut Diktat> durchgeführt.“ (Regel 3ae), nie „Unauffälliger Befund“.
+- Diagnose → Beschreibung (deterministisch, Wortlaut der Vorlage verneint): KTS → Normalsätze am Karpaltunnel weg, SUS →
+  Normalsatz am Sulcus weg usw.; der diktierte Satz steht an ihrer Stelle. Grad/Seite nur laut Diktat.
+- Für rg und kp gleich (kein Arzt-Sonderweg). Schalter AN (config.ini NERVENSONO = aus → alter Weg).
+Tests: tests/offline/test_nervensono.py, Soll-Fälle NS-* (tests/regel_register/soll_faelle.json), Regel „nervensono-system“.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import List, Optional
+
+AN = True                                   # Schalter (config.ini NERVENSONO = aus → alter Weg, Peter/Georg)
+
+ALLGEMEIN = "sonografie_nerv_allgemein"
+NERVEN_ALT = "sonografie_nerven"            # zweite Allgemein-Vorlage („Hochauflösende Nervensonographie“)
+BLOCKADE = "ultraschall_gezielte_blockade"
+ALLGEMEIN_VORLAGEN = {ALLGEMEIN, NERVEN_ALT}
+
+# ── Nerven: (id, Name im Titel/Ergebnis, Vorlage, Muster) – Reihenfolge = Vorrang (cutaneus femoris vor femoralis) ──
+# Muster tolerant gegen STT-Varianten (Lunaris, Ulnares, Medianos, Peronäus, Ischiatikus …) und Kurzformen ohne „Nervus“.
+_N = r"(?:nervus|nervi|nerv|n\.|n)\s*"
+NERVEN = [
+    ("cfl", "N. cutaneus femoris lateralis", "sonografie_nerv_femoralis_cutaneus_lateralis",
+     r"cutane?us\s+femoris(?:\s+lat\w*)?|femoris\s+cutane?us(?:\s+lat\w*)?|femoralis\s+cutane?us(?:\s+lat\w*)?|"
+     r"cutane?us\s+femoralis(?:\s+lat\w*)?|cutane?us\s+lat\w*\s+femoris|meralgi\w*(?:\s+par\w*)?|\bnfcl\b|\bcfl\b"),
+    ("plexus_brachialis", "Plexus brachialis", "sonografie_plexus_brachialis",
+     r"plexus\s+brach\w*|armplexus|thoracic[\s-]+outlet(?:[\s-]+syndrom\w*)?|\btos\b"),
+    ("plexus_cervicalis", "Plexus cervicalis", "sonografie_plexus_cervicalis",
+     r"plexus\s+(?:cervi|zervi|zervik|cervik)\w*|halsplexus"),
+    ("iliohypogastricus", "N. iliohypogastricus und N. ilioinguinalis", "sonografie_nervus_iliohypogastricus_ilioinguinalis",
+     r"ilio\s?hypogastri\w*(?:\s+und\s+(?:nervus\s+|n\.\s*)?ilio\s?inguinal\w*)?|ilio\s?inguinal\w*"),
+    ("medianus", "N. medianus", "sonografie_nerv_medianus",
+     r"median(?:us|os|is|as|ius)\b|karpal\s?tunnel[\s-]*syndrom\w*|carpal\s?tunnel[\s-]*syndrom\w*|\bkts\b|\bcts\b|"
+     r"pronator[\s-]*teres[\s-]*syndrom\w*"),
+    ("ulnaris", "N. ulnaris", "sonografie_nerv_ulnaris",
+     r"(?:u|l)?ulnar(?:is|es|us|ys)\b|lunaris|sulcus[\s-]+(?:nervi[\s-]+)?ulnaris[\s-]*syndrom\w*|"
+     r"kubital\s?tunnel[\s-]*syndrom\w*|cubital\s?tunnel[\s-]*syndrom\w*|\bsus\b|guyon[\s-]*(?:logen[\s-]*)?syndrom\w*"),
+    ("radialis", "N. radialis", "sonografie_nerv_radialis",
+     r"radial(?:is|es|us)\b|supinator[\s-]*(?:logen)?[\s-]*syndrom\w*|wartenberg\w*(?:[\s-]*syndrom\w*)?|"
+     r"interosse?us\s+posterior"),
+    ("ischiadicus", "N. ischiadicus", "sonografie_nerv_ischiadicus",
+     r"isch(?:i|j)?(?:a|i)(?:d|t)(?:i|e)?(?:c|k)us\b|ischias[\s-]*nerv\w*|piriformis[\s-]*syndrom\w*"),
+    ("peroneus", "N. peroneus", "sonografie_nerv_peroneus",
+     r"peron(?:e|ä|ae|a)us\b|fibularis\b|peroneus[\s-]*(?:kompressions)?syndrom\w*"),
+    ("tibialis", "N. tibialis", "sonografie_nerv_tibialis",
+     r"tibialis\b(?!\s+(?:anterior|posterior|ant\.|post\.)\s*(?:sehne|muskel|-sehne))|tarsal\s?tunnel[\s-]*syndrom\w*"),
+    ("femoralis", "N. femoralis", "sonografie_nerv_femoralis", r"femoral(?:is|es)\b"),
+    ("pudendus", "N. pudendus", "sonografie_nervus_pudendus", r"pudend(?:us|os|is)\b"),
+]
+# bekannte Nerven ohne eigene Vorlage → Allgemein-Normaltext mit eigenem Titel (Name wie diktiert, normiert)
+OHNE_VORLAGE = [
+    ("suralis", "N. suralis", r"sural(?:is|es)\b"),
+    ("saphenus", "N. saphenus", r"saphen(?:us|os)\b"),
+    ("axillaris", "N. axillaris", r"axillaris\b"),
+    ("musculocutaneus", "N. musculocutaneus", r"mus(?:c|k)ulo\s?(?:c|k)utane?us\b"),
+    ("suprascapularis", "N. suprascapularis", r"supra\s?s(?:c|k)apularis\b"),
+    ("obturatorius", "N. obturatorius", r"obturatori(?:us|os)\b"),
+    ("occipitalis_major", "N. occipitalis major", r"o(?:c|k)zipitalis\s+major|occipitalis\s+major"),
+    ("occipitalis_minor", "N. occipitalis minor", r"o(?:c|k)zipitalis\s+minor|occipitalis\s+minor"),
+    ("accessorius", "N. accessorius", r"a(?:c|k)(?:c|z)essorius\b"),
+    ("genitofemoralis", "N. genitofemoralis", r"genito\s?femoralis\b"),
+    ("cutaneus_antebrachii", "N. cutaneus antebrachii lateralis", r"cutane?us\s+antebrachii(?:\s+lat\w*)?"),
+    ("thoracicus_longus", "N. thoracicus longus", r"thora(?:c|k|z)icus\s+longus"),
+    ("plantaris", "N. plantaris", r"plantaris\s+(?:medialis|lateralis)|plantaris\b"),
+    ("digitalis", "N. digitalis", r"digitalis\b|interdigital\w*|morton\w*"),
+    ("phrenicus", "N. phrenicus", r"phreni(?:c|k)us\b"),
+    ("auricularis", "N. auricularis magnus", r"auri(?:c|k)ularis\s+magnus"),
+    ("gluteus", "N. gluteus", r"glut(?:a|ä|e)(?:e)?us\s+(?:superior|inferior)"),
+]
+_DIAGNOSE_WORT = re.compile(r"syndrom|meralgi|\bkts\b|\bcts\b|\bsus\b|\btos\b|wartenberg|piriformis|guyon|"
+                            r"tarsal|karpal|carpal|kubital|cubital|supinator|outlet|morton", re.I)
+_NERV_RE = [(i, name, v, re.compile(m, re.I)) for i, name, v, m in NERVEN]
+_OHNE_RE = [(i, name, None, re.compile(m, re.I)) for i, name, m in OHNE_VORLAGE]
+# „Nervus <Wort>“/„N. <Wort>“ – irgendein Nerv (unbekannt, wenn keines der Muster oben passt)
+_IRGENDEIN = re.compile(r"(?<![a-zäöüß])(?:nervus|nervi|nerv|n\.)\s*([a-zäöüß]{3,}(?:\s+[a-zäöüß]{4,})?)", re.I)
+_RAMUS_SUP = re.compile(r"r(?:amus|\.)\s*superficialis", re.I)
+_BLOCKADE = re.compile(r"(?<![a-zäöüß])(?:(?:ultraschall|us|sono)[\s-]*(?:gezielte?|gesteuerte?)?[\s-]*)?(?:nerven)?"
+                       r"blockade\w*|(?<![a-zäöüß])infiltration\w*\s+(?:des|der|am)\s+(?:n\.|nervus)", re.I)
+# Füllwörter am Satzanfang (vor dem Nerv)
+_KOPF_FUELL = {"hochauflösende", "hochaufloesende", "nervensonographie", "nervensonografie", "nervenultraschall",
+               "sonographie", "sonografie", "sono", "ultraschall", "befund", "des", "der", "die", "das", "dem", "den",
+               "vom", "am", "im", "beim", "bei", "untersuchung", "darstellung", "und", "sowie", "dann", "jetzt", "nun",
+               "weiter", "weiters", "zum", "zur", "rechter", "rechten", "rechte", "rechtes", "linker", "linken",
+               "linke", "linkes", "rechts", "links", "beidseits", "bds", "beidseitig", "us", "gezielte", "gezielt",
+               "ultraschallgezielte", "ultraschall-gezielte", "nervus", "nerv", "n", "n.", "nervi", "plexus", "ramus",
+               "r.", "superficialis", "neu", "neuer", "neue", "abschnitt", "dann", "noch", "erfolgt", "erfolgte",
+               "es", "eine", "einer", "ein"}
+_SEITE_RE = re.compile(r"(?<![a-zäöüß])(rechts|rechte[nrsm]?|re\.|links|linke[nrsm]?|li\.|beidseits|beidseitig\w*|bds\.?|"
+                       r"beide[nr]?\s+seiten)(?![a-zäöüß])", re.I)
+_UNAUF = re.compile(r"(?<![a-zäöüß])(?:un[\s-]?auf+[\s-]?f?(?:ä|ae|a|e)l+i?e?g\w*|o\.?\s?b\.|ohne\s+(?:path\w*\s+)?befund|"
+                    r"normal(?:befund)?|regelrecht\w*|unauffällig)(?![a-zäöüß])", re.I)
+_REST = re.compile(r"^(?:und\s+)?(?:(?:der|die|das)\s+)?(?:rest(?:e|liche[nrs]?)?|übrige[nrs]?|uebrige[nrs]?|"
+                   r"alles\s+(?:andere|übrige|uebrige|weitere)|alle\s+(?:anderen|übrigen|weiteren)(?:\s+nerven)?|"
+                   r"(?:sonst|ansonsten)\s+alles|alles|alle\s+nerven|beide(?:\s+nerven)?)"
+                   r"(?:\s+(?:nerven|untersuchungen|abschnitte|befunde))?(?:\s+(?:ist|sind|jeweils|ebenfalls|auch))*\s+"
+                   r"(?:un[\s-]?auf+[\s-]?f?(?:ä|ae|a|e)l+i?e?g\w*|o\.?\s?b\.?|ohne\s+befund|normal|regelrecht)\W*$", re.I)
+NERV_UNKLAR = "Nerv nicht erkannt – bitte prüfen: „{satz}“"
+SEITE_UNKLAR = "{titel}: Seite nicht diktiert – bitte prüfen (wird nicht geraten)"
+ERGEBNIS_FEHLT = "{titel}: Ergebnis nicht diktiert – bitte prüfen (unauffällig nur, wenn diktiert)"
+MENGE_FEHLT = "{titel}: Menge des Lokalanästhetikums nicht diktiert – bitte prüfen"
+UNAUFFAELLIG = "Unauffälliger Befund am {name}{seite}."
+BLOCKADE_ERGEBNIS = "Ultraschall-gezielte Blockade{des}{seite}{mit} durchgeführt."
+BLOCKADE_TITEL = "Ultraschall-gezielte Blockade"
+_SENTINEL = "⁣ERGEBNIS⁣"
+
+
+# ───────────────────────────── Nerv / Seite erkennen ─────────────────────────────
+@dataclass
+class Nerv:
+    id: str
+    name: str                  # „N. ulnaris“, „Plexus brachialis“
+    vorlage: Optional[str]     # eigene Vorlage oder None (→ Allgemein-Normaltext)
+    start: int = 0
+    ende: int = 0
+
+
+def nerv_finden(text):
+    """Erster genannter Nerv im Text (frühester Treffer; bei gleicher Stelle Vorrang laut NERVEN) oder None."""
+    best = None
+    for i, name, v, rx in _NERV_RE + _OHNE_RE:
+        m = rx.search(text or "")
+        if m and (best is None or m.start() < best.start):
+            best = Nerv(i, name, v, m.start(), m.end())
+    if best is not None and best.id == "radialis" and _RAMUS_SUP.search(text or ""):
+        best.name = "N. radialis"          # R. superficialis n. radialis → Vorlage N. radialis (Endast steht im Diktat)
+    return best
+
+
+def unbekannter_nerv(text):
+    """„Nervus xyz“ ohne bekannten Namen → das Wort (für die Prüfzeile), sonst ""."""
+    m = _IRGENDEIN.search(text or "")
+    if not m:
+        return ""
+    if nerv_finden(m.group(0) + " " + (text or "")[m.end():m.end() + 30]) is not None:
+        return ""
+    return m.group(1)
+
+
+def seite_norm(w):
+    w = (w or "").lower().strip().rstrip(".")
+    if w.startswith(("re", "rechte")):
+        return "rechts"
+    if w.startswith(("li", "linke")):
+        return "links"
+    if w.startswith(("beid", "bds", "beide")):
+        return "beidseits"
+    return ""
+
+
+def seite_finden(text):
+    m = _SEITE_RE.search(text or "")
+    return seite_norm(m.group(1)) if m else ""
+
+
+def _woerter(s):
+    return [w for w in re.split(r"[\s,;:]+", (s or "").strip()) if w]
+
+
+def kopf(satz, n_max=7):
+    """Satzkopf = Text bis zum Doppelpunkt (wenn früh) bzw. die ersten Wörter (Füllwörter zählen nicht)."""
+    s = (satz or "").strip()
+    if ":" in s[:70]:
+        return s.split(":", 1)[0]
+    worte, n, out = _woerter(s), 0, []
+    for w in worte:
+        out.append(w)
+        if w.lower().rstrip(".") not in _KOPF_FUELL:
+            n += 1
+        if n >= n_max:
+            break
+    return " ".join(out)
+
+
+def _kopf_nerv(satz):
+    """Nerv im Satzkopf: steht er unter den ersten Inhaltswörtern (vor dem ersten Verb/Befundwort)? → Nerv oder None."""
+    s = (satz or "").strip()
+    n = nerv_finden(s[:120])
+    if n is None or n.start > 70:
+        return None
+    # Nerv muss am Anfang stehen (nur Füllwörter davor), z. B. nicht „Kompression des N. ulnaris im Sulcus“
+    vor = s[:n.start]
+    if any(w.lower().rstrip(".") not in _KOPF_FUELL for w in _woerter(vor)):
+        return None
+    return n
+
+
+def _rest_nach_kopf(satz, n):
+    """Text nach Nerv + Seite (+ Doppelpunkt/Komma). → (rest, seite)."""
+    s = (satz or "").strip()
+    rest = s[n.ende:]
+    seite = ""
+    m = re.match(r"\s*(?:,\s*)?(?:(?:ramus|r\.)\s*superficialis\s*)?", rest, re.I)
+    rest2 = rest[m.end():] if m else rest
+    ms = re.match(r"\s*(?:auf\s+der\s+)?" + _SEITE_RE.pattern, rest2, re.I)
+    if ms:
+        seite = seite_norm(ms.group(1))
+        rest2 = rest2[ms.end():]
+    else:   # Seite VOR dem Nerv („rechter N. ulnaris“, „Rechts Nervus medianus“)
+        seite = seite_finden(s[:n.start])
+    rest2 = re.sub(r"^\s*(?:seite\b)?\s*[:,;.\-–]?\s*", "", rest2)
+    return rest2.strip(), seite
+
+
+# ───────────────────────────── Abschnitte planen ─────────────────────────────
+@dataclass
+class Abschnitt:
+    art: str                       # "nerv" | "blockade" | "unbekannt" | "geruest"
+    nerv: Optional[Nerv] = None
+    seite: str = ""
+    saetze: List[str] = field(default_factory=list)
+    unauffaellig: bool = False     # „<Nerv> unauffällig“ diktiert
+    medikamente: str = ""          # Blockade: Diktat nach dem Kopf („2 ml Xylonest 1 %, 1 ml Volon A“)
+    roh: str = ""                  # unbekannt: Satz wie diktiert
+    geruest: str = ""              # Gerüst-Abschnitt (Text) – usnervbl beim Öffnen
+    seite_aus: str = ""            # "diktat" | "cas" | ""
+
+    @property
+    def schluessel(self):
+        return (self.art, self.nerv.id if self.nerv else "", self.seite)
+
+
+@dataclass
+class Plan:
+    abschnitte: List[Abschnitt] = field(default_factory=list)
+    hinweise: List[str] = field(default_factory=list)
+    rest_unauffaellig: bool = False
+    diktiert: List[str] = field(default_factory=list)    # Sätze, wie sie im Befund stehen (für die Farbe)
+
+
+def _blockade_kopf(s):
+    """„Blockade …“/„Ultraschallgezielte Blockade …“/„US-gezielte Nervenblockade …“ am Satzanfang → Match oder None."""
+    m = _BLOCKADE.search(s or "")
+    if m is None or m.start() > 50 or not _nur_fuell(s[:m.start()]):
+        return None
+    return m
+
+
+def _satz_zerlegen(text):
+    import befund_regeln as br   # noqa: PLC0415
+    return [" ".join(text[a:e].split()) for a, e in br.saetze_mit_lage(text or "") if text[a:e].strip()]
+
+
+def _nur_fuell(s):
+    return all(w.lower().strip(".,:;") in _KOPF_FUELL or not w.strip(".,:;") for w in _woerter(s))
+
+
+def _ist_unauffaellig(rest):
+    r = " ".join((rest or "").lower().split()).strip(" .")
+    if not r:
+        return False
+    if re.search(r"(?<![a-zäöüß])(?:auffällig|patholog|verdick|auftreib|kompression|syndrom)", r.replace("unauffällig", "")):
+        return False
+    return bool(_UNAUF.search(r)) and len(r.split()) <= 6
+
+
+def _cas_seiten(cas):
+    out = []
+    for l in getattr(cas, "alle", []) or []:
+        if nerv_leistung(l) and getattr(l, "seite", None):
+            out.append(l.seite)
+    return out
+
+
+def planen(diktat, cas=None, geruest_teile=()):
+    """Diktat → Plan (Abschnitte in Diktat-Reihenfolge, Prüfzeilen). geruest_teile = [(titel, text)] des Gerüsts
+    (usnervbl: Blockade-Gerüst) – ein diktierter Blockade-Abschnitt ersetzt das Blockade-Gerüst."""
+    p = Plan()
+    akt: Optional[Abschnitt] = None
+    cas_seite = (_cas_seiten(cas) or [""])[0] if cas is not None else ""
+
+    def finde_oder_neu(art, nerv, seite):
+        nonlocal akt
+        for a in p.abschnitte:
+            if a.art == art and ((a.nerv.id if a.nerv else "") == (nerv.id if nerv else "")) \
+                    and (a.seite == seite or not seite or not a.seite or a.seite == "beidseits"):
+                if seite and not a.seite:
+                    a.seite = seite
+                akt = a
+                return a
+        a = Abschnitt(art=art, nerv=nerv, seite=seite, seite_aus="diktat" if seite else "")
+        p.abschnitte.append(a)
+        akt = a
+        return a
+
+    for s in _satz_zerlegen(diktat):
+        if _REST.match(s.strip()):
+            p.rest_unauffaellig = True
+            continue
+        mb = _blockade_kopf(s)
+        if mb is not None:
+            nach = s[mb.end():]
+            n = nerv_finden(nach[:80])
+            vom_abschnitt = None
+            if n is None and akt is not None and akt.nerv is not None and akt.art == "nerv":
+                vom_abschnitt = akt              # „Blockade rechts, 2 ml …“ nach dem Diagnostik-Abschnitt des Nervs
+            if vom_abschnitt is not None:
+                n = vom_abschnitt.nerv
+                rest = re.sub(r"^\s*(?:des|der|am)?\s*", "", nach)
+                ms = re.match(r"\s*[,:;]?\s*" + _SEITE_RE.pattern + r"\s*[,:;]?\s*", rest, re.I)
+                seite = seite_norm(ms.group(1)) if ms else vom_abschnitt.seite
+                rest = rest[ms.end():] if ms else rest
+            elif n is not None:
+                n = Nerv(n.id, n.name, n.vorlage, n.start + mb.end(), n.ende + mb.end())
+                rest, seite = _rest_nach_kopf(s, n)
+                if not seite:
+                    seite = seite_finden(s[:n.start])
+            else:
+                rest = re.sub(r"^\s*(?:des|der|am)?\s*", "", nach)
+                ms = re.match(r"\s*" + _SEITE_RE.pattern + r"\s*[,:;]?\s*", rest, re.I)
+                seite = seite_norm(ms.group(1)) if ms else ""
+                rest = rest[ms.end():] if ms else rest
+                if unbekannter_nerv(nach):
+                    p.hinweise.append(NERV_UNKLAR.format(satz=s[:80]))
+            if not seite and akt is not None and n is not None and akt.nerv is not None and akt.nerv.id == n.id:
+                seite = akt.seite
+            a = Abschnitt(art="blockade", nerv=n, seite=seite, seite_aus="diktat" if seite else "")
+            p.abschnitte.append(a)
+            akt = a
+            a.medikamente = (a.medikamente + " " + rest).strip()
+            a.saetze.append(s)
+            continue
+        n = _kopf_nerv(s)
+        if n is not None:
+            rest, seite = _rest_nach_kopf(s, n)
+            if not seite and akt is not None and akt.nerv is not None and akt.nerv.id == n.id and akt.art == "nerv":
+                seite = akt.seite
+            a = finde_oder_neu("nerv", n, seite)
+            if _DIAGNOSE_WORT.search(s[n.start:n.ende]):
+                a.saetze.append(s)               # Diagnose im Kopf („Karpaltunnelsyndrom rechts.“) = Befund-Satz
+                continue
+            if not rest:
+                continue                         # nur „Nervus ulnaris rechts.“ – wählt den Abschnitt
+            if _ist_unauffaellig(rest):
+                a.unauffaellig = True
+                continue
+            # „Nervus ulnaris rechts: im Sulcus verdickt“ → Rest; „Nervus ulnaris rechts im Sulcus verdickt“ → ganzer Satz
+            if re.match(r"\s*(?:(?:rechts|links|re\.|li\.|beidseits|bds\.?)\s*)?[:,;–-]",
+                        s[n.ende:], re.I):
+                a.saetze.append(rest[0].upper() + rest[1:])
+            elif n.start == 0 and n.vorlage != "" and not s.lower().startswith(("plexus", "n.", "nerv")):
+                a.saetze.append(n.name + s[n.ende:])     # „Peronäus links …“ → „N. peroneus links …“
+            else:
+                a.saetze.append(s)
+            continue
+        wort = unbekannter_nerv(kopf(s, 4))
+        if wort and not nerv_finden(kopf(s, 4)):
+            a = Abschnitt(art="unbekannt", roh=s)
+            a.saetze.append(s)
+            p.abschnitte.append(a)
+            p.hinweise.append(NERV_UNKLAR.format(satz=s[:80]))
+            akt = a
+            continue
+        if akt is None:
+            if _nur_fuell(s.rstrip(".")):
+                continue                         # „Hochauflösende Nervensonographie.“
+            a = Abschnitt(art="unbekannt", roh=s)
+            a.saetze.append(s)
+            p.abschnitte.append(a)
+            p.hinweise.append(NERV_UNKLAR.format(satz=s[:80]))
+            akt = a
+            continue
+        if akt.art == "blockade" and not akt.saetze[1:] and re.search(r"\d\s*(?:ml|milliliter|mg)\b|xylo|carbo|volon|"
+                                                                        r"lidocain|ropivacain|triam|dexa", s, re.I):
+            akt.medikamente = (akt.medikamente + " " + s).strip()
+            akt.saetze.append(s)
+            continue
+        if akt.art == "nerv" and _ist_unauffaellig(s):
+            akt.unauffaellig = True
+            continue
+        akt.saetze.append(s)
+    # Seite: CAS, wenn nicht diktiert (nur bei EINER Seite im CAS); sonst Prüfzeile
+    for a in p.abschnitte:
+        if a.art in ("nerv", "blockade") and not a.seite and cas_seite in ("rechts", "links", "beidseits"):
+            a.seite, a.seite_aus = cas_seite, "cas"
+    # beidseits → je Seite ein Abschnitt (Sätze mit nur einer Seite nur dort)
+    neu = []
+    for a in p.abschnitte:
+        if a.art == "nerv" and a.seite == "beidseits":
+            for sd in ("rechts", "links"):
+                b = Abschnitt(art="nerv", nerv=a.nerv, seite=sd, unauffaellig=a.unauffaellig, seite_aus=a.seite_aus)
+                for s in a.saetze:
+                    for teil in _seiten_teile(s):
+                        ts = seite_finden(teil)
+                        if ts in ("", "beidseits", sd):
+                            b.saetze.append(_ohne_seite(teil, sd) if ts == sd else teil)
+                if any(seite_finden(t) == sd and _ist_unauffaellig(_ohne_seite(t, sd)) for s in a.saetze
+                       for t in _seiten_teile(s)):
+                    b.unauffaellig = True
+                    b.saetze = [x for x in b.saetze if not _ist_unauffaellig(x)]
+                neu.append(b)
+        else:
+            neu.append(a)
+    p.abschnitte = neu
+    return p
+
+
+def _seiten_teile(satz):
+    """„Rechts verdickt, links unauffällig.“ → [„Rechts verdickt.“, „Links unauffällig.“] (nur, wenn jede Hälfte eine
+    eigene Seite nennt), sonst [satz]."""
+    teile = re.split(r",\s*(?:und\s+)?|\s+und\s+(?=(?:rechts|links|re\.|li\.)\b)|;\s*", satz)
+    if len(teile) > 1 and sum(1 for t in teile if seite_finden(t) in ("rechts", "links")) >= 2:
+        out = []
+        for t in teile:
+            t = t.strip().rstrip(".")
+            if t:
+                out.append(t[0].upper() + t[1:] + ".")
+        return out
+    return [satz]
+
+
+def _ohne_seite(teil, sd):
+    t = re.sub(r"^\s*(?:auf\s+der\s+)?(?:rechts|links|re\.|li\.)\s*[:,]?\s*", "", teil, flags=re.I).strip()
+    return (t[0].upper() + t[1:]) if t else teil
+
+
+# ───────────────────────────── CAS ─────────────────────────────
+def nerv_leistung(l):
+    v = (getattr(l, "vorlage", None) if not isinstance(l, dict) else l.get("vorlage")) or ""
+    return v in ALLGEMEIN_VORLAGEN or v == BLOCKADE or v in {x[2] for x in NERVEN}
+
+
+def leer_beim_oeffnen(l):
+    """Allgemeine Nervensono-Leistung (usnerv/hnus/usnervkoch) → beim Öffnen kein Text."""
+    if not AN:
+        return False
+    v = (getattr(l, "vorlage", None) if not isinstance(l, dict) else l.get("vorlage")) or ""
+    return v in ALLGEMEIN_VORLAGEN
+
+
+def aktiv(cas):
+    """Nerven-Weg: CAS-Auftrag, dessen Untersuchungen alle Nervensono/Blockade sind (mindestens eine)."""
+    if not AN or cas is None:
+        return False
+    alle = [l for l in getattr(cas, "alle", []) or [] if getattr(l, "vorlage", None)]
+    return bool(alle) and all(nerv_leistung(l) for l in alle)
+
+
+def diktat_ist_nerv(diktat):
+    """Ohne CAS: Diktat beginnt mit einem Nerv/einer Blockade und hat ≥ 2 Abschnitte oder eine Blockade (ein einzelner
+    Nerv ohne CAS bleibt beim bisherigen Weg)."""
+    if not AN:
+        return False
+    s = _satz_zerlegen(diktat)
+    if not s:
+        return False
+    erster = s[0]
+    if _kopf_nerv(erster) is None and _blockade_kopf(erster) is None:
+        return False
+    p = planen(diktat)
+    return len([a for a in p.abschnitte if a.art != "unbekannt"]) >= 2 or any(a.art == "blockade" for a in p.abschnitte)
+
+
+# ───────────────────────────── Abschnitt-Texte ─────────────────────────────
+def _vorlage_body(templates, key):
+    t = (templates or {}).get(key) or {}
+    body = t.get("body") or ""
+    zeilen = body.split("\n")
+    if zeilen and zeilen[0].strip() == (t.get("display_name") or "").strip().rstrip(":"):
+        zeilen = zeilen[1:]
+    return "\n".join(zeilen).strip()
+
+
+def titel(a, templates):
+    sd = (" " + a.seite) if a.seite else ""
+    if a.art == "blockade":
+        return BLOCKADE_TITEL + (f" des {a.nerv.name}" if a.nerv else "") + sd
+    if a.art == "unbekannt":
+        return "Hochauflösende Nervensonographie"
+    if a.nerv.vorlage:
+        dn = ((templates or {}).get(a.nerv.vorlage) or {}).get("display_name") or ""
+        dn = dn.strip().rstrip(":")
+        return (dn or f"Hochauflösende Sonographie des {a.nerv.name}") + sd
+    return f"Hochauflösende Sonographie des {a.nerv.name}" + sd
+
+
+def _name_ergebnis(a):
+    return a.nerv.name if a.nerv else "Nerv"
+
+
+# Diagnose → Beschreibung (Vorlagen-Wortlaut verneint; der diktierte Satz kommt an die Stelle des ersten Normalsatzes)
+# (Diagnose-Muster, Nerv-Id, Normalsätze der Vorlage, die ihr widersprechen)
+DIAGNOSEN = [
+    (r"karpal\s?tunnel|carpal\s?tunnel|\bkts\b|\bcts\b(?![\s-]*release)", "medianus",
+     [r"Unauffällige Darstellung des Karpaltunnels\.", r"Der Nervus medianus wird nicht durch das Ligamentum carpi "
+      r"transversum eingeengt\.", r"Die Querschnittsfläche \(CSA\) des N\. medianus an seiner dicksten Stelle[^.]*?"
+      r"(?:\([^)]*\))?\."],
+     "Der Nervus medianus wird durch das Ligamentum carpi transversum eingeengt."),
+    (r"pronator[\s-]*teres", "medianus",
+     [r"Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres[^.]*\."], ""),
+    (r"sulcus[\s-]+(?:nervi[\s-]+)?ulnaris[\s-]*syndrom|kubital\s?tunnel|cubital\s?tunnel|\bsus\b|"
+     r"(?:im|am)\s+sulcus|sulcus\s+(?:nervi\s+)?ulnaris", "ulnaris",
+     [r"Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris[^.]*?(?:\([^)]*\))?\.",
+      r"Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament[^.]*?(?:\([^)]*\))?\.",
+      r"Die Osborne Faszie/das Retinaculum unauffällig\."], ""),
+    (r"luxation|subluxation|schnapp", "ulnaris",
+     [r"Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion\."], ""),
+    (r"guyon", "ulnaris",
+     [r"In der Loge de Guyon unauffällige Darstellung des Nervs[^.]*?(?:\([^)]*\))?\.",
+      r"Kein Nachweis einer sekundären Affektion des Nervs\."], ""),
+    (r"supinator|frohse", "radialis",
+     [r"Kein Nachweis einer höhergradigen Auftreibung des Nervs an der Frohse-Arkade\.",
+      r"Beim Verlauf durch den M\. supinator keine Auffälligkeiten\."], ""),
+    (r"wartenberg|r(?:amus|\.)\s*superficialis", "radialis",
+     [r"Der Ramus superficialis lässt sich bis nach distal verfolgen\. Dieser zeigt über seinen gesamten Verlauf keine "
+      r"Auffälligkeiten\.", r"Kein Nachweis eines Wartenberg-Syndroms\."], ""),
+    (r"sulcus\s+(?:n(?:ervi|\.)\s+)?radialis|oberarm", "radialis",
+     [r"Am gesamten Oberarm regelrechtes Kaliber des N\. radialis[^.]*?(?:\([^)]*\))?\."], ""),
+    (r"tarsal\s?tunnel", "tibialis",
+     [r"Am posterioren Tarsaltunnel stellt sich der N\. tibialis regelrecht dar\.", r"Der Nerv misst hier [^.]*?"
+      r"(?:\([^)]*\))? und ist demzufolge normbreit\.", r"Kein Nachweis einer sekundären Nervenaffektion\."], ""),
+    (r"fibula(?:kopf|köpfchen)?|collum\s+fibulae|fibulaköpfchen|fibulahals", "peroneus",
+     [r"Der Nervus peroneus zeigt einen unauffälligen Verlauf vom Abgang aus dem N\. ischiadicus bis distal des Collum "
+      r"fibulae[^.]*?(?:\([^)]*\))?\."], ""),
+    (r"piriformis", "ischiadicus",
+     [r"Der N\. ischiadicus zeigt am Foramen infrapiriforme ein seitensymmetrisches Kaliber\.",
+      r"Kein Nachweis einer Muskelhypertrophie\."], ""),
+    (r"meralgi|asis|spina\s+iliaca", "cfl",
+     [r"Kein Nachweis eines Nerven-Knochenkontaktes\.", r"Der Nerv zeigt auf Höhe der ASIS ein seitensymmetrisches "
+      r"Kaliber und ist nicht verdickt\."], ""),
+    (r"atroph|denervation|faszikulation", "*",
+     [r"Die (?:Thenar|Hypothenar)muskulatur[^.]*?(?:ohne Nachweis einer Echogenitätssteigerung|seitensymmetrisch)[^.]*\.",
+      r"Die [^.]*?muskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung[^.]*\.",
+      r"Der M\. [^.]*?seitensymmetrisch[^.]*Atrophie\."], ""),
+    (r"neurom", "*", [r"Kein Nachweis eines Neuroms[^.]*\."], ""),
+]
+_PATHO_NERV = re.compile(r"verdick|auftreib|aufgetrieben|schwell|kompression|komprimiert|eingeengt|einengung|engpass|"
+                         r"neurom|ödem|vergrößer|erhöht|hypoechogen|hyperäm|läsion|neuritis|irritation|luxation|instabil|"
+                         r"kaliberschwank|kalibersprung|neuropath|syndrom|atroph|denervation|faszikulation|narbe|"
+                         r"verwachs|verlagert|schnapp|zyste|ganglion|raumforder|tumor|schwannom|sanduhr|meralgi|"
+                         r"status post|zustand nach|release|tinel|pathologisch|auffällig", re.I)
+_VERNEINT = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,40}$", re.I)
+
+
+def patho(satz):
+    """Diktierter Satz ist ein Befund fürs Ergebnis (Nerven-Pathologie oder Diagnose, nicht verneint)."""
+    s = (satz or "").replace("unauffällig", "").replace("Unauffällig", "")
+    for m in _PATHO_NERV.finditer(s):
+        if not _VERNEINT.search(s[:m.start()]):
+            return True
+    try:
+        import normalgeruest as ng   # noqa: PLC0415
+        return ng.ergebnisrelevant(satz)
+    except Exception:                 # noqa: BLE001
+        return False
+
+
+def _diagnose_einsetzen(body, nerv_id, saetze):
+    """Diagnose → Beschreibung: widersprechende Normalsätze der Vorlage weg, der diktierte Satz an die Stelle des ersten
+    (ein reiner Diagnose-Satz bekommt davor den verneinten Vorlagen-Satz, z. B. KTS). → (body, eingesetzte Sätze)."""
+    rest = list(saetze)
+    eingesetzt = []
+    for muster, nid, normal, beschreibung in DIAGNOSEN:
+        if nid not in ("*", nerv_id):
+            continue
+        treffer = [s for s in rest if re.search(muster, s, re.I) and patho(s)]
+        if not treffer:
+            continue
+        stellen = []
+        for n in normal:
+            m = re.search(n, body)
+            if m:
+                stellen.append((m.start(), m.end()))
+        if not stellen:
+            continue
+        stellen.sort()
+        neu_text = " ".join(treffer)
+        if beschreibung and not any(re.search(r"ligamentum carpi|eingeengt|komprim|kompression", s, re.I)
+                                    for s in treffer):
+            neu_text = beschreibung + " " + neu_text
+        out, pos = [], 0
+        for k, (a, e) in enumerate(stellen):
+            out.append(body[pos:a])
+            if k == 0:
+                out.append(neu_text)
+            pos = e
+        out.append(body[pos:])
+        body = re.sub(r"[ \t]{2,}", " ", "".join(out))
+        body = re.sub(r" +\n", "\n", body)
+        eingesetzt += treffer
+        rest = [s for s in rest if s not in treffer]
+    return body, eingesetzt
+
+
+def _blockade_medikamente(text):
+    """„2 ml Xylonest 1 %, 1 ml Carbostezin und 1 ml Volum A“ → ["2 ml Xylonest (1%)", "1 ml Carbostesin (0,5%)",
+    "1 ml Volon A"] – nur Diktiertes, STT-Schreibweisen korrigiert (Regel 3ae)."""
+    t = " " + (text or "") + " "
+    t = re.sub(r"carbo\s?st(?:e|ä)(?:z|s)in", "Carbostesin", t, flags=re.I)
+    t = re.sub(r"xylo\s?n(?:e|ä)st", "Xylonest", t, flags=re.I)
+    t = re.sub(r"volum\s*a\b|volon\s*a\b", "Volon A", t, flags=re.I)
+    t = re.sub(r"milliliter", "ml", t, flags=re.I)
+    t = re.sub(r"(\d)\s*,\s*(\d)", r"\1,\2", t)
+    out = []
+    zahl = r"(\d+(?:[.,]\d+)?|ein(?:en)?|zwei|drei|vier|fünf|einem|halben)"
+    for name, zusatz in (("Xylonest", " (1%)"), ("Carbostesin", " (0,5%)")):
+        m = re.search(zahl + r"\s*ml\s+(?:\w+\s+)?" + name + r"(?:\s*\(?\d+(?:[.,]\d+)?\s*%\)?|\s+(?:ein|1|0,5|null\s+komma\s+fünf)\s*prozent)?",
+                      t, re.I)
+        m2 = None if m else re.search(name + r"(?:\s*\(?\d+(?:[.,]\d+)?\s*%\)?)?\s*(?:,\s*)?" + zahl + r"\s*ml", t, re.I)
+        if m or m2:
+            menge = (m or m2).group(1)
+            out.append((t.find((m or m2).group(0)), f"{_zahl(menge)} ml {name}{zusatz}"))
+            t = t.replace((m or m2).group(0), " " * len((m or m2).group(0)), 1)
+        elif re.search(name, t, re.I):
+            out.append((t.lower().find(name.lower()), f"[X] ml {name}{zusatz}"))
+            t = re.sub(name + r"(?:\s*\(?\d+(?:[.,]\d+)?\s*%\)?)?", " ", t, count=1, flags=re.I)
+    # weitere Medikamente (Kortison u. ä.) wörtlich mit Menge
+    for m in re.finditer(r"(\d+(?:[.,]\d+)?\s*(?:ml|mg))\s+([A-ZÄÖÜa-zäöü][\wäöüß-]*(?:\s+(?:A|\d+\s*mg))?)", t):
+        if m.group(2).lower() in ("xylonest", "carbostesin", "und", "sowie", "mit"):
+            continue
+        out.append((m.start(), f"{m.group(1)} {m.group(2)[0].upper() + m.group(2)[1:]}"))
+    out.sort()
+    return [x for _p, x in out]
+
+
+def _zahl(w):
+    return {"ein": "1", "einen": "1", "einem": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf": "5",
+            "halben": "0,5"}.get(str(w).lower(), str(w).replace(".", ","))
+
+
+def _blockade_text(a, templates, geruest_body=""):
+    body = geruest_body or _vorlage_body(templates, BLOCKADE)
+    med = _blockade_medikamente(a.medikamente)
+    hinweise = []
+    if med:
+        body = re.sub(r"Injektion mit [^.]*?(?:\(0,5%\)|\(1%\))(?=\.)", "Injektion mit " + "/".join(med), body, count=1)
+        if any(x.startswith("[X]") for x in med):
+            hinweise.append(MENGE_FEHLT.format(titel=titel(a, templates)))
+    else:
+        hinweise.append(MENGE_FEHLT.format(titel=titel(a, templates)))
+    zusatz = [s for s in a.saetze[1:] if not re.search(r"\d\s*(?:ml|mg)\b", s, re.I)]
+    if zusatz:
+        body = body.rstrip() + " " + " ".join(zusatz)
+    erg = BLOCKADE_ERGEBNIS.format(des=f" des {a.nerv.name}" if a.nerv else "",
+                                   seite=(" " + a.seite) if a.seite else "",
+                                   mit=(" mit " + " und ".join(x for x in med if not x.startswith("[X]")))
+                                   if any(not x.startswith("[X]") for x in med) else "")
+    return body, erg, hinweise
+
+
+# ───────────────────────────── Befund bauen ─────────────────────────────
+@dataclass
+class Stand:
+    intern: str = ""                       # je Abschnitt Titel/Befund/Ergebnis (wie normalgeruest intern)
+    hinweise: List[str] = field(default_factory=list)
+    diktiert: List[str] = field(default_factory=list)
+    plan: Optional[Plan] = None
+
+
+def _geruest_teile(intern):
+    import normalgeruest as ng   # noqa: PLC0415
+    return [(t["titel"], "\n".join(t["zeilen"]).strip()) for t in ng._abschnitte(intern or "")]
+
+
+def _abschnitt_intern(a, templates, sentinel=True, live=None):
+    """Ein Nerv-Abschnitt: Titel + Normaltext + diktierte Sätze (Diagnose → Beschreibung, sonst live_stand: widersprechende
+    Normalsätze ersetzen, sonst ans Ende) + Ergebnis (Sentinel, wenn noch keiner). → (intern, diktierte Sätze)."""
+    import befund_regeln as br   # noqa: PLC0415
+    import normalgeruest as ng   # noqa: PLC0415
+    t = titel(a, templates)
+    key = a.nerv.vorlage if (a.nerv and a.nerv.vorlage) else ALLGEMEIN
+    body = br.csa_bereinigen(_vorlage_body(templates, key))
+    body, eingesetzt = _diagnose_einsetzen(body, a.nerv.id if a.nerv else "", a.saetze)
+    rest = [s for s in a.saetze if s not in eingesetzt]
+    intern = f"## {t}\n\n## Befund\n{body}\n\n## Ergebnis\n{_SENTINEL}"
+    erg_punkte = [s for s in eingesetzt if patho(s)]
+    if rest:
+        lv = ng.live_stand(intern, " ".join(s if s.rstrip().endswith((".", "!", "?")) else s + "." for s in rest),
+                           templates, None, (), alle_punkte=True)
+        intern = lv.intern or intern
+    # Ergebnis: Diagnose-Sätze zuerst (live_stand nahm die übrigen pathologischen Sätze schon auf)
+    if erg_punkte:
+        erg_punkte = [_erg_ohne_csa(x) for x in erg_punkte]
+        zeilen = intern.split("\n")
+        k = next(i for i, z in enumerate(zeilen) if z.strip() == "## Ergebnis")
+        vorhanden = [z for z in zeilen[k + 1:] if z.strip() and z.strip() != _SENTINEL]
+        zeilen[k + 1:] = [p if p.rstrip().endswith(".") else p + "." for p in erg_punkte] + vorhanden
+        intern = "\n".join(zeilen)
+    return intern, list(a.saetze)
+
+
+def _erg_ohne_csa(satz):
+    """Ergebnis = Diagnose, kein Messwert (Regel 3ac): „…, CSA 12 mm²“ / „mit einer Querschnittsfläche von 12 mm²“ raus."""
+    t = re.sub(r",?\s*(?:mit\s+(?:einer\s+)?)?(?:Querschnittsfläche|CSA)[^.,;\n]*?\d+(?:[.,]\d+)?\s*(?:mm²|mm2|"
+               r"quadratmillimeter)(?:\s*\([^()]*\))?", "", satz or "", flags=re.I).strip()
+    return t if t.endswith(".") else t + "."
+
+
+def _mit_seite(z, seite):
+    """Ergebnis-Punkt ohne Seite im Abschnitt einer Seite → Seite ans Ende („Karpaltunnelsyndrom.“ → „… rechts.“)."""
+    t = z.strip()
+    if seite_finden(t) or not t:
+        return z
+    return t.rstrip(". ") + " " + seite + "."
+
+
+def _ergebnis_fertig(intern_teil, a, rest_unauffaellig, hinweise, templates):
+    """Sentinel weg: kein diktierter Befund → „Unauffälliger Befund am N. …“ (nur wenn diktiert) bzw. kein Ergebnis +
+    Prüfzeile."""
+    if "## Ergebnis" in intern_teil:
+        kopf_t, erg_t = intern_teil.split("## Ergebnis", 1)
+        erg_t = "\n".join(_erg_ohne_csa(z) if z.strip() and z.strip() != _SENTINEL else z for z in erg_t.split("\n"))
+        intern_teil = kopf_t + "## Ergebnis" + erg_t
+    if a.seite in ("rechts", "links") and "## Ergebnis" in intern_teil:
+        kopf_t, erg_t = intern_teil.split("## Ergebnis", 1)
+        erg_t = "\n".join(_mit_seite(z, a.seite) if z.strip() and z.strip() != _SENTINEL else z
+                          for z in erg_t.split("\n"))
+        intern_teil = kopf_t + "## Ergebnis" + erg_t
+    if _SENTINEL not in intern_teil:
+        return intern_teil
+    if a.unauffaellig or rest_unauffaellig:
+        satz = UNAUFFAELLIG.format(name=_name_ergebnis(a), seite=(" " + a.seite) if a.seite else "")
+        return intern_teil.replace(_SENTINEL, satz)
+    hinweise.append(ERGEBNIS_FEHLT.format(titel=titel(a, templates)))
+    out = re.sub(r"\n*## Ergebnis\n" + re.escape(_SENTINEL) + r"[^\n]*", "", intern_teil)
+    return out.replace(_SENTINEL, "").rstrip()
+
+
+def stand(intern, diktat, templates, cas=None):
+    """Nur-Befund/klassischer Weg ohne KI: Gerüst intern (leer bzw. Blockade-Gerüst) + Diktat → Stand (intern, Prüfzeilen).
+    Abschnitte in Diktat-Reihenfolge; ein nicht diktierter Gerüst-Abschnitt (Blockade-Gerüst ohne Blockade-Diktat) bleibt
+    am Schluss stehen."""
+    g_teile = _geruest_teile(intern)
+    p = planen(diktat, cas, g_teile)
+    st = Stand(plan=p, hinweise=list(p.hinweise))
+    teile = []
+    blockade_diktiert = any(a.art == "blockade" for a in p.abschnitte)
+    for a in p.abschnitte:
+        if a.art == "unbekannt":
+            teile.append(f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(a.saetze))
+            st.diktiert += a.saetze
+            continue
+        if a.art == "blockade":
+            g_body = ""
+            for gt, gx in g_teile:
+                if gt.lower().startswith("ultraschall-gezielte blockade") and "## Befund" in gx:
+                    g_body = gx.split("## Befund", 1)[1].split("## Ergebnis")[0].strip()
+                    g_body = re.sub(r"…(?= ml)", "[X]", g_body)
+                    break
+            body, erg, h = _blockade_text(a, templates, g_body)
+            st.hinweise += h
+            teile.append(f"## {titel(a, templates)}\n\n## Befund\n{body}\n\n## Ergebnis\n{erg}")
+            st.diktiert += [s for s in a.saetze[1:] if not re.search(r"\d\s*(?:ml|mg)\b", s, re.I)]
+            if not a.seite:
+                st.hinweise.append(SEITE_UNKLAR.format(titel=titel(a, templates)))
+            if a.nerv is None and not any(NERV_UNKLAR[:18] in h for h in st.hinweise):
+                st.hinweise.append(NERV_UNKLAR.format(satz=(a.saetze[0] if a.saetze else "Blockade")[:80]))
+            continue
+        teil, dikt = _abschnitt_intern(a, templates)
+        teil = _ergebnis_fertig(teil, a, p.rest_unauffaellig, st.hinweise, templates)
+        teile.append(teil)
+        st.diktiert += dikt
+        if not a.seite and a.nerv is not None and a.nerv.id not in ("plexus_cervicalis", "pudendus", "iliohypogastricus"):
+            st.hinweise.append(SEITE_UNKLAR.format(titel=titel(a, templates)))
+    # Gerüst-Abschnitte, die nicht diktiert wurden (Blockade-Gerüst ohne Blockade-Diktat), bleiben am Schluss
+    for gt, gx in g_teile:
+        if gt.lower().startswith("ultraschall-gezielte blockade") and blockade_diktiert:
+            continue
+        if any(titel(a, templates) == gt for a in p.abschnitte):
+            continue
+        teile.append(geruest_anpassen(gx, cas))
+    st.intern = "\n\n\n".join(x.strip() for x in teile if x.strip()).strip()
+    st.hinweise = list(dict.fromkeys(st.hinweise))
+    return st
+
+
+def geruest_anpassen(intern, cas=None):
+    """Blockade-Gerüst (usnervbl beim Öffnen bzw. nicht diktiert): Ergebnis nie „Unauffälliger Befund.“, sondern
+    „Ultraschall-gezielte Blockade <Seite laut CAS> durchgeführt.“ (Regel 3ae; Georgs Foto 16.12.)."""
+    if not AN or "## Ergebnis" not in (intern or ""):
+        return intern
+    seite = next((l.seite for l in getattr(cas, "alle", []) or []
+                  if getattr(l, "vorlage", None) == BLOCKADE and getattr(l, "seite", None)), "") if cas is not None else ""
+    out = []
+    for t_titel, t_text in _geruest_teile(intern):
+        if t_titel.lower().startswith(BLOCKADE_TITEL.lower()) and "## Ergebnis" in t_text:
+            kopf_t, erg_t = t_text.split("## Ergebnis", 1)
+            if re.fullmatch(r"\s*(?:unauffälliger befund|regelrechte darstellung)\.?\s*", erg_t, re.I):
+                sd = "" if re.search(r"\b(?:rechts|links|beidseits)\s*$", t_titel) else seite
+                t_text = kopf_t + "## Ergebnis\n" + BLOCKADE_ERGEBNIS.format(
+                    des="", seite=(" " + sd) if sd else "", mit="")
+        out.append(t_text)
+    return "\n\n\n".join(x.strip() for x in out).strip()
+
+
+def live(intern, diktat, templates, cas=None):
+    """normalgeruest.Live für den Nur-Befund-Weg (intern, Anzeige, Prüfzeilen)."""
+    import normalgeruest as ng   # noqa: PLC0415
+    s = stand(intern, diktat, templates, cas)
+    text = ng.ergebnis_b(s.intern)
+    diktiert = []
+    for x in s.diktiert:
+        i = text.find(x)
+        if i >= 0:
+            diktiert.append((i, i + len(x)))
+    return ng.Live(text=text, diktiert=diktiert, grau=[], hinweise=list(s.hinweise), befehl="", intern=s.intern)
+
+
+# ───────────────────────────── klassischer Weg (pipeline.py: KI je Nerv) ─────────────────────────────
+def segment_text(a):
+    """Diktat-Text eines Nerv-Abschnitts für die KI (nur die Sätze dieses Nervs; Nerv + Seite vorn, wenn kein Satz sie
+    nennt – damit die KI weiß, welcher Nerv/welche Seite gemeint ist)."""
+    saetze = [x if x.rstrip().endswith((".", "!", "?")) else x + "." for x in a.saetze]
+    if a.unauffaellig:
+        saetze.append("Unauffällig.")
+    text = " ".join(saetze).strip()
+    name = a.nerv.name if a.nerv else ""
+    if name and (not a.nerv or not nerv_finden(text) or (a.seite and seite_finden(text) != a.seite)):
+        text = f"{name}{(' ' + a.seite) if a.seite else ''}: {text}".strip()
+    return text
+
+
+def teil_angleichen(teil, a, rest_unauffaellig, templates):
+    """KI-Teil eines Nerv-Abschnitts → Titel laut Plan, Ergebnis nur aus dem Diktat (wie stand()). → (teil, hinweise)."""
+    import befund_regeln as br   # noqa: PLC0415
+    hinweise = []
+    t = titel(a, templates)
+    zeilen = (teil or "").strip().split("\n")
+    if zeilen and zeilen[0].startswith("## ") and zeilen[0][3:].strip().lower() not in ("befund", "ergebnis"):
+        zeilen[0] = "## " + t
+    else:
+        zeilen = ["## " + t, ""] + zeilen
+    teil = "\n".join(zeilen)
+    kopf_t, _sep, erg_t = teil.partition("## Ergebnis")
+    punkte = [z.strip() for z in erg_t.split("\n") if z.strip()]
+    punkte = [re.sub(r"^\d+\.\s*", "", p) for p in punkte]
+    befund = any(patho(x) for x in a.saetze)
+    if befund:
+        punkte = [_erg_ohne_csa(p) for p in punkte
+                  if not re.fullmatch(r"(?:unauffälliger befund|regelrechte darstellung)\.?", p.strip(), re.I)
+                  and not (p.lower().startswith("unauffälliger befund am") and a.nerv and a.nerv.name.lower() in p.lower())]
+        if not punkte:            # KI ließ nur „Unauffälliger Befund.“ stehen → die diktierten Befund-Sätze
+            punkte = [_erg_ohne_csa(x) for x in a.saetze if patho(x)]
+        if a.seite in ("rechts", "links"):
+            punkte = [_mit_seite(p, a.seite) for p in punkte]
+    elif a.unauffaellig or rest_unauffaellig:
+        punkte = [UNAUFFAELLIG.format(name=_name_ergebnis(a), seite=(" " + a.seite) if a.seite else "")]
+    else:
+        punkte = []
+        hinweise.append(ERGEBNIS_FEHLT.format(titel=t))
+    teil = kopf_t.rstrip() + ("\n\n## Ergebnis\n" + "\n".join(punkte) if punkte else "")
+    teil = br.ergebnis_nummerieren(teil) if len(punkte) > 1 else teil
+    if not a.seite and a.nerv is not None and a.nerv.id not in ("plexus_cervicalis", "pudendus", "iliohypogastricus"):
+        hinweise.append(SEITE_UNKLAR.format(titel=t))
+    return teil.strip(), hinweise
+
+
+def blockade_teil(a, templates):
+    """Blockade-Abschnitt ohne KI (Standardtext, nur diktierte Medikamente, Ergebnis Regel 3ae). → (teil, hinweise)."""
+    body, erg, h = _blockade_text(a, templates)
+    if not a.seite:
+        h.append(SEITE_UNKLAR.format(titel=titel(a, templates)))
+    if a.nerv is None:
+        h.append(NERV_UNKLAR.format(satz=(a.saetze[0] if a.saetze else "Blockade")[:80]))
+    return f"## {titel(a, templates)}\n\n## Befund\n{body}\n\n## Ergebnis\n{erg}", h
+
+
+def unbekannt_teil(a, templates):
+    return f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(a.saetze)

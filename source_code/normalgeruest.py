@@ -31,6 +31,7 @@ import befund_regeln as br
 import befundfeld as bf
 import nachbefund as nbf
 import cas_vorlagen as cv
+import nervensono as ns
 
 # ───────────────────────────── Schalter / Ausnahmen ─────────────────────────────
 AN = True                       # Phase 1 scharf (Georg 11.12.2026); config.ini GERUEST = aus schaltet die Anzeige ab
@@ -456,6 +457,10 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
         k2.cas = cas_ohne(k2.cas, weg)
     v = kp.vorschlag(roh, templates, senf=None, ctx=k2, ibl_bausteine=ibl_bausteine, funktion_ein=False)
     if not v.text.strip():
+        if ns.aktiv(cas):
+            # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono öffnet GANZ leer (kein Titel, kein Normaltext,
+            # kein Ergebnis) – trotzdem ein Gerüst (leer), damit Nur-Befund/Live wie gewohnt laufen
+            return Geruest(text="", intern="", hinweise=[], titel=[], leistungen=unters, ibl=v.ibl)
         return None
     text, pruef = kp._pruef_heraus(v.text)
     hinweise = [re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", z).strip() for _t, _v, z in pruef]
@@ -464,6 +469,8 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=()):
     nh = nbf_hinweise(cas) or nbf_hinweise(ctx.cas if ctx is not None else None)   # kaiscribe-nachbefund-n1
     hinweise = nh + [h for h in hinweise if h not in nh]
     intern = text.strip()
+    if ns.aktiv(cas):             # kaiscribe-nervensono-n1: Blockade-Gerüst nie mit „Unauffälliger Befund.“
+        intern = ns.geruest_anpassen(intern, cas)
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
     text_b = ergebnis_b(intern)
     if text_b == intern and len(unters) == 1:

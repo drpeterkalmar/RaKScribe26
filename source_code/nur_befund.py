@@ -36,6 +36,10 @@ try:                                   # Satz-Bibliothek (wortlaut-auto-uebernah
     import satz_bibliothek as sb
 except ImportError:                    # pragma: no cover
     sb = None
+try:                                   # Nervensono (kaiscribe-nervensono-n1)
+    import nervensono as ns
+except ImportError:                    # pragma: no cover
+    ns = None
 try:                                   # Diagnose → Beschreibung (kaiscribe-diagnose-beschreibung-n1)
     import beschreibung as bs
 except ImportError:                    # pragma: no cover
@@ -1461,7 +1465,12 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         return s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "."
     diktat = " ".join(((s.kopf + ": ") if s.kopf else "") + _mit_punkt(s) for s in D)
     lv = None
-    if diktat.strip():
+    if diktat.strip() and ns is not None and (ns.aktiv(cas) or (not (intern or "").strip() and ns.diktat_ist_nerv(diktat))):
+        # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono – je diktiertem Nerv ein eigener Abschnitt (Titel +
+        # Normaltext der Einzel-Vorlage), Blockade eigener Abschnitt, Ergebnis nur aus dem Diktat
+        lv = ns.live(intern, diktat, templates, cas)
+        neu = lv.intern
+    elif diktat.strip():
         lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True)
         neu = normalsatz_ersetzen(lv.intern or intern, [s.text if s.text.rstrip().endswith((".", "!", "?"))
                                                         else s.text.rstrip() + "." for s in D])

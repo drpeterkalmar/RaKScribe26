@@ -2680,7 +2680,8 @@ _NERV_NAME = re.compile(r"(?:(?<![a-zäöüß])n\.|nervus|nerv)\s*(medianus|ulna
                         r"femoralis|suralis|pudendus|saphenus|obturatorius|axillaris|musculocutaneus|suprascapularis|"
                         r"iliohypogastricus|ilioinguinalis|cutaneus femoris lateralis|femoralis cutaneus lateralis)", re.I)
 _NERV_PATHO = re.compile(r"verdick|auftreib|aufgetrieben|schwell|kompression|engpass|neurom|ödem|vergrößer|erhöht|hypoechogen|"
-                         r"hyperäm|läsion|neuritis|irritation|luxation|instabil|einengung|kaliberschwank|neuropath|kompressions")
+                         r"hyperäm|läsion|neuritis|irritation|luxation|instabil|einengung|kaliberschwank|neuropath|kompressions|"
+                         r"syndrom|eingeengt|komprimiert")
 _BS_GROSS = re.compile(r"Beckenschiefstand von (\d+) mm(?:,\s*(rechts|links) tiefer(?:stehend)?)?")
 _HIPPO_SATZ = re.compile(r"^(?:Geringer Beckenschiefstand|Beckenschiefstand von|Kein Beckenschiefstand|Beinlängendifferenz von|"
                          r"Keine Beinlängendifferenz)")
@@ -3111,8 +3112,9 @@ def georg_2311(report, diktat="", templates=None):
             sortiert = sorted((punkte[k] for k in slots), key=rang)
             for k, p in zip(slots, sortiert):
                 punkte[k] = p
-        # 53b Nerv unauffällig
-        if _NERV_TITEL.search(titel):
+        # 53b Nerv unauffällig – kaiscribe-nervensono-n1 (Georg 17.12.2026): nie bei einer Blockade (Ergebnis = „Ultraschall-
+        # gezielte Blockade … durchgeführt.“, Georgs Foto 16.12.) und nie ohne Ergebnis (unauffällig nur, wenn diktiert)
+        if _NERV_TITEL.search(titel) and "blockade" not in titel.lower() and punkte:
             mn = _NERV_NAME.search(titel) or _NERV_NAME.search(bef)
             if mn:
                 name = mn.group(1).lower()
