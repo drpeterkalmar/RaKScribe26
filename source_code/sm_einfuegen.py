@@ -118,6 +118,14 @@ Senf als Befund übernimmt): vierter Beleg-Weg, nur wenn der Text ohne KaiScribe
 Senf-/IB-Lab-Zeilen der Sitzung (keine Titel/Floskeln/Abgleich-Bausteine) zu ≥ FOLGE_EIGEN_ANTEIL wörtlich im neuen Fenster
 (zusammen ≥ FOLGE_MIN_ZEICHEN), oder ≥ 1 davon + ganzer Text ≥ FOLGE_GANZ_ANTEIL in Reihenfolge. Diagnose zusätzlich „eigene
 Zeilen alt N / davon in neu M“.
+sm-diktatnummer-unklar-n5 (#699, Live 17.12.: kp 8× „unklar“, alle das LETZTE Fenster desselben Diktats – die .srd der
+Vorgänger-Nummer entstand in der Sekunde, in der das Fenster zuging): (A) der eigene-Zeilen-Weg gilt auch, wenn der Arzt dazu
+diktiert hat; (B) „Rahmen weg, Text sonst gleich“ (Text ohne Rahmenzeilen ≥ 200 Zeichen und ≥ 95 % in Reihenfolge, der
+Rahmen-Inhalt = Senf dieses Patienten ebenso); (C) .srd beim Schließen: ein „unklar“-Fenster mit Kandidat (gleicher Prozess, kein
+Startprozess) schreibt seine Zeile erst beim Zugehen; entsteht bzw. ändert sich dann binnen SRD_FRIST_S die .srd der
+Kandidat-Nummer in M:\\Diktate (verglichen mit der Lesung, als das Fenster offen war), heißt es „Fenster ohne Nummer war das
+letzte Fenster von <Nr> (.srd beim Schließen)“ statt „unklar“ (frühere Fenster derselben Kette: „war ein früheres Fenster“).
+Nie einfügen auf Grund der .srd; offener Senf bleibt im Merker und kommt beim nächsten Öffnen. M: nicht lesbar → wie bisher.
 birads-vorbelegen-sm-n1 (Peter 17.12.2026: „ACR und BI-RADS aus dem Mammabefund ins CAS-BI-RADS-Fenster – spart gute
 28.000 Mausklicks im Jahr“): Nach SpeechMagic öffnet CAS das BI-RADS-Fenster („Mammo First“) direkt nach dem Diktat; die .srd
 entsteht erst, wenn die Kette zugeht (Median 9 min NACH dem Ok). Den Text kennt in dem Moment nur das SpeechMagic-Fenster –
@@ -129,7 +137,8 @@ die LOKALE Quellbetrieb-Kopie der Brücke – nur dort liegt bruecke.ini; die X:
 Nie blockierend (eigener Thread), jeder Fehler nur ins Log. Kein Text ins Log.
 Tests: tests/offline/test_sm_einfuegen.py (Teil 5: sm-waechter-nicht-eingefuegt-n1), test_senf_je_untersuchung.py,
 test_sm_waechter_haenger.py (Teil 6: Frist, Herzschlag, Übergabe), test_sm_nummer_nachtrag.py (#699),
-test_sm_fortsetzung.py (sm-diktatnummer-unklar-n2), test_sm_fortsetzung_n3.py, test_sm_fortsetzung_n4.py
+test_sm_fortsetzung.py (sm-diktatnummer-unklar-n2), test_sm_fortsetzung_n3.py, test_sm_fortsetzung_n4.py,
+test_sm_fortsetzung_n5.py
 """
 import bisect
 import json
@@ -223,7 +232,25 @@ FOLGE_ANTEIL = 0.9          # Anteil der Wörter (ohne KaiScribe-Zeilen) von alt
 # bearbeitet und weiter diktiert). Prozess, Kürzel, Startprozess-Sperre, FOLGE_S und zwei Lesungen bleiben.
 FOLGE_EIGEN_ANTEIL = 0.5    # Anteil der eigenen (Nicht-Floskel-)Zeilen von alt, die wörtlich im neuen Fenster stehen
 FOLGE_GANZ_ANTEIL = 0.85    # … oder: ganzer Text in Reihenfolge (mit mindestens einer eigenen Zeile wörtlich)
+# sm-diktatnummer-unklar-n5 (#699, Live 17.12.: kp 8× „unklar“, alle das LETZTE Fenster desselben Diktats – die .srd der
+# Vorgänger-Nummer entstand jeweils in der Sekunde, in der das Fenster zuging):
+#  Typ A: der eigene-Zeilen-Weg (n4) gilt jetzt auch, wenn der Arzt dazu diktiert hat (Text ohne KaiScribe-Zeilen ≥ 40).
+#  Typ B: „Rahmen weg, Text sonst gleich“ – alt mit Rahmen, neu ohne, ganzer Text ≥ FOLGE_RAHMEN_WEG_ANTEIL in Reihenfolge
+#         bei ≥ FOLGE_RAHMEN_WEG_ZEICHEN, UND der Rahmen-Inhalt von alt (ohne Floskeln, ≥ FOLGE_MIN_ZEICHEN) ebenso zu
+#         ≥ FOLGE_RAHMEN_WEG_ANTEIL in Reihenfolge – der Rahmen-Inhalt ist der Senf DIESES Patienten; ein fremder Patient mit
+#         derselben Vorlage hat anderen Senf und erreicht das nie (Vorlage allein reicht also nicht).
+#  Typ C: Nachweis über die .srd beim Schließen (siehe SRD_*): nie einfügen, nur richtig einordnen.
+FOLGE_RAHMEN_WEG_ANTEIL = 0.95
+FOLGE_RAHMEN_WEG_ZEICHEN = 200
 FOLGE_KETTE_S = 600         # „unklar“-Fenster derselben Kette: so lange bleibt die Vorgänger-Sitzung Kandidat fürs nächste
+# sm-diktatnummer-unklar-n5 Typ C: SpeechMagic schreibt <Nr>.srd in M:\Diktate, wenn das LETZTE Fenster einer Kette zugeht.
+# Geht ein „unklar“-Fenster (Kandidat = Vorgänger-Sitzung, gleicher Prozess, kein Startprozess) zu und entsteht bzw. ändert
+# sich die .srd der Kandidat-Nummer binnen SRD_FRIST_S (verglichen mit der letzten Lesung, als das Fenster noch offen war –
+# unabhängig von der Uhr des Servers), war es das letzte Fenster dieses Diktats → Log statt „Diktatnummer unklar“. Nie einfügen.
+SRD_ORDNER = "M:\\Diktate"
+SRD_FRIST_S = 2.0           # .srd so lange nach dem Schließen abwarten
+SRD_LESEN_FRIST_S = 0.5     # ein os.stat auf das Netzlaufwerk darf den Takt höchstens so lange aufhalten
+SRD_FEHLER = "?"            # Lesung nicht möglich (Laufwerk fehlt/hängt) – zählt nie als Nachweis
 TEXT_LESEN_S = 1.0          # Fenstertext nachlesen (für „steht schon da“ und das Sicherheitsnetz)
 # kaiscribe-sm-einfuegen-wiederholen-n1 (Peter 24.11.2026, CASWS08/CASWS10): SpeechMagic lädt Text/Audio des (wieder)
 # geöffneten Diktats erst NACH dem Erscheinen des Fensters und überschreibt das Textfeld bzw. speichert ein zu frühes
@@ -1173,6 +1200,20 @@ def folge_eigene_zeilen(alt, neu, eigene=()):
     return len(kand), len(drin), sum(len(z.replace(" ", "")) for z in drin)
 
 
+def rahmen_inhalt(text):
+    """sm-diktatnummer-unklar-n5: Zeilen INNERHALB eines Senf-Rahmens ohne Floskeln (der patientenbezogene Senf) als ein
+    flacher Text."""
+    aus, im_rahmen = [], False
+    for z in _norm_text(text).split("\n"):
+        k = z.strip()
+        if k in RAHMEN_ZEILEN:
+            im_rahmen = k not in RAHMEN_ENDEN
+            continue
+        if im_rahmen and not folge_floskel(k):
+            aus.append(" ".join(k.replace(SENF_FOLGE, "").replace(MARKE_KURZ, "").split()))
+    return " ".join(aus)
+
+
 def folge_mass(alt, neu, eigene=()):
     """sm-diktatnummer-unklar-n3: Vergleich alt/neu NUR als Zahlen (nie Text im Log): Zeichen ohne Leerraum, gemeinsamer
     Anfang (% von alt), Wörter von alt in neu (% ohne Reihenfolge), Abdeckung in Reihenfolge (% ganzer Text und ohne
@@ -1196,14 +1237,35 @@ def folge_mass(alt, neu, eigene=()):
 
     def pz(x, y):
         return round(100.0 * x / y) if y else 0
+    ri = rahmen_inhalt(alt).split()
+    f_ganz, f_rahmen = _in_folge(wa, wn), _in_folge(ri, wn)
+    # Typ B: alt ohne die Rahmenzeilen selbst (die fehlen bei „Rahmen weg“ per Definition)
+    wor = " ".join(z.strip() for z in _norm_text(alt).split("\n") if z.strip() not in RAHMEN_ZEILEN).split()
     return {"alt": len(fa.replace(" ", "")), "neu": len(fn.replace(" ", "")),
             "alt_eigen": len(ea.replace(" ", "")), "neu_eigen": len(en.replace(" ", "")),
             "anfang": pz(n, len(fa)), "worte": pz(drin, len(wa)),
-            "folge": pz(_in_folge(wa, wn), len(wa)), "folge_eigen": pz(_in_folge(wea, wen), len(wea)),
+            "folge": pz(f_ganz, len(wa)), "folge_eigen": pz(_in_folge(wea, wen), len(wea)),
             "eigen_drin": bool(ea) and ea in en, "rahmen_alt": hat_senf(alt), "rahmen_neu": hat_senf(neu),
             "neu_anfang_von_alt": bool(fn) and len(fn) < len(fa) and fa.startswith(fn),
             "alt_anfang_von_neu": bool(fa) and len(fa) < len(fn) and fn.startswith(fa),
+            # sm-diktatnummer-unklar-n5 (Typ B): Rahmen-Inhalt (ohne Floskeln) von alt und seine Abdeckung in neu
+            "rahmen_inhalt": len("".join(ri)), "folge_rahmen": pz(f_rahmen, len(ri)),
+            "folge_genau": (100.0 * f_ganz / len(wa)) if wa else 0.0,
+            "folge_rahmen_genau": (100.0 * f_rahmen / len(ri)) if ri else 0.0,
+            "alt_ohne_rahmen": len("".join(wor)),
+            "folge_ohne_rahmen_genau": (100.0 * _in_folge(wor, wn) / len(wor)) if wor else 0.0,
             **dict(zip(("eigene_alt", "eigene_neu", "eigene_zeichen"), folge_eigene_zeilen(alt, neu, eigene)))}
+
+
+def folge_rahmen_weg(m):
+    """sm-diktatnummer-unklar-n5 (Typ B): „Rahmen weg, Text sonst gleich“ – alt mit Rahmen, neu ohne; der Text von alt
+    ohne die beiden Rahmenzeilen (≥ FOLGE_RAHMEN_WEG_ZEICHEN) steht zu ≥ FOLGE_RAHMEN_WEG_ANTEIL in Reihenfolge in neu, und
+    der Rahmen-Inhalt von alt (Senf dieses Patienten, ohne Floskeln, ≥ FOLGE_MIN_ZEICHEN) ebenso. Vorlage allein reicht nie
+    (fremder Patient → anderer Senf → Rahmen-Inhalt fehlt)."""
+    return bool(m["rahmen_alt"] and not m["rahmen_neu"] and m["alt_ohne_rahmen"] >= FOLGE_RAHMEN_WEG_ZEICHEN
+                and m["folge_ohne_rahmen_genau"] >= 100 * FOLGE_RAHMEN_WEG_ANTEIL - 1e-9
+                and m["rahmen_inhalt"] >= FOLGE_MIN_ZEICHEN
+                and m["folge_rahmen_genau"] >= 100 * FOLGE_RAHMEN_WEG_ANTEIL - 1e-9)
 
 
 def folge_mass_text(m):
@@ -1215,7 +1277,9 @@ def folge_mass_text(m):
             f"Anfang gleich {m['anfang']} %, Wörter {m['worte']} %, in Reihenfolge {m['folge']} % "
             f"(ohne KaiScribe-Zeilen {m['folge_eigen']} %), Rahmen alt {jn(m['rahmen_alt'])}/neu {jn(m['rahmen_neu'])}, "
             f"neu = Anfang von alt {jn(m['neu_anfang_von_alt'])}, alt = Anfang von neu {jn(m['alt_anfang_von_neu'])}, "
-            f"eigene Zeilen alt {m.get('eigene_alt', 0)} / davon in neu {m.get('eigene_neu', 0)}")
+            f"eigene Zeilen alt {m.get('eigene_alt', 0)} / davon in neu {m.get('eigene_neu', 0)}"
+            + (f", Rahmen-Inhalt {m['rahmen_inhalt']} Zeichen zu {m.get('folge_rahmen', 0)} % in neu"
+               if m.get("rahmen_inhalt") else ""))
 
 
 _ZITAT = re.compile(r"(['\"“„«])([^'\"“”„«»]{25,})(['\"”“»])")
@@ -1349,8 +1413,12 @@ class Waechter:
     def __init__(self, api, cfg, merker, log=print, warnen=None, jetzt=time.time, lese_senf=_senf.lesen,
                  lese_ibl=ibl_bausteine_lesen, existiert=os.path.exists, ausloeser=None, entfernen=os.remove,
                  frist_s=EINFUEGEN_FRIST_S, neustart=None, uebergabe=None, pegel_lesen=None, fehler_protokoll=None,
-                 sm_text=None):
+                 sm_text=None, srd=None):
         self.api, self.cfg, self.merker, self.log = api, cfg, merker, log
+        # sm-diktatnummer-unklar-n5 (Typ C): srd(nr) → None (keine .srd) | Kennung (Größe, Zeit) | SRD_FEHLER; None = aus
+        self.srd = srd
+        self.srd_warten = []           # zugegangene „unklar“-Fenster, die SRD_FRIST_S lang auf die .srd warten
+        self.srd_n = 0                 # so oft als letztes Fenster eines Diktats eingeordnet (Selbsttest/Log)
         # birads-vorbelegen-sm-n1: sm_text(nr, kürzel, text, eigene) beim Schließen einer Sitzung mit Nummer (None = aus)
         self.sm_text = sm_text
         self.warnen = warnen or (lambda nr, text: None)
@@ -1609,6 +1677,7 @@ class Waechter:
         if not self.frei():
             self.sitzungen.clear()
             self.unklar.clear()
+            self._srd_alle_ausgeben()
             self.fenster_titel.clear()
             self._zu_aufraeumen(None, alle=True)
             self.erster = True
@@ -1664,6 +1733,7 @@ class Waechter:
         # sm-diktatnummer-unklar-n2: sonst Fortsetzung desselben Diktats im neuen Fenster (nur mit Beleg)
         self.wo = "Nummer nachtragen"
         self._nachtragen(offen, jetzt)
+        self._srd_pruefen(jetzt)
         self._zu_aufraeumen(jetzt)
         # 3. je Diktat
         for s in [s for s in self.sitzungen.values() if s is not None]:
@@ -1731,6 +1801,8 @@ class Waechter:
         Befehlszeile) und VOR dem Fenster entstanden → Sitzung anlegen („Nummer nachträglich bestimmt“), sonst nach
         NACHTRAG_S einmal „Diktatnummer unklar – nichts eingefügt“ (wie bisher nie raten)."""
         for hwnd, u in list(self.unklar.items()):
+            if hwnd in offen and self.sitzungen.get(hwnd, 0) is None:
+                self._srd_beobachten(u)
             if u.get("gemeldet") or hwnd not in offen or self.sitzungen.get(hwnd, 0) is not None:
                 continue
             k = self._kandidat(u["benutzer"], u["t"], nach=NACHTRAG_NACH_S)
@@ -1751,8 +1823,14 @@ class Waechter:
                 continue
             if jetzt - u["t"] >= NACHTRAG_S - 1e-6:
                 u["gemeldet"] = True
-                self.log(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt "
+                zeile = (f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt "
                          f"({self._diagnose(u['benutzer'], u['t'])}{self._folge_diagnose(u)})")
+                if self._srd_kandidat(u) is not None and "srd_vor" in u:
+                    # sm-diktatnummer-unklar-n5: Zeile erst beim Schließen – entsteht dann die .srd des Kandidaten, war es
+                    # das letzte Fenster dieses Diktats (kein „unklar“)
+                    u["unklar_zeile"] = zeile
+                else:
+                    self.log(zeile)
 
     # ── sm-diktatnummer-unklar-n2: Fortsetzung desselben Diktats im neuen Fenster ──
     def _start_seit(self, ab):
@@ -1791,14 +1869,20 @@ class Waechter:
                 mass["wie"] = "Text ohne KaiScribe-Zeilen wieder da"
             elif m["alt_eigen"] >= FOLGE_MIN_ZEICHEN and m["folge_eigen"] >= 100 * FOLGE_ANTEIL:
                 mass["wie"] = f"Text zu {m['folge_eigen']} % wieder da"
-            elif (m["alt_eigen"] < FOLGE_MIN_ZEICHEN and m["eigene_zeichen"] >= FOLGE_MIN_ZEICHEN
+            elif (m["eigene_zeichen"] >= FOLGE_MIN_ZEICHEN
                   and m["eigene_neu"] >= FOLGE_EIGEN_ANTEIL * m["eigene_alt"] - 1e-9):
                 # sm-diktatnummer-unklar-n4: Text fast nur KaiScribe-Zeilen → eigene (patientenbezogene) Zeilen als Beleg
+                # sm-diktatnummer-unklar-n5 (Typ A, RH048/RH069 17.12.): auch wenn der Arzt dazu diktiert hat (Text ohne
+                # KaiScribe-Zeilen ≥ FOLGE_MIN_ZEICHEN) – die Senf-Inhaltszeilen sind patientenbezogen, Floskeln zählen nie
                 mass["wie"] = f"eigene Zeilen {m['eigene_neu']} von {m['eigene_alt']} wieder da"
-            elif (m["alt_eigen"] < FOLGE_MIN_ZEICHEN and m["eigene_neu"] >= 1
-                  and m["folge"] >= 100 * FOLGE_GANZ_ANTEIL):
-                mass["wie"] = (f"Text zu {m['folge']} % wieder da (fast nur KaiScribe-Zeilen, "
-                               f"eigene Zeilen {m['eigene_neu']} von {m['eigene_alt']})")
+            elif m["eigene_neu"] >= 1 and m["folge_genau"] >= 100 * FOLGE_GANZ_ANTEIL - 1e-9:
+                mass["wie"] = (f"Text zu {m['folge']} % wieder da ("
+                               + ("fast nur KaiScribe-Zeilen, " if m["alt_eigen"] < FOLGE_MIN_ZEICHEN else "")
+                               + f"eigene Zeilen {m['eigene_neu']} von {m['eigene_alt']})")
+            elif folge_rahmen_weg(m):
+                # sm-diktatnummer-unklar-n5 (Typ B, RH039 17.12.): Senf übernommen (Rahmen weg), Inhalt bearbeitet → keine
+                # eigene Zeile mehr wörtlich; Text sonst gleich, auch der Senf dieses Patienten (Rahmen-Inhalt)
+                mass["wie"] = f"Rahmen weg, Text sonst gleich ({m['folge_ohne_rahmen_genau']:.0f} % in Reihenfolge)"
             else:
                 mass["m"] = m
                 return False, "Text anders"
@@ -1864,10 +1948,91 @@ class Waechter:
                 pass
         self.sitzungen[hwnd] = s
         self.fortsetzung_n += 1
+        self._srd_kette_ausgeben(e)          # sm-diktatnummer-unklar-n5: frühere „unklar“-Fenster der Kette jetzt melden
         self.log(f"[SM] {s.nr}: SpeechMagic-Diktat ({s.benutzer}) erkannt – Fortsetzung desselben Diktats ({wie}, "
                  f"gleicher Prozess, {u.get('folge_wie') or 'ganzer Text wieder da'}, {abstand:+.1f} s zum Schließen, "
                  f"kein Startprozess)"
                  + (", Warnung „Rahmen steht noch drin“ entfällt" if e.get("warnung") else ""))
+
+    # ── sm-diktatnummer-unklar-n5 (Typ C): .srd beim Schließen = letztes Fenster des Diktats ──
+    def _srd_lesen(self, nr):
+        if self.srd is None:
+            return SRD_FEHLER
+        try:
+            return self.srd(nr)
+        except Exception:               # noqa: BLE001 – Netzlaufwerk: nie den Takt stören
+            return SRD_FEHLER
+
+    def _srd_kandidat(self, u):
+        """Vorgänger-Sitzung, deren .srd beim Schließen dieses Fensters zählt (wie die Kette in _ende: gleicher Prozess,
+        kein Startprozess seit kurz vor ihrem Ende) → Eintrag aus self.zu | None."""
+        e = u.get("folge")
+        if (self.srd is None or e is None or e not in self.zu or e.get("weiter") or u.get("pid") != e["pid"]
+                or u.get("folge_grund") == "Startprozess dazwischen"
+                or self._start_seit(min(e["t"], e.get("kette_t", e["t"])) - FOLGE_START_VOR_S)):
+            return None
+        return e
+
+    def _srd_beobachten(self, u):
+        """Fenster ohne Nummer offen: .srd der Kandidat-Nummer lesen (Stand VOR dem Schließen)."""
+        e = self._srd_kandidat(u)
+        if e is None:
+            return
+        nr = e["s"].nr
+        if u.get("srd_nr") != nr:
+            u["srd_nr"] = nr
+            u.pop("srd_vor", None)
+        k = self._srd_lesen(nr)
+        if k != SRD_FEHLER:
+            u["srd_vor"] = k
+
+    def _srd_senf_hinweis(self, s):
+        if s.senf_an and not s.senf_eingefuegt and (not s.senf_fertig or s.senf_offen):
+            # RH044 17.12.: Senf war beim Schließen noch offen – der Merker bleibt, wie er ist → beim nächsten Öffnen
+            return ", Senf noch nicht eingefügt – kommt beim nächsten Öffnen"
+        return ""
+
+    def _srd_pruefen(self, jetzt):
+        for w in list(self.srd_warten):
+            k = self._srd_lesen(w["nr"])
+            if k not in (SRD_FEHLER, None) and k != w["vor"]:
+                self.srd_warten.remove(w)
+                self.srd_n += 1
+                e = w["e"]
+                self.log(f"[SM] {w['nr']}: Fenster ohne Nummer ({w['benutzer']}) war das letzte Fenster von {w['nr']} "
+                         f"(.srd beim Schließen, {max(0.0, jetzt - w['t_zu']):.1f} s danach gesehen; Fenster "
+                         f"{w['dauer']:.0f} s offen) – nichts eingefügt{self._srd_senf_hinweis(e['s'])}")
+                for f in e.pop("srd_offen", []):
+                    self.srd_n += 1
+                    self.log(f"[SM] {w['nr']}: Fenster ohne Nummer ({f['benutzer']}, {f['dauer']:.0f} s offen) war ein "
+                             f"früheres Fenster von {w['nr']} (.srd beim Schließen des letzten) – nichts eingefügt")
+                continue
+            if jetzt - w["t_zu"] < SRD_FRIST_S - 1e-6:
+                continue
+            self.srd_warten.remove(w)
+            e = w["e"]
+            if e in self.zu and any(u.get("folge") is e for u in self.unklar.values()):
+                # Kette läuft weiter (nächstes Fenster offen) → entscheidet dessen Schließen (RH084: 2 Fenster)
+                e.setdefault("srd_offen", []).append(w)
+                continue
+            self._srd_ausgeben(w)
+            self._srd_kette_ausgeben(e)
+
+    def _srd_ausgeben(self, w):
+        for z in w["zeilen"]:
+            self.log(z)
+
+    def _srd_kette_ausgeben(self, e):
+        for w in e.pop("srd_offen", []):
+            self._srd_ausgeben(w)
+
+    def _srd_alle_ausgeben(self):
+        for w in self.srd_warten:
+            self._srd_ausgeben(w)
+            self._srd_kette_ausgeben(w["e"])
+        self.srd_warten = []
+        for e in self.zu:
+            self._srd_kette_ausgeben(e)
 
     def _folge_diagnose(self, u):
         e = u.get("folge")
@@ -1898,6 +2063,7 @@ class Waechter:
                             pass
                     continue
             self.zu.remove(e)
+            self._srd_kette_ausgeben(e)
             if e.get("warnung") and not e.get("weiter"):
                 try:
                     self.warnen(*e["warnung"])
@@ -1995,14 +2161,24 @@ class Waechter:
                     # Kandidat): das „unklar“-Fenster war im selben Prozess ohne Startprozess → die Vorgänger-Sitzung
                     # bleibt Kandidat fürs nächste Fenster (Beleg gegen IHREN Text, nie gegen den des „unklar“-Fensters)
                     e["t"], e["hwnd"] = self.jetzt(), hwnd
-                if not u.get("gemeldet"):
+                zeilen = []
+                if u.get("unklar_zeile"):
+                    zeilen.append(u.pop("unklar_zeile"))
+                elif not u.get("gemeldet"):
                     # #699: vor Ablauf der Nachfrist zu (z. B. Zwischenfenster beim Schließen) → wie bisher eine Zeile
-                    self.log(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts eingefügt "
-                             f"({self._diagnose(u['benutzer'], u['t'])}{self._folge_diagnose(u)})")
+                    zeilen.append(f"[SM] SpeechMagic-Diktat ({u['benutzer']}) erkannt, Diktatnummer unklar – nichts "
+                                  f"eingefügt ({self._diagnose(u['benutzer'], u['t'])}{self._folge_diagnose(u)})")
                 # sm-waechter-haenger-n1: kurz (≈ 1 s) = Zwischenfenster beim Schließen; lang = echtes Diktat ohne Nummer
-                self.log(f"[SM] SpeechMagic-Fenster ({u['benutzer']}) ohne Diktatnummer wieder zu nach "
-                         f"{self.jetzt() - u['t']:.0f} s"
-                         + (f" – {e['s'].nr} bleibt Kandidat fürs nächste Fenster (gleicher Prozess)" if kette else ""))
+                dauer = self.jetzt() - u["t"]
+                zeilen.append(f"[SM] SpeechMagic-Fenster ({u['benutzer']}) ohne Diktatnummer wieder zu nach {dauer:.0f} s"
+                              + (f" – {e['s'].nr} bleibt Kandidat fürs nächste Fenster (gleicher Prozess)" if kette else ""))
+                if kette and self.srd is not None and u.get("srd_nr") == e["s"].nr and "srd_vor" in u:
+                    # sm-diktatnummer-unklar-n5 (Typ C): SRD_FRIST_S auf die .srd des Kandidaten warten (nie einfügen)
+                    self.srd_warten.append({"e": e, "nr": e["s"].nr, "vor": u["srd_vor"], "t_zu": self.jetzt(),
+                                            "dauer": dauer, "benutzer": u["benutzer"], "zeilen": zeilen})
+                    return
+                for z in zeilen:
+                    self.log(z)
             return
         if s.kontrolle is not None and neue_zeilen(s.kontrolle[1], s.text):
             # vor der Nachkontrolle zu und die Zeilen fehlen in der letzten Lesung → nicht als eingefügt merken
@@ -3698,6 +3874,61 @@ def sm_text_aufraeumen(ordner, tage=SM_TEXT_TAGE, jetzt=time.time):
         except OSError:
             pass
     return n
+
+
+class SrdLeser:
+    """sm-diktatnummer-unklar-n5 (Typ C): Kennung der <Nr>.srd in SRD_ORDNER → None (fehlt) | (Größe, Änderungszeit) |
+    SRD_FEHLER. Jede Lesung in einem eigenen Thread mit Frist SRD_LESEN_FRIST_S (Netzlaufwerk darf den Takt nie
+    aufhalten); hängt eine Lesung noch, gibt es bis zu ihrer Rückkehr nur SRD_FEHLER. Ordner nicht lesbar → einmal ins
+    Log, danach SRD_FEHLER (= kein Nachweis, „unklar“ wie bisher); alle 60 s neu versucht."""
+
+    def __init__(self, ordner=SRD_ORDNER, log=print, stat=os.stat, isdir=os.path.isdir, jetzt=time.monotonic,
+                 frist_s=SRD_LESEN_FRIST_S):
+        self.ordner, self.log, self.stat, self.isdir, self.jetzt, self.frist_s = ordner, log, stat, isdir, jetzt, frist_s
+        self._laeuft = None
+        self._ordner_ok = (None, -1e9)
+        self._gemeldet = None
+
+    def _mit_frist(self, fn, *args):
+        if self._laeuft is not None and self._laeuft.is_alive():
+            return SRD_FEHLER
+        erg = {}
+
+        def lauf():
+            try:
+                erg["r"] = fn(*args)
+            except FileNotFoundError:
+                erg["r"] = None
+            except Exception:           # noqa: BLE001
+                erg["r"] = SRD_FEHLER
+        t = threading.Thread(target=lauf, name="sm-srd", daemon=True)
+        t.start()
+        t.join(self.frist_s)
+        if t.is_alive():
+            self._laeuft = t
+            return SRD_FEHLER
+        return erg.get("r", SRD_FEHLER)
+
+    def _ordner_lesbar(self):
+        ok, t = self._ordner_ok
+        if ok is None or self.jetzt() - t >= 60:
+            ok = self._mit_frist(self.isdir, self.ordner) is True
+            self._ordner_ok = (ok, self.jetzt())
+            if ok != self._gemeldet:
+                if not ok or self._gemeldet is not None:
+                    self.log(f"[SM] {self.ordner} {'lesbar' if ok else 'nicht lesbar'} – .srd-Nachweis fürs letzte "
+                             f"Fenster {'an' if ok else 'aus'}")
+                self._gemeldet = ok
+        return ok
+
+    def __call__(self, nr):
+        if not _NR.match(str(nr or "")) or not self._ordner_lesbar():
+            return SRD_FEHLER
+
+        def kennung(pfad):
+            st = self.stat(pfad)
+            return (st.st_size, st.st_mtime)
+        return self._mit_frist(kennung, os.path.join(self.ordner, f"{nr}.srd"))
 
 
 def birads_haken(lokal, log=print, python=BIRADS_PYTHON, skript=BIRADS_SKRIPT, existiert=os.path.exists, popen=None,
