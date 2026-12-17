@@ -5931,6 +5931,34 @@
    "soll_hinweise": [
     "Nerv nicht erkannt – bitte prüfen"
    ]
+  },
+  {
+   "id": "VS-NB-BEFUND-UNVERAENDERT",
+   "herkunft": "kaiscribe-besprochenes-bauen-n1 Befund-Vorschau (Georg 17.12.2026 „Ja“ zur Druckansicht): die Vorschau zeigt genau diesen fertigen Befund, ändert ihn nicht; Seiten/Briefkopf in vorschau_faelle.json (VS-*)",
+   "regeln": [
+    "nb-befund-vorschau"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen im Stand",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "abdomen_im_stand",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Aerobilie."
+    }
+   ],
+   "soll": "## Abdomen im Stand\n\n## Befund\nNormal gewölbtes, scharf abgrenzbares und regelrecht gelegenes Zwerchfell. Kein Nachweis freier Luft unterhalb der Zwerchfellkuppen. Regelrechte Abbildung der luftgefüllten Anteile des Gastrointestinaltraktes bei normaler Darmgasverteilung. Kein Hinweis auf geblähte Darmanteile oder Spiegelbildungen. Die abgrenzbaren Weichteilschatten von Leber, Milz, Nieren und Harnblase sind unauffällig. Kein Nachweis pathologischer Verkalkungen oder röntgenschattengebender Fremdkörper in Projektion auf das Abdomen. Regelrechte Muskel- und Weichteilschatten. Unauffällige Darstellung der abgebildeten Skelettabschnitte. Aerobilie.\n\n## Ergebnis\nAerobilie."
   }
  ]
 }
