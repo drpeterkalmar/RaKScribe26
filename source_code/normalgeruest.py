@@ -799,6 +799,9 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if not ersetzt:
             if bef:
                 letzte = bef[-1]
+                if alle_punkte and len(bef) >= 2 and all(_weichteil_satz(t["zeilen"][letzte][x:y]) for x, y in
+                                                         br.saetze_mit_lage(t["zeilen"][letzte], ordinal=True)):
+                    letzte = bef[-2]            # Regel 6: Weichteil-Zeile bleibt die letzte
                 t["zeilen"][letzte] = (_vor_weichteil_einfuegen(t["zeilen"][letzte], rumpf) if alle_punkte
                                        else t["zeilen"][letzte].rstrip() + " " + rumpf)
             else:
