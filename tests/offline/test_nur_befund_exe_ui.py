@@ -385,9 +385,87 @@ bis_ruhe(app)
 check("9: Rechenfehler → Abschnitt wörtlich im Befund, Zustand Ruhe", "Kleiner Satz zum Retten" in app.result_text.text
       and app._job.zustand == "READY", (app._job.zustand, app.result_text.text[-300:]))
 
+# ───────────────────── 10. Befund-Vorschau / Druckansicht (Georg 17.12.2026, besprochenes-bauen-n1) ─────────────────────
+class _TkAttrappe:
+    """tk-Ersatz für das Vorschau-Fenster: zählt, was gezeichnet wird (kein echtes Fenster)."""
+    offen = []
+
+    class _W:
+        def __init__(self, *a, **k):
+            self.k, self.items, self.bind_ = k, [], {}
+
+        def __getattr__(self, n):
+            if n.startswith("create_"):
+                return lambda *a, **k: self.items.append((n, a, k))
+            return lambda *a, **k: None
+
+        def bind(self, ev, fn):
+            self.bind_[ev] = fn
+
+        def winfo_exists(self):
+            return self in _TkAttrappe.offen
+
+        def destroy(self):
+            if self in _TkAttrappe.offen:
+                _TkAttrappe.offen.remove(self)
+
+    class Toplevel(_W):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            _TkAttrappe.offen.append(self)
+
+    Frame = Label = Button = Scrollbar = _W
+
+    class Canvas(_W):
+        alle = []
+
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            _TkAttrappe.Canvas.alle.append(self)
+
+
+_echtes_tk = mod.tk
+mod.tk = _TkAttrappe
+app = neue_app()
+app.winfo_screenheight = lambda: 1080
+oeffnen(app, "20261215020", "n20", KNIE)
+vorher = app.result_text.text
+n = app._druck_vorschau("Menü")
+lw = _TkAttrappe.Canvas.alle[-1] if _TkAttrappe.Canvas.alle else None
+texte = [k.get("text") for n_, a, k in (lw.items if lw else []) if n_ == "create_text"]
+check("10: ⋯ → Vorschau (rg): Fenster mit 1 Seite, Briefkopf, Titel, Gruß, Unterschrift Riegler, QR-Feld",
+      (n == 1 and app._druck_zustand()["offen"] and "BEFUND" in texte and "Kniegelenk rechts in 2 Ebenen" in texte
+       and "Mit bestem Dank für die Überweisung" in texte and "Priv.-Doz. Dr. Georg Riegler" in texte and "QR" in texte
+       and "Ergebnis:" in texte), (n, texte[:40]))
+check("10: Vorschau ändert nichts am Befund (nur Ansicht), keine Antwort an CAS", app.result_text.text == vorher
+      and antwort("n20").get("status") != "fertig", (antwort("n20"), app.result_text.text[:200]))
+app._druck_schliessen()
+check("10: Schließen → zu, zurück zum Befund", not app._druck_zustand()["offen"] and app.result_text.text == vorher)
+DIKTAT[0] = "Mäßige medial betonte Femoropatellararthrose rechts. Vorschau."
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+S.pump(app, lambda: app._druck_zustand()["offen"], 2)
+check("10: Sprachbefehl „Vorschau“ (eigener Satz): Satz eingearbeitet, „Vorschau“ nicht im Befund, Fenster offen",
+      SATZ in app.result_text.text and "Vorschau" not in app.result_text.text and app._druck_zustand()["offen"],
+      (app.result_text.text[-300:], app._druck_zustand()))
+app.befund_fertig()
+S.pump(app, lambda: antwort("n20").get("status") == "fertig", 3)
+check("10: EOL wie bisher (Befund an CAS), Vorschau danach geschlossen", antwort("n20").get("status") == "fertig"
+      and not _TkAttrappe.offen, (antwort("n20"), _TkAttrappe.offen))
+app = neue_app()
+app.winfo_screenheight = lambda: 1080
+oeffnen(app, "20261215021", "n21", KNIE, benutzer="kp")
+check("10: kp → keine Vorschau (Schalter kp aus, alte Ansicht unverändert)", not app._druck_an()
+      and app._druck_vorschau("Menü") is None and not _TkAttrappe.offen)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+mod.tk = _echtes_tk
+
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",
-      all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht")))
+      all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht", "nb_druck", "nb_druck_zu")))
 
 print(f"\n{'ALLES GRÜN' if not fails else f'FEHLER: {fails}'}")
 sys.exit(1 if fails else 0)

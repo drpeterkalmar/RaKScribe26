@@ -330,6 +330,85 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None):
     return aus
 
 
+# ── kaiscribe-besprochenes-bauen-n1: Befund-Vorschau (Druckansicht, Georg 17.12.2026 „Ja“) im echten Browser ──
+def _vorschau_lesen(pg):
+    """Offene Vorschau → Seiten mit ihren Text-Ops (x, y, Text, fett) aus dem SVG."""
+    return pg.evaluate("""() => [...document.querySelectorAll('.druck-gate svg.druck-seite')].map(svg =>
+        [...svg.querySelectorAll('text')].map(t => [+t.getAttribute('x'), +t.getAttribute('y'), t.textContent,
+                                                     t.getAttribute('font-weight') === '700']))""")
+
+
+def _vorschau_soll(text, kopf):
+    sys.path.insert(0, str(ROOT / "source_code"))
+    import druckansicht as DR
+    import befund_regeln as BR
+    sts = DR.seiten(DR.text_aus_befund(text, BR.ergebnis_lueckenlos, BR.stt_woerter_befund), kopf)
+    return [[[op["x"], op["y"], op["s"], op["b"]] for op in p["ops"] if op["a"] == "text"] for p in sts]
+
+
+def vorschau_lauf(pg, ids):
+    """⋯ → Vorschau und Sprachbefehl „Vorschau“ in einem Nur-Befund-Fall; dann die Soll-Fälle der Vorschau
+    (tests/regel_register/vorschau_faelle.json: 1 Seite, mehrseitig, Mammo, mehrere Untersuchungen) im Befundfeld →
+    Vorschau im Browser wörtlich = Rechnung der EXE (druckansicht.py). Befundfeld bleibt unverändert, nichts gesendet."""
+    import soll_faelle as S
+    rh = ids["NB-LIVE"]
+    kopf = {"name": rh, "datum": S.SOLL_TAG, "kuerzel": "rg", "arzt": "rg"}
+    pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
+    pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+    pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
+    pg.wait_for_selector(".nb-tippen", timeout=15000)
+    _nb_warten(pg)
+    vorher, _f = feld_lesen(pg)
+    pg.click("button[aria-label='Weitere']")
+    pg.click("button[role=menuitem]:has-text('Vorschau')")
+    pg.wait_for_selector(".druck-gate svg.druck-seite", timeout=10000)
+    ist = _vorschau_lesen(pg)
+    soll = _vorschau_soll(vorher, kopf)
+    check("VS-B1 ⋯ → Vorschau öffnet die Druckansicht (Briefkopf, BEFUND, Unterschrift, QR)",
+          any(t[2] == "BEFUND" for t in ist[0]) and any(t[2] == "Priv.-Doz. Dr. Georg Riegler" for p in ist for t in p)
+          and any(t[2] == "QR" for p in ist for t in p), [t[2] for t in ist[0]][:20])
+    check("VS-B1 Vorschau im Browser wörtlich = Rechnung der EXE (Gerüst des Falls)", ist == soll,
+          next(((i, a, b) for i, (a, b) in enumerate(zip(ist[0], soll[0])) if a != b), (len(ist), len(soll))))
+    pg.screenshot(path=str(SHOTS / "vorschau_nb_live.png"))
+    pg.keyboard.press("Escape")
+    time.sleep(0.3)
+    check("VS-B1 Esc schließt, Befund unverändert", pg.locator(".druck-gate").count() == 0 and feld_lesen(pg)[0] == vorher)
+    pg.fill(".nb-tippen", "Vorschau.")
+    pg.press(".nb-tippen", "Enter")
+    pg.wait_for_selector(".druck-gate svg.druck-seite", timeout=15000)
+    check("VS-B2 Sprachbefehl „Vorschau“ (getippt wie diktiert) öffnet die Vorschau", pg.locator(".druck-gate").count() == 1)
+    pg.click(".druck-gate button:has-text('Schließen')")
+    time.sleep(0.3)
+    nach, _f = feld_lesen(pg)
+    check("VS-B2 „Vorschau“ kommt nicht in den Befund, Befund unverändert", nach == vorher and "Vorschau" not in nach,
+          nach[-200:])
+    faelle = json.loads((ROOT / "tests" / "regel_register" / "vorschau_faelle.json").read_text(encoding="utf-8"))["faelle"]
+    for fa in faelle:
+        if not fa["text"].strip():
+            continue
+        pg.click(".seg button:text-is('Bearbeiten')")
+        pg.fill(".editor-report", fa["text"])
+        pg.click(".seg button:text-is('Formatiert')")
+        time.sleep(0.3)
+        pg.click("button[aria-label='Weitere']")
+        pg.click("button[role=menuitem]:has-text('Vorschau')")
+        pg.wait_for_selector(".druck-gate svg.druck-seite", timeout=10000)
+        ist = _vorschau_lesen(pg)
+        soll = _vorschau_soll(fa["text"], kopf)
+        check(f"VS-B {fa['id']}: {fa['soll']['seiten']} Seite(n), Browser wörtlich = EXE", ist == soll
+              and len(ist) == fa["soll"]["seiten"],
+              next(((n, i, a, b) for n, (pa, pb) in enumerate(zip(ist, soll)) for i, (a, b) in enumerate(zip(pa, pb)) if a != b),
+                   (len(ist), len(soll))))
+        if fa["soll"]["wenden"]:
+            check(f"VS-B {fa['id']}: „---bitte wenden---“ fett am Ende von Seite 1",
+                  any(t[2] == "---bitte wenden---" and t[3] for t in ist[0]) and not any(t[2] == "---bitte wenden---" for p in ist[1:] for t in p))
+        pg.locator(".druck-seiten").evaluate("e => e.scrollTop = e.scrollHeight") if fa["soll"]["seiten"] > 1 else None
+        pg.screenshot(path=str(SHOTS / f"vorschau_{fa['id']}.png"))
+        pg.keyboard.press("Escape")
+        time.sleep(0.2)
+    return True
+
+
 # ── kaiscribe-nb-aufnahme-fehlt-n1 (Georg 14.12.2026: „Es lässt sich nichts diktieren. Der Button fehlt auch mit Aufnahme
 # starten.“) – Aufnahme im Nur-Befund-Modus: Knopf sichtbar, Knopf/F10/SpeechMike (simuliertes HID) → Abschnitt eingearbeitet ──
 NB_TESTDIKTAT = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
@@ -580,6 +659,7 @@ def main():
     ap.add_argument("--soll", action="store_true", help="Soll-Fälle je Regel im Browser (lokal, rg): Befundfeld wörtlich = Soll")
     ap.add_argument("--soll-json", default="", help="Ergebnis der Soll-Probe als JSON (für freigabe.py)")
     ap.add_argument("--soll-fall", default="", help="nur dieser Soll-Fall")
+    ap.add_argument("--vorschau", action="store_true", help="Befund-Vorschau (Druckansicht) im Browser, lokal rg (besprochenes-bauen-n1)")
     ap.add_argument("--oeffnen", default="", help="echte Übung: TAG:FALL öffnen, Befundfeld beim Öffnen ausgeben (z. B. 20261209:RH57)")
     ap.add_argument("--oeffnen-json", default="")
     ap.add_argument("--nb-aufnahme", action="store_true", help="Aufnahme im Nur-Befund-Modus (Knopf/F10/SpeechMike-HID); lokal "
@@ -605,7 +685,7 @@ def main():
         prog = json.loads((pathlib.Path(td) / "basis" / "daten" / S.SOLL_TAG / "geruest" / "prog.json").read_text(encoding="utf-8"))
         a.alt_fall = a.alt_fall or next(fid for fid, e in sorted(prog["faelle"].items(), key=lambda x: int(x[0][2:]))
                                         if not (e.get("rg") or {}).get("normal"))
-    elif a.soll:
+    elif a.soll or a.vorschau:
         srv, url, ids = soll_aufbauen(td)
         url += "&nurbefund=0"     # klassische Soll-Fälle ohne Nur Befund; NB-Fälle danach mit nurbefund=1
         a.kuerzel = "rg"
@@ -640,7 +720,7 @@ def main():
             soll_abfangen(ctx)
             ctx.route("https://eu-speech.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json",
                       body=json.dumps({"results": [{"alternatives": [{"transcript": NB_TESTDIKTAT}]}]})))
-        elif a.soll:
+        elif a.soll or a.vorschau:
             soll_abfangen(ctx)
         elif a.probe:
             abfangen(ctx)
@@ -731,8 +811,8 @@ def main():
                 srv.shutdown()
             print(f"\nFEHLER: {fails}")
             sys.exit(1 if fails else 0)
-        if a.soll or a.oeffnen:
-            if a.soll:
+        if a.soll or a.oeffnen or a.vorschau:
+            if a.soll or a.vorschau:
                 def nb_seite():   # Nur-Befund-Fälle: Seite mit Nur Befund (rg) neu laden + anmelden
                     pg.goto(url.replace("nurbefund=0", "nurbefund=1"))
                     pg.locator(".uebung-balken").wait_for(timeout=15000)
@@ -751,8 +831,12 @@ def main():
                         pg.fill("input[aria-label='Kennwort']", kennwort)
                         pg.click("button:has-text('Anmelden')")
                         pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
-                erg = soll_lauf(pg, ids, a.soll_json, a.soll_fall, nb_seite)
-                print("SOLL_BROWSER " + json.dumps({"faelle": len(erg), "gruen": sum(e["ok"] for e in erg)}))
+                if a.vorschau:
+                    nb_seite()
+                    vorschau_lauf(pg, ids)
+                else:
+                    erg = soll_lauf(pg, ids, a.soll_json, a.soll_fall, nb_seite)
+                    print("SOLL_BROWSER " + json.dumps({"faelle": len(erg), "gruen": sum(e["ok"] for e in erg)}))
             else:
                 t, fall = a.oeffnen.split(":")
                 oeffnen_lesen(pg, t, fall, a.oeffnen_json)

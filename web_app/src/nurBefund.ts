@@ -49,7 +49,8 @@ export type SenfPunkt = { nr: number; untersuchung: string; befund: string; erge
 export type NbZiel = 'vidierliste' | 'schreibraum';
 export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string };
 
-const R = regelnJson as unknown as { kuerzel_standard: string[]; leiste: LeistenZeichen[]; spickzettel_sprache: [string, string][] };
+const R = regelnJson as unknown as { kuerzel_standard: string[]; leiste: LeistenZeichen[]; spickzettel_sprache: [string, string][];
+  vorschau?: { kuerzel?: string[]; muster?: string } };
 export const LEISTE: LeistenZeichen[] = R.leiste;
 export const SPICKZETTEL: [string, string][] = R.spickzettel_sprache;
 export const ZIEL_NAME: Record<NbZiel, string> = { vidierliste: '→ Vidierliste', schreibraum: '→ Schreibraum' };
@@ -221,4 +222,20 @@ export function spTempo(stufen: number[], jetzt: number, richtung: 1 | -1): numb
   const i = s.findIndex(x => Math.abs(x - jetzt) < 1e-6);
   const j = Math.max(0, Math.min(s.length - 1, (i < 0 ? s.indexOf(1) : i) + richtung));
   return s[j] ?? 1;
+}
+
+// ── Befund-Vorschau / Druckansicht (Georg 17.12.2026 „Ja“, kaiscribe-besprochenes-bauen-n1) ≡ nb_sitzung.py ──
+const VORSCHAU_MUSTER = R.vorschau?.muster ? new RegExp(R.vorschau.muster, 'i') : null;
+/** Vorschau für dieses Kürzel? (nur_befund_regeln.json → vorschau.kuerzel; rg an, kp aus) */
+export const vorschauAn = (kuerzel: string): boolean => (R.vorschau?.kuerzel || []).map(k => k.toLowerCase()).includes((kuerzel || '').trim().toLowerCase());
+/** Sprachbefehl „Vorschau“/„Druckansicht“ nur als eigener Satz aus dem Abschnitt nehmen → [Rest, gefunden] (≡ vorschau_heraus). */
+export function vorschauHeraus(text: string): [string, boolean] {
+  if (!VORSCHAU_MUSTER) return [text || '', false];
+  const saetze = (text || '').split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
+  const rest: string[] = [];
+  let gefunden = false;
+  for (const x of saetze) {
+    if (VORSCHAU_MUSTER.test(x.replace(/[.!?]+$/, '').trim())) gefunden = true; else rest.push(x);
+  }
+  return [gefunden ? rest.join(' ') : (text || ''), gefunden];
 }

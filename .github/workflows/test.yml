@@ -84,6 +84,8 @@ jobs:
         run: python tests/offline/test_nur_befund_exe.py
       - name: Nur Befund – EXE-Ablauf (Pause arbeitet ein, Leiste, EOL vorgemerkt, Markierung, kp/Mammo alt, Notausgang)
         run: python tests/offline/test_nur_befund_exe_ui.py
+      - name: Befund-Vorschau / Druckansicht – Soll-Fälle + EXE ≡ Übung wörtlich (kaiscribe-besprochenes-bauen-n1)
+        run: python tests/offline/test_druckansicht.py
       - name: Plaza-Mitlauf – CAS vs. Plaza vs. Diktat nur protokollieren (kaiscribe-geruest-n2)
         run: python tests/offline/test_plaza_mitlauf.py
       - name: Übung gleich wie EXE – Gerüst beim Öffnen, Live-Check, Abschluss, Paritäts-Fälle GA/GR/GN (kaiscribe-geruest-n2)

@@ -1,0 +1,199 @@
+{
+ "_doc": "Soll-Fälle Befund-Vorschau/Druckansicht (Georg 17.12.2026 „Ja“, kaiscribe-besprochenes-bauen-n1): 1 Seite, mehrseitig („---bitte wenden---“ fett mittig Ende Seite 1, Unterschrift + QR auf der letzten Seite), Mammo (Erst-/Zweitbefunder), mehrere Untersuchungen (Titel fett+unterstrichen). Gate: tests/offline/test_druckansicht.py (EXE ≡ Übung wörtlich).",
+ "faelle": [
+  {
+   "id": "VS-1SEITE",
+   "text": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Gelenkspalt medial mäßig verschmälert. Kein Hinweis auf freie Gelenkkörper. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose medial rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "kopf": {
+    "name": "RH57",
+    "datum": "2026-12-17",
+    "kuerzel": "rg",
+    "arzt": "rg"
+   },
+   "soll": {
+    "seiten": 1,
+    "wenden": [],
+    "titel": [
+     "Kniegelenk rechts in 2 Ebenen"
+    ],
+    "unterschrift_seite": 1,
+    "qr_seite": 1,
+    "mammo": false
+   }
+  },
+  {
+   "id": "VS-MEHRSEITIG",
+   "text": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion.\nMäßige degenerative Veränderungen (Abschnitt 1).\n\n## Ergebnis\n1. Mäßige degenerative Veränderungen (Halswirbelsäule in 2 Ebenen).\n2. Kein Hinweis auf eine Fraktur.\n\n\n## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion.\nMäßige degenerative Veränderungen (Abschnitt 2).\n\n## Ergebnis\n1. Mäßige degenerative Veränderungen (Brustwirbelsäule in 2 Ebenen).\n2. Kein Hinweis auf eine Fraktur.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion.\nMäßige degenerative Veränderungen (Abschnitt 3).\n\n## Ergebnis\n1. Mäßige degenerative Veränderungen (Lendenwirbelsäule in 2 Ebenen).\n2. Kein Hinweis auf eine Fraktur.\n\n\n## Becken a.p.\n\n## Befund\nRegelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion.\nMäßige degenerative Veränderungen (Abschnitt 4).\n\n## Ergebnis\n1. Mäßige degenerative Veränderungen (Becken a.p.).\n2. Kein Hinweis auf eine Fraktur.\n\n\n## Hüftgelenk rechts axial\n\n## Befund\nRegelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion.\nMäßige degenerative Veränderungen (Abschnitt 5).\n\n## Ergebnis\n1. Mäßige degenerative Veränderungen (Hüftgelenk rechts axial).\n2. Kein Hinweis auf eine Fraktur.\n\n\n## Kniegelenk links in 2 Ebenen\n\n## Befund\nRegelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion. Regelrechte Stellung und Form der Skelettanteile ohne Hinweis auf eine frische knöcherne Läsion.\nMäßige degenerative Veränderungen (Abschnitt 6).\n\n## Ergebnis\n1. Mäßige degenerative Veränderungen (Kniegelenk links in 2 Ebenen).\n2. Kein Hinweis auf eine Fraktur.",
+   "kopf": {
+    "name": "RH57",
+    "datum": "2026-12-17",
+    "kuerzel": "rg",
+    "arzt": "rg"
+   },
+   "soll": {
+    "seiten": 2,
+    "wenden": [
+     1
+    ],
+    "titel": [
+     "Halswirbelsäule in 2 Ebenen",
+     "Brustwirbelsäule in 2 Ebenen",
+     "Lendenwirbelsäule in 2 Ebenen",
+     "Becken a.p.",
+     "Hüftgelenk rechts axial",
+     "Kniegelenk links in 2 Ebenen"
+    ],
+    "unterschrift_seite": 2,
+    "qr_seite": 2,
+    "mammo": false
+   }
+  },
+  {
+   "id": "VS-MAMMO",
+   "text": "## Mammographie beidseits – Screening\n\n## Befund\nACR B. Beidseits fibroglanduläres Drüsenparenchym ohne Herdbefund, ohne suspekten Mikrokalk. Axillär beidseits unauffällig.\n\nSonographie: beidseits unauffällig.\n\n## Ergebnis\nUnauffälliger Befund beidseits. BI-RADS 2.",
+   "kopf": {
+    "name": "RH57",
+    "datum": "2026-12-17",
+    "kuerzel": "rg",
+    "arzt": "rg"
+   },
+   "soll": {
+    "seiten": 1,
+    "wenden": [],
+    "titel": [
+     "Mammographie beidseits – Screening"
+    ],
+    "unterschrift_seite": 1,
+    "qr_seite": 1,
+    "mammo": true
+   }
+  },
+  {
+   "id": "VS-MEHRERE-UNTERSUCHUNGEN",
+   "text": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Gelenkspalt medial mäßig verschmälert. Kein Hinweis auf freie Gelenkkörper. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose medial rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n\n## Schultergelenk links in 2 Ebenen\n\n## Befund\nDer Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nNormale Weichteile.\n\n## Ergebnis\n1. Unauffällige Darstellung der Schulter links.\n2. Keine Kalzifikationen.",
+   "kopf": {
+    "name": "RH57",
+    "datum": "2026-12-17",
+    "kuerzel": "rg",
+    "arzt": "rg",
+    "zuweiser": "Dr. Muster"
+   },
+   "soll": {
+    "seiten": 1,
+    "wenden": [],
+    "titel": [
+     "Kniegelenk rechts in 2 Ebenen",
+     "Schultergelenk links in 2 Ebenen"
+    ],
+    "unterschrift_seite": 1,
+    "qr_seite": 1,
+    "mammo": false
+   }
+  },
+  {
+   "id": "VS-LEER",
+   "text": "",
+   "kopf": {},
+   "soll": {
+    "seiten": 1,
+    "wenden": [],
+    "titel": [],
+    "unterschrift_seite": null,
+    "qr_seite": 1,
+    "mammo": false
+   }
+  },
+  {
+   "id": "VS-KP-NAME",
+   "text": "**Fett** mitten\tim Text und ein sehr_langes_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Wort.",
+   "kopf": {
+    "arzt": "kp",
+    "geb": "1950-01-01"
+   },
+   "soll": {
+    "seiten": 1,
+    "wenden": [],
+    "titel": [],
+    "unterschrift_seite": 1,
+    "qr_seite": 1,
+    "mammo": false
+   }
+  }
+ ],
+ "saetze": [
+  [
+   "Vorschau.",
+   [
+    "",
+    true
+   ]
+  ],
+  [
+   "Befundvorschau.",
+   [
+    "",
+    true
+   ]
+  ],
+  [
+   "Befund-Vorschau zeigen.",
+   [
+    "",
+    true
+   ]
+  ],
+  [
+   "Druckansicht.",
+   [
+    "",
+    true
+   ]
+  ],
+  [
+   "Mäßige Gonarthrose. Vorschau.",
+   [
+    "Mäßige Gonarthrose.",
+    true
+   ]
+  ],
+  [
+   "Vorschlag übernehmen.",
+   [
+    "Vorschlag übernehmen.",
+    false
+   ]
+  ],
+  [
+   "Die Vorschau ist gut.",
+   [
+    "Die Vorschau ist gut.",
+    false
+   ]
+  ],
+  [
+   "Vorschau bitte.",
+   [
+    "",
+    true
+   ]
+  ]
+ ],
+ "kuerzel": [
+  [
+   "rg",
+   true
+  ],
+  [
+   "kp",
+   false
+  ],
+  [
+   "RG",
+   true
+  ],
+  [
+   "",
+   false
+  ]
+ ]
+}

@@ -64,6 +64,7 @@ import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
 import nur_befund as _nbf  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Rechnung (gemeinsam mit der Übung)
 import nb_sitzung as _nbs  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ablauf der EXE (Tk-frei)
+import druckansicht as _druck  # kaiscribe-besprochenes-bauen-n1: Befund-Vorschau (Druckansicht) vor EOL, nur Ansicht
 import nachbefund as _nachb  # kaiscribe-nachbefund-n1: Gerüst nur aus den noch nicht befundeten Leistungen (Konzept §16)
 import types as _types
 import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
@@ -2134,6 +2135,10 @@ class RaKScribeApp(ctk.CTk):
                     self._nb_zuruecksetzen()
                 elif art == "nb_strg_z":
                     self._rueckgaengig()
+                elif art == "nb_druck":           # kaiscribe-besprochenes-bauen-n1: ⋯ → Vorschau (Druckansicht)
+                    self._druck_vorschau("Selbsttest")
+                elif art == "nb_druck_zu":
+                    self._druck_schliessen()
                 self.after(1200, lambda p=phase: dump(p))
             elif phase.startswith("kp_"):
                 # kaiscribe-kompakt-n1 (Fall K): kp_kompakt / kp_voll (Menü-Wahl), kp_uebernehmen, kp_struktur, kp_zurueck,
@@ -3538,6 +3543,7 @@ class RaKScribeApp(ctk.CTk):
             return False
         self._satzzeichen_jetzt()          # kaiscribe-punkt-satzende-n1: nie „… Trauma Punkt“ an CAS/RIS
         self._nummern_jetzt(sofort=True)   # kaiscribe-nummern-zeller-n1: was nach CAS geht, ist lückenlos nummeriert
+        self._druck_schliessen()           # kaiscribe-besprochenes-bauen-n1: Vorschau zeigt nach EOL nichts Altes mehr
         return True
 
     def _satzzeichen_jetzt(self):
@@ -5341,7 +5347,8 @@ class RaKScribeApp(ctk.CTk):
                 "ereignisse": len(getattr(s, "ereignisse", []) or []), "eol_vorgemerkt": bool(s is not None and s.eol.vorgemerkt),
                 "rot": len(getattr(st, "rot", []) or []), "notizen": list(getattr(st, "notizen", []) or []),
                 "leiste": sorted((getattr(self, "nb_knoepfe", {}) or {}).keys()),
-                "schalter": self._nb_schalter(), "einbau": str(getattr(self, "_einbau", "") or "")}
+                "schalter": self._nb_schalter(), "einbau": str(getattr(self, "_einbau", "") or ""),
+                "druck": self._druck_zustand()}
 
     def _nb_widgets_bauen(self):
         rc = self._right_card
@@ -5742,8 +5749,11 @@ class RaKScribeApp(ctk.CTk):
         Abschnitt dann wörtlich ein, nichts geht verloren)."""
         s = self._nb
         st, alt = None, False
+        druck = False
         if text and s is not None:
             rest, alt = _nbs.alte_ansicht_heraus(text)
+            if self._druck_an():
+                rest, druck = _nbs.vorschau_heraus(rest)
             if rest.strip():
                 s.senf = self._nb_senf() or s.senf
                 feld = self.result_text.get("1.0", "end-1c")
@@ -5770,7 +5780,7 @@ class RaKScribeApp(ctk.CTk):
                 f"{len(s.ereignisse)} Ereignis(se), rot {len(st.rot)}" + (" – Markierung ersetzt" if job.get("marke") else ""))
             self._nb_anwenden(st)
             self._nb_beschreiben(st)
-        elif text and not alt:
+        elif text and not alt and not druck:
             log("[NURBEFUND] Abschnitt ohne Befundtext")
         elif not job["leer"] and not text:
             log("[NURBEFUND] Abschnitt nicht erkannt – nichts eingearbeitet (Aufnahme bleibt erhalten)")
@@ -5778,6 +5788,11 @@ class RaKScribeApp(ctk.CTk):
         if alt:
             self._nb_alte_ansicht("Sprache")
         self._nb_warten_abarbeiten()
+        if druck:
+            self._druck_wunsch = True
+        if getattr(self, "_druck_wunsch", False) and not getattr(self, "_erg_offen", 0) and not alt:
+            self._druck_wunsch = False
+            self.after(10, lambda: self._druck_vorschau("Sprache"))
         if job["fertig"]:
             if getattr(self, "_erg_offen", 0):
                 return
@@ -5930,6 +5945,8 @@ class RaKScribeApp(ctk.CTk):
         m.add_command(label="Diktat ausblenden" if getattr(self, "_nb_diktat_zeigen", False) else "Diktat einblenden",
                       command=self._nb_diktat_umschalten)
         m.add_command(label="? Spickzettel (Sprachbefehle)", command=self._nb_spickzettel)
+        if self._druck_an():
+            m.add_command(label="Vorschau (Druckansicht) – nur ansehen", command=lambda: self._druck_vorschau("Menü"))
         m.add_separator()
         m.add_command(label="Alte Ansicht (Diktat | Befund wie bisher)", command=lambda: self._nb_alte_ansicht("Menü"))
         try:
@@ -5943,6 +5960,104 @@ class RaKScribeApp(ctk.CTk):
         zeilen += ["", "Leiste: " + " · ".join(f"{z.get('zeichen')} {z.get('name')}" for z in _nbs.leiste()),
                    "", _nbs.FALLS_ES_KLEMMT]
         messagebox.showinfo("Nur Befund – Sprachbefehle", "\n".join(zeilen))
+
+    # ── Befund-Vorschau / Druckansicht (Georg 17.12.2026 „Ja“, kaiscribe-besprochenes-bauen-n1) ──────────────────────
+    def _druck_an(self):
+        """Vorschau für den Arzt dieses Falls? (nur Nur-Befund-Ansicht; Schalter je Kürzel: rg an, kp aus)"""
+        if self._nb is None:
+            return False
+        a = getattr(self, "_cas", None)
+        kz = str(getattr(a, "benutzer", "") or "").strip().lower() if a is not None else ""
+        return _nbs.vorschau_an(kz or getattr(self._nb, "kuerzel", ""))
+
+    def _druck_kopf(self):
+        """Kopf der Vorschau: Untersuchungstag heute, Zuweiser aus dem CAS-Kontext, Kürzel/Arzt; Name/geb. setzt erst CAS."""
+        a = getattr(self, "_cas", None)
+        kz = str(getattr(a, "benutzer", "") or "").strip().lower() if a is not None else ""
+        kz = kz or str(getattr(self._nb, "kuerzel", "") or "")
+        k = (getattr(a, "kontext", None) or {}) if a is not None else {}
+        return {"name": "(Patient laut CAS)", "geb": "", "datum": time.strftime("%Y-%m-%d"),
+                "zuweiser": " ".join(str(k.get("zuweiser") or "").split()), "kuerzel": kz, "arzt": kz}
+
+    def _druck_vorschau(self, wodurch):
+        """⋯ → Vorschau bzw. Sprachbefehl „Vorschau“: fertiger Befund mit Briefkopf, Unterschrift und QR in einem eigenen
+        Fenster. NUR ANSICHT – Befundfeld, CAS und Brücke bleiben unberührt; Schließen (Esc) = zurück zum Befund."""
+        if not self._druck_an():
+            self._kurzhinweis("Vorschau ist für dieses Kürzel ausgeschaltet")
+            return None
+        if self._job.zustand == _js.PROCESSING or getattr(self, "_erg_offen", 0):
+            self._druck_wunsch = True
+            self._kurzhinweis("Vorschau kommt, sobald alles eingearbeitet ist", 6000)
+            return None
+        try:
+            feld = self.result_text.get("1.0", "end-1c")
+            text = _druck.text_aus_befund(feld, br.ergebnis_lueckenlos, br.stt_woerter_befund)
+            seiten = _druck.seiten(text, self._druck_kopf())
+        except Exception:
+            log_exception("[VORSCHAU] Rechnen")
+            self._kurzhinweis("Vorschau nicht möglich – Befund bleibt unverändert")
+            return None
+        self._druck_schliessen()
+        try:
+            top = tk.Toplevel(self)
+            top.title(f"Befund-Vorschau – {_druck.VORSCHAU_HINWEIS}")
+            m = 1.15
+            hoch = max(400, min(int(self.winfo_screenheight()) - 120, int((_druck.H + 40) * m)))
+            top.geometry(f"{int(_druck.W * m) + 46}x{hoch}")
+            leiste = tk.Frame(top, bg="#2b2b2b")
+            leiste.pack(side="top", fill="x")
+            tk.Label(leiste, text=f"👁 {_druck.VORSCHAU_HINWEIS} · {len(seiten)} Seite(n)", bg="#2b2b2b", fg="#ffffff",
+                     font=(UI_FONT, 11)).pack(side="left", padx=8, pady=6)
+            tk.Button(leiste, text="Schließen (Esc)", command=self._druck_schliessen).pack(side="right", padx=8, pady=4)
+            rahmen = tk.Frame(top, bg="#6b6b6b")
+            rahmen.pack(side="top", fill="both", expand=True)
+            lw = tk.Canvas(rahmen, bg="#6b6b6b", highlightthickness=0)
+            sb = tk.Scrollbar(rahmen, orient="vertical", command=lw.yview)
+            lw.configure(yscrollcommand=sb.set)
+            sb.pack(side="right", fill="y")
+            lw.pack(side="left", fill="both", expand=True)
+            gesamt = _druck.tk_zeichnen(lw, seiten, m)
+            lw.configure(scrollregion=(0, 0, int(_druck.W * m) + 24, int(gesamt) + 12))
+            lw.bind("<MouseWheel>", lambda e: lw.yview_scroll(int(-e.delta / 120) or (-1 if e.delta > 0 else 1), "units"))
+            top.bind("<Escape>", lambda e: self._druck_schliessen())
+            top.protocol("WM_DELETE_WINDOW", self._druck_schliessen)
+            try:
+                top.transient(self)
+                top.lift()
+                top.focus_force()
+            except Exception:
+                pass
+            self._druck_fenster = top
+            self._druck_seiten = len(seiten)
+            log(f"[VORSCHAU] geöffnet ({wodurch}): {len(seiten)} Seite(n), nur Ansicht")
+        except Exception:
+            log_exception("[VORSCHAU] Fenster")
+            self._kurzhinweis("Vorschau nicht möglich – Befund bleibt unverändert")
+            return None
+        return len(seiten)
+
+    def _druck_schliessen(self):
+        top = getattr(self, "_druck_fenster", None)
+        self._druck_fenster = None
+        if top is None:
+            return
+        try:
+            top.destroy()
+            log("[VORSCHAU] geschlossen – zurück zum Befund")
+        except Exception:
+            pass
+        try:
+            self.result_text.focus_set()
+        except Exception:
+            pass
+
+    def _druck_zustand(self):
+        top = getattr(self, "_druck_fenster", None)
+        try:
+            offen = bool(top is not None and top.winfo_exists())
+        except Exception:
+            offen = False
+        return {"an": self._druck_an(), "offen": offen, "seiten": getattr(self, "_druck_seiten", 0) if offen else 0}
 
     # ── Notausgang „Alte Ansicht“ (Nachtrag Georg 15.12.: „Schau bitte dass es morgen bei mir sicher funktioniert.“) ──
     def _nb_alte_ansicht(self, wodurch):

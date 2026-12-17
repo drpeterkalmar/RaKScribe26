@@ -61,7 +61,8 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten } from './nurBefund.ts';
+import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus } from './nurBefund.ts';
+import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
@@ -1396,6 +1397,17 @@ export default function App() {
   const [nbZielGemerkt, setNbZielGemerkt] = useState<NbZiel>('vidierliste');
   const [nbDiktatZeigen, setNbDiktatZeigen] = useState<boolean>(false);
   const [nbMenue, setNbMenue] = useState<boolean>(false);
+  // kaiscribe-besprochenes-bauen-n1: Befund-Vorschau (Druckansicht, Georg 17.12.2026) – nur Ansicht
+  const [druck, setDruck] = useState<DruckSeite[] | null>(null);
+  const druckWunschRef = useRef<boolean>(false);
+  // Befund-Vorschau: Esc schließt (zurück zum Befund)
+  useEffect(() => {
+    if (!druck) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDruck(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [druck]);
+
   const [nbSpick, setNbSpick] = useState<boolean>(false);
   const [nbTippen, setNbTippen] = useState<string>('');
   const [nbMarke, setNbMarke] = useState<{ alt: string; nr: number; von: number; bis: number } | null>(null);
@@ -1604,7 +1616,10 @@ export default function App() {
       const ev = await quelle.catch(() => null);
       if (ev && fall === ueFallRef.current) await nbRechnen(ev);
     }).catch((err: unknown) => { setStatusText('⚠ Einarbeitung fehlgeschlagen: ' + fehlermeldung(err)); })
-      .finally(() => { nbOffenSetzen(nbOffenRef.current - 1); nbFertigPruefen(); });
+      .finally(() => {
+        nbOffenSetzen(nbOffenRef.current - 1); nbFertigPruefen();
+        if (druckWunschRef.current && !nbOffenRef.current) { druckWunschRef.current = false; setTimeout(() => druckOeffnenRef.current(), 0); }
+      });
   };
   /** §3: vorgemerkte EOL ausführen, sobald alles eingearbeitet ist (rote Zeilen blockieren nicht). */
   // zu = Aufnahme ist gerade geschlossen worden (statusRef zieht erst beim nächsten Zeichnen nach) – kaiscribe-nb-aufnahme-fehlt-n1:
@@ -1646,10 +1661,29 @@ export default function App() {
   };
   const nbEreignisAus = (text: string, marke: { alt: string; nr: number } | null, ton?: NbTon): NbEreignis =>
     ({ ...(marke ? { art: 'ersetzen' as const, alt: marke.alt, nr: marke.nr, text } : { art: 'diktat' as const, text }), ...(ton || {}) });
+  /** Befund-Vorschau (Druckansicht, Georg 17.12.2026): fertiger Befund mit Briefkopf, Unterschrift, QR – NUR Ansicht
+   *  (≡ EXE: druckansicht.text_aus_befund + seiten). Speichert/sendet nichts, ändert das Befundfeld nicht. */
+  const druckOeffnen = () => {
+    if (!vorschauAn(ueAngemeldet)) { setStatusText('Vorschau ist für dieses Kürzel ausgeschaltet'); return; }
+    if (nbOffenRef.current) { druckWunschRef.current = true; setStatusText('Vorschau kommt, sobald alles eingearbeitet ist'); return; }
+    const text = sttWoerterBefund(ergebnisLueckenlos(structuredReportRef.current, null)).trim();
+    setNbMenue(false);
+    setDruck(druckSeiten(text, { name: ueFallRef.current?.id || '', datum: ueTagRef.current, kuerzel: ueAngemeldet, arzt: ueAngemeldet }));
+  };
+  const druckOeffnenRef = useLatest(druckOeffnen);
+  /** Sprachbefehl „Vorschau“ (eigener Satz) aus dem Diktat nehmen → Rest (leer = nur der Befehl). */
+  const druckAusDiktat = (t: string): string => {
+    if (!vorschauAn(ueAngemeldet)) return t;
+    const [rest, gef] = vorschauHeraus(t);
+    if (gef) druckWunschRef.current = true;
+    return rest.trim();
+  };
   /** Getippter Satz (Übung ohne Mikrofon, Handy): genau wie ein diktierter Abschnitt. */
   const nbTippenSenden = () => {
-    const t = nbTippen.trim();
-    if (!t || !ueFallRef.current) return;
+    const t0 = nbTippen.trim();
+    if (!t0 || !ueFallRef.current) return;
+    const t = druckAusDiktat(t0);
+    if (!t) { setNbTippen(''); druckWunschRef.current = false; druckOeffnen(); return; }
     const m = nbMarkeRef.current || nbMarkeFesthalten();
     setNbTippen('');
     setTranscript(x => (x ? x + ' ' : '') + t);
@@ -1686,8 +1720,10 @@ export default function App() {
         const t = applyMisheard(roh, MISHEARD_COMPILED).trim();
         if (!t) { setStatusText('⚠ Abschnitt nicht erkannt – bitte noch einmal diktieren'); return null; }
         setTranscript(x => (x ? x + ' ' : '') + t);
+        const tb = druckAusDiktat(t);         // „Vorschau“ als eigener Satz → nach dem Einarbeiten öffnen
+        if (!tb) return null;
         const v0 = s0 / 16000;
-        return nbEreignisAus(t, marke, { ton: [Math.round(v0 * 1000) / 1000, Math.round(ende / 16) / 1000],
+        return nbEreignisAus(tb, marke, { ton: [Math.round(v0 * 1000) / 1000, Math.round(ende / 16) / 1000],
           ...(woerter.length ? { woerter: woerter.map(w => ({ w: w.w, von: Math.round((v0 + w.von) * 1000) / 1000, bis: Math.round((v0 + w.bis) * 1000) / 1000 })) } : {}) });
       })());
     }
@@ -2330,6 +2366,8 @@ export default function App() {
                   <button role="menuitem" onClick={() => { setNbMenue(false); nbZuruecksetzen(); }}>Reset (Gerüst)</button>
                   <button role="menuitem" onClick={() => { setNbMenue(false); befundLeeren(); }}>Clear all</button>
                   <button role="menuitem" onClick={() => { setNbMenue(false); void befundUmbauenKnopf(); }}>Restructure (KI)</button>
+                  {vorschauAn(ueAngemeldet) && <button role="menuitem" onClick={() => { setNbMenue(false); druckOeffnen(); }}
+                    title="Fertiger Befund mit Briefkopf, Unterschrift und QR – nur ansehen (auch: „Vorschau“ sagen)">👁 Vorschau (Druckansicht)</button>}
                   <button role="menuitem" onClick={() => { setNbMenue(false); setNbSpick(true); }}>? Spickzettel</button>
                   <button role="menuitem" onClick={() => { setNbMenue(false); setNbDiktatZeigen(v => !v); }}>{nbDiktatZeigen ? 'Diktatfenster ausblenden' : 'Diktatfenster zeigen (Diagnose)'}</button>
                 </div>
@@ -2449,6 +2487,30 @@ export default function App() {
         </div>
       )}
 
+      {druck && (
+        <div className="gate gate-top druck-gate" role="dialog" aria-modal="true" aria-label="Befund-Vorschau"
+          onMouseDown={e => { if (e.target === e.currentTarget) setDruck(null); }}>
+          <div className="druck-karte">
+            <div className="druck-leiste">
+              <span>👁 {VORSCHAU_HINWEIS} · {druck.length} {druck.length === 1 ? 'Seite' : 'Seiten'}</span>
+              <button className="btn btn-primary btn-sm" onClick={() => setDruck(null)} autoFocus>Schließen (Esc)</button>
+            </div>
+            <div className="druck-seiten">
+              {druck.map(p => (
+                <svg key={p.nr} className="druck-seite" viewBox={`0 0 ${DRUCK_W} ${DRUCK_H}`} role="img" aria-label={`Seite ${p.nr}`}>
+                  <rect x="0" y="0" width={DRUCK_W} height={DRUCK_H} fill="#fff" />
+                  {p.ops.map((op, i) => op.a === 'text'
+                    ? <text key={i} x={op.x} y={op.y} fontSize={op.g} fontWeight={op.b ? 700 : 400} fill={op.c} xmlSpace="preserve"
+                        fontFamily="Helvetica, Arial, sans-serif">{op.s}</text>
+                    : op.a === 'linie' ? <line key={i} x1={op.x1} y1={op.y1} x2={op.x2} y2={op.y2} stroke={op.c} strokeWidth={op.d} />
+                    : op.a === 'ellipse' ? <ellipse key={i} cx={op.cx} cy={op.cy} rx={op.rx} ry={op.ry} stroke={op.c} strokeWidth={op.d} fill={op.f ? op.c : 'none'} />
+                    : <rect key={i} x={op.x} y={op.y} width={op.w} height={op.h} stroke={op.c} strokeWidth={op.d} fill="none" />)}
+                </svg>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       {nbSpick && (
         <div className="gate gate-top" role="dialog" aria-modal="true" onMouseDown={e => { if (e.target === e.currentTarget) setNbSpick(false); }}>
           <div className="gate-card nb-spick">

@@ -139,6 +139,10 @@
    "geht ins Ergebnis, die Beschreibung zieht mit"
   ],
   [
+   "„Vorschau“ (⋯ → Vorschau)",
+   "fertiger Befund mit Briefkopf, Unterschrift und QR – nur Ansicht; Schließen (Esc) = zurück zum Befund"
+  ],
+  [
    "„Fertig“",
    "EOL (wartet, bis alles eingearbeitet ist)"
   ]
@@ -378,5 +382,12 @@
    "rechts": "vor"
   },
   "rueckfrage_knopf": "Rückfrage an Arzt"
+ },
+ "vorschau": {
+  "_doc": "Befund-Vorschau („Druckansicht“) vor EOL – Georg 17.12.2026 „Ja“ (kaiscribe-besprochenes-bauen-n1): fertiger Befund mit Briefkopf wie Word/Befund-PDF, Unterschrift, QR rechts unter der Unterschrift, mehrseitig „---bitte wenden---“ am Ende von Seite 1. Nur Ansicht: speichert/sendet nichts, ändert nichts im Befund oder in CAS. Knopf ⋯ → Vorschau, Sprachbefehl als eigener Satz. Rechnung: source_code/druckansicht.py ≡ web_app/src/druckansicht.ts. Schalter je Kürzel: kuerzel (rg an, kp aus).",
+  "kuerzel": [
+   "rg"
+  ],
+  "muster": "^(?:befund\\s*-?\\s*)?(?:vorschau|druckansicht|druck\\s+ansicht)(?:\\s+(?:zeigen|anzeigen|bitte|öffnen))?$"
  }
 }

@@ -3761,6 +3761,35 @@
     ]
    },
    "notiz": "Soll-Fälle NS-*; Gate tests/offline/test_nervensono.py (EXE-Kette Nur-Befund + klassisch mit Attrappe, Schalter)"
+  },
+  {
+   "id": "nb-befund-vorschau",
+   "titel": "Befund-Vorschau („Druckansicht“) vor EOL (rg an, kp aus): ⋯ → „Vorschau (Druckansicht)“ bzw. Sprachbefehl „Vorschau“/„Druckansicht“ als eigener Satz → fertiger Befund mit Briefkopf wie Word/Befund-PDF (Vorlage KaiRIS-Befund-PDF: Wortmarke, Ärzte, Adressblock, „BEFUND“, Name/geb., „Graz, am …/Kürzel/“, ZW, Fuß mit Archiv-Satz), Untersuchungstitel fett + unterstrichen, „Ergebnis:“ fett, „## Befund“ ohne eigene Zeile, 2 Leerzeilen zwischen Untersuchungen, Gruß „Mit bestem Dank für die Überweisung / und herzlichem Gruß“, Unterschrift des Arztes, QR-Feld rechts UNTER der Unterschrift, Mammo mit Erst- und Zweitbefunder; mehrseitig „---bitte wenden---“ fett mittig am Ende von Seite 1 (nur dort). NUR Ansicht: speichert/sendet nichts, Befundfeld und CAS unverändert; Schließen (Esc) = zurück zum Befund; EOL wie bisher (schließt die Vorschau). EXE ≡ Übung wörtlich (druckansicht.py ≡ druckansicht.ts).",
+   "quelle": "Georg Riegler 16.12.2026 („Gibt es eine Befundansicht vor dem Verschicken des befundes?“) und 17.12.2026 Nachtrag 1 („Ja“ zur Druckansicht); Brief kaiscribe-besprochenes-bauen-n1",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "notiz": "Soll-Fälle tests/regel_register/vorschau_faelle.json (VS-1SEITE, VS-MEHRSEITIG, VS-MAMMO, VS-MEHRERE-UNTERSUCHUNGEN); Gate tests/offline/test_druckansicht.py (+ Web-Parität), EXE-Ablauf test_nur_befund_exe_ui.py Teil 10, Browser tools/uebung/e2e_uebung_web.py --vorschau",
+   "pruefwort": {
+    "source_code/druckansicht.py": [
+     "WENDEN = \"---bitte wenden---\"",
+     "GRUSS = (\"Mit bestem Dank für die Überweisung\", \"und herzlichem Gruß\")",
+     "x0, y0 = RECHTS - q, y - ZEILE + 3.5"
+    ],
+    "web_app/src/druckansicht.ts": [
+     "export const WENDEN = '---bitte wenden---';",
+     "const x0 = RECHTS - q, y0 = y - ZEILE + 3.5;"
+    ],
+    "source_code/nb_sitzung.py": [
+     "def vorschau_heraus(text):"
+    ],
+    "source_code/RaKScribe.py": [
+     "rest, druck = _nbs.vorschau_heraus(rest)",
+     "self._druck_schliessen()           # kaiscribe-besprochenes-bauen-n1"
+    ],
+    "nur_befund_regeln.json": [
+     "\"vorschau\": {"
+    ]
+   }
   }
  ]
 }

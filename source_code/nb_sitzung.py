@@ -108,6 +108,31 @@ def alte_ansicht_heraus(text):
     return (" ".join(rest) if gefunden else (text or "")), gefunden
 
 
+def _vorschau_muster():
+    m = str((nb.regeln().get("vorschau") or {}).get("muster") or "")
+    return re.compile(m, re.I) if m else None
+
+
+def vorschau_heraus(text):
+    """Sprachbefehl „Vorschau“ / „Druckansicht“ (nur als eigener Satz, Georg 17.12.2026) aus einem Abschnitt nehmen →
+    (Rest, gefunden). ≡ web_app/src/nurBefund.ts vorschauHeraus."""
+    mu = _vorschau_muster()
+    if mu is None:
+        return text or "", False
+    rest, gefunden = [], False
+    for s in nb.saetze(text or ""):
+        if mu.match(s.strip().rstrip(".!?").strip()):
+            gefunden = True
+        else:
+            rest.append(s)
+    return (" ".join(rest) if gefunden else (text or "")), gefunden
+
+
+def vorschau_an(kuerzel):
+    """Befund-Vorschau für dieses Kürzel? (nur_befund_regeln.json → vorschau.kuerzel; rg an, kp aus)"""
+    return str(kuerzel or "").strip().lower() in [str(k).lower() for k in (nb.regeln().get("vorschau") or {}).get("kuerzel") or []]
+
+
 # ───────────────────────────── Oberfläche (≡ web_app/src/nurBefund.ts) ─────────────────────────────
 def leiste():
     return list(nb.regeln().get("leiste") or [])
