@@ -116,6 +116,21 @@ _DIAGNOSE_WORT = re.compile(r"syndrom|meralgi|\bkts\b|\bcts\b|\bsus\b|\btos\b|wa
                             r"tarsal|karpal|carpal|kubital|cubital|supinator|outlet|morton", re.I)
 _DIAGNOSE_NAME = re.compile(r"syndrom|meralgi|\b(?:kts|cts|sus|tos)\b", re.I)   # Diagnose (nicht Ortsangabe)
 _NERV_RE = [(i, name, v, re.compile(m, re.I)) for i, name, v, m in NERVEN]
+_BEFUND_AM = re.compile(r"^\s*(?:[\wäöüß-]+\s+){0,2}(?:befund|bild|darstellung|zustand)\s+(?:am|an\s+der|an\s+den|des|der|"
+                        r"entlang\s+des|im\s+bereich\s+des|im\s+verlauf\s+des|vom)\s+", re.I)
+# Ergebnis-Punkt ohne Nerv bekommt Nerv + Seite davor nur, wenn er kein eigenes Subjekt hat („Im Sulcus deutlich
+# aufgetrieben.“), nicht bei „Zusätzliche deutliche narbige Veränderungen …“ / „Bild eines … am Ellbogen rechts“
+_OHNE_SUBJEKT = re.compile(r"^(?:im|am|in|an|auf|entlang|proximal|distal|oberhalb|unterhalb|knapp|mit|ohne|zentral|"
+                           r"(?:deutlich|gering\w*|mäßig\w*|mässig\w*|leicht\w*|stark|ausgeprägt\w*|hochgradig\w*|"
+                           r"diskret\w*|minimal\w*)\s+(?-i:[a-zäöüß])|verdickt|aufgetrieben|geschwollen|ödematös)", re.I)
+_KOPFZEILE = re.compile(r"^\s*(?:hochauflösende[rns]?\s+|hochaufloesende[rns]?\s+)?(?:ultraschall|sonogra(?:ph|f)ie|"
+                        r"nervensonogra(?:ph|f)ie|nervenultraschall)\b", re.I)
+_EINGRIFF = re.compile(r"blockade|injektion|infiltration|\d\s*(?:ml|mg)\b|xylo|carbo|volon|komplikation", re.I)
+# kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026): „Unauffälliger (sonographischer) Befund am/entlang des Nervus medianus
+# rechts.“ = „Nervus medianus rechts unauffällig.“ (vorher: „Nerv nicht erkannt“, kein Ergebnis)
+_UNAUF_KOPF = re.compile(r"^\s*(?:sonogra(?:ph|f)isch\s+)?(?:un[\s-]?auffällige[rsn]?|regelrechte[rsn]?|normale[rsn]?)\s+"
+                         r"(?:sonogra(?:ph|f)ische[rsn]?\s+)?(?:befund|darstellung)\s+(?:am|an\s+der|an\s+den|des|der|"
+                         r"entlang\s+des|im\s+bereich\s+des|im\s+verlauf\s+des|vom)\s+", re.I)
 _OHNE_RE = [(i, name, None, re.compile(m, re.I)) for i, name, m in OHNE_VORLAGE]
 # „Nervus <Wort>“/„N. <Wort>“ – irgendein Nerv (unbekannt, wenn keines der Muster oben passt)
 _IRGENDEIN = re.compile(r"(?<![a-zäöüß])(?:nervus|nervi|nerv|n\.)\s*([a-zäöüß]{3,}(?:\s+[a-zäöüß]{4,})?)", re.I)
@@ -130,7 +145,10 @@ _KOPF_FUELL = {"hochauflösende", "hochaufloesende", "nervensonographie", "nerve
                "linke", "linkes", "rechts", "links", "beidseits", "bds", "beidseitig", "us", "gezielte", "gezielt",
                "ultraschallgezielte", "ultraschall-gezielte", "nervus", "nerv", "n", "n.", "nervi", "plexus", "ramus",
                "r.", "superficialis", "neu", "neuer", "neue", "abschnitt", "dann", "noch", "erfolgt", "erfolgte",
-               "es", "eine", "einer", "ein"}
+               "es", "eine", "einer", "ein",
+               # kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026): „Hochauflösender Ultraschall N. ulnaris rechts“
+               "hochauflösender", "hochauflösenden", "hochaufloesender", "hochaufloesenden", "ultraschalls",
+               "infrapatellaris"}
 _SEITE_RE = re.compile(r"(?<![a-zäöüß])(rechts|rechte[nrsm]?|re\.|links|linke[nrsm]?|li\.|beidseits|beidseitig\w*|bds\.?|"
                        r"beide[nr]?\s+seiten)(?![a-zäöüß])", re.I)
 _UNAUF = re.compile(r"(?<![a-zäöüß])(?:un[\s-]?auf+[\s-]?f?(?:ä|ae|a|e)l+i?e?g\w*|o\.?\s?b\.|ohne\s+(?:path\w*\s+)?befund|"
@@ -340,8 +358,21 @@ def planen(diktat, cas=None, geruest_teile=()):
         return a
 
     for s in _satz_zerlegen(diktat):
+        mu = _UNAUF_KOPF.match(s)
+        if mu is not None and _kopf_nerv(s[mu.end():]) is not None:
+            s = s[mu.end():].rstrip(" .") + " unauffällig."
         if _REST.match(s.strip()):
             p.rest_unauffaellig = True
+            continue
+        mb2 = _BEFUND_AM.match(s)
+        n_am = _kopf_nerv(s[mb2.end():]) if mb2 is not None and _blockade_kopf(s) is None else None
+        if n_am is not None:
+            # kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026): „Unveränderter Befund am Plexus brachialis links mit …“
+            # gehört zum Plexus (vorher an den vorigen Abschnitt, z. B. N. peroneus, angehängt)
+            _r, sd = _rest_nach_kopf(s[mb2.end():], n_am)
+            if not sd and akt is not None and akt.nerv is not None and akt.nerv.id == n_am.id:
+                sd = akt.seite
+            finde_oder_neu("nerv", n_am, sd).saetze.append(s)
             continue
         mb = _blockade_kopf(s)
         if mb is not None:
@@ -370,6 +401,20 @@ def planen(diktat, cas=None, geruest_teile=()):
                     p.hinweise.append(NERV_UNKLAR.format(satz=s[:80]))
             if not seite and akt is not None and n is not None and akt.nerv is not None and akt.nerv.id == n.id:
                 seite = akt.seite
+            # kaiscribe-nervensono-n1-vm: dieselbe Blockade nochmals genannt („… Blockade des N. saphenus links
+            # durchgeführt.“) = derselbe Abschnitt (vorher zwei gleiche Blockade-Abschnitte)
+            gleich = next((x for x in p.abschnitte if x.art == "blockade" and n is not None and x.nerv is not None
+                           and x.nerv.id == n.id and (x.seite == seite or not seite or not x.seite)), None)
+            if gleich is None and n is None and not unbekannter_nerv(nach):
+                bl = [x for x in p.abschnitte if x.art == "blockade"]     # „Ultraschall-gezielte Blockade durchgeführt.“
+                gleich = bl[-1] if len(bl) == 1 and (not seite or bl[-1].seite in ("", seite)) else None
+            if gleich is not None:
+                if seite and not gleich.seite:
+                    gleich.seite, gleich.seite_aus = seite, "diktat"
+                if re.search(r"\d\s*(?:ml|mg)\b|xylo|carbo|volon", rest, re.I):
+                    gleich.medikamente = (gleich.medikamente + " " + rest).strip()
+                akt = gleich
+                continue
             a = Abschnitt(art="blockade", nerv=n, seite=seite, seite_aus="diktat" if seite else "")
             p.abschnitte.append(a)
             akt = a
@@ -387,9 +432,16 @@ def planen(diktat, cas=None, geruest_teile=()):
                 continue
             if not rest:
                 continue                         # nur „Nervus ulnaris rechts.“ – wählt den Abschnitt
-            if _ist_unauffaellig(rest):
+            if not a.seite:                      # „Nervus ulnaris sowie seine Endäste rechts unauffällig.“
+                sds = {seite_norm(m.group(1)) for m in _SEITE_RE.finditer(rest)}
+                if len(sds) == 1:
+                    a.seite, a.seite_aus = sds.pop(), "diktat"
+            if _ist_unauffaellig(rest) or (re.match(r"(?:sowie|und)\b", rest, re.I) and re.search(
+                    r"un[\s-]?auffällig\W*$", rest, re.I) and not patho(rest)):
                 a.unauffaellig = True
                 continue
+            if _KOPFZEILE.match(s) and not patho(s) and not _UNAUF.search(rest):
+                continue                         # Untersuchungs-Kopf (kein Befund) – kein Satz, kein Ergebnispunkt
             # „Nervus ulnaris rechts: im Sulcus verdickt“ → Rest; „Nervus ulnaris rechts im Sulcus verdickt“ → ganzer Satz
             if re.match(r"\s*(?:(?:rechts|links|re\.|li\.|beidseits|bds\.?)\s*)?[:,;–-]",
                         s[n.ende:], re.I):
@@ -424,6 +476,20 @@ def planen(diktat, cas=None, geruest_teile=()):
             akt.medikamente = (akt.medikamente + " " + s).strip()
             akt.saetze.append(s)
             continue
+        if akt.art == "blockade" and akt.nerv is not None and patho(s) and not _EINGRIFF.search(s):
+            # kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026: „Blockade des N. suralis links. Kleines Endneurom …“):
+            # ein Befund-Satz nach dem Blockade-Satz ist Diagnostik des Nervs → Nerv-Abschnitt (Ergebnis), vorher stand er
+            # im Blockade-Text und das Ergebnis des Nervs fehlte
+            n2 = nerv_finden(s) or akt.nerv
+            sd2 = seite_finden(s) or akt.seite
+            bl = akt
+            ziel = finde_oder_neu("nerv", n2, sd2 if sd2 != "beidseits" else akt.seite)
+            if p.abschnitte.index(ziel) > p.abschnitte.index(bl):          # Diagnostik vor die Blockade
+                p.abschnitte.remove(ziel)
+                p.abschnitte.insert(p.abschnitte.index(bl), ziel)
+            ziel.saetze.append(s)
+            akt = bl
+            continue
         if akt.art == "nerv" and _ist_unauffaellig(s):
             akt.unauffaellig = True
             continue
@@ -442,7 +508,10 @@ def planen(diktat, cas=None, geruest_teile=()):
                     for teil in _seiten_teile(s):
                         ts = seite_finden(teil)
                         if ts in ("", "beidseits", sd):
-                            b.saetze.append(_ohne_seite(teil, sd) if ts == sd else teil)
+                            # „Karpaltunnelsyndrom beidseits.“ → je Seite „… rechts.“/„… links.“ (vorher zweimal „beidseits“
+                            # im Ergebnis; kaiscribe-nervensono-n1-vm, echte Ordi-Befunde)
+                            b.saetze.append(_ohne_seite(teil, sd) if ts == sd else
+                                            _SEITE_RE.sub(sd, teil, count=1) if ts == "beidseits" else teil)
                 if any(seite_finden(t) == sd and _ist_unauffaellig(_ohne_seite(t, sd)) for s in a.saetze
                        for t in _seiten_teile(s)):
                     b.unauffaellig = True
@@ -587,7 +656,7 @@ _PATHO_NERV = re.compile(r"verdick|auftreib|aufgetrieben|schwell|kompression|kom
                          r"neurom|ödem|vergrößer|erhöht|hypoechogen|hyperäm|läsion|neuritis|irritation|luxation|instabil|"
                          r"kaliberschwank|kalibersprung|neuropath|syndrom|atroph|denervation|faszikulation|narbe|"
                          r"verwachs|verlagert|schnapp|zyste|ganglion|raumforder|tumor|schwannom|sanduhr|meralgi|"
-                         r"status post|zustand nach|release|tinel|pathologisch|auffällig", re.I)
+                         r"status post|zustand nach|release|tinel|pathologisch|auffällig|affektion|\b(?:cts|kts|sus|tos)\b", re.I)
 _VERNEINT = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,40}$", re.I)
 
 
@@ -690,10 +759,15 @@ def _blockade_text(a, templates, geruest_body=""):
     zusatz = [s for s in a.saetze[1:] if not re.search(r"\d\s*(?:ml|mg)\b", s, re.I)]
     if zusatz:
         body = body.rstrip() + " " + " ".join(zusatz)
+    # kaiscribe-nervensono-n1-vm (echte Ordi-Befunde: „Blockade. Hochgradige Ringband-Stenose A1 am Daumen rechts.“):
+    # ein Befund im Blockade-Abschnitt ohne Nerv gehört ins Ergebnis (vorher nur im Text, Ergebnis = nur die Blockade)
+    befunde = [_erg_ohne_csa(s) for s in zusatz if patho(s) and not _EINGRIFF.search(s)]
     erg = BLOCKADE_ERGEBNIS.format(des=f" des {a.nerv.name}" if a.nerv else "",
                                    seite=(" " + a.seite) if a.seite else "",
                                    mit=(" mit " + " und ".join(x for x in med if not x.startswith("[X]")))
                                    if any(not x.startswith("[X]") for x in med) else "")
+    if befunde:
+        erg = "\n".join(befunde + [erg])
     return body, erg, hinweise
 
 
@@ -728,12 +802,20 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
                            templates, None, (), alle_punkte=True)
         intern = lv.intern or intern
     # Ergebnis: Diagnose-Sätze zuerst (live_stand nahm die übrigen pathologischen Sätze schon auf)
-    if erg_punkte:
+    # kaiscribe-nervensono-n1-vm (Gutachter-Check echte Ordi-Befunde 2026): diktierte Pathologie, die live_stand nicht ins
+    # Ergebnis nahm („Geringgradige faszikuläre Auftreibungen entlang des N. medianus am Oberarm“), kommt dazu
+    erg_jetzt = re.sub(r"\W+", " ", intern.split("## Ergebnis", 1)[-1].lower())
+    nach = []
+    for x in rest:
+        kern = re.sub(r"\W+", " ", x.lower()).split()[:4]
+        if patho(x) and not _EINGRIFF.search(x) and not all(w in erg_jetzt for w in kern):
+            nach.append(_erg_ohne_csa(x))
+    if erg_punkte or nach:
         erg_punkte = [_erg_ohne_csa(x) for x in erg_punkte]
         zeilen = intern.split("\n")
         k = next(i for i, z in enumerate(zeilen) if z.strip() == "## Ergebnis")
         vorhanden = [z for z in zeilen[k + 1:] if z.strip() and z.strip() != _SENTINEL]
-        zeilen[k + 1:] = [p if p.rstrip().endswith(".") else p + "." for p in erg_punkte] + vorhanden
+        zeilen[k + 1:] = [p if p.rstrip().endswith(".") else p + "." for p in erg_punkte] + vorhanden + nach
         intern = "\n".join(zeilen)
     return intern, list(a.saetze)
 
@@ -753,7 +835,8 @@ def _mit_seite(z, seite, a=None, einzeln=False):
     if not t:
         return z
     if a is not None and a.nerv is not None and nerv_finden(t) is None and not _DIAGNOSE_WORT.search(t) \
-            and not t.lower().startswith(("unauffällig", "ultraschall")) and not _EIGENE_STRUKTUR.search(t):
+            and not t.lower().startswith(("unauffällig", "ultraschall")) and not _EIGENE_STRUKTUR.search(t) \
+            and _OHNE_SUBJEKT.match(t) and seite_finden(t) in ("", seite):
         return f"{a.nerv.name}{(' ' + seite) if seite else ''} {t[0].lower() + t[1:]}"
     if seite_finden(t) or not seite:
         return z

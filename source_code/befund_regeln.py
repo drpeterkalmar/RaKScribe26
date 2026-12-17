@@ -2705,6 +2705,10 @@ _NERV_NAME = re.compile(r"(?:(?<![a-zäöüß])n\.|nervus|nerv)\s*(medianus|ulna
 _NERV_PATHO = re.compile(r"verdick|auftreib|aufgetrieben|schwell|kompression|engpass|neurom|ödem|vergrößer|erhöht|hypoechogen|"
                          r"hyperäm|läsion|neuritis|irritation|luxation|instabil|einengung|kaliberschwank|neuropath|kompressions|"
                          r"syndrom|eingeengt|komprimiert")
+# kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026: „Narbenaffektion des Ramus infrapatellaris des N. saphenus“ bekam
+# „Unauffälliger Befund am N. saphenus“ davor) – nur fürs Diktat (der Vorlagen-Normaltext verneint diese Wörter oft)
+_NERV_PATHO_DIKTAT = re.compile(_NERV_PATHO.pattern + r"|affektion|narbe|atroph|meralgi|diskontinuit|discontinuit|defekt|"
+                                r"schwannom|tumor|ganglion|zyste")
 _BS_GROSS = re.compile(r"Beckenschiefstand von (\d+) mm(?:,\s*(rechts|links) tiefer(?:stehend)?)?")
 _HIPPO_SATZ = re.compile(r"^(?:Geringer Beckenschiefstand|Beckenschiefstand von|Kein Beckenschiefstand|Beinlängendifferenz von|"
                          r"Keine Beinlängendifferenz)")
@@ -3137,13 +3141,15 @@ def georg_2311(report, diktat="", templates=None):
                 punkte[k] = p
         # 53b Nerv unauffällig – kaiscribe-nervensono-n1 (Georg 17.12.2026): nie bei einer Blockade (Ergebnis = „Ultraschall-
         # gezielte Blockade … durchgeführt.“, Georgs Foto 16.12.) und nie ohne Ergebnis (unauffällig nur, wenn diktiert)
-        if _NERV_TITEL.search(titel) and "blockade" not in titel.lower() and punkte:
+        if _NERV_TITEL.search(titel) and "blockade" not in titel.lower() and punkte \
+                and not any(_punkt(p).lower().startswith("ultraschall-gezielte blockade") for p in punkte):
             mn = _NERV_NAME.search(titel) or _NERV_NAME.search(bef)
             if mn:
                 name = mn.group(1).lower()
-                nerv_patho = any(_bejaht(x.lower(), _NERV_PATHO) and (name in x.lower() or "nerv" in x.lower())
-                                 for x in [(diktat or "")[a:c] for a, c in diktat_saetze(diktat or "")]
-                                 + [bef[a:c] for a, c in saetze_mit_lage(bef)])
+                nerv_patho = any(_bejaht(x.lower(), _NERV_PATHO_DIKTAT) and (name in x.lower() or "nerv" in x.lower())
+                                 for x in [(diktat or "")[a:c] for a, c in diktat_saetze(diktat or "")]) \
+                    or any(_bejaht(x.lower(), _NERV_PATHO) and (name in x.lower() or "nerv" in x.lower())
+                           for x in [bef[a:c] for a, c in saetze_mit_lage(bef)])
                 if not nerv_patho and not any(name in p.lower() and "unauffällig" in p.lower() for p in punkte):
                     sd = wid_seite(titel) or (diktierte_seite(dk) if diktierte_seite(dk) in ("rechts", "links") else "")
                     satz = NERV_UNAUFFAELLIG.format(name=name, seite=(" " + sd) if sd else "")
