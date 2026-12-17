@@ -1089,33 +1089,33 @@ def _satz_falsch_nummern(ereignisse):
 
 
 def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
-            leistungen=None, antworten=None):
+            leistungen=None, antworten=None, kuerzel=None):
     """Wie _rendern; „Satz N falsch“ (Satz-Bibliothek) gilt sofort für den ganzen Befund (Senf/Vorbefund-Wortlaut).
     antworten (kaiscribe-diagnose-beschreibung-n1): KI-Antworten des Beschreibungs-Schritts {schluessel: Text}; None =
     Schritt aus (alte Aufrufer), {} = Schritt an, fehlende Antworten stehen in Stand.prompts."""
     if sb is None:
         return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen,
-                        antworten)
+                        antworten, kuerzel)
     sb.lokal_aus(_satz_falsch_nummern(ereignisse))
     try:
         return _rendern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen,
-                        antworten)
+                        antworten, kuerzel)
     finally:
         sb.lokal_aus(())
 
 
 def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="", ziel_start=None, senf=None,
-                 vorbefund=None, leistungen=None, antworten=None):
+                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern."""
     if (basis or "").strip():
         intern, ibl_saetze = intern_aus_text(basis), []
     return rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
-                   vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten)
+                   vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
 
 
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
-             leistungen=None, antworten=None):
+             leistungen=None, antworten=None, kuerzel=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
     auch Leisten-Klicks als Befehlstext) bzw. {"art": "ersetzen", "alt": <markierter Text>, "text": <Diktat>, "nr": k}
     (Markierung überdiktiert). ziel_start = gemerkte Einstellung des Arztes (Vidierliste/Schreibraum).
@@ -1130,7 +1130,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     rueck = []                                 # Rückgängig-Stapel: Funktionen, die den letzten Schritt zurücknehmen
 
     def aktuell():
-        return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx)
+        return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel)
 
     def senf_rein(nummern, ordnung, alle=False):
         if not punkte:
@@ -1321,7 +1321,8 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                                     + " – Vorbefund übernommen, Titel und Messwerte von heute")
 
     # ── Endstand ──
-    intern_neu, lv = _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=True, vb_ctx=vb_ctx)
+    intern_neu, lv = _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=True, vb_ctx=vb_ctx,
+                                    kuerzel=kuerzel)
     vb_info = getattr(lv, "vb_info", None) or {"pruef": [], "standard": [], "nachladen": False}
 
     def herkunft(satz):
@@ -1459,13 +1460,14 @@ def _rot_einsetzen(intern, zeilen):
     return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
 
 
-def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None):
+def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None, kuerzel=None):
     """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live)."""
     def _mit_punkt(s):
         return s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "."
     diktat = " ".join(((s.kopf + ": ") if s.kopf else "") + _mit_punkt(s) for s in D)
     lv = None
-    if diktat.strip() and ns is not None and (ns.aktiv(cas) or (not (intern or "").strip() and ns.diktat_ist_nerv(diktat))):
+    if diktat.strip() and ns is not None and (ns.aktiv(cas, kuerzel) or (not (intern or "").strip()
+                                                    and ns.diktat_ist_nerv(diktat, kuerzel))):
         # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono – je diktiertem Nerv ein eigener Abschnitt (Titel +
         # Normaltext der Einzel-Vorlage), Blockade eigener Abschnitt, Ergebnis nur aus dem Diktat
         lv = ns.live(intern, diktat, templates, cas)

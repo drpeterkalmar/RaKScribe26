@@ -191,14 +191,16 @@ class Ks:
     def senf_aktiv(self, kuerzel):
         return self.senf.aktiv(kuerzel, getattr(self.cfg, "senf_anzeige", ["kp"]))
 
-    def kontext(self, leistungen, bausteine):
+    def kontext(self, leistungen, bausteine, kuerzel=""):
         cas = None
         if leistungen:
             h = self.cv.CasHinweis(leistungen, self.templates)
             cas = h if (h or getattr(h, "dexa", None)) else None
         ik = self.ibl.IblKontext(bausteine, cas_leistungen=list(leistungen or [])) if bausteine else None
+        kw = {"kuerzel": str(kuerzel or "").strip().lower()} \
+            if "kuerzel" in getattr(self.pl.Kontext, "__dataclass_fields__", {}) else {}   # nervensono-n1: Arzt-Schalter
         return self.pl.Kontext(templates=self.templates, display_names=self.display, prompt="", llm=lambda _p: "",
-                               log=lambda *a: None, cas=cas, ibl=ik if ik else None)
+                               log=lambda *a: None, cas=cas, ibl=ik if ik else None, **kw)
 
     def fall(self, roh, kuerzel_liste, ablage, rechner):
         """roh (spiegel roh.json) → {kürzel: {ansicht, text, senf, ibl, hinweise}} (unmaskiert) + IB-Lab-Zähler."""
@@ -233,7 +235,7 @@ class Ks:
                 try:
                     kw = ({"ibl_roh": [dict(x) for x in liste_k or []]}          # ibl-auffaellig-n1 (KOALA roh)
                           if "ibl_roh" in self.kp.vorschlag.__code__.co_varnames else {})
-                    v = self.kp.vorschlag(leist, self.templates, senf=fertig, ctx=self.kontext(leist, bausteine_k),
+                    v = self.kp.vorschlag(leist, self.templates, senf=fertig, ctx=self.kontext(leist, bausteine_k, k),
                                           ibl_bausteine=bausteine_k, **kw)
                     text, hinweise = v.text or "", list(v.hinweise or []) + list(getattr(v, "senf_hinweise", []) or [])  # lws-becken-n1
                 except Exception as ex:   # noqa: BLE001
@@ -242,7 +244,7 @@ class Ks:
                 g = None
                 if self.normal_an(k):      # kaiscribe-geruest-n2 = RaKScribe._normalgeruest_pruefen (vor dem IB-Lab-Gerüst)
                     try:
-                        ctx = self.kontext(leist, bausteine_k)   # = _ibl_fuer_lauf (IblKontext nur mit Inhalt)
+                        ctx = self.kontext(leist, bausteine_k, k)   # = _ibl_fuer_lauf (IblKontext nur mit Inhalt)
                         g = self.ng.geruest(leist, self.templates, ctx, bausteine_k if ctx.ibl is not None else None)
                     except Exception as ex:   # noqa: BLE001
                         hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]

@@ -29,7 +29,32 @@ import re
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-AN = True                                   # Schalter (config.ini NERVENSONO = aus → alter Weg, Peter/Georg)
+AN = True                                   # Schalter gesamt (config.ini NERVENSONO = aus → alter Weg)
+# Arzt-Schalter (Georg 17.12.2026 Nachtrag 14:00: „jeder Teil hinter Schalter, rg an/kp aus“): config.ini NERVENSONO =
+# rg (Standard) | rg, kp | alle | aus. Unbekanntes/leeres Kürzel (Tests, Übung ohne Arzt) = an (identische Logik für alle).
+KUERZEL = {"rg"}
+
+
+def einstellen(roh):
+    """config.ini NERVENSONO → Schalter. None/leer = Standard (rg)."""
+    global AN, KUERZEL
+    t = str(roh or "").strip().strip("[]").strip().lower()
+    if not t:
+        AN, KUERZEL = True, {"rg"}
+        return
+    if t in ("aus", "nein", "0", "false", "off", "-"):
+        AN, KUERZEL = False, set()
+        return
+    AN = True
+    KUERZEL = {"*"} if t in ("alle", "*", "an", "ja") else {k for k in re.split(r"[,;\s]+", t) if k}
+
+
+def an(kuerzel=None):
+    """Nerven-Weg für diesen Arzt? None/"" = unbekannt → an (sofern nicht gesamt aus)."""
+    if not AN:
+        return False
+    k = str(kuerzel or "").strip().lower()
+    return not k or "*" in KUERZEL or k in KUERZEL
 
 ALLGEMEIN = "sonografie_nerv_allgemein"
 NERVEN_ALT = "sonografie_nerven"            # zweite Allgemein-Vorlage („Hochauflösende Nervensonographie“)
@@ -117,6 +142,7 @@ _REST = re.compile(r"^(?:und\s+)?(?:(?:der|die|das)\s+)?(?:rest(?:e|liche[nrs]?)
 NERV_UNKLAR = "Nerv nicht erkannt – bitte prüfen: „{satz}“"
 SEITE_UNKLAR = "{titel}: Seite nicht diktiert – bitte prüfen (wird nicht geraten)"
 ERGEBNIS_FEHLT = "{titel}: Ergebnis nicht diktiert – bitte prüfen (unauffällig nur, wenn diktiert)"
+BLOCKADE_NICHT_DIKTIERT = "Ultraschall-gezielte Blockade laut CAS, aber nicht diktiert – bitte prüfen"
 MENGE_FEHLT = "{titel}: Menge des Lokalanästhetikums nicht diktiert – bitte prüfen"
 UNAUFFAELLIG = "Unauffälliger Befund am {name}{seite}."
 BLOCKADE_ERGEBNIS = "Ultraschall-gezielte Blockade{des}{seite}{mit} durchgeführt."
@@ -439,26 +465,26 @@ def nerv_leistung(l):
     return v in ALLGEMEIN_VORLAGEN or v == BLOCKADE or v in {x[2] for x in NERVEN}
 
 
-def leer_beim_oeffnen(l):
+def leer_beim_oeffnen(l, kuerzel=None):
     """Allgemeine Nervensono-Leistung (usnerv/hnus/usnervkoch) → beim Öffnen kein Text."""
-    if not AN:
+    if not an(kuerzel):
         return False
     v = (getattr(l, "vorlage", None) if not isinstance(l, dict) else l.get("vorlage")) or ""
     return v in ALLGEMEIN_VORLAGEN
 
 
-def aktiv(cas):
+def aktiv(cas, kuerzel=None):
     """Nerven-Weg: CAS-Auftrag, dessen Untersuchungen alle Nervensono/Blockade sind (mindestens eine)."""
-    if not AN or cas is None:
+    if not an(kuerzel) or cas is None:
         return False
     alle = [l for l in getattr(cas, "alle", []) or [] if getattr(l, "vorlage", None)]
     return bool(alle) and all(nerv_leistung(l) for l in alle)
 
 
-def diktat_ist_nerv(diktat):
+def diktat_ist_nerv(diktat, kuerzel=None):
     """Ohne CAS: Diktat beginnt mit einem Nerv/einer Blockade und hat ≥ 2 Abschnitte oder eine Blockade (ein einzelner
     Nerv ohne CAS bleibt beim bisherigen Weg)."""
-    if not AN:
+    if not an(kuerzel):
         return False
     s = _satz_zerlegen(diktat)
     if not s:
@@ -786,7 +812,7 @@ def stand(intern, diktat, templates, cas=None):
 def geruest_anpassen(intern, cas=None):
     """Blockade-Gerüst (usnervbl beim Öffnen bzw. nicht diktiert): Ergebnis nie „Unauffälliger Befund.“, sondern
     „Ultraschall-gezielte Blockade <Seite laut CAS> durchgeführt.“ (Regel 3ae; Georgs Foto 16.12.)."""
-    if not AN or "## Ergebnis" not in (intern or ""):
+    if not (intern or "").strip() or "## Ergebnis" not in (intern or ""):
         return intern
     seite = next((l.seite for l in getattr(cas, "alle", []) or []
                   if getattr(l, "vorlage", None) == BLOCKADE and getattr(l, "seite", None)), "") if cas is not None else ""

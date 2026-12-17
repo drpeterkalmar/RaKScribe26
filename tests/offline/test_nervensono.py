@@ -43,19 +43,19 @@ def nb(diktat, leist, kz="rg"):
     return st or {}
 
 
-def klassisch(diktat, leist):
+def klassisch(diktat, leist, kz="rg"):
     """Klassischer Weg (alte Ansicht/kp) mit Attrappe: KI liefert Vorlagen-Titel + „KI-TEXT.“ + „Unauffälliger Befund.“"""
     def attrappe(prompt):
         unt = re.search(r"<untersuchung>(.*?)</untersuchung>", prompt).group(1)
         return f"## {unt}\n\n## Befund\nKI-TEXT.\n\n## Ergebnis\nUnauffälliger Befund."
     ant = {}
-    r = F.befund(diktat, leist)
+    r = F.befund(diktat, leist, kuerzel=kz)
     for _ in range(6):
         if r.get("fertig"):
             break
         for p in r["prompts"]:
             ant[p["id"]] = attrappe(p["prompt"])
-        r = F.befund(diktat, leist, antworten=ant)
+        r = F.befund(diktat, leist, antworten=ant, kuerzel=kz)
     return r
 
 
@@ -192,11 +192,47 @@ st = nb("Nervus ulnaris rechts im Sulcus verdickt. Nervus medianus rechts. Rest 
 check("„Rest unauffällig“ → nicht befundeter Nerv unauffällig",
       ergebnis(st.get("text", "")).endswith("2. Unauffälliger Befund am N. medianus rechts."), ergebnis(st.get("text", "")))
 
-# ── 11 rg ≡ kp ──
+# ── 11 Arzt-Schalter (Georg Nachtrag 17.12. 14:00: „jeder Teil hinter Schalter, rg an/kp aus“) – Logik für alle gleich ──
 d = ["Nervus medianus rechts unauffällig.", "Blockade N. ulnaris links, 2 ml Xylonest."]
 a, b = nb(d, [USNERV, BL], "rg"), nb(d, [USNERV, BL], "kp")
-check("rg und kp: identische Logik (kein Arzt-Sonderweg)", a.get("text") == b.get("text") and a.get("text"),
-      (a.get("text", "")[:200], b.get("text", "")[:200]))
+check("Schalter Standard: rg an", titel(a.get("text", "")) == ["Hochauflösende Sonographie des N. medianus rechts",
+                                                               "Ultraschall-gezielte Blockade des N. ulnaris links"], a)
+check("Schalter Standard: kp aus (alter Weg: Allgemein-Gerüst, kein Nerv-Abschnitt)",
+      "Hochauflösende Sonographie des N. medianus" not in b.get("text", ""), b.get("text", "")[:300])
+n_kp = F._normal([USNERV], kuerzel="kp")
+check("Schalter Standard: kp öffnet wie bisher (Allgemein-Normaltext)", n_kp is not None
+      and "Hochauflösende Nervensonographie" in n_kp[1].text, n_kp and n_kp[1].text[:100])
+with F._eingesetzt():
+    import nervensono as ns_s  # noqa: PLC0415
+    ns_s.einstellen("rg, kp")
+try:
+    b2 = nb(d, [USNERV, BL], "kp")
+    n_kp2 = F._normal([USNERV], kuerzel="kp")
+finally:
+    with F._eingesetzt():
+        ns_s.einstellen(None)
+check("NERVENSONO = rg, kp → kp identisch mit rg (kein Arzt-Sonderweg)", a.get("text") == b2.get("text") and a.get("text"),
+      (a.get("text", "")[:200], b2.get("text", "")[:200]))
+check("NERVENSONO = rg, kp → kp öffnet leer", n_kp2 is not None and n_kp2[1].text == "", n_kp2 and n_kp2[1].text[:80])
+with F._eingesetzt():
+    ns_s.einstellen("aus")
+try:
+    c = nb(d, [USNERV, BL], "rg")
+finally:
+    with F._eingesetzt():
+        ns_s.einstellen(None)
+check("NERVENSONO = aus → auch rg alter Weg", "Hochauflösende Sonographie des N. medianus" not in c.get("text", ""),
+      c.get("text", "")[:200])
+import config as cfg_mod  # noqa: E402
+import tempfile, os  # noqa: E402,E401
+with tempfile.TemporaryDirectory() as td:
+    pf = os.path.join(td, "config.ini")
+    open(pf, "w", encoding="utf-8").write("[SETTINGS]\nNERVENSONO = rg, kp\n")
+    try:
+        cw = cfg_mod.load_config(pf).nervensono
+    except Exception as ex:   # noqa: BLE001
+        cw = repr(ex)
+check("config.ini NERVENSONO wird gelesen", cw == "rg, kp", cw)
 
 # ── 12 klassischer Weg (alte Ansicht / kp mit KI) ──
 r = klassisch("Nervus ulnaris rechts im Sulcus verdickt mit CSA 12 mm². Nervus medianus links unauffällig. "

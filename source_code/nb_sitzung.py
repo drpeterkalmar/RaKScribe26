@@ -215,7 +215,7 @@ class Sitzung:
         return nb.fall_rendern(self.intern, list(ereignisse), self.templates, self.cas, self.ibl_saetze,
                                basis=self.basis if basis is None else basis, ziel_start=self.ziel_start,
                                senf=self.senf, vorbefund=self.vorbefund, leistungen=self.leistungen,
-                               antworten=self.antworten)
+                               antworten=self.antworten, kuerzel=self.kuerzel)
 
     def beschreiben(self, st, modell):
         """diagnose-beschreibung-n1 (≡ nurBefund.ts nbBeschreiben): fehlende Antworten holen (modell(prompt, system) →

@@ -1208,6 +1208,15 @@ def vorschlag(*args, **kwargs):
     """senf-rahmen-ohne-wort-n1 (Peter 17.12.2026): der Vorschlag (Feld, Hinweis-/Fußleiste, Farbzeilen) enthält nie das
     Wort „Senf“ – auch nicht aus Texten der VM. Sonst wie _vorschlag_roh."""
     v = _vorschlag_roh(*args, **kwargs)
+    # kaiscribe-nervensono-n1 (Georg 17.12.2026): Blockade-Gerüst nie mit „Unauffälliger Befund.“ (Regel 3ae, Foto 16.12.)
+    leist = args[0] if args else kwargs.get("leistungen")
+    templ = args[1] if len(args) > 1 else kwargs.get("templates")
+    kz = getattr(kwargs.get("ctx"), "kuerzel", None)
+    if v.text and _ns.an(kz) and leist and any((l if isinstance(l, dict) else vars(l)).get("vorlage") == _ns.BLOCKADE
+                                           for l in leist):
+        cas = cv.CasHinweis(leist, templ or {})
+        if _ns.aktiv(cas, kz):
+            v.text = _ns.geruest_anpassen(v.text, cas)
     w = _senf.ohne_senf_wort
     v.text = w(v.text) or ""
     v.hinweise = [w(h) for h in v.hinweise]
@@ -1231,7 +1240,7 @@ def _vorschlag_roh(leistungen, templates, senf=None, ctx=None, ibl_bausteine=Non
     unters = _untersuchungen(leistungen, templates)
     # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): allgemeine Nervensono (usnerv/hnus/usnervkoch) öffnet GANZ leer –
     # Titel/Normaltext/Ergebnis entstehen erst je diktiertem Nerv (nervensono.py); Blockade (usnervbl) wie bisher
-    unters = [l for l in unters if not _ns.leer_beim_oeffnen(l)]
+    unters = [l for l in unters if not _ns.leer_beim_oeffnen(l, getattr(ctx, "kuerzel", None))]
     st = senf_stand(senf, leistungen) if senf is not None else None
     tm = _senf.senf_titel(_senf._faelle(senf)) if isinstance(senf, dict) else {}
     v = Vorschlag(senf_v=st.v if st is not None else None)

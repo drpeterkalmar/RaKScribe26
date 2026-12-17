@@ -57,6 +57,7 @@ import stt_deckel as _deckel  # kaiscribe-stt-tagesdeckel-n1: harter Tagesdeckel
 import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.5, Konto A) nach dem Befund, nur über den Wächter, Schalter AUS
 import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiScribe, X:\\KaiScribe vor X:\\RaKScribe
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
+import nervensono as _ns  # kaiscribe-nervensono-n1: Nervendiktat im ganzen System (Arzt-Schalter NERVENSONO)
 import normalgeruest as _ng  # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst, Sprachbefehle, Live-Check rechts
 import plaza_mitlauf as _plaza  # kaiscribe-geruest-n2: Plaza-Mitlauf (nur lesen/protokollieren)
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
@@ -695,7 +696,7 @@ def _pipeline_kontext(cas=None, ibl=None, auftrag=None):
                        korrektur=_korrektur,
                        cas=cas, ibl=ibl, vorbefund=vb,
                        leistungen=list(getattr(auftrag, "leistungen", None) or []) if auftrag is not None else None,
-                       vorbefund_mammo=kz != "kp")
+                       vorbefund_mammo=kz != "kp", kuerzel=kz)
 
 
 # v3.4.0 (Peter 07.10.): Schalter „Nur Text“ — Einstellung überlebt Neustart und Update (%APPDATA%\\KaiScribe)
@@ -5143,6 +5144,10 @@ class RaKScribeApp(ctk.CTk):
         self._normal_geruest = (a.auftrag_id, g)
         if self._nur_geruest() and g.text.strip() == (self._ibl_geruest_text or "").strip():
             return True
+        # kaiscribe-nervensono-n1: Nervensono öffnet leer – läuft die Nur-Befund-Sitzung dieses Falls schon, nicht neu starten
+        if not g.text.strip() and getattr(self, "_nb", None) is not None \
+                and str(getattr(self._nb, "nr", "")) == str(getattr(a, "nr", "")):
+            return True
         neu = not frei
         gesichert = self._markierung_sichern()
         self.result_text.delete("1.0", "end")
@@ -8355,6 +8360,7 @@ def init_runtime():
         print(f"[INIT] WARNUNG: {w}")
     LLM_PROVIDER, LLM_MODEL, API_KEY = CFG.llm_provider, CFG.llm_model, CFG.api_key
     _nachb.AN = list(getattr(CFG, "nachbefund", ["rg"]))   # kaiscribe-nachbefund-n1: Kürzel (Standard rg, aus = niemand)
+    _ns.einstellen(CFG.nervensono)    # kaiscribe-nervensono-n1: Arzt-Schalter Nervendiktat (rg an, kp aus)
     print(f"[INIT] Konfiguration: LLM {LLM_PROVIDER} / {LLM_MODEL}")
     KI_GEN, KI_KORR = _ki_weiche(CFG.llm_anbieter), _ki_weiche(CFG.llm_anbieter_korrektur or CFG.llm_anbieter)
     # kaiscribe-sonnet-n2: Zähler je PC/Monat neben dem Lauf-Protokoll; Selbsttest/WAV-Modus und Tests (nicht Windows)

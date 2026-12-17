@@ -113,6 +113,8 @@ class Config:
     # NUR_BEFUND_DATEI ({"rg": "aus"} = alte Ansicht, gelesen beim Fall-Öffnen), Ziel Vidierliste/Schreibraum je Arzt:
     # NUR_BEFUND_ZIEL_DATEI (immer die letzte Einstellung, Georg 12.12.).
     nur_befund: Optional[str] = None
+    # kaiscribe-nervensono-n1 (Georg 17.12.2026): Nervendiktat je Arzt – rg (Standard) | rg, kp | alle | aus
+    nervensono: Optional[str] = None
     nur_befund_datei: str = "X:\\KaiScribe\\Daten\\nur_befund.json"
     nur_befund_ziel_datei: str = "X:\\KaiScribe\\Daten\\nur_befund_ziel.json"
     # kaiscribe-schreibraum-umschalter-n1 (Georg 15.12.2026): Umschalter „→ Vidierliste / → Schreibraum“ nur sichtbar und
@@ -294,6 +296,8 @@ def load_config(path):
     cfg.waechter_ordner = (sek.get("WAECHTER_ORDNER", "") or cfg.waechter_ordner).strip().strip('"')
     if "NUR_BEFUND" in sek:              # kaiscribe-nur-befund-exe-n1: rg | rg, kp | aus
         cfg.nur_befund = str(sek.get("NUR_BEFUND", "") or "").strip() or None
+    if "NERVENSONO" in sek:              # kaiscribe-nervensono-n1: rg | rg, kp | alle | aus (leer = Standard rg)
+        cfg.nervensono = str(sek.get("NERVENSONO", "") or "").strip() or None
     cfg.nur_befund_datei = (sek.get("NUR_BEFUND_DATEI", "") or cfg.nur_befund_datei).strip().strip('"')
     cfg.nur_befund_ziel_datei = (sek.get("NUR_BEFUND_ZIEL_DATEI", "") or cfg.nur_befund_ziel_datei).strip().strip('"')
     r = str(sek.get("SCHREIBRAUM", "") or cfg.schreibraum).strip().lower()

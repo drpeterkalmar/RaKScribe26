@@ -163,6 +163,8 @@ class Fassung:
                       misheard=self._misheard, hinweise=self.mh_hinweise, log=lambda *a, **k: None, cas=cas, ibl=ik)
         if "hint_pruefung" in getattr(self.pl.Kontext, "__dataclass_fields__", {}):
             felder["hint_pruefung"] = self._hint
+        if "kuerzel" in getattr(self.pl.Kontext, "__dataclass_fields__", {}):   # nervensono-n1: Arzt-Schalter
+            felder["kuerzel"] = str(kuerzel or "").strip().lower()
         # kaiscribe-vorbefund-datum-mammo-n1: Vorbefund wie die Brücke (Datum, Kürzel, Text) – nur Fassungen, die ihn kennen
         if "vorbefund" in getattr(self.pl.Kontext, "__dataclass_fields__", {}):
             vb = dict(vorbefund) if isinstance(vorbefund, dict) and str(vorbefund.get("text") or "").strip() else None
@@ -301,6 +303,8 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             kw = {"senf": senf, "vorbefund": vorbefund, "leistungen": list(leistungen or [])}
         if antworten is not None and "antworten" in nb.fall_rendern.__code__.co_varnames:
             kw["antworten"] = antworten   # diagnose-beschreibung-n1: KI-Beschreibung (ältere Fassungen ohne)
+        if "kuerzel" in nb.fall_rendern.__code__.co_varnames:   # nervensono-n1: Arzt-Schalter (ältere Fassungen ohne)
+            kw["kuerzel"] = str(kuerzel or "").strip().lower()
         if hasattr(nb, "fall_rendern"):   # kaiscribe-nur-befund-exe-n1: derselbe Aufruf wie die EXE (nb_sitzung)
             st = nb.fall_rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None,
                                  ibl_saetze, ziel_start=ziel, **kw)

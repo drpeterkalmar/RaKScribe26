@@ -83,6 +83,8 @@ class Kontext:
     # kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): „Rest unauffällig“ → nicht diktierte CAS-Untersuchungen
     # bekommen ihren Normalbefund statt Streichen + Prüfzeile (normalgeruest.rest_ergaenzen); gesetzt nur vom Befehl
     rest_normal: bool = False
+    # kaiscribe-nervensono-n1: Arzt-Kürzel des Auftrags (Schalter NERVENSONO je Arzt); "" = unbekannt
+    kuerzel: str = ""
 
 
 @dataclass
@@ -708,7 +710,8 @@ def befund_aus_diktat(diktat, ctx, beim_start=None):
     # „<Region> nicht durchgeführt“ (nur mit CAS-Auftrag, nie Mammo). Ohne Befehl bleibt alles bit-gleich.
     # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono-Auftrag (bzw. ohne CAS ein Diktat mit mehreren Nerven /
     # Blockade) → je diktiertem Nerv ein Abschnitt (KI mit der Einzel-Vorlage), Blockade ohne KI, Ergebnis nur aus dem Diktat
-    if ns.aktiv(ctx.cas) or (not ctx.cas and ns.diktat_ist_nerv(raw)):
+    kz = getattr(ctx, "kuerzel", "")
+    if ns.aktiv(ctx.cas, kz) or (not ctx.cas and ns.diktat_ist_nerv(raw, kz)):
         return _befund_nerven(raw, ctx)
     befehl = ng.befehle(raw, ctx.cas, ctx.templates) if ctx.cas else None
     if befehl is not None and befehl.aktiv:
@@ -739,6 +742,9 @@ def _befund_nerven(raw, ctx):
     Ergebnis laut Plan (nervensono.teil_angleichen); Blockade und nicht erkannter Nerv ohne KI. Ein Ergebnis am Schluss."""
     plan = ns.planen(raw, ctx.cas)
     hinweise = list(plan.hinweise)
+    if ctx.cas and any(getattr(l, "vorlage", None) == ns.BLOCKADE for l in ctx.cas.alle) \
+            and not any(a.art == "blockade" for a in plan.abschnitte):
+        hinweise.append(ns.BLOCKADE_NICHT_DIKTIERT)
     if not plan.abschnitte:
         return Ergebnis(raw=raw, leer=True, cas_hinweise=hinweise)
     ctx.log(f"[NERV] {len(plan.abschnitte)} Abschnitt(e): " + ", ".join(

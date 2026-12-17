@@ -156,6 +156,8 @@ def ordi_kontext(f, leistungen, ibl_liste, vorbefund, kuerzel, llm, ordner, befu
     if "vorbefund" in fs:                                      # _pipeline_kontext(auftrag)
         felder.update(vorbefund=a.vorbefund(), leistungen=list(a.leistungen or []),
                       vorbefund_mammo=str(a.benutzer or "").strip().lower() != "kp")
+    if "kuerzel" in fs:                                        # nervensono-n1: _pipeline_kontext(kuerzel=…)
+        felder["kuerzel"] = str(a.benutzer or "").strip().lower()
     return f.pl.Kontext(**felder), a
 
 
