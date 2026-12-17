@@ -422,6 +422,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "llm_anbieter", "pipeline", "ibl_bausteine", "misheard",
                  "befundfeld", "normalgeruest", "nur_befund",
                  "schreibplatz",
+                 "voruntersuchung",   # §14 besprochenes-bauen-n2: Mammo-Gerüst-Prüfzeile erkennen (ohne Netz)
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
 for _m in ("cas_auftrag.py", "nachbefund.py"):

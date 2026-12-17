@@ -6945,7 +6945,9 @@
     "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
    },
    "ereignisse": [],
-   "soll": ""
+   "soll": "",
+   "browser": false,
+   "browser_grund": "wie RH57-KP-OEFFNEN: die Browser-Probe öffnet Nur-Befund-Fälle als rg; kp = geruest.json[kp] (leer, geprüft im Gerüst-Lauf) und EXE-Kette"
   },
   {
    "id": "NS-BOTOX-PIRIFORMIS",

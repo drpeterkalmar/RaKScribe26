@@ -252,7 +252,7 @@ class Ks:
                 except Exception as ex:   # noqa: BLE001
                     hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
             else:
-                g = None
+                g, kw = None, {}
                 if self.normal_an(k):      # kaiscribe-geruest-n2 = RaKScribe._normalgeruest_pruefen (vor dem IB-Lab-Gerüst)
                     try:
                         ctx = self.kontext(leist, bausteine_k, k)   # = _ibl_fuer_lauf (IblKontext nur mit Inhalt)
@@ -268,6 +268,12 @@ class Ks:
                         hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
                 if g is not None:
                     text, hinweise, normal = g.text, list(g.hinweise), True
+                    if kw.get("mammo") and fertig:   # §14: Vorschlag auffällig → kein Vorbefund schon beim Öffnen (= EXE-Sitzung
+                        try:                          # nur_befund._rendern; Browser übernimmt den Stand nur bei gleichem Text)
+                            import nur_befund as nbm  # noqa: PLC0415
+                            text = nbm.mammo_sperre_anwenden(text, fertig)
+                        except Exception:   # noqa: BLE001
+                            pass
                 try:
                     e = self.ibl.geruest(bausteine_k, leist, self.templates) if (mit_inhalt_k and g is None) else None
                     if e is not None:

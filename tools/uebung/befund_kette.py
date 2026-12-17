@@ -211,6 +211,17 @@ class Fassung:
         normal = None
         if geruest and geruest.strip() and erg.report and not erg.fehler and not ohne_ki:
             normal = self._normal(leistungen, ibl_liste, vorbefund, kuerzel)
+        if normal is None and geruest and geruest.strip():
+            # §14 (besprochenes-bauen-n2): das Mammo-Gerüst gibt es nur in der Nur-Befund-Ansicht (EXE klassisch: nie im
+            # Feld) → „Befund aus Text“ im klassischen Weg ersetzt es wie ohne Gerüst, statt es zu erhalten (Georg-Fall RH1)
+            with self._eingesetzt():
+                try:
+                    import voruntersuchung as vu  # noqa: PLC0415
+                    if hasattr(vu, "ist_geruest_pruefzeile") and any(vu.ist_geruest_pruefzeile(z)
+                                                                     for z in geruest.split("\n")):
+                        geruest = ""
+                except ImportError:
+                    pass
         if normal is not None:
             # kaiscribe-geruest-n2 = RaKScribe (Gerüst-Modus mit Normal-Gerüst): IB-Lab-Teile bleiben wörtlich (nur das
             # IB-Lab-Gerüst), nicht diktierte Normalteile nach „nicht diktiert“/„Rest unauffällig“, Ergebnis (b)
