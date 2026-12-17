@@ -287,11 +287,11 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
 def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None, nur=None, ks=None, zeigen=False):
     """Gerüst beim Öffnen: Übung (geruest/<version>.json, genau das, was /api/fall ausliefert und der Browser zeigt) ≡ EXE
     (oeffnen_soll) für JEDEN Fall × kp/rg; dazu Plausibilität „jede CAS-Leistung mit Vorlage hat ihren Abschnitt“.
-    → {faelle, gleich, abweichend: [], luecken: [], fehlt: []}."""
+    → {faelle, gleich, abweichend: [], luecken: [], fehlt: [], zeige: []} (zeige = Wort-Unterschiede, zählen nicht)."""
     import befund_kette as BK  # noqa: PLC0415
     import geruest as G  # noqa: PLC0415
     import uebung_kern as K  # noqa: PLC0415
-    z = {"faelle": 0, "gleich": 0, "abweichend": [], "luecken": [], "fehlt": []}
+    z = {"faelle": 0, "gleich": 0, "abweichend": [], "luecken": [], "fehlt": [], "zeige": []}
     datei = K.geruest_lesen(os.path.join(basis, "daten"), tag, version) if version else K.geruest_lesen(os.path.join(basis, "daten"), tag, None)
     if not datei or (version and datei.get("version") != version):
         z["fehlt"].append(f"geruest/{version or 'prog'}.json fehlt")
@@ -330,7 +330,7 @@ def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None,
                 ts, ti = titel_liste(soll["text"]), titel_liste(ist)
                 z["abweichend"].append(f"{fid}/{k}: " + (f"Titel EXE {len(ts)} ≠ Übung {len(ti)}" if ts != ti else "Text"))
                 if zeigen:      # --zeige (n2-übung 17.12.2026): Wort-Unterschied der MASKIERTEN Texte (beide anonym)
-                    z["abweichend"].append(f"{fid}/{k}:   " + wort_unterschied(soll["text"], ist))
+                    z["zeige"].append(f"{fid}/{k}: " + wort_unterschied(soll["text"], ist))
             if soll["ansicht"] != "kompakt" and soll["unters"] and len(titel_liste(ist)) < soll["unters"]:
                 z["luecken"].append(f"{fid}/{k}: {soll['unters']} Untersuchung(en), Übung zeigt {len(titel_liste(ist))} Abschnitt(e)")
     return z
@@ -451,6 +451,15 @@ def wort_unterschied(exe, uebung, n=400):
     return " ".join(teile)[:n] or "(nur Leerraum)"
 
 
+def grund_block(grund):
+    """#834 (Cron dca0d148f07b 17.12.2026): alles, was das Gate ROT macht, VOLLSTÄNDIG direkt vor „PARITAET GESAMT“ – die
+    Cron-Ausgabe zeigt nur das Ende, davor stehende Abweichungen gingen zwischen den Lücken-Hinweisen verloren."""
+    if not grund:
+        return "PARITAET GRUND keiner"
+    return "\n".join([f"PARITAET GRUND {len(grund)} (Abweichung/fehlt/Fehler, ungekürzt):"]
+                     + [f"PARITAET   grund: {x}" for x in grund])
+
+
 def ks_aus_paket(paket, ziel):
     """paket.zip (vm_uebung.paket) → (prog-Ordner, ks-Ordner) zum Prüfen VOR dem Einspielen."""
     with zipfile.ZipFile(paket) as zf:
@@ -487,6 +496,7 @@ def main():
     gesamt = {"tage": 0, "faelle": 0, "gleich": 0, "abweichend": 0, "luecken": 0, "alt": 0, "fehler": 0}
     ohne = {}
     rot = False
+    grund = []                          # alles, was ROT macht – am Ende vollständig direkt vor GESAMT (#834)
     ks_oeffnen = None
     for tag in tage:
         roh_tag = _lies(os.path.join(a.basis, "daten", tag, "roh.json"))
@@ -508,8 +518,16 @@ def main():
             gesamt["oeffnen_luecken"] = gesamt.get("oeffnen_luecken", 0) + len(zo["luecken"])
             print(f"PARITAET OEFFNEN {tag} faelle={zo['faelle']} gleich={zo['gleich']} abweichend={len(zo['abweichend'])} "
                   f"luecken={len(zo['luecken'])} fehlt={len(zo['fehlt'])}")
-            for x in (zo["fehlt"] + zo["abweichend"] + zo["luecken"])[:40]:
+            # Cron dca0d148f07b (17.12.2026, #834): die Cron-Ausgabe behält nur das Ende, 40er-Schnitt + Lücken-Zeilen
+            # verdrängten die Ursache → Abweichung/fehlt immer ZUERST und UNGEKÜRZT, Lücken danach (nur 40)
+            for x in zo["fehlt"] + zo["abweichend"]:
                 print(f"PARITAET   oeffnen: {x}")
+                grund.append(f"oeffnen {tag} {x}")
+            for x in zo["zeige"]:
+                print(f"PARITAET   oeffnen-zeige: {x}")
+            for x in zo["luecken"][:40]:
+                print(f"PARITAET   oeffnen-luecke: {x}")
+            grund += [f"oeffnen-luecke {tag} {x}" for x in zo["luecken"]]   # macht ROT → im GRUND-Block ungekürzt
         z = tag_pruefen(a.basis, tag, quelle, a.version)
         gesamt["tage"] += 1
         for k in ("faelle", "gleich"):
@@ -523,9 +541,12 @@ def main():
         rot = rot or bool(z["abweichend"] or z["alt"] or z["fehler"])
         print(f"PARITAET {tag} faelle={z['faelle']} gleich={z['gleich']} abweichend={len(z['abweichend'])} "
               f"luecken={len(z['luecken'])} alt={len(z['alt'])} fehler={len(z['fehler'])}")
-        for k in ("abweichend", "luecken", "alt", "fehler"):
-            for x in z[k][:40]:
+        for k in ("abweichend", "alt", "fehler"):      # #834: Ursache zuerst und ungekürzt
+            for x in z[k]:
                 print(f"PARITAET   {k}: {x}")
+                grund.append(f"{k} {tag} {x}")
+        for x in z["luecken"][:40]:                     # Lücken = nur Hinweis, danach
+            print(f"PARITAET   luecken: {x}")
     zg = geruest_pruefen(quelle)
     if zg is not None:
         rot = rot or bool(zg["abweichend"] or zg["fehler"])
@@ -537,6 +558,7 @@ def main():
               f"fehler={len(zg['fehler'])}")
         for x in zg["abweichend"] + zg["fehler"]:
             print(f"PARITAET   geruest: {x}")
+            grund.append(f"geruest {x}")
     try:                                # Soll-Fälle je Regel (Georg 12.12.2026) mit der geprüften Fassung
         import soll_faelle as SF  # noqa: PLC0415
         if os.path.isfile(SF.SOLL):
@@ -544,10 +566,13 @@ def main():
             rot_s = [e["id"] for e in es if not e["ok"]]
             rot = rot or bool(rot_s)
             print(f"PARITAET SOLL faelle={len(es)} gruen={len(es) - len(rot_s)} rot={rot_s}")
+            grund += [f"soll {x}" for x in rot_s]
     except Exception as ex:   # noqa: BLE001
         rot = True
         print(f"PARITAET SOLL FEHLER {type(ex).__name__}: {str(ex)[:120]}")
+        grund.append(f"soll FEHLER {type(ex).__name__}")
     print("PARITAET OHNE_VORLAGE " + json.dumps(dict(sorted(ohne.items(), key=lambda kv: -kv[1])), ensure_ascii=False))
+    print(grund_block(grund))
     print("PARITAET GESAMT " + json.dumps(gesamt) + (" ROT" if rot else " GRUEN") + (" (Lücken nur Hinweis)" if gesamt["luecken"] and not rot else ""))
     if a.json:
         print(json.dumps(gesamt))

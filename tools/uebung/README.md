@@ -108,6 +108,10 @@ auch von zuhause mit der Web-App.“
       prüft das neue Paket VOR dem Einspielen (rot → nichts eingespielt; `--nach-spiegeln` nur bei veralteten Daten:
       einspielen, alle Tage neu, Gate, rot → automatisch `zurueck`); `auffrischen` prüft danach die eingespielte Fassung;
       vor einem EXE-Release `vm_uebung.py paritaet --version <neu>`. Test: `tests/offline/test_uebung_paritaet.py`.
+    - **Ausgabe (#834, 17.12.2026):** die Cron-Ausgabe behält nur das Ende → je Block Abweichung/fehlt/Fehler zuerst und
+      ungekürzt, Lücken danach (≤ 40); am Ende `PARITAET GRUND n …` mit ALLEM, was ROT macht, direkt vor `PARITAET GESAMT`
+      (`vm_uebung.paritaet_zeilen` baut den Block auch für ältere eingespielte Gates und stellt die Lücken-Hinweise nach vorn).
+      `--zeige`-Wortunterschiede stehen als `oeffnen-zeige:` und zählen nicht mit. Test: `tests/offline/test_uebung_paritaet_ausgabe.py`.
 
 ## Harte Sperre (Code, keine Einstellung)
 

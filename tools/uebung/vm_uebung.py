@@ -383,9 +383,30 @@ def alskonto_datei(t, q, pfad_vm, argumente, frist=None):
     return 'PY_RC=0' in aus, aus
 
 
+_LUECKE = re.compile(r'^PARITAET   (?:luecken|oeffnen-luecke): |^PARITAET   oeffnen: .*Übung zeigt \d+ Abschnitt')
+_GRUND = re.compile(r'^PARITAET   (?:oeffnen|abweichend|alt|fehler|geruest): ')
+
+
+def paritaet_zeilen(aus):
+    """#834 (Cron dca0d148f07b 17.12.2026: „oeffnen_abweichend=1“ ohne Fall – die Cron-Ausgabe behält nur das Ende): Gate-
+    Ausgabe → Zeilen zum Zeigen. Lücken-Hinweise (zählen nicht/sind nur Hinweis) zuerst, alles andere in Reihenfolge danach,
+    und alles, was ROT macht, steht UNGEKÜRZT als „PARITAET GRUND“-Block direkt vor „PARITAET GESAMT“. Ältere eingespielte
+    Gates ohne eigenen GRUND-Block bekommen ihn hier aus ihren Abweichungs-/fehlt-/Fehler-Zeilen."""
+    zeilen = [re.sub(r'\b\d{9,}\b', '<nr>', z) for z in aus.splitlines()
+              if z.startswith(('PARITAET', 'PY_RC', 'Traceback')) or re.match(r'^\w*Error', z)]
+    luecken = [z for z in zeilen if _LUECKE.match(z)]
+    rest = [z for z in zeilen if not _LUECKE.match(z)]
+    if not any(z.startswith('PARITAET GRUND') for z in rest):
+        grund = [z for z in rest if _GRUND.match(z)]
+        block = ([f'PARITAET GRUND {len(grund)} (Abweichung/fehlt/Fehler, ungekürzt):']
+                 + ['PARITAET   grund: ' + z[len('PARITAET   '):] for z in grund]) if grund else ['PARITAET GRUND keiner']
+        i = next((n for n, z in enumerate(rest) if z.startswith('PARITAET GESAMT')), len(rest))
+        rest[i:i] = block
+    return luecken + rest
+
+
 def _paritaet_zeigen(aus):
-    print('\n'.join(re.sub(r'\b\d{9,}\b', '<nr>', z) for z in aus.splitlines()
-                    if z.startswith(('PARITAET', 'PY_RC', 'Traceback')) or re.match(r'^\w*Error', z)))
+    print('\n'.join(paritaet_zeilen(aus)))
 
 
 def paritaet(t, q, extra, paket_vm=None):
