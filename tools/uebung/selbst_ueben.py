@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 
 _DATUM = re.compile(r"\b\d{1,2}\.\s?\d{1,2}\.\s?(?:\d{4}|\d{2})?(?!\d)")
 _ZAHLZEILE = re.compile(r"^(?:ACR|BI-?RADS|T-?Score|T-?Wert|Z-?Score|Z-?Wert|BMD|Gesamt|L\d)\b[\s:]", re.I)
-_EMPF = re.compile(r"^(?:Verlaufskontrolle|Kontrolle|Empfehl|Bei zwischenzeitlich|Weitere Abklärung|Eine? \w+ wird empfohlen|"
+_EMPF = re.compile(r"^(?:-*\s*bitte wenden|Verlaufskontrolle|Kontrolle|Empfehl|Bei zwischenzeitlich|Weitere Abklärung|Eine? \w+ wird empfohlen|"
                    r"Zur weiteren|Klinische Korrelation|Anmerkung|Notiz|Vergleich zu)", re.I)
 _ORD = ["Zweitens", "Drittens", "Viertens", "Fünftens", "Sechstens", "Siebtens", "Achtens", "Neuntens", "Zehntens"]
 
@@ -216,7 +216,7 @@ abschnitt|seite|format|beschreibung", "stelle": "≤ 15 Wörter aus dem KaiScrib
 def gutachter(diktat, text, original):
     import wortlaut.ki as ki  # noqa: PLC0415  (Claude Konto A, kein Gemini; Text ist maskiert)
     def m(x):
-        x = re.sub(r"\b\d{1,2}\.\s?\d{1,2}\.\s?(?:\d{4}|\d{2})?(?!\d)", "⟦Datum⟧", x or "")
+        x = re.sub(r"\b\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)?\d{2}\b", "⟦Datum⟧", x or "")   # genau die Sperre aus wortlaut/ki.py
         x = re.sub(r"\b(Dr|Prof|Prim|DDr|OA|Herr|Herrn|Frau)\.?\s+(?!⟦)[A-ZÄÖÜ][a-zäöüß]+", r"\1 ⟦Name⟧", x)
         return re.sub(r"\d{5,}", "⟦Nr⟧", x).replace("@", "(at)")
     t = (f"### Diktat\n{m(diktat)}\n\n### KaiScribe-Befund\n{m(text)}\n\n### Vidiertes Original (nur Orientierung)\n"

@@ -685,7 +685,16 @@ def _nb_bestaetigung(satz):
 
 _NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|chondrom|hämangiom|haemangiom|neurom|sarkom|"
                         r"karzinom|metasta|schwellung|ödem|verdick|tendinose|tendinitis|tendinopath|bursitis|ruptur|\briss|"
-                        r"kalkdepot|konkrement|thromb|\btvt\b|plaque|stenose|aerobilie", re.I)
+                        r"kalkdepot|konkrement|thromb|\btvt\b|plaque|stenose|aerobilie|"
+                        # kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Diagnose fehlt im Ergebnis“): Sono-/
+                        # Organ-/Gefäß-/Schluckakt-Diagnosen, die die Stichwortlisten nicht kannten
+                        r"splenomegal|hepatomegal|steatos|fettleber|hamartom|ossifikation|divertik|hernie|reflux|"
+                        r"insuffizien|vergrößert|vergroessert|überdachung|hypervaskular|neoangiogen|lymphadenopath|"
+                        r"lymphom|polyp|struma|knoten|atrophie|aneurysma|ektas|erosi|tophus|tophi|gicht|axonotmes|"
+                        r"neurotmes|vernarb|narbenbild|fibros|okklusion|verschluss|dilatat|aufgetrieben|hydrops|"
+                        r"cholezystolith|cholecystolith|nephrolith|urolith|harnstau|hydroneph|myom|adenom|hypertroph|"
+                        r"hyperplas|varik|varize|perforans|knochendichte\w*\s+auffällig|densitometrie|osteopen|"
+                        r"osteopor|regressiv|kinking|coiling|verzögert|aspiration|penetration|retention", re.I)
 
 
 def _nb_zusatz(satz):
@@ -723,7 +732,12 @@ def _erg_satz(satz):
 
 
 def _weichteil_satz(s):
-    return bool(re.search(r"weichteil", s or "", re.I)) and not br.has_pathology(s)
+    # kaiscribe-diagnose-beschreibung-n3: „Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder
+    # Verkalkungen.“ ist ein Weichteil-NORMALsatz (has_pathology sah „Verkalkungen“ trotz „ohne“)
+    if not re.search(r"weichteil", s or "", re.I):
+        return False
+    return not br.has_pathology(s) or bool(re.match(r"\s*(?:regelrechte|unauffällige|normale)\s+weichteil\w*\s+ohne\b", s or "",
+                                                    re.I))
 
 
 def _vor_weichteil_einfuegen(zeile, satz):
@@ -837,6 +851,69 @@ def _prothese_normalsaetze(t, bef, rumpf):
             neu.append(z[pos:])
             t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(neu)).strip()
     return gesetzt
+
+
+# kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Normalsatz widerspricht Diagnose“): Nur-Befund-Ergänzung zum
+# Widerspruchs-Katalog (vorlagen_vorrang.json bleibt für den klassischen Weg unverändert). (Diktat-Muster, Normalsatz-Muster):
+# der ERSTE passende Normalsatz des Abschnitts wird durch den diktierten Satz ersetzt.
+_NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
+    (r"knochendichte\w*\s+auffällig|osteopen|osteopor|kalksalz\w*\s*(?:minderung|gemindert|vermindert)|demineralis|"
+     r"kalksalzarm", r"mineralgehalt|kalksalzgehalt"),
+    (r"(?<!kein )(?<!keine )(?<!ohne )(?:gastro-?\s?o?e?ösophageal\w*|gastrooesophageal\w*)?\s*reflux",
+     r"kein\w*\s+(?:gastro-?\s?o?e?ösophageal\w*\s+|gastrooesophageal\w*\s+)?reflux"),
+    (r"(?<!kein )(?<!keine )lymphknoten\w*\s+(?:\w+\s+){0,3}(?:pathologisch|suspekt|vergrößert|semisuspekt)|"
+     r"pathologisch\w*\s+lymphknoten|lymphadenopath|lymphom",
+     r"kein\w*\s+(?:anhalt|nachweis|hinweis)\s+(?:für|auf)?\s*pathologisch\w*\s+lymphknoten|"
+     r"keine?\s+(?:pathologisch\w*\s+)?lymphknoten"),
+    (r"(?<!kein )(?<!keinen )erguss|ergüsse|freie\s+flüssigkeit\b(?!.*kein)", r"kein\w*\s+(?:nachweis\s+)?(?:freier\s+flüssigkeit|"
+     r"\w*erguss)"),
+    (r"ac-?gelenk\w*\s*arthros|acromioclavicular\w*\s*arthros|ac-arthros|arthrose\s+(?:im|des)\s+ac-gelenk",
+     r"ac-gelenk\w*\s+(?:ist\s+)?(?:altersentsprechend|unauffällig|regelrecht|normal)"),
+    (r"ulna[- ]?(?:plus|minus)", r"neutralstellung\s+der\s+ulna"),
+    (r"hallux|metatarsus\s+primus|krallenzeh|hammerzeh|digitus\s+\w+\s+(?:varus|valgus)",
+     r"stellung\s+der\s+phalangen"),
+    (r"überdachung|pfannendach\w*\s+(?:steil|dysplas|flach)|hüftdysplas", r"pfannendäch|pfannendach"),
+    (r"spondylarthros|facettengelenk\w*\s*arthros|baastrup|nearthros\w*\s+interspin",
+     r"gelenkfortsätze\s+sind\s+ordnungsgemäß|kleinen\s+wirbelgelenke\s+sind\s+ohne"),
+    (r"intima-media\w*\s+(?:\w+\s+){0,3}(?:verdick|hyperplas|verbreiter)|imt-?\s*verdick|intima-media-hyperplas",
+     r"intima-media-komplex\s+.*normbereich"),
+    (r"(?<!z\.n\. )(?<!zustand nach )divertik(?!ulose)", r"glatt\s+begrenzt|gut\s+entfaltbar"),
+    (r"chole[cz]ystektom|\bche\b", r"gallenblase"),
+)]
+
+
+def _nb_tabelle_ersetzen(t, bef, rumpf):
+    if re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
+        return False
+    for rd, rn in _NB_WID_TABELLE:
+        if not rd.search(rumpf):
+            continue
+        for zi in bef:
+            z = t["zeilen"][zi]
+            for a, e in br.saetze_mit_lage(z, ordinal=True):
+                x = z[a:e]
+                if rn.search(x) and x.strip() != rumpf.strip() and not ergebnisrelevant(x) \
+                        and not (_NB_ZUSATZ.search(x) and not re.search(r"\bkein|\bohne", x, re.I)):
+                    t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + rumpf + z[e:]).strip()
+                    return True
+    return False
+
+
+_SONO_ALLGEMEIN = re.compile(r"^sonomorphologisch\s+unauffällige\s+verhältnisse\b", re.I)
+
+
+def _sono_allgemein_ersetzen(t, bef, rumpf, relevant):
+    """Sono-Allgemeinvorlage: „Sonomorphologisch unauffällige Verhältnisse der (Weichteile im Bereich der) untersuchten
+    Region.“ widerspricht jedem diktierten Befund → der erste pathologische Satz ersetzt ihn (Gutachter n3)."""
+    if not relevant(rumpf) or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
+        return False
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            if _SONO_ALLGEMEIN.match(z[a:e].strip()):
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + rumpf + z[e:]).strip()
+                return True
+    return False
 
 
 def _organe(satz):
@@ -956,7 +1033,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 ersetzt = True
                 break
         if not ersetzt and alle_punkte and bef and _NB_ORGAN and not br._VERLAUF.search(rumpf):
-            ersetzt = _prothese_normalsaetze(t, bef, rumpf) or _organ_normalsatz_ersetzen(t, bef, rumpf)
+            ersetzt = (_prothese_normalsaetze(t, bef, rumpf) or _nb_tabelle_ersetzen(t, bef, rumpf)
+                       or _organ_normalsatz_ersetzen(t, bef, rumpf) or _sono_allgemein_ersetzen(t, bef, rumpf, relevant))
         if not ersetzt and alle_punkte and bef and br._VERLAUF.search(rumpf):
             # Regel 9: Voruntersuchungsvergleich OBEN im Befundtext (Ergebnis: 1. Punkt macht georg_2311)
             t["zeilen"][bef[0]] = rumpf + " " + t["zeilen"][bef[0]].lstrip()

@@ -792,8 +792,10 @@ def stand(intern, diktat, templates, cas=None):
     blockade_diktiert = any(a.art == "blockade" for a in p.abschnitte)
     for a in p.abschnitte:
         if a.art == "unbekannt":
-            teile.append(f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(a.saetze))
-            st.diktiert += a.saetze
+            saetze, erg = _unbekannt_aufbereiten(a.saetze)
+            teile.append(f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(saetze)
+                         + (("\n\n## Ergebnis\n" + "\n".join(erg)) if erg else ""))
+            st.diktiert += saetze
             continue
         if a.art == "blockade":
             g_body = ""
@@ -827,6 +829,32 @@ def stand(intern, diktat, templates, cas=None):
     st.intern = "\n\n\n".join(x.strip() for x in teile if x.strip()).strip()
     st.hinweise = list(dict.fromkeys(st.hinweise))
     return st
+
+
+def _unbekannt_aufbereiten(saetze):
+    """kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Zweitens wörtlich übernommen, kein Ergebnis“): Abschnitt
+    ohne erkannten Nerv – Sätze bleiben wörtlich (nie raten), aber „Zweitens …“ ist ein Sprachbefehl (Ergebnispunkt) und
+    steht nie im Text; hat der Arzt nummeriert, ist das Ergebnis = die pathologischen bzw. nummerierten Sätze (ohne CSA).
+    → (befund-sätze, ergebnis-zeilen)."""
+    import normalgeruest as ng   # noqa: PLC0415
+    bf = getattr(ng, "bf", None)
+    out, erg, ordinal = [], [], False
+    for x in saetze:
+        n = None
+        if bf is not None:
+            try:
+                n, rest = bf.ergebnis_ordinal(x)
+            except Exception:  # noqa: BLE001
+                n = None
+            if n:
+                x = rest.strip()[:1].upper() + rest.strip()[1:]
+                ordinal = True
+        out.append(x)
+        if (ng.ergebnisrelevant_nb(x) or n) and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", x, re.I) \
+                and not _UNAUF.match(x):
+            erg.append(_erg_ohne_csa(x))
+    # ohne „Zweitens …“ bleibt es wie in §15 (Soll NS-UNBEKANNT): Diktat wörtlich, kein Ergebnis, Prüfzeile
+    return out, (erg if ordinal else [])
 
 
 def geruest_anpassen(intern, cas=None):
