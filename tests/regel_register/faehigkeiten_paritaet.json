@@ -847,11 +847,14 @@
    "diktat": [
     "Der N. medianus im Karpaltunnel verdickt mit einer CSA von 14 mm²."
    ],
-   "muss": [],
-   "nicht": [
-    "E:Unauffälliger Befund"
+   "muss": [
+    "E:Der N. medianus im Karpaltunnel verdickt."
    ],
-   "status": "offen",
+   "nicht": [
+    "E:Unauffälliger Befund",
+    "E:CSA"
+   ],
+   "status": "da",
    "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
   }
  ]

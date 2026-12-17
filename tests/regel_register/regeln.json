@@ -3655,6 +3655,62 @@
      "ca.leistungen_aufbereiten(leist, befundstand, kuerzel=kuerzel)"
     ]
    }
+  },
+  {
+   "id": "nb-ergebnis-nie-unauffaellig",
+   "titel": "Nur-Befund-Weg: eine diktierte Pathologie lässt im Ergebnis nie „Regelrechte Darstellung …“/„Unauffälliger Befund.“ stehen (auch Befunde ohne Stichwort: Konkrement, Aerobilie, Plaque, NOF, TVT, Weichteilschwellung, Verlaufsvergleich). Reine Beschreibungssätze ohne Stichwort kommen nur ins Ergebnis, wenn sonst das Normal-Ergebnis bliebe (RH59: „Knöchern durchbauter Gelenkspalt“ bleibt im Befund). CSA-Messwert nie ins Ergebnis (3ac).",
+   "quelle": "Georg Riegler 16.12.2026 („Werden die definierten Regeln eingehalten …“ / „Nicht schlechter“), kaiscribe-diagnose-beschreibung-n2",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def ergebnisrelevant_nb(satz):",
+     "def ergebnisrelevant_nb_schwach(satz):",
+     "def _erg_satz(satz):"
+    ]
+   }
+  },
+  {
+   "id": "nb-regelpruefung-1712",
+   "titel": "Regelprüfung Nur-Befund-Weg (Stufe 3): gesprochenes „neue Zeile/Absatz“ = Satzende (3x); „des 3. Fingers“ ist kein Satzende (nie Text verlieren); Weichteil-Satz bleibt am Ende (6), pathologischer Weichteil-Befund ersetzt ihn; Erguss → „Ansonsten unauffällige Weichteile.“ (wid-erguss); Verlaufsvergleich oben im Befund + 1. Ergebnispunkt (9/georg-verlauf-zuerst); „Zweitens …“ = Ergebnispunkt 2 (georg-ergebnis-einfuegen); „Korrigiere X durch Y“ ist ein Befehl; MCP/MTP je Region (3h), Venen TVT statt DVT (3af); „Unauffällig.“ bestätigt nur das Gerüst. Dauer-Gate: faehigkeiten_paritaet.json (39 da, 2 offen).",
+   "quelle": "Georg Riegler 16.12.2026 („Werden die definierten Regeln eingehalten …“ / „Nicht schlechter“), kaiscribe-diagnose-beschreibung-n2",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "_ZEILE_WORT = re.compile(",
+     "def schreibweisen_nb(intern):"
+    ],
+    "source_code/befund_regeln.py": [
+     "def saetze_mit_lage(text, ordinal=False):"
+    ],
+    "source_code/normalgeruest.py": [
+     "def _vor_weichteil_einfuegen(zeile, satz):",
+     "stuecke.append(\" Ansonsten unauffällige Weichteile.\")",
+     "# Regel 9: Voruntersuchungsvergleich OBEN im Befundtext"
+    ],
+    "nur_befund_regeln.json": [
+     "(?:ersetze|ersetz|ersetzen|korrigiere|korrigier|korrigieren)"
+    ]
+   }
+  },
+  {
+   "id": "qualitaet-gate",
+   "titel": "Qualitäts-Regressionsgate: fester Referenzsatz (tests/regel_register/qualitaet_referenz.json, 88 Fälle: Fähigkeiten-Parität, Diagnose→Beschreibung RH-Fälle, Nur-Befund-Soll-Fälle rg/kp) – neue Version je Fall mindestens gleich gut wie die freigegebene (feste Prüfungen + Gutachter Claude für geänderte Texte, „schlechter“ nur mit Bestätigung im 2. Lauf). Rot = keine Freigabe (freigabe.py, CI).",
+   "quelle": "Georg Riegler 16.12.2026 („Werden die definierten Regeln eingehalten …“ / „Nicht schlechter“), kaiscribe-diagnose-beschreibung-n2",
+   "datum": "2026-12-17",
+   "status": "ergänzt",
+   "pruefwort": {
+    "tools/uebung/freigabe.py": [
+     "tools/uebung/qualitaet_gate.py"
+    ],
+    ".github/workflows/test.yml": [
+     "python tests/offline/test_qualitaet_gate.py"
+    ],
+    "tools/uebung/qualitaet_gate.py": [
+     "def pruefungen(text, diktat, relevant):"
+    ]
+   }
   }
  ]
 }

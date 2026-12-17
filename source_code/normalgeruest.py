@@ -654,12 +654,22 @@ _NB_NORMAL_SATZ = re.compile(r"^(?:alles\s+)?(?:unauffällig\w*|regelrecht\w*|no
 
 
 _NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|chondrom|hämangiom|haemangiom|neurom|sarkom|"
-                        r"karzinom|metasta", re.I)
+                        r"karzinom|metasta|schwellung|ödem|verdick|tendinose|tendinitis|tendinopath|bursitis|ruptur|\briss|"
+                        r"kalkdepot|konkrement|thromb|\btvt\b|plaque|stenose|aerobilie", re.I)
+
+
+def _nb_zusatz(satz):
+    if re.search(r"nicht[\s-]ossifizierend|non[\s-]ossifying|\bNOF\b", satz or "", re.I):
+        return True
+    for m in _NB_ZUSATZ.finditer(satz or ""):
+        if not _RELEVANT_NEG.search((satz or "")[:m.start()]):
+            return True
+    return False
 
 
 def ergebnisrelevant_nb(satz):
     """Nur-Befund, sicher ergebnisrelevant: Stichwortlisten, Tumor-/NOF-Namen, Verlaufsvergleich (georg-verlauf-zuerst)."""
-    return ergebnisrelevant(satz) or bool(_NB_ZUSATZ.search(satz or "")) or bool(br._VERLAUF.search(satz or ""))
+    return ergebnisrelevant(satz) or _nb_zusatz(satz) or bool(br._VERLAUF.search(satz or ""))
 
 
 def ergebnisrelevant_nb_schwach(satz):
@@ -674,6 +684,14 @@ def ergebnisrelevant_nb_schwach(satz):
     return not _NB_NORMAL_WORT.search(s)
 
 
+def _erg_satz(satz):
+    """Ergebnis-Wortlaut eines diktierten Satzes (Nur-Befund): 3ac – CSA-Messwert nie ins Ergebnis."""
+    if not _NB_CSA.search(satz or ""):
+        return satz
+    neu = re.sub(r"\s*,?\s*(?:mit|bei)\s+(?:einer\s+)?(?:CSA|Querschnittsfläche)\b[^.;]*", "", satz, flags=re.I).strip()
+    return (neu.rstrip(" ,.") + ".") if neu.rstrip(" .,") else satz
+
+
 def _weichteil_satz(s):
     return bool(re.search(r"weichteil", s or "", re.I)) and not br.has_pathology(s)
 
@@ -681,6 +699,11 @@ def _weichteil_satz(s):
 def _vor_weichteil_einfuegen(zeile, satz):
     """Regel 6 (Weichteil-Satz ans Textende): steht am Ende der Zeile ein Weichteil-Normalsatz, kommt der neue Satz davor."""
     lage = br.saetze_mit_lage(zeile, ordinal=True)
+    if lage and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]) and re.search(r"weichteil", satz, re.I) \
+            and ergebnisrelevant_nb_schwach(satz):
+        # pathologischer Weichteil-Befund („Weichteilschwellung“) ersetzt den Weichteil-Normalsatz (kein Widerspruch)
+        a, e = lage[-1]
+        return (zeile[:a].rstrip() + " " + satz + " " + zeile[e:].strip()).strip()
     if len(lage) >= 2 and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]):
         a = lage[-1][0]
         return zeile[:a].rstrip() + " " + satz + " " + zeile[a:].strip()
@@ -800,7 +823,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             if bef:
                 letzte = bef[-1]
                 if alle_punkte and len(bef) >= 2 and all(_weichteil_satz(t["zeilen"][letzte][x:y]) for x, y in
-                                                         br.saetze_mit_lage(t["zeilen"][letzte], ordinal=True)):
+                                                         br.saetze_mit_lage(t["zeilen"][letzte], ordinal=True)) \
+                        and not re.search(r"weichteil", rumpf, re.I):
                     letzte = bef[-2]            # Regel 6: Weichteil-Zeile bleibt die letzte
                 t["zeilen"][letzte] = (_vor_weichteil_einfuegen(t["zeilen"][letzte], rumpf) if alle_punkte
                                        else t["zeilen"][letzte].rstrip() + " " + rumpf)
@@ -809,7 +833,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf):
             t.setdefault("schwach", []).append(rumpf)
         if (relevant(rumpf) or wid) and erg and not t.get("erg_ersetzt"):
-            t["zeilen"][erg[0]] = rumpf
+            t["zeilen"][erg[0]] = _erg_satz(rumpf) if alle_punkte else rumpf
             for zi in erg[1:]:
                 if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                     t["zeilen"][zi] = ""
@@ -817,7 +841,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             t["erg_letzt"] = erg[0]
         elif alle_punkte and (relevant(rumpf) or wid) and erg and t.get("erg_ersetzt"):
             t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
-            t["zeilen"].insert(t["erg_letzt"], rumpf)
+            t["zeilen"].insert(t["erg_letzt"], _erg_satz(rumpf))
         if ord_n and erg:
             t.setdefault("ord", []).append((rumpf, ord_n))
         diktiert_saetze.append(rumpf)
