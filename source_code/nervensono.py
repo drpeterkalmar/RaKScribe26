@@ -140,6 +140,13 @@ _REST = re.compile(r"^(?:und\s+)?(?:(?:der|die|das)\s+)?(?:rest(?:e|liche[nrs]?)
                    r"(?:sonst|ansonsten)\s+alles|alles|alle\s+nerven|beide(?:\s+nerven)?)"
                    r"(?:\s+(?:nerven|untersuchungen|abschnitte|befunde))?(?:\s+(?:ist|sind|jeweils|ebenfalls|auch))*\s+"
                    r"(?:un[\s-]?auf+[\s-]?f?(?:ä|ae|a|e)l+i?e?g\w*|o\.?\s?b\.?|ohne\s+befund|normal|regelrecht)\W*$", re.I)
+# kaiscribe-diagnose-beschreibung-n3: Ergebnispunkt mit eigener Struktur („Hochgradige Ringband-Stenose A1 I links“) bekommt
+# keinen Nerv davor (vorher „N. medianus links hochgradige Ringband-Stenose …“)
+_EIGENE_STRUKTUR = re.compile(r"sehne|ringband|muskel|musculus|\bm\.\s|gelenk|bursa|bursitis|ganglion|zyste|tendo|ligament|"
+                              r"faszie|fascie|lymphknoten|gefäß|arteri|vene|thromb|hämatom|ruptur|kapsel|erguss|injektion|"
+                              r"infiltration", re.I)
+_GRAD_VOR = re.compile(r"^(?:gering|mäßig|mässig|mittel|hoch|leicht|deutlich|beginnend|ausgeprägt|diskret|fortgeschritten|"
+                       r"schwer|klinisch|sonographisch|sonografisch|bekannte?s?|chronisch|akut)\w*$", re.I)
 NERV_UNKLAR = "Nerv nicht erkannt – bitte prüfen: „{satz}“"
 SEITE_UNKLAR = "{titel}: Seite nicht diktiert – bitte prüfen (wird nicht geraten)"
 ERGEBNIS_FEHLT = "{titel}: Ergebnis nicht diktiert – bitte prüfen (unauffällig nur, wenn diktiert)"
@@ -226,7 +233,10 @@ def _kopf_nerv(satz):
         return None
     # Nerv muss am Anfang stehen (nur Füllwörter davor), z. B. nicht „Kompression des N. ulnaris im Sulcus“
     vor = s[:n.start]
-    if any(w.lower().rstrip(".") not in _KOPF_FUELL for w in _woerter(vor)):
+    # kaiscribe-diagnose-beschreibung-n3 (Stufe 5): Grad vor der Diagnose („Mäßiggradiges Karpaltunnelsyndrom links …“)
+    # zählt wie ein Füllwort – vorher „Nerv nicht erkannt“, kein Ergebnis
+    diag = bool(_DIAGNOSE_NAME.search(s[n.start:n.ende + 12]))
+    if any(w.lower().rstrip(".") not in _KOPF_FUELL and not (diag and _GRAD_VOR.match(w)) for w in _woerter(vor)):
         return None
     return n
 
@@ -740,7 +750,7 @@ def _mit_seite(z, seite, a=None, einzeln=False):
     if not t:
         return z
     if a is not None and a.nerv is not None and nerv_finden(t) is None and not _DIAGNOSE_WORT.search(t) \
-            and not t.lower().startswith(("unauffällig", "ultraschall")):
+            and not t.lower().startswith(("unauffällig", "ultraschall")) and not _EIGENE_STRUKTUR.search(t):
         return f"{a.nerv.name}{(' ' + seite) if seite else ''} {t[0].lower() + t[1:]}"
     if seite_finden(t) or not seite:
         return z

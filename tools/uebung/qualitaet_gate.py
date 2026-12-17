@@ -39,7 +39,7 @@ _NORMAL_ERG = re.compile(r"^(?:\d+\.\s*)?(?:regelrechte darstellung|unauffällig
 _WORT = re.compile(r"[A-Za-zÄÖÜäöüß]{5,}")
 _GRAD = re.compile(r"^(?:gering|mäßig|mässig|mittel|hochgradig|deutlich|leicht|kleine?r?s?|große?r?s?|beginnend|"
                    r"(?:zweit|dritt|viert|fünft|sechst|siebt|acht|neunt|zehnt)ens)", re.I)
-_NUR_NORMAL = re.compile(r"^(?:alles\s+)?(?:unauffällig|regelrecht|normal|altersentsprechend)\w*(?:\s+[\wäöüß-]*befund)?\.?$",
+_NUR_NORMAL = re.compile(r"^(?:(?:ansonsten|im übrigen|sonst|übrigens)\s+)?(?:alles\s+)?(?:unauffällig|regelrecht|normal|altersentsprechend)\w*(?:\s+[\wäöüß-]*befund)?\.?$",
                          re.I)
 
 

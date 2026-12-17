@@ -434,6 +434,14 @@ def koppeln(intern, herkunft):
     return out, gekoppelt, [z for _ti, z in rot]
 
 
+# kaiscribe-diagnose-beschreibung-n3 (Stufe 5): ein Ergebnispunkt mit EIGENER Diagnose ist keine reine Beschreibung der
+# Familie – „Status post Wirbelkörperfraktur LWK 3 mit 40%iger Höhenminderung“ flog neben „Osteochondrose“ (Familie
+# Höhenminderung) aus dem Ergebnis.
+_EIGENE_DIAGNOSE = re.compile(r"fraktur|impression|status post|zustand nach|\bz\.\s?n\.|prothes|\btep\b|luxation|ruptur|"
+                              r"sinter|keilwirbel|spondylolisth|metasta|tumor|zyste|skolio|osteopor|osteopen|blockwirbel|"
+                              r"hämangiom|haemangiom|osteonekro|nekrose", re.I)
+
+
 def _ergebnis_aufraeumen(t):
     """Steht im Ergebnis eines Abschnitts der Ergebnis-Begriff einer Familie (Gonarthrose), fliegen reine
     Beschreibungssätze derselben Familie (Gelenkspalt verschmälert) aus dem Ergebnis – sie bleiben im Befund."""
@@ -448,7 +456,8 @@ def _ergebnis_aufraeumen(t):
         for i in erg:
             z = t["zeilen"][i]
             if re.search(f["beschreibung"], z, re.I) and not re.search(f["ergebnis"], z, re.I) \
-                    and not any(re.search(g["ergebnis"], z, re.I) for g in regeln()["kopplung"]):
+                    and not any(re.search(g["ergebnis"], z, re.I) for g in regeln()["kopplung"]) \
+                    and not _EIGENE_DIAGNOSE.search(z):
                 weg.add(i)
     if weg and len(weg) < len(erg):
         t["zeilen"] = [z for i, z in enumerate(t["zeilen"]) if i not in weg]

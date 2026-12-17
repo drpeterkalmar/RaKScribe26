@@ -606,6 +606,13 @@ def _ziel_abschnitt(satz, teile, aktuell):
              and (seite not in ("rechts", "links") or br.wid_seite(t["titel"]) in ("", seite, "beidseits"))]
         if len(k) == 1:
             return k[0], quelle is kopf_reg
+        if len(k) > 1 and quelle is kopf_reg:
+            # kaiscribe-diagnose-beschreibung-n3 (Stufe 5): „Handgelenk rechts …“ bei Hand + Handgelenk (beide Region
+            # hand) → der Abschnitt, dessen Titel das erste Wort des Kopfes trägt
+            w1 = (re.findall(r"[a-zäöüß]{3,}", kopf_text.lower()) or [""])[0]
+            gl = [i for i in k if w1 and re.match(rf"{w1}\b", teile[i]["titel"].lower())]
+            if len(gl) == 1:
+                return gl[0], True
         if len(k) > 1 and aktuell in k:
             return aktuell, quelle is kopf_reg
     if aktuell is not None:
@@ -657,7 +664,7 @@ _NB_NICHT_ERG = re.compile(r"^(?:kein\w*|ohne\b|nicht\b|frei\b|normal\w*|regelre
 _NB_NORMAL_WORT = re.compile(r"(?<![\wäöüß])(?:normal\w*|regelrecht\w*|unauffällig\w*|ordnungsgemäß\w*|altersentsprechend\w*|"
                              r"intakt\w*|o\.\s?b\.|im\s+normbereich|normweit\w*)(?![\wäöüß])", re.I)
 _NB_CSA = re.compile(r"(?<![\wäöüß])(?:CSA|Querschnittsfläche)(?![\wäöüß])", re.I)
-_NB_NORMAL_SATZ = re.compile(r"^(?:alles\s+)?(?:unauffällig\w*|regelrecht\w*|normal\w*|altersentsprechend\w*)"
+_NB_NORMAL_SATZ = re.compile(r"^(?:(?:ansonsten|im übrigen|sonst|übrigens)\s+)?(?:alles\s+)?(?:unauffällig\w*|regelrecht\w*|normal\w*|altersentsprechend\w*)"
                              r"(?:\s+[\wäöüß-]*befund)?\.?$", re.I)
 
 
@@ -748,6 +755,59 @@ def teiles_mit_ord(teile):
     return [t for t in teile if t.get("ord")]
 
 
+_NB_ZUORDNEN = True   # Schalter für Tests (kaiscribe-diagnose-beschreibung-n3)
+_NB_ORGAN = True      # Organ-Normalsatz ersetzen (Nur-Befund, kaiscribe-diagnose-beschreibung-n3)
+
+# kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Widerspruch Normaltext ↔ Diagnose“): Sono-/Organ-Vorlagen haben
+# je Organ einen Normalsatz („Die Leber von normaler Form, Größe und Struktur.“). Ein diktierter Befund zu diesem Organ
+# („Mäßige Steatosis hepatis.“) stand bisher am Ende des Befunds – neben dem Normalsatz (Widerspruch). Jetzt ersetzt er den
+# Normalsatz genau dieses Organs (nur wenn der Normalsatz kein anderes Organ nennt), sonst wie bisher ans Ende.
+_ORGANE = [
+    ("leber", r"leber|hepat|steatos"),
+    ("gallenblase", r"gallenblase|chole[cz]yst|gallenstein|cholelith|gallenblasen"),
+    ("gallenwege", r"gallenweg|choledoch|ductus hepaticus|aerobilie"),
+    ("milz", r"\bmilz|splen"),
+    ("pankreas", r"pankrea|pancrea"),
+    ("nieren", r"niere|nephr|nierenbecken|harnstau|reflexband|\bnbks?\b"),
+    ("aorta", r"\baorta|aorten|\baaa\b"),
+    ("harnblase", r"harnblase|\bblase\b|blasenwand"),
+    ("uterus", r"uterus|myom|hysterektom|endometri"),
+    ("ovarien", r"ovar|adnex"),
+    ("prostata", r"prostat"),
+    ("schilddruese", r"schilddrüs|thyre|schilddrüsenlappen|isthmus"),
+    ("speicheldruesen", r"parotis|submandibular|speicheldrüs|sialo"),
+]
+_ORGAN_RE = [(n, re.compile(m, re.I)) for n, m in _ORGANE]
+_ORGAN_NORMAL = re.compile(r"normal|unauffällig|o\.\s?b\.|regelrecht|glatt|konkrementfrei|homogen|nicht (?:ausgeweitet|erweitert"
+                           r"|vergrößert)|keine auffälligkeiten|altersentsprechend", re.I)
+
+
+def _organe(satz):
+    return {n for n, r in _ORGAN_RE if r.search(satz or "")}
+
+
+def _organ_normalsatz_ersetzen(t, bef, rumpf):
+    """Diktierter Organ-Befund ersetzt den Normalsatz desselben Organs im Befund (→ True), sonst False."""
+    org = _organe(rumpf)
+    if len(org) != 1 or _nur_normal(rumpf) or re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", rumpf, re.I):
+        return False
+    for zi in bef:
+        z = t["zeilen"][zi]
+        lage = []
+        for a, e in br.saetze_mit_lage(z, ordinal=True):   # „Die Milz o. B. Das Pancreas …“ = zwei Sätze
+            k = a
+            for m in re.finditer(r"o\.\s?B\.\s+(?=[A-ZÄÖÜ])", z[a:e]):
+                lage.append((k, a + m.start() + len(m.group(0).rstrip())))
+                k = a + m.end()
+            lage.append((k, e))
+        for a, e in lage:
+            satz = z[a:e]
+            if _organe(satz) == org and _ORGAN_NORMAL.search(satz) and not ergebnisrelevant(satz):
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + rumpf + z[e:])).strip()
+                return True
+    return False
+
+
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
@@ -777,6 +837,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if not s:
             continue
         i, hat_kopf = _ziel_abschnitt(s, teile, aktuell)
+        if i is None and alle_punkte and teile and _NB_ZUORDNEN:
+            # kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Georg „nichts Diktiertes verloren“): im Nur-Befund-Weg ordnet
+            # am Ende keine KI zu – der Satz ging bisher ganz verloren. Jetzt: erster Abschnitt + Prüf-Hinweis.
+            i = 0
+            hinweise.append(f"„{s[:50]}“ – Abschnitt nicht klar, in „{teile[0]['titel'][:40]}“ eingefügt (bitte prüfen)")
         if i is None:
             if s not in hinweise:
                 hinweise.append(f"„{s[:50]}“ – Abschnitt noch nicht klar (ordnet die KI am Ende zu)")
@@ -786,7 +851,10 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if hat_kopf and len(s.rstrip(".").split()) <= 5 and not ergebnisrelevant(s) and not _nur_normal(s) \
                 and ":" not in s and _nur_region(s):
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
-        if (hat_kopf and _nur_normal(rumpf)) or (alle_punkte and _NB_NORMAL_SATZ.match(rumpf.strip())):
+        # kaiscribe-diagnose-beschreibung-n3: „Intakte Knie-TEP in regelrechter Stellung.“ ist kein „Knie unauffällig“
+        # (TEP/Prothese/Zustand nach … sind Befunde) – vorher verschwand der Satz ganz
+        if (hat_kopf and _nur_normal(rumpf) and not (alle_punkte and relevant(rumpf))) \
+                or (alle_punkte and _NB_NORMAL_SATZ.match(rumpf.strip())):
             teile[i]["bestaetigt"] = True       # „Knie unauffällig“: Normaltext bestätigt (nicht mehr grau)
             continue
         ord_n = None
@@ -823,6 +891,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
                 ersetzt = True
                 break
+        if not ersetzt and alle_punkte and bef and _NB_ORGAN and not br._VERLAUF.search(rumpf):
+            ersetzt = _organ_normalsatz_ersetzen(t, bef, rumpf)
         if not ersetzt and alle_punkte and bef and br._VERLAUF.search(rumpf):
             # Regel 9: Voruntersuchungsvergleich OBEN im Befundtext (Ergebnis: 1. Punkt macht georg_2311)
             t["zeilen"][bef[0]] = rumpf + " " + t["zeilen"][bef[0]].lstrip()
@@ -840,14 +910,18 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"].insert(1, rumpf)
         if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf):
             t.setdefault("schwach", []).append(rumpf)
-        if (relevant(rumpf) or wid) and erg and not t.get("erg_ersetzt"):
+        # kaiscribe-diagnose-beschreibung-n3: „Zweitens …“ ist ein ausdrücklicher Ergebnispunkt – auch ohne Stichwort
+        # (z. B. „erosive Knochenveränderung“, „Gefäßsklerose“); vorher stand er nur im Befund
+        ist_punkt = relevant(rumpf) or wid or (alle_punkte and ord_n and not _nur_normal(rumpf)
+                                               and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", rumpf, re.I))
+        if ist_punkt and erg and not t.get("erg_ersetzt"):
             t["zeilen"][erg[0]] = _erg_satz(rumpf) if alle_punkte else rumpf
             for zi in erg[1:]:
                 if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                     t["zeilen"][zi] = ""
             t["erg_ersetzt"] = True
             t["erg_letzt"] = erg[0]
-        elif alle_punkte and (relevant(rumpf) or wid) and erg and t.get("erg_ersetzt"):
+        elif alle_punkte and ist_punkt and erg and t.get("erg_ersetzt"):
             t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
             t["zeilen"].insert(t["erg_letzt"], _erg_satz(rumpf))
         if ord_n and erg:

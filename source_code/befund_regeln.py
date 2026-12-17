@@ -1225,6 +1225,10 @@ _ORDINAL_VOR = {"des", "der", "dem", "den", "die", "das", "im", "am", "vom", "zu
                 "bzw", "an", "in", "von"}
 
 
+_ORDINAL_NACH = re.compile(r"\s+(?:erstens|zweitens|drittens|viertens|fünftens|fuenftens|sechstens|siebtens|siebentens|"
+                           r"achtens|neuntens|zehntens)\b", re.I)
+
+
 def saetze_mit_lage(text, ordinal=False):
     """Text → [(start, ende)] je Satz (nicht nach Abkürzungen wie „bzw.“, „a.-p.“, „z. B.“; Zeilen sind Grenzen).
     ordinal=True: „des 3. Fingers“ bleibt ein Satz (Zahl + Punkt nach Artikel/Präposition, danach ein Wort)."""
@@ -1243,7 +1247,12 @@ def saetze_mit_lage(text, ordinal=False):
                         and re.match(r" [A-Za-zÄÖÜäöüß]", text[i + 1:i + 3]):
                     i += 1
                     continue
-            if ch != "." or not (wort in _WID_ABK or re.fullmatch(r"[a-zäöü](?:\.-?[a-zäöü])*", wort or "-")):
+            if ordinal and ch == "." and _ORDINAL_NACH.match(text, i + 1):
+                # kaiscribe-diagnose-beschreibung-n3: „… mit 2 mm. Zweitens …“ / „… Arthrose I. Drittens …“ – vor einem
+                # Ordinal-Befehl endet der Satz immer (sonst blieb „Zweitens“ im Ergebnispunkt stehen)
+                out.append((start, i + 1))
+                start = i + 1
+            elif ch != "." or not (wort in _WID_ABK or re.fullmatch(r"[a-zäöü](?:\.-?[a-zäöü])*", wort or "-")):
                 out.append((start, i + 1))
                 start = i + 1
         i += 1
