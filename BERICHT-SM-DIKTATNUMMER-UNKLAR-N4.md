@@ -77,3 +77,62 @@ Ein weiterer Tausch war nicht nötig, darum gab es heute Abend keine Unterbrechu
 Die Tests dazu sind grün.
 Die Arzt-PCs holen die Version beim nächsten Start.
 Morgen um 11:30 zählt eine reine Lese-Kontrolle nach, wie oft „Diktatnummer unklar“ noch vorkommt (Ziel: höchstens 2 je Kürzel).
+
+## Nachtrag Live-Kontrolle (Do 17.12.2026, gelesen 11:33 über die VM)
+- Wächter **3.35.34** an CASWS08 (07:27) und CASWS10 (07:25), enthält den n4-Fix (3.35.25); Lebenszeichen frisch, Notschalter aus.
+  Gezählt 07:25–11:32. Skripte und Ausgabe: `~/cj/work/sm-diktatnummer-unklar-n4-kontrolle/k6.ps1` (= k5 + neue Wege, Spalte
+  „eigene Zeilen“, Ketten je Nummer), `k7.ps1` (Vorgänger der „unklar“-Fälle); `k6_aus.u8`, `k7_aus.u8` (nur Zahlen/Zeiten).
+
+| heute bis 11:32 | kp | rg | 15.12. kp/rg (bis 12:25) |
+|---|---|---|---|
+| erkannt – Senf | 45 | 16 | 59/50 |
+| Fortsetzung desselben Diktats | 15 | 0 | 18/0 |
+| – ganzer Text wieder da | 0 | – | 2 |
+| – Text ohne KaiScribe-Zeilen wieder da | 4 | – | 3 |
+| – Text zu NN % wieder da (90/93/94/96×2/97×2/98/99) | 9 | – | 13 |
+| – **neu:** eigene Zeilen M von N wieder da (3 von 3, 1 von 2) | 2 | – | – |
+| – **neu:** Text zu NN % (fast nur KaiScribe-Zeilen) | 0 | – | – |
+| bleibt Kandidat fürs nächste Fenster | 8 | 0 | 4 |
+| **Diktatnummer unklar** (alle „Text anders“) | **8** | **0** | 4/0 |
+| [SENF]-Marke steht noch drin – Warnung | 12 | 0 | 5 |
+
+- Tageszahlen „unklar“ kp/rg: 14.12. 2/23 · 15.12. 9/0 · 16.12. 7/0 · 17.12. (bis 11:32) 8/0.
+- **Fehl-Einfügungen: 0.** Alle 15 Fortsetzungen „selbes Fenster, Titel gleich, gleicher Prozess, +0,1 s, kein Startprozess“. Bei allen
+  13 Nummern mit Fortsetzung entsteht die .srd erst beim Schließen des letzten Fensters der Kette (z. B. RH054: Fenster bis 10:06:51,
+  .srd 10:06:51,3; RH069: .srd 10:40:34,8 beim Zugehen des „unklar“-Fensters danach). Eingefügt wurde in einem Fortsetzungs-Fenster nur
+  bei RH010 (08:16:00, Senf vorher nicht fertig; .srd 08:16:57) – richtig. Alle 38 Einfügungen liegen vor der .srd ihrer Nummer. Kein
+  Senf in einem Fenster mit eigenem Startprozess.
+- Die 8× „unklar“ (alle kp, „Text anders“), neu mit „eigene Zeilen alt N / davon in neu M“:
+
+| Zeit | Vorgänger | alt/neu | ohne KS alt/neu | Anfang | Wörter | Reihenfolge (ohne KS) | Rahmen alt/neu | neu = Anfang von alt | eigene Zeilen alt / davon in neu |
+|---|---|---|---|---|---|---|---|---|---|
+| 09:46:48 | RH044 | 181/202 | 181/202 | 88 % | 84 % | 84 % (84 %) | nein/nein | nein | 0 / 0 |
+| 09:57:50 | RH047 | 810/659 | 810/659 | 21 % | 70 % | 70 % (70 %) | nein/nein | nein | 0 / 0 |
+| 10:00:16 | RH048 | 433/429 | 168/222 | 30 % | 95 % | 95 % (86 %) | ja/ja | nein | 4 / 4 |
+| 10:08:59 | RH058 | 372/300 | 346/274 | 8 % | 83 % | 80 % (78 %) | nein/nein | nein | 0 / 0 |
+| 10:40:19 | RH069 | 527/479 | 252/359 | 49 % | 92 % | 92 % (86 %) | ja/ja | nein | 2 / 1 |
+| 11:11:31 | RH039 | 649/637 | 0/637 | 0 % | 99 % | 99 % (0 %) | ja/nein | nein | 0 / 0 |
+| 11:23:27 | RH084 | 647/552 | 647/552 | 50 % | 81 % | 81 % (81 %) | nein/nein | nein | 0 / 0 |
+| 11:23:35 | RH084 | 647/565 | 647/565 | 50 % | 78 % | 78 % (78 %) | nein/nein | nein | 0 / 0 |
+
+- **Deutung:** Der n4-Weg wirkt (2 Fortsetzungen, die vorher „unklar“ gewesen wären), deckt aber die heutigen Fälle nicht ab:
+  - 2× (RH048, RH069): eigene Senf-Zeilen sind wörtlich da (4/4, 1/2), der Arzt hat aber dazu diktiert (≥ 40 Zeichen ohne KS) → der
+    n4-Weg ist gesperrt, und ohne KS-Zeilen liegt der Text bei 86 % < 90 %.
+  - 1× (RH039): Text nur im Senf-Rahmen, vom Arzt bearbeitet, dann übernommen (Rahmen weg) – 99 % gleich, aber kein Weg passt.
+  - 5× (RH044, RH047, RH058, RH084 ×2): reines Diktat, die Erkennung schreibt beim Abschluss um (70–84 %), wie RH066 am 15.12.
+  - **In allen 8 Fällen entsteht die .srd der Vorgänger-Nummer in derselben Sekunde, in der das „unklar“-Fenster zugeht** – es war
+    jedes Mal das letzte Fenster desselben Diktats. Nur bei RH044 war der Senf da noch offen (vorher zweimal „noch nicht fertig“);
+    sonst ging nichts verloren.
+- **Ziel nicht erreicht** (kp 8 > 2), #699 bleibt offen (Notiz mit den Zahlen). Fix-Folgejob **`sm-diktatnummer-unklar-n5`** eingereiht
+  (`FOLGEJOB-SM-DIKTATNUMMER-UNKLAR-N5.md`): n4-Weg auch bei mitdiktiertem Text, Weg „Rahmen weg, Text sonst gleich“ und die .srd beim
+  Zugehen als Nachweis fürs letzte Fenster (nur Einordnung und offener Senf, nie Einfügen). Mit den ersten beiden wären es heute kp 5,
+  mit allen dreien kp 0.
+
+## Abschluss
+Die Kontrolle von heute Vormittag (bis 11:32) zeigt: Es gab keine einzige falsche Einfügung.
+Bei Georg (rg) gab es keinmal „Diktatnummer unklar“.
+Bei kp hat KaiScribe 15-mal erkannt, dass dasselbe Diktat weiterläuft. 2-mal ging das nur dank der neuen Regel vom 15.12.
+Trotzdem blieb es bei kp 8-mal „unklar“, erlaubt sind höchstens 2.
+Alle 8 Fälle waren das letzte Fenster desselben Diktats. Nur einmal fehlte dadurch ein Senf, sonst war er schon eingefügt.
+Ein weiterer Fix (n5) ist eingereiht: Er erkennt diese Schlussfenster zusätzlich daran, dass beim Schließen die Diktatdatei entsteht.
+Die Karte bleibt offen, bis das Ziel live erreicht ist.
