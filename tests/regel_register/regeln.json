@@ -3801,7 +3801,7 @@
     "source_code/normalgeruest.py": [
      "def _organ_normalsatz_ersetzen(t, bef, rumpf):",
      "def _prothese_normalsaetze(t, bef, rumpf):",
-     "def _nb_tabelle_ersetzen(t, bef, rumpf):",
+     "def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False):",
      "def _nb_systemisch(teile, diktiert):",
      "def _nb_bestaetigung(satz):",
      "_NB_INHALT_TITEL = ["
