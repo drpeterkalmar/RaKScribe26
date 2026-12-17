@@ -44,6 +44,23 @@ DIKTATE = ["Kniegelenk rechts in zwei Ebenen. Kein Gelenkerguss. Gelenkspalt med
 fails = 0
 
 
+def node_modules_sichern():
+    """Queue-Arbeitskopien (~/dev/.wt/…) haben kein web_app/node_modules – fehlt es oder ist es nur ein leerer Ordner
+    (z. B. Vite-Cache .tmp eines gescheiterten Baus), auf das des Hauptordners verlinken (ignoriert, harmlos)."""
+    nm = ROOT / "web_app" / "node_modules"
+    if (nm / ".bin" / "vite").exists():
+        return
+    haupt = pathlib.Path.home() / "dev" / "RaKScribe26" / "web_app" / "node_modules"
+    if not (haupt / ".bin" / "vite").exists() or nm.resolve() == haupt.resolve():
+        return
+    if nm.is_dir() and not nm.is_symlink():
+        import shutil  # noqa: PLC0415
+        shutil.rmtree(nm)
+    elif nm.is_symlink():
+        nm.unlink()
+    nm.symlink_to(haupt)
+
+
 def check(name, ok, detail=""):
     global fails
     print(("✅ " if ok else "❌ ") + name + ("" if ok else f"  {detail}"))
@@ -61,6 +78,7 @@ def probe_aufbauen(td):
     basis = pathlib.Path(td) / "basis"
     (basis / "daten" / "20261123").mkdir(parents=True)
     web = basis / "web"
+    node_modules_sichern()
     r = subprocess.run(["npm", "run", "build", "--", "--base=/", "--outDir", str(web), "--emptyOutDir"],
                        cwd=ROOT / "web_app", capture_output=True, text=True, timeout=600)
     if r.returncode:
@@ -101,6 +119,7 @@ def soll_aufbauen(td):
     basis = pathlib.Path(td) / "basis"
     web = basis / "web"
     basis.mkdir(parents=True)
+    node_modules_sichern()
     r = subprocess.run(["npm", "run", "build", "--", "--base=/", "--outDir", str(web), "--emptyOutDir"],
                        cwd=ROOT / "web_app", capture_output=True, text=True, timeout=600)
     if r.returncode:

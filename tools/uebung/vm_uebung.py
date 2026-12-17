@@ -73,7 +73,7 @@ def ps(q, schritt, frist=300):
 def nm_quelle():
     """node_modules zum Verlinken: eigenes Repo, sonst der Hauptordner (Queue-Arbeitskopien haben keins)."""
     for p in (os.path.join(REPO, 'web_app', 'node_modules'), os.path.expanduser('~/dev/RaKScribe26/web_app/node_modules')):
-        if os.path.isdir(p) and os.path.isfile(os.path.join(os.path.dirname(p), 'package-lock.json')):
+        if os.path.exists(os.path.join(p, '.bin', 'vite')) and os.path.isfile(os.path.join(os.path.dirname(p), 'package-lock.json')):
             return p
     return None
 
@@ -82,8 +82,13 @@ def web_bauen(ziel):
     w = os.path.join(REPO, 'web_app')
     env = dict(os.environ)
     nm = nm_quelle()
-    if not os.path.exists(os.path.join(w, 'node_modules')) and nm:
-        os.symlink(nm, os.path.join(w, 'node_modules'))   # ignoriert (.gitignore), bleibt harmlos liegen
+    eigen = os.path.join(w, 'node_modules')
+    if nm and not os.path.exists(os.path.join(eigen, '.bin', 'vite')) and os.path.realpath(nm) != os.path.realpath(eigen):
+        if os.path.islink(eigen):          # n2-übung 17.12.2026: leerer Ordner (Vite-Cache eines gescheiterten Baus) ≠ da
+            os.unlink(eigen)
+        elif os.path.isdir(eigen):
+            shutil.rmtree(eigen)
+        os.symlink(nm, eigen)   # ignoriert (.gitignore), bleibt harmlos liegen
     r = subprocess.run(['npm', 'run', 'build', '--', '--base=/', '--outDir', ziel, '--emptyOutDir'], cwd=w, env=env,
                        capture_output=True, text=True, timeout=600)
     if r.returncode or not os.path.isfile(os.path.join(ziel, 'index.html')):

@@ -191,6 +191,28 @@ def gutachter(alt, neu, diktat):
     return json.loads(m.group(0))
 
 
+def urteil(alt, neu, diktat, g=None):
+    """Gutachter-Urteil alt → neu, „schlechter“ nur bestätigt. Gutachter streut und hat eine Reihenfolge-Neigung (n2-übung
+    17.12.2026, fp:beckenschiefstand: „B schlechter“ in BEIDEN Reihenfolgen, obwohl die feste Prüfung weichteil_satz_am_ende
+    die neue Fassung besser zeigt) → 2. Lauf mit vertauschten Fassungen (neu als A, alt als B). Bestätigt nur, wenn die alte
+    Fassung dort NICHT ebenfalls „schlechter“ ist (sonst widerspricht sich der Gutachter → uneinig, nicht rot)."""
+    g = g or gutachter
+    try:
+        u = g(alt, neu, diktat)
+    except Exception as ex:  # noqa: BLE001
+        return {"urteil": "?", "warum": f"Gutachter nicht erreichbar: {type(ex).__name__}"}
+    if (u or {}).get("urteil") != "schlechter":
+        return u
+    try:
+        u2 = g(neu, alt, diktat)
+    except Exception:  # noqa: BLE001
+        return u                                    # 2. Lauf nicht erreichbar → 1. Urteil gilt (lieber rot)
+    if (u2 or {}).get("urteil") == "schlechter":
+        return dict(u, urteil="uneinig", warum=f"1. Lauf schlechter ({u.get('warum')}), vertauscht ebenfalls schlechter "
+                                               f"für die alte Fassung – Widerspruch")
+    return u
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quelle", default=os.path.join(REPO, "source_code"))
@@ -230,17 +252,7 @@ def main():
     urteile = {}
     if a.gutachter and geaendert:
         for k in geaendert:
-            try:
-                u = gutachter(ref[k]["text"], ist[k]["text"], ist[k].get("diktat") or [])
-            except Exception as ex:  # noqa: BLE001
-                u = {"urteil": "?", "warum": f"Gutachter nicht erreichbar: {type(ex).__name__}"}
-            if (u or {}).get("urteil") == "schlechter":      # Gutachter streut: „schlechter“ nur, wenn ein 2. Lauf es bestätigt
-                try:
-                    u2 = gutachter(ref[k]["text"], ist[k]["text"], ist[k].get("diktat") or [])
-                except Exception:  # noqa: BLE001
-                    u2 = {"urteil": "schlechter"}
-                if (u2 or {}).get("urteil") != "schlechter":
-                    u = dict(u, urteil="uneinig", warum=f"1. Lauf schlechter ({u.get('warum')}), 2. Lauf {u2.get('urteil')}")
+            u = urteil(ref[k]["text"], ist[k]["text"], ist[k].get("diktat") or [])
             urteile[k] = u
             if (u or {}).get("urteil") == "schlechter":
                 rot.append((k, "Gutachter: schlechter – " + str(u.get("warum"))))

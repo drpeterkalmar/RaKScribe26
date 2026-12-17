@@ -45,6 +45,30 @@ p = Q.pruefungen(GUT.replace("Normale Form.", "Normale Form. Normale Form."), []
 check("A8 doppelter Satz erkannt", not p["keine_doppelten_saetze"])
 check("A9 Platzhalter erkannt", not Q.pruefungen(GUT + " [Wert_LWS]", [], rel)["kein_platzhalter"])
 
+# C Gutachter-Bestätigung (n2-übung 17.12.2026): 2. Lauf mit vertauschten Fassungen; „schlechter“ in beiden Reihenfolgen =
+#   Widerspruch → uneinig (nicht rot); echtes „schlechter“ (vertauscht „besser“) bleibt rot; nicht erreichbar → lieber rot
+def attrappe(antworten):
+    it = iter(antworten)
+    return lambda a, b, d: {"urteil": next(it), "warum": "x"}
+
+
+check("C1 Gutachter schlechter in beiden Reihenfolgen → uneinig",
+      Q.urteil("A", "B", [], attrappe(["schlechter", "schlechter"]))["urteil"] == "uneinig")
+check("C2 Gutachter schlechter, vertauscht besser → schlechter (rot)",
+      Q.urteil("A", "B", [], attrappe(["schlechter", "besser"]))["urteil"] == "schlechter")
+check("C3 Gutachter schlechter, vertauscht gleich → schlechter (rot)",
+      Q.urteil("A", "B", [], attrappe(["schlechter", "gleich"]))["urteil"] == "schlechter")
+check("C4 Gutachter gleich → nur ein Lauf", Q.urteil("A", "B", [], attrappe(["gleich"]))["urteil"] == "gleich")
+
+
+def _faellt(a, b, d):
+    if a == "neu":
+        raise OSError("weg")
+    return {"urteil": "schlechter", "warum": "x"}
+
+
+check("C5 2. Lauf nicht erreichbar → 1. Urteil (rot)", Q.urteil("alt", "neu", [], _faellt)["urteil"] == "schlechter")
+
 r = subprocess.run([sys.executable, str(ROOT / "tools" / "uebung" / "qualitaet_gate.py")], cwd=ROOT, capture_output=True,
                    text=True, timeout=900)
 check("B Qualitäts-Gate grün (jeder Referenzfall mindestens gleich gut)", r.returncode == 0,

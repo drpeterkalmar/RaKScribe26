@@ -410,6 +410,9 @@ def planen(diktat, cas=None, geruest_teile=()):
         if akt is None:
             if _nur_fuell(s.rstrip(".")):
                 continue                         # „Hochauflösende Nervensonographie.“
+            if geruest_teile and _ist_unauffaellig(s):
+                continue                         # „Unauffälliger Befund.“ bestätigt nur das Gerüst (n2-übung 17.12.2026:
+                #                                  vorher eigener Abschnitt „Hochauflösende Nervensonographie“ = doppelter Kopf)
             a = Abschnitt(art="unbekannt", roh=s)
             a.saetze.append(s)
             p.abschnitte.append(a)

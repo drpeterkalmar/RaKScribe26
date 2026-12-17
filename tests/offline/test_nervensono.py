@@ -261,6 +261,13 @@ rep = "## Ultraschall-gezielte Blockade des N. ulnaris rechts\n\n## Befund\nText
       "Blockade des N. ulnaris rechts durchgeführt."
 out, _a = br.georg_2311(rep, "Blockade N. ulnaris rechts 2 ml Xylonest", F.templates)
 check("Regel 53b: bei Blockade kein „Unauffälliger Befund am N. …“", "Unauffälliger Befund" not in out, out)
+# n2-übung 17.12.2026 (Qualitäts-Gate fp:nerv-unauffaellig): Einzel-Nerv-Gerüst + nur „Unauffälliger Befund.“ diktiert
+# → kein zusätzlicher Abschnitt „Hochauflösende Nervensonographie“ (doppelter Kopf), das Gerüst bleibt allein stehen
+st = nb("Unauffälliger Befund.", [L("nerv_med_r", "Hochauflösende Sonographie des N. medianus", "sonografie_nerv_medianus",
+                                    "rechts")])
+t = st.get("text", "")
+check("Einzel-Nerv-Gerüst + „Unauffälliger Befund.“: ein Abschnitt, kein Kopf „Hochauflösende Nervensonographie“",
+      titel(t) == ["Hochauflösende Sonographie des N. medianus rechts"] and not st.get("hinweise"), t[:400])
 import nervensono as ns  # noqa: E402
 with F._eingesetzt():
     import nervensono as ns_f  # noqa: PLC0415
