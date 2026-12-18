@@ -4067,7 +4067,8 @@ class RaKScribeApp(ctk.CTk):
                 # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst – IB-Lab-Teile wie bisher erhalten (nur das IB-Lab-
                 # Gerüst), nicht diktierte Normalteile nach Regel „nicht diktiert“ bzw. „Rest unauffällig“, Ergebnis (b)
                 erg.report, gh = _ng.abschluss(erg.teile_report or erg.report, self._ibl_geruest_fuer_abschluss(),
-                                               self.final_transcript, normal_intern=self._normalgeruest_aktuell().intern)
+                                               self.final_transcript, normal_intern=self._normalgeruest_aktuell().intern,
+                                               kuerzel=str(getattr(self._cas, "benutzer", "") or "").strip().lower())
                 if gh:
                     erg.cas_hinweise = list(erg.cas_hinweise or []) + gh
                     log(f"[BEFUNDFELD] Gerüst-Teile behalten/wiederhergestellt: {len(gh)}")
@@ -5272,7 +5273,8 @@ class RaKScribeApp(ctk.CTk):
         diktat = " ".join(t for t in (self.stream_transcript, self.stream_interim) if t).strip()
         try:
             lv = _ng.live_stand(g.intern, diktat, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(),
-                                [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs])
+                                [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs],
+                                kuerzel=str(getattr(getattr(self, "_cas", None), "benutzer", "") or "").strip().lower())
         except Exception:
             log_exception("[GERÜST] Live-Stand")
             self._live_rechts_aus = True

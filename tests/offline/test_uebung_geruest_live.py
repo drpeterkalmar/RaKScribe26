@@ -134,7 +134,8 @@ check("E4 Paritäts-Gate: GA/GR/GN Ordi (EXE + abschluss) = Übung", zg == {"fae
 import befund_kette as _BK  # noqa: E402
 _f = _BK.fassung(str(ROOT / "source_code"))
 _o = PA.ordi_befund(_f, PA.GERUEST_FAELLE["GR"], PA.GERUEST_LEISTUNGEN, None, None, "rg", geruest=True)
-check("E5 … nicht leer: GR Ordi-Befund mit drei Titeln + (b)", _o["report"].count("## ") >= 4 and "1. " in _o["report"]
-      and "3. " in _o["report"], _o["report"][:400])
+# RH43 (Georg 18.12.2026, rg): Ergebnis je Untersuchung statt (b) – drei Titel, drei Ergebnisse
+check("E5 … nicht leer: GR Ordi-Befund mit drei Titeln, Ergebnis je Untersuchung", _o["report"].count("## ") >= 4
+      and _o["report"].count("## Ergebnis") == 3, _o["report"][:400])
 print(f"\n{'ALLE GRÜN' if not fails else f'{fails} ROT'}")
 sys.exit(1 if fails else 0)

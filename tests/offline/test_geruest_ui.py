@@ -5,7 +5,7 @@ geändert – dann hat man sowas wie einen check“. Echter CAS-Weg über die Da
 1. rg öffnet Knie + Ganzbein + Schulter → rechts das Gerüst (3 Titel, Ergebnis b), grau markiert, KEIN Modellaufruf.
 2. Aufnahme: Live-Check rechts nach Satzende – Schulter-Abschnitt ändert sich, Satz farbig, Rest grau, kein Modell.
 3. Von Hand rechts geändert → Live-Check aus, Text bleibt.
-4. Stopp mit „Schulter: … Rest unauffällig.“ → EIN Modellaufruf, 3 Abschnitte, Ergebnis (b), keine Prüfzeile.
+4. Stopp mit „Schulter: … Rest unauffällig.“ → EIN Modellaufruf, 3 Abschnitte, Ergebnis je Untersuchung (RH43), keine Prüfzeile.
 5. „Schulter nicht durchgeführt“ → Team-Tagesliste (Datei), Abschnitt weg.
 6. GERUEST_AUS = rg → altes Verhalten (Feld bleibt leer ohne IB Lab).
 7. Mammo-Auftrag → kein Gerüst.
@@ -166,8 +166,10 @@ t1 = app.result_text.text
 check("1: rg öffnet Knie + Ganzbein + Schulter → Gerüst mit 3 Langform-Titeln",
       titel(t1) == ["Kniegelenk rechts in 2 Ebenen mit Patella axial", "Ganzbeinaufnahme im Stand",
                     "Schultergelenk rechts in 2 Ebenen"], t1[:300])
-check("1: Ergebnis (b) – ein Ergebnis mit 3 Punkten", t1.count("## Ergebnis") == 1 and "3. Regelrechte Darstellung des "
-      "Schultergelenkes rechts." in t1, t1[-300:])
+# RH43 (Georg 18.12.2026): rg – Ergebnis je Untersuchung statt Variante (b) (Schalter ergebnis_je_untersuchung)
+check("1: Ergebnis je Untersuchung – 3 Ergebnisse, Schulter-Ergebnis im Schulter-Abschnitt",
+      t1.count("## Ergebnis") == 3 and "## Ergebnis\nRegelrechte Darstellung des Schultergelenkes rechts."
+      in t1.split("## Schultergelenk")[1], t1[-300:])
 grau = app.result_text._textbox.texte("geruest_grau")
 check("1: Normaltext grau markiert (Titel nie)", any("Patella in regelrechter Position" in x for x in grau)
       and not any("##" in x for x in grau), grau[:3])
@@ -182,8 +184,9 @@ app.stream_transcript = "Schulter: geringgradige Omarthrose. "
 app._live_rechts()
 S.pump(app, lambda: False, 0.2)
 t2 = app.result_text.text
-check("2: Live – Satz im Schulter-Abschnitt, Ergebnis-Punkt 3 ersetzt, Nummern laufen mit",
-      "Geringgradige Omarthrose." in t2.split("## Schultergelenk")[1] and "3. Geringgradige Omarthrose." in t2, t2[-500:])
+check("2: Live – Satz im Schulter-Abschnitt, Schulter-Ergebnis ersetzt (je Untersuchung)",
+      "Geringgradige Omarthrose." in t2.split("## Schultergelenk")[1]
+      and "## Ergebnis\nGeringgradige Omarthrose." in t2.split("## Schultergelenk")[1], t2[-500:])
 check("2: Live – diktierter Satz farbig, Knie-Normaltext weiter grau",
       any("Omarthrose" in x for x in app.result_text._textbox.texte("geruest_diktiert"))
       and any("Patella" in x for x in app.result_text._textbox.texte("geruest_grau")), repr(app.result_text._textbox.bereiche)[:600])
@@ -202,9 +205,9 @@ bis_ruhe(app)
 t4 = app.result_text.text
 befund_aufrufe = [p for p in MODELL if p != "korrektur"]
 check("4: „Rest unauffällig“ → genau EIN Befund-Modellaufruf (nur die Schulter)", len(befund_aufrufe) == 1, len(befund_aufrufe))
-check("4: 3 Abschnitte, CAS-Reihenfolge, Ergebnis (b)",
+check("4: 3 Abschnitte, CAS-Reihenfolge, Ergebnis je Untersuchung (RH43)",
       titel(t4) == ["Kniegelenk rechts in 2 Ebenen mit Patella axial", "Ganzbeinaufnahme im Stand",
-                    "Schultergelenk rechts in 2 Ebenen"] and t4.count("## Ergebnis") == 1, t4)
+                    "Schultergelenk rechts in 2 Ebenen"] and t4.count("## Ergebnis") == 3, t4)
 check("4: keine Prüfzeile „nicht diktiert“; rot nur die Seite des seitenlosen Ganzbeins (wird nie geraten)",
       [h for h in app._cas_hinweise if "bitte prüfen" in h] == [
           "Untere Extremit.steh.Ganzaufn.1: Seite weder in der CAS-Leistung noch im Diktat – bitte prüfen (wird nicht geraten)"],

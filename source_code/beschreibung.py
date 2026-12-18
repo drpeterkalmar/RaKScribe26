@@ -527,6 +527,7 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
     diktiert_n = [_n(d) for d in diktiert]
     zeilen = intern.split("\n")
     ohne_ki = verworfen = False
+    je = {}                               # RH43: Titel → Hinweis (je Abschnitt höchstens EINE Zeile)
     for a, e, titel in _abschnitte(intern):
         dikt = _diktat_im_abschnitt(zeilen, a, e, diktiert)
         if not dikt or not any(_patho(d) for d in dikt):
@@ -544,6 +545,7 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
         a_roh = antworten[k]
         if isinstance(a_roh, dict):
             ohne_ki = True
+            je[titel] = HINWEIS_OHNE_KI
             continue
         ant = antwort_lesen(str(a_roh))
         if ant is not None:              # diktierte/feste Sätze bleiben immer (eigene Beschreibung gewinnt): solche
@@ -553,6 +555,7 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
         if not ok:
             res.verworfen.append(grund)
             verworfen = grund
+            je[titel] = HINWEIS_VERWORFEN.format(grund=grund)
             continue
         if not ant["ersetzen"] and not ant["ergaenzen"]:
             continue
@@ -561,9 +564,11 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
         if _gerust(kand) != _gerust("\n".join(zeilen)):
             res.verworfen.append("Gerüst geändert")
             verworfen = "Gerüst geändert"
+            je[titel] = HINWEIS_VERWORFEN.format(grund="Gerüst geändert")
             continue
         zeilen = neu_zeilen
         res.neu += neu
+        je[titel] = HINWEIS_OK
         alt = [s["text"] for s in saetze if s["nr"] in {x["nr"] for x in ant["ersetzen"]}]
         res.beschreibungen.append({"titel": titel, "diktat": " ".join(dikt), "alt": " ".join(alt),
                                    "neu": " ".join(neu)})
@@ -572,6 +577,12 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
     if len(alt_zeilen) == len(zeilen):
         zeilen = [z for z, v in zip(zeilen, alt_zeilen) if z or not v.strip()]
     res.intern = "\n".join(zeilen)
+    if len(_abschnitte(intern)) >= 2 and je:
+        # kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026, RH43): bei mehreren Untersuchungen standen
+        # „… ergänzt (KI)“ und „… nicht automatisch ergänzt“ ohne Bezug nebeneinander (widersprüchlich) – jetzt je
+        # Abschnitt höchstens EINE Zeile mit dem Titel davor
+        res.hinweise = [f"{t}: {h}" if t else h for t, h in je.items()]
+        return res
     if res.neu:
         res.hinweise.append(HINWEIS_OK)
     if ohne_ki:

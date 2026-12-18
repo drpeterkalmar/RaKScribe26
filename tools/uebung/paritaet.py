@@ -191,6 +191,8 @@ def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=Fa
                     e = f.ibl.geruest(bs, list(a.leistungen or []), f.templates) if bs else None
                     ibl_text = f.ibl.anmerkung_absetzen(e.report) if e is not None else ""
                     kw = {"normal_intern": g.intern} if "normal_intern" in ng.abschluss.__code__.co_varnames else {}
+                    if "kuerzel" in ng.abschluss.__code__.co_varnames:   # RH43: Ergebnis je Untersuchung (rg)
+                        kw["kuerzel"] = str(kuerzel or "").strip().lower()
                     erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_text, diktat, **kw)
                     erg.cas_hinweise = list(erg.cas_hinweise or []) + list(gh)
         if offen:

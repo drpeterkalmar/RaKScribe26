@@ -782,7 +782,7 @@ def _befund_nerven(raw, ctx):
         else:
             teile[i], h = ns.unbekannt_teil(a, ctx.templates), []
         hinweise += [x for x in h if x not in hinweise]
-    report = ng.ergebnis_b(br.befunde_zusammenfuegen(teile))
+    report = ng.ergebnis_anzeige(br.befunde_zusammenfuegen(teile), getattr(ctx, "kuerzel", None))   # RH43
     if len([a for a in plan.abschnitte if a.art != "unbekannt"]) <= 1:
         report = br.ergebnis_nummerieren(report)
     erg = Ergebnis(raw=raw, report=report, segmente=segmente, cas_hinweise=hinweise, ausnahmen=ausnahmen,
@@ -880,7 +880,7 @@ def _befund_mit_befehl(raw, befehl, ctx):
     gesperrt = list(getattr(befehl, "gesperrt", None) or [])     # kaiscribe-nachbefund-n1
     erg.cas_hinweise = list(erg.cas_hinweise or []) + [t for t in gesperrt if t not in (erg.cas_hinweise or [])]
     erg.teile_report = erg.report
-    erg.report = ng.ergebnis_b(erg.report)
+    erg.report = ng.ergebnis_anzeige(erg.report, getattr(ctx, "kuerzel", None))   # RH43: rg je Untersuchung
     return erg
 
 

@@ -175,7 +175,7 @@ app = geoeffnet("k1")
 t1 = app.result_text.text
 check("1: Knie vor Ganzbein, LAMA-Ergebnis im Gerüst, Feld = unberührtes Gerüst",
       titel(t1) == ["Kniegelenk rechts in 2 Ebenen mit Patella axial", "Ganzbeinaufnahme im Stand"]
-      and "HKA 0,8°" in t1 and t1.count("## Ergebnis") == 1 and app._nur_geruest(), t1[-400:])
+      and "HKA 0,8°" in t1 and t1.count("## Ergebnis") == 2 and app._nur_geruest(), t1[-400:])   # RH43: je Untersuchung
 
 # ───────────────────────────── 2. Aufnahme „Kniegelenk: …“ → Gerüst-Modus ─────────────────────────────
 app.toggle_recording()
@@ -186,12 +186,15 @@ bis_ruhe(app)
 t2 = app.result_text.text
 gb = t2.split("## Ganzbeinaufnahme im Stand", 1)[-1].split("## Ergebnis")[0]
 erg = t2.rsplit("## Ergebnis", 1)[-1]
+erg_knie = t2.split("## Ganzbeinaufnahme im Stand", 1)[0].split("## Ergebnis")[-1]
 check("2: Knie vor Ganzbein", titel(t2) == ["Kniegelenk rechts in 2 Ebenen mit Patella axial", "Ganzbeinaufnahme im Stand"],
       titel(t2))
 check("2: Ganzbein behält den Normaltext (Georg 12.12., RH57)", "Regelrechte Artikulation in Articulatio coxae" in gb
       and "Unauffälliger Weichteilmantel" in gb, gb[:300])
-check("2: EIN Ergebnis, Gonarthrose 1./2., LAMA-Beinachse 3.", t2.count("## Ergebnis") == 1 and "1. Geringgradige laterale "
-      "Gonarthrose" in erg and "3. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm)." in erg, erg[:400])
+# RH43 (Georg 18.12.2026, rg): Ergebnis je Untersuchung – Gonarthrose 1./2. unter dem Knie, LAMA-Beinachse unter dem Ganzbein
+check("2: Ergebnis je Untersuchung: Gonarthrose 1./2. beim Knie, LAMA-Beinachse beim Ganzbein", t2.count("## Ergebnis") == 2
+      and "1. Geringgradige laterale Gonarthrose" in erg_knie and "\nRegelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm)."
+      in erg and "Beinachse" not in erg_knie, t2[-900:])
 check("2: Anmerkung (Traglinie) bleibt unter dem Ergebnis", "Traglinie des Ganzbeines" in erg, erg[-200:])
 
 # ─────────── 3. getippter Text + INS (Abnahme text_ins, KL 12.12.) = Gerüst-Modus wie die Aufnahme (n3) ───────────
@@ -205,12 +208,13 @@ for kontrolle in (True, False):
     t3 = app.result_text.text
     wie = "INS" if kontrolle else "Knopf"
     erg3 = t3.rsplit("## Ergebnis", 1)[-1]
+    erg3_knie = t3.split("## Ganzbeinaufnahme im Stand", 1)[0].split("## Ergebnis")[-1]
     gb3 = t3.split("## Ganzbeinaufnahme im Stand", 1)[-1].split("## Ergebnis")[0]
     check(f"3 ({wie}): getippter Text bei unberührtem Gerüst → Gerüst-Modus", einbau == mod._bf.GERUEST, einbau)
-    check(f"3 ({wie}): Knie vor Ganzbein, EIN Ergebnis 1./2./3. (LAMA)",
+    check(f"3 ({wie}): Knie vor Ganzbein, Ergebnis je Untersuchung (RH43; LAMA beim Ganzbein)",
           titel(t3) == ["Kniegelenk rechts in 2 Ebenen mit Patella axial", "Ganzbeinaufnahme im Stand"]
-          and t3.count("## Ergebnis") == 1 and "1. Geringgradige laterale Gonarthrose" in erg3
-          and "3. Regelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm)." in erg3, t3)
+          and t3.count("## Ergebnis") == 2 and "1. Geringgradige laterale Gonarthrose" in erg3_knie
+          and "\nRegelrechte Beinachse rechts (HKA 0,8°, MAD 0,3 mm)." in erg3, t3)
     check(f"3 ({wie}): Ganzbein behält den Normaltext", "Unauffälliger Weichteilmantel" in gb3, gb3[:300])
 
 print(f"\nFEHLER: {fails}")

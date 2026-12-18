@@ -408,5 +408,11 @@
   "kuerzel": [
    "rg"
   ]
+ },
+ "ergebnis_je_untersuchung": {
+  "_doc": "Ergebnis je Untersuchung (kaiscribe-rh43-ergebnis-je-untersuchung-n1, stehende Regel Georg Riegler 18.12.2026, RH43 Schultergelenke bds. + Kniegelenke bds.: „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt. Bei RH 43 steht dann im Ergebnis Schulter bds und Kniegelenk bds. Das soll dort nicht so hin.“): bei mehreren Untersuchungen hat jede ihr EIGENES Ergebnis direkt unter ihrem Befund (Titel → Befund → Ergebnis, dann die nächste), nie ein Sammel-Ergebnis am Ende; ab 2 Punkten nummeriert, je Abschnitt eigene Zählung. Gilt beim Öffnen (Gerüst) und nach dem Diktat, EXE ≡ Übung (normalgeruest.ergebnis_anzeige). kuerzel = Ärzte mit dieser Regel (rg an, kp aus = Variante (b) vom 11.12.: EIN Ergebnis am Schluss). Das Regionswort am Satzanfang (normalgeruest.regionswort_weg) gilt im ganzen Nur-Befund-Weg.",
+  "kuerzel": [
+   "rg"
+  ]
  }
 }

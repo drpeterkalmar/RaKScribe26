@@ -228,6 +228,8 @@ class Fassung:
             ng, _g, ibl_geruest = normal
             with self._eingesetzt():
                 kw = {"normal_intern": _g.intern} if "normal_intern" in ng.abschluss.__code__.co_varnames else {}
+                if "kuerzel" in ng.abschluss.__code__.co_varnames:     # RH43: Ergebnis je Untersuchung (rg)
+                    kw["kuerzel"] = str(kuerzel or "").strip().lower()
                 erg.report, gh = ng.abschluss(getattr(erg, "teile_report", "") or erg.report, ibl_geruest, diktat, **kw)
             if gh:
                 erg.cas_hinweise = list(erg.cas_hinweise or []) + list(gh)
@@ -286,7 +288,9 @@ class Fassung:
             else:
                 ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel)
                 ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
-                lv = ng.live_stand(g.intern, diktat, self.templates, ctx.cas, ibl_saetze)
+                kw = {"kuerzel": str(kuerzel or "").strip().lower()} \
+                    if "kuerzel" in ng.live_stand.__code__.co_varnames else {}   # RH43: rg je Untersuchung
+                lv = ng.live_stand(g.intern, diktat, self.templates, ctx.cas, ibl_saetze, **kw)
                 text, grau, diktiert, befehl = lv.text, list(lv.grau), list(lv.diktiert), lv.befehl
                 hinweise = list(g.hinweise) + [h for h in lv.hinweise if h not in g.hinweise]
         return {"text": text, "grau": [list(x) for x in grau], "diktiert": [list(x) for x in diktiert],

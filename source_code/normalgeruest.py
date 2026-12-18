@@ -113,6 +113,31 @@ def mammo_maske_aus(kuerzel):
     return k in [str(x).strip().lower() for x in liste]
 
 
+def ergebnis_je_an(kuerzel):
+    """kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 „Das Ergebnis immer nach jeder einzelnen Untersuchung
+    und nicht gesammelt“): nur_befund_regeln.json → ergebnis_je_untersuchung.kuerzel (rg an, kp aus). An: jede
+    Untersuchung behält ihr eigenes Ergebnis direkt unter ihrem Befund (je Abschnitt eigene Nummerierung) – ersetzt für
+    diese Kürzel die Variante (b) vom 11.12. (EIN Ergebnis am Schluss)."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        import nur_befund as _nb   # noqa: PLC0415 (nur_befund importiert dieses Modul)
+        liste = (_nb.regeln().get("ergebnis_je_untersuchung") or {}).get("kuerzel") or []
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: Variante (b) wie bisher
+        return False
+    return k in [str(x).strip().lower() for x in liste]
+
+
+def ergebnis_anzeige(intern, kuerzel=None):
+    """Befund zur Anzeige: Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung) bzw. Variante (b); ab 2 Punkten
+    nummeriert (je Abschnitt eigene Zählung)."""
+    if ergebnis_je_an(kuerzel):
+        teile = ["\n".join(t["zeilen"]).strip() for t in _abschnitte(intern)]
+        return br.ergebnis_nummerieren("\n\n\n".join(x for x in teile if x))   # zwischen Untersuchungen 2 Leerzeilen
+    return ergebnis_b(intern)
+
+
 def mammo_leistungen(cas, templates):
     """Mammo-/Mamma-Sono-Leistungen des Auftrags mit Vorlage, CAS-Reihenfolge, je Vorlage+Seite einmal."""
     out, gesehen = [], set()
@@ -833,7 +858,7 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=F
     intern, _f_aend = funktion_zusammen(intern)   # Nachtrag 1: Funktionsaufnahmen = Titel-Zusatz der Wirbelsäule
     hinweise += [h for h in seite_fehlt(intern) if h not in hinweise]
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
-    text_b = ergebnis_b(intern)
+    text_b = ergebnis_anzeige(intern, getattr(ctx, "kuerzel", None))   # RH43: rg je Untersuchung, sonst (b)
     if text_b == intern and len(unters) == 1:
         # kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall Phlebo bds.): eine Untersuchung mit mehreren Ergebnis-Zeilen
         # (Phlebographie beider Beine: je Seite) → nummeriert wie nach dem Diktat („Alles unauffällig“), Regel phlebo-vorlage-cas
@@ -875,7 +900,8 @@ def _mammo_geruest(leistungen, templates, cas, ctx, ibl_bausteine, weg):
     hinweise = nh + [h for h in hinweise if h not in nh]
     intern = "\n\n\n".join(t.strip() for t in teile if t.strip())
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
-    return Geruest(text=ergebnis_b(intern), intern=intern, hinweise=hinweise, titel=titel or titel_andere,
+    return Geruest(text=ergebnis_anzeige(intern, getattr(ctx, "kuerzel", None)), intern=intern, hinweise=hinweise,
+                   titel=titel or titel_andere,
                    leistungen=mammo_l + andere, ibl=ibl)
 
 
@@ -903,16 +929,17 @@ def ibl_teile_aus_normal(ibl_geruest, normal_intern):
     return "\n\n\n".join(teile)
 
 
-def abschluss(report_teile, ibl_geruest, diktat, b_form=True, normal_intern=None):
+def abschluss(report_teile, ibl_geruest, diktat, b_form=True, normal_intern=None, kuerzel=None):
     """Gerüst-Modus nach dem Diktat (EXE + Übung): IB-Lab-Teile bleiben wie bisher wörtlich (geruest_erhalten NUR mit den
     IB-Lab-Teilen – Normalteile nicht diktierter Untersuchungen folgen der Regel „nicht diktiert“ bzw. „Rest
     unauffällig“), danach Ergebnis (b). normal_intern = Geruest.intern: die IB-Lab-Teile so, wie sie im Normal-Gerüst
-    stehen (mit Normaltext, ibl_teile_aus_normal). → (report, hinweise)."""
+    stehen (mit Normaltext, ibl_teile_aus_normal). kuerzel: RH43 – Ergebnis je Untersuchung (Schalter) statt (b).
+    → (report, hinweise)."""
     if normal_intern and (ibl_geruest or "").strip():
         ibl_geruest = ibl_teile_aus_normal(ibl_geruest, normal_intern)
     report, gh = (bf.geruest_erhalten(ibl_geruest, report_teile, diktat) if (ibl_geruest or "").strip()
                   else (report_teile, []))
-    return (ergebnis_b(report) if b_form else report), gh
+    return (ergebnis_anzeige(report, kuerzel) if b_form else report), gh
 
 
 # ───────────────────────────── Grau = eingesetzt (nur Anzeige) ─────────────────────────────
@@ -974,6 +1001,7 @@ class Live:
     hinweise: List[str] = field(default_factory=list)     # Hinweisleiste („nicht zugeordnet“, „nicht durchgeführt“)
     befehl: str = ""
     intern: str = ""                                      # Stand vor ergebnis_b (je Abschnitt ein Ergebnis; nur_befund)
+    umgeschrieben: dict = field(default_factory=dict)     # RH43: diktierter Satz → ohne Regionswort (nur_befund)
 
 
 def _abschnitte(intern):
@@ -1025,6 +1053,71 @@ def _ohne_kopf(satz):
             r = rest.strip()
             return r[0].upper() + r[1:]
     return satz.strip()
+
+
+# kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026, RH43 „Bei RH 43 steht dann im Ergebnis Schulter bds und
+# Kniegelenk bds. Das soll dort nicht so hin.“): das Regionswort am Satzanfang („Schulter beidseits …“, „Kniegelenk
+# beidseits …“, „Knie rechts …“) steuert nur die Zuordnung zum Abschnitt und wird in Befund UND Ergebnis gestrichen, wenn
+# der Abschnittstitel Region + Seite schon nennt. Die Seite bleibt nur, wenn sie vom Titel abweicht bzw. beim
+# beidseitigen Titel nur eine Seite gemeint ist („Rechts …“). Satz danach groß. Nur Wörter, deren Stamm ein Titelwort
+# beginnt („Schulter“ ↔ „Schultergelenk“, „Knie“ ↔ „Kniegelenk“) – „AC-Gelenk …“, „Handgelenk …“ im Hand-Titel,
+# „Patella …“ bleiben (eigene Struktur).
+_SEITE_WORT = {"rechts": "rechts", "re.": "rechts", "re": "rechts", "rechtsseitig": "rechts", "rechtsseits": "rechts",
+               "links": "links", "li.": "links", "li": "links", "linksseitig": "links", "linksseits": "links",
+               "beidseits": "beidseits", "bds.": "beidseits", "bds": "beidseits", "beiderseits": "beidseits",
+               "beidseitig": "beidseits"}
+_SEITE_VOR = {"rechte": "rechts", "rechtes": "rechts", "rechter": "rechts", "rechten": "rechts", "linke": "links",
+              "linkes": "links", "linker": "links", "linken": "links", "beide": "beidseits", "beiden": "beidseits"}
+
+
+def titel_seite(titel):
+    """Seite eines Abschnittstitels: „rechts“ | „links“ | „beidseits“ | "" (ohne Seite)."""
+    t = (titel or "").lower()
+    if re.search(r"(?<![a-zäöüß])(?:beidseits|beiderseits|bds\.?|beider|beide)(?![a-zäöüß])", t):
+        return "beidseits"
+    r = bool(re.search(r"(?<![a-zäöüß])(?:rechts|rechte[nrs]?)(?![a-zäöüß])", t))
+    li = bool(re.search(r"(?<![a-zäöüß])(?:links|linke[nrs]?)(?![a-zäöüß])", t))
+    return "beidseits" if r and li else "rechts" if r else "links" if li else ""
+
+
+def _region_wort_passt(wort, titel_worte, titel_reg):
+    w = wort.lower().strip(",:;()")
+    reg = cv.regionen(w)
+    if not reg or not (reg & titel_reg):
+        return False
+    if wort.strip(",:;()").isupper() and 2 <= len(w) <= 4:      # LWS/HWS/ISG im Titel „Lendenwirbelsäule …“
+        return reg <= titel_reg
+    stamm = re.sub(r"(?:es|e|s|n)$", "", w)
+    return len(stamm) >= 3 and any(tw.startswith(stamm) for tw in titel_worte)
+
+
+def regionswort_weg(satz, titel):
+    """„Schulter beidseits geringe … .“ im Abschnitt „Schultergelenk beidseits in 2 Ebenen“ → „Geringe … .“;
+    „Knie rechts kleiner Erguss.“ im Abschnitt „Kniegelenk beidseits …“ → „Rechts kleiner Erguss.“ (Seite bleibt)."""
+    s = (satz or "").strip()
+    worte = s.split()
+    if len(worte) < 3 or ":" in s[:60]:
+        return s
+    titel_worte = [w.lower() for w in re.findall(r"[\wäöüß-]+", titel or "")]
+    titel_reg = cv.regionen(titel or "")
+    if not titel_reg:
+        return s
+    i, seite = 0, ""
+    if worte[0].lower() in _SEITE_VOR:                       # „Rechtes Kniegelenk …“
+        seite, i = _SEITE_VOR[worte[0].lower()], 1
+    if i >= len(worte) or not _region_wort_passt(worte[i], titel_worte, titel_reg):
+        return s
+    i += 1
+    while i < len(worte) and worte[i].lower().strip(",:;") in _SEITE_WORT:
+        seite = _SEITE_WORT[worte[i].lower().strip(",:;")]
+        i += 1
+    rest = " ".join(worte[i:]).lstrip(",;: ").strip()
+    if not re.search(r"[A-Za-zÄÖÜäöüß]{3,}", rest) or _nur_region(rest):
+        return s
+    ts = titel_seite(titel)
+    if seite and seite != ts:
+        rest = seite.capitalize() + " " + rest
+    return rest[0].upper() + rest[1:]
 
 
 # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): diktierte Diagnosen, die
@@ -1399,7 +1492,7 @@ def _organ_normalsatz_ersetzen(t, bef, rumpf):
     return False
 
 
-def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False):
+def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
     des Befunds), Pathologie ersetzt das Normal-Ergebnis des Abschnitts. Der fertige Befund kommt wie bisher aus der
@@ -1421,6 +1514,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         hinweise += team_zeilen(b)
     hinweise += [h for h in b.gesperrt if h not in hinweise]   # kaiscribe-nachbefund-n1
     diktiert_saetze = []                        # (abschnitt-idx, zeilen-idx, satz)
+    umgeschrieben = {}                          # RH43: diktierter Satz → Satz ohne Regionswort
     aktuell = None
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
     for a_s, e_s in br.saetze_mit_lage(b.text, ordinal=alle_punkte):
@@ -1446,6 +1540,10 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             continue
         aktuell = i
         rumpf = _ohne_kopf(s)
+        if alle_punkte and hat_kopf and rumpf == s.strip():    # RH43: Regionswort steuert nur die Zuordnung
+            rumpf = regionswort_weg(rumpf, teile[i]["titel"])
+            if rumpf != s.strip():
+                umgeschrieben[s] = rumpf
         if hat_kopf and len(s.rstrip(".").split()) <= 5 and not ergebnisrelevant(s) and not _nur_normal(s) \
                 and ":" not in s and _nur_region(s):
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
@@ -1557,7 +1655,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                                          if z or k == 0 or (k and t["zeilen"][k - 1].strip())).strip()
                                for t in teile).strip()
     intern_neu = re.sub(r"\n{4,}", "\n\n\n", intern_neu)
-    text = ergebnis_b(intern_neu)
+    text = ergebnis_anzeige(intern_neu, kuerzel)          # RH43: rg je Untersuchung, sonst (b)
     diktiert = []
     for s in diktiert_saetze:
         i = text.find(s)
@@ -1569,7 +1667,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             and _titel_an(text, a) not in bestaetigt_titel]
     if b.alles or b.rest:
         grau = []                               # alles bestätigt: nichts mehr „nur eingesetzt“
-    return Live(text=text, diktiert=diktiert, grau=grau, hinweise=hinweise, befehl=b.name, intern=intern_neu)
+    return Live(text=text, diktiert=diktiert, grau=grau, hinweise=hinweise, befehl=b.name, intern=intern_neu,
+                umgeschrieben=umgeschrieben)
 
 
 def iblb_zeile(z, ibl_saetze):

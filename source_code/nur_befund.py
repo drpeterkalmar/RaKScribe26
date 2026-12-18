@@ -869,7 +869,8 @@ def _zahlen(s):
     return [x.replace(",", ".").replace("−", "-") for x in _ZAHL.findall(s or "")]
 
 
-def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(), templates=None, leistungen=None):
+def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(), templates=None, leistungen=None,
+                          je=False):
     """§9 „Unverändert zur Voruntersuchung“ (Georg 12.12.: „alles standardisiert“) auf die Abschnitte (alle bzw. nur die
     mit diesen Regionen, „Knie unverändert“): Vorbefund nach Region zerlegt, Sätze im Ordi-Wortlaut (vorbefund_standard,
     fast gleich einem Normalsatz der heutigen Vorlage → Vorlagen-Satz), Titel von heute, Messwerte von heute (IB Lab;
@@ -1030,7 +1031,9 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
             punkte = [p for p in punkte if br.has_pathology(p)] + normal[:1] + [p for p in punkte if not br.has_pathology(p)
                                                                                  and p not in normal[:1]]
         vgl = ("Im Übrigen unveränderter" if dikt_path else "Unveränderter") + f" Befund im Vergleich zur Voruntersuchung{vom}."
-        if regionen and n_abschn >= 2:                       # nur ein Teil unverändert („Knie unverändert“)
+        if je:                                               # RH43: Ergebnis je Untersuchung – Vergleich im eigenen
+            pass                                             # Abschnitt, ohne Titel davor (steht schon darüber)
+        elif regionen and n_abschn >= 2:                     # nur ein Teil unverändert („Knie unverändert“)
             vgl = f"{t['titel']}: " + vgl[:1].lower() + vgl[1:]
         elif vgl in vgl_schon:                               # alle Teile: der Vergleich steht EINMAL (1. Punkt)
             vgl = ""
@@ -1373,12 +1376,14 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     intern_neu, _aend = ng.titel_normieren(intern_neu)
     intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, [s.text for s in D if s.herkunft != "senf"]
                                                   + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
+    um = getattr(lv, "umgeschrieben", None) or {}      # RH43: diktierter Satz → ohne Regionswort (so steht er im Befund)
 
     def herkunft(satz):
         n = _norm_satz(satz)
         best = None
         for s in D:
-            if _norm_satz(s.text) and (_norm_satz(s.text) in n or n in _norm_satz(s.text)):
+            x = _norm_satz(_um(s.text, um))
+            if x and (x in n or n in x):
                 best = max(best, s.ordnung) if best else s.ordnung
         for op in ops:
             if op[0] == "ersetzen" and op[2] and _norm_satz(op[2]) in n:
@@ -1410,7 +1415,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     if bs is not None and m_idx and not intern_neu.strip():
         pass
     elif bs is not None:
-        dikt = [s.text for s in D if s.herkunft != "senf"] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+        dikt = [_um(s.text, um) for s in D if s.herkunft != "senf"] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
         # Fähigkeiten-Parität (Georg 16.12.2026 „Das darf auch nie wieder raus“): die festen Regeln des klassischen Wegs
         # (br.grundregeln: K&L-Klammer + K&L-Standardsatz je Diagnose, Schulter-Reihenfolge, Verlauf zuerst …) auch hier –
         # deterministisch VOR dem KI-Schritt, damit der Ordi-Wortlaut der Tabelle nie von der KI abhängt
@@ -1442,7 +1447,8 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     st.intern = intern_neu
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
-    st.text = br.ergebnis_nummerieren(ng.ergebnis_b(intern_neu))
+    # RH43 (Georg 18.12.2026): rg → Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung), sonst Variante (b)
+    st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung)
     st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
@@ -1450,7 +1456,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None
-    st.diktiert = _bereiche(st.text, [s.text for s in D if s.herkunft != "senf"]
+    st.diktiert = _bereiche(st.text, [_um(s.text, um) for s in D if s.herkunft != "senf"]
                             + [op[2] for op in ops if op[0] == "ersetzen"])
     st.standard = _bereiche(st.text, [s.text for s in D if s.herkunft == "senf"] + [s.erg for s in D if s.erg])
     uebernommen = {s.nr for s in D if s.herkunft == "senf"}
@@ -1489,6 +1495,18 @@ def schreibweisen_nb(intern):
             z = re.sub(r"(?<![\wäöüß])DVT(?![\wäöüß])", "TVT", z)
         zeilen[i] = z
     return "\n".join(zeilen)
+
+
+def _um(text, um):
+    """RH43: diktierter Satz so, wie er nach dem Einarbeiten im Befund steht (ohne Regionswort am Anfang)."""
+    if not um:
+        return text
+    k = " ".join((text or "").split())
+    for key in (k, k + ".", k.rstrip(".")):
+        if key in um:
+            neu = um[key]
+            return neu if k.endswith((".", "!", "?")) else neu.rstrip(".")
+    return text
 
 
 def _norm_satz(s):
@@ -1615,6 +1633,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         return s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "."
     diktat = " ".join(((s.kopf + ": ") if s.kopf else "") + _mit_punkt(s) for s in D)
     lv = None
+    um = {}
     if diktat.strip() and ns is not None and (ns.aktiv(cas, kuerzel) or (not (intern or "").strip()
                                                     and ns.diktat_ist_nerv(diktat, kuerzel))):
         # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono – je diktiertem Nerv ein eigener Abschnitt (Titel +
@@ -1625,8 +1644,8 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get("leistungen"))
     elif diktat.strip():
         lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True)
-        neu = normalsatz_ersetzen(lv.intern or intern, [s.text if s.text.rstrip().endswith((".", "!", "?"))
-                                                        else s.text.rstrip() + "." for s in D])
+        um = getattr(lv, "umgeschrieben", None) or {}
+        neu = normalsatz_ersetzen(lv.intern or intern, [_um(_mit_punkt(s), um) for s in D])
     else:
         neu = (intern or "").strip()
     # „Ergebnis: …“ nur ins Ergebnis, wenn die Beschreibung schon einen Satz derselben Familie hat (sonst ergänzt)
@@ -1657,8 +1676,8 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
                 vb_info["pruef"].append("Funktionsaufnahmen: Wirbelsäule nicht eindeutig – Titel bitte prüfen")
         elif art == "unveraendert":
             ctx = vb_ctx or {}
-            neu, inf = unveraendert_anwenden(neu, ctx.get("vb"), a, [_mit_punkt(s) for s in D], ibl_saetze, templates,
-                                             ctx.get("leistungen"))
+            neu, inf = unveraendert_anwenden(neu, ctx.get("vb"), a, [_um(_mit_punkt(s), um) for s in D], ibl_saetze, templates,
+                                             ctx.get("leistungen"), je=ng.ergebnis_je_an(kuerzel))
             vb_info["pruef"] += [p for p in inf["pruef"] if p not in vb_info["pruef"]]
             vb_info["standard"] += inf["standard"]
             vb_info["nachladen"] = vb_info["nachladen"] or inf["nachladen"]
@@ -1669,7 +1688,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         lv.nachgezogen = nachgezogen
         lv.vb_info = vb_info
         return neu, lv
-    return ng.ergebnis_b(neu)
+    return ng.ergebnis_anzeige(neu, kuerzel)
 
 
 def _ergebnis_nachziehen(intern, satz):
