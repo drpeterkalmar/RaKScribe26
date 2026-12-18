@@ -37,3 +37,24 @@ Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 20:51 erneut **bel
 ## Weiter
 `kaiscribe-3-35-59-tausch-wiederholen-3`, not_before 18.12. 22:52, `--after` Glied 2, Antwort telegram:-5447406641;
 Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-2/folge3.prompt`. Antwort von Glied 2 = keine.
+
+# kaiscribe-3-35-59-tausch-wiederholen-3 (Fr 18.12.2026, Lauf 22:58–23:08)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 23:03 erneut **belegt** → Glied 4 eingereiht.
+
+- Lage 22:59: CASWS08 „laeuft“ (alter_min=0, 3.35.56), übrige PCs beendet; letzte Diktat-Ablage vor 587 min.
+- 3.35.60 jetzt grün: `freigabe.py ok 3.35.60 --commit 3.35.60` → OK (Beleg `3.35.60.json` inzwischen in main).
+  Release-EXE 3.35.60 nach `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-3/rel3.35.60/` (sha 006ce572…44bb4;
+  `gh` liegt am Hetzner nur unter `~/.local/bin/gh`, nicht im PATH).
+- `vm_tausch.py exe 3.35.60 006ce572…44bb4 … --trotzdem`: 1. Versuch Hochladen rc=1 (UNGLEICH, vorübergehend),
+  2. Versuch 23:03 Hochladen gleich, `KS_TAUSCH=belegt` („nicht umbenennbar“). Keine Gewalt.
+- Parallel lief Job `kaiscribe-rh43-tausch-3-35-60` (gleicher Tausch) – Glied 4 tauscht nicht erneut, wenn X: schon ≥ 3.35.60.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+
+## Weiter
+`kaiscribe-3-35-59-tausch-wiederholen-4`, not_before 19.12. 01:05, `--after` Glied 3, Antwort telegram:-5447406641;
+Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-3/folge4.prompt`. Antwort von Glied 3 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
+19.12. ab 01:05 mit 3.35.60 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
