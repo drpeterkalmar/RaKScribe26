@@ -1393,6 +1393,11 @@ class _Tipp:
 
 
 class RaKScribeApp(ctk.CTk):
+    # kaiscribe-tausch-1812-frueh: Nur-Befund-Sitzung gibt es erst ab dem ersten CAS-Fall (_nb_fall_neu). Ohne Startwert
+    # lief self._nb vorher über Tk.__getattr__ ins Leere (AttributeError '_tkinter.tkapp' … '_nb') – Selbsttest-Zustand
+    # (Druckansicht _druck_an) und Notausgang „Alte Ansicht“ vor dem ersten Fall. Windows-UI-Test 3.35.55 rot.
+    _nb = None
+
     def __init__(self, minimiert=False):
         super().__init__()
 
