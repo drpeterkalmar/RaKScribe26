@@ -258,7 +258,7 @@ def versionen_auffrischen(t, q, trocken=False):
             continue
         alt = (vm_m or {}).get(art)
         if art == 'live':
-            # Latest (noch) ohne Beleg → neueste freigegebene Version über dem bisherigen live (= was die Ordi hat)
+            # Latest (noch) ohne Beleg → neueste freigegebene Version über dem bisherigen live
             ersatz = K.live_ersatz(tags, v, alt, lambda t: FG.ok(t, t)[0])
             if ersatz:
                 print(f'VERSIONEN live {v} NICHT FREIGEGEBEN ({grund}) → neueste freigegebene {ersatz}')

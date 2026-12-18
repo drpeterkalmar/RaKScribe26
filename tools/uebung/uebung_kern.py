@@ -454,7 +454,8 @@ def versionen_plan(tags, live, main_version=None, aelter_n=AELTER_ANZAHL, ab=UEB
 
 def live_ersatz(tags, latest, alt, ok_fn):
     """kaiscribe-rh43-uebung-3-35-60-mac (18.12.2026): Release „Latest“ noch nicht freigegeben → neueste FREIGEGEBENE
-    Version zwischen bisherigem live (alt, exklusiv) und Latest (exklusiv); die Ordi tauscht auch nur Freigegebenes.
+    Version zwischen bisherigem live (alt, exklusiv) und Latest (exklusiv) – „erst testen, dann freigeben“ (Georg 12.12.).
+    Kann der Ordi um einen Tausch voraus sein (Tausch auf X: wartet z. B. auf einen offenen PC).
     ok_fn(tag) → bool. Kein Kandidat → None (dann bleibt alt)."""
     lk = version_schluessel(latest)
     ak = version_schluessel(alt) if VERSION_RE.match(str(alt or "")) else None
