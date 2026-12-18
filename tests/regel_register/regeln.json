@@ -3878,6 +3878,36 @@
      "const WERT_ZEILE = /^(?:ACR|BI-?RADS)\\s*:\\s*\\S{1,6}$/i; // Sync: befund_regeln.py _WERT_ZEILE"
     ]
    }
+  },
+  {
+   "id": "nur-befund-tagesliste-ordi",
+   "titel": "Tagesliste „alter Wortlaut → Standard“ auch aus der Ordi: die EXE sammelt beim „Unverändert zur Voruntersuchung“ jede Standardisierung maskiert (Wortlaut + Fall-Kennung mit Prüfsumme, keine Nr/Namen) je Tag und PC auf X:, abends EINE Liste aus Übung + Ordi an Georg (Schalter tagesliste_ordi rg an, kp aus)",
+   "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges: „am Ende des Tages schickst du uns eine Liste“, Konzept §9); Bau-Go 17.12.2026 „Alles was wir in den letzten Tagen besprochen haben bitte bauen“; kaiscribe-besprochenes-bauen-n3",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/tagesliste_ordi.py": [
+     "def sammeln(ordner, kuerzel, nr, standardisiert"
+    ],
+    "source_code/RaKScribe.py": [
+     "self._nb_tagesliste(warten=warten)"
+    ],
+    "tools/uebung/tagesliste_vorbefund.py": [
+     "def zusammen(uebung, ordi=()):"
+    ]
+   }
+  },
+  {
+   "id": "vorbefund-standard-zustand-nach",
+   "titel": "Vorbefund-Standardisierung: „Z.n.“/„V.a.“ vor einem Hauptwort wird „Zustand nach“/„Verdacht auf“ OHNE Punkt dazwischen (vorher „Zustand nach. Meniskusnaht.“)",
+   "quelle": "kaiscribe-besprochenes-bauen-n3 (18.12.2026), beim Soll-Fall der Ordi-Tagesliste gefunden; Georg 12.12.2026 „alles standardisiert“",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "not (rest.strip() and re.search(r\"(?:nach|auf)$\", n))"
+    ]
+   }
   }
  ]
 }

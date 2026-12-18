@@ -59,6 +59,7 @@ import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiSc
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
 import nervensono as _ns  # kaiscribe-nervensono-n1: Nervendiktat im ganzen System (Arzt-Schalter NERVENSONO)
 import normalgeruest as _ng  # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst, Sprachbefehle, Live-Check rechts
+import tagesliste_ordi as _tlo  # kaiscribe-besprochenes-bauen-n3: §9 Tagesliste Wortlaute auch aus der Ordi (X:, maskiert)
 import plaza_mitlauf as _plaza  # kaiscribe-geruest-n2: Plaza-Mitlauf (nur lesen/protokollieren)
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
@@ -5841,6 +5842,38 @@ class RaKScribeApp(ctk.CTk):
             self._lauf_protokollieren(erg, getattr(self, "_nb_diktat", ""), None, maske="nur_befund", warten=warten)
         except Exception:
             log_exception("[NURBEFUND] Lauf-Protokoll")
+        self._nb_tagesliste(warten=warten)
+
+    def _nb_tagesliste(self, warten=0.0):
+        """kaiscribe-besprochenes-bauen-n3 (§9, Georg 12.12.2026): „Unverändert zur Voruntersuchung“ – alter Wortlaut →
+        Standard dieses Falls maskiert in die Tagesdatei auf X: (tagesliste_ordi, Schalter tagesliste_ordi rg an/kp aus),
+        im Hintergrund; nie Befundtext, Nr oder Namen ins Log."""
+        try:
+            s = getattr(self, "_nb", None)
+            st = getattr(s, "stand", None) if s is not None else None
+            paare = [list(x) for x in (getattr(st, "standardisiert", None) or [])]
+            a = getattr(self, "_cas", None)
+            kz = getattr(a, "benutzer", "") if a is not None else ""
+            if not paare or not _tlo.an(kz):
+                return
+            nr = getattr(a, "nr", "") if a is not None else ""
+            namen = list(getattr(KI_GEN, "namen", []) or [])
+            ordner = _umzug.x_pfad(_tlo.ORDNER_STANDARD)
+            rechner = os.environ.get("COMPUTERNAME", "")
+        except Exception:
+            log_exception("[TAGESLISTE] vorbereiten")
+            return
+
+        def schreiben():
+            try:
+                if _tlo.sammeln(ordner, kz, nr, paare, namen=namen, rechner=rechner):
+                    log(f"[TAGESLISTE] {len(paare)} Wortlaut(e) gesammelt")
+            except Exception as e:
+                log(f"[TAGESLISTE] nicht geschrieben ({type(e).__name__})")
+        t = threading.Thread(target=schreiben, daemon=True)
+        t.start()
+        if warten:
+            t.join(warten)
 
     def _nb_lauf_beim_schliessen(self, warten=3.0):
         """kaiscribe-rh59-punkt-senf-kopplung-n1-herkunft (17.12.2026): RH59 16.12. – Abschnitt mit Pause eingearbeitet, dann

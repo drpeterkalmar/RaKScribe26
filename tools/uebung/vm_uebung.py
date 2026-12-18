@@ -32,6 +32,11 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
                                                              nur lesen, anonym: je Fall abgegeben → korrigiert (Browser-
                                                              Korrektur + in Word geänderte docx) = Quelle für Regel-Vorschläge
 
+  python3 tools/uebung/vm_uebung.py tagesliste [JJJJ-MM-TT]  (kaiscribe-besprochenes-bauen-n3, §9) Abendliste „alter Wortlaut
+                                                             → Standard“ aus Übung (teil_b) + Ordi (X:\KaiScribe\Daten\
+                                                             tagesliste, von der EXE maskiert) als EINE Liste auf stdout;
+                                                             ohne Einträge keine Ausgabe (Abend-Cron, Zustellung an Georg)
+
 VM-Zugang wie ris-mods (vmssh.py als rakadmin, Einmal-Aufgabe als rakauto mit Kennwort aus Vaultwarden per stdin).
 Ausgabe: nur Zustände/Zähler – Patientendaten bleiben auf der VM.
 """
@@ -58,7 +63,7 @@ import uebung_kern as K  # noqa: E402
 E = 'C:\\RaK\\einrichtung\\uebung'
 B = 'C:\\RaK\\kaiscribe_uebung'
 PROG = ['uebung_kern.py', 'uebung_dienst.py', 'spiegel.py', 'korrekturen.py', 'auffrischen.py', 'uebung_version.js', 'geruest.py', 'befund_kette.py',
-        'paritaet.py', 'soll_faelle.py']
+        'paritaet.py', 'soll_faelle.py', 'tagesliste_vorbefund.py']
 URL = 'https://dexa.taild969f0.ts.net:8555/'
 VW_NAME = 'KaiScribe-Übung {}'
 VW_NACHBAR = 'DEXA-VM rakauto (Automaten-Konto)'
@@ -368,6 +373,35 @@ def geruest(t, q, extra):
     return ok
 
 
+ORDI_TAGESLISTE = 'X:\\KaiScribe\\Daten\\tagesliste'
+
+
+def tagesliste_zeilen(aus):
+    """Ausgabe von tagesliste_vorbefund.py (als rakauto) → nur die Listenzeilen (ohne PY_RC/Hülle); Fehler → None."""
+    if 'PY_RC=0' not in aus:
+        return None
+    zeilen = [z.rstrip() for z in aus.splitlines() if not z.startswith('PY_RC=')]
+    while zeilen and not zeilen[0].strip():
+        zeilen.pop(0)
+    while zeilen and not zeilen[-1].strip():
+        zeilen.pop()
+    return [re.sub(r'\b\d{9,}\b', '<nr>', z) for z in zeilen]
+
+
+def tagesliste(t, q, extra):
+    if len(extra) > 1 or any(not re.fullmatch(r'\d{4}-\d{2}-\d{2}', x) for x in extra):
+        raise SystemExit('UEBUNG_VM FEHLER Argumente')
+    datum = extra[0] if extra else dt.date.today().isoformat()
+    ok, aus = alskonto_py(t, q, 'tagesliste_vorbefund.py', [B, '--datum', datum, '--ordi', ORDI_TAGESLISTE, '--still'], 300)
+    zeilen = tagesliste_zeilen(aus) if ok else None
+    if zeilen is None:
+        sys.stderr.write('UEBUNG_VM TAGESLISTE FEHLER\n')
+        return False
+    if zeilen:
+        print('\n'.join(zeilen))
+    return True
+
+
 def alskonto_datei(t, q, pfad_vm, argumente, frist=None):
     """Python-Datei (voller VM-Pfad) als rakauto (X: über laufwerke.cmd) → (ok, Ausgabe)."""
     teile = ", ".join("'%s'" % x for x in [pfad_vm] + list(argumente))
@@ -509,7 +543,8 @@ def ablage_referenz(t, q, extra):
 def main():
     a = sys.argv[1:]
     if not a or a[0] not in ('lage', 'einspielen', 'spiegeln', 'beleg', 'start', 'aus', 'zurueck', 'korrekturen',
-                             'auffrischen', 'geruest', 'paritaet', 'neu-spiegeln', 'gate-paket', 'ablage-referenz'):
+                             'auffrischen', 'geruest', 'paritaet', 'neu-spiegeln', 'gate-paket', 'ablage-referenz',
+                             'tagesliste'):
         raise SystemExit(__doc__)
     with tempfile.TemporaryDirectory() as t:
         q = AV.quelle(t)
@@ -521,6 +556,8 @@ def main():
             sys.exit(0 if spiegeln(t, q, a[1], a[2:]) else 1)
         if a[0] == 'geruest':
             sys.exit(0 if geruest(t, q, a[1:]) else 1)
+        if a[0] == 'tagesliste':
+            sys.exit(0 if tagesliste(t, q, a[1:]) else 1)
         if a[0] == 'paritaet':
             sys.exit(0 if paritaet(t, q, a[1:]) else 1)
         if a[0] == 'gate-paket':        # Freigabe (freigabe.py): Gate mit dem Paket dieses Stands, ohne Einspielen

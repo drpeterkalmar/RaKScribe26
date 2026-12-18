@@ -1558,6 +1558,54 @@
    "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Stellung. Gelenkspalt medial geringgradig verschmälert, kleine Osteophyten. Patella ohne Besonderheiten. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\n1. Unveränderter Befund im Vergleich zur Voruntersuchung vom 04.05.2023.\n2. Geringgradige Gonarthrose medial."
   },
   {
+   "id": "NB-TAGESLISTE-ORDI",
+   "herkunft": "Georg 12.12.2026 „am Ende des Tages schickst du uns eine Liste“ (Konzept §9), kaiscribe-besprochenes-bauen-n3: dieselben Paare sammelt die EXE (tagesliste_ordi) für die Abendliste",
+   "regeln": [
+    "nur-befund-tagesliste-ordi",
+    "vorbefund-standard-zustand-nach"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-09-12",
+    "kurz": "knie2r",
+    "text": "Röntgen Kniegelenk re. in 2 Ebenen\n\nRegelrechte Stellung. Gelenkspalt medial mgr. verschmälert. Z.n. Meniskusnaht. Patella o.B. Unauffällige Weichteile.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose medial.\n\nIhr Befund ist unauffällig.\nDr. Muster"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "soll_standardisiert": [
+    [
+     "o.B.",
+     "ohne Besonderheiten"
+    ],
+    [
+     "Z.n.",
+     "Zustand nach"
+    ],
+    [
+     "mgr.",
+     "mäßiggradig"
+    ]
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nRegelrechte Stellung. Gelenkspalt medial mäßiggradig verschmälert. Zustand nach Meniskusnaht. Patella ohne Besonderheiten. Unauffällige Weichteile.\n\n## Ergebnis\n1. Unveränderter Befund im Vergleich zur Voruntersuchung vom 12.09.2024.\n2. Mäßiggradige Gonarthrose medial."
+  },
+  {
    "id": "NB-UNVERAENDERT-DIKTAT",
    "herkunft": "Konzept Nur Befund Teil B §8/§9 (Georg 12.12.2026), kaiscribe-grundgeruest-bau-b",
    "regeln": [

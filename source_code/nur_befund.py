@@ -572,8 +572,10 @@ def standardisieren(satz, teil=None, region=None, seite=None, bib=None):
             n = neu[:1].upper() + neu[1:] if alt[:1].isupper() and m.start() == 0 else neu
             geaendert.append((alt, n))
             rest = m.string[m.end():]
-            if alt.endswith(".") and (not rest.strip() or re.match(r"\s+[A-ZÄÖÜ]", rest)) and not n.endswith("."):
+            if alt.endswith(".") and (not rest.strip() or re.match(r"\s+[A-ZÄÖÜ]", rest)) and not n.endswith(".") \
+                    and not (rest.strip() and re.search(r"(?:nach|auf)$", n)):
                 n += "."                                   # „Patella o.B. Mineralgehalt …“: der Punkt war auch Satzende
+                # n3: „Z.n. Meniskusnaht“/„V.a. Fraktur“ – „Zustand nach“/„Verdacht auf“ endet nie einen Satz
             return n
         s = re.sub(muster, _rep, s, flags=re.I)
     s = re.sub(r"\s{2,}", " ", s).strip()

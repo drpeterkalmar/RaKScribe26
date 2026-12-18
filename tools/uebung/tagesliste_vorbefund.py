@@ -9,16 +9,26 @@ Abends geht daraus EINE Liste an Georg: nummeriert zum Abhaken, je Zeile alter W
 Fälle). Georg hakt ab (passt) oder schreibt die Nummer mit dem richtigen Wortlaut zurück → nur_befund_regeln.json
 vorbefund_standard.ersetzen.
 
-Aufruf: python3 tools/uebung/tagesliste_vorbefund.py <basis> [--datum JJJJ-MM-TT]   → Text auf stdout (+ Datei
-<basis>/teil_b/<datum>_tagesliste.txt). Ohne Einträge: eine Zeile „keine …“ (Exit 0).
+Ordi (kaiscribe-besprochenes-bauen-n3): die EXE sammelt dasselbe im selben Format in X:\\KaiScribe\\Daten\\tagesliste\\
+<datum>_<PC>.json (source_code/tagesliste_ordi.py, Fall-Kennung „ordi/…“). Mit --ordi <ordner> wird daraus zusammen mit der
+Übung EINE Liste (gleicher Wortlaut = eine Zeile, Häufigkeit über beide; „davon Ordi n“). Jede Zeile wird vor der Ausgabe
+noch einmal geprüft (Ziffernfolge ≥ 5, Datum, „@“ → Zeile fällt weg) – die Liste geht aus der Praxis hinaus.
+
+Aufruf: python3 tools/uebung/tagesliste_vorbefund.py <basis> [--datum JJJJ-MM-TT] [--ordi <ordner>] [--still]
+→ Text auf stdout (+ Datei <basis>/teil_b/<datum>_tagesliste.txt). Ohne Einträge: eine Zeile „keine …“ (Exit 0);
+mit --still dann gar keine Ausgabe (Abend-Cron: leere Ausgabe = keine Nachricht).
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import glob
 import json
 import os
+import re
 import sys
+
+_UNSICHER = re.compile(r"\d{5,}|(?<!\d)\d{1,2}\.\d{1,2}\.\d{2,4}(?!\d)|@")
 
 
 def lesen(basis, datum):
@@ -31,15 +41,54 @@ def lesen(basis, datum):
         return {}
 
 
+def ordi_lesen(ordner, datum):
+    """Alle Tagesdateien der Ordi (<datum>.json, <datum>_<PC>.json) → Liste von dicts."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(ordner, f"{datum}.json")) + glob.glob(os.path.join(ordner, f"{datum}_*.json"))):
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict):
+            out.append(d)
+    return out
+
+
+def zusammen(uebung, ordi=()):
+    """Übung + Ordi → EIN dict im selben Format (gleicher Wortlaut = ein Eintrag, Fall-Kennungen vereint)."""
+    d = {"standard": {}, "senf_falsch": dict((uebung or {}).get("senf_falsch") or {})}
+    for quelle in [uebung or {}] + list(ordi or []):
+        for k, e in ((quelle.get("standard") or {}).items() if isinstance(quelle.get("standard"), dict) else ()):
+            if not isinstance(e, dict):
+                continue
+            z = d["standard"].setdefault(k, {"alt": e.get("alt"), "neu": e.get("neu"), "faelle": []})
+            for f in e.get("faelle") or []:
+                if f not in z["faelle"]:
+                    z["faelle"].append(f)
+    return d
+
+
 def liste(eintraege):
-    """{schlüssel: {alt, neu, faelle}} → [(nr, alt, neu, häufigkeit)] – häufigste zuerst, dann alphabetisch."""
+    """{schlüssel: {alt, neu, faelle}} → [(nr, alt, neu, häufigkeit, davon_ordi)] – häufigste zuerst, dann alphabetisch.
+    Zeilen, die nach Personendaten aussehen, fallen weg."""
     zeilen = []
     for e in (eintraege or {}).values():
         if not isinstance(e, dict) or not str(e.get("alt") or "").strip():
             continue
-        zeilen.append((str(e["alt"]).strip(), str(e.get("neu") or "").strip(), len(e.get("faelle") or []) or 1))
+        a, n = str(e["alt"]).strip(), str(e.get("neu") or "").strip()
+        if _UNSICHER.search(a) or _UNSICHER.search(n):
+            continue
+        f = [str(x) for x in e.get("faelle") or []]
+        zeilen.append((a, n, len(f) or 1, sum(1 for x in f if x.startswith("ordi/"))))
     zeilen.sort(key=lambda z: (-z[2], z[0].lower()))
-    return [(i, a, n, h) for i, (a, n, h) in enumerate(zeilen, 1)]
+    return [(i, a, n, h, o) for i, (a, n, h, o) in enumerate(zeilen, 1)]
+
+
+def _haeufig(h, o):
+    if not o:
+        return f"({h}×)"
+    return f"({h}×, Ordi)" if o == h else f"({h}×, davon Ordi {o})"
 
 
 def text(d, datum):
@@ -48,7 +97,7 @@ def text(d, datum):
            "Nummer + richtigen Wortlaut zurückschreiben)", ""]
     z = liste(d.get("standard"))
     if z:
-        out += [f"{nr}. ☐ „{alt}“ → „{neu}“ ({h}×)" for nr, alt, neu, h in z]
+        out += [f"{nr}. ☐ „{alt}“ → „{neu}“ {_haeufig(h, o)}" for nr, alt, neu, h, o in z]
     else:
         out.append("Heute keine Vorbefund-Standardisierung.")
     sf = list((d.get("senf_falsch") or {}).values())
@@ -64,8 +113,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("basis")
     ap.add_argument("--datum", default=dt.date.today().isoformat())
+    ap.add_argument("--ordi", action="append", default=[], help="Ordner der Ordi-Tagesdateien (X:\\KaiScribe\\Daten\\tagesliste)")
+    ap.add_argument("--still", action="store_true", help="ohne Einträge keine Ausgabe")
     a = ap.parse_args(argv)
-    t = text(lesen(a.basis, a.datum), a.datum)
+    d = lesen(a.basis, a.datum)
+    if a.ordi:
+        d = zusammen(d, [x for o in a.ordi for x in ordi_lesen(o, a.datum)])
+    if a.still and not liste(d.get("standard")) and not d.get("senf_falsch"):
+        return 0
+    t = text(d, a.datum)
     ordner = os.path.join(a.basis, "teil_b")
     if os.path.isdir(ordner):
         with open(os.path.join(ordner, f"{a.datum}_tagesliste.txt"), "w", encoding="utf-8") as f:

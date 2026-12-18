@@ -395,5 +395,11 @@
   "kuerzel": [
    "rg"
   ]
+ },
+ "tagesliste_ordi": {
+  "_doc": "§9 Tagesliste „alter Wortlaut → Standard“ auch aus der Ordi (kaiscribe-besprochenes-bauen-n3, Georg 12.12.2026 „am Ende des Tages schickst du uns eine Liste“): die EXE sammelt beim „Unverändert zur Voruntersuchung“ jede Standardisierung maskiert (nur Wortlaut + Fall-Kennung mit Prüfsumme, keine Nr/Namen) in X:\\KaiScribe\\Daten\\tagesliste\\<Tag>_<PC>.json – gleiches Format wie die Übung (teil_b). Abends EINE Liste aus Übung + Ordi (tools/uebung/tagesliste_vorbefund.py, auf der VM: vm_uebung.py tagesliste). kuerzel = Ärzte, deren EXE sammelt (rg an, kp aus).",
+  "kuerzel": [
+   "rg"
+  ]
  }
 }
