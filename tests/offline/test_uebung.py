@@ -191,7 +191,9 @@ with tempfile.TemporaryDirectory() as td:
             "geschlecht": "w", "senf": "RH 12 · Knie · Erguss", "ibl": [{"modul": "KOALA", "text": "KL 2"}],
             "vorbefund": {"datum": "2024-03-12", "kurz": "RK", "text": "Damals unauffällig."},
             "loesung": "Kniegelenk rechts\nBefund:\nKleiner Erguss.\nErgebnis:\n1. Kleiner Gelenkerguss."}
-    f_rg = dict(f_kp, id="RH13", kuerzel="rg", loesung="Anderer Befund.")
+    f_rg = dict(f_kp, id="RH13", kuerzel="rg", loesung="Anderer Befund.",
+                leistungen=[{"kurz": "usschult", "text": "Sonographie der Schulter", "modalitaet": None}])
+    f_kp["leistungen"] = [{"kurz": "knier", "text": "Kniegelenk rechts", "modalitaet": "Röntgen"}]
     (basis / "daten" / "20261123" / "anonym.json").write_text(json.dumps({"tag": "20261123", "faelle": [f_kp, f_rg]}),
                                                               encoding="utf-8")
     haus = dict(f_kp, patient="Huber Maria", nr="20261123012")
@@ -234,6 +236,19 @@ with tempfile.TemporaryDirectory() as td:
     check("Dienst: Anmeldung kp", st == 200 and tk and j["kuerzel"] == "kp" and j["stt_rest_s"] > 0, j)
     st, j, _h = req("GET", "/api/tage", token=tk)
     check("Dienst: Übungstage", st == 200 and j["tage"] == ["20261123"], j)
+    # ferien-viele-tage-n1: Tagesauswahl mit Zahlen je Arzt und Art (nur Zahlen, keine Fallinhalte)
+    check("Dienst: Tag-Info (Fälle, kp/rg, Röntgen/Sono)", j["info"]["20261123"]["faelle"] == 2
+          and j["info"]["20261123"]["kp"] == 1 and j["info"]["20261123"]["rg"] == 1
+          and j["info"]["20261123"]["roentgen"] == 1 and j["info"]["20261123"]["sono"] == 1
+          and j["info"]["20261123"]["wochentag"] == "Mo", j)
+    st, j, _h = req("GET", "/api/faelle?tag=20261123&art=sono", token=tk)
+    check("Dienst: Filter nur Sono", st == 200 and [f["id"] for f in j["faelle"]] == ["RH13"] and j["art"] == "sono", j)
+    st, j, _h = req("GET", "/api/faelle?tag=20261123&art=roentgen", token=tk)
+    check("Dienst: Filter nur Röntgen", st == 200 and [(f["id"], f["art"]) for f in j["faelle"]] == [("RH12", ["roentgen"])], j)
+    st, j, _h = req("GET", "/api/faelle?tag=20261123&art=boese", token=tk)
+    check("Dienst: unbekannte Art → 400", st == 400, j)
+    st, j, _h = req("GET", "/api/faelle?tag=20261123", token=tk)
+    check("Dienst: ohne Filter alle Fälle", st == 200 and len(j["faelle"]) == 2 and "kuerzel" not in j["faelle"][0], j)
     st, j, _h = req("GET", "/api/faelle?tag=20261123&variante=haus", token=tk,
                     kopf={"Tailscale-User-Login": "peter@example"})
     # kaiscribe-uebung-ordi-setting-n1 (Georg 08.12.): alle Fälle eines Tags für kp UND rg (wer damals diktiert hat, ist egal)

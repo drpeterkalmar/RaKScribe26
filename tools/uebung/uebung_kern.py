@@ -551,15 +551,33 @@ def index_mit_versionsleiste(html_roh, tag, art):
 
 
 # ───────────────────────────────────────────── Spiegel automatisch (kaiscribe-uebung-versionen-n1) ─────────────────────────────────────────────
-SPIEGEL_FRISCH_TAGE = 7                # mindestens 1×/Woche ein junger Tag
-SPIEGEL_RUECK_TAGE = 10                # Senf-Ablage hält nur ca. 14 Tage → nur junge Tage
-SPIEGEL_MIN_FAELLE = 30                # „voller“ Ordi-Tag: ≥ 30 kp/rg-Fälle
-SPIEGEL_MAX = 200
-TAGE_AUFHEBEN = 56                     # alte Tage bleiben ≥ 4 Wochen (hier 8), die neuesten 3 immer
+# kaiscribe-uebung-ferien-viele-tage-n1 (Georg 18.12.2026: „Für die Übungen in den Weihnachtsferien ist es wichtig, dass du
+# viele Tage und Übungsfälle in die Übungsversion einfügst.“): ALLE Werktage ab Anfang Oktober statt 1 Tag/Woche aus den
+# letzten 10 Tagen; jeder Ordi-Tag am Abend dazu; Tage ohne Senf-Ablage werden trotzdem gespiegelt (Vorschlag leer und
+# gekennzeichnet); in den Ferien wird nichts gelöscht (Aufräumen erst ab AUFRAEUMEN_AB).
+SPIEGEL_FRISCH_TAGE = 7                # (alt, nur noch für spiegel_faellig) mindestens 1×/Woche ein junger Tag
+SPIEGEL_AB = dt.date(2026, 10, 1)      # Ferien-Übung: alle Werktage ab hier (Brief: „mind. Anfang 10/2026“)
+SPIEGEL_RUECK_TAGE = 90                # Lücken höchstens so weit zurück füllen (< TAGE_AUFHEBEN: kein Spiegeln-Löschen-Kreis)
+SPIEGEL_MIN_FAELLE = 10                # Tage mit weniger fertigen kp/rg-Fällen (Vertretung, Feiertag) nicht aufnehmen
+SPIEGEL_MAX = 300                      # Fälle je Tag (volle rg+kp-Tage haben bis ~180)
+SPIEGEL_JE_LAUF = 3                    # Tage je nächtlichem Lauf (Cron-Frist 25 min); den Grundstock spiegelt --max-tage
+SPIEGEL_NACH_TAGE = 2                  # am Abend gespiegelter Tag: ab 2 Tagen danach einmal nachspiegeln (spät vidierte Fälle)
+TAGE_AUFHEBEN = 120                    # alte Tage bleiben 4 Monate, die neuesten 3 immer
+AUFRAEUMEN_AB = dt.date(2027, 2, 1)    # Brief: in den Ferien NICHTS löschen – Aufräumen bis mind. 31.01.2027 ausgesetzt
+GATE_TAGE = 10                         # Paritäts-Gate: die jüngsten 10 Tage voll …
+GATE_TAGE_DAZU = 2                     # … + täglich wechselnd 2 ältere (alle Tage kommen reihum dran, Cron-Frist hält)
 
 
 def _tag_datum(t):
     return dt.date(int(t[:4]), int(t[4:6]), int(t[6:8]))
+
+
+def ordifrei(t):
+    """Darf die VM jetzt CAS lesen? (stehende Grenze: Mo–Do ab 20:15, Fr ab 13:30, Wochenende; nachts bis 06:30)."""
+    m = t.hour * 60 + t.minute
+    if t.weekday() >= 5 or m < 6 * 60 + 30:
+        return True
+    return m >= (13 * 60 + 30 if t.weekday() == 4 else 20 * 60 + 15)
 
 
 def spiegel_faellig(vorhanden, heute, frisch=SPIEGEL_FRISCH_TAGE):
@@ -568,21 +586,92 @@ def spiegel_faellig(vorhanden, heute, frisch=SPIEGEL_FRISCH_TAGE):
     return not ds or (heute - max(ds)).days >= frisch
 
 
-def spiegel_kandidaten(vorhanden, heute, rueck=SPIEGEL_RUECK_TAGE):
-    """Werktage (Mo–Fr) von gestern rückwärts, noch nicht gespiegelt – jüngster zuerst."""
+def spiegel_kandidaten(vorhanden, heute, rueck=SPIEGEL_RUECK_TAGE, ab=SPIEGEL_AB, mit_heute=False, ausgelassen=()):
+    """Werktage (Mo–Fr) von gestern (mit_heute: von heute) rückwärts bis `ab` bzw. höchstens `rueck` Tage, noch nicht
+    gespiegelt und nicht als zu klein vermerkt – jüngster zuerst."""
     aus = []
-    for n in range(1, rueck + 1):
+    for n in range(0 if mit_heute else 1, rueck + 1):
         d = heute - dt.timedelta(days=n)
+        if ab and d < ab:
+            break
         t = d.strftime("%Y%m%d")
-        if d.weekday() < 5 and t not in vorhanden:
+        if d.weekday() < 5 and t not in vorhanden and t not in ausgelassen:
             aus.append(t)
     return aus
 
 
-def tage_veraltet(vorhanden, heute, frist=TAGE_AUFHEBEN, behalten=3):
-    """Tage älter als `frist` Tage – die neuesten `behalten` bleiben immer."""
+def nachspiegeln(staende, heute, nach=SPIEGEL_NACH_TAGE):
+    """Tage, die noch am Ordi-Tag selbst (bzw. am Tag danach) gespiegelt wurden und inzwischen ≥ `nach` Tage alt sind →
+    einmal neu (Befunde, die erst später vidiert wurden). staende: {tag: 'JJJJ-MM-TTT…' (stand des Spiegels)}."""
+    aus = []
+    for t, s in sorted(staende.items(), reverse=True):
+        try:
+            sd = dt.date.fromisoformat(str(s)[:10])
+        except ValueError:
+            continue
+        if TAG_RE.match(t) and (sd - _tag_datum(t)).days < nach <= (heute - _tag_datum(t)).days:
+            aus.append(t)
+    return aus
+
+
+def tage_veraltet(vorhanden, heute, frist=TAGE_AUFHEBEN, behalten=3, ab=AUFRAEUMEN_AB):
+    """Tage älter als `frist` Tage – die neuesten `behalten` bleiben immer; vor `ab` wird gar nichts gelöscht."""
+    if ab and heute < ab:
+        return []
     gueltig = sorted((t for t in vorhanden if TAG_RE.match(t)), reverse=True)
     return [t for t in gueltig[behalten:] if (heute - _tag_datum(t)).days > frist]
+
+
+def gate_tage(vorhanden, heute, n=GATE_TAGE, dazu=GATE_TAGE_DAZU):
+    """Paritäts-Gate bei vielen Übungstagen: die jüngsten n voll, dazu `dazu` ältere, reihum nach Datum (jeder Tag kommt
+    in ⌈ältere/dazu⌉ Tagen einmal dran)."""
+    alle = sorted((t for t in vorhanden if TAG_RE.match(t)), reverse=True)
+    rest = alle[n:]
+    if not rest or dazu <= 0:
+        return alle[:n]
+    s = (heute.toordinal() * dazu) % len(rest)
+    return alle[:n] + [rest[(s + i) % len(rest)] for i in range(min(dazu, len(rest)))]
+
+
+# ───────────────────────────── Untersuchungsart je Fall (Tagesauswahl/Filter, ferien-viele-tage-n1) ─────────────────────────────
+ARTEN = ("roentgen", "sono", "mammo", "dexa")
+ART_NAMEN = {"roentgen": "Röntgen", "sono": "Sono", "mammo": "Mammo", "dexa": "DEXA", "sonstige": "Sonstige"}
+_MAMMO = re.compile(r"mammo|mamma|^mam|^soms|^uso$|^usmo$", re.I)
+_DEXA = re.compile(r"dexa|dxa|densitometr|fettmessung|knochendichte", re.I)
+_SONO = re.compile(r"sono|ultraschall|duplex|^us|^fd", re.I)
+
+
+def leistung_art(l):
+    """Eine CAS-Leistung (kurz/text/modalitaet) → roentgen | sono | mammo | dexa | sonstige. Mamma-Sono zählt zu Mammo."""
+    kurz, text = str(l.get("kurz") or ""), str(l.get("text") or "")
+    if _MAMMO.search(kurz) or _MAMMO.search(text):
+        return "mammo"
+    if _DEXA.search(kurz) or _DEXA.search(text):
+        return "dexa"
+    if str(l.get("modalitaet") or "").lower().startswith("r") and "ntgen" in str(l.get("modalitaet") or "").lower():
+        return "roentgen"
+    if _SONO.search(kurz) or _SONO.search(text):
+        return "sono"
+    return "sonstige"
+
+
+def fall_arten(fall):
+    """Arten aller Leistungen des Falls (sortiert wie ARTEN). Kombis zählen in jeder ihrer Arten."""
+    a = {leistung_art(l) for l in fall.get("leistungen") or [] if isinstance(l, dict)}
+    return [x for x in ARTEN + ("sonstige",) if x in a] or ["sonstige"]
+
+
+def tag_info(tag, spiegel):
+    """Zusammenfassung eines Übungstags für die Tagesauswahl: Fälle gesamt, je damals diktierendem Arzt (kp/rg) und je Art,
+    ohne Vorschlag (Senf-Ablage reichte nicht so weit zurück). Nur Zahlen."""
+    faelle = (spiegel or {}).get("faelle") or []
+    aus = {"faelle": len(faelle), "wochentag": "MoDiMiDoFrSaSo"[2 * _tag_datum(tag).weekday():][:2]}
+    for k in KUERZEL:
+        aus[k] = sum(1 for f in faelle if f.get("kuerzel") == k)
+    for a in ARTEN:
+        aus[a] = sum(1 for f in faelle if a in fall_arten(f))
+    aus["ohne_vorschlag"] = bool((spiegel or {}).get("ohne_senf_ablage"))
+    return aus
 
 
 # ───────────────────────────────────────────── Konten ─────────────────────────────────────────────

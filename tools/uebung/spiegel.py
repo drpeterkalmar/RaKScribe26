@@ -186,6 +186,9 @@ def tag_bewertung(tag, listdir=os.listdir):
     return {"ibl": len(ibl), "senf": len(senf), "punkte": 2 * len(ibl) + len(senf)}
 
 
+OHNE_ABLAGE_HINWEIS = "Vorschlag leer: für diesen Tag nicht mehr gespeichert (Senf-Ablage reicht nicht so weit zurück)"
+
+
 class BrueckeFehlt(RuntimeError):
     """Brücken-Modul (leistungen.py + Katalog + Zuordnung) nicht da – dann wird NICHT gespiegelt."""
 
@@ -344,6 +347,12 @@ def tag_spiegeln(tag, basis, max_n=120, verbindung=None, geruest=True):
     casdb, e, frage = v
     final, sex_spalte = final_besuche(casdb, frage, tag)
     final = final[:max_n]
+    if not final:               # ferien-viele-tage-n1: Tag ohne fertige kp/rg-Fälle (Feiertag) → kein leerer Übungstag
+        print("SPIEGEL leer – nichts geschrieben")
+        return {"ok": 0, "fehler": 0, "leer": True}
+    # ferien-viele-tage-n1 (Brief: „Tage ohne Senf-Ablage trotzdem aufnehmen, Vorschlag dann einfach leer, als solcher
+    # gekennzeichnet“): reicht die Senf-Ablage nicht bis zu diesem Tag zurück, trägt jeder Fall einen Hinweis
+    ohne_ablage = tag_bewertung(tag)["senf"] == 0
     pats = {}
     pids = sorted({b["pid"] for b in final})
     for i in range(0, len(pids), 200):
@@ -358,6 +367,8 @@ def tag_spiegeln(tag, basis, max_n=120, verbindung=None, geruest=True):
             z["fehler"] += 1
             continue
         h, an, r = fall_bauen(b, ant.daten, pats.get(str(b["pid"]), {}), tag)
+        if ohne_ablage and not an.get("senf"):
+            an["hinweise"] = list(an.get("hinweise") or []) + [OHNE_ABLAGE_HINWEIS]
         haus_l.append(h)
         anon_l.append(an)
         roh_l.append(r)
@@ -366,13 +377,13 @@ def tag_spiegeln(tag, basis, max_n=120, verbindung=None, geruest=True):
         z["ibl"] += bool(an.get("ibl"))
         z["vorbefund"] += bool(an.get("vorbefund"))
         z["loesung"] += bool(an.get("loesung"))
-        z["ausgeblendet"] += len(an.get("hinweise") or [])
+        z["ausgeblendet"] += len([x for x in an.get("hinweise") or [] if x != OHNE_ABLAGE_HINWEIS])
     ziel = os.path.join(basis, "daten", tag)
     os.makedirs(ziel, exist_ok=True)
     stand = K.jetzt().isoformat(timespec="seconds")
     for name, faelle in (("roh", roh_l), ("haus", haus_l), ("anonym", anon_l)):
         d = {"tag": tag, "variante": name, "stand": stand, "version": K.VERSION, "faelle": faelle,
-             "senf_fehlt": sum(1 for f in faelle if not f.get("senf"))}
+             "senf_fehlt": sum(1 for f in faelle if not f.get("senf")), "ohne_senf_ablage": ohne_ablage}
         tmp = os.path.join(ziel, name + ".tmp")
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False)

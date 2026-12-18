@@ -163,6 +163,16 @@ class Dienst:
             self._cache[k] = (mt, d)
         return self._cache[k][1]
 
+    def tag_info(self, tag):
+        """ferien-viele-tage-n1: Zahlen eines Tags (K.tag_info) aus anonym.json, gepuffert nach Änderungszeit."""
+        s = self.spiegel(tag, "anonym")
+        if not s:
+            return {"faelle": 0}
+        k = ("info", tag)
+        if k not in self._cache or self._cache[k][0] is not s:
+            self._cache[k] = (s, K.tag_info(tag, s))
+        return self._cache[k][1]
+
     def fall(self, tag, variante, fid, kuerzel=None):
         """kaiscribe-uebung-ordi-setting-n1 (Georg 08.12.): jeder Fall steht kp UND rg zur Verfügung – wer damals diktiert
         hat, ist egal (Abgaben/Korrekturen bleiben je angemeldetem Kürzel getrennt)."""
@@ -688,8 +698,10 @@ class Handler(BaseHTTPRequestHandler):
         if pfad == "/api/nbziel":
             return self._json(200, {"ziel": d.nb_ziel(k) or "vidierliste"})
         if pfad == "/api/tage":
-            return self._json(200, {"tage": K.tage(d.daten), "variante": var, "kuerzel": k,
-                                    "stt_rest_s": d.zaehler.stt_rest_s(k)})
+            # ferien-viele-tage-n1: je Tag Fälle gesamt/je Arzt/je Art (nur Zahlen) für die Tagesauswahl
+            tg = K.tage(d.daten)
+            return self._json(200, {"tage": tg, "variante": var, "kuerzel": k, "stt_rest_s": d.zaehler.stt_rest_s(k),
+                                    "info": {t: d.tag_info(t) for t in tg}, "arten": K.ART_NAMEN})
         if pfad == "/api/schreibplatz/liste":     # grundgeruest-bau-c §12: Nur-Befund-Abgaben mit Schreibplatz-Daten
             return self._json(200, {"faelle": d.sp_liste(k)})
         if not K.TAG_RE.match(tag):
@@ -698,13 +710,17 @@ class Handler(BaseHTTPRequestHandler):
             s = d.spiegel(tag, var)
             if not s:
                 return self._json(404, {"fehler": "tag nicht gespiegelt"})
+            art = (q.get("art") or [""])[0]                # ferien-viele-tage-n1: Filter „nur Röntgen“/„nur Sono“ …
+            if art and art not in K.ARTEN:
+                return self._json(400, {"fehler": "art"})
             faelle = [{"id": f["id"], "zeit": f.get("zeit"), "untersuchungen": f.get("untersuchungen"),
-                       "alter": f.get("alter"), "geschlecht": f.get("geschlecht"),
+                       "alter": f.get("alter"), "geschlecht": f.get("geschlecht"), "art": K.fall_arten(f),
                        "abgegeben": (k, tag, f["id"]) in d.abgaben or self._abgabe_datei(tag, k, f["id"]) is not None,
                        "korrigiert": (k, tag, f["id"]) in d.abgaben
                        and os.path.isfile(self._korrektur_pfad(d.abgaben[(k, tag, f["id"])]))}
-                      for f in s.get("faelle") or []]          # ordi-setting-n1: alle Fälle für kp UND rg
-            return self._json(200, {"tag": tag, "variante": var, "faelle": faelle, "senf_fehlt": s.get("senf_fehlt", 0)})
+                      for f in s.get("faelle") or [] if not art or art in K.fall_arten(f)]   # ordi-setting-n1: kp UND rg
+            return self._json(200, {"tag": tag, "variante": var, "faelle": faelle, "senf_fehlt": s.get("senf_fehlt", 0),
+                                    "art": art or None})
         fid = (q.get("id") or [""])[0]
         if not K.FALL_RE.match(fid):
             return self._json(400, {"fehler": "id"})

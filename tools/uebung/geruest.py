@@ -428,13 +428,18 @@ def aktuell(basis, tag, version, quelle):
         return False
 
 
-def alle(basis, tage_liste=None, frist=900, nur_fehlende=False):
+def alle(basis, tage_liste=None, frist=900, nur_fehlende=False, bis=None):
     """Je Tag × Fassung ein eigener Prozess (Module einer Fassung je Prozess). nur_fehlende: aktuelle Dateien bleiben.
-    → Zahl der Fehlschläge."""
+    bis (time.monotonic()-Zeitpunkt, ferien-viele-tage-n1): danach keinen neuen Prozess mehr starten – bei vielen Tagen
+    rechnet der nächste Lauf weiter (jüngste Tage zuerst). → Zahl der Fehlschläge."""
     import subprocess  # noqa: PLC0415 – nur hier (Spiegel/Auffrischen, nie im Übungsdienst)
+    import time  # noqa: PLC0415
     tage_liste = tage_liste or K.tage(os.path.join(basis, "daten"))
     fehler = 0
-    for tag in tage_liste:
+    for i, tag in enumerate(tage_liste):
+        if bis is not None and time.monotonic() > bis:
+            print(f"GERUEST Zeitbudget aus – {len(tage_liste) - i} Tage im nächsten Lauf")
+            break
         if not os.path.isfile(os.path.join(basis, "daten", tag, "roh.json")):
             print(f"GERUEST {tag} keine roh.json (vor ordi-setting gespiegelt)")
             continue

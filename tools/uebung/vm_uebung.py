@@ -454,7 +454,7 @@ def paritaet(t, q, extra, paket_vm=None):
                 or extra[i] == '--tag' and i + 1 < len(extra) and K.TAG_RE.match(extra[i + 1]):
             i += 2
             continue
-        if extra[i] == '--zeige':      # Diagnose: Wort-Unterschied (maskiert) bei Abweichung beim Öffnen
+        if extra[i] in ('--zeige', '--alle-tage'):   # Diagnose: Wort-Unterschied; ferien-viele-tage-n1: alle Tage
             i += 1
             continue
         raise SystemExit('UEBUNG_VM FEHLER Argumente')

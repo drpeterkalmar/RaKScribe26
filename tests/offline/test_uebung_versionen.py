@@ -82,52 +82,104 @@ check("Spiegel fällig: kein Tag", K.spiegel_faellig([], heute))
 check("Spiegel fällig: jüngster 7 Tage alt", K.spiegel_faellig(["20261201", "20261126"], heute))
 check("Spiegel nicht fällig: jüngster 6 Tage alt", not K.spiegel_faellig(["20261202"], heute))
 kand = K.spiegel_kandidaten(["20261204"], heute)
-check("Kandidaten: Werktage von gestern rückwärts, ohne WE, ohne schon gespiegelte, ≤ 10 Tage",
-      kand == ["20261207", "20261203", "20261202", "20261201", "20261130"], kand)
+check("Kandidaten (ferien-viele-tage-n1): alle Werktage von gestern bis 1.10., ohne WE/schon gespiegelte, jüngster zuerst",
+      kand[:5] == ["20261207", "20261203", "20261202", "20261201", "20261130"] and kand[-1] == "20261001"
+      and "20261204" not in kand and "20261205" not in kand and len(kand) == 47, kand[:6])
+check("Kandidaten: heute dabei (Abend), ausgelassene nicht",
+      K.spiegel_kandidaten([], heute, mit_heute=True, ausgelassen={"20261207"})[:2] == ["20261208", "20261204"])
+check("Kandidaten: höchstens rueck Tage zurück", K.spiegel_kandidaten([], dt.date(2027, 6, 1))[-1] >= "20270302")
 alt = ["20261208", "20261020", "20261013", "20261012", "20261001"]
-weg = K.tage_veraltet(alt, heute)
-check("Alte Tage: > 8 Wochen weg, die neuesten 3 bleiben immer", weg == ["20261012", "20261001"], weg)
-check("Alte Tage: 4 Wochen alte bleiben", K.tage_veraltet(["20261110", "20261109", "20261108", "20261107"], heute) == [])
+check("Ferien: vor dem 01.02.2027 wird nichts gelöscht", K.tage_veraltet(alt, heute) == []
+      and K.tage_veraltet(alt, dt.date(2027, 1, 31)) == [])
+weg = K.tage_veraltet(["20270201", "20270130", "20270129", "20261020", "20261001"], dt.date(2027, 2, 15))
+check("Ab Februar: > 120 Tage weg, die neuesten 3 bleiben immer", weg == ["20261001"], weg)
+check("Nachspiegeln: am Ordi-Tag gespiegelt + 2 Tage alt → einmal neu; später gespiegelt → nicht",
+      K.nachspiegeln({"20261204": "2026-12-04T20:40:00", "20261203": "2026-12-07T05:40:00",
+                      "20261207": "2026-12-07T20:40:00"}, heute) == ["20261204"])
+w = dt.datetime
+check("Ordi-Zeit: Mo–Do erst ab 20:15, Fr ab 13:30, WE + Nacht frei",
+      not K.ordifrei(w(2026, 12, 21, 19, 30)) and K.ordifrei(w(2026, 12, 21, 20, 15)) and not K.ordifrei(w(2026, 12, 18, 13, 0))
+      and K.ordifrei(w(2026, 12, 18, 13, 30)) and K.ordifrei(w(2026, 12, 19, 11, 0)) and K.ordifrei(w(2026, 12, 22, 5, 45))
+      and not K.ordifrei(w(2026, 12, 22, 7, 0)))
+gt = K.gate_tage([f"202612{d:02d}" for d in range(1, 21)], heute)
+check("Gate: jüngste 10 + 2 ältere reihum", len(gt) == 12 and gt[:10] == [f"202612{d:02d}" for d in range(20, 10, -1)]
+      and all(x < "20261211" for x in gt[10:]), gt)
+reihum = set()
+for n in range(5):
+    reihum |= set(K.gate_tage([f"202612{d:02d}" for d in range(1, 21)], heute + dt.timedelta(days=n))[10:])
+check("Gate: in 5 Tagen kommen alle 10 älteren dran", len(reihum) == 10, sorted(reihum))
+check("Art: Röntgen/Sono/Mammo/DEXA/Nervensono", [K.leistung_art(x) for x in (
+    {"kurz": "bühü", "text": "Becken + Hüften bds. axial", "modalitaet": "Röntgen"},
+    {"kurz": "usschult", "text": "Sonographie der Schulter", "modalitaet": None},
+    {"kurz": "mams", "text": "Mammographie bds. Screening", "modalitaet": "Röntgen"},
+    {"kurz": "uso", "text": "Ultraschall der Mamma o.V.", "modalitaet": None},
+    {"kurz": "dexaneu", "text": "Densitometrie(Knochendichtemessung)", "modalitaet": "sonstige"},
+    {"kurz": "usnerv", "text": "Hochauflösender Nervenultraschall", "modalitaet": None},
+    {"kurz": "fdcar", "text": "Farbduplex Sono Carotis", "modalitaet": None},
+    {"kurz": "video", "text": "Video Ösophagus Halsorg. Larynx", "modalitaet": "Röntgen"})]
+    == ["roentgen", "sono", "mammo", "mammo", "dexa", "sono", "sono", "roentgen"])
+kombi = {"leistungen": [{"kurz": "lws", "text": "LWS", "modalitaet": "Röntgen"}, {"kurz": "usabdf", "text": "Sono Abdomen"}]}
+check("Art: Kombi Röntgen + Sono zählt in beiden", K.fall_arten(kombi) == ["roentgen", "sono"])
+ti = K.tag_info("20261218", {"faelle": [dict(kombi, kuerzel="kp"), {"kuerzel": "rg", "leistungen": []}],
+                             "ohne_senf_ablage": True})
+check("Tag-Info: Fälle, je Arzt, je Art, Wochentag, ohne Vorschlag",
+      ti == {"faelle": 2, "wochentag": "Fr", "kp": 1, "rg": 1, "roentgen": 1, "sono": 1, "mammo": 0, "dexa": 0,
+             "ohne_vorschlag": True}, ti)
 
 # ── Teil 2: auffrischen.py mit Attrappen-Spiegel ──
 
 
 class SpiegelAttrappe:
     def __init__(self, zahlen):
-        self.zahlen, self.gespiegelt = zahlen, []
+        self.zahlen, self.gespiegelt, self.gezaehlt = zahlen, [], []
 
     def verbinden(self):
         return ("cas", "e", "frage")
 
     def zaehlen(self, tag, v):
+        self.gezaehlt.append(tag)
         return self.zahlen.get(tag, {"kp": 0, "rg": 0})
 
     def tag_spiegeln(self, tag, basis, max_n, v):
         self.gespiegelt.append((tag, max_n))
         ziel = pathlib.Path(basis) / "daten" / tag
         ziel.mkdir(parents=True, exist_ok=True)
-        (ziel / "anonym.json").write_text('{"faelle": []}', encoding="utf-8")
+        (ziel / "anonym.json").write_text('{"faelle": [], "stand": "2026-12-08T21:00:00"}', encoding="utf-8")
         return {"ok": 40, "fehler": 0}
 
 
+abend = dt.datetime(2026, 12, 8, 20, 45)      # Dienstag nach 20:15
 with tempfile.TemporaryDirectory() as td:
     b = pathlib.Path(td)
     for tg in ("20261126", "20261127", "20261001", "20260920"):
         (b / "daten" / tg).mkdir(parents=True)
-        (b / "daten" / tg / "anonym.json").write_text("{}", encoding="utf-8")
-    sp = SpiegelAttrappe({"20261207": {"kp": 6, "rg": 0}, "20261204": {"kp": 20, "rg": 15}})
-    rc = AU.main(["--basis", str(b)], spiegel_modul=sp, heute=heute)
-    check("Auffrischen: Vertretungstag (6 Fälle) übersprungen, voller Tag 04.12. gespiegelt mit --max 200",
-          rc == 0 and sp.gespiegelt == [("20261204", 200)], sp.gespiegelt)
-    check("Auffrischen: Tage > 8 Wochen weg, junge bleiben",
-          K.tage(str(b / "daten")) == ["20261204", "20261127", "20261126"], K.tage(str(b / "daten")))
-    sp2 = SpiegelAttrappe({})
-    AU.main(["--basis", str(b)], spiegel_modul=sp2, heute=heute)
-    check("Auffrischen: frisch (jüngster 4 Tage alt) → nichts gespiegelt", sp2.gespiegelt == [])
+        (b / "daten" / tg / "anonym.json").write_text('{"stand": "2026-12-01T05:00:00"}', encoding="utf-8")
+    sp = SpiegelAttrappe({"20261208": {"kp": 30, "rg": 40}, "20261207": {"kp": 6, "rg": 0},
+                          "20261204": {"kp": 20, "rg": 15}, "20261203": {"kp": 50, "rg": 0}})
+    rc = AU.main(["--basis", str(b), "--ohne-geruest"], spiegel_modul=sp, heute=heute, jetzt=abend)
+    check("Auffrischen am Abend: heute (08.12.) zuerst, Vertretungstag (6) übersprungen, dann 04./03.12., max 3 Tage, --max 300",
+          rc == 0 and sp.gespiegelt == [("20261208", 300), ("20261204", 300), ("20261203", 300)], sp.gespiegelt)
+    check("Auffrischen: kleiner Tag ≥ 3 Tage alt wird vermerkt (nicht jedes Mal neu gezählt)",
+          "20261207" not in AU._json_lesen(str(b / "daten" / "_ausgelassen.json"), {}))   # erst 1 Tag alt
+    check("Auffrischen: in den Ferien nichts gelöscht (auch 20.09. bleibt)", "20260920" in K.tage(str(b / "daten")))
+    check("Auffrischen: Sperre wieder frei", not (b / "daten" / "_spiegel.lock").exists())
+    sp2 = SpiegelAttrappe({"20261202": {"kp": 40, "rg": 0}})
+    AU.main(["--basis", str(b), "--ohne-geruest"], spiegel_modul=sp2, heute=heute, jetzt=dt.datetime(2026, 12, 8, 10, 0))
+    check("Auffrischen während der Ordi-Zeit: kein CAS-Zugriff", sp2.gespiegelt == [] and sp2.gezaehlt == [])
+    (b / "daten" / "_spiegel.lock").write_text("x", encoding="utf-8")
+    AU.main(["--basis", str(b), "--ohne-geruest"], spiegel_modul=sp2, heute=heute, jetzt=abend)
+    check("Auffrischen: Sperre belegt (Grundstock läuft) → Cron spiegelt nicht", sp2.gespiegelt == [] and sp2.gezaehlt == [])
+    (b / "daten" / "_spiegel.lock").unlink()
     sp3 = SpiegelAttrappe({"20261214": {"kp": 50, "rg": 0}})
-    AU.main(["--basis", str(b), "--trocken"], spiegel_modul=sp3, heute=dt.date(2026, 12, 15))
+    n_vor = len(K.tage(str(b / "daten")))
+    AU.main(["--basis", str(b), "--trocken"], spiegel_modul=sp3, heute=dt.date(2026, 12, 15), jetzt=dt.datetime(2026, 12, 15, 21))
     check("Auffrischen --trocken: nichts gespiegelt, nichts gelöscht",
-          sp3.gespiegelt == [] and len(K.tage(str(b / "daten"))) == 3)
+          sp3.gespiegelt == [] and len(K.tage(str(b / "daten"))) == n_vor)
+    sp4 = SpiegelAttrappe({})
+    AU.main(["--basis", str(b), "--ohne-geruest", "--max-tage", "2"], spiegel_modul=sp4, heute=dt.date(2026, 12, 19),
+            jetzt=dt.datetime(2026, 12, 19, 10))
+    aus = AU._json_lesen(str(b / "daten" / "_ausgelassen.json"), {})
+    check("Auffrischen: leere Tage vermerkt, Zählen je Lauf gedeckelt", len(sp4.gezaehlt) == 14 and len(aus) >= 10, (len(sp4.gezaehlt), len(aus)))
 
 # ── Teil 3: Dienst über HTTP ──
 
@@ -312,6 +364,20 @@ check("SPERRE: neue Endpunkte nur /api/version (+ /api/befund, cas-leistungen-n1
 js = (UE / "uebung_version.js").read_text(encoding="utf-8")
 fremd = sorted(set(_re.findall(r"https?://[^\s'\"]+", js)))
 check("Versionsleiste: keine fremden Adressen", not fremd, fremd)
+import shutil as _sh  # noqa: E402
+import subprocess as _sp  # noqa: E402
+if _sh.which("node"):                     # ferien-viele-tage-n1: Tagesauswahl-Beschriftung + Art-Filter der Leiste
+    _r = _sp.run(["node", "-e", "const a=require(process.argv[1]);const i={faelle:150,kp:71,rg:79,roentgen:90,sono:30,"
+                  "wochentag:'Mo',ohne_vorschlag:true};console.log(JSON.stringify([a.tagLabel('20261123',i,''),"
+                  "a.tagLabel('20261123',i,'sono'),a.tagLabel('20261123',null,''),a.mitArt('/api/faelle?tag=20261123','roentgen'),"
+                  "a.mitArt('/api/faelle?tag=20261123','boese'),a.ARTEN.map(x=>x[0])]))", str(UE / "uebung_version.js")],
+                 capture_output=True, text=True, timeout=30)
+    _j = json.loads(_r.stdout or "null")
+    check("Versionsleiste: Tag mit Datum, Fällen, Arzt, Röntgen/Sono; Filter hängt art= an", _j == [
+        "Mo 23.11.2026 · 150 Fälle · kp 71 · rg 79 · Rö 90 · Sono 30 · ohne Vorschlag",
+        "Mo 23.11.2026 · 30 Sono (von 150) · kp 71 · rg 79 · ohne Vorschlag", "23.11.2026",
+        "/api/faelle?tag=20261123&art=roentgen", "/api/faelle?tag=20261123", ["", "roentgen", "sono", "mammo", "dexa"]],
+          _r.stdout + _r.stderr)
 check("vm_uebung packt Versionsleiste + auffrischen.py ins Programm",
       "'uebung_version.js'" in (UE / "vm_uebung.py").read_text(encoding="utf-8")
       and "'auffrischen.py'" in (UE / "vm_uebung.py").read_text(encoding="utf-8"))

@@ -493,6 +493,7 @@ def main():
     ap.add_argument("--paket", default=None, help="paket.zip: mit dessen prog + ks prüfen (vor dem Einspielen)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--zeige", action="store_true", help="bei Abweichung beim Öffnen Wort-Unterschied (maskiert) zeigen")
+    ap.add_argument("--alle-tage", action="store_true", help="alle Übungstage statt jüngste 10 + 2 reihum")
     a = ap.parse_args()
     quelle = a.quelle or os.path.join(a.basis, "prog", "ks")
     if a.version and not a.quelle:
@@ -508,6 +509,11 @@ def main():
     # erst NACH dem Einsetzen des Pakets importieren (vor dem Einspielen liegt uebung_kern nur im Paket, nicht neben dem Gate)
     import uebung_kern as K  # noqa: PLC0415
     tage = [a.tag] if a.tag else K.tage(os.path.join(a.basis, "daten"))
+    # ferien-viele-tage-n1: bei ~50 Übungstagen sprengte „alle Tage“ die Cron-Frist → jüngste 10 voll + 2 ältere reihum
+    if not a.tag and not a.alle_tage and hasattr(K, "gate_tage") and len(tage) > K.GATE_TAGE:
+        alle_n = len(tage)
+        tage = K.gate_tage(tage, K.jetzt().date())
+        print(f"PARITAET TAGE {len(tage)} von {alle_n} (jüngste {K.GATE_TAGE} + reihum {','.join(tage[K.GATE_TAGE:])})")
     gesamt = {"tage": 0, "faelle": 0, "gleich": 0, "abweichend": 0, "luecken": 0, "alt": 0, "fehler": 0}
     ohne = {}
     rot = False

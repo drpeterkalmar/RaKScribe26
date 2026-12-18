@@ -41,7 +41,31 @@
     return !!(art === 'live' && eigen && v && v.live && v.live !== eigen);
   }
 
-  var api = { artText: artText, eintraege: eintraege, zielUrl: zielUrl, brauchtWechsel: brauchtWechsel, neueVersion: neueVersion };
+  // ── Tagesauswahl (kaiscribe-uebung-ferien-viele-tage-n1, Georg 18.12.2026: „viele Tage und Übungsfälle“) ──
+  // Der Dienst liefert zu /api/tage je Tag Zahlen (Fälle, kp/rg, Röntgen/Sono/Mammo/DEXA); die Leiste beschriftet damit
+  // die Tagesauswahl jeder Fassung und hängt daneben den Filter „nur Röntgen“/„nur Sono“ … (→ /api/faelle?art=…).
+  var ARTEN = [['', 'Alle Arten'], ['roentgen', 'nur Röntgen'], ['sono', 'nur Sono'], ['mammo', 'nur Mammo'], ['dexa', 'nur DEXA']];
+  var ART_KURZ = { roentgen: 'Rö', sono: 'Sono', mammo: 'Mammo', dexa: 'DEXA' };
+
+  function tagLabel(t, i, filter) {
+    if (!/^\d{8}$/.test(t || '')) return t;
+    var d = t.slice(6, 8) + '.' + t.slice(4, 6) + '.' + t.slice(0, 4);
+    if (!i || !i.faelle) return d;
+    var arzt = 'kp ' + (i.kp || 0) + ' · rg ' + (i.rg || 0);
+    var kopf = (i.wochentag ? i.wochentag + ' ' : '') + d;
+    var teile = filter && ART_KURZ[filter]
+      ? [kopf, (i[filter] || 0) + ' ' + ART_KURZ[filter] + ' (von ' + i.faelle + ')', arzt]
+      : [kopf, i.faelle + ' Fälle', arzt, 'Rö ' + (i.roentgen || 0), 'Sono ' + (i.sono || 0)];
+    return teile.join(' · ') + (i.ohne_vorschlag ? ' · ohne Vorschlag' : '');
+  }
+
+  function mitArt(url, filter) {
+    if (!filter || !ART_KURZ[filter] || /[?&]art=/.test(url)) return url;
+    return url + (url.indexOf('?') < 0 ? '?' : '&') + 'art=' + encodeURIComponent(filter);
+  }
+
+  var api = { artText: artText, eintraege: eintraege, zielUrl: zielUrl, brauchtWechsel: brauchtWechsel, neueVersion: neueVersion,
+    tagLabel: tagLabel, mitArt: mitArt, ARTEN: ARTEN };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!wurzel || !wurzel.document || !wurzel.fetch) return;
 
@@ -56,6 +80,10 @@
   var info = null;          // {live, morgen, liste, wahl, aktiv}
   var status = null;
   var echt = w.fetch;
+  var tagInfo = null;       // {tag: {faelle, kp, rg, roentgen, sono, mammo, dexa, wochentag, ohne_vorschlag}}
+  var artFilter = '';
+  try { artFilter = w.localStorage.getItem('uebung_art') || ''; } catch (e) { artFilter = ''; }
+  if (!ART_KURZ[artFilter]) artFilter = '';
 
   function eigeneApi(url) {
     try {
@@ -73,7 +101,13 @@
       h.set('X-Uebung-Version', eigen);
       init.headers = h;
     }
+    if (pfad === '/api/faelle' && typeof input === 'string') input = mitArt(input, artFilter);
     var r = echt.call(w, input, init);
+    if (pfad === '/api/tage') {
+      r.then(function (res) {
+        if (res.ok) res.clone().json().then(function (j) { tagInfo = (j && j.info) || null; tageAnpassen(); }, function () {});
+      }, function () {});
+    }
     if (pfad === '/api/anmelden') {
       r.then(function (res) {
         if (res.ok) res.clone().json().then(angemeldet, function () {});
@@ -191,6 +225,50 @@
       }
       if (panel) panelZeigen();
     }, function () {});
+  }
+
+  // Tagesauswahl beschriften + Art-Filter daneben (nur fremde Knoten/Texte, React-Zustand bleibt unberührt)
+  var tageGeplant = false;
+  function tageAnpassen() {
+    if (tageGeplant) return;
+    tageGeplant = true;
+    w.setTimeout(function () {
+      tageGeplant = false;
+      var sel = doc.querySelector('select[aria-label="Übungstag"]');
+      if (!sel) return;
+      Array.prototype.forEach.call(sel.options, function (o) {
+        var l = tagLabel(o.value, tagInfo && tagInfo[o.value], artFilter);
+        if (o.textContent !== l) o.textContent = l;
+      });
+      if (!doc.getElementById('uv-art')) {
+        var f = doc.createElement('select');
+        f.id = 'uv-art';
+        f.className = 'mic-select';
+        f.setAttribute('aria-label', 'Untersuchungsart');
+        ARTEN.forEach(function (a) {
+          var o = doc.createElement('option');
+          o.value = a[0];
+          o.textContent = a[1];
+          f.appendChild(o);
+        });
+        f.value = artFilter;
+        f.onchange = function () {
+          artFilter = ART_KURZ[f.value] ? f.value : '';
+          try { w.localStorage.setItem('uebung_art', artFilter); } catch (e) { /* privat */ }
+          tageAnpassen();
+          var s2 = doc.querySelector('select[aria-label="Übungstag"]');      // Fälle des Tags neu laden (React onChange)
+          if (s2) s2.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        sel.parentNode.insertBefore(f, sel.nextSibling);
+      }
+    }, 0);
+  }
+  if (w.MutationObserver) {
+    new w.MutationObserver(function (m) {
+      for (var i = 0; i < m.length; i++) {
+        if (m[i].type === 'childList' && m[i].target && m[i].target.id !== 'uv-art') { tageAnpassen(); return; }
+      }
+    }).observe(doc.documentElement, { childList: true, subtree: true });
   }
 
   knopf.onclick = function () { if (panel) panelZu(); else panelZeigen(); };
