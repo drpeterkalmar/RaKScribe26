@@ -8715,6 +8715,88 @@
     }
    ],
    "soll": "## Hochauflösende Nervensonographie\n\n## Befund\nDeutliche Verdickung des Tractus iliotibialis am Tuberculum Gerdy links.\n\n## Ergebnis\nDeutliche Verdickung des Tractus iliotibialis am Tuberculum Gerdy links.\n\n\n## Hochauflösende Sonographie des N. peroneus links\n\n## Befund\nDarstellung des N. peroneus ab dem Abgang vom N. ischiadicus bis nach distal inklusive sämtlicher abgehender Endäste.\n\nDer Nervus peroneus zeigt einen unauffälligen Verlauf vom Abgang aus dem N. ischiadicus bis distal des Collum fibulae ohne Nachweis einer faszikulären oder nervalen Auftreibung. Unauffälliger Abgang des Nervus cutaneus surae lateralis. Der Nervus peroneus teilt sich regelrecht in einen Ramus profundus und Ramus superficialis.\n\nDer Ramus superficialis lässt sich über seinen gesamten Verlauf verfolgen und zeigt keine nervale Verdickung. Der Durchtritt durch die tiefe Faszie des Unterschenkels im distalen Drittel stellt sich unauffällig dar. Im weiteren Verlauf kein Nachweis eines Nerven-Knochenkonfliktes mit der distalen Fibula. Der Ramus superficialis teilt sich ca. 10 cm oberhalb des Sprunggelenks in einen Ramus cutaneus dorsalis medialis und intermedius. Entlang der Endäste keine Auffälligkeiten.\n\nDer Ramus profundus in den einsehbaren Abschnitten mit unauffälligem Verlauf und unauffälliger Darstellung des Nervs ohne Nachweis einer faszikulären oder nervalen Auftreibung. Kein Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.\n\nDie Peroneal- und anteriore Unterschenkelmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nUnauffälliger Befund am N. peroneus links."
+  },
+  {
+   "id": "NB-N4-MAMMO-ZWEITENS",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „format“, 18.12.2026) – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": null,
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Weitgehend involutierter Drüsenkörper beidseits."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens vereinzelte insuspekte Verkalkungen beidseits. BI-RADS 2."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nMammographie: Weitgehend involutierter Drüsenkörper beidseits. Vereinzelte insuspekte Verkalkungen beidseits.\n\n## Ergebnis\nVereinzelte insuspekte Verkalkungen beidseits.\nBIRADS: 2"
+  },
+  {
+   "id": "NB-N4-MAMMO-UNAUFFAELLIG",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „format“, 18.12.2026) – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": null,
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund. BI-RADS 1."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nMammographie: Unauffälliger Befund.\n\n## Ergebnis\nUnauffälliger Befund.\nBIRADS: 1"
   }
  ]
 }

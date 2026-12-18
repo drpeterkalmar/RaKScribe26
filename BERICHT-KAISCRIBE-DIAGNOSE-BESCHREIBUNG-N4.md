@@ -27,6 +27,8 @@ Seit n3 prüft das Werkzeug auch Mammo-Fälle (main 3.35.6x): prüfbar jetzt 326
 | r11 (n3, Ende) | 234 / 24 (258 prüfbar) | – | – |
 | r12 (main 3.35.60 + Georg 1–4) | 280 / 46 (326 prüfbar, davon Mammo 19 rot) | – | Georgs Punkte; 4 Sono-Fälle schon auf main rot (Nervensono) |
 | r13 (nur fest) | 282 / 44 | – | Nervensono: „Zweitens …“ nie im Text/Ergebnis, unbekannte Struktur im nummerierten Diktat bekommt ihr Ergebnis; Widerspruchstabelle: Skoliose ↔ Lordose/Kyphose + „Stellung regelrecht“, Finger-/Handwurzel-Arthrose ↔ „Gelenkspalten normal weit“, Erosion ↔ Kortikalis-Normalsatz, ACG-Arthrose ↔ AC-Normalsatz, Intima-Media-Hyperplasie/verbreiterter IMK ↔ IMT-/Carotis-Normalsatz. Keine neuen roten Fälle. |
+| r14 (Gutachter, --alt r10, KI aus Cache) | 274 / 52 (inkl. KI verworfen 12) | 212 / 326 stimmig (65 %); auf den 258 Fällen von r10: 179 (r10: 178); rg 130/210, kp 82/116 | Hauptfehler rg: Format 55, Abschnitt 48, Widerspruch 34, fehlt 32 – größter Block Mammo (Zweitens wörtlich, „Unauffälliger Befund“ ohne Ergebnis) |
+| r15 (nur fest) | 288 / 38 (Mammo 19 → 13) | – | Mammo: „Zweitens …“ nie im Text und immer ein Ergebnispunkt; diktiertes „Unauffälliger Befund.“ ist das Ergebnis (statt „Ergebnis nicht diktiert“). 6 Fälle neu grün, keine neuen roten. |
 
 Tests: Regel-Gates (Register, Parität, Soll-Fälle 198/198, Qualitäts-Gate, Diagnose→Beschreibung, Satz-Bibliothek,
 Befundregeln, Georg-2011, Gerüst, Markierung, Kompakt) grün. Offline-CI-Liste am Mac: 127/131 grün; rot nur

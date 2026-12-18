@@ -653,6 +653,11 @@ def _m_feld_des_satzes(s, felder, vorhanden, mammo_heute):
 _M_VERNEINT = re.compile(r"\b(?:ohne|kein\w*|nicht)\b[^,.;]*", re.I)
 
 
+_M_ORDINAL = re.compile(r"^\s*(?:erstens|zweitens|drittens|viertens|fünftens|fuenftens|sechstens)\b[\s,:]*", re.I)
+_M_NORMAL_ERG = re.compile(r"^\s*(?:(?:ansonsten|im übrigen)\s+)?(?:beidseits\s+)?(?:unauffällige[rs]?\s+(?:befund|mammo\w*|sono\w*)|"
+                           r"kein\w*\s+(?:hinweis|anhalt)\s+(?:auf|für)\s+malign\w*)\b", re.I)
+
+
 def _m_relevant(s):
     import normalgeruest as ng   # noqa: PLC0415 (normalgeruest importiert dieses Modul spät)
     if _M_NORMAL.search(s) and not re.search(r"\bneu\w*\b|befundänderung|größenprogred|zunahme", s, re.I):
@@ -715,10 +720,15 @@ def mammo_live(abschnitt, saetze, leistungen=None, definition=None):
     mammo_heute = any(str((x if isinstance(x, dict) else vars(x)).get("vorlage") or "").startswith("mammographie")
                       for x in leistungen or []) if leistungen else True
     diktiert, neue_punkte, erg_diktat, d_werte, befund_neu = [], [], [], {}, False
+    normal_diktat = []
     for text, nur_erg in saetze:
         rest, w = mk.werte_aus_text(text)
         d_werte.update({k: v for k, v in w.items() if v})
         rest = re.sub(r"^\s*(?:und|sowie)\s+", "", rest).strip()
+        # kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „format“, RH96/RH146/RH12/RH33): „Zweitens …“ ist ein
+        # Sprachbefehl (nächster Punkt), nie Befundtext
+        ord_punkt = bool(_M_ORDINAL.match(rest))
+        rest = _M_ORDINAL.sub("", rest, count=1).strip()
         if not rest or _NUR_SEITE.match(rest):
             continue
         rest = mk.satz(rest)
@@ -750,8 +760,11 @@ def mammo_live(abschnitt, saetze, leistungen=None, definition=None):
             ziel[1] = (ziel[1].rstrip() + " " + s).strip()
         diktiert.append(s)
         befund_neu = True
-        if _m_relevant(s):
-            neue_punkte.append(s)
+        if _m_relevant(s) or (ord_punkt and not _M_NORMAL_ERG.match(s)
+                              and not re.match(r"(?:kein|keine|ohne)\b", s, re.I)):
+            neue_punkte.append(s)                     # georg-ergebnis-einfuegen: „Zweitens …“ ist immer ein Punkt
+        elif _M_NORMAL_ERG.match(s):
+            normal_diktat.append(mk.satz(re.sub(r"^\s*(?:ansonsten|im übrigen)\s+", "", s, flags=re.I)))
     # Ergebnis
     d_birads = _birads_zahl(d_werte.get("birads"))
     rot = []
@@ -770,6 +783,9 @@ def mammo_live(abschnitt, saetze, leistungen=None, definition=None):
                 basis = [mk.satz(mk.werte_aus_text(p)[0]) if mk.werte_aus_text(p)[1].get("birads") else p for p in basis]
         punkte = basis + [p for p in neue_punkte if _norm(p) not in {_norm(x) for x in basis}]
     werte.update({k: v for k, v in d_werte.items() if v})
+    if not [p for p in punkte if p] and not erg_diktat and normal_diktat:
+        # n4 (Gutachter r14 RH140/RH162): diktiertes „Unauffälliger Befund.“ IST das Ergebnis – nicht „Ergebnis nicht diktiert“
+        punkte = [normal_diktat[0][:1].upper() + normal_diktat[0][1:]]
     if befund_neu and not hat_vb and not [p for p in punkte if p] and not erg_diktat:
         rot.append(MAMMO_PRUEF_ERG_FEHLT)
     if hat_vb and d_birads and d_birads not in ("1", "2"):
