@@ -28,3 +28,12 @@ Parallel läuft die Kette `kaiscribe-3-35-59-tausch-wiederholen-N` (Tausch 3.35.
 
 ## Offen (Folgejob `FOLGEJOB-KAISCRIBE-RH43-TAUSCH-3-35-60.md`)
 Tausch, VM-Probe mit RH43 (Schulter bds + Knie bds), Übung „Heute live“, Browser-Check der Übung, Kontrolle.
+
+## Abschluss
+Die neue KaiScribe-Version 3.35.60 ist fertig und geprüft, läuft aber noch nicht in der Ordi.
+Sie bringt das Ergebnis je Untersuchung (Schulter bds und Knie bds bekommen je ein eigenes Ergebnis, ohne „beidseits“ im Text) und enthält auch die Fixes von 3.35.57–59. Gilt nur für rg, kp bleibt wie bisher.
+Alle Prüfungen sind grün: 191 Soll-Fälle, Freigabe mit allen Übungstagen, Windows-Test 159 von 159.
+Der Tausch klappt noch nicht, weil KaiScribe am PC CASWS08 seit 16:40 offen ist. Ich beende es nicht mit Gewalt.
+Ein Folgeauftrag tauscht ab 22:10 automatisch (mehrfach, bis morgen früh bzw. am Wochenende), macht dann die Probe mit RH43 und stellt die Übung um.
+👉 Wenn möglich KaiScribe am PC CASWS08 schließen, bis heute Nacht – dann geht der Tausch sofort.
+Rückweg bleibt: ⋯ → „Alte Ansicht“ oder Rücktausch auf die getestete Sicherung.
