@@ -62,6 +62,22 @@ auch von zuhause mit der Web-App.“
     ≥ 7 Tage alt, wird der jüngste Werktag der letzten 10 Tage mit ≥ 30 fertigen kp/rg-Fällen gespiegelt (`--max 200`,
     CAS nur SELECT); Tage älter als 8 Wochen gehen weg (die neuesten 3 bleiben immer, alte Tage also ≥ 4 Wochen).
     Hat sich die Live-Version geändert, zeigt die offene App „Neue Version verfügbar – neu laden“ (Abfrage alle 5 min).
+    **Seit ferien-viele-tage-n1 (Georg 18.12.2026, „viele Tage und Übungsfälle“ für die Weihnachtsferien):** Cron jetzt
+    05:45 + 20:45. `auffrischen.py` spiegelt ALLE Werktage ab 01.10.2026 (`K.SPIEGEL_AB`, höchstens 90 Tage zurück) mit
+    ≥ 10 fertigen kp/rg-Fällen (`--max 300`): am Abend den heutigen Ordi-Tag zuerst, dann einmal Nachspiegeln von am
+    Ordi-Tag gespiegelten Tagen (spät vidiert), dann Lücken, jüngste zuerst – je Lauf höchstens 3 Tage (`--max-tage`),
+    CAS nur in der ordifreien Zeit (`K.ordifrei`: Mo–Do ab 20:15, Fr ab 13:30, Wochenende, nachts bis 06:30; ein langer
+    Lauf hält bei Ordi-Beginn an). Kleine Tage merkt sich `daten\_ausgelassen.json`, `daten\_spiegel.lock` verhindert
+    zwei Spiegel gleichzeitig. Tage ohne Senf-Ablage kommen trotzdem: Vorschlag leer + Hinweis in der Fallkarte
+    (`spiegel.OHNE_ABLAGE_HINWEIS`, Tag `ohne_senf_ablage`). **Gelöscht wird bis 01.02.2027 nichts** (`K.AUFRAEUMEN_AB`),
+    danach Tage > 120 Tage. Gerüst mit Zeitbudget (`--budget-s`, jüngste zuerst). Paritäts-Gate: die jüngsten 10 Tage
+    + 2 ältere reihum (`K.gate_tage`, `paritaet.py --alle-tage` = alle). Grundstock einmal von Hand:
+    `auffrischen.py --max-tage 80 --budget-s 250000` (als rakauto, interaktive Aufgabe).
+    **Tagesauswahl:** `/api/tage` liefert je Tag `info` (Fälle, kp/rg = wer damals diktierte, Röntgen/Sono/Mammo/DEXA,
+    ohne Vorschlag); die Versionsleiste (`uebung_version.js`, in jeder Fassung) beschriftet die Tagesauswahl
+    („Mo 23.11.2026 · 150 Fälle · kp 71 · rg 79 · Rö 90 · Sono 30“) und hängt daneben den Filter „Alle Arten / nur
+    Röntgen / nur Sono / nur Mammo / nur DEXA“ an (`/api/faelle?art=…`, Wahl im Browser gemerkt). Art je Leistung:
+    `K.leistung_art` (Mamma-Sono zählt zu Mammo, Kombis in jeder ihrer Arten).
 
 12. **Gerüst wie in der Ordi** (kaiscribe-uebung-ordi-setting-n1, Georg 08.12.2026: „Die Fälle sollen genauso
     aufbereitet sein wie wir sie in der Ordination bekommen … Das Setting muss gleich sein wie in der Arbeit.“):

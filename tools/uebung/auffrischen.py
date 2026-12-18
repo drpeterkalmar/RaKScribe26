@@ -105,7 +105,7 @@ def sperre_geben(daten):
         pass
 
 
-def spiegeln(a, daten, p, heute, spiegel_modul):
+def spiegeln(a, daten, p, heute, spiegel_modul, uhr=None):
     """Kandidaten spiegeln (höchstens a.max_tage Tage, Zeitbudget) → rc."""
     if spiegel_modul is None:
         import spiegel as spiegel_modul  # noqa: PLC0415 – erst hier (casdb nur auf der VM)
@@ -120,7 +120,10 @@ def spiegeln(a, daten, p, heute, spiegel_modul):
     start, n_tage, n_zaehl, rc = time.monotonic(), 0, 0, 0
     for t in p["kandidaten"]:
         if n_tage >= a.max_tage or n_zaehl >= 4 * a.max_tage + 6 or time.monotonic() - start > a.budget_s * 0.6:
-            print(f"AUFFRISCHEN spiegel pausiert (rest {len(p['kandidaten'])} Kandidaten → nächster Lauf)")
+            print("AUFFRISCHEN spiegel pausiert (Rest → nächster Lauf)")
+            break
+        if not (a.immer or K.ordifrei(K.jetzt() if uhr is None else uhr())):    # langer Lauf: bei Ordi-Beginn aufhören
+            print("AUFFRISCHEN spiegel angehalten (Ordi-Zeit beginnt)")
             break
         n = spiegel_modul.zaehlen(t, v)
         n_zaehl += 1
@@ -159,6 +162,7 @@ def main(argv=None, spiegel_modul=None, heute=None, jetzt=None):
         for t in K.tage(daten):
             print(f"AUFFRISCHEN TAG {t}")
         return 0
+    test_jetzt = jetzt is not None
     jetzt = jetzt or K.jetzt()
     heute = heute or jetzt.date()
     vorhanden = K.tage(daten)
@@ -174,7 +178,7 @@ def main(argv=None, spiegel_modul=None, heute=None, jetzt=None):
             print("AUFFRISCHEN spiegel läuft schon (Sperre) – dieser Lauf spiegelt nicht")
         else:
             try:
-                rc = spiegeln(a, daten, p, heute, spiegel_modul)
+                rc = spiegeln(a, daten, p, heute, spiegel_modul, uhr=(lambda: jetzt) if test_jetzt else None)
             finally:
                 if not a.trocken:
                     sperre_geben(daten)
