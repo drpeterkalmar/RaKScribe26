@@ -678,6 +678,81 @@ def becken_huefte_kombi(roh, templates, unters=None):
     return out, f"Becken + Hüfte ({', '.join(kurz)}) → EIN Kombibefund {vorlage}{' ' + seite if seite else ''}"
 
 
+# ── Nachtrag 1 (Georg 18.12.2026 12:05, RH63 LWS mit Funktionsaufnahmen, rg Nur Befund): „Ich sag Funktionsaufnahmen und
+# du schreibst es oben bei der LWS hin.“ Funktionsaufnahmen = Titel-Zusatz, kein Befundsatz: „Lendenwirbelsäule in 2 Ebenen
+# mit Funktionsaufnahmen“ (Wortlaut kompakt.funktion_titel), gleich HWS/BWS. Kommt sie aus der CAS-Leistung (eigene oder
+# geteilte Funktions-Leistung), wird der Funktions-Abschnitt EIN Abschnitt mit der Wirbelsäule (Befund beider Vorlagen, EIN
+# Ergebnis ohne Doppel); diktiert → nur_befund-Befehl „funktion“ (titel_funktion). Test test_titel_seite_kombi.py.
+FUNKTION_ZUSATZ = " mit Funktionsaufnahmen"
+_WS_TITEL = re.compile(r"^(Halswirbelsäule|Lendenwirbelsäule|Brustwirbelsäule) in 2 Ebenen$", re.I)
+_FUNKTION_TITEL = re.compile(r"^Funktionsaufnahmen der (Halswirbelsäule|Lendenwirbelsäule|Brustwirbelsäule)$", re.I)
+_WS_REGION = {"hws": "Halswirbelsäule", "halswirbelsäule": "Halswirbelsäule", "lws": "Lendenwirbelsäule",
+              "lendenwirbelsäule": "Lendenwirbelsäule", "bws": "Brustwirbelsäule", "brustwirbelsäule": "Brustwirbelsäule"}
+
+
+def _teil_befund_ergebnis(t):
+    """Abschnitt → (Befundzeilen, Ergebniszeilen) ohne Kopfzeilen."""
+    bef, erg, sek = [], [], None
+    for z in t["zeilen"][1:]:
+        s = z.strip().lower().rstrip(":")
+        if s in ("## befund", "## ergebnis"):
+            sek = s
+            continue
+        if not z.strip():
+            continue
+        (erg if sek == "## ergebnis" else bef).append(z)
+    return bef, erg
+
+
+def funktion_zusammen(intern):
+    """Abschnitt „<WS> in 2 Ebenen“ + „Funktionsaufnahmen der <WS>“ → EIN Abschnitt „<WS> in 2 Ebenen mit
+    Funktionsaufnahmen“ (an der Stelle des ersten). → (intern, [Änderung …])."""
+    teile = _abschnitte(intern)
+    aend = []
+    for ws in ("Halswirbelsäule", "Lendenwirbelsäule", "Brustwirbelsäule"):
+        a = next((t for t in teile if (m := _WS_TITEL.match(t["titel"])) and m.group(1).lower() == ws.lower()), None)
+        b = next((t for t in teile if (m := _FUNKTION_TITEL.match(t["titel"])) and m.group(1).lower() == ws.lower()), None)
+        if a is None or b is None:
+            continue
+        ba, ea = _teil_befund_ergebnis(a)
+        bb, eb = _teil_befund_ergebnis(b)
+        erg, gesehen = [], set()
+        for z in ea + eb:
+            for x, e in br.saetze_mit_lage(z.strip()):
+                s = z.strip()[x:e].strip()
+                k = br.vorlage_normalisieren(s)
+                if s and k not in gesehen:
+                    gesehen.add(k)
+                    erg.append(s)
+        titel = a["titel"] + FUNKTION_ZUSATZ
+        neu = {"titel": titel, "zeilen": [f"## {titel}", "", "## Befund"] + ba + bb
+               + (["", "## Ergebnis", " ".join(erg)] if erg else [])}
+        i = min(teile.index(a), teile.index(b))
+        teile = [t for t in teile if t is not a and t is not b]
+        teile.insert(i, neu)
+        aend.append(f"{a['titel']} + {b['titel']} → {titel}")
+    if not aend:
+        return intern, []
+    return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip(), aend
+
+
+def titel_funktion(intern, region=""):
+    """Diktiertes „Funktionsaufnahmen“ (Befehl): Titel der Wirbelsäule (region „hws“/„lws“/… bzw. die einzige
+    Wirbelsäule im Befund) bekommt „ mit Funktionsaufnahmen“. → (intern, Titel oder "" wenn nicht eindeutig)."""
+    zeilen = (intern or "").split("\n")
+    ws = _WS_REGION.get((region or "").lower(), "")
+    kand = [i for i, z in enumerate(zeilen) if _ist_titel(z) and (m := re.match(
+        r"^(Halswirbelsäule|Lendenwirbelsäule|Brustwirbelsäule) in 2 Ebenen", z.strip()[3:].strip(), re.I))
+        and (not ws or m.group(1).lower() == ws.lower())]
+    if len(kand) != 1:
+        return intern, ""
+    t = zeilen[kand[0]].strip()[3:].strip()
+    if "funktion" not in t.lower():
+        t = t + FUNKTION_ZUSATZ
+        zeilen[kand[0]] = "## " + t
+    return "\n".join(zeilen), t
+
+
 def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=False):
     """Befund beim Öffnen (Phase 1, Quelle CAS-Leistung): je Untersuchung Langform-Titel + Normaltext + IB Lab. Ohne
     Modell. Mammo-Auftrag → None (mammo=True, §14 Nur-Befund: EIN Mammo-Abschnitt, mammo_abschnitt). ctx =
@@ -726,6 +801,7 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=F
     if ns.aktiv(cas, getattr(ctx, "kuerzel", None)):   # kaiscribe-nervensono-n1: Blockade-Gerüst nie mit „Unauffälliger Befund.“
         intern = ns.geruest_anpassen(intern, cas)
     intern, _t_aend = titel_normieren(intern)     # Georg 18.12.2026: nie „Hüftprothese“, Kombi-Titel mit Seite
+    intern, _f_aend = funktion_zusammen(intern)   # Nachtrag 1: Funktionsaufnahmen = Titel-Zusatz der Wirbelsäule
     hinweise += [h for h in seite_fehlt(intern) if h not in hinweise]
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
     text_b = ergebnis_b(intern)

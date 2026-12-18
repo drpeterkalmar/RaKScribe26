@@ -3932,6 +3932,26 @@
      "run: python tests/offline/test_titel_seite_kombi.py"
     ]
    }
+  },
+  {
+   "id": "georg-funktion-titel",
+   "titel": "Gerüst/Nur Befund: „Funktionsaufnahmen“ (auch „mit Funktionsaufnahmen“, „Funktion“, „Flexion/Extension“, „Inklination/Reklination“, STT „Afinktionsaufnahmen“) ist Titel-Zusatz, kein Befundsatz: „Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen“ (gleich HWS/BWS); ebenso automatisch aus der CAS-Leistung (Wirbelsäule + Funktion = EIN Abschnitt, EIN Ergebnis); Wirbelsäule nicht eindeutig → rote Prüfzeile. Test test_titel_seite_kombi",
+   "quelle": "Georg Riegler 18.12.2026 12:05 (RH63, LWS mit Funktionsaufnahmen, rg Nur Befund): „Ich sag Funktionsaufnahmen und du schreibst es oben bei der LWS hin.“ – Nachtrag 1 zu kaiscribe-titel-seite-becken-hueft-kombi-n1",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "FUNKTION_ZUSATZ = \" mit Funktionsaufnahmen\"",
+     "intern, _f_aend = funktion_zusammen(intern)",
+     "def titel_funktion(intern, region=\"\"):"
+    ],
+    "source_code/nur_befund.py": [
+     "neu, t_f = ng.titel_funktion(neu, a)"
+    ],
+    "nur_befund_regeln.json": [
+     "\"funktion\": "
+    ]
+   }
   }
  ]
 }

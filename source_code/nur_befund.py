@@ -149,7 +149,7 @@ def befehl(satz) -> Optional[Befehl]:
     m_ = regeln()["befehle"]
     for art in ("notiz", "streiche_letzten", "streiche_wort", "rueckgaengig", "seite_wechseln", "seite",
                 "zur_korrektur", "direkt_vidieren", "fertig", "senf_nr", "senf_alle", "senf_falsch", "satz_falsch",
-                "unveraendert",
+                "unveraendert", "funktion",
                 "korrigiere", "ersetze", "statt"):
         if art not in m_:
             continue
@@ -182,6 +182,8 @@ def befehl(satz) -> Optional[Befehl]:
             return Befehl("streiche_wort", wort=w)
         if art == "seite":
             return Befehl("seite", seite=g["seite"].lower())
+        if art == "funktion":                             # Nachtrag 1 (Georg 18.12.2026): Titel-Zusatz, kein Befundsatz
+            return Befehl("funktion", wort=(g.get("region") or g.get("region2") or "").lower())
         if art in ("korrigiere", "ersetze"):
             return Befehl("ersetzen", alt=g["alt"].strip(), neu=g["neu"].strip())
         if art == "statt":
@@ -1297,6 +1299,10 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                 ops.append(("seite", ziel, None, None, ordnung))
                 rueck.append(lambda: ops.pop())
                 st.meldungen.append(f"✓ Seite {ziel or 'gewechselt'} – überall angepasst")
+            elif b.art == "funktion":                    # Nachtrag 1 (Georg 18.12.2026, RH63): „Funktionsaufnahmen“
+                ops.append(("funktion", b.wort, None, None, ordnung))
+                rueck.append(lambda: ops.pop())
+                st.meldungen.append("✓ Funktionsaufnahmen – im Titel ergänzt")
             elif b.art in ("zur_korrektur", "direkt_vidieren"):
                 alt_ziel = st.ziel
                 st.ziel = ZIEL_SCHREIBRAUM if b.art == "zur_korrektur" else ZIEL_VIDIERLISTE
@@ -1625,6 +1631,10 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
             neu = _satz_streichen(neu, a)
         elif art == "seite":
             neu = seite_setzen(neu, a)
+        elif art == "funktion":
+            neu, t_f = ng.titel_funktion(neu, a)
+            if not t_f:
+                vb_info["pruef"].append("Funktionsaufnahmen: Wirbelsäule nicht eindeutig – Titel bitte prüfen")
         elif art == "unveraendert":
             ctx = vb_ctx or {}
             neu, inf = unveraendert_anwenden(neu, ctx.get("vb"), a, [_mit_punkt(s) for s in D], ibl_saetze, templates,

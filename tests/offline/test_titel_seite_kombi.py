@@ -207,5 +207,44 @@ import befund_regeln as br  # noqa: E402
 check("klassischer Weg: KOMBI_TITEL unverändert (Regel georg-becken-huefte-kombi)",
       br.KOMBI_TITEL == "## Becken sowie Hüftgelenk in 2 Ebenen {seite}")
 
+# ── Nachtrag 1 (Georg 18.12.2026 12:05, RH63): „Funktionsaufnahmen“ = Titel-Zusatz der Wirbelsäule, kein Befundsatz ──
+LWS = L("lws", "LWS 2 Ebenen", "lendenwirbelsäule_in_2_ebenen")
+LWSMF = L("lwsmf", "LWS mit Funktionsaufnahmen", "lendenwirbelsäule_in_2_ebenen")
+HWS = L("hws", "HWS 2 Ebenen", "halswirbelsäule_in_2_ebenen")
+HWSF = L("hwsf", "HWS Funktionsaufnahmen", "funktionsaufnahmen_der_halswirbelsäule", None, 2)
+BWS = L("bws", "BWS 2 Ebenen", "brustwirbelsäule_in_2_ebenen")
+for name, leist, soll in (("CAS LWS mit Funktion (eine Leistung)", [LWSMF], ["Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen"]),
+                          ("CAS HWS + HWS-Funktion (zwei Leistungen)", [HWS, HWSF],
+                           ["Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen"])):
+    for art, g in zip(("ohne Kontext", "mit Kontext"), gerueste(leist)):
+        check(f"{name} ({art}): EIN Abschnitt „{soll[0]}“", titel(g.text) == soll and g.text.count("## Ergebnis") == 1, g.text)
+        check(f"{name} ({art}): Befund mit Funktions-Normaltext (Beugeaufnahmen)", "Beugeaufnahmen" in befund(g.text),
+              befund(g.text))
+        check(f"{name} ({art}): Ergebnis ohne Doppel", ergebnis(g.text).count("Regelrechte Darstellung") == 1, ergebnis(g.text))
+for ws, leist, soll in (("LWS", [LWS], "Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen"),
+                        ("HWS", [HWS], "Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen"),
+                        ("BWS", [BWS], "Brustwirbelsäule in 2 Ebenen mit Funktionsaufnahmen")):
+    g = ng.geruest(leist, T, kontext(leist))
+    for diktat in ("Funktionsaufnahmen.", "Mit Funktionsaufnahmen.", "Funktion.", "Flexion/Extension.",
+                   "Inklination und Reklination.", "Afinktionsaufnahmen.", f"{ws} mit Funktionsaufnahmen.",
+                   "Osteochondrose L4/5. Funktionsaufnahmen."):
+        st = nb_stand(g, leist, diktat)
+        check(f"{ws} + „{diktat}“ → Titel „{soll}“", titel(st.text) == [soll], titel(st.text))
+        rest = st.text.split("\n", 1)[1]
+        check(f"{ws} + „{diktat}“ → kein Satz „Funktion…“ im Befund/Ergebnis",
+              not re.search(r"(?i)(?<![a-zäöü])(?:a?f[iu]nktion|flexion/|inklination und)", rest), rest)
+st = nb_stand(ng.geruest([LWS, HWS], T), [LWS, HWS], "LWS mit Funktionsaufnahmen.")
+check("LWS + HWS, „LWS mit Funktionsaufnahmen“ → nur die LWS bekommt den Zusatz",
+      titel(st.text) == ["Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen", "Halswirbelsäule in 2 Ebenen"], titel(st.text))
+st = nb_stand(ng.geruest([LWS, HWS], T), [LWS, HWS], "Funktionsaufnahmen.")
+check("LWS + HWS, „Funktionsaufnahmen“ ohne Region → kein Titel geraten, rote Prüfzeile",
+      titel(st.text) == ["Lendenwirbelsäule in 2 Ebenen", "Halswirbelsäule in 2 Ebenen"]
+      and "nicht eindeutig" in st.text, st.text)
+for satz in ("Dysfunktion des ISG.", "Funktionsaufnahmen zeigen keine Instabilität."):
+    check(f"„{satz}“ ist ein Befundsatz, kein Befehl", nb.befehl(satz) is None or nb.befehl(satz).art != "funktion")
+check("kp Kompakt LWS mit Funktion: Titel unverändert",
+      titel(kp.vorschlag([LWSMF], T, senf=None, ctx=kontext([LWSMF], kuerzel="kp")).text)
+      == ["Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen"])
+
 print(f"\nFEHLER: {fails}")
 sys.exit(1 if fails else 0)

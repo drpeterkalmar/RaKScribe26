@@ -776,7 +776,8 @@
    "id": "HWS-FUNKTION",
    "herkunft": "3.35.8 Funktionsaufnahmen (Georg 04.12.)",
    "regeln": [
-    "lernen-w47-hws-titel"
+    "lernen-w47-hws-titel",
+    "georg-funktion-titel"
    ],
    "leistungen": [
     {
@@ -801,7 +802,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Funktionsaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\n\n## Ergebnis\n1. Regelrechte Darstellung der HWS.\n2. Regelrechte Darstellung der HWS. Kein Hinweis auf eine segmentale Instabilität."
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\n\n## Ergebnis\nRegelrechte Darstellung der HWS. Kein Hinweis auf eine segmentale Instabilität."
   },
   {
    "id": "HWS-DIKTAT-KURZ",
@@ -2830,7 +2831,8 @@
    "id": "STB-RO-BECKENUEBERSICHT_MIT_BEIDSEITIGER_HUEFTP",
    "herkunft": "Georg Rücklauf Standardbefunde Röntgen 15.12.2026 (Röntgen Z55 (Beckenübersicht mit beidseitiger Hüftprothese))",
    "regeln": [
-    "georg-standardbefunde-roentgen-1512"
+    "georg-standardbefunde-roentgen-1512",
+    "georg-titel-seite-becken-hueft-kombi"
    ],
    "leistungen": [
     {
@@ -2845,7 +2847,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Becken a.-p. (im Stand) mit beidseitiger Hüftprothese beidseits\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach beidseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen beidseits in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Beidseits ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP bds."
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach beidseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen beidseits in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Beidseits ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP bds."
   },
   {
    "id": "STB-RO-KONTURAUFNAHMEN_DES_FEMURKOPFES",
@@ -7334,6 +7336,94 @@
    "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\nHüft-TEP (prothetisch versorgt): Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Regelrechte knöcherne Integration. Ungehinderte Abduktion.\nWeichteile: Keine pathologischen Verkalkungen.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
    "nicht_hinweise": [
     "Seite weder"
+   ],
+   "soll_ziel": null
+  },
+  {
+   "id": "FK-LWS-CAS-FUNKTION-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 12:05 (RH63, Nachtrag 1 kaiscribe-titel-seite-becken-hueft-kombi-n1)",
+   "regeln": [
+    "georg-funktion-titel"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionsaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\n\n## Ergebnis\nRegelrechte Darstellung der LWS. Kein Hinweis auf eine segmentale Instabilität.",
+   "nicht_hinweise": [
+    "nicht eindeutig"
+   ]
+  },
+  {
+   "id": "FK-LWS-DIKTAT-FUNKTION",
+   "herkunft": "Georg 18.12.2026 12:05 (RH63, Nachtrag 1 kaiscribe-titel-seite-becken-hueft-kombi-n1)",
+   "regeln": [
+    "georg-funktion-titel"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Funktionsaufnahmen."
+    }
+   ],
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "nicht_hinweise": [
+    "nicht eindeutig"
+   ],
+   "soll_ziel": null
+  },
+  {
+   "id": "FK-HWS-DIKTAT-MIT-FUNKTION",
+   "herkunft": "Georg 18.12.2026 12:05 (RH63, Nachtrag 1 kaiscribe-titel-seite-becken-hueft-kombi-n1)",
+   "regeln": [
+    "georg-funktion-titel"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mit Funktionsaufnahmen."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.",
+   "nicht_hinweise": [
+    "nicht eindeutig"
    ],
    "soll_ziel": null
   }

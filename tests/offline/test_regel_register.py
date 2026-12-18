@@ -61,7 +61,7 @@ PFLICHT = SKILL + ["kl-0", "kl-1", "kl-2", "kl-3", "kl-4", "kl-wann", "kl-rh38",
                    # auch nie wieder raus!!!“)
                    "diagnose-beschreibt", "faehigkeiten-paritaet",
                    # kaiscribe-titel-seite-becken-hueft-kombi-n1 (Georg 18.12.2026, stehende Regeln)
-                   "georg-titel-seite-becken-hueft-kombi"]
+                   "georg-titel-seite-becken-hueft-kombi", "georg-funktion-titel"]
 
 regeln = REG["regeln"]
 ids = [r["id"] for r in regeln]
