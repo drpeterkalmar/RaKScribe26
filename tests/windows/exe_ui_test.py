@@ -625,6 +625,7 @@ def fall_k(state, work, hwnd=None):
 L_KNIE_N = _l("knie2r", "Kniegelenk re. 2 Ebenen", "Röntgen", "kniegelenk_in_2_ebenen", "rechts")
 TESTDIKTAT_N = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
 SATZ_N = "Mäßige medial betonte Femoropatellararthrose rechts."
+SATZ_N_ERG = SATZ_N.rstrip(".")   # Ergebnis: Diagnose + „(Arthrose Grad … nach Kellgren & Lawrence)“
 
 
 def fall_n(state, work, hwnd=None):
@@ -1592,13 +1593,14 @@ ck("CAS-Auftrag kp → vorbefüllt: Titel, Befund, IB-Lab-Satz wortgleich, Ergeb
    "## Fuß links in 2 Ebenen" in str(gelb.get("result_voll")) and "Calcaneusneigungswinkel links 12,4° (IB Lab FROG)."
    in str(gelb.get("result_voll")) and "## Ergebnis" in str(gelb.get("result_voll")) and gk("gelb", "fehler") == 0,
    str(gelb.get("result_voll"))[:500])
-ck("Kopfzeile RH-Nr. + Untersuchung, Lämpchen gelb (Senf wartet), IB Lab eingebaut",
-   gk("gelb", "kopf", "").startswith("RH 44") and gk("gelb", "lampe") == "gelb" and "Senf … wartet" in gk("gelb", "lampe_text", "")
+# senf-rahmen-ohne-wort-n1 (Peter 17.12.2026): sichtbar „Vorschlag“ statt „Senf“ (Erwartung nachgezogen, tausch-1812-frueh)
+ck("Kopfzeile RH-Nr. + Untersuchung, Lämpchen gelb (Vorschlag wartet), IB Lab eingebaut",
+   gk("gelb", "kopf", "").startswith("RH 44") and gk("gelb", "lampe") == "gelb" and "Vorschlag … wartet" in gk("gelb", "lampe_text", "")
    and "IB Lab ✓ eingebaut" in gk("gelb", "lampe_text", ""), f"{gk('gelb', 'kopf')} / {gk('gelb', 'lampe_text')}")
 # 3.35.0 (kaiscribe-kompakt-handy-n1): Lämpchen-Detail steht in der Statuszeile unten (nicht mehr als Schild über dem Titel)
 ck("Text beim Drüberfahren am Lämpchen sichtbar (Statuszeile unten, im selben Fenster)",
    bool(gk("tipp_gelb", "lampe_text", "")) and gk("tipp_gelb", "status", "") == gk("tipp_gelb", "lampe_text", "")
-   and "Senf" in gk("tipp_gelb", "status", "") and gk("tipp_gelb", "toplevels") == 0,
+   and "Vorschlag" in gk("tipp_gelb", "status", "") and gk("tipp_gelb", "toplevels") == 0,
    f"{gk('tipp_gelb', 'status')} / {gk('tipp_gelb', 'lampe_text')} / {gk('tipp_gelb', 'toplevels')}")
 gruen = KK.get("gruen") or {}
 rv = str(gruen.get("result_voll"))
@@ -1606,7 +1608,7 @@ rv = str(gruen.get("result_voll"))
 ck("Senf kommt (auffällig) → Senf-Titel, Senf-Befund + Nebenbefund als Vorschlag, Abgleich-Prüfzeile, keine „Senf auffällig“-"
    "Zeile, IB-Lab-Satz bleibt, Senf-Zeilen markiert, grün",
    rv.startswith("## Röntgen des linken Fußes in 2 Ebenen") and "Abgeflachtes Längsgewölbe." in rv
-   and "Kleiner plantarer Fersensporn" in rv and "⚠ Prüfen: Senf Pes planus links" in rv
+   and "Kleiner plantarer Fersensporn" in rv and "⚠ Prüfen: Vorschlag Pes planus links" in rv
    and "Senf auffällig – Befund bitte diktieren" not in rv and int(gk("gruen", "senf_markiert", 0) or 0) >= 1
    and "Calcaneusneigungswinkel links 12,4°" in rv and gk("gruen", "lampe") == "gruen", rv[:600] + " / " + str(gk("gruen", "lampe_text")))
 ck("⋯-Menü öffnet als Dropdown im Fenster (kein Zweitfenster)", gk("menue", "toplevels") == 0)
@@ -1659,21 +1661,25 @@ cn("Leiste: ✓ ≡ ⊘ S ⇄ ↶ ⏎ (+ ⋯)", sorted(o.get("leiste") or []) ==
    ["unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "seite_wechseln", "rueckgaengig", "fertig"]),
    str(o.get("leiste")))
 te = tn("eingearbeitet")
-cn("Pause → Testdiktat ohne INS eingearbeitet: wörtlich in Beschreibung UND Ergebnis",
-   SATZ_N in te.split("## Ergebnis")[0] and SATZ_N in te.split("## Ergebnis")[-1] and gn("eingearbeitet", "ereignisse") == 1,
+# kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen Diagnose und du beschreibst“): diktierte Diagnose →
+# Beschreibung im Befund, Diagnose (mit K&L-Grad) im Ergebnis (Erwartung nachgezogen, tausch-1812-frueh)
+cn("Pause → Testdiagnose ohne INS eingearbeitet: Beschreibung im Befund, Diagnose im Ergebnis",
+   "Femoropatellar" in te.split("## Ergebnis")[0] and "Gelenksspaltverschmälerung" in te.split("## Ergebnis")[0]
+   and SATZ_N_ERG in te.split("## Ergebnis")[-1] and gn("eingearbeitet", "ereignisse") == 1,
    te)
 cn("Statuszeile über dem Befund (Pause – alles eingearbeitet)", "Pause" in str(gn("eingearbeitet", "status"))
    or "fertig" in str(gn("eingearbeitet", "status")), str(gn("eingearbeitet", "status")))
 cn("Leiste ⇄: Seite überall links", "Kniegelenk links" in tn("seite") and "Femoropatellararthrose links" in tn("seite"),
    tn("seite")[:300])
 cn("Leiste ↶: wieder rechts", tn("zurueck") == te, tn("zurueck")[:300])
-cn("Leiste ✓: Rest unauffällig, Testdiktat bleibt", SATZ_N in tn("unauffaellig") and gn("unauffaellig", "rot") == 0)
+cn("Leiste ✓: Rest unauffällig, Testdiktat bleibt", SATZ_N_ERG in tn("unauffaellig") and gn("unauffaellig", "rot") == 0)
 a1 = NN.get("antwort1") or {}
 cn("EOL in der Pause → Aufnahme zu, alles eingearbeitet, an CAS (Ziel Vidierliste)", a1.get("status") == "fertig"
-   and a1.get("ziel") == "vidierliste" and SATZ_N in str(NN.get("ergebnis1")), json.dumps(a1, ensure_ascii=False)[:400])
+   and a1.get("ziel") == "vidierliste" and SATZ_N_ERG in str(NN.get("ergebnis1")), json.dumps(a1, ensure_ascii=False)[:400])
 cn("kp → alte Ansicht (Diktat | Befund), keine Nur-Befund-Sitzung", gn("kp", "aktiv") is False
    and gn("kp", "diktat_links_sichtbar") is True, json.dumps(gn("kp"), ensure_ascii=False)[:300])
-cn("rg + Mammo → alte Ansicht (kein Gerüst)", gn("mammo", "aktiv") is False and gn("mammo", "ansicht") is False,
+# §14 (Georg 17.12.2026, Schalter mammo_geruest rg an): rg + Mammo öffnet jetzt im Nur-Befund-Gerüst (Erwartung nachgezogen)
+cn("rg + Mammo → Nur-Befund-Gerüst (§14, mammo_geruest rg)", gn("mammo", "aktiv") is True and gn("mammo", "ansicht") is True,
    json.dumps(gn("mammo"), ensure_ascii=False)[:300])
 cn("Notausgang ⋯ → Alte Ansicht: sofort Diktat | Befund, Befund bleibt, Schalter rg=aus",
    gn("vor_alt", "aktiv") is True and gn("alt", "aktiv") is False and gn("alt", "diktat_links_sichtbar") is True
