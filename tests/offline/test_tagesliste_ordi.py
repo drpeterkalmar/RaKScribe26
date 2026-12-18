@@ -156,6 +156,24 @@ try:
     z = VU.tagesliste_zeilen("\nKaiScribe – Tagesliste\n1. ☐ „a“ → „b“ (1×)\nPY_RC=0\n")
     check("F6 VM-Ausgabe: nur Listenzeilen, rot → None", z == ["KaiScribe – Tagesliste", "1. ☐ „a“ → „b“ (1×)"]
           and VU.tagesliste_zeilen("Traceback\nPY_RC=1") is None and VU.tagesliste_zeilen("PY_RC=0\n") == [], z)
+    # F7 (n3-freigabe 18.12.): leerer Tag am Mac → stdout leer, obwohl hochladen/alskonto drucken (sonst Nachricht ohne Liste)
+    import contextlib as _cl
+    import io as _io
+    _alt = VU.alskonto_py
+
+    def _attrappe(t, q, skript, argumente, frist=None):
+        print("hochladen lauf.ps1 rc=0 C:\\RaK\\einrichtung\\uebung\\lauf.ps1")
+        print("ALSKONTO_RC=0 KONTO=rakauto")
+        return True, "ALSKONTO_RC=0 KONTO=rakauto\nPY_RC=0\n"
+    VU.alskonto_py = _attrappe
+    try:
+        _aus, _err = _io.StringIO(), _io.StringIO()
+        with _cl.redirect_stdout(_aus), _cl.redirect_stderr(_err):
+            _ok = VU.tagesliste(None, None, ["2026-12-18"])
+    finally:
+        VU.alskonto_py = _alt
+    check("F7 leerer Tag: stdout leer (Hilfszeilen nur auf stderr) → keine Nachricht an Georg",
+          _ok and _aus.getvalue() == "" and "hochladen" in _err.getvalue(), repr(_aus.getvalue()))
 except ImportError as e:          # abholer_vm (ris-mods) fehlt in der CI – Quelltext-Prüfung F5 genügt dort
     print(f"ℹ️  F6 übersprungen ({e})")
 

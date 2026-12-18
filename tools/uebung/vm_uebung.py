@@ -40,6 +40,7 @@ r"""Am MAC: KaiScribe-Übungsdienst auf der Automaten-VM einspielen und bedienen
 VM-Zugang wie ris-mods (vmssh.py als rakadmin, Einmal-Aufgabe als rakauto mit Kennwort aus Vaultwarden per stdin).
 Ausgabe: nur Zustände/Zähler – Patientendaten bleiben auf der VM.
 """
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -380,7 +381,7 @@ def tagesliste_zeilen(aus):
     """Ausgabe von tagesliste_vorbefund.py (als rakauto) → nur die Listenzeilen (ohne PY_RC/Hülle); Fehler → None."""
     if 'PY_RC=0' not in aus:
         return None
-    zeilen = [z.rstrip() for z in aus.splitlines() if not z.startswith('PY_RC=')]
+    zeilen = [z.rstrip() for z in aus.splitlines() if not z.startswith(('PY_RC=', 'ALSKONTO_RC='))]
     while zeilen and not zeilen[0].strip():
         zeilen.pop(0)
     while zeilen and not zeilen[-1].strip():
@@ -392,7 +393,9 @@ def tagesliste(t, q, extra):
     if len(extra) > 1 or any(not re.fullmatch(r'\d{4}-\d{2}-\d{2}', x) for x in extra):
         raise SystemExit('UEBUNG_VM FEHLER Argumente')
     datum = extra[0] if extra else dt.date.today().isoformat()
-    ok, aus = alskonto_py(t, q, 'tagesliste_vorbefund.py', [B, '--datum', datum, '--ordi', ORDI_TAGESLISTE, '--still'], 300)
+    # stdout gehört allein der Liste (Cron: leer = keine Nachricht) → Hilfszeilen (hochladen …, ALSKONTO_RC=…) auf stderr
+    with contextlib.redirect_stdout(sys.stderr):
+        ok, aus = alskonto_py(t, q, 'tagesliste_vorbefund.py', [B, '--datum', datum, '--ordi', ORDI_TAGESLISTE, '--still'], 300)
     zeilen = tagesliste_zeilen(aus) if ok else None
     if zeilen is None:
         sys.stderr.write('UEBUNG_VM TAGESLISTE FEHLER\n')
