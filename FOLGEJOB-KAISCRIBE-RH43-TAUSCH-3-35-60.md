@@ -15,9 +15,15 @@ trotzdem auf 3.35.60 tauschen (neuere EXE).
    RH43 nachgestellt: Schulter bds + Knie bds, Diktat aus Soll-Fall `RH43-ERGEBNIS-JE-UNTERSUCHUNG`: je Untersuchung eigenes Ergebnis,
    kein „Schulter beidseits“/„Kniegelenk beidseits“ im Text, AC-Satz bei Schulter, Hinweisleiste je Abschnitt eine Zeile; kp unverändert
    (`RH43-KP-AUS`). Dazu einige rg-Fälle des Tages (Thorax, Knie, Hüfte …): 0 Traceback.
-3. Übung live: `python3 tools/uebung/vm_uebung.py auffrischen` (Heute live = 3.35.60 = Ordi); Browser-Check der Übung am Mac
+3. Übungs-Programm einspielen (Cron-Doktor 18.12. 21:45, Cron dca0d148f07b rot): `prog\befund_kette.py`/`prog\paritaet.py` auf der
+   VM sind noch VOR dd4b77e (Gate-Ausgabe „RH76: Prüfzeilen“ ohne „nur EXE … nur Übung …“) → das nächtliche Gate bleibt rot
+   (20261215 RH76/RH82, Hüft-TEP + HIPPO-Seite, genau Rotbefund 2 aus `docs/einspielen/rh43_einspielen/BERICHT.md`). `auffrischen`
+   lädt `prog` NICHT hoch. Deshalb `python3 tools/uebung/vm_uebung.py einspielen` (Gate mit dem neuen Paket ist Pflicht; rot → kein
+   Einspielen, dann Ursache klären), danach `vm_uebung.py paritaet --tag 20261215` → grün belegen. Unabhängig davon, ob der EXE-Tausch
+   (Schritt 1) schon geklappt hat. Kein Lauf parallel zu einem Cron-`auffrischen` (05:45/20:45, Dauer bis ~45 min).
+4. Übung live: `python3 tools/uebung/vm_uebung.py auffrischen` (Heute live = 3.35.60 = Ordi); Browser-Check der Übung am Mac
    (`e2e_uebung_web.py --soll` gegen die Live-Übung bzw. `--probe`, nur ein Browser, stumm).
-4. Kontrolle am nächsten echten rg-Fall (Log nur lesen, `tools/vm/x_lauf_hetzner.py`).
+5. Kontrolle am nächsten echten rg-Fall (Log nur lesen, `tools/vm/x_lauf_hetzner.py`).
 
 VERBOTEN: CAS ändern, C-MOVE/C-GET/C-STORE, Header, Klicks an Befund-PCs. Keine Patiententexte in Commits/Berichten.
 Antwort (RaK Sonstiges): live ja/nein mit Version; Ergebnis steht jetzt je Untersuchung, kein „bds“ im Text (nur rg).
