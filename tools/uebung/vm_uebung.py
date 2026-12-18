@@ -257,6 +257,13 @@ def versionen_auffrischen(t, q, trocken=False):
             print(f'VERSIONEN {art} {v} freigegeben')
             continue
         alt = (vm_m or {}).get(art)
+        if art == 'live':
+            # Latest (noch) ohne Beleg → neueste freigegebene Version über dem bisherigen live (= was die Ordi hat)
+            ersatz = K.live_ersatz(tags, v, alt, lambda t: FG.ok(t, t)[0])
+            if ersatz:
+                print(f'VERSIONEN live {v} NICHT FREIGEGEBEN ({grund}) → neueste freigegebene {ersatz}')
+                plan = K.versionen_plan(tags, ersatz, main_version)   # morgen (= Latest) wird unten selbst geprüft
+                continue
         print(f'VERSIONEN {art} {v} NICHT FREIGEGEBEN ({grund}) → bleibt {alt or "-"}')
         if art == 'live' and not alt:
             continue                    # erste Einrichtung ohne bisherige Version: nichts anderes da

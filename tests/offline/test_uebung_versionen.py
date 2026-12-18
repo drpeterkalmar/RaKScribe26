@@ -126,6 +126,16 @@ check("Tag-Info: Fälle, je Arzt, je Art, Wochentag, ohne Vorschlag",
       ti == {"faelle": 2, "wochentag": "Fr", "kp": 1, "rg": 1, "roentgen": 1, "sono": 1, "mammo": 0, "dexa": 0,
              "ohne_vorschlag": True}, ti)
 
+# Latest ohne Freigabe → neueste freigegebene Version über dem bisherigen live (kaiscribe-rh43-uebung-3-35-60-mac)
+T2 = ["3.35.55", "3.35.56", "3.35.57", "3.35.59", "3.35.60", "3.35.61"]
+FREI = {"3.35.55", "3.35.56", "3.35.59", "3.35.60"}
+check("Ersatz: 3.35.61 ohne Beleg → 3.35.60", K.live_ersatz(T2, "3.35.61", "3.35.56", FREI.__contains__) == "3.35.60")
+check("Ersatz: überspringt nicht Freigegebenes", K.live_ersatz(T2, "3.35.61", "3.35.56", {"3.35.57"}.__contains__) == "3.35.57")
+check("Ersatz: nie unter/gleich bisherigem live", K.live_ersatz(T2, "3.35.61", "3.35.60", FREI.__contains__) is None)
+check("Ersatz: ohne bisheriges live", K.live_ersatz(T2, "3.35.61", None, FREI.__contains__) == "3.35.60")
+p = K.versionen_plan(T2, "3.35.60", "3.35.61")
+check("Ersatz-Plan: Morgen = Latest, älter ohne live", p["morgen"] == "3.35.61" and "3.35.60" not in p["aelter"], p)
+
 # ── Teil 2: auffrischen.py mit Attrappen-Spiegel ──
 
 

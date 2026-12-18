@@ -452,6 +452,17 @@ def versionen_plan(tags, live, main_version=None, aelter_n=AELTER_ANZAHL, ab=UEB
     return {"live": live, "morgen": morgen, "morgen_quelle": quelle, "aelter": aelter}
 
 
+def live_ersatz(tags, latest, alt, ok_fn):
+    """kaiscribe-rh43-uebung-3-35-60-mac (18.12.2026): Release „Latest“ noch nicht freigegeben → neueste FREIGEGEBENE
+    Version zwischen bisherigem live (alt, exklusiv) und Latest (exklusiv); die Ordi tauscht auch nur Freigegebenes.
+    ok_fn(tag) → bool. Kein Kandidat → None (dann bleibt alt)."""
+    lk = version_schluessel(latest)
+    ak = version_schluessel(alt) if VERSION_RE.match(str(alt or "")) else None
+    kand = sorted({t for t in tags if VERSION_RE.match(str(t)) and version_schluessel(t) < lk
+                   and (ak is None or version_schluessel(t) > ak)}, key=version_schluessel, reverse=True)
+    return next((t for t in kand if ok_fn(t)), None)
+
+
 def manifest_lesen(ordner):
     """<basis>/versionen/versionen.json → dict (nur gültige Einträge) oder None."""
     try:
