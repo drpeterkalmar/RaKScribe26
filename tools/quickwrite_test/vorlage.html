@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Quick-Write-Test (erfundene Sätze)</title>
+<style>
+ body{font:17px/1.45 system-ui,Segoe UI,Arial;margin:0 auto;max-width:900px;padding:18px;color:#222}
+ h1{font-size:22px;margin:0 0 6px} .hint{background:#f3f6fb;border:1px solid #c9d6ea;padding:10px 14px;border-radius:8px}
+ .s{border:1px solid #ddd;border-radius:8px;padding:10px 12px;margin:10px 0} .s.akt{border-color:#2b6cb0;box-shadow:0 0 0 2px #bee3f8}
+ .soll{font-size:19px;font-weight:600;margin:2px 0 6px} textarea{width:100%;font:17px system-ui;min-height:44px;box-sizing:border-box}
+ .st{font-size:13px;color:#666} .ok{color:#276749} .rec{color:#c53030;font-weight:600}
+ button{font-size:16px;padding:7px 14px;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer}
+ #start{background:#2b6cb0;color:#fff;border-color:#2b6cb0} #fertig{background:#276749;color:#fff;border-color:#276749}
+</style></head><body>
+<h1>Quick-Write-Test – 20 erfundene Befundsätze</h1>
+<div class="hint">
+<b>Vorher in Claude Desktop:</b> Einstellungen › Desktop-App › Quick write: „Dictate anywhere“ <b>an</b>, „Clean up dictation“ <b>aus</b>.<br>
+<b>Ablauf:</b> 1. „Start“ drücken und das Mikrofon erlauben. 2. Das erste Feld ist schon angeklickt: <b>rechte Strg-Taste</b>
+(Mac: rechte Cmd-Taste) halten, den fett gedruckten Satz so sprechen wie beim normalen Diktat, loslassen.
+3. Sobald der Text im Feld steht, springt die Seite selbst zum nächsten Satz. 4. Am Ende „Fertig – Datei speichern“ und die
+Datei an Hermes schicken.<br>
+Versprecher? Auf „Neu“ beim Satz drücken und nochmal. Die Seite nicht neu laden, sonst ist alles weg.
+</div>
+<p><button id="start">Start (Mikrofon erlauben)</button> <span id="mic" class="st"></span></p>
+<div id="liste"></div>
+<p><button id="fertig">Fertig – Datei speichern</button> <span id="sum" class="st"></span></p>
+<script>
+const SAETZE = __SAETZE__;
+const daten = SAETZE.map((s, i) => ({nr: i + 1, soll: s, quickwrite: "", audio: null, mime: "", dauer_ms: 0, versuche: 0}));
+let stream = null, rec = null, recNr = -1, stopTimer = null;
+const $ = (q) => document.querySelector(q);
+
+function baue() {
+  const L = $("#liste");
+  daten.forEach((d, i) => {
+    const el = document.createElement("div"); el.className = "s"; el.id = "s" + i;
+    el.innerHTML = `<div class="st">Satz ${d.nr} von ${daten.length}</div><div class="soll"></div>
+      <textarea id="t${i}" placeholder="Hier landet der Quick-Write-Text"></textarea>
+      <div><span class="st" id="st${i}">–</span> <button data-i="${i}" class="neu">Neu</button></div>`;
+    el.querySelector(".soll").textContent = d.soll;
+    L.appendChild(el);
+    const ta = el.querySelector("textarea");
+    ta.addEventListener("focus", () => starte(i));
+    ta.addEventListener("click", () => starte(i));
+    ta.addEventListener("input", () => { d.quickwrite = ta.value; if (recNr === i) planeStopp(i); zaehle(); });
+  });
+  document.querySelectorAll(".neu").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.i; daten[i].quickwrite = ""; daten[i].audio = null; $("#t" + i).value = "";
+    stoppe(false); $("#t" + i).focus(); starte(i);
+  }));
+}
+
+function status(i, txt, cls) { const s = $("#st" + i); s.textContent = txt; s.className = "st " + (cls || ""); }
+
+function starte(i) {
+  if (!stream) { status(i, "Erst oben „Start“ drücken.", "rec"); return; }
+  if (recNr === i && rec && rec.state === "recording") return;
+  if (daten[i].audio && daten[i].quickwrite) return;          // schon erledigt (Neu drücken zum Wiederholen)
+  stoppe(true);
+  document.querySelectorAll(".s").forEach(e => e.classList.remove("akt")); $("#s" + i).classList.add("akt");
+  const r = new MediaRecorder(stream), stueck = [], beginn = performance.now();
+  r._behalten = true;
+  r.ondataavailable = (e) => { if (e.data.size) stueck.push(e.data); };
+  r.onstop = () => sichere(i, r, stueck, beginn);
+  rec = r; recNr = i;
+  r.start(250);
+  status(i, "● Aufnahme läuft – Taste halten, sprechen, loslassen", "rec");
+}
+
+function planeStopp(i) {             // Quick Write tippt erst nach dem Loslassen → kurz nach dem letzten Zeichen stoppen
+  clearTimeout(stopTimer);
+  stopTimer = setTimeout(() => { if (recNr === i) stoppe(true); }, 1200);
+}
+
+function stoppe(behalten) {
+  clearTimeout(stopTimer);
+  if (rec && rec.state === "recording") { rec._behalten = behalten; rec.stop(); }
+  recNr = -1;
+}
+
+async function sichere(i, r, stueck, beginn) {
+  if (!r._behalten) return;
+  const d = daten[i];
+  const blob = new Blob(stueck, {type: r.mimeType});
+  d.dauer_ms = Math.round(performance.now() - beginn); d.mime = r.mimeType; d.versuche += 1;
+  d.audio = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(",")[1]); fr.readAsDataURL(blob); });
+  d.quickwrite = $("#t" + i).value;
+  status(i, d.quickwrite ? `✓ gespeichert (${(d.dauer_ms / 1000).toFixed(1)} s Ton)` : "Ton gespeichert, aber kein Text – „Neu“ drücken", d.quickwrite ? "ok" : "rec");
+  zaehle();
+  if (d.quickwrite) {
+    const n = daten.findIndex((x, k) => k > i && !(x.audio && x.quickwrite));
+    if (n >= 0) setTimeout(() => { $("#t" + n).focus(); starte(n); $("#s" + n).scrollIntoView({block: "center", behavior: "smooth"}); }, 600);
+  }
+}
+
+function zaehle() { const n = daten.filter(d => d.audio && d.quickwrite).length; $("#sum").textContent = `${n} von ${daten.length} erledigt`; }
+
+$("#start").addEventListener("click", async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+    const tr = stream.getAudioTracks()[0];
+    $("#mic").textContent = "Mikrofon: " + (tr && tr.label || "ok"); $("#mic").className = "st ok";
+    $("#t0").focus(); starte(0);
+  } catch (e) { $("#mic").textContent = "Mikrofon nicht erlaubt: " + e.message; $("#mic").className = "st rec"; }
+});
+
+$("#fertig").addEventListener("click", () => {
+  stoppe(true);
+  setTimeout(() => {
+    daten.forEach((d, i) => d.quickwrite = $("#t" + i).value);
+    const out = {art: "quickwrite-test", version: 1, zeit: new Date().toISOString(), browser: navigator.userAgent,
+                 mikrofon: stream ? (stream.getAudioTracks()[0] || {}).label : "", saetze: daten};
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], {type: "application/json"}));
+    a.download = "quickwrite_test_" + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "") + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+  }, 500);
+});
+
+baue(); zaehle();
+</script>
+</body></html>
