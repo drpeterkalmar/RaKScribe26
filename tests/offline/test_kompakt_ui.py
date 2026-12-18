@@ -9,7 +9,8 @@ Echter CAS-Weg über die Datei-Schnittstelle der Brücke (Auftrag, Leistungen, I
    selbst eine Prüfzeile.
 5. Peter hat editiert → neuer Senf nur als „⚠ Prüfen: Senf …“-Zeilen, sein Text bleibt, nie doppelt.
 6. Keine messagebox im Kompaktmodus (Dialog-Weiche → Ja/Nein-Leiste im Fenster), kein Senf-Feld/Band.
-7. Diktat ohne Cursor im Vorschlag → Ergänzung, danach „Neu strukturieren“ (Schalter an).
+7. kaiscribe-kp-evolution-kompakt-n1: Diktat ohne Cursor → gemeinsame Kette (wie Nur Befund, ohne INS, ohne KI-Umbau),
+   Peters Text bleibt; Rückweg Schalter kompakt_kette leer → Ergänzung, danach „Neu strukturieren“ (wie bis 3.35.60).
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_kompakt_ui.py"""
 import json
 import os
@@ -256,18 +257,54 @@ app._kp_senf_neu()
 check("nie doppelt (gleicher Senf noch einmal)", app.result_text.text.count("⚠") == n5)
 check("Meldung in der Fußleiste: Senf nachgekommen", "Vorschlag nachgekommen" in app._kp_status_text(), app._kp_status_text())
 
-# ───────────────────────────── 7. Diktat ohne Cursor → Ergänzung + Neu strukturieren ─────────────────────────────
+# ───────────── 7. Diktat ohne Cursor → gemeinsame Kette (kaiscribe-kp-evolution-kompakt-n1, Peter 18.12.2026) ─────────────
 UMBAU = []
 app.befund_umbauen = lambda: UMBAU.append(app.result_text.text)
+check("7: kp-Kompakt-Fall hat die Sitzung der gemeinsamen Kette (Nur-Befund-Ansicht bleibt aus)",
+      app._nb is not None and app._kp_kette_aktiv() and app._nb_aktiv() and not getattr(app, "_nb_ansicht", False),
+      (app._nb, getattr(app, "_kp_kette", None)))
+n_mod = len(MODELL)
+app.toggle_recording()
+S.pump(app, lambda: app._aufnahme is not None and len(app._aufnahme.puffer) >= 15)
+check("7: Aufnahme = Einarbeiten je Abschnitt (Einbau nur_befund, kein Cursor-Ziel)", app._einbau == mod.NB_EINBAU
+      and app._nb_lauf and app._einfuegen_ziel is None, (app._einbau, app._einfuegen_ziel))
+app.toggle_recording()
+bis_ruhe(app)
+t7 = app.result_text.text
+check("7: Diktat ohne Cursor über die Kette: Satz im Fuß-Befund, Peters Zeilen + Prüfzeilen bleiben, kein KI-Umbau, "
+      "kein Modell (keine Call-0-Korrektur)",
+      "Weichteilschwellung am Vorfuß" in t7.split("## Ergebnis")[0]
+      and all(z in t7 for z in peter.split("\n") if z.strip() and not z.startswith("## Ergebnis"))
+      and t7.count("⚠") >= n5 and UMBAU == [] and len(MODELL) == n_mod, (t7[-500:], UMBAU, MODELL[n_mod:]))
+check("7: Kompakt-Feld: eine Leerzeile zwischen den Abschnitten, Ergebnis nummeriert wie immer", "\n\n\n" not in t7, t7)
+r = app._rueckgaengig()
+check("7: Strg+Z = „Rückgängig“ wie gesprochen (Satz wieder weg)", r == "break"
+      and "Zusätzlich Weichteilschwellung" not in app.result_text.text, app.result_text.text[-300:])
+app.cas_abbrechen()
+takt(app, 0.3)
+check("7: Fall zu → Sitzung weg", app._nb is None and not app._nb_aktiv())
+
+# ───────────── 7b. Rückweg ohne neue Version: kompakt_kette leer → Ergänzung + „Neu strukturieren“ (wie bis 3.35.60) ─────────────
+_kk = mod._nbf.regeln().get("kompakt_kette")
+mod._nbf.regeln()["kompakt_kette"] = {"kuerzel": []}
+auftrag("20261205047", "k7")
+leistungen("k7", "20261205047", [FUSS2])
+app._cas_einmal()
+takt(app, 0.5)
+app._cas_einmal()
+takt(app, 0.5)
+check("7b: Schalter leer → keine Kette (alter Kompakt-Weg)", app._nb is None and not app._kp_kette_aktiv())
+vor7b = app.result_text.text
 app.toggle_recording()
 S.pump(app, lambda: app._aufnahme is not None and len(app._aufnahme.puffer) >= 15)
 app.toggle_recording()
 bis_ruhe(app)
 S.pump(app, lambda: bool(UMBAU), 3)
-check("Diktat ohne Cursor: Ergänzung im passenden Abschnitt (Text bleibt), danach „Neu strukturieren“",
+check("7b: Diktat ohne Cursor: Ergänzung im passenden Abschnitt (Text bleibt), danach „Neu strukturieren“",
       "Zusätzlich Weichteilschwellung am Vorfuß." in app.result_text.text
-      and all(z in app.result_text.text for z in peter.split("\n") if z.strip()) and len(UMBAU) == 1,
+      and all(z in app.result_text.text for z in vor7b.split("\n") if z.strip()) and len(UMBAU) == 1,
       (app.result_text.text[-400:], UMBAU))
+mod._nbf.regeln()["kompakt_kette"] = _kk
 app.cas_abbrechen()
 takt(app, 0.3)
 

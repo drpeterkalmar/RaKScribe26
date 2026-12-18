@@ -2839,6 +2839,8 @@ class RaKScribeApp(ctk.CTk):
         # Start noch nicht übergebenen Text verwerfen → erst fragen; der Stand wird gemerkt (Rückgängig-Knopf).
         # Merge 3.20.0: steht rechts ein Befund, ergänzt das Diktat ihn seit 3.19.16 (nichts geht verloren) → keine Frage
         nb_start = aktion == "start" and self._nb_aktiv() and not self._maske_aktiv()   # kaiscribe-nur-befund-exe-n1
+        if nb_start and self._kp_kette_aktiv() and self._kp_kette_cursor():
+            nb_start = False      # kp-evolution-kompakt-n1: Cursor ohne Markierung → wörtlich an der Stelle wie bisher
         if aktion == "start" and not nb_start and not basis and not self._maske_aktiv() and self._start_verwirft_text() \
                 and self._einfuege_ziel_ermitteln() is None:
             if not messagebox.askyesno("Aufnahme starten",
@@ -5298,8 +5300,14 @@ class RaKScribeApp(ctk.CTk):
         return getattr(self, name, None)
 
     def _nb_aktiv(self):
-        """Nur-Befund-Sitzung offen UND Ansicht an (sonst alles wie bisher)."""
-        return getattr(self, "_nb", None) is not None and getattr(self, "_nb_ansicht", False)
+        """Nur-Befund-Sitzung offen UND Ansicht an (sonst alles wie bisher). kaiscribe-kp-evolution-kompakt-n1: auch die
+        Kompakt-Ansicht mit gemeinsamer Kette (kp) – dieselbe Sitzung/Rechnung, Kompakt-Oberfläche."""
+        return getattr(self, "_nb", None) is not None and (getattr(self, "_nb_ansicht", False) or self._kp_kette_aktiv())
+
+    def _kp_kette_aktiv(self):
+        """kaiscribe-kp-evolution-kompakt-n1: Kompakt-Ansicht rechnet Diktate über die gemeinsame Kette (Sitzung offen)."""
+        return bool(getattr(self, "_kompakt", False) and getattr(self, "_kp_kette", False)
+                    and getattr(self, "_nb", None) is not None)
 
     def _nb_schalter_pfad(self):
         if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NUR_BEFUND_DATEI"):
@@ -5642,7 +5650,10 @@ class RaKScribeApp(ctk.CTk):
         """Stand ins Befundfeld (Ergebnis wie immer lückenlos nummeriert), Marken, Hinweise, Ziel/Fertig/Meldung."""
         s = self._nb
         anzeige = st.text
+        kompakt = self._kp_kette_aktiv()
         try:
+            if kompakt:       # kp-evolution-kompakt-n1: Kompakt-Feld (nummeriert, eine Leerzeile zwischen Untersuchungen)
+                anzeige = _kp.kette_anzeige(anzeige)
             edits = br.nummern_edits(anzeige, None)
             if edits:
                 anzeige = br.edits_anwenden(anzeige, edits)
@@ -5660,6 +5671,8 @@ class RaKScribeApp(ctk.CTk):
         if s is not None:
             s.letzter = anzeige
         self._nb_marken(st, anzeige)
+        if kompakt:
+            self._kp_senf_markieren()     # unverändert übernommene Vorschlag-Zeilen behalten ihre Farbe
         if vorschau:
             return
         self._befund_wartet, self._gesendet = True, False
@@ -5818,6 +5831,8 @@ class RaKScribeApp(ctk.CTk):
         druck = False
         if text and s is not None:
             rest, alt = _nbs.alte_ansicht_heraus(text)
+            if alt and self._kp_kette_aktiv():   # kp-evolution-kompakt-n1: Kompakt kennt keine „alte Ansicht“ (⋯ → Vollansicht)
+                rest, alt = text, False
             if self._druck_an():
                 rest, druck = _nbs.vorschau_heraus(rest)
             if rest.strip():
@@ -6707,6 +6722,8 @@ class RaKScribeApp(ctk.CTk):
                 self._kp_vorschlag_pruefen("Ansicht")
             self._kp_lampe_aktualisieren()
         elif getattr(self, "_cas", None) is not None:
+            if getattr(self, "_kp_kette", False) and not getattr(self, "_nb_ansicht", False):
+                self._nb, self._nb_warten, self._kp_kette = None, [], False   # kp-evolution: Vollansicht = alter Weg
             self._cas_band_zeigen()
             self._ibl_band_zeigen()
             v = getattr(self, "_senf", None)
@@ -6825,8 +6842,9 @@ class RaKScribeApp(ctk.CTk):
         m.add_command(label="Vollansicht", command=lambda: self._kp_wahl(_kp.VOLL))
         m.add_checkbutton(label="Immer im Vordergrund", variable=self._kp_vordergrund_var,
                           command=self._kp_vordergrund_umschalten)
-        m.add_checkbutton(label="Nach Diktat neu strukturieren", variable=self._kp_umbau_var,
-                          command=self._kp_umbau_umschalten)
+        if not self._kp_kette_aktiv():   # kp-evolution-kompakt-n1: mit gemeinsamer Kette ohne KI-Umbau
+            m.add_checkbutton(label="Nach Diktat neu strukturieren", variable=self._kp_umbau_var,
+                              command=self._kp_umbau_umschalten)
         m.add_separator()
         m.add_command(label="Befund kopieren", command=self.befund_kopieren_knopf)
         m.add_command(label="Feld leeren", command=self.befund_leeren)   # kompakt-handy-n1: deutsch statt „Clear all“
@@ -7174,6 +7192,7 @@ class RaKScribeApp(ctk.CTk):
                 except Exception:
                     pass
         self._kp_vorschlag_text = v.text
+        self._kp_kette_start(a, v.text)       # kaiscribe-kp-evolution-kompakt-n1: gemeinsame Kette ab dem Vorschlag
         self._stand_ks, self._transkript_ks, self._fehl_stand = v.text, "", None
         if getattr(self, "_stand_erst", None) is None or getattr(self, "_kp_erst_vorschlag", False) \
                 or getattr(self, "_stand_erst_geruest", False):
@@ -7199,6 +7218,47 @@ class RaKScribeApp(ctk.CTk):
             + f": {len(v.text.splitlines())} Zeilen – {self._kp_herkunft_text}")
         self._kp_lampe_aktualisieren()
         return True
+
+    # ── kaiscribe-kp-evolution-kompakt-n1 (Peter 18.12.2026 „kp bitte auch an der kaiscribe evolution teilhaben lassen
+    # und damit den kompaktmodus verbessern“): Kompakt bleibt Peters Oberfläche, jedes Diktat rechnet dieselbe Kette wie
+    # Nur Befund (nb_sitzung.Sitzung, Grundlage = Vorschlag). Schalter nur_befund_regeln.json → kompakt_kette (kp).
+    def _kp_kette_start(self, a, text):
+        """Vorschlag steht (neu) im Feld → Sitzung der gemeinsamen Kette dafür (bzw. keine, wenn das Kürzel sie nicht hat)."""
+        kz = str(getattr(a, "benutzer", "") or "").strip().lower()
+        self._kp_kette = False
+        cas = self._cas_hinweis_fuer_lauf()
+        if not getattr(self, "_kompakt", False) or not text.strip() or not _kp.kette_an(kz) \
+                or not _kp.kette_fall(cas, RADIOLOGY_TEMPLATES):      # Mammo/DEXA: Kompakt-Weg wie bisher
+            if getattr(self, "_kompakt", False) and not getattr(self, "_nb_ansicht", False):
+                self._nb = None
+            return False
+        try:
+            s = _kp.kette_sitzung(text, RADIOLOGY_TEMPLATES, cas, senf=self._nb_senf(),
+                                  vorbefund=a.vorbefund() if hasattr(a, "vorbefund") else None,
+                                  leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr,
+                                  ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
+                                        else _nbf.ZIEL_VIDIERLISTE))
+        except Exception:
+            log_exception("[KOMPAKT] gemeinsame Kette nicht gestartet – Diktat wie bisher (Ergänzung)")
+            self._nb = None
+            return False
+        neu = getattr(self, "_nb", None) is None or str(getattr(self._nb, "nr", "")) != str(a.nr)
+        self._nb, self._nb_warten, self._kp_kette = s, [], True
+        if neu:
+            log(f"[KOMPAKT] {a.nr} ({kz}): gemeinsame Kette an – Diktat wird wie Nur Befund eingearbeitet "
+                f"(Vorschlag {len(text)} Zeichen, Vorbefund {'ja' if s.vorbefund else 'nein'})")
+        return True
+
+    def _kp_kette_cursor(self):
+        """Kompakt-Kette: steht der Cursor (ohne Markierung) bewusst im Befund? → dann wie bisher wörtlich an der Stelle
+        (Peter platziert selbst); Markierung → überdiktieren über die Kette; sonst Abschnitt über die Kette."""
+        try:
+            if self._markierung() is not None:
+                return False
+            z = self._einfuege_ziel_ermitteln()
+            return z is not None and not getattr(self, "_ziel_text", "")
+        except Exception:
+            return False
 
     def _kp_vorschlag_bauen(self, a):
         bausteine = self._ibl_bausteine() if self._ibl_an() else []

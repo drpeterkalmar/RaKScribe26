@@ -392,6 +392,24 @@ class _Glied:
     ergebnis: bool
     ordnung: tuple            # (Ereignis, Satz) des diktierten Ursprungs; (-1, -1) = eingesetzt (Normaltext/IB Lab)
     abschnitt: int
+    seite: str = ""           # kp-evolution-kompakt-n1: „rechts“/„links“ (genau eine Seite im Satz), sonst ""
+
+
+def _satz_seite(satz):
+    """kaiscribe-kp-evolution-kompakt-n1 (KOALA bds., KL 2 rechts / KL 3 links): Seite eines Satzes – nur wenn genau EINE
+    Seite genannt ist („Links mäßiggradige …“, „… Gonarthrose rechts …“), sonst ""."""
+    s = {("rechts" if m.group(0).lower().startswith("re") else "links") for m in _SEITE_WORT.finditer(satz or "")}
+    return next(iter(s)) if len(s) == 1 else ""
+
+
+def _nach_seite(glieder):
+    """Glieder einer Familie → Gruppen, die gekoppelt werden. Nennen die Sätze verschiedene Seiten (bds.-Abschnitt mit
+    Grad je Seite), wird je Seite für sich gekoppelt und Sätze ohne Seite bleiben unangetastet – nie ein Grad über die
+    Seiten hinweg angleichen. Sonst wie bisher eine Gruppe."""
+    seiten = {g.seite for g in glieder if g.seite}
+    if len(seiten) < 2:
+        return [glieder]
+    return [[g for g in glieder if g.seite == s] for s in sorted(seiten)]
 
 
 def koppeln(intern, herkunft):
@@ -426,27 +444,10 @@ def koppeln(intern, herkunft):
                         continue
                     h = herkunft(satz)
                     for ga, ge, stufe in gr[:1]:
-                        glieder.append(_Glied(zi, a + ga, a + ge, stufe, sek == "e", tuple(h) if h else (-1, -1), ti))
-            if len({g.stufe for g in glieder}) < 2:
-                continue
-            sieger = max(glieder, key=lambda g: (g.ordnung, g.ergebnis))
-            gegen = [g for g in glieder if g.stufe != sieger.stufe and g.ordnung[0] == sieger.ordnung[0]
-                     and g.ordnung[0] >= 0]
-            if gegen:
-                z_s, z_g = t["zeilen"][sieger.zeile], t["zeilen"][gegen[0].zeile]
-                rot.append((ti, f"{PRUEF}Ergebnis und Beschreibung widersprechen sich im Grad "
-                                f"(„{z_s[sieger.a:sieger.e]}“ / „{z_g[gegen[0].a:gegen[0].e]}“) – bitte klären"))
-                continue
-            for g in sorted(glieder, key=lambda g: (g.zeile, -g.a)):
-                if g.stufe == sieger.stufe:
-                    continue
-                z = t["zeilen"][g.zeile]
-                neu = grad_form(sieger.stufe, z[g.a:g.e])
-                t["zeilen"][g.zeile] = z[:g.a] + neu + z[g.e:]
-                satz_neu = next((t["zeilen"][g.zeile][a:e] for a, e in br.saetze_mit_lage(t["zeilen"][g.zeile])
-                                 if a <= g.a < e), "")
-                if satz_neu:
-                    gekoppelt.append(satz_neu.strip())
+                        glieder.append(_Glied(zi, a + ga, a + ge, stufe, sek == "e", tuple(h) if h else (-1, -1), ti,
+                                              _satz_seite(satz)))
+            for gruppe in _nach_seite(glieder):
+                _gruppe_koppeln(t, ti, gruppe, gekoppelt, rot)
     if rot:
         for ti, zeile in rot:
             t = teile[ti]
@@ -457,6 +458,31 @@ def koppeln(intern, herkunft):
             t["zeilen"].insert(pos, zeile)
     out = "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip()
     return out, gekoppelt, [z for _ti, z in rot]
+
+
+def _gruppe_koppeln(t, ti, glieder, gekoppelt, rot):
+    """Eine Gruppe Glieder (Familie, ggf. je Seite) angleichen: Gewinner = zuletzt diktiert; im selben Diktat-Abschnitt
+    widersprüchlich → rote Zeile (rot), sonst Grad-Wörter angleichen (gekoppelt)."""
+    if len({g.stufe for g in glieder}) < 2:
+        return
+    sieger = max(glieder, key=lambda g: (g.ordnung, g.ergebnis))
+    gegen = [g for g in glieder if g.stufe != sieger.stufe and g.ordnung[0] == sieger.ordnung[0]
+             and g.ordnung[0] >= 0]
+    if gegen:
+        z_s, z_g = t["zeilen"][sieger.zeile], t["zeilen"][gegen[0].zeile]
+        rot.append((ti, f"{PRUEF}Ergebnis und Beschreibung widersprechen sich im Grad "
+                        f"(„{z_s[sieger.a:sieger.e]}“ / „{z_g[gegen[0].a:gegen[0].e]}“) – bitte klären"))
+        return
+    for g in sorted(glieder, key=lambda g: (g.zeile, -g.a)):
+        if g.stufe == sieger.stufe:
+            continue
+        z = t["zeilen"][g.zeile]
+        neu = grad_form(sieger.stufe, z[g.a:g.e])
+        t["zeilen"][g.zeile] = z[:g.a] + neu + z[g.e:]
+        satz_neu = next((t["zeilen"][g.zeile][a:e] for a, e in br.saetze_mit_lage(t["zeilen"][g.zeile])
+                         if a <= g.a < e), "")
+        if satz_neu:
+            gekoppelt.append(satz_neu.strip())
 
 
 # kaiscribe-diagnose-beschreibung-n3 (Stufe 5): ein Ergebnispunkt mit EIGENER Diagnose ist keine reine Beschreibung der
@@ -1180,6 +1206,11 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
             st.meldungen.append("⚠ Vorschlag ist (noch) nicht da – nichts übernommen")
             return
         schon = {x.nr for x in D if x.herkunft == "senf"}
+        # kaiscribe-kp-evolution-kompakt-n1: steht der Vorschlag-Satz schon im Befund (Kompakt-Vorschlag beim Öffnen,
+        # von Hand übernommen), gilt er als übernommen – nie doppelt
+        basis_n = _norm_satz(intern)
+        schon |= {p.nr for p in punkte if (p.befund or p.ergebnis)
+                  and _norm_satz(p.befund or p.ergebnis) and _norm_satz(p.befund or p.ergebnis) in basis_n}
         if alle:
             wahl = [p for p in punkte if not p.sperre and p.nr not in schon]
             aus = [p.nr for p in punkte if p.sperre and p.nr not in schon]

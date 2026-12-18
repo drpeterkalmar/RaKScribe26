@@ -22,6 +22,9 @@ Hier steht nur Logik (die Oberfläche baut RaKScribe.py):
   als „⚠ Prüfen: Senf …“-Zeilen am passenden Abschnitt, nie doppelt.
 - erwartet()/lampe()/lampe_text(): das Lämpchen oben rechts (grau / gelb / grün / rot) + Text beim Drüberfahren.
 - wert_setzen(): BI-RADS-/ACR-Leiste (nur Mammo) setzt den Wert im Ergebnis.
+- kette_an()/kette_sitzung()/kette_rechnen()/kette_anzeige() (kaiscribe-kp-evolution-kompakt-n1, Peter 18.12.2026 „kp bitte
+  auch an der kaiscribe evolution teilhaben lassen“): Diktat in der Kompakt-Ansicht über DIESELBE Kette wie Nur Befund (rg)
+  – Grundlage ist der Vorschlag beim Öffnen; Schalter nur_befund_regeln.json → kompakt_kette.
 Tests: tests/offline/test_kompakt.py (Logik), tests/offline/test_kompakt_ui.py (EXE-Ablauf mit Attrappen).
 """
 import re
@@ -1836,3 +1839,68 @@ def wert_setzen(text, art, wert):
         zeilen[i] = rx.sub(lambda m: f"{m.group(1)}{m.group(2) or ' '}{wert}", zeilen[i])
         return "\n".join(zeilen)
     return (text.rstrip() + "\n" if text.strip() else "") + f"{label} {wert}."
+
+
+# ───────────────────────────── Gemeinsame Kette (kaiscribe-kp-evolution-kompakt-n1) ─────────────────────────────
+# Peter 18.12.2026 (Antwort auf „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und
+# damit den kompaktmodus verbessern“. Die Kompakt-OBERFLÄCHE bleibt (kleines Fenster, Vorschlag beim Öffnen ohne Modell,
+# Lämpchen, Fußleiste); jedes Diktat danach rechnet DIESELBE Kette wie Nur Befund (nur_befund.fall_rendern über
+# nb_sitzung.Sitzung): Regionswort-Zuordnung, Normalsatz ersetzen, Kopplung, Ergebnis je Untersuchung, Sprachbefehle,
+# „Vorschlag N übernehmen“, „Unverändert zur Voruntersuchung“. Grundlage = der Vorschlag (Senf-/IB-Lab-Vorschlag, Mammo-
+# Vorbefund, Prüfzeilen – Peters Entscheidungen bleiben), nicht das Normalgerüst. Schalter je Kürzel:
+# nur_befund_regeln.json → kompakt_kette.kuerzel (kp an; [] = Rückweg auf Ergänzung + KI-Umbau).
+_LEER_ZWISCHEN = re.compile(r"\n{3,}")
+
+
+def kette_an(kuerzel):
+    """Kompakt-Diktat über die gemeinsame Kette für dieses Kürzel? (nur_befund_regeln.json → kompakt_kette.kuerzel)."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        import nur_befund as _nbm   # noqa: PLC0415 (nur_befund → normalgeruest → kompakt)
+        liste = (_nbm.regeln().get("kompakt_kette") or {}).get("kuerzel") or []
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: alter Kompakt-Weg
+        return False
+    return k in [str(x).strip().lower() for x in liste]
+
+
+def kette_fall(cas, templates):
+    """Passt der Fall zur Kette? Nur CAS-Untersuchungen mit Vorlage (wie das Nur-Befund-Gerüst). Mammo/Mamma-Sono und
+    DEXA bleiben im Kompakt-Weg wie bisher (Peter 16./17.12.: Mammo über Kompakt = Vorbefund der VM wörtlich + rote
+    Prüfzeile – dessen Format kennt die Kette nicht; DEXA hat kein Gerüst). → bool."""
+    if cas is None or _ng.mammo_auftrag(cas) or getattr(cas, "dexa", None):
+        return False
+    return bool(_ng.untersuchungen(cas, templates or {}))
+
+
+def kette_intern(vorschlag_text):
+    """Vorschlag (Feld) → intern der Kette (je Untersuchung ein Abschnitt mit eigenem Ergebnis)."""
+    import nur_befund as _nbm   # noqa: PLC0415
+    return _nbm.intern_aus_text(vorschlag_text or "")
+
+
+def kette_anzeige(text):
+    """Stand der Kette → Kompakt-Feld: Ergebnis ab 2 Punkten nummeriert, EINE Leerzeile zwischen den Untersuchungen
+    (Kompakt wie bisher; die Nur-Befund-Ansicht hat zwei)."""
+    return _LEER_ZWISCHEN.sub("\n\n", br.ergebnis_nummerieren(text or "")).strip()
+
+
+def kette_sitzung(vorschlag_text, templates, cas=None, senf=None, vorbefund=None, leistungen=None, kuerzel="", nr="",
+                  ziel=None):
+    """Sitzung der gemeinsamen Kette für einen Kompakt-Fall: intern = Vorschlag, Feld = Vorschlag (nicht neu gerechnet –
+    beim Öffnen sieht Peter genau kompakt.vorschlag). Erst das erste Ereignis rechnet."""
+    import nb_sitzung as _nbs   # noqa: PLC0415
+    s = _nbs.Sitzung(kette_intern(vorschlag_text), templates, cas, (), ziel=ziel, senf=senf, vorbefund=vorbefund,
+                     leistungen=list(leistungen or []), kuerzel=kuerzel, nr=nr)
+    s.letzter = vorschlag_text
+    return s
+
+
+def kette_rechnen(vorschlag_text, ereignisse, templates, cas=None, senf=None, vorbefund=None, leistungen=None,
+                  kuerzel="kp", antworten=None):
+    """Vorschlag + Ereignisse → Stand (≡ kette_sitzung + Sitzung.ereignis je Ereignis; Soll-Fälle/Übung)."""
+    import nur_befund as _nbm   # noqa: PLC0415
+    return _nbm.fall_rendern(kette_intern(vorschlag_text), list(ereignisse or []), templates, cas, (), senf=senf,
+                             vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten,
+                             kuerzel=kuerzel)

@@ -3901,7 +3901,7 @@
   },
   {
    "id": "nur-befund-tagesliste-ordi",
-   "titel": "Tagesliste „alter Wortlaut → Standard“ auch aus der Ordi: die EXE sammelt beim „Unverändert zur Voruntersuchung“ jede Standardisierung maskiert (Wortlaut + Fall-Kennung mit Prüfsumme, keine Nr/Namen) je Tag und PC auf X:, abends EINE Liste aus Übung + Ordi an Georg (Schalter tagesliste_ordi rg an, kp aus)",
+   "titel": "Tagesliste „alter Wortlaut → Standard“ auch aus der Ordi: die EXE sammelt beim „Unverändert zur Voruntersuchung“ jede Standardisierung maskiert (Wortlaut + Fall-Kennung mit Prüfsumme, keine Nr/Namen) je Tag und PC auf X:, abends EINE Liste aus Übung + Ordi an Georg (Schalter tagesliste_ordi rg + kp an; kp seit 18.12.2026 über die Kompakt-Kette)",
    "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges: „am Ende des Tages schickst du uns eine Liste“, Konzept §9); Bau-Go 17.12.2026 „Alles was wir in den letzten Tagen besprochen haben bitte bauen“; kaiscribe-besprochenes-bauen-n3",
    "datum": "2026-12-18",
    "status": "ergänzt",
@@ -4003,11 +4003,11 @@
   },
   {
    "id": "georg-ergebnis-je-untersuchung",
-   "titel": "Mehrere Untersuchungen (Schalter nur_befund_regeln.json ergebnis_je_untersuchung: rg an, kp aus): jede Untersuchung hat ihr EIGENES Ergebnis direkt unter ihrem Befund (Titel → Befund → Ergebnis, dann die nächste Untersuchung), nie ein Sammel-Ergebnis am Ende; Diktat-Sätze nach Regionswort der richtigen Untersuchung zugeordnet (Folgesatz ohne neues Regionswort bleibt dort), Diagnose→Beschreibung im jeweiligen Abschnitt; ab 2 Punkten nummeriert, je Abschnitt eigene Zählung; „Unverändert zur Voruntersuchung“ im eigenen Abschnitt ohne Titel davor. Gilt beim Öffnen (Gerüst) und nach dem Diktat, EXE ≡ Übung, auch Nervensono (je Nerv-Abschnitt). Ersetzt für rg georg-ergebnis-b (11.12.)",
+   "titel": "Mehrere Untersuchungen (Schalter nur_befund_regeln.json ergebnis_je_untersuchung: rg an, kp an seit 18.12.2026 – auch im Kompakt-Vorschlag beim Öffnen): jede Untersuchung hat ihr EIGENES Ergebnis direkt unter ihrem Befund (Titel → Befund → Ergebnis, dann die nächste Untersuchung), nie ein Sammel-Ergebnis am Ende; Diktat-Sätze nach Regionswort der richtigen Untersuchung zugeordnet (Folgesatz ohne neues Regionswort bleibt dort), Diagnose→Beschreibung im jeweiligen Abschnitt; ab 2 Punkten nummeriert, je Abschnitt eigene Zählung; „Unverändert zur Voruntersuchung“ im eigenen Abschnitt ohne Titel davor. Gilt beim Öffnen (Gerüst) und nach dem Diktat, EXE ≡ Übung, auch Nervensono (je Nerv-Abschnitt). Ersetzt für rg georg-ergebnis-b (11.12.)",
    "quelle": "Georg Riegler 18.12.2026 (Foto RH43, CAS-Diktat Schultergelenke bds. + Kniegelenke bds., KaiScribe 3.35.56: „Es wird schon deutlich besser. Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt. Bei RH 43 steht dann im Ergebnis Schulter bds und Kniegelenk bds. Das soll dort nicht so hin.“), stehende Regel – kaiscribe-rh43-ergebnis-je-untersuchung-n1",
    "datum": "2026-12-18",
    "status": "ergänzt",
-   "notiz": "Soll-Fälle RH43-ERGEBNIS-JE-UNTERSUCHUNG, RH43-DREI-EINE-PATHO, RH43-BDS-EINSEITIG, RH43-KP-AUS (+ 16 nachgezogene Mehrfach-Fälle)",
+   "notiz": "Soll-Fälle RH43-ERGEBNIS-JE-UNTERSUCHUNG, RH43-DREI-EINE-PATHO, RH43-BDS-EINSEITIG, RH43-KP-AN (Kompakt, seit kaiscribe-kp-evolution-kompakt-n1) (+ 16 nachgezogene Mehrfach-Fälle)",
    "pruefwort": {
     "source_code/normalgeruest.py": [
      "def ergebnis_je_an(kuerzel):",
@@ -4044,6 +4044,65 @@
    "pruefwort": {
     "source_code/beschreibung.py": [
      "res.hinweise = [f\"{t}: {h}\" if t else h for t, h in je.items()]"
+    ]
+   }
+  },
+  {
+   "id": "kp-gemeinsame-kette",
+   "titel": "EINE Befund-Kette für alle Ärzte: kp in der Kompakt-Ansicht rechnet jedes Diktat über dieselbe Kette wie Nur Befund (rg) – Grundlage ist der Kompakt-Vorschlag beim Öffnen (ohne Modell, unverändert), jede Pause/jeder Stopp arbeitet ein (ohne INS, ohne Call-0/KI-Umbau): Zuordnung nach Regionswort, Regionswort weg, Normalsatz ersetzen, Kopplung Beschreibung↔Ergebnis, Diagnose→Beschreibung, Ergebnis je Untersuchung, Sprachbefehle (korrigiere/statt/ersetze, streiche, rückgängig, Seite, Notiz, Unverändert zur Voruntersuchung, Vorschlag N übernehmen/falsch, Ergebnis: …, Zur Korrektur/Direkt vidieren, Fertig), Markierung überdiktieren, Vorbefund-Nachtrag. Kompakt-Oberfläche bleibt (eine Leerzeile zwischen Untersuchungen, keine Leiste, Cursor ohne Markierung = wörtlich an der Stelle). Peters Kompakt-Entscheidungen gehen vor: auffälliger Vorschlag markiert im Abschnitt, unauffällig = Normalgerüst, nie ⚠-/IB-Lab-/Vara-Abgleichzeilen oder „(Vergleich …)“ im Befund, Wort „Senf“ nie sichtbar, Mammo/DEXA im Kompakt-Weg wie bisher. Schalter je Funktion mit Kürzel-Liste in nur_befund_regeln.json, neue Funktionen Standard kp + rg, nur persönlicher Wortlaut einzeln. Rückweg ohne neue Version: kompakt_kette.kuerzel = []",
+   "quelle": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "notiz": "Soll-Fälle RH43-KP-AN, KP-KETTE-BEFEHLE, KP-KETTE-VORSCHLAG-KORRIGIERT, KP-KETTE-UNVERAENDERT, KP-KETTE-DIAGNOSE, KP-KETTE-MAMMO-UNAUFFAELLIG; EXE-Ablauf tests/offline/test_kompakt_kette_ui.py; reine Logik tests/offline/test_kompakt_kette.py",
+   "pruefwort": {
+    "source_code/kompakt.py": [
+     "def kette_an(kuerzel):",
+     "def kette_fall(cas, templates):",
+     "def kette_sitzung(vorschlag_text, templates,",
+     "def kette_anzeige(text):"
+    ],
+    "source_code/RaKScribe.py": [
+     "self._kp_kette_start(a, v.text)",
+     "def _kp_kette_aktiv(self):",
+     "if nb_start and self._kp_kette_aktiv() and self._kp_kette_cursor():"
+    ],
+    "nur_befund_regeln.json": [
+     "\"_gemeinsam\":",
+     "\"kompakt_kette\": {"
+    ],
+    "tools/uebung/soll_faelle.py": [
+     "def kompakt_ist(f, fall, leist, ibl, vb, kz):"
+    ]
+   }
+  },
+  {
+   "id": "nb-stehender-befund-bleibt",
+   "titel": "Nur-Befund-Kette (rg + kp): ein schon stehender Befund im Ergebnis eines Abschnitts (Kompakt-Vorschlag, von Hand getippt, Grundlage nach Handänderung) wird von einem neuen ergebnisrelevanten Diktat-Satz nie still ersetzt – der Satz kommt als weiterer Punkt dazu (nur das Normal-Ergebnis wird ersetzt); „Vorschlag (N) übernehmen“ übernimmt einen Vorschlag-Satz, der schon im Befund steht, nicht noch einmal",
+   "quelle": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1 (Fund beim Umbau: Kompakt-Vorschlag „Mäßige Gonarthrose …“ + Diktat „Geringe Chondrokalzinose“ verlor das Vorschlag-Ergebnis; „Vorschlag übernehmen“ doppelte den Vorschlag-Befund)",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "notiz": "Soll-Fälle KP-KETTE-VORSCHLAG-BEFUND-BLEIBT, KP-KETTE-VORSCHLAG-NIE-DOPPELT",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def _erg_schon_befund(teile, templates, ibl_saetze=()):",
+     "_erg_schon_befund(teile, templates, ibl_saetze)"
+    ],
+    "source_code/nur_befund.py": [
+     "schon |= {p.nr for p in punkte if (p.befund or p.ergebnis)"
+    ]
+   }
+  },
+  {
+   "id": "nb-kopplung-je-seite",
+   "titel": "Kopplung Beschreibung↔Ergebnis (rg + kp) je Seite: nennen die Sätze eines Abschnitts verschiedene Seiten (bds.-Titel, z. B. KOALA KL 2 rechts / KL 3 links), wird der Grad je Seite für sich angeglichen, nie über die Seiten hinweg („Mäßiggradige Gonarthrose links“ wurde „Geringgradige …“); Sätze ohne Seite bleiben dann unangetastet",
+   "quelle": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1 (Fund beim Umbau: KOALA beidseits mit verschiedenen Graden)",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "notiz": "Soll-Fall KP-KETTE-KOALA-BDS-JE-SEITE",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _nach_seite(glieder):",
+     "def _satz_seite(satz):"
     ]
    }
   }

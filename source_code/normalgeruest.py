@@ -1492,6 +1492,42 @@ def _organ_normalsatz_ersetzen(t, bef, rumpf):
     return False
 
 
+def _erg_schon_befund(teile, templates, ibl_saetze=()):
+    """kaiscribe-kp-evolution-kompakt-n1 (Nur-Befund-Weg): steht im Ergebnis eines Abschnitts schon ein BEFUND (Vorschlag
+    im Kompakt-Vorschlag, von Hand getippt, vorher diktiert = Grundlage nach Handänderung) und nicht nur das Normal-
+    Ergebnis, ersetzt ein neuer ergebnisrelevanter Satz es nicht mehr – er kommt als weiterer Punkt dazu (vorher ging
+    der stehende Befund still verloren). Markiert den Abschnitt wie „Ergebnis schon ersetzt“."""
+    menge = None
+    for t in teile:
+        _, erg = _rest_abschnitt(t)
+        inhalt = [k for k in erg if t["zeilen"][k].strip() and not t["zeilen"][k].strip().startswith("⚠")
+                  and "\u2063" not in t["zeilen"][k]          # Platzhalter (Nervensono „⁣ERGEBNIS⁣“)
+                  and not iblb_zeile(t["zeilen"][k], ibl_saetze)]
+        if not inhalt:
+            continue
+        if menge is None:
+            menge = normal_saetze(templates)
+        patho = False
+        for k in inhalt:
+            z = _NUM.sub("", t["zeilen"][k].strip())
+            for a, e in br.saetze_mit_lage(z):
+                satz = z[a:e].strip()
+                if satz and not (_nur_normal(satz) or _norm(satz) in menge or _normal_ohne_seite(satz, menge)):
+                    patho = True
+        if patho:
+            t["erg_ersetzt"] = True
+            t["erg_letzt"] = inhalt[-1]
+
+
+_SEITE_RX = re.compile(r"\s+(?:beidseits|bds\.|rechts|links|re\.|li\.)(?=[\s.,;]|$)", re.I)
+
+
+def _normal_ohne_seite(satz, menge):
+    """Normal-Ergebnis mit Seite aus dem Titel („Regelrechte Darstellung des Kniegelenkes rechts.“) = Vorlagensatz."""
+    n = _norm(_SEITE_RX.sub("", satz))
+    return bool(n) and n in menge
+
+
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
@@ -1517,6 +1553,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     umgeschrieben = {}                          # RH43: diktierter Satz → Satz ohne Regionswort
     aktuell = None
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
+    if alle_punkte and b.text.strip():
+        _erg_schon_befund(teile, templates, ibl_saetze)
     for a_s, e_s in br.saetze_mit_lage(b.text, ordinal=alle_punkte):
         s = " ".join(b.text[a_s:e_s].split())
         if not s:

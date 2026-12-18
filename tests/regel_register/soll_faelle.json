@@ -7856,12 +7856,14 @@
    "soll": "## Schultergelenk beidseits in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Schultergelenkes beidseits.\n\n\n## Kniegelenk beidseits in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Rechts medial geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRechts geringe Gonarthrose medial betont (Arthrose Grad 2 nach Kellgren & Lawrence)."
   },
   {
-   "id": "RH43-KP-AUS",
-   "herkunft": "Georg Riegler 18.12.2026 (Foto, CAS-Diktat RH43 Schultergelenke bds. + Kniegelenke bds., KaiScribe 3.35.56): „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt. Bei RH 43 steht dann im Ergebnis Schulter bds und Kniegelenk bds. Das soll dort nicht so hin.“ – kaiscribe-rh43-ergebnis-je-untersuchung-n1, Soll von Hand geprüft – Schalter ergebnis_je_untersuchung: kp aus (Variante (b) vom 11.12. bleibt, falls kp Nur Befund bekommt)",
+   "id": "RH43-KP-AN",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – RH43 nachgestellt in Kompakt (Diktat wörtlich wie Georgs Foto): Ergebnis je Untersuchung, Regionswort weg, AC-Satz bei Schulter – ersetzt RH43-KP-AUS (kp jetzt an)",
    "regeln": [
-    "georg-ergebnis-je-untersuchung"
+    "georg-ergebnis-je-untersuchung",
+    "nb-regionswort-weg",
+    "kp-gemeinsame-kette"
    ],
-   "art": "nurbefund",
+   "art": "kompakt",
    "kuerzel": "kp",
    "leistungen": [
     {
@@ -7891,10 +7893,599 @@
      "text": "Schulter beidseits geringe kortikale vermehrte Sklerosierung am Tuberculum majus im Sinne einer ansetzenden Tendinose der Supraspinatussehnen beidseits. Geringe AC-Gelenksarthrose. Kniegelenk beidseits geringe Fibroostosen im Ansatzbereich der Quadrizepssehne beidseits, marginale patellofemorale Gelenksarthrose."
     }
    ],
-   "soll": "## Schultergelenk beidseits in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Geringe kortikale vermehrte Sklerosierung am Tuberculum majus im Sinne einer ansetzenden Tendinose der Supraspinatussehnen beidseits. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Kniegelenk beidseits in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe kortikale vermehrte Sklerosierung am Tuberculum majus im Sinne einer ansetzenden Tendinose der Supraspinatussehnen beidseits.\n2. Geringe AC-Gelenksarthrose.\n3. Geringe Fibroostosen im Ansatzbereich der Quadrizepssehne beidseits, marginale patellofemorale Gelenksarthrose.",
+   "soll": "## Schultergelenk beidseits in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Geringe kortikale vermehrte Sklerosierung am Tuberculum majus im Sinne einer ansetzenden Tendinose der Supraspinatussehnen beidseits. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\n1. Geringe kortikale vermehrte Sklerosierung am Tuberculum majus im Sinne einer ansetzenden Tendinose der Supraspinatussehnen beidseits.\n2. Geringe AC-Gelenksarthrose.\n\n## Kniegelenk beidseits in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Fibroostosen im Ansatzbereich der Quadrizepssehne beidseits, marginale patellofemorale Gelenksarthrose.",
+   "soll_hinweise": [
+    "Kniegelenk beidseits in 2 Ebenen: Beschreibung aus der Diagnose ergänzt (KI, farbig) – bitte prüfen"
+   ],
    "browser": false,
-   "browser_grund": "wie NB-MAMMO-KP-AUS: die Browser-Probe öffnet Nur-Befund-Fälle als rg; kp-Schalter nur in der EXE-Kette geprüft",
-   "soll_mit_ki": true
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-BEFEHLE",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – Sprachbefehle in Kompakt: korrigiere … statt …, streiche …-Satz, Notiz (nie im Befund), Seite links (Titel, Befund, Ergebnis), Fertig (EOL vorgemerkt)",
+   "regeln": [
+    "kp-gemeinsame-kette",
+    "nur-befund-sprachkorrektur",
+    "nur-befund-notiz"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Gonarthrose medial. Kleiner Gelenkerguss."
+    },
+    {
+     "art": "diktat",
+     "text": "Korrigiere mäßige statt geringe. Streiche den Erguss-Satz. Notiz: bitte Voraufnahme anfordern. Seite links. Fertig."
+    }
+   ],
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Medial mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose links medial (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll_notizen": [
+    "Bitte Voraufnahme anfordern"
+   ],
+   "soll_fertig": true,
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-VORSCHLAG-KORRIGIERT",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – auffälliger Vorschlag (RH79 clavl) bleibt Grundlage im Abschnitt, „Korrigiere mäßige statt geringer“ korrigiert IM Vorschlag-Satz, neuer Satz kommt dazu; Fußleiste ohne das Wort „Senf“",
+   "regeln": [
+    "kp-gemeinsame-kette",
+    "kp-senf-vorschlag-auffaellig",
+    "senf-ohne-wort"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "clavl",
+     "text": "Clavicula li.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "clavicula",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991216079",
+    "eintraege": [
+     {
+      "id": "f_61b58cb68483",
+      "status": "fertig",
+      "zeit": "2099-12-16T10:56:04",
+      "art": "Röntgen",
+      "untersuchung": "clavl",
+      "titel": {
+       "clavl": "Röntgen der linken Clavicula"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 79 · clavl · Befund: AC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).",
+       "RH 79 · clavl · Ergebnis: AC-Gelenksarthrose links.",
+       "RH 79 · Vergleich: ohne Voraufnahme"
+      ]
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 79 · clavl · Befund: AC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).",
+     "RH 79 · clavl · Ergebnis: AC-Gelenksarthrose links.",
+     "RH 79 · Vergleich: ohne Voraufnahme"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2099-12-16T10:56:04"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Korrigiere mäßige statt geringer. Kein Hinweis auf eine Fraktur."
+    }
+   ],
+   "soll": "## Röntgen der linken Clavicula\n\n## Befund\nAC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, mäßiger Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar). Kein Hinweis auf eine Fraktur.\n\n## Ergebnis\nAC-Gelenksarthrose links.",
+   "soll_hinweise": [
+    "Vorschlag übernommen – bitte prüfen (Röntgen der linken Clavicula)"
+   ],
+   "nicht_hinweise": [
+    "Senf"
+   ],
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-VORSCHLAG-NIE-DOPPELT",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – „Vorschlag übernehmen“, obwohl der auffällige Vorschlag schon im Abschnitt steht: nichts doppelt",
+   "regeln": [
+    "nb-stehender-befund-bleibt",
+    "nur-befund-senf-alle"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "clavl",
+     "text": "Clavicula li.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "clavicula",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20991216079",
+    "eintraege": [
+     {
+      "id": "f_61b58cb68483",
+      "status": "fertig",
+      "zeit": "2099-12-16T10:56:04",
+      "art": "Röntgen",
+      "untersuchung": "clavl",
+      "titel": {
+       "clavl": "Röntgen der linken Clavicula"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 79 · clavl · Befund: AC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).",
+       "RH 79 · clavl · Ergebnis: AC-Gelenksarthrose links.",
+       "RH 79 · Vergleich: ohne Voraufnahme"
+      ]
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 79 · clavl · Befund: AC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).",
+     "RH 79 · clavl · Ergebnis: AC-Gelenksarthrose links.",
+     "RH 79 · Vergleich: ohne Voraufnahme"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2099-12-16T10:56:04"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Vorschlag übernehmen."
+    }
+   ],
+   "soll": "## Röntgen der linken Clavicula\n\n## Befund\nAC-Gelenksarthrose links mit Randanbauten am Acromion und an der lateralen Clavicula, geringer Hochstand der lateralen Clavicula (projektionsabhängig, Tossy I–II nicht sicher abgrenzbar).\n\n## Ergebnis\nAC-Gelenksarthrose links.",
+   "nicht_hinweise": [
+    "Senf"
+   ],
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-VORSCHLAG-BEFUND-BLEIBT",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – Vorschlag-Ergebnis „Mäßige Gonarthrose …“ bleibt, das neue Diktat kommt als Punkt 2 dazu (vorher ersetzte es den stehenden Befund); „Rückgängig“ nimmt den Satz davor zurück",
+   "regeln": [
+    "nb-stehender-befund-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 3 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Mittelgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 3)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217906",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:00:00",
+    "weitere_laufen": false,
+    "zeilen": [
+     "RH 906 · knier · Befund: Mäßige Gonarthrose medial, kleiner Gelenkerguss.",
+     "RH 906 · knier · Ergebnis: Mäßige Gonarthrose rechts medial, kleiner Gelenkerguss.",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "eintraege": [
+     {
+      "id": "f_905",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knier",
+      "titel": {
+       "knier": "Röntgen des rechten Kniegelenks in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": []
+     },
+     {
+      "id": "a_905",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 3 re."
+       }
+      ],
+      "vorrang": {
+       "feld": [
+        "RH 906 · knier · Befund: Mäßige Gonarthrose medial, kleiner Gelenkerguss.",
+        "RH 906 · knier · Ergebnis: Mäßige Gonarthrose rechts medial, kleiner Gelenkerguss.",
+        "IB Lab: KOALA Mittelgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 3)."
+       ],
+       "module": [
+        "koala"
+       ]
+      }
+     }
+    ]
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Gelenkerguss. Rückgängig. Geringe Chondrokalzinose."
+    }
+   ],
+   "soll": "## Röntgen des rechten Kniegelenks in 2 Ebenen\n\n## Befund\nMäßige Gonarthrose medial, kleiner Gelenkerguss. Geringe Chondrokalzinose.\n\n## Ergebnis\n1. Mäßige Gonarthrose rechts medial, kleiner Gelenkerguss.\n2. Geringe Chondrokalzinose.",
+   "nicht_hinweise": [
+    "Senf"
+   ],
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-UNVERAENDERT",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – „Unverändert zur Voruntersuchung“ in Kompakt: Vorbefund in unser Schema, Datum im Ergebnis",
+   "regeln": [
+    "nur-befund-unveraendert",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "vorbefund": {
+    "datum": "2025-02-01",
+    "kurz": "knier",
+    "text": "Röntgen Kniegelenk re. in 2 Ebenen\n\nGelenkspalt medial mäßig verschmälert, Osteophyten. Kein Erguss.\n\nErgebnis:\nMäßige Gonarthrose rechts medial.\n\nDr. Muster"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nGelenkspalt medial mäßig verschmälert, Osteophyten. Kein Erguss.\n\n## Ergebnis\n1. Unveränderter Befund im Vergleich zur Voruntersuchung vom 01.02.2025.\n2. Mäßige Gonarthrose rechts medial.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-DIAGNOSE",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – „Ergebnis: …“ in Kompakt: Diagnose ins Ergebnis, die Beschreibung zieht mit (K&L-Standardsatz statt Normalsatz)",
+   "regeln": [
+    "kp-gemeinsame-kette",
+    "nur-befund-kopplung"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ergebnis: mäßige Gonarthrose medial betont."
+    }
+   ],
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Medial mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose rechts medial betont (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-MAMMO-UNAUFFAELLIG",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – Peters Entscheidung gilt: unauffällige Mammo in Kompakt = Vorbefund der VM wörtlich + rote Prüfzeile, keine Maske, kein Normalbefund; Mammo-Diktat bleibt im Kompakt-Weg (keine Kette)",
+   "regeln": [
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "uso",
+     "text": "Mamma o.V.",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 2
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20261215060",
+    "eintraege": [
+     {
+      "id": "f_000000000060",
+      "status": "fertig",
+      "zeit": "2026-12-15T10:00:01",
+      "art": "Mammo",
+      "untersuchung": "Mammo",
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 60 · Mammo · unauffällig (Vergleich: Voraufnahme vor 2 J)"
+      ]
+     },
+     {
+      "id": "a_000000000060",
+      "status": "fertig",
+      "zeit": "2026-12-15T10:00:03",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [
+       "Vara: neutral (Score 55/100), Dichte ACR c",
+       "Vorbefund vom 04.11.2024 übernommen – bitte prüfen",
+       "Mammographie beidseits – Screening und Mammasonographie beidseits Inspektion und Palpation: Unauffälliger Befund.",
+       "Mammographie: Verglichen zur Voruntersuchung vom 04.11.2024 ergibt sich keine Änderung. Drüsenparenchym beidseits inhomogen, vereinzelte punktförmige Verkalkungen. Kein suspekter Mikrokalk. Cutis und Subcutis unauffällig.",
+       "Sonographie: Beidseits einzelne Zysten.",
+       "Ergebnis: Fibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2"
+      ],
+      "pruefen": false,
+      "abgleich": [
+       {
+        "art": "vara",
+        "modul": "vara",
+        "text": "Vara: neutral (Score 55/100), Dichte ACR c",
+        "score": 55,
+        "kategorie": "neutral"
+       },
+       {
+        "art": "vorbefund",
+        "modul": "vorbefund",
+        "text": "Vorbefund vom 04.11.2024 übernommen – bitte prüfen"
+       }
+      ],
+      "sig": "0000000000000060",
+      "vorbefund": {
+       "datum": "04.11.2024",
+       "vergleich": "04.11.2024",
+       "ersetzt": 1,
+       "sono": true,
+       "zeichen": 430,
+       "zeilen": [
+        "Vorbefund vom 04.11.2024 übernommen – bitte prüfen",
+        "Mammographie beidseits – Screening und Mammasonographie beidseits Inspektion und Palpation: Unauffälliger Befund.",
+        "Mammographie: Verglichen zur Voruntersuchung vom 04.11.2024 ergibt sich keine Änderung. Drüsenparenchym beidseits inhomogen, vereinzelte punktförmige Verkalkungen. Kein suspekter Mikrokalk. Cutis und Subcutis unauffällig.",
+        "Sonographie: Beidseits einzelne Zysten.",
+        "Ergebnis: Fibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2"
+       ]
+      }
+     }
+    ],
+    "status": "fertig",
+    "befund": "unauffaellig",
+    "zeilen": [
+     "RH 60 · Mammo · unauffällig (Vergleich: Voraufnahme vor 2 J)",
+     "Vara: neutral (Score 55/100), Dichte ACR c"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2026-12-15T10:00:03",
+    "_hinweis": "kaiscribe-kompakt-mammo-n1: Aufbau 1:1 wie die Senf-Ablage RH 60 vom 15.12.2026 (X:\\KaiScribe\\Daten\\senf, VM senf_vorbefund 1.0.4: Vorbefund im Abgleich-Eintrag, Plaza-Name „Mammo“ statt CAS-Kürzel, Titel + 1. Absatz in einer Zeile). Texte umformuliert, Datum/Score/IDs geändert – keine Patientendaten."
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 04.11.2024 übernommen\nInspektion und Palpation: Unauffälliger Befund.\nMammographie: Verglichen zur Voruntersuchung vom 04.11.2024 ergibt sich keine Änderung. Drüsenparenchym beidseits inhomogen, vereinzelte punktförmige Verkalkungen. Kein suspekter Mikrokalk. Cutis und Subcutis unauffällig.\nSonographie: Beidseits einzelne Zysten.\nVara: neutral (Score 55/100), Dichte ACR c\n\n## Ergebnis\nFibrozystische Mastopathie beidseits. ACR: 3 BIRADS: 2.",
+   "nicht_hinweise": [
+    "Senf"
+   ],
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-KETTE-KOALA-BDS-JE-SEITE",
+   "herkunft": "Peter 18.12.2026 (Antwort auf die RH43-Fertigmeldung „… kp bleibt wie bisher“): „kp bitte auch an der kaiscribe evolution teilhaben lassen und damit den kompaktmodus verbessern“ – kaiscribe-kp-evolution-kompakt-n1, Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette, Soll von Hand geprüft – KOALA beidseits KL 2 rechts / KL 3 links: Diktat danach gleicht den Grad nie über die Seiten an",
+   "regeln": [
+    "nb-kopplung-je-seite",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "knie2",
+     "text": "Knie bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "999001217991",
+     "ziffer": 1,
+     "modul": "koala",
+     "name": "KOALA",
+     "modul_name": "IB Lab KOALA",
+     "version": 1,
+     "seiten": [
+      "rechts",
+      "links"
+     ],
+     "befundteil": [
+      "Kellgren-Lawrence-Grad rechts 2 (IB Lab KOALA).",
+      "Kellgren-Lawrence-Grad links 3 (IB Lab KOALA)."
+     ],
+     "ergebnis": [
+      "Geringgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 2).",
+      "Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3)."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": []
+    }
+   ],
+   "senf": {
+    "v": 2,
+    "nr": "20991217904",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeit": "2099-12-17T09:07:04",
+    "weitere_laufen": false,
+    "senf_befund": "unauffaellig",
+    "zeilen": [
+     "RH 904 · knie2 · sonst unauffällig",
+     "(Senf zu KOALA: unauffällig)"
+    ],
+    "zeilen_feld": [
+     "RH 904 · knie2 · sonst unauffällig",
+     "IB Lab: KOALA Geringgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 2). Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3). (Senf: unauffällig)"
+    ],
+    "senf_original": [
+     "RH 904 · knie2 · unauffällig"
+    ],
+    "eintraege": [
+     {
+      "id": "f_904",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knie2",
+      "titel": {
+       "knie2": "Röntgen beider Kniegelenke in 2 Ebenen"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 904 · knie2 · unauffällig"
+      ]
+     },
+     {
+      "id": "a_904",
+      "status": "fertig",
+      "art": "Abgleich",
+      "befund": "",
+      "zeilen": [],
+      "abgleich": [
+       {
+        "art": "zusatz",
+        "modul": "koala",
+        "text": "IB Lab: KL 3 bds."
+       },
+       {
+        "art": "klammer",
+        "modul": "koala",
+        "text": "Senf: unauffällig"
+       }
+      ],
+      "vorrang": {
+       "zeilen": [
+        "RH 904 · knie2 · sonst unauffällig",
+        "(Senf zu KOALA: unauffällig)"
+       ],
+       "feld": [
+        "RH 904 · knie2 · sonst unauffällig",
+        "IB Lab: KOALA Geringgradige Gonarthrose rechts (Kellgren-Lawrence-Grad 2). Mittelgradige Gonarthrose links (Kellgren-Lawrence-Grad 3). (Senf: unauffällig)"
+       ],
+       "auffaellig": true,
+       "module": [
+        "koala"
+       ]
+      }
+     }
+    ]
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Gelenkerguss."
+    }
+   ],
+   "soll": "## Röntgen beider Kniegelenke in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Links mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Gonarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   }
  ]
 }

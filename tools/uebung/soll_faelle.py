@@ -125,6 +125,8 @@ def exe_ist(f, fall):
         if "soll_schreibplatz" in fall:             # grundgeruest-bau-c §12: Schreibarbeitsplatz aus demselben Stand
             aus["schreibplatz"] = schreibplatz_ist(f, st, [dict(e) for e in fall.get("ereignisse") or []])
         return aus
+    if fall.get("art") == "kompakt":                # kaiscribe-kp-evolution-kompakt-n1: Kompakt (kp) = Vorschlag beim Öffnen
+        return kompakt_ist(f, fall, leist, ibl, vb, kz)  # + gemeinsame Kette (≡ RaKScribe._kp_kette_start/_nb_schritt)
     if fall.get("art") == "live":                   # RaKScribe._live_rechts = normalgeruest.live_stand (ohne Modell)
         g = f.geruest_live(diktat, leist, ibl, vorbefund=vb, kuerzel=kz)
         return {"text": (g or {}).get("text", ""), "hinweise": list((g or {}).get("hinweise") or [])}
@@ -176,6 +178,42 @@ def exe_ist(f, fall):
     return {"text": r["report"], "hinweise": list(r["hinweise"])}
 
 
+def kompakt_ist(f, fall, leist, ibl, vb, kz):
+    """kaiscribe-kp-evolution-kompakt-n1 (Peter 18.12.2026): Kompakt-Fall wie die EXE – kompakt.vorschlag beim Öffnen
+    (RaKScribe._kp_vorschlag_bauen), danach jedes Ereignis über die gemeinsame Kette (kompakt.kette_rechnen ≡
+    kette_sitzung + Sitzung.ereignis), Feld = kompakt.kette_anzeige. Beschreibungs-Schritt mit der Attrappe wie „nurbefund“.
+    Ohne Ereignisse: genau der Vorschlag. Hinweise = Fußleiste (Vorschlag/IB Lab + Kette)."""
+    import paritaet as P  # noqa: PLC0415
+    with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
+        import kompakt as kp  # noqa: PLC0415
+        ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td, befundstand=fall.get("befundstand"))
+        bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
+        senf = fall.get("senf")
+        senf = dict(senf) if isinstance(senf, dict) else None
+        v = kp.vorschlag(a.leistungen if a.leistungen is not None else [], f.templates, senf=senf, ctx=ctx,
+                         ibl_bausteine=bs, ibl_roh=[dict(x) for x in a.ibl or []])
+        hinweise = list(v.hinweise) + list(getattr(v, "senf_hinweise", []) or [])
+        evs = [dict(e) for e in fall.get("ereignisse") or []]
+        if not evs or not v.text.strip() or not kp.kette_an(kz) or not kp.kette_fall(ctx.cas, f.templates):
+            return {"text": v.text, "hinweise": hinweise, "notizen": [], "ziel": None, "fertig": False}
+        ant = {}
+        st = None
+        for _r in range(3):
+            st = kp.kette_rechnen(v.text, evs, f.templates, cas=ctx.cas, senf=senf, vorbefund=a.vorbefund(),
+                                  leistungen=list(a.leistungen or []), kuerzel=kz, antworten=ant)
+            offen = [p for p in st.prompts or [] if p["id"] not in ant]
+            if not offen:
+                break
+            for p in offen:
+                ant[p["id"]] = attrappe(p["prompt"])
+        text = kp.kette_anzeige(st.text)
+    return {"text": text, "hinweise": hinweise + [h for h in st.hinweise or [] if h not in hinweise],
+            "notizen": list(st.notizen or []), "ziel": st.ziel, "fertig": bool(st.fertig),
+            "senf_falsch": [x.get("nr") for x in st.senf_falsch or []],
+            "satz_falsch": [x.get("nr") for x in st.satz_falsch or []],
+            "standardisiert": [list(x) for x in st.standardisiert or []]}
+
+
 def schreibplatz_ist(f, st, ereignisse):
     """grundgeruest-bau-c §12: was die Schreibkraft sieht (schreibplatz.py der Fassung) → vergleichbare Zusammenfassung."""
     sp = f.schreibplatz()
@@ -208,9 +246,9 @@ def vergleichen(fall, ist):
             return False, f"Hinweis darf nicht: {h}"
     if "soll_notizen" in fall and list(ist.get("notizen") or []) != list(fall["soll_notizen"]):
         return False, f"Notizen ≠ Soll: {ist.get('notizen')}"
-    if fall.get("art") == "nurbefund" and (ist.get("ziel") or None) != (fall.get("soll_ziel") or None):
+    if fall.get("art") in ("nurbefund", "kompakt") and (ist.get("ziel") or None) != (fall.get("soll_ziel") or None):
         return False, f"Ziel ≠ Soll: {ist.get('ziel')}"
-    if fall.get("art") == "nurbefund" and bool(ist.get("fertig")) != bool(fall.get("soll_fertig")):
+    if fall.get("art") in ("nurbefund", "kompakt") and bool(ist.get("fertig")) != bool(fall.get("soll_fertig")):
         return False, "EOL-Wunsch („Fertig“) ≠ Soll"
     if "soll_senf_falsch" in fall and list(ist.get("senf_falsch") or []) != list(fall["soll_senf_falsch"]):
         return False, f"Senf falsch ≠ Soll: {ist.get('senf_falsch')}"

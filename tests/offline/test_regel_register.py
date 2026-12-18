@@ -59,6 +59,8 @@ PFLICHT = SKILL + ["kl-0", "kl-1", "kl-2", "kl-3", "kl-4", "kl-wann", "kl-rh38",
                    "freigabe-erst-nach-soll",
                    # kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026, stehende Regel): Ergebnis je Untersuchung
                    "georg-ergebnis-je-untersuchung", "nb-regionswort-weg", "nb-hinweis-je-abschnitt",
+                   # kaiscribe-kp-evolution-kompakt-n1 (Peter 18.12.2026, stehende Regel): EINE Kette für kp + rg
+                   "kp-gemeinsame-kette", "nb-stehender-befund-bleibt", "nb-kopplung-je-seite",
                    # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“ – „Das darf
                    # auch nie wieder raus!!!“)
                    "diagnose-beschreibt", "faehigkeiten-paritaet",

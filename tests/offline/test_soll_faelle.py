@@ -46,7 +46,7 @@ td = tempfile.mkdtemp(prefix="soll_basis_")
 ids = S.basis_bauen(td)
 g = json.loads((pathlib.Path(td) / "daten" / S.SOLL_TAG / "geruest" / "prog.json").read_text(encoding="utf-8"))
 for fa in faelle:
-    if fa.get("diktat") or fa.get("art") == "nurbefund":   # Nur Befund: eigener Weg (nur_befund.rendern), soll_faelle.py
+    if fa.get("diktat") or fa.get("art") in ("nurbefund", "kompakt"):   # Nur Befund/Kompakt-Kette: eigener Weg, soll_faelle.py
         continue
     e = g["faelle"][ids[fa["id"]]]
     kz = "kp" if (fa.get("kuerzel") or "rg") == "kp" else "rg"   # n3: kp-Fälle = Kompakt-Vorschlag mit Senf
