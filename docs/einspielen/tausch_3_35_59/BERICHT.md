@@ -54,6 +54,8 @@ Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 23:03 erneut **bel
 ## Weiter
 `kaiscribe-3-35-59-tausch-wiederholen-4`, not_before 19.12. 01:05, `--after` Glied 3, Antwort telegram:-5447406641;
 Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-3/folge4.prompt`. Antwort von Glied 3 = keine.
+Absprache mit `kaiscribe-rh43-tausch-3-35-60` (Nachtrag 23:06): Glied 4 bleibt die eine Tausch-Kette (Ziel 3.35.60);
+in Glied 3 kein weiterer Tauschversuch, kein weiterer Folgejob.
 
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
