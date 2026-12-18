@@ -725,7 +725,9 @@ def funktion_zusammen(intern):
                     gesehen.add(k)
                     erg.append(s)
         titel = a["titel"] + FUNKTION_ZUSATZ
-        neu = {"titel": titel, "zeilen": [f"## {titel}", "", "## Befund"] + ba + bb
+        wt = [z for z in ba if re.match(r"\s*(?:die\s+)?\w*\s*weichteil", z, re.I)]   # Weichteil-Satz bleibt am Ende
+        ba = [z for z in ba if z not in wt]
+        neu = {"titel": titel, "zeilen": [f"## {titel}", "", "## Befund"] + ba + bb + wt
                + (["", "## Ergebnis", " ".join(erg)] if erg else [])}
         i = min(teile.index(a), teile.index(b))
         teile = [t for t in teile if t is not a and t is not b]
@@ -751,6 +753,19 @@ def titel_funktion(intern, region=""):
         t = t + FUNKTION_ZUSATZ
         zeilen[kand[0]] = "## " + t
     return "\n".join(zeilen), t
+
+
+def abschnitte_zahl(unters):
+    """Erwartete Zahl der Gerüst-Abschnitte zu den Untersuchungen (untersuchungen()): Becken + Hüfte(n) = EIN Kombibefund,
+    Wirbelsäule + ihre Funktionsaufnahmen = EIN Abschnitt (Übungs-Parität, Lücken-Prüfung)."""
+    v = [getattr(l, "vorlage", None) for l in unters or []]
+    n = len(v)
+    if BECKEN_VORLAGE in v and any(x in HUEFT_VORLAGEN for x in v):
+        n -= sum(1 for x in v if x == BECKEN_VORLAGE or x in HUEFT_VORLAGEN) - 1
+    for grund, funk in cv.FUNKTION_VORLAGEN.values():
+        if grund in v and funk in v:
+            n -= 1
+    return n
 
 
 def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=False):

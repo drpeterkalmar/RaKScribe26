@@ -128,10 +128,10 @@ v4 = K.vorschlag([HWSMF], T, senf=None, ctx=ctx([HWSMF]), ibl_bausteine=[])
 check("HWS incl. Funktion: ebenfalls EIN Abschnitt „Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen“",
       titel(v4.text) == ["Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen"] and v4.text.count("## Ergebnis") == 1, v4.text)
 
-# ── rg-Gerüst unverändert (zwei Abschnitte wie nach dem Diktat) ──
+# ── rg-Gerüst: seit Georg 18.12.2026 (RH63, Regel georg-funktion-titel) EIN LWS-Abschnitt „… mit Funktionsaufnahmen“ ──
 g = NG.geruest([LWSMF, BUE], T, ctx([LWSMF, BUE]))
-check("rg-Gerüst (normalgeruest.geruest) bleibt bei zwei LWS-Abschnitten (Grund + Funktion, wie nach dem Diktat)",
-      g is not None and "Lendenwirbelsäule in 2 Ebenen" in g.titel and "Funktionsaufnahmen der Lendenwirbelsäule" in g.titel,
+check("rg-Gerüst (normalgeruest.geruest): EIN LWS-Abschnitt mit Funktionsaufnahmen im Titel (Georg 18.12.2026)",
+      g is not None and g.titel == ["Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen", "Beckenübersicht stehend"],
       g and g.titel)
 
 # ── nie zwei gleiche Titel, auch wenn zwei Untersuchungen denselben Senf-Titel tragen ──

@@ -284,7 +284,9 @@ def oeffnen_soll(f, ks, r, leist, ibl, kuerzel, ablage, rechner):
                     if "nervensono" in f.namen:   # nervensono-n1: allgemeine Nervensono öffnet absichtlich leer (§15)
                         import nervensono as ns  # noqa: PLC0415
                         leer = lambda l: ns.leer_beim_oeffnen(l, kuerzel)  # noqa: E731
-                    unters = len([l for l in ng.untersuchungen(cas, f.templates) if not leer(l)])
+                    ul = [l for l in ng.untersuchungen(cas, f.templates) if not leer(l)]
+                    # kaiscribe-titel-seite-becken-hueft-kombi-n1: Becken + Hüfte bzw. WS + Funktion = EIN Abschnitt
+                    unters = ng.abschnitte_zahl(ul) if hasattr(ng, "abschnitte_zahl") else len(ul)
     return {"ansicht": ansicht, "text": text, "unters": unters}
 
 
