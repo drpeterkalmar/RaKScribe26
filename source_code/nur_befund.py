@@ -90,7 +90,8 @@ def aktiv(kuerzel, schalter=None):
 
 # ───────────────────────────── Satz-Zerlegung + Sprachbefehle ─────────────────────────────
 _BEFEHL_ANFANG = (r"notiz|notitz|korrigier|ersetz|streich|lösch|loesch|entferne|rückgängig|rueckgaengig|seite\s|"
-                  r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:|senf\s|vorschlag\s|"
+                  r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:|senf+(?:in)?\s|semp?f(?:in)?\s|"
+                  r"vorschlag\s|"
                   r"unverändert\s+zur|unveraendert\s+zur")
 _TRENN = re.compile(r"(?<=[.!?])\s+(?=(?:" + _BEFEHL_ANFANG + r"))", re.I)
 _PUNKT_WORT = re.compile(r"\s+(?:punkt)(?=\s|$)", re.I)
@@ -99,6 +100,25 @@ _KOMMA_WORT = re.compile(r"\s+komma(?=\s|$)", re.I)
 # kaiscribe-diagnose-beschreibung-n2 (Regel 3x Steuerbefehle): gesprochenes „neue Zeile“/„Neuzeile“/„Absatz“ ist ein
 # Satzende, nie Befundtext („Osteochondrose L4/L5 neue Zeile Diskopathie L5/S1“)
 _ZEILE_WORT = re.compile(r"[\s,]+(?:neue\s+zeile|neuzeile|absatz)(?=\s|$)[\s.,]*", re.I)
+
+
+# kaiscribe-senf-befehl-varianten-n1 (Georg 18.12.2026, RH21): ein Senf-Befehl am ENDE eines Abschnitts ohne Satzpunkt davor
+# („… kein Erguss Senf in den Text übernehmen“) wird als eigener Satz abgetrennt – nie Befundtext
+_SENF_ANFANG = re.compile(r"(?<![\wÄÖÜäöüß])(?:den\s+|die\s+)?(?:ganzen\s+|gesamten\s+)?(?:senf|semp?f|vorschl)", re.I)
+
+
+def _senf_am_ende(s):
+    """Satz → [Befundteil, Senf-Befehl], wenn der Satz mit einem ganzen Senf-Befehl endet; sonst [s]."""
+    for m in _SENF_ANFANG.finditer(s):
+        if m.start() == 0:
+            continue
+        b = befehl(s[m.start():])
+        if b and b.art in ("senf_alle", "senf_nr"):
+            vor = s[:m.start()].rstrip(" ,;:-")
+            if not vor:
+                break
+            return [vor if vor[-1] in ".!?" else vor + ".", s[m.start():]]
+    return [s]
 
 
 def saetze(text):
@@ -113,7 +133,7 @@ def saetze(text):
         for teil in _TRENN.split(t[a:e]):
             s = teil.strip()
             if s:
-                out.append(s)
+                out.extend(_senf_am_ende(s))
     return out
 
 

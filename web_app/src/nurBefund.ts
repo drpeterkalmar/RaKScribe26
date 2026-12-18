@@ -181,7 +181,7 @@ export const senfZeile = (x: SenfPunkt): string => (x.befund || '') + (x.ergebni
 export function sttPhrasen<T extends { medical: string[]; chirp: string[] }>(basis: T, hinweise: string[] | undefined, nb: boolean): T {
   if (!nb) return basis;
   const h = (hinweise || []).filter(w => w && !basis.chirp.includes(w));
-  const befehle = ['Vorschlag übernehmen', 'Vorschlag falsch', 'Senf übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
+  const befehle = ['Vorschlag übernehmen', 'Vorschlag falsch', 'Senf übernehmen', 'Senf in den Text übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
   return { ...basis, medical: [...basis.medical, ...h, ...befehle], chirp: [...basis.chirp, ...h.slice(0, 20), ...befehle] };
 }
 

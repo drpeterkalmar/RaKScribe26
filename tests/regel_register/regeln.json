@@ -3018,6 +3018,25 @@
    }
   },
   {
+   "id": "nur-befund-senf-varianten",
+   "titel": "Senf-Befehl tolerant (Georg 18.12.2026 „Das musst du aufnehmen, wenn ich das sage.“): „Senf|Vorschlag [n] [in den Text|in den Befund|rein] übernehmen/einfügen/einsetzen“ und STT-Formen („Senfin den Text übernehmen“, „Senff“, „Semf“), mit/ohne Punkt, auch am Ende eines Abschnitts ohne Satzpunkt davor („… kein Erguss Senf übernehmen“) – immer Befehl, nie Befundtext",
+   "quelle": "Georg Riegler 18.12.2026 (RH21 Hand re., 3.35.56: „Senfin den Text übernehmen.“ stand als Text im Ergebnis; Nachtrag 1 „Das musst du aufnehmen, wenn ich das sage.“; kaiscribe-senf-befehl-varianten-n1)",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _senf_am_ende(s):",
+     "out.extend(_senf_am_ende(s))"
+    ],
+    "nur_befund_regeln.json": [
+     "(?:senf+|semp?f|vorschlag|vorschläge|vorschlaege)"
+    ],
+    "web_app/src/nurBefund.ts": [
+     "'Senf in den Text übernehmen'"
+    ]
+   }
+  },
+  {
    "id": "nur-befund-senf-falsch",
    "titel": "„Senf n falsch“: Senf-Punkt als falsch merken – kommt nie in den Befund, wird je Tag gesammelt (Übung: basis/teil_b/<Datum>.json, ohne Patientendaten) für die Senf-Verbesserung",
    "quelle": "Georg Riegler 12.12.2026 (Chat RaK Sonstiges, Konzept kaiscribe-nur-befund-KONZEPT.md §8/§9; Bau-Go „Und hiermit gibts das Go zum Bauen für die Punkte von Kaiscribe.“; kaiscribe-grundgeruest-bau-b)",

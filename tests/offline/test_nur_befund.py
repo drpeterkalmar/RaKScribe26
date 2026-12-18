@@ -208,6 +208,18 @@ with F._eingesetzt():
     B = M.befehl
     check("J1 Senf-Befehle (Ziffer/Zahlwort, zwei Nummern, alle, falsch)", (B("Senf 2 übernehmen.").nummern, B("Senf zwei übernehmen").nummern,
           B("Senf 1 und 3 übernehmen").nummern, B("Senf übernehmen.").art, B("Senf 3 falsch.").nummern) == ((2,), (2,), (1, 3), "senf_alle", (3,)))
+    # kaiscribe-senf-befehl-varianten-n1 (Georg 18.12.2026, RH21: „Senfin den Text übernehmen.“ landete als Text)
+    check("J1b Senf-Befehl tolerant: in den Text/Befund, rein, einfügen, STT „Senfin/Senff/Semf“, mit/ohne Punkt",
+          [B(t) and (B(t).art, B(t).nummern) for t in ("Senf in den Text übernehmen.", "Senfin den Text übernehmen.",
+           "Senfin den Text übernehmen", "Senff übernehmen", "Semf in den Befund übernehmen.", "Senf rein übernehmen",
+           "Vorschlag einfügen.", "Senf 2 in den Text übernehmen.", "Senf übernehmen in den Text", "Senfgelb.",
+           "Der Vorschlag wurde nicht übernommen.")]
+          == [("senf_alle", ())] * 7 + [("senf_nr", (2,)), ("senf_alle", ()), None, None])
+    check("J1c Senf-Befehl am Abschnitt-Ende ohne Satzpunkt davor = eigener Satz",
+          M.saetze("Kein Gelenkerguss Senfin den Text übernehmen") == ["Kein Gelenkerguss.", "Senfin den Text übernehmen"]
+          and M.saetze("Kein Erguss, Senf 2 übernehmen.") == ["Kein Erguss.", "Senf 2 übernehmen."]
+          and M.saetze("Der Vorschlag wurde nicht übernommen.") == ["Der Vorschlag wurde nicht übernommen."],
+          M.saetze("Kein Gelenkerguss Senfin den Text übernehmen"))
     check("J2 „unverändert“: ganz / Region / Befundsatz bleibt Befundsatz", B("Unverändert zur Voruntersuchung.").art == "unveraendert"
           and B("Knie unverändert.").regionen == frozenset({"knie"}) and B("Im Vergleich zur Voruntersuchung unverändert.").art == "unveraendert"
           and B("Gelenkspalt unverändert.") is None and B("Senfgelb.") is None)

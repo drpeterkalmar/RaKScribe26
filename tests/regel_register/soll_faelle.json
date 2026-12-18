@@ -1455,6 +1455,153 @@
    "soll_geaendert": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   {
+   "id": "NB-SENF-IN-DEN-TEXT",
+   "herkunft": "Georg 18.12.2026 RH21 (3.35.56) + Nachtrag 1 „Das musst du aufnehmen, wenn ich das sage.“, kaiscribe-senf-befehl-varianten-n1",
+   "regeln": [
+    "nur-befund-senf-varianten"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "senf": {
+    "v": 3,
+    "nr": "209912120001",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 5 · knie2r · Gelenkspalt medial ggr. verschmälert.",
+     "RH 5 · knie2r · Kleiner Gelenkerguss im Recessus suprapatellaris.",
+     "RH 5 · knie2r · Fissur am Tibiaplateau lateral fraglich.",
+     "RH 5 · knie2r · Ergebnis: Geringgradige Gonarthrose medial."
+    ],
+    "eintraege": [
+     {
+      "id": "e1",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knie2r",
+      "befund": "auffaellig"
+     }
+    ]
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Senf in den Text übernehmen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss im Recessus suprapatellaris. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Kleiner Gelenkerguss im Recessus suprapatellaris."
+  },
+  {
+   "id": "NB-SENF-STT-SENFIN",
+   "herkunft": "Georg 18.12.2026 RH21 (3.35.56) + Nachtrag 1 „Das musst du aufnehmen, wenn ich das sage.“, kaiscribe-senf-befehl-varianten-n1",
+   "regeln": [
+    "nur-befund-senf-varianten"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "senf": {
+    "v": 3,
+    "nr": "209912120001",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 5 · knie2r · Gelenkspalt medial ggr. verschmälert.",
+     "RH 5 · knie2r · Kleiner Gelenkerguss im Recessus suprapatellaris.",
+     "RH 5 · knie2r · Fissur am Tibiaplateau lateral fraglich.",
+     "RH 5 · knie2r · Ergebnis: Geringgradige Gonarthrose medial."
+    ],
+    "eintraege": [
+     {
+      "id": "e1",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knie2r",
+      "befund": "auffaellig"
+     }
+    ]
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Senfin den Text übernehmen. Senf übernehmen"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss im Recessus suprapatellaris. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Kleiner Gelenkerguss im Recessus suprapatellaris."
+  },
+  {
+   "id": "NB-SENF-AM-ENDE",
+   "herkunft": "Georg 18.12.2026 RH21 (3.35.56) + Nachtrag 1 „Das musst du aufnehmen, wenn ich das sage.“, kaiscribe-senf-befehl-varianten-n1",
+   "regeln": [
+    "nur-befund-senf-varianten"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "senf": {
+    "v": 3,
+    "nr": "209912120001",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 5 · knie2r · Gelenkspalt medial ggr. verschmälert.",
+     "RH 5 · knie2r · Kleiner Gelenkerguss im Recessus suprapatellaris.",
+     "RH 5 · knie2r · Fissur am Tibiaplateau lateral fraglich.",
+     "RH 5 · knie2r · Ergebnis: Geringgradige Gonarthrose medial."
+    ],
+    "eintraege": [
+     {
+      "id": "e1",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knie2r",
+      "befund": "auffaellig"
+     }
+    ]
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Patella in regelrechter Position Senfin den Text übernehmen"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkerguss im Recessus suprapatellaris. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Kleiner Gelenkerguss im Recessus suprapatellaris."
+  },
+  {
    "id": "NB-SENF-FALSCH",
    "herkunft": "Konzept Nur Befund Teil B §8/§9 (Georg 12.12.2026), kaiscribe-grundgeruest-bau-b",
    "regeln": [
