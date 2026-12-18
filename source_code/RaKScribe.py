@@ -5164,6 +5164,11 @@ class RaKScribeApp(ctk.CTk):
             return False
         self._normal_geruest = (a.auftrag_id, g)
         if self._nur_geruest() and g.text.strip() == (self._ibl_geruest_text or "").strip():
+            # kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58 18.12.2026 11:09: derselbe Fall neu geöffnet, „ersetzt“): das Gerüst
+            # steht unverändert da, die Nur-Befund-Sitzung gehört aber zum neuen Auftrag – ohne sie ging die alte Ansicht
+            # samt Mammo-Maske auf („Warum kommt das Kastl auf der linken Seite auf einmal.“)
+            if getattr(self, "_nb", None) is None and getattr(self, "_nb_fall_an", False):
+                self._nb_geruest(a, g)
             return True
         # kaiscribe-nervensono-n1: Nervensono öffnet leer – läuft die Nur-Befund-Sitzung dieses Falls schon, nicht neu starten
         if not g.text.strip() and getattr(self, "_nb", None) is not None \
@@ -5574,6 +5579,49 @@ class RaKScribeApp(ctk.CTk):
             f"Senf {'ja' if s.senf else 'nein'}, Vorbefund {'ja' if vb else 'nein'}")
         self._kurzhinweis("Nur Befund: Befund steht schon da – diktieren Sie nur Abweichungen · Pause/Stopp = einarbeiten"
                           " · ⏎/EOL = fertig", 6000)
+        return True
+
+    def _nb_vorbefund_nachgekommen(self, a, vb):
+        """kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58/RH74 18.12.2026, Georg: „kein Vorbefund übernommen“, obwohl Vorschlag und
+        Mammo-Maske ihn hatten): Kontext der Brücke kam NACH den Leistungen – Gerüst und Nur-Befund-Sitzung waren schon
+        ohne Vorbefund gebaut. Jetzt: Vorbefund in die Sitzung (alle Untersuchungsarten: „unverändert“, Datum), Gerüst mit
+        Vorbefund neu (Mammo §14: Vorbefund wörtlich + rote Prüfzeile) und – solange nicht von Hand geändert – neu zeigen."""
+        s = getattr(self, "_nb", None)
+        if s is None or a is None or str(getattr(s, "nr", "")) != str(getattr(a, "nr", "")) or s.vorbefund:
+            return False
+        intern_neu = None
+        try:
+            mammo = bool(getattr(self, "_nb_fall_an", False)) and _ng.mammo_an(getattr(a, "benutzer", ""))
+            cas = self._cas_hinweis_fuer_lauf()
+            if mammo and cas is not None and _ng.mammo_auftrag(cas):
+                ibl = self._ibl_fuer_lauf()
+                ctx = _pipeline_kontext(cas, ibl, a)
+                ctx.log = log
+                g = _ng.geruest(list(a.leistungen or []), RADIOLOGY_TEMPLATES, ctx,
+                                self._ibl_bausteine() if ibl else None, mammo=True)
+                if g is not None and g.intern.strip():
+                    intern_neu = g.intern
+                    self._normal_geruest = (a.auftrag_id, g)
+        except Exception:
+            log_exception("[NURBEFUND] Gerüst mit Vorbefund nicht gebaut")
+        ruhe = self._job.zustand in (_js.READY, _js.ERROR) and not getattr(self, "_erg_offen", 0)
+        unberuehrt = not s.ereignisse and not s.basis
+        try:
+            st = s.vorbefund_nachtragen(vb, intern_neu, self.result_text.get("1.0", "end-1c") if ruhe else None)
+        except Exception:
+            log_exception("[NURBEFUND] Vorbefund nicht nachgetragen")
+            return False
+        log(f"[NURBEFUND] {a.nr}: Vorbefund {vb.get('nr')} nachgekommen – Sitzung ergänzt"
+            + (", Gerüst neu" if intern_neu and s.intern == intern_neu else "")
+            + (", Feld neu" if st is not None else (", Feld später (Aufnahme läuft)" if not ruhe else "")))
+        if st is not None:
+            self._nb_anwenden(st, schritt=False)
+            if unberuehrt:
+                self._ibl_geruest_text = self.result_text.get("1.0", "end-1c")
+                self._live_letzter = self._stand_ks = self._ibl_geruest_text
+                if getattr(self, "_stand_erst_geruest", False):
+                    self._stand_erst = self._ibl_geruest_text
+            self._kurzhinweis("Vorbefund nachgekommen – im Befund eingearbeitet (bitte prüfen)", 6000)
         return True
 
     def _nb_senf(self):
@@ -7580,6 +7628,8 @@ class RaKScribeApp(ctk.CTk):
             self._maske_warnung = m.werte_abweichung()
             log(f"[MASKE] Vorbefund {vb.get('nr')} nachgekommen: {m.zerlegung.anzahl}/{len(m.felder)} Felder")
             self._maske_anzeigen()
+        if vb:
+            self._nb_vorbefund_nachgekommen(a, vb)   # kaiscribe-rh58-mammo-vb-fehlt-n1: Nur-Befund-Sitzung lief schon
         self._maske_pruefen()
 
     def _vorbefund_zeigen(self):
@@ -7811,6 +7861,15 @@ class RaKScribeApp(ctk.CTk):
             return
         e = _mk.erkennen(a.leistungen, d)
         if e is None:
+            return
+        # kaiscribe-rh58-mammo-vb-fehlt-n1 (Georg 18.12.2026, RH58: „Warum kommt das Kastl auf der linken Seite auf einmal.
+        # Das brauch ich nicht.“): nie eine Maske, solange die Nur-Befund-Ansicht für den Arzt gilt (Mammo-Gerüst-Schalter)
+        # bzw. für Kürzel im Schalter mammo_maske_aus (rg) – kp unverändert
+        kz = str(getattr(a, "benutzer", "") or "").strip().lower()
+        if (getattr(self, "_nb_fall_an", False) and _ng.mammo_an(kz)) or _ng.mammo_maske_aus(kz):
+            if getattr(self, "_maske_gesperrt_nr", None) != a.nr:
+                self._maske_gesperrt_nr = a.nr
+                log(f"[MASKE] {a.nr} ({kz}): keine Mammo-Maske (Nur-Befund-Ansicht / Schalter mammo_maske_aus)")
             return
         try:
             m = _mk.Maske(d, art=e["art"], seite=e["seite"], sono=e["sono"], vorbefund=a.vorbefund(),

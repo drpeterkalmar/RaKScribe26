@@ -3952,6 +3952,34 @@
      "\"funktion\": "
     ]
    }
+  },
+  {
+   "id": "nb-vorbefund-nachgekommen",
+   "titel": "Vorbefund kommt nach dem Öffnen (Kontext der Brücke nach den Leistungen): Nur-Befund-Sitzung übernimmt ihn für alle Untersuchungsarten („unverändert“, Datum der Voruntersuchung), Mammo-Gerüst (§14) wird mit Vorbefund neu gebaut und neu gezeigt, solange nicht von Hand geändert; „kein Vorbefund übernommen“ nennt immer den Grund (kein Vorbefund vorhanden / Brief leer / keine Mammographie / BI-RADS …); Vorbefund über die Mamma-Sono-Leistung mit eigenem Mammographie-Feld zählt als Mammo-Vorbefund; Kopf „Vergleich mit einer Untersuchung Dezember 24“ → Datum des Vorbefunds; derselbe Fall neu geöffnet („ersetzt“) startet die Nur-Befund-Sitzung wieder (nie alte Ansicht); Mammo-Maske nie, solange die Nur-Befund-Ansicht mit Mammo-Gerüst gilt, und nie für Kürzel im Schalter mammo_maske_aus (rg) – kp unverändert.",
+   "quelle": "Georg Riegler 18.12.2026 RH58 (2 Fotos: „kein Vorbefund übernommen“ ohne Grund, links die alte Mammo-Maske – „Warum kommt das Kastl auf der linken Seite auf einmal. Das brauch ich nicht.“) und RH74 („Bei RH 74 geht auch kein Vorbefund“); Peter 18.12. (RH74 = Mammo, Fix für alle Untersuchungsarten); Log rakscribe.log.1: Leistungen 11:03:20 → Gerüst „Vorbefund nein“, Kontext 11:03:21; Brief kaiscribe-rh58-mammo-vb-fehlt-n1",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "notiz": "Spätes Eintreffen nur in der EXE-Kette prüfbar (tests/offline/test_nur_befund_exe_ui.py RH58/RH74, test_vorbefund_datum.py); Soll-Fälle NB-MAMMO-RH58-VB-UEBER-SONO, NB-MAMMO-RH74-UNVERAENDERT, NB-MAMMO-OHNE-VB-GRUND = Endstand nach dem Nachtragen",
+   "pruefwort": {
+    "source_code/nb_sitzung.py": [
+     "def vorbefund_nachtragen(self, vb, intern_neu=None, feld=None):"
+    ],
+    "source_code/RaKScribe.py": [
+     "self._nb_vorbefund_nachgekommen(a, vb)",
+     "if getattr(self, \"_nb\", None) is None and getattr(self, \"_nb_fall_an\", False):",
+     "if (getattr(self, \"_nb_fall_an\", False) and _ng.mammo_an(kz)) or _ng.mammo_maske_aus(kz):"
+    ],
+    "source_code/voruntersuchung.py": [
+     "GRUND_KEIN_VB = \"kein Vorbefund vorhanden\"",
+     "def _vergleich_datum_nb(alt, d):"
+    ],
+    "source_code/normalgeruest.py": [
+     "def mammo_maske_aus(kuerzel):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"mammo_maske_aus\": {"
+    ]
+   }
   }
  ]
 }

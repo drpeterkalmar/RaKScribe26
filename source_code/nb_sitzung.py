@@ -271,6 +271,25 @@ class Sitzung:
         self.stand, self.letzter = st, st.text
         return st
 
+    def vorbefund_nachtragen(self, vb, intern_neu=None, feld=None):
+        """kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58/RH74 18.12.2026): Die Brücke schreibt den Kontext (Vorbefund) Sekunden
+        NACH den Leistungen – die Sitzung startete dann ohne Vorbefund („kein Vorbefund übernommen“, „unverändert“ →
+        „Keine Voruntersuchung vorhanden“). Vorbefund jetzt merken (gilt für alle Untersuchungsarten, jedes weitere
+        Ereignis rechnet damit), intern_neu = mit Vorbefund neu gebautes Gerüst (Mammo §14) ersetzt das alte, solange
+        nicht von Hand geändert. → neuer Stand fürs Feld, oder None (nichts zu zeigen / Feld von Hand geändert)."""
+        if not isinstance(vb, dict) or not str(vb.get("text") or "").strip() or self.vorbefund:
+            return None
+        self.vorbefund = vb
+        hand = feld is not None and self.hand_geaendert(feld)
+        neu_intern = bool(intern_neu) and intern_neu != self.intern and not self.basis and not hand
+        if neu_intern:
+            self.intern = intern_neu
+        if hand or (not neu_intern and not self.ereignisse):
+            return None
+        st = self.rechnen(self.ereignisse)
+        self.stand, self.letzter = st, st.text
+        return st
+
     def hand_geaendert(self, feld):
         return self.letzter is not None and feld != self.letzter
 

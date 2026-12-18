@@ -77,8 +77,14 @@ def ist_mammo(vb):
         return True
     if "mammo" in _norm(vb.get("untersuchung") or "") or "mammo" in _norm(vb.get("kurz") or ""):
         return True
-    # Übung/ältere Brücke ohne Kennzeichen: Brief mit eigenem Feld „Mammographie: …“ (Hausform)
-    return bool(not vb.get("untersuchung") and _MAMMO_BRIEF.search(str(vb.get("text") or "")))
+    # kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58 18.12.2026: CAS-Leistungen „RÖ-mam4“ + „US-usmo“ = „Mamma (Sono)“): Mamma-
+    # Leistung bzw. Kürzel mam* mit Brief, der ein eigenes Feld „Mammographie: …“ hat (Doppelbefund) – ebenso Übung/ältere
+    # Brücke ohne Kennzeichen
+    t = str(vb.get("text") or "")
+    if not _MAMMO_BRIEF.search(t):
+        return False
+    u = _norm(vb.get("untersuchung") or "") + " " + _norm(vb.get("kurz") or "")
+    return not u.strip() or "mamma" in u or bool(re.search(r"(?:^|\W)mam", u))
 
 
 def _seite(text):
@@ -473,6 +479,7 @@ def mammo_uebernehmen(report, raw, vb, leistungen, vorlagen, templates, definiti
 # → nur Titel + rote Zeile „kein Vorbefund übernommen – Befund bitte diktieren“ (nie ein Normalbefund mit BI-RADS 1).
 GERUEST_VB_PRUEF = "⚠ Prüfen: Vorbefund vom {d} übernommen – bitte prüfen"
 GERUEST_KEIN_VB = "⚠ Prüfen: kein Vorbefund übernommen{grund} – Befund bitte diktieren"
+GRUND_KEIN_VB = "kein Vorbefund vorhanden"   # Brücke liefert keinen (bzw. noch keinen: EXE trägt ihn nach)
 VARA_SCHWELLE = 76                     # wie die VM (ris-mods opus_senf/senf_vorbefund.VARA_SCHWELLE, Peter)
 _VB_PRUEF_ZEILE = re.compile(r"^\s*⚠\s*Prüfen:\s*(?:Vorbefund\s+vom\s+\S+\s+übernommen|kein\s+Vorbefund\s+übernommen)")
 
@@ -507,6 +514,24 @@ def senf_sperre(senf):
     return ""
 
 
+# kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58 18.12.2026, Brief „Mammographie: Vergleich mit einer Untersuchung Dezember 24. …“): Kopf
+# ohne „Im“/„Verglichen“, mit „einer“ und Monat + zweistelligem Jahr – maske.vorschlag_mit_datum kennt ihn nicht (Maske/kp
+# bleibt unberührt), hier nur im Nur-Befund-Gerüst: altes Datum → Datum des Vorbefunds.
+_VGL_KOPF_NB = re.compile(r"^(?P<kopf>(?:Im\s+)?Vergleich\s+(?:mit|zu|zur|zum)\s+(?:(?:einer|einem|der|dem|letzten|vorigen)\s+)*"
+                          r"(?:Vor\w*|Mammo[gG]ra(?:ph|f)ie\w*|Untersuchung\w*|Aufnahme\w*)\s+)(?:(?:vom|von|aus|im)\s+)?"
+                          r"(?:\d{1,2}\.\s?\d{1,2}\.\s?\d{2,4}|(?:\d{1,2}\.\s?)?" + mk._MONAT + r"\s+(?:\d{4}|\d{2})|(?:19|20)\d{2})(?!\d)",
+                          re.I)
+
+
+def _vergleich_datum_nb(alt, d):
+    neu = mk.vorschlag_mit_datum(alt, d)
+    t = " ".join(str(alt or "").split())
+    if neu.strip() != t.strip() or not d:
+        return neu
+    m = _VGL_KOPF_NB.match(t)
+    return (m.group("kopf") + "vom " + d + t[m.end():]) if m else neu
+
+
 def mammo_geruest(vb, leistungen, templates, definition=None):
     """Befund-Teil des Mammo-Abschnitts beim Öffnen. → (befund_zeilen, ergebnis_zeilen, übernommen: bool, grund).
     übernommen=False: befund_zeilen = [rote Zeile „kein Vorbefund …“], ergebnis leer. Nur deterministisch, ohne KI."""
@@ -515,10 +540,16 @@ def mammo_geruest(vb, leistungen, templates, definition=None):
     def kein(grund=""):
         return [GERUEST_KEIN_VB.format(grund=f" ({grund})" if grund else "")], [], False, grund
 
+    # kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58 18.12.2026, Georg-Foto): nie stumm – jede Absage nennt ihren Grund
     if not mdef:
-        return kein()
-    if not ist_mammo(vb) or not str((vb or {}).get("text") or "").strip():
-        return kein()
+        return kein("Mammo-Felder fehlen")
+    if not isinstance(vb, dict):
+        return kein(GRUND_KEIN_VB)
+    if not str(vb.get("text") or "").strip():
+        return kein("Vorbefund-Brief leer")
+    if not ist_mammo(vb):
+        u = " ".join(str(vb.get("untersuchung") or vb.get("kurz") or "").split())[:60]
+        return kein("Vorbefund ist keine Mammographie" + (f": {u}" if u else ""))
     d = mk.datum_kurz(vb.get("datum"))
     z = mk.zerlegen(vb.get("text"), mdef)
     if not z.felder.get("mammographie"):
@@ -539,7 +570,7 @@ def mammo_geruest(vb, leistungen, templates, definition=None):
         alt = z.felder.get(f["id"], "")
         if not alt.strip():
             continue
-        text = mk.vorschlag_mit_datum(alt, d) if f.get("vergleich") else mk.satz(alt)
+        text = _vergleich_datum_nb(alt, d) if f.get("vergleich") else mk.satz(alt)
         absaetze.append(f"{f.get('label')}: {text.strip()}")
     befund += ["\n\n".join(absaetze)] if absaetze else []
     werte = dict(z.werte)

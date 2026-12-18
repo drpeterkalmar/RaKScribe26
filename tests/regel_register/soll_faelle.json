@@ -7426,6 +7426,133 @@
     "nicht eindeutig"
    ],
    "soll_ziel": null
+  },
+  {
+   "id": "NB-MAMMO-RH58-VB-UEBER-SONO",
+   "herkunft": "Georg Riegler 18.12.2026 RH58/RH74 (rg, 3.35.56, Mammographie Kontrolle bds. + Mamma-Sono): „kein Vorbefund übernommen“ ohne Grund, obwohl Vorschlag und Maske den Vorbefund hatten – Ursache: Kontext der Brücke kam 1 s nach den Leistungen, Gerüst/Sitzung schon ohne Vorbefund gebaut; kaiscribe-rh58-mammo-vb-fehlt-n1 – Soll von Hand geprüft (synthetischer Brief, keine Patientendaten); Vorbefund kommt über die Sono-Leistung („Ultraschall der Mamma“, usmo, ohne mammo-Kennzeichen) – Brief mit eigenem Mammographie-Feld zählt als Mammo-Vorbefund",
+   "regeln": [
+    "nb-vorbefund-nachgekommen",
+    "nb-mammo-geruest"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": {
+    "datum": "2025-11-26",
+    "kurz": "usmo",
+    "untersuchung": "Ultraschall der Mamma",
+    "werte": {
+     "acr": "C",
+     "birads": "1"
+    },
+    "text": "Mammographie beidseits und Mammasonographie beidseits\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Vergleich mit einer Untersuchung Dezember 24. Keine Befundänderung. Regelrecht strukturiertes Mammaparenchym.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nUnauffälliger Befund.\nACR: C\nBIRADS: 1\n\nKontrolle in einem Jahr empfohlen.\n\nMit freundlichen Grüßen\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 26.11.2025 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Vergleich mit einer Untersuchung vom 26.11.2025. Keine Befundänderung. Regelrecht strukturiertes Mammaparenchym.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: C\nBIRADS: 1"
+  },
+  {
+   "id": "NB-MAMMO-RH74-UNVERAENDERT",
+   "herkunft": "Georg Riegler 18.12.2026 RH58/RH74 (rg, 3.35.56, Mammographie Kontrolle bds. + Mamma-Sono): „kein Vorbefund übernommen“ ohne Grund, obwohl Vorschlag und Maske den Vorbefund hatten – Ursache: Kontext der Brücke kam 1 s nach den Leistungen, Gerüst/Sitzung schon ohne Vorbefund gebaut; kaiscribe-rh58-mammo-vb-fehlt-n1 – Soll von Hand geprüft (synthetischer Brief, keine Patientendaten); RH74: Diktat „Im Vergleich zur Voruntersuchung unverändert.“ mit Mammo-Vorbefund (ACR C) → Vorbefund bleibt, nichts doppelt",
+   "regeln": [
+    "nb-vorbefund-nachgekommen"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": {
+    "datum": "2025-12-04",
+    "kurz": "mam4",
+    "untersuchung": "Mammographie Kontrolle bds.",
+    "mammo": true,
+    "werte": {
+     "acr": "C",
+     "birads": "1"
+    },
+    "text": "Mammographie beidseits und Mammasonographie beidseits\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Vergleich mit einer Untersuchung Dezember 24. Keine Befundänderung. Regelrecht strukturiertes Mammaparenchym.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nUnauffälliger Befund.\nACR: C\nBIRADS: 1\n\nKontrolle in einem Jahr empfohlen.\n\nMit freundlichen Grüßen\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Im Vergleich zur Voruntersuchung unverändert."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 04.12.2025 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Vergleich mit einer Untersuchung vom 04.12.2025. Keine Befundänderung. Regelrecht strukturiertes Mammaparenchym.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: C\nBIRADS: 1"
+  },
+  {
+   "id": "NB-MAMMO-OHNE-VB-GRUND",
+   "herkunft": "Georg Riegler 18.12.2026 RH58/RH74 (rg, 3.35.56, Mammographie Kontrolle bds. + Mamma-Sono): „kein Vorbefund übernommen“ ohne Grund, obwohl Vorschlag und Maske den Vorbefund hatten – Ursache: Kontext der Brücke kam 1 s nach den Leistungen, Gerüst/Sitzung schon ohne Vorbefund gebaut; kaiscribe-rh58-mammo-vb-fehlt-n1 – Soll von Hand geprüft (synthetischer Brief, keine Patientendaten); ohne Vorbefund: rote Zeile nennt den Grund (nie stumm)",
+   "regeln": [
+    "nb-vorbefund-nachgekommen"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "vorbefund": null,
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund vorhanden) – Befund bitte diktieren"
   }
  ]
 }

@@ -326,7 +326,7 @@ oeffnen(app, "20261215005", "n5", MAMMO)
 # Vorbefund: nur Titel + rote Zeile, nie Normalbefund), keine Mammo-Maske
 check("7: rg + Mammo → Nur-Befund-Gerüst (Mammo-Abschnitt, rote Zeile, keine Maske)", app._nb is not None
       and app._nb_aktiv() and "## Mammographie beidseits" in app.result_text.text
-      and "⚠ Prüfen: kein Vorbefund übernommen – Befund bitte diktieren" in app.result_text.text
+      and "⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund vorhanden) – Befund bitte diktieren" in app.result_text.text
       and "BI-RADS 1" not in app.result_text.text and getattr(app, "_maske", None) is None, app.result_text.text)
 app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
@@ -337,9 +337,81 @@ app = neue_app()
 app._nb_ansicht = True
 oeffnen(app, "20261215015", "n15", MAMMO)
 check("7: Schalter mammo_geruest leer → rg + Mammo wie bisher alte Ansicht", app._nb is None and not app._nb_ansicht)
+# kaiscribe-rh58-mammo-vb-fehlt-n1 (Georg 18.12.2026 „Das brauch ich nicht.“): rg bekommt auch in der alten Ansicht keine Maske
+check("7 RH58: rg (Schalter mammo_maske_aus) → auch in der alten Ansicht keine Mammo-Maske", getattr(app, "_maske", None) is None)
 app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
 _NBR.regeln()["mammo_geruest"] = _alt_mg
+app = neue_app()
+oeffnen(app, "20261215025", "n25", MAMMO, benutzer="xy")
+check("7 RH58: anderes Kürzel ohne Nur Befund → Mammo-Maske wie bisher", getattr(app, "_maske", None) is not None)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+
+# ── kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58/RH74 18.12.2026): Kontext (Vorbefund) kommt Sekunden NACH den Leistungen ──
+VB_TEXT = ("Mammographie beidseits und Mammasonographie beidseits\n\nInspektion und Palpation: Unauffällig, Axillen frei."
+           "\n\nMammographie: Vergleich mit einer Untersuchung Dezember 24. Keine Befundänderung. Regelrecht strukturiertes "
+           "Mammaparenchym.\n\nSonographie: Keine suspekten Veränderungen.\n\nErgebnis:\nUnauffälliger Befund.\nACR: C\n"
+           "BIRADS: 1\n\nMit freundlichen Grüßen")
+M58 = [L("mam4", "Mammographie Kontrolle bds.", "mammographie_beidseits", "beidseits"),
+       L("usmo", "Mamma (Sono)", "mammasonographie_beidseits", "beidseits", 2)]
+
+
+def kontext(aid, nr, vb):
+    datei(f"cas_kontext_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "zuweiser": "", "info": "",
+                                      "vorbefund": vb, "zeit": time.time()})
+
+
+app = neue_app()
+app._nb_ansicht = True
+oeffnen(app, "20261218058", "r58", M58)
+check("RH58: vor dem Kontext rote Zeile MIT Grund (nie stumm)", "⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund "
+      "vorhanden) – Befund bitte diktieren" in app.result_text.text, app.result_text.text)
+kontext("r58", "20261218058", {"nr": "20251126007", "datum": "2025-11-26", "untersuchung": "Mammographie Kontrolle bds.",
+                               "kurz": "mam4", "mammo": True, "werte": {"acr": "C", "birads": "1"}, "text": VB_TEXT})
+app._cas_einmal()
+S.pump(app, lambda: False, 0.4)
+t58 = app.result_text.text
+check("RH58: Vorbefund kommt nach → Gerüst mit Vorbefund (wörtlich bis ACR/BI-RADS + rote Prüfzeile), keine Maske",
+      "⚠ Prüfen: Vorbefund vom 26.11.2025 übernommen – bitte prüfen" in t58 and "kein Vorbefund" not in t58
+      and "Regelrecht strukturiertes Mammaparenchym." in t58 and "ACR: C" in t58 and "Grüßen" not in t58
+      and app._nb is not None and app._nb.vorbefund and getattr(app, "_maske", None) is None, t58)
+check("RH58: Sitzung-Stand = Feld (Reset zeigt den Vorbefund)", app._nb.letzter == t58
+      and "Vorbefund vom 26.11.2025" in app._nb.zuruecksetzen().text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+# RH58 11:09:57 (Log): derselbe Fall neu geöffnet („ersetzt“), unberührtes Gerüst stand noch da → früher keine Sitzung,
+# alte Ansicht + Mammo-Maske. Jetzt: Sitzung des neuen Auftrags, Vorbefund nachgetragen, keine Maske
+app = neue_app()
+app._nb_ansicht = True
+oeffnen(app, "20261218058", "r58c", M58)
+oeffnen(app, "20261218058", "r58d", M58)
+check("RH58 wieder geöffnet: Nur-Befund-Sitzung des neuen Auftrags (nicht alte Ansicht), keine Maske",
+      app._nb is not None and app._nb_aktiv() and getattr(app, "_maske", None) is None, (app._nb, app._maske))
+kontext("r58d", "20261218058", {"nr": "20251126007", "datum": "2025-11-26", "untersuchung": "Mammographie Kontrolle bds.",
+                                "kurz": "mam4", "mammo": True, "werte": {"acr": "C", "birads": "1"}, "text": VB_TEXT})
+app._cas_einmal()
+S.pump(app, lambda: False, 0.4)
+check("RH58 wieder geöffnet: Vorbefund nachgetragen", "Vorbefund vom 26.11.2025 übernommen" in app.result_text.text,
+      app.result_text.text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+
+app = neue_app()
+oeffnen(app, "20261218074", "r74", KNIE)
+app._nb_schritt({"art": "diktat", "text": "Unverändert zur Voruntersuchung."}, "Test")
+vor = app.result_text.text
+kontext("r74", "20261218074", {"nr": "20251201009", "datum": "2025-12-01", "untersuchung": "Kniegelenk re. 2 Ebenen",
+                               "kurz": "knie2r", "text": "Kniegelenk rechts\n\nBefund:\nKeine Fraktur. Gelenkspalt "
+                               "regelrecht.\n\nErgebnis:\nUnauffälliger Befund."})
+app._cas_einmal()
+S.pump(app, lambda: False, 0.4)
+t74 = app.result_text.text
+check("RH74 (alle Untersuchungsarten): „unverändert“ vor dem Kontext → danach mit Vorbefund neu gerechnet",
+      "Keine Voruntersuchung vorhanden" in vor and "Keine Voruntersuchung vorhanden" not in t74
+      and "01.12.2025" in t74, (vor, t74))
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
 with open(SCHALTER, "w", encoding="utf-8") as f:
     json.dump({"rg": "aus"}, f)
 app = neue_app()

@@ -99,6 +99,20 @@ def mammo_an(kuerzel):
     return k in [str(x).strip().lower() for x in liste]
 
 
+def mammo_maske_aus(kuerzel):
+    """kaiscribe-rh58-mammo-vb-fehlt-n1 (Georg 18.12.2026, RH58: alte Mammo-Maske links „Das brauch ich nicht.“): Kürzel
+    ohne Mammo-Maske (nur_befund_regeln.json → mammo_maske_aus.kuerzel: rg; kp nicht – Peters Maske bleibt)."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        import nur_befund as _nb   # noqa: PLC0415
+        liste = (_nb.regeln().get("mammo_maske_aus") or {}).get("kuerzel") or []
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: Maske wie bisher
+        return False
+    return k in [str(x).strip().lower() for x in liste]
+
+
 def mammo_leistungen(cas, templates):
     """Mammo-/Mamma-Sono-Leistungen des Auftrags mit Vorlage, CAS-Reihenfolge, je Vorlage+Seite einmal."""
     out, gesehen = [], set()

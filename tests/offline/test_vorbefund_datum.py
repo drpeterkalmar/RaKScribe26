@@ -239,6 +239,32 @@ erg = f.befund("Röntgen HWS. Unverändert zur Voruntersuchung Osteochondrose C5
                antworten=ant, vorbefund={"datum": "2023-12-05", "kurz": "HWS", "text": "HWS: Osteochondrose C5/6."}, kuerzel="rg")
 check("Übung (Fassung = source_code): Datum der Voruntersuchung", erg.get("fertig") and "vom 05.12.2023" in erg["report"], erg)
 
+# ───────── kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58/RH74 18.12.2026): nie stumm, Mamma-Leistung zählt, Sitzung nachtragen ─────────
+VB58 = ("Inspektion und Palpation: Unauffällig.\n\nMammographie: Vergleich mit einer Untersuchung Dezember 24. Keine "
+        "Befundänderung. Regelrecht strukturiertes Mammaparenchym.\n\nErgebnis:\nUnauffällig.\nACR: C\nBIRADS: 1")
+check("RH58: Vorbefund mit Untersuchung „Ultraschall der Mamma“ + Brief mit Mammographie-Feld = Mammo",
+      vbf.ist_mammo({"untersuchung": "Ultraschall der Mamma", "kurz": "usmo", "text": VB58}))
+check("RH58: Kürzel mam4 + Mammographie-Feld = Mammo", vbf.ist_mammo({"untersuchung": "Kontrolle", "kurz": "mam4", "text": VB58}))
+check("RH58: Knie-Vorbefund ohne Mammographie-Feld bleibt keine Mammo",
+      not vbf.ist_mammo({"untersuchung": "Kniegelenk re.", "kurz": "knie2r", "text": "Befund: Keine Fraktur."}))
+gr = [vbf.mammo_geruest(v, [], {})[3] for v in (None, {"text": " "}, {"untersuchung": "Kniegelenk re.", "text": "Keine Fraktur."})]
+check("RH58: „kein Vorbefund übernommen“ nennt immer einen Grund", all(gr) and gr[0] == "kein Vorbefund vorhanden"
+      and gr[1] == "Vorbefund-Brief leer" and "keine Mammographie" in gr[2], gr)
+b, _e, ok, _g = vbf.mammo_geruest({"datum": "2025-11-26", "untersuchung": "Ultraschall der Mamma", "kurz": "usmo",
+                                   "werte": {"acr": "C", "birads": "1"}, "text": VB58}, [], {})
+check("RH58: Doppelbefund über die Sono-Leistung → Vorbefund übernommen", ok and "Regelrecht strukturiertes" in "\n".join(b), b)
+import nb_sitzung as nbs  # noqa: E402
+s_ = nbs.Sitzung("## Kniegelenk rechts\n\n## Befund\nKeine Fraktur.", {}, kuerzel="rg", nr="1")
+st0 = s_.start()
+check("Sitzung: Vorbefund nachtragen ohne Ereignis/ohne neues Gerüst → kein neuer Stand, aber gemerkt",
+      s_.vorbefund_nachtragen({"text": "x"}, None, st0.text) is None and s_.vorbefund == {"text": "x"})
+s_ = nbs.Sitzung("## Kniegelenk rechts\n\n## Befund\nKeine Fraktur.", {}, kuerzel="rg", nr="1")
+s_.start()
+check("Sitzung: Feld von Hand geändert → Gerüst bleibt, kein neuer Stand",
+      s_.vorbefund_nachtragen({"text": "x"}, "## Neu\n\n## Befund\nY.", "von Hand") is None and "Keine Fraktur" in s_.intern)
+check("Sitzung: Vorbefund schon da → nichts", s_.vorbefund_nachtragen({"text": "y"}, None, "") is None
+      and s_.vorbefund == {"text": "x"})
+
 print()
 print("FEHLER:", fails) if fails else print("ALLE GRÜN")
 sys.exit(1 if fails else 0)
