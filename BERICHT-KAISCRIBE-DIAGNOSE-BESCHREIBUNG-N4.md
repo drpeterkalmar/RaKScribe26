@@ -36,3 +36,23 @@ Befundregeln, Georg-2011, Gerüst, Markierung, Kompakt) grün. Offline-CI-Liste 
 Tk-/Zeit-abhängige UI-Tests (test_maske_ablauf, test_live_anzeige_aus, test_sm_waechter_absturz – auf main am Mac genauso rot)
 und test_deploy_guard (Modul yaml fehlt in Python 3.14, mit Python 3.11 grün). `test_nervensono.py` (nicht in der CI-Liste)
 ist schon auf main rot (seit RH43 „Ergebnis je Untersuchung“) – Nervensono-Soll-Fälle NS-* sind grün.
+
+Kosten: Gutachter r14 ≈ 2,8 $ (185 neue Urteile, Rest aus r10 übernommen), Beschreibungs-KI 0,17 $ (fast alles aus dem Cache).
+Ziel 0 Regelverstöße / ≥ 98 % stimmig nicht erreicht; nach der Kostenbremse Rest als `kaiscribe-diagnose-beschreibung-n5` eingereiht
+(startet nach dem Einspielen).
+
+## Folgejobs
+- `kaiscribe-diagnose-beschreibung-n4-einspielen` (Brief `FOLGEJOB-KAISCRIBE-DIAGNOSE-BESCHREIBUNG-N4-EINSPIELEN.md`, + Nachtrag
+  Mammo/Halsgefäße): EINE neue Version mit allem auf main (inkl. kp-Kette), Gates, VM-Probe, Tausch im heutigen Fenster, Übung gleich.
+- `kaiscribe-diagnose-beschreibung-n5`: weiter üben (Format, Abschnitt, Widerspruch, fehlt; offene Einzelfälle im Auftrag).
+
+## Abschluss
+Georgs 5 Antworten sind eingebaut und mit eigenen Prüffällen abgesichert:
+1. Fraktur + Dislokation = ein Ergebnispunkt („… mit geringer Dislokation …“).
+2. Beinvenen mit TVT: TVT-Satz zuerst, danach „Ansonsten die V. femoralis, …“ (bisheriger Wortlaut).
+3. „Bild wie bei“ und „vereinbar mit“ bleiben wie diktiert (bei Peter (kp) unverändert).
+4. Gesperrter Mammo-Befund: diktiertes „Unverändert.“ steht als eigener Satz (wurde vorher verschluckt).
+5. Zweiter Spracherkennungs-Durchgang: nicht gebaut, als verworfen vermerkt.
+Dazu beim Üben behoben: bei Mammo steht „Zweitens“ nicht mehr im Text, Halsgefäß-Befunde landen in der richtigen Untersuchung.
+Übungsfälle: feste Fehler 46 → 38 von 326; KI-Gutachter 212 von 326 stimmig (65 %), Ziel 98 % noch offen.
+Die neue Version geht heute Abend in die Ordi und die Übung (eigener Einspiel-Auftrag), das Weiterüben läuft als n5.
