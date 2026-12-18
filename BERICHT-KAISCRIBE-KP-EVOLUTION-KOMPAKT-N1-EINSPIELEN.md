@@ -20,7 +20,7 @@
 ## Offen (Mac-Folgejob `kaiscribe-kp-evolution-freigabe-mac`, Brief `FOLGEJOB-KAISCRIBE-KP-EVOLUTION-FREIGABE-MAC.md`)
 - Freigabe-Beleg 3.35.61 (Browser, am Hetzner verboten) – ohne ihn tauscht `vm_tausch.py` nicht.
 - Tausch auf X.: Lage 19.12. 00:20 `belegt` – CASWS08 hat KaiScribe offen (Karte #859, schon offen). Rückweg bleibt `KaiScribe.exe.vor3.35.56-20261218-051046.alt`.
-- Übung gleiche Version, Messzahl (kp_mess.py, am Hetzner nicht lesbar/zu lang), Kontrolle am echten kp-Fall.
+- Übung gleiche Version, Messzahl (kp_mess.py, in diesem Lauf nicht gelaufen), Kontrolle am echten kp-Fall.
 - Tausch-Kette `…tausch-wiederholen-4` (Ziel 3.35.60) per Nachtrag auf 3.35.61 umgestellt.
 - Typprüfung/Lint Web: lief in der CI nach dem Test-Fix grün (Gesamtlauf grün).
 
