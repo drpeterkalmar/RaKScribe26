@@ -1,6 +1,6 @@
 """Gate kaiscribe-besprochenes-bauen-n3 – §9 Tagesliste „alter Wortlaut → Standard“ auch aus der Ordi (Georg 12.12.2026).
 
- A  Schalter tagesliste_ordi: rg an, kp aus, ohne Kürzel aus
+ A  Schalter tagesliste_ordi: rg und kp an, ohne Kürzel aus
  B  Maske: Namen/Nummern/Datum/E-Mail raus, Normalwortlaut bleibt; Unsicheres wird gar nicht geschrieben
  C  EXE-Sammeln: Tagesdatei je PC auf dem Lauf-Laufwerk, Fall-Kennung ohne Nr, je Fall einmal, kp/aus/leer → nichts
  D  Format-Parität: Übungsdienst (teil_b_sammeln) und EXE (tagesliste_ordi.eintragen) legen dasselbe ab
@@ -34,7 +34,7 @@ def check(name, ok, detail=""):
 
 # A – Schalter
 check("A1 rg sammelt", T.an("rg") and T.an(" RG "))
-check("A2 kp sammelt nicht, ohne Kürzel nicht", not T.an("kp") and not T.an("") and not T.an(None))
+check("A2 kp sammelt (seit kp-evolution), ohne Kürzel nicht", T.an("kp") and not T.an("") and not T.an(None))
 
 # B – Maske
 check("B1 Normalwortlaut bleibt", T.maskieren("Patella o.B.") == "Patella o.B.", T.maskieren("Patella o.B."))
@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory() as t:
     d = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
     check("C4 je Fall einmal, zweiter Fall zählt", len(d["standard"]["Patella o.B. → Patella ohne Besonderheiten."]["faelle"]) == 2
           and len(d["standard"]["Gelenkspalt re. verschmälert → Gelenkspalt rechts verschmälert"]["faelle"]) == 1, d)
-    check("C5 kp / Ordner aus / leer → nichts", T.sammeln(o, "kp", "1", PAARE, heute=TAG) is None
+    check("C5 Ordner aus / leer / Kürzel unbekannt → nichts", T.sammeln(o, "xx", "1", PAARE, heute=TAG) is None
           and T.sammeln("aus", "rg", "1", PAARE, heute=TAG) is None and T.sammeln(o, "rg", "1", [], heute=TAG) is None)
     T.sammeln(o, "rg", "4711235000", [["Befund von Herrn Huber o.B.", "Befund ohne Besonderheiten."],
                                       ["Kontrolle 123456789", "Kontrolle"]], namen=["Huber"], heute=TAG, rechner="BEFUND-3")
@@ -145,7 +145,7 @@ check("F2 im Hintergrund, Schalter + Maske, nie Wortlaut/Nr im Log", "threading.
 check("F3 Bau-Liste: hidden-import tagesliste_ordi",
       "--hidden-import=tagesliste_ordi" in (ROOT / ".github/workflows/build-exe.yml").read_text(encoding="utf-8"))
 regeln = json.loads((ROOT / "nur_befund_regeln.json").read_text(encoding="utf-8"))
-check("F4 Schalter in nur_befund_regeln.json: rg an, kp aus", regeln["tagesliste_ordi"]["kuerzel"] == ["rg"])
+check("F4 Schalter in nur_befund_regeln.json: rg und kp an", sorted(regeln["tagesliste_ordi"]["kuerzel"]) == ["kp", "rg"])
 vm = (ROOT / "tools" / "uebung" / "vm_uebung.py").read_text(encoding="utf-8")
 check("F5 VM: tagesliste_vorbefund.py im Übungspaket, Aufruf liest Übung + X:-Ordner still",
       "'tagesliste_vorbefund.py'" in vm[vm.index("PROG = "):vm.index("URL = ")] and "'--ordi', ORDI_TAGESLISTE, '--still'" in vm
