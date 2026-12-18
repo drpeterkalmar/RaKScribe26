@@ -29,8 +29,9 @@ Seit n3 prüft das Werkzeug auch Mammo-Fälle (main 3.35.6x): prüfbar jetzt 326
 | r13 (nur fest) | 282 / 44 | – | Nervensono: „Zweitens …“ nie im Text/Ergebnis, unbekannte Struktur im nummerierten Diktat bekommt ihr Ergebnis; Widerspruchstabelle: Skoliose ↔ Lordose/Kyphose + „Stellung regelrecht“, Finger-/Handwurzel-Arthrose ↔ „Gelenkspalten normal weit“, Erosion ↔ Kortikalis-Normalsatz, ACG-Arthrose ↔ AC-Normalsatz, Intima-Media-Hyperplasie/verbreiterter IMK ↔ IMT-/Carotis-Normalsatz. Keine neuen roten Fälle. |
 | r14 (Gutachter, --alt r10, KI aus Cache) | 274 / 52 (inkl. KI verworfen 12) | 212 / 326 stimmig (65 %); auf den 258 Fällen von r10: 179 (r10: 178); rg 130/210, kp 82/116 | Hauptfehler rg: Format 55, Abschnitt 48, Widerspruch 34, fehlt 32 – größter Block Mammo (Zweitens wörtlich, „Unauffälliger Befund“ ohne Ergebnis) |
 | r15 (nur fest) | 288 / 38 (Mammo 19 → 13) | – | Mammo: „Zweitens …“ nie im Text und immer ein Ergebnispunkt; diktiertes „Unauffälliger Befund.“ ist das Ergebnis (statt „Ergebnis nicht diktiert“). 6 Fälle neu grün, keine neuen roten. |
+| r16 (nur fest) | 288 / 38 | – | Halsgefäß-Befund (Intima-Media, Carotis, ACI) ohne Kopfwort → Duplex der Halsgefäße statt Abdomen/Thorax (RH21, RH49); verbreiterter Intima-Media-Komplex ersetzt den Carotis-Normalsatz. Keine neuen roten. |
 
-Tests: Regel-Gates (Register, Parität, Soll-Fälle 198/198, Qualitäts-Gate, Diagnose→Beschreibung, Satz-Bibliothek,
+Tests: Regel-Gates (Register, Parität, Soll-Fälle 209/209, Qualitäts-Gate, Diagnose→Beschreibung, Satz-Bibliothek,
 Befundregeln, Georg-2011, Gerüst, Markierung, Kompakt) grün. Offline-CI-Liste am Mac: 127/131 grün; rot nur
 Tk-/Zeit-abhängige UI-Tests (test_maske_ablauf, test_live_anzeige_aus, test_sm_waechter_absturz – auf main am Mac genauso rot)
 und test_deploy_guard (Modul yaml fehlt in Python 3.14, mit Python 3.11 grün). `test_nervensono.py` (nicht in der CI-Liste)

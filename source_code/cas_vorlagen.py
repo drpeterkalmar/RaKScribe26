@@ -724,6 +724,10 @@ _INHALT_BEGRIFFE = [
                                       r"|beckenschaufel|beckenkamm|beckenschiefstand|schenkelhals|femurkopf|sitzbein"
                                       r"|schambein|darmbein|(?<![a-zäöüß])os\s+ilium", re.I)),
     ({"knie"}, re.compile(r"kniegelenk|patell|femoropatell|femorotibial|gonarthr|tibiaplateau|menisk|kreuzband", re.I)),
+    # kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „abschnitt“ RH21): Halsgefäß-Befund ohne Kopfwort gehört zur
+    # Duplex der Halsgefäße, nicht in die Abdomen-Sono („intervertebral“ zählt NICHT – darum eigenes Muster)
+    ({"halsgefaesse"}, re.compile(r"intima-media|intima\w*\s*hyperplas|(?<![a-zäöüß])imt(?![a-zäöüß])|carotis|karotis"
+                                  r"|(?<![a-zäöüß])(?:aci|acc|ace)(?![a-zäöüß])|arteria\s+vertebralis|a\.\s?vertebralis", re.I)),
 ]
 # Wirbelsäulen-Begriffe ohne Höhe → die Wirbelsäulen-Untersuchung des Auftrags (nur wenn es genau eine gibt)
 _INHALT_WS = re.compile(r"spondyl|osteochondro|lordose|kyphose|skoliose|wirbelkörper|bandscheib|intervertebral"

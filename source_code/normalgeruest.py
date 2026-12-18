@@ -1435,7 +1435,8 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
     (r"(?<!z\.n\. )(?<!zustand nach )divertik(?!ulose)", r"glatt\s+begrenzt|gut\s+entfaltbar"),
     (r"chole[cz]ystektom|\bche\b", r"gallenblase"),
     (r"hysterektom", r"\buterus\b"),
-    (r"plaque|intima\w*\s*hyperplas|intima-media-hyperplas|stenos|verkalk",
+    (r"plaque|intima\w*\s*hyperplas|intima-media-hyperplas|stenos|verkalk|"
+     r"(?:verbreitert|verdickt)\w*\s+(?:\w+\s+){0,2}intima|intima-media\w*\s+(?:\w+\s+){0,3}(?:verdick|verbreiter)",
      r"arteri\w*\s+carotis\b.*unauffällig\s+zur\s+darstellung"),
     # kaiscribe-diagnose-beschreibung-n4 (Gutachter r10 „widerspruch“): Skoliose ↔ Lordose/Kyphose + „Stellung regelrecht“,
     # Finger-/Handwurzel-Arthrose ↔ „Gelenkspalten allseits normal weit“, Erosion ↔ „glatte und scharfe Kortikalis“

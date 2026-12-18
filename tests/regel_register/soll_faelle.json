@@ -8797,6 +8797,48 @@
     }
    ],
    "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nMammographie: Unauffälliger Befund.\n\n## Ergebnis\nUnauffälliger Befund.\nBIRADS: 1"
+  },
+  {
+   "id": "NB-N4-HALSGEFAESSE-OHNE-KOPF",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „abschnitt“ RH21, 18.12.2026): Halsgefäß-Befund ohne Kopfwort → Duplex der Halsgefäße, nicht Abdomen – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usabdf",
+     "text": "Sono Abdomen",
+     "appc": "4.0.0.4",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_weiblich",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fdcar",
+     "text": "Farbduplex Sono Carotis",
+     "appc": "4.0.1-2.6-1-3-1",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gering verbreiterter Intima-Media-Komplex beidseits."
+    },
+    {
+     "art": "diktat",
+     "text": "Sonographie des Abdomens. Geringe Steatosis hepatis."
+    }
+   ],
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringe Steatosis hepatis. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nGeringe Steatosis hepatis.\n\n\n## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nGering verbreiterter Intima-Media-Komplex beidseits. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar.\n\n## Ergebnis\nGering verbreiterter Intima-Media-Komplex beidseits."
   }
  ]
 }
