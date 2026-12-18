@@ -26,7 +26,9 @@ PFLICHT = ["kl-befund-standardsatz", "kl-ergebnis-klammer", "kl-seite-ergebnis",
            "ergebnis-nie-unauffaellig-aerobilie", "beschreibung-nicht-im-ergebnis", "ordinal-kein-satzende",
            "neue-zeile-steuerwort", "unauffaellig-kein-befundsatz", "weichteil-am-ende", "erguss-ansonsten-weichteile",
            "verlauf-oben-und-erster-punkt", "ergebnis-zweitens", "sprachkorrektur-durch", "mtp-am-fuss", "tvt-nie-dvt",
-           "enthesiopathie-befund", "nerv-unauffaellig", "trochantaer", "csa-patho-ergebnis"]
+           "enthesiopathie-befund", "nerv-unauffaellig", "trochantaer", "csa-patho-ergebnis",
+           # Georg 18.12.2026 (Rückfragen C1/C2 beantwortet)
+           "fraktur-dislokation-ein-punkt", "tvt-normalsatz-weg"]
 fails = 0
 
 

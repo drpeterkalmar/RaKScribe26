@@ -92,7 +92,7 @@ _PATHO = [
     "anconeus", "epitrochlear", "guyon", "flachbogig", "cobb", "schmorl",
     "patholog", "verdacht", "suspekt", "läsion", "herd", "verkalkung",
     "kalk", "fremdkörper", "emphysem", "infiltrat", "stauung",
-    "thromb", "vene", "axillär", "axillar",
+    "thromb", "vene", "axillär", "axillar", "tvt",
 ]
 _NEG = [
     "kein ", "keine ", "keinem ", "keinen ", "keiner ", "kein nachweis",

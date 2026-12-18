@@ -6236,7 +6236,7 @@
   },
   {
    "id": "NB-N3-HANDGELENK-ZUORDNEN",
-   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft; 18.12.2026 (n4, Gutachter r10 „widerspruch“): Erosion ersetzt den Kortikalis-Normalsatz („glatte und scharfe Begrenzung der Kortikalis“) – Soll von Hand nachgezogen",
    "regeln": [
     "nb-selbst-ueben-1712"
    ],
@@ -6278,7 +6278,7 @@
      "text": "Zweitens erosive Knochenveränderung am Os hamatum."
     }
    ],
-   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind anatomisch normal geformt und glatt begrenzt. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung der Hand rechts.\n\n\n## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Zystische Aufhellung im Os scaphoideum. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Erosive Knochenveränderung am Os hamatum. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. Zystische Aufhellung im Os scaphoideum.\n2. Erosive Knochenveränderung am Os hamatum.",
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind anatomisch normal geformt und glatt begrenzt. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung der Hand rechts.\n\n\n## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Erosive Knochenveränderung am Os hamatum. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Zystische Aufhellung im Os scaphoideum. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. Zystische Aufhellung im Os scaphoideum.\n2. Erosive Knochenveränderung am Os hamatum.",
    "soll_geaendert": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
   },
   {
@@ -8486,6 +8486,235 @@
    "soll": "## Röntgen beider Kniegelenke in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Links mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Gonarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).",
    "browser": false,
    "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "NB-GEORG1812-FRAKTUR-DISLOKATION",
+   "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft",
+   "regeln": [
+    "georg-zusammengehoerig"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "handgelr",
+     "text": "Handgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Distale Radiusfraktur."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringe Dislokation des distalen Fragments nach dorsal."
+    }
+   ],
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Distale Radiusfraktur. Geringe Dislokation des distalen Fragments nach dorsal. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nDistale Radiusfraktur mit geringer Dislokation des distalen Fragments nach dorsal."
+  },
+  {
+   "id": "NB-GEORG1812-TVT-ANSONSTEN",
+   "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft",
+   "regeln": [
+    "georg-tvt-ansonsten-1812"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "fdbvr",
+     "text": "Farbcodierte Duplexsonographie der Beinvenen",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_beinvenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "TVT der Vena poplitea rechts."
+    }
+   ],
+   "soll": "## Farbcodierte Duplexsonographie der Beinvenen rechts\n\n## Befund\nTVT der Vena poplitea rechts. Ansonsten die V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B.\n\n## Ergebnis\nTVT der Vena poplitea rechts."
+  },
+  {
+   "id": "NB-GEORG1812-VEREINBAR-WIE-DIKTIERT",
+   "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft",
+   "regeln": [
+    "georg-wie-diktiert-1812"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "sch2r",
+     "text": "Schultergelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea."
+    }
+   ],
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Verkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea.\nNormale Weichteile.\n\n## Ergebnis\nVerkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea."
+  },
+  {
+   "id": "NB-GEORG1812-BILD-WIE-BEI-WIE-DIKTIERT",
+   "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft",
+   "regeln": [
+    "georg-wie-diktiert-1812"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "sch2r",
+     "text": "Schultergelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verkalkung am Tuberculum majus, Bild wie bei Tendinosis calcarea."
+    }
+   ],
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Verkalkung am Tuberculum majus, Bild wie bei Tendinosis calcarea.\nNormale Weichteile.\n\n## Ergebnis\nVerkalkung am Tuberculum majus, Bild wie bei Tendinosis calcarea."
+  },
+  {
+   "id": "NB-GEORG1812-GESPERRT-UNVERAENDERT",
+   "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft; Vorschlag auffällig sperrt den Mammo-Vorbefund, Befund unauffällig: diktiertes „Unverändert.“ reicht als eigener Satz (vorher verschluckt)",
+   "regeln": [
+    "georg-gesperrt-unveraendert-1812"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "senf": {
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 1 · Mammo · auffällig"
+    ],
+    "eintraege": []
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nUnverändert."
+  },
+  {
+   "id": "NS-N4-ZWEITENS",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n4 (selbst üben RH80/RH82, 18.12.2026) – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradiges Karpaltunnelsyndrom links."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens geringgradiges Sulcus nervi ulnaris-Syndrom links."
+    }
+   ],
+   "soll": "## Hochauflösende Sonographie des N. medianus links\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nDer Nervus medianus wird durch das Ligamentum carpi transversum eingeengt. Mäßiggradiges Karpaltunnelsyndrom links. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMäßiggradiges Karpaltunnelsyndrom links.\n\n\n## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringgradiges Sulcus nervi ulnaris-Syndrom links. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringgradiges Sulcus nervi ulnaris-Syndrom links."
+  },
+  {
+   "id": "NS-N4-UNBEKANNT-NUMMERIERT",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n4 (selbst üben RH80/RH82, 18.12.2026) – Soll von Hand geprüft",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochaufl. Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Deutliche Verdickung des Tractus iliotibialis am Tuberculum Gerdy links."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens unauffälliger Befund am Nervus peroneus links."
+    }
+   ],
+   "soll": "## Hochauflösende Nervensonographie\n\n## Befund\nDeutliche Verdickung des Tractus iliotibialis am Tuberculum Gerdy links.\n\n## Ergebnis\nDeutliche Verdickung des Tractus iliotibialis am Tuberculum Gerdy links.\n\n\n## Hochauflösende Sonographie des N. peroneus links\n\n## Befund\nDarstellung des N. peroneus ab dem Abgang vom N. ischiadicus bis nach distal inklusive sämtlicher abgehender Endäste.\n\nDer Nervus peroneus zeigt einen unauffälligen Verlauf vom Abgang aus dem N. ischiadicus bis distal des Collum fibulae ohne Nachweis einer faszikulären oder nervalen Auftreibung. Unauffälliger Abgang des Nervus cutaneus surae lateralis. Der Nervus peroneus teilt sich regelrecht in einen Ramus profundus und Ramus superficialis.\n\nDer Ramus superficialis lässt sich über seinen gesamten Verlauf verfolgen und zeigt keine nervale Verdickung. Der Durchtritt durch die tiefe Faszie des Unterschenkels im distalen Drittel stellt sich unauffällig dar. Im weiteren Verlauf kein Nachweis eines Nerven-Knochenkonfliktes mit der distalen Fibula. Der Ramus superficialis teilt sich ca. 10 cm oberhalb des Sprunggelenks in einen Ramus cutaneus dorsalis medialis und intermedius. Entlang der Endäste keine Auffälligkeiten.\n\nDer Ramus profundus in den einsehbaren Abschnitten mit unauffälligem Verlauf und unauffälliger Darstellung des Nervs ohne Nachweis einer faszikulären oder nervalen Auftreibung. Kein Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.\n\nDie Peroneal- und anteriore Unterschenkelmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nUnauffälliger Befund am N. peroneus links."
   }
  ]
 }

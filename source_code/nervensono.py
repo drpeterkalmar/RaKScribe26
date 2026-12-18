@@ -322,6 +322,7 @@ class Plan:
     abschnitte: List[Abschnitt] = field(default_factory=list)
     hinweise: List[str] = field(default_factory=list)
     rest_unauffaellig: bool = False
+    nummeriert: bool = False                             # Arzt hat mit „Zweitens …“ nummeriert (Ergebnis auch ohne Nerv)
     diktiert: List[str] = field(default_factory=list)    # Sätze, wie sie im Befund stehen (für die Farbe)
 
 
@@ -360,6 +361,10 @@ def _ziel_finden(art, nach):
         if z:
             return " ".join(z.group(1).split()), None
     return "", None
+
+
+_ORDINAL_ANFANG = re.compile(r"^\s*(?:erstens|zweitens|drittens|viertens|fünftens|fuenftens|sechstens|siebtens|achtens|"
+                             r"neuntens|zehntens)\b[\s,:]*", re.I)
 
 
 def _satz_zerlegen(text):
@@ -418,6 +423,13 @@ def planen(diktat, cas=None, geruest_teile=()):
         return a
 
     for s in _satz_zerlegen(diktat):
+        # kaiscribe-diagnose-beschreibung-n4 (selbst üben RH82/RH84): „Zweitens …“ ist ein Steuerwort (eigener Punkt), nie
+        # Befundtext – vorher stand „Zweitens hochgradige Ringband-Stenose …“ wörtlich als 3. Ergebnispunkt
+        mo = _ORDINAL_ANFANG.match(s)
+        if mo is not None and s[mo.end():].strip():
+            s = s[mo.end():].strip()
+            s = s[:1].upper() + s[1:]
+            p.nummeriert = True
         mu = _UNAUF_KOPF.match(s)
         if mu is not None and _kopf_nerv(s[mu.end():]) is not None:
             s = s[mu.end():].rstrip(" .") + " unauffällig."
@@ -1032,7 +1044,7 @@ def stand(intern, diktat, templates, cas=None):
     blockade_diktiert = {a.eingriff for a in p.abschnitte if a.art == "blockade"}
     for a in p.abschnitte:
         if a.art == "unbekannt":
-            saetze, erg = _unbekannt_aufbereiten(a.saetze)
+            saetze, erg = _unbekannt_aufbereiten(a.saetze, p.nummeriert)
             teile.append(f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(saetze)
                          + (("\n\n## Ergebnis\n" + "\n".join(erg)) if erg else ""))
             st.diktiert += saetze
@@ -1083,7 +1095,7 @@ def _geruest_eingriff(gt):
     return None
 
 
-def _unbekannt_aufbereiten(saetze):
+def _unbekannt_aufbereiten(saetze, nummeriert=False):
     """kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Zweitens wörtlich übernommen, kein Ergebnis“): Abschnitt
     ohne erkannten Nerv – Sätze bleiben wörtlich (nie raten), aber „Zweitens …“ ist ein Sprachbefehl (Ergebnispunkt) und
     steht nie im Text; hat der Arzt nummeriert, ist das Ergebnis = die pathologischen bzw. nummerierten Sätze (ohne CSA).
@@ -1106,7 +1118,8 @@ def _unbekannt_aufbereiten(saetze):
                 and not _UNAUF.match(x):
             erg.append(_erg_ohne_csa(x))
     # ohne „Zweitens …“ bleibt es wie in §15 (Soll NS-UNBEKANNT): Diktat wörtlich, kein Ergebnis, Prüfzeile
-    return out, (erg if ordinal else [])
+    # (n4: „Zweitens“ irgendwo im Diktat – planen nimmt es schon weg – zählt genauso, RH82)
+    return out, (erg if (ordinal or nummeriert) else [])
 
 
 def geruest_anpassen(intern, cas=None):

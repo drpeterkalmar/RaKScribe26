@@ -22,7 +22,7 @@ Nicht verfügbar am Hetzner: Übungsdienst-Ablagen Okt/Nov (RHxx_rg/kp.docx, Kor
 | „<Region> nicht durchgeführt“ lässt den Abschnitt entfallen (per Klick: Abschnitt mit Cursor). | 12.12.2026 | Georg | unklar | georg-befehl-nicht-durchgefuehrt | GN-NICHT-DURCHGEFUEHRT | grün |
 | Senf per Sprache übernehmen („Senf übernehmen“ / Leisten-Zeichen S). | 12.12.2026 | Georg | unklar | nur-befund-senf-alle | NB-SENF-ALLE, NB-BIB-SENF | grün |
 | Umschalter „→ Vidierliste / → Schreibraum“ merkt sich die zuletzt gewählte Einstellung, kein Umschalten bei jedem Befund. | 12.12.2026 | Georg | ja | nur-befund-ziel | NB-NOTIZ-ZIEL | grün |
-| Nach EOL zweiter Spracherkennungs-Durchgang (anderes Chirp-Modell, Fachwörter des Falls als Hinweis), Vergleich beider Mitschriften, harmlose Hörfehler korrigie | 12.12.2026 | Georg | unklar | – | – | außerhalb KaiScribe-Befundtext (Senf/Spracherkennung) bzw. Rückfrage |
+| Nach EOL zweiter Spracherkennungs-Durchgang (anderes Chirp-Modell, Fachwörter des Falls als Hinweis), Vergleich beider Mitschriften, harmlose Hörfehler korrigie | 12.12.2026 | Georg | nein (18.12.: nur Idee) | verworfen: stt-zweiter-durchgang | – | verworfen (Georg 18.12.2026) |
 | Ansicht „Nur Befund“ ohne Diktatfenster, Änderungen erscheinen live im passenden Untersuchungsabschnitt. | 12.12.2026 | Georg | unklar | nur-befund-ansicht | NB-LIVE | grün |
 | EOL während der Einarbeitung wird vorgemerkt und danach automatisch ausgeführt. | 12.12.2026 | Georg | unklar | nur-befund-eol-vorgemerkt | NB-EOL-VORGEMERKT | grün |
 | Korrektur per Sprache („korrigiere X statt Y“), nie als Befundtext. | 12.12.2026 | Georg | unklar | nur-befund-sprachkorrektur | NB-KORRIGIERE, NB-STREICHE + Parität sprachkorrektur-durch | grün |
@@ -31,7 +31,7 @@ Nicht verfügbar am Hetzner: Übungsdienst-Ablagen Okt/Nov (RHxx_rg/kp.docx, Kor
 | Sprachbefehl „Notiz: …“ geht als Hinweis ans Sekretariat, nie in den Befund. | 12.12.2026 | Georg | unklar | nur-befund-notiz | NB-NOTIZ-ZIEL | grün |
 | Bei Ganzbein setzt das Senf-Programm den LAMA-Satz (Beinachse, HKA, MAD, Beinlängendifferenz) ins Diktat ein, sobald das LAMA-Ergebnis da ist – jetzt auch an Ge | 14.12.2026 | Georg | ja | ibl-lama | Prüfwort (Altbestand ohne Soll-Fall) | grün (Prüfwort) |
 | Reine Sono-Fälle bekommen beim Öffnen das Gerüst (Titel + Normaltext) wie Röntgen (Abdomen, Hals, Weichteile, Nerven, Lymphknoten, Achillessehne, Bewegungsappar | 14.12.2026 | unklar | unklar | georg-geruest-vor-diktat | RH57-OEFFNEN, RH9-SCHULTER-OEFFNEN | grün |
-| Ist ein Befund gesperrt, aber unauffällig, reicht das diktierte Ergebnis bzw. „Unverändert“ als eigener Satz. | 14.12.2026 | unklar | unklar | – | – | außerhalb KaiScribe-Befundtext (Senf/Spracherkennung) bzw. Rückfrage |
+| Ist ein Befund gesperrt, aber unauffällig, reicht das diktierte Ergebnis bzw. „Unverändert“ als eigener Satz. | 14.12.2026 | Georg | ja (18.12.) | georg-gesperrt-unveraendert-1812 | NB-GEORG1812-GESPERRT-UNVERAENDERT | grün |
 | Diktierte Diagnose wird im Befundtext beschrieben (KI-Schritt aus Okt/Nov wieder drin) – Pflicht, ohne sie keine Freigabe. | 16.12.2026 | unklar | ja | diagnose-beschreibt | NB-KORRIGIERE, NB-STREICHE + Parität kl-befund-standardsatz, kl-eigene-beschreibung-gewinnt | grün |
 | Vor jeder Freigabe Fähigkeiten-Vergleich (alter Weg ↔ neuer Weg) und Qualitätsvergleich an den Übungsfällen Okt/Nov. | 16.12.2026 | unklar | unklar | faehigkeiten-paritaet | RH123-DIAGNOSE-BESCHREIBT, DIAGNOSE-BESCHREIBT-KNIE-GERING-LINKS | grün |
 | Der IB-Lab-Baustein für KaiScribe entsteht auch, wenn der Bericht im dcm4chee fehlt (Ergebnisse zusätzlich direkt aus der Plaza). | 13.11.2026 | unklar | unklar | ibl-text-immer | Prüfwort (Altbestand ohne Soll-Fall) | grün (Prüfwort) |
@@ -86,17 +86,35 @@ Regeln aus dem Register + feste KaiScribe-Regeln, je ein Diktat durch denselben 
 | enthesiopathie-befund | georg-enthesiopathie | Geringe Enthesiopathie am Tibiakopf. | grün – neu 17.12. |
 | nerv-unauffaellig | georg-nerv-unauffaellig | Unauffälliger Befund. | grün – neu 17.12. |
 | trochantaer | ursula-schreibweisen | Fibroostose trochantere rechts. | grün – neu 17.12. |
-| fraktur-dislokation-ein-punkt | georg-zusammengehoerig (Georg bestätigen) | Fraktur der distalen Fibula. / Geringe Dislokation des distalen Fragments. | offen (rot, Folgeauftrag) – neu 17.12. |
-| tvt-normalsatz-weg | Widerspruch Venen (Thrombose-Normalsatz) | TVT der Vena poplitea rechts. | offen (rot, Folgeauftrag) – neu 17.12. |
+| fraktur-dislokation-ein-punkt | georg-zusammengehoerig (Georg 18.12. bestätigt) | Fraktur der distalen Fibula. / Geringe Dislokation des distalen Fragments. | grün – 18.12. |
+| tvt-normalsatz-weg | georg-tvt-ansonsten-1812 (Normalsatz mit „Ansonsten“) | TVT der Vena poplitea rechts. | grün – 18.12. |
 | csa-patho-ergebnis | 3ac + 11 (Nerv verdickt mit CSA) | Der N. medianus im Karpaltunnel verdickt mit einer CSA von 14 mm². | grün – neu 17.12. |
 
 Vorher rot und in diesem Auftrag behoben: Ergebnis „Unauffälliger Befund/Regelrechte Darstellung“ trotz diktierter Pathologie ohne Stichwort (Konkrement, Plaque, NOF, Aerobilie, TVT, Weichteilschwellung, Verlauf), „des 3. Fingers“ schnitt den Satz ab (Text verloren), „neue Zeile“ stand im Befund, Weichteil-Satz nicht am Ende (Regel 6), Erguss ohne „Ansonsten unauffällige Weichteile.“, Verlaufsvergleich nicht oben/1. Punkt, „Zweitens …“ stand wörtlich im Befund, „Korrigiere klein durch mäßig“ stand im Befund, MCP am Fuß, DVT statt TVT, „Unauffällig.“ als Befundsatz, CSA-Wert im Ergebnis.
 
-Weiter offen (bewusst „offen“ im Gate, Liste darf nur schrumpfen): Fraktur + Dislokation als EIN Ergebnispunkt (georg-zusammengehoerig – Regel „ohne Log abgeleitet, Georg bestätigen“), Thrombose-Normalsatz der Beinvenen bei diktierter TVT (Wortlaut „Ansonsten …“ fehlt im Register).
+Seit 18.12.2026 erledigt (Georgs Antworten C1/C2), offen-Liste leer – vorher offen: Fraktur + Dislokation als EIN Ergebnispunkt (georg-zusammengehoerig – Regel „ohne Log abgeleitet, Georg bestätigen“), Thrombose-Normalsatz der Beinvenen bei diktierter TVT (Wortlaut „Ansonsten …“ fehlt im Register).
 
 Nur über den KI-Schritt bzw. Prompt geregelt (Prüfwort-Gate, kein fester Nur-Befund-Fall): 3c, 3k, 3l, 3m, 3n, 3p, 3q, 3r, 3s (< 10° keine Skoliose), 3u, 3v, 3w, 3y, 3z, 3aa, 3ab, 3ae – Diktat bleibt im Nur-Befund-Weg wörtlich (georg-diktat-woertlich).
 
-## C. Rückfragen an Georg/Peter (nicht geraten)
+## C. Rückfragen an Georg/Peter – BEANTWORTET (Georg 18.12.2026: „So wie du vorgeschlagen hast“, Karte #841)
+
+Umgesetzt in kaiscribe-diagnose-beschreibung-n4, Quelle im Regel-Register „Georg 18.12.2026“, je Punkt ein Soll-Fall.
+
+1. georg-zusammengehoerig: **JA** – Fraktur + Dislokation = EIN Ergebnispunkt („Distale Radiusfraktur mit geringer Dislokation
+   des distalen Fragments nach dorsal.“), im Befund steht die Dislokation direkt hinter der Fraktur. Vermerk „ohne Log abgeleitet –
+   Georg bestätigen“ entfernt. Soll-Fall NB-GEORG1812-FRAKTUR-DISLOKATION, Parität fraktur-dislokation-ein-punkt jetzt „da“.
+2. Beinvenen-Duplex mit TVT: **JA** – der Normalsatz für die übrigen Venen bleibt im bestehenden Wortlaut mit „Ansonsten“ davor
+   („TVT der Vena poplitea rechts. Ansonsten die V. femoralis, … ohne Hinweis auf Thrombose.“), Ergebnis = TVT. Phlebo-/Duplex-
+   Satzbibliothek unverändert. Regel georg-tvt-ansonsten-1812, Soll-Fall NB-GEORG1812-TVT-ANSONSTEN, Parität tvt-normalsatz-weg „da“.
+3. 3q „Bild wie bei …“ vs. „vereinbar mit“: **WIE DIKTIERT** – kein Austausch in beide Richtungen. Regel georg-wie-diktiert-1812
+   (Nur-Befund-Weg rg), Soll-Fälle NB-GEORG1812-VEREINBAR-WIE-DIKTIERT und NB-GEORG1812-BILD-WIE-BEI-WIE-DIKTIERT. Der KI-Prompt
+   des klassischen Wegs (auch kp) tauscht weiter „vereinbar mit“ → „Bild wie bei“ – kp nur mit Peters Wort.
+4. Gesperrter, unauffälliger Befund: **JA** – das diktierte „Unverändert“ reicht als eigener Satz (Mammo-Vorbefund gesperrt,
+   vorher wurde „Unverändert.“ verschluckt). Regel georg-gesperrt-unveraendert-1812, Soll-Fall NB-GEORG1812-GESPERRT-UNVERAENDERT.
+5. Zweiter Spracherkennungs-Durchgang nach EOL: **NEIN** – nur Idee, nicht bauen. Im Register unter „verworfen“
+   (stt-zweiter-durchgang) vermerkt.
+
+<details><summary>Ursprüngliche Fragen (17.12.2026)</summary>
 
 1. georg-zusammengehoerig: Fraktur + Dislokation („Distale Radiusfraktur.“ + „Geringe Dislokation des distalen Fragments nach dorsal.“) → EIN Ergebnispunkt „… mit geringer Dislokation …“? (Register: „ohne Log abgeleitet – Georg bestätigen“)
 2. Beinvenen-Duplex mit TVT: soll der Normalsatz „… gut komprimierbar ohne Hinweis auf Thrombose“ für die übrigen Venen als „Ansonsten …“ bleiben – welcher Wortlaut?
@@ -104,3 +122,4 @@ Nur über den KI-Schritt bzw. Prompt geregelt (Prüfwort-Gate, kein fester Nur-B
 4. 14.12.: „Gesperrter, unauffälliger Befund – reicht das diktierte Ergebnis/„Unverändert“ als eigener Satz“ – war das eine Zustimmung zu einer gebauten Fähigkeit?
 5. 12.12.: zweiter Spracherkennungs-Durchgang nach EOL – gewünscht oder nur Idee?
 
+</details>

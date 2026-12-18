@@ -45,6 +45,8 @@ try:                                   # Diagnose → Beschreibung (kaiscribe-di
 except ImportError:                    # pragma: no cover
     bs = None
 
+# Regel 3q im Nur-Befund-Weg (Georg 18.12.2026, Rückfrage C3): „Bild wie bei …“ und „vereinbar mit …“ WIE DIKTIERT – kein
+# Austausch in beide Richtungen (der Nur-Befund-Weg übernimmt den diktierten Satz wörtlich, georg-diktat-woertlich).
 _HIER = os.path.dirname(os.path.abspath(__file__))
 _REGELN: Dict = {}
 
@@ -896,7 +898,7 @@ def _zahlen(s):
 
 
 def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(), templates=None, leistungen=None,
-                          je=False):
+                          je=False, satz=None):
     """§9 „Unverändert zur Voruntersuchung“ (Georg 12.12.: „alles standardisiert“) auf die Abschnitte (alle bzw. nur die
     mit diesen Regionen, „Knie unverändert“): Vorbefund nach Region zerlegt, Sätze im Ordi-Wortlaut (vorbefund_standard,
     fast gleich einem Normalsatz der heutigen Vorlage → Vorlagen-Satz), Titel von heute, Messwerte von heute (IB Lab;
@@ -929,6 +931,13 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
             continue
         sek_text = "\n".join(t["zeilen"])
         if "mamma" in reg and any(vu.ist_geruest_pruefzeile(z) for z in t["zeilen"]):
+            # Georg 18.12.2026 (Rückfrage C4): Vorbefund gesperrt (Vorschlag auffällig / Vara ≥ 76), Befund aber
+            # unauffällig → das diktierte „Unverändert“ reicht als eigener Satz (statt der roten Zeile; vorher verschluckt)
+            kein = vu.GERUEST_KEIN_VB.split("{grund}")[0]
+            s_u = " ".join(str(satz or "").split()).strip()
+            if s_u and any(z.strip().startswith(kein) and vu.GRUND_KEIN_VB not in z for z in t["zeilen"]):
+                s_u = s_u[0].upper() + s_u[1:] + ("" if s_u.endswith((".", "!", "?")) else ".")
+                t["zeilen"] = [s_u if z.strip().startswith(kein) else z for z in t["zeilen"]]
             info["abschnitte"] += 1   # §14 Mammo-Gerüst: Vorbefund steht schon da (bzw. bewusst nicht übernommen, rote Zeile)
             continue
         if "mamma" in reg:                                   # Mammo: eigene Regel (Felder, BI-RADS, Prüfzeile)
@@ -1393,7 +1402,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                     st.meldungen.append(f"✓ Satz {n} als falsch gemeldet – „{kurz}“ kommt nicht mehr "
                                         f"aus der Satz-Bibliothek (ausgeschaltet, nicht gelöscht)")
             elif b.art == "unveraendert":
-                ops.append(("unveraendert", b.regionen or None, None, None, ordnung))
+                ops.append(("unveraendert", b.regionen or None, s, None, ordnung))
                 rueck.append(lambda: ops.pop())
                 st.meldungen.append("✓ Unverändert zur Voruntersuchung" + (f" ({b.wort})" if b.wort else "")
                                     + " – Vorbefund übernommen, Titel und Messwerte von heute")
@@ -1708,7 +1717,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         elif art == "unveraendert":
             ctx = vb_ctx or {}
             neu, inf = unveraendert_anwenden(neu, ctx.get("vb"), a, [_um(_mit_punkt(s), um) for s in D], ibl_saetze, templates,
-                                             ctx.get("leistungen"), je=ng.ergebnis_je_an(kuerzel))
+                                             ctx.get("leistungen"), je=ng.ergebnis_je_an(kuerzel), satz=b)
             vb_info["pruef"] += [p for p in inf["pruef"] if p not in vb_info["pruef"]]
             vb_info["standard"] += inf["standard"]
             vb_info["nachladen"] = vb_info["nachladen"] or inf["nachladen"]

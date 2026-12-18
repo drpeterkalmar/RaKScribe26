@@ -813,32 +813,38 @@
   },
   {
    "id": "fraktur-dislokation-ein-punkt",
-   "regel": "georg-zusammengehoerig (Georg bestätigen)",
+   "regel": "georg-zusammengehoerig (Georg 18.12.2026 bestätigt)",
    "untersuchung": "SPRUNG_L",
    "diktat": [
     "Fraktur der distalen Fibula.",
     "Geringe Dislokation des distalen Fragments."
    ],
    "muss": [
-    "E:Fraktur der distalen Fibula mit"
+    "E:Fraktur der distalen Fibula mit geringer Dislokation des distalen Fragments.",
+    "B:Fraktur der distalen Fibula. Geringe Dislokation des distalen Fragments."
    ],
-   "nicht": [],
-   "status": "offen",
-   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+   "nicht": [
+    "E:2."
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026); da seit kaiscribe-diagnose-beschreibung-n4 (Georg 18.12.2026)"
   },
   {
    "id": "tvt-normalsatz-weg",
-   "regel": "Widerspruch Venen (Thrombose-Normalsatz)",
+   "regel": "georg-tvt-ansonsten-1812 (Georg 18.12.2026: Normalsatz bleibt mit „Ansonsten“)",
    "untersuchung": "BEINVENEN_R",
    "diktat": [
     "TVT der Vena poplitea rechts."
    ],
-   "muss": [],
-   "nicht": [
-    "ohne Hinweis auf Thrombose"
+   "muss": [
+    "B0:TVT der Vena poplitea rechts. Ansonsten die V. femoralis",
+    "E:TVT der Vena poplitea rechts."
    ],
-   "status": "offen",
-   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026)"
+   "nicht": [
+    "E:Kein Hinweis auf eine Thrombose"
+   ],
+   "status": "da",
+   "quelle": "kaiscribe-diagnose-beschreibung-n2 Stufe 3 (17.12.2026); da seit kaiscribe-diagnose-beschreibung-n4 (Georg 18.12.2026)"
   },
   {
    "id": "csa-patho-ergebnis",

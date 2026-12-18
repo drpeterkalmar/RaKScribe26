@@ -1222,6 +1222,69 @@ def _erg_satz(satz):
     return (neu.rstrip(" ,.") + ".") if neu.rstrip(" .,") else satz
 
 
+# georg-zusammengehoerig (Georg 18.12.2026 bestätigt): Fraktur + Dislokation/Abkippung/Gelenkbeteiligung derselben Struktur
+# = EIN Ergebnispunkt („Distale Radiusfraktur mit geringer Dislokation des distalen Fragments nach dorsal.“).
+_ZUGEHOERIG = re.compile(r"^(?:[A-ZÄÖÜ][a-zäöüß]+e\s+)?(?:Dislokation|Abkippung|Gelenkbeteiligung|Verschiebung|"
+                         r"Fragmentdislokation|Stufenbildung)\b", re.I)
+
+
+def _zugehoerig_anhaengen(t, rumpf):
+    """Diktierter Zusatz zur Fraktur („Geringe Dislokation des distalen Fragments.“) → an den Fraktur-Ergebnispunkt des
+    Abschnitts „… mit geringer Dislokation …“ (Dativ). → True, wenn angehängt."""
+    if not _ZUGEHOERIG.match(rumpf.strip()) or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
+        return False
+    _bef, erg = _rest_abschnitt(t)
+    for zi in reversed(erg):
+        z = t["zeilen"][zi]
+        if re.search(r"fraktur", z, re.I) and not re.search(r"\bmit\b.*(?:dislok|abkipp|gelenkbeteil|verschieb|stufe)",
+                                                             z, re.I):
+            zus = rumpf.strip().rstrip(".")
+            m = re.match(r"([A-ZÄÖÜ][a-zäöüß]+e)(\s+)(?=[A-ZÄÖÜ])", zus)
+            zus = (m.group(1).lower() + "r" + m.group(2) + zus[m.end():]) if m else zus
+            t["zeilen"][zi] = z.rstrip().rstrip(".") + " mit " + zus + "."
+            _hinter_fraktur(t, _bef, z.strip(), rumpf.strip())
+            return True
+    return False
+
+
+def _hinter_fraktur(t, bef, fraktur, zusatz):
+    """Befund: der Zusatz („Geringe Dislokation …“) steht direkt hinter dem Fraktur-Satz (nicht irgendwo weiter hinten)."""
+    zf = next((zi for zi in bef if fraktur in t["zeilen"][zi]), None)
+    zz = next((zi for zi in bef if zusatz in t["zeilen"][zi]), None)
+    if zf is None or zz is None:
+        return
+    z = t["zeilen"][zz]
+    i = z.find(zusatz)
+    t["zeilen"][zz] = re.sub(r"[ \t]{2,}", " ", z[:i] + z[i + len(zusatz):]).strip()
+    z = t["zeilen"][zf]
+    i = z.find(fraktur) + len(fraktur)
+    t["zeilen"][zf] = re.sub(r"[ \t]{2,}", " ", z[:i] + " " + zusatz + " " + z[i:]).strip()
+
+
+# Georg 18.12.2026 (Rückfrage C2, Beinvenen-Duplex): diktierte Thrombose/TVT → der Normalsatz für die übrigen Venen bleibt
+# im bestehenden Wortlaut, nur mit „Ansonsten“ davor; der diktierte Satz steht an seiner Stelle davor. (Phlebographie-
+# Satzbibliothek bleibt unberührt – eigener Weg.)
+_VENEN_THROMB = re.compile(r"thrombose|thrombus|thrombos|\btvt\b|\bdvt\b", re.I)
+_VENEN_NORMAL = re.compile(r"(?:ohne|kein\w*)\s+(?:\w+\s+)?hinweis\s+auf\s+(?:eine\s+)?thrombose", re.I)
+
+
+def _venen_ansonsten(t, bef, rumpf):
+    if not re.search(r"vene|phlebo|duplex", t.get("titel") or "", re.I) or not _VENEN_THROMB.search(rumpf) \
+            or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I) or _RELEVANT_NEG.search(
+                rumpf[:_VENEN_THROMB.search(rumpf).start()]) or re.search(r"muskelvene", rumpf, re.I):
+        return False
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            x = z[a:e].strip()
+            if not _VENEN_NORMAL.search(x) or rumpf.strip() in x:
+                continue
+            neu = x if re.match(r"(?:ansonsten|im übrigen)\b", x, re.I) else "Ansonsten " + x[0].lower() + x[1:]
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + rumpf.strip() + " " + neu + z[e:]).strip()
+            return True
+    return False
+
+
 def _weichteil_satz(s):
     # kaiscribe-diagnose-beschreibung-n3: „Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder
     # Verkalkungen.“ ist ein Weichteil-NORMALsatz (has_pathology sah „Verkalkungen“ trotz „ohne“)
@@ -1358,7 +1421,8 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
      r"keine?\s+(?:pathologisch\w*\s+)?lymphknoten"),
     (r"(?<!kein )(?<!keinen )erguss|ergüsse|freie\s+flüssigkeit\b(?!.*kein)", r"kein\w*\s+(?:nachweis\s+)?(?:freier\s+flüssigkeit|"
      r"\w*erguss)"),
-    (r"ac-?gelenk\w*\s*arthros|acromioclavicular\w*\s*arthros|ac-arthros|arthrose\s+(?:im|des)\s+ac-gelenk",
+    (r"ac-?gelenk\w*\s*arthros|acromioclavicular\w*\s*arthros|ac-arthros|arthrose\s+(?:im|des)\s+ac-gelenk|"
+     r"\bacg-?\s*(?:gelenk\w*)?\s*arthros",
      r"ac-gelenk\w*\s+(?:ist\s+)?(?:altersentsprechend|unauffällig|regelrecht|normal)"),
     (r"ulna[- ]?(?:plus|minus)", r"neutralstellung\s+der\s+ulna"),
     (r"hallux|metatarsus\s+primus|krallenzeh|hammerzeh|digitus\s+\w+\s+(?:varus|valgus)",
@@ -1371,8 +1435,17 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
     (r"(?<!z\.n\. )(?<!zustand nach )divertik(?!ulose)", r"glatt\s+begrenzt|gut\s+entfaltbar"),
     (r"chole[cz]ystektom|\bche\b", r"gallenblase"),
     (r"hysterektom", r"\buterus\b"),
-    (r"plaque|intima\w*\s*hyperplas|stenos|verkalk", r"arteri\w*\s+carotis\b.*unauffällig\s+zur\s+darstellung"),
-    (r"intima\w*\s*hyperplas|intima-media\w*\s+(?:\w+\s+){0,3}(?:verdick|verbreiter)|\bimt\b",
+    (r"plaque|intima\w*\s*hyperplas|intima-media-hyperplas|stenos|verkalk",
+     r"arteri\w*\s+carotis\b.*unauffällig\s+zur\s+darstellung"),
+    # kaiscribe-diagnose-beschreibung-n4 (Gutachter r10 „widerspruch“): Skoliose ↔ Lordose/Kyphose + „Stellung regelrecht“,
+    # Finger-/Handwurzel-Arthrose ↔ „Gelenkspalten allseits normal weit“, Erosion ↔ „glatte und scharfe Kortikalis“
+    (r"skolio|skoliotisch|rotationsfehlstell", r"^\s*(?:normale|harmonische)\s+(?:lordose|kyphose)\b"),
+    (r"skolio|skoliotisch|rotationsfehlstell", r"nach\s+anzahl,\s+form,\s+größe\s+und\s+stellung\s+zueinander\s+regelrecht"),
+    (r"(?:\bdip|\bpip|\bmcp|\bcmc|\bstt|\bip|interphalangeal\w*|finger\w*|daumensattel\w*)[\s-]*(?:gelenk\w*)?[\s-]*arthros|"
+     r"rhizarthros|heberden|bouchard|polyarthros", r"gelenkspalten\s+sind\s+allseits\s+normal\s+weit"),
+    (r"(?<!kein )(?<!keine )erosi(?:on|v)", r"^\s*glatte\s+und\s+scharfe\s+(?:kontur|begrenzung)\s+der\s+kortikalis"),
+    (r"intima\w*\s*hyperplas|intima-media\w*\s+(?:\w+\s+){0,3}(?:verdick|verbreiter)|\bimt\b|intima-media-hyperplas|"
+     r"(?:verbreitert|verdickt|hyperplastisch)\w*\s+(?:\w+\s+){0,2}intima",
      r"intima-media-komplex\s+.*normbereich"),
     (r"hämatom|haematom", r"ohne\s+hinweis\s+auf\s+muskelfaserrisse,\s+hämatome"),
     (r"(?<!kein )(?<!keine )(?<!ohne )(?:lipom|raumforderung|tumor|ganglion|fibrom|hämangiom|haemangiom|neurom|"
@@ -1625,6 +1698,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
                 ersetzt = True
                 break
+        if not ersetzt and alle_punkte and bef:
+            ersetzt = _venen_ansonsten(t, bef, rumpf)
         if not ersetzt and alle_punkte and bef and _NB_ORGAN and not br._VERLAUF.search(rumpf):
             ersetzt = _prothese_normalsaetze(t, bef, rumpf)
             if not ersetzt:
@@ -1652,6 +1727,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         # (z. B. „erosive Knochenveränderung“, „Gefäßsklerose“); vorher stand er nur im Befund
         ist_punkt = relevant(rumpf) or wid or (alle_punkte and ord_n and not _nur_normal(rumpf)
                                                and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", rumpf, re.I))
+        if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
+            ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
         if ist_punkt and erg and not t.get("erg_ersetzt"):
             t["zeilen"][erg[0]] = _erg_satz(rumpf) if alle_punkte else rumpf
             for zi in erg[1:]:

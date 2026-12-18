@@ -1,5 +1,5 @@
 {
- "_doc": "Regel-Register (kaiscribe-kl-tabelle-zurueck-n1, Georg Riegler 18.11.2026: „Wir haben Regeln definiert beim KaiScribe. Die müssen sitzen!!“). Jede von Georg/Peter freigegebene Befundregel mit Prüfwortlaut je Datei. tests/offline/test_regel_register.py wird rot, wenn ein Prüfwort fehlt oder eine Pflicht-Regel (Skill 1–13, 3a–3af, K&L-Tabelle 0–4 …) aus dem Register verschwindet. Wer einen Wortlaut bewusst ändert, ändert ihn hier mit (im selben Commit) und schreibt Datum + Quelle dazu. Quelle der Regeln: Hermes-Skill radiology-shoulder-dictation. status: vorhanden | ergänzt (18.11.) | unklar | ersetzt (26.11.2026: alte Regel bleibt mit Datum stehen, ersetzt_durch nennt die gültige).",
+ "_doc": "Regel-Register (kaiscribe-kl-tabelle-zurueck-n1, Georg Riegler 18.11.2026: „Wir haben Regeln definiert beim KaiScribe. Die müssen sitzen!!“). Jede von Georg/Peter freigegebene Befundregel mit Prüfwortlaut je Datei. tests/offline/test_regel_register.py wird rot, wenn ein Prüfwort fehlt oder eine Pflicht-Regel (Skill 1–13, 3a–3af, K&L-Tabelle 0–4 …) aus dem Register verschwindet. Wer einen Wortlaut bewusst ändert, ändert ihn hier mit (im selben Commit) und schreibt Datum + Quelle dazu. Quelle der Regeln: Hermes-Skill radiology-shoulder-dictation. status: vorhanden | ergänzt (18.11.) | unklar | ersetzt (26.11.2026: alte Regel bleibt mit Datum stehen, ersetzt_durch nennt die gültige). verworfen (18.12.2026): Ideen, die Georg/Peter ausdrücklich NICHT wollen (nicht bauen; kein Prüfwort).",
  "regeln": [
   {
    "id": "kl-0",
@@ -677,7 +677,7 @@
      "schreibe im Ergebnis IMMER \"Bild wie bei [Diagnose]\""
     ]
    },
-   "notiz": "unklar: Skill-Teil „‚Wie bei‘ → ‚vereinbar mit‘“ (Befundtext) widerspricht „IMMER ‚Bild wie bei‘“ – nicht übernommen, Georg fragen"
+   "notiz": "Georg 18.12.2026 (Rückfrage C3): WIE DIKTIERT – KaiScribe übernimmt den diktierten Ausdruck („Bild wie bei …“ bzw. „vereinbar mit …“), kein Austausch in beide Richtungen. Umgesetzt im Nur-Befund-Weg (rg, Regel georg-wie-diktiert-1812). Der KI-Prompt (klassischer Weg, auch kp) tauscht weiter „vereinbar mit“ → „Bild wie bei“: kp-Weg nur mit Peters Wort ändern."
   },
   {
    "id": "3r",
@@ -1245,13 +1245,17 @@
   },
   {
    "id": "georg-zusammengehoerig",
-   "titel": "Zusammengehörige Befunde derselben Struktur (Fraktur + Dislokation/Gelenkbeteiligung) = EIN Ergebnispunkt (RH 69; Regel ohne Log abgeleitet – Georg bestätigen)",
-   "quelle": "Georg Riegler 20.11.2026, Diktiertag (kaiscribe-georg-2011-n1, Sammelliste Nr. RH 69, Durchsprache 15:20)",
+   "titel": "Zusammengehörige Befunde derselben Struktur (Fraktur + Dislokation/Gelenkbeteiligung) = EIN Ergebnispunkt (RH 69): „Distale Radiusfraktur mit geringer Dislokation des distalen Fragments nach dorsal.“ – Nur-Befund-Weg: Zusatz hängt am Fraktur-Punkt (Dativ), im Befund direkt hinter dem Fraktur-Satz",
+   "quelle": "Georg Riegler 20.11.2026, Diktiertag (kaiscribe-georg-2011-n1, Sammelliste Nr. RH 69, Durchsprache 15:20); bestätigt Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ (Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C, Karte #841; kaiscribe-diagnose-beschreibung-n4) Rückfrage C1: JA",
    "datum": "2026-11-20",
    "status": "ergänzt",
    "pruefwort": {
     "radiology_prompt.txt": [
      "Beschreibungen derselben Verletzung bzw. desselben Befunds an derselben Struktur (z.B. Fraktur + ihre Dislokation/Abkippung/Gelenkbeteiligung/Fragment) bilden EINEN Ergebnispunkt"
+    ],
+    "source_code/normalgeruest.py": [
+     "def _zugehoerig_anhaengen(t, rumpf):",
+     "def _hinter_fraktur(t, bef, fraktur, zusatz):"
     ]
    }
   },
@@ -3815,7 +3819,7 @@
   },
   {
    "id": "nb-selbst-ueben-1712",
-   "titel": "Nur-Befund-Weg, Stufe 5 (selbst üben an 813 Übungsfällen bis stimmig): kein diktierter Satz geht verloren (nicht zuordenbar → erster Abschnitt + Prüfzeile); „Handgelenk rechts …“ wählt bei Hand + Handgelenk den Handgelenk-Abschnitt; „… 7 mm. Zweitens …“/„… I. Drittens …“ = Satzende, „der II. bis III. Zehe“ nicht; „Zweitens …“ ist immer ein Ergebnispunkt; Fraktur/Status post bleibt neben Osteochondrose im Ergebnis; Knie-/Hüft-TEP ersetzt die Nativ-Gelenk-Normalsätze; Organ-Befund ersetzt den Organ-Normalsatz (Sono Abdomen/Hals/Schilddrüse); Nur-Befund-Widerspruchstabelle (Mineralgehalt systemisch, Reflux, Lymphknoten, Erguss, Raumforderung, AC, Ulna, Hallux, Pfannendach, Facetten, IMT/Plaque, Divertikel, CHE, Hysterektomie, Hämatom); Sono-Allgemeinsatz → Diktat, „Ansonsten unauffällige Darstellung der umgebenden …“; Organ-/Gefäß-Diagnosen ergebnisrelevant (Splenomegalie, Steatose, Hernie …); Beinachse → Ganzbein; „Regelrechte Darstellung des …“ nur Bestätigung; Nervensono: Grad vor KTS, Ergebnis ohne fremden Nerv, unbekannt + nummeriert → Ergebnis ohne „Zweitens“. Alles nur im Nur-Befund-Weg (Schalter NUR_BEFUND rg an, kp aus) bzw. Nervensono-Schalter.",
+   "titel": "Nur-Befund-Weg, Stufe 5 (selbst üben an 813 Übungsfällen bis stimmig): kein diktierter Satz geht verloren (nicht zuordenbar → erster Abschnitt + Prüfzeile); „Handgelenk rechts …“ wählt bei Hand + Handgelenk den Handgelenk-Abschnitt; „… 7 mm. Zweitens …“/„… I. Drittens …“ = Satzende, „der II. bis III. Zehe“ nicht; „Zweitens …“ ist immer ein Ergebnispunkt; Fraktur/Status post bleibt neben Osteochondrose im Ergebnis; Knie-/Hüft-TEP ersetzt die Nativ-Gelenk-Normalsätze; Organ-Befund ersetzt den Organ-Normalsatz (Sono Abdomen/Hals/Schilddrüse); Nur-Befund-Widerspruchstabelle (Mineralgehalt systemisch, Reflux, Lymphknoten, Erguss, Raumforderung, AC, Ulna, Hallux, Pfannendach, Facetten, IMT/Plaque, Divertikel, CHE, Hysterektomie, Hämatom); Sono-Allgemeinsatz → Diktat, „Ansonsten unauffällige Darstellung der umgebenden …“; Organ-/Gefäß-Diagnosen ergebnisrelevant (Splenomegalie, Steatose, Hernie …); Beinachse → Ganzbein; „Regelrechte Darstellung des …“ nur Bestätigung; Nervensono: Grad vor KTS, Ergebnis ohne fremden Nerv, unbekannt + nummeriert → Ergebnis ohne „Zweitens“. Alles nur im Nur-Befund-Weg (Schalter NUR_BEFUND rg an, kp aus) bzw. Nervensono-Schalter.; n4 (18.12.2026): Skoliose ersetzt Lordose/Kyphose- und Stellungs-Normalsatz, Finger-/Handwurzel-Arthrose den Gelenkspalt-Normalsatz, Erosion den Kortikalis-Normalsatz, ACG-Arthrose den AC-Normalsatz, Intima-Media-Hyperplasie/verbreiterter IMK den IMT-/Carotis-Normalsatz; Nervensono: „Zweitens …“ nie im Text, unbekannte Struktur im nummerierten Diktat bekommt ihr Ergebnis",
    "quelle": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen die wir haben durch … Übe solange bis es stimmig ist“), Nachtrag 17.12. 14:00 „jeder Teil hinter Schalter, rg an/kp aus“; kaiscribe-diagnose-beschreibung-n3",
    "datum": "2026-12-17",
    "status": "ergänzt",
@@ -3826,7 +3830,8 @@
      "def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False):",
      "def _nb_systemisch(teile, diktiert):",
      "def _nb_bestaetigung(satz):",
-     "_NB_INHALT_TITEL = ["
+     "_NB_INHALT_TITEL = [",
+     "kaiscribe-diagnose-beschreibung-n4 (Gutachter r10 „widerspruch“)"
     ],
     "source_code/nur_befund.py": [
      "_EIGENE_DIAGNOSE = re.compile("
@@ -3835,14 +3840,59 @@
      "_ORDINAL_NACH = re.compile("
     ],
     "source_code/nervensono.py": [
-     "def _unbekannt_aufbereiten(saetze):",
-     "_EIGENE_STRUKTUR = re.compile("
+     "def _unbekannt_aufbereiten(saetze, nummeriert=False):",
+     "_EIGENE_STRUKTUR = re.compile(",
+     "_ORDINAL_ANFANG = re.compile("
     ],
     "tools/uebung/selbst_ueben.py": [
      "def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):"
     ]
    },
    "notiz": "Soll-Fälle NB-N3-*; Übungslauf tools/uebung/selbst_ueben.py (Bericht BERICHT-KAISCRIBE-DIAGNOSE-BESCHREIBUNG-N3.md)"
+  },
+  {
+   "id": "georg-tvt-ansonsten-1812",
+   "titel": "Beinvenen-Duplex mit diktierter Thrombose/TVT: der diktierte Satz steht an Stelle des Thrombose-Normalsatzes, der Normalsatz für die übrigen Venen bleibt im bestehenden Wortlaut mit „Ansonsten“ davor („TVT der Vena poplitea rechts. Ansonsten die V. femoralis, … ohne Hinweis auf Thrombose.“); Ergebnis = diktierte Thrombose. Phlebographie-/Duplex-Satzbibliothek unverändert",
+   "quelle": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ (Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C, Karte #841; kaiscribe-diagnose-beschreibung-n4) Rückfrage C2: JA",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def _venen_ansonsten(t, bef, rumpf):",
+     "\"Ansonsten \" + x[0].lower() + x[1:]"
+    ],
+    "source_code/befund_regeln.py": [
+     "\"axillar\", \"tvt\","
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "\"axillar\", \"tvt\","
+    ]
+   }
+  },
+  {
+   "id": "georg-wie-diktiert-1812",
+   "titel": "„Bild wie bei …“ / „vereinbar mit …“ WIE DIKTIERT (Befund und Ergebnis), kein Austausch in beide Richtungen (Nur-Befund-Weg)",
+   "quelle": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ (Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C, Karte #841; kaiscribe-diagnose-beschreibung-n4) Rückfrage C3: wie diktiert",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "Regel 3q im Nur-Befund-Weg (Georg 18.12.2026, Rückfrage C3)"
+    ]
+   }
+  },
+  {
+   "id": "georg-gesperrt-unveraendert-1812",
+   "titel": "Mammo-Vorbefund gesperrt (Vorschlag auffällig / Vara ≥ 76), Befund aber unauffällig: das diktierte „Unverändert“ reicht als eigener Satz – ersetzt die rote Zeile „kein Vorbefund übernommen … Befund bitte diktieren“ (vorher wurde es verschluckt)",
+   "quelle": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ (Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C, Karte #841; kaiscribe-diagnose-beschreibung-n4) Rückfrage C4: JA",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "Georg 18.12.2026 (Rückfrage C4)",
+     "je=ng.ergebnis_je_an(kuerzel), satz=b)"
+    ]
+   }
   },
   {
    "id": "nb-mammo-geruest",
@@ -4105,6 +4155,15 @@
      "def _satz_seite(satz):"
     ]
    }
+  }
+ ],
+ "verworfen": [
+  {
+   "id": "stt-zweiter-durchgang",
+   "titel": "Zweiter Spracherkennungs-Durchgang nach EOL (anderes Chirp-Modell, Fachwörter des Falls als Hinweis, Vergleich beider Mitschriften)",
+   "quelle": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ (Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C, Karte #841; kaiscribe-diagnose-beschreibung-n4) Rückfrage C5: NEIN – nur Idee, nicht bauen",
+   "datum": "2026-12-18",
+   "status": "verworfen"
   }
  ]
 }
