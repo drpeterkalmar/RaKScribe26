@@ -22,3 +22,18 @@ Stand: X: unverändert **3.35.56** (sha e54c160ff885). 3.35.59 freigegeben, Taus
 ## Weiter
 Folgejob `kaiscribe-3-35-59-tausch-wiederholen-2` (frühestens 20:45, gleiche Antwort-Adresse), Kette alle ~2 h bis
 spätestens Mo 21.12. 06:20; dann ggf. eine Zeile „bitte an CASWS08 KaiScribe schließen“.
+
+# kaiscribe-3-35-59-tausch-wiederholen-2 (Fr 18.12.2026, Lauf 20:46–20:55)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 20:51 erneut **belegt** → Glied 3 eingereiht.
+
+- Lage 20:49: CASWS08 „laeuft“ (alter_min=1, 3.35.56), übrige PCs beendet; Ruhe: letzte Diktat-Ablage vor 457 min.
+- `vm_tausch.py exe 3.35.59 9f2b5b26…4c00 … --trotzdem` 20:51: `KS_TAUSCH=belegt` („nicht umbenennbar“). Keine Gewalt.
+- 3.35.60: `docs/freigabe/3.35.60.md` sagt FREIGEGEBEN, aber `freigabe.py ok 3.35.60 --commit 3.35.60` rot – die
+  `3.35.60.json` ist nicht in main (gitignoriert, nicht mit `add -f` eingecheckt). Nicht selbst nachgebaut; bleibt 3.35.59,
+  bis der RH43-Einspieljob den Beleg nachreicht.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+
+## Weiter
+`kaiscribe-3-35-59-tausch-wiederholen-3`, not_before 18.12. 22:52, `--after` Glied 2, Antwort telegram:-5447406641;
+Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-2/folge3.prompt`. Antwort von Glied 2 = keine.
