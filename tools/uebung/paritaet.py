@@ -411,7 +411,10 @@ def tag_pruefen(basis, tag, quelle, version=None, ablage=None, rechner=None, nur
             z["gleich"] += 1
         else:
             grund = ("Vorlagen " + "/".join(o["vorlagen"]) + " ≠ " + "/".join(u.get("vorlagen") or [])
-                     if o["vorlagen"] != u.get("vorlagen") else "Prüfzeilen" if o_hin != u.get("hinweise") else "Text")
+                     if o["vorlagen"] != u.get("vorlagen") else
+                     "Prüfzeilen nur EXE " + json.dumps([x[:90] for x in o_hin if x not in (u.get("hinweise") or [])], ensure_ascii=False)
+                     + " nur Übung " + json.dumps([x[:90] for x in (u.get("hinweise") or []) if x not in o_hin], ensure_ascii=False)
+                     if o_hin != u.get("hinweise") else "Text")
             z["abweichend"].append(f"{fid}: {grund}")
         for x in luecken(o, f.templates, f.cv):
             z["luecken"].append(f"{fid}: {x}")

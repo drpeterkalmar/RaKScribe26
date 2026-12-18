@@ -156,7 +156,9 @@ class Fassung:
         ik = None
         if ibl_liste and self.ibl is not None:
             bausteine = self.ibl.aus_liste([dict(x) for x in ibl_liste])
-            if bausteine and any(self.ibl.hat_inhalt(b) for b in bausteine):
+            if bausteine:
+                # rh43-einspielen: wie RaKScribe._ibl_fuer_lauf – nur IblKontext.__bool__ (befundteil/ergebnis roh) entscheidet;
+                # die strengere hat_inhalt-Auswahl ließ Übung ≠ EXE (Hüft-TEP + HIPPO „rechts“: Seiten-Beleg ging verloren)
                 k = self.ibl.IblKontext(bausteine, cas_leistungen=list(leistungen or []))
                 ik = k if k else None
         felder = dict(templates=self.templates, display_names=self.display, prompt=self.prompt, llm=llm,

@@ -154,6 +154,17 @@ def soll_abfangen(ctx):
             elif isinstance(o, list):
                 for v in o:
                     sammeln(v)
+        # rh43-einspielen: Anthropic-Körper = Modellname + max_tokens … + messages + system; nur die Nachricht ist der Prompt
+        # (sonst beginnt der Text mit dem Modellnamen und die Beschreibungs-Attrappe erkennt ihn nicht)
+        if isinstance(j, dict) and isinstance(j.get("messages"), list):
+            for m in j["messages"]:
+                c = m.get("content") if isinstance(m, dict) else None
+                if isinstance(c, str):
+                    teile.append(c)
+                for blk in c if isinstance(c, list) else []:
+                    if isinstance(blk, dict) and isinstance(blk.get("text"), str):
+                        teile.append(blk["text"])
+            return "".join(teile)       # fest + rest = der Prompt (maskiertAnthropic teilt ihn nur in zwei Blöcke)
         sammeln(j)
         return "\n".join(teile)
 
@@ -170,6 +181,10 @@ def soll_abfangen(ctx):
     ctx.route("https://aiplatform.eu.rep.googleapis.com/**", gem)
     ctx.route("https://api.anthropic.com/**", anth)
     ctx.route("https://www.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json", body='{"files":[]}'))
+
+    # rh43-einspielen: die KI-Beschreibung zur Diagnose (nbBeschreiben) läuft nur mit Anthropic-Schlüssel im Browser; die
+    # Soll-Fälle mit Beschreibung (soll_mit_ki) brauchen ihn, das Modell ist die Attrappe oben (kein echter Aufruf)
+    ctx.add_init_script("try { localStorage.setItem('anthropic_api_key', 'sk-ant-soll-attrappe'); } catch (e) {}")
 
 
 def feld_lesen(pg):
