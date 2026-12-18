@@ -1,0 +1,24 @@
+# kaiscribe-3-35-59-tausch-wiederholen (Fr 18.12.2026, Lauf 18:30–18:50)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). 3.35.59 freigegeben, Tausch **belegt** → Folgejob +2 h.
+
+- Lage 18:35 / Tausch-Versuch 18:38 (`vm_tausch.py exe 3.35.59 … --trotzdem`): `KS_TAUSCH=belegt` – KaiScribe.exe auf X:
+  an CASWS08 offen (Wächter CASWS08 „laeuft“, Lebenszeichen 0–1 min, Version 3.35.56). Ruhe: letzte Diktat-Ablage > 320 min.
+  Keine Gewalt, kein RDP, nichts an CASWS08/casmed.
+- Release-EXE 3.35.59 frisch geladen, sha256 9f2b5b2663b3…a46a44c00 = Soll (57754218 Bytes),
+  `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen/rel3.35.59/KaiScribe.exe`.
+- main hat 3.35.60 (RH43), aber **ohne** Freigabe-Beleg → nicht nehmen, solange `docs/freigabe/3.35.60.json` fehlt/rot.
+- Rückweg unverändert: jüngste Sicherung `KaiScribe.exe.vor3.35.56-20261218-051046.alt` (sha 0e75321e7a71); 37 Sicherungen.
+
+## Am Hetzner nötig gewordene Fixes (committet)
+- `docs/freigabe/3.35.59.json` fehlte (JSON ist gitignoriert, ging mit der Arbeitskopie des Vorgängers verloren) → aus dem
+  eingecheckten `3.35.59.md` wiederhergestellt; `code_stand` des Tags 3.35.59 = Beleg (a31e62eba832-…-1522b4ba2f65),
+  `freigabe.py ok 3.35.59 --commit 3.35.59` grün. Mit `git add -f` eingecheckt.
+- `tools/buero/vm_tausch.py`: am Hetzner (Linux) automatisch `VM_SSH_HOST=dexa-vm-admin` (sonst scp „Connection closed“);
+  fehlt das Vaultwarden-Kennwort rakauto, Ersatzweg `tools/buero/vm_tausch_task.ps1` (Einmal-Aufgabe als angemeldetes
+  rakauto, Interactive, mit X:, Aufgabe danach weg). Hängengebliebener `signal.alarm(120)` aus `kennwort()` wird
+  zurückgenommen (sonst rc 142 nach 2 min).
+
+## Weiter
+Folgejob `kaiscribe-3-35-59-tausch-wiederholen-2` (frühestens 20:45, gleiche Antwort-Adresse), Kette alle ~2 h bis
+spätestens Mo 21.12. 06:20; dann ggf. eine Zeile „bitte an CASWS08 KaiScribe schließen“.

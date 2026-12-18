@@ -1,0 +1,24 @@
+{
+ "version": "3.35.59",
+ "commit": "cdbc2981769101a433080a288f17fb776d18f2e2",
+ "code_stand": "a31e62eba832-85b686188539-aeb0e066b5c3-1522b4ba2f65",
+ "zeit": "2026-12-18T16:36:35",
+ "soll_exe": {
+  "faelle": 187,
+  "gruen": 187,
+  "regeln_ohne_fall": []
+ },
+ "browser_soll": {
+  "faelle": 163,
+  "gruen": 163
+ },
+ "diagnose_beschreibung": true,
+ "faehigkeiten_paritaet": true,
+ "qualitaet_gate": true,
+ "browser_probe": true,
+ "browser_nb_aufnahme": true,
+ "gate_vm": "grün (siehe 3.35.59.md)",
+ "freigegeben": true,
+ "grund": "",
+ "wiederhergestellt_aus": "docs/freigabe/3.35.59.md (JSON ging mit der Arbeitskopie kaiscribe-rh58-mammo-vb-fehlt-n1-einspielen verloren; code_stand von Tag 3.35.59 = Beleg) – kaiscribe-3-35-59-tausch-wiederholen 18.12.2026"
+}

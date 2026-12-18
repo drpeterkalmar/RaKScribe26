@@ -30,6 +30,8 @@ RIS = os.path.expanduser('~/dev/ris-mods')
 sys.path.insert(0, os.path.join(RIS, 'automaten_vm', 'mac'))
 Z = 'C:\\RaK\\einrichtung\\ks_tausch'
 TAUSCH_PS1 = os.path.join(RIS, 'ordi-hermes', 'kaiscribe_x_tauschen.ps1')
+if sys.platform.startswith('linux') and not os.environ.get('VM_SSH_HOST'):
+    os.environ['VM_SSH_HOST'] = 'dexa-vm-admin'  # Hetzner: ssh-config-Eintrag statt rakadmin@IP (scp sonst „Connection closed“)
 
 KOPF = r"""$ErrorActionPreference = 'Continue'
 $W = Join-Path $env:LOCALAPPDATA 'hermes\work\ks_tausch'
@@ -66,7 +68,17 @@ def lauf(ps1_text, hoch=(), frist=900):
                     "$a = @('/c', 'C:\\RaK\\laufwerke.cmd', 'powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "
                     "'%s\\ks_schritt.ps1')\n& cmd.exe @a 2>&1 | ForEach-Object { \"$_\" }\n'PS_RC=' + $LASTEXITCODE\n" % Z)
         AV.hoch(q, h, Z + '\\huelle.ps1')
-        _rc, aus = AV.alskonto(q, Z + '\\huelle.ps1', frist)
+        try:
+            _rc, aus = AV.alskonto(q, Z + '\\huelle.ps1', frist)
+        except (Exception, SystemExit) as e:  # noqa: BLE001 – Hetzner: Vaultwarden-Eintrag rakauto fehlt (VwEintragFehlt)
+            # Ersatzweg (kaiscribe-3-35-59-tausch-wiederholen, 18.12.2026): als rakadmin Einmal-Aufgabe für das
+            # angemeldete Konto rakauto (Interactive, ohne Kennwort, mit X:), Ausgabe aus Datei, Aufgabe danach weg.
+            import signal  # noqa: PLC0415
+            signal.alarm(0)  # kennwort() hat alarm(120) gesetzt und nicht zurückgenommen (sonst rc 142 mitten im Lauf)
+            print('alskonto nicht möglich (%s) – Ersatzweg Einmal-Aufgabe rakauto' % type(e).__name__)
+            name = 'k' + str(os.getpid())
+            _rc, aus = AV.ps(q, os.path.join(HIER, 'vm_tausch_task.ps1'), '-Name %s -Frist %d' % (name, frist), '',
+                             frist + 120)
     print(aus)
     return aus
 
