@@ -7072,6 +7072,270 @@
     "Unauffälliger Befund.",
     "Nerv nicht erkannt"
    ]
+  },
+  {
+   "id": "TSK-HUEFTE-RE-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes rechts.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ]
+  },
+  {
+   "id": "TSK-HUEFTEN-BDS-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hü2",
+     "text": "Hüftgelenke bds. ap/ax.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Hüftgelenk beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes beidseits.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ]
+  },
+  {
+   "id": "TSK-HUEFT-TEP-LI-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hüpl",
+     "text": "Hüfte li./Endoproth.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nHüftgelenk: Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation, keine Sinterung des Schaftes). Kein Anhaltspunkt für eine periprothetische Fraktur oder Luxation. Regelrechte knöcherne Integration bzw. intakter Zementmantel. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ]
+  },
+  {
+   "id": "TSK-BECKEN-HUEFTE-RE-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Gelenkflächen glatt und kongruent, Gelenkspalten normal weit. Keine Coxarthrosezeichen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes rechts.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ]
+  },
+  {
+   "id": "TSK-BECKEN-HUEFTEN-BDS-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hü2",
+     "text": "Hüftgelenke bds. ap/ax.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Gelenkflächen glatt und kongruent, Gelenkspalten normal weit. Keine Coxarthrosezeichen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes beidseits.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ]
+  },
+  {
+   "id": "TSK-BECKEN-HUEFT-TEP-LI-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüpl",
+     "text": "Hüfte li./Endoproth.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\nHüft-TEP (prothetisch versorgt): Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Regelrechte knöcherne Integration. Ungehinderte Abduktion.\nWeichteile: Keine pathologischen Verkalkungen.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ]
+  },
+  {
+   "id": "TSK-KNIE-LI-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "kniel",
+     "text": "Kniegelenk links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes links.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ]
+  },
+  {
+   "id": "TSK-HUEFT-OP-OHNE-SEITE-OEFFNEN",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "soll": "## Hüftgelenk in 2 Ebenen\n\n## Befund\nHüftgelenk: Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation, keine Sinterung des Schaftes). Kein Anhaltspunkt für eine periprothetische Fraktur oder Luxation. Regelrechte knöcherne Integration bzw. intakter Zementmantel. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
+   "soll_hinweise": [
+    "Seite weder in der CAS-Leistung noch im Diktat"
+   ]
+  },
+  {
+   "id": "TSK-BECKEN-HUEFT-OP-SEITE-LINKS",
+   "herkunft": "Georg 18.12.2026 (kaiscribe-titel-seite-becken-hueft-kombi-n1), CAS-Leistungen wie ris-mods katalog/kuerzel_vorlage.tsv",
+   "regeln": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Seite links."
+    }
+   ],
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\nHüft-TEP (prothetisch versorgt): Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Regelrechte knöcherne Integration. Ungehinderte Abduktion.\nWeichteile: Keine pathologischen Verkalkungen.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
+   "nicht_hinweise": [
+    "Seite weder"
+   ],
+   "soll_ziel": null
   }
  ]
 }

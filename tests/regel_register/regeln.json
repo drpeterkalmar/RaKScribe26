@@ -3908,6 +3908,30 @@
      "not (rest.strip() and re.search(r\"(?:nach|auf)$\", n))"
     ]
    }
+  },
+  {
+   "id": "georg-titel-seite-becken-hueft-kombi",
+   "titel": "Gerüst/Nur Befund (EXE + Übung): Seite IMMER im Titel („Hüftgelenk rechts in 2 Ebenen“, aus CAS-Leistung, sonst Diktat; fehlt sie überall → rote Prüfzeile „Seite weder … – bitte prüfen“ in der Hinweisleiste, nie raten); nie ein Titel „Hüftprothese“ (Prothese steht im Befund/Ergebnis); Beckenübersicht + Hüfte (auch Endoprothese) im selben Auftrag → IMMER EIN Kombibefund mit der Kombi-Vorlage (ISG + Symphyse, HIPPO), Titel „Beckenübersicht und Hüftgelenk <Seite> in 2 Ebenen“ bzw. „Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen“ (Wortlaut rg-Befunde Nov 2026). kp-Kompakt und klassischer Weg (KOMBI_TITEL) unverändert. Test test_titel_seite_kombi",
+   "quelle": "Georg Riegler 18.12.2026 („Die Seite muss auch in der Überschrift stehen. Eine Überschrift Hüftprothese gibt es nicht! Nur ein Hüftgelenk. … Wenn Becken und Hüfte kommt mach immer einen Kombinationsbefund.“), kaiscribe-titel-seite-becken-hueft-kombi-n1",
+   "datum": "2026-12-18",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "KOMBI_TITEL_NB = \"Beckenübersicht und Hüftgelenk{seite} in 2 Ebenen\"",
+     "KOMBI_TITEL_NB_BDS = \"Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\"",
+     "HUEFT_TITEL = \"Hüftgelenk{seite} in 2 Ebenen\"",
+     "def becken_huefte_kombi(roh, templates, unters=None):",
+     "roh, kombi = becken_huefte_kombi(roh, templates, unters) if roh else (roh, None)",
+     "intern, _t_aend = titel_normieren(intern)"
+    ],
+    "source_code/nur_befund.py": [
+     "intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu,",
+     "st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]"
+    ],
+    ".github/workflows/test.yml": [
+     "run: python tests/offline/test_titel_seite_kombi.py"
+    ]
+   }
   }
  ]
 }

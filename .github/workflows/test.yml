@@ -102,6 +102,8 @@ jobs:
         run: python tests/offline/test_schulter_ergebnis.py
       - name: Kombibefund Becken + Hüfte – zwei KI-Titel werden EIN Teil (Kanban #566, 20 Läufe)
         run: python tests/offline/test_kombi_ein_titel.py
+      - name: Titel mit Seite, nie „Hüftprothese“, Becken + Hüfte = EIN Kombibefund im Gerüst/Nur Befund (Georg 18.12.2026)
+        run: python tests/offline/test_titel_seite_kombi.py
       - name: Markierung im Ergebnis überdiktiert – K&L-Grad und Standardsatz nachziehen (Kanban #567)
         run: python tests/offline/test_kl_nach_ersetzen.py
       - name: EXE-Import ohne Seiteneffekte (UI + main)

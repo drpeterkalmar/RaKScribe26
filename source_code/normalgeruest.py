@@ -496,6 +496,188 @@ class Geruest:
     ibl: object = None                # ibl_bausteine.Einsatz (behandelt/eingesetzt) – EXE: Stand der IB-Lab-Werte
 
 
+# ── kaiscribe-titel-seite-becken-hueft-kombi-n1 (Georg 18.12.2026, stehende Regeln, Gerüst = Nur-Befund-Weg + Übung) ──
+# „Die Seite muss auch in der Überschrift stehen. Eine Überschrift Hüftprothese gibt es nicht! Nur ein Hüftgelenk.
+#  Kombinationsbefund Beckenübersicht mit Hüfte fehlt auch noch. Wenn Becken und Hüfte kommt mach immer einen
+#  Kombinationsbefund.“
+# 1. Seite im Titel (CAS-Leistung, sonst Diktat – nur_befund.titel_seite_aus_diktat); fehlt sie überall → Hinweisleiste
+#    SEITE_FEHLT (rot, nie raten).
+# 2. Titel nie „Hüftprothese …“ → „Hüftgelenk <Seite> in 2 Ebenen“; die Prothese steht im Befund/Ergebnis (Vorlage).
+# 3. Beckenübersicht + Hüfte (auch Hüft-OP/Endoprothese) im selben Auftrag → EIN Abschnitt mit der Kombi-Vorlage
+#    (Beckenübersicht inkl. ISG + Symphyse, Hüftgelenk, HIPPO wie bisher), Titel im Wortlaut der rg-Befunde Nov 2026
+#    (casdb, Wortlaut-Jahresauswertung): „Beckenübersicht und Hüftgelenk rechts in 2 Ebenen“, beidseits „Beckenübersicht
+#    und Hüftgelenke beidseits in 2 Ebenen“. Der klassische Weg (pipeline/KOMBI_TITEL, kp) bleibt unverändert.
+# Regel-Register „georg-titel-seite-becken-hueft-kombi“, Test tests/offline/test_titel_seite_kombi.py.
+BECKEN_VORLAGE = "beckenübersicht_stehend"
+HUEFT_VORLAGEN = ("hüftgelenk_in_2_ebenen", "hüftprothese")
+KOMBI_VORLAGE = "beckenübersicht_und_hüfte"
+KOMBI_TEP = "beckenübersicht_mit_einseitiger_hüftprothese"
+KOMBI_TEP_BDS = "beckenübersicht_mit_beidseitiger_hüftprothese"
+KOMBI_TITEL_NB = "Beckenübersicht und Hüftgelenk{seite} in 2 Ebenen"
+KOMBI_TITEL_NB_BDS = "Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen"
+HUEFT_TITEL = "Hüftgelenk{seite} in 2 Ebenen"
+SEITE_FEHLT = "{name}: Seite weder in der CAS-Leistung noch im Diktat – bitte prüfen (wird nicht geraten)"
+_SEITE = r"(?:\s+(?P<seite>rechts|links|beidseits))?"
+_KOMBI_ALT = re.compile(r"^(?:Beckenübersicht und Hüfte|Beckenübersicht und Hüftgelenke?|Beckenübersicht mit einseitiger "
+                        r"Hüftprothese|Becken a\.-p\. \(im Stand\) mit beidseitiger Hüftprothese|Beckenübersicht mit "
+                        r"beidseitiger Hüftprothese)" + _SEITE + r"(?:\s+in 2 Ebenen)?$"
+                        # klassischer Weg (br.KOMBI_TITEL, Grundregel in der IB-Lab-Kette des Gerüsts) bzw. Prothesen-Kombi
+                        r"|^Becken sowie Hüftgelenke? in 2 Ebenen" + _SEITE.replace("seite", "seite2")
+                        + r"(?:\s+nach\s+Hüft-TEP)?$", re.I)
+_PROTHESE_TITEL = re.compile(r"^Hüft(?:gelenk)?(?:prothese|-?TEP|endoprothese|totalendoprothese)" + _SEITE
+                             + r"(?:\s+in 2 Ebenen)?$", re.I)
+_SEITE_IM_TITEL = re.compile(r"(?<![a-zäöüß])(?:rechts|links|beidseits|beidseitig\w*|re\.|li\.|bds\.?|beide[rn]?|"
+                             r"rechte[nrs]?|linke[nrs]?)(?![a-zäöüß])", re.I)
+# ohne Seiten-Hinweis: Ganzbein (Seite nur mit IB-Lab-Beleg, Regel ibl-seite-beleg/RH57), Nervensono (§15 eigene Regel)
+_SEITE_NIE_PRUEFEN = re.compile(r"ganzbein|nerv|plexus", re.I)
+
+
+def kombi_titel(seite=""):
+    """Titel des Kombi-Abschnitts Beckenübersicht + Hüfte (Georg 18.12.2026; Wortlaut rg Nov 2026)."""
+    if seite == "beidseits":
+        return KOMBI_TITEL_NB_BDS
+    return KOMBI_TITEL_NB.format(seite=f" {seite}" if seite in ("rechts", "links") else "")
+
+
+def titel_normieren(intern):
+    """Titel nie „Hüftprothese …“ (→ „Hüftgelenk <Seite> in 2 Ebenen“), Kombi-Vorlagen → Kombi-Titel mit Seite.
+    → (intern, [Änderung …])."""
+    zeilen, aend = (intern or "").split("\n"), []
+    for i, z in enumerate(zeilen):
+        if not _ist_titel(z) or z.strip()[3:].strip() == br.RHO_TITEL:
+            continue
+        t = z.strip()[3:].strip().rstrip(":").strip()
+        m = _KOMBI_ALT.match(t)
+        if m:
+            neu = kombi_titel((m.group("seite") or m.group("seite2") or "").lower() or (
+                "beidseits" if re.search(r"beidseitiger|Hüftgelenke", t) else ""))
+        else:
+            m = _PROTHESE_TITEL.match(t)
+            if not m:
+                continue
+            s = (m.group("seite") or "").lower()
+            neu = HUEFT_TITEL.format(seite=f" {s}" if s else "")
+        if neu != t:
+            zeilen[i] = "## " + neu
+            aend.append(f"{t} → {neu}")
+    return "\n".join(zeilen), aend
+
+
+def seite_fehlt(intern):
+    """Titel einer paarigen Region ohne Seite → Hinweis SEITE_FEHLT je Titel (nie raten)."""
+    out = []
+    for z in (intern or "").split("\n"):
+        if not _ist_titel(z):
+            continue
+        t = z.strip()[3:].strip()
+        if t == br.RHO_TITEL or _SEITE_IM_TITEL.search(t) or _SEITE_NIE_PRUEFEN.search(t) \
+                or not (cv.regionen(t) & cv.PAARIG):
+            continue
+        h = SEITE_FEHLT.format(name=t)
+        if h not in out:
+            out.append(h)
+    return out
+
+
+_PROTHESE_WORT = re.compile(r"(?<![a-zäöüß])(?:h-?tep|tep|\w*prothes\w*|\w*endoprothes\w*)(?![a-zäöüß])", re.I)
+_BEIDSEITS_WORT = re.compile(r"(?<![a-zäöüß])(?:beidseits|beidseitig\w*|bds\.?)(?![a-zäöüß])", re.I)
+
+
+def _satz_seite(s):
+    """„rechts“/„links“/„beidseits“ eines diktierten Satzes; nennt er rechts UND links → beide (mehrdeutig)."""
+    if _BEIDSEITS_WORT.search(s):
+        return {"beidseits"}
+    out = set()
+    if re.search(r"(?<![a-zäöüß])rechts(?![a-zäöüß])", s, re.I):
+        out.add("rechts")
+    if re.search(r"(?<![a-zäöüß])links(?![a-zäöüß])", s, re.I):
+        out.add("links")
+    return out
+
+
+def titel_seite_aus_diktat(intern, saetze):
+    """Titel einer paarigen Region ohne Seite (CAS ohne Seite, z. B. Hüft-OP): nennen die diktierten Sätze DIESER Region
+    (Hüfte auch „TEP/Prothese“ ohne andere Region) genau EINE Seite → Seite in den Titel; mehrdeutig/keine → bleibt (der
+    Hinweis seite_fehlt bleibt stehen, nie raten). → (intern, [Änderung …])."""
+    zeilen, aend = (intern or "").split("\n"), []
+    for i, z in enumerate(zeilen):
+        if not _ist_titel(z):
+            continue
+        t = z.strip()[3:].strip()
+        reg = cv.regionen(t) & cv.PAARIG
+        if t == br.RHO_TITEL or _SEITE_IM_TITEL.search(t) or not reg:
+            continue
+        seiten = set()
+        for s in saetze or []:
+            r = cv.regionen(s)
+            if (r & reg) or ("huefte" in reg and not (r - {"becken"}) and _PROTHESE_WORT.search(s)):
+                seiten |= _satz_seite(s)
+        if len(seiten) != 1:
+            continue
+        seite = seiten.pop()
+        if _KOMBI_ALT.match(t):
+            neu = kombi_titel(seite)
+        else:
+            m = re.search(r"\s+in\s+(?:\d|zwei|einer|drei)\b", t, re.I)
+            neu = (t[:m.start()] + " " + seite + t[m.start():]) if m else f"{t} {seite}"
+        zeilen[i] = "## " + neu
+        aend.append(f"{t} → {neu}")
+    return "\n".join(zeilen), aend
+
+
+def _leistung_von(d, templates):
+    """Leistung (cv) eines Brücken-dicts – Seite/Vorlage wie CasHinweis."""
+    alle = cv.CasHinweis([d], templates).alle
+    return alle[0] if len(alle) == 1 else None
+
+
+def becken_huefte_kombi(roh, templates, unters=None):
+    """Beckenübersicht + Hüfte (Hüftgelenk/Endoprothese) im Auftrag → EIN Brücken-dict mit der Kombi-Vorlage an der Stelle
+    der ersten der beiden (Kürzel/Ziffer der Hüfte bleiben → IB Lab/HIPPO wie bisher). unters = Untersuchungen des Gerüsts
+    (befundete/stornierte Leistungen zählen nicht). → (roh_neu, Beschreibung) bzw. (roh, None)."""
+    roh = list(roh or [])
+    templates = templates or {}
+    kurz_offen = {str(l.kurz) for l in unters} if unters is not None else None
+    becken, hueften = [], []
+    for i, d in enumerate(roh):
+        dd = d if isinstance(d, dict) else vars(d)
+        if kurz_offen is not None and str(dd.get("kurz") or "") not in kurz_offen:
+            continue
+        l = _leistung_von(dd, templates)
+        if l is None:
+            continue
+        if l.vorlage == BECKEN_VORLAGE:
+            becken.append(i)
+        elif l.vorlage in HUEFT_VORLAGEN:
+            hueften.append((i, l))
+    if not becken or not hueften:
+        return roh, None
+    seiten = {l.seite for _i, l in hueften if l.seite in ("rechts", "links", "beidseits")}
+    seite = "beidseits" if ("beidseits" in seiten or {"rechts", "links"} <= seiten) else (seiten.pop() if seiten else "")
+    tep = [l for _i, l in hueften if l.vorlage == "hüftprothese"]
+    if tep and seite == "beidseits" and len(tep) == len(hueften) and KOMBI_TEP_BDS in templates:
+        vorlage = KOMBI_TEP_BDS
+    elif tep and KOMBI_TEP in templates:
+        vorlage = KOMBI_TEP
+    else:
+        vorlage = KOMBI_VORLAGE
+    if vorlage not in templates:
+        return roh, None
+    i0, _l0 = hueften[0]
+    d0 = roh[i0] if isinstance(roh[i0], dict) else dict(vars(roh[i0]))
+    neu = dict(d0, vorlage=vorlage, seite=seite or None)
+    weg = set(becken) | {i for i, _l in hueften}
+    ziel = min(weg)
+    out = []
+    for i, d in enumerate(roh):
+        if i == ziel:
+            out.append(neu)
+        elif i not in weg:
+            out.append(d)
+    kurz = [str((roh[i] if isinstance(roh[i], dict) else vars(roh[i])).get("kurz") or "") for i in sorted(weg)]
+    return out, f"Becken + Hüfte ({', '.join(kurz)}) → EIN Kombibefund {vorlage}{' ' + seite if seite else ''}"
+
+
 def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=False):
     """Befund beim Öffnen (Phase 1, Quelle CAS-Leistung): je Untersuchung Langform-Titel + Normaltext + IB Lab. Ohne
     Modell. Mammo-Auftrag → None (mammo=True, §14 Nur-Befund: EIN Mammo-Abschnitt, mammo_abschnitt). ctx =
@@ -516,6 +698,16 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=F
     k2 = dataclasses.replace(ctx) if ctx is not None else None
     if k2 is not None and weg:
         k2.cas = cas_ohne(k2.cas, weg)
+    roh, kombi = becken_huefte_kombi(roh, templates, unters) if roh else (roh, None)
+    if kombi:                     # Georg 18.12.2026: Becken + Hüfte = IMMER EIN Kombibefund (Kombi-Vorlage)
+        if k2 is not None:
+            alt = k2.cas
+            k2.cas = cv.CasHinweis(roh, templates)
+            k2.cas.nachbefund = getattr(alt, "nachbefund", None)
+            k2.cas.dexa = list(getattr(alt, "dexa", []) or [])
+            if getattr(k2, "leistungen", None):
+                k2.leistungen = list(roh)
+            k2.log(f"[GERÜST] {kombi}")
     v = kp.vorschlag(roh, templates, senf=None, ctx=k2, ibl_bausteine=ibl_bausteine, funktion_ein=False)
     if not v.text.strip():
         if ns.aktiv(cas, getattr(ctx, "kuerzel", None)):
@@ -533,6 +725,8 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=F
     intern = text.strip()
     if ns.aktiv(cas, getattr(ctx, "kuerzel", None)):   # kaiscribe-nervensono-n1: Blockade-Gerüst nie mit „Unauffälliger Befund.“
         intern = ns.geruest_anpassen(intern, cas)
+    intern, _t_aend = titel_normieren(intern)     # Georg 18.12.2026: nie „Hüftprothese“, Kombi-Titel mit Seite
+    hinweise += [h for h in seite_fehlt(intern) if h not in hinweise]
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
     text_b = ergebnis_b(intern)
     if text_b == intern and len(unters) == 1:

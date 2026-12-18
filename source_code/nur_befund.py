@@ -347,6 +347,9 @@ def seite_setzen(intern, ziel=None):
         if not (cv.regionen(t["titel"]) & cv.PAARIG):
             continue
         t["zeilen"] = [_SEITE_WORT.sub(lambda m: _seite_tausch(m.group(0), ziel), z) for z in t["zeilen"]]
+        if ziel in ("rechts", "links") and t["zeilen"] and t["zeilen"][0].strip().startswith("## "):
+            # Georg 18.12.2026: „Seite links“ setzt die Seite auch in einen Titel ohne Seite (CAS ohne Seite)
+            t["zeilen"][0] = ng.titel_seite_aus_diktat(t["zeilen"][0], [f"{t['titel']} {ziel}"])[0]
     return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip()
 
 
@@ -1339,6 +1342,11 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     intern_neu, lv = _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=True, vb_ctx=vb_ctx,
                                     kuerzel=kuerzel)
     vb_info = getattr(lv, "vb_info", None) or {"pruef": [], "standard": [], "nachladen": False}
+    # kaiscribe-titel-seite-becken-hueft-kombi-n1 (Georg 18.12.2026): Titel ohne Seite (CAS ohne Seite) → Seite aus den
+    # diktierten Sätzen dieser Region (genau eine, nie raten); Titel nie „Hüftprothese“
+    intern_neu, _aend = ng.titel_normieren(intern_neu)
+    intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, [s.text for s in D if s.herkunft != "senf"]
+                                                  + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
 
     def herkunft(satz):
         n = _norm_satz(satz)
@@ -1410,7 +1418,8 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
     st.text = br.ergebnis_nummerieren(ng.ergebnis_b(intern_neu))
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung)
-    nh = ng.nbf_hinweise(cas)            # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
+    st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
+    nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]
     if lv is not None and not lv.text and not lv.hinweise:
