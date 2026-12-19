@@ -247,3 +247,23 @@ Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch auf 3.35.67 versuc
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56. Die korrigierte 3.35.67 ist freigegeben und bereit, aber KaiScribe
 ist an CASWS08 noch offen. Nächster Tauschversuch automatisch ab 19.12. 20:25, danach alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-13 (Sa 19.12.2026, Lauf 20:26–20:32)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch auf 3.35.67 versucht → belegt.
+
+- Ziel 3.35.67: `freigabe.py ok 3.35.67 --commit 3.35.67` = OK. Release 3.35.68 (18:55) existiert, hat aber keinen
+  Freigabe-Beleg auf main → nicht genommen. Release-EXE 3.35.67 geladen: 57819839 B, sha256 3f385da3…05b6 = Soll.
+- Lage 20:27: CASWS08 „laeuft“ (3.35.56, alter_min=1), übrige PCs beendet; letzte Diktat-Ablage vor 1875 min.
+- `vm_tausch.py exe 3.35.67 … --trotzdem` 20:29: Hochladen gleich, dann `KS_TAUSCH=belegt` – KaiScribe.exe auf X:
+  nicht umbenennbar (an CASWS08 offen). Nichts an CASWS08/casmed, nichts an der VM-KaiScribe.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+
+## Weiter
+- `kaiscribe-3-35-59-tausch-wiederholen-14`, not_before 19.12. 22:30, `--after` Glied 13, Ziel ≥ 3.35.67 (3.35.68 nur mit
+  Beleg + grünem UI-Test), Antwort telegram:-5447406641; Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-13/folge14.prompt`.
+  Antwort Glied 13 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56. Die freigegebene 3.35.67 ist bereit, aber KaiScribe ist an CASWS08
+noch offen. Nächster Tauschversuch automatisch ab 19.12. 22:30, danach alle ~2 h bis Mo 21.12. 06:20.
