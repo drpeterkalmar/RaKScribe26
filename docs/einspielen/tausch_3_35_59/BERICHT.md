@@ -188,3 +188,24 @@ Stand: X: unverändert **3.35.56** (sha e54c160ff885). Kein Tauschversuch: CASWS
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Neues Ziel ist 3.35.66
 (mit Hüft-/Becken-Vorlage). Ihr Freigabe-Beleg wird jetzt erzeugt. Nächster Tauschversuch automatisch ab 19.12. 14:10,
 weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-10 (Sa 19.12.2026, Lauf 14:11–14:20)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Kein Tauschversuch.
+
+- Ziel 3.35.66 ist laut NACHTRAG 13:41 **rot** (Browser-Soll 242/243, Übungs-Anzeige-Maske; Fix a814188) → nicht tauschen.
+  Die Nachfolgeversion 3.35.67 war um 14:11 noch nicht belegt (`docs/freigabe/3.35.67.json` fehlt; Job
+  `kaiscribe-3-35-67-maskenfix-einspielen` läuft). Keine ältere Version getauscht (Ziel nie zurück).
+- Lage 14:12: CASWS08 „laeuft“ (3.35.56, alter_min=1), übrige PCs beendet; letzte Diktat-Ablage vor 1500 min.
+  Nichts an CASWS08/casmed, nichts an der VM-KaiScribe.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+
+## Weiter
+- `kaiscribe-3-35-59-tausch-wiederholen-11`, not_before 19.12. 16:15, `--after` Glied 10, Ziel = Version aus dem Nachtrag
+  des 3.35.67-Jobs (sonst selbst prüfen), Antwort telegram:-5447406641; Prompt
+  `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-10/folge11.prompt`. Antwort Glied 10 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56. KaiScribe ist an CASWS08 noch offen, und 3.35.66 ist bei der
+Freigabe durchgefallen. Die korrigierte 3.35.67 wird gerade gebaut. Nächster Tauschversuch automatisch ab 19.12. 16:15,
+danach weiter alle ~2 h bis Mo 21.12. 06:20.
