@@ -307,6 +307,8 @@ jobs:
         run: python tests/offline/test_uebung_paritaet_ausgabe.py
       - name: Soll-Fälle je Regel – EXE-Kette wörtlich, Übung-Gerüst beim Öffnen, jede Regel mit Fall (Georg 12.12.2026)
         run: python tests/offline/test_soll_faelle.py
+      - name: Nervensonographie im ganzen System (rg+kp, Ergebnis je Untersuchung seit RH43) (kaiscribe-diagnose-beschreibung-n5)
+        run: python tests/offline/test_nervensono.py
       - name: X:-Tausch nur mit grünem Freigabe-Beleg (Georg 12.12.2026 „erst testen, dann freigeben“)
         run: python tests/offline/test_tausch_auftrag.py
       - name: Abnahme-Bausteine tragen die Abholer-Fassung (kein Altfall in der EXE)

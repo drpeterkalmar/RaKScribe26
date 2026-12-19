@@ -202,6 +202,9 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
             continue                      # Vorlage selbst (Hemithorax: Pleura-Satz nach dem Weichteil-Satz) – Ordi-Wortlaut
         if k == "keine_doppelten_saetze" and _doppelte(Q, text) <= _doppelte(Q, fall.get("_geruest") or ""):
             continue                      # gleiche Normalsätze je Seite schon im Gerüst (Phlebo „Rechts:“/„Links:“)
+        if k == "kein_platzhalter" and all(x == "[X]" for x in Q._PLATZ.findall(text)) \
+                and re.search(r"blockade|injektion|infiltration", text, re.I):
+            continue                      # Dosis-/Medikamenten-Platzhalter der Blockade-Vorlage (nicht diktiert, gewollt)
         if k == "kein_platzhalter" and all(x in (fall.get("_geruest") or "") for x in Q._PLATZ.findall(text)):
             continue                      # Platzhalter der Vorlage (z. B. Dosis [X] ml) – nicht diktiert, rot für den Arzt
         fehler.append(k)

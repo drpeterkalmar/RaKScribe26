@@ -64,7 +64,16 @@ def titel(text):
 
 
 def ergebnis(text):
-    return text.rsplit("## Ergebnis", 1)[1].strip() if "## Ergebnis" in text else ""
+    """Ergebnis aller Abschnitte. Seit RH43 („Ergebnis je Untersuchung“, rg) steht es je Abschnitt – hier wie im
+    gemeinsamen Ordi-Format zusammengefasst (mehrere Punkte nummeriert), damit die Erwartungen unverändert gelten."""
+    if "## Ergebnis" not in text:
+        return ""
+    punkte = []
+    for teil in text.split("## Ergebnis")[1:]:
+        for z in teil.split("\n## ")[0].strip().split("\n"):
+            if z.strip():
+                punkte.append(re.sub(r"^\d+\.\s*", "", z.strip()))
+    return punkte[0] if len(punkte) == 1 else "\n".join(f"{i}. {p}" for i, p in enumerate(punkte, 1))
 
 
 # ── 1 Öffnen ──
@@ -303,8 +312,8 @@ st = nb("Nervus ischiadicus links unauffällig. Botox Musculus piriformis links,
         "Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt.", [USNERV, BOT50])
 t = st.get("text", "")
 check("Diagnostik + Botox = zwei Abschnitte (kein doppelter Botox-Abschnitt), Ergebnis 1. Nerv 2. Injektion",
-      len(titel(t)) == 2 and "1. Unauffälliger Befund am N. ischiadicus links." in t
-      and "2. Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt." in t, t)
+      len(titel(t)) == 2 and ergebnis(t) == "1. Unauffälliger Befund am N. ischiadicus links.\n"
+      "2. Ultraschall-gezielte Botulinumtoxin-Injektion des Musculus piriformis links durchgeführt.", t)
 st = nb("Perineurale Botulinumtoxin-Injektion um den Nervus suralis links mit 30 IE.", [BOT50])
 t = st.get("text", "")
 check("Botox perineural: diktierte IE (30) gelten vor dem Kürzel, kein „Unauffälliger Befund am N. suralis“",
