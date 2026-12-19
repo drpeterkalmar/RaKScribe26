@@ -4255,6 +4255,19 @@
      "tr = tendinose_roentgen(rumpf, teile[i][\"titel\"])"
     ]
    }
+  },
+  {
+   "id": "rh25-sono-zyste-solide-widerspruch",
+   "titel": "Georg 19.12.2026 19:32 (Übung RH25 Mamma-Sono): „Ich beschreibe Zysten und ein Fibroadenom. Im Befundtext steht: ohne Nachweis solider oder zystischer Läsionen. Am Schluss steht ‚Sono‘ – das muss weg. Nicht ‚oberer konfigurierte‘ sondern ‚ovalär konfigurierte‘.“ – Umsetzung (rg + kp, Mamma-Sono und alle Sono-Vorlagen): diktierte Zyste → Normalsatz behält nur „solider Läsionen“; diktierter solider Herd (Fibroadenom, Herd, Knoten, Raumforderung …) → nur „zystischer Läsionen“; beides → der Teil fällt ganz weg (Rest „ohne Nachweis von Architekturstörungen“ bleibt). Verneinte Diktate zählen nicht. Kurzwort „Sono“/„Sonographie“ als eigener Satz am Zeilenende fällt weg. STT „oberer/oval er/ovaler konfiguriert“ → „ovalär konfiguriert“.",
+   "quelle": "Georg Riegler 19.12.2026 19:32 (Nachtrag 8, Übung RH25) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _sono_widerspruch(zeilen):",
+     "def _sono_rest_weg(z):"
+    ]
+   }
   }
  ],
  "verworfen": [

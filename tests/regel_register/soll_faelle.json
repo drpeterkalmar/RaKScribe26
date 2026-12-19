@@ -11928,6 +11928,54 @@
     }
    ],
    "soll": "## Sonographie des Schultergelenkes rechts\n\n## Befund\nTendinosezeichen der Supraspinatussehne. Die Sehne regelrecht im Sulcus intertubercularis verankert ohne Nachweis einer (Sub)Luxation in Außen- oder Innenrotation. Die Biceps-Pulleys erscheinen intakt. Das Rotatorenintervall unauffällig ohne Nachweis einer vermehrten Flüssigkeitsimbibition oder Fettgewebsobliteration. Die Subscapularissehne und die Infraspinatussehne intakt ohne Nachweis einer Tendinose oder einer Rissbildung. Soweit sonomorphologisch fassbar regelrechte Darstellung des subacromialen Raums. Die Supraspinatusehne gleitet regelrecht bei Armabduktion durch den subacromialen Raum. Kein Nachweis eines Gelenksergusses im posterioren Recessus. Der Spinglenoidale Notch unauffällig. Die Bursa subacromialis-subdeltoidea ohne Wandverdickung oder vermehrter Flüssigkeitsansammlung. Das Lig. acromioclaviculare nicht verdickt. Kein Nachweis eines Step-sign (Anschieben der Bursa subacromialis-subdeltoidea am Acromion) bei aktiver und passiver Armabduktion. Das AC-Gelenk regelrecht ohne Nachweis einer Gelenkshypertrophie oder einer vermehrten Vaskularisation. Der Gelenksspalt bei Kompression stabil.\n\n## Ergebnis\nTendinosezeichen der Supraspinatussehne."
+  },
+  {
+   "id": "RH25-MAMMA-ZYSTE-FIBROADENOM",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rechts bei 10 Uhr eine 6 mm messende einfache Zyste. Links bei 2 Uhr ein 9 mm messendes oberer konfiguriertes, glatt begrenztes Fibroadenom. Sono."
+    }
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 19:32 (Übung RH25 Mamma-Sono, Nachtrag 8) – kaiscribe-rh76-n1, Soll von Hand geprüft",
+   "regeln": [
+    "rh25-sono-zyste-solide-widerspruch"
+   ],
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis von Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Rechts bei 10 Uhr eine 6 mm messende einfache Zyste. Links bei 2 Uhr ein 9 mm messendes ovalär konfiguriertes, glatt begrenztes Fibroadenom.\n\n## Ergebnis\n1. Rechts bei 10 Uhr eine 6 mm messende einfache Zyste.\n2. Links bei 2 Uhr ein 9 mm messendes ovalär konfiguriertes, glatt begrenztes Fibroadenom."
+  },
+  {
+   "id": "RH25-MAMMA-NUR-ZYSTE",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Links bei 3 Uhr eine 4 mm messende ovaler konfigurierte Zyste. Sono"
+    }
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 19:32 (Übung RH25 Mamma-Sono, Nachtrag 8) – kaiscribe-rh76-n1, Soll von Hand geprüft",
+   "regeln": [
+    "rh25-sono-zyste-solide-widerspruch"
+   ],
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Links bei 3 Uhr eine 4 mm messende ovalär konfigurierte Zyste.\n\n## Ergebnis\nLinks bei 3 Uhr eine 4 mm messende ovalär konfigurierte Zyste."
   }
  ]
 }

@@ -1583,6 +1583,9 @@ _KOMPOSITA = (
     # Nachtrag 3 (RH85): STT-Verhörer „Tendiosezeichen“, „Superspinatussehne“
     (re.compile(r"\b([Tt])endiose"), lambda m: m.group(1) + "endinose"),
     (re.compile(r"\b([Ss])uperspinatus"), lambda m: m.group(1) + "upraspinatus"),
+    # Nachtrag 8 (RH25): STT-Verhörer „oberer/oval er/ovaler konfiguriert“ → „ovalär konfiguriert“
+    (re.compile(r"\b(?:[Oo]berer|[Oo]val er|[Oo]valer|[Oo]valär)\s+(konfiguriert\w*)"),
+     lambda m: ("O" if m.group(0)[0].isupper() else "o") + "valär " + m.group(1)),
 )
 
 
@@ -1595,8 +1598,60 @@ def komposita(text):
     return t
 
 
+# kaiscribe-rh76-n1 Nachtrag 8 (Georg 19.12. RH25 Mamma-Sono): diktierte Zysten/Fibroadenom/Herd widersprechen dem
+# Normalsatz „ohne Nachweis solider oder zystischer Läsionen“ – nur der betroffene Teil fällt weg.
+_ZYSTE_DIKT = re.compile(r"zyste|zystisch|zysten", re.I)
+_SOLIDE_DIKT = re.compile(r"fibroadenom|\bherd|herdbefund|solide|\bläsion|raumforderung|knoten|tumor|karzinom|lipom|papillom", re.I)
+_VERNEINT_DIKT = re.compile(r"^\s*(?:kein|keine|ohne)\b|kein\w*\s+(?:nachweis|hinweis|anhalt)", re.I)
+_SOL_ZYS = re.compile(r"(solide[rn]?) (?:oder|und|bzw\.?) (zystische[rn]?) (Läsionen|Raumforderung(?:en)?)", re.I)
+
+
+def _sono_widerspruch(zeilen):
+    """Zeilen eines Befund-Abschnitts → Zeilen; Normalsatz-Teil „solider oder zystischer …“ passend zum Diktat kürzen."""
+    rest = [s for z in zeilen for s in re.split(r"(?<=[.!?])\s+", z)
+            if not _SOL_ZYS.search(s) and not _VERNEINT_DIKT.search(s)]
+    zys = any(_ZYSTE_DIKT.search(s) for s in rest)
+    sol = any(_SOLIDE_DIKT.search(s) for s in rest)
+    if not (zys or sol):
+        return zeilen
+    aus = []
+    for z in zeilen:
+        teile = []
+        for s in re.split(r"(?<=[.!?])\s+", z):
+            m = _SOL_ZYS.search(s)
+            if m and zys and sol:
+                s = re.sub(r"\s*(?:ohne Nachweis|kein Nachweis einer?) " + re.escape(m.group(0)) + r"(?: oder (\w+))?",
+                           lambda n: (" ohne Nachweis von " + n.group(1)) if n.group(1) else "", s)
+                if re.match(r"\s*(?:Kein Nachweis|\.)?\s*\.?\s*$", s) or re.match(r"Beidseits regelrechter echographischer Befund\.?$", s.strip()):
+                    continue
+            elif m:
+                s = s.replace(m.group(0), (m.group(1) if zys else m.group(2)) + " " + m.group(3))
+            teile.append(s)
+        aus.append(" ".join(t for t in teile if t.strip()))
+    return aus
+
+
+def _sono_rest_weg(z):
+    """Nachtrag 8: Kurzwort „Sono“/„Sonographie“ als eigener Satz/Rest am Zeilenende nie als Text stehen lassen."""
+    z2 = re.sub(r"(^|(?<=[.!?]))\s*(?:\d+\.\s*)?Sono(?:graphie)?\.?\s*$", "", z)
+    return z2.rstrip() if z2 != z else z
+
+
 def schreibweisen_nb(intern):
     zeilen, titel = (intern or "").split("\n"), ""
+    # Nachtrag 8: Befund-Abschnitt je Titel sammeln → Widerspruch „solider oder zystischer Läsionen“
+    abschnitt, im_befund = [], False
+    for i, z in enumerate(zeilen + ["## ende"]):
+        st = z.strip()
+        if st.startswith("## "):
+            if abschnitt:
+                neu = _sono_widerspruch([zeilen[k] for k in abschnitt])
+                for k, n in zip(abschnitt, neu):
+                    zeilen[k] = n
+            abschnitt, im_befund = [], st[3:].strip().lower().rstrip(":") == "befund"
+        elif im_befund and st and not st.startswith("⚠"):
+            abschnitt.append(i)
+    zeilen = [_sono_rest_weg(z) if z.strip() and not z.strip().startswith("##") else z for z in zeilen]
     for i, z in enumerate(zeilen):
         st = z.strip()
         if st.startswith("## ") and st[3:].strip().lower().rstrip(":") not in ("befund", "ergebnis"):
