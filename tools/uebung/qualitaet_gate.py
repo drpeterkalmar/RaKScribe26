@@ -116,7 +116,9 @@ def pruefungen(text, diktat, relevant):
     wt_ok, doppelt = True, False
     for _t, b, _e in a:
         ss = _saetze(b)
-        idx = [i for i, s in enumerate(ss) if re.search(r"weichteil", s, re.I) and not s.lower().startswith("anmerkung")]
+        idx = [i for i, s in enumerate(ss) if re.search(r"weichteil", s, re.I) and not s.lower().startswith("anmerkung")
+               and re.search(r"unauffällig|normal|regelrecht|o\.\s?b\.|\bkein", s, re.I)]   # n5: nur der Normalsatz
+        #   (diktierte „Weichteilverkalkungen …“ sind ein Befund, danach darf weiter diktiert werden)
         if idx:
             for s in ss[idx[-1] + 1:]:
                 if not re.match(r"(?:anmerkung|ansonsten unauffällige weichteile|die mitabgebildeten|\(?ib lab)", s, re.I):

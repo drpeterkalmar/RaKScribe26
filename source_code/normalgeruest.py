@@ -1450,6 +1450,13 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
      r"(?:verbreitert|verdickt|hyperplastisch)\w*\s+(?:\w+\s+){0,2}intima",
      r"intima-media-komplex\s+.*normbereich"),
     (r"hämatom|haematom", r"ohne\s+hinweis\s+auf\s+muskelfaserrisse,\s+hämatome"),
+    # kaiscribe-diagnose-beschreibung-n5 (Übung RH123/RH158, Schilddrüse): Größe ↔ „Beide Lappen normal groß“, Knoten/Zyste
+    # ↔ „Keine fokalen Läsionen (Knoten oder Zysten)“
+    (r"(?:verkleinert|vergrößert|vergroessert)\w*\s+(?:\w+\s+){0,2}(?:organ|schilddrüse|lappen)|"
+     r"(?:organ|schilddrüse|lappen)\w*\s+(?:\w+\s+){0,2}(?:verkleinert|vergrößert)|struma|hypoplas",
+     r"beide\s+lappen\s+normal\s+groß"),
+    (r"(?<!kein )(?<!keine )(?<!ohne )(?:knoten|adenom|(?<!nieren)(?<!leber)(?<!chole)zyste(?!ktom)|kolloidzyst|läsion|herdbefund)",
+     r"keine\s+fokalen\s+läsionen"),
     # kaiscribe-diagnose-beschreibung-n5 (Übung RH46/RH38, Phlebographie): Stammvenen-Insuffizienz ↔ „Beim Pressen kein
     # retrograder Blutstrom …“, regressive tiefe Unterschenkelvenen ↔ „… paarig angelegt, unauffällig kontrastiert“
     (r"(?:insuffizien\w*\s+(?:\w+\s+){0,3}(?:v\.|vena)\s*saphena|saphena\s+(?:magna|parva)\w*\s+(?:\w+\s+){0,2}insuffizien|"
@@ -1460,13 +1467,17 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
      r"regressiv|postthrombotisch)",
      r"tiefen\s+unterschenkelvenen\s+paarig\s+angelegt,\s+unauffällig\s+kontrastiert"),
     (r"(?<!kein )(?<!keine )(?<!ohne )(?:lipom|raumforderung|tumor|ganglion|fibrom|hämangiom|haemangiom|neurom|"
-     r"(?<!nieren)(?<!leber)zyste)", r"kein\w*\s+(?:nachweis|hinweis|anhalt)\s+(?:einer|auf|für)?\s*(?:\w+\s+){0,3}raumforderung"),
+     r"(?<!nieren)(?<!leber)(?<!chole)zyste(?!ktom))", r"kein\w*\s+(?:nachweis|hinweis|anhalt)\s+(?:einer|auf|für)?\s*(?:\w+\s+){0,3}raumforderung"),
 )]
 
 
-# n5: Phlebo-Normalsatz „Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert.“ – „vene“ steht in der
-# Pathologie-Stichwortliste, der Satz ist trotzdem ein Normalsatz
-_UNTERSCHENKELVENEN_NORMAL = re.compile(r"tiefen\s+unterschenkelvenen\s+paarig\s+angelegt,\s+unauffällig\s+kontrastiert", re.I)
+# n5: Vorlagen-Marke am Satzanfang („Schilddrüse: “, „Parenchym: “, „Rechts: “) – bleibt, wenn der Satz ersetzt wird
+_MARKE = re.compile(r"^\s*[A-ZÄÖÜ][a-zäöüß-]{2,20}:\s+")
+# n5: Normalsätze mit Pathologie-Stichwort: Phlebo „Die tiefen Unterschenkelvenen paarig angelegt, unauffällig
+# kontrastiert.“ („vene“ steht in der Stichwortliste), Schilddrüse „Keine fokalen Läsionen (Knoten oder Zysten).“
+_UNTERSCHENKELVENEN_NORMAL = re.compile(r"tiefen\s+unterschenkelvenen\s+paarig\s+angelegt,\s+unauffällig\s+kontrastiert|"
+                                        r"^\s*(?:[A-ZÄÖÜ]\w+:\s*)?keine\s+fokalen\s+läsionen\s+\(knoten\s+oder\s+zysten\)",
+                                        re.I)   # + Schilddrüse (RH123): Verneinung reicht über die Klammer
 
 
 def _normal_pruef(x):
@@ -1474,10 +1485,11 @@ def _normal_pruef(x):
     return re.sub(r"[\wäöüß]+frei\b", "", x or "")
 
 
-def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False):
+def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False, nur_weg=False):
     """Jeder passende Tabellen-Eintrag: der erste Normalsatz wird durch den diktierten Satz ersetzt, Normalsätze weiterer
     Einträge (z. B. „Intimahyperplasie mit Plaques“: IMT-Normalsatz UND „Carotiden unauffällig“) fallen weg.
-    ansonsten=True (der Satz steht schon an Stelle des Sono-Allgemeinsatzes): Normalsatz → „Ansonsten kein …“."""
+    ansonsten=True (der Satz steht schon an Stelle des Sono-Allgemeinsatzes): Normalsatz → „Ansonsten kein …“.
+    nur_weg=True (n5: Verlaufssatz steht schon oben): widersprechender Normalsatz fällt nur weg."""
     if re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
         return False
     gesetzt = False
@@ -1491,7 +1503,7 @@ def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False):
             for a, e in br.saetze_mit_lage(z, ordinal=True):
                 x = z[a:e]
                 xp = _normal_pruef(x)
-                if rn.search(x) and x.strip() != rumpf.strip() and rumpf not in x \
+                if rn.search(x) and x.strip() != rumpf.strip() and rumpf not in x and x.strip() not in t.get("_dikt", ()) \
                         and (not ergebnisrelevant(xp) or _UNTERSCHENKELVENEN_NORMAL.search(x)) \
                         and not (_NB_ZUSATZ.search(xp) and not re.search(r"\bkein|\bohne", x, re.I)):
                     if ansonsten and re.match(r"\s*(?:kein|keine|unauffällig)", x, re.I) \
@@ -1499,9 +1511,11 @@ def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False):
                         neu = "Ansonsten " + x.strip()[0].lower() + x.strip()[1:]
                     else:
                         neu = "" if (gesetzt or ansonsten) else rumpf
-                    ms = _SEITEN_ZEILE.match(x)       # n5: „Rechts:“/„Links:“-Marke der Zeile bleibt
-                    if ms and not _SEITEN_ZEILE.match(neu):
-                        neu = ms.group(0).strip() + " " + neu
+                    if nur_weg:
+                        neu = ""
+                    ms = _MARKE.match(x)              # n5: „Rechts:“/„Schilddrüse:“-Marke der Zeile bleibt
+                    if ms and not _MARKE.match(neu):
+                        neu = ms.group(0).strip() + (" " + neu if neu else "")
                     t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
                     gesetzt = fertig = True
                     break
@@ -1580,8 +1594,30 @@ def _organ_normalsatz_ersetzen(t, bef, rumpf):
         for a, e in lage:
             satz = z[a:e]
             if _organe(satz) == org and _ORGAN_NORMAL.search(satz) and not ergebnisrelevant(_normal_pruef(satz)):
-                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + rumpf + z[e:])).strip()
+                mk_ = _MARKE.match(satz)          # n5 (RH158): „Schilddrüse: …“-Marke der Vorlage bleibt
+                neu = (mk_.group(0).strip() + " " + rumpf) if mk_ and not _MARKE.match(rumpf) else rumpf
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + neu + z[e:])).strip()
                 return True
+    return False
+
+
+def _organ_normal_wortlaut(t, rumpf):
+    """n5: ganzer diktierter Organ-Normalsatz ersetzt den Vorlagen-Normalsatz desselben Organs (→ True)."""
+    org = _organe(rumpf)
+    if len(org) != 1:
+        return False
+    bef, _erg = _rest_abschnitt(t)
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            satz = z[a:e]
+            if satz.strip() in t.get("_dikt", ()) or _organe(satz) != org or not _ORGAN_NORMAL.search(satz) \
+                    or ergebnisrelevant(_normal_pruef(satz)) or len(_organe(satz)) != 1:
+                continue
+            mk_ = _MARKE.match(satz)
+            neu = (mk_.group(0).strip() + " " + rumpf) if mk_ and not _MARKE.match(rumpf) else rumpf
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
+            return True
     return False
 
 
@@ -1713,6 +1749,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
         # kaiscribe-diagnose-beschreibung-n3: „Intakte Knie-TEP in regelrechter Stellung.“ ist kein „Knie unauffällig“
         # (TEP/Prothese/Zustand nach … sind Befunde) – vorher verschwand der Satz ganz
+        if alle_punkte and _NB_ORGAN and hat_kopf and _nur_normal(rumpf) and not relevant(rumpf) \
+                and len(re.findall(r"[A-Za-zÄÖÜäöüß]{2,}", rumpf)) >= 4 and _organ_normal_wortlaut(teile[i], rumpf):
+            diktiert_saetze.append(rumpf)       # n5 (RH83): „Das einschallbare Pankreas ist unauffällig.“ wörtlich statt
+            teile[i]["bestaetigt"] = True       # „Das Pancreas sonomorphologisch unauffällig.“ (Georg: diktiert = wörtlich)
+            continue
         if (hat_kopf and _nur_normal(rumpf) and not (alle_punkte and relevant(rumpf))) \
                 or (alle_punkte and (_NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf))):
             teile[i]["bestaetigt"] = True       # „Knie unauffällig“: Normaltext bestätigt (nicht mehr grau)
@@ -1726,9 +1767,20 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 ord_n = None
             if ord_n:
                 rumpf = rest.strip()[:1].upper() + rest.strip()[1:]
+                # n5 (RH123): „Zweitens im Übrigen unauffälliger Befund.“ bestätigt nur – kein Satz im Befund
+                if _NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf):
+                    teile[i]["bestaetigt"] = True
+                    continue
+        if alle_punkte and not relevant(rumpf):
+            # n5 (RH56): wörtlich nachdiktierter Normalsatz, der schon im Abschnitt steht → nur bestätigt, nicht doppelt
+            _vorh = {_norm(z[a_:e_]) for z in teile[i]["zeilen"][1:] for a_, e_ in br.saetze_mit_lage(z, ordinal=True)}
+            if _norm(rumpf) in _vorh and _norm(rumpf) not in {_norm(x) for x in diktiert_saetze}:
+                teile[i]["bestaetigt"] = True
+                continue
         if not rumpf.endswith((".", "!", "?")):
             rumpf += "."
         t = teile[i]
+        t["_dikt"] = set(diktiert_saetze)       # n5 (RH67): diktierte Sätze ersetzt keine Tabelle
         bef, erg = _rest_abschnitt(t)
         if alle_punkte and t.get("seite_akt"):
             bef = [zi for zi in bef if _SEITEN_ZEILE.match(t["zeilen"][zi]) and
@@ -1738,6 +1790,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         for zi in bef:
             z = t["zeilen"][zi]
             treffer = br.widerspruch_saetze(z, wid) if wid else []
+            if alle_punkte and treffer:         # n5 (RH67): schon diktierte Sätze sind nie „Normalsatz“ zum Ersetzen
+                treffer = [x for x in treffer if z[x[0]:x[1]].strip() not in diktiert_saetze]
             if treffer:
                 weg_text = " ".join(z[a:e] for a, e, _ids in treffer)
                 stuecke, pos = [], 0
@@ -1766,6 +1820,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             # Regel 9: Voruntersuchungsvergleich OBEN im Befundtext (Ergebnis: 1. Punkt macht georg_2311)
             t["zeilen"][bef[0]] = rumpf + " " + t["zeilen"][bef[0]].lstrip()
             ersetzt = True
+            if _NB_ORGAN:                       # n5 (RH123): „Verglichen … Adenomknoten“ – „Keine fokalen Läsionen“ fällt weg
+                _nb_tabelle_ersetzen(t, bef, rumpf, nur_weg=True)
         if not ersetzt:
             if bef:
                 letzte = bef[-1]

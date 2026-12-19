@@ -85,9 +85,14 @@ def bloecke(loesung):
     ohne Empfehlungs-/Vergleichszeilen; Daten werden neutralisiert (01.01.2025). Titel = erste Zeile des Abschnitts."""
     zeilen = (loesung or "").replace("\r", "").split("\n")
     out, drin, titel, neu_abschnitt, seite = [], False, "", True, ""
-    for z in zeilen:
+    for k, z in enumerate(zeilen):
         s = z.strip()
         m = re.match(r"^(?:Ergebnis|Zusammenfassung|Beurteilung)\s*:?\s*(.*)$", s, re.I)
+        # n5 (RH123): Überschrift einer Untersuchung ohne eigenes Ergebnis dazwischen – kurze Zeile ohne Satzende
+        # zwischen Leerzeilen ist ein neuer Titel (sonst bekam der nächste Block den Titel der vorigen Untersuchung)
+        if not drin and s and not m and len(s) < 90 and not s.endswith((".", ":", ",")) and not _EMPF.match(s) \
+                and (k == 0 or not zeilen[k - 1].strip()) and (k + 1 >= len(zeilen) or not zeilen[k + 1].strip()):
+            titel, neu_abschnitt = s, False
         if m and (s.endswith(":") or ":" in s[:16] or len(s) < 16):
             drin = True
             out.append((_Titel(titel, seite), []))
@@ -192,6 +197,9 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
             continue
         if k == "weichteil_satz_am_ende" and fall.get("_art") != "roentgen":
             continue                      # Sono der Weichteile: „Weichteile“ steht schon im 1. Normalsatz
+        if k == "weichteil_satz_am_ende" and fall.get("_geruest") and \
+                not Q.pruefungen(fall["_geruest"], [], rel).get(k, True):
+            continue                      # Vorlage selbst (Hemithorax: Pleura-Satz nach dem Weichteil-Satz) – Ordi-Wortlaut
         if k == "keine_doppelten_saetze" and _doppelte(Q, text) <= _doppelte(Q, fall.get("_geruest") or ""):
             continue                      # gleiche Normalsätze je Seite schon im Gerüst (Phlebo „Rechts:“/„Links:“)
         if k == "kein_platzhalter" and all(x in (fall.get("_geruest") or "") for x in Q._PLATZ.findall(text)):
@@ -201,7 +209,7 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
     erg = [re.sub(r"^\d+\.\s*", "", z) for _t, _b, e in a for z in e]
     ergt = " ".join(erg).lower()
     # jeder diktierte Ergebnispunkt steht im Ergebnis (Wortlaut-tolerant: ≥ 70 % der Inhaltswörter)
-    einzel = [x for pk in punkte for x in re.split(r"(?<=[a-zäöüß)])\.\s+(?=[A-ZÄÖÜ])", pk)]
+    einzel = [x for pk in punkte for x in re.split(r"(?<=[A-Za-zäöüß)][A-Za-zäöüß)])\.\s+(?=[A-ZÄÖÜ])", pk)]
     for pk in einzel:
         if not rel(pk) or re.match(r"\s*(?:kein\w*|ohne)\b", pk, re.I):
             continue                      # Normal-/verneinter Punkt („Unauffälliger Befund.“, „Keine … Lymphknoten.“):
@@ -236,7 +244,8 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
                         continue
                     for x in ss:
                         if ng._organe(x) == og and ng._ORGAN_NORMAL.search(x) and not rel(x) and "o. B." not in x \
-                                and "reflexband" not in x.lower():
+                                and "reflexband" not in x.lower() \
+                                and "isthmus" not in x.lower():      # Isthmus normal neben vergrößerter SD (Georg-Original)
                             fehler.append(f"widerspruch_organ: {next(iter(og))}")
                             break
     if re.search(r"\b(?:Zweitens|Drittens|Viertens)\b", text):
@@ -401,6 +410,7 @@ def main():
         with F._eingesetzt():
             ds = [s for e in ev for s in nb.saetze(e["text"]) if nb.befehl(s) is None
                   and not ng._nur_region(s)]      # gesprochene Abschnittswahl („… des linken Beins.“) ist kein Befund
+            ds = [re.sub(r"^(?:%s)\s+" % "|".join(_ORD), "", s) for s in ds]   # „Zweitens …“ = Steuerwort
         fehler = feste_pruefungen(F, f, punkte, text, rel, ds)
         hinw = [h for h in st.get("hinweise") or [] if isinstance(h, str)]
         if any("nicht automatisch" in h or "verworfen" in h for h in hinw):
