@@ -359,6 +359,39 @@ def hoch_nochmal(q, lokal, ziel, versuche=3):
             time.sleep(10 * (i + 1))
 
 
+def kennwort_da():
+    """Gibt es den Vaultwarden-Eintrag rakauto hier (Mac ja, Hetzner nein)? Ohne → Ersatzweg interaktive Aufgabe."""
+    if os.environ.get('UEBUNG_VM_INTERAKTIV') == '1':
+        return False
+    try:
+        AV.kennwort()
+        return True
+    except Exception as e:      # VwEintragFehlt, SystemExit, kein bw … (Hetzner, 19.12.2026)
+        print('UEBUNG_VM rakauto-Kennwort nicht da (%s) → interaktive Aufgabe' % type(e).__name__)
+        return False
+    finally:
+        try:
+            import signal
+            signal.alarm(0)
+        except (ImportError, AttributeError, ValueError):
+            pass
+
+
+def alskonto_lauf(q, skript_vm, frist):
+    """kaiscribe-uebung-korrekturen-1912-n1: wie AV.alskonto (Kennwort aus Vaultwarden), sonst als angemeldetes rakauto
+    ohne Kennwort (vm_als_konto_interaktiv.ps1) – so geht korrekturen/geruest/paritaet auch vom Hetzner-Nachtlauf."""
+    global _KENNWORT_DA
+    if _KENNWORT_DA is None:
+        _KENNWORT_DA = kennwort_da()
+    if _KENNWORT_DA:
+        return AV.alskonto(q, skript_vm, frist)
+    return AV.ps(q, os.path.join(HIER, 'vm_als_konto_interaktiv.ps1'), "-Skript '%s' -Frist %d" % (skript_vm, frist), '',
+                 frist + 120)
+
+
+_KENNWORT_DA = None
+
+
 def alskonto_py(t, q, skript, argumente, frist=None):
     """Python-Skript aus prog als rakauto (X: über laufwerke.cmd) → (ok, Ausgabe)."""
     teile = ", ".join("'%s'" % x for x in argumente)
@@ -372,7 +405,7 @@ def alskonto_py(t, q, skript, argumente, frist=None):
     hoch_nochmal(q, p, E + '\\lauf.ps1')
     for versuch in (1, 2):      # kaiscribe-rh76-n1: abgebrochene Verbindung (kein ALSKONTO_RC) einmal wiederholen
         try:
-            rc, aus = AV.alskonto(q, E + '\\lauf.ps1', frist or int(os.environ.get('VM_FRIST', '1500')))
+            rc, aus = alskonto_lauf(q, E + '\\lauf.ps1', frist or int(os.environ.get('VM_FRIST', '1500')))
         except subprocess.TimeoutExpired:
             rc, aus = 1, 'UEBUNG_VM Zeitüberschreitung'
         if 'ALSKONTO_RC=' in aus or versuch == 2:
