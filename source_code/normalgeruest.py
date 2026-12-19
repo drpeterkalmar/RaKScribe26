@@ -1153,6 +1153,9 @@ def _region_wort_passt(wort, titel_worte, titel_reg):
     return len(stamm) >= 3 and any(tw.startswith(stamm) for tw in titel_worte)
 
 
+_MODALITAET_VOR = re.compile(r"(?:sonographie|sonografie|sono|ultraschall|röntgen)$", re.I)
+
+
 def regionswort_weg(satz, titel):
     """„Schulter beidseits geringe … .“ im Abschnitt „Schultergelenk beidseits in 2 Ebenen“ → „Geringe … .“;
     „Knie rechts kleiner Erguss.“ im Abschnitt „Kniegelenk beidseits …“ → „Rechts kleiner Erguss.“ (Seite bleibt)."""
@@ -1167,6 +1170,12 @@ def regionswort_weg(satz, titel):
     i, seite = 0, ""
     if worte[0].lower() in _SEITE_VOR:                       # „Rechtes Kniegelenk …“
         seite, i = _SEITE_VOR[worte[0].lower()], 1
+    # kaiscribe-rh76-n2 (Georg 19.12.2026 Nachtrag 4.1/5.2, RH36): „Sonographie Abdomen mäßiggradige Steatosis hepatis“ –
+    # Modalität + Regionswort am Satzanfang ist nur Zuordnung (RH43 auch für Sono), nie Befund-/Ergebnistext
+    if i == 0 and len(worte) >= 4 and _MODALITAET_VOR.match(worte[0]):
+        j = 2 if worte[1].lower() in ("des", "der", "vom", "von") else 1
+        if _region_wort_passt(worte[j], titel_worte, titel_reg):
+            i = j
     if i >= len(worte) or not _region_wort_passt(worte[i], titel_worte, titel_reg):
         return s
     i += 1
@@ -1242,6 +1251,133 @@ def tendinose_roentgen(satz, titel):
         ort = f" der {sehne}" if sehne else (f" am {troch.group(1)[0].upper()}{troch.group(1)[1:].lower()}" if troch else "")
         return (bef, "Tendinosis calcarea" + ort + ".", "")
     return None
+
+
+# kaiscribe-rh76-n2 (Georg 19.12.2026 Nachtrag 5.1/6/7, RH2/RH36): Steatosis hepatis im Sono-Abdomen – Befund = Beschreibung
+# je Grad aus der Wortlautliste (Jahresauswertung, Gruppe „Abdomen|leber|steatosis hepatis“: „Gering/Deutlich erhöhte
+# Echogenität des Leberparenchyms.“), sie ersetzt NUR den Echogenitäts-/Struktur-Teil des Leber-Normalsatzes (Form, Größe …
+# bleiben: „Die Leber ansonsten von normaler Form und Größe.“). Ergebnis = die Diagnose wie diktiert („Mäßiggradige
+# Steatosis hepatis.“). Grad-Wort kommt nur aus dem Diktat (nie schärfer); Satz mit weiterem Inhalt bleibt wörtlich.
+_STEATOSE = re.compile(r"(?:(?P<grad>[a-zäöüß]+?)e?[nrs]?\s+)?(?:steatosis|steatose)\s+hepatis(?:\s+grad\s+(?P<roem>i{1,3}|[1-3]))?\.?",
+                       re.I)
+_STEATOSE_GRAD = {"gering": "Gering", "geringgradig": "Geringgradig", "leicht": "Leicht", "beginnend": "Beginnend",
+                  "minimal": "Minimal", "mäßig": "Mäßig", "mäßiggradig": "Mäßiggradig", "mittelgradig": "Mittelgradig",
+                  "deutlich": "Deutlich", "hochgradig": "Hochgradig", "ausgeprägt": "Ausgeprägt", "stark": "Stark",
+                  "diffus": "Diffus"}
+
+
+def steatose_wortlaut(satz, titel):
+    """„Mäßiggradige Steatosis hepatis.“ im Sono-Abdomen → („Mäßiggradig erhöhte Echogenität des Leberparenchyms.“,
+    „Mäßiggradige Steatosis hepatis.“) oder None."""
+    st = " ".join((satz or "").split()).strip()
+    if not re.search(r"abdomen|oberbauch|leber", titel or "", re.I) or not re.search(r"sono|ultraschall", titel or "", re.I):
+        return None
+    m = _STEATOSE.fullmatch(st)
+    if not m:
+        return None
+    g = (m.group("grad") or "").lower()
+    adv = _STEATOSE_GRAD.get(g) if g else ""
+    if g and adv is None:
+        return None
+    if not g and m.group("roem"):
+        adv = {"i": "Gering", "1": "Gering", "ii": "Mäßiggradig", "2": "Mäßiggradig"}.get(m.group("roem").lower(), "Deutlich")
+    bef = (adv + " erhöhte" if adv else "Erhöhte") + " Echogenität des Leberparenchyms."
+    erg = st[0].upper() + st[1:]
+    return bef, (erg if erg.endswith(".") else erg + ".")
+
+
+_LEBER_STRUKTUR = re.compile(r"(?:,\s*|\s+und\s+)(?:binnen)?(?:struktur|echogenität|echostruktur)\b|\b(?:homogen|echonormal)\w*,?\s*",
+                             re.I)
+
+
+def _leber_echo_ersetzen(t, bef, rumpf):
+    """Steatose-Beschreibung an die Stelle des Leber-Normalsatzes; dessen Rest ohne Struktur-/Echogenitäts-Teil bleibt
+    („Die Leber von normaler Form, Größe und Struktur.“ → „… Die Leber ansonsten von normaler Form und Größe.“)."""
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in _organ_lage(z):
+            satz = z[a:e].strip()
+            if _organe(satz) != {"leber"} or not _ORGAN_NORMAL.search(satz) or ergebnisrelevant(_normal_pruef(satz)):
+                continue
+            rest = _LEBER_STRUKTUR.sub("", satz)
+            rest = re.sub(r"\bvon normaler form,\s*größe\b", "von normaler Form und Größe", rest, flags=re.I)
+            rest = re.sub(r"^(Die Leber)\s+(?!ansonsten)", r"\1 ansonsten ", rest)
+            if not re.search(r"form|größe|kontur|läsion|rand|herd", rest, re.I):
+                rest = ""
+            neu = rumpf + (" " + rest if rest else "")
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
+            return True
+    return False
+
+
+# kaiscribe-rh76-n2 (Georg 19.12.2026 Nachtrag 11a, RH8 LWS): Wirbelsäulen-Diagnosen mit Höhe – Befund = Beschreibung aus der
+# Wortlautliste (Gruppen „LWS|facettengelenke|facettengelenksarthrose“: „<Grad> Facettengelenksarthrosen <Höhe>.“,
+# „LWS|bandscheibenfach|osteochondrose“: „<Grad> Osteochondrose und Discopathie <Höhe>.“, „LWS|wirbelkörper|anterolisthese“:
+# „Degenerative Anterolisthese <Höhe> …“). In Georgs eigenen Befunden IST der Befundsatz die Diagnose mit Grad + Höhe –
+# deshalb kein K&L/keine KI-Deskriptoren (der Beschreibungs-Schritt sieht ihn als BESCHRIEBEN, nie umformuliert). Grad, Höhe
+# und Wortwahl (Diskopathie/Discopathie) nur aus dem Diktat, nichts dazu; mehrere Höhen → Plural wie im Ordi-Wortlaut.
+_WS_WL_TITEL = re.compile(r"wirbelsäule|\b[hbl]ws\b", re.I)
+_WS_TITEL_NICHT = re.compile(r"\bmr\b|\bct\b|magnetreson|computertomo|sono", re.I)
+_WS_SEGMENT = re.compile(r"\b(?:C|Th|T|L|S)\d{1,2}\s*/\s*(?:C|Th|T|L|S)\d{1,2}\b|\b(?:C|Th|T|L|S)\d{1,2}\s*(?:-|–|bis)\s*"
+                         r"(?:C|Th|T|L|S)\d{1,2}\b")
+_WS_GRAD = r"(?:(?:geringgradig|mäßiggradig|mittelgradig|hochgradig|gering|mäßig|leicht|beginnend|minimal|diskret|deutlich|" \
+           r"ausgeprägt|inzipient)e?[nrs]?\s+)?"
+_WS_DIAGNOSE = re.compile(rf"^{_WS_GRAD}(?:degenerative?[nrs]?\s+)?(?P<name>facettengelenk?sarthrosen?|spondylarthrosen?|"
+                          r"osteochondrosen?(?:\s+und\s+dis[ck]opathien?)?|dis[ck]opathien?|(?:antero|retro)listhesen?)"
+                          r"(?P<rest>\s+[^.]*)?\.?$", re.I)
+
+
+# gesprochenes Segment „L4 L5“/„L4 versus L5“ → „L4/L5“ (wie nur_befund.komposita, Nachtrag 11b – dort erst nach dem Einsetzen)
+_WS_SEG_GESPROCHEN = re.compile(r"\b(C|Th|L|S)\s?(\d{1,2})(?:\s*[-–/]\s*|\s+(?:auf|zu|versus|vs\.?|gegenüber)\s+|\s+)"
+                                r"(C|Th|L|S)\s?(\d{1,2})\b")
+
+
+def _ws_nachbar(m):
+    a, n, b, k = m.group(1), int(m.group(2)), m.group(3), int(m.group(4))
+    return (a == b and k == n + 1) or (a, n, b, k) in {("C", 7, "Th", 1), ("Th", 12, "L", 1), ("L", 5, "S", 1),
+                                                       ("L", 6, "S", 1), ("Th", 11, "L", 1), ("L", 4, "S", 1)}
+
+
+def ws_wortlaut_satz(satz):
+    """Diagnose-Satz der Wirbelsäule mit Höhe im Ordi-Wortlaut („Mäßiggradige Osteochondrose und Diskopathie L5/S1.“)."""
+    st = " ".join((satz or "").split()).strip()
+    m = _WS_DIAGNOSE.match(st)
+    return bool(m and _WS_SEGMENT.search(m.group("rest") or "")
+                and not re.search(r"\b(?:mit|bei|ohne|und\s+(?!L|S|C|Th))\b", re.sub(r"\bund\s+dis[ck]opathie", "", m.group("rest") or ""), re.I))
+
+
+def wirbelsaeule_wortlaut(satz, titel):
+    """„Mäßiggradige Facettengelenksarthrose L4/L5 und L5/S1.“ im LWS-Röntgen → (Befund, Ergebnis) im Ordi-Wortlaut
+    („Mäßiggradige Facettengelenksarthrosen L4/L5 und L5/S1.“ beide) oder None (Satz mit weiterem Inhalt bleibt wie er ist)."""
+    satz = _WS_SEG_GESPROCHEN.sub(lambda m: f"{m.group(1)}{m.group(2)}/{m.group(3)}{m.group(4)}" if _ws_nachbar(m)
+                                  else m.group(0), " ".join((satz or "").split()))
+    if not _WS_WL_TITEL.search(titel or "") or _WS_TITEL_NICHT.search(titel or "") or not ws_wortlaut_satz(satz):
+        return None
+    st = satz.strip().rstrip(".") + "."
+    st = st[0].upper() + st[1:]
+    if len(_WS_SEGMENT.findall(st)) >= 2 or re.search(r"\b(?:bis|–)\b|\d\s*-\s*[CLST]", st):
+        st = re.sub(r"\b(Facettengelenk?sarthrose|Spondylarthrose)\b(?!n)", r"\1n", st, flags=re.I)
+    return st, st
+
+
+_STELLUNG_TEIL = [(re.compile(r"\bnach Anzahl, Form, Größe und Stellung zueinander regelrecht"), "nach Anzahl, Form und Größe regelrecht"),
+                  (re.compile(r"\bAnzahl, Form, Größe und Stellung zueinander regelrecht"), "Anzahl, Form und Größe regelrecht"),
+                  (re.compile(r"\bregulär nach Anzahl, Form und Stellung zueinander"), "regulär nach Anzahl und Form")]
+_LISTHESE = re.compile(r"listhese|wirbelgleiten|ventralversatz|dorsalversatz|(?:ventral|dorsal)er\s+versatz", re.I)
+
+
+def _listhese_stellung(t, bef, rumpf):
+    """kaiscribe-rh76-n2 (Georg RH8 Nachtrag 11a): diktierte Antero-/Retrolisthese widerspricht „… und Stellung zueinander
+    regelrecht“ – nur der Stellungs-Teil fällt weg („Die LWK sind nach Anzahl, Form und Größe regelrecht.“). → True."""
+    if not _LISTHESE.search(rumpf or "") or re.match(r"(?:kein|keine|ohne)\b", rumpf or "", re.I):
+        return False
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for rx, neu in _STELLUNG_TEIL:
+            if rx.search(z):
+                t["zeilen"][zi] = rx.sub(neu, z, count=1)
+                return True
+    return False
 
 
 def seitenadjektiv_weg(satz, titel):
@@ -2308,6 +2444,11 @@ def _organ_lage(z):
     return lage
 
 
+_KLEINE_NIERENZYSTE = re.compile(r"\bklein\w*|parapelvin|\b\d{1,2}(?:[,.]\d)?\s*mm\b", re.I)
+_NIERENZYSTE_GROSS = re.compile(r"komplizier|bosniak|septier|solide|verkalk|\d+(?:[,.]\d+)?\s*cm\b|multipl|zystenniere|"
+                                r"empfohlen|empfehlen|abklärung", re.I)
+
+
 def _organ_normalsatz_ersetzen(t, bef, rumpf):
     """Diktierter Organ-Befund ersetzt den Normalsatz desselben Organs im Befund (→ True), sonst False."""
     org = _organe(rumpf)
@@ -2320,6 +2461,13 @@ def _organ_normalsatz_ersetzen(t, bef, rumpf):
             if _organe(satz) == org and _ORGAN_NORMAL.search(satz) and not ergebnisrelevant(_normal_pruef(satz)):
                 mk_ = _MARKE.match(satz)          # n5 (RH158): „Schilddrüse: …“-Marke der Vorlage bleibt
                 neu = (mk_.group(0).strip() + " " + rumpf) if mk_ and not _MARKE.match(rumpf) else rumpf
+                if org == {"nieren"} and re.search(r"zyst", rumpf, re.I) and _organ_ganz_normal(satz) \
+                        and _KLEINE_NIERENZYSTE.search(rumpf) and not _NIERENZYSTE_GROSS.search(rumpf):
+                    # kaiscribe-rh76-n2 (Georg RH2, Nachtrag 7): Nierenzyste widerspricht „Beide Nieren von normaler Form,
+                    # Größe und Struktur.“ nicht (Georgs Korrektur 18.12. ließ ihn stehen) → im Nieren-Teil, der Normalsatz
+                    # eingeschränkt („Beide Nieren ansonsten von …“, Gutachter-Lauf 14.–18.12. RH104/RH24 kp)
+                    eing = re.sub(r"^((?:Beide|Die)\s+(?:rechte\s+|linke\s+)?Nieren?)\s+(?!ansonsten)", r"\1 ansonsten ", satz.strip())
+                    neu = (rumpf + " " + eing) if eing != satz.strip() else (satz.strip() + " " + rumpf)
                 t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + neu + z[e:])).strip()
                 return True
     return False
@@ -2711,6 +2859,9 @@ def _parailiacal_weg(t, bef, rumpf):
 _ZN_FRAGMENT = re.compile(r"((?:(?:rechts|links)\s*:\s*)?bei\s+(?:z\.\s*n\.|zustand\s+nach)\s+[^.,;:]{2,40}?)\.$", re.I)
 
 
+_MASS_SATZGRENZE = re.compile(r"(?<=\b(?:mm|cm|ml))\.\s+(?=\d+(?:[,.]\d+)?\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:mm|cm|ml)\b)")
+
+
 def _nb_saetze(text, alle_punkte):
     """Sätze des Diktats. n10 (Gutachter g6 kp RH40): „Links: Bei Z. n. Krossektomie. Leistenrezidiv …“ – das Bruchstück
     „Bei Z. n. Krossektomie.“ (vidierter Befund mit Punkt) ist kein eigener Satz/Ergebnispunkt, sondern gehört vor den
@@ -2718,6 +2869,9 @@ def _nb_saetze(text, alle_punkte):
     out = [" ".join(text[a:e].split()) for a, e in br.saetze_mit_lage(text, ordinal=alle_punkte)]
     if not (alle_punkte and _NB_WEITER):
         return out
+    # kaiscribe-rh76-n2 (Georg RH2 Nachtrag 7): „… mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.“ – ein
+    # Satz, der mit einer Maßzahl beginnt, ist nach „mm.“/„cm.“ ein neuer Satz (vorher ein Satz mit zwei Organen → ans Ende)
+    out = [x.strip() for s in out for x in _MASS_SATZGRENZE.sub(".\x00", s).split("\x00") if x.strip()]
     neu = []
     for s in out:
         if neu and _ZN_FRAGMENT.fullmatch(neu[-1]) and s and not _NB_ORDINAL.match(s) \
@@ -3184,6 +3338,19 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     for s in nb_saetze:
         if not s:
             continue
+        lk_rest = lk_kurzform(s) if alle_punkte and _NB_WEITER else None
+        if lk_rest is not None:                 # kaiscribe-rh76-n2 Nachtrag 5.3: Kurzform → Lymphknoten-Titel + Gerüst
+            k_ = [j for j, tt in enumerate(teile) if tt.get("lk_kurz") or _WEICHTEIL_SONO_TITEL.match(tt["titel"])]
+            if len(k_) == 1:
+                if not teile[k_[0]].get("lk_kurz"):
+                    lk_geruest(teile[k_[0]])
+                aktuell, weiter = k_[0], None
+                benutzt.add(k_[0])
+                if not lk_rest:
+                    teile[k_[0]]["bestaetigt"] = True
+                    continue
+                umgeschrieben[s] = lk_rest
+                s = lk_rest
         if alle_punkte and _NB_WEITER and _NB_RHO.match(_NB_ORDINAL.sub("", s).strip(" ,")):
             # n11 (Gutachter g7 RH73): „Opportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA
             # empfohlen.“ ist der Rho-Schlussbefund – nie im Becken-/Hüft-Befund. Wie im normalen Weg (rho_einfuegen +
@@ -3342,6 +3509,18 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 umgeschrieben[s] = rumpf
                 if h_ and h_ not in hinweise:
                     hinweise.append(h_)
+        leber_echo = False
+        if alle_punkte and _NB_WEITER and not erg_wl:   # kaiscribe-rh76-n2: Steatosis hepatis → Wortlaut-Beschreibung
+            sw = steatose_wortlaut(rumpf, teile[i]["titel"])
+            ww = None if sw else wirbelsaeule_wortlaut(rumpf, teile[i]["titel"])
+            if ww:
+                rumpf, erg_wl = ww
+                if rumpf != (s.strip() if s.strip().endswith(".") else s.strip() + "."):
+                    umgeschrieben[s] = rumpf
+            if sw:
+                rumpf, erg_wl = sw
+                umgeschrieben[s] = rumpf
+                leber_echo = True
         seite_erg = ""
         if alle_punkte:                         # n5: Phlebo „beider Beine“ – „Rechts …“/„Links …“ wählt die Seiten-Zeile
             seite_erg, rumpf, nur_seite = _bein_seite(teile[i], rumpf)
@@ -3408,8 +3587,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         wid = br.widerspruch_befunde(rumpf)
         if erg_wl and _TEND_SKLEROSE.match(rumpf):  # kaiscribe-rh76-n1: Sklerose am Sehnenansatz ist örtlich – Mineralgehalt/
             wid = [w_ for w_ in wid if w_.get("id") != "sklerose"]   # Knochenstruktur-Normalsatz bleibt (Kortikalis fällt)
-        ersetzt = False
-        for zi in bef:
+        ersetzt = bool(leber_echo and bef and _leber_echo_ersetzen(t, bef, rumpf))
+        for zi in ([] if ersetzt else bef):
             z = t["zeilen"][zi]
             treffer = br.widerspruch_saetze(z, wid) if wid else []
             if alle_punkte and treffer:         # n5 (RH67): schon diktierte Sätze sind nie „Normalsatz“ zum Ersetzen
@@ -3476,6 +3655,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             _tep_vorlage(t, bef, rumpf)
             _fraktur_form_weg(t, bef, rumpf)
             _parailiacal_weg(t, bef, rumpf)
+            _listhese_stellung(t, bef, rumpf)
             _dens_weg(t, bef, rumpf)
             _prothese_fremdkoerper(t, bef, rumpf)
             _nb_neg_thema(t, bef, rumpf)
@@ -3624,3 +3804,138 @@ def team_schreiben(ordner, nr, zeilen, rechner="", benutzer="", jetzt=None):
         for z in zeilen:
             f.write(team_zeile(nr, z, rechner, benutzer, t) + "\n")
     return pfad
+
+
+# ───────────────────────────── Titel-Sprachbefehle (kaiscribe-rh76-n2, Georg 19.12.2026 Nachtrag 5.3, RH36) ─────────────────────────────
+# „Titel: <Text>“ / „Überschrift <Text>“ setzt den Titel; „Ersetze/Streiche Weichteile [und ersetze] durch X“ und „statt
+# Weichteile X“ wirken auch auf den Titel; „Nur Text“ = Abschnitt ohne Gerüst (nur Diktiertes); Kurzform „(Sonographie der)
+# periphere(n) Lymphknotenstationen“ am Anfang eines Weichteil-Sono-Diktats → Titel „Sonographie der peripheren
+# Lymphknotenstationen“ + Lymphknoten-Gerüst. KEINE Auto-Erkennung aus der Leistung – nur, was diktiert ist.
+LK_TITEL = "Sonographie der peripheren Lymphknotenstationen"
+# Gerüst = häufigster Ordi-Wortlaut der Jahresauswertung (133 echte Befunde mit diesem Titel, 12/2025–12/2026)
+LK_BEFUND = ("Es zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. "
+             "Kein Hinweis auf das Vorliegen von pathologisch vermehrten oder suspekt konfigurierten Lymphknoten.")
+LK_ERGEBNIS = "Unauffällige Sonographie der peripheren Lymphknotenstationen."
+_LK_KURZ = re.compile(r"^(?:(?:die\s+)?sono(?:graphie|grafie)?\s+(?:der\s+)?)?periphere[nr]?\s+lymphknoten[\s-]*stationen?\b"
+                      r"\s*(?:[:,.;]|doppelpunkt)?\s*", re.I)
+_WEICHTEIL_SONO_TITEL = re.compile(r"^sonographie der weichteile\b", re.I)
+
+
+def lk_kurzform(satz):
+    """→ Rest des Satzes nach der Kurzform („Sonographie der peripheren Lymphknoten Stationen einzelne …“ → „Einzelne …“;
+    "" = nur die Kurzform) oder None (keine Kurzform)."""
+    s = " ".join((satz or "").split()).strip()
+    m = _LK_KURZ.match(s)
+    if not m:
+        return None
+    rest = s[m.end():].strip(" ,;:")
+    if rest in (".", ""):
+        return ""
+    return rest[:1].upper() + rest[1:]
+
+
+def lk_geruest(teil):
+    """Abschnitt (aus _abschnitte) → Lymphknoten-Gerüst (Titel, Befund, Ergebnis), Rest des Abschnitts fällt weg."""
+    teil["titel"] = LK_TITEL
+    teil["zeilen"] = ["## " + LK_TITEL, "", "## Befund", LK_BEFUND, "", "## Ergebnis", LK_ERGEBNIS]
+    teil["lk_kurz"] = True
+
+
+def _teile_text(teile):
+    return re.sub(r"\n{4,}", "\n\n\n", "\n\n\n".join("\n".join(t["zeilen"]).strip("\n") for t in teile)).strip()
+
+
+def _anker_abschnitt(teile, anker):
+    """Index des Abschnitts, in dessen Text der Anker-Satz steht (sonst None)."""
+    if not anker:
+        return None
+    a = _norm(anker)
+    k = [i for i, t in enumerate(teile) if a and a in _norm(" ".join(t["zeilen"][1:]))]
+    return k[0] if len(k) == 1 else None
+
+
+def titel_setzen(intern, text, anker=None):
+    """„Titel: Sonographie der Halsweichteile“ → (intern, gesetzter Titel oder "" wenn kein Abschnitt eindeutig)."""
+    t = " ".join((text or "").split()).strip(" .:,;")
+    if not t:
+        return intern, ""
+    t = t[:1].upper() + t[1:]
+    teile = _abschnitte(intern)
+    teile_t = [i for i, x in enumerate(teile) if x["titel"]]
+    if not teile_t:
+        return intern, ""
+    reg = cv.regionen(t)
+    k = [i for i in teile_t if reg and cv.regionen(teile[i]["titel"]) & reg]
+    i = k[0] if len(k) == 1 else _anker_abschnitt(teile, anker)
+    if i is None and len(teile_t) == 1:
+        i = teile_t[0]
+    if i is None:
+        return intern, ""
+    teile[i]["zeilen"][0] = "## " + t
+    return _teile_text(teile), t
+
+
+def titel_wort_ersetzen(intern, alt, neu):
+    """„Ersetze Weichteile durch periphere Lymphknotenstationen“: steht das Wort in GENAU einem Titel → dort ersetzt
+    („Sonographie der Weichteile“ → „Sonographie der peripheren Lymphknotenstationen“). → (intern, neuer Titel oder "")."""
+    alt = " ".join((alt or "").split()).strip(" .,:;")
+    neu = " ".join((neu or "").split()).strip(" .,:;")
+    if not alt or not neu:
+        return intern, ""
+    zeilen = (intern or "").split("\n")
+    rx = re.compile(r"(?<![\wäöüß])" + re.escape(alt) + r"(?![\wäöüß])", re.I)
+    k = [i for i, z in enumerate(zeilen) if _ist_titel(z) and rx.search(z)]
+    if len(k) != 1:
+        return intern, ""
+    z = zeilen[k[0]]
+    m = rx.search(z)
+    vor = z[:m.start()]
+    if re.search(r"\b(?:der|des)\s+$", vor):              # Genitiv: „der periphere Lymphknotenstationen“ → „peripheren“
+        neu = re.sub(r"^([a-zäöüß]+)e\b(?=\s)", r"\1en", neu)
+    if neu[:1].isupper() and vor.strip() and not vor.rstrip().endswith("##") and re.match(r"[a-zäöüß]+en\b", neu.lower()):
+        neu = neu[:1].lower() + neu[1:]                     # Adjektiv mitten im Titel klein
+    zeilen[k[0]] = z[:m.start()] + neu + z[m.end():]
+    return "\n".join(zeilen), zeilen[k[0]].strip()[3:].strip()
+
+
+def nur_text(intern, anker, diktiert, templates):
+    """„Nur Text“: Abschnitt (der des Anker-Satzes, sonst der einzige) ohne Gerüst – Befund nur noch Diktiertes, Ergebnis
+    ohne Normal-Ergebnis der Vorlage (leer → ohne „## Ergebnis“). → (intern, Titel oder "")."""
+    teile = _abschnitte(intern)
+    i = _anker_abschnitt(teile, anker)
+    if i is None and len(teile) == 1:
+        i = 0
+    if i is None:
+        return intern, ""
+    normal = set(normal_saetze(templates))
+    for q in (LK_BEFUND, LK_ERGEBNIS):
+        normal |= {_norm(q[a:e]) for a, e in br.saetze_mit_lage(q)}
+    dikt = {_norm(d) for d in diktiert or () if _norm(d)}
+    t = teile[i]
+    neu, sek = [t["zeilen"][0]], None
+    for z in t["zeilen"][1:]:
+        s = z.strip().lower().rstrip(":")
+        if s in ("## befund", "## ergebnis"):
+            sek = s
+            neu.append(z)
+            continue
+        if not z.strip() or z.strip().startswith("## ") or z.strip().startswith("⚠"):
+            neu.append(z)
+            continue
+        behalten = []
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            x = z[a:e].strip()
+            n = _norm(re.sub(r"^\d+\.\s+", "", x))
+            if n in dikt or any(n and (n in d or d in n) for d in dikt) or (sek == "## ergebnis" and n not in normal):
+                behalten.append(x)
+        if behalten:
+            neu.append(" ".join(behalten))
+    # leere Ergebnis-Überschrift weg
+    while neu and not neu[-1].strip():
+        neu.pop()
+    if neu and neu[-1].strip().lower().rstrip(":") == "## ergebnis":
+        neu.pop()
+        while neu and not neu[-1].strip():
+            neu.pop()
+    t["zeilen"] = neu
+    return _teile_text(teile), t["titel"]

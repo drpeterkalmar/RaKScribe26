@@ -4347,6 +4347,79 @@
      "Regel „N widerspricht G“, wenn N in ≥ 90 % der G-Befunde fehlt"
     ]
    }
+  },
+  {
+   "id": "rh36-regionswort-sono",
+   "titel": "Nachtrag 4.1/5.2 (RH36, RH43 auch für Sono): Modalität + Regionswort am Satzanfang („Sonographie Abdomen mäßiggradige Steatosis hepatis“, „Sono Abdomen …“) steuert nur die Zuordnung – nie im Befund- oder Ergebnistext. rg + kp.",
+   "quelle": "Georg Riegler 19.12.2026 (Übung RH2/RH8/RH36, Nachträge zu kaiscribe-rh76-n1) + Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ (rg + kp, gemeinsame Kette) – kaiscribe-rh76-n2",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "_MODALITAET_VOR = re.compile("
+    ]
+   }
+  },
+  {
+   "id": "rh2-steatose-wortlaut",
+   "titel": "Nachtrag 5.1/6/7 (RH2, RH36): Steatosis hepatis im Sono-Abdomen – Befund = Beschreibung je Grad aus der Wortlautliste („Mäßiggradig/Gering/Deutlich erhöhte Echogenität des Leberparenchyms.“, Grad nur aus dem Diktat), ersetzt NUR den Struktur-/Echogenitäts-Teil des Leber-Normalsatzes („Die Leber ansonsten von normaler Form und Größe.“ bleibt); Ergebnis = Diagnose wie diktiert („Mäßiggradige Steatosis hepatis.“). Satz mit weiterem Inhalt bleibt wörtlich. rg + kp.",
+   "quelle": "Georg Riegler 19.12.2026 (Übung RH2/RH8/RH36, Nachträge zu kaiscribe-rh76-n1) + Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ (rg + kp, gemeinsame Kette) – kaiscribe-rh76-n2",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def steatose_wortlaut(satz, titel):",
+     "def _leber_echo_ersetzen(t, bef, rumpf):"
+    ]
+   }
+  },
+  {
+   "id": "rh2-organ-zuordnung",
+   "titel": "Nachtrag 7 (RH2): Organbefund im Sono-Abdomen in den Satz seines Organs, nie ans Ende/zur Leber; je Befund eigener Ergebnispunkt. Ursache RH2: „… mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.“ war EIN Satz (Maßzahl nach „mm.“ galt nicht als Satzanfang) → zwei Organe → ans Ende. Jetzt Satzgrenze; kleine/parapelvine Nierenzyste (mm, ohne kompliziert/cm/Abklärung) direkt hinter „Beide Nieren von normaler Form, Größe und Struktur.“ (Georgs Korrektur 18.12. ließ ihn stehen), sonst ersetzt der Befund den Normalsatz seines Organs. rg + kp.",
+   "quelle": "Georg Riegler 19.12.2026 (Übung RH2/RH8/RH36, Nachträge zu kaiscribe-rh76-n1) + Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ (rg + kp, gemeinsame Kette) – kaiscribe-rh76-n2",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "_MASS_SATZGRENZE = re.compile(",
+     "_KLEINE_NIERENZYSTE = re.compile("
+    ]
+   }
+  },
+  {
+   "id": "rh36-titel-befehle",
+   "titel": "Nachtrag 5.3 (RH36) Titel-Sprachbefehle: „Titel: <Text>“/„Überschrift <Text>“ setzt den Titel; „Ersetze Weichteile durch X“, „Streiche Weichteile und ersetze durch X“, „statt Weichteile X“ wirken auch auf den Titel (Wort in genau einem Titel); „Nur Text“ = Abschnitt ohne Gerüst (nur Diktiertes); Kurzform „(Sonographie der) periphere(n) Lymphknotenstationen“ am Anfang eines Weichteil-Sono-Diktats → Titel „Sonographie der peripheren Lymphknotenstationen“ + Lymphknoten-Gerüst (häufigster Ordi-Wortlaut, 133 Befunde). KEINE Auto-Erkennung aus der Leistung. In Befehlsliste/Hilfe (spickzettel_sprache). rg + kp.",
+   "quelle": "Georg Riegler 19.12.2026 (Übung RH2/RH8/RH36, Nachträge zu kaiscribe-rh76-n1) + Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ (rg + kp, gemeinsame Kette) – kaiscribe-rh76-n2",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def titel_setzen(intern, text, anker=None):",
+     "def titel_wort_ersetzen(intern, alt, neu):",
+     "def nur_text(intern, anker, diktiert, templates):",
+     "LK_TITEL = \"Sonographie der peripheren Lymphknotenstationen\""
+    ],
+    "nur_befund_regeln.json": [
+     "\"streiche_ersetze\"",
+     "„Titel: …“ / „Überschrift …“"
+    ]
+   }
+  },
+  {
+   "id": "rh8-ws-wortlaut",
+   "titel": "Nachtrag 11a (RH8 LWS): Wirbelsäulen-Diagnose mit Höhe (Facettengelenksarthrose/Spondylarthrose, Osteochondrose [und Diskopathie], Diskopathie, Antero-/Retrolisthese) – Ergebnis je Diagnose eigener Punkt, Befund = Ordi-Wortlaut der Wortlautliste (= Diagnose mit Grad + Höhe, mehrere Höhen Plural „Facettengelenksarthrosen“), nie K&L/KI-Deskriptor (Beschreibungs-Schritt: BESCHRIEBEN); widersprechende Normalsätze raus („kleine Wirbelgelenke ohne Auffälligkeiten“, „Normale Weite der Zwischenwirbelräume …“ wie bisher über den Katalog, NEU: Listhese kürzt „… und Stellung zueinander regelrecht“ → „nach Anzahl, Form und Größe regelrecht“). Ursache RH8 (3.35.63): Segment gesprochen, Listhese kein Ergebnis-Wort, kein Katalog-Eintrag für Stellung, Diagnose-Satz ging an die KI. rg + kp.",
+   "quelle": "Georg Riegler 19.12.2026 (Übung RH2/RH8/RH36, Nachträge zu kaiscribe-rh76-n1) + Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ (rg + kp, gemeinsame Kette) – kaiscribe-rh76-n2",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def wirbelsaeule_wortlaut(satz, titel):",
+     "def _listhese_stellung(t, bef, rumpf):"
+    ],
+    "source_code/beschreibung.py": [
+     "ng.ws_wortlaut_satz(t)"
+    ]
+   }
   }
  ],
  "verworfen": [

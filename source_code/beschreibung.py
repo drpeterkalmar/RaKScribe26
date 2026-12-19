@@ -212,6 +212,8 @@ def _saetze_abschnitt(zeilen, a, e, normal, diktiert_n):
             n = _n(t)
             if any(n and d and (n == d or (len(d) > 12 and d in n)) for d in diktiert_n):
                 art = "DIAGNOSE" if _im_ergebnis(t, erg_n) else "DIKTIERT"
+                if art == "DIAGNOSE" and hasattr(ng, "ws_wortlaut_satz") and ng.ws_wortlaut_satz(t):
+                    art = "BESCHRIEBEN"     # kaiscribe-rh76-n2 (RH8): Wirbelsäulen-Diagnose mit Höhe = Ordi-Wortlaut
             elif n in normal:
                 art = "NORMAL"
             elif _kl_satz(t):

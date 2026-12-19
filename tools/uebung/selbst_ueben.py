@@ -258,6 +258,7 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
                     for x in ss:
                         if ng._organe(x) == og and ng._ORGAN_NORMAL.search(x) and not rel(x) and "o. B." not in x \
                                 and "reflexband" not in x.lower() \
+                                and not re.search(r"\b(?:ansonsten|im übrigen|sonst)\b", x, re.I) \
                                 and "isthmus" not in x.lower():      # Isthmus normal neben vergrößerter SD (Georg-Original)
                             fehler.append(f"widerspruch_organ: {next(iter(og))}")
                             break

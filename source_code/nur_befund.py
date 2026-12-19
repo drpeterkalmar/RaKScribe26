@@ -192,7 +192,7 @@ def befehl(satz) -> Optional[Befehl]:
     if not s:
         return None
     m_ = regeln()["befehle"]
-    for art in ("notiz", "streiche_letzten", "streiche_wort", "rueckgaengig", "seite_wechseln", "seite",
+    for art in ("notiz", "titel", "nur_text", "streiche_ersetze", "streiche_letzten", "streiche_wort", "rueckgaengig", "seite_wechseln", "seite",
                 "zur_korrektur", "direkt_vidieren", "fertig", "senf_nr", "senf_alle", "senf_falsch", "satz_falsch",
                 "unveraendert", "funktion",
                 "korrigiere", "ersetze", "statt"):
@@ -229,7 +229,10 @@ def befehl(satz) -> Optional[Befehl]:
             return Befehl("seite", seite=g["seite"].lower())
         if art == "funktion":                             # Nachtrag 1 (Georg 18.12.2026): Titel-Zusatz, kein Befundsatz
             return Befehl("funktion", wort=(g.get("region") or g.get("region2") or "").lower())
-        if art in ("korrigiere", "ersetze"):
+        if art == "titel":                                # kaiscribe-rh76-n2 Nachtrag 5.3 (Georg 19.12.2026, RH36)
+            t = (g.get("text") or "").strip(" :,.")
+            return Befehl("titel", text=t) if t else None
+        if art in ("korrigiere", "ersetze", "streiche_ersetze"):
             return Befehl("ersetzen", alt=g["alt"].strip(), neu=g["neu"].strip())
         if art == "statt":
             return Befehl("statt", roh=g["roh"].strip())
@@ -1342,6 +1345,13 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                 st.meldungen.append(f"✓ {quelle}: „{s.text[wo[0][0]:wo[0][1]]}“ → „{neu}“")
                 return True
         jetzt = aktuell()
+        if not exakt and ng.titel_wort_ersetzen(jetzt, alt, neu)[1]:
+            # kaiscribe-rh76-n2 Nachtrag 5.3 (Georg RH36): „Ersetze/Streiche Weichteile … durch X“, „statt Weichteile X“
+            # wirken auch auf den Titel (Wort steht in genau einem Titel → dort ersetzt, Befundtext bleibt)
+            ops.append(("titel_ersetzen", alt, neu, None, ordnung))
+            rueck.append(lambda: ops.pop())
+            st.meldungen.append(f"✓ {quelle} im Titel: „{alt}“ → „{neu}“")
+            return True
         wo = finden(jetzt, alt, nr)
         if len(wo) == 1:
             ops.append(("ersetzen", jetzt[wo[0][0]:wo[0][1]], neu, nr if exakt else None, ordnung))
@@ -1399,7 +1409,8 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                     wahl = None
                     for k in range(1, len(teile)):
                         alt = " ".join(teile[:k])
-                        if any(finden(x.text, alt) for x in D) or len(finden(jetzt, alt)) == 1:
+                        if any(finden(x.text, alt) for x in D) or len(finden(jetzt, alt)) == 1 \
+                                or ng.titel_wort_ersetzen(jetzt, alt, " ".join(teile[k:]))[1]:   # rh76-n2: Titel
                             wahl = (alt, " ".join(teile[k:]))
                             break
                     if wahl:
@@ -1443,6 +1454,11 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                 ops.append(("seite", ziel, None, None, ordnung))
                 rueck.append(lambda: ops.pop())
                 st.meldungen.append(f"✓ Seite {ziel or 'gewechselt'} – überall angepasst")
+            elif b.art in ("titel", "nur_text"):         # kaiscribe-rh76-n2 Nachtrag 5.3: Titel-Sprachbefehle
+                anker = (D[-1].text if D else None)
+                ops.append((b.art, b.text, anker, len(D), ordnung))
+                rueck.append(lambda: ops.pop())
+                st.meldungen.append(f"✓ Titel: „{b.text}“" if b.art == "titel" else "✓ Nur Text – Abschnitt ohne Gerüst")
             elif b.art == "funktion":                    # Nachtrag 1 (Georg 18.12.2026, RH63): „Funktionsaufnahmen“
                 ops.append(("funktion", b.wort, None, None, ordnung))
                 rueck.append(lambda: ops.pop())
@@ -1629,6 +1645,8 @@ _KOMPOSITA = (
     (re.compile(r"\b[Uu]lna[\s-]+([Mm]inus|[Pp]lus)[\s-]*[Vv]ariante\b"), lambda m: "Ulna-" + m.group(1).capitalize() + "-Variante"),
     # Nachtrag 3 (RH85): STT-Verhörer „Tendiosezeichen“, „Superspinatussehne“
     (re.compile(r"\b([Tt])endiose"), lambda m: m.group(1) + "endinose"),
+    # kaiscribe-rh76-n2 (Georg RH36): „Lymphknoten Stationen“ → „Lymphknotenstationen“
+    (re.compile(r"\b(Lymphknoten)\s+(Stationen|Station)\b", re.I), lambda m: m.group(1) + m.group(2).lower()),
     (re.compile(r"\b([Ss])uperspinatus"), lambda m: m.group(1) + "upraspinatus"),
     # Nachtrag 11 (Georg 19.12. RH8, STEHENDE REGEL): Bewegungssegment immer „L4/L5“ – gesprochen „L4 L5“, „L4 auf/zu/
     # versus/gegenüber L5“, „L4-L5“; Einzelwirbel bleiben, Bereiche („L1 bis L5“) bleiben
@@ -1916,6 +1934,17 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
             neu = _satz_streichen(neu, a)
         elif art == "seite":
             neu = seite_setzen(neu, a)
+        elif art == "titel_ersetzen":
+            neu, _t = ng.titel_wort_ersetzen(neu, a, b)
+        elif art in ("titel", "nur_text"):
+            anker = D[nr].text if nr is not None and nr < len(D) else b
+            anker = _um(anker if anker.rstrip().endswith((".", "!", "?")) else anker.rstrip() + ".", um) if anker else anker
+            if art == "titel":
+                neu, t_t = ng.titel_setzen(neu, a, anker)
+            else:
+                neu, t_t = ng.nur_text(neu, anker, [_um(_mit_punkt(s), um) for s in D], templates)
+            if not t_t:
+                vb_info["pruef"].append(("Titel" if art == "titel" else "Nur Text") + ": Abschnitt nicht eindeutig – bitte prüfen")
         elif art == "funktion":
             neu, t_f = ng.titel_funktion(neu, a)
             if not t_f:

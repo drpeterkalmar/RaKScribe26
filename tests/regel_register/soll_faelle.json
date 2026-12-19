@@ -6176,7 +6176,7 @@
   },
   {
    "id": "NB-N3-ORGAN-STEATOSE",
-   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft",
+   "herkunft": "Georg Riegler 16.12.2026 („Probier das selbst an allen Untersuchungen … Übe solange bis es stimmig ist“), kaiscribe-diagnose-beschreibung-n3 Stufe 5 – Soll von Hand geprüft · nachgezogen kaiscribe-rh76-n2 (Georg Nachtrag 5–7: Steatose-Beschreibung aus der Wortlautliste, Organbefund in den Satz seines Organs, je Befund eigener Ergebnispunkt)",
    "regeln": [
     "nb-selbst-ueben-1712"
    ],
@@ -6204,7 +6204,7 @@
      "text": "Zweitens kleine Nierenzyste links. Ansonsten unauffälliger Befund."
     }
    ],
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßige Steatosis hepatis. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Kleine Nierenzyste links. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\n1. Mäßige Steatosis hepatis.\n2. Kleine Nierenzyste links."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Kleine Nierenzyste links. Beide Nieren ansonsten von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\n1. Mäßige Steatosis hepatis.\n2. Kleine Nierenzyste links."
   },
   {
    "id": "NB-N3-KNIE-TEP",
@@ -8805,7 +8805,7 @@
   },
   {
    "id": "NB-N4-HALSGEFAESSE-OHNE-KOPF",
-   "herkunft": "kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „abschnitt“ RH21, 18.12.2026): Halsgefäß-Befund ohne Kopfwort → Duplex der Halsgefäße, nicht Abdomen – Soll von Hand geprüft",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „abschnitt“ RH21, 18.12.2026): Halsgefäß-Befund ohne Kopfwort → Duplex der Halsgefäße, nicht Abdomen – Soll von Hand geprüft · nachgezogen kaiscribe-rh76-n2 (Georg Nachtrag 5–7: Steatose-Beschreibung aus der Wortlautliste, Organbefund in den Satz seines Organs, je Befund eigener Ergebnispunkt)",
    "regeln": [
     "nb-selbst-ueben-1712"
    ],
@@ -8843,7 +8843,7 @@
      "text": "Sonographie des Abdomens. Geringe Steatosis hepatis."
     }
    ],
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringe Steatosis hepatis. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nGeringe Steatosis hepatis.\n\n\n## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nGering verbreiterter Intima-Media-Komplex beidseits. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar.\n\n## Ergebnis\nGering verbreiterter Intima-Media-Komplex beidseits."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGering erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nGeringe Steatosis hepatis.\n\n\n## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nGering verbreiterter Intima-Media-Komplex beidseits. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar.\n\n## Ergebnis\nGering verbreiterter Intima-Media-Komplex beidseits."
   },
   {
    "id": "NB-N5-PHLEBO-JE-BEIN",
@@ -12743,10 +12743,12 @@
   },
   {
    "id": "NS-RH2-STEATOSE-KONKREMENT-NIERENZYSTE",
-   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft (Georgs Übungs-Korrektur RH2 18.12.: Gallenblasen-Normalsatz weg, Nieren-Normalsatz bleibt neben kleiner parapelviner Zyste)",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft (Georgs Übungs-Korrektur RH2 18.12.: Gallenblasen-Normalsatz weg, Nieren-Normalsatz bleibt neben kleiner parapelviner Zyste) · nachgezogen kaiscribe-rh76-n2 (Georg Nachtrag 5–7: Steatose-Beschreibung aus der Wortlautliste, Organbefund in den Satz seines Organs, je Befund eigener Ergebnispunkt)",
    "regeln": [
     "normalsatz-raus-allgemein",
-    "normalsatz-wortlaut-tabelle"
+    "normalsatz-wortlaut-tabelle",
+    "rh2-organ-zuordnung",
+    "rh2-steatose-wortlaut"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -12769,14 +12771,16 @@
      "text": "Geringgradige Steatosis hepatis. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
     }
    ],
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradige Steatosis hepatis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Kleine Gallenblasenkonkremente mit maximal 11 mm. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. 3 mm messende parapelvine Nierenzyste rechts. Beide Nieren ansonsten von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm.\n3. 3 mm messende parapelvine Nierenzyste rechts."
   },
   {
    "id": "NS-RH2-STEATOSE-KONKREMENT-NIERENZYSTE-KP",
-   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft (Georgs Übungs-Korrektur RH2 18.12.: Gallenblasen-Normalsatz weg, Nieren-Normalsatz bleibt neben kleiner parapelviner Zyste)",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft (Georgs Übungs-Korrektur RH2 18.12.: Gallenblasen-Normalsatz weg, Nieren-Normalsatz bleibt neben kleiner parapelviner Zyste) · nachgezogen kaiscribe-rh76-n2 (Georg Nachtrag 5–7: Steatose-Beschreibung aus der Wortlautliste, Organbefund in den Satz seines Organs, je Befund eigener Ergebnispunkt)",
    "regeln": [
     "normalsatz-raus-allgemein",
-    "normalsatz-wortlaut-tabelle"
+    "normalsatz-wortlaut-tabelle",
+    "rh2-organ-zuordnung",
+    "rh2-steatose-wortlaut"
    ],
    "art": "kompakt",
    "kuerzel": "kp",
@@ -12799,7 +12803,7 @@
      "text": "Geringgradige Steatosis hepatis. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
     }
    ],
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradige Steatosis hepatis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Kleine Gallenblasenkonkremente mit maximal 11 mm. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. 3 mm messende parapelvine Nierenzyste rechts. Beide Nieren ansonsten von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm.\n3. 3 mm messende parapelvine Nierenzyste rechts.",
    "browser": false,
    "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
@@ -12980,6 +12984,560 @@
     }
    ],
    "soll": "## Defileeaufnahmen der Patella in 30°, 60° und 90° rechts\n\n## Befund\nKnochenstruktur und Mineralgehalt sind regelrecht. Fibroostose am Patellaoberpol. Keine intra- oder periartikulären Verkalkungen.\n\n## Ergebnis\nFibroostose am Patellaoberpol.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH36-SONO-ABD-LK",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "usabdf",
+     "text": "Sono Abdomen",
+     "appc": "4.0.0.4",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_weiblich",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "uslk",
+     "text": "Sono Lymphknoten,Hämatome,Tumore",
+     "appc": "4.0.0.6-3",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Abdomen mäßiggradige Steatosis hepatis Punkt geringe Pankreas Lipomatose Punkt Sonographie der peripheren Lymphknoten Stationen einzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel Punkt ansonsten unauffällige Lymphknoten an sämtlichen Lymphknoten Stationen"
+    }
+   ],
+   "regeln": [
+    "rh36-regionswort-sono",
+    "rh2-steatose-wortlaut",
+    "rh36-titel-befehle"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Übung RH1 18.12. (Georgs RH36-Nachtrag): „Sonographie Abdomen mäßiggradige Steatosis hepatis …“ + Kurzform periphere Lymphknotenstationen",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßiggradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Geringe Pankreas Lipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\n1. Mäßiggradige Steatosis hepatis.\n2. Geringe Pankreas Lipomatose.\n\n\n## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nEs zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. Einzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel. Unauffällige Lymphknoten an sämtlichen Lymphknotenstationen.\n\n## Ergebnis\nEinzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel."
+  },
+  {
+   "id": "RH36-SONO-ABD-LK-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "usabdf",
+     "text": "Sono Abdomen",
+     "appc": "4.0.0.4",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_weiblich",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "uslk",
+     "text": "Sono Lymphknoten,Hämatome,Tumore",
+     "appc": "4.0.0.6-3",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Abdomen mäßiggradige Steatosis hepatis Punkt geringe Pankreas Lipomatose Punkt Sonographie der peripheren Lymphknoten Stationen einzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel Punkt ansonsten unauffällige Lymphknoten an sämtlichen Lymphknoten Stationen"
+    }
+   ],
+   "regeln": [
+    "rh36-regionswort-sono",
+    "rh2-steatose-wortlaut",
+    "rh36-titel-befehle",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Übung RH1 18.12. (Georgs RH36-Nachtrag): „Sonographie Abdomen mäßiggradige Steatosis hepatis …“ + Kurzform periphere Lymphknotenstationen (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßiggradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Geringe Pankreas Lipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\n1. Mäßiggradige Steatosis hepatis.\n2. Geringe Pankreas Lipomatose.\n\n## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nEs zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. Einzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel. Unauffällige Lymphknoten an sämtlichen Lymphknotenstationen.\n\n## Ergebnis\nEinzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH8-WS-WORTLAUT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "za24",
+     "text": "Format 24x30",
+     "appc": "1.0.0.0",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": null,
+     "ohne_vorlage": true,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe degenerative Anterolisthese L4 versus L5. Mäßiggradige Facettengelenksarthrose L4 L5 und L5 S1. Mäßiggradige Osteochondrose und Diskopathie L5 S1."
+    }
+   ],
+   "regeln": [
+    "rh8-ws-wortlaut",
+    "rh8-segment-schreibweise"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Übung RH8 18.12., Georgs Diktat wörtlich (Nachtrag 11a)",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Facettengelenksarthrosen L4/L5 und L5/S1. Mäßiggradige Osteochondrose und Diskopathie L5/S1. Geringe degenerative Anterolisthese L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringe degenerative Anterolisthese L4/L5.\n2. Mäßiggradige Facettengelenksarthrosen L4/L5 und L5/S1.\n3. Mäßiggradige Osteochondrose und Diskopathie L5/S1."
+  },
+  {
+   "id": "RH8-WS-WORTLAUT-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "za24",
+     "text": "Format 24x30",
+     "appc": "1.0.0.0",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": null,
+     "ohne_vorlage": true,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe degenerative Anterolisthese L4 versus L5. Mäßiggradige Facettengelenksarthrose L4 L5 und L5 S1. Mäßiggradige Osteochondrose und Diskopathie L5 S1."
+    }
+   ],
+   "regeln": [
+    "rh8-ws-wortlaut",
+    "rh8-segment-schreibweise",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Übung RH8 18.12., Georgs Diktat wörtlich (Nachtrag 11a) (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Facettengelenksarthrosen L4/L5 und L5/S1. Mäßiggradige Osteochondrose und Diskopathie L5/S1. Geringe degenerative Anterolisthese L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringe degenerative Anterolisthese L4/L5.\n2. Mäßiggradige Facettengelenksarthrosen L4/L5 und L5/S1.\n3. Mäßiggradige Osteochondrose und Diskopathie L5/S1.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH36-TITEL-BEFEHL",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Titel: Sonographie der Halsweichteile links."
+    },
+    {
+     "art": "diktat",
+     "text": "Kleines Lipom mit 12 mm."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Titel: …“ setzt den Titel",
+   "soll": "## Sonographie der Halsweichteile links\n\n## Befund\nKleines Lipom mit 12 mm. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Ansonsten kein Nachweis einer zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nKleines Lipom mit 12 mm."
+  },
+  {
+   "id": "RH36-TITEL-BEFEHL-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Titel: Sonographie der Halsweichteile links."
+    },
+    {
+     "art": "diktat",
+     "text": "Kleines Lipom mit 12 mm."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Titel: …“ setzt den Titel (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Sonographie der Halsweichteile links\n\n## Befund\nKleines Lipom mit 12 mm. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Ansonsten kein Nachweis einer zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nKleines Lipom mit 12 mm.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH36-TITEL-STREICHE-ERSETZE",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Streiche Weichteile und ersetze durch periphere Lymphknotenstationen."
+    },
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Streiche Weichteile und ersetze durch …“ wirkt auf den Titel",
+   "soll": "## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nSonomorphologisch unauffällige Verhältnisse der Weichteile im Bereich der untersuchten Region. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kein Nachweis einer soliden oder zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nRegelrechte Darstellung der Weichteile."
+  },
+  {
+   "id": "RH36-TITEL-STREICHE-ERSETZE-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Streiche Weichteile und ersetze durch periphere Lymphknotenstationen."
+    },
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Streiche Weichteile und ersetze durch …“ wirkt auf den Titel (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nSonomorphologisch unauffällige Verhältnisse der Weichteile im Bereich der untersuchten Region. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kein Nachweis einer soliden oder zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nRegelrechte Darstellung der Weichteile.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH36-TITEL-STATT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Statt Weichteile Narbenregion."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Statt Weichteile …“ wirkt auf den Titel",
+   "soll": "## Sonographie der Narbenregion\n\n## Befund\nSonomorphologisch unauffällige Verhältnisse der Weichteile im Bereich der untersuchten Region. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kein Nachweis einer soliden oder zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nRegelrechte Darstellung der Weichteile."
+  },
+  {
+   "id": "RH36-TITEL-STATT-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Statt Weichteile Narbenregion."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Statt Weichteile …“ wirkt auf den Titel (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Sonographie der Narbenregion\n\n## Befund\nSonomorphologisch unauffällige Verhältnisse der Weichteile im Bereich der untersuchten Region. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kein Nachweis einer soliden oder zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nRegelrechte Darstellung der Weichteile.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH36-NUR-TEXT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nur Text."
+    },
+    {
+     "art": "diktat",
+     "text": "Unauffällige Narbenregion am Unterarm links ohne Hinweis auf ein Rezidiv."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Nur Text“ = Abschnitt ohne Gerüst",
+   "soll": "## Sonographie der Weichteile\n\n## Befund\nUnauffällige Narbenregion am Unterarm links ohne Hinweis auf ein Rezidiv."
+  },
+  {
+   "id": "RH36-NUR-TEXT-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nur Text."
+    },
+    {
+     "art": "diktat",
+     "text": "Unauffällige Narbenregion am Unterarm links ohne Hinweis auf ein Rezidiv."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – „Nur Text“ = Abschnitt ohne Gerüst (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Sonographie der Weichteile\n\n## Befund\nUnauffällige Narbenregion am Unterarm links ohne Hinweis auf ein Rezidiv.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH36-LK-KURZFORM",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie der peripheren Lymphknoten Stationen. Axillär links ein 14 mm messender suspekter Lymphknoten ohne Fetthilus."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Kurzform „Sonographie der peripheren Lymphknotenstationen“ + Befund",
+   "soll": "## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nAxillär links ein 14 mm messender suspekter Lymphknoten ohne Fetthilus. Ansonsten kein Hinweis auf das Vorliegen von pathologisch vermehrten oder suspekt konfigurierten Lymphknoten.\n\n## Ergebnis\nAxillär links ein 14 mm messender suspekter Lymphknoten ohne Fetthilus."
+  },
+  {
+   "id": "RH36-LK-KURZFORM-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "usweich",
+     "text": "Sono Weichteile",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie der peripheren Lymphknoten Stationen. Axillär links ein 14 mm messender suspekter Lymphknoten ohne Fetthilus."
+    }
+   ],
+   "regeln": [
+    "rh36-titel-befehle",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Kurzform „Sonographie der peripheren Lymphknotenstationen“ + Befund (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nAxillär links ein 14 mm messender suspekter Lymphknoten ohne Fetthilus. Ansonsten kein Hinweis auf das Vorliegen von pathologisch vermehrten oder suspekt konfigurierten Lymphknoten.\n\n## Ergebnis\nAxillär links ein 14 mm messender suspekter Lymphknoten ohne Fetthilus.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH2-ORGAN-ZUORDNUNG",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "usabdm",
+     "text": "Sono Abdomen",
+     "appc": "4.0.0.4",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_maennlich",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradige Steatosis hepatis. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+    }
+   ],
+   "regeln": [
+    "rh2-organ-zuordnung",
+    "rh2-steatose-wortlaut"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Übung RH2 18.12., Georgs Diktat wörtlich",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Kleine Gallenblasenkonkremente mit maximal 11 mm. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. 3 mm messende parapelvine Nierenzyste rechts. Beide Nieren ansonsten von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm.\n3. 3 mm messende parapelvine Nierenzyste rechts."
+  },
+  {
+   "id": "RH2-ORGAN-ZUORDNUNG-KP",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "usabdm",
+     "text": "Sono Abdomen",
+     "appc": "4.0.0.4",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_maennlich",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradige Steatosis hepatis. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+    }
+   ],
+   "regeln": [
+    "rh2-organ-zuordnung",
+    "rh2-steatose-wortlaut",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Übung RH2 18.12., Georgs Diktat wörtlich (kp-Gegenstück, gemeinsame Kette)",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Kleine Gallenblasenkonkremente mit maximal 11 mm. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. 3 mm messende parapelvine Nierenzyste rechts. Beide Nieren ansonsten von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm.\n3. 3 mm messende parapelvine Nierenzyste rechts.",
    "browser": false,
    "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   }
