@@ -345,6 +345,20 @@ def konten_anlegen(t):
     return p
 
 
+def hoch_nochmal(q, lokal, ziel, versuche=3):
+    """kaiscribe-rh76-n1 (19.12.2026 18:05 „scp: Connection closed“ 2×): Hochladen mit Wiederholung – ssh/scp der VM
+    bricht unter Last gelegentlich ab; nach 3 Versuchen wie bisher Abbruch."""
+    import time
+    for i in range(versuche):
+        try:
+            return AV.hoch(q, lokal, ziel)
+        except SystemExit:
+            if i == versuche - 1:
+                raise
+            print('UEBUNG_VM hochladen wiederholt (%d/%d)' % (i + 2, versuche))
+            time.sleep(10 * (i + 1))
+
+
 def alskonto_py(t, q, skript, argumente, frist=None):
     """Python-Skript aus prog als rakauto (X: über laufwerke.cmd) → (ok, Ausgabe)."""
     teile = ", ".join("'%s'" % x for x in argumente)
@@ -355,15 +369,22 @@ def alskonto_py(t, q, skript, argumente, frist=None):
     p = os.path.join(t, 'lauf.ps1')
     with open(p, 'w', encoding='utf-8-sig') as f:
         f.write(huelle)
-    AV.hoch(q, p, E + '\\lauf.ps1')
-    rc, aus = AV.alskonto(q, E + '\\lauf.ps1', frist or int(os.environ.get('VM_FRIST', '1500')))
+    hoch_nochmal(q, p, E + '\\lauf.ps1')
+    for versuch in (1, 2):      # kaiscribe-rh76-n1: abgebrochene Verbindung (kein ALSKONTO_RC) einmal wiederholen
+        try:
+            rc, aus = AV.alskonto(q, E + '\\lauf.ps1', frist or int(os.environ.get('VM_FRIST', '1500')))
+        except subprocess.TimeoutExpired:
+            rc, aus = 1, 'UEBUNG_VM Zeitüberschreitung'
+        if 'ALSKONTO_RC=' in aus or versuch == 2:
+            break
+        print('UEBUNG_VM Lauf als Konto wiederholt (keine Rückmeldung: %s)' % aus.strip()[-120:])
     return 'PY_RC=0' in aus, aus
 
 
 def korrekturen(t, q, extra):
     if any(not re.fullmatch(r'--seit|\d{8}|--json|--mit-probe', x) for x in extra):
         raise SystemExit('UEBUNG_VM FEHLER Argumente')
-    ok, aus = alskonto_py(t, q, 'korrekturen.py', ['--basis', B] + extra, 600)
+    ok, aus = alskonto_py(t, q, 'korrekturen.py', ['--basis', B] + extra, 180)   # läuft in Sekunden (14 Abgaben ≈ 1 s)
     if '--json' in extra:
         zeilen = [z for z in aus.splitlines() if z.lstrip().startswith('[')]
     else:

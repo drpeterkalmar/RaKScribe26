@@ -416,6 +416,12 @@ def korrekturen_sammeln(abgaben, seit=None, mit_probe=False):
             if seit and tag < seit and zeit.replace("-", "")[:8] < seit:
                 continue
             if text_gleich(ab, korr):
+                # kaiscribe-rh76-n1 (Georg 19.12.2026): „Korrektur speichern“ ohne Textänderung = Fall markiert (der Hinweis
+                # kommt per Sprachnachricht über Hermes) – zählt mit (quelle „markiert“), unveränderte docx weiter nicht.
+                if quelle == "browser":
+                    aus.append({"tag": tag, "rh": rh, "kuerzel": k, "quelle": "markiert", "zeit": zeit, "fassungen": n,
+                                "version": a.get("version") or (kj or {}).get("version") or "?",
+                                "zahlen": diff_zahlen([("=", korr)]), "diff": []})
                 continue
             ops = wort_diff(korr, ab)
             aus.append({"tag": tag, "rh": rh, "kuerzel": k, "quelle": quelle, "zeit": zeit, "fassungen": n,

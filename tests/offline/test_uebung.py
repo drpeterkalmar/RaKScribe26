@@ -351,6 +351,13 @@ with tempfile.TemporaryDirectory() as td:
     check("Korrekturen: anonym (nur Tag/RH/Kürzel/Version/Quelle/Diff)", set(w) == {"tag", "rh", "kuerzel", "quelle", "zeit",
                                                                                 "fassungen", "version", "zahlen", "diff"})
     check("Korrekturen: --seit filtert", K.korrekturen_sammeln(abg, seit="20991231") == [])
+    # kaiscribe-rh76-n1: „Korrektur speichern“ ohne Textänderung = Fall markiert (Hinweis per Sprachnachricht) → zählt mit
+    mk = ablage / "20261123" / "kp" / "RH99_kp"
+    K.korrektur_dazu(str(mk) + ".korrektur.json", befund, befund, "RH99", "kp", "20261123", 1)
+    lm = K.korrekturen_sammeln([{"k": "kp", "tag": "20261123", "id": "RH99", "befund": befund, "datei": str(mk) + ".docx"}])
+    check("Korrekturen: unverändert gespeichert → „markiert“", [(x["rh"], x["quelle"], x["diff"]) for x in lm]
+          == [("RH99", "markiert", [])], lm)
+    os.remove(str(mk) + ".korrektur.json")
     import korrekturen as KO  # noqa: E402
     import contextlib  # noqa: E402
     aus = io.StringIO()
