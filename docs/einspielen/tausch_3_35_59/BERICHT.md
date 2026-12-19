@@ -101,3 +101,24 @@ Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-5/folge6.prompt` (alle dr
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
 19.12. ab 05:40 mit 3.35.61 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-6 (Sa 19.12.2026, Lauf 05:41–05:50)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 05:46 mit **3.35.62** erneut **belegt** → Glied 7 eingereiht.
+
+- Ziel jetzt nur 3.35.62 (NACHTRAG 05:10; `docs/freigabe/3.35.62.json` auf main, „FREIGABE 3.35.62 OK freigegeben 05:05:09“).
+- Stolperstein: erster exe-Lauf meldete „FREIGABE 3.35.62 NICHT FREIGEGEBEN – Code ≠ geprüfter Stand“, weil der Tag
+  3.35.62 im Worktree fehlte. Nach `git fetch --tags origin` OK. Im Folge-Prompt vermerkt.
+- Lage 05:43: CASWS08 „laeuft“ (alter_min=1, 3.35.56), übrige PCs beendet; letzte Diktat-Ablage vor 991 min.
+- EXE 3.35.62 frisch aus `gh release download 3.35.62` (sha256 865382cc…728a626 = Soll), Hochladen „gleich“.
+  `vm_tausch.py exe 3.35.62 … --trotzdem` 05:46: `KS_TAUSCH=belegt` („nicht umbenennbar“). Nichts an CASWS08/casmed.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+- Logs: `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-6/exe.txt`.
+
+## Weiter
+`kaiscribe-3-35-59-tausch-wiederholen-7`, not_before 19.12. 07:50, `--after` Glied 6, Antwort telegram:-5447406641;
+Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-6/folge7.prompt` (alle NACHTRÄGE, Ziel 3.35.62). Antwort Glied 6 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
+19.12. ab 07:50 mit 3.35.62 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
