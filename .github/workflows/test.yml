@@ -305,6 +305,8 @@ jobs:
         run: python tests/offline/test_uebung_paritaet.py
       - name: Übung – Paritäts-Gate-Ausgabe, Ursache (Abweichung/fehlt) ungekürzt vor den Lücken + GRUND-Block vor GESAMT (#834)
         run: python tests/offline/test_uebung_paritaet_ausgabe.py
+      - name: Übung – Nachtlauf Korrekturen (Soll-Fall-Kandidat, Normalsatz-/Wort-Vorschlag, markiert, gesehen) (kaiscribe-uebung-korrekturen-1912-n1)
+        run: python tests/offline/test_uebung_korrekturen_nacht.py
       - name: Soll-Fälle je Regel – EXE-Kette wörtlich, Übung-Gerüst beim Öffnen, jede Regel mit Fall (Georg 12.12.2026)
         run: python tests/offline/test_soll_faelle.py
       - name: Nervensonographie im ganzen System (rg+kp, Ergebnis je Untersuchung seit RH43) (kaiscribe-diagnose-beschreibung-n5)

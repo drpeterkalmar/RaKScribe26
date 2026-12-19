@@ -41,6 +41,16 @@ auch von zuhause mit der Web-App.“
    Tag, RH, Kürzel, Quelle (browser/word), Wort-Diff. Wortlaute gehen nur über das Regel-Register mit Test live, nie
    automatisch. Live-Proben (`?uebung&probe`) sind als Testeintrag gekennzeichnet und zählen nicht (`--mit-probe`).
 
+   **Nachtlauf (kaiscribe-uebung-korrekturen-1912-n1, Georg 19.12.2026 „Fixiere deine Regeln, sodass wir immer besser
+   werden!“):** `python3 tools/uebung/korrekturen_nacht.py [--seit JJJJMMTT] [--aus-dir DIR]` – nach dem Auffrischen
+   (Cron dca0d148f07b 20:45) neue Korrekturen (seit 3 Tagen, schon gemeldete nie doppelt) → `~/.hermes/cache/scratch/
+   kaiscribe_korrekturen_<JJJJMMTT>.md`: je Fall Soll-Fall-Kandidat (korrigierter Wortlaut), Vorschläge (gelöschter
+   Normalsatz, Wort-Ersatz, umformuliert, entfernt, neu), „markiert“ (Hinweis per Sprachnachricht), schon vorhandene
+   Soll-Fälle. stdout: `KORREKTUREN_NACHT neu=… markiert=… geaendert=… datei=…`; Exit 1 = VM-Abruf kaputt. Hermes macht
+   daraus Aufträge (Regel-Register + Soll-Fall rg UND kp, Regel kp-mitverbessern-1912). Am Hetzner ohne Vaultwarden-Eintrag
+   läuft `alskonto` als angemeldetes rakauto ohne Kennwort (`vm_als_konto_interaktiv.ps1`). Test:
+   `tests/offline/test_uebung_korrekturen_nacht.py`.
+
 10. **Versionen umschalten** (kaiscribe-uebung-versionen-n1, Georg 07.12.2026: „Peters Version für morgen gegen eine
     ältere“): ☰ → **Version** bzw. der rote Knopf unten rechts („KaiScribe 3.35.0 · heute live ☰“). Zur Wahl:
     **Heute live** (Standard, folgt jedem Update) · **Morgen** (neuere, schon zusammengeführte, aber noch nicht in der
