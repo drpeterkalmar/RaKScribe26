@@ -4183,6 +4183,78 @@
      "\"ergebnis_aufzaehlung\": {"
     ]
    }
+  },
+  {
+   "id": "rh76-seitenadjektiv-weg",
+   "titel": "Nur Befund (rg + kp): gebeugtes Seiten-Adjektiv mitten im diktierten Satz ohne Artikel davor („radiokarpale linke Arthrose“) fällt in Befund und Ergebnis weg, wenn der Abschnittstitel genau eine Seite nennt; weicht es vom Titel ab, zusätzlich Prüf-Hinweis „Seite … weicht vom Titel ab“. Mit Artikel („der linken Vena anonyma“), am Satzanfang und das Adverb „rechts/links“ (Ordi-Standard „… Arthrose rechts“) bleiben",
+   "quelle": "Georg Riegler 19.12.2026 (Übung Tag 18.12., RH76 Hand, KaiScribe 3.35.63, Sprachnachricht: „RH 76 im Ergebnis geringe radiokarpale linke Arthrose, linke gehört heraus. Im Befund wurde die Arthrose nicht beschrieben. Bei Punkt 2 gehört die Ulna-Minus-Variante als eigener Punkt.“; Nachtrag 1 18:10: „Ulna-Minus-Variante = EIGENER nummerierter Punkt im Ergebnis“) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def seitenadjektiv_weg(satz, titel):",
+     "r2, abw = seitenadjektiv_weg(rumpf, teile[i][\"titel\"])"
+    ]
+   }
+  },
+  {
+   "id": "rh76-arthrose-beschreibung-erweiterung",
+   "titel": "Diagnose→Beschreibung: diktierte Arthrose bekommt den K&L-Standardsatz im Befund auch dann, wenn im selben Abschnitt eine „Erweiterung des (skapholunären) Gelenkspaltes“ diktiert ist (Bandläsion ≠ eigene Arthrose-Beschreibung); radiokarpale Arthrose → „Am Radiokarpalgelenk geringe Osteophytenbildung …“ (beim Handgelenk-Titel ohne Ort); widersprechende Gelenk-Normalsätze fallen weg",
+   "quelle": "Georg Riegler 19.12.2026 (Übung Tag 18.12., RH76 Hand, KaiScribe 3.35.63, Sprachnachricht: „RH 76 im Ergebnis geringe radiokarpale linke Arthrose, linke gehört heraus. Im Befund wurde die Arthrose nicht beschrieben. Bei Punkt 2 gehört die Ulna-Minus-Variante als eigener Punkt.“; Nachtrag 1 18:10: „Ulna-Minus-Variante = EIGENER nummerierter Punkt im Ergebnis“) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/beschreibung.py": [
+     "_NICHT_EIGEN = re.compile("
+    ],
+    "source_code/befund_regeln.py": [
+     "_KL_ORT_RK = re.compile(r\"radio-?[ck]arpal\", re.I)"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "const KL_ORT_RK = /radio-?[ck]arpal/iu;"
+    ]
+   }
+  },
+  {
+   "id": "rh76-ulna-variante-eigener-punkt",
+   "titel": "Ulna-Minus-/Ulna-Plus-Variante ist IMMER ein eigener nummerierter Ergebnispunkt (und eigener Befundsatz), auch wenn sie ohne Satzpunkt an einen anderen Satz angehängt diktiert wurde; Schreibweise „Ulna-Minus-Variante“; ersetzt „Neutralstellung der Ulna“",
+   "quelle": "Georg Riegler 19.12.2026 (Übung Tag 18.12., RH76 Hand, KaiScribe 3.35.63, Sprachnachricht: „RH 76 im Ergebnis geringe radiokarpale linke Arthrose, linke gehört heraus. Im Befund wurde die Arthrose nicht beschrieben. Bei Punkt 2 gehört die Ulna-Minus-Variante als eigener Punkt.“; Nachtrag 1 18:10: „Ulna-Minus-Variante = EIGENER nummerierter Punkt im Ergebnis“) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _eigener_punkt(s):"
+    ],
+    "source_code/normalgeruest.py": [
+     "r\"ulna[\\s-]*(?:minus|plus)\","
+    ]
+   }
+  },
+  {
+   "id": "rh83-komposita-zusammen",
+   "titel": "Rechtschreibung nach der Spracherkennung (rg + kp, EXE + Übung): getrennt erkannte Komposita zusammen, Standard ohne Bindestrich – Region + Drittel/Hälfte/Schaft/Kopf/Köpfchen/Hals („Unterschenkeldrittel“, „Oberschenkeldrittel“, „Unterarmdrittel“, „Oberarmdrittel“, „Femurschaft“, „Humeruskopf“), Knochen + Fraktur („Klavikulafraktur“), Muskel + Sehne („Supraspinatussehne“), Diagnose + Zeichen („Bursitiszeichen“); Eponym-Frakturen mit Bindestrich („Jones-Fraktur“); „Ulna minus Variante“ → „Ulna-Minus-Variante“; Verhörer „Tendiose“ → „Tendinose“, „Superspinatus“ → „Supraspinatus“",
+   "quelle": "Georg Riegler 19.12.2026 18:13 (Übung RH83, Nachtrag 2: „Unterschenkel Drittel kann man entweder zusammenschreiben oder einen Verbindungsstrich zwischen Unterschenkel und Drittel.“) + STT-Rohtext der Ordi-Läufe ab 01.10.2026 (365 Läufe: Klavikula Fraktur, Bursitis/Chondrokalzinose Zeichen, Jones Fraktur) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def komposita(text):",
+     "zeilen[i] = komposita(z)"
+    ]
+   }
+  },
+  {
+   "id": "rh85-tendinose-roentgen",
+   "titel": "STEHENDE REGEL (Georg wörtlich): „Im Röntgen sind Tendinosezeichen immer Veränderung am Knochen. Das heißt, wenn wir Tendinosezeichen diktieren, brauchen wir dazu einen guten Befundtext. Beispielsweise wäre hier kortikale Unregelmäßigkeiten mit vermehrter Sklerosierung des Tuberculum majus und dann unten im Ergebnis die Tendinosezeichen der Supraspinatus-Sehne, oben die Beschreibung. Wenn wir geringgradige Kalzifikationen bei der Schulter oder im Verlauf von Sehnen erwähnen, schreibe im Ergebnistext Tendinosis calcarea.“ – Umsetzung (rg + kp, alle Röntgen-Regionen, nie Sono/MR/CT): Tendinose der Supraspinatussehne → Befund „Kortikale Unregelmäßigkeiten mit vermehrter Sklerosierung des Tuberculum majus.“, Subscapularis → „… des Tuberculum minus.“, Ergebnis = diktierter Wortlaut; andere Sehne ohne Ordi-Muster → diktierter Satz bleibt + Prüf-Hinweis „knöcherne Beschreibung … fehlt – bitte beschreiben“; Mineralgehalt-Normalsatz bleibt. Kalzifikation/Verkalkung im Sehnenverlauf, an Rotatorenmanschette/Tuberculum, am Trochanter oder im Schulter-Abschnitt (nicht Glenoid/Gefäß/Fragment/„wie bei“) → Befund wörtlich (Größe/Lage wie diktiert), Ergebnis „Tendinosis calcarea [der <Sehne> | am Trochanter major].“, „Keine Kalzifikationen …“ fällt weg",
+   "quelle": "Georg Riegler 19.12.2026 18:17 (Übung RH85 Schulter, Nachtrag 3, stehende Regel); Ansatz je Sehne aus Georgs Briefen 09–12/2026 (casdb SELECT, 311 Briefe mit Tendinose/calcarea: „Corticale Unregelmäßigkeiten im Ansatzbereich der Supraspinatussehne am Tuberculum majus“, „Verstärkte Sklerosierung im Bereich des Tuberculum majus wie bei Ansatztendinosis“) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def tendinose_roentgen(satz, titel):",
+     "tr = tendinose_roentgen(rumpf, teile[i][\"titel\"])"
+    ]
+   }
   }
  ],
  "verworfen": [

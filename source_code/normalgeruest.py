@@ -1185,9 +1185,63 @@ def regionswort_weg(satz, titel):
 # kaiscribe-rh76-n1 (Georg 19.12.2026, Übung RH76 „im Ergebnis geringe radiokarpale linke Arthrose, linke gehört heraus“):
 # gebeugtes Seiten-Adjektiv MITTEN im diktierten Satz („radiokarpale linke Arthrose“, „am rechten Tuberculum“) fällt weg,
 # wenn der Abschnittstitel genau eine Seite nennt – die Seite steht im Titel (und setzt KaiScribe selbst ins Ergebnis).
-# Weicht das Adjektiv vom Titel ab, fällt es ebenso weg (STT-Rest wie bei RH76), dazu ein Prüf-Hinweis. Satzanfang
+# Weicht das Adjektiv vom Titel ab, fällt es ebenso weg (STT-Rest wie bei RH76), dazu ein Prüf-Hinweis. Mit Artikel davor
+# („der linken Vena anonyma“, Soll NB-N9-ARMVENEN-KP) ist es eine anatomische Angabe und bleibt. Satzanfang
 # („Linke Hüfte …“, Zuordnung) und „beide/beiden“ bleiben; „links/rechts“ als Adverb bleibt (Ordi-Standard „… rechts“).
-_SEITE_ADJ_MITTE = re.compile(r"(?<=\S)\s+(rechte[nrs]?|linke[nrs]?)(?=\s+[A-Za-zÄÖÜäöüß])", re.I)
+_SEITE_ADJ_MITTE = re.compile(r"(?<=\S)(?<!\bder)(?<!\bdie)(?<!\bdas)(?<!\bdes)(?<!\bdem)(?<!\bden)(?<!\bam)(?<!\bim)"
+                              r"(?<!\bzum)(?<!\bzur)(?<!\bvom)(?<!\bbeim)(?<!\bein)(?<!\beine)(?<!\beiner)(?<!\beines)"
+                              r"(?<!\beinem)(?<!\beinen)(?<!\bdieser)\s+(rechte[nrs]?|linke[nrs]?)(?=\s+[A-Za-zÄÖÜäöüß])", re.I)
+
+
+# kaiscribe-rh76-n1 Nachtrag 3 (Georg 19.12.2026, Übung RH85 Schulter – STEHENDE REGEL): „Im Röntgen sind Tendinosezeichen
+# immer Veränderung am Knochen. … wenn wir Tendinosezeichen diktieren, brauchen wir dazu einen guten Befundtext. …
+# kortikale Unregelmäßigkeiten mit vermehrter Sklerosierung des Tuberculum majus und dann unten im Ergebnis die
+# Tendinosezeichen der Supraspinatus-Sehne … Wenn wir geringgradige Kalzifikationen bei der Schulter oder im Verlauf von
+# Sehnen erwähnen, schreibe im Ergebnistext Tendinosis calcarea.“
+# Ansatz je Sehne NUR aus Georgs Befunden (casdb, Briefe 09–12/2026: Supraspinatus ↔ Tuberculum majus mehrfach) bzw. seinem
+# Auftrag (Subscapularis ↔ Tuberculum minus); andere Sehnen: kein Muster → diktierter Satz bleibt + Prüf-Hinweis.
+_TENDINOSE = re.compile(r"\btendi?n?ose(?:zeichen)?\b|\btendinopathie\b", re.I)
+_TEND_ANSATZ = (
+    (re.compile(r"s[uü]praspinatus|superspinatus", re.I), "Tuberculum majus"),
+    (re.compile(r"subscapularis|subskapularis", re.I), "Tuberculum minus"),
+)
+_TEND_SKLEROSE = re.compile(r"Kortikale Unregelmäßigkeiten mit vermehrter Sklerosierung des Tuberculum")
+_TEND_SEHNE = re.compile(r"\b([A-ZÄÖÜ][a-zäöüß]+(?:-[A-Za-zäöüß]+)?)[-\s]?[Ss]ehne\b")
+_KALK = re.compile(r"kalzifikat|verkalkung|kalkdepot|kalkeinlager|calcific", re.I)
+_KALK_NICHT = re.compile(r"glenoid|gefäß|arteri|aorta|fragment|luxation|wie bei|chondrokal|meniskus|knorpel|kein|ohne|"
+                         r"calcarea|arterioskl|lymphknoten|phlebolith", re.I)
+_TEND_NICHT_RO = re.compile(r"sonogra|ultraschall|duplex|hochauflösend|\bmr\b|\bct\b|magnetreson|computertomo", re.I)
+
+
+def tendinose_roentgen(satz, titel):
+    """Diktierter Satz im Röntgen-Abschnitt → (Befund-Satz, Ergebnis-Satz, Hinweis) oder None (Regel greift nicht).
+    „Tendinosezeichen der Supraspinatussehne.“ → („Kortikale Unregelmäßigkeiten mit vermehrter Sklerosierung des
+    Tuberculum majus.“, „Tendinosezeichen der Supraspinatussehne.“, "");
+    „Geringgradige Kalzifikationen im Verlauf der Infraspinatussehne mit 13 mm.“ → (Satz wörtlich,
+    „Tendinosis calcarea der Infraspinatussehne.“, "")."""
+    st = " ".join((satz or "").split()).strip()
+    if not st or _TEND_NICHT_RO.search(titel or "") or re.match(r"(?:kein|keine|ohne)\b", st, re.I):
+        return None
+    st = re.sub(r"\b([Tt])endiose", r"\1endinose", st)
+    st = re.sub(r"\b[Ss]uperspinatus", "Supraspinatus", st)
+    ms = _TEND_SEHNE.search(st)
+    sehne = (ms.group(1) + "sehne") if ms else ""
+    sehne = sehne[:1].upper() + sehne[1:]
+    if _TENDINOSE.search(st) and "calcarea" not in st.lower() and not _KALK.search(st):
+        erg = st if st.endswith(".") else st + "."
+        for rx, ort in _TEND_ANSATZ:
+            if sehne and rx.search(sehne):
+                return (f"Kortikale Unregelmäßigkeiten mit vermehrter Sklerosierung des {ort}.", erg, "")
+        return (erg, erg, f"„{st[:50]}“ – Tendinose im Röntgen: knöcherne Beschreibung am Sehnenansatz fehlt "
+                          f"(kein Ordi-Muster{(' für die ' + sehne) if sehne else ''}) – bitte beschreiben")
+    troch = re.search(r"\b(?:am|des|über dem|im bereich des)\s+(trochanter\s+(?:major|minor))", st, re.I)
+    if _KALK.search(st) and not _KALK_NICHT.search(st) and (sehne or troch or re.search(
+            r"rotatorenmanschette|tuberculum|subacromial|subakromial", st, re.I) or re.search(r"schulter", titel or "", re.I)):
+        bef = st[0].upper() + st[1:]
+        bef = bef if bef.endswith(".") else bef + "."
+        ort = f" der {sehne}" if sehne else (f" am {troch.group(1)[0].upper()}{troch.group(1)[1:].lower()}" if troch else "")
+        return (bef, "Tendinosis calcarea" + ort + ".", "")
+    return None
 
 
 def seitenadjektiv_weg(satz, titel):
@@ -2867,6 +2921,14 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 umgeschrieben[s] = rumpf
                 if abw:
                     hinweise.append(f"„{s[:50]}“ – Seite „{abw}“ weicht vom Titel ab, im Text weggelassen (bitte prüfen)")
+        erg_wl = ""                             # kaiscribe-rh76-n1: eigener Ergebnis-Wortlaut (Tendinose/Kalk Röntgen)
+        if alle_punkte and _NB_WEITER:
+            tr = tendinose_roentgen(rumpf, teile[i]["titel"])
+            if tr:
+                rumpf, erg_wl, h_ = tr
+                umgeschrieben[s] = rumpf
+                if h_ and h_ not in hinweise:
+                    hinweise.append(h_)
         seite_erg = ""
         if alle_punkte:                         # n5: Phlebo „beider Beine“ – „Rechts …“/„Links …“ wählt die Seiten-Zeile
             seite_erg, rumpf, nur_seite = _bein_seite(teile[i], rumpf)
@@ -2931,6 +2993,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte:
             bef = _marke_bef(t, bef, rumpf)
         wid = br.widerspruch_befunde(rumpf)
+        if erg_wl and _TEND_SKLEROSE.match(rumpf):  # kaiscribe-rh76-n1: Sklerose am Sehnenansatz ist örtlich – Mineralgehalt/
+            wid = [w_ for w_ in wid if w_.get("id") != "sklerose"]   # Knochenstruktur-Normalsatz bleibt (Kortikalis fällt)
         ersetzt = False
         for zi in bef:
             z = t["zeilen"][zi]
@@ -3006,7 +3070,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             t.setdefault("schwach", []).append(rumpf)
         # kaiscribe-diagnose-beschreibung-n3: „Zweitens …“ ist ein ausdrücklicher Ergebnispunkt – auch ohne Stichwort
         # (z. B. „erosive Knochenveränderung“, „Gefäßsklerose“); vorher stand er nur im Befund
-        ist_punkt = relevant(rumpf) or wid or (alle_punkte and ord_n and not _nur_normal(rumpf)
+        ist_punkt = bool(erg_wl) or relevant(rumpf) or wid or (alle_punkte and ord_n and not _nur_normal(rumpf)
                                                and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", rumpf, re.I))
         if alle_punkte and ord_n and nf_punkt and not t.get("erg_ersetzt"):
             ist_punkt = True                    # n8 (Gutachter g3 RH92): diktierter Neuroforamen-Punkt ist das Ergebnis
@@ -3014,8 +3078,9 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
         # kaiscribe-ergebnis-aufzaehlung-n1: Komma-Kette „in einer Wurst“ → je eigenständige Aussage ein Ergebnispunkt
-        einh = ergebnis_einheiten(seite_erg + _erg_satz(rumpf)) if (aufzaehlen and alle_punkte and not ord_n) \
-            else [seite_erg + _erg_satz(rumpf)]
+        einh = [seite_erg + erg_wl] if erg_wl else (   # kaiscribe-rh76-n1: Tendinose/Kalk-Wortlaut fürs Ergebnis
+            ergebnis_einheiten(seite_erg + _erg_satz(rumpf)) if (aufzaehlen and alle_punkte and not ord_n)
+            else [seite_erg + _erg_satz(rumpf)])
         if ist_punkt and erg and alle_punkte:   # n9 (kp RH11): Ergebnis-Sätze dieses Diktats je Abschnitt
             t.setdefault("pkt", []).extend((x, ord_n) for x in einh)
         if ist_punkt and erg and not t.get("erg_ersetzt"):

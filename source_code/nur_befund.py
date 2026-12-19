@@ -146,7 +146,9 @@ def saetze(text):
 # kaiscribe-rh76-n1 (Georg 19.12.2026, Übung RH76 + Nachtrag 1 „Ulna-Minus-Variante = EIGENER nummerierter Punkt“): eine
 # ohne Satzpunkt angehängte Ulna-Minus/Plus-Variante („… Rissbildung des skapholunären Ligaments Ulna minus Variante mit
 # -5 mm“) ist ein eigener Satz – damit eigener Befundsatz und eigener Ergebnis-Punkt.
-_EIGENER_PUNKT = re.compile(r"(?<=[\wäöüß)])[\s,;]+(?:und\s+|sowie\s+)?(?=[Uu]lna[\s-]+(?:[Mm]inus|[Pp]lus)[\s-]*[Vv]ariante)")
+_EIGENER_PUNKT = re.compile(r"(?<=[\wäöüß)])[\s,;]+(?:und\s+|sowie\s+)?(?=[Uu]lna[\s-]+(?:[Mm]inus|[Pp]lus)[\s-]*[Vv]ariante)|"
+                            # Nachtrag 3 (RH85): „Tendinosezeichen der Supraspinatussehne, geringgradige Kalzifikationen …“
+                            r"(?<=[Ss]ehne),\s*(?:und\s+|sowie\s+)?(?=(?:\w+(?:gradige?|e)\s+)?(?:[Kk]alzifikation|[Vv]erkalkung))")
 
 
 def _eigener_punkt(s):
@@ -1578,6 +1580,9 @@ _KOMPOSITA = (
     (re.compile(r"\b(Jones|Monteggia|Galeazzi|Colles|Smith|Bennett|Rolando|Maisonneuve|Weber)\s+(Fraktur(?:en)?)\b"),
      lambda m: m.group(1) + "-" + m.group(2)),
     (re.compile(r"\b[Uu]lna[\s-]+([Mm]inus|[Pp]lus)[\s-]*[Vv]ariante\b"), lambda m: "Ulna-" + m.group(1).capitalize() + "-Variante"),
+    # Nachtrag 3 (RH85): STT-Verhörer „Tendiosezeichen“, „Superspinatussehne“
+    (re.compile(r"\b([Tt])endiose"), lambda m: m.group(1) + "endinose"),
+    (re.compile(r"\b([Ss])uperspinatus"), lambda m: m.group(1) + "upraspinatus"),
 )
 
 

@@ -3322,7 +3322,8 @@ def _kl_befund(text, punkte, titel):
         return text, []
     # Gelenk nur, wenn der Titel es nicht nennt oder der Abschnitt Arthrosen verschiedener Gelenke hat (OSG + MTP-I)
     if len(set(ort_je.values())) <= 1:
-        ort_je = {k: o for k, o in ort_je.items() if o and o.split()[-1].lower() not in (titel or "").lower()}
+        ort_je = {k: o for k, o in ort_je.items() if o and o.split()[-1].lower() not in (titel or "").lower()
+                  and not (o == "am Radiokarpalgelenk" and "handgelenk" in (titel or "").lower())}   # rh76: Handgelenk-Titel
     ort_je = {k: o for k, o in ort_je.items() if o}
     L = _zerlegen(text)
     fehlt = [(sd, g) for sd, g in dict.fromkeys(je)

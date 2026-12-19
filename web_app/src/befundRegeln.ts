@@ -2442,7 +2442,8 @@ const klBefund = (text: string, punkte: string[], titel: string): [string, strin
   }
   if (!je.length) return [text, []];
   if (new Set(ortJe.values()).size <= 1) {
-    ortJe = new Map([...ortJe].filter(([, o]) => o && !(titel || '').toLowerCase().includes(o.split(' ').pop()!.toLowerCase())));
+    ortJe = new Map([...ortJe].filter(([, o]) => o && !(titel || '').toLowerCase().includes(o.split(' ').pop()!.toLowerCase())
+      && !(o === 'am Radiokarpalgelenk' && (titel || '').toLowerCase().includes('handgelenk'))));   // rh76: Handgelenk-Titel
   }
   ortJe = new Map([...ortJe].filter(([, o]) => !!o));
   let L = zerlegen(text);
