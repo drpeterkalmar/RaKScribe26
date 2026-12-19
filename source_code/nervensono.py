@@ -146,6 +146,8 @@ _KOPFZEILE = re.compile(r"^\s*(?:hochauflösende[rns]?\s+|hochaufloesende[rns]?\
 _EINGRIFF = re.compile(r"blockade|injektion|infiltration|\d\s*(?:ml|mg)\b|xylo|carbo|volon|komplikation", re.I)
 # kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026): „Unauffälliger (sonographischer) Befund am/entlang des Nervus medianus
 # rechts.“ = „Nervus medianus rechts unauffällig.“ (vorher: „Nerv nicht erkannt“, kein Ergebnis)
+_NERV_PAAR = re.compile(r"\b((?:nervus|n\.)\s*[a-zäöüß]{4,}(?:\s+(?:cutaneus\s+)?(?:superficialis|profundus|communis|"
+                        r"medialis|lateralis|surae))?)\s+((?:nervus|n\.)\s*[a-zäöüß]{4,})", re.I)
 _UNAUF_KOPF = re.compile(r"^\s*(?:sonogra(?:ph|f)isch\s+)?(?:un[\s-]?auffällige[rsn]?|regelrechte[rsn]?|normale[rsn]?)\s+"
                          r"(?:sonogra(?:ph|f)ische[rsn]?\s+)?(?:befund|darstellung)\s+(?:am|an\s+der|an\s+den|des|der|"
                          r"entlang\s+des|im\s+bereich\s+des|im\s+verlauf\s+des|vom)\s+", re.I)
@@ -437,6 +439,9 @@ def planen(diktat, cas=None, geruest_teile=()):
             p.start_keys.add(_satz_ende(s))
         elif k_s == 0:
             p.start_keys.add(_satz_ende(s))
+        # n10 (Gutachter g6 RH67 03.12.): „Unauffälliger Befund am Nervus tibialis Nervus suralis links.“ – zwei Nerven
+        # ohne „und“ (Diktat-Lücke) = „… am Nervus tibialis und Nervus suralis …“ (vorher fiel der N. suralis weg)
+        s = _NERV_PAAR.sub(r"\1 und \2", s)
         s_orig = s
         mu = _UNAUF_KOPF.match(s)
         if mu is not None and _kopf_nerv(s[mu.end():]) is not None:
