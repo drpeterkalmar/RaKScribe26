@@ -209,7 +209,10 @@ def werte_aus_text(text):
         if not m:
             continue
         werte[art] = _wert(m.group("v"), art)
-        rest = rest[:m.start()] + " " + rest[m.end():]
+        # n5 (Übung RH38/RH172 „Zweitens sono-BIRADS 2.“): Präfix „Sono-“/„Mammo-“ gehört zum Wert, kein Rest „Sono-.“
+        vor = re.search(r"\b(?:sono\w*|mammo\w*|mg|us)\s*-\s*$", rest[:m.start()], re.I)
+        a = vor.start() if vor else m.start()
+        rest = rest[:a] + " " + rest[m.end():]
     rest = re.sub(r"[ \t]+", " ", rest)
     rest = re.sub(r"\s+([.,;:])", r"\1", rest)
     rest = re.sub(r"([.,;:])(?:\s*[.,;:])+", r"\1", rest)

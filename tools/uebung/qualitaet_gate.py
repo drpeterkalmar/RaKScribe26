@@ -106,7 +106,8 @@ def pruefungen(text, diktat, relevant):
         r["ergebnis_nicht_unauffaellig_bei_pathologie"] = True
     ok_nr = True
     for _t, _b, e in a:
-        e = [z for z in e if not z.lower().startswith(("vergleich zur", "anmerkung"))]
+        e = [z for z in e if not z.lower().startswith(("vergleich zur", "anmerkung"))
+             and not re.match(r"(?:ACR|BI-?RADS)\s*:", z, re.I)]      # Mammo-Wertzeilen sind keine Punkte
         if len(e) >= 2 and any(not z.startswith(f"{i}. ") for i, z in enumerate(e, 1)):
             ok_nr = False
         if len(e) == 1 and re.match(r"\d+\.\s", e[0]):

@@ -598,7 +598,7 @@ _M_SONO = re.compile(r"sonogra|ultraschall|echo|zyst|solide|hypo\w*echo|hyper\w*
 _M_INSP = re.compile(r"inspektion|palpation|tastbefund|tastbar|getastet|mamille|narbe|hautbefund|einziehung", re.I)
 _M_MAMMO = re.compile(r"mammogra|mikrokalk|verkalk|verdicht|architektur|asymmetri|drüsen|parenchym|involut|"
                       r"tomosynth|herdschatten|dichte", re.I)
-_M_PATHO = re.compile(r"zyste|herd|knoten|läsion|raumforderung|verkalk|mikrokalk|verdicht|architekturstör|asymmetri|"
+_M_PATHO = re.compile(r"zyst|herd|knoten|läsion|raumforderung|verkalk|mikrokalk|verdicht|architekturstör|asymmetri|"
                       r"lymphknoten|fibroadenom|narbe|befundänderung|neu\w*\b|suspekt|vergrößer|tastbar|einziehung|"
                       r"mastopath|lipom|hämatom|serom|abszess|ektasie|implantat", re.I)
 _M_NORMAL = re.compile(r"^\s*(?:kein\w*|ohne|unauffällig\w*|regelrecht\w*|normal\w*|altersentsprechend\w*|beidseits\s+"
@@ -664,6 +664,16 @@ def _m_relevant(s):
         return False
     rest = _M_VERNEINT.sub(" ", s)
     return bool(_M_PATHO.search(rest)) or ng.ergebnisrelevant_nb(rest)
+
+
+# n5 (Übung RH39/RH129/RH88/RH154/RH29/RH136): ohne Vorbefund ist ein diktierter gutartiger Befund („Insuspekte
+# Kalzifikationen.“, „Involutionsmammae mit … insuspekten Verkalkungen.“, „… bei Zustand nach Mamma-Ca.“) ein Ergebnispunkt –
+# Georg schreibt ihn so ins Ergebnis. Mit Vorbefund bleibt „insuspekt“ Bestätigung (steht schon da).
+_M_BENIGNE = re.compile(r"verkalk|kalzifik|involution|restmastopath|zustand\s+nach|\bz\.\s?n\.|status\s+post", re.I)
+
+
+def _m_benigne_befund(s):
+    return bool(_M_BENIGNE.search(s)) and not re.match(r"\s*(?:kein\w*|ohne)\b", s, re.I)
 
 
 def _m_normal_punkt(p):
@@ -760,7 +770,7 @@ def mammo_live(abschnitt, saetze, leistungen=None, definition=None):
             ziel[1] = (ziel[1].rstrip() + " " + s).strip()
         diktiert.append(s)
         befund_neu = True
-        if _m_relevant(s) or (ord_punkt and not _M_NORMAL_ERG.match(s)
+        if _m_relevant(s) or (not hat_vb and _m_benigne_befund(s)) or (ord_punkt and not _M_NORMAL_ERG.match(s)
                               and not re.match(r"(?:kein|keine|ohne)\b", s, re.I)):
             neue_punkte.append(s)                     # georg-ergebnis-einfuegen: „Zweitens …“ ist immer ein Punkt
         elif _M_NORMAL_ERG.match(s):

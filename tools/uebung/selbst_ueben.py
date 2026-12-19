@@ -151,8 +151,9 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
     # jeder diktierte Ergebnispunkt steht im Ergebnis (Wortlaut-tolerant: ≥ 70 % der Inhaltswörter)
     einzel = [x for pk in punkte for x in re.split(r"(?<=[a-zäöüß)])\.\s+(?=[A-ZÄÖÜ])", pk)]
     for pk in einzel:
-        if not rel(pk):
-            continue                      # Normal-Punkt („Unauffälliger Befund.“): Vorlagen-Ergebnis genügt
+        if not rel(pk) or re.match(r"\s*(?:kein\w*|ohne)\b", pk, re.I):
+            continue                      # Normal-/verneinter Punkt („Unauffälliger Befund.“, „Keine … Lymphknoten.“):
+            #                               muss nicht ins Ergebnis (Gutachter-Regel „verneinte Sätze“)
         w = [x.lower() for x in re.findall(r"[A-Za-zÄÖÜäöüß]{5,}", pk)]
         if w and sum(1 for x in w if x in ergt) < 0.7 * len(w):
             fehler.append("ergebnis_punkt_fehlt: " + pk[:60])
