@@ -3271,6 +3271,14 @@ def _kl_ort(t):
     return ("am " + ort) if ort else ""
 # diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)
 _KL_KOMP_FP = re.compile(r"(femoropatellar|retropatellar|patellofemoral)")
+# n11 (Gutachter g7 RH120): „Gonarthrose links medial und lateral“ → „Medial und lateral geringe Osteophytenbildung …“
+# (vorher nur „Medial …“). Sync: befundRegeln.ts KL_KOMP2
+_KL_KOMP2 = re.compile(_KL_KOMP.pattern + r"(?:\s+(?:und|sowie)\s+(superolateral|superomedial|kraniolateral|kraniomedial|"
+                       r"medial|lateral)(?![a-zäöüß]))?")
+# n11 (Gutachter g7 RH68, Georgs vidierter Wortlaut): „Coxarthrose beidseits mit Betonung der superolateralen
+# Gelenksfacette (Grad 3)“ → „Mäßiggradige Gelenksspaltverschmälerung … Sklerosierung beidseits mit Betonung der
+# superolateralen Gelenksfacette.“ (vorher „Superolateral …“ ohne „beidseits“). Sync: befundRegeln.ts KL_BETONT
+_KL_BETONT = re.compile(r"\bmit\s+betonung\s+(?:der|des)\s+[^.,;()]+?(?=\s*(?:\(|[.,;]|$))", re.I)
 _KL_EIGEN = re.compile(r"osteophyt|gelenks?spalt\w*verschmäler|verschmälerung des [a-zäöüß]+ gelenks?spalt|subchondral")
 
 
@@ -3278,7 +3286,7 @@ def _kl_befund(text, punkte, titel):
     """69: je Ergebnis-Diagnose mit K&L-Grad der Standardsatz im Befund (Seite davor, wenn der Teil nicht genau diese eine
     Seite hat): an die Stelle des Diagnose-Satzes („Hochgradige Coxarthrose links …“), sonst hinter den Satz derselben
     Seite mit „degenerativ“, sonst hinter den ersten Satz."""
-    je, ort_je, bds_je = [], {}, set()
+    je, ort_je, bds_je, betont_je = [], {}, set(), {}
     for p in punkte:
         t = _punkt(p)
         ms = list(_KL_KI.finditer(t))
@@ -3297,6 +3305,10 @@ def _kl_befund(text, punkte, titel):
                     sd_ = m2.group(1).lower() if m2 else ""                     # geringgradig rechts (Grad 4)“ → links
                 je.append((sd_, g))
                 ort_je.setdefault(je[-1], _kl_ort(seg))
+                mb_ = _KL_BETONT.search(seg)
+                if mb_:
+                    betont_je.setdefault(je[-1], (("beidseits " if not sd_ and re.search(r"beidseit", seg, re.I) else "")
+                                                  + mb_.group(0)[:1].lower() + mb_.group(0)[1:]))
                 if not je[-1][0] and re.search(r"beidseit", seg, re.I) and not re.search(r"beidseit", titel or "", re.I):
                     bds_je.add(je[-1])      # n7 (RH44): „Coxarthrose beidseits“ im Becken-Abschnitt → „… beidseits“
     if not je:
@@ -3322,10 +3334,15 @@ def _kl_befund(text, punkte, titel):
                 and not _KL_TAB_RE.search(x) and not _KL_AUSNAHME.search(x) and passt(x)
                 and (not mehr or wid_seite(x) == sd or not wid_seite(x))]
         vor = [sd] if (sd and (mehr or ts != sd)) else []
-        mk = (_KL_KOMP_FP.search(s[diag[0]].lower()) or _KL_KOMP.search(s[diag[0]].lower())) if diag else None    # Kompartiment bleibt („Medial …“, kl-knie-betont)
-        vor += [mk.group(1)] if mk else []
-        vor += ["beidseits"] if (sd, g) in bds_je else []
+        betont = betont_je.get((sd, g))
+        mk = (_KL_KOMP_FP.search(s[diag[0]].lower()) or _KL_KOMP2.search(s[diag[0]].lower())) \
+            if diag and not betont else None    # Kompartiment bleibt („Medial …“, kl-knie-betont)
+        vor += [mk.group(1) + (" und " + mk.group(2) if mk.lastindex and mk.lastindex >= 2 and mk.group(2) else "")] \
+            if mk else []
+        vor += ["beidseits"] if (sd, g) in bds_je and not betont else []
         vor += [ort_je[(sd, g)]] if ort_je.get((sd, g)) else []
+        if betont:
+            satz = satz[:-1] + " " + betont + "."
         neu = (" ".join(vor)[:1].upper() + " ".join(vor)[1:] + " " + satz[:1].lower() + satz[1:]) if vor else satz
         if diag:
             # n6 (Gutachter g1 RH88): an Ort und Stelle ersetzen – erster Satz einer Zeile blieb sonst nicht in seiner

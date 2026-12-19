@@ -2402,11 +2402,16 @@ const klOrt = (t: string): string => {
 };
 // diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)
 const KL_KOMP_FP = /(femoropatellar|retropatellar|patellofemoral)/u;
+// n11 (Gutachter g7 RH120): „medial und lateral“ bleibt ganz. Sync: befund_regeln.py _KL_KOMP2
+const KL_KOMP2 = new RegExp(`${KL_KOMP.source}(?:\\s+(?:und|sowie)\\s+(superolateral|superomedial|kraniolateral|kraniomedial|medial|lateral)(?![a-zäöüß]))?`, 'u');
+// n11 (Gutachter g7 RH68): „… beidseits mit Betonung der superolateralen Gelenksfacette“ hinter den Standardsatz. Sync: _KL_BETONT
+const KL_BETONT = /(?<![\p{L}\p{N}_])mit\s+betonung\s+(?:der|des)\s+[^.,;()]+?(?=\s*(?:\(|[.,;]|$))/iu;
 const KL_EIGEN = /osteophyt|gelenks?spalt[a-zäöüß]*verschmäler|verschmälerung des [a-zäöüß]+ gelenks?spalt|subchondral/u;
 const klBefund = (text: string, punkte: string[], titel: string): [string, string[]] => {
   const je: [string, number][] = [];
   let ortJe = new Map<string, string>();
   const bdsJe = new Set<string>();
+  const betontJe = new Map<string, string>();
   for (const p of punkte) {
     const t = ohneNum(p);
     const ms = [...t.matchAll(new RegExp(KL_KI.source, 'gi'))];
@@ -2424,6 +2429,10 @@ const klBefund = (text: string, punkte: string[], titel: string): [string, strin
         je.push([sd, g]);
         const key = `${sd}|${g}`;
         if (!ortJe.has(key)) ortJe.set(key, klOrt(seg));
+        const mb = KL_BETONT.exec(seg);
+        if (mb && !betontJe.has(key)) {
+          betontJe.set(key, `${!sd && /beidseit/iu.test(seg) ? 'beidseits ' : ''}${mb[0][0].toLowerCase()}${mb[0].slice(1)}`);
+        }
         if (!sd && /beidseit/iu.test(seg) && !/beidseit/iu.test(titel || '')) bdsJe.add(key);
       }
     }
@@ -2442,15 +2451,17 @@ const klBefund = (text: string, punkte: string[], titel: string): [string, strin
   const ts = widSeite(titel);
   const aend: string[] = [];
   for (const [sd, g] of fehlt) {
-    const satz = KL_TABELLE[g];
+    const betont = betontJe.get(`${sd}|${g}`);
+    let satz = KL_TABELLE[g];
+    if (betont) satz = `${satz.slice(0, -1)} ${betont}.`;
     const s = saetzeVon(L);
     const passt = (x: string): boolean => !sd || ['', sd].includes(widSeite(x));
     const diag = s.map((x, i) => ((bejaht(x.toLowerCase(), ARTHROSE_KI) || bejaht(x.toLowerCase(), KL_EIGEN)) && !new RegExp(KL_TAB_RE.source, 'iu').test(x) && !KL_AUSNAHME.test(x) && passt(x)
       && (!mehr || widSeite(x) === sd || !widSeite(x)) ? i : -1)).filter(i => i >= 0);
     const vor: string[] = sd && (mehr || ts !== sd) ? [sd] : [];
-    const mk = diag.length ? (KL_KOMP_FP.exec(s[diag[0]].toLowerCase()) ?? KL_KOMP.exec(s[diag[0]].toLowerCase())) : null;   // Kompartiment bleibt (kl-knie-betont)
-    if (mk) vor.push(mk[1]);
-    if (bdsJe.has(`${sd}|${g}`)) vor.push('beidseits');
+    const mk = diag.length && !betont ? (KL_KOMP_FP.exec(s[diag[0]].toLowerCase()) ?? KL_KOMP2.exec(s[diag[0]].toLowerCase())) : null;   // Kompartiment bleibt (kl-knie-betont)
+    if (mk) vor.push(mk[2] ? `${mk[1]} und ${mk[2]}` : mk[1]);
+    if (bdsJe.has(`${sd}|${g}`) && !betont) vor.push('beidseits');
     if (ortJe.get(`${sd}|${g}`)) vor.push(ortJe.get(`${sd}|${g}`)!);
     const vj = vor.join(' ');
     const neu = vor.length ? `${vj[0].toUpperCase()}${vj.slice(1)} ${satz[0].toLowerCase()}${satz.slice(1)}` : satz;

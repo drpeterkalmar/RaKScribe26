@@ -1664,6 +1664,76 @@ def _nb_geschwister_weg(teile, i, wid, diktiert):
             t["zeilen"][zi] = neu_z
 
 
+_DENS_ARTHROSE = re.compile(r"(?<!kein )(?<!keine )(?<!ohne )atlanto-?dental\w*\s*arthros|"
+                            r"arthros\w*\s+(?:des|im)\s+atlantodental", re.I)
+_DENS_NORMAL = re.compile(r"^\s*Regelrechte\s+Darstellung\s+des\s+Dens\s+axis(?:\s+mit\s+unauffälligen\s+"
+                          r"Atlantoaxialgelenken)?\.\s*$", re.I)
+
+
+def _dens_weg(t, bef, rumpf):
+    """n11 (Gutachter g7 kp RH34 14.12.): diktierte Atlantodentalarthrose – „Regelrechte Darstellung des Dens axis.“ fällt
+    weg (auch wenn der Satz schon an anderer Stelle eingesetzt wurde), samt „… mit unauffälligen Atlantoaxialgelenken“
+    (das Atlantodentalgelenk ist das mediane Atlantoaxialgelenk)."""
+    if not _DENS_ARTHROSE.search(rumpf) or _RELEVANT_NEG.search(rumpf[:_DENS_ARTHROSE.search(rumpf).start()]):
+        return
+    for zi in bef:
+        z = t["zeilen"][zi]
+        teile_ = [(a, e) for a, e in br.saetze_mit_lage(z, ordinal=True) if _DENS_NORMAL.match(z[a:e])]
+        for a, e in reversed(teile_):
+            z = z[:a] + z[e:]
+        if teile_:
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z).strip()
+
+
+_FREMDKOERPER = re.compile(r"\s*(?:röntgenschattengebende|röntgendichte)\s+Fremdkörper\s+oder\s+", re.I)
+
+
+def _prothese_fremdkoerper(t, bef, rumpf):
+    """n11 (Gutachter g7 kp RH98 14.12.): diktierte (Endo-)Prothese ist röntgendichtes Fremdmaterial – „Regelrechte
+    Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.“ → „… ohne Verkalkungen.“"""
+    if not _PROTHESE.search(rumpf) or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
+        return
+    for zi in bef:
+        z = t["zeilen"][zi]
+        if _FREMDKOERPER.search(z) and re.search(r"weichteil", z, re.I):
+            t["zeilen"][zi] = _FREMDKOERPER.sub(" ", z)
+
+
+_GB_COX = re.compile(r"(?<!kein )(?<!keine )(?<!ohne )coxarthros", re.I)
+_GB_GON = re.compile(r"(?<!kein )(?<!keine )(?<!ohne )gonarthros", re.I)
+
+
+def _ganzbein_arthrose(teile, diktiert):
+    """n11 (Gutachter g7 RH120): Ganzbeinaufnahme neben eigenem Hüft-/Knie-Abschnitt mit diktierter Cox-/Gonarthrose –
+    „Hüftgelenk: Unauffällige Darstellung, gute Überdachung …“ und „Gelenkspalten: Allseits regelrechte Weiten.“ der
+    Ganzbein-Vorlage widersprechen der Arthrose → fallen weg (nur Ganzbein, nur Normalsätze, Seite passend)."""
+    gb = [t for t in teile if re.search(r"ganzbein", t["titel"], re.I)]
+    if not gb:
+        return
+    for t in gb:
+        ts = br.wid_seite(t["titel"])
+        dk = [x for x in diktiert if not ts or br.wid_seite(x) in ("", ts)]
+        cox = any(_GB_COX.search(x) for x in dk)
+        gon = any(_GB_GON.search(x) for x in dk)
+        if not (cox or gon):
+            continue
+        bef, _erg = _rest_abschnitt(t)
+        weg = set()
+        for zi in bef:
+            z = t["zeilen"][zi]
+            if cox and re.match(r"^\s*Hüftgelenk:\s*Unauffällige\s+Darstellung", z, re.I):
+                weg.add(zi)
+                continue
+            m_ = re.match(r"^(\s*Gelenkspalten:\s*)Allseits\s+regelrechte\s+Weiten\.\s*(.*)$", z, re.I)
+            if m_:
+                if m_.group(2).strip():
+                    t["zeilen"][zi] = (m_.group(1) + m_.group(2)).strip()
+                else:
+                    weg.add(zi)
+        if weg:
+            t["zeilen"] = [z for k, z in enumerate(t["zeilen"]) if k not in weg]
+
+
 def _nb_weiter_satz(s):
     """n7: Satz, der nach „Unauffälliger Befund.“ die nächste Untersuchung beginnt – ein Befund, keine Verneinung/Normal."""
     return not _NB_VERNEINT.search(s) and not _nur_normal(s) and not _NB_NORMAL_SATZ.match(s.strip()) \
@@ -2356,6 +2426,43 @@ def _nb_saetze(text, alle_punkte):
     return neu
 
 
+_NB_RHO = re.compile(r"opportunistische\w*\s+knochen(?:dichte)?[\s-]*screening\b", re.I)
+_NB_RHO_FOLGE = re.compile(r"^(?:eine\s+)?(?:weitere\w*\s+|weiterführende\s+)?abklärung\s+mittels\s+(?:dexa|dxa)"
+                           r"(?:-messung)?\s+(?:wird\s+)?empfohlen\.?$", re.I)
+_LK_ZWEI = re.compile(r"^(?P<kopf>.*?lymphknoten\w*)\s+(?P<a>cervical|zervikal|cervikal)\s+(?:oder|und|sowie)\s+"
+                      r"(?P<b>inguinal|axillär|axillar)(?P<rest>(?![\wäöüß]).*)$", re.I)
+_LK_REGION_TITEL = {"inguinal": "Sonographie der Inguinalregion", "axillär": "Sonographie der Axilla",
+                    "axillar": "Sonographie der Axilla"}
+
+
+def _lk_zwei_regionen(saetze, teile):
+    """n11 (Gutachter g7 kp RH32 10.12.): CAS Halsweichteile + allgemeine Sonographie (z. B. „Sono Bewegungsapparat“ =
+    Inguinal-Sono), diktiert „Keine pathologischen Lymphknoten cervical oder inguinal.“ – die inguinale Aussage stand nur
+    bei den Halsweichteilen, die zweite Sonographie blieb Allgemeinvorlage. Jetzt: der Satz wird je Region geteilt
+    („… cervical.“ → Halsweichteile, „… inguinal.“ → zweite Sonographie mit Titel „Sonographie der Inguinalregion“)."""
+    hals = [j for j, t in enumerate(teile) if re.search(r"halsweichteil", t["titel"], re.I)]
+    allg = [j for j, t in enumerate(teile) if re.fullmatch(r"sonographie", t["titel"].strip(), re.I)]
+    if len(hals) != 1 or len(allg) != 1:
+        return saetze
+    out, ziel = [], None
+    for s in saetze:
+        m = _LK_ZWEI.match(s or "")
+        if not m or ziel not in (None, m.group("b").lower()):
+            out.append(s)
+            continue
+        ziel = m.group("b").lower()
+        rest = m.group("rest").strip()
+        rest = rest if rest else "."
+        out += [f"{m.group('kopf')} {m.group('a')}{rest if rest.startswith(('.', '!', '?')) else ' ' + rest}",
+                f"{m.group('kopf')} {m.group('b')}{rest if rest.startswith(('.', '!', '?')) else ' ' + rest}"]
+    if ziel:
+        t = teile[allg[0]]
+        t["titel"] = _LK_REGION_TITEL[ziel]
+        t["zeilen"][0] = "## " + t["titel"]
+        t["lk_region"] = ziel
+    return out
+
+
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
@@ -2395,11 +2502,26 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
     if alle_punkte and b.text.strip():
         _erg_schon_befund(teile, templates, ibl_saetze)
+    rho = None                                  # n11 (RH73): diktiertes Rho-Ergebnis → Score (Rho-Regel am Ende)
+    rho_folge = False
     weiter = None                               # n7: Abschnitt, den „Unauffälliger Befund.“ abgeschlossen hat
     benutzt = set()                             # n7: Abschnitte mit diktiertem Satz
-    for s in _nb_saetze(b.text, alle_punkte):
+    nb_saetze = _nb_saetze(b.text, alle_punkte)
+    if alle_punkte and _NB_WEITER and _NB_ZUORDNEN:
+        nb_saetze = _lk_zwei_regionen(nb_saetze, teile)
+    for s in nb_saetze:
         if not s:
             continue
+        if alle_punkte and _NB_WEITER and _NB_RHO.match(_NB_ORDINAL.sub("", s).strip(" ,")):
+            # n11 (Gutachter g7 RH73): „Opportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA
+            # empfohlen.“ ist der Rho-Schlussbefund – nie im Becken-/Hüft-Befund. Wie im normalen Weg (rho_einfuegen +
+            # rho_regel_anwenden, Regel rho-eine-regel): eigener Schluss-Teil nur bei LWS, sonst kein Rho-Text + Hinweis
+            rho = br.rho_erkennen(s)[1] or rho or ""
+            rho_folge = True
+            continue
+        if rho_folge and _NB_RHO_FOLGE.match(s.strip()):
+            continue                            # „Abklärung mittels DEXA empfohlen.“ gehört zum Rho-Ergebnis
+        rho_folge = False
         if alle_punkte and _NB_WEITER and weiter is not None and len(teile) > 1 and not _NB_ORDINAL.match(s) \
                 and _nb_weiter_satz(s):
             # nur ein Befund (Pathologie) springt weiter – „Sonst unauffälliger Befund. Für … Stenosierung kein
@@ -2435,7 +2557,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                             nf_punkt = n_ == 1  # n8 (RH92): „Drittens kein Nachweis einer Neuroforamenstenose.“
                         i = k[0]
                     break
-        if alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER and i is not None and _NB_LK_REGION.search(s) \
+        lk_k = [j for j, tt in enumerate(teile) if tt.get("lk_region") and re.search(tt["lk_region"][:5], s, re.I)]
+        if alle_punkte and _NB_ZUORDNEN and _NB_WEITER and len(lk_k) == 1 and _NB_LK_REGION.search(s) \
+                and not re.search(r"cervi|zervi", s, re.I):
+            i, zurueck = lk_k[0], aktuell       # n11 (kp RH32): „… Lymphknoten inguinal.“ → Inguinal-Sonographie
+        elif alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER and i is not None and _NB_LK_REGION.search(s) \
                 and _SONO_TITEL.search(teile[i]["titel"]) and not _NB_LK_TITEL.search(teile[i]["titel"]):
             # n9 (Gutachter g5 kp RH11): cervicale/axilläre/inguinale Lymphknoten gehören bei Abdomen + Weichteil-/
             # Lymphknoten-Sonographie in die Weichteil-Sonographie (nicht ins Abdomen)
@@ -2661,6 +2787,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             _tep_vorlage(t, bef, rumpf)
             _fraktur_form_weg(t, bef, rumpf)
             _parailiacal_weg(t, bef, rumpf)
+            _dens_weg(t, bef, rumpf)
+            _prothese_fremdkoerper(t, bef, rumpf)
             _nb_neg_thema(t, bef, rumpf)
         if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf):
             t.setdefault("schwach", []).append(rumpf)
@@ -2703,6 +2831,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         _nb_systemisch(teile, diktiert_saetze)
     if alle_punkte and _NB_ORGAN and _NB_WEITER:
         _nb_folge_weg(teile, diktiert_saetze)
+        _ganzbein_arthrose(teile, diktiert_saetze)
     for t in teile:
         if t.get("armvenen"):
             bef, _erg = _rest_abschnitt(t)
@@ -2730,6 +2859,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                                          if z or k == 0 or (k and t["zeilen"][k - 1].strip())).strip()
                                for t in teile).strip()
     intern_neu = re.sub(r"\n{4,}", "\n\n\n", intern_neu)
+    if rho is not None and intern_neu:
+        dexa = "gesperrt" if getattr(cas, "dexa", None) else "frei"
+        intern_neu, grund = br.rho_regel_anwenden(br.rho_einfuegen(intern_neu, rho), dexa)
+        if grund:
+            hinweise.append(f"Rho: kein Rho-Text – {grund} (Rho-Regel)")
+        else:                                   # kaiscribe-rho-osteopen-n1: „Osteopenischer Knochenaspekt“ dazu
+            intern_neu = br.osteopen_ersetzen(intern_neu, b.text)[0]
     text = ergebnis_anzeige(intern_neu, kuerzel)          # RH43: rg je Untersuchung, sonst (b)
     diktiert = []
     for s in diktiert_saetze:
