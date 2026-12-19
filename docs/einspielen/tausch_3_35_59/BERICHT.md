@@ -166,3 +166,25 @@ Antwort Glied 8 = keine.
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
 19.12. ab 12:05 mit 3.35.63 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-9 (Sa 19.12.2026, Lauf 12:06–12:15)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Kein Tauschversuch: CASWS08 weiter belegt, und die neue Zielversion
+**3.35.66** hat noch keinen Freigabe-Beleg.
+
+- Ziel laut NACHTRAG 19.12. 11:36: **3.35.66** (3.35.65 + n12; SHA e4419fd1…a7e970e61; VM-Probe 3/3, Windows-UI-Test grün,
+  Commit f42e0c6). `docs/freigabe/3.35.66.json` fehlt auf main (letzter Beleg 3.35.63) → laut Regel kein Tausch.
+  3.35.63 nicht mehr verwendet (Ziel nie zurück).
+- Lage 12:07: CASWS08 „laeuft“ (3.35.56, alter_min=1), übrige PCs beendet; letzte Diktat-Ablage vor 1375 min.
+  Ein `exe --trotzdem` wäre wie in Glied 4–8 „belegt“ gewesen. Nichts an CASWS08/casmed, nichts an der VM-KaiScribe.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+
+## Weiter
+- `kaiscribe-freigabe-3-35-66-mac` (heavy, Browser): `freigabe.py pruefen` für 3.35.66, Beleg auf main; Antwort keine.
+- `kaiscribe-3-35-59-tausch-wiederholen-10`, not_before 19.12. 14:10, `--after` Glied 9 + Freigabe-Job, Ziel 3.35.66,
+  Antwort telegram:-5447406641; Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-9/folge10.prompt`. Antwort Glied 9 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Neues Ziel ist 3.35.66
+(mit Hüft-/Becken-Vorlage). Ihr Freigabe-Beleg wird jetzt erzeugt. Nächster Tauschversuch automatisch ab 19.12. 14:10,
+weiter alle ~2 h bis Mo 21.12. 06:20.
