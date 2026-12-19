@@ -48,7 +48,14 @@ check("Maske: SVNR/Nummern raus", "030458" not in m and "1234 0304" not in m, m)
 check("Maske: Adresse raus", "Hauptstraße 12" not in m and "8010" not in m, m)
 check("Maske: Vorbefund-Datum bleibt", "12.03.2024" in m, m)
 check("Maske: Befundtext bleibt", "Kein Erguss." in m, m)
-check("Restprüfung: sauber", K.rest_unsicher(m, ["Huber", "Maria", "Gruber"], "03.04.1958") is None,
+# freigabe-3-35-66 (19.12.2026, NB-N10-SCHULTER-VORLAGE): Messwert nach Satzende ist keine Adresse („…g. 11“)
+for satz in ("ohne Nachweis einer Rissbildung. 11 mm messende Kalzifikation.", "Zustand nach Teilresektion. 2,5 cm Defekt.",
+             "Kalkablagerung. 8 x 6 mm.", "Verlauf. 3 Wochen nach Trauma."):
+    check(f"Maske: Messwert bleibt ({satz[:30]}…)", K.anzeige_maske(satz) == satz, K.anzeige_maske(satz))
+for adr in ("Hauptstraße 12", "Lerchenfelderg. 5", "Zielweg 3a", "Am Kahlenberg 5/2", "Hauptstraße 12, 8010 Graz"):
+    check(f"Maske: Adresse raus ({adr})", "[Adresse]" in K.anzeige_maske(adr) and not any(
+        c.isdigit() for c in K.anzeige_maske(adr)), K.anzeige_maske(adr))
+check("Restprüfung: sauber",K.rest_unsicher(m, ["Huber", "Maria", "Gruber"], "03.04.1958") is None,
       K.rest_unsicher(m, ["Huber", "Maria", "Gruber"], "03.04.1958"))
 check("Restprüfung: Name erkannt", K.rest_unsicher("Frau Huber", ["Huber"], None) == "name")
 check("Restprüfung: Nummer erkannt", K.rest_unsicher("Nr 1234567", [], None) == "nummer")

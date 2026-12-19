@@ -70,6 +70,12 @@ def variante_fuer(herkunft, gewuenscht="anonym"):
 
 # ───────────────────────────────────────────── Anzeige-Maske ─────────────────────────────────────────────
 _ERSATZ = {"P": "[Name]", "N": "[Nr.]", "A": "[Adresse]", "E": "[E-Mail]"}
+# kaiscribe-freigabe-3-35-66-mac (19.12.2026, Fall NB-N10-SCHULTER-VORLAGE): Die KaiFormat-Maske hält „… einer Rissbildung.
+# 11 mm …“ für eine Adresse („…g. 11“, g. = Gasse). Folgt dem Adress-Platzhalter eine Maßeinheit/Dezimalstelle, ist es ein
+# Messwert → Originaltext bleibt in der Anzeige. (ki_maske.py selbst ist wortgleich mit ris-mods + Web-Maske – dort für die
+# KI ungefährlich, weil der Platzhalter nach der Antwort zurückgesetzt wird.)
+_MASS_DANACH = re.compile(r"(?:[,.]\d|\s*(?:[,.]\d+\s*)?(?:(?:mm|cm|ml|m|l|g|kg|mg|mSv|Gy|HU|Uhr|Grad|Std|Min|Stunden?|"
+                          r"Minuten?|Wochen?|Tagen?|Monaten?|Jahren?)\b|[°%×x]))")
 
 
 def anzeige_maske(text, namen=(), geburtsdatum=None):
@@ -91,6 +97,10 @@ def anzeige_maske(text, namen=(), geburtsdatum=None):
             if any(g and g in wert for g in geb):
                 return "[Geb.-Datum]"
             return wert
+        if art == "A" and _MASS_DANACH.match(mm.string, mm.end()):
+            wert = m.zu_wert.get(ph, "")
+            if wert and not any(n and n.lower() in wert.lower() for n in m.namen):
+                return wert
         return _ERSATZ.get(art, "[…]")
     aus = "\n".join(ki_maske._PLATZHALTER.sub(zurueck, z) for z in zeilen)
     for g in sorted(geb, key=len, reverse=True):       # Geburtsdatum in jeder Schreibweise (Restprüfung wie KaiFormat)
