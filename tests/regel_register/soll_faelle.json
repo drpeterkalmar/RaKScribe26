@@ -11976,6 +11976,62 @@
     "rh25-sono-zyste-solide-widerspruch"
    ],
    "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Links bei 3 Uhr eine 4 mm messende ovalär konfigurierte Zyste.\n\n## Ergebnis\nLinks bei 3 Uhr eine 4 mm messende ovalär konfigurierte Zyste."
+  },
+  {
+   "id": "NB-24-30-DIKTAT-BLEIBT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "f24",
+     "text": "24/30",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "",
+     "vorlage": "",
+     "ohne_vorlage": true,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Os naviculare rechts unauffällig."
+    }
+   ],
+   "herkunft": "Hermes/Georg 19.12.2026 19:37–19:39 (Nachtrag 9/10, 24/30) – kaiscribe-rh76-n1, Soll von Hand geprüft",
+   "regeln": [
+    "nb-diktat-ohne-vorlage-bleibt"
+   ],
+   "soll": "## Befund\nOs naviculare rechts unauffällig."
+  },
+  {
+   "id": "NB-OHNE-VORLAGE-DIKTAT-HINWEIS",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "f24",
+     "text": "Röntgen Spezial",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "",
+     "vorlage": "",
+     "ohne_vorlage": true,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Os naviculare rechts unauffällig."
+    }
+   ],
+   "herkunft": "Hermes/Georg 19.12.2026 19:37–19:39 (Nachtrag 9/10, 24/30) – kaiscribe-rh76-n1, Soll von Hand geprüft",
+   "regeln": [
+    "nb-diktat-ohne-vorlage-bleibt"
+   ],
+   "soll": "## Befund\nOs naviculare rechts unauffällig."
   }
  ]
 }

@@ -316,6 +316,10 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             _ng, g, _i = n
             intern = g.intern
             ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
+        elif any(str((e or {}).get("text") or "").strip() for e in ereignisse or []) and leistungen:
+            # kaiscribe-rh76-n1 Nachtrag 9/10 (Georg 19.12.): Leistung ohne Vorlage (z. B. 24/30) – das Diktat darf
+            # nie verschwinden → leeres Gerüst, nur_befund übernimmt es als „Nur Text“
+            intern, ibl_saetze = "", []
         else:
             return None
         kw = {}

@@ -1229,6 +1229,15 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
                  vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
     if vt and vt not in st.hinweise:
         st.hinweise.append(vt)
+    # Nachtrag 9/10: Diktat ohne Vorlage → Hinweis je Leistung ohne Vorlage; Sammelposten wie „24/30“ bleiben still
+    ohne = [(x.get("text") or x.get("kurz") or "").strip() for x in (leistungen or []) if isinstance(x, dict)
+            and not x.get("vorlage") and not re.match(r"^\s*\d+\s*[/x×]\s*\d+\s*$", x.get("text") or "")]
+    if not (intern or "").strip():     # ohne Gerüst gibt es keinen Abschnitt zuzuordnen (24/30 allein: keine Zeile)
+        st.hinweise = [h for h in st.hinweise if "Abschnitt noch nicht klar" not in h]
+    if ohne and not (intern or "").strip() and any((e or {}).get("text", "").strip() for e in (ereignisse or [])):
+        h = f"Keine Vorlage für Leistung {', '.join(ohne)} – Titel bitte diktieren („Titel …“)"
+        if h not in st.hinweise:
+            st.hinweise.append(h)
     return st
 
 
@@ -1832,6 +1841,10 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         neu = normalsatz_ersetzen(lv.intern or intern, [_um(_mit_punkt(s), um) for s in D])
     else:
         neu = (intern or "").strip()
+    if diktat.strip() and not (intern or "").strip() and not (neu or "").strip():
+        # kaiscribe-rh76-n1 Nachtrag 9/10 (Georg 19.12.): Leistung ohne Vorlage (z. B. 24/30) – Diktat darf NIE
+        # verschwinden → als „Nur Text“ in den Befund
+        neu = "## Befund\n" + " ".join(_mit_punkt(s) for s in D if not s.nur_ergebnis)
     # „Ergebnis: …“ nur ins Ergebnis, wenn die Beschreibung schon einen Satz derselben Familie hat (sonst ergänzt)
     m_erl = getattr(lv, "mammo_erledigt", None) or set()
     for s in D:

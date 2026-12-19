@@ -4268,6 +4268,21 @@
      "def _sono_rest_weg(z):"
     ]
    }
+  },
+  {
+   "id": "nb-diktat-ohne-vorlage-bleibt",
+   "titel": "Hermes/Georg 19.12.2026 19:37–19:39 (Nachtrag 9/10, Format 24/30): Leistung ohne Vorlage → das Diktat darf NIE verschwinden, es kommt als „Nur Text“ in den Befund. Für Leistungen ohne Vorlage Hinweis „Keine Vorlage für Leistung … – Titel bitte diktieren („Titel …“)“. Sammelposten 24/30 (Georg: „Passt. So lass es!“): KEIN Standardbefund, still ignoriert, auch allein keine zusätzliche Hinweiszeile.",
+   "quelle": "Georg Riegler 19.12.2026 19:39 (Nachtrag 10) / Hermes 19:37 (Nachtrag 9) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "Keine Vorlage für Leistung"
+    ],
+    "tools/uebung/befund_kette.py": [
+     "Leistung ohne Vorlage (z. B. 24/30)"
+    ]
+   }
   }
  ],
  "verworfen": [
