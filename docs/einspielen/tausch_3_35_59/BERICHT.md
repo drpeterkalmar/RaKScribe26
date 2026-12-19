@@ -209,3 +209,22 @@ Stand: X: unverändert **3.35.56** (sha e54c160ff885). Kein Tauschversuch.
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56. KaiScribe ist an CASWS08 noch offen, und 3.35.66 ist bei der
 Freigabe durchgefallen. Die korrigierte 3.35.67 wird gerade gebaut. Nächster Tauschversuch automatisch ab 19.12. 16:15,
 danach weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-11 (Sa 19.12.2026, Lauf 16:16–16:22)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Kein Tauschversuch.
+
+- 3.35.66 bleibt rot (NACHTRAG 13:41). 3.35.67: Release gebaut (13:14), Windows-UI-Test 50491760707 grün, aber
+  `docs/freigabe/3.35.67.json` fehlt auf main (16:17); Job `kaiscribe-3-35-67-maskenfix-einspielen` läuft noch
+  (nicht rot) → kein eigener Folgejob dafür. Keine ältere Version getauscht (Ziel nie zurück).
+- Lage 16:17: CASWS08 „laeuft“ (3.35.56, alter_min=1), übrige PCs beendet; letzte Diktat-Ablage vor 1625 min.
+  Nichts an CASWS08/casmed, nichts an der VM-KaiScribe.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+
+## Weiter
+- `kaiscribe-3-35-59-tausch-wiederholen-12`, not_before 19.12. 18:20, `--after` Glied 11, Ziel ≥ 3.35.67 mit Beleg,
+  Antwort telegram:-5447406641; Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-11/folge12.prompt`. Antwort Glied 11 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56. KaiScribe ist an CASWS08 noch offen, und die Freigabe der
+korrigierten 3.35.67 läuft noch. Nächster Tauschversuch automatisch ab 19.12. 18:20, danach alle ~2 h bis Mo 21.12. 06:20.
