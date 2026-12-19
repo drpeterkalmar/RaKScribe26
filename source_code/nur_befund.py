@@ -1197,10 +1197,16 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
                  vorbefund=None, leistungen=None, antworten=None, kuerzel=None):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern."""
+    vt = ""
     if (basis or "").strip():
         intern, ibl_saetze = intern_aus_text(basis), []
-    return rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
-                   vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
+    elif leistungen:   # n12 (RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage
+        intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
+    st = rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
+                 vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
+    if vt and vt not in st.hinweise:
+        st.hinweise.append(vt)
+    return st
 
 
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,

@@ -717,6 +717,57 @@ def becken_huefte_kombi(roh, templates, unters=None):
     return out, f"Becken + Hüfte ({', '.join(kurz)}) → EIN Kombibefund {vorlage}{' ' + seite if seite else ''}"
 
 
+# ── kaiscribe-diagnose-beschreibung-n12 (Gutachter g8 RH73 23.11.): Diktat beginnt mit „Hüftgelenk beidseits in 2 Ebenen.“,
+# die CAS-Leistung ist „Becken“ → Georgs vidierter Befund nimmt die Hüft-Vorlage (Titel wie gesprochen). Der gesprochene
+# Titel wählt die Vorlage, wenn er eine ANDERE Region der gleichen Gegend nennt (nur Becken ↔ Hüftgelenk, je EINE
+# Untersuchung, ohne IB-Lab-Sätze, Prothese/Kombi bleiben). Nur-Befund-Weg (nur_befund.fall_rendern = EXE + Übung).
+_TITEL_GEGEND = (
+    (re.compile(r"^\s*(?:röntgen\s+(?:de[rs]\s+)?)?hüft(?:gelenk|e)", re.I), "hüftgelenk_in_2_ebenen"),
+    (re.compile(r"^\s*(?:röntgen\s+(?:de[rs]\s+)?)?becken(?:übersicht)?\b", re.I), BECKEN_VORLAGE),
+)
+_TITEL_GEGEND_NICHT = re.compile(r"prothes|\btep\b|endo|becken.*hüft|hüft.*becken|axial|faux|lauenstein", re.I)
+
+
+def vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze=()):
+    """→ (intern, hinweis) – intern mit der Vorlage des gesprochenen Titels (erster Diktat-Satz) statt der CAS-Vorlage,
+    sonst unverändert (hinweis "")."""
+    templates = templates or {}
+    erst = next((str(e.get("text") or "") for e in ereignisse or []
+                 if isinstance(e, dict) and e.get("art") == "diktat" and str(e.get("text") or "").strip()), "")
+    s = re.split(r"(?<=[.!?])\s+", erst.strip(), maxsplit=1)[0] if erst else ""
+    if not s or ibl_saetze or not _nb_nur_titel(s) or _TITEL_GEGEND_NICHT.search(s):
+        return intern, ""
+    ziel = next((v for rx, v in _TITEL_GEGEND if rx.search(s)), None)
+    if ziel is None or ziel not in templates:
+        return intern, ""
+    if len([z for z in (intern or "").split("\n") if _ist_titel(z)]) != 1:
+        return intern, ""
+    roh = [d if isinstance(d, dict) else dict(vars(d)) for d in leistungen or []]
+    mit = [(i, _leistung_von(d, templates)) for i, d in enumerate(roh)]
+    mit = [(i, l) for i, l in mit if l is not None and getattr(l, "vorlage", None)]
+    paar = {"hüftgelenk_in_2_ebenen", BECKEN_VORLAGE}
+    if len(mit) != 1 or mit[0][1].vorlage not in paar or mit[0][1].vorlage == ziel:
+        return intern, ""
+    i0, l0 = mit[0]
+    t = s.lower()
+    seite = "beidseits" if re.search(r"beid|bds|\bhüftgelenke\b|\bhüften\b", t) else \
+        ("rechts" if re.search(r"\brechts?\b", t) else ("links" if re.search(r"\blinks?\b", t) else None))
+    text = s.strip().rstrip(",.; ")
+    if ziel == BECKEN_VORLAGE:
+        seite, text = None, "Becken"
+    neu = list(roh)
+    neu[i0] = dict(roh[i0], vorlage=ziel, seite=seite, text=text)   # Seite nie aus dem alten CAS-Text („Hüften bds.“)
+    try:
+        g = geruest(neu, templates, None)
+    except Exception:   # noqa: BLE001 – im Zweifel die CAS-Vorlage
+        return intern, ""
+    if g is None or not g.intern.strip() or len(g.titel) != 1:
+        return intern, ""
+    alt = templates.get(l0.vorlage, {}).get("display_name") or l0.vorlage
+    return g.intern.strip(), (f"Vorlage nach gesprochenem Titel: „{g.titel[0]}“ statt „{alt}“ "
+                              f"(CAS: {roh[i0].get('text') or roh[i0].get('kurz')})")
+
+
 # ── Nachtrag 1 (Georg 18.12.2026 12:05, RH63 LWS mit Funktionsaufnahmen, rg Nur Befund): „Ich sag Funktionsaufnahmen und
 # du schreibst es oben bei der LWS hin.“ Funktionsaufnahmen = Titel-Zusatz, kein Befundsatz: „Lendenwirbelsäule in 2 Ebenen
 # mit Funktionsaufnahmen“ (Wortlaut kompakt.funktion_titel), gleich HWS/BWS. Kommt sie aus der CAS-Leistung (eigene oder

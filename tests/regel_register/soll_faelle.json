@@ -9728,7 +9728,8 @@
      "text": "Mäßige AC-Gelenksarthrose. Ansonsten unauffälliger Befund."
     }
    ],
-   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Keine Luxation im AC-Gelenk.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\nMäßige AC-Gelenksarthrose."
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Keine Luxation im AC-Gelenk.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\nMäßige AC-Gelenksarthrose.",
+   "soll_mit_ki": true
   },
   {
    "id": "NB-N8-LUNGENFELDER-KP",
@@ -10867,7 +10868,8 @@
      "text": "Opportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen."
     }
    ],
-   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Grenzwertige Überdachung des rechten Hüftkopfes. Der CCD-Winkel ist im Normbereich. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose rechts und mittelgradig links. Das Os sacrum ist unauffällig. Status post dynamische Hüftschraube links. 20 mm messende Hyperstose kranial des Femur-Marknagels links. Unauffällige Weichteile.\n\n## Ergebnis\n1. Grenzwertige Überdachung des rechten Hüftkopfes.\n2. Status post dynamische Hüftschraube links.\n3. 20 mm messende Hyperstose kranial des Femur-Marknagels links.\n4. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n5. Geringe SI-Gelenksarthrose rechts.\n6. Mittelgradige SI-Gelenksarthrose links."
+   "soll": "## Hüftgelenk beidseits in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Grenzwertige Überdachung des rechten Hüftkopfes. Status post dynamische Hüftschraube links. 20 mm messende Hyperstose kranial des Femur-Marknagels links. Geringe SI-Gelenksarthrose rechts und mittelgradig links. Unauffällige Weichteile.\n\n## Ergebnis\n1. Grenzwertige Überdachung des rechten Hüftkopfes.\n2. Status post dynamische Hüftschraube links.\n3. 20 mm messende Hyperstose kranial des Femur-Marknagels links.\n4. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n5. Geringe SI-Gelenksarthrose rechts.\n6. Mittelgradige SI-Gelenksarthrose links.",
+   "soll_geaendert": "19.12.2026 kaiscribe-diagnose-beschreibung-n12 (Gutachter g8 RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage (Titel wie gesprochen, wie Georgs vidierter Befund)"
   },
   {
    "id": "NB-N11-RHO-BECKEN-KP",
@@ -11230,6 +11232,118 @@
     }
    ],
    "soll": "## Handgelenk beidseits in 2 Ebenen\n\n## Befund\nHandgelenksendoprothese rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Rhizarthrose beidseits. Regelrechte Weichteilverhältnisse ohne Verkalkungen.\n\n## Ergebnis\n1. Handgelenksendoprothese rechts.\n2. Rhizarthrose beidseits."
+  },
+  {
+   "id": "NB-N12-HUEFT-TITEL-BECKEN-KP",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n12 (Stufe 5, Gutachter g8 19.12.2026), Soll von Hand geprüft – kp-Gegenstück zu RH73 23.11.: gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage, Titel wie gesprochen (Georgs vidierter Befund)",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "za24",
+     "text": "Format 24x30",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": null,
+     "ohne_vorlage": true,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hüftgelenk beidseits in 2 Ebenen."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
+    }
+   ],
+   "soll": "## Hüftgelenk beidseits in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "NB-N12-HUEFT-TITEL-RECHTS",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n12 (Stufe 5, Gutachter g8 19.12.2026), Soll von Hand geprüft – RH73-Regel einseitig: „Hüftgelenk rechts in 2 Ebenen.“ im selben Abschnitt wie der Befund bei CAS „Becken“ → Hüft-Vorlage rechts",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "za24",
+     "text": "Format 24x30",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": null,
+     "ohne_vorlage": true,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hüftgelenk rechts in 2 Ebenen. Geringgradige Coxarthrose rechts."
+    }
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "NB-N12-BECKEN-TITEL-HUEFTE",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n12 (Stufe 5, Gutachter g8 19.12.2026), Soll von Hand geprüft – Gegenrichtung zu RH73: gesprochener Titel „Beckenübersicht stehend.“ bei CAS „Hüftgelenke“ → Becken-Vorlage",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hü2",
+     "text": "Hüftgelenke bds. ap/ax.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenübersicht stehend."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringer Beckenschiefstand von 5 mm, links tieferstehend."
+    }
+   ],
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Geringer Beckenschiefstand von 5 mm, links tieferstehend. Unauffällige Weichteile.\n\n## Ergebnis\nGeringer Beckenschiefstand von 5 mm, links tieferstehend."
   }
  ]
 }
