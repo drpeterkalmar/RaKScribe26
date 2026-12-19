@@ -1,6 +1,6 @@
 # BERICHT kaiscribe-diagnose-beschreibung-n12-einspielen (Sa 19.12.2026)
 
-**Stand: 3.35.66 gebaut und auf der Test-VM geprüft (3/3). Freigabe-Beleg (Browser), Tausch auf X: und Übung stehen aus.** X: = 3.35.56 unverändert (sha e54c160ff885).
+**Stand: 3.35.66 gebaut, Windows-UI-Test der EXE grün (CI 50476012973), Test-VM 3/3. Freigabe-Beleg (Browser), Tausch auf X: und Übung stehen aus.** X: = 3.35.56 unverändert (sha e54c160ff885).
 
 ## Version
 3.35.65 (n10-einspielen) enthielt den n12-Commit nicht (n12 kam danach), X: war nie getauscht → keine Doppel-Version: **3.35.66** = 3.35.65 + n12 (Commit dd5658e auf main, Release-Build 50475820396 grün, Tag 3.35.66).
@@ -17,7 +17,7 @@ Die n11-Proben e–g liefen schon in 3.35.65 (10/10, enthält n11) – hier nich
 Dateien: `docs/einspielen/n12_einspielen/` (probe/, vm_ergebnis/).
 
 ## Offen (Mac / Nachtfenster)
-- Windows-UI-Test 3.35.66 (CI-Lauf 50476012973) und Freigabe-Beleg (Browser-Gates, `freigabe.py pruefen`): Browser ist in dieser Leicht-Spur verboten → macht die Tausch-Kette vor dem Tausch.
+- Freigabe-Beleg (Browser-Gates, `freigabe.py pruefen`): Browser ist in dieser Leicht-Spur verboten → macht die Tausch-Kette vor dem Tausch. (Windows-UI-Test der EXE ist grün.)
 - Tausch (nur Mo–Do 20:15–06:20 / WE ab Fr 13:30; jetzt Sa-Mittag erlaubt, aber CASWS08 hat KaiScribe offen → Karte #859), Rückweg-Test, Übung „Heute live“.
 
 ## Abschluss
