@@ -96,7 +96,7 @@ NERVEN = [
     ("peroneus", "N. peroneus", "sonografie_nerv_peroneus",
      r"peron(?:e|ä|ae|a)us\b|fibularis\b|peroneus[\s-]*(?:kompressions)?syndrom\w*"),
     ("tibialis", "N. tibialis", "sonografie_nerv_tibialis",
-     r"tibialis\b(?!\s+(?:anterior|posterior|ant\.|post\.)\s*(?:sehne|muskel|-sehne))|tarsal\s?tunnel[\s-]*syndrom\w*"),
+     r"(?<![a-zäöüß])tibialis\b(?!\s+(?:anterior|posterior|ant\.|post\.)\s*(?:sehne|muskel|-sehne))|tarsal\s?tunnel[\s-]*syndrom\w*"),
     ("femoralis", "N. femoralis", "sonografie_nerv_femoralis", r"femoral(?:is|es)\b"),
     ("pudendus", "N. pudendus", "sonografie_nervus_pudendus", r"pudend(?:us|os|is)\b"),
 ]
@@ -180,7 +180,7 @@ _REST = re.compile(r"^(?:und\s+)?(?:(?:der|die|das)\s+)?(?:rest(?:e|liche[nrs]?)
 # keinen Nerv davor (vorher „N. medianus links hochgradige Ringband-Stenose …“)
 _EIGENE_STRUKTUR = re.compile(r"sehne|ringband|muskel|musculus|\bm\.\s|gelenk|bursa|bursitis|ganglion|zyste|tendo|ligament|"
                               r"faszie|fascie|lymphknoten|gefäß|arteri|vene|thromb|hämatom|ruptur|kapsel|erguss|injektion|"
-                              r"infiltration", re.I)
+                              r"infiltration|tractus|traktus|kapsul|aponeuro", re.I)
 _GRAD_VOR = re.compile(r"^(?:gering|mäßig|mässig|mittel|hoch|leicht|deutlich|beginnend|ausgeprägt|diskret|fortgeschritten|"
                        r"schwer|klinisch|sonographisch|sonografisch|bekannte?s?|chronisch|akut)\w*$", re.I)
 NERV_UNKLAR = "Nerv nicht erkannt – bitte prüfen: „{satz}“"
@@ -312,6 +312,8 @@ class Abschnitt:
     ie_cas: str = ""               # Botox: IE laut CAS-Kürzel (usbot50 → 50)
     vorab: List[str] = field(default_factory=list)   # Befund vor dem Eingriff (nur Botox/Intervention gebucht)
     unauff_satz: str = ""          # n5 (RH105): „Unauffälliger Befund am N. X sowie … N. Y“ – Ergebnis wörtlich
+    struktur: bool = False         # n9: Befund an Sehne/Band/Gelenk ohne Nerv („Zerrung des Ligamentum collaterale …“)
+    vor_nerv: bool = False         # n9: … diktiert, bevor ein Nerv genannt wurde
 
     @property
     def schluessel(self):
@@ -590,7 +592,19 @@ def planen(diktat, cas=None, geruest_teile=()):
             a = Abschnitt(art="unbekannt", roh=s)
             a.saetze.append(s)
             p.abschnitte.append(a)
-            p.hinweise.append(NERV_UNKLAR.format(satz=s[:80]))
+            if _EIGENE_STRUKTUR.search(s) and nerv_finden(s) is None:
+                a.struktur = a.vor_nerv = True   # n9 (Gutachter g5 RH82/RH98): kein Nerv – keine Nerv-Prüfzeile
+            else:
+                p.hinweise.append(NERV_UNKLAR.format(satz=s[:80]))
+            akt = a
+            continue
+        if mo is not None and akt.art == "nerv" and _EIGENE_STRUKTUR.search(s) and nerv_finden(s) is None \
+                and not _ist_unauffaellig(s) and patho(s) and not _EINGRIFF.search(s):
+            # n9 (Gutachter g5 RH84): „Zweitens hochgradige Ringband-Stenose A1 I links.“ nach dem Medianus ist eine eigene
+            # Untersuchung (Sehne/Ringband), nicht Teil der Nerv-Beschreibung
+            a = Abschnitt(art="unbekannt", roh=s, struktur=True)
+            a.saetze.append(s)
+            p.abschnitte.append(a)
             akt = a
             continue
         if akt.art == "blockade" and not akt.saetze[1:] and (re.search(r"\d\s*(?:ml|milliliter|mg)\b|xylo|carbo|volon|"
@@ -617,6 +631,14 @@ def planen(diktat, cas=None, geruest_teile=()):
             akt.unauffaellig = True
             continue
         akt.saetze.append(s)
+    nerven = [a for a in p.abschnitte if a.art == "nerv"]
+    if len(nerven) == 1:
+        # n9 (Gutachter g5 RH82): Befund ohne Nerv VOR dem einzigen Nerv („Deutliche Verdickung des Tractus iliotibialis …
+        # Zweitens unauffälliger Befund am N. peroneus links.“) gehört in dessen Abschnitt (Georg) – kein eigener
+        # Abschnitt „Hochauflösende Nervensonographie“
+        for a in [x for x in p.abschnitte if x.vor_nerv and p.abschnitte.index(x) < p.abschnitte.index(nerven[0])]:
+            nerven[0].saetze = a.saetze + nerven[0].saetze
+            p.abschnitte.remove(a)
     for x in vorab:                              # kein Eingriff diktiert: wie bisher (Diktat wörtlich + Prüfzeile)
         a = Abschnitt(art="unbekannt", roh=x)
         a.saetze.append(x)
@@ -730,6 +752,10 @@ def titel(a, templates):
         return f"Ultraschall-gezielte {a.art_name or 'Intervention'}" + (f" {z}" if z else "") + sd
     if a.art == "blockade":
         return BLOCKADE_TITEL + (f" des {a.nerv.name}" if a.nerv else "") + sd
+    if a.art == "unbekannt" and a.struktur:
+        sds = {seite_finden(x) for x in a.saetze} - {""}
+        sd_ = sds.pop() if len(sds) == 1 else ""          # RH103: rechts UND links → Titel ohne Seite
+        return "Hochauflösende Sonographie" + ((" " + sd_) if sd_ in ("rechts", "links", "beidseits") else "")
     if a.art == "unbekannt":
         return "Hochauflösende Nervensonographie"
     if a.nerv.vorlage:
@@ -780,6 +806,11 @@ DIAGNOSEN = [
     (r"piriformis", "ischiadicus",
      [r"Der N\. ischiadicus zeigt am Foramen infrapiriforme ein seitensymmetrisches Kaliber\.",
       r"Kein Nachweis einer Muskelhypertrophie\."], ""),
+    # n9 (Gutachter g5 RH80 14.12.): diktierter VERLAUF über/an der Spina/ASIS widerspricht auch dem Verlaufs-Normalsatz
+    (r"(?:verlauf|verläuft)[^.]*(?:asis|spina\s+iliaca)", "cfl",
+     [r"Der (?:Nervus|N\.) (?:femoris cutaneus|cutaneus femoris) lateralis verläuft [^.]*?(?:medial|lateral) der ASIS\.",
+      r"Kein Nachweis eines Nerven-Knochenkontaktes\.", r"Der Nerv zeigt auf Höhe der ASIS ein seitensymmetrisches "
+      r"Kaliber und ist nicht verdickt\."], ""),
     (r"meralgi|asis|spina\s+iliaca", "cfl",
      [r"Kein Nachweis eines Nerven-Knochenkontaktes\.", r"Der Nerv zeigt auf Höhe der ASIS ein seitensymmetrisches "
       r"Kaliber und ist nicht verdickt\."], ""),
@@ -1095,6 +1126,9 @@ def stand(intern, diktat, templates, cas=None):
     for a in p.abschnitte:
         if a.art == "unbekannt":
             saetze, erg = _unbekannt_aufbereiten(a.saetze, p.nummeriert, p.start_keys if p.nummeriert else None)
+            if a.struktur and not erg and any(not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", x, re.I)
+                                              and not _UNAUF.match(x) for x in saetze):
+                erg = [" ".join(_erg_ohne_csa(x) for x in saetze)]   # n9 (RH98): Sehnen-/Band-Befund = Ergebnis
             teile.append(f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(saetze)
                          + (("\n\n## Ergebnis\n" + "\n".join(erg)) if erg else ""))
             st.diktiert += saetze

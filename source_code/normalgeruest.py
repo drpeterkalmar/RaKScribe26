@@ -1037,6 +1037,12 @@ def _ziel_abschnitt(satz, teile, aktuell, genau=False):
              and (seite not in ("rechts", "links") or br.wid_seite(t["titel"]) in ("", seite, "beidseits"))]
         if len(k) == 1:
             return k[0], quelle is kopf_reg
+        if len(k) > 1 and genau and seite in ("rechts", "links"):
+            # n9 (Gutachter g5 kp RH80 03.12.): „Links Coxarthrose …“ bei Hüft-TEP (Titel ohne Seite) + „Hüftgelenk links“
+            # → der Abschnitt mit DIESER Seite im Titel (vorher nahm der TEP-Abschnitt die Befunde der anderen Hüfte)
+            gs = [i for i in k if br.wid_seite(teile[i]["titel"]) == seite]
+            if len(gs) == 1:
+                return gs[0], quelle is kopf_reg
         if len(k) > 1 and quelle is kopf_reg and genau:
             # kaiscribe-diagnose-beschreibung-n3 (Stufe 5): „Handgelenk rechts …“ bei Hand + Handgelenk (beide Region
             # hand) → der Abschnitt, dessen Titel das erste Wort des Kopfes trägt
@@ -1592,6 +1598,17 @@ _NB_SONO_BEFUND = re.compile(r"bursitis|synovitis|tendovaginitis|gelenk(?:s)?erg
                              r"[hy]p[oe]r?echogen|anechogen|hypervaskulari|dopplersignal|rezessus|recessus", re.I)
 _NB_VERNEINT = re.compile(r"^(?:kein\w*|ohne|nicht)\b|\bkein\w*\s+(?:anhalt\w*|hinweis\w*|nachweis\w*)\s*[.!]?$", re.I)
 
+_NB_LK_REGION = re.compile(r"\b(?:cervical|zervikal|cervikal|axill|inguinal|supraclavicul|supraklavikul|nuchal|submandibul)",
+                           re.I)
+_NB_LK_TITEL = re.compile(r"weichteil|lymphknoten", re.I)
+
+_ARMVENE = re.compile(r"\bv(?:ena|v\.|\.)?\s*(?:axillaris|subclavia|brachialis|brachiales|basilica|cephalica)|armvene|"
+                      r"unterarmvene|oberarmvene|brachialvene", re.I)
+_BEINVENE_DIKTAT = re.compile(r"femoral|poplit|saphena|tibial|fibular|beinvene|unterschenkel|leiste|crosse|krosse|"
+                              r"muskelvene|soleal|gastrocnem", re.I)
+_BEINVENE_VORLAGE = re.compile(r"femoral|poplit|saphena|tibial|fibular|beinvene|unterschenkel|leiste|crosse|krosse|"
+                               r"muskelvene", re.I)
+
 _KEIN = object()
 
 
@@ -1888,6 +1905,18 @@ def _organe(satz):
     return {n for n, r in _ORGAN_RE if r.search(satz or "")}
 
 
+def _organ_lage(z):
+    """Satzlagen einer Zeile; „Die Milz o. B. Das Pancreas …“ = zwei Sätze."""
+    lage = []
+    for a, e in br.saetze_mit_lage(z, ordinal=True):
+        k = a
+        for m in re.finditer(r"o\.\s?B\.\s+(?=[A-ZÄÖÜ])", z[a:e]):
+            lage.append((k, a + m.start() + len(m.group(0).rstrip())))
+            k = a + m.end()
+        lage.append((k, e))
+    return lage
+
+
 def _organ_normalsatz_ersetzen(t, bef, rumpf):
     """Diktierter Organ-Befund ersetzt den Normalsatz desselben Organs im Befund (→ True), sonst False."""
     org = _organe(rumpf)
@@ -1895,14 +1924,7 @@ def _organ_normalsatz_ersetzen(t, bef, rumpf):
         return False
     for zi in bef:
         z = t["zeilen"][zi]
-        lage = []
-        for a, e in br.saetze_mit_lage(z, ordinal=True):   # „Die Milz o. B. Das Pancreas …“ = zwei Sätze
-            k = a
-            for m in re.finditer(r"o\.\s?B\.\s+(?=[A-ZÄÖÜ])", z[a:e]):
-                lage.append((k, a + m.start() + len(m.group(0).rstrip())))
-                k = a + m.end()
-            lage.append((k, e))
-        for a, e in lage:
+        for a, e in _organ_lage(z):
             satz = z[a:e]
             if _organe(satz) == org and _ORGAN_NORMAL.search(satz) and not ergebnisrelevant(_normal_pruef(satz)):
                 mk_ = _MARKE.match(satz)          # n5 (RH158): „Schilddrüse: …“-Marke der Vorlage bleibt
@@ -1951,7 +1973,7 @@ def _organ_normal_wortlaut(t, rumpf):
     bef, _erg = _rest_abschnitt(t)
     for zi in bef:
         z = t["zeilen"][zi]
-        for a, e in br.saetze_mit_lage(z, ordinal=True):
+        for a, e in _organ_lage(z):
             satz = z[a:e]
             if satz.strip() in t.get("_dikt", ()) or _organe(satz) != org or not _ORGAN_NORMAL.search(satz) \
                     or ergebnisrelevant(_normal_pruef(satz)) or len(_organe(satz)) != 1:
@@ -1960,6 +1982,96 @@ def _organ_normal_wortlaut(t, rumpf):
             neu = (mk_.group(0).strip() + " " + rumpf) if mk_ and not _MARKE.match(rumpf) else rumpf
             t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
             return True
+    return False
+
+
+# n9 (Gutachter g5 kp RH80/RH6): diktierter NORMAL-Satz (ohne Organwort aus _ORGANE) ersetzt den inhaltsgleichen
+# Vorlagensatz statt ihn zu doppeln: (Diktat-Muster, Vorlagen-Muster)
+_NB_NORMAL_ERSATZ = [
+    (re.compile(r"vertebralis.*(?:flow|fluss|strömung)|(?:flow|fluss|strömung).*vertebralis", re.I),
+     re.compile(r"vertebralis.*(?:flow|fluss|strömung)", re.I)),
+    (re.compile(r"(?:flow|fluss|strömung).*\b[ck]arotis|\b[ck]arotis.*(?:flow|fluss|strömung)", re.I),
+     re.compile(r"in\s+allen\s+gefäßabschnitten\s+(?:\w+\s+)?(?:flow|fluss)", re.I)),
+    (re.compile(r"^(?:kein|keine)\b.*\blymphknoten", re.I),
+     re.compile(r"^(?:kein|keine)\b.*\blymphknoten", re.I)),
+]
+
+
+# n9 (Gutachter g5 kp RH34): diktierter Befund → widersprechender Normal(teil)satz der Vorlage (Funktions-HWS u. a.):
+# (Diktat-Muster, Vorlagen-Muster, Ersatz) – Ersatz None = ganzer Satz weg, sonst re.sub des Vorlagen-Musters im Satz
+_NB_FOLGE_WEG = [
+    (re.compile(r"atlantodental\w*|atlantoaxial\w*\s*arthros", re.I),
+     re.compile(r"\s+mit\s+unauffälligen\s+atlantoaxialgelenken", re.I), ""),
+    (re.compile(r"bewegungseinschränk|eingeschränkte\s+(?:ante|retro|inklin|reklin|beweg|seg)|hypomobil", re.I),
+     re.compile(r"normale\s+winkelverhältnisse", re.I), None),
+    (re.compile(r"osteochondros|höhenminder\w*\s+(?:der|des)\s+bandscheib|bandscheibenfach\w*\s+verschmäl", re.I),
+     re.compile(r"bandscheibenfächer:?\s*reguläre\s+form", re.I), None),
+    # n9 (Gutachter g5 kp RH123 23.11.): Schilddrüsenknoten ↔ „Parenchym: Homogen, echonormal.“ → „Ansonsten homogen …“
+    (re.compile(r"knoten|adenom|zyst|nodul|herdbefund|läsion", re.I),
+     re.compile(r"(?<=Parenchym: )Homogen(?=, echonormal)"), "Ansonsten homogen"),
+]
+
+
+def _nb_folge_weg(teile, diktiert):
+    """n9: Tabelle _NB_FOLGE_WEG auf alle Abschnitte, deren Text einen passenden (nicht verneinten) diktierten Satz hat."""
+    for t in teile:
+        bef, _erg = _rest_abschnitt(t)
+        text = " ".join(t["zeilen"][zi] for zi in bef)
+        dik = [d for d in diktiert if d in text]
+        leer = []
+        for rd, rn, ersatz in _NB_FOLGE_WEG:
+            if not any((m := rd.search(d)) and not re.search(r"\b(?:kein\w*|ohne|nicht)\b", d[:m.start()], re.I)
+                       for d in dik):
+                continue
+            for zi in bef:
+                z = t["zeilen"][zi]
+                stuecke, pos = [], 0
+                for a, e in br.saetze_mit_lage(z, ordinal=True):
+                    x = z[a:e]
+                    if x.strip() in dik or not rn.search(x):
+                        continue
+                    stuecke.append(z[pos:a])
+                    if ersatz is not None:
+                        stuecke.append(rn.sub(ersatz, x))
+                    elif re.match(r"\s*[A-ZÄÖÜ][\wäöüß -]{2,30}:\s*\S", x) and _MARKE.match(x):
+                        stuecke.append(_MARKE.match(x).group(0))   # „Bewegungsdiagramm:“-Marke bleibt, falls mehr folgt
+                    pos = e
+                if stuecke:
+                    stuecke.append(z[pos:])
+                    neu = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+                    if _MARKE.fullmatch(neu + " ") or re.fullmatch(r"[\wäöüß -]+:", neu):
+                        neu = ""
+                    t["zeilen"][zi] = neu
+                    if not neu:
+                        leer.append(zi)
+        for zi in sorted(set(leer), reverse=True):     # geleerte Zeile ganz weg (keine Leerzeile im Befund)
+            del t["zeilen"][zi]
+
+
+def _organ_normal_aussage(satz):
+    """n9 (kp RH81): „Die Milz normgroß und homogen.“ – Normal-Aussage über GENAU ein Organ (ohne Pathologie)."""
+    return len(_organe(satz)) == 1 and bool(_ORGAN_NORMAL.search(satz)) and not br.has_pathology(satz) \
+        and not ergebnisrelevant(_normal_pruef(satz))
+
+
+def _nb_normal_ersatz(t, rumpf):
+    """n9: diktierter Normalsatz ersetzt den inhaltsgleichen Vorlagensatz (Tabelle _NB_NORMAL_ERSATZ) → True."""
+    if br.has_pathology(rumpf):
+        return False
+    bef, _erg = _rest_abschnitt(t)
+    for rd, rn in _NB_NORMAL_ERSATZ:
+        if not rd.search(rumpf):
+            continue
+        for zi in bef:
+            z = t["zeilen"][zi]
+            for a, e in br.saetze_mit_lage(z, ordinal=True):
+                satz = z[a:e]
+                if satz.strip() in t.get("_dikt", ()) or not rn.search(satz.strip()) \
+                        or (not re.match(r"\s*(?:kein|keine)\b", satz, re.I)        # verneinter Vorlagensatz ist normal
+                            and (br.has_pathology(satz) or ergebnisrelevant(_normal_pruef(satz)))):
+                    continue
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + rumpf + z[e:]).strip()
+                return True
     return False
 
 
@@ -2048,6 +2160,16 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         teile = neu
         hinweise += team_zeilen(b)
     hinweise += [h for h in b.gesperrt if h not in hinweise]   # kaiscribe-nachbefund-n1
+    if alle_punkte and _NB_WEITER and _ARMVENE.search(b.text) and not _BEINVENE_DIKTAT.search(b.text):
+        # n9 (Gutachter g5 kp RH98 10.12.): CAS „Farbduplex Extremitäten Venen“ hat nur das Beinvenen-Gerüst – diktiert
+        # sind Armvenen → Titel „… der Armvenen <Seite>“, Beinvenen-Normalsätze fallen am Ende weg
+        for t in teile:
+            if re.search(r"beinvenen", t["titel"], re.I):
+                ms = re.search(r"\b(sinistra|links|linken|dextra|rechts|rechten)\b", b.text, re.I)
+                sd = ("" if not ms else " links" if ms.group(1).lower() in ("sinistra", "links", "linken") else " rechts")
+                t["titel"] = re.sub(r"beinvenen", "Armvenen", t["titel"], flags=re.I) + sd
+                t["zeilen"][0] = "## " + t["titel"]
+                t["armvenen"] = True
     diktiert_saetze = []                        # (abschnitt-idx, zeilen-idx, satz)
     umgeschrieben = {}                          # RH43: diktierter Satz → Satz ohne Regionswort
     aktuell = None
@@ -2095,6 +2217,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                             nf_punkt = n_ == 1  # n8 (RH92): „Drittens kein Nachweis einer Neuroforamenstenose.“
                         i = k[0]
                     break
+        if alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER and i is not None and _NB_LK_REGION.search(s) \
+                and _SONO_TITEL.search(teile[i]["titel"]) and not _NB_LK_TITEL.search(teile[i]["titel"]):
+            # n9 (Gutachter g5 kp RH11): cervicale/axilläre/inguinale Lymphknoten gehören bei Abdomen + Weichteil-/
+            # Lymphknoten-Sonographie in die Weichteil-Sonographie (nicht ins Abdomen)
+            k = [j for j, tt in enumerate(teile) if _NB_LK_TITEL.search(tt["titel"])]
+            if len(k) == 1:
+                i, zurueck = k[0], aktuell
         if alle_punkte and not hat_kopf and _NB_WEITER and teile and getattr(cas, "dexa", None) and _NB_DEXA.search(s) \
                 and not _NB_VERNEINT.search(s):
             # n7 (Gutachter g2 RH60): Kombi Röntgen + DEXA – das diktierte DEXA-Ergebnis („Osteoporose bei abgebauter
@@ -2186,6 +2315,17 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                         or (_NB_WEITER and _NB_SCHLUSS.match(rumpf.strip())):   # n7 (RH114): „Zweitens sonst keine
                     teile[i]["bestaetigt"] = True                                  # Auffälligkeiten.“
                     continue
+        if alle_punkte and _NB_ORGAN and _NB_WEITER and not relevant(rumpf) and not br.has_pathology(rumpf):
+            # n9 (Gutachter g5 kp RH81/RH80/RH6): diktierter Normalsatz – auch mit „Zweitens“ und ohne Regionswort –
+            # ersetzt den Normalsatz desselben Organs/Gefäßes wörtlich (vorher standen beide nebeneinander)
+            r_ = rumpf if rumpf.endswith((".", "!", "?")) else rumpf + "."
+            teile[i]["_dikt"] = set(diktiert_saetze)
+            if _nb_normal_ersatz(teile[i], r_) or ((_nur_normal(r_) or _organ_normal_aussage(r_))
+                                                   and len(re.findall(r"[A-Za-zÄÖÜäöüß]{2,}", r_)) >= 3
+                                                   and _organ_normal_wortlaut(teile[i], r_)):
+                diktiert_saetze.append(r_)
+                teile[i]["bestaetigt"] = True
+                continue
         if alle_punkte and not relevant(rumpf):
             # n5 (RH56): wörtlich nachdiktierter Normalsatz, der schon im Abschnitt steht → nur bestätigt, nicht doppelt
             _vorh = {_norm(z[a_:e_]) for z in teile[i]["zeilen"][1:] for a_, e_ in br.saetze_mit_lage(z, ordinal=True)}
@@ -2279,6 +2419,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                                                 # der Schräg-/Neuroforamenaufnahmen (statt „Regelrechte Darstellung der HWS.“)
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
+        if ist_punkt and erg and alle_punkte:   # n9 (kp RH11): Ergebnis-Sätze dieses Diktats je Abschnitt
+            t.setdefault("pkt", []).append((seite_erg + _erg_satz(rumpf), ord_n))
         if ist_punkt and erg and not t.get("erg_ersetzt"):
             t["zeilen"][erg[0]] = (seite_erg + _erg_satz(rumpf)) if alle_punkte else rumpf
             for zi in erg[1:]:
@@ -2305,13 +2447,27 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["erg_ersetzt"] = True
     if alle_punkte and _NB_ORGAN:
         _nb_systemisch(teile, diktiert_saetze)
+    if alle_punkte and _NB_ORGAN and _NB_WEITER:
+        _nb_folge_weg(teile, diktiert_saetze)
+    for t in teile:
+        if t.get("armvenen"):
+            bef, _erg = _rest_abschnitt(t)
+            dk = {_norm(x) for x in diktiert_saetze}
+            for zi in bef:
+                z = t["zeilen"][zi]
+                t["zeilen"][zi] = " ".join(z[a:e].strip() for a, e in _organ_lage(z)     # „… o. B. Freie …“ = 2 Sätze
+                                           if _norm(z[a:e]) in dk or not _BEINVENE_VORLAGE.search(z[a:e]))
     for t in teiles_mit_ord(teile):
         _, erg = _rest_abschnitt(t)
         erg = [k for k in erg if t["zeilen"][k].strip()]
+        pkt = [x for x, _p in t.get("pkt", [])]
         for satz, n in t["ord"]:
             werte = [t["zeilen"][k] for k in erg]
             if satz not in werte:
                 continue
+            if pkt and pkt[0] == satz and all(w in pkt for w in werte):
+                continue    # n9 (Gutachter g5 kp RH11): „Viertens …“ ist der ERSTE Punkt dieser Untersuchung (Zählung lief
+                            # in einer anderen Untersuchung) – bleibt vorn statt hinter die Folgesätze zu rutschen
             werte.remove(satz)
             werte.insert(min(max(n, 1), len(werte) + 1) - 1, satz)
             for k, w in zip(erg, werte):

@@ -113,6 +113,14 @@ def bloecke(loesung):
             continue
         if _ZAHLZEILE.match(s) or _EMPF.match(s):
             continue
+        vor = out[-1][1][-1] if out[-1][1] else ""
+        if vor and not vor.rstrip().endswith((".", "!", "?", ":", ";")) and not re.match(r"^\(?\d{1,2}[.)]\s", s) \
+                and (re.match(r"^[a-zäöüß0-9]", s) or vor.count("(") > vor.count(")")):
+            # n9 (Gutachter g5 kp RH9/RH11): Zeilenumbruch MITTEN im Satz („… Leberpforte bis⏎27 mm x 20 mm …“,
+            # „(Voruntersuchung⏎19 mm)“) ist kein neuer Punkt – der Arzt diktiert den Satz am Stück (vorher
+            # „bis. Zweitens 27 mm …“ → zerrissener Satz und Fragment als eigener Ergebnispunkt)
+            out[-1][1][-1] = vor.rstrip() + " " + s
+            continue
         out[-1][1].append(s)
     res = []
     for t, roh in out:
