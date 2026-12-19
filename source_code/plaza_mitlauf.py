@@ -61,6 +61,10 @@ BODYPART = {
 }
 _SEITE_RE = (("re", re.compile(r"\b(rechts?|re\.?|r|right|dx|dext)\b", re.I)),
              ("li", re.compile(r"\b(links?|li\.?|l|left|sin)\b", re.I)))
+# kaiscribe-geruest-n3: Leistungen, die die Plaza-Abfrage (nur CR/DX) nie sieht – Sono, Mammo, DEXA, MR, CT. Ohne diesen
+# Filter zählten z. B. „Mammasonographie beidseits“ oder Sono neben Röntgen als CAS-Region (falsches nur_cas).
+_NICHT_CRDX_RE = re.compile(r"sonogra|ultraschall|mammogra|osteodensit|dexa|magnetreson|kernspin|computertomo|"
+                            r"(?<![a-zäöüß])(?:us|mrt?|ct)(?![a-zäöüß])", re.I)
 _BDS_RE = re.compile(r"\b(beidseits|bds\.?|beide|bilateral|bilat)\b", re.I)
 
 
@@ -120,6 +124,8 @@ def cas_regionen(leistungen) -> list[str]:
     aus = []
     for l in leistungen or []:
         if not isinstance(l, dict) or l.get("ohne_vorlage"):
+            continue
+        if _NICHT_CRDX_RE.search(str(l.get("text") or "")):
             continue
         reg = region_aus_text(f"{l.get('text') or ''} {l.get('kurz') or ''}")
         if not reg:
@@ -215,6 +221,8 @@ def zeile(ereignis: str, nr: str, leistungen, daten: dict | None, diktat: str | 
           alter_s=None, rechner="", kuerzel="", jetzt=None) -> dict:
     """Eine Protokollzeile (ohne Patientendaten, ohne Diktattext: nur Regionen)."""
     t = jetzt or _dt.datetime.now()
+    if diktat is not None and not str(diktat).strip():
+        diktat = None    # kaiscribe-geruest-n3: leerer Text = kein Diktat bekannt (sonst „nicht diktiert“ für alles)
     serien = serien_fuer(daten or {}, nr, leistungen)
     plaza = []
     for s in serien:

@@ -6,6 +6,8 @@
  D  Hintergrund: kehrt sofort zurück, Datei fehlt → keine Liste, kein Fehler; Zeile ohne Diktattext
  E  Abend-Auswertung je Gerät
  F  EXE: Hook an Leistungen + EOL, Schalter PLAZA_MITLAUF, Bau-Liste
+ G  Woche 14.–18.12. (geruest-n3): Sono/Mammo/DEXA/MR/CT keine CAS-Region, leeres Diktat ≠ „nicht diktiert“, EOL nimmt
+    im Nur-Befund den STT-Rohtext
 Aufruf: python3 tests/offline/test_plaza_mitlauf.py"""
 import json, pathlib, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -93,6 +95,21 @@ a = P.auswertung([z2, z, {"nr": "9", "ereignis": "offen", "serien": 0, "geraete"
 check("E1 je Gerät, letzte Zeile je Nr (befund)", a["MULTIX"]["auftraege"] == 1 and a["MULTIX"]["stimmt"] == 1 and
       a["MULTIX"]["nicht_diktiert"] == 1, a)
 check("E2 ohne Plaza eigene Gruppe", a["ohne_plaza"]["auftraege"] == 1, a)
+
+# G (kaiscribe-geruest-n3, Zuordnungsfehler aus der Mitlauf-Woche)
+L_MAM = {"kurz": "mam4", "text": "Mammographie beidseits", "seite": "B"}
+L_MSO = {"kurz": "usmo", "text": "Mammasonographie beidseits"}
+L_USN = {"kurz": "usnerv", "text": "Sonografie Nerv allgemein"}
+L_HUE = {"kurz": "hür", "text": "Hüftgelenk in 2 Ebenen", "seite": "re"}
+check("G1 Mammo/Sono keine CAS-Region", P.cas_regionen([L_MAM, L_MSO, L_USN]) == [], P.cas_regionen([L_MAM, L_MSO, L_USN]))
+check("G2 Röntgen neben Sono bleibt", P.cas_regionen([L_USN, L_HUE]) == ["huefte re"], P.cas_regionen([L_USN, L_HUE]))
+dh = {"format": P.FORMAT, "stand": "2026-12-18 12:00:00", "auftraege": {"7000001": [{"teil": "HIP", "text": "T Hüfte a.p. R", "zeit": "114427"}]}}
+zl = P.zeile("befund", "700000", [L_HUE], dh, "")
+check("G3 leeres Diktat → kein Diktat-Abgleich", "diktat" not in zl and "nicht_diktiert" not in zl and zl["stimmt"], zl)
+zd = P.zeile("befund", "700000", [L_HUE], dh, "Hüfte rechts: Coxarthrose Grad 1.")
+check("G4 Diktat mit Region → diktiert", zd.get("nicht_diktiert") == [] and zd.get("diktat") == ["huefte"], zd)
+src_g = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
+check("G5 EOL: Nur-Befund nimmt STT-Rohtext", '"_cas_nachvollzug", None) or {}).get("stt_roh")' in src_g)
 
 # F
 src = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")

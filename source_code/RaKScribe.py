@@ -7826,7 +7826,9 @@ class RaKScribeApp(ctk.CTk):
         log(f"[CAS] EOL: Befund ({len(text)} Zeichen) an CAS-Diktat {a.nr} übergeben"
             + (f", Aufnahme {len(pcm) / 2 / self.samplerate:.1f} s" if pcm else ", ohne Aufnahme"))
         try:
-            self._plaza_mitlauf("befund", self.transcript_text.get("1.0", "end-1c") or self.final_transcript or "")
+            # kaiscribe-geruest-n3: Nur-Befund lässt das linke Feld leer → STT-Rohtext aus dem Nachvollzug nehmen
+            self._plaza_mitlauf("befund", self.transcript_text.get("1.0", "end-1c") or self.final_transcript
+                                or (getattr(self, "_cas_nachvollzug", None) or {}).get("stt_roh") or "")
         except Exception:
             log_exception("[PLAZA] Mitlauf Befund")
         self.copy_formatted_report()
