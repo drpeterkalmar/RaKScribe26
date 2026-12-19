@@ -1398,6 +1398,22 @@ _NB_ZUORDNEN = True   # Schalter für Tests (kaiscribe-diagnose-beschreibung-n3)
 _NB_INHALT_TITEL = [(re.compile(r"beinachse|\bhka\b|\bmad\b|mikulicz|genu (?:varum|valgum)|beinlängen|beinlaengen", re.I),
                      re.compile(r"ganzbein|beinachse|beinlänge", re.I))]
 _NB_ORGAN = True      # Organ-Normalsatz ersetzen (Nur-Befund, kaiscribe-diagnose-beschreibung-n3)
+_NB_WEITER = True     # n7: Blockgrenzen ohne gesprochenen Titel (Schalter für Tests)
+_NB_ORDINAL = re.compile(r"^(?:zweitens|drittens|viertens|fünftens|sechstens|siebtens|achtens|neuntens|zehntens)\b", re.I)
+_NB_SCHLUSS = re.compile(r"^(?:(?:ansonsten|im übrigen|sonst)\s+)?(?:(?:unauffällig|regelrecht|altersentsprechend)\w*\s+befund"
+                         r"|keine\s+(?:weiteren\s+)?auffälligkeiten)\.?$", re.I)
+_NB_SONO_BEFUND = re.compile(r"bursitis|synovitis|tendovaginitis|gelenk(?:s)?erguss|\btophi|echoarm|echoreich|echofrei|"
+                             r"[hy]p[oe]r?echogen|anechogen|hypervaskulari|dopplersignal|rezessus|recessus", re.I)
+_NB_VERNEINT = re.compile(r"^(?:kein\w*|ohne|nicht)\b|\bkein\w*\s+(?:anhalt\w*|hinweis\w*|nachweis\w*)\s*[.!]?$", re.I)
+
+
+def _nb_weiter_satz(s):
+    """n7: Satz, der nach „Unauffälliger Befund.“ die nächste Untersuchung beginnt – ein Befund, keine Verneinung/Normal."""
+    return not _NB_VERNEINT.search(s) and not _nur_normal(s) and not _NB_NORMAL_SATZ.match(s.strip()) \
+        and not _nb_bestaetigung(s) and not _NB_SCHLUSS.match(s.strip())
+
+
+_SONO_TITEL = re.compile(r"sonogra|ultraschall|duplex", re.I)
 
 # kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Widerspruch Normaltext ↔ Diagnose“): Sono-/Organ-Vorlagen haben
 # je Organ einen Normalsatz („Die Leber von normaler Form, Größe und Struktur.“). Ein diktierter Befund zu diesem Organ
@@ -1767,11 +1783,31 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
     if alle_punkte and b.text.strip():
         _erg_schon_befund(teile, templates, ibl_saetze)
+    weiter = None                               # n7: Abschnitt, den „Unauffälliger Befund.“ abgeschlossen hat
+    benutzt = set()                             # n7: Abschnitte mit diktiertem Satz
     for a_s, e_s in br.saetze_mit_lage(b.text, ordinal=alle_punkte):
         s = " ".join(b.text[a_s:e_s].split())
         if not s:
             continue
+        if alle_punkte and _NB_WEITER and weiter is not None and len(teile) > 1 and not _NB_ORDINAL.match(s) \
+                and _nb_weiter_satz(s):
+            # nur ein Befund (Pathologie) springt weiter – „Sonst unauffälliger Befund. Für … Stenosierung kein
+            # Anhaltspunkt.“ gehört noch zur selben Untersuchung (RH49)
+            # n7 (Gutachter g2 RH127/RH114/RH132): Diktat über mehrere Untersuchungen ohne Regionswort – „(Ansonsten)
+            # unauffälliger Befund.“ schließt die Untersuchung ab; der nächste Satz ohne Region/„Zweitens“ gehört zur
+            # nächsten noch nicht diktierten Untersuchung (vorher blieb alles in der ersten)
+            frei = [j for j in range(len(teile)) if j not in benutzt]
+            nxt = next((j for j in frei if j > weiter), frei[0] if frei else None)
+            if nxt is not None:
+                aktuell = nxt
         i, hat_kopf = _ziel_abschnitt(s, teile, aktuell, genau=alle_punkte)
+        if alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER:
+            # n7 (Gutachter g2 RH90/RH66): rein sonographische Befunde (Bursitis, Gelenkerguss, Tophi, echoarm …) ohne
+            # Regionswort gehören bei Röntgen + EINER Sonographie in die Sonographie
+            if _NB_SONO_BEFUND.search(s) and (i is None or not _SONO_TITEL.search(teile[i]["titel"])):
+                k = [j for j, tt in enumerate(teile) if _SONO_TITEL.search(tt["titel"])]
+                if len(k) == 1:
+                    i = k[0]
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN:
             for rx_s, rx_t in _NB_INHALT_TITEL:   # „Regelrechte Beinachse (HKA …)“ → Ganzbein-Abschnitt
                 if rx_s.search(s):
@@ -1794,6 +1830,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 hinweise.append(f"„{s[:50]}“ – Abschnitt noch nicht klar (ordnet die KI am Ende zu)")
             continue
         aktuell = i
+        benutzt.add(i)
+        if alle_punkte and _NB_SCHLUSS.match(_NB_ORDINAL.sub("", _ohne_kopf(s)).strip(" ,")):
+            weiter = i
+        elif hat_kopf or _nb_weiter_satz(s):
+            weiter = None
         rumpf = _ohne_kopf(s)
         if alle_punkte and hat_kopf and rumpf == s.strip():    # RH43: Regionswort steuert nur die Zuordnung
             rumpf = regionswort_weg(rumpf, teile[i]["titel"])
@@ -1831,8 +1872,9 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             if ord_n:
                 rumpf = rest.strip()[:1].upper() + rest.strip()[1:]
                 # n5 (RH123): „Zweitens im Übrigen unauffälliger Befund.“ bestätigt nur – kein Satz im Befund
-                if _NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf):
-                    teile[i]["bestaetigt"] = True
+                if _NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf) \
+                        or (_NB_WEITER and _NB_SCHLUSS.match(rumpf.strip())):   # n7 (RH114): „Zweitens sonst keine
+                    teile[i]["bestaetigt"] = True                                  # Auffälligkeiten.“
                     continue
         if alle_punkte and not relevant(rumpf):
             # n5 (RH56): wörtlich nachdiktierter Normalsatz, der schon im Abschnitt steht → nur bestätigt, nicht doppelt

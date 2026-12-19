@@ -9031,6 +9031,142 @@
     }
    ],
    "soll": "## Hochauflösende Nervensonographie\n\n## Befund\nRuptur der Gluteus medius- und Gluteus minimus-Sehne rechts. Konsekutive fettige Atrophie der Muskelbäuche. Geringe Muskelatrophie des anterioren Oberschenkelkompartments links.\n\n## Ergebnis\n1. Ruptur der Gluteus medius- und Gluteus minimus-Sehne rechts. Konsekutive fettige Atrophie der Muskelbäuche.\n2. Geringe Muskelatrophie des anterioren Oberschenkelkompartments links."
+  },
+  {
+   "id": "NB-N7-SCHLUSS-NAECHSTE-UNTERSUCHUNG",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n7 (Stufe 5, Gutachter g2 19.12.2026), Soll von Hand geprüft – RH127: Diktat über mehrere Untersuchungen ohne Titel – „(Ansonsten) unauffälliger Befund.“ schließt die Untersuchung ab, der nächste Befund gehört zur nächsten",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "Brustwirbelsäule",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws",
+     "text": "Lendenwirbelsäule",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringe linkskonvexe Skoliose. Ansonsten unauffälliger Befund."
+    },
+    {
+     "art": "diktat",
+     "text": "Osteochondrose L4/L5."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.\n\n\n## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nGeringe linkskonvexe Skoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nGeringe linkskonvexe Skoliose.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Osteochondrose L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nOsteochondrose L4/L5."
+  },
+  {
+   "id": "NB-N7-SCHLUSS-VERNEINUNG-BLEIBT",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n7 (Stufe 5, Gutachter g2 19.12.2026), Soll von Hand geprüft – RH49: „Sonst unauffälliger Befund. Für … Stenosierung kein Anhaltspunkt.“ bleibt in derselben Untersuchung; „Zweitens …“ springt nie weiter",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "fdcar",
+     "text": "Farbduplex Sono Carotis",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "bws",
+     "text": "Brustwirbelsäule",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Plaquebildung im Bulbus caroticus rechts. Sonst unauffälliger Befund. Für hämodynamisch wirksame Stenosierung kein Anhaltspunkt."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens geringe Plaquebildung im Abgang der Arteria carotis interna links."
+    }
+   ],
+   "soll": "## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nGeringe Plaquebildung im Bulbus caroticus rechts. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar. Der Intima-Media-Komplex mit < 0,9 mm im Normbereich gelegen. Für hämodynamisch wirksame Stenosierung kein Anhaltspunkt. Geringe Plaquebildung im Abgang der Arteria carotis interna links.\n\n## Ergebnis\n1. Geringe Plaquebildung im Bulbus caroticus rechts.\n2. Geringe Plaquebildung im Abgang der Arteria carotis interna links.\n\n\n## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nRegelrechte Darstellung der BWS."
+  },
+  {
+   "id": "NB-N7-SONO-BEFUND-IN-SONO",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n7 (Stufe 5, Gutachter g2 19.12.2026), Soll von Hand geprüft – RH90: rein sonographischer Befund (Bursitis, Gelenkerguss) ohne Region gehört bei Röntgen + einer Sonographie in die Sonographie",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usbewapp",
+     "text": "Sono Bewegungsapparat",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Deutliche Bursitis iliopectinea. Hüftgelenkserguss links."
+    }
+   ],
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Sonographie\n\n## Befund\nDeutliche Bursitis iliopectinea. Organ- und Gewebegrenzen glatt abgrenzbar.\nEchotextur: Parenchym homogen, echonormal und altersentsprechend. Keine umschriebenen Herdbefunde, Zysten oder soliden Raumforderungen.\nUmgebung: Ansonsten unauffällige Darstellung der umgebenden Gewebestrukturen, Gefäße und Muskelgruppen. Hüftgelenkserguss links.\n\n## Ergebnis\n1. Deutliche Bursitis iliopectinea.\n2. Hüftgelenkserguss links."
   }
  ]
 }
