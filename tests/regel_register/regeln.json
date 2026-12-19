@@ -4283,6 +4283,18 @@
      "Leistung ohne Vorlage (z. B. 24/30)"
     ]
    }
+  },
+  {
+   "id": "rh8-segment-schreibweise",
+   "titel": "STEHENDE REGEL (Georg 19.12.2026 19:43, Übung RH8 LWS): „Wenn wir Segmente benennen, musst du es immer so schreiben: L4/L5 etc.“ – Bewegungssegmente immer „L4/L5“, „L5/S1“, „C5/C6“, „Th12/L1“; gesprochen „L4 L5“, „L4 auf/zu/versus/gegenüber L5“, „L4-L5“ → „L4/L5“ (auch Listhesen). Einzelwirbel („Deckplattenimpression L1“) und Bereiche („L1 bis L5“) bleiben. rg + kp, Befund + Ergebnis, EXE + Übung.",
+   "quelle": "Georg Riegler 19.12.2026 19:43 (Nachtrag 11b, Übung RH8) – kaiscribe-rh76-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "Nachtrag 11 (Georg 19.12. RH8, STEHENDE REGEL)"
+    ]
+   }
   }
  ],
  "verworfen": [

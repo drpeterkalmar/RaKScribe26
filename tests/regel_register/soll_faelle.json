@@ -12032,6 +12032,34 @@
     "nb-diktat-ohne-vorlage-bleibt"
    ],
    "soll": "## Befund\nOs naviculare rechts unauffällig."
+  },
+  {
+   "id": "RH8-SEGMENT-SCHREIBWEISE",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ventrale Spondylophyten L3 auf L4 und L4 L5."
+    }
+   ],
+   "regeln": [
+    "rh8-segment-schreibweise"
+   ],
+   "herkunft": "Georg Riegler 19.12.2026 19:43 (Übung RH8 LWS, Nachtrag 11b) – kaiscribe-rh76-n1, Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Ventrale Spondylophyten L3/L4 und L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nVentrale Spondylophyten L3/L4 und L4/L5."
   }
  ]
 }
