@@ -12107,7 +12107,9 @@
      "text": "Kniegelenk, zentrale Lage der Patella, etwas aufgeklappter medialer patellofemoraler Gelenkspalt, der Patellatilt-Winkel beträgt 13°, beginnende Lateralisation der Patella, geringe Arthrosezeichen patellofemoral, sowie am medialen femorotibialen Gelenkkompartiment. Sprunggelenk, erweiterte Malleolengabel mit 13 mm, verdächtig auf das Vorliegen einer Syndesmosen-Teilruptur, geringe arthrotische Gelenksveränderungen des oberen Sprunggelenks, kleine Ossifikation mit 3 mm am Malleolus medialis."
     }
    ],
-   "soll": "## Kniegelenk beidseits in 2 Ebenen mit Patella axial\n\n## Befund\nPatellofemoral geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Zentrale Lage der Patella.\n2. Etwas aufgeklappter medialer patellofemoraler Gelenkspalt.\n3. Der Patellatilt-Winkel beträgt 13°.\n4. Beginnende Lateralisation der Patella.\n5. Geringe Arthrosezeichen patellofemoral, sowie am medialen femorotibialen Gelenkkompartiment (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n## Sprunggelenk beidseits in 2 Ebenen\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Medial geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Erweiterte Malleolengabel mit 13 mm, verdächtig auf das Vorliegen einer Syndesmosen-Teilruptur.\n2. Geringe arthrotische Gelenksveränderungen des oberen Sprunggelenks (Arthrose Grad 2 nach Kellgren & Lawrence).\n3. Kleine Ossifikation mit 3 mm am Malleolus medialis."
+   "soll": "## Kniegelenk beidseits in 2 Ebenen mit Patella axial\n\n## Befund\nPatellofemoral geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Zentrale Lage der Patella.\n2. Etwas aufgeklappter medialer patellofemoraler Gelenkspalt.\n3. Der Patellatilt-Winkel beträgt 13°.\n4. Beginnende Lateralisation der Patella.\n5. Geringe Arthrosezeichen patellofemoral, sowie am medialen femorotibialen Gelenkkompartiment (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n## Sprunggelenk beidseits in 2 Ebenen\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Medial geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Erweiterte Malleolengabel mit 13 mm, verdächtig auf das Vorliegen einer Syndesmosen-Teilruptur.\n2. Geringe arthrotische Gelenksveränderungen des oberen Sprunggelenks (Arthrose Grad 2 nach Kellgren & Lawrence).\n3. Kleine Ossifikation mit 3 mm am Malleolus medialis.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH78-NEBENBEFUND-EIGENER-PUNKT-KP",
@@ -12136,7 +12138,9 @@
      "text": "geringgradige Coxarthrose kleines 2 mm messendes Os acetabuli als anatomische Variante geringe Fibroostosen am Trochanter major"
     }
    ],
-   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Kleines 2 mm messendes Os acetabuli als anatomische Variante.\n3. Geringe Fibroostosen am Trochanter major."
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Kleines 2 mm messendes Os acetabuli als anatomische Variante.\n3. Geringe Fibroostosen am Trochanter major.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH76-SEITE-ARTHROSE-ULNA-KP",
@@ -12171,7 +12175,9 @@
    "soll_hinweise": [
     "Seite „links“ weicht vom Titel ab"
    ],
-   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Am Radiokarpalgelenk geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Erweiterung des skapholunären Gelenkspaltes auf bis zu 5 mm wie bei Rissbildung des skapholunären Ligaments. Ulna-Minus-Variante mit -5 mm. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\n1. Geringgradige radiokarpale Arthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Erweiterung des skapholunären Gelenkspaltes auf bis zu 5 mm wie bei Rissbildung des skapholunären Ligaments.\n3. Ulna-Minus-Variante mit -5 mm."
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Am Radiokarpalgelenk geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Erweiterung des skapholunären Gelenkspaltes auf bis zu 5 mm wie bei Rissbildung des skapholunären Ligaments. Ulna-Minus-Variante mit -5 mm. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\n1. Geringgradige radiokarpale Arthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Erweiterung des skapholunären Gelenkspaltes auf bis zu 5 mm wie bei Rissbildung des skapholunären Ligaments.\n3. Ulna-Minus-Variante mit -5 mm.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH76-ULNA-HANDGELENK-KP",
@@ -12201,7 +12207,9 @@
      "text": "Geringe Radiokarpalarthrose und Ulna Plus Variante mit 3 mm."
     }
    ],
-   "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Ulna-Plus-Variante mit 3 mm. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. Geringe Radiokarpalarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Ulna-Plus-Variante mit 3 mm."
+   "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Ulna-Plus-Variante mit 3 mm. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. Geringe Radiokarpalarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Ulna-Plus-Variante mit 3 mm.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH83-UNTERSCHENKELDRITTEL-KP",
@@ -12230,7 +12238,9 @@
      "text": "Kurzstreckige Thrombose mit fehlender Komprimierbarkeit der Vena fibularis am mittleren Unterschenkel Drittel mit einer Ausdehnung von 10 cm."
     }
    ],
-   "soll": "## Farbcodierte Duplexsonographie der Beinvenen\n\n## Befund\nKurzstreckige Thrombose mit fehlender Komprimierbarkeit der Vena fibularis am mittleren Unterschenkeldrittel mit einer Ausdehnung von 10 cm. Ansonsten die V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B.\n\n## Ergebnis\nKurzstreckige Thrombose mit fehlender Komprimierbarkeit der Vena fibularis am mittleren Unterschenkeldrittel mit einer Ausdehnung von 10 cm."
+   "soll": "## Farbcodierte Duplexsonographie der Beinvenen\n\n## Befund\nKurzstreckige Thrombose mit fehlender Komprimierbarkeit der Vena fibularis am mittleren Unterschenkeldrittel mit einer Ausdehnung von 10 cm. Ansonsten die V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B.\n\n## Ergebnis\nKurzstreckige Thrombose mit fehlender Komprimierbarkeit der Vena fibularis am mittleren Unterschenkeldrittel mit einer Ausdehnung von 10 cm.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH8-SEGMENT-SCHREIBWEISE-KP",
@@ -12259,7 +12269,9 @@
     "kp-mitverbessern-1912"
    ],
    "herkunft": "Peter 19.12.2026 19:53 „Bitte Kompaktmodus mitverbessern.“ – kp-Gegenstück zu RH8-SEGMENT-SCHREIBWEISE (Kompakt-Vorschlag beim Öffnen + Diktat über die gemeinsame Kette; Soll = rg-Soll, von Hand geprüft, nur EINE Leerzeile zwischen den Untersuchungen wie Kompakt) – kaiscribe-uebung-korrekturen-1912-n1",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Ventrale Spondylophyten L3/L4 und L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nVentrale Spondylophyten L3/L4 und L4/L5."
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Ventrale Spondylophyten L3/L4 und L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nVentrale Spondylophyten L3/L4 und L4/L5.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "NB-GEORG1812-TVT-ANSONSTEN-KP",
@@ -12288,7 +12300,9 @@
      "text": "TVT der Vena poplitea rechts."
     }
    ],
-   "soll": "## Farbcodierte Duplexsonographie der Beinvenen rechts\n\n## Befund\nTVT der Vena poplitea rechts. Ansonsten die V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B.\n\n## Ergebnis\nTVT der Vena poplitea rechts."
+   "soll": "## Farbcodierte Duplexsonographie der Beinvenen rechts\n\n## Befund\nTVT der Vena poplitea rechts. Ansonsten die V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B.\n\n## Ergebnis\nTVT der Vena poplitea rechts.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "NB-GEORG1812-VEREINBAR-WIE-DIKTIERT-KP",
@@ -12317,7 +12331,9 @@
      "text": "Verkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea."
     }
    ],
-   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Verkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea.\nAnsonsten normale Weichteile.\n\n## Ergebnis\nVerkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea."
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Verkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea.\nAnsonsten normale Weichteile.\n\n## Ergebnis\nVerkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "FK-LWS-DIKTAT-FUNKTION-KP",
@@ -12350,7 +12366,9 @@
    "nicht_hinweise": [
     "nicht eindeutig"
    ],
-   "soll_ziel": null
+   "soll_ziel": null,
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH133-KP-MIT-AUFZAEHLUNG",
@@ -12379,7 +12397,9 @@
      "text": "Coxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang."
     }
    ],
-   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Coxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang. Unauffällige Weichteile.\n\n## Ergebnis\nCoxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang."
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Coxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang. Unauffällige Weichteile.\n\n## Ergebnis\nCoxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH133-RG-MIT-AUFZAEHLUNG",
@@ -12436,7 +12456,9 @@
      "text": "Ausgeprägte Coxarthrose mit partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung. Geringe trochantäre Fibroostosen."
     }
    ],
-   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Geringe trochantäre Fibroostosen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Ausgeprägte Coxarthrose rechts mit partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung (Arthrose Grad 4 nach Kellgren & Lawrence).\n2. Geringe trochantäre Fibroostosen."
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Geringe trochantäre Fibroostosen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Ausgeprägte Coxarthrose rechts mit partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung (Arthrose Grad 4 nach Kellgren & Lawrence).\n2. Geringe trochantäre Fibroostosen.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH71-RG-MIT-AUFZAEHLUNG",
@@ -12496,7 +12518,9 @@
    "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Am STT-Gelenk mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Mäßige STT-Arthrose, beginnende Rhizarthrose. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. Mäßige STT-Arthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Beginnende Rhizarthrose.",
    "nicht_hinweise": [
     "widersprechen sich im Grad"
-   ]
+   ],
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH109-KP-VERGLEICH-BLEIBT",
@@ -12525,7 +12549,9 @@
      "text": "Fibroostose des Trochanter major sowie des mitabgebildeten Tuber ischiadicum, geringer des Trochanter minor. Gefäßverkalkungen."
     }
    ],
-   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Fibroostose des Trochanter major sowie des mitabgebildeten Tuber ischiadicum, geringer des Trochanter minor. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Gefäßverkalkungen. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Fibroostose des Trochanter major sowie des mitabgebildeten Tuber ischiadicum, geringer des Trochanter minor.\n2. Gefäßverkalkungen."
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Fibroostose des Trochanter major sowie des mitabgebildeten Tuber ischiadicum, geringer des Trochanter minor. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Gefäßverkalkungen. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Fibroostose des Trochanter major sowie des mitabgebildeten Tuber ischiadicum, geringer des Trochanter minor.\n2. Gefäßverkalkungen.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH115-RG-MESSWERT-BLEIBT",
@@ -12592,7 +12618,9 @@
     "kp-mitverbessern-1912"
    ],
    "herkunft": "Übung kp RH91 14.12.2026 + Georg RH8 19.12. (Nachtrag 11a „Anterolisthese“) – kaiscribe-uebung-korrekturen-1912-n1: Retro-/Anterolisthese und Nearthrosis interspinosa sind Diagnosen → eigener Ergebnispunkt (vorher fielen sie neben einer anderen Diagnose aus dem Ergebnis), Segment „L2/L3“. Soll von Hand geprüft.",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nLinkskonvexe Lumbalskoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Nearthrosis interspinosa L3 – S1. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Degenerative Retrolisthese L2/L3 um 3 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Linkskonvexe Lumbalskoliose.\n2. Degenerative Retrolisthese L2/L3 um 3 mm.\n3. Nearthrosis interspinosa L3 – S1."
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nLinkskonvexe Lumbalskoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Nearthrosis interspinosa L3 – S1. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Degenerative Retrolisthese L2/L3 um 3 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Linkskonvexe Lumbalskoliose.\n2. Degenerative Retrolisthese L2/L3 um 3 mm.\n3. Nearthrosis interspinosa L3 – S1.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "RH8-RG-LISTHESE-ERGEBNIS",
@@ -12709,7 +12737,9 @@
      "text": "Pankreaslipomatose. Größenkonstantes Leberhämangiom. Zustand nach Cholezystektomie."
     }
    ],
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nGrößenkonstantes Leberhämangiom. Zustand nach Cholezystektomie. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Pankreaslipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Größenkonstantes Leberhämangiom.\n2. Pankreaslipomatose.\n3. Zustand nach Cholezystektomie."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGrößenkonstantes Leberhämangiom. Zustand nach Cholezystektomie. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Pankreaslipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Größenkonstantes Leberhämangiom.\n2. Pankreaslipomatose.\n3. Zustand nach Cholezystektomie.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "NS-RH2-STEATOSE-KONKREMENT-NIERENZYSTE",
@@ -12769,7 +12799,9 @@
      "text": "Geringgradige Steatosis hepatis. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
     }
    ],
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradige Steatosis hepatis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradige Steatosis hepatis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "NS-THORAX-HERZ",
@@ -12827,7 +12859,9 @@
      "text": "Mäßige Aortenelongation."
     }
    ],
-   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Mäßige Aortenelongation. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMäßige Aortenelongation."
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Mäßige Aortenelongation. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMäßige Aortenelongation.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "NS-HWS-FUNKTION-BEWEGUNG",
@@ -12885,7 +12919,9 @@
      "text": "Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\n## Ergebnis\nOsteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion."
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\n## Ergebnis\nOsteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "NS-DEFILEE-FIBROOSTOSE-DATEN",
@@ -12943,7 +12979,9 @@
      "text": "Fibroostose am Patellaoberpol."
     }
    ],
-   "soll": "## Defileeaufnahmen der Patella in 30°, 60° und 90° rechts\n\n## Befund\nKnochenstruktur und Mineralgehalt sind regelrecht. Fibroostose am Patellaoberpol. Keine intra- oder periartikulären Verkalkungen.\n\n## Ergebnis\nFibroostose am Patellaoberpol."
+   "soll": "## Defileeaufnahmen der Patella in 30°, 60° und 90° rechts\n\n## Befund\nKnochenstruktur und Mineralgehalt sind regelrecht. Fibroostose am Patellaoberpol. Keine intra- oder periartikulären Verkalkungen.\n\n## Ergebnis\nFibroostose am Patellaoberpol.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   }
  ]
 }
