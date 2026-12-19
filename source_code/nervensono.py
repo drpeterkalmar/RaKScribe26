@@ -311,6 +311,7 @@ class Abschnitt:
     art_name: str = ""             # Intervention: „Intervention“ | „Cortison-Injektion“ | „Hydrodissektion“
     ie_cas: str = ""               # Botox: IE laut CAS-Kürzel (usbot50 → 50)
     vorab: List[str] = field(default_factory=list)   # Befund vor dem Eingriff (nur Botox/Intervention gebucht)
+    unauff_satz: str = ""          # n5 (RH105): „Unauffälliger Befund am N. X sowie … N. Y“ – Ergebnis wörtlich
 
     @property
     def schluessel(self):
@@ -430,6 +431,7 @@ def planen(diktat, cas=None, geruest_teile=()):
             s = s[mo.end():].strip()
             s = s[:1].upper() + s[1:]
             p.nummeriert = True
+        s_orig = s
         mu = _UNAUF_KOPF.match(s)
         if mu is not None and _kopf_nerv(s[mu.end():]) is not None:
             s = s[mu.end():].rstrip(" .") + " unauffällig."
@@ -544,6 +546,9 @@ def planen(diktat, cas=None, geruest_teile=()):
             if _ist_unauffaellig(rest) or (re.match(r"(?:sowie|und)\b", rest, re.I) and re.search(
                     r"un[\s-]?auffällig\W*$", rest, re.I) and not patho(rest)):
                 a.unauffaellig = True
+                if re.match(r"(?:sowie|und)\b", rest, re.I) and re.search(r"\b(?:nerv\w*|n\.|rami|ramus|plexus)(?!\w)",
+                                                                         rest, re.I):
+                    a.unauff_satz = s_orig.strip()   # n5 (RH105): zweiter Nerv/Ast bleibt im Ergebnis (wörtlich)
                 continue
             if _KOPFZEILE.match(s) and not patho(s) and not _UNAUF.search(rest):
                 continue                         # Untersuchungs-Kopf (kein Befund) – kein Satz, kein Ergebnispunkt
@@ -1027,6 +1032,8 @@ def _ergebnis_fertig(intern_teil, a, rest_unauffaellig, hinweise, templates, ein
         return intern_teil
     if a.unauffaellig or rest_unauffaellig:
         satz = UNAUFFAELLIG.format(name=_name_ergebnis(a), seite=(" " + a.seite) if a.seite else "")
+        if a.unauffaellig and a.unauff_satz:
+            satz = a.unauff_satz if a.unauff_satz.endswith(".") else a.unauff_satz + "."
         return intern_teil.replace(_SENTINEL, satz)
     hinweise.append(ERGEBNIS_FEHLT.format(titel=titel(a, templates)))
     out = re.sub(r"\n*## Ergebnis\n" + re.escape(_SENTINEL) + r"[^\n]*", "", intern_teil)

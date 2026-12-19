@@ -1022,6 +1022,11 @@ def _abschnitte(intern):
 def _ziel_abschnitt(satz, teile, aktuell, genau=False):
     """Satz → (Index des Abschnitts, Satzkopf nennt die Region): Region im Satzkopf („Schulter: …“), sonst Befund-Begriff
     (Coxarthrose → Hüfte), sonst der zuletzt genannte Abschnitt, sonst der einzige. Index None = nicht zuzuordnen."""
+    if genau and _nur_region(satz):   # n5 (RH49): ganzer gesprochener Titel („Farbcodierte Duplexsonographie der
+        reg = cv.regionen(satz)        # Halsgefäße, Kontrolle.“) – Region steht nicht in den ersten Wörtern
+        k = [i for i, t in enumerate(teile) if cv.regionen(t["titel"]) & reg]
+        if len(k) == 1:
+            return k[0], True
     kopf_text = satz.split(":", 1)[0] if ":" in satz[:60] else cv.kopf(satz)
     kopf_reg = cv.regionen(kopf_text)
     for quelle in (kopf_reg, cv.inhalt_regionen(satz)[0]):
@@ -1182,7 +1187,7 @@ _NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|ch
                         r"splenomegal|hepatomegal|steatos|fettleber|hamartom|ossifikation|divertik|hernie|reflux|"
                         r"insuffizien|vergrößert|vergroessert|überdachung|hypervaskular|neoangiogen|lymphadenopath|"
                         r"lymphom|polyp|struma|knoten|atrophie|aneurysma|ektas|erosi|tophus|tophi|gicht|axonotmes|"
-                        r"neurotmes|vernarb|narbenbild|fibros|okklusion|verschluss|dilatat|aufgetrieben|hydrops|"
+                        r"neurotmes|vernarb|narbenbild|fibros|okklusion|verschluss|dilatat|aufgetrieben|hydrops|schwiele|"
                         r"cholezystolith|cholecystolith|nephrolith|urolith|harnstau|hydroneph|myom|adenom|hypertroph|"
                         r"hyperplas|varik|varize|perforans|knochendichte\w*\s+auffällig|densitometrie|osteopen|"
                         r"osteopor|regressiv|kinking|coiling|verzögert|aspiration|penetration|retention", re.I)
@@ -1318,7 +1323,10 @@ def _nur_region(satz):
 # kaiscribe-diagnose-beschreibung-n3: „Beckenübersicht stehend.“ / „Ganzbeinaufnahme im Stand.“ wählen nur den Abschnitt
 _NUR_REGION_FUELL = {"stehend", "liegend", "stand", "stehen", "liegen", "belastet", "unbelastet", "übersicht", "axial",
                      "tangential", "p.-a.", "pa", "a.p.", "ap.", "s", "ebenen.", "nativ",
-                     "aszendierende", "aszendierend", "bein", "beine", "beins", "beinen"}   # n5: Phlebo-Titel
+                     "aszendierende", "aszendierend", "bein", "beine", "beins", "beinen",   # n5: Phlebo-Titel
+                     "kontrolle", "verlaufskontrolle", "kurativ", "screening", "pa/seitlich", "p.a./seitlich",   # n5: RH49
+                     "farbcodierte", "farbcodierter", "duplexsonographie", "duplexsonografie", "duplex-sonographie",
+                     "duplex-sonografie", "duplex", "farbduplex", "hochauflösende"}
 
 
 def _nur_normal(satz):

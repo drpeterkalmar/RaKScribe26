@@ -420,6 +420,11 @@ def main():
             fehler.append("ki_verworfen")
         r = {"key": key, "art": art(f), "kuerzel": f["kuerzel"], "punkte": punkte,
              "diktat": [e["text"] for e in ev], "text": text, "fehler": fehler, "ki": len(roh), "hinweise": hinw[:6]}
+        if fehler and any("Nerv nicht erkannt" in h for h in hinw) and \
+                all(x.split(":")[0] in ("ergebnis_punkt_fehlt", "ergebnis_nicht_unauffaellig_bei_pathologie") for x in fehler):
+            # n5: Konzept §15 (Georg 17.12.2026, Soll NS-UNBEKANNT): Nerv nicht erkannt → Diktat wörtlich + Prüfzeile, kein
+            # geratenes Ergebnis – kein Regelverstoß, einzeln begründet
+            r["begruendet"], r["fehler_begruendet"], r["fehler"] = "§15 Nerv nicht erkannt – Prüfzeile", fehler, []
         vor = alt.get(key)
         if vor and vor.get("text") == text and vor.get("gutachter"):
             r["gutachter"] = vor["gutachter"]
@@ -455,6 +460,9 @@ def kurz(erg):
     print(f"Fälle {len(erg)} (ohne Ergebnis {len(erg) - len(n) - len(ew) - len(ov)}, Mammo/DEXA eigener Weg {len(ew)}, ohne Vorlage {len(ov)}), fest grün {len(n) - len(rot)}, fest rot {len(rot)}; "
           f"Gutachter {len(g)}: stimmig {len(g) - len(gr)}, nicht stimmig {len(gr)}")
     print("Hauptfehler fest:", ", ".join(f"{k} {v}" for k, v in c.most_common(8)))
+    bg = [r for r in n if r.get("begruendet")]
+    if bg:
+        print(f"begründet (kein Regelverstoß, einzeln): {len(bg)} –", ", ".join(f"{r['key']} ({r['begruendet']})" for r in bg))
     print("Hauptfehler Gutachter:", ", ".join(f"{k} {v}" for k, v in ga.most_common(8)))
     je = collections.Counter(r["art"] for r in n)
     jr = collections.Counter(r["art"] for r in rot)

@@ -1585,6 +1585,7 @@ def _rot_einsetzen(intern, zeilen):
 
 
 # ── §14 Mammo / Mamma-Sono im Nur-Befund-Gerüst (kaiscribe-besprochenes-bauen-n2, Georg 17.12.2026 Bau-Go) ──
+_MAMMO_STARK = re.compile(r"mamma|mammo|brust|bi-?rads|\bacr\b|mamille", re.I)
 _MAMMO_SATZ = re.compile(r"mamma|mammo|brust|bi-?rads|\bacr\b|axill|mamille|sonogra|zyste|mikrokalk|drüsen", re.I)
 
 
@@ -1609,9 +1610,21 @@ def _mammo_stand(intern, D, templates, cas, ibl_saetze, leistungen):
     teile, idx = mammo_teile(intern)
     nur_mammo = len(idx) == len([t for t in teile if t.get("titel")])
     m_saetze, rest, erledigt = [], [], set()
+    modus = None        # n5 (RH49): gesprochener Abschnittstitel wählt Mammo oder die anderen Untersuchungen (klebend)
     for x in D:
         t = x.text if x.text.rstrip().endswith((".", "!", "?")) else x.text.rstrip() + "."
-        if nur_mammo or _MAMMO_SATZ.search(t) or (x.kopf and "mamma" in cv.regionen(x.kopf)):
+        if not nur_mammo and not x.kopf and ng._nur_region(t):
+            if "mamma" in cv.regionen(t):
+                modus = "mammo"
+                erledigt.add(id(x))
+            else:
+                modus = "rest"
+                rest.append(t)
+            continue
+        if modus == "rest" and not _MAMMO_STARK.search(t) and not (x.kopf and "mamma" in cv.regionen(x.kopf)):
+            rest.append(((x.kopf + ": ") if x.kopf else "") + t)
+            continue
+        if nur_mammo or modus == "mammo" or _MAMMO_SATZ.search(t) or (x.kopf and "mamma" in cv.regionen(x.kopf)):
             m_saetze.append((t, bool(x.nur_ergebnis)))
             erledigt.add(id(x))
         else:
