@@ -1200,6 +1200,9 @@ def _nb_zusatz(satz):
     if re.search(r"nicht[\s-]ossifizierend|non[\s-]ossifying|\bNOF\b", satz or "", re.I):
         return True
     for m in _NB_ZUSATZ.finditer(satz or ""):
+        if m.group(0).lower() == "knoten" and re.search(r"lymphknoten", satz or "", re.I) and _nur_normal(satz) \
+                and re.match(r"\s*(?:ansonsten|im übrigen|sonst)\b", satz or "", re.I):
+            continue                            # n8 (RH31): „Ansonsten unauffällige Lymphknotenstationen.“ ist normal
         if not _RELEVANT_NEG.search((satz or "")[:m.start()]):
             return True
     return False
@@ -1345,6 +1348,12 @@ _NB_NEG_THEMA = [
     (re.compile(r"lymphknoten\w*|lymphom|lymphadenopath", re.I),
      re.compile(r"suspekt|vergrößer|vergroesser|progredien|patholog|lymphom|lymphadenopath|malign|metasta", re.I),
      re.compile(r"raumforderung|lymphknoten|lymphadenopath", re.I), False),
+    (re.compile(r"lymphknoten\w*", re.I), re.compile(r"reaktiv|entzündlich|kontroll|typ\s*(?:ii|iii|2|3)\b", re.I),
+     re.compile(r"lymphknoten", re.I), False),
+    (re.compile(r"tendinosis\s+calcarea|kalkdepot|kalzifikation|verkalkung", re.I), None,
+     re.compile(r"kalzifikation|verkalkung|kalkdepot", re.I), False),
+    (re.compile(r"intima\S*\s*(?:-?media\S*\s*)?(?:hyperplas|verdick|verbreiter)|imt\s+(?:erhöht|verbreitert)", re.I), None,
+     re.compile(r"intima-media-komplex[^.]*normbereich", re.I), True),
     (re.compile(r"hämatom|haematom|serom|abszess", re.I), None, re.compile(r"hämatom|haematom|flüssigkeits?(?:ansammlung|verhalt)|"
                                                                            r"flüssige", re.I), False),
     (re.compile(r"raumforderung|tumor|lipom|ganglion|\bzyste", re.I), None, re.compile(r"raumforderung", re.I), False),
@@ -1355,6 +1364,20 @@ _NB_NEG_THEMA = [
 
 def _nb_neg_thema(t, bef, rumpf):
     """→ True, wenn ein verneinender Normalsatz eingeschränkt („Ansonsten …“) oder gestrichen wurde."""
+    if re.match(r"(?:im übrigen|ansonsten|sonst)\s", rumpf or "", re.I) and _nur_normal(rumpf) \
+            and re.search(r"lymphknoten", rumpf, re.I):
+        # n8 (Gutachter g3 RH31): diktiertes „Ansonsten unauffällige Lymphknotenstationen.“ sagt dasselbe wie der
+        # Vorlagen-Satz „(Ansonsten) kein Anhalt für pathologische Lymphknotenschwellungen.“ → der fällt weg
+        weg_ = False
+        for zi in bef:
+            z = t["zeilen"][zi]
+            for a, e in reversed(br.saetze_mit_lage(z, ordinal=True)):
+                x = z[a:e].strip()
+                if x != rumpf.strip() and re.match(r"(?:ansonsten\s+)?kein\w*\b[^.]*lymphknoten", x, re.I):
+                    z = re.sub(r"[ \t]{2,}", " ", z[:a] + z[e:]).strip()
+                    weg_ = True
+            t["zeilen"][zi] = z
+        return weg_
     if re.match(r"(?:kein\w*|ohne|nicht|im übrigen|ansonsten|sonst)\b", rumpf or "", re.I) or _nur_normal(rumpf):
         return False
     geaendert = False
@@ -1370,7 +1393,8 @@ def _nb_neg_thema(t, bef, rumpf):
                 x = z[a:e].strip()
                 mk_ = _MARKE.match(x)
                 rest = x[mk_.end():].strip() if mk_ else x
-                if not re.match(r"(?:ansonsten\s+|im übrigen\s+)?(?:kein\w*|ohne)\b", rest, re.I) or not rx_n.search(rest):
+                if not (re.match(r"(?:ansonsten\s+|im übrigen\s+)?(?:kein\w*|ohne)\b", rest, re.I) or weg) \
+                        or not rx_n.search(rest) or rest == rumpf.strip():
                     continue
                 if weg:
                     neu = ""
@@ -1381,7 +1405,29 @@ def _nb_neg_thema(t, bef, rumpf):
                 z = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
                 geaendert = True
             t["zeilen"][zi] = z
+    for rx_b, rx_satz, neu_satz in _NB_NORMAL_UMSCHREIBEN:
+        m = rx_b.search(rumpf or "")
+        if not m or _RELEVANT_NEG.search(rumpf[:m.start()]):
+            continue
+        for zi in bef:
+            z = t["zeilen"][zi]
+            for a, e in br.saetze_mit_lage(z, ordinal=True):
+                x = z[a:e].strip()
+                if rx_satz.match(x):
+                    t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + rx_satz.sub(neu_satz, x, 1) + z[e:]).strip()
+                    geaendert = True
+                    break
     return geaendert
+
+
+# n8 (Gutachter g3 RH48/RH59 kp, RH61/RH123/RH40 kp): Normalsatz derselben Struktur umschreiben statt stehen lassen
+_NB_NORMAL_UMSCHREIBEN = [
+    (re.compile(r"\bac-?g?\w*-?arthrose|arthrose\s+(?:im|des)\s+ac|akromioklavikular\w*arthrose|ac-gelenks?arthrose", re.I),
+     re.compile(r"^Das AC-Gelenk ist altersentsprechend,\s*keine Luxation\.$"), "Keine Luxation im AC-Gelenk."),
+    (re.compile(r"rundherd|herdbefund|granulom|fibro\w*|emphysem\w*|lungengerüst|infiltrat|narbe|atelektas|dystelektas|"
+                r"pleuraschwiele|verschattung|verdichtung", re.I),
+     re.compile(r"^Die Lungenfelder und (?=Gefäßzeichnung)"), "Die übrigen Lungenfelder und "),
+]
 
 
 def _wid_treffer_nb(z, treffer, wid, diktiert):
@@ -1816,7 +1862,10 @@ _SONO_ALLGEMEIN = re.compile(r"^sonomorphologisch\s+unauffällige\s+verhältniss
 def _sono_allgemein_ersetzen(t, bef, rumpf, relevant):
     """Sono-Allgemeinvorlage: „Sonomorphologisch unauffällige Verhältnisse der (Weichteile im Bereich der) untersuchten
     Region.“ widerspricht jedem diktierten Befund → der erste pathologische Satz ersetzt ihn (Gutachter n3)."""
-    if not relevant(rumpf) or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
+    if not (relevant(rumpf) or (_NB_WEITER and relevant is ergebnisrelevant_nb and ergebnisrelevant_nb_schwach(rumpf)
+                                 and not re.search(r"untersuch|aufnahme|lagerung|beurteilbar|eingeschränkt|darstellung|"
+                                                   r"(?<![\wäöüß])(?:kein\w*|ohne|nicht)(?![\wäöüß])", rumpf, re.I))) \
+            or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
         return False
     for zi in bef:
         z = t["zeilen"][zi]
