@@ -14,7 +14,7 @@ RH94 unverändert.
 | g9 | Gutachter, nur geänderte Texte (Rest aus g8) | **297/326 stimmig = 91,1 %** (g8: 296), RH73 neu stimmig, 0 schlechter |
 
 Gates (`gates.sh`) grün: **Soll 276/276** (3 neu) inkl. kp, Parität, befund_regeln PY + TS, Qualitäts-Gate, Regel-Register.
-P1 (`test_nur_befund_exe.py`, EXE-Sitzung ≡ Übung ≡ Soll) für alle 179 Nur-Befund-Soll-Fälle grün (p1.py in Teilen).
+P1 (`test_nur_befund_exe.py`, EXE-Sitzung ≡ Übung ≡ Soll) für alle 162 Nur-Befund-Soll-Fälle grün (p1.py in Teilen).
 
 ## Erledigt
 
