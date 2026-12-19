@@ -50,23 +50,57 @@ def art(f):
     return "roentgen"
 
 
+class _Titel(str):
+    """Abschnitts-Titel + Seite aus einer „Rechts:“/„Links:“-Zeile des Befundteils (Phlebographie beider Beine)."""
+    def __new__(cls, t, seite=""):
+        o = super().__new__(cls, t)
+        o.seite = seite
+        return o
+
+
+def _block_seiten(bl):
+    """n5 (RH38/RH46/RH40): Phlebo-Blöcke je Bein → Seite je Block („Rechts“/„Links“/""). Seite aus der „Rechts:“-Zeile,
+    sonst aus dem Titel („des rechten Beins“); zwei Blöcke mit derselben Seite (Tippfehler im Original) → rechts, links."""
+    def s_(t):
+        if getattr(t, "seite", ""):
+            return t.seite
+        m = re.search(r"\b(rechten|linken)\s+bein", t, re.I)
+        return ("Rechts" if m.group(1).lower() == "rechten" else "Links") if m else ""
+    phl = [bool(re.search(r"phlebo|bein|^(?:rechts|links)\s*:", t, re.I)) for t, _p in bl]
+    se = [s_(t) if ph else "" for (t, _p), ph in zip(bl, phl)]
+    bekannt = [x for x in se if x]
+    if sum(phl) >= 2 and (len(set(bekannt)) < len(bekannt) or len(bekannt) < sum(phl)):
+        frei = ["Rechts", "Links"]
+        for k, x in enumerate(se):
+            if phl[k] and x and x in frei and bekannt.count(x) == 1:
+                frei.remove(x)
+        for k, x in enumerate(se):
+            if phl[k] and (not x or bekannt.count(x) > 1) and frei:
+                se[k] = frei.pop(0)
+    return se if sum(phl) >= 2 else [""] * len(bl)
+
+
 def bloecke(loesung):
     """Vidierter Befund → [(abschnitt-titel, [Ergebnispunkte])] je Ergebnis-Block. Ohne BI-RADS-/ACR-/DEXA-Zahlenzeilen,
     ohne Empfehlungs-/Vergleichszeilen; Daten werden neutralisiert (01.01.2025). Titel = erste Zeile des Abschnitts."""
     zeilen = (loesung or "").replace("\r", "").split("\n")
-    out, drin, titel, neu_abschnitt = [], False, "", True
+    out, drin, titel, neu_abschnitt, seite = [], False, "", True, ""
     for z in zeilen:
         s = z.strip()
         m = re.match(r"^(?:Ergebnis|Zusammenfassung|Beurteilung)\s*:?\s*(.*)$", s, re.I)
         if m and (s.endswith(":") or ":" in s[:16] or len(s) < 16):
             drin = True
-            out.append((titel, []))
+            out.append((_Titel(titel, seite), []))
+            seite = ""
             if m.group(1):
                 out[-1][1].append(m.group(1))
             continue
         if not drin:
             if s and neu_abschnitt:
                 titel, neu_abschnitt = s, False
+            ms = re.match(r"(Rechts|Links)\s*:", s)
+            if ms:
+                seite = ms.group(1)
             continue
         if not s:
             if out[-1][1]:
@@ -115,11 +149,18 @@ def diktat_aus(bl):
     """Ergebnis-Blöcke → Diktat-Ereignisse wie am Diktier-PC: bei mehreren Blöcken zuerst der Abschnitt
     („BWS in 2 Ebenen.“ – wählt den Abschnitt), 1. Punkt direkt, dann „Zweitens …“."""
     ev = []
-    for t, punkte in bl:
-        if len(bl) > 1 and t and _nur_region(t):
+    seiten = _block_seiten(bl)
+    for (t, punkte), seite in zip(bl, seiten):
+        ts = re.search(r"\b(rechten|linken)\s+bein", t or "", re.I)
+        ts = ("Rechts" if ts.group(1).lower() == "rechten" else "Links") if ts else ""
+        if len(bl) > 1 and t and _nur_region(t) and (not seite or not ts or ts == seite):
             ev.append({"art": "diktat", "text": t.rstrip(":.") + "."})
+        if ts and ts == seite:
+            seite = ""                    # Titel „… des rechten Beins.“ wählt die Seite schon
         for i, p in enumerate(punkte):
             tx = p if i == 0 else f"{_ORD[min(i - 1, len(_ORD) - 1)]} {p[0].lower() + p[1:] if p[:2] != p[:2].upper() else p}"
+            if i == 0 and seite:          # wie der Arzt diktiert: „Rechts: …“ wählt das Bein
+                tx = f"{seite}: {tx}"
             ev.append({"art": "diktat", "text": tx})
     return ev
 
@@ -132,6 +173,15 @@ def _abschnitte(text):
 _SEITE = re.compile(r"\b(rechts|links|re\.|li\.|beidseits|bds\.)", re.I)
 
 
+def _doppelte(Q, text):
+    """Sätze (> 12 Zeichen, ohne „Rechts:“/„Links:“), die in einem Abschnitt mehrfach stehen."""
+    out = set()
+    for _t, b, _e in Q.abschnitte(text):
+        n = [re.sub(r"^(?:rechts|links)\s*:\s*", "", x.lower()) for x in Q._saetze(b) if len(x) > 12]
+        out |= {x for x in n if n.count(x) > 1}
+    return out
+
+
 def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
     """→ [Fehler-Kürzel: Beschreibung]."""
     import qualitaet_gate as Q  # noqa: PLC0415
@@ -142,6 +192,8 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
             continue
         if k == "weichteil_satz_am_ende" and fall.get("_art") != "roentgen":
             continue                      # Sono der Weichteile: „Weichteile“ steht schon im 1. Normalsatz
+        if k == "keine_doppelten_saetze" and _doppelte(Q, text) <= _doppelte(Q, fall.get("_geruest") or ""):
+            continue                      # gleiche Normalsätze je Seite schon im Gerüst (Phlebo „Rechts:“/„Links:“)
         if k == "kein_platzhalter" and all(x in (fall.get("_geruest") or "") for x in Q._PLATZ.findall(text)):
             continue                      # Platzhalter der Vorlage (z. B. Dosis [X] ml) – nicht diktiert, rot für den Arzt
         fehler.append(k)
@@ -347,7 +399,8 @@ def main():
         f["_geruest"] = (F.nur_befund([], F.leistungen(f["leistungen"], None, f["kuerzel"]), None, None,
                                       f["kuerzel"]) or {}).get("text", "")
         with F._eingesetzt():
-            ds = [s for e in ev for s in nb.saetze(e["text"]) if nb.befehl(s) is None]
+            ds = [s for e in ev for s in nb.saetze(e["text"]) if nb.befehl(s) is None
+                  and not ng._nur_region(s)]      # gesprochene Abschnittswahl („… des linken Beins.“) ist kein Befund
         fehler = feste_pruefungen(F, f, punkte, text, rel, ds)
         hinw = [h for h in st.get("hinweise") or [] if isinstance(h, str)]
         if any("nicht automatisch" in h or "verworfen" in h for h in hinw):

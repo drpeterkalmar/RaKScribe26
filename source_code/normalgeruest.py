@@ -1317,7 +1317,8 @@ def _nur_region(satz):
 
 # kaiscribe-diagnose-beschreibung-n3: „Beckenübersicht stehend.“ / „Ganzbeinaufnahme im Stand.“ wählen nur den Abschnitt
 _NUR_REGION_FUELL = {"stehend", "liegend", "stand", "stehen", "liegen", "belastet", "unbelastet", "übersicht", "axial",
-                     "tangential", "p.-a.", "pa", "a.p.", "ap.", "s", "ebenen.", "nativ"}
+                     "tangential", "p.-a.", "pa", "a.p.", "ap.", "s", "ebenen.", "nativ",
+                     "aszendierende", "aszendierend", "bein", "beine", "beins", "beinen"}   # n5: Phlebo-Titel
 
 
 def _nur_normal(satz):
@@ -1449,9 +1450,23 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
      r"(?:verbreitert|verdickt|hyperplastisch)\w*\s+(?:\w+\s+){0,2}intima",
      r"intima-media-komplex\s+.*normbereich"),
     (r"hämatom|haematom", r"ohne\s+hinweis\s+auf\s+muskelfaserrisse,\s+hämatome"),
+    # kaiscribe-diagnose-beschreibung-n5 (Übung RH46/RH38, Phlebographie): Stammvenen-Insuffizienz ↔ „Beim Pressen kein
+    # retrograder Blutstrom …“, regressive tiefe Unterschenkelvenen ↔ „… paarig angelegt, unauffällig kontrastiert“
+    (r"(?:insuffizien\w*\s+(?:\w+\s+){0,3}(?:v\.|vena)\s*saphena|saphena\s+(?:magna|parva)\w*\s+(?:\w+\s+){0,2}insuffizien|"
+     r"(?:stammvenen|magna|parva)\w*\s*insuffizien|(?:leisten|krossen)rezidiv|retrograd\w*\s+(?:blut)?strom|"
+     r"insuffizien\w*\s+(?:\w+\s+){0,2}magnarest)",
+     r"beim\s+pressen\s+kein\s+retrograder\s+blutstrom"),
+    (r"(?:regressiv\w*\s+(?:\w+\s+){0,2}(?:tiefe\w*\s+)?unterschenkelvenen|tiefe\w*\s+unterschenkelvenen\s+(?:\w+\s+){0,3}"
+     r"regressiv|postthrombotisch)",
+     r"tiefen\s+unterschenkelvenen\s+paarig\s+angelegt,\s+unauffällig\s+kontrastiert"),
     (r"(?<!kein )(?<!keine )(?<!ohne )(?:lipom|raumforderung|tumor|ganglion|fibrom|hämangiom|haemangiom|neurom|"
      r"(?<!nieren)(?<!leber)zyste)", r"kein\w*\s+(?:nachweis|hinweis|anhalt)\s+(?:einer|auf|für)?\s*(?:\w+\s+){0,3}raumforderung"),
 )]
+
+
+# n5: Phlebo-Normalsatz „Die tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert.“ – „vene“ steht in der
+# Pathologie-Stichwortliste, der Satz ist trotzdem ein Normalsatz
+_UNTERSCHENKELVENEN_NORMAL = re.compile(r"tiefen\s+unterschenkelvenen\s+paarig\s+angelegt,\s+unauffällig\s+kontrastiert", re.I)
 
 
 def _normal_pruef(x):
@@ -1476,13 +1491,17 @@ def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False):
             for a, e in br.saetze_mit_lage(z, ordinal=True):
                 x = z[a:e]
                 xp = _normal_pruef(x)
-                if rn.search(x) and x.strip() != rumpf.strip() and rumpf not in x and not ergebnisrelevant(xp) \
+                if rn.search(x) and x.strip() != rumpf.strip() and rumpf not in x \
+                        and (not ergebnisrelevant(xp) or _UNTERSCHENKELVENEN_NORMAL.search(x)) \
                         and not (_NB_ZUSATZ.search(xp) and not re.search(r"\bkein|\bohne", x, re.I)):
                     if ansonsten and re.match(r"\s*(?:kein|keine|unauffällig)", x, re.I) \
                             and not re.match(r"\s*(?:ansonsten|im übrigen)", x, re.I):
                         neu = "Ansonsten " + x.strip()[0].lower() + x.strip()[1:]
                     else:
                         neu = "" if (gesetzt or ansonsten) else rumpf
+                    ms = _SEITEN_ZEILE.match(x)       # n5: „Rechts:“/„Links:“-Marke der Zeile bleibt
+                    if ms and not _SEITEN_ZEILE.match(neu):
+                        neu = ms.group(0).strip() + " " + neu
                     t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
                     gesetzt = fertig = True
                     break
@@ -1602,6 +1621,34 @@ def _normal_ohne_seite(satz, menge):
     return bool(n) and n in menge
 
 
+_SEITEN_ZEILE = re.compile(r"^\s*(Rechts|Links)\s*:", re.I)
+_SEITE_VORN = re.compile(r"^\s*(rechts|links)\b\s*[:,]?\s*", re.I)
+
+
+def _bein_seite(t, rumpf):
+    """n5 (Übung RH38/RH46/RH40, Phlebographie beider Beine): Gerüst mit „Rechts: …“- und „Links: …“-Zeile. Diktat
+    „Rechts: …“/„Links …“ (oder nur „Rechts.“) wählt die Zeile; Folgesätze ohne Seite bleiben auf dieser Seite.
+    → (Präfix fürs Ergebnis „Rechts: “, Rumpf ohne Seitenwort, nur_seite)."""
+    seiten = {m.group(1).lower() for z in t["zeilen"] for m in [_SEITEN_ZEILE.match(z)] if m}
+    if seiten != {"rechts", "links"}:
+        return "", rumpf, False
+    mt = re.search(r"\b(rechten|linken)\s+beins?\b", rumpf, re.I)
+    if mt and _nur_region(rumpf):              # „Aszendierende Pressphlebographie des linken Beins.“ wählt die Seite
+        t["seite_akt"] = "rechts" if mt.group(1).lower() == "rechten" else "links"
+        return "", rumpf, True
+    m = _SEITE_VORN.match(rumpf)
+    if m:
+        t["seite_akt"] = m.group(1).lower()
+        rumpf = rumpf[m.end():].strip()
+        if not rumpf.strip(" ."):
+            return "", rumpf, True
+        rumpf = rumpf[:1].upper() + rumpf[1:]
+    akt = t.get("seite_akt")
+    if not akt or re.search(r"\b(?:recht|link)\w*\b|beidseit", rumpf, re.I):
+        return "", rumpf, False
+    return akt.capitalize() + ": ", rumpf, False
+
+
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
@@ -1656,6 +1703,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             rumpf = regionswort_weg(rumpf, teile[i]["titel"])
             if rumpf != s.strip():
                 umgeschrieben[s] = rumpf
+        seite_erg = ""
+        if alle_punkte:                         # n5: Phlebo „beider Beine“ – „Rechts …“/„Links …“ wählt die Seiten-Zeile
+            seite_erg, rumpf, nur_seite = _bein_seite(teile[i], rumpf)
+            if nur_seite:
+                continue
         if hat_kopf and len(s.rstrip(".").split()) <= 5 and not ergebnisrelevant(s) and not _nur_normal(s) \
                 and ":" not in s and _nur_region(s):
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
@@ -1678,6 +1730,9 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             rumpf += "."
         t = teile[i]
         bef, erg = _rest_abschnitt(t)
+        if alle_punkte and t.get("seite_akt"):
+            bef = [zi for zi in bef if _SEITEN_ZEILE.match(t["zeilen"][zi]) and
+                   _SEITEN_ZEILE.match(t["zeilen"][zi]).group(1).lower() == t["seite_akt"]] or bef
         wid = br.widerspruch_befunde(rumpf)
         ersetzt = False
         for zi in bef:
@@ -1731,7 +1786,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
         if ist_punkt and erg and not t.get("erg_ersetzt"):
-            t["zeilen"][erg[0]] = _erg_satz(rumpf) if alle_punkte else rumpf
+            t["zeilen"][erg[0]] = (seite_erg + _erg_satz(rumpf)) if alle_punkte else rumpf
             for zi in erg[1:]:
                 if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                     t["zeilen"][zi] = ""
@@ -1739,7 +1794,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             t["erg_letzt"] = erg[0]
         elif alle_punkte and ist_punkt and erg and t.get("erg_ersetzt"):
             t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
-            t["zeilen"].insert(t["erg_letzt"], _erg_satz(rumpf))
+            t["zeilen"].insert(t["erg_letzt"], seite_erg + _erg_satz(rumpf))
         if ord_n and erg:
             t.setdefault("ord", []).append((rumpf, ord_n))
         diktiert_saetze.append(rumpf)
