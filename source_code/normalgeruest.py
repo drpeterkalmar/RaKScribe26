@@ -1419,6 +1419,11 @@ _EINH_PRAEP = re.compile(r"(?:^|\s)(?:mit|ohne|bei|samt|nebst|inklusive|inkl\.|e
 _EINH_DATIV = re.compile(rf"^(?:{_EINH_ADV}\s+)*[a-zäöüß][a-zäöüß-]*(?:er|en|em)\s")
 
 
+_EINH_DIAGNOSE = re.compile(r"^[\wäöüßÄÖÜ/-]*(?:arthrose|arthrosen|ose|osen|itis|fraktur|frakturen|ruptur|luxation|stenose|"
+                            r"listhese|skoliose|lyse|pathie|zyste|zysten|om|ome|ödem|erguss|hernie|prolaps|protrusion|"
+                            r"variante|anomalie|dysplasie|nekrose|infarkt|thrombose|aneurysma)$", re.I)
+
+
 def _praep_liste_weiter(davor, teil):
     """Komma-Teil hinter „… mit/ohne/bei X“, der mit Dativ-Adjektiv oder Hauptwort beginnt (RH71 kp 17.12.: „… mit
     partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung“)
@@ -1426,7 +1431,10 @@ def _praep_liste_weiter(davor, teil):
     t = teil.strip()
     if not _EINH_PRAEP.search(davor) or _EINH_AUSSAGE.match(t):
         return False
-    return bool(_EINH_DATIV.match(t) or _EINH_NOMEN.match(t))
+    if _EINH_DATIV.match(t):
+        return True
+    m = _EINH_NOMEN.match(t)               # Hauptwort: nur Beschreibungswort setzt fort („Osteophyten …“); eine eigene
+    return bool(m) and not _EINH_DIAGNOSE.match(m.group(0))   # Diagnose („Spondylarthrose …“) bleibt eigener Punkt
 
 
 def _einheit_neu(teil):
