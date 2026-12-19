@@ -34,3 +34,12 @@ zurückgesetzt.
   laufen und erzeugt den Freigabe-Beleg 3.35.67.
 - Nachtrag an `kaiscribe-3-35-59-tausch-wiederholen-10`: 3.35.66 nicht tauschen. Neues Ziel ist 3.35.67, sobald
   `docs/freigabe/3.35.67.json` grün ist und der UI-Test grün ist.
+
+## Abschluss
+KaiScribe 3.35.66 ist nicht freigegeben. Es wird deshalb nicht getauscht.
+- Fast alles war grün: 276/276 Soll-Fälle, VM-Abgleich 1007/1007, Browser 242 von 243.
+- Rot war nur ein Schulter-Fall in der Übung. Die Anonymisierung hielt „Rissbildung. 11 mm“ für eine Adresse und zeigte „[Adresse] mm“.
+  Die EXE selbst schreibt den Text richtig.
+- Den Fehler habe ich behoben und auf main gestellt. Mit dem Fix ist der Browser-Test 243/243 grün.
+- Weil sich der geprüfte Code geändert hat, kommt eine neue Version 3.35.67. Ein Folgejob baut sie, testet sie und erzeugt den Beleg.
+- Die Tausch-Kette wartet auf 3.35.67 und tauscht bis dahin nichts. X: bleibt auf 3.35.56.
