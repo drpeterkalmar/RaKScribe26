@@ -101,7 +101,7 @@ def pruefen(ohne_vm=False):
         grund.append("Qualitäts-Gate rot: " + "; ".join(z for z in aus_q.splitlines() if z.startswith("❌"))[:300])
     # (2) Browser (genau EIN Browser nacheinander, stumm – e2e startet mit --mute-audio)
     bj = os.path.join(ARBEIT, f"soll_browser_{version}.json")
-    rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 1500)
+    rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 3000)   # 296 Fälle, Mac unter Last (19.12.: 1500 s reichten nicht)
     browser = json.load(open(bj, encoding="utf-8")) if os.path.isfile(bj) else []
     if rc_s or not browser or not all(b["ok"] for b in browser):
         grund.append("Browser-Probe Soll rot")
