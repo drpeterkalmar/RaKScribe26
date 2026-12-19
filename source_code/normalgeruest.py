@@ -2356,7 +2356,6 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
     if alle_punkte and b.text.strip():
         _erg_schon_befund(teile, templates, ibl_saetze)
-    block_nr = 1                                # n10: Nummer des Diktat-Blocks (1, „Zweitens“ = 2 …)
     weiter = None                               # n7: Abschnitt, den „Unauffälliger Befund.“ abgeschlossen hat
     benutzt = set()                             # n7: Abschnitte mit diktiertem Satz
     for s in _nb_saetze(b.text, alle_punkte):
@@ -2521,7 +2520,6 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             except Exception:                   # noqa: BLE001
                 ord_n = None
             if ord_n:
-                block_nr = ord_n                # n10: Diktat-Block („Zweitens …“ samt Folgesätzen) für die Reihenfolge
                 rumpf = rest.strip()[:1].upper() + rest.strip()[1:]
                 # n5 (RH123): „Zweitens im Übrigen unauffälliger Befund.“ bestätigt nur – kein Satz im Befund
                 if _NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf) \
@@ -2636,7 +2634,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
         if ist_punkt and erg and alle_punkte:   # n9 (kp RH11): Ergebnis-Sätze dieses Diktats je Abschnitt
-            t.setdefault("pkt", []).append((seite_erg + _erg_satz(rumpf), block_nr))
+            t.setdefault("pkt", []).append((seite_erg + _erg_satz(rumpf), ord_n))
         if ist_punkt and erg and not t.get("erg_ersetzt"):
             t["zeilen"][erg[0]] = (seite_erg + _erg_satz(rumpf)) if alle_punkte else rumpf
             for zi in erg[1:]:
@@ -2677,15 +2675,6 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         _, erg = _rest_abschnitt(t)
         erg = [k for k in erg if t["zeilen"][k].strip()]
         pkt = [x for x, _p in t.get("pkt", [])]
-        werte = [t["zeilen"][k] for k in erg]
-        if _NB_WEITER and pkt and werte and all(w in pkt for w in werte) and len(set(werte)) == len(werte):
-            # n10 (Gutachter g6 RH101/RH46/kp RH11): „Zweitens …“ folgt ALLEN Punkten des ersten Diktat-Blocks (mehrere
-            # Sätze ohne Ordnungswort = mehrere Punkte), „Drittens …“ allen des zweiten – Reihenfolge = Diktat-Blöcke
-            blk = {x: b_ for x, b_ in t["pkt"]}
-            neu_w = sorted(werte, key=lambda w: (blk[w], pkt.index(w)))
-            for k, w in zip(erg, neu_w):
-                t["zeilen"][k] = w
-            continue
         for satz, n in t["ord"]:
             werte = [t["zeilen"][k] for k in erg]
             if satz not in werte:
