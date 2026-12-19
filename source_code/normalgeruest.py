@@ -1350,7 +1350,12 @@ _NB_NEG_THEMA = [
      re.compile(r"raumforderung|lymphknoten|lymphadenopath", re.I), False),
     (re.compile(r"lymphknoten\w*", re.I), re.compile(r"reaktiv|entzündlich|kontroll|typ\s*(?:ii|iii|2|3)\b", re.I),
      re.compile(r"lymphknoten", re.I), False),
-    (re.compile(r"tendinosis\s+calcarea|kalkdepot|kalzifikation|verkalkung", re.I), None,
+    # n8 (g4 kp RH48): Tendinosis calcarea – „Keine Kalzifikationen im Bereich der Rotatorenmanschette.“ fällt weg
+    (re.compile(r"tendinosis\s+calcarea|kalkdepot|(?:kalzifikation|verkalkung)\w*[^.]{0,40}(?:sehne|rotatorenmanschette)", re.I),
+     None, re.compile(r"^keine\s+kalzifikation\w*\s+im\s+bereich\s+der\s+rotatorenmanschette", re.I), True),
+    # n8 (g4 kp RH111): Arteriosklerose/Gefäßsklerose ist auch eine Verkalkung
+    (re.compile(r"tendinosis\s+calcarea|kalkdepot|kalzifikation|verkalkung|gef[äa]ß-?sklerose|gefässsklerose|"
+                r"arteriosklerose|mediasklerose", re.I), None,
      re.compile(r"kalzifikation|verkalkung|kalkdepot", re.I), False),
     (re.compile(r"intima\S*\s*(?:-?media\S*\s*)?(?:hyperplas|verdick|verbreiter)|imt\s+(?:erhöht|verbreitert)", re.I), None,
      re.compile(r"intima-media-komplex[^.]*normbereich", re.I), True),
@@ -1424,7 +1429,10 @@ def _nb_neg_thema(t, bef, rumpf):
 _NB_NORMAL_UMSCHREIBEN = [
     (re.compile(r"\bac-?g?\w*-?arthrose|arthrose\s+(?:im|des)\s+ac|akromioklavikular\w*arthrose|ac-gelenks?arthrose", re.I),
      re.compile(r"^Das AC-Gelenk ist altersentsprechend,\s*keine Luxation\.$"), "Keine Luxation im AC-Gelenk."),
-    (re.compile(r"rundherd|herdbefund|granulom|fibro\w*|emphysem\w*|lungengerüst|infiltrat|narbe|atelektas|dystelektas|"
+    # n8 (g4 kp RH123/RH40): diffuse Lungengerüstveränderung – der Lungenfelder-Normalsatz fällt ganz weg
+    (re.compile(r"fibro\w*|emphysem\w*|lungengerüst|stauung", re.I),
+     re.compile(r"^Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit\.$"), ""),
+    (re.compile(r"rundherd|herdbefund|granulom|infiltrat|narbe|atelektas|dystelektas|"
                 r"pleuraschwiele|verschattung|verdichtung", re.I),
      re.compile(r"^Die Lungenfelder und (?=Gefäßzeichnung)"), "Die übrigen Lungenfelder und "),
 ]

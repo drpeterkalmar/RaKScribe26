@@ -9841,6 +9841,66 @@
     }
    ],
    "soll": "## Sonographie der Weichteile\n\n## Befund\nSonomorphologisch unauffällige Verhältnisse der Weichteile im Bereich der untersuchten Region. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kein Nachweis einer soliden oder zystischen Raumforderung. Kein Anhalt für pathologische Lymphknotenschwellungen. Beidseits cervical kein Nachweis pathologischer Lymphknoten.\n\n## Ergebnis\nBeidseits cervical kein Nachweis pathologischer Lymphknoten."
+  },
+  {
+   "id": "NB-N8-ARTERIOSKLEROSE-VERKALKUNG-KP",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n8 (Stufe 5, Gutachter g3 19.12.2026), Soll von Hand geprüft – kp RH111 (g4): Arteriosklerose → „Ansonsten keine intra- oder periartikulären Verkalkungen.“, „Ansonsten unauffällige Weichteile.“",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "kniel",
+     "text": "Kniegelenk links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteopenie im Kniebereich links. Keine signifikanten Arthrosezeichen. Arteriosklerose."
+    }
+   ],
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Osteopenie im Kniebereich links. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Ansonsten keine intra- oder periartikulären Verkalkungen. Keine signifikanten Arthrosezeichen. Arteriosklerose. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Osteopenie im Kniebereich links.\n2. Arteriosklerose."
+  },
+  {
+   "id": "NB-N8-LUNGENGERUEST-KP",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n8 (Stufe 5, Gutachter g3 19.12.2026), Soll von Hand geprüft – kp RH40 (g4): diffuse Lungengerüstveränderung – „Die Lungenfelder … von unauffälliger Struktur und Helligkeit.“ fällt weg",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Röntgen des Thorax in 2 Ebenen."
+    },
+    {
+     "art": "diktat",
+     "text": "Mäßige fibrotisch-emphysematische Lungengerüstveränderungen. Keine Stauungszeichen. Kein Infiltratnachweis. Kein Pleuraerguss."
+    }
+   ],
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Mäßige fibrotisch-emphysematische Lungengerüstveränderungen. Keine Stauungszeichen. Kein Infiltratnachweis. Kein Pleuraerguss. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMäßige fibrotisch-emphysematische Lungengerüstveränderungen."
   }
  ]
 }
