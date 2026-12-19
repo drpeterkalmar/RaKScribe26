@@ -60,3 +60,25 @@ in Glied 3 kein weiterer Tauschversuch, kein weiterer Folgejob.
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
 19.12. ab 01:05 mit 3.35.60 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-4 (Sa 19.12.2026, Lauf 01:06–01:35)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 01:27 erneut **belegt** → Glied 5 eingereiht.
+
+- Lage 01:08 und 01:25: CASWS08 „laeuft“ (alter_min=1, 3.35.56), übrige PCs beendet; letzte Diktat-Ablage vor > 700 min.
+  (Auf der VM lief zur selben Zeit eine KaiScribe 3.35.61 als Gast – VM-Probe des kp-Evolution-Jobs, nicht X:.)
+- 3.35.61: GitHub-Release vorhanden, aber `docs/freigabe/3.35.61.json` fehlt in main → nicht freigegeben, weiter 3.35.60.
+- EXE 3.35.60 sha256 erneut geprüft (006ce572…44bb4 = Soll). `vm_tausch.py exe 3.35.60 … --trotzdem` 01:27: Hochladen
+  gleich, `KS_TAUSCH=belegt` („nicht umbenennbar“). Keine Gewalt, nichts an CASWS08/casmed.
+- Ein erster exe-Aufruf 01:10 wurde vom 600-s-Limit des Bash-Werkzeugs abgebrochen (Ausgabe verloren); `lage` danach
+  zeigte X: unverändert. Für Folgeglieder: exe per `nohup … &` starten und mit `tail --pid` warten (im Prompt vermerkt).
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+- Logs: `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-4/` (lage2.txt, exe1.txt).
+
+## Weiter
+`kaiscribe-3-35-59-tausch-wiederholen-5`, not_before 19.12. 03:30, `--after` Glied 4, Antwort telegram:-5447406641;
+Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-4/folge5.prompt` (beide NACHTRÄGE übernommen). Antwort von Glied 4 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
+19.12. ab 03:30 mit 3.35.60 (bzw. 3.35.61, sobald freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
