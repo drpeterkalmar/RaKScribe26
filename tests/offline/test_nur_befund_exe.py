@@ -84,6 +84,8 @@ with F._eingesetzt():
                 ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf)
                 if ueb is None and not (f.get("soll") or "").strip():
                     ok_n += 1
+                elif leist and all(x.get("ohne_vorlage") for x in leist):
+                    ok_n += 1     # nur Leistungen ohne Vorlage: kein Normal-Gerüst → EXE und Übung (nbAn) ohne NB-Sitzung; Soll gilt der Nur-Befund-Funktion (Dienst)
                 else:
                     rot.append((f["id"], "EXE ohne Gerüst, Übung/Soll mit", False))
                 continue
