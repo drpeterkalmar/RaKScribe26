@@ -1269,9 +1269,9 @@ _RELEVANT_ZUSATZ = re.compile(
     r"osteosynth|zyste|enostos|ganglion|\bpes\b|plattfu|spreizfu|senkfu|knickfu|hohlfu|fehlstellung|fehlhaltung|"
     r"hochstand|tiefstand|asymmetr|steilstell|streckhaltung|wiberg|dysplas|ankylos|blockwirbel|lyse|usur|erosion|"
     r"hepatitis|konkrement|kongrement|lithiasis|"   # n6 (Gutachter g1 RH7)
-    r"ulna[\s-]*(?:minus|plus)|"                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
-    r"listhes|nearthros|baastrup",                    # kaiscribe-uebung-korrekturen-1912-n1 (kp RH91, Georg RH8):
-    #                                                   Ante-/Retrolisthese, Nearthrosis interspinosa = Diagnose (Ergebnis)
+    r"listhes|nearthros|baastrup|"                   # kaiscribe-uebung-korrekturen-1912-n1 (kp RH91, Georg RH8): Ante-/
+    #                                                  Retrolisthese, Nearthrosis interspinosa = Diagnose (Ergebnis)
+    r"ulna[\s-]*(?:minus|plus)",                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
     re.I)
 _RELEVANT_NEG = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,30}$", re.I)
 
