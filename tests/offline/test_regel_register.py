@@ -99,6 +99,15 @@ for r in regeln:
 print(f"   {sum(len(w) for r in regeln for w in r['pruefwort'].values())} Prüfwörter in "
       f"{len({d for r in regeln for d in r['pruefwort']})} Dateien geprüft")
 
+# kp-mitverbessern-1912 (Peter 19.12.2026 19:53 „Bitte Kompaktmodus mitverbessern.“): jede Regel ab 19.12.2026 gilt auch für
+# kp in der Kompakt-Kette → mind. ein Soll-Fall mit kuerzel „kp“, sonst „nur_rg“ mit Grund (persönlicher Wortlaut Georgs oder
+# Peters Kompakt-Entscheidung geht vor). Rot, sobald eine neue Regel nur für rg geprüft wird.
+_soll = json.loads((ROOT / "tests" / "regel_register" / "soll_faelle.json").read_text(encoding="utf-8"))["faelle"]
+_kp_regeln = {x for f in _soll if f.get("kuerzel") == "kp" for x in f.get("regeln") or []}
+_ohne_kp = [r["id"] for r in regeln if r.get("datum", "") >= "2026-12-19" and r.get("status") != "ersetzt"
+            and r["id"] not in _kp_regeln and not str(r.get("nur_rg") or "").strip()]
+check("Regel kp-mitverbessern-1912: jede Regel ab 19.12.2026 hat einen kp-Soll-Fall (oder nur_rg mit Grund)", not _ohne_kp, _ohne_kp)
+
 # Die Web-App lädt denselben Gen-Prompt (Vite ?raw) – sonst gälte der Wächter fürs Web nicht
 web = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "web_app" / "src").glob("*.ts*"))
 check("Web-App lädt den Gen-Prompt aus radiology_prompt.txt (?raw)", re.search(r"radiology_prompt\.txt\?raw", web) is not None)

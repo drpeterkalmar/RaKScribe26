@@ -4267,7 +4267,8 @@
      "def _sono_widerspruch(zeilen):",
      "def _sono_rest_weg(z):"
     ]
-   }
+   },
+   "nur_rg": "Mammo/Mamma-Sono bleibt für kp im Kompakt-Weg (Peter 16./17.12.2026: Mammo über Kompakt, kompakt.kette_fall = nein) – die Regel wirkt nur in der Nur-Befund-Kette; Peters Kompakt-Entscheidung geht vor (Peter 19.12.2026 19:53)."
   },
   {
    "id": "nb-diktat-ohne-vorlage-bleibt",
@@ -4282,7 +4283,8 @@
     "tools/uebung/befund_kette.py": [
      "Leistung ohne Vorlage (z. B. 24/30)"
     ]
-   }
+   },
+   "nur_rg": "Leistung ohne Vorlage: kp bleibt im Kompakt-Weg (kette_fall = nein → Diktat als Ergänzung im Feld, geht dort nicht verloren); die Nur-Text-Übernahme betrifft die Nur-Befund-Kette (Peter 19.12.2026 19:53, Kompakt-Entscheidung geht vor)."
   },
   {
    "id": "rh8-segment-schreibweise",
@@ -4293,6 +4295,21 @@
    "pruefwort": {
     "source_code/nur_befund.py": [
      "Nachtrag 11 (Georg 19.12. RH8, STEHENDE REGEL)"
+    ]
+   }
+  },
+  {
+   "id": "kp-mitverbessern-1912",
+   "titel": "STEHENDE REGEL (Peter 19.12.2026 19:53, wörtlich: „Bitte Kompaktmodus mitverbessern.“): alles, was für rg gebaut wird, gilt auch für kp in der Kompakt-Kette (Schalter-Kürzel-Liste in nur_befund_regeln.json = [rg, kp]), außer reiner persönlicher Wortlaut/Vorliebe Georgs. Peters Kompakt-Entscheidungen gehen vor (auffälliger Vorschlag markiert im Abschnitt, Mammo/DEXA im Kompakt-Weg, kein ⚠/IB-Lab/Vara-Abgleich im Befund, Wort „Senf“ nie sichtbar, Öffnen ohne Modell). Gate: jede Regel ab 19.12.2026 braucht mind. einen kp-Soll-Fall – oder „nur_rg“ mit Grund im Register (tests/offline/test_regel_register.py). 19.12.: ergebnis_aufzaehlung jetzt [rg, kp].",
+   "quelle": "Peter Kalmar 19.12.2026 19:53 (Nachtrag zu kaiscribe-uebung-korrekturen-1912-n1)",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "kp an seit 19.12.2026 – Peter 19:53 „Bitte Kompaktmodus mitverbessern.“"
+    ],
+    "tests/offline/test_regel_register.py": [
+     "kp-mitverbessern-1912"
     ]
    }
   }
