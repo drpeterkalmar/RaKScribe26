@@ -1621,7 +1621,7 @@ def komposita(text):
 # kaiscribe-rh76-n1 Nachtrag 8 (Georg 19.12. RH25 Mamma-Sono): diktierte Zysten/Fibroadenom/Herd widersprechen dem
 # Normalsatz „ohne Nachweis solider oder zystischer Läsionen“ – nur der betroffene Teil fällt weg.
 _ZYSTE_DIKT = re.compile(r"zyste|zystisch|zysten", re.I)
-_SOLIDE_DIKT = re.compile(r"fibroadenom|\bherd|herdbefund|solide|\bläsion|raumforderung|knoten|tumor|karzinom|lipom|papillom", re.I)
+_SOLIDE_DIKT = re.compile(r"fibroadenom|\bherd|herdbefund|solide|\bläsion|raumforderung|(?<!lymph)knoten|tumor|karzinom|lipom|papillom", re.I)
 _VERNEINT_DIKT = re.compile(r"^\s*(?:kein|keine|ohne)\b|kein\w*\s+(?:nachweis|hinweis|anhalt)", re.I)
 _SOL_ZYS = re.compile(r"(solide[rn]?) (?:oder|und|bzw\.?) (zystische[rn]?) (Läsionen|Raumforderung(?:en)?)", re.I)
 
