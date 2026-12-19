@@ -1412,6 +1412,23 @@ _EINH_AUSSAGE = re.compile(r"^(?:der|die|das)\s+[A-ZÄÖÜ][\wäöüßÄÖÜ-]*\
 _EINH_OFFEN = re.compile(r"(?:\s[a-zäöüß][a-zäöüß-]*|^[A-ZÄÖÜa-zäöüß][a-zäöüß-]*)(?:e|er|es|en|em)$")
 
 
+# kaiscribe-uebung-korrekturen-1912-n1 (Übung kp RH133 16.12.): „Coxarthrose mit Gelenkspaltverschmälerung kranial,
+# subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten …“ – der Teil nach dem Komma setzt die
+# Aufzählung nach „mit“ fort (Dativ-Endung -er/-en/-em), ist keine eigene Aussage → nie trennen (vorher fiel er aus dem Ergebnis).
+_EINH_PRAEP = re.compile(r"(?:^|\s)(?:mit|ohne|bei|samt|nebst|inklusive|inkl\.|einschließlich|bzw\.)\s", re.I)
+_EINH_DATIV = re.compile(rf"^(?:{_EINH_ADV}\s+)*[a-zäöüß][a-zäöüß-]*(?:er|en|em)\s")
+
+
+def _praep_liste_weiter(davor, teil):
+    """Komma-Teil hinter „… mit/ohne/bei X“, der mit Dativ-Adjektiv oder Hauptwort beginnt (RH71 kp 17.12.: „… mit
+    partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung“)
+    = Fortsetzung der Präpositions-Aufzählung (sonst fiel der Rest aus dem Ergebnis). Aussage „der … beträgt“ trennt weiter."""
+    t = teil.strip()
+    if not _EINH_PRAEP.search(davor) or _EINH_AUSSAGE.match(t):
+        return False
+    return bool(_EINH_DATIV.match(t) or _EINH_NOMEN.match(t))
+
+
 def _einheit_neu(teil):
     """Komma-Teil = eigenständige Aussage (neuer Ergebnispunkt)?"""
     t = teil.strip()
@@ -1478,7 +1495,8 @@ def ergebnis_einheiten(satz):
     teile.append(s[a:])
     out = [teile[0].strip()]
     for t in teile[1:]:
-        if _einheit_neu(t) and out[-1].strip() and not _EINH_OFFEN.search(out[-1]):
+        if _einheit_neu(t) and out[-1].strip() and not _EINH_OFFEN.search(out[-1]) \
+                and not _praep_liste_weiter(out[-1], t):
             out.append(t.strip())
         else:
             out[-1] = out[-1] + "," + t

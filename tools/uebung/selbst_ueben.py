@@ -226,6 +226,8 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
             continue                      # Normal-/verneinter Punkt („Unauffälliger Befund.“, „Keine … Lymphknoten.“):
             #                               muss nicht ins Ergebnis (Gutachter-Regel „verneinte Sätze“)
         w = [x.lower() for x in re.findall(r"[A-Za-zÄÖÜäöüß]{5,}", pk)]
+        if "tendinosis calcarea" in ergt and re.search(r"verkalk|kalzifi|kalk", pk, re.I):
+            continue                      # rh85-tendinose-roentgen (Georg 19.12.2026): Verkalkung → „Tendinosis calcarea“
         if w and sum(1 for x in w if x in ergt) < 0.7 * len(w):
             fehler.append("ergebnis_punkt_fehlt: " + pk[:60])
     # Seite: keine Seite im Text, die keine Leistung hat (bei einseitigen Leistungen)
@@ -437,6 +439,11 @@ def main():
             punkte_p = [x for x in punkte if not rho_rx.search(x)]
         else:
             punkte_p = punkte
+        komp = getattr(nb, "komposita", None)
+        if komp is not None:              # kaiscribe-uebung-korrekturen-1912-n1: Georgs Schreibregeln (Segment „L2/L3“,
+            with F._eingesetzt():         # Komposita) gelten auch für den Vergleich Diktat ↔ Text (sonst Schein-Rot)
+                ds = [komp(x) for x in ds]
+                punkte_p = [komp(x) for x in punkte_p]
         fehler = feste_pruefungen(F, f, punkte_p, text, rel, ds)
         if any("nicht automatisch" in h or "verworfen" in h for h in hinw):
             fehler.append("ki_verworfen")

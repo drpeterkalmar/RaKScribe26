@@ -12344,6 +12344,120 @@
     "nicht eindeutig"
    ],
    "soll_ziel": null
+  },
+  {
+   "id": "RH133-KP-MIT-AUFZAEHLUNG",
+   "herkunft": "Übung kp RH133 16.12.2026 (Neu-Rechnung kaiscribe-uebung-korrekturen-1912-n1): Komma-Teil nach „mit …“ mit Dativ-Adjektiv („subchondraler Sklerosierung …“) setzt die Aufzählung fort – bleibt im selben Ergebnispunkt (vorher fiel er aus dem Ergebnis). Soll von Hand geprüft.",
+   "regeln": [
+    "nb-ergebnis-aufzaehlung",
+    "kp-mitverbessern-1912"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Coxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang."
+    }
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Coxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang. Unauffällige Weichteile.\n\n## Ergebnis\nCoxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang."
+  },
+  {
+   "id": "RH133-RG-MIT-AUFZAEHLUNG",
+   "herkunft": "Übung kp RH133 16.12.2026 (Neu-Rechnung kaiscribe-uebung-korrekturen-1912-n1): Komma-Teil nach „mit …“ mit Dativ-Adjektiv („subchondraler Sklerosierung …“) setzt die Aufzählung fort – bleibt im selben Ergebnispunkt (vorher fiel er aus dem Ergebnis). Soll von Hand geprüft.",
+   "regeln": [
+    "nb-ergebnis-aufzaehlung"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Coxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang."
+    }
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Coxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang. Unauffällige Weichteile.\n\n## Ergebnis\nCoxarthrose mit Gelenkspaltverschmälerung kranial, subchondraler Sklerosierung des Pfannendachs sowie osteophytären Randanbauten am Pfannenerker und am Kopf-Hals-Übergang."
+  },
+  {
+   "id": "RH71-KP-MIT-AUFZAEHLUNG",
+   "herkunft": "Übung kp RH71 17.12.2026 (Neu-Rechnung kaiscribe-uebung-korrekturen-1912-n1): nach „mit …“ setzen Hauptwort-/Dativ-Teile („Osteophyten sowie beginnender Hüftkopfentrundung“) die Aufzählung fort und bleiben im Ergebnispunkt; der Nebenbefund (Fibroostosen) bleibt eigener Punkt. Soll von Hand geprüft.",
+   "regeln": [
+    "nb-ergebnis-aufzaehlung",
+    "kp-mitverbessern-1912"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ausgeprägte Coxarthrose mit partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung. Geringe trochantäre Fibroostosen."
+    }
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Geringe trochantäre Fibroostosen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Ausgeprägte Coxarthrose rechts mit partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung (Arthrose Grad 4 nach Kellgren & Lawrence).\n2. Geringe trochantäre Fibroostosen."
+  },
+  {
+   "id": "RH71-RG-MIT-AUFZAEHLUNG",
+   "herkunft": "Übung kp RH71 17.12.2026 als rg-Gegenstück (kaiscribe-uebung-korrekturen-1912-n1): nach „mit …“ setzen Hauptwort-/Dativ-Teile die Aufzählung fort; Nebenbefund eigener Punkt. Soll von Hand geprüft.",
+   "regeln": [
+    "nb-ergebnis-aufzaehlung"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ausgeprägte Coxarthrose mit partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung. Geringe trochantäre Fibroostosen."
+    }
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Geringe trochantäre Fibroostosen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Ausgeprägte Coxarthrose rechts mit partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung (Arthrose Grad 4 nach Kellgren & Lawrence).\n2. Geringe trochantäre Fibroostosen."
   }
  ]
 }
