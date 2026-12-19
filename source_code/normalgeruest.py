@@ -1333,6 +1333,30 @@ _NUR_REGION_FUELL = {"stehend", "liegend", "stand", "stehen", "liegen", "belaste
                      "duplex-sonografie", "duplex", "farbduplex", "hochauflösende"}
 
 
+_ZEILEN_MARKE = re.compile(r"^\s*([A-ZÄÖÜ][\wäöüß -]{1,40}?):\s*(.*)$")
+
+
+def _marke_bef(t, bef, rumpf):
+    """n6 (Gutachter g1 RH47/RH130): Vorlage mit Marken-Zeilen („Hüftgelenke: …“, „HWS:“ + Folgezeilen) – ein Satz, der
+    nur Regionen bestimmter Marken nennt („Überdachung des Hüftkopfes“, „Skoliose der BWS und LWS“), gehört in diese
+    Zeilen (vorher: erste passende Zeile bzw. vor die Weichteile, z. B. unter „Iliosakralgelenke“/„HWS“)."""
+    reg = cv.regionen(rumpf) - {"weichteile"}
+    if not reg:
+        return bef
+    marke, zu = None, {}
+    for zi in bef:
+        m = _ZEILEN_MARKE.match(t["zeilen"][zi])
+        if m and len(m.group(1).split()) <= 5:
+            marke = cv.regionen(m.group(1))
+        zu[zi] = marke
+    # nur Vorlagen, die ganz aus Marken-Zeilen bestehen und mindestens zwei verschiedene Regionen gliedern (Becken/Hüfte,
+    # HWS/BWS/LWS) – nicht Schilddrüse („Parenchym:“) oder HWS + „HWS:“-Funktionszeile
+    if zu.get(bef[0]) is None or len({frozenset(r) for r in zu.values() if r}) < 2:
+        return bef
+    treffer = [zi for zi in bef if zu[zi] and zu[zi] & reg]
+    return treffer or bef
+
+
 def _nb_nur_titel(s):
     """Nur-Befund: Satz ist ein gesprochener Untersuchungstitel (nur Region/Technik/Seite, kein Befund, kein Doppelpunkt)."""
     if re.fullmatch(r"\s*(?:osteo)?densitometrie\w*|dexa(?:-messung)?\s*", s.strip().rstrip(",.;"), re.I):
@@ -1479,6 +1503,8 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
      r"(?:verbreitert|verdickt|hyperplastisch)\w*\s+(?:\w+\s+){0,2}intima",
      r"intima-media-komplex\s+.*normbereich"),
     (r"hämatom|haematom", r"ohne\s+hinweis\s+auf\s+muskelfaserrisse,\s+hämatome"),
+    # n6 (Gutachter g1 RH88): diktierte Coxarthrose ↔ Vorlagen-Satz „Keine Coxarthrosezeichen.“ (Becken+Hüfte)
+    (r"(?<!kein )(?<!keine )(?<!ohne )coxarthros", r"^\s*keine\s+coxarthrose\w*\.?\s*$"),
     # kaiscribe-diagnose-beschreibung-n5 (Übung RH123/RH158, Schilddrüse): Größe ↔ „Beide Lappen normal groß“, Knoten/Zyste
     # ↔ „Keine fokalen Läsionen (Knoten oder Zysten)“
     (r"(?:verkleinert|vergrößert|vergroessert)\w*\s+(?:\w+\s+){0,2}(?:organ|schilddrüse|lappen)|"
@@ -1822,6 +1848,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and t.get("seite_akt"):
             bef = [zi for zi in bef if _SEITEN_ZEILE.match(t["zeilen"][zi]) and
                    _SEITEN_ZEILE.match(t["zeilen"][zi]).group(1).lower() == t["seite_akt"]] or bef
+        if alle_punkte:
+            bef = _marke_bef(t, bef, rumpf)
         wid = br.widerspruch_befunde(rumpf)
         ersetzt = False
         for zi in bef:
@@ -1842,7 +1870,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                             stuecke.append(" Ansonsten unauffällige Weichteile.")
                     pos = e
                 stuecke.append(z[pos:])
-                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+                neu_z = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+                mk_ = _MARKE.match(z) if alle_punkte else None
+                if mk_ and not neu_z.startswith(mk_.group(0).strip()):
+                    neu_z = mk_.group(0).strip() + " " + neu_z   # n6 (RH88): „Hüftgelenke:“-Marke bleibt
+                t["zeilen"][zi] = neu_z
                 ersetzt = True
                 break
         if ersetzt and alle_punkte and _NB_ORGAN and not br._VERLAUF.search(rumpf) \

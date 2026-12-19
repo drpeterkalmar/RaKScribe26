@@ -8918,6 +8918,119 @@
     }
    ],
    "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nMammographie: Involutionsmammae. Insuspekte Kalzifikationen.\n\nSonographie: Einzelne kleine Zystchen beidseits.\n\n## Ergebnis\n1. Involutionsmammae.\n2. Insuspekte Kalzifikationen.\n3. Einzelne kleine Zystchen beidseits.\nBIRADS: 2"
+  },
+  {
+   "id": "NB-N6-LK-SUSPEKT-NORMALSATZ",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n6 (Stufe 5, Gutachter-Runde g1 19.12.2026), Soll von Hand geprüft – RH157: vergrößerte/suspekte Lymphknoten ersetzen „Kein Anhalt für pathologische Lymphknotenschwellungen.“",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "sowt",
+     "text": "Sonographie der Weichteile",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "",
+     "vorlage": "sonografie_weichteile",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Vergrößerte Lymphknoten im Kieferwinkel beidseits mit vermindertem Fetthilus."
+    }
+   ],
+   "soll": "## Sonographie der Weichteile\n\n## Befund\nVergrößerte Lymphknoten im Kieferwinkel beidseits mit vermindertem Fetthilus. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Kein Nachweis einer soliden oder zystischen Raumforderung. Ansonsten kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nVergrößerte Lymphknoten im Kieferwinkel beidseits mit vermindertem Fetthilus."
+  },
+  {
+   "id": "NB-N6-TITEL-OHNE-ABSCHNITT",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n6 (Stufe 5, Gutachter-Runde g1 19.12.2026), Soll von Hand geprüft – RH16: gesprochener Untersuchungstitel ohne eigenen Abschnitt steht nicht als Satz im Befund",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "ha2b",
+     "text": "Hand beidseits in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund. Röntgen des Daumens beidseits in zwei Ebenen. Unauffälliger Befund."
+    }
+   ],
+   "soll": "## Hand beidseits in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind anatomisch normal geformt und glatt begrenzt. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung der Hand beidseits."
+  },
+  {
+   "id": "NB-N6-GALLENBLASENKONKREMENT",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n6 (Stufe 5, Gutachter-Runde g1 19.12.2026), Soll von Hand geprüft – RH7: „Gallenblasenkonkrement.“ ist ein Befund (keine Abschnittswahl), „Hepatitis C.“ endet den Satz",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "soab",
+     "text": "Sonographie des Abdomens",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "",
+     "vorlage": "sonografie_abdomen_maennlich",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Bekannte Hepatitis C. Gallenblasenkonkrement. Kein Nachweis von Aszites."
+    }
+   ],
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nBekannte Hepatitis C. Gallenblasenkonkrement. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kein Nachweis von Aszites.\n\n## Ergebnis\n1. Bekannte Hepatitis C.\n2. Gallenblasenkonkrement."
+  },
+  {
+   "id": "NS-N6-ZWEITENS-PUNKT-GANZ",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n6 (Stufe 5, Gutachter-Runde g1 19.12.2026), Soll von Hand geprüft – RH103: Arzt nummeriert („Zweitens …“) – ein Ergebnispunkt = alle Sätze bis zum nächsten Ordinalwort",
+   "regeln": [
+    "nb-selbst-ueben-1712",
+    "nervensono-system"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "usnerv",
+     "text": "Hochauflösender Nervenultraschall",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "",
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ruptur der Gluteus medius- und Gluteus minimus-Sehne rechts. Konsekutive fettige Atrophie der Muskelbäuche. Zweitens geringe Muskelatrophie des anterioren Oberschenkelkompartments links."
+    }
+   ],
+   "soll": "## Hochauflösende Nervensonographie\n\n## Befund\nRuptur der Gluteus medius- und Gluteus minimus-Sehne rechts. Konsekutive fettige Atrophie der Muskelbäuche. Geringe Muskelatrophie des anterioren Oberschenkelkompartments links.\n\n## Ergebnis\n1. Ruptur der Gluteus medius- und Gluteus minimus-Sehne rechts. Konsekutive fettige Atrophie der Muskelbäuche.\n2. Geringe Muskelatrophie des anterioren Oberschenkelkompartments links."
   }
  ]
 }

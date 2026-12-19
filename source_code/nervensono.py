@@ -324,6 +324,7 @@ class Plan:
     hinweise: List[str] = field(default_factory=list)
     rest_unauffaellig: bool = False
     nummeriert: bool = False                             # Arzt hat mit „Zweitens …“ nummeriert (Ergebnis auch ohne Nerv)
+    start_keys: set = field(default_factory=set)         # n6: Satz-Enden der Sätze, die einen Punkt beginnen
     diktiert: List[str] = field(default_factory=list)    # Sätze, wie sie im Befund stehen (für die Farbe)
 
 
@@ -423,7 +424,7 @@ def planen(diktat, cas=None, geruest_teile=()):
         akt = a
         return a
 
-    for s in _satz_zerlegen(diktat):
+    for k_s, s in enumerate(_satz_zerlegen(diktat)):
         # kaiscribe-diagnose-beschreibung-n4 (selbst üben RH82/RH84): „Zweitens …“ ist ein Steuerwort (eigener Punkt), nie
         # Befundtext – vorher stand „Zweitens hochgradige Ringband-Stenose …“ wörtlich als 3. Ergebnispunkt
         mo = _ORDINAL_ANFANG.match(s)
@@ -431,6 +432,9 @@ def planen(diktat, cas=None, geruest_teile=()):
             s = s[mo.end():].strip()
             s = s[:1].upper() + s[1:]
             p.nummeriert = True
+            p.start_keys.add(_satz_ende(s))
+        elif k_s == 0:
+            p.start_keys.add(_satz_ende(s))
         s_orig = s
         mu = _UNAUF_KOPF.match(s)
         if mu is not None and _kopf_nerv(s[mu.end():]) is not None:
@@ -438,7 +442,7 @@ def planen(diktat, cas=None, geruest_teile=()):
         if _REST.match(s.strip()):
             p.rest_unauffaellig = True
             continue
-        mb2 = _BEFUND_AM.match(s)
+        mb2 = _BEFUND_AM.match(s) if s == s_orig else None   # n6 (RH18): „Unauffälliger Befund am Plexus brachialis
         n_am = _kopf_nerv(s[mb2.end():]) if mb2 is not None and _blockade_kopf(s) is None else None
         if n_am is not None:
             # kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026): „Unveränderter Befund am Plexus brachialis links mit …“
@@ -537,6 +541,9 @@ def planen(diktat, cas=None, geruest_teile=()):
             if _DIAGNOSE_WORT.search(s[n.start:n.ende]):
                 a.saetze.append(s)               # Diagnose im Kopf („Karpaltunnelsyndrom rechts.“) = Befund-Satz
                 continue
+            _nw = set(re.findall(r"[a-zäöüß]{4,}", (n.name or "").lower()))
+            while rest and rest.split()[0].lower().strip(",.") in _nw:   # n6 (RH18): „Plexus brachialis sowie …“ – der
+                rest = rest.split(None, 1)[1] if len(rest.split()) > 1 else ""   # Rest des Nervennamens ist kein Befund
             if not rest:
                 continue                         # nur „Nervus ulnaris rechts.“ – wählt den Abschnitt
             if not a.seite:                      # „Nervus ulnaris sowie seine Endäste rechts unauffällig.“
@@ -544,7 +551,9 @@ def planen(diktat, cas=None, geruest_teile=()):
                 if len(sds) == 1:
                     a.seite, a.seite_aus = sds.pop(), "diktat"
             if _ist_unauffaellig(rest) or (re.match(r"(?:sowie|und)\b", rest, re.I) and re.search(
-                    r"un[\s-]?auffällig\W*$", rest, re.I) and not patho(rest)):
+                    r"un[\s-]?auffällig\W*$", rest, re.I) and (not patho(rest) or s != s_orig)):
+                # n6 (RH18): „Unauffälliger Befund am Plexus brachialis sowie am N. radialis, … links.“ – auch wenn ein
+                # Nervenname ein Stichwort trägt, ist der Satz ein Unauffällig-Satz (vorher kaputt „Brachialis sowie …“)
                 a.unauffaellig = True
                 if re.match(r"(?:sowie|und)\b", rest, re.I) and re.search(r"\b(?:nerv\w*|n\.|rami|ramus|plexus)(?!\w)",
                                                                          rest, re.I):
@@ -991,6 +1000,40 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     return intern, list(a.saetze)
 
 
+def _satz_ende(satz):
+    """n6: Schlüssel eines diktierten Satzes über seine letzten Wörter (der Satzanfang wird beim Planen umgeschrieben)."""
+    return " ".join(re.findall(r"[\wäöüß]+", (satz or "").lower())[-5:])
+
+
+def _punkt_satz(x):
+    return not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", x, re.I) and not _UNAUF.match(x) \
+        and not _ist_unauffaellig(x)
+
+
+def _nummerierte_punkte(a, intern):
+    """n6 (Gutachter g1 RH6/RH100/RH103): der Arzt hat nummeriert („Zweitens …“) – ein Ergebnispunkt = alle Sätze bis zum
+    nächsten Ordinalwort (er diktiert nur das Ergebnis), nicht jeder pathologische Satz ein eigener Punkt, und Begleitsätze
+    („Deutliche Aufspannung … an einer Drahtcerclage“, „DD: …“) fehlen nicht mehr."""
+    start = getattr(a, "_start", None)
+    if not start or "## Ergebnis" not in intern:
+        return intern
+    gruppen = []
+    for k, x in enumerate(a.saetze):
+        if k == 0 or _satz_ende(x) in start:
+            gruppen.append([])
+        gruppen[-1].append(x)
+    # ein mit „Zweitens …“ diktierter Punkt zählt immer (außer Verneinung/unauffällig), auch ohne Stichwort
+    # („Marginales Karpaltunnelsyndrom rechts.“, „Ebenso deutlicher Verzug des N. medianus …“)
+    punkte = [" ".join(_erg_ohne_csa(x) for x in g) for i, g in enumerate(gruppen)
+              if any(patho(x) for x in g) or (i and _punkt_satz(g[0]))]
+    if not punkte or len(gruppen) < 2 and len(gruppen[0]) < 2:
+        return intern
+    kopf_t, erg_t = intern.split("## Ergebnis", 1)
+    if _SENTINEL not in erg_t and len([z for z in erg_t.split("\n") if z.strip()]) == 0:
+        return intern
+    return kopf_t + "## Ergebnis\n" + "\n".join(punkte)
+
+
 def _erg_ohne_csa(satz):
     """Ergebnis = Diagnose, kein Messwert (Regel 3ac): „…, CSA 12 mm²“ / „mit einer Querschnittsfläche von 12 mm²“ raus."""
     t = re.sub(r",?\s*(?:mit\s+(?:einer\s+)?)?(?:Querschnittsfläche|CSA)[^.,;\n]*?\d+(?:[.,]\d+)?\s*(?:mm²|mm2|"
@@ -1051,7 +1094,7 @@ def stand(intern, diktat, templates, cas=None):
     blockade_diktiert = {a.eingriff for a in p.abschnitte if a.art == "blockade"}
     for a in p.abschnitte:
         if a.art == "unbekannt":
-            saetze, erg = _unbekannt_aufbereiten(a.saetze, p.nummeriert)
+            saetze, erg = _unbekannt_aufbereiten(a.saetze, p.nummeriert, p.start_keys if p.nummeriert else None)
             teile.append(f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(saetze)
                          + (("\n\n## Ergebnis\n" + "\n".join(erg)) if erg else ""))
             st.diktiert += saetze
@@ -1073,6 +1116,9 @@ def stand(intern, diktat, templates, cas=None):
                 st.hinweise.append(NERV_UNKLAR.format(satz=(a.saetze[0] if a.saetze else "Blockade")[:80]))
             continue
         teil, dikt = _abschnitt_intern(a, templates)
+        if p.nummeriert:
+            a._start = p.start_keys
+            teil = _nummerierte_punkte(a, teil)
         teil = _ergebnis_fertig(teil, a, p.rest_unauffaellig, st.hinweise, templates, len(p.abschnitte) == 1)
         teile.append(teil)
         st.diktiert += dikt
@@ -1102,7 +1148,7 @@ def _geruest_eingriff(gt):
     return None
 
 
-def _unbekannt_aufbereiten(saetze, nummeriert=False):
+def _unbekannt_aufbereiten(saetze, nummeriert=False, start=None):
     """kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Zweitens wörtlich übernommen, kein Ergebnis“): Abschnitt
     ohne erkannten Nerv – Sätze bleiben wörtlich (nie raten), aber „Zweitens …“ ist ein Sprachbefehl (Ergebnispunkt) und
     steht nie im Text; hat der Arzt nummeriert, ist das Ergebnis = die pathologischen bzw. nummerierten Sätze (ohne CSA).
@@ -1110,7 +1156,10 @@ def _unbekannt_aufbereiten(saetze, nummeriert=False):
     import normalgeruest as ng   # noqa: PLC0415
     bf = getattr(ng, "bf", None)
     out, erg, ordinal = [], [], False
-    for x in saetze:
+    gruppen = []                                # n6: Sätze je diktiertem Punkt (bis zum nächsten „Zweitens …“)
+    for k, x in enumerate(saetze):
+        if start is not None and (k == 0 or _satz_ende(x) in start):
+            gruppen.append([])
         n = None
         if bf is not None:
             try:
@@ -1121,9 +1170,16 @@ def _unbekannt_aufbereiten(saetze, nummeriert=False):
                 x = rest.strip()[:1].upper() + rest.strip()[1:]
                 ordinal = True
         out.append(x)
-        if (ng.ergebnisrelevant_nb(x) or n) and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", x, re.I) \
-                and not _UNAUF.match(x):
+        rel = (ng.ergebnisrelevant_nb(x) or n) and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", x, re.I) \
+            and not _UNAUF.match(x)
+        if gruppen:
+            gruppen[-1].append((x, bool(rel)))
+        if rel:
             erg.append(_erg_ohne_csa(x))
+    if gruppen and len(gruppen) >= 2:
+        # n6 (Gutachter g1 RH103/RH100): ein Ergebnispunkt = alle Sätze des diktierten Punkts, nicht jeder Satz einzeln
+        erg = [" ".join(_erg_ohne_csa(x) for x, _r in g) for i, g in enumerate(gruppen)
+               if any(r for _x, r in g) or (i and _punkt_satz(g[0][0]))]
     # ohne „Zweitens …“ bleibt es wie in §15 (Soll NS-UNBEKANNT): Diktat wörtlich, kein Ergebnis, Prüfzeile
     # (n4: „Zweitens“ irgendwo im Diktat – planen nimmt es schon weg – zählt genauso, RH82)
     return out, (erg if (ordinal or nummeriert) else [])

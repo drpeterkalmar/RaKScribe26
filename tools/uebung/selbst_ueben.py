@@ -414,6 +414,8 @@ def main():
             ds = [s for e in ev for s in nb.saetze(e["text"]) if nb.befehl(s) is None
                   and not ng._nur_region(s)]      # gesprochene Abschnittswahl („… des linken Beins.“) ist kein Befund
             ds = [re.sub(r"^(?:%s)\s+" % "|".join(_ORD), "", s) for s in ds]   # „Zweitens …“ = Steuerwort
+            # n6 (RH18): „Nervus axillaris“ ist ein Nervenname, kein axillärer Befund (Stichwort „axillar“ der Prüfung)
+            ds = [re.sub(r"\b(N\.|Nervus|Nervi)\s+axillar\w*", r"\1 Axill.", s, flags=re.I) for s in ds]
         fehler = feste_pruefungen(F, f, punkte, text, rel, ds)
         hinw = [h for h in st.get("hinweise") or [] if isinstance(h, str)]
         if any("nicht automatisch" in h or "verworfen" in h for h in hinw):

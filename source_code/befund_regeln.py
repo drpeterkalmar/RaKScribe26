@@ -3289,7 +3289,11 @@ def _kl_befund(text, punkte, titel):
         vor += [mk.group(1)] if mk else []
         neu = (" ".join(vor)[:1].upper() + " ".join(vor)[1:] + " " + satz[:1].lower() + satz[1:]) if vor else satz
         if diag:
-            L = _umstellen(L, diag[:1], diag[0] - 1, [neu])
+            # n6 (Gutachter g1 RH88): an Ort und Stelle ersetzen – erster Satz einer Zeile blieb sonst nicht in seiner
+            # Zeile (rutschte ans Ende der Zeile davor), die Marke „Hüftgelenke:“ der Vorlage bleibt
+            zi_, ki_ = _flach(L)[diag[0]]
+            mk_ = re.match(r"^([A-ZÄÖÜ][a-zäöüß-]{2,20}:)\s+", L[zi_][ki_])
+            L[zi_][ki_] = (mk_.group(1) + " " + neu) if mk_ and not neu.startswith(mk_.group(1)) else neu
         else:
             deg = next((i for i, x in enumerate(s) if "degenerativ" in x.lower() and sd and wid_seite(x) == sd), None)
             if deg is None:   # sonst hinter den Gelenk-Satz („Gelenkflächen …/Gelenkspalt …“), sonst hinter den ersten Satz
