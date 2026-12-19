@@ -1286,6 +1286,135 @@ def ergebnisrelevant_nb_schwach(satz):
     return not _NB_NORMAL_WORT.search(s)
 
 
+def aufzaehlung_an(kuerzel):
+    """kaiscribe-ergebnis-aufzaehlung-n1 (Georg 19.12.2026, RH72 „Warum machst du keine Aufzählungen im Ergebnis?“):
+    nur_befund_regeln.json → ergebnis_aufzaehlung.kuerzel. An: ein in einem Stück diktierter Ergebnis-Satz (Komma-Kette)
+    wird im Ergebnis in eigenständige Aussagen zerlegt (ergebnis_einheiten), je Aussage ein Punkt."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        import nur_befund as _nb   # noqa: PLC0415
+        liste = (_nb.regeln().get("ergebnis_aufzaehlung") or {}).get("kuerzel") or []
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher (ein Satz = ein Punkt)
+        return False
+    return k in [str(x).strip().lower() for x in liste]
+
+
+# kaiscribe-ergebnis-aufzaehlung-n1: Georg diktiert „in einer Wurst“ („Zentrale Lage der Patella, etwas aufgeklappter …
+# Gelenkspalt, der Patellatilt-Winkel beträgt 13°, beginnende Lateralisation der Patella, …“). Ein neuer Punkt beginnt nur
+# an einem Komma, hinter dem sicher eine eigene Aussage steht – sonst bleibt der Teil am Punkt davor („unsicher → lieber
+# nicht trennen“):
+#   a) Adjektiv/Partizip mit Endung (ggf. nach „etwas/gering/deutlich …“), dahinter ein Nomen: „beginnende Lateralisation …“
+#   b) Nomen am Anfang: „Osteochondrose L5/S1“, „Erguss“ (nicht: Verdacht/DD/Z. n./Grad/Typ/Messwort, Seitenwort)
+#   c) Aussage „der/die/das <Nomen> beträgt/ist/misst/zeigt …“: „der Patellatilt-Winkel beträgt 13°“
+# Bleibt dran: „verdächtig auf …“, „vereinbar mit …“, „am ehesten …“, „sowie …“, „mit/ohne/bei …“, „kein …“, Seite,
+# Messwert, Relativsatz. Nie getrennt: Satz mit Doppelpunkt oder diktierter Ordnungszahl; Komma in Klammern/Zahlen.
+_EINH_ADV = r"(?:etwas|leicht|deutlich|gering|geringst|mäßig|stark|sehr|diskret|minimal|fraglich|kaum|bereits|ebenfalls|zusätzlich|zudem|auch|noch)"
+_EINH_KEIN_ADJ = (r"(?:eine|einer|einem|einen|eines|keine|keiner|keinem|keinen|keines|diese|dieser|diesem|diesen|dieses|"
+                  r"welche|welcher|welchem|welchen|welches|seine|seiner|ihre|ihrer|jene|jener|beide|beiden|alle|aller|"
+                  r"rechte|rechter|rechten|rechtem|rechtes|linke|linker|linken|linkem|linkes|andere|anderer|anderen|"
+                  r"sowie|ohne|ehe|bitte|siehe|vereinbar\w*|verdächtig\w*|suspekt\w*)")
+_EINH_ADJ = re.compile(rf"^(?:{_EINH_ADV}\s+)*(?!{_EINH_KEIN_ADJ}\b)[a-zäöüß][a-zäöüß-]*(?:e|er|es|en|em)\s+"
+                       r"(?:(?:[a-zäöüß]|\d)[\wäöüß,.°/-]*\s+){0,5}[A-ZÄÖÜ][\wäöüßÄÖÜ-]*[a-zäöüß]")
+_EINH_NOMEN = re.compile(r"^[A-ZÄÖÜ][\wäöüßÄÖÜ/-]*[a-zäöüß][\wäöüßÄÖÜ/-]*(?=[\s.,;]|$)")
+_EINH_NOMEN_NICHT = re.compile(r"^(?:Verdacht|Differen[tz]ialdiagnos\w*|Zustand|Status|Grad|Typ|Stadium|Klasse|Score|"
+                               r"Kategorie|Länge|Breite|Größe|Durchmesser|Ausdehnung|Abstand|Weite|Höhe|Tiefe|Dicke|Winkel|"
+                               r"Wert|Messung|Rechts|Links|Beidseits|Bds|Re|Li|Am|Im|An|In|Bei|Mit|Ohne|Kein\w*|Nach|Vor|"
+                               r"Zum|Zur|Von|Vom|Und|Oder|Sowie|Aber|Jedoch|Wobei|Dabei|Hier|Dort|Ansonsten|Sonst|Insbesondere|"
+                               r"Jeweils|Teils|Teilweise|Vereinbar\w*|Verdächtig\w*|Wahrscheinlich|Vermutlich|Am\s+ehesten|"
+                               r"Bild|Aktuell|Derzeit|Gering\w*|Mäßig\w*|Leicht\w*|Deutlich\w*)\b")
+_EINH_AUSSAGE = re.compile(r"^(?:der|die|das)\s+[A-ZÄÖÜ][\wäöüßÄÖÜ-]*\s+(?:beträgt|betragen|ist|sind|misst|messen|zeigt|"
+                           r"zeigen|liegt|liegen|besteht|bestehen|findet|finden|erscheint|erscheinen)\b")
+
+
+# Teil davor endet mit Adjektiv/Partizip ohne Nomen („11 mm messende, nicht vollständig kalzifizierte, wolkige
+# Kalzifikation“, „Ausgeprägte, … progrediente Raumforderung“) → Aufzählung von Eigenschaften, nie trennen
+_EINH_OFFEN = re.compile(r"(?:\s[a-zäöüß][a-zäöüß-]*|^[A-ZÄÖÜa-zäöüß][a-zäöüß-]*)(?:e|er|es|en|em)$")
+
+
+def _einheit_neu(teil):
+    """Komma-Teil = eigenständige Aussage (neuer Ergebnispunkt)?"""
+    t = teil.strip()
+    if _EINH_AUSSAGE.match(t) or _EINH_ADJ.match(t):
+        return True
+    return bool(_EINH_NOMEN.match(t)) and not _EINH_NOMEN_NICHT.match(t)
+
+
+# Nachtrag Georg 19.12.2026 18:11 (Übung RH78, Hüfte): „Hier gehört im Ergebnis das Os acetabuli als eigener Punkt sowie die
+# geringen Fibroostosen am Trochanter major ebenso als eigener Punkt“ – diktiert OHNE Komma („geringgradige Coxarthrose
+# kleines 2 mm messendes Os acetabuli als anatomische Variante geringe Fibroostosen am Trochanter major“). Ohne Komma
+# beginnt ein neuer Punkt nur an einem Grad-/Größenwort mit Endung (geringe, kleines, mäßiger …), das direkt hinter einem
+# Nomen oder Seitenwort steht und selbst vor einem Nomen steht (Nebenbefund nie an den Hauptpunkt anhängen). Nicht hinter
+# „Zeichen/Nachweis/Hinweis …“ (Genitiv: „Zeichen geringer Arthrose“) und nie nach Präposition/Artikel.
+_EINH_GRAD = re.compile(r"^(?:gering|geringgradig|geringst|klein|groß|gross|mäßig|mäßiggradig|mittelgradig|mittelgroß|"
+                        r"hochgradig|höhergradig|ausgeprägt|deutlich|beginnend|initial|leicht|leichtgradig|diskret|minimal|"
+                        r"fortgeschritten|multipl|einzeln|vereinzelt|degenerativ|endgradig|kräftig|zart)(?:e|es|er)$")
+_EINH_VOR_NOMEN = re.compile(r"^[A-ZÄÖÜ][\wäöüßÄÖÜ-]*[a-zäöüß][\wäöüßÄÖÜ-]*$")
+_EINH_VOR_NICHT = re.compile(r"^(?:Zeichen|Nachweis|Hinweis|Hinweise|Anhalt|Anhaltspunkt|Bild|Verdacht|Ausdruck|Sinne|Folge|"
+                             r"Rahmen|Bereich|Höhe|Grad|Ausmaß|Form|Art|Typ)$")
+_EINH_SEGMENT = re.compile(r"^(?:[CTLS]|Th|HWK|BWK|LWK)\d{1,2}(?:/(?:[CTLS]|Th)?\d{1,2})?$")
+_EINH_SEITE = re.compile(r"^(?:rechts|links|beidseits|bds\.?|medial|lateral|ventral|dorsal|proximal|distal)$", re.I)
+
+
+def _ohne_komma_trennen(teil):
+    """Ein Komma-Teil → Teile an sicheren Grenzen ohne Komma (siehe _EINH_GRAD)."""
+    w = teil.split(" ")
+    out, a = [], 0
+    for k in range(1, len(w) - 1):
+        vor, wort = w[k - 1], w[k]
+        if not _EINH_GRAD.match(wort):
+            continue
+        if not ((_EINH_VOR_NOMEN.match(vor) and not _EINH_VOR_NICHT.match(vor)) or _EINH_SEGMENT.match(vor) or
+                (_EINH_SEITE.match(vor) and k >= 2 and _EINH_VOR_NOMEN.match(w[k - 2].rstrip(".")))):
+            continue
+        links, rechts = " ".join(w[a:k]), " ".join(w[k:])
+        if k - a < 2 or not re.search(r"(?:^|\s)[A-ZÄÖÜ][\wäöüß-]*[a-zäöüß]", links) or not _EINH_ADJ.match(rechts) \
+                or not (_EINH_ADJ.match(links) or ergebnisrelevant(links)):     # „Hüftkopf rechts geringe …“ bleibt
+            continue
+        out.append(links)
+        a = k
+    out.append(" ".join(w[a:]))
+    return out
+
+
+def ergebnis_einheiten(satz):
+    """Ein diktierter Ergebnis-Satz → Liste eigenständiger Aussagen (Wortlaut wörtlich, nur Satzanfang groß, Punkt am Ende).
+    Ein Teil, der nicht sicher eine eigene Aussage ist, bleibt am Teil davor (siehe oben). Ein einziger Teil → [satz]."""
+    s = (satz or "").strip()
+    if ":" in s or _NB_ORDINAL.match(s):
+        return [satz]
+    stellen, tiefe = [], 0
+    for k, c in enumerate(s):
+        if c in "([":
+            tiefe += 1
+        elif c in ")]":
+            tiefe = max(0, tiefe - 1)
+        elif c == "," and not tiefe and s[k + 1:k + 2] == " ":
+            stellen.append(k)
+    teile, a = [], 0
+    for k in stellen:
+        teile.append(s[a:k])
+        a = k + 1
+    teile.append(s[a:])
+    out = [teile[0].strip()]
+    for t in teile[1:]:
+        if _einheit_neu(t) and out[-1].strip() and not _EINH_OFFEN.search(out[-1]):
+            out.append(t.strip())
+        else:
+            out[-1] = out[-1] + "," + t
+    if "(" not in s:                     # Klammer-Inhalt nie zerreißen
+        out = [y for x in out for y in _ohne_komma_trennen(x)]
+    if len(out) == 1:
+        return [satz]
+    fertig = []
+    for x in out:
+        x = x.strip().rstrip(" ,;")
+        x = x[:1].upper() + x[1:]
+        fertig.append(x if x.endswith((".", "!", "?")) else x + ".")
+    return fertig
+
+
 def _erg_satz(satz):
     """Ergebnis-Wortlaut eines diktierten Satzes (Nur-Befund): 3ac – CSA-Messwert nie ins Ergebnis."""
     if not _NB_CSA.search(satz or ""):
@@ -2514,7 +2643,7 @@ def _lk_zwei_regionen(saetze, teile):
     return out
 
 
-def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None):
+def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
     des Befunds), Pathologie ersetzt das Normal-Ergebnis des Abschnitts. Der fertige Befund kommt wie bisher aus der
@@ -2852,18 +2981,25 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                                                 # der Schräg-/Neuroforamenaufnahmen (statt „Regelrechte Darstellung der HWS.“)
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
+        # kaiscribe-ergebnis-aufzaehlung-n1: Komma-Kette „in einer Wurst“ → je eigenständige Aussage ein Ergebnispunkt
+        einh = ergebnis_einheiten(seite_erg + _erg_satz(rumpf)) if (aufzaehlen and alle_punkte and not ord_n) \
+            else [seite_erg + _erg_satz(rumpf)]
         if ist_punkt and erg and alle_punkte:   # n9 (kp RH11): Ergebnis-Sätze dieses Diktats je Abschnitt
-            t.setdefault("pkt", []).append((seite_erg + _erg_satz(rumpf), ord_n))
+            t.setdefault("pkt", []).extend((x, ord_n) for x in einh)
         if ist_punkt and erg and not t.get("erg_ersetzt"):
-            t["zeilen"][erg[0]] = (seite_erg + _erg_satz(rumpf)) if alle_punkte else rumpf
+            t["zeilen"][erg[0]] = einh[0] if alle_punkte else rumpf
             for zi in erg[1:]:
                 if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                     t["zeilen"][zi] = ""
             t["erg_ersetzt"] = True
             t["erg_letzt"] = erg[0]
+            for x in (einh[1:] if alle_punkte else []):
+                t["erg_letzt"] += 1
+                t["zeilen"].insert(t["erg_letzt"], x)
         elif alle_punkte and ist_punkt and erg and t.get("erg_ersetzt"):
-            t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
-            t["zeilen"].insert(t["erg_letzt"], seite_erg + _erg_satz(rumpf))
+            for x in einh:
+                t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
+                t["zeilen"].insert(t["erg_letzt"], x)
         if ord_n and erg:
             t.setdefault("ord", []).append((rumpf, ord_n))
         diktiert_saetze.append(rumpf)
@@ -2871,11 +3007,12 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if t.get("schwach") and not t.get("erg_ersetzt"):
             _, erg = _rest_abschnitt(t)
             if erg:
-                t["zeilen"][erg[0]] = t["schwach"][0]
+                schwach = [x for s_ in t["schwach"] for x in (ergebnis_einheiten(s_) if aufzaehlen else [s_])]
+                t["zeilen"][erg[0]] = schwach[0]
                 for zi in erg[1:]:
                     if not iblb_zeile(t["zeilen"][zi], ibl_saetze):
                         t["zeilen"][zi] = ""
-                for k, satz in enumerate(t["schwach"][1:], 1):
+                for k, satz in enumerate(schwach[1:], 1):
                     t["zeilen"].insert(erg[0] + k, satz)
                 t["erg_ersetzt"] = True
     if alle_punkte and _NB_ORGAN:

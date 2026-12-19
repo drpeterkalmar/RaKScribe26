@@ -211,7 +211,7 @@ def _saetze_abschnitt(zeilen, a, e, normal, diktiert_n):
                 continue
             n = _n(t)
             if any(n and d and (n == d or (len(d) > 12 and d in n)) for d in diktiert_n):
-                art = "DIAGNOSE" if _ohne_seite(t) in erg_n else "DIKTIERT"
+                art = "DIAGNOSE" if _im_ergebnis(t, erg_n) else "DIKTIERT"
             elif n in normal:
                 art = "NORMAL"
             elif _kl_satz(t):
@@ -220,6 +220,15 @@ def _saetze_abschnitt(zeilen, a, e, normal, diktiert_n):
                 art = "FEST"
             bef.append({"nr": len(bef) + 1, "zeile": i, "a": sa + lead, "e": se, "text": t, "art": art})
     return bef, erg
+
+
+def _im_ergebnis(t, erg_n):
+    """Befundsatz steht (ohne Seite) im Ergebnis – auch zerlegt in mehrere Punkte (kaiscribe-ergebnis-aufzaehlung-n1:
+    „A, b, c.“ im Befund = Punkte „A.“ „B.“ „C.“ im Ergebnis)."""
+    if _ohne_seite(t) in erg_n:
+        return True
+    teile = ng.ergebnis_einheiten(t) if hasattr(ng, "ergebnis_einheiten") else [t]
+    return len(teile) > 1 and all(_ohne_seite(x) in erg_n for x in teile)
 
 
 def _kl_satz(s):

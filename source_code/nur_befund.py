@@ -135,6 +135,9 @@ def saetze(text):
         for teil in _TRENN.split(t[a:e]):
             s = teil.strip()
             if s:
+                # kaiscribe-ergebnis-aufzaehlung-n1: nach gesprochenem „Punkt“/„neue Zeile“ beginnt der Satz groß
+                # („… Patella. etwas aufgeklappter …“ stand sonst klein im Befund)
+                s = s[0].upper() + s[1:] if s[0].islower() else s
                 out.extend(_senf_am_ende(s))
     return out
 
@@ -1714,7 +1717,8 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
     elif diktat.strip() and mammo_teile(intern)[1]:
         neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get("leistungen"))
     elif diktat.strip():
-        lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True)
+        lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True,
+                           aufzaehlen=ng.aufzaehlung_an(kuerzel))   # kaiscribe-ergebnis-aufzaehlung-n1
         um = getattr(lv, "umgeschrieben", None) or {}
         neu = normalsatz_ersetzen(lv.intern or intern, [_um(_mit_punkt(s), um) for s in D])
     else:

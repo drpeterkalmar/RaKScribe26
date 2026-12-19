@@ -2774,7 +2774,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/normalgeruest.py": [
-     "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None):"
+     "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False):"
     ]
    }
   },
@@ -4160,6 +4160,27 @@
     "source_code/nur_befund.py": [
      "def _nach_seite(glieder):",
      "def _satz_seite(satz):"
+    ]
+   }
+  },
+  {
+   "id": "nb-ergebnis-aufzaehlung",
+   "titel": "Ergebnis als Aufzählung auch beim Diktat „in einer Wurst“ (Nur-Befund, Schalter nur_befund_regeln.json ergebnis_aufzaehlung: rg an, kp aus): ein diktierter Ergebnis-Satz als Komma-Kette (oder ohne Komma mit Nebenbefund dahinter: „… Coxarthrose kleines … Os acetabuli … geringe Fibroostosen …“) wird im Ergebnis in eigenständige Aussagen zerlegt, je Aussage ein Punkt (ab 2 Punkten 1. 2. 3., je Untersuchung eigene Zählung, jede Nummer eigene Zeile). Wortlaut wörtlich, nur Satzanfang groß + Punkt am Ende. Zusammengehöriges bleibt ein Punkt („Erweiterte Malleolengabel mit 13 mm, verdächtig auf …“, „…, sowie am medialen …“, Eigenschafts-Ketten „11 mm messende, nicht vollständig kalzifizierte, wolkige Kalzifikation“); K&L-Klammer hängt am Arthrose-Punkt; Nebenbefunde nie an den Hauptpunkt. Unsicher → nicht trennen. Gesprochenes „Punkt“/„neue Zeile“ beginnt wie bisher einen neuen Punkt. Befund-Teil bleibt wie diktiert.",
+   "quelle": "Georg Riegler 19.12.2026 (Übung „Korrigieren RH72“, Knie bds. + OSG bds.: „Warum machst du keine Aufzählungen im Ergebnis?“; „Muss ich im Diktat Punkt nach jedem Abschnitt sagen oder kann ich einfach in einer Wurst diktieren?“; Nachtrag 18:11 RH78 Hüfte: „Hier gehört im Ergebnis das Os acetabuli als eigener Punkt sowie die geringen Fibroostosen am Trochanter major ebenso als eigener Punkt.“) – kaiscribe-ergebnis-aufzaehlung-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "notiz": "Soll-Fälle RH72-ERGEBNIS-AUFZAEHLUNG, RH78-NEBENBEFUND-EIGENER-PUNKT, RH72-PUNKT-NEUE-ZEILE, ERGEBNIS-KOMMAKETTE-EINZEL, ERGEBNIS-EIN-PUNKT-KOMMA, RH78-KP-UNVERAENDERT (+ RH43-ERGEBNIS-JE-UNTERSUCHUNG nachgezogen)",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def ergebnis_einheiten(satz):",
+     "def aufzaehlung_an(kuerzel):",
+     "def _ohne_komma_trennen(teil):"
+    ],
+    "source_code/nur_befund.py": [
+     "aufzaehlen=ng.aufzaehlung_an(kuerzel)"
+    ],
+    "nur_befund_regeln.json": [
+     "\"ergebnis_aufzaehlung\": {"
     ]
    }
   }

@@ -423,5 +423,11 @@
    "rg",
    "kp"
   ]
+ },
+ "ergebnis_aufzaehlung": {
+  "_doc": "Ergebnis als Aufzählung auch bei Diktat in einem Stück (kaiscribe-ergebnis-aufzaehlung-n1, Georg Riegler 19.12.2026, Übung „Korrigieren RH72“ Knie bds. + OSG bds.: „Warum machst du keine Aufzählungen im Ergebnis?“ / „Muss ich im Diktat Punkt nach jedem Abschnitt sagen oder kann ich einfach in einer Wurst diktieren?“): ein diktierter Ergebnis-Satz als Komma-Kette wird im Ergebnis in eigenständige Aussagen zerlegt, je Aussage ein Punkt (ab 2 Punkten „1. 2. 3.“, je Untersuchung eigene Zählung). Wortlaut wörtlich, nur Satzanfang groß und Punkt am Ende; was nicht sicher eine eigene Aussage ist („verdächtig auf …“, „sowie …“, „mit …“, Messwert, Seite) bleibt am Punkt davor. Der Befund-Teil bleibt wie diktiert. „Punkt“/„neue Zeile“ im Diktat beginnen wie bisher immer einen neuen Punkt. Regel: normalgeruest.ergebnis_einheiten. kuerzel = Ärzte mit dieser Regel (rg an; kp unverändert).",
+  "kuerzel": [
+   "rg"
+  ]
  }
 }
