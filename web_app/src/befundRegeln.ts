@@ -2394,10 +2394,13 @@ const KL_KOMP = /(?<![a-zäöüß])(superolateral|superomedial|kraniolateral|kra
 // n7 (Gutachter g2 RH94/RH140): Gelenk der Diagnose („am oberen Sprunggelenk“, „am MTP-I-Gelenk“). Sync: befund_regeln.py _kl_ort
 const KL_ORT_GEN = /[Aa][Rr][Tt][Hh][Rr][Oo][Ss][Ee]\s+des\s+((?:[a-zäöüß]+en\s+)?[A-ZÄÖÜ][a-zäöüß]+?gelenk)e?s(?![\wäöüß])/u;
 const KL_ORT_KURZ = /(?<![A-Za-z])((?:MTP|PIP|DIP|MCP|STT|CMC|TMT)(?:[- ](?:[IV]{1,3}|[1-5]))?)[- ]?(?:Gelenks?-?)?[Aa]rthrose/u;
+// kaiscribe-rh76-n1 (RH76): „radiokarpale Arthrose“ → am Radiokarpalgelenk. Sync: befund_regeln.py _KL_ORT_RK
+const KL_ORT_RK = /radio-?[ck]arpal/iu;
 const klOrt = (t: string): string => {
   const m = KL_ORT_GEN.exec(t || '');
   let ort = m ? m[1] : '';
   if (!ort) { const k = KL_ORT_KURZ.exec(t || ''); ort = k ? `${k[1].replace(/ /gu, '-')}-Gelenk` : ''; }
+  if (!ort && KL_ORT_RK.test(t || '')) ort = 'Radiokarpalgelenk';
   return ort ? `am ${ort}` : '';
 };
 // diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)

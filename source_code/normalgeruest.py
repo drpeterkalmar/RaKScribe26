@@ -1182,6 +1182,30 @@ def regionswort_weg(satz, titel):
     return rest[0].upper() + rest[1:]
 
 
+# kaiscribe-rh76-n1 (Georg 19.12.2026, Übung RH76 „im Ergebnis geringe radiokarpale linke Arthrose, linke gehört heraus“):
+# gebeugtes Seiten-Adjektiv MITTEN im diktierten Satz („radiokarpale linke Arthrose“, „am rechten Tuberculum“) fällt weg,
+# wenn der Abschnittstitel genau eine Seite nennt – die Seite steht im Titel (und setzt KaiScribe selbst ins Ergebnis).
+# Weicht das Adjektiv vom Titel ab, fällt es ebenso weg (STT-Rest wie bei RH76), dazu ein Prüf-Hinweis. Satzanfang
+# („Linke Hüfte …“, Zuordnung) und „beide/beiden“ bleiben; „links/rechts“ als Adverb bleibt (Ordi-Standard „… rechts“).
+_SEITE_ADJ_MITTE = re.compile(r"(?<=\S)\s+(rechte[nrs]?|linke[nrs]?)(?=\s+[A-Za-zÄÖÜäöüß])", re.I)
+
+
+def seitenadjektiv_weg(satz, titel):
+    """„Geringgradige radiokarpale linke Arthrose.“ im Abschnitt „Hand rechts in 2 Ebenen“ → („Geringgradige
+    radiokarpale Arthrose.“, "links") – zweiter Wert = abweichende Seite (sonst "")."""
+    ts = titel_seite(titel)
+    s = satz or ""
+    if ts not in ("rechts", "links"):
+        return s, ""
+    abw = ""
+    for m in list(_SEITE_ADJ_MITTE.finditer(s)):
+        sd = _SEITE_VOR.get(m.group(1).lower(), "")
+        if sd and sd != ts:
+            abw = sd
+    neu = _SEITE_ADJ_MITTE.sub("", s)
+    return (neu if neu != s else s), abw
+
+
 # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): diktierte Diagnosen, die
 # br.has_pathology nicht kennt (Fersensporn, Hallux valgus, Zustand nach Arthrodese …), sind trotzdem ergebnisrelevant –
 # vorher blieben sie als „Regionsname“ ganz weg bzw. das Ergebnis blieb „Regelrechte Darstellung …“ (Widerspruch).
@@ -1190,7 +1214,8 @@ _RELEVANT_ZUSATZ = re.compile(
     r"enthesi|exostos|akzessori|os (?:tibiale|trigonum|peroneum|naviculare|vesalianum)|prothes|\btep\b|"
     r"osteosynth|zyste|enostos|ganglion|\bpes\b|plattfu|spreizfu|senkfu|knickfu|hohlfu|fehlstellung|fehlhaltung|"
     r"hochstand|tiefstand|asymmetr|steilstell|streckhaltung|wiberg|dysplas|ankylos|blockwirbel|lyse|usur|erosion|"
-    r"hepatitis|konkrement|kongrement|lithiasis",   # n6 (Gutachter g1 RH7)
+    r"hepatitis|konkrement|kongrement|lithiasis|"   # n6 (Gutachter g1 RH7)
+    r"ulna[\s-]*(?:minus|plus)",                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
     re.I)
 _RELEVANT_NEG = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,30}$", re.I)
 
@@ -2835,6 +2860,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             rumpf = regionswort_weg(rumpf, teile[i]["titel"])
             if rumpf != s.strip():
                 umgeschrieben[s] = rumpf
+        if alle_punkte and _NB_WEITER:          # kaiscribe-rh76-n1: „radiokarpale linke Arthrose“ → ohne Seiten-Adjektiv
+            r2, abw = seitenadjektiv_weg(rumpf, teile[i]["titel"])
+            if r2 != rumpf:
+                rumpf = r2
+                umgeschrieben[s] = rumpf
+                if abw:
+                    hinweise.append(f"„{s[:50]}“ – Seite „{abw}“ weicht vom Titel ab, im Text weggelassen (bitte prüfen)")
         seite_erg = ""
         if alle_punkte:                         # n5: Phlebo „beider Beine“ – „Rechts …“/„Links …“ wählt die Seiten-Zeile
             seite_erg, rumpf, nur_seite = _bein_seite(teile[i], rumpf)

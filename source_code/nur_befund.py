@@ -138,7 +138,25 @@ def saetze(text):
                 # kaiscribe-ergebnis-aufzaehlung-n1: nach gesprochenem „Punkt“/„neue Zeile“ beginnt der Satz groß
                 # („… Patella. etwas aufgeklappter …“ stand sonst klein im Befund)
                 s = s[0].upper() + s[1:] if s[0].islower() else s
-                out.extend(_senf_am_ende(s))
+                for s in _eigener_punkt(s):     # kaiscribe-rh76-n1: Ulna-Variante eigener Satz
+                    out.extend(_senf_am_ende(s))
+    return out
+
+
+# kaiscribe-rh76-n1 (Georg 19.12.2026, Übung RH76 + Nachtrag 1 „Ulna-Minus-Variante = EIGENER nummerierter Punkt“): eine
+# ohne Satzpunkt angehängte Ulna-Minus/Plus-Variante („… Rissbildung des skapholunären Ligaments Ulna minus Variante mit
+# -5 mm“) ist ein eigener Satz – damit eigener Befundsatz und eigener Ergebnis-Punkt.
+_EIGENER_PUNKT = re.compile(r"(?<=[\wäöüß)])[\s,;]+(?:und\s+|sowie\s+)?(?=[Uu]lna[\s-]+(?:[Mm]inus|[Pp]lus)[\s-]*[Vv]ariante)")
+
+
+def _eigener_punkt(s):
+    teile = [x.strip() for x in _EIGENER_PUNKT.split(s) if x.strip()]
+    if len(teile) < 2:
+        return [s]
+    out = []
+    for i, x in enumerate(teile):
+        x = x[0].upper() + x[1:]
+        out.append(x if (x[-1] in ".!?" or i == len(teile) - 1) else x + ".")
     return out
 
 
@@ -1541,6 +1559,37 @@ _HAND_TITEL = re.compile(r"hand|finger|daumen|mittelhand", re.I)
 _VENEN_TITEL = re.compile(r"vene|phlebo|thrombos", re.I)
 
 
+# kaiscribe-rh76-n1 (Georg 19.12.2026, Übung RH83: „Unterschenkel Drittel kann man entweder zusammenschreiben oder einen
+# Verbindungsstrich …“): getrennt erkannte Komposita zusammenschreiben (Standard: zusammen, kein Bindestrich). Liste aus
+# RH83/RH85/RH76 + STT-Rohtext der Ordi-Läufe ab 01.10.2026 (365 Läufe: Klavikula Fraktur, Bursitis/Chondrokalzinose
+# Zeichen, Jones Fraktur …). Nur eindeutige Paare (erstes Wort aus fester Liste), nie über Satzzeichen hinweg.
+_KOMP_REGION = (r"Unterschenkel|Oberschenkel|Unterarm|Oberarm|Femur|Tibia|Fibula|Humerus|Radius|Ulna|Klavikula|Clavicula|"
+                r"Metakarpale|Metatarsale|Mittelfuß|Mittelhand")
+_KOMP_KNOCHEN = (r"Klavikula|Clavicula|Radius|Humerus|Femur|Tibia|Fibula|Patella|Skaphoid|Scaphoid|Kalkaneus|Calcaneus|"
+                 r"Rippen|Wirbelkörper|Olekranon|Akromion|Acromion|Sternum|Skapula|Scapula|Metakarpale|Metatarsale")
+_KOMP_SEHNE = (r"Supraspinatus|Infraspinatus|Subscapularis|Subskapularis|Teres-minor|Achilles|Bizeps|Trizeps|Quadrizeps|"
+               r"Quadriceps|Patellar|Peroneus|Peronaeus|Tibialis-posterior|Tibialis-anterior|Glutaeus-medius|Gluteus-medius")
+_KOMPOSITA = (
+    (re.compile(r"\b(" + _KOMP_REGION + r")\s+(Drittels?|Hälfte|Schaftes|Schaft|Kopfes|Kopf|Köpfchens|Köpfchen|Hals(?:es)?)\b"),
+     lambda m: m.group(1) + m.group(2).lower()),
+    (re.compile(r"\b(" + _KOMP_KNOCHEN + r")\s+(Fraktur(?:en)?)\b"), lambda m: m.group(1) + m.group(2).lower()),
+    (re.compile(r"\b(" + _KOMP_SEHNE + r")\s+(Sehnen?)\b"), lambda m: m.group(1) + m.group(2).lower()),
+    (re.compile(r"\b([A-ZÄÖÜ][a-zäöüß]{3,}(?:ose|itis))\s+(Zeichen)\b"), lambda m: m.group(1) + "zeichen"),
+    (re.compile(r"\b(Jones|Monteggia|Galeazzi|Colles|Smith|Bennett|Rolando|Maisonneuve|Weber)\s+(Fraktur(?:en)?)\b"),
+     lambda m: m.group(1) + "-" + m.group(2)),
+    (re.compile(r"\b[Uu]lna[\s-]+([Mm]inus|[Pp]lus)[\s-]*[Vv]ariante\b"), lambda m: "Ulna-" + m.group(1).capitalize() + "-Variante"),
+)
+
+
+def komposita(text):
+    """„am mittleren Unterschenkel Drittel“ → „am mittleren Unterschenkeldrittel“, „Femur Schaft“ → „Femurschaft“,
+    „Ulna minus Variante“ → „Ulna-Minus-Variante“ (kaiscribe-rh76-n1)."""
+    t = text or ""
+    for rx, ers in _KOMPOSITA:
+        t = rx.sub(ers, t)
+    return t
+
+
 def schreibweisen_nb(intern):
     zeilen, titel = (intern or "").split("\n"), ""
     for i, z in enumerate(zeilen):
@@ -1554,7 +1603,7 @@ def schreibweisen_nb(intern):
             z = re.sub(r"(?<![\wäöüß])MTP(?=[\s-]|$)", "MCP", z)
         if _VENEN_TITEL.search(titel):
             z = re.sub(r"(?<![\wäöüß])DVT(?![\wäöüß])", "TVT", z)
-        zeilen[i] = z
+        zeilen[i] = komposita(z)          # kaiscribe-rh76-n1: Komposita (rg + kp, gleiche Kette)
     return "\n".join(zeilen)
 
 

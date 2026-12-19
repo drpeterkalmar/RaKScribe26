@@ -3261,6 +3261,11 @@ _KL_ORT_GEN = re.compile(r"(?i:arthrose)\s+des\s+((?:[a-zäöüß]+en\s+)?[A-ZÄ
 _KL_ORT_KURZ = re.compile(r"(?<![A-Za-z])((?:MTP|PIP|DIP|MCP|STT|CMC|TMT)(?:[- ](?:[IV]{1,3}|[1-5]))?)[- ]?(?:Gelenks?-?)?[Aa]rthrose")
 
 
+# kaiscribe-rh76-n1 (Georg 19.12.2026, Übung RH76): „Geringgradige radiokarpale Arthrose“ / „Radiokarpalarthrose“ → Ort
+# „am Radiokarpalgelenk“ vor dem K&L-Standardsatz (Hand-Titel zeigt viele Gelenke). Sync: befundRegeln.ts KL_ORT_RK
+_KL_ORT_RK = re.compile(r"radio-?[ck]arpal", re.I)
+
+
 def _kl_ort(t):
     """n7: Gelenk der K&L-Diagnose („am oberen Sprunggelenk“) oder ""."""
     m = _KL_ORT_GEN.search(t or "")
@@ -3268,6 +3273,8 @@ def _kl_ort(t):
     if not ort:
         m = _KL_ORT_KURZ.search(t or "")
         ort = (m.group(1).replace(" ", "-") + "-Gelenk") if m else ""
+    if not ort and _KL_ORT_RK.search(t or ""):     # kaiscribe-rh76-n1 (RH76): „radiokarpale Arthrose“ → am Radiokarpalgelenk
+        ort = "Radiokarpalgelenk"
     return ("am " + ort) if ort else ""
 # diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)
 _KL_KOMP_FP = re.compile(r"(femoropatellar|retropatellar|patellofemoral)")

@@ -621,6 +621,13 @@ def grundregeln_nb(intern, diktat, templates=None, normal=()):
 
 
 _EIGEN = re.compile(r"gelenks?spalt|osteophyt|sklerosi|randzack|randzuschärf|verschmäler|zystenbild|geröllzyst", re.I)
+# kaiscribe-rh76-n1 (Übung RH76): „Erweiterung des skapholunären Gelenkspaltes …“ beschreibt eine Bandläsion, keine
+# Arthrose – zählt nicht als eigene Arthrose-Beschreibung (sonst fiel die radiokarpale Arthrose-Beschreibung weg)
+_NICHT_EIGEN = re.compile(r"erweiter|diastase|klaff|skapholun|scapholun|lunotriquetr|weite[nrs]?\b|\bweit\b", re.I)
+
+
+def _eigen_satz(s):
+    return bool(_EIGEN.search(s or "")) and not _NICHT_EIGEN.search(s or "")
 
 
 def _eigene_beschreibung_gewinnt(alt, neu, normal=()):
@@ -642,7 +649,7 @@ def _eigene_beschreibung_gewinnt(alt, neu, normal=()):
             alt_s = [s for z in teil_alt[bef_alt[0]:bef_alt[1]] for s in _saetze(z)]
             neu_s = {s for z in teil_neu[bef_neu[0]:bef_neu[1]] for s in _saetze(z)}
             # eigene Beschreibung, die der K&L-Standardsatz ersetzt hat → kommt an seine Stelle zurück
-            fehlt = [s for s in alt_s if s not in neu_s and _EIGEN.search(s) and "arthros" not in s.lower()
+            fehlt = [s for s in alt_s if s not in neu_s and _eigen_satz(s) and "arthros" not in s.lower()
                      and _n(s) not in normal]
             bef = [_ohne_diagnose_satz(_ohne_neue_kl(z, set(alt_s), fehlt), normal)
                    for z in teil_neu[bef_neu[0]:bef_neu[1]]]
@@ -656,7 +663,7 @@ def _eigen_beschrieben(zeilen, normal):
     for z in zeilen:
         for a, e in br.saetze_mit_lage(z):
             s = z[a:e].strip()
-            if s and _EIGEN.search(s) and "arthros" not in s.lower() and _n(s) not in normal:
+            if s and _eigen_satz(s) and "arthros" not in s.lower() and _n(s) not in normal:
                 return True
     return False
 
