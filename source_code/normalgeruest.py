@@ -1210,6 +1210,9 @@ def _nb_zusatz(satz):
         if m.group(0).lower() == "knoten" and re.search(r"lymphknoten", satz or "", re.I) and _nur_normal(satz) \
                 and re.match(r"\s*(?:ansonsten|im übrigen|sonst)\b", satz or "", re.I):
             continue                            # n8 (RH31): „Ansonsten unauffällige Lymphknotenstationen.“ ist normal
+        if m.group(0).lower() == "raumforderung" and re.search(r"(?<![\wäöüß])(?:kein\w*|ohne|nicht)(?![\wäöüß])",
+                                                               (satz or "")[:m.start()], re.I):
+            continue                            # n10: „Kein Nachweis einer soliden oder zystischen Raumforderung.“
         if not _RELEVANT_NEG.search((satz or "")[:m.start()]):
             return True
     return False
@@ -1758,13 +1761,13 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
      r"keine?\s+(?:pathologisch\w*\s+)?lymphknoten"),
     (r"(?<!kein )(?<!keinen )erguss|ergüsse|freie\s+flüssigkeit\b(?!.*kein)", r"kein\w*\s+(?:nachweis\s+)?(?:freier\s+flüssigkeit|"
      r"\w*erguss)"),
-    # n10 (Gutachter g6 kp RH11): parailiacale Lymphknoten ↔ „Parailiacal beidseits keine Auffälligkeiten.“
-    (r"(?:lymph\w*|lk)\b[^.;]{0,120}parailia[ck]\w*|parailia[ck]\w*\s+(?:\w+\s+){0,3}(?:lymph\w*|bis\s+\d)",
-     r"^\s*parailia[ck]\w*\s+(?:beidseits\s+)?keine\s+auffälligkeiten"),
     (r"ac-?gelenk\w*\s*arthros|acromioclavicular\w*\s*arthros|ac-arthros|arthrose\s+(?:im|des)\s+ac-gelenk|"
      r"\bacg-?\s*(?:gelenk\w*)?\s*arthros",
      r"ac-gelenk\w*\s+(?:ist\s+)?(?:altersentsprechend|unauffällig|regelrecht|normal)"),
     (r"ulna[- ]?(?:plus|minus)", r"neutralstellung\s+der\s+ulna"),
+    # n10 (Gutachter g6/g7 RH10 04.12.): retroperitoneale Raumforderung ↔ „Die Aorta und Vena cava von normalem Verlauf …“
+    (r"retroperitone\w*\s+(?:\w+\s+){0,2}raumforderung|raumforderung\s+(?:\w+\s+){0,3}retroperitone",
+     r"^\s*die\s+aorta\s+und\s+vena\s+cava\s+von\s+normalem"),
     (r"hallux|metatarsus\s+primus|krallenzeh|hammerzeh|digitus\s+\w+\s+(?:varus|valgus)",
      r"stellung\s+der\s+phalangen"),
     (r"überdachung|pfannendach\w*\s+(?:steil|dysplas|flach)|hüftdysplas", r"pfannendäch|pfannendach"),
@@ -2190,8 +2193,26 @@ def _schulter_normal(t, bef, rumpf):
     Subscapularissehne, Supraspinatussehne und die Infraspinatussehne intakt …“; Befund der langen Bizepssehne streicht
     „Regelrechte Darstellung des Caput longum …“; Bursitis subacromialis → „Ansonsten, soweit sonomorphologisch fassbar,
     regelrechte Darstellung des subacromialen Raums.“ und „Die Bursa … ohne Wandverdickung …“ fällt weg."""
-    if not re.search(r"schulter", t.get("titel") or "", re.I) or re.match(r"(?:kein|keine|ohne|unauffällig|regelrecht)\w*\b",
-                                                                         rumpf or "", re.I):
+    if not re.search(r"schulter", t.get("titel") or "", re.I):
+        return False
+    mn = re.match(r"\s*(?:unauffällige|regelrechte)\s+darstellung\s+der\s+(supraspinatus|infraspinatus|subscapularis)sehne\.?\s*$",
+                  rumpf or "", re.I)
+    if mn:      # n10 (Gutachter g7 kp RH45): „Unauffällige Darstellung der Infraspinatussehne.“ ersetzt den Rest-Satz
+        r_ = rumpf.strip()  # „Die Infraspinatussehne intakt …“ (nur noch diese Sehne) statt zusätzlich am Ende zu stehen
+        for zi in bef:
+            z = t["zeilen"][zi]
+            for a, e in br.saetze_mit_lage(z, ordinal=True):
+                x = z[a:e].strip()
+                if re.match(r"die\s+" + mn.group(1) + r"sehne\s+intakt\b", x, re.I) and r_ in t["zeilen"][bef[-1]] + z:
+                    z2 = z[:a] + "\x00" + z[e:]
+                    z2 = z2.replace(r_, "", 1)
+                    t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z2.replace("\x00", r_)).strip()
+                    for zj in bef:
+                        if zj != zi and r_ in t["zeilen"][zj]:
+                            t["zeilen"][zj] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zj].replace(r_, "", 1)).strip()
+                    return True
+        return False
+    if re.match(r"(?:kein|keine|ohne|unauffällig|regelrecht)\w*\b", rumpf or "", re.I):
         return False
     path = [m for m in re.finditer(_SCHULTER_PATH, rumpf, re.I) if not _RELEVANT_NEG.search(rumpf[max(0, m.start() - 25):m.start()])]
     if not path and not re.search(r"bursitis|wandverdick", rumpf, re.I):
@@ -2297,7 +2318,25 @@ def _fraktur_form_weg(t, bef, rumpf):
     return False
 
 
-_ZN_FRAGMENT = re.compile(r"((?:(?:rechts|links)\s*:\s*)?(?:bei\s+)?(?:z\.\s*n\.|zustand\s+nach)\s+[^.,;:]{2,40}?)\.$", re.I)
+_PARAILIACAL_LK = re.compile(r"(?:lymph\w*|\blk)\b[^.;]{0,120}parailia[ck]\w*|parailia[ck]\w*\s+(?:\w+\s+){0,3}"
+                             r"(?:lymph\w*|bis\s+\d)", re.I)
+
+
+def _parailiacal_weg(t, bef, rumpf):
+    """n10 (Gutachter g6 kp RH11): diktierte parailiacale Lymphknoten ↔ „Parailiacal beidseits keine Auffälligkeiten.“ – der
+    Normalsatz fällt weg. → True, wenn geändert."""
+    if not _PARAILIACAL_LK.search(rumpf or "") or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
+        return False
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            if re.match(r"parailia[ck]\w*\s+(?:beidseits\s+)?keine\s+auffälligkeiten", z[a:e].strip(), re.I):
+                t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + " " + z[e:]).strip()
+                return True
+    return False
+
+
+_ZN_FRAGMENT = re.compile(r"((?:(?:rechts|links)\s*:\s*)?bei\s+(?:z\.\s*n\.|zustand\s+nach)\s+[^.,;:]{2,40}?)\.$", re.I)
 
 
 def _nb_saetze(text, alle_punkte):
@@ -2621,6 +2660,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             _schulter_normal(t, bef, rumpf)
             _tep_vorlage(t, bef, rumpf)
             _fraktur_form_weg(t, bef, rumpf)
+            _parailiacal_weg(t, bef, rumpf)
             _nb_neg_thema(t, bef, rumpf)
         if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf):
             t.setdefault("schwach", []).append(rumpf)
