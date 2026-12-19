@@ -82,3 +82,22 @@ Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-4/folge5.prompt` (beide N
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
 19.12. ab 03:30 mit 3.35.60 (bzw. 3.35.61, sobald freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-5 (Sa 19.12.2026, Lauf 03:31–03:40)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 03:36 mit **3.35.61** erneut **belegt** → Glied 6 eingereiht.
+
+- Ziel jetzt nur 3.35.61 (NACHTRAG 02:57; `docs/freigabe/3.35.61.json` auf main, Prüfung „FREIGABE 3.35.61 OK“ im exe-Lauf).
+- Lage 03:33: CASWS08 „laeuft“ (alter_min=1, 3.35.56), übrige PCs beendet; letzte Diktat-Ablage vor 861 min.
+- EXE 3.35.61 frisch aus `gh release download 3.35.61` (sha256 cba54892…846436 = Soll), Hochladen „gleich“.
+  `vm_tausch.py exe 3.35.61 … --trotzdem` 03:36: `KS_TAUSCH=belegt` („nicht umbenennbar“). Nichts an CASWS08/casmed.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+- Logs: `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-5/exe.txt`.
+
+## Weiter
+`kaiscribe-3-35-59-tausch-wiederholen-6`, not_before 19.12. 05:40, `--after` Glied 5, Antwort telegram:-5447406641;
+Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-5/folge6.prompt` (alle drei NACHTRÄGE, Ziel 3.35.61). Antwort Glied 5 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
+19.12. ab 05:40 mit 3.35.61 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
