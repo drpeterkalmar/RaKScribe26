@@ -267,3 +267,30 @@ Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch auf 3.35.67 versuc
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56. Die freigegebene 3.35.67 ist bereit, aber KaiScribe ist an CASWS08
 noch offen. Nächster Tauschversuch automatisch ab 19.12. 22:30, danach alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-14 (Sa 19.12.2026, Lauf 20:56–21:10) – TAUSCH GELUNGEN
+
+Stand: X: = **3.35.67** (sha 3f385da38e21, 57819839 B). Kette beendet (kein Folgejob).
+
+- Anlass: Peter 20:42 „schließ das Ding“ → Hermes beendete KaiScribe an CASWS08 20:53 per RDP (taskkill /T);
+  Lebenszeichen CASWS08 steht seit 20:52:55 (Lage zeigt danach „laeuft“ mit wachsendem alter_min = veraltet).
+- Ziel 3.35.67: `freigabe.py ok 3.35.67 --commit 3.35.67` = OK; 3.35.68/69/70 ohne Beleg auf main → nicht genommen.
+  Release-EXE frisch geladen (`~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-14/rel3.35.67/`), 57819839 B, sha256 3f385da3…05b6 = Soll.
+- 20:58:43 `vm_tausch.py exe 3.35.67 … --trotzdem`: `KS_TAUSCH=ok`, alt e54c160ff885 (3.35.56) → Sicherung
+  `KaiScribe.exe.vor3.35.67-20261219-205837.alt`, neu 3f385da38e21 zurückgelesen. Ruhe: letzte Diktat-Ablage vor 1906 min, keine Diktat-Brücke aktiv.
+- Rückweg belegt (wie RUECKWEG.md): 20:59:59 `vm_tausch.py zurueck` → `KS_TAUSCH=ok SCHRITT=zurueck`, X: wieder e54c160ff885
+  (57737052 B); 21:02:05 erneut `exe 3.35.67` → `KS_TAUSCH=ok`, X: 3f385da38e21 (57819839 B), Sicherung jetzt
+  `KaiScribe.exe.vor3.35.67-20261219-210158.alt` (sha e54c160ff885 = 3.35.56). Rückweg ab jetzt: `vm_tausch.py zurueck` → 3.35.56.
+- Abnahme ohne Befund-PC-Klicks: Freigabe-Beleg 3.35.67 (Soll-EXE 276/276 inkl. NB-MAMMO-RH58-VB-UEBER-SONO,
+  NB-MAMMO-RH74-UNVERAENDERT, NB-MAMMO-OHNE-VB-GRUND, NB-SENF-IN-DEN-TEXT, NB-SENF-STT-SENFIN, NB-SENF-AM-ENDE; VM-Gate
+  1007/1007; Windows-UI-Test der EXE 50491760707 grün). Eigene Gast-Probe auf der VM in diesem Lauf nicht nachgefahren
+  (Leicht-Spur, VM-Probe der EXE lief bei der Freigabe). Nichts an CAS/casmed/CASWS08, nichts an der VM-KaiScribe (Übung/Wächter).
+- Offen: Kontrolle am ersten echten rg-Fall Mo 21.12. (Log nur lesen, `tools/vm/x_lauf_hetzner.py`: 0 Traceback, Version 3.35.67
+  im Lebenszeichen CASWS08, Mammo mit Vorbefund ohne [MASKE]-Zeile, Senf-Befehl). Die Wächter stellen sich beim nächsten Start selbst um.
+
+## Abschluss
+KaiScribe 3.35.67 ist live in der Ordi (X: getauscht 21:02, Rückweg auf 3.35.56 getestet).
+Neu ab Montag: Der Vorbefund kommt auch an, wenn er 1 s später geliefert wird (alle Untersuchungsarten).
+Keine Mammo-Maske mehr links für rg; „Senf in den Text übernehmen“ wirkt als Befehl.
+Dazu: Kompakt (kp) nutzt jetzt dieselbe Befund-Kette wie rg (Ergebnis je Untersuchung, kein „bds“ im Text),
+plus die Diagnose-/Beschreibungs-Verbesserungen (Schulter-Sono, Prothesen, Hüfte/Becken, Lymphknoten je Region).
