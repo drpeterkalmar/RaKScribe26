@@ -122,3 +122,23 @@ Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-6/folge7.prompt` (alle NA
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
 19.12. ab 07:50 mit 3.35.62 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-7 (Sa 19.12.2026, Lauf 07:56–08:05)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 08:00 mit **3.35.63** erneut **belegt** → Glied 8 eingereiht.
+
+- Ziel jetzt nur 3.35.63 (NACHTRAG 07:43; Freigabe-Beleg auf main, Commit 0df14c9, „FREIGABE 3.35.63 OK freigegeben 07:37:22“).
+- EXE 3.35.63 frisch aus `/opt/homebrew/bin/gh release download 3.35.63` (57789574 B, sha256 1f8d0779…634b6f = Soll),
+  Hochladen „gleich“. `~/.local/bin/gh` und `timeout` gibt es am Mac nicht (im Folge-Prompt korrigiert).
+- Lage 07:58: CASWS08 „laeuft“ (alter_min=0, 3.35.56), übrige PCs beendet; letzte Diktat-Ablage vor 1126 min.
+- `vm_tausch.py exe 3.35.63 … --trotzdem` 08:00: `KS_TAUSCH=belegt` („nicht umbenennbar“). Nichts an CASWS08/casmed.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+- Logs: `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-7/exe.txt`.
+
+## Weiter
+`kaiscribe-3-35-59-tausch-wiederholen-8`, not_before 19.12. 10:00, `--after` Glied 7, Antwort telegram:-5447406641;
+Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-7/folge8.prompt` (NACHTRÄGE, Ziel 3.35.63). Antwort Glied 7 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
+19.12. ab 10:00 mit 3.35.63 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
