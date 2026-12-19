@@ -5,7 +5,7 @@ Kompakt mitverbessern).
  A  Schalter + Datentabelle (nur_befund_regeln.json → normalsatz_widerspruch): rg + kp, Regeln aus der Wortlaut-Liste
  B  Schablone im Code ≡ tools/wortlaut/zerlegen.schablone (die Tabelle ist so gespeichert)
  C  Regel 1: jeder diktierte Satz ohne Normal-/Verneinungsaussage ist Befund („Pankreaslipomatose.“ ist kein Regionsname)
- D  Regel 2a: verneinte Aufzählung wird auf den nicht betroffenen Teil gekürzt („Ansonsten …“), alle Glieder → weg
+ D  Regel 2a: verneinte Aufzählung wird auf den nicht betroffenen Teil gekürzt (ohne „Ansonsten“, Georg RH25), alle Glieder → weg
  E  Regel 2c: Normalsatz-Thema ↔ Befund-Art; Verneinungen („Keine Luxation im AC-Gelenk.“) und „übrige“ bleiben
  F  Regel 3/4-Sicherheitsnetz: genau EINE „bitte prüfen“-Zeile, nie im Text
  G  Regel 4 Lernen: gelöschter Normalsatz in der Übungs-Korrektur → Kandidat in der Abendliste
@@ -59,18 +59,18 @@ check("C „Pankreaslipomatose.“/„Nierenzyste rechts.“ sind keine Regionsn
 # D
 MS = ("Mammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider oder "
       "zystischer Läsionen oder Architekturstörungen.")
-check("D Zyste → „zystischer“ weg, Rest mit „Ansonsten“",
-      ng._negliste_kuerzen(MS, ["Mehrere Zysten beidseits."]) == "Mammasonographie: Ansonsten beidseits regelrechte "
+check("D Zyste → „zystischer“ weg, Rest ohne „Ansonsten“ (Georg RH25)",
+      ng._negliste_kuerzen(MS, ["Mehrere Zysten beidseits."]) == "Mammasonographie: Beidseits regelrechte "
       "echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen.",
       ng._negliste_kuerzen(MS, ["Mehrere Zysten beidseits."]))
 check("D Zyste + Fibroadenom (RH25) → nur Architekturstörungen bleiben",
-      ng._negliste_kuerzen(MS, ["Mehrere Zysten beidseits.", "Fibroadenom links."]) == "Mammasonographie: Ansonsten "
-      "beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis von Architekturstörungen.")
+      ng._negliste_kuerzen(MS, ["Mehrere Zysten beidseits.", "Fibroadenom links."]) == "Mammasonographie: "
+      "Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis von Architekturstörungen.")
 check("D „Keine intra- oder periartikulären Verkalkungen.“ ↔ Tendinosis calcarea → ganz weg",
       ng._negliste_kuerzen("Keine intra- oder periartikulären Verkalkungen.", ["Tendinosis calcarea der Supraspinatussehne."])
       == "")
 check("D Verneinung im Diktat bejaht nichts", ng._negliste_kuerzen(MS, ["Fibroadenom links.", "Keine Zysten."]) ==
-      "Mammasonographie: Ansonsten beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis "
+      "Mammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis "
       "zystischer Läsionen oder Architekturstörungen.", ng._negliste_kuerzen(MS, ["Fibroadenom links.", "Keine Zysten."]))
 check("D „der übrigen Halsweichteile“ bleibt", ng._negliste_kuerzen(
     "Symmetrische Darstellung der übrigen Halsweichteile, kein Nachweis pathologischer Raumforderungen.",

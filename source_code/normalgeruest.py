@@ -2956,12 +2956,8 @@ def _negliste_kuerzen(x, befunde):
         if re.search(r"nachweis\s*$", kopf, re.I) and re.match(r"[A-ZÄÖÜ]", k_neu):
             kopf = kopf.rstrip() + " von "
         neu_x = x[:m.start()] + kopf + k_neu + hinten
-    # Rest bleibt eine Normalaussage neben dem Befund → „Ansonsten …“
-    mk = _MARKE.match(neu_x)
-    rumpf = neu_x[mk.end():] if mk else neu_x
-    if rumpf and (_NSR_ALLG.search(rumpf) or _NSR_NEG.match(rumpf)):
-        rumpf = "Ansonsten " + rumpf[0].lower() + rumpf[1:]
-    return ((mk.group(0) if mk else "") + rumpf).strip()
+    # Rest bleibt ohne „Ansonsten“ (Georg RH25 19.12.2026, Soll RH25-MAMMA-*: Normalsatz nur gekürzt)
+    return neu_x.strip()
 
 
 # Regel 2c: Normalsatz-THEMA ↔ Befund-Art (allgemein, alle Untersuchungsarten; aus dem Gutachter-Lauf 19.12. über 1.240

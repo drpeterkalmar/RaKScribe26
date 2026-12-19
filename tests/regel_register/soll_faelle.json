@@ -7128,7 +7128,7 @@
      "text": "Rechts bei 10 Uhr einfache Zyste 6 mm. BI-RADS 2."
     }
    ],
-   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Ansonsten beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Rechts bei 10 Uhr einfache Zyste 6 mm.\n\n## Ergebnis\nRechts bei 10 Uhr einfache Zyste 6 mm.\nBIRADS: 2"
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Rechts bei 10 Uhr einfache Zyste 6 mm.\n\n## Ergebnis\nRechts bei 10 Uhr einfache Zyste 6 mm.\nBIRADS: 2"
   },
   {
    "id": "NB-MAMMO-KP-AUS",
@@ -10299,7 +10299,7 @@
      "text": "Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS. Kein pathologisches Wirbelgleiten."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS. Der Spinalkanal ist normal weit.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS.",
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS. Der Spinalkanal ist normal weit.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung.\n3. Spondylarthrose und Uncovertebralarthrose der HWS.",
    "soll_geaendert": "19.12.2026 kaiscribe-diagnose-beschreibung-n11 (Gutachter g7 kp RH34): Atlantodentalarthrose streicht „Regelrechte Darstellung des Dens axis.“"
   },
   {
@@ -12645,7 +12645,7 @@
      "text": "Mehrere Zysten beidseits. Größenstationäres Fibroadenom links im axillären Quadranten."
     }
    ],
-   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Ansonsten beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis von Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Mehrere Zysten beidseits. Größenstationäres Fibroadenom links im axillären Quadranten.\n\n## Ergebnis\n1. Mehrere Zysten beidseits.\n2. Größenstationäres Fibroadenom links im axillären Quadranten."
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis von Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Mehrere Zysten beidseits. Größenstationäres Fibroadenom links im axillären Quadranten.\n\n## Ergebnis\n1. Mehrere Zysten beidseits.\n2. Größenstationäres Fibroadenom links im axillären Quadranten."
   },
   {
    "id": "NS-SONO-ABD-ORGAN",
