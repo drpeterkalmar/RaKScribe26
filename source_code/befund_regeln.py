@@ -1269,6 +1269,12 @@ def saetze_mit_lage(text, ordinal=False):
                 # Ordinal-Befehl endet der Satz immer (sonst blieb „Zweitens“ im Ergebnispunkt stehen)
                 out.append((start, i + 1))
                 start = i + 1
+            elif ordinal and ch == "." and re.search(r"\bHepatitis\s+[A-E]$", text[start:i]) \
+                    and re.match(r" [A-ZÄÖÜ]", text[i + 1:i + 3]):
+                # kaiscribe-diagnose-beschreibung-n6 (Gutachter RH7): „Bekannte Hepatitis C. Gallenblasenkonkrement.“ –
+                # der Großbuchstabe ist der Hepatitis-Typ, keine Abkürzung („C.“ war sonst kein Satzende)
+                out.append((start, i + 1))
+                start = i + 1
             elif ch != "." or not (wort in _WID_ABK or re.fullmatch(r"[a-zäöü](?:\.-?[a-zäöü])*", wort or "-")):
                 out.append((start, i + 1))
                 start = i + 1
@@ -3217,6 +3223,8 @@ def _kl_ergebnis(punkte, dk):
             adj1, diag, s1, adj2, s2 = md.groups()
             if s1 != s2:
                 a = f"{adj1}{diag} {s1}."
+                if adj1.strip().endswith("e") and not adj2.endswith("e"):
+                    adj2 += "e"             # n6 (Gutachter g1 RH73): „… rechts und mittelgradig links“ → „Mittelgradige …“
                 b2 = f"{adj2[:1].upper()}{adj2[1:]} {diag} {s2}."
                 out += [a, b2]
                 aend.append(f"Arthrose je Seite: {a} / {b2}")

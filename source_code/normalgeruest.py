@@ -1132,7 +1132,8 @@ _RELEVANT_ZUSATZ = re.compile(
     r"sporn|hallux|valgus|varus|valgum|varum|valga|vara\b|arthrodes|zustand nach|status post|\bz\.\s?n\.|fibroost|"
     r"enthesi|exostos|akzessori|os (?:tibiale|trigonum|peroneum|naviculare|vesalianum)|prothes|\btep\b|"
     r"osteosynth|zyste|enostos|ganglion|\bpes\b|plattfu|spreizfu|senkfu|knickfu|hohlfu|fehlstellung|fehlhaltung|"
-    r"hochstand|tiefstand|asymmetr|steilstell|streckhaltung|wiberg|dysplas|ankylos|blockwirbel|lyse|usur|erosion",
+    r"hochstand|tiefstand|asymmetr|steilstell|streckhaltung|wiberg|dysplas|ankylos|blockwirbel|lyse|usur|erosion|"
+    r"hepatitis|konkrement|kongrement|lithiasis",   # n6 (Gutachter g1 RH7)
     re.I)
 _RELEVANT_NEG = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,30}$", re.I)
 
@@ -1317,6 +1318,9 @@ def _nur_region(satz):
     """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
     worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
     worte = [w for w in worte if w]
+    # n6 (Gutachter g1 RH7): „Gallenblasenkonkrement.“ ist ein Befund, keine Abschnittswahl (Region steckt nur im Wort)
+    if re.search(r"konkrement|kongrement|\w+steine?\b|lithiasis|polyp", satz or "", re.I):
+        return False
     return bool(worte) and all(w in cv._FUELL or w in _NUR_REGION_FUELL or cv.regionen(w) for w in worte)
 
 
@@ -1327,6 +1331,19 @@ _NUR_REGION_FUELL = {"stehend", "liegend", "stand", "stehen", "liegen", "belaste
                      "kontrolle", "verlaufskontrolle", "kurativ", "screening", "pa/seitlich", "p.a./seitlich",   # n5: RH49
                      "farbcodierte", "farbcodierter", "duplexsonographie", "duplexsonografie", "duplex-sonographie",
                      "duplex-sonografie", "duplex", "farbduplex", "hochauflösende"}
+
+
+def _nb_nur_titel(s):
+    """Nur-Befund: Satz ist ein gesprochener Untersuchungstitel (nur Region/Technik/Seite, kein Befund, kein Doppelpunkt)."""
+    if re.fullmatch(r"\s*(?:osteo)?densitometrie\w*|dexa(?:-messung)?\s*", s.strip().rstrip(",.;"), re.I):
+        return True                             # n6 (RH60): „Osteodensitometrie,.“ – Titel der DEXA-Untersuchung
+    if not _NB_TITEL_WORT.search(s):            # „Weichteilschwellung.“ ist kein Titel (Region steckt nur im Wort)
+        return False
+    return ":" not in s and not ergebnisrelevant(s) and not _nur_normal(s) and _nur_region(s.rstrip(",.") + ".")
+
+
+_NB_TITEL_WORT = re.compile(r"röntgen|\bebenen?\b|aufnahme|sonogra|duplex|übersicht|stehend|liegend|\bin\s+(?:2|zwei)\b",
+                            re.I)
 
 
 def _nur_normal(satz):
@@ -1425,7 +1442,11 @@ _NB_WID_TABELLE = [(re.compile(d, re.I), re.compile(n, re.I)) for d, n in (
     (r"(?<!kein )(?<!keine )(?<!ohne )(?:gastro-?\s?o?e?ösophageal\w*|gastrooesophageal\w*)?\s*reflux",
      r"kein\w*\s+(?:gastro-?\s?o?e?ösophageal\w*\s+|gastrooesophageal\w*\s+)?reflux"),
     (r"(?<!kein )(?<!keine )lymphknoten\w*\s+(?:\w+\s+){0,3}(?:pathologisch|suspekt|vergrößert|semisuspekt)|"
-     r"pathologisch\w*\s+lymphknoten|lymphadenopath|lymphom",
+     r"pathologisch\w*\s+lymphknoten|lymphadenopath|lymphom|"
+     # n6 (Gutachter g1 RH31/RH157/RH132): „Vergrößerte/Semisuspekter Lymphknoten …“, „Lymphknoten ohne Fetthilus …,
+     # als semisuspekt zu werten“ (Adjektiv vorne bzw. weiter hinten im selben Satz)
+     r"(?:vergrößert|vergroessert|(?<!in)suspekt|entrundet|pathologisch)\w*\s+(?:\w+\s+){0,2}lymphknoten|"
+     r"lymphknoten\w*\b[^.;]{0,90}\b(?:semi|hoch)?suspekt",
      r"kein\w*\s+(?:anhalt|nachweis|hinweis)\s+(?:für|auf)?\s*pathologisch\w*\s+lymphknoten|"
      r"keine?\s+(?:pathologisch\w*\s+)?lymphknoten"),
     (r"(?<!kein )(?<!keinen )erguss|ergüsse|freie\s+flüssigkeit\b(?!.*kein)", r"kein\w*\s+(?:nachweis\s+)?(?:freier\s+flüssigkeit|"
@@ -1732,6 +1753,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                     if len(k) == 1:
                         i = k[0]
                     break
+        if alle_punkte and not hat_kopf and _nb_nur_titel(s):
+            # n6 (Gutachter g1 RH16/RH27/RH73): gesprochener Untersuchungstitel ohne eigenen Abschnitt („Röntgen des
+            # Daumens beidseits in zwei Ebenen.“ – Gerüst hat „Hand“/„Finger“) ist kein Befundsatz → nicht in den Text
+            hinweise.append(f"„{s[:50]}“ – gesprochener Titel ohne eigenen Abschnitt, nicht in den Befund übernommen")
+            continue
         if i is None and alle_punkte and teile and _NB_ZUORDNEN:
             # kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Georg „nichts Diktiertes verloren“): im Nur-Befund-Weg ordnet
             # am Ende keine KI zu – der Satz ging bisher ganz verloren. Jetzt: erster Abschnitt + Prüf-Hinweis.
@@ -1752,6 +1778,9 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             seite_erg, rumpf, nur_seite = _bein_seite(teile[i], rumpf)
             if nur_seite:
                 continue
+            if hat_kopf and _nb_nur_titel(s):
+                aktuell = i                     # n6 (RH120): langer gesprochener Titel („Kniegelenk links in 2 Ebenen
+                continue                        # mit Patella-Defilee-Aufnahmen.“) wählt nur den Abschnitt
         if hat_kopf and len(s.rstrip(".").split()) <= 5 and not ergebnisrelevant(s) and not _nur_normal(s) \
                 and ":" not in s and _nur_region(s):
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
@@ -1816,6 +1845,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
                 ersetzt = True
                 break
+        if ersetzt and alle_punkte and _NB_ORGAN and not br._VERLAUF.search(rumpf) \
+                and re.search(r",|\bund\b", rumpf) and any(rumpf.strip() in t["zeilen"][zi] for zi in bef):
+            # nur bei Aufzählungen („Omarthrose, …, und ACG-Arthrose“); Einzelsatz „Geringe AC-Gelenksarthrose.“ regelt
+            # der Katalog/Regelsatz selbst (Soll RH43-ERGEBNIS-JE-UNTERSUCHUNG)
+            # n6 (Gutachter g1 RH40): Katalog ersetzt „Gelenkspalt normal weit“ (Omarthrose) – weitere widersprechende
+            # Normalsätze desselben Diktatsatzes („Das AC-Gelenk ist altersentsprechend“ neben ACG-Arthrose) fallen weg
+            _nb_tabelle_ersetzen(t, bef, rumpf, nur_weg=True)
         if not ersetzt and alle_punkte and bef:
             ersetzt = _venen_ansonsten(t, bef, rumpf)
         if not ersetzt and alle_punkte and bef and _NB_ORGAN and not br._VERLAUF.search(rumpf):

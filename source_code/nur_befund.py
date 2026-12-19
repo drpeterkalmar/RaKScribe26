@@ -395,6 +395,16 @@ class _Glied:
     ordnung: tuple            # (Ereignis, Satz) des diktierten Ursprungs; (-1, -1) = eingesetzt (Normaltext/IB Lab)
     abschnitt: int
     seite: str = ""           # kp-evolution-kompakt-n1: „rechts“/„links“ (genau eine Seite im Satz), sonst ""
+    hoehe: str = ""           # n6: Wirbelhöhen im Satz („T11 bis L1“), sonst ""
+
+
+# n6 (Gutachter g1 RH59): „Geringgradige Osteochondrose T11 bis L1. Zweitens mäßiggradige Osteochondrose L2/L3.“ – Grade
+# verschiedener Höhen sind keine Widersprüche (vorher wurde T11 bis L1 auf „mäßiggradig“ angeglichen)
+_HOEHE = re.compile(r"(?<![A-Za-z])(?:[CTLS]|Th|HWK|BWK|LWK)\s?\d{1,2}(?!\d)")
+
+
+def _satz_hoehe(satz):
+    return " ".join(sorted({re.sub(r"\s", "", m.group(0)).upper() for m in _HOEHE.finditer(satz or "")}))
 
 
 def _satz_seite(satz):
@@ -447,7 +457,9 @@ def koppeln(intern, herkunft):
                     h = herkunft(satz)
                     for ga, ge, stufe in gr[:1]:
                         glieder.append(_Glied(zi, a + ga, a + ge, stufe, sek == "e", tuple(h) if h else (-1, -1), ti,
-                                              _satz_seite(satz)))
+                                              _satz_seite(satz), _satz_hoehe(satz)))
+            if len({g.hoehe for g in glieder if g.hoehe}) >= 2:
+                continue                        # n6: verschiedene Wirbelhöhen – jeder Grad bleibt wie diktiert
             for gruppe in _nach_seite(glieder):
                 _gruppe_koppeln(t, ti, gruppe, gekoppelt, rot)
     if rot:
