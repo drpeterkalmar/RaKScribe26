@@ -65,6 +65,10 @@ Georg-Fragen gesammelt auf Kanban-Karte #864 (a Venen-Satz, b „Zweitens“-Rei
 - RH68/RH120: Coxarthrose-Beschreibung verliert „beidseits“ bzw. „lateral“; kp RH34: Dens-Satz neben Atlantodentalarthrose.
 - r40-Nachschliff (kp RH45, RH10) noch ohne Gutachter → in n11 mit `--alt g7.json`.
 
+Einspielen: `kaiscribe-diagnose-beschreibung-n8-einspielen` läuft schon mit 3.35.64 (n7–n9) → Folgejob
+`kaiscribe-diagnose-beschreibung-n10-einspielen` nach dessen Ende (Brief `FOLGEJOB-KAISCRIBE-DIAGNOSE-BESCHREIBUNG-N10-EINSPIELEN.md`,
+eine Version, kein Doppel-Tausch). Folgejob `kaiscribe-diagnose-beschreibung-n11` eingereiht.
+
 ## Abschluss
 
 Der Prüfarzt (KI-Gutachter) findet jetzt 289 von 326 Übungsbefunden stimmig (89 %, vorher 280).
