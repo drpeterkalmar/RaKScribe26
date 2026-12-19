@@ -1784,6 +1784,11 @@ def _nur_region(satz):
     # n6 (Gutachter g1 RH7): „Gallenblasenkonkrement.“ ist ein Befund, keine Abschnittswahl (Region steckt nur im Wort)
     if re.search(r"konkrement|kongrement|\w+steine?\b|lithiasis|polyp", satz or "", re.I):
         return False
+    # kaiscribe-normalsatz-raus-allgemein-n1 (Regel 1 „jeder diktierte Satz ist Befund“): „Pankreaslipomatose.“ /
+    # „Nierenzyste rechts.“ – Organwort im Kompositum mit Diagnose-Endung ist ein Befund, keine Abschnittswahl
+    if any(re.search(r"\w{3}(?:osen?|itis|omen?|omatose|megalie|zysten?|ektomie|plasie|trophie|pathie|ektasie|stenose|"
+                     r"ruptur|fraktur|luxation)$", w) for w in worte):
+        return False
     return bool(worte) and all(w in cv._FUELL or w in _NUR_REGION_FUELL or cv.regionen(w) for w in worte)
 
 
@@ -2760,7 +2765,381 @@ def _lk_zwei_regionen(saetze, teile):
     return out
 
 
-def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False):
+# ── kaiscribe-normalsatz-raus-allgemein-n1 (Georg 19.12.2026, stehende Regel: „Wenn eine Läsion beschrieben wird, kommt
+# der Normalsatz raus. Das muss immer so sein. In jedem Befund.“ + Nachtrag „aus der Wortlautliste lernen“; Peter 19.12.:
+# Kompakt mitverbessern) ─────────────────────────────────────────────────────────────────────────────────────────────
+# Logik umgedreht: JEDER diktierte Satz, der keine Normal-/Verneinungsaussage ist, gilt als Befund seines Abschnitts. Nach
+# dem Einsetzen aller Sätze (die bisherigen Tabellen/Kataloge laufen wie gehabt) räumt normalsatz_raus() auf:
+#  1. Verneinte Aufzählung im Normalsatz („ohne Nachweis solider oder zystischer Läsionen“): genau das Glied, das ein
+#     diktierter Befund bejaht (Zyste → „zystischer“), fällt weg; der Rest bleibt mit „Ansonsten …“. Alle Glieder bejaht →
+#     die Verneinung fällt ganz weg.
+#  2. Organ-Normalsatz über das Organ als Ganzes („Die Gallenblase normal weit, konkrementfrei.“) neben einem Befund
+#     GENAU dieses Organs fällt weg (nicht betroffene Organe bleiben).
+#  3. Datentabelle aus der Wortlaut-Jahresauswertung (nur_befund_regeln.json → normalsatz_widerspruch.regeln): Normalsatz
+#     fehlt in ≥ 90 % der echten Befunde mit dieser Pathologie → fällt weg.
+#  4. Sicherheitsnetz: bleibt danach ein möglicher Widerspruch (unsichere Tabellen-Paare „pruefen“, Organ-Normalsatz über
+#     mehrere Organe), GENAU EINE „bitte prüfen“-Zeile in der Hinweisleiste. Nie Befundtext verschärfen/erfinden.
+# Schalter: nur_befund_regeln.json → normalsatz_widerspruch.kuerzel (rg Nur Befund + kp Kompakt-Kette).
+_NSW = {}
+
+
+def normalsatz_raus_an(kuerzel):
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        return k in [str(x).strip().lower() for x in (_nsw_daten().get("kuerzel") or [])]
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
+        return False
+
+
+def _nsw_daten():
+    if not _NSW:
+        try:
+            import nur_befund as _nb   # noqa: PLC0415
+            d = dict(_nb.regeln().get("normalsatz_widerspruch") or {})
+        except Exception:          # noqa: BLE001
+            d = {}
+        regeln, pruefen = {}, {}
+        for r in d.get("regeln") or []:
+            regeln.setdefault(r["normal_sch"], set()).add(r["gruppe"])
+        for r in d.get("pruefen") or []:
+            pruefen.setdefault(r["normal_sch"], set()).add(r["gruppe"])
+        muster = {g: [re.compile(m, re.I) for m in (v.get("muster") or [])] for g, v in (d.get("gruppen") or {}).items()}
+        _NSW.update({"kuerzel": d.get("kuerzel") or [], "regeln": regeln, "pruefen": pruefen, "muster": muster,
+                     "etiketten": d.get("etiketten") or {}})
+    return _NSW
+
+
+# Satz → Schablone wie tools/wortlaut/zerlegen.schablone (die Datentabelle ist in dieser Form gespeichert)
+_SCH_SEITE = (r"(?:rechts|links|beidseits|beidseitig|bds\.?|re\.|li\.|rechtsseitig|linksseitig|dext(?:ra|er)?\.?|"
+              r"sin(?:istra|ister)?\.?|beider(?:seits)?|rechte[nrms]?|linke[nrms]?|beide[nrms]?)")
+_SCH_GRAD = (r"(?:gering(?:st)?(?:gradig)?(?:e[nrms]?)?|leicht(?:gradig)?(?:e[nrms]?)?|minimal(?:e[nrms]?)?|diskret(?:e[nrms]?)?|"
+             r"beginnend(?:e[nrms]?)?|mäßig(?:gradig)?(?:e[nrms]?)?|mittel(?:gradig)?(?:e[nrms]?)?|mäßiggradig(?:e[nrms]?)?|"
+             r"deutlich(?:e[nrms]?)?|hochgradig(?:e[nrms]?)?|ausgeprägt(?:e[nrms]?)?|fortgeschritten(?:e[nrms]?)?|"
+             r"schwer(?:e[nrms]?)?|massiv(?:e[nrms]?)?|stark(?:e[nrms]?)?)")
+_SCH_HOEHE = r"(?:\b(?:C|Th|TH|L|S|BWK|LWK|HWK|HW|BW|LW)\s?\d{1,2}(?:\s?[/-]\s?(?:C|Th|L|S)?\s?\d{1,2})?\b)"
+_SCH_STRAHL = (r"(?:\b(?:Dig(?:itus)?\.?\s?|D\s?|MCP\s?|MTP\s?|PIP\s?|DIP\s?|Strahl\s?|Zehe\s?|Finger\s?|MT\s?|MC\s?)"
+               r"(?:[IVX]{1,4}|\d)\b)")
+_SCH_ZAHL = r"(?:\d+(?:[.,]\d+)?(?:\s?[-–x×]\s?\d+(?:[.,]\d+)?)*\s?(?:mm|cm|ml|°|%|grad\b|mmhg|cm/s|m/s)?)"
+
+
+def schablone(s):
+    import unicodedata  # noqa: PLC0415
+    t = unicodedata.normalize("NFKC", s or "")
+    t = re.sub(_SCH_HOEHE, " <Höhe> ", t)
+    t = re.sub(_SCH_STRAHL, " <Strahl> ", t, flags=re.I)
+    t = re.sub(r"⟦[^⟧]*⟧", " <X> ", t)
+    t = re.sub(_SCH_ZAHL, " <Zahl> ", t, flags=re.I)
+    t = re.sub(r"\b" + _SCH_SEITE + r"(?=\W|$)", " <Seite> ", t, flags=re.I)
+    t = re.sub(r"\b" + _SCH_GRAD + r"\b", " <Grad> ", t, flags=re.I)
+    t = t.lower()
+    t = re.sub(r"[^\wäöüß<> ]+", " ", t)
+    t = re.sub(r"(<seite>\s*)+", "<seite> ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+_NSR_NICHT_BEFUND = re.compile(r"^(?:kein\w*|ohne|nicht|im übrigen|ansonsten|sonst|übrig\w*|frei)\b", re.I)
+
+
+def befund_satz(satz):
+    """Regel 1: diktierter Satz = Befund, wenn er keine Normal-/Verneinungsaussage (und kein Technik-/CSA-Satz) ist."""
+    s = " ".join((satz or "").split()).strip()
+    if not s or _NSR_NICHT_BEFUND.match(s) or _MARKE.match(s) and _NSR_NICHT_BEFUND.match(_MARKE.sub("", s)):
+        return False
+    if re.search(r"(?<![\wäöüß])(?:kein\w*|ohne)(?![\wäöüß])", s, re.I):
+        return ergebnisrelevant_nb(s)      # „Beidseits cervical kein Nachweis …“: nur mit bejahtem Stichwort ein Befund
+    return ergebnisrelevant_nb_schwach(s)
+
+
+def _bejaht(rx, satz):
+    """rx kommt im Satz vor und ist dort nicht verneint („kein Hinweis auf Zysten“ bejaht nichts)."""
+    for m in rx.finditer(satz or ""):
+        if not _RELEVANT_NEG.search((satz or "")[:m.start()]) and \
+                not re.search(r"(?<![\wäöüß])(?:kein\w*|ohne)(?![\wäöüß])[^.;]{0,40}$", (satz or "")[:m.start()], re.I):
+            return True
+    return False
+
+
+def _gruppen_von(satz):
+    d = _nsw_daten()
+    g = set()
+    e = d["etiketten"].get(schablone(satz))
+    if e:
+        g.add(e)
+    for gr, rxs in d["muster"].items():
+        if any(_bejaht(rx, satz) for rx in rxs):
+            g.add(gr)
+    return g
+
+
+# Regel 2a: Glied einer verneinten Aufzählung ↔ Diktat, das es bejaht
+_NSR_KONZEPT = [(re.compile(a, re.I), re.compile(b, re.I)) for a, b in (
+    (r"zyst", r"zyst(?!ektom|oskop|itis)"),
+    (r"solid|herd|raumforderung|tumor|(?<!lymph)knoten",
+     r"fibroadenom|\bsolide|herdbefund\w*(?!\s+kein)|\bherd\b|(?<!lymph)knoten|raumforderung|karzinom|tumor|lipom|hamartom|"
+     r"papillom|adenom|myom|hämangiom|metasta"),
+    (r"architektur", r"architekturst"),
+    (r"mikrokalk|verkalk", r"verkalk|mikrokalk|kalzifi|calcarea|kalkdepot|kalkeinlager"),
+    (r"erguss|ergüsse|freie\w*\s+flüssigkeit", r"erguss|ergüsse|freie\s+flüssigkeit"),
+    (r"lymphknoten", r"lymphknoten\w*\b[^.]{0,60}(?:vergrößert|(?<!in)suspekt|pathologisch|entrundet)|"
+                     r"(?:vergrößert|(?<!in)suspekt|pathologisch|entrundet)\w*\s+(?:\w+\s+){0,3}lymphknoten|"
+                     r"lymphadenopath|lymphom"),
+    (r"konkrement|stein", r"konkrement|kongrement|lithiasis|\w*stein\b"),
+    (r"harnstau|stauung", r"harnstau|hydroneph|nierenbecken\w*\s+(?:\w+\s+){0,2}(?:erweitert|dilat|ektas)"),
+    (r"thromb", r"thromb"),
+    (r"stenos", r"stenos"),
+    (r"plaque", r"plaque"),
+    (r"fraktur", r"fraktur"),
+    (r"luxation", r"luxation"),
+    (r"osteolys|lyse", r"osteolys|\blyse"),
+)]
+_NSR_NEG = re.compile(r"(?<![\wäöüß])(?:ohne|kein\w*)\s+(?:(?:sicheren?|sonstige[nr]?|weitere[nr]?)\s+)?"
+                      r"(?:(?:nachweis|hinweis\w*|anhalt\w*)\s+(?:auf\s+|für\s+|von\s+)?(?:eine[nrs]?\s+)?)?", re.I)
+_NSR_TRENN = re.compile(r"(,\s*|\s+oder\s+|\s+und\s+|\s+bzw\.?\s+|\s+sowie\s+)")
+_NSR_ALLG = re.compile(r"(?<![\wäöüß])(?:regelrecht\w*|unauffällig\w*|normal\w*|altersentsprechend\w*)(?![\wäöüß])", re.I)
+
+
+def _glied_bejaht(glied, befunde):
+    for rg_, rd in _NSR_KONZEPT:
+        if rg_.search(glied) and any(_bejaht(rd, b) for b in befunde):
+            return True
+    return False
+
+
+def _negliste_kuerzen(x, befunde):
+    """Regel 2a → neuer Satz (""= ganz weg) oder None (unverändert)."""
+    if "(" in x or re.search(r"(?<![\wäöüß])(?:ansonsten|im übrigen|sonst|übrige[nrsm]?|restliche[nrsm]?|weitere[nrsm]?)"
+                             r"(?![\wäöüß])", x, re.I):     # „der übrigen Halsweichteile“: andere Struktur
+        return None
+    m = _NSR_NEG.search(x)
+    if not m:
+        return None
+    ende = len(x.rstrip().rstrip("."))
+    ms = re.search(r"[;:]|,\s*(?=(?:kein\w*|ohne|die|der|das|mit|bei)\b)", x[m.end():ende], re.I)
+    if ms:
+        ende = m.end() + ms.start()
+    klausel = x[m.end():ende]
+    teile = _NSR_TRENN.split(klausel)
+    glieder = teile[0::2]
+    trenner = [""] + teile[1::2]
+    k = 0
+    while k < len(glieder) - 1:             # „intra- oder periartikulären Verkalkungen“: Ergänzungsstrich gehört zum nächsten
+        if glieder[k].rstrip().endswith("-"):
+            glieder[k:k + 2] = [glieder[k] + trenner[k + 1] + glieder[k + 1]]
+            del trenner[k + 1]
+            continue
+        k += 1
+    weg = [_glied_bejaht(g, befunde) for g in glieder]
+    if not any(weg):
+        return None
+    # „solider oder zystischer Läsionen“: Nomen des weggefallenen letzten Glieds bleibt beim davor stehenden Adjektiv
+    neu = []
+    for k, (g, tr, w) in enumerate(zip(glieder, trenner, weg)):
+        if w:
+            nomen = re.search(r"\s([A-ZÄÖÜ][\wäöüß-]+(?:\s+[\wäöüß-]+)*)$", g.strip())
+            if nomen and neu and re.fullmatch(r"[a-zäöüß-]+(?:er|en|es|e)", neu[-1][1].strip()):
+                neu[-1] = (neu[-1][0], neu[-1][1].rstrip() + " " + nomen.group(1))
+            continue
+        neu.append((tr if neu else "", g))
+    vorn, hinten = x[:m.start()].rstrip(), x[ende:]
+    if not neu:                             # alle Glieder bejaht → Verneinung ganz weg
+        rest = (vorn.rstrip(" ,") + hinten).strip()
+        if not rest or not re.search(r"[A-Za-zÄÖÜäöüß]{3,}\s+[A-Za-zÄÖÜäöüß]{3,}", _MARKE.sub("", rest)):
+            return ""
+        if not rest.endswith((".", "!", "?")):
+            rest += "."
+        neu_x = rest
+    else:
+        k_neu = "".join(tr + g for tr, g in neu).strip()
+        kopf = x[m.start():m.end()]
+        if re.search(r"nachweis\s*$", kopf, re.I) and re.match(r"[A-ZÄÖÜ]", k_neu):
+            kopf = kopf.rstrip() + " von "
+        neu_x = x[:m.start()] + kopf + k_neu + hinten
+    # Rest bleibt eine Normalaussage neben dem Befund → „Ansonsten …“
+    mk = _MARKE.match(neu_x)
+    rumpf = neu_x[mk.end():] if mk else neu_x
+    if rumpf and (_NSR_ALLG.search(rumpf) or _NSR_NEG.match(rumpf)):
+        rumpf = "Ansonsten " + rumpf[0].lower() + rumpf[1:]
+    return ((mk.group(0) if mk else "") + rumpf).strip()
+
+
+# Regel 2c: Normalsatz-THEMA ↔ Befund-Art (allgemein, alle Untersuchungsarten; aus dem Gutachter-Lauf 19.12. über 1.240
+# Übungsfälle + Wortlaut-Liste). (Normalsatz-Muster, Befund-Muster): Normalsatz des Themas fällt weg, wenn ein diktierter
+# Befund desselben Abschnitts die Befund-Art bejaht. Venen-Kompressionssätze bleiben (Georg-Regel tvt-ansonsten).
+_NSR_THEMEN = [(re.compile(n, re.I), re.compile(b, re.I)) for n, b in (
+    (r"weichteil(?!.*(?:röntgendicht|fremdkörper))",
+     r"weichteil\w*\s*(?:schwellung|verdick|ödem|verkalk|emphysem)|schwellung|ödem(?!at)|hämatom|serom|abszess|imbibier|"
+     r"phlegmon|lipom|ganglion|raumforderung|hernie|tophus|tophi|fremdkörper"),
+    (r"verkalkung|kalkdepot", r"verkalk|kalzifi|calcarea|kalkdepot|kalkeinlager"),
+    (r"zwischenwirbelr|bandscheibenf|spatien|intervertebral",
+     r"osteochondros|höhenminder|bandscheibenfach\w*\s+(?:\w+\s+){0,2}(?:verschmäl|erniedrig|vermindert)|diskopath|"
+     r"discopath|chondrose|vakuumphänomen"),
+    (r"bewegungsdiagramm:?\s*normal|regelrechte\s+ausbiegung|normale\s+winkelverhältnisse|"
+     r"regelrechte\s+stellung\s+in\s+maximaler",
+     r"bewegungseinschränk|funktionseinschränk|eingeschränkt\w*\s+(?:\w+\s+){0,2}(?:beweg|funktion|ante|retro|inklin|reklin|"
+     r"seitneig)|hypomobil|hypermobil|instabil|blockierung|gleitwirbel|olisthes"),
+    (r"(?:kontur|randkontur|kortikal|corticalis|grund-\s*und\s+deckplatte|abschlussplatt)[^.]*(?:glatt|scharf|regelrecht)",
+     r"spondylo|osteophyt|randzusch|randausz|sporn|erosi|usur|enthesio|fibroost|exostos|randwulst"),
+    (r"ac-gelenk|akromioklavikul|akromio-?\s*bzw|sternoklavikul",
+     r"ac-?\s*gelenk\w*\s*(?:arthros|hypertroph|sprengung|luxation|erweit)|acg-?\s*arthros|ac-arthros|"
+     r"akromioklavikul\w*\s*arthros|arthros\w*\s+(?:des|im)\s+ac|cla?vi[ck]ula\w*\s*hochstand|klavikulahochstand"),
+    (r"herz-?\s*gefäßschatten|herzschatten|herz\s+(?:normal|nicht|regelrecht)",
+     r"herz\w*\s*(?:verbreiter|vergrößer|grenzwertig|konfigur)|kardiomegal|aorten\w*\s*(?:elong|sklero|ektas)|"
+     r"elongiert\w*\s+aorta|blutumverteil|stauung|herzschatten\s+(?:\w+\s+){0,2}(?:verbreitert|grenzwertig)"),
+    (r"deckung\s+der\s+hüftk|deckung\s+des\s+hüftk|pfannendäch|pfannendach",
+     r"überdach|dysplas|pfannendach\w*\s+(?:steil|flach)|\btep\b|prothes|coxa\s+(?:valga|vara|profunda)|pincer|protrusio"),
+    (r"ccd-?\s*winkel", r"coxa\s+(?:valga|vara)|ccd-?\s*winkel\w*\s+(?:\w+\s+){0,2}(?:vergrößert|vermindert|erhöht|erniedrigt)"),
+    (r"lymphknoten", r"lymphknoten\w*\b[^.]{0,60}(?:vergrößert|(?<!in)suspekt|pathologisch|entrundet)|"
+                    r"(?:vergrößert|(?<!in)suspekt|pathologisch|entrundet)\w*\s+(?:\w+\s+){0,3}lymphknoten|"
+                    r"lymphadenopath|lymphom"),
+    (r"muskulatur|faszie", r"diastase|hernie|muskel\w*\s*(?:atrophie|riss|ödem|hämatom|verfett)|atrophie|denervation|"
+                           r"faszi\w*\s*(?:lücke|defekt|riss)|fasziitis"),
+    (r"^sonomorphologisch\s+unauffällige\s+verhältnisse|^unauffällige\s+darstellung\s+der\s+untersuchten\s+region", r"."),
+    (r"normale\s+form\s+und\s+stellung\s+der\s+dargestellten|nach\s+form,\s+anzahl\s+und\s+stellung|"
+     r"regelrechte\s+form\s+und\s+stellung|anatomisch\s+regelrechte\s+form\s+und\s+stellung",
+     r"luxation|fehlstell|hochstand|tiefstand|skolio|hallux|valgus|varus|hohlfu|plattfu|senkfu|knickfu|spreizfu|"
+     r"längsgewölbe|deformit|disloz|dislok|verschob|subluxation|achsabweich|abkippung"),
+    (r"parailia", r"iliaca|iliakal|parailia"),
+    (r"patellarückfläche|femoropatellar|retropatellar|patella\s+(?:regelrecht|unauffällig)",
+     r"femoropatellar\w*\s*arthros|retropatellar\w*\s*arthros|patella\w*\s*(?:arthros|sporn|osteophyt|dysplas|lateralis|"
+     r"tilt|hochstand|tiefstand)|chondropathia\s+patellae|patella\s+(?:alta|baja)|lateralisation\s+der\s+patella"),
+)]
+_NSR_THEMA_NICHT = re.compile(r"komprimierbar|thrombos|(?<![\wäöüß])(?:ansonsten|im übrigen|sonst|übrige[nrsm]?|"
+                              r"restliche[nrsm]?)(?![\wäöüß])", re.I)
+_NSR_MARKE_KEIN = re.compile(r"^\s*([A-ZÄÖÜ][\wäöüß-]{3,30}):\s*(?:kein|keine|keiner|keines|nein|normal|regelrecht|"
+                             r"unauffällig)\s*\.?\s*$", re.I)
+
+
+def _thema_weg(x, befunde):
+    """Regel 2c → True, wenn der Normalsatz x einem Befund im Abschnitt thematisch widerspricht."""
+    if _NSR_THEMA_NICHT.search(x):
+        return False
+    m = _NSR_MARKE_KEIN.match(x)            # „Beckenschiefstand: Keiner.“ ↔ „Geringer Beckenschiefstand …“
+    if m:
+        w = re.escape(m.group(1).lower()[:max(5, len(m.group(1)) - 2)])
+        if any(_bejaht(re.compile(w, re.I), b) for b in befunde):
+            return True
+    # nur POSITIVE Normalaussagen („regelrecht“, „glatt und scharf“, „normal weit“); eine Verneinung („Keine Luxation im
+    # AC-Gelenk.“) widerspricht einem anderen Befund derselben Struktur nicht (verneinte Aufzählungen: Regel 2a)
+    if re.match(r"\s*(?:[A-ZÄÖÜ][\wäöüß-]{1,30}:\s*)?(?:kein\w*|ohne)\b", x, re.I) or not (
+            _NSR_ALLG.search(x) or re.search(r"ordnungsgemäß|glatt|scharf|physiologisch|guter\s+deckung|im\s+normbereich|"
+                                             r"intakt|symmetrisch|normweit|normal\s+weit", x, re.I)):
+        return False
+    if ergebnisrelevant(_normal_pruef(re.sub(r"(?<![\wäöüß])(?:kein\w*|ohne)\s+[^.,;]*", "", x, flags=re.I))):
+        return False                        # Satz enthält selbst eine (bejahte) Pathologie – nicht anfassen
+    xs = br.wid_seite(x)
+    for rn, rb in _NSR_THEMEN:
+        if not rn.search(_MARKE.sub("", x).strip() if rn.pattern.startswith("^") else x):
+            continue
+        for b in befunde:
+            if rb.pattern == "." or _bejaht(rb, b):
+                sb = br.wid_seite(b)
+                if xs and sb and xs != sb:
+                    continue                # Normalsatz nennt ausdrücklich die andere Seite
+                return True
+    return False
+
+
+_NSR_ORGAN_GANZ = re.compile(r"von\s+normaler\s+form|normal\s+(?:groß|weit|breit)|normgroß|sonomorphologisch\s+unauffällig|"
+                             r"o\.\s?b\.|unauffällig\w*\s*(?:dargestellt|darstellbar|zur\s+darstellung)?\.?\s*$|"
+                             r"regelrecht\w*\s*(?:dargestellt|darstellbar)?\.?\s*$|keine\s+auffälligkeiten|konkrementfrei", re.I)
+
+
+def _organ_ganz_normal(x):
+    """Regel 2b: Normalsatz über ein Organ als Ganzes (nicht nur ein Teilaspekt wie „Reflexband“, „nicht erweitert“)."""
+    s = _MARKE.sub("", x or "").strip()
+    return bool(_NSR_ORGAN_GANZ.search(s)) and not re.search(r"reflexband|isthmus|nicht\s+(?:ausgeweitet|erweitert)|"
+                                                              r"(?<![\wäöüß])(?:ansonsten|im übrigen|sonst)(?![\wäöüß])", s, re.I) \
+        and not ergebnisrelevant(_normal_pruef(s))
+
+
+def normalsatz_raus(teile, diktiert_saetze):
+    """Nach dem Einsetzen: widersprechende Normalsätze je Abschnitt raus/kürzen (Regeln 2a, 2b, 3) → Hinweis-Zeile(n)
+    für das Sicherheitsnetz (höchstens eine)."""
+    d = _nsw_daten()
+    dikt = {x.strip() for x in diktiert_saetze}
+    pruef = []
+    for t in teile:
+        bef, _erg = _rest_abschnitt(t)
+        if not bef:
+            continue
+        text = " ".join(t["zeilen"][zi] for zi in bef)
+        befunde = [x for x in diktiert_saetze if x.strip() in text and befund_satz(x)]
+        if not befunde:
+            continue
+        gruppen = set().union(*[_gruppen_von(b) for b in befunde])
+        organe_b = [(b, _organe(b)) for b in befunde]
+        leer = []
+        for zi in bef:
+            z = t["zeilen"][zi]
+            stuecke, pos = [], 0
+            for a, e in _organ_lage(z):
+                x = z[a:e]
+                xs = x.strip()
+                if not xs or xs in dikt or any(xs in b or b.strip() in xs for b in befunde):
+                    continue
+                neu = None
+                sch = schablone(_MARKE.sub("", xs))
+                if gruppen & d["regeln"].get(sch, set()):
+                    neu = ""                                    # Regel 3 (Datentabelle)
+                if neu is None:
+                    neu = _negliste_kuerzen(xs, befunde)        # Regel 2a
+                if neu is None and _thema_weg(xs, befunde):
+                    neu = ""                                    # Regel 2c
+                if neu is None:
+                    og = _organe(xs)
+                    if og and _organ_ganz_normal(xs):
+                        # Georg RH2 18.12. (Übungs-Korrektur) + Wortlaut-Jahresdaten: kleine (parapelvine) Nierenzyste lässt
+                        # „Beide Nieren von normaler Form, Größe und Struktur.“ stehen (Zyste kommt dazu, kein Widerspruch)
+                        treffer = [b for b, ob in organe_b if ob & og
+                                   and not (og == {"nieren"} and re.search(r"zyst", b, re.I))]
+                        if treffer and len(og) == 1:
+                            neu = ""                            # Regel 2b
+                        elif treffer:
+                            pruef.append((xs, treffer[0]))
+                if neu is None:
+                    g_ = gruppen & d["pruefen"].get(sch, set())
+                    if g_:
+                        b_ = next((b for b in befunde if _gruppen_von(b) & g_), befunde[0])
+                        pruef.append((xs, b_))
+                    continue
+                stuecke.append(z[pos:a])
+                mk = re.match(r"^\s*[A-ZÄÖÜ][\wäöüß-]{1,30}:\s+", xs)
+                if neu:
+                    stuecke.append(neu)
+                elif mk:
+                    stuecke.append(mk.group(0))     # „LWS:“-Marke bleibt für die folgenden Sätze der Zeile
+                pos = e
+            if pos:
+                stuecke.append(z[pos:])
+                nz = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+                if _MARKE.fullmatch(nz + " ") or re.fullmatch(r"[\wäöüß -]+:", nz):
+                    nz = ""
+                t["zeilen"][zi] = nz
+                if not nz:
+                    leer.append(zi)
+        for zi in sorted(set(leer), reverse=True):     # geleerte Zeile ganz weg (keine Leerzeile im Befund)
+            del t["zeilen"][zi]
+    if not pruef:
+        return []
+    x, b = pruef[0]
+    x = x if len(x) <= 70 else x[:67].rstrip() + "…"
+    b = b if len(b) <= 50 else b[:47].rstrip() + "…"
+    return [f"Normalsatz „{x}“ neben „{b}“ – bitte prüfen"]
+
+
+def normalsatz_raus_text(text, saetze):
+    """Mammo/Mamma-Sono (§14 voruntersuchung.mammo_live): nur die Normalsatz-Widerspruchsregel (keine Wortlaut-Übernahme,
+    Regel „Wortlaut-Auto nie Mammo/DEXA“) auf einen fertigen Abschnitt → (text, hinweise)."""
+    teile = _abschnitte(text)
+    s_ = [x if x.rstrip().endswith((".", "!", "?")) else x.rstrip() + "." for x in saetze or []]
+    h = normalsatz_raus(teile, s_)
+    return "\n\n\n".join("\n".join(t["zeilen"]) for t in teile), h
+
+
+def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False,
+               normalsatz=False):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
     des Befunds), Pathologie ersetzt das Normal-Ergebnis des Abschnitts. Der fertige Befund kommt wie bisher aus der
@@ -3150,6 +3529,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 for k, satz in enumerate(schwach[1:], 1):
                     t["zeilen"].insert(erg[0] + k, satz)
                 t["erg_ersetzt"] = True
+    if alle_punkte and _NB_ORGAN and normalsatz:            # kaiscribe-normalsatz-raus-allgemein-n1 (rg + kp)
+        hinweise += [h for h in normalsatz_raus(teile, diktiert_saetze) if h not in hinweise]
     if alle_punkte and _NB_ORGAN:
         _nb_systemisch(teile, diktiert_saetze)
     if alle_punkte and _NB_ORGAN and _NB_WEITER:

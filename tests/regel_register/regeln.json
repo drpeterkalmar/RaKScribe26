@@ -2774,7 +2774,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/normalgeruest.py": [
-     "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False):"
+     "def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False,"
     ]
    }
   },
@@ -3945,7 +3945,7 @@
      "MAMMO_PRUEF_BIRADS_VB = \"⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\""
     ],
     "source_code/nur_befund.py": [
-     "neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get(\"leistungen\"))",
+     "neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get(\"leistungen\"),",
      "# §14: Mammo hat ihre eigene Regel – Diagnose→Beschreibung (Grundregeln, KI) nie im Mammo-Abschnitt"
     ],
     "source_code/befund_regeln.py": [
@@ -4310,6 +4310,41 @@
     ],
     "tests/offline/test_regel_register.py": [
      "kp-mitverbessern-1912"
+    ]
+   }
+  },
+  {
+   "id": "normalsatz-raus-allgemein",
+   "titel": "STEHENDE REGEL (Georg): Wird eine Läsion beschrieben, fliegt der widersprechende Normalsatz IMMER raus – in jedem Befund. Umsetzung (rg + kp, Röntgen/Sono/Mamma/Nerv/DL): jeder diktierte Satz, der selbst keine Normal-/Verneinungsaussage ist, gilt als Befund für seine Struktur; widersprechende Normalsätze/Teilsätze derselben Struktur werden entfernt bzw. auf den nicht betroffenen Teil gekürzt (Negativliste „ohne solider oder zystischer Läsionen“ → nur betroffenes Glied weg), andere Organe bleiben. Stichwortliste _NB_ZUSATZ nur noch Zusatz. Sicherheitsnetz: bleibt ein unklarer Widerspruch, genau EINE „bitte prüfen“-Zeile, nie Text verschärfen/erfinden. Lernen: gelöschte Normalsätze in Übungs-Korrekturen werden als Kandidat gesammelt und abends mit der Tagesliste gemeldet (nie automatisch ins Register)",
+   "quelle": "Georg Riegler 19.12.2026 „Wie lernst du, dass wenn eine Läsion beschrieben wird, der Normalsatz rauskommt? Das muss immer so sein. In jedem Befund.“ (stehende Regel, Anlass RH25 Mamma Zysten + Fibroadenom, RH2, RH36, RH76, RH85) + Nachtrag 19:36 „aus der KaiScribe-Wortlautliste lernen“; Peter 19.12. 19:53 „Kompaktmodus mitverbessern“ (rg + kp) – kaiscribe-normalsatz-raus-allgemein-n1",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def normalsatz_raus(teile, diktiert_saetze):",
+     "def normalsatz_raus_an(kuerzel):",
+     "def _negliste_kuerzen(x, befunde):"
+    ],
+    "source_code/nur_befund.py": [
+     "normalsatz=ng.normalsatz_raus_an(kuerzel)"
+    ],
+    "tools/uebung/korrekturen.py": [
+     "def normalsatz_kandidaten(liste):"
+    ]
+   }
+  },
+  {
+   "id": "normalsatz-wortlaut-tabelle",
+   "titel": "Normalsatz ↔ Pathologie datengetrieben aus der Wortlaut-Jahresauswertung (35.213 echte Befunde, maskiert): Normalsatz fällt weg, wenn er in ≥ 90 % der echten Befunde mit dieser Pathologie fehlt (sonst ≥ 25 % vorhanden, ≥ 10 Fälle, selbe Struktur) – 28 Regeln mit Quelle + Häufigkeit je Regel in nur_befund_regeln.json → normalsatz_widerspruch; 24 unsichere („schwierig“/uneinheitliche Originale/Struktur passt nicht) nicht automatisch, sondern „bitte prüfen“ + Liste für Georg. Mammo nur Widerspruchsregel, keine Wortlaut-Übernahme; DEXA gar nicht. Schalter kuerzel = [rg, kp]",
+   "quelle": "Georg Riegler 19.12.2026 „Wie lernst du, dass wenn eine Läsion beschrieben wird, der Normalsatz rauskommt? Das muss immer so sein. In jedem Befund.“ (stehende Regel, Anlass RH25 Mamma Zysten + Fibroadenom, RH2, RH36, RH76, RH85) + Nachtrag 19:36 „aus der KaiScribe-Wortlautliste lernen“; Peter 19.12. 19:53 „Kompaktmodus mitverbessern“ (rg + kp) – kaiscribe-normalsatz-raus-allgemein-n1; erzeugt von tools/wortlaut/normalsatz_widerspruch.py",
+   "datum": "2026-12-19",
+   "status": "ergänzt",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"normalsatz_widerspruch\""
+    ],
+    "tools/wortlaut/normalsatz_widerspruch.py": [
+     "Regel „N widerspricht G“, wenn N in ≥ 90 % der G-Befunde fehlt"
     ]
    }
   }

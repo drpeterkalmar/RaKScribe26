@@ -1784,7 +1784,7 @@ def _teile_text(teile):
     return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile if "\n".join(t["zeilen"]).strip()).strip()
 
 
-def _mammo_stand(intern, D, templates, cas, ibl_saetze, leistungen):
+def _mammo_stand(intern, D, templates, cas, ibl_saetze, leistungen, normalsatz=False):
     """§14: Diktat in einem Auftrag mit Mammo-Abschnitt. Mammo-Sätze → voruntersuchung.mammo_live (Vorbefund-Felder,
     ACR/BI-RADS, Ergebnis-Regeln, ohne KI); andere Untersuchungen (selten) wie immer über live_stand. → (intern, Live)."""
     import voruntersuchung as vu  # noqa: PLC0415
@@ -1811,18 +1811,23 @@ def _mammo_stand(intern, D, templates, cas, ibl_saetze, leistungen):
         else:
             rest.append(((x.kopf + ": ") if x.kopf else "") + t)
     lv = ng.Live()
+    lv_ns = []
     m_neu, rot = {}, []
     ziel = idx[0]
     for i in idx:
         alt = "\n".join(teile[i]["zeilen"])
         neu, _dikt, r = vu.mammo_live(alt, m_saetze if i == ziel else [], leistungen)
+        if normalsatz and i == ziel and m_saetze:   # kaiscribe-normalsatz-raus-allgemein-n1: nur Widerspruchsregel
+            neu, h_ns = ng.normalsatz_raus_text(neu, [t_ for t_, _e in m_saetze])
+            lv_ns += [x for x in h_ns if x not in lv_ns]
         m_neu[i] = neu
         rot += r
     ohne = [t for k, t in enumerate(teile) if k not in idx]
     rest_intern = _teile_text(ohne)
     if rest and rest_intern:
-        lv = ng.live_stand(rest_intern, " ".join(rest), templates, cas, ibl_saetze, alle_punkte=True)
+        lv = ng.live_stand(rest_intern, " ".join(rest), templates, cas, ibl_saetze, alle_punkte=True, normalsatz=normalsatz)
         rest_intern = normalsatz_ersetzen(lv.intern or rest_intern, rest)
+    lv.hinweise = list(lv.hinweise) + [x for x in lv_ns if x not in lv.hinweise]
     rest_teile = ng._abschnitte(rest_intern)
     out, k = [], 0
     for i, t in enumerate(teile):
@@ -1875,10 +1880,12 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         lv = ns.live(intern, diktat, templates, cas)
         neu = lv.intern
     elif diktat.strip() and mammo_teile(intern)[1]:
-        neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get("leistungen"))
+        neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get("leistungen"),
+                               normalsatz=ng.normalsatz_raus_an(kuerzel))   # kaiscribe-normalsatz-raus-allgemein-n1
     elif diktat.strip():
         lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True,
-                           aufzaehlen=ng.aufzaehlung_an(kuerzel))   # kaiscribe-ergebnis-aufzaehlung-n1
+                           aufzaehlen=ng.aufzaehlung_an(kuerzel),
+                           normalsatz=ng.normalsatz_raus_an(kuerzel))   # kaiscribe-normalsatz-raus-allgemein-n1   # kaiscribe-ergebnis-aufzaehlung-n1
         um = getattr(lv, "umgeschrieben", None) or {}
         neu = normalsatz_ersetzen(lv.intern or intern, [_um(_mit_punkt(s), um) for s in D])
     else:

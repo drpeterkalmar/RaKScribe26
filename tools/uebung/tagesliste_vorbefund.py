@@ -100,6 +100,11 @@ def text(d, datum):
         out += [f"{nr}. ☐ „{alt}“ → „{neu}“ {_haeufig(h, o)}" for nr, alt, neu, h, o in z]
     else:
         out.append("Heute keine Vorbefund-Standardisierung.")
+    ns = d.get("normalsatz") or []
+    if ns:                                  # kaiscribe-normalsatz-raus-allgemein-n1 (Regel 4): gelöschte Normalsätze
+        out += ["", f"Normalsatz gelöscht (Kandidat „Diagnose ↔ Normalsatz raus“, bitte bestätigen): {len(ns)}"]
+        for k, x in enumerate(ns, 1):
+            out.append(f"N{k}. {x['rh']} {x['kuerzel']}: „{x['geloescht']}“ ↔ {' / '.join(x['diagnosen'])}")
     sf = list((d.get("senf_falsch") or {}).values())
     if sf:
         out += ["", f"Senf als falsch markiert: {len(sf)}"]
@@ -107,6 +112,22 @@ def text(d, datum):
             t = (x.get("befund") or "") + ((" → " + x["ergebnis"]) if x.get("ergebnis") else "")
             out.append(f"S{k}. {x.get('untersuchung') or ''}: {t}".strip())
     return "\n".join(out)
+
+
+def normalsatz_heute(basis, datum):
+    """kaiscribe-normalsatz-raus-allgemein-n1 (Regel 4): heute gespeicherte Übungs-Korrekturen, in denen ein Normalsatz
+    gelöscht wurde → Kandidaten (korrekturen.normalsatz_kandidaten). Zeilen mit Ziffernfolge/Datum/@ fallen weg."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import korrekturen as KO  # noqa: PLC0415
+        import uebung_kern as K  # noqa: PLC0415
+        seit = datum.replace("-", "")
+        liste = K.korrekturen_sammeln(KO.abgaben_lesen(basis), seit=seit, mit_text=True)
+        liste = [x for x in liste if x.get("tag") == seit or (x.get("zeit") or "").replace("-", "")[:8] == seit]
+        return [x for x in KO.normalsatz_kandidaten(liste)
+                if not _UNSICHER.search(x["geloescht"] + " ".join(x["diagnosen"]))]
+    except Exception:   # noqa: BLE001 — Abendliste darf daran nie scheitern
+        return []
 
 
 def main(argv=None):
@@ -119,7 +140,8 @@ def main(argv=None):
     d = lesen(a.basis, a.datum)
     if a.ordi:
         d = zusammen(d, [x for o in a.ordi for x in ordi_lesen(o, a.datum)])
-    if a.still and not liste(d.get("standard")) and not d.get("senf_falsch"):
+    d["normalsatz"] = normalsatz_heute(a.basis, a.datum)
+    if a.still and not liste(d.get("standard")) and not d.get("senf_falsch") and not d["normalsatz"]:
         return 0
     t = text(d, a.datum)
     ordner = os.path.join(a.basis, "teil_b")

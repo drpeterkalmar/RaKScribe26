@@ -7106,10 +7106,11 @@
   },
   {
    "id": "NB-MAMMASONO-ALLEIN",
-   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); Mamma-Sono allein (ohne Zweitlesung): Normaltext wie jede Sono, Diktat ersetzt das Normal-Ergebnis",
+   "herkunft": "Georg Riegler 17.12.2026 Bau-Go („Alles was wir in den letzten Tagen besprochen haben bitte bauen“), Konzept §14 Mammo/Mamma-Sono im Nur-Befund-Gerüst, kaiscribe-besprochenes-bauen-n2 – Soll von Hand geprüft (Vorbefund wörtlich bis ACR/BI-RADS wie Kompakt-Mammo 3.35.27); Mamma-Sono allein (ohne Zweitlesung): Normaltext wie jede Sono, Diktat ersetzt das Normal-Ergebnis | nachgezogen kaiscribe-normalsatz-raus-allgemein-n1 (Georg 19.12.2026 stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus. In jedem Befund.“): widersprechender Normalsatz/Teilsatz weg",
    "regeln": [
     "nb-mammo-geruest",
-    "nb-mammo-diktat"
+    "nb-mammo-diktat",
+    "normalsatz-raus-allgemein"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -7127,7 +7128,7 @@
      "text": "Rechts bei 10 Uhr einfache Zyste 6 mm. BI-RADS 2."
     }
    ],
-   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Rechts bei 10 Uhr einfache Zyste 6 mm.\n\n## Ergebnis\nRechts bei 10 Uhr einfache Zyste 6 mm.\nBIRADS: 2"
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Ansonsten beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Rechts bei 10 Uhr einfache Zyste 6 mm.\n\n## Ergebnis\nRechts bei 10 Uhr einfache Zyste 6 mm.\nBIRADS: 2"
   },
   {
    "id": "NB-MAMMO-KP-AUS",
@@ -10273,9 +10274,10 @@
   },
   {
    "id": "NB-N9-HWS-FUNKTION-KP",
-   "herkunft": "kaiscribe-diagnose-beschreibung-n9 (Stufe 5, Gutachter g5 19.12.2026), Soll von Hand geprüft – kp RH34: Atlantodentalarthrose/Bewegungseinschränkung/Osteochondrose streichen die widersprechenden Funktions-Normalsätze",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n9 (Stufe 5, Gutachter g5 19.12.2026), Soll von Hand geprüft – kp RH34: Atlantodentalarthrose/Bewegungseinschränkung/Osteochondrose streichen die widersprechenden Funktions-Normalsätze | nachgezogen kaiscribe-normalsatz-raus-allgemein-n1 (Georg 19.12.2026 stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus. In jedem Befund.“): widersprechender Normalsatz/Teilsatz weg",
    "regeln": [
-    "nb-selbst-ueben-1712"
+    "nb-selbst-ueben-1712",
+    "normalsatz-raus-allgemein"
    ],
    "art": "nurbefund",
    "kuerzel": "kp",
@@ -10297,8 +10299,8 @@
      "text": "Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS. Kein pathologisches Wirbelgleiten."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS. Der Spinalkanal ist normal weit.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung.\n3. Spondylarthrose und Uncovertebralarthrose der HWS.",
-   "soll_geaendert": "19.12.2026 kaiscribe-diagnose-beschreibung-n11 (Gutachter g7 kp RH34): Atlantodentalarthrose streicht „Regelrechte Darstellung des Dens axis.“ | 19.12.2026 kaiscribe-uebung-korrekturen-1912-n1 (Peter 19:53 „Bitte Kompaktmodus mitverbessern.“): kp – Ergebnis als Aufzählung wie rg (ergebnis_aufzaehlung [rg, kp]); Komma-Kette → je eigenständige Aussage ein Punkt"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS. Der Spinalkanal ist normal weit.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung, Spondylarthrose und Uncovertebralarthrose der HWS.",
+   "soll_geaendert": "19.12.2026 kaiscribe-diagnose-beschreibung-n11 (Gutachter g7 kp RH34): Atlantodentalarthrose streicht „Regelrechte Darstellung des Dens axis.“"
   },
   {
    "id": "NB-N9-SD-KNOTEN-PARENCHYM-KP",
@@ -11183,9 +11185,10 @@
   },
   {
    "id": "NB-N11-DENS-ATLANTODENTAL",
-   "herkunft": "kaiscribe-diagnose-beschreibung-n11 (Stufe 5, Gutachter g7 19.12.2026), Soll von Hand geprüft – rg-Gegenstück zu kp RH34 14.12.: Atlantodentalarthrose streicht „Regelrechte Darstellung des Dens axis.“",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n11 (Stufe 5, Gutachter g7 19.12.2026), Soll von Hand geprüft – rg-Gegenstück zu kp RH34 14.12.: Atlantodentalarthrose streicht „Regelrechte Darstellung des Dens axis.“ | nachgezogen kaiscribe-normalsatz-raus-allgemein-n1 (Georg 19.12.2026 stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus. In jedem Befund.“): widersprechender Normalsatz/Teilsatz weg",
    "regeln": [
-    "nb-selbst-ueben-1712"
+    "nb-selbst-ueben-1712",
+    "normalsatz-raus-allgemein"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -11207,7 +11210,7 @@
      "text": "Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung. Kein pathologisches Wirbelgleiten."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung. Der Spinalkanal ist normal weit.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung."
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung. Der Spinalkanal ist normal weit.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung."
   },
   {
    "id": "NB-N11-PROTHESE-FREMDKOERPER",
@@ -12614,6 +12617,329 @@
    ],
    "herkunft": "Georg 19.12.2026 19:43 (Übung RH8, Nachtrag 11a: Anterolisthese gehört als Diagnose ins Ergebnis) – kaiscribe-uebung-korrekturen-1912-n1: Listhese = Ergebnispunkt, Segment „L4/L5“. Beschreibung aus der Wortlautliste folgt mit kaiscribe-rh76-n2 (dann Soll nachziehen). Soll von Hand geprüft.",
    "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nLinkskonvexe Lumbalskoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Geringe degenerative Anterolisthese L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Linkskonvexe Lumbalskoliose.\n2. Geringe degenerative Anterolisthese L4/L5."
+  },
+  {
+   "id": "NS-MAMMASONO-ZYSTEN-FIBROADENOM",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-raus-allgemein"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "MASO",
+     "text": "Sono Mamma bds.",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mehrere Zysten beidseits. Größenstationäres Fibroadenom links im axillären Quadranten."
+    }
+   ],
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Ansonsten beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis von Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Mehrere Zysten beidseits. Größenstationäres Fibroadenom links im axillären Quadranten.\n\n## Ergebnis\n1. Mehrere Zysten beidseits.\n2. Größenstationäres Fibroadenom links im axillären Quadranten."
+  },
+  {
+   "id": "NS-SONO-ABD-ORGAN",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-raus-allgemein",
+    "normalsatz-wortlaut-tabelle"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "sabd",
+     "text": "Sono Abdomen",
+     "vorlage": "sonografie_abdomen_komplett",
+     "modalitaet": "Sono",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pankreaslipomatose. Größenkonstantes Leberhämangiom. Zustand nach Cholezystektomie."
+    }
+   ],
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGrößenkonstantes Leberhämangiom. Zustand nach Cholezystektomie. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Pankreaslipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Größenkonstantes Leberhämangiom.\n2. Pankreaslipomatose.\n3. Zustand nach Cholezystektomie."
+  },
+  {
+   "id": "NS-SONO-ABD-ORGAN-KP",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-raus-allgemein",
+    "normalsatz-wortlaut-tabelle"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "sabd",
+     "text": "Sono Abdomen",
+     "vorlage": "sonografie_abdomen_komplett",
+     "modalitaet": "Sono",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pankreaslipomatose. Größenkonstantes Leberhämangiom. Zustand nach Cholezystektomie."
+    }
+   ],
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGrößenkonstantes Leberhämangiom. Zustand nach Cholezystektomie. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Pankreaslipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Größenkonstantes Leberhämangiom.\n2. Pankreaslipomatose.\n3. Zustand nach Cholezystektomie."
+  },
+  {
+   "id": "NS-RH2-STEATOSE-KONKREMENT-NIERENZYSTE",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft (Georgs Übungs-Korrektur RH2 18.12.: Gallenblasen-Normalsatz weg, Nieren-Normalsatz bleibt neben kleiner parapelviner Zyste)",
+   "regeln": [
+    "normalsatz-raus-allgemein",
+    "normalsatz-wortlaut-tabelle"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "sabd",
+     "text": "Sono Abdomen",
+     "vorlage": "sonografie_abdomen_komplett",
+     "modalitaet": "Sono",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradige Steatosis hepatis. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+    }
+   ],
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradige Steatosis hepatis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+  },
+  {
+   "id": "NS-RH2-STEATOSE-KONKREMENT-NIERENZYSTE-KP",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft (Georgs Übungs-Korrektur RH2 18.12.: Gallenblasen-Normalsatz weg, Nieren-Normalsatz bleibt neben kleiner parapelviner Zyste)",
+   "regeln": [
+    "normalsatz-raus-allgemein",
+    "normalsatz-wortlaut-tabelle"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "sabd",
+     "text": "Sono Abdomen",
+     "vorlage": "sonografie_abdomen_komplett",
+     "modalitaet": "Sono",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradige Steatosis hepatis. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+    }
+   ],
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringgradige Steatosis hepatis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts.\n\n## Ergebnis\n1. Geringgradige Steatosis hepatis.\n2. Kleine Gallenblasenkonkremente mit maximal 11 mm. 3 mm messende parapelvine Nierenzyste rechts."
+  },
+  {
+   "id": "NS-THORAX-HERZ",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-raus-allgemein"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "vorlage": "thorax_in_2_ebenen",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Aortenelongation."
+    }
+   ],
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Mäßige Aortenelongation. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMäßige Aortenelongation."
+  },
+  {
+   "id": "NS-THORAX-HERZ-KP",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-raus-allgemein"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "vorlage": "thorax_in_2_ebenen",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Aortenelongation."
+    }
+   ],
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Mäßige Aortenelongation. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMäßige Aortenelongation."
+  },
+  {
+   "id": "NS-HWS-FUNKTION-BEWEGUNG",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-raus-allgemein"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hwsf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "vorlage": "halswirbelsäule_in_2_ebenen_und_funktionsaufnahmen",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nOsteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion."
+  },
+  {
+   "id": "NS-HWS-FUNKTION-BEWEGUNG-KP",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-raus-allgemein"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "hwsf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "vorlage": "halswirbelsäule_in_2_ebenen_und_funktionsaufnahmen",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\n## Ergebnis\nOsteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion."
+  },
+  {
+   "id": "NS-DEFILEE-FIBROOSTOSE-DATEN",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-wortlaut-tabelle"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "defi",
+     "text": "Patella Defilee",
+     "vorlage": "defileeaufnahmen_der_patella_in_30°_60°_und_90°",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fibroostose am Patellaoberpol."
+    }
+   ],
+   "soll": "## Defileeaufnahmen der Patella in 30°, 60° und 90° rechts\n\n## Befund\nKnochenstruktur und Mineralgehalt sind regelrecht. Fibroostose am Patellaoberpol. Keine intra- oder periartikulären Verkalkungen.\n\n## Ergebnis\nFibroostose am Patellaoberpol."
+  },
+  {
+   "id": "NS-DEFILEE-FIBROOSTOSE-DATEN-KP",
+   "herkunft": "Georg Riegler 19.12.2026 (stehende Regel „Wenn eine Läsion beschrieben wird, kommt der Normalsatz raus … In jedem Befund.“ + Nachtrag „aus der KaiScribe-Wortlautliste lernen“), Peter 19.12. „Kompaktmodus mitverbessern“ – kaiscribe-normalsatz-raus-allgemein-n1, Soll von Hand geprüft",
+   "regeln": [
+    "normalsatz-wortlaut-tabelle"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "defi",
+     "text": "Patella Defilee",
+     "vorlage": "defileeaufnahmen_der_patella_in_30°_60°_und_90°",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "appc": "",
+     "bekannt": true,
+     "ohne_vorlage": false,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fibroostose am Patellaoberpol."
+    }
+   ],
+   "soll": "## Defileeaufnahmen der Patella in 30°, 60° und 90° rechts\n\n## Befund\nKnochenstruktur und Mineralgehalt sind regelrecht. Fibroostose am Patellaoberpol. Keine intra- oder periartikulären Verkalkungen.\n\n## Ergebnis\nFibroostose am Patellaoberpol."
   }
  ]
 }

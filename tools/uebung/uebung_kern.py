@@ -384,7 +384,7 @@ def korrektur_dazu(pfad, abgegeben, korrigiert, rh, kuerzel, tag, versuch, probe
     return d
 
 
-def korrekturen_sammeln(abgaben, seit=None, mit_probe=False):
+def korrekturen_sammeln(abgaben, seit=None, mit_probe=False, mit_text=False):
     """Regel-Vorschläge einsammeln (nur lesen): je abgegebenem Fall abgegeben → korrigiert, aus der Browser-Korrektur
     (<stamm>.korrektur.json) UND aus einer nachträglich geänderten docx der Ablage (Word bleibt erlaubt).
     abgaben: [{"k", "tag", "id", "befund", "datei", ["probe"]}, …] (abgaben.json des Dienstes). seit: JJJJMMTT
@@ -427,6 +427,8 @@ def korrekturen_sammeln(abgaben, seit=None, mit_probe=False):
             aus.append({"tag": tag, "rh": rh, "kuerzel": k, "quelle": quelle, "zeit": zeit, "fassungen": n,
                         "version": a.get("version") or (kj or {}).get("version") or "?",
                         "zahlen": diff_zahlen(ops), "diff": ops})
+            if mit_text:                      # kaiscribe-normalsatz-raus-allgemein-n1: Normalsatz-Kandidaten (Satzvergleich)
+                aus[-1]["abgegeben"], aus[-1]["korrigiert"] = ab, korr
     aus.sort(key=lambda x: (x["tag"], x["kuerzel"], x["rh"], x["quelle"]))
     return aus
 
