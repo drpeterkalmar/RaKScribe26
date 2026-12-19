@@ -12005,6 +12005,8 @@
     }
    ],
    "herkunft": "Hermes/Georg 19.12.2026 19:37–19:39 (Nachtrag 9/10, 24/30) – kaiscribe-rh76-n1, Soll von Hand geprüft",
+   "browser": false,
+   "browser_grund": "Leistung ohne Vorlage → kein Normal-Gerüst → weder in der EXE noch in der Übung eine Nur-Befund-Sitzung (alte Ansicht, nb nur mit Gerüst); die Nur-Befund-Kette selbst (Hinweis, Diktat bleibt) ist in der EXE-Kette + Parität geprüft",
    "regeln": [
     "nb-diktat-ohne-vorlage-bleibt"
    ],
@@ -12033,6 +12035,8 @@
     }
    ],
    "herkunft": "Hermes/Georg 19.12.2026 19:37–19:39 (Nachtrag 9/10, 24/30) – kaiscribe-rh76-n1, Soll von Hand geprüft",
+   "browser": false,
+   "browser_grund": "Leistung ohne Vorlage → kein Normal-Gerüst → weder in der EXE noch in der Übung eine Nur-Befund-Sitzung (alte Ansicht, nb nur mit Gerüst); die Nur-Befund-Kette selbst (Hinweis, Diktat bleibt) ist in der EXE-Kette + Parität geprüft",
    "regeln": [
     "nb-diktat-ohne-vorlage-bleibt"
    ],
