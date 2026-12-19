@@ -809,6 +809,18 @@
         "ergebnis": "stufe|intraartikulär"
       },
       {
+        "id": "erosion",
+        "name": "Erosion/Usur (n8, Gutachter g3 RH66: Erosion an der Phalanxbasis ↔ „Glatte und scharfe Kontur der Kortikalis“)",
+        "muster": "erosi[a-zäöüß0-9_]*|usur[a-zäöüß0-9_]*",
+        "ausser": "gastr|ösophag|oesophag|magen|duoden|bulbus|schleimhaut|mukosa|zervix|portio|haut",
+        "merkmale": [
+          "kontur"
+        ],
+        "gruppen": [],
+        "befund": "erosi|usur",
+        "ergebnis": "erosi|usur"
+      },
+      {
         "id": "fehlstellung",
         "name": "Fehlstellung",
         "muster": "fehlstellung[a-zäöüß0-9_]*|disloz[a-zäöüß0-9_]*|achsenabweich[a-zäöüß0-9_]*|subluxation[a-zäöüß0-9_]*|luxation[a-zäöüß0-9_]*|(?<![a-zäöüß])in fehlstellung|(?<![a-zäöüß])toss[iy][- ]?(?:ii|iii|2|3|zwei|drei)(?![a-zäöüß0-9])|(?<![a-zäöüß])rockwood[- ]?(?:ii|iii|iv|v|vi|[2-6]|zwei|drei|vier|fünf|sechs)(?![a-zäöüß0-9])",

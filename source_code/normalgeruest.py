@@ -1191,7 +1191,9 @@ _NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|ch
                         r"neurotmes|vernarb|narbenbild|fibros|okklusion|verschluss|dilatat|aufgetrieben|hydrops|schwiele|"
                         r"cholezystolith|cholecystolith|nephrolith|urolith|harnstau|hydroneph|myom|adenom|hypertroph|"
                         r"hyperplas|varik|varize|perforans|knochendichte\w*\s+auffällig|densitometrie|osteopen|"
-                        r"osteopor|regressiv|kinking|coiling|verzögert|aspiration|penetration|retention", re.I)
+                        r"osteopor|regressiv|kinking|coiling|verzögert|aspiration|penetration|retention|"
+                        # n8 (Gutachter g3 RH22 kp): Weichteil-Diagnosen
+                        r"hämatom|haematom|serom|abszess|einblutung", re.I)
 
 
 def _nb_zusatz(satz):
@@ -1301,6 +1303,105 @@ def _weichteil_satz(s):
         or bool(re.match(r"\s*weichteil\w*\s*:\s*unauffällig\w*,?\s+ohne\b", s or "", re.I))   # n7 (RH92) Schräg-HWS
 
 
+_WT_BEFUND = re.compile(r"tendinosis\s+calcarea|kalkdepot|verkalk|kalzifi|gef[äa]ß-?sklerose|gefässsklerose|arteriosklerose|"
+                        r"mediasklerose|weichteil\w*(?:schwellung|verdickung|emphysem)|hämatom|haematom|fremdkörper|"
+                        r"\btophus|\btophi|\blipom|weichteilödem|serom|abszess|weichteilemphysem|hautemphysem", re.I)
+_WT_ORGAN = re.compile(r"knoten|schilddrüs|lunge|pulmo|niere|leber|gallen|milz|pankrea|aorta|mamma|brust|prostata|uterus|"
+                       r"ovar|plaque|stenose|carotis|karotis", re.I)
+
+
+def _weichteil_ansonsten(t, bef, rumpf):
+    """n8 (Gutachter g3 RH140/RH88 kp): diktierter Weichteilbefund (Gefäßsklerose, Tendinosis calcarea, Hämatom …) –
+    der Weichteil-Normalsatz der Vorlage bekommt „Ansonsten“ („Gefäßsklerose. Ansonsten regelrechte Weichteilverhältnisse
+    …“), sonst widerspricht „Normale Weichteile.“ dem Befund. → True, wenn geändert."""
+    if re.match(r"(?:kein\w*|ohne|nicht|im übrigen|ansonsten)\b", rumpf or "", re.I):
+        return False
+    if not any(not _RELEVANT_NEG.search(rumpf[:m.start()]) for m in _WT_BEFUND.finditer(rumpf or "")) \
+            or _WT_ORGAN.search(rumpf or ""):
+        return False
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            x = z[a:e].strip()
+            if x == rumpf.strip() or re.match(r"(?:ansonsten|im übrigen|sonst)\b", x, re.I) or not _weichteil_satz(x) \
+                    or re.match(r"(?:kein|keine|ohne)\b", x, re.I) or re.search(r"übrig|ansonsten", x, re.I):
+                continue
+            if re.match(r"(?:die|der|das)\s", x, re.I):
+                # „Die prävertebralen Weichteile unauffällig.“ → „Die prävertebralen Weichteile ansonsten unauffällig.“
+                m_ = list(re.finditer(r"(?<![\wäöüß])(?:unauffällig|regelrecht|normal|altersentsprechend)\w*", x, re.I))
+                if not m_:
+                    continue
+                neu = x[:m_[-1].start()] + "ansonsten " + x[m_[-1].start():]
+            else:
+                neu = "Ansonsten " + x[0].lower() + x[1:]
+            t["zeilen"][zi] = z[:a] + z[a:e].replace(x, neu, 1) + z[e:]
+            return True
+    return False
+
+
+# n8 (Gutachter g3 RH132/RH114): diktierter Befund ↔ verneinender Normalsatz desselben Themas („Kein Nachweis einer soliden
+# oder zystischen Raumforderung.“ neben „suspekter Lymphknoten“) → „Ansonsten …“; freie Flüssigkeit neben Gelenkerguss fällt weg
+_NB_NEG_THEMA = [
+    (re.compile(r"lymphknoten\w*|lymphom|lymphadenopath", re.I),
+     re.compile(r"suspekt|vergrößer|vergroesser|progredien|patholog|lymphom|lymphadenopath|malign|metasta", re.I),
+     re.compile(r"raumforderung|lymphknoten|lymphadenopath", re.I), False),
+    (re.compile(r"hämatom|haematom|serom|abszess", re.I), None, re.compile(r"hämatom|haematom|flüssigkeits?(?:ansammlung|verhalt)|"
+                                                                           r"flüssige", re.I), False),
+    (re.compile(r"raumforderung|tumor|lipom|ganglion|\bzyste", re.I), None, re.compile(r"raumforderung", re.I), False),
+    (re.compile(r"gelenks?erguss|kniegelenks?erguss|erguss im rezessus|\berguss\b", re.I), None,
+     re.compile(r"freie[rn]?\s+flüssigkeit", re.I), True),
+]
+
+
+def _nb_neg_thema(t, bef, rumpf):
+    """→ True, wenn ein verneinender Normalsatz eingeschränkt („Ansonsten …“) oder gestrichen wurde."""
+    if re.match(r"(?:kein\w*|ohne|nicht|im übrigen|ansonsten|sonst)\b", rumpf or "", re.I) or _nur_normal(rumpf):
+        return False
+    geaendert = False
+    for rx_b, rx_zus, rx_n, weg in _NB_NEG_THEMA:
+        m = rx_b.search(rumpf or "")
+        if not m or _RELEVANT_NEG.search(rumpf[:m.start()]) or (rx_zus is not None and not rx_zus.search(rumpf)):
+            continue
+        if re.search(r"pleura|perikard|aszites|ascites", rumpf or "", re.I):
+            continue
+        for zi in bef:
+            z = t["zeilen"][zi]
+            for a, e in reversed(br.saetze_mit_lage(z, ordinal=True)):
+                x = z[a:e].strip()
+                mk_ = _MARKE.match(x)
+                rest = x[mk_.end():].strip() if mk_ else x
+                if not re.match(r"(?:ansonsten\s+|im übrigen\s+)?(?:kein\w*|ohne)\b", rest, re.I) or not rx_n.search(rest):
+                    continue
+                if weg:
+                    neu = ""
+                elif re.match(r"(?:ansonsten|im übrigen)\b", rest, re.I):
+                    continue
+                else:
+                    neu = (mk_.group(0).strip() + " " if mk_ else "") + "Ansonsten " + rest[0].lower() + rest[1:]
+                z = re.sub(r"[ \t]{2,}", " ", z[:a] + neu + z[e:]).strip()
+                geaendert = True
+            t["zeilen"][zi] = z
+    return geaendert
+
+
+def _wid_treffer_nb(z, treffer, wid, diktiert):
+    """Nur-Befund: widersprechende Normalsätze ohne schon diktierte Sätze. n8 (Gutachter g3 RH66): die Satzgrenze der
+    Widerspruchsprüfung kennt „mm.“ als Abkürzung – „Zarte Erosion … mit 2 mm. Die Gelenkspalten …“ war EIN Satz und der
+    diktierte Erosions-Satz verschwand mit dem Normalsatz. Hier fein (ordinal) nachgeteilt; nur die widersprechenden Teile."""
+    out = []
+    for a, e, ids in treffer:
+        fein = br.saetze_mit_lage(z[a:e], ordinal=True)
+        if len(fein) <= 1:
+            if z[a:e].strip() not in diktiert:
+                out.append((a, e, ids))
+            continue
+        for a2, e2 in fein:
+            sub = z[a + a2:a + e2]
+            if sub.strip() not in diktiert and br.widerspruch_saetze(sub, wid):
+                out.append((a + a2, a + e2, ids))
+    return out
+
+
 def _vor_weichteil_einfuegen(zeile, satz):
     """Regel 6 (Weichteil-Satz ans Textende): steht am Ende der Zeile ein Weichteil-Normalsatz, kommt der neue Satz davor."""
     lage = br.saetze_mit_lage(zeile, ordinal=True)
@@ -1358,6 +1459,29 @@ def _marke_bef(t, bef, rumpf):
     return treffer or bef
 
 
+def _nb_titel_beidseits(teile, s):
+    """n8 (Gutachter g3 RH60): gesprochener Titel „Hüftgelenke beidseits in 2 Ebenen.“, das Gerüst hat aber zwei Röntgen-
+    Abschnitte derselben Region – einer mit Seite („Hüftgelenk rechts“), einer ohne (Prothesen-Vorlage „Hüftgelenk in 2
+    Ebenen“). Georg schreibt EINEN Abschnitt mit dem gesprochenen Titel: der Seiten-Abschnitt bekommt den Titel, der
+    seitenlose fällt weg (die TEP steht im Diktat). → True, wenn zusammengelegt."""
+    reg = cv.regionen(s)
+    if not reg:
+        return False
+    k = [j for j, t in enumerate(teile) if cv.regionen(t["titel"]) & reg and not _SONO_TITEL.search(t["titel"])
+         and not t.get("dexa_teil")]
+    if len(k) != 2:
+        return False
+    seiten = [br.wid_seite(teile[j]["titel"]) for j in k]
+    if sorted(bool(x) for x in seiten) != [False, True] or any(re.search(r"beidseit", teile[j]["titel"], re.I) for j in k):
+        return False
+    mit, ohne = (k[0], k[1]) if seiten[0] else (k[1], k[0])
+    neu_t = s.strip().rstrip(",.; ")
+    teile[mit]["titel"] = neu_t
+    teile[mit]["zeilen"][0] = "## " + neu_t
+    del teile[ohne]
+    return True
+
+
 def _nb_nur_titel(s):
     """Nur-Befund: Satz ist ein gesprochener Untersuchungstitel (nur Region/Technik/Seite, kein Befund, kein Doppelpunkt)."""
     if re.fullmatch(r"\s*(?:osteo)?densitometrie\w*|dexa(?:-messung)?\s*", s.strip().rstrip(",.;"), re.I):
@@ -1400,7 +1524,11 @@ _NB_INHALT_TITEL = [(re.compile(r"beinachse|\bhka\b|\bmad\b|mikulicz|genu (?:var
                      re.compile(r"ganzbein|beinachse|beinlänge", re.I)),
                     # n7 (Gutachter g2 RH92): Neuroforamen-Aussage → Schräg-/Neuroforamenaufnahmen (nicht Funktionsaufnahmen)
                     (re.compile(r"neuroforam|foramenstenose|foramina intervertebral", re.I),
-                     re.compile(r"neuroforam|schrägaufnahme", re.I))]
+                     re.compile(r"neuroforam|schrägaufnahme", re.I)),
+                    # n8 (Gutachter g3 RH66): Fingergelenk-/Phalanx-Befund → Hand (nicht Handgelenk), wenn beide da sind
+                    (re.compile(r"phalan|\b[dp]ip\b|\bdip-|\bpip-|\bmcp\b|\bmcp-|interphalang|fingergelenk|fingerpolyarthros|"
+                                r"heberden|bouchard", re.I),
+                     re.compile(r"^(?:röntgen\s+(?:der\s+)?)?(?:hand|hände)\b(?!gelenk)", re.I))]
 _NB_ORGAN = True      # Organ-Normalsatz ersetzen (Nur-Befund, kaiscribe-diagnose-beschreibung-n3)
 _NB_WEITER = True     # n7: Blockgrenzen ohne gesprochenen Titel (Schalter für Tests)
 _NB_ORDINAL = re.compile(r"^(?:zweitens|drittens|viertens|fünftens|sechstens|siebtens|achtens|neuntens|zehntens)\b", re.I)
@@ -1411,6 +1539,9 @@ _NB_SONO_BEFUND = re.compile(r"bursitis|synovitis|tendovaginitis|gelenk(?:s)?erg
 _NB_VERNEINT = re.compile(r"^(?:kein\w*|ohne|nicht)\b|\bkein\w*\s+(?:anhalt\w*|hinweis\w*|nachweis\w*)\s*[.!]?$", re.I)
 
 _KEIN = object()
+
+
+_WS_DEG = {"osteochondrose", "unkovertebralarthrose", "spondylose", "spondylarthrose"}
 
 
 def _nb_geschwister_weg(teile, i, wid, diktiert):
@@ -1427,6 +1558,14 @@ def _nb_geschwister_weg(teile, i, wid, diktiert):
         if j == i or _SONO_TITEL.search(t["titel"]) or ws(t["titel"]) != ws(ti):
             continue
         bef, _erg = _rest_abschnitt(t)
+        if any(w.get("id") in _WS_DEG for w in wid):
+            for zi in bef:
+                # n8 (Gutachter g3 RH92): „HWK: Anzahl, Form, Struktur und Kontur unauffällig.“ der Schrägaufnahmen neben
+                # Osteochondrose/Unkovertebralarthrose → „HWK: Ansonsten …“
+                m_ = re.match(r"^(\s*[HBL]WK:\s+)(?!ansonsten|im übrigen)([A-ZÄÖÜ])(.*(?:unauffällig|regelrecht).*)$",
+                              t["zeilen"][zi], re.I)
+                if m_:
+                    t["zeilen"][zi] = m_.group(1) + "Ansonsten " + m_.group(2) + m_.group(3)   # Hauptwort bleibt groß
         for zi in bef:
             z = t["zeilen"][zi]
             treffer = [x for x in br.widerspruch_saetze(z, wid) if z[x[0]:x[1]].strip() not in diktiert]
@@ -1875,8 +2014,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             nxt = next((j for j in frei if j > weiter), frei[0] if frei else None)
             if nxt is not None:
                 aktuell = nxt
+        if alle_punkte and _NB_WEITER and not benutzt and re.search(r"beidseit", s, re.I) and _nb_nur_titel(s):
+            _nb_titel_beidseits(teile, s)
         i, hat_kopf = _ziel_abschnitt(s, teile, aktuell, genau=alle_punkte)
         zurueck = _KEIN                         # n7: Inhalts-Sprung gilt nur für diesen Satz (aktuell bleibt)
+        nf_punkt = False
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER:
             # n7 (Gutachter g2 RH90/RH66): rein sonographische Befunde (Bursitis, Gelenkerguss, Tophi, echoarm …) ohne
             # Regionswort gehören bei Röntgen + EINER Sonographie in die Sonographie
@@ -1886,11 +2028,14 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                     i, zurueck = k[0], aktuell
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN:
             for n_, (rx_s, rx_t) in enumerate(_NB_INHALT_TITEL):   # „Regelrechte Beinachse (HKA …)“ → Ganzbein
+                if n_ >= 2 and (_NB_SONO_BEFUND.search(s) or (i is not None and _SONO_TITEL.search(teile[i]["titel"]))):
+                    continue        # n8: Sono-Befund am MCP-Gelenk (Tophi) bleibt in der Sonographie
                 if rx_s.search(s):
                     k = [j for j, tt in enumerate(teile) if rx_t.search(tt["titel"])]
                     if len(k) == 1:
                         if n_ and _NB_WEITER and k[0] != i:
                             zurueck = aktuell   # n7: Neuroforamen-Satz – der nächste Satz gehört wieder zu aktuell
+                            nf_punkt = n_ == 1  # n8 (RH92): „Drittens kein Nachweis einer Neuroforamenstenose.“
                         i = k[0]
                     break
         if alle_punkte and not hat_kopf and _NB_WEITER and teile and getattr(cas, "dexa", None) and _NB_DEXA.search(s) \
@@ -1912,6 +2057,17 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             benutzt.add(k)
             diktiert_saetze.append(r_)
             continue
+        if alle_punkte and not hat_kopf and _NB_WEITER and _nb_nur_titel(s) and _SONO_TITEL.search(s) \
+                and cv.regionen(s):
+            # n8 (Gutachter g3 RH114): „Sonographie der Kniegelenke beidseits.“ ohne eigene Vorlage – der allgemeine
+            # Sonographie-Abschnitt bekommt den gesprochenen Titel (statt nur „Sonographie“), die Befunde folgen dort
+            k = [j for j, tt in enumerate(teile) if re.fullmatch(r"sonographie", tt["titel"].strip(), re.I)]
+            if len(k) == 1:
+                neu_t = s.strip().rstrip(",.; ")
+                teile[k[0]]["titel"] = neu_t
+                teile[k[0]]["zeilen"][0] = "## " + neu_t
+                aktuell, weiter = k[0], None
+                continue
         if alle_punkte and not hat_kopf and _nb_nur_titel(s):
             # n6 (Gutachter g1 RH16/RH27/RH73): gesprochener Untersuchungstitel ohne eigenen Abschnitt („Röntgen des
             # Daumens beidseits in zwei Ebenen.“ – Gerüst hat „Hand“/„Finger“) ist kein Befundsatz → nicht in den Text
@@ -1995,7 +2151,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             z = t["zeilen"][zi]
             treffer = br.widerspruch_saetze(z, wid) if wid else []
             if alle_punkte and treffer:         # n5 (RH67): schon diktierte Sätze sind nie „Normalsatz“ zum Ersetzen
-                treffer = [x for x in treffer if z[x[0]:x[1]].strip() not in diktiert_saetze]
+                treffer = _wid_treffer_nb(z, treffer, wid, diktiert_saetze)
             if treffer:
                 weg_text = " ".join(z[a:e] for a, e, _ids in treffer)
                 stuecke, pos = [], 0
@@ -2052,12 +2208,18 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                                        else t["zeilen"][letzte].rstrip() + " " + rumpf)
             else:
                 t["zeilen"].insert(1, rumpf)
+        if alle_punkte and _NB_WEITER and bef:
+            _weichteil_ansonsten(t, bef, rumpf)
+            _nb_neg_thema(t, bef, rumpf)
         if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf):
             t.setdefault("schwach", []).append(rumpf)
         # kaiscribe-diagnose-beschreibung-n3: „Zweitens …“ ist ein ausdrücklicher Ergebnispunkt – auch ohne Stichwort
         # (z. B. „erosive Knochenveränderung“, „Gefäßsklerose“); vorher stand er nur im Befund
         ist_punkt = relevant(rumpf) or wid or (alle_punkte and ord_n and not _nur_normal(rumpf)
                                                and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", rumpf, re.I))
+        if alle_punkte and ord_n and nf_punkt and not t.get("erg_ersetzt"):
+            ist_punkt = True                    # n8 (Gutachter g3 RH92): diktierter Neuroforamen-Punkt ist das Ergebnis
+                                                # der Schräg-/Neuroforamenaufnahmen (statt „Regelrechte Darstellung der HWS.“)
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
         if ist_punkt and erg and not t.get("erg_ersetzt"):

@@ -1259,8 +1259,11 @@ def saetze_mit_lage(text, ordinal=False):
                 # Artikel/„bis“ vor dem Hauptwort ist kein Satzende (vorher: Ergebnis „Krallenzehen der II.“)
                 i += 1
                 continue
-            if ordinal and ch == "." and re.fullmatch(r"mm|cm|ml|mg|kg|ccm|mm2|mm²|cm2|cm²", wort or "-") \
-                    and re.match(r" [A-ZÄÖÜ]", text[i + 1:i + 3]):
+            if ch == "." and re.fullmatch(r"mm|cm|ml|mg|kg|ccm|mm2|mm²|cm2|cm²", wort or "-") \
+                    and re.match(r" [A-ZÄÖÜ]", text[i + 1:i + 3]) \
+                    and (ordinal or (len(_dv) >= 2 and re.fullmatch(r"\d+(?:[.,]\d+)?", _dv[-2]))):
+                # n8 (Gutachter g3 RH66): auch ohne ordinal – „… mit 2 mm. Geringe DIP-Arthrose …“ nach einer Zahl ist
+                # „mm.“ das Satzende (sonst ersetzte der K&L-Satz beide Sätze, der Erosions-Satz war weg). Sync: befundRegeln.ts
                 # kaiscribe-diagnose-beschreibung-n3: „… mit 16 mm und 7 mm. BWS in 2 Ebenen.“ – Einheit am Satzende
                 out.append((start, i + 1))
                 start = i + 1
@@ -2740,7 +2743,8 @@ _HUEFT_BETROFFEN = re.compile(r"prothes|(?<![a-zäöüß])tep(?![a-zäöüß])|e
                               r"(?<![a-zäöüß])(?:lce|ai)(?:-winkel)?\s+(?:von\s+)?(?:rechts\s+|links\s+)?\d")
 _KL_AUSNAHME = re.compile(r"(?<![a-zäöüß])(?:ac|acg|si|isg)(?![a-zäöüß])|acromioclavicular|akromioklavikular|iliosakral|sakroiliakal|"
                           r"symphys|facetten|spondyl|unkovertebral|uncovertebral|wirbel|rhizarthros|daumensattel", re.I)
-_KL_DOPPEL = re.compile(r"^((?:[A-ZÄÖÜ][a-zäöüß]+\s+)?)([A-ZÄÖÜa-zäöüß-]*[Aa]rthrose)\s+(rechts|links)\s+und\s+([a-zäöüß]+)\s+"
+# n8 (Gutachter g3 RH88): auch „… links sowie geringgradig rechts“. Sync: befundRegeln.ts KL_DOPPEL
+_KL_DOPPEL = re.compile(r"^((?:[A-ZÄÖÜ][a-zäöüß]+\s+)?)([A-ZÄÖÜa-zäöüß-]*[Aa]rthrose)\s+(rechts|links)\s+(?:und|sowie)\s+([a-zäöüß]+)\s+"
                         r"(?:(?:[A-ZÄÖÜa-zäöüß-]*[Aa]rthrose)\s+)?(rechts|links)\s*\.?$")
 _WORT_ERSETZEN = [
     (re.compile(r"(?<![A-Za-zÄÖÜäöüß])([Kk])einerlei Zeichen einer (?:peri)?(?:prothetischen|peripherischen|periprothetischen) Fraktur"),

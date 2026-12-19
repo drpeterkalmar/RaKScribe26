@@ -899,7 +899,11 @@ export function saetzeMitLage(text: string): [number, number][] {
     } else if ('.!?'.includes(ch) && (i + 1 === t.length || ' \n'.includes(t[i + 1]))) {
       const teile = t.slice(start, i).split(/[\s(/]/);
       const wort = stripZ(teile[teile.length - 1].toLowerCase(), '-.');
-      if (ch !== '.' || !(WID_ABK.has(wort) || /^[a-zäöü](?:\.-?[a-zäöü])*$/u.test(wort || '-'))) {
+      // n8 (Gutachter g3 RH66): „… mit 2 mm. Geringe …“ – Einheit nach einer Zahl vor Großbuchstabe = Satzende. Sync: befund_regeln.py
+      const dv = t.slice(start, i).split(/\s+/).filter(x => x);
+      const einheit = ch === '.' && /^(?:mm|cm|ml|mg|kg|ccm|mm2|mm²|cm2|cm²)$/u.test(wort || '-') && dv.length >= 2
+        && /^\d+(?:[.,]\d+)?$/u.test(dv[dv.length - 2]) && /^ [A-ZÄÖÜ]/u.test(t.slice(i + 1, i + 3));
+      if (einheit || ch !== '.' || !(WID_ABK.has(wort) || /^[a-zäöü](?:\.-?[a-zäöü])*$/u.test(wort || '-'))) {
         out.push([start, i + 1]);
         start = i + 1;
       }
@@ -2091,7 +2095,7 @@ const HUEFT_SPALT = new RegExp('^' + UEB + '(?:(Rechts|Links) )?[Nn]ormal konfig
 const HUEFT_EIN_FORM = new RegExp('^' + UEB + 'Anatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne\\.$', 'u');
 const HUEFT_BETROFFEN = /prothes|(?<![a-zäöüß])tep(?![a-zäöüß])|endoprothes|coxarthros|koxarthros|dysplas|steiles pfannendach|grenzwertige überdachung|lce-winkel beträgt|ai-winkel beträgt|acetabulumindex beträgt|(?<![a-zäöüß])(?:lce|ai)(?:-winkel)?\s+(?:von\s+)?(?:rechts\s+|links\s+)?\d/gu;
 const KL_AUSNAHME = /(?<![a-zäöüß])(?:ac|acg|si|isg)(?![a-zäöüß])|acromioclavicular|akromioklavikular|iliosakral|sakroiliakal|symphys|facetten|spondyl|unkovertebral|uncovertebral|wirbel|rhizarthros|daumensattel/iu;
-const KL_DOPPEL = /^((?:[A-ZÄÖÜ][a-zäöüß]+\s+)?)([A-ZÄÖÜa-zäöüß-]*[Aa]rthrose)\s+(rechts|links)\s+und\s+([a-zäöüß]+)\s+(?:(?:[A-ZÄÖÜa-zäöüß-]*[Aa]rthrose)\s+)?(rechts|links)\s*\.?$/u;
+const KL_DOPPEL = /^((?:[A-ZÄÖÜ][a-zäöüß]+\s+)?)([A-ZÄÖÜa-zäöüß-]*[Aa]rthrose)\s+(rechts|links)\s+(?:und|sowie)\s+([a-zäöüß]+)\s+(?:(?:[A-ZÄÖÜa-zäöüß-]*[Aa]rthrose)\s+)?(rechts|links)\s*\.?$/u;
 const NB2 = '(?<![A-Za-zÄÖÜäöüß])', NA2 = '(?![A-Za-zÄÖÜäöüß])';
 const WORT_ERSETZEN: [RegExp, (m: string, ...g: string[]) => string][] = [
   [new RegExp(NB2 + '([Kk])einerlei Zeichen einer (?:peri)?(?:prothetischen|peripherischen|periprothetischen) Fraktur', 'gu'), (_m, k) => k + 'eine Zeichen einer periprothetischen Fraktur'],
@@ -2357,8 +2361,10 @@ const klErgebnis = (punkte: string[], dk: string): [string[], string[]] => {
     const t = ohneNum(p);
     const md = KL_DOPPEL.exec(t);
     if (md && klGradZeile(t)) {
-      const [, adj1, diag, s1, adj2, s2] = md;
+      const [, adj1, diag, s1, adj2r, s2] = md;
       if (s1 !== s2) {
+        // n6/n8 (Gutachter RH73/RH88): „… rechts und mittelgradig links“ → „Mittelgradige …“ (PY ≡ TS)
+        const adj2 = adj1.trim().endsWith('e') && !adj2r.endsWith('e') ? adj2r + 'e' : adj2r;
         const a = `${adj1}${diag} ${s1}.`, b2 = `${adj2[0].toUpperCase()}${adj2.slice(1)} ${diag} ${s2}.`;
         out.push(a, b2);
         aend.push(`Arthrose je Seite: ${a} / ${b2}`);

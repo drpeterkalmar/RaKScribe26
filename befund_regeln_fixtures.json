@@ -1122,6 +1122,20 @@
    {
     "in": "Kein Nachweis einer Fraktur",
     "out": []
+   },
+   {
+    "in": "Zarte Erosion an der Basis der Phalanx proximalis II",
+    "out": [
+     [
+      "erosion",
+      "Zarte Erosion an der Basis der Phalanx proximalis II",
+      true
+     ]
+    ]
+   },
+   {
+    "in": "Erosive Gastritis",
+    "out": []
    }
   ],
   "prompt": [
@@ -2235,6 +2249,18 @@
     "diktat": "Geringe STT-Gelenksarthrose.",
     "in": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Geringe STT-Gelenksarthrose. Normal weite Gelenkspalten.\n\n## Ergebnis\nGeringe STT-Gelenksarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
     "out": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Am STT-Gelenk geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Normal weite Gelenkspalten.\n\n## Ergebnis\nGeringe STT-Gelenksarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
+   },
+   {
+    "name": "n8 (Gutachter g3 RH66): „… mit 2 mm.“ ist Satzende – der K&L-Satz ersetzt nur den Arthrose-Satz, der Erosions-Satz davor bleibt",
+    "diktat": "Zarte Erosion an der Basis der Phalanx proximalis II mit 2 mm. Zweitens geringe degenerative DIP-Gelenksarthrose II und III.",
+    "in": "## Hand rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Zarte Erosion an der Basis der Phalanx proximalis II mit 2 mm. Geringe degenerative DIP-Gelenksarthrose II und III. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\n1. Zarte Erosion an der Basis der Phalanx proximalis II mit 2 mm.\n2. Geringe degenerative DIP-Gelenksarthrose II und III (Arthrose Grad 2 nach Kellgren & Lawrence).",
+    "out": "## Hand rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Zarte Erosion an der Basis der Phalanx proximalis II mit 2 mm. Am DIP-Gelenk geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\n1. Zarte Erosion an der Basis der Phalanx proximalis II mit 2 mm.\n2. Geringe degenerative DIP-Gelenksarthrose II und III (Arthrose Grad 2 nach Kellgren & Lawrence)."
+   },
+   {
+    "name": "n8 (Gutachter g3 RH88): „Hochgradige Coxarthrose links sowie geringgradig rechts“ → zwei Punkte mit je eigenem Grad, Befundsatz je Seite",
+    "diktat": "Hochgradige Coxarthrose links sowie geringgradig rechts.",
+    "in": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur regelrecht. Hochgradige Coxarthrose links sowie geringgradig rechts. Weichteile: Unauffällig.\n\n## Ergebnis\nHochgradige Coxarthrose links sowie geringgradig rechts.",
+    "out": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur regelrecht. Links aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Weichteile: Unauffällig.\n\n## Ergebnis\n1. Hochgradige Coxarthrose links (Arthrose Grad 4 nach Kellgren & Lawrence).\n2. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
    }
   ],
   "teile": [
