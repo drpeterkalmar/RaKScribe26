@@ -447,6 +447,36 @@ def _nach_seite(glieder):
     return [[g for g in glieder if g.seite == s] for s in sorted(seiten)]
 
 
+# kaiscribe-uebung-korrekturen-1912-n1 (Übung kp RH26 15.12.: „Mäßige STT-Arthrose, beginnende Rhizarthrose.“ → Aufzählung):
+# verschiedene Gelenke derselben Familie sind keine Grad-Widersprüche (vorher rote Zeile „Beginnende“ / „Mäßige“)
+_GELENK = (("stt", r"\bSTT|skaphotrapez|scaphotrapez"), ("cmc1", r"rhiz|daumensattel|\bCMC\s?1?\b|carpometacarpal"),
+           ("rk", r"radiokarpal|radiocarpal"), ("drug", r"\bDRUG\b|radioulnar"),
+           ("fp", r"femoropatellar|patellofemoral|retropatellar"), ("pip", r"\bPIP"), ("dip", r"\bDIP"),
+           ("mcp", r"\bMCP|metakarpophalang"), ("isg", r"\bISG|iliosakral|sakroiliakal|SI-Gelenk"),
+           ("ac", r"\bAC-|akromioklavikular|acromioclavicular"))
+
+
+def _satz_gelenk(z, g):
+    """Gelenk des Satzteils ab dem Grad-Wort bis zum nächsten Komma/Punkt (ein diktierter Satz kann mehrere Gelenke
+    nennen: „Mäßige STT-Arthrose, beginnende Rhizarthrose.“); nennt der Teil keins, der ganze Satz."""
+    for teil in (re.split(r"[,.;]", z[g.a:])[0],
+                 z[max(0, z.rfind(".", 0, g.a) + 1):(z.find(".", g.e) + 1 or len(z))]):
+        ks = {k for k, rx in _GELENK if re.search(rx, teil, re.I)}
+        if ks:
+            return next(iter(ks)) if len(ks) == 1 else ""
+    return ""
+
+
+def _nach_gelenk(t, glieder):
+    """Wie _nach_seite, je benanntem Gelenk (STT, Rhizarthrose, DRUG …): nennen die Sätze verschiedene Gelenke, wird je
+    Gelenk gekoppelt; Sätze ohne Gelenk bleiben unangetastet. Sonst eine Gruppe wie bisher."""
+    gel = {id(g): _satz_gelenk(t["zeilen"][g.zeile], g) for g in glieder}
+    ks = {v for v in gel.values() if v}
+    if len(ks) < 2:
+        return [glieder]
+    return [[g for g in glieder if gel[id(g)] == k] for k in sorted(ks)]
+
+
 def koppeln(intern, herkunft):
     """Kopplung je Abschnitt und Familie (z. B. Gonarthrose ↔ Gelenkspalt-/Osteophyten-Satz): Grad-Wörter angleichen.
     herkunft(satz) → (Ereignis-Nr, Satz-Nr) des diktierten Ursprungs oder None. Gewinner = zuletzt diktiert; im selben
@@ -484,7 +514,8 @@ def koppeln(intern, herkunft):
             if len({g.hoehe for g in glieder if g.hoehe}) >= 2:
                 continue                        # n6: verschiedene Wirbelhöhen – jeder Grad bleibt wie diktiert
             for gruppe in _nach_seite(glieder):
-                _gruppe_koppeln(t, ti, gruppe, gekoppelt, rot)
+                for g2 in _nach_gelenk(t, gruppe):
+                    _gruppe_koppeln(t, ti, g2, gekoppelt, rot)
     if rot:
         for ti, zeile in rot:
             t = teile[ti]

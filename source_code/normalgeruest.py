@@ -1437,9 +1437,19 @@ def _praep_liste_weiter(davor, teil):
     return bool(m) and not _EINH_DIAGNOSE.match(m.group(0))   # Diagnose („Spondylarthrose …“) bleibt eigener Punkt
 
 
+# kaiscribe-uebung-korrekturen-1912-n1 (Übung kp RH109/RH115): „…, geringer des Trochanter minor“ (Vergleich mit Artikel)
+# und „…, maximale Tiefe 9 mm“ (Messwort) sind keine eigenen Aussagen → bleiben am Punkt davor
+_EINH_VERGLEICH = re.compile(r"^(?:[a-zäöüß]+er|weniger|mehr|ebenso|ebenfalls|auch)\s+(?:des|der|dem|den|als|am|im)\b", re.I)
+_EINH_MESS = re.compile(rf"^(?:{_EINH_ADV}\s+)*[a-zäöüß][a-zäöüß-]*(?:e|er|es|en|em)\s+(?:Länge|Breite|Größe|Durchmesser|"
+                        r"Längsdurchmesser|Querdurchmesser|Ausdehnung|Abstand|Weite|Höhe|Tiefe|Dicke|Winkel|Wert|Messung|"
+                        r"Fläche|Volumen|Distanz)\b")
+
+
 def _einheit_neu(teil):
     """Komma-Teil = eigenständige Aussage (neuer Ergebnispunkt)?"""
     t = teil.strip()
+    if _EINH_VERGLEICH.match(t) or _EINH_MESS.match(t):
+        return False
     if _EINH_AUSSAGE.match(t) or _EINH_ADJ.match(t):
         return True
     return bool(_EINH_NOMEN.match(t)) and not _EINH_NOMEN_NICHT.match(t)
