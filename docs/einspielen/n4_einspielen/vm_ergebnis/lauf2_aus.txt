@@ -1,0 +1,6 @@
+SHA_OK=True
+XEXE_SHA12=e54c160ff885
+{"i": 1, "id": "NB-N4-HALSGEFAESSE-OHNE-KOPF", "leist": ["usabdf", "fdcar"], "fehler": [], "kompakt": {"an": false, "geometrie": "1046x633+-8+-8", "kopf": "", "knoepfe": [], "schrift_px": 13, "schrift_pt": 10, "kopf_pt": 9, "befund_schrift": "('Segoe UI', 15)", "lampe": null, "lampe_text": "", "status": "", "frage": "", "birads_sichtbar": false, "vorschlag_n": 0, "herkunft": "", "pruefzeilen": 0, "senf_markiert": 0, "pruef_angehalten": 0, "unberuehrt": false, "fehler": 0, "kopfzeile_voll_sichtbar": true, "diktat_links_sichtbar": false, "senf_zeile_sichtbar": false, "cas_band_sichtbar": true, "toplevels": 0, "vordergrund": false, "tipp_sichtbar": false}, "kette_aktiv": true, "vorschlag_laenge": 1041, "senf_sichtbar": false, "antwort": "fertig", "erg_len": 900, "gleich_soll": true, "text_gleich_feldtext": true, "leerzeile_je_untersuchung": 1, "abschnitte_titel": 2, "ergebnis_n": 2, "rote_pruefzeile": false, "status_kette": "�?s�?s Pause �?" alles eingearbeitet", "notizen": [], "zweitens_im_text": false, "abschnitte_titel_liste": ["Sonographie des Abdomens", "Farbcodierte Duplex-Sonographie der Halsgef���Ye"], "hals_abschnitt": true, "imk_in_hals": true, "imk_im_abdomen": false, "traceback": 0}
+GPN4=fertig fehlerhafte= 0 von 1
+spracherkennung_hash_gleich=True
+XEXE_SHA12_NACH=e54c160ff885

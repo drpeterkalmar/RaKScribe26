@@ -1,0 +1,164 @@
+[
+ {
+  "id": "NB-GEORG1812-FRAKTUR-DISLOKATION",
+  "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft",
+  "regeln": [
+   "georg-zusammengehoerig"
+  ],
+  "art": "nurbefund",
+  "kuerzel": "rg",
+  "leistungen": [
+   {
+    "kurz": "handgelr",
+    "text": "Handgelenk rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "handgelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "ereignisse": [
+   {
+    "art": "diktat",
+    "text": "Distale Radiusfraktur."
+   },
+   {
+    "art": "diktat",
+    "text": "Geringe Dislokation des distalen Fragments nach dorsal."
+   }
+  ],
+  "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Distale Radiusfraktur. Geringe Dislokation des distalen Fragments nach dorsal. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nDistale Radiusfraktur mit geringer Dislokation des distalen Fragments nach dorsal."
+ },
+ {
+  "id": "NB-GEORG1812-TVT-ANSONSTEN",
+  "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft",
+  "regeln": [
+   "georg-tvt-ansonsten-1812"
+  ],
+  "art": "nurbefund",
+  "kuerzel": "rg",
+  "leistungen": [
+   {
+    "kurz": "fdbvr",
+    "text": "Farbcodierte Duplexsonographie der Beinvenen",
+    "appc": "",
+    "modalitaet": "Sono",
+    "seite": "rechts",
+    "vorlage": "sonografie_beinvenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "ereignisse": [
+   {
+    "art": "diktat",
+    "text": "TVT der Vena poplitea rechts."
+   }
+  ],
+  "soll": "## Farbcodierte Duplexsonographie der Beinvenen rechts\n\n## Befund\nTVT der Vena poplitea rechts. Ansonsten die V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B.\n\n## Ergebnis\nTVT der Vena poplitea rechts."
+ },
+ {
+  "id": "NB-GEORG1812-VEREINBAR-WIE-DIKTIERT",
+  "herkunft": "Georg Riegler 18.12.2026 „So wie du vorgeschlagen hast“ zu den Rückfragen docs/inventur/geuebt_gut_befunden_1712.md Abschnitt C (Karte #841), kaiscribe-diagnose-beschreibung-n4 – Soll von Hand geprüft",
+  "regeln": [
+   "georg-wie-diktiert-1812"
+  ],
+  "art": "nurbefund",
+  "kuerzel": "rg",
+  "leistungen": [
+   {
+    "kurz": "sch2r",
+    "text": "Schultergelenk re. 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "schultergelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "ereignisse": [
+   {
+    "art": "diktat",
+    "text": "Verkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea."
+   }
+  ],
+  "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Verkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea.\nNormale Weichteile.\n\n## Ergebnis\nVerkalkung am Tuberculum majus, vereinbar mit Tendinosis calcarea."
+ },
+ {
+  "id": "NS-N4-ZWEITENS",
+  "herkunft": "kaiscribe-diagnose-beschreibung-n4 (selbst üben RH80/RH82, 18.12.2026) – Soll von Hand geprüft",
+  "regeln": [
+   "nb-selbst-ueben-1712"
+  ],
+  "art": "nurbefund",
+  "kuerzel": "rg",
+  "leistungen": [
+   {
+    "kurz": "usnerv",
+    "text": "Hochaufl. Nervenultraschall",
+    "appc": "",
+    "modalitaet": "Sono",
+    "seite": "",
+    "vorlage": "sonografie_nerv_allgemein",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "ereignisse": [
+   {
+    "art": "diktat",
+    "text": "Mäßiggradiges Karpaltunnelsyndrom links."
+   },
+   {
+    "art": "diktat",
+    "text": "Zweitens geringgradiges Sulcus nervi ulnaris-Syndrom links."
+   }
+  ],
+  "soll": "## Hochauflösende Sonographie des N. medianus links\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nDer Nervus medianus wird durch das Ligamentum carpi transversum eingeengt. Mäßiggradiges Karpaltunnelsyndrom links. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMäßiggradiges Karpaltunnelsyndrom links.\n\n\n## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringgradiges Sulcus nervi ulnaris-Syndrom links. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringgradiges Sulcus nervi ulnaris-Syndrom links."
+ },
+ {
+  "id": "NB-N4-HALSGEFAESSE-OHNE-KOPF",
+  "herkunft": "kaiscribe-diagnose-beschreibung-n4 (Gutachter r14 „abschnitt“ RH21, 18.12.2026): Halsgefäß-Befund ohne Kopfwort → Duplex der Halsgefäße, nicht Abdomen – Soll von Hand geprüft",
+  "regeln": [
+   "nb-selbst-ueben-1712"
+  ],
+  "art": "nurbefund",
+  "kuerzel": "rg",
+  "leistungen": [
+   {
+    "kurz": "usabdf",
+    "text": "Sono Abdomen",
+    "appc": "4.0.0.4",
+    "modalitaet": "Sono",
+    "seite": null,
+    "vorlage": "sonografie_abdomen_weiblich",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   {
+    "kurz": "fdcar",
+    "text": "Farbduplex Sono Carotis",
+    "appc": "4.0.1-2.6-1-3-1",
+    "modalitaet": "Sono",
+    "seite": null,
+    "vorlage": "sonografie_halsgefaesse",
+    "ohne_vorlage": false,
+    "bekannt": true
+   }
+  ],
+  "ereignisse": [
+   {
+    "art": "diktat",
+    "text": "Gering verbreiterter Intima-Media-Komplex beidseits."
+   },
+   {
+    "art": "diktat",
+    "text": "Sonographie des Abdomens. Geringe Steatosis hepatis."
+   }
+  ],
+  "soll": "## Sonographie des Abdomens\n\n## Befund\nGeringe Steatosis hepatis. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nGeringe Steatosis hepatis.\n\n\n## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nGering verbreiterter Intima-Media-Komplex beidseits. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar.\n\n## Ergebnis\nGering verbreiterter Intima-Media-Komplex beidseits."
+ }
+]
