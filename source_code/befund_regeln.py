@@ -3248,7 +3248,23 @@ def _kl_ergebnis(punkte, dk):
 
 
 # eigener Arthrose-Deskriptor der KI („Verschmälerung des medialen Gelenkspaltes mit Osteophyten …“) → Standardsatz statt
-_KL_KOMP = re.compile(r"(?<![a-zäöüß])(medial|lateral|femoropatellar|femorotibial|retropatellar|patellofemoral)")
+_KL_KOMP = re.compile(r"(?<![a-zäöüß])(superolateral|superomedial|kraniolateral|kraniomedial|medial|lateral|femoropatellar|"
+                      r"femorotibial|retropatellar|patellofemoral)")
+# n7 (Gutachter g2 RH94/RH140, Georg-Wortlaut „Am STT-Gelenk geringe Osteophytenbildung …“): Gelenk der Diagnose, wenn der
+# Abschnitt mehrere Gelenke zeigt – „Arthrose des oberen Sprunggelenks“ → „am oberen Sprunggelenk“, „MTP-I-Arthrose“ →
+# „am MTP-I-Gelenk“. Sync: befundRegeln.ts KL_ORT_*
+_KL_ORT_GEN = re.compile(r"(?i:arthrose)\s+des\s+((?:[a-zäöüß]+en\s+)?[A-ZÄÖÜ][a-zäöüß]+?gelenk)e?s\b")
+_KL_ORT_KURZ = re.compile(r"(?<![A-Za-z])((?:MTP|PIP|DIP|MCP|STT|CMC|TMT)(?:[- ](?:[IV]{1,3}|[1-5]))?)[- ]?(?:Gelenks?-?)?[Aa]rthrose")
+
+
+def _kl_ort(t):
+    """n7: Gelenk der K&L-Diagnose („am oberen Sprunggelenk“) oder ""."""
+    m = _KL_ORT_GEN.search(t or "")
+    ort = m.group(1) if m else ""
+    if not ort:
+        m = _KL_ORT_KURZ.search(t or "")
+        ort = (m.group(1).replace(" ", "-") + "-Gelenk") if m else ""
+    return ("am " + ort) if ort else ""
 # diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)
 _KL_KOMP_FP = re.compile(r"(femoropatellar|retropatellar|patellofemoral)")
 _KL_EIGEN = re.compile(r"osteophyt|gelenks?spalt\w*verschmäler|verschmälerung des [a-zäöüß]+ gelenks?spalt|subchondral")
@@ -3258,20 +3274,37 @@ def _kl_befund(text, punkte, titel):
     """69: je Ergebnis-Diagnose mit K&L-Grad der Standardsatz im Befund (Seite davor, wenn der Teil nicht genau diese eine
     Seite hat): an die Stelle des Diagnose-Satzes („Hochgradige Coxarthrose links …“), sonst hinter den Satz derselben
     Seite mit „degenerativ“, sonst hinter den ersten Satz."""
-    je = []
+    je, ort_je, bds_je = [], {}, set()
     for p in punkte:
         t = _punkt(p)
-        m = _KL_KI.search(t)
-        if not m or _KL_AUSNAHME.search(t):
+        ms = list(_KL_KI.finditer(t))
+        if not ms or _KL_AUSNAHME.search(t):
             continue
-        g = int(_KL_WERT.get((m.group(1) or m.group(2) or "").lower(), "0") or 0)
-        if g in KL_TABELLE and g:
-            je.append((wid_seite(t), g))
+        a0 = 0
+        for m in ms:
+            # n7 (RH94): „MTP-I-Arthrose rechts (Grad 3) und … MTP-I-Arthrose links (Grad 2)“ – je Klammer ein Eintrag
+            seg = t if len(ms) == 1 else t[a0:m.end()]
+            a0 = m.end()
+            g = int(_KL_WERT.get((m.group(1) or m.group(2) or "").lower(), "0") or 0)
+            if g in KL_TABELLE and g:
+                sd_ = wid_seite(seg)
+                if not sd_ and not re.search(r"beidseit", seg, re.I):
+                    m2 = re.search(r"arthrose\s+(rechts|links)\b", seg, re.I)   # n7 (RH88): „Coxarthrose links sowie
+                    sd_ = m2.group(1).lower() if m2 else ""                     # geringgradig rechts (Grad 4)“ → links
+                je.append((sd_, g))
+                ort_je.setdefault(je[-1], _kl_ort(seg))
+                if not je[-1][0] and re.search(r"beidseit", seg, re.I) and not re.search(r"beidseit", titel or "", re.I):
+                    bds_je.add(je[-1])      # n7 (RH44): „Coxarthrose beidseits“ im Becken-Abschnitt → „… beidseits“
     if not je:
         return text, []
+    # Gelenk nur, wenn der Titel es nicht nennt oder der Abschnitt Arthrosen verschiedener Gelenke hat (OSG + MTP-I)
+    if len(set(ort_je.values())) <= 1:
+        ort_je = {k: o for k, o in ort_je.items() if o and o.split()[-1].lower() not in (titel or "").lower()}
+    ort_je = {k: o for k, o in ort_je.items() if o}
     L = _zerlegen(text)
     fehlt = [(sd, g) for sd, g in dict.fromkeys(je)
-             if not any(KL_TABELLE[g][:-1].lower() in x.lower() for x in _saetze_von(L))]
+             if not any(KL_TABELLE[g][:-1].lower() in x.lower()
+                        and (not ort_je.get((sd, g)) or ort_je[(sd, g)][3:].lower() in x.lower()) for x in _saetze_von(L))]
     if not fehlt:
         return text, []
     mehr = len({sd for sd, _g in je}) > 1
@@ -3287,6 +3320,8 @@ def _kl_befund(text, punkte, titel):
         vor = [sd] if (sd and (mehr or ts != sd)) else []
         mk = (_KL_KOMP_FP.search(s[diag[0]].lower()) or _KL_KOMP.search(s[diag[0]].lower())) if diag else None    # Kompartiment bleibt („Medial …“, kl-knie-betont)
         vor += [mk.group(1)] if mk else []
+        vor += ["beidseits"] if (sd, g) in bds_je else []
+        vor += [ort_je[(sd, g)]] if ort_je.get((sd, g)) else []
         neu = (" ".join(vor)[:1].upper() + " ".join(vor)[1:] + " " + satz[:1].lower() + satz[1:]) if vor else satz
         if diag:
             # n6 (Gutachter g1 RH88): an Ort und Stelle ersetzen – erster Satz einer Zeile blieb sonst nicht in seiner

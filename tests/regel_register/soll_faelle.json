@@ -9167,6 +9167,146 @@
     }
    ],
    "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Sonographie\n\n## Befund\nDeutliche Bursitis iliopectinea. Organ- und Gewebegrenzen glatt abgrenzbar.\nEchotextur: Parenchym homogen, echonormal und altersentsprechend. Keine umschriebenen Herdbefunde, Zysten oder soliden Raumforderungen.\nUmgebung: Ansonsten unauffällige Darstellung der umgebenden Gewebestrukturen, Gefäße und Muskelgruppen. Hüftgelenkserguss links.\n\n## Ergebnis\n1. Deutliche Bursitis iliopectinea.\n2. Hüftgelenkserguss links."
+  },
+  {
+   "id": "NB-N7-FRAKTUR-KORTIKALIS-KP",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n7 (Stufe 5, Gutachter g2 19.12.2026), Soll von Hand geprüft – kp RH22: nicht-dislozierte Fraktur ersetzt „Kompakta und Kortikalis … ordnungsgemäß“, Stufe der Gelenkfläche ersetzt „Gelenkflächen … glatt“ (kp)",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "ellbl",
+     "text": "Ellbogen links ap/s",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "ellbogengelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nicht-dislozierte Fraktur des Radiusköpfchens. Angedeutete Stufenbildung der Gelenkfläche."
+    }
+   ],
+   "soll": "## Ellbogengelenk links in 2 Ebenen\n\n## Befund\nNicht-dislozierte Fraktur des Radiusköpfchens. Angedeutete Stufenbildung der Gelenkfläche. Keine intra- oder periartikulären Verkalkungen. Unauffällige Darstellung des Weichteilmantels.\n\n## Ergebnis\nNicht-dislozierte Fraktur des Radiusköpfchens mit angedeuteter Stufenbildung der Gelenkfläche."
+  },
+  {
+   "id": "NB-N7-SCHLUCKAKT-REFLUX",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n7 (Stufe 5, Gutachter g2 19.12.2026), Soll von Hand geprüft – RH28: diktierter gastroösophagealer Reflux lässt keinen Reflux-Normalsatz stehen (Vorlage hat zwei)",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "oes",
+     "text": "Oesophagus (Schluckakt)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "durchleuchtung:_ösophagus-breischluck",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gastrooesophagealer Reflux im Wasser-Siphon-Test."
+    }
+   ],
+   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nDer Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Gastrooesophagealer Reflux im Wasser-Siphon-Test.\n\n## Ergebnis\nGastrooesophagealer Reflux im Wasser-Siphon-Test."
+  },
+  {
+   "id": "NB-N7-DEXA-KOMBI-ERGEBNIS",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n7 (Stufe 5, Gutachter g2 19.12.2026), Soll von Hand geprüft – RH60/RH87: Kombi Röntgen + DEXA – diktiertes DEXA-Ergebnis als Schluss-Teil nur mit Titel + Ergebnis (nie DEXA-Vorlage, Ursula 23.11.), nicht im Röntgenbefund",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "Lendenwirbelsäule",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Osteochondrose L4/L5."
+    },
+    {
+     "art": "diktat",
+     "text": "Osteopenie bei normaler Mikroarchitektur. In Anlehnung an die Manitoba-Studie entspricht dies einer Risikogruppe B1."
+    }
+   ],
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Osteochondrose L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L4/L5.\n\n\n## Osteodensitometrie\n\n## Ergebnis\nOsteopenie bei normaler Mikroarchitektur. In Anlehnung an die Manitoba-Studie entspricht dies einer Risikogruppe B1."
+  },
+  {
+   "id": "NB-N7-HWS-SCHWESTER-ABSCHNITT",
+   "herkunft": "kaiscribe-diagnose-beschreibung-n7 (Stufe 5, Gutachter g2 19.12.2026), Soll von Hand geprüft – RH92: HWS mit Funktion + Schrägaufnahmen – Osteochondrose löscht „Spatien intervertebralia normal weit“ auch im Schwester-Abschnitt; Neuroforamen-Aussage → Schrägaufnahmen",
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradige Osteochondrose C5/C6."
+    },
+    {
+     "art": "diktat",
+     "text": "Zweitens kein Nachweis einer Neuroforamenstenose."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Geringgradige Osteochondrose C5/C6. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringgradige Osteochondrose C5/C6.\n\n\n## Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung.\nHWK: Anzahl, Form, Struktur und Kontur unauffällig.\nPars interarticularis und Processus articulares: Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit. Kein Nachweis einer Neuroforamenstenose.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung der HWS."
   }
  ]
 }

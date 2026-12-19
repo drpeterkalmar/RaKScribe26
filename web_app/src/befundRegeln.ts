@@ -2384,23 +2384,53 @@ const klErgebnis = (punkte: string[], dk: string): [string[], string[]] => {
 };
 
 // eigener Arthrose-Deskriptor der KI → Standardsatz statt (Sync: befund_regeln.py _KL_EIGEN)
-const KL_KOMP = /(?<![a-zäöüß])(medial|lateral|femoropatellar|femorotibial|retropatellar|patellofemoral)/u;
+const KL_KOMP = /(?<![a-zäöüß])(superolateral|superomedial|kraniolateral|kraniomedial|medial|lateral|femoropatellar|femorotibial|retropatellar|patellofemoral)/u;
+// n7 (Gutachter g2 RH94/RH140): Gelenk der Diagnose („am oberen Sprunggelenk“, „am MTP-I-Gelenk“). Sync: befund_regeln.py _kl_ort
+const KL_ORT_GEN = /[Aa][Rr][Tt][Hh][Rr][Oo][Ss][Ee]\s+des\s+((?:[a-zäöüß]+en\s+)?[A-ZÄÖÜ][a-zäöüß]+?gelenk)e?s(?![\wäöüß])/u;
+const KL_ORT_KURZ = /(?<![A-Za-z])((?:MTP|PIP|DIP|MCP|STT|CMC|TMT)(?:[- ](?:[IV]{1,3}|[1-5]))?)[- ]?(?:Gelenks?-?)?[Aa]rthrose/u;
+const klOrt = (t: string): string => {
+  const m = KL_ORT_GEN.exec(t || '');
+  let ort = m ? m[1] : '';
+  if (!ort) { const k = KL_ORT_KURZ.exec(t || ''); ort = k ? `${k[1].replace(/ /gu, '-')}-Gelenk` : ''; }
+  return ort ? `am ${ort}` : '';
+};
 // diagnose-beschreibung-n1: „Mäßige medial betonte Femoropatellararthrose“ → „Femoropatellar …“ (nicht „Medial …“)
 const KL_KOMP_FP = /(femoropatellar|retropatellar|patellofemoral)/u;
 const KL_EIGEN = /osteophyt|gelenks?spalt[a-zäöüß]*verschmäler|verschmälerung des [a-zäöüß]+ gelenks?spalt|subchondral/u;
 const klBefund = (text: string, punkte: string[], titel: string): [string, string[]] => {
   const je: [string, number][] = [];
+  let ortJe = new Map<string, string>();
+  const bdsJe = new Set<string>();
   for (const p of punkte) {
     const t = ohneNum(p);
-    const m = new RegExp(KL_KI.source, 'i').exec(t);
-    if (!m || KL_AUSNAHME.test(t)) continue;
-    const g = Number(KL_WERT[(m[1] || m[2] || '').toLowerCase()] ?? '0') || 0;
-    if (g && KL_TABELLE[g]) je.push([widSeite(t), g]);
+    const ms = [...t.matchAll(new RegExp(KL_KI.source, 'gi'))];
+    if (!ms.length || KL_AUSNAHME.test(t)) continue;
+    let a0 = 0;
+    for (const m of ms) {
+      // n7 (RH94): je K&L-Klammer ein Eintrag
+      const ende = (m.index ?? 0) + m[0].length;
+      const seg = ms.length === 1 ? t : t.slice(a0, ende);
+      a0 = ende;
+      const g = Number(KL_WERT[(m[1] || m[2] || '').toLowerCase()] ?? '0') || 0;
+      if (g && KL_TABELLE[g]) {
+        let sd = widSeite(seg);
+        if (!sd && !/beidseit/iu.test(seg)) { const m2 = /arthrose\s+(rechts|links)(?![\wäöüß])/iu.exec(seg); sd = m2 ? m2[1].toLowerCase() : ''; }
+        je.push([sd, g]);
+        const key = `${sd}|${g}`;
+        if (!ortJe.has(key)) ortJe.set(key, klOrt(seg));
+        if (!sd && /beidseit/iu.test(seg) && !/beidseit/iu.test(titel || '')) bdsJe.add(key);
+      }
+    }
   }
   if (!je.length) return [text, []];
+  if (new Set(ortJe.values()).size <= 1) {
+    ortJe = new Map([...ortJe].filter(([, o]) => o && !(titel || '').toLowerCase().includes(o.split(' ').pop()!.toLowerCase())));
+  }
+  ortJe = new Map([...ortJe].filter(([, o]) => !!o));
   let L = zerlegen(text);
   const uniq = [...new Map(je.map(x => [x.join('|'), x] as [string, [string, number]])).values()];
-  const fehlt = uniq.filter(([, g]) => !saetzeVon(L).some(x => x.toLowerCase().includes(KL_TABELLE[g].slice(0, -1).toLowerCase())));
+  const fehlt = uniq.filter(([sd, g]) => !saetzeVon(L).some(x => x.toLowerCase().includes(KL_TABELLE[g].slice(0, -1).toLowerCase())
+    && (!ortJe.get(`${sd}|${g}`) || x.toLowerCase().includes(ortJe.get(`${sd}|${g}`)!.slice(3).toLowerCase()))));
   if (!fehlt.length) return [text, []];
   const mehr = new Set(je.map(x => x[0])).size > 1;
   const ts = widSeite(titel);
@@ -2414,6 +2444,8 @@ const klBefund = (text: string, punkte: string[], titel: string): [string, strin
     const vor: string[] = sd && (mehr || ts !== sd) ? [sd] : [];
     const mk = diag.length ? (KL_KOMP_FP.exec(s[diag[0]].toLowerCase()) ?? KL_KOMP.exec(s[diag[0]].toLowerCase())) : null;   // Kompartiment bleibt (kl-knie-betont)
     if (mk) vor.push(mk[1]);
+    if (bdsJe.has(`${sd}|${g}`)) vor.push('beidseits');
+    if (ortJe.get(`${sd}|${g}`)) vor.push(ortJe.get(`${sd}|${g}`)!);
     const vj = vor.join(' ');
     const neu = vor.length ? `${vj[0].toUpperCase()}${vj.slice(1)} ${satz[0].toLowerCase()}${satz.slice(1)}` : satz;
     if (diag.length) L = umstellen(L, diag.slice(0, 1), diag[0] - 1, [neu]);

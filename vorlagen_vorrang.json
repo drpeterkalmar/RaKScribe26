@@ -460,11 +460,11 @@
     "version": "2026-11-15 v3.18.13 (Peter 14.11.2026: „er hat einen pathologischen befund und einen normalbefund gemeinsam geschrieben“ – Erguss ↔ „Unauffällige Weichteile“, Abschnittsprüfung)",
     "skelett": "kortikalis|corticalis|knochenstruktur|mineralgehalt|gelenkspalt|gelenksspalt|gelenkfläch|wirbelkörper|hwk|bwk|lwk|skelett|spongiosa|kompakta|randkontur|knöchern|achsenverlauf|bandscheib|medulla ossium|platae terminales|prothesenkomponent|kalotte|achsenverhältnisse|artikulierende",
     "einschraenkung": "(?<![a-zäöüß])(?:im übrigen|übrige[nrsm]?|ansonsten|sonst|abgesehen|bis auf|außer|ausser|mit ausnahme|weiterhin)(?![a-zäöüß])|^\\s*(?:medial|lateral|rechts|links|femoropatellar|femorotibial)(?:\\s+(?:beidseits|rechts|links))?\\s+normal weite[rnms]?\\s+gelenk",
-    "verneinung_vor": "(?<![a-zäöüß])(?:kein[a-zäöüß0-9_]*|ohne|nicht|ausschluss|ausgeschlossen|frei von|weder|kein anhalt[a-zäöüß0-9_]*|kein hinweis|kein nachweis)(?![a-zäöüß])",
+    "verneinung_vor": "(?<![a-zäöüß])(?:kein[a-zäöüß0-9_]*|ohne|nicht(?![- ]?(?:disloz|verschob|konsolid|verheil|verkalk))|ausschluss|ausgeschlossen|frei von|weder|kein anhalt[a-zäöüß0-9_]*|kein hinweis|kein nachweis)(?![a-zäöüß])",
     "verneinung_nach": "^[^.]{0,40}(?:nicht (?:nachweisbar|vorhanden|erkennbar|abgrenzbar|sichtbar)|ausgeschlossen)",
     "merkmale": {
       "kontur": {
-        "muster": "(?:kontur|randkontur|begrenz|abgrenz|kortikalis|corticalis|kompakta)[a-zäöüß0-9_]*[^.]{0,80}(?:glatt|scharf|regelrecht|intakt)|(?<![a-zäöüß])(?:glatt|scharf)[a-zäöüß0-9_]*[^.]{0,80}(?:kontur|begrenz|abgrenz|kortikalis|corticalis)|ohne (?:nachweis (?:einer |von )?)?pathologische[a-zäöüß0-9_]* (?:kontur)?unterbrechung|(?<![a-zäöüß])kein[a-zäöüß0-9_]* pathologische[a-zäöüß0-9_]* konturunterbrechung|(?<![a-zäöüß])normale?[rsn]?[^.]{0,30}begrenzung",
+        "muster": "(?:kontur|randkontur|begrenz|abgrenz|kortikalis|corticalis|kompakta)[a-zäöüß0-9_]*[^.]{0,80}(?:glatt|scharf|regelrecht|intakt|ordnungsgemäß)|(?<![a-zäöüß])(?:glatt|scharf)[a-zäöüß0-9_]*[^.]{0,80}(?:kontur|begrenz|abgrenz|kortikalis|corticalis)|ohne (?:nachweis (?:einer |von )?)?pathologische[a-zäöüß0-9_]* (?:kontur)?unterbrechung|(?<![a-zäöüß])kein[a-zäöüß0-9_]* pathologische[a-zäöüß0-9_]* konturunterbrechung|(?<![a-zäöüß])normale?[rsn]?[^.]{0,30}begrenzung",
         "ausser": "spongiosa|bälkchen|trabekel"
       },
       "form": {
@@ -796,6 +796,17 @@
         "gruppen": [],
         "befund": "fraktur|kontinuitätsunterbrechung|fissur(?!a)|kallus|konsolidiert",
         "ergebnis": "fraktur|kontinuitätsunterbrechung|fissur(?!a)|kallus"
+      },
+      {
+        "id": "gelenkstufe",
+        "name": "Stufe in der Gelenkfläche (n7, Gutachter g2 kp RH22: Radiusköpfchenfraktur mit Stufenbildung ↔ „Gelenkflächen … glatt“)",
+        "muster": "stufenbildung (?:der|in der|an der) gelenkfläche[a-zäöüß0-9_]*|gelenk(?:flächen)?stufe[a-zäöüß0-9_]*|stufe (?:der|in der) gelenkfläche[a-zäöüß0-9_]*|intraartikuläre[a-zäöüß0-9_]* fraktur[a-zäöüß0-9_]*",
+        "merkmale": [
+          "gelenkflaechen"
+        ],
+        "gruppen": [],
+        "befund": "stufe|intraartikulär",
+        "ergebnis": "stufe|intraartikulär"
       },
       {
         "id": "fehlstellung",

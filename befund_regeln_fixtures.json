@@ -1088,6 +1088,40 @@
    {
     "in": "Schulter links Tossy I",
     "out": []
+   },
+   {
+    "in": "Nicht-dislozierte Fraktur des Radiusköpfchens",
+    "out": [
+     [
+      "fraktur",
+      "Nicht-dislozierte Fraktur des Radiusköpfchens",
+      false
+     ]
+    ]
+   },
+   {
+    "in": "Nicht dislozierte Fraktur der Basis Os metacarpale V",
+    "out": [
+     [
+      "fraktur",
+      "Nicht dislozierte Fraktur der Basis Os metacarpale V",
+      false
+     ]
+    ]
+   },
+   {
+    "in": "Angedeutete Stufenbildung der Gelenkfläche",
+    "out": [
+     [
+      "gelenkstufe",
+      "Angedeutete Stufenbildung der Gelenkfläche",
+      false
+     ]
+    ]
+   },
+   {
+    "in": "Kein Nachweis einer Fraktur",
+    "out": []
    }
   ],
   "prompt": [
@@ -2183,6 +2217,24 @@
     "in": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung.\n\n## Ergebnis\nGonarthrose links.",
     "diktat": "Knie links Gonarthrose",
     "out": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung.\n\n## Ergebnis\nGonarthrose links."
+   },
+   {
+    "name": "n7 (Gutachter g2 RH94/RH140): K&L-Standardsatz nennt das Gelenk bei mehreren Gelenken (OSG + MTP-I je Seite)",
+    "diktat": "Mäßiggradige Arthrose des oberen Sprunggelenks links. Zweitens hochgradige MTP-I-Arthrose rechts und geringgradige MTP-I-Arthrose links.",
+    "in": "## Sprunggelenk beidseits in 2 Ebenen mit Fuß\n\n## Befund\nMineralgehalt und Knochenstruktur sind normal. Mäßiggradige Arthrose des oberen Sprunggelenks links. Hochgradige MTP-I-Arthrose rechts und geringgradige MTP-I-Arthrose links. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Arthrose des oberen Sprunggelenks links (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Hochgradige MTP-I-Arthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence) und geringgradige MTP-I-Arthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).",
+    "out": "## Sprunggelenk beidseits in 2 Ebenen mit Fuß\n\n## Befund\nMineralgehalt und Knochenstruktur sind normal. Links am oberen Sprunggelenk mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Links am MTP-I-Gelenk geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts am MTP-I-Gelenk mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Arthrose des oberen Sprunggelenks links (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Hochgradige MTP-I-Arthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence) und geringgradige MTP-I-Arthrose links (Arthrose Grad 2 nach Kellgren & Lawrence)."
+   },
+   {
+    "name": "n7 (Gutachter g2 RH44/RH140): Kompartiment „superolateral“ und „beidseits“ bzw. „Am STT-Gelenk“ bleiben im K&L-Standardsatz",
+    "diktat": "Superolateral mäßiggradige Coxarthrose beidseits.",
+    "in": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Superolateral mäßiggradige Coxarthrose beidseits. Unauffällige Weichteile.\n\n## Ergebnis\nSuperolateral mäßiggradige Coxarthrose beidseits (Arthrose Grad 3 nach Kellgren & Lawrence).",
+    "out": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Superolateral beidseits mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Unauffällige Weichteile.\n\n## Ergebnis\nSuperolateral mäßiggradige Coxarthrose beidseits (Arthrose Grad 3 nach Kellgren & Lawrence)."
+   },
+   {
+    "name": "n7 (RH140): STT-Gelenksarthrose im Handgelenk → „Am STT-Gelenk …“",
+    "diktat": "Geringe STT-Gelenksarthrose.",
+    "in": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Geringe STT-Gelenksarthrose. Normal weite Gelenkspalten.\n\n## Ergebnis\nGeringe STT-Gelenksarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+    "out": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Am STT-Gelenk geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Normal weite Gelenkspalten.\n\n## Ergebnis\nGeringe STT-Gelenksarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
    }
   ],
   "teile": [

@@ -1297,7 +1297,8 @@ def _weichteil_satz(s):
     if not re.search(r"weichteil", s or "", re.I):
         return False
     return not br.has_pathology(s) or bool(re.match(r"\s*(?:regelrechte|unauffällige|normale)\s+weichteil\w*\s+ohne\b", s or "",
-                                                    re.I))
+                                                    re.I)) \
+        or bool(re.match(r"\s*weichteil\w*\s*:\s*unauffällig\w*,?\s+ohne\b", s or "", re.I))   # n7 (RH92) Schräg-HWS
 
 
 def _vor_weichteil_einfuegen(zeile, satz):
@@ -1396,7 +1397,10 @@ def teiles_mit_ord(teile):
 _NB_ZUORDNEN = True   # Schalter für Tests (kaiscribe-diagnose-beschreibung-n3)
 # kaiscribe-diagnose-beschreibung-n3: Befund-Begriffe, die nur zu einer bestimmten Untersuchung gehören (Satz → Titel)
 _NB_INHALT_TITEL = [(re.compile(r"beinachse|\bhka\b|\bmad\b|mikulicz|genu (?:varum|valgum)|beinlängen|beinlaengen", re.I),
-                     re.compile(r"ganzbein|beinachse|beinlänge", re.I))]
+                     re.compile(r"ganzbein|beinachse|beinlänge", re.I)),
+                    # n7 (Gutachter g2 RH92): Neuroforamen-Aussage → Schräg-/Neuroforamenaufnahmen (nicht Funktionsaufnahmen)
+                    (re.compile(r"neuroforam|foramenstenose|foramina intervertebral", re.I),
+                     re.compile(r"neuroforam|schrägaufnahme", re.I))]
 _NB_ORGAN = True      # Organ-Normalsatz ersetzen (Nur-Befund, kaiscribe-diagnose-beschreibung-n3)
 _NB_WEITER = True     # n7: Blockgrenzen ohne gesprochenen Titel (Schalter für Tests)
 _NB_ORDINAL = re.compile(r"^(?:zweitens|drittens|viertens|fünftens|sechstens|siebtens|achtens|neuntens|zehntens)\b", re.I)
@@ -1406,6 +1410,39 @@ _NB_SONO_BEFUND = re.compile(r"bursitis|synovitis|tendovaginitis|gelenk(?:s)?erg
                              r"[hy]p[oe]r?echogen|anechogen|hypervaskulari|dopplersignal|rezessus|recessus", re.I)
 _NB_VERNEINT = re.compile(r"^(?:kein\w*|ohne|nicht)\b|\bkein\w*\s+(?:anhalt\w*|hinweis\w*|nachweis\w*)\s*[.!]?$", re.I)
 
+_KEIN = object()
+
+
+def _nb_geschwister_weg(teile, i, wid, diktiert):
+    """n7 (Gutachter g2 RH92): zwei Röntgen-Abschnitte derselben Region und Seite (HWS mit Funktionsaufnahmen + HWS
+    Schrägaufnahmen) – ein diktierter Befund (Osteochondrose C5/C6) gilt für beide: widersprechende Normalsätze
+    („Spatien intervertebralia normal weit.“) fallen auch im Schwester-Abschnitt weg (nie Diktiertes, nie Sono)."""
+    def ws(titel):                          # nur derselbe Wirbelsäulen-Abschnitt (nicht Hand + Handgelenk, NB-N3-…)
+        m = re.search(r"(hals|brust|lenden)wirbelsäule", titel or "", re.I)
+        return m.group(1).lower() if m else None
+    ti = teile[i]["titel"]
+    if ws(ti) is None or _SONO_TITEL.search(ti):
+        return
+    for j, t in enumerate(teile):
+        if j == i or _SONO_TITEL.search(t["titel"]) or ws(t["titel"]) != ws(ti):
+            continue
+        bef, _erg = _rest_abschnitt(t)
+        for zi in bef:
+            z = t["zeilen"][zi]
+            treffer = [x for x in br.widerspruch_saetze(z, wid) if z[x[0]:x[1]].strip() not in diktiert]
+            if not treffer:
+                continue
+            mk_ = re.match(r"^\s*[A-ZÄÖÜ][\wäöüß /-]{1,60}:\s+", z)
+            stuecke, pos = [], 0
+            for a_, e_, _ids in treffer:
+                stuecke.append(z[pos:a_])
+                pos = e_
+            stuecke.append(z[pos:])
+            neu_z = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+            if mk_ and not neu_z.startswith(mk_.group(0).strip()):
+                neu_z = (mk_.group(0).strip() + " " + neu_z).strip()
+            t["zeilen"][zi] = neu_z
+
 
 def _nb_weiter_satz(s):
     """n7: Satz, der nach „Unauffälliger Befund.“ die nächste Untersuchung beginnt – ein Befund, keine Verneinung/Normal."""
@@ -1413,6 +1450,8 @@ def _nb_weiter_satz(s):
         and not _nb_bestaetigung(s) and not _NB_SCHLUSS.match(s.strip())
 
 
+_NB_DEXA = re.compile(r"osteopor|osteopen|manitoba|risikogruppe|mikroarchitektur|\bt-?(?:wert|score)\b|\btbs\b|\bfrax\b|"
+                      r"knochendichte(?!screening)", re.I)
 _SONO_TITEL = re.compile(r"sonogra|ultraschall|duplex", re.I)
 
 # kaiscribe-diagnose-beschreibung-n3 (Stufe 5, Gutachter „Widerspruch Normaltext ↔ Diagnose“): Sono-/Organ-Vorlagen haben
@@ -1433,10 +1472,15 @@ _ORGANE = [
     ("prostata", r"prostat"),
     ("schilddruese", r"schilddrüs|thyre|schilddrüsenlappen|isthmus"),
     ("speicheldruesen", r"parotis|submandibular|speicheldrüs|sialo"),
+    # n7 (Gutachter g2 RH18/RH58/RH28): Schluckakt – diktierte Epiglottis-/Peristaltik-/Reflux-Befunde ersetzen den Normalsatz
+    ("epiglottis", r"epiglottis"),
+    ("peristaltik", r"peristaltik|tertiäre\s+kontraktion|(?:o|oe|ö)sophag\w*\s+kontraktion|kontraktionen\s+des\s+\w*\s*(?:o|oe|ö)sophag"),
+    ("reflux", r"gastro-?(?:o|oe|ö)e?sophageal\w*\s+reflux|siphon"),
 ]
 _ORGAN_RE = [(n, re.compile(m, re.I)) for n, m in _ORGANE]
 _ORGAN_NORMAL = re.compile(r"normal|unauffällig|o\.\s?b\.|regelrecht|glatt|konkrementfrei|homogen|nicht (?:ausgeweitet|erweitert"
-                           r"|vergrößert)|keine auffälligkeiten|altersentsprechend", re.I)
+                           r"|vergrößert)|keine auffälligkeiten|altersentsprechend"
+                           r"|kippung der epiglottis unter die horizontale|kein\w* gastro\w* reflux", re.I)   # n7 Schluckakt
 
 
 _PROTHESE = re.compile(r"\btep\b|[a-zäöüß-]*prothes|gelenkersatz|gelenksersatz|\bhtep\b|\bktep\b", re.I)
@@ -1672,6 +1716,37 @@ def _organ_normalsatz_ersetzen(t, bef, rumpf):
     return False
 
 
+_ORGAN_REST = {"reflux", "peristaltik", "epiglottis"}
+
+
+def _organ_rest_weg(t, bef, rumpf, ersetzt, diktiert):
+    """n7 (Gutachter g2 RH28/RH58/RH18): Schluckakt – ein diktierter Reflux-/Peristaltik-/Epiglottis-Befund lässt keinen
+    Normalsatz desselben Organs stehen („Auch im Rahmen des Wasser-Siphon-Tests kein … Reflux“ – die Vorlage hat zwei).
+    Der erste kommt an die Stelle (wenn noch nicht ersetzt), die übrigen fallen weg. → True, wenn eingesetzt."""
+    org = _organe(rumpf)
+    if len(org) != 1 or not (org & _ORGAN_REST) or _nur_normal(rumpf) \
+            or re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", rumpf, re.I):
+        return False
+    gesetzt = ersetzt
+    for zi in bef:
+        z = t["zeilen"][zi]
+        stuecke, pos = [], 0
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            satz = z[a:e].strip()
+            if satz in diktiert or satz == rumpf.strip() or _organe(satz) != org or not _ORGAN_NORMAL.search(satz) \
+                    or ergebnisrelevant(_normal_pruef(satz)):
+                continue
+            stuecke.append(z[pos:a])
+            if not gesetzt:
+                stuecke.append(rumpf)
+                gesetzt = True
+            pos = e
+        if stuecke:
+            stuecke.append(z[pos:])
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+    return gesetzt and not ersetzt
+
+
 def _organ_normal_wortlaut(t, rumpf):
     """n5: ganzer diktierter Organ-Normalsatz ersetzt den Vorlagen-Normalsatz desselben Organs (→ True)."""
     org = _organe(rumpf)
@@ -1801,20 +1876,42 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             if nxt is not None:
                 aktuell = nxt
         i, hat_kopf = _ziel_abschnitt(s, teile, aktuell, genau=alle_punkte)
+        zurueck = _KEIN                         # n7: Inhalts-Sprung gilt nur für diesen Satz (aktuell bleibt)
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER:
             # n7 (Gutachter g2 RH90/RH66): rein sonographische Befunde (Bursitis, Gelenkerguss, Tophi, echoarm …) ohne
             # Regionswort gehören bei Röntgen + EINER Sonographie in die Sonographie
             if _NB_SONO_BEFUND.search(s) and (i is None or not _SONO_TITEL.search(teile[i]["titel"])):
                 k = [j for j, tt in enumerate(teile) if _SONO_TITEL.search(tt["titel"])]
-                if len(k) == 1:
-                    i = k[0]
+                if len(k) == 1 and k[0] != i:
+                    i, zurueck = k[0], aktuell
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN:
-            for rx_s, rx_t in _NB_INHALT_TITEL:   # „Regelrechte Beinachse (HKA …)“ → Ganzbein-Abschnitt
+            for n_, (rx_s, rx_t) in enumerate(_NB_INHALT_TITEL):   # „Regelrechte Beinachse (HKA …)“ → Ganzbein
                 if rx_s.search(s):
                     k = [j for j, tt in enumerate(teile) if rx_t.search(tt["titel"])]
                     if len(k) == 1:
+                        if n_ and _NB_WEITER and k[0] != i:
+                            zurueck = aktuell   # n7: Neuroforamen-Satz – der nächste Satz gehört wieder zu aktuell
                         i = k[0]
                     break
+        if alle_punkte and not hat_kopf and _NB_WEITER and teile and getattr(cas, "dexa", None) and _NB_DEXA.search(s) \
+                and not _NB_VERNEINT.search(s):
+            # n7 (Gutachter g2 RH60): Kombi Röntgen + DEXA – das diktierte DEXA-Ergebnis („Osteoporose bei abgebauter
+            # Mikroarchitektur. In Anlehnung an die Manitoba-Studie …“) gehört nicht in den Hüftbefund. Eigener Schluss-Teil
+            # NUR mit Titel + Ergebnis (nie die DEXA-Vorlage mit [Wert_LWS], Ursula 23.11.2026 – die Messwerte fügt das Office ein)
+            k = next((j for j, tt in enumerate(teile) if tt.get("dexa_teil")), None)
+            if k is None:
+                teile.append({"titel": "Osteodensitometrie", "zeilen": ["## Osteodensitometrie", "", "## Ergebnis"],
+                              "dexa_teil": True})
+                k = len(teile) - 1
+            zz = teile[k]["zeilen"]
+            r_ = s.strip() if s.strip().endswith((".", "!", "?")) else s.strip() + "."
+            if zz[-1].startswith("## "):
+                zz.append(r_)
+            else:
+                zz[-1] = zz[-1].rstrip() + " " + r_
+            benutzt.add(k)
+            diktiert_saetze.append(r_)
+            continue
         if alle_punkte and not hat_kopf and _nb_nur_titel(s):
             # n6 (Gutachter g1 RH16/RH27/RH73): gesprochener Untersuchungstitel ohne eigenen Abschnitt („Röntgen des
             # Daumens beidseits in zwei Ebenen.“ – Gerüst hat „Hand“/„Finger“) ist kein Befundsatz → nicht in den Text
@@ -1829,7 +1926,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             if s not in hinweise:
                 hinweise.append(f"„{s[:50]}“ – Abschnitt noch nicht klar (ordnet die KI am Ende zu)")
             continue
-        aktuell = i
+        aktuell = i if zurueck is _KEIN else zurueck
         benutzt.add(i)
         if alle_punkte and _NB_SCHLUSS.match(_NB_ORDINAL.sub("", _ohne_kopf(s)).strip(" ,")):
             weiter = i
@@ -1919,6 +2016,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"][zi] = neu_z
                 ersetzt = True
                 break
+        if alle_punkte and wid and _NB_WEITER:
+            _nb_geschwister_weg(teile, i, wid, diktiert_saetze + [rumpf])
         if ersetzt and alle_punkte and _NB_ORGAN and not br._VERLAUF.search(rumpf) \
                 and re.search(r",|\bund\b", rumpf) and any(rumpf.strip() in t["zeilen"][zi] for zi in bef):
             # nur bei Aufzählungen („Omarthrose, …, und ACG-Arthrose“); Einzelsatz „Geringe AC-Gelenksarthrose.“ regelt
@@ -1934,6 +2033,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 allg = _sono_allgemein_ersetzen(t, bef, rumpf, relevant)
                 ersetzt = (_nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=allg) or allg
                            or _organ_normalsatz_ersetzen(t, bef, rumpf))
+        if alle_punkte and _NB_ORGAN and _NB_WEITER and bef:
+            ersetzt = _organ_rest_weg(t, bef, rumpf, ersetzt, diktiert_saetze) or ersetzt
         if not ersetzt and alle_punkte and bef and br._VERLAUF.search(rumpf):
             # Regel 9: Voruntersuchungsvergleich OBEN im Befundtext (Ergebnis: 1. Punkt macht georg_2311)
             t["zeilen"][bef[0]] = rumpf + " " + t["zeilen"][bef[0]].lstrip()
