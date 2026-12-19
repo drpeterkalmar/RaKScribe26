@@ -1580,6 +1580,13 @@ _KOMP_KNOCHEN = (r"Klavikula|Clavicula|Radius|Humerus|Femur|Tibia|Fibula|Patella
                  r"Rippen|Wirbelkörper|Olekranon|Akromion|Acromion|Sternum|Skapula|Scapula|Metakarpale|Metatarsale")
 _KOMP_SEHNE = (r"Supraspinatus|Infraspinatus|Subscapularis|Subskapularis|Teres-minor|Achilles|Bizeps|Trizeps|Quadrizeps|"
                r"Quadriceps|Patellar|Peroneus|Peronaeus|Tibialis-posterior|Tibialis-anterior|Glutaeus-medius|Gluteus-medius")
+def _segment_nachbar(m):
+    """Nur benachbarte Wirbel bilden ein Segment (L4/L5, C7/Th1, Th12/L1, L5/S1) – „C5 - Th1“ ist ein Bereich."""
+    a, n, b, k = m.group(1), int(m.group(2)), m.group(3), int(m.group(4))
+    return (a == b and k == n + 1) or (a, n, b, k) in {("C", 7, "Th", 1), ("Th", 12, "L", 1), ("L", 5, "S", 1),
+                                                       ("L", 6, "S", 1), ("Th", 11, "L", 1), ("L", 4, "S", 1)}
+
+
 _KOMPOSITA = (
     (re.compile(r"\b(" + _KOMP_REGION + r")\s+(Drittels?|Hälfte|Schaftes|Schaft|Kopfes|Kopf|Köpfchens|Köpfchen|Hals(?:es)?)\b"),
      lambda m: m.group(1) + m.group(2).lower()),
@@ -1595,7 +1602,7 @@ _KOMPOSITA = (
     # Nachtrag 11 (Georg 19.12. RH8, STEHENDE REGEL): Bewegungssegment immer „L4/L5“ – gesprochen „L4 L5“, „L4 auf/zu/
     # versus/gegenüber L5“, „L4-L5“; Einzelwirbel bleiben, Bereiche („L1 bis L5“) bleiben
     (re.compile(r"\b(C|Th|L|S)\s?(\d{1,2})(?:\s*[-–/]\s*|\s+(?:auf|zu|versus|vs\.?|gegenüber)\s+|\s+)(C|Th|L|S)\s?(\d{1,2})\b"),
-     lambda m: f"{m.group(1)}{m.group(2)}/{m.group(3)}{m.group(4)}"),
+     lambda m: f"{m.group(1)}{m.group(2)}/{m.group(3)}{m.group(4)}" if _segment_nachbar(m) else m.group(0)),
     # Nachtrag 8 (RH25): STT-Verhörer „oberer/oval er/ovaler konfiguriert“ → „ovalär konfiguriert“
     (re.compile(r"\b(?:[Oo]berer|[Oo]val er|[Oo]valer|[Oo]valär)\s+(konfiguriert\w*)"),
      lambda m: ("O" if m.group(0)[0].isupper() else "o") + "valär " + m.group(1)),
