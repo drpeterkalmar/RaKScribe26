@@ -12557,6 +12557,63 @@
     }
    ],
    "soll": "## Kniegelenk beidseits in 2 Ebenen mit Patella axial\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Ovaläre Zyste in der Fossa poplitea mit 10 mm Längsdurchmesser, maximale Tiefe 9 mm. Unauffällige Weichteile.\n\n## Ergebnis\nOvaläre Zyste in der Fossa poplitea mit 10 mm Längsdurchmesser, maximale Tiefe 9 mm.\n\n\n## Sprunggelenk beidseits in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des oberen Sprunggelenkes beidseits."
+  },
+  {
+   "id": "RH91-KP-LISTHESE-ERGEBNIS",
+   "kuerzel": "kp",
+   "art": "kompakt",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Linkskonvexe Lumbalskoliose. Degenerative Retrolisthese L2 gegenüber L3 um 3 mm. Nearthrosis interspinosa L3 – S1."
+    }
+   ],
+   "regeln": [
+    "rh8-segment-schreibweise",
+    "kp-mitverbessern-1912"
+   ],
+   "herkunft": "Übung kp RH91 14.12.2026 + Georg RH8 19.12. (Nachtrag 11a „Anterolisthese“) – kaiscribe-uebung-korrekturen-1912-n1: Retro-/Anterolisthese und Nearthrosis interspinosa sind Diagnosen → eigener Ergebnispunkt (vorher fielen sie neben einer anderen Diagnose aus dem Ergebnis), Segment „L2/L3“. Soll von Hand geprüft.",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nLinkskonvexe Lumbalskoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Nearthrosis interspinosa L3 – S1. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Degenerative Retrolisthese L2/L3 um 3 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Linkskonvexe Lumbalskoliose.\n2. Degenerative Retrolisthese L2/L3 um 3 mm.\n3. Nearthrosis interspinosa L3 – S1."
+  },
+  {
+   "id": "RH8-RG-LISTHESE-ERGEBNIS",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Linkskonvexe Lumbalskoliose. Geringe degenerative Anterolisthese L4 versus L5."
+    }
+   ],
+   "regeln": [
+    "rh8-segment-schreibweise"
+   ],
+   "herkunft": "Georg 19.12.2026 19:43 (Übung RH8, Nachtrag 11a: Anterolisthese gehört als Diagnose ins Ergebnis) – kaiscribe-uebung-korrekturen-1912-n1: Listhese = Ergebnispunkt, Segment „L4/L5“. Beschreibung aus der Wortlautliste folgt mit kaiscribe-rh76-n2 (dann Soll nachziehen). Soll von Hand geprüft.",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nLinkskonvexe Lumbalskoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Geringe degenerative Anterolisthese L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Linkskonvexe Lumbalskoliose.\n2. Geringe degenerative Anterolisthese L4/L5."
   }
  ]
 }
