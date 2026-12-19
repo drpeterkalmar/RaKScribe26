@@ -142,3 +142,27 @@ Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-7/folge8.prompt` (NACHTR�
 ## Abschluss
 KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
 19.12. ab 10:00 mit 3.35.63 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
+
+# kaiscribe-3-35-59-tausch-wiederholen-8 (Sa 19.12.2026, Lauf 10:00–10:10)
+
+Stand: X: unverändert **3.35.56** (sha e54c160ff885). Tausch 10:03 mit **3.35.63** erneut **belegt** → Glied 9 eingereiht.
+
+- Ziel 3.35.63 (Freigabe-Beleg auf main, „FREIGABE 3.35.63 OK freigegeben 07:37:22“). 3.35.64 steht auf main,
+  hat aber keinen Freigabe-Beleg (`docs/freigabe/3.35.64.json` fehlt) → nicht verwendet.
+- EXE 3.35.63 aus Glied 7 wiederverwendet (sha256 1f8d0779…634b6f = Soll, erneut geprüft), Hochladen „gleich“.
+- Lage 10:01: CASWS08 „laeuft“ (alter_min=1, 3.35.56), übrige PCs beendet; letzte Diktat-Ablage vor 1249 min.
+- `vm_tausch.py exe 3.35.63 … --trotzdem` 10:03: `KS_TAUSCH=belegt` – diesmal „KaiScribe an diesem PC liess sich nicht
+  sanft schliessen“: auf der VM (DEXA, rakauto) läuft selbst ein fensterloses KaiScribe aus Temp (Start 09:35, nach dem
+  Schließversuch neu 10:02; vermutlich Übung). Nicht angefasst (kein Stop-Process). Hauptblocker bleibt CASWS08.
+  Nichts an CASWS08/casmed.
+- Rückweg unverändert (`KaiScribe.exe.vor3.35.56-20261218-051046.alt`, sha 0e75321e7a71; 37 Sicherungen).
+- Logs: `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-8/exe.txt`.
+
+## Weiter
+`kaiscribe-3-35-59-tausch-wiederholen-9`, not_before 19.12. 12:05, `--after` Glied 8, Antwort telegram:-5447406641;
+Prompt `~/cj/work/kaiscribe-3-35-59-tausch-wiederholen-8/folge9.prompt` (NACHTRÄGE, Ziel 3.35.63, Hinweis VM-KaiScribe).
+Antwort Glied 8 = keine.
+
+## Abschluss
+KaiScribe-Tausch noch nicht live: X: bleibt 3.35.56, weil KaiScribe an CASWS08 offen ist. Nächster Versuch automatisch
+19.12. ab 12:05 mit 3.35.63 (freigegeben), weiter alle ~2 h bis Mo 21.12. 06:20.
