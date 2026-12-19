@@ -61,6 +61,9 @@ Rest 56 „nicht stimmig“, davon 21 Mammo (§14, nur auf Georgs Wunsch). Haupt
   (RH84/RH98/RH82), Beinvenen-Gerüst bei Armvenen (kp RH98 10.12.), Hüft-TEP-Abschnitt nimmt Befunde der anderen Hüfte (kp RH80 03.12.),
   HWS-Funktion: Normalsätze neben Bewegungseinschränkung/Atlantodentalarthrose (kp RH34), Schilddrüse „Parenchym homogen“ neben Knoten.
 - Gutachter erst nach 2–3 Fix-Runden wieder (`--alt g5.json`).
+- TS-Typprüfung (tsc/eslint) für die kleine Änderung in `web_app/src/befundRegeln.ts` lief am Hetzner nicht (kein node_modules);
+  die TS-Fixtures (node --experimental-strip-types) sind grün, tsc macht die CI.
+- Folgejobs eingereiht: `kaiscribe-diagnose-beschreibung-n8-einspielen` (nach n6-freigabe-mac, Einspielfenster) und `…-n9`.
 
 ## Abschluss
 
