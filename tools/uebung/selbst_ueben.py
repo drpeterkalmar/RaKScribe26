@@ -272,7 +272,11 @@ auch Empfehlungen; ein gemeinsames Ergebnis am Ende für alle Untersuchungen (Or
 („Keine …“, „Im Übrigen unauffällig“) müssen nicht ins Ergebnis; Normalsätze anderer, nicht betroffener Strukturen bleiben;
 Detailbefunde, die nur im Original-Befundteil standen, fehlen; andere Formulierung als das Original; Platzhalter der
 Vorlage (z. B. „[X] ml“) bei nicht diktierter Dosis; „Unauffälliger Befund“/„Regelrechte Darstellung …“ als Ergebnis einer
-Untersuchung, zu der nichts Pathologisches diktiert wurde.
+Untersuchung, zu der nichts Pathologisches diktiert wurde;
+Georg-Regeln zum Knochendichtescreening (Rho, KI-Software): diktiertes „Opportunistisches Knochendichtescreening auffällig“
+wird bei einer LWS-Untersuchung zum eigenen Schluss-Teil „Opportunistisches Knochendichtescreening (KI)“, und in JEDER
+Röntgen-Untersuchung des Auftrags ersetzt dann „Osteopenischer Knochenaspekt.“ den Mineralisations-Normalsatz; ohne LWS
+(Becken, Hüfte, Hand …) gibt es KEINEN Rho-Text und keinen Ergebnispunkt dazu (Rho-Regel).
 FEHLER (nur diese melden, nur wenn Georg so nicht vidieren würde):
  widerspruch – ein Normalsatz widerspricht der diktierten Diagnose (z. B. „Gelenkspalt normal weit“ neben Arthrose,
    „Leber normal“ neben Steatose, Nativ-Gelenk-Normaltext neben TEP);
@@ -424,8 +428,16 @@ def main():
             ds = [re.sub(r"^(?:%s)\s+" % "|".join(_ORD), "", s) for s in ds]   # „Zweitens …“ = Steuerwort
             # n6 (RH18): „Nervus axillaris“ ist ein Nervenname, kein axillärer Befund (Stichwort „axillar“ der Prüfung)
             ds = [re.sub(r"\b(N\.|Nervus|Nervi)\s+axillar\w*", r"\1 Axill.", s, flags=re.I) for s in ds]
-        fehler = feste_pruefungen(F, f, punkte, text, rel, ds)
         hinw = [h for h in st.get("hinweise") or [] if isinstance(h, str)]
+        if any(h.startswith("Rho: kein Rho-Text") for h in hinw):
+            # n11 (RH73): die Rho-Regel (rho-eine-regel, Georg 23.11.) lässt den diktierten Rho-Satz bewusst weg (Region
+            # nicht LWS / DEXA) – kein verlorenes Diktat, kein fehlender Ergebnispunkt
+            rho_rx = re.compile(r"opportunistische\w*\s+knochen(?:dichte)?[\s-]*screening|abklärung\s+mittels\s+(?:dexa|dxa)", re.I)
+            ds = [x for x in ds if not rho_rx.search(x)]
+            punkte_p = [x for x in punkte if not rho_rx.search(x)]
+        else:
+            punkte_p = punkte
+        fehler = feste_pruefungen(F, f, punkte_p, text, rel, ds)
         if any("nicht automatisch" in h or "verworfen" in h for h in hinw):
             fehler.append("ki_verworfen")
         r = {"key": key, "art": art(f), "kuerzel": f["kuerzel"], "punkte": punkte,
