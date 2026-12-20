@@ -131,6 +131,11 @@ export default function Schreibplatz({ dienst, onClose }: { dienst: UebungDienst
                 {a.version > 1 && <select value={a.v} onChange={e => wahl && void laden(wahl.tag, wahl.id, Number(e.target.value))}>
                   {Array.from({ length: a.version }, (_x, i) => i + 1).map(v => <option key={v} value={v}>Fassung v{v}</option>)}</select>}
               </div>
+              {(a.risiko || []).map((r, i) => (
+                <div key={i} className="sp-risiko" role="alert" style={{ color: '#b00020', fontWeight: 600, margin: '2px 0' }}>
+                  ⚠ {r.art === 'seite' ? 'Seite' : r.art === 'verneinung' ? 'Verneinung' : 'Zahl/Einheit'}: „{r.satz}“ – {r.grund}
+                  {r.ton.length > 0 && <button className="sp-risiko-ton" onClick={() => springen(r.nr)}>Ton anhören</button>}
+                </div>))}
               <div className="sp-legende"><span className="sp-st diktiert">diktiert – prüfen</span><span className="sp-st standard">Standard – nur lesen</span>
                 <span className="sp-st ersetzt">ersetzt</span><span className="sp-st umformuliert">umformuliert</span><span className="sp-st gelb">unklar</span></div>
               {a.notizen.map((n, i) => <div key={i} className="nb-notiz">📝 Notiz fürs Sekretariat: {n}</div>)}

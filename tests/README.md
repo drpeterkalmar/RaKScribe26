@@ -11,6 +11,7 @@ zusätzlich Browser und VM.
 | Diagnose → Beschreibung | `tests/offline/test_diagnose_beschreibung.py`, `tests/offline/beschreibung_faelle.json` | aufgezeichnete KI-Fälle verletzen die feste Prüfung |
 | Fähigkeiten-Parität klassischer Weg ↔ Nur Befund | `tests/offline/test_faehigkeiten_paritaet.py`, `tests/regel_register/faehigkeiten_paritaet.json` | eine „da“-Fähigkeit hält nicht mehr; „offen“-Liste darf nur schrumpfen |
 | **Qualitäts-Regressionsgate** (neu 17.12.2026) | `tools/uebung/qualitaet_gate.py`, `tests/offline/test_qualitaet_gate.py`, `tests/regel_register/qualitaet_referenz.json` | ein Referenzfall ist schlechter als in der freigegebenen Fassung |
+| STT-Risikoprüfung (neu 20.12.2026) | `tests/offline/test_stt_risiko.py`, `tests/regel_register/stt_risiko_faelle.json` | Seite/Verneinung/Zahl-Fehler wird nicht gefunden, Fehlalarm bei Gegenprobe, Anzeige außerhalb Schreibraum/Vidier |
 | Satz-Bibliothek | `tests/offline/test_satz_bibliothek.py`, `satz_bibliothek_tests.json` | Standard-Wortlaut ≠ Soll, Regel A/Rest-Regeln verletzt |
 
 ## Qualitäts-Regressionsgate (kaiscribe-diagnose-beschreibung-n2, Georg 16.12.2026 „Nicht schlechter“)

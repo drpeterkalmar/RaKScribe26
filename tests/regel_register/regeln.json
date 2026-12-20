@@ -4420,6 +4420,30 @@
      "ng.ws_wortlaut_satz(t)"
     ]
    }
+  },
+  {
+   "id": "stt-risiko-schreibraum",
+   "titel": "STT-Risikoprüfung Seite/Verneinung/Zahl: rote Zeile je Fund (Satz + Grund + Sprung zum Ton) NUR im Schreibraum und in der Vidier-Ansicht – nie im Diktierfenster, kein Pop-up, keine Rückfrage an den Arzt, nichts im Befundtext/CAS; rechnerisch ohne KI und ohne Ton an Dritte; rg zuerst, kp erst mit Peters Wort (Schalter kp_an, aus).",
+   "quelle": "Georg Riegler 20.12.2026 (RadAIBench-Befund; „Im Diktat würde ich es nicht machen“) – kaiscribe-stt-risiko-pruefung-n1",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/stt_risiko.py": [
+     "def pruefen(zeilen, leistungen=None, zweit=None):",
+     "def aktiv(kuerzel, regeln):"
+    ],
+    "source_code/schreibplatz.py": [
+     "def risiko(f, kuerzel=\"rg\", ohne_schalter=False):",
+     "\"risiko\": risiko(f)"
+    ],
+    "nur_befund_regeln.json": [
+     "\"kp_an\": false"
+    ],
+    "web_app/src/Schreibplatz.tsx": [
+     "sp-risiko"
+    ]
+   },
+   "nur_rg": "Georg 20.12.2026: zuerst nur rg-Befunde; kp-Befunde erst mit Peters Wort (Schalter stt_risiko.kp_an, aus)."
   }
  ],
  "verworfen": [

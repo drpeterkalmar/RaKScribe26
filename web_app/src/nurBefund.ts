@@ -192,7 +192,8 @@ export type SpStelle = { nr: number; zeile: number; text: string; a: number; e: 
 export type SpPlan = { befehle: [number, number][]; abspielen: [number, number][] };
 export type SpRegeln = { tempo: number[]; tempo_start: number; ruecksprung_s: number; spulen_s: number; tasten: Record<string, string>;
   fusschalter: Record<string, string>; rueckfrage_knopf: string; herkunft: Record<string, string> };
-export type SpAnsicht = { v: number; version: number; zustand: string; hinweis: string; aenderung: ['+' | '-', string][]; zeilen: SpStelle[];
+export type SpRisiko = { art: 'seite' | 'verneinung' | 'zahl'; nr: number; zeile: number; satz: string; grund: string; ton: [number, number][]; anzeige: string };
+export type SpAnsicht = { risiko?: SpRisiko[]; v: number; version: number; zustand: string; hinweis: string; aenderung: ['+' | '-', string][]; zeilen: SpStelle[];
   zahlen: Record<string, number>; tooltips: string[]; plan: SpPlan; notizen: string[]; cas: string; ton: boolean; regeln: SpRegeln;
   rueckfragen: { zeile: number; text: string; frage: string; wer: string; zeit: string; v: number; offen: boolean }[] };
 export type SpFallKurz = { tag: string; id: string; version: number; zustand: string; rueckfragen: number; ton: boolean };

@@ -440,7 +440,12 @@ class Dienst:
             stand = None
         with self.lock:
             d = sp.laden(self.sp_pfad(tag, kuerzel, fid))
-            d = sp.abgabe(d, befund, ereignisse, stand)
+            kw = {}
+            if "leistungen" in sp.abgabe.__code__.co_varnames:    # stt-risiko-pruefung-n1: Seite laut CAS-Leistung für die rote Prüfzeile
+                roh = next((r for r in ((self._json_tag(tag, "roh.json") or {}).get("faelle") or [])
+                            if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+                kw["leistungen"] = [x for x in roh.get("leistungen") or [] if isinstance(x, dict)]
+            d = sp.abgabe(d, befund, ereignisse, stand, **kw)
             self.sp_schreiben(sp, tag, kuerzel, fid, d)
         return d["version"]
 

@@ -260,6 +260,8 @@ jobs:
         run: python tests/offline/test_nur_befund.py
       - name: Schreibarbeitsplatz – Herkunft, Ton, Fassungen (grundgeruest-bau-c; seit diagnose-beschreibung-n1 in CI)
         run: python tests/offline/test_schreibplatz.py
+      - name: STT-Risikoprüfung Seite/Verneinung/Zahl – nur Schreibraum/Vidier, Soll-Fälle (kaiscribe-stt-risiko-pruefung-n1, Georg 20.12.2026)
+        run: python tests/offline/test_stt_risiko.py
       - name: KI-Mithören stiller Mitlauf (Kern + Läufer, nur Zahlen ins Buch) (kaiscribe-grundgeruest-bau-c-mitlauf)
         run: python tests/offline/test_mithoeren.py
       - name: Stiller Mitlauf Transcribe 1 neben Chirp (Fake-Audio/-lernen.db, nur Zahlen nach außen) (kaiscribe-transcribe1-mitlauf-n1)

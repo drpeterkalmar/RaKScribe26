@@ -28,6 +28,7 @@ import re
 import time
 
 import nur_befund as nb
+import stt_risiko
 
 DIKTIERT = "diktiert"
 STANDARD = "standard"
@@ -248,6 +249,7 @@ def zeilen(text, stand=None, ereignisse=None):
                     info.update(ersetzt=True, vorher=f"„{s['ersetzt_alt']}“")
             if treffer and diktiert:
                 info["original"] = " ".join(_satz_rein(saetze_d[k]["text"]) for k in treffer)
+                info["vergleich"] = " ".join(vergleich(saetze_d[k]) for k in treffer)   # mit Sprachkorrektur (für stt_risiko)
                 info["umformuliert"] = _norm(" ".join(vergleich(saetze_d[k]) for k in treffer)) != _norm(roh)
             info["_treffer"] = treffer
             info["_gekoppelt"] = gekoppelt and not diktiert and not ohne_bereiche
@@ -360,7 +362,7 @@ def neu():
     return {"version": 0, "zustand": "", "fassungen": [], "rueckfragen": [], "schreibkraft": None, "hinweis": ""}
 
 
-def abgabe(d, text, ereignisse=None, stand=None, ton=None, jetzt=None):
+def abgabe(d, text, ereignisse=None, stand=None, ton=None, jetzt=None, leistungen=None):
     """EOL des Arztes → neue Fassung (Version +1). War die Schreibkraft schon dran (in Arbeit/gesperrt), bekommt sie den
     Hinweis „Arzt hat nach EOL geändert (vN)“ und die Änderungen. → geändertes d."""
     d = copy.deepcopy(d) if d else neu()
@@ -369,7 +371,9 @@ def abgabe(d, text, ereignisse=None, stand=None, ton=None, jetzt=None):
     d["version"] = int(d.get("version") or 0) + 1
     d["fassungen"].append({"v": d["version"], "text": text, "zeit": _jetzt(jetzt), "ereignisse": list(ereignisse or []),
                            "stand": {k: (stand or {}).get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen")
-                                     if (stand or {}).get(k) is not None}, **({"ton": ton} if ton else {})})
+                                     if (stand or {}).get(k) is not None}, **({"ton": ton} if ton else {}),
+                           **({"leistungen": [{"text": str(x.get("text") or ""), "seite": x.get("seite")} for x in leistungen]}
+                              if leistungen else {})})
     d["zustand"] = ABGEGEBEN
     d["hinweis"] = ""
     if vorher is not None:
@@ -432,6 +436,19 @@ def aenderungen(alt, neu_text):
     return out
 
 
+def risiko(f, kuerzel="rg", ohne_schalter=False):
+    """STT-Risikoprüfung (Seite/Verneinung/Zahl) für Fassung f – NUR für Schreibraum/Vidier-Ansicht (Georg 20.12.2026), nie
+    im Diktat. kp erst mit Peters Wort (Schalter kp_an). → [{art, nr, zeile, satz, grund, ton, anzeige}]"""
+    r = nb.regeln().get("stt_risiko") or {}
+    if not ohne_schalter and (not r.get("an", True) or not stt_risiko.aktiv(kuerzel, r)):
+        return []
+    zeit = [ev.get("zweit") for ev in f.get("ereignisse") or [] if isinstance(ev, dict) and ev.get("zweit")]
+    out = stt_risiko.pruefen(zeilen(f["text"], f.get("stand"), f.get("ereignisse")), f.get("leistungen"), " ".join(zeit) or None)
+    for x in out:
+        x["anzeige"] = stt_risiko.anzeige(x)
+    return out
+
+
 def ansicht(d, v=None):
     """Alles, was die Schreibkraft-Ansicht braucht, für Fassung v (Standard: neueste)."""
     if not d or not d.get("fassungen"):
@@ -442,7 +459,7 @@ def ansicht(d, v=None):
             "aenderung": d.get("aenderung") or [], "zeilen": z, "zahlen": zusammenfassung(z),
             "tooltips": [tooltip(x) for x in z], "plan": ton_plan(f.get("ereignisse"), (f.get("ton") or {}).get("dauer")),
             "notizen": list((f.get("stand") or {}).get("notizen") or []), "rueckfragen": list(d.get("rueckfragen") or []),
-            "cas": cas_text(f["text"])[0]}
+            "cas": cas_text(f["text"])[0], "risiko": risiko(f)}
 
 
 def laden(pfad):
