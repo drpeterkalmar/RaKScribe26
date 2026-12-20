@@ -49,6 +49,23 @@ def beleg_pfad(version):
     return os.path.join(ORDNER, f"{version}.json")
 
 
+# Dateien, deren Änderung nach dem Tag den Beleg NICHT ungültig macht (reine Prüfwerkzeuge, wirken nicht in Befund/Übung/EXE).
+TESTSKRIPTE = ("tools/uebung/e2e_uebung_web.py",)
+
+
+def _nur_testskripte(commit, geprueft):
+    """True, wenn sich `commit` und der geprüfte Commit des Belegs in Befund-/Übungs-/EXE-Code nicht unterscheiden
+    (Bäume source_code, templates.json, web_app/src gleich; in tools/uebung nur TESTSKRIPTE verschieden). 3.35.72 (20.12.2026):
+    der Browser-Test brauchte nach dem Tag einen Locator-Fix, der Code der Version blieb gleich."""
+    if not geprueft:
+        return False
+    for p in ("source_code", "templates.json", "web_app/src"):
+        if _git("rev-parse", f"{commit}:{p}") != _git("rev-parse", f"{geprueft}:{p}"):
+            return False
+    d = _git("diff", "--name-only", commit, geprueft, "--", "tools/uebung").split()
+    return all(x in TESTSKRIPTE for x in d)
+
+
 def ok(version, commit=None):
     """→ (freigegeben?, Grund). Ohne Beleg, mit rotem Beleg oder anderem Code: nicht freigegeben."""
     if not VERSION_RE.match(str(version or "")):
@@ -62,7 +79,7 @@ def ok(version, commit=None):
         return False, "Beleg rot: " + str(b.get("grund") or "?")
     if commit:
         stand = code_stand(commit)
-        if stand and b.get("code_stand") and stand != b["code_stand"]:
+        if stand and b.get("code_stand") and stand != b["code_stand"] and not _nur_testskripte(commit, b.get("commit")):
             return False, f"Code {commit[:10]} ≠ geprüfter Stand (neu prüfen)"
     return True, "freigegeben " + str(b.get("zeit") or "")
 

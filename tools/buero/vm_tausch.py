@@ -12,6 +12,8 @@ Mo–Fr 06:30–20:10, nie hart beenden). Ausgabe nur Zeiten/Größen/SHA256/Ver
                                                               Freigabe-Beleg: tools/uebung/freigabe.py ok <Tag> --commit <Tag>;
                                                               --trotzdem = auch Mo–Fr 06:30–20:10, nur auf Peters Wort –
                                                               Ruhe-Sperre 20 min und „nicht umbenennbar“ gelten weiter)
+                                                              --beleg-commit <sha> = Beleg gegen diesen Commit statt gegen das Tag prüfen
+                                                              (wenn nach dem Tag nur Test-/Werkzeugdateien geändert wurden, z. B. 3.35.72)
   python3 tools/buero/vm_tausch.py zurueck [--trotzdem]       RÜCKWEG: jüngste KaiScribe.exe.vor*.alt wieder an ihren Platz
                                                               (--trotzdem = auch Mo–Fr 06:30–20:10, nur auf Peters/Georgs Wort)
 rc 0 = ok/gelesen.
@@ -98,7 +100,8 @@ def main(a):
         print(__doc__)
         return 2
     tag, sha, datei = a[1], a[2], a[3]
-    r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'uebung', 'freigabe.py'), 'ok', tag, '--commit', tag],
+    bc = a[a.index('--beleg-commit') + 1] if '--beleg-commit' in a and a.index('--beleg-commit') + 1 < len(a) else tag
+    r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'uebung', 'freigabe.py'), 'ok', tag, '--commit', bc],
                        capture_output=True, text=True, timeout=120)
     print(r.stdout.strip())
     if r.returncode:
