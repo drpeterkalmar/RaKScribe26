@@ -1222,6 +1222,10 @@ def vorschlag(*args, **kwargs):
             v.text = _ns.geruest_anpassen(v.text, cas)
     w = _senf.ohne_senf_wort
     v.text = w(v.text) or ""
+    # kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026): Normalsatz-Abgleich auch auf den Vorschlag beim Öffnen
+    # (Senf/IB Lab/Vorbefund-Diagnose → Normalsatz derselben Struktur/Seite raus; Mammographie unberührt)
+    v.text, ns_h = _ng.normalsatz_abgleich(v.text, kz)
+    v.hinweise = list(v.hinweise) + [h for h in ns_h if h not in v.hinweise]
     v.hinweise = [w(h) for h in v.hinweise]
     v.senf_hinweise = [w(h) for h in v.senf_hinweise]
     v.senf_zeilen = [w(z) for z in v.senf_zeilen]

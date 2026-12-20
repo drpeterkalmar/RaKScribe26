@@ -908,6 +908,9 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=F
     intern, _t_aend = titel_normieren(intern)     # Georg 18.12.2026: nie „Hüftprothese“, Kombi-Titel mit Seite
     intern, _f_aend = funktion_zusammen(intern)   # Nachtrag 1: Funktionsaufnahmen = Titel-Zusatz der Wirbelsäule
     hinweise += [h for h in seite_fehlt(intern) if h not in hinweise]
+    # kaiscribe-normalsatz-endgueltig-n1: Gerüst beim Öffnen (IB-Lab-/Vorbefund-Befunde) → Normalsatz-Abgleich
+    intern, ns_h = normalsatz_abgleich(intern, getattr(ctx, "kuerzel", None))
+    hinweise += [h for h in ns_h if h not in hinweise]
     titel = [z.strip()[3:].strip() for z in intern.split("\n") if _ist_titel(z)]
     text_b = ergebnis_anzeige(intern, getattr(ctx, "kuerzel", None))   # RH43: rg je Untersuchung, sonst (b)
     if text_b == intern and len(unters) == 1:
@@ -990,6 +993,9 @@ def abschluss(report_teile, ibl_geruest, diktat, b_form=True, normal_intern=None
         ibl_geruest = ibl_teile_aus_normal(ibl_geruest, normal_intern)
     report, gh = (bf.geruest_erhalten(ibl_geruest, report_teile, diktat) if (ibl_geruest or "").strip()
                   else (report_teile, []))
+    # kaiscribe-normalsatz-endgueltig-n1: Schlussschritt Normalsatz-Abgleich (IB-Lab-Teile + KI-Teile)
+    report, ns_h = normalsatz_abgleich(report, kuerzel)
+    gh = list(gh) + [h for h in ns_h if h not in gh]
     return (ergebnis_anzeige(report, kuerzel) if b_form else report), gh
 
 
@@ -1468,7 +1474,9 @@ _NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|ch
                         r"hyperplas|varik|varize|perforans|knochendichte\w*\s+auffällig|densitometrie|osteopen|"
                         r"osteopor|regressiv|kinking|coiling|verzögert|aspiration|penetration|retention|"
                         # n8 (Gutachter g3 RH22 kp): Weichteil-Diagnosen
-                        r"hämatom|haematom|serom|abszess|einblutung", re.I)
+                        r"hämatom|haematom|serom|abszess|einblutung|"
+                        # kaiscribe-normalsatz-endgueltig-n1 (RH12 20.12.: Pneumothorax fehlte im Ergebnis)
+                        r"pneumothora|seropneumothora|hämatothora|haematothora", re.I)
 
 
 def _nb_zusatz(satz):
@@ -2035,6 +2043,11 @@ _NB_INHALT_TITEL = [(re.compile(r"beinachse|\bhka\b|\bmad\b|mikulicz|genu (?:var
                     # → Hemithorax (nicht Thorax)
                     (re.compile(r"knöchern\w*\s+(?:auffälligkeit|läsion|verletzung|befund)|rippenfraktur|rippe", re.I),
                      re.compile(r"knöchern|rippe|hemithorax", re.I))]
+# kaiscribe-normalsatz-endgueltig-n1 (RH12 20.12.2026): Lungen-/Pleura-Befund bei Thorax + knöchernem Hemithorax/Rippen →
+# Thorax-Abschnitt (auch mit Regionswort: „Pneumothorax“ nennt beide Abschnitte), nicht der zuletzt genannte Rippen-Teil
+_NB_LUNGE_SATZ = re.compile(r"pneumothora|hämatothora|haematothora|infiltrat|pneumoni|atelektas|lungenrundherd|"
+                            r"pleuraerguss|lungenemphysem|emphysem", re.I)
+_NB_THORAX_TITEL = re.compile(r"^(?:röntgen\s+(?:des\s+)?)?thorax", re.I)
 _NB_ORGAN = True      # Organ-Normalsatz ersetzen (Nur-Befund, kaiscribe-diagnose-beschreibung-n3)
 _NB_WEITER = True     # n7: Blockgrenzen ohne gesprochenen Titel (Schalter für Tests)
 _NB_ORDINAL = re.compile(r"^(?:zweitens|drittens|viertens|fünftens|sechstens|siebtens|achtens|neuntens|zehntens)\b", re.I)
@@ -3204,6 +3217,37 @@ def _organ_ganz_normal(x):
         and not ergebnisrelevant(_normal_pruef(s))
 
 
+def _nsr_satz(xs, befunde, gruppen, organe_b):
+    """Ein Normalsatz xs gegen die Befunde seines Abschnitts (Regeln 3, 2a, 2c, 2b) → (neu | None, Prüf-Paar | None).
+    neu: "" = weg, Text = gekürzt, None = bleibt."""
+    d = _nsw_daten()
+    neu, pruef = None, None
+    sch = schablone(_MARKE.sub("", xs))
+    if gruppen & d["regeln"].get(sch, set()):
+        neu = ""                                    # Regel 3 (Datentabelle)
+    if neu is None:
+        neu = _negliste_kuerzen(xs, befunde)        # Regel 2a
+    if neu is None and _thema_weg(xs, befunde):
+        neu = ""                                    # Regel 2c
+    if neu is None:
+        og = _organe(xs)
+        if og and _organ_ganz_normal(xs):
+            # Georg RH2 18.12. (Übungs-Korrektur) + Wortlaut-Jahresdaten: kleine (parapelvine) Nierenzyste lässt
+            # „Beide Nieren von normaler Form, Größe und Struktur.“ stehen (Zyste kommt dazu, kein Widerspruch)
+            treffer = [b for b, ob in organe_b if ob & og
+                       and not (og == {"nieren"} and re.search(r"zyst", b, re.I))]
+            if treffer and len(og) == 1:
+                neu = ""                            # Regel 2b
+            elif treffer:
+                pruef = (xs, treffer[0])
+    if neu is None and pruef is None:
+        g_ = gruppen & d["pruefen"].get(sch, set())
+        if g_:
+            b_ = next((b for b in befunde if _gruppen_von(b) & g_), befunde[0])
+            pruef = (xs, b_)
+    return neu, pruef
+
+
 def normalsatz_raus(teile, diktiert_saetze):
     """Nach dem Einsetzen: widersprechende Normalsätze je Abschnitt raus/kürzen (Regeln 2a, 2b, 3) → Hinweis-Zeile(n)
     für das Sicherheitsnetz (höchstens eine)."""
@@ -3229,30 +3273,10 @@ def normalsatz_raus(teile, diktiert_saetze):
                 xs = x.strip()
                 if not xs or xs in dikt or any(xs in b or b.strip() in xs for b in befunde):
                     continue
-                neu = None
-                sch = schablone(_MARKE.sub("", xs))
-                if gruppen & d["regeln"].get(sch, set()):
-                    neu = ""                                    # Regel 3 (Datentabelle)
+                neu, p_ = _nsr_satz(xs, befunde, gruppen, organe_b)
+                if p_:
+                    pruef.append(p_)
                 if neu is None:
-                    neu = _negliste_kuerzen(xs, befunde)        # Regel 2a
-                if neu is None and _thema_weg(xs, befunde):
-                    neu = ""                                    # Regel 2c
-                if neu is None:
-                    og = _organe(xs)
-                    if og and _organ_ganz_normal(xs):
-                        # Georg RH2 18.12. (Übungs-Korrektur) + Wortlaut-Jahresdaten: kleine (parapelvine) Nierenzyste lässt
-                        # „Beide Nieren von normaler Form, Größe und Struktur.“ stehen (Zyste kommt dazu, kein Widerspruch)
-                        treffer = [b for b, ob in organe_b if ob & og
-                                   and not (og == {"nieren"} and re.search(r"zyst", b, re.I))]
-                        if treffer and len(og) == 1:
-                            neu = ""                            # Regel 2b
-                        elif treffer:
-                            pruef.append((xs, treffer[0]))
-                if neu is None:
-                    g_ = gruppen & d["pruefen"].get(sch, set())
-                    if g_:
-                        b_ = next((b for b in befunde if _gruppen_von(b) & g_), befunde[0])
-                        pruef.append((xs, b_))
                     continue
                 stuecke.append(z[pos:a])
                 mk = re.match(r"^\s*[A-ZÄÖÜ][\wäöüß-]{1,30}:\s+", xs)
@@ -3286,6 +3310,354 @@ def normalsatz_raus_text(text, saetze):
     s_ = [x if x.rstrip().endswith((".", "!", "?")) else x.rstrip() + "." for x in saetze or []]
     h = normalsatz_raus(teile, s_)
     return "\n\n\n".join("\n".join(t["zeilen"]) for t in teile), h
+
+
+# ── kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026 09:54: „Die Normalsatzprüfung muss immer greifen. Bei jedem
+# Befund. Fixiere das endgültig!“) ─────────────────────────────────────────────────────────────────────────────────────
+# EIN Schlussschritt „Normalsatz-Abgleich“ auf den FERTIGEN Befundtext, gleich welcher Herkunft (Diktat, Kombi, Senf,
+# Vorbefund, Nachdiktat, Live, Kompakt-Vorschlag, klassischer Weg). Alle Ausgänge rufen normalsatz_abgleich() (Liste
+# AUSGAENGE, Test tests/offline/test_normalsatz_endgueltig.py scheitert, wenn ein Ausgang sie nicht ruft).
+#  1. Befund je Abschnitt = jeder Satz im Befundteil, der keine Normal-/Verneinungsaussage ist, UND jeder Ergebnis-Punkt
+#     („eine Diagnose im Ergebnis zählt immer auch für den Befund“). Befunde anderer Abschnitte (Kombi Becken + Hüfte) zählen
+#     nur mit genau bestimmter Struktur (Coxarthrose → „Hüftgelenke: …“ im Becken-Abschnitt).
+#  2. Je Normalsatz: die Regeln von normalsatz_raus (Wortlautliste, verneinte Aufzählung, Thema, Organ) + der Struktur-
+#     Katalog des Widerspruchs-Wächters (vorlagen_vorrang.json „widersprueche“: Kategorie ↔ Normalsatz-Merkmal ↔ Struktur
+#     ↔ Seite). Widerspruch → Satz raus; Marke über mehrere Strukturen („Iliosakralgelenke und Symphysenspalt:“) bzw. beide
+#     Seiten („Hüftgelenke:“ bei Coxarthrose links) → auf den nicht betroffenen Teil/die nicht betroffene Seite gekürzt.
+#  3. Was nicht sicher aufzulösen ist → GENAU EINE Prüfzeile (Hinweisleiste = Schreibraum/Vidierung, nie im Diktat).
+# Mammographie-Abschnitte bleiben unberührt (eigene Regeln §14), Mamma-Sono wird abgeglichen. Nie Text verschärfen/erfinden.
+AUSGAENGE = (
+    ("nur_befund", "_rendern"),          # Nur Befund rg (EXE nb_sitzung + Übung), Kompakt-Kette kp, Kombi, Senf, Vorbefund,
+    #                                      Nachdiktat/Nachbefund, Live-Einarbeitung, Mammo-Kombi (Sono-Teil)
+    ("kompakt", "vorschlag"),            # Kompakt-Vorschlag beim Öffnen (Senf/IB Lab/Vorbefund)
+    ("normalgeruest", "geruest"),        # Gerüst beim Öffnen (IB Lab/Vorbefund), EXE + Übung
+    ("normalgeruest", "live_stand"),     # Live-Anzeige rechts (klassischer Weg)
+    ("normalgeruest", "abschluss"),      # Gerüst-Modus nach dem Diktat (klassischer Weg)
+    ("pipeline", "befund_aus_diktat"),   # klassischer Weg (KI)
+    ("pipeline", "befund_umbauen"),      # Restructure (klassischer Weg)
+)
+_NSA_MAMMO = re.compile(r"mammogra|tomosynth", re.I)
+_NSA_ERG_NUM = re.compile(r"^\s*\d+\.\s+")
+_NSA_KONTUR = re.compile(r"kontur|kortikal|corticalis|randkontur", re.I)
+_NSA_ARTHROSE = re.compile(r"arthros|gelenks?spalt|kellgren|subchondral", re.I)
+_NSA_KOPF = re.compile(r"^(\s*)([A-ZÄÖÜ][^:.\n]{1,60}?):(\s+)")
+
+
+_NSA_VORLAGE = {}
+
+
+def _nsa_vorlagen_saetze():
+    """Alle Normalsätze der Vorlagen (templates.json neben dem Code, eine Ebene höher oder im EXE-Bündel), normalisiert –
+    ein Vorlagen-Satz ist nie ein Befund (z. B. „…, ohne Hinweis auf Muskelfaserrisse, Hämatome …“)."""
+    if "m" not in _NSA_VORLAGE:
+        import json as _js   # noqa: PLC0415
+        import os as _os     # noqa: PLC0415
+        import sys as _sys   # noqa: PLC0415
+        menge = set()
+        hier = _os.path.dirname(_os.path.abspath(__file__))
+        for d in (hier, _os.path.dirname(hier), getattr(_sys, "_MEIPASS", "")):
+            p = _os.path.join(d, "templates.json") if d else ""
+            if p and _os.path.isfile(p):
+                try:
+                    with open(p, encoding="utf-8") as f:
+                        tp = _js.load(f)
+                except Exception:      # noqa: BLE001
+                    continue
+                for t in (tp.values() if isinstance(tp, dict) else []):
+                    if not isinstance(t, dict):
+                        continue
+                    for q in (t.get("body") or "", t.get("ergebnis") or ""):
+                        for z in q.split("\n"):
+                            for a, e in br.saetze_mit_lage(z):
+                                x = z[a:e].strip()
+                                menge.add(br.vorlage_normalisieren(x))
+                                if _MARKE.match(x):
+                                    menge.add(br.vorlage_normalisieren(_MARKE.sub("", x)))
+                break
+        _NSA_VORLAGE["m"] = menge
+    return _NSA_VORLAGE["m"]
+
+
+def _nsa_befund(x):
+    """Pathologie-Satz im fertigen Text: kein Vorlagen-Normalsatz und keine Normal-/Verneinungsaussage."""
+    x = (x or "").strip()
+    rumpf = _MARKE.sub("", x) if _MARKE.match(x) else x
+    m = _nsa_vorlagen_saetze()
+    if br.vorlage_normalisieren(x) in m or br.vorlage_normalisieren(rumpf) in m:
+        return False
+    return befund_satz(rumpf)
+
+
+def _nsa_teil_saetze(t, bef, erg):
+    """→ (befund-sätze [str], ergebnis-punkte [str]) eines Abschnitts (Pathologie, ohne Normal-/Verneinungsaussagen)."""
+    bs, ep = [], []
+    for zi in bef:
+        z = t["zeilen"][zi]
+        if z.strip().startswith("⚠"):
+            continue
+        for a, e in _organ_lage(z):
+            x = z[a:e].strip()
+            if x and _nsa_befund(x):
+                bs.append(x)
+    for zi in erg:
+        z = _NSA_ERG_NUM.sub("", t["zeilen"][zi]).strip()
+        if not z or z.startswith("⚠") or re.match(r"(?:anmerkung|notiz|empfehlung|vergleich)\b", z, re.I):
+            continue
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            x = z[a:e].strip()
+            if x and _nsa_befund(x):
+                ep.append(x)
+    return bs, ep
+
+
+# Katalog-Paare Kategorie → Normalsatz-Merkmal, die im Schlussschritt einen Normalsatz streichen (harte Widersprüche an
+# Gelenk/Struktur; Wortlaut-Jahresauswertung + Georgs 24 Paare: Arthrose ↔ Gelenkspalt/Gelenkflächen/Gelenkränder).
+# Form/Struktur/Achse/Ansätze bleiben (Georg-Soll: „Mineralgehalt … regelrecht“ und „Kortikalis glatt“ neben Arthrose),
+# ebenso „Gelenkflächen … kongruent“ allein (Georgs RH72-Soll: neben medialer Gonarthrose); „Gelenkspalt normal weit“ fällt.
+_NSA_PAARE = {
+    "arthrose": ["gelenkspalt", "knorpel", "subchondral", "gelenk_unauffaellig", "osteophyten"],
+    "osteophyt": ["osteophyten", "gelenk_unauffaellig"],
+    "spondylarthrose": ["facetten"], "unkovertebralarthrose": ["unkovertebral"], "osteochondrose": ["bandscheiben"],
+    "chondrokalzinose": ["verkalkung", "gelenk_unauffaellig"], "verkalkung": ["verkalkung"],
+    "gelenkstufe": ["gelenkflaechen"], "fraktur": ["kontur"], "erosion": ["kontur"],
+    "fehlstellung": ["stellung", "luxation_verneint"], "osteopenie": ["mineral"], "erguss": ["erguss_verneint"],
+}
+_NSA_DATEN = {}
+
+
+def _nsa_daten():
+    """Katalog (vorlagen_vorrang.json „widersprueche“) nur mit den Paaren _NSA_PAARE (fest je Lauf, für den Cache)."""
+    if not _NSA_DATEN:
+        d = dict(br._wid()["d"])
+        d["kategorien"] = [dict(k, merkmale=[m for m in k.get("merkmale") or [] if m in _NSA_PAARE.get(k["id"], [])])
+                           for k in d.get("kategorien") or []]
+        _NSA_DATEN["w"] = {"widersprueche": d}
+    return _NSA_DATEN["w"]
+
+
+def _nsa_wid(texte):
+    """Struktur-Katalog: Befunde (mit Gruppen/Seite) aus Pathologie-Sätzen."""
+    out = []
+    for x in texte:
+        for b in br.widerspruch_befunde(x, _nsa_daten()):
+            if b not in out:
+                out.append(b)
+    return out
+
+
+# Organ quer über Abschnitte (Thorax + knöcherner Hemithorax/Rippen): Lungen-Befund irgendwo im Auftrag → Lunge aus dem
+# Normalsatz (Aufzählung gekürzt: „Anteile von Lunge, Herz und Mediastinum“ → „Anteile von Herz und Mediastinum“)
+_NSA_LUNGE_B = re.compile(r"pneumothora|hämatothora|haematothora|infiltrat|pneumoni|atelektas|lungenrundherd|"
+                          r"lungen\w*\s*(?:herd|metasta|fibros)|lungenemphysem|emphysem", re.I)
+_NSA_LUNGE_N = re.compile(r"(?<![\wäöüß])lunge(?:nfelder|n)?(?![\wäöüß])", re.I)
+
+
+def _nsa_aufzaehlung_ohne(xs, rx):
+    """Glied rx aus einer Aufzählung „A, B und C“ streichen → neuer Satz, "" (kein Rest) oder None (keine Aufzählung)."""
+    m = rx.search(xs)
+    if not m:
+        return None
+    a, e = m.start(), m.end()
+    nach, vor = xs[e:], xs[:a]
+    if re.match(r",\s+", nach):
+        return xs[:a] + xs[e + len(re.match(r",\s+", nach).group(0)):]
+    if re.match(r"\s+(?:und|sowie)\s+", nach):
+        neu = xs[:a] + xs[e + len(re.match(r"\s+(?:und|sowie)\s+", nach).group(0)):]
+        return neu
+    mv = re.search(r"(,\s+|\s+(?:und|sowie)\s+)$", vor)
+    if mv:
+        rest = vor[:mv.start()]
+        if mv.group(1).strip() in ("und", "sowie"):
+            k = rest.rfind(", ")
+            if k >= 0:
+                rest = rest[:k] + " und " + rest[k + 2:]
+        return rest + xs[e:]
+    return None
+
+
+def _nsa_quer(xs, alle_befunde):
+    """Lungen-Befund irgendwo im Auftrag ↔ Lungen-Normalsatz → neuer Satz / "" / None."""
+    if not _NSA_LUNGE_N.search(xs) or not any(_bejaht(_NSA_LUNGE_B, b) for b in alle_befunde):
+        return None
+    if not (_NSR_ALLG.search(xs) or re.search(r"unauffällig|frei\b|regelrecht", xs, re.I)) or _NSR_THEMA_NICHT.search(xs):
+        return None
+    m = _NSA_LUNGE_N.search(xs)
+    if len(xs[:m.start()].split()) <= 3:
+        return ""                      # „Die Lungenfelder und Gefäßzeichnung …“: Lunge ist Satzsubjekt → Satz raus (wie RH9)
+    neu = _nsa_aufzaehlung_ohne(xs, _NSA_LUNGE_N)
+    return "" if neu is None else neu
+
+
+def _nsa_kopf_kuerzen(xs, befunde_w):
+    """Marke über mehrere Strukturen/beide Seiten → gekürzte Marke (neuer Satz) oder None (ganz weg)."""
+    m = _NSA_KOPF.match(xs)
+    if not m:
+        return None
+    c = br._wid()
+    kopf = m.group(2)
+    teile = [p.strip() for p in re.split(r"\s+und\s+|\s*,\s*|\s+sowie\s+", kopf) if p.strip()]
+    rest = xs[m.end():]
+    def _andere_seite(p, bw):
+        """Teil p (ohne Seite) ist nur auf EINER Seite betroffen → „<p> <andere Seite>“, sonst None."""
+        if br.wid_seite(p) or not bw:
+            return None
+        seiten = {b.get("seite") or "" for b in bw}
+        if len(seiten) != 1 or "" in seiten:
+            return None
+        andere = "links" if seiten == {"rechts"} else "rechts"
+        return re.sub(r"gelenke$", "gelenk", p.strip()) + " " + andere
+
+    if not (br._wid_gruppen(kopf.lower(), c) - br._WID_GENERISCH):
+        return None                    # „Gelenke:“/„Weichteile:“ – keine bestimmte Struktur: ganzer Satz
+    frei, gekuerzt = [], False
+    for p in teile:
+        g = br._wid_gruppen(p.lower(), c)
+        if not g and len(teile) >= 2:
+            gekuerzt = True
+            continue
+        bw = [b for b in befunde_w if br._wid_betrifft(g, b)
+              and not (b.get("seite") and br.wid_seite(p) not in ("", b["seite"]))]
+        if not bw:
+            frei.append(p)
+            continue
+        gekuerzt = True
+        a_ = _andere_seite(p, bw)
+        if a_:
+            frei.append(a_)
+    if not frei or not gekuerzt:
+        return None
+    k = " und ".join(frei)
+    k = k[:1].upper() + k[1:]
+    if re.search(r"\b(?:rechts|links)$", k) and len(frei) == 1:
+        rest = re.sub(r"\bGelenkspalten\b", "Gelenkspalt", rest)
+    return f"{m.group(1)}{k}:{m.group(3)}{rest}"
+
+
+def normalsatz_abgleich(text, kuerzel=None, geschuetzt=(), immer=False):
+    """Schlussschritt (siehe oben) → (text, hinweise). Ohne Widerspruch bleibt der Text Zeichen für Zeichen gleich.
+    geschuetzt: diktierte Sätze (bleiben immer stehen; Widerspruch dort → Prüfzeile)."""
+    if not (text or "").strip() or not (immer or normalsatz_raus_an(kuerzel)):
+        return text, []
+    try:
+        return _normalsatz_abgleich(text, geschuetzt)
+    except Exception:              # noqa: BLE001 — der Abgleich darf den Befund nie verlieren
+        return text, []
+
+
+def _normalsatz_abgleich(text, geschuetzt):
+    teile = _abschnitte(text)
+    if not teile:
+        return text, []
+    schutz = {" ".join((x or "").split()).strip().rstrip(".") for x in geschuetzt or () if (x or "").strip()}
+    b_form = ist_b(text)
+    info = []
+    for t in teile:
+        bef, erg = _rest_abschnitt(t)
+        bs, ep = _nsa_teil_saetze(t, bef, erg)
+        info.append((bef, bs, ep))
+    alle_ep = [x for _b, _bs, ep in info for x in ep]
+    geaendert, pruef = False, []
+    for k, t in enumerate(teile):
+        bef, bs, ep = info[k]
+        if not bef or _NSA_MAMMO.search(t["titel"] or ""):
+            continue
+        eigen = bs + (ep if not b_form else [])
+        fremd = [x for j, (_b, bs_j, ep_j) in enumerate(info) if j != k for x in bs_j + ([] if b_form else ep_j)]
+        fremd += alle_ep if b_form else []
+        if not eigen and not fremd:
+            continue
+        w_eigen = _nsa_wid(eigen)
+        w_fremd = [b for b in _nsa_wid(fremd) if not b["global"] and set(b["gruppen"]) - br._WID_GENERISCH]
+        gruppen = set().union(*[_gruppen_von(b) for b in eigen]) if eigen else set()
+        organe_b = [(b, _organe(b)) for b in eigen]
+        leer = []
+        for zi in bef:
+            z = t["zeilen"][zi]
+            if z.strip().startswith("⚠"):
+                continue
+            stuecke, pos = [], 0
+            for a, e in _organ_lage(z):
+                x = z[a:e]
+                xs = x.strip()
+                rumpf = _MARKE.sub("", xs) if _MARKE.match(xs) else xs
+                if not xs or _nsa_befund(xs) or any(xs in b or b in xs for b in eigen):
+                    continue
+                neu, p_ = (None, None)
+                e_ = eigen
+                if _NSA_KONTUR.search(xs):     # Kortikalis glatt bleibt neben Arthrose-/K&L-Beschreibung (Georg-Soll)
+                    e_ = [b for b in eigen if not _NSA_ARTHROSE.search(b)]
+                if e_:
+                    neu, p_ = _nsr_satz(xs, e_, gruppen, [(b, ob) for b, ob in organe_b if b in e_])
+                wid = []
+                if neu is None:
+                    mk_ = _NSA_KOPF.match(xs)
+                    kg = br._wid_gruppen(mk_.group(2).lower(), br._wid()) if mk_ else set()
+                    for b in w_eigen + w_fremd:
+                        if b in w_fremd and not (kg - br._WID_GENERISCH):
+                            continue           # fremder Abschnitt: nur Zeilen mit Struktur-Marke („Hüftgelenke: …“)
+                        if re.search(r"artikulation", xs, re.I) and not re.search(r"luxation|disloz|dislok|stufe",
+                                                                                   b.get("phrase") or "", re.I):
+                            continue           # „Regelrechte Artikulation in …“: nur Luxation/Stufe widerspricht
+                            #                    (nicht Arthrose, nicht Achs-/Valgusfehlstellung)
+                        if _NSA_KONTUR.search(xs) and _NSA_ARTHROSE.search(b.get("phrase") or ""):
+                            continue           # Kortikalis glatt bleibt neben Arthrose-/K&L-Beschreibung (Georg-Soll)
+                        if br.widerspruch_saetze(xs, [b], _nsa_daten()):
+                            wid.append(b)
+                    if wid:
+                        neu = _nsa_kopf_kuerzen(xs, wid)
+                        neu = "" if neu is None else neu
+                if neu is None:
+                    neu = _nsa_quer(xs, eigen + fremd)
+                if neu is not None and " ".join(xs.split()).rstrip(".") in schutz:
+                    p_ = p_ or (xs, (wid[0]["phrase"] if wid else (eigen or fremd)[0]))
+                    neu = None                 # diktierter Satz bleibt – Widerspruch nur melden
+                if p_ and neu is None:
+                    pruef.append(p_)
+                if neu is None:
+                    continue
+                stuecke.append(z[pos:a])
+                mk = re.match(r"^\s*[A-ZÄÖÜ][\wäöüß-]{1,30}:\s+", xs)
+                if neu:
+                    stuecke.append(neu)
+                elif mk:
+                    stuecke.append(mk.group(0))
+                pos = e
+            if pos:
+                stuecke.append(z[pos:])
+                nz = re.sub(r"[ \t]{2,}", " ", "".join(stuecke)).strip()
+                if _MARKE.fullmatch(nz + " ") or re.fullmatch(r"[\wäöüß ,-]+:", nz):
+                    nz = ""
+                if nz != z.strip():
+                    geaendert = True
+                    t["zeilen"][zi] = nz
+                    if not nz:
+                        leer.append(zi)
+        for zi in sorted(set(leer), reverse=True):
+            del t["zeilen"][zi]
+    hinweise = []
+    if pruef:
+        x, b = pruef[0]
+        x = x if len(x) <= 70 else x[:67].rstrip() + "…"
+        b = b if len(b) <= 50 else b[:47].rstrip() + "…"
+        hinweise = [f"Normalsatz „{x}“ neben „{b}“ – bitte prüfen"]
+    if not geaendert:
+        return text, hinweise
+    neu_text = "\n".join("\n".join(t["zeilen"]) for t in teile)
+    return (neu_text + "\n" if text.endswith("\n") and not neu_text.endswith("\n") else neu_text), hinweise
+
+
+def normalsatz_widersprueche(text):
+    """Deterministische Gate-Prüfung (Regel-Register normalsatz-endgueltig): Diagnose (Ergebnis-Punkt oder Befund-Satz)
+    ↔ Normalsatz derselben Struktur/Seite im Befund, der nach dem Abgleich noch steht → [(normalsatz, diagnose)].
+    Prüft mit Katalog UND Regeln, ändert nichts."""
+    vorher = text or ""
+    nach, _h = _normalsatz_abgleich(vorher, ())
+    if nach == vorher:
+        return []
+    alt = {s.strip() for z in vorher.split("\n") for a, e in _organ_lage(z) for s in [z[a:e]]}
+    neu = {s.strip() for z in nach.split("\n") for a, e in _organ_lage(z) for s in [z[a:e]]}
+    weg = sorted(alt - neu)
+    return [(x, "") for x in weg]
 
 
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False,
@@ -3396,6 +3768,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                             nf_punkt = n_ == 1  # n8 (RH92): „Drittens kein Nachweis einer Neuroforamenstenose.“
                         i = k[0]
                     break
+        if alle_punkte and _NB_ZUORDNEN and _NB_WEITER and _NB_LUNGE_SATZ.search(s) and not _NB_VERNEINT.search(s) \
+                and any(re.search(r"hemithorax|rippe", tt["titel"], re.I) for tt in teile):
+            k = [j for j, tt in enumerate(teile) if _NB_THORAX_TITEL.search(tt["titel"])]
+            if len(k) == 1 and k[0] != i:
+                i, zurueck = k[0], aktuell
         lk_k = [j for j, tt in enumerate(teile) if tt.get("lk_region") and re.search(tt["lk_region"][:5], s, re.I)]
         if alle_punkte and _NB_ZUORDNEN and _NB_WEITER and len(lk_k) == 1 and _NB_LK_REGION.search(s) \
                 and not re.search(r"cervi|zervi", s, re.I):
@@ -3746,6 +4123,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             hinweise.append(f"Rho: kein Rho-Text – {grund} (Rho-Regel)")
         else:                                   # kaiscribe-rho-osteopen-n1: „Osteopenischer Knochenaspekt“ dazu
             intern_neu = br.osteopen_ersetzen(intern_neu, b.text)[0]
+    # kaiscribe-normalsatz-endgueltig-n1: Schlussschritt Normalsatz-Abgleich (auch die Live-Anzeige)
+    # (Nur-Befund-Weg, alle_punkte: der Schritt läuft am Ende von nur_befund._rendern, nach dem Normalsatz-Ersetzen)
+    if not alle_punkte:
+        intern_neu, ns_h = normalsatz_abgleich(intern_neu, kuerzel, geschuetzt=diktiert_saetze, immer=bool(normalsatz))
+        hinweise += [h for h in ns_h if h not in hinweise and not any(x.startswith("Normalsatz „") for x in hinweise)]
     text = ergebnis_anzeige(intern_neu, kuerzel)          # RH43: rg je Untersuchung, sonst (b)
     diktiert = []
     for s in diktiert_saetze:

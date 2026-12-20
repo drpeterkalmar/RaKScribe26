@@ -1808,6 +1808,12 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                 k += 1
         intern_neu = _teile_text(zus + rest_t[k:])
     intern_neu = schreibweisen_nb(intern_neu)
+    # kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026): EIN Schlussschritt für jeden Befundtext dieses Wegs (Diktat,
+    # Kombi, Senf, Vorbefund, Nachdiktat, Live, Kompakt-Kette) – Diagnose in Befund ODER Ergebnis → Normalsatz derselben
+    # Struktur/Seite raus bzw. gekürzt; diktierte Sätze bleiben (Widerspruch dort → Prüfzeile)
+    intern_neu, ns_h = ng.normalsatz_abgleich(intern_neu, kuerzel,
+                                              geschuetzt=[_um(s.text, um) for s in D if s.herkunft != "senf"]
+                                              + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
@@ -1818,6 +1824,8 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung)
     st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
+    if ns_h and not any(h.startswith("Normalsatz „") for h in st.hinweise):     # höchstens EINE Normalsatz-Prüfzeile
+        st.hinweise += ns_h
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]

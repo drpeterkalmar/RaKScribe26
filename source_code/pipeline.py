@@ -694,7 +694,30 @@ def _ohne_ki(raw, e, segmente, cas_hinweise, vorlagen, ctx):
                     cas_hinweise=[la.OHNE_KI_ZEILE] + [h for h in (cas_hinweise or []) if h != la.OHNE_KI_ZEILE])
 
 
+def _normalsatz_abgleich(erg, ctx):
+    """kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026): Schlussschritt Normalsatz-Abgleich auch im klassischen Weg
+    (Schalter nur_befund_regeln.json → normalsatz_widerspruch.kuerzel; andere Kürzel: Zeichen für Zeichen wie bisher)."""
+    if erg is None or getattr(erg, "leer", False) or not (getattr(erg, "report", "") or "").strip():
+        return erg
+    neu, h = ng.normalsatz_abgleich(erg.report, getattr(ctx, "kuerzel", None))
+    if neu != erg.report:
+        erg.report = neu
+    if h:
+        erg.cas_hinweise = list(erg.cas_hinweise or []) + [x for x in h if x not in (erg.cas_hinweise or [])]
+    return erg
+
+
 def befund_aus_diktat(diktat, ctx, beim_start=None):
+    """Diktat → Ergebnis (_befund_aus_diktat_roh) + Normalsatz-Abgleich als Schlussschritt."""
+    return _normalsatz_abgleich(_befund_aus_diktat_roh(diktat, ctx, beim_start=beim_start), ctx)
+
+
+def befund_umbauen(aktuell, stand, ctx):
+    """Restructure (_befund_umbauen_roh) + Normalsatz-Abgleich als Schlussschritt."""
+    return _normalsatz_abgleich(_befund_umbauen_roh(aktuell, stand, ctx), ctx)
+
+
+def _befund_aus_diktat_roh(diktat, ctx, beim_start=None):
     """Diktat → Ergebnis. Ein-Regionen-Diktat: Fehler werden geworfen (wie bisher); Mehr-Regionen-Diktat:
     gescheiterte Regionen stehen in Ergebnis.fehler, die übrigen im Report (Gutachten P2-6)."""
     raw = (diktat or "").strip()
@@ -899,7 +922,7 @@ def nur_text_aus_diktat(diktat, ctx):
     return Ergebnis(raw=raw, report=br.nur_text_ueberschriften(raw), segmente=[raw])
 
 
-def befund_umbauen(aktuell, stand, ctx):
+def _befund_umbauen_roh(aktuell, stand, ctx):
     """3.19.16 Restructure (Peter 20.11.2026): den AKTUELLEN Text im Befundfeld (mit Peters diktierten oder getippten
     Änderungen) über die normale Befundkette neu aufbauen. Peters Änderungen = Sätze, die im letzten KaiScribe-Stand
     (stand) nicht standen, haben Vorrang; widersprechende Normalsätze fallen vorher heraus (befundfeld.umbau_segment),
