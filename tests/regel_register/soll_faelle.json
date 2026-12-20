@@ -9913,7 +9913,8 @@
    "id": "NB-N9-ORGAN-NORMAL-WOERTLICH-KP",
    "herkunft": "kaiscribe-diagnose-beschreibung-n9 (Stufe 5, Gutachter g5 19.12.2026), Soll von Hand geprüft – kp RH81: „Zweitens das einschallbare Pankreas ist unauffällig.“ ersetzt „Das Pancreas sonomorphologisch unauffällig.“ (nicht doppelt), „Drittens die Milz normgroß und homogen.“ ist kein Ergebnispunkt",
    "regeln": [
-    "nb-selbst-ueben-1712"
+    "nb-selbst-ueben-1712",
+    "rh9-einheit-mm"
    ],
    "art": "nurbefund",
    "kuerzel": "kp",
@@ -9951,7 +9952,8 @@
      "text": "Fünftens die Bruchpforte misst 17 mm. Links epigastrisch kein Nachweis einer weiteren Hernie."
     }
    ],
-   "soll": "## Sonographie der Oberbauchorgane\n\n## Befund\nSteatosis hepatis Grad 1-2 ohne fokale Läsionen, DD: diffuser LPS. Größenakzentuierte Gallenblase (9,3 cm) ohne Wandverdickung oder Konkrementnachweis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz normgroß und homogen. Das einschallbare Pankreas ist unauffällig. Kein Aszites. Umbilicalhernie mit Fettgewebe im 4 cm großen Bruchsack. Die Bruchpforte misst 17 mm. Links epigastrisch kein Nachweis einer weiteren Hernie.\n\n## Ergebnis\n1. Steatosis hepatis Grad 1-2 ohne fokale Läsionen, DD: diffuser LPS.\n2. Umbilicalhernie mit Fettgewebe im 4 cm großen Bruchsack.\n3. Die Bruchpforte misst 17 mm."
+   "soll": "## Sonographie der Oberbauchorgane\n\n## Befund\nSteatosis hepatis Grad 1-2 ohne fokale Läsionen, DD: diffuser LPS. Größenakzentuierte Gallenblase (93 mm) ohne Wandverdickung oder Konkrementnachweis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz normgroß und homogen. Das einschallbare Pankreas ist unauffällig. Kein Aszites. Umbilicalhernie mit Fettgewebe im 40 mm großen Bruchsack. Die Bruchpforte misst 17 mm. Links epigastrisch kein Nachweis einer weiteren Hernie.\n\n## Ergebnis\n1. Steatosis hepatis Grad 1-2 ohne fokale Läsionen, DD: diffuser LPS.\n2. Umbilicalhernie mit Fettgewebe im 40 mm großen Bruchsack.\n3. Die Bruchpforte misst 17 mm.",
+   "soll_geaendert": "Georg 20.12.2026 17:57 „immer entweder mm oder cm“ (Regel rh9-einheit-mm): cm-Maße neben mm → mm, sonst wörtlich gleich"
   },
   {
    "id": "NB-N9-HALSGEFAESSE-FLUSS-KP",
@@ -10013,7 +10015,8 @@
    "id": "NB-N9-LK-REGION-WEICHTEIL-KP",
    "herkunft": "kaiscribe-diagnose-beschreibung-n9 (Stufe 5, Gutachter g5 19.12.2026), Soll von Hand geprüft – kp RH11: cervicale/axilläre/inguinale Lymphknoten → Weichteil-Sonographie (nicht Abdomen); „Viertens …“ bleibt dort Punkt 1",
    "regeln": [
-    "nb-selbst-ueben-1712"
+    "nb-selbst-ueben-1712",
+    "rh9-einheit-mm"
    ],
    "art": "nurbefund",
    "kuerzel": "kp",
@@ -10057,7 +10060,8 @@
      "text": "Viertens lymphadenopathie beidseits cervical bis links 26 mm x 10 mm (Level 2), rechts 24 mm x 8 mm (Level 2) - Typ 6. Lymphadenopathie beidseits axillär bis links 45 mm x 16 mm, rechts 30 mm x 19 mm – Typ 6. Inguinal beidseits in erster Linie reaktiv entzündliche Lymphknoten, der größte rechts 26 mm x 7 mm, links 25 mm x 7 mm - Typ 1-2."
     }
    ],
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nLymphadenopathie abdominell mit pathologischen Lymphknoten im Bereich der Leberpforte bis 27 mm x 20 mm, paraaortal bis 53 mm x 13 mm sowie beidseits parailiacal bis links 41 mm x 17 mm bzw. rechts 31 mm x 22 mm. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Splenomegalie (16,3 cm) mit fokalen Läsionen bis 29 mm - in erster Linie im Rahmen der Grunderkrankung. Zwei zystische Läsionen im Pankreaskorpus bis 10 mm. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Keine weiteren abdominellen Organläsionen. Keine freie Flüssigkeit.\n\n## Ergebnis\n1. Lymphadenopathie abdominell mit pathologischen Lymphknoten im Bereich der Leberpforte bis 27 mm x 20 mm, paraaortal bis 53 mm x 13 mm sowie beidseits parailiacal bis links 41 mm x 17 mm bzw. rechts 31 mm x 22 mm.\n2. Keine weiteren abdominellen Organläsionen.\n3. Splenomegalie (16,3 cm) mit fokalen Läsionen bis 29 mm - in erster Linie im Rahmen der Grunderkrankung.\n4. Zwei zystische Läsionen im Pankreaskorpus bis 10 mm.\n\n\n## Sonographie der Weichteile\n\n## Befund\nLymphadenopathie beidseits cervical bis links 26 mm x 10 mm (Level 2), rechts 24 mm x 8 mm (Level 2) - Typ 6. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Ansonsten kein Nachweis einer soliden oder zystischen Raumforderung. Lymphadenopathie beidseits axillär bis links 45 mm x 16 mm, rechts 30 mm x 19 mm – Typ 6. Inguinal beidseits in erster Linie reaktiv entzündliche Lymphknoten, der größte rechts 26 mm x 7 mm, links 25 mm x 7 mm - Typ 1-2.\n\n## Ergebnis\n1. Lymphadenopathie beidseits cervical bis links 26 mm x 10 mm (Level 2), rechts 24 mm x 8 mm (Level 2) - Typ 6.\n2. Lymphadenopathie beidseits axillär bis links 45 mm x 16 mm, rechts 30 mm x 19 mm – Typ 6.\n3. Inguinal beidseits in erster Linie reaktiv entzündliche Lymphknoten, der größte rechts 26 mm x 7 mm, links 25 mm x 7 mm - Typ 1-2."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nLymphadenopathie abdominell mit pathologischen Lymphknoten im Bereich der Leberpforte bis 27 mm x 20 mm, paraaortal bis 53 mm x 13 mm sowie beidseits parailiacal bis links 41 mm x 17 mm bzw. rechts 31 mm x 22 mm. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Splenomegalie (163 mm) mit fokalen Läsionen bis 29 mm - in erster Linie im Rahmen der Grunderkrankung. Zwei zystische Läsionen im Pankreaskorpus bis 10 mm. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Keine weiteren abdominellen Organläsionen. Keine freie Flüssigkeit.\n\n## Ergebnis\n1. Lymphadenopathie abdominell mit pathologischen Lymphknoten im Bereich der Leberpforte bis 27 mm x 20 mm, paraaortal bis 53 mm x 13 mm sowie beidseits parailiacal bis links 41 mm x 17 mm bzw. rechts 31 mm x 22 mm.\n2. Keine weiteren abdominellen Organläsionen.\n3. Splenomegalie (163 mm) mit fokalen Läsionen bis 29 mm - in erster Linie im Rahmen der Grunderkrankung.\n4. Zwei zystische Läsionen im Pankreaskorpus bis 10 mm.\n\n\n## Sonographie der Weichteile\n\n## Befund\nLymphadenopathie beidseits cervical bis links 26 mm x 10 mm (Level 2), rechts 24 mm x 8 mm (Level 2) - Typ 6. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Ansonsten kein Nachweis einer soliden oder zystischen Raumforderung. Lymphadenopathie beidseits axillär bis links 45 mm x 16 mm, rechts 30 mm x 19 mm – Typ 6. Inguinal beidseits in erster Linie reaktiv entzündliche Lymphknoten, der größte rechts 26 mm x 7 mm, links 25 mm x 7 mm - Typ 1-2.\n\n## Ergebnis\n1. Lymphadenopathie beidseits cervical bis links 26 mm x 10 mm (Level 2), rechts 24 mm x 8 mm (Level 2) - Typ 6.\n2. Lymphadenopathie beidseits axillär bis links 45 mm x 16 mm, rechts 30 mm x 19 mm – Typ 6.\n3. Inguinal beidseits in erster Linie reaktiv entzündliche Lymphknoten, der größte rechts 26 mm x 7 mm, links 25 mm x 7 mm - Typ 1-2.",
+   "soll_geaendert": "Georg 20.12.2026 17:57 „immer entweder mm oder cm“ (Regel rh9-einheit-mm): cm-Maße neben mm → mm, sonst wörtlich gleich"
   },
   {
    "id": "NB-N9-STRUKTUR-VOR-NERV",

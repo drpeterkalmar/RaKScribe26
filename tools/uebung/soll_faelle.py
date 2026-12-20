@@ -299,7 +299,11 @@ def normalsatz_gate(erg, quelle=None):
             return None
         out = []
         for e in erg:
+            hw = " ".join(str(h) for h in ((e.get("ist") or {}).get("hinweise") or []))
             for x, d in ng.normalsatz_widersprueche((e.get("ist") or {}).get("text") or ""):
+                # Rest-Widerspruch, den der Abgleich als Prüfzeile meldet (a27f84b, Georg entscheidet das Paar), zählt nicht
+                if "Normalsatz „" in hw and d.strip()[:40] in hw and x.strip()[:30] in hw:
+                    continue
                 out.append((e["id"], x, d))
         return out
 
