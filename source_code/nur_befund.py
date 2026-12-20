@@ -194,6 +194,9 @@ _LAUF_DIAG = re.compile(r"^[A-ZÄÖÜ][a-zäöüß-]+(?:ose|osen|itis|megalie|ho
 _LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "status", "dd", "bi-rads", "birads", "acr"}
 
 
+_LAUF_AN = False   # RH78-Soll (Komma-lose Kette) bricht sonst; Fix RH20 an der Wurzel im Folgejob
+
+
 def _lauf_teilen(s):
     ohne_abk = re.sub(r"(?<![\wäöüß])(?:ca|bzw|re|li|bds|max|z\.\s?B|z\.\s?n|v\.\s?a|o\.\s?B|Pat|Dr|Abb|vs|ggf|evtl)\.", "", s, flags=re.I)
     if re.search(r"[.,;:!?]\s", ohne_abk.rstrip(".!? ")) or len(s.split()) < 14:
@@ -237,7 +240,7 @@ def saetze(text):
                 s = s[0].upper() + s[1:] if s[0].islower() else s
                 for s0 in _eigener_punkt(s):    # kaiscribe-rh76-n1: Ulna-Variante eigener Satz
                     for s1 in _befehle_trennen(s0):   # „korrigiere 2 … korrigiere 3 …“ → je Befehl ein Satz
-                        for s in (_lauf_teilen(s1) if befehl(s1) is None else [s1]):   # RH20: Diktat ohne Satzzeichen
+                        for s in (_lauf_teilen(s1) if _LAUF_AN and befehl(s1) is None else [s1]):   # RH20 (aus, Folgejob)
                             out.extend(_senf_am_ende(s))
     return out
 
@@ -2237,7 +2240,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get("leistungen"),
                                normalsatz=ng.normalsatz_raus_an(kuerzel))   # kaiscribe-normalsatz-raus-allgemein-n1
     elif diktat.strip():
-        lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True,
+        lv = ng.live_stand(intern, diktat, templates, cas, ibl_saetze, alle_punkte=True, nb_kuerzel=kuerzel,
                            aufzaehlen=ng.aufzaehlung_an(kuerzel),
                            normalsatz=ng.normalsatz_raus_an(kuerzel))   # kaiscribe-normalsatz-raus-allgemein-n1   # kaiscribe-ergebnis-aufzaehlung-n1
         um = getattr(lv, "umgeschrieben", None) or {}

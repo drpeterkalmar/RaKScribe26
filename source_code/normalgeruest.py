@@ -3774,8 +3774,8 @@ def emphysem_wortlaut(satz, titel):
 # Beschreibung, Ergebnis = Kurzform der Beschreibung + Bewertung (RH9-Muster, von Georg gelobt). Kurzform: ohne Klammer-
 # Zusatz, ohne „pleuraseitig/pleuranah“, „retikuläre Strukturvermehrung“ → „interstitielle Zeichnungsvermehrung“ (Georgs
 # Beispiel 20.12.); nie verschärft, nie der ganze Befundsatz. „vereinbar mit“ bleibt wie diktiert (Regel 3q).
-_BEWERTUNG = re.compile(r",?\s+(?=(?:im\s+sinne\s+(?:einer?|eines|von)|kompatibel\s+mit|(?:hoch)?verdächtig\s+auf|"
-                        r"hochverdächtig\s+auf|suspekt\s+auf|als\s+(?:[\wäöüß]+\s+){0,2}(?:suspekt|verdächtig)\w*\s+zu\s+werten|"
+# „verdächtig/suspekt auf“ bleibt im Befundsatz (Soll RH72 Malleolengabel) – nur Bewertungen wie „im Sinne“ teilen
+_BEWERTUNG = re.compile(r",?\s+(?=(?:im\s+sinne\s+(?:einer?|eines|von)|kompatibel\s+mit|"
                         r"am\s+ehesten\s+(?:im\s+sinne|passend|bei|einer?|eines)|passend\s+zu)\b)", re.I)
 _BEW_ZUSATZ = re.compile(r"empfohlen|empfehl|kontrolle|abklärung|\bct\b|\bmrt?\b|weiterführend|ergänzend|dd\b|"
                          r"differenzialdiagnos|differentialdiagnos", re.I)
@@ -3919,7 +3919,7 @@ def _thorax_lunge_ordnen(teile, diktiert):
                 z = z.replace(d, "", 1)
             t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z).strip()
         emph = any(re.search(r"emphysemaspekt\s+mit\s+abgeflacht", d, re.I) for d in befunde)
-        diffus_nur = all(_LUNGE_DIFFUS.search(d) for d in befunde)
+        diffus_nur = all(_LUNGE_DIFFUS.search(re.sub(r"\([^)]*\)", "", d)) for d in befunde)   # „(DD Fibrose)“ zählt nicht
         stau = any(re.search(r"stauung", d, re.I) for d in befunde)
         if diffus_nur or stau:
             rest = ""
@@ -3946,7 +3946,7 @@ def _thorax_lunge_ordnen(teile, diktiert):
 
 
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False,
-               normalsatz=False):
+               normalsatz=False, nb_kuerzel=None):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
     Abschnitt weg, Nummern laufen mit). Je Satz: Abschnitt finden, widersprechende Normalsätze ersetzen (sonst ans Ende
     des Befunds), Pathologie ersetzt das Normal-Ergebnis des Abschnitts. Der fertige Befund kommt wie bisher aus der
@@ -4396,7 +4396,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     if alle_punkte and _NB_ORGAN and _NB_WEITER:
         _nb_folge_weg(teile, diktiert_saetze)
         _ganzbein_arthrose(teile, diktiert_saetze)
-        _thorax_lunge_ordnen(teile, diktiert_saetze)       # kaiscribe-uebung-korrekturen-20261220-rh9
+        if str(nb_kuerzel or "").strip().lower() != "kp":   # rh9 Nachtrag 1: rg (kp-Kompakt unverändert)
+            _thorax_lunge_ordnen(teile, diktiert_saetze)   # kaiscribe-uebung-korrekturen-20261220-rh9
     for k_, v_ in list(alias.items()):          # rh9: Ansage-Rest → ursprünglicher diktierter Satz
         if k_ in umgeschrieben:
             umgeschrieben[v_] = umgeschrieben.pop(k_)

@@ -4517,6 +4517,49 @@
     ]
    },
    "nur_rg": "Brief kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026): Soll rg (EXE + Übung); kp-Weg nur mit Peters Wort. Im kp-Kompakt-Vorschlag steht der Vorschlag schon beim Öffnen im Text – „Korrigiere Vorschlag n“ setzt dort den Text neu ein statt zu ersetzen (Folgeschritt, wenn Peter kp freigibt)."
+  },
+  {
+   "id": "rh9-emphysem-beschreibung",
+   "titel": "Thorax-Röntgen rg: diktiertes „<Grad> Emphysem/Emphysemaspekt“ → Befund „<Grad>er Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz.“ (Retrosternalraum nur mit Seitbild), Ergebnis wie diktiert (Lungenemphysem/Emphysemaspekt mit Grad); „Zwerchfell in normaler Lage“ raus",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def emphysem_wortlaut(satz, titel):"
+    ]
+   },
+   "nur_rg": "Brief rh9: kp-Weg nur mit Peters Wort; kp-Kompakt-Soll (NB-N8/N9/N10-KP) bleibt unverändert"
+  },
+  {
+   "id": "rh9-ansage-teilregion",
+   "titel": "Teilregion ansagen (Georg 20.12.2026 09:08 „Regel passt“): ein Satz nur aus einem Teilregion-/Organwort („Knöcherner Hemithorax.“, „Lunge.“) setzt den Zuordnungsort und wird nie geschrieben; gilt auch für ganze Untersuchungen einer Kombi; Lungenbefund (z. B. Pneumothorax) bleibt im Thorax-Abschnitt samt Ergebnis-Punkt",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def ansage(satz, teile, aktuell):",
+     "def _thorax_kombi_ziel("
+    ]
+   },
+   "nur_rg": "Brief rh9: kp-Weg nur mit Peters Wort; kp-Kompakt-Soll (NB-N8/N9/N10-KP) bleibt unverändert"
+  },
+  {
+   "id": "rh9-klammer-befehl",
+   "titel": "Sprachbefehle „Klammer auf“/„Klammer zu“ (auch „in Klammer“, STT „kann man zu“) → „(“/„)“, fehlt „Klammer zu“ → bis Satzende; diktierter Lungenbefund vor „Die übrigen Lungenfelder …“",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def klammer_befehle(t):"
+    ],
+    "source_code/normalgeruest.py": [
+     "def _thorax_lunge_ordnen(teile, diktiert):"
+    ]
+   },
+   "nur_rg": "Brief rh9: kp-Weg nur mit Peters Wort; kp-Kompakt-Soll (NB-N8/N9/N10-KP) bleibt unverändert"
   }
  ],
  "verworfen": [

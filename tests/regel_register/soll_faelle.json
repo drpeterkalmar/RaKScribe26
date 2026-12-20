@@ -14369,6 +14369,252 @@
    "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßiggradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Gallenblasenkonkrement mit 8 mm. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Mäßiggradige Steatosis hepatis.\n2. Gallenblasenkonkrement mit 8 mm.\n\n## Sonographie der Weichteile\n\n## Befund\nVergrößerter Lymphknoten inguinal rechts mit 25 mm. Regelrechte Schichtung von Cutis und Subcutis. Die Muskulatur und Faszien stellen sich unauffällig dar, ohne Hinweis auf Muskelfaserrisse, Hämatome oder flüssige Gewebealterationen. Ansonsten kein Nachweis einer soliden oder zystischen Raumforderung. Ansonsten kein Anhalt für pathologische Lymphknotenschwellungen.\n\n## Ergebnis\nVergrößerter Lymphknoten inguinal rechts mit 25 mm.",
    "browser": false,
    "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "RH9-EMPHYSEM-INFILTRAT-STEATOSE",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "1.0.0.3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180091",
+     "mammo": null
+    },
+    {
+     "kurz": "usabdmn",
+     "text": "Sono Abdomen + Nieren-Retrop.",
+     "appc": "4.0.0.4",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_maennlich",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 2,
+     "accession": "202612180092",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradiges Lungenemphysem. Geringe, fleckige Verdichtungen im rechten Oberlappen im Sinne eines Infiltrats. Sonographie des Abdomens. Mäßiggradiges Steatosis hepatis. Splenomegalie mit 14 mm."
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20261218009",
+    "eintraege": [
+     {
+      "id": "f_aaf8d730e14e",
+      "status": "fertig",
+      "zeit": "2026-12-18T08:13:02",
+      "start": "2026-12-18T08:12:01",
+      "eingang": "2026-12-18T08:11:02",
+      "art": "Röntgen",
+      "untersuchung": "th",
+      "titel": {
+       "th": "Röntgen des Thorax in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": [
+       "RH 9 · th · Befund: Überblähte Lungen mit abgeflachten Zwerchfellen und erweitertem Retrosternalraum im Sinne eines Lungenemphysems. Elongierte Aorta thoracica. Herz grenzwertig groß. Degenerative Veränderungen der BWS.",
+       "RH 9 · th · Ergebnis: Lungenemphysem, elongierte Aorta thoracica.",
+       "RH 9 · Vergleich: ohne Voraufnahme"
+      ]
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 9 · th · Befund: Überblähte Lungen mit abgeflachten Zwerchfellen und erweitertem Retrosternalraum im Sinne eines Lungenemphysems. Elongierte Aorta thoracica. Herz grenzwertig groß. Degenerative Veränderungen der BWS.",
+     "RH 9 · th · Ergebnis: Lungenemphysem, elongierte Aorta thoracica.",
+     "RH 9 · Vergleich: ohne Voraufnahme"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2026-12-18T08:13:02"
+   },
+   "regeln": [
+    "rh9-emphysem-beschreibung"
+   ],
+   "herkunft": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9 (Fall RH9v1, Soll = Ausgabe nach Fix, von Hand geprüft)",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Mäßiggradiger Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Geringe, fleckige Verdichtungen im rechten Oberlappen. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Mäßiggradiges Lungenemphysem.\n2. Geringe, fleckige Verdichtungen im rechten Oberlappen im Sinne eines Infiltrats.\n\n\n## Sonographie des Abdomens\n\n## Befund\nMäßiggradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Splenomegalie mit 14 mm. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Mäßiggradiges Steatosis hepatis.\n2. Splenomegalie mit 14 mm."
+  },
+  {
+   "id": "RH9-EMPHYSEM-GERING-ASPEKT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "1.0.0.3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180091",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradiger Emphysemaspekt. Kein Infiltrat."
+    }
+   ],
+   "regeln": [
+    "rh9-emphysem-beschreibung"
+   ],
+   "herkunft": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9 (Fall V0, Soll = Ausgabe nach Fix, von Hand geprüft)",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringgradiger Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Kein Infiltrat. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nGeringgradiger Emphysemaspekt."
+  },
+  {
+   "id": "RH9-EMPHYSEM-AUSGEPRAEGT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "1.0.0.3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180091",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ausgeprägtes Lungenemphysem."
+    }
+   ],
+   "regeln": [
+    "rh9-emphysem-beschreibung"
+   ],
+   "herkunft": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9 (Fall V1, Soll = Ausgabe nach Fix, von Hand geprüft)",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Ausgeprägter Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nAusgeprägtes Lungenemphysem."
+  },
+  {
+   "id": "RH12-PNEUMOTHORAX-KOMBI-HEMITHORAX",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "1.0.0.3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180121",
+     "mammo": null
+    },
+    {
+     "kurz": "ripr",
+     "text": "Rippen re.",
+     "appc": "1.1.0.3-5-3",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180121",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pneumothorax rechts apikal mit einer maximalen Breite von 20 mm. Das Mediastinum ist mittelständig. Fraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite."
+    }
+   ],
+   "senf": {
+    "v": 1,
+    "nr": "20261218012",
+    "eintraege": [
+     {
+      "id": "f_a4c70760bd91",
+      "status": "fertig",
+      "zeit": "2026-12-18T08:25:04",
+      "start": "2026-12-18T08:24:09",
+      "eingang": "2026-12-18T08:23:02",
+      "art": "Röntgen",
+      "untersuchung": "th",
+      "titel": {
+       "th": "Röntgen des Thorax in 2 Ebenen"
+      },
+      "befund": "unauffaellig",
+      "zeilen": [
+       "RH 12 · th · unauffällig: Keine Rippenfraktur rechts. Thorax ohne Besonderheiten. (ohne Voraufnahme)"
+      ],
+      "zeigen": 1
+     }
+    ],
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 12 · th · unauffällig: Keine Rippenfraktur rechts. Thorax ohne Besonderheiten. (ohne Voraufnahme)"
+    ],
+    "weitere_laufen": false,
+    "zeit": "2026-12-18T08:25:04",
+    "senf_befund": "unauffaellig"
+   },
+   "regeln": [
+    "rh9-ansage-teilregion"
+   ],
+   "herkunft": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9 (Fall RH12v2, Soll = Ausgabe nach Fix, von Hand geprüft)",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Pneumothorax rechts apikal mit einer maximalen Breite von 20 mm. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist mittelständig. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nPneumothorax rechts apikal mit einer maximalen Breite von 20 mm.\n\n\n## Knöcherner Hemithorax rechts\n\n## Befund\nNormale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite."
+  },
+  {
+   "id": "RH10-KLAMMER-LUNGE-ANSAGE",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "1.0.0.3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180091",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Lunge. Geringe retikuläre Strukturvermehrung im Mittellappen pleuraseitig Klammer auf DD Fibrose Klammer zu."
+    }
+   ],
+   "regeln": [
+    "rh9-klammer-befehl",
+    "rh9-ansage-teilregion"
+   ],
+   "herkunft": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9 (Fall V3, Soll = Ausgabe nach Fix, von Hand geprüft)",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Geringe retikuläre Strukturvermehrung im Mittellappen pleuraseitig (DD Fibrose). Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nGeringe retikuläre Strukturvermehrung im Mittellappen pleuraseitig (DD Fibrose)."
   }
  ]
 }
