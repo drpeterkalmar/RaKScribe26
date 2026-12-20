@@ -2247,14 +2247,22 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         neu = normalsatz_ersetzen(lv.intern or intern, [_um(_mit_punkt(s), um) for s in D])
     else:
         neu = (intern or "").strip()
+    nur_text_erg = set()
     if diktat.strip() and not (intern or "").strip() and not (neu or "").strip():
         # kaiscribe-rh76-n1 Nachtrag 9/10 (Georg 19.12.): Leistung ohne Vorlage (z. B. 24/30) – Diktat darf NIE
         # verschwinden → als „Nur Text“ in den Befund
         neu = "## Befund\n" + " ".join(_mit_punkt(s) for s in D if not s.nur_ergebnis)
+        # kaiscribe-regeln-festschreiben-2012-n1 (Übung RH149 DEXA 16.12., rg + kp): „Beurteilung/Ergebnis: …“ ohne Vorlage
+        # verschwand ganz (kein Ergebnis-Abschnitt zum Einfügen) → eigener Ergebnis-Abschnitt mit dem diktierten Satz
+        erg_nt = [s for s in D if s.nur_ergebnis]
+        if erg_nt:
+            neu = ("" if neu.strip() == "## Befund" else neu.rstrip() + "\n\n") + "## Ergebnis\n" + \
+                " ".join(_mit_punkt(s) for s in erg_nt)
+            nur_text_erg = {id(s) for s in erg_nt}
     # „Ergebnis: …“ nur ins Ergebnis, wenn die Beschreibung schon einen Satz derselben Familie hat (sonst ergänzt)
     m_erl = getattr(lv, "mammo_erledigt", None) or set()
     for s in D:
-        if id(s) in m_erl:                          # §14: im Mammo-Abschnitt schon eingearbeitet
+        if id(s) in m_erl or id(s) in nur_text_erg:  # §14: im Mammo-Abschnitt / im Nur-Text-Ergebnis schon eingearbeitet
             continue
         if s.nur_ergebnis:
             neu = _ergebnis_nicht_doppelt(neu, s.text)

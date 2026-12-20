@@ -738,7 +738,7 @@ const STT_KLEBEPUNKT = /(?<![\p{L}\p{N}_-])([A-Za-zÄÖÜäöüß]{4,}[A-RT-Za-r
 const STT_PUNKT_ECHT = new RegExp('(?:druck|schmerz|mess|zeit|mittel|schwer|höhe|tief|tiefst|höchst|end|ansatz|trigger|dreh|kontakt|knoten|schnitt|' +
   'scheitel|wende|stand|brenn|haupt|null|stütz|angel|kern|treff|start|ziel|umkehr|sammel|einstich|kipp|grenz|' +
   'rand|bild|licht|farb|siede|gefrier|schmelz|tau|halte|wechsel|stich|tast|referenz|kontroll|lot|eck|fix|' +
-  'doppel|strich|akupunktur|maximal|minimal|gipfel|tender|mcburney|lanz|erb|valleix)punkt$');
+  'doppel|strich|akupunktur|maximal|minimal|gipfel|tender|mcburney|lanz|erb|valleix|insuffizienz|einzel|mündung|bezug|blut|quell|kreuz|knick)punkt$');
 
 function sttKlebepunkt(text: string, nurSatzende = false): string {
   if (!text || !text.includes('punkt')) return text;

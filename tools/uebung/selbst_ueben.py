@@ -421,6 +421,15 @@ def main():
             erg.append({"key": key, "art": art(f), "kuerzel": f["kuerzel"], "ohne_vorlage": True, "fehler": [],
                         "punkte": punkte, "text": ""})
             continue
+        if not re.search(r"^## (?!Befund\s*$|Ergebnis\s*$)", text, re.M) and f["kuerzel"] == "kp" \
+                and (art(f) in ("mammo", "dexa") or re.sub(r"\W+", "", text.replace("## Befund", "")) ==
+                     re.sub(r"\W+", "", " ".join(e["text"] for e in ev))):
+            # kaiscribe-regeln-festschreiben-2012-n1: kp ohne Kompakt-Vorlage (Mammo/DEXA/Phlebo: Kompakt-Vorschlag kommt im
+            # Betrieb aus dem Senf) → Diktat wörtlich als „Nur Text“ (Regel nb-diktat-ohne-vorlage-bleibt) – eigener Weg wie
+            # früher der leere Text, kein Regelverstoß
+            erg.append({"key": key, "art": art(f), "kuerzel": f["kuerzel"], "ohne_vorlage": True, "fehler": [],
+                        "punkte": punkte, "text": text})
+            continue
         if not text.strip() and art(f) in ("mammo", "dexa"):
             erg.append({"key": key, "art": art(f), "kuerzel": f["kuerzel"], "eigener_weg": True, "fehler": [],
                         "punkte": punkte, "text": ""})

@@ -1016,12 +1016,15 @@ def _stt_satzende(nach):
 # (_STT_PUNKT_ECHT: Druck-, Schmerz-, Mess-, Zeit-, Mittel-, Schwer-, Trigger-, Ansatz- …punkt bleiben; kurze Stämme wie
 # End-/Fix-/Fußpunkt ohnehin). → „Gelenkspalt.“; ein klein geschriebenes Wort danach beginnt den Satz groß
 # („Gelenkspalt. Mäßiggradige …“), vor einer Zahl bleibt alles. Sync: befundRegeln.ts STT_KLEBEPUNKT.
+# kaiscribe-regeln-festschreiben-2012-n1 (20.12.2026, Übung kp RH75 Phlebo): „Der distale Insuffizienzpunkt befindet sich …“
+# wurde zu „Insuffizienz. Befindet sich …“ – Fachwörter aus Vorlagen/Phlebo-Bibliothek/Wortlautliste (Insuffizienz-, Einzel-,
+# Mündungspunkt …) gehören in _STT_PUNKT_ECHT; test_punkt_satzende prüft alle „…punkt“-Wörter der Vorlagen und Bibliotheken.
 _STT_KLEBEPUNKT = re.compile(r"(?<![\w-])([A-Za-zÄÖÜäöüß]{4,}[A-RT-Za-rt-zÄÖÜäöüß])punkt(?![\w-])")
 _STT_PUNKT_ECHT = re.compile(
     r"(?:druck|schmerz|mess|zeit|mittel|schwer|höhe|tief|tiefst|höchst|end|ansatz|trigger|dreh|kontakt|knoten|schnitt|"
     r"scheitel|wende|stand|brenn|haupt|null|stütz|angel|kern|treff|start|ziel|umkehr|sammel|einstich|kipp|grenz|"
     r"rand|bild|licht|farb|siede|gefrier|schmelz|tau|halte|wechsel|stich|tast|referenz|kontroll|lot|eck|fix|"
-    r"doppel|strich|akupunktur|maximal|minimal|gipfel|tender|mcburney|lanz|erb|valleix)punkt$")
+    r"doppel|strich|akupunktur|maximal|minimal|gipfel|tender|mcburney|lanz|erb|valleix|insuffizienz|einzel|mündung|bezug|blut|quell|kreuz|knick)punkt$")
 
 
 def _stt_klebepunkt(text, nur_satzende=False):

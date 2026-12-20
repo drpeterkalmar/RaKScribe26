@@ -14615,6 +14615,240 @@
    ],
    "herkunft": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9 (Fall V3, Soll = Ausgabe nach Fix, von Hand geprüft)",
    "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Geringe retikuläre Strukturvermehrung im Mittellappen pleuraseitig (DD Fibrose). Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nGeringe retikuläre Strukturvermehrung im Mittellappen pleuraseitig (DD Fibrose)."
+  },
+  {
+   "id": "RFS-DEXA-BEURTEILUNG",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "1.0.2-1.0",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteopenie der LWS. Beurteilung: Altersentsprechende Knochendichte am Schenkelhals."
+    }
+   ],
+   "regeln": [
+    "nb-diktat-ohne-vorlage-bleibt"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung RH149 DEXA 16.12. – „Beurteilung: …“ ohne Vorlage verschwand ganz (Diktat geht nie verloren); Soll von Hand geprüft",
+   "soll": "## Befund\nOsteopenie der LWS.\n\n## Ergebnis\nAltersentsprechende Knochendichte am Schenkelhals."
+  },
+  {
+   "id": "RFS-LWS-HOEHENMINDERUNG",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Flachbogig rechtskonvexe Skoliose. Degenerative Bandscheibenfachhöhenminderung L3/L4."
+    }
+   ],
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung kp RH54 15.12. – „Degenerative Bandscheibenfachhöhenminderung L3/L4“ fehlte im Ergebnis (keine diktierte Diagnose darf verloren gehen); Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogig rechtskonvexe Skoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Degenerative Bandscheibenfachhöhenminderung L3/L4.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Flachbogig rechtskonvexe Skoliose.\n2. Degenerative Bandscheibenfachhöhenminderung L3/L4."
+  },
+  {
+   "id": "RFS-INSUFFIZIENZPUNKT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "fdbvr",
+     "text": "Farbcodierte Duplexsonographie der Beinvenen",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_beinvenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Komplette Insuffizienz der V. saphena magna, der distale Insuffizienzpunkt befindet sich 18 cm proximal der Innenknöchelspitze Punkt"
+    }
+   ],
+   "regeln": [
+    "punkt-satzende"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung kp RH75 Phlebo 03.12. – „Insuffizienzpunkt“ wurde zu „Insuffizienz. Befindet sich …“ (echtes Fachwort bleibt, gesprochenes „Punkt“ am Ende wird Zeichen); Soll von Hand geprüft",
+   "soll": "## Farbcodierte Duplexsonographie der Beinvenen rechts\n\n## Befund\nDie V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B. Komplette Insuffizienz der V. saphena magna, der distale Insuffizienzpunkt befindet sich 18 cm proximal der Innenknöchelspitze.\n\n## Ergebnis\n1. Komplette Insuffizienz der V. saphena magna.\n2. Der distale Insuffizienzpunkt befindet sich 18 cm proximal der Innenknöchelspitze."
+  },
+  {
+   "id": "RFS-FUSS-FERSENSPORN-PRUEFZEILE",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen. Plantarer Fersensporn von 5 mm."
+    }
+   ],
+   "regeln": [
+    "normalsatz-endgueltig"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung kp RH59 16.12. – Gate meldet „Fußskelett … normal“ neben Fersensporn, der Abgleich (Wortlaut-Tabelle) lässt den Satz: Rest-Widerspruch → Prüfzeile (Georg entscheidet das Paar); Soll von Hand geprüft",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn von 5 mm. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen.\n2. Plantarer Fersensporn von 5 mm.",
+   "soll_hinweise": [
+    "Plantarer Fersensporn von 5 mm"
+   ]
+  },
+  {
+   "id": "RFS-DEXA-BEURTEILUNG-KP",
+   "kuerzel": "kp",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "1.0.2-1.0",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteopenie der LWS. Beurteilung: Altersentsprechende Knochendichte am Schenkelhals."
+    }
+   ],
+   "regeln": [
+    "nb-diktat-ohne-vorlage-bleibt"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung RH149 DEXA 16.12. – „Beurteilung: …“ ohne Vorlage verschwand ganz (Diktat geht nie verloren); Soll von Hand geprüft",
+   "soll": "## Befund\nOsteopenie der LWS.\n\n## Ergebnis\nAltersentsprechende Knochendichte am Schenkelhals."
+  },
+  {
+   "id": "RFS-LWS-HOEHENMINDERUNG-KP",
+   "kuerzel": "kp",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Flachbogig rechtskonvexe Skoliose. Degenerative Bandscheibenfachhöhenminderung L3/L4."
+    }
+   ],
+   "regeln": [
+    "nb-selbst-ueben-1712"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung kp RH54 15.12. – „Degenerative Bandscheibenfachhöhenminderung L3/L4“ fehlte im Ergebnis (keine diktierte Diagnose darf verloren gehen); Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogig rechtskonvexe Skoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Degenerative Bandscheibenfachhöhenminderung L3/L4.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Flachbogig rechtskonvexe Skoliose.\n2. Degenerative Bandscheibenfachhöhenminderung L3/L4."
+  },
+  {
+   "id": "RFS-INSUFFIZIENZPUNKT-KP",
+   "kuerzel": "kp",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "fdbvr",
+     "text": "Farbcodierte Duplexsonographie der Beinvenen",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_beinvenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Komplette Insuffizienz der V. saphena magna, der distale Insuffizienzpunkt befindet sich 18 cm proximal der Innenknöchelspitze Punkt"
+    }
+   ],
+   "regeln": [
+    "punkt-satzende"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung kp RH75 Phlebo 03.12. – „Insuffizienzpunkt“ wurde zu „Insuffizienz. Befindet sich …“ (echtes Fachwort bleibt, gesprochenes „Punkt“ am Ende wird Zeichen); Soll von Hand geprüft",
+   "soll": "## Farbcodierte Duplexsonographie der Beinvenen rechts\n\n## Befund\nDie V. femoralis, die V. poplitea, die V. fibularis sowie tibialis posterior in allen Abschnitten gut komprimierbar ohne Hinweis auf Thrombose. Auch im Bereich der Muskelvenen keine Auffälligkeiten, farbdopplersonographisch o. B. Komplette Insuffizienz der V. saphena magna, der distale Insuffizienzpunkt befindet sich 18 cm proximal der Innenknöchelspitze.\n\n## Ergebnis\n1. Komplette Insuffizienz der V. saphena magna.\n2. Der distale Insuffizienzpunkt befindet sich 18 cm proximal der Innenknöchelspitze."
+  },
+  {
+   "id": "RFS-FUSS-FERSENSPORN-PRUEFZEILE-KP",
+   "kuerzel": "kp",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen. Plantarer Fersensporn von 5 mm."
+    }
+   ],
+   "regeln": [
+    "normalsatz-endgueltig"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung kp RH59 16.12. – Gate meldet „Fußskelett … normal“ neben Fersensporn, der Abgleich (Wortlaut-Tabelle) lässt den Satz: Rest-Widerspruch → Prüfzeile (Georg entscheidet das Paar); Soll von Hand geprüft",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn von 5 mm. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen.\n2. Plantarer Fersensporn von 5 mm.",
+   "soll_hinweise": [
+    "Plantarer Fersensporn von 5 mm"
+   ]
   }
  ]
 }

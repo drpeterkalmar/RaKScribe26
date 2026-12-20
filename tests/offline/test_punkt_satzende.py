@@ -204,5 +204,22 @@ app_tsx = (ROOT / "web_app" / "src" / "App.tsx").read_text(encoding="utf-8")
 check("5b Web: Ergänzung durch sttWoerterAnschluss (beide Wege), Zwischenablage/EOL durch sttWoerterBefund",
       app_tsx.count("sttWoerterAnschluss(") >= 2 and "sttWoerterBefund(ergebnisLueckenlos(" in app_tsx)
 
+# 6) kaiscribe-regeln-festschreiben-2012-n1 (Übung kp RH75 Phlebo 20.12.2026): echte Fachwörter auf „…punkt“ bleiben
+#    („Insuffizienzpunkt“ wurde zu „Insuffizienz.“). Quelle: alle Wörter der Vorlagen, Bausteine, Satz-/Phlebo-Bibliothek
+#    + Wortlautliste (häufigste Komposita aus 35.213 Befunden).
+import befund_regeln as _br  # noqa: E402
+_quellen = "".join((ROOT / d).read_text(encoding="utf-8") for d in ("templates.json", "ordi_bausteine.json",
+                   "satz_bibliothek.json", "source_code/phlebo.py", "georg_wortlaute.json") if (ROOT / d).exists())
+_echt = set(re.findall(r"(?<![\w-])[A-Za-zÄÖÜäöüß]{4,}punkt(?![\w-])", _quellen)) | {
+    "Insuffizienzpunkt", "Anhaltspunkt", "Schmerzpunkt", "Zeitpunkt", "Kniegelenksmittelpunkt", "Scheitelpunkt",
+    "Durchtrittspunkt", "Hauptschmerzpunkt", "Untersuchungszeitpunkt", "Eintrittspunkt", "Ansatzpunkt", "Mittelpunkt",
+    "Messpunkt", "Ausgangspunkt", "Einzelpunkt", "Druckpunkt", "Triggerpunkt", "Mündungspunkt"}
+_kaputt = [w for w in sorted(_echt) if _br.stt_woerter(f"Der distale {w} befindet sich proximal.") !=
+           f"Der distale {w} befindet sich proximal."]
+check(f"6 echte „…punkt“-Fachwörter ({len(_echt)}) bleiben ganz (Insuffizienzpunkt RH75)", not _kaputt, _kaputt)
+check("6 angeklebtes „Gelenkspaltpunkt mäßiggradige …“ wird weiter getrennt",
+      _br.stt_woerter("Durchbauter Gelenkspaltpunkt mäßiggradige Osteophyten.") ==
+      "Durchbauter Gelenkspalt. Mäßiggradige Osteophyten.")
+
 print("FAILS:", fails)
 sys.exit(1 if fails else 0)

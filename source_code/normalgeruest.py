@@ -1413,7 +1413,10 @@ _RELEVANT_ZUSATZ = re.compile(
     r"hepatitis|konkrement|kongrement|lithiasis|"   # n6 (Gutachter g1 RH7)
     r"listhes|nearthros|baastrup|"                   # kaiscribe-uebung-korrekturen-1912-n1 (kp RH91, Georg RH8): Ante-/
     #                                                  Retrolisthese, Nearthrosis interspinosa = Diagnose (Ergebnis)
-    r"ulna[\s-]*(?:minus|plus)",                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
+    r"ulna[\s-]*(?:minus|plus)|"                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
+    r"höhenminder|höhengemindert",                   # kaiscribe-regeln-festschreiben-2012-n1 (Übung kp RH54 15.12.: „Degenerative
+    #                                                  Bandscheibenfachhöhenminderung L3/L4“ fehlte im Ergebnis – Georg „keine
+    #                                                  diktierte Diagnose darf verloren gehen“)
     re.I)
 _RELEVANT_NEG = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,30}$", re.I)
 
@@ -3651,16 +3654,25 @@ def _normalsatz_abgleich(text, geschuetzt):
                         leer.append(zi)
         for zi in sorted(set(leer), reverse=True):
             del t["zeilen"][zi]
+    neu_text = text
+    if geaendert:
+        neu_text = "\n".join("\n".join(t["zeilen"]) for t in teile)
+        neu_text = neu_text + "\n" if text.endswith("\n") and not neu_text.endswith("\n") else neu_text
+    if not pruef:
+        # kaiscribe-regeln-festschreiben-2012-n1 (Übung kp RH59 16.12.: „Das Fußskelett ist nach Form … normal“ neben
+        # „Plantarer Fersensporn“): meldet das harte Gate (voller Katalog) nach dem Abgleich noch einen Widerspruch, den die
+        # Wortlaut-Tabelle stehen lässt, kommt wenigstens die Prüfzeile (Regel: Rest-Widerspruch → genau eine Prüfzeile)
+        try:
+            pruef = normalsatz_widersprueche(neu_text)[:1]
+        except Exception:  # noqa: BLE001 — die Prüfzeile darf den Befund nie kosten
+            pruef = []
     hinweise = []
     if pruef:
         x, b = pruef[0]
         x = x if len(x) <= 70 else x[:67].rstrip() + "…"
         b = b if len(b) <= 50 else b[:47].rstrip() + "…"
         hinweise = [f"Normalsatz „{x}“ neben „{b}“ – bitte prüfen"]
-    if not geaendert:
-        return text, hinweise
-    neu_text = "\n".join("\n".join(t["zeilen"]) for t in teile)
-    return (neu_text + "\n" if text.endswith("\n") and not neu_text.endswith("\n") else neu_text), hinweise
+    return neu_text, hinweise
 
 
 def normalsatz_widersprueche(text):
