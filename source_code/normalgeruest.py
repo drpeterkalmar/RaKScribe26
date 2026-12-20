@@ -1476,7 +1476,12 @@ _NB_ZUSATZ = re.compile(r"ossifizierend|ossifying|\bNOF\b|fibrom|lipom|osteom|ch
                         # n8 (Gutachter g3 RH22 kp): Weichteil-Diagnosen
                         r"hämatom|haematom|serom|abszess|einblutung|"
                         # kaiscribe-normalsatz-endgueltig-n1 (RH12 20.12.: Pneumothorax fehlte im Ergebnis)
-                        r"pneumothora|seropneumothora|hämatothora|haematothora", re.I)
+                        r"pneumothora|seropneumothora|hämatothora|haematothora|"
+                        # kaiscribe-uebung-korrekturen-20261220-rh9 (Nachtrag 3b/11, RH12/RH20/RH17): Thorax-/Mamma-
+                        # Diagnosen fehlten im Ergebnis („keine diktierte Diagnose verloren“)
+                        r"kardiomegal|herzverbreiter|atelektas|rundherd|zeichnungsvermehr|strukturvermehr|"
+                        r"verbreiterung|fibroadenom|läsion|infiltrat|erguss|ergüsse|verschattung|verdichtung|"
+                        r"lymphadenopath|karzinomatose|phrenikusparese|parese", re.I)
 
 
 def _nb_zusatz(satz):
@@ -1911,7 +1916,8 @@ def _vor_weichteil_einfuegen(zeile, satz):
     """Regel 6 (Weichteil-Satz ans Textende): steht am Ende der Zeile ein Weichteil-Normalsatz, kommt der neue Satz davor."""
     lage = br.saetze_mit_lage(zeile, ordinal=True)
     if lage and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]) and re.search(r"weichteil", satz, re.I) \
-            and ergebnisrelevant_nb_schwach(satz):
+            and ergebnisrelevant_nb_schwach(satz) \
+            and not re.search(r"hilus|hili\b|lappen|lunge|mediastin", satz, re.I):   # rh9 RH10: „Weichteilverdichtung am Hilus“
         # pathologischer Weichteil-Befund („Weichteilschwellung“) ersetzt den Weichteil-Normalsatz (kein Widerspruch)
         a, e = lage[-1]
         return (zeile[:a].rstrip() + " " + satz + " " + zeile[e:].strip()).strip()
@@ -3716,6 +3722,225 @@ def normalsatz_widersprueche(text):
     return out
 
 
+# ── kaiscribe-uebung-korrekturen-20261220-rh9 (Georg Riegler 20.12.2026, Übung RH9/RH10/RH12/RH17, rg + kp) ────────────
+# Brief RH9 „Emphysem“: „<Grad> Emphysem/Emphysemaspekt“ im Thorax-Röntgen → Befund nach Georgs Muster „<Grad>
+# Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz.“ –
+# „erweiterter Retrosternalraum“ NUR mit Seitaufnahme (Titel „in 2 Ebenen“/„seitlich“, Peters Regel „Emphysem nur mit
+# Seitbild“), sonst „… mit abgeflachtem Zwerchfell sowie vermehrter Lungentransparenz.“; Ergebnis „<Grad> Lungenemphysem.“
+# bzw. „<Grad> Emphysemaspekt.“ wie diktiert. Der Zwerchfell-Normalsatz fällt weg (abgeflacht), der Lungen-Normalsatz
+# wird zum Rest-Satz (_thorax_lunge_ordnen).
+_THORAX_TITEL = re.compile(r"^(?:röntgen\s+(?:des\s+)?)?thorax\b|lungen?\b", re.I)
+_THORAX_NICHT = re.compile(r"hemithorax|rippe|\bct\b|\bmr\b|sonogra", re.I)
+_SEITBILD = re.compile(r"\b(?:2|zwei)\s+ebenen\b|seitlich|seitaufnahme|seitbild|p\.?\s?a\.?\s*(?:/|und)\s*seitl", re.I)
+_EMPH_GRAD = {"gering": "Gering", "geringe": "Gering", "geringgradig": "Geringgradig", "leicht": "Leicht",
+              "leichtgradig": "Leichtgradig", "beginnend": "Beginnend", "diskret": "Diskret", "mäßig": "Mäßig",
+              "mäßiggradig": "Mäßiggradig", "mittelgradig": "Mittelgradig", "deutlich": "Deutlich", "ausgeprägt": "Ausgeprägt",
+              "hochgradig": "Hochgradig", "stark": "Stark", "massiv": "Massiv"}
+_EMPHYSEM = re.compile(r"^(?:(?P<grad>[a-zäöüß]+?)(?:e[nrs]?|er|es)?\s+)?(?:lungen)?emphysem(?:[\s-]*aspekt)?\.?$", re.I)
+
+
+def ist_thorax(titel):
+    return bool(_THORAX_TITEL.search(titel or "")) and not _THORAX_NICHT.search(titel or "")
+
+
+def emphysem_wortlaut(satz, titel):
+    """→ (Befund-Satz, Ergebnis-Satz) oder None."""
+    if not ist_thorax(titel):
+        return None
+    s = " ".join((satz or "").split()).strip()
+    m = _EMPHYSEM.match(s)
+    if not m:
+        return None
+    g = (m.group("grad") or "").lower()
+    if g and g not in _EMPH_GRAD:
+        g2 = re.sub(r"(?:e[nrs]?|er|es)$", "", g)
+        if g2 not in _EMPH_GRAD:
+            return None
+        g = g2
+    grad = _EMPH_GRAD.get(g, "")
+    aspekt = bool(re.search(r"aspekt", s, re.I))
+    retro = " und erweitertem Retrosternalraum" if _SEITBILD.search(titel or "") else ""
+    bef = (f"{grad}er Emphysemaspekt" if grad else "Emphysemaspekt") + f" mit abgeflachtem Zwerchfell{retro} sowie " \
+        "vermehrter Lungentransparenz."
+    if aspekt:
+        erg = f"{grad}er Emphysemaspekt." if grad else "Emphysemaspekt."
+    else:
+        erg = f"{grad}es Lungenemphysem." if grad else "Lungenemphysem."
+    return bef, erg
+
+
+# Nachtrag 1.3 (RH10) „Befund vs. Ergebnis“: ein beschreibender Satz mit Bewertung („… im Sinne eines Infiltrats“,
+# „… kompatibel mit einer Karzinomatose“, „… hochverdächtig auf …“, „… als hoch suspekt zu werten“) → Befund = nur die
+# Beschreibung, Ergebnis = Kurzform der Beschreibung + Bewertung (RH9-Muster, von Georg gelobt). Kurzform: ohne Klammer-
+# Zusatz, ohne „pleuraseitig/pleuranah“, „retikuläre Strukturvermehrung“ → „interstitielle Zeichnungsvermehrung“ (Georgs
+# Beispiel 20.12.); nie verschärft, nie der ganze Befundsatz. „vereinbar mit“ bleibt wie diktiert (Regel 3q).
+_BEWERTUNG = re.compile(r",?\s+(?=(?:im\s+sinne\s+(?:einer?|eines|von)|kompatibel\s+mit|(?:hoch)?verdächtig\s+auf|"
+                        r"hochverdächtig\s+auf|suspekt\s+auf|als\s+(?:[\wäöüß]+\s+){0,2}(?:suspekt|verdächtig)\w*\s+zu\s+werten|"
+                        r"am\s+ehesten\s+(?:im\s+sinne|passend|bei|einer?|eines)|passend\s+zu)\b)", re.I)
+_BEW_NICHT_TITEL = re.compile(r"mamm|brust|nerv|dexa|osteodensit", re.I)
+_LAPPEN_AM = re.compile(r"\bam\s+((?:rechten\s+|linken\s+)?(?:ober|mittel|unter)lappen)\b", re.I)
+
+
+def ergebnis_kurzform(b):
+    k = re.sub(r"\s*\([^)]*\)", "", b)
+    k = re.sub(r",?\s+(?:pleuraseitig|pleuranah|pleuraständig)(?![\wäöüß])", "", k, flags=re.I)
+    k = re.sub(r"retikuläre[nrs]?\s+strukturvermehrung(?:en)?", "interstitielle Zeichnungsvermehrung", k, flags=re.I)
+    return " ".join(k.split()).strip(" ,")
+
+
+def befund_bewertung(satz, titel):
+    """→ (Befund-Satz, Ergebnis-Satz) oder None."""
+    if _BEW_NICHT_TITEL.search(titel or ""):
+        return None
+    s = " ".join((satz or "").split()).strip()
+    s = _LAPPEN_AM.sub(lambda m: "im " + m.group(1), s)
+    m = _BEWERTUNG.search(s)
+    if not m or m.start() < 12:
+        return None
+    b = s[:m.start()].strip(" ,;")
+    w = s[m.end():].strip()
+    if len(b.split()) < 2 or re.match(r"(?:kein\w*|ohne|nicht)\b", b, re.I) or not re.search(r"[A-Za-zÄÖÜäöüß]{3}", w):
+        return None
+    sep = s[m.start():m.end()]
+    bef = b[0].upper() + b[1:] + "."
+    kurz = ergebnis_kurzform(b)
+    erg = kurz[0].upper() + kurz[1:] + ("," if "," in sep else "") + " " + w
+    erg = erg if erg.endswith((".", "!", "?")) else erg + "."
+    return bef, erg
+
+
+# Nachtrag 2 + 3 + 4 (Georg 20.12.2026, RH12, „Regel passt“) STEHENDE REGEL „Teilregion ansagen“: ein Satz, der NUR aus
+# einem Teilregion-/Organ-/Untersuchungswort besteht („Knöcherner Hemithorax.“, „Lunge.“, „Leber.“, „Niere rechts.“) oder
+# den Satz damit + Komma/Doppelpunkt einleitet („Knöcherner Hemithorax, Rippenfraktur …“), ist eine ANSAGE: setzt den
+# Abschnitt für die folgenden Sätze und steht NIE in Befund oder Ergebnis.
+_ANSAGE_WORT = re.compile(
+    r"^(?:(?:der|die|das)\s+)?(?:knöcherne[rns]?\s+hemithorax|hemithorax|rippen|lunge[n]?|lungenfelder|herz|hili|hilus|pleura|"
+    r"mediastinum|zwerchfell|weichteile|weichteil|skelett|knochen|leber|gallenblase|gallenwege|milz|pankreas|pancreas|"
+    r"niere[n]?|harnblase|aorta|prostata|uterus|ovarien|schilddrüse|lymphknoten|mittelhand|handwurzel|finger|daumen|"
+    r"patella|kniescheibe|mittelfuß|vorfuß|rückfuß|fußwurzel|zehen|sprunggelenk|ellbogen|schulter|hüfte|becken|"
+    r"halswirbelsäule|brustwirbelsäule|lendenwirbelsäule|hws|bws|lws|thorax|abdomen)"
+    r"(?:\s+(?:rechts|links|beidseits|bds\.?))?$", re.I)
+
+
+def _ansage_ort(wort, teile, aktuell):
+    w = wort.lower()
+    stamm = re.sub(r"(?:er|e|n|s)$", "", re.sub(r"\s+(?:rechts|links|beidseits|bds\.?)$", "", w).split()[-1])[:7]
+    if len(stamm) < 3:
+        return None
+    # 1. Titel einer Untersuchung (Kombi: „Knöcherner Hemithorax“ → Abschnitt „Knöcherner Hemithorax rechts“)
+    k = [j for j, t in enumerate(teile) if re.search(rf"\b{re.escape(stamm)}", t["titel"].lower())
+         and not (stamm.startswith("thorax") and _THORAX_NICHT.search(t["titel"]))]
+    if len(k) == 1:
+        return k[0]
+    # 2. Organ in genau einem Abschnitt (Normalsätze), sonst der aktuelle
+    k = [j for j, t in enumerate(teile) if re.search(rf"\b{re.escape(stamm)}", " ".join(t["zeilen"][1:]).lower())]
+    if aktuell in k:
+        return aktuell
+    return k[0] if len(k) == 1 else aktuell
+
+
+def ansage(satz, teile, aktuell):
+    """→ (Abschnitt-Index oder None, Rest-Satz ohne Ansage) oder None (keine Ansage)."""
+    s = " ".join((satz or "").split()).strip()
+    roh = s.rstrip(".!? ")
+    if _ANSAGE_WORT.match(roh):
+        return _ansage_ort(roh, teile, aktuell), ""
+    m = re.match(r"^([^,:;]{3,40}?)\s*[,:;]\s*(\S.*)$", s)
+    if not m or not _ANSAGE_WORT.match(m.group(1).strip()):
+        return None
+    rest = m.group(2).strip()
+    erstes = rest.split()[0].strip(",.;:").lower() if rest.split() else ""
+    if _ANSAGE_WORT.match(erstes) or erstes in ("und", "sowie", "oder") or \
+            any(_ANSAGE_WORT.match(x.strip(",.;:")) for x in rest.split()[:3]):
+        return None                    # Aufzählung „Leber, Gallenblase und Milz unauffällig“ – keine Ansage
+    return _ansage_ort(m.group(1).strip(), teile, aktuell), rest[0].upper() + rest[1:]
+
+
+# Nachtrag 3b (RH12 Kombi Thorax + knöcherner Hemithorax): Lunge/Pleura/Herz/Mediastinum-Befunde gehören in den
+# Thorax-Abschnitt, Rippen-/Knochenbefunde in den Hemithorax – beide Titel tragen die Region „thorax“, deshalb blieb der
+# Satz im zuletzt genannten Abschnitt (Pneumothorax im Hemithorax, nicht im Ergebnis).
+_TX_LUNGE = re.compile(r"pneumothorax|lunge|lappen|lingula|infiltrat|rundherd|stauung|emphysem|atelektas|kerley|"
+                       r"mediastin|kardio|herz|hilus|hili\b|zwerchfell|retikul|interstiti|strukturvermehr|"
+                       r"zeichnungsvermehr|pleuraerguss|verschattung|verdichtung|granulom|sinus", re.I)
+_TX_KNOCHEN = re.compile(r"rippe|fraktur|kortikal|knöchern|kallus|frakt|fissur|osteolys|sternum|klavikul|clavicul|skapul", re.I)
+
+
+def _thorax_kombi_ziel(s, teile, i):
+    if len(teile) < 2:
+        return i
+    tx = [j for j, t in enumerate(teile) if ist_thorax(t["titel"])]
+    kn = [j for j, t in enumerate(teile) if re.search(r"hemithorax|rippe", t["titel"], re.I)]
+    if len(tx) != 1 or len(kn) != 1:
+        return i
+    if _TX_KNOCHEN.search(s):
+        return kn[0]
+    if _TX_LUNGE.search(s):
+        return tx[0]
+    return i
+
+
+# Nachtrag 1.1 + 2.1 (RH10/RH12): diktierter Lungenbefund steht im Lungen-Absatz VOR dem Rest-Normalsatz „Die übrigen
+# Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit.“ (nicht doppelt, nicht am Ende des Befunds).
+# Nur diffuse Veränderung (Emphysem/Stauung/Fibrose ohne Herd) → kein Rest-Satz (n8 g4); Emphysem + Herd → Rest-Satz ohne
+# „Helligkeit“ (sonst Widerspruch zur vermehrten Transparenz); Stauung → ohne Rest-Satz (Gefäßzeichnung).
+_LUNGE_NORMAL = re.compile(r"Die\s+(?:übrigen\s+)?Lungenfelder\s+und\s+Gefäßzeichnung\s+von\s+unauffälliger\s+Struktur"
+                           r"(?:\s+und\s+Helligkeit)?\.")
+_LUNGE_BEFUND = re.compile(r"lunge|lappen|lingula|infiltrat|rundherd|herd\b|stauung|emphysem|atelektas|kerley|hilus|hili\b|"
+                           r"retikul|interstiti|strukturvermehr|zeichnungsvermehr|verschattung|verdichtung|granulom|"
+                           r"pneumothorax|fibros|narbe|überbläh|transparenz", re.I)
+_LUNGE_DIFFUS = re.compile(r"emphysem|stauung|fibros|lungengerüst|überbläh", re.I)
+_ZWERCHFELL_NORMAL = re.compile(r"Das\s+Zwerchfell\s+in\s+normaler\s+Lage\s+und\s+scharf\s+begrenzt\.\s*")
+_SINUS_NORMAL = re.compile(r"Die\s+Sinus\s+beidseits\s+frei\.")
+
+
+def _thorax_lunge_ordnen(teile, diktiert):
+    dk = [d for d in diktiert if d]
+    for t in teile:
+        if not ist_thorax(t["titel"]):
+            continue
+        bef, _erg = _rest_abschnitt(t)
+        if not bef:
+            continue
+        befunde = []
+        for d in dk:
+            if _LUNGE_BEFUND.search(d) and not re.match(r"(?:kein\w*|ohne|nicht)\b", d, re.I) \
+                    and any(d in t["zeilen"][zi] for zi in bef) and d not in befunde:
+                befunde.append(d)
+        if not befunde:
+            continue
+        zi0 = next((zi for zi in bef if _LUNGE_NORMAL.search(t["zeilen"][zi])), None)
+        for zi in bef:                                  # Befundsätze an der alten Stelle heraus
+            z = t["zeilen"][zi]
+            for d in befunde:
+                z = z.replace(d, "", 1)
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z).strip()
+        emph = any(re.search(r"emphysem", d, re.I) for d in befunde)
+        diffus_nur = all(_LUNGE_DIFFUS.search(d) for d in befunde)
+        stau = any(re.search(r"stauung", d, re.I) for d in befunde)
+        if diffus_nur or stau:
+            rest = ""
+        elif emph:
+            rest = "Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur."
+        else:
+            rest = "Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit."
+        block = " ".join(befunde + ([rest] if rest else []))
+        if zi0 is not None:
+            z = t["zeilen"][zi0]
+            m = _LUNGE_NORMAL.search(z)
+            t["zeilen"][zi0] = re.sub(r"[ \t]{2,}", " ", z[:m.start()] + block + z[m.end():]).strip()
+        else:                                           # Lungen-Normalsatz schon weg → hinter „Die Sinus beidseits frei.“
+            zs = next((zi for zi in bef if _SINUS_NORMAL.search(t["zeilen"][zi])), None)
+            if zs is not None:
+                z = t["zeilen"][zs]
+                m = _SINUS_NORMAL.search(z)
+                t["zeilen"][zs] = (z[:m.end()] + " " + block + " " + z[m.end():].strip()).strip()
+            else:
+                t["zeilen"][bef[0]] = (block + " " + t["zeilen"][bef[0]]).strip()
+        if emph:                                        # abgeflachtes Zwerchfell ↔ „Zwerchfell in normaler Lage“
+            for zi in bef:
+                t["zeilen"][zi] = _ZWERCHFELL_NORMAL.sub("", t["zeilen"][zi]).strip()
+
+
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False,
                normalsatz=False):
     """Live-Stand rechts (ohne Modell): Gerüst intern + bisher Diktiertes. Befehle wirken sofort („nicht durchgeführt“ →
@@ -3763,9 +3988,22 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     nb_saetze = _nb_saetze(b.text, alle_punkte)
     if alle_punkte and _NB_WEITER and _NB_ZUORDNEN:
         nb_saetze = _lk_zwei_regionen(nb_saetze, teile)
+    alias = {}                                  # rh9 Ansage: Rest-Satz → diktierter Satz (für „umgeschrieben“)
     for s in nb_saetze:
         if not s:
             continue
+        if alle_punkte and _NB_WEITER and teile:
+            # kaiscribe-uebung-korrekturen-20261220-rh9 Nachtrag 2/3c/4 (RH12): Teilregion/Untersuchung ansagen
+            an_ = ansage(s, teile, aktuell)
+            if an_ is not None:
+                if an_[0] is not None:
+                    aktuell, weiter = an_[0], None
+                    benutzt.add(an_[0])
+                if not an_[1]:
+                    continue
+                umgeschrieben[s] = an_[1]
+                alias[an_[1]] = alias.get(s, s)
+                s = an_[1]
         lk_rest = lk_kurzform(s) if alle_punkte and _NB_WEITER else None
         if lk_rest is not None:                 # kaiscribe-rh76-n2 Nachtrag 5.3: Kurzform → Lymphknoten-Titel + Gerüst
             k_ = [j for j, tt in enumerate(teile) if tt.get("lk_kurz") or _WEICHTEIL_SONO_TITEL.match(tt["titel"])]
@@ -3803,6 +4041,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and _NB_WEITER and not benutzt and re.search(r"beidseit", s, re.I) and _nb_nur_titel(s):
             _nb_titel_beidseits(teile, s)
         i, hat_kopf = _ziel_abschnitt(s, teile, aktuell, genau=alle_punkte)
+        if alle_punkte and _NB_WEITER:          # rh9 Nachtrag 3b: Kombi Thorax + knöcherner Hemithorax
+            i = _thorax_kombi_ziel(s, teile, i)
         zurueck = _KEIN                         # n7: Inhalts-Sprung gilt nur für diesen Satz (aktuell bleibt)
         nf_punkt = False
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER:
@@ -3942,6 +4182,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 umgeschrieben[s] = rumpf
                 if h_ and h_ not in hinweise:
                     hinweise.append(h_)
+        if alle_punkte and _NB_WEITER and not erg_wl:   # rh9: Emphysem-Wortlaut / Beschreibung + Bewertung trennen
+            ew = emphysem_wortlaut(rumpf, teile[i]["titel"]) or befund_bewertung(rumpf, teile[i]["titel"])
+            if ew:
+                rumpf, erg_wl = ew
+                umgeschrieben[s] = rumpf
         leber_echo = False
         if alle_punkte and _NB_WEITER and not erg_wl:   # kaiscribe-rh76-n2: Steatosis hepatis → Wortlaut-Beschreibung
             sw = steatose_wortlaut(rumpf, teile[i]["titel"])
@@ -4145,6 +4390,10 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     if alle_punkte and _NB_ORGAN and _NB_WEITER:
         _nb_folge_weg(teile, diktiert_saetze)
         _ganzbein_arthrose(teile, diktiert_saetze)
+        _thorax_lunge_ordnen(teile, diktiert_saetze)       # kaiscribe-uebung-korrekturen-20261220-rh9
+    for k_, v_ in list(alias.items()):          # rh9: Ansage-Rest → ursprünglicher diktierter Satz
+        if k_ in umgeschrieben:
+            umgeschrieben[v_] = umgeschrieben.pop(k_)
     for t in teile:
         if t.get("armvenen"):
             bef, _erg = _rest_abschnitt(t)

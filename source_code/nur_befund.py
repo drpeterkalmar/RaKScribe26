@@ -124,12 +124,107 @@ def _senf_am_ende(s):
     return [s]
 
 
+# ── kaiscribe-uebung-korrekturen-20261220-rh9 (Georg 20.12.2026, Übung RH10/RH16/RH17) ──────────────────────────────
+# Nachtrag 1.2 (RH10): Sprachbefehle „Klammer auf“ / „Klammer zu“ (auch „in Klammer …“) → „(“ / „)“, nie als Wort im Text.
+# Fehlt „Klammer zu“, schließt die Klammer am Satzende. STT hört „Klammer zu“ nach einem offenen „Klammer auf“ auch als
+# „kann man zu“ (RH10) – nur DANN gilt es als „Klammer zu“.
+_KLAMMER_AUF = re.compile(r"[\s,;]*(?<![\wäöüß])(?:klammer\s+auf|in\s+klammer(?:n)?)(?![\wäöüß])[\s,;:]*", re.I)
+_KLAMMER_ZU = re.compile(r"[\s,;]*(?<![\wäöüß])(?:klammer\s+zu|kann\s+man\s+zu|klammer\s+schließen|klammer\s+schliessen)"
+                         r"(?![\wäöüß])[\s,;]*", re.I)
+_KLAMMER_ENDE = re.compile(r"[.!?](?=\s|$)")
+
+
+def klammer_befehle(t):
+    """„… Hilus, Klammer auf, sogenanntes Golden S, kann man zu hochverdächtig …“ → „… Hilus (sogenanntes Golden S),
+    hochverdächtig …“."""
+    if not t or not re.search(r"klammer", t, re.I):
+        return t
+    out, pos = [], 0
+    while True:
+        m = _KLAMMER_AUF.search(t, pos)
+        if not m:
+            out.append(t[pos:])
+            break
+        out.append(t[pos:m.start()])
+        z = _KLAMMER_ZU.search(t, m.end())
+        e = _KLAMMER_ENDE.search(t, m.end())
+        if z and (not e or z.start() <= e.start()):
+            innen, pos = t[m.end():z.start()], z.end()
+            rest = t[pos:]
+            nach = "" if (not rest or rest[:1] in ".!?;:,") else (", " if rest[:1].islower() else " ")
+        else:
+            ende = e.start() if e else len(t)
+            innen, pos, nach = t[m.end():ende], ende, ""
+        innen = innen.strip(" ,;")
+        out.append((" (" + innen + ")" + nach) if innen else (" " if nach else ""))
+    return re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"[ \t]{2,}", " ", "".join(out))).strip()
+
+
+# Nachtrag 8.2 (RH17) + Nachtrag 7.2 (RH16): STT-Schreibweisen im Nur-Befund-Weg (die Fehlhör-Liste greift hier nicht)
+_STT_NB = [
+    (re.compile(r"(?<![\wäöüß])echo\s*-?\s*(arm|reich|frei|gleich|dicht|arm|normal)(e[nrms]?|er|es|en|em)?(?![\wäöüß])", re.I),
+     lambda m: "echo" + m.group(1).lower() + (m.group(2) or "").lower()),
+    (re.compile(r"(?<![\wäöüß])echo(arm|reich|frei|gleich|dicht)\s+(e[nrms]?)(?![\wäöüß])", re.I),
+     lambda m: "echo" + m.group(1).lower() + m.group(2).lower()),
+    (re.compile(r"(?<![\wäöüß])vaskulär\s+ist\s+(?:das|ein|die)\s+zeichen(?![\wäöüß])", re.I), lambda m: "Vaskularisationszeichen"),
+    (re.compile(r"\s+sono(?:graphie|grafie)?\s+(?=(?:bi-?rads|birads|pirads)\b)", re.I), lambda m: ". "),
+    # Brief RH9/Nachtrag 2 (RH12): „Emphysem-Aspekt, geringgradige …“ – Emphysem ist ein eigener Satz/Punkt
+    (re.compile(r"(?<![\wäöüß])((?:[a-zäöüß]+\s+)?emphysem(?:[\s-]*aspekt)?)\s*,\s+(?=[a-zäöüß])", re.I),
+     lambda m: m.group(1) + ". "),
+    (re.compile(r"(?<![\wäöüß])fibro\s*-?\s*(?:s?dose|stose|sostose|ostose|sedose|se\s+dose)(n?)(?![\wäöüß])", re.I),
+     lambda m: "Fibroostose" + (m.group(1) or "")),
+]
+
+
+def stt_nb(t):
+    for rx, f in _STT_NB:
+        t = rx.sub(f, t)
+    return t
+
+
+# Nachtrag 10/11 (RH20): ein Diktat ganz ohne Satzzeichen („Zwerchfellhochstand rechts … Phrenikusparese mäßiggradig
+# degenerative Veränderungen … Randzackenbildungen Kardiomegalie … keine Stauungszeichen“) war EIN Satz → ein Ergebnis-
+# Punkt ohne Nummer. Lange Sätze ohne Satzzeichen werden an klaren Grenzen geteilt: Hauptwort → Grad-Wort / „kein…“ /
+# Diagnose-Hauptwort (…ose, …itis, …megalie, …hochstand …).
+_LAUF_GRAD = re.compile(r"^(?:gering|geringgradig|geringe[rsn]?|leicht\w*|mäßig\w*|maessig\w*|mittelgradig\w*|deutlich\w*|"
+                        r"ausgeprägt\w*|hochgradig\w*|diskret\w*|minimal\w*|kein|keine|keinen|keiner|keines|einzelne|multiple|mehrere|vereinzelte)$", re.I)
+_LAUF_DIAG = re.compile(r"^[A-ZÄÖÜ][a-zäöüß-]+(?:ose|osen|itis|megalie|hochstand|fraktur|frakturen|erguss|ergüsse|ektasie|"
+                        r"sklerose|stenose|parese|atelektase|infiltrat|emphysem|lipomatose|zyste|zysten|steatosis|"
+                        r"arthrose|arthrosen|spondylose|elongation|kinking|aneurysma)$")
+_LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "status", "dd", "bi-rads", "birads", "acr"}
+
+
+def _lauf_teilen(s):
+    ohne_abk = re.sub(r"(?<![\wäöüß])(?:ca|bzw|re|li|bds|max|z\.\s?B|z\.\s?n|v\.\s?a|o\.\s?B|Pat|Dr|Abb|vs|ggf|evtl)\.", "", s, flags=re.I)
+    if re.search(r"[.,;:!?]\s", ohne_abk.rstrip(".!? ")) or len(s.split()) < 14:
+        return [s]
+    w = s.rstrip(".!? ").split()
+    teile, akt = [], [w[0]]
+    for i in range(1, len(w)):
+        vor, x = w[i - 1], w[i]
+        grenze = (vor[:1].isupper() and vor.lower() not in _LAUF_NICHT and not vor[-1:].isdigit()
+                  and len(akt) >= 3 and (_LAUF_GRAD.match(x) or _LAUF_DIAG.match(x)))
+        if grenze:
+            teile.append(akt)
+            akt = []
+        akt.append(x)
+    teile.append(akt)
+    if len(teile) < 2:
+        return [s]
+    out = []
+    for t in teile:
+        x = " ".join(t)
+        out.append(x[0].upper() + x[1:] + ".")
+    return out
+
+
 def saetze(text):
     """Diktat-Abschnitt → Sätze (STT-Wörter „Punkt“/„Doppelpunkt“/„Komma“ als Zeichen; Befehle beginnen nach einer
     Abkürzung wie „li.“ trotzdem einen eigenen Satz)."""
     # kaiscribe-t1-punkt-n1: Transcribe 1 VERBATIM schreibt auch „Skoliose Punkt.“ – das ließ _PUNKT_WORT stehen
     t = br.stt_woerter(" ".join((text or "").split()))
     t = _DOPPELPUNKT.sub(":", _PUNKT_WORT.sub(".", _KOMMA_WORT.sub(",", t)))
+    t = klammer_befehle(stt_nb(t))                  # kaiscribe-uebung-korrekturen-20261220-rh9
     t = _ZEILE_WORT.sub(lambda m: ". " if m.end() < len(t) else ".", t).replace(".. ", ". ")
     t = _nr_fugen(t)                    # kaiscribe-senf-korrigieren-pruefzeile-n1: „Senf.2“, „korrigiere.3“, „Senf Punkt 2“
     out = []
@@ -140,9 +235,10 @@ def saetze(text):
                 # kaiscribe-ergebnis-aufzaehlung-n1: nach gesprochenem „Punkt“/„neue Zeile“ beginnt der Satz groß
                 # („… Patella. etwas aufgeklappter …“ stand sonst klein im Befund)
                 s = s[0].upper() + s[1:] if s[0].islower() else s
-                for s in _eigener_punkt(s):     # kaiscribe-rh76-n1: Ulna-Variante eigener Satz
-                    for s in _befehle_trennen(s):   # „korrigiere 2 … korrigiere 3 …“ → je Befehl ein Satz
-                        out.extend(_senf_am_ende(s))
+                for s0 in _eigener_punkt(s):    # kaiscribe-rh76-n1: Ulna-Variante eigener Satz
+                    for s1 in _befehle_trennen(s0):   # „korrigiere 2 … korrigiere 3 …“ → je Befehl ein Satz
+                        for s in (_lauf_teilen(s1) if befehl(s1) is None else [s1]):   # RH20: Diktat ohne Satzzeichen
+                            out.extend(_senf_am_ende(s))
     return out
 
 
@@ -2023,7 +2119,9 @@ def _rot_einsetzen(intern, zeilen):
 
 # ── §14 Mammo / Mamma-Sono im Nur-Befund-Gerüst (kaiscribe-besprochenes-bauen-n2, Georg 17.12.2026 Bau-Go) ──
 _MAMMO_STARK = re.compile(r"mamma|mammo|brust|bi-?rads|\bacr\b|mamille", re.I)
-_MAMMO_SATZ = re.compile(r"mamma|mammo|brust|bi-?rads|\bacr\b|axill|mamille|sonogra|zyste|mikrokalk|drüsen", re.I)
+_MAMMO_SATZ = re.compile(r"mamma|mammo|brust|bi-?rads|\bacr\b|axill|mamille|sonogra|zyste|mikrokalk|drüsen|"
+                         # kaiscribe-uebung-korrekturen-20261220-rh9 (RH17 Thorax + Mamma-Sono): Fibroadenom/Quadrant
+                         r"quadrant|fibroadenom|echoarm|echoreich|echofrei|\d{1,2}\s*uhr\b", re.I)
 
 
 def _ist_mammo_teil(t):
