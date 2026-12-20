@@ -1,0 +1,1854 @@
+{
+ "_doc": "Festschreibung (tools/uebung/festschreiben.py, kaiscribe-regeln-festschreiben-2012-n1, Georg 20.12.2026 „Behalte die Regeln“). Nicht von Hand ändern – nur über `festschreiben.py aktualisieren`; Löschen nur über „entfernt“ mit Vermerk „Georg <TT.MM.JJJJ>“.",
+ "regeln": [
+  "1",
+  "10",
+  "11",
+  "12",
+  "13",
+  "2",
+  "3",
+  "3a",
+  "3aa",
+  "3ab",
+  "3ac",
+  "3ad",
+  "3ae",
+  "3af",
+  "3b",
+  "3c",
+  "3d",
+  "3e",
+  "3f",
+  "3g",
+  "3h",
+  "3i",
+  "3j",
+  "3k",
+  "3l",
+  "3m",
+  "3n",
+  "3o",
+  "3p",
+  "3q",
+  "3r",
+  "3s",
+  "3t",
+  "3u",
+  "3v",
+  "3w",
+  "3x",
+  "3y",
+  "3z",
+  "4",
+  "5",
+  "5a",
+  "5b",
+  "6",
+  "7",
+  "8",
+  "9",
+  "cas-andere-art-nicht-diktiert",
+  "diagnose-beschreibt",
+  "ergebnis-format",
+  "ergebnis-lueckenlos",
+  "exe-befund-aus-text-geruest",
+  "faehigkeiten-paritaet",
+  "freigabe-erst-nach-soll",
+  "fuss-stellung-kopplung",
+  "georg-abstufung-etage",
+  "georg-anmerkung",
+  "georg-aufnahme-rueckfrage",
+  "georg-becken-huefte-kombi",
+  "georg-befehl-alles-unauffaellig",
+  "georg-befehl-nicht-durchgefuehrt",
+  "georg-befehl-rest-unauffaellig",
+  "georg-befundanfang",
+  "georg-bereits-diktiert",
+  "georg-bezeichnung-seite",
+  "georg-daumen",
+  "georg-diktat-woertlich",
+  "georg-doppelte-teile",
+  "georg-dunn",
+  "georg-enthesiopathie",
+  "georg-ergebnis-b",
+  "georg-ergebnis-einfuegen",
+  "georg-ergebnis-je-untersuchung",
+  "georg-fraktur-kortikalis",
+  "georg-frog-ohne-diagnose",
+  "georg-funktion-titel",
+  "georg-fuss-winkel-1512",
+  "georg-geruest-bleibt",
+  "georg-geruest-vor-diktat",
+  "georg-gesperrt-unveraendert-1812",
+  "georg-hippo-10mm",
+  "georg-hippo-stellung",
+  "georg-hueft-op-seite",
+  "georg-im-uebrigen-nur-nach-patho",
+  "georg-jones-vorfuss",
+  "georg-ki-hinweis",
+  "georg-ki-widerspricht-unauffaellig",
+  "georg-kl-adjektiv-zeile",
+  "georg-kl-peripher",
+  "georg-knie-rechts-zuerst",
+  "georg-koala-aus",
+  "georg-kombi-diktat",
+  "georg-lama-achsworte",
+  "georg-live-check",
+  "georg-nachpruefung-varianten",
+  "georg-nerv-unauffaellig",
+  "georg-nicht-diktiert-normal",
+  "georg-nicht-diktiert-streichen",
+  "georg-nie-unter-normalvorlage",
+  "georg-nur-text-aus",
+  "georg-pleuraerguss",
+  "georg-rho-einzelbefund",
+  "georg-schulter-reihenfolge",
+  "georg-si-gelenksarthrose",
+  "georg-sono-bursa",
+  "georg-standardbefunde-roentgen-1512",
+  "georg-standardbefunde-ruecklauf-n2-1612",
+  "georg-strahl-nummer",
+  "georg-stt-2311",
+  "georg-stt-vokabular",
+  "georg-titel-robust",
+  "georg-titel-seite-becken-hueft-kombi",
+  "georg-tvt-ansonsten-1812",
+  "georg-ueberschriften-fett",
+  "georg-unterarm",
+  "georg-verlauf-zuerst",
+  "georg-widerspruch-normalsatz",
+  "georg-wie-diktiert-1812",
+  "georg-zurueckgestellt",
+  "georg-zusammengehoerig",
+  "geruest-neuer-teil-cas-reihenfolge",
+  "gws-ap-beschriftung",
+  "gws-ap-normaltext",
+  "gws-seitlich-vorlage",
+  "hippo-ergebnis-becken",
+  "ibl-bld-laenger",
+  "ibl-frog",
+  "ibl-hersteller-ausschluss",
+  "ibl-lama",
+  "ibl-ohne-norm",
+  "ibl-panda",
+  "ibl-rho",
+  "ibl-seite-beleg",
+  "ibl-squirrel",
+  "ibl-squirrel-achse",
+  "ibl-squirrel-diktat",
+  "ibl-text-immer",
+  "kein-platzhalter",
+  "kl-0",
+  "kl-1",
+  "kl-2",
+  "kl-3",
+  "kl-4",
+  "kl-bsp-ellbogen",
+  "kl-bsp-knie",
+  "kl-bsp-schulter",
+  "kl-ergebnis",
+  "kl-knie-betont",
+  "kl-knie-fp",
+  "kl-koala",
+  "kl-markierung-ersetzen",
+  "kl-rh38",
+  "kl-wann",
+  "kombi-ein-titel",
+  "kp-funktion-ein-abschnitt",
+  "kp-gemeinsame-kette",
+  "kp-ibl-auffaellig-vorschlag",
+  "kp-mitverbessern-1912",
+  "kp-senf-je-untersuchung",
+  "kp-senf-nie-im-befund",
+  "kp-senf-ohne-vermerke",
+  "kp-senf-vorschlag-auffaellig",
+  "leitsatz-arzt-diktiert-nur-saetze",
+  "lektor-schalter-aus",
+  "lernen-w47-hws-titel",
+  "mammo-sono-im-befund",
+  "mehrfach-untersuchung",
+  "nachbefund-nur-offene",
+  "nb-befund-vorschau",
+  "nb-diktat-ohne-vorlage-bleibt",
+  "nb-ergebnis-aufzaehlung",
+  "nb-ergebnis-nie-unauffaellig",
+  "nb-hinweis-je-abschnitt",
+  "nb-kopplung-je-seite",
+  "nb-mammo-diktat",
+  "nb-mammo-geruest",
+  "nb-regelpruefung-1712",
+  "nb-regionswort-weg",
+  "nb-selbst-ueben-1712",
+  "nb-stehender-befund-bleibt",
+  "nb-vorbefund-nachgekommen",
+  "nervensono-system",
+  "nie-dexa-vorlage",
+  "normalsatz-endgueltig",
+  "normalsatz-raus-allgemein",
+  "normalsatz-wortlaut-tabelle",
+  "nur-befund-ansicht",
+  "nur-befund-eol-vorgemerkt",
+  "nur-befund-kopplung",
+  "nur-befund-leiste",
+  "nur-befund-live-einarbeitung",
+  "nur-befund-markierung",
+  "nur-befund-notiz",
+  "nur-befund-pruefzeile",
+  "nur-befund-schreibplatz-befehle-ueberspringen",
+  "nur-befund-schreibplatz-ersetzt",
+  "nur-befund-schreibplatz-farben-nie-cas",
+  "nur-befund-schreibplatz-gelb-rueckfrage",
+  "nur-befund-schreibplatz-herkunft",
+  "nur-befund-schreibplatz-notiz",
+  "nur-befund-schreibplatz-schalter",
+  "nur-befund-schreibplatz-sperre-version",
+  "nur-befund-schreibplatz-umformuliert",
+  "nur-befund-schreibplatz-zeile-ton",
+  "nur-befund-senf-alle",
+  "nur-befund-senf-falsch",
+  "nur-befund-senf-korrigieren",
+  "nur-befund-senf-nummer",
+  "nur-befund-senf-stt",
+  "nur-befund-senf-varianten",
+  "nur-befund-sprachkorrektur",
+  "nur-befund-tagesliste",
+  "nur-befund-tagesliste-ordi",
+  "nur-befund-unveraendert",
+  "nur-befund-unveraendert-diktat",
+  "nur-befund-unveraendert-mammo",
+  "nur-befund-unveraendert-messwerte",
+  "nur-befund-unveraendert-nachladen",
+  "nur-befund-unveraendert-teil",
+  "nur-befund-ziel",
+  "ohne-ki-pruefzeile",
+  "panda-2sd",
+  "panda-ifu",
+  "panda-text",
+  "phlebo-km-standard",
+  "phlebo-satzbibliothek",
+  "phlebo-vorlage-cas",
+  "punkt-satzende",
+  "qualitaet-gate",
+  "rh10-ergebnis-nur-diagnose",
+  "rh2-organ-zuordnung",
+  "rh2-steatose-wortlaut",
+  "rh25-sono-zyste-solide-widerspruch",
+  "rh36-regionswort-sono",
+  "rh36-titel-befehle",
+  "rh76-arthrose-beschreibung-erweiterung",
+  "rh76-seitenadjektiv-weg",
+  "rh76-ulna-variante-eigener-punkt",
+  "rh8-segment-schreibweise",
+  "rh8-ws-wortlaut",
+  "rh83-komposita-zusammen",
+  "rh85-tendinose-roentgen",
+  "rh9-ansage-teilregion",
+  "rh9-emphysem-beschreibung",
+  "rh9-klammer-befehl",
+  "rh9-stt-nb-schreibweise",
+  "rho-eine-regel",
+  "rho-osteopen",
+  "rho-titel-nummer",
+  "satz-bibliothek-auto",
+  "satz-bibliothek-rest-1712",
+  "satz-bibliothek-satz-falsch",
+  "schulter-humeruskopf",
+  "senf-ohne-wort",
+  "stellung-zuerst",
+  "stt-risiko-schreibraum",
+  "uebung-geruest-neuer-befund",
+  "uebung-paritaet-gate",
+  "uebung-ueberschriften-fett",
+  "unklar-eponym",
+  "ursula-ergebnis-kein-titel",
+  "ursula-im-uebrigen-folge",
+  "ursula-prozent",
+  "ursula-schluss",
+  "ursula-schreibweisen",
+  "ursula-seite-laut-cas",
+  "ursula-th-wirbel",
+  "ursula-ws-ohne-seite",
+  "val-kl",
+  "vorbefund-datum",
+  "vorbefund-mammo-uebernahme",
+  "vorbefund-standard-zustand-nach",
+  "wid-erguss",
+  "wid-ki-pathologie",
+  "widerspruch-andere-seite"
+ ],
+ "inventar": {
+  "E1": "fest",
+  "E1b": "offen",
+  "E2": "fest",
+  "E2b": "offen",
+  "E3": "fest",
+  "E4": "fest",
+  "E5": "fest",
+  "E6": "fest",
+  "E7": "teil",
+  "E8": "offen",
+  "E9": "offen",
+  "E10": "offen",
+  "B1": "fest",
+  "B2": "fest",
+  "B3": "fest",
+  "B4": "fest",
+  "B5": "fest",
+  "B6": "offen",
+  "B7": "fest",
+  "T1": "fest",
+  "T2": "teil",
+  "T3": "fest",
+  "T4": "fest",
+  "T5": "fest",
+  "T6": "fest",
+  "T7": "fest",
+  "S1": "fest",
+  "S2": "offen",
+  "S3": "fest",
+  "P1": "fest",
+  "U1": "ablauf",
+  "U2": "ablauf",
+  "U3": "ablauf"
+ },
+ "faelle": {
+  "RH57-OEFFNEN": {
+   "fp": "eb7142495b620f0b",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "RH57-KNIE-DIKTIERT": {
+   "fp": "e999b805af1356e3",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "KL-KNIE-GETIPPT-INS": {
+   "fp": "0ef2d93882ba13df",
+   "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1 (Georg „Normalsatzprüfung muss immer greifen“): Ganzbein „Gelenkspalten: Allseits regelrechte Weiten“ neben Gonarthrose raus | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "RH57-KP-OEFFNEN": {
+   "fp": "68e9fedbbee1b1d5",
+   "vermerk": ""
+  },
+  "RH80-KP-OEFFNEN": {
+   "fp": "e015d85e21ed56d0",
+   "vermerk": ""
+  },
+  "GA-ALLES-UNAUFFAELLIG": {
+   "fp": "366cfad58725dbf0",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "GR-REST-UNAUFFAELLIG": {
+   "fp": "39a834fea74b27d5",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "GN-NICHT-DURCHGEFUEHRT": {
+   "fp": "10eded764fd52d5f",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "KI-WIDERSPRICHT": {
+   "fp": "22ccbad0a281ef29",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "LIVE-CHECK": {
+   "fp": "c7c9c68f64b36e06",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "RH46-PHLEBO-BDS": {
+   "fp": "11a22f2a38223d55",
+   "vermerk": ""
+  },
+  "PHLEBO-BIB-POPLITEA": {
+   "fp": "81d6eece34d87495",
+   "vermerk": ""
+  },
+  "RH9-SCHULTER": {
+   "fp": "172224e86b409790",
+   "vermerk": ""
+  },
+  "RH9-SCHULTER-OEFFNEN": {
+   "fp": "9ac017d776006de1",
+   "vermerk": ""
+  },
+  "HWS-FUNKTION": {
+   "fp": "03b9a112b4f88b09",
+   "vermerk": ""
+  },
+  "HWS-DIKTAT-KURZ": {
+   "fp": "cf80a05208ac7a02",
+   "vermerk": ""
+  },
+  "BLD-LAENGER": {
+   "fp": "7075c2aaa81cba54",
+   "vermerk": ""
+  },
+  "RH1-VU-DATUM": {
+   "fp": "08ecbad52d93f051",
+   "vermerk": ""
+  },
+  "RH1-MAMMO-VORBEFUND": {
+   "fp": "76c318d60e89641e",
+   "vermerk": ""
+  },
+  "SCHULTER-SONO-NICHT-DIKTIERT": {
+   "fp": "becfc01b30011d10",
+   "vermerk": ""
+  },
+  "NB-LIVE": {
+   "fp": "144773b8410bdef7",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
+  },
+  "NB-EOL-VORGEMERKT": {
+   "fp": "f1f327a0a7f00007",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+  },
+  "NB-KORRIGIERE": {
+   "fp": "394f24249553ea07",
+   "vermerk": ""
+  },
+  "NB-STREICHE": {
+   "fp": "7d75270ba84c4f6b",
+   "vermerk": ""
+  },
+  "NB-SEITE": {
+   "fp": "3124226668a96c89",
+   "vermerk": ""
+  },
+  "NB-MARKIERUNG": {
+   "fp": "09e5b0422657d3ad",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+  },
+  "NB-KOPPLUNG-ERGEBNIS": {
+   "fp": "275df75b936183d9",
+   "vermerk": ""
+  },
+  "NB-KOPPLUNG-BESCHREIBUNG": {
+   "fp": "ccc9cc6d9ada009d",
+   "vermerk": ""
+  },
+  "NB-WIDERSPRUCH-ROT": {
+   "fp": "7d39940ddd50a561",
+   "vermerk": ""
+  },
+  "NB-LEISTE": {
+   "fp": "2bf1778671462fd8",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+  },
+  "NB-NOTIZ-ZIEL": {
+   "fp": "04e9d7cf66ff15a5",
+   "vermerk": ""
+  },
+  "NB-SENF-NUMMER": {
+   "fp": "9a9ccaf42b5fae46",
+   "vermerk": ""
+  },
+  "NB-SENF-ALLE": {
+   "fp": "319f8e2d324e916f",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+  },
+  "NB-SENF-IN-DEN-TEXT": {
+   "fp": "597266b91ef96522",
+   "vermerk": ""
+  },
+  "NB-SENF-STT-SENFIN": {
+   "fp": "3cd7411b879eb2bc",
+   "vermerk": ""
+  },
+  "NB-SENF-AM-ENDE": {
+   "fp": "3c3048a412a2c4f7",
+   "vermerk": ""
+  },
+  "NB-SENF-FALSCH": {
+   "fp": "de8052d4663cac80",
+   "vermerk": ""
+  },
+  "NB-UNVERAENDERT": {
+   "fp": "2f162c555dcae199",
+   "vermerk": ""
+  },
+  "NB-TAGESLISTE-ORDI": {
+   "fp": "2741d854c0a0c579",
+   "vermerk": ""
+  },
+  "NB-UNVERAENDERT-DIKTAT": {
+   "fp": "6fdf7171a9f4fb9a",
+   "vermerk": ""
+  },
+  "NB-UNVERAENDERT-TEIL": {
+   "fp": "7dba23c69a5a3447",
+   "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1 (Georg „Normalsatzprüfung muss immer greifen“): Ganzbein „Gelenkspalten: Allseits regelrechte Weiten“ neben Gonarthrose raus | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NB-UNVERAENDERT-MESSWERTE": {
+   "fp": "2a78cb4b520bed39",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NB-UNVERAENDERT-NACHLADEN": {
+   "fp": "ce0b302d35f28e32",
+   "vermerk": ""
+  },
+  "AB-PROZENT": {
+   "fp": "51697a0f26a25cf3",
+   "vermerk": ""
+  },
+  "AB-TH-NUMMER": {
+   "fp": "1a359a98dcf5b190",
+   "vermerk": ""
+  },
+  "AB-KONKREMENT": {
+   "fp": "ee6f16aa574e4131",
+   "vermerk": ""
+  },
+  "AB-SI-SCHREIBWEISE": {
+   "fp": "dad9f6a1bfb09acd",
+   "vermerk": ""
+  },
+  "AB-PLATZHALTER": {
+   "fp": "2468f1798450bf4f",
+   "vermerk": ""
+  },
+  "AB-TROCHANTAER": {
+   "fp": "fe76603a8a17febd",
+   "vermerk": ""
+  },
+  "AB-SEITE-CAS-KL": {
+   "fp": "7ca508c8e35bf2bf",
+   "vermerk": ""
+  },
+  "AB-RHO-8": {
+   "fp": "c85cfaec5fe98c94",
+   "vermerk": ""
+  },
+  "AB-RHO-6": {
+   "fp": "de60df38f75fcdbf",
+   "vermerk": ""
+  },
+  "AB-IM-UEBRIGEN-FOLGE": {
+   "fp": "e8712a4d212c40db",
+   "vermerk": ""
+  },
+  "NB-SCHREIB-HERKUNFT-TON": {
+   "fp": "f211e7b9b7e7808e",
+   "vermerk": ""
+  },
+  "NB-SCHREIB-BEFEHLE-NOTIZ": {
+   "fp": "df113f53c892f9fb",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+  },
+  "NB-SCHREIB-MARKIERUNG": {
+   "fp": "adceaf378dc44d10",
+   "vermerk": ""
+  },
+  "NB-SCHREIB-ANGEGLICHEN": {
+   "fp": "ae5a621b7f396545",
+   "vermerk": ""
+  },
+  "NB-SCHREIB-GELB": {
+   "fp": "a8a8740d16d79eb9",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+  },
+  "NB-BIB-UNVERAENDERT": {
+   "fp": "c9a42a343f71f884",
+   "vermerk": ""
+  },
+  "NB-BIB-SATZ-FALSCH": {
+   "fp": "02d15949bfd509f9",
+   "vermerk": ""
+  },
+  "NB-BIB-SENF": {
+   "fp": "9b1678e989a8c80a",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
+  },
+  "RH107-LAMA-ALTERSGRENZE": {
+   "fp": "dfe5c1662f3740e7",
+   "vermerk": ""
+  },
+  "STB-RO-ORTHOPANTOMOGRAMM_DES_KIEFER-_UND_GESICH": {
+   "fp": "f38c4b2a4188c65d",
+   "vermerk": ""
+  },
+  "STB-RO-NASENNEBENHOEHLEN": {
+   "fp": "e025b2cb810e2851",
+   "vermerk": ""
+  },
+  "STB-RO-HAND_IN_2_EBENEN": {
+   "fp": "787d1aa9c04b93b9",
+   "vermerk": ""
+  },
+  "STB-RO-ELLBOGENGELENK_IN_2_EBENEN": {
+   "fp": "2b640086f6774273",
+   "vermerk": ""
+  },
+  "STB-RO-UNTERARM_IN_2_EBENEN": {
+   "fp": "4103b8e2f585dfae",
+   "vermerk": ""
+  },
+  "STB-RO-CLAVICULA": {
+   "fp": "e4fa6cfb69f77fdb",
+   "vermerk": ""
+  },
+  "STB-RO-OBERARM_IN_2_EBENEN": {
+   "fp": "cc2092d4e6e11f0e",
+   "vermerk": ""
+  },
+  "STB-RO-KARPALTUNNELAUFNAHME": {
+   "fp": "02763843e60214b4",
+   "vermerk": ""
+  },
+  "STB-RO-NAVICULARESERIE": {
+   "fp": "89710312ff56247a",
+   "vermerk": ""
+  },
+  "STB-RO-SCHULTERGELENKE_A-P_UNTER_BELASTUNG": {
+   "fp": "067e1ed841b8bddc",
+   "vermerk": ""
+  },
+  "STB-RO-STERNUM_IN_2_EBENEN": {
+   "fp": "8f1cd5102776f045",
+   "vermerk": ""
+  },
+  "STB-RO-ILIOSAKRALGELENKE_A-P": {
+   "fp": "b80b2833c9b505a7",
+   "vermerk": ""
+  },
+  "STB-RO-OBERSCHENKEL_IN_2_EBENEN": {
+   "fp": "bfa6b42ab53846b4",
+   "vermerk": ""
+  },
+  "STB-RO-BECKENUEBERSICHT_MIT_BEIDSEITIGER_HUEFTP": {
+   "fp": "92bd6f0ac7580792",
+   "vermerk": ""
+  },
+  "STB-RO-KONTURAUFNAHMEN_DES_FEMURKOPFES": {
+   "fp": "62e50ac1041ee150",
+   "vermerk": ""
+  },
+  "STB-RO-HANDGELENK_IN_2_EBENEN": {
+   "fp": "f60a85d05c0f1a5b",
+   "vermerk": ""
+  },
+  "STB-RO-DEFILEEAUFNAHMEN_DER_PATELLA_IN_30°_60°_": {
+   "fp": "454380a321434963",
+   "vermerk": ""
+  },
+  "STB-US-SONOGRAFIE_HALSWEICHTEILE": {
+   "fp": "576d5e93cbbdc269",
+   "vermerk": ""
+  },
+  "STB-US-SONOGRAFIE_ABDOMEN_WEIBLICH": {
+   "fp": "0eff6023f4364cd9",
+   "vermerk": ""
+  },
+  "STB-US-SONOGRAFIE_ABDOMEN_MAENNLICH": {
+   "fp": "8071412e51aaeac5",
+   "vermerk": ""
+  },
+  "STB-US-SONOGRAFIE_ABDOMEN_KOMPLETT": {
+   "fp": "3a2f391abcb921fe",
+   "vermerk": ""
+  },
+  "RH137-KP-OEFFNEN": {
+   "fp": "29e0b35b200d946f",
+   "vermerk": ""
+  },
+  "KP-LWS-FUNKTION": {
+   "fp": "d70b9963f5e2718d",
+   "vermerk": ""
+  },
+  "KP-LWS-FUNKTION-BECKEN": {
+   "fp": "1bef12e65f195d84",
+   "vermerk": ""
+  },
+  "RH22-PUNKT-SATZENDE": {
+   "fp": "2862a2884232a91e",
+   "vermerk": ""
+  },
+  "RH79-KP-SENF-VORSCHLAG": {
+   "fp": "d042e48df3dd42e9",
+   "vermerk": ""
+  },
+  "RH91-KP-SENF-VORSCHLAG": {
+   "fp": "bc2c6e8222529844",
+   "vermerk": ""
+  },
+  "RH42-KP-SENF-FROG": {
+   "fp": "33e728537c54c364",
+   "vermerk": ""
+  },
+  "KP-MEHRFACH-EINE-AUFFAELLIG": {
+   "fp": "6c419f8f594c2e59",
+   "vermerk": ""
+  },
+  "KP-SENF-OHNE-ERGEBNIS": {
+   "fp": "b72b2e49500be170",
+   "vermerk": ""
+  },
+  "STB2-RO-GESICHTSSCHAEDEL": {
+   "fp": "a8dd60208a0283f3",
+   "vermerk": ""
+  },
+  "STB2-RO-KIEFERGELENKE-BDS": {
+   "fp": "37b0a92b4a6b4dfd",
+   "vermerk": ""
+  },
+  "STB2-RO-KIEFERGELENK-LINKS": {
+   "fp": "4c55c25ce675eb72",
+   "vermerk": ""
+  },
+  "STB2-RO-KIEFERGELENK-RECHTS": {
+   "fp": "152581867fb8b6f1",
+   "vermerk": ""
+  },
+  "STB2-RO-FELSENBEINE": {
+   "fp": "0c59af70d27cfe29",
+   "vermerk": ""
+  },
+  "STB2-RO-UNTERKIEFER": {
+   "fp": "23241bdbb7c811b6",
+   "vermerk": ""
+  },
+  "STB2-RO-OBERKIEFER": {
+   "fp": "0d9055eacddba35e",
+   "vermerk": ""
+  },
+  "STB2-RO-SCHAEDELBASIS": {
+   "fp": "8de3dd09d66ddec1",
+   "vermerk": ""
+  },
+  "STB2-RO-SELLA": {
+   "fp": "f073b1ee90fc36ca",
+   "vermerk": ""
+  },
+  "STB2-RO-STERNOKLAVIKULAR-LINKS": {
+   "fp": "cd4326d13479f0d7",
+   "vermerk": ""
+  },
+  "STB2-US-OBERBAUCH": {
+   "fp": "a48103bc9047c6c2",
+   "vermerk": ""
+  },
+  "STB2-US-OBERBAUCH-NIEREN": {
+   "fp": "447798a605daea8f",
+   "vermerk": ""
+  },
+  "STB2-RO-MORTISE-DIKTAT": {
+   "fp": "275b850daf04ea59",
+   "vermerk": ""
+  },
+  "STB2-FUSS-WINKEL-HALLUX": {
+   "fp": "cad20493d8d4d526",
+   "vermerk": ""
+  },
+  "STB2-FUSS-WINKEL-VERNEINT": {
+   "fp": "5fbf90278af4f744",
+   "vermerk": ""
+  },
+  "RH59-FUSS-ARTHRODESE-KOPPLUNG": {
+   "fp": "cea062828b48c95c",
+   "vermerk": ""
+  },
+  "RH59-FUSS-OHNE-ARTHRODESE": {
+   "fp": "97fcefbac0653a7e",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
+  },
+  "RH123-DIAGNOSE-BESCHREIBT": {
+   "fp": "c2a383eea4e643f7",
+   "vermerk": ""
+  },
+  "DIAGNOSE-BESCHREIBT-KNIE-GERING-LINKS": {
+   "fp": "7641db2cf0e90516",
+   "vermerk": ""
+  },
+  "RH34-KP-IBL-KOALA": {
+   "fp": "5cdfaf2ef1747c0a",
+   "vermerk": ""
+  },
+  "RH34-KP-IBL-KOALA-NUR-SENF": {
+   "fp": "d3f77cea17c13ed4",
+   "vermerk": ""
+  },
+  "KP-KOALA-KL1-901": {
+   "fp": "51fec8d8cbe22045",
+   "vermerk": ""
+  },
+  "KP-KOALA-KL3-LINKS-902": {
+   "fp": "753fa2e597ab9586",
+   "vermerk": ""
+  },
+  "KP-KOALA-KL4-903": {
+   "fp": "49f786c5e96d4816",
+   "vermerk": ""
+  },
+  "KP-KOALA-BDS-904": {
+   "fp": "e2e0a0aa2cc56a89",
+   "vermerk": ""
+  },
+  "KP-SENF-KOALA-GEMISCHT": {
+   "fp": "b962774173fc5517",
+   "vermerk": ""
+  },
+  "KP-SENF-NENNT-GONARTHROSE": {
+   "fp": "be675115d6e2c291",
+   "vermerk": ""
+  },
+  "KP-HIPPO-SENF-UNAUFFAELLIG": {
+   "fp": "807e9281666c9dd4",
+   "vermerk": ""
+  },
+  "KP-HIPPO-OHNE-BAUSTEIN": {
+   "fp": "b6fd2f22ed24e1a0",
+   "vermerk": ""
+  },
+  "KP-RBFRACTURE-POSITIV": {
+   "fp": "b91c092934119074",
+   "vermerk": ""
+  },
+  "NBF-RH53-WS-TEILBEFUNDET": {
+   "fp": "5e2ed99f02aedfd3",
+   "vermerk": ""
+  },
+  "NBF-RH53-KP-SCHALTER-AUS": {
+   "fp": "3d5017facba0a822",
+   "vermerk": ""
+  },
+  "NBF-RH53-DIKTAT-NUR-NACHTRAG": {
+   "fp": "18c889cda1ffc652",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2-uebung: Diktat „… der mittleren BWS“ verlängert – die Modell-Attrappe gab nur „Geringe Spondylose.“ (19 Zeichen) zurück, Web-App und EXE verwerfen Befundtext ≤ 20 Zeichen als unvollständig (report_complete/isCompleteReport) → Browser „ohne KI“; Zweck des Falls unverändert"
+  },
+  "NBF-RH75-SONO-FERTIG-ROENTGEN-OFFEN": {
+   "fp": "7bc099a52cb1e97e",
+   "vermerk": ""
+  },
+  "NBF-ALLES-FERTIG": {
+   "fp": "e2ca7d5b17db3376",
+   "vermerk": ""
+  },
+  "NBF-NICHTS-FERTIG": {
+   "fp": "5adeef15939569b6",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NBF-ANDERER-ARZT": {
+   "fp": "788fcb55ced8d333",
+   "vermerk": ""
+  },
+  "NBF-NICHT-DURCHGEFUEHRT-GESPERRT": {
+   "fp": "a8ccf3983a233d13",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2-uebung: Diktat „… der mittleren BWS“ verlängert – die Modell-Attrappe gab nur „Geringe Spondylose.“ (19 Zeichen) zurück, Web-App und EXE verwerfen Befundtext ≤ 20 Zeichen als unvollständig (report_complete/isCompleteReport) → Browser „ohne KI“; Zweck des Falls unverändert"
+  },
+  "NBF-CAS-AUSFALL": {
+   "fp": "a0d4e96f074e49da",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NB-STUFE3-ERGEBNIS-PATHO": {
+   "fp": "9fd6d1a9b1c6cf58",
+   "vermerk": ""
+  },
+  "NB-STUFE3-FINGER-STEUERWORT": {
+   "fp": "96e28391f423aa9e",
+   "vermerk": ""
+  },
+  "NB-STUFE3-VERLAUF-ERGUSS": {
+   "fp": "92a5d1b1d0334ab9",
+   "vermerk": ""
+  },
+  "NB-BIB-REST-1712": {
+   "fp": "d20a7e68279176f5",
+   "vermerk": ""
+  },
+  "NS-1NERV": {
+   "fp": "1f42b0eff9315d5c",
+   "vermerk": ""
+  },
+  "NS-3NERVEN": {
+   "fp": "d56fff95e819aada",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-BDS": {
+   "fp": "dadd256c80c15e83",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-BLOCKADE-FOTO-1612": {
+   "fp": "c92bb87b0e62539e",
+   "vermerk": ""
+  },
+  "NS-DIAGNOSTIK-BLOCKADE": {
+   "fp": "c87f40ba358eed74",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-UNBEKANNT": {
+   "fp": "e64788f797ebf460",
+   "vermerk": ""
+  },
+  "VS-NB-BEFUND-UNVERAENDERT": {
+   "fp": "246242aa17723d06",
+   "vermerk": ""
+  },
+  "NB-N3-ORGAN-STEATOSE": {
+   "fp": "f019542214f76dcb",
+   "vermerk": ""
+  },
+  "NB-N3-KNIE-TEP": {
+   "fp": "00c61e5289e67d22",
+   "vermerk": ""
+  },
+  "NB-N3-HANDGELENK-ZUORDNEN": {
+   "fp": "e79bcb2f5ca779e7",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NB-N3-NICHT-ZUORDENBAR": {
+   "fp": "da1996ab3e97c9d1",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss | 19.12.2026 kaiscribe-diagnose-beschreibung-n11 (Gutachter g7 RH73): das diktierte Rho-Ergebnis „Opportunistisches Knochendichtescreening auffällig.“ folgt auch im Nur-Befund-Weg der Rho-Regel (rho-eine-regel, Georg 20.11./23.11.: eigener Schluss-Teil, nie im HWS-/LWS-/Becken-Teil) – HWS + LWS → Rho-Schlussbefund statt Satz im HWS-Befund"
+  },
+  "NB-N3-ZWEITENS-NACH-MM": {
+   "fp": "6fa1cf8922cdfc96",
+   "vermerk": ""
+  },
+  "NB-N3-FRAKTUR-NEBEN-OSTEOCHONDROSE": {
+   "fp": "d9195103279d2ec7",
+   "vermerk": ""
+  },
+  "NB-N3-REFLUX": {
+   "fp": "2607b55c09026986",
+   "vermerk": ""
+  },
+  "NB-N3-SONO-ALLGEMEIN": {
+   "fp": "d90e53f1d5a034e4",
+   "vermerk": ""
+  },
+  "NB-N3-CAROTIS-PLAQUE": {
+   "fp": "0766417abe5fe679",
+   "vermerk": ""
+  },
+  "NS-VM-KOPFZEILE": {
+   "fp": "66bd9292c97baffc",
+   "vermerk": ""
+  },
+  "NS-VM-BLOCKADE-BEFUND": {
+   "fp": "19283cf99678b18e",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-VM-NARBE-53B": {
+   "fp": "7fe6be1ea02e1a95",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-VM-BEFUND-AM": {
+   "fp": "9976778afa881e7c",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-VM-KTS-BDS": {
+   "fp": "1da5c48387362772",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-VM-UNAUF-AM": {
+   "fp": "3656e2ea9c165567",
+   "vermerk": ""
+  },
+  "NB-MAMMO-OEFFNEN": {
+   "fp": "2ab2c5ed86dc6c7c",
+   "vermerk": ""
+  },
+  "NB-MAMMO-NUR-MAMMOGRAPHIE": {
+   "fp": "6f5efecadf5e95ce",
+   "vermerk": ""
+  },
+  "NB-MAMMO-DIKTAT-SONO": {
+   "fp": "79a434d1625e0c42",
+   "vermerk": ""
+  },
+  "NB-MAMMO-BIRADS4": {
+   "fp": "438ce5a1e3a244dd",
+   "vermerk": ""
+  },
+  "NB-MAMMO-NEU-OHNE-BIRADS": {
+   "fp": "079837afdc663e65",
+   "vermerk": ""
+  },
+  "NB-MAMMO-UNVERAENDERT": {
+   "fp": "291d88f9e5b80048",
+   "vermerk": ""
+  },
+  "NB-MAMMO-ERGEBNIS-DIKTIERT": {
+   "fp": "47a4e148d0ea75e6",
+   "vermerk": ""
+  },
+  "NB-MAMMO-VB-BIRADS3": {
+   "fp": "ecfad2655f502ad6",
+   "vermerk": ""
+  },
+  "NB-MAMMO-OHNE-VB-DIKTAT": {
+   "fp": "6f45f273064568a3",
+   "vermerk": ""
+  },
+  "NB-MAMMO-SENF-AUFFAELLIG": {
+   "fp": "01720efdd8828e9e",
+   "vermerk": ""
+  },
+  "NB-MAMMO-VARA-76": {
+   "fp": "b7b0b46600fa0c10",
+   "vermerk": ""
+  },
+  "NB-MAMMASONO-ALLEIN": {
+   "fp": "00c1a40f615b210f",
+   "vermerk": ""
+  },
+  "NB-MAMMO-KP-AUS": {
+   "fp": "4d2d4a9a31d867bc",
+   "vermerk": ""
+  },
+  "NS-BOTOX-PIRIFORMIS": {
+   "fp": "ff87b69cd533007b",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+  },
+  "NS-INTERVENTION-RINGBAND": {
+   "fp": "c9c1e158b9a326ed",
+   "vermerk": ""
+  },
+  "TSK-HUEFTE-RE-OEFFNEN": {
+   "fp": "269db09e31a7bb5b",
+   "vermerk": ""
+  },
+  "TSK-HUEFTEN-BDS-OEFFNEN": {
+   "fp": "d00721284d6836ea",
+   "vermerk": ""
+  },
+  "TSK-HUEFT-TEP-LI-OEFFNEN": {
+   "fp": "22705047bd5cd6ee",
+   "vermerk": ""
+  },
+  "TSK-BECKEN-HUEFTE-RE-OEFFNEN": {
+   "fp": "6200a09639d28b91",
+   "vermerk": ""
+  },
+  "TSK-BECKEN-HUEFTEN-BDS-OEFFNEN": {
+   "fp": "dbc165bf45320666",
+   "vermerk": ""
+  },
+  "TSK-BECKEN-HUEFT-TEP-LI-OEFFNEN": {
+   "fp": "a1567cec13a333bb",
+   "vermerk": ""
+  },
+  "TSK-KNIE-LI-OEFFNEN": {
+   "fp": "c6d5be39d04dcfc6",
+   "vermerk": ""
+  },
+  "TSK-HUEFT-OP-OHNE-SEITE-OEFFNEN": {
+   "fp": "59723a84ae6b56da",
+   "vermerk": ""
+  },
+  "TSK-BECKEN-HUEFT-OP-SEITE-LINKS": {
+   "fp": "fed32ff93610f28e",
+   "vermerk": ""
+  },
+  "FK-LWS-CAS-FUNKTION-OEFFNEN": {
+   "fp": "7bfec0d1b0a17844",
+   "vermerk": ""
+  },
+  "FK-LWS-DIKTAT-FUNKTION": {
+   "fp": "fa2608c7bdce148f",
+   "vermerk": ""
+  },
+  "FK-HWS-DIKTAT-MIT-FUNKTION": {
+   "fp": "f44e00e48ea57577",
+   "vermerk": ""
+  },
+  "NB-MAMMO-RH58-VB-UEBER-SONO": {
+   "fp": "ef9190bb4dee3aeb",
+   "vermerk": ""
+  },
+  "NB-MAMMO-RH74-UNVERAENDERT": {
+   "fp": "02380b7350d311ed",
+   "vermerk": ""
+  },
+  "NB-MAMMO-OHNE-VB-GRUND": {
+   "fp": "1e8e9621dbc845e9",
+   "vermerk": ""
+  },
+  "RH43-ERGEBNIS-JE-UNTERSUCHUNG": {
+   "fp": "1083c0acbceb9c60",
+   "vermerk": ""
+  },
+  "RH43-DREI-EINE-PATHO": {
+   "fp": "2917dce6e6a3d58b",
+   "vermerk": "19.12.2026 kaiscribe-rh76-n1 (Georg 19.12.2026 RH85, stehende Regel: „Wenn wir geringgradige Kalzifikationen bei der Schulter oder im Verlauf von Sehnen erwähnen, schreibe im Ergebnistext Tendinosis calcarea.“): Ergebnis „Tendinosis calcarea der Supraspinatussehne.“ statt „Kleines Kalkdepot in der Supraspinatussehne.“ (Befund bleibt wörtlich)"
+  },
+  "RH43-BDS-EINSEITIG": {
+   "fp": "f15a298e03b42255",
+   "vermerk": ""
+  },
+  "RH43-KP-AN": {
+   "fp": "894a526048598186",
+   "vermerk": "19.12.2026 kaiscribe-uebung-korrekturen-1912-n1 (Peter 19:53 „Bitte Kompaktmodus mitverbessern.“): kp – Ergebnis als Aufzählung wie rg (ergebnis_aufzaehlung [rg, kp]); Komma-Kette → je eigenständige Aussage ein Punkt"
+  },
+  "KP-KETTE-BEFEHLE": {
+   "fp": "dcc459b977d05525",
+   "vermerk": ""
+  },
+  "KP-KETTE-VORSCHLAG-KORRIGIERT": {
+   "fp": "92a1f22205ec4342",
+   "vermerk": ""
+  },
+  "KP-KETTE-VORSCHLAG-NIE-DOPPELT": {
+   "fp": "716ae7f49d4bb264",
+   "vermerk": ""
+  },
+  "KP-KETTE-VORSCHLAG-BEFUND-BLEIBT": {
+   "fp": "59836a9193ae1661",
+   "vermerk": ""
+  },
+  "KP-KETTE-UNVERAENDERT": {
+   "fp": "1c05e485abc498a4",
+   "vermerk": ""
+  },
+  "KP-KETTE-DIAGNOSE": {
+   "fp": "d9d050c3ad7df149",
+   "vermerk": ""
+  },
+  "KP-KETTE-MAMMO-UNAUFFAELLIG": {
+   "fp": "006f364924dbc4f5",
+   "vermerk": ""
+  },
+  "KP-KETTE-KOALA-BDS-JE-SEITE": {
+   "fp": "fd7cdc5db56737de",
+   "vermerk": ""
+  },
+  "NB-GEORG1812-FRAKTUR-DISLOKATION": {
+   "fp": "4b7b1c359410b93c",
+   "vermerk": ""
+  },
+  "NB-GEORG1812-TVT-ANSONSTEN": {
+   "fp": "cb9c114f1c42b86f",
+   "vermerk": ""
+  },
+  "NB-GEORG1812-VEREINBAR-WIE-DIKTIERT": {
+   "fp": "0fbc497d12352330",
+   "vermerk": ""
+  },
+  "NB-GEORG1812-BILD-WIE-BEI-WIE-DIKTIERT": {
+   "fp": "cc55858c61a00dc1",
+   "vermerk": ""
+  },
+  "NB-GEORG1812-GESPERRT-UNVERAENDERT": {
+   "fp": "537563e0669cff07",
+   "vermerk": ""
+  },
+  "NS-N4-ZWEITENS": {
+   "fp": "3176004d2edd1854",
+   "vermerk": ""
+  },
+  "NS-N4-UNBEKANNT-NUMMERIERT": {
+   "fp": "6c3b0a74ed87b60c",
+   "vermerk": ""
+  },
+  "NB-N4-MAMMO-ZWEITENS": {
+   "fp": "c089fc34da2b265f",
+   "vermerk": ""
+  },
+  "NB-N4-MAMMO-UNAUFFAELLIG": {
+   "fp": "aeecc02687ce7ea6",
+   "vermerk": ""
+  },
+  "NB-N4-HALSGEFAESSE-OHNE-KOPF": {
+   "fp": "e2db40be919ba534",
+   "vermerk": ""
+  },
+  "NB-N5-PHLEBO-JE-BEIN": {
+   "fp": "ab35ccb18b07fb56",
+   "vermerk": ""
+  },
+  "NB-N5-MAMMO-INSUSPEKT-OHNE-VB": {
+   "fp": "e721f50b6dd66f62",
+   "vermerk": ""
+  },
+  "NB-N6-LK-SUSPEKT-NORMALSATZ": {
+   "fp": "d93a9578b451b8b8",
+   "vermerk": ""
+  },
+  "NB-N6-TITEL-OHNE-ABSCHNITT": {
+   "fp": "eb4dd58edd85d62f",
+   "vermerk": ""
+  },
+  "NB-N6-GALLENBLASENKONKREMENT": {
+   "fp": "df6a3f362c4ec00b",
+   "vermerk": ""
+  },
+  "NS-N6-ZWEITENS-PUNKT-GANZ": {
+   "fp": "3e5df029c37bdfd0",
+   "vermerk": ""
+  },
+  "NB-N7-SCHLUSS-NAECHSTE-UNTERSUCHUNG": {
+   "fp": "71006cc005484d7e",
+   "vermerk": ""
+  },
+  "NB-N7-SCHLUSS-VERNEINUNG-BLEIBT": {
+   "fp": "abbac96dbf2a5853",
+   "vermerk": ""
+  },
+  "NB-N7-SONO-BEFUND-IN-SONO": {
+   "fp": "5d524eb76986dc57",
+   "vermerk": ""
+  },
+  "NB-N7-FRAKTUR-KORTIKALIS-KP": {
+   "fp": "811fc620651a4adf",
+   "vermerk": ""
+  },
+  "NB-N7-SCHLUCKAKT-REFLUX": {
+   "fp": "2b2796b21f3b3204",
+   "vermerk": ""
+  },
+  "NB-N7-DEXA-KOMBI-ERGEBNIS": {
+   "fp": "9b7d560473742a2f",
+   "vermerk": ""
+  },
+  "NB-N7-HWS-SCHWESTER-ABSCHNITT": {
+   "fp": "b8266ff02a008358",
+   "vermerk": ""
+  },
+  "NB-N8-WEICHTEIL-ANSONSTEN": {
+   "fp": "0be40f02d3f1630a",
+   "vermerk": ""
+  },
+  "NB-N8-WEICHTEIL-ANSONSTEN-KP": {
+   "fp": "7742e61f9138e471",
+   "vermerk": ""
+  },
+  "NB-N8-HAEMATOM-SONO-KP": {
+   "fp": "4faa1ad1d9251808",
+   "vermerk": ""
+  },
+  "NB-N8-HAND-FINGER-EROSION": {
+   "fp": "83b77ee172e6ac50",
+   "vermerk": ""
+  },
+  "NB-N8-KNIE-SONO-TITEL": {
+   "fp": "c8f7bde4c8eb3409",
+   "vermerk": ""
+  },
+  "NB-N8-LK-RAUMFORDERUNG": {
+   "fp": "a00c4c117f68961f",
+   "vermerk": ""
+  },
+  "NB-N8-HUEFTE-BEIDSEITS-TEP": {
+   "fp": "140be147be165543",
+   "vermerk": ""
+  },
+  "NB-N8-HWS-NEUROFORAMEN-PUNKT": {
+   "fp": "8a2e138a1a4d0a36",
+   "vermerk": ""
+  },
+  "NB-N8-KL-SOWIE": {
+   "fp": "3b131bda1e2c2e00",
+   "vermerk": ""
+  },
+  "NB-N8-LK-ANSONSTEN-DIKTIERT": {
+   "fp": "0c270cf42f936b6a",
+   "vermerk": ""
+  },
+  "NB-N8-AC-LUXATION-KP": {
+   "fp": "b98fa42712fb01d5",
+   "vermerk": ""
+  },
+  "NB-N8-LUNGENFELDER-KP": {
+   "fp": "3050b6eacd6a0cbc",
+   "vermerk": ""
+  },
+  "NB-N8-IMT-KP": {
+   "fp": "4ddffec3548a7e49",
+   "vermerk": ""
+  },
+  "NB-N8-SONO-ALLGEMEIN-BEFUND": {
+   "fp": "b43a3f6b5c162e33",
+   "vermerk": ""
+  },
+  "NB-N8-SONO-ALLGEMEIN-VERNEINT-KP": {
+   "fp": "f12a6e682db7dee0",
+   "vermerk": ""
+  },
+  "NB-N8-ARTERIOSKLEROSE-VERKALKUNG-KP": {
+   "fp": "c899759ee902b77f",
+   "vermerk": ""
+  },
+  "NB-N8-LUNGENGERUEST-KP": {
+   "fp": "cee8a5918d7847d3",
+   "vermerk": ""
+  },
+  "NB-N9-ORGAN-NORMAL-WOERTLICH-KP": {
+   "fp": "a90c6daf39e42781",
+   "vermerk": ""
+  },
+  "NB-N9-HALSGEFAESSE-FLUSS-KP": {
+   "fp": "6f43d1d8efe9f9f9",
+   "vermerk": ""
+  },
+  "NB-N9-LK-NORMALSATZ-KP": {
+   "fp": "190b77584a63f082",
+   "vermerk": ""
+  },
+  "NB-N9-LK-REGION-WEICHTEIL-KP": {
+   "fp": "65b01674d68700f5",
+   "vermerk": ""
+  },
+  "NB-N9-STRUKTUR-VOR-NERV": {
+   "fp": "1f527a7f1bb25948",
+   "vermerk": ""
+  },
+  "NB-N9-RINGBAND-EIGEN": {
+   "fp": "ad3e8081ad7e7302",
+   "vermerk": ""
+  },
+  "NB-N9-FINGER-SONO": {
+   "fp": "93a2edadebefceb7",
+   "vermerk": ""
+  },
+  "NB-N9-MERALGIE-VERLAUF": {
+   "fp": "f533be59118ce309",
+   "vermerk": ""
+  },
+  "NB-N9-ARMVENEN-KP": {
+   "fp": "f9a590c975d51e61",
+   "vermerk": ""
+  },
+  "NB-N9-HUEFTE-SEITE-TEP-KP": {
+   "fp": "e926bb6907780461",
+   "vermerk": ""
+  },
+  "NB-N9-HWS-FUNKTION-KP": {
+   "fp": "57f3ebc8155837b8",
+   "vermerk": "19.12.2026 kaiscribe-diagnose-beschreibung-n11 (Gutachter g7 kp RH34): Atlantodentalarthrose streicht „Regelrechte Darstellung des Dens axis.“"
+  },
+  "NB-N9-SD-KNOTEN-PARENCHYM-KP": {
+   "fp": "d9fc805aae7682a7",
+   "vermerk": ""
+  },
+  "NB-N9-SONO-TITEL-SEITEN": {
+   "fp": "d3d5aa6385810c4b",
+   "vermerk": ""
+  },
+  "NB-N10-PHLEBO-ZN-FRAGMENT-KP": {
+   "fp": "8ca13614bd928bfc",
+   "vermerk": ""
+  },
+  "NB-N10-SCHULTER-VORLAGE": {
+   "fp": "972e164e3393ecb7",
+   "vermerk": ""
+  },
+  "NB-N10-SCHULTER-SEHNEN-KP": {
+   "fp": "e842c258f102923e",
+   "vermerk": ""
+  },
+  "NB-N10-HANDGELENK-PROTHESE-KP": {
+   "fp": "fb6c500077910249",
+   "vermerk": "19.12.2026 kaiscribe-diagnose-beschreibung-n11 (Gutachter g7 kp RH98): Endoprothese → „Regelrechte Weichteilverhältnisse ohne Verkalkungen.“ (ohne „röntgenschattengebende Fremdkörper“) | 19.12.2026 kaiscribe-uebung-korrekturen-1912-n1 (Peter 19:53 „Bitte Kompaktmodus mitverbessern.“): kp – Ergebnis als Aufzählung wie rg (ergebnis_aufzaehlung [rg, kp]); Komma-Kette → je eigenständige Aussage ein Punkt"
+  },
+  "NB-N10-BEINARTERIEN-OHNE-VORLAGE-KP": {
+   "fp": "d20ef6b621d78808",
+   "vermerk": ""
+  },
+  "NB-N10-RETROPERITONEAL-ABDOMEN": {
+   "fp": "1b9b4f47f6229b4d",
+   "vermerk": ""
+  },
+  "NB-N10-NERV-PAAR": {
+   "fp": "a1aa4edbb28a1ffc",
+   "vermerk": ""
+  },
+  "NB-N10-HEMITHORAX-KNOECHERN-KP": {
+   "fp": "a1f3d680c6784b48",
+   "vermerk": ""
+  },
+  "NB-N10-RAUMFORDERUNG-ERGEBNIS-KP": {
+   "fp": "1df45949633ab30f",
+   "vermerk": ""
+  },
+  "NB-N10-PHARYNGOZELE-KP": {
+   "fp": "24efce1a38df3d8e",
+   "vermerk": ""
+  },
+  "NB-N10-FRAKTUR-FORM-KP": {
+   "fp": "09ed76c96ca397a2",
+   "vermerk": ""
+  },
+  "NB-N11-RHO-BECKEN": {
+   "fp": "797f925fa4ccd249",
+   "vermerk": "19.12.2026 kaiscribe-diagnose-beschreibung-n12 (Gutachter g8 RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage (Titel wie gesprochen, wie Georgs vidierter Befund)"
+  },
+  "NB-N11-RHO-BECKEN-KP": {
+   "fp": "87fa969a057cd927",
+   "vermerk": ""
+  },
+  "NB-N11-RHO-LWS-KP": {
+   "fp": "a3cdd12a912f6948",
+   "vermerk": ""
+  },
+  "NB-N11-LK-ZWEI-REGIONEN-KP": {
+   "fp": "5fe464f6cd8970de",
+   "vermerk": ""
+  },
+  "NB-N11-COX-BETONT": {
+   "fp": "b3bce28f3a8ceb51",
+   "vermerk": ""
+  },
+  "NB-N11-COX-BETONT-KP": {
+   "fp": "2477bb27a6ee41a4",
+   "vermerk": ""
+  },
+  "NB-N11-GON-MEDIAL-LATERAL-GANZBEIN": {
+   "fp": "2af76c29d171d3b6",
+   "vermerk": ""
+  },
+  "NB-N11-GON-MEDIAL-LATERAL-KP": {
+   "fp": "058c34d85612e1f2",
+   "vermerk": ""
+  },
+  "NB-N11-DENS-ATLANTODENTAL": {
+   "fp": "0a476ce030e63b45",
+   "vermerk": ""
+  },
+  "NB-N11-PROTHESE-FREMDKOERPER": {
+   "fp": "0772ea4cc9bcc5c6",
+   "vermerk": ""
+  },
+  "NB-N12-HUEFT-TITEL-BECKEN-KP": {
+   "fp": "509973e5e1fe4b0a",
+   "vermerk": ""
+  },
+  "NB-N12-HUEFT-TITEL-RECHTS": {
+   "fp": "0020553600d446f7",
+   "vermerk": ""
+  },
+  "NB-N12-BECKEN-TITEL-HUEFTE": {
+   "fp": "0a789f46254748aa",
+   "vermerk": ""
+  },
+  "RH72-ERGEBNIS-AUFZAEHLUNG": {
+   "fp": "e5e48642a2159420",
+   "vermerk": ""
+  },
+  "RH78-NEBENBEFUND-EIGENER-PUNKT": {
+   "fp": "8d706d6dd90aa6e0",
+   "vermerk": ""
+  },
+  "RH72-PUNKT-NEUE-ZEILE": {
+   "fp": "fab50f58031a9ad6",
+   "vermerk": ""
+  },
+  "ERGEBNIS-KOMMAKETTE-EINZEL": {
+   "fp": "3fd7c74a31239caf",
+   "vermerk": ""
+  },
+  "ERGEBNIS-EIN-PUNKT-KOMMA": {
+   "fp": "a41b3fb32a42c3ae",
+   "vermerk": ""
+  },
+  "RH78-KP-UNVERAENDERT": {
+   "fp": "36d15f967e962d43",
+   "vermerk": "19.12.2026 kaiscribe-uebung-korrekturen-1912-n1 (Peter 19:53 „Bitte Kompaktmodus mitverbessern.“): kp – Ergebnis als Aufzählung wie rg (ergebnis_aufzaehlung [rg, kp]); Komma-Kette → je eigenständige Aussage ein Punkt"
+  },
+  "RH76-SEITE-ARTHROSE-ULNA": {
+   "fp": "0b1d7cd189c5fca4",
+   "vermerk": ""
+  },
+  "RH76-SEITE-GLEICH-KP": {
+   "fp": "9b3ec00575e6f3bb",
+   "vermerk": ""
+  },
+  "RH76-ULNA-HANDGELENK": {
+   "fp": "002aa13fb3d1e236",
+   "vermerk": ""
+  },
+  "RH83-UNTERSCHENKELDRITTEL": {
+   "fp": "2c62f76a7553b172",
+   "vermerk": ""
+  },
+  "RH83-KOMPOSITA-SCHULTER": {
+   "fp": "88e85ffed09d56eb",
+   "vermerk": ""
+  },
+  "RH85-TENDINOSE-KALK": {
+   "fp": "d6af5bcbf2f488a2",
+   "vermerk": ""
+  },
+  "RH85-TENDINOSE-KALK-KP": {
+   "fp": "9c89e39b7809b328",
+   "vermerk": ""
+  },
+  "RH85-SUBSCAPULARIS": {
+   "fp": "7772886c6abee134",
+   "vermerk": ""
+  },
+  "RH85-INFRASPINATUS-PRUEF": {
+   "fp": "31a70ea678eb01a6",
+   "vermerk": ""
+  },
+  "RH85-KALK-SCHULTER": {
+   "fp": "061360ba77cb99d4",
+   "vermerk": ""
+  },
+  "RH85-GLENOID-KEIN-CALCAREA": {
+   "fp": "998c81fd09a180d7",
+   "vermerk": ""
+  },
+  "RH85-KALK-ACHILLES": {
+   "fp": "0bb59e04d64064c3",
+   "vermerk": ""
+  },
+  "RH85-KALK-TROCHANTER": {
+   "fp": "fa26de7127e48bbc",
+   "vermerk": ""
+  },
+  "RH85-SONO-UNVERAENDERT": {
+   "fp": "0a86df90b98a4a81",
+   "vermerk": ""
+  },
+  "RH25-MAMMA-ZYSTE-FIBROADENOM": {
+   "fp": "a14b38fbe203a7c7",
+   "vermerk": ""
+  },
+  "RH25-MAMMA-NUR-ZYSTE": {
+   "fp": "f894681a25d8519c",
+   "vermerk": ""
+  },
+  "NB-24-30-DIKTAT-BLEIBT": {
+   "fp": "4cb2fa4a4e41e9e5",
+   "vermerk": ""
+  },
+  "NB-OHNE-VORLAGE-DIKTAT-HINWEIS": {
+   "fp": "f625e8390e557c2f",
+   "vermerk": ""
+  },
+  "RH8-SEGMENT-SCHREIBWEISE": {
+   "fp": "089afa0bfa05af0c",
+   "vermerk": ""
+  },
+  "RH72-ERGEBNIS-AUFZAEHLUNG-KP": {
+   "fp": "cc3feb5e6eb63744",
+   "vermerk": ""
+  },
+  "RH78-NEBENBEFUND-EIGENER-PUNKT-KP": {
+   "fp": "7be6085eff53e700",
+   "vermerk": ""
+  },
+  "RH76-SEITE-ARTHROSE-ULNA-KP": {
+   "fp": "594c1079c186e09f",
+   "vermerk": ""
+  },
+  "RH76-ULNA-HANDGELENK-KP": {
+   "fp": "df97af78ab9f84a0",
+   "vermerk": ""
+  },
+  "RH83-UNTERSCHENKELDRITTEL-KP": {
+   "fp": "8c5906fc18b2dd8c",
+   "vermerk": ""
+  },
+  "RH8-SEGMENT-SCHREIBWEISE-KP": {
+   "fp": "e77399a7f779e053",
+   "vermerk": ""
+  },
+  "NB-GEORG1812-TVT-ANSONSTEN-KP": {
+   "fp": "64db42ddd0e42637",
+   "vermerk": ""
+  },
+  "NB-GEORG1812-VEREINBAR-WIE-DIKTIERT-KP": {
+   "fp": "43bb81f1e0a6446a",
+   "vermerk": ""
+  },
+  "FK-LWS-DIKTAT-FUNKTION-KP": {
+   "fp": "fde580712597c184",
+   "vermerk": ""
+  },
+  "RH133-KP-MIT-AUFZAEHLUNG": {
+   "fp": "cf8efd3b12e0f36e",
+   "vermerk": ""
+  },
+  "RH133-RG-MIT-AUFZAEHLUNG": {
+   "fp": "7679fd3cc7fc9a57",
+   "vermerk": ""
+  },
+  "RH71-KP-MIT-AUFZAEHLUNG": {
+   "fp": "e595c1d410cc0532",
+   "vermerk": ""
+  },
+  "RH71-RG-MIT-AUFZAEHLUNG": {
+   "fp": "740079d4aebe2fa6",
+   "vermerk": ""
+  },
+  "RH26-KP-ZWEI-GELENKE-GRAD": {
+   "fp": "3d6663c702111a4b",
+   "vermerk": ""
+  },
+  "RH109-KP-VERGLEICH-BLEIBT": {
+   "fp": "894c399aacd75958",
+   "vermerk": ""
+  },
+  "RH115-RG-MESSWERT-BLEIBT": {
+   "fp": "eb071a8b72da7728",
+   "vermerk": ""
+  },
+  "RH91-KP-LISTHESE-ERGEBNIS": {
+   "fp": "7275149a03c29119",
+   "vermerk": ""
+  },
+  "RH8-RG-LISTHESE-ERGEBNIS": {
+   "fp": "c223e1c62125f249",
+   "vermerk": ""
+  },
+  "NS-MAMMASONO-ZYSTEN-FIBROADENOM": {
+   "fp": "d243a556daff89ca",
+   "vermerk": ""
+  },
+  "NS-SONO-ABD-ORGAN": {
+   "fp": "5c193ba7793f5205",
+   "vermerk": ""
+  },
+  "NS-SONO-ABD-ORGAN-KP": {
+   "fp": "c55719aa96fde990",
+   "vermerk": ""
+  },
+  "NS-RH2-STEATOSE-KONKREMENT-NIERENZYSTE": {
+   "fp": "3917516712bb897c",
+   "vermerk": ""
+  },
+  "NS-RH2-STEATOSE-KONKREMENT-NIERENZYSTE-KP": {
+   "fp": "f17951e735783565",
+   "vermerk": ""
+  },
+  "NS-THORAX-HERZ": {
+   "fp": "d7449dd4b51909b9",
+   "vermerk": ""
+  },
+  "NS-THORAX-HERZ-KP": {
+   "fp": "e54dd7e96001700c",
+   "vermerk": ""
+  },
+  "NS-HWS-FUNKTION-BEWEGUNG": {
+   "fp": "d21ade3ba40a7021",
+   "vermerk": ""
+  },
+  "NS-HWS-FUNKTION-BEWEGUNG-KP": {
+   "fp": "c52287ea91790345",
+   "vermerk": ""
+  },
+  "NS-DEFILEE-FIBROOSTOSE-DATEN": {
+   "fp": "91e2861981e6d758",
+   "vermerk": ""
+  },
+  "NS-DEFILEE-FIBROOSTOSE-DATEN-KP": {
+   "fp": "9ec6997fc4ef231f",
+   "vermerk": ""
+  },
+  "RH36-SONO-ABD-LK": {
+   "fp": "a1933e544d943de7",
+   "vermerk": ""
+  },
+  "RH36-SONO-ABD-LK-KP": {
+   "fp": "b6ab4f54f307c807",
+   "vermerk": ""
+  },
+  "RH8-WS-WORTLAUT": {
+   "fp": "1f00331e8d809910",
+   "vermerk": ""
+  },
+  "RH8-WS-WORTLAUT-KP": {
+   "fp": "febb3fca95b121dc",
+   "vermerk": ""
+  },
+  "RH36-TITEL-BEFEHL": {
+   "fp": "7eda508d7d91821b",
+   "vermerk": ""
+  },
+  "RH36-TITEL-BEFEHL-KP": {
+   "fp": "1f5ebc6d49f27dac",
+   "vermerk": ""
+  },
+  "RH36-TITEL-STREICHE-ERSETZE": {
+   "fp": "5d7faf0cab494cc2",
+   "vermerk": ""
+  },
+  "RH36-TITEL-STREICHE-ERSETZE-KP": {
+   "fp": "2bcbfb65ccbe7d85",
+   "vermerk": ""
+  },
+  "RH36-TITEL-STATT": {
+   "fp": "25a263fa5179a932",
+   "vermerk": ""
+  },
+  "RH36-TITEL-STATT-KP": {
+   "fp": "d8d1c0888160184c",
+   "vermerk": ""
+  },
+  "RH36-NUR-TEXT": {
+   "fp": "22742d616dfca746",
+   "vermerk": ""
+  },
+  "RH36-NUR-TEXT-KP": {
+   "fp": "e80a8843970fb339",
+   "vermerk": ""
+  },
+  "RH36-LK-KURZFORM": {
+   "fp": "a55c0c23f6486d0e",
+   "vermerk": ""
+  },
+  "RH36-LK-KURZFORM-KP": {
+   "fp": "4a9b4bae367c916c",
+   "vermerk": ""
+  },
+  "RH2-ORGAN-ZUORDNUNG": {
+   "fp": "088b43bddc1a340e",
+   "vermerk": ""
+  },
+  "RH2-ORGAN-ZUORDNUNG-KP": {
+   "fp": "45acbeadc6424ac6",
+   "vermerk": ""
+  },
+  "NB-SENF-KORRIGIEREN-HAND": {
+   "fp": "90ea8d0626868f6d",
+   "vermerk": ""
+  },
+  "NB-PUNKT-STREICHEN": {
+   "fp": "92e2abca9a3c0ffa",
+   "vermerk": ""
+  },
+  "NB-SENF-AUSSER": {
+   "fp": "db64d649a937d8af",
+   "vermerk": ""
+  },
+  "NB-SENF-OHNE-TEIL": {
+   "fp": "5b359a791d60f5c8",
+   "vermerk": ""
+  },
+  "NB-STREICHE-WORTGRUPPE": {
+   "fp": "d18532f06f5bb6ff",
+   "vermerk": ""
+  },
+  "NB-PRUEFZEILE-WEG": {
+   "fp": "42b64cc05c5e2fce",
+   "vermerk": ""
+  },
+  "NB-PUNKT-NICHT-DA": {
+   "fp": "ee146ad5a2e03215",
+   "vermerk": ""
+  },
+  "NSE-RH22-COX-ISG-BDS": {
+   "fp": "5622f6dd1c65a89a",
+   "vermerk": ""
+  },
+  "NSE-RH22-COX-ISG-BDS-KP": {
+   "fp": "d5e0adb7d70a238f",
+   "vermerk": ""
+  },
+  "NSE-RH22-COX-ISG-LINKS": {
+   "fp": "2415e7a5386f6f23",
+   "vermerk": ""
+  },
+  "NSE-RH22-COX-ISG-LINKS-KP": {
+   "fp": "f89f1a52c1dc52d8",
+   "vermerk": ""
+  },
+  "NSE-RH12-PNEUMOTHORAX": {
+   "fp": "8363891cc0c79be5",
+   "vermerk": ""
+  },
+  "NSE-RH12-PNEUMOTHORAX-KP": {
+   "fp": "0caaaaab77a6f9b6",
+   "vermerk": ""
+  },
+  "NSE-KOMBI-BECKEN-HUEFTE-LI": {
+   "fp": "b0dafd93966c7743",
+   "vermerk": ""
+  },
+  "NSE-KOMBI-BECKEN-HUEFTE-LI-KP": {
+   "fp": "3e2daebbc9db632c",
+   "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1: kp-Kombi – Hüftkopf-Sätze im Becken-Fließtext neben Coxarthrose links raus (Gate normalsatz-endgueltig)"
+  },
+  "NSE-KOMBI-SCHULTER-KNIE": {
+   "fp": "c9f63036410c843f",
+   "vermerk": ""
+  },
+  "NSE-KOMBI-SCHULTER-KNIE-KP": {
+   "fp": "7c5c99f654930e15",
+   "vermerk": ""
+  },
+  "NSE-KOMBI-SONO-ABD-LK": {
+   "fp": "71524298895560cb",
+   "vermerk": ""
+  },
+  "NSE-KOMBI-SONO-ABD-LK-KP": {
+   "fp": "5978fd8a81a78cc6",
+   "vermerk": ""
+  },
+  "RH9-EMPHYSEM-INFILTRAT-STEATOSE": {
+   "fp": "cd2a5e99175fe940",
+   "vermerk": ""
+  },
+  "RH9-EMPHYSEM-GERING-ASPEKT": {
+   "fp": "8f65c6ec99998fff",
+   "vermerk": ""
+  },
+  "RH9-EMPHYSEM-AUSGEPRAEGT": {
+   "fp": "6f4565e6122b921d",
+   "vermerk": ""
+  },
+  "RH12-PNEUMOTHORAX-KOMBI-HEMITHORAX": {
+   "fp": "8a983d1fc830b688",
+   "vermerk": ""
+  },
+  "RH10-KLAMMER-LUNGE-ANSAGE": {
+   "fp": "5191aa43761ef0c3",
+   "vermerk": ""
+  },
+  "RFS-DEXA-BEURTEILUNG": {
+   "fp": "3901f35aa334b1af",
+   "vermerk": ""
+  },
+  "RFS-LWS-HOEHENMINDERUNG": {
+   "fp": "a45e095f2d9bce5d",
+   "vermerk": ""
+  },
+  "RFS-INSUFFIZIENZPUNKT": {
+   "fp": "c03049e07cb0f678",
+   "vermerk": ""
+  },
+  "RFS-FUSS-FERSENSPORN-PRUEFZEILE": {
+   "fp": "0fbe432585183f05",
+   "vermerk": ""
+  },
+  "RFS-DEXA-BEURTEILUNG-KP": {
+   "fp": "8a481aff70a0fec6",
+   "vermerk": ""
+  },
+  "RFS-LWS-HOEHENMINDERUNG-KP": {
+   "fp": "c3062d80a0f98032",
+   "vermerk": ""
+  },
+  "RFS-INSUFFIZIENZPUNKT-KP": {
+   "fp": "e1f01dbabf9eac22",
+   "vermerk": ""
+  },
+  "RFS-FUSS-FERSENSPORN-PRUEFZEILE-KP": {
+   "fp": "bb94f402c1255d25",
+   "vermerk": ""
+  },
+  "RFS-RH16-FIBROOSTOSE-STT": {
+   "fp": "9659f9c9908349b3",
+   "vermerk": ""
+  },
+  "RFS-RH10-BEWERTUNG": {
+   "fp": "9a7f5fe23ae61cd1",
+   "vermerk": ""
+  },
+  "RFS-RH16-FIBROOSTOSE-STT-KP": {
+   "fp": "4e0230cd5901aefb",
+   "vermerk": ""
+  },
+  "RFS-RH10-BEWERTUNG-KP": {
+   "fp": "47014c05e2a86027",
+   "vermerk": ""
+  },
+  "RFS-RH17-ECHOARM-VASKULARISATION": {
+   "fp": "ce72baff45c560a3",
+   "vermerk": ""
+  },
+  "RFS-ERGEBNIS-LUECKENLOS": {
+   "fp": "bda97752a07784ea",
+   "vermerk": ""
+  }
+ },
+ "entfernt": {}
+}

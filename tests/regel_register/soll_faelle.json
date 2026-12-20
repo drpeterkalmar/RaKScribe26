@@ -14849,6 +14849,206 @@
    "soll_hinweise": [
     "Plantarer Fersensporn von 5 mm"
    ]
+  },
+  {
+   "id": "RFS-RH16-FIBROOSTOSE-STT",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fibrosdose am Quadrizepssehnenansatz von 5 mm."
+    }
+   ],
+   "regeln": [
+    "rh9-stt-nb-schreibweise"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Regel-Inventar, Regel war eingebaut (rh9) aber ohne Register-Eintrag – Übung RH16 (Nachtrag 7.2 „Fibrosdose“ → Fibroostose); Soll von Hand geprüft",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Fibroostose am Quadrizepssehnenansatz von 5 mm. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nFibroostose am Quadrizepssehnenansatz von 5 mm."
+  },
+  {
+   "id": "RFS-RH10-BEWERTUNG",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "1.0.0.3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180091",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe fleckige Verdichtung im linken Unterlappen im Sinne eines Infiltrats."
+    }
+   ],
+   "regeln": [
+    "rh10-ergebnis-nur-diagnose"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Regel-Inventar, Regel war eingebaut (rh9) aber ohne Register-Eintrag – Übung RH10 (Nachtrag 1.3 „Ins Ergebnis nur die Diagnose, nie den Befundsatz kopieren“, RH9-Muster); Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Geringe fleckige Verdichtung im linken Unterlappen. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nGeringe fleckige Verdichtung im linken Unterlappen im Sinne eines Infiltrats."
+  },
+  {
+   "id": "RFS-RH16-FIBROOSTOSE-STT-KP",
+   "kuerzel": "kp",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fibrosdose am Quadrizepssehnenansatz von 5 mm."
+    }
+   ],
+   "regeln": [
+    "rh9-stt-nb-schreibweise"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Regel-Inventar, Regel war eingebaut (rh9) aber ohne Register-Eintrag – Übung RH16 (Nachtrag 7.2 „Fibrosdose“ → Fibroostose); Soll von Hand geprüft",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Fibroostose am Quadrizepssehnenansatz von 5 mm. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nFibroostose am Quadrizepssehnenansatz von 5 mm."
+  },
+  {
+   "id": "RFS-RH10-BEWERTUNG-KP",
+   "kuerzel": "kp",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "1.0.0.3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "202612180091",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe fleckige Verdichtung im linken Unterlappen im Sinne eines Infiltrats."
+    }
+   ],
+   "regeln": [
+    "rh10-ergebnis-nur-diagnose"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Regel-Inventar, Regel war eingebaut (rh9) aber ohne Register-Eintrag – Übung RH10 (Nachtrag 1.3 „Ins Ergebnis nur die Diagnose, nie den Befundsatz kopieren“, RH9-Muster); Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Geringe fleckige Verdichtung im linken Unterlappen. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nGeringe fleckige Verdichtung im linken Unterlappen im Sinne eines Infiltrats."
+  },
+  {
+   "id": "RFS-RH17-ECHOARM-VASKULARISATION",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Echo arme ovaläre Läsion links bei 2 Uhr von 6 mm ohne vaskulär ist das Zeichen."
+    }
+   ],
+   "regeln": [
+    "rh9-stt-nb-schreibweise"
+   ],
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Regel-Inventar, Regel war eingebaut (rh9) aber ohne Register-Eintrag – Übung RH17 (Nachtrag 8.2 „echo arme“ → echoarme, „vaskulär ist das Zeichen“ → Vaskularisationszeichen); Soll von Hand geprüft",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Echoarme ovaläre Läsion links bei 2 Uhr von 6 mm ohne Vaskularisationszeichen.\n\n## Ergebnis\nEchoarme ovaläre Läsion links bei 2 Uhr von 6 mm ohne Vaskularisationszeichen."
+  },
+  {
+   "id": "RFS-ERGEBNIS-LUECKENLOS",
+   "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“, Inventar E1): Georg 30.11.2026 „Wenn wir Punkte ändern, musst du direkt die Punkte darunter auch ändern“ – Senf 2 Punkte + diktierte Baker-Zyste = 3 Punkte, Punkt 2 gestrichen → 1., 2. lückenlos; Soll von Hand geprüft",
+   "regeln": [
+    "ergebnis-lueckenlos",
+    "nur-befund-senf-korrigieren"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "senf": {
+    "v": 3,
+    "nr": "209912120001",
+    "status": "fertig",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 5 · knie2r · Gelenkspalt medial ggr. verschmälert.",
+     "RH 5 · knie2r · Kleiner Gelenkerguss im Recessus suprapatellaris.",
+     "RH 5 · knie2r · Fissur am Tibiaplateau lateral fraglich.",
+     "RH 5 · knie2r · Ergebnis: Geringgradige Gonarthrose medial."
+    ],
+    "eintraege": [
+     {
+      "id": "e1",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "knie2r",
+      "befund": "auffaellig"
+     }
+    ]
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Senf übernehmen."
+    },
+    {
+     "art": "diktat",
+     "text": "Kleine Baker-Zyste in der Kniekehle."
+    },
+    {
+     "art": "diktat",
+     "text": "Streiche Punkt 2."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial geringgradig verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleine Baker-Zyste in der Kniekehle. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Kleine Baker-Zyste in der Kniekehle."
   }
  ]
 }

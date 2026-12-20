@@ -1,0 +1,356 @@
+{
+ "_doc": "Georgs feste KaiScribe-Regeln aus den Übungen 18.–20.12.2026 (Georg 20.12.2026 10:05: „Behalte die Regeln – das ist ganz wichtig!“), Inventar aus ~/.hermes/skills/radiology/rakscribe26-pipeline/references/georg-regeln-dezember.md (Hermes-Wortlaut, Zitate Georgs in „…“) – kaiscribe-regeln-festschreiben-2012-n1. status: fest (Register-Regel + ≥1 Soll-Fall, Gate) | teil (fest + Rest offen im Auftrag) | offen (Georg hat es gesagt, noch nicht gebaut – auftrag nennt den Job; wird erst „fest“, wenn Regel + Soll-Fall im Register stehen) | ablauf (Arbeitsweise, kein Befundtext). tests/offline/test_festschreibung.py: rot, wenn ein Eintrag verschwindet, eine Register-ID fehlt oder eine Regel keinen Soll-Fall hat.",
+ "regeln": [
+  {
+   "nr": "E1",
+   "bereich": "Ergebnis",
+   "georg": "Ergebnis je Untersuchung, nummeriert (RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“)",
+   "datum": "2026-12-18",
+   "register": [
+    "georg-ergebnis-je-untersuchung",
+    "ergebnis-lueckenlos"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "E1b",
+   "bereich": "Ergebnis",
+   "georg": "Nummerierung als LETZTER Schritt jedes Pfads (RH20 „Es muss immer klappen“) + Gate „unnummerierter Ergebnispunkt = 0“",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "offen",
+   "auftrag": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 1"
+  },
+  {
+   "nr": "E2",
+   "bereich": "Ergebnis",
+   "georg": "Jede Aussage/Diagnose eigener Punkt, Nebenbefunde nie anhängen (RH76 Ulna-Minus, RH78 Os acetabuli/Fibroostosen)",
+   "datum": "2026-12-19",
+   "register": [
+    "rh76-ulna-variante-eigener-punkt",
+    "nb-ergebnis-aufzaehlung"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "E2b",
+   "bereich": "Ergebnis",
+   "georg": "Mamma-Sono: jede Läsion mit Diagnose eigener Punkt, Zysten eigener Punkt (RH17 Fibroadenom + Zysten)",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "offen",
+   "auftrag": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 5"
+  },
+  {
+   "nr": "E3",
+   "bereich": "Ergebnis",
+   "georg": "Wurst-Diktat muss gehen; „Punkt“/„neue Zeile“ zusätzlich",
+   "datum": "2026-12-19",
+   "register": [
+    "nb-ergebnis-aufzaehlung",
+    "nb-regelpruefung-1712",
+    "punkt-satzende"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "E4",
+   "bereich": "Ergebnis",
+   "georg": "Seite/Regionswort nicht im Ergebnis, wenn der Titel sie nennt (RH76, RH43, RH36 „Sonographie Abdomen“)",
+   "datum": "2026-12-19",
+   "register": [
+    "rh76-seitenadjektiv-weg",
+    "nb-regionswort-weg",
+    "rh36-regionswort-sono"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "E5",
+   "bereich": "Ergebnis",
+   "georg": "Ins Ergebnis nur die Diagnose, nie den Befundsatz kopieren (RH10)",
+   "datum": "2026-12-20",
+   "register": [
+    "rh10-ergebnis-nur-diagnose"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "E6",
+   "bereich": "Ergebnis",
+   "georg": "Keine diktierte Diagnose darf verloren gehen (RH12/RH23 Pneumothorax) – Gate",
+   "datum": "2026-12-20",
+   "register": [
+    "nb-selbst-ueben-1712",
+    "rh9-ansage-teilregion",
+    "nb-diktat-ohne-vorlage-bleibt"
+   ],
+   "status": "fest",
+   "auftrag": "RH23 (Pneumothorax-Liste im Gate erweitern) → kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 7"
+  },
+  {
+   "nr": "E7",
+   "bereich": "Ergebnis",
+   "georg": "Vergleichssatz („Befundkonstanz“, „unverändert“, „keine wesentliche Befundänderung“, „im Wesentlichen unverändert“, „stationär“, „idem“ …) = unnummerierter erster Satz; nur Vergleichssatz → Vorbefund übernehmen und in unsere Struktur bringen (RH14)",
+   "datum": "2026-12-20",
+   "register": [
+    "nur-befund-unveraendert",
+    "nur-befund-unveraendert-diktat",
+    "nur-befund-unveraendert-teil"
+   ],
+   "status": "teil",
+   "auftrag": "Varianten + alle Arten → kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 2"
+  },
+  {
+   "nr": "E8",
+   "bereich": "Ergebnis",
+   "georg": "K&L im Ergebnis: gering=2, mäßig=3, hochgradig=4 (RH22)",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "offen",
+   "auftrag": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 6"
+  },
+  {
+   "nr": "E9",
+   "bereich": "Ergebnis",
+   "georg": "Zusatzaussagen („keine wesentliche Pseudarthrose“, „ohne Dislokation“) an den Bezugssatz hängen (RH25-Fraktur)",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "offen",
+   "auftrag": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 4"
+  },
+  {
+   "nr": "E10",
+   "bereich": "Ergebnis",
+   "georg": "Senf übernommen + Nachdiktat zur gleichen Diagnose → verschmelzen, Diktat gewinnt (RH16)",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "offen",
+   "auftrag": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 4"
+  },
+  {
+   "nr": "B1",
+   "bereich": "Befund",
+   "georg": "Diagnose → Beschreibung, immer; Quelle Wortlautliste (Steatose, WS-Degeneration, Coxarthrose, Pneumothorax, Fibroostosen …) – „Wir sagen diagnose und du beschreibst“",
+   "datum": "2026-12-16",
+   "register": [
+    "diagnose-beschreibt",
+    "rh2-steatose-wortlaut",
+    "rh8-ws-wortlaut",
+    "rh76-arthrose-beschreibung-erweiterung"
+   ],
+   "status": "fest",
+   "auftrag": "Coxarthrose/ISG je Seite → kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 6"
+  },
+  {
+   "nr": "B2",
+   "bereich": "Befund",
+   "georg": "Normalsatz raus, sobald eine Läsion/Diagnose derselben Struktur+Seite beschrieben ist – IMMER, jeder Befund, jeder Pfad (RH22 „Fixiere das endgültig!“); Rest des Organ-Normaltexts bleibt (RH2)",
+   "datum": "2026-12-20",
+   "register": [
+    "normalsatz-raus-allgemein",
+    "normalsatz-wortlaut-tabelle",
+    "normalsatz-endgueltig"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "B3",
+   "bereich": "Befund",
+   "georg": "Organbefund in den Absatz seines Organs, vor den Rest-Normalsatz („Die übrigen …“/„Ansonsten …“) (RH2 Nierenzyste, RH10/RH12)",
+   "datum": "2026-12-20",
+   "register": [
+    "rh2-organ-zuordnung",
+    "rh9-klammer-befehl"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "B4",
+   "bereich": "Befund",
+   "georg": "„Im Röntgen sind Tendinosezeichen immer Veränderung am Knochen“ – knöcherne Beschreibung am Ansatz; Verkalkung → „Tendinosis calcarea“ (RH85)",
+   "datum": "2026-12-19",
+   "register": [
+    "rh85-tendinose-roentgen"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "B5",
+   "bereich": "Befund",
+   "georg": "Emphysem: „<Grad> Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz“ (Retrosternalraum nur mit Seitbild) (RH9)",
+   "datum": "2026-12-20",
+   "register": [
+    "rh9-emphysem-beschreibung"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "B6",
+   "bereich": "Befund",
+   "georg": "Aufhellungszone um Hüft-TEP = Lockerungszeichen (RH23)",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "offen",
+   "auftrag": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 7"
+  },
+  {
+   "nr": "B7",
+   "bereich": "Befund",
+   "georg": "Zysten/Herd diktiert → „ohne zystische/solide Läsionen“ anpassen (RH25-Mamma)",
+   "datum": "2026-12-19",
+   "register": [
+    "rh25-sono-zyste-solide-widerspruch"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "T1",
+   "bereich": "Titel/Befehle",
+   "georg": "Titel mit Seite; keine „Hüftprothese“-Überschrift; Becken+Hüfte = Kombi; Funktionsaufnahmen in den Titel",
+   "datum": "2026-12-18",
+   "register": [
+    "georg-titel-seite-becken-hueft-kombi",
+    "georg-funktion-titel"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "T2",
+   "bereich": "Titel/Befehle",
+   "georg": "Seite bei seitloser Leistung (hü, hüop): aus Diktat, sonst Prüfzeile „Seite fehlt“, nie raten",
+   "datum": "2026-12-20",
+   "register": [
+    "georg-titel-seite-becken-hueft-kombi"
+   ],
+   "status": "teil",
+   "auftrag": "harte Regel nach Analyse → kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 8"
+  },
+  {
+   "nr": "T3",
+   "bereich": "Titel/Befehle",
+   "georg": "Region ansagen: Regionswort allein („Knöcherner Hemithorax.“) = Ansage, nie geschrieben (RH12, „Regel passt“)",
+   "datum": "2026-12-20",
+   "register": [
+    "rh9-ansage-teilregion"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "T4",
+   "bereich": "Titel/Befehle",
+   "georg": "Titel-Befehle: „Titel …“, „Ersetze X durch Y“, „statt X Y“, „Nur Text“, „periphere Lymphknotenstationen“ (RH36)",
+   "datum": "2026-12-19",
+   "register": [
+    "rh36-titel-befehle"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "T5",
+   "bereich": "Titel/Befehle",
+   "georg": "Senf-Befehle tolerant („Senf in den Text übernehmen“, „Senf 1 und 3“, „Korrigiere/Streiche Punkt n“, „Senf außer n“) – „Das musst du aufnehmen, wenn ich das sage.“",
+   "datum": "2026-12-20",
+   "register": [
+    "nur-befund-senf-varianten",
+    "nur-befund-senf-nummer",
+    "nur-befund-senf-korrigieren"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "T6",
+   "bereich": "Titel/Befehle",
+   "georg": "„Klammer auf/zu“ → ( )",
+   "datum": "2026-12-20",
+   "register": [
+    "rh9-klammer-befehl"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "T7",
+   "bereich": "Titel/Befehle",
+   "georg": "24/30 ohne Standardbefund; Diktat geht nie verloren",
+   "datum": "2026-12-19",
+   "register": [
+    "nb-diktat-ohne-vorlage-bleibt"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "S1",
+   "bereich": "Schreibweise",
+   "georg": "„Wenn wir Segmente benennen, musst du es immer so schreiben: L4/L5 etc.“ (RH8)",
+   "datum": "2026-12-19",
+   "register": [
+    "rh8-segment-schreibweise"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "S2",
+   "bereich": "Schreibweise",
+   "georg": "mm/cm gemischt → alles mm (RH14/RH17); Grundsatzentscheidung nach Analyse",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "offen",
+   "auftrag": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 Punkt 3 (+ Analyse-Auftrag)"
+  },
+  {
+   "nr": "S3",
+   "bereich": "Schreibweise",
+   "georg": "„Unterschenkeldrittel“ zusammen; „echoarme“ klein+zusammen; „Vaskularisationszeichen“; „ovalär“; „Fibroostose“; kein „Sono“-Rest",
+   "datum": "2026-12-20",
+   "register": [
+    "rh83-komposita-zusammen",
+    "rh9-stt-nb-schreibweise",
+    "rh25-sono-zyste-solide-widerspruch"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "P1",
+   "bereich": "Prüfzeilen",
+   "georg": "Rote Prüfzeilen nie im Diktat-Ablauf stören; gehen an Schreibraum + Vidierung (Seite/Verneinung/Zahl, nicht auflösbare Widersprüche); entfernbar (×, „Prüfzeile weg“)",
+   "datum": "2026-12-20",
+   "register": [
+    "stt-risiko-schreibraum",
+    "nur-befund-pruefzeile"
+   ],
+   "status": "fest"
+  },
+  {
+   "nr": "U1",
+   "bereich": "Umgang",
+   "georg": "Keine Ursachen erklären – „Es muss immer klappen“: an der Wurzel fixen + Gate",
+   "datum": "2026-12-20",
+   "register": [
+    "freigabe-erst-nach-soll"
+   ],
+   "status": "ablauf",
+   "auftrag": "Meldungen an Georg: Ergebnis, nicht Ursache (Folgeauftrags-Vorlagen)"
+  },
+  {
+   "nr": "U2",
+   "bereich": "Umgang",
+   "georg": "Eigener Ablauf = Georgs Entscheidung (BI-RADS-Vorbelegung rg)",
+   "datum": "2026-12-20",
+   "register": [],
+   "status": "ablauf",
+   "auftrag": "anderes Programm (Brücke birads_vorbelegen): Gate 20.12. rot → für rg noch NICHT an (BERICHT-BIRADS-VORBELEGEN-RG-FREI-N1.md)"
+  },
+  {
+   "nr": "U3",
+   "bereich": "Umgang",
+   "georg": "Alles Grüne sofort in Ordi + Übung (18.12.)",
+   "datum": "2026-12-18",
+   "register": [
+    "uebung-paritaet-gate",
+    "freigabe-erst-nach-soll"
+   ],
+   "status": "ablauf",
+   "auftrag": "Einspiel-Folgejob je Abend, Übung gleiche Version"
+  }
+ ]
+}

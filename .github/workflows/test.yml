@@ -250,6 +250,8 @@ jobs:
         run: python tests/offline/test_lektor.py
       - name: Regel-Register (jede freigegebene Befundregel mit Wortlaut in Prompt/Validator/Regeln, Skill 1–13/3a–3af)
         run: python tests/offline/test_regel_register.py
+      - name: Festschreibung – keine Regel darf kippen (Soll-Fall nie gelöscht/abgeschwächt ohne „Georg <Datum>“, Georgs Dezember-Inventar) (kaiscribe-regeln-festschreiben-2012-n1, Georg 20.12.2026)
+        run: python tests/offline/test_festschreibung.py
       - name: Normalsatz-Abgleich endgültig – jeder Ausgang ruft ihn, Struktur/Seite, Gate (kaiscribe-normalsatz-endgueltig-n1, Georg 20.12.2026)
         run: python tests/offline/test_normalsatz_endgueltig.py
       - name: Normalsatz raus allgemein (kaiscribe-normalsatz-raus-allgemein-n1, Georg 19.12.2026)

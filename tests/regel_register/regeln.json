@@ -4560,6 +4560,32 @@
     ]
    },
    "nur_rg": "Brief rh9: kp-Weg nur mit Peters Wort; kp-Kompakt-Soll (NB-N8/N9/N10-KP) bleibt unverändert"
+  },
+  {
+   "id": "rh10-ergebnis-nur-diagnose",
+   "titel": "Ins Ergebnis nur die Diagnose, nie den Befundsatz kopieren (Georg 20.12.2026, Übung RH10 Nachtrag 1.3): beschreibender Satz mit Bewertung („… im Sinne eines Infiltrats“, „kompatibel mit“, „am ehesten“, „passend zu“) → Befund = nur die Beschreibung, Ergebnis = Kurzform der Beschreibung + Bewertung (RH9-Muster); „verdächtig/suspekt auf“ und „vereinbar mit“ bleiben wie diktiert",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH10, Chat RaK Sonstiges) – gebaut in kaiscribe-uebung-korrekturen-20261220-rh9, ins Register nachgetragen kaiscribe-regeln-festschreiben-2012-n1",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "_BEWERTUNG = re.compile(r\",?\\s+(?=(?:im\\s+sinne\\s+(?:einer?|eines|von)|kompatibel\\s+mit|",
+     "def ergebnis_kurzform(b):"
+    ]
+   }
+  },
+  {
+   "id": "rh9-stt-nb-schreibweise",
+   "titel": "STT-Schreibweisen im Nur-Befund-Weg (Georg 20.12.2026, Übung RH16/RH17 Nachtrag 7.2/8.2): „echo arme/echo reiche …“ → klein und zusammen („echoarme“), „vaskulär ist das Zeichen“ → „Vaskularisationszeichen“, „Fibrosdose/Fibrostose“ → „Fibroostose“",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH16/RH17, Chat RaK Sonstiges) – gebaut in kaiscribe-uebung-korrekturen-20261220-rh9, ins Register nachgetragen kaiscribe-regeln-festschreiben-2012-n1",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "lambda m: \"Vaskularisationszeichen\")",
+     "lambda m: \"Fibroostose\" + (m.group(1) or \"\")"
+    ]
+   }
   }
  ],
  "verworfen": [

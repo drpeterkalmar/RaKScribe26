@@ -1413,10 +1413,10 @@ _RELEVANT_ZUSATZ = re.compile(
     r"hepatitis|konkrement|kongrement|lithiasis|"   # n6 (Gutachter g1 RH7)
     r"listhes|nearthros|baastrup|"                   # kaiscribe-uebung-korrekturen-1912-n1 (kp RH91, Georg RH8): Ante-/
     #                                                  Retrolisthese, Nearthrosis interspinosa = Diagnose (Ergebnis)
-    r"ulna[\s-]*(?:minus|plus)|"                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
-    r"höhenminder|höhengemindert",                   # kaiscribe-regeln-festschreiben-2012-n1 (Übung kp RH54 15.12.: „Degenerative
+    r"höhenminder|höhengemindert|"                   # kaiscribe-regeln-festschreiben-2012-n1 (Übung kp RH54 15.12.: „Degenerative
     #                                                  Bandscheibenfachhöhenminderung L3/L4“ fehlte im Ergebnis – Georg „keine
     #                                                  diktierte Diagnose darf verloren gehen“)
+    r"ulna[\s-]*(?:minus|plus)",                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
     re.I)
 _RELEVANT_NEG = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,30}$", re.I)
 
