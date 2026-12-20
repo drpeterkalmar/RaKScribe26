@@ -4637,7 +4637,7 @@
      "def _vb_relevant(s):"
     ],
     "source_code/befund_regeln.py": [
-     "unveränderter\\\\s+befund\\\\s+im\\\\s+vergleich"
+     "unveränderter\\s+befund\\s+im\\s+vergleich"
     ]
    }
   },
@@ -4652,7 +4652,8 @@
      "def _cm_zu_mm(cm, mm):",
      "Einheit umgerechnet: "
     ]
-   }
+   },
+   "nur_rg": "STT-Risikoprüfung läuft rg zuerst, kp erst mit Peters Wort (stt_risiko.kp_an)"
   },
   {
    "id": "rh9-senf-verschmelzen",

@@ -33,6 +33,7 @@ EINSTIEGE = ["source_code/RaKScribe.py", "source_code/nb_sitzung.py", "tools/ueb
              "tools/uebung/uebung_dienst.py"]
 # Weiterleitung → Ziel (der Ausgang mit Abgleich liegt dahinter)
 WEITER = {("nur_befund", "fall_rendern"): "rendern", ("nur_befund", "rendern"): "_rendern",
+          ("nur_befund", "_rendern"): "_rendern_kern",
           ("kompakt", "kette_sitzung"): "Sitzung", ("kompakt", "kette_rechnen"): "fall_rendern",
           ("nb_sitzung", "Sitzung"): "fall_rendern"}
 # Aufrufe ohne (neuen) Befundtext – je mit Grund

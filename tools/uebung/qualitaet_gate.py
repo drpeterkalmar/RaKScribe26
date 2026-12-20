@@ -27,6 +27,12 @@ import os
 import re
 import sys
 
+# rh9-n2 (Georg 20.12.2026, Nachtrag 5, RH14): Vergleichssatz steht unnummeriert vor den Punkten (Sync befund_regeln._UNNUM_RE)
+_VERGLEICHSSATZ = re.compile(r"^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor"
+                             r"|^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.]+)?\s*,?\s+"
+                             r"(?:befundkonstanz|befund\s+konstan|konstanter\s+befund|unverändert|keine\s+(?:wesentliche\s+)?"
+                             r"(?:befund)?änderung|im\s+wesentlichen\s+unverändert|gleichbleibend|stationär|stabil)[^\n]{0,40}$", re.I)
+
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HIER))
 sys.path.insert(0, HIER)
@@ -107,6 +113,7 @@ def pruefungen(text, diktat, relevant):
     ok_nr = True
     for _t, _b, e in a:
         e = [z for z in e if not z.lower().startswith(("vergleich zur", "anmerkung"))
+             and not _VERGLEICHSSATZ.match(z)
              and not re.match(r"(?:ACR|BI-?RADS)\s*:", z, re.I)]      # Mammo-Wertzeilen sind keine Punkte
         if len(e) >= 2 and any(not z.startswith(f"{i}. ") for i, z in enumerate(e, 1)):
             ok_nr = False

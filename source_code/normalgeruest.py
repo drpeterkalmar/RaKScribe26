@@ -3336,7 +3336,7 @@ def normalsatz_raus_text(text, saetze):
 #  3. Was nicht sicher aufzulösen ist → GENAU EINE Prüfzeile (Hinweisleiste = Schreibraum/Vidierung, nie im Diktat).
 # Mammographie-Abschnitte bleiben unberührt (eigene Regeln §14), Mamma-Sono wird abgeglichen. Nie Text verschärfen/erfinden.
 AUSGAENGE = (
-    ("nur_befund", "_rendern"),          # Nur Befund rg (EXE nb_sitzung + Übung), Kompakt-Kette kp, Kombi, Senf, Vorbefund,
+    ("nur_befund", "_rendern_kern"),     # (_rendern = Hülle mit Kürzel-Merker, rh9-n2) Nur Befund rg (EXE nb_sitzung + Übung), Kompakt-Kette kp, Kombi, Senf, Vorbefund,
     #                                      Nachdiktat/Nachbefund, Live-Einarbeitung, Mammo-Kombi (Sono-Teil)
     ("kompakt", "vorschlag"),            # Kompakt-Vorschlag beim Öffnen (Senf/IB Lab/Vorbefund)
     ("normalgeruest", "geruest"),        # Gerüst beim Öffnen (IB Lab/Vorbefund), EXE + Übung
