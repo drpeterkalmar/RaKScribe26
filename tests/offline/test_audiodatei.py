@@ -11,7 +11,7 @@
    Gerät, echtes Aufnahme-Objekt mit WavQuelle; Gast (keine Zwischenablage, kein Strg+V, keine Dialoge); simulierter
    STT-Ausfall → kein Befund, EOL schickt nichts, Schließen meldet „abgebrochen“.
 Aufruf: /usr/bin/python3 tests/offline/test_audiodatei.py"""
-import json, os, pathlib, sys, tempfile, time, wave
+import atexit, json, os, pathlib, shutil, sys, tempfile, time, wave
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import exe_stubs as S  # noqa: E402
@@ -205,6 +205,7 @@ def chirp(pcm, sr, loc, token):
 mod._chirp3_worker = chirp
 mod._llm_aufruf = lambda p: "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrecht.\n\n## Ergebnis\nUnauffällig."
 ORDNER = tempfile.mkdtemp(prefix="rks_audio_cas_")
+atexit.register(shutil.rmtree, ORDNER, True)  # Hetzner-/tmp lief mit 33 Ordnern (1,4 GB) voll
 cas_mod = mod._cas
 
 
