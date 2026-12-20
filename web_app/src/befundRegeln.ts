@@ -188,7 +188,7 @@ const BULLET_RE = /^\s*[-*•–]\s+/;
 // v3.19.8 (Georg 17.11.2026, IB Lab FROG): ebenso „Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS …“.
 // v3.19.13 (Georg 18.11.2026, IB Lab HIPPO): auch „LCE = …“ / „AI = …“ / „CCD = …“. Sync: befund_regeln.py _UNNUM_RE
 // kaiscribe-schulter-ergebnis-n1 (Punkt 65): unnummeriert nur die Einleitung „Vergleich zur Voruntersuchung vom …:“
-export const UNNUM_RE = /^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hüft-Knie-Sprunggelenk-Winkel|^Weitere Winkelmessungen sind den KI-Auswertungsbildern|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)|^(?:ACR|BI-?RADS)\s*:|^Anmerkung:/i;  // kaiscribe-georg-2011-n1 (Punkt 9); ACR/BIRADS kein Punkt (kaiscribe-uebung-geruest-fehlt-n1)
+export const UNNUM_RE = /^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hüft-Knie-Sprunggelenk-Winkel|^Weitere Winkelmessungen sind den KI-Auswertungsbildern|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)|^(?:ACR|BI-?RADS)\s*:|^Anmerkung:|^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor|^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.]+)?\s*,?\s+(?:befundkonstanz|befund\s+konstan|konstanter\s+befund|unverändert|keine\s+(?:wesentliche\s+)?(?:befund)?änderung|im\s+wesentlichen\s+unverändert|gleichbleibend|stationär|stabil)[^\n]{0,40}$/i;  // rh9-n2 Vergleichssatz unnummeriert (Georg 20.12.2026); kaiscribe-georg-2011-n1 (Punkt 9); ACR/BIRADS kein Punkt (kaiscribe-uebung-geruest-fehlt-n1)
 
 // v3.7.4 (Georg 09.10.): Ergebnis-Punkt beginnt groß und endet mit Punkt. Sync: befund_regeln.py satzform
 const SATZENDE = /[.!?:;]$/;

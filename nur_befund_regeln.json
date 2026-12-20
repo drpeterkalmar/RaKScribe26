@@ -28,7 +28,7 @@
   "senf_alle": "^(?:den\\s+|die\\s+)?(?:ganzen\\s+|gesamten\\s+)?(?:senf+|semp?f|vorschlag|vorschläge|vorschlaege)(?:\\s*(?:in|im|ins|zum)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext)|\\s+(?:hinein|rein))?\\s+(?:übernehmen|uebernehmen|übernommen|übernimm|nehmen|einsetzen|einfügen|einfuegen|eingefügt|reinnehmen|hineinnehmen)(?:\\s*(?:in|im|ins|zum)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext)|\\s+(?:hinein|rein))?$",
   "senf_falsch": "^(?:der\\s+)?(?:senf|vorschlag)(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)\\s+(?:ist\\s+)?(?:falsch|stimmt\\s+nicht|nicht\\s+richtig|unrichtig)$",
   "satz_falsch": "^(?:der\\s+)?satz(?:\\s+(?:nummer|nr\\.?))?\\s+(?P<nr>\\d{1,3}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)\\s+(?:ist\\s+)?(?:falsch|stimmt\\s+nicht|nicht\\s+richtig|unrichtig)$",
-  "unveraendert": "^(?:(?P<region>[a-zäöüß][\\wäöüß.\\- ]{1,40}?)\\s+)?(?:(?:im\\s+)?vergleich\\s+(?:zur|zu\\s+der)\\s+(?:voruntersuchung|voraufnahme|vorbefund)\\s+)?(?:unverändert|unveraendert|unveränderter\\s+befund)(?:\\s+(?:zur|zu\\s+der|zum|wie\\s+(?:bei\\s+)?der|im\\s+vergleich\\s+zur)\\s+(?:voruntersuchung|voraufnahme|vorbefund|vorbild|letzten\\s+untersuchung))?$",
+  "unveraendert": "^(?:(?P<region>[a-zäöüß][\\wäöüß.\\- ]{1,40}?)\\s+)?(?:(?:im\\s+)?vergleich\\s+(?:zur|zu\\s+der|zum)\\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\\s+vom\\s+[\\d. ]{4,12}\\d)?\\s*,?\\s+)?(?:unverändert|unveraendert|unveränderter\\s+befund|befundkonstanz|befund\\s+konstanz|befund\\s+konstant|konstanter\\s+befund|keine\\s+(?:wesentliche\\s+)?(?:befund)?änderung|keine\\s+(?:wesentliche\\s+)?befundaenderung|idem|im\\s+wesentlichen\\s+unverändert|im\\s+wesentlichen\\s+unveraendert|gleichbleibend(?:er\\s+befund)?|stationär(?:er\\s+befund)?|stabil(?:er\\s+befund)?|wie\\s+vorbefundet)(?:\\s+(?:zur|zu\\s+der|zum|wie\\s+(?:bei\\s+)?der|im\\s+vergleich\\s+zur)\\s+(?:voruntersuchung|voraufnahme|vorbefund|vorbild|letzten\\s+untersuchung))?$",
   "funktion": "^(?:(?:röntgen\\s+)?(?:der\\s+|die\\s+)?(?P<region>hws|lws|bws|halswirbelsäule|lendenwirbelsäule|brustwirbelsäule)\\s+)?(?:in\\s+(?:2|zwei)\\s+ebenen\\s+)?(?:(?:mit|und|sowie|plus)\\s+)?(?:den\\s+)?(?:[aäe]?f[iu]nktions?(?:aufnahmen?)?|flexion(?:\\s*(?:/|und|-)?\\s*extension)?|inklination(?:\\s*(?:/|und|-)?\\s*reklination)?|ante-?\\s*und\\s+retroflexion)(?:\\s+(?:der|an\\s+der|zur)\\s+(?P<region2>hws|lws|bws|halswirbelsäule|lendenwirbelsäule|brustwirbelsäule))?(?:\\s+(?:gemacht|durchgeführt|angefertigt))?$",
   "titel": "^(?:titel|überschrift|ueberschrift)\\s*(?::|doppelpunkt|,)?\\s+(?P<text>.+)$",
   "nur_text": "^(?:nur|nur\\s+den|nur\\s+noch)\\s*-?\\s*text(?:\\s+(?:ohne\\s+(?:gerüst|vorlage|normaltext)))?$",
@@ -414,7 +414,7 @@
     "Mineralgehalt und Knochenstruktur"
    ]
   ],
-  "weg": "^(?:ihr\\s+befund|your\\s+findings|mit\\s+(?:freundlichen|kollegialen)|mfg\\b|erstbefunder|zweitbefunder|befunder|dr\\.\\s|univ\\.|prim\\.|oa\\s|fa\\s|elektronisch|diktiert|geschrieben|vidiert|sehr\\s+geehrte|liebe\\s+kolleg|zuweis|klinische\\s+angabe|fragestellung|anamnese|indikation|technik\\s*:|untersuchungstechnik)"
+  "weg": "^(?:ihr\\s+befund|your\\s+findings|mit\\s+(?:freundlichen|kollegialen|bestem\\s+dank|besten\\s+dank|dank)|(?:und\\s+)?(?:mit\\s+)?(?:herzliche[mn]?|freundliche[mn]?|kollegiale[mn]?|beste[mn]?)\\s+gr[üu](?:ß|ss)|i\\.\\s?v\\.\\s|i\\.\\s?a\\.\\s|mfg\\b|erstbefunder|zweitbefunder|befunder|dr\\.\\s|univ\\.|prim\\.|oa\\s|fa\\s|elektronisch|diktiert|geschrieben|vidiert|sehr\\s+geehrte|liebe\\s+kolleg|zuweis|klinische\\s+angabe|fragestellung|anamnese|indikation|technik\\s*:|untersuchungstechnik)"
  },
  "stt_risiko": {
   "_doc": "STT-Risikoprüfung (kaiscribe-stt-risiko-pruefung-n1, Go Georg 20.12.2026): Seite/Verneinung/Zahl, rechnerisch ohne KI. Anzeige NUR im Schreibraum und in der Vidier-Ansicht (rote Zeile je Fund mit Satz + Grund + Sprung zum Ton) – nie im Diktierfenster, kein Pop-up, keine Rückfrage an den Arzt, nichts im Befundtext/CAS. rg zuerst; kp erst mit Peters Wort (kp_an).",
@@ -1807,6 +1807,18 @@
   "kuerzel": [
    "rg",
    "kp"
+  ]
+ },
+ "senf_verschmelzen": {
+  "_doc": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg Riegler 20.12.2026 09:20, Übung RH16: „Du musst erkennen, wenn wir Senf übernehmen und etwas dazu diktieren, dass diese Sätze verschmolzen werden.“): ein Diktat-Satz mit derselben Diagnose und ohne andere Struktur als ein übernommener Senf-Satz ersetzt diesen (Diktat gilt), kein zweiter Punkt. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort).",
+  "kuerzel": [
+   "rg"
+  ]
+ },
+ "tep_lockerung": {
+  "_doc": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg Riegler 20.12.2026 09:55, Übung RH23: „eine geringe Aufhellungszone um eine Hüft-Totalendoprothese ist immer ein Lockerungszeichen“): diktierte Aufhellungszone/Lysesaum um TEP/Prothese/Schaft/Pfanne → Ergebnis „… im Sinne von Lockerungszeichen“, Normalsatz „Kein Nachweis von Lockerungszeichen …“/„fest sitzend“ raus. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort).",
+  "kuerzel": [
+   "rg"
   ]
  }
 }

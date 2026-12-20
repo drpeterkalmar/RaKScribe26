@@ -282,6 +282,12 @@ _BULLET_RE = re.compile(r"^\s*[-*•–]\s+")
 # Voruntersuchung vom …:“ (endet mit Doppelpunkt); ein Verlaufsvergleich als Aussage ist der 1. Punkt (georg_2311).
 # kaiscribe-uebung-geruest-fehlt-n1 (Soll-Fall RH1 Mammo): „ACR: B“/„BIRADS: 2“ sind keine Ergebnispunkte (sonst „3. ACR: B“)
 _UNNUM_RE = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hüft-Knie-Sprunggelenk-Winkel"
+                       # kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg 20.12.2026, Nachtrag 5, RH14): der Vergleichssatz
+                       # steht unnummeriert als erster Ergebnis-Satz, die Punkte danach zählen ab 1.
+                       r"|^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor"
+                       r"|^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.]+)?\s*,?\s+"
+                       r"(?:befundkonstanz|befund\s+konstan|konstanter\s+befund|unverändert|keine\s+(?:wesentliche\s+)?"
+                       r"(?:befund)?änderung|im\s+wesentlichen\s+unverändert|gleichbleibend|stationär|stabil)[^\n]{0,40}$"
                        r"|^Weitere Winkelmessungen sind den KI-Auswertungsbildern"
                        r"|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)"
                        r"|^(?:ACR|BI-?RADS)\s*:"
@@ -425,6 +431,30 @@ def _ergebnis_punkte(text):
         abschnitte.append(punkte)
         i = j
     return abschnitte, zeilen, offs
+
+
+# kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg 20.12.2026, Nachtrag 10B/11 RH20: „Es muss immer klappen.“): HARTES
+# GATE über alle Soll- und Übungsfälle – je Abschnitt „## Ergebnis“ mit ≥ 2 zählenden Punkten trägt jeder eine Nummer, und
+# kein einzelner Punkt ist ein Laufsatz ohne Satzzeichen (≥ 24 Wörter, kein Komma/Semikolon – Diktat „in einer Wurst“).
+# Unnummeriert bleiben nur die Zeilen von _UNNUM_RE (Vergleichssatz, ACR/BI-RADS, Anmerkung …).
+def ergebnis_nummern_fehler(text):
+    out = []
+    abschnitte, zeilen, _o = _ergebnis_punkte(text or "")
+    for punkte in abschnitte:
+        z = []
+        for p in punkte:
+            if re.match(r"^(?:acr|bi-?rads)\s*:", p["inhalt"]):
+                break                       # Mammo: nach ACR/BI-RADS folgt nur der Empfehlungs-Absatz (Hausform)
+            if p["zaehlt"]:
+                z.append(p)
+        if len(z) >= 2:
+            out += [f"ohne Nummer: {zeilen[p['k']].strip()[:60]}" for p in z if p["m"] is None or p["mehrdeutig"]]
+        for p in z:
+            w = p["inhalt"].split()
+            ohne_abk = re.sub(r"(?<![\wäöüß])(?:ca|bzw|max|li|re|bds|z\.\s?b|v\.\s?a|o\.\s?b)\.", "", p["inhalt"])
+            if len(w) >= 24 and not re.search(r"[,;:().]", ohne_abk):
+                out.append(f"Laufsatz: {zeilen[p['k']].strip()[:60]}")
+    return out
 
 
 def nummern_edits(text, vorher=None):
@@ -3250,8 +3280,15 @@ def _kl_ergebnis(punkte, dk):
             kern = kern[:-1] if kern.endswith(".") else kern
             p = f"{kern} {kl_klammer(g)}."
             aend.append(f"K&L-Klammer ergänzt (Grad {g})")
-        fertig.append(p)
+        fertig.append(_kl_kurz_weg(p))
     return fertig, aend
+
+
+def _kl_kurz_weg(p):
+    """rh9-n2 (RH16): Senf „… (KL 2)“ + Hausform-Klammer „(Arthrose Grad 2 nach Kellgren & Lawrence)“ → nur die Hausform."""
+    m = re.search(r"\s*\(KL\s?(\d)\)", p or "")
+    k = re.search(r"\(Arthrose Grad (\d) nach Kellgren", p or "")
+    return p[:m.start()] + p[m.end():] if m and k and m.group(1) == k.group(1) else p
 
 
 # eigener Arthrose-Deskriptor der KI („Verschmälerung des medialen Gelenkspaltes mit Osteophyten …“) → Standardsatz statt

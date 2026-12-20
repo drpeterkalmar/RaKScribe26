@@ -11,6 +11,7 @@ Drei Fehlerarten, je Fund {art, nr, satz, grund, ton, zeile}:
   seite      Seite im Satz ≠ Seite der CAS-Leistung/des Titels, oder Seite im Satz ≠ Seite im diktierten Satz (Rohtext)
   verneinung kein/ohne/nicht im Rohtext, im Befund umgedreht (oder umgekehrt)
   zahl       Wert/Einheit im Befund nicht im Rohtext (mm↔cm, Komma, Ziffer)
+  einheit    Vermerk „Einheit umgerechnet“ (Regel rh9-einheit-mm: diktiert cm, im Befund exakt ×10 mm) – kein Fehler
 Zusätzlich (nur wenn vorhanden): zweite Erkennung (Ereignis-Feld „zweit“) uneinig bei Seite/Verneinung/Zahl.
 
 Nur diktierte Zeilen werden gegen den Rohtext geprüft (Standard/Senf/IB Lab/Vorbefund stammen nicht aus dem Ton).
@@ -59,6 +60,16 @@ def _zahlen(s):
         wert = m.group(1).replace(".", ",")
         out.add((wert, (m.group(2) or "").lower().replace("grad", "°")))
     return out
+
+
+def _cm_zu_mm(cm, mm):
+    """(„1,1“, „cm“) und („11“, „mm“) → True (exakt ×10, Regel rh9-einheit-mm)."""
+    if cm[1] != "cm" or mm[1] != "mm":
+        return False
+    try:
+        return abs(float(cm[0].replace(",", ".")) * 10 - float(mm[0].replace(",", "."))) < 1e-9
+    except ValueError:
+        return False
 
 
 def _mit_einheit(z):
@@ -132,6 +143,10 @@ def pruefen(zeilen, leistungen=None, zweit=None):
         if not any(x[1] == "%" for x in zo) and not re.search(r"prozent", orig, re.I):
             zb = {x for x in zb if x[1] != "%"}     # Konzentrationen (Xylonest 1 %) kommen aus dem Standardtext, nicht aus dem Ton
         fehlt = sorted(x for x in _mit_einheit(zb) if x not in zo)
+        um = [(w, c) for w in fehlt for c in zo if _cm_zu_mm(c, w)]
+        if um:                  # rh9-n2 (Georg 20.12.2026, Nachtrag 6.1): mm/cm gemischt → mm umgerechnet = Vermerk, kein Fehler
+            fund("einheit", z, text, "Einheit umgerechnet: " + ", ".join(f"„{c[0]} cm“ → „{w[0]} mm“" for w, c in um))
+            fehlt = [x for x in fehlt if x not in {w for w, _c in um}]
         if fehlt and (zo or re.search(r"\d", orig)):
             w = fehlt[0]
             gleich_zahl = [x for x in zo if x[0] == w[0] and x[1] != w[1]]

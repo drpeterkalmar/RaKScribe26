@@ -4605,6 +4605,111 @@
      "\"einheit_mm\": {"
     ]
    }
+  },
+  {
+   "id": "rh9-nummer-wurzel",
+   "titel": "Nummerierung an der Wurzel (Nachtrag 10B/11, RH20 „Es muss immer klappen“): Diktat ohne Satzzeichen („in einer Wurst“) wird an klaren Grenzen in Sätze geteilt (Hauptwort/Seitenwort → Grad-Wort, „kein…“, Diagnose-Hauptwort) – im Befund und im Ergebnis, je Aussage ein nummerierter Punkt (auch Mamma-Sono: Fibroadenom und Zysten je eigener Punkt, RH17; Coxarthrose je Seite mit K&L-Grad, ISG eigener Punkt, RH22); hartes Gate über alle Soll- und Übungsfälle: kein Ergebnis mit ≥ 2 Punkten ohne Nummer, kein Laufsatz-Punkt (≥ 24 Wörter ohne Satzzeichen); Meldung an Georg: Ergebnis, nicht Ursache",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH14–RH25, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _lauf_teilen(s):",
+     "def _lauf_an():"
+    ],
+    "source_code/befund_regeln.py": [
+     "def ergebnis_nummern_fehler(text):"
+    ],
+    "tools/uebung/soll_faelle.py": [
+     "def nummern_gate(erg, quelle=None):"
+    ]
+   }
+  },
+  {
+   "id": "rh9-vergleichssatz",
+   "titel": "Vergleichssatz/Befundkonstanz (Nachtrag 5/9A/10A, RH14): „Befundkonstanz“, „Befund Konstanz“, „keine (wesentliche) Befundänderung“, „idem“, „im Wesentlichen unverändert“, „gleichbleibend“, „stationär“, „stabil“, „wie vorbefundet“ (mit/ohne „im Vergleich zur Voruntersuchung (vom …)“) = Befehl „unverändert“ (Vorbefund übernehmen, Diktat gewinnt); Vergleichssatz steht UNNUMMERIERT als erster Ergebnis-Satz (diktierte Formel im Wortlaut, Datum der Voruntersuchung eingesetzt), danach 1., 2. …; Vorbefund nur mit „Ergebnis:“ → seine Sätze werden die Beschreibung; Gruß/Unterschrift fallen weg; „Größenstationär“ ist Befund, kein Vergleich",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH14–RH25, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "_VGL_WORT = re.compile(",
+     "def _vb_relevant(s):"
+    ],
+    "source_code/befund_regeln.py": [
+     "unveränderter\\\\s+befund\\\\s+im\\\\s+vergleich"
+    ]
+   }
+  },
+  {
+   "id": "rh9-einheit-vermerk",
+   "titel": "Vermerk „Einheit umgerechnet“ (Nachtrag 6.1): diktiert cm, im Befund nach Regel rh9-einheit-mm exakt ×10 mm → Schreibraum-/Vidier-Zeile „Einheit umgerechnet: „1,1 cm“ → „11 mm““ statt Zahl-Fehler (stt_risiko, nie im Diktat)",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH14–RH25, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/stt_risiko.py": [
+     "def _cm_zu_mm(cm, mm):",
+     "Einheit umgerechnet: "
+    ]
+   }
+  },
+  {
+   "id": "rh9-senf-verschmelzen",
+   "titel": "Senf + Nachdiktat verschmelzen (Nachtrag 7, RH16): Diktat-Satz mit derselben Diagnose und ohne andere Struktur als ein übernommener Senf-Satz ersetzt diesen (Diktat gilt: Größe, Grad, Seite) – ein Punkt, ein Befundsatz; andere Diagnose (Coxarthrose) bleibt eigener Satz",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH14–RH25, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _verschmelzen_mit(D, satz):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"senf_verschmelzen\": {"
+    ]
+   },
+   "nur_rg": "Brief rh9-n2: kp-Weg nur mit Peters Wort – Schalter in nur_befund_regeln.json nur rg"
+  },
+  {
+   "id": "rh9-zusatz-bezug",
+   "titel": "Zusatzaussage an den Bezugssatz (Nachtrag 15, RH25): „keine (wesentliche) Pseudarthrose/Dislokation/Konsolidierung/Fragmentverschiebung …“ hängt an den letzten Fraktur-Satz, „keine Lockerung(szeichen)“ an den Prothesen-/TEP-Satz – im Befund und im Ergebnis-Punkt, kein eigener Satz/Punkt",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH14–RH25, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _zusatz_an_bezug(D, satz):"
+    ]
+   },
+   "nur_rg": "Brief rh9-n2: kp-Weg nur mit Peters Wort – Schalter in nur_befund_regeln.json nur rg"
+  },
+  {
+   "id": "rh9-tep-lockerung",
+   "titel": "STEHENDE REGEL Georg (Nachtrag 13.4, RH23): diktierte Aufhellungszone/Lysesaum um TEP/Prothese/Schaft/Pfanne ist immer ein Lockerungszeichen → Ergebnis „… im Sinne von Lockerungszeichen“, Befund beschreibt wie diktiert, Normalsatz „Kein Nachweis von Lockerungszeichen …“/„fest sitzend“ raus",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH14–RH25, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def tep_lockerung(intern):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"tep_lockerung\": {"
+    ]
+   },
+   "nur_rg": "Brief rh9-n2: kp-Weg nur mit Peters Wort – Schalter in nur_befund_regeln.json nur rg"
+  },
+  {
+   "id": "rh9-marke-rest",
+   "titel": "Doppel-Marke des Gerüsts (Nachtrag 12, RH22): ersetzt ein diktierter Satz die Zeile „Iliosakralgelenke und Symphysenspalt: …“, bleibt „Symphysenspalt: Normal weit …“ für den nicht betroffenen Teil stehen",
+   "quelle": "Georg Riegler 20.12.2026 (Übung RH14–RH25, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def marke_rest(geruest, neu):"
+    ]
+   }
   }
  ],
  "verworfen": [

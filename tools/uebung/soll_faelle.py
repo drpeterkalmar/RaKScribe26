@@ -320,6 +320,18 @@ def einheit_gate(erg, quelle=None):
         return [e["id"] for e in erg if br.einheiten_gemischt((e.get("ist") or {}).get("text") or "")]
 
 
+def nummern_gate(erg, quelle=None):
+    """rh9-n2 (Georg 20.12.2026 „Es muss immer klappen“): [(id, fehler)] aller Ist-Texte mit unnummeriertem Ergebnis-Punkt
+    (≥ 2 Punkte) bzw. Laufsatz; None = Fassung kennt die Prüfung noch nicht."""
+    import befund_kette as BK  # noqa: PLC0415
+    f = BK.fassung(quelle or os.path.join(REPO, "source_code"))
+    with f._eingesetzt():
+        import befund_regeln as br  # noqa: PLC0415
+        if not hasattr(br, "ergebnis_nummern_fehler"):
+            return None
+        return [(e["id"], x) for e in erg for x in br.ergebnis_nummern_fehler((e.get("ist") or {}).get("text") or "")]
+
+
 SOLL_TAG = "20991212"
 
 
@@ -415,6 +427,12 @@ def main():
         # kaiscribe-regeln-festschreiben-2012-n1 (Regel rh9-einheit-mm): HARTES GATE – kein Ist eines Soll-Falls mit mm UND cm
         print(f"{'✅' if not eg else '❌'} SOLL Längenmaße mm und cm gemischt = {len(eg)} {eg[:20]}")
         rot = rot or bool(eg)
+    ng_ = nummern_gate(erg, a.quelle)
+    if ng_ is not None:
+        # rh9-n2 (Regel rh9-nummer-wurzel): HARTES GATE – kein Ergebnis mit unnummeriertem Punkt / Laufsatz
+        print(f"{'✅' if not ng_ else '❌'} SOLL Ergebnis-Punkt ohne Nummer/Laufsatz = {len(ng_)}"
+              + "".join(f"\n   {i}: {x}" for i, x in ng_[:20]))
+        rot = rot or bool(ng_)
     if a.bericht:
         with open(a.bericht, "w", encoding="utf-8") as fh:
             fh.write(bericht_md(faelle, erg))

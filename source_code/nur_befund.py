@@ -21,6 +21,7 @@ Tests: tests/offline/test_nur_befund.py, Soll-Fälle NB-* (tests/regel_register/
 """
 from __future__ import annotations
 
+import contextvars
 import difflib
 import json
 import os
@@ -191,10 +192,19 @@ _LAUF_GRAD = re.compile(r"^(?:gering|geringgradig|geringe[rsn]?|leicht\w*|mäßi
 _LAUF_DIAG = re.compile(r"^[A-ZÄÖÜ][a-zäöüß-]+(?:ose|osen|itis|megalie|hochstand|fraktur|frakturen|erguss|ergüsse|ektasie|"
                         r"sklerose|stenose|parese|atelektase|infiltrat|emphysem|lipomatose|zyste|zysten|steatosis|"
                         r"arthrose|arthrosen|spondylose|elongation|kinking|aneurysma)$")
+_LAUF_SEITE = re.compile(r"^(?:rechts|links|beidseits|bds\.?|beidseitig)$", re.I)   # RH22: „… rechts geringe …“
 _LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "status", "dd", "bi-rads", "birads", "acr"}
 
 
-_LAUF_AN = False   # RH78-Soll (Komma-lose Kette) bricht sonst; Fix RH20 an der Wurzel im Folgejob
+# kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Nachtrag 11 „Es muss immer klappen“): an für die Kürzel der Ergebnis-
+# Aufzählung (nur_befund_regeln.json ergebnis_aufzaehlung.kuerzel, rg + kp seit Peter 19.12. „Kompaktmodus mitverbessern“).
+# Gilt im Befund UND im Ergebnis (RH78: die Fibroostosen stehen dadurch auch im Befund – Nachtrag 13.3).
+_LAUF_KUERZEL = contextvars.ContextVar("nb_lauf_kuerzel", default=None)
+
+
+def _lauf_an():
+    k = _LAUF_KUERZEL.get()
+    return bool(k) and ng.aufzaehlung_an(k)
 
 
 def _lauf_teilen(s):
@@ -205,8 +215,9 @@ def _lauf_teilen(s):
     teile, akt = [], [w[0]]
     for i in range(1, len(w)):
         vor, x = w[i - 1], w[i]
-        grenze = (vor[:1].isupper() and vor.lower() not in _LAUF_NICHT and not vor[-1:].isdigit()
-                  and len(akt) >= 3 and (_LAUF_GRAD.match(x) or _LAUF_DIAG.match(x)))
+        grenze = ((vor[:1].isupper() and vor.lower() not in _LAUF_NICHT and not vor[-1:].isdigit())
+                  or (_LAUF_SEITE.match(vor) and any(w[:1].isupper() for w in akt[1:]))) \
+            and len(akt) >= 3 and (_LAUF_GRAD.match(x) or _LAUF_DIAG.match(x))
         if grenze:
             teile.append(akt)
             akt = []
@@ -240,7 +251,7 @@ def saetze(text):
                 s = s[0].upper() + s[1:] if s[0].islower() else s
                 for s0 in _eigener_punkt(s):    # kaiscribe-rh76-n1: Ulna-Variante eigener Satz
                     for s1 in _befehle_trennen(s0):   # „korrigiere 2 … korrigiere 3 …“ → je Befehl ein Satz
-                        for s in (_lauf_teilen(s1) if _LAUF_AN and befehl(s1) is None else [s1]):   # RH20 (aus, Folgejob)
+                        for s in (_lauf_teilen(s1) if befehl(s1) is None and _lauf_an() else [s1]):   # RH20
                             out.extend(_senf_am_ende(s))
     return out
 
@@ -355,7 +366,8 @@ def befehl(satz) -> Optional[Befehl]:
             r = (g.get("region") or "").strip()
             if re.search(r"vergleich|vorunters|voraufn|vorbefund", r, re.I):
                 r = re.sub(r"^.*?(?:vergleich\s+(?:zur|zu\s+der)\s+\S+)\s*", "", r, flags=re.I).strip()
-            if not r or r.lower() in ("im", "befund", "der befund", "alles", "sonst", "im übrigen", "im uebrigen", "rest"):
+            if not r or r.lower() in ("im", "befund", "der befund", "alles", "sonst", "im übrigen", "im uebrigen", "rest",
+                                    "im wesentlichen", "insgesamt", "der befund im wesentlichen", "befund im wesentlichen"):
                 return Befehl(art)
             if len(r.split()) > 4:
                 return None
@@ -1053,7 +1065,7 @@ _VB_TITEL_WORT = re.compile(r"^(?:röntgen|rö\.?|rx|mrt|mr|ct|sonograph|sonogra
 _VB_ERGEBNIS = re.compile(r"^\s*(?:ergebnis|beurteilung|zusammenfassung|befundergebnis|diagnose)\s*:?\s*", re.I)
 _VB_BEFUND = re.compile(r"^\s*(?:befund|befundbeschreibung|beschreibung)\s*:\s*", re.I)
 _VB_VERGLEICH = re.compile(r"voruntersuchung|voraufnahme|vorbefund|verglichen|im\s+vergleich|vergleich\s+zu|"
-                           r"unverändert|unveraendert|befundkonstan|keine\s+befundänderung|stationär", re.I)
+                           r"unverändert|unveraendert|befundkonstan|keine\s+befundänderung|(?<![\wäöüß])stationär", re.I)   # rh9-n2: „Größenstationär“ ist Befund
 _VB_WERT = re.compile(r"^\s*(?:ACR|BI-?RADS|T-?Score|Z-?Score)\s*:", re.I)
 _MESS = re.compile(r"\d+(?:[,.]\d+)?\s*(?:mm|cm|°|%|ml|grad)(?![\wäöüß])|\b(?:HKA|MAD|KL)\s*[−-]?\d", re.I)
 _ZAHL = re.compile(r"[−-]?\d+(?:[,.]\d+)?")
@@ -1106,6 +1118,7 @@ def vorbefund_zerlegen(text):
         if _VB_WERT.match(z):
             (akt.ergebnis if im_erg else akt.befund).append(z)
             continue
+        z = re.sub(r"(?<=\d)(?=(?:mm|cm)(?![\wäöüß]))", " ", z)   # rh9-n2: „10mm“ → „10 mm“ (Hausform)
         z, gd = standardisieren(ng._NUM.sub("", z).strip())   # erst Ordi-Wortlaut („ggr.“, „o.B.“), dann Sätze
         akt.standard += gd
         for a, e in br.saetze_mit_lage(z) or [(0, len(z))]:
@@ -1159,6 +1172,23 @@ def _vb_block(bloecke, titel, n_abschnitte):
 
 def _zahlen(s):
     return [x.replace(",", ".").replace("−", "-") for x in _ZAHL.findall(s or "")]
+
+
+# rh9-n2 (Nachtrag 5/9A/10A): Vergleichsformeln außer „unverändert“ – Wortlaut für den Vergleichssatz
+_VGL_WORT = re.compile(r"befundkonstanz|befund\s+konstan[tz]|konstanter\s+befund|keine\s+(?:wesentliche\s+)?(?:befund)?änderung|"
+                       r"im\s+wesentlichen\s+unverändert|gleichbleibend(?:er\s+befund)?|(?<![\wäöüß])stationär(?:er\s+befund)?|"
+                       r"(?<![\wäöüß])stabil(?:er\s+befund)?|wie\s+vorbefundet|(?<![\wäöüß])idem(?![\wäöüß])", re.I)
+_VGL_NORM = {"befund konstanz": "Befundkonstanz", "befund konstant": "Befundkonstanz", "befundkonstanz": "Befundkonstanz",
+             "konstanter befund": "Befundkonstanz", "idem": "Befundkonstanz", "wie vorbefundet": "Befundkonstanz",
+             "keine befundänderung": "keine Befundänderung", "keine wesentliche befundänderung": "keine wesentliche Befundänderung",
+             "keine änderung": "keine Änderung", "keine wesentliche änderung": "keine wesentliche Änderung",
+             "stabiler befund": "stabiler Befund", "stationärer befund": "stationärer Befund",
+             "gleichbleibender befund": "gleichbleibender Befund"}
+
+
+def _vb_relevant(s):
+    """rh9-n2 (RH14): Befund fürs Ergebnis – Pathologie-Wort oder Diagnose-/Befund-Hauptwort (Hämangiom, Konkrement …)."""
+    return br.has_pathology(s) or ng.ergebnisrelevant(s)
 
 
 def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(), templates=None, leistungen=None,
@@ -1236,7 +1266,11 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
         m_seite = re.search(r"\b(rechts|links|beidseits)\b", t["titel"] or "", re.I)
         b_seite = m_seite.group(1).lower() if m_seite else None
         bib_hier, bib_erg = [], set()       # bib_erg: gekoppelte Ergebnis-Punkte = ergebnisrelevant (kein Normal-Ergebnis dazu)
-        for s in blk.befund:
+        vb_bef, vb_erg = blk.befund, blk.ergebnis
+        if not vb_bef and vb_erg:           # rh9-n2 (RH14, Nachtrag 5): Brief nur mit „Ergebnis:“ → Beschreibung = seine
+            vb_bef = list(vb_erg)           # Sätze, Ergebnis = die Befunde davon (Normalsätze nicht als Punkt)
+            vb_erg = [x for x in vb_erg if br.has_pathology(x) or ng.ergebnisrelevant(x)]
+        for s in vb_bef:
             if _VB_VERGLEICH.search(s) or cv._empfehlung(s) or _VB_WERT.match(s):
                 continue
             s2, gd = standardisieren(s, "B", b_reg, b_seite, bib_hier)
@@ -1268,12 +1302,13 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
                     saetze.pop(k)
             elif d2 not in saetze:
                 saetze.append(d2)
+        mess_alt = [x for x in mess_alt if x in saetze]     # rh9-n2: vom Diktat ersetzt → heute diktiert, kein Altwert
         bef_neu = [" ".join(saetze).strip()] if saetze else []
         bef_neu += [z for z in ibl_zeilen if z.strip() and z not in bef_neu]
         pz = []
         # ── Ergebnis: Vorbefund-Ergebnis (bzw. aus dem Text abgeleitet) + Konsistenz ──
         erg_vb = []
-        for s in blk.ergebnis:
+        for s in vb_erg:
             if _VB_VERGLEICH.search(s) or cv._empfehlung(s) or _VB_WERT.match(s):
                 continue
             s2, gd = standardisieren(s, "E", b_reg, b_seite, info.setdefault("bibliothek", []))
@@ -1317,19 +1352,23 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
         if mess_alt:
             pz.insert(len(pz) and 1 if mess_abw else 0,
                       f"Messwert aus der Voruntersuchung{vom} übernommen, heute nicht gemessen")
-        dikt_path = [d for d in dikt_hier if br.has_pathology(d) or br.widerspruch_befunde(d)]
+        dikt_path = [d for d in dikt_hier if _vb_relevant(d) or br.widerspruch_befunde(d)]
         erg_vb = [x for x in erg_vb if not any(_teilt_nomen(x, d) for d in dikt_path)]   # Grad: Kopplung gleicht an
         erg_heute = [t["zeilen"][i].strip() for i in erg_i if t["zeilen"][i].strip()]
         erg_dikt = [z for z in erg_heute if any(_norm_satz(z) == _norm_satz(d) or _norm_satz(d) in _norm_satz(z)
                                                 for d in dikt_hier)]
         erg_ibl = [z for z in erg_heute if ibl_saetze and ng.iblb_zeile(z, ibl_saetze) and z not in erg_dikt]
         punkte = erg_vb + [z for z in erg_dikt + erg_ibl if z not in erg_vb]
-        if not any(br.has_pathology(p) or _norm_satz(p) in bib_erg for p in punkte):
+        if not any(_vb_relevant(p) or _norm_satz(p) in bib_erg for p in punkte):
             normal = [z for z in erg_heute if z not in erg_dikt and z not in erg_ibl and not br.has_pathology(z)
                       and not z.startswith("⚠")]
             punkte = [p for p in punkte if br.has_pathology(p)] + normal[:1] + [p for p in punkte if not br.has_pathology(p)
                                                                                  and p not in normal[:1]]
         vgl = ("Im Übrigen unveränderter" if dikt_path else "Unveränderter") + f" Befund im Vergleich zur Voruntersuchung{vom}."
+        m_k = _VGL_WORT.search(str(satz or ""))
+        if m_k:                              # rh9-n2 (Georg 20.12.2026, RH14): diktierte Vergleichsformel bleibt im Wortlaut
+            w_k = _VGL_NORM.get(" ".join(m_k.group(0).lower().split()), m_k.group(0).lower())
+            vgl = f"Im Vergleich zur Voruntersuchung{vom} {w_k}."
         if je:                                               # RH43: Ergebnis je Untersuchung – Vergleich im eigenen
             pass                                             # Abschnitt, ohne Titel davor (steht schon darüber)
         elif regionen and n_abschn >= 2:                     # nur ein Teil unverändert („Knie unverändert“)
@@ -1359,6 +1398,143 @@ def braucht_vorbefund_voll(ereignisse, vb):
             if b is not None and b.art == "unveraendert":
                 return True
     return False
+
+
+# kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg 20.12.2026, Nachtrag 7, RH16): „Du musst erkennen, wenn wir Senf
+# übernehmen und etwas dazu diktieren, dass diese Sätze verschmolzen werden.“ Diktat-Satz mit derselben Diagnose (Kernwort
+# Fibroostose, Arthrose, Erguss …) und ohne andere Struktur als der übernommene Senf-Satz → ersetzt ihn (Diktat gilt: Größe,
+# Grad, Seite), kein zweiter Punkt. Andere Diagnose/Struktur → eigener Satz (Wechsel zur Coxarthrose bleibt).
+_VS_DIAG = re.compile(r"^[\wäöüßÄÖÜ/-]*(?:ose|osen|itis|erguss|ergüsse|fraktur|frakturen|zyste|zysten|ruptur|läsion|läsionen|"
+                      r"ödem|osteophyt|osteophyten|sporn|verkalkung|verkalkungen|tendinose|bursitis)$", re.I)
+_VS_NICHT = {"Grad", "Kellgren", "Lawrence", "Arthrose"}
+
+
+def _vs_stamm(w):
+    w = w.lower().strip(".,;:()")
+    for e in ("en", "n", "e"):
+        if w.endswith(e) and len(w) > 5:
+            return w[:-len(e)]
+    return w
+
+
+def _vs_nomen(satz):
+    return [w.strip(".,;:()") for w in (satz or "").split()[1:] + (satz or "").split()[:1]
+            if w[:1].isupper() and len(w.strip(".,;:()")) > 3 and w.strip(".,;:()") not in _VS_NICHT]
+
+
+# Nachtrag 15 (Georg 20.12.2026 10:02, RH25): verneinte/einschränkende Zusatzaussage → an den Bezugssatz (gleicher Begriff)
+_ZUSATZ_BEZUG = (
+    (re.compile(r"^\s*(?:kein\w*|ohne)\s+(?:wesentliche\w*\s+|relevante\w*\s+|sichere\w*\s+|eindeutige\w*\s+)?(?:hinweis\w*\s+auf\s+"
+                r"(?:eine\w*\s+)?)?(?:pseudarthrose|dislokation|fragmentdislokation|fragmentverschiebung|stufenbildung|"
+                r"konsolidierung|sekundäre\w*\s+dislokation|achsabweichung|refraktur)", re.I),
+     re.compile(r"fraktur|frakturen", re.I)),
+    (re.compile(r"^\s*(?:kein\w*|ohne)\s+(?:wesentliche\w*\s+)?(?:hinweis\w*\s+auf\s+(?:eine\w*\s+)?)?(?:lockerung|"
+                r"protheselockerung|prothesenlockerung|implantatlockerung|materiallockerung|materialbruch)", re.I),
+     re.compile(r"prothese|\btep\b|endoprothese|osteosynthese|implantat|schraube|platte", re.I)),
+)
+
+
+def _zusatz_an_bezug(D, satz):
+    """Index des letzten Satzes, an den diese Zusatzaussage gehört (Fraktur ↔ Pseudarthrose …), sonst None."""
+    if len((satz or "").split()) > 10:
+        return None
+    for zusatz, bezug in _ZUSATZ_BEZUG:
+        if zusatz.match(satz or ""):
+            for k in range(len(D) - 1, max(-1, len(D) - 4), -1):
+                if not D[k].nur_ergebnis and bezug.search(D[k].text) and not re.match(r"^\s*(?:kein|keine|ohne)\b",
+                                                                                         D[k].text, re.I):
+                    return k
+            return None
+    return None
+
+
+def _verschmelzen_an(kuerzel):
+    k = str(kuerzel or "").strip().lower()
+    return bool(k) and k in [str(x).lower() for x in (regeln().get("senf_verschmelzen") or {}).get("kuerzel") or []]
+
+
+def _verschmelzen_mit(D, satz):
+    """Index des übernommenen Senf-Satzes, den dieser Diktat-Satz ergänzt (gleiche Diagnose, keine andere Struktur), sonst None."""
+    n_d = _vs_nomen(satz)
+    diag = {_vs_stamm(w) for w in n_d if _VS_DIAG.match(w)}
+    if len(diag) != 1 or re.match(r"^\s*(?:kein|keine|ohne)\b", satz, re.I):
+        return None
+    rest = {_vs_stamm(w) for w in n_d} - diag
+    treffer = []
+    for k, x in enumerate(D):
+        if x.herkunft != "senf" or x.nur_ergebnis:
+            continue
+        n_s = {_vs_stamm(w) for w in _vs_nomen(x.text)}
+        if diag <= n_s and rest <= n_s:
+            treffer.append(k)
+    return treffer[0] if len(treffer) == 1 else None
+
+
+# kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg 20.12.2026 09:55, Nachtrag 13.4, Übung RH23, STEHENDE REGEL rg): „eine
+# geringe Aufhellungszone um eine Hüft-Totalendoprothese ist immer ein Lockerungszeichen“. Diktierte Aufhellungszone/
+# Lysesaum um TEP/Prothese/Schaft/Pfanne → Ergebnis-Punkt „… im Sinne von Lockerungszeichen“, Befund behält die Beschreibung
+# wie diktiert; Normalsatz „Kein Nachweis von Lockerungszeichen …“ / „fest sitzend“ fällt weg. Nur rg (kp aus bis Peters Wort).
+_TEP_AUFH = re.compile(r"(?:aufhellungs(?:zone|saum|säume|zonen|linie)|lysesaum|lysesäume|osteolyse)\w*[^.]{0,80}?"
+                       r"(?:tep\b|totalendoprothese|endoprothese|prothese|prothesenschaft|schaft|pfanne)", re.I)
+_TEP_NORMAL = re.compile(r"(?:kein\w*\s+(?:nachweis\s+von\s+|hinweis\s+auf\s+|anhalt\w*\s+für\s+)?lockerung\w*|fest\s+sitzend|"
+                         r"festsitzend)", re.I)
+
+
+_MARKE_ZWEI = re.compile(r"^\s*([A-ZÄÖÜ][\wäöüß-]+)\s+und\s+([A-ZÄÖÜ][\wäöüß-]+):\s*(\S.*)$")
+
+
+def marke_rest(geruest, neu):
+    """rh9-n2 (Georg 20.12.2026, RH22): Gerüst-Zeile „Iliosakralgelenke und Symphysenspalt: Normal weit …“ – ersetzt ein
+    diktierter Satz zum ersten Teil (ISG-Arthrose) die ganze Zeile, fehlte der Normalsatz des zweiten Teils (Symphysenspalt)
+    ganz. Kommt der zweite Teil im Befund nirgends mehr vor, steht „Symphysenspalt: Normal weit …“ wieder an der alten
+    Stelle (vor der nächsten erhaltenen Gerüst-Zeile)."""
+    g_z = str(geruest or "").split("\n")
+    n_z = str(neu or "").split("\n")
+    for gi, g in enumerate(g_z):
+        m = _MARKE_ZWEI.match(g)
+        if not m or g in n_z:
+            continue
+        zweit = m.group(2)
+        if any(zweit.lower() in z.lower() for z in n_z):
+            continue
+        if not any(m.group(1).lower()[:6] in z.lower() or "si-gelenk" in z.lower() or "isg" in z.lower() for z in n_z):
+            continue                                   # erster Teil nicht diktiert → Zeile bewusst weg, nichts tun
+        nach = next((z for z in g_z[gi + 1:] if z.strip() and z in n_z), None)
+        if nach is None or nach.startswith("## "):
+            continue
+        k = n_z.index(nach)
+        n_z.insert(k, f"{zweit}: {m.group(3)}")
+    return "\n".join(n_z)
+
+
+def _tep_lockerung_an(kuerzel):
+    k = str(kuerzel or "").strip().lower()
+    return bool(k) and k in [str(x).lower() for x in (regeln().get("tep_lockerung") or {}).get("kuerzel") or []]
+
+
+def _tep_normalsatz(x):
+    """„Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum …)“ / „… fest sitzend“ = Normalsatz."""
+    x = (x or "").strip()
+    return bool(_TEP_NORMAL.search(x)) and (bool(re.match(r"(?:kein|keine|ohne)\b", x, re.I))
+                                           or bool(re.search(r"fest\s?sitzend", x, re.I)))
+
+
+def tep_lockerung(intern):
+    teile = ng._abschnitte(intern)
+    for t in teile:
+        bef_i, erg_i = ng._rest_abschnitt(t)
+        if not any(_TEP_AUFH.search(t["zeilen"][i]) for i in bef_i + erg_i):
+            continue
+        for i in bef_i:
+            z = t["zeilen"][i]
+            neu = [z[a:e] for a, e in br.saetze_mit_lage(z) if not _tep_normalsatz(z[a:e])]
+            if len(neu) != len(br.saetze_mit_lage(z)):
+                t["zeilen"][i] = " ".join(x.strip() for x in neu).strip()
+        for i in erg_i:
+            z = t["zeilen"][i]
+            if _TEP_AUFH.search(z) and not re.search(r"locker", z, re.I):
+                t["zeilen"][i] = z.rstrip().rstrip(".") + " im Sinne von Lockerungszeichen."
+    return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
 
 
 # ───────────────────────────── Rendern ─────────────────────────────
@@ -1472,6 +1648,16 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
 
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
              leistungen=None, antworten=None, kuerzel=None):
+    marke = _LAUF_KUERZEL.set(kuerzel)
+    try:
+        return _rendern_kern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen,
+                             antworten, kuerzel)
+    finally:
+        _LAUF_KUERZEL.reset(marke)
+
+
+def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
+                  leistungen=None, antworten=None, kuerzel=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
     auch Leisten-Klicks als Befehlstext) bzw. {"art": "ersetzen", "alt": <markierter Text>, "text": <Diktat>, "nr": k}
     (Markierung überdiktiert). ziel_start = gemerkte Einstellung des Arztes (Vidierliste/Schreibraum).
@@ -1629,6 +1815,22 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
             b = befehl(s)
             if b is None:
                 nur_e = ergebnis_kopf(s)
+                k_z = _zusatz_an_bezug(D, s) if not nur_e and _verschmelzen_an(kuerzel) else None
+                if k_z is not None:        # rh9-n2 (Georg 20.12.2026, Nachtrag 15, RH25): „keine wesentliche Pseudarthrose“
+                    alt_z = D[k_z]         # gehört an den Fraktur-Satz (Befund + Ergebnis), kein eigener Punkt
+                    z_neu = s.strip().rstrip(".")
+                    D[k_z] = _Satz(alt_z.text.rstrip().rstrip(".") + ", " + z_neu[:1].lower() + z_neu[1:] + ".", alt_z.ordnung,
+                                   alt_z.nur_ergebnis, alt_z.herkunft if alt_z.herkunft != "senf" else "diktat", alt_z.kopf)
+                    rueck.append(lambda k=k_z, w=alt_z: D.__setitem__(k, w))
+                    st.saetze += 1
+                    continue
+                k_v = _verschmelzen_mit(D, s) if not nur_e and _verschmelzen_an(kuerzel) else None
+                if k_v is not None:        # rh9-n2 (Georg 20.12.2026, RH16): Nachdiktat zum übernommenen Senf-Punkt
+                    alt_v = D[k_v]
+                    D[k_v] = _Satz(s, alt_v.ordnung, False, "diktat", alt_v.kopf)
+                    rueck.append(lambda k=k_v, w=alt_v: D.__setitem__(k, w))
+                    st.saetze += 1
+                    continue
                 D.append(_Satz(nur_e or s, ordnung, bool(nur_e)))
                 rueck.append(lambda: D.pop())
                 st.saetze += 1
@@ -1907,6 +2109,9 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
                 k += 1
         intern_neu = _teile_text(zus + rest_t[k:])
     intern_neu = schreibweisen_nb(intern_neu)
+    if _tep_lockerung_an(kuerzel):
+        intern_neu = tep_lockerung(intern_neu)       # rh9-n2 (Georg 20.12.2026, RH23)
+    intern_neu = marke_rest(intern, intern_neu)       # rh9-n2 (RH22): „Symphysenspalt: …“ geht nie verloren
     # kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026): EIN Schlussschritt für jeden Befundtext dieses Wegs (Diktat,
     # Kombi, Senf, Vorbefund, Nachdiktat, Live, Kompakt-Kette) – Diagnose in Befund ODER Ergebnis → Normalsatz derselben
     # Struktur/Seite raus bzw. gekürzt; diktierte Sätze bleiben (Widerspruch dort → Prüfzeile)
