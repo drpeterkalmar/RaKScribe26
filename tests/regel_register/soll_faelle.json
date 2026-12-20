@@ -14015,7 +14015,8 @@
    "id": "NSE-RH22-COX-ISG-LINKS",
    "herkunft": "Georg Riegler 20.12.2026 09:54 „Die Normalsatzprüfung muss immer greifen. Bei jedem Befund. Fixiere das endgültig!“ (Anlass RH22 Becken + Hüftgelenke bds.: Coxarthrose li/re + ISG-Arthrose, „Gelenkflächen glatt und kongruent“ + ISG-Normalsatz blieben; RH12 Pneumothorax) – kaiscribe-normalsatz-endgueltig-n1, Soll von Hand geprüft",
    "regeln": [
-    "normalsatz-endgueltig"
+    "normalsatz-endgueltig",
+    "rh9-marke-rest"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -14038,14 +14039,16 @@
      "text": "Geringgradige Coxarthrose links. Geringe Sakroiliakalgelenksarthrose links."
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nGeringe SI-Gelenksarthrose links.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links."
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nGeringe SI-Gelenksarthrose links.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links.",
+   "soll_geaendert": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
   },
   {
    "id": "NSE-RH22-COX-ISG-LINKS-KP",
    "herkunft": "Georg Riegler 20.12.2026 09:54 „Die Normalsatzprüfung muss immer greifen. Bei jedem Befund. Fixiere das endgültig!“ (Anlass RH22 Becken + Hüftgelenke bds.: Coxarthrose li/re + ISG-Arthrose, „Gelenkflächen glatt und kongruent“ + ISG-Normalsatz blieben; RH12 Pneumothorax) – kaiscribe-normalsatz-endgueltig-n1, Soll von Hand geprüft",
    "regeln": [
     "normalsatz-endgueltig",
-    "kp-mitverbessern-1912"
+    "kp-mitverbessern-1912",
+    "rh9-marke-rest"
    ],
    "art": "kompakt",
    "kuerzel": "kp",
@@ -14068,9 +14071,10 @@
      "text": "Geringgradige Coxarthrose links. Geringe Sakroiliakalgelenksarthrose links."
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nGeringe SI-Gelenksarthrose links.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links.",
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nGeringe SI-Gelenksarthrose links.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links.",
    "browser": false,
-   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)",
+   "soll_geaendert": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
   },
   {
    "id": "NSE-RH12-PNEUMOTHORAX",
@@ -15112,6 +15116,35 @@
    ],
    "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 17:57 „immer entweder mm oder cm“): Regel rh9-einheit-mm; Soll von Hand geprüft",
    "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Fibroostose am Quadrizepssehnenansatz von 14 mm und am Patellaspitzenansatz von 11 mm. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nFibroostose am Quadrizepssehnenansatz von 14 mm und am Patellaspitzenansatz von 11 mm."
+  },
+  {
+   "id": "RH14-EINHEIT-VERMERK",
+   "kuerzel": "rg",
+   "art": "nurbefund",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Knie re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gelenkerguss mit 8 mm Ausdehnung. Kleine Baker-Zyste von 1,2 x 0,8 cm."
+    }
+   ],
+   "regeln": [
+    "rh9-einheit-vermerk",
+    "rh9-einheit-mm"
+   ],
+   "herkunft": "Georg Riegler 20.12.2026 (Übung RH14/RH17, Nachtrag 6.1: cm→mm, Vermerk „Einheit umgerechnet“ nur in der Schreibraum-/Vidier-Zeile, nie im Befund; Vermerk selbst geprüft in tests/offline/test_stt_risiko.py Teil 5) – kaiscribe-uebung-korrekturen-20261220-rh9-n2, Soll von Hand geprüft",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Gelenkerguss mit 8 mm Ausdehnung. Kleine Baker-Zyste von 12 x 8 mm. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Gelenkerguss mit 8 mm Ausdehnung.\n2. Kleine Baker-Zyste von 12 x 8 mm."
   },
   {
    "id": "RFS-EINHEIT-NUR-CM",

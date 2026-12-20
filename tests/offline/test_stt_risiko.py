@@ -57,5 +57,17 @@ z, n = Z.korrekturen_zaehlen([
     {"tag": "20261201", "rh": "RH4", "kuerzel": "rg", "quelle": "markiert", "diff": []}])
 check("4 Korrektur-Zählung je Art 1/1/1 (markiert zählt nicht)", n == 3 and all(len(z[x]) == 1 for x in Z.ARTEN), (n, dict(z)))
 
+# 5 rh9-n2 (Georg 20.12.2026, Nachtrag 6.1, Regel rh9-einheit-vermerk): cm diktiert, im Befund exakt ×10 mm → Vermerk, kein Zahl-Fehler
+LK = [{"kurz": "knier", "text": "Knie re.", "modalitaet": "Röntgen", "seite": "rechts"}]
+fu = Z.fassung_funde("## Ergebnis\n1. Gelenkerguss mit 8 mm Ausdehnung.\n2. Kleine Baker-Zyste von 12 mm.",
+                     [{"art": "diktat", "text": "Gelenkerguss mit 8 mm Ausdehnung. Kleine Baker-Zyste von 1,2 cm.", "ton": [0.0, 5.0]}], LK)
+check("5 cm→mm umgerechnet = Vermerk „Einheit umgerechnet“, kein Zahl-Fehler",
+      [x["art"] for x in fu if x["art"] != "seite"] and all(x["art"] == "einheit" for x in fu if x["art"] != "seite")
+      and any("Einheit umgerechnet" in x["grund"] and "„1,2 cm“ → „12 mm“" in x["grund"] for x in fu), [(x["art"], x["grund"]) for x in fu])
+fu = Z.fassung_funde("## Ergebnis\nKleine Baker-Zyste von 13 mm.",
+                     [{"art": "diktat", "text": "Kleine Baker-Zyste von 1,2 cm.", "ton": [0.0, 5.0]}], LK)
+check("5 falsch umgerechnet (13 mm ≠ 1,2 cm) bleibt Zahl-Fehler", any(x["art"] == "zahl" for x in fu)
+      and not any(x["art"] == "einheit" for x in fu), [(x["art"], x["grund"]) for x in fu])
+
 print("FEHLER" if fails else "ALLES OK", fails)
 sys.exit(1 if fails else 0)
