@@ -20,7 +20,7 @@
    Weiten“ neben Gonarthrose raus), NSE-KOMBI-BECKEN-HUEFTE-LI-KP.
 
 ## Zahlen
-- Soll-Fälle: 358/358 grün, Gate „Normalsatz widerspricht Diagnose“ = 0 (darin auch die schon vorhandenen Soll-Fälle zu
+- Soll-Fälle: 365/365 grün, Gate „Normalsatz widerspricht Diagnose“ = 0 (darin auch die schon vorhandenen Soll-Fälle zu
   RH25, RH2, RH36, RH8, RH76, RH85 je rg + kp).
 - Georgs Übungsfälle (20 RH-Fälle vom 18.12., 23 Fassungen, je rg + kp = 46 Texte): Gate vorher (main) 2 Fälle / 4 Sätze
   (RH22 u. a.) → nachher 0. Auf der VM liegen sonst nur RH57/RH123 vom 09.12. (Probetag, nicht mitgerechnet).
@@ -34,6 +34,7 @@ unauffällig.“ geht neben Peters „Weichteilschwellung am Vorfuß“ jetzt ra
 Abgleich-Laufzeit ~17–21 ms je Befundtext.
 
 ## Arbeitsdateien
+Nach Rebase auf main (inkl. Senf-Prüfzeile, Wortlaut-Training) neu gerechnet: Soll 365/365, Gate 0.
 `~/cj/work/kaiscribe-normalsatz-endgueltig-n1/` (Hetzner): `bin/` (soll_dump, vergleich, block.sh), `georg_faelle.json`,
 `soll_ist.json`, `uebung_ist.json`, `vm/` (Übungsdaten 18.12.).
 
@@ -46,6 +47,6 @@ Abgleich-Laufzeit ~17–21 ms je Befundtext.
 Die Normalsatz-Prüfung läuft jetzt in einem einzigen Schlussschritt für jeden Befund, egal auf welchem Weg er entsteht.
 Sie prüft je Struktur und Seite, auch über Kombi-Untersuchungen hinweg (z. B. Becken + Hüfte).
 Ein Test schlägt Alarm, falls ein neuer Weg den Schritt umgeht.
-Ergebnis: Normalsatz-Widersprüche in Georgs Übungsfällen vorher 2 Fälle → jetzt 0, in allen 358 Soll-Fällen 0.
+Ergebnis: Normalsatz-Widersprüche in Georgs Übungsfällen vorher 2 Fälle → jetzt 0, in allen 365 Soll-Fällen 0.
 Neu als Soll-Fälle: RH22, RH12 und drei Kombi-Arten, je für beide Ansichten.
 Das Einspielen in die Ordi folgt als eigener Schritt am Mac.
