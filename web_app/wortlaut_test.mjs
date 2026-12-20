@@ -1,0 +1,80 @@
+// wortlaut_test.mjs — Reiter „Wortlautliste“ der Übung (kaiscribe-wortlaut-training-n1, Georg 20.12.2026), ohne Netz/Browser.
+// Nur Klick + Diktat: Pause beendet die Aufnahme, nächste offene Zeile, Fortschritt je Schlüssel, Dienst-Client, harte Sperre.
+//   cd web_app && node --experimental-strip-types --no-warnings wortlaut_test.mjs
+import { readFileSync } from 'node:fs';
+import { PausenWaechter, PAUSE_MS, OHNE_SPRACHE_MS, MAX_AUFNAHME_MS, rmsVon, fortschritt, blattFortschritt, naechsteOffene, zeilenArt,
+  zeilenHinweise, wortGetroffen, WortlautDienst, codeAusHash, vorschlagText } from './src/wortlaut/wortlaut.ts';
+
+let fail = 0, n = 0;
+const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
+
+// ── Pause beendet die Aufnahme (erst nach Sprache) ──
+let w = new PausenWaechter(0.02);
+const lauf = (bloecke) => bloecke.map(([rms, t]) => w.block(rms, t));
+check(lauf([[0.001, 0], [0.001, 500], [0.001, 2000]]).every(x => x === 'weiter'), 'Stille vor dem Sprechen beendet nicht');
+w = new PausenWaechter(0.02);
+let r = lauf([[0.001, 0], [0.1, 300], [0.1, 800], [0.001, 900], [0.001, 900 + PAUSE_MS - 10], [0.001, 900 + PAUSE_MS]]);
+check(r.slice(0, 5).every(x => x === 'weiter') && r[5] === 'pause', 'nach Sprache: Pause ≥ PAUSE_MS → Stopp', r);
+w = new PausenWaechter(0.02);
+r = lauf([[0.1, 0], [0.001, 100], [0.1, 900], [0.001, 1000], [0.001, 1000 + PAUSE_MS - 1]]);
+check(r.every(x => x === 'weiter'), 'kurze Atempause (< PAUSE_MS) beendet nicht', r);
+w = new PausenWaechter(0.02);
+check(w.block(0, 0) === 'weiter' && w.block(0, OHNE_SPRACHE_MS) === 'leer', 'ganz ohne Sprache → leer (nichts senden)');
+w = new PausenWaechter(0.02);
+check(w.block(0.1, 0) === 'weiter' && w.block(0.1, MAX_AUFNAHME_MS) === 'max', 'Höchstdauer → Stopp');
+check(PAUSE_MS <= 1500, 'Pause kurz genug fürs Tempo (≤ 1,5 s)', PAUSE_MS);
+check(Math.abs(rmsVon(new Float32Array([0.5, -0.5])) - 0.5) < 1e-9 && rmsVon(new Float32Array(0)) === 0, 'Pegel (RMS)');
+
+// ── Liste / Fortschritt ──
+const z = (key, extra = {}) => ({ z: 1, nr: '1', region: 'Abdomen', befund: 'Steatosis hepatis', beschreibung: 'Die Leber <Grad> echoreich.', ergebnis: '<Grad> Steatosis hepatis.', key, l: 'abd', ...extra });
+const b1 = { name: 'Kurzliste Georg', zeilen: [z('a'), z('b')] };
+const b2 = { name: 'Abdomen', zeilen: [z('a'), z('c'), z('d'), z('e')] };
+const liste = { blaetter: [b1, b2], leistungen: {} };
+const stand = { a: { bestaetigt: true, diktat: 'x' }, c: { diktat: 'y' } };
+check(JSON.stringify(fortschritt(liste, stand)) === JSON.stringify({ erledigt: 1, gesamt: 5 }), 'Fortschritt: gleiche Gruppe in Kurzliste + Blatt zählt einmal', fortschritt(liste, stand));
+check(JSON.stringify(blattFortschritt(b2, stand)) === JSON.stringify({ erledigt: 1, gesamt: 4 }), 'Fortschritt je Blatt');
+check(naechsteOffene(b2, stand, 'a') === 'd', 'nächste offene Zeile (übersprungen: erledigt + schon diktiert)', naechsteOffene(b2, stand, 'a'));
+check(naechsteOffene(b2, stand, 'e') === 'd', 'nächste offene Zeile: am Ende von vorne', naechsteOffene(b2, stand, 'e'));
+check(naechsteOffene({ name: 'x', zeilen: [z('a')] }, stand, 'a') === null, 'alles erledigt → keine');
+const rechnet = new Set(['d']);
+check([zeilenArt('a', stand, null, rechnet), zeilenArt('c', stand, null, rechnet), zeilenArt('d', stand, null, rechnet), zeilenArt('e', stand, 'e', rechnet), zeilenArt('b', stand, null, rechnet)].join() === 'erledigt,neu,rechnet,aufnahme,offen',
+  'Farben: grün erledigt · neu · rechnet · Aufnahme · weiß offen');
+const h = zeilenHinweise(z('a', { befund: 'Steatosis hepatis', beschreibung: 'Erhöhte Echogenität des Leberparenchyms.', ergebnis: '' }));
+check(h[0] === 'Steatosis hepatis' && h.includes('Echogenität') && h.includes('Leberparenchyms') && !h.some(x => x.includes('<')), 'STT-Hinweise: Befund + Fachwörter, ohne Platzhalter', h);
+check(wortGetroffen('Transparenzminderungen', 'Randständige Transparenzminderungen.') && !wortGetroffen('Transparenzminderungen', 'Transparenz Minderungen'), 'Wörter-Blatt: Wort getroffen?');
+check(vorschlagText(z('a')) === 'Die Leber <Grad> echoreich. → <Grad> Steatosis hepatis.' && vorschlagText(z('a', { ergebnis: 'kein Ergebnispunkt' })) === 'Die Leber <Grad> echoreich.', 'Vorschlag-Anzeige wie im Sheet');
+check(codeAusHash('#c=abcdEFGH_-12') === 'abcdEFGH_-12' && codeAusHash('#c=<script>') === null && codeAusHash('') === null, 'Einmal-Code aus #c= (nur gültige Zeichen)');
+
+// ── Dienst-Client ──
+const rufe = [];
+const fake = async (u, init = {}) => {
+  rufe.push([u, init.method || 'GET', init.headers?.Authorization || '', init.body ? JSON.parse(init.body) : null]);
+  if (u.endsWith('/api/anmelden')) return { ok: true, status: 200, json: async () => ({ token: 'T1', kuerzel: 'rg' }) };
+  if (u.endsWith('/api/wortlaut/liste')) return { ok: false, status: 404, json: async () => ({ fehler: 'aus' }) };
+  return { ok: true, status: 200, json: async () => ({ ok: true }) };
+};
+const d = new WortlautDienst('https://dexa.example.ts.net:8555/', fake);
+await d.anmelden('rg', 'pw');
+await d.bestaetigen('abdomen|leber|steatosis hepatis');
+await d.befund('k', 'Diktat.', {});
+check(rufe[1][0] === 'https://dexa.example.ts.net:8555/api/wortlaut/bestaetigen' && rufe[1][2] === 'Bearer T1' && rufe[1][3].key === 'abdomen|leber|steatosis hepatis', 'Bestätigen mit Token an den eigenen Dienst', rufe[1]);
+check(rufe[2][3].diktat === 'Diktat.' && rufe[2][0].endsWith('/api/wortlaut/befund'), 'Befund: Diktat an die Kette des Dienstes');
+let msg = '';
+try { await d.liste(); } catch (e) { msg = e.message; }
+check(msg === 'Die Wortlautliste ist gerade ausgeschaltet', 'Schalter aus → klare Meldung', msg);
+
+// ── Quelltext: harte Sperre, nur Klick + Diktat, eigenständig ──
+const app = readFileSync(new URL('./src/wortlaut/WortlautApp.tsx', import.meta.url), 'utf8');
+check(/sperreEinrichten\(window/.test(app), 'Sperre wie die Übung (nur STT/Befund-KI/Drive/Dienst)');
+check(!/clipboard|sendBeacon|window\.open|alert\(|confirm\(|prompt\(/.test(app), 'keine Zwischenablage/Dialoge/Fenster');
+check(/onClick=\{\(\) => void tippen\(z\)\}/.test(app) && /stoppenRef\.current\(a\.key\)/.test(app), 'Zeile antippen = Aufnahme; Pause stoppt');
+check(/bestaetigen\(vorige\)/.test(app), 'nächste Zeile antippen bestätigt die vorige');
+check(/transcribeFullAudioWithGoogle/.test(app) && /applyMisheard/.test(app), 'gleiche Spracherkennung (chirp_3) + Fehlhör-Liste wie die Übung');
+check(/versucheAnthropic\('gen'/.test(app), 'Beschreibungs-Schritt: Claude wie in der Übung');
+const css = readFileSync(new URL('./src/wortlaut/wortlaut.css', import.meta.url), 'utf8');
+check(/min-height: 64px/.test(css) && /min-height: 44px/.test(css), 'Touch-Ziele groß (Zeile ≥ 64 px, Reiter ≥ 44 px)');
+const haupt = readFileSync(new URL('./index.html', import.meta.url), 'utf8') + readFileSync(new URL('./src/App.tsx', import.meta.url), 'utf8');
+check(!/wortlaut/i.test(haupt), 'Haupt-App (Ordi/Übung) kennt den Reiter nicht (eigener Bau)');
+
+console.log(`\n${n - fail}/${n} grün`);
+process.exit(fail ? 1 : 0);

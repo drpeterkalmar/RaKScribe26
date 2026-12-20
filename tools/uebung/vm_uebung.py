@@ -115,9 +115,54 @@ def ks_dateien(wurzel):
     return aus
 
 
+# kaiscribe-wortlaut-training-n1: Reiter „Wortlautliste“ = eigenständiges Modul – kommt nur mit, wenn seine Dateien da sind
+# (spurlos entfernbar: Dateien löschen, nächstes einspielen spiegelt prog ohne sie)
+WORTLAUT_PROG = ('wortlaut_modul.py', 'wortlaut_liste.json')
+
+
+def wortlaut_web_bauen(ziel):
+    """Eigener Web-Bau des Reiters (web_app/wortlaut/, Basis /wortlaut/) → None, wenn es den Reiter nicht (mehr) gibt."""
+    w = os.path.join(REPO, 'web_app')
+    if not os.path.isfile(os.path.join(w, 'wortlaut', 'vite.config.ts')):
+        return None
+    r = subprocess.run(['npx', 'vite', 'build', '--config', 'wortlaut/vite.config.ts', '--outDir', ziel, '--emptyOutDir'],
+                       cwd=w, capture_output=True, text=True, timeout=600)
+    if r.returncode or not os.path.isfile(os.path.join(ziel, 'index.html')):
+        raise SystemExit('UEBUNG_VM FEHLER Wortlaut-Web-Bau ' + (r.stdout + r.stderr)[-800:])
+    return ziel
+
+
+def wortlaut_holen(ziel):
+    """Ergebnisse des Reiters (<B>\\wortlaut\\<kürzel>.json, nur Wortlaut – keine Patientendaten) → ziel. → ok"""
+    with tempfile.TemporaryDirectory() as t:
+        q = AV.quelle(t)
+        p = os.path.join(t, 'wl_holen.ps1')
+        with open(p, 'w', encoding='utf-8-sig') as f:
+            f.write("$d = '%s\\wortlaut'\n"
+                    "if (-not (Test-Path $d)) { 'WL_LEER'; exit 0 }\n"
+                    "Get-ChildItem $d -Filter '??.json' | ForEach-Object { 'WL_DATEI ' + $_.Name + ' ' + "
+                    "[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)) }\n'WL_ENDE'\n" % B)
+        rc, aus = AV.ps(q, p, '', '', 300)
+    if 'WL_LEER' in aus:
+        return True
+    if rc or 'WL_ENDE' not in aus:
+        print('UEBUNG_VM WORTLAUT holen fehlgeschlagen', aus.strip()[-200:])
+        return False
+    import base64  # noqa: PLC0415
+    os.makedirs(ziel, exist_ok=True)
+    for z in aus.splitlines():
+        m = re.match(r'^WL_DATEI ([a-z]{2}\.json) ([A-Za-z0-9+/=]+)$', z.strip())
+        if m:
+            with open(os.path.join(ziel, m.group(1)), 'wb') as f:
+                f.write(base64.b64decode(m.group(2)))
+    return True
+
+
 def paket(t):
     web = os.path.join(t, 'web')
     web_bauen(web)
+    wl_web = wortlaut_web_bauen(os.path.join(t, 'wortlaut_web')) if all(
+        os.path.isfile(os.path.join(HIER, n)) for n in WORTLAUT_PROG) else None
     z = os.path.join(t, 'paket.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for n in PROG:
@@ -126,6 +171,13 @@ def paket(t):
         zf.write(os.path.join(REPO, 'tests', 'regel_register', 'soll_faelle.json'), 'prog/soll_faelle.json')   # Gate: Soll-Fälle
         for p, n in ks_dateien(REPO):                   # Gerüst wie in der Ordi: KaiScribe-Code der eingespielten Fassung
             zf.write(p, 'prog/ks/' + n)
+        if wl_web:                                      # Reiter „Wortlautliste“ (eigenständiges Modul)
+            for n in WORTLAUT_PROG:
+                zf.write(os.path.join(HIER, n), 'prog/' + n)
+            for d, _s, fs in os.walk(wl_web):
+                for f in fs:
+                    p = os.path.join(d, f)
+                    zf.write(p, 'prog/wortlaut_web/' + os.path.relpath(p, wl_web).replace(os.sep, '/'))
         for d, _s, fs in os.walk(web):
             for f in fs:
                 p = os.path.join(d, f)

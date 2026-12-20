@@ -297,6 +297,11 @@ jobs:
         run: node --experimental-strip-types --no-warnings uebung_test.mjs
       - name: Übungsdienst VM (Maske anonym, Ablage Word, Lösung erst nach Abgabe ohne Vergleich, Sperre 0 Ausgänge) (kaiscribe-uebung-n1)
         run: python tests/offline/test_uebung.py
+      - name: Übung – Reiter „Wortlautliste“ (eigenständiges Modul, Schalter-Datei, entfernbar, Lernweg bestätigter Wortlaute) (kaiscribe-wortlaut-training-n1)
+        run: python tests/offline/test_wortlaut_modul.py
+      - name: Übung – Reiter „Wortlautliste“ Web (Pause stoppt, nächste offene Zeile, Sperre) (kaiscribe-wortlaut-training-n1)
+        working-directory: web_app
+        run: node --experimental-strip-types --no-warnings wortlaut_test.mjs
       - name: Übung – Versionen umschalten + automatisch aktuell (kaiscribe-uebung-versionen-n1)
         run: python tests/offline/test_uebung_versionen.py
       - name: Übung – Gerüst wie in der Ordi, Fälle für kp+rg, Lösung ohne Vergleich (kaiscribe-uebung-ordi-setting-n1)

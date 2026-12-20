@@ -414,7 +414,8 @@ check("SPERRE: 0 ausgehende Verbindungen/Unterprozesse aus dem Dienst", ausgaeng
 # ── Teil 3: statische Sperre ──
 ERLAUBT = {"__future__", "argparse", "json", "mimetypes", "os", "re", "sys", "threading", "urllib.parse", "http.server",
            "uebung_kern", "datetime", "difflib", "hashlib", "hmac", "html", "io", "secrets", "zipfile", "zoneinfo",
-           "ki_maske", "befund_kette"}   # cas-leistungen-n1: befund_kette = EXE-Kette im Prozess (eigene Prüfung unten)
+           "ki_maske", "befund_kette",   # cas-leistungen-n1: befund_kette = EXE-Kette im Prozess (eigene Prüfung unten)
+           "wortlaut_modul"}   # wortlaut-training-n1: Reiter „Wortlautliste“ (optional, eigene Sperre: test_wortlaut_modul.py)
 AUSGANG = ("casdb", "bruecke", "roboter", "cas_auftrag", "sm_einfuegen", "einfuegen", "plaza", "elga", "marc", "teleimage",
            "speechmagic", "clipboard", "pynetdicom", "pydicom", "smtplib", "urllib.request", "http.client", "requests",
            "subprocess", "socket", "ctypes", "win32", "pywinauto", "ftplib", "ssl")

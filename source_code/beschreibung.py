@@ -102,6 +102,72 @@ def schluessel(prompt):
     return hashlib.sha256(prompt.encode("utf-8")).hexdigest()
 
 
+# ───────────────────────────── Bestätigte Wortlaute (kaiscribe-wortlaut-training-n1) ─────────────────────────────
+# Georg 20.12.2026: „ein kleines Übungsprogramm, wo man unsere Wortlautliste mittels Diktat übt, damit du dir diese merken
+# kannst“. Im Reiter „Wortlautliste“ der Übung bestätigte Zeilen (Diktat → Beschreibung + Ergebnis der Kette) landen über
+# tools/wortlaut/training.py regeln in georg_wortlaute.json (Repo-Wurzel, EXE-Bündel, Übungs-Fassung). Kommt derselbe
+# Abschnitt mit demselben Diktat wieder (gleiche Untersuchung, gleiche Sätze), gilt die bestätigte Antwort – OHNE KI,
+# geprüft wie jede KI-Antwort (pruefen). Andere Grade/Formulierungen: die Wortlaute stehen der KI als Ordi-Wortlaute zur
+# Verfügung. Datei fehlt/leer → KaiScribe wie vorher. Rücknahme: "aktiv": false.
+GEORG_DATEI = "georg_wortlaute.json"
+HINWEIS_GEORG = "Beschreibung nach bestätigtem Wortlaut (Wortlaut-Training)"
+_GEORG = {}
+
+
+def abschnitt_schluessel(prompt):
+    """Schlüssel eines Beschreibungs-Prompts NUR aus <abschnitt> (Titel, Sätze mit Art, Ergebnis) + <diktierte_saetze> –
+    unabhängig vom festen Kopf und den Ordi-Wortlauten (die sich mit jeder neuen Regel ändern). "" = kein solcher Prompt."""
+    t = prompt or ""
+    a, e = t.find("<abschnitt>"), t.find("</abschnitt>")
+    d1, d2 = t.find("<diktierte_saetze>"), t.find("</diktierte_saetze>")
+    if a < 0 or e < a or d1 < 0 or d2 < d1:
+        return ""
+    return hashlib.sha256((t[a:e] + "\n" + t[d1:d2]).encode("utf-8")).hexdigest()
+
+
+def _georg_datei():
+    p = os.environ.get("KAISCRIBE_GEORG_WORTLAUTE")
+    if p:
+        return p
+    for d in (_HIER, os.path.dirname(_HIER), getattr(sys, "_MEIPASS", "")):
+        q = os.path.join(d, GEORG_DATEI) if d else ""
+        if q and os.path.isfile(q):
+            return q
+    return ""
+
+
+def georg_eintraege():
+    """Aktive bestätigte Wortlaute (einmal je Dateistand geladen; fehlt die Datei → [])."""
+    p = _georg_datei()
+    try:
+        stand = (p, os.path.getmtime(p)) if p else ("", 0)
+    except OSError:
+        stand = (p, 0)
+    if _GEORG.get("stand") != stand:
+        ee = []
+        if p:
+            try:
+                with open(p, encoding="utf-8") as f:
+                    ee = [e for e in (json.load(f).get("eintraege") or []) if isinstance(e, dict) and e.get("aktiv", True)]
+            except (OSError, ValueError, AttributeError):
+                ee = []
+        idx = {}
+        for e in ee:
+            for x in e.get("abschnitte") or []:
+                if isinstance(x, dict) and x.get("schluessel") and isinstance(x.get("antwort"), str):
+                    idx.setdefault(str(x["schluessel"]), x["antwort"])
+        _GEORG.clear()
+        _GEORG.update(stand=stand, eintraege=ee, index=idx)
+    return _GEORG["eintraege"]
+
+
+def georg_antwort(prompt):
+    """Bestätigte Antwort für genau diesen Abschnitt + dieses Diktat, sonst None."""
+    georg_eintraege()
+    k = abschnitt_schluessel(prompt)
+    return _GEORG.get("index", {}).get(k) if k else None
+
+
 def _prompt_datei():
     for d in (_HIER, os.path.dirname(_HIER), getattr(sys, "_MEIPASS", "")):
         p = os.path.join(d, "radiology_prompt.txt") if d else ""
@@ -260,6 +326,11 @@ def _ordi_wortlaute(titel, max_n=60):
     except Exception:            # noqa: BLE001 – ohne Bibliothek wie vorher
         return []
     out = []
+    for e in georg_eintraege():          # wortlaut-training-n1: bestätigte Wortlaute der Region zuerst
+        if reg and e.get("region") == reg and str(e.get("beschreibung") or "").strip():
+            erg = str(e.get("ergebnis") or "").strip()
+            out.append(f"- {e.get('befund')} (bestätigt, Diktat „{e.get('diktat')}“): Befundtext „{e['beschreibung'].strip()}“"
+                       + (f" · Ergebnis „{erg}“" if erg else ""))
     for e in (sb.daten().get("eintraege") or []):
         if not e.get("aktiv", True) or e.get("nr") in aus or e.get("art") not in ("patho", "neben"):
             continue
@@ -539,6 +610,7 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
     zeilen = intern.split("\n")
     ohne_ki = verworfen = False
     je = {}                               # RH43: Titel → Hinweis (je Abschnitt höchstens EINE Zeile)
+    georg = set()                         # wortlaut-training-n1: Abschnitte mit bestätigtem Wortlaut (ohne KI)
     for a, e, titel in _abschnitte(intern):
         dikt = _diktat_im_abschnitt(zeilen, a, e, diktiert)
         if not dikt or not any(_patho(d) for d in dikt):
@@ -551,8 +623,13 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
         p = prompt_bauen(titel, saetze, ergebnis, dikt, roh)
         k = schluessel(p)
         if k not in antworten:
-            res.prompts.append({"id": k, "prompt": p})
-            continue
+            g = georg_antwort(p)         # wortlaut-training-n1: bestätigter Wortlaut für genau diesen Abschnitt → ohne KI
+            if g is None:
+                res.prompts.append({"id": k, "prompt": p})
+                continue
+            antworten = dict(antworten)
+            antworten[k] = g
+            georg.add(titel)
         a_roh = antworten[k]
         if isinstance(a_roh, dict):
             ohne_ki = True
@@ -579,7 +656,7 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
             continue
         zeilen = neu_zeilen
         res.neu += neu
-        je[titel] = HINWEIS_OK
+        je[titel] = HINWEIS_GEORG if titel in georg else HINWEIS_OK
         alt = [s["text"] for s in saetze if s["nr"] in {x["nr"] for x in ant["ersetzen"]}]
         res.beschreibungen.append({"titel": titel, "diktat": " ".join(dikt), "alt": " ".join(alt),
                                    "neu": " ".join(neu)})
@@ -595,7 +672,7 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
         res.hinweise = [f"{t}: {h}" if t else h for t, h in je.items()]
         return res
     if res.neu:
-        res.hinweise.append(HINWEIS_OK)
+        res.hinweise.append(HINWEIS_GEORG if je and all(h == HINWEIS_GEORG for h in je.values()) else HINWEIS_OK)
     if ohne_ki:
         res.hinweise.append(HINWEIS_OHNE_KI)
     if verworfen:

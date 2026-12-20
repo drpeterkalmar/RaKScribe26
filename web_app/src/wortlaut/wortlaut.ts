@@ -1,0 +1,148 @@
+// Reiter „Wortlautliste“ der KaiScribe-Übung (kaiscribe-wortlaut-training-n1, Georg Riegler 20.12.2026) – reine Logik.
+// Eigenständiges Modul: eigene Seite (web_app/wortlaut/index.html), eigener Dienst-Teil (tools/uebung/wortlaut_modul.py).
+// Bedienung NUR Klick + Diktat (Nachtrag 1): Zeile antippen → Aufnahme startet sofort → Pause bzw. erneutes Tippen stoppt →
+// Ergebnis in der Zeile. Nächste Zeile antippen = vorige bestätigt. Falsch → dieselbe Zeile nochmal (letztes Diktat gilt).
+// Test: web_app/wortlaut_test.mjs (ohne Netz/Browser).
+
+export type Zeile = { z: number; nr: string; region: string; struktur?: string; befund: string; grad?: string; art?: string;
+  beschreibung: string; ergebnis: string; n?: string; schwierig?: boolean; wort?: boolean; key: string; l: string };
+export type Blatt = { name: string; zeilen: Zeile[] };
+export type Liste = { blaetter: Blatt[]; leistungen: Record<string, { text?: string }>; stand?: string };
+export type ZeilenStand = { bestaetigt?: boolean; diktat?: string; beschreibung?: string; ergebnis?: string; normal_weg?: string[];
+  zeit?: string; hinweise?: string[]; versuche?: number };
+export type Stand = Record<string, ZeilenStand>;
+export type KetteErgebnis = { fassung?: string; text: string; hinweise: string[]; prompts: { id: string; prompt: string }[];
+  system_beschreibung?: string; beschreibung: string; ergebnis: string; normal_weg: string[]; titel?: string; untersuchung?: string };
+export type Antworten = Record<string, string | { ohne_ki: string }>;
+
+export const BALKEN = 'ÜBUNG – Wortlautliste · nichts geht in die Ordi';
+/** Pause, die eine Aufnahme beendet (nach erkannter Sprache), und Grenzen. */
+export const PAUSE_MS = 1200;
+export const MAX_AUFNAHME_MS = 25_000;
+export const OHNE_SPRACHE_MS = 8000;
+
+/** Pausen-Erkennung über den Pegel (RMS je Block): erst nach Sprache zählt Stille. */
+export class PausenWaechter {
+  private sprache = false;
+  private stilleSeit = -1;
+  private start = -1;
+  schwelle: number;
+  constructor(schwelle = 0.015) { this.schwelle = schwelle; }
+  /** rms eines Blocks + Zeit (ms) → 'weiter' | 'pause' (Sprache und danach PAUSE_MS still) | 'leer' (zu lange nichts) | 'max'. */
+  block(rms: number, t: number): 'weiter' | 'pause' | 'leer' | 'max' {
+    if (this.start < 0) this.start = t;
+    if (t - this.start >= MAX_AUFNAHME_MS) return 'max';
+    if (rms >= this.schwelle) { this.sprache = true; this.stilleSeit = -1; return 'weiter'; }
+    if (!this.sprache) return t - this.start >= OHNE_SPRACHE_MS ? 'leer' : 'weiter';
+    if (this.stilleSeit < 0) this.stilleSeit = t;
+    return t - this.stilleSeit >= PAUSE_MS ? 'pause' : 'weiter';
+  }
+  get hatteSprache(): boolean { return this.sprache; }
+}
+
+export const rmsVon = (d: Float32Array): number => {
+  let s = 0;
+  for (let i = 0; i < d.length; i++) s += d[i] * d[i];
+  return d.length ? Math.sqrt(s / d.length) : 0;
+};
+
+/** Erledigt = bestätigt. Zählung über eindeutige Schlüssel (Kurzliste/„Automatisch übernommen“ = dieselben Gruppen). */
+export function fortschritt(liste: Liste | null, stand: Stand): { erledigt: number; gesamt: number } {
+  const keys = new Set<string>();
+  for (const b of liste?.blaetter || []) for (const z of b.zeilen) keys.add(z.key);
+  let erledigt = 0;
+  for (const k of keys) if (stand[k]?.bestaetigt) erledigt++;
+  return { erledigt, gesamt: keys.size };
+}
+
+export function blattFortschritt(b: Blatt, stand: Stand): { erledigt: number; gesamt: number } {
+  return { erledigt: b.zeilen.filter(z => stand[z.key]?.bestaetigt).length, gesamt: b.zeilen.length };
+}
+
+/** Nächste offene Zeile nach `nach` (gleiches Blatt, dann ab Anfang) – null, wenn alles erledigt. */
+export function naechsteOffene(b: Blatt, stand: Stand, nach: string | null, ausser: string | null = null): string | null {
+  const i = nach ? b.zeilen.findIndex(z => z.key === nach) : -1;
+  const reihe = [...b.zeilen.slice(i + 1), ...b.zeilen.slice(0, i + 1)];
+  const z = reihe.find(x => !stand[x.key]?.bestaetigt && !stand[x.key]?.diktat && x.key !== ausser && x.key !== nach);
+  return z ? z.key : null;
+}
+
+/** Zustand einer Zeile für die Farbe: offen (weiß) · aufnahme · rechnet · neu (Ergebnis da, noch nicht weiter) · erledigt (grün). */
+export type ZeilenArt = 'offen' | 'aufnahme' | 'rechnet' | 'neu' | 'erledigt';
+export function zeilenArt(key: string, stand: Stand, aufnahme: string | null, rechnet: Set<string>): ZeilenArt {
+  if (aufnahme === key) return 'aufnahme';
+  if (rechnet.has(key)) return 'rechnet';
+  if (stand[key]?.bestaetigt) return 'erledigt';
+  if (stand[key]?.diktat) return 'neu';
+  return 'offen';
+}
+
+/** Wörter der Zeile als STT-Hinweis (chirp_3-PhraseSet, kurz): Befund + Fachwörter des Vorschlags. */
+export function zeilenHinweise(z: Zeile): string[] {
+  const aus: string[] = [];
+  const add = (w: string) => { const t = w.trim(); if (t && t.length >= 4 && !aus.includes(t)) aus.push(t); };
+  add(z.befund.replace(/\s*\(verneint\)\s*$/, ''));
+  for (const w of `${z.beschreibung} ${z.ergebnis}`.replace(/<[^>]+>/g, ' ').split(/[^A-Za-zÄÖÜäöüß-]+/)) {
+    if (w.length >= 8 && /[a-zäöüß]/.test(w)) add(w);
+  }
+  return aus.slice(0, 12);
+}
+
+/** Wörter-Blatt: gehört = Wort (ohne Groß/Klein, Satzzeichen)? */
+export const wortGetroffen = (wort: string, gehoert: string): boolean => {
+  const n = (s: string) => s.toLowerCase().replace(/[^a-zäöüß0-9]+/g, ' ').trim();
+  return (' ' + n(gehoert) + ' ').includes(' ' + n(wort) + ' ');
+};
+
+// ───────────────────────────── Dienst ─────────────────────────────
+export class WortlautDienst {
+  basis: string;
+  token = '';
+  kuerzel = '';
+  private f: typeof fetch;
+  constructor(basis: string, f: typeof fetch = (...a) => fetch(...a)) { this.basis = basis.replace(/\/$/, ''); this.f = f; }
+  private async rufen<T>(pfad: string, body?: unknown): Promise<T> {
+    const kopf: Record<string, string> = {};
+    if (this.token) kopf.Authorization = 'Bearer ' + this.token;
+    if (body !== undefined) kopf['Content-Type'] = 'application/json';
+    const r = await this.f(this.basis + pfad, body !== undefined ? { method: 'POST', headers: kopf, body: JSON.stringify(body) } : { headers: kopf });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const e = new Error(r.status === 401 ? 'Bitte anmelden' : r.status === 403 ? 'Kennwort falsch' : r.status === 429 ? 'Zu viele Versuche – 15 min gesperrt'
+        : r.status === 404 && (j as { fehler?: string }).fehler === 'aus' ? 'Die Wortlautliste ist gerade ausgeschaltet' : `Übungsdienst: Fehler ${r.status}`);
+      (e as Error & { status?: number }).status = r.status;
+      throw e;
+    }
+    return j as T;
+  }
+  async anmelden(kuerzel: string, kennwort: string) {
+    const j = await this.rufen<{ token: string; kuerzel: string }>('/api/anmelden', { kuerzel, kennwort });
+    this.token = j.token; this.kuerzel = j.kuerzel; return j;
+  }
+  async codeAnmelden(code: string) {
+    const j = await this.rufen<{ token: string; kuerzel: string }>('/api/anmelden', { wechsel: code });
+    this.token = j.token; this.kuerzel = j.kuerzel; return j;
+  }
+  liste() { return this.rufen<{ liste: Liste; stand: Stand; kuerzel: string; stt_rest_s: number }>('/api/wortlaut/liste'); }
+  befund(key: string, diktat: string, antworten: Antworten) {
+    return this.rufen<KetteErgebnis>('/api/wortlaut/befund', { key, diktat, antworten });
+  }
+  speichern(d: { key: string; blatt: string; roh: string; diktat: string; beschreibung: string; ergebnis: string; text: string;
+    normal_weg: string[]; hinweise: string[]; fassung?: string; ms: number; antworten?: Antworten }) {
+    return this.rufen<{ ok: boolean; versuche: number }>('/api/wortlaut/speichern', d);
+  }
+  bestaetigen(key: string) { return this.rufen<{ ok: boolean }>('/api/wortlaut/bestaetigen', { key }); }
+  /** STT-Deckel der Übung: Rest abfragen (0) bzw. Sekunden buchen. */
+  stt(sekunden: number) { return this.rufen<{ stt_rest_s: number }>('/api/stt', { sekunden }); }
+  /** Übungsfälle (zurück): Einmal-Code für die andere Seite. */
+  code() { return this.rufen<{ code: string | null }>('/api/wortlaut/code', {}); }
+}
+
+/** Einmal-Code aus dem Reiter-Knopf (#c=…), danach aus der Adresse entfernt. */
+export function codeAusHash(hash: string): string | null {
+  const m = /(?:^#|&)c=([A-Za-z0-9_-]{8,64})/.exec(hash || '');
+  return m ? m[1] : null;
+}
+
+/** Beschreibung/Ergebnis lesbar (Platzhalter <Grad> etc. wie im Sheet stehen lassen). */
+export const vorschlagText = (z: Zeile): string => (z.wort ? z.beschreibung : [z.beschreibung, z.ergebnis && z.ergebnis !== 'kein Ergebnispunkt' ? '→ ' + z.ergebnis : ''].filter(Boolean).join(' '));

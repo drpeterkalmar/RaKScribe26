@@ -1,0 +1,4 @@
+{
+ "_doc": "Bestätigte Wortlaute aus dem Reiter „Wortlautliste“ der KaiScribe-Übung (kaiscribe-wortlaut-training-n1, Georg Riegler 20.12.2026: „damit du dir diese merken kannst“). Je Eintrag: Kürzel, Region/Struktur/Befund (Zeile der Wortlautliste), Untersuchung (Vorlage), Diktat, bestätigte Beschreibung + Ergebnis, Quelle/Datum und die bestätigten Antworten des Beschreibungs-Schritts je Abschnitt (schluessel = beschreibung.abschnitt_schluessel). Genutzt von source_code/beschreibung.py: gleicher Abschnitt + gleiches Diktat → bestätigte Antwort ohne KI (geprüft wie jede KI-Antwort); sonst als Ordi-Wortlaut im Prompt. Neu nur über python3 tools/wortlaut/training.py regeln (mit Soll-Fall + Regel-Register `wortlaut-training-georg`). Rücknahme: \"aktiv\": false (nie löschen).",
+ "eintraege": []
+}

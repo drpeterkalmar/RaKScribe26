@@ -44,6 +44,10 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import uebung_kern as K  # noqa: E402
 import befund_kette as BK  # noqa: E402 – lädt KaiScribe-Code der Fassung im eigenen Prozess, ohne Ausgang
+try:                                    # kaiscribe-wortlaut-training-n1: eigenständiges Modul (Reiter „Wortlautliste“) –
+    import wortlaut_modul as WM  # noqa: E402   fehlt die Datei, gibt es den Reiter einfach nicht (spurlos entfernbar)
+except ImportError:  # pragma: no cover
+    WM = None
 
 
 _VARA = re.compile(r"(?<!coxa )(?<!coxa-)(?<!tibia )(?<!tibia-)\bvara\b", re.I)   # Mammo-KI „Vara“, NICHT der Fachbegriff „Coxa vara“/„Tibia vara“ (n2-übung 17.12.2026: RH102 14.12. Ergebnis „Coxa vara links.“ fehlte in der Übung)
@@ -634,6 +638,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):  # noqa: N802
         u = urllib.parse.urlsplit(self.path)
         q = urllib.parse.parse_qs(u.query)
+        if WM is not None and WM.zustaendig(u.path):        # Reiter „Wortlautliste“ (eigenes Modul)
+            return WM.get(self, u.path, q)
         if u.path.startswith("/api/"):
             return self._api_get(u.path, q)
         return self._statisch(u.path)
@@ -684,6 +690,8 @@ class Handler(BaseHTTPRequestHandler):
             typ += "; charset=utf-8"
         if tag and os.path.basename(voll) == "index.html":
             b = K.index_mit_versionsleiste(b, tag, K.version_art(m, tag))
+        if WM is not None and os.path.basename(voll) == "index.html":
+            b = WM.index_einhaengen(d, b)          # Knopf „Wortlautliste“ (nur wenn das Modul an ist)
         self._bytes(200, b, typ)
 
     def _version_der_anfrage(self, k, body=None):
@@ -855,6 +863,8 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/schreibplatz/ton":
             return self._sp_ton(q)
         body = self._koerper()
+        if WM is not None and WM.zustaendig(u.path):        # Reiter „Wortlautliste“ (eigenes Modul)
+            return WM.post(self, u.path, body)
         if u.path == "/api/anmelden":
             if body.get("wechsel"):            # Versionswechsel: Einmal-Code der vorigen Seite statt Kennwort
                 t = d.sitzungen.wechsel_einloesen(body.get("wechsel"))

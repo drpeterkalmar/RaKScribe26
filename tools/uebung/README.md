@@ -139,6 +139,26 @@ auch von zuhause mit der Web-App.“
       (`vm_uebung.paritaet_zeilen` baut den Block auch für ältere eingespielte Gates und stellt die Lücken-Hinweise nach vorn).
       `--zeige`-Wortunterschiede stehen als `oeffnen-zeige:` und zählen nicht mit. Test: `tests/offline/test_uebung_paritaet_ausgabe.py`.
 
+15. **Reiter „Wortlautliste“** (kaiscribe-wortlaut-training-n1, Georg 20.12.2026: „ein kleines Übungsprogramm, wo man unsere
+    Wortlautliste mittels Diktat übt, damit du dir diese merken kannst“ – „Nur Klicks und Diktieren.“): grüner Knopf
+    „Wortlautliste“ oben rechts in der Übung → `/wortlaut/` (gleiche Adresse/Anmeldung kp/rg, Einmal-Code statt Kennwort).
+    Die bestehende Wortlautliste (Sheet, gleiche Blätter/Reihenfolge, ohne Mammo/DEXA, ohne Original-Varianten) als Tabelle:
+    Zeile antippen → Aufnahme läuft sofort → Pause (1,2 s) oder erneutes Tippen stoppt → chirp_3 + Fehlhör-Liste → Befund-
+    Kette der live-Fassung (`nur_befund`, Untersuchung je Blatt/Struktur) → Beschreibung, Ergebnis, „fällt weg“ in der Zeile
+    (KI-Beschreibungsschritt wie in der Übung, danach nachgezogen). Nächste Zeile antippen = vorige bestätigt (grün).
+    Ablage je Kürzel `<B>\wortlaut\<kürzel>.json` (letzter Stand + bis 10 Versuche mit STT-Rohtext; nur Wortlaut).
+    **Eigenständiges Modul:** `wortlaut_modul.py` + `wortlaut_liste.json` + eigener Web-Bau (`web_app/wortlaut/`,
+    `web_app/src/wortlaut/`); der Dienst kennt es nur über 3 Haken (`WM = None`, wenn die Datei fehlt).
+    **Ein/Aus sofort:** Datei `C:\RaK\kaiscribe_uebung\wortlaut_aus.txt` anlegen = aus, löschen = an (je Anfrage gelesen).
+    **Entfernen:** die Modul-Dateien löschen + `vm_uebung.py einspielen` (prog wird gespiegelt) – gelernte Regeln bleiben.
+    **Lernen:** `python3 tools/wortlaut/training.py nacht` (Hermes-Cron 21:30, lokal): holen → Sheet (neue Spalten
+    „Georg bestätigt“ / „Georg-Wortlaut“) → STT-Kandidaten → bei neuen Bestätigungen Auftrag
+    `kaiscribe-wortlaut-training-einspielen-<tag>`: `training.py regeln` → `georg_wortlaute.json` (bestätigte Antwort je
+    Abschnitt: `beschreibung.georg_antwort` gibt sie für dieselbe Untersuchung + dasselbe Diktat OHNE KI zurück, sonst als
+    Ordi-Wortlaut im Prompt) + Soll-Fall `WL-…` + Regel-Register `wortlaut-training-georg` → Gates → Release/Tausch.
+    Neue Liste aus dem Sheet: `python3 tools/wortlaut/training.py liste`. Tests: `tests/offline/test_wortlaut_modul.py`,
+    `web_app/wortlaut_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy]`.
+
 ## Harte Sperre (Code, keine Einstellung)
 
 - Web: `sperreEinrichten()` vor dem ersten Render – Zwischenablage, sendBeacon, WebSocket, window.open und jedes

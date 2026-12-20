@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Browser-Probe Reiter „Wortlautliste“ (kaiscribe-wortlaut-training-n1) – lokal, ohne Geld, ohne Patientendaten.
+
+Übungsdienst im Prozess (Test-Basis, Konto rg) + eigener Web-Bau des Reiters, Chromium mit Kunst-Mikrofon (Ton, dann
+Stille → die Pause beendet die Aufnahme). Spracherkennung (chirp_3) und Claude werden abgefangen (feste Antworten), die
+Befund-Kette ist echt (nur_befund der Repo-Fassung). Geprüft: Anmelden, Blatt wählen, Zeile antippen → Aufnahme läuft
+sofort → Pause stoppt → Beschreibung + Ergebnis in der Zeile (Zeit Stopp → Anzeige ≤ 2 s), nächste Zeile antippen → vorige
+grün + gespeichert, Fortschritt, harte Sperre 0 Versuche, Handy-Größe (Touch). Bildschirmfotos in --bilder.
+
+  /usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy] [--bilder DIR]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import struct
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import wave
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HIER))
+sys.path.insert(0, HIER)
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+DIKTAT = "Mäßiggradige Steatosis hepatis."
+
+
+def testton(pfad):
+    """1,2 s Ton (Sprache), 2,6 s Stille – Chrome spielt die Datei als Mikrofon in Schleife."""
+    r = 48000
+    with wave.open(pfad, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(r)
+        daten = bytearray()
+        for i in range(int(r * 3.8)):
+            v = 0.3 * math.sin(2 * math.pi * 220 * i / r) if i < r * 1.2 else 0.0
+            daten += struct.pack("<h", int(v * 32767))
+        w.writeframes(bytes(daten))
+
+
+def schluessel():
+    from cryptography.hazmat.primitives.asymmetric import rsa  # noqa: PLC0415
+    from cryptography.hazmat.primitives import serialization  # noqa: PLC0415
+    k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pem = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    return {"type": "service_account", "client_email": "probe@probe.iam.gserviceaccount.com", "private_key": pem, "project_id": "probe"}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--handy", action="store_true")
+    ap.add_argument("--bilder", default=None)
+    a = ap.parse_args()
+    import uebung_kern as K  # noqa: PLC0415
+    import uebung_dienst as D  # noqa: PLC0415
+    import wortlaut_modul as WM  # noqa: PLC0415
+    fehler = []
+    with tempfile.TemporaryDirectory() as td:
+        bau = os.path.join(td, "wl")
+        r = subprocess.run(["npx", "vite", "build", "--config", "wortlaut/vite.config.ts", "--outDir", bau, "--emptyOutDir"],
+                           cwd=os.path.join(REPO, "web_app"), capture_output=True, text=True, timeout=600)
+        if r.returncode:
+            print("E2E_WORTLAUT FEHLER Bau", (r.stdout + r.stderr)[-600:])
+            return 1
+        basis = os.path.join(td, "basis")
+        os.makedirs(os.path.join(basis, "daten", "20991212"))
+        os.makedirs(os.path.join(basis, "web"))
+        with open(os.path.join(basis, "web", "index.html"), "w", encoding="utf-8") as f:
+            f.write("<!doctype html><html><head><title>Übung</title></head><body>Übung</body></html>")
+        with open(os.path.join(basis, "daten", "20991212", "anonym.json"), "w", encoding="utf-8") as f:
+            json.dump({"tag": "20991212", "faelle": []}, f)
+        with open(os.path.join(basis, "konten.json"), "w", encoding="utf-8") as f:
+            json.dump({"rg": K.kennwort_hash("probe-rg")}, f)
+        WM.WEB = bau
+        d = D.Dienst(basis, uhr=lambda: dt.datetime(2026, 12, 21, 20, 0))
+        d.ks_prog = os.path.join(REPO, "source_code")
+        srv = D.server(d, "127.0.0.1", 0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{srv.server_address[1]}"
+        ton = os.path.join(td, "ton.wav")
+        testton(ton)
+        sk = schluessel()
+        stt_rufe, ki_rufe = [], []
+        args = ["--mute-audio", "--use-angle=metal", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
+                "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", f"--use-file-for-fake-audio-capture={ton}",
+                "--autoplay-policy=no-user-gesture-required"]
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=args)
+            geraet = dict(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True) \
+                if a.handy else dict(viewport={"width": 1400, "height": 900})
+            ctx = b.new_context(**geraet, permissions=["microphone"])
+            ctx.add_init_script("try { localStorage.setItem('key_version','2'); localStorage.setItem('praxis_stt_key', %s);"
+                                " localStorage.setItem('anthropic_api_key','sk-ant-probe'); } catch (e) {}"
+                                % json.dumps(json.dumps(sk)))
+            ctx.route("https://oauth2.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                                                                             body='{"access_token":"t","expires_in":3600}'))
+
+            def stt(route):
+                stt_rufe.append(time.time())
+                time.sleep(0.6)            # ungefähr die echte chirp_3-Zeit für ein kurzes Diktat
+                route.fulfill(status=200, content_type="application/json",
+                              body=json.dumps({"results": [{"alternatives": [{"transcript": DIKTAT}]}]}))
+            ctx.route("https://eu-speech.googleapis.com/**", stt)
+
+            def anth(route):
+                ki_rufe.append(1)
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(
+                    {"stop_reason": "end_turn", "content": [{"type": "text", "text": '{"ersetzen": [], "ergaenzen": []}'}],
+                     "usage": {"input_tokens": 1, "output_tokens": 1}}))
+            ctx.route("https://api.anthropic.com/**", anth)
+            ctx.route("https://www.googleapis.com/**", lambda r: r.fulfill(status=404, body="{}"))
+            pg = ctx.new_page()
+            konsole = []
+            pg.on("console", lambda m: konsole.append(m.text) if m.type == "error" else None)
+            pg.goto(url + "/wortlaut/")
+            pg.click(".wl-kuerzel button:text-is('rg')")
+            pg.fill("input[type=password]", "probe-rg")
+            pg.click(".wl-gross")
+            pg.wait_for_selector("[data-testid=tabelle] .wl-z", timeout=20000)
+            fp0 = pg.inner_text("[data-testid=fortschritt]")
+            if " von " not in fp0:
+                fehler.append("Fortschritt fehlt: " + fp0)
+            pg.click(".wl-reiter button:has-text('Abdomen')")
+            pg.wait_for_selector(".wl-z[data-key='abdomen|leber|steatosis hepatis']")
+            if a.bilder:
+                os.makedirs(a.bilder, exist_ok=True)
+                pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_1_liste.png"))
+            z1 = ".wl-z[data-key='abdomen|leber|steatosis hepatis']"
+            t0 = time.time()
+            pg.click(z1)
+            try:
+                pg.wait_for_selector(z1 + "[data-art=aufnahme]", timeout=3000)
+            except Exception:  # noqa: BLE001
+                st = pg.query_selector("[data-testid=status]")
+                print("E2E_WORTLAUT STATUS", st.inner_text() if st else "-", "KONSOLE", konsole[-5:])
+                raise
+            t_auf = time.time() - t0
+            # Pause stoppt von selbst → rechnet → Ergebnis
+            try:
+                pg.wait_for_selector(z1 + " .wl-diktat", timeout=25000)
+            except Exception:  # noqa: BLE001
+                st = pg.query_selector("[data-testid=status]")
+                print("E2E_WORTLAUT STATUS2", st.inner_text() if st else "-", "ART", pg.get_attribute(z1, "data-art"),
+                      "STT", len(stt_rufe), "KONSOLE", konsole[-5:])
+                raise
+            t_stopp_anzeige = float(pg.inner_text(z1 + " .wl-zeit").replace(" s", "").replace(",", "."))
+            inhalt = pg.inner_text(z1)
+            if "Mäßiggradig erhöhte Echogenität des Leberparenchyms." not in inhalt or "Mäßiggradige Steatosis hepatis." not in inhalt:
+                fehler.append("Ergebnis in der Zeile fehlt: " + inhalt[:300])
+            if "fällt weg" not in inhalt.lower():
+                fehler.append("weggefallener Normalsatz nicht gezeigt")
+            pg.wait_for_function("() => !document.querySelector(\"[data-key='abdomen|leber|steatosis hepatis'][data-art=rechnet]\")",
+                                 timeout=10000)
+            time.sleep(0.5)
+            if a.bilder:
+                pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2_ergebnis.png"))
+            # nächste Zeile antippen → vorige bestätigt (grün)
+            z2 = ".wl-z[data-key='abdomen|harnblase|füllungszustand']"
+            pg.click(z2)
+            pg.wait_for_selector(z1 + "[data-art=erledigt]", timeout=10000)
+            pg.wait_for_selector(z2 + " .wl-diktat", timeout=25000)
+            time.sleep(1.0)
+            if a.bilder:
+                pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_3_gruen.png"))
+            sperre = pg.evaluate("() => (window.__uebungSperre || []).length")
+            fp1 = pg.inner_text("[data-testid=fortschritt]")
+            gesp = json.load(open(os.path.join(basis, "wortlaut", "rg.json"), encoding="utf-8"))["zeilen"]
+            e1 = gesp.get("abdomen|leber|steatosis hepatis") or {}
+            if not (e1.get("bestaetigt") and e1.get("diktat") == DIKTAT and e1.get("versuche")):
+                fehler.append("Ablage/Bestätigung fehlt: " + json.dumps(e1, ensure_ascii=False)[:300])
+            if sperre:
+                fehler.append(f"Sperre hat {sperre} Versuche abgefangen")
+            if not fp1.startswith("1 von"):
+                fehler.append("Fortschritt nach Bestätigung: " + fp1)
+            if t_auf > 1.5:
+                fehler.append(f"Aufnahme startet nicht sofort ({t_auf:.1f} s)")
+            if t_stopp_anzeige > 2.0:
+                fehler.append(f"Stopp → Anzeige {t_stopp_anzeige:.1f} s > 2 s")
+            if len(stt_rufe) < 2:
+                fehler.append("Spracherkennung nicht aufgerufen")
+            b.close()
+        srv.shutdown()
+        srv.server_close()
+    print(f"E2E_WORTLAUT {'handy' if a.handy else 'pc'} aufnahme_start={t_auf:.2f}s stopp_bis_anzeige={t_stopp_anzeige:.2f}s "
+          f"stt={len(stt_rufe)} ki={len(ki_rufe)} sperre={sperre} fortschritt='{fp1}' konsole_fehler={len(konsole)}")
+    for x in fehler:
+        print("E2E_WORTLAUT ROT", x)
+    print("E2E_WORTLAUT", "GRUEN" if not fehler else "ROT")
+    return 0 if not fehler else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
