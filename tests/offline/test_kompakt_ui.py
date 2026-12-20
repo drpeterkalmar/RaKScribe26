@@ -274,7 +274,11 @@ t7 = app.result_text.text
 check("7: Diktat ohne Cursor über die Kette: Satz im Fuß-Befund, Peters Zeilen + Prüfzeilen bleiben, kein KI-Umbau, "
       "kein Modell (keine Call-0-Korrektur)",
       "Weichteilschwellung am Vorfuß" in t7.split("## Ergebnis")[0]
-      and all(z in t7 for z in peter.split("\n") if z.strip() and not z.startswith("## Ergebnis"))
+      # kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026): „Die Weichteile sind unauffällig.“ neben der
+      # Weichteilschwellung geht über die Kette raus (Normalsatz-Abgleich), alles andere bleibt
+      and all(z.replace(" Die Weichteile sind unauffällig.", "") in t7 for z in peter.split("\n")
+              if z.strip() and not z.startswith("## Ergebnis"))
+      and "Weichteile sind unauffällig" not in t7.split("## Ergebnis")[0]
       and t7.count("⚠") >= n5 and UMBAU == [] and len(MODELL) == n_mod, (t7[-500:], UMBAU, MODELL[n_mod:]))
 check("7: Kompakt-Feld: eine Leerzeile zwischen den Abschnitten, Ergebnis nummeriert wie immer", "\n\n\n" not in t7, t7)
 r = app._rueckgaengig()
