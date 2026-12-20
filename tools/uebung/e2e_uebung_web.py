@@ -264,7 +264,7 @@ def schreibraum_lesen(pg, rh):
         schritt = "Ansicht"
         pg.wait_for_selector(".sp-overlay", timeout=10000)
         schritt = "Fall in der Liste"
-        pg.locator(".sp-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click(timeout=15000)
+        pg.locator(".sp-fall", has_text=re.compile(r"^\s*(?:⚠\s*)?" + re.escape(rh) + r"\b")).first.click(timeout=15000)   # ⚠ vor Fällen mit offener Prüfzeile (3.35.71)
         schritt = "Text"
         pg.wait_for_selector(".sp-text", timeout=15000)
         time.sleep(0.5)
