@@ -40,8 +40,9 @@ Kein Browser-/VM-Test (Hetzner).
 ## Offen
 - „Übung: Vorbefund beim Spiegeln für alle Arten (Zählung je Art)“: In diesem Lauf ist dafür nur die Kette gebaut (der
   Vorbefund wird in unsere Struktur übernommen). Eine Zählung je Art im Spiegel braucht VM-Daten und kommt mit dem Einspielen.
-- Einspielen: als Nachtrag an den wartenden Job `kaiscribe-senf-korrigieren-pruefzeile-n1-einspielen-mac` (main-Stand, Übung
-  in derselben Version).
+- Einspielen: Folgejob `kaiscribe-uebung-korrekturen-20261220-rh9-n2-einspielen` ist eingereiht (läuft nach
+  `kaiscribe-senf-korrigieren-pruefzeile-n1-einspielen-mac`, Ressource Ordi). Ein Nachtrag an diesen Job ging nicht, weil er
+  schon lief. Übung in derselben Version.
 - Arbeitsdateien: `~/cj/work/kaiscribe-uebung-korrekturen-20261220-rh9-n2/` (Lauf-Dumps, nachziehen.py).
 
 ## Abschluss
