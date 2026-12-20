@@ -4586,6 +4586,25 @@
      "lambda m: \"Fibroostose\" + (m.group(1) or \"\")"
     ]
    }
+  },
+  {
+   "id": "rh9-einheit-mm",
+   "titel": "Längenmaße im ganzen Befund in genau einer Einheit (Georg Riegler 20.12.2026 17:57: „Regeln passen. Wichtig dass im Befund dann immer entweder mm oder cm stehen.“): mm und cm gemischt → alles mm (exakt ×10, keine Rundung, Dezimalkomma bleibt, „x“-Maße/Bereiche mit); nur eine Einheit bleibt (auch nur cm); cm/s, m/s, mmHg, cm², mm², ml, ccm, °, % nie angefasst; nie Werte/Einheiten ergänzt; hartes Gate: Befund mit mm UND cm kommt nicht in die Ordi",
+   "quelle": "Georg Riegler 20.12.2026 17:57 (Chat RaK Sonstiges, rh9 Nachtrag 6/8, RH14/RH17) – festgeschrieben kaiscribe-regeln-festschreiben-2012-n1",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "def einheiten_gemischt(text):",
+     "def einheiten_angleichen(text):"
+    ],
+    "source_code/normalgeruest.py": [
+     "return _einheit_mm(text, kuerzel, h)"
+    ],
+    "nur_befund_regeln.json": [
+     "\"einheit_mm\": {"
+    ]
+   }
   }
  ],
  "verworfen": [

@@ -3547,13 +3547,43 @@ def _nsa_kopf_kuerzen(xs, befunde_w):
 
 def normalsatz_abgleich(text, kuerzel=None, geschuetzt=(), immer=False):
     """Schlussschritt (siehe oben) → (text, hinweise). Ohne Widerspruch bleibt der Text Zeichen für Zeichen gleich.
-    geschuetzt: diktierte Sätze (bleiben immer stehen; Widerspruch dort → Prüfzeile)."""
-    if not (text or "").strip() or not (immer or normalsatz_raus_an(kuerzel)):
+    geschuetzt: diktierte Sätze (bleiben immer stehen; Widerspruch dort → Prüfzeile).
+    Danach Regel rh9-einheit-mm (einheit_mm_an): mm und cm gemischt → alles mm (br.einheiten_angleichen)."""
+    if not (text or "").strip():
         return text, []
+    h = []
+    if immer or normalsatz_raus_an(kuerzel):
+        try:
+            text, h = _normalsatz_abgleich(text, geschuetzt)
+        except Exception:          # noqa: BLE001 — der Abgleich darf den Befund nie verlieren
+            h = []
+    return _einheit_mm(text, kuerzel, h)
+
+
+def einheit_mm_an(kuerzel):
+    """Schalter nur_befund_regeln.json → einheit_mm.kuerzel (Regel rh9-einheit-mm, rg + kp)."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
     try:
-        return _normalsatz_abgleich(text, geschuetzt)
-    except Exception:              # noqa: BLE001 — der Abgleich darf den Befund nie verlieren
-        return text, []
+        import nur_befund as _nb   # noqa: PLC0415
+        return k in [str(x).strip().lower() for x in ((_nb.regeln().get("einheit_mm") or {}).get("kuerzel") or [])]
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
+        return False
+
+
+def _einheit_mm(text, kuerzel, h):
+    """kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 17:57 „immer entweder mm oder cm“): Längenmaße in einer
+    Einheit; gemischt → alles mm. Bleibt trotzdem gemischt (Schreibweise unerkannt) → rote Prüfzeile."""
+    if not einheit_mm_an(kuerzel):
+        return text, h
+    try:
+        text, _n = br.einheiten_angleichen(text)
+        if br.einheiten_gemischt(text) and br.EINHEIT_GEMISCHT_ZEILE not in h:
+            h = list(h) + [br.EINHEIT_GEMISCHT_ZEILE]
+    except Exception:              # noqa: BLE001 — nie ein Befund verloren wegen der Einheit
+        pass
+    return text, h
 
 
 def _normalsatz_abgleich(text, geschuetzt):

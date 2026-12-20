@@ -304,6 +304,18 @@ def normalsatz_gate(erg, quelle=None):
         return out
 
 
+def einheit_gate(erg, quelle=None):
+    """Regel rh9-einheit-mm (Georg 20.12.2026 17:57 „immer entweder mm oder cm“): [id] aller Ist-Texte mit Längenmaßen in
+    mm UND cm (befund_regeln.einheiten_gemischt der geprüften Fassung); None = Fassung kennt die Prüfung noch nicht."""
+    import befund_kette as BK  # noqa: PLC0415
+    f = BK.fassung(quelle or os.path.join(REPO, "source_code"))
+    with f._eingesetzt():
+        import befund_regeln as br  # noqa: PLC0415
+        if not hasattr(br, "einheiten_gemischt"):
+            return None
+        return [e["id"] for e in erg if br.einheiten_gemischt((e.get("ist") or {}).get("text") or "")]
+
+
 SOLL_TAG = "20991212"
 
 
@@ -394,6 +406,11 @@ def main():
         print(f"{'✅' if not nsw else '❌'} SOLL Normalsatz widerspricht Diagnose = {len(nsw)}"
               + "".join(f"\n   {i}: „{x[:70]}“ ↔ „{d[:50]}“" for i, x, d in nsw[:20]))
         rot = rot or bool(nsw)
+    eg = einheit_gate(erg, a.quelle)
+    if eg is not None:
+        # kaiscribe-regeln-festschreiben-2012-n1 (Regel rh9-einheit-mm): HARTES GATE – kein Ist eines Soll-Falls mit mm UND cm
+        print(f"{'✅' if not eg else '❌'} SOLL Längenmaße mm und cm gemischt = {len(eg)} {eg[:20]}")
+        rot = rot or bool(eg)
     if a.bericht:
         with open(a.bericht, "w", encoding="utf-8") as fh:
             fh.write(bericht_md(faelle, erg))

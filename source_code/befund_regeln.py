@@ -3819,3 +3819,63 @@ def phlebo_km(report, diktat):
     out = _KM_ERSTE.sub(erste, report or "", count=1)
     out = _KM_ZWEITE.sub(zweite, out, count=1)
     return out, aend
+
+
+# ── kaiscribe-regeln-festschreiben-2012-n1, Regel rh9-einheit-mm (Georg Riegler 20.12.2026 17:57: „Regeln passen. Wichtig
+# dass im Befund dann immer entweder mm oder cm stehen.“; rh9 Nachtrag 6/8, RH14/RH17) ─────────────────────────────────
+# Längenmaße im ganzen Befund (Beschreibung + Ergebnis) in GENAU einer Einheit. mm und cm gemischt → alles in mm
+# (1,1 cm → 11 mm, 2,35 cm → 23,5 mm, 1,2 x 0,8 cm → 12 x 8 mm, Bereiche „2–3 cm“/„zwischen 1 und 2 cm“ mit).
+# Zahl exakt ×10 (Dezimalstelle verschoben, keine Rundung, Dezimalkomma bleibt). Nur eine Einheit → unverändert (auch
+# nur cm). Keine Längeneinheit, nie angefasst: cm/s, m/s, mmHg, cm², mm², cm³, ml, ccm, °, %. Nie eine Zahl/Einheit
+# ergänzt. Gate: einheiten_gemischt() (soll_faelle.py, selbst_ueben.py) – Befund mit mm UND cm → Version nicht in die Ordi.
+_EH_ZAHL = r"\d+(?:[,.]\d+)?"
+_EH_TRENN = r"\s*(?:x|×|\*|-|–|bis)\s*"
+# Einheit als Längenmaß: nicht cm/s, cm², cm2, cm³, mmHg/mm Hg, cmH2O
+_EH_EINHEIT = r"(?P<einheit>mm|cm)(?![A-Za-zÄÖÜäöüß²³0-9])(?!\s*/\s*(?:s|sec|min|h)\b)(?!\s*(?:Hg|H2O|H₂O)\b)"
+_EH_MASS = re.compile(r"(?<![\d,.])(?P<zwischen>zwischen\s+)?(?P<zahlen>" + _EH_ZAHL + r"(?:(?:" + _EH_TRENN
+                      + r"|(?<=\d)\s+und\s+(?=\d))" + _EH_ZAHL + r")*)\s*" + _EH_EINHEIT, re.I)
+EINHEIT_GEMISCHT_ZEILE = ("⚠ Prüfen: Längenmaße stehen in mm und cm gemischt – bitte in eine Einheit bringen "
+                          "(Regel: alles in mm)")
+
+
+def _eh_einheiten(text):
+    """Menge der Längeneinheiten im Text ({'mm'}, {'cm'}, {'mm','cm'} oder leer)."""
+    return {m.group("einheit").lower() for m in _EH_MASS.finditer(text or "")}
+
+
+def einheiten_gemischt(text):
+    """Gate (deterministisch, ändert nichts): True, wenn der Befund Längenmaße in mm UND cm enthält."""
+    return _eh_einheiten(text) >= {"mm", "cm"}
+
+
+def _cm_zu_mm(zahl):
+    """„1,1“ → „11“, „2,35“ → „23,5“, „0,8“ → „8“, „3“ → „30“; Dezimaltrenner bleibt (Komma oder Punkt)."""
+    trenn = "," if "," in zahl else ("." if "." in zahl else ",")
+    ganz, _, nach = zahl.replace(".", ",").partition(",")
+    ziffern = ganz + nach[:1] if nach else ganz + "0"
+    rest = nach[1:]
+    ziffern = ziffern.lstrip("0") or "0"
+    rest = rest.rstrip("0")
+    return ziffern + (trenn + rest if rest else "")
+
+
+def einheiten_angleichen(text):
+    """→ (text, anzahl_umgerechnet). mm und cm gemischt → jedes cm-Längenmaß in mm; sonst Zeichen für Zeichen gleich."""
+    if not text or not einheiten_gemischt(text):
+        return text, 0
+    n = 0
+
+    def _um(m):
+        # „3 und 2 cm“ / „zwischen 1 und 2 cm“ / „1,2 x 0,8 cm“ / „2–3 cm“: alle Zahlen gehören zur Einheit
+        nonlocal n
+        e = m.group("einheit")
+        if e.lower() != "cm":
+            return m.group(0)
+        n += 1
+        g, o = m.group(0), m.start()
+        neu_z = re.sub(_EH_ZAHL, lambda x: _cm_zu_mm(x.group(0)), m.group("zahlen"))
+        return (g[:m.start("zahlen") - o] + neu_z + g[m.end("zahlen") - o:m.start("einheit") - o]
+                + ("mm" if e.islower() else "MM") + g[m.end("einheit") - o:])
+
+    neu = _EH_MASS.sub(_um, text)
+    return neu, n

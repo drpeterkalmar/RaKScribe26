@@ -265,6 +265,8 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
         if hasattr(ng, "normalsatz_widersprueche"):     # kaiscribe-normalsatz-endgueltig-n1: hartes Gate (deterministisch)
             for x, d in ng.normalsatz_widersprueche(text):
                 fehler.append(f"normalsatz_widerspruch: {x[:50]} ↔ {d[:40]}")
+        if hasattr(br, "einheiten_gemischt") and br.einheiten_gemischt(text):   # Regel rh9-einheit-mm: hartes Gate
+            fehler.append("einheit_gemischt: mm und cm")
     if re.search(r"\b(?:Zweitens|Drittens|Viertens)\b", text):
         fehler.append("steuerwort_ordinal")
     return fehler

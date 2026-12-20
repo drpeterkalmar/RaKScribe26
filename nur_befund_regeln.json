@@ -1801,5 +1801,12 @@
     "tun": "Arzt wollte Vorschlag-Punkt 2 ersetzen durch „Gering arthrotische Gelenksveränderungen am MCP mit subchondralen Zysten“ und Punkt 3 durch „Pancarpale Gelenkspaltverschmälerung mit Sklerose“ – beide Punkte samt Befundsatz so ändern, Nummerierung prüfen. (Ab der nächsten KaiScribe-Fassung macht das „Korrigiere Vorschlag 2: …“ selbst.)"
    }
   ]
+ },
+ "einheit_mm": {
+  "_doc": "kaiscribe-regeln-festschreiben-2012-n1, Regel rh9-einheit-mm (Georg Riegler 20.12.2026 17:57: „Regeln passen. Wichtig dass im Befund dann immer entweder mm oder cm stehen.“): Längenmaße im ganzen Befund in genau einer Einheit; mm und cm gemischt → alles mm (exakt ×10, keine Rundung); nur eine Einheit bleibt; cm/s, m/s, mmHg, cm², mm², ml, ccm, °, % nie angefasst. Schlussschritt normalgeruest.normalsatz_abgleich (alle Ausgänge). Gate: befund_regeln.einheiten_gemischt in soll_faelle.py/selbst_ueben.py.",
+  "kuerzel": [
+   "rg",
+   "kp"
+  ]
  }
 }

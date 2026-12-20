@@ -244,6 +244,7 @@
   "rh83-komposita-zusammen",
   "rh85-tendinose-roentgen",
   "rh9-ansage-teilregion",
+  "rh9-einheit-mm",
   "rh9-emphysem-beschreibung",
   "rh9-klammer-befehl",
   "rh9-stt-nb-schreibweise",
@@ -1847,6 +1848,22 @@
   },
   "RFS-ERGEBNIS-LUECKENLOS": {
    "fp": "bda97752a07784ea",
+   "vermerk": ""
+  },
+  "RFS-RH17-EINHEIT-MM": {
+   "fp": "8f19416ca54a4b1f",
+   "vermerk": ""
+  },
+  "RFS-EINHEIT-NUR-CM": {
+   "fp": "8a46eefbf56a359a",
+   "vermerk": ""
+  },
+  "RFS-EINHEIT-CMS-NEBEN-MM": {
+   "fp": "68e093d688c6292e",
+   "vermerk": ""
+  },
+  "RFS-EINHEIT-X-MASS": {
+   "fp": "ad2ab8a327cafe8b",
    "vermerk": ""
   }
  },
