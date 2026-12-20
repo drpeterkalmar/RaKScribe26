@@ -41,6 +41,9 @@ OHNE = {
     ("kompakt", "ibl_erwartet"): "Lämpchen", ("kompakt", "ibl_zustand"): "Lämpchen", ("kompakt", "kette_an"): "Schalter",
     ("kompakt", "kette_fall"): "Schalter", ("kompakt", "kopf_text"): "Kopfzeile", ("kompakt", "lampe"): "Lämpchen",
     ("kompakt", "lampe_text"): "Lämpchen", ("kompakt", "pruefzeilen"): "liest Prüfzeilen",
+    # kaiscribe-senf-korrigieren-pruefzeile-n1: EOL trennt nur „⚠“-Zeilen ab (Text sonst unverändert, schon abgeglichen)
+    ("nur_befund", "pruefzeilen"): "liest Prüfzeilen", ("nur_befund", "pruef_notiz"): "Notiz-Format",
+    ("nur_befund", "ohne_pruefzeilen"): "nimmt nur ⚠-Zeilen aus dem fertigen Text",
     ("kompakt", "senf_auffaellig_schluessel"): "Schlüssel", ("kompakt", "senf_hat_vara"): "Schalter",
     ("kompakt", "senf_schluessel"): "Schlüssel", ("kompakt", "vara_erwartet"): "Lämpchen",
     ("kompakt", "werte_lesen"): "liest ACR/BI-RADS",
