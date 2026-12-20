@@ -61,7 +61,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus } from './nurBefund.ts';
+import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
@@ -2397,6 +2397,13 @@ export default function App() {
             <div className="nb-unten">
               {(nbStand?.notizen || []).map((n, i) => <div key={'n' + i} className="nb-notiz">📝 Notiz fürs Sekretariat: {n}</div>)}
               {(nbStand?.hinweise || []).map((h, i) => <div key={'h' + i} className="nb-hinweis">{h}</div>)}
+              {pruefzeilen(structuredReport).map((z, i) => (   /* Georg 20.12.: Prüfzeile entfernbar (× = erledigt) */
+                <div key={'p' + i} className="nb-hinweis nb-pruef">
+                  <button className="nb-senf-knopf" title="Prüfzeile erledigt – weg aus dem Befund (auch gesprochen: „Prüfzeile weg“)"
+                    disabled={!ueFall || status === 'processing'} onMouseDown={e => e.preventDefault()}
+                    onClick={() => nbSchritt(Promise.resolve({ art: 'pruef_weg', zeile: z, text: '' }))}>×</button> {z}
+                </div>
+              ))}
               {!!nbStand?.senf?.length && (   /* Teil B §8: Senf nummeriert je Untersuchung – Knopf = Sprachbefehl */
                 <div className="nb-senf" aria-label="Vorschlag">
                   {senfGruppen(nbStand.senf).map(g => (

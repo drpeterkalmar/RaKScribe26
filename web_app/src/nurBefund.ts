@@ -7,7 +7,11 @@ import regelnJson from '../../nur_befund_regeln.json' with { type: 'json' };
 
 // grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
 export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
-export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }) & NbTon;
+export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }
+  | { art: 'pruef_weg'; zeile: string; text: string }) & NbTon;   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+
+/** Rote Prüfzeilen („⚠ …“) des Befunds – je eine ×-Schaltfläche (≡ nur_befund.pruefzeilen). */
+export const pruefzeilen = (text: string): string[] => (text || '').split('\n').map(z => z.trim()).filter(z => z.startsWith('⚠'));
 export type NbStand = {
   text: string; diktiert: [number, number][]; grau: [number, number][]; gekoppelt: [number, number][]; rot: [number, number][];
   hinweise: string[]; notizen: string[]; meldungen: string[]; ziel: 'vidierliste' | 'schreibraum' | null; fertig: boolean;
@@ -79,6 +83,7 @@ export function leistenText(ereignis: string, o: { saetze: number; titelAmCursor
     case 'rueckgaengig': return 'Rückgängig.';
     case 'senf_alle': return 'Vorschlag übernehmen.';   // senf-rahmen-ohne-wort-n1                          // Teil B §8 (ohne ⚠/Trauma/Tumor)
     case 'unveraendert': return 'Unverändert zur Voruntersuchung.';       // Teil B §9
+    case 'pruef_weg': return 'Prüfzeile weg.';                             // kaiscribe-senf-korrigieren-pruefzeile-n1
     default: return null;
   }
 }
@@ -193,10 +198,14 @@ export type SpPlan = { befehle: [number, number][]; abspielen: [number, number][
 export type SpRegeln = { tempo: number[]; tempo_start: number; ruecksprung_s: number; spulen_s: number; tasten: Record<string, string>;
   fusschalter: Record<string, string>; rueckfrage_knopf: string; herkunft: Record<string, string> };
 export type SpRisiko = { art: 'seite' | 'verneinung' | 'zahl'; nr: number; zeile: number; satz: string; grund: string; ton: [number, number][]; anzeige: string };
-export type SpAnsicht = { risiko?: SpRisiko[]; v: number; version: number; zustand: string; hinweis: string; aenderung: ['+' | '-', string][]; zeilen: SpStelle[];
+export type SpAnsicht = { risiko?: SpRisiko[]; pruefzeilen?: string[]; v: number; version: number; zustand: string; hinweis: string; aenderung: ['+' | '-', string][]; zeilen: SpStelle[];
   zahlen: Record<string, number>; tooltips: string[]; plan: SpPlan; notizen: string[]; cas: string; ton: boolean; regeln: SpRegeln;
   rueckfragen: { zeile: number; text: string; frage: string; wer: string; zeit: string; v: number; offen: boolean }[] };
-export type SpFallKurz = { tag: string; id: string; version: number; zustand: string; rueckfragen: number; ton: boolean };
+export type SpFallKurz = { tag: string; id: string; version: number; zustand: string; rueckfragen: number; ton: boolean; pruef?: string[] };
+
+/** kaiscribe-senf-korrigieren-pruefzeile-n1: Übungsliste Prüfzeilen für den Schreibraum (nur_befund_regeln.json). */
+export const SR_PRUEF = (regelnJson as unknown as { schreibraum_pruefzeilen?: { tun: string; faelle: { fall: string; pruefzeile: string; tun: string }[] } })
+  .schreibraum_pruefzeilen || { tun: '', faelle: [] };
 
 /** ≡ schreibplatz.ueberspringen: Abspielposition in einem Sprachbefehl → Ende des Befehls (Datei bleibt vollständig). */
 export function spUeberspringen(t: number, plan: SpPlan | null | undefined): number {

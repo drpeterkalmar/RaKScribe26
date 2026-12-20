@@ -1,0 +1,134 @@
+{
+ "_doc": "Soll-Fälle STT-Risikoprüfung (kaiscribe-stt-risiko-pruefung-n1; Datei nachgebaut in kaiscribe-senf-korrigieren-pruefzeile-n1, weil .gitignore sie verschluckt hatte). Je Art mindestens ein Fund + Gegenproben, ohne Patientendaten.",
+ "faelle": [
+  {
+   "id": "RH76-SEITE-ARTHROSE-ULNA",
+   "quelle": "Übung RH76 (Georg 19.12.2026), maskiert",
+   "erwartet": [
+    "seite"
+   ],
+   "leistungen": [
+    {
+     "text": "Handgelenk li. 2 Ebenen",
+     "seite": "links"
+    }
+   ],
+   "diktat": "Geringgradige radiokarpale Arthrose links.",
+   "befund": "## Handgelenk links in 2 Ebenen\n\n## Befund\nGeringgradige radiokarpale Arthrose rechts.\n\n## Ergebnis\nGeringgradige radiokarpale Arthrose rechts."
+  },
+  {
+   "id": "SEITE-TITEL-KNIE",
+   "quelle": "nachgestellt",
+   "erwartet": [
+    "seite"
+   ],
+   "leistungen": [
+    {
+     "text": "Kniegelenk re. 2 Ebenen",
+     "seite": "rechts"
+    }
+   ],
+   "diktat": "Kleiner Gelenkerguss links.",
+   "befund": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nKleiner Gelenkerguss links.\n\n## Ergebnis\nKleiner Gelenkerguss links."
+  },
+  {
+   "id": "VERNEINUNG-ERGUSS",
+   "quelle": "nachgestellt",
+   "erwartet": [
+    "verneinung"
+   ],
+   "leistungen": [
+    {
+     "text": "Kniegelenk re. 2 Ebenen",
+     "seite": "rechts"
+    }
+   ],
+   "diktat": "Kein Gelenkerguss im Recessus suprapatellaris.",
+   "befund": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nGelenkerguss im Recessus suprapatellaris.\n\n## Ergebnis\nGelenkerguss im Recessus suprapatellaris."
+  },
+  {
+   "id": "VERNEINUNG-FRAKTUR",
+   "quelle": "nachgestellt",
+   "erwartet": [
+    "verneinung"
+   ],
+   "leistungen": [
+    {
+     "text": "Schultergelenk re. 2 Ebenen",
+     "seite": "rechts"
+    }
+   ],
+   "diktat": "Kein Hinweis auf eine Fraktur.",
+   "befund": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nHinweis auf eine Fraktur.\n\n## Ergebnis\nHinweis auf eine Fraktur."
+  },
+  {
+   "id": "ZAHL-MM-CM",
+   "quelle": "nachgestellt",
+   "erwartet": [
+    "zahl"
+   ],
+   "leistungen": [
+    {
+     "text": "Kniegelenk re. 2 Ebenen",
+     "seite": "rechts"
+    }
+   ],
+   "diktat": "Bakerzyste 5 mm.",
+   "befund": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nBakerzyste 5 cm.\n\n## Ergebnis\nBakerzyste 5 cm."
+  },
+  {
+   "id": "ZAHL-WERT",
+   "quelle": "nachgestellt",
+   "erwartet": [
+    "zahl"
+   ],
+   "leistungen": [
+    {
+     "text": "Schultergelenk re. 2 Ebenen",
+     "seite": "rechts"
+    }
+   ],
+   "diktat": "Akromiohumeraler Abstand 7 mm.",
+   "befund": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nAkromiohumeraler Abstand 9 mm.\n\n## Ergebnis\nAkromiohumeraler Abstand 9 mm."
+  },
+  {
+   "id": "GEGENPROBE-SEITE-OK",
+   "quelle": "Gegenprobe",
+   "erwartet": [],
+   "leistungen": [
+    {
+     "text": "Handgelenk li. 2 Ebenen",
+     "seite": "links"
+    }
+   ],
+   "diktat": "Geringgradige radiokarpale Arthrose links.",
+   "befund": "## Handgelenk links in 2 Ebenen\n\n## Befund\nGeringgradige radiokarpale Arthrose links.\n\n## Ergebnis\nGeringgradige radiokarpale Arthrose links."
+  },
+  {
+   "id": "GEGENPROBE-VERNEINUNG-OK",
+   "quelle": "Gegenprobe",
+   "erwartet": [],
+   "leistungen": [
+    {
+     "text": "Kniegelenk re. 2 Ebenen",
+     "seite": "rechts"
+    }
+   ],
+   "diktat": "Kein Gelenkerguss.",
+   "befund": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nKein Gelenkerguss.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts."
+  },
+  {
+   "id": "GEGENPROBE-ZAHL-OK",
+   "quelle": "Gegenprobe",
+   "erwartet": [],
+   "leistungen": [
+    {
+     "text": "Schultergelenk re. 2 Ebenen",
+     "seite": "rechts"
+    }
+   ],
+   "diktat": "Akromiohumeraler Abstand sieben Millimeter.",
+   "befund": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nAkromiohumeraler Abstand 7 mm.\n\n## Ergebnis\nAkromiohumeraler Abstand 7 mm."
+  }
+ ]
+}

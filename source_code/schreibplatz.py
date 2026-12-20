@@ -459,7 +459,20 @@ def ansicht(d, v=None):
             "aenderung": d.get("aenderung") or [], "zeilen": z, "zahlen": zusammenfassung(z),
             "tooltips": [tooltip(x) for x in z], "plan": ton_plan(f.get("ereignisse"), (f.get("ton") or {}).get("dauer")),
             "notizen": list((f.get("stand") or {}).get("notizen") or []), "rueckfragen": list(d.get("rueckfragen") or []),
-            "cas": cas_text(f["text"])[0], "risiko": risiko(f)}
+            "cas": cas_text(f["text"])[0], "risiko": risiko(f), "pruefzeilen": pruefzeilen(f)}
+
+
+def pruefzeilen(f):
+    """kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026): offene rote Prüfzeilen des Arztes – EINE Anzeige mit der
+    STT-Risikoprüfung (rote Kopfzeilen über dem Text, nie im CAS-Text). Quelle: ⚠-Zeilen der Fassung + „Prüfen: …“-Notizen
+    (EOL der EXE nimmt sie aus dem Text). → [Text ohne „⚠ Prüfen:“]"""
+    out = []
+    for z in nb.pruefzeilen(f.get("text") or "") + [n for n in ((f.get("stand") or {}).get("notizen") or [])
+                                                    if str(n).lower().startswith("prüfen")]:
+        t = re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?|^\s*Prüfen:\s*", "", str(z)).strip()
+        if t and t not in out:
+            out.append(t)
+    return out
 
 
 def laden(pfad):

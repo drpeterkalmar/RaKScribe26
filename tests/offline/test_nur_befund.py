@@ -267,6 +267,63 @@ s = nb(["Senf 9 übernehmen."], senf=SENF)
 check("K5 Nummer gibt es nicht → Meldung, Befund unverändert", any("gibt es nicht" in m for m in s["meldungen"]) and "Gonarthrose" not in s["text"])
 s = nb(["Senf übernehmen."], senf=None)
 check("K6 ohne Senf → Meldung", any("nicht da" in m for m in s["meldungen"]))
+# ════════════ kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026, Übung 18.12. Hand) ════════════
+with F._eingesetzt():
+    import nur_befund as M  # noqa: E402,F811
+
+    def BA(t):
+        return [(b.art, b.nummern, b.neu or b.alt or b.wort) if b else None for b in (M.befehl(x) for x in M.saetze(t))]
+    check("L1 STT-tolerant: „beim Senf.2 …“, „korrigiere.3 …“, „Senf Punkt 2: …“, „Korrigiere Punkt zwei: …“",
+          BA("beim Senf.2 Gelenkspalt erhalten") == [("punkt_korrigieren", (2,), "Gelenkspalt erhalten")]
+          and BA("korrigiere.3 pankarpale Gelenkspaltverschmälerung") == [("punkt_korrigieren", (3,), "Pankarpale Gelenkspaltverschmälerung")]
+          and BA("Senf Punkt 2: Erguss") == [("punkt_korrigieren", (2,), "Erguss")]
+          and BA("Korrigiere Punkt zwei: Erguss") == [("punkt_korrigieren", (2,), "Erguss")], BA("beim Senf.2 Gelenkspalt erhalten"))
+    check("L2 „… und schreibe X“ → X; zwei Befehle in einem Satz getrennt",
+          BA("Korrigiere Senf 2: MCP-Köpfchen und schreibe gering arthrotisch. korrigiere 3 Sklerose")
+          == [("punkt_korrigieren", (2,), "Gering arthrotisch"), ("punkt_korrigieren", (3,), "Sklerose")]
+          and len(M.saetze("Korrigiere Senf 2 Erguss korrigiere 3 Sklerose")) == 2, M.saetze("Korrigiere Senf 2 Erguss korrigiere 3 Sklerose"))
+    RH21 = ("Korrigiere beim Senf.2 MCP-Köpfchen und schreibe gering arthrotische Gelenksveränderungen am MCP mit subchondralen Zysten "
+            "und korrigiere.3 pancarpale Gelenkspaltverschmälerung mit Sklerose.")
+    check("L2b RH21 (Übung 18.12., echter STT-Wortlaut): zwei Befehle, Ersatztext nach „schreibe“", BA(RH21) == [
+        ("punkt_korrigieren", (2,), "Gering arthrotische Gelenksveränderungen am MCP mit subchondralen Zysten"),
+        ("punkt_korrigieren", (3,), "Pancarpale Gelenkspaltverschmälerung mit Sklerose")], BA(RH21))
+    check("L3 Streichen/Weg/Außer/Ohne/Wortgruppe/Prüfzeile",
+          BA("Streiche Punkt 2") == [("punkt_streichen", (2,), "punkt")] and BA("Punkt 2 weg") == [("punkt_streichen", (2,), "punkt")]
+          and BA("Senf außer 2 übernehmen") == [("senf_ausser", (2,), "")] and BA("Senf übernehmen außer 3") == [("senf_ausser", (3,), "")]
+          and BA("Senf 2 ohne Zysten übernehmen") == [("senf_ohne_teil", (2,), "Zysten")]
+          and BA("Streiche im Recessus") == [("streiche_text", (), "im Recessus")]
+          and all(BA(t)[0][0] == "pruef_weg" for t in ("Prüfzeile weg", "Prüfung erledigt", "Passt so", "Rote Zeile weg")))
+    check("L4 keine Fehlgriffe: Maße, statt, Satz-Befehle, Befundsätze bleiben wie bisher",
+          BA("Ersetze 5 mm durch 6 mm")[0][0] == "ersetzen" and BA("Korrigiere 5 mm statt 6 mm")[0][0] == "ersetzen"
+          and BA("Streiche den letzten Satz")[0][0] == "streiche_letzten" and BA("Streiche Erguss-Satz")[0][0] == "streiche_wort"
+          and BA("Streiche 5 mm")[0][0] == "streiche_text" and BA("Korrigiere 2 Ebenen") == [None]
+          and BA("Kein Hinweis auf eine Fraktur.") == [None] and BA("Senf 1 und 3 übernehmen")[0][:2] == ("senf_nr", (1, 3)))
+    check("L5 Teil/Wortgruppe sauber heraus", M._teil_weg("Gelenkspalt verschmälert mit kleinen subchondralen Zysten.", "Zysten")
+          == "Gelenkspalt verschmälert." and M._teil_weg("Arthrose, Zysten und Erguss.", "Zysten") == "Arthrose und Erguss."
+          and M._teil_weg("Subchondrale Zyste im MCP-Köpfchen II.", "Zyste") == ""
+          and M._wort_weg("Kleiner Gelenkerguss im Recessus suprapatellaris.", "im Recessus suprapatellaris") == "Kleiner Gelenkerguss.")
+    check("L6 EOL: Prüfzeilen nie im CAS-Text, als Liste/Notiz", M.ohne_pruefzeilen("## T\n\n## Befund\nA.\n⚠ Prüfen: x\n\n## Ergebnis\nB.")
+          == "## T\n\n## Befund\nA.\n\n## Ergebnis\nB." and M.pruefzeilen("A\n⚠ Prüfen: x") == ["⚠ Prüfen: x"]
+          and M.pruef_notiz("⚠ Prüfen: Punkt 2 nicht gefunden") == "Prüfen: Punkt 2 nicht gefunden")
+s = nb(["Senf übernehmen.", "Korrigiere Senf 2: Mäßiger Gelenkerguss."], senf=SENF)
+check("L7 Korrigiere Vorschlag 2 → Punkt + Befundsatz ersetzt", erg(s["text"]).split("\n") == ["1. Geringgradige Gonarthrose medial.",
+      "2. Mäßiger Gelenkerguss."] and "Recessus" not in s["text"], s["text"])
+s = nb(["Senf übernehmen.", "Punkt 1 weg."], senf=SENF)
+check("L8 Punkt 1 weg → Punkt + Befundsatz raus, neu nummeriert", erg(s["text"]) == "Kleiner Gelenkerguss im Recessus suprapatellaris."
+      and "Gelenkspalt medial geringgradig" not in s["text"], s["text"])
+s = nb(["Senf übernehmen.", "Punkt 1 weg.", "Rückgängig."], senf=SENF)
+check("L9 Rückgängig holt den gestrichenen Punkt zurück", "Gonarthrose" in erg(s["text"]), s["text"])
+s = nb(["Senf 1 übernehmen.", "Korrigiere Senf 4: Erguss."], senf=SENF)
+check("L10 nicht da → Prüfzeile mit klarem Text", "⚠ Prüfen: Vorschlag 4 nicht gefunden (Vorschlag hat nur 1–3)" in s["text"], s["text"])
+s = nb(["Geringgradige Gonarthrose medial.", "Korrigiere Zyste statt Erguss.", "Prüfzeile weg."])
+s2 = nb(["Geringgradige Gonarthrose medial.", "Korrigiere Zyste statt Erguss.", "Prüfzeile weg.", "Rückgängig."])
+z = next(x for x in s2["text"].split("\n") if x.startswith("⚠"))
+s3 = nb(["Geringgradige Gonarthrose medial.", "Korrigiere Zyste statt Erguss.", {"art": "pruef_weg", "zeile": z, "text": ""}])
+check("L11 Prüfzeile weg (Sprache) / Rückgängig / Klick ×", "⚠" not in s["text"] and not s["rot"] and "⚠" in s2["text"]
+      and "⚠" not in s3["text"], (s["text"], s3["text"]))
+s = nb(["Prüfzeile weg.", "Korrigiere Zyste statt Erguss."])
+check("L12 spätere Prüfzeilen bleiben nach „Prüfzeile weg“", "⚠ Prüfen: Korrigiert" in s["text"], s["text"])
+
 s = nb(["Unverändert zur Voruntersuchung."], vorbefund=VB_KNIE)
 check("K7 unverändert: Vorbefund in unserem Schema, Titel von heute, Ergebnis 1. Punkt Vergleich + Vorbefund-Ergebnis, ohne Empfehlung",
       s["text"].startswith("## Kniegelenk rechts in 2 Ebenen") and "Patella ohne Besonderheiten." in bef(s["text"])

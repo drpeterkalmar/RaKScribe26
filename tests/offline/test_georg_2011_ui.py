@@ -179,14 +179,15 @@ FRAGEN.clear()
 frage(False)
 ablegen("20261120057", "n57b")
 app._cas_einmal()
-check("23: schon diktiert + „Nein“ → Warnung, Auftrag an die Brücke zurück (abgelehnt, Grund)",
-      FRAGEN and FRAGEN[-1][0] == "Bereits diktiert" and "20261120057" in FRAGEN[-1][1] and app._cas is None
-      and antwort("n57b").get("status") == "abgelehnt" and antwort("n57b").get("grund") == "bereits diktiert",
+# kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026, Vidierliste → „Diktieren“): KEINE Ja/Nein-Frage mehr (sie hielt
+# den Auftrag auf, Brücke „keine Antwort“) – sofort angenommen, nur ein roter Hinweis
+check("23 (neu 20.12.): schon diktiert → sofort angenommen, keine Frage, Hinweis „heute schon diktiert“",
+      not FRAGEN and app._cas is not None and antwort("n57b").get("status") == "angenommen"
+      and "heute schon diktiert" in cas.heute_diktiert_hinweis("20261120057", cas.heute_diktiert(LAEUFE, "20261120057")),
       (FRAGEN, antwort("n57b")))
-frage(True)
-ablegen("20261120057", "n57c")
-app._cas_einmal()
-check("23: „Ja“ → Auftrag angenommen", app._cas is not None and antwort("n57c").get("status") == "angenommen")
+check("23: Hinweis-Text mit Uhrzeit, leer ohne frühere Läufe",
+      cas.heute_diktiert_hinweis("1", ["1_20261120-125700.json"]).startswith("⚠ Fall 1 heute schon diktiert (1× – zuletzt 12:57 Uhr)")
+      and cas.heute_diktiert_hinweis("1", []) == "")
 app._cas_beenden()
 FRAGEN.clear()
 ablegen("20261120059", "n59", zurueckgestellt=True)

@@ -94,6 +94,7 @@ def aktiv(kuerzel, schalter=None):
 _BEFEHL_ANFANG = (r"notiz|notitz|korrigier|ersetz|streich|lösch|loesch|entferne|rückgängig|rueckgaengig|seite\s|"
                   r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:|senf+(?:in)?\s|semp?f(?:in)?\s|"
                   r"vorschlag\s|"
+                  r"beim\s+(?:senf|semf|vorschl|punkt)|passt\s+so|prüfzeile|pruefzeile|prüfung\s+erledigt|"
                   r"unverändert\s+zur|unveraendert\s+zur")
 _TRENN = re.compile(r"(?<=[.!?])\s+(?=(?:" + _BEFEHL_ANFANG + r"))", re.I)
 _PUNKT_WORT = re.compile(r"\s+(?:punkt)(?=\s|$)", re.I)
@@ -115,7 +116,7 @@ def _senf_am_ende(s):
         if m.start() == 0:
             continue
         b = befehl(s[m.start():])
-        if b and b.art in ("senf_alle", "senf_nr"):
+        if b and b.art in ("senf_alle", "senf_nr", "senf_ausser", "senf_ohne_teil"):
             vor = s[:m.start()].rstrip(" ,;:-")
             if not vor:
                 break
@@ -130,6 +131,7 @@ def saetze(text):
     t = br.stt_woerter(" ".join((text or "").split()))
     t = _DOPPELPUNKT.sub(":", _PUNKT_WORT.sub(".", _KOMMA_WORT.sub(",", t)))
     t = _ZEILE_WORT.sub(lambda m: ". " if m.end() < len(t) else ".", t).replace(".. ", ". ")
+    t = _nr_fugen(t)                    # kaiscribe-senf-korrigieren-pruefzeile-n1: „Senf.2“, „korrigiere.3“, „Senf Punkt 2“
     out = []
     for a, e in br.saetze_mit_lage(t, ordinal=True):
         for teil in _TRENN.split(t[a:e]):
@@ -139,7 +141,45 @@ def saetze(text):
                 # („… Patella. etwas aufgeklappter …“ stand sonst klein im Befund)
                 s = s[0].upper() + s[1:] if s[0].islower() else s
                 for s in _eigener_punkt(s):     # kaiscribe-rh76-n1: Ulna-Variante eigener Satz
-                    out.extend(_senf_am_ende(s))
+                    for s in _befehle_trennen(s):   # „korrigiere 2 … korrigiere 3 …“ → je Befehl ein Satz
+                        out.extend(_senf_am_ende(s))
+    return out
+
+
+# kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026, Übung 18.12. Hand: „Korrigiere Senf 2: …“ → STT „beim Senf.2 …“,
+# „korrigiere.3 …“): Nummer nach Senf/Punkt/korrigiere über einen STT-Punkt hinweg zusammenziehen; „korrigiere Senf 2. Text“
+# → „korrigiere Senf 2: Text“; mehrere Nummern-Befehle in EINEM Satz trennen.
+_NR = r"(?:\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)"
+_NR_FUGE = re.compile(r"(?<![\wÄÖÜäöüß])(korrigier\w*|ersetz\w*|streich\w*|lösch\w*|loesch\w*|entfern\w*|beim|senf+|semp?f|"
+                      r"vorschlag|punkt)\s*[.,]\s*(?=" + _NR + r"(?![\wÄÖÜäöüß]))",
+                      re.I)
+_NR_DOPPEL = re.compile(r"(?<![\wÄÖÜäöüß])((?:korrigier\w*|ersetz\w*|beim)\s+(?:(?:den\s+)?(?:senf+|semp?f|vorschlag|punkt)\s*)?"
+                        + _NR + r")\s*\.\s+(?=\S)", re.I)
+_NR_INNEN = re.compile(r"(?<=[\wÄÖÜäöüß).,;])\s+(?=(?:korrigier\w*|beim\s+(?:senf+|semp?f|vorschlag|punkt))\s+"
+                       r"(?:(?:den\s+)?(?:senf+|semp?f|vorschlag|punkt)\s*)?" + _NR + r"(?![\wÄÖÜäöüß]))", re.I)
+
+
+def _nr_fugen(t):
+    t = _NR_FUGE.sub(lambda m: m.group(1) + " ", t)
+    return _NR_DOPPEL.sub(lambda m: m.group(1) + ": ", t)
+
+
+def _befehle_trennen(s):
+    roh = [x.strip() for x in _NR_INNEN.split(s) if x.strip()]
+    teile = []
+    for x in roh:                             # „Korrigiere | beim Senf 2 …“ → ein Befehl (nur das Verb davor)
+        if teile and re.fullmatch(r"(?:bitte\s+)?(?:korrigier\w*|ersetz\w*|ändere|aendere|korrektur)", teile[-1].strip(" ,.;:"), re.I):
+            teile[-1] = teile[-1].strip(" ,.;:") + " " + x
+        else:
+            teile.append(x)
+    if len(teile) < 2:
+        return [teile[0]] if teile else [s]
+    out = []
+    for i, x in enumerate(teile):
+        if i < len(teile) - 1:                # „… mit Zysten und korrigiere 3 …“ → Bindewort gehört zu keinem Befehl
+            x = re.sub(r"[\s,;]+(?:und|sowie|dann|danach|bitte)$", "", x, flags=re.I).rstrip(",; ")
+        x = x[0].upper() + x[1:]
+        out.append(x if (x[-1] in ".!?" or i == len(teile) - 1) else x + ".")
     return out
 
 
@@ -192,7 +232,9 @@ def befehl(satz) -> Optional[Befehl]:
     if not s:
         return None
     m_ = regeln()["befehle"]
-    for art in ("notiz", "titel", "nur_text", "streiche_ersetze", "streiche_letzten", "streiche_wort", "rueckgaengig", "seite_wechseln", "seite",
+    for art in ("notiz", "titel", "nur_text", "pruef_weg", "punkt_streichen", "punkt_weg", "senf_ohne_teil", "senf_ohne_teil2",
+                "senf_ausser", "senf_ausser2", "punkt_korrigieren", "punkt_korrigieren_bei", "punkt_korrigieren_kurz",
+                "streiche_ersetze", "streiche_letzten", "streiche_wort", "streiche_text", "rueckgaengig", "seite_wechseln", "seite",
                 "zur_korrektur", "direkt_vidieren", "fertig", "senf_nr", "senf_alle", "senf_falsch", "satz_falsch",
                 "unveraendert", "funktion",
                 "korrigiere", "ersetze", "statt"):
@@ -202,6 +244,11 @@ def befehl(satz) -> Optional[Befehl]:
         if not m:
             continue
         g = m.groupdict()
+        b_neu = _befehl_senf_punkt(art, g)          # kaiscribe-senf-korrigieren-pruefzeile-n1
+        if b_neu is not None:
+            if b_neu is _KEIN:
+                continue
+            return b_neu
         if art in ("senf_nr", "senf_falsch", "satz_falsch"):   # Teil B §8 / Satz-Bibliothek „Satz N falsch“
             n = tuple(x for x in (_zahl(g.get("nr")), _zahl(g.get("nr2"))) if x)
             return Befehl(art, nummern=n) if n else None
@@ -237,6 +284,55 @@ def befehl(satz) -> Optional[Befehl]:
         if art == "statt":
             return Befehl("statt", roh=g["roh"].strip())
         return Befehl(art)
+    return None
+
+
+_KEIN = object()
+_EINHEIT_VORN = re.compile(r"^(?:mm|cm|ml|%|°|grad|prozent|mal|x|ebenen?|jahre?n?|wochen|monate?n?)(?![\wäöüß])", re.I)
+_SCHREIBE = re.compile(r"(?:^|\s)(?:und\s+)?(?:schreibe|schreib|schreiben|stattdessen|statt\s+dessen)\s*:?\s+", re.I)
+
+
+def _neu_text(t):
+    """Diktierter Ersatztext: „… und schreibe gering arthrotische …“ → was nach „schreibe“ kommt (Georg 18.12. Hand)."""
+    t = " ".join((t or "").split()).strip(" :,;-")
+    teile = _SCHREIBE.split(t)
+    if len(teile) > 1 and teile[-1].strip():
+        t = teile[-1].strip(" :,;-")
+    return (t[:1].upper() + t[1:]) if t else ""
+
+
+def _befehl_senf_punkt(art, g):
+    """Neue Befehle (Georg 20.12.2026) → Befehl | _KEIN (Muster passt, ist aber kein Befehl) | None (andere Art)."""
+    if art == "pruef_weg":
+        return Befehl("pruef_weg")
+    if art in ("punkt_streichen", "punkt_weg"):
+        n = tuple(x for x in (_zahl(g.get("nr")), _zahl(g.get("nr2"))) if x)
+        return Befehl("punkt_streichen", nummern=n, wort="senf" if g.get("senf") else "punkt") if n else _KEIN
+    if art in ("senf_ausser", "senf_ausser2"):
+        n = tuple(x for x in (_zahl(g.get("nr")), _zahl(g.get("nr2"))) if x)
+        return Befehl("senf_ausser", nummern=n) if n else _KEIN
+    if art in ("senf_ohne_teil", "senf_ohne_teil2"):
+        n, teil = _zahl(g.get("nr")), (g.get("teil") or "").strip(" ,.:;")
+        if not n or not teil or _zahl(re.sub(r"^(?:punkt|nummer|nr\.?)\s*", "", teil, flags=re.I)):
+            return _KEIN                   # „Senf ohne 2 übernehmen“ → senf_ausser
+        return Befehl("senf_ohne_teil", nummern=(n,), wort=teil)
+    if art in ("punkt_korrigieren", "punkt_korrigieren_bei", "punkt_korrigieren_kurz"):
+        n = _zahl(g.get("nr"))
+        neu = _neu_text(g.get("neu"))
+        if not n or not neu:
+            return _KEIN
+        senf = bool(g.get("senf"))
+        if not senf and not g.get("punkt"):            # bare Zahl („korrigiere 3 pankarpale …“): nur „korrigiere“, kein Maß
+            verb = (g.get("verb") or "").lower()
+            if not (verb.startswith("korrig") or g.get("sep") or g.get("sep2")) or _EINHEIT_VORN.match(neu) \
+                    or re.search(r"(?<![\wäöüß])(?:statt|anstatt|anstelle)(?![\wäöüß])", neu, re.I):
+                return _KEIN
+        return Befehl("punkt_korrigieren", nummern=(n,), neu=neu, wort="senf" if senf else "punkt")
+    if art == "streiche_text":
+        w = (g.get("alt") or "").strip(" -,.:;")
+        if not w or re.search(r"(?:^|\s)(?:letzte[nr]?)(?:\s|$)|satz$", w, re.I):
+            return _KEIN
+        return Befehl("streiche_text", alt=w)
     return None
 
 
@@ -1294,7 +1390,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     def aktuell():
         return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel)
 
-    def senf_rein(nummern, ordnung, alle=False):
+    def senf_rein(nummern, ordnung, alle=False, ausser=()):
         if not punkte:
             st.meldungen.append("⚠ Vorschlag ist (noch) nicht da – nichts übernommen")
             return
@@ -1305,8 +1401,11 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         schon |= {p.nr for p in punkte if (p.befund or p.ergebnis)
                   and _norm_satz(p.befund or p.ergebnis) and _norm_satz(p.befund or p.ergebnis) in basis_n}
         if alle:
-            wahl = [p for p in punkte if not p.sperre and p.nr not in schon]
-            aus = [p.nr for p in punkte if p.sperre and p.nr not in schon]
+            wahl = [p for p in punkte if not p.sperre and p.nr not in schon and p.nr not in ausser]
+            aus = [p.nr for p in punkte if p.sperre and p.nr not in schon and p.nr not in ausser]
+            fehlt = [n for n in ausser if not any(p.nr == n for p in punkte)]
+            if fehlt:
+                st.meldungen.append(f"⚠ Vorschlag {', '.join(map(str, fehlt))} gibt es nicht (1–{len(punkte)})")
         else:
             fehlt = [n for n in nummern if not any(p.nr == n for p in punkte)]
             if fehlt:
@@ -1363,9 +1462,53 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         st.meldungen.append(f"⚠ {quelle}: „{alt}“ {grund}")
         return False
 
+    quitt = {"alle": False, "bis": 0, "zeilen": set()}   # Prüfzeilen weg (Sprache „Prüfzeile weg“ / Klick ×)
+
+    def punkt_ziel(n, senf):
+        """kaiscribe-senf-korrigieren-pruefzeile-n1: „Senf n“ = übernommener Senf-Punkt n, sonst wie „Punkt n“ = Ergebnis-Punkt n
+        im aktuellen Befund (so nummeriert, wie der Arzt ihn sieht). → ("D", i) | ("zeile", Ergebnis-Zeile) | (None, grund)."""
+        if senf:
+            i = next((k for k in range(len(D) - 1, -1, -1) if D[k].herkunft == "senf" and D[k].nr == n), None)
+            if i is not None:
+                return "D", i
+            if punkte and not any(p.nr == n for p in punkte):
+                return None, f"nicht gefunden (Vorschlag hat nur 1–{len(punkte)})"
+            if any(p.nr == n for p in punkte):
+                return "neu", None           # nicht übernommen → das Diktierte kommt als neuer Satz
+        jetzt = br.ergebnis_nummerieren(aktuell())
+        pts = _ergebnis_punkte(jetzt)
+        treffer = [z for k, z in pts if k == n]
+        if not treffer:
+            return None, (f"nicht gefunden (Ergebnis hat nur 1–{len(pts)})" if pts else "nicht gefunden – noch kein Ergebnis-Punkt")
+        if len(treffer) > 1:
+            return None, f"{len(treffer)}× vorhanden – nicht eindeutig"
+        zeile = treffer[0]
+        z_n = _norm_satz(zeile)
+        for k in range(len(D) - 1, -1, -1):          # wem gehört der Punkt? (ohne diesen Satz fehlt er)
+            if _norm_satz(D[k].erg or "") == z_n or _norm_satz(D[k].text) == z_n:
+                return "D", k
+        for k in range(len(D) - 1, -1, -1):
+            ohne = br.ergebnis_nummerieren(_intern_stand(intern, D[:k] + D[k + 1:], ops, templates, cas, ibl_saetze,
+                                                         vb_ctx=vb_ctx, kuerzel=kuerzel))
+            if z_n not in {_norm_satz(z) for _, z in _ergebnis_punkte(ohne)}:
+                return "D", k
+        return "zeile", zeile
+
+    def d_merken():
+        alt_d = list(D)
+        rueck.append(lambda a=alt_d: D.__setitem__(slice(None), a))
+
     for ei, ev in enumerate(ereignisse or []):
         art = (ev or {}).get("art") or "diktat"
         text = str((ev or {}).get("text") or "")
+        if art == "pruef_weg":                 # Klick × an einer roten Prüfzeile (EXE/Übung)
+            z = str(ev.get("zeile") or text or "")
+            if z.strip():
+                vorher = set(quitt["zeilen"])
+                quitt["zeilen"].add(_pz_norm(z))
+                rueck.append(lambda v=vorher: quitt.__setitem__("zeilen", v))
+                st.meldungen.append("✓ Prüfzeile erledigt – entfernt")
+            continue
         if art == "ersetzen":
             alt = str(ev.get("alt") or "")
             befund_teil = []
@@ -1471,6 +1614,88 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
             elif b.art == "fertig":
                 st.fertig = True
                 st.meldungen.append("✓ Fertig – EOL")
+            elif b.art == "pruef_weg":
+                vorher = dict(quitt, zeilen=set(quitt["zeilen"]))
+                quitt.update(alle=True, bis=len(st.rot))
+                rueck.append(lambda v=vorher: quitt.update(v))
+                st.meldungen.append("✓ Prüfzeilen erledigt – entfernt")
+            elif b.art == "punkt_korrigieren":
+                n = b.nummern[0]
+                name = "Vorschlag" if b.wort == "senf" else "Punkt"
+                wo_, ziel_ = punkt_ziel(n, b.wort == "senf")
+                if wo_ == "D":
+                    d_merken()
+                    D[ziel_] = _Satz(b.neu, ordnung)
+                    st.meldungen.append(f"✓ {name} {n} ersetzt: „{b.neu}“")
+                elif wo_ == "zeile":
+                    ops.append(("erg_zeile", ziel_, b.neu, None, ordnung))
+                    rueck.append(lambda: ops.pop())
+                    st.meldungen.append(f"✓ {name} {n} ersetzt: „{b.neu}“")
+                elif wo_ == "neu":
+                    D.append(_Satz(b.neu, ordnung))
+                    rueck.append(lambda: D.pop())
+                    st.meldungen.append(f"✓ {name} {n} war nicht übernommen – „{b.neu}“ eingesetzt")
+                else:
+                    st.rot.append(f"{PRUEF}{name} {n} {ziel_} – „{b.neu}“ bitte einsetzen")
+                    st.meldungen.append(f"⚠ {name} {n} {ziel_}")
+            elif b.art == "punkt_streichen":
+                name = "Vorschlag" if b.wort == "senf" else "Punkt"
+                ziele = [(n,) + tuple(punkt_ziel(n, b.wort == "senf")) for n in b.nummern]   # erst alle bestimmen
+                weg_d = sorted({z for _, w, z in ziele if w == "D"}, reverse=True)
+                if weg_d:
+                    d_merken()
+                    for i in weg_d:
+                        D.pop(i)
+                for n, w, z in ziele:
+                    if w == "neu":
+                        st.meldungen.append(f"{name} {n} war nicht übernommen – nichts zu streichen")
+                    elif w == "zeile":
+                        ops.append(("erg_zeile", z, "", None, ordnung))
+                        rueck.append(lambda: ops.pop())
+                    elif w is None:
+                        st.rot.append(f"{PRUEF}{name} {n} {z} – nichts gestrichen, bitte klären")
+                        st.meldungen.append(f"⚠ {name} {n} {z}")
+                ok = [str(n) for n, w, _ in ziele if w in ("D", "zeile")]
+                if ok:
+                    st.meldungen.append(f"✓ {name} {', '.join(ok)} gestrichen (Befund + Ergebnis, neu nummeriert)")
+            elif b.art == "senf_ausser":
+                senf_rein((), ordnung, alle=True, ausser=set(b.nummern))
+            elif b.art == "senf_ohne_teil":
+                n_vor = len(D)
+                senf_rein(b.nummern, ordnung)
+                if len(D) > n_vor:
+                    x = D[-1]
+                    t2, e2 = _teil_weg(x.text, b.wort), (_teil_weg(x.erg, b.wort) if x.erg else "")
+                    if t2 == x.text and e2 == x.erg:
+                        st.rot.append(f"{PRUEF}Vorschlag {b.nummern[0]}: „{b.wort}“ nicht gefunden – ganz übernommen, bitte prüfen")
+                        st.meldungen.append(f"⚠ Vorschlag {b.nummern[0]}: „{b.wort}“ nicht gefunden")
+                    elif t2 or e2:
+                        D[-1] = _Satz(t2 or e2, x.ordnung, x.nur_ergebnis or not t2, x.herkunft, x.kopf,
+                                      e2 if t2 else "", x.nr)
+                        st.meldungen.append(f"✓ ohne „{b.wort}“")
+                    else:
+                        D.pop()
+                        st.meldungen.append(f"✓ ohne „{b.wort}“ – vom Vorschlag {b.nummern[0]} bleibt nichts")
+            elif b.art == "streiche_text":
+                kand = [i for i, x in enumerate(D) if finden(x.text, b.alt) or (x.erg and finden(x.erg, b.alt))]
+                if kand:
+                    d_merken()
+                    for i in reversed(kand):
+                        x = D[i]
+                        t2, e2 = _wort_weg(x.text, b.alt), (_wort_weg(x.erg, b.alt) if x.erg else "")
+                        if not t2 and not e2:
+                            D.pop(i)
+                        else:
+                            D[i] = _Satz(t2 or e2, x.ordnung, x.nur_ergebnis or not t2, x.herkunft, x.kopf,
+                                         e2 if t2 else "", x.nr)
+                    st.meldungen.append(f"✓ Gestrichen: „{b.alt}“ (Befund + Ergebnis)")
+                elif finden(aktuell(), b.alt):
+                    ops.append(("wort_weg", b.alt, None, None, ordnung))
+                    rueck.append(lambda: ops.pop())
+                    st.meldungen.append(f"✓ Gestrichen: „{b.alt}“ (Befund + Ergebnis)")
+                else:
+                    st.rot.append(f"{PRUEF}Streichen „{b.alt}“: nicht gefunden – bitte klären")
+                    st.meldungen.append(f"⚠ Streichen „{b.alt}“: nicht gefunden")
             elif b.art == "senf_nr":
                 senf_rein(b.nummern, ordnung)
             elif b.art == "senf_alle":
@@ -1530,7 +1755,12 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
     intern_neu, gek, rot_k = koppeln(intern_neu, herkunft)
     gek = list(getattr(lv, "nachgezogen", []) or []) + gek
     m_rot = [z for z in mammo_rot_zeilen(intern_neu) if z not in rot_k]   # §14: Mammo-Prüfzeilen stehen schon im Abschnitt
+    if quitt["alle"]:                 # „Prüfzeile weg“: alle bis dahin entstandenen Prüfzeilen erledigt (spätere bleiben)
+        rot_k, m_rot, vb_info["pruef"], st.rot = [], [], [], st.rot[quitt["bis"]:]
     st.rot = rot_k + m_rot + [p for p in vb_info["pruef"] if p not in m_rot] + st.rot
+    st.rot = [r for r in st.rot if _pz_norm(r) not in quitt["zeilen"]]
+    if quitt["alle"] or quitt["zeilen"]:
+        intern_neu = _pruefzeilen_raus(intern_neu, None if quitt["alle"] else quitt["zeilen"], behalten=st.rot)
     if st.rot:
         intern_neu = _rot_einsetzen(intern_neu, [r for r in st.rot if r not in rot_k and r not in intern_neu])
     st.standardisiert = [list(x) for x in dict.fromkeys(tuple(x) for x in vb_info["standard"])]
@@ -1932,6 +2162,11 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
                 nachgezogen += nz
         elif art == "streiche":
             neu = _satz_streichen(neu, a)
+        elif art == "erg_zeile":                    # Ergebnis-Punkt (Gerüst/Vorbefund) ersetzen bzw. streichen (b == "")
+            neu = _erg_zeile_setzen(neu, a, b)
+        elif art == "wort_weg":                     # „Streiche <Wortgruppe>“ in Befund + Ergebnis (nie Titel)
+            neu = "\n".join(z if (z.strip().startswith("#") or z.strip().startswith("⚠")) else _wort_weg(z, a, zeile=True)
+                            for z in neu.split("\n"))
         elif art == "seite":
             neu = seite_setzen(neu, a)
         elif art == "titel_ersetzen":
@@ -2028,6 +2263,158 @@ def _ergebnis_nicht_doppelt(intern, satz):
             else:
                 t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", (z[:a] + z[e:])).strip()
     return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip()
+
+
+# ───────────── kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026): Punkt/Teil/Wortgruppe, Prüfzeilen ─────────────
+_NUMMER_VORN = re.compile(r"^\s*(\d{1,2})\.\s+")
+
+
+def _ergebnis_punkte(text):
+    """Angezeigter Befund → [(Nummer, Zeile ohne Nummer)] aller Ergebnis-Punkte (⚠-Zeilen zählen nicht). Ohne Nummer
+    (einziger Punkt eines Abschnitts) zählt fortlaufend wie die Anzeige."""
+    out, im_erg, k = [], False, 0
+    for z in (text or "").split("\n"):
+        s = z.strip()
+        if s.startswith("## ") or s.startswith("# "):
+            im_erg = s.lstrip("#").strip().lower().rstrip(":") == "ergebnis"
+            continue
+        if not im_erg or not s or s.startswith("⚠"):
+            continue
+        m = _NUMMER_VORN.match(s)
+        k = int(m.group(1)) if m else k + 1
+        out.append((k, _NUMMER_VORN.sub("", s)))
+    return out
+
+
+def _erg_zeile_setzen(intern, alt, neu):
+    """Ergebnis-Zeile alt (ohne Nummer verglichen) → neu; neu == "" streicht sie. Nur in „## Ergebnis“-Teilen."""
+    ziel, out, im_erg, fertig = _norm_satz(alt), [], False, False
+    for z in (intern or "").split("\n"):
+        s = z.strip()
+        if s.startswith("#"):
+            im_erg = s.lstrip("#").strip().lower().rstrip(":") == "ergebnis"
+        elif im_erg and not fertig and s and _norm_satz(_NUMMER_VORN.sub("", s)) == ziel:
+            fertig = True
+            if not neu:
+                continue
+            m = _NUMMER_VORN.match(s)
+            n2 = neu if neu.rstrip().endswith((".", "!", "?")) else neu.rstrip() + "."
+            z = (m.group(0) if m else "") + n2
+        out.append(z)
+    return "\n".join(out)
+
+
+def _aufraeumen(t):
+    t = re.sub(r"[ \t]{2,}", " ", t).lstrip(" ,;")
+    t = re.sub(r"\s+([.,;:])", r"\1", t)
+    t = re.sub(r"(?<![\wäöüß])(?:mit|und|sowie|bei|im|am|an|in|von|der|des|die|das|den|ohne|einer?|eines?)\s*(?=[.;])", "", t,
+               flags=re.I)
+    t = re.sub(r"[,;]\s*(?=[.;])|(?<=[.;:])\s*[,;]", "", t)
+    t = re.sub(r"\.\s*\.", ".", t)
+    t = re.sub(r"[,;]\s*(?=(?:und|sowie|oder)(?![\wäöüß]))", " ", t, flags=re.I)
+    t = re.sub(r"(^|[.!?:]\s+)(?:und|sowie|oder)\s+", r"\1", t, flags=re.I)
+    t = re.sub(r"(?<![\wäöüß])(?:und|sowie|oder)\s+(?=(?:und|sowie|oder)(?![\wäöüß]))", "", t, flags=re.I)
+    t = re.sub(r"[ \t]{2,}", " ", t)
+    t = re.sub(r"^[\s,;.:]+", "", t)
+    t = re.sub(r"(^|[.!?]\s+)([a-zäöü])", lambda m: m.group(1) + m.group(2).upper(), t)
+    return t.strip() if re.search(r"[A-Za-zÄÖÜäöüß]", t) else ""
+
+
+def _wort_weg(text, alt, zeile=False):
+    """„Streiche <Wortgruppe>“: jede Fundstelle (STT-tolerant wie finden) heraus, Satzzeichen/Füllwörter aufgeräumt.
+    zeile=True: eine Befundzeile mit Nummer („2. …“) – die Nummer bleibt, leere Punkte verschwinden."""
+    if not text:
+        return text
+    nr = ""
+    if zeile:
+        m = _NUMMER_VORN.match(text)
+        if m:
+            nr, text = m.group(0), text[m.end():]
+    wo = finden(text, alt)
+    if not wo:
+        return (nr + text) if zeile else text
+    for a, e in sorted(wo, reverse=True):
+        text = text[:a] + " " + text[e:]
+    t = _aufraeumen(text)
+    return (nr + t if t else "") if zeile else t
+
+
+_KEINE_ADJ = {"die", "der", "den", "dem", "des", "eine", "einer", "einen", "einem", "eines", "keine", "keiner", "keinen",
+              "ohne", "mit", "unter", "über", "ueber", "hinter", "neben", "zwischen", "sowie", "oder", "aber", "wie", "ebene",
+              "ebenen", "seite", "kante", "spalte"}
+_TEIL_LINKS = re.compile(r",|;|:|(?<![\wäöüß])(?:und|sowie|mit|bei|ohne|samt)(?![\wäöüß])", re.I)
+_TEIL_RECHTS = re.compile(r",|;|\.(?!\d)|(?<![\wäöüß])(?:und|sowie)(?![\wäöüß])", re.I)
+
+
+def _teil_weg(text, teil):
+    """„Senf 2 ohne Zysten übernehmen“: den Satzteil um <Teil> (bis zum nächsten Komma/„und“/„mit“) herausnehmen,
+    höchstens 6 Wörter – sonst nur die Fundstelle. Nicht gefunden → Text unverändert."""
+    if not text or not teil:
+        return text
+    wo = finden(text, teil)
+    if not wo:
+        return text
+    a, e = wo[0]
+    while True:                              # Eigenschaftswörter direkt davor gehören dazu („kleinen subchondralen Zysten“)
+        m = re.search(r"([A-Za-zÄÖÜäöüß-]+(?:e|en|er|es|em))\s+$", text[:a])
+        if not m or m.group(1).lower() in _KEINE_ADJ:
+            break
+        a = m.start(1)
+    li = [m for m in _TEIL_LINKS.finditer(text, 0, a)]
+    re_ = _TEIL_RECHTS.search(text, e)
+    l0 = li[-1].start() if li else a
+    r0 = re_.start() if re_ else len(text)
+    if len(text[l0:a].split()) > 3:         # Bindewort weit weg → nur ab der Fundstelle („Erguss im Recessus …“)
+        li, l0 = [], a
+    if len(text[e:r0].split()) > 3:
+        r0 = e
+    if li:                                   # mit dem Bindewort davor heraus („… verschmälert mit kleinen Zysten.“)
+        return _aufraeumen(text[:l0] + " " + text[r0:])
+    if l0 == a and a > 0:
+        return _aufraeumen(text[:a] + " " + text[r0:])
+    rest = text[r0:]                         # am Satzanfang: das Bindewort danach mit heraus
+    m = re.match(r"\s*(?:,|;|und|sowie)\s*", rest, re.I)
+    return _aufraeumen(text[:l0] + (rest[m.end():] if m else rest))
+
+
+def _pz_norm(z):
+    return " ".join(re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?", "", str(z or "")).split()).strip().lower()
+
+
+def pruefzeilen(text):
+    """Alle roten Prüfzeilen („⚠ …“) eines Befundtexts (für EOL: Liste an Schreibraum/Vidier-Ansicht, nie nach CAS)."""
+    return [z.strip() for z in (text or "").split("\n") if z.strip().startswith("⚠")]
+
+
+def pruef_notiz(zeile):
+    """„⚠ Prüfen: Korrigiert …“ → „Prüfen: Korrigiert …“ (Notiz der Ziel-Datei, für Schreibraum/Vidier-Ansicht)."""
+    t = " ".join(re.sub(r"^\s*⚠\s*", "", str(zeile or "")).split())
+    return t if t.lower().startswith("prüfen") else "Prüfen: " + t
+
+
+def ohne_pruefzeilen(text):
+    """Befundtext ohne „⚠ …“-Zeilen (EOL → CAS: Prüfzeilen nie im Befundtext; sie gehen als Liste an Schreibraum/Vidier-
+    Ansicht). Leerzeilen-Häufung danach zusammengezogen."""
+    out = []
+    for z in (text or "").split("\n"):
+        if z.strip().startswith("⚠"):
+            continue
+        if not z.strip() and out and not out[-1].strip() and len(out) > 1 and not out[-2].strip():
+            continue
+        out.append(z)
+    return "\n".join(out).strip()
+
+
+def _pruefzeilen_raus(intern, zeilen=None, behalten=()):
+    """⚠-Zeilen aus dem Befund: zeilen None = alle (außer behalten), sonst nur diese (normiert)."""
+    halt = {_pz_norm(b) for b in behalten or ()}
+    out = []
+    for z in (intern or "").split("\n"):
+        s = z.strip()
+        if s.startswith("⚠") and _pz_norm(s) not in halt and (zeilen is None or _pz_norm(s) in zeilen):
+            continue
+        out.append(z)
+    return "\n".join(out)
 
 
 def _satz_streichen(intern, satz):

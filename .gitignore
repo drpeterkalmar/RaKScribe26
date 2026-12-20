@@ -60,6 +60,8 @@ Befundvorlagen/
 !phrases.json
 !tests/regel_register/uebung_ablagen.json
 !tests/offline/beschreibung_faelle.json
+!tests/regel_register/stt_risiko_faelle.json
+!tests/regel_register/*.json
 !ordi_bausteine.json
 !ordi_bausteine_tests.json
 !masken.json

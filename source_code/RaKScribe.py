@@ -5710,6 +5710,43 @@ class RaKScribeApp(ctk.CTk):
                     tb.tag_add(tag, _ng.tk_index(anzeige, a_), _ng.tk_index(anzeige, e_))
         except Exception:
             log_exception("[NURBEFUND] Marken")
+        self._nb_pruef_x(tb, anzeige)
+
+    def _nb_pruef_x(self, tb, anzeige):
+        """kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026 „Wie wäre die Prüfung entfernbar?“): Klick auf das ⚠
+        einer roten Prüfzeile = „erledigt“ (Ereignis pruef_weg, wie „Prüfzeile weg“ – Rückgängig holt sie zurück)."""
+        try:
+            tb.tag_remove("nb_rot_x", "1.0", "end")
+            pos = 0
+            for z in anzeige.split("\n"):
+                i = z.find("⚠")
+                if i >= 0 and not z[:i].strip():
+                    tb.tag_add("nb_rot_x", _ng.tk_index(anzeige, pos + i), _ng.tk_index(anzeige, pos + i + 1))
+                pos += len(z) + 1
+            if not getattr(self, "_nb_pruef_x_gebunden", False):
+                tb.tag_configure("nb_rot_x", underline=True)
+                tb.tag_bind("nb_rot_x", "<Button-1>", self._nb_pruef_klick)
+                tb.tag_bind("nb_rot_x", "<Enter>", lambda _e: (tb.configure(cursor="hand2"), self._kurzhinweis(
+                    "Klick auf ⚠ = Prüfzeile erledigt (weg aus dem Befund) · „Prüfzeile weg“ geht auch gesprochen", 4000)))
+                tb.tag_bind("nb_rot_x", "<Leave>", lambda _e: tb.configure(cursor="xterm"))
+                self._nb_pruef_x_gebunden = True
+        except Exception:
+            log_exception("[NURBEFUND] Prüfzeile-×")
+
+    def _nb_pruef_klick(self, event=None):
+        s = self._nb if self._nb_aktiv() else None
+        tb = getattr(self.result_text, "_textbox", None)
+        if s is None or tb is None:
+            return None
+        try:
+            zeile = tb.get(f"@{event.x},{event.y} linestart", f"@{event.x},{event.y} lineend").strip() if event is not None else ""
+        except Exception:
+            zeile = ""
+        if not zeile.startswith("⚠"):
+            return None
+        log("[NURBEFUND] Prüfzeile per Klick erledigt")
+        self._nb_schritt({"art": "pruef_weg", "zeile": zeile, "text": ""}, "Klick ⚠")
+        return "break"
 
     # ── Ereignisse ──
     def _nb_marke_festhalten(self):
@@ -6012,15 +6049,38 @@ class RaKScribeApp(ctk.CTk):
             log(f"[CAS] EOL Nachtrag: {len(nb['befundet'])} schon befundet, {len(nb['offen'])} offen")
         return extra
 
+    def _nb_pruef_eol(self, text):
+        """kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026 „Wenn ich auf EOL gehe, wo steht das dann?“): offene
+        rote Prüfzeilen („⚠ …“) gehen NIE im Befundtext nach CAS (bis 3.35.70 standen sie wörtlich im Brief). Sie gehen als
+        Liste „pruefzeilen“ (+ Notizen der Ziel-Datei) an Schreibraum/Vidier-Ansicht. Nur Nur-Befund (kp-Kompakt unverändert)."""
+        self._nb_eol_pruef = []
+        if not self._nb_aktiv() or getattr(self, "_kompakt", False):   # kp-Kompakt: Prüfzeilen-Schutz wie bisher (Peters Wort)
+            return text
+        pz = _nbf.pruefzeilen(text)
+        if not pz:
+            return text
+        self._nb_eol_pruef = pz
+        log(f"[NURBEFUND] EOL: {len(pz)} offene Prüfzeile(n) aus dem Befundtext genommen → Schreibraum/Vidier-Ansicht")
+        return _nbf.ohne_pruefzeilen(text)
+
     def _nb_eol_extra(self):
-        """Ziel + Notizen für die Brücke (fertig-Antwort; ältere Brücken übergehen die Felder)."""
+        """Ziel + Notizen für die Brücke (fertig-Antwort; ältere Brücken übergehen die Felder). Offene Prüfzeilen →
+        „pruefzeilen“ + als „Prüfen: …“ in die Notizen; mit offenen Prüfzeilen geht der Befund in den Schreibraum (die
+        Schreibkraft soll wissen, wo sie hinsehen muss), sofern der Schreibraum-Umschalter an ist."""
         s = self._nb if self._nb_aktiv() else None
         if s is None:
             return None
         notizen = list(getattr(s.stand, "notizen", None) or []) if s.stand is not None else []
+        pz = list(getattr(self, "_nb_eol_pruef", None) or [])
         ziel = s.ziel if self._nb_schreibraum_an() else _nbf.ZIEL_VIDIERLISTE
-        log(f"[NURBEFUND] EOL: Ziel {ziel}" + (f", {len(notizen)} Notiz(en)" if notizen else ""))
-        return {"ziel": ziel, "notizen": notizen, "nur_befund": True}
+        if pz:
+            notizen += [_nbf.pruef_notiz(z) for z in pz]
+            if self._nb_schreibraum_an() and ziel != _nbf.ZIEL_SCHREIBRAUM:
+                ziel = _nbf.ZIEL_SCHREIBRAUM
+                log("[NURBEFUND] EOL: offene Prüfzeile(n) → Ziel Schreibraum (nur dieser Befund)")
+        log(f"[NURBEFUND] EOL: Ziel {ziel}" + (f", {len(notizen)} Notiz(en)" if notizen else "")
+            + (f", {len(pz)} Prüfzeile(n)" if pz else ""))
+        return {"ziel": ziel, "notizen": notizen, "nur_befund": True, **({"pruefzeilen": pz} if pz else {})}
 
     # ── Ziel, Menü, Rückgängig ──
     def _nb_ziel_merken(self, ziel, wodurch):
@@ -6457,15 +6517,14 @@ class RaKScribeApp(ctk.CTk):
         # Bestätigung; „Nein“ gibt den Auftrag an die Brücke zurück
         frueher = [] if (self._cas is not None and self._cas.nr == a.nr) else \
             _cas.heute_diktiert(getattr(CFG, "lauf_ordner", _cas.LAUF_ORDNER_STANDARD), a.nr)
+        # kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026, Vidierliste → „Diktieren“ bei KaiScribe-Befunden): die
+        # Ja/Nein-Frage „heute schon diktiert“ wartete auf eine Antwort, oft hinter der Vidierliste – die Brücke bekam
+        # 15/120 s keine Antwort (17.12. 13:01–13:09: 5 Klicks, nie angenommen). Jetzt: SOFORT annehmen, nur ein roter
+        # Hinweis (nie eine Frage, die den Auftrag aufhält). Zurückgeben geht weiter über „Abbrechen“ im Band.
+        frueher_hinweis = _cas.heute_diktiert_hinweis(a.nr, frueher)
         if frueher:
-            log(f"[CAS] Auftrag {a.nr}: heute schon diktiert ({len(frueher)} Lauf-Datei(en))")
-            uhr = frueher[-1][len(a.nr) + 10:len(a.nr) + 16]          # <Nr>_<JJJJMMTT>-<hhmmss>.json
-            if not messagebox.askyesno("Bereits diktiert",
-                                       f"Fall {a.nr} wurde heute schon diktiert ({len(frueher)}× – zuletzt "
-                                       f"{uhr[:2]}:{uhr[2:4]} Uhr).\n\nTrotzdem noch einmal diktieren?"):
-                k.antworten(a, "abgelehnt", grund="bereits diktiert")
-                self._kurzhinweis(f"CAS-Diktat {a.nr} zurückgegeben – heute schon diktiert", 10000)
-                return
+            log(f"[CAS] Auftrag {a.nr}: heute schon diktiert ({len(frueher)} Lauf-Datei(en)) – angenommen ohne Rückfrage "
+                "(Nachdiktat, z. B. aus der Vidierliste)")
         if e == "ersetzen":
             k.antworten(self._cas, "ersetzt", grund=f"neuer Auftrag {a.nr}")
         laeuft = self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING)
@@ -6497,6 +6556,8 @@ class RaKScribeApp(ctk.CTk):
         if not keys_ready():  # v3.11.0: minimiert ohne Schlüssel gewartet → Sperre + Hinweis erst jetzt zeigen
             self.refresh_key_state()
             self._kurzhinweis(f"CAS-Diktat {a.nr}: erst den Praxis-Schlüssel laden, dann diktieren", 10000)
+        if frueher_hinweis:
+            self.after(400, lambda h=frueher_hinweis: self._kurzhinweis(h, 10000))
 
     def _cas_beenden(self):
         self._nb_lauf_beim_schliessen(warten=0.0)   # rh59-herkunft: Abbrechen nach Pause (ohne Stopp) → trotzdem Lauf-Datei
@@ -7807,6 +7868,7 @@ class RaKScribeApp(ctk.CTk):
             self._kurzhinweis("IB-Lab-Werte eben eingefügt – bitte prüfen, dann EOL noch einmal", 6000)
             return
         self._ibl_eol_ok = False
+        text = self._nb_pruef_eol(text)   # kaiscribe-senf-korrigieren-pruefzeile-n1: ⚠-Zeilen nie nach CAS
         text = _cas.titel_sichern(text)   # kaiscribe-georg-2011-n1 (RH 67): Titel auch ohne „## “ als Überschrift
         text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))   # kaiscribe-nummern-zeller-n1: CAS-Brief lückenlos
         text = br.stt_woerter_befund(text)   # kaiscribe-punkt-satzende-n1: letzte Stelle vor der Brücke (Feld schon in _eol_vorbereiten)

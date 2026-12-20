@@ -155,6 +155,7 @@ def leisten_text(ereignis, saetze=0, titel_cursor=""):
             "seite_wechseln": "Seite wechseln.",
             "rueckgaengig": "Rückgängig.",
             "senf_alle": "Vorschlag übernehmen.",
+            "pruef_weg": "Prüfzeile weg.",                 # kaiscribe-senf-korrigieren-pruefzeile-n1
             "unveraendert": "Unverändert zur Voruntersuchung."}.get(ereignis)
 
 

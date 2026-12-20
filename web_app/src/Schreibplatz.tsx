@@ -8,7 +8,7 @@
 // - Tasten/Tempo laut nur_befund_regeln.json → schreibplatz (Fußschalter: Belegung erst nach Beleg des Ist-Wegs).
 import { useEffect, useRef, useState } from 'react';
 import type { UebungDienst } from './uebung.ts';
-import { spStelleBei, spTonVon, spUeberspringen, spZeilen, spTempo, type SpAnsicht, type SpFallKurz } from './nurBefund.ts';
+import { spStelleBei, spTonVon, spUeberspringen, spZeilen, spTempo, SR_PRUEF, type SpAnsicht, type SpFallKurz } from './nurBefund.ts';
 
 const fehlertext = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -110,9 +110,18 @@ export default function Schreibplatz({ dienst, onClose }: { dienst: UebungDienst
           {!liste.length && <p className="sp-leer">Noch keine Nur-Befund-Abgabe mit Ton (in der Übung diktieren, EOL).</p>}
           {liste.map(f => (
             <button key={f.tag + f.id} className={`sp-fall ${wahl?.id === f.id && wahl?.tag === f.tag ? 'aktiv' : ''}`} onClick={() => void laden(f.tag, f.id)}>
-              {f.id} <small>{f.tag} · v{f.version} · {f.zustand}{f.rueckfragen ? ` · ${f.rueckfragen} Rückfrage` : ''}{f.ton ? ' · 🔊' : ''}</small>
+              {f.pruef?.length ? <b style={{ color: '#b00020' }} title={f.pruef.join('\n')}>⚠ </b> : null}{f.id} <small>{f.tag} · v{f.version} · {f.zustand}{f.rueckfragen ? ` · ${f.rueckfragen} Rückfrage` : ''}{f.pruef?.length ? ` · ${f.pruef.length} Prüfzeile` : ''}{f.ton ? ' · 🔊' : ''}</small>
             </button>
           ))}
+          {SR_PRUEF.faelle.length > 0 && (   /* Georg 20.12.: Übungsliste Prüfzeilen für den Schreibraum */
+            <details className="sp-pruef-uebung" open>
+              <summary><b style={{ color: '#b00020' }}>⚠ Übung: Prüfzeilen</b></summary>
+              <p><small>{SR_PRUEF.tun}</small></p>
+              {SR_PRUEF.faelle.map((x, i) => (
+                <div key={i} className="sp-pruef-fall"><b>{x.fall}</b><div style={{ color: '#b00020' }}>⚠ {x.pruefzeile}</div><small>Was tun: {x.tun}</small></div>
+              ))}
+            </details>
+          )}
         </aside>
         <section className="sp-haupt">
           {meldung && <div className="sp-meldung">{meldung}</div>}
@@ -131,6 +140,10 @@ export default function Schreibplatz({ dienst, onClose }: { dienst: UebungDienst
                 {a.version > 1 && <select value={a.v} onChange={e => wahl && void laden(wahl.tag, wahl.id, Number(e.target.value))}>
                   {Array.from({ length: a.version }, (_x, i) => i + 1).map(v => <option key={v} value={v}>Fassung v{v}</option>)}</select>}
               </div>
+              {(a.pruefzeilen || []).map((z, i) => (   /* kaiscribe-senf-korrigieren-pruefzeile-n1: Prüfzeilen des Arztes, eine Anzeige mit der STT-Prüfung */
+                <div key={'p' + i} className="sp-risiko" role="alert" style={{ color: '#b00020', fontWeight: 600, margin: '2px 0' }}>
+                  ⚠ Prüfen (Arzt): {z}
+                </div>))}
               {(a.risiko || []).map((r, i) => (
                 <div key={i} className="sp-risiko" role="alert" style={{ color: '#b00020', fontWeight: 600, margin: '2px 0' }}>
                   ⚠ {r.art === 'seite' ? 'Seite' : r.art === 'verneinung' ? 'Verneinung' : 'Zahl/Einheit'}: „{r.satz}“ – {r.grund}

@@ -209,6 +209,18 @@ def heute_diktiert(ordner, nr, jetzt=time.time):
         return []
 
 
+def heute_diktiert_hinweis(nr, frueher):
+    """kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026: „Diktieren“ in der Vidierliste ging bei KaiScribe-Befunden
+    nicht): statt einer Ja/Nein-Frage (hielt den Auftrag auf, Brücke „keine Antwort“) nur ein Hinweis-Text; leer = keiner.
+    frueher = heute_diktiert(...)-Liste <Nr>_<JJJJMMTT>-<hhmmss>.json."""
+    if not frueher:
+        return ""
+    m = re.search(r"_\d{8}-(\d{2})(\d{2})", str(frueher[-1]))
+    uhr = f" – zuletzt {m.group(1)}:{m.group(2)} Uhr" if m else ""
+    return (f"⚠ Fall {nr} heute schon diktiert ({len(frueher)}×{uhr}) – Nachdiktat: EOL gibt den neuen Befund an CAS "
+            "(Abbrechen im Band = zurückgeben)")
+
+
 def leistungen_aufbereiten(liste, befundstand=None, kuerzel=None):
     """kaiscribe-nachbefund-n1 (Konzept §16, Georg 17.12.2026): Leistungen der Brücken-Datei → nur die OFFENEN Leistungen
     (nachbefund.Offene mit .nachbefund). Die eine Stelle für EXE (Kanal), Übung und Paritäts-Gate. Ohne Feld

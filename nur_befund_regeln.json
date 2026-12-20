@@ -32,7 +32,19 @@
   "funktion": "^(?:(?:röntgen\\s+)?(?:der\\s+|die\\s+)?(?P<region>hws|lws|bws|halswirbelsäule|lendenwirbelsäule|brustwirbelsäule)\\s+)?(?:in\\s+(?:2|zwei)\\s+ebenen\\s+)?(?:(?:mit|und|sowie|plus)\\s+)?(?:den\\s+)?(?:[aäe]?f[iu]nktions?(?:aufnahmen?)?|flexion(?:\\s*(?:/|und|-)?\\s*extension)?|inklination(?:\\s*(?:/|und|-)?\\s*reklination)?|ante-?\\s*und\\s+retroflexion)(?:\\s+(?:der|an\\s+der|zur)\\s+(?P<region2>hws|lws|bws|halswirbelsäule|lendenwirbelsäule|brustwirbelsäule))?(?:\\s+(?:gemacht|durchgeführt|angefertigt))?$",
   "titel": "^(?:titel|überschrift|ueberschrift)\\s*(?::|doppelpunkt|,)?\\s+(?P<text>.+)$",
   "nur_text": "^(?:nur|nur\\s+den|nur\\s+noch)\\s*-?\\s*text(?:\\s+(?:ohne\\s+(?:gerüst|vorlage|normaltext)))?$",
-  "streiche_ersetze": "^(?:streiche|streich|streichen|lösche|lösch|loesche|entferne)\\s+(?P<alt>.+?)\\s+und\\s+(?:ersetze|ersetz|ersetzen)(?:\\s+(?:es|sie|das|ihn|diese|dieses))?\\s+(?:durch|mit)\\s+(?P<neu>.+)$"
+  "streiche_ersetze": "^(?:streiche|streich|streichen|lösche|lösch|loesche|entferne)\\s+(?P<alt>.+?)\\s+und\\s+(?:ersetze|ersetz|ersetzen)(?:\\s+(?:es|sie|das|ihn|diese|dieses))?\\s+(?:durch|mit)\\s+(?P<neu>.+)$",
+  "pruef_weg": "^(?:(?:(?:die|alle)\\s+)?(?:roten?\\s+)?(?:prüf|pruef)(?:zeilen?|ungen|ung|hinweise?)|(?:die\\s+)?roten?\\s+zeilen?|(?:die\\s+)?warn(?:ungen|ung|zeilen?))\\s+(?:weg|raus|löschen|loeschen|entfernen|erledigt|ist\\s+erledigt|ok|okay|passt|gelesen)$|^(?:passt\\s+so|passt\\s+schon|alles\\s+geprüft|alles\\s+geprueft)$|^(?:streiche|streich|streichen|lösche|lösch|loesche|loesch|entferne|entfern)\\s+(?:(?:die|alle)\\s+)?(?:roten?\\s+)?(?:prüf|pruef)(?:zeilen?|ungen|ung|hinweise?)$",
+  "punkt_streichen": "^(?:streiche|streich|streichen|lösche|lösch|loesche|loesch|entferne|entfern)\\s+(?:(?:den|die|das)\\s+)?(?:(?:(?P<senf>(?:senf+|semp?f|vorschlag))(?:\\s*-?\\s*punkt)?|(?:ergebnis\\s*)?punkt|nummer|nr\\.?)\\s*)?(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s*(?:und|,)\\s*(?P<nr2>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)))?$",
+  "punkt_weg": "^(?:(?:den|die|das)\\s+)?(?:(?P<senf>(?:senf+|semp?f|vorschlag))(?:\\s*-?\\s*punkt)?\\s*|(?:(?:ergebnis\\s*)?punkt|nummer|nr\\.?)\\s*)?(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s*(?:und|,)\\s*(?P<nr2>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)))?\\s+(?:weg|raus|streichen|löschen|loeschen|entfernen)$",
+  "senf_ohne_teil": "^(?:den\\s+)?(?:senf+|semp?f|vorschlag)(?:\\s*-?\\s*punkt)?\\s*(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))\\s+(?:aber\\s+)?(?:ohne|außer|ausser)\\s+(?P<teil>.+?)(?:\\s*(?:in|im|ins)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext))?\\s+(?:übernehmen|uebernehmen|übernommen|übernimm|nehmen|einsetzen|einfügen|einfuegen|eingefügt|reinnehmen)$",
+  "senf_ohne_teil2": "^(?:den\\s+)?(?:senf+|semp?f|vorschlag)(?:\\s*-?\\s*punkt)?\\s*(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s*(?:in|im|ins)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext))?\\s+(?:übernehmen|uebernehmen|übernommen|übernimm|nehmen|einsetzen|einfügen|einfuegen|eingefügt|reinnehmen)\\s*,?\\s+(?:aber\\s+)?(?:ohne|außer|ausser)\\s+(?P<teil>.+)$",
+  "senf_ausser": "^(?:den\\s+|die\\s+)?(?:ganzen\\s+|gesamten\\s+)?(?:senf+|semp?f|vorschlag|vorschläge|vorschlaege)\\s+(?:außer|ausser|bis\\s+auf|ohne)\\s+(?:(?:punkt|nummer|nr\\.?)\\s*)?(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s*(?:und|,)\\s*(?P<nr2>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)))?(?:\\s*(?:in|im|ins)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext))?\\s+(?:übernehmen|uebernehmen|übernommen|übernimm|nehmen|einsetzen|einfügen|einfuegen|eingefügt|reinnehmen)$",
+  "senf_ausser2": "^(?:den\\s+|die\\s+)?(?:ganzen\\s+|gesamten\\s+)?(?:senf+|semp?f|vorschlag|vorschläge|vorschlaege)(?:\\s*(?:in|im|ins)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext))?\\s+(?:übernehmen|uebernehmen|übernommen|übernimm|nehmen|einsetzen|einfügen|einfuegen|eingefügt|reinnehmen)\\s*,?\\s+(?:außer|ausser|bis\\s+auf|ohne)\\s+(?:(?:punkt|nummer|nr\\.?)\\s*)?(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s*(?:und|,)\\s*(?P<nr2>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)))?$",
+  "punkt_korrigieren": "^(?P<verb>korrigiere|korrigier|korrigieren|korrektur|ersetze|ersetz|ersetzen|ändere|aendere)\\s+(?:(?:den|die|das|im|beim|bei)\\s+)?(?:(?P<senf>(?:senf+|semp?f|vorschlag))(?:\\s*-?\\s*punkt)?\\s*|(?P<punkt>(?:ergebnis\\s*)?punkt|nummer|nr\\.?)\\s*)?(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s*(?P<sep>[:,;-])\\s*|\\s+(?P<sep2>durch|mit|zu|in|auf)\\s+|\\s+)(?P<neu>.+)$",
+  "punkt_korrigieren_bei": "^(?:beim|bei)\\s+(?:(?P<senf>(?:senf+|semp?f|vorschlag))(?:\\s*-?\\s*punkt)?|(?P<punkt>(?:ergebnis\\s*)?punkt))\\s*(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s*[:,;-]\\s*|\\s+)(?P<neu>.+)$",
+  "punkt_korrigieren_kurz": "^(?:(?P<senf>(?:senf+|semp?f|vorschlag))(?:\\s*-?\\s*punkt)?|(?P<punkt>(?:ergebnis\\s*)?punkt))\\s*(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|zwo|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))\\s*:\\s*(?P<neu>.+)$",
+  "streiche_text": "^(?:streiche|streich|streichen|lösche|lösch|loesche|loesch|entferne|entfern)\\s+(?:(?:das\\s+)?wort\\s+|die\\s+wörter\\s+|die\\s+woerter\\s+)?(?P<alt>.+)$",
+  "_doc_senf_korrigieren": "kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026): Senf/Ergebnis-Punkt per Sprache korrigieren/streichen, Senf außer n / Senf n ohne <Teil>, Streiche <Wortgruppe> (Befund+Ergebnis), Prüfzeile weg. STT-tolerant: „Senf.2“, „beim Senf 2“, „Senf Punkt 2“, „korrigiere.3“; mehrere Befehle in einem Diktat werden getrennt."
  },
  "leiste": [
   {
@@ -63,7 +75,7 @@
    "zeichen": "S",
    "name": "Vorschlag übernehmen",
    "wirkung": "alle Vorschlag-Punkte im Ordi-Wortlaut übernehmen – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)",
-   "sprache": "„Vorschlag übernehmen“ / „Vorschlag 2 übernehmen“ / „Vorschlag 2 falsch“",
+   "sprache": "„Vorschlag übernehmen“ / „Vorschlag 2 übernehmen“ / „Vorschlag außer 2 übernehmen“ / „Korrigiere Vorschlag 2: …“ / „Vorschlag 2 falsch“",
    "taste": "–",
    "ereignis": "senf_alle"
   },
@@ -82,6 +94,14 @@
    "sprache": "„Rückgängig“",
    "taste": "Strg+Z",
    "ereignis": "rueckgaengig"
+  },
+  {
+   "zeichen": "⚠✕",
+   "name": "Prüfzeilen erledigt",
+   "wirkung": "alle roten Prüfzeilen weg aus dem Befund (einzeln: × an der Zeile) – offene gehen nie nach CAS, sondern an Schreibraum/Vidier-Ansicht",
+   "sprache": "„Prüfzeile weg“ / „Prüfung erledigt“ / „Passt so“",
+   "taste": "–",
+   "ereignis": "pruef_weg"
   },
   {
    "zeichen": "⏎",
@@ -104,6 +124,26 @@
   [
    "„Vorschlag 2 falsch“",
    "Vorschlag-Punkt als falsch merken (wird gesammelt, kommt nicht in den Befund)"
+  ],
+  [
+   "„Korrigiere Vorschlag 2: …“ / „Ersetze Punkt 2 durch …“ / „Korrigiere 3 …“",
+   "ersetzt Vorschlag- bzw. Ergebnis-Punkt 2 samt Befundsatz durch das Diktierte (Beschreibung kommt neu); mehrere hintereinander in einem Diktat gehen"
+  ],
+  [
+   "„Streiche Punkt 2“ / „Punkt 2 weg“ / „Vorschlag 2 weg“",
+   "Punkt samt Befundsatz heraus, Rest neu nummeriert"
+  ],
+  [
+   "„Vorschlag außer 2 übernehmen“ / „Vorschlag 2 ohne Zysten übernehmen“",
+   "alle Vorschlag-Punkte außer 2 bzw. Punkt 2 ohne diesen Teil"
+  ],
+  [
+   "„Streiche <Wörter>“ (z. B. „Streiche im Recessus suprapatellaris“)",
+   "nimmt genau diese Wörter in Befund UND Ergebnis heraus"
+  ],
+  [
+   "„Prüfzeile weg“ / „Prüfung erledigt“ / „Passt so“ – oder × an der roten Zeile",
+   "rote Prüfzeile(n) erledigt: weg aus dem Befund (nie nach CAS; offene gehen an Schreibraum/Vidier-Ansicht)"
   ],
   [
    "„Satz 17 falsch“",
@@ -281,7 +321,8 @@
   "zehn": 10,
   "elf": 11,
   "zwölf": 12,
-  "zwoelf": 12
+  "zwoelf": 12,
+  "zwo": 2
  },
  "senf_sperre": {
   "_doc": "„Senf übernehmen“ (ohne Nummer) nimmt diese Punkte NICHT mit (Georg: ohne ⚠/Trauma/Tumor) – nur einzeln per Nummer.",
@@ -378,7 +419,9 @@
  "stt_risiko": {
   "_doc": "STT-Risikoprüfung (kaiscribe-stt-risiko-pruefung-n1, Go Georg 20.12.2026): Seite/Verneinung/Zahl, rechnerisch ohne KI. Anzeige NUR im Schreibraum und in der Vidier-Ansicht (rote Zeile je Fund mit Satz + Grund + Sprung zum Ton) – nie im Diktierfenster, kein Pop-up, keine Rückfrage an den Arzt, nichts im Befundtext/CAS. rg zuerst; kp erst mit Peters Wort (kp_an).",
   "an": true,
-  "kuerzel": ["rg"],
+  "kuerzel": [
+   "rg"
+  ],
   "kp_an": false
  },
  "schreibplatz": {
@@ -1747,5 +1790,16 @@
    "zustand nach cholezystektomie": "Abdomen|gallenblase|zustand nach cholezystektomie|False",
    "zustand nach hysterektomie": "Abdomen|uterus|zustand nach hysterektomie|False"
   }
+ },
+ "schreibraum_pruefzeilen": {
+  "_doc": "kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026 „Nimm das in die Übungsliste für den Schreibraum auf“): rote Prüfzeilen kommen nie in den Befundtext/CAS – der Schreibraum sieht sie als rote Kopfzeile über dem Befund. Übungsliste: Fall + Prüfzeile + was zu tun ist. Offene Prüfzeilen der Übungsabgaben zeigt die Schreibraum-Liste zusätzlich mit ⚠ (zuerst).",
+  "tun": "Rote Kopfzeile lesen → im Befund die genannte Stelle suchen (Ton an dieser Zeile anhören) → passt es nicht, korrigieren oder „Rückfrage an Arzt“ → Prüfzeile gilt als erledigt; sie steht nie im Brief.",
+  "faelle": [
+   {
+    "fall": "RH21 · 18.12.2026 · rg · Hand rechts in 2 Ebenen",
+    "pruefzeile": "Korrigiert „beim Senf.2 MCP-Köpfchen und schreibe gering arthrotische Gelenksveränderungen am MCP“ → „subchondralen Zysten und korrigiere.3 pancarpale Gelenkspaltverschmälerung mit Sklerose“ nicht gefunden – bitte klären",
+    "tun": "Arzt wollte Vorschlag-Punkt 2 ersetzen durch „Gering arthrotische Gelenksveränderungen am MCP mit subchondralen Zysten“ und Punkt 3 durch „Pancarpale Gelenkspaltverschmälerung mit Sklerose“ – beide Punkte samt Befundsatz so ändern, Nummerierung prüfen. (Ab der nächsten KaiScribe-Fassung macht das „Korrigiere Vorschlag 2: …“ selbst.)"
+   }
+  ]
  }
 }

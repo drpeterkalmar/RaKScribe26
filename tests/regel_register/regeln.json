@@ -1433,7 +1433,7 @@
   },
   {
    "id": "georg-bereits-diktiert",
-   "titel": "Fall heute schon diktiert (Lauf-Datei) → Warnung „Bereits diktiert“ + Bestätigung (Test test_georg_2011_ui)",
+   "titel": "Fall heute schon diktiert (Lauf-Datei) → sofort angenommen + roter Hinweis, keine Frage (Georg 20.12.: Vidierliste → Diktieren hing an der Frage) (Test test_georg_2011_ui)",
    "quelle": "Georg Riegler 20.11.2026, Diktiertag (kaiscribe-georg-2011-n1, Sammelliste Nr. 23, Durchsprache 15:20)",
    "datum": "2026-11-20",
    "status": "ergänzt",
@@ -1442,7 +1442,7 @@
      "def heute_diktiert(ordner, nr, jetzt=time.time):"
     ],
     "source_code/RaKScribe.py": [
-     "k.antworten(a, \"abgelehnt\", grund=\"bereits diktiert\")"
+     "frueher_hinweis = _cas.heute_diktiert_hinweis(a.nr, frueher)"
     ]
    }
   },
@@ -3014,7 +3014,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/nur_befund.py": [
-     "wahl = [p for p in punkte if not p.sperre and p.nr not in schon]"
+     "wahl = [p for p in punkte if not p.sperre and p.nr not in schon and p.nr not in ausser]"
     ],
     "nur_befund_regeln.json": [
      "\"senf_sperre\":",
@@ -4444,6 +4444,50 @@
     ]
    },
    "nur_rg": "Georg 20.12.2026: zuerst nur rg-Befunde; kp-Befunde erst mit Peters Wort (Schalter stt_risiko.kp_an, aus)."
+  },
+  {
+   "id": "nur-befund-senf-korrigieren",
+   "titel": "Vorschlag/Ergebnis-Punkt per Sprache korrigieren: „Korrigiere Vorschlag|Punkt n: …“, „Ersetze Punkt n durch …“ ersetzt Punkt + Befundsatz (Beschreibung neu), „Streiche Punkt n“/„n weg“ (neu nummeriert), „Vorschlag außer n übernehmen“, „Vorschlag n ohne <Teil> übernehmen“, „Streiche <Wortgruppe>“ in Befund + Ergebnis; STT-tolerant („Senf.2“, „beim Senf 2“, „Senf Punkt 2“, „korrigiere.3“), mehrere Befehle in einem Diktat getrennt; nicht gefunden → Prüfzeile „Punkt n nicht gefunden“",
+   "quelle": "Georg Riegler 20.12.2026 09:45 (Übung 18.12. Hand, Chat RaK Sonstiges) – kaiscribe-senf-korrigieren-pruefzeile-n1",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _befehl_senf_punkt(art, g):",
+     "def punkt_ziel(n, senf):",
+     "def _teil_weg(text, teil):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"punkt_korrigieren\":",
+     "\"senf_ausser\":",
+     "\"streiche_text\":"
+    ]
+   },
+   "nur_rg": "Brief kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026): Soll rg (EXE + Übung); kp-Weg nur mit Peters Wort. Im kp-Kompakt-Vorschlag steht der Vorschlag schon beim Öffnen im Text – „Korrigiere Vorschlag n“ setzt dort den Text neu ein statt zu ersetzen (Folgeschritt, wenn Peter kp freigibt)."
+  },
+  {
+   "id": "nur-befund-pruefzeile",
+   "titel": "Rote Prüfzeile entfernbar (Klick auf ⚠ bzw. × in der Übung, Sprache „Prüfzeile weg“/„Prüfung erledigt“/„Passt so“, Rückgängig holt sie zurück); bei EOL NIE im Befundtext nach CAS: offene Prüfzeilen gehen als Liste „pruefzeilen“ + Notizen „Prüfen: …“ an die Brücke, Befund mit offenen Prüfzeilen → Schreibraum; Anzeige als rote Kopfzeile in der Schreibraum-/Vidier-Ansicht (eine Anzeige mit der STT-Risikoprüfung)",
+   "quelle": "Georg Riegler 20.12.2026 09:45 (Übung 18.12. Hand, Chat RaK Sonstiges) – kaiscribe-senf-korrigieren-pruefzeile-n1",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def ohne_pruefzeilen(text):",
+     "def _pruefzeilen_raus(intern, zeilen=None, behalten=()):"
+    ],
+    "source_code/RaKScribe.py": [
+     "def _nb_pruef_eol(self, text):",
+     "text = self._nb_pruef_eol(text)"
+    ],
+    "source_code/schreibplatz.py": [
+     "\"pruefzeilen\": pruefzeilen(f)"
+    ],
+    "web_app/src/Schreibplatz.tsx": [
+     "⚠ Prüfen (Arzt):"
+    ]
+   },
+   "nur_rg": "Brief kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026): Soll rg (EXE + Übung); kp-Weg nur mit Peters Wort. Im kp-Kompakt-Vorschlag steht der Vorschlag schon beim Öffnen im Text – „Korrigiere Vorschlag n“ setzt dort den Text neu ein statt zu ersetzen (Folgeschritt, wenn Peter kp freigibt)."
   }
  ],
  "verworfen": [

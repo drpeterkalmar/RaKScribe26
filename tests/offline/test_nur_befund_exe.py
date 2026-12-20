@@ -196,8 +196,8 @@ with F._eingesetzt():
         check(f"S7 Sprachbefehl „alte Ansicht“: {t!r}", g == gef and (rest is None or r.strip() == rest), (r, g))
 
     # ── U Oberfläche ≡ nurBefund.ts ──
-    check("U1 Leiste aus nur_befund_regeln.json: ✓ ≡ ⊘ S ⇄ ↶ ⏎", [z["zeichen"] for z in NBS.leiste()]
-          == ["✓", "≡", "⊘", "S", "⇄", "↶", "⏎"])
+    check("U1 Leiste aus nur_befund_regeln.json: ✓ ≡ ⊘ S ⇄ ↶ ⚠✕ ⏎", [z["zeichen"] for z in NBS.leiste()]
+          == ["✓", "≡", "⊘", "S", "⇄", "↶", "⚠✕", "⏎"])
     check("U2 Tooltip: Name, Wirkung, Sprache, Taste", all(x in NBS.tooltip(NBS.leiste()[5]) for x in
                                                            ("Rückgängig", "Sprache:", "Taste: Strg+Z")))
     T = "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nSatz.\n\n## Ergebnis\nPunkt."
@@ -216,7 +216,7 @@ with F._eingesetzt():
     ts = (ROOT / "web_app" / "src" / "nurBefund.ts").read_text(encoding="utf-8")
     check("U7 Leisten-Texte wörtlich wie nurBefund.ts", all(f"'{NBS.leisten_text(e, n)}'" in ts for e, n in
           (("unauffaellig", 1), ("unauffaellig", 0), ("seite_wechseln", 0), ("rueckgaengig", 0), ("senf_alle", 0),
-           ("unveraendert", 0))))
+           ("unveraendert", 0), ("pruef_weg", 0))))
     mk = NBS.marken(NB.Stand(text="abcdef", grau=[[0, 3]], diktiert=[[2, 4]], rot=[[4, 6]], gekoppelt=[[9, 12]]),
                     "abcdef")
     check("U8 Marken: Vorrang rot > diktiert > grau (Überlappung → höhere), ungültige weg",

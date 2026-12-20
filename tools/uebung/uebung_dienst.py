@@ -468,10 +468,15 @@ class Dienst:
                         d = json.load(f)
                 except (OSError, ValueError):
                     continue
+                f_neu = (d.get("fassungen") or [{}])[-1]
+                pz = [z.strip() for z in str(f_neu.get("text") or "").split("\n") if z.strip().startswith("⚠")] + \
+                    [str(n2) for n2 in ((f_neu.get("stand") or {}).get("notizen") or []) if str(n2).lower().startswith("prüfen")]
                 out.append({"tag": tag, "id": n[:-5], "version": d.get("version"), "zustand": d.get("zustand"),
+                            "pruef": pz[:5],   # kaiscribe-senf-korrigieren-pruefzeile-n1: offene Prüfzeilen (Übungsliste)
                             "rueckfragen": sum(1 for r in d.get("rueckfragen") or [] if r.get("offen")),
                             "ton": any(os.path.isfile(os.path.join(ordner, f"{n[:-5]}.v{x.get('v')}.wav"))
                                        for x in d.get("fassungen") or [])})
+        out.sort(key=lambda x: not x["pruef"])   # Fälle mit offener Prüfzeile zuerst (stabile Reihenfolge sonst)
         return out
 
     def geruest(self, tag, version=None):
@@ -539,9 +544,11 @@ def _ereignisse(ev):
         return None
     out = []
     for e in ev:
-        if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen"):
+        if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen", "pruef_weg"):
             return None
         x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}
+        if x["art"] == "pruef_weg":            # kaiscribe-senf-korrigieren-pruefzeile-n1: × an einer roten Prüfzeile
+            x["zeile"] = str(e.get("zeile") or "")[:1000]
         if x["art"] == "ersetzen":
             x["alt"] = str(e.get("alt") or "")[:4000]
             x["nr"] = int(e["nr"]) if isinstance(e.get("nr"), int) and 0 <= e["nr"] < 1000 else None
