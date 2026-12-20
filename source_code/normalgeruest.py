@@ -3338,6 +3338,9 @@ AUSGAENGE = (
 )
 _NSA_MAMMO = re.compile(r"mammogra|tomosynth", re.I)
 _NSA_ERG_NUM = re.compile(r"^\s*\d+\.\s+")
+# Übersichts-Abschnitte bilden Strukturen anderer Abschnitte mit ab (Kombi Becken + Hüfte, Ganzbein + Knie)
+_NSA_TITEL_ENTHAELT = [(re.compile(r"becken", re.I), {"huefte", "isg", "symphyse", "sakrum"}),
+                       (re.compile(r"ganzbein|untere\s+extremit|beinachse", re.I), {"huefte", "knie", "osg"})]
 _NSA_KONTUR = re.compile(r"kontur|kortikal|corticalis|randkontur", re.I)
 _NSA_ARTHROSE = re.compile(r"arthros|gelenks?spalt|kellgren|subchondral", re.I)
 _NSA_KOPF = re.compile(r"^(\s*)([A-ZÄÖÜ][^:.\n]{1,60}?):(\s+)")
@@ -3568,6 +3571,7 @@ def _normalsatz_abgleich(text, geschuetzt):
             continue
         w_eigen = _nsa_wid(eigen)
         w_fremd = [b for b in _nsa_wid(fremd) if not b["global"] and set(b["gruppen"]) - br._WID_GENERISCH]
+        titel_enthaelt = set().union(*[g for rx, g in _NSA_TITEL_ENTHAELT if rx.search(t["titel"] or "")])
         gruppen = set().union(*[_gruppen_von(b) for b in eigen]) if eigen else set()
         organe_b = [(b, _organe(b)) for b in eigen]
         leer = []
@@ -3592,16 +3596,23 @@ def _normalsatz_abgleich(text, geschuetzt):
                 if neu is None:
                     mk_ = _NSA_KOPF.match(xs)
                     kg = br._wid_gruppen(mk_.group(2).lower(), br._wid()) if mk_ else set()
+                    sg_ = br._wid_gruppen(xs.lower(), br._wid()) - br._WID_GENERISCH
                     for b in w_eigen + w_fremd:
-                        if b in w_fremd and not (kg - br._WID_GENERISCH):
+                        if b in w_fremd and not (kg - br._WID_GENERISCH) and not (
+                                (not sg_ or sg_ & set(b["gruppen"])) and set(b["gruppen"]) & titel_enthaelt):
                             continue           # fremder Abschnitt: nur Zeilen mit Struktur-Marke („Hüftgelenke: …“)
+                            #                    oder in einem Übersichts-Abschnitt (Becken) Sätze ohne eigene bzw.
+                            #                    mit derselben Struktur („… normal geformten Hüftköpfe“, kp-Fließtext)
                         if re.search(r"artikulation", xs, re.I) and not re.search(r"luxation|disloz|dislok|stufe",
                                                                                    b.get("phrase") or "", re.I):
                             continue           # „Regelrechte Artikulation in …“: nur Luxation/Stufe widerspricht
                             #                    (nicht Arthrose, nicht Achs-/Valgusfehlstellung)
                         if _NSA_KONTUR.search(xs) and _NSA_ARTHROSE.search(b.get("phrase") or ""):
                             continue           # Kortikalis glatt bleibt neben Arthrose-/K&L-Beschreibung (Georg-Soll)
-                        if br.widerspruch_saetze(xs, [b], _nsa_daten()):
+                        voll = b in w_fremd and not (kg - br._WID_GENERISCH) and bool(sg_ & set(b["gruppen"]))
+                        #  Übersichts-Satz, der die betroffene Struktur selbst nennt („… Hüftköpfe“): voller Katalog
+                        #  (Form/Gelenkflächen) wie das Gate normalsatz_widersprueche
+                        if br.widerspruch_saetze(xs, [b], None if voll else _nsa_daten()):
                             wid.append(b)
                     if wid:
                         neu = _nsa_kopf_kuerzen(xs, wid)
@@ -3647,17 +3658,62 @@ def _normalsatz_abgleich(text, geschuetzt):
 
 
 def normalsatz_widersprueche(text):
-    """Deterministische Gate-Prüfung (Regel-Register normalsatz-endgueltig): Diagnose (Ergebnis-Punkt oder Befund-Satz)
-    ↔ Normalsatz derselben Struktur/Seite im Befund, der nach dem Abgleich noch steht → [(normalsatz, diagnose)].
-    Prüft mit Katalog UND Regeln, ändert nichts."""
-    vorher = text or ""
-    nach, _h = _normalsatz_abgleich(vorher, ())
-    if nach == vorher:
-        return []
-    alt = {s.strip() for z in vorher.split("\n") for a, e in _organ_lage(z) for s in [z[a:e]]}
-    neu = {s.strip() for z in nach.split("\n") for a, e in _organ_lage(z) for s in [z[a:e]]}
-    weg = sorted(alt - neu)
-    return [(x, "") for x in weg]
+    """Deterministische Gate-Prüfung (Regel normalsatz-endgueltig), unabhängig vom Abgleich: Diagnose im Ergebnis (voller
+    Struktur-Katalog des Widerspruchs-Wächters bzw. Organ) ↔ Normalsatz im Befund, der DIESELBE bestimmte Struktur nennt
+    (Marke oder Satz, gleiche Seite bzw. ohne Seite), nicht eingeschränkt („ansonsten“, „übrige“) → [(normalsatz, diagnose)].
+    Mammographie-Abschnitte nicht. Ändert nichts."""
+    out = []
+    teile = _abschnitte(text or "")
+    c = br._wid()
+    b_form = ist_b(text or "")
+    alle_ep = []
+    info = []
+    for t in teile:
+        bef, erg = _rest_abschnitt(t)
+        _bs, ep = _nsa_teil_saetze(t, bef, erg)
+        info.append((bef, ep))
+        alle_ep += ep
+    for k, t in enumerate(teile):
+        bef, ep = info[k]
+        if not bef or _NSA_MAMMO.search(t["titel"] or ""):
+            continue
+        quelle = alle_ep if b_form else ep
+        enth = set().union(*[g for rx, g in _NSA_TITEL_ENTHAELT if rx.search(t["titel"] or "")])
+        fremd = [] if b_form else [x for j, (_b, ep_j) in enumerate(info) if j != k for x in ep_j]
+        diag = [(b, x) for x in quelle for b in br.widerspruch_befunde(x)]
+        diag += [(b, x) for x in fremd for b in br.widerspruch_befunde(x) if set(b["gruppen"]) & enth]
+        org = [(x, _organe(x)) for x in quelle]
+        for zi in bef:
+            z = t["zeilen"][zi]
+            if z.strip().startswith("⚠"):
+                continue
+            for a, e in _organ_lage(z):
+                xs = z[a:e].strip()
+                if not xs or _nsa_befund(xs) or (c["einschraenkung"] is not None and c["einschraenkung"].search(xs.lower())):
+                    continue
+                sg = br._wid_gruppen(xs.lower(), c) - br._WID_GENERISCH
+                for b, x in diag:
+                    bg = set(b["gruppen"]) - br._WID_GENERISCH
+                    if not sg or not (bg & sg):
+                        continue
+                    if b.get("seite") and br.wid_seite(xs) not in ("", b["seite"]):
+                        continue
+                    if re.search(r"artikulation", xs, re.I) and not re.search(r"luxation|stufe", x, re.I):
+                        continue
+                    if _NSA_KONTUR.search(xs) and _NSA_ARTHROSE.search(x):
+                        continue
+                    if br.widerspruch_saetze(xs, [b]):
+                        out.append((xs, x))
+                        break
+                else:
+                    og = _organe(xs)
+                    if og and _organ_ganz_normal(xs):
+                        for x, ox in org:
+                            if ox == og and not (og == {"nieren"} and re.search(r"zyst", x, re.I)) \
+                                    and not re.search(r"(?<![\wäöüß])(?:ansonsten|übrig)", xs, re.I):
+                                out.append((xs, x))
+                                break
+    return out
 
 
 def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=False, kuerzel=None, aufzaehlen=False,

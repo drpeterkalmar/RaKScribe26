@@ -262,6 +262,9 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
                                 and "isthmus" not in x.lower():      # Isthmus normal neben vergrößerter SD (Georg-Original)
                             fehler.append(f"widerspruch_organ: {next(iter(og))}")
                             break
+        if hasattr(ng, "normalsatz_widersprueche"):     # kaiscribe-normalsatz-endgueltig-n1: hartes Gate (deterministisch)
+            for x, d in ng.normalsatz_widersprueche(text):
+                fehler.append(f"normalsatz_widerspruch: {x[:50]} ↔ {d[:40]}")
     if re.search(r"\b(?:Zweitens|Drittens|Viertens)\b", text):
         fehler.append("steuerwort_ordinal")
     return fehler

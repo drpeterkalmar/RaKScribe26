@@ -4349,6 +4349,35 @@
    }
   },
   {
+   "id": "normalsatz-endgueltig",
+   "titel": "STEHENDE REGEL (Georg 20.12.2026, endgültig): Die Normalsatz-Prüfung greift IMMER, bei jedem Befund – EIN zentraler Schlussschritt „Normalsatz-Abgleich“ (normalgeruest.normalsatz_abgleich) auf den FERTIGEN Befundtext jeder Herkunft (Nur-Befund-Diktat, Kombi/Mehrfach-Untersuchung, Vorbefund, Senf, Nachdiktat/Nachbefund, Live, Kompakt-Vorschlag + Kompakt-Kette, klassischer Weg, Gerüst beim Öffnen; Mammographie unberührt, Mamma-Sono abgeglichen). Alle Ausgänge rufen ihn (normalgeruest.AUSGAENGE, Test test_normalsatz_endgueltig scheitert bei einem Ausgang ohne Aufruf). Befund = jeder Nicht-Normal-/Nicht-Vorlagen-Satz im Befundteil UND jeder Ergebnis-Punkt (eine Diagnose im Ergebnis zählt immer für den Befund); Abgleich je Struktur UND Seite: Normalsatz derselben Struktur raus bzw. gekürzt (Marke „Iliosakralgelenke und Symphysenspalt:“ → „Symphysenspalt:“, „Hüftgelenke:“ bei Befund nur links → „Hüftgelenk rechts:“, Aufzählung „Anteile von Lunge, Herz und Mediastinum“ → ohne Lunge); Kombi: Befund im Hüft-Abschnitt gilt für Struktur-Zeilen/Übersichtssätze im Becken-Abschnitt. Quellen: Regeln normalsatz-raus-allgemein + Wortlaut-Tabelle + Struktur-Katalog des Widerspruchs-Wächters (Paare Arthrose ↔ Gelenkspalt/Gelenkränder/Gelenk unauffällig, Spondylarthrose ↔ Facetten, Osteochondrose ↔ Bandscheiben, Fraktur/Erosion ↔ Kontur, Fehlstellung ↔ Stellung, Osteopenie ↔ Mineral, Erguss ↔ „kein Erguss“; „Kortikalis glatt“, „Mineralgehalt regelrecht“, „Gelenkflächen kongruent“ bleiben neben Arthrose wie in Georgs Soll RH72). Diktierte Sätze bleiben immer; unauflösbarer Rest → genau EINE Prüfzeile (Hinweisleiste, nie im Text). GATE: Kategorie „Normalsatz widerspricht Diagnose“ = 0 über alle Soll-Fälle + alle Übungsfälle seit 03.12. (rg + kp), deterministisch (normalgeruest.normalsatz_widersprueche, selbst_ueben fest „normalsatz_widerspruch“) + Gutachter; > 0 → rot, kein Einspielen",
+   "quelle": "Georg Riegler 20.12.2026 09:54 „Die Normalsatzprüfung muss immer greifen. Bei jedem Befund. Fixiere das endgültig!“ (Anlass RH22 Kombi Beckenübersicht + Hüftgelenke bds.: Coxarthrose li/re + ISG → „Gelenkflächen glatt und kongruent“ + ISG-Normalsatz blieben; Soll-Fälle RH22, RH12 Pneumothorax, Kombi Becken+Hüfte, Schulter+Knie, Sono Abdomen+LK) – kaiscribe-normalsatz-endgueltig-n1",
+   "datum": "2026-12-20",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def normalsatz_abgleich(text, kuerzel=None, geschuetzt=(), immer=False):",
+     "AUSGAENGE = (",
+     "def normalsatz_widersprueche(text):"
+    ],
+    "source_code/nur_befund.py": [
+     "intern_neu, ns_h = ng.normalsatz_abgleich(intern_neu, kuerzel,"
+    ],
+    "source_code/kompakt.py": [
+     "v.text, ns_h = _ng.normalsatz_abgleich(v.text, kz)"
+    ],
+    "source_code/pipeline.py": [
+     "neu, h = ng.normalsatz_abgleich(erg.report, getattr(ctx, \"kuerzel\", None))"
+    ],
+    "tests/offline/test_normalsatz_endgueltig.py": [
+     "for modul, funktion in ng.AUSGAENGE:"
+    ],
+    "tools/uebung/selbst_ueben.py": [
+     "normalsatz_widerspruch: "
+    ]
+   }
+  },
+  {
    "id": "rh36-regionswort-sono",
    "titel": "Nachtrag 4.1/5.2 (RH36, RH43 auch für Sono): Modalität + Regionswort am Satzanfang („Sonographie Abdomen mäßiggradige Steatosis hepatis“, „Sono Abdomen …“) steuert nur die Zuordnung – nie im Befund- oder Ergebnistext. rg + kp.",
    "quelle": "Georg Riegler 19.12.2026 (Übung RH2/RH8/RH36, Nachträge zu kaiscribe-rh76-n1) + Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ (rg + kp, gemeinsame Kette) – kaiscribe-rh76-n2",

@@ -288,6 +288,22 @@ def alle(quelle=None, pfad=SOLL):
     return aus
 
 
+def normalsatz_gate(erg, quelle=None):
+    """Regel normalsatz-endgueltig: [(id, normalsatz, diagnose)] über alle Ist-Texte (normalgeruest.normalsatz_widersprueche
+    der geprüften Fassung); None = Fassung kennt die Prüfung noch nicht."""
+    import befund_kette as BK  # noqa: PLC0415
+    f = BK.fassung(quelle or os.path.join(REPO, "source_code"))
+    with f._eingesetzt():
+        import normalgeruest as ng  # noqa: PLC0415
+        if not hasattr(ng, "normalsatz_widersprueche"):
+            return None
+        out = []
+        for e in erg:
+            for x, d in ng.normalsatz_widersprueche((e.get("ist") or {}).get("text") or ""):
+                out.append((e["id"], x, d))
+        return out
+
+
 SOLL_TAG = "20991212"
 
 
@@ -371,6 +387,13 @@ def main():
     print(f"{'✅' if not unbekannt else '❌'} SOLL Fälle nennen nur bekannte Regeln {unbekannt}")
     print(f"ℹ️  SOLL Altbestand ohne Soll-Fall (Nachrüsten = Folgejob): {len(alt)}")
     rot = rot or bool(ohne) or bool(unbekannt)
+    nsw = normalsatz_gate(erg, a.quelle)
+    if nsw is not None:
+        # kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026, Regel normalsatz-endgueltig): HARTES GATE – kein Ist eines
+        # Soll-Falls darf einen Normalsatz neben einer Diagnose derselben Struktur/Seite stehen haben
+        print(f"{'✅' if not nsw else '❌'} SOLL Normalsatz widerspricht Diagnose = {len(nsw)}"
+              + "".join(f"\n   {i}: „{x[:70]}“ ↔ „{d[:50]}“" for i, x, d in nsw[:20]))
+        rot = rot or bool(nsw)
     if a.bericht:
         with open(a.bericht, "w", encoding="utf-8") as fh:
             fh.write(bericht_md(faelle, erg))

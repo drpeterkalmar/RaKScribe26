@@ -250,6 +250,10 @@ jobs:
         run: python tests/offline/test_lektor.py
       - name: Regel-Register (jede freigegebene Befundregel mit Wortlaut in Prompt/Validator/Regeln, Skill 1–13/3a–3af)
         run: python tests/offline/test_regel_register.py
+      - name: Normalsatz-Abgleich endgültig – jeder Ausgang ruft ihn, Struktur/Seite, Gate (kaiscribe-normalsatz-endgueltig-n1, Georg 20.12.2026)
+        run: python tests/offline/test_normalsatz_endgueltig.py
+      - name: Normalsatz raus allgemein (kaiscribe-normalsatz-raus-allgemein-n1, Georg 19.12.2026)
+        run: python tests/offline/test_normalsatz_raus.py
       - name: Diagnose diktiert → Beschreibung (Soll-Fälle, Prüfung, EXE ≡ Übung) (kaiscribe-diagnose-beschreibung-n1, Georg 16.12.2026 „nie wieder raus“)
         run: python tests/offline/test_diagnose_beschreibung.py
       - name: Fähigkeiten-Parität klassischer Weg ↔ Nur Befund (Georg 16.12.2026 „nie wieder raus“, Liste darf nur schrumpfen)

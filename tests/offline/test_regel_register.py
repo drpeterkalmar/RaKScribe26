@@ -69,7 +69,9 @@ PFLICHT = SKILL + ["kl-0", "kl-1", "kl-2", "kl-3", "kl-4", "kl-wann", "kl-rh38",
                    # kaiscribe-ergebnis-aufzaehlung-n1 (Georg 19.12.2026 RH72/RH78): Ergebnis als Aufzählung auch bei „Wurst“-Diktat
                    "nb-ergebnis-aufzaehlung",
                    # kaiscribe-normalsatz-raus-allgemein-n1 (Georg 19.12.2026 „Normalsatz raus … In jedem Befund.“)
-                   "normalsatz-raus-allgemein", "normalsatz-wortlaut-tabelle"]
+                   "normalsatz-raus-allgemein", "normalsatz-wortlaut-tabelle",
+                   # kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026 „Fixiere das endgültig!“)
+                   "normalsatz-endgueltig"]
 
 regeln = REG["regeln"]
 ids = [r["id"] for r in regeln]
