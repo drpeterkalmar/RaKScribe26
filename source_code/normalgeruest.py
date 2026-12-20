@@ -3777,6 +3777,8 @@ def emphysem_wortlaut(satz, titel):
 _BEWERTUNG = re.compile(r",?\s+(?=(?:im\s+sinne\s+(?:einer?|eines|von)|kompatibel\s+mit|(?:hoch)?verdächtig\s+auf|"
                         r"hochverdächtig\s+auf|suspekt\s+auf|als\s+(?:[\wäöüß]+\s+){0,2}(?:suspekt|verdächtig)\w*\s+zu\s+werten|"
                         r"am\s+ehesten\s+(?:im\s+sinne|passend|bei|einer?|eines)|passend\s+zu)\b)", re.I)
+_BEW_ZUSATZ = re.compile(r"empfohlen|empfehl|kontrolle|abklärung|\bct\b|\bmrt?\b|weiterführend|ergänzend|dd\b|"
+                         r"differenzialdiagnos|differentialdiagnos", re.I)
 _BEW_NICHT_TITEL = re.compile(r"mamm|brust|nerv|dexa|osteodensit", re.I)
 _LAPPEN_AM = re.compile(r"\bam\s+((?:rechten\s+|linken\s+)?(?:ober|mittel|unter)lappen)\b", re.I)
 
@@ -3801,6 +3803,8 @@ def befund_bewertung(satz, titel):
     w = s[m.end():].strip()
     if len(b.split()) < 2 or re.match(r"(?:kein\w*|ohne|nicht)\b", b, re.I) or not re.search(r"[A-Za-zÄÖÜäöüß]{3}", w):
         return None
+    if any(not _BEW_ZUSATZ.search(x) for x in re.split(r",\s+", w)[1:]):
+        return None                    # Komma-Kette mit weiteren Befunden (RH72) – bleibt bei der Aufzählung
     sep = s[m.start():m.end()]
     bef = b[0].upper() + b[1:] + "."
     kurz = ergebnis_kurzform(b)
@@ -3861,7 +3865,7 @@ def ansage(satz, teile, aktuell):
 # Satz im zuletzt genannten Abschnitt (Pneumothorax im Hemithorax, nicht im Ergebnis).
 _TX_LUNGE = re.compile(r"pneumothorax|lunge|lappen|lingula|infiltrat|rundherd|stauung|emphysem|atelektas|kerley|"
                        r"mediastin|kardio|herz|hilus|hili\b|zwerchfell|retikul|interstiti|strukturvermehr|"
-                       r"zeichnungsvermehr|pleuraerguss|verschattung|verdichtung|granulom|sinus", re.I)
+                       r"zeichnungsvermehr|pleuraerguss|verschattung|verdichtung|granulom|sinus|thoraxübersicht", re.I)
 _TX_KNOCHEN = re.compile(r"rippe|fraktur|kortikal|knöchern|kallus|frakt|fissur|osteolys|sternum|klavikul|clavicul|skapul", re.I)
 
 
@@ -3914,7 +3918,7 @@ def _thorax_lunge_ordnen(teile, diktiert):
             for d in befunde:
                 z = z.replace(d, "", 1)
             t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z).strip()
-        emph = any(re.search(r"emphysem", d, re.I) for d in befunde)
+        emph = any(re.search(r"emphysemaspekt\s+mit\s+abgeflacht", d, re.I) for d in befunde)
         diffus_nur = all(_LUNGE_DIFFUS.search(d) for d in befunde)
         stau = any(re.search(r"stauung", d, re.I) for d in befunde)
         if diffus_nur or stau:
@@ -4041,9 +4045,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and _NB_WEITER and not benutzt and re.search(r"beidseit", s, re.I) and _nb_nur_titel(s):
             _nb_titel_beidseits(teile, s)
         i, hat_kopf = _ziel_abschnitt(s, teile, aktuell, genau=alle_punkte)
-        if alle_punkte and _NB_WEITER:          # rh9 Nachtrag 3b: Kombi Thorax + knöcherner Hemithorax
-            i = _thorax_kombi_ziel(s, teile, i)
         zurueck = _KEIN                         # n7: Inhalts-Sprung gilt nur für diesen Satz (aktuell bleibt)
+        if alle_punkte and _NB_WEITER:          # rh9 Nachtrag 3b: Kombi Thorax + knöcherner Hemithorax
+            i_tx = _thorax_kombi_ziel(s, teile, i)
+            if i_tx != i:
+                i, zurueck = i_tx, (aktuell if aktuell is not None else _KEIN)
         nf_punkt = False
         if alle_punkte and not hat_kopf and _NB_ZUORDNEN and _NB_WEITER:
             # n7 (Gutachter g2 RH90/RH66): rein sonographische Befunde (Bursitis, Gelenkerguss, Tophi, echoarm …) ohne
