@@ -14039,7 +14039,7 @@
   },
   {
    "id": "NSE-RH12-PNEUMOTHORAX",
-   "herkunft": "Georg Riegler 20.12.2026 09:54 „Die Normalsatzprüfung muss immer greifen. Bei jedem Befund. Fixiere das endgültig!“ (Anlass RH22 Becken + Hüftgelenke bds.: Coxarthrose li/re + ISG-Arthrose, „Gelenkflächen glatt und kongruent“ + ISG-Normalsatz blieben; RH12 Pneumothorax) – kaiscribe-normalsatz-endgueltig-n1, Soll von Hand geprüft",
+   "herkunft": "Georg Riegler 20.12.2026 09:54 „Die Normalsatzprüfung muss immer greifen. Bei jedem Befund. Fixiere das endgültig!“ (Anlass RH22 Becken + Hüftgelenke bds.: Coxarthrose li/re + ISG-Arthrose, „Gelenkflächen glatt und kongruent“ + ISG-Normalsatz blieben; RH12 Pneumothorax) – kaiscribe-normalsatz-endgueltig-n1, Soll von Hand geprüft | 20.12.2026 rh9: Soll nachgezogen – Lungenbefund vor „Die übrigen Lungenfelder …“ (Georg Nachtrag 1 RH10/RH12)",
    "regeln": [
     "normalsatz-endgueltig"
    ],
@@ -14075,7 +14075,7 @@
      "text": "Pneumothorax rechts apikal mit einer maximalen Breite von 20 mm. Das Mediastinum ist mittelständig. Fraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite."
     }
    ],
-   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Pneumothorax rechts apikal mit einer maximalen Breite von 20 mm. Das Mediastinum ist mittelständig. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nPneumothorax rechts apikal mit einer maximalen Breite von 20 mm.\n\n\n## Knöcherner Hemithorax rechts\n\n## Befund\nNormale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite."
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Pneumothorax rechts apikal mit einer maximalen Breite von 20 mm. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist mittelständig. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nPneumothorax rechts apikal mit einer maximalen Breite von 20 mm.\n\n\n## Knöcherner Hemithorax rechts\n\n## Befund\nNormale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite."
   },
   {
    "id": "NSE-RH12-PNEUMOTHORAX-KP",
@@ -14582,7 +14582,7 @@
     "rh9-ansage-teilregion"
    ],
    "herkunft": "Georg Riegler 20.12.2026 (Übung RH9/RH10/RH12, Chat RaK Sonstiges) – kaiscribe-uebung-korrekturen-20261220-rh9 (Fall RH12v2, Soll = Ausgabe nach Fix, von Hand geprüft)",
-   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Pneumothorax rechts apikal mit einer maximalen Breite von 20 mm. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist mittelständig. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nPneumothorax rechts apikal mit einer maximalen Breite von 20 mm.\n\n\n## Knöcherner Hemithorax rechts\n\n## Befund\nNormale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite."
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Pneumothorax rechts apikal mit einer maximalen Breite von 20 mm. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist mittelständig. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nPneumothorax rechts apikal mit einer maximalen Breite von 20 mm.\n\n\n## Knöcherner Hemithorax rechts\n\n## Befund\nNormale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 5. und 6. Rippe rechts mit mäßiger Dislokation um halbe Schaftbreite."
   },
   {
    "id": "RH10-KLAMMER-LUNGE-ANSAGE",
