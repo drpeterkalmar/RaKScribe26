@@ -34,3 +34,11 @@ nur lesen (0 Traceback, n5-Punkte ja/nein) → Abschnitt hier anhängen.
 Phlebo: Bei beiden Beinen wählt „Rechts:“/„Links:“ die richtige Zeile, und das Ergebnis nennt die Seite je Bein.
 Nervensono: „Unauffälliger Befund am N. X sowie N. Y“ bleibt mit beiden Nerven im Ergebnis.
 Mammo ohne Vorbefund: gutartige Befunde werden eigene Ergebnispunkte; Schilddrüse: diktierter Knoten bzw. Größe ersetzt den passenden Normalsatz.
+
+## n5 – Kontrolle am echten rg-Fall (kaiscribe-kp-evolution-kontrolle, Mo 21.12.2026 15:05, Hetzner, nur lesen)
+X: = **3.35.73** (≥ 3.35.62; erstmals ≥ 3.35.61 am 19.12. 21:01, zuletzt getauscht 21.12. 05:04).
+Lauf-Dateien rg mit ≥ 3.35.62 seit dem Tausch: 41, **alle vom Prüf-PC DEXA** (Maske `nur_befund`, Proben) – **0 echte rg-Fälle**
+aus der Ordi (letzter echter rg-Lauf 18.12., CASWS10, 3.35.56). Traceback in `rakscribe.log` seit 18.12.: **0**.
+Phlebo beidseits / Nervensono zweiter Nerv / Mammo gutartig ohne Vorbefund / Schilddrüse Knoten-Größe: am echten Fall
+**nicht vorhanden** (kein Fall). Nur als Hinweis an den DEXA-Proben (je 1 Fall): Seite je Bein ja, zweiter Nerv ja,
+≥ 2 Ergebnispunkte ja, Normalsatz ersetzt ja. Nachkontrolle beim ersten echten Fall: Karte #888.
