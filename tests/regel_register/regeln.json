@@ -4808,6 +4808,27 @@
     ]
    },
    "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
+  },
+  {
+   "id": "ursula-1812-rh23-hueft-tep",
+   "titel": "Hüft-TEP im Nur-Befund-Weg (RH 23): kein diktierter Satz geht verloren (ein anderer diktierter Satz ist nie „Normalsatz“); diktierter TEP-Status („Status post/Zustand nach Hüft-TEP“) ersetzt den Vorlagensatz „Zustand nach Hüft-Totalendoprothese“ an seiner Stelle (Marke gleich dem Titelwort fällt weg); Seite aus dem Diktat steht im Titel, nicht noch einmal vorn im Satz; STT „Keine Nachweis/Hinweis/Anhalt“ → „Kein …“, „Lockerungszeichen und als Materialbruch“ → „… und eines Materialbruchs“; „Kein Nachweis einer periprothetischen Fraktur“ ist verneint (Vorlage „Knochenstrukturen …“ bleibt); KI-Beschreibung behält das diktierte Grad-Wort (Mittelgradige ≠ Mäßiggradige vor demselben Hauptwort)",
+   "quelle": "Ursula 18.12.2026 (Kuli-Anmerkungen auf dem gedruckten Brief RH 23, Peter 21.12.2026 12:43) – kaiscribe-ursula-1812-rh23-rh30-text-n1; Regeln georg-diktat-woertlich, normalsatz-endgueltig (Georg 20.12.2026)",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "alle_d = {x.strip() for x in diktiert if x and x.strip()}",
+     "def _seite_doppelt_weg(intern, um):",
+     "lambda m: m.group(1) + \" eines Materialbruchs\""
+    ],
+    "source_code/normalgeruest.py": [
+     "def _tep_status(t, bef, rumpf, diktiert=()):",
+     "_tep_status(t, bef, rumpf, diktiert_saetze)"
+    ],
+    "source_code/beschreibung.py": [
+     "def grad_wie_diktiert(alt, neu):"
+    ]
+   }
   }
  ],
  "verworfen": [

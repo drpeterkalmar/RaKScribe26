@@ -473,6 +473,33 @@ def _seiten(text):
     return out
 
 
+def grad_wie_diktiert(alt, neu):
+    """kaiscribe-ursula-1812-rh23-rh30-text-n1 (Ursula 18.12., RH 23): die KI schrieb aus „Mittelgradige SI-Gelenksarthrose.“
+    im Befund „Mäßiggradige SI-Gelenksarthrose.“, das Ergebnis blieb „Mittelgradige …“ (Wortlaut laut Diktat). Tauscht
+    die Antwort nur das Grad-Wort gegen eines DERSELBEN Stufe vor demselben Hauptwort, gilt das diktierte Wort. Eine echte
+    Beschreibung (K&L-Deskriptor „Mäßiggradige Gelenksspaltverschmälerung …“ zu „Mittelgradige Coxarthrose“) bleibt."""
+    try:
+        import nur_befund as nb  # noqa: PLC0415
+    except ImportError:          # pragma: no cover
+        return neu
+    ga, gn = nb.grade_in(alt or ""), nb.grade_in(neu or "")
+    if not ga or not gn:
+        return neu
+    out, verschub = neu, 0
+    for a2, e2, st2 in gn:
+        w_neu = neu[a2:e2]
+        nach_neu = (re.match(r"\s+([\wÄÖÜäöüß-]+)", neu[e2:]) or [None, ""])[1]
+        for a1, e1, st1 in ga:
+            w_alt = alt[a1:e1]
+            nach_alt = (re.match(r"\s+([\wÄÖÜäöüß-]+)", alt[e1:]) or [None, ""])[1]
+            if st1 == st2 and w_alt.lower() != w_neu.lower() and nach_alt and nach_alt.lower() == nach_neu.lower():
+                w = w_alt[:1].upper() + w_alt[1:] if w_neu[:1].isupper() else w_alt[:1].lower() + w_alt[1:]
+                out = out[:a2 + verschub] + w + out[e2 + verschub:]
+                verschub += len(w) - len(w_neu)
+                break
+    return out
+
+
 def pruefen(antwort, saetze, ergebnis, diktat, titel):
     """Deterministische Prüfung einer gelesenen Antwort → (ok, grund). Grund = kurze Kategorie ohne Inhalt."""
     if antwort is None:
@@ -647,6 +674,10 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
             continue
         if not ant["ersetzen"] and not ant["ergaenzen"]:
             continue
+        _txt = {s["nr"]: s["text"] for s in saetze}
+        for x in ant["ersetzen"]:            # RH 23 (Ursula 18.12.): Grad-Wort wie diktiert, nie ein Synonym derselben Stufe
+            if x.get("neu"):
+                x["neu"] = grad_wie_diktiert(_txt.get(x["nr"], ""), x["neu"])
         neu_zeilen, neu = _anwenden_abschnitt(zeilen, saetze, ant)
         kand = "\n".join(neu_zeilen)
         if _gerust(kand) != _gerust("\n".join(zeilen)):

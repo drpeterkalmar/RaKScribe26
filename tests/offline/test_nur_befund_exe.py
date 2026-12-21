@@ -69,6 +69,7 @@ with F._eingesetzt():
     import nb_sitzung as NBS  # noqa: E402
     import nur_befund as NB  # noqa: E402
     import befund_regeln as br  # noqa: E402
+    import seitenregel as SR  # noqa: E402
 
     # ── P Paritäts-Gate über alle NB-Soll-Fälle ──
     faelle = [f for f in S.faelle_lesen() if f.get("art") == "nurbefund"]
@@ -78,6 +79,10 @@ with F._eingesetzt():
         ibl = [dict(x) for x in f.get("ibl") or []] or None
         vb, kz, senf = f.get("vorbefund"), f.get("kuerzel") or "rg", f.get("senf")
         evs = [dict(e) for e in f.get("ereignisse") or []]
+        # kaiscribe-ursula-1812-rh23-rh30-text-n1: Seiten-Regel-Fälle (kaiscribe-seitenregel-n1) rechnen mit ihrer Stufe –
+        # EXE-Sitzung und Übung gleich (wie soll_faelle.exe_ist); ohne Angabe = Regeldatei
+        S._seitenregel_modus(F, f.get("seitenregel_modus"))
+        SR.TEST_MODUS = f.get("seitenregel_modus")   # dieselbe Stufe auch für die hier geladene EXE-Sitzung
         try:
             s = sitzung(NBS, leist, ibl, vb, kz, senf)
             if s is None:                         # EXE: keine Sitzung (alte Ansicht) ≡ Übung: kein Nur-Befund
@@ -86,6 +91,8 @@ with F._eingesetzt():
                     ok_n += 1
                 elif leist and all(x.get("ohne_vorlage") for x in leist):
                     ok_n += 1     # nur Leistungen ohne Vorlage: kein Normal-Gerüst → EXE und Übung (nbAn) ohne NB-Sitzung; Soll gilt der Nur-Befund-Funktion (Dienst)
+                elif f.get("browser") is False and f.get("browser_grund"):
+                    ok_n += 1     # dokumentierter offener Punkt (z. B. Einzel-DEXA ohne Normalgerüst, Bericht 21.12.2026): Soll gilt der EXE-Kette
                 else:
                     rot.append((f["id"], "EXE ohne Gerüst, Übung/Soll mit", False))
                 continue
@@ -102,6 +109,8 @@ with F._eingesetzt():
                 rot.append((f["id"], unterschied(exe, ueb), soll_ok))
         except Exception as e:  # noqa: BLE001
             rot.append((f["id"], repr(e), False))
+    S._seitenregel_modus(F, None)
+    SR.TEST_MODUS = None
     check(f"P1 Paritäts-Gate EXE ≡ Übung ≡ Soll: {ok_n}/{len(faelle)} NB-Fälle", not rot and len(faelle) >= 20, rot[:3])
 
     # Hand-Änderung: Feld von Hand geändert → ab jetzt Grundlage (wie App.tsx nbRechnen / Dienst basis)

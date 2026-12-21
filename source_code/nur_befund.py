@@ -175,6 +175,14 @@ _STT_NB = [
      lambda m: m.group(1) + ". "),
     (re.compile(r"(?<![\wäöüß])fibro\s*-?\s*(?:s?dose|stose|sostose|ostose|sedose|se\s+dose)(n?)(?![\wäöüß])", re.I),
      lambda m: "Fibroostose" + (m.group(1) or "")),
+    # kaiscribe-ursula-1812-rh23-rh30-text-n1 (Ursula 18.12., RH 23 „Keine Nachweis einer periprothetischen Fraktur“):
+    # Grammatik – „Nachweis/Hinweis/Anhalt(spunkt)“ ist männlich (Einzahl) → „Kein …“; „keine Hinweise“ (Mehrzahl) bleibt
+    (re.compile(r"(?<![\wäöüß])([Kk])eine\s+(Nachweis|Hinweis|Anhaltspunkt|Anhalt)(?![\wäöüß])"),
+     lambda m: m.group(1) + "ein " + m.group(2)),
+    # RH 23: STT „Lockerungszeichen und als Materialbruch“ (im Transcribe, Hörfehler) → „und eines Materialbruchs“ (so hat
+    # die Schreibkraft den Brief von Hand korrigiert); nur hinter „Lockerungszeichen“, sonst nie
+    (re.compile(r"(?<=lockerungszeichen\s)(und|oder)\s+als\s+materialbruch(?:e?s)?(?![\wäöüß])", re.I),
+     lambda m: m.group(1) + " eines Materialbruchs"),
 ]
 
 
@@ -807,6 +815,10 @@ def normalsatz_ersetzen(intern, diktiert):
     GENAU EINEM Normalsatz desselben Abschnitts („Gelenkspalt medial gering verschmälert.“ ↔ „Der Gelenkspalt ist
     allseits normal weit.“), ersetzt er diesen Normalsatz an seiner Stelle (Georg: „ersetzt Normalsatz“)."""
     teile = ng._abschnitte(intern)
+    # kaiscribe-ursula-1812-rh23-rh30-text-n1 (Ursula 18.12., RH 23): ein ANDERER diktierter Satz ist nie „Normalsatz“ –
+    # „Keine Nachweis einer periprothetischen Fraktur.“ ersetzte den vorher diktierten „Kein Nachweis von Lockerungszeichen
+    # und … Materialbruch.“ (gemeinsames Hauptwort „Nachweis“), der Satz ging verloren (Georg: nichts Diktiertes verloren)
+    alle_d = {x.strip() for x in diktiert if x and x.strip()}
     for t in teile:
         bef = []
         sek = None
@@ -830,7 +842,7 @@ def normalsatz_ersetzen(intern, diktiert):
                 z = t["zeilen"][zi]
                 for a, e in br.saetze_mit_lage(z):
                     x = z[a:e]
-                    if x.strip() == d or not _NORMAL_WORT.search(x) or br.has_pathology(x):
+                    if x.strip() == d or x.strip() in alle_d or not _NORMAL_WORT.search(x) or br.has_pathology(x):
                         continue
                     n_x = [w.lower() for w in _nomen(x)]
                     if any(a_ == b_ or (len(b_) >= 8 and a_.startswith(b_)) for a_ in n_d for b_ in n_x):
@@ -2046,6 +2058,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     intern_neu, _aend = seitenregel.titel_angleichen(
         intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft != "senf"]
         + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel)
+    intern_neu = _seite_doppelt_weg(intern_neu, um)
 
     def herkunft(satz):
         n = _norm_satz(satz)
@@ -2281,6 +2294,44 @@ def schreibweisen_nb(intern):
         if _VENEN_TITEL.search(titel):
             z = re.sub(r"(?<![\wäöüß])DVT(?![\wäöüß])", "TVT", z)
         zeilen[i] = komposita(z)          # kaiscribe-rh76-n1: Komposita (rg + kp, gleiche Kette)
+    return "\n".join(zeilen)
+
+
+_SEITE_VORN = re.compile(r"^(Rechts|Links|Beidseits)\s+(?=\S)")
+
+
+def _seite_doppelt_weg(intern, um):
+    """kaiscribe-ursula-1812-rh23-rh30-text-n1 (Ursula 18.12., RH 23 „Hüfte rechts Status post Hüfttotalendoprothese.“):
+    das Regionswort fällt beim Einarbeiten weg (RH43), die Seite blieb als „Rechts Status post …“ stehen, weil der Titel
+    (CAS-Leistung ohne Seite) sie da noch nicht hatte – titel_seite_aus_diktat setzt sie erst danach in den Titel. Nennt
+    der Abschnittstitel jetzt genau diese Seite, fällt das vorangestellte Seitenwort in Befund UND Ergebnis weg (wie RH43
+    bei einem Titel mit Seite). um wird mitgezogen (Herkunft/Kopplung finden den Satz so, wie er im Befund steht)."""
+    if not um or not intern:
+        return intern
+    zeilen = intern.split("\n")
+    titel_i = [i for i, z in enumerate(zeilen) if ng._ist_titel(z)]
+    for k, v in list(um.items()):
+        m = _SEITE_VORN.match(v or "")
+        if not m:
+            continue
+        rest = v[m.end():]
+        rest = rest[:1].upper() + rest[1:]
+        alt_k, neu_k = v.rstrip("."), rest.rstrip(".")
+        if len(re.findall(r"[A-Za-zÄÖÜäöüß]{3,}", rest)) < 1:
+            continue
+        geaendert = False
+        for n, ti in enumerate(titel_i):
+            ende = titel_i[n + 1] if n + 1 < len(titel_i) else len(zeilen)
+            if ng.titel_seite(zeilen[ti].strip()[3:]) != m.group(1).lower():
+                continue
+            for zi in range(ti + 1, ende):
+                z = zeilen[zi]
+                if alt_k in z:
+                    zeilen[zi] = re.sub(r"(?:(?<=^)|(?<=[.!?:]\s)|(?<=^\d\.\s)|(?<=^\d\d\.\s))" + re.escape(alt_k),
+                                        lambda _m: neu_k, z)
+                    geaendert = geaendert or zeilen[zi] != z
+        if geaendert:
+            um[k] = rest
     return "\n".join(zeilen)
 
 

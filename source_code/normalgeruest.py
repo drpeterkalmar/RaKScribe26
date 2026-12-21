@@ -2825,7 +2825,10 @@ def _tep_vorlage(t, bef, rumpf):
         m = rd.search(rumpf or "")
         if not m:
             continue
-        if art and _RELEVANT_NEG.search(rumpf[max(0, m.start() - 30):m.start()]):
+        # RH 23 (Ursula 18.12.): „Kein Nachweis einer periprothetischen Fraktur.“ ist verneint – das Fenster von 30 Zeichen
+        # reichte über das lange Adjektiv nicht bis „Kein“, die Vorlage „Knochenstrukturen … unauffällig.“ fiel weg
+        if art and (_RELEVANT_NEG.search(rumpf[max(0, m.start() - 30):m.start()])
+                    or re.search(r"(?:\bkein\w*|\bohne)\b[^.;]{0,60}$", rumpf[:m.start()], re.I)):
             continue
         for zi in bef:
             z = t["zeilen"][zi]
@@ -2840,6 +2843,58 @@ def _tep_vorlage(t, bef, rumpf):
                 geaendert = True
                 break
     return geaendert
+
+
+# kaiscribe-ursula-1812-rh23-rh30-text-n1 (Ursula 18.12., RH 23): „Hüfte rechts Status post Hüfttotalendoprothese.“ stand am
+# Ende des Befunds NEBEN dem Vorlagensatz „Hüftgelenk: Zustand nach Hüft-Totalendoprothese (Hüft-TEP).“ (doppelt, Regel
+# normalsatz-endgueltig). Der diktierte Status ersetzt den Vorlagensatz an seiner Stelle (Marke „Hüftgelenk:“ bleibt wie
+# n6/RH88 – die Vorlage ist Georgs). Nur bei nicht verneintem Status derselben Prothesenart.
+_TEP_STATUS_D = re.compile(r"(?:status\s+post|zustand\s+nach|z\.\s?n\.|st\.\s?p\.)\s+(?:(?:einer|eines|einem)\s+)?"
+                           r"(?:hüft|knie|schulter)?[\s-]*(?:total)?[\s-]*endoprothese|"
+                           r"(?:status\s+post|zustand\s+nach|z\.\s?n\.|st\.\s?p\.)\s+(?:(?:hüft|knie|schulter)[\s-]*)?(?:tep|h-?tep|k-?tep)\b",
+                           re.I)
+_TEP_STATUS_N = re.compile(r"^zustand\s+nach\s+(?:hüft|knie|schulter)?[\s-]*(?:total)?[\s-]*endoprothese\b", re.I)
+
+
+def _tep_status(t, bef, rumpf, diktiert=()):
+    """RH 23: diktierter TEP-Status ersetzt den Vorlagen-Status-Satz (sonst doppelt). → True, wenn geändert."""
+    if not _TEP_STATUS_D.search(rumpf or "") or re.match(r"(?:kein|keine|ohne)\b", rumpf or "", re.I):
+        return False
+    r = rumpf.strip()
+    dikt = {x.strip() for x in diktiert or ()} | {r}
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            x = z[a:e].strip()
+            mx = _MARKE.match(x)
+            kern = x[mx.end():] if mx else x
+            if kern.strip() in dikt or not _TEP_STATUS_N.search(kern):
+                continue
+            # den diktierten Satz an seiner bisherigen Stelle (letztes Vorkommen, nie im Vorlagensatz selbst) entfernen
+            wo = None
+            for zj in reversed(bef):
+                p = t["zeilen"][zj].rfind(r)
+                if p >= 0 and not (zj == zi and a <= p < e):
+                    wo = (zj, p)
+                    break
+            if wo is None:
+                return False
+            zj, p = wo
+            zz = t["zeilen"][zj]
+            t["zeilen"][zj] = re.sub(r"[ \t]{2,}", " ", zz[:p] + zz[p + len(r):]).strip()
+            z = t["zeilen"][zi]                        # neu lesen (zj kann zi sein; der Vorlagensatz steht davor)
+            a2 = z.find(x)
+            if a2 < 0:
+                return False
+            # Ursula (RH 23 b): „Hüftgelenk:“ vor dem diktierten Satz ist doppelt zum Titel „Hüftgelenk rechts …“ → weg;
+            # eine andere Marke (z. B. „Hüftgelenke:“ im Becken-Titel) bleibt
+            marke = mx.group(0).strip().rstrip(":").lower() if mx else ""
+            if marke and marke in [w.lower() for w in re.findall(r"[\wäöüß-]+", t.get("titel") or "")]:
+                mx = None
+            neu = (mx.group(0).strip() + " " if mx else "") + r
+            t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a2] + neu + z[a2 + len(x):]).strip()
+            return True
+    return False
 
 
 _FORM_NORMAL = re.compile(r"^normale\s+form\s+der\s+am\s+[\wäöüß-]+\s+beteiligten\s+skelettabschnitte\.?$", re.I)
@@ -4379,6 +4434,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             _weichteil_ansonsten(t, bef, rumpf)
             _schulter_normal(t, bef, rumpf)
             _tep_vorlage(t, bef, rumpf)
+            _tep_status(t, bef, rumpf, diktiert_saetze)
             _fraktur_form_weg(t, bef, rumpf)
             _parailiacal_weg(t, bef, rumpf)
             _listhese_stellung(t, bef, rumpf)

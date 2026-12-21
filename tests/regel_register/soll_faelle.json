@@ -16854,6 +16854,132 @@
     "Leistung einseitig",
     "Seite: diktiert"
    ]
+  },
+  {
+   "id": "1812-023-THORAX-HUEFT-TEP",
+   "herkunft": "Ursula 18.12.2026 (Kuli-Anmerkungen auf dem gedruckten Brief, Peter 21.12.2026 12:43) – kaiscribe-ursula-1812-rh23-rh30-text-n1, Diktat sinngemäß aus der Merkdatei (stt_roh), Soll von Hand geprüft – RH 23: Titel „Hüftgelenk rechts“ (Seite diktiert, Leistung ohne Seite), kein „Hüftgelenk:“ doppelt zum Titel, diktierter TEP-Status ersetzt den Vorlagensatz (nicht doppelt), kein „Rechts …“ am Satzanfang, „und als Materialbruch“ → „und eines Materialbruchs“, „Keine Nachweis“ → „Kein Nachweis“, kein diktierter Satz verloren",
+   "regeln": [
+    "ursula-1812-rh23-hueft-tep"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "1.0.0.5-2-1",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Thorax geringe Inspirationstiefe, grenzwertiger Herzschatten mit basal apikaler Blutumverteilung und gering retikulärer Strukturvermehrung mit bei Stauungsgrad 1 bis 2, kein Infiltrat. Hüfte rechts Status post Hüfttotalendoprothese. kein Nachweis von Lockerungszeichen und als Materialbruch. Keine Nachweis einer periprothetischen Fraktur. Zwei winzige Weichteilverkalkungen laterokranial des Trochanter major."
+    }
+   ],
+   "nicht_hinweise": [
+    "Seite weder"
+   ],
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Geringe Inspirationstiefe, grenzwertiger Herzschatten mit basal apikaler Blutumverteilung und gering retikulärer Strukturvermehrung mit bei Stauungsgrad 1 bis 2, kein Infiltrat. Das Mediastinum normweit. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringe Inspirationstiefe.\n2. Grenzwertiger Herzschatten mit basal apikaler Blutumverteilung und gering retikulärer Strukturvermehrung mit bei Stauungsgrad 1 bis 2, kein Infiltrat.\n\n\n## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nStatus post Hüfttotalendoprothese. Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig. Kein Nachweis von Lockerungszeichen und eines Materialbruchs. Kein Nachweis einer periprothetischen Fraktur. Zwei winzige Weichteilverkalkungen laterokranial des Trochanter major.\n\n## Ergebnis\n1. Status post Hüfttotalendoprothese.\n2. Kein Nachweis einer periprothetischen Fraktur.\n3. Tendinosis calcarea am Trochanter major."
+  },
+  {
+   "id": "1812-023-HUEFT-TEP-DIKTAT-NIE-WEG",
+   "herkunft": "Ursula 18.12.2026 (Kuli-Anmerkungen auf dem gedruckten Brief, Peter 21.12.2026 12:43) – kaiscribe-ursula-1812-rh23-rh30-text-n1, Diktat sinngemäß aus der Merkdatei (stt_roh), Soll von Hand geprüft – RH 23: „Keine Nachweis einer periprothetischen Fraktur.“ ersetzte den vorher diktierten Lockerungs-Satz (gemeinsames Wort „Nachweis“), der Satz fehlte im Befund",
+   "regeln": [
+    "ursula-1812-rh23-hueft-tep"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "1.0.0.5-2-1",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hüfte rechts. kein Nachweis von Lockerungszeichen und als Materialbruch. Keine Nachweis einer periprothetischen Fraktur."
+    }
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nHüftgelenk: Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig. Kein Nachweis von Lockerungszeichen und eines Materialbruchs. Kein Nachweis einer periprothetischen Fraktur.\n\n## Ergebnis\nKein Nachweis einer periprothetischen Fraktur."
+  },
+  {
+   "id": "1812-023-HUEFT-TEP-KP",
+   "herkunft": "Ursula 18.12.2026 (RH 23, rg) – kaiscribe-ursula-1812-rh23-rh30-text-n1, kp-Gegenstück (Regel kp-mitverbessern-1912: Nur-Befund-Kette kp gleich), Soll von Hand geprüft – Diktat nie verloren, TEP-Status nicht doppelt, Seite nur im Titel, „Kein Nachweis“, „eines Materialbruchs“",
+   "regeln": [
+    "ursula-1812-rh23-hueft-tep"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "1.0.0.5-2-1",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hüfte rechts Status post Hüfttotalendoprothese. kein Nachweis von Lockerungszeichen und als Materialbruch. Keine Nachweis einer periprothetischen Fraktur."
+    }
+   ],
+   "nicht_hinweise": [
+    "Seite weder"
+   ],
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nStatus post Hüfttotalendoprothese. Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig. Kein Nachweis von Lockerungszeichen und eines Materialbruchs. Kein Nachweis einer periprothetischen Fraktur.\n\n## Ergebnis\n1. Status post Hüfttotalendoprothese.\n2. Kein Nachweis einer periprothetischen Fraktur."
+  },
+  {
+   "id": "1812-030-HWS-FUNKTION-OHNE-DIKTAT",
+   "herkunft": "Ursula 18.12.2026 (Kuli-Anmerkungen auf dem gedruckten Brief, Peter 21.12.2026 12:43) – kaiscribe-ursula-1812-rh23-rh30-text-n1, Diktat sinngemäß aus der Merkdatei (stt_roh), Soll von Hand geprüft – RH 30 (CAS hwsmf, ohne Aufnahme übergeben, 3.35.56: zwei Titel und „1. Regelrechte Darstellung der HWS. 2. Regelrechte Darstellung der HWS. Kein Hinweis …“): seit 3.35.57 EIN Titel mit Funktionsaufnahmen, EIN Ergebnispunkt ohne Dublette",
+   "regeln": [
+    "georg-funktion-titel"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS. Kein Hinweis auf eine segmentale Instabilität."
   }
  ]
 }
