@@ -131,7 +131,7 @@ def pruefen(ohne_vm=False, browser_json=None):
     bj = os.path.join(ARBEIT, f"soll_browser_{version}.json")
     if browser_json and os.path.isfile(browser_json):
         # 21.12.2026 (403 Fälle brauchen > 3000 s): Ergebnis eines vollen, selbst gestarteten Laufs (rc 0) auf demselben Code übernehmen
-        bj, rc_s = browser_json, 0
+        bj, rc_s, aus_s = browser_json, 0, "(Ergebnis eines vorherigen vollen Browser-Soll-Laufs übernommen)"
     else:
         rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 6000)   # 403 Fälle ≈ 55 min (19.12.: 1500 s, 21.12.: 3000 s reichten nicht)
     browser = json.load(open(bj, encoding="utf-8")) if os.path.isfile(bj) else []
