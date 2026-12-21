@@ -101,8 +101,9 @@ def seite_aus_leistungen(leistungen, titel=()):
     return s
 
 
-def pruefen(zeilen, leistungen=None, zweit=None):
+def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False):
     """Stellen (schreibplatz.zeilen) + Leistungen [{text, seite}] (+ zweite Erkennung als Text) → Funde.
+    seitenregel=True (kaiscribe-seitenregel-n1, nur Stufe „voll“): Titel-Seite ↔ Leistung (Punkte 1–3) als Prüfzeile.
     Fund: {art, nr, zeile, satz, grund, ton: [[von, bis]…], original}"""
     funde = []
     titel = [z["text"] for z in zeilen if z.get("herkunft") == "titel"]
@@ -162,6 +163,10 @@ def pruefen(zeilen, leistungen=None, zweit=None):
                 fund("verneinung", z, text, "zweite Erkennung uneinig bei kein/ohne/nicht")
             if _mit_einheit(_zahlen(orig)) != _mit_einheit(_zahlen(best)) and _mit_einheit(_zahlen(best)):
                 fund("zahl", z, text, "zweite Erkennung hört andere Zahl/Einheit")
+    if seitenregel:
+        import seitenregel as _sr   # noqa: PLC0415 — Seiten-Regel (Georg 21.12.2026): Diskrepanz nur im Schreibraum
+        for z, grund in _sr.pruefzeilen(zeilen, leistungen):
+            fund("seite", z, z["text"].strip().lstrip("#").strip(), grund)
     return funde
 
 

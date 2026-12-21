@@ -372,7 +372,9 @@ def abgabe(d, text, ereignisse=None, stand=None, ton=None, jetzt=None, leistunge
     d["fassungen"].append({"v": d["version"], "text": text, "zeit": _jetzt(jetzt), "ereignisse": list(ereignisse or []),
                            "stand": {k: (stand or {}).get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen")
                                      if (stand or {}).get(k) is not None}, **({"ton": ton} if ton else {}),
-                           **({"leistungen": [{"text": str(x.get("text") or ""), "seite": x.get("seite")} for x in leistungen]}
+                           **({"leistungen": [{"text": str(x.get("text") or ""), "seite": x.get("seite"),
+                                               **({"modalitaet": x["modalitaet"]} if x.get("modalitaet") else {})}
+                                              for x in leistungen]}
                               if leistungen else {})})
     d["zustand"] = ABGEGEBEN
     d["hinweis"] = ""
@@ -443,7 +445,13 @@ def risiko(f, kuerzel="rg", ohne_schalter=False):
     if not ohne_schalter and (not r.get("an", True) or not stt_risiko.aktiv(kuerzel, r)):
         return []
     zeit = [ev.get("zweit") for ev in f.get("ereignisse") or [] if isinstance(ev, dict) and ev.get("zweit")]
-    out = stt_risiko.pruefen(zeilen(f["text"], f.get("stand"), f.get("ereignisse")), f.get("leistungen"), " ".join(zeit) or None)
+    try:                    # kaiscribe-seitenregel-n1: Seiten-Prüfzeilen nur in Stufe „voll“ (Schalter seitenregel, aus)
+        import seitenregel as _sr   # noqa: PLC0415
+        sr_an = _sr.modus(kuerzel) == _sr.VOLL
+    except ImportError:
+        sr_an = False
+    out = stt_risiko.pruefen(zeilen(f["text"], f.get("stand"), f.get("ereignisse")), f.get("leistungen"), " ".join(zeit) or None,
+                             seitenregel=sr_an)
     for x in out:
         x["anzeige"] = stt_risiko.anzeige(x)
     return out

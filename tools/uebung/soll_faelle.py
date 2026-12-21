@@ -101,6 +101,7 @@ def exe_ist(f, fall):
     diktat = fall.get("diktat") or ""
     if fall.get("befundstand") is not None and fall.get("art") in ("nurbefund", "live"):
         leist = f.leistungen(leist, fall.get("befundstand"), kuerzel=kz)   # kaiscribe-nachbefund-n1: wie Dienst
+    _seitenregel_modus(f, fall.get("seitenregel_modus"))   # kaiscribe-seitenregel-n1: Stufe je Fall (sonst Regeldatei)
     if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
         # diagnose-beschreibung-n1: Beschreibungs-Schritt an wie in EXE und Übung (Antworten von der Attrappe, ≡ Browser)
         ant = {}
@@ -122,6 +123,8 @@ def exe_ist(f, fall):
                "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
                "satz_falsch": [x.get("nr") for x in st.get("satz_falsch") or []],          # Satz-Bibliothek „Satz N falsch“
                "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
+        if "soll_risiko" in fall:                   # kaiscribe-seitenregel-n1: Prüfzeilen im Schreibraum (Gründe)
+            aus["risiko"] = risiko_ist(f, st, [dict(e) for e in fall.get("ereignisse") or []], leist, kz)
         if "soll_schreibplatz" in fall:             # grundgeruest-bau-c §12: Schreibarbeitsplatz aus demselben Stand
             aus["schreibplatz"] = schreibplatz_ist(f, st, [dict(e) for e in fall.get("ereignisse") or []])
         return aus
@@ -214,6 +217,23 @@ def kompakt_ist(f, fall, leist, ibl, vb, kz):
             "standardisiert": [list(x) for x in st.standardisiert or []]}
 
 
+def _seitenregel_modus(f, m):
+    """Stufe der Seiten-Regel für diesen Fall (seitenregel.TEST_MODUS der Fassung; None = Regeldatei). Ältere Fassung: nichts."""
+    if "seitenregel" not in getattr(f, "namen", ()):
+        return
+    with f._eingesetzt():
+        import seitenregel as sr  # noqa: PLC0415
+        sr.TEST_MODUS = m
+
+
+def risiko_ist(f, st, ereignisse, leistungen, kuerzel):
+    """Gründe der Schreibraum-Prüfzeilen (schreibplatz.risiko der Fassung) für den Endstand."""
+    sp = f.schreibplatz()
+    with f._eingesetzt():
+        d = sp.abgabe(sp.neu(), st.get("text", ""), ereignisse, st, jetzt=0, leistungen=leistungen)
+        return [x["grund"] for x in sp.risiko(d["fassungen"][-1], kuerzel)]
+
+
 def schreibplatz_ist(f, st, ereignisse):
     """grundgeruest-bau-c §12: was die Schreibkraft sieht (schreibplatz.py der Fassung) → vergleichbare Zusammenfassung."""
     sp = f.schreibplatz()
@@ -257,6 +277,8 @@ def vergleichen(fall, ist):
     if "soll_standardisiert" in fall and [list(x) for x in ist.get("standardisiert") or []] != \
             [list(x) for x in fall["soll_standardisiert"]]:
         return False, f"Tagesliste (alt → Standard) ≠ Soll: {ist.get('standardisiert')}"
+    if "soll_risiko" in fall and list(ist.get("risiko") or []) != list(fall["soll_risiko"]):
+        return False, f"Schreibraum-Prüfzeilen ≠ Soll: {ist.get('risiko')}"
     for k, v in (fall.get("soll_schreibplatz") or {}).items():          # grundgeruest-bau-c §12
         if (ist.get("schreibplatz") or {}).get(k) != v:
             return False, f"Schreibplatz {k} ≠ Soll: {(ist.get('schreibplatz') or {}).get(k)}"

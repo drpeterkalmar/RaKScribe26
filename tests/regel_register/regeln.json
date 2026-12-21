@@ -4458,7 +4458,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/stt_risiko.py": [
-     "def pruefen(zeilen, leistungen=None, zweit=None):",
+     "def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False):",
      "def aktiv(kuerzel, regeln):"
     ],
     "source_code/schreibplatz.py": [
@@ -4472,7 +4472,8 @@
      "sp-risiko"
     ]
    },
-   "nur_rg": "Georg 20.12.2026: zuerst nur rg-Befunde; kp-Befunde erst mit Peters Wort (Schalter stt_risiko.kp_an, aus)."
+   "nur_rg": "Georg 20.12.2026: zuerst nur rg-Befunde; kp-Befunde erst mit Peters Wort (Schalter stt_risiko.kp_an, aus).",
+   "notiz": "21.12.2026 (kaiscribe-seitenregel-n1): Prüfwort nachgezogen – pruefen() hat den Schalter seitenregel (Seiten-Prüfzeilen nur in Stufe „voll“, aus)."
   },
   {
    "id": "nur-befund-senf-korrigieren",
@@ -4711,6 +4712,102 @@
      "def marke_rest(geruest, neu):"
     ]
    }
+  },
+  {
+   "id": "seitenregel-schalter",
+   "titel": "Seiten-Regel hinter EINEM Schalter je Kürzel (nur_befund_regeln.json → seitenregel.modus: aus | diktat | voll); rg UND kp „aus“ = Verhalten Zeichen für Zeichen wie 3.35.73; umgestellt wird nur auf ausdrückliche Ansage (rg Georg, kp Peter), wenn die Leistungseingabe (MTD-Seitenkürzel) geregelt ist; Rückweg = modus „aus“",
+   "quelle": "Georg Riegler 21.12.2026 08:05 (Telegram RaK Sonstiges: „Passt. Seite weglassen passf auch wenn die leistung eindeutig ist. Genau das wollen wir ja in Zukunft“) + 08:16 Zwischenlösung („Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“) – kaiscribe-seitenregel-n1, Grundlage BERICHT-SEITE-LEISTUNG-FEHLERQUOTE-N3.md",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"seitenregel\": {",
+     "\"rg\": \"aus\"",
+     "\"kp\": \"aus\""
+    ],
+    "source_code/seitenregel.py": [
+     "def modus(kuerzel):",
+     "if mod == AUS or not intern:"
+    ],
+    "source_code/nur_befund.py": [
+     "intern_neu, _aend = seitenregel.titel_angleichen("
+    ]
+   },
+   "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
+  },
+  {
+   "id": "seitenregel-zwischenloesung",
+   "titel": "Stufe „diktat“ (Zwischenlösung): nur die diktierte Seite zählt – Diktat ohne Seite bei seitiger Leistung → Titel/Standardtext ohne Leistungsseite + rote Zeile „Seite weder …“ (nie aus der Leistung); diktierte Seite → in den Titel",
+   "quelle": "Georg Riegler 21.12.2026 08:05 (Telegram RaK Sonstiges: „Passt. Seite weglassen passf auch wenn die leistung eindeutig ist. Genau das wollen wir ja in Zukunft“) + 08:16 Zwischenlösung („Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“) – kaiscribe-seitenregel-n1, Grundlage BERICHT-SEITE-LEISTUNG-FEHLERQUOTE-N3.md",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/seitenregel.py": [
+     "elif not ds and ts and mod == DIKTAT:"
+    ]
+   },
+   "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
+  },
+  {
+   "id": "seitenregel-p1-diktat-gewinnt",
+   "titel": "Stufe „voll“ Punkt 1: Diktat nennt Seite → Diktat gilt in Titel und Text; weicht die Leistung ab → Prüfzeile NUR im Schreibraum/bei der Vidierung „Seite Leistung ‹links› ≠ Diktat ‹rechts› – Leistung prüfen“, beim Diktieren keine Prüfzeile (Georg 20.12. 08:50)",
+   "quelle": "Georg Riegler 21.12.2026 08:05 (Telegram RaK Sonstiges: „Passt. Seite weglassen passf auch wenn die leistung eindeutig ist. Genau das wollen wir ja in Zukunft“) + 08:16 Zwischenlösung („Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“) – kaiscribe-seitenregel-n1, Grundlage BERICHT-SEITE-LEISTUNG-FEHLERQUOTE-N3.md",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/seitenregel.py": [
+     "PZ_SEITE = \"Seite Leistung {leistung} ≠ Diktat {diktat} – Leistung prüfen\""
+    ],
+    "source_code/stt_risiko.py": [
+     "for z, grund in _sr.pruefzeilen(zeilen, leistungen):"
+    ],
+    "source_code/schreibplatz.py": [
+     "sr_an = _sr.modus(kuerzel) == _sr.VOLL"
+    ]
+   },
+   "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
+  },
+  {
+   "id": "seitenregel-p2-leistung-eindeutig",
+   "titel": "Stufe „voll“ Punkt 2: Diktat ohne Seite → Seite aus der CAS-Leistung nur, wenn eindeutig (genau eine seitige Leistung dieser Region); seitenlose Leistung oder zwei Leistungen derselben Region mit verschiedenen Seiten → Prüfzeile im Schreibraum, nie raten",
+   "quelle": "Georg Riegler 21.12.2026 08:05 (Telegram RaK Sonstiges: „Passt. Seite weglassen passf auch wenn die leistung eindeutig ist. Genau das wollen wir ja in Zukunft“) + 08:16 Zwischenlösung („Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“) – kaiscribe-seitenregel-n1, Grundlage BERICHT-SEITE-LEISTUNG-FEHLERQUOTE-N3.md",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/seitenregel.py": [
+     "PZ_OHNE = \"Seite weder im Diktat noch eindeutig in der Leistung – Seite prüfen (wird nicht geraten)\"",
+     "PZ_ZWEI = \"Zwei Leistungen dieser Region ({seiten}), Diktat ohne Seite – Seite prüfen (wird nicht geraten)\""
+    ]
+   },
+   "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
+  },
+  {
+   "id": "seitenregel-p3-beidseits",
+   "titel": "Stufe „voll“ Punkt 3: Beidseits-Leistung + Diktat einseitig (gesprochener Titel) → Titel wie diktiert (ersetzt den Beidseits-Zwang v3.15.4) + Prüfzeile „Leistung beidseits, Diktat einseitig“; umgekehrt „Leistung einseitig, Diktat beidseits“",
+   "quelle": "Georg Riegler 21.12.2026 08:05 (Telegram RaK Sonstiges: „Passt. Seite weglassen passf auch wenn die leistung eindeutig ist. Genau das wollen wir ja in Zukunft“) + 08:16 Zwischenlösung („Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“) – kaiscribe-seitenregel-n1, Grundlage BERICHT-SEITE-LEISTUNG-FEHLERQUOTE-N3.md",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/seitenregel.py": [
+     "PZ_BDS_EINSEITIG = \"Leistung beidseits, Diktat einseitig ({diktat}) – Leistung prüfen\"",
+     "PZ_EINSEITIG_BDS = \"Leistung einseitig ({leistung}), Diktat beidseits – Leistung prüfen\""
+    ]
+   },
+   "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
+  },
+  {
+   "id": "seitenregel-p4-erlaubt",
+   "titel": "Stufe „voll“ Punkt 4: keine Prüfzeile bei anderer Modalität derselben Region, Beckenübersicht mit Hüfte, Ganzbein mit Knie/Hüfte, Beidseits-Leistung mit Pathologie nur einer Seite (Titel bleibt beidseits)",
+   "quelle": "Georg Riegler 21.12.2026 08:05 (Telegram RaK Sonstiges: „Passt. Seite weglassen passf auch wenn die leistung eindeutig ist. Genau das wollen wir ja in Zukunft“) + 08:16 Zwischenlösung („Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“) – kaiscribe-seitenregel-n1, Grundlage BERICHT-SEITE-LEISTUNG-FEHLERQUOTE-N3.md",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/seitenregel.py": [
+     "continue                             # Ganzbein mit Knie/Hüfte (Punkt 4)",
+     "continue                             # andere Modalität derselben Region (Punkt 4)"
+    ]
+   },
+   "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
   }
  ],
  "verworfen": [

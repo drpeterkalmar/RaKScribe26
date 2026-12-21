@@ -32,6 +32,7 @@ from typing import Dict, List, Optional
 import befund_regeln as br
 import cas_vorlagen as cv
 import normalgeruest as ng
+import seitenregel
 
 try:                                   # Satz-Bibliothek (wortlaut-auto-uebernahme-n1); ältere Fassungen ohne → wie vorher
     import satz_bibliothek as sb
@@ -2040,6 +2041,11 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, [s.text for s in D if s.herkunft != "senf"]
                                                   + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
     um = getattr(lv, "umgeschrieben", None) or {}      # RH43: diktierter Satz → ohne Regionswort (so steht er im Befund)
+    # kaiscribe-seitenregel-n1 (Georg 21.12.2026): Seiten-Regel je Kürzel (Schalter seitenregel.modus, rg + kp „aus“ =
+    # unverändert); „diktat“ = nur die diktierte Seite zählt, „voll“ = harte Regel 1–4 (Prüfzeilen nur im Schreibraum)
+    intern_neu, _aend = seitenregel.titel_angleichen(
+        intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft != "senf"]
+        + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel)
 
     def herkunft(satz):
         n = _norm_satz(satz)
