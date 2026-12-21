@@ -14682,7 +14682,9 @@
     "nb-diktat-ohne-vorlage-bleibt"
    ],
    "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung RH149 DEXA 16.12. – „Beurteilung: …“ ohne Vorlage verschwand ganz (Diktat geht nie verloren); Soll von Hand geprüft",
-   "soll": "## Befund\nOsteopenie der LWS.\n\n## Ergebnis\nAltersentsprechende Knochendichte am Schenkelhals."
+   "soll": "## Befund\nOsteopenie der LWS.\n\n## Ergebnis\nAltersentsprechende Knochendichte am Schenkelhals.",
+   "browser": false,
+   "browser_grund": "Densitometrie allein hat kein Normalgerüst: die Übung öffnet den Fall ohne Nur-Befund-Ansicht (kein .nb-tippen); geprüft in der EXE-Kette (Soll 403/403) – Übungs-Ansicht für Einzel-DEXA = offener Punkt (Bericht 21.12.2026)"
   },
   {
    "id": "RFS-LWS-HOEHENMINDERUNG",
@@ -14799,7 +14801,9 @@
     "nb-diktat-ohne-vorlage-bleibt"
    ],
    "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung RH149 DEXA 16.12. – „Beurteilung: …“ ohne Vorlage verschwand ganz (Diktat geht nie verloren); Soll von Hand geprüft",
-   "soll": "## Befund\nOsteopenie der LWS.\n\n## Ergebnis\nAltersentsprechende Knochendichte am Schenkelhals."
+   "soll": "## Befund\nOsteopenie der LWS.\n\n## Ergebnis\nAltersentsprechende Knochendichte am Schenkelhals.",
+   "browser": false,
+   "browser_grund": "Densitometrie allein hat kein Normalgerüst: die Übung öffnet den Fall ohne Nur-Befund-Ansicht (kein .nb-tippen); geprüft in der EXE-Kette (Soll 403/403) – Übungs-Ansicht für Einzel-DEXA = offener Punkt (Bericht 21.12.2026)"
   },
   {
    "id": "RFS-LWS-HOEHENMINDERUNG-KP",

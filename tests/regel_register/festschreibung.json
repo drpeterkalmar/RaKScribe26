@@ -245,9 +245,16 @@
   "rh85-tendinose-roentgen",
   "rh9-ansage-teilregion",
   "rh9-einheit-mm",
+  "rh9-einheit-vermerk",
   "rh9-emphysem-beschreibung",
   "rh9-klammer-befehl",
+  "rh9-marke-rest",
+  "rh9-nummer-wurzel",
+  "rh9-senf-verschmelzen",
   "rh9-stt-nb-schreibweise",
+  "rh9-tep-lockerung",
+  "rh9-vergleichssatz",
+  "rh9-zusatz-bezug",
   "rho-eine-regel",
   "rho-osteopen",
   "rho-titel-nummer",
@@ -463,24 +470,24 @@
    "vermerk": ""
   },
   "NB-UNVERAENDERT": {
-   "fp": "2f162c555dcae199",
-   "vermerk": ""
+   "fp": "efac04a82dc813a2",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-TAGESLISTE-ORDI": {
-   "fp": "2741d854c0a0c579",
-   "vermerk": ""
+   "fp": "8400ea99a443c4ee",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-UNVERAENDERT-DIKTAT": {
-   "fp": "6fdf7171a9f4fb9a",
-   "vermerk": ""
+   "fp": "4f4062d05fb78f08",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-UNVERAENDERT-TEIL": {
-   "fp": "7dba23c69a5a3447",
-   "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1 (Georg „Normalsatzprüfung muss immer greifen“): Ganzbein „Gelenkspalten: Allseits regelrechte Weiten“ neben Gonarthrose raus | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+   "fp": "eb99a758dab6e21e",
+   "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1 (Georg „Normalsatzprüfung muss immer greifen“): Ganzbein „Gelenkspalten: Allseits regelrechte Weiten“ neben Gonarthrose raus | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss · Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-UNVERAENDERT-MESSWERTE": {
-   "fp": "2a78cb4b520bed39",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+   "fp": "e2888a8ce9ab08bb",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss · Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-UNVERAENDERT-NACHLADEN": {
    "fp": "ce0b302d35f28e32",
@@ -547,12 +554,12 @@
    "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   "NB-BIB-UNVERAENDERT": {
-   "fp": "c9a42a343f71f884",
-   "vermerk": ""
+   "fp": "2ef90f692b1745db",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-BIB-SATZ-FALSCH": {
-   "fp": "02d15949bfd509f9",
-   "vermerk": ""
+   "fp": "af02f1270afa8acd",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-BIB-SENF": {
    "fp": "9b1678e989a8c80a",
@@ -851,8 +858,8 @@
    "vermerk": ""
   },
   "NB-BIB-REST-1712": {
-   "fp": "d20a7e68279176f5",
-   "vermerk": ""
+   "fp": "d49f7a0ab0f723bd",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NS-1NERV": {
    "fp": "1f42b0eff9315d5c",
@@ -887,8 +894,8 @@
    "vermerk": ""
   },
   "NB-N3-KNIE-TEP": {
-   "fp": "00c61e5289e67d22",
-   "vermerk": ""
+   "fp": "b6e2e3e137886698",
+   "vermerk": "Georg 20.12.2026 10:02 (Nachtrag 15): Zusatzaussage („keine Lockerungszeichen“) hängt am Bezugssatz (Befund + Ergebnis), kein eigener Satz"
   },
   "NB-N3-HANDGELENK-ZUORDNEN": {
    "fp": "e79bcb2f5ca779e7",
@@ -1095,8 +1102,8 @@
    "vermerk": ""
   },
   "KP-KETTE-UNVERAENDERT": {
-   "fp": "1c05e485abc498a4",
-   "vermerk": ""
+   "fp": "634be28ad57f9d3c",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "KP-KETTE-DIAGNOSE": {
    "fp": "d9d050c3ad7df149",
@@ -1207,8 +1214,8 @@
    "vermerk": ""
   },
   "NB-N8-WEICHTEIL-ANSONSTEN-KP": {
-   "fp": "7742e61f9138e471",
-   "vermerk": ""
+   "fp": "41518f45092bacc2",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-N8-HAEMATOM-SONO-KP": {
    "fp": "4faa1ad1d9251808",
@@ -1423,8 +1430,8 @@
    "vermerk": ""
   },
   "RH78-NEBENBEFUND-EIGENER-PUNKT": {
-   "fp": "8d706d6dd90aa6e0",
-   "vermerk": ""
+   "fp": "6c100c94ce0b537a",
+   "vermerk": "Georg 20.12.2026 09:55 (Nachtrag 13.3): Fibroostosen am Trochanter brauchen eine Beschreibung im Befund – Laufsatz-Teilung rh9-nummer-wurzel (kp: Aufzählung Peter 19.12.2026)"
   },
   "RH72-PUNKT-NEUE-ZEILE": {
    "fp": "fab50f58031a9ad6",
@@ -1439,8 +1446,8 @@
    "vermerk": ""
   },
   "RH78-KP-UNVERAENDERT": {
-   "fp": "36d15f967e962d43",
-   "vermerk": "19.12.2026 kaiscribe-uebung-korrekturen-1912-n1 (Peter 19:53 „Bitte Kompaktmodus mitverbessern.“): kp – Ergebnis als Aufzählung wie rg (ergebnis_aufzaehlung [rg, kp]); Komma-Kette → je eigenständige Aussage ein Punkt"
+   "fp": "ec8505beb93b0be8",
+   "vermerk": "19.12.2026 kaiscribe-uebung-korrekturen-1912-n1 (Peter 19:53 „Bitte Kompaktmodus mitverbessern.“): kp – Ergebnis als Aufzählung wie rg (ergebnis_aufzaehlung [rg, kp]); Komma-Kette → je eigenständige Aussage ein Punkt · Georg 20.12.2026 09:55 (Nachtrag 13.3): Fibroostosen am Trochanter brauchen eine Beschreibung im Befund – Laufsatz-Teilung rh9-nummer-wurzel (kp: Aufzählung Peter 19.12.2026)"
   },
   "RH76-SEITE-ARTHROSE-ULNA": {
    "fp": "0b1d7cd189c5fca4",
@@ -1523,8 +1530,8 @@
    "vermerk": ""
   },
   "RH78-NEBENBEFUND-EIGENER-PUNKT-KP": {
-   "fp": "7be6085eff53e700",
-   "vermerk": ""
+   "fp": "eeb5834167b1a95e",
+   "vermerk": "Georg 20.12.2026 09:55 (Nachtrag 13.3): Fibroostosen am Trochanter brauchen eine Beschreibung im Befund – Laufsatz-Teilung rh9-nummer-wurzel (kp: Aufzählung Peter 19.12.2026)"
   },
   "RH76-SEITE-ARTHROSE-ULNA-KP": {
    "fp": "594c1079c186e09f",
@@ -1727,20 +1734,20 @@
    "vermerk": ""
   },
   "NSE-RH22-COX-ISG-BDS": {
-   "fp": "5622f6dd1c65a89a",
-   "vermerk": ""
+   "fp": "1824a98787700885",
+   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
   },
   "NSE-RH22-COX-ISG-BDS-KP": {
-   "fp": "d5e0adb7d70a238f",
-   "vermerk": ""
+   "fp": "d0c4685abeedd02a",
+   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
   },
   "NSE-RH22-COX-ISG-LINKS": {
-   "fp": "2415e7a5386f6f23",
-   "vermerk": ""
+   "fp": "2a40c02ac2d127f2",
+   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
   },
   "NSE-RH22-COX-ISG-LINKS-KP": {
-   "fp": "f89f1a52c1dc52d8",
-   "vermerk": ""
+   "fp": "8d8ac015725a5390",
+   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
   },
   "NSE-RH12-PNEUMOTHORAX": {
    "fp": "8363891cc0c79be5",
@@ -1854,6 +1861,10 @@
    "fp": "8f19416ca54a4b1f",
    "vermerk": ""
   },
+  "RH14-EINHEIT-VERMERK": {
+   "fp": "0128be7a736932eb",
+   "vermerk": ""
+  },
   "RFS-EINHEIT-NUR-CM": {
    "fp": "8a46eefbf56a359a",
    "vermerk": ""
@@ -1864,6 +1875,62 @@
   },
   "RFS-EINHEIT-X-MASS": {
    "fp": "ad2ab8a327cafe8b",
+   "vermerk": ""
+  },
+  "RH14-BEFUNDKONSTANZ-VERGLEICH": {
+   "fp": "2c534b267b55d234",
+   "vermerk": ""
+  },
+  "RH14-NUR-VERGLEICHSSATZ": {
+   "fp": "1e0ef25cd1cc6686",
+   "vermerk": ""
+  },
+  "RH14-BEFUND-KONSTANZ-STT": {
+   "fp": "df39191b289f9e23",
+   "vermerk": ""
+  },
+  "RH14-KEINE-WESENTLICHE-AENDERUNG": {
+   "fp": "934a4b3de9954c45",
+   "vermerk": ""
+  },
+  "RH14-IDEM": {
+   "fp": "62f9e5c1be885bbd",
+   "vermerk": ""
+  },
+  "RH16-SENF-NACHDIKTAT-VERSCHMELZEN": {
+   "fp": "5cf7b8bf268a919a",
+   "vermerk": ""
+  },
+  "RH17-MAMMASONO-PUNKTE-MM": {
+   "fp": "ac9a1f6233058866",
+   "vermerk": ""
+  },
+  "RH20-LAUFSATZ-NUMMERIERT": {
+   "fp": "06cace355c8624cb",
+   "vermerk": ""
+  },
+  "RH22-COX-KL-JE-SEITE-SENF": {
+   "fp": "eb3fcdf05dc00b74",
+   "vermerk": ""
+  },
+  "RH23-TEP-LOCKERUNG-PNEU": {
+   "fp": "47d5668b35a93e97",
+   "vermerk": ""
+  },
+  "RH25-FRAKTUR-PSEUDARTHROSE": {
+   "fp": "96f14fdae4a70c2e",
+   "vermerk": ""
+  },
+  "RH25-FRAKTUR-DISLOKATION": {
+   "fp": "e834350647ef858f",
+   "vermerk": ""
+  },
+  "RH23-SEITE-AUS-DIKTAT": {
+   "fp": "7db333f7dcd8d5cc",
+   "vermerk": ""
+  },
+  "RH23-SEITE-FEHLT": {
+   "fp": "846d42d58024a76b",
    "vermerk": ""
   }
  },

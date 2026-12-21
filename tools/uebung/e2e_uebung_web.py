@@ -220,7 +220,12 @@ def nb_soll_fall(pg, fa):
     """kaiscribe-grundgeruest-bau-a: Ereignisse wie diktiert in die Nur-Befund-Zeile tippen (Markierung im Befund +
     Satz), dann Befundfeld/Notizen/Ziel/EOL lesen. „Fertig“ (EOL) als letztes Ereignis: Befundfeld davor lesen, danach
     muss die Abgabe erfolgt sein."""
-    pg.wait_for_selector(".nb-tippen", timeout=15000)
+    try:
+        pg.wait_for_selector(".nb-tippen", timeout=15000)
+    except Exception:  # noqa: BLE001
+        pg.screenshot(path=str(SHOTS / f"nb_fehler_{fa['id']}.png"), full_page=True)
+        print("NB-Fehler", fa["id"], pg.evaluate("() => document.body.innerText.slice(0, 1500)"))
+        raise
     _nb_warten(pg)
     evs = list(fa.get("ereignisse") or [])
     eol = bool(evs) and evs[-1].get("art", "diktat") == "diktat" and re.fullmatch(r"\s*fertig[.!]?\s*", evs[-1]["text"], re.I)
@@ -294,7 +299,7 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
     aus = []
     pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
     pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
-    alle = [fa for fa in S.faelle_lesen() if fa.get("browser") is not False and not (nur and fa["id"] != nur)]
+    alle = [fa for fa in S.faelle_lesen() if fa.get("browser") is not False and not (nur and fa["id"] not in nur.split(","))]
     nbf = [fa for fa in alle if fa.get("art") == "nurbefund"]
     for fa in nbf if nb_seite else []:
         alle.remove(fa)
@@ -332,7 +337,13 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
             pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
             pg.wait_for_selector(".uebung-karte", timeout=15000)
             time.sleep(0.8)
-            text, fett, x = nb_soll_fall(pg, fa)
+            try:
+                text, fett, x = nb_soll_fall(pg, fa)
+            except Exception as e:  # noqa: BLE001 – ein Fall ohne Nur-Befund-Ansicht darf die übrigen nicht abbrechen (21.12.2026)
+                text, fett, x = "", 0, {"grund": f"Nur-Befund-Ansicht nicht lesbar: {type(e).__name__}"}
+                nb_seite()
+                pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
+                pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
             gruende = []
             if S.norm(text) != S.norm(fa["soll"]):
                 gruende.append("Befundfeld ≠ Soll")

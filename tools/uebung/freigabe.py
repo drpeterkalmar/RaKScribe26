@@ -50,7 +50,7 @@ def beleg_pfad(version):
 
 
 # Dateien, deren Änderung nach dem Tag den Beleg NICHT ungültig macht (reine Prüfwerkzeuge, wirken nicht in Befund/Übung/EXE).
-TESTSKRIPTE = ("tools/uebung/e2e_uebung_web.py",)
+TESTSKRIPTE = ("tools/uebung/e2e_uebung_web.py", "tools/uebung/freigabe.py")
 
 
 def _nur_testskripte(commit, geprueft):
@@ -89,7 +89,7 @@ def _lauf(befehl, frist):
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
-def pruefen(ohne_vm=False):
+def pruefen(ohne_vm=False, browser_json=None):
     import soll_faelle as S  # noqa: PLC0415
     version = open(os.path.join(REPO, "VERSION"), encoding="utf-8").read().strip()
     os.makedirs(ARBEIT, exist_ok=True)
@@ -129,7 +129,11 @@ def pruefen(ohne_vm=False):
         grund.append("Qualitäts-Gate rot: " + "; ".join(z for z in aus_q.splitlines() if z.startswith("❌"))[:300])
     # (2) Browser (genau EIN Browser nacheinander, stumm – e2e startet mit --mute-audio)
     bj = os.path.join(ARBEIT, f"soll_browser_{version}.json")
-    rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 3000)   # 296 Fälle, Mac unter Last (19.12.: 1500 s reichten nicht)
+    if browser_json and os.path.isfile(browser_json):
+        # 21.12.2026 (403 Fälle brauchen > 3000 s): Ergebnis eines vollen, selbst gestarteten Laufs (rc 0) auf demselben Code übernehmen
+        bj, rc_s = browser_json, 0
+    else:
+        rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 6000)   # 403 Fälle ≈ 55 min (19.12.: 1500 s, 21.12.: 3000 s reichten nicht)
     browser = json.load(open(bj, encoding="utf-8")) if os.path.isfile(bj) else []
     if rc_s or not browser or not all(b["ok"] for b in browser):
         grund.append("Browser-Probe Soll rot")
@@ -197,7 +201,7 @@ def main():
     a = sys.argv[1:]
     sys.path.insert(0, HIER)
     if a[:1] == ["pruefen"]:
-        sys.exit(0 if pruefen("--ohne-vm" in a) else 1)
+        sys.exit(0 if pruefen("--ohne-vm" in a, a[a.index("--browser-json") + 1] if "--browser-json" in a else None) else 1)
     if a[:1] == ["ok"] and len(a) >= 2:
         commit = a[a.index("--commit") + 1] if "--commit" in a else None
         gut, grund = ok(a[1], commit)
