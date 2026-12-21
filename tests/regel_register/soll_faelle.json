@@ -16347,6 +16347,8 @@
    ],
    "art": "kompakt",
    "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "wie die anderen kp-Fälle (Browser-Probe meldet sich als rg an; kp = geruest.json[kp] = kompakt.vorschlag, Diktat zählt dort nicht) – geprüft in der EXE-Kette",
    "leistungen": [
     {
      "kurz": "knier",

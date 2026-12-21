@@ -262,6 +262,12 @@
   "satz-bibliothek-rest-1712",
   "satz-bibliothek-satz-falsch",
   "schulter-humeruskopf",
+  "seitenregel-p1-diktat-gewinnt",
+  "seitenregel-p2-leistung-eindeutig",
+  "seitenregel-p3-beidseits",
+  "seitenregel-p4-erlaubt",
+  "seitenregel-schalter",
+  "seitenregel-zwischenloesung",
   "senf-ohne-wort",
   "stellung-zuerst",
   "stt-risiko-schreibraum",
@@ -269,6 +275,7 @@
   "uebung-paritaet-gate",
   "uebung-ueberschriften-fett",
   "unklar-eponym",
+  "ursula-1812-rh23-hueft-tep",
   "ursula-ergebnis-kein-titel",
   "ursula-im-uebrigen-folge",
   "ursula-prozent",
@@ -1931,6 +1938,78 @@
   },
   "RH23-SEITE-FEHLT": {
    "fp": "846d42d58024a76b",
+   "vermerk": ""
+  },
+  "SEITE-AUS-RG-WIE-HEUTE": {
+   "fp": "4dcc5285756a418f",
+   "vermerk": ""
+  },
+  "SEITE-AUS-KP-WIE-HEUTE": {
+   "fp": "2c01f6a1350b3a96",
+   "vermerk": ""
+  },
+  "SEITE-DIKTAT-OHNE-SEITE": {
+   "fp": "ad9277a168b0af8d",
+   "vermerk": ""
+  },
+  "SEITE-DIKTAT-NENNT-SEITE": {
+   "fp": "e8cde802d1ab1d0a",
+   "vermerk": ""
+  },
+  "SEITE-P1-DIKTAT-GEWINNT": {
+   "fp": "24d270e2a2a32626",
+   "vermerk": ""
+  },
+  "SEITE-P2-EINDEUTIG": {
+   "fp": "360ec8c22a2b27c2",
+   "vermerk": ""
+  },
+  "SEITE-P2-SEITENLOS": {
+   "fp": "ddd310cd3b851092",
+   "vermerk": ""
+  },
+  "SEITE-P2-ZWEI-LEISTUNGEN": {
+   "fp": "20a7b5dbb091e565",
+   "vermerk": ""
+  },
+  "SEITE-P3-BDS-LEISTUNG-DIKTAT-EINSEITIG": {
+   "fp": "4bf288152022ff06",
+   "vermerk": ""
+  },
+  "SEITE-P3-EINSEITIG-LEISTUNG-DIKTAT-BDS": {
+   "fp": "31709659cf1b25ae",
+   "vermerk": ""
+  },
+  "SEITE-P4-BDS-PATHO-EINE-SEITE": {
+   "fp": "de9335d342306324",
+   "vermerk": ""
+  },
+  "SEITE-P4-ANDERE-MODALITAET": {
+   "fp": "83c5fd2122003019",
+   "vermerk": ""
+  },
+  "SEITE-P4-BECKEN-HUEFTE": {
+   "fp": "abd6e92383730e22",
+   "vermerk": ""
+  },
+  "SEITE-P4-GANZBEIN-KNIE": {
+   "fp": "5308f81e9275e111",
+   "vermerk": ""
+  },
+  "1812-023-THORAX-HUEFT-TEP": {
+   "fp": "0d60b2f4f94da744",
+   "vermerk": ""
+  },
+  "1812-023-HUEFT-TEP-DIKTAT-NIE-WEG": {
+   "fp": "f8c82ef7c0ec6d3a",
+   "vermerk": ""
+  },
+  "1812-023-HUEFT-TEP-KP": {
+   "fp": "f2bbb46843b2dc10",
+   "vermerk": ""
+  },
+  "1812-030-HWS-FUNKTION-OHNE-DIKTAT": {
+   "fp": "189a0b38e9f16103",
    "vermerk": ""
   }
  },
