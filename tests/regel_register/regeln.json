@@ -4829,6 +4829,49 @@
      "def grad_wie_diktiert(alt, neu):"
     ]
    }
+  },
+  {
+   "id": "diagnose-name-woertlich",
+   "titel": "Diktierter Diagnose-/Fachbegriff bleibt wörtlich: Retropatellararthrose wird nicht Femoropatellararthrose, Discopathiezeichen behält die diktierte Schreibweise (nur echte Verhörer werden korrigiert); „patellofemorale Arthrose“ → Femoropatellararthrose bleibt (Georg 18.11.2026)",
+   "quelle": "Peter 21.12.2026 21:42 („Ok stell um“, Umstellung Sonnet 5.6) – Messung 5.5 gegen 5.6, kaiscribe-sonnet56-n1",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "nur_rg": "Regel für den klassischen Weg mit Modell (radiology_prompt.txt, derselbe Prompt für kp und rg); die Soll-Fälle laufen ohne Modell über den Nur-Befund-Weg und können sie nicht prüfen – Messung mit Testdiktaten im Bericht BERICHT-KAISCRIBE-SONNET56-N1.md",
+   "pruefwort": {
+    "radiology_prompt.txt": [
+     "\"Retropatellararthrose\" bleibt \"Retropatellararthrose\", nicht \"Femoropatellararthrose\"",
+     "\"Discopathiezeichen\" bleibt \"Discopathiezeichen\"",
+     "diktiert \"mäßige patellofemorale Arthrose\" → \"Mäßiggradige Femoropatellararthrose links"
+    ]
+   }
+  },
+  {
+   "id": "fraktur-normalsatz-bleibt",
+   "titel": "Fraktur: nur Sätze über den gebrochenen Knochen fallen weg, Normalsätze nicht betroffener Strukturen bleiben (AC-Gelenk bei Schulterfraktur); Kortikalis-Satz neben Fraktur nie ohne „Im Übrigen“",
+   "quelle": "Peter 21.12.2026 21:42 („Ok stell um“, Umstellung Sonnet 5.6) – Messung 5.5 gegen 5.6, kaiscribe-sonnet56-n1",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "nur_rg": "Regel für den klassischen Weg mit Modell (radiology_prompt.txt, derselbe Prompt für kp und rg); die Soll-Fälle laufen ohne Modell über den Nur-Befund-Weg und können sie nicht prüfen – Messung mit Testdiktaten im Bericht BERICHT-KAISCRIBE-SONNET56-N1.md",
+   "pruefwort": {
+    "radiology_prompt.txt": [
+     "Normalsätze über nicht betroffene Strukturen bleiben ALLE stehen",
+     "steht neben einer Fraktur NIE ohne vorangestelltes"
+    ]
+   }
+  },
+  {
+   "id": "konvexitaet-skoliose-versatz",
+   "titel": "Wirbelsäule: „flachbogige Konvexität“ und „Skoliose“ getrennt diktiert = zwei Ergebnispunkte; nach diktiertem Wirbelversatz heißt der Normalsatz „Die übrigen LWK/HWK sind …“",
+   "quelle": "Peter 21.12.2026 21:42 („Ok stell um“, Umstellung Sonnet 5.6) – Messung 5.5 gegen 5.6, kaiscribe-sonnet56-n1",
+   "datum": "2026-12-21",
+   "status": "ergänzt",
+   "nur_rg": "Regel für den klassischen Weg mit Modell (radiology_prompt.txt, derselbe Prompt für kp und rg); die Soll-Fälle laufen ohne Modell über den Nur-Befund-Weg und können sie nicht prüfen – Messung mit Testdiktaten im Bericht BERICHT-KAISCRIBE-SONNET56-N1.md",
+   "pruefwort": {
+    "radiology_prompt.txt": [
+     "nie verschmolzen zu \"Flachbogige Skoliose\"",
+     "\"Die übrigen LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht.\""
+    ]
+   }
   }
  ],
  "verworfen": [
