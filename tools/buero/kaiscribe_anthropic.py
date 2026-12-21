@@ -35,7 +35,8 @@ X = "X:\\RaKScribe"
 SCHLUESSEL = os.path.join(X, "rakscribe-praxis-key.json")
 CONFIG = os.path.join(X, "config.ini")
 ALT = os.path.join(X, "_alt")
-WERTE = {"anthropic": [("LLM_ANBIETER", "anthropic"), ("ANTHROPIC_MODELL", "claude-sonnet-5-5"), ("ANTHROPIC_FRIST", "20")],
+# Modell leer = Standard der eingebauten EXE-Version (nie eine alte EXE mit dem neuen Modell, kaiscribe-sonnet56-n1)
+WERTE = {"anthropic": [("LLM_ANBIETER", "anthropic"), ("ANTHROPIC_MODELL", ""), ("ANTHROPIC_FRIST", "45")],
          "gemini": [("LLM_ANBIETER", "gemini")]}
 TESTSATZ = "Kniegelenk links. Mäßige Gonarthrose medial. Kleiner Gelenkerguss."
 
@@ -109,7 +110,7 @@ def schluessel_einsetzen(datei, key, alt_ordner):
 
 def anthropic_pruefen(key, urlopen=None):
     """Mini-Aufruf (max. 5 Token, fester Text ohne Patientendaten) → HTTP-Status als Text."""
-    body = {"model": "claude-sonnet-5-5", "max_tokens": 5, "messages": [{"role": "user", "content": "Antworte nur: OK"}]}
+    body = {"model": "claude-sonnet-5-6", "max_tokens": 5, "messages": [{"role": "user", "content": "Antworte nur: OK"}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(), method="POST",
                                  headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                                           "content-type": "application/json"})

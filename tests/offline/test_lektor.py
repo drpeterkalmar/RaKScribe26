@@ -77,8 +77,8 @@ check("Schalter: wird alle 30 s neu gelesen (Notaus ohne Neustart)", an1 and an2
 
 # ── Aufruf: Body, Maske, kein zweiter Versuch ──
 b = L.body("<befund>x</befund>")
-check("Body: Opus 5.5, effort medium, Systemprompt 1 h im Cache, kein temperature/thinking",
-      b["model"] == "claude-opus-5-5" and b["output_config"] == {"effort": "medium"}
+check("Body: Opus 5.6, effort medium, Systemprompt 1 h im Cache, kein temperature/thinking",
+      b["model"] == "claude-opus-5-6" and b["output_config"] == {"effort": "medium"}
       and b["system"][0]["cache_control"] == {"type": "ephemeral", "ttl": "1h"} and "temperature" not in b
       and "thinking" not in b and b["system"][0]["text"] == L.SYSTEM)
 check("Prompt lektor-2 (n2: lektor-3 macht Opus zu leise)", L.PROMPT_VERSION == "lektor-2"

@@ -1,4 +1,4 @@
-"""KI-Aufrufe der Wortlaut-Auswertung: Claude (Konto A, ~/.hermes/scripts/claude_llm.py), Sonnet 5.5 medium; Opus 5.5
+"""KI-Aufrufe der Wortlaut-Auswertung: Claude (Konto A, ~/.hermes/scripts/claude_llm.py), Sonnet 5.6 medium; Opus 5.6
 nur für schwierige Gruppen. Vor jedem Aufruf Sperre gegen Reste von Patientendaten (Ziffernfolgen ≥ 5, Datumsmuster,
 Titel/Anrede ohne Maske). Kosten = Anthropic-Listenpreis (wie source_code/llm_anbieter.PREISE)."""
 from __future__ import annotations
@@ -12,8 +12,10 @@ import time
 
 _LOCK = threading.Lock()
 
-PREISE = {"claude-sonnet-5-5": (2.00, 10.00), "claude-opus-5-5": (4.00, 20.00)}
-SONNET, OPUS = "claude-sonnet-5-5", "claude-opus-5-5"
+# 5.6-Preise = ANNAHME wie 5.5 (21.12.2026)
+PREISE = {"claude-sonnet-5-5": (2.00, 10.00), "claude-opus-5-5": (4.00, 20.00),
+          "claude-sonnet-5-6": (2.00, 10.00), "claude-opus-5-6": (4.00, 20.00)}
+SONNET, OPUS = "claude-sonnet-5-6", "claude-opus-5-6"   # = llm_anbieter (test_modelle_gleich.py)
 KOSTEN_DATEI = os.environ.get("WL_KOSTEN", os.path.expanduser("~/cj/work/wortlaut-jahresauswertung-n1/daten/kosten.json"))
 
 _SPERRE = [re.compile(r"\d{5,}"), re.compile(r"\b\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)?\d{2}\b"),

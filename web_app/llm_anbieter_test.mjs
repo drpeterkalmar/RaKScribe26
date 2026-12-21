@@ -26,7 +26,7 @@ globalThis.fetch = async (url, opt) => {
 console.warn = () => {};
 console.log = ((log) => (...a) => { if (String(a[0]).startsWith('PASS') || String(a[0]).startsWith('FAIL') || /PASS \(/.test(a[0])) log(...a); })(console.log);
 const ctx = (ki) => ({ apiKey: 'AQ.test', prompt: PROMPT, status: () => {}, ki });
-const KI = { anbieter: 'anthropic', korrektur: 'anthropic', modell: 'claude-sonnet-5-5', anthropicKey: 'sk-test', fristMs: 5000, pauseMs: 0 };
+const KI = { anbieter: 'anthropic', korrektur: 'anthropic', modell: 'claude-sonnet-5-6', anthropicKey: 'sk-test', fristMs: 5000, pauseMs: 0 };
 // ohne-gemini-n1: KI_AN = 'ki_rueckfall' = 'an' (alter Weg/Rückweg, ein Versuch, dann Gemini)
 const KI_AN = { ...KI, rueckfall: true };
 
@@ -40,8 +40,8 @@ const a0 = aufrufe[0];
 check(aufrufe.length === 1 && a0.url.includes('anthropic') && t.includes('12.03.2025') && !t.includes('⟦'), 'anthropic: ein Aufruf, Datum zurückgesetzt', t);
 check(!JSON.stringify(a0.body).includes('12.03.2025'), 'Ausgang ohne Datum');
 check(a0.body.messages[0].content[0].cache_control?.type === 'ephemeral' && a0.body.messages[0].content[0].cache_control?.ttl === '1h' && a0.body.messages[0].content[0].text.endsWith('<normalbefund_template>\n')
-  && a0.body.thinking.type === 'between_tools' && !('temperature' in a0.body) && a0.body.system[0].text.startsWith('Du bist ein präziser'),
-  'Body: Cache-Breakpoint, Nachdenken aus, System', a0.body);
+  && a0.body.thinking.type === 'adaptive' && a0.body.output_config?.effort === 'low' && a0.body.max_tokens === 8000 && !('temperature' in a0.body) && a0.body.system[0].text.startsWith('Du bist ein präziser'),
+  'Body: Cache-Breakpoint, Denken low, System', a0.body);
 check(a0.headers['anthropic-dangerous-direct-browser-access'] === 'true' && a0.headers['x-api-key'] === 'sk-test', 'Header Browser-Zugriff + Schlüssel');
 
 aufrufe = []; anthAntwort = () => anth(BEFUND(''));
@@ -126,14 +126,14 @@ const sd = kiAnbieterAusSpeicher({ getItem: (k) => (k === 'anthropic_api_key' ? 
 check(sd?.rueckfall === false && sd?.fristMs === 45_000 && ANTHROPIC_FRIST_MS === 45_000
   && kiAnbieterAusSpeicher({ getItem: (k) => ({ anthropic_api_key: 'sk', ki_rueckfall: 'an' })[k] ?? null })?.rueckfall === true,
   'ohne-gemini-n1: Standard Rückfall aus, Frist 45 s; ki_rueckfall = an schaltet den alten Weg ein', sd);
-check(sd?.anbieter === 'anthropic' && sd?.korrektur === 'anthropic' && sd?.modell === 'claude-sonnet-5-5',
-  'sonnet-n2: Standard = anthropic/Sonnet 5.5, sobald der Schlüssel geladen ist', sd);
+check(sd?.anbieter === 'anthropic' && sd?.korrektur === 'anthropic' && sd?.modell === 'claude-sonnet-5-6',
+  'sonnet-n2: Standard = anthropic/Sonnet 5.6, sobald der Schlüssel geladen ist', sd);
 check(kiAnbieterAusSpeicher({ getItem: (k) => ({ anthropic_api_key: 'sk', llm_anbieter: 'gemini' })[k] ?? null }) === undefined,
   'llm_anbieter = gemini schaltet von Hand zurück');
 const sp = (o) => ({ getItem: (k) => o[k] ?? null });
 check(kiAnbieterAusSpeicher(sp({ llm_anbieter: 'anthropic' }))?.anthropicKey === '', 'anthropic ohne Schlüssel → Anbieter ohne Schlüssel');
 const k = kiAnbieterAusSpeicher(sp({ llm_anbieter: 'anthropic', anthropic_api_key: 'sk' }));
-check(k?.anbieter === 'anthropic' && k?.korrektur === 'anthropic' && k?.modell === 'claude-sonnet-5-5', 'anthropic + Schlüssel → Sonnet 5.5', k);
+check(k?.anbieter === 'anthropic' && k?.korrektur === 'anthropic' && k?.modell === 'claude-sonnet-5-6', 'anthropic + Schlüssel → Sonnet 5.6', k);
 const h = kiAnbieterAusSpeicher(sp({ llm_anbieter: 'gemini', llm_anbieter_korrektur: 'anthropic', anthropic_api_key: 'sk' }));
 check(h?.anbieter === 'gemini' && h?.korrektur === 'anthropic', 'Hybrid: nur Call 0 anthropic', h);
 check(maskieren('x\n<normalbefund_template>\nT\n</normalbefund_template>\n<diktat>\nDr. Huber 12.3.2025\n</diktat>').pflicht.length === 1, 'maskieren: Pflicht = nur das Datum aus <diktat> (Name darf fehlen)');

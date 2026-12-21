@@ -131,15 +131,18 @@ gesendet = json.dumps(b, ensure_ascii=False)
 check("anthropic: Antwort zurückgesetzt (Datum + RH-Nummer wieder da)", "12.3.2025" in t and "4711" in t and "⟦" not in t, t)
 check("anthropic: kein Gemini-Aufruf", not gem_aufrufe)
 check("anthropic: Logzeile Anbieter=anthropic (ohne Inhalt), zuletzt = anthropic/Sonnet",
-      any("Anbieter=anthropic claude-sonnet-5-5 maskiert" in z for z in logs) and not any("12.3" in z for z in logs),
+      any("Anbieter=anthropic claude-sonnet-5-6 maskiert" in z for z in logs) and not any("12.3" in z for z in logs),
       logs[-2:])
 check("Ausgang ohne Datum/Nummer/Name", "12.3.2025" not in gesendet and "4711" not in gesendet)
 check("Body: fester Anfang mit 1-h-cache_control, Rest ohne",
       b["messages"][0]["content"][0].get("cache_control") == {"type": "ephemeral", "ttl": "1h"}
       and b["messages"][0]["content"][0]["text"] == fest and "cache_control" not in b["messages"][0]["content"][1])
-check("Body: Nachdenken aus, kein temperature, System = SYS_MSG, Standard Sonnet 5.5",
-      b["thinking"] == {"type": "between_tools"} and "temperature" not in b and b["system"][0]["text"] == gemini.SYS_MSG
-      and b["model"] == "claude-sonnet-5-5")
+check("Body: Denken low (5.6), kein temperature, System = SYS_MSG, Standard Sonnet 5.6",
+      b["thinking"] == {"type": "adaptive"} and b["output_config"] == {"effort": "low"} and b["max_tokens"] == 8000 and "temperature" not in b and b["system"][0]["text"] == gemini.SYS_MSG
+      and b["model"] == "claude-sonnet-5-6")
+b55 = la.anthropic_body("fest", "rest", gemini.SYS_MSG, "claude-sonnet-5-5")
+check("Body Rückweg Sonnet 5.5: Nachdenken aus wie bis 3.35.75", b55["thinking"] == {"type": "between_tools"}
+      and "output_config" not in b55 and b55["max_tokens"] == 4000, b55)
 check("Beobachter: Kosten aus usage inkl. Cache-Lesen (Sonnet)", infos[-1]["anbieter"] == "anthropic"
       and abs(infos[-1]["usd"] - (900 * 2.00 + 11000 * 0.20 + 300 * 10.00) / 1e6) < 1e-12, infos[-1])
 check("Kosten: 1-h-Cache-Schreiben = 2 × Input, 5 min = 1,25 ×",
@@ -245,7 +248,7 @@ t2 = w2(gp, gemini.SYS_MSG, pruefen=gemini.report_complete, strip=gemini.strip_f
 check("KI_RUECKFALL = aus: Frist → zweiter Versuch nach Pause liefert den Claude-Befund (zweitversuch gezählt)",
       "12.3.2025" in t2 and len(s2.bodies) == 2 and pausen == [la.ZWEITVERSUCH_PAUSE_S] and w2.zaehler["zweitversuch"] == 1
       and infos[-1].get("zweitversuch") is True and any("zweiter Versuch" in z for z in logs)
-      and w2.zuletzt == "anthropic/claude-sonnet-5-5", (logs, infos[-1:]))
+      and w2.zuletzt == "anthropic/claude-sonnet-5-6", (logs, infos[-1:]))
 
 # Maske unsicher → zweiter (frischer) Versuch, dann ohne KI — Anthropic sieht den Text nie, Gemini auch nicht
 logs.clear(); pausen.clear()
@@ -364,9 +367,9 @@ def cfg(text):
 
 
 c = cfg("[SETTINGS]\nLLM_PROVIDER = gemini\n")
-check("config: Standard anthropic, Sonnet 5.5, Frist 45 s, KI_RUECKFALL aus (ohne-gemini-n1)", (c.llm_anbieter,
+check("config: Standard anthropic, Sonnet 5.6, Frist 45 s, KI_RUECKFALL aus (ohne-gemini-n1)", (c.llm_anbieter,
       c.llm_anbieter_korrektur, c.anthropic_modell, c.anthropic_frist, c.ki_rueckfall)
-      == ("anthropic", "", "claude-sonnet-5-5", 45, False))
+      == ("anthropic", "", "claude-sonnet-5-6", 45, False))
 c = cfg("[SETTINGS]\nANTHROPIC_FRIST = 20\n")
 check("config: alte Standardzeile ANTHROPIC_FRIST = 20 der Ordi-PCs → 45 s", c.anthropic_frist == 45, c.anthropic_frist)
 c = cfg("[SETTINGS]\nKI_RUECKFALL = an\nANTHROPIC_FRIST = 30\n")
@@ -382,13 +385,13 @@ check("config: anthropic + Korrektur gemini + Modell + Frist", (c.llm_anbieter, 
 c = cfg("[SETTINGS]\nLLM_ANBIETER = chatgpt\n")
 check("config: unbekannter Anbieter → gemini + Warnung", c.llm_anbieter == "gemini" and c.warnungen)
 ini = (ROOT / "config.ini").read_text(encoding="utf-8")
-check("mitgelieferte config.ini: LLM_ANBIETER = anthropic, Sonnet", re.search(r"^LLM_ANBIETER = anthropic$", ini, re.M)
-      is not None and re.search(r"^ANTHROPIC_MODELL = claude-sonnet-5-5$", ini, re.M) is not None)
+check("mitgelieferte config.ini: LLM_ANBIETER = anthropic, Modell nicht festgeschrieben", re.search(r"^LLM_ANBIETER = anthropic$", ini, re.M)
+      is not None and re.search(r"^ANTHROPIC_MODELL", ini, re.M) is None)
 check("Standard-config.ini (neu angelegt): LLM_ANBIETER = anthropic", "LLM_ANBIETER = anthropic\n" in config.STANDARD_INHALT
-      and "ANTHROPIC_MODELL = claude-sonnet-5-5" in config.STANDARD_INHALT)
+      and "\nANTHROPIC_MODELL" not in config.STANDARD_INHALT)
 c = cfg(config.STANDARD_INHALT)
 check("Standard-config.ini liest sich als anthropic/Sonnet, Rückfall aus, 45 s", (c.llm_anbieter, c.anthropic_modell,
-      c.ki_rueckfall, c.anthropic_frist) == ("anthropic", "claude-sonnet-5-5", False, 45))
+      c.ki_rueckfall, c.anthropic_frist) == ("anthropic", "claude-sonnet-5-6", False, 45))
 check("mitgelieferte config.ini: KI_RUECKFALL = aus, ANTHROPIC_FRIST = 45", re.search(r"^KI_RUECKFALL = aus$", ini, re.M)
       is not None and re.search(r"^ANTHROPIC_FRIST = 45$", ini, re.M) is not None)
 (d / keys.PRAXIS_KEY_NAME).write_text(json.dumps({"vertex_api_key": "AQ.x", "anthropic_api_key": " sk-ant-test "}))

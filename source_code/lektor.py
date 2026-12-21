@@ -6,7 +6,7 @@ Aufruf im echten Betrieb belegt sind und Konto A (200 $/Monat API) beides trägt
 Was er tut (Messläufe ris-mods BERICHT_kaiscribe-lektor-messlauf-n1/-n2; gewählt Opus 5.5 medium, Prompt lektor-2,
 Arzt-Filter im Code statt im Prompt, nur Nicht-Normal-/Nicht-Bausteinbefunde):
   1. Sobald der Befund rechts steht (nach „Hermi formt“ = KaiScribe-Befund-KI, vor EOL/CAS), läuft im Hintergrund EIN
-     Aufruf an Claude Opus 5.5 (Anthropic, KaiScribe-Schlüssel = Konto A), maskiert wie der KaiScribe-Weg
+     Aufruf an Claude Opus 5.6 (Anthropic, KaiScribe-Schlüssel = Konto A), maskiert wie der KaiScribe-Weg
      (ki_maske: Namen/Daten/Nummern → ⟦…⟧, Restprüfung). Der Arzt wartet nie.
   2. Die Antwort liefert Korrekturen (alt → neu) und Prüfzeilen. Korrekturen übernimmt NUR der Wächter
      (lektor_waechter.py = Kopie von ris-mods kaiscribe_lektor/waechter.py): keine Seite/Zahl/Verneinung/Normal-Aussage/
@@ -38,9 +38,10 @@ import time
 
 import ki_maske
 import lektor_waechter as W
+from llm_anbieter import LEKTOR_MODELL, PREISE
 
-MODELL = "claude-opus-5-5"
-DENKEN = "medium"            # output_config.effort (Opus 5.5 kennt kein „Denken aus“)
+MODELL = LEKTOR_MODELL       # llm_anbieter.py (eine Stelle); Rückweg: "modell" in der Schalter-Datei
+DENKEN = "medium"            # output_config.effort (Opus 5.x kennt kein „Denken aus“)
 MAX_TOKENS = 8000
 FRIST_S = 90                 # läuft im Hintergrund; EOL vorher → Ergebnis verworfen
 PROMPT_VERSION = "lektor-2"
@@ -134,6 +135,9 @@ class Schalter:
     def deckel_usd(self):
         return deckel_aus(self.stand())
 
+    def modell(self):
+        return modell_aus(self.stand())
+
 
 def befunder_an(d, kuerzel):
     """{"befunder": {"kp": true}} oder {"befunder": ["kp"]} → True nur für ERLAUBT-Kürzel mit ausdrücklichem an."""
@@ -147,6 +151,13 @@ def befunder_an(d, kuerzel):
     if isinstance(b, list):
         return k in [str(x).strip().lower() for x in b]
     return False
+
+
+def modell_aus(d):
+    """kaiscribe-sonnet56-n1: Rückweg ohne neue EXE – {"modell": "claude-opus-5-5"} in der Schalter-Datei; nur bekannte
+    Opus-Modelle, sonst Standard."""
+    m = str((d or {}).get("modell") or "").strip()
+    return m if m in PREISE and "opus" in m else MODELL
 
 
 def deckel_aus(d):
@@ -217,9 +228,9 @@ def nachricht(befund, diktat):
     return f"<befund>\n{befund.strip()}\n</befund>\n\n<diktat>\n{d}\n</diktat>"
 
 
-def body(text):
-    """Messages-Body: Systemprompt (ohne Patientendaten) 1 h im Cache, Opus 5.5 mit effort medium, kein temperature."""
-    return {"model": MODELL, "max_tokens": MAX_TOKENS,
+def body(text, modell=MODELL):
+    """Messages-Body: Systemprompt (ohne Patientendaten) 1 h im Cache, Opus mit effort medium, kein temperature."""
+    return {"model": modell, "max_tokens": MAX_TOKENS,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": dict(CACHE)}],
             "output_config": {"effort": DENKEN},
             "messages": [{"role": "user", "content": text}]}
@@ -273,7 +284,7 @@ def kategorie(e):
     return f"Ausfall ({type(e).__name__})"
 
 
-def aufrufen(befund, diktat, sender, namen=(), frist=FRIST_S, kosten_fn=None):
+def aufrufen(befund, diktat, sender, namen=(), frist=FRIST_S, kosten_fn=None, modell=MODELL):
     """EIN maskierter Lektor-Aufruf → (antwort_dict mit zurückgesetzten Texten, info). Wirft Ausfall.
     sender(body, frist) = llm_anbieter.anthropic_sender (KaiScribe-Schlüssel, Konto A)."""
     try:
@@ -284,12 +295,12 @@ def aufrufen(befund, diktat, sender, namen=(), frist=FRIST_S, kosten_fn=None):
         raise Ausfall("Maske unsicher") from None
     t0 = time.time()
     try:
-        data = sender(body(text), frist)
+        data = sender(body(text, modell), frist)
     except Exception as e:      # noqa: BLE001 — jeder Fehler = Ausfall, kein zweiter Versuch
         raise Ausfall(kategorie(e)) from None
     dauer = time.time() - t0
     usage = (data or {}).get("usage") or {}
-    kosten = {"usage": usage, "usd": kosten_fn(MODELL, usage) if kosten_fn else 0.0, "s": round(dauer, 2)}
+    kosten = {"usage": usage, "usd": kosten_fn(modell, usage) if kosten_fn else 0.0, "s": round(dauer, 2)}
     if (data or {}).get("type") == "error" or "error" in (data or {}):
         raise Ausfall("Fehlerantwort", kosten)
     if data.get("stop_reason") not in ("end_turn", "stop_sequence"):
@@ -467,8 +478,8 @@ class Lauf:
     UI-Thread (fertig_fn). abbrechen() (EOL, neues Diktat, Felder leeren) → das Ergebnis wird verworfen."""
 
     def __init__(self, basis, diktat, sender, namen=(), frist=FRIST_S, kosten_fn=None, fertig_fn=None,
-                 melden=None, log=None, starten=True):
-        self.basis, self.diktat = basis, diktat
+                 melden=None, log=None, starten=True, modell=MODELL):
+        self.basis, self.diktat, self.modell = basis, diktat, modell
         self.sender, self.namen, self.frist, self.kosten_fn = sender, namen, frist, kosten_fn
         self.fertig_fn, self.melden = fertig_fn, melden or (lambda *a: None)
         self.log = log or (lambda *a: None)
@@ -482,7 +493,7 @@ class Lauf:
     def laufen(self):
         try:
             self.ergebnis, self.info = aufrufen(self.basis, self.diktat, self.sender, self.namen, self.frist,
-                                                self.kosten_fn)
+                                                self.kosten_fn, self.modell)
         except Ausfall as e:
             self.fehler = e
         except Exception as e:  # noqa: BLE001
@@ -492,7 +503,7 @@ class Lauf:
             spaet = self.abgebrochen
         kosten = self.info if self.fehler is None else (self.fehler.kosten or {})
         if kosten:      # abgerechnet (auch wenn verworfen oder zu spät) → Kosten zählen
-            self.melden({"rolle": "lektor", "anbieter": "anthropic", "modell": MODELL, "usage": kosten.get("usage"),
+            self.melden({"rolle": "lektor", "anbieter": "anthropic", "modell": self.modell, "usage": kosten.get("usage"),
                          "usd": kosten.get("usd", 0.0), "s": kosten.get("s")})
         if self.fehler is not None:
             self.melden({"rolle": "lektor", "lektor": "ausfall", "grund": self.fehler.grund})

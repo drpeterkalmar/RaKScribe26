@@ -23,7 +23,7 @@ Rückfall. Jeder Rückfall wird gezählt, und die an Chirp (Google-Spracherkennu
   (Aufrufe mit Cache-Treffer / Neuschreiben / ganz ohne Cache). Verworfene, aber abgerechnete Antworten (Platzhalter
   fehlt, unvollständig …) zählen in td["ki"]["verworfen"] und in $/Token, aber nicht als Aufruf/Befund. Tagesbericht:
   Zeile „Claude-Token …“ (nur Zahlen).
-- kaiscribe-lektor-einbau-n1 (26.11.2026): Rolle „lektor“ (Opus 5.5, Konto A) wird GETRENNT gezählt → td["lektor"] =
+- kaiscribe-lektor-einbau-n1 (26.11.2026): Rolle „lektor“ (Opus 5.6, Konto A) wird GETRENNT gezählt → td["lektor"] =
   {"aufrufe", "usd", "token_in", "token_cache_lesen", "token_cache_schreiben", "token_out", "uebernommen", "pruefzeilen",
   "befunde_korrigiert", "ausfall", "zu_spaet", "deckel", "normal"}; die KaiScribe-Zahlen (Aufrufe, $, Cache, ct je Aufruf)
   bleiben unverfälscht. Tagesbericht-Zeile „Lektor …“, lektor_monat_usd() für den Monatsdeckel.

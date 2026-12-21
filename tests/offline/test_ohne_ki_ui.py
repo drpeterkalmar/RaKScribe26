@@ -105,7 +105,7 @@ app.befund_aus_text()
 fertig(app)
 check("Frist im 1. Versuch, 2. Versuch gut → Claude-Befund eingefügt, kein Gemini",
       len(SENDUNGEN) == 2 and "## Ergebnis" in app.result_text.text and S.AUFZ.tasten == ["ctrl+v"] and GEMINI == []
-      and mod._modell_name() == "anthropic/claude-sonnet-5-5", (SENDUNGEN, S.AUFZ.tasten, app.result_text.text[:80]))
+      and mod._modell_name() == "anthropic/claude-sonnet-5-6", (SENDUNGEN, S.AUFZ.tasten, app.result_text.text[:80]))
 
 print(f"\n{'❌ ' + str(fails) + ' Fehler' if fails else '✅ alle grün'}")
 sys.exit(1 if fails else 0)

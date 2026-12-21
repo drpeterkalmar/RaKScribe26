@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 import senf_anzeige as _senf
+from llm_anbieter import ANTHROPIC_MODELL as _STANDARD_MODELL
 
 PEGEL_STILL_STANDARD = 0.02     # sm-pause-pegel-rg-n1: Stille-Schwelle der SM-Pausenerkennung (Peak 0…1)
 PEGEL_STILL_DECKEL = 0.06       # … höher nie (Sprache am SpeechMike 0,1–0,8 bleibt sicher darüber)
@@ -25,10 +26,11 @@ STANDARD_INHALT = (
     "# Befund-KI: gemini (Vertex AI, gemini-3.5-flash am EU-Endpoint — Schlüssel aus kaiscribe-praxis-key.json)\n"
     "LLM_PROVIDER = gemini\n"
     "LLM_MODEL = gemini-3.5-flash\n"
-    "# Anbieter: anthropic (Standard seit 16.11.2026: Claude Sonnet 5.5, Text maskiert; Schlüssel anthropic_api_key in\n"
+    "# Anbieter: anthropic (Standard seit 16.11.2026: Claude Sonnet, Text maskiert; Schlüssel anthropic_api_key in\n"
     "# kaiscribe-praxis-key.json) | gemini (Handschalter)\n"
     "LLM_ANBIETER = anthropic\n"
-    "ANTHROPIC_MODELL = claude-sonnet-5-5\n"
+    "# Modell: ohne Zeile = Standard der eingebauten Version (llm_anbieter.ANTHROPIC_MODELL). Rückweg auf das vorige Modell:\n"
+    "# ANTHROPIC_MODELL = claude-sonnet-5-5\n"
     "ANTHROPIC_FRIST = 45\n"
     "# KI_RUECKFALL = aus (Standard seit 24.11.2026): kein automatischer Gemini-Aufruf; Claude ein zweites Mal, dann\n"
     "# ohne KI (Diktat unformatiert + rote Prüfzeile). an = alter Weg (Problem → Gemini)\n"
@@ -50,7 +52,7 @@ class Config:
     # kaiscribe-sonnet-n2 (Peter 14.11.2026 „go“): Standard anthropic + Claude Sonnet 5.5, Gemini nur noch Rückfall.
     llm_anbieter: str = "anthropic"
     llm_anbieter_korrektur: str = ""
-    anthropic_modell: str = "claude-sonnet-5-5"
+    anthropic_modell: str = _STANDARD_MODELL   # kaiscribe-sonnet56-n1: Sonnet 5.6
     anthropic_frist: int = 45   # kaiscribe-ohne-gemini-n1 (24.11.2026): 45 s statt 20 s (kein Gemini mehr dahinter)
     # kaiscribe-ohne-gemini-n1 (Peter 23.11.2026 „no gemini please derzeit“): KI_RUECKFALL = aus (Standard) → nie Gemini
     # automatisch; an = alter Weg (Anthropic-Problem → derselbe Aufruf über Gemini)

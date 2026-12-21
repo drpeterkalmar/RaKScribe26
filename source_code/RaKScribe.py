@@ -54,7 +54,7 @@ import bereitschaft as _bs  # v3.11.0: wartet minimiert auf das nächste CAS-Dik
 import maske as _mk  # v3.15.0: Mammo-Maske — Felder per SpeechMike-Taste, Vorbefund schon eingetragen (ohne KI)
 import audiodatei as _ad  # v3.16.0: „Audio laden“ + WAV-Modus (Audio-Datei statt Mikrofon, echtes STT + Gemini)
 import stt_deckel as _deckel  # kaiscribe-stt-tagesdeckel-n1: harter Tagesdeckel + Schleifenbremse Google-Spracherkennung
-import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.5, Konto A) nach dem Befund, nur über den Wächter, Schalter AUS
+import lektor as _lk  # kaiscribe-lektor-einbau-n1: Lektor (Opus 5.6, Konto A) nach dem Befund, nur über den Wächter, Schalter AUS
 import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiScribe, X:\\KaiScribe vor X:\\RaKScribe
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
 import nervensono as _ns  # kaiscribe-nervensono-n1: Nervendiktat im ganzen System (Arzt-Schalter NERVENSONO)
@@ -4824,10 +4824,10 @@ class RaKScribeApp(ctk.CTk):
             if NUTZUNG is not None:
                 NUTZUNG.lektor({"lektor": "deckel"})
             return
-        log(f"[LEKTOR] gestartet für {kz} ({_lk.MODELL}, {len(basis)} Zeichen, Monat bisher {bisher:.2f} von {deckel:.2f} $)")
+        log(f"[LEKTOR] gestartet für {kz} ({LEKTOR_SCHALTER.modell()}, {len(basis)} Zeichen, Monat bisher {bisher:.2f} von {deckel:.2f} $)")
         self._lektor_eol_ok = False
         self._lektor = _lk.Lauf(basis, diktat, _lektor_sender(), namen=list(getattr(KI_GEN, "namen", []) or []),
-                                kosten_fn=_la.kosten_usd, log=log,
+                                kosten_fn=_la.kosten_usd, log=log, modell=LEKTOR_SCHALTER.modell(),
                                 melden=(lambda info: NUTZUNG.ki(info)) if NUTZUNG is not None else None,
                                 fertig_fn=lambda lauf: self.after(0, lambda: self._lektor_fertig(lauf)))
 

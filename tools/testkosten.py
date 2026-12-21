@@ -6,7 +6,7 @@ Anlass: Google-Budgetalarm 13.11. — die Testläufe vom 12.11. (konfabulation-n
 Was das Modul tut
   gemini(prompt, system=…)   Vertex-Aufruf im TESTPROJEKT (Dienstkonto-Schlüssel rakscribe-test-sa-key.json), mit
                              429/5xx-Backoff, Kontext-Cache für den festen Gen-Prompt und Kostenbuchung je Aufruf.
-  sonnet(prompt, system=…)   Gutachter-/Bewerter-Aufrufe über Anthropic (Sonnet 5.5) mit dem TESTSCHLÜSSEL KaiTest
+  sonnet(prompt, system=…)   Gutachter-/Bewerter-Aufrufe über Anthropic (Sonnet 5.6) mit dem TESTSCHLÜSSEL KaiTest
                              (Konto B, kaiscribe-testkosten-n2). Der KaiFormat-Schlüssel (Konto A) ist Betrieb und für
                              Tests tabu. Gemini Pro / Carbon als Gutachter ist gesperrt (KAISCRIBE_TEST_GEMINI_GUTACHTER=1).
   laeufe(n, standard)        Wiederholungen: höchstens 5; bis 20 nur mit --release.
@@ -78,6 +78,9 @@ PREISE = {
     ("gemini-4-carbon", "global"): (4.00, 0.20, 20.00, 4.50),
     ("gemini-transcribe-1", "eu"): (1.00, 0.10, 4.00, 0.0),   # Schätzung (≈0,0032 $/min laut Google); Kostenbuch-Deckel
     ("claude-sonnet-5-5", "anthropic"): (2.00, 0.20, 10.00, 0.0),   # Cache-Schreiben 2,50
+    ("claude-sonnet-5-6", "anthropic"): (2.00, 0.20, 10.00, 0.0),   # ANNAHME: wie 5.5 (21.12.2026)
+    ("claude-opus-5-5", "anthropic"): (4.00, 0.40, 20.00, 0.0),
+    ("claude-opus-5-6", "anthropic"): (4.00, 0.40, 20.00, 0.0),     # ANNAHME: wie 5.5
     ("claude-haiku-5-5", "anthropic"): (0.10, 0.01, 0.50, 0.0),     # bis 100k Prompt; Cache-Schreiben 0,125
     # Preisseite 13.11.2026: Cache-Schreiben 2,0625 (eu) erst ab 12.01.2027; Speicher je Stunde nicht ausgewiesen → wie Flash
     ("gemini-4-hydrogen", "eu"): (1.65, 0.0825, 8.25, 1.00),
@@ -741,7 +744,7 @@ def claude_maskiert(prompt, system, modell, rolle, temperature=0.0):
 
 # ─── Gutachter über Anthropic ───
 _ANTH = {"key": None}
-SONNET = "claude-sonnet-5-5"
+SONNET = "claude-sonnet-5-6"   # = llm_anbieter.ANTHROPIC_MODELL (test_modelle_gleich.py)
 
 
 _ANTH_LOCK = threading.Lock()
@@ -771,7 +774,10 @@ def sonnet_roh(prompt, system=None, max_tokens=2000, modell=SONNET, timeout=180,
     praefix = _passender_praefix(prompt, system) if praefix_cache else None
     content = ([{"type": "text", "text": praefix, "cache_control": {"type": "ephemeral"}},
                 {"type": "text", "text": prompt[len(praefix):]}] if praefix else prompt)
-    body = {"model": modell, "max_tokens": max_tokens,   # Sonnet 5.5: kein temperature-Parameter mehr (HTTP 400)
+    if modell.endswith("-5-6"):      # 5.6 denkt immer, Denk-Token zählen in max_tokens mit
+        max_tokens = max(max_tokens, 2000) + 6000
+        denk = "low" if denk and denk.lower() == "aus" else denk
+    body = {"model": modell, "max_tokens": max_tokens,   # Sonnet 5.x: kein temperature-Parameter mehr (HTTP 400)
             "messages": [{"role": "user", "content": content}]}
     if system:  # fester Gutachter-Text → Prompt-Cache
         body["system"] = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]

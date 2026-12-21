@@ -35,7 +35,7 @@ import kern  # noqa: E402
 START = "20261212"                      # Mitlauf-Beginn (Georg-Go 12.12.2026), 14 Tage
 TAGE = 14
 BUCH = pathlib.Path(os.environ.get("MITHOEREN_BUCH", str(pathlib.Path.home() / ".hermes" / "work" / "kaiscribe-mithoeren")))
-LEKTOR_MODELL = "claude-sonnet-5-5"
+LEKTOR_MODELL = "claude-sonnet-5-6"
 LEKTOR_MONAT_USD = 40.0
 CHIRP_GESAMT_USD = 8.0                  # ≈ 500 Audio-Minuten – weit über dem erwarteten rg-Volumen
 MAX_STELLEN = 40                        # Stellen je Lektor-Aufruf
@@ -194,7 +194,7 @@ def lektor(stellen_text, tk):
     """Ein Aufruf (Konto B, maskierter Text) → (Antworttext, usd)."""
     p_in, _pc, p_out, _ = tk.preis(LEKTOR_MODELL, "anthropic")
     tk.BUCH.pruefen((len(stellen_text) / 3.5 * p_in + 3000 * p_out) / 1e6, konto=tk.KONTO_ANTHROPIC_B)
-    body = {"model": LEKTOR_MODELL, "max_tokens": 4000, "output_config": {"effort": "low"},
+    body = {"model": LEKTOR_MODELL, "max_tokens": 8000, "output_config": {"effort": "low"},
             "system": [{"type": "text", "text": kern.LEKTOR_SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": stellen_text}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(), method="POST",

@@ -309,7 +309,7 @@ def gutachter(diktat, text, original):
     t = (f"### Diktat\n{m(diktat)}\n\n### KaiScribe-Befund\n{m(text)}\n\n### Vidiertes Original (nur Orientierung)\n"
          f"{m(original)}")
     for _v in range(2):
-        antwort = ki.llm(GUTACHTER, t, modell=ki.OPUS if hasattr(ki, "OPUS") else "claude-opus-5-5",
+        antwort = ki.llm(GUTACHTER, t, modell=ki.OPUS,
                          stufe="selbst-ueben-n3", max_tokens=900, effort="low")
         m = re.search(r"\{.*\}", antwort or "", re.S)
         if m:

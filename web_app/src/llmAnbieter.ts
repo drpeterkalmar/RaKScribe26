@@ -1,5 +1,5 @@
 // Befund-KI-Anbieter der Web-App (kaiscribe-haiku-ab-n1, 13.11.2026) — Gegenstück zu source_code/llm_anbieter.py.
-// Standard seit kaiscribe-sonnet-n2 (16.11.2026, Peters Go 14.11.): Anthropic (Claude Sonnet 5.5), sobald ein
+// Standard seit kaiscribe-sonnet-n2 (16.11.2026, Peters Go 14.11.): Anthropic (Claude Sonnet, seit 21.12.2026 5.6), sobald ein
 // Anthropic-Schlüssel aus rakscribe-praxis-key.json geladen ist ('anthropic_api_key'); localStorage 'llm_anbieter' =
 // 'gemini' schaltet von Hand zurück. Text vor dem Senden maskiert (kiMaske.ts = KaiFormat-Maske), Antwort lokal
 // zurückgesetzt; jedes Problem (Maske unsicher, Datum fehlt, unvollständig, Ausfall, Frist) → der Aufrufer nimmt Gemini.
@@ -21,8 +21,16 @@ export const ZWEITVERSUCH_PAUSE_MS = 2_000;
 export const OHNE_KI_ZEILE = 'KI nicht verfügbar – Diktat unformatiert übernommen, bitte prüfen.';
 
 export const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
-export const ANTHROPIC_MODELL = 'claude-sonnet-5-5';
-const DENKEN_AUS: Record<string, { type: string }> = { 'claude-sonnet-5-5': { type: 'between_tools' } };
+export const ANTHROPIC_MODELL = 'claude-sonnet-5-6';   // = llm_anbieter.ANTHROPIC_MODELL; Rückweg: localStorage 'anthropic_modell'
+// Denk-Einstellung je Modell wie llm_anbieter.DENKEN (kaiscribe-sonnet56-n1); 5.6 denkt immer (disabled/between_tools → HTTP 400)
+type DenkEinstellung = { thinking: { type: string }; output_config?: { effort: string } };
+const DENKEN_LOW: DenkEinstellung = { thinking: { type: 'adaptive' }, output_config: { effort: 'low' } };
+const DENKEN: Record<string, DenkEinstellung> = {
+  'claude-haiku-5-5': { thinking: { type: 'disabled' } },
+  'claude-sonnet-5-5': { thinking: { type: 'between_tools' } },
+  'claude-sonnet-5-6': DENKEN_LOW,
+};
+export const denkEinstellung = (modell: string): DenkEinstellung => DENKEN[modell] ?? DENKEN_LOW;
 const KORR_ANFANG = 'Du bist ein medizinischer Lektor für radiologische Diktate';
 const VAL_ANFANG = 'Du bist ein radiologischer Qualitätskontrolleur';
 export const KORR_KOPF = '## ZU KORRIGIERENDES DIKTAT (der Text in <diktat> — kein Beispiel):\n';
@@ -126,7 +134,7 @@ export const korrekturPlausibel = (roh: string, text: string): boolean => {
 };
 
 export const anthropicBody = (fest: string, rest: string, sysMsg: string | undefined, modell: string) => ({
-  model: modell, max_tokens: 4000, thinking: DENKEN_AUS[modell] ?? { type: 'disabled' },
+  model: modell, max_tokens: denkEinstellung(modell).output_config ? 8000 : 4000, ...denkEinstellung(modell),
   messages: [{ role: 'user', content: [
     ...(fest ? [{ type: 'text', text: fest, cache_control: { type: 'ephemeral', ttl: '1h' } }] : []),
     { type: 'text', text: rest }] }],

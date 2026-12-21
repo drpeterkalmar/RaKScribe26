@@ -9,7 +9,7 @@ Ablauf „lauf“:
   1. eigene Arbeitskopie (W/repo, nur für diesen Lauf) auf origin/main.
   2. VM (rakauto, nur lesen): tools/fehlhoer/vm_sammeln.py mit der aktuellen Liste → Kandidaten (Wortpaare, Zähler,
      maskierte Kurz-Kontexte) + Rückfall gelernter Regeln. Texte/Audio bleiben auf der VM.
-  3. Urteil je Kandidat per Claude Sonnet 5.5 medium, Konto A (claude_llm, Abo), nur maskierte Kurz-Kontexte –
+  3. Urteil je Kandidat per Claude Sonnet 5.6 medium, Konto A (claude_llm, Abo), nur maskierte Kurz-Kontexte –
      „Fehlhörer / inhaltlich / Schreibweise / unklar“. Ohne Urteil keine neue Regel (nächste Nacht wieder).
   4. kern.einordnen (auto nur eindeutig, sonst hint) + Rückfall → misheard_words.json (version hoch, source „auto-lernen
      JJJJ-MM-TT (n×, kp/rg)“), misheard_tests.json (Testfall je neuer auto-Regel), misheard_aenderungen.md.
@@ -39,7 +39,7 @@ X_ZIEL = r"X:\KaiScribe\Programm\misheard_words.json"
 NODE = os.path.expanduser("~/.local/node/bin")
 KANBAN = os.path.expanduser("~/.hermes/scripts/kanban.py")
 LLM = os.path.expanduser("~/.hermes/scripts")
-URTEIL_MODELL = "claude-sonnet-5-5"
+URTEIL_MODELL = "claude-sonnet-5-6"
 SEIT_ERSTLAUF = "20261110"
 MAX_URTEILE = 40
 

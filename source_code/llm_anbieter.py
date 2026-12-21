@@ -1,7 +1,7 @@
 """Befund-KI-Anbieter der EXE (kaiscribe-haiku-ab-n1, 13.11.2026) — ohne Tk/Windows importierbar, Netz austauschbar.
 
-Einstellung LLM_ANBIETER (config.ini) = anthropic (Standard seit kaiscribe-sonnet-n2, 16.11.2026: Claude Sonnet 5.5
-maskiert, Peter 14.11. „go“ + „ich will nicht noch extra google zahlen“) | gemini (nur noch Rückfall bzw. von Hand). Später kann ein dritter Anbieter
+Einstellung LLM_ANBIETER (config.ini) = anthropic (Standard seit kaiscribe-sonnet-n2, 16.11.2026: Claude Sonnet,
+seit 21.12.2026 5.6, maskiert, Peter 14.11. „go“ + „ich will nicht noch extra google zahlen“) | gemini (nur noch Rückfall bzw. von Hand). Später kann ein dritter Anbieter
 (lokales Modell in der VM) dazukommen: eigener Zweig in Weiche._anbieter_aufruf, Maskierung/Rückfall bleiben gleich.
 
 Anthropic-Weg (Peters Entscheid 03.11.2026: Claude direkt bei Anthropic NUR mit maskiertem Text)
@@ -36,10 +36,15 @@ import ki_maske
 
 ANBIETER = ("gemini", "anthropic")
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
-ANTHROPIC_MODELL = "claude-sonnet-5-5"   # Standard seit sonnet-n2 (vorher Haiku nur Messung)
+# EINE Stelle für die Modellnamen (kaiscribe-sonnet56-n1, Peter 21.12.2026 „Ok stell um“): config.py, lektor.py und die
+# Werkzeuge nehmen sie von hier; Web: llmAnbieter.ts (test_modelle_gleich.py prüft die Gleichheit).
+# Rückweg ohne neue EXE: ANTHROPIC_MODELL = claude-sonnet-5-5 in config.ini – die Denk-Einstellung folgt dem Modell.
+ANTHROPIC_MODELL = "claude-sonnet-5-6"   # Befund-KI, kp und rg
+LEKTOR_MODELL = "claude-opus-5-6"       # lektor.py
 ANTHROPIC_FRIST_S = 45          # ohne-gemini-n1: live wird im Hintergrund diktiert, der Roboter wartet (vorher 20 s → Gemini)
 ZWEITVERSUCH_PAUSE_S = 2.0      # Pause vor dem einen zweiten Anthropic-Versuch
 MAX_TOKENS = 4000
+MAX_TOKENS_DENKEN = 8000        # Modelle, die immer denken: Denk-Token zählen mit (Messung 21.12.2026: bis ~1.800)
 
 # $ je 1 Mio Token (Input, Cache-Lesen, Cache-Schreiben 5 min, Output) — Anthropic-Preisliste; Haiku 5.5 bis 100k Prompt.
 # Cache-Schreiben 1 h = 2 × Input (statt 1,25 × für 5 min).
@@ -47,6 +52,9 @@ PREISE = {
     "claude-haiku-5-5": (0.10, 0.01, 0.125, 0.50),
     "claude-sonnet-5-5": (2.00, 0.20, 2.50, 10.00),
     "claude-opus-5-5": (4.00, 0.40, 5.00, 20.00),   # kaiscribe-lektor-einbau-n1: nur der Lektor (lektor.py)
+    # ANNAHME (21.12.2026): 5.6 kostet je Token gleich viel wie 5.5 – gegen die Anthropic-Abrechnung zu prüfen.
+    "claude-sonnet-5-6": (2.00, 0.20, 2.50, 10.00),
+    "claude-opus-5-6": (4.00, 0.40, 5.00, 20.00),
 }
 
 # sonnet-n2: fester Prompt-Anfang 1 Stunde im Cache (Schreiben 2 × Input statt 1,25 ×, Lesen 0,1 ×). Im Ordi liegen
@@ -55,8 +63,25 @@ PREISE = {
 CACHE = {"type": "ephemeral", "ttl": "1h"}
 PFLICHT_ARTEN = "D"     # Platzhalter-Arten, die in der Antwort wiederkommen MÜSSEN (Daten), siehe Kopf
 
-# „Nachdenken aus“ je Modell: Haiku 5.5 nimmt {"type": "disabled"}, Sonnet 5.5 lehnt das ab (HTTP 400) → between_tools
-DENKEN_AUS = {"claude-sonnet-5-5": {"type": "between_tools"}}
+# Denk-Einstellung je Modell (kaiscribe-sonnet56-n1): Haiku 5.5 nimmt {"type": "disabled"}; Sonnet 5.5 lehnt das ab
+# (HTTP 400) → between_tools; Sonnet 5.6 lehnt beides ab, es denkt immer → adaptive mit effort low. Ein HTTP 400 bekommt
+# keinen zweiten Versuch (Diktat bliebe unformatiert) – darum nimmt ein unbekanntes, neueres Modell den 5.6-Weg.
+DENKEN_LOW = {"thinking": {"type": "adaptive"}, "output_config": {"effort": "low"}}
+DENKEN = {
+    "claude-haiku-5-5": {"thinking": {"type": "disabled"}},
+    "claude-sonnet-5-5": {"thinking": {"type": "between_tools"}},
+    "claude-sonnet-5-6": DENKEN_LOW,
+}
+
+
+def denk_einstellung(modell):
+    """Zusatzfelder des Messages-Body je Modell (eigene Kopie); unbekanntes Modell → wie 5.6."""
+    return json.loads(json.dumps(DENKEN.get(modell, DENKEN_LOW)))
+
+
+def max_tokens_fuer(modell):
+    return MAX_TOKENS_DENKEN if "output_config" in DENKEN.get(modell, DENKEN_LOW) else MAX_TOKENS
+
 
 _PH = re.compile(ki_maske.KLAMMER_AUF + r"[PDNAE]\d+" + ki_maske.KLAMMER_ZU)
 _KORR_ANFANG = "Du bist ein medizinischer Lektor für radiologische Diktate"
@@ -128,7 +153,7 @@ def zweiter_versuch_sinnvoll(e):
 
 
 def kosten_usd(modell, usage):
-    p_in, p_cr, p_cw, p_out = PREISE.get(modell, PREISE["claude-sonnet-5-5"])
+    p_in, p_cr, p_cw, p_out = PREISE.get(modell, PREISE[ANTHROPIC_MODELL])
     u = usage or {}
     cw = int(u.get("cache_creation_input_tokens", 0) or 0) * p_cw
     teil = u.get("cache_creation") if isinstance(u.get("cache_creation"), dict) else None
@@ -241,12 +266,12 @@ def zuruecksetzen(antwort, maske, pflicht):
     return text
 
 
-def anthropic_body(fest, rest, sys_msg, modell=ANTHROPIC_MODELL, max_tokens=MAX_TOKENS):
-    """Messages-Body: fester Anfang als Cache-Breakpoint (System + Anfang 1 h gecacht), Nachdenken aus, kein temperature
-    (Haiku/Sonnet 5.5 lehnen temperature ab)."""
+def anthropic_body(fest, rest, sys_msg, modell=ANTHROPIC_MODELL, max_tokens=None):
+    """Messages-Body: fester Anfang als Cache-Breakpoint (System + Anfang 1 h gecacht), Denk-Einstellung und Token-Grenze
+    je Modell (DENKEN), kein temperature (Haiku/Sonnet 5.x lehnen temperature ab)."""
     teile = ([{"type": "text", "text": fest, "cache_control": dict(CACHE)}] if fest else []) + \
         [{"type": "text", "text": rest}]
-    body = {"model": modell, "max_tokens": max_tokens, "thinking": DENKEN_AUS.get(modell, {"type": "disabled"}),
+    body = {"model": modell, "max_tokens": max_tokens or max_tokens_fuer(modell), **denk_einstellung(modell),
             "messages": [{"role": "user", "content": teile}]}
     if sys_msg:
         body["system"] = [{"type": "text", "text": sys_msg}]
