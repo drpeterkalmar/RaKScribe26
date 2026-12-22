@@ -50,10 +50,12 @@
   "9",
   "cas-andere-art-nicht-diktiert",
   "diagnose-beschreibt",
+  "diagnose-name-woertlich",
   "ergebnis-format",
   "ergebnis-lueckenlos",
   "exe-befund-aus-text-geruest",
   "faehigkeiten-paritaet",
+  "fraktur-normalsatz-bleibt",
   "freigabe-erst-nach-soll",
   "fuss-stellung-kopplung",
   "georg-abstufung-etage",
@@ -155,6 +157,7 @@
   "kl-rh38",
   "kl-wann",
   "kombi-ein-titel",
+  "konvexitaet-skoliose-versatz",
   "kp-funktion-ein-abschnitt",
   "kp-gemeinsame-kette",
   "kp-ibl-auffaellig-vorschlag",
@@ -2010,6 +2013,18 @@
   },
   "1812-030-HWS-FUNKTION-OHNE-DIKTAT": {
    "fp": "189a0b38e9f16103",
+   "vermerk": ""
+  },
+  "S56-DIAGNOSE-WOERTLICH": {
+   "fp": "f25bbb4140d61e4c",
+   "vermerk": ""
+  },
+  "S56-FRAKTUR-AC-SATZ": {
+   "fp": "b1342cc6ba8d793b",
+   "vermerk": ""
+  },
+  "S56-KONVEXITAET-SKOLIOSE": {
+   "fp": "dcb2b876041c1150",
    "vermerk": ""
   }
  },
