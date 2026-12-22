@@ -41,7 +41,7 @@ Der Lektor startet nur im klassischen Diktatweg (`source_code/RaKScribe.py`, `pr
 Wer in Nur Befund arbeitet, bekommt keinen Lektor, obwohl er bei rg eingeschaltet ist.
 
 ## Abschluss
-Peter, KaiScribe läuft seit heute 05:45 für kp und rg auf Sonnet 5.6, der Lektor auf Opus 5.6; alle Prüfungen waren grün.
+Peter, KaiScribe läuft seit heute 05:45 für kp und rg auf Sonnet 5.6; der Lektor (nur bei rg an) auf Opus 5.6. Alle Prüfungen waren grün.
 Wartezeit auf die KI: vorher rund 2 Sekunden, jetzt rund 7 (im Ordi-Test 3 bis 11). Im Alltag nur, wenn die KI eine Diagnose beschreiben muss.
-Der Lektor braucht rund 6 bis 12 Sekunden im Hintergrund; er läuft aber nur in der alten Ansicht, nicht in „Nur Befund“.
-Zurück auf 5.5 geht jederzeit ohne neue Version. Offen ist sonst nichts.
+Der Lektor braucht im Hintergrund meist 4 bis 12 Sekunden. Er läuft aber nur in der alten Ansicht, nicht in „Nur Befund“.
+Zurück auf 5.5 geht jederzeit ohne neue Version.
