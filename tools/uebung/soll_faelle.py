@@ -210,7 +210,8 @@ def kompakt_ist(f, fall, leist, ibl, vb, kz):
             for p in offen:
                 ant[p["id"]] = attrappe(p["prompt"])
         text = kp.kette_anzeige(st.text)
-    return {"text": text, "hinweise": hinweise + [h for h in st.hinweise or [] if h not in hinweise],
+    risiko = {"risiko": risiko_ist(f, st.als_dict(), evs, leist, kz)} if "soll_risiko" in fall else {}
+    return {**risiko, "text": text, "hinweise": hinweise + [h for h in st.hinweise or [] if h not in hinweise],
             "notizen": list(st.notizen or []), "ziel": st.ziel, "fertig": bool(st.fertig),
             "senf_falsch": [x.get("nr") for x in st.senf_falsch or []],
             "satz_falsch": [x.get("nr") for x in st.satz_falsch or []],
@@ -231,7 +232,9 @@ def risiko_ist(f, st, ereignisse, leistungen, kuerzel):
     sp = f.schreibplatz()
     with f._eingesetzt():
         d = sp.abgabe(sp.neu(), st.get("text", ""), ereignisse, st, jetzt=0, leistungen=leistungen)
-        return [x["grund"] for x in sp.risiko(d["fassungen"][-1], kuerzel)]
+        f1 = d["fassungen"][-1]
+        # seite-aus-plaza-bild-n1: „Leistung ≠ Bild/Diktat“ steht im Schreibraum bei den Prüfzeilen
+        return [x["grund"] for x in sp.risiko(f1, kuerzel)] + [z for z in sp.pruefzeilen(f1) if z.endswith("– Leistung prüfen")]
 
 
 def schreibplatz_ist(f, st, ereignisse):

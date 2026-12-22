@@ -64,6 +64,7 @@ import plaza_mitlauf as _plaza  # kaiscribe-geruest-n2: Plaza-Mitlauf (nur lesen
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
 import nur_befund as _nbf  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Rechnung (gemeinsam mit der Übung)
+import seitenregel as _sr  # kaiscribe-seite-aus-plaza-bild-n1: Seite aus dem R/L-Marker der Plaza-Bilder (Stufe „bild“)
 import nb_sitzung as _nbs  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ablauf der EXE (Tk-frei)
 import druckansicht as _druck  # kaiscribe-besprochenes-bauen-n1: Befund-Vorschau (Druckansicht) vor EOL, nur Ansicht
 import nachbefund as _nachb  # kaiscribe-nachbefund-n1: Gerüst nur aus den noch nicht befundeten Leistungen (Konzept §16)
@@ -5571,7 +5572,7 @@ class RaKScribeApp(ctk.CTk):
             s = _nbs.Sitzung(g.intern, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(), ibl_saetze,
                              ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
                                    else _nbf.ZIEL_VIDIERLISTE), senf=self._nb_senf(), vorbefund=vb,
-                             leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr)
+                             leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr, bild=self._senf_bild())
             st = s.start()
         except Exception:
             log_exception("[NURBEFUND] Sitzung nicht gestartet – alte Ansicht")
@@ -5639,6 +5640,49 @@ class RaKScribeApp(ctk.CTk):
             return self._kp_senf_daten()
         except Exception:
             return None
+
+    # ── kaiscribe-seite-aus-plaza-bild-n1 (Peter + Georg 22.12.2026): Seite aus dem R/L-Marker der Plaza-Bilder ──
+    def _senf_bild(self):
+        """Zuletzt gelesene Senf-Ablage im Rohzustand: die Seitenmarker stehen schon drin, solange der Senf noch läuft."""
+        d = getattr(getattr(self, "_senf", None), "daten", None)
+        return d if isinstance(d, dict) else None
+
+    def _senf_bild_neu(self):
+        """Seitenmarker (neu) in der Ablage und Befund noch unberührt → Vorschlag/Gerüst einmal neu zeigen. Sonst nichts:
+        ab dem nächsten Abschnitt zählen sie ohnehin. KaiScribe wartet nie darauf."""
+        a, d = getattr(self, "_cas", None), self._senf_bild()
+        try:
+            if a is None or d is None or _sr.modus(getattr(a, "benutzer", "")) != _sr.BILD:
+                return
+            seiten = _sr.bild_seiten(d)
+            if not seiten or (a.nr, seiten) == getattr(self, "_senf_bild_stand", None):
+                return
+            if self._job.zustand not in (_js.READY, _js.ERROR) or getattr(self, "_erg_offen", 0):
+                return                               # Aufnahme/Abschnitt läuft: beim nächsten Lesen bzw. Abschnitt
+            if getattr(self, "_kompakt", False):
+                self._senf_bild_stand = (a.nr, seiten)
+                if self._kp_unberuehrt():
+                    self._kp_vorschlag_pruefen("Seite im Bild")
+                return
+            s = getattr(self, "_nb", None)
+            if s is None or str(getattr(s, "nr", "")) != str(a.nr):
+                return                               # Gerüst steht noch nicht: _nb_geruest nimmt die Marker selbst mit
+            self._senf_bild_stand = (a.nr, seiten)
+            s.bild = d
+            feld = self.result_text.get("1.0", "end-1c")
+            if s.ereignisse or s.basis or getattr(self, "_nb_warten", None) or s.hand_geaendert(feld):
+                return
+            alt = s.stand.text if s.stand is not None else ""
+            st = s.start()
+            if st.text != alt:
+                self._nb_anwenden(st, schritt=False)
+                self._ibl_geruest_text = self.result_text.get("1.0", "end-1c")
+                self._live_letzter = self._stand_ks = self._ibl_geruest_text
+                if getattr(self, "_stand_erst_geruest", False):
+                    self._stand_erst = self._ibl_geruest_text
+                log(f"[SEITE] {a.nr}: Seitenmarker nachgekommen – Gerüst neu gezeigt")
+        except Exception:
+            log_exception("[SEITE] Seitenmarker nicht übernommen – wie bisher")
 
     def _nb_ende(self):
         """Auftrag zu Ende (EOL/Abbrechen): Sitzung weg, Ansicht bleibt bis zum nächsten Fall."""
@@ -5773,7 +5817,7 @@ class RaKScribeApp(ctk.CTk):
             self._nb_warten = list(getattr(self, "_nb_warten", []) or []) + [(ev, wodurch)]
             self._nb_kopf_aktualisieren()
             return None
-        s.senf = self._nb_senf() or s.senf
+        s.senf, s.bild = self._nb_senf() or s.senf, self._senf_bild() or s.bild
         feld = self.result_text.get("1.0", "end-1c")
         if s.hand_geaendert(feld):
             log("[NURBEFUND] Befundfeld von Hand geändert – das ist ab jetzt die Grundlage")
@@ -5873,7 +5917,7 @@ class RaKScribeApp(ctk.CTk):
             if self._druck_an():
                 rest, druck = _nbs.vorschau_heraus(rest)
             if rest.strip():
-                s.senf = self._nb_senf() or s.senf
+                s.senf, s.bild = self._nb_senf() or s.senf, self._senf_bild() or s.bild
                 feld = self.result_text.get("1.0", "end-1c")
                 ton = {"ton": [round(job["s"] / self.samplerate, 3), round(job["e"] / self.samplerate, 3)]}
                 st = s.ereignis(_nbs.ereignis_aus(rest.strip(), job.get("marke"), ton), feld)
@@ -6053,7 +6097,13 @@ class RaKScribeApp(ctk.CTk):
         """kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026 „Wenn ich auf EOL gehe, wo steht das dann?“): offene
         rote Prüfzeilen („⚠ …“) gehen NIE im Befundtext nach CAS (bis 3.35.70 standen sie wörtlich im Brief). Sie gehen als
         Liste „pruefzeilen“ (+ Notizen der Ziel-Datei) an Schreibraum/Vidier-Ansicht. Nur Nur-Befund (kp-Kompakt unverändert)."""
-        self._nb_eol_pruef = []
+        self._nb_eol_pruef, self._nb_eol_leistung = [], []
+        try:        # seite-aus-plaza-bild-n1 (rg + kp): nur die CAS-Leistung widerspricht → Notiz für den Schreibraum
+            a = getattr(self, "_cas", None)
+            self._nb_eol_leistung = _sr.leistung_pruefen(text, getattr(a, "benutzer", ""), self._senf_bild(),
+                                                         list(getattr(a, "leistungen", None) or []))
+        except Exception:
+            log_exception("[SEITE] Leistungsseite nicht geprüft")
         if not self._nb_aktiv() or getattr(self, "_kompakt", False):   # kp-Kompakt: Prüfzeilen-Schutz wie bisher (Peters Wort)
             return text
         pz = _nbf.pruefzeilen(text)
@@ -6072,6 +6122,10 @@ class RaKScribeApp(ctk.CTk):
             return None
         notizen = list(getattr(s.stand, "notizen", None) or []) if s.stand is not None else []
         pz = list(getattr(self, "_nb_eol_pruef", None) or [])
+        lp = list(getattr(self, "_nb_eol_leistung", None) or [])
+        notizen += [_nbf.pruef_notiz(z) for z in lp]      # ändert das Ziel nicht (Befund stimmt, nur die Leistung nicht)
+        if lp:
+            log(f"[SEITE] EOL: Leistung widerspricht Bild/Diktat ({len(lp)}×) → Notiz Schreibraum")
         ziel = s.ziel if self._nb_schreibraum_an() else _nbf.ZIEL_VIDIERLISTE
         if pz:
             notizen += [_nbf.pruef_notiz(z) for z in pz]
@@ -7298,7 +7352,7 @@ class RaKScribeApp(ctk.CTk):
                                   vorbefund=a.vorbefund() if hasattr(a, "vorbefund") else None,
                                   leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr,
                                   ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
-                                        else _nbf.ZIEL_VIDIERLISTE))
+                                        else _nbf.ZIEL_VIDIERLISTE), bild=self._senf_bild())
         except Exception:
             log_exception("[KOMPAKT] gemeinsame Kette nicht gestartet – Diktat wie bisher (Ergänzung)")
             self._nb = None
@@ -7327,7 +7381,7 @@ class RaKScribeApp(ctk.CTk):
             ctx = _pipeline_kontext(self._cas_hinweis_fuer_lauf(), self._ibl_fuer_lauf())
             ctx.log = log
             return _kp.vorschlag(a.leistungen if a.leistungen is not None else [], RADIOLOGY_TEMPLATES,  # Befundstand
-                                 senf=self._kp_senf_daten(), ctx=ctx,
+                                 senf=self._kp_senf_daten(), ctx=ctx, bild=self._senf_bild(),
                                  ibl_bausteine=bausteine,
                                  senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False)),
                                  senf_vorschlag=bool(getattr(CFG, "kompakt_senf_vorschlag", True)),
@@ -7673,6 +7727,7 @@ class RaKScribeApp(ctk.CTk):
             log(f"[SENF] {v.nr}: {anz[0]}" + (f" (nach {v.lesungen} Lesungen, Frist überschritten "
                                                 f"{v.zeitueberschreitungen}×)" if v.zeitueberschreitungen else ""))
             self._senf_zeigen(*anz)
+        self._senf_bild_neu()
         if weiter is not None:
             self.after(weiter, lambda: self._senf_takt(v))
 

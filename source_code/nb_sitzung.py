@@ -219,12 +219,13 @@ class Sitzung:
     """Nur-Befund-Stand eines Falls (≡ App.tsx nbFallStart/nbRechnen/nbZuruecksetzen). Keine Oberfläche, kein Modell."""
 
     def __init__(self, intern, templates, cas=None, ibl_saetze=(), ziel=None, senf=None, vorbefund=None,
-                 leistungen=None, kuerzel="", nr=""):
+                 leistungen=None, kuerzel="", nr="", bild=None):
         self.intern, self.templates, self.cas = intern, templates, cas
         self.ibl_saetze = list(ibl_saetze or [])
         self.ziel_start = ziel if ziel in nb.ZIELE else None
         self.senf, self.vorbefund, self.leistungen = senf, vorbefund, list(leistungen or [])
         self.kuerzel, self.nr = str(kuerzel or "").lower(), str(nr or "")
+        self.bild = bild             # seite-aus-plaza-bild-n1: Senf-Ablage mit Seitenmarkern (auch solange der Senf läuft)
         self.ereignisse, self.basis = [], ""
         self.letzter = None          # zuletzt von KaiScribe gesetzter Text (≠ Feld → von Hand geändert)
         self.stand = None
@@ -241,7 +242,7 @@ class Sitzung:
         return nb.fall_rendern(self.intern, list(ereignisse), self.templates, self.cas, self.ibl_saetze,
                                basis=self.basis if basis is None else basis, ziel_start=self.ziel_start,
                                senf=self.senf, vorbefund=self.vorbefund, leistungen=self.leistungen,
-                               antworten=self.antworten, kuerzel=self.kuerzel)
+                               antworten=self.antworten, kuerzel=self.kuerzel, bild=self.bild)
 
     def beschreiben(self, st, modell):
         """diagnose-beschreibung-n1 (≡ nurBefund.ts nbBeschreiben): fehlende Antworten holen (modell(prompt, system) →

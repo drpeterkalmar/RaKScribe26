@@ -36,6 +36,7 @@ import befundfeld as _bf
 import cas_vorlagen as cv
 import nervensono as _ns
 import normalgeruest as _ng
+import seitenregel as _sr
 import senf_anzeige as _senf
 
 KOMPAKT_STANDARD = ("kp",)
@@ -1210,6 +1211,7 @@ def senf_zeilen_im_text(text, titel, ibl_zeilen=()):
 def vorschlag(*args, **kwargs):
     """senf-rahmen-ohne-wort-n1 (Peter 17.12.2026): der Vorschlag (Feld, Hinweis-/Fußleiste, Farbzeilen) enthält nie das
     Wort „Senf“ – auch nicht aus Texten der VM. Sonst wie _vorschlag_roh."""
+    bild = kwargs.pop("bild", None)      # seite-aus-plaza-bild-n1: Senf-Ablage im Rohzustand (None = senf)
     v = _vorschlag_roh(*args, **kwargs)
     # kaiscribe-nervensono-n1 (Georg 17.12.2026): Blockade-Gerüst nie mit „Unauffälliger Befund.“ (Regel 3ae, Foto 16.12.)
     leist = args[0] if args else kwargs.get("leistungen")
@@ -1226,6 +1228,10 @@ def vorschlag(*args, **kwargs):
     # (Senf/IB Lab/Vorbefund-Diagnose → Normalsatz derselben Struktur/Seite raus; Mammographie unberührt)
     v.text, ns_h = _ng.normalsatz_abgleich(v.text, kz)
     v.hinweise = list(v.hinweise) + [h for h in ns_h if h not in v.hinweise]
+    # kaiscribe-seite-aus-plaza-bild-n1, Stufe „bild“: seitenlose Leistung → Seite aus dem Plaza-Marker; Widerspruch → rot
+    v.text, seite_da = _sr.vorschlag_anpassen(v.text, kz, bild if isinstance(bild, dict) else kwargs.get("senf"), leist)
+    for t in seite_da:
+        v.hinweise = [h for h in v.hinweise if h != _ng.SEITE_FEHLT.format(name=t)]
     v.hinweise = [w(h) for h in v.hinweise]
     v.senf_hinweise = [w(h) for h in v.senf_hinweise]
     v.senf_zeilen = [w(z) for z in v.senf_zeilen]
@@ -1891,20 +1897,20 @@ def kette_anzeige(text):
 
 
 def kette_sitzung(vorschlag_text, templates, cas=None, senf=None, vorbefund=None, leistungen=None, kuerzel="", nr="",
-                  ziel=None):
+                  ziel=None, bild=None):
     """Sitzung der gemeinsamen Kette für einen Kompakt-Fall: intern = Vorschlag, Feld = Vorschlag (nicht neu gerechnet –
     beim Öffnen sieht Peter genau kompakt.vorschlag). Erst das erste Ereignis rechnet."""
     import nb_sitzung as _nbs   # noqa: PLC0415
     s = _nbs.Sitzung(kette_intern(vorschlag_text), templates, cas, (), ziel=ziel, senf=senf, vorbefund=vorbefund,
-                     leistungen=list(leistungen or []), kuerzel=kuerzel, nr=nr)
+                     leistungen=list(leistungen or []), kuerzel=kuerzel, nr=nr, bild=bild)
     s.letzter = vorschlag_text
     return s
 
 
 def kette_rechnen(vorschlag_text, ereignisse, templates, cas=None, senf=None, vorbefund=None, leistungen=None,
-                  kuerzel="kp", antworten=None):
+                  kuerzel="kp", antworten=None, bild=None):
     """Vorschlag + Ereignisse → Stand (≡ kette_sitzung + Sitzung.ereignis je Ereignis; Soll-Fälle/Übung)."""
     import nur_befund as _nbm   # noqa: PLC0415
     return _nbm.fall_rendern(kette_intern(vorschlag_text), list(ereignisse or []), templates, cas, (), senf=senf,
                              vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten,
-                             kuerzel=kuerzel)
+                             kuerzel=kuerzel, bild=bild)

@@ -209,6 +209,7 @@ _LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "statu
 # Aufzählung (nur_befund_regeln.json ergebnis_aufzaehlung.kuerzel, rg + kp seit Peter 19.12. „Kompaktmodus mitverbessern“).
 # Gilt im Befund UND im Ergebnis (RH78: die Fibroostosen stehen dadurch auch im Befund – Nachtrag 13.3).
 _LAUF_KUERZEL = contextvars.ContextVar("nb_lauf_kuerzel", default=None)
+_LAUF_BILD = contextvars.ContextVar("nb_lauf_bild", default=None)   # Senf-Ablage (Seitenmarker) dieses Laufs
 
 
 def _lauf_an():
@@ -1579,6 +1580,7 @@ class Stand:
     beschrieben: List[str] = field(default_factory=list)     # … von der KI ergänzte Beschreibungssätze (farbig wie gekoppelt)
     beschreibungen: List[dict] = field(default_factory=list)  # … {titel, diktat, alt, neu} → Tagesliste (Wortlaut → Tabelle)
     hinweise_beschreibung: List[str] = field(default_factory=list)
+    leistung_pruefen: List[str] = field(default_factory=list)  # Stufe „bild“: nur die CAS-Leistung widerspricht → Schreibraum
 
     def als_dict(self):
         return dict(self.__dict__)
@@ -1635,16 +1637,21 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
 
 
 def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="", ziel_start=None, senf=None,
-                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None):
+                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None, bild=None):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
-    basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern."""
+    basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern.
+    bild = Senf-Ablage im Rohzustand (Seitenmarker, auch solange der Senf läuft; None = senf) – nur Stufe „bild“."""
     vt = ""
     if (basis or "").strip():
         intern, ibl_saetze = intern_aus_text(basis), []
     elif leistungen:   # n12 (RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage
         intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
-    st = rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
-                 vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
+    marke = _LAUF_BILD.set(bild if isinstance(bild, dict) else senf)
+    try:
+        st = rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
+                     vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
+    finally:
+        _LAUF_BILD.reset(marke)
     if vt and vt not in st.hinweise:
         st.hinweise.append(vt)
     # Nachtrag 9/10: Diktat ohne Vorlage → Hinweis je Leistung ohne Vorlage; Sammelposten wie „24/30“ bleiben still
@@ -2058,6 +2065,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     intern_neu, _aend = seitenregel.titel_angleichen(
         intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft != "senf"]
         + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel)
+    # kaiscribe-seite-aus-plaza-bild-n1 (Peter + Georg 22.12.2026), Stufe „bild“: Mehrheit aus Plaza-Marker, Diktat, Leistung
+    intern_neu, _aend, b_rot = seitenregel.bild_anwenden(
+        intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft != "senf"]
+        + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel, _LAUF_BILD.get(), leistungen)
     intern_neu = _seite_doppelt_weg(intern_neu, um)
 
     def herkunft(satz):
@@ -2076,8 +2087,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     gek = list(getattr(lv, "nachgezogen", []) or []) + gek
     m_rot = [z for z in mammo_rot_zeilen(intern_neu) if z not in rot_k]   # §14: Mammo-Prüfzeilen stehen schon im Abschnitt
     if quitt["alle"]:                 # „Prüfzeile weg“: alle bis dahin entstandenen Prüfzeilen erledigt (spätere bleiben)
-        rot_k, m_rot, vb_info["pruef"], st.rot = [], [], [], st.rot[quitt["bis"]:]
-    st.rot = rot_k + m_rot + [p for p in vb_info["pruef"] if p not in m_rot] + st.rot
+        rot_k, m_rot, b_rot, vb_info["pruef"], st.rot = [], [], [], [], st.rot[quitt["bis"]:]
+    st.rot = rot_k + m_rot + b_rot + [p for p in vb_info["pruef"] if p not in m_rot] + st.rot
     st.rot = [r for r in st.rot if _pz_norm(r) not in quitt["zeilen"]]
     if quitt["alle"] or quitt["zeilen"]:
         intern_neu = _pruefzeilen_raus(intern_neu, None if quitt["alle"] else quitt["zeilen"], behalten=st.rot)
@@ -2146,6 +2157,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # RH43 (Georg 18.12.2026): rg → Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung), sonst Variante (b)
     st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung)
+    st.leistung_pruefen = seitenregel.leistung_pruefen(intern_neu, kuerzel, _LAUF_BILD.get(), leistungen)
     st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
     if ns_h and not any(h.startswith("Normalsatz „") for h in st.hinweise):     # höchstens EINE Normalsatz-Prüfzeile
         st.hinweise += ns_h

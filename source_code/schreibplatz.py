@@ -370,7 +370,8 @@ def abgabe(d, text, ereignisse=None, stand=None, ton=None, jetzt=None, leistunge
     war = d.get("zustand")
     d["version"] = int(d.get("version") or 0) + 1
     d["fassungen"].append({"v": d["version"], "text": text, "zeit": _jetzt(jetzt), "ereignisse": list(ereignisse or []),
-                           "stand": {k: (stand or {}).get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen")
+                           "stand": {k: (stand or {}).get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen",
+                                                               "leistung_pruefen")
                                      if (stand or {}).get(k) is not None}, **({"ton": ton} if ton else {}),
                            **({"leistungen": [{"text": str(x.get("text") or ""), "seite": x.get("seite"),
                                                **({"modalitaet": x["modalitaet"]} if x.get("modalitaet") else {})}
@@ -476,7 +477,8 @@ def pruefzeilen(f):
     (EOL der EXE nimmt sie aus dem Text). → [Text ohne „⚠ Prüfen:“]"""
     out = []
     for z in nb.pruefzeilen(f.get("text") or "") + [n for n in ((f.get("stand") or {}).get("notizen") or [])
-                                                    if str(n).lower().startswith("prüfen")]:
+                                                    if str(n).lower().startswith("prüfen")] \
+            + list((f.get("stand") or {}).get("leistung_pruefen") or []):   # seite-aus-plaza-bild-n1
         t = re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?|^\s*Prüfen:\s*", "", str(z)).strip()
         if t and t not in out:
             out.append(t)

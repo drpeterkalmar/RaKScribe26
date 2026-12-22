@@ -265,6 +265,12 @@
   "satz-bibliothek-rest-1712",
   "satz-bibliothek-satz-falsch",
   "schulter-humeruskopf",
+  "seite-bild-ausnahmen",
+  "seite-bild-diktat-rot",
+  "seite-bild-kein-marker",
+  "seite-bild-leistung",
+  "seite-bild-mehrheit",
+  "seite-bild-seitenlos",
   "seitenregel-p1-diktat-gewinnt",
   "seitenregel-p2-leistung-eindeutig",
   "seitenregel-p3-beidseits",
@@ -2025,6 +2031,98 @@
   },
   "S56-KONVEXITAET-SKOLIOSE": {
    "fp": "dcb2b876041c1150",
+   "vermerk": ""
+  },
+  "BILD-LEISTUNG-FALSCH-RG": {
+   "fp": "73b47b058929b5f9",
+   "vermerk": ""
+  },
+  "BILD-LEISTUNG-FALSCH-KP": {
+   "fp": "634f0ca990bdb2a3",
+   "vermerk": ""
+  },
+  "BILD-ALLE-EINIG": {
+   "fp": "65c7a11a8f7003ba",
+   "vermerk": ""
+  },
+  "BILD-FALSCH-DIKTAT-LEISTUNG-EINIG": {
+   "fp": "2bb851c3a9119bb7",
+   "vermerk": ""
+  },
+  "BILD-DIKTAT-GEGEN-BEIDE-RG": {
+   "fp": "f0918b70e99e15ca",
+   "vermerk": ""
+  },
+  "BILD-DIKTAT-GEGEN-BEIDE-KP": {
+   "fp": "33ada5d6dbd7081d",
+   "vermerk": ""
+  },
+  "BILD-DIKTAT-GEGEN-BILD-HUEOP": {
+   "fp": "20c161895b02d0bd",
+   "vermerk": ""
+  },
+  "BILD-GEGEN-LEISTUNG-OHNE-DIKTAT-RG": {
+   "fp": "48a2a01bd25667aa",
+   "vermerk": ""
+  },
+  "BILD-GEGEN-LEISTUNG-OEFFNEN-KP": {
+   "fp": "befc14191f66fc08",
+   "vermerk": ""
+  },
+  "BILD-HUEOP-OHNE-DIKTATSEITE-RG": {
+   "fp": "f5dac89b4dd586a6",
+   "vermerk": ""
+  },
+  "BILD-HUEOP-OEFFNEN-KP": {
+   "fp": "0a7ee9f92c9c2ebd",
+   "vermerk": ""
+  },
+  "BILD-HUEOP-OEFFNEN-RG": {
+   "fp": "8c0d4f487ec2f026",
+   "vermerk": ""
+  },
+  "BILD-HUEOP-OHNE-MARKER": {
+   "fp": "8c35a56174396cb1",
+   "vermerk": ""
+  },
+  "BILD-FUSS-SEITENLOS": {
+   "fp": "a5af416ffe0f723c",
+   "vermerk": ""
+  },
+  "BILD-KEIN-MARKER": {
+   "fp": "3722c7cb8700f766",
+   "vermerk": ""
+  },
+  "BILD-NOCH-NICHT-DA": {
+   "fp": "0f7ffbceb0a1d81a",
+   "vermerk": ""
+  },
+  "BILD-ANDERES-GERAET": {
+   "fp": "06a94c9ed1b297e8",
+   "vermerk": ""
+  },
+  "BILD-SONO": {
+   "fp": "b78f68d96aad3516",
+   "vermerk": ""
+  },
+  "BILD-MAMMO": {
+   "fp": "25f599b231779c7e",
+   "vermerk": ""
+  },
+  "BILD-BEIDSEITS": {
+   "fp": "229711a1135c2c40",
+   "vermerk": ""
+  },
+  "BILD-BECKEN-HUEFTE": {
+   "fp": "1eebcfb940a359db",
+   "vermerk": ""
+  },
+  "BILD-BECKEN-HUEFTE-SEITENLOS": {
+   "fp": "b4d9fb6397a2bd70",
+   "vermerk": ""
+  },
+  "BILD-GANZBEIN-KNIE": {
+   "fp": "8b5412dc566a4762",
    "vermerk": ""
   }
  },
