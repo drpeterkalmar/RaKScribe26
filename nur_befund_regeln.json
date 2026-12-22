@@ -425,14 +425,14 @@
   "kp_an": false
  },
  "seitenregel": {
-  "_doc": "Seiten-Regel (kaiscribe-seitenregel-n1, Georg 21.12.2026 08:05 „Seite weglassen passt auch wenn die leistung eindeutig ist“ + 08:16 Zwischenlösung „Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“). EIN Schalter je Kürzel: aus = heutiges Verhalten (Titel-Seite wie bis 3.35.73), diktat = nur die diktierte Seite zählt (Leistung gibt nie eine Seite), voll = harte Regel 1–4 (Diktat gilt, sonst eindeutige Leistungsseite, Beidseits-Zwang entfällt, Diskrepanz-Prüfzeile NUR im Schreibraum/bei der Vidierung). rg UND kp aus, bis Georg (rg) bzw. Peter (kp) ausdrücklich umstellen (nach Regelung der MTD-Seitenkürzel). Rückweg: modus wieder „aus“. bild = Stufe aus kaiscribe-seite-aus-plaza-bild-n1 (Peter „Es soll einfach die untersuchte Seite sein“, Georg „Ja“ 22.12.2026 07:28): Mehrheit aus R/L-Marker der Plaza-Bilder (Senf-Ablage bildseite), Diktat und Leistung; Diktat gegen beide → rote Prüfzeile; nur Leistung widerspricht → Prüfzeile im Schreibraum; ohne sicheren Marker wie aus. bild_geraete = Geräte, deren Marker zählen (je Gerät erst ab ≥ 99 % richtig; Gerät aus der Liste nehmen = für dieses Gerät aus). Logik: source_code/seitenregel.py.",
+  "_doc": "Seiten-Regel (kaiscribe-seitenregel-n1, Georg 21.12.2026 08:05 „Seite weglassen passt auch wenn die leistung eindeutig ist“ + 08:16 Zwischenlösung „Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“). EIN Schalter je Kürzel: aus = heutiges Verhalten (Titel-Seite wie bis 3.35.73), diktat = nur die diktierte Seite zählt (Leistung gibt nie eine Seite), voll = harte Regel 1–4 (Diktat gilt, sonst eindeutige Leistungsseite, Beidseits-Zwang entfällt, Diskrepanz-Prüfzeile NUR im Schreibraum/bei der Vidierung). rg UND kp auf bild seit 22.12.2026 (Peter ~07:05 „Jetzt umsetzen“, Georg 07:28 „Ja“, je Gerät ≥ 99 % richtig). Unbekannte Kürzel bleiben aus. Rückweg: modus wieder „aus“, ein Gerät allein aus bild_geraete nehmen. bild = Stufe aus kaiscribe-seite-aus-plaza-bild-n1 (Peter „Es soll einfach die untersuchte Seite sein“, Georg „Ja“ 22.12.2026 07:28): Mehrheit aus R/L-Marker der Plaza-Bilder (Senf-Ablage bildseite), Diktat und Leistung; Diktat gegen beide → rote Prüfzeile; nur Leistung widerspricht → Prüfzeile im Schreibraum; ohne sicheren Marker wie aus. bild_geraete = Geräte, deren Marker zählen (je Gerät erst ab ≥ 99 % richtig; Gerät aus der Liste nehmen = für dieses Gerät aus). Logik: source_code/seitenregel.py.",
   "bild_geraete": [
    "Multix",
    "Luminos"
   ],
   "modus": {
-   "rg": "aus",
-   "kp": "aus"
+   "rg": "bild",
+   "kp": "bild"
   }
  },
  "schreibplatz": {

@@ -4715,15 +4715,15 @@
   },
   {
    "id": "seitenregel-schalter",
-   "titel": "Seiten-Regel hinter EINEM Schalter je Kürzel (nur_befund_regeln.json → seitenregel.modus: aus | diktat | voll); rg UND kp „aus“ = Verhalten Zeichen für Zeichen wie 3.35.73; umgestellt wird nur auf ausdrückliche Ansage (rg Georg, kp Peter), wenn die Leistungseingabe (MTD-Seitenkürzel) geregelt ist; Rückweg = modus „aus“",
+   "titel": "Seiten-Regel hinter EINEM Schalter je Kürzel (nur_befund_regeln.json → seitenregel.modus: aus | diktat | voll); rg UND kp seit 22.12.2026 „bild“ (Peter ~07:05 „Jetzt umsetzen“, Georg 07:28 „Ja“); „aus“ = Verhalten Zeichen für Zeichen wie 3.35.73; umgestellt wird nur auf ausdrückliche Ansage (rg Georg, kp Peter), wenn die Leistungseingabe (MTD-Seitenkürzel) geregelt ist; Rückweg = modus „aus“",
    "quelle": "Georg Riegler 21.12.2026 08:05 (Telegram RaK Sonstiges: „Passt. Seite weglassen passf auch wenn die leistung eindeutig ist. Genau das wollen wir ja in Zukunft“) + 08:16 Zwischenlösung („Bis es nicht geregelt ist müssen wir die seite immer dazusagen! Nur das gilt. Wenn das durch die leistung eingerichtet ist stellen wir um und machen bei diskrepanz einen Hinweis für den schreibraum“) – kaiscribe-seitenregel-n1, Grundlage BERICHT-SEITE-LEISTUNG-FEHLERQUOTE-N3.md",
-   "datum": "2026-12-21",
+   "datum": "2026-12-22",
    "status": "ergänzt",
    "pruefwort": {
     "nur_befund_regeln.json": [
      "\"seitenregel\": {",
-     "\"rg\": \"aus\"",
-     "\"kp\": \"aus\""
+     "\"rg\": \"bild\"",
+     "\"kp\": \"bild\""
     ],
     "source_code/seitenregel.py": [
      "def modus(kuerzel):",
@@ -4733,7 +4733,7 @@
      "intern_neu, _aend = seitenregel.titel_angleichen("
     ]
    },
-   "nur_rg": "Schalter: rg und kp „aus“ bis zur ausdrücklichen Ansage (Georg 21.12.2026 08:16)."
+   "nur_rg": "Schalter: rg auf „bild“ seit Georg 22.12.2026 07:28, kp seit Peter 22.12.2026; Rückweg „aus“."
   },
   {
    "id": "seitenregel-zwischenloesung",

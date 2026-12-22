@@ -1,5 +1,5 @@
 """Gate kaiscribe-seitenregel-n1 (Georg 21.12.2026 08:05 + Zwischenlösung 08:16): Seiten-Regel hinter EINEM Schalter.
- 1  Regeldatei: seitenregel.modus rg UND kp „aus“ (Umstellung nur auf ausdrückliche Ansage)
+ 1  Regeldatei: seitenregel.modus rg UND kp „bild“ (Ansage Peter + Georg 22.12.2026), unbekannte Kürzel „aus“
  2  aus = unverändert: titel_angleichen gibt den Text Zeichen für Zeichen zurück, keine Seiten-Prüfzeile im Schreibraum
  3  diktat: nur die diktierte Seite zählt (nie aus der Leistung); voll: Punkte 1–4 (Titel + Prüfzeilen)
  4  Prüfzeilen nur im Schreibraum (schreibplatz.risiko), nie im Befundtext/CAS, nie im Diktierweg (RaKScribe/nb_sitzung)
@@ -27,10 +27,10 @@ def check(name, ok, detail=""):
 
 # 1 Schalter
 r = json.loads((ROOT / "nur_befund_regeln.json").read_text(encoding="utf-8"))["seitenregel"]
-check("1 Regeldatei: rg aus, kp aus", r["modus"] == {"rg": "aus", "kp": "aus"}, r["modus"])
-check("1 modus(rg/kp/unbekannt) = aus", sr.modus("rg") == sr.modus("kp") == sr.modus("xy") == sr.modus("") == sr.AUS)
+check("1 Regeldatei: rg bild, kp bild", r["modus"] == {"rg": "bild", "kp": "bild"}, r["modus"])
+check("1 modus: rg/kp bild, unbekannt aus", sr.modus("rg") == sr.modus("kp") == sr.BILD and sr.modus("xy") == sr.modus("") == sr.AUS)
 sr.TEST_MODUS = {"rg": "voll"}
-check("1 TEST_MODUS je Kürzel (rg voll, kp bleibt aus)", sr.modus("rg") == sr.VOLL and sr.modus("kp") == sr.AUS)
+check("1 TEST_MODUS je Kürzel (rg voll, ungenanntes kp bleibt Vorgabe)", sr.modus("rg") == sr.VOLL and sr.modus("kp") == sr.BILD)
 sr.TEST_MODUS = "kaputt"
 check("1 unbekannte Stufe = aus", sr.modus("rg") == sr.AUS)
 sr.TEST_MODUS = None
@@ -40,6 +40,7 @@ S_OHNE = [("Kleiner Gelenkerguss.", "Kleiner Gelenkerguss.")]
 S_LI = [("Kniegelenk links.", "Kniegelenk links."), ("Kleiner Gelenkerguss.", "Kleiner Gelenkerguss.")]
 
 # 2 aus = unverändert
+sr.TEST_MODUS = "aus"
 for k in ("rg", "kp"):
     for s in (S_OHNE, S_LI):
         check(f"2 {k} aus: Text unverändert ({s[0][0]})", sr.titel_angleichen(KNIE_RE, s, k) == (KNIE_RE, []))
@@ -140,6 +141,7 @@ def fall(ereignisse=(), hand=False, zustand="r", kompakt=False, unberuehrt=True)
     return gez, s.bild
 
 
+sr.TEST_MODUS = "aus"
 check("6b Schalter aus → nichts", fall() == ([], None), fall())
 sr.TEST_MODUS = "bild"
 check("6b unberührt → genau einmal neu gezeigt", fall() == (["neu"], LI), fall())
