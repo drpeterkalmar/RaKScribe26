@@ -73,3 +73,6 @@ Live: noch nicht – heute wurde laufend diktiert und der Büro-PC für die Prob
 Eingespielt wird 3.35.32 heute ab 20:10 automatisch (mit Sicherung), danach kommt die Meldung.
 
 Arbeitsdateien: `~/cj/work/senf-vorschlag-wie-sm-n1/` (Senf-Abzüge maskiert, Tausch-Skripte, Freigabe-Log).
+
+## Nachtrag 22.12.2026 (kaiscribe-abnahme-451898-buero-pc-n1)
+- CAS-Probe 451898 am Büro-PC nachgeholt, 3.35.76: grün, storniert, #825 zu. Details: BERICHT-KAISCRIBE-ABNAHME-451898-BUERO-PC-N1.md.

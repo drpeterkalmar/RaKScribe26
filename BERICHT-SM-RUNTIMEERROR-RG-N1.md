@@ -78,3 +78,6 @@ Ab heute 17:30 wird sie eingespielt. Bei 3 Fehlern in Folge an einem PC kommt ei
   `build-exe.yml` mit release=true, dann `VM_SSH_HOST=dexa-vm-admin python3 tools/buero/vm_tausch_hetzner.py exe <Version> <sha256> <EXE>`
   (Zeitsperre Mo–Fr 06:30–20:10 beachten), danach Startzeilen je PC (RAKCLIENT04!) und `[SM] M:\Diktate lesbar` belegen, Abnahme 451898.
 - Bis dahin bekommt Georg (rg, RAKCLIENT04) weiter keinen Senf; die Wächter laufen mit 3.35.34.
+
+## Nachtrag 22.12.2026 (kaiscribe-abnahme-451898-buero-pc-n1)
+- Abnahme-Rest durch echte Fälle belegt (18. und 21.12., alle PCs mit „M:\Diktate lesbar“), keine Fehler-Datei bis 22.12. 18:00. Ursache vom 17.12. weiter unbewiesen.
