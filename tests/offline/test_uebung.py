@@ -455,7 +455,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "voruntersuchung",   # §14 besprochenes-bauen-n2: Mammo-Gerüst-Prüfzeile erkennen (ohne Netz)
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
-for _m in ("cas_auftrag.py", "nachbefund.py"):
+for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py"):
     _t = ast.parse((ROOT / "source_code" / _m).read_text(encoding="utf-8"))
     _imp = {a.name.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.Import) for a in n.names} | \
         {n.module.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.ImportFrom) and n.module}
@@ -466,8 +466,10 @@ nbm = ast.parse((ROOT / "source_code" / "nur_befund.py").read_text(encoding="utf
 nb_imp = {a.name.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
-      nb_imp <= {"__future__", "difflib", "json", "os", "re", "sys", "datetime", "dataclasses", "typing", "befund_regeln",
+      nb_imp <= {"__future__", "contextvars", "difflib", "json", "os", "re", "sys", "datetime", "dataclasses", "typing", "befund_regeln",
                  "cas_vorlagen", "normalgeruest",
+                 # kaiscribe-seitenregel-n1: Seiten-Regel (re + cas_vorlagen/normalgeruest/nur_befund, reine Funktionen)
+                 "seitenregel",
                  # grundgeruest-bau-b: Senf-Gliederung (kompakt.senf_stand, nur Lesen der übergebenen Ablage) und die
                  # Mammo-Regel (voruntersuchung.mammo_uebernehmen) – beide reine Funktionen ohne Netz/Unterprozess
                  "kompakt", "voruntersuchung",

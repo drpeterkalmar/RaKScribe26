@@ -216,7 +216,7 @@ function nummeriereBlock(lines: string[]): string[] {
   const zaehlbar = items.filter(i => !UNNUM_RE.test(texte.get(i)!));
   const out = [...lines];
   if (zaehlbar.length === 1) { // v3.18.3 (Peter 12.11.2026): EIN Ergebnispunkt wird nie nummeriert
-    out[zaehlbar[0]] = texte.get(zaehlbar[0])!;
+    for (const i of items) out[i] = texte.get(i)!; // auch Zeilen ohne Zählung (Vergleichssatz) verlieren eine alte Nummer
   } else {
     let n = 0;
     for (const i of items) {
@@ -2087,6 +2087,8 @@ const NERV_NAME = /(?:(?<![a-zäöüß])n\.|nervus|nerv)\s*(medianus|ulnaris|rad
 const NERV_PATHO = /verdick|auftreib|aufgetrieben|schwell|kompression|engpass|neurom|ödem|vergrößer|erhöht|hypoechogen|hyperäm|läsion|neuritis|irritation|luxation|instabil|einengung|kaliberschwank|neuropath|kompressions|syndrom|eingeengt|komprimiert/u;
 const BS_GROSS = /Beckenschiefstand von (\d+) mm(?:,\s*(rechts|links) tiefer(?:stehend)?)?/gu;
 const HIPPO_SATZ = /^(?:Geringer Beckenschiefstand|Beckenschiefstand von|Kein Beckenschiefstand|Beinlängendifferenz von|Keine Beinlängendifferenz)/u;
+// Sync: befund_regeln.py _VERGLEICHSSATZ (ohne Nummer, aber an erster Stelle – Georg 20.12.2026)
+const VERGLEICHSSATZ = /^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor|^im\s+vergleich\s+zu[rm]?\s+vor[^\n]*[^:\n]$/iu;
 const VERLAUF = /unverändert[a-zäöüß0-9_]*[^.]{0,60}(?:vor(?:untersuchung|befund|aufnahme)|vergleich)|vergleich zu[rm]? vor(?:untersuchung|aufnahme|befund)|befund(?:änderung|konstanz|progredienz)|zur voruntersuchung|größenkonstant/iu;
 const UEB = '(?:(?:Im [Üü]brigen|Ansonsten),?\\s+)?';
 const HUEFTKOPF_BDS = new RegExp('^' + UEB + '(?:[Oo]rdnungsgemäße|[Nn]ormale|[Rr]egelrechte) Stellung der normal geformten Hüftköpfe\\.$', 'u');
@@ -2575,7 +2577,7 @@ export function georg2311(report: string, diktat = '', templates?: VorlagenMap):
         }
       }
     }
-    const v = punkte.map((p, k) => (VERLAUF.test(ohneNum(p)) && !UNNUM_RE.test(ohneNum(p)) ? k : -1)).filter(k => k >= 0);
+    const v = punkte.map((p, k) => (VERLAUF.test(ohneNum(p)) && (!UNNUM_RE.test(ohneNum(p)) || VERGLEICHSSATZ.test(ohneNum(p))) ? k : -1)).filter(k => k >= 0);
     if (v.length && v[0] !== 0) {
       const [p] = punkte.splice(v[0], 1);
       punkte.unshift(p);

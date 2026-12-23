@@ -26,7 +26,7 @@ def check(name, ok, detail=""):
 VERBOTEN = re.compile(r"vertex-sa-key\.json|projects/rakscribe/|projects/895690562186|VERTEX_API_KEY|STT_KEY|PRAXIS_KEY"
                       r"|x-goog-api-key")
 AUSNAHMEN = {"testkosten.py", "e2e_v3_web.py", "e2e_einfuegen_web.py", "e2e_befund_aus_text_web.py",
-             "e2e_speechmike_web.py", "exe_ui_smoke.py", "exe_speechmike_smoke.py"}
+             "e2e_speechmike_web.py", "exe_ui_smoke.py", "exe_speechmike_smoke.py", "e2e_uebung_web.py"}
 treffer = []
 for f in sorted((ROOT / "tools").rglob("*.py")):
     if f.name in AUSNAHMEN or "buero" in f.parts:
@@ -149,6 +149,21 @@ for f in ("verify_knie.py", "verify_sprunggelenk.py", "verify_flachprofil.py", "
 KAIFORMAT = re.compile("Anthropic API " + "KaiFormat" + r"|ANTHROPIC_API_KEY|KAIFORMAT_[A-Z_]*KEY")
 ANTH_REST = re.compile(r"api\.anthropic\.com|x-api-key")
 DIESE = pathlib.Path(__file__).resolve()
+
+
+def anth_erlaubt(txt):
+    """Kanban #578: zwei saubere Fälle neben testkosten.py. (1) Browser-E2E, das den Host nur abfängt (.route) bzw. in der
+    Ziel-Erlaubnisliste (Regex) nennt. (2) eigener Aufruf, aber JEDER Schlüssel aus testkosten (Konto B), mit
+    BUCH.pruefen(…KONTO_ANTHROPIC_B) und BUCH.buchen("anthropic", …)."""
+    zeilen = [z for z in txt.splitlines() if ANTH_REST.search(z)
+              and not re.search(r"""\.route\(\s*["']https://api\.anthropic\.com/""", z) and r"api\.anthropic\.com" not in z]
+    if not zeilen:
+        return True
+    schluessel = re.findall(r"""["']x-api-key["']\s*:\s*([\w.]+(?:\(\))?)""", txt)
+    return bool(schluessel) and all(k == "tk._anthropic_key()" for k in schluessel) \
+        and bool(re.search(r"BUCH\.pruefen\(.*KONTO_ANTHROPIC_B", txt)) and 'BUCH.buchen("anthropic"' in txt
+
+
 treffer, rest = [], []
 dateien = [f for d in ("tools", "tests") for e in ("*.py", "*.sh", "*.ps1", "*.js", "*.mjs")
            for f in (ROOT / d).rglob(e) if "node_modules" not in f.parts]
@@ -160,11 +175,19 @@ for f in sorted(set(dateien)):
     treffer += [f"{f.relative_to(ROOT)}:{i}" for i, z in enumerate(txt.splitlines(), 1) if KAIFORMAT.search(z)]
     # sonnet-n2: tools/buero/kaiscribe_anthropic.py ist BETRIEB am Büro-PC (Schlüssel Konto A aus der Windows-
     # Anmeldeinformation, nur ein 5-Token-Prüfaufruf beim Umstellen) – kein Testskript, liest nie Vaultwarden/Umgebung
-    if f.name not in ("testkosten.py", "kaiscribe_anthropic.py") and ANTH_REST.search(txt):
+    if f.name not in ("testkosten.py", "kaiscribe_anthropic.py") and ANTH_REST.search(txt) and not anth_erlaubt(txt):
         rest.append(str(f.relative_to(ROOT)))
 check("kein Testskript liest den KaiFormat-Schlüssel (Vaultwarden „…KaiFormat“ / ANTHROPIC_API_KEY)", not treffer,
       ", ".join(treffer[:12]))
-check("Anthropic-REST nur in tools/testkosten.py", not rest, str(rest))
+check("Anthropic-REST nur in tools/testkosten.py bzw. mit dessen Schlüssel, Grenze und Buchung", not rest, str(rest))
+DIREKT = 'urllib.request.Request("https://api.anthropic.com/v1/messages", headers={"x-api-key": %s})\n'
+GRENZE, BUCHUNG = "tk.BUCH.pruefen(1, konto=tk.KONTO_ANTHROPIC_B)\n", 'tk.BUCH.buchen("anthropic", m)\n'
+TESTKEY = DIREKT % "tk._anthropic_key()"
+check("… Gegenprobe: eigener Schlüssel, fehlende Grenze oder fehlende Buchung fallen auf",
+      anth_erlaubt(GRENZE + TESTKEY + BUCHUNG) and not anth_erlaubt(TESTKEY + BUCHUNG)
+      and not anth_erlaubt(GRENZE + TESTKEY) and not anth_erlaubt(GRENZE + DIREKT % "key" + BUCHUNG)
+      and not anth_erlaubt(GRENZE + TESTKEY + BUCHUNG + DIREKT % "key")
+      and not anth_erlaubt('ctx.route("https://api.anthropic.com/**", anth)\n' + DIREKT % "key"))
 check("Vaultwarden-Name des Testschlüssels exakt", tk.VW_TESTSCHLUESSEL == "Anthropic API KaiTest (Konto B)")
 geholt = []
 fake_vw = type(sys)("vw_get")

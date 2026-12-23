@@ -5,7 +5,7 @@ dem Diktat und Einsetzen nach der KI) kommen nur Messzeilen, aus denen eine akti
 ibl/regeln/<modul>.toml) einen Ergebnispunkt gemacht hat; Ergebnispunkte unverändert und vollständig.
 Fälle: Peters Foto (Werte ohne Patientendaten, Texte wie ris-mods ibl/vorbefund.py sie bildet), ris-mods ibl/beispiele
 frog_beidseits/frog_pes_planus, Hersteller-Fixtures FROG d.p./seitlich, HIPPO und KOALA je mit und ohne Regeltreffer,
-Diktat-Abgleich weggefilterter Werte, Gen-Prompt, Modul ohne Filter (SQUIRREL/Rho/PANDA; LAMA seit 17.11.2026 eigener Weg) bit-gleich zu 3.18.7
+Diktat-Abgleich weggefilterter Werte, Gen-Prompt, Modul ohne Filter (SQUIRREL; LAMA/Rho/PANDA seit 17.–19.11.2026 eigene Wege) bit-gleich zu 3.18.7
 (Schnappschuss tests/offline/snapshots/ibl_ohne_filter.json, erzeugt mit dem Code von 3.18.7).
 Aufruf: python3 tests/offline/test_ibl_nur_auffaellig.py"""
 import json, pathlib, sys
@@ -226,6 +226,15 @@ for f in snap:
         # v3.19.10 (Georg 18.11.2026, RH 57): von Rho setzt KaiScribe nichts mehr ein (Text nur über den Formatierer)
         e = I.einsetzen(f["bericht"], b, diktat=f["diktat"], templates=T)
         check(f"v3.19.10: {f['name']} – nichts von Rho eingesetzt, kein Gerüst, kein Prompt",
+              e.report == f["bericht"] and not e.zeilen and I.geruest(b, None, T) is None and I.prompt_block(b) == ""
+              and I.auffaellige_zeilen(b) == [], e.report)
+        continue
+    if f["name"] == "panda":
+        # v3.19.12 (Georg 18.11.2026): PANDA kommt nur noch als fertiger Knochenalter-Ergebnisbefund des Abholers ≥ 1.3.10;
+        # ohne diesen Text (alter Baustein mit bloßen Messzeilen, wie im Schnappschuss) setzt KaiScribe nichts ein.
+        # Den Weg MIT Text prüft test_ibl_panda_text.py (Kanban #578)
+        e = I.einsetzen(f["bericht"], b, diktat=f["diktat"], templates=T)
+        check("v3.19.12: panda ohne Ergebnisbefund – nichts eingesetzt, kein Gerüst, kein Prompt",
               e.report == f["bericht"] and not e.zeilen and I.geruest(b, None, T) is None and I.prompt_block(b) == ""
               and I.auffaellige_zeilen(b) == [], e.report)
         continue

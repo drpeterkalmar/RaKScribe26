@@ -2741,6 +2741,8 @@ class RaKScribeApp(ctk.CTk):
         log("[UI] Zurücksetzen angefordert. Lösche Transkription, Befund und Aufnahmedaten.")
         if aktion not in ("stop_und_reset", "abbrechen"):   # kaiscribe-georg-2011-n1: „↶ Rückgängig“ holt den Stand zurück
             self._stand_merken()                            # (nicht das halbe Diktat einer verworfenen Aufnahme)
+        elif self._ergaenzt_befund():   # Kanban #518 (kp 23.11.2026, 2×): F1/F9 während einer Ergänzung – rechts steht ein
+            self._stand_merken(diktat=getattr(self, "_basis", "") or "")   # fertiger Befund, der bleibt zurückholbar
         self.final_transcript = ""
         self.stream_transcript = ""
         self.stream_interim = ""
@@ -3888,10 +3890,18 @@ class RaKScribeApp(ctk.CTk):
         except Exception:
             pass
 
-    def _stand_merken(self):
-        """Diktat + Befund vor dem Löschen merken (Rückgängig-Knopf); nur wenn etwas dasteht."""
+    def _ergaenzt_befund(self):
+        """Ergänzt die laufende Aufnahme/Verarbeitung einen Befund, der beim Record schon rechts stand?"""
+        einbau = getattr(self, "_einbau", None)
+        if einbau == NB_EINBAU:
+            return bool((getattr(self, "_vor_lauf", "") or "").strip())
+        return _bf.ergaenzung_laeuft(einbau, self._erg_ziel_gilt())
+
+    def _stand_merken(self, diktat=None):
+        """Diktat + Befund vor dem Löschen merken (Rückgängig-Knopf); nur wenn etwas dasteht. diktat = dieser Text statt
+        des linken Felds (dort steht während einer Aufnahme das halbe, verworfene Diktat)."""
         try:
-            d = self.transcript_text.get("1.0", "end-1c")
+            d = self.transcript_text.get("1.0", "end-1c") if diktat is None else diktat
             b = self.result_text.get("1.0", "end-1c")
         except Exception:
             return

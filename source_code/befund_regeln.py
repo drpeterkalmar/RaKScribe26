@@ -327,7 +327,8 @@ def _nummeriere_block(lines):
     zaehlbar = [i for i in items if not _UNNUM_RE.match(texte[i])]
     out = list(lines)
     if len(zaehlbar) == 1:  # v3.18.3 (Peter 12.11.2026): EIN Ergebnispunkt wird nie nummeriert, auch eine Pathologie
-        out[zaehlbar[0]] = texte[zaehlbar[0]]
+        for i in items:     # auch die Zeilen ohne Zählung (Vergleichssatz) verlieren eine alte Nummer
+            out[i] = texte[i]
     else:
         n = 0
         for i in items:
@@ -2760,6 +2761,10 @@ _NERV_UNAUF_DIKTAT = re.compile(r"un[\s-]?auff(?:ä|ae)llig|regelrecht|o\.\s?b\.
 _BS_GROSS = re.compile(r"Beckenschiefstand von (\d+) mm(?:,\s*(rechts|links) tiefer(?:stehend)?)?")
 _HIPPO_SATZ = re.compile(r"^(?:Geringer Beckenschiefstand|Beckenschiefstand von|Kein Beckenschiefstand|Beinlängendifferenz von|"
                          r"Keine Beinlängendifferenz)")
+# Vergleichssatz (seit rh9-n2, Georg 20.12.2026, ohne Nummer): auch er gehört an die ERSTE Stelle – nicht die Überschrift
+# „Vergleich zur Voruntersuchung vom …:“ und nicht „Anmerkung: …“. Sync: befundRegeln.ts VERGLEICHSSATZ
+_VERGLEICHSSATZ = re.compile(r"^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor"
+                             r"|^im\s+vergleich\s+zu[rm]?\s+vor[^\n]*[^:\n]$", re.I)
 _VERLAUF = re.compile(r"unverändert\w*[^.]{0,60}(?:vor(?:untersuchung|befund|aufnahme)|vergleich)|"
                       r"vergleich zu[rm]? vor(?:untersuchung|aufnahme|befund)|befund(?:änderung|konstanz|progredienz)|"
                       r"zur voruntersuchung|größenkonstant", re.I)
@@ -3210,7 +3215,8 @@ def georg_2311(report, diktat="", templates=None):
                     punkte.insert(0, satz)
                     aend.append(f"Nerv unauffällig: {satz}")
         # 65 Verlauf zuerst
-        v = [k for k, p in enumerate(punkte) if _VERLAUF.search(_punkt(p)) and not _UNNUM_RE.match(_punkt(p))]
+        v = [k for k, p in enumerate(punkte) if _VERLAUF.search(_punkt(p))
+             and (not _UNNUM_RE.match(_punkt(p)) or _VERGLEICHSSATZ.match(_punkt(p)))]
         if v and v[0] != 0:
             p = punkte.pop(v[0])
             punkte.insert(0, p)

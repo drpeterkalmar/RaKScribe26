@@ -392,6 +392,37 @@ app.reset_dictation()
 check("F1 Neu: Feld leer, Reset-Stand und Strg+Z verworfen", app.result_text.text == "" and app._stand_erst is None
       and app._rueck is None and app._stand_ks is None)
 
+# 2h'. Kanban #518 (kp 23.11.2026, 2×): F1/F9 WÄHREND einer Ergänzung (Aufnahme bzw. Pause) – der Befund, der schon rechts
+# stand, ist über „↶ Rückgängig“ wieder da; das halbe, verworfene Diktat nicht. Neuer Befund: wie bisher nichts gemerkt.
+def f1_waehrend(rechts, pause, **kw):
+    app, tb = neue_app(rechts, **kw)
+    app._letzter_stand = None
+    mod._chirp3_worker = lambda pcm, sr, loc, token: ""
+    mod.speech_client = S.FakeSpeechClient(S.streaming_stub())
+    app.sm_record()
+    S.pump(app, lambda: len(app._aufnahme.puffer) >= 6)
+    if pause:
+        app.sm_record()
+        S.pump(app, lambda: False, 0.3)
+    zustand = app._job.zustand
+    app.transcript_text.insert("end", "halbes Diktat")
+    app.reset_dictation()
+    leer = app.result_text.text == ""
+    app._aufnahme_stoppen()
+    return app, zustand, leer
+
+
+for name, kw in (("Ergänzung ohne Cursor", {}), ("Ergänzung an Cursor-Stelle", {"fokus": True, "insert": pos})):
+    for pause in (False, True):
+        app, zustand, leer = f1_waehrend(BEFUND, pause, **kw)
+        check(f"F1 während {name} ({'Pause' if pause else 'Aufnahme'}): Feld leer, „Rückgängig“ holt den Befund zurück",
+              zustand == ("PAUSED" if pause else "RECORDING") and leer and app.rueckgaengig()
+              and app.result_text.text == BEFUND and "halbes Diktat" not in app.transcript_text.text,
+              f"{zustand} {leer} {app.result_text.text[:60]!r} {app.transcript_text.text!r}")
+app, zustand, leer = f1_waehrend("", False)
+check("F1 während eines NEUEN Befunds: halbes Diktat wird wie bisher nicht gemerkt", leer and not app.rueckgaengig()
+      and app.result_text.text == "")
+
 # 2i. SpeechMike-INS ohne neue Aufnahme baut einen stehenden Befund nicht still neu
 LLM["antwort"], LLM["prompts"] = NEU1, []
 app, tb = neue_app()
