@@ -128,11 +128,11 @@ z = M.senf_zeilen(ABLAGE, True, ibl_module=set())
 check("SM_IBL ohne FROG-Satz: Rahmen = Soll-Bild RH 44 (Befund/Nebenbefund/Ergebnis, Sammelblock mit ⚠ + IB Lab, "
       "Vergleich am Ende)",
       # senf-sm-ibl-block-doppelt-n1: ⚠ ganz oben; im SM-Rahmen keine Leerzeilen (kaiscribe-sm-becken-n1)
-      z == ("fertig", [R0, PRUEF] + BLOCK + ["IB Lab:", FROG, "Vergleich: ohne Voraufnahme", R1]), "\n".join(z[1]))
+      z == ("fertig", [PRUEF] + BLOCK + ["IB Lab:", FROG, "Vergleich: ohne Voraufnahme", R1]), "\n".join(z[1]))
 check("… ohne SM_IBL genauso", M.senf_zeilen(ABLAGE, False) == z, M.senf_zeilen(ABLAGE, False))
 z2 = M.senf_zeilen(ABLAGE, True, ibl_module={"frog"})
 check("SM_IBL fügt FROG selbst ein → nur die FROG-Zeile fehlt im Rahmen, Sammelblock (⚠) bleibt",
-      z2 == ("fertig", [R0, PRUEF] + BLOCK + ["Vergleich: ohne Voraufnahme", R1]), "\n".join(z2[1]))
+      z2 == ("fertig", [PRUEF] + BLOCK + ["Vergleich: ohne Voraufnahme", R1]), "\n".join(z2[1]))
 check("SM_IBL-Module unbekannt (None) → wie bis 3.33.13 (IB-Lab-Zeile weg)", M.senf_zeilen(ABLAGE, True) == z2)
 zu, t = S.anzeige(ABLAGE)
 f = t.split("\n")
@@ -248,7 +248,7 @@ api.wins.append((100, 7, "CASOnline Diktat - Test *** User: kp"))
 api.texte["E100"] = "Diktat vom Arzt."
 takte(8)
 t1 = api.texte["E100"]
-check("Wächter: SM_IBL hat (noch) nichts zu FROG → FROG-Zeile im Rahmen-Sammelblock", FROG in t1 and R0 in t1, t1)
+check("Wächter: SM_IBL hat (noch) nichts zu FROG → FROG-Zeile im Rahmen-Sammelblock", FROG in t1 and R1 in t1 and R0 not in t1, t1)
 ibl_box["l"] = [FROG_BAUSTEIN]                 # FROG-Satz kommt später in der IB-Lab-Ablage an
 takte(60, 1.0)
 t2 = api.texte["E100"]

@@ -98,10 +98,10 @@ class Api:
         self.texte[edit] = M.ohne_marken(self.texte.get(edit, ""))
         return True, 2, ""
 
-    def einfuegen_vor(self, edit, text, zeile):
+    def einfuegen_vor(self, edit, text, zeile, index=None):
         self.aufrufe.append(("vor", text, zeile))
         t = self.texte.get(edit, "")
-        i = t.rfind(zeile)
+        i = t.rfind(zeile) if index is None else M.zeilen_anfang(t, index, zeile)
         if i < 0:
             return False, "Rahmen-Ende nicht gefunden"
         i = max(t.rfind("\r", 0, i), t.rfind("\n", 0, i)) + 1
@@ -165,7 +165,8 @@ check("A0 Bagatelle erkannt: HIPPO < 10 mm ja, 10 mm nein, anderes Modul nie",
 check("A1 HIPPO nur mit Bagatellen → kein SM_IBL-Block",
       M.ibl_zeilen(M.ibl_bausteine_lesen(ABL, NR_A)) == [], M.ibl_zeilen(M.ibl_bausteine_lesen(ABL, NR_A)))
 t, _ = fenster(SENF_A, NR_A)
-SOLL_A = ["Diktat.", R0, LWS_U, BUE_U, R1]
+# befund-gliederung-mehrere-regionen-n1 (Peter 22.12.2026): mehrere Untersuchungen = Leerzeile dazwischen, IB Lab in Befund/Ergebnis
+SOLL_A = ["Diktat.", "", LWS_U, "", BUE_U, R1]
 check("A2 SpeechMagic-Fenster RH 41 = Soll: nur die zwei Titel, kein HIPPO-Block, kein ⚠, keine leere Überschrift",
       t == SOLL_A, "\n".join(t))
 check("A3 … abgleich_klar mit den Original-SM_IBL-Texten: kein „meldet“-⚠ für 1 mm / 3 mm",
@@ -179,11 +180,12 @@ ibl_ablegen(NR_B, "hippo", ["Becken a.p.:"], ["Beckenschiefstand von 12 mm, rech
                         "ergebnis_becken": ["Beckenschiefstand von 12 mm, rechts tieferstehend."]})
 SENF_B = dict(SENF_A, nr=NR_B)
 t, _ = fenster(SENF_B, NR_B)
-SOLL_B = ["Diktat.", R0, LWS_U, BUE_U, "IB Lab (HIPPO):", SAETZE_B[0], R1]
-check("B1 HIPPO 12 mm: Satz im Block unter „Röntgen des Beckens“, 3 mm fällt weg, KEIN zusätzliches ⚠",
+SOLL_B = ["Diktat.", "", LWS_U, "", "Röntgen des Beckens:", "Befund: " + SAETZE_B[0] + " Sonst unauffällig.",
+          "Ergebnis: " + SAETZE_B[0], R1]
+check("B1 HIPPO 12 mm: Satz in Befund und Ergebnis des Beckens, 3 mm fällt weg, KEIN zusätzliches ⚠",
       t == SOLL_B, "\n".join(t))
-check("B2 … nichts doppelt: der 12-mm-Satz genau einmal, keine „nicht genannt“-Zeile",
-      sum(SAETZE_B[0].rstrip(".") in z for z in t) == 1 and not any("nicht genannt" in z for z in t), t)
+check("B2 … nichts doppelt: der 12-mm-Satz je einmal in Befund und Ergebnis, keine „nicht genannt“-Zeile",
+      sum(SAETZE_B[0].rstrip(".") in z for z in t) == 2 and not any("nicht genannt" in z for z in t), t)
 
 # ───────────────────────── C: RH 87 Becken, Titel fehlte ─────────────────────────
 NR_C = "20991216087"
@@ -198,7 +200,7 @@ SENF_C = ablage(NR_C, "auffaellig", ["(Senf zu HIPPO: unauffällig)", "RH 87 · 
                               {"art": "klammer", "modul": "hippo", "text": "Senf: unauffällig"}]},
                 senf_original=["RH 87 · bü · unauffällig (Vergleich: Voraufnahme vor 2 J)"])
 t, api_c = fenster(SENF_C, NR_C)
-SOLL_C = ["Diktat.", R0, "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+SOLL_C = ["Diktat.", "", "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
           "Röntgen des Beckens:", "IB Lab (HIPPO):", SAETZE_C[0], "Grenzwertige Überdachung des rechten Hüftkopfes.",
           "Vergleich: Voraufnahme vor 2 J", R1]
 check("C1 SpeechMagic-Fenster RH 87 = Soll: ⚠ oben, Titel „Röntgen des Beckens:“, HIPPO darunter, Vergleich zuletzt",
@@ -207,7 +209,7 @@ check("C2 … in EINEM Einfügen", len(api_c.aufrufe) == 1, api_c.aufrufe)
 st, zc = M.senf_zeilen(SENF_C, True, ibl_module={"hippo"},
                        ibl_texte={"hippo": [SAETZE_C[0], "Grenzwertige Überdachung des rechten Hüftkopfes."]})
 check("C3 senf_zeilen allein: Titel steht auch ohne eigene Senf-Zeile („titel_leer“), nur wenn SM_IBL darunter einfügt",
-      zc == [R0, SOLL_C[2], "Röntgen des Beckens:", "Vergleich: Voraufnahme vor 2 J", R1]
+      zc == [SOLL_C[2], "Röntgen des Beckens:", "Vergleich: Voraufnahme vor 2 J", R1]
       and "Röntgen des Beckens:" not in M.senf_zeilen(SENF_C, False)[1], (zc, M.senf_zeilen(SENF_C, False)))
 
 # ───────────────────────── D: IB Lab ohne Abweichung ─────────────────────────
@@ -219,7 +221,7 @@ SENF_D = ablage(NR_D, "auffaellig", ["RH 11 · fussr · Befund: Hallux valgus re
                                      "valgus rechts.", "RH 11 · Vergleich: ohne Voraufnahme"],
                 [fall("011", "fussr", {"fussr": "Röntgen des rechten Fußes in 2 Ebenen"}, "auffaellig")])
 t, _ = fenster(SENF_D, NR_D)
-SOLL_D = ["Diktat.", R0, "Röntgen des rechten Fußes in 2 Ebenen:", "Befund: Hallux valgus rechts.",
+SOLL_D = ["Diktat.", "", "Röntgen des rechten Fußes in 2 Ebenen:", "Befund: Hallux valgus rechts.",
           "Ergebnis: Hallux valgus rechts.", "IB Lab (FROG):", FROG_BT["stellung"][0], "Hallux valgus rechts.",
           "Vergleich: ohne Voraufnahme", R1]
 check("D1 IB Lab = Senf (Hallux valgus): FROG-Block unter dem Fuß, kein ⚠, keine Sammel-Überschrift",
@@ -251,11 +253,10 @@ ibl_ablegen(NR_F, "hippo", ["Becken a.p.:"], ["Beckenschiefstand von 15 mm, link
             befundtext={"format": 1, "saetze": ["Beckenschiefstand von 15 mm, links tieferstehend."], "ergebnis": ""})
 takte(w, uhr, 40, 1.0)
 t2 = api.texte["E100"].split("\n")
-SOLL_F = ["Diktat.", R0, "Röntgen des Beckens:", "Befund: Coxarthrose rechts.", "IB Lab (HIPPO):",
-          "Beckenschiefstand von 15 mm, links tieferstehend.", "Röntgen der LWS in 2 Ebenen:", "Befund: Osteochondrose.",
-          "Vergleich: ohne Voraufnahme", R1]
+SOLL_F = ["Diktat.", "", "Röntgen des Beckens:", "Befund: Coxarthrose rechts.",
+          "Beckenschiefstand von 15 mm, links tieferstehend.", "", "Röntgen der LWS in 2 Ebenen:", "Befund: Osteochondrose.", R1]
 check("F1 später HIPPO-Satz: unter „Röntgen des Beckens“, vor dem LWS-Block (nicht ans Ende)",
-      R0 in t1 and t2 == SOLL_F, "\n".join(t2))
+      R0 not in t1 and R1 in t1 and t2 == SOLL_F, "\n".join(t2))
 
 # ───────────────────────── G: KaiScribe-Senf-Feld ─────────────────────────
 G = ablage("20991216045", "auffaellig", ["⚠ Prüfen: Seite IB Lab", "RH 45 · lws · Osteochondrose"],

@@ -208,7 +208,7 @@ takte(w2, uhr, 20, 0.5)
 t = api2.texte["E100"]
 check("Nachfolger: Diktat „vom Vorgänger übernommen“, Senf genau einmal eingefügt",
       any("vom Vorgänger übernommen" in l for l in logs2) and t.count("TESTBEFUND Gelenkerguss") == 1
-      and t.count(R0) == 1 and api2.pastes == 1, (t, logs2))
+      and R0 not in t and api2.pastes == 1, (t, logs2))
 takte(w2, uhr, 60, 1.0)
 check("… weitere Takte: nichts doppelt", api2.pastes == 1)
 # Hänger, Nachfolger fügt ein, und der alte Aufruf käme doch noch (abbruch) → nie doppelt

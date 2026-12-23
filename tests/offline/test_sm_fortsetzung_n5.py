@@ -233,7 +233,7 @@ VORLAGE = ("Vorlagensatz Knie: Röntgen Knie in zwei Ebenen. Gelenkspalt erhalte
 
 def senf_bearbeitet(alt, fremd=False):
     """Rahmen-Inhalt vom Arzt bearbeitet (keine eigene Zeile mehr wörtlich)."""
-    aus, im = [], False
+    aus, im = [], M.rahmen()[0] not in alt      # befund-gliederung-mehrere-regionen-n1: kein oberer Strich mehr
     for z in zeilen(alt):
         k = z.strip()
         if k in M.RAHMEN_ZEILEN:
@@ -272,11 +272,13 @@ def typ_b(fremd=False, vorlage="", nur_floskel=False):
 
 
 w, api, logs, m = typ_b()
-check("B0. Ausgangslage RH039: eigene Zeilen 0 wörtlich, ohne KS 0, Rahmen ja/nein, ≥ 200 Zeichen, ≥ 95 %",
-      m["eigene_neu"] == 0 and m["alt_eigen"] == 0 and m["rahmen_alt"] and not m["rahmen_neu"] and m["alt_ohne_rahmen"] >= 200
+check("B0. Ausgangslage RH039: eigene Zeilen 0 wörtlich, Rahmen ja/nein, ≥ 200 Zeichen, ≥ 95 %",
+      m["eigene_neu"] == 0 and m["folge_rahmen"] == 100 and m["rahmen_alt"] and not m["rahmen_neu"] and m["alt_ohne_rahmen"] >= 200
       and m["folge_ohne_rahmen_genau"] >= 95, m)
-check("B1. RH039 → Fortsetzung „Rahmen weg, Text sonst gleich“, kein „unklar“, nichts eingefügt",
-      fortsetzung(logs, wie="Rahmen weg, Text sonst gleich") and zahl(logs, "Diktatnummer unklar") == 0
+# befund-gliederung-mehrere-regionen-n1: ohne oberen Strich gelten ganz umgeschriebene Vorschlagszeilen als Arzttext –
+# der Beleg läuft dann über „Text ohne KaiScribe-Zeilen wieder da“ (gleich streng: ganzer Text wörtlich)
+check("B1. RH039 → Fortsetzung („Rahmen weg“ oder Text wörtlich wieder da), kein „unklar“, nichts eingefügt",
+      fortsetzung(logs) and zahl(logs, "Diktatnummer unklar") == 0
       and len(api.einfuege) == 1, logs[-4:])
 w, api, logs, m = typ_b(vorlage=VORLAGE)
 check("B2. RH039 mit diktierter Vorlage außerhalb des Rahmens → Fortsetzung (Weg „ohne KaiScribe-Zeilen“ oder „Rahmen weg“)",

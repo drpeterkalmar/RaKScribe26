@@ -20,9 +20,9 @@ RAHMEN = M.rahmen()   # senf-rahmen-ohne-wort-n1: nur Striche
 def sm(*a, **k):
     z, zs = M.senf_zeilen(*a, **k)
     if z == "fertig":
-        assert zs[0] == RAHMEN[0] and zs[-1] == RAHMEN[1] and not any("[SENF" in x for x in zs), zs
+        assert RAHMEN[0] not in zs and zs[-1] == RAHMEN[1] and not any("[SENF" in x for x in zs), zs
         # senf-struktur-aufraeumen-n1: Leerzeilen zwischen den Blöcken prüft test_senf_struktur.py – hier ohne
-        return z, [x for x in zs[1:-1] if x]
+        return z, [x for x in zs[:-1] if x]
     return z, zs
 
 
@@ -63,14 +63,14 @@ D = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1 mit Höhenminde
                           "RH 102 · bü · bü: unauffällig"], [fall(1, "lws,bü")])
 z = sm(D)
 check("zwei Untersuchungen getrennt: eigener Titel je Block, unauffälliger Block als EINE Zeile",
-      z == ("fertig", ["LWS:", "Osteochondrose L5/S1 mit Höhenminderung. (ohne Voraufnahme)",
+      z == ("fertig", ["LWS:", "Osteochondrose L5/S1 mit Höhenminderung.",
                        "bü: unauffällig"]), z)
 z = sm(D, leistungen=LEISTUNGEN)
 check("… mit CAS-Leistungen lesbar: „[SENF] Beckenübersicht: unauffällig“",
       z[1][0] == "LWS in 2 Ebenen:" and z[1][2] == "Beckenübersicht: unauffällig", z)
 f = feld(D)
 check("Senf-Feld: dieselben Blöcke ohne Marken",
-      f == ("fertig", "LWS:\nRH 102 · lws · Osteochondrose L5/S1 mit Höhenminderung. (ohne Voraufnahme)\n"
+      f == ("fertig", "LWS:\nOsteochondrose L5/S1 mit Höhenminderung.\n"
                       "bü: unauffällig"), f)
 check("unauffällig-Erkennung: nur „unauffällig“ (+ Klammer), kein Befundtext",
       S.block_status("RH 1 · bü · unauffällig (ohne Voraufnahme)") == "unauffaellig"
@@ -123,11 +123,11 @@ I = ablage("auffaellig", ["RH 102 · bü · Coxarthrose li. gering", "RH 102 · 
 z = sm(I)
 # senf-struktur-aufraeumen-n1 (Peter 01.12.2026, Soll-Bild RH 109): Abgleich-Zusätze im Sammelblock „IB Lab / Rho:“ am Ende
 check("IB Lab/Rho → Sammelblock „IB Lab / Rho:“ nach allen Untersuchungen (Soll-Bild RH 109)",
-      z == ("fertig", ["bü:", "Coxarthrose li. gering", "Knie:", "Gonarthrose medial",
-                       "LWS:", "Osteochondrose L5/S1", "IB Lab / Rho:", "Rho: Score 8/10; keine DEXA im Haus.",
-                       "IB Lab: KL 3 re.", "IB Lab: HIPPO Coxa valga rechts."]), z)
-check("… SM_IBL aktiv: „IB Lab:“ weg, Sammelblock heißt nur „Rho:“",
-      sm(I, True)[1][-2:] == ["Rho:", "Rho: Score 8/10; keine DEXA im Haus."],
+      z == ("fertig", ["bü:", "Befund: Coxa valga rechts. Coxarthrose li. gering", "Ergebnis:", "1. Coxa valga rechts.",
+                       "2. Coxarthrose li. gering.", "Knie:", "Gonarthrose medial", "LWS:", "Osteochondrose L5/S1",
+                       "Ergebnis:", "1. Osteochondrose L5/S1.", "2. Rho-Score 8/10.", "IB Lab: KL 3 re."]), z)
+check("… SM_IBL aktiv: „IB Lab:“ weg, Rho nur im Ergebnis der LWS",
+      sm(I, True)[1][-1] == "2. Rho-Score 8/10.",
       sm(I, True))
 # Vorrang: IB Lab hat den „unauffällig“-Block des Beckens ersetzt → Block entsteht aus der IB-Lab-Zeile
 VR = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1", "(Senf zu HIPPO: unauffällig)"], [fall(1, "lws,bü")],
@@ -144,7 +144,7 @@ check("Modul ohne passende Untersuchung → Sammelblock",
 UI = ablage("unauffaellig", [], [fall(1, "lws,knie2", "unauffaellig"), abgl([], ["IB Lab: KL 2 re."])])
 check("alles unauffällig + IB-Lab-Zusatz → Sammelblock nach den Statuszeilen",
       sm(UI) == ("fertig", ["LWS: unauffällig", "Knie: unauffällig",
-                                       "IB Lab:", "IB Lab: KL 2 re."]), sm(UI))
+                                       "IB Lab: KL 2 re."]), sm(UI))
 
 # ── Übernehmen + Wiederöffnen: nichts doppelt ──
 txt = "Diktat.\r\n" + "\r\n".join(sm(D3)[1])
@@ -161,15 +161,15 @@ BE = ablage("auffaellig", ["RH 102 · lws · Befund: Osteochondrose L5/S1 mit H�
             [fall(1, "lws,bü,knie2"), abgl([], ["IB Lab: HIPPO Coxa valga rechts.", "IB Lab: KL 2 re."])])
 z = sm(BE)
 check("Befund + Ergebnis je Block untereinander, unauffälliger Block eine Zeile, IB Lab im Sammelblock",
-      z == ("fertig", ["LWS:", "Befund: Osteochondrose L5/S1 mit Höhenminderung. (ohne Voraufnahme)",
+      z == ("fertig", ["LWS:", "Befund: Osteochondrose L5/S1 mit Höhenminderung.",
                        "Ergebnis: Osteochondrosis L5/S1.",
-                       "bü:", "Befund: Coxarthrose re. mäßig.", "Ergebnis: Coxarthrosis dextra.",
-                       "Knie: unauffällig", "IB Lab:", "IB Lab: HIPPO Coxa valga rechts.", "IB Lab: KL 2 re."]), z)
+                       "bü:", "Befund: Coxa valga rechts. Coxarthrose re. mäßig.", "Ergebnis:", "1. Coxa valga rechts.",
+                       "2. Coxarthrosis dextra.", "Knie: unauffällig", "IB Lab: KL 2 re."]), z)
 f = feld(BE)[1].split("\n")
 check("Senf-Feld gleich gegliedert (Ergebnis letzte Zeile des Blocks)",
-      f[:3] == ["LWS:", "RH 102 · lws · Befund: Osteochondrose L5/S1 mit Höhenminderung. (ohne Voraufnahme)",
-                "RH 102 · lws · Ergebnis: Osteochondrosis L5/S1."]
-      and f[5] == "RH 102 · bü · Ergebnis: Coxarthrosis dextra." and f[6] == "Knie: unauffällig", f)
+      f[:3] == ["LWS:", "Befund: Osteochondrose L5/S1 mit Höhenminderung.",
+                "Ergebnis: Osteochondrosis L5/S1."]
+      and f[5:9] == ["Ergebnis:", "1. Coxa valga rechts.", "2. Coxarthrosis dextra.", "Knie: unauffällig"], f)
 E1 = ablage("auffaellig", ["RH 5 · knie2 · Befund: Gonarthrose medial.", "RH 5 · knie2 · Ergebnis: Gonarthrosis."],
             [fall(1, "knie2")])
 check("eine Untersuchung: Titel, Befund, Ergebnis",
@@ -179,10 +179,10 @@ GR = ablage("auffaellig", [f"RH 5 · lws · Befund: B{i}" for i in range(5)] + [
             "RH 5 · bü · Befund: C", "RH 5 · bü · Ergebnis: F", "RH 5 · knie2 · Befund: K", "RH 5 · knie2 · Ergebnis: G"],
             [fall(1, "lws,bü,knie2")])
 z = sm(GR)[1]
-check("Zeilengrenze je Block: ≤ 3 Befund-Zeilen + Ergebnis, die anderen Blöcke bleiben ganz (nicht 6 gesamt)",
-      z == ["LWS:", "Befund: B0", "Befund: B1", "Befund: B2", "Ergebnis: E",
-            "bü:", "Befund: C", "Ergebnis: F", "Knie:", "Befund: K",
-            "Ergebnis: G"], z)
+check("mehrere Untersuchungen: keine Befundzeile fällt weg, die anderen Blöcke bleiben ganz",
+      z == ["LWS:", "Befund: B0", "Befund: B1", "Befund: B2", "Befund: B3", "Befund: B4", "Ergebnis: E.",
+            "bü:", "Befund: C", "Ergebnis: F.", "Knie:", "Befund: K",
+            "Ergebnis: G."], z)
 check("ist_ergebnis nur mit Kopf; „[SENF] Ergebnis: …“/„[SENF] Befund: …“ nie Titel (auch „…: unauffällig“)",
       S.ist_ergebnis("RH 5 · lws · Ergebnis: x") and not S.ist_ergebnis("Ergebnis: x")
       and not M.ist_titel("Ergebnis: Gonarthrosis.") and not M.ist_titel("Befund: Knie unauffällig")
@@ -190,7 +190,7 @@ check("ist_ergebnis nur mit Kopf; „[SENF] Ergebnis: …“/„[SENF] Befund: �
 txt = "Diktat.\r\n" + "\r\n".join(sm(BE)[1])
 nach = M.ohne_marken(txt)
 check("Übernehmen → „Befund: …“/„Ergebnis: …“ bleiben als Text, Wiederöffnen fügt nichts doppelt ein",
-      "\r\nBefund: Coxarthrose re. mäßig.\r\n" in nach and M.neue_zeilen(sm(BE)[1], nach) == [], nach)
+      "\r\nBefund: Coxa valga rechts. Coxarthrose re. mäßig.\r\n" in nach and M.neue_zeilen(sm(BE)[1], nach) == [], nach)
 check("Altformat ohne Ergebnis: weiter höchstens 6 Zeilen gesamt, kein Ergebnis erfunden",
       sm(ablage("auffaellig", [f"RH 1 · lws · Befund {i}" for i in range(9)], [fall(1, "lws")]))[1]
       == ["LWS:"] + [f"Befund {i}" for i in range(6)])

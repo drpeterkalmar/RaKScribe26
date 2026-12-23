@@ -22,9 +22,9 @@ RAHMEN = M.rahmen()   # senf-rahmen-ohne-wort-n1: nur Striche
 def sm(*a, **k):
     z, zs = M.senf_zeilen(*a, **k)
     if z == "fertig":
-        assert zs[0] == RAHMEN[0] and zs[-1] == RAHMEN[1] and not any("[SENF" in x for x in zs), zs
+        assert RAHMEN[0] not in zs and zs[-1] == RAHMEN[1] and not any("[SENF" in x for x in zs), zs
         # senf-struktur-aufraeumen-n1: Leerzeilen zwischen den Blöcken prüft test_senf_struktur.py – hier ohne
-        return z, [x for x in zs[1:-1] if x]
+        return z, [x for x in zs[:-1] if x]
     return z, zs
 
 
@@ -92,9 +92,9 @@ z = sm(D2, leistungen=LEISTUNGEN)
 check("… mit CAS-Leistungen lesbar: „[SENF] Mammographie bds. und Mamma (Sono):“",
       z[1][3] == "Mammographie bds. und Mamma (Sono):", z)
 f = feld(D2)
-check("Senf-Feld: dieselbe Gliederung ohne Marken, Zeilen wie in der Ablage",
-      f == ("fertig", "LWS und Knie:\nRH 31 · lws,knie2 · Osteochondrose L4/5\nRH 31 · lws,knie2 · Gonarthrose\n"
-                      "mams und uso:\nRH 32 · mams, uso · Herdbefund links"), f)
+check("Senf-Feld: dieselbe Gliederung ohne Marken, ohne RH-Kopf",
+      f == ("fertig", "LWS und Knie:\nOsteochondrose L4/5\nGonarthrose\n"
+                      "mams und uso:\nHerdbefund links"), f)
 check("Feld mit Leistungen (Verfolgung holt sie beim Anzeigen) → lesbarer Titel",
       feld(D2, LEISTUNGEN)[1].split("\n")[3] == "Mammographie bds. und Mamma (Sono):")
 
@@ -129,7 +129,7 @@ A = ablage("auffaellig", ["RH 31 · lws · Osteochondrose", "RH 32 · knie2 · G
             {"id": "a_0123456789ab", "zeilen": ["RH 31 · Vara: x"], "abgleich": []}])
 z = sm(A)
 check("Abgleich-Zeile ohne Kopf (auch mit RH-Nummer) → Sammelblock am Ende (senf-struktur-aufraeumen-n1)",
-      z == ("fertig", ["LWS:", "Osteochondrose", "Knie:", "Gonarthrose", "Vara:", "Vara: x"]), z)
+      z == ("fertig", ["LWS:", "Osteochondrose", "Knie:", "Gonarthrose", "Vara: x"]), z)
 V = ablage("auffaellig", ["⚠ Prüfen: Seite", "RH 31 · lws · Osteochondrose"], [fall(1, "lws")])
 # senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026): „⚠-Zeile oben“ – nie unter einer (leeren) Überschrift „IB Lab:“
 check("⚠-Zeile ganz vorne (VM ab 1.18 stellt ⚠ zuerst) → bleibt ganz oben, kein Sammelblock, Titel nur einmal",
@@ -165,7 +165,7 @@ finally:
 txt = "Diktat.\r\n" + "\r\n".join(M.senf_zeilen(D2)[1])
 nach = M.ohne_marken(txt)
 check("Übernehmen entfernt nur die Marken, Titel bleibt als Zwischenüberschrift",
-      nach == "Diktat.\r\nLWS und Knie:\r\nOsteochondrose L4/5\r\nGonarthrose\r\nmams und uso:\r\nHerdbefund links", nach)   # kaiscribe-sm-becken-n1: keine Leerzeile im SM-Rahmen
+      nach == "Diktat.\r\nLWS und Knie:\r\nOsteochondrose L4/5\r\nGonarthrose\r\n\r\nmams und uso:\r\nHerdbefund links", nach)   # kaiscribe-sm-becken-n1: keine Leerzeile im SM-Rahmen
 check("… erneutes Öffnen: neue_zeilen erkennt alles wieder (kein Doppel-Einfügen)", M.neue_zeilen(sm(D2)[1], nach) == [])
 check("ist_titel: Titel/Status ja, Senf-Zeile nein",
       M.ist_titel("LWS:") and M.ist_titel("LWS: unauffällig") and M.ist_titel("unauffällig")
@@ -201,7 +201,8 @@ check("zwei Untersuchungen: SpeechMagic mit Langtitel je Block, unauffälliger B
                             "Ergebnis: Osteochondrosis L5/S1.", "Röntgen des Beckens: unauffällig"]), sm(LT))
 check("Senf-Feld zeigt denselben Titel wie SpeechMagic – auch mit CAS-Leistungen (Titel der VM geht vor)",
       [x for x in feld(LT, leistungen=[{"kurz": "lws", "text": "LWS", "modalitaet": "Röntgen"}])[1].split("\n")
-       if not x.startswith("RH ")] == ["Röntgen der LWS in 2 Ebenen:", "Röntgen des Beckens: unauffällig"],
+       if not x.startswith("RH ")] == ["Röntgen der LWS in 2 Ebenen:", "Befund: Osteochondrose L5/S1.",
+                                      "Ergebnis: Osteochondrosis L5/S1.", "Röntgen des Beckens: unauffällig"],
       feld(LT, leistungen=[{"kurz": "lws", "text": "LWS", "modalitaet": "Röntgen"}]))
 LM = ablage("auffaellig", ["RH 31 · mams,uso · Herdbefund links"], [tfall(1, "mams,uso", art="Mammo")])
 check("Mammo + Sono: „Mammographie beidseits – Screening und Mammasonographie beidseits:“ statt „mams und uso:“",

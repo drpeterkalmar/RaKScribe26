@@ -3616,7 +3616,7 @@
   },
   {
    "id": "senf-ohne-wort",
-   "titel": "Das Wort „Senf“ steht nie mehr in Text, der in SpeechMagic oder KaiScribe übernommen werden kann (Befund, SM-Rahmen, Senf-Feld, Kompakt-Feld, Hinweis-/Fußleiste, Prüfzeilen, Nur-Befund-Meldungen/Leiste, Web-Kompakt/Übung) – neutral „Vorschlag“ (auch Texte der VM wie „(Senf zu …)“, „⚠ Senf unauffällig …“, „im Senf nicht genannt“; „senfkorngroß“ bleibt). SpeechMagic-Rahmen nur noch Strichzeilen: Anfang „————————————“ (12 Gedankenstriche), Ende „——— ——— ———“ (Rückfall SM_SENF_RAHMEN = minus: „------------“ / „--- --- ---“); erkannt nur als exakte ganze Zeile (keine Fehlsperre bei gewöhnlichen Strichen). Altformate („————Senf————“, „Senf Ende“, „- Senf -“, „(Nachtrag)“, „[SENF“) werden in bestehenden Diktaten weiter erkannt, übernommen und gewarnt. Sprachbefehle „Vorschlag (n) übernehmen/falsch“, „Senf …“ bleibt verstanden. Nur der interne Telegram-Chat darf „Senf“ sagen.",
+   "titel": "Das Wort „Senf“ steht nie mehr in Text, der in SpeechMagic oder KaiScribe übernommen werden kann (Befund, SM-Rahmen, Senf-Feld, Kompakt-Feld, Hinweis-/Fußleiste, Prüfzeilen, Nur-Befund-Meldungen/Leiste, Web-Kompakt/Übung) – neutral „Vorschlag“ (auch Texte der VM wie „(Senf zu …)“, „⚠ Senf unauffällig …“, „im Senf nicht genannt“; „senfkorngroß“ bleibt). SpeechMagic-Rahmen nur noch Strichzeilen: Ende „——— ——— ———“; der Anfang „————————————“ (12 Gedankenstriche) wird seit 23.12.2026 nicht mehr geschrieben, nur in alten Diktaten erkannt (Regel senf-ohne-oberen-strich) (Rückfall SM_SENF_RAHMEN = minus: „------------“ / „--- --- ---“); erkannt nur als exakte ganze Zeile (keine Fehlsperre bei gewöhnlichen Strichen). Altformate („————Senf————“, „Senf Ende“, „- Senf -“, „(Nachtrag)“, „[SENF“) werden in bestehenden Diktaten weiter erkannt, übernommen und gewarnt. Sprachbefehle „Vorschlag (n) übernehmen/falsch“, „Senf …“ bleibt verstanden. Nur der interne Telegram-Chat darf „Senf“ sagen.",
    "quelle": "Peter 17.12.2026 RaK Senf: „Bitte zukünftig im Befund das Wort Senf nicht mehr verwenden, die Bindestriche reichen.“ + Korrektur 11:15 (auch Hinweis-/Fußleiste, überall, wo Text übernommen werden kann); Brief senf-rahmen-ohne-wort-n1",
    "datum": "2026-12-17",
    "status": "ergänzt",
@@ -4971,6 +4971,38 @@
     "radiology_prompt.txt": [
      "nie verschmolzen zu \"Flachbogige Skoliose\"",
      "\"Die übrigen LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht.\""
+    ]
+   }
+  },
+  {
+   "id": "senf-gliederung-mehrere",
+   "titel": "Vorschlag bei mehreren Untersuchungen (kp und rg, SpeechMagic + Vorschlags-Feld): zuerst alle ⚠-Zeilen, dann je Untersuchung ein Block (Titel, Befund, Ergebnis) mit genau einer Leerzeile dazwischen und keiner im Block. IB Lab (alle Module) wörtlich in Befund und Ergebnis seiner Untersuchung, kein eigener Modul-Block. Rho nur einmal, im Ergebnis der LWS/BWS, ohne Prozentwerte. Ergebnis nummeriert, ein Punkt je Diagnose, eine Diagnose nur im Befund wird wörtlich Punkt; nie schärfer als der Befund (Verdacht, Verneinung, gemeinsamer Grad/Seite werden nicht zerlegt); nur ein Punkt ohne Nummer. „ohne Voraufnahme“ entfällt. ⚠ nie kürzen oder weglassen. Nachzügler kommen als eigene Zeilen in ihren Block, Vorhandenes wird nie umgeschrieben. Eine einzelne Untersuchung bleibt wie bisher.",
+   "quelle": "Peter 22.12.2026 RaK Senf (RH 64), Brief befund-gliederung-mehrere-regionen-n1",
+   "datum": "2026-12-23",
+   "status": "ergänzt",
+   "nur_rg": "SpeechMagic-Fenster und Vorschlags-Feld, für kp und rg derselbe Code; die Soll-Fälle laufen über die Befund-Kette und sehen diesen Text nicht – Gate tests/offline/test_senf_gliederung.py",
+   "pruefwort": {
+    "source_code/senf_aufbau.py": [
+     "def ergebnis_punkte(",
+     "def fehlende_diagnosen(",
+     "def gilt("
+    ],
+    "tests/offline/test_senf_gliederung.py": [
+     "A1 RH 64"
+    ]
+   }
+  },
+  {
+   "id": "senf-ohne-oberen-strich",
+   "titel": "Der obere Strich „————————————“ wird nie mehr eingefügt (auch nicht im Rückfall minus, nicht vor einem Nachtrag; dort nur eine Leerzeile), der untere „——— ——— ———“ bleibt. Der Anfang des Vorschlags sind nur nachweislich selbst eingefügte Zeilen; Diktat darüber gilt nie als Vorschlag, im Zweifel wird nichts angefasst. Alte Texte mit oberem Strich werden weiter erkannt.",
+   "quelle": "Peter 22.12.2026 16:40 RaK Senf: „Andere Bitte: im Senf diesen oberen Strich nicht mehr machen“",
+   "datum": "2026-12-23",
+   "status": "ergänzt",
+   "nur_rg": "SpeechMagic-Fenster, für kp und rg derselbe Code; Gate tests/offline/test_senf_gliederung.py (B1–B2, D1–D3, E1–E3)",
+   "pruefwort": {
+    "tests/offline/test_senf_gliederung.py": [
+     "B2 Vorschlag zuerst, dann Diktat darüber und darunter",
+     "D3 Anfang ohne oberen Strich"
     ]
    }
   }

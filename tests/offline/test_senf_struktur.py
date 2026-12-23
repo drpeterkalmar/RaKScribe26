@@ -63,33 +63,34 @@ SOLL_BLOECKE = ["Röntgen der LWS in 2 Ebenen:",
                 "Röntgen des Beckens:",
                 "Befund: Schraubenosteosynthese Schenkelhals rechts, Coxarthrose links mäßig.",
                 "Ergebnis: Z. n. Schraubenosteosynthese rechts, Coxarthrose links."]
-# kaiscribe-sm-becken-n1 (Peter 15.12.2026): im SpeechMagic-Rahmen keine Leerzeilen; HIPPO meldet eine Fehlstellung, die
-# der Senf nicht nennt → ⚠-Prüfzeile im Sammelblock
-HW = "⚠ Prüfen: HIPPO meldet vermehrte Überdachung rechts – im Senf nicht genannt"
-SOLL_BLOECKE_SM = [x for x in SOLL_BLOECKE if x]
-# senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 41): ⚠ ganz oben; keine „HIPPO meldet … im Senf nicht genannt“-Zeile,
-# wenn der HIPPO-Satz im Block steht (SM_IBL bzw. „IB Lab: HIPPO …“) – HW gibt es nicht mehr
-SOLL_SM = [R0, PRUEF] + SOLL_BLOECKE_SM + ["Rho:", RHO, "Vergleich: Voraufnahme vor ca. 4,5 J", R1]
+# befund-gliederung-mehrere-regionen-n1 (Peter 22.12.2026): mehrere Untersuchungen → genau eine Leerzeile dazwischen (auch
+# in SpeechMagic), kein oberer Strich, Rho nur im LWS-Ergebnis, IB Lab in Befund + Ergebnis seiner Untersuchung
+UEB = "Vermehrte Überdachung rechts."
+VGL = "Vergleich: Voraufnahme vor ca. 4,5 J"
+
+
+def mit(bloecke, rho=False, hippo=False):
+    z = list(bloecke)
+    if hippo:
+        z[-2:] = [z[-2].replace("Befund: ", f"Befund: {UEB} "), "Ergebnis:", f"1. {UEB}",
+                  z[-1].replace("Ergebnis: ", "2. ")]
+    if rho:
+        z[3:4] = ["Ergebnis:", z[3].replace("Ergebnis: ", "1. "), "2. Rho-Score 9/10."]
+    return z
+
+
+SOLL_SM = [PRUEF, ""] + mit(SOLL_BLOECKE, rho=True) + [VGL, R1]
+SOLL_VOLL = [PRUEF, ""] + mit(SOLL_BLOECKE, rho=True, hippo=True) + [VGL]
 
 z = M.senf_zeilen(ablage(2, True), True)
-check("SpeechMagic = Soll-Bild RH 109: Rahmen, Titel, Leerzeilen, Nebenbefund vor Ergebnis, Sammelblock, Vergleich am Ende",
+check("SpeechMagic = Soll-Bild RH 109: Titel, Leerzeilen, Nebenbefund vor Ergebnis, Nummern, Vergleich am Ende",
       z == ("fertig", SOLL_SM), "\n".join(z[1]))
 check("… keine „[SENF]“-Marke vor den Zeilen, kein Kürzel-Kopf, Vergleich genau einmal",
       not any("[SENF" in x or " · " in x for x in z[1]) and sum(x.startswith("Vergleich") for x in z[1]) == 1)
-check("… ohne SM_IBL kommt der IB-Lab-Zusatz in den Sammelblock (vor dem Vergleich)",
-      M.senf_zeilen(ablage(2, True), False)[1][-5:-1] == ["IB Lab / Rho:", RHO, "IB Lab: HIPPO Vermehrte Überdachung "
-                                                        "rechts", "Vergleich: Voraufnahme vor ca. 4,5 J"]
-      and not any("nicht genannt" in x for x in M.senf_zeilen(ablage(2, True), False)[1]))
+check("… IB-Lab-Zusatz steht in Befund und Ergebnis des Beckens, kein Sammelblock, keine „nicht genannt“-Zeile",
+      M.senf_zeilen(ablage(2, True), False)[1] == SOLL_VOLL + [R1], "\n".join(M.senf_zeilen(ablage(2, True), False)[1]))
 zu, t = S.anzeige(ablage(2, True))
-f = t.split("\n")
-check("Senf-Feld: dieselbe Gliederung (Titel, Leerzeilen, Sammelblock, Vergleich am Ende), ohne Rahmen",
-      zu == "fertig" and f[0] == PRUEF and f[1] == "" and f[2] == "Röntgen der LWS in 2 Ebenen:" and f[6] == ""
-      and f.count("") == 4
-      and f[f.index("IB Lab / Rho:") + 1] == RHO and f[-1] == "RH 9 · Vergleich: Voraufnahme vor ca. 4,5 J"
-      and "IB Lab: HIPPO Vermehrte Überdachung rechts" in f and "Senf————" not in t, t)
-# Feld mit denselben Blöcken wie SpeechMagic (nur ohne Kürzel-Kopf-Kürzung): Zeilenzahl gleich
-check("… Feld und SpeechMagic haben gleich viele Zeilen (+1 HIPPO-Zusatz und 4 Leerzeilen im Feld, ohne Rahmen)",
-      len(f) == len(SOLL_SM) - 2 + 1 + 4, (len(f), len(SOLL_SM)))
+check("Senf-Feld: genau dieselbe Gliederung, ohne Rahmen", zu == "fertig" and t.split("\n") == SOLL_VOLL, t)
 
 # ── neue_zeilen: Leerzeilen zählen nie selbst ──
 txt = "Diktat.\r\n" + "\r\n".join(SOLL_SM)
@@ -97,8 +98,8 @@ check("Wiederöffnen: alles da → nichts neu (Leerzeilen nie „neu“)", M.neu
 check("Leerzeile geht nur mit, wenn die Zeile danach neu ist",
       M.neue_zeilen(["a", "", "b:", "c"], "a") == ["", "b:", "c"] and M.neue_zeilen(["a", "", "b"], "b") == ["a"])
 nach = M.ohne_marken(txt)
-check("Übernehmen: nur die zwei Rahmenzeilen weg, Leerzeilen/Titel bleiben",
-      nach == "Diktat.\r\n" + "\r\n".join(SOLL_SM[1:-1]), nach)
+check("Übernehmen: nur die Endzeile weg, Leerzeilen/Titel bleiben",
+      nach == "Diktat.\r\n" + "\r\n".join(SOLL_SM[:-1]), nach)
 check("Sammelblock-Titel / Vergleich erkannt", S.SAMMEL_TITEL.match("IB Lab / Rho:") and S.SAMMEL_TITEL.match("Vara:")
       and not S.SAMMEL_TITEL.match("Röntgen des Beckens:") and S.ist_vergleich("RH 9 · Vergleich: x")
       and not S.ist_vergleich("RH 9 · lws · Vergleich: x") and S.ist_zusatz("RH 9 · IB Lab: KL 3")
@@ -148,9 +149,9 @@ class Api:
         self.texte[edit] = M.ohne_marken(t)
         return True, n, ""
 
-    def einfuegen_vor(self, edit, text, zeile):
+    def einfuegen_vor(self, edit, text, zeile, index=None):
         t = self.texte.get(edit, "")
-        i = t.rfind(zeile)
+        i = t.rfind(zeile) if index is None else M.zeilen_anfang(t, index, zeile)
         if i < 0:
             return False, "nicht gefunden"
         i = max(t.rfind("\r", 0, i), t.rfind("\n", 0, i)) + 1
@@ -188,18 +189,19 @@ api.texte["E100"] = "Diktat vom Arzt."
 takte(6)
 t1 = api.texte["E100"].split("\n")
 check("v1 (Senf ohne Abgleich): Blöcke, Vergleich direkt darunter (keine Leerzeile), Rahmen",
-      t1 == ["Diktat vom Arzt.", R0] + SOLL_BLOECKE_SM + ["Vergleich: Voraufnahme vor ca. 4,5 J", R1], t1)
+      t1 == ["Diktat vom Arzt.", ""] + SOLL_BLOECKE + [VGL, R1], t1)
 box["d"] = ablage(2, True)
 takte(40, 1.0)
 t2 = api.texte["E100"].split("\n")
-# senf-struktur-vorrang-n1 (RH 44): hier liefert SM_IBL keinen HIPPO-Satz (keine IB-Lab-Ablage) → die HIPPO-Zeile bleibt
-# im Sammelblock (bis 3.33.13 fiel sie bei SM_IBL immer weg, der Rahmen zeigte dann nichts von IB Lab)
-# senf-sm-ibl-block-doppelt-n1: der späte ⚠ kommt ganz oben in den stehenden Rahmen, der Rest vor den Vergleich
-SOLL_SM_V2 = [R0, PRUEF] + SOLL_BLOECKE_SM + ["IB Lab / Rho:", RHO, "IB Lab: HIPPO Vermehrte Überdachung rechts"] \
-    + SOLL_SM[-2:]
-check("v2 (Abgleich 2 min später): ⚠ ganz oben, „IB Lab / Rho:“ + Rho (+ IB Lab ohne SM_IBL-Satz) VOR dem Vergleich "
-      "= Soll-Bild", t2 == ["Diktat vom Arzt."] + SOLL_SM_V2, "\n".join(t2))
-check("… nie ein zweiter Rahmen, nichts doppelt", t2.count(R0) == 1 and t2.count(PRUEF) == 1, t2)
+# Nachzügler im stehenden Text: nie etwas Vorhandenes umschreiben (auch keine Nummern nachtragen) – die neuen Sätze kommen
+# als eigene Zeilen in Befund und Ergebnis ihrer Untersuchung, der späte ⚠ ganz nach oben
+v2 = list(SOLL_BLOECKE)
+v2[-1:] = [UEB, v2[-1], UEB]
+v2[4:4] = ["Rho-Score 9/10."]
+check("v2 (Abgleich 2 min später): ⚠ ganz oben, Rho im LWS-Ergebnis, HIPPO in Befund/Ergebnis des Beckens",
+      t2 == ["Diktat vom Arzt.", "", PRUEF, ""] + v2 + [VGL, R1], "\n".join(t2))
+check("… nie ein zweiter Rahmen, nichts doppelt", R0 not in t2 and t2.count(R1) == 1 and t2.count(PRUEF) == 1
+      and sum("Rho" in z for z in t2) == 1, t2)
 takte(40, 1.0)
 check("… weitere Takte fügen nichts mehr ein", api.texte["E100"].split("\n") == t2)
 

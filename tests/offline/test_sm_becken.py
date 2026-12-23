@@ -76,7 +76,7 @@ check("A1 HIPPO-Sätze für SpeechMagic: Überschrift „IB Lab (HIPPO):“, jed
       and "Grenzwertige Überdachung des rechten Hüftkopfes." in ibl_a[0][1], ibl_a)
 zst, za = M.senf_zeilen(SENF_A, True, ibl_module={"hippo"}, ibl_texte=M.ibl_texte_von(ibl_a))
 # senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026): ⚠ ganz oben, keine Überschrift „IB Lab:“ über einer ⚠-Zeile
-SOLL_A_SENF = [R0, "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+SOLL_A_SENF = ["⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
                "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.", R1]
 check("A2 Senf-Rahmen: kein „(Senf zu HIPPO: …)“, eine klare ⚠-Prüfzeile, keine Leerzeile", za == SOLL_A_SENF, "\n".join(za))
 
@@ -180,7 +180,7 @@ takte(w, uhr, 10)
 t = api.texte["E100"].split("\n")
 # senf-sm-ibl-block-doppelt-n1: ⚠ oben; HIPPO-Block unter „Röntgen des Beckens:“; Beckenschiefstand 9 mm und
 # Beinlängendifferenz 4 mm liegen unter der Ergebnis-Schwelle 10 mm → nicht im Senf-Block
-SOLL_A = (["Röntgen Becken.", R0, "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
+SOLL_A = (["Röntgen Becken.", "", "⚠ Prüfen: Vorschlag unauffällig – HIPPO grenzwertige Überdachung des rechten Hüftkopfes",
            "Röntgen des Beckens:", "Nebenbefund: Zarte Fibroostose am Trochanter major links.",
            "IB Lab (HIPPO):", HIPPO_SAETZE[2], "Grenzwertige Überdachung des rechten Hüftkopfes.", R1])
 check("A3 SpeechMagic-Fenster = Soll RH 65: nichts vor dem Rahmen, HIPPO mit Überschrift im Rahmen, ⚠-Zeile, "
@@ -219,7 +219,7 @@ takte(w, uhr, 1)
 oeffnen(api, uhr, NR_B)
 takte(w, uhr, 10)
 t = api.texte["E100"].split("\n")
-SOLL_B = [R0, "Röntgen des linken Fußes in 2 Ebenen:", BEF_B, ERG_B, "IB Lab (FROG):"] + FROG_BT["stellung"] + [
+SOLL_B = ["Röntgen des linken Fußes in 2 Ebenen:", BEF_B, ERG_B, "IB Lab (FROG):"] + FROG_BT["stellung"] + [
     "Geringgradiger Hallux valgus links.", "Metatarsus primus varus links.", "Digitus quintus varus links.",
     # senf-sm-ibl-block-doppelt-n1 (Peter 16.12.2026, RH 41): die Sätze stehen schon im Block „IB Lab (FROG):“ → keine
     # zusätzliche „⚠ Prüfen: FROG meldet … – im Senf nicht genannt“-Zeile mehr
@@ -323,7 +323,7 @@ takte(w, uhr, 50, 1.0)
 t = api.texte["E100"].split("\n")
 check("D3 RH 164: Nachtrag passt nicht in den Rahmen (Text weicht ab) → eigener Block am Ende mit ⚠-Zeile, im selben "
       "Versuch, nie still",
-      t[-5:] == [RN, WARN_D, "Vara:", VARA_SM, R1] and t.count(R0) == 1 + (RN == R0) and api.texte["E100"].count(VARA_SM) == 1
+      t[-5:] == ["", WARN_D, "Vara:", VARA_SM, R1] and R0 not in t and api.texte["E100"].count(VARA_SM) == 1
       and any("Nachtrag passt nicht in den Senf-Rahmen (Text weicht ab)" in l for l in logs)
       and not any("NICHT eingefügt" in l for l in logs) and warn == [], ("\n".join(t), logs[-6:]))
 check("D4 … Log nennt die ⚠-Zeile beim Nachtrag", any("Senf Abgleich später (v2)" in l and WARN_D in l for l in logs),
@@ -341,7 +341,7 @@ box["d"] = V2
 takte(w, uhr, 50, 1.0)
 t = api.texte["E100"].split("\n")
 check("D5 Text geändert, Rahmen übernommen → Nachtrag als eigener Block „Senf (Nachtrag)“ ans Ende, nie ins Diktat",
-      t[-5:] == [RN, WARN_D, "Vara:", VARA_SM, R1] and "Arzt diktiert weiter." in t and t.index("Arzt diktiert weiter.") < t.index(RN),
+      t[-5:] == ["", WARN_D, "Vara:", VARA_SM, R1] and "Arzt diktiert weiter." in t and t.index("Arzt diktiert weiter.") < t.index(WARN_D),
       "\n".join(t))
 check("D6 Übernehmen erkennt auch den Nachtrag-Rahmen (nur Rahmenzeilen weg, Inhalt bleibt)",
       M.ohne_marken("\r\n".join([RN, WARN_D, VARA, R1])) == WARN_D + "\r\n" + VARA

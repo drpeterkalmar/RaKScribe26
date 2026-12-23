@@ -761,6 +761,13 @@ def anzeige(d, leistungen=None):
                          + [z for a, z in teile if a in ("zeile", "vergleich")])
     else:
         text = "\n".join(_feld_text(teile))
+        try:                                # befund-gliederung-mehrere-regionen-n1: gleicher Aufbau wie im SpeechMagic
+            import senf_aufbau as _aufbau
+            if _aufbau.gilt(teile, d):
+                text = "\n".join(_aufbau.aufbauen(teile, _aufbau.inhalt, None, ibl_orte(d, leistungen),
+                                                  bool(ibl_gemischt(d)))[0])
+        except Exception:
+            pass
     # senf-je-untersuchung-n1 Nachtrag 2: der Rahmen „————Senf————“ ersetzt die SpeechMagic-Marke „[SENF] “; das Feld hatte
     # nie eine Marke (eigenes, schreibgeschütztes Widget) – gleiche Gliederung, ohne Rahmen
     if d.get("weitere_laufen"):

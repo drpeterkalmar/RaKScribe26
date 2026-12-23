@@ -60,9 +60,9 @@ D_VM = {"v": 2, "nr": "20991217001", "status": "fertig", "befund": "auffaellig",
                           {"art": "vara", "modul": "vara", "text": "Vara: neutral (Score 20/100) (Senf: unauffällig)"}]}]}
 st, z = M.senf_zeilen(D_VM)
 check("A4 SM-Block: Rahmen + Inhalt ohne „Senf“, auch Texte der VM („(Senf zu …)“, „⚠ Senf …“, „(Senf: …)“)",
-      st == "fertig" and z[0] == R0 and z[-1] == R1 and ohne(z) and any("Vorschlag" in x for x in z), z)
+      st == "fertig" and R0 not in z and z[-1] == R1 and ohne(z) and any("Vorschlag" in x for x in z), z)
 st, zm = M.senf_zeilen(D_VM, rahmen_art="minus")
-check("A5 … Rückfall minus genauso", zm[0] == M0 and zm[-1] == M1 and ohne(zm), zm)
+check("A5 … Rückfall minus genauso", M0 not in zm and zm[-1] == M1 and ohne(zm), zm)
 check("A6 Warnzeilen der Nachträge ohne „Senf“",
       M.nachtrag_warnung(["Vara: suspekt (Score 84/100), Herd re."], "unauffaellig", {"befund": "auffaellig"})
       == "⚠ Vara suspekt 84/100 re. – Nachtrag"

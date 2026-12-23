@@ -2534,6 +2534,26 @@ def auffaellige_zeilen(bausteine):
     return out
 
 
+def auffaellige_teile(b):
+    """befund-gliederung-mehrere-regionen-n1: dieselbe Auswahl wie auffaellige_zeilen([b]), aber getrennt nach
+    (Befundsätze, Ergebnispunkte) – für den Vorschlagstext, der IB Lab in Befund und Ergebnis der Untersuchung einordnet."""
+    if _frog_text(b):
+        bt = b.befundtext
+        erg = [f"{x['text']} {x['seite']}".strip() for x in bt["begriffe"]]
+    elif _hippo_text(b) or _squirrel_text(b):
+        bt = b.befundtext
+        erg = [bt["ergebnis"]] if bt["ergebnis"] else []
+    elif b.modul == "panda":
+        erg = []
+    elif b.modul == "koala":
+        plan = _koala_plan(b, "", "", "", [])
+        erg = list(plan[1]) if plan else []
+    else:
+        erg = list(b.ergebnis)
+    alle = auffaellige_zeilen([b])
+    return [z for z in alle if z not in erg], [z for z in alle if z in erg]
+
+
 # v3.18.0: Vorwerte. Der Abholer schreibt den früheren Wert derselben Messgröße in die Quellen-Klammer der Befundzeile
 # („Cobb-Winkel 18° (IB Lab SQUIRREL; Vorwert 03/2024: 12°, IB Lab).“) – er steht damit wörtlich im Gerüst und im Befund (die
 # Zeile bleibt 1:1, messwert()/messung_text() lesen sie unverändert). Neu ist nur die Anzeige: der Vorwert-Teil grau im
