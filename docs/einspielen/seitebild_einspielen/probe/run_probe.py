@@ -12,10 +12,10 @@ if NUR:
     faelle = [f for f in faelle if f["gruppe"] == NUR or any(t in f["id"] for t in NUR.split(","))]
 fdatei = os.path.join(HIER, "faelle_%s.json" % NAME)
 json.dump(faelle, open(fdatei, "w", encoding="utf-8"), ensure_ascii=False)
-hole = ("if (-not (Test-Path $exe)) { Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/drpeterkalmar/RaKScribe26/releases/download/3.35.78/KaiScribe.exe' -OutFile $exe -TimeoutSec 900 }"
+hole = ("if (-not (Test-Path $exe)) { Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/drpeterkalmar/RaKScribe26/releases/download/3.35.79/KaiScribe.exe' -OutFile $exe -TimeoutSec 900 }"
         if WAS == "neu" else "Copy-Item -LiteralPath 'X:\\KaiScribe\\Programm\\KaiScribe.exe' -Destination $exe -Force")
 ps = r'''
-$D = 'C:\RaK\tmp\ks78'; $W = "$D\work_@N@"
+$D = 'C:\RaK\tmp\ks78'; $W = "$D\v79_@N@"
 New-Item -ItemType Directory -Force -Path $W | Out-Null
 foreach ($f in 'gp_78.py','faelle_@N@.json') { Copy-Item -LiteralPath "C:\RaK\einrichtung\ks_tausch\$f" -Destination "$D\$f" -Force }
 $exe = "$W\KaiScribe.exe"
