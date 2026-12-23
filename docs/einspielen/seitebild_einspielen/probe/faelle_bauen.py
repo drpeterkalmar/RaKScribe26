@@ -8,6 +8,7 @@ WAHL = [("a", "BILD-ALLE-EINIG"), ("a", "BILD-FALSCH-DIKTAT-LEISTUNG-EINIG"),
         ("b", "BILD-DIKTAT-GEGEN-BEIDE-RG"), ("b", "BILD-DIKTAT-GEGEN-BEIDE-KP"),
         ("c", "BILD-LEISTUNG-FALSCH-RG"), ("c", "BILD-LEISTUNG-FALSCH-KP"),
         ("d", "BILD-HUEOP-OHNE-DIKTATSEITE-RG"), ("d", "BILD-HUEOP-OEFFNEN-KP"),
+        ("d", "BILD-HUEOP-OEFFNEN-RG"), ("b", "BILD-GEGEN-LEISTUNG-OEFFNEN-KP"),
         ("e", "BILD-KEIN-MARKER"), ("e", "BILD-NOCH-NICHT-DA")]
 out = []
 for gruppe, fid in WAHL:

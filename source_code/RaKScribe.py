@@ -7382,6 +7382,7 @@ class RaKScribeApp(ctk.CTk):
             ctx.log = log
             return _kp.vorschlag(a.leistungen if a.leistungen is not None else [], RADIOLOGY_TEMPLATES,  # Befundstand
                                  senf=self._kp_senf_daten(), ctx=ctx, bild=self._senf_bild(),
+                                 kuerzel=getattr(a, "benutzer", ""),
                                  ibl_bausteine=bausteine,
                                  senf_im_befund=bool(getattr(CFG, "kompakt_senf_befund", False)),
                                  senf_vorschlag=bool(getattr(CFG, "kompakt_senf_vorschlag", True)),

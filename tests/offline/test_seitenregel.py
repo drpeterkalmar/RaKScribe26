@@ -150,6 +150,26 @@ check("6b Aufnahme läuft → nichts anfassen", fall(zustand="rec") == ([], None
 check("6b Kompakt unberührt → Vorschlag neu, sonst nicht", fall(kompakt=True)[0] == ["Seite im Bild"] and fall(kompakt=True, unberuehrt=False)[0] == [])
 check("6b ohne Ausnahme", not fehler, fehler)
 sr.TEST_MODUS = None
+# 6c EXE-Weg Kompakt beim Öffnen (Abnahme 23.12.: Kontext ohne Auftrag → Kürzel leer → Bild wirkte bei kp nicht)
+import cas_vorlagen as cv  # noqa: E402
+import kompakt as kp  # noqa: E402
+import pipeline as pl  # noqa: E402
+
+fn = {n.name: n for n in ast.walk(ast.parse(quelle)) if isinstance(n, ast.FunctionDef) and n.name == "_kp_vorschlag_bauen"}
+T = json.loads((ROOT / "templates.json").read_text(encoding="utf-8"))
+raum = {"_kp": kp, "RADIOLOGY_TEMPLATES": T, "CFG": types.SimpleNamespace(), "log": lambda *_: None,
+        "log_exception": lambda *_: None, "_pipeline_kontext": lambda cas=None, ibl=None: pl.Kontext(templates=T, display_names={}, prompt="", llm=lambda p: "", cas=cas)}
+exec(compile(ast.Module(body=list(fn.values()), type_ignores=[]), "RaKScribe.py", "exec"), raum)
+for k in ("kp", "rg"):
+    leist = [{"kurz": "hüop", "text": "Hüftgelenk bei Endoprothese", "appc": "", "modalitaet": "Röntgen", "seite": None,
+              "vorlage": "hüftprothese", "ohne_vorlage": False, "bekannt": True}]
+    a = types.SimpleNamespace(leistungen=leist, benutzer=k, ibl=[])
+    bild = {"eintraege": [{"bildgeraet": "Multix", "bildseite": {"huefte": {"s": "R", "n": 2}}}]}
+    o = types.SimpleNamespace(_ibl_an=lambda: False, _cas_hinweis_fuer_lauf=lambda: cv.CasHinweis(leist, T),
+                              _ibl_fuer_lauf=lambda: None, _kp_senf_daten=lambda: None, _senf_bild=lambda: bild)
+    v = raum["_kp_vorschlag_bauen"](o, a)
+    check(f"6c {k}: Vorschlag beim Öffnen hat die Seite aus dem Bild", v is not None and "rechts" in v.text.splitlines()[0],
+          v and v.text[:80])
 for rid in ("mehrheit", "diktat-rot", "leistung", "seitenlos", "kein-marker", "ausnahmen"):
     check(f"6 Soll-Fall für seite-bild-{rid}", f"seite-bild-{rid}" in gedeckt)
 

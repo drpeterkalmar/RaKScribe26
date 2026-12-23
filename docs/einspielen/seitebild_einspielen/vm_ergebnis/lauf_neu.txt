@@ -1,0 +1,17 @@
+ALSKONTO_RC=0 KONTO=rakauto
+Uhrzeit 2026-12-23 00:57:10 PC DEXA Benutzer rakauto
+00:57:11 kaiscribe_x_tauschen 2.1 Schritt lage PC DEXA Benutzer rakauto
+00:57:16 EXE X:\KaiScribe\Programm\KaiScribe.exe: 57969303 Bytes 2026-12-22 05:43 sha=ffae9d261f95
+00:57:17 KaiScribe hier PID 8944 Start 00:56 Pfad C:\Users\rakauto\AppData\Local\Temp\gp78_mu_khjea\KaiScribe.exe Titel ''
+00:57:17 KaiScribe hier PID 9840 Start 00:53 Pfad C:\Users\rakauto\AppData\Local\Temp\gp78_mu_khjea\KaiScribe.exe Titel ''
+00:57:17 Bruecke XQ 2.5.52 ablage.kaiscribe_block=True | DQ - ablage.kaiscribe_block=False
+00:57:18 Ruhe: juengste Ablage im Diktat-Ordner vor 409 min; Bruecke (Diktat) laeuft: 0
+00:57:18 Lauf-Ordner da, 320 Dateien
+00:57:18 KS_TAUSCH=gelesen SCHRITT=lage 
+Sicherungen: 44; zurueck naehme KaiScribe.exe.vor3.35.76-20261222-054446.alt sha=57de55cb646d
+--- Lebenszeichen Waechter (je PC)
+CASWS08-cas version=3.35.76 zustand=laeuft alter_min=0
+CASWS10-cas version=3.35.76 zustand=beendet alter_min=468
+CASWS14-cas version=3.35.76 zustand=laeuft alter_min=1
+RAKCLIENT04-plaza version=3.35.76 zustand=beendet alter_min=487
+PS_RC=0

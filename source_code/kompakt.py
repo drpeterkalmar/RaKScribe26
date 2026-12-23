@@ -1212,6 +1212,7 @@ def vorschlag(*args, **kwargs):
     """senf-rahmen-ohne-wort-n1 (Peter 17.12.2026): der Vorschlag (Feld, Hinweis-/Fußleiste, Farbzeilen) enthält nie das
     Wort „Senf“ – auch nicht aus Texten der VM. Sonst wie _vorschlag_roh."""
     bild = kwargs.pop("bild", None)      # seite-aus-plaza-bild-n1: Senf-Ablage im Rohzustand (None = senf)
+    bild_kz = kwargs.pop("kuerzel", None)   # Kürzel nur für die Seiten-Regel (EXE: Kontext ohne Auftrag)
     v = _vorschlag_roh(*args, **kwargs)
     # kaiscribe-nervensono-n1 (Georg 17.12.2026): Blockade-Gerüst nie mit „Unauffälliger Befund.“ (Regel 3ae, Foto 16.12.)
     leist = args[0] if args else kwargs.get("leistungen")
@@ -1229,7 +1230,7 @@ def vorschlag(*args, **kwargs):
     v.text, ns_h = _ng.normalsatz_abgleich(v.text, kz)
     v.hinweise = list(v.hinweise) + [h for h in ns_h if h not in v.hinweise]
     # kaiscribe-seite-aus-plaza-bild-n1, Stufe „bild“: seitenlose Leistung → Seite aus dem Plaza-Marker; Widerspruch → rot
-    v.text, seite_da = _sr.vorschlag_anpassen(v.text, kz, bild if isinstance(bild, dict) else kwargs.get("senf"), leist)
+    v.text, seite_da = _sr.vorschlag_anpassen(v.text, bild_kz or kz, bild if isinstance(bild, dict) else kwargs.get("senf"), leist)
     for t in seite_da:
         v.hinweise = [h for h in v.hinweise if h != _ng.SEITE_FEHLT.format(name=t)]
     v.hinweise = [w(h) for h in v.hinweise]

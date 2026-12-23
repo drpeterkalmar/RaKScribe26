@@ -146,6 +146,9 @@ for i, f in enumerate(faelle):
         text = str(e.get("result_voll") or "")
         r["senf_sichtbar"] = bool(re.search(r"senf", text, re.I))
         ph("cas_eol#%s" % aid, 1.0)
+        if f.get("kuerzel") == "kp" and "⚠" in text:      # kp-Schutz: bei offener Prüfzeile zweites „Übernehmen“ binnen 15 s
+            r["eol_angehalten_bei_pruefzeile"] = True
+            ph("cas_eol#%s_zwei" % aid, 3.0)
         ph("cas_status#%s_d" % aid, 3.0)
         try:
             a = json.loads((la / ("cas_antwort_%s.json" % aid)).read_text(encoding="utf-8"))
@@ -222,6 +225,7 @@ for i, f in enumerate(faelle):
     r["ki_log"] = [z[-220:] for z in zl if "[KI]" in z or "[LEKTOR]" in z or "HTTP 4" in z]
     if any("HTTP 400" in z or "ohne KI" in z for z in r["ki_log"]):
         r["fehler"].append("HTTP 400 / ohne KI")
+    r["ablauf"] = [z.split("] ", 1)[-1][-150:] for z in zl if any(k in z for k in ("[KOMPAKT]", "[SENF]", "[SEITE]", "[CAS]"))][:40]
     tb = 0
     for lg in list(work.rglob("*.log")):
         try:
