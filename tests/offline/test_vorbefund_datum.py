@@ -95,6 +95,14 @@ KI_LWS = ("## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nIm Vergleich zur Voru
 e = pl.befund_aus_diktat("HWS: Unverändert zur Voruntersuchung Osteochondrose C5/6. LWS: Im Vergleich zur Voruntersuchung "
                          "zunehmende Osteochondrose L4/5.", ctx([KI_HWS, KI_LWS], L_KOMBI, VB_HWS))
 hws, _, lws = e.report.partition("## Lendenwirbelsäule")
+# Kanban #770: die Brücke nennt je Leistung ein eigenes Datum → jeder Abschnitt bekommt seines, keine Prüfzeile
+VB_JE = dict(VB_HWS, je_leistung=[{"kurz": "HWS", "untersuchung": "", "datum": "2023-12-05", "nr": "20231205001"},
+                                  {"kurz": "LWS", "untersuchung": "LWS 2 Ebenen", "datum": "2021-03-04", "nr": "20210304002"}])
+e2 = pl.befund_aus_diktat("HWS: Unverändert zur Voruntersuchung Osteochondrose C5/6. LWS: Im Vergleich zur Voruntersuchung "
+                          "zunehmende Osteochondrose L4/5.", ctx([KI_HWS, KI_LWS], L_KOMBI, VB_JE))
+h2, _, l2 = e2.report.partition("## Lendenwirbelsäule")
+check("Kombi je Leistung: HWS 05.12.2023, LWS 04.03.2021, keine Prüfzeile", "05.12.2023" in h2 and "04.03.2021" in l2
+      and "05.12.2023" not in l2 and not any(vbf.PRUEF_DATUM in h for h in e2.cas_hinweise), (e2.report, e2.cas_hinweise))
 check("Kombi: HWS-Abschnitt bekommt das Datum", "Voruntersuchung vom 05.12.2023" in hws, e.report)
 check("Kombi: LWS-Abschnitt kein fremdes Datum", "05.12.2023" not in lws, e.report)
 check("Kombi: Prüfzeile nur für LWS", any(h.startswith("Lendenwirbelsäule") and vbf.PRUEF_DATUM in h for h in e.cas_hinweise)

@@ -198,6 +198,24 @@ def _mehrzahl(zeilen, idx):
     return any(_MEHRZAHL.search(zeilen[j]) and not _VERNEINT.search(zeilen[j]) for j in idx)
 
 
+def _datum_je_abschnitt(vb, bloecke, report, vorlagen, leistungen, templates):
+    """Kanban #770: „je_leistung“ der Brücke (jüngstes früheres Datum je Leistung des Auftrags) → {Abschnitt: Datum}, nur
+    wenn die Leistung zu genau EINEM Abschnitt passt und der Abschnitt zu genau einem Datum."""
+    treffer = {}
+    for z in (vb.get("je_leistung") or []) if isinstance(vb, dict) else []:
+        d = mk.datum_kurz(z.get("datum"))
+        v, seite = vorbefund_vorlagen(z, leistungen, templates)
+        if not d or not v:
+            continue
+        ab = [i for i, b in enumerate(bloecke)
+              if any(_verwandt(_block_vorlage(i, b, report, vorlagen, len(bloecke), templates), x, templates) for x in v)
+              and not (seite in ("rechts", "links") and _seite(b.get("titel") or "") in ("rechts", "links")
+                       and _seite(b.get("titel") or "") != seite)]
+        if len(ab) == 1:
+            treffer.setdefault(ab[0], set()).add(d)
+    return {i: next(iter(ds)) for i, ds in treffer.items() if len(ds) == 1}
+
+
 def datum_einsetzen(report, raw, vb, leistungen, vorlagen, templates, log=None):
     """Teil 1. → (report, [Prüfzeilen]). Ohne Bezug auf eine Voruntersuchung im Diktat bit-gleich."""
     log = log or (lambda *a, **k: None)
@@ -218,12 +236,13 @@ def datum_einsetzen(report, raw, vb, leistungen, vorlagen, templates, log=None):
             and not (vb_seite in ("rechts", "links") and s in ("rechts", "links") and s != vb_seite)
         passend.append(ok)
     eindeutig = sum(passend) == 1
+    je = _datum_je_abschnitt(vb, bloecke, report, vorlagen, leistungen, templates)      # Kanban #770
     mehrzahl_diktiert = bool(_MEHRZAHL.search(raw)) and not _VERNEINT.search(raw)
     d = mk.datum_kurz(vb.get("datum")) if vb_ok else ""
     hinweise, gesetzt = [], 0
     for i, b in enumerate(bloecke):
         idx = _zeilen_bereich(b)
-        nutzen = d if (eindeutig and passend[i]) else None
+        nutzen = d if (eindeutig and passend[i]) else je.get(i)
         braucht = False
         for j in idx:
             z2, br_ = _datum_in_zeile(zeilen[j], nutzen)
@@ -238,7 +257,7 @@ def datum_einsetzen(report, raw, vb, leistungen, vorlagen, templates, log=None):
             if h not in hinweise:
                 hinweise.append(h)
     if gesetzt:
-        log(f"[VORBEFUND] Datum der Voruntersuchung {d} eingesetzt ({gesetzt} Stelle(n))")
+        log(f"[VORBEFUND] Datum der Voruntersuchung {'je Leistung' if je else d} eingesetzt ({gesetzt} Stelle(n))")
     if hinweise:
         grund = ("kein Vorbefund" if not vb_ok else "Vorbefund passt zu keinem Abschnitt" if not any(passend)
                  else "mehrere Abschnitte passen" if not eindeutig else "Mehrzahl/anderer Abschnitt")

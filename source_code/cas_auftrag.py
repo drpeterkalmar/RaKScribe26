@@ -325,8 +325,12 @@ class Kanal:
         vb = d.get("vorbefund")
         if isinstance(vb, dict):
             roh_werte = vb.get("werte")
+            je = [{k: str(z.get(k) or "") for k in ("kurz", "untersuchung", "datum", "nr")}   # Kanban #770 (Brücke ab 2.5.57)
+                  for z in vb.get("je_leistung") or [] if isinstance(z, dict)][:20]
             vb = {k: vb.get(k) for k in ("nr", "datum", "untersuchung", "text", "zeichen", "gekuerzt", "kurz", "mammo")}
             vb["text"] = str(vb.get("text") or "")
+            if je:
+                vb["je_leistung"] = je
             # v3.15.0 (Brücke 2.1.0, Mammo-Maske): ACR/BI-RADS der Doppelbefundung des Vorbefunds (nur Anzeige/Vorschlag)
             if isinstance(roh_werte, dict):
                 vb["werte"] = {k: str(roh_werte[k]).strip() for k in ("acr", "birads")
