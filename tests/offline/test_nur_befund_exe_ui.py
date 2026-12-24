@@ -554,7 +554,7 @@ mod.tk = _echtes_tk
 # ───── 11. rh59-herkunft (17.12.2026): Pause eingearbeitet, dann Fenster zu bzw. Abbrechen (ohne Stopp) → Lauf-Datei ─────
 def _laeufe(nr):
     o = mod.CFG.lauf_ordner
-    return [f for f in (os.listdir(o) if os.path.isdir(o) else []) if f.startswith(nr + "_")]
+    return [f for f in (os.listdir(o) if os.path.isdir(o) else []) if f.startswith(nr + "_") and f.endswith(".json")]   # .tmp = wird gerade geschrieben
 
 
 def _lauf(nr):
