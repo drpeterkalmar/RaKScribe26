@@ -1,0 +1,17 @@
+Freigabe-Lauf 3.35.84 rc=0
+[2026-12-24 21:32:47] START pid 1148 Stand cac455d VERSION 3.35.84 Python 3.14.10
+[2026-12-24 21:32:47] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:33:47] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:34:47] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:35:47] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:36:48] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:37:48] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:38:48] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:39:48] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:40:49] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:41:49] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:42:49] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:43:49] anderer Browser-Lauf aktiv - warte
+[2026-12-24 21:45:05] Browser frei - freigabe.py pruefen startet
+FREIGABE 3.35.84 FREIGEGEBEN
+[2026-12-24 22:05:05] ENDE pruefen rc=0
