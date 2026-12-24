@@ -8891,7 +8891,7 @@ def sm_waechter_main(nachfolger=False):
         log_exception(f"[SM] Wächter-Prozess ({wer}): config.ini")
         return
     if not _sme.waechter_noetig(CFG):
-        log(f"[SM] Wächter-Prozess ({wer}): SM_SENF und SM_IBL aus – endet")
+        log(f"[SM] Wächter-Prozess ({wer}): SM_SENF, SM_IBL und SM_BIRADS aus – endet")
         return
     api = _sme.win32_oder_none()
     if api is None:
@@ -8936,7 +8936,7 @@ def sm_waechter_main(nachfolger=False):
     t = _sme.Thread(w, log=log).start()
     _sme.Herzschlag(t, neustart=neustart if exe else None, log=log).start()
     log(f"[SM] Wächter-Prozess {app_version()} gestartet ({wer}, pid {os.getpid()}{', Nachfolger' if nachfolger else ''}; "
-        f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'}; {_sme.schwellen_text(CFG)}"
+        f"Senf {', '.join(CFG.sm_senf) or 'aus'}; IB Lab {', '.join(CFG.sm_ibl) or 'aus'}; BI-RADS mitlesen {', '.join(CFG.sm_birads) or 'aus'}; {_sme.schwellen_text(CFG)}"
         + (f"; {len(uebergabe)} offene(s) Diktat(e) vom Vorgänger" if uebergabe else "") + ")")
     waechter_ordner = getattr(CFG, "waechter_ordner", _lz.ORDNER_STANDARD)
     lebenszeichen = _lz.Takt(waechter_ordner, app_version(), nachfolger=nachfolger, log=log, lokal=lokal).starten()

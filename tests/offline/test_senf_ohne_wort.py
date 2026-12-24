@@ -245,7 +245,7 @@ ERLAUBT = {
     ("sm_einfuegen.py", "----- Senf -----"), ("sm_einfuegen.py", "----- Senf Ende -----"),
     ("sm_einfuegen.py", "————Senf (Nachtrag)————"), ("sm_einfuegen.py", "----- Senf (Nachtrag) -----"),
     ("sm_einfuegen.py", "Senf"),                        # Log-Quelle „(Senf, senf:v1)“
-    ("sm_einfuegen.py", "SM_SENF und SM_IBL aus"),      # Rückgabegrund → Log
+    ("sm_einfuegen.py", "SM_SENF, SM_IBL und SM_BIRADS aus"), # Rückgabegrund → Log
     ("bereitschaft.py", "KaiScribe: Senf/IB Lab ins SpeechMagic-Diktat (unsichtbarer Wächter)"),   # Windows-Aufgabe
     ("kompakt.py", "Senf"),                             # herkunft_text → Log „Senf 5, Gerüst 3“
     ("kompakt.py", "senf-auffaellig|"),                 # interner Schlüssel

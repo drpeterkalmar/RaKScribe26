@@ -73,6 +73,9 @@ class Config:
     # nur für diese Kürzel (Standard kp, „aus“ = niemand); zusätzlich zentrale Freigabe-Datei (sm_einfuegen.py).
     sm_senf: List[str] = field(default_factory=lambda: ["kp"])
     sm_ibl: List[str] = field(default_factory=lambda: ["kp"])
+    # birads-letzter-text-beim-schliessen-n1 (Peter 23.12.2026: BI-RADS-Knöpfe „für alle Ärzte aktivieren“): Mammo-Diktate
+    # der ÜBRIGEN Kürzel nur mitlesen (nie einfügen). „alle“ (Standard) | Kürzel | „aus“.
+    sm_birads: List[str] = field(default_factory=lambda: ["alle"])
     # chirp-fachwortliste-n1 (Peter 24.11.2026): zusätzliche Fachwortliste aus SpeechMagic-Briefen für chirp_3
     # (phrases.json chirp_sm, stt.CHIRP_SM_BOOST), nur für diese Kürzel. Standard aus (Messung 24.11.: bei kp nicht besser).
     chirp_sm: List[str] = field(default_factory=list)
@@ -267,6 +270,8 @@ def load_config(path):
         cfg.sm_senf = _senf.kuerzel_liste(sek.get("SM_SENF", ""))      # kp | kp, mh | aus
     if "SM_IBL" in sek:
         cfg.sm_ibl = _senf.kuerzel_liste(sek.get("SM_IBL", ""))
+    if "SM_BIRADS" in sek:
+        cfg.sm_birads = _senf.kuerzel_liste(sek.get("SM_BIRADS", ""))  # alle | kp, ben13 | aus
     if "CHIRP_SM" in sek:
         cfg.chirp_sm = _senf.kuerzel_liste(sek.get("CHIRP_SM", ""), standard=())   # kp | kp, rg | aus
     if "LIVE_ANZEIGE_AUS" in sek:

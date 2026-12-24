@@ -108,6 +108,7 @@ def neu(haken_fn="echt", python_da=True, skript_da=True):
 
 def takte(w, uhr, n, s=0.5):
     for _ in range(n):
+        w.mitleser.runde()          # birads-letzter-text-beim-schliessen-n1: eigener Lese-Thread (hier von Hand)
         uhr.t += s
         w.takt()
 

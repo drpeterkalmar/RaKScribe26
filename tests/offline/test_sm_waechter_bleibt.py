@@ -48,7 +48,7 @@ check("… ohne EXE (Quelltext) / Start scheitert → False",
       not M.waechter_starten(None) and not M.waechter_starten("E", popen=lambda *a, **k: (_ for _ in ()).throw(OSError())))
 check("waechter_noetig: Standard kp → ja; SM_SENF = SM_IBL = aus → nein",
       M.waechter_noetig(types.SimpleNamespace(sm_senf=["kp"], sm_ibl=[]))
-      and not M.waechter_noetig(types.SimpleNamespace(sm_senf=[], sm_ibl=[])))
+      and not M.waechter_noetig(types.SimpleNamespace(sm_senf=[], sm_ibl=[], sm_birads=[])))
 check("Mutex je Windows-Sitzung (Local\\); außerhalb Windows: Sperre frei, „läuft?“ unbekannt",
       M.WAECHTER_MUTEX == "Local\\KaiScribe-SM-Waechter" and M.waechter_sperre() is True)
 exe = os.path.join(TMP, "KaiScribe.exe")
@@ -122,9 +122,9 @@ check("… läuft schon einer → kein zweiter Start", len(gestartet) == 1)
 laeuft["v"] = False
 app._sm_prozess_sichern()
 check("… ist er weg (abgestürzt) → beim nächsten Minuten-Takt wieder gestartet", len(gestartet) == 2)
-mod.CFG.sm_senf, mod.CFG.sm_ibl = [], []
+mod.CFG.sm_senf, mod.CFG.sm_ibl, mod.CFG.sm_birads = [], [], []
 app._sm_prozess_sichern()
-check("… SM_SENF = SM_IBL = aus → kein Wächter-Prozess", len(gestartet) == 2)
+check("… SM_SENF = SM_IBL = SM_BIRADS = aus → kein Wächter-Prozess", len(gestartet) == 2)
 mod.CFG.sm_senf, mod.CFG.sm_ibl = ["kp"], ["kp"]
 src = (ROOT / "source_code/RaKScribe.py").read_text(encoding="utf-8")
 i = src.index("    def _schliessen(self):")
@@ -210,7 +210,7 @@ class Root:
 
 api = Api()
 roots, autostarts, starts = [], [], []
-cfg = types.SimpleNamespace(sm_senf=["kp"], sm_ibl=["kp"], senf_ordner=senf_ordner, ibl_ablage=os.path.join(TMP, "ibl"),
+cfg = types.SimpleNamespace(sm_senf=["kp"], sm_ibl=["kp"], sm_birads=["alle"], senf_ordner=senf_ordner, ibl_ablage=os.path.join(TMP, "ibl"),
                             waechter_ordner=os.path.join(TMP, "waechter"),
                             sm_schalter_ordner=schalter, sm_uebernehmen_taste="ctrl+alt+s")
 alt4 = (M.win32_oder_none, mod._cfg.load_config, mod.tk.Tk, B.WaechterAutostart, B.exe_pfad, M.waechter_starten)
@@ -264,12 +264,12 @@ check("… Diktat zu → Nachfolger (--nachfolger) gestartet, alter Wächter end
 M.win32_oder_none, mod._cfg.load_config, mod.tk.Tk, B.WaechterAutostart, B.exe_pfad, M.waechter_starten = alt4
 time.sleep(0.8)
 
-# SM_SENF = SM_IBL = aus → Wächter-Prozess endet sofort
-mod._cfg.load_config = lambda p: types.SimpleNamespace(sm_senf=[], sm_ibl=[])
+# SM_SENF = SM_IBL = SM_BIRADS = aus → Wächter-Prozess endet sofort
+mod._cfg.load_config = lambda p: types.SimpleNamespace(sm_senf=[], sm_ibl=[], sm_birads=[])
 M._SPERRE.clear()
 LOGS.clear()
 mod.sm_waechter_main()
-check("SM_SENF = SM_IBL = aus → Wächter-Prozess endet sofort", any("SM_SENF und SM_IBL aus – endet" in l for l in LOGS),
+check("SM_SENF = SM_IBL = SM_BIRADS = aus → Wächter-Prozess endet sofort", any("SM_SENF, SM_IBL und SM_BIRADS aus – endet" in l for l in LOGS),
       LOGS)
 mod._cfg.load_config = alt4[1]
 

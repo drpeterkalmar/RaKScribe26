@@ -253,6 +253,18 @@ SRD_ORDNER = "M:\\Diktate"
 SRD_FRIST_S = 2.0           # .srd so lange nach dem Schließen abwarten
 SRD_LESEN_FRIST_S = 0.5     # ein os.stat auf das Netzlaufwerk darf den Takt höchstens so lange aufhalten
 SRD_FEHLER = "?"            # Lesung nicht möglich (Laufwerk fehlt/hängt) – zählt nie als Nachweis
+# birads-letzter-text-beim-schliessen-n1 (Peter 23.12.2026, RH 117/105: „BI-RADS ohne lesbaren Wert“, obwohl die Zahl im
+# fertigen Text steht): der Takt liest den Fenstertext nur 1× je Sekunde – eine Zahl aus der letzten Sekunde vor dem
+# Schließen fehlte. Ein eigener Thread (Mitleser) liest jetzt offene Mammo-Diktate laufend mit – nur WM_GETTEXT mit Frist,
+# kein Fokus, keine Zwischenablage; höchstens 1/MITLESE_LAST der Zeit (langsames SpeechMagic → seltener).
+SM_BIRADS_STANDARD = ("alle",)   # config SM_BIRADS: für welche ÜBRIGEN Kürzel (nicht SM_SENF/SM_IBL) nur mitgelesen wird
+MITLESE_S = 0.06             # Abstand der Lesungen bei Mammo-Text
+MITLESE_SONST_S = 0.5        # … ohne Mammo-Bezug
+MITLESE_LAST = 15            # Pause mindestens so oft die Dauer der letzten Lesung …
+MITLESE_PAUSE_MAX_S = 0.5    # … aber höchstens so lange
+MITLESE_LUECKE_MAX_S = 0.7   # letzte gute Lesung → erster gescheiterter Versuch bzw. Ende: länger = Stand unsicher
+MITLESE_VERLAUF_S = 2.0      # so lange zurück: wurde kurz vor dem Ende geleert/das meiste ersetzt?
+MITLESE_LEER_S = 1.0         # Feld beim Schließen geleert: der Text davor gilt, wenn er höchstens so alt ist
 TEXT_LESEN_S = 1.0          # Fenstertext nachlesen (für „steht schon da“ und das Sicherheitsnetz)
 # kaiscribe-sm-einfuegen-wiederholen-n1 (Peter 24.11.2026, CASWS08/CASWS10): SpeechMagic lädt Text/Audio des (wieder)
 # geöffneten Diktats erst NACH dem Erscheinen des Fensters und überschreibt das Textfeld bzw. speichert ein zu frühes
@@ -1285,6 +1297,146 @@ class Sitzung:
                 and self.text_zeit - self.text_seit >= RUHE_GLEICH_S)
 
 
+class Mitlesung:
+    """birads-letzter-text-beim-schliessen-n1: EIN offenes Diktatfenster, nur gelesen. Bewusst keine Sitzung: ohne Merker,
+    Senf, IB Lab, Warnung – was hier liegt, kann der Wächter nie einfügen. fremd = Kürzel weder in SM_SENF noch SM_IBL."""
+
+    def __init__(self, hwnd, titel, benutzer, nr, t0, fremd=False, pid=None, kurz=None):
+        self.hwnd, self.titel, self.benutzer, self.nr, self.t0 = hwnd, titel, benutzer, nr, t0
+        self.fremd, self.pid = fremd, pid
+        self.kurz = kurz                    # Fenstertitel ohne Nachricht (GetWindowText) beim Anlegen
+        self.edit = None
+        self.staende = []                   # [[erste Lesung, letzte Lesung, Text]] der letzten MITLESE_VERLAUF_S
+        self.fehl_seit = None               # Beginn des ersten gescheiterten Versuchs seit der letzten guten Lesung
+        self.naechst = 0.0
+        self.dauer_max = 0.0                # längste Lesung (s)
+        self.n = 0
+        self.folge = None                   # fremd ohne Nummer: Vorgänger-Lesung (Fortsetzung im neuen Fenster)
+        self.beleg = None
+        self.zu_t, self.zu_text = 0.0, ""   # beim Schließen (Vergleich für eine Fortsetzung)
+
+    def text(self):
+        return self.staende[-1][2] if self.staende else None
+
+    def gelesen(self, t, von, bis):
+        """von = Beginn der Lesung (ab da kann sich der Text schon wieder geändert haben)."""
+        self.n += 1
+        self.dauer_max = max(self.dauer_max, bis - von)
+        self.fehl_seit = None
+        if self.staende and self.staende[-1][2] == t:
+            self.staende[-1][1] = von
+        else:
+            self.staende.append([von, von, t])
+        while len(self.staende) > 1 and self.staende[1][0] < von - MITLESE_VERLAUF_S:
+            self.staende.pop(0)
+
+    def verfehlt(self, von):
+        if self.fehl_seit is None:
+            self.fehl_seit = von
+
+    def schluss(self, jetzt):
+        """Letzter Stand beim Schließen → {text, alter_ms, luecke_ms, unsicher, geleert} (text None = nie gelesen).
+        luecke = Zeit, in der sich der Text unbemerkt geändert haben kann: letzte gute Lesung bis zum ersten Versuch, den
+        SpeechMagic nicht mehr beantwortet hat (Nachrichten kommen vor neuen Eingaben dran) bzw. bis zum Ende. Im Zweifel
+        „unsicher“ (die Brücke drückt dann nichts); nie etwas ergänzt oder geraten."""
+        if not self.staende:
+            return {"text": None, "alter_ms": None, "luecke_ms": None, "unsicher": "nie gelesen", "geleert": False}
+        _erst, zuletzt, t = self.staende[-1]
+        geleert = False
+        if not t.strip() and len(self.staende) > 1:
+            vor = self.staende[-2]
+            if jetzt - vor[1] <= MITLESE_LEER_S and vor[2].strip():
+                t, geleert = vor[2], True       # SpeechMagic räumt das Feld beim Schließen
+                zuletzt = vor[1]
+        luecke = max(0.0, min(jetzt, self.fehl_seit if self.fehl_seit is not None else jetzt) - self.staende[-1][1])
+        unsicher = ""
+        if luecke > MITLESE_LUECKE_MAX_S:
+            unsicher = "letzte Lesung zu alt"
+        elif not geleert:
+            fn = _flach(t).split()
+            for _a, _b, alt in self.staende[:-1]:
+                fa = _flach(alt).split()
+                if len("".join(fa)) >= FOLGE_MIN_ZEICHEN and _in_folge(fa, fn) < 0.5 * len(fa):
+                    unsicher = "Text kurz vor dem Schließen großteils ersetzt"
+        return {"text": t, "alter_ms": int(round(1000 * max(0.0, jetzt - zuletzt))),
+                "luecke_ms": int(round(1000 * luecke)), "unsicher": unsicher, "geleert": geleert}
+
+
+class Mitleser:
+    """Liest offene Diktatfenster laufend mit (eigener Thread, siehe Thread._mitlesen). Nur lesende Aufrufe der api:
+    titel_kurz (falls vorhanden), textfeld, text. Sperre nur um die Liste, nie um einen Fensteraufruf."""
+
+    def __init__(self, api, jetzt=time.time, dauer=time.perf_counter):
+        self.api, self.jetzt, self.dauer = api, jetzt, dauer
+        self.offen = {}
+        self.sperre = threading.Lock()
+
+    def _kurz(self, hwnd):
+        f = getattr(self.api, "titel_kurz", None)
+        try:
+            return f(hwnd) if f is not None else None
+        except Exception:                    # noqa: BLE001
+            return None
+
+    def neu(self, hwnd, titel, benutzer, nr, t0, fremd=False, pid=None):
+        m = Mitlesung(hwnd, titel, benutzer, nr, t0, fremd, pid, self._kurz(hwnd))
+        with self.sperre:
+            self.offen[hwnd] = m
+        return m
+
+    def nehmen(self, hwnd):
+        with self.sperre:
+            return self.offen.pop(hwnd, None)
+
+    def leeren(self):
+        with self.sperre:
+            self.offen.clear()
+
+    def liste(self):
+        with self.sperre:
+            return list(self.offen.values())
+
+    def runde(self):
+        """Alle fälligen Fenster einmal lesen → Sekunden bis zur nächsten Runde."""
+        warte = MITLESE_SONST_S
+        for m in self.liste():
+            jetzt = self.jetzt()
+            if jetzt < m.naechst <= jetzt + 2 * MITLESE_SONST_S:      # (Uhr zurückgestellt → sofort)
+                warte = min(warte, m.naechst - jetzt)
+                continue
+            pause = self._lesen(m)
+            m.naechst = self.jetzt() + pause
+            warte = min(warte, pause)
+        return max(0.01, warte)
+
+    def _lesen(self, m):
+        von, d0, t = self.jetzt(), self.dauer(), None
+        try:
+            if m.edit is None:
+                m.edit = self.api.textfeld(m.hwnd)
+            if m.edit is not None:
+                t = self.api.text(m.edit)
+            if t is not None and self._kurz(m.hwnd) != m.kurz:
+                t = None                     # Titel gewechselt = anderes Diktat → dieser Text gehört nicht mehr hierher
+        except Exception:                    # noqa: BLE001 – nur mitlesen, nie stören
+            t = None
+        d = max(0.0, self.dauer() - d0)
+        with self.sperre:
+            if self.offen.get(m.hwnd) is not m:
+                return MITLESE_S             # inzwischen geschlossen
+            if t is None:
+                if m.staende:
+                    m.verfehlt(von)
+                if not m.staende or von - m.fehl_seit > MITLESE_VERLAUF_S:
+                    m.edit = None            # Fenster baut sich noch (oder neu) auf → Feld neu suchen
+                return MITLESE_S
+            m.gelesen(t, von, von + d)
+            mammo = bool(BIRADS_MAMMO.search(t))
+            if not mammo:
+                m.edit = None                # beim Aufbau vielleicht das falsche Feld gewählt
+        return min(MITLESE_PAUSE_MAX_S, max(MITLESE_S if mammo else MITLESE_SONST_S, MITLESE_LAST * d))
+
+
 def schwellen_text(cfg):
     """Startzeile des Wächters: „Stille-Schwelle 0.020, rg 0.035 + Rauschboden“ (cfg ohne Felder → Standard)."""
     je = dict(getattr(cfg, "sm_pegel_still_kuerzel", None) or {})
@@ -1625,6 +1777,10 @@ class Waechter:
         self.srd_n = 0                 # so oft als letztes Fenster eines Diktats eingeordnet (Selbsttest/Log)
         # birads-vorbelegen-sm-n1: sm_text(nr, kürzel, text, eigene) beim Schließen einer Sitzung mit Nummer (None = aus)
         self.sm_text = sm_text
+        # birads-letzter-text-beim-schliessen-n1: laufend mitgelesene Fenster (kp/rg zusätzlich zur Sitzung; übrige Kürzel
+        # NUR hier) – Thread._mitlesen liest, _ende holt den letzten Stand
+        self.mitleser = Mitleser(api, jetzt=jetzt)
+        self.mit_zu = []               # eben geschlossene Mitlesungen übriger Kürzel (Fortsetzung im neuen Fenster)
         self.warnen = warnen or (lambda nr, text: None)
         self.jetzt, self.lese_senf, self.lese_ibl, self.existiert = jetzt, lese_senf, lese_ibl, existiert
         self.sitzungen = {}            # hwnd → Sitzung | None (ignoriert)
@@ -1737,7 +1893,9 @@ class Waechter:
     def uebergabe(self):
         """Offene Diktate für den Nachfolger (keine Texte): hwnd, Titel, Kürzel, Nummer, Öffnungszeit, Hänger."""
         return [{"hwnd": s.hwnd, "titel": s.titel, "benutzer": s.benutzer, "nr": s.nr, "t0": s.t0,
-                 "haenger": self.haenger_n.get(s.nr, 0)} for s in self.sitzungen.values() if s is not None]
+                 "haenger": self.haenger_n.get(s.nr, 0)} for s in self.sitzungen.values() if s is not None] + [
+                {"hwnd": m.hwnd, "titel": m.titel, "benutzer": m.benutzer, "nr": m.nr, "t0": m.t0, "haenger": 0}
+                for m in self.mitleser.liste() if m.fremd and m.nr]
 
     def _rahmen_art(self):
         return getattr(self.cfg, "sm_senf_rahmen", RAHMEN_STANDARD)
@@ -1844,7 +2002,7 @@ class Waechter:
     def schnell(self):
         """Startwache nötig? (zuletzt freigegeben und mindestens eine Kürzel-Liste)."""
         senf_l, ibl_l = self._listen()
-        return bool(self._schalter[0]) and bool(senf_l or ibl_l)
+        return bool(self._schalter[0]) and bool(senf_l or ibl_l or self._birads_liste())
 
     def starts_erfassen(self):
         """Neue CASSpeechMagic-PIDs → (Entstehung, Befehlszeile) merken. → Menge der lebenden PIDs.
@@ -1870,6 +2028,99 @@ class Waechter:
 
     def _listen(self):
         return (list(getattr(self.cfg, "sm_senf", SM_STANDARD) or []), list(getattr(self.cfg, "sm_ibl", SM_STANDARD) or []))
+
+    def _birads_liste(self):
+        """Übrige Kürzel, deren Mammo-Diktate nur mitgelesen werden (SM_BIRADS; ohne sm_text-Haken nie)."""
+        return list(getattr(self.cfg, "sm_birads", None) or []) if self.sm_text is not None else []
+
+    # ── birads-letzter-text-beim-schliessen-n1: Mammo-Diktate der übrigen Ärzte nur mitlesen ──
+    def _mit_neu(self, hwnd, titel, pid, senf_l, ibl_l, jetzt):
+        """Neues Fenster eines Kürzels außerhalb von SM_SENF/SM_IBL → Mitlesung (nie Sitzung)."""
+        benutzer = diktat_titel(titel)
+        if _senf.aktiv(benutzer, senf_l) or _senf.aktiv(benutzer, ibl_l) or not birads_mitlesen(benutzer, self._birads_liste()):
+            return
+        nr = None
+        if self.erster:
+            e = next((x for x in self.uebergabe_von if x.get("hwnd") == hwnd and x.get("titel") == titel
+                      and x.get("benutzer") == benutzer and _NR.match(str(x.get("nr") or ""))), None)
+            if e is None:
+                return                       # beim Start schon offen: Nummer unbekannt → nichts
+            nr = str(e["nr"])
+        self.mitleser.neu(hwnd, titel, benutzer, nr, jetzt, fremd=True, pid=pid)
+
+    def _mit_takt(self, jetzt):
+        """Nummern der Mitlesungen bestimmen (wie bei Sitzungen, nie raten); offene Sitzungen dem Mitleser geben."""
+        self.mit_zu = [m for m in self.mit_zu if jetzt - m.zu_t <= NACHTRAG_S + FOLGE_S]
+        for m in self.mitleser.liste():
+            if not m.fremd or m.nr or jetzt - m.t0 > NACHTRAG_S:
+                continue
+            k = self._kandidat(m.benutzer, m.t0, nach=5 if jetzt == m.t0 else NACHTRAG_NACH_S)
+            if k is not None:
+                self.vergeben.add(k[1])
+                m.nr = k[2]["nr"]
+                continue
+            self._mit_folge(m, jetzt)
+        if self.sm_text is None:
+            return
+        da = {m.hwnd: m for m in self.mitleser.liste()}
+        for hwnd, s in self.sitzungen.items():
+            if s is not None and (hwnd not in da or da[hwnd].nr != s.nr):
+                self.mitleser.neu(hwnd, s.titel, s.benutzer, s.nr, jetzt, pid=s.pid)
+
+    def _mit_folge(self, m, jetzt):
+        """Übriges Kürzel, Fenster ohne Startprozess: dasselbe Diktat im neuen Fenster? Gleicher Prozess, Titel und Kürzel,
+        kein Startprozess dazwischen, Text wieder da (zwei Lesungen im Abstand FOLGE_BELEG_S) → Nummer übernehmen."""
+        kand = [z for z in self.mit_zu if z.nr and z.pid is not None and z.pid == m.pid and z.titel == m.titel
+                and z.benutzer == m.benutzer and abs(z.zu_t - m.t0) <= FOLGE_S + 1e-6
+                and not self._start_seit(min(z.zu_t, m.t0) - FOLGE_START_VOR_S)]
+        z = max(kand, key=lambda x: x.zu_t) if kand else None
+        t = m.text()
+        if z is None or not t:
+            m.beleg = None
+            return
+        g = folge_mass(z.zu_text or "", t)
+        if g["alt_eigen"] < FOLGE_MIN_ZEICHEN or not (g["eigen_drin"] or g["folge_eigen"] >= 100 * FOLGE_ANTEIL):
+            m.beleg = None
+            return
+        if m.beleg is None:
+            m.beleg = jetzt
+        elif jetzt - m.beleg >= FOLGE_BELEG_S - 1e-6:
+            m.nr = z.nr
+
+    def _mit_ende(self, m):
+        """Fenster eines übrigen Kürzels zu: Mammo-Text mit Nummer → sm_text (BI-RADS-Vorbelegung), sonst nichts."""
+        jetzt = self.jetzt()
+        e = m.schluss(jetzt)
+        if e["text"] is None or not BIRADS_MAMMO.search(e["text"]):
+            return
+        m.zu_t, m.zu_text = jetzt, e["text"]
+        self.mit_zu.append(m)
+        if not m.nr:
+            self.log(f"[SM] BI-RADS: Mammo-Diktat ({m.benutzer}) ohne Diktatnummer zu nach {jetzt - m.t0:.0f} s – keine "
+                     f"Vorbelegung ({self._diagnose(m.benutzer, m.t0)})")
+            return
+        self.log(f"[SM] {m.nr}: Mammo-Diktat ({m.benutzer}) geschlossen, nur mitgelesen ({mitlese_text(e, m)})")
+        self._sm_text_geben(m.nr, m.benutzer, e, ())
+
+    def _sm_text_geben(self, nr, benutzer, e, eigene):
+        if self.sm_text is None:
+            return
+        try:
+            self.sm_text(nr, benutzer, e["text"], sorted(eigene),
+                         {k: e.get(k) for k in ("alter_ms", "luecke_ms", "unsicher", "geleert")})
+        except Exception as ex:
+            self.log(f"[SM] {nr}: Text-Ablage für BI-RADS: Fehler {type(ex).__name__}")
+
+    def _schluss_stand(self, s, m):
+        """Letzter Text einer Sitzung (kp/rg): Mitleser, sonst die letzte Lesung des Takts (wie bis 3.35.81)."""
+        jetzt = self.jetzt()
+        e = m.schluss(jetzt) if m is not None and not m.fremd and m.nr == s.nr else None
+        if e is not None and e["text"] is not None:
+            return e
+        alt = max(0.0, jetzt - s.text_zeit) if s.text_zeit else None
+        ms = None if alt is None else int(round(1000 * alt))
+        return {"text": s.text, "alter_ms": ms, "luecke_ms": ms, "geleert": False,
+                "unsicher": "" if alt is not None and alt <= MITLESE_LUECKE_MAX_S else "letzte Lesung zu alt"}
 
     def takt(self):
         """#699: Takt mit Zeitmessung – lange Takte (≥ TAKT_LANG_S) merken, damit „Diktatnummer unklar“ im Log sagt, ob der
@@ -1906,9 +2157,11 @@ class Waechter:
 
     def _takt(self):
         senf_l, ibl_l = self._listen()
-        if not senf_l and not ibl_l:
+        if not senf_l and not ibl_l and not self._birads_liste():
             return
         if not self.frei():
+            self.mitleser.leeren()
+            self.mit_zu = []
             self.sitzungen.clear()
             self.unklar.clear()
             self._srd_alle_ausgeben()
@@ -1961,6 +2214,8 @@ class Waechter:
                 if s_neu is not None:
                     s_neu.pid = pid
                 self.sitzungen[hwnd] = s_neu
+                if s_neu is None:
+                    self._mit_neu(hwnd, titel, pid, senf_l, ibl_l, jetzt)
         self.erster = False
         self.uebergabe_von = []
         # 2b. #699: Fenster ohne Nummer – Startprozess inzwischen erfasst? (Nachfrist NACHTRAG_S, danach „unklar“)
@@ -1969,6 +2224,7 @@ class Waechter:
         self._nachtragen(offen, jetzt)
         self._srd_pruefen(jetzt)
         self._zu_aufraeumen(jetzt)
+        self._mit_takt(jetzt)
         # 3. je Diktat
         for s in [s for s in self.sitzungen.values() if s is not None]:
             self.wo = f"Diktat {s.nr}"
@@ -2377,6 +2633,10 @@ class Waechter:
         s = self.sitzungen.pop(hwnd, None)
         u = self.unklar.pop(hwnd, None)
         self.fenster_titel.pop(hwnd, None)
+        m = self.mitleser.nehmen(hwnd)
+        if s is None and m is not None and m.fremd:
+            self._mit_ende(m)
+            return
         if s is None:
             if u is not None:
                 e = u.get("folge")
@@ -2422,10 +2682,11 @@ class Waechter:
         s.kontrolle = None
         if self.sm_text is not None:
             # birads-vorbelegen-sm-n1: letzter gelesener Text → Ablage + BI-RADS-Vorbelegung der Brücke (nie blockierend)
-            try:
-                self.sm_text(s.nr, s.benutzer, s.text, sorted(s.eigene))
-            except Exception as ex:
-                self.log(f"[SM] {s.nr}: Text-Ablage für BI-RADS: Fehler {type(ex).__name__}")
+            # birads-letzter-text-beim-schliessen-n1: Stand des Mitlesers (≤ 0,1 s alt statt bis zu 1 s)
+            stand = self._schluss_stand(s, m)
+            if BIRADS_MAMMO.search(stand["text"] or ""):
+                self.log(f"[SM] {s.nr}: letzter Text beim Schließen ({mitlese_text(stand, m)})")
+            self._sm_text_geben(s.nr, s.benutzer, stand, s.eigene)
         # sm-diktatnummer-unklar-n2: Kandidat für eine Fortsetzung im neuen Fenster (gleicher Prozess, Text-Beleg)
         e = {"s": s, "t": self.jetzt(), "hwnd": hwnd, "pid": s.pid, "titel": s.titel, "text": s.text,
              "warnung": None, "senf_offen": False, "kette_t": self.jetzt()}
@@ -3214,6 +3475,7 @@ class Win32:
         u.GetWindowThreadProcessId.restype = wintypes.DWORD
         u.IsWindowVisible.argtypes = [wintypes.HWND]
         u.IsWindow.argtypes = [wintypes.HWND]
+        u.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
         u.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
         u.GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
         u.SendMessageTimeoutW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
@@ -3367,6 +3629,12 @@ class Win32:
         if not self.u.SendMessageTimeoutW(hwnd, 0x000D, n + 1, self.c.cast(buf, self.c.c_void_p).value, 2, 1000,
                                           self.c.byref(r)):                                  # WM_GETTEXT
             return None
+        return buf.value
+
+    def titel_kurz(self, hwnd):
+        """Fenstertitel ohne Nachricht an das Programm (GetWindowText liest bei fremden Fenstern den Merker von Windows)."""
+        buf = self.c.create_unicode_buffer(512)
+        self.u.GetWindowTextW(hwnd, buf, 512)
         return buf.value
 
     def fenster(self):
@@ -3985,7 +4253,21 @@ class Thread:
         # umschaltende SpeechMagic, Pegel, Ablage auf X:), wird der kurze Startprozess des nächsten Diktats trotzdem erfasst
         self.wache = threading.Thread(target=self._wache, name="sm-startwache", daemon=True)
         self.wache.start()
+        self.mit = threading.Thread(target=self._mitlesen, name="sm-mitleser", daemon=True)
+        self.mit.start()
         return self
+
+    def _mitlesen(self):
+        """birads-letzter-text-beim-schliessen-n1: offene Diktate laufend lesen, unabhängig vom Takt."""
+        fehler, warte = 0, MITLESE_SONST_S
+        while not self._stop.wait(warte):
+            try:
+                warte = self.w.mitleser.runde() if self.w.mitleser.offen else MITLESE_S * 2
+                fehler = 0
+            except Exception as e:
+                fehler, warte = fehler + 1, MITLESE_SONST_S
+                if fehler in (1, 100, 10000):
+                    self.log(f"[SM] Mitleser-Fehler {type(e).__name__}")
 
     def _wache(self):
         fehler = 0
@@ -4189,9 +4471,25 @@ def waechter_laeuft(name=WAECHTER_MUTEX):
 
 
 def waechter_noetig(cfg):
-    """Ein Wächter-Prozess lohnt nur, wenn SM_SENF oder SM_IBL jemanden nennen (Standard kp). Die zentrale Freigabe-Datei
+    """Ein Wächter-Prozess lohnt nur, wenn SM_SENF, SM_IBL oder SM_BIRADS jemanden nennen. Die zentrale Freigabe-Datei
     prüft er selbst laufend (X: fehlt beim Anmelden oft noch)."""
-    return bool(list(getattr(cfg, "sm_senf", SM_STANDARD) or []) or list(getattr(cfg, "sm_ibl", SM_STANDARD) or []))
+    return bool(list(getattr(cfg, "sm_senf", SM_STANDARD) or []) or list(getattr(cfg, "sm_ibl", SM_STANDARD) or [])
+                or list(getattr(cfg, "sm_birads", None) or []))
+
+
+def birads_mitlesen(benutzer, liste):
+    """SM_BIRADS: Mammo-Diktate dieses Kürzels nur mitlesen? („alle“ = jedes Kürzel; leer/aus = niemand)"""
+    return bool(benutzer) and ("alle" in [str(k).strip().lower() for k in liste or []] or _senf.aktiv(benutzer, liste))
+
+
+def mitlese_text(e, m=None):
+    """Kurz fürs Log, nur Zahlen."""
+    def ms(v):
+        return "?" if v is None else f"{v} ms"
+    return (f"Lesung {ms(e.get('alter_ms'))} alt, Lücke {ms(e.get('luecke_ms'))}"
+            + (f", {m.n} Lesungen, längste {1000 * m.dauer_max:.0f} ms" if m is not None else "")
+            + (", Feld beim Schließen geleert" if e.get("geleert") else "")
+            + (f", UNSICHER: {e['unsicher']}" if e.get("unsicher") else ""))
 
 
 def kind_umgebung(umgebung):
@@ -4207,14 +4505,14 @@ def waechter_befehl(exe, nachfolger=False):
     return [exe, WAECHTER_ARG] + ([NACHFOLGER_ARG] if nachfolger else [])
 
 
-def sm_text_ablegen(ordner, nr, kuerzel, text, eigene=(), jetzt=time.time):
-    """birads-vorbelegen-sm-n1: {nr, kuerzel, zeit, text, eigene} nach <ordner>\\<Nr>.json (atomar) → Pfad."""
+def sm_text_ablegen(ordner, nr, kuerzel, text, eigene=(), jetzt=time.time, stand=None):
+    """birads-vorbelegen-sm-n1: {nr, kuerzel, zeit, text, eigene, stand} nach <ordner>\\<Nr>.json (atomar) → Pfad."""
     os.makedirs(ordner, exist_ok=True)
     pfad = os.path.join(ordner, f"{nr}.json")
     tmp = f"{pfad}.{os.getpid()}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"nr": str(nr), "kuerzel": str(kuerzel or "").lower(), "zeit": jetzt(), "text": str(text or ""),
-                   "eigene": list(eigene or ())}, f, ensure_ascii=False)
+                   "eigene": list(eigene or ()), "stand": dict(stand or {})}, f, ensure_ascii=False)
     os.replace(tmp, pfad)
     return pfad
 
@@ -4302,10 +4600,12 @@ def birads_haken(lokal, log=print, python=BIRADS_PYTHON, skript=BIRADS_SKRIPT, e
     „pythonw birads_vorbelegen.py --sm <json>“. Fehlt Python oder das Skript (Brücke nicht da) → nur eine Log-Zeile."""
     ordner = os.path.join(lokal, SM_TEXT_ORDNER)
 
-    def haken(nr, kuerzel, text, eigene=()):
+    def haken(nr, kuerzel, text, eigene=(), stand=None):
         if not nr or not BIRADS_MAMMO.search(str(text or "")):
             return None
-        pfad = sm_text_ablegen(ordner, nr, kuerzel, text, eigene, jetzt=jetzt)
+        # Stand unsicher → Text nicht mitgeben: auch eine ältere Brücke (< 1.1.5) drückt dann nichts
+        pfad = sm_text_ablegen(ordner, nr, kuerzel, "" if (stand or {}).get("unsicher") else text, eigene, jetzt=jetzt,
+                               stand=stand)
 
         def start():
             try:
@@ -4389,7 +4689,7 @@ class Pruefung:
         if neu:
             return "nachfolger", "neue KaiScribe-EXE liegt bereit"
         if not noetig:
-            return "ende", "SM_SENF und SM_IBL aus"
+            return "ende", "SM_SENF, SM_IBL und SM_BIRADS aus"
         return None, ""
 
 
@@ -4442,4 +4742,6 @@ def alte_waechter_beenden(exe, api, log=print, jetzt=time.time, eigene_pid=None)
 
 
 def diktat_offen(waechter):
-    return any(s is not None for s in list(getattr(waechter, "sitzungen", {}).values()))
+    m = getattr(waechter, "mitleser", None)
+    return (any(s is not None for s in list(getattr(waechter, "sitzungen", {}).values()))
+            or m is not None and any(x.fremd for x in m.liste()))
