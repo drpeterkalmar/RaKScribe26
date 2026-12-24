@@ -65,3 +65,27 @@ Live ist 3.35.80: Vorschlag je Untersuchung gegliedert, oberer Strich weg.
 Noch fehlerhaft: später nachkommende Sätze landen am Ende statt in ihrem Block; der späte IB-Lab-Hinweis fehlt im Diktatfenster.
 Die Ursache ist behoben (3.35.81) und im echten Fenster geprüft, aber noch nicht eingespielt.
 Offen: Freigabeprüfung abwarten, tauschen, Abnahme für kp und rg. Das ist als Folgeauftrag eingereiht.
+
+## Teil 3: 3.35.81 live und abgenommen (24.12.2026, Folgeauftrag n2-abnahme)
+- Freigabe 3.35.81 grün (Soll 449/449, Browser 341/341, VM-Gate), Beleg in main.
+- Tausch 16:05 auf X: (sha `f2932d4d3397`), Sicherung `KaiScribe.exe.vor3.35.81-20261224-160529.alt`. Wächter am Büro-PC läuft
+  mit 3.35.81. Die übrigen PCs waren aus. Das offene KaiScribe-Fenster am Büro-PC ist bis zum nächsten Start noch 3.35.80.
+- Nach dem Tausch konnte der Büro-PC die neue EXE rund 7 Minuten nicht lesen: 9 Fehlstarts mit „Error“-Fenstern. Die Fenster
+  wurden geschlossen, seit 16:14 läuft alles. Ursache vermutlich Offline-Dateien-Cache, nicht belegt (Karte #933).
+- Übung: 3.35.81 „Heute live“ (Gate 1273/1273, 2564/2564, Soll 449/449), Skill-Text ergänzt. Laut Mac ist 3.35.83 schon
+  freigegeben; dessen Beleg erst mit dem Büro-PC-Tausch nach main nehmen, sonst läuft die Übung voraus.
+- Abnahme 451898 (neue Einträge 20261224009–016): kp und rg alle Punkte grün, je 7/7 Ablagen wieder gelöscht.
+- #518: grün für kp und rg (F1 in der Pause, Rückgängig: Befund 679 bzw. 697 Zeichen, gleich dem Stand bei der Pause). Das
+  Skript erwartete zuerst den Stand vor der Ergänzung (seit 3.31.0 falsch, die Pause fügt schon ein) und klickte anfangs nicht
+  bzw. auf „Nur Text“. kp hatte im ersten Lauf einen vorübergehenden SSL-Abbruch beim Token-Abruf, ohne Folgen.
+- Nebenwirkung der Testläufe, behoben: „Nur Text“ stand in den echten Einstellungen etwa 17:00–17:07 an (jetzt aus). Die
+  gemerkte Ansicht war auf „voll“ überschrieben; Einträge entfernt, damit gilt wieder config.ini (laut Log kp kompakt, rg voll).
+- `wache.ps1`: am Büro-PC nur alte Arbeitskopien (neueste 29.11.), nichts geändert.
+- #518 und #889 erledigt; erster echter Fall ab 28.12. als Karte #932.
+- Rückweg: `VM_SSH_HOST=dexa-vm-admin python3 tools/buero/vm_tausch_hetzner.py zurueck` (Mo–Fr 06:30–20:10 nur mit `--trotzdem`).
+
+## Abschluss
+Ja, live ist jetzt 3.35.81. Der obere Strich ist weg, der untere bleibt.
+RH 64 im neuen Aufbau: am Testpatienten für kp und rg grün, auch spät nachkommende Sätze landen in ihrem Block.
+Rückgängig nach F1 funktioniert. Kurz nach dem Tausch gab es Fehlerfenster am Büro-PC, sie sind geschlossen.
+Offen: der erste echte Fall wird ab 28.12. nachgesehen.
