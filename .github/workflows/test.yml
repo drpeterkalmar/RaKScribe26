@@ -190,6 +190,7 @@ jobs:
         run: python tests/offline/test_sm_einfuegen.py
       - name: Vorschlag bei mehreren Untersuchungen gegliedert, ohne oberen Strich (befund-gliederung-mehrere-regionen-n1)
         run: python tests/offline/test_senf_gliederung.py
+      - name: IB-Lab-Hinweis im Senf-Feld, Leiste und SpeechMagic, nie im Befund (senf-ibl-bestaetigung-n1)
         run: python tests/offline/test_senf_ibl_hinweis.py
       - name: Senf mit Untersuchung als kleiner Titel (SpeechMagic + Senf-Feld, eine Gliederung, Übernehmen ohne Doppelung)
         run: python tests/offline/test_senf_titel.py
