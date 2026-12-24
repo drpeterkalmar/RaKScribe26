@@ -62,11 +62,13 @@ Eingespielt wurde nach Nachtrag der neuere Stand (kanban-technik-rest-n1):
 
 Nichts vidiert; Test-Ablagen gelöscht, RDP getrennt. Die Testeinträge 20261224017–020 sind **nicht storniert** (roboter_fertig.py: nicht fertig) – Karte #936.
 
+Übung: Programm und Web-App stehen auf 3.35.84, „Heute live“ noch auf 3.35.82 (der Release-Tag c05c7ea liegt vor dem Prüfskript-Fix, die Freigabe-Sperre lehnt ihn ab; nicht gelockert, zieht mit der nächsten Version nach).
+
 Protokollzeile 3.35.84: Wächter CASWS14. Die anderen Schreib-PCs bekommen es beim nächsten CAS-Start.
 
 ## Abschluss
 Live: ja, am Büro-PC getestet (kp und rg); die anderen PCs bekommen es beim nächsten CAS-Start.
 RH 59 neu: „Mittelgradiger Hallux valgus links mit einem Hallux-valgus-Winkel von 31°.“ / „Metatarsus primus varus links mit einem Intermetatarsalwinkel I/II von 15°.“
 Im Brief steht jeder Winkel genau einmal. Schon gespeicherte Fälle wie RH 59 selbst behalten den alten Text.
-Offen: nur das Stornieren von vier Test-Einträgen, das übernehme ich später.
+Offen: vier Test-Einträge stornieren; die Übung zieht erst mit der nächsten Version ganz nach.
 
