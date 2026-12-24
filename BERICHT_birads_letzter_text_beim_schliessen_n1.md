@@ -77,9 +77,12 @@ in `X:\KaiScribe\Programm\config.ini` oder sofort `X:\KaiScribe\Bruecke\birads_v
 - KaiScribe: neuer Test `test_sm_birads_letzter_text.py` (je 180 Zeitpunkte für kp, rg, ben17k) und alle SpeechMagic-Tests grün.
 - Brücke: 109 Tests grün; Windows-Test an der Fenster-Attrappe (VM) 26 von 26 grün.
 - GitHub „Tests“ zu 3.35.82 war einmal rot: `test_nur_befund_exe_ui.py` griff eine Datei, die gerade geschrieben wurde (Testfehler,
-  nicht das Programm). Test berichtigt.
+  nicht das Programm). Test berichtigt, danach grün. „Windows UI-Test (EXE)“ zu 3.35.82 grün.
 - `test_ibl_altfall.py` ist hier rot, auch ohne diese Änderung.
 - Die Freigabeprüfung 3.35.82 am Mac wartet auf die von 3.35.81 und wird im Folgeauftrag ausgewertet.
+
+- Skill-Texte (cas-mammo-doppelbefundung.md, sm-senf-waechter.md) am Mac ergänzt (Commit 0aba9f0, dort noch nicht gepusht). Der
+  Spiegel am Hetzner hat sie noch nicht; bei einer Bearbeitung dort zuerst die Fassung vom Mac übernehmen.
 
 ## 6. Rückweg
 - Brücke: `x_tauschen.py zurueck` (Sicherung `X:\_Archiv\birads_sm_live_20261224-144512`, Fassung 1.1.4).
