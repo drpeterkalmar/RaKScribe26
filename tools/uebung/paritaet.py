@@ -203,22 +203,39 @@ def ordi_befund(f, diktat, leistungen, ibl_liste, vorbefund, kuerzel, geruest=Fa
 
 
 def luecken(r, templates, cv):
-    """Jede CAS-Leistung (ohne Abrechnungsposten/DEXA) hat ihren Abschnitt oder steht in einer Prüfzeile → [Lücken]."""
-    out = []
+    """Jede CAS-Leistung (ohne Abrechnungsposten/DEXA) hat ihren Abschnitt oder steht in einer Prüfzeile → [Lücken].
+    Kanban #777: diktiert ist oft die Schwester-Vorlage derselben Region („Beckenübersicht“ statt „… stehend“, „Vorfuß“
+    statt „Fuß“, „N. medianus“ statt „Nerv allgemein“). Ein Abschnitt, der zu keiner Leistung genau passt, deckt deshalb
+    genau EINE offene Leistung mit gleicher Region und gleicher Art (Sono/Röntgen) – nie zwei."""
     cas = r.get("cas")
     if cas is None:
-        return out
-    vorl = set(r.get("vorlagen") or [])
+        return []
+    vorl = [v for v in r.get("vorlagen") or [] if v]
     pruef = " ".join(r.get("hinweise") or [])
+    genau = {l.vorlage for l in cas.alle if l.vorlage and l.vorlage in vorl}
+    frei = [v for v in vorl if v not in genau]
+    offen = []
     for l in cas.alle:
         if l.vorlage and l.vorlage in vorl:
             continue
         if l.label and l.label in pruef:
             continue
-        if l.vorlage and "mammasonographie" in l.vorlage and any("mammographie" in v for v in vorl if v):
+        if l.vorlage and "mammasonographie" in l.vorlage and any("mammographie" in v for v in vorl):
             continue                       # 3.35.9: diktierte Sono steht im Mammo-Abschnitt (cas_vorlagen._sono_im_befund); ohne Sono kommt die Prüfzeile
-        if l.vorlage is None and any(cv.regionen(cv.vorlagen_text(v, templates)) & set(l.regionen) for v in vorl if v):
+        if l.vorlage is None and any(cv.regionen(cv.vorlagen_text(v, templates)) & set(l.regionen) for v in vorl):
             continue                       # Leistung ohne Vorlage, Abschnitt mit passender Region steht
+        if l.vorlage and any(l.vorlage in cv.erweitert_von(v, templates) for v in genau | set(frei)):
+            continue                       # eine Vorlage, die diese Untersuchung enthält (Knie mit Patella axial ⊃ Knie)
+        offen.append(l)
+    out = []
+    for l in offen:
+        art = cv.modalitaet_key(l.vorlage, templates) if l.vorlage else getattr(l, "modalitaet", None)
+        nerv = "nerv" in str(l.vorlage or "")
+        treffer = next((v for v in frei if cv.modalitaet_key(v, templates) == art and
+                        (cv.regionen(cv.vorlagen_text(v, templates)) & set(l.regionen) or (nerv and "nerv" in v))), None)
+        if treffer is not None:
+            frei.remove(treffer)
+            continue
         out.append(f"{l.kurz}→{l.vorlage or 'ohne Vorlage'}")
     return out
 
