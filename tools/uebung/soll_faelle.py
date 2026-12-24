@@ -190,6 +190,9 @@ def senffenster_ist(f, fall):
     with f._eingesetzt():
         import sm_einfuegen as sm  # noqa: PLC0415
         zustand, zeilen = sm.senf_zeilen(dict(fall["senf"]), bool(teile), ibl_module=set(teile), ibl_teile=teile, drin=set())
+        if fall.get("ibl_bausteine"):       # senf-frog-diagnose-winkel-ein-satz-n1: eigener Block „IB Lab (FROG):“
+            block = [z for _k, zs in sm.ibl_zeilen(fall["ibl_bausteine"]) for z in zs]
+            zeilen = sm.ibl_einordnen(zeilen[:-1], block, sm._senf.ibl_orte(fall["senf"])) + zeilen[-1:]
     return {"text": "\n".join(zeilen) if zustand == "fertig" else "", "hinweise": []}
 
 

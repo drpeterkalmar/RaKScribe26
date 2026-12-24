@@ -277,6 +277,7 @@
   "seitenregel-p4-erlaubt",
   "seitenregel-schalter",
   "seitenregel-zwischenloesung",
+  "senf-frog-diagnose-winkel",
   "senf-gliederung-mehrere",
   "senf-ohne-oberen-strich",
   "senf-ohne-wort",
@@ -2133,6 +2134,14 @@
   },
   "SM-EINZELN-OHNE-OBEREN-STRICH": {
    "fp": "fb80fd80ed4ff8e9",
+   "vermerk": ""
+  },
+  "SM-RH59-FROG-EIN-SATZ": {
+   "fp": "f37ae1320160372f",
+   "vermerk": ""
+  },
+  "SM-FROG-OHNE-FELD-WIE-BISHER": {
+   "fp": "b2aff1fe02781f9b",
    "vermerk": ""
   }
  },

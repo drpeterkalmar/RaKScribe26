@@ -233,7 +233,7 @@ w = M.Waechter(api, cfg, M.Merker(tempfile.mkdtemp(), None, jetzt=uhr), log=logs
                jetzt=uhr, lese_senf=lambda o, nr: ("da", ABLAGE), lese_ibl=lambda o, nr: ibl_box["l"],
                existiert=lambda p: p.endswith(M.SM_FREIGABE_DATEI))
 orig_ibl_zeilen = M.ibl_zeilen
-M.ibl_zeilen = lambda liste: [("ibl:202612020441_frog", ["Digitus quintus varus rechts."])] if liste else []
+M.ibl_zeilen = lambda liste, *a, **k: [("ibl:202612020441_frog", ["Digitus quintus varus rechts."])] if liste else []
 
 
 def takte(n, s=0.5):

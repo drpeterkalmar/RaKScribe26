@@ -783,12 +783,22 @@ def _mit_punkt(z):
     return z if not z or z[-1] in ".:!?…" else z + "."
 
 
-def ibl_zeilen(liste):
+def _diagnosesaetze(b):
+    """FROG-Sätze „Diagnose mit Winkel“ des Abholers (≥ 1.3.32) – sonst [] (dann der bisherige Text)."""
+    bt = getattr(b, "befundtext", None)
+    return list(bt.get("diagnosesaetze") or []) if b.modul == "frog" and isinstance(bt, dict) else []
+
+
+def ibl_zeilen(liste, text=None, bisher=False):
     """Bausteine (Brücken-Format) → [(schlüssel "ibl:<AccNo>_<modul>", [Überschrift, pathologische Zeilen])], nur mit Text.
     Dieselbe Auswahl wie die Markierung „auffällig“ im KaiScribe-Befund (ibl_bausteine.auffaellige_zeilen).
     kaiscribe-sm-becken-n1 (Peter 15.12.2026, RH 65 Becken/RH 115 Fuß: „steht wieder überschriftslos vor dem Senf-Block,
-    Ergebnis-Zeilen ohne Punkt“): erste Zeile „IB Lab (HIPPO):“, jeder Satz mit Punkt – für alle Module gleich."""
+    Ergebnis-Zeilen ohne Punkt“): erste Zeile „IB Lab (HIPPO):“, jeder Satz mit Punkt – für alle Module gleich.
+    senf-frog-diagnose-winkel-ein-satz-n1 (Peter 23.12.2026, RH 59): FROG je Diagnose EIN Satz mit ihrem Winkel
+    („Mittelgradiger Hallux valgus links mit einem Hallux-valgus-Winkel von 31°.“). bisher=True (Abgleich mit dem Senf,
+    ⚠-Zeilen) bzw. im Fenstertext `text` steht schon ein Winkel-Satz der bisherigen Fassung → bisherige Sätze (nie beides)."""
     out = []
+    da = _zeilen_im_text(text) if text else set()
     try:
         bausteine = _ibl.aus_liste(liste)
     except Exception:
@@ -796,6 +806,9 @@ def ibl_zeilen(liste):
     for b in bausteine:
         try:
             zeilen = [" ".join(z.split()) for z in _ibl.auffaellige_zeilen([b])]
+            neu = [] if bisher else [" ".join(z.split()) for z in _diagnosesaetze(b)]
+            if neu and not any("°" in z and _mit_punkt(z) in da for z in zeilen if z not in neu):
+                zeilen = neu
         except Exception:
             continue
         # senf-sm-ibl-block-doppelt-n1 (RH 41): HIPPO-Beckenschiefstand/-Beinlängendifferenz < 10 mm = Bagatelle, nicht
@@ -1928,7 +1941,7 @@ class Waechter:
         s.misch_neu = set()
         roh = self._ibl_roh(s)
         try:
-            liste = None if roh is None else ibl_zeilen(roh)
+            liste = None if roh is None else ibl_zeilen(roh, bisher=True)
         except Exception:
             liste = None
         s.ibl_orte = _senf.ibl_orte(d)          # senf-sm-ibl-block-doppelt-n1: Untersuchung je IB-Lab-Modul
@@ -2815,7 +2828,7 @@ class Waechter:
             im_rahmen = {ibl_modul(z) for z in list(s.senf_bekannt) + list(s.senf_offen or []) + list(_zeilen_im_text(s.text))
                          if IBL_PRAEFIX.match(str(z or "").replace(SENF_FOLGE, ""))} - {None}
             roh = self.lese_ibl(getattr(self.cfg, "ibl_ablage", "X:\\IBL-Vorbefunde"), s.nr)
-            for k, zeilen in ibl_zeilen(roh):
+            for k, zeilen in ibl_zeilen(roh, s.text):
                 if k not in s.ibl_erledigt and k not in s.ibl_offen:
                     mod = str(k).rsplit("_", 1)[-1].lower()
                     if mod in s.ibl_gemischt:           # senf-becken-ibl-mischen-n1: steht schon gemischt im Senf-Text

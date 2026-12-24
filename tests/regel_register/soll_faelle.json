@@ -18361,6 +18361,152 @@
    "browser": false,
    "browser_grund": "SpeechMagic-Fenstertext, kein Befundfeld",
    "soll": "Röntgen des linken Knies in 2 Ebenen:\nBefund: Geringer Gelenkerguss im Recessus suprapatellaris.\nErgebnis: Geringer Gelenkerguss.\nVergleich: ohne Voraufnahme\n——— ——— ———"
+  },
+  {
+   "id": "SM-RH59-FROG-EIN-SATZ",
+   "herkunft": "Peter 23.12.2026 (RH 59); Soll = Wortlaut des Auftrags",
+   "regeln": [
+    "senf-frog-diagnose-winkel"
+   ],
+   "art": "senffenster",
+   "kuerzel": "kp",
+   "senf": {
+    "v": 1,
+    "nr": "20991223059",
+    "status": "fertig",
+    "zeit": "2026-12-23T10:00:00",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 59 · fussl · Befund: Kleiner plantarer Fersensporn links.",
+     "RH 59 · fussl · Ergebnis: Kleiner plantarer Fersensporn links."
+    ],
+    "weitere_laufen": false,
+    "eintraege": [
+     {
+      "id": "f_1",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "fussl",
+      "titel": {
+       "fussl": "Röntgen des linken Fußes in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": []
+     }
+    ]
+   },
+   "ibl_bausteine": [
+    {
+     "accno": "209912230591",
+     "modul": "frog",
+     "modul_name": "IB Lab FROG",
+     "befundteil": [
+      "Fuß links:"
+     ],
+     "ergebnis_punkte": [
+      "Mittelgradiger Hallux valgus links.",
+      "Metatarsus primus varus links."
+     ],
+     "hinweise": [],
+     "befundtext": {
+      "format": 1,
+      "stellung": [
+       "Valgusstellung der Großzehe mit einem Hallux-valgus-Winkel von 31° bei vergrößertem Intermetatarsalwinkel I/II von 15°."
+      ],
+      "gewoelbe": [],
+      "begriffe": [
+       {
+        "art": "dp",
+        "text": "Mittelgradiger Hallux valgus",
+        "seite": "links"
+       },
+       {
+        "art": "dp",
+        "text": "Metatarsus primus varus",
+        "seite": "links"
+       }
+      ],
+      "diagnosesaetze": [
+       "Mittelgradiger Hallux valgus links mit einem Hallux-valgus-Winkel von 31°.",
+       "Metatarsus primus varus links mit einem Intermetatarsalwinkel I/II von 15°."
+      ]
+     }
+    }
+   ],
+   "browser": false,
+   "browser_grund": "SpeechMagic-Fenstertext, kein Befundfeld",
+   "soll": "Röntgen des linken Fußes in 2 Ebenen:\nBefund: Kleiner plantarer Fersensporn links.\nErgebnis: Kleiner plantarer Fersensporn links.\nIB Lab (FROG):\nMittelgradiger Hallux valgus links mit einem Hallux-valgus-Winkel von 31°.\nMetatarsus primus varus links mit einem Intermetatarsalwinkel I/II von 15°.\n——— ——— ———"
+  },
+  {
+   "id": "SM-FROG-OHNE-FELD-WIE-BISHER",
+   "herkunft": "Peter 23.12.2026 (RH 59): Ablage eines älteren Abholers ohne das neue Feld → Text wie bisher",
+   "regeln": [
+    "senf-frog-diagnose-winkel"
+   ],
+   "art": "senffenster",
+   "kuerzel": "rg",
+   "senf": {
+    "v": 1,
+    "nr": "20991223059",
+    "status": "fertig",
+    "zeit": "2026-12-23T10:00:00",
+    "befund": "auffaellig",
+    "zeilen": [
+     "RH 59 · fussl · Befund: Kleiner plantarer Fersensporn links.",
+     "RH 59 · fussl · Ergebnis: Kleiner plantarer Fersensporn links."
+    ],
+    "weitere_laufen": false,
+    "eintraege": [
+     {
+      "id": "f_1",
+      "status": "fertig",
+      "art": "Röntgen",
+      "untersuchung": "fussl",
+      "titel": {
+       "fussl": "Röntgen des linken Fußes in 2 Ebenen"
+      },
+      "befund": "auffaellig",
+      "zeilen": []
+     }
+    ]
+   },
+   "ibl_bausteine": [
+    {
+     "accno": "209912230591",
+     "modul": "frog",
+     "modul_name": "IB Lab FROG",
+     "befundteil": [
+      "Fuß links:"
+     ],
+     "ergebnis_punkte": [
+      "Mittelgradiger Hallux valgus links.",
+      "Metatarsus primus varus links."
+     ],
+     "hinweise": [],
+     "befundtext": {
+      "format": 1,
+      "stellung": [
+       "Valgusstellung der Großzehe mit einem Hallux-valgus-Winkel von 31° bei vergrößertem Intermetatarsalwinkel I/II von 15°."
+      ],
+      "gewoelbe": [],
+      "begriffe": [
+       {
+        "art": "dp",
+        "text": "Mittelgradiger Hallux valgus",
+        "seite": "links"
+       },
+       {
+        "art": "dp",
+        "text": "Metatarsus primus varus",
+        "seite": "links"
+       }
+      ]
+     }
+    }
+   ],
+   "browser": false,
+   "browser_grund": "SpeechMagic-Fenstertext, kein Befundfeld",
+   "soll": "Röntgen des linken Fußes in 2 Ebenen:\nBefund: Kleiner plantarer Fersensporn links.\nErgebnis: Kleiner plantarer Fersensporn links.\nIB Lab (FROG):\nValgusstellung der Großzehe mit einem Hallux-valgus-Winkel von 31° bei vergrößertem Intermetatarsalwinkel I/II von 15°.\nMittelgradiger Hallux valgus links.\nMetatarsus primus varus links.\n——— ——— ———"
   }
  ]
 }

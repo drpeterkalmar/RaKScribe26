@@ -212,6 +212,10 @@ def _befundtext(modul, x):
     # keine Diagnose, aber „messwerte“-Sätze (d.p. / seitlich) ans Ende der Fuß-Beschreibung, kein Ergebnispunkt
     bt["messwerte"] = [ohne_norm(t) for t in _texte(x.get("messwerte"))]
     bt["ohne_diagnose"] = bool(x.get("ohne_diagnose")) and bool(bt["messwerte"])
+    # senf-frog-diagnose-winkel-ein-satz-n1 (Abholer ≥ 1.3.32): je Diagnose ein Satz mit Winkel – nur für den Block
+    # „IB Lab (FROG):“ im SpeechMagic-Fenster (sm_einfuegen.ibl_zeilen), nie für den fertigen Befund (Georg 17.11.2026)
+    if begriffe and _texte(x.get("diagnosesaetze")):
+        bt["diagnosesaetze"] = [ohne_norm(t) for t in _texte(x.get("diagnosesaetze"))]
     return bt if (begriffe and (bt["stellung"] or bt["gewoelbe"])) or bt["ohne_diagnose"] else None
 
 
