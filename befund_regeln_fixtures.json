@@ -2221,6 +2221,12 @@
     "out": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung.\n\n## Ergebnis\nUnveränderter Befund im Vergleich zur Voruntersuchung vor 9 Jahren.\nZarte Fibroostose am Patellapol rechts."
    },
    {
+    "name": "65 Verlauf bei mehreren Punkten: vorn ohne Nummer, der Rest zählt ab 1 (#887)",
+    "in": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung.\n\n## Ergebnis\n1. Zarte Fibroostose am Patellapol rechts.\n2. Unveränderter Befund im Vergleich zur Voruntersuchung vor 9 Jahren.\n3. Geringer Gelenkerguss.",
+    "diktat": "Fibroostose Patellapol. unverändert zur Voruntersuchung vor 9 Jahren. Geringer Gelenkerguss.",
+    "out": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung.\n\n## Ergebnis\nUnveränderter Befund im Vergleich zur Voruntersuchung vor 9 Jahren.\n1. Zarte Fibroostose am Patellapol rechts.\n2. Geringer Gelenkerguss."
+   },
+   {
     "name": "56 Diktat „Dunn“ → Titel „… sowie Dunn-Aufnahme“",
     "in": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes.",
     "diktat": "Hüfte rechts in 2 Ebenen sowie Dunn-Aufnahme unauffällig",
