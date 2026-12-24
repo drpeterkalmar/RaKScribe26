@@ -49,3 +49,19 @@ Oberer Strich: im neuen Stand überall weg, der untere bleibt.
 RH 64: im Test wie gewünscht, mit Block je Untersuchung und nummeriertem Ergebnis. FROG steht beim Fuß, Rho einmal bei der LWS.
 Alle 379 Vorschläge seit 17.12. verglichen: kein Befundsatz und keine ⚠-Zeile verloren.
 Offen: Einspielen und Prüfung im echten SpeechMagic-Fenster am Testpatienten.
+
+## Teil 2: Einspielen (24.12.2026)
+- Brücke (`casdb.py` mit `_rahmen_rtf`, Hinweis-Suche) auf der Automaten-VM getauscht (12:02), Dienst läuft.
+- KaiScribe 3.35.80 auf X: live (13:13), Wächter am Büro-PC umgestellt. Rückweg: 3.35.79 zurücktauschen, Brücke aus `*.vor-gliederung`.
+- Abnahme kp an 451898: a, b, d, e, f, g und h (Übernehmen) grün; c2, c3, c5 (Nachfügen mitten im Text) und h (Hinweis mit v2) rot.
+- Ursache: Das SpeechMagic-Feld verschluckt beim Einfügen den End-Umbruch, `einfuegen_vor` brach deshalb mit „Text weicht ab“ ab
+  (auch schon am 21.12. im Log). In **3.35.81** behoben; im echten Fenster per Probe belegt (Mitte, Blockstelle, ganz oben).
+- 3.35.81: gebaut, GitHub-Release da, „Tests“ grün; Freigabelauf am Mac gestartet (Zweig `freigabe-3.35.81`).
+- Offen (Folgeauftrag `befund-gliederung-mehrere-regionen-n2-abnahme`): Tausch, Übung, Abnahme kp + rg, #518, erster echter Fall, #889.
+- Arbeitsdateien: `~/cj/work/gliederung-einspielen/` (abn.py, r518.py, probe.py, Auftragstexte für Ordi/Mac).
+
+## Abschluss
+Live ist 3.35.80: Vorschlag je Untersuchung gegliedert, oberer Strich weg.
+Noch fehlerhaft: später nachkommende Sätze landen am Ende statt in ihrem Block; der späte IB-Lab-Hinweis fehlt im Diktatfenster.
+Die Ursache ist behoben (3.35.81) und im echten Fenster geprüft, aber noch nicht eingespielt.
+Offen: Freigabeprüfung abwarten, tauschen, Abnahme für kp und rg. Das ist als Folgeauftrag eingereiht.
