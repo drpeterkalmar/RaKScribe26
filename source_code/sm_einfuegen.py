@@ -3638,8 +3638,6 @@ class Win32:
         neu_ln = 0
         self.hinweis = ""
         try:
-            if not self._clip_text(cb, text + "\r\n"):
-                return False, "Zwischenablage belegt"
             for cr in (True, False):
                 norm = (lambda t: t.replace("\r\n", "\r")) if cr else (lambda t: t)
                 rt = norm(alt_text)
@@ -3651,11 +3649,20 @@ class Win32:
                 if i < 0:
                     return False, "Rahmen-Ende nicht gefunden"
                 ein = norm(text + "\r\n")
+                # Das RichEdit von SpeechMagic verschluckt beim Einfügen den Umbruch am Ende: Umbruch deshalb VOR den Text
+                # ans Ende der Vorzeile; ganz oben das erste Zeichen mit ersetzen. Ergebnis ist beide Male rt[:pos]+ein+rt[pos:].
+                if pos:
+                    von = bis = pos - (2 if rt[pos - 2:pos] == "\r\n" else 1)
+                    stueck = "\r\n" + text
+                else:
+                    von, bis, stueck = 0, 1, text + "\r\n" + rt[:1]
+                if not self._clip_text(cb, stueck):
+                    return False, "Zwischenablage belegt"
                 self._ablage_frei(cb)
                 if self._abgebrochen():
                     return False, "abgebrochen (Frist)"
                 self._schritt("WM_PASTE")
-                if self._sende(edit, EM_SETSEL, pos, pos) is None or self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
+                if self._sende(edit, EM_SETSEL, von, bis) is None or self._sende(edit, WM_PASTE, 0, 0, frist=5000) is None:
                     return False, "Fenster antwortet nicht"
                 nach = self.text(edit)
                 if nach is not None and norm(nach) == rt[:pos] + ein + rt[pos:]:

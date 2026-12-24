@@ -1262,7 +1262,7 @@ class FeldP(Feld):
     def sende(self, h, msg, wp=0, lp=0, frist=2000):
         if msg == 0x0302:                                  # WM_PASTE an der Markierung
             a, e = self.sel
-            ein = clip.daten[13].replace("\r\n", "\n").replace("\n", "\r\n" if self.crlf else "\r")
+            ein = clip.daten[13].replace("\r\n", "\n").replace("\n", "\r\n" if self.crlf else "\r").rstrip("\r\n")   # wie das echte Fenster
             self.undo.append(self.t)
             self.t = self.t[:a] + ein + self.t[e:]
             self.sel = (a + len(ein),) * 2
@@ -1293,6 +1293,15 @@ f = FeldP("Diktat ohne Rahmen", (0, 0))
 wi2._sende, wi2.text = f.sende, (lambda edit, f=f: f.gettext())
 check("Win32 einfuegen_vor: kein Rahmen im Text → nichts, ok=False",
       wi2.einfuegen_vor(1, "x", R1) == (False, "Rahmen-Ende nicht gefunden") and f.gettext() == "Diktat ohne Rahmen")
+for crlf in (False, True):
+    for zeile, idx, soll in ((R1, None, f"Neu\n{R1}"), ("A", 0, f"Neu\nA\n{R1}"), ("", 1, f"A\nNeu\n\n{R1}")):
+        start = R1 if zeile == R1 else f"A\r\n{R1}" if idx == 0 else f"A\r\n\r\n{R1}"
+        f = FeldP(start, (0, 0), crlf)
+        wi2._sende, wi2.text = f.sende, (lambda edit, f=f: f.gettext())
+        ok, grund = wi2.einfuegen_vor(1, "Neu", zeile, idx)
+        t = f.gettext().replace("\r\n", "\n").replace("\r", "\n")
+        check(f"Win32 einfuegen_vor verschluckter End-Umbruch ({'CRLF' if crlf else 'CR'}, Zeile {idx}): eigene Zeile",
+              ok and t == soll, (ok, grund, repr(t)))
 del sys.modules["win32clipboard"]
 
 # ── Nachtrag 2: Rahmen-Logik ohne Windows ──

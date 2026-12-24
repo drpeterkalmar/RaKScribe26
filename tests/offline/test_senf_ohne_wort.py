@@ -107,7 +107,7 @@ class Feld:
             self.t, self.sel = self.t[:a] + self.t[e:], (a, a)
         if msg == 0x0302:
             a, e = self.sel
-            ein = CLIP["t"].replace("\r\n", "\r")
+            ein = CLIP["t"].replace("\r\n", "\r").rstrip("\r")
             self.undo.append(self.t)
             self.t, self.sel = self.t[:a] + ein + self.t[e:], (a + len(ein),) * 2
         if msg == 0x00C7 and self.undo:
@@ -184,7 +184,7 @@ check("D4 Kompakt: Lämpchen-Name, Prüf-/Hinweistexte ohne „Senf“",
       ohne([list(K.NAMEN.values()), K.SENF_AUFFAELLIG, K.SENF_UEBERNOMMEN, K.SENF_OHNE_ERGEBNIS, K.SENF_IBL_UEBERNOMMEN]))
 T = json.loads((ROOT / "templates.json").read_text(encoding="utf-8"))
 FAELLE = [f for f in json.loads((ROOT / "tests" / "regel_register" / "soll_faelle.json").read_text(encoding="utf-8"))
-          ["faelle"] if f.get("senf")]
+          ["faelle"] if f.get("senf") and f.get("leistungen")]
 schlecht = []
 for fall in FAELLE:
     leist = [dict(x) for x in fall["leistungen"]]
