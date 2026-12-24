@@ -1962,6 +1962,22 @@ def _kurz_marker(t, pos, saetze, daten=None):
     return False
 
 
+# Kanban #789 (12.12.2026): „Beinvenen links: Kein Hinweis auf eine DVT.“ wählte die Kiefer-Vorlage (Digitale
+# Volumentomographie). In einem Venen-Diktat ohne Kiefer-Wort meint „DVT“ die Thrombose. Nur für die Erkennung, der
+# Befundtext selbst bekommt „TVT“ wie bisher später. Sync: web_app/src/befundRegeln.ts (venenTvt)
+_DVT_WORT = re.compile(r"(?<![\wäöüß])dvt(?![\wäöüß])", re.I)
+_DVT_VENEN = re.compile(r"vene(?:n|$|[^\wäöüß])|venös|phlebo|thrombos|saphena|poplitea|varik|varize", re.I)
+_DVT_KIEFER = re.compile(r"kiefer|zahn|zähn|volumentomo|implantat|alveol|regio(?:nen)?\s*\d", re.I)
+
+
+def venen_tvt(text):
+    """Text für Vorlagenwahl und Regionen: „DVT“ → „TVT“, wenn Venen und kein Kiefer/Zahn genannt sind."""
+    t = text or ""
+    if not _DVT_WORT.search(t) or not _DVT_VENEN.search(t) or _DVT_KIEFER.search(t):
+        return text
+    return _DVT_WORT.sub("TVT", t)
+
+
 def ohne_empfehlungen(text, daten=None):
     """Text für die Vorlagenwahl: Empfehlungssätze und Einschränkungs-Teilsätze („… nicht miterfasst“) entfernt.
     Ohne solche Sätze kommt der Text unverändert zurück."""

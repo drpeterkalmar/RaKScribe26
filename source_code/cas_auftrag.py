@@ -452,6 +452,14 @@ def laeufe_aufraeumen(ordner, tage=LAUF_TAGE, jetzt=time.time):
     return n
 
 
+def eol_ordner(lauf_ordner):
+    """Kanban #824: Unterordner „eol“ des Lauf-Ordners (abgeschickter Text + Ergänzungs-Abschnitte); aus → None."""
+    o = str(lauf_ordner or "").strip()
+    if not o or o.lower() in ("aus", "0", "nein", "off"):
+        return None
+    return o.rstrip("\\/") + ("\\" if "\\" in o else os.sep) + "eol"
+
+
 def lauf_schreiben(ordner, daten, jetzt=time.time):
     """Eine Lauf-Datei schreiben → Pfad, oder None (aus / Laufwerk fehlt). Wirft nur bei echten Schreibfehlern."""
     if not ordner or str(ordner).strip().lower() in ("aus", "0", "nein", "off"):

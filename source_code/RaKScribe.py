@@ -3392,6 +3392,7 @@ class RaKScribeApp(ctk.CTk):
             log("[EINFÜGEN] Lauf abgebrochen – Abschnitt verworfen, nichts eingefügt.")
             return
         nur_zeichen = False
+        self._eol_abschnitt_merken(text)
         if text:
             v = getattr(self, "gross_satzanfang_var", None)
             gross = bool(v.get()) if v is not None else True
@@ -5014,6 +5015,41 @@ class RaKScribeApp(ctk.CTk):
         except Exception:
             log_exception("[CAS] Nachvollzug")
             self._cas_nachvollzug = None
+
+    def _eol_abschnitt_merken(self, text):
+        """Kanban #824: erkannter Abschnitt einer Ergänzung (Text der Spracherkennung vor dem Einsetzen) für die
+        EOL-Lauf-Datei; gehört zum offenen Auftrag, der Rest früherer Aufträge fällt weg."""
+        a = getattr(self, "_cas", None)
+        if a is None or not (text or "").strip():
+            return
+        aid = getattr(a, "auftrag_id", a.nr)
+        alt = [x for x in getattr(self, "_eol_abschnitte", []) if x[0] == aid]
+        self._eol_abschnitte = (alt + [(aid, time.strftime("%H:%M:%S"), str(text)[:4000])])[-200:]
+
+    def _eol_protokollieren(self, a, text):
+        """Kanban #824 (RH 22, 16.12.2026: Kompakt-EOL ohne Lauf-Datei, Ursache nicht nachvollziehbar): bei jeder EOL an CAS
+        der abgeschickte Text + die Abschnitte der Ergänzungen als <Nr>_<Zeit>.json in den Unterordner „eol“ des Lauf-
+        Ordners (30 Tage). Eigener Ordner: Lernschleife und „heute schon diktiert“ lesen nur die Vorschläge daneben."""
+        try:
+            daten = _cas.lauf_daten(getattr(self, "_cas_nachvollzug", None) or _cas.nachvollzug("", kaiscribe=app_version()),
+                                    text, nr=a.nr, benutzer=a.benutzer, rechner=os.environ.get("COMPUTERNAME", ""))
+            daten.update(art="eol", kompakt=bool(getattr(self, "_kompakt", False)),
+                         abschnitte=[{"zeit": z, "text": t} for i, z, t in getattr(self, "_eol_abschnitte", [])
+                                     if i == getattr(a, "auftrag_id", a.nr)])
+            self._eol_abschnitte = []
+            ordner = _cas.eol_ordner(getattr(CFG, "lauf_ordner", _cas.LAUF_ORDNER_STANDARD))
+        except Exception:
+            log_exception("[LAUF] EOL-Protokoll vorbereiten")
+            return
+
+        def schreiben():
+            try:
+                pfad = _cas.lauf_schreiben(_umzug.x_pfad(ordner), daten) if ordner else None
+                if pfad:
+                    log(f"[LAUF] EOL protokolliert: {os.path.basename(pfad)} ({len(daten['abschnitte'])} Abschnitte)")
+            except Exception as e:
+                log(f"[LAUF] EOL nicht geschrieben ({type(e).__name__})")
+        threading.Thread(target=schreiben, daemon=True).start()
 
     def _lauf_protokollieren(self, erg, stt_roh, ibl, maske=None, warten=0.0):
         """v3.18.5 (Peter 12.11.2026, Nachtrag RH 99: Fenster ohne EOL zu → Vorschlag nicht nachvollziehbar): STT-Text,
@@ -7953,6 +7989,8 @@ class RaKScribeApp(ctk.CTk):
             return
         log(f"[CAS] EOL: Befund ({len(text)} Zeichen) an CAS-Diktat {a.nr} übergeben"
             + (f", Aufnahme {len(pcm) / 2 / self.samplerate:.1f} s" if pcm else ", ohne Aufnahme"))
+        if not test:
+            self._eol_protokollieren(a, text)   # Kanban #824
         try:
             # kaiscribe-geruest-n3: Nur-Befund lässt das linke Feld leer → STT-Rohtext aus dem Nachvollzug nehmen
             self._plaza_mitlauf("befund", self.transcript_text.get("1.0", "end-1c") or self.final_transcript

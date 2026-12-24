@@ -95,7 +95,7 @@ _SEITE_GEGEN = {"rechts": "links", "links": "rechts"}
 def regionen(text):
     """Regionen (Namen aus REGIONEN) in einem Text: Vorlagen-Key + Anzeigename, CAS-Kurztext oder Diktat-Abschnitt.
     „Wirbelsäule“ ohne Abschnitt (Ganzaufnahme, gesamte WS) zählt zu HWS, BWS und LWS."""
-    t = (text or "").lower().replace("_", " ")
+    t = (br.venen_tvt(text) or "").lower().replace("_", " ")   # Kanban #789: „DVT“ im Venen-Diktat ist kein Kiefer
     out = {name for name, rx in _REGIONEN_RE if rx.search(t)}
     if "ws" in out:
         out.discard("ws")

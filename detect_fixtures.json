@@ -3135,6 +3135,26 @@
     [
       "ultraschall gezielte intervention o.B.",
       "ultraschall_gezielte_intervention"
+    ],
+    [
+      "Beinvenen links: Kein Hinweis auf eine DVT.",
+      "allgemein"
+    ],
+    [
+      "Sonographie der Beinvenen rechts. Keine DVT.",
+      "sonografie_beinvenen"
+    ],
+    [
+      "Duplexsonographie der Beinvenen beidseits, DVT der Vena poplitea links.",
+      "sonografie_beinvenen"
+    ],
+    [
+      "DVT regio 36, Implantatplanung.",
+      "dvt_oberkiefer"
+    ],
+    [
+      "DVT Unterkiefer, Verlauf der Vena facialis unauffällig.",
+      "dvt_unterkiefer"
     ]
   ]
 }

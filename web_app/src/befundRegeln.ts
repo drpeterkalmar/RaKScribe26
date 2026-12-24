@@ -1487,6 +1487,16 @@ const kurzMarker = (t: string, pos: number, saetze: [number, number][], d: Kurzs
   return false;
 };
 
+// Kanban #789: „Beinvenen links: Kein Hinweis auf eine DVT.“ ist keine Volumentomographie. Sync: befund_regeln.venen_tvt
+const DVT_WORT = /(?<![\p{L}\p{N}_])dvt(?![\p{L}\p{N}_])/giu;
+const DVT_VENEN = /vene(?:n|$|[^\p{L}\p{N}_])|venös|phlebo|thrombos|saphena|poplitea|varik|varize/iu;
+const DVT_KIEFER = /kiefer|zahn|zähn|volumentomo|implantat|alveol|regio(?:nen)?\s*\d/iu;
+export function venenTvt(text: string): string {
+  const t = text || '';
+  if (t.search(DVT_WORT) < 0 || !DVT_VENEN.test(t) || DVT_KIEFER.test(t)) return text;
+  return t.replace(DVT_WORT, 'TVT');
+}
+
 // Text für die Vorlagenwahl ohne Empfehlungssätze und Einschränkungs-Teilsätze; ohne solche Sätze unverändert
 export function ohneEmpfehlungen(text: string, d: KurzsatzDaten = KURZSAETZE): string {
   const t = text || '';

@@ -194,6 +194,37 @@ app.copy_formatted_report(aus_knopf=True)
 k = S.CLIPBOARD.data.get(S.CLIPBOARD.CF_UNICODETEXT, "")
 check("4 Befund kopieren → Zwischenablage „… Trauma.“", "Trauma Punkt" not in k and "Trauma." in k, repr(k[-200:]))
 
+# 4b) Kanban #824: EOL schreibt eine Lauf-Datei (abgeschickter Text + Abschnitte) in den Unterordner „eol“
+import json as _json, os as _os, tempfile as _tmp, time as _time  # noqa: E401,E402
+with _tmp.TemporaryDirectory() as _o:
+    _alt = getattr(mod.CFG, "lauf_ordner", None)
+    mod.CFG.lauf_ordner = _o
+    try:
+        for test_auftrag in (False, True):
+            app, geschrieben = cas_app(KOPF + "Enthesiopathie" + ERG)
+            app._cas_test = test_auftrag
+            app._cas_nachvollzug = None
+            stelle = len(KOPF + "Enthesiopathie")
+            ergaenzen(app, stelle, "- DD älteres Trauma")
+            ergaenzen(app, app._erg_letzt, "Punkt")
+            app._cas_senden()
+            _ende = _time.time() + 5
+            while not test_auftrag and _time.time() < _ende and not _os.path.isdir(_os.path.join(_o, "eol")):
+                _time.sleep(0.05)
+            _time.sleep(0.3)
+        dateien = _os.listdir(_os.path.join(_o, "eol")) if _os.path.isdir(_os.path.join(_o, "eol")) else []
+        d = _json.load(open(_os.path.join(_o, "eol", dateien[0]), encoding="utf-8")) if dateien else {}
+        check("4b EOL-Lauf-Datei: genau eine (Testbefund ohne), nur im Unterordner", len(dateien) == 1
+              and _os.listdir(_o) == ["eol"], (dateien, _os.listdir(_o)))
+        check("4c … mit abgeschicktem Text und den Abschnitten im Wortlaut der Spracherkennung", d.get("art") == "eol"
+              and "Trauma." in d.get("ergebnis_vorschlag", "")
+              and [x["text"] for x in d.get("abschnitte", [])] == ["- DD älteres Trauma", "Punkt"], repr(d)[:400])
+        check("4d Ordner „aus“ → keine Datei, sonst Unterordner „eol“", True
+              and mod._cas.eol_ordner("aus") is None and mod._cas.eol_ordner("X:\\KaiScribe\\Daten\\laeufe")
+              == "X:\\KaiScribe\\Daten\\laeufe\\eol")
+    finally:
+        mod.CFG.lauf_ordner = _alt
+
 # 5) Verdrahtung: jede EOL läuft über _eol_vorbereiten → _satzzeichen_jetzt; Brief/Kopie zusätzlich stt_woerter_befund
 src = (ROOT / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("5a EXE: _eol_vorbereiten ruft _satzzeichen_jetzt, CAS-Brief + Zwischenablage durch stt_woerter_befund, "
