@@ -173,6 +173,24 @@ def abgleich_extras(d):
     return zeilen, zus
 
 
+# senf-ibl-bestaetigung-n1 (#889, Peter 22.12.2026, RH 125): die VM legt im Eintrag a_… zusätzlich art „hinweis“ ab –
+# „IB Lab unauffällig: KOALA KL 1, RBfracture keine Fraktur“ bzw. „IB Lab: noch kein Ergebnis“. Nur Anzeige, nie Befund:
+# abgleich_extras (Bausteine für Vorschlag/Kompaktbefund) liefert ihn bewusst NICHT.
+_HINWEIS_OFFEN = re.compile(r"noch kein Ergebnis|noch offen", re.I)
+
+
+def ibl_hinweis(d, nur_endgueltig=False):
+    """Hinweiszeile „IB Lab …“ der Ablage oder "". nur_endgueltig: "" solange noch Ergebnisse fehlen."""
+    out = ""
+    for e in (d.get("eintraege") if isinstance(d, dict) else None) or []:
+        if not isinstance(e, dict) or not str(e.get("id") or "").startswith("a_"):
+            continue
+        for a in e.get("abgleich") or []:
+            if isinstance(a, dict) and str(a.get("art") or "").lower() == "hinweis":
+                out = " ".join(str(a.get("text") or "").split()) or out
+    return "" if nur_endgueltig and _HINWEIS_OFFEN.search(out) else out
+
+
 # ── kaiscribe-senf-titel-n1 (Peter 30.11.2026): „vor dem Befund-Senf die Art der Untersuchung als kleiner Titel“ ──
 # EINE Gliederung für beide Wege (SpeechMagic-Einfügen sm_einfuegen.senf_zeilen und dieses Feld): je Untersuchung genau
 # eine Titelzeile vor ihren Senf-Zeilen, bei „unauffällig“/„nicht beurteilbar“ „<Untersuchung>: unauffällig“. Die
@@ -770,6 +788,9 @@ def anzeige(d, leistungen=None):
             pass
     # senf-je-untersuchung-n1 Nachtrag 2: der Rahmen „————Senf————“ ersetzt die SpeechMagic-Marke „[SENF] “; das Feld hatte
     # nie eine Marke (eigenes, schreibgeschütztes Widget) – gleiche Gliederung, ohne Rahmen
+    hin = ibl_hinweis(d)                    # senf-ibl-bestaetigung-n1: letzte Zeile, nur Anzeige
+    if hin:
+        text += "\n" + hin
     if d.get("weitere_laufen"):
         text += "\n" + TEXT_WEITERE
     return FERTIG, ohne_senf_wort(text)[:MAX_ZEICHEN]       # senf-rahmen-ohne-wort-n1: auch Texte der VM

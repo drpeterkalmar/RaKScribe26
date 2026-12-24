@@ -457,6 +457,50 @@ def ist_rahmen(z):
     return " ".join(str(z or "").split()) in RAHMEN_ZEILEN
 
 
+# senf-ibl-bestaetigung-n1 (#889, Peter 22.12.2026, RH 125): „IB Lab unauffällig: KOALA KL 1, …“ steht als letzte Zeile vor
+# dem Strich, in eckigen Klammern: Anfang und Ende sind eindeutig, „Übernehmen“ löscht genau die Klammer samt ihrer Zeile –
+# nie Text, den der Arzt dahinter diktiert hat. Nie Titel, Vergleich oder Einfügestelle; nur endgültige Ergebnisse
+# („noch kein Ergebnis“ steht nur im Senf-Feld, hier stünde es sonst veraltet im Diktat).
+HINWEIS_VORN = "[nur Hinweis: "
+_HINWEIS = re.compile(re.escape(HINWEIS_VORN) + r"[^\[\]\r\n]*\]")
+
+
+def hinweis_zeile(d):
+    """Ablage → „[nur Hinweis: IB Lab unauffällig: KOALA KL 1]“ oder "" (keiner da/noch nicht endgültig)."""
+    t = _senf.ibl_hinweis(d, nur_endgueltig=True)
+    return HINWEIS_VORN + _senf.ohne_senf_wort(t.replace("[", "(").replace("]", ")")) + "]" if t else ""
+
+
+def ist_hinweis(z):
+    return bool(_HINWEIS.fullmatch(" ".join(str(z or "").split())))
+
+
+def hinweis_marken(text):
+    """Was „Übernehmen“ für die Hinweise löscht: steht er allein in seiner Zeile, samt einem Umbruch, sonst nur die Klammer."""
+    t, out = str(text or ""), []
+    for m in _HINWEIS.finditer(t):
+        h = m.group(0)
+        vorn = m.start() == 0 or t[m.start() - 1] in "\r\n"
+        hinten = m.end() == len(t) or t[m.end()] in "\r\n"
+        if vorn and hinten:
+            out += ["\r\n" + h, "\r" + h, "\n" + h] if m.start() else [h + "\r\n", h + "\r", h + "\n"]
+    ganz = tuple(dict.fromkeys(out))
+    allein = tuple(dict.fromkeys(m.group(0) for m in _HINWEIS.finditer(t)))
+    return tuple(x for x in ganz if not _an_text(t, x)) + allein
+
+
+def _an_text(t, marke):
+    """Steht marke (Hinweis mit Umbruch) irgendwo direkt an anderem Text? Dann nicht so löschen (Zeilen klebten zusammen)."""
+    vor = marke[:1] in "\r\n"
+    i = t.find(marke)
+    while i >= 0:
+        e = i + len(marke)
+        if (e < len(t) and t[e] not in "\r\n") if vor else (i > 0 and t[i - 1] not in "\r\n"):
+            return True
+        i = t.find(marke, e)
+    return False
+
+
 def rahmen_ende_im_text(text):
     """Endzeile eines Senf-Rahmens, der im Text steht (als eigene Zeile) → diese Zeile, sonst None (letzte gewinnt)."""
     zs = [" ".join(z.split()) for z in str(text or "").replace("\r", "\n").split("\n")]
@@ -485,7 +529,7 @@ def rahmen_bereich(text, eigene=()):
     anfang = i_ende
     for i in range(i_ende - 1, -1 if oben is None else oben, -1):
         z = zs[i]
-        if not z or _aufbau.ist_nackt(z):
+        if not z or _aufbau.ist_nackt(z) or ist_hinweis(z):
             continue                                # Leerzeile/„Ergebnis:“ allein beweist nichts
         if z not in kennt:
             break
@@ -513,6 +557,8 @@ def nachtrag_anker(text, ende, eigene=()):
         if _senf.ist_vergleich(zs[j]):
             i = j
             break
+        if ist_hinweis(zs[j]) and i == j + 1:       # Hinweis bleibt die letzte Zeile
+            i = j
     anker = roh[i].strip() if i != i_ende else ende
     return anker, i > 0 and not zs[i - 1]
 
@@ -579,7 +625,8 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
     # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile; seit 22.12.2026 ohne oberen Strich, nur noch die Endzeile
     _, ende = rahmen(rahmen_art)
     # senf-rahmen-ohne-wort-n1: kein „Senf“ im Befund – auch nicht in Texten der VM („(Senf zu …)“, „im Senf nicht genannt“)
-    return "fertig", [_senf.ohne_senf_wort(z) if z else "" for z in out] + [ende]
+    return "fertig", [_senf.ohne_senf_wort(z) if z else "" for z in out] + [
+        h for h in (hinweis_zeile(d),) if h] + [ende]
 
 
 def mehrfach(zeilen):
@@ -631,7 +678,7 @@ def ist_titel(z):
     """Titel-/Statuszeile der Gliederung („LWS:“, „LWS: unauffällig“, „unauffällig“; Altformat mit „[SENF] “ davor)?
     Rahmenzeilen und „Befund: …“/„Ergebnis: …“ (Nachtrag 1) nie."""
     z = " ".join(str(z or "").split())
-    if ist_rahmen(z):
+    if ist_rahmen(z) or z.startswith(HINWEIS_VORN):
         return False
     if z.startswith(SENF_FOLGE):
         z = z[len(SENF_FOLGE):]
@@ -797,7 +844,7 @@ def ibl_stelle(senf):
     Ende des Inhalts (Index in senf)."""
     for i, z in enumerate(senf):
         z = " ".join(str(z).split())
-        if _senf.SAMMEL_TITEL.match(z) or _senf.ist_vergleich(z):
+        if _senf.SAMMEL_TITEL.match(z) or _senf.ist_vergleich(z) or ist_hinweis(z):
             return i
     return len(senf)
 
@@ -817,7 +864,7 @@ def _ibl_gruppen(ibl):
 def _block_grenze(z):
     """Beginnt mit dieser Zeile etwas Neues nach einem Untersuchungs-Block (Titel/Status, Sammelblock, Vergleich, Rahmen)?"""
     z = " ".join(str(z or "").split())
-    return (ist_rahmen(z) or _senf.ist_vergleich(z) or bool(_senf.SAMMEL_TITEL.match(z))
+    return (ist_rahmen(z) or ist_hinweis(z) or _senf.ist_vergleich(z) or bool(_senf.SAMMEL_TITEL.match(z))
             or (ist_titel(z) and not ist_ibl_titel(z)))
 
 
@@ -921,6 +968,8 @@ def neue_zeilen(zeilen, text):
     da |= {_senf.ohne_senf_wort(z) for z in da}       # senf-rahmen-ohne-wort-n1: Zeile aus der Fassung mit „Senf“ = da
 
     def neu(z):
+        if ist_hinweis(z):
+            return " ".join(z.split()) not in da
         return not ist_rahmen(z) and " ".join(_aufbau.NUMMER.sub("", z).split()) not in da and " ".join(z.split()) not in da and " ".join(ohne_marken(z).split()) not in da
     # senf-struktur-aufraeumen-n1: Leerzeilen (zwischen den Blöcken) zählen nie selbst – sie gehen nur mit, wenn die
     # nächste Inhaltszeile neu ist (sonst wären sie immer „neu“ → Kontrolle schlägt fehl, Wiederholung)
@@ -957,7 +1006,7 @@ def hat_senf(text):
     """Steht noch ein Rahmen (Start oder Ende, jede Art) oder eine alte „[SENF“-Marke im Text? Strich-Rahmen
     (senf-rahmen-ohne-wort-n1) nur als ganze Zeile – ein gewöhnlicher Strich bzw. eine längere/kürzere Strichzeile nie."""
     t = str(text or "")
-    if MARKE in t or any(r in t for r in RAHMEN_ZEILEN if r not in RAHMEN_NUR_STRICH):
+    if MARKE in t or _HINWEIS.search(t) or any(r in t for r in RAHMEN_ZEILEN if r not in RAHMEN_NUR_STRICH):
         return True
     return any(z in RAHMEN_NUR_STRICH for z in _zeilen_im_text(t))
 
@@ -1004,7 +1053,10 @@ def zeilen_anfang(rt, index, zeile):
 
 def ohne_marken(text):
     """Text nach „Übernehmen“: Rahmenzeilen samt Zeilenumbruch weg, alte „[SENF] “/„[SENF]“ weg, sonst nichts."""
-    t = _RAHMEN_MIT_UMBRUCH.sub("", str(text or ""))
+    t = str(text or "")
+    for mk in hinweis_marken(t):                    # senf-ibl-bestaetigung-n1: „[nur Hinweis: …]“ samt Zeile
+        t = t.replace(mk, "")
+    t = _RAHMEN_MIT_UMBRUCH.sub("", t)
     t = _RAHMEN_AM_ENDE.sub("", t)
     return t.replace(SENF_FOLGE, "").replace(MARKE_KURZ, "")
 
@@ -1759,7 +1811,7 @@ class Waechter:
             self.log(f"[SM] {s.nr}: Übernehmen – voriges Einfügen hängt noch, nichts geändert")
             return
         try:
-            ok, n, grund = self._api("marken_entfernen", s.edit, uebernehmen_marken())
+            ok, n, grund = self._api("marken_entfernen", s.edit, hinweis_marken(t) + uebernehmen_marken())
         except Haenger as h:
             self.log(f"[SM] {s.nr}: Übernehmen hängt seit {self.frist_s:g} s ({h.schritt or 'unbekannt'}) – abgebrochen")
             self._neu_starten(f"Übernehmen hing ({h.schritt or 'unbekannt'})")
@@ -2459,22 +2511,27 @@ class Waechter:
                         if s.mehrfach:
                             # befund-gliederung-mehrere-regionen-n1: satzweise, je Satz mit Untersuchung (senf_aufbau.Ziel)
                             nach = _aufbau.noch_offen(
-                                _aufbau.ziele([z for z in zeilen if not ist_rahmen(z)], s.senf_bekannt),
+                                _aufbau.ziele([z for z in zeilen if not ist_rahmen(z) and not ist_hinweis(z)],
+                                              s.senf_bekannt),
                                 _zeilen_im_text(s.text), lambda t: zeilen_hash(t) in s.eigen_hash)
                             s.ibl_misch |= s.misch_neu
                             for x in s.misch_neu:
                                 s.ibl_offen.pop(x, None)
                         else:
-                            nach = self._nach_zeilen(s, zeilen)
+                            nach = self._nach_zeilen(s, [z for z in zeilen if not ist_hinweis(z)])
+                        hin = [z for z in zeilen if ist_hinweis(z)]
+                        if hin and (_HINWEIS.search(s.text or "") or rahmen_ende_im_text(s.text) is None):
+                            hin = []        # senf-ibl-bestaetigung-n1: nie doppelt, nie nach „Übernehmen“ in den Befund
                         s.senf_bekannt |= set(zeilen)
                         k = f"senf:v{v}"
                         s.senf_v = v
-                        if k not in s.ibl_erledigt and nach:
+                        if k not in s.ibl_erledigt and (nach or hin):
                             # kaiscribe-sm-becken-n1 Nachtrag 3 (RH 164): auffälliger Nachtrag → sichtbare ⚠-Zeile vorn
-                            warn = nachtrag_warnung(nach, s.senf_befund, d)
+                            warn = nachtrag_warnung(nach, s.senf_befund, d) if nach else None
                             if warn and warn not in nach:
                                 nach = [_aufbau.Ziel.neu(warn, "", "warnung") if s.mehrfach else warn] + nach
                                 s.warn_offen[k] = warn
+                            nach = nach + hin
                             s.ibl_offen[k] = nach     # läuft über denselben Weg wie IB-Lab-Sätze (Merker, Mikro, Cursor)
                             self.log(f"[SM] {s.nr}: Senf Abgleich später (v{v}) – {len(nach)} Zeile(n) nachfügen"
                                      + (f" – {warn}" if warn else ""))
@@ -2596,6 +2653,8 @@ class Waechter:
             elif not str(grund).startswith(AUSWEICH_GRUENDE):
                 return ok, grund
         anker, _ = nachtrag_anker(text, ende, eigene)
+        if inhalt and all(ist_hinweis(z) for z in inhalt):
+            anker = ende                            # senf-ibl-bestaetigung-n1: letzte Zeile vor dem Strich
         if ibl and not senf:
             anker = ibl_anker(text, ende, ibl, orte, eigene) or anker
         ok, grund = self._api("einfuegen_vor", s.edit, "\r\n".join(inhalt), anker)
@@ -2604,7 +2663,7 @@ class Waechter:
         t2 = self.api.text(s.edit)
         if t2 is None:
             return ok, grund
-        rest = neue_zeilen(inhalt, t2)
+        rest = [z for z in neue_zeilen(inhalt, t2) if not ist_hinweis(z)]     # Hinweis nie als eigener Block
         if not rest:
             return True, ""
         self.log(f"[SM] {s.nr}: Nachtrag passt nicht in den Senf-Rahmen ({grund}) – kommt als eigener Block ans Ende")
@@ -2930,13 +2989,19 @@ class Waechter:
                 plan = _aufbau.plan(zz, _roh_zeilen(text), *b)
                 nachtrag = nachtrag if plan else None
             zz_neu = neue_zeilen([z for _, x in reversed(plan) for z in x] if plan else nachtrag or [], text)
+        # senf-ibl-bestaetigung-n1: Hinweis nur in einen Vorschlag – kein zweiter, keiner nach „Übernehmen“, keiner allein
+        rahmen_da = rahmen_ende_im_text(text) is not None
+        if _HINWEIS.search(text) or not s.senf_offen and not rahmen_da:
+            zeilen = [z for z in zeilen if not ist_hinweis(z)]
+            s.senf_offen = [z for z in s.senf_offen if not ist_hinweis(z)]
         neu = neue_zeilen(zeilen, text)
         voll = None
         if s.senf_offen and (s.mehrfach or mehrfach(s.senf_offen)):
             # gegliederter Text: ganz oder gar nicht – nie zeilenweise um Titel gekürzt, die der Arzt schon diktiert hat.
             # Steht mindestens die Hälfte seiner Sätze schon da, gilt er als eingefügt (nie doppelt)
             senf = set(s.senf_offen)
-            saetze = [z for z in s.senf_offen if str(z).strip() and not ist_rahmen(z) and not str(z).endswith(":")]
+            saetze = [z for z in s.senf_offen if str(z).strip() and not ist_rahmen(z) and not ist_hinweis(z)
+                      and not str(z).endswith(":")]
             fehlt = neue_zeilen(saetze, text)
             if saetze and 2 * len(fehlt) <= len(saetze):
                 if fehlt:
@@ -2954,6 +3019,8 @@ class Waechter:
             senf = set(s.senf_offen)
             neu = [z for z in neu if z not in senf]
             voll = None
+        if voll is None and not zz_neu and not rahmen_da and all(not str(z).strip() or ist_hinweis(z) for z in neu):
+            neu = []                # nur der Hinweis wäre neu und es steht kein Vorschlag da
         senf_set = set(s.senf_offen) | {z for k, v in s.ibl_offen.items() if k.startswith("senf:") for z in v}
         stand = ({k: list(v) for k, v in s.ibl_offen.items()}, list(s.senf_offen), s.senf_offen_v, s.senf_eingefuegt)
         schluessel += sorted(k for k in s.ibl_misch if k not in schon and k not in schluessel)

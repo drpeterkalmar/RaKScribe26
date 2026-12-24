@@ -490,8 +490,8 @@ def plan(zz, zs, von, bis):
     zs = [" ".join(str(z).split()) for z in zs]
     out = []
     ende = bis
-    while ende > von and _senf.ist_vergleich(zs[ende - 1]):
-        ende -= 1                                    # neue Blöcke vor den Vergleich
+    while ende > von and (_senf.ist_vergleich(zs[ende - 1]) or zs[ende - 1].startswith("[nur Hinweis: ")):
+        ende -= 1                                    # neue Blöcke vor den Vergleich und den IB-Lab-Hinweis
 
     def dazu(i, z):
         out.append((i, len(out), z))

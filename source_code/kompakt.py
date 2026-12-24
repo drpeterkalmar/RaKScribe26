@@ -1504,6 +1504,11 @@ def _vorschlag_roh(leistungen, templates, senf=None, ctx=None, ibl_bausteine=Non
                                                                      + v.senf_hinweise) else t)
         if t and t not in v.hinweise:
             v.hinweise.append(t)
+    hin = _senf.ibl_hinweis(senf)                     # senf-ibl-bestaetigung-n1: „IB Lab unauffällig: …“ nur in der Leiste
+    if hin:
+        v.senf_hinweise.append(hin)
+        if v.senf_texte:
+            v.senf_texte.append(hin)
     v.vara = any(q == "vara" for _z, q in herkunft)
     v.herkunft = herkunft
     v.teile = len(teile)
