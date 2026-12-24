@@ -39,9 +39,13 @@ Einspielen und Abnahme: `befund-gliederung-mehrere-regionen-n1-einspielen`, ab 2
 ## Rückweg
 KaiScribe: vorige EXE (3.35.79) auf X: zurücktauschen. Brücke: gesicherte `casdb.py` zurück (die neue Suche schadet auch mit alter EXE nicht).
 
+## Nachprüfung Do 24.12.2026
+Auf dem neuesten Stand (main 0cd7c7d, inkl. kanban-kleinbau-n1) sind acht Testdateien zu Senf/SpeechMagic erneut gelaufen: alle grün.
+Der Einspiel-Auftrag ist noch nicht gelaufen; er steht in der Warteschlange, wartete auf das Ende dieses Laufs und ist seit 23.12. 20:15 freigegeben.
+
 ## Abschluss
-Der neue Aufbau ist fertig gebaut, aber noch nicht live. Er wird heute ab 20:15 eingespielt und dann am Testpatienten geprüft.
+Der neue Aufbau ist fertig gebaut, aber noch nicht live. Das Einspielen ist eingereiht und kommt als Nächstes, sobald der Büro-PC frei ist.
 Oberer Strich: im neuen Stand überall weg, der untere bleibt.
-RH 64: sieht jetzt aus wie gewünscht, mit Block je Untersuchung und nummeriertem Ergebnis. FROG steht beim Fuß, Rho bei der LWS.
+RH 64: im Test wie gewünscht, mit Block je Untersuchung und nummeriertem Ergebnis. FROG steht beim Fuß, Rho einmal bei der LWS.
 Alle 379 Vorschläge seit 17.12. verglichen: kein Befundsatz und keine ⚠-Zeile verloren.
-Offen: Einspielen heute Abend und Prüfung im echten SpeechMagic-Fenster.
+Offen: Einspielen und Prüfung im echten SpeechMagic-Fenster am Testpatienten.
