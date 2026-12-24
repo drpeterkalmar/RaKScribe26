@@ -12,6 +12,8 @@ Diktat) + erwartetes Befundfeld WÖRTLICH. Jeder Fall läuft
 Modell = deterministische Attrappe (paritaet.attrappe), in beiden Wegen gleich; die meisten Fälle brauchen gar keins.
 art „nurbefund“ (kaiscribe-grundgeruest-bau-a): Ereignisfolge (Diktat-Abschnitte/Sprachbefehle, Markierung überdiktiert) →
 nur_befund.rendern; im Browser getippt in die Nur-Befund-Zeile (bzw. Markierung im Befund + Satz), dazu Notizen/Ziel/EOL.
+art „senffenster“ (befund-gliederung-mehrere-regionen-n1): Senf-Ablage + IB-Lab-Sätze → Text, den der SpeechMagic-Wächter
+einfügt (sm_einfuegen.senf_zeilen), wörtlich. Nur EXE-Kette (kein Befundfeld, darum nicht in Übung/Browser).
 
 Regel ohne Soll-Fall = rot: jede Regel im Register braucht einen Fall, ausgenommen der eingefrorene Altbestand
 (tests/regel_register/soll_altbestand.json – darf nur schrumpfen, nie wachsen; Nachrüsten = Folgejob).
@@ -93,6 +95,8 @@ def attrappe(prompt):
 
 def exe_ist(f, fall):
     """Befundfeld der EXE-Kette für einen Soll-Fall → {text, hinweise}. f = befund_kette.Fassung (source_code)."""
+    if fall.get("art") == "senffenster":
+        return senffenster_ist(f, fall)
     import paritaet as P  # noqa: PLC0415
     leist = [dict(x) for x in fall.get("leistungen") or []]
     ibl = [dict(x) for x in fall.get("ibl") or []] or None
@@ -179,6 +183,14 @@ def exe_ist(f, fall):
     r = P.ordi_befund(f, diktat, leist, ibl, vb, kz, geruest=bool(fall.get("geruest_im_feld", True)),
                       modell=attrappe, befundstand=fall.get("befundstand"))
     return {"text": r["report"], "hinweise": list(r["hinweise"])}
+
+
+def senffenster_ist(f, fall):
+    teile = {m: (list(b), list(e)) for m, (b, e) in (fall.get("ibl_teile") or {}).items()}
+    with f._eingesetzt():
+        import sm_einfuegen as sm  # noqa: PLC0415
+        zustand, zeilen = sm.senf_zeilen(dict(fall["senf"]), bool(teile), ibl_module=set(teile), ibl_teile=teile, drin=set())
+    return {"text": "\n".join(zeilen) if zustand == "fertig" else "", "hinweise": []}
 
 
 def kompakt_ist(f, fall, leist, ibl, vb, kz):
@@ -365,6 +377,7 @@ def basis_bauen(ziel, quelle=None, faelle=None, tag=SOLL_TAG):
     und kette.json über geruest.tag_rechnen (derselbe Weg wie auf der VM). → {Soll-id: RH-Kennung}."""
     import geruest as G  # noqa: PLC0415
     faelle = faelle if faelle is not None else faelle_lesen()
+    faelle = [fa for fa in faelle if fa.get("art") != "senffenster"]
     d = os.path.join(ziel, "daten", tag)
     os.makedirs(d, exist_ok=True)
     roh, anon, haus, ids = [], [], [], {}

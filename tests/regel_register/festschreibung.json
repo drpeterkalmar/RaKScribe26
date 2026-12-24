@@ -277,6 +277,8 @@
   "seitenregel-p4-erlaubt",
   "seitenregel-schalter",
   "seitenregel-zwischenloesung",
+  "senf-gliederung-mehrere",
+  "senf-ohne-oberen-strich",
   "senf-ohne-wort",
   "stellung-zuerst",
   "stt-risiko-schreibraum",
@@ -2123,6 +2125,14 @@
   },
   "BILD-GANZBEIN-KNIE": {
    "fp": "8b5412dc566a4762",
+   "vermerk": ""
+  },
+  "SM-RH64-GLIEDERUNG": {
+   "fp": "e91a2202db385dbb",
+   "vermerk": ""
+  },
+  "SM-EINZELN-OHNE-OBEREN-STRICH": {
+   "fp": "fb80fd80ed4ff8e9",
    "vermerk": ""
   }
  },

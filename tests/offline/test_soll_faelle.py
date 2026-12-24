@@ -46,7 +46,7 @@ td = tempfile.mkdtemp(prefix="soll_basis_")
 ids = S.basis_bauen(td)
 g = json.loads((pathlib.Path(td) / "daten" / S.SOLL_TAG / "geruest" / "prog.json").read_text(encoding="utf-8"))
 for fa in faelle:
-    if fa.get("diktat") or fa.get("art") in ("nurbefund", "kompakt"):   # Nur Befund/Kompakt-Kette: eigener Weg, soll_faelle.py
+    if fa.get("diktat") or fa.get("art") in ("nurbefund", "kompakt", "senffenster"):   # eigener Weg, soll_faelle.py
         continue
     e = g["faelle"][ids[fa["id"]]]
     kz = "kp" if (fa.get("kuerzel") or "rg") == "kp" else "rg"   # n3: kp-Fälle = Kompakt-Vorschlag mit Senf
@@ -64,7 +64,7 @@ for r in roh["faelle"]:
     r["db_leistungen"] = r["leistungen"]
 roh_p.write_text(json.dumps(roh, ensure_ascii=False), encoding="utf-8")
 z = P.oeffnen_pruefen(td, S.SOLL_TAG, str(ROOT / "source_code"), None, roh)
-check("4 Gate: alle Fälle × kp/rg gleich (Übung ≡ EXE beim Öffnen)", z["gleich"] == z["faelle"] == 2 * len(faelle)
+check("4 Gate: alle Fälle × kp/rg gleich (Übung ≡ EXE beim Öffnen)", z["gleich"] == z["faelle"] == 2 * sum(fa.get("art") != "senffenster" for fa in faelle)
       and not z["abweichend"] and not z["luecken"], z)
 # Fehler vom 12.12.: Übung zeigt für RH57 nur das IB-Lab-Gerüst (Ganzbein) – das Gate MUSS rot werden
 gp = pathlib.Path(td) / "daten" / S.SOLL_TAG / "geruest" / "prog.json"
