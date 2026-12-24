@@ -2066,6 +2066,11 @@ class Waechter:
         for hwnd, s in self.sitzungen.items():
             if s is not None and (hwnd not in da or da[hwnd].nr != s.nr):
                 self.mitleser.neu(hwnd, s.titel, s.benutzer, s.nr, jetzt, pid=s.pid)
+        for hwnd, u in self.unklar.items():
+            # RH095 23.12.: letztes Fenster eines Diktats ohne Nummer, erst beim Schließen über die .srd zugeordnet – sein
+            # Text (die fertige Fassung) ging verloren → auch hier mitlesen (Nummer nur mit dem .srd-Beleg)
+            if hwnd not in da:
+                self.mitleser.neu(hwnd, u["titel"], u["benutzer"], None, u["t"], pid=u.get("pid"))
 
     def _mit_folge(self, m, jetzt):
         """Übriges Kürzel, Fenster ohne Startprozess: dasselbe Diktat im neuen Fenster? Gleicher Prozess, Titel und Kürzel,
@@ -2492,6 +2497,10 @@ class Waechter:
                 self.log(f"[SM] {w['nr']}: Fenster ohne Nummer ({w['benutzer']}) war das letzte Fenster von {w['nr']} "
                          f"(.srd beim Schließen, {max(0.0, jetzt - w['t_zu']):.1f} s danach gesehen; Fenster "
                          f"{w['dauer']:.0f} s offen) – nichts eingefügt{self._srd_senf_hinweis(e['s'])}")
+                st = w.get("stand")
+                if st and self.sm_text is not None and BIRADS_MAMMO.search(st["text"] or ""):
+                    self.log(f"[SM] {w['nr']}: letzter Text beim Schließen ({mitlese_text(st, w['m'])})")
+                    self._sm_text_geben(w["nr"], w["benutzer"], st, e["s"].eigene)
                 for f in e.pop("srd_offen", []):
                     self.srd_n += 1
                     self.log(f"[SM] {w['nr']}: Fenster ohne Nummer ({f['benutzer']}, {f['dauer']:.0f} s offen) war ein "
@@ -2670,7 +2679,9 @@ class Waechter:
                 if kette and self.srd is not None and u.get("srd_nr") == e["s"].nr and "srd_vor" in u:
                     # sm-diktatnummer-unklar-n5 (Typ C): SRD_FRIST_S auf die .srd des Kandidaten warten (nie einfügen)
                     self.srd_warten.append({"e": e, "nr": e["s"].nr, "vor": u["srd_vor"], "t_zu": self.jetzt(),
-                                            "dauer": dauer, "benutzer": u["benutzer"], "zeilen": zeilen})
+                                            "dauer": dauer, "benutzer": u["benutzer"], "zeilen": zeilen,
+                                            "stand": m.schluss(self.jetzt()) if m is not None and m.nr is None
+                                            and u["titel"] == e["titel"] else None, "m": m})
                     return
                 for z in zeilen:
                     self.log(z)

@@ -11,6 +11,8 @@ Geprüft mit Attrappen (kein Windows):
      und ein Rahmen im Text steht; Knie-Diktat → keine Zeile, keine Ablage; Nummer unklar → nur Log-Zeile.
   5. Schalter SM_BIRADS: aus → nichts; Kürzelliste; kp/rg davon unabhängig; Standard alle; waechter_noetig.
   6. Fensterwechsel desselben Diktats und Neustart des Wächters (Übergabe) bei übrigen Kürzeln.
+  8. RH 95 (23.12.): letztes Fenster ohne Nummer, erst über die .srd beim Schließen zugeordnet → dessen fertiger Text geht mit.
+     Ohne .srd-Beleg, mit anderer .srd oder anderem Titel → nichts.
   7. Echter Thread: liest neben einem blockierten Takt weiter; langsames SpeechMagic → seltener.
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_sm_birads_letzter_text.py"""
 import json, os, pathlib, sys, tempfile, threading, time, types
@@ -96,7 +98,7 @@ SENF = {"v": 1, "nr": NR, "status": "fertig", "zeit": "2026-12-23T08:00:00", "be
 
 
 class Lauf:
-    def __init__(self, kz="kp", sm_senf=("kp", "rg"), birads=("alle",), senf_da=False, uebergabe=None, uhr=None, api=None):
+    def __init__(self, kz="kp", sm_senf=("kp", "rg"), birads=("alle",), senf_da=False, uebergabe=None, uhr=None, api=None, srd=None):
         self.kz, self.uhr, self.api = kz, uhr or Uhr(), api or Api()
         self.lokal, self.merk = tempfile.mkdtemp(), tempfile.mkdtemp()
         cfg = types.SimpleNamespace(sm_senf=list(sm_senf), sm_ibl=list(sm_senf), sm_birads=list(birads), senf_ordner="S",
@@ -111,7 +113,7 @@ class Lauf:
             return ("da", SENF) if senf_da else ("aus", None)
         self.w = M.Waechter(self.api, cfg, M.Merker(self.merk, None, jetzt=self.uhr), log=self.logs.append, jetzt=self.uhr,
                             lese_senf=lese_senf, existiert=lambda p: p.endswith(M.SM_FREIGABE_DATEI), frist_s=0,
-                            sm_text=haken, warnen=lambda *a: self.warn.append(a), uebergabe=uebergabe)
+                            sm_text=haken, srd=srd, warnen=lambda *a: self.warn.append(a), uebergabe=uebergabe)
         self.naechster_takt = self.uhr.t
 
     def bis(self, ziel, lesen=True, schritt=0.06):
@@ -331,6 +333,34 @@ mit.nehmen(100)
 th.stop()
 blockiert.set()
 check("7. SpeechMagic braucht 30 ms je Lesung → höchstens ~2–3 Lesungen je Sekunde", 2 <= n0[0] <= 7, n0[0])
+
+# 8. zweite Ursache (RH 95): fertiger Text im Fenster ohne Nummer
+ANDERS = "Mammographie bds. Drüsenkörper dicht, sonst regelrecht.\nErgebnis: Zysten beidseits.\nACR 3, BIRADS 2"
+
+
+def rh95(kz, beleg=True, wer="eins", andere=False):
+    ablage = {}
+    x = Lauf(kz, srd=lambda nr: ablage.get(nr)).oeffnen(OHNE)
+    x.bis(x.uhr.t + 6).zu().bis(x.uhr.t + 0.7)
+    x.api.wins, x.api.texte = [(101, 7, titel(kz, wer))], {"E101": ANDERS[:-1]}
+    x.bis(x.uhr.t + 19.5)
+    x.api.texte["E101"] = ANDERS
+    x.bis(x.uhr.t + 0.2).zu()
+    if beleg:
+        ablage["20261223118" if andere else NR] = (4711, 1.0)
+    return x.bis(x.uhr.t + 4)
+
+
+for kz in ("kp", "rg"):
+    x = rh95(kz)
+    d = x.ablage()
+    check(f"8. {kz}: letztes Fenster per .srd zugeordnet → fertiger Text abgelegt, nichts eingefügt",
+          len(x.starts) == 2 and d["text"] == ANDERS and not x.api.aendernd and any("war das letzte Fenster" in z for z in x.logs),
+          (x.logs, d))
+    for was, kw in (("ohne .srd", dict(beleg=False)), (".srd einer anderen Nummer", dict(andere=True)),
+                    ("anderer Titel", dict(wer="zwei"))):
+        x = rh95(kz, **kw)
+        check(f"8. {kz}: {was} → kein zweiter Text", len(x.starts) == 1 and x.ablage()["text"] == OHNE, x.logs)
 
 print(f"\nbirads-letzter-text-beim-schliessen-n1 (Wächter): {'alle grün' if not fails else f'{fails} rot'}")
 sys.exit(1 if fails else 0)
