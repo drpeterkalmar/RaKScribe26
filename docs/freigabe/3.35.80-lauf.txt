@@ -1,0 +1,5 @@
+Freigabe-Lauf 3.35.80 rc=0
+[2026-12-24 12:30:27] START pid 31590 Stand 6f81dfc VERSION 3.35.80 Python 3.14.10
+[2026-12-24 12:30:43] Browser frei - freigabe.py pruefen startet
+FREIGABE 3.35.80 FREIGEGEBEN
+[2026-12-24 13:10:26] ENDE pruefen rc=0
