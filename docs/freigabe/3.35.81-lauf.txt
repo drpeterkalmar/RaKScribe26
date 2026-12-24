@@ -1,0 +1,5 @@
+Freigabe-Lauf 3.35.81 rc=0
+[2026-12-24 14:15:48] START pid 43399 Stand 5cdf7d5 VERSION 3.35.81 Python 3.14.10
+[2026-12-24 14:16:04] Browser frei - freigabe.py pruefen startet
+FREIGABE 3.35.81 FREIGEGEBEN
+[2026-12-24 14:55:42] ENDE pruefen rc=0
