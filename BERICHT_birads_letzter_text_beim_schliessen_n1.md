@@ -89,8 +89,32 @@ in `X:\KaiScribe\Programm\config.ini` oder sofort `X:\KaiScribe\Bruecke\birads_v
 - KaiScribe: noch nichts getauscht; später 3.35.81 zurücktauschen.
 - Arbeitsdateien: `~/cj/work/birads-letzter-text/`.
 
+## Teil 2: 3.35.82 eingespielt und abgenommen (24.12.2026, Folgeauftrag n2-einspielen)
+- Voraussetzung: 3.35.81 abgenommen (kp und rg grün). Freigabe 3.35.82 grün, Beleg in `docs/freigabe/`. „Windows UI-Test (EXE)“ zu
+  8cafe98 grün; „Tests“ dort rot nur durch die bekannte Testdatei-Kollision, im Folge-Commit 265c116 (gleicher Programmcode) grün.
+- Tausch auf X: 17:19 (sha `81cca5f4d142`), Sicherung `KaiScribe.exe.vor3.35.82-20261224-171951.alt`. Wegen der Zeitsperre des
+  Skripts (Donnerstag) mit `--trotzdem`; der Auftrag gibt 24.–27.12. frei.
+- **Störung am Büro-PC 17:19–17:33:** Fehlerfenster „Could not load PyInstaller's embedded PKG archive“, rund jede Minute, kein
+  Wächter. CASWS14 las die neue EXE nur bis zur Länge der alten (58020319 statt 58031287 Bytes); VM und Server lasen richtig.
+  Kein Offline-Cache. Behoben, indem das alte KaiScribe-Fenster (3.35.80) normal geschlossen und neu gestartet wurde; danach sofort
+  vollständig lesbar. Ursache damit sehr wahrscheinlich, aber nicht bewiesen. Karte #933 und der Auftrag für 3.35.83 sind ergänzt.
+- Startzeile 17:34:12: Wächter 3.35.82 auf CASWS14, „BI-RADS mitlesen alle“.
+- Kurztest 451898 im echten SpeechMagic-Fenster, Zahl 0,2 s vor „Fertig stellen“ ergänzt:
+
+| Kürzel | Zahl in der Ablage | alter_ms |
+|---|---|---|
+| kp | ja („BIRADS 1“) | 117 |
+| rg | ja („BIRADS 1“) | 461 |
+
+- Nicht geprüft: das Vordrücken in CAS. Am Büro-PC fehlt das Brücken-Skript unter `C:\` (Log „Brücken-Skript fehlt“, auch schon
+  vor dem Tausch), daher keine Zeile in `birads_CASWS14.jsonl`. Ein drittes Kürzel nicht am PC probiert (nur mit dem Profil eines
+  echten Benutzers möglich); dafür gilt der Windows-Test aus Teil 1.
+- Nie vidiert, RDP getrennt, `config.ini` und Schalter unverändert, kein Rechner neu gestartet. CASWS08, CASWS10 und RAKCLIENT04
+  waren aus; dort gilt 3.35.82 ab dem nächsten CAS-Start.
+- Rückweg: `VM_SSH_HOST=dexa-vm-admin python3 tools/buero/vm_tausch_hetzner.py zurueck --trotzdem` (auf 3.35.81), danach am
+  Büro-PC das KaiScribe-Fenster neu starten. Skripte: `~/cj/work/birads-letzter-text/abn82/`.
+
 ## Abschluss
-Ursache bestätigt: KaiScribe las das Diktat nur einmal pro Sekunde, die zuletzt gesprochene Zahl fehlte. Betroffen waren seit 21.12. zwei Fälle (RH 95 und 117); bei RH 95 ging der Text aus einem zweiten Fenster verloren.
-Behoben für kp und rg in Version 3.35.82. Sie ist gebaut, aber noch nicht eingespielt, weil zuerst 3.35.81 abgenommen werden muss. Das läuft als Folgeauftrag, die ersten echten Fälle werden ab 28.12. geprüft.
-Gilt dann für alle Ärzte: ACR und Mammo-Knopf werden vorgedrückt, der Sono-Knopf nur bei Peter und Georg. Zweitbefunde und Ok nie.
-Nicht bei ben13k und ben13r: In ihren Diktaten fehlt der Abschnitt „Ergebnis“, darum bleibt das Fenster dort leer.
+3.35.82 ist auf X: eingespielt und am Büro-PC für Peter und Georg getestet: Die kurz vor „Fertig stellen“ ergänzte Zahl kommt an. Andere PCs: ab dem nächsten CAS-Start.
+Nach dem Tausch gab es am Büro-PC 14 Minuten lang Fehlerfenster; behoben durch Neustart von KaiScribe.
+Ob CAS die Knöpfe richtig vordrückt, wird an den ersten echten Fällen ab 28.12. geprüft.
