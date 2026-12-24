@@ -224,6 +224,9 @@ with tempfile.TemporaryDirectory() as td:
     check("Lücken: Ganzbein ohne Abschnitt und ohne Prüfzeile → Lücke „uex1→ganzbeinaufnahme_im_stand“",
           P.luecken(rot_r, f.templates, f.cv) == ["uex1→ganzbeinaufnahme_im_stand"], P.luecken(rot_r, f.templates, f.cv))
 
+    ohne_zusatz = P.luecken(dict(rot_r, vorlagen=["halswirbelsaeule_in_2_ebenen"]), f.templates, f.cv)
+    check("Lücken: Vorlage ohne „mit“-Zusatz → kein Absturz, Leistungen bleiben Lücke", len(ohne_zusatz) >= 1, ohne_zusatz)
+
     # ── Kommandozeile: rc + Ausgabe ohne Befundtexte ──
     schreiben([RH57])
     hilfs = td / "lauf.py"

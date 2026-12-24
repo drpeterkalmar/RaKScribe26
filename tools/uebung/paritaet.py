@@ -224,7 +224,7 @@ def luecken(r, templates, cv):
             continue                       # 3.35.9: diktierte Sono steht im Mammo-Abschnitt (cas_vorlagen._sono_im_befund); ohne Sono kommt die Prüfzeile
         if l.vorlage is None and any(cv.regionen(cv.vorlagen_text(v, templates)) & set(l.regionen) for v in vorl):
             continue                       # Leistung ohne Vorlage, Abschnitt mit passender Region steht
-        if l.vorlage and any(l.vorlage in cv.erweitert_von(v, templates) for v in genau | set(frei)):
+        if l.vorlage and any(l.vorlage == cv.erweitert_von(v, templates) for v in genau | set(frei)):
             continue                       # eine Vorlage, die diese Untersuchung enthält (Knie mit Patella axial ⊃ Knie)
         offen.append(l)
     out = []
