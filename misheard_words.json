@@ -7,7 +7,7 @@
   "show / mean_show = Anzeige-Texte für den Prompt bei Regex-Regeln. group 'jargon' = Praxis-Kürzel (eigener Prompt-Abschnitt). Reihenfolge zählt.",
   "Kandidaten für neue Einträge: /usr/bin/python3 tools/misheard_mine.py (aus Benchmark-Läufen). Pflicht nach jeder Änderung: /usr/bin/python3 tests/offline/misheard_test.py (prüft Python UND TypeScript-Engine gegen misheard_tests.json)."
  ],
- "version": "2026-12-17a",
+ "version": "2026-12-25a",
  "rules": [
   {
    "hear": [
@@ -1019,6 +1019,18 @@
    "mean": "Dunn-Aufnahme",
    "mode": "llm",
    "note": "im Hüftkontext (Punkt 56, Georg 23.11.2026)"
+  },
+  {
+   "hear": [
+    "(?<![A-Za-zÄÖÜäöüß])([Kk])einer (dorsaler|plantarer) Fersensporn"
+   ],
+   "regex": true,
+   "show": [
+    "keiner dorsaler Fersensporn"
+   ],
+   "mean": "$1leiner $2 Fersensporn",
+   "mode": "auto",
+   "source": "kaiscribe-wortlaut-training 25.12.2026 (Georg, 2× gleich verhört)"
   }
  ]
 }

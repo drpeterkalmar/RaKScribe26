@@ -373,6 +373,15 @@
    "in": "Sto sehr gut",
    "out": "Sto sehr gut",
    "keep": true
+  },
+  {
+   "in": "keiner dorsaler Fersensporn",
+   "out": "kleiner dorsaler Fersensporn"
+  },
+  {
+   "in": "Keiner der Befunde ist auffällig",
+   "out": "Keiner der Befunde ist auffällig",
+   "keep": true
   }
  ]
 }

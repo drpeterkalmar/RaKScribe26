@@ -331,6 +331,13 @@ with tempfile.TemporaryDirectory() as td:
         shutil.copy(q, z)
         kopie[name] = (q, z)
         setattr(TR, name, z)
+    # Kopie ohne die schon eingespielten Wortlaute, damit nur die zwei Test-Einträge zählen
+    for name, feld, weg in (("GEORG", "eintraege", lambda x: True), ("SOLL", "faelle", lambda x: x["id"].startswith("WL-")),
+                            ("REGISTER", "regeln", lambda x: x["id"] == "wortlaut-training-georg")):
+        p = pathlib.Path(kopie[name][1])
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d[feld] = [x for x in d[feld] if not weg(x)]
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     os.environ["KAISCRIBE_GEORG_WORTLAUTE"] = kopie["GEORG"][1]
     bestaetigt = {"e": {"diktat": "Mäßiggradige Steatosis hepatis.", "beschreibung": e["beschreibung"], "ergebnis": e["ergebnis"],
                         "normal_weg": e["normal_weg"], "abschnitte": [], "bestaetigt": True, "zeit": "2026-12-21T19:00:00",

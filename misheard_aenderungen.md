@@ -2,6 +2,10 @@
 
 Neueste oben. Nachtlauf `tools/fehlhoer/nacht.py` (kaiscribe-fehlhoer-lernen-n1): auto = wird ersetzt, hint = nur rote Prüfzeile.
 
+## 2026-12-25a (kaiscribe-wortlaut-training, von Hand)
++1 auto (Regex): „keiner dorsaler/plantarer Fersensporn“ → „kleiner …“ (Georg, Wortlaut-Training, 2× gleich verhört).
+Dieselbe Ersetzung im Nur-Befund-Weg (`nur_befund._STT_NB`).
+
 ## 2026-12-17a (kaiscribe-rh59-punkt-senf-kopplung-n1, von Hand)
 +2 auto (Regex): „Sto sehr“ → „knöchern“ (Satzanfang „Knöchern“) – NUR direkt vor „durchbaut…“ (Georg 16.12.2026 RH59 Fuß,
 Transcribe 1: „Sto sehr durchbauter Gelenkspalt“). Ohne „durchbaut“ danach bleibt alles (Testfall „Sto sehr gut“).

@@ -93,7 +93,7 @@ with F._eingesetzt():
         try:
             s = sitzung(NBS, leist, ibl, vb, kz, senf)
             if s is None:                         # EXE: keine Sitzung (alte Ansicht) ≡ Übung: kein Nur-Befund
-                ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf)
+                ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf, antworten={})   # wie der Browser
                 if ueb is None and not (f.get("soll") or "").strip():
                     ok_n += 1
                 elif leist and all(x.get("ohne_vorlage") for x in leist):
@@ -106,7 +106,7 @@ with F._eingesetzt():
             for ev in evs:                       # wie die EXE: nach jeder Pause ein Ereignis, Feld = letzter Stand
                 st = s.ereignis(dict(ev), s.letzter)
             exe = (s.stand if evs else s.start()).als_dict()
-            ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf)
+            ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf, antworten={})   # wie der Browser
             soll_ok = S.norm(br.ergebnis_nummerieren(exe["text"])) == S.norm(f.get("soll"))
             if f.get("soll_mit_ki") or f.get("uebung"):   # GANZ-*: Soll gilt mit ganzem Diktat (nur Übung) –
                 # RH43: Soll enthält die Diagnose→Beschreibung (Attrappe) – Soll über

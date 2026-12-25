@@ -199,6 +199,9 @@ _STT_NB = [
     # Bewegungsausmaß in Anteflexion“); nur direkt vor „Bewegungsausmaß“
     (re.compile(r"(?<![\wäöüß])(gesamt)(?:e[nrms]?|haft)?\s+(?:auf\s*)?ge(?:hämm|hemm|heim)\w*\s+(?=bewegungsausma)", re.I),
      lambda m: m.group(1) + "haft gehemmtes "),
+    # Wortlaut-Training Georg 25.12.2026: „keiner dorsaler Fersensporn“ (2× gleich verhört) → „kleiner …“
+    (re.compile(r"(?<![\wäöüß])([Kk])einer\s+(?=(?:dorsaler|plantarer)\s+fersensporn)", re.I),
+     lambda m: m.group(1) + "leiner "),
 ]
 
 

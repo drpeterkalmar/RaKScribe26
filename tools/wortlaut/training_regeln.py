@@ -172,5 +172,8 @@ def uebernehmen(eintraege, leistungen=None):
                   "datum": heute, "status": "ergänzt",
                   "pruefwort": {"georg_wortlaute.json": [e["id"] for e in aktiv],
                                 "source_code/beschreibung.py": ["def georg_antwort(prompt):", "g = georg_antwort(p)"]}})
+        r.pop("nur_rg", None)
+        if not any(e["kuerzel"] == "kp" for e in aktiv):
+            r["nur_rg"] = "Persönlicher Wortlaut Georgs (Wortlaut-Training); von kp ist noch keine Zeile bestätigt."
         _schreib(REGISTER, reg)
     return zz
