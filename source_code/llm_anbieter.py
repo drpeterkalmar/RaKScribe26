@@ -74,9 +74,13 @@ DENKEN = {
 }
 
 
-def denk_einstellung(modell):
-    """Zusatzfelder des Messages-Body je Modell (eigene Kopie); unbekanntes Modell → wie 5.6."""
-    return json.loads(json.dumps(DENKEN.get(modell, DENKEN_LOW)))
+def denk_einstellung(modell, effort=None):
+    """Zusatzfelder des Messages-Body je Modell (eigene Kopie); unbekanntes Modell → wie 5.6. effort: nur bei Modellen
+    mit output_config (ganzes_diktat.py)."""
+    d = json.loads(json.dumps(DENKEN.get(modell, DENKEN_LOW)))
+    if effort in ("low", "medium", "high") and "output_config" in d:
+        d["output_config"]["effort"] = effort
+    return d
 
 
 def max_tokens_fuer(modell):
@@ -87,6 +91,8 @@ _PH = re.compile(ki_maske.KLAMMER_AUF + r"[PDNAE]\d+" + ki_maske.KLAMMER_ZU)
 _KORR_ANFANG = "Du bist ein medizinischer Lektor für radiologische Diktate"
 _VAL_ANFANG = "Du bist ein radiologischer Qualitätskontrolleur"
 _BESCHR_ANFANG = "Du beschreibst diktierte Diagnosen im Befundtext"   # beschreibung.py (diagnose-beschreibung-n1)
+_GANZ_ANFANG = "Du schreibst aus dem ganzen Diktat eines Radiologen den vollständigen Befund"   # ganzes_diktat.py
+_JSON_ANFAENGE = (_BESCHR_ANFANG, _GANZ_ANFANG)     # fest bis vor <abschnitt>; Antwort = JSON mit Satznummern
 _BESCHR_MARKE = "\n<abschnitt>\n"
 
 
@@ -171,7 +177,7 @@ def fester_anfang(prompt):
     kosten-je-befund-n1: Die Marke wird auch mit CRLF gefunden (EXE-Prompt aus dem Windows-Checkout) — vorher lieferte
     der Gen-Prompt der EXE hier immer "" → nie Cache, voller Input-Preis (RaKScribe.py normalisiert jetzt zusätzlich)."""
     p = prompt or ""
-    if p.startswith(_BESCHR_ANFANG):     # Beschreibungs-Schritt: Auftrag + Regeln fest, ab <abschnitt> Patientendaten
+    if p.startswith(_JSON_ANFAENGE):     # Beschreibungs-Schritt: Auftrag + Regeln fest, ab <abschnitt> Patientendaten
         i = p.find(_BESCHR_MARKE)
         return p[:i + 1] if i > 0 else ""
     if p.startswith(_KORR_ANFANG):
@@ -246,7 +252,7 @@ def maskieren(prompt, namen=(), geburtsdatum=None):
     rest = m.maskieren(rest)
     m.restpruefung([rest])
     pflicht = sorted(p for p in set(_PH.findall(diktat_teil(rest))) if p[1] in PFLICHT_ARTEN)
-    if fest.startswith(_BESCHR_ANFANG):  # Antwort = JSON mit Satznummern, nennt keine Daten (nichts Pflicht)
+    if fest.startswith(_JSON_ANFAENGE):  # Antwort = JSON mit Satznummern, nennt keine Daten (nichts Pflicht)
         pflicht = []
     return fest, rest, m, pflicht
 
@@ -266,12 +272,12 @@ def zuruecksetzen(antwort, maske, pflicht):
     return text
 
 
-def anthropic_body(fest, rest, sys_msg, modell=ANTHROPIC_MODELL, max_tokens=None):
+def anthropic_body(fest, rest, sys_msg, modell=ANTHROPIC_MODELL, max_tokens=None, effort=None):
     """Messages-Body: fester Anfang als Cache-Breakpoint (System + Anfang 1 h gecacht), Denk-Einstellung und Token-Grenze
     je Modell (DENKEN), kein temperature (Haiku/Sonnet 5.x lehnen temperature ab)."""
     teile = ([{"type": "text", "text": fest, "cache_control": dict(CACHE)}] if fest else []) + \
         [{"type": "text", "text": rest}]
-    body = {"model": modell, "max_tokens": max_tokens or max_tokens_fuer(modell), **denk_einstellung(modell),
+    body = {"model": modell, "max_tokens": max_tokens or max_tokens_fuer(modell), **denk_einstellung(modell, effort),
             "messages": [{"role": "user", "content": teile}]}
     if sys_msg:
         body["system"] = [{"type": "text", "text": sys_msg}]
@@ -304,11 +310,11 @@ def anthropic_sender(key_fn, urlopen=None):
 
 
 def maskiert_anthropic(prompt, sys_msg, sender, modell=ANTHROPIC_MODELL, frist=ANTHROPIC_FRIST_S, pruefen=None,
-                       strip=None, namen=()):
+                       strip=None, namen=(), effort=None):
     """Ein maskierter Anthropic-Aufruf → (Text, Info). Wirft Rueckfall/MaskeUnsicher/Netzfehler."""
     fest, rest, maske, pflicht = maskieren(prompt, namen)
     t0 = time.time()
-    data = sender(anthropic_body(fest, rest, sys_msg, modell), frist)
+    data = sender(anthropic_body(fest, rest, sys_msg, modell, effort=effort), frist)
     dauer = time.time() - t0
     if data.get("type") == "error" or "error" in data:
         typ = str(((data.get("error") or {}) if isinstance(data.get("error"), dict) else {}).get("type") or "")
@@ -365,10 +371,15 @@ class Weiche:
             except Exception:
                 pass
 
-    def _anthropic(self, prompt, sys_msg, pruefen, strip):
-        return maskiert_anthropic(prompt, sys_msg, self.sender, self.modell, self.frist, pruefen, strip, self.namen)
+    def _anthropic(self, prompt, sys_msg, pruefen, strip, modell=None, effort=None, frist=None):
+        return maskiert_anthropic(prompt, sys_msg, self.sender, modell or self.modell, frist or self.frist, pruefen, strip,
+                                  self.namen, effort)
 
-    def __call__(self, prompt, sys_msg=None, pruefen=None, rolle="gen", strip=None, gemini=None):
+    def __call__(self, prompt, sys_msg=None, pruefen=None, rolle="gen", strip=None, gemini=None, modell=None, effort=None,
+                 frist=None):
+        """modell/effort/frist: nur für diesen Aufruf (ganzes_diktat.py), sonst die Einstellung der Weiche."""
+        m = modell or self.modell
+        eigen = {k: v for k, v in (("modell", modell), ("effort", effort), ("frist", frist)) if v}
         if self.anbieter == "anthropic" and (self.sender is not None or not self.rueckfall):
             versuche = 1 if self.rueckfall else 2
             fehler = None
@@ -376,12 +387,12 @@ class Weiche:
                 try:
                     if self.sender is None:
                         raise Rueckfall("kein Anthropic-Schlüssel")
-                    text, info = self._anthropic(prompt, sys_msg, pruefen, strip)
+                    text, info = self._anthropic(prompt, sys_msg, pruefen, strip, **eigen)
                     self.zaehler["anthropic"] += 1
                     if nr > 1:
                         self.zaehler["zweitversuch"] += 1
-                    self.zuletzt = f"anthropic/{self.modell}"
-                    self.log(f"[KI] {rolle}: Anbieter=anthropic {self.modell} maskiert ({info['s']:.1f} s, "
+                    self.zuletzt = f"anthropic/{m}"
+                    self.log(f"[KI] {rolle}: Anbieter=anthropic {m} maskiert ({info['s']:.1f} s, "
                              f"{info['platzhalter']} Platzhalter, Cache {info.get('cache', '?')})"
                              + (" — im zweiten Versuch" if nr > 1 else ""))
                     self._melden(dict(info, rolle=rolle, rueckfall=None, zweitversuch=nr > 1))
@@ -391,7 +402,7 @@ class Weiche:
                         raise
                     fehler = e
                     if getattr(e, "kosten", None):    # Antwort kam, wurde verworfen — kostet trotzdem
-                        self._melden(dict(e.kosten, rolle=rolle, anbieter="anthropic", modell=self.modell,
+                        self._melden(dict(e.kosten, rolle=rolle, anbieter="anthropic", modell=m,
                                           verworfen=kategorie(e), zweitversuch=nr > 1))
                     if nr < versuche and zweiter_versuch_sinnvoll(e):
                         self.log(f"[KI] {rolle}: Anthropic-Versuch 1 nicht verwendbar — {kategorie(e)} → zweiter Versuch")

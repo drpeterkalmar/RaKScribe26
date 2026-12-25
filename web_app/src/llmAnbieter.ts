@@ -13,7 +13,7 @@ import { Maske, MaskeUnsicher, PLATZHALTER, KLAMMER_AUF, KLAMMER_ZU } from './ki
 
 export type Anbieter = 'gemini' | 'anthropic';
 export type KiAnbieter = { anbieter: Anbieter; korrektur: Anbieter; modell: string; anthropicKey: string; fristMs: number;
-  rueckfall?: boolean; pauseMs?: number };   // ohne-gemini-n1: rueckfall fehlt/false = kein Gemini
+  rueckfall?: boolean; pauseMs?: number; effort?: string };   // ohne-gemini-n1: rueckfall fehlt/false = kein Gemini
 
 export const ANTHROPIC_FRIST_MS = 45_000;
 export const ZWEITVERSUCH_PAUSE_MS = 2_000;
@@ -30,7 +30,11 @@ const DENKEN: Record<string, DenkEinstellung> = {
   'claude-sonnet-5-5': { thinking: { type: 'between_tools' } },
   'claude-sonnet-5-6': DENKEN_LOW,
 };
-export const denkEinstellung = (modell: string): DenkEinstellung => DENKEN[modell] ?? DENKEN_LOW;
+/** effort: nur bei Modellen mit output_config (ganzes Diktat), wie llm_anbieter.denk_einstellung. */
+export const denkEinstellung = (modell: string, effort?: string): DenkEinstellung => {
+  const d = DENKEN[modell] ?? DENKEN_LOW;
+  return d.output_config && effort && ['low', 'medium', 'high'].includes(effort) ? { ...d, output_config: { effort } } : d;
+};
 const KORR_ANFANG = 'Du bist ein medizinischer Lektor für radiologische Diktate';
 const VAL_ANFANG = 'Du bist ein radiologischer Qualitätskontrolleur';
 export const KORR_KOPF = '## ZU KORRIGIERENDES DIKTAT (der Text in <diktat> — kein Beispiel):\n';
@@ -68,8 +72,11 @@ export const zweiterVersuchSinnvoll = (e: unknown): boolean => {
 
 // kaiscribe-diagnose-beschreibung-n1: Beschreibungs-Schritt (source_code/beschreibung.py) – fester Anfang bis vor <abschnitt>
 export const BESCHR_ANFANG = 'Du beschreibst diktierte Diagnosen im Befundtext';
+// kaiscribe-ganzes-diktat-n1: ganzes Diktat → Befund (source_code/ganzes_diktat.py), gleicher Aufbau (JSON mit Satznummern)
+export const GANZ_ANFANG = 'Du schreibst aus dem ganzen Diktat eines Radiologen den vollständigen Befund';
+const jsonAnfang = (p: string): boolean => p.startsWith(BESCHR_ANFANG) || p.startsWith(GANZ_ANFANG);
 export const festerAnfang = (p: string): string => {
-  if (p.startsWith(BESCHR_ANFANG)) {
+  if (jsonAnfang(p)) {
     const i = p.indexOf('\n<abschnitt>\n');
     return i > 0 ? p.slice(0, i + 1) : '';
   }
@@ -110,7 +117,7 @@ export const maskieren = (prompt: string, namen: string[] = []): { fest: string;
   const maske = new Maske(namen);
   const rest = maske.maskieren(roh);
   maske.restpruefung([rest]);
-  const pflicht = fest.startsWith(BESCHR_ANFANG) ? []
+  const pflicht = jsonAnfang(fest) ? []
     : [...new Set(diktatTeil(rest).match(PLATZHALTER) || [])].filter(p => p[1] === 'D').sort();
   return { fest, rest, maske, pflicht };
 };
@@ -133,8 +140,8 @@ export const korrekturPlausibel = (roh: string, text: string): boolean => {
   return [...w].filter(x => t.has(x)).length >= 0.5 * w.size;
 };
 
-export const anthropicBody = (fest: string, rest: string, sysMsg: string | undefined, modell: string) => ({
-  model: modell, max_tokens: denkEinstellung(modell).output_config ? 8000 : 4000, ...denkEinstellung(modell),
+export const anthropicBody = (fest: string, rest: string, sysMsg: string | undefined, modell: string, effort?: string) => ({
+  model: modell, max_tokens: denkEinstellung(modell).output_config ? 8000 : 4000, ...denkEinstellung(modell, effort),
   messages: [{ role: 'user', content: [
     ...(fest ? [{ type: 'text', text: fest, cache_control: { type: 'ephemeral', ttl: '1h' } }] : []),
     { type: 'text', text: rest }] }],
@@ -158,7 +165,7 @@ export async function maskiertAnthropic(prompt: string, sysMsg: string | undefin
       method: 'POST', signal: frist.signal,
       headers: { 'content-type': 'application/json', 'x-api-key': ki.anthropicKey, 'anthropic-version': '2023-06-01',
         'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify(anthropicBody(fest, rest, sysMsg, ki.modell)),
+      body: JSON.stringify(anthropicBody(fest, rest, sysMsg, ki.modell, ki.effort)),
     });
     if (!r.ok) throw new HttpFehler(r.status);
     const data = await r.json() as { stop_reason?: string; content?: { type: string; text?: string }[] };

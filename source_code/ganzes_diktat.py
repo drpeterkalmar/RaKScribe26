@@ -1,0 +1,847 @@
+"""Ganzes Diktat lesen → vollständiger, richtig gegliederter Befund (kaiscribe-ganzes-diktat-n1, Georg Riegler 25.12.2026).
+
+Georg: „Versetz dich in unsere Lage: wir diktieren und wollen am ende einen sauberen befund. … Wichtig ist primär das die
+Struktur steht und immer funktioniert.“
+
+Der regelbasierte Weg (nur_befund/normalgeruest) ordnet Satz für Satz zu – „in einer Wurst“ Diktiertes landete als ein Block
+bei der falschen Untersuchung. Hier liest das Modell das GANZE Diktat auf einmal. Damit die Struktur nie vom Modell abhängt:
+
+- Titel, Reihenfolge der Untersuchungen, Nummerierung und „Befund/Ergebnis darunter“ schreibt der CODE (Titel = die des
+  regelbasierten Wegs: Seitenregel, Funktionsaufnahmen, gesprochene Titel).
+- Das Modell antwortet als JSON je Untersuchung: Nummern der bleibenden Sätze + neue Sätze + Ergebnis-Punkte. Bleibende
+  Sätze (Normaltext, IB Lab, übernommener Vorschlag, Handkorrektur) stehen dadurch wörtlich im Befund.
+- pruefen() misst danach ohne KI (Struktur a–g). Durchgefallen → EIN Reparatur-Aufruf; bleibt etwas offen → der Stand mit
+  weniger Fehlern (neu bzw. regelbasiert) + Prüfzeile für den Schreibraum (nie im Befundtext).
+
+Rein, ohne Netz (wie beschreibung.schritt): fehlende Antworten kommen als „prompts“ zurück; EXE (nb_sitzung) und Übung
+(Browser) rufen das Modell. Schalter je Arzt und Ort: nur_befund_regeln.json → ganzes_diktat. Tests:
+tests/offline/test_ganzes_diktat.py.
+"""
+from __future__ import annotations
+
+import contextvars
+import difflib
+import json
+import re
+
+import befund_regeln as br
+import beschreibung as bs
+import normalgeruest as ng
+
+ANFANG = "Du schreibst aus dem ganzen Diktat eines Radiologen den vollständigen Befund"   # = llm_anbieter/llmAnbieter.ts
+SYSTEM = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
+UEBUNG = contextvars.ContextVar("ganzes_diktat_uebung", default=False)     # der Übungsdienst setzt True
+
+AUFTRAG = ANFANG + """ (österreichische Röntgenordination). Der Arzt \
+diktiert nur Diagnosen, oft alles in einem Zug mit Kommas, ohne „Punkt“ und ohne Ansage. Lies zuerst das GANZE Diktat, dann schreib.
+
+## SO GEHÖRT DER BEFUND
+1. ZUORDNUNG: Jede Diagnose kommt zur anatomisch richtigen Untersuchung (Coxarthrose → Becken/Hüfte, L4/L5 → LWS, Pneumothorax → \
+Thorax bzw. Rippen). Namen von Untersuchungen und Regionen („HWS“, „Beckenübersicht“, „LWS mit Funktionsaufnahmen“, „knöcherner \
+Hemithorax“, „Sonographie Abdomen“, „Sono“) sind ANSAGEN: Sie sagen nur, wohin das Folgende gehört, und werden nie geschrieben. \
+Eine Ortsangabe, die zur Diagnose gehört (Segment, Seite, Kompartiment, Organ, „am Trochanter major“), bleibt. Passt etwas zu \
+keiner Untersuchung, nimm die nächstliegende und nenne es unter "pruefen".
+2. BEFUND: An der passenden Stelle steht statt des Normalsatzes die BESCHREIBUNG der Diagnose im Ordi-Wortlaut (Wortlaute und \
+Regeln unten), nicht der Diagnosename. Hat der Arzt selbst beschrieben (Maße, Lage, Form), nimm seine Worte. Jede Diagnose hat eine \
+Beschreibung.
+3. NORMALSÄTZE: Jeder, der einer Diagnose widerspricht, fällt weg; stimmt ein Teil noch, bleibt der gekürzte Satz („Ansonsten …“, \
+„Übrige …“). Das gilt auch in zusammengesetzten Untersuchungen und bei Funktionsaufnahmen (eingeschränkte Beweglichkeit → kein \
+„Bewegungsdiagramm: Normal.“). Bei Organen fällt nur der widersprechende Teil weg, der Rest der Organbeschreibung bleibt (Steatosis: „Die Leber ansonsten von \
+normaler Form und Größe.“). Alle \
+übrigen Normalsätze bleiben: nur ihre Nummer nennen, in ihrer Reihenfolge.
+4. ERGEBNIS: nur Diagnosen und Folgerungen, je Diagnose ein eigener Punkt, im Wortlaut des Arztes, als Nominalsatz mit Seite bzw. \
+Segment; keine Ansage, kein „mit“ am Anfang, keine Beschreibung. JEDE diktierte Diagnose steht genau einmal im Ergebnis der \
+richtigen Untersuchung, auch Nebenbefunde und kleine Befunde. Zusammengehöriges bleibt EIN Punkt (nicht rezente Fraktur ohne \
+Pseudarthrose; Fraktur + Dislokation; Osteochondrose + Diskopathie desselben Segments). Verschiedene Diagnosen sind verschiedene \
+Punkte. Ein Vergleichssatz („Im Vergleich zur Voruntersuchung …“, „Unverändert zu …“) steht zuerst. Untersuchung ohne Diagnose: ihr \
+Ergebnis bleibt. Seite wie diktiert; nennt der Arzt eine Seite, die dem Titel der Untersuchung widerspricht, lass sie weg und nenne es \
+unter "pruefen". Sehnen: „Tendinosezeichen“ gehört als Beschreibung in den Befund; mit Kalzifikationen heißt der Punkt \
+„Tendinosis calcarea“ (mit der Sehne).
+5. NICHTS ERFINDEN: keine Seite, Höhe, Zahl, kein Grad, keine Diagnose, die nicht diktiert, in den festen Sätzen oder im \
+übernommenen Vorschlag steht. Nie verschärfen, nie abschwächen („Coxarthrosezeichen“ bleibt „Coxarthrosezeichen“ oder \
+„Coxarthrose“ mit demselben Grad). Kellgren-Klammern schreibst du nicht – die ergänzt das Programm.
+6. WIEDERHOLT: Wird dieselbe Diagnose nochmals diktiert, gilt nur die letzte Fassung. Ergänzt der Arzt einen Satz, kommt er an die \
+richtige Stelle, Ergebnis und Normalsätze ziehen mit. Weitere Angaben zur selben Sache (Maß, Seite) verschmelzen mit ihr.
+„[Vorschlag einarbeiten]“ behandelst du wie ein Diktat derselben Diagnosen (Beschreibung in den Befund, Diagnosen ins \
+Ergebnis); hat der Arzt dazu selbst diktiert, gelten seine Angaben.
+7. ANWEISUNGEN des Arztes („Streiche …“, „Korrigiere …“, „Ersetze …“, „statt … “) führst du aus und schreibst sie nie hin. Ein \
+Stichwort genügt: „Streiche Erguss“ nimmt den Befundsatz, den Ergebnispunkt und jeden Rest davon weg; der dazu passende Normalsatz \
+kommt zurück.
+8. SCHREIBWEISE: Segmente „L4/L5“; in einem Befund nur EINE Einheit (mm oder cm, wie zuletzt diktiert); ganze Sätze mit Punkt.
+9. HÖRFEHLER der Spracherkennung berichtigst du nur, wenn eindeutig (dann unter "gehoert" [diktiert, richtig]); sonst Wortlaut \
+lassen und unter "pruefen" nennen. Zahlen, Seiten und Einheiten berichtigst du nie, auch wenn sie unwahrscheinlich sind – nur unter "pruefen" nennen.
+
+## SATZARTEN
+Jeder vorhandene Satz hat eine Nummer und eine Art:
+N = Normaltext (darf wegfallen oder gekürzt werden, wenn er widerspricht).
+I = Messung/KI-Befund aus IB Lab: bleibt immer (Nummer nennen), außer das Diktat nennt dieselbe Diagnose – dann gilt das Diktat.
+V = vom Arzt übernommener Vorschlag: bleibt wörtlich (Nummer nennen), an der richtigen Stelle; sein Ergebnis kommt ins Ergebnis. \
+Diktiert der Arzt danach dieselbe Sache mit neuen Angaben, wird daraus EIN Satz mit den neuen Angaben.
+H = vom Arzt von Hand geschrieben/korrigiert: bleibt wörtlich (Nummer nennen), außer das neue Diktat sagt zur selben Sache etwas anderes.
+
+## ANTWORT (nur JSON, ohne Erklärung, kompakt)
+{"abschnitte": {"A": {"befund": [1, 2, "Neuer Satz.", 5], "ergebnis": ["Punkt 1.", "Punkt 2."]}}, "gehoert": [], "pruefen": []}
+- "befund": der ganze Befund dieser Untersuchung der Reihe nach: Zahl = vorhandener Satz bleibt wörtlich, Text = neuer oder \
+gekürzter Satz (steht dort, wo der ersetzte Satz stand). Bleibende Sätze NIE abschreiben, nur die Nummer.
+- "ergebnis": alle Punkte dieser Untersuchung, ohne Nummerierung. Auch hier Zahl = vorhandener Punkt bleibt.
+- Untersuchungen ohne Änderung lässt du weg. Titel schreibst du nie.
+- "pruefen": fast immer leer. Höchstens 2 kurze Hinweise, nur wenn eine Angabe unverständlich, widersprüchlich oder nicht zuordenbar \
+ist. Keine Erklärung deiner Arbeit, keine medizinischen Ratschläge.
+
+"""
+
+_REPARATUR = """
+<pruefung>
+Deine erste Antwort war:
+{antwort}
+Die Prüfung hat gefunden:
+{fehler}
+Behebe genau diese Punkte und gib die vollständige, verbesserte Antwort im selben JSON-Format aus.
+</pruefung>
+"""
+
+
+NICHT = re.compile(r"mammogra|mamma|tomosynth|dexa|osteodensito|knochendichte", re.I)     # eigene Regeln – alter Weg
+_WEG = ("notiz", "fertig", "pruef_weg", "zur_korrektur", "direkt_vidieren", "senf_falsch", "satz_falsch", "titel", "titel_ersetzen",
+        "nur_text", "funktion", "unveraendert")                                  # erledigt der Code, die KI braucht es nicht
+
+
+class Protokoll:
+    """Was der Arzt der Reihe nach gesagt hat: Diktat, Anweisungen, übernommene/einzuarbeitende Vorschläge. Rückgängig nimmt
+    denselben Schritt zurück wie im regelbasierten Weg (Tiefe des Rückgängig-Stapels)."""
+
+    def __init__(self, D, rueck, punkte):
+        self.D, self.rueck, self.punkte = D, rueck, {p.nr: p for p in punkte or []}
+        self.eintraege, self.offen, self.neu_ordnen = [], None, False
+
+    def _dazu(self, art, text, **kw):
+        if len(self.rueck) == self.offen[0]:             # Schritt ohne eigene Wirkung im alten Weg → trotzdem rücknehmbar
+            self.rueck.append(lambda: None)
+        self.eintraege.append(dict(kw, art=art, text=text, tiefe=len(self.rueck)))
+
+    def markierung(self, alt, neu):
+        self.offen = (len(self.rueck), "anweisung", f"Ersetze „{alt.strip()}“ durch „{neu.strip()}“.")
+
+    def abschliessen(self):
+        self._dazu(self.offen[1], self.offen[2])
+
+    def saetze(self, liste, befehl, ev):
+        for s in liste:
+            b = befehl(s)
+            vor, tiefe = list(self.D), len(self.rueck)
+            self.offen = (tiefe,)
+            ziel = self._ziel(b, (ev or {}).get("gesehen") or "")
+            yield s
+            if b is None:
+                self._dazu("diktat", s if s.rstrip().endswith((".", "!", "?")) else s.rstrip() + ".")
+            elif b.art == "rueckgaengig":
+                self.eintraege = [x for x in self.eintraege if x["tiefe"] <= len(self.rueck)]
+            elif b.art == "neu_ordnen":
+                self.neu_ordnen = True
+            elif b.art in ("senf_alle", "senf_nr", "senf_ausser", "senf_ohne_teil"):
+                neu = [x for x in self.D if not any(x is y for y in vor) and x.nr is not None]
+                ein, erst = bool(getattr(b, "einarbeiten", False)), True
+                for nr in dict.fromkeys(x.nr for x in neu):
+                    xs = [x for x in neu if x.nr == nr]
+                    p = self.punkte.get(nr)
+                    ist_ein = ein and any(x.herkunft == "einarb" for x in xs) and p is not None
+                    text, erg = (p.befund, p.ergebnis) if ist_ein else (xs[0].text, xs[0].erg)
+                    kw = {"nr": nr, "kopf": xs[0].kopf, "erg": erg or "", "befund": bool(p.befund) if ist_ein else not xs[0].nur_ergebnis}
+                    if erst:
+                        self._dazu("einarb" if ist_ein else "senf", text or erg, **kw)
+                    else:
+                        self.eintraege.append(dict(kw, art="einarb" if ist_ein else "senf", text=text or erg, tiefe=len(self.rueck)))
+                    erst = False
+            elif b.art == "streiche_letzten":
+                k = next((i for i in range(len(self.eintraege) - 1, -1, -1) if self.eintraege[i]["art"] != "anweisung"), None)
+                if k is not None:                       # als Anweisung mit Wortlaut, damit Rückgängig den Satz zurückholt
+                    self._dazu("weg", self.eintraege[k]["text"], von=k)
+            elif b.art not in _WEG:
+                self._dazu("anweisung", (s.rstrip(". ") + "." + (f" (gemeint: „{ziel}“)" if ziel else "")))
+
+    @staticmethod
+    def _ziel(b, gesehen):
+        """„Korrigiere/Streiche Punkt 3“: Wortlaut des Punkts, wie der Arzt ihn gerade sieht (eindeutig, sonst "")."""
+        if b is None or b.art not in ("punkt_korrigieren", "punkt_streichen") or not gesehen:
+            return ""
+        out = []
+        for n in b.nummern:
+            t = re.findall(rf"(?m)^\s*{int(n)}\.\s+(.+)$", gesehen)
+            if len(t) != 1:
+                return ""
+            out.append(t[0].strip())
+        return "“, „".join(out)
+
+    def log(self):
+        weg = {x["von"] for x in self.eintraege if x["art"] == "weg"}
+        ein = {x["nr"] for x in self.eintraege if x["art"] == "einarb"}
+        return [x for i, x in enumerate(self.eintraege)
+                if i not in weg and x["art"] != "weg" and not (x["art"] == "senf" and x["nr"] in ein)]
+
+
+# ───────────────────────────── Schalter ─────────────────────────────
+def einstellung():
+    import nur_befund as nb      # noqa: PLC0415
+    return nb.regeln().get("ganzes_diktat") or {}
+
+
+def an(kuerzel, uebung=None):
+    """Schalter je Arzt: „uebung“ gilt nur im Übungsdienst, „ordi“ in der EXE."""
+    k = str(kuerzel or "").strip().lower()
+    e = einstellung()
+    ort = "uebung" if (UEBUNG.get() if uebung is None else uebung) else "ordi"
+    return bool(k) and k in [str(x).strip().lower() for x in e.get(ort) or []]
+
+
+def modell():
+    e = einstellung()
+    return {"modell": str(e.get("modell") or "claude-opus-5-6"), "effort": str(e.get("effort") or "medium")}
+
+
+# ───────────────────────────── Ausgangslage: Untersuchungen + nummerierte Sätze ─────────────────────────────
+def kopf():
+    if "ganz" not in bs._KOPF:
+        roh = ""
+        p = bs._prompt_datei()
+        if p:
+            with open(p, encoding="utf-8") as f:
+                roh = f.read()
+        bs._KOPF["ganz"] = (AUFTRAG + "## WORTLAUT- UND KONFLIKTREGELN DER ORDINATION (für die Beschreibungen; bei "
+                            "Widerspruch gelten die Punkte 1–9 oben)\n" + bs.regeln_aus_prompt(roh) + "\n")
+    return bs._KOPF["ganz"]
+
+
+def _teile(intern):
+    """intern → [{titel, befund: [Satz], ergebnis: [Punkt]}] (Zeilen „⚠ …“ zählen nicht)."""
+    out, akt, sek = [], None, "b"
+    for z in (intern or "").split("\n"):
+        s = z.strip()
+        if bs._ist_titel(z):
+            akt, sek = {"titel": s[3:].strip(), "befund": [], "ergebnis": [], "nl": set()}, "b"
+            out.append(akt)
+            continue
+        kl = s.lower().rstrip(":")
+        if kl in ("## befund", "## ergebnis"):
+            if akt is None:
+                akt = {"titel": "", "befund": [], "ergebnis": [], "nl": set()}
+                out.append(akt)
+            sek = "b" if kl == "## befund" else "e"
+            continue
+        if not s or s.startswith("⚠") or akt is None:
+            continue
+        if sek == "e":
+            akt["ergebnis"].append(bs._NUM.sub("", s).strip())
+        else:
+            akt["nl"].add(len(akt["befund"]))              # hier beginnt eine Zeile („HWS:“, „Symphysenspalt: …“)
+            akt["befund"] += [z[a:e].strip() for a, e in br.saetze_mit_lage(z) if z[a:e].strip()]
+    return out
+
+
+def text_aus(teile):
+    out = []
+    for t in teile:
+        z = ([f"## {t['titel']}", ""] if t["titel"] else [])
+        nl = t.get("nl") or set()
+        bef = "".join(("" if not i else "\n" if i in nl else " ") + s for i, s in enumerate(t["befund"]))
+        z += ["## Befund", bef, "", "## Ergebnis"] + list(t["ergebnis"])
+        out.append("\n".join(z))
+    return "\n\n".join(out)
+
+
+def _tw(t):
+    return {w for w in re.findall(r"[a-zäöüß]{4,}", (t or "").lower()) if w not in _TITEL_STOPP}
+
+
+_TITEL_STOPP = {"rechts", "links", "beidseits", "ebenen", "stehend", "liegend", "eine", "zwei", "drei", "inkl"}
+
+
+def _zuordnen(titel, basis):
+    """Titel des fertigen Gerüsts → Abschnitt der Ausgangslage (Reihenfolge, sonst größte Titel-Übereinstimmung)."""
+    if len(titel) == len(basis):
+        return list(range(len(basis)))
+    frei, out = set(range(len(basis))), []
+    for t in titel:
+        k = max(frei, key=lambda i: (len(_tw(t) & _tw(basis[i]["titel"])), -i), default=None)
+        if k is not None and not (_tw(t) & _tw(basis[k]["titel"])):
+            k = None
+        frei.discard(k)
+        out.append(k)
+    return out
+
+
+class Lage:
+    """Ausgangslage eines Laufs: Abschnitte (Titel vom regelbasierten Weg), nummerierte Sätze, Diktat."""
+
+    def __init__(self, basis_intern, alt_intern, normal, ibl_saetze=(), log=(), hand=False, fremd=""):
+        self.fremd = fremd                       # Abschnitte mit eigenen Regeln (Mammo …): nicht für die KI, nur für die Prüfung
+        self.basis = _teile(basis_intern)
+        self.alt = _teile(alt_intern)
+        ibl = {_n(x) for x in ibl_saetze or ()}
+        self.saetze, self.punkte, self.abschnitte = {}, {}, []
+        nr = 0
+        for i, k in enumerate(_zuordnen([t["titel"] for t in self.alt], self.basis)):
+            b = self.basis[k] if k is not None else {"befund": [s for s in self.alt[i]["befund"] if _n(s) in normal],
+                                                     "ergebnis": [], "nl": set()}
+            a = {"key": chr(65 + i) if i < 26 else f"A{i}", "titel": self.alt[i]["titel"], "b": [], "e": []}
+            for teil, ziel in ((b["befund"], "b"), (b["ergebnis"], "e")):
+                for j, s in enumerate(teil):
+                    nr += 1
+                    if any(x and (x in _n(s) or len(_n(s)) > 12 and _n(s) in x) for x in ibl):
+                        art = "I"
+                    elif hand and _n(s) not in normal:
+                        art = "H"
+                    else:
+                        art = "N"
+                    self.saetze[nr] = {"nr": nr, "text": s, "art": art, "sek": ziel, "key": a["key"],
+                                       "nl": ziel == "b" and j > 0 and j in b["nl"]}
+                    a[ziel].append(nr)
+            self.abschnitte.append(a)
+        self.log = [dict(x) for x in log]
+        for x in self.log:                         # übernommene Vorschläge = feste Sätze mit Nummer
+            if x["art"] == "senf":
+                nr += 1
+                self.saetze[nr] = {"nr": nr, "text": x["text"], "art": "V", "sek": "b" if x.get("befund", True) else "e",
+                                   "key": None}
+                x["nr_b"] = nr
+                if x.get("erg"):
+                    nr += 1
+                    self.saetze[nr] = {"nr": nr, "text": x["erg"], "art": "V", "sek": "e", "key": None}
+                    x["nr_e"] = nr
+        self.normal = normal
+
+    def diktat(self):
+        return [x["text"] for x in self.log if x["art"] == "diktat"] + [x.get("erg") or x["text"] for x in self.log if x["art"] == "einarb"]
+
+    def anweisungen(self):
+        return [x["text"] for x in self.log if x["art"] == "anweisung"]
+
+    def quelle(self):
+        """Alles, woraus der Befund bestehen darf (Diktat, Anweisungen, feste Sätze)."""
+        return " ".join([x["text"] + " " + (x.get("erg") or "") for x in self.log if x["art"] != "senf"]
+                        + [s["text"] for s in self.saetze.values()])
+
+
+def _n(s):
+    return bs._n(s)
+
+
+def prompt(lage):
+    z = [kopf().rstrip("\n"), "<abschnitt>"]
+    for a in lage.abschnitte:
+        z.append(f"[{a['key']}] {a['titel'] or '(ohne Titel)'}")
+        z.append("Befund:")
+        z += [f"{n} ({lage.saetze[n]['art']}) {lage.saetze[n]['text']}" for n in a["b"]] or ["(leer)"]
+        z.append("Ergebnis:")
+        z += [f"{n} ({lage.saetze[n]['art']}) {lage.saetze[n]['text']}" for n in a["e"]] or ["(leer)"]
+    z.append("</abschnitt>")
+    w = []
+    for a in lage.abschnitte:
+        w += [x for x in bs._ordi_wortlaute(a["titel"]) if x not in w]
+    if w:
+        z += ["<ordi_wortlaute>"] + w[:120] + ["</ordi_wortlaute>"]
+    if lage.fremd:
+        z.append("Weitere Untersuchungen dieses Patienten bearbeitet das Programm selbst – was dorthin gehört, lässt du weg: "
+                 + "; ".join(x["titel"] for x in _teile(lage.fremd)))
+    z.append("<diktat>")
+    for x in lage.log:
+        if x["art"] == "senf":
+            z.append(f"[Vorschlag übernommen{', ' + x['kopf'] if x.get('kopf') else ''}] {x['nr_b']} (V) {x['text']}"
+                     + (f" · Ergebnis {x['nr_e']} (V) {x['erg']}" if x.get("nr_e") else ""))
+        elif x["art"] == "einarb":
+            z.append(f"[Vorschlag einarbeiten{', ' + x['kopf'] if x.get('kopf') else ''}] {x['text']}"
+                     + (f" · Ergebnis: {x['erg']}" if x.get("erg") and x["erg"] != x["text"] else ""))
+        else:
+            z.append(("[Anweisung] " if x["art"] == "anweisung" else "") + x["text"])
+    if not lage.log:
+        z.append("(kein neues Diktat – nur ordnen und Widersprüche beseitigen)")
+    z.append("</diktat>")
+    return "\n".join(z) + "\n"
+
+
+# ───────────────────────────── Antwort ─────────────────────────────
+def lesen(text):
+    t = re.sub(r"^```[a-zA-Z]*\s*|\s*```\s*$", "", (text or "").strip())
+    i, j = t.find("{"), t.rfind("}")
+    try:
+        d = json.loads(t[i:j + 1]) if 0 <= i < j else None
+    except ValueError:
+        return None
+    if not isinstance(d, dict) or not isinstance(d.get("abschnitte"), dict):
+        return None
+    out = {"abschnitte": {}, "gehoert": [], "pruefen": []}
+    for k, a in d["abschnitte"].items():
+        if not isinstance(a, dict):
+            return None
+        x = {}
+        for teil in ("befund", "ergebnis"):
+            if teil not in a:
+                continue
+            if not isinstance(a[teil], list) or not all(isinstance(y, (int, str)) and not isinstance(y, bool) for y in a[teil]):
+                return None
+            x[teil] = [int(y) if isinstance(y, str) and re.fullmatch(r"\s*\d+\s*", y) else y for y in a[teil]]
+        out["abschnitte"][str(k).strip("[] ")] = x
+    out["gehoert"] = [[str(y) for y in x[:2]] for x in d.get("gehoert") or [] if isinstance(x, (list, tuple)) and len(x) >= 2]
+    out["pruefen"] = [" ".join(str(x).split())[:200] for x in d.get("pruefen") or [] if str(x).strip()]
+    return out
+
+
+def _punkt(s):
+    s = bs._NUM.sub("", " ".join(str(s).replace("#", "").replace("⚠", "").split())).strip()
+    if s and not s.endswith((".", "!", "?", ":")):
+        s += "."
+    return s[:1].upper() + s[1:]
+
+
+def zusammenbauen(lage, antwort):
+    """Antwort → (teile, unbekannte Nummern). Titel/Reihenfolge/Gliederung kommen immer vom Code."""
+    teile, unbekannt = [], []
+    for a in lage.abschnitte:
+        x = antwort["abschnitte"].get(a["key"]) or {}
+        t = {"titel": a["titel"]}
+        for teil, alt in (("befund", a["b"]), ("ergebnis", a["e"])):
+            out, da, umbruch = [], set(), False
+            for y in x.get(teil, alt):
+                neue_zeile = umbruch
+                umbruch = False
+                if isinstance(y, int):
+                    if y not in lage.saetze:
+                        unbekannt.append(y)
+                        continue
+                    sa = lage.saetze[y]
+                    neue_zeile = neue_zeile or bool(sa.get("nl"))
+                    umbruch = sa["text"].endswith(":") and bool((lage.saetze.get(y + 1) or {}).get("nl"))
+                    y = sa["text"]
+                y = _punkt(y)
+                if y and _n(y) not in da:           # wörtlich doppelt nie
+                    da.add(_n(y))
+                    if teil == "befund" and neue_zeile and out:
+                        t.setdefault("nl", set()).add(len(out))
+                    out.append(y)
+            t[teil] = out
+        t["ergebnis"] = sorted(t["ergebnis"], key=lambda s: 0 if _VERGLEICH.match(s) else 1)   # Vergleichssatz zuerst
+        teile.append(t)
+    return teile, unbekannt
+
+
+_VERGLEICH = re.compile(r"^(?:im\s+vergleich|unverändert\w*\s+(?:zu|zur|gegenüber|im)|gegenüber\s+der\s+vor|verglichen\s+mit)", re.I)
+
+
+# ───────────────────────────── Harte Prüfung (ohne KI), Struktur a–g ─────────────────────────────
+_DX = re.compile(
+    r"(?:\b(?:os|pes|hallux|tendinosis|spondylosis|spondylolisthesis|steatosis|osteochondrosis|bursitis|chondrokalzinose|"
+    r"coxa|genua?|status post)\s+[a-zäöü]{4,})|"
+    r"\b[\wäöüß-]*(?:arthrose|chondrose|spondylose|listhese|skoliose|lordose|kyphose|porose|penie|ostose|omatose|"
+    r"tendinose|nekrose|stenose|thrombose|fibrose|zirrhose|steatose|ptose|"
+    r"itis|pathie|fraktur|infraktion|zyste|zysten|konkrement|konkremente|lithiasis|hernie|erguss|pneumothorax|emphysem|"
+    r"sporn|infiltrat|infiltrate|atelektase|hochstand|tiefstand|luxation|ruptur|fibroadenom|adenom|hämangiom|lipom|fibrom|"
+    r"myom|karzinom|metastase|metastasen|verkalkung|verkalkungen|kalzifikation|kalzifikationen|kalkdepot|plaque|plaques|"
+    r"variante|anomalie|lockerung|pseudarthrose|gelenkkörper|kardiomegalie|struma|varikose|"
+    r"insuffizienz|schiefstand|fehlhaltung|fehlstellung|streckhaltung|osteolyse|enostose|exostose|varus|valgus|impingement)"
+    r"(?:n|en|s)?(?:zeichen)?\b", re.I)
+_NEG = re.compile(r"\b(?:kein\w*|ohne|nicht|nie|ausschluss|unauffällig\w*)\b", re.I)
+_ORT = (   # Diagnose/Höhe → Titel der richtigen Untersuchung
+    (r"\bcoxarthr|\bacetabul|trochanter|labrum|femurkopf|\bhüft", r"hüft|becken|coxa"),
+    (r"gonarthr|femoropatell|retropatell|patella|quadrizeps|menisk|suprapatell|baker", r"knie|unterschenkel|oberschenkel|patella|bein"),
+    (r"omarthr|humeruskopf|akromio|acromio|rotatoren|supraspinat|subakrom", r"schulter|oberarm|clavicula|klavikula"),
+    (r"rhizarthr|radiokarp|\bmcp\b|heberden|bouchard|skaph|scaph", r"hand|finger|daumen|unterarm"),
+    (r"hallux|fersensporn|kalkaneus|calcaneus|großzeh|\bmtp\b", r"fuß|fuss|zehe|ferse|calcaneus|sprunggelenk|vorfuß|bein"),
+    (r"\bL[1-5]\s*/|\bLWK|lumbal", r"lws|lend|wirbelsäule"),
+    (r"\bC[2-7]\s*/|\bHWK|unkovertebr|uncovertebr|zervikal", r"hws|halsw|wirbelsäule"),
+    (r"\bTh?\d+\s*/|\bBWK", r"bws|brustw|wirbelsäule|thorax"),
+    (r"pneumothorax|emphysem|lungen|pleura|kardiomeg|\brippen", r"thorax|rippen|lunge|sternum"),
+    (r"steatos|gallenbl|chole[cz]yst|\bniere|nephro|\bmilz|pankrea|\bleber", r"abdom|oberbauch|bauch|leber|niere|harn|\bnbh"),
+)
+_WS = {"hws": r"\bHWS\b|Halswirbelsäule", "bws": r"\bBWS\b|Brustwirbelsäule", "lws": r"\bLWS\b|Lendenwirbelsäule"}
+_ANSAGE = re.compile(r"beckenübersicht|funktionsaufnahme|hemithorax|\bsono\b|sonogra(?:ph|f)i(?:e|sch)|\bröntgen\b|ultraschall|"
+                     r"\bin\s+(?:2|zwei|3|drei)\s+ebenen|doppelpunkt|\bab\s?domen\s*[:,]|^\s*(?:hüfte|knie|schulter|thorax|becken|hand|fuß)"
+                     r"\s*(?:rechts|links|beidseits)?\s*[:,]|(?:streiche|korrigiere|ersetze|vorschlag|senf)\b", re.I)
+_SEGMENT = re.compile(r"\b(?:HWK|BWK|LWK|C|Th|T|L|S)\s?(\d{1,2})\b")
+_ZAHL = re.compile(r"\d+(?:[.,]\d+)?")
+_HART = {"titel", "ansage", "wurst", "fehlt", "ort", "doppelt", "erfunden", "widerspruch", "fest", "leer", "form", "seite", "beschreibung"}
+
+
+def _stamm(w):
+    if " " in (w or "").strip():
+        return " ".join(_stamm(x) for x in w.split())
+    w = re.sub(r"[^a-zäöüß ]", "", re.sub(r"\b(?:SIG|SI)-?(?=gelenk|arthrose)", "sakroiliakal", w or "", flags=re.I).lower())
+    w = w.replace("iliosakral", "sakroiliakal")
+    if w in ("os", "pes", "isg"):
+        return w
+    w = re.sub(r"(?:zeichen)$", "", w)
+    for a, b in (("k", "c"), ("z", "c"), ("ph", "f"), ("ä", "a"), ("ö", "o"), ("ü", "u"), ("ß", "ss")):
+        w = w.replace(a, b)
+    w = re.sub(r"osis\b", "ose", w)
+    return re.sub(r"(?:en|e|n|s|es)$", "", w)
+
+
+def diagnosen(text):
+    """Diagnosenamen eines Textes, verneinte nicht → [(Stamm, Wortlaut)]."""
+    out = []
+    for teil in re.split(r"[,;.:]|\bund\b(?!\s+Diskopathie)|\bsowie\b", text or ""):
+        for m in _DX.finditer(teil):
+            if not _NEG.search(teil[:m.start()]):
+                out.append((_stamm(m.group(0)), m.group(0)))
+    return out
+
+
+_GLEICH = (("calcificati", "tendinose calcare"), ("verkalkung", "tendinose calcare"), ("verkalkung", "calcificati"),
+           ("calcdepot", "tendinose calcare"), ("concrement", "lithias"), ("steatose hepatis", "steatose"),
+           ("pathi", "chondrose"), ("spondylose", "spondylarthrose"), ("fibroostose", "enthesiopath"))
+
+
+def _dx_da(stamm, text):
+    ts = _stamm_text(text)
+    if all(w in ts.split() for w in stamm.split()):
+        return True
+    if stamm in ts:
+        return True
+    kern = stamm.split(" ")[0] if " " in stamm else stamm
+    for a, b in _GLEICH:
+        if (stamm.startswith(a) or a in stamm) and b in ts or (b in stamm and a in ts):
+            return True
+    return any(difflib.SequenceMatcher(None, kern, w).ratio() > 0.84 for w in ts.split() if abs(len(w) - len(kern)) < 5)
+
+
+def _stamm_text(t):
+    return " ".join(_stamm(w) for w in re.findall(r"[\wäöüß-]+", t or ""))
+
+
+_WS_ERLAUBT = re.compile(r"\b(?:der|unteren|oberen|mittleren|gesamten|übrigen|distalen|proximalen|und)\s+$", re.I)   # „… der LWS“ ist Ortsangabe
+
+
+def _kein_widerspruch(satz, dx, intern):
+    """Zwei Fehlalarme des Wächters: Leber „Form und Größe“ neben einer Steatose; Normalsatz einer ANDEREN Region der
+    Gesamten Wirbelsäule (Zeile „BWS:“) neben einer Diagnose, die ihre Region nennt."""
+    if re.search(r"steatos", dx, re.I) and re.search(r"leber", satz, re.I) and not re.search(r"echogen|struktur|parenchym", satz, re.I):
+        return True
+    if re.search(r"luxation", dx, re.I) and re.search(r"\bAC-|akromioklav|acromioclav", satz, re.I) and not re.search(r"\bAC-|akromiokl|acromiocl|schultereck", dx, re.I):
+        return True                              # AC-Gelenk ≠ Schultergelenk
+    nennt = {k for k, rx in _WS.items() if re.search(rx, dx, re.I)}
+    if not nennt:
+        return False
+    akt = {k for k, rx in _WS.items() if re.search(rx, satz, re.I)}
+    if not akt:
+        for z in intern.split("\n"):
+            m = re.match(r"\s*(HWS|BWS|LWS):\s*(.*)$", z)
+            if m:
+                akt = {m.group(1).lower()}
+            elif z.startswith("## "):
+                akt = set()
+            if satz in z:
+                break
+    return bool(akt) and not akt & nennt
+
+
+_BESCHRIEBEN = (   # Diagnose im Ergebnis → davon muss im Befund etwas stehen („Wir sagen diagnose und du beschreibst“)
+    (r"steatos", r"leber|echogen"), (r"chole[cz]yst|gallenblasenk", r"gallenbl|konkrement"),
+    (r"nierenzyst", r"zyst"), (r"pneumothorax", r"pneumothorax|pleura|lunge|luft"), (r"emphysem", r"emphysem|zwerchfell|transparen"),
+    (r"kardiomeg", r"herz|kardiomeg"), (r"osteochondros|dis[kc]opath|chondrose", r"interverteb|bandscheib|zwischenwirbel|chondros|dis[kc]o|abschlussplat|höhenminder"),
+    (r"(?:cox|gon|om|rhiz|femoropatellar|radiokarpal|gelenks?)-?arthros", r"spalt|osteophyt|arthro|randzu|skleros|degenerat"),
+    (r"fraktur", r"fraktur|frakt|bruch|dislo|konturunterbr|infrakt"), (r"fibroostos", r"fibroost|enthes|ausziehung|ossifik|sporn|verkalk"),
+    (r"listhes", r"listhes|versatz|verschieb|verlager|gleit"), (r"skolio", r"skolio|konvex|krümm|achs"),
+)
+
+
+def _bezug(a, b):
+    """Reden zwei Sätze von derselben Sache? (gemeinsamer Wortstamm ≥ 6 Zeichen bzw. beide Arthrose/Gelenkspalt)"""
+    wa = {w[:7] for w in _stamm_text(a).split() if len(w) >= 6 and w[:7] not in _ALLERWELT}
+    wb = {w[:7] for w in _stamm_text(b).split() if len(w) >= 6 and w[:7] not in _ALLERWELT}
+    if wa & wb:
+        return True
+    ar = re.compile(r"arthros|gelenks?spalt|osteophyt|gelenkfläche|gelenksfläche", re.I)
+    return bool(ar.search(a) and ar.search(b))
+
+
+_ALLERWELT = {"normale", "normal", "unauffa", "unauff", "regelre", "regelr", "beidsei", "geringg", "gering", "massigg", "massig",
+              "darstel", "ansonst", "mittelg", "hochgra", "befund", "nachwei"}
+
+
+def _anhaengen(liste, art, text):
+    if (art, text) not in liste:
+        liste.append((art, text))
+
+
+def _seg_n(s):
+    """Vergleichsform: „L1 versus L2“ = „L1/L2“ = „L1/2“ (die festen Schreibweisen ändern auch einen Vorschlag 1:1)."""
+    s = re.sub(r"\s+versus\s+", "/", s or "", flags=re.I)
+    s = re.sub(r"\b(HWK|BWK|LWK|C|Th|T|L)\s?(\d+)\s*/\s*(?=\d)", r"\1\2/\1", s)
+    return _n(re.sub(r"\s*\((?:Arthrose|K&L)[^)]*\)", "", s)).rstrip(".")
+
+
+def _fast_gleich(a, b):
+    a, b = _seg_n(a), _seg_n(b)
+    return a == b or a in b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8
+
+
+def _vorschlag_da(text, saetze):
+    """Übernommener Vorschlag Satz für Satz im Befund (bis auf feste Schreibweisen)."""
+    return all(any(_fast_gleich(x, y) for y in saetze) for x in (text[a:e].strip() for a, e in br.saetze_mit_lage(text)) if x)
+
+
+_MASS = re.compile(r"((?:\d+(?:[.,]\d+)?\s*(?:[x×*]|mal|bis|und|zu|-|–)\s*)*\d+(?:[.,]\d+)?)\s*(mm|cm|millimeter\w*|zentimeter\w*)\b", re.I)
+
+
+def _masse(text):
+    """Alle Maße in mm."""
+    out = set()
+    for m in _MASS.finditer(text or ""):
+        k = 10 if m.group(2).lower().startswith(("c", "z")) else 1
+        out |= {round(float(x.replace(",", ".")) * k, 2) for x in _ZAHL.findall(m.group(1))}
+    return out
+
+
+_BEIDE_SEITEN = re.compile(r"becken|wirbel|thorax|\b[hbl]ws\b|abdom|schädel|rippen|kreuz|isg|bein|hals|\bnbh\b|niere|lymph", re.I)
+
+
+def pruefen(intern, lage, gehoert=()):
+    """Fertiger Stand (intern) gegen Diktat und Ausgangslage → [(Art, Klartext)]. Gilt für den neuen UND den
+    regelbasierten Weg gleich (Messung alt/neu). Klartext ist zugleich der Reparatur-Auftrag."""
+    teile, f = _teile(intern), []
+    soll = [a["titel"] for a in lage.abschnitte]
+    if [t["titel"] for t in teile] != soll:                                                   # a) Titel/Abschnitte
+        _anhaengen(f, "titel", "Untersuchungen oder Titel weichen vom Gerüst ab")
+    fest = {_n(s["text"]) for s in lage.saetze.values()}
+    quelle = lage.quelle() + " " + " ".join(b for _a, b in gehoert if _aehnlich_genug(_a, b))
+    q_l = quelle.lower()
+    diktat, anw = lage.diktat(), " ".join(lage.anweisungen())
+    zahlen = set(_ZAHL.findall(quelle.replace(",", "."))) | {"0"}
+    zahlen |= {_z(float(x) * 10) for x in zahlen if _kommazahl(x)} | {_z(float(x) / 10) for x in zahlen if _kommazahl(x)}
+    masse = _masse(quelle)
+    v_saetze = [x for s in lage.saetze.values() if s["art"] == "V" for x in (s["text"][a:e].strip() for a, e in br.saetze_mit_lage(s["text"])) if x]
+    alle_saetze = [s for t in teile for s in t["befund"] + t["ergebnis"]]
+    stufen = bs._stufen(quelle)
+    seg = set(_SEGMENT.findall(quelle))
+    alle_erg = " ".join(p for t in teile for p in t["ergebnis"]) + " " + lage.fremd
+    for t in teile:
+        tl = t["titel"].lower()
+        if not t["befund"] and t["titel"]:
+            _anhaengen(f, "leer", f"„{t['titel']}“: Befund ist leer")
+        if not t["ergebnis"] and t["titel"]:
+            _anhaengen(f, "leer", f"„{t['titel']}“: Ergebnis fehlt")
+        ws_titel = [k for k, rx in _WS.items() if re.search(rx, t["titel"], re.I)]
+        seite_ok = bs._seiten(quelle) | bs._seiten(t["titel"])
+        if {"rechts", "links"} <= seite_ok:
+            seite_ok.add("beidseits")
+        if "beidseits" in seite_ok:
+            seite_ok |= {"rechts", "links"}
+        bib = bs._bib_passend(t["titel"], q_l)
+        for teil in ("befund", "ergebnis"):
+            for s in t[teil]:
+                if _n(s) in fest or any(_fast_gleich(s, v) for v in v_saetze):
+                    continue
+                kl = re.sub(r"\s*\((?:Arthrose|K&L)[^)]*\)", "", s)
+                m = _ANSAGE.search(kl)                                                          # b) Ansage geschrieben
+                if m:
+                    _anhaengen(f, "ansage", f"„{t['titel']}“: Ansage „{m.group(0).strip()}“ steht im Text: „{s}“")
+                for k, rx in _WS.items():
+                    m = re.search(rx, kl, re.I)
+                    if m and (teil == "ergebnis" or m.start() == 0) and ws_titel == [k] and not _WS_ERLAUBT.search(kl[:m.start()]):
+                        _anhaengen(f, "ansage", f"„{t['titel']}“: Ansage „{m.group(0)}“ steht im Text: „{s}“")
+                if re.match(r"^\s*mit\b", kl, re.I):
+                    _anhaengen(f, "form", f"„{t['titel']}“: Satz beginnt mit „mit“: „{s}“")
+                fremd = {x for x in _ZAHL.findall(kl.replace(",", ".")) if x not in zahlen}      # nichts erfunden
+                if fremd:
+                    _anhaengen(f, "erfunden", f"„{t['titel']}“: Zahl {', '.join(sorted(fremd))} ist nicht diktiert: „{s}“")
+                ma = {x for x in _masse(kl) - masse if _z(x) in zahlen or _z(x / 10) in zahlen}
+                if ma and not fremd:
+                    _anhaengen(f, "erfunden", f"„{t['titel']}“: Maß ist anders diktiert (mm/cm): „{s}“")
+                ts = bs._seiten(t["titel"])
+                if len(ts) == 1 and not _BEIDE_SEITEN.search(t["titel"]) and bs._seiten(kl) in ({"rechts"}, {"links"}) \
+                        and ts in ({"rechts"}, {"links"}) and bs._seiten(kl) != ts and not re.search(r"vergleich|gegenseite", kl, re.I):
+                    _anhaengen(f, "seite", f"„{t['titel']}“: die Seite im Satz widerspricht der Untersuchung: „{s}“")
+                sg = {x for x in _SEGMENT.findall(kl) if x not in seg and x not in zahlen}
+                if sg:
+                    _anhaengen(f, "erfunden", f"„{t['titel']}“: Höhe ist nicht diktiert: „{s}“")
+                st = bs._stufen(kl) - stufen
+                if st:
+                    _anhaengen(f, "erfunden", f"„{t['titel']}“: Grad ist nicht so diktiert: „{s}“")
+                sw = bs._seiten(kl) - seite_ok
+                if sw:
+                    _anhaengen(f, "erfunden", f"„{t['titel']}“: Seite {', '.join(sorted(sw))} ist nicht diktiert: „{s}“")
+                sl = kl.lower()
+                for muster, ausl in bs._NEUER_BEFUND:
+                    if re.search(muster, sl) and not re.search(muster, q_l + " " + bib) and not re.search(ausl, q_l):
+                        _anhaengen(f, "erfunden", f"„{t['titel']}“: nicht diktierter Befund: „{s}“")
+                        break
+                if teil == "befund":                                                            # d) Beschreibung statt Name
+                    for mw in bs._DIAGNOSE_NAME.finditer(sl):
+                        w = mw.group(0)
+                        if not _NEG.search(re.split(r"[,;.]", sl[:mw.start()])[-1]) and w not in bs._bib_namen() and w not in bib:
+                            _anhaengen(f, "name", f"„{t['titel']}“: im Befund steht der Diagnosename statt der Beschreibung: „{s}“")
+                else:
+                    if len(_diagnosen_getrennt(kl)) > 1:                                         # c/f) Wurst
+                        _anhaengen(f, "wurst", f"„{t['titel']}“: mehrere Diagnosen in einem Ergebnispunkt: „{s}“")
+        b_neu = " ".join(s for s in t["befund"] if _n(s) not in lage.normal).lower()
+        for s in t["ergebnis"]:                                                                 # d) Beschreibung da
+            for muster, da in _BESCHRIEBEN:
+                if _n(s) not in fest and re.search(muster, s, re.I) and not _NEG.search(s.split(",")[0]) and not re.search(da, b_neu):
+                    _anhaengen(f, "beschreibung", f"„{t['titel']}“: im Befund fehlt die Beschreibung zu „{s}“")
+                    break
+        gesehen = {}
+        for s in t["ergebnis"]:                                                                 # d) keine doppelt
+            for d, w in diagnosen(s):
+                k = (d, frozenset(bs._seiten(s)), frozenset(_SEGMENT.findall(s)), _ort_wort(s, w))
+                if k in gesehen and gesehen[k] != s:
+                    _anhaengen(f, "doppelt", f"„{t['titel']}“: „{w}“ steht zweimal im Ergebnis")
+                gesehen[k] = s
+            for muster, ziel in _ORT:                                                           # b) falsche Untersuchung
+                if re.search(muster, s, re.I) and tl and not re.search(ziel, tl) \
+                        and any(re.search(ziel, x["titel"].lower()) for x in teile) and _n(s) not in fest:
+                    _anhaengen(f, "ort", f"„{t['titel']}“: gehört zur Untersuchung "
+                               f"„{next(x['titel'] for x in teile if re.search(ziel, x['titel'].lower()))}“: „{s}“")
+                    break
+    for d, w in diagnosen(" . ".join(diktat)):                                                  # d) keine geht verloren
+        if anw and _dx_da(d, anw):
+            continue
+        ersatz = [b for a, b in gehoert if w.lower() in a.lower() or a.lower() in w.lower()]
+        if not _dx_da(d, alle_erg) and not any(_dx_da(_stamm(x), alle_erg) for x in ersatz):
+            _anhaengen(f, "fehlt", f"diktierte Diagnose „{w}“ steht in keinem Ergebnis")
+    neu_n = _n(" ".join(s for t in teile for s in t["befund"] + t["ergebnis"]))
+    dikt_alles = " ".join(diktat) + " " + anw                                                   # Festes bleibt
+    for s in lage.saetze.values():
+        if s["art"] == "V" and _vorschlag_da(s["text"], alle_saetze):
+            continue
+        if s["art"] in ("I", "V", "H") and _n(s["text"]).rstrip(".") not in neu_n \
+                and not _bezug(s["text"], dikt_alles) \
+                and not (s["art"] == "V" and any(x["art"] == "senf" and s["nr"] in (x.get("nr_b"), x.get("nr_e"))
+                                                 and _bezug(x["text"] + " " + (x.get("erg") or ""), dikt_alles) for x in lage.log)):
+            name = {"I": "IB-Lab-Satz", "V": "übernommener Vorschlag", "H": "von Hand korrigierter Satz"}[s["art"]]
+            _anhaengen(f, "fest", f"{name} fehlt oder ist verändert: „{s['text']}“")
+    if hasattr(ng, "normalsatz_widersprueche"):                                                 # e) Normalsatz widerspricht
+        try:
+            for h in ng.normalsatz_widersprueche(intern) or []:
+                if not isinstance(h, str) and _kein_widerspruch(*h[:2], intern):
+                    continue
+                _anhaengen(f, "widerspruch", str(h if isinstance(h, str) else " ".join(map(str, h))).lstrip("⚠ "))
+        except Exception:        # noqa: BLE001 – Prüfhilfe, nie ein Befund verloren
+            pass
+    if br.einheiten_gemischt(" ".join(s for t in teile for s in t["befund"] + t["ergebnis"])):  # g) eine Einheit
+        _anhaengen(f, "einheit", "mm und cm gemischt")
+    return f
+
+
+def _kommazahl(x):
+    try:
+        return 0 < float(x) < 1000
+    except ValueError:
+        return False
+
+
+def _z(x):
+    return f"{x:.2f}".rstrip("0").rstrip(".")
+
+
+def _aehnlich_genug(a, b):
+    """Hörfehler-Berichtigung nur bei ähnlichem Klang (nie eine andere Diagnose), Zahlen/Seiten nie."""
+    if set(_ZAHL.findall(a)) != set(_ZAHL.findall(b)) or bs._seiten(a) != bs._seiten(b):
+        return False
+    return difflib.SequenceMatcher(None, _stamm(a), _stamm(b)).ratio() >= 0.5
+
+
+def _nur_schreibweise(a, b):
+    """Beugung, Zusammenschreibung, ein Buchstabe: keine Meldung an die Schreibkraft."""
+    x, y = _stamm(a).replace(" ", ""), _stamm(b).replace(" ", "")
+    return x == y or (_ZAHL.findall(a) == _ZAHL.findall(b) and bs._seiten(a) == bs._seiten(b)
+                      and difflib.SequenceMatcher(None, x, y).ratio() >= 0.85)
+
+
+def _ort_wort(s, w):
+    i = s.find(w)
+    rest = [x for x in re.findall(r"[\wäöüß-]{5,}|\b[A-Z]{3}\b", s[:i] + " " + s[i + len(w):])
+            if _stamm(x)[:6] not in {y[:6] for y in _ALLERWELT} and not bs._SEITE_RE.fullmatch(x) and not re.search(r"grad", x)]
+    return frozenset(_stamm(x) for x in rest)
+
+
+_VERBUND = re.compile(r"\bmit\b|\bbei\b|\bnach\b|\binfolge\b|\bim\s+sinne\b|\bohne\b|\bDD\b|/|\ban\b", re.I)
+
+
+def _diagnosen_getrennt(s):
+    """Eigenständige Diagnosen eines Ergebnispunkts: durch Komma/„und“/„sowie“ gereiht; Verbundenes (mit, bei, Fraktur …)
+    zählt als eine. „Osteochondrose und Diskopathie“ = eine."""
+    if re.search(r"fraktur|prothese|\bTEP\b|chondrose(?:zeichen)?\s+und\s+dis[ck]opath|pseudarthrose|listhes.*listhes", s, re.I):
+        return s.split("\0")
+    stuecke = [x for x in re.split(r",|;|\bund\b|\bsowie\b|\.\s", s) if x.strip()]
+    out = []
+    for x in stuecke:
+        if diagnosen(x) and not re.match(r"\s*(?:mit|bei|ohne|nach)\b", x, re.I):
+            out.append(diagnosen(x)[0][0])
+    return sorted(set(out)) if len(set(out)) > 1 else out[:1]
+
+
+# ───────────────────────────── Schritt (prompts/antworten wie beschreibung.schritt) ─────────────────────────────
+HINWEIS_LAEUFT = "Befund wird aus dem ganzen Diktat geordnet …"
+HINWEIS_OHNE = "KI nicht erreichbar – Befund nach dem bisherigen Weg, Schreibraum bitte ganz prüfen"
+HINWEIS_REST = "Bitte prüfen: {was}"
+
+
+class Ergebnis:
+    def __init__(self):
+        self.intern = None        # neuer Stand (None = regelbasierter Weg bleibt)
+        self.prompts = []
+        self.pruefen = []         # Prüfzeilen für den Schreibraum (nie im Befundtext)
+        self.fehler = []          # [(Art, Text)] des gewählten Stands
+        self.neu = []             # neue Sätze (farbig)
+        self.weg = ""             # neu | repariert | alt | wartet | ohne_ki
+
+
+def schritt(lage, antworten, nachlauf, alt_intern):
+    """lage + antworten → Ergebnis. nachlauf(intern, neue Sätze) = feste Regeln nach der KI (K&L-Klammer, Schreibweisen,
+    Normalsatz-Abgleich) – dieselben wie im regelbasierten Weg."""
+    res = Ergebnis()
+    p = prompt(lage)
+    m = modell()
+
+    def holen(text):
+        k = bs.schluessel(text)
+        if k not in antworten:
+            res.prompts.append(dict(m, id=k, prompt=text, ganz=True))
+            return None
+        return antworten[k]
+
+    def bauen(roh):
+        a = lesen(roh)
+        if a is None:
+            return None, [("form", "Antwort war kein gültiges JSON im verlangten Format")], [], []
+        teile, unb = zusammenbauen(lage, a)
+        neue = [y for x in a["abschnitte"].values() for teil in x.values() for y in teil if isinstance(y, str)]
+        intern = nachlauf(text_aus(teile), [_punkt(y) for y in neue])
+        f = pruefen(intern, lage, a["gehoert"])
+        if unb:
+            f.append(("form", f"unbekannte Satznummern {unb}"))
+        h = [f"Hörfehler berichtigt: „{x}“ → „{y}“" for x, y in a["gehoert"] if not _nur_schreibweise(x, y)]
+        return intern, f, a["pruefen"][:2] + h[:3], a
+
+    r1 = holen(p)
+    if r1 is None:
+        res.weg = "wartet"
+        return res
+    if isinstance(r1, dict):
+        res.weg, res.pruefen = "ohne_ki", [HINWEIS_OHNE]
+        return res
+    intern, f, h, _a = bauen(str(r1))
+    weg = "neu"
+    if f:
+        p2 = p + _REPARATUR.format(antwort=str(r1).strip(), fehler="\n".join("- " + x for _k, x in f))
+        r2 = holen(p2)
+        if r2 is None:
+            res.weg = "wartet"
+            return res
+        if not isinstance(r2, dict):
+            i2, f2, h2, _a2 = bauen(str(r2))
+            if i2 is not None and (intern is None or gewicht(f2) <= gewicht(f)):
+                intern, f, h, weg = i2, f2, h2, "repariert"
+    if f:
+        fa = pruefen(alt_intern, lage)
+        if intern is None or gewicht(fa) < gewicht(f):
+            res.weg, res.fehler = "alt", fa
+            res.pruefen = [HINWEIS_REST.format(was=x) for _k, x in fa]
+            return res
+    res.intern, res.weg, res.fehler = intern, weg, f
+    res.pruefen = [HINWEIS_REST.format(was=x) for _k, x in f] + [HINWEIS_REST.format(was=x) for x in h]
+    da = {_n(s["text"]) for s in lage.saetze.values() if s["art"] in ("N", "I", "H")}
+    res.neu = [s for t in _teile(intern) for s in t["befund"] + t["ergebnis"] if _n(s) not in da]
+    return res
+
+
+def gewicht(f):
+    return sum(3 if k in _HART else 1 for k, _x in f)

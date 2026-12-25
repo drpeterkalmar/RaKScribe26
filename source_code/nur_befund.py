@@ -46,6 +46,10 @@ try:                                   # Diagnose → Beschreibung (kaiscribe-di
     import beschreibung as bs
 except ImportError:                    # pragma: no cover
     bs = None
+try:                                   # ganzes Diktat → Befund (kaiscribe-ganzes-diktat-n1)
+    import ganzes_diktat as gd
+except ImportError:                    # pragma: no cover
+    gd = None
 
 # Regel 3q im Nur-Befund-Weg (Georg 18.12.2026, Rückfrage C3): „Bild wie bei …“ und „vereinbar mit …“ WIE DIKTIERT – kein
 # Austausch in beide Richtungen (der Nur-Befund-Weg übernimmt den diktierten Satz wörtlich, georg-diktat-woertlich).
@@ -214,6 +218,7 @@ _LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "statu
 # Aufzählung (nur_befund_regeln.json ergebnis_aufzaehlung.kuerzel, rg + kp seit Peter 19.12. „Kompaktmodus mitverbessern“).
 # Gilt im Befund UND im Ergebnis (RH78: die Fibroostosen stehen dadurch auch im Befund – Nachtrag 13.3).
 _LAUF_KUERZEL = contextvars.ContextVar("nb_lauf_kuerzel", default=None)
+_LAUF_HAND = contextvars.ContextVar("nb_lauf_hand", default=False)     # Grundlage = von Hand geänderter Stand (ganzes_diktat)
 _LAUF_BILD = contextvars.ContextVar("nb_lauf_bild", default=None)   # Senf-Ablage (Seitenmarker) dieses Laufs
 
 
@@ -540,7 +545,7 @@ def befehl(satz) -> Optional[Befehl]:
     for art in ("notiz", "titel", "nur_text", "pruef_weg", "punkt_streichen", "punkt_weg", "senf_ohne_teil", "senf_ohne_teil2",
                 "senf_ausser", "senf_ausser2", "punkt_korrigieren", "punkt_korrigieren_bei", "punkt_korrigieren_kurz",
                 "streiche_ersetze", "streiche_letzten", "streiche_wort", "streiche_text", "rueckgaengig", "seite_wechseln", "seite",
-                "zur_korrektur", "direkt_vidieren", "fertig", "senf_nr", "senf_alle", "senf_falsch", "satz_falsch",
+                "zur_korrektur", "direkt_vidieren", "neu_ordnen", "fertig", "senf_nr", "senf_alle", "senf_falsch", "satz_falsch",
                 "unveraendert", "funktion",
                 "korrigiere", "ersetze", "statt"):
         if art not in m_:
@@ -1871,6 +1876,7 @@ class Stand:
     beschrieben: List[str] = field(default_factory=list)     # … von der KI ergänzte Beschreibungssätze (farbig wie gekoppelt)
     beschreibungen: List[dict] = field(default_factory=list)  # … {titel, diktat, alt, neu} → Tagesliste (Wortlaut → Tabelle)
     hinweise_beschreibung: List[str] = field(default_factory=list)
+    ganzes_diktat: dict = field(default_factory=dict)        # {weg, pruefen, fehler} (ganzes_diktat.py) → Prüfzeilen Schreibraum
     leistung_pruefen: List[str] = field(default_factory=list)  # Stufe „bild“: nur die CAS-Leistung widerspricht → Schreibraum
 
     def als_dict(self):
@@ -1938,11 +1944,13 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     elif leistungen:   # n12 (RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage
         intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
     marke = _LAUF_BILD.set(bild if isinstance(bild, dict) else senf)
+    marke_h = _LAUF_HAND.set(bool((basis or "").strip()))
     try:
         st = rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
                      vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
     finally:
         _LAUF_BILD.reset(marke)
+        _LAUF_HAND.reset(marke_h)
     if vt and vt not in st.hinweise:
         st.hinweise.append(vt)
     # Nachtrag 9/10: Diktat ohne Vorlage → Hinweis je Leistung ohne Vorlage; Sammelposten wie „24/30“ bleiben still
@@ -2095,6 +2103,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                 return "D", k
         return "zeile", zeile
 
+    # kaiscribe-ganzes-diktat-n1 (Georg 25.12.2026): Protokoll dessen, was der Arzt der Reihe nach gesagt hat – daraus liest
+    # die KI das GANZE Diktat (ganzes_diktat.py); der regelbasierte Weg hier bleibt Live-Anzeige und Rückfall
+    prot = gd.Protokoll(D, rueck, punkte) if gd is not None and antworten is not None and gd.an(kuerzel) else None
+
     def d_merken():
         alt_d = list(D)
         rueck.append(lambda a=alt_d: D.__setitem__(slice(None), a))
@@ -2119,14 +2131,18 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     befund_teil.append(s)
             neu = " ".join(befund_teil).strip()
             if alt.strip() and neu:
+                if prot is not None:
+                    prot.markierung(alt, neu)
                 if not ersetzen(alt, neu.rstrip(".") if not alt.rstrip().endswith(".") else neu, (ei, 0),
                                 ev.get("nr"), "Ersetzt markierten Text"):
                     pass
+                if prot is not None:
+                    prot.abschliessen()
             # Befehle im selben Abschnitt wie ein normales Diktat
             text = " ".join(s for s in saetze(text, teilen=False) if befehl(s) is not None)
             if not text:
                 continue
-        for si, s in enumerate(saetze(text)):
+        for si, s in enumerate(saetze(text) if prot is None else prot.saetze(saetze(text), befehl, ev)):
             ordnung = (ei, si)
             b = befehl(s)
             if b is None:
@@ -2239,6 +2255,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                 st.ziel = ZIEL_SCHREIBRAUM if b.art == "zur_korrektur" else ZIEL_VIDIERLISTE
                 rueck.append(lambda a=alt_ziel: setattr(st, "ziel", a))
                 st.meldungen.append(f"✓ Dieser Befund {ZIEL_NAME[st.ziel]}")
+            elif b.art == "neu_ordnen":                  # kaiscribe-ganzes-diktat-n1 (ohne Schalter: nichts zu tun)
+                rueck.append(lambda: None)
+                st.meldungen.append("✓ Befund wird neu geordnet" if prot is not None else "Neu ordnen ist hier nicht eingeschaltet")
             elif b.art == "fertig":
                 st.fertig = True
                 st.meldungen.append("✓ Fertig – EOL")
@@ -2428,7 +2447,19 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         normal_menge = ng.normal_saetze(templates, intern)
         intern_neu = bs.grundregeln_nb(intern_neu, " ".join(dikt), templates, normal_menge)
         gek = gek + bs.neue_saetze(vor_gr, intern_neu)
-    if antworten is not None and bs is not None and intern_neu.strip():
+    g_erg = None
+    if prot is not None and intern_neu.strip():
+        g_erg = _ganzes_diktat(st, prot, intern, intern_neu, ops, templates, cas, ibl_saetze, vb_ctx, kuerzel, normal_menge,
+                               dikt, antworten, [m_teile[i] for i in sorted(m_idx)] if m_idx else [])
+    if g_erg is not None and g_erg.intern:
+        intern_neu = g_erg.intern
+        gek = gek + g_erg.neu
+        st.beschrieben = list(g_erg.neu)
+        st.hinweise = [h for h in st.hinweise if not h.startswith(PRUEF)]
+        st.rot = []
+    elif g_erg is not None and g_erg.weg == "wartet":
+        pass                                   # Live-Anzeige bleibt der regelbasierte Stand, bis das Modell geantwortet hat
+    elif antworten is not None and bs is not None and intern_neu.strip():
         b = bs.schritt(intern_neu, dikt, normal_menge, antworten)
         intern_neu = b.intern
         gek = gek + b.neu
@@ -2468,6 +2499,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung) + nd_h
     st.leistung_pruefen = seitenregel.leistung_pruefen(intern_neu, kuerzel, _LAUF_BILD.get(), leistungen)
+    if g_erg is not None:                      # Prüfzeilen nur für Schreibraum/Vidierung, nie im Befundtext
+        st.ganzes_diktat = {"weg": g_erg.weg, "pruefen": list(g_erg.pruefen), "fehler": [list(x) for x in g_erg.fehler]}
+        if g_erg.intern:                       # „Satz passt zu keinem Abschnitt“ u. Ä. des alten Wegs ist damit erledigt
+            st.hinweise = [h for h in list(vb_info["pruef"]) + list(b_rot) if _pz_norm(h) not in quitt["zeilen"]]
     st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
     if ns_h and not any(h.startswith("Normalsatz „") for h in st.hinweise):     # höchstens EINE Normalsatz-Prüfzeile
         st.hinweise += ns_h
@@ -2490,6 +2525,40 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if lv is not None and lv.befehl in ("alles", "rest"):
         st.grau = []
     return st
+
+
+def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ctx, kuerzel, normal_menge, dikt, antworten,
+                   mammo=()):
+    """kaiscribe-ganzes-diktat-n1: ganzes Diktat → Befund (ganzes_diktat.schritt) auf dem regelbasierten Stand alt (Titel,
+    Reihenfolge, Rückfall). None = nicht zuständig (nichts diktiert, Mammo/DEXA/Nervensono, „Nur Text“, ohne Gerüst)."""
+    log = prot.log()
+    if (not log and not prot.neu_ordnen) or not (intern or "").strip() or any(op[0] == "nur_text" for op in ops):
+        return None
+    # Mammo/Mamma-Sono/DEXA behalten ihre eigenen Regeln: ihre Abschnitte sieht die KI nicht (fremd = nur für die Prüfung)
+    fremd = _teile_text(list(mammo)) if mammo else ""
+    if ns is not None and ns.aktiv(cas, kuerzel) or any(gd.NICHT.search(t["titel"] or "") for t in ng._abschnitte(alt)):
+        return None
+    basis = _intern_stand(intern, [], [op for op in ops if op[0] == "unveraendert"], templates, cas, ibl_saetze, vb_ctx=vb_ctx,
+                          kuerzel=kuerzel)
+    b_teile, b_idx = mammo_teile(basis)
+    if b_idx:
+        basis = _teile_text([t for i, t in enumerate(b_teile) if i not in b_idx])
+
+    def nachlauf(t, neu=()):
+        # IB-Lab-Sätze bleiben wörtlich: „skoliotische Fehlhaltung“ (HWS diktiert) macht aus der gemessenen Skoliose der BWS nichts anderes
+        fest = [s for s in ibl_saetze or () if isinstance(s, str) and "Skoliose" in s]
+        for s in fest:
+            t = t.replace(s, s.replace("Skoliose", "Sko\u200bliose"))
+        t = bs.grundregeln_nb(t, " ".join(dikt), templates, normal_menge).replace("Sko\u200bliose", "Skoliose")
+        t = marke_rest(intern, schreibweisen_nb(t))
+        t = tep_lockerung(t) if _tep_lockerung_an(kuerzel) else t
+        return ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]
+    if ng.ist_b(alt):
+        return None
+    lage = gd.Lage(basis, alt, normal_menge, ibl_saetze, log, hand=_LAUF_HAND.get(), fremd=fremd)
+    g = gd.schritt(lage, antworten, nachlauf, alt)
+    st.prompts = list(g.prompts)
+    return g
 
 
 # kaiscribe-diagnose-beschreibung-n2 (Stufe 3, Regeln 3h + 3af aus dem Prompt des klassischen Wegs – im Nur-Befund-Weg

@@ -22,6 +22,7 @@
   "seite_wechseln": "^(?:seite\\s+wechseln|seite\\s+tauschen|seitenwechsel|andere\\s+seite)$",
   "zur_korrektur": "^(?:zur|zu\\s+r|zu)\\s+korrektur(?:\\s+(?:bitte|geben|senden|schicken))?$",
   "direkt_vidieren": "^(?:direkt\\s+(?:vidieren|vidiert|fidieren|widieren|zum\\s+vidieren|in\\s+die\\s+vidierliste)|vidierliste)$",
+  "neu_ordnen": "^(?:bitte\\s+)?(?:(?:den\\s+)?(?:ganzen\\s+)?befund\\s+)?(?:bitte\\s+)?neu\\s+(?:ein)?(?:zu)?(?:ordnen|sortieren)$|^(?:bitte\\s+)?(?:ordne|sortiere)\\s+(?:den\\s+)?befund(?:\\s+neu)?$",
   "fertig": "^(?:fertig|befund\\s+fertig|ende\\s+des\\s+befundes)$",
   "ergebnis_kopf": "^(?:im\\s+)?(?:ergebnis|zusammenfassend|beurteilung)\\s*(?::|doppelpunkt|,)?\\s+(?P<rest>.+)$",
   "senf_nr": "^(?:den\\s+)?(?:senf+|semp?f|vorschlag|vorschläge|vorschlaege)(?:\\s*-?\\s*punkt)?\\s+(?:nummer\\s+|nr\\.?\\s+)?(?P<nr>(?:\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf))(?:\\s+(?:und|,)\\s+(?P<nr2>(?:\\d{1,2}|eins|ein|einen|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf)))?(?:\\s*(?:in|im|ins|zum)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext)|\\s+(?:hinein|rein))?\\s+(?:übernehmen|uebernehmen|übernommen|übernimm|nehmen|einsetzen|einfügen|einfuegen|eingefügt|reinnehmen|hineinnehmen)(?:\\s*(?:in|im|ins|zum)?\\s*(?:den\\s+|das\\s+)?(?:text|befund|befundtext)|\\s+(?:hinein|rein))?$",
@@ -102,6 +103,15 @@
    "sprache": "„Prüfzeile weg“ / „Prüfung erledigt“ / „Passt so“",
    "taste": "–",
    "ereignis": "pruef_weg"
+  },
+  {
+   "zeichen": "⟲",
+   "name": "Neu ordnen",
+   "wirkung": "ganzes Diktat noch einmal lesen und den Befund neu gliedern: jede Untersuchung eigener Abschnitt, Diagnosen beschrieben, Ergebnis nummeriert – Handkorrekturen bleiben",
+   "sprache": "„Befund neu ordnen“",
+   "taste": "–",
+   "ereignis": "neu_ordnen",
+   "schalter": "ganzes_diktat"
   },
   {
    "zeichen": "⏎",
@@ -1825,6 +1835,15 @@
   "kuerzel": [
    "rg"
   ]
+ },
+ "ganzes_diktat": {
+  "_doc": "kaiscribe-ganzes-diktat-n1 (Georg Riegler 25.12.2026 19:47 „Versetz dich in meine Lage ich diktiere und du sollst einen schönen befund rausbekommen“, 20:00 „Wichtig ist primär das die Struktur steht und immer funktioniert“): die KI liest das GANZE Diktat und füllt das Gerüst (ganzes_diktat.py); Titel/Reihenfolge/Nummerierung macht der Code, danach harte Prüfung ohne KI, ein Reparaturversuch, sonst Prüfzeile im Schreibraum. uebung/ordi = Kürzel je Ort. Ordi erst mit Georgs Ja; kp nur mit Peters Wort. Rückweg: Kürzel herausnehmen (dann regelbasierter Weg wie 3.35.84).",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": [],
+  "modell": "claude-opus-5-6",
+  "effort": "medium"
  },
  "tep_lockerung": {
   "_doc": "kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg Riegler 20.12.2026 09:55, Übung RH23: „eine geringe Aufhellungszone um eine Hüft-Totalendoprothese ist immer ein Lockerungszeichen“): diktierte Aufhellungszone/Lysesaum um TEP/Prothese/Schaft/Pfanne → Ergebnis „… im Sinne von Lockerungszeichen“, Normalsatz „Kein Nachweis von Lockerungszeichen …“/„fest sitzend“ raus. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort).",
