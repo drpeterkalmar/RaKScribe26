@@ -1,6 +1,6 @@
 # Folgeauftrag: Ansage überall / Nachdiktat / Funktionsaufnahmen einspielen und abnehmen (kaiscribe-ws-regionswort-ergebnis-n1-einspielen)
 
-Repo RaKScribe26. Code liegt auf main (Commit „rg: Regionswort als Ansage überall …“, Version ab @@V@@; ist main weiter, die neueste Version nehmen).
+Repo RaKScribe26. Code liegt auf main (Commit „rg: Regionswort als Ansage überall …“, Version ab 3.35.85; ist main weiter, die neueste Version nehmen).
 Zuerst lesen: `BERICHT-KAISCRIBE-WS-REGIONSWORT-ERGEBNIS-N1.md` (Soll im Wortlaut, Rückweg).
 
 1. **EXE und Freigabe:** GitHub „Tests“ und Windows-EXE grün, dann `python3 tools/uebung/freigabe.py pruefen` (Soll-Fälle, Browser-Probe
