@@ -1,10 +1,10 @@
 # Folgeauftrag: Vorschlag einarbeiten einspielen und abnehmen (kaiscribe-vorschlag-einarbeiten-n1, Teil 2)
 
-Repo RaKScribe26, main ab Version @@V@@ (ist main weiter, die neueste). Zuerst lesen: `BERICHT-KAISCRIBE-VORSCHLAG-EINARBEITEN-N1.md`.
+Repo RaKScribe26, main ab Version 3.35.88 (ist main weiter, die neueste). Zuerst lesen: `BERICHT-KAISCRIBE-VORSCHLAG-EINARBEITEN-N1.md`.
 Enthält auch 3.35.85 (Regionswort), 3.35.86 (ganzes Diktat, Ordi aus) und 3.35.87 (Wortlautliste): nur EIN Einspielen, EINE Abnahme-Runde, Schalter nicht ändern.
 
 1. **Freigabe:** GitHub „Tests“ und Windows-EXE grün, `python3 tools/uebung/freigabe.py pruefen` grün. 3.35.86/3.35.87 fehlte `ganzes_diktat` im
-   Windows-Bau: diese EXE NICHT einspielen, erst ab @@V@@.
+   Windows-Bau: diese EXE NICHT einspielen, erst ab 3.35.88.
 2. **Browser-Check am Mac:** Knöpfe „einarbeiten“ je Punkt, „alle einarbeiten“, S✎ in der Leiste, danach „✓ eingearbeitet“; PC- und Handygröße.
 3. **Übung:** nur ohne aktive Sitzung (Georg übt am Tag 23.12.). Abgaben und Korrekturen vorher/nachher zählen, müssen gleich bleiben.
    Dann RH1 (23.12.) mit Testkonto: „Vorschlag übernehmen“ (1:1), „Vorschlag einarbeiten“, „Rückgängig“; mit dem Bericht vergleichen. Nie in Georgs Ablage.

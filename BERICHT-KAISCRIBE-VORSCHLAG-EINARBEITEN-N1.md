@@ -1,6 +1,6 @@
 # KaiScribe: Vorschlag einarbeiten (kaiscribe-vorschlag-einarbeiten-n1, 25.12.2026)
 
-Version @@V@@, auf main. **Noch nicht live** (weder Übung noch Ordi) – Einspielen im Folgeauftrag.
+Version 3.35.88, auf main. **Noch nicht live** (weder Übung noch Ordi) – Einspielen im Folgeauftrag.
 
 ## Was gebaut ist
 - „Vorschlag einarbeiten“ / „Vorschlag 2 einarbeiten“ (auch „Senf einarbeiten“, zusammengeschrieben, „Arbeite den Vorschlag ein“, „außer 2“). Knopf je
