@@ -103,7 +103,7 @@ def aktiv(kuerzel, schalter=None):
 # ───────────────────────────── Satz-Zerlegung + Sprachbefehle ─────────────────────────────
 _BEFEHL_ANFANG = (r"notiz|notitz|korrigier|ersetz|streich|lösch|loesch|entferne|rückgängig|rueckgaengig|seite\s|"
                   r"seitenwechsel|zur\s+korrektur|direkt\s+vid|fertig|statt\s|anstatt\s|ergebnis\s*:|senf+(?:in)?\s|semp?f(?:in)?\s|"
-                  r"vorschlag\s|"
+                  r"vorschlag\s|arbeite\s+(?:bitte\s+)?(?:den|die|alle)\s+(?:vorschl|senf|semf)|"
                   r"beim\s+(?:senf|semf|vorschl|punkt)|passt\s+so|prüfzeile|pruefzeile|prüfung\s+erledigt|"
                   r"unverändert\s+zur|unveraendert\s+zur")
 _TRENN = re.compile(r"(?<=[.!?])\s+(?=(?:" + _BEFEHL_ANFANG + r"))", re.I)
@@ -120,13 +120,16 @@ _ZEILE_WORT = re.compile(r"[\s,]+(?:neue\s+zeile|neuzeile|absatz)(?=\s|$)[\s.,]*
 _SENF_ANFANG = re.compile(r"(?<![\wÄÖÜäöüß])(?:den\s+|die\s+)?(?:ganzen\s+|gesamten\s+)?(?:senf|semp?f|vorschl)", re.I)
 
 
+_SENF_ARTEN = ("senf_alle", "senf_nr", "senf_ausser", "senf_ohne_teil")
+
+
 def _senf_am_ende(s):
     """Satz → [Befundteil, Senf-Befehl], wenn der Satz mit einem ganzen Senf-Befehl endet; sonst [s]."""
     for m in _SENF_ANFANG.finditer(s):
         if m.start() == 0:
             continue
         b = befehl(s[m.start():])
-        if b and b.art in ("senf_alle", "senf_nr", "senf_ausser", "senf_ohne_teil"):
+        if b and b.art in _SENF_ARTEN:
             vor = s[:m.start()].rstrip(" ,;:-")
             if not vor:
                 break
@@ -527,6 +530,7 @@ class Befehl:
     roh: str = ""
     nummern: tuple = ()
     regionen: frozenset = frozenset()
+    einarbeiten: bool = False      # „Vorschlag … einarbeiten“ (Art wie beim Übernehmen: senf_nr/senf_alle/senf_ausser/…)
 
 
 def _zahl(w):
@@ -540,11 +544,38 @@ def _ohne_schluss(s):
     return re.sub(r"[\s.!?;,]+$", "", " ".join((s or "").split()))
 
 
+# kaiscribe-vorschlag-einarbeiten-n1 (Georg 25.12.2026 „Ich hätte gerne eine option wo du den text auch mitänderst“):
+# „Vorschlag (2) einarbeiten“ = dieselben Sprachmuster wie „… übernehmen“ (Nummern, „außer“, „ohne …“, „in den Befund“,
+# STT-Schreibweisen „Senf“/„Semf“), nur mit anderem Verb – deshalb hier EINMAL auf „übernehmen“ zurückgeführt.
+def _einarbeiten_als_uebernehmen(s):
+    """„Vorschlag 2 einarbeiten“ / „Arbeite den Vorschlag 2 ein“ → „Vorschlag 2 übernehmen“ (sonst "")."""
+    c = regeln().get("senf_einarbeiten") or {}
+    if not c.get("verb"):
+        return ""
+    m = re.match(c["vorne"], s, re.I)
+    if m:
+        kern = " ".join(m.group("was").split()) + " übernehmen"
+    else:
+        if not re.match(c["anfang"], s, re.I):
+            return ""
+        kern, n = re.subn(c["verb"], " übernehmen", s, count=1, flags=re.I)
+        if not n:
+            return ""
+    return re.sub(r"^(?:bitte\s+)?(?:alle[nr]?\s+)?(?=(?:den|die|das|ganz|gesamt|senf|semp?f|vorschl))|\balle\s+(?=übernehmen)", "",
+                  kern, flags=re.I)
+
+
 def befehl(satz) -> Optional[Befehl]:
     """Ein Satz → Befehl oder None (dann ist es ein Befundsatz). Nur der GANZE Satz ist ein Befehl."""
     s = _ohne_schluss(satz)
     if not s:
         return None
+    ein = _einarbeiten_als_uebernehmen(s)
+    if ein:
+        b = befehl(ein)
+        if b is not None and b.art in _SENF_ARTEN:
+            b.einarbeiten = True
+            return b
     m_ = regeln()["befehle"]
     for art in ("notiz", "titel", "nur_text", "pruef_weg", "punkt_streichen", "punkt_weg", "senf_ohne_teil", "senf_ohne_teil2",
                 "senf_ausser", "senf_ausser2", "punkt_korrigieren", "punkt_korrigieren_bei", "punkt_korrigieren_kurz",
@@ -1231,6 +1262,31 @@ def _senf_kopf(name):
     return k if k and cv.regionen(k) else ""
 
 
+def _senf_kopf_kurz(name):
+    """Satzkopf für eingearbeitete Punkte: höchstens 58 Zeichen (die Abschnitts-Zuordnung in normalgeruest erkennt Köpfe nur
+    bis 60 Zeichen – „Röntgen des linken Kniegelenks in 2 Ebenen mit Patella axial:“ blieb sonst im Befundtext stehen)."""
+    k = _senf_kopf(name)
+    if len(k) <= 58:
+        return k
+    kurz = k[:59].rsplit(" ", 1)[0]
+    return kurz if cv.regionen(kurz) == cv.regionen(k) else k
+
+
+def _senf_kopf_satz(kopf, satz):
+    """Sammelname („HWS in 2 Ebenen, Röntgen des rechten Kniegelenks …, Defileeaufnahmen der Patella …“) → nur der Teil, zu dem
+    der Satz gehört (gleiches Hauptwort vor gleicher Region); passt keiner: ohne Kopf, wie diktiert. Nie der ganze Name im Befund."""
+    if len(kopf) <= 60 and len(cv.regionen(kopf)) < 2:
+        return kopf
+    reg = cv.regionen(satz)
+    teile = [t.strip() for t in re.split(r",\s+|\s+und\s+(?=[A-ZÄÖÜ])", kopf) if cv.regionen(t) & reg]
+    worte = set(re.findall(r"[A-ZÄÖÜ][a-zäöüß]{4,}", satz))
+    teile.sort(key=lambda t: not worte & set(re.findall(r"[A-ZÄÖÜ][a-zäöüß]{4,}", t)))
+    kurz = _senf_kopf_kurz(teile[0]) if teile else ""
+    if not kurz and len(kopf) <= 60:
+        return kopf
+    return kurz if len(kurz) <= 60 else ""
+
+
 def _senf_ergebnis(intern, befund_satz, erg_satz):
     """Senf-Punkt mit eigenem Ergebnis-Satz: im Abschnitt, in dessen Befund der Senf-Satz steht, wird der aus dem Satz
     entstandene Ergebnis-Punkt durch den Senf-Ergebnis-Satz ersetzt (sonst: Normal-Ergebnis ersetzt bzw. neuer Punkt)."""
@@ -1661,8 +1717,200 @@ def _verschmelzen_an(kuerzel):
     return bool(k) and k in [str(x).lower() for x in (regeln().get("senf_verschmelzen") or {}).get("kuerzel") or []]
 
 
+_VORSCHLAG = ("senf", "einarb")      # Sätze aus dem Vorschlag: übernommen (1:1) bzw. eingearbeitet (wie diktiert behandelt)
+
+
+def einarbeiten_an(kuerzel):
+    """Schalter nur_befund_regeln.json → senf_einarbeiten.kuerzel. Ohne Kürzel (alte Aufrufer) aus."""
+    k = str(kuerzel or "").strip().lower()
+    return bool(k) and k in [str(x).lower() for x in (regeln().get("senf_einarbeiten") or {}).get("kuerzel") or []]
+
+
+_EIN_NICHT = re.compile(r"mammogra|^\s*mammo\b|tomosynth|dexa|osteodensito|knochendichte", re.I)   # eigene Regeln: nur übernehmen
+_DIAG_NOMEN = re.compile(r"(?:ose|osis|ie|itis|om|erguss|fraktur|zyste|ruptur|läsion|ödem|osteophyt|sporn|verkalkung|listhesis|"
+                         r"rigidus|valgus|varus|calcarea|pubis|deformans|penie|hochstand|tiefstand|schiefstand|tep|endoprothese|"
+                         r"infarkt|körper|emphysem|blähung|rundherd|verschattung|verdichtung|infiltrat|ossifikation|fehlstellung|haltung)$", re.I)
+
+
+def _diag_stamm(w):
+    """Diagnose-Wort vergleichbar („Osteochondrosis“ = „Osteochondrosen“ = „Osteochondrose“)."""
+    w = w.lower().strip(".,;:()")
+    w = re.sub(r"(?<=os)(?:is|es|en|e)$", "", w)
+    w = re.sub(r"(?<=thes)(?:is|es|en|e)$", "", w)
+    w = w.replace("discopath", "diskopath")
+    return re.sub(r"(?<=\w{4})(?:ungen|ung|en|n|e|s)$", "", w)
+
+
+def _diagnosen(satz):
+    """Diagnose-Hauptwörter eines Satzes (Stämme)."""
+    out = set()
+    for w in re.findall(r"[A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]{2,}", satz or ""):
+        kurz = re.sub(r"(?<=\w{3})(?:en|n|e|s)$", "", w)
+        if w[:1].isupper() and (_DIAG_NOMEN.search(w) or _DIAG_NOMEN.search(kurz) or _DIAG_NOMEN.search(kurz + "e")
+                                or _VS_DIAG.match(w)):
+            out.add(_diag_stamm(w))
+    return out
+
+
+_HOEHE = re.compile(r"(?<![A-Za-z])(?:(?:C|Th|L|S|D)\s?\d{1,2}(?:\s*[/–-]\s*(?:C|Th|L|S|D)?\s?\d{1,2})?)(?!\w)")
+
+
+def _grade(satz):
+    """Grad-Stufen eines Satzes in Reihenfolge („geringe … mäßige …“ → (1, 2))."""
+    return tuple(g[0] for g in map(grad_wort, re.findall(r"[\wäöüßÄÖÜ-]+", satz or "")) if g)
+
+
+def _seiten_wort(satz):
+    s = set()
+    for m in re.finditer(r"(?<![a-zäöüß])(rechts|links|recht|link|beidseit|beid)(?:e[nrsm]?|s)?(?![a-zäöüß])|\bbds\b", satz or "", re.I):
+        w = (m.group(1) or "beid").lower()
+        s |= {"rechts", "links"} if w.startswith("beid") else {"rechts" if w.startswith("recht") else "links"}
+    return s
+
+
+def _gleiche_stelle(a, b):
+    """Seite und Höhe von a und b widersprechen sich nicht (fehlende Angabe zählt als passend)."""
+    sa, sb_ = _seiten_wort(a), _seiten_wort(b)
+    if sa and sb_ and not sa & sb_:
+        return False
+    ha, hb = ({re.sub(r"\s", "", x).upper().replace("–", "-") for x in _HOEHE.findall(komposita(x_ or ""))} for x_ in (a, b))
+    kurz = lambda h: {re.sub(r"[/-](?:C|TH|L|S|D)(?=\d)", "/", x) for x in h}   # noqa: E731 – „L4/L5“ = „L4/5“
+    return not (ha and hb) or bool(kurz(ha) & kurz(hb))
+
+
+def _struktur(satz):
+    """Übrige Hauptwörter eines Satzes (Struktur/Ort) ohne Diagnosen, Grade, Seiten und Höhen."""
+    return {_vs_stamm(w) for w in _vs_nomen(satz) if not _diagnosen(w) and not grad_wort(w) and not _seiten_wort(w)
+            and not _HOEHE.match(w) and w.lower() not in ("kein", "keine", "keinen", "ohne")}
+
+
+def _teil_ohne_diagnose(satz, weg):
+    """Aufzählungs-Satz ohne die Diagnosen „weg“ („Geringe Osteochondrose und ventrale Spondylose, betont L3/4.“ ohne
+    osteochondros → „Geringe ventrale Spondylose, betont L3/4.“). Geht das nicht sicher → None."""
+    kern, komma, rest = satz.rstrip(". ").partition(",")
+    teile = re.split(r"\s+und\s+", kern)
+    if len(teile) < 2 or any(len(_diagnosen(x)) != 1 for x in teile) or _diagnosen(rest):
+        return None
+    bleibt = [x for x in teile if not _diagnosen(x) & weg]
+    if not bleibt or len(bleibt) == len(teile):
+        return None
+    if teile[0] not in bleibt:                    # Grad vorne gilt für alle Teile
+        g = teile[0].split()[0]
+        if grad_wort(g) and not grad_wort(bleibt[0].split()[0]):
+            bleibt[0] = g + " " + bleibt[0]
+    neu = " und ".join(bleibt) + (komma + rest if komma else "")
+    return neu[:1].upper() + neu[1:] + "."
+
+
+def _steht_in(stamm, text):
+    """Diagnosestamm im (kleingeschriebenen) Befundtext: wörtlich, als Eigenschaftswort („Osteopenie“ ↔ „osteopene“) oder
+    zerlegt („Sesambeinarthrose“ ↔ „arthrotische Veränderungen der Sesambeingelenke“, „IP-Arthrose“ ↔ „Arthrose im IP…“)."""
+    if stamm in text or (stamm.endswith("i") and stamm[:-1] in text):
+        return True
+    if "-" in stamm and stamm.rsplit("-", 1)[1][:7] in text and stamm.split("-", 1)[0][:6] in text:
+        return True                                       # „BWS-Kyphose“ ↔ „Kyphose der BWS“
+    for a, b in re.findall(r"(\w{4,})-\s*(?:/|und|oder|bzw\.?)\s*(\w{6,})", text):    # „Krallen-/Hammerzehenfehlstellung“
+        if stamm.startswith(a) and b[:-1].endswith(stamm[-8:]) or stamm.startswith(a) and stamm[-8:] in b:
+            return True
+    m = re.match(r"(.+?)-?(arthro|spondylo|osteochondro|fibroosto|verkalkung|verkalk|erguss|fraktur|ruptur)$", stamm)
+    if not m or not (m.group(2) in text or (m.group(2) == "fraktur" and "frakt" in text)):
+        return False
+    vorne = m.group(1).rstrip("-s")
+    return len(vorne) < 4 or vorne[:6] in text
+
+
+def _nomen_da(teil, text):
+    """Alle Hauptwörter eines Ergebnis-Teils kommen (als Wortstamm) schon im Befundtext vor („Elongatio aortae“ ↔ „elongierte Aorta“)."""
+    n = re.findall(r"(?<![\wäöüß])[A-ZÄÖÜ][\wäöüß]{3,}", teil)
+    n = [w for w in n if not grad_wort(w) and not _seiten_wort(w)]
+    return bool(n) and all(w.lower()[:5] in text for w in n)
+
+
+def _angehaengt_teilen(satz):
+    """„Lateralisation der Patella …, geringe Retropatellararthrose.“ → zwei Sätze: hängt an einem Befund ohne eigenen
+    Diagnosenamen eine kurze Diagnose, ersetzte deren feste Beschreibung sonst den ganzen Satz (Befund ging verloren)."""
+    m = re.match(r"^(.{15,}),\s+((?:geringe|mäßige|leichte|deutliche|beginnende|hochgradige|ausgeprägte)[rsn]?"
+                 r"(?:\s+[\wäöüßÄÖÜ/-]+){1,3})\s*\.?\s*$", satz)
+    if not m or _diagnosen(m[1]) or not _diagnosen(m[2]) or not br.has_pathology(m[1]):
+        return [satz]
+    return [m[1] + ".", m[2][:1].upper() + m[2][1:] + "."]
+
+
+def _einarb_saetze(bef, erg):
+    """Vorschlag-Punkt → [(Satz, Ergebnis-Teil | "")] + [Ergebnis-Teile ohne Befundsatz]: jeder Befundsatz einzeln (wie
+    diktiert); vom Ergebnis des Vorschlags nur, was der Befund nicht schon nennt – angehängt an den passenden Satz."""
+    ss = [x for s in saetze(bef) for x in _angehaengt_teilen(komposita(s))] if bef else []
+    ss = [s if s.rstrip().endswith((".", "!", "?")) else s.rstrip() + "." for s in ss]
+    ergs, frei, rest = [""] * len(ss), [], [()] * len(ss)
+
+    def gemerkt(e):
+        k = next((i for i, s in enumerate(ss) if any(_steht_in(x, s.lower()) for x in _diagnosen(e))), 0)
+        rest[k] += (e[:1].upper() + e[1:] + ".",)
+    alle = set().union(*[_diagnosen(s) for s in ss]) if ss else set()
+    voll = " ".join(ss).lower()
+    # Aufzählung im Ergebnis nur trennen, wenn jeder Teil seine eigene Diagnose hat (sonst gehört der Rest dazu)
+    teile = []
+    for e in saetze(komposita(erg)) if erg else []:
+        stueck = [x.strip(" .") for x in re.split(r"[;,]\s+", e) if x.strip(" .")]
+        teile += stueck if len(stueck) > 1 and all(_diagnosen(x) or _nomen_da(x, voll) for x in stueck) else [e.strip(" .")]
+    for e in teile:
+        d = _diagnosen(e)
+        if ss and not d and _nomen_da(e, voll):
+            gemerkt(e)
+            continue
+        if ss and (d <= alle or all(_steht_in(x, voll) for x in d)) and (d or not br.has_pathology(e)
+                                                               or _norm_satz(e) in _norm_satz(voll)):
+            gemerkt(e)
+            continue                                       # steht schon im Befund → Ergebnis-Punkt kommt wie beim Diktat daraus
+        e = e[:1].upper() + e[1:] + "."
+        k = next((i for i, s in enumerate(ss) if not ergs[i] and _gleiche_stelle(s, e) and _familie_paar(s, e)), None)
+        if k is None:
+            k = next((i for i, s in enumerate(ss) if not ergs[i] and _gleiche_stelle(s, e) and _teilt_nomen(s, e)), None)
+        if k is None and len(ss) == 1 and not ergs[0]:
+            k = 0
+        if k is None:
+            frei.append(e)
+        else:
+            ergs[k] = e
+    return list(zip(ss, ergs, rest)), frei
+
+
+def _ergebnis_rest(intern, D):
+    """Diagnose aus dem Ergebnis des eingearbeiteten Vorschlags, die im Befund steht, aber in keinem Ergebnis-Punkt des
+    Abschnitts („Fingerpolyarthrose … (Heberden-Arthrose)“): Ergebnis-Teil des Vorschlags als eigener Punkt (nichts verlieren)."""
+    teile = ng._abschnitte(intern)
+    neu = False
+    for s in D:
+        for e in s.rest if s.herkunft == "einarb" else ():
+            if re.match(r"^\s*(?:kein|ohne|unauffällig|regelrecht|altersentspr)", e, re.I):
+                continue
+            for t in teile:
+                ei = next((i for i, z in enumerate(t["zeilen"]) if z.strip().lower().rstrip(":") == "## ergebnis"), None)
+                if ei is None or not any(s.text.rstrip(". ")[:40] in z for z in t["zeilen"][1:ei]):
+                    continue
+                bef = " ".join(t["zeilen"][1:ei]).lower()
+                erg = [i for i in range(ei + 1, len(t["zeilen"])) if t["zeilen"][i].strip()]
+                e_t = " ".join(t["zeilen"][i] for i in erg).lower()
+                d = _diagnosen(e)
+                fehlt = [x for x in d if not _steht_in(x, e_t)]
+                if not fehlt or not all(_steht_in(x, bef) for x in d):
+                    break
+                neu = True
+                if erg and not any(br.has_pathology(t["zeilen"][i]) for i in erg):
+                    t["zeilen"][erg[0]:erg[-1] + 1] = [e]
+                else:
+                    t["zeilen"].insert((erg[-1] + 1) if erg else ei + 1, e)
+                break
+    return _teile_text(teile) if neu else intern
+
+
 def _verschmelzen_mit(D, satz):
     """Index des übernommenen Senf-Satzes, den dieser Diktat-Satz ergänzt (gleiche Diagnose, keine andere Struktur), sonst None."""
+    d_e, s_e = _diagnosen(satz), _struktur(satz)       # eingearbeitete Sätze: Grad/Seite/Verneinung im Diktat gilt
+    ein = [k for k, x in enumerate(D) if x.herkunft == "einarb" and not x.nur_ergebnis and len(d_e) == 1
+           and d_e <= _diagnosen(x.text) and s_e <= _struktur(x.text) and _gleiche_stelle(satz, x.text)]
+    if ein:
+        return ein[0] if len(ein) == 1 else None
     n_d = _vs_nomen(satz)
     diag = {_vs_stamm(w) for w in n_d if _VS_DIAG.match(w)}
     if len(diag) != 1 or re.match(r"^\s*(?:kein|keine|ohne)\b", satz, re.I):
@@ -1871,6 +2119,7 @@ class Stand:
     senf: List[dict] = field(default_factory=list)           # §8 nummerierte Senf-Punkte {nr, untersuchung, befund, ergebnis,
                                                              #    sperre, uebernommen, falsch}
     senf_falsch: List[dict] = field(default_factory=list)    # §8 „Senf n falsch“ (gesammelt, nie im Befund)
+    einarbeiten: bool = False      # Knopf „einarbeiten“ zeigen (Vorschlag da + Schalter senf_einarbeiten)
     stt_hinweise: List[str] = field(default_factory=list)    # §8 Fachwörter aus dem Senf für die Spracherkennung
     standardisiert: List[list] = field(default_factory=list)  # §9 [alt, neu] (Tagesliste „alter Wortlaut → Standard“)
     vorbefund_nachladen: bool = False                        # §9 Brief zu groß → Aufrufer lädt nach und rechnet neu
@@ -1892,10 +2141,11 @@ class _Satz:
     text: str
     ordnung: tuple
     nur_ergebnis: bool = False
-    herkunft: str = "diktat"      # "diktat" | "senf" (Teil B: Herkunft „Standard“, nicht als diktiert markiert)
+    herkunft: str = "diktat"      # "diktat" | "senf" | "einarb" (Teil B: Herkunft „Standard“, nicht als diktiert markiert)
     kopf: str = ""                # Satzkopf nur für die Zuordnung zum Abschnitt (Senf: Untersuchung)
     erg: str = ""                 # Senf: eigener Ergebnis-Satz (gekoppelt)
     nr: int = 0                   # Senf-Nummer
+    rest: tuple = ()              # einarb: Ergebnis-Teile des Vorschlags, die der Befundsatz schon nennt (→ _ergebnis_rest)
 
 
 def _bereiche(text, stuecke):
@@ -2003,11 +2253,16 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     def aktuell():
         return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel)
 
-    def senf_rein(nummern, ordnung, alle=False, ausser=()):
+    def senf_rein(nummern, ordnung, alle=False, ausser=(), ein=False):
         if not punkte:
             st.meldungen.append("⚠ Vorschlag ist (noch) nicht da – nichts übernommen")
             return
-        schon = {x.nr for x in D if x.herkunft == "senf"}
+        if ein and einarbeiten_an(kuerzel):
+            return senf_einarbeiten(nummern, ordnung, alle, ausser)
+        if ein:
+            st.meldungen.append("⚠ „Vorschlag einarbeiten“ ist hier nicht eingeschaltet – nichts geändert")
+            return
+        schon = {x.nr for x in D if x.herkunft in _VORSCHLAG}
         # kaiscribe-kp-evolution-kompakt-n1: steht der Vorschlag-Satz schon im Befund (Kompakt-Vorschlag beim Öffnen,
         # von Hand übernommen), gilt er als übernommen – nie doppelt
         basis_n = _norm_satz(intern)
@@ -2040,6 +2295,115 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         elif not st.meldungen or not st.meldungen[-1].startswith("⚠ Vorschlag"):
             st.meldungen.append("Vorschlag: nichts (mehr) zu übernehmen"
                                 + (f" – {', '.join(map(str, aus))} nur einzeln (⚠/Trauma/Tumor)" if aus else ""))
+
+    basis_ein = {"nr": set(), "saetze": []}    # eingearbeitete Punkte, deren Sätze schon in der Grundlage (Feld) standen
+
+    def in_basis(satz):
+        """Satz steht schon im Befundfeld (Vorschlag beim Öffnen, von Hand geändertes Feld): → Wortlaut dort oder None."""
+        n = _norm_satz(satz)
+        d = _diagnosen(satz)
+        for z in (intern or "").split("\n"):
+            if not z.strip() or z.strip().startswith(("##", "⚠")):
+                continue
+            for a, e in br.saetze_mit_lage(z):
+                x = z[a:e].strip()
+                xn = _norm_satz(x)
+                if n and xn and (n == xn or (len(n) > 12 and n in xn)):
+                    return x
+                if d and d == _diagnosen(x) and _gleiche_stelle(satz, x) and _grade(satz) == _grade(x) \
+                        and _struktur(satz) <= _struktur(x):
+                    return x
+        return None
+
+    def senf_einarbeiten(nummern, ordnung, alle, ausser):
+        """kaiscribe-vorschlag-einarbeiten-n1 (Georg 25.12.2026): Punkte wie ein Diktat derselben Diagnosen – jeder Satz
+        einzeln, läuft durch feste Regeln + Beschreibungs-Schritt (Endstand). Schon übernommene Sätze werden ersetzt (nie
+        doppelt), das Diktat gewinnt, Seite/Titel/„diktiert“ bleiben unberührt wie beim Übernehmen."""
+        fertig = {x.nr for x in D if x.herkunft == "einarb"} | basis_ein["nr"]
+        fehlt = [n for n in (ausser if alle else nummern) if not any(p.nr == n for p in punkte)]
+        if fehlt:
+            st.meldungen.append(f"⚠ Vorschlag {', '.join(map(str, fehlt))} gibt es nicht (1–{len(punkte)})")
+        drin = {x.nr for x in D if x.herkunft == "senf"}      # schon einzeln übernommen → darf „alle“ mit einarbeiten
+        wahl = [p for p in punkte if p.nr not in fertig and
+                (p.nr not in ausser and (not p.sperre or p.nr in drin) if alle else p.nr in nummern)]
+        aus = [p.nr for p in punkte if alle and p.sperre and p.nr not in fertig and p.nr not in ausser and p.nr not in drin]
+        if not wahl:
+            if not fehlt:
+                st.meldungen.append("Vorschlag: nichts (mehr) einzuarbeiten"
+                                    + (f" – {', '.join(map(str, aus))} nur einzeln (⚠/Trauma/Tumor)" if aus else ""))
+            return
+        alt_d, alt_nr, alt_s = list(D), set(basis_ein["nr"]), list(basis_ein["saetze"])
+
+        def zurueck():
+            D[:] = alt_d
+            basis_ein["nr"], basis_ein["saetze"] = set(alt_nr), list(alt_s)
+        rueck.append(zurueck)
+        nur_ueb = []
+        for p in wahl:
+            kopf = _senf_kopf_kurz(p.untersuchung)
+            stelle = [k for k, x in enumerate(D) if x.herkunft == "senf" and x.nr == p.nr]
+            zusatz = re.match(r"\s*za\s?\d", p.untersuchung or "", re.I)    # Zusatzaufnahme: gleicher Satz schon im Hauptpunkt
+            if _EIN_NICHT.search(p.untersuchung or ""):       # Mammographie/DEXA: eigene Regeln – bleibt 1:1
+                nur_ueb.append(p.nr)
+                if not stelle:
+                    D.append(_Satz(p.befund or p.ergebnis, ordnung, not p.befund, "senf", kopf, p.ergebnis if p.befund else "", p.nr))
+                continue
+            if stelle:                      # schon übernommen (evtl. mit „ohne …“/„Streiche …“ gekürzt): genau diesen Stand
+                x = D[stelle[0]]
+                bef, erg = ("", x.text) if x.nur_ergebnis else (x.text, x.erg)
+            else:
+                bef, erg = p.befund, p.ergebnis
+            paare, frei = _einarb_saetze(bef, erg)
+            neu = []
+            for s, e, rest in paare:
+                if zusatz and any(x.herkunft == "einarb" and _norm_satz(x.text) == _norm_satz(s) for x in D):
+                    basis_ein["nr"].add(p.nr)
+                    continue
+                steht = in_basis(s) if not stelle else None
+                if steht:
+                    basis_ein["saetze"].append(steht)
+                    basis_ein["nr"].add(p.nr)
+                    continue
+                s2 = diktat_gewinnt(s, p.nr)
+                if s2:
+                    neu.append(_Satz(s2, ordnung, False, "einarb", _senf_kopf_satz(kopf, s2), e, p.nr, rest))
+                else:
+                    basis_ein["nr"].add(p.nr)      # schon diktiert
+            for e in frei:
+                if not (in_basis(e) if not stelle else None):
+                    neu.append(_Satz(e, ordnung, False, "einarb", _senf_kopf_satz(kopf, e), "", p.nr))   # neue Diagnose nur im Ergebnis: wie diktiert
+            if stelle:
+                D[stelle[0]:stelle[0] + 1] = neu
+            else:
+                D.extend(neu)
+        ok = [str(p.nr) for p in wahl if p.nr not in nur_ueb]
+        if ok:
+            st.meldungen.append(f"✓ Vorschlag {', '.join(ok)} eingearbeitet"
+                                + (f" (nicht dabei: {', '.join(map(str, aus))} – ⚠/Trauma/Tumor, nur einzeln)" if aus else ""))
+        if nur_ueb:
+            st.meldungen.append(f"✓ Vorschlag {', '.join(map(str, nur_ueb))} übernommen (Mammographie/DEXA: Wortlaut bleibt)")
+
+    def diktat_gewinnt(satz, nr):
+        """Zum Vorschlag-Satz schon Diktiertes derselben Diagnose/Stelle: → "" (Diktat gilt), gekürzter oder ganzer Satz."""
+        d = _diagnosen(satz)
+        weg = set()
+        for x in D:
+            if x.herkunft != "diktat":
+                continue
+            g = _diagnosen(x.text) & d
+            # andere Struktur im Diktat (z. B. Retropatellararthrose ↔ Gonarthrose) ist schon über den Diagnosestamm getrennt;
+            # übrige Hauptwörter („der LWS“, „Trochanter“) müssen im Vorschlag-Satz vorkommen
+            if g and _struktur(x.text) <= _struktur(satz) and _gleiche_stelle(x.text, satz):
+                weg |= g
+        if not weg:
+            return satz
+        if d <= weg:
+            return ""
+        kurz = _teil_ohne_diagnose(satz, weg)
+        if kurz:
+            return kurz
+        st.rot.append(f"{PRUEF}Vorschlag {nr} neben dem Diktat – bitte prüfen: „{satz}“")
+        return satz
 
     def ersetzen(alt, neu, ordnung, nr=None, quelle="Korrigiert"):
         neu = " ".join((neu or "").split()).strip()
@@ -2081,7 +2445,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         """kaiscribe-senf-korrigieren-pruefzeile-n1: „Senf n“ = übernommener Senf-Punkt n, sonst wie „Punkt n“ = Ergebnis-Punkt n
         im aktuellen Befund (so nummeriert, wie der Arzt ihn sieht). → ("D", i) | ("zeile", Ergebnis-Zeile) | (None, grund)."""
         if senf:
-            i = next((k for k in range(len(D) - 1, -1, -1) if D[k].herkunft == "senf" and D[k].nr == n), None)
+            i = next((k for k in range(len(D)) if D[k].herkunft in _VORSCHLAG and D[k].nr == n), None)
             if i is not None:
                 return "D", i
             if punkte and not any(p.nr == n for p in punkte):
@@ -2156,15 +2520,24 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     alt_z = D[k_z]         # gehört an den Fraktur-Satz (Befund + Ergebnis), kein eigener Punkt
                     z_neu = s.strip().rstrip(".")
                     D[k_z] = _Satz(alt_z.text.rstrip().rstrip(".") + ", " + z_neu[:1].lower() + z_neu[1:] + ".", alt_z.ordnung,
-                                   alt_z.nur_ergebnis, alt_z.herkunft if alt_z.herkunft != "senf" else "diktat", alt_z.kopf)
+                                   alt_z.nur_ergebnis, alt_z.herkunft if alt_z.herkunft not in _VORSCHLAG else "diktat", alt_z.kopf)
                     rueck.append(lambda k=k_z, w=alt_z: D.__setitem__(k, w))
                     st.saetze += 1
                     continue
                 k_v = _verschmelzen_mit(D, s) if not nur_e and _verschmelzen_an(kuerzel) else None
                 if k_v is not None:        # rh9-n2 (Georg 20.12.2026, RH16): Nachdiktat zum übernommenen Senf-Punkt
                     alt_v = D[k_v]
-                    D[k_v] = _Satz(s, alt_v.ordnung, False, "diktat", alt_v.kopf)
-                    rueck.append(lambda k=k_v, w=alt_v: D.__setitem__(k, w))
+                    rest_v = _diagnosen(alt_v.text) - _diagnosen(s) if alt_v.herkunft == "einarb" else set()
+                    kurz_v = _teil_ohne_diagnose(alt_v.text, _diagnosen(s)) if rest_v else None
+                    if rest_v and not kurz_v:       # nicht trennbar: beide Sätze bleiben, Prüfzeile
+                        st.rot.append(f"{PRUEF}Vorschlag {alt_v.nr} neben dem Diktat – bitte prüfen: „{alt_v.text}“")
+                        D.append(_Satz(s, ordnung))
+                        rueck.append(lambda: (D.pop(), st.rot.pop()))
+                    else:
+                        d_merken()
+                        D[k_v] = _Satz(s, alt_v.ordnung, False, "diktat", alt_v.kopf)
+                        if kurz_v:
+                            D.insert(k_v + 1, _Satz(kurz_v, alt_v.ordnung, False, "einarb", alt_v.kopf, "", alt_v.nr))
                     st.saetze += 1
                     continue
                 nd = _nachdiktat(D, s, ordnung) if not nur_e and _ansage_an(kuerzel) else None
@@ -2276,6 +2649,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                 wo_, ziel_ = punkt_ziel(n, b.wort == "senf")
                 if wo_ == "D":
                     d_merken()
+                    if b.wort == "senf":        # eingearbeiteter Punkt = mehrere Sätze: alle ersetzt
+                        D[:] = [x for k, x in enumerate(D) if k == ziel_ or not (x.herkunft in _VORSCHLAG and x.nr == n)]
                     D[ziel_] = _Satz(b.neu, ordnung)
                     st.meldungen.append(f"✓ {name} {n} ersetzt: „{b.neu}“")
                 elif wo_ == "zeile":
@@ -2292,7 +2667,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             elif b.art == "punkt_streichen":
                 name = "Vorschlag" if b.wort == "senf" else "Punkt"
                 ziele = [(n,) + tuple(punkt_ziel(n, b.wort == "senf")) for n in b.nummern]   # erst alle bestimmen
-                weg_d = sorted({z for _, w, z in ziele if w == "D"}, reverse=True)
+                weg_d = sorted({z for _, w, z in ziele if w == "D"} | {
+                    k for n, w, _z in ziele if w == "D" and b.wort == "senf"
+                    for k, x in enumerate(D) if x.herkunft in _VORSCHLAG and x.nr == n}, reverse=True)
                 if weg_d:
                     d_merken()
                     for i in weg_d:
@@ -2310,7 +2687,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                 if ok:
                     st.meldungen.append(f"✓ {name} {', '.join(ok)} gestrichen (Befund + Ergebnis, neu nummeriert)")
             elif b.art == "senf_ausser":
-                senf_rein((), ordnung, alle=True, ausser=set(b.nummern))
+                senf_rein((), ordnung, alle=True, ausser=set(b.nummern), ein=b.einarbeiten)
             elif b.art == "senf_ohne_teil":
                 n_vor = len(D)
                 senf_rein(b.nummern, ordnung)
@@ -2327,6 +2704,13 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     else:
                         D.pop()
                         st.meldungen.append(f"✓ ohne „{b.wort}“ – vom Vorschlag {b.nummern[0]} bleibt nichts")
+                if b.einarbeiten and any(x.herkunft == "senf" and x.nr == b.nummern[0] for x in D):
+                    k_r = len(rueck)                       # „Vorschlag 2 ohne Zysten einarbeiten“: gekürzt übernommen → einarbeiten
+                    senf_rein(b.nummern, ordnung, ein=True)
+                    if len(D) >= n_vor and len(rueck) > k_r:       # EIN Rückgängig für beides
+                        beide = rueck[-2:]
+                        del rueck[-2:]
+                        rueck.append(lambda f=beide: (f[1](), f[0]()))
             elif b.art == "streiche_text":
                 kand = [i for i, x in enumerate(D) if finden(x.text, b.alt) or (x.erg and finden(x.erg, b.alt))]
                 if kand:
@@ -2349,9 +2733,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     st.rot.append(f"{PRUEF}Streichen „{b.alt}“: nicht gefunden – bitte klären")
                     st.meldungen.append(f"⚠ Streichen „{b.alt}“: nicht gefunden")
             elif b.art == "senf_nr":
-                senf_rein(b.nummern, ordnung)
+                senf_rein(b.nummern, ordnung, ein=b.einarbeiten)
             elif b.art == "senf_alle":
-                senf_rein((), ordnung, alle=True)
+                senf_rein((), ordnung, alle=True, ein=b.einarbeiten)
             elif b.art == "senf_falsch":
                 for n in b.nummern:
                     p = next((x for x in punkte if x.nr == n), None)
@@ -2388,17 +2772,17 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # kaiscribe-titel-seite-becken-hueft-kombi-n1 (Georg 18.12.2026): Titel ohne Seite (CAS ohne Seite) → Seite aus den
     # diktierten Sätzen dieser Region (genau eine, nie raten); Titel nie „Hüftprothese“
     intern_neu, _aend = ng.titel_normieren(intern_neu)
-    intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, [s.text for s in D if s.herkunft != "senf"]
+    intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, [s.text for s in D if s.herkunft not in _VORSCHLAG]
                                                   + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
     um = getattr(lv, "umgeschrieben", None) or {}      # RH43: diktierter Satz → ohne Regionswort (so steht er im Befund)
     # kaiscribe-seitenregel-n1 (Georg 21.12.2026): Seiten-Regel je Kürzel (Schalter seitenregel.modus, rg + kp „aus“ =
     # unverändert); „diktat“ = nur die diktierte Seite zählt, „voll“ = harte Regel 1–4 (Prüfzeilen nur im Schreibraum)
     intern_neu, _aend = seitenregel.titel_angleichen(
-        intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft != "senf"]
+        intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft not in _VORSCHLAG]
         + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel)
     # kaiscribe-seite-aus-plaza-bild-n1 (Peter + Georg 22.12.2026), Stufe „bild“: Mehrheit aus Plaza-Marker, Diktat, Leistung
     intern_neu, _aend, b_rot = seitenregel.bild_anwenden(
-        intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft != "senf"]
+        intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft not in _VORSCHLAG]
         + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel, _LAUF_BILD.get(), leistungen)
     intern_neu = _seite_doppelt_weg(intern_neu, um)
 
@@ -2427,7 +2811,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         intern_neu = _rot_einsetzen(intern_neu, [r for r in st.rot if r not in rot_k and r not in intern_neu])
     st.standardisiert = [list(x) for x in dict.fromkeys(tuple(x) for x in vb_info["standard"])]
     bib_alle = list(vb_info.get("bibliothek") or [])
-    senf_nr = {s.nr for s in D if s.herkunft == "senf"}
+    senf_nr = {s.nr for s in D if s.herkunft in _VORSCHLAG}
     bib = {}
     for tr in bib_alle:
         bib.setdefault(tr["nr"], {"nr": tr["nr"], "alt": tr["alt"], "neu": tr["text"]})
@@ -2445,6 +2829,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         pass
     elif bs is not None:
         dikt = [_um(s.text, um) for s in D if s.herkunft != "senf"] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+        dikt += [x for x in basis_ein["saetze"] if x not in dikt]   # Vorschlag stand schon im Befundtext → dort einarbeiten
         # Fähigkeiten-Parität (Georg 16.12.2026 „Das darf auch nie wieder raus“): die festen Regeln des klassischen Wegs
         # (br.grundregeln: K&L-Klammer + K&L-Standardsatz je Diagnose, Schulter-Reihenfolge, Verlauf zuerst …) auch hier –
         # deterministisch VOR dem KI-Schritt, damit der Ordi-Wortlaut der Tabelle nie von der KI abhängt
@@ -2522,12 +2907,15 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None
-    st.diktiert = _bereiche(st.text, [_um(s.text, um) for s in D if s.herkunft != "senf"]
+    st.diktiert = _bereiche(st.text, [_um(s.text, um) for s in D if s.herkunft not in _VORSCHLAG]
                             + [op[2] for op in ops if op[0] == "ersetzen"])
-    st.standard = _bereiche(st.text, [s.text for s in D if s.herkunft == "senf"] + [s.erg for s in D if s.erg])
-    uebernommen = {s.nr for s in D if s.herkunft == "senf"}
+    st.standard = _bereiche(st.text, [_um(s.text, um) if s.herkunft == "einarb" else s.text for s in D if s.herkunft in _VORSCHLAG] + [s.erg for s in D if s.erg])
+    uebernommen = {s.nr for s in D if s.herkunft in _VORSCHLAG}
     falsch = {x["nr"] for x in st.senf_falsch}
-    st.senf = [dict(p.als_dict(), uebernommen=p.nr in uebernommen, falsch=p.nr in falsch) for p in punkte]
+    eingearb = {s.nr for s in D if s.herkunft == "einarb"} | set(basis_ein["nr"])
+    st.senf = [dict(p.als_dict(), uebernommen=p.nr in uebernommen or p.nr in eingearb, falsch=p.nr in falsch,
+                    eingearbeitet=p.nr in eingearb) for p in punkte]
+    st.einarbeiten = bool(punkte) and einarbeiten_an(kuerzel)
     st.gekoppelt = _bereiche(st.text, gek)
     st.rot = _bereiche(st.text, st.rot)
     menge = ng.normal_saetze(templates, intern)
@@ -2891,7 +3279,9 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
     """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live)."""
     def _mit_punkt(s):
         return s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "."
-    diktat = " ".join(((s.kopf + ": ") if s.kopf else "") + _mit_punkt(s) for s in D)
+    # eingearbeitete Vorschlag-Sätze stehen einzeln: der Untersuchungsname nur vor dem ersten eines Punkts (wie beim Übernehmen)
+    wdh = {id(b) for a, b in zip(D, D[1:]) if a.herkunft == b.herkunft == "einarb" and a.kopf == b.kopf and a.nr == b.nr}
+    diktat = " ".join(((s.kopf + ": ") if s.kopf and id(s) not in wdh else "") + _mit_punkt(s) for s in D)
     lv = None
     um = {}
     if diktat.strip() and ns is not None and (ns.aktiv(cas, kuerzel) or (not (intern or "").strip()
@@ -2932,6 +3322,8 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
             neu = _ergebnis_nicht_doppelt(neu, s.text)
         if s.erg:                                   # Senf-Punkt: Ergebnis-Satz des Senfs gekoppelt (§8)
             neu = _senf_ergebnis(neu, s.text, s.erg)
+    if any(s.rest for s in D):
+        neu = _ergebnis_rest(neu, D)
     nachgezogen = []
     vb_info = {"pruef": [], "standard": [], "nachladen": False}
     for art, a, b, nr, _o in ops:

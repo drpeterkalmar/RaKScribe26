@@ -81,6 +81,14 @@
    "ereignis": "senf_alle"
   },
   {
+   "zeichen": "S✎",
+   "name": "Vorschlag einarbeiten",
+   "wirkung": "alle Vorschlag-Punkte wie diktiert einarbeiten: Beschreibung in den Befund, Diagnose ins Ergebnis, Normalsätze angepasst (auch nach „übernehmen“) – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)",
+   "sprache": "„Vorschlag einarbeiten“ / „Vorschlag 2 einarbeiten“ / „Vorschlag außer 2 einarbeiten“",
+   "taste": "–",
+   "ereignis": "senf_einarbeiten"
+  },
+  {
    "zeichen": "⇄",
    "name": "Seite wechseln",
    "wirkung": "rechts ↔ links überall (Titel, Befund, Ergebnis)",
@@ -130,6 +138,10 @@
   [
    "„Vorschlag übernehmen“",
    "alle Vorschlag-Punkte – außer ⚠/Trauma/Tumor (die nur einzeln per Nummer)"
+  ],
+  [
+   "„Vorschlag einarbeiten“ / „Vorschlag 2 einarbeiten“",
+   "wie selbst diktiert: Befundtext wird mitgeändert, Diagnose ins Ergebnis – auch nach „übernehmen“ (Rückgängig stellt den Stand davor her)"
   ],
   [
    "„Vorschlag 2 falsch“",
@@ -1862,5 +1874,15 @@
   "kuerzel": [
    "rg"
   ]
+ },
+ "senf_einarbeiten": {
+  "_doc": "kaiscribe-vorschlag-einarbeiten-n1 (Georg Riegler 25.12.2026 19:39: „Wenn ich den Senf einbaue änderst du auch nicht den Befund sondern übernimmst 1:1. … Ich hätte gerne eine option wo du den text auch mitänderst“): „Vorschlag einarbeiten“ / „Vorschlag 2 einarbeiten“ wirkt wie ein Diktat derselben Diagnosen (Beschreibung im Befund, Diagnose im Ergebnis, Normalsätze angepasst); „… übernehmen“ bleibt 1:1. Sprachmuster = die der Befehle senf_* mit anderem Verb (nur_befund._einarbeiten_als_uebernehmen). Mammographie/DEXA bleiben 1:1. kuerzel = Ärzte mit dieser Funktion (gemeinsam rg + kp: nur auf ausdrücklichen Befehl, Kompakt-Vorschlag und Übernehmen unverändert).",
+  "kuerzel": [
+   "rg",
+   "kp"
+  ],
+  "anfang": "^(?:bitte\\s+)?(?:den\\s+|die\\s+|alle[nr]?\\s+)?(?:ganzen\\s+|gesamten\\s+)?(?:senf|semp?f|vorschl)",
+  "verb": "(?:(?<=f)in)?\\s*(?:bitte\\s+)?(?:mit\\s?)?(?:ein(?:en)?\\s?-?(?:ge\\s?|zu\\s?)?arbeite(?:n|t)|einarbeitung|hinein\\s?arbeiten|rein\\s?arbeiten)(?![\\wäöüß])",
+  "vorne": "^(?:bitte\\s+)?arbeite[nt]?\\s+(?:bitte\\s+)?(?P<was>(?:den\\s+|die\\s+|alle\\s+)?(?:senf|semp?f|vorschl).*?)\\s+ein$"
  }
 }

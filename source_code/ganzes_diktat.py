@@ -147,7 +147,11 @@ class Protokoll:
                     p = self.punkte.get(nr)
                     ist_ein = ein and any(x.herkunft == "einarb" for x in xs) and p is not None
                     text, erg = (p.befund, p.ergebnis) if ist_ein else (xs[0].text, xs[0].erg)
-                    kw = {"nr": nr, "kopf": xs[0].kopf, "erg": erg or "", "befund": bool(p.befund) if ist_ein else not xs[0].nur_ergebnis}
+                    kopf = xs[0].kopf
+                    if ist_ein:                          # ganzer Name – die Einzelsätze tragen bei Sammelnamen nur ihren Teil
+                        import nur_befund as nb  # noqa: PLC0415
+                        kopf = nb._senf_kopf(p.untersuchung)
+                    kw = {"nr": nr, "kopf": kopf, "erg": erg or "", "befund": bool(p.befund) if ist_ein else not xs[0].nur_ergebnis}
                     if erst:
                         self._dazu("einarb" if ist_ein else "senf", text or erg, **kw)
                     else:

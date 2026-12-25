@@ -5150,6 +5150,37 @@
      "C4 anderer Befund widerspricht"
     ]
    }
+  },
+  {
+   "id": "vorschlag-einarbeiten",
+   "titel": "„Vorschlag einarbeiten“ / „Vorschlag 2 einarbeiten“ (Sprache oder Knopf) wirkt wie ein Diktat derselben Diagnosen: Beschreibung im Befund, Diagnose im Ergebnis, Normalsätze angepasst; auch nach „übernehmen“, nie doppelt; Rückgängig stellt den Stand davor her; Grad/Höhe/Seite unverändert, Diktat gewinnt; ⚠/Trauma/Tumor nur einzeln per Nummer; „übernehmen“ bleibt 1:1",
+   "quelle": "Georg Riegler 25.12.2026 (Telegram RaK Sonstiges, Übung RH1) – kaiscribe-vorschlag-einarbeiten-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _einarbeiten_als_uebernehmen(s):",
+     "def _einarb_saetze("
+    ],
+    "nur_befund_regeln.json": [
+     "\"senf_einarbeiten\": {"
+    ],
+    "web_app/src/App.tsx": [
+     "senfText(x.nr, 'einarbeiten')"
+    ]
+   }
+  },
+  {
+   "id": "listhesis-stellung-normalsatz",
+   "titel": "Retro-/Antero-/Spondylolisthesis (diktiert, übernommen oder eingearbeitet) → „Stellung zueinander“ fällt aus dem Normalsatz der Wirbelkörper; verneint („Keine Retrolisthesis“) bleibt der Normalsatz ganz",
+   "quelle": "Georg Riegler 25.12.2026 (Telegram RaK Sonstiges, Übung RH1) – kaiscribe-vorschlag-einarbeiten-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "_LISTHESE = re.compile("
+    ]
+   }
   }
  ],
  "verworfen": [

@@ -170,6 +170,7 @@
   "leitsatz-arzt-diktiert-nur-saetze",
   "lektor-schalter-aus",
   "lernen-w47-hws-titel",
+  "listhesis-stellung-normalsatz",
   "mammo-sono-im-befund",
   "mehrfach-untersuchung",
   "nachbefund-nur-offene",
@@ -305,6 +306,7 @@
   "vorbefund-datum",
   "vorbefund-mammo-uebernahme",
   "vorbefund-standard-zustand-nach",
+  "vorschlag-einarbeiten",
   "wid-erguss",
   "wid-ki-pathologie",
   "widerspruch-andere-seite",
@@ -2306,6 +2308,98 @@
   },
   "WA-WAHL-JE-DIAGNOSE": {
    "fp": "83118507e47f7173",
+   "vermerk": ""
+  },
+  "RH1-VORSCHLAG-UEBERNEHMEN": {
+   "fp": "cec6571d51246639",
+   "vermerk": ""
+  },
+  "RH1-VORSCHLAG-EINARBEITEN-EINZELN": {
+   "fp": "c8c192c907e8b73e",
+   "vermerk": ""
+  },
+  "RH1-VORSCHLAG-EINARBEITEN-ALLE": {
+   "fp": "ae8248dbd958d9fe",
+   "vermerk": ""
+  },
+  "RH1-VORSCHLAG-EINARBEITEN-SENF-WORT": {
+   "fp": "0ee65491ec620702",
+   "vermerk": ""
+  },
+  "RH1-ERST-UEBERNEHMEN-DANN-EINARBEITEN": {
+   "fp": "b03b10eebd91c8e7",
+   "vermerk": ""
+  },
+  "RH1-EINARBEITEN-RUECKGAENGIG": {
+   "fp": "5cf5716bbdbb5440",
+   "vermerk": ""
+  },
+  "RH1-EINARBEITEN-DANN-ANDERER-GRAD": {
+   "fp": "5ec2c58943240ec0",
+   "vermerk": ""
+  },
+  "RH1-ANDERER-GRAD-DANN-EINARBEITEN": {
+   "fp": "5d46fdb7c7a0ede0",
+   "vermerk": ""
+  },
+  "RH1-LISTHESIS-DIKTIERT": {
+   "fp": "075787db086631d2",
+   "vermerk": ""
+  },
+  "LWS-KEINE-LISTHESIS": {
+   "fp": "641218ccdea15cab",
+   "vermerk": ""
+  },
+  "KNIE-ERGUSS-EINARBEITEN": {
+   "fp": "feac57d3e6308831",
+   "vermerk": ""
+  },
+  "KNIE-ERGUSS-DIKTIERT-WIE-EINARBEITEN": {
+   "fp": "8835cda7b5d989f6",
+   "vermerk": ""
+  },
+  "KNIE-ERGUSS-EINARBEITEN-ANDERER-GRAD": {
+   "fp": "0be5ed3c391f281d",
+   "vermerk": ""
+  },
+  "KOMBI-LWS-KNIE-EINARBEITEN": {
+   "fp": "af62b186bc439f15",
+   "vermerk": ""
+  },
+  "KNIE-FISSUR-NUR-EINZELN": {
+   "fp": "7d9fa25019e5a85f",
+   "vermerk": ""
+  },
+  "KNIE-FISSUR-EINZELN-EINARBEITEN": {
+   "fp": "c73779e94512ca2d",
+   "vermerk": ""
+  },
+  "RH1-EINARBEITEN-KP": {
+   "fp": "27c44150666eab49",
+   "vermerk": ""
+  },
+  "RH1-KOMPAKT-EINARBEITEN-KP": {
+   "fp": "100ae81950712552",
+   "vermerk": ""
+  },
+  "RH1-KOMPAKT-VORSCHLAG-UNVERAENDERT-KP": {
+   "fp": "89d7803ce0fac49e",
+   "vermerk": ""
+  },
+  "KNIE-ERGUSS-KOMPAKT-EINARBEITEN-KP": {
+   "fp": "1227e2a8c80f6786",
+   "vermerk": ""
+  },
+  "SAMMELNAME-PATELLA-EINARBEITEN": {
+   "fp": "46097a5cb06e6f59",
+   "vermerk": ""
+  },
+  "GANZ-RH1-EINARBEITEN": {
+   "fp": "1287a4a66a3638ea",
+   "vermerk": ""
+  },
+  "GANZ-RH1-EINARBEITEN-ANDERER-GRAD": {
+   "fp": "2630933ce787b7c0",
    "vermerk": ""
   }
  },

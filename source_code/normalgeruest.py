@@ -1369,7 +1369,9 @@ def wirbelsaeule_wortlaut(satz, titel):
 _STELLUNG_TEIL = [(re.compile(r"\bnach Anzahl, Form, Größe und Stellung zueinander regelrecht"), "nach Anzahl, Form und Größe regelrecht"),
                   (re.compile(r"\bAnzahl, Form, Größe und Stellung zueinander regelrecht"), "Anzahl, Form und Größe regelrecht"),
                   (re.compile(r"\bregulär nach Anzahl, Form und Stellung zueinander"), "regulär nach Anzahl und Form")]
-_LISTHESE = re.compile(r"listhese|wirbelgleiten|ventralversatz|dorsalversatz|(?:ventral|dorsal)er\s+versatz", re.I)
+# kaiscribe-vorschlag-einarbeiten-n1 (Georg 25.12.2026, RH1 LWS): auch die Ordi-Schreibweise „Retrolisthesis“/„Spondylolisthesis“
+# (vorher nur „…listhese“ → „Stellung zueinander regelrecht“ blieb bei Diktat und Vorschlag stehen)
+_LISTHESE = re.compile(r"listhes(?:is|e)|wirbelgleiten|gleitwirbel|ventralversatz|dorsalversatz|(?:ventral|dorsal)er\s+versatz", re.I)
 
 
 def _listhese_stellung(t, bef, rumpf):

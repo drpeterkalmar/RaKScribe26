@@ -1657,8 +1657,8 @@ cn("rg + Knie → Nur-Befund-Ansicht: Diktatfenster aus, Leiste links + Aufnahme
    and o.get("kopf_sichtbar") is True and "Aufnahme" in str(o.get("aufnahme_knopf")), json.dumps(o, ensure_ascii=False)[:500])
 cn("Gerüst beim Öffnen sichtbar (Titel, Normaltext, Ergebnis)", tn("offen").startswith("## Kniegelenk rechts")
    and "## Ergebnis" in tn("offen"), tn("offen")[:300])
-cn("Leiste: ✓ ≡ ⊘ S ⇄ ↶ ⏎ ⚠✕ (+ ⋯)", sorted(o.get("leiste") or []) == sorted(
-   ["unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "seite_wechseln", "rueckgaengig", "fertig", "pruef_weg"]),
+cn("Leiste: ✓ ≡ ⊘ S S✎ ⇄ ↶ ⏎ ⚠✕ (+ ⋯)", sorted(o.get("leiste") or []) == sorted(
+   ["unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "senf_einarbeiten", "seite_wechseln", "rueckgaengig", "fertig", "pruef_weg"]),
    str(o.get("leiste")))
 te = tn("eingearbeitet")
 # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen Diagnose und du beschreibst“): diktierte Diagnose →

@@ -158,6 +158,7 @@ def leisten_text(ereignis, saetze=0, titel_cursor=""):
             "rueckgaengig": "Rückgängig.",
             "senf_alle": "Vorschlag übernehmen.",
             "neu_ordnen": "Befund neu ordnen.",             # kaiscribe-ganzes-diktat-n1
+            "senf_einarbeiten": "Vorschlag einarbeiten.",  # kaiscribe-vorschlag-einarbeiten-n1 (Georg 25.12.2026)
             "pruef_weg": "Prüfzeile weg.",                 # kaiscribe-senf-korrigieren-pruefzeile-n1
             "unveraendert": "Unverändert zur Voruntersuchung."}.get(ereignis)
 

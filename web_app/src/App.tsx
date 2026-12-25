@@ -2459,6 +2459,10 @@ export default function App() {
               ))}
               {!!nbStand?.senf?.length && (   /* Teil B §8: Senf nummeriert je Untersuchung – Knopf = Sprachbefehl */
                 <div className="nb-senf" aria-label="Vorschlag">
+                  {nbStand.einarbeiten && (   /* Georg 25.12.2026: „eine option wo du den text auch mitänderst“ */
+                    <button className="nb-senf-knopf" disabled={!ueFall || status === 'processing'} title="„Vorschlag einarbeiten“ – alle Punkte wie diktiert (⚠ nur einzeln)"
+                      onMouseDown={e => e.preventDefault()} onClick={() => nbSchritt(Promise.resolve({ art: 'diktat', text: 'Vorschlag einarbeiten.' }))}>alle einarbeiten</button>
+                  )}
                   {senfGruppen(nbStand.senf).map(g => (
                     <div key={g.untersuchung} className="nb-senf-gruppe">
                       <div className="nb-senf-titel">Vorschlag · {g.untersuchung}</div>
@@ -2469,6 +2473,10 @@ export default function App() {
                           <span className="nb-senf-text">{senfZeile(x)}</span>
                           <button className="nb-senf-knopf" disabled={x.uebernommen || !ueFall || status === 'processing'} title={`„${senfText(x.nr, 'uebernehmen')}“`}
                             onMouseDown={e => e.preventDefault()} onClick={() => nbSchritt(Promise.resolve({ art: 'diktat', text: senfText(x.nr, 'uebernehmen') }))}>{x.uebernommen ? '✓' : 'übernehmen'}</button>
+                          {nbStand.einarbeiten && (
+                            <button className="nb-senf-knopf" disabled={x.eingearbeitet || !ueFall || status === 'processing'} title={`„${senfText(x.nr, 'einarbeiten')}“ – wie diktiert, Text wird angepasst`}
+                              onMouseDown={e => e.preventDefault()} onClick={() => nbSchritt(Promise.resolve({ art: 'diktat', text: senfText(x.nr, 'einarbeiten') }))}>{x.eingearbeitet ? '✓ eingearbeitet' : 'einarbeiten'}</button>
+                          )}
                           <button className="nb-senf-knopf" disabled={x.falsch || !ueFall || status === 'processing'} title={`„${senfText(x.nr, 'falsch')}“ – wird gesammelt`}
                             onMouseDown={e => e.preventDefault()} onClick={() => nbSchritt(Promise.resolve({ art: 'diktat', text: senfText(x.nr, 'falsch') }))}>{x.falsch ? '✗ falsch' : 'falsch'}</button>
                         </div>

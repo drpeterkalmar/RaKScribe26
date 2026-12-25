@@ -17,7 +17,7 @@ export type NbStand = {
   hinweise: string[]; notizen: string[]; meldungen: string[]; ziel: 'vidierliste' | 'schreibraum' | null; fertig: boolean;
   saetze: number; befehle: number; fassung?: string;
   // Teil B (kaiscribe-grundgeruest-bau-b): §8 Senf per Sprache, §9 „Unverändert zur Voruntersuchung“
-  standard?: [number, number][]; senf?: SenfPunkt[]; senf_falsch?: { nr: number }[]; stt_hinweise?: string[];
+  standard?: [number, number][]; senf?: SenfPunkt[]; einarbeiten?: boolean; senf_falsch?: { nr: number }[]; stt_hinweise?: string[];
   standardisiert?: [string, string][]; vorbefund_nachladen?: boolean;
   // kaiscribe-diagnose-beschreibung-n1: fehlende KI-Antworten (Diagnose → Beschreibung) und ergänzte Sätze
   prompts?: NbPrompt[]; system_beschreibung?: string; beschrieben?: string[];
@@ -107,7 +107,7 @@ export class NbGanz<E> {
 export const ganzNochmal = (a: NbAntworten): void => {
   for (const k of Object.keys(a)) { const x = a[k]; if (typeof x !== 'string' && x.ganz) delete a[k]; }
 };
-export type SenfPunkt = { nr: number; untersuchung: string; befund: string; ergebnis: string; sperre: string; uebernommen: boolean; falsch: boolean };
+export type SenfPunkt = { nr: number; untersuchung: string; befund: string; ergebnis: string; sperre: string; uebernommen: boolean; falsch: boolean; eingearbeitet?: boolean };
 export type NbZiel = 'vidierliste' | 'schreibraum';
 export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string; schalter?: string };
 
@@ -144,6 +144,7 @@ export function leistenText(ereignis: string, o: { saetze: number; titelAmCursor
     case 'seite_wechseln': return 'Seite wechseln.';
     case 'rueckgaengig': return 'Rückgängig.';
     case 'senf_alle': return 'Vorschlag übernehmen.';   // senf-rahmen-ohne-wort-n1                          // Teil B §8 (ohne ⚠/Trauma/Tumor)
+    case 'senf_einarbeiten': return 'Vorschlag einarbeiten.';   // Georg 25.12.2026: wirkt wie diktiert
     case 'unveraendert': return 'Unverändert zur Voruntersuchung.';       // Teil B §9
     case 'neu_ordnen': return 'Befund neu ordnen.';                        // kaiscribe-ganzes-diktat-n1
     case 'pruef_weg': return 'Prüfzeile weg.';                             // kaiscribe-senf-korrigieren-pruefzeile-n1
@@ -229,7 +230,7 @@ export function markeAus(text: string, von: number, bis: number): { alt: string;
 }
 
 /** Teil B §8: Senf-Punkt-Knöpfe = derselbe Sprachbefehl („Senf 2 übernehmen.“ / „Senf 2 falsch.“). */
-export const senfText = (nr: number, art: 'uebernehmen' | 'falsch'): string => `Vorschlag ${nr} ${art === 'falsch' ? 'falsch' : 'übernehmen'}.`;
+export const senfText = (nr: number, art: 'uebernehmen' | 'falsch' | 'einarbeiten'): string => `Vorschlag ${nr} ${art === 'uebernehmen' ? 'übernehmen' : art}.`;
 
 /** Gruppen je Untersuchung für die Anzeige (Nummern laufen über alle Untersuchungen). */
 export function senfGruppen(p: SenfPunkt[] | undefined): { untersuchung: string; punkte: SenfPunkt[] }[] {
@@ -249,7 +250,7 @@ export const senfZeile = (x: SenfPunkt): string => (x.befund || '') + (x.ergebni
 export function sttPhrasen<T extends { medical: string[]; chirp: string[] }>(basis: T, hinweise: string[] | undefined, nb: boolean): T {
   if (!nb) return basis;
   const h = (hinweise || []).filter(w => w && !basis.chirp.includes(w));
-  const befehle = ['Vorschlag übernehmen', 'Vorschlag falsch', 'Senf übernehmen', 'Senf in den Text übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
+  const befehle = ['Vorschlag übernehmen', 'Vorschlag einarbeiten', 'Vorschlag falsch', 'Senf übernehmen', 'Senf in den Text übernehmen', 'Senf falsch', 'unverändert zur Voruntersuchung'];
   return { ...basis, medical: [...basis.medical, ...h, ...befehle], chirp: [...basis.chirp, ...h.slice(0, 20), ...befehle] };
 }
 
