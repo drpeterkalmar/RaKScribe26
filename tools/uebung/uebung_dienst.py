@@ -287,6 +287,8 @@ class Dienst:
         kw = {"senf": senf} if "senf" in BK.fassung(quelle).nur_befund.__code__.co_varnames else {}
         if antworten is not None:          # diagnose-beschreibung-n1 (Fassung entscheidet, ob sie den Schritt kennt)
             kw["antworten"] = antworten
+        if kuerzel and "uebung" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # ganzes-diktat-n1: Schalter je Kürzel
+            kw["uebung"] = kuerzel
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
@@ -308,12 +310,17 @@ class Dienst:
                                  for a, n in erg.get("standardisiert") or []]
         # diagnose-beschreibung-n1: Prompts gehen maskiert an den Browser (id = Schlüssel des ungemaskten Prompts, damit
         # die Antwort beim nächsten Aufruf passt); Beschreibungen wie die übrigen Texte maskiert
-        erg["prompts"] = [{"id": str(p.get("id") or ""), "prompt": K.anzeige_maske(str(p.get("prompt") or ""), namen, geb)}
+        erg["prompts"] = [{"id": str(p.get("id") or ""), "prompt": K.anzeige_maske(str(p.get("prompt") or ""), namen, geb),
+                           **{x: p[x] for x in ("modell", "effort", "ganz") if p.get(x)}}
                           for p in erg.get("prompts") or [] if isinstance(p, dict)]
         for x in ("beschrieben", "hinweise_beschreibung"):
             erg[x] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get(x) or []]
         erg["beschreibungen"] = [{k2: (K.anzeige_maske(v, namen, geb) if isinstance(v, str) else v) for k2, v in b.items()}
                                  for b in erg.get("beschreibungen") or [] if isinstance(b, dict)]
+        g = erg.get("ganzes_diktat")
+        if isinstance(g, dict) and g:                  # kaiscribe-ganzes-diktat-n1: Prüfpunkte (nur Schreibraum)
+            erg["ganzes_diktat"] = {"weg": str(g.get("weg") or ""), "fehler": len(g.get("fehler") or []),
+                                    "pruefen": [K.anzeige_maske(str(h), namen, geb) for h in g.get("pruefen") or []]}
         if erg.get("prompts"):
             erg["system_beschreibung"] = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
         try:
@@ -427,7 +434,7 @@ class Dienst:
         os.makedirs(os.path.dirname(p), exist_ok=True)
         sp.speichern(p, d)
 
-    def sp_abgabe(self, tag, fid, kuerzel, befund, ereignisse, basis="", version=None):
+    def sp_abgabe(self, tag, fid, kuerzel, befund, ereignisse, basis="", version=None, antworten=None):
         """Nur-Befund-Abgabe → neue Fassung im Schreibarbeitsplatz (Bereiche aus nur_befund, wenn das Feld = Rechenstand,
         sonst Herkunft über den Satz-Vergleich). → Version oder None."""
         sp = self.sp_modul(version)
@@ -435,9 +442,10 @@ class Dienst:
             return None
         stand = None
         try:
-            st = self.nur_befund(tag, fid, ereignisse, version, basis=basis, kuerzel=kuerzel)
+            st = self.nur_befund(tag, fid, ereignisse, version, basis=basis, kuerzel=kuerzel, antworten=antworten)
             if st and st.get("text", "").strip() == befund.strip():
-                stand = {k: st.get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen")}
+                stand = {k: st.get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen", "ganzes_diktat")
+                         if k != "ganzes_diktat" or st.get(k)}
             elif st:
                 stand = {"notizen": st.get("notizen") or []}
         except Exception:   # noqa: BLE001 – Schreibplatz ist Zusatz, die Abgabe gilt trotzdem
@@ -526,7 +534,7 @@ def _nb_antworten(roh):
     False (kaputt)."""
     if roh is None:
         return None
-    if not isinstance(roh, dict) or len(roh) > 40:
+    if not isinstance(roh, dict) or len(roh) > 200:
         return False
     out = {}
     for k_, v in roh.items():
@@ -553,6 +561,8 @@ def _ereignisse(ev):
         x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}
         if x["art"] == "pruef_weg":            # kaiscribe-senf-korrigieren-pruefzeile-n1: × an einer roten Prüfzeile
             x["zeile"] = str(e.get("zeile") or "")[:1000]
+        if e.get("gesehen"):                   # ganzes-diktat-n1: rechte Seite beim Diktat („Streiche Punkt 3“)
+            x["gesehen"] = str(e["gesehen"])[:8000]
         if x["art"] == "ersetzen":
             x["alt"] = str(e.get("alt") or "")[:4000]
             x["nr"] = int(e["nr"]) if isinstance(e.get("nr"), int) and 0 <= e["nr"] < 1000 else None
@@ -1033,7 +1043,8 @@ class Handler(BaseHTTPRequestHandler):
                 ev = _ereignisse(body["ereignisse"])
                 if ev is not None:
                     try:
-                        sp_v = d.sp_abgabe(tag, fid, k, befund, ev, str(body.get("basis") or "")[:60000], version)
+                        sp_v = d.sp_abgabe(tag, fid, k, befund, ev, str(body.get("basis") or "")[:60000], version,
+                                           antworten=_nb_antworten(body.get("antworten")) or None)
                     except (OSError, ValueError):
                         sp_v = None
             return self._json(200, {"ok": True, "ablage": os.path.basename(stamm) + ".docx", "versuch": n,

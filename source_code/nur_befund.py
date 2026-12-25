@@ -2532,7 +2532,7 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
     """kaiscribe-ganzes-diktat-n1: ganzes Diktat → Befund (ganzes_diktat.schritt) auf dem regelbasierten Stand alt (Titel,
     Reihenfolge, Rückfall). None = nicht zuständig (nichts diktiert, Mammo/DEXA/Nervensono, „Nur Text“, ohne Gerüst)."""
     log = prot.log()
-    if (not log and not prot.neu_ordnen) or not (intern or "").strip() or any(op[0] == "nur_text" for op in ops):
+    if not log or not (intern or "").strip() or any(op[0] == "nur_text" for op in ops):
         return None
     # Mammo/Mamma-Sono/DEXA behalten ihre eigenen Regeln: ihre Abschnitte sieht die KI nicht (fremd = nur für die Prüfung)
     fremd = _teile_text(list(mammo)) if mammo else ""

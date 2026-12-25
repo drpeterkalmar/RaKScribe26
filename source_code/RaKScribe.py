@@ -5453,7 +5453,7 @@ class RaKScribeApp(ctk.CTk):
                                            justify="left")
         self.nb_leiste = ctk.CTkFrame(rc, fg_color=BGC_ELEV, width=48, corner_radius=10)
         self.nb_knoepfe = {}
-        for z in _nbs.leiste():
+        for z in _nbs.leiste(getattr(getattr(self, "_cas", None), "benutzer", "")):
             b = ctk.CTkButton(self.nb_leiste, text=z.get("zeichen", "?"), width=38, height=38, corner_radius=8,
                               font=(UI_FONT, 17, "bold"), fg_color="transparent", hover_color=BGC_CARD,
                               text_color=TEXT_PRIMARY, command=lambda e=z.get("ereignis"): self._nb_leiste(e))
@@ -5895,9 +5895,12 @@ class RaKScribeApp(ctk.CTk):
         def kein_gemini(_p, _s=None):
             raise RuntimeError("kein Gemini")            # Peter 23.11.2026 (ohne-gemini): nie Gemini-Rückfall → ohne KI
 
-        def modell(prompt, system):
+        def modell(prompt, system, p=None):
             if weiche is None or weiche.anbieter != "anthropic" or getattr(weiche, "sender", None) is None:
                 raise RuntimeError("kein Claude")       # Gemini-Handschalter / kein Schlüssel: nie Gemini → ohne KI
+            if p and p.get("ganz"):                     # kaiscribe-ganzes-diktat-n1: eigenes Modell/Denktiefe, kurze Frist
+                return weiche(prompt, system, rolle="beschreibung", gemini=kein_gemini, modell=p.get("modell"),
+                              effort=p.get("effort"), frist=20)
             return weiche(prompt, system, rolle="beschreibung", gemini=kein_gemini)
 
         def lauf():
@@ -6150,6 +6153,8 @@ class RaKScribeApp(ctk.CTk):
                                                          list(getattr(a, "leistungen", None) or []))
         except Exception:
             log_exception("[SEITE] Leistungsseite nicht geprüft")
+        gd_st = getattr(getattr(getattr(self, "_nb", None), "stand", None), "ganzes_diktat", None) or {}
+        self._nb_eol_leistung = list(self._nb_eol_leistung) + list(gd_st.get("pruefen") or [])   # ganzes-diktat-n1 → Schreibraum
         if not self._nb_aktiv() or getattr(self, "_kompakt", False):   # kp-Kompakt: Prüfzeilen-Schutz wie bisher (Peters Wort)
             return text
         pz = _nbf.pruefzeilen(text)

@@ -78,11 +78,25 @@ def attrappe_beschreibung(prompt):
     return json.dumps({"ersetzen": ers, "ergaenzen": []}, ensure_ascii=False)
 
 
+def attrappe_ganz(prompt):
+    """kaiscribe-ganzes-diktat-n1: feste Antwort eines Falls mit Feld „ganz“ ([{diktat, antwort, reparatur}], diktat = Inhalt
+    von <diktat> wörtlich). Ohne solchen Fall unbrauchbar → der regelbasierte Befund bleibt (Ordi-Wortlaut, Schalter aus)."""
+    d = prompt.rsplit("<diktat>", 1)[1].split("</diktat>")[0].strip()
+    for fall in faelle_lesen():
+        for g in fall.get("ganz") or []:
+            if g["diktat"].strip() == d:
+                return json.dumps(g["reparatur"] if "<pruefung>" in prompt and g.get("reparatur") else g["antwort"],
+                                  ensure_ascii=False)
+    return "keine Antwort"
+
+
 def attrappe(prompt):
     """Modell-Attrappe der Soll-Fälle (deterministisch, EXE und Browser gleich): Titel = <untersuchung>, Befund = die
     diktierten Sätze (ohne „Region:“), Ergebnis = erster diktierter Satz. Beschreibungs-Schritt: attrappe_beschreibung."""
     if prompt.lstrip().startswith("Du beschreibst diktierte Diagnosen"):
         return attrappe_beschreibung(prompt)
+    if prompt.lstrip().startswith("Du schreibst aus dem ganzen Diktat"):
+        return attrappe_ganz(prompt)
     u = prompt.rsplit("<untersuchung>", 1)[1].split("</untersuchung>")[0].strip() if "<untersuchung>" in prompt else "Befund"
     d = prompt.rsplit("<diktat>", 1)[1].split("</diktat>")[0] if "<diktat>" in prompt else ""
     d = " ".join(d.split())
@@ -109,16 +123,15 @@ def exe_ist(f, fall):
     if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
         # diagnose-beschreibung-n1: Beschreibungs-Schritt an wie in EXE und Übung (Antworten von der Attrappe, ≡ Browser)
         ant = {}
-        st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
-                          senf=fall.get("senf"), antworten=ant) or {}
-        for _r in range(2):
+        kw = {"uebung": fall["uebung"]} if fall.get("uebung") else {}     # ganzes-diktat-n1: angemeldetes Kürzel der Übung
+        for _r in range(6 if kw else 3):
+            st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
+                              senf=fall.get("senf"), antworten=ant, basis=fall.get("basis") or "", **kw) or {}
             offen = [p for p in st.get("prompts") or [] if p["id"] not in ant]
             if not offen:
                 break
             for p in offen:
                 ant[p["id"]] = attrappe(p["prompt"])
-            st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
-                              senf=fall.get("senf"), antworten=ant) or {}
         with f._eingesetzt():                       # Befundfeld nummeriert das Ergebnis ab 2 Punkten (wie EXE/Web, nummern-zeller)
             import befund_regeln as br  # noqa: PLC0415
             text = br.ergebnis_nummerieren(st.get("text", ""))
@@ -127,6 +140,8 @@ def exe_ist(f, fall):
                "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
                "satz_falsch": [x.get("nr") for x in st.get("satz_falsch") or []],          # Satz-Bibliothek „Satz N falsch“
                "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
+        if "soll_ganz" in fall:                     # Weg + Prüfpunkte des ganzen Diktats
+            aus["ganz"] = dict(st.get("ganzes_diktat") or {}, fehler=None)
         if "soll_risiko" in fall:                   # kaiscribe-seitenregel-n1: Prüfzeilen im Schreibraum (Gründe)
             aus["risiko"] = risiko_ist(f, st, [dict(e) for e in fall.get("ereignisse") or []], leist, kz)
         if "soll_schreibplatz" in fall:             # grundgeruest-bau-c §12: Schreibarbeitsplatz aus demselben Stand
@@ -297,6 +312,10 @@ def vergleichen(fall, ist):
         return False, f"Tagesliste (alt → Standard) ≠ Soll: {ist.get('standardisiert')}"
     if "soll_risiko" in fall and list(ist.get("risiko") or []) != list(fall["soll_risiko"]):
         return False, f"Schreibraum-Prüfzeilen ≠ Soll: {ist.get('risiko')}"
+    if "soll_ganz" in fall:                             # kaiscribe-ganzes-diktat-n1: {weg, pruefen}
+        g = ist.get("ganz") or {}
+        if any(g.get(k) != v for k, v in fall["soll_ganz"].items()):
+            return False, f"Ganzes Diktat ≠ Soll: {g}"
     for k, v in (fall.get("soll_schreibplatz") or {}).items():          # grundgeruest-bau-c §12
         if (ist.get("schreibplatz") or {}).get(k) != v:
             return False, f"Schreibplatz {k} ≠ Soll: {(ist.get('schreibplatz') or {}).get(k)}"

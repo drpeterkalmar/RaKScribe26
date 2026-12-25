@@ -61,7 +61,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, LEISTE, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
+import { nbAktiv, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
@@ -1416,6 +1416,9 @@ export default function App() {
   const nbBasisRef = useRef<string>('');             // von Hand geänderter Stand ('' = Gerüst des Falls)
   const nbLetzterRef = useRef<string | null>(null);  // zuletzt von KaiScribe gesetzter Text (≠ Feld → von Hand geändert)
   const nbOffenRef = useRef<number>(0);
+  const nbGanzRef = useRef<NbGanz<NbEreignis> | null>(null);      // laufender KI-Lauf „ganzes Diktat“ (blockiert das Diktat nie)
+  const nbGanzStandRef = useRef<NbStand | null>(null);             // fertig, während gerade weitergesprochen wird → danach zeigen
+  const [nbGanzLaeuft, setNbGanzLaeuft] = useState<boolean>(false);
   const nbKetteRef = useRef<Promise<void>>(Promise.resolve());
   const nbEolRef = useRef<EolVormerkung>(new EolVormerkung());
   const nbAufnahmeRef = useRef<boolean>(false);
@@ -1538,7 +1541,8 @@ export default function App() {
       const nbJetzt = nbAnRef.current;
       const j = await d.abgabe(ueTag, f.id, text, transcript,
         nbJetzt ? { ziel: nbZielRef.current, notizen: nbStand?.notizen || [], ereignisse: nbEvRef.current,   // bau-c §12
-          ...(nbBasisRef.current ? { basis: nbBasisRef.current } : {}) } : {});
+          ...(nbBasisRef.current ? { basis: nbBasisRef.current } : {}),
+          ...(nbStand?.ganzes_diktat?.weg ? { antworten: nbAntRef.current } : {}) } : {});
       // grundgeruest-bau-c §12: ganze Aufnahme (Datei vollständig, auch Sprachbefehle) zur Schreibplatz-Fassung ablegen
       const ton = pufferRef.current.ansicht();
       if (nbJetzt && j.sp_version && ton.length > 1600) {
@@ -1588,11 +1592,16 @@ export default function App() {
     }
     const evs = [...nbEvRef.current, ev];
     const basis = nbBasisRef.current, ant = nbAntRef.current;
+    ganzNochmal(ant);
+    if (/punkt/i.test(ev.text) && structuredReportRef.current) ev.gesehen = structuredReportRef.current.slice(0, 8000);   // „Streiche Punkt 3“
     const st = await d.nurBefund(ueTagRef.current, f.id, evs, basis, ant);
     if (f !== ueFallRef.current) return;
     nbEvRef.current = evs;
     if (ev.art === 'ersetzen') setNbMarke(null);
+    nbGanzStandRef.current = null;
+    if (nbGanzRef.current && !nbGanzRef.current.passt(st, evs)) nbGanzAus();
     nbAnwenden(st);
+    if (st.prompts?.some(p => p.ganz)) { if (!nbGanzRef.current) nbGanzStart(st, evs, basis); return; }
     // kaiscribe-diagnose-beschreibung-n1: diktierte Diagnose → Beschreibung (KI wie der klassische Weg, Dienst prüft)
     if (st.prompts && st.prompts.length) {
       setStatusText('Beschreibung zur Diagnose wird ergänzt …');
@@ -1603,6 +1612,49 @@ export default function App() {
       nbAnwenden(st2);
       if (st2.beschrieben && st2.beschrieben.length) setStatusText('Beschreibung aus der Diagnose ergänzt – bitte prüfen');
     }
+  };
+  // ── kaiscribe-ganzes-diktat-n1: die KI liest das ganze Diktat, sobald ein Abschnitt fertig ist (Diktatpause) – weiter diktieren
+  //    geht sofort; EOL/Vorschau warten auf das Ergebnis (höchstens die Frist, dann regelbasierter Befund + Prüfzeile)
+  const nbGanzAus = () => { nbGanzRef.current?.abbrechen(); nbGanzRef.current = null; setNbGanzLaeuft(false); };
+  /** offene Schritte inkl. KI-Lauf (für EOL, Vorschau, „✓ fertig“) */
+  const nbAlle = () => nbOffenRef.current + (nbGanzRef.current ? 1 : 0);
+  const nbGanzStart = (st0: NbStand, evs: NbEreignis[], basis: string) => {
+    const d = ueDienstRef.current, f = ueFallRef.current, tag = ueTagRef.current, ant = nbAntRef.current;
+    if (!d || !f) return;
+    const g = new NbGanz<NbEreignis>(evs);
+    nbGanzRef.current = g; setNbGanzLaeuft(true);
+    setStatusText('⟳ Befund wird geordnet …');
+    const ki = kiAnbieterAusSpeicher();
+    void g.lauf(st0, ant, (e, a) => d.nurBefund(tag, f.id, e, basis, a),
+      (p, sys, signal) => versucheAnthropic('gen', p.prompt, sys,
+        ki ? { ...ki, anbieter: 'anthropic', fristMs: 20000, ...(p.modell ? { modell: p.modell } : {}), ...(p.effort ? { effort: p.effort } : {}) } : ki, undefined, signal))
+      .then(st => {
+        if (!st || nbGanzRef.current !== g || f !== ueFallRef.current) return;
+        if (structuredReportRef.current !== nbLetzterRef.current || nbEvRef.current !== g.evs) return;   // inzwischen von Hand geändert
+        nbGanzStandRef.current = st;
+        if (!nbVorschauRef.current) nbGanzZeigen();      // während des Sprechens steht die Live-Vorschau → nach dem Abschnitt
+      })
+      .catch((err: unknown) => { if (nbGanzRef.current === g) setStatusText('⚠ Befund nicht neu geordnet: ' + fehlermeldung(err)); })
+      .finally(() => {
+        if (nbGanzRef.current !== g) return;
+        nbGanzRef.current = null; setNbGanzLaeuft(false);
+        nbNachSchritt();
+      });
+  };
+  const nbGanzZeigen = () => {
+    const st = nbGanzStandRef.current;
+    nbGanzStandRef.current = null;
+    if (!st || structuredReportRef.current !== nbLetzterRef.current) return;
+    nbAnwenden(st);
+    const n = st.ganzes_diktat?.pruefen?.length || 0;
+    setStatusText(st.ganzes_diktat?.weg === 'ohne_ki' ? '⚠ KI nicht erreichbar – Befund ohne KI eingearbeitet, bitte prüfen'
+      : n ? `Befund geordnet – ${n} Punkt(e) zum Prüfen im Schreibraum: ${st.ganzes_diktat?.pruefen?.[0] || ''}` : '✓ Befund geordnet');
+  };
+  /** nach jedem Schritt: fertiges KI-Ergebnis zeigen, vorgemerkte EOL/Vorschau ausführen */
+  const nbNachSchritt = () => {
+    if (!nbOffenRef.current && nbGanzStandRef.current && !nbVorschauRef.current) nbGanzZeigen();
+    nbFertigPruefen();
+    if (druckWunschRef.current && !nbAlle()) { druckWunschRef.current = false; setTimeout(() => druckOeffnenRef.current(), 0); }
   };
   const nbNachdiktatRef = useRef<string>('');
   const nbSchritt = (quelle: Promise<NbEreignis | null>) => {
@@ -1618,8 +1670,7 @@ export default function App() {
       if (ev && fall === ueFallRef.current) await nbRechnen(ev);
     }).catch((err: unknown) => { setStatusText('⚠ Einarbeitung fehlgeschlagen: ' + fehlermeldung(err)); })
       .finally(() => {
-        nbOffenSetzen(nbOffenRef.current - 1); nbFertigPruefen();
-        if (druckWunschRef.current && !nbOffenRef.current) { druckWunschRef.current = false; setTimeout(() => druckOeffnenRef.current(), 0); }
+        nbOffenSetzen(nbOffenRef.current - 1); nbNachSchritt();
       });
   };
   /** §3: vorgemerkte EOL ausführen, sobald alles eingearbeitet ist (rote Zeilen blockieren nicht). */
@@ -1627,8 +1678,8 @@ export default function App() {
   // SpeechMike Stop (= Pause) → EOL hing sonst für immer (kein offener Abschnitt mehr, der später noch einmal prüft)
   const nbFertigPruefen = (zu = false) => {
     const auf = !zu && (statusRef.current === 'recording' || statusRef.current === 'paused');
-    if (!auf && nbEolRef.current.eingearbeitet(nbOffenRef.current)) { setNbEolVor(false); void nbAbgeben(); }
-    else if (!nbOffenRef.current && !auf) setStatusText(s0 => (s0.startsWith('⟳') ? '✓ fertig' : s0));
+    if (!auf && nbEolRef.current.eingearbeitet(nbAlle())) { setNbEolVor(false); void nbAbgeben(); }
+    else if (!nbAlle() && !auf) setStatusText(s0 => (s0.startsWith('⟳') ? '✓ fertig' : s0));
   };
   const nbAbgeben = async () => {
     if (!structuredReportRef.current.trim()) { setStatusText('Noch kein Befund'); return; }
@@ -1642,7 +1693,7 @@ export default function App() {
       void stopRecording(true);
       return;
     }
-    if (nbEolRef.current.eol(nbOffenRef.current) === 'vorgemerkt') {
+    if (nbEolRef.current.eol(nbAlle()) === 'vorgemerkt') {
       setNbEolVor(true); setStatusText('EOL vorgemerkt – wird ausgeführt, sobald alles eingearbeitet ist');
       return;
     }
@@ -1666,7 +1717,7 @@ export default function App() {
    *  (≡ EXE: druckansicht.text_aus_befund + seiten). Speichert/sendet nichts, ändert das Befundfeld nicht. */
   const druckOeffnen = () => {
     if (!vorschauAn(ueAngemeldet)) { setStatusText('Vorschau ist für dieses Kürzel ausgeschaltet'); return; }
-    if (nbOffenRef.current) { druckWunschRef.current = true; setStatusText('Vorschau kommt, sobald alles eingearbeitet ist'); return; }
+    if (nbAlle()) { druckWunschRef.current = true; setStatusText('Vorschau kommt, sobald alles eingearbeitet ist'); return; }
     const text = sttWoerterBefund(ergebnisLueckenlos(structuredReportRef.current, null)).trim();
     setNbMenue(false);
     setDruck(druckSeiten(text, { name: ueFallRef.current?.id || '', datum: ueTagRef.current, kuerzel: ueAngemeldet, arzt: ueAngemeldet }));
@@ -1731,11 +1782,12 @@ export default function App() {
     if (fertig) {
       nbAufnahmeRef.current = false;
       setStatus('ready');
-      if (!nbOffenRef.current) nbFertigPruefen(true);
+      if (!nbOffenRef.current) { if (nbGanzStandRef.current) nbGanzZeigen(); nbFertigPruefen(true); }
     } else setStatusText(nbStatus({ aufnahme: true, pause: true, offen: nbOffenRef.current, eolVorgemerkt: nbEolRef.current.vorgemerkt }));
   };
   /** Neuer Fall: Ereignisse leeren, gemerktes Ziel, Grau-Marken des Gerüsts. */
   const nbFallStart = (tag: string, id: string) => {
+    nbGanzAus(); nbGanzStandRef.current = null;
     nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
     nbOffenSetzen(0); nbEolRef.current = new EolVormerkung(); setNbEolVor(false); nbFertigRef.current = false;
     setNbMarke(null); nbAuswahlRef.current = null; setNbStand(null); setNbTippen('');
@@ -1747,6 +1799,7 @@ export default function App() {
   };
   const nbZuruecksetzen = () => {   // ⋯ → Reset: Gerüst des Falls, alle Ereignisse weg (Strg+Z = Stand davor)
     if (!ueFallRef.current) return;
+    nbGanzAus(); nbGanzStandRef.current = null;
     nbEvRef.current = []; nbBasisRef.current = ''; nbLetzterRef.current = null;
     const d = ueDienstRef.current, f = ueFallRef.current;
     void d?.nurBefund(ueTagRef.current, f.id, []).then(st => { nbAnwenden(st); setStatusText('Gerüst wiederhergestellt'); });
@@ -2342,8 +2395,8 @@ export default function App() {
                 ? <span className="nb-sm" title={smVerbunden}><Headset size={14} /> SpeechMike verbunden</span>
                 : <button className="btn btn-ghost btn-sm nb-sm-verbinden" onClick={() => void smRef.current?.verbinden()}
                     title="SpeechMike mit dem Browser verbinden (einmal erlauben)"><Headset size={14} /> SpeechMike verbinden</button>)}
-              <span className={`nb-zustand ${nbOffen > 0 || nbEolVor ? 'laeuft' : status === 'recording' ? 'auf' : ''}`}>
-                {nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen, eolVorgemerkt: nbEolVor })}
+              <span className={`nb-zustand ${nbOffen > 0 || nbGanzLaeuft || nbEolVor ? 'laeuft' : status === 'recording' ? 'auf' : ''}`}>
+                {nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen + (nbGanzLaeuft ? 1 : 0), eolVorgemerkt: nbEolVor })}
               </span>
               {nbMarke && <span className="nb-marke-info">Ersetzt markierten Text ({nbMarke.alt.length} Zeichen)</span>}
               <span className="nb-meldung">{statusText}</span>
@@ -2352,11 +2405,11 @@ export default function App() {
           <div className={nbAn ? 'nb-reihe' : 'nb-ohne'}>
           {nbAn && (
             <nav className="nb-leiste" aria-label="Kurzbefehle">
-              {LEISTE.map(z => {
+              {leisteFuer(ueAngemeldet).map(z => {
                 const aus = !!z.folgt || (z.ereignis === 'fertig' && (!structuredReport || nbEolVor))
                   || (z.ereignis !== 'fertig' && status === 'processing');
                 return (
-                  <button key={z.zeichen} className={`nb-knopf ${z.ereignis === 'fertig' && nbOffen > 0 ? 'wartet' : ''}`} title={tooltip(z)}
+                  <button key={z.zeichen} className={`nb-knopf ${z.ereignis === 'fertig' && nbOffen + (nbGanzLaeuft ? 1 : 0) > 0 ? 'wartet' : ''}`} title={tooltip(z)}
                     aria-label={z.name} disabled={aus} onMouseDown={e => e.preventDefault()} onClick={() => nbLeiste(z.ereignis)}>{z.zeichen}</button>
                 );
               })}
@@ -2524,7 +2577,7 @@ export default function App() {
           <div className="gate-card nb-spick">
             <h3>Spickzettel – Nur Befund</h3>
             <table><tbody>
-              {LEISTE.map(z => <tr key={z.zeichen}><td className="nb-z">{z.zeichen}</td><td><b>{z.name}</b> – {z.wirkung}<br /><span className="muted">{z.sprache}{z.folgt ? ` · folgt mit ${z.folgt}` : ''}</span></td></tr>)}
+              {leisteFuer(ueAngemeldet).map(z => <tr key={z.zeichen}><td className="nb-z">{z.zeichen}</td><td><b>{z.name}</b> – {z.wirkung}<br /><span className="muted">{z.sprache}{z.folgt ? ` · folgt mit ${z.folgt}` : ''}</span></td></tr>)}
               {SPICKZETTEL.map(([a, b]) => <tr key={a}><td className="nb-z">🎙</td><td><b>{a}</b> – {b}</td></tr>)}
             </tbody></table>
             <button className="btn btn-primary" onClick={() => setNbSpick(false)}>Schließen</button>

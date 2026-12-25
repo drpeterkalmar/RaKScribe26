@@ -134,8 +134,10 @@ def vorschau_an(kuerzel):
 
 
 # ───────────────────────────── Oberfläche (≡ web_app/src/nurBefund.ts) ─────────────────────────────
-def leiste():
-    return list(nb.regeln().get("leiste") or [])
+def leiste(kuerzel=""):
+    """Zeichen mit „schalter“ (⟲ Neu ordnen) nur, wo der Schalter in der Ordi an ist (ganzes_diktat.ordi)."""
+    an = nb.gd is not None and nb.gd.an(kuerzel, uebung=False)
+    return [z for z in nb.regeln().get("leiste") or [] if not z.get("schalter") or an]
 
 
 def spickzettel():
@@ -155,6 +157,7 @@ def leisten_text(ereignis, saetze=0, titel_cursor=""):
             "seite_wechseln": "Seite wechseln.",
             "rueckgaengig": "Rückgängig.",
             "senf_alle": "Vorschlag übernehmen.",
+            "neu_ordnen": "Befund neu ordnen.",             # kaiscribe-ganzes-diktat-n1
             "pruef_weg": "Prüfzeile weg.",                 # kaiscribe-senf-korrigieren-pruefzeile-n1
             "unveraendert": "Unverändert zur Voruntersuchung."}.get(ereignis)
 
@@ -247,15 +250,16 @@ class Sitzung:
     def beschreiben(self, st, modell):
         """diagnose-beschreibung-n1 (≡ nurBefund.ts nbBeschreiben): fehlende Antworten holen (modell(prompt, system) →
         Text, wirft bei „ohne KI“) und neu rechnen. Läuft im Hintergrund-Faden; gibt den neuen Stand zurück (oder st)."""
-        for _r in range(2):
+        for _r in range(4 if any(p.get("ganz") for p in st.prompts or []) else 2):   # ganzes Diktat + eine Reparatur
             offen = [p for p in (st.prompts or []) if p["id"] not in self.antworten]
             if not offen:
                 break
             for p in offen:
                 try:
-                    self.antworten[p["id"]] = modell(p["prompt"], BESCHREIBUNG_SYSTEM)
+                    self.antworten[p["id"]] = (modell(p["prompt"], BESCHREIBUNG_SYSTEM, p) if p.get("ganz")
+                                               else modell(p["prompt"], BESCHREIBUNG_SYSTEM))
                 except Exception as e:   # noqa: BLE001 – ohne KI: Hinweisleiste, Befund bleibt wie eingearbeitet
-                    self.antworten[p["id"]] = {"ohne_ki": type(e).__name__[:40]}
+                    self.antworten[p["id"]] = {"ohne_ki": type(e).__name__[:40], **({"ganz": True} if p.get("ganz") else {})}
             st = self.rechnen(self.ereignisse)
         return st
 
@@ -299,6 +303,10 @@ class Sitzung:
         """Ein Ereignis einarbeiten. feld = jetziger Text im Befundfeld (von Hand geändert → neue Grundlage)."""
         if self.hand_geaendert(feld):
             self.basis, self.ereignisse = feld, []
+        # kaiscribe-ganzes-diktat-n1: KI war nicht erreichbar → beim nächsten Diktat/„Neu ordnen“ wieder versuchen
+        self.antworten = {k: a for k, a in self.antworten.items() if not (isinstance(a, dict) and a.get("ganz"))}
+        if feld and "punkt" in str(ev.get("text") or "").lower():
+            ev = dict(ev, gesehen=feld)         # „Streiche Punkt 3“: der Punkt, den der Arzt gerade sieht
         evs = self.ereignisse + [ev]
         st = self.rechnen(evs)
         self.ereignisse, self.stand, self.letzter = evs, st, st.text

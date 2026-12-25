@@ -330,8 +330,8 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
         if "kuerzel" in nb.fall_rendern.__code__.co_varnames:   # nervensono-n1: Arzt-Schalter (ältere Fassungen ohne)
             kw["kuerzel"] = str(kuerzel or "").strip().lower()
         gd = getattr(nb, "gd", None)
-        if gd is not None:        # kaiscribe-ganzes-diktat-n1: Schalter je Ort (Übung an, Ordi aus) – Soll-Fälle = Ordi
-            gd.UEBUNG.set(bool(uebung))
+        if gd is not None:        # kaiscribe-ganzes-diktat-n1: Schalter je Ort und angemeldetem Kürzel (Übung an, Ordi aus) – Soll-Fälle = Ordi
+            gd.UEBUNG.set(uebung or False)
         if hasattr(nb, "fall_rendern"):   # kaiscribe-nur-befund-exe-n1: derselbe Aufruf wie die EXE (nb_sitzung)
             st = nb.fall_rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None,
                                  ibl_saetze, ziel_start=ziel, **kw)

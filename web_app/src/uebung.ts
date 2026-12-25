@@ -214,7 +214,7 @@ export class UebungDienst {
   }
   // kaiscribe-grundgeruest-bau-a: Nur-Befund gibt Ziel (Vidierliste/Schreibraum) + Notizen fürs Sekretariat mit (nie im Befund)
   // grundgeruest-bau-c §12: Nur-Befund gibt zusätzlich die Ereignisse (mit Ton-Zeiten) + Basis mit → Schreibplatz-Fassung
-  abgabe(tag: string, id: string, befund: string, diktat: string, extra: { ziel?: string; notizen?: string[]; ereignisse?: NbEreignis[]; basis?: string } = {}) {
+  abgabe(tag: string, id: string, befund: string, diktat: string, extra: { ziel?: string; notizen?: string[]; ereignisse?: NbEreignis[]; basis?: string; antworten?: KetteAntworten } = {}) {
     return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen; sp_version?: number }>('/api/abgabe',
       { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...extra, ...(this.probe ? { probe: true } : {}) }) });
   }

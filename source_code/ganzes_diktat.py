@@ -30,7 +30,7 @@ import normalgeruest as ng
 
 ANFANG = "Du schreibst aus dem ganzen Diktat eines Radiologen den vollständigen Befund"   # = llm_anbieter/llmAnbieter.ts
 SYSTEM = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
-UEBUNG = contextvars.ContextVar("ganzes_diktat_uebung", default=False)     # der Übungsdienst setzt True
+UEBUNG = contextvars.ContextVar("ganzes_diktat_uebung", default=False)     # Übungsdienst: angemeldetes Kürzel (bzw. True)
 
 AUFTRAG = ANFANG + """ (österreichische Röntgenordination). Der Arzt \
 diktiert nur Diagnosen, oft alles in einem Zug mit Kommas, ohne „Punkt“ und ohne Ansage. Lies zuerst das GANZE Diktat, dann schreib.
@@ -101,6 +101,7 @@ Behebe genau diese Punkte und gib die vollständige, verbesserte Antwort im selb
 """
 
 
+NEU_ORDNEN = "Befund neu ordnen: Zuordnung, Reihenfolge und Widersprüche noch einmal prüfen, nichts Diktiertes weglassen."
 NICHT = re.compile(r"mammogra|mamma|tomosynth|dexa|osteodensito|knochendichte", re.I)     # eigene Regeln – alter Weg
 _WEG = ("notiz", "fertig", "pruef_weg", "zur_korrektur", "direkt_vidieren", "senf_falsch", "satz_falsch", "titel", "titel_ersetzen",
         "nur_text", "funktion", "unveraendert")                                  # erledigt der Code, die KI braucht es nicht
@@ -112,7 +113,7 @@ class Protokoll:
 
     def __init__(self, D, rueck, punkte):
         self.D, self.rueck, self.punkte = D, rueck, {p.nr: p for p in punkte or []}
-        self.eintraege, self.offen, self.neu_ordnen = [], None, False
+        self.eintraege, self.offen = [], None
 
     def _dazu(self, art, text, **kw):
         if len(self.rueck) == self.offen[0]:             # Schritt ohne eigene Wirkung im alten Weg → trotzdem rücknehmbar
@@ -137,7 +138,7 @@ class Protokoll:
             elif b.art == "rueckgaengig":
                 self.eintraege = [x for x in self.eintraege if x["tiefe"] <= len(self.rueck)]
             elif b.art == "neu_ordnen":
-                self.neu_ordnen = True
+                self._dazu("anweisung", NEU_ORDNEN)      # eigene Zeile = neuer Lauf (gleicher Prompt hätte dieselbe Antwort)
             elif b.art in ("senf_alle", "senf_nr", "senf_ausser", "senf_ohne_teil"):
                 neu = [x for x in self.D if not any(x is y for y in vor) and x.nr is not None]
                 ein, erst = bool(getattr(b, "einarbeiten", False)), True
@@ -189,13 +190,16 @@ def an(kuerzel, uebung=None):
     """Schalter je Arzt: „uebung“ gilt nur im Übungsdienst, „ordi“ in der EXE."""
     k = str(kuerzel or "").strip().lower()
     e = einstellung()
-    ort = "uebung" if (UEBUNG.get() if uebung is None else uebung) else "ordi"
+    u = UEBUNG.get() if uebung is None else uebung
+    if isinstance(u, str) and u:                 # in der Übung zählt, wer angemeldet ist, nicht der Arzt des Falls
+        k = u.strip().lower()
+    ort = "uebung" if u else "ordi"
     return bool(k) and k in [str(x).strip().lower() for x in e.get(ort) or []]
 
 
 def modell():
     e = einstellung()
-    return {"modell": str(e.get("modell") or "claude-opus-5-6"), "effort": str(e.get("effort") or "medium")}
+    return {"modell": str(e.get("modell") or "claude-opus-5-6"), "effort": str(e.get("effort") or "low")}
 
 
 # ───────────────────────────── Ausgangslage: Untersuchungen + nummerierte Sätze ─────────────────────────────

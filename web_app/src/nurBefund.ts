@@ -8,7 +8,7 @@ import regelnJson from '../../nur_befund_regeln.json' with { type: 'json' };
 // grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
 export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
 export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }
-  | { art: 'pruef_weg'; zeile: string; text: string }) & NbTon;   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+  | { art: 'pruef_weg'; zeile: string; text: string }) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
 
 /** Rote Prüfzeilen („⚠ …“) des Befunds – je eine ×-Schaltfläche (≡ nur_befund.pruefzeilen). */
 export const pruefzeilen = (text: string): string[] => (text || '').split('\n').map(z => z.trim()).filter(z => z.startsWith('⚠'));
@@ -20,12 +20,14 @@ export type NbStand = {
   standard?: [number, number][]; senf?: SenfPunkt[]; senf_falsch?: { nr: number }[]; stt_hinweise?: string[];
   standardisiert?: [string, string][]; vorbefund_nachladen?: boolean;
   // kaiscribe-diagnose-beschreibung-n1: fehlende KI-Antworten (Diagnose → Beschreibung) und ergänzte Sätze
-  prompts?: { id: string; prompt: string }[]; system_beschreibung?: string; beschrieben?: string[];
+  prompts?: NbPrompt[]; system_beschreibung?: string; beschrieben?: string[];
   beschreibungen?: { titel: string; diktat: string; alt: string; neu: string }[];
+  ganzes_diktat?: { weg?: string; pruefen?: string[]; fehler?: number };   // kaiscribe-ganzes-diktat-n1 (Prüfpunkte → Schreibraum)
 };
+export type NbPrompt = { id: string; prompt: string; modell?: string; effort?: string; ganz?: boolean };
 
 export const BESCHREIBUNG_SYSTEM = 'Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON.';
-export type NbAntworten = Record<string, string | { ohne_ki: string }>;
+export type NbAntworten = Record<string, string | { ohne_ki: string; ganz?: boolean }>;
 
 /** kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): fehlende Antworten des
  *  Beschreibungs-Schritts beim Modell holen (maskiertes Claude wie der klassische Weg, zweiter Versuch, sonst ohne KI →
@@ -49,13 +51,73 @@ export async function nbBeschreiben(st: NbStand, antworten: NbAntworten, rechnen
   }
   return st;
 }
+
+/** kaiscribe-ganzes-diktat-n1 (Georg 25.12.2026): Lauf „ganzes Diktat → Befund“ neben dem Diktieren her. evs = Ereignisse, für
+ *  die gerechnet wird; id = Prompt, der gerade beim Modell ist (gleicher Prompt nach „Fertig“ → kein zweiter Aufruf). */
+export class NbGanz<E> {
+  readonly ctrl = new AbortController();
+  id = '';
+  evs: E[];
+  constructor(evs: E[]) { this.evs = evs; }
+  abbrechen() { this.ctrl.abort(); }
+  /** Neuer Stand desselben Falls: braucht er genau die Antwort, die schon unterwegs ist? → weiterlaufen lassen. */
+  passt(st: NbStand, evs: E[]): boolean {
+    if (this.ctrl.signal.aborted || !this.id || !st.prompts?.some(p => p.ganz && p.id === this.id)) return false;
+    this.evs = evs;
+    return true;
+  }
+  /** Antworten holen (Entwurf, höchstens eine Reparatur) → fertiger Stand; null = abgebrochen. Nach fristMs bzw. beim ersten
+   *  Fehler ohne KI: der regelbasierte Befund bleibt, die Prüfzeile kommt in den Schreibraum. Blockiert das Diktat nie. */
+  async lauf(st: NbStand, antworten: NbAntworten, rechnen: (evs: E[], a: NbAntworten) => Promise<NbStand>,
+    modell: (p: NbPrompt, system: string, signal: AbortSignal) => Promise<string | null>, fristMs = 30000): Promise<NbStand | null> {
+    const zeit = new AbortController();
+    const weg = () => zeit.abort();
+    this.ctrl.signal.addEventListener('abort', weg);
+    const uhr = setTimeout(weg, fristMs);
+    let fehler = '';
+    try {
+      for (let r = 0; r < 6 && !this.ctrl.signal.aborted; r++) {
+        const offen = (st.prompts || []).filter(p => !(p.id in antworten));
+        if (!offen.length) break;
+        for (const p of offen) {
+          this.id = p.id;
+          let a: string | null = null;
+          if (!fehler) {
+            try {
+              a = await Promise.race([modell(p, st.system_beschreibung || BESCHREIBUNG_SYSTEM, zeit.signal),
+                new Promise<never>((_, nein) => { zeit.signal.addEventListener('abort', () => nein(new Error('Frist')), { once: true }); })]);
+              if (a === null) fehler = 'kein Anthropic';
+            } catch (e: unknown) { fehler = (e instanceof Error ? e.name : 'ki_fehler').slice(0, 40); }
+          }
+          if (this.ctrl.signal.aborted) return null;
+          antworten[p.id] = a === null ? { ohne_ki: fehler, ganz: true } : a;
+        }
+        this.id = '';
+        let evs: E[];
+        do { evs = this.evs; st = await rechnen(evs, antworten); } while (evs !== this.evs);
+      }
+      return this.ctrl.signal.aborted ? null : st;
+    } finally {
+      clearTimeout(uhr);
+      this.ctrl.signal.removeEventListener('abort', weg);
+    }
+  }
+}
+/** War die KI nicht erreichbar: beim nächsten Diktat/„Neu ordnen“ wieder versuchen (statt für immer ohne KI). */
+export const ganzNochmal = (a: NbAntworten): void => {
+  for (const k of Object.keys(a)) { const x = a[k]; if (typeof x !== 'string' && x.ganz) delete a[k]; }
+};
 export type SenfPunkt = { nr: number; untersuchung: string; befund: string; ergebnis: string; sperre: string; uebernommen: boolean; falsch: boolean };
 export type NbZiel = 'vidierliste' | 'schreibraum';
-export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string };
+export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string; schalter?: string };
 
 const R = regelnJson as unknown as { kuerzel_standard: string[]; leiste: LeistenZeichen[]; spickzettel_sprache: [string, string][];
-  vorschau?: { kuerzel?: string[]; muster?: string } };
-export const LEISTE: LeistenZeichen[] = R.leiste;
+  vorschau?: { kuerzel?: string[]; muster?: string }; ganzes_diktat?: { uebung?: string[] } };
+/** Ganzes Diktat lesen für dieses Kürzel in der Übung? (≡ ganzes_diktat.an) */
+export const ganzAn = (kuerzel: string): boolean => (R.ganzes_diktat?.uebung || []).includes((kuerzel || '').trim().toLowerCase());
+export const LEISTE: LeistenZeichen[] = R.leiste.filter(z => !z.schalter);
+/** Leiste je Kürzel: Zeichen mit Schalter nur, wo er an ist. */
+export const leisteFuer = (kuerzel: string): LeistenZeichen[] => R.leiste.filter(z => !z.schalter || (z.schalter === 'ganzes_diktat' && ganzAn(kuerzel)));
 export const SPICKZETTEL: [string, string][] = R.spickzettel_sprache;
 export const ZIEL_NAME: Record<NbZiel, string> = { vidierliste: '→ Vidierliste', schreibraum: '→ Schreibraum' };
 
@@ -83,6 +145,7 @@ export function leistenText(ereignis: string, o: { saetze: number; titelAmCursor
     case 'rueckgaengig': return 'Rückgängig.';
     case 'senf_alle': return 'Vorschlag übernehmen.';   // senf-rahmen-ohne-wort-n1                          // Teil B §8 (ohne ⚠/Trauma/Tumor)
     case 'unveraendert': return 'Unverändert zur Voruntersuchung.';       // Teil B §9
+    case 'neu_ordnen': return 'Befund neu ordnen.';                        // kaiscribe-ganzes-diktat-n1
     case 'pruef_weg': return 'Prüfzeile weg.';                             // kaiscribe-senf-korrigieren-pruefzeile-n1
     default: return null;
   }
