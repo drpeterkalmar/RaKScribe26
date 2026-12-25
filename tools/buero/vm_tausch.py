@@ -113,7 +113,11 @@ T @('-Schritt', 'exe', '-Tag', '%(tag)s', '-Sha', '%(sha)s'%(trotzdem)s)
 """ % {'tag': tag, 'sha': sha, 'name': os.path.basename(datei),
        'trotzdem': ", '-Trotzdem'" if '--trotzdem' in a else ''}) + LAGE
     aus = lauf(ps, hoch=[datei])
-    return 0 if re.search(r'KS_TAUSCH=(ok|schon) SCHRITT=exe', aus) else 1
+    if not re.search(r'KS_TAUSCH=(ok|schon) SCHRITT=exe', aus):
+        return 1
+    print('NOCH NICHT FERTIG: am Büro-PC CASWS14 Wächter-Start (version=%s, laeuft) UND offene "Error"-Fenster prüfen; '
+          'bei Fehlern altes KaiScribe-Fenster normal schließen und neu starten.' % tag)
+    return 0
 
 
 if __name__ == '__main__':
