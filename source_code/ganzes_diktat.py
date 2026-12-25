@@ -815,6 +815,56 @@ class Ergebnis:
         self.weg = ""             # neu | repariert | alt | wartet | ohne_ki
 
 
+_AC = re.compile(r"^(?P<g>(?:(?:Sehr )?[A-ZÄÖÜ][a-zäöüß]+e )?)AC-Gelenk(?:s)?arthrose(?:zeichen)?(?P<r>(?: (?:rechts|links|beidseits))?)\.$")
+
+
+def _fester_wortlaut(intern, lage):
+    """Georgs feste Beschreibungen (Emphysem 20.12. RH9, Tendinosezeichen 19.12. RH85, Pneumothorax 20.12. RH12, AC-Gelenk)
+    gelten immer, auch wenn die KI im Befund nur den Diagnosenamen wiederholt; Maß im Ergebnis wie diktiert (RH2 19.12.)."""
+    fest = {_n(x["text"]) for x in lage.saetze.values() if x["art"] in ("I", "V", "H")}
+    dikt = " ".join(lage.diktat())
+    pos = 0
+    for t in _teile(intern):
+        i = intern.find("## " + t["titel"], pos) if t["titel"] else pos
+        if i < 0:
+            continue
+        pos = i + 3
+        e = re.search(r"(?m)^## (?!Befund|Ergebnis)", intern[pos:])
+        ende = pos + e.start() if e else len(intern)
+        neu = intern[i:ende]
+        for s in t["befund"]:
+            if _n(s) in fest or s not in neu:
+                continue
+            em, te, ac = ng.emphysem_wortlaut(s, t["titel"]), ng.tendinose_roentgen(s, t["titel"]), _AC.match(s)
+            if em:
+                neu = neu.replace(s, em[0], 1)
+                for z in t["befund"]:                       # abgeflacht ≠ Normalsatz zum Zwerchfell
+                    if _n(z) in lage.normal and re.search(r"zwerchfell", z, re.I) and not re.search(r"lunge|herz|pleura", z, re.I):
+                        neu = re.sub(r" ?" + re.escape(z), "", neu, count=1)
+            elif te and te[0] != te[1] and "Sklerosierung" in te[0]:
+                neu = neu.replace(s, te[0], 1)
+                if "zeichen" in te[1]:
+                    neu = re.sub(r"\bTendinose (?=der )", "Tendinosezeichen ", neu, count=1)
+            elif ac:
+                g = ac.group("g")
+                neu = neu.replace(s, f"{g or ''}{'d' if g else 'D'}egenerative Veränderungen des AC-Gelenkes{ac.group('r')}.", 1)
+            elif re.match(r"Pneumothorax\b", s):
+                neu = neu.replace(s, "Abhebung der Pleura visceralis" + s[len("Pneumothorax"):], 1)
+        for s in t["ergebnis"]:                             # „… kompatibel mit …“: Ergebnis = Kurzform + Bewertung (RH10 20.12.)
+            b = ng._BEWERTUNG.search(s)
+            if b and _n(s) not in fest and ng.ist_thorax(t["titel"]) and ng.ergebnis_kurzform(s[:b.start()]) != s[:b.start()]:
+                j = neu.rfind(s)
+                neu = neu[:j] + ng.ergebnis_kurzform(s[:b.start()]) + neu[j + b.start():]
+                continue
+            m = None if re.search(r"\d", s) or _n(s) in fest else re.search(
+                r"\b(\d+(?:,\d+)? ?mm messende\w* )" + re.escape(s.rstrip(".")), dikt, re.I)
+            if m:
+                j = neu.rfind(s)
+                neu = neu[:j] + m.group(0) + neu[j + len(s.rstrip(".")):]
+        intern = intern[:i] + neu + intern[ende:]
+    return intern
+
+
 def schritt(lage, antworten, nachlauf, alt_intern):
     """lage + antworten → Ergebnis. nachlauf(intern, neue Sätze) = feste Regeln nach der KI (K&L-Klammer, Schreibweisen,
     Normalsatz-Abgleich) – dieselben wie im regelbasierten Weg."""
@@ -839,6 +889,7 @@ def schritt(lage, antworten, nachlauf, alt_intern):
         if br.einheiten_gemischt(lage.quelle()):               # RH14 (Georg 20.12.2026): mm und cm erwähnt → immer mm
             intern = br.einheiten_angleichen(intern + "\n1 mm")[0][:-5]
             a["pruefen"] = [x for x in a["pruefen"] if not re.search(r"einheit\w*\s+gemischt|mm und cm", x, re.I)]
+        intern = _fester_wortlaut(intern, lage)
         f = pruefen(intern, lage, a["gehoert"])
         if unb:
             f.append(("form", f"unbekannte Satznummern {unb}"))

@@ -95,6 +95,25 @@ for name, fid, soll, ers in (
     a = arten(fid, *ers)
     check(f"A {name} → {soll}", soll in a, a)
 
+# ── A2 Georgs feste Beschreibungen gelten auch, wenn die KI nur den Namen wiederholt ──
+arten("GANZ-RH12-PNEUMOTHORAX")
+fest_in = "## Thorax in 2 Ebenen\n\n## Befund\n{b}\n\n## Ergebnis\n{e}"
+fest_sch = "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\n{b}\n\n## Ergebnis\n{e}"
+for name, ein, soll in (
+        ("Emphysem RH9", fest_in.format(b="Mäßiggradiger Emphysemaspekt.", e="Mäßiggradiges Lungenemphysem."),
+         "Mäßiggradiger Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz."),
+        ("Pneumothorax RH12", fest_in.format(b="Pneumothorax rechts apikal.", e="Pneumothorax rechts apikal."),
+         "## Befund\nAbhebung der Pleura visceralis rechts apikal.\n\n## Ergebnis\nPneumothorax rechts apikal."),
+        ("Tendinosezeichen RH85", fest_sch.format(b="Tendinosezeichen der Supraspinatussehne.", e="Tendinose der Supraspinatussehne rechts."),
+         "Sklerosierung des Tuberculum majus.\n\n## Ergebnis\nTendinosezeichen der Supraspinatussehne rechts."),
+        ("AC-Gelenk RH85", fest_sch.format(b="Geringe AC-Gelenksarthrose.", e="Geringe AC-Gelenksarthrose rechts."),
+         "Geringe degenerative Veränderungen des AC-Gelenkes.\n\n## Ergebnis\nGeringe AC-Gelenksarthrose rechts."),
+        ("Kurzform RH10", fest_in.format(b="x.", e="Geringe retikuläre Strukturvermehrung im Mittellappen pleuraseitig, kompatibel mit einer Karzinomatose."),
+         "## Ergebnis\nGeringe interstitielle Zeichnungsvermehrung im Mittellappen, kompatibel mit einer Karzinomatose.")):
+    with F._eingesetzt():
+        aus = gd._fester_wortlaut(ein, fang["lage"])
+    check(f"A2 {name}", soll in aus, aus)
+
 # ── B Ablauf ──
 st, ps = lauf(R11, runden=1)
 check("B1 ohne Antwort: Prompt mit eigenem Modell, regelbasierter Stand sichtbar",
