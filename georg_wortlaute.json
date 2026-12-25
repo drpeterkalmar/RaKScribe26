@@ -1,4 +1,111 @@
 {
  "_doc": "Bestätigte Wortlaute aus dem Reiter „Wortlautliste“ der KaiScribe-Übung (kaiscribe-wortlaut-training-n1, Georg Riegler 20.12.2026: „damit du dir diese merken kannst“). Je Eintrag: Kürzel, Region/Struktur/Befund (Zeile der Wortlautliste), Untersuchung (Vorlage), Diktat, bestätigte Beschreibung + Ergebnis, Quelle/Datum und die bestätigten Antworten des Beschreibungs-Schritts je Abschnitt (schluessel = beschreibung.abschnitt_schluessel). Genutzt von source_code/beschreibung.py: gleicher Abschnitt + gleiches Diktat → bestätigte Antwort ohne KI (geprüft wie jede KI-Antwort); sonst als Ordi-Wortlaut im Prompt. Neu nur über python3 tools/wortlaut/training.py regeln (mit Soll-Fall + Regel-Register `wortlaut-training-georg`). Rücknahme: \"aktiv\": false (nie löschen).",
- "eintraege": []
+ "eintraege": [
+  {
+   "id": "wl-rg-159b9198c4",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "Hüfte/Becken",
+   "struktur": "Hüftgelenk",
+   "befund": "Coxarthrose",
+   "vorlage": "hüftgelenk_in_2_ebenen",
+   "leistung": {
+    "kurz": "hüb",
+    "text": "Hüfte rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "hüftgelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradige Coxarthrose rechts",
+   "beschreibung": "Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
+   "ergebnis": "Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "normal_weg": [
+    "Anatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne.",
+    "Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt.",
+    "Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "8f31d8d382754dcf1aa273c6985fcbed1eba837f60859b28c3ce4a33cedf4ae2",
+     "antwort": "{\"ersetzen\": [], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 5)",
+   "datum": "2026-12-25",
+   "fassung": "3.35.82"
+  },
+  {
+   "id": "wl-rg-84e3679a58",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "LWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Skoliose",
+   "vorlage": "lendenwirbelsäule_in_2_ebenen",
+   "leistung": {
+    "kurz": "lws",
+    "text": "LWS 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "lendenwirbelsäule_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "flachbogige linkskonvexe Skoliose",
+   "beschreibung": "Flachbogige linkskonvexe Seitausbiegung.",
+   "ergebnis": "Flachbogige linkskonvexe Skoliose.",
+   "normal_weg": [
+    "Normale Lordose der Lendenwirbelsäule.",
+    "Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "a34d78166bd6ff8d308589b45aa911f8ceb96c4234bf0edd14e8ef1f45856e94",
+     "antwort": "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"Flachbogige linkskonvexe Seitausbiegung.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2)",
+   "datum": "2026-12-25",
+   "fassung": "3.35.82"
+  },
+  {
+   "id": "wl-rg-f73494e6d5",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "BWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Skoliose",
+   "vorlage": "brustwirbelsäule_in_2_ebenen",
+   "leistung": {
+    "kurz": "bws",
+    "text": "BWS 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "brustwirbelsäule_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Flachbogige rechtskonvexe Skoliose",
+   "beschreibung": "Flachbogige rechtskonvexe Seitausbiegung.",
+   "ergebnis": "Flachbogige rechtskonvexe Skoliose.",
+   "normal_weg": [
+    "Harmonische Kyphose der Brustwirbelsäule.",
+    "Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "f7febab204eac4addc8cd3fcfff9f0abf3581d563b276485fb397dce96115ad5",
+     "antwort": "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"Flachbogige rechtskonvexe Seitausbiegung.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
+   "datum": "2026-12-25",
+   "fassung": "3.35.82"
+  }
+ ]
 }

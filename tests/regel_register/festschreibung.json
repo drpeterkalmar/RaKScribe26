@@ -312,7 +312,8 @@
   "widerspruch-andere-seite",
   "wortlaut-bleibt-faellt-weg",
   "wortlaut-normalsatz-nie-ergebnis",
-  "wortlaut-streiche-ganzer-satz"
+  "wortlaut-streiche-ganzer-satz",
+  "wortlaut-training-georg"
  ],
  "inventar": {
   "E1": "fest",
@@ -2400,6 +2401,18 @@
   },
   "GANZ-RH1-EINARBEITEN-ANDERER-GRAD": {
    "fp": "2630933ce787b7c0",
+   "vermerk": ""
+  },
+  "WL-RG-F73494E6D5": {
+   "fp": "d74c44b218144616",
+   "vermerk": ""
+  },
+  "WL-RG-159B9198C4": {
+   "fp": "3e3cc98dcbdc1512",
+   "vermerk": ""
+  },
+  "WL-RG-84E3679A58": {
+   "fp": "4b2ec8b23119c01d",
    "vermerk": ""
   }
  },

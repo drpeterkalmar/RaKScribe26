@@ -22722,6 +22722,96 @@
     "pruefen": []
    },
    "ibl": []
+  },
+  {
+   "id": "WL-RG-F73494E6D5",
+   "herkunft": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1) – kaiscribe-wortlaut-training-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bws",
+     "text": "BWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Flachbogige rechtskonvexe Skoliose"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogige rechtskonvexe Seitausbiegung. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nFlachbogige rechtskonvexe Skoliose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-159B9198C4",
+   "herkunft": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 5) – kaiscribe-wortlaut-training-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hüb",
+     "text": "Hüfte rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "mäßiggradige Coxarthrose rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-84E3679A58",
+   "herkunft": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2) – kaiscribe-wortlaut-training-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "flachbogige linkskonvexe Skoliose"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogige linkskonvexe Seitausbiegung. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nFlachbogige linkskonvexe Skoliose.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }
