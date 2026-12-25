@@ -1,6 +1,6 @@
 # KaiScribe: Das ganze Diktat lesen (kaiscribe-ganzes-diktat-n1, 25.12.2026)
 
-Version @@V@@. Geltung: **Übung rg AN**, **Ordi AUS** (bis Georgs Ja), **kp unverändert AUS**. Mammographie/DEXA ausgenommen, Seitenregel unverändert.
+Version 3.35.86. Geltung: **Übung rg AN**, **Ordi AUS** (bis Georgs Ja), **kp unverändert AUS**. Mammographie/DEXA ausgenommen, Seitenregel unverändert.
 
 ## Was gebaut ist
 - `source_code/ganzes_diktat.py`: Die KI liest das ganze Diktat und liefert je Untersuchung Befundsätze und Ergebnispunkte. Titel, Reihenfolge und

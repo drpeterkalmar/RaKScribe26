@@ -1,6 +1,6 @@
 # Folgeauftrag: Ganzes Diktat in die Übung einspielen und abnehmen (kaiscribe-ganzes-diktat-n1-einspielen)
 
-Repo RaKScribe26. Code liegt auf main (Version ab @@V@@; ist main weiter, die neueste nehmen). Zuerst lesen: `BERICHT-KAISCRIBE-GANZES-DIKTAT-N1.md`.
+Repo RaKScribe26. Code liegt auf main (Version ab 3.35.86; ist main weiter, die neueste nehmen). Zuerst lesen: `BERICHT-KAISCRIBE-GANZES-DIKTAT-N1.md`.
 Bau ist fertig, NICHT neu bauen. Ordi (X:) wird hier NICHT getauscht; `ganzes_diktat.ordi` bleibt leer bis Georgs Ja, kp bleibt aus.
 
 1. GitHub „Tests“ und Windows-EXE grün, Freigabe-Beleg wie üblich (`tools/uebung/freigabe.py`). Ohne grünen Beleg nichts einspielen.
