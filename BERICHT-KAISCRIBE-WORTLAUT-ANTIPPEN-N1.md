@@ -25,7 +25,7 @@ Folgeauftrag `kaiscribe-wortlaut-antippen-n1-einspielen`. Auftrag: Georg Riegler
 
 ## Prüfungen
 - Neuer Test `tests/offline/test_wortlaut_antippen.py`, 3 neue Soll-Fälle, 3 Regeln im Register; Soll-Fälle EXE-Kette alle grün,
-  EXE ≡ Übung 298/298. Browser-Probe der Übung (Befundfeld im Browser = Soll): 431 Prüfungen, 0 Fehler.
+  EXE ≡ Übung 323/323 (nach dem Zusammenführen mit 3.35.85). Browser-Probe der Übung (Befundfeld im Browser = Soll): 431 Prüfungen, 0 Fehler (vor dem Zusammenführen; die Freigabe in Teil 2 wiederholt sie).
 - Browser-Probe Wortlautliste PC und Handy grün: umschalten, einen Satz neu, neu laden, bestätigen, grüne Zeile ändern. Das Kunst-Mikrofon der Probe
   wurde ersetzt (das von Chrome blieb bei der zweiten Aufnahme stumm, auch mit dem alten Stand).
 - Alle übrigen Tests aus GitHub „Tests“ am Mac: rot sind `test_sm_waechter_absturz`, `test_maske_ablauf` und `test_live_anzeige_aus`;
