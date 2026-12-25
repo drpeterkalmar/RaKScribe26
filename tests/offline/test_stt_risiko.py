@@ -69,5 +69,14 @@ fu = Z.fassung_funde("## Ergebnis\nKleine Baker-Zyste von 13 mm.",
 check("5 falsch umgerechnet (13 mm ≠ 1,2 cm) bleibt Zahl-Fehler", any(x["art"] == "zahl" for x in fu)
       and not any(x["art"] == "einheit" for x in fu), [(x["art"], x["grund"]) for x in fu])
 
+# 6 kaiscribe-ws-regionswort-ergebnis-n1 (Übung 23.12.2026, RH23): Hörfehler-Verdacht nur als Prüfzeile, Text bleibt
+LW = [{"kurz": "gws", "text": "Gesamte Wirbelsäule", "modalitaet": "Röntgen", "seite": None}]
+for satz, soll in (("Geringe Osteochondrosezeichen und Diskopathien und unteren BWS.", "der unteren BWS"),
+                   ("Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits.", "Interartikularportion"),
+                   ("Osteochondrose der unteren BWS.", None), ("Skoliose der oberen und unteren BWS.", None)):
+    fu = Z.fassung_funde("## Ergebnis\n" + satz, [{"art": "diktat", "text": satz, "ton": [0.0, 5.0]}], LW)
+    hf = [x["grund"] for x in fu if x["art"] == "hoerfehler"]
+    check(f"6 Hörfehler „{satz[:45]}…“ → {soll or 'nichts'}", (any(soll in g for g in hf) if soll else not hf), fu)
+
 print("FEHLER" if fails else "ALLES OK", fails)
 sys.exit(1 if fails else 0)

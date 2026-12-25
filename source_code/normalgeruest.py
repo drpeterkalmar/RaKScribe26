@@ -1578,7 +1578,7 @@ _EINH_DIAGNOSE = re.compile(r"^[\wäöüßÄÖÜ/-]*(?:arthrose|arthrosen|ose|os
                             r"variante|anomalie|dysplasie|nekrose|infarkt|thrombose|aneurysma)$", re.I)
 
 
-def _praep_liste_weiter(davor, teil):
+def _praep_liste_weiter(davor, teil, listhesis=False):
     """Komma-Teil hinter „… mit/ohne/bei X“, der mit Dativ-Adjektiv oder Hauptwort beginnt (RH71 kp 17.12.: „… mit
     partiell aufgebrauchtem Gelenkspalt, subchondraler Sklerosierung, Osteophyten sowie beginnender Hüftkopfentrundung“)
     = Fortsetzung der Präpositions-Aufzählung (sonst fiel der Rest aus dem Ergebnis). Aussage „der … beträgt“ trennt weiter."""
@@ -1588,6 +1588,8 @@ def _praep_liste_weiter(davor, teil):
     if _EINH_DATIV.match(t):
         return True
     m = _EINH_NOMEN.match(t)               # Hauptwort: nur Beschreibungswort setzt fort („Osteophyten …“); eine eigene
+    if m and listhesis and re.search(r"listhesis$", m.group(0), re.I):   # RH23 (rg): „…, Spondylolisthesis vera mit …“
+        return False
     return bool(m) and not _EINH_DIAGNOSE.match(m.group(0))   # Diagnose („Spondylarthrose …“) bleibt eigener Punkt
 
 
@@ -1646,7 +1648,7 @@ def _ohne_komma_trennen(teil):
     return out
 
 
-def ergebnis_einheiten(satz):
+def ergebnis_einheiten(satz, listhesis=False):
     """Ein diktierter Ergebnis-Satz → Liste eigenständiger Aussagen (Wortlaut wörtlich, nur Satzanfang groß, Punkt am Ende).
     Ein Teil, der nicht sicher eine eigene Aussage ist, bleibt am Teil davor (siehe oben). Ein einziger Teil → [satz]."""
     s = (satz or "").strip()
@@ -1668,7 +1670,7 @@ def ergebnis_einheiten(satz):
     out = [teile[0].strip()]
     for t in teile[1:]:
         if _einheit_neu(t) and out[-1].strip() and not _EINH_OFFEN.search(out[-1]) \
-                and not _praep_liste_weiter(out[-1], t):
+                and not _praep_liste_weiter(out[-1], t, listhesis):
             out.append(t.strip())
         else:
             out[-1] = out[-1] + "," + t
@@ -1957,11 +1959,13 @@ _NUR_REGION_FUELL = {"stehend", "liegend", "stand", "stehen", "liegen", "belaste
 _ZEILEN_MARKE = re.compile(r"^\s*([A-ZÄÖÜ][\wäöüß -]{1,40}?):\s*(.*)$")
 
 
-def _marke_bef(t, bef, rumpf):
+def _marke_bef(t, bef, rumpf, block=None):
     """n6 (Gutachter g1 RH47/RH130): Vorlage mit Marken-Zeilen („Hüftgelenke: …“, „HWS:“ + Folgezeilen) – ein Satz, der
     nur Regionen bestimmter Marken nennt („Überdachung des Hüftkopfes“, „Skoliose der BWS und LWS“), gehört in diese
     Zeilen (vorher: erste passende Zeile bzw. vor die Weichteile, z. B. unter „Iliosakralgelenke“/„HWS“)."""
     reg = cv.regionen(rumpf) - {"weichteile"}
+    if block is not None:      # kaiscribe-ws-regionswort-ergebnis-n1: Wirbelhöhe > Region im Satz > angesagte Region
+        reg = wirbel_region(rumpf) or reg or set(block)
     if not reg:
         return bef
     marke, zu = None, {}
@@ -1972,7 +1976,7 @@ def _marke_bef(t, bef, rumpf):
         zu[zi] = marke
     # nur Vorlagen, die ganz aus Marken-Zeilen bestehen und mindestens zwei verschiedene Regionen gliedern (Becken/Hüfte,
     # HWS/BWS/LWS) – nicht Schilddrüse („Parenchym:“) oder HWS + „HWS:“-Funktionszeile
-    if zu.get(bef[0]) is None or len({frozenset(r) for r in zu.values() if r}) < 2:
+    if (zu.get(bef[0]) is None and not (block or (block is not None and wirbel_region(rumpf)))) or len({frozenset(r) for r in zu.values() if r}) < 2:
         return bef
     treffer = [zi for zi in bef if zu[zi] and zu[zi] & reg]
     return treffer or bef
@@ -2436,7 +2440,7 @@ _SONO_ALLGEMEIN = re.compile(r"^sonomorphologisch\s+unauffällige\s+verhältniss
 def _sono_allgemein_ersetzen(t, bef, rumpf, relevant):
     """Sono-Allgemeinvorlage: „Sonomorphologisch unauffällige Verhältnisse der (Weichteile im Bereich der) untersuchten
     Region.“ widerspricht jedem diktierten Befund → der erste pathologische Satz ersetzt ihn (Gutachter n3)."""
-    if not (relevant(rumpf) or (_NB_WEITER and relevant is ergebnisrelevant_nb and ergebnisrelevant_nb_schwach(rumpf)
+    if not (relevant(rumpf) or (_NB_WEITER and (relevant is ergebnisrelevant_nb or getattr(relevant, "nb", False)) and ergebnisrelevant_nb_schwach(rumpf)
                                  and not re.search(r"untersuch|aufnahme|lagerung|beurteilbar|eingeschränkt|darstellung|"
                                                    r"(?<![\wäöüß])(?:kein\w*|ohne|nicht)(?![\wäöüß])", rumpf, re.I))) \
             or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
@@ -3923,6 +3927,157 @@ _ANSAGE_WORT = re.compile(
     r"(?:\s+(?:rechts|links|beidseits|bds\.?))?$", re.I)
 
 
+def ansage_ueberall_an(kuerzel):
+    """kaiscribe-ws-regionswort-ergebnis-n1 (Georg 25.12.2026): nur_befund_regeln.json → ansage_ueberall.kuerzel (rg; kp aus)."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        import nur_befund as _nb   # noqa: PLC0415
+        return k in [str(x).strip().lower() for x in (_nb.regeln().get("ansage_ueberall") or {}).get("kuerzel") or []]
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
+        return False
+
+
+def _ansage_einheit(satz):
+    """Teil einer Komma-Kette, die als Ganzes ins Ergebnis gehörte („Geringe Inspirationstiefe, grenzwertiger Herzschatten
+    …“)? Beim Teilen am Ansagewort geht kein Punkt verloren."""
+    try:
+        import nur_befund as _nb   # noqa: PLC0415
+        return _norm(satz) in _nb._AN_EINHEIT.get() and not _nur_normal(satz)
+    except Exception:              # noqa: BLE001
+        return False
+
+
+def ist_ansage(satz):
+    return bool(_ANSAGE_WORT.match(" ".join((satz or "").split()).rstrip(".!? ")))
+
+
+_WIRBEL_HOEHE = re.compile(r"(?<![\wäöüß])(C|HWK|Th|T|BWK|D|L|LWK|S)\s?\d{1,2}(?![\wäöüß])")
+
+
+def wirbel_region(satz):
+    """Wirbelhöhe im Satz → {hws|bws|lws} (C = HWS, Th = BWS, L/S = LWS; gemischt → alle genannten)."""
+    z = {"C": "hws", "HWK": "hws", "Th": "bws", "T": "bws", "BWK": "bws", "D": "bws"}
+    return {z.get(x, "lws") for x in _WIRBEL_HOEHE.findall(satz or "")}
+
+
+def thorax_organ(satz):
+    """{„knochen“} / {„lunge“} für einen Befund, der eindeutig zu Rippen/Skelett bzw. Herz/Lunge gehört, sonst leer."""
+    return {"knochen"} if _TX_KNOCHEN.search(satz or "") else {"lunge"} if _TX_LUNGE.search(satz or "") else set()
+
+
+# RH11 (Georg 25.12.2026 „Die funktionsaufnahmen sind auffällig und du schreibst bewegungsdiagramm normal“)
+_FA_BEWEGUNG = re.compile(r"(?:(?:eingeschränkt|vermindert|reduziert|gehemmt|aufgehoben|verringert)\w*\s+(?:[a-zäöüß]+\s+)?"
+                          r"(?:bewegungsausma|beweglichkeit|beweglichkeits|ausbiegung|flexion|anteflexion|retroflexion|reklination|"
+                          r"inklination)|(?:bewegungsausma\w*|beweglichkeit)\b[^.]{0,60}(?:eingeschränkt|vermindert|reduziert|"
+                          r"gehemmt|aufgehoben|verringert)|bewegungseinschränkung|hypomobil|blockierung)", re.I)
+_FA_INSTABIL = re.compile(r"instabil|gefügelockerung|hypermobil", re.I)
+_FA_GLEITEN = re.compile(r"listhes|gleiten|wirbelgleit|versatz|ventralverschieb|dorsalverschieb|ventralverlager|dorsalverlager|"
+                         r"instabil|gefügelockerung|ventralversatz|retroposition", re.I)
+_FA_NEG = re.compile(r"(?:^|\s)(?:kein\w*|ohne|nicht)\s", re.I)
+_FA_NORMAL = re.compile(r"^(?:Regelrechte Ausbiegung\b|Regelrechte Stellung in maximaler\b)", re.I)
+_FA_NORMAL_INSTABIL = re.compile(r"^(?:Physiologische, gleichgerichtete Form|Physiologisches Treppenphänomen)\b", re.I)
+_FA_KEIN_GLEITEN = re.compile(r"^Keine pathologischen? Ventral-?\s*(?:oder|und|bzw\.)\s*Dorsal", re.I)
+
+
+def diagnose_grenzen(teil):
+    """Diktat ganz ohne Satzzeichen (RH23): „… skoliotische Fehlhaltung Osteochondrose C2 bis C7“ → zwei Aussagen. Grenze
+    nur vor einer eigenen Diagnose, direkt hinter Hauptwort/Höhe/Seite/Grad-Zeichen – nie hinter „mit/bei/Zeichen …“."""
+    w, out, a = teil.split(" "), [], 0
+    for k in range(1, len(w)):
+        vor, wort = w[k - 1], w[k].rstrip(".,;")
+        if not (_EINH_DIAGNOSE.match(wort) or re.search(r"listhesis$", wort, re.I)) or not wort[:1].isupper() or len(wort) < 7:
+            continue
+        if (_EINH_VOR_NOMEN.match(vor) and not _EINH_VOR_NICHT.match(vor)) or _EINH_SEGMENT.match(vor) or vor[-1:] in "°)" \
+                or _EINH_SEITE.match(vor):
+            if k - a == 1 and not _EINH_DIAGNOSE.match(vor):
+                continue                               # „Geringe Osteochondrose“ – Eigenschaftswort am Satzanfang
+            if re.search(r"[A-ZÄÖÜ][\wäöüß-]*[a-zäöüß]{3}", " ".join(w[a:k])):
+                out.append(" ".join(w[a:k]))
+                a = k
+    out.append(" ".join(w[a:]))
+    return out
+
+
+def funktion_auffaellig(satz):
+    """Diktierte auffällige Funktionsaufnahme (Bewegungsausmaß eingeschränkt/aufgehoben, Instabilität, Gefügelockerung)?"""
+    s = satz or ""
+    m = _FA_BEWEGUNG.search(s) or _FA_INSTABIL.search(s)
+    return bool(m) and not _FA_NEG.search(" " + s[:m.start() + 1])
+
+
+def funktionsaufnahmen_abgleich(text, diktiert):
+    """HWS/LWS mit Funktionsaufnahmen: auffällig diktiert → „Bewegungsdiagramm: Normal.“ + „Regelrechte Ausbiegung …“ (HWS:
+    „Regelrechte Stellung in maximaler …“; bei Instabilität auch Treppenphänomen/Bandscheibenfächer) weg, der diktierte Satz steht in der Zeile
+    „Bewegungsdiagramm:“. „Keine pathologischen Ventral-/Dorsalverlagerungen …“ bleibt, solange kein Gleiten diktiert ist."""
+    dik = [d.strip() if d.strip().endswith((".", "!", "?")) else d.strip() + "." for d in diktiert or () if (d or "").strip()]
+    teile = _abschnitte(text)
+    neu = False
+    for t in teile:
+        if not cv.regionen(t["titel"]) & {"hws", "lws", "bws"}:
+            continue
+        bef, _erg = _rest_abschnitt(t)
+        hier = [d for d in dik if any(d in t["zeilen"][zi] for zi in range(1, len(t["zeilen"])))]
+        auff = [d for d in hier if funktion_auffaellig(d)]
+        gleit = [d for d in hier if _FA_GLEITEN.search(d) and not _FA_NEG.search(" " + d[:_FA_GLEITEN.search(d).start() + 1])]
+        if not bef or not (auff or gleit):
+            continue
+        zeile = None
+        for zi in bef:
+            z = t["zeilen"][zi]
+            m = re.match(r"\s*[A-Za-zÄÖÜäöüß][\wäöüß-]*:\s*", z)
+            kopf, rest = (m.group(0), z[m.end():]) if m else ("", z)
+            if re.match(r"\s*Bewegungsdiagramm:", z, re.I):
+                zeile = zi
+                n_ = re.match(r"\s*normal(?:\.\s*|\s*$)", rest, re.I)
+                if auff and n_:
+                    t["zeilen"][zi], neu = (kopf.rstrip() + " " + rest[n_.end():]).rstrip(), True
+                continue
+            aus, pos = [], 0
+            for a, e in br.saetze_mit_lage(rest, ordinal=True):
+                x = rest[a:e].strip()
+                weg = (auff and (_FA_NORMAL.match(x) or (_FA_NORMAL_INSTABIL.match(x) and any(_FA_INSTABIL.search(d) for d in auff)))) \
+                    or (gleit and _FA_KEIN_GLEITEN.match(x))
+                if weg:
+                    aus.append(rest[pos:a])
+                    pos = e
+            if pos:
+                r_ = re.sub(r"[ \t]{2,}", " ", "".join(aus) + rest[pos:]).strip()
+                t["zeilen"][zi], neu = ((kopf.rstrip() + " " + r_).strip() if r_ else ""), True
+        if zeile is not None and auff:             # diktierte Bewegung in die Zeile „Bewegungsdiagramm:“
+            fest = next((zi for zi in bef if zi != zeile and not re.match(r"\s*[A-Za-zÄÖÜäöüß][\wäöüß-]*:", t["zeilen"][zi])), None)
+            for d in [x for x in gleit if x not in auff and x in t["zeilen"][zeile] and fest is not None]:
+                t["zeilen"][zeile] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zeile].replace(d, "", 1)).strip()   # nur die
+                t["zeilen"][fest], neu = t["zeilen"][fest].rstrip() + " " + d, True      # Bewegung gehört ins Diagramm
+            for d in [x for x in auff if not re.search(r"(?:ose|itis|listhes\w*|fraktur)\b", x, re.I)]:
+                for zi in bef:
+                    if zi != zeile and d in t["zeilen"][zi]:
+                        t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zi].replace(d, "", 1)).strip()
+                        t["zeilen"][zeile], neu = (t["zeilen"][zeile].rstrip() + " " + d), True
+        if neu:
+            for zi in sorted(bef, reverse=True):
+                if not t["zeilen"][zi].strip() or re.fullmatch(r"\s*[\wäöüß-]+:\s*", t["zeilen"][zi]) and (
+                        zi == zeile or cv.regionen(t["zeilen"][zi])) and len(bef) > 1 and not (
+                        zi + 1 in bef and cv.regionen(t["zeilen"][zi])):
+                    del t["zeilen"][zi]
+    return "\n".join("\n".join(t["zeilen"]) for t in teile) if neu else text
+
+
+_HERZ_BEFUND = re.compile(r"kardiomegalie|herzvergrößerung|herzinsuffizienz|linksherzverbreiter|(?:herz\w*|herzschatten)\b[^.]*\b"
+                          r"(?:vergrößert|verbreitert|plump)|(?:vergrößerte\w*|verbreiterte\w*)\s+(?:\w+\s+)?herz", re.I)
+_HERZ_MIT = re.compile(r"(mitdargestellten Anteile) (?:von (Lunge), Herz und Mediastinum|von Herz und Mediastinum)")
+
+
+def herz_abgleich(text, diktiert):
+    """RH3 (Georg 25.12.2026): auffälliges Herz diktiert → der Hemithorax-Normalsatz „… mitdargestellten Anteile von Herz und
+    Mediastinum“ nennt das Herz nicht mehr als normal."""
+    if not any(_HERZ_BEFUND.search(d or "") and not _FA_NEG.search(" " + (d or "")[:_HERZ_BEFUND.search(d).start() + 1])
+               for d in diktiert or ()):
+        return text
+    return _HERZ_MIT.sub(lambda m: m.group(1) + (" von Lunge und Mediastinum" if m.group(2) else " des Mediastinums"), text)
+
+
 def _ansage_ort(wort, teile, aktuell):
     w = wort.lower()
     stamm = re.sub(r"(?:er|e|n|s)$", "", re.sub(r"\s+(?:rechts|links|beidseits|bds\.?)$", "", w).split()[-1])[:7]
@@ -4080,6 +4235,12 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     umgeschrieben = {}                          # RH43: diktierter Satz → Satz ohne Regionswort
     aktuell = None
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
+    an_neu = alle_punkte and ansage_ueberall_an(nb_kuerzel)   # kaiscribe-ws-regionswort-ergebnis-n1 (rg; kp aus)
+    block = frozenset()                         # zuletzt angesagte Wirbelsäulen-Region (Gesamt-Wirbelsäule)
+    if an_neu:
+        def relevant(x):
+            return ergebnisrelevant_nb(x) or funktion_auffaellig(x) or _ansage_einheit(x)
+        relevant.nb = True
     if alle_punkte and b.text.strip():
         _erg_schon_befund(teile, templates, ibl_saetze)
     rho = None                                  # n11 (RH73): diktiertes Rho-Ergebnis → Score (Rho-Regel am Ende)
@@ -4096,6 +4257,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and _NB_WEITER and teile:
             # kaiscribe-uebung-korrekturen-20261220-rh9 Nachtrag 2/3c/4 (RH12): Teilregion/Untersuchung ansagen
             an_ = ansage(s, teile, aktuell)
+            if an_ is not None and an_neu:
+                w_ = re.split(r"[.,:;]", s, maxsplit=1)[0]
+                reg_ = cv.regionen(w_)
+                k_ = [j for j, tt in enumerate(teile) if cv.regionen(tt["titel"]) & reg_]
+                if len(k_) == 1:                # „LWS.“ → Lendenwirbelsäule (Kurzwort steht nicht im Titel)
+                    an_ = (k_[0], an_[1])
+                block = frozenset(reg_ & {"hws", "bws", "lws"})
             if an_ is not None:
                 if an_[0] is not None:
                     aktuell, weiter = an_[0], None
@@ -4364,7 +4532,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             bef = [zi for zi in bef if _SEITEN_ZEILE.match(t["zeilen"][zi]) and
                    _SEITEN_ZEILE.match(t["zeilen"][zi]).group(1).lower() == t["seite_akt"]] or bef
         if alle_punkte:
-            bef = _marke_bef(t, bef, rumpf)
+            bef = _marke_bef(t, bef, rumpf, block if an_neu else None)
         wid = br.widerspruch_befunde(rumpf)
         if erg_wl and _TEND_SKLEROSE.match(rumpf):  # kaiscribe-rh76-n1: Sklerose am Sehnenansatz ist örtlich – Mineralgehalt/
             wid = [w_ for w_ in wid if w_.get("id") != "sklerose"]   # Knochenstruktur-Normalsatz bleibt (Kortikalis fällt)
@@ -4454,10 +4622,14 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
         # kaiscribe-ergebnis-aufzaehlung-n1: Komma-Kette „in einer Wurst“ → je eigenständige Aussage ein Ergebnispunkt
         einh = [seite_erg + erg_wl] if erg_wl else (   # kaiscribe-rh76-n1: Tendinose/Kalk-Wortlaut fürs Ergebnis
-            ergebnis_einheiten(seite_erg + _erg_satz(rumpf)) if (aufzaehlen and alle_punkte and not ord_n)
+            ergebnis_einheiten(seite_erg + _erg_satz(rumpf), listhesis=an_neu) if (aufzaehlen and alle_punkte and not ord_n)
             else [seite_erg + _erg_satz(rumpf)])
         if ist_punkt and erg and alle_punkte:   # n9 (kp RH11): Ergebnis-Sätze dieses Diktats je Abschnitt
             t.setdefault("pkt", []).extend((x, ord_n) for x in einh)
+        if an_neu and ist_punkt and erg and not t.get("erg_ersetzt") and iblb_zeile(t["zeilen"][erg[0]], ibl_saetze) \
+                and not _ibl_im_diktat(t["zeilen"][erg[0]], b.text):
+            t["zeilen"].insert(erg[0], "")      # RH11: „Grenzwertige Überdachung …“ (HIPPO) steht zusätzlich zum Diktat
+            erg = [erg[0]] + [x + 1 for x in erg]
         if ist_punkt and erg and not t.get("erg_ersetzt"):
             t["zeilen"][erg[0]] = einh[0] if alle_punkte else rumpf
             for zi in erg[1:]:
@@ -4552,6 +4724,16 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         grau = []                               # alles bestätigt: nichts mehr „nur eingesetzt“
     return Live(text=text, diktiert=diktiert, grau=grau, hinweise=hinweise, befehl=b.name, intern=intern_neu,
                 umgeschrieben=umgeschrieben)
+
+
+def _ibl_im_diktat(zeile, diktat):
+    """IB-Lab-Ergebnis („Geringgradige linkskonvexe Skoliose der BWS.“) mit dem Diktat schon gesagt („… skoliotische
+    Fehlhaltung“)? Dann gewinnt der Arzt (kein zweiter Punkt)."""
+    for rx in (r"skolio", r"coxarthros|koxarthros", r"gonarthros", r"überdachung|dysplas|pincer", r"fraktur", r"beinachse|varus|valgus",
+               r"hallux"):
+        if re.search(rx, zeile, re.I) and re.search(rx, diktat, re.I):
+            return True
+    return False
 
 
 def iblb_zeile(z, ibl_saetze):

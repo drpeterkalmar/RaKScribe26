@@ -4172,7 +4172,7 @@
    "notiz": "Soll-Fälle RH72-ERGEBNIS-AUFZAEHLUNG, RH78-NEBENBEFUND-EIGENER-PUNKT, RH72-PUNKT-NEUE-ZEILE, ERGEBNIS-KOMMAKETTE-EINZEL, ERGEBNIS-EIN-PUNKT-KOMMA, RH78-KP-UNVERAENDERT (+ RH43-ERGEBNIS-JE-UNTERSUCHUNG nachgezogen)",
    "pruefwort": {
     "source_code/normalgeruest.py": [
-     "def ergebnis_einheiten(satz):",
+     "def ergebnis_einheiten(satz, listhesis=False):",
      "def aufzaehlung_an(kuerzel):",
      "def _ohne_komma_trennen(teil):"
     ],
@@ -5021,6 +5021,70 @@
      "A1 RH 59"
     ]
    }
+  },
+  {
+   "id": "rh23-ansage-ueberall",
+   "titel": "Ein Regions-/Untersuchungswort als ANSAGE („HWS …, BWS …, LWS …“, „knöcherner Hemithorax“, „Beckenübersicht“, „LWS mit Funktionsaufnahmen“) teilt und ordnet zu – vor/nach Komma, mitten im Satz, am Ende, ohne Satzzeichen – und wird nie geschrieben; Komma-Diktat: je Diagnose ein Ergebnispunkt. Wirbelhöhe (C/Th/L) und Organ (Herz/Lunge → Thorax, Rippe → Hemithorax) entscheiden mit. Ortsangaben („der unteren BWS“, „Skoliose der BWS und LWS“) bleiben. Hartes Gate über alle Soll- und Übungsfälle: keine Ansage als Text, nichts doppelt",
+   "quelle": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def ansage_teilen(s):"
+    ],
+    "source_code/befund_regeln.py": [
+     "def ergebnis_ansage_fehler(text):"
+    ],
+    "tools/uebung/soll_faelle.py": [
+     "def ansage_gate(erg, quelle=None):"
+    ],
+    "nur_befund_regeln.json": [
+     "\"ansage_ueberall\": {"
+    ]
+   },
+   "nur_rg": "kp-Weg nur mit Peters Wort – Schalter nur_befund_regeln.json → ansage_ueberall nur rg"
+  },
+  {
+   "id": "rh3-nachdiktat-gewinnt",
+   "titel": "Nachdiktat gewinnt: dieselbe Diagnose nochmals diktiert (gleiche Struktur, Höhe, Seite) ersetzt die frühere, nie doppelt; andere Höhe/Seite/Zahl bleibt eigener Punkt; fällt dabei ein Zusatz weg („ohne Stauungszeichen“), steht eine Prüfzeile. Diktiertes auffälliges Herz: kein Normalsatz nennt das Herz als normal (auch nicht im Hemithorax)",
+   "quelle": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _nachdiktat(D, satz, ordnung):"
+    ],
+    "source_code/normalgeruest.py": [
+     "def herz_abgleich(text, diktiert):"
+    ]
+   },
+   "nur_rg": "kp-Weg nur mit Peters Wort – Schalter nur_befund_regeln.json → ansage_ueberall nur rg"
+  },
+  {
+   "id": "rh11-funktion-auffaellig",
+   "titel": "Auffällige Funktionsaufnahmen (HWS/LWS: Bewegungsausmaß eingeschränkt/vermindert/aufgehoben, Instabilität, Gefügelockerung) → „Bewegungsdiagramm: Normal.“ und „Regelrechte Ausbiegung …“ fallen weg, der diktierte Satz steht im Bewegungsdiagramm und im Ergebnis; „Keine pathologischen Ventral- oder Dorsalverlagerungen …“ bleibt nur ohne diktiertes Gleiten",
+   "quelle": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def funktionsaufnahmen_abgleich(text, diktiert):"
+    ]
+   },
+   "nur_rg": "kp-Weg nur mit Peters Wort – Schalter nur_befund_regeln.json → ansage_ueberall nur rg"
+  },
+  {
+   "id": "rh11-ibl-ergebnis-bleibt",
+   "titel": "IB-Lab-Ergebnis bleibt neben den diktierten Diagnosen stehen (Überdachung zusätzlich zur Coxarthrose), solange das Diktat nicht dieselbe Diagnose nennt; diktierte Skoliose/skoliotische Fehlhaltung ersetzt den Skoliose-Punkt der KI (Arzt gewinnt), die Messung bleibt im Befund",
+   "quelle": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def _ibl_im_diktat("
+    ]
+   },
+   "nur_rg": "kp-Weg nur mit Peters Wort – Schalter nur_befund_regeln.json → ansage_ueberall nur rg"
   }
  ],
  "verworfen": [

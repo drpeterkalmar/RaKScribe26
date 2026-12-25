@@ -234,9 +234,13 @@
   "punkt-satzende",
   "qualitaet-gate",
   "rh10-ergebnis-nur-diagnose",
+  "rh11-funktion-auffaellig",
+  "rh11-ibl-ergebnis-bleibt",
   "rh2-organ-zuordnung",
   "rh2-steatose-wortlaut",
+  "rh23-ansage-ueberall",
   "rh25-sono-zyste-solide-widerspruch",
+  "rh3-nachdiktat-gewinnt",
   "rh36-regionswort-sono",
   "rh36-titel-befehle",
   "rh76-arthrose-beschreibung-erweiterung",
@@ -1917,8 +1921,8 @@
    "vermerk": ""
   },
   "RH16-SENF-NACHDIKTAT-VERSCHMELZEN": {
-   "fp": "5cf7b8bf268a919a",
-   "vermerk": ""
+   "fp": "d7188b76505d0734",
+   "vermerk": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Vermehrte Überdachung beider Hüftköpfe.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
   },
   "RH17-MAMMASONO-PUNKTE-MM": {
    "fp": "ac9a1f6233058866",
@@ -1929,8 +1933,8 @@
    "vermerk": ""
   },
   "RH22-COX-KL-JE-SEITE-SENF": {
-   "fp": "eb3fcdf05dc00b74",
-   "vermerk": ""
+   "fp": "eef42bd18f6adf7d",
+   "vermerk": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Steiles Pfannendach links.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
   },
   "RH23-TEP-LOCKERUNG-PNEU": {
    "fp": "47d5668b35a93e97",
@@ -2009,8 +2013,8 @@
    "vermerk": ""
   },
   "1812-023-THORAX-HUEFT-TEP": {
-   "fp": "0d60b2f4f94da744",
-   "vermerk": ""
+   "fp": "ae5ac27c262eed15",
+   "vermerk": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: Inspirationstiefe und Herzschatten je eigener Befundsatz; Ergebnis unverändert"
   },
   "1812-023-HUEFT-TEP-DIKTAT-NIE-WEG": {
    "fp": "f8c82ef7c0ec6d3a",
@@ -2142,6 +2146,102 @@
   },
   "SM-FROG-OHNE-FELD-WIE-BISHER": {
    "fp": "b2aff1fe02781f9b",
+   "vermerk": ""
+  },
+  "A2512-RH23-KOMMA": {
+   "fp": "4c3ff1186f614001",
+   "vermerk": ""
+  },
+  "A2512-RH23-OHNE": {
+   "fp": "611afed769e17d41",
+   "vermerk": ""
+  },
+  "A2512-RH23-PUNKT": {
+   "fp": "314e18d17e31a780",
+   "vermerk": ""
+  },
+  "A2512-RH23-DOPPELPUNKT": {
+   "fp": "39625db1bb8219ad",
+   "vermerk": ""
+  },
+  "A2512-RH23-SATZ": {
+   "fp": "a2a4996eca0beda2",
+   "vermerk": ""
+  },
+  "A2512-RH23-LANG": {
+   "fp": "1eb13f898052b279",
+   "vermerk": ""
+  },
+  "A2512-RH23-GEGEN": {
+   "fp": "ce8a4ee3e18a4662",
+   "vermerk": ""
+  },
+  "A2512-RH23-GEGEN2": {
+   "fp": "489dd702f7ece89b",
+   "vermerk": ""
+  },
+  "A2512-RH23": {
+   "fp": "a3948c5438f6ef1e",
+   "vermerk": ""
+  },
+  "A2512-RH3-1": {
+   "fp": "bb0be4308c818795",
+   "vermerk": ""
+  },
+  "A2512-RH3-2": {
+   "fp": "cef5e2aff538b683",
+   "vermerk": ""
+  },
+  "A2512-RH3-12": {
+   "fp": "e2784eac2b4e67c3",
+   "vermerk": ""
+  },
+  "A2512-RH3-PUNKT": {
+   "fp": "171baaaec9959145",
+   "vermerk": ""
+  },
+  "A2512-RH3-ENDE": {
+   "fp": "449c0223a3afe880",
+   "vermerk": ""
+  },
+  "A2512-RH3-OHNE": {
+   "fp": "9233cdf8efb82d51",
+   "vermerk": ""
+  },
+  "A2512-RH3-KETTE": {
+   "fp": "7da59107af322b69",
+   "vermerk": ""
+  },
+  "A2512-RH3-ZWEI": {
+   "fp": "c70a7d8abaf729a5",
+   "vermerk": ""
+  },
+  "A2512-RH11": {
+   "fp": "ec893c89a9d7a742",
+   "vermerk": ""
+  },
+  "A2512-RH11-PUNKT": {
+   "fp": "c9adf32245e4c08d",
+   "vermerk": ""
+  },
+  "A2512-RH11-AUFG": {
+   "fp": "6566ded92551cc47",
+   "vermerk": ""
+  },
+  "A2512-RH11-NORM": {
+   "fp": "ba91e22b22c399c2",
+   "vermerk": ""
+  },
+  "A2512-HWSF": {
+   "fp": "737efa5869282964",
+   "vermerk": ""
+  },
+  "A2512-HWSF2": {
+   "fp": "2abbd835f6233343",
+   "vermerk": ""
+  },
+  "A2512-LWSF": {
+   "fp": "b9ce118e37a3754a",
    "vermerk": ""
   }
  },

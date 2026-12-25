@@ -269,6 +269,8 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
             fehler.append("einheit_gemischt: mm und cm")
         if hasattr(br, "ergebnis_nummern_fehler"):     # Regel rh9-nummer-wurzel (Georg 20.12.2026): hartes Gate
             fehler += [f"nummer: {x}" for x in br.ergebnis_nummern_fehler(text)]
+        if hasattr(br, "ergebnis_ansage_fehler"):      # Regel rh23-ansage-ueberall (Georg 25.12.2026): hartes Gate
+            fehler += [f"ansage: {x}" for x in br.ergebnis_ansage_fehler(text)]
     if re.search(r"\b(?:Zweitens|Drittens|Viertens)\b", text):
         fehler.append("steuerwort_ordinal")
     return fehler

@@ -372,6 +372,18 @@ def nummern_gate(erg, quelle=None):
         return [(e["id"], x) for e in erg for x in br.ergebnis_nummern_fehler((e.get("ist") or {}).get("text") or "")]
 
 
+def ansage_gate(erg, quelle=None):
+    """kaiscribe-ws-regionswort-ergebnis-n1 (Georg 25.12.2026): [(id, fehler)] – Ansagewort/Rest einer Ansage als Text, doppelter
+    Ergebnispunkt/Befundsatz; None = Fassung kennt die Prüfung noch nicht."""
+    import befund_kette as BK  # noqa: PLC0415
+    f = BK.fassung(quelle or os.path.join(REPO, "source_code"))
+    with f._eingesetzt():
+        import befund_regeln as br  # noqa: PLC0415
+        if not hasattr(br, "ergebnis_ansage_fehler"):
+            return None
+        return [(e["id"], x) for e in erg for x in br.ergebnis_ansage_fehler((e.get("ist") or {}).get("text") or "")]
+
+
 SOLL_TAG = "20991212"
 
 
@@ -474,6 +486,11 @@ def main():
         print(f"{'✅' if not ng_ else '❌'} SOLL Ergebnis-Punkt ohne Nummer/Laufsatz = {len(ng_)}"
               + "".join(f"\n   {i}: {x}" for i, x in ng_[:20]))
         rot = rot or bool(ng_)
+    ag = ansage_gate(erg, a.quelle)
+    if ag is not None:
+        # Regel rh23-ansage-ueberall: HARTES GATE – kein Ansagewort als Text, nichts doppelt
+        print(f"{'✅' if not ag else '❌'} SOLL Ansage im Text/doppelt = {len(ag)}" + "".join(f"\n   {i}: {x}" for i, x in ag[:20]))
+        rot = rot or bool(ag)
     if a.bericht:
         with open(a.bericht, "w", encoding="utf-8") as fh:
             fh.write(bericht_md(faelle, erg))

@@ -458,6 +458,49 @@ def ergebnis_nummern_fehler(text):
     return out
 
 
+# kaiscribe-ws-regionswort-ergebnis-n1 (Georg 25.12.2026, RH23/RH3/RH11): HARTES GATE über alle Soll- und Übungsfälle – ein
+# Ansagewort („BWS“, „knöcherner Hemithorax“, „Beckenübersicht“, „LWS mit Funktionsaufnahmen“) ist nie Text: kein Ergebnis-
+# punkt besteht daraus, beginnt damit oder trägt es nach einem Komma als Ansage; kein Satz/Punkt beginnt mit dem Rest einer
+# Ansage („Mit Funktionsaufnahmen, …“); kein Ergebnispunkt und kein Diagnose-Satz im Befund steht doppelt.
+_GATE_WORT = (r"(?:(?:knöcherne[rns]?\s+)?hemithorax|thorax|becken(?:übersicht)?|hws|bws|lws|halswirbelsäule|brustwirbelsäule|"
+              r"lendenwirbelsäule|lunge|herz)(?:\s+mit\s+funktionsaufnahmen?)?")
+_GATE_GRAD = r"(?:gering|leicht|mäßig|mittelgrad|deutlich|hochgrad|höhergrad|ausgeprägt|beginnend|diskret|minimal)\w*\s"
+_GATE_ANSAGE = re.compile(rf"^{_GATE_WORT}(?:\s+(?:rechts|links|beidseits))?\s*(?:$|[,;]|\s{_GATE_GRAD})|"
+                          rf"[,;]\s*{_GATE_WORT}\s*(?:$|,(?!\s*(?:{_GATE_WORT})\b)|\s{_GATE_GRAD})", re.I)
+_GATE_REST = re.compile(r"^(?:mit|incl\.?|inkl\.?|inklusive)\s+f[iu]nktions?-?\s*aufnahme", re.I)
+_GATE_DIAG = re.compile(r"\w(?:ose|osen|itis|megalie|fraktur|listhes\w*|emphysem\w*|infiltrat\w*|ruptur|zyste)\b", re.I)
+
+
+def ergebnis_ansage_fehler(text):
+    out = []
+    abschnitte, zeilen, _o = _ergebnis_punkte(text or "")
+    for punkte in abschnitte:
+        da = set()
+        for p in punkte:
+            x = p["inhalt"]
+            if _GATE_ANSAGE.search(x) or _GATE_REST.match(x):
+                out.append(f"Ansage im Ergebnis: {zeilen[p['k']].strip()[:60]}")
+            if p["zaehlt"] and x in da:
+                out.append(f"Ergebnispunkt doppelt: {zeilen[p['k']].strip()[:60]}")
+            da.add(x)
+    da, befund = set(), False
+    for z in zeilen:
+        if z.lstrip().startswith("#"):
+            befund = bool(re.match(r"\s*#+\s*\**\s*befund\b", z, re.I))
+            if not re.match(r"\s*#+\s*\**\s*(?:befund|ergebnis)\b", z, re.I):
+                da = set()                  # neue Untersuchung
+            continue
+        if befund:
+            for a, e in saetze_mit_lage(z, ordinal=True):
+                x = " ".join(z[a:e].lower().rstrip(". ").split())
+                if _GATE_REST.match(x):
+                    out.append(f"Rest einer Ansage im Befund: {z[a:e].strip()[:60]}")
+                if x in da and _GATE_DIAG.search(x) and not re.match(r"kein|ohne", x):
+                    out.append(f"Befundsatz doppelt: {z[a:e].strip()[:60]}")
+                da.add(x)
+    return out
+
+
 def nummern_edits(text, vorher=None):
     """Nötige Änderungen für lückenlose Ergebnis-Nummern → [(start, ende, ersatz)] (Zeichen-Offsets im Text,
     aufsteigend, nicht überlappend). Leer = schon lückenlos. Nur Zeilenanfänge im Abschnitt „## Ergebnis“.

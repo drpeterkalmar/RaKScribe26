@@ -183,6 +183,11 @@ _STT_NB = [
     # die Schreibkraft den Brief von Hand korrigiert); nur hinter „Lockerungszeichen“, sonst nie
     (re.compile(r"(?<=lockerungszeichen\s)(und|oder)\s+als\s+materialbruch(?:e?s)?(?![\wäöüß])", re.I),
      lambda m: m.group(1) + " eines Materialbruchs"),
+    # kaiscribe-ws-regionswort-ergebnis-n1 (Georg 25.12.2026, RH11): „geringgradig gesamte aufgehämmerte Bewegungsausmaß in
+    # Anteflexion“ – Aufnahme nachgehört („gesamthaft gehemmtes“) + Georgs Satz-Bibliothek („Gesamthaft … gehemmtes
+    # Bewegungsausmaß in Anteflexion“); nur direkt vor „Bewegungsausmaß“
+    (re.compile(r"(?<![\wäöüß])(gesamt)(?:e[nrms]?|haft)?\s+(?:auf\s*)?ge(?:hämm|hemm|heim)\w*\s+(?=bewegungsausma)", re.I),
+     lambda m: m.group(1) + "haft gehemmtes "),
 ]
 
 
@@ -217,6 +222,179 @@ def _lauf_an():
     return bool(k) and ng.aufzaehlung_an(k)
 
 
+# ───────────── Ansage überall (kaiscribe-ws-regionswort-ergebnis-n1, Georg 25.12.2026, RH23/RH3/RH11) ─────────────
+# Schalter nur_befund_regeln.json → ansage_ueberall.kuerzel. Ein Regions-/Untersuchungswort als ANSAGE teilt das Diktat an
+# jeder Stelle: am Anfang, vor/nach Komma, mitten im Satz ohne Satzzeichen, am Ende. Ausgabe je Ansage ein eigener Satz
+# „BWS.“ (ng.ansage setzt damit den Abschnitt und schreibt ihn nie), danach die Befunde. ORTSANGABEN bleiben: nach
+# Artikel/Präposition/„und“/gebeugtem Eigenschaftswort („der unteren BWS“, „Skoliose der BWS und LWS“) wird nie geteilt.
+_AN_TITEL = contextvars.ContextVar("nb_ansage_titel", default=())   # Untersuchungstitel + Gerüst-Marken dieses Laufs
+_AN_EINHEIT = contextvars.ContextVar("nb_ansage_einheit", default=frozenset())   # Teile einer Ergebnis-Kette (dieser Lauf)
+_AN_WORT = (r"(?:knöcherne[rns]?\s+)?hemithorax|thorax|becken(?:übersicht)?|hws|bws|lws|halswirbelsäule|brustwirbelsäule|"
+            r"lendenwirbelsäule|abdomen")
+_AN_FUNKTION = r"(?:\s*,)?\s+(?:mit|incl\.?|inkl\.?|inklusive|und|plus)\s+(?:den\s+)?f[iu]nktions?-?\s*aufnahmen?"
+_AN_PHRASE = re.compile(r"(?<![\wäöüß/-])(?P<wort>" + _AN_WORT + r")(?P<fkt>" + _AN_FUNKTION + r")?"
+                        r"(?:\s+in\s+(?:2|zwei)\s+ebenen|\s+stehend|\s+liegend|\s+im\s+(?:stehen|liegen))*"
+                        r"(?P<fkt2>" + _AN_FUNKTION + r")?(?P<seite>\s+(?:rechts|links|beidseits|bds\.?))?(?![\wäöüß/-])", re.I)
+_AN_LINKS_NIE = re.compile(r"(?:^|\s)(?:der|die|das|des|dem|den|am|im|an|in|zur|zum|vom|von|bei|beim|auf|über|unter|mit|ohne|und|sowie|"
+                           r"oder|bis|kein|keine|gesamte[nrs]?|ganze[nrs]?|restliche[nrs]?|übrige[nrs]?|untere[nrs]?|obere[nrs]?|"
+                           r"mittlere[nrs]?|kleine[nrsm]?|distale[nrs]?|proximale[nrs]?|cervikale[nrs]?|"
+                           r"(?:bereich|region|höhe|übergang|niveau|untersuchung|röntgen|aufnahme|sonographie))$", re.I)
+_AN_NOMEN_LINKS = re.compile(r"(?:[A-ZÄÖÜ][\wäöüß-]*|\d+|mm|cm|°|%|\)|rechts|links|beidseits|bds\.?|lateral|medial|ventral|dorsal|"
+                             r"proximal|distal|basal|apikal)$")
+_AN_ADJ = re.compile(r"^(?:nach\s+(?:links|rechts)|links|rechts)\S*\s|^(?:gering|geringgradig|leicht|mäßig|mäßiggradig|mittelgradig|"
+                     r"deutlich|hochgradig|höhergradig|beginnend|diskret|minimal|ausgeprägt)\s|"
+                     r"^kein\w*\s|^[a-zäöüß-]{3,}(?:e|er|es|en)\s+(?:[a-zäöüß0-9/-]+\s+){0,3}[A-ZÄÖÜ]", re.I)
+_AN_RECHTS_NIE = re.compile(r"^(?:und|sowie|oder|bis|mit|ohne|in|im|am|an|von|vom|der|die|das|des|dem|den|bei|zeigt|zeigen|ist|sind|war|"
+                            r"wurde|wurden|aufnahmen?|übersicht\w*|syndrom|beschwerden|schmerz\w*|drainage|ct|mrt|mr|röntgen)\b", re.I)
+_AN_NORMAL = re.compile(r"^(?:ansonsten\s+|sonst\s+)?(?:unauffällig\w*|o\.?\s?b\.?|normal|regelrecht|unverändert|ohne\s+befund|"
+                        r"ohne\s+auffälligkeiten)(?=\s*(?:[.,;!?]|$))", re.I)
+# Thorax-Organe als Ansage mitten im Satz: nur vor einem Lungen-/Herz-Befund und nur, wenn der Titel Thorax ist
+_AN_ORGAN = re.compile(r"(?:^|(?<=[,.;]\s))(?:lunge|lungenfelder|herz)\s*[,:]?\s+(?=(?:[a-zäöüß-]+\s+){0,3}(?:kardiomegalie|emphysem|"
+                       r"infiltrat|pneumoni|stauung|rundherd|atelektase|herzvergrößerung))", re.I)
+# Gelenke mit Seite nach Komma („…, Knie links geringe Gonarthrose“): Satzgrenze, das Wort bleibt (regionswort_weg streicht es)
+_AN_GELENK = re.compile(r",\s+(?=(?:schulter|hüfte|knie|ellbogen|hand|handgelenk|sprunggelenk|fuß|vorfuß|schultergelenk|hüftgelenk|"
+                        r"kniegelenk)\s+(?:rechts|links|beidseits|bds\.?)\s*[,:]?\s+(?:gering|leicht|mäßig|mittel|deutlich|hochgrad|"
+                        r"ausgeprägt|beginnend|[A-ZÄÖÜ][a-zäöüß-]+(?:ose|itis|fraktur|erguss)))", re.I)
+
+
+def _ansage_an(kuerzel):
+    return ng.ansage_ueberall_an(kuerzel)
+
+
+def _an_passt(wort):
+    """Ansagewort gehört zu einer Untersuchung/Teilregion dieses Auftrags? (fremde Region → kein Teilen, nie raten)"""
+    reg = cv.regionen(wort)
+    return bool(reg) and any(reg & cv.regionen(t) for t in _AN_TITEL.get())
+
+
+def _an_titel_setzen(intern):
+    titel = [z[3:].strip() for z in str(intern or "").split("\n") if z.startswith("## ")]
+    return tuple(t for t in titel if t.lower().rstrip(":") not in ("befund", "ergebnis"))
+
+
+def _an_mehrteilig():
+    """Mehr als eine Untersuchung oder Gesamt-Wirbelsäule (HWS/BWS/LWS in einem Abschnitt)?"""
+    t = _AN_TITEL.get()
+    return len(t) > 1 or any(len(cv.regionen(x) & {"hws", "bws", "lws"}) > 1 for x in t)
+
+
+def _an_schneiden(s):
+    """Ein Satz → [(„ansage“|„funktion“|„text“, Text)] (siehe oben)."""
+    out, pos = [], 0
+    ende_vor = -1                                      # Ende der vorigen Ansage (Aufzählung „HWS, BWS, LWS“)
+    for m in _AN_PHRASE.finditer(s):
+        if m.start() < pos or not _an_passt(m.group("wort")):
+            continue
+        links, rechts = s[:m.start()].rstrip(), s[m.end():]
+        wort = m.group("wort")
+        haupt = bool(re.search(r"hemithorax|übersicht", wort, re.I))
+        fkt = bool(m.group("fkt") or m.group("fkt2"))
+        l_zeichen = not links or links[-1] in ",;:.–-" or (ende_vor >= 0 and not s[ende_vor:m.start()].strip(" ,;:."))
+        if not l_zeichen and (_AN_LINKS_NIE.search(links) or not _AN_NOMEN_LINKS.search(links.split()[-1])):
+            continue
+        r_zeichen = re.match(r"\s*[,:;.](?=\s|$)[\s,:;.]*", rechts)
+        rest = rechts[r_zeichen.end():] if r_zeichen else rechts.lstrip()
+        n = _AN_PHRASE.match(rest)
+        if n is not None and not n.group("fkt") and (not r_zeichen or re.match(r"\s*(?:,|und\b|sowie\b|$)", rest[n.end():])):
+            continue                                   # Aufzählung „HWS, BWS und LWS unauffällig“ – keine Ansage
+        if not r_zeichen and rest and _AN_NORMAL.match(rest) and (not links or (l_zeichen and ende_vor != m.start())):
+            if links:                                  # „…, Beckenübersicht unauffällig“ → eigener Satz, Wort bleibt
+                out.append(("text", s[pos:m.start()]))
+                pos = m.start()
+            if fkt:
+                out.append(("funktion", wort))
+                out.append(("text", wort + " " + rest))
+                return out
+            continue
+        if not rest.strip(" .,;:"):                    # am Satzende: „…, knöcherner Hemithorax.“
+            if links and not (haupt and not m.group("seite")):
+                continue
+        elif r_zeichen:
+            if not l_zeichen and not haupt:
+                continue                               # „Osteochondrose LWS, geringe …“ = Ortsangabe
+            if re.match(r"(?:und|sowie|oder)\b", rest, re.I):
+                continue
+        else:
+            if _AN_RECHTS_NIE.match(rest) or not (_AN_ADJ.match(rest) or re.match(r"[A-ZÄÖÜ][a-zäöüß]|\d", rest)):
+                continue
+        if s[pos:m.start()].strip(" ,;:."):
+            out.append(("text", s[pos:m.start()]))
+        if fkt:
+            out.append(("funktion", wort))
+        out.append(("ansage", wort + (m.group("seite") or "")))
+        pos = len(s) - len(rest)
+        ende_vor = pos
+    if s[pos:].strip(" ,;:."):
+        out.append(("text", s[pos:]))
+    return out
+
+
+_AN_FKT_REST = re.compile(r"^\s*(?:mit|incl\.?|inkl\.?|inklusive|und|plus)\s+(?:den\s+)?f[iu]nktions?-?\s*aufnahmen?\s*[,:;.]\s*(?=\S)", re.I)
+
+
+def _an_gross(x):
+    x = re.sub(r"[\s,;:]+$", "", x.strip(" ,;:")).strip()
+    return x[:1].upper() + x[1:] + ("" if x[-1:] in ".!?" else ".") if x else ""
+
+
+def _an_satz(wort):
+    w = re.sub(r"übersicht", "", wort, flags=re.I).strip()
+    w = w.upper() if len(w) == 3 else w[:1].upper() + w[1:]
+    return w.rstrip(".") + "."
+
+
+_AN_REST_NORMAL = re.compile(r",\s+(?=(?:(?:" + _AN_WORT + r")(?:,\s+|\s+(?:und|sowie)\s+|\s+)){1,4}(?:ansonsten\s+|sonst\s+)?"
+                             r"(?:unauffällig\w*|o\.?\s?b\.?|regelrecht|normal)\.?\s*$)", re.I)
+
+
+def _an_kette(s):
+    """Komma-Kette mehrerer Diagnosen → je Aussage ein Satz (auch im Befund), Wortlaut wie diktiert."""
+    s = re.sub(r",\s+(?=(?:sowie|und)\s)", " ", s)
+    ganz = ng.ergebnisrelevant_nb(s)
+    m = _AN_REST_NORMAL.search(s)                      # „…, BWS und LWS unauffällig“ = eigener Satz (sonst nähme die
+    if m and s[:m.start()].strip(" ,"):                # Normal-Bestätigung den Befund davor mit)
+        return _an_kette(s[:m.start()]) + [_an_gross(s[m.end():])]
+    out = [_an_gross(y) for x in ng.ergebnis_einheiten(s, listhesis=True)
+           for y in (ng.diagnose_grenzen(x.rstrip()) if "(" not in x else [x])]
+    if ganz and len(out) > 1:
+        _AN_EINHEIT.set(_AN_EINHEIT.get() | {ng._norm(x) for x in out if not re.match(r"(?:kein\w*|ohne|nicht)\b", x, re.I)})
+    return out
+
+
+def ansage_teilen(s):
+    """Befundsatz → Sätze mit eigenen Ansage-Sätzen („BWS.“). Ohne Ansage bleibt der Satz Zeichen für Zeichen gleich;
+    bei mehreren Untersuchungen/Gesamt-Wirbelsäule wird eine Komma-Kette mit verschiedenen Zielen auch ohne Ansage geteilt."""
+    funktion = _AN_FKT_REST.match(s)
+    if funktion:                                       # „Mit Funktionsaufnahmen, geringe …“ = Rest einer Ansage
+        s = s[funktion.end():]
+        s = s[:1].upper() + s[1:]
+    s = _AN_ORGAN.sub("", s) if any(re.search(r"thorax", t, re.I) for t in _AN_TITEL.get()) else s
+    s = s[:1].upper() + s[1:]
+    teile = _an_schneiden(s)
+    kette = any(art == "funktion" or (art == "ansage" and _an_mehrteilig()) for art, _x in teile)
+    out = ["Mit Funktionsaufnahmen."] if funktion else []
+    for art, x in teile:
+        if art == "funktion":
+            out.append(_an_gross(x + " mit Funktionsaufnahmen"))
+        elif art == "ansage":
+            if _an_mehrteilig():
+                out.append(_an_satz(x))
+        elif len(teile) == 1 and not kette and not funktion:
+            y = [_an_gross(z) for z in _AN_GELENK.split(s)] if len(_AN_TITEL.get()) > 1 else [s]
+            y = y if len(y) > 1 else [s]
+            if len(y) == 1 and (_an_mehrteilig() or ng.funktion_auffaellig(s)):       # ohne Ansage: Kette mit Zielen in verschiedenen Regionen
+                k = _an_kette(s)
+                if len(k) > 1 and any(ng.funktion_auffaellig(z) for z in k):
+                    out += k
+                    continue
+                ziele = {frozenset(ng.wirbel_region(z) or ng.thorax_organ(z)) for z in k} - {frozenset()}
+                y = k if len(k) > 1 and len(ziele) > 1 else [s]
+            out += y
+        else:
+            out += _an_kette(_an_gross(x)) if kette or funktion else [_an_gross(x)]
+    return out
+
+
 def _lauf_teilen(s):
     ohne_abk = re.sub(r"(?<![\wäöüß])(?:ca|bzw|re|li|bds|max|z\.\s?B|z\.\s?n|v\.\s?a|o\.\s?B|Pat|Dr|Abb|vs|ggf|evtl)\.", "", s, flags=re.I)
     if re.search(r"[.,;:!?]\s", ohne_abk.rstrip(".!? ")) or len(s.split()) < 14:
@@ -242,7 +420,7 @@ def _lauf_teilen(s):
     return out
 
 
-def saetze(text):
+def saetze(text, teilen=True):
     """Diktat-Abschnitt → Sätze (STT-Wörter „Punkt“/„Doppelpunkt“/„Komma“ als Zeichen; Befehle beginnen nach einer
     Abkürzung wie „li.“ trotzdem einen eigenen Satz)."""
     # kaiscribe-t1-punkt-n1: Transcribe 1 VERBATIM schreibt auch „Skoliose Punkt.“ – das ließ _PUNKT_WORT stehen
@@ -261,8 +439,15 @@ def saetze(text):
                 s = s[0].upper() + s[1:] if s[0].islower() else s
                 for s0 in _eigener_punkt(s):    # kaiscribe-rh76-n1: Ulna-Variante eigener Satz
                     for s1 in _befehle_trennen(s0):   # „korrigiere 2 … korrigiere 3 …“ → je Befehl ein Satz
-                        for s in (_lauf_teilen(s1) if befehl(s1) is None and _lauf_an() else [s1]):   # RH20
-                            out.extend(_senf_am_ende(s))
+                        b1 = befehl(s1)
+                        an_ = teilen and _AN_TITEL.get() and _ansage_an(_LAUF_KUERZEL.get())
+                        if an_ and b1 is not None and b1.art == "funktion" and b1.wort and _an_mehrteilig():
+                            out += [s1, _an_satz(b1.wort)]     # „LWS mit Funktionsaufnahmen.“ sagt auch die LWS an
+                            continue
+                        vor = ansage_teilen(s1) if an_ and b1 is None and ergebnis_kopf(s1) is None else [s1]
+                        for s2 in vor:
+                            for s in (_lauf_teilen(s2) if befehl(s2) is None and _lauf_an() else [s2]):   # RH20
+                                out.extend(_senf_am_ende(s))
     return out
 
 
@@ -1484,6 +1669,96 @@ def _verschmelzen_mit(D, satz):
     return treffer[0] if len(treffer) == 1 else None
 
 
+# kaiscribe-ws-regionswort-ergebnis-n1 (Georg 25.12.2026, RH3 „Thorax + Rippen“ zweimal diktiert → alles doppelt): NACHDIKTAT
+# GEWINNT. Dieselbe Diagnose in einem späteren Diktat (gleiche Struktur, gleiche Höhe/Zahl, gleiche Seite, gleiche Region)
+# ersetzt den früheren Satz an seiner Stelle; im selben Diktat wird nur die wörtliche Dopplung weggelassen. Andere Höhe,
+# Seite, Lage oder Struktur = eigener Befund, nie zusammenlegen. Zählbare Läsionen nur bei lauter gleichen Zahlen.
+_ND_KOPF_ENDE = re.compile(r"\s+(?:mit|ohne|bei|sowie|nach\s+Kellgren)\s|,\s|\s\(", re.I)
+_ND_SEITE = re.compile(r"(?<![\wäöüß])(rechts|links|beidseits|bds|beiderseits|recht\w{0,2}|link\w{0,2})(?![\wäöüß])", re.I)
+_ND_LAGE = re.compile(r"(?<![\wäöüß])(lateral|medial|ventral|dorsal|proximal|distal|basal|apikal|kranial|kaudal|zentral|ober|unter|"
+                      r"mittler|hinter|vorder)\w{0,3}(?![\wäöüß])", re.I)
+_ND_HOEHE = re.compile(r"(?<![\wäöüß])(?:(?:[CTLS]|Th|HWK|BWK|LWK|SWK)\s?\d{1,2}|\d{1,2}\.(?=\s))", re.I)
+_ND_ZAEHLBAR = re.compile(r"zyste|herd|knoten|fraktur|läsion|raumforderung|verkalkung|kalzifikation|lymphknoten|konkrement|stein|"
+                          r"metastase|polyp|lipom|hämangiom|adenom|granulom|osteophyt|sporn|fissur|ruptur|erguss|thromb", re.I)
+_ND_FUELL = {"zeichen", "aspekt", "veränderung", "veränderungen", "bereich", "höhe", "grad", "beidseits", "rechts", "links"}
+
+
+def _nd_schluessel(satz):
+    s = " ".join((satz or "").split()).rstrip(".!? ")
+    if not s or re.match(r"(?:kein\w*|ohne|nicht|sonst|ansonsten|im\s+übrigen|unauffällig\w*|regelrecht\w*|normal\w*)\b", s, re.I) \
+            or br._VERLAUF.search(s) or not ng.ergebnisrelevant_nb(s):
+        return None
+    kopf = _ND_KOPF_ENDE.split(s, maxsplit=1)[0]
+    worte = re.findall(r"[A-Za-zÄÖÜäöüß][\wäöüß-]*", re.sub(r"-\s*(?=(?:zeichen|aspekt)\b)", "", kopf, flags=re.I))
+    nomen, adj = set(), set()
+    for i, w in enumerate(worte):
+        if _ND_SEITE.fullmatch(w) or _ND_LAGE.fullmatch(w) or grad_wort(w) or re.fullmatch(r"(?:[CTLS]|Th|HWK|BWK|LWK)\d*", w):
+            continue
+        beiwort = i == 0 and len(worte) > 1 and re.search(r"(?:e|er|es|en|ig|ale)$", w) and not _VS_DIAG.match(w) \
+            and any(x[:1].isupper() for x in worte[1:] if not _ND_HOEHE.match(x))
+        if w[:1].isupper() and not beiwort:
+            x = re.sub(r"(?:zeichen|aspekt)$", "", w.lower().replace("-", ""))
+            if x and x not in _ND_FUELL:
+                nomen.add(re.sub(r"(?:en|n|e|s)$", "", x) if len(x) > 5 else x)
+        elif len(w) > 3 and w.lower() not in ("nach", "oder", "eine", "einer", "eines", "bereich"):
+            adj.add(re.sub(r"(?:e[nrsm]?)$", "", w.lower()))
+    if not nomen:
+        return None
+    seite = {("rechts" if x.lower().startswith("recht") else "links" if x.lower().startswith("link") else "beidseits")
+             for x in _ND_SEITE.findall(s)}
+    return {"nomen": nomen, "adj": adj, "seite": seite, "lage": {x.lower() for x in _ND_LAGE.findall(s)},
+            "hoehe": tuple(sorted(re.sub(r"\s", "", x).upper() for x in _ND_HOEHE.findall(s))),
+            "zahlen": tuple(sorted(re.findall(r"\d+(?:[.,]\d+)?", s))), "zaehlbar": bool(_ND_ZAEHLBAR.search(kopf))}
+
+
+def _nd_ort(D, k):
+    """Region (+ Seite), unter der Satz k diktiert wurde: eigene Region im Satz, sonst die letzte Ansage davor."""
+    if k < len(D):
+        r = cv.regionen(cv.kopf(D[k].text))
+        if r:
+            return frozenset(r)
+    for x in reversed(D[:k]):
+        w = x.text.strip().rstrip(".")
+        if ng.ist_ansage(w):
+            return frozenset(cv.regionen(w)) | frozenset(["knochen"] if re.search(r"hemithorax", w, re.I) else [])
+    return frozenset()
+
+
+def _nachdiktat(D, satz, ordnung):
+    """→ (Index des früheren Satzes, Hinweis oder "") oder None (neuer Befund)."""
+    n = _nd_schluessel(satz)
+    if n is None:
+        return None
+    D2 = D + [_Satz(satz, ordnung)]
+    ort = _nd_ort(D2, len(D))
+    treffer = []
+    for k, x in enumerate(D):
+        if x.herkunft != "diktat" or x.nur_ergebnis:
+            continue
+        if x.ordnung[0] == ordnung[0]:                 # dasselbe Diktat: nur die wörtliche Dopplung an derselben Stelle
+            if _norm_satz(x.text) == _norm_satz(satz) and (_nd_ort(D2, k) == ort or not _an_mehrteilig()):
+                return k, ""
+            continue
+        a = _nd_schluessel(x.text)
+        if a is None or a["nomen"] != n["nomen"] or a["adj"] != n["adj"] or a["hoehe"] != n["hoehe"]:
+            continue
+        if (a["seite"] and n["seite"] and a["seite"] != n["seite"]) or (a["lage"] and n["lage"] and a["lage"] != n["lage"]):
+            continue
+        if (a["zaehlbar"] or n["zaehlbar"]) and (a["zahlen"] != n["zahlen"] or a["seite"] != n["seite"]):
+            continue
+        if _an_mehrteilig() and not n["hoehe"] and not (ng.thorax_organ(satz) and any(
+                re.search(r"thorax", t, re.I) for t in _AN_TITEL.get())) and _nd_ort(D2, k) != ort:
+            continue
+        treffer.append(k)
+    if len(treffer) != 1:
+        return None
+    alt = D[treffer[0]].text.rstrip(". ")
+    m = re.search(r"\s((?:ohne|mit)\s.+)$", alt)
+    zusatz = m.group(1) if m else ""
+    fehlt = zusatz and _norm_satz(zusatz) not in _norm_satz(satz)
+    return treffer[0], (f"„{zusatz}“ aus dem früheren Diktat steht nicht mehr im Befund (neu: „{satz.rstrip('.')}“)" if fehlt else "")
+
+
 # kaiscribe-uebung-korrekturen-20261220-rh9-n2 (Georg 20.12.2026 09:55, Nachtrag 13.4, Übung RH23, STEHENDE REGEL rg): „eine
 # geringe Aufhellungszone um eine Hüft-Totalendoprothese ist immer ein Lockerungszeichen“. Diktierte Aufhellungszone/
 # Lysesaum um TEP/Prothese/Schaft/Pfanne → Ergebnis-Punkt „… im Sinne von Lockerungszeichen“, Befund behält die Beschreibung
@@ -1669,10 +1944,14 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
              leistungen=None, antworten=None, kuerzel=None):
     marke = _LAUF_KUERZEL.set(kuerzel)
+    marke_an = _AN_TITEL.set(_an_titel_setzen(intern))
+    marke_eh = _AN_EINHEIT.set(frozenset())
     try:
         return _rendern_kern(intern, ereignisse, templates, cas, ibl_saetze, ziel_start, senf, vorbefund, leistungen,
                              antworten, kuerzel)
     finally:
+        _AN_EINHEIT.reset(marke_eh)
+        _AN_TITEL.reset(marke_an)
         _LAUF_KUERZEL.reset(marke)
 
 
@@ -1690,6 +1969,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     vb_ctx = {"vb": vorbefund, "leistungen": leistungen}
     D: List[_Satz] = []
     ops = []                                   # Overlays auf intern: ("ersetzen", alt, neu, nr) / ("streiche", wort) / ("seite", ziel)
+    nd_h: List[str] = []                       # Nachdiktat: Zusatz aus dem früheren Satz, der jetzt fehlt
     rueck = []                                 # Rückgängig-Stapel: Funktionen, die den letzten Schritt zurücknehmen
 
     def aktuell():
@@ -1817,7 +2097,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         if art == "ersetzen":
             alt = str(ev.get("alt") or "")
             befund_teil = []
-            for si, s in enumerate(saetze(text)):
+            for si, s in enumerate(saetze(text, teilen=False)):
                 b = befehl(s)
                 if b is None:
                     befund_teil.append(s)
@@ -1827,7 +2107,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                                 ev.get("nr"), "Ersetzt markierten Text"):
                     pass
             # Befehle im selben Abschnitt wie ein normales Diktat
-            text = " ".join(s for s in saetze(text) if befehl(s) is not None)
+            text = " ".join(s for s in saetze(text, teilen=False) if befehl(s) is not None)
             if not text:
                 continue
         for si, s in enumerate(saetze(text)):
@@ -1849,6 +2129,17 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     alt_v = D[k_v]
                     D[k_v] = _Satz(s, alt_v.ordnung, False, "diktat", alt_v.kopf)
                     rueck.append(lambda k=k_v, w=alt_v: D.__setitem__(k, w))
+                    st.saetze += 1
+                    continue
+                nd = _nachdiktat(D, s, ordnung) if not nur_e and _ansage_an(kuerzel) else None
+                if nd is not None:         # RH3 (Georg 25.12.2026): dieselbe Diagnose nochmals diktiert → ersetzt die frühere
+                    k_n, h_n = nd
+                    alt_n = D[k_n]
+                    if alt_n.ordnung[0] != ei:
+                        D[k_n] = _Satz(s, ordnung, False, "diktat", alt_n.kopf)
+                    if h_n:
+                        nd_h.append(h_n)
+                    rueck.append(lambda k=k_n, w=alt_n, h=h_n: (D.__setitem__(k, w), nd_h.remove(h) if h else None))
                     st.saetze += 1
                     continue
                 D.append(_Satz(nur_e or s, ordnung, bool(nur_e)))
@@ -2148,6 +2439,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     intern_neu, ns_h = ng.normalsatz_abgleich(intern_neu, kuerzel,
                                               geschuetzt=[_um(s.text, um) for s in D if s.herkunft != "senf"]
                                               + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
+    if _ansage_an(kuerzel):                    # RH11 (Georg 25.12.2026): auffällige Funktionsaufnahmen ↔ Normalsätze
+        dik_an = [schreibweisen_nb(_um(s.text, um)) for s in D]
+        intern_neu = ng.herz_abgleich(ng.funktionsaufnahmen_abgleich(intern_neu, dik_an), dik_an)
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
@@ -2156,7 +2450,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
     # RH43 (Georg 18.12.2026): rg → Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung), sonst Variante (b)
     st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
-    st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung)
+    st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung) + nd_h
     st.leistung_pruefen = seitenregel.leistung_pruefen(intern_neu, kuerzel, _LAUF_BILD.get(), leistungen)
     st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
     if ns_h and not any(h.startswith("Normalsatz „") for h in st.hinweise):     # höchstens EINE Normalsatz-Prüfzeile

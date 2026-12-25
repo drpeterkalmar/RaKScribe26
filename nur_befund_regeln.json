@@ -1831,5 +1831,11 @@
   "kuerzel": [
    "rg"
   ]
+ },
+ "ansage_ueberall": {
+  "_doc": "kaiscribe-ws-regionswort-ergebnis-n1 (Georg Riegler 25.12.2026, Übung 23.12.: RH23 „Warum schreibst du im ergebnis wieder bws und lws“, RH3 „Wenn ich einen Punkt einfüge bringt es auch nichts. Siehe Hemithorax“, RH11 „Hier sag ich beckenübersicht und du schreibst es oben rein. Die funktionsaufnahmen sind auffällig und du schreibst bewegungsdiagramm normal“): Regions-/Untersuchungswort als Ansage teilt das Diktat überall (vor/nach Komma, mitten im Satz, ohne Satzzeichen), ordnet zu und wird nie geschrieben; Wirbelhöhe entscheidet mit; dieselbe Diagnose nochmals diktiert ersetzt die frühere; auffällige Funktionsaufnahmen verdrängen die Normalsätze dazu. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort). Rückweg: Liste leeren.",
+  "kuerzel": [
+   "rg"
+  ]
  }
 }

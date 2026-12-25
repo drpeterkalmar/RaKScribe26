@@ -15722,7 +15722,8 @@
     "rh9-senf-verschmelzen"
    ],
    "herkunft": "Georg Riegler 20.12.2026 (Übung, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2 (VM-Abgabe maskiert, Soll = Ausgabe nach Fix, von Hand geprüft)",
-   "soll": "## Kniegelenk beidseits in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits. Normale Breite der Kompakta. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits.\n2. Geringgradige Gonarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n\n## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, links tieferstehend. Beinlängendifferenz von 6 mm, links länger. Der LCE-Winkel beträgt links 40°. Der AI-Winkel beträgt rechts −2°.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Links mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+   "soll": "## Kniegelenk beidseits in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits. Normale Breite der Kompakta. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits.\n2. Geringgradige Gonarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n\n## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, links tieferstehend. Beinlängendifferenz von 6 mm, links länger. Der LCE-Winkel beträgt links 40°. Der AI-Winkel beträgt rechts −2°.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Links mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Vermehrte Überdachung beider Hüftköpfe.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll_geaendert": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Vermehrte Überdachung beider Hüftköpfe.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
   },
   {
    "id": "RH17-MAMMASONO-PUNKTE-MM",
@@ -16063,7 +16064,8 @@
     "rh9-marke-rest"
    ],
    "herkunft": "Georg Riegler 20.12.2026 (Übung, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2 (VM-Abgabe maskiert, Soll = Ausgabe nach Fix, von Hand geprüft)",
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 3 mm, rechts tieferstehend. Beinlängendifferenz von 19 mm, rechts länger. Der AI-Winkel beträgt links 12°.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Geringe Fibroostosen am Trochanter major beidseits.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\nGeringe kaudal betonte SI-Gelenksarthrose beidseits.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.\n5. Beinlängendifferenz von 19 mm, rechts länger.\nAnmerkung: AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 3 mm, rechts tieferstehend. Beinlängendifferenz von 19 mm, rechts länger. Der AI-Winkel beträgt links 12°.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Geringe Fibroostosen am Trochanter major beidseits.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\nGeringe kaudal betonte SI-Gelenksarthrose beidseits.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.\n5. Steiles Pfannendach links.\n6. Beinlängendifferenz von 19 mm, rechts länger.\nAnmerkung: AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll_geaendert": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Steiles Pfannendach links.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
   },
   {
    "id": "RH23-TEP-LOCKERUNG-PNEU",
@@ -16897,7 +16899,8 @@
    "nicht_hinweise": [
     "Seite weder"
    ],
-   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Geringe Inspirationstiefe, grenzwertiger Herzschatten mit basal apikaler Blutumverteilung und gering retikulärer Strukturvermehrung mit bei Stauungsgrad 1 bis 2, kein Infiltrat. Das Mediastinum normweit. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringe Inspirationstiefe.\n2. Grenzwertiger Herzschatten mit basal apikaler Blutumverteilung und gering retikulärer Strukturvermehrung mit bei Stauungsgrad 1 bis 2, kein Infiltrat.\n\n\n## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nStatus post Hüfttotalendoprothese. Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig. Kein Nachweis von Lockerungszeichen und eines Materialbruchs. Kein Nachweis einer periprothetischen Fraktur. Zwei winzige Weichteilverkalkungen laterokranial des Trochanter major.\n\n## Ergebnis\n1. Status post Hüfttotalendoprothese.\n2. Kein Nachweis einer periprothetischen Fraktur.\n3. Tendinosis calcarea am Trochanter major."
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Grenzwertiger Herzschatten mit basal apikaler Blutumverteilung und gering retikulärer Strukturvermehrung mit bei Stauungsgrad 1 bis 2, kein Infiltrat. Das Mediastinum normweit. Geringe Inspirationstiefe. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringe Inspirationstiefe.\n2. Grenzwertiger Herzschatten mit basal apikaler Blutumverteilung und gering retikulärer Strukturvermehrung mit bei Stauungsgrad 1 bis 2, kein Infiltrat.\n\n\n## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nStatus post Hüfttotalendoprothese. Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig. Kein Nachweis von Lockerungszeichen und eines Materialbruchs. Kein Nachweis einer periprothetischen Fraktur. Zwei winzige Weichteilverkalkungen laterokranial des Trochanter major.\n\n## Ergebnis\n1. Status post Hüfttotalendoprothese.\n2. Kein Nachweis einer periprothetischen Fraktur.\n3. Tendinosis calcarea am Trochanter major.",
+   "soll_geaendert": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: Inspirationstiefe und Herzschatten je eigener Befundsatz; Ergebnis unverändert"
   },
   {
    "id": "1812-023-HUEFT-TEP-DIKTAT-NIE-WEG",
@@ -18507,6 +18510,1087 @@
    "browser": false,
    "browser_grund": "SpeechMagic-Fenstertext, kein Befundfeld",
    "soll": "Röntgen des linken Fußes in 2 Ebenen:\nBefund: Kleiner plantarer Fersensporn links.\nErgebnis: Kleiner plantarer Fersensporn links.\nIB Lab (FROG):\nValgusstellung der Großzehe mit einem Hallux-valgus-Winkel von 31° bei vergrößertem Intermetatarsalwinkel I/II von 15°.\nMittelgradiger Hallux valgus links.\nMetatarsus primus varus links.\n——— ——— ———"
+  },
+  {
+   "id": "A2512-RH23-KOMMA",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradige nach links konvexe skoliotische Fehlhaltung. Osteochondrose C2 bis C7. Geringe uncovertebrale Gelenksarthrose C5 bis C7, BWS geringe Osteochondrosezeichen und Diskopathien der unteren BWS, LWS Hyperlordose mit einem Lordosewinkel von 70°, Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nGeringgradige nach links konvexe skoliotische Fehlhaltung. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\nLWS:\nHyperlordose mit einem Lordosewinkel von 70°. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm."
+  },
+  {
+   "id": "A2512-RH23-OHNE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HWS geringgradige nach links konvexe skoliotische Fehlhaltung Osteochondrose C2 bis C7 geringe uncovertebrale Gelenksarthrose C5 bis C7 BWS geringe Osteochondrosezeichen und Diskopathien der unteren BWS LWS Hyperlordose mit einem Lordosewinkel von 70° Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm"
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nGeringgradige nach links konvexe skoliotische Fehlhaltung. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\nLWS:\nHyperlordose mit einem Lordosewinkel von 70°. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm."
+  },
+  {
+   "id": "A2512-RH23-PUNKT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HWS geringgradige nach links konvexe skoliotische Fehlhaltung. Osteochondrose C2 bis C7. Geringe uncovertebrale Gelenksarthrose C5 bis C7. BWS geringe Osteochondrosezeichen und Diskopathien der unteren BWS. LWS Hyperlordose mit einem Lordosewinkel von 70°. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nGeringgradige nach links konvexe skoliotische Fehlhaltung. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\nLWS:\nHyperlordose mit einem Lordosewinkel von 70°. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+  },
+  {
+   "id": "A2512-RH23-DOPPELPUNKT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HWS: geringgradige nach links konvexe skoliotische Fehlhaltung. Osteochondrose C2 bis C7. Geringe uncovertebrale Gelenksarthrose C5 bis C7. BWS: Geringe Osteochondrosezeichen und Diskopathien der unteren BWS. LWS: Hyperlordose mit einem Lordosewinkel von 70°. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nGeringgradige nach links konvexe skoliotische Fehlhaltung. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\nLWS:\nHyperlordose mit einem Lordosewinkel von 70°. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+  },
+  {
+   "id": "A2512-RH23-SATZ",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HWS. Geringgradige nach links konvexe skoliotische Fehlhaltung. Osteochondrose C2 bis C7. Geringe uncovertebrale Gelenksarthrose C5 bis C7. BWS. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS. LWS. Hyperlordose mit einem Lordosewinkel von 70°. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nGeringgradige nach links konvexe skoliotische Fehlhaltung. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\nLWS:\nHyperlordose mit einem Lordosewinkel von 70°. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+  },
+  {
+   "id": "A2512-RH23-LANG",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Halswirbelsäule geringgradige nach links konvexe skoliotische Fehlhaltung, Osteochondrose C2 bis C7, geringe uncovertebrale Gelenksarthrose C5 bis C7, Brustwirbelsäule geringe Osteochondrosezeichen und Diskopathien der unteren BWS, Lendenwirbelsäule Hyperlordose mit einem Lordosewinkel von 70°, Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits, sowie Anterolisthese L5/S1 mit 16 mm."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nGeringgradige nach links konvexe skoliotische Fehlhaltung. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\nLWS:\nHyperlordose mit einem Lordosewinkel von 70°. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien der unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikularportion L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm."
+  },
+  {
+   "id": "A2512-RH23-GEGEN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Skoliose der BWS und LWS. Osteochondrose L4/L5."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nAlle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nSkoliose der BWS und LWS. Mineralgehalt und Knochenstruktur unauffällig.\nLWS:\nAnzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Osteochondrose L4/L5. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\n1. Skoliose der BWS und LWS.\n2. Osteochondrose L4/L5."
+  },
+  {
+   "id": "A2512-RH23-GEGEN2",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HWS Osteochondrose C5/C6, Skoliose der BWS und LWS, Hyperlordose der LWS, BWS und LWS unauffällig."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nAlle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C5/C6. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nSkoliose der BWS und LWS. Mineralgehalt und Knochenstruktur unauffällig.\nLWS:\nHyperlordose der LWS. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\n1. Osteochondrose C5/C6.\n2. Skoliose der BWS und LWS.\n3. Hyperlordose der LWS."
+  },
+  {
+   "id": "A2512-RH23",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HWS geringgradige nach links konvexe skoliotische Fehlhaltung, Osteochondrose C2 bis C7, geringe uncovertebrale Gelenksarthrose C5 bis C7, BWS geringe Osteochondrosezeichen und Diskopathien und unteren BWS, LWS Hyperlordose mit einem Lordosewinkel von 70°, Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits, sowie Anterolisthese L5 S1 mit 16 mm."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912230231",
+     "ziffer": 1,
+     "modul": "squirrel",
+     "name": "SQUIRREL",
+     "modul_name": "IB Lab SQUIRREL",
+     "version": 1,
+     "aktualisiert": "2026-12-23T09:19:13",
+     "seiten": [],
+     "befundteil": [
+      "Cobb-Winkel 1. Krümmung (T2-T9, Linkskonvex) 17° (IB Lab SQUIRREL).",
+      "Cobb-Winkel 2. Krümmung (T9-L3, Rechtskonvex) 4,2° (IB Lab SQUIRREL).",
+      "Cobb-Winkel 3. Krümmung (L3-L5, Linkskonvex) 4,3° (IB Lab SQUIRREL).",
+      "Coronal Balance (C7-Lot zur zentralen Sakrallinie, NEUTRAL) 0 mm (IB Lab SQUIRREL)."
+     ],
+     "ergebnis": [],
+     "hinweise": [
+      "IB Lab SQUIRREL: Hinweis des Herstellers – Hinweis: Diese Analyse wurde unter Verwendung von künstlicher Intelligenz durchgeführt. Die Ergebnisse müssen von einer medizinischen Fachkraft bestätigt werden.",
+      "IB Lab SQUIRREL: Hinweis des Herstellers – Eine ärztliche Vidierung der Ergebnisse ist erforderlich.",
+      "IB Lab SQUIRREL: Hinweis des Herstellers – Abbildung nicht für diagnostische Zwecke geeignet",
+      "IB Lab SQUIRREL: Hinweis des Herstellers – Cobb-Winkel unterhalb des angewendeten Anzeige-Schwellenwerts werden unterdrückt; der angewendete Schwellenwert kann vom konfigurierten Wert abweichen.",
+      "IB Lab SQUIRREL: Hinweis des Herstellers – Cobb angle cutoff applied: 3.0 degrees"
+     ],
+     "nicht_zugeordnet": [],
+     "programm": "ibl-abholer 1.3.32",
+     "befundtext": {
+      "format": 1,
+      "saetze": [
+       "Linkskonvexe skoliotische Krümmung der BWS (Th2–Th9) mit einem Cobb-Winkel von 17°."
+      ],
+      "cobb_satz": "Cobb-Winkel 17° (Th2–Th9).",
+      "ergebnis": "Geringgradige linkskonvexe Skoliose der BWS.",
+      "schluss": "Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+      "coronal": "",
+      "anatomisch": true,
+      "kind": false,
+      "achse_normal_weg": true,
+      "kruemmungen": [
+       {
+        "cobb": 17,
+        "grad": "geringgradig",
+        "konvex": "linkskonvex",
+        "region": "BWS",
+        "hoehe": "Th2–Th9",
+        "satz": "Linkskonvexe skoliotische Krümmung der BWS (Th2–Th9) mit einem Cobb-Winkel von 17°.",
+        "ergebnis": "Geringgradige linkskonvexe Skoliose der BWS.",
+        "verlauf": ""
+       }
+      ]
+     },
+     "alter": 24
+    }
+   ],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, Diktat wie erkannt, Soll von Hand geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nLinkskonvexe skoliotische Krümmung der BWS (Th2–Th9) mit einem Cobb-Winkel von 17°.\nHWS:\nAlle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringgradige nach links konvexe skoliotische Fehlhaltung. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien und unteren BWS.\nLWS:\nAnzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Hyperlordose mit einem Lordosewinkel von 70°. Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien und unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "A2512-RH3-1",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Thorax geringe Emphysemaspekt, geringgradige Kardiomegalie ohne Stauungszeichen, Hemithorax Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen"
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, Diktat wie erkannt, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringer Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Geringgradige Kardiomegalie ohne Stauungszeichen. Das Mediastinum normweit. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringer Emphysemaspekt.\n2. Geringgradige Kardiomegalie ohne Stauungszeichen.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen. Normale Abbildung der Weichteile und der mitdargestellten Anteile des Mediastinums. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+  },
+  {
+   "id": "A2512-RH3-2",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Thorax Punkt geringer Emphysem-Aspekt, geringe Kardiomegalie-Zeichen, knöcherner Hemithorax Punkt Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen"
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, Diktat wie erkannt, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringer Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Geringe Kardiomegalie-Zeichen. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringer Emphysemaspekt.\n2. Geringe Kardiomegalie-Zeichen.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen. Normale Abbildung der Weichteile und der mitdargestellten Anteile des Mediastinums. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+  },
+  {
+   "id": "A2512-RH3-12",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Thorax geringe Emphysemaspekt, geringgradige Kardiomegalie ohne Stauungszeichen, Hemithorax Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen"
+    },
+    {
+     "art": "diktat",
+     "text": "Thorax Punkt geringer Emphysem-Aspekt, geringe Kardiomegalie-Zeichen, knöcherner Hemithorax Punkt Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen"
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall",
+    "rh3-nachdiktat-gewinnt"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, Diktat wie erkannt, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringer Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Geringe Kardiomegalie-Zeichen. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringer Emphysemaspekt.\n2. Geringe Kardiomegalie-Zeichen.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen. Normale Abbildung der Weichteile und der mitdargestellten Anteile des Mediastinums. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+  },
+  {
+   "id": "A2512-RH3-PUNKT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringer Emphysemaspekt. Geringe Kardiomegalie. Knöcherner Hemithorax. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringer Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Geringe Kardiomegalie. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringer Emphysemaspekt.\n2. Geringe Kardiomegalie.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen. Normale Abbildung der Weichteile und der mitdargestellten Anteile des Mediastinums. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+  },
+  {
+   "id": "A2512-RH3-ENDE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringer Emphysemaspekt. Geringe Kardiomegalie-Zeichen, knöcherner Hemithorax. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringer Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Geringe Kardiomegalie-Zeichen. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringer Emphysemaspekt.\n2. Geringe Kardiomegalie-Zeichen.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen. Normale Abbildung der Weichteile und der mitdargestellten Anteile des Mediastinums. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+  },
+  {
+   "id": "A2512-RH3-OHNE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringer Emphysemaspekt. Geringe Kardiomegalie. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringer Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Geringe Kardiomegalie. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringer Emphysemaspekt.\n2. Geringe Kardiomegalie.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen. Normale Abbildung der Weichteile und der mitdargestellten Anteile des Mediastinums. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+  },
+  {
+   "id": "A2512-RH3-KETTE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "geringer Emphysemaspekt geringe Kardiomegalie Hemithorax Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen"
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Geringer Emphysemaspekt mit abgeflachtem Zwerchfell und erweitertem Retrosternalraum sowie vermehrter Lungentransparenz. Das Mediastinum normweit. Geringe Kardiomegalie. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Geringer Emphysemaspekt.\n2. Geringe Kardiomegalie.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral ohne Dislokationszeichen. Normale Abbildung der Weichteile und der mitdargestellten Anteile des Mediastinums. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nFraktur der 10. Rippe rechts lateral ohne Dislokationszeichen."
+  },
+  {
+   "id": "A2512-RH3-ZWEI",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fraktur der 10. Rippe rechts lateral."
+    },
+    {
+     "art": "diktat",
+     "text": "Fraktur der 9. Rippe rechts lateral."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "th",
+     "text": "Thorax",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "ripb",
+     "text": "Rippen bds.bei Unfall incl.DL",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh3-nachdiktat-gewinnt"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nUnauffälliger Befund.\n\n\n## Knöcherner Hemithorax beidseits\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Normale Breite der Kompakta. Fraktur der 10. Rippe rechts lateral. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal. Fraktur der 9. Rippe rechts lateral.\n\n## Ergebnis\n1. Fraktur der 10. Rippe rechts lateral.\n2. Fraktur der 9. Rippe rechts lateral."
+  },
+  {
+   "id": "A2512-RH11",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS mit Funktionsaufnahmen, geringgradig gesamte aufgehämmerte Bewegungsausmaß in Anteflexion und Retroflexion, geringe Osteochondrose L4 L5, geringe Facettengelenksarthrose L5 S1, Beckenübersicht Doppelpunkt, geringe Coxarthrosezeichen beidseits"
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912230111",
+     "ziffer": 1,
+     "modul": "hippo",
+     "name": "HIPPO",
+     "modul_name": "IB Lab HIPPO",
+     "version": 1,
+     "aktualisiert": "2026-12-23T08:21:01",
+     "seiten": [
+      "rechts",
+      "links"
+     ],
+     "befundteil": [
+      "LCE-Winkel nach Wiberg rechts 24,4° (IB Lab HIPPO).",
+      "CCD-Winkel rechts 131,5° (IB Lab HIPPO).",
+      "Pfannendachwinkel nach Tönnis (Acetabulumindex) rechts 9,1° (IB Lab HIPPO).",
+      "Sharp-Winkel rechts 44,2° (IB Lab HIPPO).",
+      "Extrusionsindex des Femurkopfes rechts 18 % (IB Lab HIPPO).",
+      "Femurkopfüberdachung rechts 82 % (IB Lab HIPPO).",
+      "Femorales Offset rechts 45,3 mm (IB Lab HIPPO).",
+      "Acetabuläres Offset rechts 32,4 mm (IB Lab HIPPO).",
+      "Globales Offset rechts 77,7 mm (IB Lab HIPPO).",
+      "Femurkopfdurchmesser rechts 49 mm (IB Lab HIPPO).",
+      "Länge der Schenkelhalsachse rechts 31,6 mm (IB Lab HIPPO).",
+      "Höhe des Trochanter minor rechts 51 mm (IB Lab HIPPO).",
+      "LCE-Winkel nach Wiberg links 29,9° (IB Lab HIPPO).",
+      "CCD-Winkel links 137,9° (IB Lab HIPPO).",
+      "Pfannendachwinkel nach Tönnis (Acetabulumindex) links 5,4° (IB Lab HIPPO).",
+      "Sharp-Winkel links 39,4° (IB Lab HIPPO).",
+      "Extrusionsindex des Femurkopfes links 13 % (IB Lab HIPPO).",
+      "Femurkopfüberdachung links 87 % (IB Lab HIPPO).",
+      "Femorales Offset links 32,1 mm (IB Lab HIPPO).",
+      "Acetabuläres Offset links 32,8 mm (IB Lab HIPPO).",
+      "Globales Offset links 64,9 mm (IB Lab HIPPO).",
+      "Femurkopfdurchmesser links 49 mm (IB Lab HIPPO).",
+      "Länge der Schenkelhalsachse links 35,9 mm (IB Lab HIPPO).",
+      "Höhe des Trochanter minor links 55 mm (IB Lab HIPPO).",
+      "Beckenschiefstand 1° (IB Lab HIPPO).",
+      "Beckenhöhendifferenz 1 mm (IB Lab HIPPO).",
+      "Beinlängendifferenz 4 mm (IB Lab HIPPO)."
+     ],
+     "ergebnis": [
+      "Grenzwertige Überdachung des rechten Hüftkopfes.",
+      "LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": [],
+     "programm": "ibl-abholer 1.3.32",
+     "befundtext": {
+      "format": 1,
+      "saetze": [
+       "Geringer Beckenschiefstand von 1 mm, links tieferstehend.",
+       "Beinlängendifferenz von 4 mm, rechts länger.",
+       "Der LCE-Winkel beträgt rechts 24°."
+      ],
+      "ergebnis": "Grenzwertige Überdachung des rechten Hüftkopfes.",
+      "schluss": "LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+      "kind": false,
+      "becken": true,
+      "ergebnis_becken": []
+     },
+     "alter": 50
+    },
+    {
+     "accno": "209912230111",
+     "ziffer": 1,
+     "modul": "rbfracture",
+     "name": "RBfracture",
+     "modul_name": "Radiobotics RBfracture",
+     "version": 1,
+     "aktualisiert": "2026-12-23T08:20:25",
+     "seiten": [],
+     "befundteil": [],
+     "ergebnis": [],
+     "hinweise": [],
+     "nicht_zugeordnet": [],
+     "programm": "ibl-abholer 1.3.32",
+     "alter": 50
+    }
+   ],
+   "regeln": [
+    "rh23-ansage-ueberall",
+    "rh11-funktion-auffaellig",
+    "rh11-ibl-ergebnis-bleibt"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, Diktat wie erkannt, Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Facettengelenksarthrose L5/S1. Geringe Osteochondrose L4/L5.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "A2512-RH11-PUNKT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS mit Funktionsaufnahmen. Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion. Geringe Osteochondrose L4/L5. Geringe Facettengelenksarthrose L5/S1. Beckenübersicht: Geringe Coxarthrosezeichen beidseits."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [
+    {
+     "accno": "209912230111",
+     "ziffer": 1,
+     "modul": "hippo",
+     "name": "HIPPO",
+     "modul_name": "IB Lab HIPPO",
+     "version": 1,
+     "aktualisiert": "2026-12-23T08:21:01",
+     "seiten": [
+      "rechts",
+      "links"
+     ],
+     "befundteil": [
+      "LCE-Winkel nach Wiberg rechts 24,4° (IB Lab HIPPO).",
+      "CCD-Winkel rechts 131,5° (IB Lab HIPPO).",
+      "Pfannendachwinkel nach Tönnis (Acetabulumindex) rechts 9,1° (IB Lab HIPPO).",
+      "Sharp-Winkel rechts 44,2° (IB Lab HIPPO).",
+      "Extrusionsindex des Femurkopfes rechts 18 % (IB Lab HIPPO).",
+      "Femurkopfüberdachung rechts 82 % (IB Lab HIPPO).",
+      "Femorales Offset rechts 45,3 mm (IB Lab HIPPO).",
+      "Acetabuläres Offset rechts 32,4 mm (IB Lab HIPPO).",
+      "Globales Offset rechts 77,7 mm (IB Lab HIPPO).",
+      "Femurkopfdurchmesser rechts 49 mm (IB Lab HIPPO).",
+      "Länge der Schenkelhalsachse rechts 31,6 mm (IB Lab HIPPO).",
+      "Höhe des Trochanter minor rechts 51 mm (IB Lab HIPPO).",
+      "LCE-Winkel nach Wiberg links 29,9° (IB Lab HIPPO).",
+      "CCD-Winkel links 137,9° (IB Lab HIPPO).",
+      "Pfannendachwinkel nach Tönnis (Acetabulumindex) links 5,4° (IB Lab HIPPO).",
+      "Sharp-Winkel links 39,4° (IB Lab HIPPO).",
+      "Extrusionsindex des Femurkopfes links 13 % (IB Lab HIPPO).",
+      "Femurkopfüberdachung links 87 % (IB Lab HIPPO).",
+      "Femorales Offset links 32,1 mm (IB Lab HIPPO).",
+      "Acetabuläres Offset links 32,8 mm (IB Lab HIPPO).",
+      "Globales Offset links 64,9 mm (IB Lab HIPPO).",
+      "Femurkopfdurchmesser links 49 mm (IB Lab HIPPO).",
+      "Länge der Schenkelhalsachse links 35,9 mm (IB Lab HIPPO).",
+      "Höhe des Trochanter minor links 55 mm (IB Lab HIPPO).",
+      "Beckenschiefstand 1° (IB Lab HIPPO).",
+      "Beckenhöhendifferenz 1 mm (IB Lab HIPPO).",
+      "Beinlängendifferenz 4 mm (IB Lab HIPPO)."
+     ],
+     "ergebnis": [
+      "Grenzwertige Überdachung des rechten Hüftkopfes.",
+      "LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+     ],
+     "hinweise": [],
+     "nicht_zugeordnet": [],
+     "programm": "ibl-abholer 1.3.32",
+     "befundtext": {
+      "format": 1,
+      "saetze": [
+       "Geringer Beckenschiefstand von 1 mm, links tieferstehend.",
+       "Beinlängendifferenz von 4 mm, rechts länger.",
+       "Der LCE-Winkel beträgt rechts 24°."
+      ],
+      "ergebnis": "Grenzwertige Überdachung des rechten Hüftkopfes.",
+      "schluss": "LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+      "kind": false,
+      "becken": true,
+      "ergebnis_becken": []
+     },
+     "alter": 50
+    },
+    {
+     "accno": "209912230111",
+     "ziffer": 1,
+     "modul": "rbfracture",
+     "name": "RBfracture",
+     "modul_name": "Radiobotics RBfracture",
+     "version": 1,
+     "aktualisiert": "2026-12-23T08:20:25",
+     "seiten": [],
+     "befundteil": [],
+     "ergebnis": [],
+     "hinweise": [],
+     "nicht_zugeordnet": [],
+     "programm": "ibl-abholer 1.3.32",
+     "alter": 50
+    }
+   ],
+   "regeln": [
+    "rh23-ansage-ueberall",
+    "rh11-funktion-auffaellig",
+    "rh11-ibl-ergebnis-bleibt"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Facettengelenksarthrose L5/S1. Geringe Osteochondrose L4/L5.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+  },
+  {
+   "id": "A2512-RH11-AUFG",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS mit Funktionsaufnahmen, aufgehobenes Bewegungsausmaß in Anteflexion und Retroflexion, Anterolisthese L4 L5 mit 4 mm, Beckenübersicht unauffällig."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall",
+    "rh11-funktion-auffaellig"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Anterolisthese L4/L5 mit 4 mm.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Aufgehobenes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Aufgehobenes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Anterolisthese L4/L5 mit 4 mm.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens."
+  },
+  {
+   "id": "A2512-RH11-NORM",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS mit Funktionsaufnahmen, geringe Osteochondrose L4 L5, Becken geringe Coxarthrose rechts."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    },
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall",
+    "rh11-funktion-auffaellig"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Osteochondrose L4/L5.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L4/L5.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "A2512-HWSF",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HWS mit Funktionsaufnahmen, eingeschränkte Beweglichkeit in Anteflexion und Retroflexion, Osteochondrose C5 C6."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh23-ansage-ueberall",
+    "rh11-funktion-auffaellig"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\n2. Osteochondrose C5/C6."
+  },
+  {
+   "id": "A2512-HWSF2",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion. Osteochondrose C5/C6."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen_und_funktionsaufnahmen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh11-funktion-auffaellig"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Osteochondrose C5/C6. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\n2. Osteochondrose C5/C6."
+  },
+  {
+   "id": "A2512-LWSF",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Segmentale Instabilität L4/L5. Osteochondrose L4/L5."
+    }
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ibl": [],
+   "regeln": [
+    "rh11-funktion-auffaellig"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Osteochondrose L4/L5.\nBewegungsdiagramm: Segmentale Instabilität L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Segmentale Instabilität L4/L5.\n2. Osteochondrose L4/L5."
   }
  ]
 }

@@ -11,6 +11,7 @@ Drei Fehlerarten, je Fund {art, nr, satz, grund, ton, zeile}:
   seite      Seite im Satz ≠ Seite der CAS-Leistung/des Titels, oder Seite im Satz ≠ Seite im diktierten Satz (Rohtext)
   verneinung kein/ohne/nicht im Rohtext, im Befund umgedreht (oder umgekehrt)
   zahl       Wert/Einheit im Befund nicht im Rohtext (mm↔cm, Komma, Ziffer)
+  hoerfehler Wortfolge, die kein Arzt so sagt (kleine Liste _HOERFEHLER) – Vorschlag statt stiller Korrektur
   einheit    Vermerk „Einheit umgerechnet“ (Regel rh9-einheit-mm: diktiert cm, im Befund exakt ×10 mm) – kein Fehler
 Zusätzlich (nur wenn vorhanden): zweite Erkennung (Ereignis-Feld „zweit“) uneinig bei Seite/Verneinung/Zahl.
 
@@ -25,6 +26,14 @@ _NEG_WORT = re.compile(r"(?<![\wäöüß])(kein\w*|ohne|nicht|nie|nirgend\w*|feh
 _ZAHL = re.compile(r"(?<![\w.,])(\d+(?:[.,]\d+)?)\s*(mm²|cm²|cm³|mm|cm|ml|%|°|grad|mg|kg|hu|g)?(?![\wäöüß])", re.I)
 _WORTZAHL = {"null": 0, "eins": 1, "ein": 1, "eine": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7,
              "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12}
+
+
+# kaiscribe-ws-regionswort-ergebnis-n1 (Übung 23.12.2026, RH23): am Ton nicht eindeutig → Text bleibt wie erkannt, der
+# Schreibraum bekommt den Vorschlag. Nur Wortfolgen, die sicher falsch sind.
+_HOERFEHLER = [
+    (re.compile(r"(?<![\wäöüß])und (?P<w>(?:unteren|oberen|mittleren|gesamten) (?:HWS|BWS|LWS))(?![\wäöüß])", re.I), "der {w}"),
+    (re.compile(r"(?<![\wäöüß])Interartikulation(?![\wäöüß])", re.I), "Interartikularportion"),
+]
 
 
 def _seiten(s):
@@ -127,6 +136,10 @@ def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False):
                                        f"({'/'.join(sorted(eine_seite))})")
         if z["herkunft"] != "diktiert":
             continue
+        for rx, vorschlag in _HOERFEHLER:
+            m = rx.search(text)
+            if m and not re.search(r"(?:der|den|im)\s(?:unteren|oberen|mittleren|gesamten)\s\S*\s?$", text[:m.start()], re.I):
+                fund("hoerfehler", z, text, f"„{m.group(0)}“ – vermutlich „{vorschlag.format(**m.groupdict())}“, bitte nachhören")
         orig = z.get("vergleich") or z.get("original") or ""
         if not orig or not _gleicher_satz(orig, text):
             continue            # kein verlässlich zugeordneter Rohtext (kurze Fragmente wie „1.“, Umformuliertes) → nicht raten
