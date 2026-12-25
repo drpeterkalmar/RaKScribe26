@@ -61,7 +61,9 @@ Eingeschaltet: wirkt nur, wenn kp den Befehl sagt oder tippt. Übernehmen bleibt
 Kompakt-Vorschlag beim Öffnen ist mit einem Soll-Fall festgehalten, ein großer Alt/neu-Vergleich dafür lief nicht.
 
 ## Offen
-- Browser-Prüfung der Knöpfe (am Hetzner nicht erlaubt), Übung, Ordi, Abnahme → Folgeauftrag.
+- Browser-Prüfung der Knöpfe (am Hetzner nicht erlaubt), Übung, Ordi, Abnahme → als Nachtrag an `kaiscribe-ws-regionswort-ergebnis-n1-einspielen`
+  gehängt (25.12. 22:57, ein gemeinsames Einspielen), Schritte in `FOLGEJOB-KAISCRIBE-VORSCHLAG-EINARBEITEN-N1-EINSPIELEN.md`.
+- GitHub „Tests“ und Windows-EXE für 3.35.88 liefen bei Abschluss noch (gestartet 22:53); der Einspiel-Auftrag prüft sie zuerst. 3.35.86/87 waren dort rot.
 - Beim „übernehmen“ steht ein Untersuchungsname über 60 Zeichen weiter im Befundtext (alt, 1:1-Weg nicht angefasst).
 
 ## Rückweg
