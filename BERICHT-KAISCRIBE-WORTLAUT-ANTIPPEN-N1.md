@@ -1,7 +1,8 @@
 # Wortlautliste: Sätze antippen statt Befehle (kaiscribe-wortlaut-antippen-n1, 25.12.2026)
 
-**Noch nicht live.** Teil 1: gebaut, geprüft, auf main (Version siehe `VERSION`). Einspielen in Übung und Ordi samt Abnahme:
-Folgeauftrag `kaiscribe-wortlaut-antippen-n1-einspielen`. Auftrag: Georg Riegler 25.12.2026 19:17–19:31.
+**Noch nicht live.** Teil 1: gebaut, geprüft, auf main seit 3.35.87. Einspielen in Übung und Ordi samt Abnahme: gebündelt im wartenden Auftrag
+`kaiscribe-ws-regionswort-ergebnis-n1-einspielen` (Nachtrag gesetzt, eigener Folgeauftrag zurückgezogen), frühestens 3.35.89 – in 3.35.87 fehlte dem
+Windows-Bau ein Modul des ganzen Diktats. GitHub „Tests“ für 3.35.89: grün. Auftrag: Georg Riegler 25.12.2026 19:17–19:31.
 
 ## Bedienung
 - Jede Zeile zeigt einen fertigen Satz: „Sag z. B.: Mäßiggradige Coxarthrose rechts.“ (alle 640 Befundzeilen, je einmal durch die Kette gerechnet).
