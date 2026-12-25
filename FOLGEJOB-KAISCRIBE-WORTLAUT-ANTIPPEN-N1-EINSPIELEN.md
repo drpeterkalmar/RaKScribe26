@@ -5,6 +5,11 @@ Herkunft: kaiscribe-wortlaut-antippen-n1 (Georg Riegler, Telegram RaK Sonstiges,
 Skill `rakscribe26-pipeline`. Gates nie abkürzen. Version: `VERSION` auf main (Commit „Wortlautliste: Sätze antippen“).
 VERBOTEN: CAS ändern, C-MOVE/C-GET/C-STORE, Klicks an Befund-PCs.
 
+**Gleiche Version, drei Themen:** 3.35.87 enthält auch 3.35.85 (Regionswort als Ansage, `FOLGEJOB-KAISCRIBE-WS-REGIONSWORT-ERGEBNIS-N1-EINSPIELEN.md`) und
+3.35.86 (ganzes Diktat, `FOLGEJOB-KAISCRIBE-GANZES-DIKTAT-N1-EINSPIELEN.md`). Zuerst nachsehen, ob deren Einspiel-Aufträge laufen, warten oder fertig sind:
+nur EIN Einspielen und EINE Abnahme-Runde; deren Abnahmepunkte mitnehmen, falls noch offen. Ihre Schalter (Ordi aus/an) nicht verändern.
+Die Wortlautliste rechnet mit dem Ordi-Weg (ohne „ganzes Diktat“); prüfen, dass eine bestätigte Wahl auch im Übungsfall mit ganzem Diktat greift.
+
 ## 1. Vor der Übung
 - **Georg übt gerade** (Tag 23.12.). Nur einspielen, wenn keine Sitzung aktiv ist: letzter Zugriff im Zähler/Dienst mindestens 20 min her, sonst warten.
 - Sichern und Prüfsummen notieren: alle Abgaben und Korrekturen, `<B>\wortlaut\*.json`, gewählter Tag und Version je Kürzel.

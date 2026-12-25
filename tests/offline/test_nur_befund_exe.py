@@ -108,7 +108,8 @@ with F._eingesetzt():
             exe = (s.stand if evs else s.start()).als_dict()
             ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf)
             soll_ok = S.norm(br.ergebnis_nummerieren(exe["text"])) == S.norm(f.get("soll"))
-            if f.get("soll_mit_ki"):              # RH43: Soll enthält die Diagnose→Beschreibung (Attrappe) – Soll über
+            if f.get("soll_mit_ki") or f.get("uebung"):   # GANZ-*: Soll gilt mit ganzem Diktat (nur Übung) –
+                # RH43: Soll enthält die Diagnose→Beschreibung (Attrappe) – Soll über
                 soll_ok = S.vergleichen(f, S.exe_ist(F, f))[0]   # die EXE-Kette mit Antworten, Parität ohne KI wie oben
             if gleich(exe, ueb) and soll_ok:
                 ok_n += 1
