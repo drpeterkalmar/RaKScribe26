@@ -1724,6 +1724,19 @@ def _nd_ort(D, k):
     return frozenset()
 
 
+def _nd_seite(D, k):
+    """Seite, die für Satz k ANGESAGT ist („Rechts: …“, „Pressphlebographie des linken Beins.“): letzte Seiten-Ansage bis k."""
+    for i in range(min(k, len(D) - 1), -1, -1):
+        t = D[i].text.strip()
+        m = re.match(r"(rechts|links|beidseits)\s*(?:[:.,]|$)|(rechte|linke)[srn]?\s+[A-ZÄÖÜ][\wäöüß]*\s*[:.,]", t, re.I)
+        if m is None and i < k and not ng.ergebnisrelevant_nb(t) and not re.match(r"kein|ohne|nicht|unauff|regelrecht|normal", t, re.I):
+            m = _ND_SEITE.search(t)
+        if m:
+            w = next(g for g in m.groups() if g).lower()
+            return "rechts" if w.startswith("recht") else "links" if w.startswith("link") else "beidseits"
+    return ""
+
+
 def _nachdiktat(D, satz, ordnung):
     """→ (Index des früheren Satzes, Hinweis oder "") oder None (neuer Befund)."""
     n = _nd_schluessel(satz)
@@ -1744,6 +1757,9 @@ def _nachdiktat(D, satz, ordnung):
             continue
         if (a["seite"] and n["seite"] and a["seite"] != n["seite"]) or (a["lage"] and n["lage"] and a["lage"] != n["lage"]):
             continue
+        if (_nd_seite(D2, k) or "".join(sorted(a["seite"]))) != (_nd_seite(D2, len(D)) or "".join(sorted(n["seite"]))) and (
+                _nd_seite(D2, k) or _nd_seite(D2, len(D))):
+            continue                                   # andere angesagte Seite (Beinvenen rechts/links) = eigener Befund
         if (a["zaehlbar"] or n["zaehlbar"]) and (a["zahlen"] != n["zahlen"] or a["seite"] != n["seite"]):
             continue
         if _an_mehrteilig() and not n["hoehe"] and not (ng.thorax_organ(satz) and any(

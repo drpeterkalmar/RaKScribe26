@@ -18832,7 +18832,8 @@
     "rh23-ansage-ueberall"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, Diktat wie erkannt, Soll von Hand geprüft",
-   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nLinkskonvexe skoliotische Krümmung der BWS (Th2–Th9) mit einem Cobb-Winkel von 17°.\nHWS:\nAlle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringgradige nach links konvexe skoliotische Fehlhaltung. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien und unteren BWS.\nLWS:\nAnzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Hyperlordose mit einem Lordosewinkel von 70°. Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien und unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nLinkskonvexe skoliotische Krümmung der BWS (Th2–Th9) mit einem Cobb-Winkel von 17°.\nHWS:\nAlle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Osteochondrose C2 bis C7. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B. Geringgradige nach links konvexe skoliotische Fehlhaltung. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Geringe Osteochondrosezeichen und Diskopathien und unteren BWS.\nLWS:\nAnzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien. Hyperlordose mit einem Lordosewinkel von 70°. Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\n## Ergebnis\n1. Geringgradige nach links konvexe skoliotische Fehlhaltung.\n2. Osteochondrose C2 bis C7.\n3. Geringe uncovertebrale Gelenksarthrose C5 bis C7.\n4. Geringe Osteochondrosezeichen und Diskopathien und unteren BWS.\n5. Hyperlordose mit einem Lordosewinkel von 70°.\n6. Spondylolisthesis vera mit Unterbrechung der Interartikulation L5 beidseits sowie Anterolisthese L5/S1 mit 16 mm.\n\nAnmerkung: Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll_mit_ki": true
   },
   {
    "id": "A2512-RH3-1",
@@ -19591,6 +19592,45 @@
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
    "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Osteochondrose L4/L5.\nBewegungsdiagramm: Segmentale Instabilität L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Segmentale Instabilität L4/L5.\n2. Osteochondrose L4/L5."
+  },
+  {
+   "id": "A2512-ND-ANDERE-SEITE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "phlebo2",
+     "text": "Phlebographie bds.",
+     "appc": "4.3.1-2-2.0",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": null,
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "mammo": null
+    }
+   ],
+   "ibl": [],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rechts: Deutlich regressiv veränderte tiefe Unterschenkelvenen. Mediale Perforansinsuffizienzen am Unterschenkel."
+    },
+    {
+     "art": "diktat",
+     "text": "Aszendierende Pressphlebographie des linken Beins."
+    },
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige regressiv veränderte tiefe Unterschenkelvenen. Mediale Perforansinsuffizienz am Unterschenkel."
+    }
+   ],
+   "regeln": [
+    "rh3-nachdiktat-gewinnt"
+   ],
+   "herkunft": "Georg Riegler 25.12.2026 (Übung RH3, „verschiedene Befunde nie zusammenlegen“) – kaiscribe-ws-regionswort-ergebnis-n1, Gegenfall aus dem Selbst-Üben (vidierter Befund, anonym), Soll von Hand geprüft",
+   "soll": "## Aszendierende Pressphlebographie beider Beine\n\n## Befund\nAnlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel je Bein. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml je Bein über das oberflächliche Venensystem.\nRechts: Deutlich regressiv veränderte tiefe Unterschenkelvenen. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar. Mediale Perforansinsuffizienzen am Unterschenkel.\nLinks: Mäßiggradige regressiv veränderte tiefe Unterschenkelvenen. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar. Mediale Perforansinsuffizienz am Unterschenkel.\n\n## Ergebnis\n1. Rechts: Deutlich regressiv veränderte tiefe Unterschenkelvenen.\n2. Rechts: Mediale Perforansinsuffizienzen am Unterschenkel.\n3. Links: Mäßiggradige regressiv veränderte tiefe Unterschenkelvenen.\n4. Links: Mediale Perforansinsuffizienz am Unterschenkel."
   }
  ]
 }
