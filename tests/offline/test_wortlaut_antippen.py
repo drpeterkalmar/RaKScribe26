@@ -206,6 +206,14 @@ with tempfile.TemporaryDirectory() as td:
         vorher[n] = getattr(TR, n)
         shutil.copy(vorher[n], os.path.join(td, z))
         setattr(TR, n, os.path.join(td, z))
+    # Kopie ohne die schon eingespielten Wortlaute, damit nur die Test-Zeile zählt
+    for p, feld, weg in ((TR.GEORG, "eintraege", lambda x: True), (TR.SOLL, "faelle", lambda x: x["id"].startswith("WL-")),
+                         (TR.REGISTER, "regeln", lambda x: x["id"] == "wortlaut-training-georg")):
+        with open(p, encoding="utf-8") as fh:
+            d = json.load(fh)
+        d[feld] = [x for x in d[feld] if not weg(x)]
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, ensure_ascii=False)
     os.environ["KAISCRIBE_GEORG_WORTLAUTE"] = TR.GEORG
     ein = [{"kuerzel": "rg", "key": COX, "zeile": WM.zeile(COX), "e": w_cox}]
     zz = TR.uebernehmen(ein)
