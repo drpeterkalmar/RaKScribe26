@@ -5085,6 +5085,23 @@
     ]
    },
    "nur_rg": "kp-Weg nur mit Peters Wort – Schalter nur_befund_regeln.json → ansage_ueberall nur rg"
+  },
+  {
+   "id": "ganzes-diktat-struktur",
+   "titel": "Ganzes Diktat lesen statt Satz für Satz: jede Untersuchung eigener Abschnitt mit Ergebnis direkt darunter, Ansagen ordnen nur zu, je Diagnose Beschreibung im Befund + ein Punkt im Ergebnis, nichts verloren/doppelt/erfunden, kein Normalsatz gegen eine Diagnose; Weiterdiktieren (auch nach „Fertig“) ergänzt an der richtigen Stelle, die letzte Angabe gilt, Handkorrekturen bleiben. Titel/Nummerierung macht der Code, danach Prüfung ohne KI, ein Reparaturversuch, sonst Prüfzeile im Schreibraum",
+   "quelle": "Georg Riegler 25.12.2026 19:47 und 20:00 („Wichtig ist primär das die Struktur steht und immer funktioniert“) – kaiscribe-ganzes-diktat-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/ganzes_diktat.py": [
+     "def pruefen(",
+     "def schritt("
+    ],
+    "nur_befund_regeln.json": [
+     "\"ganzes_diktat\""
+    ]
+   },
+   "nur_rg": "Schalter nur_befund_regeln.json → ganzes_diktat: Übung rg an, Ordi aus bis Georgs Ja, kp nur mit Peters Wort"
   }
  ],
  "verworfen": [

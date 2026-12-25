@@ -475,6 +475,8 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "kompakt", "voruntersuchung",
                  # wortlaut-auto-uebernahme-n1: Satz-Bibliothek (Lesen satz_bibliothek.json + Schalter-Datei, ohne Netz)
                  "satz_bibliothek",
+                 # kaiscribe-ganzes-diktat-n1: ganzes Diktat → Befund (Prompt bauen, Antwort prüfen; das Netz macht der Aufrufer)
+                 "ganzes_diktat",
                  # diagnose-beschreibung-n1: Beschreibungs-Schritt – rein (Prompt bauen, Antwort prüfen), das Netz macht der
                  # Aufrufer (EXE-Weiche bzw. Browser); eigene Sperre direkt darunter
                  "beschreibung",

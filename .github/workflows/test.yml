@@ -324,6 +324,9 @@ jobs:
         run: python tests/offline/test_uebung_geruest.py
       - name: Übung – Befund mit der EXE-Kette der Fassung (CAS-Leistungen, Funktion HWS, Schulter, Sono-Prüfzeile, 0 Ausgänge) (kaiscribe-uebung-cas-leistungen-n1)
         run: python tests/offline/test_uebung_befund_kette.py
+
+      - name: Ganzes Diktat (Struktur a–g ohne KI geprüft, Reparatur, Rückfall, Schalter Ordi/kp aus) (kaiscribe-ganzes-diktat-n1, Georg 25.12.2026)
+        run: python tests/offline/test_ganzes_diktat.py
       - name: Übung – Paritäts-Gate Ordi-Kette = Übungs-Kette, Gerüst-Modus wie EXE, RH57 Knie + Ganzbein (kaiscribe-knie-ganzbein-n1)
         run: python tests/offline/test_uebung_paritaet.py
       - name: Übung – Paritäts-Gate-Ausgabe, Ursache (Abweichung/fehlt) ungekürzt vor den Lücken + GRUND-Block vor GESAMT (#834)

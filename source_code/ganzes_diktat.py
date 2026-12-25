@@ -456,12 +456,13 @@ _ORT = (   # Diagnose/Höhe → Titel der richtigen Untersuchung
     (r"steatos|gallenbl|chole[cz]yst|\bniere|nephro|\bmilz|pankrea|\bleber", r"abdom|oberbauch|bauch|leber|niere|harn|\bnbh"),
 )
 _WS = {"hws": r"\bHWS\b|Halswirbelsäule", "bws": r"\bBWS\b|Brustwirbelsäule", "lws": r"\bLWS\b|Lendenwirbelsäule"}
-_ANSAGE = re.compile(r"beckenübersicht|funktionsaufnahme|hemithorax|\bsono\b|sonogra(?:ph|f)i(?:e|sch)|\bröntgen\b|ultraschall|"
+_ANSAGE = re.compile(r"beckenübersicht|funktionsaufnahme|hemithorax|\bsono\b|\bsonogra(?:ph|f)i(?:e|sch)|\bröntgen\b|ultraschall|"
                      r"\bin\s+(?:2|zwei|3|drei)\s+ebenen|doppelpunkt|\bab\s?domen\s*[:,]|^\s*(?:hüfte|knie|schulter|thorax|becken|hand|fuß)"
                      r"\s*(?:rechts|links|beidseits)?\s*[:,]|(?:streiche|korrigiere|ersetze|vorschlag|senf)\b", re.I)
 _SEGMENT = re.compile(r"\b(?:HWK|BWK|LWK|C|Th|T|L|S)\s?(\d{1,2})\b")
 _ZAHL = re.compile(r"\d+(?:[.,]\d+)?")
-_HART = {"titel", "ansage", "wurst", "fehlt", "ort", "doppelt", "erfunden", "widerspruch", "fest", "leer", "form", "seite", "beschreibung"}
+_ORDNUNG = re.compile(r"\b\d+(?=\.\s*(?:[A-ZÄÖÜ]|bis\b|und\b|,))|\b[IVX]+\b")      # 9./10. Rippe, Strahl II
+_HART = {"titel", "ansage", "wurst", "fehlt", "ort", "doppelt", "erfunden", "widerspruch", "fest", "leer", "form", "seite", "beschreibung", "mass"}
 
 
 def _stamm(w):
@@ -488,9 +489,9 @@ def diagnosen(text):
     return out
 
 
-_GLEICH = (("calcificati", "tendinose calcare"), ("verkalkung", "tendinose calcare"), ("verkalkung", "calcificati"),
-           ("calcdepot", "tendinose calcare"), ("concrement", "lithias"), ("steatose hepatis", "steatose"),
-           ("pathi", "chondrose"), ("spondylose", "spondylarthrose"), ("fibroostose", "enthesiopath"))
+_GLEICH = (("calcificati", "tendinos calcare"), ("vercalcung", "tendinos calcare"), ("vercalcung", "calcificati"),   # Stämme wie _stamm
+           ("calcdepot", "tendinos calcare"), ("concrement", "lithias"), ("steatos hepatis", "steatos"),
+           ("pathi", "chondros"), ("spondylos", "spondylarthros"), ("fibroostos", "enthesiopath"))
 
 
 def _dx_da(stamm, text):
@@ -537,7 +538,7 @@ def _kein_widerspruch(satz, dx, intern):
 
 
 _BESCHRIEBEN = (   # Diagnose im Ergebnis → davon muss im Befund etwas stehen („Wir sagen diagnose und du beschreibst“)
-    (r"steatos", r"leber|echogen"), (r"chole[cz]yst|gallenblasenk", r"gallenbl|konkrement"),
+    (r"steatos", r"leber|echogen"), (r"chole[cz]yst(?!ekt)|gallenblasenk", r"gallenbl|konkrement"),
     (r"nierenzyst", r"zyst"), (r"pneumothorax", r"pneumothorax|pleura|lunge|luft"), (r"emphysem", r"emphysem|zwerchfell|transparen"),
     (r"kardiomeg", r"herz|kardiomeg"), (r"osteochondros|dis[kc]opath|chondrose", r"interverteb|bandscheib|zwischenwirbel|chondros|dis[kc]o|abschlussplat|höhenminder"),
     (r"(?:cox|gon|om|rhiz|femoropatellar|radiokarpal|gelenks?)-?arthros", r"spalt|osteophyt|arthro|randzu|skleros|degenerat"),
@@ -633,7 +634,9 @@ def pruefen(intern, lage, gehoert=()):
         bib = bs._bib_passend(t["titel"], q_l)
         for teil in ("befund", "ergebnis"):
             for s in t[teil]:
-                if _n(s) in fest or any(_fast_gleich(s, v) for v in v_saetze):
+                if _n(s) in fest or _n(s) in lage.normal or any(_fast_gleich(s, v) for v in v_saetze):
+                    continue
+                if _n(re.sub(r"^\s*(?:HWS|BWS|LWS):\s*", "", s)) in fest | lage.normal:   # Vorlage Funktionsaufnahmen
                     continue
                 kl = re.sub(r"\s*\((?:Arthrose|K&L)[^)]*\)", "", s)
                 m = _ANSAGE.search(kl)                                                          # b) Ansage geschrieben
@@ -686,12 +689,12 @@ def pruefen(intern, lage, gehoert=()):
         gesehen = {}
         for s in t["ergebnis"]:                                                                 # d) keine doppelt
             for d, w in diagnosen(s):
-                k = (d, frozenset(bs._seiten(s)), frozenset(_SEGMENT.findall(s)), _ort_wort(s, w))
+                k = (d, frozenset(bs._seiten(s)), frozenset(_SEGMENT.findall(s)), frozenset(_ORDNUNG.findall(s)), _ort_wort(s, w))
                 if k in gesehen and gesehen[k] != s:
                     _anhaengen(f, "doppelt", f"„{t['titel']}“: „{w}“ steht zweimal im Ergebnis")
                 gesehen[k] = s
             for muster, ziel in _ORT:                                                           # b) falsche Untersuchung
-                if re.search(muster, s, re.I) and tl and not re.search(ziel, tl) \
+                if re.search(muster, s, re.I) and any(re.search(z, tl) for _m, z in _ORT) and not re.search(ziel, tl) \
                         and any(re.search(ziel, x["titel"].lower()) for x in teile) and _n(s) not in fest:
                     _anhaengen(f, "ort", f"„{t['titel']}“: gehört zur Untersuchung "
                                f"„{next(x['titel'] for x in teile if re.search(ziel, x['titel'].lower()))}“: „{s}“")
@@ -702,6 +705,12 @@ def pruefen(intern, lage, gehoert=()):
         ersatz = [b for a, b in gehoert if w.lower() in a.lower() or a.lower() in w.lower()]
         if not _dx_da(d, alle_erg) and not any(_dx_da(_stamm(x), alle_erg) for x in ersatz):
             _anhaengen(f, "fehlt", f"diktierte Diagnose „{w}“ steht in keinem Ergebnis")
+    im_text = _masse(" ".join(alle_saetze) + " " + lage.fremd)                                  # diktiertes Maß geht nicht verloren
+    for i, d in enumerate(diktat):
+        spaeter = [x for x in diktat[i + 1:] if _masse(x) and _bezug(x, d)]                     # neu gemessen: die letzte Angabe gilt
+        for m in _MASS.finditer(d):
+            if not anw and not spaeter and not _masse(m.group(0)) <= im_text:
+                _anhaengen(f, "mass", f"diktiertes Maß „{m.group(0)}“ steht nirgends im Befund")
     neu_n = _n(" ".join(s for t in teile for s in t["befund"] + t["ergebnis"]))
     dikt_alles = " ".join(diktat) + " " + anw                                                   # Festes bleibt
     for s in lage.saetze.values():
@@ -713,6 +722,13 @@ def pruefen(intern, lage, gehoert=()):
                                                  and _bezug(x["text"] + " " + (x.get("erg") or ""), dikt_alles) for x in lage.log)):
             name = {"I": "IB-Lab-Satz", "V": "übernommener Vorschlag", "H": "von Hand korrigierter Satz"}[s["art"]]
             _anhaengen(f, "fest", f"{name} fehlt oder ist verändert: „{s['text']}“")
+    for t in teile:                                                                             # e) Fraktur ↔ Kortikalis heil
+        if any(re.search(r"fraktur", e, re.I) and not re.search(r"\bkein|ohne|\balt|konsolidiert|verheilt|\bV\.\s?a|verdacht", e, re.I)
+               for e in t["ergebnis"]):
+            for s in t["befund"]:
+                if re.search(r"kortikalis.*ohne hinweis auf pathologische konturunterbrechung", s, re.I) \
+                        and not re.search(r"ansonsten|sonst|übrige", s, re.I):
+                    _anhaengen(f, "widerspruch", f"Fraktur, aber Normalsatz „{s}“")
     if hasattr(ng, "normalsatz_widersprueche"):                                                 # e) Normalsatz widerspricht
         try:
             for h in ng.normalsatz_widersprueche(intern) or []:
@@ -778,7 +794,7 @@ def _diagnosen_getrennt(s):
     stuecke = [x for x in re.split(r",|;|\bund\b|\bsowie\b|\.\s", s) if x.strip()]
     out = []
     for x in stuecke:
-        if diagnosen(x) and not re.match(r"\s*(?:mit|bei|ohne|nach)\b", x, re.I):
+        if diagnosen(x) and not re.match(r"\s*(?:mit|bei|ohne|nach|vereinbar|passend|bild\s+wie|wie\s+bei|im\s+sinne|DD|V\.?\s?a\b|verdacht)\b", x, re.I):
             out.append(diagnosen(x)[0][0])
     return sorted(set(out)) if len(set(out)) > 1 else out[:1]
 
