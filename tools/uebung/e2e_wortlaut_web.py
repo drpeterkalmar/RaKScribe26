@@ -5,7 +5,8 @@
 Stille → die Pause beendet die Aufnahme). Spracherkennung (chirp_3) und Claude werden abgefangen (feste Antworten), die
 Befund-Kette ist echt (nur_befund der Repo-Fassung). Geprüft: Anmelden, Blatt wählen, Zeile antippen → Aufnahme läuft
 sofort → Pause stoppt → Beschreibung + Ergebnis in der Zeile (Zeit Stopp → Anzeige ≤ 2 s), nächste Zeile antippen → vorige
-grün + gespeichert, Fortschritt, harte Sperre 0 Versuche, Handy-Größe (Touch). Bildschirmfotos in --bilder.
+grün + gespeichert, Fortschritt, Ändern (kaiscribe-wortlaut-antippen-n1): Normalsatz antippen schaltet um (keine Aufnahme, keine
+Bestätigung), EIN Satz neu diktiert ersetzt nur diesen, neu laden → Stand bleibt, auch in der grünen Zeile änderbar, harte Sperre 0 Versuche, Handy-Größe (Touch). Bildschirmfotos in --bilder.
 
   /usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy] [--bilder DIR]
 """
@@ -14,15 +15,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import math
 import os
-import struct
 import subprocess
 import sys
 import tempfile
 import threading
 import time
-import wave
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HIER))
@@ -30,20 +28,18 @@ sys.path.insert(0, HIER)
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 DIKTAT = "Mäßiggradige Steatosis hepatis."
+SATZ_NEU = "Mäßiggradig echoreiches Leberparenchym."
 
 
-def testton(pfad):
-    """1,2 s Ton (Sprache), 2,6 s Stille – Chrome spielt die Datei als Mikrofon in Schleife."""
-    r = 48000
-    with wave.open(pfad, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(r)
-        daten = bytearray()
-        for i in range(int(r * 3.8)):
-            v = 0.3 * math.sin(2 * math.pi * 220 * i / r) if i < r * 1.2 else 0.0
-            daten += struct.pack("<h", int(v * 32767))
-        w.writeframes(bytes(daten))
+# Kunst-Mikrofon: 1,2 s Ton (Sprache), 2,6 s Stille, immer wieder. (Chromes Datei-Mikrofon setzt headless sekundenlang aus –
+# die zweite Aufnahme derselben Seite blieb dann stumm.)
+MIKRO = """navigator.mediaDevices.getUserMedia = async () => {
+  const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(), z = c.createMediaStreamDestination();
+  o.frequency.value = 220; g.gain.value = 0;
+  for (let i = 0; i < 100; i++) { g.gain.setValueAtTime(0.3, c.currentTime + i * 3.8); g.gain.setValueAtTime(0, c.currentTime + i * 3.8 + 1.2); }
+  o.connect(g); g.connect(z); o.start();
+  return z.stream;
+};"""
 
 
 def schluessel():
@@ -84,19 +80,19 @@ def main():
         d.ks_prog = os.path.join(REPO, "source_code")
         srv = D.server(d, "127.0.0.1", 0)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
+        WM.befund(d, "rg", "abdomen|leber|steatosis hepatis", DIKTAT, {})     # Kette einmal laden (im Dienst ist sie warm)
         url = f"http://127.0.0.1:{srv.server_address[1]}"
-        ton = os.path.join(td, "ton.wav")
-        testton(ton)
         sk = schluessel()
         stt_rufe, ki_rufe = [], []
+        antwort = {"stt": DIKTAT}
         args = ["--mute-audio", "--use-angle=metal", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
-                "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", f"--use-file-for-fake-audio-capture={ton}",
                 "--autoplay-policy=no-user-gesture-required"]
         with sync_playwright() as p:
             b = p.chromium.launch(args=args)
             geraet = dict(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True) \
                 if a.handy else dict(viewport={"width": 1400, "height": 900})
             ctx = b.new_context(**geraet, permissions=["microphone"])
+            ctx.add_init_script(MIKRO)
             ctx.add_init_script("try { localStorage.setItem('key_version','2'); localStorage.setItem('praxis_stt_key', %s);"
                                 " localStorage.setItem('anthropic_api_key','sk-ant-probe'); } catch (e) {}"
                                 % json.dumps(json.dumps(sk)))
@@ -107,7 +103,7 @@ def main():
                 stt_rufe.append(time.time())
                 time.sleep(0.6)            # ungefähr die echte chirp_3-Zeit für ein kurzes Diktat
                 route.fulfill(status=200, content_type="application/json",
-                              body=json.dumps({"results": [{"alternatives": [{"transcript": DIKTAT}]}]}))
+                              body=json.dumps({"results": [{"alternatives": [{"transcript": antwort["stt"]}]}]}))
             ctx.route("https://eu-speech.googleapis.com/**", stt)
 
             def anth(route):
@@ -155,6 +151,8 @@ def main():
             inhalt = pg.inner_text(z1)
             if "Mäßiggradig erhöhte Echogenität des Leberparenchyms." not in inhalt or "Mäßiggradige Steatosis hepatis." not in inhalt:
                 fehler.append("Ergebnis in der Zeile fehlt: " + inhalt[:300])
+            if "Sag z. B.: Mäßiggradige Steatosis hepatis." not in inhalt or "<Grad>" in pg.inner_text("[data-testid=tabelle]"):
+                fehler.append("Beispielsatz statt Platzhalter fehlt: " + inhalt[:200])
             if "fällt weg" not in inhalt.lower():
                 fehler.append("weggefallener Normalsatz nicht gezeigt")
             pg.wait_for_function("() => !document.querySelector(\"[data-key='abdomen|leber|steatosis hepatis'][data-art=rechnet]\")",
@@ -162,6 +160,53 @@ def main():
             time.sleep(0.5)
             if a.bilder:
                 pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2_ergebnis.png"))
+            # ── Ändern: Normalsatz umschalten (keine Aufnahme, nicht bestätigt) ──
+            def ablage():
+                return json.load(open(os.path.join(basis, "wortlaut", "rg.json"), encoding="utf-8"))["zeilen"]["abdomen|leber|steatosis hepatis"]
+
+            def warte(bed, was):
+                for _ in range(200):
+                    if bed():
+                        return True
+                    pg.wait_for_timeout(100)
+                fehler.append(was)
+                return False
+            milz = pg.locator(z1 + " .wl-normal", has_text="Milz").first
+            milz_t = milz.locator("span").inner_text()
+            n_stt = len(stt_rufe)
+            hoehe = milz.bounding_box()["height"]
+            if hoehe < 44:
+                fehler.append(f"Touch-Ziel zu klein ({hoehe:.0f} px)")
+            (milz.tap if a.handy else milz.click)()
+            warte(lambda: milz_t in ablage()["normal_weg"], "Umschalten nicht gespeichert")
+            if milz.get_attribute("data-weg") != "1" or pg.get_attribute(z1, "data-art") != "neu" or pg.query_selector("[data-art=aufnahme], .wl-satz-an"):
+                fehler.append("Umschalten: Anzeige/Aufnahme/Bestätigung falsch " + str(pg.get_attribute(z1, "data-art")))
+            if ablage()["bestaetigt"] or milz_t in ablage()["text"]:
+                fehler.append("Umschalten: bestätigt oder Satz noch im Text")
+            # ── nur EINEN Satz neu diktieren ──
+            antwort["stt"] = SATZ_NEU
+            e_vor = ablage()
+            satz = pg.locator(z1 + " .wl-satz[data-teil=B]").first
+            alt_b = satz.locator("span").inner_text()
+            (satz.tap if a.handy else satz.click)()
+            pg.wait_for_selector(z1 + " .wl-satz-an", timeout=3000)
+            if a.bilder:
+                pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2b_satz.png"))
+            warte(lambda: SATZ_NEU in ablage()["beschreibung"], "Satz neu diktiert: nicht gespeichert")
+            e_neu = ablage()
+            if alt_b in e_neu["text"] or e_neu["ergebnis"] != e_vor["ergebnis"] or e_neu["diktat"] != DIKTAT or e_neu["normal_weg"] != e_vor["normal_weg"] \
+                    or e_neu["beschreibung"] != e_vor["beschreibung"].replace(alt_b, SATZ_NEU):
+                fehler.append("Satz neu diktiert: mehr als dieser Satz geändert " + json.dumps(e_neu, ensure_ascii=False)[:400])
+            if len(stt_rufe) != n_stt + 1:
+                fehler.append(f"Umschalten darf keine Aufnahme starten (STT {len(stt_rufe) - n_stt})")
+            antwort["stt"] = DIKTAT
+            # neu laden → Stand bleibt
+            pg.reload()
+            pg.wait_for_selector(z1 + " .wl-normal", timeout=20000)
+            if SATZ_NEU not in pg.inner_text(z1) or pg.locator(z1 + " .wl-normal", has_text=milz_t).first.get_attribute("data-weg") != "1":
+                fehler.append("Nach dem Neuladen fehlt die Änderung")
+            if a.bilder:
+                pg.locator(z1).screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2c_geaendert.png"))
             # nächste Zeile antippen → vorige bestätigt (grün)
             z2 = ".wl-z[data-key='abdomen|harnblase|füllungszustand']"
             pg.click(z2)
@@ -170,6 +215,10 @@ def main():
             time.sleep(1.0)
             if a.bilder:
                 pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_3_gruen.png"))
+            # grüne Zeile weiter änderbar, bleibt grün
+            m2 = pg.locator(z1 + " .wl-normal", has_text=milz_t).first
+            (m2.tap if a.handy else m2.click)()
+            warte(lambda: milz_t not in ablage()["normal_weg"] and ablage()["bestaetigt"], "Grüne Zeile: Änderung nicht gespeichert/nicht mehr bestätigt")
             sperre = pg.evaluate("() => (window.__uebungSperre || []).length")
             fp1 = pg.inner_text("[data-testid=fortschritt]")
             gesp = json.load(open(os.path.join(basis, "wortlaut", "rg.json"), encoding="utf-8"))["zeilen"]
@@ -178,7 +227,7 @@ def main():
                 fehler.append("Ablage/Bestätigung fehlt: " + json.dumps(e1, ensure_ascii=False)[:300])
             if sperre:
                 fehler.append(f"Sperre hat {sperre} Versuche abgefangen")
-            if not fp1.startswith("1 von"):
+            if not fp1.startswith(("1 von", "2 von")):       # die zweite Zeile gilt durch das Ändern der ersten als bestätigt
                 fehler.append("Fortschritt nach Bestätigung: " + fp1)
             if t_auf > 1.5:
                 fehler.append(f"Aufnahme startet nicht sofort ({t_auf:.1f} s)")

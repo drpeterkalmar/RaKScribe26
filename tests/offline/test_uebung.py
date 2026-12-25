@@ -453,6 +453,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "befundfeld", "normalgeruest", "nur_befund",
                  "schreibplatz",
                  "voruntersuchung",   # §14 besprochenes-bauen-n2: Mammo-Gerüst-Prüfzeile erkennen (ohne Netz)
+                 "wortlaut_regeln",   # kaiscribe-wortlaut-antippen-n1: reine Textregeln
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
 for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py"):
@@ -470,6 +471,7 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "cas_vorlagen", "normalgeruest",
                  # kaiscribe-seitenregel-n1: Seiten-Regel (re + cas_vorlagen/normalgeruest/nur_befund, reine Funktionen)
                  "seitenregel",
+                 "wortlaut_regeln",   # kaiscribe-wortlaut-antippen-n1: bestätigte Wahl je Diagnose (reine Textregeln)
                  # grundgeruest-bau-b: Senf-Gliederung (kompakt.senf_stand, nur Lesen der übergebenen Ablage) und die
                  # Mammo-Regel (voruntersuchung.mammo_uebernehmen) – beide reine Funktionen ohne Netz/Unterprozess
                  "kompakt", "voruntersuchung",

@@ -27,11 +27,24 @@ body { margin: 0; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-ser
 .wl-befund { font-size: 17px; }
 .wl-struktur, .wl-grad, .wl-n { color: #667; font-weight: 400; }
 .wl-warn { color: #b26b00; }
-.wl-vorschlag { color: #556; margin-top: 4px; font-size: 15px; }
+.wl-vorschlag { color: #1b1f27; margin-top: 4px; font-size: 15px; }
 .wl-erg { font-size: 15px; display: flex; flex-direction: column; gap: 3px; }
 .wl-diktat { font-style: italic; color: #333; }
 .wl-lbl { display: inline-block; min-width: 92px; color: #889; font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
-.wl-weg { color: #8a4b00; }
+.wl-hilfe { padding: 2px 12px 6px; color: #445; font-size: 15px; }
+.wl-fehlt { background: #ffe9c7; border: 1px solid #e0a84a; border-radius: 8px; padding: 6px 10px; color: #6b3f00; font-weight: 600; }
+.wl-aendern { display: flex; flex-direction: column; gap: 6px; cursor: default; }
+.wl-aendern .wl-lbl { margin-top: 4px; }
+.wl-satz { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left;
+  font: inherit; color: #1b1f27; background: #fff; border: 1px solid #b9c0d0; border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+.wl-satz span { min-width: 0; overflow-wrap: anywhere; }
+.wl-satz small { flex: 0 0 auto; max-width: 40%; color: #556; font-size: 13px; text-align: right; }
+.wl-satz-an { border-color: #b00020; box-shadow: 0 0 0 3px rgba(176,0,32,.18); background: #fff5f6; }
+.wl-satz-an small { color: #b00020; font-weight: 700; }
+.wl-normal small { color: #0b6e4f; font-weight: 600; }
+.wl-weg { background: #f6f1ea; border-style: dashed; }
+.wl-weg span { text-decoration: line-through; color: #6d665c; }
+.wl-weg small { color: #8a4b00; }
 .wl-hinweis { color: #8a4b00; font-size: 13px; }
 .wl-zeit { color: #aab; font-size: 12px; }
 .wl-rec { color: #b00020; font-weight: 700; }

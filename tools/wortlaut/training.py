@@ -8,6 +8,7 @@ web_app/wortlaut.html); dieses Werkzeug baut die Liste und holt die Ergebnisse z
 
   python3 tools/wortlaut/training.py liste [--aus sheet_roh.json]   Sheet → tools/uebung/wortlaut_liste.json (ohne
                                                                      Original-Varianten/Beispiele, ohne Mammo/DEXA)
+  python3 tools/wortlaut/training.py beispiele                      Beispielsätze der vorhandenen Liste neu (ohne Sheet)
   python3 tools/wortlaut/training.py holen [--aus DIR]              VM: <basis>\wortlaut\*.json → Arbeitsordner (nur Wortlaut)
   python3 tools/wortlaut/training.py blatt                          bestätigte Zeilen → Sheet (NEUE Spalten „Georg bestätigt“,
                                                                      „Georg-Wortlaut“; Bestehendes wird nie überschrieben)
@@ -126,6 +127,31 @@ def _zelle(z, i):
     return str(z[i]).strip() if i is not None and i < len(z) else ""
 
 
+def beispiele_setzen(zeilen):
+    """Je Zeile ein fertiger, sprechbarer Satz („Sag z. B. …“, kaiscribe-wortlaut-antippen-n1)."""
+    sys.path.insert(0, HIER)
+    import beispiele as B  # noqa: PLC0415
+    for z in zeilen:
+        z["sag"] = B.beispiel(z)
+    return zeilen
+
+
+def liste_schreiben(li):
+    with open(LISTE, "w", encoding="utf-8") as f:
+        json.dump(li, f, ensure_ascii=False, indent=0)
+        f.write("\n")
+
+
+def cmd_beispiele(a):
+    with open(LISTE, encoding="utf-8") as f:
+        li = json.load(f)
+    for b in li["blaetter"]:
+        beispiele_setzen(b["zeilen"])
+    liste_schreiben(li)
+    print("WORTLAUT BEISPIELE", sum(len(b["zeilen"]) for b in li["blaetter"]))
+    return 0
+
+
 def liste_bauen(werte, meta=None):
     """Sheet-Werte {Blatt: [[Kopf…], [Zeile…]]} → Liste für den Reiter. Blätter in der Sheet-Reihenfolge, ohne Erklärung/
     Mammo/DEXA; Spalten der Original-Varianten/Beispiele (maskierte Originalsätze) fallen weg (keine Patientennähe)."""
@@ -172,7 +198,7 @@ def liste_bauen(werte, meta=None):
                            "schwierig": _zelle(z, sp.get("Hinweis (KI)")).startswith("⚠"),
                            "key": schluessel(region, struktur, befund), "l": leistung_fuer(region, struktur)})
         if zeilen:
-            blaetter.append({"name": b, "zeilen": zeilen})
+            blaetter.append({"name": b, "zeilen": beispiele_setzen(zeilen)})
     return {"_doc": "Wortlautliste für den Reiter „Wortlautliste“ der KaiScribe-Übung (kaiscribe-wortlaut-training-n1). "
                     "Aus dem Sheet „KaiScribe Wortlaut-Liste 12/2025–12/2026“ (nur Wortlaut-Vorschläge, ohne Original-"
                     "Varianten/Beispiele, ohne Mammo/DEXA). Neu: python3 tools/wortlaut/training.py liste.",
@@ -201,9 +227,7 @@ def cmd_liste(a):
     else:
         werte, meta = sheet_lesen()
     li = liste_bauen(werte, meta)
-    with open(LISTE, "w", encoding="utf-8") as f:
-        json.dump(li, f, ensure_ascii=False, indent=0)
-        f.write("\n")
+    liste_schreiben(li)
     n = sum(len(b["zeilen"]) for b in li["blaetter"])
     print(f"WORTLAUT LISTE blaetter={len(li['blaetter'])} zeilen={n} schluessel={len({z['key'] for b in li['blaetter'] for z in b['zeilen']})}")
     return 0
@@ -394,8 +418,16 @@ def regel_eintraege(stand, liste=None, bis=None):
             z = zeilen.get(key) or {}
             if z.get("region") in OHNE_REGION:
                 continue
+            if _fehlt(z, e.get("diktat")) and not (e.get("wahl") or e.get("saetze")):
+                continue                     # ohne Grad/Seite diktiert = „nochmal“, noch keine Regel (wortlaut-antippen-n1)
             aus.append({"kuerzel": k, "key": key, "zeile": z, "e": e})
     return aus
+
+
+def _fehlt(z, diktat):
+    sys.path.insert(0, UEBUNG)
+    import wortlaut_modul as WM  # noqa: PLC0415
+    return WM.fehlt(z, diktat)
 
 
 def georg_name(k):
@@ -505,7 +537,7 @@ def cmd_marke(a):
 
 
 def main(a):
-    befehle = {"liste": cmd_liste, "holen": cmd_holen, "blatt": cmd_blatt, "regeln": cmd_regeln, "stt": cmd_stt,
+    befehle = {"liste": cmd_liste, "beispiele": cmd_beispiele, "holen": cmd_holen, "blatt": cmd_blatt, "regeln": cmd_regeln, "stt": cmd_stt,
                "nacht": cmd_nacht, "marke": cmd_marke}
     if not a or a[0] not in befehle:
         print(__doc__)

@@ -1856,5 +1856,11 @@
   "kuerzel": [
    "rg"
   ]
+ },
+ "wortlaut_antippen": {
+  "_doc": "kaiscribe-wortlaut-antippen-n1 (Georg Riegler 25.12.2026 19:17 „Ich möchte beispielsweise fällt weg ändern“): bestätigte Wahl „bleibt/fällt weg“ und neu diktierte Sätze aus der Wortlautliste (georg_wortlaute.json → regel) gelten je Untersuchung + Diagnose (source_code/wortlaut_regeln.py); dazu die zwei Kettenfehler vom 25.12.: „Streiche <Wort>“ lässt keinen Satzrest ohne Subjekt stehen, ein wörtlich diktierter Normalsatz der Vorlage kommt nicht ins Ergebnis. Nur rg – für kp schaltet Peter ein.",
+  "kuerzel": [
+   "rg"
+  ]
  }
 }

@@ -315,6 +315,8 @@ jobs:
         run: python tests/offline/test_uebung.py
       - name: Übung – Reiter „Wortlautliste“ (eigenständiges Modul, Schalter-Datei, entfernbar, Lernweg bestätigter Wortlaute) (kaiscribe-wortlaut-training-n1)
         run: python tests/offline/test_wortlaut_modul.py
+      - name: Wortlautliste – Sätze antippen statt Befehle, Wahl je Diagnose (kaiscribe-wortlaut-antippen-n1)
+        run: python tests/offline/test_wortlaut_antippen.py
       - name: Übung – Reiter „Wortlautliste“ Web (Pause stoppt, nächste offene Zeile, Sperre) (kaiscribe-wortlaut-training-n1)
         working-directory: web_app
         run: node --experimental-strip-types --no-warnings wortlaut_test.mjs

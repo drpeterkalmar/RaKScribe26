@@ -307,7 +307,10 @@
   "vorbefund-standard-zustand-nach",
   "wid-erguss",
   "wid-ki-pathologie",
-  "widerspruch-andere-seite"
+  "widerspruch-andere-seite",
+  "wortlaut-bleibt-faellt-weg",
+  "wortlaut-normalsatz-nie-ergebnis",
+  "wortlaut-streiche-ganzer-satz"
  ],
  "inventar": {
   "E1": "fest",
@@ -2291,6 +2294,18 @@
   },
   "GANZ-HANDKORREKTUR": {
    "fp": "647883cd88d6dea8",
+   "vermerk": ""
+  },
+  "WA-STREICHE-SATZREST": {
+   "fp": "ba593b464880e554",
+   "vermerk": ""
+  },
+  "WA-NORMALSATZ-NICHT-ERGEBNIS": {
+   "fp": "8c6cf9877f84f8cd",
+   "vermerk": ""
+  },
+  "WA-WAHL-JE-DIAGNOSE": {
+   "fp": "83118507e47f7173",
    "vermerk": ""
   }
  },

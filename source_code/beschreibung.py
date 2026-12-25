@@ -161,6 +161,12 @@ def georg_eintraege():
     return _GEORG["eintraege"]
 
 
+def georg_an(kuerzel):
+    """Bestätigte Wortlaute für dieses Kürzel? (kaiscribe-wortlaut-antippen-n1: Schalter wortlaut_antippen, rg; kp aus.
+    Ohne Kürzel – alte Aufrufer/Tests – wie bisher.)"""
+    return kuerzel is None or ng.wortlaut_an(kuerzel)
+
+
 def georg_antwort(prompt):
     """Bestätigte Antwort für genau diesen Abschnitt + dieses Diktat, sonst None."""
     georg_eintraege()
@@ -317,7 +323,7 @@ def _patho(s):
     return ng.ergebnisrelevant(s) and not ng._nur_normal(s)
 
 
-def _ordi_wortlaute(titel, max_n=60):
+def _ordi_wortlaute(titel, max_n=60, georg=True):
     if sb is None:
         return []
     try:
@@ -326,7 +332,7 @@ def _ordi_wortlaute(titel, max_n=60):
     except Exception:            # noqa: BLE001 – ohne Bibliothek wie vorher
         return []
     out = []
-    for e in georg_eintraege():          # wortlaut-training-n1: bestätigte Wortlaute der Region zuerst
+    for e in (georg_eintraege() if georg else []):   # wortlaut-training-n1: bestätigte Wortlaute der Region zuerst
         if reg and e.get("region") == reg and str(e.get("beschreibung") or "").strip():
             erg = str(e.get("ergebnis") or "").strip()
             out.append(f"- {e.get('befund')} (bestätigt, Diktat „{e.get('diktat')}“): Befundtext „{e['beschreibung'].strip()}“"
@@ -348,14 +354,14 @@ def _ordi_wortlaute(titel, max_n=60):
     return out
 
 
-def prompt_bauen(titel, saetze, ergebnis, diktat, roh=None):
+def prompt_bauen(titel, saetze, ergebnis, diktat, roh=None, georg=True):
     z = [kopf(roh).rstrip("\n"), "<abschnitt>", f"Titel: {titel or '(ohne Titel)'}", "Befund-Sätze:"]
     for s in saetze:
         z.append(f"[{s['nr']}] ({s['art']}) {s['text']}")
     z.append("Ergebnis:")
     z += [f"- {x}" for x in ergebnis] or ["- (leer)"]
     z.append("</abschnitt>")
-    w = _ordi_wortlaute(titel)
+    w = _ordi_wortlaute(titel, georg=georg)
     if w:
         z += ["<ordi_wortlaute>"] + w + ["</ordi_wortlaute>"]
     z += ["<diktierte_saetze>"] + list(diktat) + ["</diktierte_saetze>"]
@@ -625,7 +631,7 @@ class Ergebnis:
         self.verworfen = []       # [Grund]
 
 
-def schritt(intern, diktiert, normal, antworten=None, roh=None):
+def schritt(intern, diktiert, normal, antworten=None, roh=None, kuerzel=None):
     """intern (nach dem Einarbeiten) + diktierte Sätze + Menge der normalisierten Normalsätze → Ergebnis.
     antworten: {schluessel(prompt): Antworttext | {"ohne_ki": Grund}}."""
     antworten = antworten or {}
@@ -647,10 +653,10 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None):
             continue
         if not any(s["art"] == "DIAGNOSE" for s in saetze) and not any(_patho(x) for x in ergebnis):
             continue
-        p = prompt_bauen(titel, saetze, ergebnis, dikt, roh)
+        p = prompt_bauen(titel, saetze, ergebnis, dikt, roh, georg=georg_an(kuerzel))
         k = schluessel(p)
         if k not in antworten:
-            g = georg_antwort(p)         # wortlaut-training-n1: bestätigter Wortlaut für genau diesen Abschnitt → ohne KI
+            g = georg_antwort(p) if georg_an(kuerzel) else None   # wortlaut-training-n1: bestätigter Wortlaut für genau diesen Abschnitt → ohne KI
             if g is None:
                 res.prompts.append({"id": k, "prompt": p})
                 continue

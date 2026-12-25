@@ -2,17 +2,23 @@
 // Eigenständiges Modul: eigene Seite (web_app/wortlaut/index.html), eigener Dienst-Teil (tools/uebung/wortlaut_modul.py).
 // Bedienung NUR Klick + Diktat (Nachtrag 1): Zeile antippen → Aufnahme startet sofort → Pause bzw. erneutes Tippen stoppt →
 // Ergebnis in der Zeile. Nächste Zeile antippen = vorige bestätigt. Falsch → dieselbe Zeile nochmal (letztes Diktat gilt).
+// Ändern (kaiscribe-wortlaut-antippen-n1, Georg 25.12.2026): Normalsatz antippen = bleibt ↔ fällt weg; Beschreibungs-/Ergebnis-
+// satz antippen = nur diesen Satz neu diktieren. Beides bestätigt die Zeile nicht und startet nie die Zeilen-Aufnahme.
 // Test: web_app/wortlaut_test.mjs (ohne Netz/Browser).
 
 export type Zeile = { z: number; nr: string; region: string; struktur?: string; befund: string; grad?: string; art?: string;
-  beschreibung: string; ergebnis: string; n?: string; schwierig?: boolean; wort?: boolean; key: string; l: string };
+  beschreibung: string; ergebnis: string; n?: string; schwierig?: boolean; wort?: boolean; key: string; l: string; sag?: string };
 export type Blatt = { name: string; zeilen: Zeile[] };
 export type Liste = { blaetter: Blatt[]; leistungen: Record<string, { text?: string }>; stand?: string };
 export type ZeilenStand = { bestaetigt?: boolean; diktat?: string; beschreibung?: string; ergebnis?: string; normal_weg?: string[];
-  zeit?: string; hinweise?: string[]; versuche?: number };
+  zeit?: string; hinweise?: string[]; versuche?: number; b?: string[]; e?: string[]; normal?: Normalsatz[]; fehlt?: string[] };
+/** Normalsatz der Untersuchung: steht im Befund oder fällt weg; als = eingeschränkte Fassung („Ansonsten …“). */
+export type Normalsatz = { satz: string; weg: boolean; als?: string };
+export type Teil = 'B' | 'E';
 export type Stand = Record<string, ZeilenStand>;
 export type KetteErgebnis = { fassung?: string; text: string; hinweise: string[]; prompts: { id: string; prompt: string }[];
-  system_beschreibung?: string; beschreibung: string; ergebnis: string; normal_weg: string[]; titel?: string; untersuchung?: string };
+  system_beschreibung?: string; beschreibung: string; ergebnis: string; normal_weg: string[]; titel?: string; untersuchung?: string;
+  b?: string[]; e?: string[]; normal?: Normalsatz[]; fehlt?: string[] };
 export type Antworten = Record<string, string | { ohne_ki: string }>;
 
 export const BALKEN = 'ÜBUNG – Wortlautliste · nichts geht in die Ordi';
@@ -128,8 +134,16 @@ export class WortlautDienst {
     return this.rufen<KetteErgebnis>('/api/wortlaut/befund', { key, diktat, antworten });
   }
   speichern(d: { key: string; blatt: string; roh: string; diktat: string; beschreibung: string; ergebnis: string; text: string;
-    normal_weg: string[]; hinweise: string[]; fassung?: string; ms: number; antworten?: Antworten }) {
-    return this.rufen<{ ok: boolean; versuche: number }>('/api/wortlaut/speichern', d);
+    normal_weg: string[]; hinweise: string[]; fassung?: string; ms: number; antworten?: Antworten; b?: string[]; e?: string[] }) {
+    return this.rufen<{ ok: boolean; versuche: number; zeile?: ZeilenStand }>('/api/wortlaut/speichern', d);
+  }
+  /** Normalsatz umschalten. */
+  umschalten(key: string, satz: string, soll: 'bleibt' | 'weg') {
+    return this.rufen<{ ok: boolean; meldung: string; zeile: ZeilenStand }>('/api/wortlaut/aendern', { key, satz, soll });
+  }
+  /** Einen Beschreibungs-/Ergebnissatz durch das neu Diktierte ersetzen. */
+  satzNeu(key: string, teil: Teil, alt: string, neu: string, roh: string) {
+    return this.rufen<{ ok: boolean; meldung: string; zeile: ZeilenStand }>('/api/wortlaut/aendern', { key, teil, alt, neu, roh });
   }
   bestaetigen(key: string) { return this.rufen<{ ok: boolean }>('/api/wortlaut/bestaetigen', { key }); }
   /** STT-Deckel der Übung: Rest abfragen (0) bzw. Sekunden buchen. */
@@ -144,5 +158,11 @@ export function codeAusHash(hash: string): string | null {
   return m ? m[1] : null;
 }
 
-/** Beschreibung/Ergebnis lesbar (Platzhalter <Grad> etc. wie im Sheet stehen lassen). */
-export const vorschlagText = (z: Zeile): string => (z.wort ? z.beschreibung : [z.beschreibung, z.ergebnis && z.ergebnis !== 'kein Ergebnispunkt' ? '→ ' + z.ergebnis : ''].filter(Boolean).join(' '));
+/** Was sagen: fertiger, sprechbarer Satz mit Grad und Seite statt Platzhaltern. */
+export const sagText = (z: Zeile): string => (z.wort ? `Sag: ${z.befund}` : z.sag ? `Sag z. B.: ${z.sag}` : '');
+
+/** „Grad und Seite fehlen – nochmal antippen“ bzw. ''. */
+export const fehltText = (fehlt?: string[]): string => (!fehlt?.length ? '' : `${fehlt.join(' und ')} ${fehlt.length > 1 ? 'fehlen' : 'fehlt'} – nochmal antippen`);
+
+/** Sofort-Anzeige nach dem Antippen (der Dienst rechnet nach und hat das letzte Wort). */
+export const umgeschaltet = (s: ZeilenStand, satz: string): ZeilenStand => ({ ...s, normal: (s.normal || []).map(n => (n.satz === satz ? { ...n, weg: !n.weg } : n)) });

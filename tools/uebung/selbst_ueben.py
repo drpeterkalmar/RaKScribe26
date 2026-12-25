@@ -263,7 +263,13 @@ def feste_pruefungen(F, fall, punkte, text, rel, dikt_saetze):
                             fehler.append(f"widerspruch_organ: {next(iter(og))}")
                             break
         if hasattr(ng, "normalsatz_widersprueche"):     # kaiscribe-normalsatz-endgueltig-n1: hartes Gate (deterministisch)
+            try:
+                import wortlaut_regeln as wr  # noqa: PLC0415
+            except ImportError:                         # ältere Fassung
+                wr = None
             for x, d in ng.normalsatz_widersprueche(text):
+                if wr is not None and wr.vom_arzt_behalten(x, d):    # bestätigte Wahl „bleibt“ (kaiscribe-wortlaut-antippen-n1)
+                    continue
                 fehler.append(f"normalsatz_widerspruch: {x[:50]} ↔ {d[:40]}")
         if hasattr(br, "einheiten_gemischt") and br.einheiten_gemischt(text):   # Regel rh9-einheit-mm: hartes Gate
             fehler.append("einheit_gemischt: mm und cm")

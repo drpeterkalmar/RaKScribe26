@@ -2440,7 +2440,7 @@ _SONO_ALLGEMEIN = re.compile(r"^sonomorphologisch\s+unauffällige\s+verhältniss
 def _sono_allgemein_ersetzen(t, bef, rumpf, relevant):
     """Sono-Allgemeinvorlage: „Sonomorphologisch unauffällige Verhältnisse der (Weichteile im Bereich der) untersuchten
     Region.“ widerspricht jedem diktierten Befund → der erste pathologische Satz ersetzt ihn (Gutachter n3)."""
-    if not (relevant(rumpf) or (_NB_WEITER and (relevant is ergebnisrelevant_nb or getattr(relevant, "nb", False)) and ergebnisrelevant_nb_schwach(rumpf)
+    if not (relevant(rumpf) or (_NB_WEITER and relevant is not ergebnisrelevant and ergebnisrelevant_nb_schwach(rumpf)
                                  and not re.search(r"untersuch|aufnahme|lagerung|beurteilbar|eingeschränkt|darstellung|"
                                                    r"(?<![\wäöüß])(?:kein\w*|ohne|nicht)(?![\wäöüß])", rumpf, re.I))) \
             or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
@@ -3604,16 +3604,18 @@ def _nsa_kopf_kuerzen(xs, befunde_w):
     return f"{m.group(1)}{k}:{m.group(3)}{rest}"
 
 
-def normalsatz_abgleich(text, kuerzel=None, geschuetzt=(), immer=False):
+def normalsatz_abgleich(text, kuerzel=None, geschuetzt=(), immer=False, entschieden=()):
     """Schlussschritt (siehe oben) → (text, hinweise). Ohne Widerspruch bleibt der Text Zeichen für Zeichen gleich.
     geschuetzt: diktierte Sätze (bleiben immer stehen; Widerspruch dort → Prüfzeile).
+    entschieden: Normalsätze, die der Arzt für diese Diagnose ausdrücklich behält (wortlaut_regeln) – ein harter Widerspruch
+    nimmt sie trotzdem heraus, nur die „bitte prüfen“-Zeile dazu entfällt.
     Danach Regel rh9-einheit-mm (einheit_mm_an): mm und cm gemischt → alles mm (br.einheiten_angleichen)."""
     if not (text or "").strip():
         return text, []
     h = []
     if immer or normalsatz_raus_an(kuerzel):
         try:
-            text, h = _normalsatz_abgleich(text, geschuetzt)
+            text, h = _normalsatz_abgleich(text, geschuetzt, entschieden)
         except Exception:          # noqa: BLE001 — der Abgleich darf den Befund nie verlieren
             h = []
     return _einheit_mm(text, kuerzel, h)
@@ -3631,6 +3633,34 @@ def einheit_mm_an(kuerzel):
         return False
 
 
+def wortlaut_an(kuerzel):
+    """Schalter nur_befund_regeln.json → wortlaut_antippen.kuerzel (kaiscribe-wortlaut-antippen-n1: rg; kp entscheidet Peter)."""
+    k = str(kuerzel or "").strip().lower()
+    if not k:
+        return False
+    try:
+        import nur_befund as _nb   # noqa: PLC0415
+        return k in [str(x).strip().lower() for x in ((_nb.regeln().get("wortlaut_antippen") or {}).get("kuerzel") or [])]
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
+        return False
+
+
+_VN_AUSSAGE = re.compile(r"(?<![\wäöüß])(?:normal\w*|regelrecht\w*|regulär\w*|unauffällig\w*|ordnungsgemäß\w*|harmonisch\w*|glatt\w*|"
+                         r"intakt\w*|gut\w*|frei\w*|kein\w*|ohne|nicht|altersentsprechend\w*|konkrementfrei\w*)(?![\wäöüß])", re.I)
+_VN_NIE = re.compile(r"prothes|\btep\b|zustand\s+nach|status\s+post|punktion|applikation|injektion", re.I)
+_VN_ACHSE = re.compile(r"^(?:harmonische?|normale|regelrechte|physiologische)\s+(?:[\wäöüß]*kyphose|[\wäöüß]*lordose)"
+                       r"(?:\s+(?:der|des)\s+[\wäöüß]+)?$", re.I)
+
+
+def vorlagen_normalsatz(satz):
+    """kaiscribe-wortlaut-antippen-n1: diktierter Satz ist wörtlich ein Normalsatz der Vorlagen („Harmonische Kyphose der
+    Brustwirbelsäule.“ – „kyphose“ steht in der Stichwortliste) → bleibt im Befund, ist aber nie ein Ergebnispunkt."""
+    s = " ".join((satz or "").split()).strip().rstrip(".")
+    if not s or _VN_NIE.search(s) or not _VN_AUSSAGE.search(s):
+        return False
+    return bool(_VN_ACHSE.match(s)) or br.vorlage_normalisieren(s) in _nsa_vorlagen_saetze()
+
+
 def _einheit_mm(text, kuerzel, h):
     """kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 17:57 „immer entweder mm oder cm“): Längenmaße in einer
     Einheit; gemischt → alles mm. Bleibt trotzdem gemischt (Schreibweise unerkannt) → rote Prüfzeile."""
@@ -3645,7 +3675,7 @@ def _einheit_mm(text, kuerzel, h):
     return text, h
 
 
-def _normalsatz_abgleich(text, geschuetzt):
+def _normalsatz_abgleich(text, geschuetzt, entschieden=()):
     teile = _abschnitte(text)
     if not teile:
         return text, []
@@ -3747,12 +3777,16 @@ def _normalsatz_abgleich(text, geschuetzt):
     if geaendert:
         neu_text = "\n".join("\n".join(t["zeilen"]) for t in teile)
         neu_text = neu_text + "\n" if text.endswith("\n") and not neu_text.endswith("\n") else neu_text
+    if entschieden:
+        ent = {" ".join((x or "").split()).rstrip(".").lower() for x in entschieden}
+        pruef = [p for p in pruef if " ".join(p[0].split()).rstrip(".").lower() not in ent]
     if not pruef:
         # kaiscribe-regeln-festschreiben-2012-n1 (Übung kp RH59 16.12.: „Das Fußskelett ist nach Form … normal“ neben
         # „Plantarer Fersensporn“): meldet das harte Gate (voller Katalog) nach dem Abgleich noch einen Widerspruch, den die
         # Wortlaut-Tabelle stehen lässt, kommt wenigstens die Prüfzeile (Regel: Rest-Widerspruch → genau eine Prüfzeile)
         try:
-            pruef = normalsatz_widersprueche(neu_text)[:1]
+            pruef = [p for p in normalsatz_widersprueche(neu_text) if not entschieden
+                     or " ".join(p[0].split()).rstrip(".").lower() not in ent][:1]
         except Exception:  # noqa: BLE001 — die Prüfzeile darf den Befund nie kosten
             pruef = []
     hinweise = []
@@ -4237,10 +4271,12 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
     an_neu = alle_punkte and ansage_ueberall_an(nb_kuerzel)   # kaiscribe-ws-regionswort-ergebnis-n1 (rg; kp aus)
     block = frozenset()                         # zuletzt angesagte Wirbelsäulen-Region (Gesamt-Wirbelsäule)
-    if an_neu:
+    vn_an = alle_punkte and wortlaut_an(nb_kuerzel)   # kaiscribe-wortlaut-antippen-n1
+    if vn_an or an_neu:
         def relevant(x):
-            return ergebnisrelevant_nb(x) or funktion_auffaellig(x) or _ansage_einheit(x)
-        relevant.nb = True
+            if vn_an and vorlagen_normalsatz(x):
+                return False
+            return ergebnisrelevant_nb(x) or (an_neu and (funktion_auffaellig(x) or _ansage_einheit(x)))
     if alle_punkte and b.text.strip():
         _erg_schon_befund(teile, templates, ibl_saetze)
     rho = None                                  # n11 (RH73): diktiertes Rho-Ergebnis → Score (Rho-Regel am Ende)
@@ -4506,7 +4542,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                         or (_NB_WEITER and _NB_SCHLUSS.match(rumpf.strip())):   # n7 (RH114): „Zweitens sonst keine
                     teile[i]["bestaetigt"] = True                                  # Auffälligkeiten.“
                     continue
-        if alle_punkte and _NB_ORGAN and _NB_WEITER and not relevant(rumpf) and not br.has_pathology(rumpf):
+        if alle_punkte and _NB_ORGAN and _NB_WEITER and not relevant(rumpf) and (
+                not br.has_pathology(rumpf) or (vn_an and vorlagen_normalsatz(rumpf))):
             # n9 (Gutachter g5 kp RH81/RH80/RH6): diktierter Normalsatz – auch mit „Zweitens“ und ohne Regionswort –
             # ersetzt den Normalsatz desselben Organs/Gefäßes wörtlich (vorher standen beide nebeneinander)
             r_ = rumpf if rumpf.endswith((".", "!", "?")) else rumpf + "."
@@ -4533,7 +4570,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                    _SEITEN_ZEILE.match(t["zeilen"][zi]).group(1).lower() == t["seite_akt"]] or bef
         if alle_punkte:
             bef = _marke_bef(t, bef, rumpf, block if an_neu else None)
-        wid = br.widerspruch_befunde(rumpf)
+        wid = [] if vn_an and vorlagen_normalsatz(rumpf) else br.widerspruch_befunde(rumpf)
         if erg_wl and _TEND_SKLEROSE.match(rumpf):  # kaiscribe-rh76-n1: Sklerose am Sehnenansatz ist örtlich – Mineralgehalt/
             wid = [w_ for w_ in wid if w_.get("id") != "sklerose"]   # Knochenstruktur-Normalsatz bleibt (Kortikalis fällt)
         ersetzt = bool(leber_echo and bef and _leber_echo_ersetzen(t, bef, rumpf))
@@ -4609,7 +4646,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             _dens_weg(t, bef, rumpf)
             _prothese_fremdkoerper(t, bef, rumpf)
             _nb_neg_thema(t, bef, rumpf)
-        if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf):
+        if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf) \
+                and not (vn_an and vorlagen_normalsatz(rumpf)):
             t.setdefault("schwach", []).append(rumpf)
         # kaiscribe-diagnose-beschreibung-n3: „Zweitens …“ ist ein ausdrücklicher Ergebnispunkt – auch ohne Stichwort
         # (z. B. „erosive Knochenveränderung“, „Gefäßsklerose“); vorher stand er nur im Befund

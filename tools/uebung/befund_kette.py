@@ -118,6 +118,15 @@ class Fassung:
     def _eingesetzt(self):
         return Fassung._eingesetzt_cm(self)
 
+    def wortlaut_regeln(self, fn):
+        """fn(wortlaut_regeln dieser Fassung) unter der Sperre rufen (späte Importe treffen dieselbe Fassung); None = ältere
+        Fassung ohne das Modul (kaiscribe-wortlaut-antippen-n1)."""
+        if "wortlaut_regeln" not in self.namen:
+            return None
+        with self._eingesetzt():
+            import wortlaut_regeln as wr  # noqa: PLC0415
+            return fn(wr)
+
     def leistungen(self, roh_leistungen, befundstand=None, kuerzel=None):
         """kaiscribe-nachbefund-n1: Leistungen eines Falls wie die EXE sie nach der Brücken-Datei sieht – nur die offenen
         (cas_auftrag.leistungen_aufbereiten der Fassung, mit .nachbefund). Ältere Fassungen: Liste unverändert."""

@@ -1,6 +1,7 @@
 // Reiter „Wortlautliste“ (kaiscribe-wortlaut-training-n1, Georg Riegler 20.12.2026): die bestehende Wortlautliste als
 // Tabelle (Blatt-Reiter oben, Zeilen = Gruppen) – Zeile antippen → Aufnahme läuft sofort → Pause/erneutes Tippen stoppt →
 // Beschreibung + Ergebnis erscheinen in der Zeile. Nächste Zeile antippen = vorige bestätigt. Keine Menüs, keine Dialoge.
+// Ändern (kaiscribe-wortlaut-antippen-n1): Normalsatz antippen = bleibt ↔ fällt weg; Satz antippen = nur diesen neu diktieren.
 // Gleiche Spracherkennung (chirp_3 EU, Fehlhör-Liste) und Befund-Kette (nur_befund der live-Fassung im Übungsdienst) wie
 // die Übung/Ordi. Eigenständig: nichts hier wird von der RH-Übung importiert außer der harten Sperre.
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -15,7 +16,7 @@ import { sperreEinrichten } from '../uebung.ts';
 import { fehlermeldung } from '../net.ts';
 import {
   BALKEN, PausenWaechter, rmsVon, fortschritt, blattFortschritt, naechsteOffene, zeilenArt, zeilenHinweise, wortGetroffen,
-  WortlautDienst, codeAusHash, vorschlagText, type Liste, type Stand, type Zeile, type Antworten, type KetteErgebnis,
+  WortlautDienst, codeAusHash, sagText, fehltText, umgeschaltet, type Teil, type Liste, type Stand, type Zeile, type Antworten, type KetteErgebnis,
 } from './wortlaut.ts';
 
 const PHRASEN: Phrasen = { medical: phrasesData.medical_web, chirp: phrasesData.chirp };
@@ -52,7 +53,9 @@ function schluesselDateiLesen(text: string): boolean {
   return false;
 }
 
-type Aufnahme = { key: string; puffer: Int16Puffer; resampler: Resampler16k; waechter: PausenWaechter; t0: number; fertig: boolean };
+type Aufnahme = { key: string; puffer: Int16Puffer; resampler: Resampler16k; waechter: PausenWaechter; t0: number; fertig: boolean;
+  satz?: { teil: Teil; alt: string } };
+const satzId = (key: string, teil: Teil, alt: string): string => `${key}|${teil}|${alt}`;
 
 export default function WortlautApp() {
   const [angemeldet, setAngemeldet] = useState(false);
@@ -62,6 +65,8 @@ export default function WortlautApp() {
   const [stand, setStand] = useState<Stand>({});
   const [blattNr, setBlattNr] = useState(() => Number(localStorage.getItem('wl_blatt') || 0) || 0);
   const [aufnahmeKey, setAufnahmeKey] = useState<string | null>(null);
+  const [aufnahmeSatz, setAufnahmeSatz] = useState<string | null>(null);   // ein einzelner Satz wird neu diktiert
+  const [satzMeldung, setSatzMeldung] = useState<{ key: string; satz: string; text: string } | null>(null);
   const [rechnet, setRechnet] = useState<Set<string>>(new Set());
   const [naechste, setNaechste] = useState<string | null>(null);
   const [status, setStatus] = useState('');
@@ -156,7 +161,7 @@ export default function WortlautApp() {
       a.puffer.anhaengen(a.resampler.push(d));
       const w = a.waechter.block(rmsVon(d), uhr());
       if (w === 'pause' || w === 'max') stoppenRef.current(a.key);
-      else if (w === 'leer') abbrechenRef.current(a.key, 'Nichts gehört – Zeile nochmal antippen');
+      else if (w === 'leer') abbrechenRef.current(a.key, 'Nichts gehört – nochmal antippen');
     };
     audioRef.current = { ctx, stream, proc };
     return audioRef.current;
@@ -168,6 +173,7 @@ export default function WortlautApp() {
     a.fertig = true;
     aufnahmeRef.current = null;
     setAufnahmeKey(null);
+    setAufnahmeSatz(null);
     setStatus(meldung);
   };
   const abbrechenRef = useRef(abbrechen);
@@ -183,15 +189,33 @@ export default function WortlautApp() {
 
   const blatt = liste?.blaetter[Math.min(blattNr, (liste?.blaetter.length || 1) - 1)] || null;
 
+  const erkennen = async (z: Zeile, samples: Int16Array) => {
+    void dienst.stt(Math.ceil(samples.length / 16000)).catch(() => undefined);
+    const roh = (await transcribeFullAudioWithGoogle(wavFromInt16(samples), { sttKey: sttKey!, phrasen: sttPhrasen(PHRASEN, zeilenHinweise(z), true) })).trim();
+    return { roh, diktat: applyMisheard(roh, FEHLHOER).trim() };
+  };
+  const zeileVon = (key: string) => liste?.blaetter.flatMap(b => b.zeilen).find(x => x.key === key);
+
+  /** Nur EIN Satz neu diktiert → nur dieser wird ersetzt. */
+  const satzVerarbeiten = async (key: string, teil: Teil, alt: string, samples: Int16Array) => {
+    const z = zeileVon(key);
+    if (!z || !sttKey) return;
+    setStatus('… erkenne');
+    try {
+      const { roh, diktat } = await erkennen(z, samples);
+      if (!diktat) { setStatus('Nichts erkannt – Satz nochmal antippen'); return; }
+      const j = await dienst.satzNeu(key, teil, alt, diktat, roh);
+      standSetzen(key, j.zeile);
+      setStatus('');
+    } catch (e) { setStatus(''); setFehler(fehlermeldung(e)); }
+  };
+
   const verarbeiten = async (key: string, samples: Int16Array, tStopp: number) => {
-    const z = liste?.blaetter.flatMap(b => b.zeilen).find(x => x.key === key);
+    const z = zeileVon(key);
     if (!z || !sttKey) return;
     setRechnet(r => new Set(r).add(key));
     try {
-      const sek = samples.length / 16000;
-      void dienst.stt(Math.ceil(sek)).catch(() => undefined);
-      const roh = (await transcribeFullAudioWithGoogle(wavFromInt16(samples), { sttKey, phrasen: sttPhrasen(PHRASEN, zeilenHinweise(z), true) })).trim();
-      const diktat = applyMisheard(roh, FEHLHOER).trim();
+      const { roh, diktat } = await erkennen(z, samples);
       if (!diktat) { setStatus('Nichts erkannt – Zeile nochmal antippen'); return; }
       let erg: KetteErgebnis;
       const antworten: Antworten = {};
@@ -200,7 +224,8 @@ export default function WortlautApp() {
       } else {
         erg = await dienst.befund(key, diktat, antworten);
       }
-      standSetzen(key, { diktat, beschreibung: erg.beschreibung, ergebnis: erg.ergebnis, normal_weg: erg.normal_weg, hinweise: erg.hinweise, bestaetigt: false });
+      standSetzen(key, { diktat, beschreibung: erg.beschreibung, ergebnis: erg.ergebnis, normal_weg: erg.normal_weg, hinweise: erg.hinweise, bestaetigt: false,
+        b: erg.b, e: erg.e, normal: erg.normal, fehlt: erg.fehlt });
       setZeiten(t => ({ ...t, [key]: (uhr() - tStopp) / 1000 }));
       setStatus('');
       if (erg.prompts.length) {   // Diagnose → Beschreibung (KI wie in der Übung/Ordi), Ergebnis davor schon sichtbar
@@ -215,13 +240,13 @@ export default function WortlautApp() {
           }));
           erg = await dienst.befund(key, diktat, antworten);
         }
-        standSetzen(key, { beschreibung: erg.beschreibung, ergebnis: erg.ergebnis, normal_weg: erg.normal_weg, hinweise: erg.hinweise });
+        standSetzen(key, { beschreibung: erg.beschreibung, ergebnis: erg.ergebnis, normal_weg: erg.normal_weg, hinweise: erg.hinweise, b: erg.b, e: erg.e, normal: erg.normal });
         setStatus('');
       }
-      await dienst.speichern({ key, blatt: blatt?.name || '', roh, diktat, beschreibung: erg.beschreibung, ergebnis: erg.ergebnis,
+      const g = await dienst.speichern({ key, blatt: blatt?.name || '', roh, diktat, beschreibung: erg.beschreibung, ergebnis: erg.ergebnis,
         text: erg.text, normal_weg: erg.normal_weg, hinweise: erg.hinweise, fassung: erg.fassung, ms: Math.round(uhr() - tStopp),
-        antworten });
-      standSetzen(key, { zeit: new Date().toISOString(), versuche: (standRef.current[key]?.versuche || 0) + 1 });
+        antworten, b: erg.b, e: erg.e });
+      standSetzen(key, { ...(g.zeile || {}), zeit: new Date().toISOString(), versuche: (standRef.current[key]?.versuche || 0) + 1 });
     } catch (e) {
       setFehler(fehlermeldung(e));
     } finally {
@@ -235,12 +260,18 @@ export default function WortlautApp() {
     a.fertig = true;
     aufnahmeRef.current = null;
     setAufnahmeKey(null);
+    setAufnahmeSatz(null);
     const rest = a.resampler.flush();
     if (rest.length) a.puffer.anhaengen(rest);
-    if (!a.waechter.hatteSprache) { setStatus('Nichts gehört – Zeile nochmal antippen'); return; }
+    if (!a.waechter.hatteSprache) { setStatus('Nichts gehört – nochmal antippen'); return; }
     const samples = a.puffer.ansicht().slice();
     const t = uhr();
     letzteRef.current = key;
+    if (a.satz) {
+      const { teil, alt } = a.satz;
+      ketteRef.current[key] = (ketteRef.current[key] || Promise.resolve()).then(() => satzVerarbeiten(key, teil, alt, samples));
+      return;
+    }
     ketteRef.current[key] = (ketteRef.current[key] || Promise.resolve()).then(() => verarbeiten(key, samples, t));
     if (blatt) {
       const n = naechsteOffene(blatt, standRef.current, key, key);
@@ -251,28 +282,58 @@ export default function WortlautApp() {
   const stoppenRef = useRef(stoppen);
   useEffect(() => { stoppenRef.current = stoppen; abbrechenRef.current = abbrechen; });
 
-  const tippen = async (z: Zeile) => {
-    setFehler('');
+  /** Andere Zeile berührt: laufende Aufnahme fertig rechnen, die vorige Zeile gilt als bestätigt. */
+  const vorigeAbschliessen = (key: string) => {
     const laufend = aufnahmeRef.current;
-    if (laufend && laufend.key === z.key) { stoppen(z.key); return; }
-    if (laufend) stoppen(laufend.key);                                     // andere Zeile lief noch: fertig rechnen …
+    if (laufend) stoppen(laufend.key);
     const vorige = letzteRef.current;
-    if (vorige && vorige !== z.key) bestaetigen(vorige);                   // … und die vorige gilt als bestätigt
-    if (laufend && laufend.key !== z.key) bestaetigen(laufend.key);
+    if (vorige && vorige !== key) bestaetigen(vorige);
+    if (laufend && laufend.key !== key && laufend.key !== vorige) bestaetigen(laufend.key);
+  };
+
+  /** Normalsatz antippen: bleibt ↔ fällt weg. Keine Aufnahme, keine Bestätigung dieser Zeile. */
+  const umschalten = (z: Zeile, satz: string, weg: boolean) => {
+    setFehler('');
+    setSatzMeldung(null);
+    vorigeAbschliessen(z.key);
+    letzteRef.current = z.key;
+    standSetzen(z.key, umgeschaltet(standRef.current[z.key] || {}, satz));
+    ketteRef.current[z.key] = (ketteRef.current[z.key] || Promise.resolve()).then(async () => {
+      const j = await dienst.umschalten(z.key, satz, weg ? 'bleibt' : 'weg');
+      standSetzen(z.key, j.zeile);
+      if (j.meldung) setSatzMeldung({ key: z.key, satz, text: j.meldung });
+    }).catch(e => { standSetzen(z.key, umgeschaltet(standRef.current[z.key] || {}, satz)); setFehler('Nicht gespeichert: ' + fehlermeldung(e)); });
+  };
+
+  const tippen = async (z: Zeile, satz?: { teil: Teil; alt: string }) => {
+    setFehler('');
+    setSatzMeldung(null);
+    const laufend = aufnahmeRef.current;
+    if (laufend && laufend.key === z.key && (!satz || (laufend.satz?.teil === satz.teil && laufend.satz.alt === satz.alt))) { stoppen(z.key); return; }
+    vorigeAbschliessen(z.key);
     if (!sttKey) { setFehler('Spracherkennungs-Schlüssel fehlt – oben „Schlüssel-Datei wählen“'); return; }
     try {
       await audioBereit();
     } catch (e) { setFehler('Mikrofon: ' + fehlermeldung(e)); return; }
     aufnahmeRef.current = { key: z.key, puffer: new Int16Puffer(), resampler: new Resampler16k(audioRef.current!.ctx.sampleRate),
-      waechter: new PausenWaechter(), t0: uhr(), fertig: false };
-    setAufnahmeKey(z.key);
+      waechter: new PausenWaechter(), t0: uhr(), fertig: false, satz };
+    if (satz) setAufnahmeSatz(satzId(z.key, satz.teil, satz.alt)); else setAufnahmeKey(z.key);
     setNaechste(null);
-    setStatus('● Aufnahme – sprechen; kurze Pause oder Tippen beendet');
+    setStatus(satz ? '● Diesen Satz neu sprechen; kurze Pause oder Tippen beendet' : '● Aufnahme – sprechen; kurze Pause oder Tippen beendet');
   };
 
   useEffect(() => () => { audioRef.current?.stream.getTracks().forEach(t => t.stop()); void audioRef.current?.ctx.close(); }, []);
 
   const fp = fortschritt(liste, stand);
+  /** Beschreibung/Ergebnis satzweise: jeder Satz ist antippbar. */
+  const saetze = (z: Zeile, teil: Teil, liste_: string[]) => liste_.map((satz, i) => {
+    const an = aufnahmeSatz === satzId(z.key, teil, satz);
+    return (
+      <button key={i} type="button" className={`wl-satz${an ? ' wl-satz-an' : ''}`} data-teil={teil} onClick={() => void tippen(z, { teil, alt: satz })}>
+        <span>{satz}</span><small>{an ? '● sprechen' : 'neu sprechen'}</small>
+      </button>
+    );
+  });
 
   if (!angemeldet) {
     return (
@@ -322,6 +383,7 @@ export default function WortlautApp() {
             );
           })}
         </div>
+        <div className="wl-hilfe">Zeile antippen und sprechen. Passt etwas nicht: den Satz antippen.</div>
         {(status || fehler) && <div className={fehler ? 'wl-status wl-fehler' : 'wl-status'} data-testid="status">{fehler || status}</div>}
       </div>
       <div className="wl-tabelle" data-testid="tabelle">
@@ -336,9 +398,9 @@ export default function WortlautApp() {
               <div className="wl-nr">{z.nr}</div>
               <div className="wl-was">
                 <div className="wl-befund">{z.struktur && z.struktur !== 'allgemein' ? <span className="wl-struktur">{z.struktur} · </span> : null}<b>{z.befund}</b>
-                  {z.grad && z.grad !== '–' ? <span className="wl-grad"> {z.grad}</span> : null}{z.schwierig ? <span className="wl-warn" title="Originale uneinheitlich"> ⚠</span> : null}
+                  {z.grad && z.grad !== '–' && !/[<⟨{]/.test(z.grad) && z.grad !== 'laut Diktat' ? <span className="wl-grad"> {z.grad}</span> : null}{z.schwierig ? <span className="wl-warn" title="Originale uneinheitlich"> ⚠</span> : null}
                   {z.n ? <span className="wl-n"> · {z.n}×</span> : null}</div>
-                <div className="wl-vorschlag">{vorschlagText(z)}</div>
+                <div className="wl-vorschlag">{sagText(z)}</div>
               </div>
               <div className="wl-erg">
                 {art === 'aufnahme' && <div className="wl-rec">● Aufnahme …</div>}
@@ -346,9 +408,23 @@ export default function WortlautApp() {
                 {s?.diktat && (
                   <>
                     <div className="wl-diktat">„{s.diktat}“</div>
-                    {!z.wort && s.beschreibung && <div><span className="wl-lbl">Beschreibung</span> {s.beschreibung}</div>}
-                    {!z.wort && s.ergebnis && <div><span className="wl-lbl">Ergebnis</span> {s.ergebnis}</div>}
-                    {!z.wort && s.normal_weg && s.normal_weg.length > 0 && <div className="wl-weg"><span className="wl-lbl">fällt weg</span> {s.normal_weg.join(' ')}</div>}
+                    {fehltText(s.fehlt) && <div className="wl-fehlt" data-testid="fehlt">{fehltText(s.fehlt)}</div>}
+                    {!z.wort && (
+                      <div className="wl-aendern" onClick={ev => ev.stopPropagation()} onKeyDown={ev => ev.stopPropagation()}>
+                        {!!(s.b || []).length && <div className="wl-lbl">Beschreibung</div>}
+                        {saetze(z, 'B', s.b || [])}
+                        {!!(s.e || []).length && <div className="wl-lbl">Ergebnis</div>}
+                        {saetze(z, 'E', s.e || [])}
+                        {!!(s.normal || []).length && <div className="wl-lbl">Normalsätze</div>}
+                        {(s.normal || []).map(n => (
+                          <button key={n.satz} type="button" className={`wl-satz wl-normal${n.weg ? ' wl-weg' : ''}`} data-weg={n.weg ? '1' : '0'}
+                            aria-pressed={!n.weg} onClick={() => umschalten(z, n.satz, n.weg)}>
+                            <span>{!n.weg && n.als ? n.als : n.satz}</span>
+                            <small>{satzMeldung?.key === z.key && satzMeldung.satz === n.satz ? satzMeldung.text : n.weg ? 'fällt weg' : 'bleibt'}</small>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     {s.hinweise && s.hinweise.length > 0 && <div className="wl-hinweis">{s.hinweise.join(' · ')}</div>}
                     {zeiten[z.key] !== undefined && <div className="wl-zeit">{zeiten[z.key].toFixed(1)} s</div>}
                   </>

@@ -20,6 +20,10 @@ ein Fall in der Ordi, ohne Patient) → Beschreibung (neue Befund-Sätze), Ergeb
 KI-Antworten (Diagnose → Beschreibung) kommen als prompts zurück, der Browser holt sie wie in der Übung. Tippen auf die
 nächste Zeile = bestätigt (POST /api/wortlaut/bestaetigen). Ablage je Kürzel <basis>\wortlaut\<kürzel>.json (nur Wortlaut,
 keine Patientendaten): je Zeile letzter Stand + bis zu 10 Versuche (STT-Rohtext, Diktat, Zeit).
+Ändern (kaiscribe-wortlaut-antippen-n1, Georg 25.12.2026 „fällt weg ändern“ … „kompliziert“): Normalsatz antippen = bleibt ↔ fällt
+weg; Beschreibungs-/Ergebnissatz antippen und neu diktieren = nur dieser Satz (POST /api/wortlaut/aendern). Gerechnet mit
+source_code/wortlaut_regeln.py (gleicher Code wie die Kette der Ordi), gespeichert sofort: „kette“ = Ergebnis der Kette
+(unverändert), „wahl“/„saetze“ = was der Arzt geändert hat, beschreibung/ergebnis/normal_weg/text = gültiger Stand.
 HARTE SPERRE wie der Dienst: keine ausgehende Verbindung, kein Unterprozess (tests/offline/test_wortlaut_modul.py).
 """
 from __future__ import annotations
@@ -134,20 +138,96 @@ def _stand_schreiben(basis, k, d):
     os.replace(tmp, p)
 
 
-def stand_kurz(d):
+# ── Grad/Seite im Diktat (Georg diktierte „Coxarthrose“ ohne Grad/Seite, weil die Zeile nur Platzhalter zeigte) ──
+_GRAD = re.compile(r"(?<![\wäöüß])(?:gering|leicht|minimal|diskret|beginnend|inzipient|mäßig|mittel(?:gradig|schwer)|deutlich|höhergradig|"
+                   r"hochgradig|ausgeprägt|fortgeschritten|schwer|massiv|stark|klein|groß|zart|kräftig|initial|"
+                   r"g[1-3](?![\wäöüß])|grad\s+(?:[1-4]|i{1,3}v?|iv|eins|zwei|drei|vier)(?![\wäöüß]))", re.I)
+_SEITE = re.compile(r"(?<![\wäöüß])(?:rechts|links|beidseit|beiderseit|beide|bds|rechte|linke|dextro|sinistro|dextra|sinistra)", re.I)
+
+
+def fehlt(z, diktat):
+    """Was die Zeile vorsieht (<Grad>/<Seite>), im Diktat aber fehlt → ["Grad", "Seite"]."""
+    if z.get("wort") or not (diktat or "").strip():
+        return []
+    soll = " ".join(str(z.get(x) or "") for x in ("grad", "ergebnis", "beschreibung"))
+    return [n for n, rx in (("Grad", _GRAD), ("Seite", _SEITE)) if f"<{n}>" in soll and not rx.search(diktat)]
+
+
+def _wr(dienst, fn):
+    """fn(wortlaut_regeln) mit dem eingespielten Programmstand (die live-Fassung kann älter sein); None = nicht vorhanden."""
+    import befund_kette as BK  # noqa: PLC0415
+    q, _f = dienst.ks_quelle(None)
+    return BK.fassung(q).wortlaut_regeln(fn) if q else None
+
+
+def _kette(e):
+    """Ergebnis der Kette einer Zeile; ältere Einträge (vor dem 25.12.2026) aus ihren Feldern."""
+    k = e.get("kette")
+    if isinstance(k, dict):
+        return k
+    return {"text": e.get("text") or "", "b": [s for z in str(e.get("beschreibung") or "").split("\n") for s, _a, _e in _saetze_mit_pos(z, 0)],
+            "e": [z for z in str(e.get("ergebnis") or "").split("\n") if z.strip()]}
+
+
+def _rechnen(dienst, z, e, geruest):
+    """Gültiger Stand aus Kette + Änderungen → (text, b, e, normal)."""
+    k, w, ss = _kette(e), e.get("wahl") or {}, e.get("saetze") or []
+
+    def fn(WR):
+        text = k["text"]
+        if w.get("bleibt") or w.get("weg") or ss:
+            text = WR.wahl_anwenden(text, geruest, e.get("diktat") or "", WR.kern_aus(e.get("diktat") or "", z.get("befund") or "",
+                                                                                     z.get("struktur") or ""),
+                                    w.get("bleibt") or [], w.get("weg") or [], ss, e.get("kuerzel"))
+        return text, WR.normalsaetze(text, geruest) if geruest else []
+    r = _wr(dienst, fn)
+    text, normal = r if r else (k["text"], [])
+    als = {n["als"] for n in normal if n["als"]}
+    neu = {(s["teil"], s["alt"]): s["neu"] for s in ss}
+    return (text, [neu.get(("B", s), s) for s in k["b"] if s not in als], [neu.get(("E", s), s) for s in k["e"]], normal)
+
+
+def _uebernehmen(e, r):
+    text, b, erg, normal = r
+    e.update(text=text, beschreibung=" ".join(b), ergebnis="\n".join(erg))
+    if normal:
+        e["normal_weg"] = [n["satz"] for n in normal if n["weg"]]
+    return e
+
+
+def ansicht(dienst, k, key, e):
+    """Eine Zeile für den Browser: Ergebnis satzweise (b/e), Normalsätze einzeln, was im Diktat fehlt."""
+    z = zeile(key) or {}
+    aus = {x: e.get(x) for x in ("bestaetigt", "diktat", "beschreibung", "ergebnis", "normal_weg", "zeit", "hinweise")}
+    aus["versuche"] = len(e.get("versuche") or [])
+    if not z or z.get("wort"):
+        return aus
+    aus["fehlt"] = fehlt(z, e.get("diktat"))
+    try:
+        _t, aus["b"], aus["e"], aus["normal"] = _rechnen(dienst, z, dict(e, kuerzel=k), geruest_text(dienst, k, z))
+    except Exception:   # noqa: BLE001 – ohne Satz-Ansicht bleibt die Zeile wie gespeichert lesbar
+        pass
+    return aus
+
+
+def stand_kurz(dienst, k, d):
     """Für den Browser: je Zeile Ergebnis + bestätigt (ohne Versuchs-Liste)."""
-    return {key: {x: e.get(x) for x in ("bestaetigt", "diktat", "beschreibung", "ergebnis", "normal_weg", "zeit", "hinweise")}
-            | {"versuche": len(e.get("versuche") or [])} for key, e in (d.get("zeilen") or {}).items()}
+    return {key: ansicht(dienst, k, key, e) for key, e in (d.get("zeilen") or {}).items()}
 
 
 def _jetzt():
     return dt.datetime.now().replace(microsecond=0).isoformat()
 
 
-def speichern(basis, k, key, body):
-    z = zeile(key)
+def _liste_str(x, n=20, laenge=400):
+    return [str(s)[:laenge] for s in x[:n] if str(s).strip()] if isinstance(x, list) else None
+
+
+def speichern(dienst, k, key, body):
+    basis, z = dienst.basis, zeile(key)
     if not z:
         return None
+    ger = "" if z.get("wort") else geruest_text(dienst, k, z)
     s = lambda x, n=4000: str(body.get(x) or "")[:n]  # noqa: E731
     with _SPERRE:
         d = stand_lesen(basis, k)
@@ -163,10 +243,69 @@ def speichern(basis, k, key, body):
              "abschnitte": _abschnitte({str(a)[:64]: v[:60000] for a, v in list((body.get("antworten") or {}).items())[:8]
                                         if isinstance(v, str)} if isinstance(body.get("antworten"), dict) else {}),
              "fassung": s("fassung", 20), "zeit": _jetzt(), "bestaetigt": False,
-             "versuche": versuche[-MAX_VERSUCHE:]}
+             "versuche": versuche[-MAX_VERSUCHE:], **({"wahl": e["wahl"]} if e.get("wahl") else {})}   # Wahl bleibt
+        if not z.get("wort"):
+            e["kette"] = dict(_kette(e), **{x: v for x, v in (("b", _liste_str(body.get("b"))), ("e", _liste_str(body.get("e"))))
+                                            if v is not None})
+            if e.get("wahl"):
+                _uebernehmen(e, _rechnen(dienst, z, dict(e, kuerzel=k), ger))
         d["zeilen"][key] = e
         _stand_schreiben(basis, k, d)
     return e
+
+
+def _satz_form(t):
+    t = " ".join(re.sub(r"[#⚠<>⟦⟧]", " ", str(t or "")).split())[:400]
+    return (t[:1].upper() + t[1:] + ("" if t.endswith((".", "!", "?")) else ".")) if t else ""
+
+
+def aendern(dienst, k, key, body):
+    """Ein Normalsatz (satz + soll „bleibt“/„weg“) oder EIN Beschreibungs-/Ergebnissatz (teil „B“/„E“, alt, neu) → (Eintrag,
+    Meldung) bzw. None. Bestätigt/offen bleibt, wie es war; der letzte Stand gilt."""
+    z = zeile(key)
+    if not z or z.get("wort"):
+        return None
+    ger = geruest_text(dienst, k, z)
+    with _SPERRE:
+        d = stand_lesen(dienst.basis, k)
+        e = d["zeilen"].get(key)
+        if not e or not (e.get("diktat") or "").strip():
+            return None
+        e = dict(e, kette=_kette(e))
+        meldung = ""
+        if body.get("soll") in ("bleibt", "weg"):
+            satz, soll = str(body.get("satz") or ""), body["soll"]
+            vorher = _rechnen(dienst, z, dict(e, kuerzel=k), ger)[3]
+            if satz not in [n["satz"] for n in vorher]:
+                return None
+            w = {x: [s for s in (e.get("wahl") or {}).get(x) or [] if s != satz] for x in ("bleibt", "weg")}
+            ohne = _rechnen(dienst, z, dict(e, kuerzel=k, wahl=w), ger)[3]
+            if next(n["weg"] for n in ohne if n["satz"] == satz) != (soll == "weg"):     # zurück auf die Kette = keine Wahl
+                w[soll].append(satz)
+            r = _rechnen(dienst, z, dict(e, kuerzel=k, wahl=w), ger)
+            if next(n["weg"] for n in r[3] if n["satz"] == satz) != (soll == "weg"):
+                return e, ("Passt nicht zum Befund – bleibt draußen" if soll == "bleibt" else "Selbst diktiert – bleibt")
+            e["wahl"] = w
+        else:
+            teil, alt, neu = body.get("teil"), str(body.get("alt") or ""), _satz_form(body.get("neu"))
+            ss = [dict(s) for s in e.get("saetze") or []]
+            s = next((s for s in ss if s["teil"] == teil and s["neu"] == alt), None)
+            if not neu or (s is None and alt not in e["kette"].get({"B": "b", "E": "e"}.get(teil), [])):
+                return None
+            if s is None:
+                ss.append({"teil": teil, "alt": alt, "neu": neu})
+            else:
+                s["neu"] = neu
+            e["saetze"] = [s for s in ss if s["neu"] != s["alt"]]
+            e["versuche"] = (list(e.get("versuche") or []) + [{"roh": str(body.get("roh") or "")[:4000], "diktat": neu, "teil": teil,
+                                                               "zeit": _jetzt()}])[-MAX_VERSUCHE:]
+            r = _rechnen(dienst, z, dict(e, kuerzel=k), ger)
+        e["zeit"] = _jetzt()
+        if e.get("bestaetigt"):
+            e["bestaetigt_zeit"] = e["zeit"]
+        d["zeilen"][key] = _uebernehmen(e, r)
+        _stand_schreiben(dienst.basis, k, d)
+    return e, meldung
 
 
 def bestaetigen(basis, k, key):
@@ -228,16 +367,16 @@ def teile(text):
     return aus
 
 
-def auswerten(text, geruest_text, bereiche=()):
+def auswerten(text, geruest_text, bereiche=(), als=()):
     """Ergebnis der Kette gegen das Gerüst (gleiche Untersuchung, ohne Diktat): Beschreibung = Befund-Sätze, die diktiert/
     gekoppelt markiert sind oder im Gerüst nicht vorkommen; weggefallene/geänderte Normalsätze = Gerüst-Sätze, die fehlen;
-    Ergebnis-Abschnitt. Ohne Gerüst (z. B. Nerven-Sono: Vorlage erst aus dem Diktat) nur die markierten Sätze."""
+    Ergebnis-Abschnitt. als = eingeschränkte Normalsätze („Ansonsten …“) – keine Beschreibung. Ohne Gerüst (z. B. Nerven-Sono: Vorlage erst aus dem Diktat) nur die markierten Sätze."""
     t, g = teile(text), teile(geruest_text)
     gs = {s for s, _a, _e in g["befund"]}
     ts = {s for s, _a, _e in t["befund"]}
     br = [(int(a), int(e)) for a, e in bereiche or () if isinstance(a, int) and isinstance(e, int)]
-    neu = [s for s, a, e in t["befund"] if any(a < be and ba < e for ba, be in br) or (gs and s not in gs)]
-    return {"beschreibung": " ".join(neu),
+    neu = [s for s, a, e in t["befund"] if s not in als and (any(a < be and ba < e for ba, be in br) or (gs and s not in gs))]
+    return {"beschreibung": " ".join(neu), "b": neu, "e": t["ergebnis"],
             "ergebnis": "\n".join(t["ergebnis"]),
             "normal_weg": [s for s, _a, _e in g["befund"] if s not in ts],
             "titel": " · ".join(t["titel"])}
@@ -276,6 +415,23 @@ def _live_quelle(dienst):
     return dienst.ks_quelle(live)
 
 
+def geruest_text(dienst, k, z):
+    """Gerüst (Untersuchung der Zeile, ohne Diktat) der live-Fassung, je Untersuchung + Kürzel einmal gerechnet."""
+    import befund_kette as BK  # noqa: PLC0415
+    quelle, _f = _live_quelle(dienst)
+    leist = dict(((liste() or {}).get("leistungen") or {}).get(z.get("l") or "") or {})
+    if not quelle or not leist:
+        return ""
+    gk = (quelle, z.get("l"), k)
+    with _SPERRE:
+        g = _CACHE.setdefault("geruest", {}).get(gk)
+    if g is None:
+        g = (BK.fassung(quelle).nur_befund([], [leist], None, kuerzel=k) or {}).get("text") or ""
+        with _SPERRE:
+            _CACHE["geruest"][gk] = g
+    return g
+
+
 def befund(dienst, k, key, diktat, antworten):
     import befund_kette as BK  # noqa: PLC0415 – lädt den KaiScribe-Code der Fassung im eigenen Prozess, ohne Ausgang
     z = zeile(key)
@@ -289,14 +445,7 @@ def befund(dienst, k, key, diktat, antworten):
     if not leist[0]:
         return {"fehler": "keine Untersuchung"}
     f = BK.fassung(quelle)
-    gk = (quelle, z.get("l"), k)
-    with _SPERRE:
-        g = _CACHE.setdefault("geruest", {}).get(gk)
-    if g is None:
-        g0 = f.nur_befund([], [dict(x) for x in leist], None, kuerzel=k) or {}
-        g = g0.get("text") or ""
-        with _SPERRE:
-            _CACHE["geruest"][gk] = g
+    g = geruest_text(dienst, k, z)
     st = f.nur_befund([{"art": "diktat", "text": diktat}], [dict(x) for x in leist], None, kuerzel=k,
                       antworten=antworten) or {}
     aus = {"fassung": fassung, "text": st.get("text") or "", "hinweise": list(st.get("hinweise") or []),
@@ -309,7 +458,11 @@ def befund(dienst, k, key, diktat, antworten):
         aus["system_beschreibung"] = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
     bereiche = [tuple(x) for k2 in ("diktiert", "gekoppelt") for x in st.get(k2) or []
                 if isinstance(x, (list, tuple)) and len(x) == 2]
-    aus.update(auswerten(aus["text"], g, bereiche))
+    aus["normal"] = (_wr(dienst, lambda WR: WR.normalsaetze(aus["text"], g)) if g else None) or []
+    aus.update(auswerten(aus["text"], g, bereiche, [n["als"] for n in aus["normal"] if n["als"]]))
+    if aus["normal"]:
+        aus["normal_weg"] = [n["satz"] for n in aus["normal"] if n["weg"]]
+    aus["fehlt"] = fehlt(z, diktat)
     return aus
 
 
@@ -329,7 +482,7 @@ def get(h, pfad, q):
             if li is None:
                 return h._json(404, {"fehler": "keine Liste"})
             d.zaehler.zaehlen(k, "wortlaut_liste")
-            return h._json(200, {"liste": li, "stand": stand_kurz(stand_lesen(d.basis, k)), "kuerzel": k,
+            return h._json(200, {"liste": li, "stand": stand_kurz(d, k, stand_lesen(d.basis, k)), "kuerzel": k,
                                  "stt_rest_s": d.zaehler.stt_rest_s(k)})
         return h._json(404, {"fehler": "pfad"})
     return _statisch(h, pfad)
@@ -388,11 +541,17 @@ def post(h, pfad, body):
         d.zaehler.zaehlen(k, "wortlaut_befund")
         return h._json(200, erg)
     if pfad == "/api/wortlaut/speichern":
-        e = speichern(d.basis, k, key, body)
+        e = speichern(d, k, key, body)
         if e is None:
             return h._json(400, {"fehler": "eingabe"})
         d.zaehler.zaehlen(k, "wortlaut_diktat")
-        return h._json(200, {"ok": True, "versuche": len(e["versuche"])})
+        return h._json(200, {"ok": True, "versuche": len(e["versuche"]), "zeile": ansicht(d, k, key, e)})
+    if pfad == "/api/wortlaut/aendern":
+        r = aendern(d, k, key, body)
+        if r is None:
+            return h._json(409, {"fehler": "satz"})
+        d.zaehler.zaehlen(k, "wortlaut_aendern")
+        return h._json(200, {"ok": not r[1], "meldung": r[1], "zeile": ansicht(d, k, key, r[0])})
     if pfad == "/api/wortlaut/bestaetigen":
         ok = bestaetigen(d.basis, k, key)
         if ok:

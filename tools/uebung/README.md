@@ -156,6 +156,12 @@ auch von zuhause mit der Web-App.“
     `kaiscribe-wortlaut-training-einspielen-<tag>`: `training.py regeln` → `georg_wortlaute.json` (bestätigte Antwort je
     Abschnitt: `beschreibung.georg_antwort` gibt sie für dieselbe Untersuchung + dasselbe Diktat OHNE KI zurück, sonst als
     Ordi-Wortlaut im Prompt) + Soll-Fall `WL-…` + Regel-Register `wortlaut-training-georg` → Gates → Release/Tausch.
+    **Ändern per Antippen** (kaiscribe-wortlaut-antippen-n1, Georg 25.12.2026): jede Zeile zeigt „Sag z. B.: <fertiger Satz>“
+    (`tools/wortlaut/beispiele.py`); fehlt Grad/Seite im Diktat → „nochmal antippen“ (keine Regel, nichts gelöscht). Normalsatz
+    antippen = bleibt ↔ fällt weg, Beschreibungs-/Ergebnissatz antippen = nur diesen neu sprechen (`POST /api/wortlaut/aendern`,
+    `kette`/`wahl`/`saetze` in der Ablage). Bestätigt → `regel` in `georg_wortlaute.json`, angewendet von
+    `source_code/wortlaut_regeln.py` (gleiche Untersuchung + Diagnose, jeder Grad/jede Seite; Schalter
+    `nur_befund_regeln.json` → `wortlaut_antippen`, nur rg). Test: `tests/offline/test_wortlaut_antippen.py`.
     Neue Liste aus dem Sheet: `python3 tools/wortlaut/training.py liste`. Tests: `tests/offline/test_wortlaut_modul.py`,
     `web_app/wortlaut_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy]`.
 

@@ -7,6 +7,8 @@ Je bestätigter Zeile (Kürzel + Zeile, letzter Stand):
      Untersuchung → Befundfeld wörtlich, gerechnet mit der Repo-Kette. Kann die Kette den bestätigten Wortlaut nicht
      wiedergeben (Beschreibung/Ergebnis nicht im Befund), wird der Eintrag NICHT aktiv (aus_grund) und kein Soll-Fall
      angelegt – Liste im Bericht.
+     Hat der Arzt Normalsätze umgeschaltet oder einen Satz neu diktiert, steht das als „regel“ im Eintrag (wortlaut_regeln.
+     regel_bauen): gilt für dieselbe Untersuchung + Diagnose, unabhängig von Grad und Seite (kaiscribe-wortlaut-antippen-n1).
   3. Regel-Register `wortlaut-training-georg` (Quelle „Georg … Wortlaut-Training“): Prüfwort je Eintrag-Kennung.
 Danach: Tests/Gates, Commit, nächster Release/Tausch (Auftrag aus dem Nachtlauf).
 """
@@ -50,6 +52,21 @@ def _n(t):
     return " ".join(re.sub(r"^\s*\d+\.\s+", "", z) for z in str(t or "").split("\n")).replace("  ", " ").strip()
 
 
+def _saetze(t):
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9„(])", _n(t)) if x.strip()]
+
+
+def regel(f, leistung, kuerzel, e, ein):
+    """Umgeschaltete Normalsätze/neu diktierte Sätze der Zeile → regel (oder None)."""
+    w, ss = e.get("wahl") or {}, e.get("saetze") or []
+    if not (w.get("bleibt") or w.get("weg") or ss):
+        return None
+    g = (f.nur_befund([], [dict(leistung)], None, kuerzel=kuerzel) or {}).get("text") or ""
+    titel = next((z[3:].strip() for z in g.split("\n") if z.startswith("## ")), "")
+    return f.wortlaut_regeln(lambda WR: WR.regel_bauen(titel, g, e.get("text") or "", ein["diktat"], ein["befund"], ein["struktur"],
+                                                              w.get("bleibt") or [], w.get("weg") or [], ss))
+
+
 def _datum(e):
     z = str(e.get("bestaetigt_zeit") or e.get("zeit") or "")[:10]
     try:
@@ -68,6 +85,7 @@ def uebernehmen(eintraege, leistungen=None):
         leistungen = T.LEISTUNGEN
     g = _lies(GEORG) if os.path.isfile(GEORG) else {"_doc": "", "eintraege": []}
     alt = {e["id"]: e for e in g["eintraege"]}
+    f = BK.fassung(os.path.join(REPO, "source_code"))
     zz = {"neu": 0, "geaendert": 0, "soll": 0, "ohne_soll": 0, "liste": []}
     neue = []
     for r in eintraege:
@@ -86,8 +104,11 @@ def uebernehmen(eintraege, leistungen=None):
                "quelle": f"{NAME.get(k, k)} {d.strftime('%d.%m.%Y')} Wortlaut-Training (Reiter Wortlautliste der Übung, "
                          f"Blatt {e.get('blatt') or z.get('region') or '?'} Nr. {z.get('nr') or '?'})",
                "datum": d.isoformat(), "fassung": e.get("fassung") or ""}
+        rg_ = regel(f, L, k, e, ein)
+        if rg_:
+            ein["regel"] = rg_
         vorher = alt.get(eid)
-        if vorher and all(vorher.get(x) == ein.get(x) for x in ("diktat", "beschreibung", "ergebnis", "abschnitte")):
+        if vorher and all(vorher.get(x) == ein.get(x) for x in ("diktat", "beschreibung", "ergebnis", "abschnitte", "regel")):
             continue
         if vorher:
             ein["frueher"] = (vorher.get("frueher") or []) + [{x: vorher.get(x) for x in ("diktat", "beschreibung", "ergebnis",
@@ -103,7 +124,6 @@ def uebernehmen(eintraege, leistungen=None):
     _schreib(GEORG, g)
 
     # Soll-Fälle mit der Repo-Kette (liest die eben geschriebene georg_wortlaute.json)
-    f = BK.fassung(os.path.join(REPO, "source_code"))
     soll = _lies(SOLL)
     faelle = {x["id"]: x for x in soll["faelle"]}
     for ein in neue:
@@ -114,6 +134,9 @@ def uebernehmen(eintraege, leistungen=None):
         ist = SF.exe_ist(f, fall)
         txt = _n(ist.get("text"))
         fehlt = [x for x in (ein["beschreibung"], ein["ergebnis"]) if x and _n(x) not in txt]
+        if ein.get("regel"):                       # umgeschaltet: satzweise prüfen (ein behaltener Normalsatz steht dazwischen)
+            fehlt = [x for t in (ein["beschreibung"], ein["ergebnis"]) for x in _saetze(t) if x not in txt]
+            fehlt += [x for x in ein["regel"]["bleibt"] if _n(x) not in txt] + ["fällt weg: " + x for x in ein["regel"]["weg"] if _n(x) in txt]
         if fehlt:
             ein["aktiv"] = False
             ein["aus_grund"] = "Kette gibt den bestätigten Wortlaut nicht wieder: " + " | ".join(fehlt)[:300]

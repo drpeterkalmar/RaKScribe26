@@ -3533,12 +3533,12 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/beschreibung.py": [
-     "def schritt(intern, diktiert, normal, antworten=None, roh=None):",
+     "def schritt(intern, diktiert, normal, antworten=None, roh=None, kuerzel=None):",
      "def pruefen(antwort, saetze, ergebnis, diktat, titel):",
      "## KONFLIKT-REGELN"
     ],
     "source_code/nur_befund.py": [
-     "b = bs.schritt(intern_neu, dikt, normal_menge, antworten)",
+     "b = bs.schritt(intern_neu, dikt, normal_menge, antworten, kuerzel=kuerzel)",
      "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_menge)"
     ],
     "source_code/nb_sitzung.py": [
@@ -4356,7 +4356,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/normalgeruest.py": [
-     "def normalsatz_abgleich(text, kuerzel=None, geschuetzt=(), immer=False):",
+     "def normalsatz_abgleich(text, kuerzel=None, geschuetzt=(), immer=False, entschieden=()):",
      "AUSGAENGE = (",
      "def normalsatz_widersprueche(text):"
     ],
@@ -5102,6 +5102,54 @@
     ]
    },
    "nur_rg": "Schalter nur_befund_regeln.json → ganzes_diktat: Übung rg an, Ordi aus bis Georgs Ja, kp nur mit Peters Wort"
+  },
+  {
+   "id": "wortlaut-streiche-ganzer-satz",
+   "titel": "„Streiche <Wort>“ lässt keinen Satzrest ohne Subjekt oder Hauptwort stehen („Ist im Normbereich.“) – dann fällt der ganze Satz.",
+   "quelle": "Georg Riegler 25.12.2026 (Übung, Wortlautliste) – kaiscribe-wortlaut-antippen-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "nur_rg": "Schalter wortlaut_antippen (rg); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _wort_weg_satz(",
+     "def _rest_ohne_sinn("
+    ]
+   }
+  },
+  {
+   "id": "wortlaut-normalsatz-nie-ergebnis",
+   "titel": "Ein wörtlich diktierter Normalsatz der Vorlage („Harmonische Kyphose der Brustwirbelsäule.“) steht nur im Befund, nie im Ergebnis.",
+   "quelle": "Georg Riegler 25.12.2026 (Übung, Wortlautliste) – kaiscribe-wortlaut-antippen-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "nur_rg": "Schalter wortlaut_antippen (rg); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def vorlagen_normalsatz("
+    ]
+   }
+  },
+  {
+   "id": "wortlaut-bleibt-faellt-weg",
+   "titel": "In der Wortlautliste angetippte Normalsätze (bleibt/fällt weg) gelten nach der Bestätigung für dieselbe Untersuchung + Diagnose, unabhängig von Grad und Seite, in Übung und Ordi; neu diktierte Sätze nur bei gleichem Grad, Seite von heute. Ein diktierter Befund, der einem behaltenen Normalsatz widerspricht, gewinnt; der Normalsatz-Abgleich läuft immer danach.",
+   "quelle": "Georg Riegler 25.12.2026 (Übung, Wortlautliste) – kaiscribe-wortlaut-antippen-n1",
+   "datum": "2026-12-25",
+   "status": "ergänzt",
+   "nur_rg": "Schalter wortlaut_antippen (rg); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/wortlaut_regeln.py": [
+     "def anwenden(intern, geruest, dikt",
+     "def satz_uebertragen("
+    ],
+    "source_code/nur_befund.py": [
+     "wr.anwenden(intern_neu, intern, dikt, kuerzel)"
+    ],
+    "tests/offline/test_wortlaut_antippen.py": [
+     "C1 {g} Coxarthrose {seite}",
+     "C4 anderer Befund widerspricht"
+    ]
+   }
   }
  ],
  "verworfen": [

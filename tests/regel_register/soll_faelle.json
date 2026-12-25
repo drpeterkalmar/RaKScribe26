@@ -21385,6 +21385,122 @@
    "soll_ganz": {
     "weg": "neu"
    }
+  },
+  {
+   "id": "WA-STREICHE-SATZREST",
+   "herkunft": "Georg Riegler 25.12.2026 (Übung, Wortlautliste) – kaiscribe-wortlaut-antippen-n1",
+   "regeln": [
+    "wortlaut-streiche-ganzer-satz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hüb",
+     "text": "Hüfte rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Coxarthrose rechts. Streiche den CCD-Winkel."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WA-NORMALSATZ-NICHT-ERGEBNIS",
+   "herkunft": "Georg Riegler 25.12.2026 (Übung, Wortlautliste) – kaiscribe-wortlaut-antippen-n1",
+   "regeln": [
+    "wortlaut-normalsatz-nie-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Flachbogig rechtskonvexe Skoliose. Harmonische Kyphose der Brustwirbelsäule."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogig rechtskonvexe Skoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Harmonische Kyphose der Brustwirbelsäule.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nFlachbogig rechtskonvexe Skoliose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WA-WAHL-JE-DIAGNOSE",
+   "herkunft": "Georg Riegler 25.12.2026 (Übung, Wortlautliste: „fällt weg ändern“) – kaiscribe-wortlaut-antippen-n1; erfundene Wahl: bestätigt mit mäßiggradig rechts, gilt für hochgradig links",
+   "regeln": [
+    "wortlaut-bleibt-faellt-weg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Gonarthrose links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "wortlaut_regeln": [
+    {
+     "id": "wl-rg-probe",
+     "aktiv": true,
+     "kuerzel": "rg",
+     "datum": "2026-12-25",
+     "region": "Knie",
+     "befund": "Gonarthrose",
+     "regel": {
+      "untersuchung": "kniegelenk in 2 ebenen",
+      "kern": [
+       "gonarthros"
+      ],
+      "bleibt": [
+       "Normale Form und Stellung der dargestellten Skelettabschnitte.",
+       "Der Gelenkspalt ist allseits normal weit."
+      ],
+      "weg": [
+       "Normale Breite der Kompakta."
+      ],
+      "saetze": []
+     }
+    }
+   ],
+   "browser": false,
+   "browser_grund": "bestätigte Wahl kommt aus georg_wortlaute.json, nicht aus dem Fall",
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nHochgradige Gonarthrose links (Arthrose Grad 4 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

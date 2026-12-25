@@ -42,6 +42,10 @@ try:                                   # Nervensono (kaiscribe-nervensono-n1)
     import nervensono as ns
 except ImportError:                    # pragma: no cover
     ns = None
+try:                                   # bestätigte Wahl „bleibt/fällt weg“ (kaiscribe-wortlaut-antippen-n1)
+    import wortlaut_regeln as wr
+except ImportError:                    # pragma: no cover
+    wr = None
 try:                                   # Diagnose → Beschreibung (kaiscribe-diagnose-beschreibung-n1)
     import beschreibung as bs
 except ImportError:                    # pragma: no cover
@@ -2329,7 +2333,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     d_merken()
                     for i in reversed(kand):
                         x = D[i]
-                        t2, e2 = _wort_weg(x.text, b.alt), (_wort_weg(x.erg, b.alt) if x.erg else "")
+                        weg_ = _wort_weg_satz if ng.wortlaut_an(kuerzel) else _wort_weg
+                        t2, e2 = weg_(x.text, b.alt), (weg_(x.erg, b.alt) if x.erg else "")
                         if not t2 and not e2:
                             D.pop(i)
                         else:
@@ -2460,13 +2465,18 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     elif g_erg is not None and g_erg.weg == "wartet":
         pass                                   # Live-Anzeige bleibt der regelbasierte Stand, bis das Modell geantwortet hat
     elif antworten is not None and bs is not None and intern_neu.strip():
-        b = bs.schritt(intern_neu, dikt, normal_menge, antworten)
+        b = bs.schritt(intern_neu, dikt, normal_menge, antworten, kuerzel=kuerzel)
         intern_neu = b.intern
         gek = gek + b.neu
         st.beschrieben = list(b.neu)
         st.beschreibungen = list(b.beschreibungen)
         st.prompts = list(b.prompts)
         st.hinweise_beschreibung = list(b.hinweise)
+    entschieden = []
+    if wr is not None and bs is not None and intern_neu.strip() and wr.an(kuerzel):
+        # kaiscribe-wortlaut-antippen-n1 (Georg 25.12.2026 „fällt weg ändern“): bestätigte Wahl je Untersuchung + Diagnose
+        intern_neu, entschieden, n_ = wr.anwenden(intern_neu, intern, dikt, kuerzel)
+        gek = gek + n_
     if m_idx:                                   # Mammo-Abschnitte wieder an ihre Stelle
         rest_t, k, zus = ng._abschnitte(intern_neu), 0, []
         for i, t in enumerate(m_teile):
@@ -2485,7 +2495,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # Struktur/Seite raus bzw. gekürzt; diktierte Sätze bleiben (Widerspruch dort → Prüfzeile)
     intern_neu, ns_h = ng.normalsatz_abgleich(intern_neu, kuerzel,
                                               geschuetzt=[_um(s.text, um) for s in D if s.herkunft != "senf"]
-                                              + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
+                                              + [op[2] for op in ops if op[0] == "ersetzen" and op[2]],
+                                              entschieden=entschieden)
     if _ansage_an(kuerzel):                    # RH11 (Georg 25.12.2026): auffällige Funktionsaufnahmen ↔ Normalsätze
         dik_an = [schreibweisen_nb(_um(s.text, um)) for s in D]
         intern_neu = ng.herz_abgleich(ng.funktionsaufnahmen_abgleich(intern_neu, dik_an), dik_an)
@@ -2935,7 +2946,8 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         elif art == "erg_zeile":                    # Ergebnis-Punkt (Gerüst/Vorbefund) ersetzen bzw. streichen (b == "")
             neu = _erg_zeile_setzen(neu, a, b)
         elif art == "wort_weg":                     # „Streiche <Wortgruppe>“ in Befund + Ergebnis (nie Titel)
-            neu = "\n".join(z if (z.strip().startswith("#") or z.strip().startswith("⚠")) else _wort_weg(z, a, zeile=True)
+            weg_ = _wort_weg_satz if ng.wortlaut_an(kuerzel) else _wort_weg
+            neu = "\n".join(z if (z.strip().startswith("#") or z.strip().startswith("⚠")) else weg_(z, a, zeile=True)
                             for z in neu.split("\n"))
         elif art == "seite":
             neu = seite_setzen(neu, a)
@@ -3107,6 +3119,38 @@ def _wort_weg(text, alt, zeile=False):
         text = text[:a] + " " + text[e:]
     t = _aufraeumen(text)
     return (nr + t if t else "") if zeile else t
+
+
+_REST_VERB = re.compile(r"^(?:ist|sind|war|waren|wird|werden|hat|haben|zeigt|zeigen|stellt|stellen|weist|weisen|liegt|liegen|"
+                        r"erscheint|erscheinen|kommt|kommen|misst|messen|beträgt|betragen|steht|stehen)(?![\wäöüß])", re.I)
+
+
+def _rest_ohne_sinn(rest):
+    """Satzrest nach dem Streichen: beginnt mit dem Zeitwort („Ist im Normbereich.“) oder hat kein Hauptwort („Unauffällige.“)."""
+    w = re.findall(r"[A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]*", rest or "")
+    if not w or _REST_VERB.match(rest):
+        return True
+    if any(x[:1].isupper() for x in w[1:]):
+        return False
+    return bool(grad_wort(w[0]) or ng._VN_AUSSAGE.match(w[0]))
+
+
+def _wort_weg_satz(text, alt, zeile=False):
+    """kaiscribe-wortlaut-antippen-n1 (Übung Hüfte: „Streiche den CCD-Winkel“ ließ „Ist im Normbereich.“ stehen): _wort_weg je
+    Satz; bleibt vom Satz nur ein Rest ohne Sinn (_rest_ohne_sinn), fällt der ganze Satz."""
+    if not finden(text, alt):
+        return text
+    aus = []
+    for a, e in ng._organ_lage(text):
+        nr = _NUMMER_VORN.match(text[a:e]) if zeile else None
+        vorn, rumpf = (nr.group(0), text[a:e][nr.end():]) if nr else ("", text[a:e].strip())
+        if finden(rumpf, alt):
+            rumpf = _wort_weg(rumpf, alt)
+            if _rest_ohne_sinn(rumpf):
+                continue
+        aus.append((vorn + rumpf).strip())
+    neu = " ".join(x for x in aus if x)
+    return neu if neu != text.strip() else _wort_weg(text, alt, zeile=zeile)
 
 
 _KEINE_ADJ = {"die", "der", "den", "dem", "des", "eine", "einer", "einen", "einem", "eines", "keine", "keiner", "keinen",

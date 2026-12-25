@@ -12,6 +12,7 @@ Nachtrag: „Schau bitte dass es morgen bei mir sicher funktioniert.“
  U  Oberflächen-Helfer ≡ web_app/src/nurBefund.ts (Leisten-Text, Titel am Cursor, Markierung, Statuszeile, Tooltip).
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_nur_befund_exe.py"""
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -82,6 +83,12 @@ with F._eingesetzt():
         # kaiscribe-ursula-1812-rh23-rh30-text-n1: Seiten-Regel-Fälle (kaiscribe-seitenregel-n1) rechnen mit ihrer Stufe –
         # EXE-Sitzung und Übung gleich (wie soll_faelle.exe_ist); ohne Angabe = Regeldatei
         S._seitenregel_modus(F, f.get("seitenregel_modus"))
+        os.environ.pop("KAISCRIBE_GEORG_WORTLAUTE", None)
+        if f.get("wortlaut_regeln"):              # kaiscribe-wortlaut-antippen-n1: bestätigte Wahl des Falls, für EXE und Übung
+            _wl = os.path.join(tempfile.mkdtemp(), "georg_wortlaute.json")
+            with open(_wl, "w", encoding="utf-8") as _g:
+                json.dump({"eintraege": f["wortlaut_regeln"]}, _g, ensure_ascii=False)
+            os.environ["KAISCRIBE_GEORG_WORTLAUTE"] = _wl
         SR.TEST_MODUS = f.get("seitenregel_modus")   # dieselbe Stufe auch für die hier geladene EXE-Sitzung
         try:
             s = sitzung(NBS, leist, ibl, vb, kz, senf)
@@ -111,6 +118,7 @@ with F._eingesetzt():
             rot.append((f["id"], repr(e), False))
     S._seitenregel_modus(F, None)
     SR.TEST_MODUS = None
+    os.environ.pop("KAISCRIBE_GEORG_WORTLAUTE", None)
     check(f"P1 Paritäts-Gate EXE ≡ Übung ≡ Soll: {ok_n}/{len(faelle)} NB-Fälle", not rot and len(faelle) >= 20, rot[:3])
 
     # Hand-Änderung: Feld von Hand geändert → ab jetzt Grundlage (wie App.tsx nbRechnen / Dienst basis)

@@ -111,6 +111,19 @@ def exe_ist(f, fall):
     """Befundfeld der EXE-Kette für einen Soll-Fall → {text, hinweise}. f = befund_kette.Fassung (source_code)."""
     if fall.get("art") == "senffenster":
         return senffenster_ist(f, fall)
+    if fall.get("wortlaut_regeln"):                 # kaiscribe-wortlaut-antippen-n1: Fall bringt seine bestätigte Wahl selbst mit
+        alt = os.environ.get("KAISCRIBE_GEORG_WORTLAUTE")
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "georg_wortlaute.json")
+            with open(p, "w", encoding="utf-8") as g:
+                json.dump({"eintraege": fall["wortlaut_regeln"]}, g, ensure_ascii=False)
+            os.environ["KAISCRIBE_GEORG_WORTLAUTE"] = p
+            try:
+                return exe_ist(f, dict(fall, wortlaut_regeln=None))
+            finally:
+                os.environ.pop("KAISCRIBE_GEORG_WORTLAUTE")
+                if alt is not None:
+                    os.environ["KAISCRIBE_GEORG_WORTLAUTE"] = alt
     import paritaet as P  # noqa: PLC0415
     leist = [dict(x) for x in fall.get("leistungen") or []]
     ibl = [dict(x) for x in fall.get("ibl") or []] or None
@@ -356,11 +369,17 @@ def normalsatz_gate(erg, quelle=None):
         import normalgeruest as ng  # noqa: PLC0415
         if not hasattr(ng, "normalsatz_widersprueche"):
             return None
+        try:
+            import wortlaut_regeln as wr  # noqa: PLC0415
+        except ImportError:                       # ältere Fassung
+            wr = None
         out = []
         for e in erg:
             hw = " ".join(str(h) for h in ((e.get("ist") or {}).get("hinweise") or []))
             for x, d in ng.normalsatz_widersprueche((e.get("ist") or {}).get("text") or ""):
                 # Rest-Widerspruch, den der Abgleich als Prüfzeile meldet (a27f84b, Georg entscheidet das Paar), zählt nicht
+                if wr is not None and wr.vom_arzt_behalten(x, d):    # bestätigte Wahl „bleibt“ (kaiscribe-wortlaut-antippen-n1)
+                    continue
                 if "Normalsatz „" in hw and d.strip()[:40] in hw and x.strip()[:30] in hw:
                     continue
                 out.append((e["id"], x, d))
