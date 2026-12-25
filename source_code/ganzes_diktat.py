@@ -542,6 +542,8 @@ _BESCHRIEBEN = (   # Diagnose im Ergebnis → davon muss im Befund etwas stehen 
     (r"kardiomeg", r"herz|kardiomeg"), (r"osteochondros|dis[kc]opath|chondrose", r"interverteb|bandscheib|zwischenwirbel|chondros|dis[kc]o|abschlussplat|höhenminder"),
     (r"(?:cox|gon|om|rhiz|femoropatellar|radiokarpal|gelenks?)-?arthros", r"spalt|osteophyt|arthro|randzu|skleros|degenerat"),
     (r"fraktur", r"fraktur|frakt|bruch|dislo|konturunterbr|infrakt"), (r"fibroostos", r"fibroost|enthes|ausziehung|ossifik|sporn|verkalk"),
+    (r"(?:\bAC-|akromioklav|acromioclav)[^,;]*arthros", r"(?:\bAC-|akromioklav|acromioclav|schultereck)[^.]*(?:spalt|osteophyt|arthro|skleros|degenerat|randzu)|(?:spalt|osteophyt|arthro|skleros|degenerat|randzu)[^.]*(?:\bAC-|akromioklav|acromioclav|schultereck)"),
+    (r"(?:\bSI-|\bISG|\bSIG|sakroilia|iliosakr)[^,;]*arthros", r"\bSI-|\bISG|\bSIG|sakroilia|sacroilia|iliosakr|kreuzdarmbein"),
     (r"listhes", r"listhes|versatz|verschieb|verlager|gleit"), (r"skolio", r"skolio|konvex|krümm|achs"),
 )
 
@@ -678,7 +680,7 @@ def pruefen(intern, lage, gehoert=()):
         b_neu = " ".join(s for s in t["befund"] if _n(s) not in lage.normal).lower()
         for s in t["ergebnis"]:                                                                 # d) Beschreibung da
             for muster, da in _BESCHRIEBEN:
-                if _n(s) not in fest and re.search(muster, s, re.I) and not _NEG.search(s.split(",")[0]) and not re.search(da, b_neu):
+                if _n(s) not in fest and re.search(muster, s, re.I) and not _NEG.search(s.split(",")[0]) and not re.search(da, b_neu, re.I):
                     _anhaengen(f, "beschreibung", f"„{t['titel']}“: im Befund fehlt die Beschreibung zu „{s}“")
                     break
         gesehen = {}
@@ -695,7 +697,7 @@ def pruefen(intern, lage, gehoert=()):
                                f"„{next(x['titel'] for x in teile if re.search(ziel, x['titel'].lower()))}“: „{s}“")
                     break
     for d, w in diagnosen(" . ".join(diktat)):                                                  # d) keine geht verloren
-        if anw and _dx_da(d, anw):
+        if anw and (_dx_da(d, anw) or _gestrichen(d, anw)):
             continue
         ersatz = [b for a, b in gehoert if w.lower() in a.lower() or a.lower() in w.lower()]
         if not _dx_da(d, alle_erg) and not any(_dx_da(_stamm(x), alle_erg) for x in ersatz):
@@ -722,6 +724,15 @@ def pruefen(intern, lage, gehoert=()):
     if br.einheiten_gemischt(" ".join(s for t in teile for s in t["befund"] + t["ergebnis"])):  # g) eine Einheit
         _anhaengen(f, "einheit", "mm und cm gemischt")
     return f
+
+
+def _gestrichen(d, anw):
+    """„Streiche Erguss“ meint auch den „Gelenkserguss“ (ein Stichwort genügt)."""
+    for m in re.finditer(r"\b(?:streich\w*|lösch\w*|entfern\w*)\s+([^.]*)", anw, re.I):
+        for w in _stamm_text(m.group(1)).split():
+            if len(w) >= 5 and w[:7] not in _ALLERWELT and any(x.endswith(w) or w.endswith(x) for x in d.split() if len(x) >= 5):
+                return True
+    return False
 
 
 def _kommazahl(x):
@@ -809,6 +820,9 @@ def schritt(lage, antworten, nachlauf, alt_intern):
         teile, unb = zusammenbauen(lage, a)
         neue = [y for x in a["abschnitte"].values() for teil in x.values() for y in teil if isinstance(y, str)]
         intern = nachlauf(text_aus(teile), [_punkt(y) for y in neue])
+        if br.einheiten_gemischt(lage.quelle()):               # RH14 (Georg 20.12.2026): mm und cm erwähnt → immer mm
+            intern = br.einheiten_angleichen(intern + "\n1 mm")[0][:-5]
+            a["pruefen"] = [x for x in a["pruefen"] if not re.search(r"einheit\w*\s+gemischt|mm und cm", x, re.I)]
         f = pruefen(intern, lage, a["gehoert"])
         if unb:
             f.append(("form", f"unbekannte Satznummern {unb}"))
