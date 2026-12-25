@@ -58,6 +58,7 @@
   "fraktur-normalsatz-bleibt",
   "freigabe-erst-nach-soll",
   "fuss-stellung-kopplung",
+  "ganzes-diktat-struktur",
   "georg-abstufung-etage",
   "georg-anmerkung",
   "georg-aufnahme-rueckfrage",
@@ -2246,6 +2247,50 @@
   },
   "A2512-ND-ANDERE-SEITE": {
    "fp": "982ca82e8db78b1b",
+   "vermerk": ""
+  },
+  "GANZ-RH11": {
+   "fp": "8d1e82e76b525552",
+   "vermerk": ""
+  },
+  "GANZ-RH23": {
+   "fp": "b606ee70df4f65b1",
+   "vermerk": ""
+  },
+  "GANZ-RH3": {
+   "fp": "32ab9252e6221b25",
+   "vermerk": ""
+  },
+  "GANZ-RH12-PNEUMOTHORAX": {
+   "fp": "2ea88cf95cff53e9",
+   "vermerk": ""
+  },
+  "GANZ-RH14-VERGLEICH": {
+   "fp": "ea59375b408bde3c",
+   "vermerk": ""
+  },
+  "GANZ-RH22-WURST": {
+   "fp": "8a8d8df1e182b530",
+   "vermerk": ""
+  },
+  "GANZ-RH25-EIN-PUNKT": {
+   "fp": "4fca95767de98735",
+   "vermerk": ""
+  },
+  "GANZ-ERGAENZEN-NACH-FERTIG": {
+   "fp": "bfa661e7a3c24dbb",
+   "vermerk": ""
+  },
+  "GANZ-LETZTE-GILT": {
+   "fp": "7621886673960aed",
+   "vermerk": ""
+  },
+  "GANZ-VORSCHLAG-AENDERN": {
+   "fp": "3c314c7e5895c061",
+   "vermerk": ""
+  },
+  "GANZ-HANDKORREKTUR": {
+   "fp": "647883cd88d6dea8",
    "vermerk": ""
   }
  },
