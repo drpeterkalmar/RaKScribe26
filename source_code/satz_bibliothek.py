@@ -703,6 +703,8 @@ def klassifikation(satz, titel, andere=()):
     if e.get("erg_form"):
         am_ort = " " + seite if seite and "{ort} " in e["erg_form"] else ""      # „… des M. soleus links nach …“
         erg = [" ".join(e["erg_form"].format(t=typ + zusatz, ort=ort + am_ort, diag=kopf).split())]
+        if e.get("erg_deutsch") and re.search(e["erg_deutsch"][0], s, re.I):      # deutsch diktiert bleibt deutsch
+            erg[0] = erg[0].replace(e["erg_deutsch"][1], e["erg_deutsch"][2])
         seite_e = "" if am_ort else seite
     else:
         seite_e = seite

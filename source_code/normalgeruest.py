@@ -2099,6 +2099,14 @@ _DIAGNOSE_MIT_REGION = re.compile(
     r"transplantat|resektion|instabilität)$", re.I)
 
 
+def _hausform_an():
+    try:
+        import nur_befund as _nb   # noqa: PLC0415 (nur_befund importiert dieses Modul)
+        return bool(_nb._schalter_kuerzel(_nb.regeln().get("hausform") or {}, None))
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
+        return False
+
+
 def _nur_region(satz):
     """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
     worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
@@ -2113,7 +2121,8 @@ def _nur_region(satz):
         return False
     # kaiscribe-gelerntes-einbauen-n2: „Pneumothorax.“ / „Jersey-Finger.“ – das Regionswort steckt nur im Namen der
     # Diagnose; vorher verschwand der Satz ganz und im Ergebnis stand „Unauffälliger Befund.“
-    if any(_DIAGNOSE_MIT_REGION.search(w) for w in worte):
+    # Nur Kürzel mit Schalter „hausform“ (rg) – kp unverändert, das entscheidet Peter.
+    if any(_DIAGNOSE_MIT_REGION.search(w) for w in worte) and _hausform_an():
         return False
     return bool(worte) and all(w in cv._FUELL or w in _NUR_REGION_FUELL or cv.regionen(w) for w in worte)
 

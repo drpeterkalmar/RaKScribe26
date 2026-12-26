@@ -172,7 +172,7 @@ def erg(t):
 
 SATZ = "Mäßige medial betonte Femoropatellararthrose rechts"   # Ergebnis: + „(Arthrose Grad 3 nach Kellgren & Lawrence).“
 # diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): im Befund die Beschreibung
-KL3 = "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+KL3 = "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung."
 
 # ───────────────────────────── 1. Öffnen ─────────────────────────────
 app = neue_app()

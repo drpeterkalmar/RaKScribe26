@@ -6079,7 +6079,12 @@
     "mineralgehalt und knochenstruktur",
     "bezüglich mineralgehalt und knochenstruktur"
    ],
-   "titel_nicht": "sono|ultraschall|duplex"
+   "titel_nicht": "sono|ultraschall|duplex",
+   "erg_deutsch": [
+    "ossifizierendes",
+    "Non-ossifying Fibroma",
+    "Nicht ossifizierendes Fibrom"
+   ]
   },
   {
    "id": "nof-ritschl",
@@ -6104,7 +6109,12 @@
     "mineralgehalt und knochenstruktur",
     "bezüglich mineralgehalt und knochenstruktur"
    ],
-   "titel_nicht": "sono|ultraschall|duplex"
+   "titel_nicht": "sono|ultraschall|duplex",
+   "erg_deutsch": [
+    "ossifizierendes",
+    "Non-ossifying Fibroma",
+    "Nicht ossifizierendes Fibrom"
+   ]
   },
   {
    "id": "brodie",
