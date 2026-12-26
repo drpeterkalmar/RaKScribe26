@@ -3073,6 +3073,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]
+    if ng.diagnose_bleibt_an() and g_erg is None:     # kaiscribe-gelerntes-einbauen-n3: Diktiertes geht nie still verloren
+        fehlt = diktat_fehlt([s.text for s in D if s.herkunft == "diktat"], um, st.text)
+        st.hinweise += [h for h in fehlt if h not in st.hinweise]
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None
     st.diktiert = _bereiche(st.text, [_um(s.text, um) for s in D if s.herkunft not in _VORSCHLAG]
@@ -3308,6 +3311,31 @@ def _um(text, um):
             neu = um[key]
             return neu if k.endswith((".", "!", "?")) else neu.rstrip(".")
     return text
+
+
+_FEHLT_HINWEIS = "Diktiert, steht aber nicht im Befund: „{}“"
+_NORMAL_ERG = re.compile(r"^(?:\d+\.\s*)?(?:Unauffällig|Regelrecht|Altersentsprechend|Kein(?:e|en)? (?:pathologisch|auffällig))", re.M)
+_FEHLT_FUELL = frozenset("rechts links beidseits rechte rechten linke linken beide beider unauffällig unauffällige "
+                         "unauffälliger befund ergebnis kein keine keinen nachweis hinweis regelrecht regelrechte normal "
+                         "normale normaler sonst keinerlei auffälligkeiten pathologische".split())
+
+
+def diktat_fehlt(saetze, um, text):
+    """kaiscribe-gelerntes-einbauen-n3 (Sicherung): Steht ein Normal-Ergebnis im Befund und ist von einem diktierten Satz
+    KEIN Inhaltswort irgendwo im Text, → [Prüf-Hinweis]. Reine Ansagen und Normal-Diktat zählen nicht."""
+    teile = re.split(r"^## Ergebnis\s*:?\s*$", text or "", flags=re.M)
+    if len(teile) < 2 or not any(_NORMAL_ERG.search(t.strip().split("\n## ")[0]) for t in teile[1:]):
+        return []
+    voll, aus = _falten(text), []
+    for s in saetze:
+        t = _um(s, um) or ""
+        w = [x for x in re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", s) if x.lower() not in _FEHLT_FUELL]
+        if not w or ng._nur_region(s) or ng._nur_normal(s) or _VERNEINT_DIKT.search(s):
+            continue
+        if any(_falten(x)[:max(4, len(x) - 3)] in voll for x in w + re.findall(r"[A-Za-zÄÖÜäöüß]{5,}", t)):
+            continue
+        aus.append(_FEHLT_HINWEIS.format(s.strip().rstrip(".")))
+    return aus
 
 
 def _norm_satz(s):

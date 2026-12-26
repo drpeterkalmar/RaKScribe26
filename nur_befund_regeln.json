@@ -1898,6 +1898,12 @@
    "rg"
   ]
  },
+ "diagnose_bleibt": {
+  "_doc": "kaiscribe-gelerntes-einbauen-n3 (Georg Riegler 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“): Abschnittswahl ist ein diktiertes Wort nur, wenn es ganz aus Körper-/Untersuchungsteilen besteht (normalgeruest._REGION_TEIL). Jedes andere Wort mit Region darin („Magengeschwür“, „Rippenprellung“) ist ein Befund und bleibt stehen. Dazu Sicherung: steht etwas Diktiertes weder im Befund noch im Ergebnis und das Ergebnis ist normal → Prüf-Hinweis. kuerzel = Ärzte mit dieser Regel (rg; kp erst mit Peters Wort, Karte 955). Rückweg: Liste leeren.",
+  "kuerzel": [
+   "rg"
+  ]
+ },
  "hausform": {
   "_doc": "kaiscribe-gelerntes-einbauen-n2 (Georg Riegler 26.12.2026 „ja passt“): Hausform als letzter Schritt des Nur-Befund-Wegs; Vorlagen, K&L-Tabelle und Prompt bleiben für alle anderen gleich. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort). nicht_wenn = vom Arzt selbst diktiert → bleibt. Rückweg: kuerzel leeren oder je Regel \"aktiv\": false.",
   "kuerzel": [

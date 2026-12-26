@@ -254,6 +254,7 @@
   "lb2-videoschluckakt",
   "lb2-weichteil-lipom",
   "lb2-wie-diktiert",
+  "lb3-diagnose-bleibt",
   "leitsatz-arzt-diktiert-nur-saetze",
   "lektor-schalter-aus",
   "lernen-w47-hws-titel",
@@ -3535,6 +3536,118 @@
   },
   "TX-HOERFEHLER-NICHT-GELERNT": {
    "fp": "7286204601531c12",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-1": {
+   "fp": "a56940384228f74c",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-2": {
+   "fp": "8e62c3bcb8128058",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-3": {
+   "fp": "70651af85e50ed34",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-4": {
+   "fp": "17ac14396b0417cd",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-5": {
+   "fp": "17e40a9d2b53b4dd",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-6": {
+   "fp": "0ded3beff84ddcf6",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-7": {
+   "fp": "766172605c1dbd1a",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-8": {
+   "fp": "504f9da9409d5d33",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-9": {
+   "fp": "1b6b79758a7c9d9d",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-10": {
+   "fp": "bb15145e7248856d",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-11": {
+   "fp": "6c4be2b953c955fd",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-12": {
+   "fp": "a6584b0a3a2e1f10",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-13": {
+   "fp": "e057f7b11bb0f674",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-14": {
+   "fp": "72c834b7fa35a6b7",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-15": {
+   "fp": "d3c25b4d369a858b",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-16": {
+   "fp": "b07e968cccdb95dd",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-17": {
+   "fp": "86f97cb7a54b9beb",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-18": {
+   "fp": "4d8bcade530fff93",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-19": {
+   "fp": "f85f392a9a1b3843",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-20": {
+   "fp": "2eb83aa70cbdddce",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-21": {
+   "fp": "d8bd9c2667202414",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-22": {
+   "fp": "a4fa58563446bf9d",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-GEGEN-1": {
+   "fp": "7680a9b9cafb3e08",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-GEGEN-2": {
+   "fp": "2bb1236b27a78bf3",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-GEGEN-3": {
+   "fp": "244c5ce7ec99aa38",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-GEGEN-4": {
+   "fp": "567863cc8f8c7a2a",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-GEGEN-5": {
+   "fp": "03cd31fba7233fab",
+   "vermerk": ""
+  },
+  "LB3-DIAGNOSE-BLEIBT-GEGEN-6": {
+   "fp": "d51243d06b0fed39",
    "vermerk": ""
   }
  },

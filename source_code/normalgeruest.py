@@ -23,6 +23,7 @@ Version) und Tests:
 Tests: tests/offline/test_geruest_unauffaellig.py (Fixtures aus dem Brief), Regel-Register „georg-geruest-unauffaellig“.
 """
 import dataclasses
+import difflib
 import re
 from dataclasses import dataclass, field
 from typing import List
@@ -2082,27 +2083,54 @@ def _vor_weichteil_einfuegen(zeile, satz):
     return zeile.rstrip() + " " + satz
 
 
-_DIAGNOSE_MIT_REGION = re.compile(
-    # Diagnose + Region: „Pneumothorax“, „Doppelniere“, „Jersey-Finger“, „Fettleber“
-    r"(?:pneumo|h[äa]m(?:at)?o|hydro|chylo|pyo|sero|fass)[a-z-]*thorax$"
-    r"|^(?:mallet|jersey|hammer|krallen|schnapp|knopfloch|schwanenhals|trigger|baseball|kletter|trommelschlegel|baker|tennis|"
-    r"golfer|werfer|läufer|springer|spreiz|platt|senk|knick|knick-?senk|hohl|klump|spitz|hacken|sichel|charcot|ski|trichter|"
-    r"kiel|hühner)-?(?:finger|daumen|ellenbogen|ellbogen|schulter|knie|fu(?:ß|ss)|füße|zehen?|brust)$"
-    r"|^(?:markschwamm|doppel|hufeisen|schrumpf|zysten|becken|wander|senk|stauungs|harnstauungs|sack|kuchen|einzel|fett|muskat|"
-    r"waben|raucher|stau|porzellan|neben|hals|fisch|keil|block|schmetterlings|rund)-?(?:nieren?|leber|lungen?|gallenblase|milz|"
-    r"rippen?|wirbel|rücken)$"
-    # Region + Diagnose: „Lungenrundherd“, „Kniegelenkserguss“, „Handganglion“
-    r"|(?:metastasen?|tumore?n?|herde?|(?<!lymph)knoten|karzinome?|krebs|abszess|embolie|ödem|stauung|ergu(?:ss|ß)|ergüsse|h[äa]matome?|"
-    r"infarkt|rupturen?|riss|bruch|brüche|hernien?|hernie|ganglion|ganglien|schwellung|deformität|fehlstellung|hochstand|"
-    r"tiefstand|schiefstand|steife|ulkus|ulcus|enge|verschluss|hydrops|sludge|plaques?|sporn|aneurysma|verkalkung(?:en)?|"
-    r"prothesen?|tep|drainage|isation|ileus|ekzem|hämangiome?|valgus|varus|rigidus|adenome?|lipome?|verdickung|insuffizienz|"
-    r"transplantat|resektion|instabilität)$", re.I)
+# kaiscribe-gelerntes-einbauen-n3: umgekehrt geprüft. Abschnittswahl ist ein Wort nur, wenn es GANZ aus Körper- und
+# Untersuchungsteilen besteht („Kniegelenk“, „Beckenübersicht“, „Patella-Defilee-Aufnahmen“). Bleibt ein Rest
+# („Magengeschwür“, „Rippenprellung“, „Handgelenksdistorsion“), ist es ein Befund – keine Endungsliste mehr, die ein
+# neues Diagnose-Wort vergessen kann. Neue Vorlage mit neuem Titelwort: tests/offline/test_diagnose_bleibt.py wird rot.
+_REGION_TEIL = (
+    r"hws|bws|lws|ws|hw|osg|usg|isg|nnh|opg|dvt|cct|mdp|mrcp|dexa|hals|brust|lenden|wirbel|säule|körper|cervi[ck]al|zervi[ck]al|"
+    r"[ck]ervi[ck]o|zerviko|thora[ck]o|thora[ck]al|lumbo|lumbal|sa[ck]ral|sa[ck]rum|kreuz|steiß|steiss|bein|becken|ilio|ilia[ck]al?|"
+    r"sa[ck]roiliakal|sa[ck]roilia[ck]al?|hüft|hueft|coxa|femur|femoral|femoro|tibio|kopf|köpfchen|schenkel|ober|unter|vorder|"
+    r"mittel|rück|vor|knie|patellar?|patello|patellae|kehle|scheibe|tibia|fibula|ganz|sprung|gelenk|gelenkes|malleolus|malleolen|malleolar|"
+    r"fuß|fuss|füß|füss|zehe|groß|klein|calcaneus|kalkaneus|calcaneo|ferse|achilles|sehne|hallux|metatars(?:ale|alia|al|us|o)?|"
+    r"wurzel|schulter|a[ck]romio|clavi[ck]ular?|klavi[ck]ular?|clavi[ck]ulo|schlüssel|s[ck]apula|supraspinatus|rotatoren|"
+    r"manschette|bizeps|kanal|oberarm|arm|humerus|el(?:l|le)n?bogen|olecranon|radius|ulna|radio|ulnar|hand|hände|rücken|finger|"
+    r"daumen|sattel|karpal|[ck]arpal|tunnel|s[ck]aphoid|navi[ck]ulare?|kahn|thorax|lungen?|pulmo|rippe|sternum|sterno|"
+    r"stern(?:oklavikular|oclavicular)|hemi|abdomen|abdominal|bauch|decke|leber|gallen?|blase|wege|pankreas|bauchspeichel|drüse|"
+    r"milz|niere|harn|retroperitoneum|retroperitoneal|raum|organ|mamma|mammae|mammo|schädel|schaedel|basis|gesicht|orbita|"
+    r"nase|neben|höhle|joch|bogen|sella|felsen|schläfen|gehirn|hirn|kiefer|zahn|zähne|schild|weich|teil|gewebe|gefäß|gefäss|gefaess|"
+    r"arterien?|venen?|carotis|karotis|carotiden|karotiden|vertebral(?:is|en)?|extremität|poplitea|nerv|nervus|nervi|plexus|"
+    r"medianus|ulnaris|radialis|ischiadi[ck]us|peroneus|tibialis|femoralis|pudendus|muskel|muskulatur|gastro[ck]nemius|"
+    r"gastro[ck]nemii|lymph|knoten|station|region|knochen|dichte|ösophagus|oesophagus|speiseröhre|schluck|akt|brei|magen|"
+    r"duodenum|darm|dünn|dick|kolon|colon|waden?|kubital|cubital|"
+    # Untersuchung/Technik
+    r"aufnahme|übersicht|serie|untersuchung|kontrolle|röntgen|roentgen|fern|sono|sonographie|sonografie|sonograph?isch|"
+    r"ultraschall|duplex|farb|doppler|phlebographie|phlebografie|phlebo|press|urogramm|pyelogramm|pyelographie|tomogramm|"
+    r"orthopan(?:to)?|panorama|volumen|tomographie|tomografie|mammographie|mammografie|densitometrie|messung|passage|"
+    r"kontrast|doppel|irrigo(?:s[ck]opie|graphie|grafie)|defilee|axial|tangential|kontur|funktion|schräg|spezial|belastung|"
+    r"steh|stand|ebene|seitlich|varizen(?=-?(?:sono|duplex|ultraschall))")
+_REGION_WORT = re.compile(rf"(?:(?:{_REGION_TEIL})(?:es|en|er|s|n|e)?[-/]?)+", re.I)
+_REGION_WORTE_VOLL = (                       # Hörfehler/Tippfehler der Ansage („Kniegelnk rechts.“) bleiben Abschnittswahl
+    "kniegelenk", "kniegelenke", "hüftgelenk", "hüftgelenke", "handgelenk", "handgelenke", "schultergelenk",
+    "schultergelenke", "sprunggelenk", "sprunggelenke", "ellbogengelenk", "ellenbogengelenk", "beckenübersicht",
+    "halswirbelsäule", "brustwirbelsäule", "lendenwirbelsäule", "ganzbeinaufnahme", "ganzbeinaufnahmen",
+    "kiefergelenk", "schilddrüse", "unterschenkel", "oberschenkel", "mittelfuß", "iliosakralgelenke", "halsgefäße",
+    "halsweichteile", "beinvenen", "nasennebenhöhlen", "akromioklavikulargelenk")
 
 
-def _hausform_an():
+def _region_wort(w):
+    """Wort besteht nur aus Körper-/Untersuchungsteilen (oder ist eines davon mit einem Schreibfehler)."""
+    if _REGION_WORT.fullmatch(w):
+        return True
+    return len(w) >= 9 and any(abs(len(w) - len(x)) <= 1 and w[:3] == x[:3]
+                               and difflib.SequenceMatcher(None, w, x).ratio() >= 0.9 for x in _REGION_WORTE_VOLL)
+
+
+def diagnose_bleibt_an():
+    """Schalter nur_befund_regeln.json diagnose_bleibt (rg; kp nur mit Peters Wort)."""
     try:
         import nur_befund as _nb   # noqa: PLC0415 (nur_befund importiert dieses Modul)
-        return bool(_nb._schalter_kuerzel(_nb.regeln().get("hausform") or {}, None))
+        return bool(_nb._schalter_kuerzel(_nb.regeln().get("diagnose_bleibt") or {}, None))
     except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
         return False
 
@@ -2119,10 +2147,10 @@ def _nur_region(satz):
     if any(re.search(r"\w{3}(?:osen?|itis|omen?|omatose|megalie|zysten?|ektomie|plasie|trophie|pathie|ektasie|stenose|"
                      r"ruptur|fraktur|luxation)$", w) for w in worte):
         return False
-    # kaiscribe-gelerntes-einbauen-n2: „Pneumothorax.“ / „Jersey-Finger.“ – das Regionswort steckt nur im Namen der
-    # Diagnose; vorher verschwand der Satz ganz und im Ergebnis stand „Unauffälliger Befund.“
-    # Nur Kürzel mit Schalter „hausform“ (rg) – kp unverändert, das entscheidet Peter.
-    if any(_DIAGNOSE_MIT_REGION.search(w) for w in worte) and _hausform_an():
+    # kaiscribe-gelerntes-einbauen-n2/n3: „Pneumothorax.“ / „Jersey-Finger.“ / „Magengeschwür.“ – das Regionswort steckt
+    # nur im Namen der Diagnose; vorher verschwand der Satz ganz und im Ergebnis stand „Unauffälliger Befund.“
+    if any(w not in cv._FUELL and w not in _NUR_REGION_FUELL and not _region_wort(w) for w in worte) \
+            and diagnose_bleibt_an():
         return False
     return bool(worte) and all(w in cv._FUELL or w in _NUR_REGION_FUELL or cv.regionen(w) for w in worte)
 
@@ -2554,6 +2582,9 @@ def _nb_tabelle_ersetzen(t, bef, rumpf, ansonsten=False, nur_weg=False):
     for rd, rn in _NB_WID_TABELLE:
         m = rd.search(rumpf)
         if not m or _RELEVANT_NEG.search(rumpf[:m.start()]):
+            continue
+        if m.group(0).lower() == "divertik" and re.search(r"(?:magen|blasen)-?$", rumpf[:m.start()], re.I) \
+                and diagnose_bleibt_an():       # kaiscribe-gelerntes-einbauen-n3: „Magendivertikel“ ist nicht der Oesophagus
             continue
         fertig = False
         for zi in bef:
