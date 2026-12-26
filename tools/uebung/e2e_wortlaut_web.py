@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Browser-Probe Reiter „Wortlautliste“ (kaiscribe-wortlaut-training-n1) – lokal, ohne Geld, ohne Patientendaten.
 
-Übungsdienst im Prozess (Test-Basis, Konto rg) + eigener Web-Bau des Reiters, Chromium mit Kunst-Mikrofon (Ton, dann
+Übungsdienst im Prozess (Test-Basis, Konto kp – rg hat seit 26.12.2026 „Alle Befunde“, Probe dort: e2e_alle_befunde_web.py) + eigener Web-Bau des Reiters, Chromium mit Kunst-Mikrofon (Ton, dann
 Stille → die Pause beendet die Aufnahme). Spracherkennung (chirp_3) und Claude werden abgefangen (feste Antworten), die
 Befund-Kette ist echt (nur_befund der Repo-Fassung). Geprüft: Anmelden, Blatt wählen, Zeile antippen → Aufnahme läuft
 sofort → Pause stoppt → Beschreibung + Ergebnis in der Zeile (Zeit Stopp → Anzeige ≤ 2 s), nächste Zeile antippen → vorige
@@ -77,13 +77,13 @@ def main():
         with open(os.path.join(basis, "daten", "20991212", "anonym.json"), "w", encoding="utf-8") as f:
             json.dump({"tag": "20991212", "faelle": []}, f)
         with open(os.path.join(basis, "konten.json"), "w", encoding="utf-8") as f:
-            json.dump({"rg": K.kennwort_hash("probe-rg")}, f)
+            json.dump({"kp": K.kennwort_hash("probe-kp")}, f)
         WM.WEB = bau
         d = D.Dienst(basis, uhr=lambda: dt.datetime(2026, 12, 21, 20, 0))
         d.ks_prog = os.path.join(REPO, "source_code")
         srv = D.server(d, "127.0.0.1", 0)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
-        WM.befund(d, "rg", "abdomen|leber|steatosis hepatis", DIKTAT, {})     # Kette einmal laden (im Dienst ist sie warm)
+        WM.befund(d, "kp", "abdomen|leber|steatosis hepatis", DIKTAT, {})     # Kette einmal laden (im Dienst ist sie warm)
         url = f"http://127.0.0.1:{srv.server_address[1]}"
         sk = schluessel()
         stt_rufe, ki_rufe = [], []
@@ -120,8 +120,8 @@ def main():
             konsole = []
             pg.on("console", lambda m: konsole.append(m.text) if m.type == "error" else None)
             pg.goto(url + "/wortlaut/")
-            pg.click(".wl-kuerzel button:text-is('rg')")
-            pg.fill("input[type=password]", "probe-rg")
+            pg.click(".wl-kuerzel button:text-is('kp')")
+            pg.fill("input[type=password]", "probe-kp")
             pg.click(".wl-gross")
             pg.wait_for_selector("[data-testid=tabelle] .wl-z", timeout=20000)
             fp0 = pg.inner_text("[data-testid=fortschritt]")
@@ -165,7 +165,7 @@ def main():
                 pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2_ergebnis.png"))
             # ── Ändern: Normalsatz umschalten (keine Aufnahme, nicht bestätigt) ──
             def ablage():
-                return json.load(open(os.path.join(basis, "wortlaut", "rg.json"), encoding="utf-8"))["zeilen"]["abdomen|leber|steatosis hepatis"]
+                return json.load(open(os.path.join(basis, "wortlaut", "kp.json"), encoding="utf-8"))["zeilen"]["abdomen|leber|steatosis hepatis"]
 
             def warte(bed, was):
                 for _ in range(200):
@@ -279,7 +279,7 @@ def main():
             warte(lambda: milz_t not in ablage()["normal_weg"] and ablage()["bestaetigt"], "Grüne Zeile: Änderung nicht gespeichert/nicht mehr bestätigt")
             sperre = pg.evaluate("() => (window.__uebungSperre || []).length")
             fp1 = pg.inner_text("[data-testid=fortschritt]")
-            gesp = json.load(open(os.path.join(basis, "wortlaut", "rg.json"), encoding="utf-8"))["zeilen"]
+            gesp = json.load(open(os.path.join(basis, "wortlaut", "kp.json"), encoding="utf-8"))["zeilen"]
             e1 = gesp.get("abdomen|leber|steatosis hepatis") or {}
             if not (e1.get("bestaetigt") and e1.get("diktat") == DIKTAT and e1.get("versuche")):
                 fehler.append("Ablage/Bestätigung fehlt: " + json.dumps(e1, ensure_ascii=False)[:300])
@@ -304,7 +304,7 @@ def main():
             t3 = pg.inner_text(z3)
             if "gehört: HTB → verstanden: H-TEP" not in t3 or "Status post H-TEP rechts" not in t3:
                 fehler.append("Hörfehler nicht verstanden: " + t3[:300])
-            hol = lambda: json.load(open(os.path.join(basis, "wortlaut", "rg.json"), encoding="utf-8"))["zeilen"].get(zt) or {}  # noqa: E731
+            hol = lambda: json.load(open(os.path.join(basis, "wortlaut", "kp.json"), encoding="utf-8"))["zeilen"].get(zt) or {}  # noqa: E731
             warte(lambda: "H-TEP" in hol().get("diktat", "") and hol().get("paare"), "Hörfehler-Paar nicht gespeichert")
             if a.bilder:
                 pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_4_gehoert.png"))

@@ -163,7 +163,7 @@ auch von zuhause mit der Web-App.“
     `source_code/wortlaut_regeln.py` (gleiche Untersuchung + Diagnose, jeder Grad/jede Seite; Schalter
     `nur_befund_regeln.json` → `wortlaut_antippen`, nur rg). Test: `tests/offline/test_wortlaut_antippen.py`.
     Neue Liste aus dem Sheet: `python3 tools/wortlaut/training.py liste`. Tests: `tests/offline/test_wortlaut_modul.py`,
-    `web_app/wortlaut_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy]`.
+    `web_app/wortlaut_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy]` (kp) und `e2e_alle_befunde_web.py [--handy]` (rg).
 
 ## Harte Sperre (Code, keine Einstellung)
 

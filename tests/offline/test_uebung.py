@@ -454,6 +454,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "schreibplatz",
                  "voruntersuchung",   # §14 besprochenes-bauen-n2: Mammo-Gerüst-Prüfzeile erkennen (ohne Netz)
                  "wortlaut_regeln",   # kaiscribe-wortlaut-antippen-n1: reine Textregeln
+                 "befund_texte",   # kaiscribe-wortlaut-alle-befunde-n1: reine Textregeln (Stdlib, siehe unten)
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
 for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py", "misheard.py"):
@@ -499,7 +500,11 @@ sbm = ast.parse((ROOT / "source_code" / "satz_bibliothek.py").read_text(encoding
 sb_imp = {a.name.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: satz_bibliothek nur Stdlib (ohne Netz/Unterprozess)",
-      sb_imp <= {"__future__", "json", "os", "re", "sys", "threading", "unicodedata", "datetime"}, sb_imp)
+      sb_imp <= {"__future__", "json", "os", "re", "sys", "threading", "unicodedata", "datetime", "befund_texte"}, sb_imp)
+btm = ast.parse((ROOT / "source_code" / "befund_texte.py").read_text(encoding="utf-8"))
+bt_imp = {a.name.split(".")[0] for n in ast.walk(btm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(btm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: befund_texte nur Stdlib (ohne Netz/Dateien)", bt_imp <= {"__future__", "contextvars", "difflib", "re"}, bt_imp)
 km = ast.parse((ROOT / "source_code" / "ki_maske.py").read_text(encoding="utf-8"))
 km_imp = {a.name for n in ast.walk(km) if isinstance(n, ast.Import) for a in n.names} | \
          {n.module for n in ast.walk(km) if isinstance(n, ast.ImportFrom)}

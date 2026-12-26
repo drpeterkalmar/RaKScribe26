@@ -83,3 +83,4 @@ stt-key.b64
 rakscribe-stt-key.json
 !/georg_wortlaute.json
 !tools/uebung/wortlaut_liste.json
+!tools/uebung/wortlaut_texte.json
