@@ -15,14 +15,16 @@ Offline-Prüfungen grün (Texte, Modul, Antippen, Frei, Register, Festschreibung
 **Nicht hier gelaufen:** Browser (am Hetzner gesperrt) → neue Probe `tools/uebung/e2e_alle_befunde_web.py` läuft am Mac vor der Freigabe; `test_uebung_paritaet` lief hier in das Zeitlimit, `test_nur_befund_exe` nicht gestartet → beide in GitHub.
 
 ## Offen
-- Freigabe und Einspielen laufen am Mac, Kontrolle im Folgeauftrag `kaiscribe-wortlaut-alle-befunde-n1-abschluss` (samt Prüfsumme von Georgs Eingaben; Sicherung `rg_start.json` liegt im Arbeitsordner, nicht im Repo).
 - Unverändert (betrifft auch kp): „Enthesiopathische Veränderungen.“ ohne Ort ergibt „… am Veränderungen.“ (`befund_regeln._enthesio`).
 - „Ventralverschiebung L4 gegenüber L5“ passt zu zwei Zeilen: „Anterolisthese“ und „Degenerative Anterolisthese“. Derzeit gewinnt „Degenerative Anterolisthese“ → Frage an Georg.
 
+## Stand Übung (Kontrolle 26.12.2026, 22:45, kaiscribe-wortlaut-alle-befunde-n1-abschluss)
+- **In der Übung live seit 26.12.2026 22:10** (3.35.96; Gerüste und Beleg fertig 22:12, alles rc 0). Soll-Fälle 774/774, Browser-Proben PC, Handy und Wortlaut grün.
+- **GitHub:** Bau und Windows UI-Test für 64cb4a0 grün. „Tests“ für 64cb4a0 selbst war **rot**: `test_nur_befund_exe` rechnete die Fälle `TX-*` ohne die bestätigten Texte. Ursache lag im Test, behoben in 9b73a41 (nur Test und ein Bericht geändert, kein Programmcode); dort „Tests“ ganz grün, auch `test_uebung_paritaet` und `test_nur_befund_exe`.
+- **Georgs Eingaben:** Datei Byte für Byte gleich wie vor dem Umbau, 21 von 21 Einträgen, nichts Neues dazugekommen.
+- **Echte Seite im Browser (PC + Handy, stumm):** „Alle Befunde“ ist der erste Reiter und offen (19 von 640 erledigt), 25 Aussprache-Reiter mit 1051 Zeilen ohne Textknöpfe, keine Seitenfehler. Weg: Seite von der Übung, Datenaufrufe an einen lokalen Dienst mit Kopie von Georgs Datei; auf der VM nichts angemeldet oder gespeichert. Die Anmeldung mit Georgs Konto auf der VM ist damit nicht geprüft; die Dateien des Reiters und des Dienstes dort sind gleich wie in der Freigabe (Prüfsummen).
+
 ## Abschluss
-Die neue Wortlautliste ist fertig, aber noch nicht in der Übung. Zuerst läuft die Freigabe-Prüfung, dann wird eingespielt; du bekommst eine Nachricht, sobald sie da ist.
-Erster Reiter „Alle Befunde“: 640 Befunde mit Text, die häufigsten zuerst. Bei 584 stammt der Text aus deinen Befunden, dem Lehrbuch oder der Satzbibliothek, 56 sind mit „Vorschlag“ markiert.
-Fang oben an und tippe „Passt“ oder ändere den Satz. Erst dann gilt er im Übungsdiktat, in beide Richtungen: Diagnose → Beschreibung und umgekehrt.
-In den anderen Reitern übst du nur die Aussprache. Falsch Gehörtes wird sofort gelernt, der Text bleibt gleich.
-Noch nicht dabei: 225 Einzelwörter haben keinen eigenen Text und stehen nur bei der Aussprache.
-Eine Frage: Wenn du nur „Ventralverschiebung L4 gegenüber L5“ diktierst, soll das Ergebnis „Anterolisthese“ oder „Degenerative Anterolisthese“ heißen? Derzeit kommt „Degenerative Anterolisthese“.
+Die neue Wortlautliste ist seit heute, 22:10 Uhr, in der Übung. Bitte die Seite einmal neu laden.
+Fang oben beim ersten Reiter „Alle Befunde“ an; 19 von 640 sind durch deine früheren Eingaben schon erledigt.
+Geprüft an PC und Handy: alles in Ordnung, deine 21 bisherigen Eingaben sind unverändert da.
