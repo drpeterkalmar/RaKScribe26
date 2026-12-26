@@ -5793,6 +5793,805 @@
     "muskelfasern unauffällig",
     "erhaltener regelrechter faserausrichtung"
    ]
+  },
+  {
+   "id": "maisonneuve",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "mai?son+eu?ve?-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose sowie Fraktur des medialen Malleolus oder medialer Bandruptur."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "konfiguration der malleolengabel"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "pilon",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "pilon(?:\\s+tibiale)?-?\\s*fraktur",
+   "befund": {
+    "": "Distale Tibiafraktur mit Gelenkbeteiligung."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "abgrenzung der kongruenten gelenkflächen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "talushals",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "talushals-?\\s*fraktur|fraktur\\s+des\\s+talushalses",
+   "befund": {
+    "": "Fraktur durch den Talushals."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "tillaux",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "til+aux-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur durch die Wachstumsfuge und die Epiphyse der distalen Tibia anterolateral."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "triplane",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "tri-?\\s*plane-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur der distalen Tibia mit vertikalem Verlauf durch die Epiphyse, horizontalem Verlauf durch die Wachstumsfuge und schrägem Verlauf durch die Metaphyse."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "calcaneus-extra",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "extra-?\\s*artikuläre\\s+(?:calcaneus|kalkaneus|fersenbein)-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur des Calcaneus ohne Beteiligung des subtalaren Gelenkes."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "normale form des calcaneus"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "calcaneus-intra",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "intra-?\\s*artikuläre\\s+(?:calcaneus|kalkaneus|fersenbein)-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur des Calcaneus mit Beteiligung des subtalaren Gelenkes."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "normale form des calcaneus",
+    "normale weite der gelenkspalten",
+    "abgrenzung der kongruenten gelenkflächen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "calcaneus-abc",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "(?:calcaneus|kalkaneus|fersenbein)-?\\s*fraktur",
+   "befund": {
+    "A": "Fraktur des Processus anterior calcanei.",
+    "B": "Fraktur des mittleren Anteils des Calcaneus.",
+    "C": "Fraktur des hinteren Anteils des Calcaneus im Bereich des Tuber calcanei."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "typen": true,
+   "typart": "buchstabe",
+   "diagnose": "Calcaneusfraktur",
+   "klasse": "Typ {t}",
+   "typwort_noetig": true,
+   "weg": [
+    "konturunterbrechung",
+    "normale form des calcaneus"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "pseudo-jones",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "pseudo-?\\s*jones-?\\s*fraktur",
+   "befund": {
+    "": "Querverlaufende Fraktur durch die Tuberositas ossis metatarsalis V."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "vorrang": 1,
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "jones",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "jones-?\\s*fraktur",
+   "befund": {
+    "": "Querfraktur des proximalen Os metatarsale V distal der Tuberositas."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "lisfranc",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "lis-?\\s*franc-?\\s*(?:verletzung|läsion)",
+   "befund": {
+    "": "Erweiterung zwischen der Basis des Os metatarsale I und II."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "erg_form": "Erweiterung der Basis des Os metatarsale I–II, verdächtig auf Lisfranc-Verletzung",
+   "weg": [
+    "fußskelett ist nach form, größe, anzahl und stellung",
+    "stehen normal weit zueinander"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "chopart",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "chopart-?\\s*(?:verletzung|läsion)",
+   "befund": {
+    "": "Fraktur/Luxation talonavikular und calcaneocuboidal."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "fußskelett ist nach form, größe, anzahl und stellung",
+    "stehen normal weit zueinander"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "os-trigonum",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "os\\s+trigonum",
+   "befund": {
+    "": "Akzessorischer Knochenkern dorsal des Talus."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "os-subtibiale",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "os\\s+sub-?\\s*tibiale",
+   "befund": {
+    "": "Akzessorischer Knochenkern unterhalb des Innenknöchels."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "os-subfibulare",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "os\\s+sub-?\\s*fibulare",
+   "befund": {
+    "": "Akzessorischer Knochenkern unterhalb des Außenknöchels."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "syndesmosenruptur",
+   "lehrbuch": "",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "(?:ruptur\\s+der\\s+(?:distalen\\s+)?syndesmose|syndesmosen-?\\s*(?:ruptur|sprengung))",
+   "befund": {
+    "": "Erweiterter tibiofibularer Clear Space und verminderter tibiofibularer Overlap."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "konfiguration der malleolengabel"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "gichttophus",
+   "lehrbuch": "fuss-sprunggelenk-gicht-lipom-nof-brodie-ocd",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel|hand|finger|knie|ell",
+   "name": "gicht-?\\s*toph(?:us|i)|toph(?:us|i)",
+   "befund": {
+    "": "Juxta-artikuläre Weichteilverdichtung (Tophus) {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?",
+   "erg_form": "Gichttophus {ort}",
+   "weg": [
+    "weichteile sind unauffällig",
+    "unauffällige weichteile"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "intraossaeres-lipom",
+   "lehrbuch": "fuss-sprunggelenk-gicht-lipom-nof-brodie-ocd",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel|knie|hüft|becken|femur|hand|schulter|humerus",
+   "name": "intra-?\\s*oss?är?es\\s+lipom",
+   "befund": {
+    "": "Scharf begrenzte Osteolyse {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?(?:\\s+in\\s+loco\\s+typico)?|in\\s+loco\\s+typico(?:\\s+(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)?)",
+   "erg_form": "Intraossäres Lipom {ort}",
+   "weg": [
+    "mineralgehalt und knochenstruktur"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "nof",
+   "lehrbuch": "fuss-sprunggelenk-gicht-lipom-nof-brodie-ocd",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel|knie|femur|tibia|oberschenkel|hüft|humerus|oberarm|unterarm|handgelenk|radius",
+   "name": "(?:(?:non-?\\s*ossifying|nicht-?\\s*ossifizierendes|non-?\\s*ossifizierendes)\\s+fibrom(?:a|e)?(?:\\s*\\(?NOF\\)?)?|NOF)",
+   "befund": {
+    "": "Exzentrisch metaphysär gelegene, polyzyklisch begrenzte Osteolyse mit dünnem Sklerosesaum {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?",
+   "erg_form": "Non-ossifying Fibroma (NOF) {ort}",
+   "weg": [
+    "mineralgehalt und knochenstruktur",
+    "bezüglich mineralgehalt und knochenstruktur"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "nof-ritschl",
+   "lehrbuch": "fuss-sprunggelenk-gicht-lipom-nof-brodie-ocd",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel|knie|femur|tibia|oberschenkel|hüft|humerus|oberarm|unterarm|handgelenk|radius",
+   "name": "ritschl",
+   "befund": {
+    "A": "Kleine, ovale, fugennah gelegene Osteolyse ohne Sklerosesaum {ort}.",
+    "B": "Polyzyklisch begrenzte Osteolyse mit dünnem Sklerosesaum und verdünnter Kortikalis {ort}.",
+    "C": "Osteolyse mit zunehmender Sklerosierung von der Diaphyse her {ort}.",
+    "D": "Homogene Sklerosierung {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "typen": true,
+   "typart": "buchstabe",
+   "ort": "(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?",
+   "diag": "(?:(?:non-?\\s*ossifying|nicht-?\\s*ossifizierendes|non-?\\s*ossifizierendes)\\s+fibrom(?:a|e)?(?:\\s*\\(?NOF\\)?)?|NOF)",
+   "diag_noetig": true,
+   "diagnose": "Non-ossifying Fibroma (NOF)",
+   "erg_form": "Non-ossifying Fibroma (NOF) {ort} Stadium {t} nach Ritschl",
+   "weg": [
+    "mineralgehalt und knochenstruktur",
+    "bezüglich mineralgehalt und knochenstruktur"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "brodie",
+   "lehrbuch": "fuss-sprunggelenk-gicht-lipom-nof-brodie-ocd",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel|knie|femur|tibia|oberschenkel|hüft|humerus|oberarm|unterarm|handgelenk|radius",
+   "name": "brodie-?\\s*abs[cz]ess",
+   "befund": {
+    "": "Ovale Osteolyse entlang der Knochenachse mit unscharf auslaufendem Sklerosesaum {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?",
+   "weg": [
+    "mineralgehalt und knochenstruktur",
+    "bezüglich mineralgehalt und knochenstruktur"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "ocd",
+   "lehrbuch": "fuss-sprunggelenk-gicht-lipom-nof-brodie-ocd",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel|knie|ell|hüft",
+   "name": "osteochondrosis\\s+dissecans|osteochondritis\\s+dissecans|OCD",
+   "befund": {
+    "": "Osteochondrales Fragment bzw. Defekt der Gelenkfläche {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?",
+   "weg": [
+    "gelenkflächen (?:sind|normal)",
+    "kongruenten gelenkflächen",
+    "gelenkbildenden flächen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "ra",
+   "lehrbuch": "arthritis-rheumatoid-seronegativ-septisch",
+   "titel": "fuß|fuss|hand|finger|zehe|sprunggelenk|knie|schulter|ell|hüft|becken",
+   "name": "rheumatoide[rn]?\\s+arthritis",
+   "befund": {
+    "": "Zeichen einer rheumatoiden Arthritis {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
+   "erg_form": "Zeichen einer rheumatoiden Arthritis {ort}",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "ra-grad",
+   "lehrbuch": "arthritis-rheumatoid-seronegativ-septisch",
+   "titel": "fuß|fuss|hand|finger|zehe|sprunggelenk|knie|schulter|ell|hüft|becken",
+   "name": "rheumatoide[rn]?\\s+arthritis",
+   "befund": {
+    "I": "Zeichen einer rheumatoiden Arthritis (Grad I) {ort}.",
+    "II": "Zeichen einer rheumatoiden Arthritis (Grad II) {ort}.",
+    "III": "Zeichen einer rheumatoiden Arthritis (Grad III) {ort}.",
+    "IV": "Zeichen einer rheumatoiden Arthritis (Grad IV) {ort}.",
+    "V": "Zeichen einer rheumatoiden Arthritis (Grad V) {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "typen": true,
+   "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
+   "typwort_noetig": true,
+   "erg_form": "Zeichen einer rheumatoiden Arthritis (Grad {t}) {ort}",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "seronegativ",
+   "lehrbuch": "arthritis-rheumatoid-seronegativ-septisch",
+   "titel": "fuß|fuss|hand|finger|zehe|sprunggelenk|knie|schulter|ell|hüft|becken",
+   "name": "seronegative[rn]?\\s+spondyl(?:o)?-?\\s*arthr(?:opathie|itis)",
+   "befund": {
+    "": "Zeichen einer seronegativen Spondyloarthropathie {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
+   "erg_form": "Zeichen einer seronegativen Spondyloarthropathie {ort}",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "seronegativ-grad",
+   "lehrbuch": "arthritis-rheumatoid-seronegativ-septisch",
+   "titel": "fuß|fuss|hand|finger|zehe|sprunggelenk|knie|schulter|ell|hüft|becken",
+   "name": "seronegative[rn]?\\s+spondyl(?:o)?-?\\s*arthr(?:opathie|itis)",
+   "befund": {
+    "I": "Zeichen einer seronegativen Spondyloarthropathie (Grad I) {ort}.",
+    "II": "Zeichen einer seronegativen Spondyloarthropathie (Grad II) {ort}.",
+    "III": "Zeichen einer seronegativen Spondyloarthropathie (Grad III) {ort}.",
+    "IV": "Zeichen einer seronegativen Spondyloarthropathie (Grad IV) {ort}.",
+    "V": "Zeichen einer seronegativen Spondyloarthropathie (Grad V) {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "typen": true,
+   "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
+   "typwort_noetig": true,
+   "erg_form": "Zeichen einer seronegativen Spondyloarthropathie (Grad {t}) {ort}",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "terry-thomas",
+   "lehrbuch": "skaphoidfraktur-zusatzzeichen-fettpolster-und-terry-thomas",
+   "titel": "hand|skaphoid|karpal|naviculare",
+   "name": "(?:positives\\s+)?terry-?\\s*thomas-?\\s*(?:zeichen|sign)",
+   "befund": {
+    "": "Erweiterter scapholunärer Abstand."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "scapholunäre distanz",
+    "stellung der (?:einzelnen )?handwurzelknochen",
+    "normal weite gelenkspalten"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "jersey-finger",
+   "lehrbuch": "mallet-finger-und-jersey-finger-reihenfolge-und-beschreibung",
+   "titel": "finger|hand",
+   "name": "jersey-?\\s*finger",
+   "befund": {
+    "": "Ausriss der Flexor-digitorum-profundus-Sehne an der Volarbasis der Phalanx distalis {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:des\\s+)?(?:Digitus\\s+(?:V|IV|I{1,3}|[1-5])|[1-5]\\.\\s*Fingers|(?:Klein|Ring|Mittel|Zeige)fingers)",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "mallet-finger",
+   "lehrbuch": "mallet-finger-und-jersey-finger-reihenfolge-und-beschreibung",
+   "titel": "finger|hand",
+   "name": "mallet-?\\s*fingers?",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "diagnose": "Mallet-Finger",
+   "name_zuerst": true,
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "pneumothorax",
+   "lehrbuch": "thorax-beschreibung-je-diagnose",
+   "titel": "thorax|lunge",
+   "name": "pneumothorax",
+   "befund": {
+    "": "Abhebung der Pleura visceralis {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:apikal|basal|lateral|ventral|dorsal|apikolateral|laterobasal)",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "spannungspneu",
+   "lehrbuch": "thorax-beschreibung-je-diagnose",
+   "titel": "thorax|lunge",
+   "name": "spannungs-?\\s*pneumo(?:thorax)?",
+   "befund": {
+    "": "Abhebung der Pleura visceralis{seite} mit Verlagerung des Mediastinums zur Gegenseite und Zwerchfelltiefstand derselben Seite."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "mediastinum normweit",
+    "zwerchfell in normaler lage"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "kardiomegalie",
+   "lehrbuch": "thorax-beschreibung-je-diagnose",
+   "titel": "thorax|lunge",
+   "name": "[ck]ardiomegalie",
+   "befund": {
+    "": "Verbreiterung des Herz-Gefäßschattens."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "herz-gefäßschatten normal"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "duenndarmileus",
+   "lehrbuch": "abdomen-beschreibung-je-diagnose",
+   "titel": "abdom",
+   "name": "dünndarm-?\\s*ileus",
+   "befund": {
+    "": "Zentral gelegene, erweiterte Dünndarmschlingen."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "geblähte darmanteile",
+    "darmgasverteilung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "dickdarmileus",
+   "lehrbuch": "abdomen-beschreibung-je-diagnose",
+   "titel": "abdom",
+   "name": "(?:dickdarm|kolon|colon)-?\\s*ileus",
+   "befund": {
+    "": "Peripher gelegene, erweiterte Dickdarmanteile."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "geblähte darmanteile",
+    "darmgasverteilung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "ileus",
+   "lehrbuch": "abdomen-beschreibung-je-diagnose",
+   "titel": "abdom",
+   "name": "(?:paralytischer\\s+|mechanischer\\s+)?ileus",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "geblähte darmanteile",
+    "darmgasverteilung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "volvulus",
+   "lehrbuch": "abdomen-beschreibung-je-diagnose",
+   "titel": "abdom",
+   "name": "(?:sigma|z[öo]kum|c[oa]?ecum)-?\\s*volvulus|volvulus\\s+des\\s+(?:sigmas?|z[öo]kums|c[oa]?ecums)",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "geblähte darmanteile",
+    "darmgasverteilung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "megakolon",
+   "lehrbuch": "abdomen-beschreibung-je-diagnose",
+   "titel": "abdom",
+   "name": "(?:toxisches\\s+)?mega-?\\s*(?:kolon|colon)",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "geblähte darmanteile",
+    "darmgasverteilung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "aerobilie",
+   "lehrbuch": "abdomen-beschreibung-je-diagnose",
+   "titel": "abdom",
+   "name": "aerobilie|pneumobilie",
+   "befund": {
+    "": "Zentral gelegene Luft in den Gallenwegen."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "erg_form": "Aerobilie",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "pfortadergas",
+   "lehrbuch": "abdomen-beschreibung-je-diagnose",
+   "titel": "abdom",
+   "name": "pfortader-?\\s*gas|gas\\s+in\\s+der\\s+pfortader",
+   "befund": {
+    "": "Peripher gelegene Luft in den Pfortaderästen der Leber."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "ulkus-benigne",
+   "lehrbuch": "magen-ulkus-karzinom-lymphom",
+   "titel": "magen|duoden",
+   "name": "(?:gutartiges|benignes)\\s+(?:magen-?\\s*ulkus|ulkus\\s+(?:ventriculi|des\\s+magens)|magen-?\\s*ulcus|ulcus\\s+(?:ventriculi|des\\s+magens))",
+   "befund": {
+    "": "Kontrastmittelausstülpung über die Magenkontur mit glatten radiären Falten {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "weg": [
+    "magen mit glatten konturen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "ulkus-maligne",
+   "lehrbuch": "magen-ulkus-karzinom-lymphom",
+   "titel": "magen|duoden",
+   "name": "(?:bösartiges|malignes)\\s+(?:magen-?\\s*ulkus|ulkus\\s+(?:ventriculi|des\\s+magens)|magen-?\\s*ulcus|ulcus\\s+(?:ventriculi|des\\s+magens))",
+   "befund": {
+    "": "Unregelmäßiger, flacher Krater innerhalb des Magenlumens {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "weg": [
+    "magen mit glatten konturen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "linitis",
+   "lehrbuch": "magen-ulkus-karzinom-lymphom",
+   "titel": "magen|duoden",
+   "name": "linitis\\s+plastica",
+   "befund": {
+    "": "Starre Einengung des Magens."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "magen mit glatten konturen",
+    "^gute umformung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "magenkarzinom-polypoes",
+   "lehrbuch": "magen-ulkus-karzinom-lymphom",
+   "titel": "magen|duoden",
+   "name": "polypöses\\s+(?:adeno-?\\s*karzinom\\s+des\\s+magens|magen-?\\s*karzinom)",
+   "befund": {
+    "": "Polypöser Füllungsdefekt im Magen {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "weg": [
+    "magen mit glatten konturen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "magenlymphom",
+   "lehrbuch": "magen-ulkus-karzinom-lymphom",
+   "titel": "magen|duoden",
+   "name": "magen-?\\s*lymphom|lymphom\\s+des\\s+magens",
+   "befund": {
+    "": "Verdickte Magenfalten mit mehreren nodulären Füllungsdefekten {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "weg": [
+    "magen mit glatten konturen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "urolithiasis",
+   "lehrbuch": "intravenoese-urographie-beschreibung-je-diagnose",
+   "titel": "urogra",
+   "name": "(?:uro|nephro|uretero)-?\\s*lithiasis",
+   "befund": {
+    "": "Röntgendichtes Konkrement {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "ort": "(?:im|in|am)\\s+(?:de[rnm]\\s+)?(?:(?:oberen|unteren|mittleren|proximalen|distalen|rechten|linken)\\s+)*(?:nierenbecken|harnleiter|ureter|kelch|kelchgruppe|nierenkelch|harnblase|ureterabgang|ureterostium)",
+   "weg": [
+    "nachweis pathologischer verkalkungen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "abgangsenge",
+   "lehrbuch": "intravenoese-urographie-beschreibung-je-diagnose",
+   "titel": "urogra",
+   "name": "(?:harnleiter|ureter|nierenbecken)-?\\s*abgangs-?\\s*(?:enge|stenose)",
+   "befund": {
+    "": "Einengung am Übergang vom Nierenbecken zum Harnleiter mit erweitertem Nierenbecken."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "nierenbecken-kelchsystem stellt sich regelrecht",
+    "ableitenden harnwege sind",
+    "kontrastmittelabstrom ist unbehindert"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "markschwammniere",
+   "lehrbuch": "intravenoese-urographie-beschreibung-je-diagnose",
+   "titel": "urogra",
+   "name": "markschwamm-?\\s*nieren?",
+   "befund": {
+    "": "Kontrastmittel in erweiterten Sammelrohren."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "nierenbecken-kelchsystem stellt sich regelrecht"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "doppelniere",
+   "lehrbuch": "intravenoese-urographie-beschreibung-je-diagnose",
+   "titel": "urogra",
+   "name": "doppelnieren?",
+   "befund": {
+    "": "Zwei getrennte Kelchsysteme."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "nierenbecken-kelchsystem stellt sich regelrecht"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "hydronephrose",
+   "lehrbuch": "intravenoese-urographie-beschreibung-je-diagnose",
+   "titel": "urogra",
+   "name": "hydronephrose",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "nierenbecken-kelchsystem stellt sich regelrecht"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "weichteil-lipom",
+   "lehrbuch": "weichteil-lipom-in-der-sonographie",
+   "titel": "(?:sono\\w*|ultraschall).*weichteil",
+   "name": "(?:subkutanes\\s+|weichteil-?\\s*)?lipom",
+   "befund": {
+    "": "Fettäquivalente Läsion {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "titel_nicht": "hals",
+   "ort": "(?:an|in|im|am|über)\\s+(?:de[rmn]\\s+)?(?:(?:rechten|linken|lateralen|medialen|dorsalen|ventralen)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:rechts|links))?",
+   "weg": [
+    "nachweis einer soliden oder zystischen raumforderung",
+    "unauffällige verhältnisse der weichteile"
+   ]
+  },
+  {
+   "id": "crista-keros",
+   "lehrbuch": "keros-typ-im-ergebnis-der-nasennebenhoehlen",
+   "titel": "nasen|nebenhöhl|nnh|schädel",
+   "name": "(?:(?:ch?rista|kris?ta)-?\\s*klassifikation(?=\\s+(?:nach\\s+keros\\s+)?typ)(?:\\s+nach\\s+keros)?|keros(?:\\s*-?\\s*klassifikation)?)",
+   "befund": {
+    "I": "Crista-Klassifikation Typ 1 nach Keros.",
+    "II": "Crista-Klassifikation Typ 2 nach Keros.",
+    "III": "Crista-Klassifikation Typ 3 nach Keros."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "typen": true,
+   "typart": "ziffer",
+   "diag": "nach\\s+keros|ch?rista-?\\s*klassifikation",
+   "erg_form": "Crista-Klassifikation Typ {t} nach Keros",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "sakroiliitis",
+   "lehrbuch": "sakroiliitis-und-sakrum-bild-wie-bei-und-linea-transversa",
+   "titel": "iliosa[kc]ral|\\bisg|becken|kreuzbein|sa[ck]rum",
+   "name": "sa[kc]ro-?\\s*iliitis",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "gelenkflächen des iliosakralgelenkes",
+    "kortikalen randkonturen sind normal breit",
+    "gelenkspalt ist allseits normal weit",
+    "iliosakralgelenke? (?:sind|ist|beidseits)?\\s*unauffällig"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
   }
  ]
 }

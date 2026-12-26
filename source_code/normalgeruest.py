@@ -828,6 +828,151 @@ def funktion_zusammen(intern):
     return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip(), aend
 
 
+def _aufnahmen_regeln(kuerzel=None, alle=False):
+    """nur_befund_regeln.json → aufnahmen_vorlagen.vorlagen (nur Kürzel mit Schalter; alle=True: unabhängig davon)."""
+    try:
+        import nur_befund as _nb   # noqa: PLC0415 (nur_befund importiert dieses Modul)
+        e = _nb.regeln().get("aufnahmen_vorlagen") or {}
+        return e.get("vorlagen") or [] if alle or _nb._schalter_kuerzel(e, kuerzel) else []
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
+        return []
+
+
+def _aufnahme_tauschen(intern, r, templates, allein=False):
+    """Abschnitt der Grund-Untersuchung bekommt Titel + Normaltext der zusätzlichen Aufnahme (Regel r, Wortlaut Georg).
+    Ist der Abschnitt schon verändert, kommen nur die Sätze „dazu“ hinzu – nichts wird überschrieben. → (intern, ok)"""
+    teile = _abschnitte(intern)
+    kand = [t for t in teile if re.search(r["titel_grund"], t["titel"], re.I)]
+    if len(kand) != 1:
+        return intern, False
+    t = kand[0]
+    if re.search(r["titel_wort"], t["titel"], re.I):
+        return intern, True                                     # steht schon im Titel
+    v = r["allein"] if allein else r["kombi"]
+    seite = re.search(r"\b(rechts|links|beidseits)\b", t["titel"], re.I)
+    titel = t["titel"] + v["titel_dazu"] if v.get("titel_dazu") else v["titel"] + (" " + seite.group(1) if seite else "")
+    bef, erg = _teil_befund_ergebnis(t)
+    grund = (templates or {}).get(r["grund"]) or {}
+    norm = {_norm(z[a:e]) for z in (grund.get("body") or "").split("\n")[1:] for a, e in br.saetze_mit_lage(z)}
+    hat = [_norm(z[a:e]) for z in bef for a, e in br.saetze_mit_lage(z)]
+    rein = norm - {""} <= set(hat)
+    if rein and v.get("befund"):
+        rest = []
+        for z in bef:                                           # eigene Zeilen (IB Lab, Vorbefund) bleiben stehen
+            x = " ".join(z[a:e].strip() for a, e in br.saetze_mit_lage(z) if _norm(z[a:e]) not in norm)
+            if x.strip():
+                rest.append(x)
+        bef = [v["befund"]] + rest
+    elif v.get("dazu"):
+        i = next((i for i, z in enumerate(bef) if re.search(r"weichteil", z, re.I)), None)
+        if i is None:
+            bef = bef + [v["dazu"]]
+        else:
+            z = bef[i]
+            a = next(a for a, e in br.saetze_mit_lage(z) if re.search(r"weichteil", z[a:e], re.I))
+            bef[i] = (z[:a].rstrip() + " " + v["dazu"] + " " + z[a:].lstrip()).strip()
+    else:
+        return intern, False
+    s_ = " " + seite.group(1).lower() if seite else ""
+    if _norm(re.sub(r"\s+(?:rechts|links|beidseits)(?=\.)", "", " ".join(erg))) in ("", _norm(grund.get("ergebnis") or "")):
+        erg = [v["ergebnis"].replace("{s}", s_)]
+    t["zeilen"] = [f"## {titel}", "", "## Befund"] + bef + ["", "## Ergebnis"] + erg
+    return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip(), True
+
+
+_AUF_NEG = re.compile(r"(?<![a-zäöüß])(?:kein\w*|ohne|nicht|unauffällig\w*|regelrecht\w*|normal\w*|empfohlen)(?![a-zäöüß])", re.I)
+
+
+def aufnahmen_abgleich(intern, diktiert, kuerzel=None):
+    """Normalsätze der zusätzlichen Aufnahme, denen ein diktierter Befund widerspricht, fallen weg (bzw. „ersatz“);
+    der Befund rückt an die Stelle des Normalsatzes, wenn er hinter dem Weichteil-Satz stünde."""
+    regeln_ = _aufnahmen_regeln(kuerzel)
+    if not regeln_:
+        return intern
+    dik = [z[a:e].strip() for d in diktiert or () for z in (d or "").split("\n") for a, e in br.saetze_mit_lage(z)]
+    dik = [d for d in dik if d and not _AUF_NEG.search(d)]
+    teile, neu = _abschnitte(intern), False
+    for t in teile:
+        r = next((r for r in regeln_ if t["titel"].lower().startswith(tuple(
+            (r[k].get("titel") or "\0").lower() for k in ("kombi", "allein"))) or (r["kombi"].get("titel_dazu")
+            and t["titel"].lower().endswith(r["kombi"]["titel_dazu"].lower()))), None)
+        if r is None:
+            continue
+        ende = next((i for i, z in enumerate(t["zeilen"]) if z.strip().lower().startswith("## ergebnis")), len(t["zeilen"]))
+        for w in r.get("weg") or []:
+            bef = next((d for d in dik if re.search(w["wenn"], d, re.I)), None)
+            if not bef:
+                continue
+            for i in range(1, ende):
+                z = t["zeilen"][i]
+                teil = [z[a:e].strip() for a, e in br.saetze_mit_lage(z)]
+                j = next((j for j, x in enumerate(teil) if re.search(w["satz"], x)), None)
+                if j is None:
+                    continue
+                teil[j] = w.get("ersatz") or ""
+                b = bef if bef.endswith((".", "!", "?")) else bef + "."
+                if b in teil[j + 1:] and any(re.search(r"weichteil", x, re.I) for x in teil[j + 1:teil.index(b, j + 1)]):
+                    teil.pop(teil.index(b, j + 1))
+                    teil.insert(j + (1 if teil[j] else 0), b)
+                t["zeilen"][i], neu = " ".join(x for x in teil if x), True
+    return "\n\n\n".join("\n".join(x["zeilen"]).strip() for x in teile).strip() if neu else intern
+
+
+def aufnahmen_leistung(intern, leistungen, templates, kuerzel=None):
+    """Zusätzliche Aufnahme laut Leistungstext („LWS mit Schrägaufnahmen“, „Brustwirbelsäule + Funktion“)."""
+    for r in _aufnahmen_regeln(kuerzel):
+        for l in leistungen or []:
+            t = str((l if isinstance(l, dict) else vars(l)).get("text") or getattr(l, "label", "") or "")
+            if re.search(r["leistung"], t, re.I) and re.search(r"(?<![a-zäöüß])(?:" + r["region_wort"] + r")", t, re.I):
+                intern, _ok = _aufnahme_tauschen(intern, r, templates,
+                                                 allein=bool(re.match(r"\W*(?:" + r["leistung"] + ")", t, re.I)))
+    return intern
+
+
+def aufnahmen_ansage(intern, ereignisse, templates, kuerzel=None):
+    """Angesagte zusätzliche Aufnahme im Diktat („LWS in 2 Ebenen mit Schrägaufnahmen.“, „Tunnelaufnahme rechts
+    unauffällig.“) → Gerüst mit dem passenden Normalbefund, die Ansage selbst wird nie ein Befundsatz. Nur eine Ansage:
+    „Schrägaufnahmen empfohlen“ oder „In den Schrägaufnahmen Spondylolyse …“ bleibt wörtlich. → (intern, ereignisse)"""
+    regeln_ = _aufnahmen_regeln(kuerzel)
+    if not regeln_ or not (intern or "").strip():
+        return intern, ereignisse
+    out = []
+    for ev in ereignisse or []:
+        text = (ev or {}).get("text") or ""
+        if (ev or {}).get("art", "diktat") == "diktat" and text:
+            for r in regeln_:
+                if not any(re.search(r["titel_grund"], t["titel"], re.I) for t in _abschnitte(intern)):
+                    continue
+                m = re.compile(
+                    r"(?P<vor>^|(?<=[.!?\n])\s*)(?P<nur>nur\s+)?(?:röntgen\s+)?"
+                    r"(?P<kopf>(?:der\s+|des\s+)?(?:" + r["region_wort"] + r")(?:\s+(?:rechts|links|beidseits))?(?:\s+in\s+(?:2|zwei)\s+ebenen)?"
+                    r"(?:\s+(?:rechts|links|beidseits))?\s*,?\s*)?"
+                    r"(?:(?:mit|und|sowie|plus|inklusive|inkl\.)\s+)?(?:einer\s+)?" + r["wort"] +
+                    r"(?:\s+(?:der|des|vom)\s+(?:(?:rechten|linken)\s+)?(?:" + r["region_wort"] + r"))?"
+                    r"(?P<seite>\s+(?:rechts|links|beidseits))?"
+                    r"(?=\s*(?:$|[.,:!\n]|(?:ist\s+|sind\s+)?(?:unauffällig|o\.\s?b|regelrecht|normal)))(?P<ende>\s*[.,:]\s*)?", re.I).search(text)
+                if not m:
+                    continue
+                neu, ok = _aufnahme_tauschen(intern, r, templates, allein=bool(m.group("nur")))
+                if not ok:
+                    continue
+                intern = neu
+                kopf = (m.group("kopf") or "").strip(" ,")
+                seite = (m.group("seite") or "").strip()
+                rest = text[m.end():]
+                ende = m.group("ende") or ""
+                if re.match(r"\s*(?:ist\s+|sind\s+)?(?:unauffällig|o\.\s?b|regelrecht|normal)", rest, re.I) or seite or kopf:
+                    ansage = " ".join(x for x in (kopf or r["region"], seite) if x)
+                    if not ende and rest.strip():
+                        ansage += " "
+                    text = text[:m.start()] + m.group("vor") + ansage + ende + rest
+                else:
+                    text = text[:m.start()] + m.group("vor") + (rest[:1].upper() + rest[1:])
+                ev = dict(ev, text=text)
+        out.append(ev)
+    return intern, out
+
+
 def titel_funktion(intern, region=""):
     """Diktiertes „Funktionsaufnahmen“ (Befehl): Titel der Wirbelsäule (region „hws“/„lws“/… bzw. die einzige
     Wirbelsäule im Befund) bekommt „ mit Funktionsaufnahmen“. → (intern, Titel oder "" wenn nicht eindeutig)."""
@@ -907,6 +1052,7 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=F
         intern = ns.geruest_anpassen(intern, cas)
     intern, _t_aend = titel_normieren(intern)     # Georg 18.12.2026: nie „Hüftprothese“, Kombi-Titel mit Seite
     intern, _f_aend = funktion_zusammen(intern)   # Nachtrag 1: Funktionsaufnahmen = Titel-Zusatz der Wirbelsäule
+    intern = aufnahmen_leistung(intern, roh or unters, templates, getattr(ctx, "kuerzel", None))   # Georg 26.12.2026
     hinweise += [h for h in seite_fehlt(intern) if h not in hinweise]
     # kaiscribe-normalsatz-endgueltig-n1: Gerüst beim Öffnen (IB-Lab-/Vorbefund-Befunde) → Normalsatz-Abgleich
     intern, ns_h = normalsatz_abgleich(intern, getattr(ctx, "kuerzel", None))
@@ -1015,7 +1161,9 @@ def normal_saetze(templates, extra=""):
                 n = _norm(quelle[a:e])
                 if n:
                     menge.add(n)
-    for z in (extra or "").split("\n"):
+    dazu = "\n".join(v.get(k) or "" for r in _aufnahmen_regeln(alle=True) for v in (r["kombi"], r["allein"])
+                     for k in ("befund", "dazu", "ergebnis"))
+    for z in ((extra or "") + "\n" + dazu).split("\n"):
         if _ist_titel(z) or z.strip().startswith("## "):
             continue
         for a, e in br.saetze_mit_lage(z):
@@ -1934,6 +2082,23 @@ def _vor_weichteil_einfuegen(zeile, satz):
     return zeile.rstrip() + " " + satz
 
 
+_DIAGNOSE_MIT_REGION = re.compile(
+    # Diagnose + Region: „Pneumothorax“, „Doppelniere“, „Jersey-Finger“, „Fettleber“
+    r"(?:pneumo|h[äa]m(?:at)?o|hydro|chylo|pyo|sero|fass)[a-z-]*thorax$"
+    r"|^(?:mallet|jersey|hammer|krallen|schnapp|knopfloch|schwanenhals|trigger|baseball|kletter|trommelschlegel|baker|tennis|"
+    r"golfer|werfer|läufer|springer|spreiz|platt|senk|knick|knick-?senk|hohl|klump|spitz|hacken|sichel|charcot|ski|trichter|"
+    r"kiel|hühner)-?(?:finger|daumen|ellenbogen|ellbogen|schulter|knie|fu(?:ß|ss)|füße|zehen?|brust)$"
+    r"|^(?:markschwamm|doppel|hufeisen|schrumpf|zysten|becken|wander|senk|stauungs|harnstauungs|sack|kuchen|einzel|fett|muskat|"
+    r"waben|raucher|stau|porzellan|neben|hals|fisch|keil|block|schmetterlings|rund)-?(?:nieren?|leber|lungen?|gallenblase|milz|"
+    r"rippen?|wirbel|rücken)$"
+    # Region + Diagnose: „Lungenrundherd“, „Kniegelenkserguss“, „Handganglion“
+    r"|(?:metastasen?|tumore?n?|herde?|(?<!lymph)knoten|karzinome?|krebs|abszess|embolie|ödem|stauung|ergu(?:ss|ß)|ergüsse|h[äa]matome?|"
+    r"infarkt|rupturen?|riss|bruch|brüche|hernien?|hernie|ganglion|ganglien|schwellung|deformität|fehlstellung|hochstand|"
+    r"tiefstand|schiefstand|steife|ulkus|ulcus|enge|verschluss|hydrops|sludge|plaques?|sporn|aneurysma|verkalkung(?:en)?|"
+    r"prothesen?|tep|drainage|isation|ileus|ekzem|hämangiome?|valgus|varus|rigidus|adenome?|lipome?|verdickung|insuffizienz|"
+    r"transplantat|resektion|instabilität)$", re.I)
+
+
 def _nur_region(satz):
     """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
     worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
@@ -1945,6 +2110,10 @@ def _nur_region(satz):
     # „Nierenzyste rechts.“ – Organwort im Kompositum mit Diagnose-Endung ist ein Befund, keine Abschnittswahl
     if any(re.search(r"\w{3}(?:osen?|itis|omen?|omatose|megalie|zysten?|ektomie|plasie|trophie|pathie|ektasie|stenose|"
                      r"ruptur|fraktur|luxation)$", w) for w in worte):
+        return False
+    # kaiscribe-gelerntes-einbauen-n2: „Pneumothorax.“ / „Jersey-Finger.“ – das Regionswort steckt nur im Namen der
+    # Diagnose; vorher verschwand der Satz ganz und im Ergebnis stand „Unauffälliger Befund.“
+    if any(_DIAGNOSE_MIT_REGION.search(w) for w in worte):
         return False
     return bool(worte) and all(w in cv._FUELL or w in _NUR_REGION_FUELL or cv.regionen(w) for w in worte)
 
@@ -2060,7 +2229,7 @@ _NB_INHALT_TITEL = [(re.compile(r"beinachse|\bhka\b|\bmad\b|mikulicz|genu (?:var
                      re.compile(r"knöchern|rippe|hemithorax", re.I))]
 # kaiscribe-normalsatz-endgueltig-n1 (RH12 20.12.2026): Lungen-/Pleura-Befund bei Thorax + knöchernem Hemithorax/Rippen →
 # Thorax-Abschnitt (auch mit Regionswort: „Pneumothorax“ nennt beide Abschnitte), nicht der zuletzt genannte Rippen-Teil
-_NB_LUNGE_SATZ = re.compile(r"pneumothora|hämatothora|haematothora|infiltrat|pneumoni|atelektas|lungenrundherd|"
+_NB_LUNGE_SATZ = re.compile(r"pneumothora|pleura visceralis|hämatothora|haematothora|infiltrat|pneumoni|atelektas|lungenrundherd|"
                             r"pleuraerguss|lungenemphysem|emphysem", re.I)
 _NB_THORAX_TITEL = re.compile(r"^(?:röntgen\s+(?:des\s+)?)?thorax", re.I)
 _NB_ORGAN = True      # Organ-Normalsatz ersetzen (Nur-Befund, kaiscribe-diagnose-beschreibung-n3)
@@ -3520,7 +3689,7 @@ def _nsa_wid(texte):
 
 # Organ quer über Abschnitte (Thorax + knöcherner Hemithorax/Rippen): Lungen-Befund irgendwo im Auftrag → Lunge aus dem
 # Normalsatz (Aufzählung gekürzt: „Anteile von Lunge, Herz und Mediastinum“ → „Anteile von Herz und Mediastinum“)
-_NSA_LUNGE_B = re.compile(r"pneumothora|hämatothora|haematothora|infiltrat|pneumoni|atelektas|lungenrundherd|"
+_NSA_LUNGE_B = re.compile(r"pneumothora|pleura visceralis|hämatothora|haematothora|infiltrat|pneumoni|atelektas|lungenrundherd|"
                           r"lungen\w*\s*(?:herd|metasta|fibros)|lungenemphysem|emphysem", re.I)
 _NSA_LUNGE_N = re.compile(r"(?<![\wäöüß])lunge(?:nfelder|n)?(?![\wäöüß])", re.I)
 
@@ -4042,7 +4211,7 @@ _FA_INSTABIL = re.compile(r"instabil|gefügelockerung|hypermobil", re.I)
 _FA_GLEITEN = re.compile(r"listhes|gleiten|wirbelgleit|versatz|ventralverschieb|dorsalverschieb|ventralverlager|dorsalverlager|"
                          r"instabil|gefügelockerung|ventralversatz|retroposition", re.I)
 _FA_NEG = re.compile(r"(?:^|\s)(?:kein\w*|ohne|nicht)\s", re.I)
-_FA_NORMAL = re.compile(r"^(?:Regelrechte Ausbiegung\b|Regelrechte Stellung in maximaler\b)", re.I)
+_FA_NORMAL = re.compile(r"^(?:Regelrechte Ausbiegung\b|Das Bewegungsdiagramm ist normal|Regelrechte Stellung in maximaler\b)", re.I)
 _FA_NORMAL_INSTABIL = re.compile(r"^(?:Physiologische, gleichgerichtete Form|Physiologisches Treppenphänomen)\b", re.I)
 _FA_KEIN_GLEITEN = re.compile(r"^Keine pathologischen? Ventral-?\s*(?:oder|und|bzw\.)\s*Dorsal", re.I)
 
@@ -4181,7 +4350,7 @@ def ansage(satz, teile, aktuell):
 # Nachtrag 3b (RH12 Kombi Thorax + knöcherner Hemithorax): Lunge/Pleura/Herz/Mediastinum-Befunde gehören in den
 # Thorax-Abschnitt, Rippen-/Knochenbefunde in den Hemithorax – beide Titel tragen die Region „thorax“, deshalb blieb der
 # Satz im zuletzt genannten Abschnitt (Pneumothorax im Hemithorax, nicht im Ergebnis).
-_TX_LUNGE = re.compile(r"pneumothorax|lunge|lappen|lingula|infiltrat|rundherd|stauung|emphysem|atelektas|kerley|"
+_TX_LUNGE = re.compile(r"pneumothorax|pleura visceralis|lunge|lappen|lingula|infiltrat|rundherd|stauung|emphysem|atelektas|kerley|"
                        r"mediastin|kardio|herz|hilus|hili\b|zwerchfell|retikul|interstiti|strukturvermehr|"
                        r"zeichnungsvermehr|pleuraerguss|verschattung|verdichtung|granulom|sinus|thoraxübersicht", re.I)
 _TX_KNOCHEN = re.compile(r"rippe|fraktur|kortikal|knöchern|kallus|frakt|fissur|osteolys|sternum|klavikul|clavicul|skapul", re.I)
@@ -4209,7 +4378,7 @@ _LUNGE_NORMAL = re.compile(r"Die\s+(?:übrigen\s+)?Lungenfelder\s+und\s+Gefäßz
                            r"(?:\s+und\s+Helligkeit)?\.")
 _LUNGE_BEFUND = re.compile(r"lunge|lappen|lingula|infiltrat|rundherd|herd\b|stauung|emphysem|atelektas|kerley|hilus|hili\b|"
                            r"retikul|interstiti|strukturvermehr|zeichnungsvermehr|verschattung|verdichtung|granulom|"
-                           r"pneumothorax|fibros|narbe|überbläh|transparenz", re.I)
+                           r"pneumothorax|pleura visceralis|fibros|narbe|überbläh|transparenz", re.I)
 _LUNGE_DIFFUS = re.compile(r"emphysem|stauung|fibros|lungengerüst|überbläh", re.I)
 _ZWERCHFELL_NORMAL = re.compile(r"Das\s+Zwerchfell\s+in\s+normaler\s+Lage\s+und\s+scharf\s+begrenzt\.\s*")
 _SINUS_NORMAL = re.compile(r"Die\s+Sinus\s+beidseits\s+frei\.")

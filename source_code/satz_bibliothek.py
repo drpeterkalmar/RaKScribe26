@@ -432,7 +432,7 @@ def anwenden(satz, teil="B", region=None, seite=None):
 _ZAHL = {"eins": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6}
 _ROEM = ["", "I", "II", "III", "IV", "V", "VI"]
 _TYP = r"(?P<t>VI|IV|V|I{1,3}|[1-6]|eins|zwei|drei|vier|fünf|sechs)(?P<z>\s?[abc])?"
-_TYP_BST = r"(?P<t>[ABC])(?P<z>\s?[1-3](?:\.\d)?)?"
+_TYP_BST = r"(?P<t>[ABCD])(?P<z>\s?[1-3](?:\.\d)?)?"
 _TYPWORT = r"(?:typ|grad|stadium|stufe|klasse)"
 _SEITE_K = r"(?:rechts|links|beidseits|rechtsseitig|linksseitig)"
 _KL_NICHT = re.compile(
@@ -542,6 +542,14 @@ def klassifikation(satz, titel, andere=()):
     if not funde or (len(funde) > 1 and funde[0][0].get("vorrang", 0) == funde[1][0].get("vorrang", 0)):
         return None                                              # nichts oder mehrdeutig
     e, (a, b, typ, zusatz) = funde[0]
+    if e.get("name_zuerst"):                                     # Ergebnis: Diagnose zuerst, dann die diktierte Beschreibung
+        rest = re.sub(r"(?:^|(?<=\s))(?:im\s+sinne\s+eine[rs]|vereinbar\s+mit(?:\s+einem)?|bei|mit|ein(?:es|em)?)$", "", s[:a].strip(" ,(–-"),
+                      flags=re.I).strip(" ,(–-")
+        nach = s[b:].strip(" )")
+        if not rest:
+            return None                                          # steht schon vorn
+        return {"id": e["id"], "befund": s + ".", "ergebnis": f"{e['diagnose']}{' ' + nach if nach and not nach.startswith(',') else nach}, {rest}.",
+                "weg": list(e.get("weg") or []), "zusatz": ""}
     if e["befund"].get("") == "{satz}":                          # nur ein Normalsatz wird falsch, Text wie diktiert
         return {"id": e["id"], "befund": s + ".", "ergebnis": s + ".", "weg": list(e.get("weg") or []), "zusatz": ""}
     s = _kl_kanon(s, e)
@@ -619,7 +627,8 @@ def klassifikation(satz, titel, andere=()):
     for rx, x in (e.get("ort_wort") or {}).items():              # „Subkapitale Schenkelhalsfraktur Garden III“
         if re.search(rx, diagnose, re.I):
             ort_b = x
-    f = {"ort": ort_b or e.get("ort_standard", ""), "diag": diagnose or e.get("diagnose", "")}
+    f = {"ort": ort_b or e.get("ort_standard", ""), "diag": diagnose or e.get("diagnose", ""),
+         "seite": " " + seite if seite else ""}                  # {seite}: Seite mitten im Satz statt am Ende
     h = re.findall(r"(?:C|Th|L|S)\s?\d{1,2}", ort) if e.get("hoehe") else []
     if e.get("hoehe") and h and len(h) != 2:
         return None
@@ -627,6 +636,7 @@ def klassifikation(satz, titel, andere=()):
     if h:
         ort = f"{h[0].replace(' ', '')}/{h[1].replace(' ', '')}"
         f["ort"] = ort
+    seite_fest = "{seite}" in bef
     bef = re.sub(r"\s+(?=[.,])", "", re.sub(r"\s+", " ", bef.format(**f))).strip()
     if _eigen_beschrieben(bef, [x for x in andere if x and " ".join(x.split()).rstrip(". ") != s]):
         return None
@@ -638,13 +648,13 @@ def klassifikation(satz, titel, andere=()):
     erg = [kopf, ort_e, klass] if e.get("hoehe") else [kopf, klass, ort_e]
     if e.get("erg_form"):
         am_ort = " " + seite if seite and "{ort} " in e["erg_form"] else ""      # „… des M. soleus links nach …“
-        erg = [e["erg_form"].format(t=typ + zusatz, ort=ort + am_ort, diag=kopf)]
+        erg = [" ".join(e["erg_form"].format(t=typ + zusatz, ort=ort + am_ort, diag=kopf).split())]
         seite_e = "" if am_ort else seite
     else:
         seite_e = seite
     anh = (zus if zus.startswith(",") else " " + zus) if zus else ""
     ts = re.findall(r"(?<![\wäöüß])(?:rechts|links|beidseits)(?![\wäöüß])", (titel or "").lower())
-    sb = "" if not seite or ts == [seite] else " " + seite         # Titel nennt die Seite schon
+    sb = "" if not seite or seite_fest or ts == [seite] else " " + seite         # Titel nennt die Seite schon
     anh_b = re.sub(r"^ mit ", " sowie ", anh) if re.search(r"(?<!\w)mit\s", bef) else anh   # nie „mit … mit …“
     gross = lambda x: x[:1].upper() + x[1:]  # noqa: E731
     return {"id": e["id"], "befund": gross(bef.rstrip(".") + sb + anh_b) + ".",

@@ -2193,7 +2193,9 @@ KL_ADJEKTIV = {2: "Geringgradige", 3: "Mäßiggradige", 4: "Hochgradige"}
 # Für die Befund-Erkennung der Widerspruchs-Wächter ist ein Tabellensatz die Arthrose selbst: seine Osteophyten, Zysten
 # und Sklerose sind kein umschriebener Befund, der Kortikalis-/Knochenstruktur-Normalsätze einschränkt (Georg 18.11.2026,
 # Nr. 34: „Glatte und scharfe Kontur der Kortikalis …“ bleibt neben „… mit multiplen Osteophyten …“). Sync: befundRegeln.ts
-_KL_TAB_RE = re.compile("|".join(re.escape(s[:-1]) for g, s in sorted(KL_TABELLE.items(), key=lambda x: -len(x[1])) if g),
+_KL_TAB_RE = re.compile("|".join(re.escape(s[:-1]) for g, s in sorted(KL_TABELLE.items(), key=lambda x: -len(x[1])) if g)
+                        # kaiscribe-gelerntes-einbauen-n2 (Georg 26.12.2026): Hausform rg „mit mäßigen Osteophyten“ (Grad 3)
+                        + "|" + re.escape(KL_TABELLE[3][:-1].replace("multiplen", "mäßigen")),
                         re.I)
 
 

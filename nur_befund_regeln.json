@@ -1897,5 +1897,191 @@
   "kuerzel": [
    "rg"
   ]
+ },
+ "hausform": {
+  "_doc": "kaiscribe-gelerntes-einbauen-n2 (Georg Riegler 26.12.2026 „ja passt“): Hausform als letzter Schritt des Nur-Befund-Wegs; Vorlagen, K&L-Tabelle und Prompt bleiben für alle anderen gleich. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort). nicht_wenn = vom Arzt selbst diktiert → bleibt. Rückweg: kuerzel leeren oder je Regel \"aktiv\": false.",
+  "kuerzel": [
+   "rg"
+  ],
+  "regeln": [
+   {
+    "id": "kl3-maessige-osteophyten",
+    "wo": "befund",
+    "muster": "((?<![\\wäöüß])[Mm]äßig(?:gradig)?er? Gelenks?spaltverschmälerung[^.\\n]*?)(?<![\\wäöüß])multiple(n?) Osteophyten",
+    "ersatz": "\\1mäßige\\2 Osteophyten",
+    "nicht_wenn": "multipl\\w*\\s+(?:\\w+\\s+)?osteophyt"
+   },
+   {
+    "id": "ohne-seitendifferenz",
+    "wo": "beide",
+    "muster": ",?\\s+ohne (?:Nachweis|Hinweis auf) eine[r]? Seitendifferenz",
+    "ersatz": "",
+    "nicht_wenn": "seitendifferenz"
+   },
+   {
+    "id": "southwick-nie-im-ergebnis",
+    "wo": "ergebnis",
+    "muster": "(?i)(?:,?\\s*(?:mit\\s+(?:einem\\s+)?|bei\\s+(?:einem\\s+)?)?)\\(?southwick-?\\s*winkels?(?:\\s+(?:von|beträgt|mit|rechts|links|ca\\.))*\\s*\\d+(?:,\\d+)?\\s*(?:°|grad)?\\)?",
+    "ersatz": ""
+   },
+   {
+    "id": "bild-wie-bei-sakroiliitis",
+    "wo": "ergebnis",
+    "muster": "^(\\s*(?:\\d+\\.\\s+|[-–•]\\s+)?)((?:Sehr\\s+geringe|Geringe|Geringgradige|Leichte|Mäßige|Mäßiggradige|Mittelgradige|Deutliche|Ausgeprägte|Hochgradige|Beginnende|Aktivierte|Aktive|Chronische))\\s+(Sa[kc]roiliitis)",
+    "ersatz": "\\1Bild wie bei ⟨\\2⟩r Sakroiliitis"
+   },
+   {
+    "id": "bild-einer-sakrumfraktur",
+    "wo": "ergebnis",
+    "titel": "kreuzbein|sa[kc]rum|becken|iliosa[kc]ral",
+    "muster": "^(\\s*(?:\\d+\\.\\s+|[-–•]\\s+)?)(?:(?:Bild\\s+)?[Vv]ereinbar mit (?:einer )?|Bild einer )?((?:(?:Nicht dislozierte|Dislozierte|Nichtdislozierte)\\s+)?(?:Sa[kc]rum-?\\s?[Ff]raktur|Kreuzbeinfraktur|Fraktur des (?:Os )?(?:Sa[kc]rums?|sa[kc]rum|Kreuzbeins)))",
+    "ersatz": "\\1Bild einer \\2"
+   },
+   {
+    "id": "lineae-transversae",
+    "wo": "beide",
+    "muster": "(?i)(?<![\\wäöüß])((?:der |die |den )?)(?:ar[ck]uären? linien|lineae arcuatae(?: ossis sacri)?)",
+    "ersatz": "\\1Lineae transversae ossis sacri",
+    "titel": "kreuzbein|sa[kc]rum|becken|iliosa[kc]ral|steiß|lenden"
+   },
+   {
+    "id": "linea-transversa",
+    "wo": "beide",
+    "muster": "(?i)(?<![\\wäöüß])((?:der |die |einer |eine )?)ar[ck]uären? linie(?!n)",
+    "ersatz": "\\1Linea transversa ossis sacri",
+    "titel": "kreuzbein|sa[kc]rum|becken|iliosa[kc]ral|steiß|lenden"
+   }
+  ]
+ },
+ "aufnahmen_vorlagen": {
+  "_doc": "kaiscribe-gelerntes-einbauen-n2 (Georg 14.07./24.07.2026, Telegram 10585/10545/31367, Einbau-Auftrag 26.12.2026): zusätzliche Aufnahmen mit eigenem Normalbefund von Georg. Nennt der Leistungstext (leistung) oder eine Ansage im Diktat (wort) die Aufnahme, wird im Abschnitt grund (Vorlagen-Schlüssel, titel_grund = Muster des Titels) Titel + Normaltext + Normal-Ergebnis getauscht (normalgeruest.aufnahmen_*). kombi = zusammen mit der Untersuchung in 2 Ebenen, allein = nur diese Aufnahme (Leistungstext beginnt damit bzw. „nur …“). dazu = diese Sätze kommen hinzu, wenn der Abschnitt schon verändert ist (nie überschreiben). Ohne Kürzel in kuerzel ändert sich nichts (kp aus). weg = widerspricht eine diktierte Aussage (wenn) dem Normalsatz (satz), fällt er weg bzw. wird zu ersatz; der Befund steht dann an seiner Stelle. {s} = Seite des Titels.",
+  "kuerzel": [
+   "rg"
+  ],
+  "vorlagen": [
+   {
+    "id": "lws-schraeg",
+    "grund": "lendenwirbelsäule_in_2_ebenen",
+    "titel_grund": "^Lendenwirbelsäule in 2 Ebenen",
+    "region": "LWS",
+    "region_wort": "lws|lendenwirbelsäule",
+    "leistung": "schräg|schraeg|schrg",
+    "wort": "(?:zusätzliche[nr]?\\s+)?schräg-?\\s*aufnahmen?",
+    "titel_wort": "schräg",
+    "kombi": {
+     "titel": "Lendenwirbelsäule in 2 Ebenen mit zusätzlichen Schrägaufnahmen",
+     "befund": "Harmonische Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander normal. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt begrenzt. Die Abgänge der Bogenwurzeln und die Dorn-, Quer- und Gelenkfortsätze sind regulär konfiguriert. Die Zwischenwirbelräume und der Spinalkanal sind normal weit. Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander. In den abgebildeten Weichteilen kein Hinweis auf Fremdkörper oder Verkalkungen.",
+     "dazu": "Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander.",
+     "ergebnis": "Regelrechte Darstellung der LWS. Regelrechte Darstellung der Interartikularportionen der LWK."
+    },
+    "allein": {
+     "titel": "Schrägaufnahmen der Lendenwirbelsäule",
+     "befund": "Reguläre Stellung der LWS. Die Lendenwirbelkörper sind nach Anzahl, Form, Struktur und Kontur regelrecht. Die Zwischenwirbelräume sind normal weit. Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander. Die Weichteile stellen sich unauffällig dar.",
+     "ergebnis": "Regelrechte Darstellung der Interartikularportionen der LWK."
+    },
+    "weg": [
+     {
+      "wenn": "spondylolys|interartikul|isthmus|pars\\s+interart|spaltbildung|wirbelbogen|bogenschluss|spina\\s+bifida",
+      "satz": "^Regelrechte Ausbildung der Interartikularportionen"
+     },
+     {
+      "wenn": "facettengelenk|facettenarthro|wirbelgelenk|spondylarthro|processus\\s+articular|gelenkfortsatz",
+      "satz": "^Die artikulierenden Flächen sind glatt"
+     },
+     {
+      "wenn": "facettengelenk|facettenarthro|wirbelgelenk|spondylarthro|processus\\s+articular|gelenkfortsatz",
+      "satz": "^Die Processus articulares sind anatomisch normal"
+     },
+     {
+      "wenn": "diskopath|osteochondros|bandscheib|zwischenwirbel|intervertebralr",
+      "satz": "^Die Zwischenwirbelräume und der Spinalkanal",
+      "ersatz": "Der Spinalkanal ist normal weit."
+     },
+     {
+      "wenn": "diskopath|osteochondros|bandscheib|zwischenwirbel|intervertebralr",
+      "satz": "^Die Zwischenwirbelräume sind normal weit"
+     },
+     {
+      "wenn": "listhes|ventralverschieb|dorsalverschieb|gleit",
+      "satz": "^Reguläre Stellung der LWS"
+     }
+    ]
+   },
+   {
+    "id": "bws-funktion",
+    "grund": "brustwirbelsäule_in_2_ebenen",
+    "titel_grund": "^Brustwirbelsäule in 2 Ebenen",
+    "region": "BWS",
+    "region_wort": "bws|brustwirbelsäule",
+    "leistung": "funktion|beugeaufn",
+    "wort": "(?:f[iu]nktions?-?\\s*aufnahmen?|beugeaufnahmen?)",
+    "titel_wort": "funktion",
+    "kombi": {
+     "titel": "Brustwirbelsäule in 2 Ebenen mit Funktionsaufnahmen",
+     "befund": "Harmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Die mitdargestellten Anteile der Rippen sind unauffällig. Regelrechte Ausbiegung der BWS bei den seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper. Physiologische, gleichgerichtete Form der Diskusräume bei den Beugeaufnahmen. Das Bewegungsdiagramm ist normal. In den abgebildeten Weichteilen keine röntgenschattengebenden Fremdkörper.",
+     "dazu": "Regelrechte Ausbiegung der BWS bei den seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper. Physiologische, gleichgerichtete Form der Diskusräume bei den Beugeaufnahmen. Das Bewegungsdiagramm ist normal.",
+     "ergebnis": "Regelrechte Darstellung der BWS. Regelrechte Beugefähigkeit der BWS ohne Nachweis segmentaler Veränderungen."
+    },
+    "allein": {
+     "titel": "Funktionsaufnahmen der Brustwirbelsäule",
+     "befund": "Regelrechte Ausbiegung der BWS bei den seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper. Physiologische, gleichgerichtete Form der Diskusräume bei den Beugeaufnahmen. Das Bewegungsdiagramm ist normal.",
+     "ergebnis": "Regelrechte Beugefähigkeit der BWS ohne Nachweis segmentaler Veränderungen."
+    },
+    "weg": [
+     {
+      "wenn": "rippe|costa",
+      "satz": "^Die mitdargestellten Anteile der Rippen"
+     }
+    ]
+   },
+   {
+    "id": "knie-tunnel",
+    "grund": "kniegelenk_in_2_ebenen",
+    "titel_grund": "^Kniegelenke?(?: rechts| links| beidseits)? in 2 Ebenen",
+    "region": "Knie",
+    "region_wort": "knie|kniegelenke?s?",
+    "leistung": "tunnel(?!syndrom)|rosenberg|frik",
+    "wort": "(?:tunnel-?\\s*aufnahmen?(?:\\s+nach\\s+rosenberg)?|rosenberg-?\\s*aufnahmen?|aufnahmen?\\s+nach\\s+rosenberg)",
+    "titel_wort": "tunnel",
+    "kombi": {
+     "titel_dazu": " und Tunnelaufnahme",
+     "dazu": "Regelrechte Darstellung der Interkondylenhöcker und der Fossa intercondylaris.",
+     "ergebnis": "Regelrechte Darstellung des Kniegelenkes{s}. Normale Darstellung des Kniegelenkspaltes und der Kreuzbandregion."
+    },
+    "allein": {
+     "titel": "Tunnelaufnahme des Kniegelenkes",
+     "befund": "Anatomisch normale Form und Stellung des abgebildeten Kniegelenkes. Die gelenkbildenden Flächen sind kongruent und glatt und scharf begrenzt. Keine Konturunterbrechung. Regelrechte Darstellung der Interkondylenhöcker und der Fossa intercondylaris. Normal weiter Gelenkspalt ohne Nachweis freier Gelenkkörper oder intraartikulärer Verkalkungen. Unauffällige Darstellung von Femur, Tibia und Fibula. Regelrechte Weichteile.",
+     "ergebnis": "Normale Darstellung des Kniegelenkspaltes und der Kreuzbandregion."
+    },
+    "weg": [
+     {
+      "wenn": "interkond|intercond|eminentia|kreuzband|notch",
+      "satz": "^Regelrechte Darstellung der Interkondylenhöcker"
+     },
+     {
+      "wenn": "gelenkk(?:ö|oe)rper|gelenkskörper|chondromatos|chondrokalz|meniskusverkalk",
+      "satz": "^Normal weiter Gelenkspalt ohne Nachweis",
+      "ersatz": "Normal weiter Gelenkspalt."
+     },
+     {
+      "wenn": "arthros|gelenkspaltv|gelenksspaltv|gelenkspalt\\s+versch",
+      "satz": "^Normal weiter Gelenkspalt ohne Nachweis",
+      "ersatz": "Kein Nachweis freier Gelenkkörper oder intraartikulärer Verkalkungen."
+     },
+     {
+      "wenn": "arthros",
+      "satz": "^Die gelenkbildenden Flächen sind kongruent"
+     },
+     {
+      "wenn": "fraktur|ausriss|infraktion|fissur",
+      "satz": "^Keine Konturunterbrechung"
+     },
+     {
+      "wenn": "erguss|weichteilschwell|bakerzyste|baker-zyste",
+      "satz": "^Regelrechte Weichteile"
+     }
+    ]
+   }
+  ]
  }
 }

@@ -240,6 +240,48 @@ def klassifikation_an(kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in (regeln().get("klassifikation_wortlaut") or {}).get("kuerzel") or []]
 
 
+_HF_KLEIN = re.compile(r"⟨([^⟩]*)⟩")
+
+
+def hausform(text, diktat="", kuerzel=None, teil=None):
+    """kaiscribe-gelerntes-einbauen-n2 (Georg Riegler 26.12.2026): Georgs Hausform als LETZTER Schritt – Schalter
+    nur_befund_regeln.json „hausform“ (rg). regeln = [{id, wo: befund|ergebnis|beide, muster, ersatz, titel, nicht_wenn}];
+    nicht_wenn (im Diktat) = der Arzt hat es selbst so gesagt, der Satz bleibt. „⟨1. Gruppe⟩“ im Ersatz = klein geschrieben.
+    Vorlagen, K&L-Tabelle und KI-Prompt bleiben für alle anderen Ärzte unverändert. teil: einzelner Satz ohne Überschriften."""
+    h = regeln().get("hausform") or {}
+    if not text or not _schalter_kuerzel(h, kuerzel):
+        return text
+    diktat = "\n".join(diktat) if not isinstance(diktat, str) else diktat
+    zeilen, titel, wo = text.split("\n"), "", teil or "befund"
+    for i, z in enumerate(zeilen):
+        st = z.strip()
+        if st.startswith("## "):
+            x = st[3:].strip().lower().rstrip(":")
+            if x in ("befund", "ergebnis"):
+                wo = x
+            else:
+                titel = st[3:]
+            continue
+        if not st or st.startswith("⚠"):
+            continue
+        for r in h.get("regeln") or []:
+            if r.get("aktiv", True) is False or r.get("wo", "beide") not in ("beide", wo) \
+                    or (r.get("titel") and titel and not re.search(r["titel"], titel, re.I)) \
+                    or (r.get("nicht_wenn") and re.search(r["nicht_wenn"], diktat, re.I)):
+                continue
+            z = re.sub(r["muster"], lambda m, e=r["ersatz"]: _HF_KLEIN.sub(
+                lambda k: k.group(1).lower(), re.sub(r"\\(\d)", lambda n: m.group(int(n.group(1))) or "", e)), z)
+        zeilen[i] = z
+    return "\n".join(zeilen)
+
+
+def _schalter_kuerzel(eintrag, kuerzel=None):
+    """Gilt ein Schalter {kuerzel: […]} in diesem Lauf? In der Übung zählt, wer angemeldet ist, nicht der Arzt des Falls."""
+    u = gd.UEBUNG.get() if gd is not None else False
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+    return bool(k) and k in [str(x).strip().lower() for x in (eintrag or {}).get("kuerzel") or []]
+
+
 def hoerfehler(t):
     """Sichere Hörfehler des diktierenden Arztes ersetzen (ohne Lauf-Kürzel, bei anderen Ärzten: unverändert)."""
     k = hoerfehler_kuerzel()
@@ -2259,6 +2301,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
 
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
              leistungen=None, antworten=None, kuerzel=None):
+    intern, ereignisse = ng.aufnahmen_ansage(intern, ereignisse, templates, kuerzel)   # „mit Schrägaufnahmen“, „Tunnelaufnahme“
     marke = _LAUF_KUERZEL.set(kuerzel)
     marke_an = _AN_TITEL.set(_an_titel_setzen(intern))
     marke_eh = _AN_EINHEIT.set(frozenset())
@@ -2927,6 +2970,13 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
+    hf_dikt = [s.text for s in D if s.herkunft not in _VORSCHLAG] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+    intern_neu = ng.aufnahmen_abgleich(intern_neu, [schreibweisen_nb(_um(s.text, um)) for s in D], kuerzel)   # Schräg-/Tunnelaufnahme
+    vor_hf = intern_neu                        # kaiscribe-gelerntes-einbauen-n2: Hausform (rg) als letzter Schritt
+    intern_neu = hausform(intern_neu, hf_dikt, kuerzel)
+    if intern_neu != vor_hf:
+        gek = gek + [hausform(x, hf_dikt, kuerzel, teil=t) for x in gek for t in ("befund", "ergebnis")]
+        st.beschrieben = [hausform(x, hf_dikt, kuerzel, teil="befund") for x in st.beschrieben or []]
     st.intern = intern_neu
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
@@ -2958,6 +3008,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     st.gekoppelt = _bereiche(st.text, gek)
     st.rot = _bereiche(st.text, st.rot)
     menge = ng.normal_saetze(templates, intern)
+    if intern_neu != vor_hf:                   # Normalsatz in Hausform bleibt grau
+        menge |= ng.normal_saetze({}, hausform("\n".join(x for x in vor_hf.split("\n") if ng.graue_stellen(x, menge)),
+                                               hf_dikt, kuerzel))
     st.grau = [[a, e] for a, e in ng.graue_stellen(st.text, menge)
                if not any(a < d2 and d1 < e for d1, d2 in st.diktiert + st.gekoppelt + st.standard)]
     if lv is not None and lv.befehl in ("alles", "rest"):
