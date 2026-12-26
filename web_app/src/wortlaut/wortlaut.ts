@@ -31,6 +31,29 @@ export type KetteErgebnis = { fassung?: string; text: string; hinweise: string[]
   b?: string[]; e?: string[]; normal?: Normalsatz[]; fehlt?: string[] };
 export type Antworten = Record<string, string | { ohne_ki: string }>;
 
+/** „Alle Befunde“ (kaiscribe-wortlaut-alle-befunde-n1, Georg 26.12.2026, nur rg): Text je Zeile; n = [Normalsatz, fällt weg, eigener Satz]. */
+export type Text = { q: string; b: string[]; e: string[]; n: [string, boolean, string][]; bestaetigt: boolean; zurueck: boolean; kl?: number };
+export type Aussprache = { ok: boolean; gehoert: string; gelernt: [string, string][]; hinweis: string; zeit?: string };
+export type Alle = { reihe: string[]; texte: Record<string, Text>; aussprache: Record<string, Aussprache>; geuebt: string[] };
+export type TextRuf = { was: 'passt' | 'zurueck' } | { was: 'satz'; teil: 'B' | 'E'; alt: string; neu: string; schreiben?: boolean }
+  | { was: 'normal'; satz: string } | { was: 'normalsatz'; satz: string; neu: string; schreiben?: boolean };
+
+export const textFortschritt = (a: Alle): { erledigt: number; gesamt: number } => {
+  const t = Object.values(a.texte);
+  return { erledigt: t.filter(x => x.bestaetigt).length, gesamt: t.length };
+};
+export function geuebtFortschritt(zeilen: Zeile[], geuebt: Set<string>): { erledigt: number; gesamt: number } {
+  const k = new Set(zeilen.map(z => z.key));
+  return { erledigt: [...k].filter(x => geuebt.has(x)).length, gesamt: k.size };
+}
+/** Nächste noch nicht geübte Zeile im Blatt nach `nach`, sonst null. */
+export function naechsteUngeuebte(b: Blatt, geuebt: Set<string>, nach: string): string | null {
+  const i = b.zeilen.findIndex(z => z.key === nach);
+  return [...b.zeilen.slice(i + 1), ...b.zeilen.slice(0, Math.max(i, 0))].find(z => z.key !== nach && !geuebt.has(z.key))?.key ?? null;
+}
+/** So viele Zeilen zeichnen, dass die erste offene mit Vorlauf sichtbar ist (der Rest kommt beim Rollen). */
+export const ersteSeite = (a: Alle): number => Math.max(0, a.reihe.findIndex(k => a.texte[k] && !a.texte[k].bestaetigt)) + 40;
+
 export const BALKEN = 'ÜBUNG – Wortlautliste · nichts geht in die Ordi';
 /** Pause, die eine Aufnahme beendet (nach erkannter Sprache), und Grenzen. */
 export const PAUSE_MS = 1200;
@@ -139,7 +162,7 @@ export class WortlautDienst {
     const j = await this.rufen<{ token: string; kuerzel: string }>('/api/anmelden', { wechsel: code });
     this.token = j.token; this.kuerzel = j.kuerzel; return j;
   }
-  liste() { return this.rufen<{ liste: Liste; stand: Stand; kuerzel: string; stt_rest_s: number }>('/api/wortlaut/liste'); }
+  liste() { return this.rufen<{ liste: Liste; stand: Stand; kuerzel: string; stt_rest_s: number; alle?: Alle }>('/api/wortlaut/liste'); }
   befund(key: string, diktat: string, antworten: Antworten) {
     return this.rufen<KetteErgebnis>('/api/wortlaut/befund', { key, diktat, antworten });
   }
@@ -166,6 +189,12 @@ export class WortlautDienst {
     return this.rufen<Verstehen>('/api/wortlaut/verstehen', { key, diktat, satz, ...(antwort === undefined ? {} : { antwort }) });
   }
   bestaetigen(key: string) { return this.rufen<{ ok: boolean; pruefen?: string[] }>('/api/wortlaut/bestaetigen', { key }); }
+  /** „Alle Befunde“: eine Änderung am Text der Zeile. */
+  text(key: string, d: TextRuf) { return this.rufen<{ text: Text; meldung: string }>('/api/wortlaut/text', { key, ...d }); }
+  /** Übrige Reiter: Gesprochenes lernen bzw. eben Gelerntes zurücknehmen – ändert nie den Text. */
+  aussprache(key: string, d: { diktat: string } | { entlernen: string }) {
+    return this.rufen<{ aussprache: Aussprache; geuebt: string[] }>('/api/wortlaut/aussprache', { key, ...d });
+  }
   /** STT-Deckel der Übung: Rest abfragen (0) bzw. Sekunden buchen. */
   stt(sekunden: number) { return this.rufen<{ stt_rest_s: number }>('/api/stt', { sekunden }); }
   /** Übungsfälle (zurück): Einmal-Code für die andere Seite. */

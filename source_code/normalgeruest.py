@@ -4697,7 +4697,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 umgeschrieben[s] = rumpf
                 if abw:
                     hinweise.append(f"„{s[:50]}“ – Seite „{abw}“ weicht vom Titel ab, im Text weggelassen (bitte prüfen)")
-        klass = None
+        klass, text_wl = None, False            # text_wl: Georgs bestätigter Text aus „Alle Befunde“ (nur Übung) – immer ein Befund
         erg_wl = ""                             # kaiscribe-rh76-n1: eigener Ergebnis-Wortlaut (Tendinose/Kalk Röntgen)
         if alle_punkte and _NB_WEITER:
             tr = tendinose_roentgen(rumpf, teile[i]["titel"])
@@ -4711,13 +4711,14 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             if klass:                           # kaiscribe-gelerntes-einbauen-n1: Typ → Beschreibung, Diagnose ins Ergebnis
                 rumpf, erg_wl = klass["befund"], klass["ergebnis"]
                 umgeschrieben[s] = rumpf
-        if alle_punkte and _NB_WEITER and not erg_wl:
+                text_wl = klass["id"].startswith("text:")
+        if alle_punkte and _NB_WEITER and not erg_wl and not text_wl:
             ew = emphysem_wortlaut(rumpf, teile[i]["titel"]) or befund_bewertung(rumpf, teile[i]["titel"])
             if ew:
                 rumpf, erg_wl = ew
                 umgeschrieben[s] = rumpf
         leber_echo = False
-        if alle_punkte and _NB_WEITER and not erg_wl:   # kaiscribe-rh76-n2: Steatosis hepatis → Wortlaut-Beschreibung
+        if alle_punkte and _NB_WEITER and not erg_wl and not text_wl:   # kaiscribe-rh76-n2: Steatosis hepatis → Wortlaut-Beschreibung
             sw = steatose_wortlaut(rumpf, teile[i]["titel"])
             ww = None if sw else wirbelsaeule_wortlaut(rumpf, teile[i]["titel"])
             if ww:
@@ -4741,13 +4742,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             continue                            # nur der Regionsname („Kniegelenk.“) – wählt den Abschnitt
         # kaiscribe-diagnose-beschreibung-n3: „Intakte Knie-TEP in regelrechter Stellung.“ ist kein „Knie unauffällig“
         # (TEP/Prothese/Zustand nach … sind Befunde) – vorher verschwand der Satz ganz
-        if alle_punkte and _NB_ORGAN and hat_kopf and _nur_normal(rumpf) and not relevant(rumpf) \
+        if alle_punkte and _NB_ORGAN and hat_kopf and not text_wl and _nur_normal(rumpf) and not relevant(rumpf) \
                 and len(re.findall(r"[A-Za-zÄÖÜäöüß]{2,}", rumpf)) >= 4 and _organ_normal_wortlaut(teile[i], rumpf):
             diktiert_saetze.append(rumpf)       # n5 (RH83): „Das einschallbare Pankreas ist unauffällig.“ wörtlich statt
             teile[i]["bestaetigt"] = True       # „Das Pancreas sonomorphologisch unauffällig.“ (Georg: diktiert = wörtlich)
             continue
-        if (hat_kopf and _nur_normal(rumpf) and not (alle_punkte and relevant(rumpf))) \
-                or (alle_punkte and (_NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf))):
+        if not text_wl and (hat_kopf and _nur_normal(rumpf) and not (alle_punkte and relevant(rumpf))) \
+                or (alle_punkte and not text_wl and (_NB_NORMAL_SATZ.match(rumpf.strip()) or _nb_bestaetigung(rumpf))):
             teile[i]["bestaetigt"] = True       # „Knie unauffällig“: Normaltext bestätigt (nicht mehr grau)
             continue
         ord_n = None
@@ -4886,6 +4887,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                                                 # der Schräg-/Neuroforamenaufnahmen (statt „Regelrechte Darstellung der HWS.“)
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
+        if text_wl and not erg_wl and klass.get("eigen"):
+            ist_punkt = False                   # Ergebnis in „Alle Befunde“ selbst gelöscht: nur Beschreibung
         # kaiscribe-ergebnis-aufzaehlung-n1: Komma-Kette „in einer Wurst“ → je eigenständige Aussage ein Ergebnispunkt
         einh = [seite_erg + erg_wl] if erg_wl else (   # kaiscribe-rh76-n1: Tendinose/Kalk-Wortlaut fürs Ergebnis
             ergebnis_einheiten(seite_erg + _erg_satz(rumpf), listhesis=an_neu) if (aufzaehlen and alle_punkte and not ord_n)

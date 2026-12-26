@@ -654,7 +654,10 @@ def _text(dienst, k, key, body):
         geruest_text(dienst, k, zeile(key))                         # rechnet außerhalb der Sperre vor
     with _SPERRE_TEXT:
         d = stand_lesen(dienst.basis, k)
-        m = WT.aendern(d, key, dict(body, zeit=_jetzt()), regel)
+        neu = str(body.get("neu") or "")
+        if neu and not body.get("schreiben"):                       # gesprochen: schon gelernte Aussprache gilt auch hier
+            neu = WT.gelernt(WH._person(neu, k, _ks(dienst)), d)    # noqa: SLF001
+        m = WT.aendern(d, key, dict(body, neu=neu, zeit=_jetzt()), regel)
         if m is None:
             return None
         if key in (d.get("texte") or {}) or body.get("was") == "zurueck":

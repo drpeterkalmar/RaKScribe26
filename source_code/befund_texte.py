@@ -41,7 +41,8 @@ _STATUS = re.compile(r"(?<![\wäöüß])(?:zustand\s+nach|status\s+post|z\.\s?n\
 # Grad-Wörter: Stamm, gebeugt nur, was hier steht. „bis“ verbindet zwei Stufen zu einer Angabe.
 _G = (r"(?:(?:gering|mäßig|mässig|mittel|hoch|höher|höchst|leicht)gradig|mäßig|mässig|gering(?:fügig)?|leicht|deutlich|stark|ausgeprägt|"
       r"schwer|massiv|fortgeschritten|beginnend|inzipient|initial|diskret|minimal|dezent|zart|klein|groß|flachbogig|angedeutet|grenzwertig)")
-_GRAD = re.compile(rf"(?<![\w{_W}-])(?:(?:gering|mäßig|mässig|mittel)-?\s+bis\s+)?{_G}(e[nrms]?)?(?:\s+bis\s+{_G}(?:e[nrms]?)?)?(?![\w{_W}])", re.I)
+# „6 mm große …“, „kleines Becken“, „minimaler T-Wert“ sind kein Grad
+_GRAD = re.compile(rf"(?<![\w{_W}-])(?<!mm\s)(?<!cm\s)(?!klein\w*\s+becken|minimale\s+t-wert)(?:(?:gering|mäßig|mässig|mittel)-?\s+bis\s+)?{_G}(e[nrms]?)?(?:\s+bis\s+{_G}(?:e[nrms]?)?)?(?![\w{_W}])", re.I)
 _FLACH = re.compile(r"(?<![\wäöüß])flach(?=\s+(?:(?:rechts|links)-?\s?)?(?:konvex|s-förmig))", re.I)
 _WIRBEL = r"(?:HWK|BWK|LWK|SWK|Th|C|L|S)\s?\d{1,2}(?:\s?[/-]\s?(?:HWK|BWK|LWK|SWK|Th|C|L|S)?\s?\d{1,2})?"
 _ABSCHN = (r"(?:(?:in|an|auf)\s+)?(?:de[rn]|allen|beiden|mehreren)?\s*(?:(?:ober|unter|mittler|caudal|kaudal|cranial|kranial)e[nr]\s+)?"
@@ -459,7 +460,7 @@ def vorlage_aus(text):
     Höhe und Maß werden nie fest gemerkt – sie kommen immer aus dem Diktat; nicht Diktiertes entfällt."""
     t = _KONVEX.sub("<Seite>", _FLACH.sub("flachbogige", " ".join((text or "").split())))
     t = re.sub(rf"(?<![\w{_W}])(?:in\s+Höhe\s+|auf\s+Höhe\s+)?{_WIRBEL}(?:\s*(?:,|und|sowie|bis|gegenüber|-)\s*{_WIRBEL})*(?![\w{_W}])", "<Höhe>", t)
-    t = re.sub(r"(?<![\w.,])\d+(?:[.,]\d+)?(?=\s?(?:mm|cm|°|%))", "<Wert>", t)
+    t = re.sub(r"(?<![\w.,])\d+(?:[.,]\d+)?(?=\s?(?:mm(?!²)|cm(?!²)|°|%))", "<Wert>", t)
     t = re.sub(r"(?<![\wäöüß])(der|des|dem|die|das)\s+(?:rechte|linke)[nrms]?(?![\wäöüß])", r"\1 <Seite>", t)
     t = re.sub(r"(?<![\wäöüß])(?:rechts|links|beidseits|beiderseits|bds\.?)(?![\wäöüß])", "<Seite>", t)
     return _GRAD.sub("<Grad>", t)

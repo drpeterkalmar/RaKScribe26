@@ -325,6 +325,10 @@ def _sofort(t, regeln):
     return t
 
 
+def gelernt(t, d):
+    return _sofort(t, d.get("hoerfehler") or [])
+
+
 def lernen(d, key, gehoert, zeit, feste=(), lex=frozenset(), person=lambda t: t):
     """Gesprochene Zeile gegen ihren Beispielsatz → Eintrag für aussprache[key]. Ändert d (hoerfehler, woerter, aussprache)."""
     z = _CACHE["zeilen"][key]

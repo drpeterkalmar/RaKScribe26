@@ -78,6 +78,17 @@ body { margin: 0; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-ser
 .wl-kuerzel { display: flex; gap: 8px; }
 .wl-kuerzel button, .wl-gross { flex: 1; min-height: 48px; border-radius: 10px; border: 1px solid #ccd; background: #f7f7fa; font: 600 17px system-ui, sans-serif; cursor: pointer; }
 .wl-kuerzel button.an, .wl-gross { background: #1b1f27; color: #fff; border-color: #1b1f27; }
+.wl-tz { cursor: default; content-visibility: auto; contain-intrinsic-size: auto 260px; }
+.wl-tz:active { transform: none; }
+.wl-platz { font-style: normal; color: #1d4f91; background: #e8f0fb; border-radius: 5px; padding: 0 4px; }
+.wl-marke { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 8px; background: #ffe9c7; color: #6b3f00; font-size: 14px; font-weight: 600; }
+.wl-passt { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.wl-passt .wl-fertig { min-width: 110px; }
+.wl-passt .wl-zurueck { margin-top: 0; }
+.wl-ok { color: #0b6e4f; font-weight: 600; }
+.wl-nlbl { align-self: flex-start; min-height: 44px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 14px; color: #556; text-align: left; cursor: pointer; }
+.wl-nurtext { color: #445; font-size: 14px; }
+.wl-mehr { padding: 16px; text-align: center; color: #889; }
 @media (max-width: 760px) {
   .wl-z { grid-template-columns: 34px minmax(0, 1fr); }
   .wl-erg { grid-column: 2; }
