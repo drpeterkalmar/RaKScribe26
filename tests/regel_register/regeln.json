@@ -5143,7 +5143,7 @@
      "def satz_uebertragen("
     ],
     "source_code/nur_befund.py": [
-     "wr.anwenden(intern_neu, intern, dikt, kuerzel)"
+     "wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz)"
     ],
     "tests/offline/test_wortlaut_antippen.py": [
      "C1 {g} Coxarthrose {seite}",
@@ -5200,6 +5200,32 @@
     ]
    },
    "nur_rg": "Persönlicher Wortlaut Georgs (Wortlaut-Training); von kp ist noch keine Zeile bestätigt."
+  },
+  {
+   "id": "wortlaut-jeder-satz-aenderbar",
+   "titel": "Wortlautliste: jeder Satz ist änderbar (sprechen/schreiben/leer = fällt weg/+ Satz/Zurück). Der Vorschlag der Automatik bleibt, die Wahl des Arztes („trotzdem behalten“/„trotzdem weg“) geht vor und gilt nach der Bestätigung bei dieser Diagnose – auch wenn der Vorlagensatz ihr widerspricht. Widerspricht eine ANDERE Diagnose desselben Befunds, fällt der Satz dort weiter weg (normalsatz-endgueltig). Hörfehler werden gegen die Zeile verstanden; Grad, Seite, Höhe und Zahl nie geraten, eine andere Diagnose nie umgebogen.",
+   "quelle": "Georg Riegler 26.12.2026 (Übung, Wortlautliste) – kaiscribe-wortlaut-frei-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter wortlaut_antippen (rg); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/wortlaut_regeln.py": [
+     "def _frei(",
+     "trotzdem"
+    ],
+    "tools/uebung/wortlaut_hoeren.py": [
+     "def verstehen(",
+     "def unstimmig("
+    ],
+    "web_app/src/wortlaut/WortlautApp.tsx": [
+     "trotzdem behalten",
+     "+ Satz"
+    ],
+    "tests/offline/test_wortlaut_frei.py": [
+     "C4",
+     "A6"
+    ]
+   }
   }
  ],
  "verworfen": [
