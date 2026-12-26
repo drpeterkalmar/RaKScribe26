@@ -526,15 +526,62 @@ def _aggravation(s, titel):
                         f"(von {m['x']} mm auf {m['y']} mm)."}
 
 
+_SSP_ART = re.compile(r"(?<![\wäöüß])(partial-?\s*ruptur|transmural-?\s*ruptur|transmurale\s+ruptur|partielle\s+ruptur)(?![\wäöüß])", re.I)
+_SSP_LAGE = re.compile(r"(?<![\wäöüß])(?:gelenk(?:s)?seitig|bursa-?\s*seitig|interstitiell)(?:e[rn]?)?(?![\wäöüß])", re.I)
+_SSP_DRITTEL = re.compile(r"(?<![\wäöüß])(?:im|am)\s+(anterioren|mittleren|posterioren)\s+drittel(?![\wäöüß])", re.I)
+_SSP_FOOT = re.compile(r"(?<![\wäöüß])(?:am|im\s+bereich\s+des)\s+foot-?\s*prints?(?![\wäöüß])", re.I)
+_SSP_AP = re.compile(r"(?:anterior-?\s*(?:nach\s+)?posterior|a\.?\s?p\.?)\s*:?\s*(?:mit\s+|von\s+)?(\d+(?:,\d+)?)\s*mm", re.I)
+_SSP_LO = re.compile(r"longitudinal\s*:?\s*(?:mit\s+|von\s+)?(\d+(?:,\d+)?)\s*mm", re.I)
+_SSP_MM = re.compile(r"(\d+(?:,\d+)?)\s*(?:mm\s*)?(?:x|×|mal)\s*(\d+(?:,\d+)?)\s*mm", re.I)
+_SSP_REST = re.compile(r"(?<![\wäöüß])(?:an|der|die|des|zeigt|sich|eine[r]?|mit|und|einer|ausdehnung|größe|von|supraspinatus-?\s*sehne|"
+                       r"rechts|links)(?![\wäöüß])|[\s().,:;x-]", re.I)
+
+
+def _ssp_riss(s, titel):
+    """kaiscribe-gelerntes-einbauen-n2, Lehrbuch „Schema für Risse der Supraspinatussehne“ (Georg 29.07.2026): ein Satz mit
+    fester Reihenfolge, nur diktierte Teile; Ergebnis kurz (Rissart + Lage). Jedes weitere Wort („inkomplett“, eine
+    Ursache, Retraktion) → wörtlich."""
+    if not (re.search(r"schulter", titel or "", re.I) and re.search(r"sono|ultraschall", titel or "", re.I)
+            and re.search(r"supraspinatus-?\s*sehne", s, re.I)):
+        return None
+    art = _SSP_ART.findall(s)
+    lage, dr, foot = _SSP_LAGE.findall(s), _SSP_DRITTEL.findall(s), _SSP_FOOT.search(s)
+    ap, lo, mm = _SSP_AP.search(s), _SSP_LO.search(s), _SSP_MM.search(s)
+    if len(art) != 1 or len(lage) > 1 or len(dr) > 1:
+        return None
+    rest = s
+    for rx in (_SSP_ART, _SSP_LAGE, _SSP_DRITTEL, _SSP_FOOT, _SSP_AP, _SSP_LO, _SSP_MM, _SSP_REST):
+        rest = rx.sub(" ", rest)
+    if rest.strip():
+        return None
+    art = "Transmuralruptur" if art[0].lower().startswith("trans") else "Partialruptur"
+    lage = re.sub(r"\s+|-", "", re.sub(r"e[rn]?$", "", lage[0].lower())) if lage else ""
+    lage = {"gelenkseitig": "gelenksseitig"}.get(lage, lage)
+    seite = re.search(r"(?<![\wäöüß])(?:rechts|links)(?![\wäöüß])", s, re.I)
+    seite = " " + seite.group(0).lower() if seite and seite.group(0).lower() not in (titel or "").lower() else ""
+    masse = [f"anterior-posterior: {ap.group(1)} mm"] if ap else []
+    masse += [f"longitudinal: {lo.group(1)} mm"] if lo else []
+    if mm and not masse:
+        masse = [f"{mm.group(1)} x {mm.group(2)} mm"]
+    ort = " ".join(x for x in ((f"im {dr[0].lower()} Drittel" if dr else ""), "am Foot-Print" if foot else "", lage) if x)
+    return {"id": "ssp-riss", "zusatz": "", "weg": [],
+            "befund": f"An der Supraspinatussehne{seite} zeigt sich{' ' + ort if ort else ''} eine {art}"
+                      + (f" (Ausdehnung: {'; '.join(masse)})" if masse else "") + ".",
+            "ergebnis": f"{art} der Supraspinatussehne{' ' + lage if lage else ''}{seite}."}
+
+
 def klassifikation(satz, titel, andere=()):
     """Diktierter Satz im Abschnitt titel → {"id", "befund", "ergebnis", "weg": [Normalsatz-Muster]} oder None (Satz bleibt
     wörtlich). andere = die übrigen diktierten Sätze: eine eigene Beschreibung des Arztes hat Vorrang."""
     s = " ".join((satz or "").split()).strip().rstrip(".").strip()
-    if not s or len(s) > 160 or _KL_NICHT.search(s) or re.search(r"mamma|mammogra|dexa|densito", titel or "", re.I):
+    if not s or len(s) > 260 or _KL_NICHT.search(s) or re.search(r"mamma|mammogra|dexa|densito", titel or "", re.I):
         return None
     ag = _aggravation(s, titel)
     if ag:
         return ag
+    ssp = _ssp_riss(s, titel)
+    if ssp or len(s) > 160:
+        return ssp
     funde = [(e, k) for e in _kl_index() if e["_titel"].search(titel or "") and not e["_nicht"].search(titel or "")
              for k in [_kl_treffer(s, e)] if k]
     mit_typ = [x for x in funde if x[0].get("typen")]
@@ -551,7 +598,14 @@ def klassifikation(satz, titel, andere=()):
         return {"id": e["id"], "befund": s + ".", "ergebnis": f"{e['diagnose']}{' ' + nach if nach and not nach.startswith(',') else nach}, {rest}.",
                 "weg": list(e.get("weg") or []), "zusatz": ""}
     if e["befund"].get("") == "{satz}":                          # nur ein Normalsatz wird falsch, Text wie diktiert
-        return {"id": e["id"], "befund": s + ".", "ergebnis": s + ".", "weg": list(e.get("weg") or []), "zusatz": ""}
+        erg = s
+        if e.get("erg_fest"):                                    # Lehrbuch: feste Ergebnis-Bezeichnung, „mit …“ ohne Maß bleibt
+            m = re.search(r"\s(?:mit|und|sowie)\s[^\d]*$", s[b:])
+            sd = re.search(r"(?<![\wäöüß])(?:rechts|links|beidseits)(?![\wäöüß])", s, re.I)
+            sd = " " + sd.group(0).lower() if sd and sd.group(0).lower() not in (titel or "").lower() else ""
+            erg = e["erg_fest"] + sd + (m.group(0) if m and not re.search(r"rechts|links|beidseits", m.group(0), re.I) else "")
+        return {"id": e["id"], "befund": s + ".", "ergebnis": erg + ".", "weg": list(e.get("weg") or []), "zusatz": "",
+                "vorn": bool(e.get("vorn"))}
     s = _kl_kanon(s, e)
     schl = typ + zusatz if typ + zusatz in e["befund"] else typ
     bef = e["befund"].get(schl)

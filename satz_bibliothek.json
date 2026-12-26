@@ -6395,6 +6395,65 @@
    "titel_nicht": "sono|ultraschall|duplex"
   },
   {
+   "id": "achilles-enthese",
+   "lehrbuch": "achillessehne-ansonst-sind-die-sehnenfasern-parallel",
+   "titel": "achilles",
+   "name": "(?:(?:verdickte|aufgetriebene|geschwollene)\\s+enthese|(?:verdickung|auftreibung)\\s+(?:an\\s+der|der)\\s+enthese|enthesiopathie)(?:\\s+der\\s+achilles-?\\s*sehne)?",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "erg_fest": "Enthesiopathie der Achillessehne",
+   "vorn": true,
+   "weg": [
+    "normale breite der achillessehne",
+    "an der enthese der achillessehne kein"
+   ]
+  },
+  {
+   "id": "achilles-spindel",
+   "lehrbuch": "achillessehne-ansonst-sind-die-sehnenfasern-parallel",
+   "titel": "achilles",
+   "name": "(?<!distale )(?<!proximale )spindelförmige\\s+(?:auftreibung|verdickung)(?:\\s+der\\s+achilles-?\\s*sehne)?(?!.*(?:enthese|proximal|distal|ansatz))",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "erg_fest": "Mid-Portion-Tendinose der Achillessehne",
+   "weg": [
+    "normale breite der achillessehne"
+   ]
+  },
+  {
+   "id": "achilles-midportion",
+   "lehrbuch": "achillessehne-ansonst-sind-die-sehnenfasern-parallel",
+   "titel": "achilles",
+   "name": "mid-?\\s*portion-?\\s*(?:tendinose|tendinopathie)(?:\\s+der\\s+achilles-?\\s*sehne)?",
+   "befund": {
+    "": "Spindelförmige Auftreibung der Achillessehne in der Mid-Portion."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "erg_form": "Mid-Portion-Tendinose der Achillessehne",
+   "weg": [
+    "normale breite der achillessehne"
+   ]
+  },
+  {
+   "id": "hals-lymphknoten",
+   "lehrbuch": "sonographie-hals-auffaellige-lymphknoten-und-level",
+   "titel": "hals",
+   "name": "lymphknoten(?=.*(?:entrund|vergrößert|suspekt|anarchisch|fetthilus))|(?:entrundete?r?|vergrößerte?r?|suspekte?r?)\\s+(?:\\w+\\s+)?lymphknoten",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "kein hinweis auf pathologisch vergrößerte",
+    "keine pathologisch vergrößerten hals-?lymphknoten"
+   ],
+   "titel_nicht": "wirbel|hws|gefäß|schenkel|humerus"
+  },
+  {
    "id": "ulkus-benigne",
    "lehrbuch": "magen-ulkus-karzinom-lymphom",
    "titel": "magen|duoden",

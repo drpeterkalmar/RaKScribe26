@@ -65,7 +65,8 @@
     "source_code/befund_regeln.py": [
      "3: \"Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\""
     ]
-   }
+   },
+   "notiz": "Georg 26.12.2026: für rg „mäßige“ statt „multiple Osteophyten“ (Regel lb2-maessige-osteophyten); die gemeinsame Tabelle bleibt für kp"
   },
   {
    "id": "kl-4",
@@ -165,7 +166,7 @@
      "Beispiel: Diktat \"mäßiggradige Omarthrose\" (Schulter rechts) → Befundtext \"Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\", Ergebnis \"1. Mäßiggradige Omarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\""
     ]
    },
-   "notiz": "durch 80a36ae/34f78f6 auf „degenerative Veränderungen“/„Grad X“ geändert, zurück"
+   "notiz": "durch 80a36ae/34f78f6 auf „degenerative Veränderungen“/„Grad X“ geändert, zurück; Georg 26.12.2026: für rg „mäßige“ statt „multiple Osteophyten“ (Regel lb2-maessige-osteophyten); die gemeinsame Tabelle bleibt für kp"
   },
   {
    "id": "kl-bsp-ellbogen",

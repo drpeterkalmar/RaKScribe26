@@ -3336,7 +3336,13 @@ def _negliste_kuerzen(x, befunde):
             del trenner[k + 1]
             continue
         k += 1
-    weg = [_glied_bejaht(g, befunde) for g in glieder]
+    # „pathologisch vergrößerte oder suspekt konfigurierte Lymphknoten“: das Nomen am Ende gilt für beide Glieder
+    voll = list(glieder)
+    for k in range(len(voll) - 2, -1, -1):
+        nm = re.search(r"\s([A-ZÄÖÜ][\wäöüß-]+)$", voll[k + 1].strip())
+        if nm and re.fullmatch(r"(?:[a-zäöüß-]+\s+)*[a-zäöüß-]+(?:er|en|es|e)", voll[k].strip()):
+            voll[k] = voll[k].strip() + " " + nm.group(1)
+    weg = [_glied_bejaht(g, befunde) for g in voll]
     if not any(weg):
         return None
     # „solider oder zystischer Läsionen“: Nomen des weggefallenen letzten Glieds bleibt beim davor stehenden Adjektiv
@@ -3344,7 +3350,7 @@ def _negliste_kuerzen(x, befunde):
     for k, (g, tr, w) in enumerate(zip(glieder, trenner, weg)):
         if w:
             nomen = re.search(r"\s([A-ZÄÖÜ][\wäöüß-]+(?:\s+[\wäöüß-]+)*)$", g.strip())
-            if nomen and neu and re.fullmatch(r"[a-zäöüß-]+(?:er|en|es|e)", neu[-1][1].strip()):
+            if nomen and neu and re.fullmatch(r"(?:[a-zäöüß-]+\s+)?[a-zäöüß-]+(?:er|en|es|e)", neu[-1][1].strip()):
                 neu[-1] = (neu[-1][0], neu[-1][1].rstrip() + " " + nomen.group(1))
             continue
         neu.append((tr if neu else "", g))
@@ -4155,7 +4161,7 @@ def klassifikation_wortlaut(satz, titel, andere=(), kuerzel=None):
         return None
 
 
-def _klass_normal_weg(t, bef, rumpf, muster, geschuetzt):
+def _klass_normal_weg(t, bef, rumpf, muster, geschuetzt, vorn=False):
     """Normalsätze, die der eingesetzten Beschreibung laut Eintrag widersprechen, fallen weg; steht die Beschreibung noch
     nicht im Text, kommt sie an die Stelle des letzten davon. → True, wenn sie im Text steht."""
     schon = any(rumpf in t["zeilen"][zi] for zi in bef)
@@ -4169,7 +4175,7 @@ def _klass_normal_weg(t, bef, rumpf, muster, geschuetzt):
     for n, (zi, a, e) in reversed(list(enumerate(stellen))):
         z = t["zeilen"][zi]
         mk = _MARKE.match(z[a:e])
-        neu = rumpf if n == len(stellen) - 1 and not schon else ""
+        neu = rumpf if n == (0 if vorn else len(stellen) - 1) and not schon else ""
         t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + (mk.group(0) if mk and neu else "") + neu + " " + z[e:]).strip()
     return schon or bool(stellen)
 
@@ -4807,7 +4813,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 ersetzt = True
                 break
         if klass and klass["weg"] and bef:
-            ersetzt = _klass_normal_weg(t, bef, rumpf, klass["weg"], set(diktiert_saetze)) or ersetzt
+            if klass.get("vorn") and any(re.search(klass["weg"][0], t["zeilen"][zi], re.I) for zi in bef):
+                for zi in bef:                                   # Beschreibung an die Stelle des ERSTEN Normalsatzes
+                    if rumpf in t["zeilen"][zi]:
+                        t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zi].replace(rumpf, "", 1)).strip()
+            ersetzt = _klass_normal_weg(t, bef, rumpf, klass["weg"], set(diktiert_saetze), bool(klass.get("vorn"))) or ersetzt
         if alle_punkte and wid and _NB_WEITER:
             _nb_geschwister_weg(teile, i, wid, diktiert_saetze + [rumpf])
         if ersetzt and alle_punkte and _NB_ORGAN and not br._VERLAUF.search(rumpf) \

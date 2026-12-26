@@ -153,7 +153,9 @@ _UNAUF_KOPF = re.compile(r"^\s*(?:sonogra(?:ph|f)isch\s+)?(?:un[\s-]?auffällige
                          r"entlang\s+des|im\s+bereich\s+des|im\s+verlauf\s+des|vom)\s+", re.I)
 _OHNE_RE = [(i, name, None, re.compile(m, re.I)) for i, name, m in OHNE_VORLAGE]
 # „Nervus <Wort>“/„N. <Wort>“ – irgendein Nerv (unbekannt, wenn keines der Muster oben passt)
-_IRGENDEIN = re.compile(r"(?<![a-zäöüß])(?:nervus|nervi|nerv|n\.)\s*([a-zäöüß]{3,}(?:\s+[a-zäöüß]{4,})?)", re.I)
+# (kaiscribe-gelerntes-einbauen-n2: „Verdickter Nerv vor dem …“ und „Nervendehiszenz …“ nennen keinen Nerv beim Namen)
+_IRGENDEIN = re.compile(r"(?<![a-zäöüß])(?:(?:nervus|nervi)\s+|n\.\s*|nerv\s+(?=[a-zäöüß]{3,}(?:us|is|or|os)(?![a-zäöüß])))"
+                        r"([a-zäöüß]{3,}(?:\s+[a-zäöüß]{4,})?)", re.I)
 _RAMUS_SUP = re.compile(r"r(?:amus|\.)\s*superficialis", re.I)
 _BLOCKADE = re.compile(r"(?<![a-zäöüß])(?:(?:ultraschall|us|sono)[\s-]*(?:gezielte?|gesteuerte?)?[\s-]*)?(?:nerven)?"
                        r"blockade\w*|(?<![a-zäöüß])infiltration\w*\s+(?:des|der|am)\s+(?:n\.|nervus)", re.I)
@@ -373,6 +375,129 @@ _ORDINAL_ANFANG = re.compile(r"^\s*(?:erstens|zweitens|drittens|viertens|fünfte
                              r"neuntens|zehntens)\b[\s,:]*", re.I)
 
 
+_BEGRIFFE = [(re.compile(a, re.I), b) for a, b in (      # Lehrbuch August 2026 (Georg 04./06.08.2026)
+    (r"(?<![a-zäöüß])(?:druck- und )?traktions-?\s*(?:schaden|schädigung|läsion)(?:s|es)?(?![a-zäöüß])", "Druckläsion"),
+    (r"(?<![a-zäöüß])nerven-?\s*(?:te|de)-?\s*(?:hist|chist|hisz|chisz|his)(?:enz|ens)(?![a-zäöüß])", "Nervendehiszenz"),
+    (r"(?<![a-zäöüß])HATEP(?![a-zäöüß])", "HTEP"))]
+
+
+def begriffe(s):
+    """Georgs Begriffe im Nervendiktat: „Druckläsion“, nicht „Traktionsschaden“ (am Plexus bleibt die Traktion stehen);
+    „Nerventechistenz“ → „Nervendehiszenz“; „HATEP“ → „HTEP“."""
+    for k, (rx, neu) in enumerate(_BEGRIFFE):
+        if k == 0 and re.search(r"plexus|wurzel|trunc|fas[cz]i[ck]ul", s or "", re.I):
+            continue
+        s = rx.sub(neu, s)
+    return s
+
+
+# Kennmuskeln mit eigenem Namen in der Vorlage (Nerv → [(Muster im Diktat, Wortlaut im Satz)])
+KENNMUSKELN = {
+    "radialis": [(r"tri[cz]eps", "der M. triceps brachii"), (r"supinator", "der M. supinator"),
+                 (r"brachioradialis", "der M. brachioradialis"), (r"handgelenksextensor|handgelenksstrecker",
+                                                                  "die Handgelenksextensoren")],
+    "ulnaris": [(r"hypothenar", "die Hypothenarmuskulatur"),
+                (r"lumbri[ck]al", "die vom N. ulnaris versorgte Lumbricalmuskulatur"),
+                (r"adductor\s+pollicis", "der M. adductor pollicis")],
+    "medianus": [(r"(?<!hypo)thenar", "die Thenarmuskulatur"),
+                 (r"lumbri[ck]al", "die vom N. medianus versorgte Lumbrikalmuskulatur")],
+}
+_MUSKEL_BEFUND = re.compile(r"atroph|denervation|echogenitätssteig|echogenitätserhöh|echoreich|hyperechogen|verfett|"
+                            r"faszikulation", re.I)
+_MUSKEL_NORMALSATZ = re.compile(r"(?:Der M\. triceps brachii|Die (?:Hypot|T)henarmuskulatur)[^\n]*?Atrophie\.")
+_MUSKEL_NORMAL = " seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie."
+
+
+def _nur_kennmuskel(s, vorlagen):
+    """Satz nennt nur Kennmuskeln des einen gebuchten Nervs („M. supinator echoreich.“)."""
+    ids = [i for i, _n, v, _rx in _NERV_RE if v in vorlagen]
+    return bool(_MUSKEL_BEFUND.search(s)) and any(re.search(rx, s, re.I) for i in ids for rx, _t in KENNMUSKELN.get(i, []))
+
+
+def _muskel_kette(namen):
+    """Lehrbuch-Wortlaut: „Der M. triceps brachii, M. supinator, M. brachioradialis sowie die Handgelenksextensoren“."""
+    out = [namen[0][:1].upper() + namen[0][1:]]
+    for k, x in enumerate(namen[1:]):
+        letzter = k == len(namen) - 2
+        out.append((" sowie " if letzter else ", ") + (x if letzter or not x.startswith("der M.") else x[4:]))
+    return "".join(out)
+
+
+def _kennmuskulatur(body, nerv_id, saetze):
+    """Lehrbuch „Kennmuskulatur“ (Georg 04.08.2026): alle Kennmuskeln gleich betroffen → EIN Satz; nur einzelne → deren
+    Sätze und die nicht betroffenen in einem eigenen Satz; nichts diktiert → Normalsatz bleibt.
+    → (body, eingesetzte diktierte Sätze, Ergebnis-Sätze)."""
+    liste = KENNMUSKELN.get(nerv_id)
+    m = _MUSKEL_NORMALSATZ.search(body or "")
+    if not liste or m is None:
+        return body, [], []
+    treffer = [(s, [k for k, (rx, _n) in enumerate(liste) if re.search(rx, s, re.I)]) for s in saetze]
+    treffer = [(s, ks) for s, ks in treffer if ks and _MUSKEL_BEFUND.search(s) and patho(s)
+               and not re.search(r"syndrom|supinator(?:loge|tunnel)|kompression|auftreib|nerv\b|nervus|(?<![a-zäöüß])n\.", s, re.I)]
+    if not treffer:
+        return body, [], []
+    # Aussage je Satz = alles hinter der Aufzählung der Muskeln („mit Atrophiezeichen“, „echoreich“)
+    aussagen = []
+    for s, ks in treffer:
+        ende = max(x.end() for rx, _n in liste for x in re.finditer(r"(?:" + rx + r")\w*(?:\s+brachii)?", s, re.I))
+        aussagen.append((s[ende:].strip(" .,") if ende else "", re.search(r"[a-zäöüß]", s[ende:], re.I) is not None))
+    betroffen = sorted({k for _s, ks in treffer for k in ks})
+    gleich = len({a.lower() for a, _o in aussagen}) == 1 and all(o for _a, o in aussagen)
+    if len(betroffen) == len(liste) and gleich:
+        text = [_muskel_kette([liste[k][1] for k in betroffen]) + " " + aussagen[0][0] + "."]
+        erg = list(text)
+    else:
+        text = [s if s.rstrip().endswith(".") else s + "." for s, _k in treffer]
+        erg = list(text)
+        frei = [liste[k][1] for k in range(len(liste)) if k not in betroffen]
+        if frei:
+            text.append(_muskel_kette(frei) + _MUSKEL_NORMAL)
+    hinten = body[m.end():]
+    if any(re.search(r"faszikulation", s, re.I) for s, _k in treffer):
+        hinten = re.sub(r"^\s*Kein Nachweis von Muskel-Faszikulationen\.", "", hinten)
+    return body[:m.start()] + " ".join(text) + hinten, [s for s, _k in treffer], erg
+
+
+_AM_OBERARM = re.compile(r"Am gesamten Oberarm (regelrechtes Kaliber des N\. \w+ ohne Nachweis einer faszikulären oder nervalen "
+                         r"Auftreibung\.)")
+_ANDERER_ORT = re.compile(r"unterarm|karpal|carpal|handgelenk|\bhand\b|sulcus|kubital|cubital|guyon|supinator|frohse|wartenberg|"
+                          r"ramus|ellen|ellbogen|pronator|thenar|daumen|finger|musk|\bm\.|syndrom", re.I)
+
+
+def _ansonsten_oberarm(body, nerv_id, saetze):
+    """Lehrbuch „Ansonsten am Oberarm“ (Georg 04.08.2026): nach einer diktierten Auffälligkeit am Oberarm (oder ohne
+    Ortsangabe) nie „Am gesamten Oberarm …“. Radialis: „Ansonsten am Oberarm und entlang …“. → (body, eingesetzte)."""
+    m = _AM_OBERARM.search(body or "")
+    treffer = [s for s in saetze if patho(s) and (re.search(r"oberarm|sulcus\s+(?:n(?:ervi|\.)\s+)?radialis", s, re.I)
+                                                  or not _ANDERER_ORT.search(s))
+               and not re.search(r"spiralfurche.*fraktur", s, re.I)]
+    if m is None or not treffer:
+        return body, []
+    text = " ".join(s if s.rstrip().endswith(".") else s + "." for s in treffer)
+    e = re.match(r"\s*Entlang (des N\. cutaneus brachii[^\n]*?Auffälligkeiten\.)", body[m.end():])
+    if e:
+        return body[:m.start()] + text + " Ansonsten am Oberarm und entlang " + e.group(1) + body[m.end() + e.end():], treffer
+    return body[:m.start()] + text + " Ansonsten am Oberarm " + m.group(1) + body[m.end():], treffer
+
+
+# Regel 3ac/38633: diktierte Querschnittsfläche bekommt den Normwert der Vorlage – nur an der Stelle, für die er gilt
+_CSA_NORM = [("medianus", r"karpal|carpal|\b[kc]ts\b", "< 12 mm²"), ("ulnaris", r"sulcus|kubital|cubital|\bsus\b", "< 8 bis 9 mm²"),
+             ("ulnaris", r"guyon", "< 6 mm²"), ("radialis", r"sulcus|oberarm", "< 6 mm²"),
+             ("peroneus", r"fibula", "< 13 mm²"), ("tibialis", r"tarsal", "< 14 mm²"), ("tibialis", r"poplitea|kniekehle", "< 24 mm²")]
+_CSA_WERT = re.compile(r"(?:Querschnittsfläche|Querschnitt|CSA)[^.;\n]*?\d+(?:,\d+)?\s*mm²", re.I)
+
+
+def _csa_normwert(body, nerv_id, saetze):
+    for s in saetze:
+        m = _CSA_WERT.search(s)
+        if m is None or s not in body or re.search(r"norm", s, re.I):
+            continue
+        ort = [n for i, rx, n in _CSA_NORM if i == nerv_id and re.search(rx, s, re.I)]
+        if len(ort) == 1:
+            body = body.replace(s, s[:m.end()] + f" (Normwert {ort[0]})" + s[m.end():], 1)
+    return body
+
+
 def _satz_zerlegen(text):
     import befund_regeln as br   # noqa: PLC0415
     return [" ".join(text[a:e].split()) for a, e in br.saetze_mit_lage(text or "") if text[a:e].strip()]
@@ -429,6 +554,7 @@ def planen(diktat, cas=None, geruest_teile=()):
         return a
 
     for k_s, s in enumerate(_satz_zerlegen(diktat)):
+        s = begriffe(s)
         # kaiscribe-diagnose-beschreibung-n4 (selbst üben RH82/RH84): „Zweitens …“ ist ein Steuerwort (eigener Punkt), nie
         # Befundtext – vorher stand „Zweitens hochgradige Ringband-Stenose …“ wörtlich als 3. Ergebnispunkt
         mo = _ORDINAL_ANFANG.match(s)
@@ -577,6 +703,16 @@ def planen(diktat, cas=None, geruest_teile=()):
             else:
                 a.saetze.append(s)
             continue
+        if akt is None and geruest_teile is not None and patho(s) and len(cas_v) == 1 \
+                and (not _EIGENE_STRUKTUR.search(s) or _nur_kennmuskel(s, cas_v)):
+            # kaiscribe-gelerntes-einbauen-n2: erster Satz ohne Nerv im Kopf („Druckläsion des N. radialis am Oberarm …“,
+            # „Druckläsion am Oberarm.“) – der ausgeschriebene Nerv bzw. der eine gebuchte Nerv ist gemeint
+            n3 = nerv_finden(s) if re.search(r"(?<![a-zäöüß])(?:nervus|n\.)\s*[a-zäöüß]", s, re.I) else None
+            if n3 is None and nerv_finden(s) is None and not unbekannter_nerv(s):
+                n3 = next((Nerv(i, name, v) for i, name, v, _rx in _NERV_RE if v in cas_v), None)
+            if n3 is not None:
+                finde_oder_neu("nerv", n3, seite_finden(s)).saetze.append(s)
+                continue
         wort = unbekannter_nerv(kopf(s, 4))
         if wort and not nerv_finden(kopf(s, 4)):
             a = Abschnitt(art="unbekannt", roh=s)
@@ -802,6 +938,9 @@ DIAGNOSEN = [
       r"Auffälligkeiten\.", r"Kein Nachweis eines Wartenberg-Syndroms\."], ""),
     (r"sulcus\s+(?:n(?:ervi|\.)\s+)?radialis|oberarm", "radialis",
      [r"Am gesamten Oberarm regelrechtes Kaliber des N\. radialis[^.]*?(?:\([^)]*\))?\."], ""),
+    # kaiscribe-gelerntes-einbauen-n2: Auffälligkeit des Nervs selbst am Unterarm widerspricht dem Unterarm-Normalsatz
+    *[(r"^(?=.*unterarm)(?=.*(?:auftreib|verdick|läsion|dehiszenz|neurom|kalib|kompression)).*", _i,
+       [r"Am gesamten Unterarm ebenso regelrechtes Kaliber des N\. " + _i + r"[^.]*\."], "") for _i in ("medianus", "ulnaris")],
     (r"tarsal\s?tunnel", "tibialis",
      [r"Am posterioren Tarsaltunnel stellt sich der N\. tibialis regelrecht dar\.", r"Der Nerv misst hier [^.]*?"
       r"(?:\([^)]*\))? und ist demzufolge normbreit\.", r"Kein Nachweis einer sekundären Nervenaffektion\."], ""),
@@ -830,7 +969,8 @@ _PATHO_NERV = re.compile(r"verdick|auftreib|aufgetrieben|schwell|kompression|kom
                          r"kaliberschwank|kalibersprung|neuropath|syndrom|atroph|denervation|faszikulation|narbe|"
                          r"verwachs|verlagert|schnapp|zyste|ganglion|raumforder|tumor|schwannom|sanduhr|meralgi|"
                          r"status post|zustand nach|release|tinel|pathologisch|auffällig|affektion|\b(?:cts|kts|sus|tos)\b|"
-                         r"stenose|tendovaginitis|tendinose|bursitis|erguss|ruptur|narbig|verzug", re.I)
+                         r"stenose|tendovaginitis|tendinose|bursitis|erguss|ruptur|narbig|verzug|dehiszenz|echoreich|hyperechogen|"
+                         r"echogenitätssteig|verfett", re.I)
 _VERNEINT = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,40}$", re.I)
 
 
@@ -868,7 +1008,8 @@ def _diagnose_einsetzen(body, nerv_id, saetze):
         stellen.sort()
         neu_text = " ".join(treffer)
         if beschreibung and not any(re.search(r"ligamentum carpi|eingeengt|komprim|kompression", s, re.I)
-                                    for s in treffer):
+                                    for s in treffer) \
+                and not all(re.search(r"(?:vor|proximal|distal)\s+(?:dem|des|vom)\s+(?:k|c)arpal", s, re.I) for s in treffer):
             neu_text = beschreibung + " " + neu_text
         out, pos = [], 0
         for k, (a, e) in enumerate(stellen):
@@ -1009,10 +1150,14 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     t = titel(a, templates)
     key = a.nerv.vorlage if (a.nerv and a.nerv.vorlage) else ALLGEMEIN
     body = br.csa_bereinigen(_vorlage_body(templates, key))
-    body, eingesetzt = _diagnose_einsetzen(body, a.nerv.id if a.nerv else "", a.saetze)
+    nid = a.nerv.id if a.nerv else ""
+    body, muskel, muskel_erg = _kennmuskulatur(body, nid, a.saetze)
+    body, oberarm = _ansonsten_oberarm(body, nid, [s for s in a.saetze if s not in muskel])
+    body, eingesetzt = _diagnose_einsetzen(body, nid, [s for s in a.saetze if s not in muskel and s not in oberarm])
+    eingesetzt = oberarm + eingesetzt + muskel
     rest = [s for s in a.saetze if s not in eingesetzt]
     intern = f"## {t}\n\n## Befund\n{body}\n\n## Ergebnis\n{_SENTINEL}"
-    erg_punkte = [s for s in eingesetzt if patho(s)]
+    erg_punkte = [s for s in eingesetzt if patho(s) and s not in muskel] + muskel_erg
     if rest:
         lv = ng.live_stand(intern, " ".join(s if s.rstrip().endswith((".", "!", "?")) else s + "." for s in rest),
                            templates, None, (), alle_punkte=True)
@@ -1033,6 +1178,8 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
         vorhanden = [z for z in zeilen[k + 1:] if z.strip() and z.strip() != _SENTINEL]
         zeilen[k + 1:] = [p if p.rstrip().endswith(".") else p + "." for p in erg_punkte] + vorhanden + nach
         intern = "\n".join(zeilen)
+    kopf_i, sep_i, erg_i = intern.partition("## Ergebnis")
+    intern = _csa_normwert(kopf_i, nid, a.saetze) + sep_i + erg_i
     return intern, list(a.saetze)
 
 

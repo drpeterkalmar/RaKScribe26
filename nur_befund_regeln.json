@@ -1950,6 +1950,24 @@
     "muster": "(?i)(?<![\\wäöüß])((?:der |die |einer |eine )?)ar[ck]uären? linie(?!n)",
     "ersatz": "\\1Linea transversa ossis sacri",
     "titel": "kreuzbein|sa[kc]rum|becken|iliosa[kc]ral|steiß|lenden"
+   },
+   {
+    "id": "achilles-ansonst-parallel",
+    "wo": "befund",
+    "titel": "achilles",
+    "muster": "(?<![\\wäöüß])Die Sehnenfasern sind parallel",
+    "ersatz": "Ansonst sind die Sehnenfasern parallel",
+    "wenn": "(?<![\\wäöüß])(?:enthes(?!e der achillessehne kein)\\w*|spindelförmig\\w*|mid-?\\s*portion)",
+    "text_ohne": "normale Breite der Achillessehne"
+   },
+   {
+    "id": "hals-lymphknoten-ansonsten",
+    "wo": "befund",
+    "titel": "hals",
+    "muster": "Entlang des jugulären Gefäßnervenstranges beidseits zeigen sich mehrere normgroße",
+    "ersatz": "Ansonsten zeigen sich entlang des jugulären Gefäßnervenstranges beidseits mehrere normgroße",
+    "wenn": "lymphknoten",
+    "text_ohne": "Kein Hinweis auf pathologisch vergrößerte"
    }
   ]
  },

@@ -246,7 +246,8 @@ _HF_KLEIN = re.compile(r"⟨([^⟩]*)⟩")
 def hausform(text, diktat="", kuerzel=None, teil=None):
     """kaiscribe-gelerntes-einbauen-n2 (Georg Riegler 26.12.2026): Georgs Hausform als LETZTER Schritt – Schalter
     nur_befund_regeln.json „hausform“ (rg). regeln = [{id, wo: befund|ergebnis|beide, muster, ersatz, titel, nicht_wenn}];
-    nicht_wenn (im Diktat) = der Arzt hat es selbst so gesagt, der Satz bleibt. „⟨1. Gruppe⟩“ im Ersatz = klein geschrieben.
+    nicht_wenn (im Diktat) = der Arzt hat es selbst so gesagt, der Satz bleibt; wenn = nur, wenn das im Diktat steht;
+    text_ohne = nur, wenn dieser Normalsatz im fertigen Text schon weggefallen ist. „⟨1. Gruppe⟩“ im Ersatz = klein geschrieben.
     Vorlagen, K&L-Tabelle und KI-Prompt bleiben für alle anderen Ärzte unverändert. teil: einzelner Satz ohne Überschriften."""
     h = regeln().get("hausform") or {}
     if not text or not _schalter_kuerzel(h, kuerzel):
@@ -267,7 +268,9 @@ def hausform(text, diktat="", kuerzel=None, teil=None):
         for r in h.get("regeln") or []:
             if r.get("aktiv", True) is False or r.get("wo", "beide") not in ("beide", wo) \
                     or (r.get("titel") and titel and not re.search(r["titel"], titel, re.I)) \
-                    or (r.get("nicht_wenn") and re.search(r["nicht_wenn"], diktat, re.I)):
+                    or (r.get("nicht_wenn") and re.search(r["nicht_wenn"], diktat, re.I)) \
+                    or (r.get("wenn") and not re.search(r["wenn"], diktat, re.I)) \
+                    or (r.get("text_ohne") and r["text_ohne"] in text):
                 continue
             z = re.sub(r["muster"], lambda m, e=r["ersatz"]: _HF_KLEIN.sub(
                 lambda k: k.group(1).lower(), re.sub(r"\\(\d)", lambda n: m.group(int(n.group(1))) or "", e)), z)

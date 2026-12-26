@@ -100,7 +100,7 @@ check("1 Nerv: eigener Abschnitt mit Titel der Einzel-Vorlage + Seite",
       titel(t) == ["Hochauflösende Sonographie des N. ulnaris rechts"], titel(t))
 check("1 Nerv: Normaltext der Einzel-Vorlage", "Loge de Guyon" in t and "Hypothenarmuskulatur" in t, t[:400])
 check("1 Nerv: Diktat steht an der Stelle des Sulcus-Normalsatzes (der fällt weg)",
-      "Nervus ulnaris rechts im Sulcus verdickt mit CSA 12 mm²." in t
+      "Nervus ulnaris rechts im Sulcus verdickt mit CSA 12 mm² (Normwert < 8 bis 9 mm²)." in t
       and "Anatomisch regelrechter Verlauf des Nervs am Sulcus" not in t, t)
 check("1 Nerv: Ergebnis aus dem Diktat ohne Messwert, ohne Nummer", ergebnis(t) == "Nervus ulnaris rechts im Sulcus verdickt.",
       ergebnis(t))
