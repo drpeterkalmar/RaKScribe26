@@ -4,7 +4,7 @@
 Zwischendienst auf 127.0.0.1 (Testschlüssel, Kostenbuch tools/testkosten.py) – so lassen sich auch langsame/kaputte Antworten
 nachstellen. Keine Berührung der echten Übung.   durchsicht.py [--nur zeit,karpfen,…] [--bilder ORDNER] [--handy]
 Mit --echt: dieselben Zeitmessungen in der echten Übung (Tag 23.12.2026, nur lesen: Abgabe/Korrektur sind gesperrt)."""
-import argparse, http.server, json, os, pathlib, re, sys, tempfile, threading, time, urllib.error, urllib.request
+import argparse, difflib, http.server, json, os, pathlib, re, sys, tempfile, threading, time, urllib.error, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "tools" / "uebung"), str(ROOT / "tools")]
 os.environ.setdefault("KAISCRIBE_TEST_JOB", "kaiscribe-gross-schnell-n1")
@@ -79,6 +79,7 @@ class Zwischen(http.server.BaseHTTPRequestHandler):
             pass
 
 
+TK._anthropic_key()      # Schlüssel vorab holen (Vaultwarden braucht ~10 s, verfälscht sonst die erste Messung)
 zw = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Zwischen)
 threading.Thread(target=zw.serve_forever, daemon=True).start()
 UMLEITEN = """(() => { const f = window.fetch.bind(window);
@@ -252,10 +253,12 @@ with sync_playwright() as p:
         sagen("Fertig.")
         fertig()
         pg.wait_for_selector("text=Abgelegt:", timeout=60000)
+        time.sleep(2)
+        bild("abgelegt")
+        if pg.locator(".uebung-korr-gate .gate-close").count():   # nach der Abgabe geht „Korrigieren“ von selbst auf
+            pg.click(".uebung-korr-gate .gate-close")
         t0 = text()
         check("„Fertig“ wartet auf den geordneten Befund und legt ab", len(punkte(t0)) >= 2 and "Emphysem" in t0, t0)
-        if pg.locator(".uebung-korr-gate .gate-close").count():
-            pg.click(".uebung-korr-gate .gate-close")
         sagen("Thorax: Zusätzlich geringe Aortensklerose.")
         s, _z = fertig()
         t1 = text()
@@ -332,7 +335,7 @@ with sync_playwright() as p:
         t = text()
         print(f"ZEIT langsam s={22 + 3 + (s or 0):.0f} {zs}")
         check("Ergebnis kommt von selbst nach, mit dem Nachdiktat", s is not None and not any(k in t for k in KLUMPEN) and
-              len(punkte(t)) >= 5 and "Uncovertebral" in t.replace("Unco", "Unco") and re.search(r"L4/L5", t), t)
+              len(punkte(t)) >= 5 and re.search(r"[Uu]n[ck]overtebral", t) and re.search(r"L4/L5", " ".join(punkte(t))), t)
         # von Hand geändert, während die KI rechnet → bleibt
         oeffnen("GANZ-RH11")
         KI["warten"] = 8.0
@@ -344,7 +347,8 @@ with sync_playwright() as p:
         s, zs = fertig()
         KI["warten"] = 0.0
         t = pg.input_value(".editor-report")
-        check("Handänderung während des Ordnens bleibt stehen", t == h, (t, meldung()))
+        unterschied = [z for z in difflib.ndiff(h.splitlines(), t.splitlines()) if z[0] in "+-?"]
+        check("Handänderung während des Ordnens bleibt stehen", not unterschied, unterschied)
         print("MELDUNG", meldung())
         pg.click(".nb-knopf[aria-label='Neu ordnen']")
         s, zs = fertig()
