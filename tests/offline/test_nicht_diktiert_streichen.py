@@ -131,6 +131,36 @@ erg = lauf("Ganzaufnahme der Wirbelsäule: flachbogige skoliotische Asymmetrie."
 check("6: GWS a.p. + seitlich (ein CAS-Eintrag) → „Gesamte Wirbelsäule“, keine Prüfzeile",
       erg.vorlagen == ["wirbelsäule_gesamt"] and not pruef(erg), (erg.vorlagen, erg.cas_hinweise))
 
+# ── 8: HWS-Foramina-Aufnahme neben HWS (Kanban #938, Übung 23.12.2026 RH69) ──
+FO_K = cv.FORAMINA
+FO_T = "Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule"
+FORA = L("fora", "HWS Foramina schräg", FO_K, ziffer=2)
+LWSMF = L("x-lws-funktion", "LWS ap u. seitl. incl.Funktion", "funktionsaufnahmen_der_lendenwirbelsäule", ziffer=3)
+GENANNT = ["HWS Foramina schräg: im Diktat genannt, aber KEIN eigener Befund – bitte prüfen"]
+FEHLT = ["HWS Foramina schräg bestellt, aber nicht diktiert – bitte prüfen"]
+erg = lauf("HWS in 2 Ebenen mit Funktionsaufnahmen sowie Foramina-Aufnahmen: Osteochondrose C5/6. "
+           "LWS in 2 Ebenen mit Funktionsaufnahmen: Osteochondrose L4/5.", [HWSMF, FORA, LWSMF])
+check("8 RH69: Foramina nur im gemeinsamen Titel genannt → genau eine Prüfzeile, HWS/LWS + Funktion wie bisher",
+      erg.cas_hinweise == GENANNT and FO_K not in erg.vorlagen and len(erg.vorlagen) == 4, (erg.vorlagen, erg.cas_hinweise))
+for d in ("HWS: Osteochondrose C5/6.", "HWS: Osteochondrose C5/6. Neuroforamina frei."):
+    erg = lauf(d, [HWS, FORA])
+    check(f"8b: Foramina nicht diktiert („{d}“) → „bestellt, aber nicht diktiert“, keine Satz-Prüfzeilen",
+          erg.cas_hinweise == FEHLT and erg.vorlagen == ["halswirbelsäule_in_2_ebenen"], (erg.vorlagen, erg.cas_hinweise))
+erg = lauf("HWS in 2 Ebenen: Osteochondrose C5/6. HWS-Foramina: Einengung C5/6 rechts.", [HWSMF, FORA])
+check("8c: eigene Überschrift „HWS-Foramina:“ → eigener Abschnitt nach HWS + Funktion, keine Prüfzeile",
+      erg.vorlagen == ["halswirbelsäule_in_2_ebenen", FHWS, FO_K] and titel(erg.report)[-1] == FO_T
+      and not erg.cas_hinweise, (erg.vorlagen, erg.cas_hinweise))
+erg = lauf("HWS-Foramina: Einengung C5/6 rechts.", [HWS, FORA])
+check("8d: nur Foramina diktiert → Foramina-Abschnitt, HWS in der Prüfzeile",
+      erg.vorlagen == [FO_K] and erg.cas_hinweise == ["HWS bestellt, aber nicht diktiert – bitte prüfen"],
+      (erg.vorlagen, erg.cas_hinweise))
+erg = lauf("HWS-Foramina: Einengung C5/6 rechts.", [HWS])
+check("8e: Foramina nicht bestellt → unverändert HWS-Abschnitt", erg.vorlagen == ["halswirbelsäule_in_2_ebenen"]
+      and not erg.cas_hinweise, (erg.vorlagen, erg.cas_hinweise))
+erg = lauf("Schrägaufnahme der Halswirbelsäule: Einengung C5/6 rechts.", [FORA])
+check("8f: nur Foramina bestellt → ein Abschnitt, keine Prüfzeile", erg.vorlagen == [FO_K] and not erg.cas_hinweise,
+      (erg.vorlagen, erg.cas_hinweise))
+
 # ── 7: DEXA nie durch KaiScribe ──
 DEXA_L = L("dexa", "Densitometrie", "knochendichtemessung_dexa", ziffer=2)
 erg = lauf("Lendenwirbelsäule: Osteochondrose L4/5.", [LWS, DEXA_L])

@@ -769,7 +769,7 @@ def _teilsaetze(seg):
 def _untersuchungen(cas):
     out = []
     for l in cas.mit_vorlage:
-        if not l.regionen or _funktion_teil(l, cas) or any((x.vorlage or x.kurz) == (l.vorlage or l.kurz) for x in out):
+        if not l.regionen or _funktion_teil(l, cas) or _foramina_teil(l, cas) or any((x.vorlage or x.kurz) == (l.vorlage or l.kurz) for x in out):
             continue
         out.append(l)
     return out
@@ -911,6 +911,10 @@ def hinweise(segmente, wahlen, cas, templates):
             continue                     # kaiscribe-funktion-n1: folgt der Grund-Untersuchung (funktion_ergaenzen)
         diktiert = erwaehnt = False
         for seg, w in zip(segmente, wahlen):
+            if _foramina_trennt(l, w, cas):
+                # Kanban #938: HWS in 2 Ebenen und Foramina-Aufnahme haben dieselbe Region, sind aber zwei Untersuchungen
+                erwaehnt = erwaehnt or (l.vorlage == FORAMINA and bool(_FORAMINA_WORT.search(seg)))
+                continue
             # kaiscribe-uebung-cas-leistungen-n1 (Georg 11.12.2026, RH9): gleiche Region, andere Untersuchungsart
             # (Schulter Röntgen diktiert, Schulter-Sono nicht) ist NICHT diktiert → Prüfzeile statt still geschluckt
             art_gleich = _art_passt(l, w.vorlage, templates)
@@ -966,6 +970,57 @@ def _funktion_teil(l, cas):
     """Funktions-Teil einer Leistung mit Grund-Untersuchung („HWS ap u. seitl. incl.Funktion“)?"""
     return bool(l.funktion_grund) and any(x is not l and x.kurz == l.kurz and x.vorlage == l.funktion_grund
                                           for x in cas.alle)
+
+
+# ── Kanban #938 (Übung 23.12.2026, RH69): HWS-Foramina-Aufnahme (CAS „fora“) neben HWS in 2 Ebenen ──
+# Gleiche Region, gleiche Art → bisher galt sie mit jedem HWS-Abschnitt als diktiert: kein Abschnitt, keine Prüfzeile. Jetzt:
+# mit eigener Überschrift diktiert („HWS-Foramina: …“) → eigener Abschnitt; im Titel nur mitgenannt („HWS in 2 Ebenen sowie
+# Foramina-Aufnahmen“) → Prüfzeile „im Diktat genannt …“; gar nicht genannt → „bestellt, aber nicht diktiert“.
+FORAMINA = "schrägaufnahme_der_halswirbelsäule"
+_FORAMINA_WORT = re.compile(r"foramina(?:[- ]?aufnahme|\s+intervertebralia[- ]aufnahme)|(?:hws|halswirbelsäulen?)[- ](?:neuro)?foramina"
+                            r"|schräg[- ]?aufnahme|(?<![a-zäöüß])foramina\s+(?:schräg|der\s+(?:hws|halswirbel))", re.I)
+_FORAMINA_TITEL = re.compile(r"\s*(?:röntgen\s+(?:der\s+)?)?(?:(?:hws|halswirbelsäulen?)[- ]?)?"
+                             r"(?:(?:neuro)?foramina(?:[- ]?aufnahmen?)?|schräg[- ]?aufnahmen?)"
+                             r"(?:\s+(?:schräg|(?:der\s+)?(?:hws|halswirbelsäule)|rechts|links|beidseits|bds\.?|und))*\s*", re.I)
+
+
+def _foramina_teil(l, cas):
+    """Foramina-Aufnahme neben einer anderen HWS-Untersuchung des Auftrags (folgt ihr, foramina_teilen)?"""
+    return l.vorlage == FORAMINA and any(x.vorlage and x.vorlage != FORAMINA and "hws" in x.regionen
+                                         and x.modalitaet == l.modalitaet for x in cas.alle)
+
+
+def _foramina_trennt(l, w, cas):
+    """Abschnitt w gehört zur anderen der beiden HWS-Untersuchungen (genau eine von beiden ist die Foramina-Aufnahme)."""
+    if (l.vorlage == FORAMINA) == (w.vorlage == FORAMINA):
+        return False
+    f = next((x for x in cas.alle if x.vorlage == FORAMINA), None)
+    if f is None or not _foramina_teil(f, cas):
+        return False
+    return l is f or (bool(l.vorlage) and "hws" in l.regionen and l.modalitaet == f.modalitaet)
+
+
+def foramina_teilen(segmente, wahlen, cas):
+    """Foramina-Aufnahme bestellt und mit eigener Überschrift diktiert, steckt aber im HWS-Abschnitt → eigener Abschnitt
+    ab dieser Überschrift. → (segmente, wahlen, [Log]); sonst unverändert."""
+    segmente, wahlen = list(segmente), list(wahlen)
+    f = next((l for l in cas.alle if _foramina_teil(l, cas)), None)
+    if f is None or any(w.vorlage in (FORAMINA, "baustein") for w in wahlen):
+        return segmente, wahlen, []
+    for i, (seg, w) in enumerate(zip(segmente, wahlen)):
+        if w.leistung is None or "hws" not in w.leistung.regionen or w.leistung.modalitaet != f.modalitaet:
+            continue
+        for pos, satz in saetze(seg):
+            if not (_FORAMINA_TITEL.fullmatch(satz) and seg[pos + len(satz):].lstrip().startswith(":")):
+                continue
+            neu = Wahl(FORAMINA, "bestaetigt", f, w.erkannt)
+            vor = seg[:pos].strip(" ,;\n")
+            if vor:
+                segmente[i:i + 1], wahlen[i:i + 1] = [vor, seg[pos:].strip()], [w, neu]
+            else:
+                wahlen[i] = neu
+            return segmente, wahlen, [f"{f.label}: eigene Überschrift diktiert → eigener Abschnitt"]
+    return segmente, wahlen, []
 
 
 def _empfehlung(satz):

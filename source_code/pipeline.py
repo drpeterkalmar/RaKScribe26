@@ -387,6 +387,7 @@ def cas_wahlen(segmente, ctx):
             w = cv.Wahl(ziel.vorlage, "inhalt", ziel, w.erkannt)
         wahlen.append(w)
     segmente, wahlen, inhalt_hinweise = _becken_huefte_kombi(segmente, wahlen, inhalt_hinweise, ctx)
+    segmente, wahlen, fo_log = cv.foramina_teilen(segmente, wahlen, ctx.cas)   # Kanban #938: „HWS-Foramina: …“
     hinweise = cv.hinweise(segmente, wahlen, ctx.cas, ctx.templates) + inhalt_hinweise + _strahl_hinweise(segmente, wahlen) \
         + _seite_hinweise(segmente, wahlen, ctx.ibl.bausteine if ctx.ibl else None)
     if inhalt_hinweise:   # Protokoll ohne Diktatinhalt (Umbau Schritt 23): nur die Zahl
@@ -402,7 +403,7 @@ def cas_wahlen(segmente, ctx):
                                                                     ctx.ibl.bausteine if ctx.ibl else None)
     # kaiscribe-ursula-2011-text-n1 (Punkt 6): auch ein nicht diktierter Teil ohne Seite (Ganzbein) → rote Prüfzeile
     hinweise += [h for h in _seite_hinweise(segmente, wahlen, ctx.ibl.bausteine if ctx.ibl else None) if h not in hinweise]
-    for z in f_log + n_log:
+    for z in fo_log + f_log + n_log:
         ctx.log("[CAS] " + z)
     for i, w in enumerate(wahlen, 1):
         ctx.log(f"[CAS] Abschnitt {i}/{len(wahlen)}: Vorlage {w.vorlage} ({w.art}"
