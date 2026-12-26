@@ -7,7 +7,7 @@
   "show / mean_show = Anzeige-Texte für den Prompt bei Regex-Regeln. group 'jargon' = Praxis-Kürzel (eigener Prompt-Abschnitt). Reihenfolge zählt.",
   "Kandidaten für neue Einträge: /usr/bin/python3 tools/misheard_mine.py (aus Benchmark-Läufen). Pflicht nach jeder Änderung: /usr/bin/python3 tests/offline/misheard_test.py (prüft Python UND TypeScript-Engine gegen misheard_tests.json)."
  ],
- "version": "2026-12-26a",
+ "version": "2026-12-26b",
  "rules": [
   {
    "hear": [
@@ -1040,6 +1040,296 @@
   ],
   "rg": {
    "rules": [
+    {
+     "hear": [
+      "me(?:ier|yer)[\\s-]*ding|ma[iy]er[\\s-]*ding|meierdink|meyerdink"
+     ],
+     "mean": "Meyerding",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Meierding",
+      "Mayerding"
+     ],
+     "mean_show": "Meyerding"
+    },
+    {
+     "hear": [
+      "pip[\\s-]+kin|pippkin|pipgin|pippgin|pipkien|pibkin"
+     ],
+     "mean": "Pipkin",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Pippkin",
+      "Pip-kin"
+     ],
+     "mean_show": "Pipkin"
+    },
+    {
+     "hear": [
+      "jüdet|judett|schüdet"
+     ],
+     "mean": "Judet",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Jüdet"
+     ],
+     "mean_show": "Judet"
+    },
+    {
+     "hear": [
+      "skafoid(\\w*)"
+     ],
+     "mean": "Skaphoid$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Skafoid"
+     ],
+     "mean_show": "Skaphoid"
+    },
+    {
+     "hear": [
+      "lichtmann(?=[\\s-]*(?:typ|grad|stadium)?[\\s-]*(?:[1-6]|I{1,3}|IV|V|eins|zwei|drei|vier|fünf)(?!\\w))"
+     ],
+     "mean": "Lichtman",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Lichtmann 2"
+     ],
+     "mean_show": "Lichtman 2"
+    },
+    {
+     "hear": [
+      "(stadium|typ|grad)(\\s+(?:[1-4]|I{1,3}|IV)\\s?[abc]?)\\s+nach\\s+lichtmann"
+     ],
+     "mean": "$1$2 nach Lichtman",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Stadium 2 nach Lichtmann"
+     ],
+     "mean_show": "Stadium 2 nach Lichtman"
+    },
+    {
+     "hear": [
+      "a(?:kk|k|cc)limati(?:on|sation)(?=\\s+(?:in|bei)\\s+(?:der\\s+)?(?:ante|retro)flexion)"
+     ],
+     "mean": "Aggravation",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Akklimation in Anteflexion"
+     ],
+     "mean_show": "Aggravation in Anteflexion"
+    },
+    {
+     "hear": [
+      "kolles|collis|kollis"
+     ],
+     "mean": "Colles",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Kolles"
+     ],
+     "mean_show": "Colles"
+    },
+    {
+     "hear": [
+      "garten(?=[\\s-]*(?:typ|grad|stadium)?[\\s-]*(?:[1-6]|I{1,3}|IV|V|eins|zwei|drei|vier|fünf)(?!\\w))"
+     ],
+     "mean": "Garden",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Garten 3"
+     ],
+     "mean_show": "Garden 3"
+    },
+    {
+     "hear": [
+      "slack[\\s-]*(?:wrist|rist)"
+     ],
+     "mean": "SLAC-Wrist",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Slack-Wrist"
+     ],
+     "mean_show": "SLAC-Wrist"
+    },
+    {
+     "hear": [
+      "snack[\\s-]*(?:wrist|rist)"
+     ],
+     "mean": "SNAC-Wrist",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Snack-Wrist"
+     ],
+     "mean_show": "SNAC-Wrist"
+    },
+    {
+     "hear": [
+      "salter[\\s-]*(?:haris|herris|harries|heris|harriss)"
+     ],
+     "mean": "Salter-Harris",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Salter Haris"
+     ],
+     "mean_show": "Salter-Harris"
+    },
+    {
+     "hear": [
+      "bastrup|baastrupp|bastrupp|bahstrup|bostrup"
+     ],
+     "mean": "Baastrup",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Bastrup"
+     ],
+     "mean_show": "Baastrup"
+    },
+    {
+     "hear": [
+      "kienbock|kienbeck|kinböck|kienbök|kienböckh"
+     ],
+     "mean": "Kienböck",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Kienbock"
+     ],
+     "mean_show": "Kienböck"
+    },
+    {
+     "hear": [
+      "scheurmann|scheuerman|scheumann"
+     ],
+     "mean": "Scheuermann",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Scheurmann"
+     ],
+     "mean_show": "Scheuermann"
+    },
+    {
+     "hear": [
+      "bernd[\\s-]*(?:und|&)[\\s-]*hart(?:y|i|ie)|berndt[\\s-]*(?:und|&)[\\s-]*hart(?:i|ie)"
+     ],
+     "mean": "Berndt und Harty",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Bernd und Harti"
+     ],
+     "mean_show": "Berndt und Harty"
+    },
+    {
+     "hear": [
+      "köhler[\\s-]*freiburg|köhler[\\s-]*freiberger?"
+     ],
+     "mean": "Köhler-Freiberg",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Köhler-Freiburg"
+     ],
+     "mean_show": "Köhler-Freiberg"
+    },
+    {
+     "hear": [
+      "pellegrini[\\s-]*(?:stida|stider|stieder|sti[eh]da)"
+     ],
+     "mean": "Pellegrini-Stieda",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Pellegrini Stida"
+     ],
+     "mean_show": "Pellegrini-Stieda"
+    },
+    {
+     "hear": [
+      "(?:le[\\s-]*for|lefort|le[\\s-]*fohr)(?=[\\s-]*(?:typ|grad|stadium)?[\\s-]*(?:[1-6]|I{1,3}|IV|V|eins|zwei|drei|vier|fünf)(?!\\w))"
+     ],
+     "mean": "Le-Fort",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Le For 2"
+     ],
+     "mean_show": "Le-Fort 2"
+    },
+    {
+     "hear": [
+      "(?:segon|segont|sekond|segonde)(?=[\\s-]*fraktur)"
+     ],
+     "mean": "Segond",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Segon-Fraktur"
+     ],
+     "mean_show": "Segond-Fraktur"
+    },
+    {
+     "hear": [
+      "patella\\s+alter(?!\\w)"
+     ],
+     "mean": "Patella alta",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Patella alter"
+     ],
+     "mean_show": "Patella alta"
+    },
+    {
+     "hear": [
+      "patella\\s+ba(?:ya|cha|ja)"
+     ],
+     "mean": "Patella baja",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Patella baya"
+     ],
+     "mean_show": "Patella baja"
+    },
+    {
+     "hear": [
+      "(?:kam|cam)[\\s-]*impin(?:gement|gment|schment)"
+     ],
+     "mean": "Cam-Impingement",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Kam-Impingement"
+     ],
+     "mean_show": "Cam-Impingement"
+    },
+    {
+     "hear": [
+      "pin(?:zer|tscher|cher)[\\s-]*impin(?:gement|gment|schment)"
+     ],
+     "mean": "Pincer-Impingement",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Pinzer-Impingement"
+     ],
+     "mean_show": "Pincer-Impingement"
+    },
     {
      "hear": [
       "m(?:äß|äss|ass)ige?\\s*-?\\s*(?:gerade|grade|karge(?:ste)?)(?!\\s+(?:gehen|stehen)(?!\\w))(?=\\s+(?-i:[a-zäöü]\\w*(?:[^s]t|gen|ben|hen))(?!\\w))"

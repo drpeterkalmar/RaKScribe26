@@ -3975,6 +3975,36 @@ def ansage_ueberall_an(kuerzel):
         return False
 
 
+def klassifikation_wortlaut(satz, titel, andere=(), kuerzel=None):
+    """kaiscribe-gelerntes-einbauen-n1 (Georg 26.12.2026): „Pipkin 2 rechts.“ → satz_bibliothek.klassifikation (nur wenn der
+    Schalter für den angemeldeten Arzt an ist) oder None."""
+    try:
+        import nur_befund as _nb       # noqa: PLC0415
+        import satz_bibliothek as _sb  # noqa: PLC0415
+        return _sb.kl_mit_ansage(satz, titel, andere) if _nb.klassifikation_an(kuerzel) else None
+    except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: Satz bleibt wörtlich
+        return None
+
+
+def _klass_normal_weg(t, bef, rumpf, muster, geschuetzt):
+    """Normalsätze, die der eingesetzten Beschreibung laut Eintrag widersprechen, fallen weg; steht die Beschreibung noch
+    nicht im Text, kommt sie an die Stelle des letzten davon. → True, wenn sie im Text steht."""
+    schon = any(rumpf in t["zeilen"][zi] for zi in bef)
+    stellen = []
+    for zi in bef:
+        z = t["zeilen"][zi]
+        for a, e in br.saetze_mit_lage(z, ordinal=True):
+            x = z[a:e].strip()
+            if x and x != rumpf and x not in geschuetzt and any(re.search(rx, x, re.I) for rx in muster):
+                stellen.append((zi, a, e))
+    for n, (zi, a, e) in reversed(list(enumerate(stellen))):
+        z = t["zeilen"][zi]
+        mk = _MARKE.match(z[a:e])
+        neu = rumpf if n == len(stellen) - 1 and not schon else ""
+        t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", z[:a] + (mk.group(0) if mk and neu else "") + neu + " " + z[e:]).strip()
+    return schon or bool(stellen)
+
+
 def _ansage_einheit(satz):
     """Teil einer Komma-Kette, die als Ganzes ins Ergebnis gehörte („Geringe Inspirationstiefe, grenzwertiger Herzschatten
     …“)? Beim Teilen am Ansagewort geht kein Punkt verloren."""
@@ -4483,6 +4513,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 umgeschrieben[s] = rumpf
                 if abw:
                     hinweise.append(f"„{s[:50]}“ – Seite „{abw}“ weicht vom Titel ab, im Text weggelassen (bitte prüfen)")
+        klass = None
         erg_wl = ""                             # kaiscribe-rh76-n1: eigener Ergebnis-Wortlaut (Tendinose/Kalk Röntgen)
         if alle_punkte and _NB_WEITER:
             tr = tendinose_roentgen(rumpf, teile[i]["titel"])
@@ -4492,6 +4523,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 if h_ and h_ not in hinweise:
                     hinweise.append(h_)
         if alle_punkte and _NB_WEITER and not erg_wl:   # rh9: Emphysem-Wortlaut / Beschreibung + Bewertung trennen
+            klass = klassifikation_wortlaut(rumpf, teile[i]["titel"], [x for x in nb_saetze if x != s], nb_kuerzel)
+            if klass:                           # kaiscribe-gelerntes-einbauen-n1: Typ → Beschreibung, Diagnose ins Ergebnis
+                rumpf, erg_wl = klass["befund"], klass["ergebnis"]
+                umgeschrieben[s] = rumpf
+        if alle_punkte and _NB_WEITER and not erg_wl:
             ew = emphysem_wortlaut(rumpf, teile[i]["titel"]) or befund_bewertung(rumpf, teile[i]["titel"])
             if ew:
                 rumpf, erg_wl = ew
@@ -4601,6 +4637,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"][zi] = neu_z
                 ersetzt = True
                 break
+        if klass and klass["weg"] and bef:
+            ersetzt = _klass_normal_weg(t, bef, rumpf, klass["weg"], set(diktiert_saetze)) or ersetzt
         if alle_punkte and wid and _NB_WEITER:
             _nb_geschwister_weg(teile, i, wid, diktiert_saetze + [rumpf])
         if ersetzt and alle_punkte and _NB_ORGAN and not br._VERLAUF.search(rumpf) \

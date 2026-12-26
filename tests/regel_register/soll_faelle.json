@@ -22971,6 +22971,1843 @@
    "soll": "## Fuß in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Keiner freier Erguss. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts.",
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "LB-PIPKIN-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-pipkin"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pipkin 2 rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Fraktur des Femurkopfes kranial der Fovea capitis mit Beteiligung der tragenden Gelenkfläche. Unauffällige Weichteile.\n\n## Ergebnis\nFemurkopffraktur Pipkin II rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-PIPKIN-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-pipkin"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pipkin-Fraktur rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Pipkin-Fraktur rechts. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nPipkin-Fraktur rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-PIPKIN-GEGEN-2",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-pipkin"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Hinweis auf Pipkin 2 Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Kein Hinweis auf Pipkin 2 Fraktur. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GARDEN-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-garden",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Schenkelhalsfraktur Garden III."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Komplette, teilweise dislozierte Fraktur des Femurhalses. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nSchenkelhalsfraktur Garden III.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GARDEN-2",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-garden",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Subkapitale Schenkelhalsfraktur Garden 4 rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Komplette, vollständig dislozierte Fraktur am Übergang vom Femurkopf zum Femurhals. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nSubkapitale Schenkelhalsfraktur Garden IV rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GARDEN-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-garden",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdacht auf Schenkelhalsfraktur Garden 1."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Verdacht auf Schenkelhalsfraktur Garden 1. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nVerdacht auf Schenkelhalsfraktur Garden 1.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SCHENKELHALS-HOEHE-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-schenkelhals-hoehe"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Subkapitale Schenkelhalsfraktur links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Fraktur am Übergang vom Femurkopf zum Femurhals. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nSubkapitale Schenkelhalsfraktur links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SCHENKELHALS-HOEHE-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-schenkelhals-hoehe"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Schenkelhalsfraktur links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Schenkelhalsfraktur links. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nSchenkelhalsfraktur links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-TROCHANTAER-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-trochantaer"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pertrochantäre Femurfraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Durch beide Trochantären verlaufende Fraktur des proximalen Femurs. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nPertrochantäre Femurfraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-TROCHANTAER-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-trochantaer"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine pertrochantäre Femurfraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Keine pertrochantäre Femurfraktur. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-FAI-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-fai",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Cam-Impingement."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAsphärischer Übergang vom Femurkopf zum Femurhals. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nCam-Impingement.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-FAI-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-fai",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Femoroazetabuläres Impingement."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Femoroazetabuläres Impingement. Unauffällige Weichteile.\n\n## Ergebnis\nFemoroazetabuläres Impingement.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SUFE-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-sufe"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Epiphysiolysis capitis femoris links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Dislokation der Femurkopfepiphyse gegenüber dem Femurhals. Unauffällige Weichteile.\n\n## Ergebnis\nEpiphysiolysis capitis femoris links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SUFE-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-sufe"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdacht auf Epiphysiolysis capitis femoris links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Verdacht auf Epiphysiolysis capitis femoris links. Unauffällige Weichteile.\n\n## Ergebnis\nVerdacht auf Epiphysiolysis capitis femoris links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-JUDET-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-judet"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Acetabulumfraktur der hinteren Wand rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nBeide Beckenschaufeln stehen gleichhoch. Fraktur des hinteren Acetabulumrandes rechts. Der CCD-Winkel ist im Normbereich. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nAcetabulumfraktur der hinteren Wand rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-JUDET-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-judet"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Acetabulumfraktur rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Regelrechte Abbildung beider Pfannendächer. Acetabulumfraktur rechts. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nAcetabulumfraktur rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SAKRUM-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-sakrum"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sakrumfraktur links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Sakrumfraktur links. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Unauffällige Weichteile.\n\n## Ergebnis\nSakrumfraktur links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SAKRUM-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-sakrum"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Sakrumfraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Keine Sakrumfraktur. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-STEISSBEIN-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-steissbein"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "steißbein in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "steißbein_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Steißbein Typ 3 nach Postacchini."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Steißbein in 2 Ebenen\n\n## Befund\nAkute anteriore Angulation des Steißbeins ohne Subluxation. Mineralgehalt und Knochenstruktur sind normal. Die äußere Wirbelkörperkontur ist glatt und scharf abgrenzbar ohne Hinweis auf Konturunterbrechung. Die mitdargestellten Anteile des Os sacrum sind unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nSteißbein Typ III nach Postacchini.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-STEISSBEIN-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-steissbein"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "steißbein in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "steißbein_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fraktur des Steißbeins."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Steißbein in 2 Ebenen\n\n## Befund\nAnatomisch regelrechte Achsstellung ohne stärkere seitliche oder ventrale Abwinkelung. Die äußere Wirbelkörperkontur ist glatt und scharf abgrenzbar ohne Hinweis auf Konturunterbrechung. Fraktur des Steißbeins. Unauffällige Weichteile.\n\n## Ergebnis\nFraktur des Steißbeins.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-HANDGELENK-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-handgelenk"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Colles-Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Extraartikuläre distale Radiusfraktur mit dorsaler Angulation. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nColles-Fraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-HANDGELENK-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-handgelenk"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Barton-Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Normal weite Gelenkspalten. Barton-Fraktur. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nBarton-Fraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-HANDGELENK-GEGEN-2",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-handgelenk"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Extraartikuläre distale Radiusfraktur mit dorsaler Angulation, Colles-Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Normal weite Gelenkspalten. Extraartikuläre distale Radiusfraktur mit dorsaler Angulation, Colles-Fraktur. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. Extraartikuläre distale Radiusfraktur mit dorsaler Angulation.\n2. Colles-Fraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-LICHTMAN-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-lichtman"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Lichtman 2."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Sklerosierung des Os lunatum. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nMorbus Kienböck Stadium II nach Lichtman.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-LICHTMAN-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-lichtman"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Morbus Kienböck."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Morbus Kienböck. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nMorbus Kienböck.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SLAC-SNAC-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-slac-snac"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "SLAC-Wrist Stadium 2."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Arthrose des gesamten radioskaphoidalen Gelenkes. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nSLAC-Wrist Stadium II.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SLAC-SNAC-2",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-slac-snac"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "SNAC-Wrist Stadium 1."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk links in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Pseudarthrose des Os scaphoideum mit Arthrose zwischen distalem Skaphoidfragment und Radius. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nSNAC-Wrist Stadium I.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SLAC-SNAC-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-slac-snac"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "SLAC-Wrist."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. SLAC-Wrist. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nSLAC-Wrist.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-KNIE-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-knie"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Segond-Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Avulsionsfraktur am lateralen Tibiaplateau. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nSegond-Fraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-KNIE-2",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-knie"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Patella alta. Pellegrini-Stieda-Schatten."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nHochstand der Patella. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Verkalkung der Weichteile am medialen Femurkondylus. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Patella alta.\n2. Pellegrini-Stieda-Schatten.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-KNIE-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-knie"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Patella alta."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Keine Patella alta. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-LE-FORT-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-le-fort"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "röntgen gesichtsschädel",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "röntgen_gesichtsschädel",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Le Fort 2."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Gesichtsschädel\n\n## Befund\nWeitgehend symmetrische, anatomisch regelrechte Ausbildung des dargestellten Gesichtsschädels. Pyramidale Fraktur mit Beteiligung der Sutura frontonasalis, der Nasenbeine, des inferioren Orbitarandes und der lateralen Wand des Sinus maxillaris. Kein Nachweis von Stufenbildungen.\nDie Nasennebenhöhlen zeigen — soweit abgebildet — keine Pathologie. Keine Weichteilschwellung oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nLe Fort II.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-LE-FORT-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-le-fort"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "röntgen gesichtsschädel",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "röntgen_gesichtsschädel",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Le-Fort-Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Gesichtsschädel\n\n## Befund\nWeitgehend symmetrische, anatomisch regelrechte Ausbildung des dargestellten Gesichtsschädels. Le-Fort-Fraktur. Kein Nachweis von Stufenbildungen.\nDie Nasennebenhöhlen zeigen — soweit abgebildet — keine Pathologie. Keine Weichteilschwellung oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nLe-Fort-Fraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-MEYERDING-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-meyerding"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L4/L5 Meyerding Grad 1."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Anterolisthese L4/L5 um bis zu ein Viertel der Wirbelkörpertiefe.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nAnterolisthese L4/L5 Meyerding Grad I.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-MEYERDING-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-meyerding"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L4/L5 mit 6 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Anterolisthese L4/L5 mit 6 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nAnterolisthese L4/L5 mit 6 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-AGGRAVATION-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-aggravation",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "funktionsaufnahmen der halswirbelsäule",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese C5 gegen C6 in Anteflexion mit 5 mm, geringgradige Aggravation in der Anteflexion mit 8 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Funktionsaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Anterolisthese C5 gegen C6 in Anteflexion mit 5 mm, geringgradige Aggravation in der Anteflexion mit 8 mm.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\n\n## Ergebnis\nAnterolisthese C5/C6 mit Aggravation in Anteflexion (von 5 mm auf 8 mm).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-AGGRAVATION-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-aggravation",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "funktionsaufnahmen der halswirbelsäule",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese C5/C6 mit 5 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Funktionsaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Anterolisthese C5/C6 mit 5 mm.\n\n## Ergebnis\nAnterolisthese C5/C6 mit 5 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-BAASTRUP-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-baastrup",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Morbus Baastrup L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Interspinaler Kontakt der Processus spinosi L4/L5. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMorbus Baastrup L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-BAASTRUP-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-baastrup",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Morbus Baastrup."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Kein Morbus Baastrup.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-WEBER-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-weber"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Weber B links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk links in 2 Ebenen\n\n## Befund\nNormal weiter Gelenkspalt. Fraktur der Fibula auf Höhe des Sprunggelenkspalts. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nLaterale Malleolusfraktur nach Weber B links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-WEBER-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-weber"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Weber-Fraktur links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk links in 2 Ebenen\n\n## Befund\nNormal weiter Gelenkspalt. Weber-Fraktur links. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nWeber-Fraktur links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-WEBER-GEGEN-2",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-weber"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Weber B Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Keine Weber B Fraktur. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des oberen Sprunggelenkes links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SALTER-HARRIS-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-salter-harris"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Distale Tibiafraktur Salter-Harris 2."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Fraktur durch die Wachstumsfuge und die Metaphyse der distalen Tibia. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nDistale Tibiafraktur Salter-Harris II.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-SALTER-HARRIS-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-salter-harris"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdacht auf Salter-Harris 1 der distalen Fibula."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Verdacht auf Salter-Harris 1 der distalen Fibula. Unauffällige Weichteile.\n\n## Ergebnis\nVerdacht auf Salter-Harris 1 der distalen Fibula.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-BERNDT-HARTY-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-berndt-harty",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrale Läsion des Talus Stadium 3 nach Berndt und Harty."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Osteochondrales Fragment des Talus, vollständig abgelöst, nicht disloziert. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nOsteochondrale Läsion des Talus Stadium III nach Berndt und Harty.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-BERNDT-HARTY-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-berndt-harty",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrale Läsion des Talus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Osteochondrale Läsion des Talus. Unauffällige Weichteile.\n\n## Ergebnis\nOsteochondrale Läsion des Talus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-FREIBERG-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-freiberg",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Köhler-Freiberg Stadium 2 des MTP-Gelenkes 2."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Knochenresorption mit zentraler Abflachung der Gelenkfläche des Metatarsalköpfchens 2. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nMorbus Köhler-Freiberg II des MTP-Gelenkes 2.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-FREIBERG-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-freiberg",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Morbus Köhler II."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Morbus Köhler II. Die Weichteile sind unauffällig.\n\n## Ergebnis\nMorbus Köhler II.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-BAMIC-1",
+   "herkunft": "Georgs Lehrbuch Juli 2026 – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-bamic",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie dorsaler oberschenkel rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_dorsaler_oberschenkel",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "2b Verletzung des M. biceps femoris nach BAMIC."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie der dorsalen Oberschenkelmuskulatur rechts\n\n## Befund\nEs erfolgt eine Darstellung sämtlicher dorsaler Oberschenkelmuskeln und Sehnen vom Tuber ischiadicum bis distal zum Sehnenansatz unter Ruhebedingungen sowie unter aktiver und passiver Knieflexion. Regelrechte Echogenität ohne Nachweis einer Sehnenverdickung sämtlicher Sehnenursprünge am Tuber ischiadicum (gemeinsame Sehne des M. biceps femoris/M. semitendinosus; M. semimembranosus; ischiocondylärer Anteil M. adductor magnus). Kein Nachweis einer Hypervaskularisation. An der proximalen Membran des M. semimembranosus keine Auffälligkeiten. Die intramuskulären Sehnenanteile der proximalen Sehnen sind glatt begrenzt. Myotendinöse Verletzung des M. biceps femoris. Regelrechter Ansatz des Caput longum der Bicepssehne am Caput breve. Die distalen intramuskulären Sehnen glatt begrenzt. Der Sehnenansatz des M. biceps femoris, M. semimembranosus (insbesondere die direkten Zügel) sowie des M. semitendinosus mit regelrechter Echogenität.\n\n## Ergebnis\n2b Verletzung des M. biceps femoris nach British Athletics Muscle Injury Classification.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-BAMIC-GEGEN-1",
+   "herkunft": "Gegenprobe (bleibt wie diktiert) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-bamic",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie dorsaler oberschenkel rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_dorsaler_oberschenkel",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verletzung des M. biceps femoris."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie der dorsalen Oberschenkelmuskulatur rechts\n\n## Befund\nEs erfolgt eine Darstellung sämtlicher dorsaler Oberschenkelmuskeln und Sehnen vom Tuber ischiadicum bis distal zum Sehnenansatz unter Ruhebedingungen sowie unter aktiver und passiver Knieflexion. Regelrechte Echogenität ohne Nachweis einer Sehnenverdickung sämtlicher Sehnenursprünge am Tuber ischiadicum (gemeinsame Sehne des M. biceps femoris/M. semitendinosus; M. semimembranosus; ischiocondylärer Anteil M. adductor magnus). Kein Nachweis einer Hypervaskularisation. An der proximalen Membran des M. semimembranosus keine Auffälligkeiten. Die intramuskulären Sehnenanteile der proximalen Sehnen sind glatt begrenzt. Kein Nachweis einer Muskelfaserruptur. Regelrechter Ansatz des Caput longum der Bicepssehne am Caput breve. Die distalen intramuskulären Sehnen glatt begrenzt. Der Sehnenansatz des M. biceps femoris, M. semimembranosus (insbesondere die direkten Zügel) sowie des M. semitendinosus mit regelrechter Echogenität. Verletzung des M. biceps femoris.\n\n## Ergebnis\nVerletzung des M. biceps femoris.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GRUNDSATZ-GEGEN-1",
+   "herkunft": "Gegenprobe (falsche Region bzw. beschreibt sich selbst) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Weber B."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Weber B. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nWeber B.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GRUNDSATZ-GEGEN-2",
+   "herkunft": "Gegenprobe (falsche Region bzw. beschreibt sich selbst) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fraktur des mittleren Drittels des Os scaphoideum."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Fraktur des mittleren Drittels des Os scaphoideum. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nFraktur des mittleren Drittels des Os scaphoideum.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GRUNDSATZ-GEGEN-3",
+   "herkunft": "Gegenprobe (falsche Region bzw. beschreibt sich selbst) – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "brustwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Bild eines Morbus Scheuermann an der mittleren BWS."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Bild eines Morbus Scheuermann an der mittleren BWS.\n\n## Ergebnis\nBild eines Morbus Scheuermann an der mittleren BWS.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-EIGENNAMEN-1",
+   "herkunft": "Hörvariante – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-eigennamen",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L4/L5 Meierding Grad 1."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Anterolisthese L4/L5 um bis zu ein Viertel der Wirbelkörpertiefe.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nAnterolisthese L4/L5 Meyerding Grad I.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-EIGENNAMEN-2",
+   "herkunft": "Hörvariante – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-eigennamen",
+    "lb-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hüftgelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Schenkelhalsfraktur Garten 3."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk links in 2 Ebenen\n\n## Befund\nDer CCD-Winkel ist im Normbereich. Komplette, teilweise dislozierte Fraktur des Femurhalses. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nSchenkelhalsfraktur Garden III.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GANZ-SLAC",
+   "herkunft": "Ganzes Diktat, aufgezeichnete KI-Antwort – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-slac-snac"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "handgelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "SLAC-Wrist Stadium 2. Ulna-Minus-Variante."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Handgelenk rechts in 2 Ebenen\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ansonsten ordnungsgemäß. Arthrose des gesamten radioskaphoidalen Gelenkes. Mineralgehalt und Knochenstruktur sind ansonsten regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die übrigen Gelenkflächen sind regulär geformt. Übrige Gelenkspalten normal weit. Die mitabgebildeten Anteile der Metakarpalia sind unauffällig. Ulna-Minus-Variante. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\n1. SLAC-Wrist Stadium II rechts.\n2. Ulna-Minus-Variante rechts.",
+   "uebung": "rg",
+   "ganz": [
+    {
+     "diktat": "SLAC-Wrist Stadium 2.\nUlna-Minus-Variante.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         1,
+         "Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ansonsten ordnungsgemäß.",
+         "Degenerative Veränderungen radioscaphoidal.",
+         "Mineralgehalt und Knochenstruktur sind ansonsten regelrecht.",
+         4,
+         "Die übrigen Gelenkflächen sind regulär geformt.",
+         "Übrige Gelenkspalten normal weit.",
+         "Die mitabgebildeten Anteile der Metakarpalia sind unauffällig.",
+         "Ulna-Minus-Variante.",
+         10
+        ],
+        "ergebnis": [
+         "SLAC-Wrist Stadium 2 rechts.",
+         "Ulna-Minus-Variante rechts."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": [
+       "SLAC-Wrist Stadium 2: scapholunäre Distanz nicht diktiert, Normalsatz dazu entfernt – ggf. Messwert ergänzen.",
+       "Ulna-Minus-Variante: kein Messwert in mm diktiert."
+      ]
+     }
+    }
+   ],
+   "soll_ganz": {
+    "weg": "neu",
+    "pruefen": [
+     "Bitte prüfen: SLAC-Wrist Stadium 2: scapholunäre Distanz nicht diktiert, Normalsatz dazu entfernt – ggf. Messwert ergänzen.",
+     "Bitte prüfen: Ulna-Minus-Variante: kein Messwert in mm diktiert."
+    ]
+   },
+   "ibl": [],
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB-GANZ-WEBER-KP-FALL",
+   "herkunft": "Ganzes Diktat, aufgezeichnete KI-Antwort – kaiscribe-gelerntes-einbauen-n1",
+   "regeln": [
+    "lb-grundsatz",
+    "lb-weber"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Weber B links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Sprunggelenk links in 2 Ebenen\n\n## Befund\nFraktur der Fibula auf Höhe des Sprunggelenkspalts. Im Übrigen glatte und scharfe Begrenzung der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Ansonsten normale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nLaterale Malleolusfraktur nach Weber B links.",
+   "uebung": "rg",
+   "ganz": [
+    {
+     "diktat": "Weber B links.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         "Fraktur der distalen Fibula auf Höhe der Syndesmose.",
+         "Ansonsten normale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel.",
+         2,
+         3,
+         4,
+         "Im Übrigen glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen.",
+         6,
+         7
+        ],
+        "ergebnis": [
+         "Weber-B-Fraktur links."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     }
+    }
+   ],
+   "soll_ganz": {
+    "weg": "neu",
+    "pruefen": []
+   },
+   "ibl": [],
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

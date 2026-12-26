@@ -281,6 +281,7 @@ class Lage:
     """Ausgangslage eines Laufs: Abschnitte (Titel vom regelbasierten Weg), nummerierte Sätze, Diktat."""
 
     def __init__(self, basis_intern, alt_intern, normal, ibl_saetze=(), log=(), hand=False, fremd="", klang=()):
+        self.klass_an, self.klass, self.klass_fehlt = False, set(), []   # Lehrbuch-Beschreibungen (nur_befund.klassifikation_an)
         self.klang = klang                       # Hörfehler-Paare des diktierenden Arztes (misheard.person_regeln)
         self.fremd = fremd                       # Abschnitte mit eigenen Regeln (Mammo …): nicht für die KI, nur für die Prüfung
         self.basis = _teile(basis_intern)
@@ -777,7 +778,9 @@ def pruefen(intern, lage, gehoert=()):
     soll = [a["titel"] for a in lage.abschnitte]
     if [t["titel"] for t in teile] != soll:                                                   # a) Titel/Abschnitte
         _anhaengen(f, "titel", "Untersuchungen oder Titel weichen vom Gerüst ab")
-    fest = {_n(s["text"]) for s in lage.saetze.values()}
+    fest = {_n(s["text"]) for s in lage.saetze.values()} | lage.klass
+    for _t, x in lage.klass_fehlt:                                                             # Lehrbuch: Typ gehört ins Ergebnis
+        _anhaengen(f, "fehlt", f"„{_t}“: diktierte Klassifikation fehlt im Ergebnis: „{x}“")
     quelle = lage.quelle() + " " + " ".join(b for _a, b in gehoert if _aehnlich_genug(_a, b))
     q_l = quelle.lower()
     diktat, anw = lage.diktat(), " ".join(lage.anweisungen())
@@ -988,6 +991,20 @@ class Ergebnis:
 _AC = re.compile(r"^(?P<g>(?:(?:Sehr )?[A-ZÄÖÜ][a-zäöüß]+e )?)AC-Gelenk(?:s)?arthrose(?:zeichen)?(?P<r>(?: (?:rechts|links|beidseits))?)\.$")
 
 
+def _klassifikationen(intern, lage):
+    """kaiscribe-gelerntes-einbauen-n1 (Georg 26.12.2026): diktierter Typ/Grad → Lehrbuch-Beschreibung im Befund, Diagnose
+    mit Klassifikation im Ergebnis – derselbe Weg wie am Ordi (satz_bibliothek.klassifikation)."""
+    lage.klass, lage.klass_fehlt = set(), []
+    if not lage.klass_an:
+        return intern
+    import satz_bibliothek as sb     # noqa: PLC0415
+    teile = _teile(intern)
+    dikt = [d[a:e].strip() for d in lage.diktat() for a, e in br.saetze_mit_lage(d, ordinal=True)]
+    gesetzt, lage.klass_fehlt = sb.klassifikation_ganz(teile, dikt, lage.normal, _n)
+    lage.klass = {_n(x) for x in gesetzt}
+    return text_aus(teile) if gesetzt else intern
+
+
 def _fester_wortlaut(intern, lage):
     """Georgs feste Beschreibungen (Emphysem 20.12. RH9, Tendinosezeichen 19.12. RH85, Pneumothorax 20.12. RH12, AC-Gelenk)
     gelten immer, auch wenn die KI im Befund nur den Diagnosenamen wiederholt; Maß im Ergebnis wie diktiert (RH2 19.12.)."""
@@ -1059,7 +1076,7 @@ def schritt(lage, antworten, nachlauf, alt_intern):
         if br.einheiten_gemischt(lage.quelle()):               # RH14 (Georg 20.12.2026): mm und cm erwähnt → immer mm
             intern = br.einheiten_angleichen(intern + "\n1 mm")[0][:-5]
             a["pruefen"] = [x for x in a["pruefen"] if not re.search(r"einheit\w*\s+gemischt|mm und cm", x, re.I)]
-        intern = _fester_wortlaut(intern, lage)
+        intern = _klassifikationen(_fester_wortlaut(intern, lage), lage)
         f = pruefen(intern, lage, a["gehoert"])
         if unb:
             f.append(("form", f"unbekannte Satznummern {unb}"))
@@ -1097,6 +1114,7 @@ def schritt(lage, antworten, nachlauf, alt_intern):
             if i2 is not None and (intern is None or gewicht(f2) <= gewicht(f)):
                 intern, f, h, weg = i2, f2, h2, "repariert"
     if f:
+        _klassifikationen(alt_intern, lage)                    # nur zum Messen: Lehrbuch-Sätze des alten Stands gelten auch
         fa = pruefen(alt_intern, lage)
         if intern is None or gewicht(fa) < gewicht(f):
             res.weg, res.fehler = "alt", fa

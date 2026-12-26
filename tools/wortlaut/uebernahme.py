@@ -390,8 +390,10 @@ def bibliothek():
             "Genutzt von nur_befund (Senf-/Vorbefund-Übernahme, Ergebnis-Kopplung) über source_code/satz_bibliothek.py. "
             "Rücknahme: \"aktiv\": false (+ aus_grund) bzw. Sprachbefehl/Meldung „Satz N falsch“ → Schalter-Datei; nie löschen. "
             "Neu erzeugen: python3 tools/wortlaut/uebernahme.py bibliothek (Nummern bleiben).")
+    alt = json.load(open(pfad, encoding="utf-8")) if os.path.isfile(pfad) else {}
+    bleibt = {k: v for k, v in alt.items() if k.startswith("klassifikationen")}   # Georgs Lehrbuch: nie überschreiben
     with open(pfad, "w", encoding="utf-8") as f:
-        json.dump({"_doc": doku, "version": DATUM, "regionen": [[n, p] for n, p in Z.REGIONEN], "eintraege": eintraege},
+        json.dump({"_doc": doku, "version": DATUM, "regionen": [[n, p] for n, p in Z.REGIONEN], "eintraege": eintraege, **bleibt},
                   f, ensure_ascii=False, indent=1)
     # Soll je Eintrag (von Hand durchgesehen, s. Bericht): Original → Standard + gekoppeltes Ergebnis
     sys.path.insert(0, os.path.join(REPO, "source_code"))

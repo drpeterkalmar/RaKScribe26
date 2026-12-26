@@ -5253,6 +5253,355 @@
      "D4"
     ]
    }
+  },
+  {
+   "id": "lb-grundsatz",
+   "titel": "Georgs Lehrbuch im Befund: Diagnose mit Typ/Grad diktiert → Befund bekommt nur, was der Typ laut Definition heißt, das Ergebnis die Diagnose mit Klassifikation und Seite; widersprechende Normalsätze fallen weg. Typ, Grad, Seite, Winkel, Ursache, Therapie nie ergänzen; ohne Typ, bei Verneinung, Verdacht, falscher Region oder eigener Beschreibung bleibt der Satz wie diktiert. Gilt am Ordi und im ganzen Diktat der Übung, Mammo/DEXA nie.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "def klassifikation(",
+     "def klassifikation_ganz("
+    ],
+    "source_code/nur_befund.py": [
+     "def klassifikation_an("
+    ],
+    "nur_befund_regeln.json": [
+     "\"klassifikation_wortlaut\""
+    ],
+    "tests/offline/test_klassifikation_wortlaut.py": [
+     "Gegenproben"
+    ]
+   }
+  },
+  {
+   "id": "lb-pipkin",
+   "titel": "Pipkin I–IV: Befund nennt nur die Lage der Femurkopffraktur zur Fovea bzw. die Begleitfraktur, Ergebnis Femurkopffraktur Pipkin mit Grad und Seite.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"pipkin\""
+    ]
+   }
+  },
+  {
+   "id": "lb-garden",
+   "titel": "Garden I–IV: inkomplett/komplett und nicht/teilweise/vollständig disloziert; diktierte Höhe (subkapital …) kommt dazu.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"garden\""
+    ]
+   }
+  },
+  {
+   "id": "lb-schenkelhals-hoehe",
+   "titel": "Subkapitale, transzervikale, basiszervikale Schenkelhalsfraktur: Befund beschreibt nur die Höhe, sonst nichts.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"femurhals-subkapital\"",
+     "\"id\": \"femurhals-transzervikal\"",
+     "\"id\": \"femurhals-basiszervikal\""
+    ]
+   }
+  },
+  {
+   "id": "lb-trochantaer",
+   "titel": "Per- und intertrochantäre Femurfraktur: Befund nennt nur den Verlauf durch bzw. zwischen den Trochanteren.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"pertrochantaer\"",
+     "\"id\": \"intertrochantaer\""
+    ]
+   }
+  },
+  {
+   "id": "lb-fai",
+   "titel": "Femoroazetabuläres Impingement: Cam = asphärischer Kopf-Hals-Übergang, Pincer = übermäßige Überdachung, gemischt = beides. Winkel nur, wenn diktiert.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"fai-cam\"",
+     "\"id\": \"fai-pincer\"",
+     "\"id\": \"fai-mixed\""
+    ]
+   }
+  },
+  {
+   "id": "lb-sufe",
+   "titel": "Epiphysiolysis capitis femoris: Befund nennt nur die Dislokation der Epiphyse gegenüber dem Femurhals, keine Richtung und keinen Grad.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"sufe\""
+    ]
+   }
+  },
+  {
+   "id": "lb-judet",
+   "titel": "Acetabulumfraktur nach Judet-Letournel: hintere/vordere Wand, hinterer/vorderer Pfeiler, quer – je Typ nur Rand oder unterbrochene Linie.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"judet-hinterwand\"",
+     "\"id\": \"judet-vorderwand\"",
+     "\"id\": \"judet-hinterer-pfeiler\"",
+     "\"id\": \"judet-vorderer-pfeiler\"",
+     "\"id\": \"judet-quer\""
+    ]
+   }
+  },
+  {
+   "id": "lb-sakrum",
+   "titel": "Sakrumfraktur: der Normalsatz „Das Os sacrum ist unauffällig“ fällt weg, der diktierte Satz bleibt.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"sakrumfraktur\""
+    ]
+   }
+  },
+  {
+   "id": "lb-steissbein",
+   "titel": "Steißbeinform Typ I–VI nach Postacchini: Befund nennt nur Krümmung/Angulation/Subluxation des Typs.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"steissbein\""
+    ]
+   }
+  },
+  {
+   "id": "lb-handgelenk",
+   "titel": "Eigennamen der Radiusfrakturen (Colles, Smith, Chauffeur, Die-Punch, Torus): Befund beschreibt nur, was der Name heißt; beschreibt der Arzt selbst, gilt seine Beschreibung.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"colles\"",
+     "\"id\": \"smith\"",
+     "\"id\": \"chauffeur\"",
+     "\"id\": \"die-punch\"",
+     "\"id\": \"torus\""
+    ]
+   }
+  },
+  {
+   "id": "lb-lichtman",
+   "titel": "Lunatummalazie nach Lichtman II–IV: Sklerosierung bzw. Kollaps des Os lunatum; Winkel werden nie ergänzt. Morbus Kienböck ohne Stadium bleibt wie diktiert.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"lichtman\""
+    ]
+   }
+  },
+  {
+   "id": "lb-slac-snac",
+   "titel": "SLAC I–IV und SNAC I–II: Befund nennt nur die Gelenke mit Arthrose, SNAC dazu die Pseudarthrose des Skaphoids.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"slac\"",
+     "\"id\": \"snac\""
+    ]
+   }
+  },
+  {
+   "id": "lb-knie",
+   "titel": "Knie: Segond, Eminentia-Ausriss, Lipohämarthros, Pellegrini-Stieda, Patella bipartita/tripartita/alta/baja werden mit ihrem Pflichtmerkmal beschrieben, der Name steht im Ergebnis.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"segond\"",
+     "\"id\": \"eminentia\"",
+     "\"id\": \"lipohaemarthros\"",
+     "\"id\": \"pellegrini\"",
+     "\"id\": \"patella-bipartita\"",
+     "\"id\": \"patella-tripartita\"",
+     "\"id\": \"patella-alta\"",
+     "\"id\": \"patella-baja\""
+    ]
+   }
+  },
+  {
+   "id": "lb-le-fort",
+   "titel": "Le Fort I–III: Befund nennt nur die Bruchebene des Typs.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"le-fort\""
+    ]
+   }
+  },
+  {
+   "id": "lb-meyerding",
+   "titel": "Listhese nach Meyerding I–V: Befund beschreibt den Anteil der Wirbelkörpertiefe, Ergebnis Höhe und Grad. Ohne diktierten Grad wird keiner ergänzt; ein diktiertes Maß in mm bleibt die Beschreibung.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"meyerding\"",
+     "\"id\": \"listhese-grad\""
+    ]
+   }
+  },
+  {
+   "id": "lb-aggravation",
+   "titel": "Funktionsaufnahmen: Listhese mit Aggravation ist ein Satz im Befund und EIN Punkt im Ergebnis („mit Aggravation in Anteflexion (von 5 mm auf 8 mm)“).",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "def _aggravation("
+    ]
+   }
+  },
+  {
+   "id": "lb-baastrup",
+   "titel": "Morbus Baastrup/Kissing Spine: Befund nennt nur den Kontakt der Processus spinosi in der diktierten Höhe.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"baastrup\""
+    ]
+   }
+  },
+  {
+   "id": "lb-weber",
+   "titel": "Weber A/B/C: Fibulafraktur unter-, auf Höhe oder oberhalb des Sprunggelenkspalts; Syndesmose nur, wenn diktiert.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"weber\""
+    ]
+   }
+  },
+  {
+   "id": "lb-salter-harris",
+   "titel": "Salter-Harris I–V: Befund nennt nur die beteiligten Anteile (Wachstumsfuge, Metaphyse, Epiphyse) am diktierten Knochen.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"salter-harris\""
+    ]
+   }
+  },
+  {
+   "id": "lb-berndt-harty",
+   "titel": "Osteochondrale Läsion des Talus nach Berndt und Harty I–V: Befund nennt nur den Zustand des Fragments.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"berndt-harty\""
+    ]
+   }
+  },
+  {
+   "id": "lb-freiberg",
+   "titel": "Morbus Köhler-Freiberg I–V: Befund nennt nur die Veränderung des Metatarsalköpfchens im diktierten Stadium; Morbus Köhler II ist kein Stadium.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"freiberg\""
+    ]
+   }
+  },
+  {
+   "id": "lb-bamic",
+   "titel": "Muskelverletzung nach BAMIC: Buchstabe = Ort (myofaszial, myotendinös, intratendinös), Muskel wie diktiert; Größe und Prozent werden nie ergänzt.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"bamic\""
+    ]
+   }
+  },
+  {
+   "id": "lb-eigennamen",
+   "titel": "Verhörte Eigennamen aus Georgs Lehrbuch (Meierding, Pippkin, Jüdet, Skafoid, Lichtmann, Garten 3, Akklimation in Anteflexion …) werden nur ersetzt, wenn sie eindeutig sind.",
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_wortlaut (rg, Georgs Lehrbuch); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "misheard_words.json": [
+     "\"Meyerding\"",
+     "\"Pipkin\"",
+     "\"Judet\""
+    ],
+    "tests/offline/test_klassifikation_wortlaut.py": [
+     "Eigennamen"
+    ]
+   }
   }
  ],
  "verworfen": [

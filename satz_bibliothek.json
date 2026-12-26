@@ -5034,5 +5034,765 @@
    "haeufigkeit": 10,
    "quelle": "Wortlaut-Jahresauswertung, 10 Befunde, Rest ohne Kurzliste Georg 17.12.2026 (Regeln geprüft)"
   }
+ ],
+ "klassifikationen_doc": "kaiscribe-gelerntes-einbauen-n1 (Georg Riegler 26.12.2026): Klassifikationen und Krankheitsbilder aus Georgs Lehrbuch. titel = Abschnitte, in denen der Eintrag gilt; name = Schreibweisen; befund = Beschreibung je Typ, NUR die Definition; diagnose/klasse = Wortlaut im Ergebnis; weg = Normalsätze, die dadurch falsch werden. Schalter: nur_befund_regeln.json klassifikation_wortlaut (rg; kp nur mit Peters Wort). Rücknahme je Eintrag: \"aktiv\": false.",
+ "klassifikationen": [
+  {
+   "id": "pipkin",
+   "lehrbuch": "pipkin-klassifikation-femurkopffraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "pip+kin",
+   "befund": {
+    "I": "Fraktur des Femurkopfes kaudal der Fovea capitis ohne Beteiligung der tragenden Gelenkfläche.",
+    "II": "Fraktur des Femurkopfes kranial der Fovea capitis mit Beteiligung der tragenden Gelenkfläche.",
+    "III": "Fraktur des Femurkopfes mit zusätzlicher Fraktur des Femurhalses.",
+    "IV": "Fraktur des Femurkopfes mit zusätzlicher Fraktur des Acetabulums."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "(?:femur|hüft)kopf-?\\s*fraktur|fraktur\\s+des\\s+(?:femur|hüft)kopfe?s",
+   "diagnose": "Femurkopffraktur",
+   "klasse": "Pipkin {t}",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk",
+    "normal konfigurierte, glatte gelenkflächen",
+    "artikulierenden flächen sind kongruent",
+    "normal geformten hüftk"
+   ]
+  },
+  {
+   "id": "garden",
+   "lehrbuch": "garden-klassifikation-femurhalsfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "garden",
+   "befund": {
+    "I": "Inkomplette, nicht dislozierte Fraktur {ort}.",
+    "II": "Komplette, nicht dislozierte Fraktur {ort}.",
+    "III": "Komplette, teilweise dislozierte Fraktur {ort}.",
+    "IV": "Komplette, vollständig dislozierte Fraktur {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "(?:(?:mediale|subkapitale|transzervikale|basi(?:s|o)?zervikale)\\s+)?(?:schenkelhals|femurhals|oberschenkelhals)-?\\s*fraktur|fraktur\\s+des\\s+(?:schenkel|femur)halses",
+   "ort_standard": "des Femurhalses",
+   "ort_wort": {
+    "subkapital": "am Übergang vom Femurkopf zum Femurhals",
+    "transzervikal": "im mittleren Anteil des Femurhalses",
+    "basi(?:s|o)?zervikal": "an der Basis des Femurhalses"
+   },
+   "diagnose": "Schenkelhalsfraktur",
+   "klasse": "Garden {t}",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk"
+   ]
+  },
+  {
+   "id": "femurhals-subkapital",
+   "lehrbuch": "femurhalsfraktur-lokalisation",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "subkapital(?:e[rn]?)?\\s+(?:schenkelhals|femurhals|oberschenkelhals)-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur am Übergang vom Femurkopf zum Femurhals."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk"
+   ]
+  },
+  {
+   "id": "femurhals-transzervikal",
+   "lehrbuch": "femurhalsfraktur-lokalisation",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "transzervikal(?:e[rn]?)?\\s+(?:schenkelhals|femurhals|oberschenkelhals)-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur im mittleren Anteil des Femurhalses."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk"
+   ]
+  },
+  {
+   "id": "femurhals-basiszervikal",
+   "lehrbuch": "femurhalsfraktur-lokalisation",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "basi(?:s|o)?zervikal(?:e[rn]?)?\\s+(?:schenkelhals|femurhals|oberschenkelhals)-?\\s*fraktur",
+   "befund": {
+    "": "Fraktur an der Basis des Femurhalses."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk"
+   ]
+  },
+  {
+   "id": "pertrochantaer",
+   "lehrbuch": "pertrochantaere-intertrochantaere-femurfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "pertrochantäre\\s+(?:femur|oberschenkel)?-?\\s*fraktur",
+   "befund": {
+    "": "Durch beide Trochanteren verlaufende Fraktur des proximalen Femurs."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk"
+   ]
+  },
+  {
+   "id": "intertrochantaer",
+   "lehrbuch": "pertrochantaere-intertrochantaere-femurfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "intertrochantäre\\s+(?:femur|oberschenkel)?-?\\s*fraktur",
+   "befund": {
+    "": "Zwischen den Trochanteren verlaufende Fraktur des proximalen Femurs."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk"
+   ]
+  },
+  {
+   "id": "fai-cam",
+   "lehrbuch": "femoroazetabulaeres-impingement-fai-radiologische-zeichen",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:fai\\s+(?:vom\\s+)?(?:typ\\s+)?cam|(?:femoroa[zc]etabuläres\\s+impingement\\s+(?:vom\\s+)?(?:cam-?\\s*typ|typ\\s+cam))|cam(?:-?\\s*(?:typ\\s+)?(?:impingement|fai|morphologie|deformität)|-typ-?\\s*impingement)(?:\\s+(?:der|des)\\s+(?:hüfte|hüftgelenke?s))?)",
+   "befund": {
+    "": "Asphärischer Übergang vom Femurkopf zum Femurhals."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "anatomisch normale form des hüftgelenk",
+    "normal geformten hüftk"
+   ]
+  },
+  {
+   "id": "fai-pincer",
+   "lehrbuch": "femoroazetabulaeres-impingement-fai-radiologische-zeichen",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:fai\\s+(?:vom\\s+)?(?:typ\\s+)?pincer|(?:femoroa[zc]etabuläres\\s+impingement\\s+(?:vom\\s+)?(?:pincer-?\\s*typ|typ\\s+pincer))|pincer(?:-?\\s*(?:typ\\s+)?(?:impingement|fai|morphologie|deformität)|-typ-?\\s*impingement)(?:\\s+(?:der|des)\\s+(?:hüfte|hüftgelenke?s))?)",
+   "befund": {
+    "": "Übermäßige Überdachung des Femurkopfes durch die Pfanne."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "anatomisch normale form des hüftgelenk",
+    "deckung de[sr] hüftk",
+    "pfannend[äa]ch"
+   ]
+  },
+  {
+   "id": "fai-mixed",
+   "lehrbuch": "femoroazetabulaeres-impingement-fai-radiologische-zeichen",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:mixed|kombiniertes\\s+cam-?\\s*(?:und|/)\\s*pincer)-?\\s*(?:type?[\\s-]*)?(?:impingement|fai)",
+   "befund": {
+    "": "Asphärischer Übergang vom Femurkopf zum Femurhals sowie übermäßige Überdachung des Femurkopfes durch die Pfanne."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "anatomisch normale form des hüftgelenk",
+    "deckung de[sr] hüftk",
+    "pfannend[äa]ch",
+    "normal geformten hüftk"
+   ]
+  },
+  {
+   "id": "sufe",
+   "lehrbuch": "epiphysiolysis-capitis-femoris-sufe",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:akute\\s+|chronische\\s+)?(?:epiphysiolysis\\s+capitis\\s+femoris|epiphyseolysis\\s+capitis\\s+femoris|hüftkopfepiphysenlösung)",
+   "befund": {
+    "": "Dislokation der Femurkopfepiphyse gegenüber dem Femurhals."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "anatomisch normale form des hüftgelenk",
+    "normal geformten hüftk",
+    "artikulierenden flächen sind kongruent"
+   ]
+  },
+  {
+   "id": "judet-hinterwand",
+   "lehrbuch": "judet-letournel-klassifikation-acetabulumfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:acetabulum|azetabulum)-?\\s*fraktur(?:\\s+(?:der|des|vom\\s+typ))?\\s+(?:hintere[rn]?|posteriore[rn]?)\\s+(?:wand|pfannenrande?s?)(?:\\s+(?:nach\\s+)?(?:judet(?:\\s*(?:und|-|/)?\\s*letournel)?))?",
+   "befund": {
+    "": "Fraktur des hinteren Acetabulumrandes."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "pfannend[äa]ch",
+    "kortikalen randkonturen",
+    "glatte gelenkflächen",
+    "symmetrische form des beckenskeletts"
+   ]
+  },
+  {
+   "id": "judet-vorderwand",
+   "lehrbuch": "judet-letournel-klassifikation-acetabulumfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:acetabulum|azetabulum)-?\\s*fraktur(?:\\s+(?:der|des|vom\\s+typ))?\\s+(?:vordere[rn]?|anteriore[rn]?)\\s+(?:wand|pfannenrande?s?)(?:\\s+(?:nach\\s+)?(?:judet(?:\\s*(?:und|-|/)?\\s*letournel)?))?",
+   "befund": {
+    "": "Fraktur des vorderen Acetabulumrandes."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "pfannend[äa]ch",
+    "kortikalen randkonturen",
+    "glatte gelenkflächen",
+    "symmetrische form des beckenskeletts"
+   ]
+  },
+  {
+   "id": "judet-hinterer-pfeiler",
+   "lehrbuch": "judet-letournel-klassifikation-acetabulumfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:acetabulum|azetabulum)-?\\s*fraktur(?:\\s+(?:der|des|vom\\s+typ))?\\s+(?:hintere[rn]?|posteriore[rn]?)\\s+(?:säule|pfeilers?)(?:\\s+(?:nach\\s+)?(?:judet(?:\\s*(?:und|-|/)?\\s*letournel)?))?",
+   "befund": {
+    "": "Fraktur des Acetabulums mit Unterbrechung der ilioischialen Linie."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "pfannend[äa]ch",
+    "kortikalen randkonturen",
+    "glatte gelenkflächen",
+    "symmetrische form des beckenskeletts"
+   ]
+  },
+  {
+   "id": "judet-vorderer-pfeiler",
+   "lehrbuch": "judet-letournel-klassifikation-acetabulumfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:acetabulum|azetabulum)-?\\s*fraktur(?:\\s+(?:der|des|vom\\s+typ))?\\s+(?:vordere[rn]?|anteriore[rn]?)\\s+(?:säule|pfeilers?)(?:\\s+(?:nach\\s+)?(?:judet(?:\\s*(?:und|-|/)?\\s*letournel)?))?",
+   "befund": {
+    "": "Fraktur des Acetabulums mit Unterbrechung der iliopektinealen Linie."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "pfannend[äa]ch",
+    "kortikalen randkonturen",
+    "glatte gelenkflächen",
+    "symmetrische form des beckenskeletts"
+   ]
+  },
+  {
+   "id": "judet-quer",
+   "lehrbuch": "judet-letournel-klassifikation-acetabulumfraktur",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "name": "(?:quere|transverse)\\s+(?:acetabulum|azetabulum)-?\\s*fraktur(?:\\s+(?:nach\\s+)?(?:judet(?:\\s*(?:und|-|/)?\\s*letournel)?))?|(?:acetabulum|azetabulum)-?\\s*fraktur\\s+(?:quer|transvers)(?:\\s+(?:nach\\s+)?(?:judet(?:\\s*(?:und|-|/)?\\s*letournel)?))?",
+   "befund": {
+    "": "Fraktur des Acetabulums mit Unterbrechung der ilioischialen und der iliopektinealen Linie."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "pfannend[äa]ch",
+    "kortikalen randkonturen",
+    "glatte gelenkflächen",
+    "symmetrische form des beckenskeletts"
+   ]
+  },
+  {
+   "id": "sakrumfraktur",
+   "lehrbuch": "sakrumfraktur",
+   "titel": "becken|kreuzbein|sacrum|sakrum|hüft",
+   "name": "sa[kc]rum-?\\s*fraktur|kreuzbein-?\\s*fraktur|fraktur\\s+des\\s+(?:os\\s+)?(?:sa[kc]rums?|kreuzbeins)",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "os sacrum ist unauffällig"
+   ]
+  },
+  {
+   "id": "steissbein",
+   "lehrbuch": "steissbein-anatomie-klassifikation-skalski-postacchini-natha",
+   "titel": "steißbein|kreuzbein|coccy",
+   "name": "steißbein(?:form|konfiguration)?|os\\s+coccygis|postac+hini",
+   "befund": {
+    "I": "Sanfte ventrale Krümmung des Steißbeins als Fortsetzung der Sakrumkurvatur.",
+    "II": "Ausgeprägtere ventrale Krümmung des Steißbeins mit nach anterior gerichteter Spitze.",
+    "III": "Akute anteriore Angulation des Steißbeins ohne Subluxation.",
+    "IV": "Fokale anteriore Angulation des Steißbeins mit anteriorer Subluxation.",
+    "V": "Posteriore Angulation des Steißbeins.",
+    "VI": "Skoliotische Deformität des Steißbeins mit lateraler Abweichung."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "nach\\s+postac+hini",
+   "erg_form": "Steißbein Typ {t} nach Postacchini",
+   "weg": [
+    "abwinkelung des steißbeins",
+    "achsstellung ohne stärkere",
+    "symmetrischer verjüngung"
+   ]
+  },
+  {
+   "id": "colles",
+   "lehrbuch": "handgelenksfrakturen-referenz",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "[ck]olles-?\\s*fraktur(?:\\s+(?:des\\s+(?:distalen\\s+)?radius|loco\\s+typico))?",
+   "befund": {
+    "": "Extraartikuläre distale Radiusfraktur mit dorsaler Angulation."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "mitabgebildeten anteile von radius"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "smith",
+   "lehrbuch": "handgelenksfrakturen-referenz",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "smith-?\\s*fraktur(?:\\s+(?:des\\s+(?:distalen\\s+)?radius|loco\\s+typico))?",
+   "befund": {
+    "": "Extraartikuläre distale Radiusfraktur mit palmarer Angulation."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "mitabgebildeten anteile von radius"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "chauffeur",
+   "lehrbuch": "handgelenksfrakturen-referenz",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "(?:chauffeur|hutchinson)-?\\s*fraktur(?:\\s+(?:des\\s+(?:distalen\\s+)?radius|loco\\s+typico))?",
+   "befund": {
+    "": "Fraktur des Processus styloideus radii."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "mitabgebildeten anteile von radius"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "die-punch",
+   "lehrbuch": "handgelenksfrakturen-referenz",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "die[\\s-]*punch-?\\s*fraktur(?:\\s+(?:des\\s+(?:distalen\\s+)?radius|loco\\s+typico))?",
+   "befund": {
+    "": "Intraartikuläre distale Radiusfraktur mit Depression der Gelenkfläche."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung",
+    "mitabgebildeten anteile von radius",
+    "gelenkflächen sind regulär geformt",
+    "gelenkflächen sind (?:anatomisch )?normal geformt"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "torus",
+   "lehrbuch": "handgelenksfrakturen-referenz",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "(?:torus|(?:kindliche\\s+)?wulst)-?\\s*fraktur",
+   "befund": {
+    "": "Inkomplette Fraktur {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "ort": "(?:des|am|der)\\s+(?:distalen\\s+|proximalen\\s+)?(?:radius|ulna|radiusschaftes)",
+   "weg": [
+    "konturunterbrechung",
+    "mitabgebildeten anteile von radius"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "lichtman",
+   "lehrbuch": "kienboeck-erkrankung-lunatomalazie-lichtman-stadien",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "lichtman+",
+   "befund": {
+    "II": "Sklerosierung des Os lunatum.",
+    "IIIa": "Kollaps des Os lunatum.",
+    "IIIb": "Kollaps des Os lunatum mit karpaler Instabilität.",
+    "IIIc": "Chronische koronale Fraktur des Os lunatum.",
+    "IV": "Kollaps des Os lunatum mit karpalem Kollaps und perilunärer Arthrose."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "(?:morbus\\s+kienböck|kienböck-?\\s*erkrankung|kienböck|lunatum-?\\s*malazie|lunatomalazie|lunatumnekrose)",
+   "diagnose": "Morbus Kienböck",
+   "klasse": "Stadium {t} nach Lichtman",
+   "weg": [
+    "nach form, größe und anzahl regelrechte abbildung",
+    "mineralgehalt und knochenstruktur"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "slac",
+   "lehrbuch": "slac-wrist-scapholunate-advanced-collapse-staging-nach-watso",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "slac(?:\\s*-?\\s*(?:wrist|handgelenk))?",
+   "befund": {
+    "I": "Arthrose zwischen dem Processus styloideus radii und dem Os scaphoideum.",
+    "II": "Arthrose des gesamten radioskaphoidalen Gelenkes.",
+    "III": "Radioskaphoidale und kapitolunäre Arthrose.",
+    "IV": "Radiokarpale und interkarpale Arthrose."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diagnose": "SLAC-Wrist",
+   "klasse": "Stadium {t}",
+   "weg": [
+    "normal weite gelenkspalten",
+    "gelenkspalten sind allseits normal weit",
+    "scapholunäre distanz",
+    "gelenkflächen sind"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "snac",
+   "lehrbuch": "snac-wrist-scaphoid-non-union-advanced-collapse",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "name": "snac(?:\\s*-?\\s*(?:wrist|handgelenk))?",
+   "befund": {
+    "I": "Pseudarthrose des Os scaphoideum mit Arthrose zwischen distalem Skaphoidfragment und Radius.",
+    "II": "Pseudarthrose des Os scaphoideum mit Arthrose zwischen distalem Skaphoidfragment und Radius sowie zwischen Os scaphoideum und Os capitatum."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diagnose": "SNAC-Wrist",
+   "klasse": "Stadium {t}",
+   "weg": [
+    "normal weite gelenkspalten",
+    "gelenkspalten sind allseits normal weit",
+    "gelenkflächen sind",
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "segond",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "segond-?\\s*fraktur",
+   "befund": {
+    "": "Avulsionsfraktur am lateralen Tibiaplateau."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "eminentia",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "(?:eminentia(?:\\s+intercondylaris)?-?\\s*(?:avulsion|ausriss|avulsionsfraktur|ausrissfraktur)|(?:avulsion|ausriss|avulsionsfraktur|ausrissfraktur)\\s+der\\s+eminentia(?:\\s+intercondylaris)?)",
+   "befund": {
+    "": "Knöcherne Avulsion der Insertion des vorderen Kreuzbandes an der Eminentia intercondylaris."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "lipohaemarthros",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "lipo-?\\s*hämarthros",
+   "befund": {
+    "": "Fett-Flüssigkeits-Spiegel im Recessus suprapatellaris."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "pellegrini",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "(?:morbus\\s+)?(?:pel+egrini[\\s-]*stieda|stieda[\\s-]*pel+egrini|stieda)(?:[\\s-]*(?:schatten|läsion|verkalkung|syndrom))?",
+   "befund": {
+    "": "Verkalkung der Weichteile am medialen Femurkondylus."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "periartikulären? verkalkungen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "patella-bipartita",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "patella\\s+bipartita",
+   "befund": {
+    "": "Gut kortikalisierter, nicht fusionierter Knochenkern der Patella."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "patella-tripartita",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "patella\\s+tripartita",
+   "befund": {
+    "": "Zwei gut kortikalisierte, nicht fusionierte Knochenkerne der Patella."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "patella-alta",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "patella\\s+alta",
+   "befund": {
+    "": "Hochstand der Patella."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "patella in regelrechter position\\.",
+    "regelrechter stellung der patella"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "patella-baja",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "patella\\s+(?:baja|infera)",
+   "befund": {
+    "": "Tiefstand der Patella."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "weg": [
+    "patella in regelrechter position\\.",
+    "regelrechter stellung der patella"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "le-fort",
+   "lehrbuch": "le-fort-frakturen-gesichtsschaedelverletzungen",
+   "titel": "schädel|nasen|orbita|mittelgesicht|nnh|nebenhöhlen|jochbogen|kiefer",
+   "name": "le[\\s-]*fort",
+   "befund": {
+    "I": "Horizontale Fraktur der Maxilla durch den Alveolarfortsatz, die laterale Nasenwand und den Boden des Sinus maxillaris.",
+    "II": "Pyramidale Fraktur mit Beteiligung der Sutura frontonasalis, der Nasenbeine, des inferioren Orbitarandes und der lateralen Wand des Sinus maxillaris.",
+    "III": "Transversale Fraktur durch die Sutura frontonasalis, die Orbitawände und den Jochbogen."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "mittelgesichts-?\\s*fraktur|fraktur|maxilla-?\\s*fraktur",
+   "erg_form": "Le Fort {t}",
+   "weg": [
+    "konturunterbrechung",
+    "sutura frontonasalis unauffällig",
+    "orbita\\w*[^.]*(?:unauffällig|regelrecht|intakt|glatt)",
+    "kieferhöhle\\w*[^.]*(?:unauffällig|regelrecht|glatt)"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "meyerding",
+   "lehrbuch": "anterolisthese-retrolisthese-wirbelsaeule",
+   "titel": "wirbelsäule|\\blws|\\bhws|\\bbws",
+   "name": "me[iy]erding",
+   "befund": {
+    "I": "{diag}{hoehe} um bis zu ein Viertel der Wirbelkörpertiefe.",
+    "II": "{diag}{hoehe} um mehr als ein Viertel bis zur Hälfte der Wirbelkörpertiefe.",
+    "III": "{diag}{hoehe} um mehr als die Hälfte bis zu drei Viertel der Wirbelkörpertiefe.",
+    "IV": "{diag}{hoehe} um mehr als drei Viertel der Wirbelkörpertiefe.",
+    "V": "{diag}{hoehe} mit vollständigem Abgleiten des Wirbelkörpers."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "(?:(?:gering(?:e|gradige)|leicht(?:e|gradige)|mäßig(?:e|gradige)|mittelgradige|deutliche|ausgeprägte|hochgradige)\\s+)?(?:degenerative\\s+)?(?:antero|ventro|retro|spondylo)listhes(?:e|is)",
+   "diagnose": "Anterolisthese",
+   "klasse": "Meyerding Grad {t}",
+   "ort": "(?:der\\s+)?(?:segmente?s?\\s+)?(?:von\\s+)?(?:C|Th|L|S)\\s?\\d{1,2}\\s*(?:/|-|auf|zu|gegen|gegenüber|versus|über)?\\s*(?:C|Th|L|S)\\s?\\d{1,2}",
+   "hoehe": true,
+   "diag_noetig": true,
+   "weg": []
+  },
+  {
+   "id": "listhese-grad",
+   "lehrbuch": "anterolisthese-retrolisthese-wirbelsaeule",
+   "titel": "wirbelsäule|\\blws|\\bhws|\\bbws",
+   "name": "(?:(?:gering(?:e|gradige)|leicht(?:e|gradige)|mäßig(?:e|gradige)|mittelgradige|deutliche|ausgeprägte|hochgradige)\\s+)?(?:degenerative\\s+)?(?:antero|ventro|retro|spondylo)listhes(?:e|is)(?:\\s+(?:der\\s+)?(?:segmente?s?\\s+)?(?:von\\s+)?(?:C|Th|L|S)\\s?\\d{1,2}\\s*(?:/|-|auf|zu|gegen|gegenüber|versus|über)?\\s*(?:C|Th|L|S)\\s?\\d{1,2})?",
+   "befund": {
+    "I": "{diag}{hoehe} um bis zu ein Viertel der Wirbelkörpertiefe.",
+    "II": "{diag}{hoehe} um mehr als ein Viertel bis zur Hälfte der Wirbelkörpertiefe.",
+    "III": "{diag}{hoehe} um mehr als die Hälfte bis zu drei Viertel der Wirbelkörpertiefe.",
+    "IV": "{diag}{hoehe} um mehr als drei Viertel der Wirbelkörpertiefe.",
+    "V": "{diag}{hoehe} mit vollständigem Abgleiten des Wirbelkörpers."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "hoehe": true,
+   "klasse": "Grad {t}",
+   "ort": "(?:der\\s+)?(?:segmente?s?\\s+)?(?:von\\s+)?(?:C|Th|L|S)\\s?\\d{1,2}\\s*(?:/|-|auf|zu|gegen|gegenüber|versus|über)?\\s*(?:C|Th|L|S)\\s?\\d{1,2}",
+   "name_ist_diag": true,
+   "weg": [],
+   "typwort_noetig": true,
+   "vorrang": -1
+  },
+  {
+   "id": "baastrup",
+   "lehrbuch": "morbus-baastrup-baastrup-syndrom-kissing-spine",
+   "titel": "lws|lenden|wirbelsäule",
+   "name": "(?:morbus\\s+|m\\.\\s*)?baastrup(?:[\\s-]*(?:syndrom|zeichen))?|kissing[\\s-]*spines?",
+   "befund": {
+    "": "Interspinaler Kontakt der Processus spinosi {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "ort": "(?:auf\\s+(?:der\\s+)?höhe\\s+|in\\s+höhe\\s+|im\\s+segment\\s+)?(?:L|Th|S)\\s?\\d{1,2}\\s*[/-]\\s*(?:L|S|Th)?\\s?\\d{1,2}(?:\\s*(?:,|und|bis)\\s*(?:L|Th|S)\\s?\\d{1,2}\\s*[/-]\\s*(?:L|S|Th)?\\s?\\d{1,2})*",
+   "weg": [
+    "dorn-, quer-"
+   ]
+  },
+  {
+   "id": "weber",
+   "lehrbuch": "zusatz-sprunggelenk-fuss",
+   "titel": "fuß|fuss|sprunggelenk|zehe|vorfuß|unterschenkel",
+   "name": "weber",
+   "befund": {
+    "A": "Fraktur der Fibula unterhalb des Sprunggelenkspalts.",
+    "B": "Fraktur der Fibula auf Höhe des Sprunggelenkspalts.",
+    "C": "Fraktur der Fibula oberhalb des Sprunggelenkspalts."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "typart": "buchstabe",
+   "zusatz_frei": true,
+   "diag": "(?:laterale\\s+)?malleolus-?\\s*fraktur(?:\\s+lateral)?|außenknöchel-?\\s*fraktur|(?:distale\\s+)?fibula-?\\s*fraktur|sprunggelenks?-?\\s*fraktur|fraktur\\s+des\\s+(?:außenknöchels|malleolus\\s+lateralis)|fraktur",
+   "diagnose": "Laterale Malleolusfraktur",
+   "klasse": "nach Weber {t}",
+   "weg": [
+    "konturunterbrechung",
+    "konfiguration der malleolengabel"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "salter-harris",
+   "lehrbuch": "zusatz-sprunggelenk-fuss",
+   "titel": "fuß|fuss|sprunggelenk|zehe|vorfuß|unterschenkel|hand|radius|unterarm|naviculare|skaphoid|karpal|knie|finger|ellbogen|ellenbogen|schulter|oberarm|humerus|daumen",
+   "name": "salter(?:[\\s-]*harris)?",
+   "befund": {
+    "I": "Fraktur durch die Wachstumsfuge {ort} ohne Beteiligung des Knochens.",
+    "II": "Fraktur durch die Wachstumsfuge und die Metaphyse {ort}.",
+    "III": "Fraktur durch die Wachstumsfuge und die Epiphyse {ort}.",
+    "IV": "Fraktur durch Metaphyse, Wachstumsfuge und Epiphyse {ort}.",
+    "V": "Quetschungsverletzung der Wachstumsfuge {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "(?:distale\\s+|proximale\\s+)?(?:epiphysen|radius|tibia|fibula|humerus|ulna|femur)?-?\\s*fraktur|epiphysiolyse",
+   "diagnose": "Fraktur",
+   "klasse": "Salter-Harris {t}",
+   "ort": "(?:des|der|am)\\s+(?:distalen\\s+|proximalen\\s+)?(?:radius|ulna|tibia|fibula|humerus|femurs?|(?:grund|mittel|end)phalanx|metakarpale|metatarsale)(?:\\s+(?:des\\s+)?(?:[IV]+|\\d)(?:\\.\\s*(?:fingers|zehe|strahls))?)?",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex",
+   "diag_ort": true
+  },
+  {
+   "id": "berndt-harty",
+   "lehrbuch": "zusatz-sprunggelenk-fuss",
+   "titel": "fuß|fuss|sprunggelenk|zehe|vorfuß",
+   "name": "berndt?(?:\\s*(?:und|&|-|/)?\\s*harty)?",
+   "befund": {
+    "I": "Subchondrale Impaktionsfraktur des Talus.",
+    "II": "Osteochondrales Fragment des Talus, teilweise abgelöst.",
+    "III": "Osteochondrales Fragment des Talus, vollständig abgelöst, nicht disloziert.",
+    "IV": "Osteochondrales Fragment des Talus, disloziert.",
+    "V": "Osteochondrales Fragment des Talus, vollständig abgelöst, nicht disloziert, mit subchondraler Zyste."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "(?:osteochondrale\\s+läsion|osteochondrosis\\s+dissecans|osteochondrale\\s+fraktur)(?:\\s+(?:des\\s+talus|der\\s+talusschulter|am\\s+talus))?",
+   "diagnose": "Osteochondrale Läsion des Talus",
+   "klasse": "Stadium {t} nach Berndt und Harty",
+   "weg": [
+    "konturunterbrechung",
+    "abgrenzung der kongruenten gelenkflächen"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "freiberg",
+   "lehrbuch": "zusatz-sprunggelenk-fuss",
+   "titel": "fuß|fuss|sprunggelenk|zehe|vorfuß",
+   "name": "(?:morbus\\s+)?köhler[\\s-]*freiberg(?:\\s+(?:nach\\s+)?smillie)?|smillie|(?:morbus\\s+)?freiberg",
+   "befund": {
+    "I": "Fissurfraktur des Metatarsalköpfchens {ort}.",
+    "II": "Knochenresorption mit zentraler Abflachung der Gelenkfläche des Metatarsalköpfchens {ort}.",
+    "III": "Zentrale Depression der Gelenkfläche des Metatarsalköpfchens {ort} mit peripheren Projektionen.",
+    "IV": "Freier Gelenkkörper mit Fraktur der peripheren Projektionen des Metatarsalköpfchens {ort}.",
+    "V": "Deformiertes Metatarsalköpfchen {ort} mit Arthrose."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "morbus\\s+köhler[\\s-]*freiberg",
+   "diagnose": "Morbus Köhler-Freiberg",
+   "klasse": "{t}",
+   "ort": "(?:des\\s+)?(?:mtp(?:-?\\s*gelenke?s)?|(?:os\\s+)?metatarsale|metatarsal(?:köpfchens|ia)?|strahls?)\\s+(?:V|IV|I{1,3}|[1-5])",
+   "ort_zahl": true,
+   "weg": [
+    "konturunterbrechung",
+    "gelenkbildenden flächen",
+    "gelenkflächen normal"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "bamic",
+   "lehrbuch": "zusatz-muskel",
+   "titel": "muskel|muskulatur|oberschenkel|unterschenkel|wade|gastrocnemius|leiste|becken",
+   "name": "bamic|british\\s+athletics(?:\\s+muscle\\s+injury\\s+classification)?",
+   "befund": {
+    "Ia": "Myofasziale Verletzung {ort}.",
+    "Ib": "Myotendinöse Verletzung {ort}.",
+    "IIa": "Myofasziale Verletzung {ort}.",
+    "IIb": "Myotendinöse Verletzung {ort}.",
+    "IIc": "Intratendinöse Verletzung {ort}.",
+    "IIIa": "Myofasziale Verletzung {ort}.",
+    "IIIb": "Myotendinöse Verletzung {ort}.",
+    "IIIc": "Intratendinöse Verletzung {ort}.",
+    "IVc": "Intratendinöse Verletzung {ort}."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "typen": true,
+   "diag": "(?:muskel)?verletzung",
+   "diagnose": "Verletzung",
+   "ort": "de[rs]\\s+(?:m\\.|musculus)\\s+[a-zäöü]+(?:\\s+(?:femoris|medialis|lateralis|longus|brevis|magnus|maximus))*",
+   "ort_noetig": true,
+   "typart": "ziffer",
+   "klasse": "",
+   "erg_form": "{t} Verletzung {ort} nach British Athletics Muscle Injury Classification",
+   "weg": [
+    "muskelfaserruptur",
+    "muskelfasern unauffällig",
+    "erhaltener regelrechter faserausrichtung"
+   ]
+  }
  ]
 }

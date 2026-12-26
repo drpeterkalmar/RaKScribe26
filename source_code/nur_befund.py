@@ -232,6 +232,14 @@ def hoerfehler_kuerzel(kuerzel=None, titel=None):
     return k if k in [str(x).strip().lower() for x in (regeln().get("hoerfehler_person") or {}).get("kuerzel") or []] else ""
 
 
+def klassifikation_an(kuerzel=None):
+    """kaiscribe-gelerntes-einbauen-n1: gelten Georgs Lehrbuch-Beschreibungen (Klassifikationen, Krankheitsbilder) in diesem
+    Lauf? Schalter klassifikation_wortlaut (rg; kp nur mit Peters Wort). In der Übung zählt, wer angemeldet ist."""
+    u = gd.UEBUNG.get() if gd is not None else False
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+    return bool(k) and k in [str(x).strip().lower() for x in (regeln().get("klassifikation_wortlaut") or {}).get("kuerzel") or []]
+
+
 def hoerfehler(t):
     """Sichere Hörfehler des diktierenden Arztes ersetzen (ohne Lauf-Kürzel, bei anderen Ärzten: unverändert)."""
     k = hoerfehler_kuerzel()
@@ -2987,6 +2995,7 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         return None
     lage = gd.Lage(basis, alt, normal_menge, ibl_saetze, log, hand=_LAUF_HAND.get(), fremd=fremd,
                    klang=mh.person_regeln(hoerfehler_kuerzel(kuerzel))["paare"] if hoerfehler_kuerzel(kuerzel) else ())
+    lage.klass_an = klassifikation_an(kuerzel)
     g = gd.schritt(lage, antworten, nachlauf, alt)
     st.prompts = list(g.prompts)
     return g

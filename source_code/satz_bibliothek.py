@@ -422,3 +422,319 @@ def anwenden(satz, teil="B", region=None, seite=None):
     if not t:
         return satz, None
     return t["text"], t["nr"]
+
+
+# ── kaiscribe-gelerntes-einbauen-n1 (Georg Riegler 26.12.2026 „Du sollst es schon in Kaiscribe einbauen“) ──────────────
+# Klassifikationen und Krankheitsbilder aus Georgs Lehrbuch (Juli 2026): satz_bibliothek.json → „klassifikationen“.
+# „Pipkin 2 rechts.“ → Befund = NUR, was der Typ laut Definition heißt; Ergebnis = Diagnose + Klassifikation + Seite.
+# Grad, Typ und Seite kommen nur aus dem Diktat. Steht im Satz etwas, das hier nicht eindeutig verstanden wird
+# (Verneinung, Verdacht, Verlauf, eigene Beschreibung), bleibt er wörtlich wie diktiert.
+_ZAHL = {"eins": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6}
+_ROEM = ["", "I", "II", "III", "IV", "V", "VI"]
+_TYP = r"(?P<t>VI|IV|V|I{1,3}|[1-6]|eins|zwei|drei|vier|fünf|sechs)(?P<z>\s?[abc])?"
+_TYP_BST = r"(?P<t>[ABC])(?P<z>\s?[1-3](?:\.\d)?)?"
+_TYPWORT = r"(?:typ|grad|stadium|stufe|klasse)"
+_SEITE_K = r"(?:rechts|links|beidseits|rechtsseitig|linksseitig)"
+_KL_NICHT = re.compile(
+    r"(?<![\wäöüß])(?:kein\w*|nicht\s+(?:nachweis|abgrenz|sicher)\w*|ohne\s+(?:nachweis|hinweis|anhalt)\w*|ausschlu\w+|verdacht\w*|v\.?\s?a|fraglich\w*|"
+    r"möglich\w*|dd|differen[tz]\w*|zustand|z\.\s?n|status|st\.\s?p|alte?[rnsm]?|konsolidiert\w*|verheilt\w*|operiert\w*|"
+    r"versorgt\w*|osteosynthe\w*|bekannt\w*|vergleich\w*|unverändert\w*|vor(?:aufnahme|untersuchung|befund)\w*|klassifizier\w*|"
+    r"oder|bzw|eher|am\s+ehesten|kontrolle|empfohlen|falls)(?![\wäöüß])|\?", re.I)
+_KL_STOPP = {"einer", "eines", "einem", "durch", "zwischen", "sowie", "rechts", "links", "beidseits", "ohne", "nicht",
+             "gegenüber", "beiden", "beide", "komplette", "inkomplette"}
+
+
+def _staemme(s):
+    """Inhaltswörter als 5-Buchstaben-Stämme; Zusammensetzungen zählen über ihren Bestandteil (Fibulafraktur ~ Fibula)."""
+    return {w[:5] for w in re.findall(r"[a-zäöüß]{5,}", (s or "").lower().replace("scaph", "skaph")) if w not in _KL_STOPP}
+
+
+def _eigen_beschrieben(bef, andere):
+    """Hat der Arzt dieselbe Stelle selbst beschrieben? (mindestens die Hälfte der Inhaltswörter in einem anderen Satz)"""
+    st = _staemme(bef)
+    return any(len([x for x in st if x in (a or "").lower()]) * 2 >= len(st) for a in andere) if st else False
+
+
+def _kl_index():
+    d = daten()
+    if _CACHE.get("klass") is None:
+        out = []
+        for e in d.get("klassifikationen") or []:
+            if e.get("aktiv", True):
+                out.append(dict(e, _titel=re.compile(e["titel"], re.I), _nicht=re.compile(e.get("titel_nicht") or r"(?!x)x", re.I),
+                                _name=re.compile(r"(?<![\wäöüß])(?:%s)(?![\wäöüß])" % e["name"], re.I),
+                                _diag=re.compile(r"(?<![\wäöüß])(?:%s)(?![\wäöüß])" % e["diag"], re.I) if e.get("diag") else None,
+                                _ort=re.compile(r"(?:%s)(?![\wäöüß])" % e["ort"], re.I) if e.get("ort") else None))
+        _CACHE["klass"] = out
+    return _CACHE["klass"]
+
+
+def _kl_typ(m, e):
+    t = m.group("t")
+    if e.get("typart") == "buchstabe":
+        return t.upper(), (m.group("z") or "").replace(" ", "")
+    n = _ZAHL.get(t.lower()) or (int(t) if t.isdigit() else _ROEM.index(t.upper()))
+    return _ROEM[n], (m.group("z") or "").strip().lower()
+
+
+def _kl_kanon(s, e):
+    """BAMIC wird durcheinander diktiert („2b Verletzung des M. soleus nach BAMIC“) → „BAMIC 2b Verletzung des M. soleus“."""
+    if e.get("typart") != "ziffer":
+        return s
+    mn, mt = e["_name"].search(s), re.search(r"(?<![\wäöüß.,])([1-4])\s?([abc])(?![\wäöüß])", s)
+    if not mn or not mt:
+        return s
+    rest = s
+    for m in sorted((mn, mt), key=lambda x: -x.start()):
+        rest = rest[:m.start()] + " " + rest[m.end():]
+    return "BAMIC " + mt.group(1) + mt.group(2) + " " + re.sub(r"\s+", " ", re.sub(r"(?<!\w)(?:nach|der|typ|grad)\s*$", "", rest.strip()))
+
+
+def _kl_treffer(s, e):
+    """Name + Typ in einem Diktatsatz → (Anfang, Ende, Typ, Zusatz) oder None."""
+    if not e.get("typen"):
+        m = e["_name"].search(s)
+        return (m.start(), m.end(), "", "") if m else None
+    s = _kl_kanon(s, e)
+    typ = _TYP_BST if e.get("typart") == "buchstabe" else _TYP
+    n = e["name"]
+    tw = "" if e.get("typwort_noetig") else "?"               # „Anterolisthese L4/L5 Grad 1“: ohne „Grad“ ist die Zahl kein Typ
+    for rx in (rf"(?<![\wäöüß])(?:nach\s+)?(?:{n})(?:\s*-?\s*(?:fraktur|klassifikation))?[\s,-]*(?:{_TYPWORT}[\s-]*){tw}{typ}(?![\wäöüß%])(?:\s*-?\s*fraktur(?![\wäöüß]))?",
+               rf"(?<![\wäöüß]){_TYPWORT}[\s-]*{typ}(?:\s*-\s*fraktur)?[\s,-]*(?:nach\s+)?(?:der\s+)?(?:{n})(?:\s*-?\s*klassifikation)?(?![\wäöüß])"):
+        m = re.search(rx, s, re.I)
+        # Typ nur als Ziffer, römisch groß oder Zahlwort – „c“/„i“ aus dem Fließtext ist kein Typ
+        if m and (m.group("t").isdigit() or m.group("t").lower() in _ZAHL or m.group("t").isupper()):
+            t, z = _kl_typ(m, e)
+            return m.start(), m.end(), t, z
+    return None
+
+
+_AGGR = re.compile(                                               # Lehrbuch „Listhese bei Funktionsaufnahmen“
+    r"^(?P<d>(?:Antero|Retro)listhese)\s+(?:von\s+)?(?P<a>(?:C|Th|L)\s?\d{1,2})\s*(?:gegenüber|gegen|zu|auf|/|-)?\s*(?P<b>(?:C|Th|L|S)\s?\d{1,2})"
+    r"(?:\s+in\s+(?:der\s+)?(?:Ante|Retro)flexion|\s+in\s+(?:der\s+)?Neutral\w*)?\s+(?:mit|um|von)\s+(?P<x>\d+(?:,\d+)?)\s?mm,?\s*(?:(?:und|mit)\s+)?"
+    r"(?:\w+gradige[rn]?\s+|deutliche[rn]?\s+|leichte[rn]?\s+)?Aggravation\s+(?:in|bei)\s+(?:der\s+)?(?P<f>Ante|Retro)flexion\s+(?:mit|auf|bis)\s+"
+    r"(?P<y>\d+(?:,\d+)?)\s?mm$", re.I)
+
+
+def _aggravation(s, titel):
+    """Funktionsaufnahmen: ein Satz im Befund, EIN Punkt im Ergebnis („… mit Aggravation in Anteflexion (von 5 mm auf 8 mm)“)."""
+    m = _AGGR.match(s) if re.search(r"funktionsaufnahme", titel or "", re.I) else None
+    if not m or float(m["y"].replace(",", ".")) <= float(m["x"].replace(",", ".")):
+        return None
+    return {"id": "listhese-aggravation", "befund": s + ".", "weg": [r"physiologisches\s+treppenphänomen"], "zusatz": "",
+            "ergebnis": f"{m['d']} {m['a'].replace(' ', '')}/{m['b'].replace(' ', '')} mit Aggravation in {m['f'].capitalize()}flexion "
+                        f"(von {m['x']} mm auf {m['y']} mm)."}
+
+
+def klassifikation(satz, titel, andere=()):
+    """Diktierter Satz im Abschnitt titel → {"id", "befund", "ergebnis", "weg": [Normalsatz-Muster]} oder None (Satz bleibt
+    wörtlich). andere = die übrigen diktierten Sätze: eine eigene Beschreibung des Arztes hat Vorrang."""
+    s = " ".join((satz or "").split()).strip().rstrip(".").strip()
+    if not s or len(s) > 160 or _KL_NICHT.search(s) or re.search(r"mamma|mammogra|dexa|densito", titel or "", re.I):
+        return None
+    ag = _aggravation(s, titel)
+    if ag:
+        return ag
+    funde = [(e, k) for e in _kl_index() if e["_titel"].search(titel or "") and not e["_nicht"].search(titel or "")
+             for k in [_kl_treffer(s, e)] if k]
+    mit_typ = [x for x in funde if x[0].get("typen")]
+    funde = sorted(mit_typ or funde, key=lambda x: -x[0].get("vorrang", 0))
+    if not funde or (len(funde) > 1 and funde[0][0].get("vorrang", 0) == funde[1][0].get("vorrang", 0)):
+        return None                                              # nichts oder mehrdeutig
+    e, (a, b, typ, zusatz) = funde[0]
+    if e["befund"].get("") == "{satz}":                          # nur ein Normalsatz wird falsch, Text wie diktiert
+        return {"id": e["id"], "befund": s + ".", "ergebnis": s + ".", "weg": list(e.get("weg") or []), "zusatz": ""}
+    s = _kl_kanon(s, e)
+    schl = typ + zusatz if typ + zusatz in e["befund"] else typ
+    bef = e["befund"].get(schl)
+    if bef is None or (zusatz and schl == typ and not e.get("zusatz_frei")):
+        return None
+    vor, nach = s[:a].strip(" ,"), s[b:].strip()
+    # Zusatz nach Komma/„mit“/„ohne“/„bei“ bleibt wörtlich am Satz
+    mz = re.search(r"(?:^|\s|,\s*)(?=(?:mit|ohne|bei|sowie)\s)|,\s*", nach, re.I)
+    zus = nach[mz.start():].strip() if mz else ""
+    kern = nach[:mz.start()].strip() if mz else nach
+    if not e.get("typen"):                                       # Krankheitsbild: Name selbst ist die Diagnose
+        diagnose = s[a:b]
+    else:
+        diagnose = ""
+        if e["_diag"]:
+            for teil in ("vor", "kern"):
+                m = e["_diag"].search(vor if teil == "vor" else kern)
+                if m and not diagnose:
+                    diagnose = m.group(0)
+                    if teil == "vor":
+                        vor = vor[:m.start()] + " " + vor[m.end():]
+                    else:
+                        kern = kern[:m.start()] + " " + kern[m.end():]
+        if e.get("name_ist_diag"):                               # „Anterolisthese L4/L5 Grad 1“: Höhe steht im Namen
+            diagnose = s[a:b]
+            m = e["_ort"].search(diagnose)
+            kern = (m.group(0) + " " if m else "") + kern
+            diagnose = re.sub(rf"\s*[\s,-]{_TYPWORT}[\s-]*{_TYP}\s*$", "", diagnose[:m.start()] if m else diagnose, flags=re.I).strip()
+        if e.get("diag_noetig") and not diagnose:
+            return None
+        if diagnose.lower() == "fraktur" and e.get("diagnose"):
+            diagnose = ""
+    seite = ""
+    ort = ""
+    for teil in ("kern", "vor", "zus"):
+        x = {"kern": kern, "vor": vor, "zus": zus}[teil]
+        m = re.search(rf"(?:^|(?<=[\s,])){_SEITE_K}(?![\wäöüß])", x, re.I)
+        if m and not seite and (teil != "zus" or not x[:m.start()].strip(" ,")):
+            seite = {"rechtsseitig": "rechts", "linksseitig": "links"}.get(m.group(0).lower(), m.group(0).lower())
+            x = x[:m.start()] + " " + x[m.end():]
+        if e["_ort"] and teil != "zus" and not ort:
+            m = e["_ort"].search(x)
+            if m:
+                ort = " ".join(m.group(0).split())
+                x = x[:m.start()] + " " + x[m.end():]
+        x = re.sub(r"\s+", " ", x).strip(" ,") if teil != "zus" else re.sub(r"\s+", " ", x).strip()
+        if teil == "kern":
+            kern = x
+        elif teil == "vor":
+            vor = x
+        else:
+            zus = x.strip(" ,") if not x.strip(" ,") else (x if x.startswith(",") else x)
+    rest = re.sub(r"(?<![\wäöüß])(?:eine[rs]?|ein|nach|typ|grad|stadium|bild|zeichen)(?![\wäöüß])", " ", vor + " " + kern, flags=re.I)
+    if re.search(r"[\wäöüß]", rest):
+        return None
+    if zus and (re.search(r"fraktur|listhes|arthros|\d\s*(?:mm|cm|%)|" + _TYPWORT + r"\b", zus, re.I)
+                or _staemme(zus) & _staemme(bef)):
+        return None                                              # eigene Beschreibung im Satz → wörtlich
+    if e.get("ort_noetig") and not ort:
+        return None
+    if e.get("diag_ort") and not ort:                            # „Distale Radiusfraktur Salter-Harris II“ → des distalen Radius
+        m = re.match(r"(?:(distale|proximale)\s+)?(radius|tibia|fibula|humerus|ulna|femur)-?\s*fraktur", diagnose, re.I)
+        if m:
+            w = m.group(2).capitalize()
+            art = "der" if w in ("Tibia", "Fibula", "Ulna") else "des"
+            ort_b = f"{art} {m.group(1).lower() + 'n ' if m.group(1) else ''}{w}{'s' if w == 'Femur' else ''}"
+        else:
+            ort_b = ""
+    else:
+        ort_b = ort
+        if e.get("ort_zahl") and ort:
+            ort_b = re.search(r"(?:[IVX]+|\d+)$", ort).group(0)
+    for rx, x in (e.get("ort_wort") or {}).items():              # „Subkapitale Schenkelhalsfraktur Garden III“
+        if re.search(rx, diagnose, re.I):
+            ort_b = x
+    f = {"ort": ort_b or e.get("ort_standard", ""), "diag": diagnose or e.get("diagnose", "")}
+    h = re.findall(r"(?:C|Th|L|S)\s?\d{1,2}", ort) if e.get("hoehe") else []
+    if e.get("hoehe") and h and len(h) != 2:
+        return None
+    f["hoehe"] = f" {h[0].replace(' ', '')}/{h[1].replace(' ', '')}" if h else ""   # stehende Regel: Segment „L4/L5“
+    if h:
+        ort = f"{h[0].replace(' ', '')}/{h[1].replace(' ', '')}"
+        f["ort"] = ort
+    bef = re.sub(r"\s+(?=[.,])", "", re.sub(r"\s+", " ", bef.format(**f))).strip()
+    if _eigen_beschrieben(bef, [x for x in andere if x and " ".join(x.split()).rstrip(". ") != s]):
+        return None
+    kopf = diagnose or e.get("diagnose", "")
+    if e.get("typart") == "ziffer":
+        typ = str(_ROEM.index(typ))
+    klass = e["klasse"].format(t=typ + zusatz) if e.get("klasse") else ""
+    ort_e = ort if ort and ort.lower() not in kopf.lower() else ""
+    erg = [kopf, ort_e, klass] if e.get("hoehe") else [kopf, klass, ort_e]
+    if e.get("erg_form"):
+        am_ort = " " + seite if seite and "{ort} " in e["erg_form"] else ""      # „… des M. soleus links nach …“
+        erg = [e["erg_form"].format(t=typ + zusatz, ort=ort + am_ort, diag=kopf)]
+        seite_e = "" if am_ort else seite
+    else:
+        seite_e = seite
+    anh = (zus if zus.startswith(",") else " " + zus) if zus else ""
+    ts = re.findall(r"(?<![\wäöüß])(?:rechts|links|beidseits)(?![\wäöüß])", (titel or "").lower())
+    sb = "" if not seite or ts == [seite] else " " + seite         # Titel nennt die Seite schon
+    anh_b = re.sub(r"^ mit ", " sowie ", anh) if re.search(r"(?<!\w)mit\s", bef) else anh   # nie „mit … mit …“
+    gross = lambda x: x[:1].upper() + x[1:]  # noqa: E731
+    return {"id": e["id"], "befund": gross(bef.rstrip(".") + sb + anh_b) + ".",
+            "ergebnis": gross(" ".join(x for x in erg + [seite_e] if x) + anh) + ".", "weg": list(e.get("weg") or []),
+            "zusatz": zus}
+
+
+_KL_ANSAGE = re.compile(                                          # „Hüfte rechts Pipkin 2.“: die Ansage gehört nicht zum Satz
+    r"^(?:(?:röntgen|sono\w*)\s+)?(?:HWS|BWS|LWS|Becken\w*|Hüft\w*|Knie\w*|Sprunggelenk\w*|OSG|Handgelenk\w*|Hand|Fuß|Vorfuß|"
+    r"Nasenbein|Gesichtsschädel|Steißbein)\s+(?:(rechts|links)\s*[,:]?\s+)?(?=[A-ZÄÖÜ])", re.I)
+
+
+def kl_mit_ansage(s, titel, andere):
+    k = klassifikation(s, titel, andere)
+    m = None if k else _KL_ANSAGE.match(s)
+    if not m:
+        return k
+    ts, seite = set(re.findall(r"rechts|links", (titel or "").lower())), (m.group(1) or "").lower()
+    if seite and len(ts) == 1 and ts != {seite}:
+        return None                                              # Ansage meint die andere Untersuchung
+    rest = s[m.end():].rstrip(". ")
+    return klassifikation(rest + (" " + seite if seite and not re.search(r"rechts|links|beidseits", rest, re.I) else ""), titel, andere)
+
+
+def klassifikation_ganz(teile, diktat, normal, norm):
+    """Ganzes Diktat (Übung): dieselben Beschreibungen im fertigen KI-Stand. teile = [{titel, befund, ergebnis, nl}], wird
+    geändert. → (eingesetzte Texte, Prüfungen [(Titel, Ergebnis)]: diktiert, aber im Ergebnis nicht wiedergefunden)."""
+    saetze = [re.sub(r"^[^:]{0,40}:\s*", "", x).strip() for x in diktat if x and x.strip()]
+    gesetzt, fehlt = [], []
+    for s in saetze:
+        andere = [x for x in saetze if x != s]
+        treffer = [(t, k) for t in teile for k in [kl_mit_ansage(s, t["titel"], andere)] if k]
+        if len(treffer) > 1:                                      # mehrere Untersuchungen möglich: dort, wo die KI sie hinschrieb
+            da = [(t, k) for t, k in treffer
+                  if any((klassifikation(x, t["titel"]) or {}).get("id") == k["id"] for x in t["ergebnis"])]
+            treffer = da if len(da) == 1 else []
+        for t, k in treffer:
+            e_da, drin = False, list(t["ergebnis"])
+            for j, x in enumerate(drin):
+                kx = klassifikation(x, t["titel"])
+                if kx and kx["id"] == k["id"]:
+                    drin[j], e_da = kx["ergebnis"], True
+            if k["id"] == "listhese-aggravation" and not e_da:
+                alt = [j for j, x in enumerate(drin) if re.search(r"listhese|aggravation", x, re.I)]
+                if alt:
+                    drin[alt[0]], e_da = k["ergebnis"], True
+                    drin = [x for j, x in enumerate(drin) if j not in alt[1:]]
+            if not e_da:
+                if k["ergebnis"] not in drin:
+                    fehlt.append((t["titel"], k["ergebnis"]))
+                    continue
+            t["ergebnis"] = drin
+            st, fremd = _staemme(k["befund"]), set().union(*[_staemme(x) for x in andere]) if andere else set()
+            ziel, neu = None, k["befund"]
+            frei = [j for j, x in enumerate(t["befund"]) if norm(x) not in normal]
+            for j in frei:
+                kx = klassifikation(t["befund"][j], t["titel"])
+                if kx and kx["id"] == k["id"]:
+                    ziel, neu = j, kx["befund"]
+                    break
+                if norm(t["befund"][j]) == norm(k["befund"]):
+                    ziel = j
+                    break
+            if ziel is None:
+                wert = {j: len([w for w in st if w in t["befund"][j].lower()]) / max(1, len(st)) for j in frei}
+                j = max(wert, key=wert.get, default=None)
+                if j is not None and wert[j] >= 0.4:
+                    x = _staemme(t["befund"][j])
+                    if k["zusatz"] or (x & fremd) - st:           # die KI hat anderes Diktiertes mit hineingeschrieben
+                        ziel, neu = j, t["befund"][j]
+                    else:
+                        ziel = j
+            if ziel is None and not k["zusatz"]:                  # andere Worte der KI: genau ein neuer Satz, der sonst niemandem gehört
+                rest = [j for j in frei if not (_staemme(t["befund"][j]) & fremd) and not re.search(
+                    r"ansonsten|sonst|übrig|normal|regelrecht|unauffällig|(?<!\w)kein|ordnungsgemäß", t["befund"][j], re.I)]
+                ziel = rest[0] if len(rest) == 1 else None
+            z = [[j in (t.get("nl") or ()), x, j == ziel] for j, x in enumerate(t["befund"])]
+            if ziel is None:
+                stelle = [j for j, x in enumerate(z) if norm(x[1]) in normal and any(re.search(rx, x[1], re.I) for rx in k["weg"])]
+                wt = next((j for j, x in enumerate(z) if j and norm(x[1]) in normal and re.search("weichteil", x[1], re.I) and not x[0]), len(z))
+                z.insert(stelle[-1] + 1 if stelle else wt, [False, neu, True])
+            else:
+                z[ziel][1] = neu
+            aus, nl = [], False
+            for n, x, unser in z:
+                if not unser and norm(x) in normal and any(re.search(rx, x, re.I) for rx in k["weg"]):
+                    nl = nl or n
+                    continue
+                aus.append([n or nl, x])
+                nl = False
+            t["befund"], t["nl"] = [x for _n, x in aus], {j for j, (n, _x) in enumerate(aus) if n}
+            gesetzt += [neu] + [x for x in drin if (klassifikation(x, t["titel"]) or {}).get("id") == k["id"] or x == k["ergebnis"]]
+    return gesetzt, fehlt

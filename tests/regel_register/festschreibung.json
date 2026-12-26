@@ -168,6 +168,30 @@
   "kp-senf-nie-im-befund",
   "kp-senf-ohne-vermerke",
   "kp-senf-vorschlag-auffaellig",
+  "lb-aggravation",
+  "lb-baastrup",
+  "lb-bamic",
+  "lb-berndt-harty",
+  "lb-eigennamen",
+  "lb-fai",
+  "lb-freiberg",
+  "lb-garden",
+  "lb-grundsatz",
+  "lb-handgelenk",
+  "lb-judet",
+  "lb-knie",
+  "lb-le-fort",
+  "lb-lichtman",
+  "lb-meyerding",
+  "lb-pipkin",
+  "lb-sakrum",
+  "lb-salter-harris",
+  "lb-schenkelhals-hoehe",
+  "lb-slac-snac",
+  "lb-steissbein",
+  "lb-sufe",
+  "lb-trochantaer",
+  "lb-weber",
   "leitsatz-arzt-diktiert-nur-saetze",
   "lektor-schalter-aus",
   "lernen-w47-hws-titel",
@@ -2431,6 +2455,234 @@
   },
   "HF-RG-FUSS-UNSICHER": {
    "fp": "8555cf3dfa8a370e",
+   "vermerk": ""
+  },
+  "LB-PIPKIN-1": {
+   "fp": "d4519cdb071c8df6",
+   "vermerk": ""
+  },
+  "LB-PIPKIN-GEGEN-1": {
+   "fp": "be719be328a81069",
+   "vermerk": ""
+  },
+  "LB-PIPKIN-GEGEN-2": {
+   "fp": "ffa6d32a7b964771",
+   "vermerk": ""
+  },
+  "LB-GARDEN-1": {
+   "fp": "c18b167eece3647c",
+   "vermerk": ""
+  },
+  "LB-GARDEN-2": {
+   "fp": "5f62a51d2e87fa07",
+   "vermerk": ""
+  },
+  "LB-GARDEN-GEGEN-1": {
+   "fp": "15f137e80efd8620",
+   "vermerk": ""
+  },
+  "LB-SCHENKELHALS-HOEHE-1": {
+   "fp": "0a8031c74dd74b77",
+   "vermerk": ""
+  },
+  "LB-SCHENKELHALS-HOEHE-GEGEN-1": {
+   "fp": "dbab6b5f4c5abfe3",
+   "vermerk": ""
+  },
+  "LB-TROCHANTAER-1": {
+   "fp": "646b7fc91ea59476",
+   "vermerk": ""
+  },
+  "LB-TROCHANTAER-GEGEN-1": {
+   "fp": "276d842a616479d4",
+   "vermerk": ""
+  },
+  "LB-FAI-1": {
+   "fp": "8cf503cd39863029",
+   "vermerk": ""
+  },
+  "LB-FAI-GEGEN-1": {
+   "fp": "68e5a55bf9b58d47",
+   "vermerk": ""
+  },
+  "LB-SUFE-1": {
+   "fp": "bccb6c9d8ecf0ca1",
+   "vermerk": ""
+  },
+  "LB-SUFE-GEGEN-1": {
+   "fp": "4fff1de9a9b2518b",
+   "vermerk": ""
+  },
+  "LB-JUDET-1": {
+   "fp": "1d9c47d765efe526",
+   "vermerk": ""
+  },
+  "LB-JUDET-GEGEN-1": {
+   "fp": "0b3cc26fbda3f19a",
+   "vermerk": ""
+  },
+  "LB-SAKRUM-1": {
+   "fp": "4ea7fd9b5f9df565",
+   "vermerk": ""
+  },
+  "LB-SAKRUM-GEGEN-1": {
+   "fp": "ead09703457ed5c7",
+   "vermerk": ""
+  },
+  "LB-STEISSBEIN-1": {
+   "fp": "11d3188402cfa3fa",
+   "vermerk": ""
+  },
+  "LB-STEISSBEIN-GEGEN-1": {
+   "fp": "914e2b8a8fd062ae",
+   "vermerk": ""
+  },
+  "LB-HANDGELENK-1": {
+   "fp": "8203eeca730cb289",
+   "vermerk": ""
+  },
+  "LB-HANDGELENK-GEGEN-1": {
+   "fp": "c9a51e50b12abc5e",
+   "vermerk": ""
+  },
+  "LB-HANDGELENK-GEGEN-2": {
+   "fp": "36e7d275b3391955",
+   "vermerk": ""
+  },
+  "LB-LICHTMAN-1": {
+   "fp": "9b05c91a2fa1027e",
+   "vermerk": ""
+  },
+  "LB-LICHTMAN-GEGEN-1": {
+   "fp": "11dd3d40e61c574b",
+   "vermerk": ""
+  },
+  "LB-SLAC-SNAC-1": {
+   "fp": "0793254517baf568",
+   "vermerk": ""
+  },
+  "LB-SLAC-SNAC-2": {
+   "fp": "a7bb7c6e282ac583",
+   "vermerk": ""
+  },
+  "LB-SLAC-SNAC-GEGEN-1": {
+   "fp": "5e75a7bffc43aa57",
+   "vermerk": ""
+  },
+  "LB-KNIE-1": {
+   "fp": "98e1dca5dd236647",
+   "vermerk": ""
+  },
+  "LB-KNIE-2": {
+   "fp": "6509547ef23cc4bb",
+   "vermerk": ""
+  },
+  "LB-KNIE-GEGEN-1": {
+   "fp": "451a2da17038b260",
+   "vermerk": ""
+  },
+  "LB-LE-FORT-1": {
+   "fp": "babc9fb38b8cbed1",
+   "vermerk": ""
+  },
+  "LB-LE-FORT-GEGEN-1": {
+   "fp": "ad9df75dca7e8031",
+   "vermerk": ""
+  },
+  "LB-MEYERDING-1": {
+   "fp": "19e2ab7225d5e783",
+   "vermerk": ""
+  },
+  "LB-MEYERDING-GEGEN-1": {
+   "fp": "f31e9f9c454d2628",
+   "vermerk": ""
+  },
+  "LB-AGGRAVATION-1": {
+   "fp": "3d22d832b09aedb9",
+   "vermerk": ""
+  },
+  "LB-AGGRAVATION-GEGEN-1": {
+   "fp": "93e1ef1ade10b659",
+   "vermerk": ""
+  },
+  "LB-BAASTRUP-1": {
+   "fp": "e46d3063d67c4dce",
+   "vermerk": ""
+  },
+  "LB-BAASTRUP-GEGEN-1": {
+   "fp": "4e51c22b5e494b98",
+   "vermerk": ""
+  },
+  "LB-WEBER-1": {
+   "fp": "438c693cc5bdfc8e",
+   "vermerk": ""
+  },
+  "LB-WEBER-GEGEN-1": {
+   "fp": "611b5645e2122d6c",
+   "vermerk": ""
+  },
+  "LB-WEBER-GEGEN-2": {
+   "fp": "a96e632e4af397a3",
+   "vermerk": ""
+  },
+  "LB-SALTER-HARRIS-1": {
+   "fp": "15253c798062701c",
+   "vermerk": ""
+  },
+  "LB-SALTER-HARRIS-GEGEN-1": {
+   "fp": "4e6d75cca5824983",
+   "vermerk": ""
+  },
+  "LB-BERNDT-HARTY-1": {
+   "fp": "8dd7c7d3f443501b",
+   "vermerk": ""
+  },
+  "LB-BERNDT-HARTY-GEGEN-1": {
+   "fp": "a8a66f8fc0e0e9ab",
+   "vermerk": ""
+  },
+  "LB-FREIBERG-1": {
+   "fp": "d398c2784c9e7ead",
+   "vermerk": ""
+  },
+  "LB-FREIBERG-GEGEN-1": {
+   "fp": "be378577e601a454",
+   "vermerk": ""
+  },
+  "LB-BAMIC-1": {
+   "fp": "9124ae461a1f254f",
+   "vermerk": ""
+  },
+  "LB-BAMIC-GEGEN-1": {
+   "fp": "3b58d6b0abb962d6",
+   "vermerk": ""
+  },
+  "LB-GRUNDSATZ-GEGEN-1": {
+   "fp": "7d6030415592d3af",
+   "vermerk": ""
+  },
+  "LB-GRUNDSATZ-GEGEN-2": {
+   "fp": "8a2919e8dee7360b",
+   "vermerk": ""
+  },
+  "LB-GRUNDSATZ-GEGEN-3": {
+   "fp": "56ea6d416fac1bb4",
+   "vermerk": ""
+  },
+  "LB-EIGENNAMEN-1": {
+   "fp": "ff4de6ee1d3fa3bd",
+   "vermerk": ""
+  },
+  "LB-EIGENNAMEN-2": {
+   "fp": "a6483c0842ee9a00",
+   "vermerk": ""
+  },
+  "LB-GANZ-SLAC": {
+   "fp": "6d759e249452e501",
+   "vermerk": ""
+  },
+  "LB-GANZ-WEBER-KP-FALL": {
+   "fp": "a2134bbba0c354c1",
    "vermerk": ""
   }
  },

@@ -1891,5 +1891,11 @@
   "anfang": "^(?:bitte\\s+)?(?:den\\s+|die\\s+|alle[nr]?\\s+)?(?:ganzen\\s+|gesamten\\s+)?(?:senf|semp?f|vorschl)",
   "verb": "(?:(?<=f)in)?\\s*(?:bitte\\s+)?(?:mit\\s?)?(?:ein(?:en)?\\s?-?(?:ge\\s?|zu\\s?)?arbeite(?:n|t)|einarbeitung|hinein\\s?arbeiten|rein\\s?arbeiten)(?![\\wäöüß])",
   "vorne": "^(?:bitte\\s+)?arbeite[nt]?\\s+(?:bitte\\s+)?(?P<was>(?:den\\s+|die\\s+|alle\\s+)?(?:senf|semp?f|vorschl).*?)\\s+ein$"
+ },
+ "klassifikation_wortlaut": {
+  "_doc": "kaiscribe-gelerntes-einbauen-n1 (Georg Riegler 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“): diktierte Klassifikation bzw. Krankheitsbild aus Georgs Lehrbuch (Pipkin, Garden, Weber, Meyerding …; satz_bibliothek.json → klassifikationen) → Befund nur mit der Definition des Typs, Ergebnis = Diagnose mit Klassifikation und Seite, widersprechende Normalsätze fallen weg. Typ, Grad und Seite nur aus dem Diktat; ohne Typ, bei Verdacht/Verneinung oder eigener Beschreibung bleibt der Satz wörtlich. Mammo/DEXA nie. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort). Rückweg: Liste leeren.",
+  "kuerzel": [
+   "rg"
+  ]
  }
 }
