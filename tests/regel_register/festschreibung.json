@@ -254,7 +254,19 @@
   "lb2-videoschluckakt",
   "lb2-weichteil-lipom",
   "lb2-wie-diktiert",
+  "lb3-arthritis-normal",
+  "lb3-befunde-belegt",
   "lb3-diagnose-bleibt",
+  "lb3-kiefergelenk-gering",
+  "lb3-knie-seitlich",
+  "lb3-magen-genitiv",
+  "lb3-maisonneuve",
+  "lb3-mortise-aufnahme",
+  "lb3-normalsaetze-belegt",
+  "lb3-titel-belegt",
+  "lb3-verneint-nie-ergebnis",
+  "lb3-wiberg-patellatilt",
+  "lb3-ws-beschreibung",
   "leitsatz-arzt-diktiert-nur-saetze",
   "lektor-schalter-aus",
   "lernen-w47-hws-titel",
@@ -1303,8 +1315,8 @@
    "vermerk": ""
   },
   "NB-N7-SCHLUSS-NAECHSTE-UNTERSUCHUNG": {
-   "fp": "71006cc005484d7e",
-   "vermerk": ""
+   "fp": "be1d2e7372bf647b",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "NB-N7-SCHLUSS-VERNEINUNG-BLEIBT": {
    "fp": "abbac96dbf2a5853",
@@ -1323,12 +1335,12 @@
    "vermerk": ""
   },
   "NB-N7-DEXA-KOMBI-ERGEBNIS": {
-   "fp": "9b7d560473742a2f",
-   "vermerk": ""
+   "fp": "009d45fda9875401",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "NB-N7-HWS-SCHWESTER-ABSCHNITT": {
-   "fp": "b8266ff02a008358",
-   "vermerk": ""
+   "fp": "6811ffe7f858c212",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "NB-N8-WEICHTEIL-ANSONSTEN": {
    "fp": "0be40f02d3f1630a",
@@ -1359,8 +1371,8 @@
    "vermerk": ""
   },
   "NB-N8-HWS-NEUROFORAMEN-PUNKT": {
-   "fp": "8a2e138a1a4d0a36",
-   "vermerk": ""
+   "fp": "f343019f5f44a238",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "NB-N8-KL-SOWIE": {
    "fp": "3b131bda1e2c2e00",
@@ -1527,8 +1539,8 @@
    "vermerk": ""
   },
   "NB-N11-DENS-ATLANTODENTAL": {
-   "fp": "0a476ce030e63b45",
-   "vermerk": ""
+   "fp": "d03fe1d0fd1ad9fb",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "NB-N11-PROTHESE-FREMDKOERPER": {
    "fp": "0772ea4cc9bcc5c6",
@@ -1747,8 +1759,8 @@
    "vermerk": ""
   },
   "NS-HWS-FUNKTION-BEWEGUNG": {
-   "fp": "d21ade3ba40a7021",
-   "vermerk": ""
+   "fp": "702c1f7e2a377599",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "NS-HWS-FUNKTION-BEWEGUNG-KP": {
    "fp": "c52287ea91790345",
@@ -1771,8 +1783,8 @@
    "vermerk": ""
   },
   "RH8-WS-WORTLAUT": {
-   "fp": "1f00331e8d809910",
-   "vermerk": ""
+   "fp": "8332a82df335e92c",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH8-WS-WORTLAUT-KP": {
    "fp": "febb3fca95b121dc",
@@ -2247,40 +2259,40 @@
    "vermerk": ""
   },
   "A2512-RH23-KOMMA": {
-   "fp": "d1132dc390d358e9",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "8048cd37371587f5",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
   },
   "A2512-RH23-OHNE": {
-   "fp": "6e71313c1a76ca60",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "68d2038419aab3f2",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
   },
   "A2512-RH23-PUNKT": {
-   "fp": "f51cad23d1006443",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "8d46f66422e4dc26",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
   },
   "A2512-RH23-DOPPELPUNKT": {
-   "fp": "7714d3fda0db1cc8",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "696c3a014e0da99b",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
   },
   "A2512-RH23-SATZ": {
-   "fp": "84e648474fa223b5",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "6e86c660effcdf1c",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
   },
   "A2512-RH23-LANG": {
-   "fp": "43e15a044d0da8af",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "644a61e78ff83148",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
   },
   "A2512-RH23-GEGEN": {
-   "fp": "ce8a4ee3e18a4662",
-   "vermerk": ""
+   "fp": "6a904d29e6e4886c",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-RH23-GEGEN2": {
-   "fp": "489dd702f7ece89b",
-   "vermerk": ""
+   "fp": "9a99df38cf3fe6f4",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-RH23": {
-   "fp": "8da19b144ed2fbe9",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "98ac3732edbe506d",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
   },
   "A2512-RH3-1": {
    "fp": "bb0be4308c818795",
@@ -2315,44 +2327,44 @@
    "vermerk": ""
   },
   "A2512-RH11": {
-   "fp": "ec893c89a9d7a742",
-   "vermerk": ""
+   "fp": "7ac7b84f1451177d",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-RH11-PUNKT": {
-   "fp": "c9adf32245e4c08d",
-   "vermerk": ""
+   "fp": "b14ef9a650498827",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-RH11-AUFG": {
    "fp": "6566ded92551cc47",
    "vermerk": ""
   },
   "A2512-RH11-NORM": {
-   "fp": "ba91e22b22c399c2",
-   "vermerk": ""
+   "fp": "6585b8041c634af3",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-HWSF": {
-   "fp": "737efa5869282964",
-   "vermerk": ""
+   "fp": "4ec01c0c6cf18f66",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-HWSF2": {
-   "fp": "2abbd835f6233343",
-   "vermerk": ""
+   "fp": "8de93e1f4e4eaffb",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-LWSF": {
-   "fp": "b9ce118e37a3754a",
-   "vermerk": ""
+   "fp": "c51e86b1d11aba45",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-ND-ANDERE-SEITE": {
    "fp": "982ca82e8db78b1b",
    "vermerk": ""
   },
   "GANZ-RH11": {
-   "fp": "8d1e82e76b525552",
-   "vermerk": ""
+   "fp": "2e8c4be05f6493f4",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "GANZ-RH23": {
-   "fp": "9c110676e8cbb2ef",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Diktat kommt jetzt als „Unkovertebralgelenksarthrose“ an (Schreibweise), Soll unverändert"
+   "fp": "2d3e62ed002780d5",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Diktat kommt jetzt als „Unkovertebralgelenksarthrose“ an (Schreibweise), Soll unverändert"
   },
   "GANZ-RH3": {
    "fp": "94c04a40a725499a",
@@ -2407,36 +2419,36 @@
    "vermerk": ""
   },
   "RH1-VORSCHLAG-UEBERNEHMEN": {
-   "fp": "cec6571d51246639",
-   "vermerk": ""
+   "fp": "3bfa0f0dcf1124ee",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-VORSCHLAG-EINARBEITEN-EINZELN": {
-   "fp": "c8c192c907e8b73e",
-   "vermerk": ""
+   "fp": "b521bc076f4d0eeb",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-VORSCHLAG-EINARBEITEN-ALLE": {
-   "fp": "ae8248dbd958d9fe",
-   "vermerk": ""
+   "fp": "74f2f0288d2c055e",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-VORSCHLAG-EINARBEITEN-SENF-WORT": {
-   "fp": "0ee65491ec620702",
-   "vermerk": ""
+   "fp": "2e1cd13270cc3aab",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-ERST-UEBERNEHMEN-DANN-EINARBEITEN": {
-   "fp": "b03b10eebd91c8e7",
-   "vermerk": ""
+   "fp": "849d412b8fe73392",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-EINARBEITEN-RUECKGAENGIG": {
-   "fp": "5cf5716bbdbb5440",
-   "vermerk": ""
+   "fp": "fcd5a2099611b34c",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-EINARBEITEN-DANN-ANDERER-GRAD": {
-   "fp": "5ec2c58943240ec0",
-   "vermerk": ""
+   "fp": "461bc58e6e9ccd84",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-ANDERER-GRAD-DANN-EINARBEITEN": {
-   "fp": "5d46fdb7c7a0ede0",
-   "vermerk": ""
+   "fp": "2670f66e0523223a",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "RH1-LISTHESIS-DIKTIERT": {
    "fp": "075787db086631d2",
@@ -2459,8 +2471,8 @@
    "vermerk": ""
   },
   "KOMBI-LWS-KNIE-EINARBEITEN": {
-   "fp": "ee709fb29f949691",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "fp": "ddeaa74c4589f135",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "KNIE-FISSUR-NUR-EINZELN": {
    "fp": "7d9fa25019e5a85f",
@@ -2495,8 +2507,8 @@
    "vermerk": ""
   },
   "GANZ-RH1-EINARBEITEN-ANDERER-GRAD": {
-   "fp": "2630933ce787b7c0",
-   "vermerk": ""
+   "fp": "7e3a1193619f97b4",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "WL-RG-F73494E6D5": {
    "fp": "d74c44b218144616",
@@ -2951,8 +2963,8 @@
    "vermerk": ""
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-1": {
-   "fp": "9b9efa1b63a6551d",
-   "vermerk": ""
+   "fp": "84509e322ec5f485",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Maisonneuve: Malleolus/Bandruptur nur, wenn diktiert"
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-2": {
    "fp": "9af1d5a5fff5b771",
@@ -3027,12 +3039,12 @@
    "vermerk": ""
   },
   "LB2-ARTHRITIS-1": {
-   "fp": "3661f0ce5f86f042",
-   "vermerk": ""
+   "fp": "6f5767511fdff7bf",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und Gelenkflächen weg"
   },
   "LB2-ARTHRITIS-2": {
-   "fp": "87a10b6f33c65735",
-   "vermerk": ""
+   "fp": "df3e648e470342c5",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und Gelenkflächen weg"
   },
   "LB2-ARTHRITIS-GEGEN-1": {
    "fp": "9a5460bc05385500",
@@ -3139,16 +3151,16 @@
    "vermerk": ""
   },
   "LB2-SEGMENTE-1": {
-   "fp": "067560279f461ed8",
-   "vermerk": ""
+   "fp": "8825ddb91b8e286d",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "LB2-SEGMENTE-2": {
-   "fp": "11fc303b3369aad0",
-   "vermerk": ""
+   "fp": "d2882d5fa99ad271",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "LB2-SEGMENTE-GEGEN-1": {
-   "fp": "19eb6e43cb46e60d",
-   "vermerk": ""
+   "fp": "68f8c7393ea810d8",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "LB2-DISTALES-FRAGMENT-1": {
    "fp": "cd055468c71aa500",
@@ -3399,8 +3411,8 @@
    "vermerk": ""
   },
   "LB2-NERV-ERGEBNIS-GEGEN-2": {
-   "fp": "b0216d0f7f0bd700",
-   "vermerk": ""
+   "fp": "e393d30a4eeabc4f",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: verneinter Satz steht nicht mehr im Ergebnis (Auftrag n3, Teil 3)"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-3": {
    "fp": "7403cbca66517b25",
@@ -3455,8 +3467,8 @@
    "vermerk": ""
   },
   "LB2-WIE-DIKTIERT-3": {
-   "fp": "a4f6994ccc9e5e64",
-   "vermerk": ""
+   "fp": "24a59930aeb63c34",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und Gelenkflächen weg"
   },
   "LB2-WIE-DIKTIERT-4": {
    "fp": "08d7fe8468bbfda7",
@@ -3503,8 +3515,8 @@
    "vermerk": ""
   },
   "TX-DIAGNOSE": {
-   "fp": "cc6f2d09f668c2f3",
-   "vermerk": ""
+   "fp": "ff37e3fab1994c77",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "TX-BESCHREIBUNG": {
    "fp": "a794fc4876e387b8",
@@ -3519,16 +3531,16 @@
    "vermerk": ""
   },
   "TX-OHNE-PASST": {
-   "fp": "d040d4fe6a0ecde1",
-   "vermerk": ""
+   "fp": "5142183432c01667",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "TX-KP-OHNE-QUELLE": {
    "fp": "86534f87e2763d92",
    "vermerk": ""
   },
   "TX-BEFEHL": {
-   "fp": "9c6657fc0749c078",
-   "vermerk": ""
+   "fp": "224cc81c28f4fb2b",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "TX-HOERFEHLER": {
    "fp": "902e111b3dd8fec3",
@@ -3648,6 +3660,370 @@
   },
   "LB3-DIAGNOSE-BLEIBT-GEGEN-6": {
    "fp": "d51243d06b0fed39",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-1": {
+   "fp": "79d6c90cbbd0b631",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-2": {
+   "fp": "2b36098cd3a72cd5",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-3": {
+   "fp": "9088169b15ef36f2",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-4": {
+   "fp": "e67cc6dd41d84404",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-5": {
+   "fp": "4a9182d62be150ce",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-6": {
+   "fp": "2813ee4d60cb131a",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-7": {
+   "fp": "652ea430bfaadd66",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-8": {
+   "fp": "47bdb8e323afd7fa",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-9": {
+   "fp": "87d06b9ea0aeeb6f",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-10": {
+   "fp": "a432d56b367beef7",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-11": {
+   "fp": "e6a0aabd476e2a4a",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-12": {
+   "fp": "a7d3961e66d63aa2",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-13": {
+   "fp": "a0f0f275e2753dfd",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-14": {
+   "fp": "bac625e45a414035",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-15": {
+   "fp": "5942fa54a4d639be",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-16": {
+   "fp": "5c726eae7a10c77f",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-17": {
+   "fp": "879d225ed38409ef",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-18": {
+   "fp": "a73f11a48ecc6c8f",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-19": {
+   "fp": "754f18dac3d698bb",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-20": {
+   "fp": "88e2aa45834e9fee",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-21": {
+   "fp": "3f6fa7ba0a9fe11c",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-22": {
+   "fp": "efea422201588c20",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-23": {
+   "fp": "e0fa2b13f51fea3a",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-24": {
+   "fp": "566d221593a21fec",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-25": {
+   "fp": "56091d890efeb27f",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-26": {
+   "fp": "8e41897c24648b20",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-27": {
+   "fp": "51d5202469225847",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-28": {
+   "fp": "986a765cb8b3186a",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-29": {
+   "fp": "c58e28811cba7b1a",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-GEGEN-1": {
+   "fp": "593cf252ae2e686d",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-GEGEN-2": {
+   "fp": "783e1f3035fd89f7",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-GEGEN-3": {
+   "fp": "fe560a98e1aff3d7",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-GEGEN-4": {
+   "fp": "94f403329dabcdb4",
+   "vermerk": ""
+  },
+  "LB3-WS-BESCHREIBUNG-GEGEN-5": {
+   "fp": "4cf2477fa61c51ad",
+   "vermerk": ""
+  },
+  "LB3-KIEFERGELENK-GERING-1": {
+   "fp": "8be5e2978cbd20e9",
+   "vermerk": ""
+  },
+  "LB3-KIEFERGELENK-GERING-GEGEN-1": {
+   "fp": "f4fb67cc50433e48",
+   "vermerk": ""
+  },
+  "LB3-KIEFERGELENK-GERING-GEGEN-2": {
+   "fp": "fa6c2eddf3e1baa5",
+   "vermerk": ""
+  },
+  "LB3-MAISONNEUVE-1": {
+   "fp": "425765a2c1c453a3",
+   "vermerk": ""
+  },
+  "LB3-MAISONNEUVE-2": {
+   "fp": "3d577e3f384c1a72",
+   "vermerk": ""
+  },
+  "LB3-MAISONNEUVE-3": {
+   "fp": "1207b8fe221a5a86",
+   "vermerk": ""
+  },
+  "LB3-MAISONNEUVE-GEGEN-1": {
+   "fp": "7b49202f7235c4cb",
+   "vermerk": ""
+  },
+  "LB3-MAGEN-GENITIV-1": {
+   "fp": "36f8f41597bdbc68",
+   "vermerk": ""
+  },
+  "LB3-MAGEN-GENITIV-2": {
+   "fp": "15692f89cfec60a1",
+   "vermerk": ""
+  },
+  "LB3-MAGEN-GENITIV-3": {
+   "fp": "718eb31a0312bc02",
+   "vermerk": ""
+  },
+  "LB3-MAGEN-GENITIV-GEGEN-1": {
+   "fp": "0d82b9edd95a9bd6",
+   "vermerk": ""
+  },
+  "LB3-MAGEN-GENITIV-GEGEN-2": {
+   "fp": "c32e3f901ab7e5ee",
+   "vermerk": ""
+  },
+  "LB3-VERNEINT-NIE-ERGEBNIS-1": {
+   "fp": "1e6915a119e64787",
+   "vermerk": ""
+  },
+  "LB3-VERNEINT-NIE-ERGEBNIS-2": {
+   "fp": "eb747f275f543171",
+   "vermerk": ""
+  },
+  "LB3-VERNEINT-NIE-ERGEBNIS-GEGEN-1": {
+   "fp": "7821921cb807581d",
+   "vermerk": ""
+  },
+  "LB3-WIBERG-PATELLATILT-1": {
+   "fp": "fb7e05022632b856",
+   "vermerk": ""
+  },
+  "LB3-WIBERG-PATELLATILT-GEGEN-1": {
+   "fp": "e68a3ff5c6c8aab3",
+   "vermerk": ""
+  },
+  "LB3-WIBERG-PATELLATILT-GEGEN-2": {
+   "fp": "4d17bb75588e9e9e",
+   "vermerk": ""
+  },
+  "LB3-MORTISE-AUFNAHME-1": {
+   "fp": "4a87a66837a2d230",
+   "vermerk": ""
+  },
+  "LB3-MORTISE-AUFNAHME-2": {
+   "fp": "b705e337bcd37a03",
+   "vermerk": ""
+  },
+  "LB3-MORTISE-AUFNAHME-GEGEN-1": {
+   "fp": "e5c56556b0bb65d6",
+   "vermerk": ""
+  },
+  "LB3-TITEL-BELEGT-1": {
+   "fp": "fc32be8bbaad8647",
+   "vermerk": ""
+  },
+  "LB3-TITEL-BELEGT-2": {
+   "fp": "282c2a682e99e8e0",
+   "vermerk": ""
+  },
+  "LB3-TITEL-BELEGT-3": {
+   "fp": "1faaf28bf2b584b1",
+   "vermerk": ""
+  },
+  "LB3-TITEL-BELEGT-4": {
+   "fp": "0fc22a5fbec783e4",
+   "vermerk": ""
+  },
+  "LB3-TITEL-BELEGT-5": {
+   "fp": "be77a9736b87d9f5",
+   "vermerk": ""
+  },
+  "LB3-TITEL-BELEGT-6": {
+   "fp": "bdca0914924648ec",
+   "vermerk": ""
+  },
+  "LB3-TITEL-BELEGT-GEGEN-1": {
+   "fp": "239032d9c8dfcf00",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-1": {
+   "fp": "36c55fd0d1e04b07",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-2": {
+   "fp": "4b75b490cedbfb29",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-3": {
+   "fp": "cbcb94212439d7fb",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-4": {
+   "fp": "0a8c133af36dbdd7",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-5": {
+   "fp": "1db733aa03c15dbd",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-6": {
+   "fp": "a8ba0596b5bac113",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-GEGEN-1": {
+   "fp": "f31fd2b31c3b1574",
+   "vermerk": ""
+  },
+  "LB3-NORMALSAETZE-BELEGT-GEGEN-2": {
+   "fp": "56eb9b1a10da5440",
+   "vermerk": ""
+  },
+  "LB3-ARTHRITIS-NORMAL-1": {
+   "fp": "11eee9dc596fe39a",
+   "vermerk": ""
+  },
+  "LB3-ARTHRITIS-NORMAL-2": {
+   "fp": "95141ff811b7d806",
+   "vermerk": ""
+  },
+  "LB3-ARTHRITIS-NORMAL-3": {
+   "fp": "bfcc56b2697ec549",
+   "vermerk": ""
+  },
+  "LB3-ARTHRITIS-NORMAL-4": {
+   "fp": "a1944d93f7ac41c0",
+   "vermerk": ""
+  },
+  "LB3-ARTHRITIS-NORMAL-GEGEN-1": {
+   "fp": "55474df2c2682ce0",
+   "vermerk": ""
+  },
+  "LB3-ARTHRITIS-NORMAL-GEGEN-2": {
+   "fp": "9de61cf26ac0e936",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-1": {
+   "fp": "576c564849879cee",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-2": {
+   "fp": "8ddca1c93951c96f",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-3": {
+   "fp": "475e01d42feb988f",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-4": {
+   "fp": "726bfc6ee209591c",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-5": {
+   "fp": "dc36c5ed1879a40d",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-6": {
+   "fp": "56df7ce9df097eff",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-7": {
+   "fp": "c3b8d3bd6bf572fb",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-8": {
+   "fp": "7e86be58d928f526",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-GEGEN-1": {
+   "fp": "e65f8f385bff8ec4",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-GEGEN-2": {
+   "fp": "ffd3dfd2d7af1ce1",
+   "vermerk": ""
+  },
+  "LB3-BEFUNDE-BELEGT-GEGEN-3": {
+   "fp": "677eac16d76008d0",
+   "vermerk": ""
+  },
+  "LB3-KNIE-SEITLICH-1": {
+   "fp": "fc9a7ef2a0049935",
+   "vermerk": ""
+  },
+  "LB3-KNIE-SEITLICH-2": {
+   "fp": "883add8a5dfa85e1",
+   "vermerk": ""
+  },
+  "LB3-KNIE-SEITLICH-3": {
+   "fp": "a3ede0305f14b57f",
+   "vermerk": ""
+  },
+  "LB3-KNIE-SEITLICH-GEGEN-1": {
+   "fp": "f03011fde3238867",
    "vermerk": ""
   }
  },

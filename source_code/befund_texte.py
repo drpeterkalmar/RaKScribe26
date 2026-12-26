@@ -339,7 +339,7 @@ def _index():
             return {k for k in ks if k and not k <= _LEER_KERN}
         genau = kerne([e])
         vor = genau | kerne(z.get("namen") or [])
-        kb = kerne([b]) - vor if b and not re.search(r"\.\s+[A-ZÄÖÜ<]", b) else set()
+        kb = kerne([b] + list(z.get("rueck") or [])) - vor if b and not re.search(r"\.\s+[A-ZÄÖÜ<]", b) else set()
         aus.append(dict(z, _b=b, _e=e, _ke=zerlegen(e)["kern"], _genau=genau, _vor=vor, _rueck=kb, _rw=rw,
                         _titel=re.compile(_REGION[z["region"]], re.I) if z.get("region") in _REGION else None,
                         _strahl=strahl, _status=bool(_STATUS.search(e))))

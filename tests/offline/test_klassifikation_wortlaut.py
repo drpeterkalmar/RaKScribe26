@@ -95,7 +95,7 @@ SATZ.update({
 # (dort mit ganzem Befund geprüft); hier zusätzlich dieselben Gegenproben wie für Teil 1.
 SATZ2 = {}
 for f in json.loads((ROOT / "tests/regel_register/soll_faelle.json").read_text(encoding="utf-8"))["faelle"]:
-    if f["id"].startswith("LB2-"):
+    if f["id"].startswith(("LB2-", "LB3-")):
         for t in re.findall(r"^## (?!Befund|Ergebnis)(.+)$", f["soll"], re.M):
             for s in re.split(r"(?<=[^\d]\.)\s+", " ".join(e.get("text", "") for e in f["ereignisse"])):
                 r = sb.klassifikation(s, t)

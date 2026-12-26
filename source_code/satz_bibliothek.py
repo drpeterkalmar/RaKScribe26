@@ -959,4 +959,7 @@ def klassifikation(satz, titel, andere=()):
     k = _bt.treffer(satz, titel, andere)
     if k and k.get("eigen") and not re.search(r"kellgren|(?<!\w)(?:typ|stadium|grad)\s*[\dIV]", satz or ""):
         return k                       # selbst umformuliert geht vor dem Buch; ein gesagter Klassifikationsgrad bleibt beim Buch
-    return _klass_buch(satz, titel, andere) or ws_beschreibung(satz, titel, andere) or k
+    b = _klass_buch(satz, titel, andere) or ws_beschreibung(satz, titel, andere)
+    if not b and k and andere and ws_beschreibung(satz, titel):
+        return None                    # der Arzt beschreibt die Wirbelsäulen-Diagnose selbst → wie diktiert, nie doppelt
+    return b or k

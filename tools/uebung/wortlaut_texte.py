@@ -235,6 +235,12 @@ def hinterlegt(d, key, name=""):
 
 
 # ───────────────────────────── ins Übungsdiktat ─────────────────────────────
+# Geläufige zweite Beschreibung derselben Diagnose (Texte vor Georgs Wortlaut vom 26.12.2026) – führt weiter zur Diagnose
+_RUECK = (("Spondylophyten an den Wirbelkörperkanten <Höhe>.", "<Grad> Spondylophytenbildung <Höhe>."),
+          ("<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung.",
+           "<Grad> Gelenksspaltverschmälerung der Facettengelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenkfortsätze."))
+
+
 def befund_quelle(pfad, k, lesen):
     """→ befund_texte.QUELLE des angemeldeten Arztes oder None. Gleicher Stand → dasselbe Objekt (die Kette merkt sich ihren Index)."""
     if not an(k) or not _CACHE.get("zeilen"):
@@ -259,6 +265,7 @@ def befund_quelle(pfad, k, lesen):
             continue
         texte.append({"key": key, "region": key.split("|")[0], "befund": z.get("befund") or "", "b": t["b"],
                       "e": [re.sub(r"\s*\((?:<Grad> nach )?<K&L>\)", "", s) for s in t["e"]], "namen": [z.get("befund") or "", z.get("sag") or ""],
+                      "rueck": [r for a, r in _RUECK if t["b"] == [a]],
                       "weg": list((x.get("wahl") or {}).get("weg") or []), "aktiv": bool(x.get("bestaetigt")),
                       "eigen": "b" in x and (x["b"], x["e"]) != (daten()["zeilen"][key]["b"], daten()["zeilen"][key]["e"])})
     q = {"arzt": k, "texte": texte, "regeln": regeln, "hoerfehler": list(d.get("hoerfehler") or [])}

@@ -75,18 +75,19 @@ check("A2 jede Zeile hat eine Quelle, Vorschlag markiert", {t["q"] for t in a["t
       and any(t["q"] == "vorschlag" for t in a["texte"].values()), {t["q"] for t in a["texte"].values()})
 check("A2 nichts ist ohne Georg bestätigt", not any(t["bestaetigt"] for t in a["texte"].values()))
 s = a["texte"][SP]
-check("A4 Spondylose: Beschreibung + Ergebnis, Vorschlag", s["b"] == ["<Grad> Spondylophytenbildung <Höhe>."] and s["e"] == ["<Grad> Spondylose <Höhe>."]
+check("A4 Spondylose: Beschreibung + Ergebnis, Vorschlag", s["b"] == ["Spondylophyten an den Wirbelkörperkanten <Höhe>."] and s["e"] == ["<Grad> Spondylose <Höhe>."]
       and s["q"] == "vorschlag", s)
 check("A5 kein Befehl im Bestand", not any(WT.befehl(x) for t in a["texte"].values() for x in t["b"] + t["e"]))
 
 # ── C: vor „Passt“ gilt nichts, danach beide Richtungen ──
 SATZ = "Mäßiggradige Spondylose L4/L5"
 vor = diktat(SATZ)
-check("C vor „Passt“ keine Beschreibung", "Spondylophyten" not in vor and vor == diktat(SATZ, mit=False), vor)
+check("C vor „Passt“ gilt der Wortlaut der Wirbelsäule (Georg 26.12.2026)", "Deutliche Spondylophyten an den Wirbelkörperkanten L4/L5." in vor
+      and vor == diktat(SATZ, mit=False), vor)
 j = text(SP, was="passt")
 check("A3 Passt bestätigt", j["text"]["bestaetigt"] and j["meldung"] == "", j)
 nach = diktat(SATZ)
-check("C Diagnose → Beschreibung dazu", "Mäßiggradige Spondylophytenbildung L4/L5." in nach and "Mäßiggradige Spondylose L4/L5." in ergebnis(nach), nach)
+check("C Diagnose → Beschreibung dazu", "Deutliche Spondylophyten an den Wirbelkörperkanten L4/L5." in nach and "Mäßiggradige Spondylose L4/L5." in ergebnis(nach), nach)
 r = diktat("Mäßiggradige Spondylophytenbildung L4/L5")
 check("C Beschreibung → Diagnose ins Ergebnis", "Mäßiggradige Spondylose L4/L5." in ergebnis(r), r)
 r = diktat("Hochgradige Spondylophytenbildung L2/L3")
@@ -99,9 +100,9 @@ check("C beides diktiert → wie diktiert", b2 == diktat(BEIDES, mit=False) and 
 r = diktat("Keine Spondylose")
 check("C Gegenprobe: verneint → keine Beschreibung", "Spondylophytenbildung" not in r, r)
 r = diktat(SATZ, uebung="rg")
-check("C auch im ganzen Diktat", "Mäßiggradige Spondylophytenbildung L4/L5." in r, r)
+check("C auch im ganzen Diktat", "Deutliche Spondylophyten an den Wirbelkörperkanten L4/L5." in r, r)
 r = diktat(SATZ, k="kp", uebung="rg")
-check("C kp-Fall, rg angemeldet: Georgs Texte gelten", "Mäßiggradige Spondylophytenbildung L4/L5." in r, r)
+check("C kp-Fall, rg angemeldet: Georgs Texte gelten", "Deutliche Spondylophyten an den Wirbelkörperkanten L4/L5." in r, r)
 ST = "abdomen|leber|steatosis hepatis"
 text(ST, was="passt")
 r = diktat("Mäßiggradige Steatosis hepatis", l="abd")
@@ -111,7 +112,7 @@ check("C kp unverändert", WM.befund_quelle(D.basis, "kp") is None and diktat(SA
     [{"art": "diktat", "text": SATZ}], [dict(T.LEISTUNGEN["lws"])], None, kuerzel="kp")["text"])
 
 # ── A3: ändern, Normalsätze, Zurück ──
-j = text(SP, was="satz", teil="B", alt="<Grad> Spondylophytenbildung <Höhe>.", neu="<Grad> ventrale Spondylophyten <Höhe>", schreiben=True)
+j = text(SP, was="satz", teil="B", alt="Spondylophyten an den Wirbelkörperkanten <Höhe>.", neu="<Grad> ventrale Spondylophyten <Höhe>", schreiben=True)
 check("A3 Satz schreiben", j["text"]["b"] == ["<Grad> ventrale Spondylophyten <Höhe>."] and j["text"]["q"] == "georg", j)
 r = diktat(SATZ)
 check("C geänderter Text gilt im Diktat", "ventrale Spondylophyten L4/L5." in r, r)
@@ -131,7 +132,7 @@ for t in ("Beschreibung der Spondylose übernehmen", "Die Beschreibung übernehm
     j = text(SP, was="satz", teil="B", alt=s["b"][0], neu=t)
     check(f"A5 „{t}“ setzt die hinterlegte Beschreibung", j["text"]["b"] == s["b"] and "übernehmen" not in json.dumps(stand(), ensure_ascii=False), j)
 r = diktat("Mäßiggradige Spondylose L4/L5. Beschreibung der Spondylose übernehmen.")
-check("A5 Befehl im Diktat: steht nie im Befund", "übernehmen" not in r and "Mäßiggradige Spondylophytenbildung L4/L5." in r, r)
+check("A5 Befehl im Diktat: steht nie im Befund", "übernehmen" not in r and "Deutliche Spondylophyten an den Wirbelkörperkanten L4/L5." in r, r)
 j = sprechen(SP, "Beschreibung der Spondylose übernehmen")
 check("A5 Befehl wird nie gelernt", not j["aussprache"]["gelernt"] and not stand().get("hoerfehler"), j)
 
