@@ -1,0 +1,71 @@
+ALSKONTO_RC=0 KONTO=rakauto
+Uhrzeit 2026-12-26 02:48:48 PC DEXA Benutzer rakauto
+ANZAHL abgaben_json=3 korrektur=52 wortlaut=3 alle=61
+H 87F416175FA4 abgaben.json
+H 87F416175FA4 sicherung\vor-einspielen-33589\C\RaK\kaiscribe_uebung\abgaben.json
+H A952C142555D sicherung\vor-einspielen-33589\C\RaK\kaiscribe_uebung\versionen_wahl.json
+H 61BA295394B9 sicherung\vor-einspielen-33589\C\RaK\kaiscribe_uebung\wortlaut\rg.json
+H 4A2D49625E44 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261127\kp\RH43_kp.korrektur.json
+H 4C68B322631A sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261127\kp\RH70_kp.korrektur.json
+H CC60BD904E9D sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261209\rg\RH1_rg.korrektur.json
+H 0553E1622F74 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261209\rg\RH1_rg_2.korrektur.json
+H D1514E8246ED sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH10_rg.korrektur.json
+H BFD97BAF6D99 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH12_rg.korrektur.json
+H 85EAB9F9D12B sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH12_rg_3.korrektur.json
+H 20DA0B82E021 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH14_rg.korrektur.json
+H CC2FCA7A2D97 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH16_rg.korrektur.json
+H D787B8E16281 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH17_rg.korrektur.json
+H CA146DC30BD3 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH2_rg.korrektur.json
+H 7ECA1296B565 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH20_rg.korrektur.json
+H ABB0986870CA sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH21_rg.korrektur.json
+H 76FE153BF06A sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH22_rg.korrektur.json
+H 80E9B85EF796 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH23_rg.korrektur.json
+H 23E4A8337474 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH25_rg.korrektur.json
+H 9BD6EE88ED49 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH5_rg.korrektur.json
+H 0A8EA59D5595 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH76_rg.korrektur.json
+H B043129EE13B sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH78_rg.korrektur.json
+H 6F9DABB2226A sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH8_rg.korrektur.json
+H C660E625E446 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH83_rg.korrektur.json
+H 6A1EB7B4FCEF sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH85_rg.korrektur.json
+H E8B091E10984 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH85_rg_2.korrektur.json
+H C11484D30D6C sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261218\rg\RH9_rg.korrektur.json
+H 75E701C1B8FC sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261223\rg\RH1_rg.korrektur.json
+H 14BBCB0A10B1 sicherung\vor-einspielen-33589\X\KaiScribe-�bung\20261223\rg\RH11_rg.korrektur.json
+H 87F416175FA4 sicherung\vorher-20261225-33589\C\RaK\kaiscribe_uebung\abgaben.json
+H A952C142555D sicherung\vorher-20261225-33589\C\RaK\kaiscribe_uebung\versionen_wahl.json
+H 61BA295394B9 sicherung\vorher-20261225-33589\C\RaK\kaiscribe_uebung\wortlaut\rg.json
+H 4A2D49625E44 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261127\kp\RH43_kp.korrektur.json
+H 4C68B322631A sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261127\kp\RH70_kp.korrektur.json
+H CC60BD904E9D sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261209\rg\RH1_rg.korrektur.json
+H 0553E1622F74 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261209\rg\RH1_rg_2.korrektur.json
+H D1514E8246ED sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH10_rg.korrektur.json
+H BFD97BAF6D99 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH12_rg.korrektur.json
+H 85EAB9F9D12B sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH12_rg_3.korrektur.json
+H 20DA0B82E021 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH14_rg.korrektur.json
+H CC2FCA7A2D97 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH16_rg.korrektur.json
+H D787B8E16281 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH17_rg.korrektur.json
+H CA146DC30BD3 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH2_rg.korrektur.json
+H 7ECA1296B565 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH20_rg.korrektur.json
+H ABB0986870CA sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH21_rg.korrektur.json
+H 76FE153BF06A sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH22_rg.korrektur.json
+H 80E9B85EF796 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH23_rg.korrektur.json
+H 23E4A8337474 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH25_rg.korrektur.json
+H 9BD6EE88ED49 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH5_rg.korrektur.json
+H 0A8EA59D5595 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH76_rg.korrektur.json
+H B043129EE13B sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH78_rg.korrektur.json
+H 6F9DABB2226A sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH8_rg.korrektur.json
+H C660E625E446 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH83_rg.korrektur.json
+H 6A1EB7B4FCEF sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH85_rg.korrektur.json
+H E8B091E10984 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH85_rg_2.korrektur.json
+H C11484D30D6C sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261218\rg\RH9_rg.korrektur.json
+H 75E701C1B8FC sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261223\rg\RH1_rg.korrektur.json
+H 14BBCB0A10B1 sicherung\vorher-20261225-33589\X\KaiScribe-�bung\20261223\rg\RH11_rg.korrektur.json
+H A952C142555D versionen_wahl.json
+H 61BA295394B9 wortlaut\rg.json
+SICHERUNG C:\RaK\einrichtung\uebung\sicherung_20261226_0248
+--- letzte Aenderungen
+12-25 19:27 wortlaut\rg.json
+--- Wahl / Versionen
+versionen_wahl.json {"kp": "live", "rg": "live"}
+versionen\versionen.json {"live": "3.35.89", "morgen": null, "morgen_quelle": null, "aelter": ["3.35.84", "3.35.83", "3.35.82", "3.35.81", "3.35.80"], "gebaut": {"3.35.80": {"commit": "6f81dfcc995cc3fe54a9235b1c186827262e7315", "menue": true, "ks": true, "zeit": "2026-12-24T13:31:43"}, "3.35.81": {"commit": "c1a419748b2b5708b34261fb9b55480a9d675ded", "menue": true, "ks": true, "zeit": "2026-12-24T16:33:13"}, "3.35.82": {"commit": "8cafe985aff165249a393c216988a553fd62fdca", "menue": true, "ks": true, "zeit": "2026-12-24T18:03:14"}, "3.35.83": {"commit": "dc51a0570c6005e48588714de52a15ab89472525", "menue": true, "ks": true, "zeit": "2026-12-24T21:30:17"}, "3.35.89": {"commit": "e8c7ce86fdecca20291c25b94d51f20c11df18f5", "menue": true, "ks": true, "zeit": "2026-12-26T02:35:56"}, "3.35.84": {"commit": "c05c7eaa5a4e45c73a651669f616e539a7cf2b74", "menue": true, "ks": true, "zeit": "2026-12-26T02:36:12"}}, "stand": "2026-12-26T02:36:12"}
+PS_RC=0
