@@ -1968,8 +1968,422 @@
     "ersatz": "Ansonsten zeigen sich entlang des jugulären Gefäßnervenstranges beidseits mehrere normgroße",
     "wenn": "lymphknoten",
     "text_ohne": "Kein Hinweis auf pathologisch vergrößerte"
+   },
+   {
+    "id": "imt-verdickt",
+    "wo": "befund",
+    "titel": "hals|carotis",
+    "muster": "(?<![\\wäöüß])Intima-Media-Hyperplasie bis (\\d+(?:,\\d+)?) mm",
+    "ersatz": "Der Intima-Media-Komplex mit bis zu \\1 mm verdickt"
+   },
+   {
+    "id": "plaque-tiefe",
+    "wo": "beide",
+    "titel": "hals|carotis",
+    "muster": "(?i)(?<![\\wäöüß])((?:kalk|weich)?plaques?(?![\\wäöüß])(?:\\b[av]\\.|[^.\\n])*?)mit\\s+einer\\s+fläche(?=\\s+von)",
+    "ersatz": "\\1mit einer Tiefe"
+   },
+   {
+    "id": "plaque-tiefe",
+    "wo": "beide",
+    "titel": "hals|carotis",
+    "muster": "(?i)(?<![\\wäöüß])((?:kalk|weich)?plaques?(?![\\wäöüß])(?:(?!\\d+,|länge|lang|strecke|durchmesser)(?:\\b[av]\\.|[^.\\n]))*?(?<!\\d)(?<!\\d,)(?<!x )(?<!mal ))([1-5])(\\d)\\s*mm(?!\\s*(?:lang|x|mal|abstand|distal|proximal|oberhalb|unterhalb))",
+    "ersatz": "\\1\\2,\\3 mm"
+   },
+   {
+    "id": "hals-duplex-ansonsten",
+    "wo": "befund",
+    "titel": "hals|carotis",
+    "muster": "(?=Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow)",
+    "ersatz": "Ansonsten kommen die Arteria carotis externa, Arteria carotis interna und Arteria carotis communis beidseits sonomorphologisch unauffällig zur Darstellung. ",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne))[^.\\n]*(?<![\\wäöüß])(?:kalk|weich)?plaque",
+    "nicht_wenn": "stenos|verschlu|okklu|dissekt",
+    "text_ohne": "sonomorphologisch unauffällig zur Darstellung"
+   },
+   {
+    "id": "kiefergelenk-degenerativ",
+    "wo": "befund",
+    "titel": "kiefergelenk",
+    "muster": "Keine degenerativen Veränderungen, keine Verkalkungen",
+    "ersatz": "Keine Verkalkungen",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne))[^.\\n]*(?:arthrose|degenerativ)"
+   },
+   {
+    "id": "uebriges-mediastinum",
+    "wo": "befund",
+    "titel": "thorax|lunge",
+    "muster": "(?<![\\wäöüß])Das Mediastinum (?=(?:ist )?normweit)",
+    "ersatz": "Das übrige Mediastinum ",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne|unauffällig|regelrecht|normal))(?:(?!unauffällig|regelrecht|nicht)[^.\\n])*(?:hil[äu]\\w*\\s+(?:lymph|raumford|verdicht|vergrößer|verbreiter)|(?:vergrößer|verbreiter|verplump)\\w*\\s+(?:\\w+\\s+)?hil[uiä])(?:(?!unauffällig|regelrecht|nicht)[^.\\n])*(?=[.\\n]|$)"
+   },
+   {
+    "id": "ccd-winkel-diktiert",
+    "wo": "befund",
+    "titel": "becken|hüft",
+    "muster": "[ ]?Der CCD-Winkel ist im Normbereich\\.",
+    "ersatz": "",
+    "wenn": "ccd-?winkel\\s+(?:(?:rechts|links|beidseits)\\s+)?\\d|schenkelhals-?\\s*winkel|coxa\\s+v"
+   },
+   {
+    "id": "protrusio-stellung",
+    "wo": "befund",
+    "titel": "becken|hüft",
+    "muster": " mit regelrechter Stellung des Hüftkopfes in der Pfanne",
+    "ersatz": "",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne))[^.\\n]*protrusio"
+   },
+   {
+    "id": "unkovertebral-normal",
+    "wo": "befund",
+    "titel": "halswirbel|hws",
+    "muster": "Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind",
+    "ersatz": "Die kleinen Zwischenwirbelgelenke sind",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne))[^.\\n]*un[ck]o\\w*[ -]?(?:\\w*[ -]?)arthrose"
+   },
+   {
+    "id": "syndesmosenverletzung",
+    "wo": "befund",
+    "titel": "sprunggelenk",
+    "muster": "(?: mit| bei|,)? ordnungsgemäßer Konfiguration der Malleolengabel",
+    "ersatz": "",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne))[^.\\n]*(?:verletzung\\s+der\\s+(?:\\w+\\s+)?syndesmose|syndesmosen-?\\s*(?:verletzung|ruptur|sprengung)|ruptur\\s+der\\s+(?:\\w+\\s+)?syndesmose)"
+   },
+   {
+    "id": "pneumoperitoneum",
+    "wo": "befund",
+    "titel": "abdom",
+    "muster": "[ ]?Kein Nachweis freier Luft unterhalb der Zwerchfellkuppen\\.",
+    "ersatz": "",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne))[^.\\n]*(?:pneumoperitoneum|freie\\s+luft)"
+   },
+   {
+    "id": "nerv-sulcus-syndrom",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*ulnaris)(?=[^\\n]*(?:einengung|kompression|kompressionssyndrom|einklemmung)[^\\n]*sulcus)(?![^\\n]*guyon)[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Sulcus-nervi-ulnaris-Syndrom\\2."
+   },
+   {
+    "id": "nerv-guyon-syndrom",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*(?:ulnaris|nerv))(?=[^\\n]*(?:verdickung|verdickt|auftreibung|(?:einengung|kompression|kompressionssyndrom|einklemmung))[^\\n]*guyon)(?![^\\n]*sulcus)[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Loge-de-Guyon-Syndrom\\2."
+   },
+   {
+    "id": "nerv-meralgia",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*(?:cutaneus\\s+femoris|femoris\\s+cutaneus|NCFL))(?=[^\\n]*(?:einengung|kompression|kompressionssyndrom|einklemmung))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Meralgia paraesthetica\\2."
+   },
+   {
+    "id": "nerv-karpaltunnel",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:geringe|leichte)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Geringes Karpaltunnelsyndrom\\2."
+   },
+   {
+    "id": "nerv-karpaltunnel",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:mäßige|mäßiggradige)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Mäßiges Karpaltunnelsyndrom\\2."
+   },
+   {
+    "id": "nerv-karpaltunnel",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:deutliche)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Deutliches Karpaltunnelsyndrom\\2."
+   },
+   {
+    "id": "nerv-karpaltunnel",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:hochgradige)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Hochgradiges Karpaltunnelsyndrom\\2."
+   },
+   {
+    "id": "nerv-karpaltunnel",
+    "wo": "ergebnis",
+    "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
+    "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
+    "ersatz": "\\1Karpaltunnelsyndrom\\2."
    }
-  ]
+  ],
+  "diktat": [
+   {
+    "id": "stauung-grad-roemisch",
+    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:1|eins|I)(?![\\wäöüß°,])",
+    "ersatz": "\\1 Grad I"
+   },
+   {
+    "id": "stauung-grad-roemisch",
+    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:2|zwei|II)(?![\\wäöüß°,])",
+    "ersatz": "\\1 Grad II"
+   },
+   {
+    "id": "stauung-grad-roemisch",
+    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:3|drei|III)(?![\\wäöüß°,])",
+    "ersatz": "\\1 Grad III"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])((?:des|eines)\\s+)distal-?\\s*fragment(?:e?s)?(?![\\wäöüß])",
+    "ersatz": "\\1distalen Fragmentes"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])(das\\s+)distal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "\\1distale Fragment"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])((?:dem|am|im|vom|zum|einem)\\s+)distal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "\\1distalen Fragment"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])(mit\\s+)distal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "\\1distalem Fragment"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])distal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "distales Fragment"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])((?:des|eines)\\s+)proximal-?\\s*fragment(?:e?s)?(?![\\wäöüß])",
+    "ersatz": "\\1proximalen Fragmentes"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])(das\\s+)proximal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "\\1proximale Fragment"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])((?:dem|am|im|vom|zum|einem)\\s+)proximal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "\\1proximalen Fragment"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])(mit\\s+)proximal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "\\1proximalem Fragment"
+   },
+   {
+    "id": "distales-fragment",
+    "muster": "(?<![\\wäöüß])proximal-?\\s*fragment(?![\\wäöüß])",
+    "ersatz": "proximales Fragment"
+   },
+   {
+    "id": "fragment-satzstellung",
+    "muster": "(?<![\\wäöüß])(dislokation)\\s+(?:um\\s+|von\\s+)?(?:etwa\\s+|ca\\.\\s+)?(\\d+(?:,\\d+)?\\s*(?:mm|cm))\\s+(nach\\s+(?:lateral|medial|dorsal|ventral|palmar|volar|radial|ulnar|proximal|distal|kranial|kaudal|plantar))\\s+(des\\s+(?:distalen|proximalen)\\s+Fragment)e?s",
+    "ersatz": "\\1 \\4es um \\2 \\3"
+   },
+   {
+    "id": "fragment-satzstellung",
+    "muster": "(?<![\\wäöüß])(dislokation)\\s+(nach\\s+(?:lateral|medial|dorsal|ventral|palmar|volar|radial|ulnar|proximal|distal|kranial|kaudal|plantar))\\s+(?:um\\s+|von\\s+)?(?:etwa\\s+|ca\\.\\s+)?(\\d+(?:,\\d+)?\\s*(?:mm|cm))\\s+(des\\s+(?:distalen|proximalen)\\s+Fragment)e?s",
+    "ersatz": "\\1 \\4es um \\3 \\2"
+   },
+   {
+    "id": "fragment-satzstellung",
+    "muster": "(?<![\\wäöüß])(dislokation)\\s+(des\\s+(?:distalen|proximalen)\\s+Fragment)e?s\\s+(nach\\s+(?:lateral|medial|dorsal|ventral|palmar|volar|radial|ulnar|proximal|distal|kranial|kaudal|plantar))\\s+(?:um\\s+|von\\s+)?(?:etwa\\s+|ca\\.\\s+)?(\\d+(?:,\\d+)?\\s*(?:mm|cm))(?![\\wäöüß])",
+    "ersatz": "\\1 \\2es um \\4 \\3"
+   },
+   {
+    "id": "fragment-satzstellung",
+    "muster": "(?<![\\wäöüß])(dislokation)\\s+(des\\s+(?:distalen|proximalen)\\s+Fragment)e?s\\s+(?:um\\s+|von\\s+)?(?:etwa\\s+|ca\\.\\s+)?(\\d+(?:,\\d+)?\\s*(?:mm|cm))\\s+(nach\\s+(?:lateral|medial|dorsal|ventral|palmar|volar|radial|ulnar|proximal|distal|kranial|kaudal|plantar))",
+    "ersatz": "\\1 \\2es um \\3 \\4"
+   },
+   {
+    "id": "fussfehlstellungen",
+    "muster": "(?<![\\wäöüß/])(?:pes\\s+transversus(?:\\s*[(/]?\\s*spreizfuß(?![\\wäöüß])\\)?)?|spreizfuß(?:\\s*[(/]\\s*pes\\s+transversus\\)?)?|metatarsus\\s+primus\\s+varus)(?![\\wäöüß/])",
+    "ersatz": "Pes transversus/Spreizfuß"
+   },
+   {
+    "id": "fussfehlstellungen",
+    "muster": "(?<![\\wäöüß/])(?:pes\\s+plano-?\\s*valgus(?:\\s*[(/]?\\s*knick-?\\s*senk-?\\s*fuß(?![\\wäöüß])\\)?)?|knick-?\\s*senk-?\\s*fuß(?:\\s*[(/]\\s*pes\\s+plano-?\\s*valgus\\)?)?)(?![\\wäöüß/])",
+    "ersatz": "Pes planovalgus/Knick-Senkfuß"
+   },
+   {
+    "id": "fussfehlstellungen",
+    "muster": "(?<![\\wäöüß/])(?:pes\\s+cavus\\s*[(/]?\\s*hohlfuß(?![\\wäöüß])\\)?|hohlfuß(?:\\s*[(/]\\s*pes\\s+cavus\\)?)?)(?![\\wäöüß/])",
+    "ersatz": "Pes cavus"
+   },
+   {
+    "id": "spitze-in-projektion",
+    "muster": "(?<![\\wäöüß])((?:zvk|(?:zentral-?\\s*venöser?\\s+|zentraler\\s+venen|jj-?\\s*|dj-?\\s*|doppel-?\\s*j-?\\s*|port-?\\s*|harnleiter-?\\s*|shaldon-?\\s*|pic-?\\s*)katheter|(?:harnleiter|ureter)-?\\s*schiene|(?:magen|ernährungs|duodenal)-?\\s*sonde)(?![\\wäöüß])[^.;\\n]*?),?\\s+(?:mit\\s+(?:der\\s+)?)?(?:katheter|sonden)?-?spitze\\s+(?:liegt\\s+)?(?:in|im|auf|in\\s+projektion\\s+auf|projiziert\\s+sich\\s+auf)\\s*(?:(?:der|die|den|das|dem)\\s+)?((?:v\\.|vena)\\s+cava\\s+(?:superior|inferior)|vcs|harnblase|cavoatriale\\s+übergangszone)(?![\\wäöüß])",
+    "ersatz": "\\1 mit der Spitze in Projektion auf die \\2"
+   },
+   {
+    "id": "spitze-in-projektion",
+    "muster": "(?<![\\wäöüß])((?:zvk|(?:zentral-?\\s*venöser?\\s+|zentraler\\s+venen|jj-?\\s*|dj-?\\s*|doppel-?\\s*j-?\\s*|port-?\\s*|harnleiter-?\\s*|shaldon-?\\s*|pic-?\\s*)katheter|(?:harnleiter|ureter)-?\\s*schiene|(?:magen|ernährungs|duodenal)-?\\s*sonde)(?![\\wäöüß])[^.;\\n]*?),?\\s+(?:mit\\s+(?:der\\s+)?)?(?:katheter|sonden)?-?spitze\\s+(?:liegt\\s+)?(?:in|im|auf|in\\s+projektion\\s+auf|projiziert\\s+sich\\s+auf)\\s*(?:(?:der|die|den|das|dem)\\s+)?(rechten\\s+vorhof|magen|rechten\\s+oberbauch|linken\\s+oberbauch)(?![\\wäöüß])",
+    "ersatz": "\\1 mit der Spitze in Projektion auf den \\2"
+   },
+   {
+    "id": "spitze-in-projektion",
+    "muster": "(?<![\\wäöüß])((?:zvk|(?:zentral-?\\s*venöser?\\s+|zentraler\\s+venen|jj-?\\s*|dj-?\\s*|doppel-?\\s*j-?\\s*|port-?\\s*|harnleiter-?\\s*|shaldon-?\\s*|pic-?\\s*)katheter|(?:harnleiter|ureter)-?\\s*schiene|(?:magen|ernährungs|duodenal)-?\\s*sonde)(?![\\wäöüß])[^.;\\n]*?),?\\s+(?:mit\\s+(?:der\\s+)?)?(?:katheter|sonden)?-?spitze\\s+(?:liegt\\s+)?(?:in|im|auf|in\\s+projektion\\s+auf|projiziert\\s+sich\\s+auf)\\s*(?:(?:der|die|den|das|dem)\\s+)?(nierenbecken|duodenum|jejunum)(?![\\wäöüß])",
+    "ersatz": "\\1 mit der Spitze in Projektion auf das \\2"
+   },
+   {
+    "id": "pleuraerguss-hoehe",
+    "muster": "(?<![\\wäöüß])pleura-?\\s*erguss(\\s+(?:rechts|links|beidseits))?,?\\s+(?:um\\s+)?(\\d+|einen|zwei|drei|vier)\\s+(?:wirbelkörper|wk)(?:-?höhen?)?\\s+(?:hoch\\s+)?ansteigend(?![\\wäöüß])",
+    "ersatz": "Um \\2 Wirbelkörper hoch ansteigender Pleuraerguss\\1"
+   },
+   {
+    "id": "videoschluckakt",
+    "muster": "(?<![\\wäöüß])(?:wieder-?\\s*schluck-?\\s*akt|visa)(?![\\wäöüß])",
+    "ersatz": "Videoschluckakt"
+   },
+   {
+    "id": "tvt-nie-dvt",
+    "muster": "(?<![\\wäöüß])dvt(?=[^.\\n]*(?<![\\wäöüß])(?:vena?e?|venen|vv?\\.|\\w*beinvene\\w*|\\w*femoralis|poplitea|saphena|iliaca|fibularis|tibialis|unterschenkel\\w*|oberschenkel\\w*)(?![\\wäöüß]))",
+    "ersatz": "TVT"
+   },
+   {
+    "id": "imt-hyperplasie",
+    "muster": "(?<![\\wäöüß])(?:der\\s+)?intima-?\\s*media-?\\s*(?:komplex|dicke)(?:\\s+(?:ist|zeigt\\s+sich))?\\s+(?:mit|auf)?\\s*(?:bis\\s+)?(?:zu\\s+)?(\\d+(?:,\\d+)?)\\s*mm\\s+(?:verdickt|verbreitert)(?![\\wäöüß])",
+    "ersatz": "Intima-Media-Hyperplasie bis \\1 mm"
+   },
+   {
+    "id": "imt-hyperplasie",
+    "muster": "(?<![\\wäöüß])(?:der\\s+)?intima-?\\s*media-?\\s*(?:komplex|dicke)(?:\\s+(?:ist|zeigt\\s+sich))?\\s+(?:verdickt|verbreitert)\\s+(?:mit|auf)?\\s*(?:bis\\s+)?(?:zu\\s+)?(\\d+(?:,\\d+)?)\\s*mm(?![\\wäöüß])",
+    "ersatz": "Intima-Media-Hyperplasie bis \\1 mm"
+   },
+   {
+    "id": "imt-hyperplasie",
+    "muster": "(?<![\\wäöüß])intima-?\\s*(?:media)?-?\\s*hyperplasie\\s+(?:von\\s+|mit\\s+|auf\\s+)?(?:bis\\s+)?(?:zu\\s+)?(\\d+(?:,\\d+)?)\\s*mm(?![\\wäöüß])",
+    "ersatz": "Intima-Media-Hyperplasie bis \\1 mm"
+   },
+   {
+    "id": "pharyngozele",
+    "muster": "(?<![\\wäöüß])(ph|f)ar[yi]ngo-?\\s*[czk]ele(n?)(?![\\wäöüß])",
+    "ersatz": "Pharyngozele\\2"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])((?:mit|bei|einer|der)\\s+(?:(?:geringer|leichter|mäßiger|deutlicher)\\s+)?)dorsal-?\\s*extensions-?\\s*angulation(?![\\wäöüß])",
+    "ersatz": "\\1dorsaler Angulation"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])dorsal-?\\s*extensions-?\\s*angulation(?![\\wäöüß])",
+    "ersatz": "dorsale Angulation"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])sekund-?\\s*fraktur(?![\\wäöüß])",
+    "ersatz": "Segond-Fraktur"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])pronator-?\\s*(?:zeichen|sign)(?![\\wäöüß])",
+    "ersatz": "Pronator-quadratus-Zeichen"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])(?:zahnstatus|panorama-?\\s*(?:röntgen|aufnahme))(?![\\wäöüß])",
+    "ersatz": "Orthopantomogramm"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])nasenbein-?\\s*fraktur(?![\\wäöüß])",
+    "ersatz": "Fraktur des Nasenskeletts"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])nasenbeine?s(?![\\wäöüß])",
+    "ersatz": "Nasenskeletts"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])nasenbein(?![\\wäöüß])",
+    "ersatz": "Nasenskelett"
+   },
+   {
+    "id": "schreibweisen-juli",
+    "muster": "(?<![\\wäöüß])(?:die\\s+)?köhler['’]?(?:sche|sch|s)\\s+träne(?![\\wäöüß])",
+    "ersatz": "teardrop"
+   },
+   {
+    "id": "august-begriffe",
+    "muster": "(?<![\\wäöüß])hatep(?![\\wäöüß])",
+    "ersatz": "HTEP"
+   },
+   {
+    "id": "august-begriffe",
+    "muster": "(?<![\\wäöüß])inter-?\\s*meta-?\\s*tarsal-?\\s*bursitis(?![\\wäöüß])",
+    "ersatz": "Intermetatarsalbursitis"
+   },
+   {
+    "id": "august-begriffe",
+    "muster": "(?<![\\wäöüß])operations-?\\s*si(?:tus|tuts|tos)(?![\\wäöüß])",
+    "ersatz": "Operationssitus"
+   },
+   {
+    "id": "august-begriffe",
+    "muster": "(?<![\\wäöüß])art(?:h)?ro-?\\s*bro(?:e)?str[oöu]e?m(?![\\wäöüß])",
+    "ersatz": "Arthro-Broström"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])(?:un(?:ko|co)(?:o)?(?:perative|vertebrale|vertebral|robat\\w*|r[ao]bat\\w*|krobat\\w*)|unkrobat\\w*)-?\\s*(?:gelenks?-?\\s*)?arthrosen?(?![\\wäöüß])",
+    "ersatz": "Unkovertebralgelenksarthrose"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])ungearbeiteter\\s+parallelkeil-?\\s*linksatrose(?![\\wäöüß])",
+    "ersatz": "Unkovertebralgelenksarthrose"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])unkooperative[nr]?\\s+gelenke(n?)(?![\\wäöüß])",
+    "ersatz": "Unkovertebralgelenke\\1"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])(?:schenkelhals-?\\s*winkel|ccd)(?:-?\\s*winkel)?\\s+(?:von\\s+|mit\\s+)?((?:rechts|links|beidseits)\\s+)?(?:von\\s+|mit\\s+)?(\\d{2,3})\\s*(?:grad|°)(?![\\wäöüß])",
+    "ersatz": "CCD-Winkel \\1\\2°"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])schenkelhals-?\\s*winkel(?![\\wäöüß])",
+    "ersatz": "CCD-Winkel"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])pes\\s+trans-?\\s*verso-?\\s*planus(\\s+(?:rechts|links|beidseits))?(?![\\wäöüß])",
+    "ersatz": "Pes transversus/Spreizfuß\\1. Pes planovalgus/Knick-Senkfuß\\1"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])nicht-?\\s*rezent(e[rnms]?)?(?![\\wäöüß])",
+    "ersatz": "nonrezent\\1"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])flach-?\\s*profil(?:\\s+der\\s+(?:hws|halswirbelsäule))?\\s+nach\\s+(links|rechts)(?![\\wäöüß])",
+    "ersatz": "flachbogige \\1konvexe Skoliose"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])schneider-?\\s*ballen(?![\\wäöüß])",
+    "ersatz": "Digitus quintus varus"
+   },
+   {
+    "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])dxa(?![\\wäöüß])",
+    "ersatz": "DEXA"
+   }
+  ],
+  "segmente": {
+   "_doc": "Gleiche Diagnose mit gleichem Grad in angrenzenden Segmenten → EIN Ergebnis-Punkt „… L4 bis S1.“",
+   "diagnosen": "osteochondrose|diskopathie|chondrose|spondylose|spondylarthrose|facettengelenks?-?arthrose|un[ck]o\\w*arthrose|retrospondylophyt|höhenminderung"
+  }
  },
  "aufnahmen_vorlagen": {
   "_doc": "kaiscribe-gelerntes-einbauen-n2 (Georg 14.07./24.07.2026, Telegram 10585/10545/31367, Einbau-Auftrag 26.12.2026): zusätzliche Aufnahmen mit eigenem Normalbefund von Georg. Nennt der Leistungstext (leistung) oder eine Ansage im Diktat (wort) die Aufnahme, wird im Abschnitt grund (Vorlagen-Schlüssel, titel_grund = Muster des Titels) Titel + Normaltext + Normal-Ergebnis getauscht (normalgeruest.aufnahmen_*). kombi = zusammen mit der Untersuchung in 2 Ebenen, allein = nur diese Aufnahme (Leistungstext beginnt damit bzw. „nur …“). dazu = diese Sätze kommen hinzu, wenn der Abschnitt schon verändert ist (nie überschreiben). Ohne Kürzel in kuerzel ändert sich nichts (kp aus). weg = widerspricht eine diktierte Aussage (wenn) dem Normalsatz (satz), fällt er weg bzw. wird zu ersatz; der Befund steht dann an seiner Stelle. {s} = Seite des Titels.",

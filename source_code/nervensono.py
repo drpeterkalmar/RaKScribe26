@@ -187,6 +187,15 @@ _EIGENE_STRUKTUR = re.compile(r"sehne|ringband|muskel|musculus|\bm\.\s|gelenk|bu
                               r"infiltration|tractus|traktus|kapsul|aponeuro", re.I)
 _GRAD_VOR = re.compile(r"^(?:gering|mäßig|mässig|mittel|hoch|leicht|deutlich|beginnend|ausgeprägt|diskret|fortgeschritten|"
                        r"schwer|klinisch|sonographisch|sonografisch|bekannte?s?|chronisch|akut)\w*$", re.I)
+
+
+def _nerv_vor_struktur(s):
+    """„Kompression des N. medianus am Musculus pronator teres.“ – der Nerv steht zuerst, der Muskel ist nur die Ortsangabe."""
+    n = re.search(r"(?<![a-zäöüß])des\s+(?:nervus|n\.)\s*[a-zäöüß]", s, re.I)
+    m = _EIGENE_STRUKTUR.search(s)
+    return n is not None and m is not None and n.start() < m.start()
+
+
 NERV_UNKLAR = "Nerv nicht erkannt – bitte prüfen: „{satz}“"
 SEITE_UNKLAR = "{titel}: Seite nicht diktiert – bitte prüfen (wird nicht geraten)"
 ERGEBNIS_FEHLT = "{titel}: Ergebnis nicht diktiert – bitte prüfen (unauffällig nur, wenn diktiert)"
@@ -704,7 +713,7 @@ def planen(diktat, cas=None, geruest_teile=()):
                 a.saetze.append(s)
             continue
         if akt is None and geruest_teile is not None and patho(s) and len(cas_v) == 1 \
-                and (not _EIGENE_STRUKTUR.search(s) or _nur_kennmuskel(s, cas_v)):
+                and (not _EIGENE_STRUKTUR.search(s) or _nur_kennmuskel(s, cas_v) or _nerv_vor_struktur(s)):
             # kaiscribe-gelerntes-einbauen-n2: erster Satz ohne Nerv im Kopf („Druckläsion des N. radialis am Oberarm …“,
             # „Druckläsion am Oberarm.“) – der ausgeschriebene Nerv bzw. der eine gebuchte Nerv ist gemeint
             n3 = nerv_finden(s) if re.search(r"(?<![a-zäöüß])(?:nervus|n\.)\s*[a-zäöüß]", s, re.I) else None

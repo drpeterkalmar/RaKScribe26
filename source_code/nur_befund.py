@@ -275,7 +275,80 @@ def hausform(text, diktat="", kuerzel=None, teil=None):
             z = re.sub(r["muster"], lambda m, e=r["ersatz"]: _HF_KLEIN.sub(
                 lambda k: k.group(1).lower(), re.sub(r"\\(\d)", lambda n: m.group(int(n.group(1))) or "", e)), z)
         zeilen[i] = z
-    return "\n".join(zeilen)
+    return "\n".join(_segmente_zusammen(zeilen, (h.get("segmente") or {}).get("diagnosen"), teil))
+
+
+_SEG = r"(C|Th|L|S)(\d{1,2})/(C|Th|L|S)(\d{1,2})"
+_SEG_PUNKT = re.compile(r"^(\s*(?:\d+\.\s+)?)(\S.*?)\s+" + _SEG + r"((?:(?:,|\s+und|\s+sowie)\s+" + _SEG.replace("(", "(?:") + r")*)\s*\.?\s*$")
+
+
+def _segmente_zusammen(zeilen, diagnosen, teil=None):
+    """Georg (Regel 10601): gleiche Diagnose mit gleichem Grad in angrenzenden Segmenten = EIN Ergebnis-Punkt („Mäßige
+    Osteochondrose L4/L5.“ + „… L5/S1.“ → „Mäßige Osteochondrose L4 bis S1.“). Nur Ergebnis, nur ohne Lücke."""
+    if not diagnosen or teil:
+        return zeilen
+    aus, block, im = [], [], False
+
+    def fertig():
+        punkte = []                                          # [Zeile, Diagnose, Segmente, geändert]
+        for z in block:
+            m = _SEG_PUNKT.match(z)
+            segs = [(m.group(3), int(m.group(4)), m.group(5), int(m.group(6)))] if m else []
+            segs += [(a, int(b), c, int(d)) for a, b, c, d in re.findall(_SEG, m.group(7))] if m else []
+            name = m.group(2) if m and re.search(diagnosen, m.group(2), re.I) and not re.match(r"kein|ohne", m.group(2), re.I) else None
+            vor = next((p for p in punkte if name and p[1] and p[1].lower() == name.lower()), None)
+            kette = (vor[2] if vor else []) + segs
+            if name and len(kette) > 1:
+                if any(x[2:] != y[:2] for x, y in zip(kette, kette[1:])):
+                    kette = None
+                elif vor:
+                    vor[2], vor[3] = kette, True
+                    continue
+            punkte.append([z, name, segs, bool(name and kette and len(segs) > 1)])
+        neu = []
+        for z, name, segs, anders in punkte:
+            if anders:
+                nr = _SEG_PUNKT.match(z).group(1)
+                z = f"{nr}{name} {segs[0][0]}{segs[0][1]} bis {segs[-1][2]}{segs[-1][3]}."
+            neu.append(z)
+        if len(neu) != len(block):
+            voll = [z for z in neu if z.strip()]
+            n = 0
+            for i, z in enumerate(neu):
+                if re.match(r"\s*\d+\.\s+\S", z):
+                    n += 1
+                    neu[i] = re.sub(r"^(\s*)\d+\.\s+", (lambda m, k=n: m.group(1) + (f"{k}. " if len(voll) > 1 else "")), z)
+        aus.extend(neu)
+        block.clear()
+
+    for z in zeilen:
+        if z.strip().startswith("## "):
+            fertig()
+            im = z.strip()[3:].strip().lower().rstrip(":") == "ergebnis"
+            aus.append(z)
+        elif im:
+            block.append(z)
+        else:
+            aus.append(z)
+    fertig()
+    return aus
+
+
+def hausform_diktat(t, kuerzel=None):
+    """Georgs feste Schreibweisen schon im diktierten Satz (Schalter hausform.diktat, rg), damit Befund UND Ergebnis sie
+    bekommen: „Stauungsgrad 2“ → „Stauung Grad II“, „Distalfragment“ → „distales Fragment“. Großer Anfang bleibt groß."""
+    h = regeln().get("hausform") or {}
+    if not t or not h.get("diktat") or not _schalter_kuerzel(h, kuerzel) \
+            or any(_PERSON_NICHT.search(x) or _PERSON_DEXA.search(x) for x in _AN_TITEL.get() or ()):
+        return t
+    for r in h["diktat"]:
+        def neu(m, e=r["ersatz"]):
+            x = re.sub(r"\\(\d)", lambda n: m.group(int(n.group(1))) or "", e)
+            vorn = re.search(r"(?:^|[.!?:\n])\s*$", m.string[:m.start()])     # nur am Satzanfang groß („mit dorsaler …“)
+            return x[:1].upper() + x[1:] if vorn and m.group(0)[:1].isupper() else x
+        if r.get("aktiv", True) is not False:
+            t = re.sub(r["muster"], neu, t, flags=re.I)
+    return t
 
 
 def _schalter_kuerzel(eintrag, kuerzel=None):
@@ -288,7 +361,7 @@ def _schalter_kuerzel(eintrag, kuerzel=None):
 def hoerfehler(t):
     """Sichere Hörfehler des diktierenden Arztes ersetzen (ohne Lauf-Kürzel, bei anderen Ärzten: unverändert)."""
     k = hoerfehler_kuerzel()
-    return mh.person_anwenden(t, k) if k else t
+    return hausform_diktat(mh.person_anwenden(t, k)) if k else hausform_diktat(t)
 
 
 # Nachtrag 10/11 (RH20): ein Diktat ganz ohne Satzzeichen („Zwerchfellhochstand rechts … Phrenikusparese mäßiggradig
@@ -2978,7 +3051,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     vor_hf = intern_neu                        # kaiscribe-gelerntes-einbauen-n2: Hausform (rg) als letzter Schritt
     intern_neu = hausform(intern_neu, hf_dikt, kuerzel)
     if intern_neu != vor_hf:
-        gek = gek + [hausform(x, hf_dikt, kuerzel, teil=t) for x in gek for t in ("befund", "ergebnis")]
+        alt_z = set(vor_hf.split("\n"))
+        gek = gek + [hausform(x, hf_dikt, kuerzel, teil=t) for x in gek + [_um(s.text, um) for s in D]
+                     for t in ("befund", "ergebnis")] + [re.sub(r"^\s*\d+\.\s+", "", z) for z in intern_neu.split("\n")
+                                                        if z not in alt_z and re.search(r" bis (?:C|Th|L|S)\d+\.$", z)]
         st.beschrieben = [hausform(x, hf_dikt, kuerzel, teil="befund") for x in st.beschrieben or []]
     st.intern = intern_neu
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn

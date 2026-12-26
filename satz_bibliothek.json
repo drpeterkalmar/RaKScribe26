@@ -6651,6 +6651,36 @@
     "iliosakralgelenke? (?:sind|ist|beidseits)?\\s*unauffällig"
    ],
    "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "pes-planovalgus",
+   "lehrbuch": "fussfehlstellungen-bezeichnungen",
+   "titel": "fuß",
+   "name": "pes\\s+planovalgus/knick-senkfuß",
+   "befund": {
+    "": "Abgeflachtes Fußgewölbe."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "diagnose": "Pes planovalgus/Knick-Senkfuß",
+   "weg": [
+    "fußgewölbe ist regulär",
+    "fußskelett ist nach form"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "fussgewoelbe-abgeflacht",
+   "lehrbuch": "fussfehlstellungen-bezeichnungen",
+   "titel": "fuß",
+   "name": "abgeflachtes\\s+(?:fuß|längs)-?gewölbe|abflachung\\s+des\\s+(?:fuß|längs)-?gewölbes",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "weg": [
+    "fußgewölbe ist regulär"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
   }
  ]
 }
