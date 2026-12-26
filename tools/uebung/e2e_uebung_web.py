@@ -129,9 +129,32 @@ def soll_aufbauen(td):
     ablage = pathlib.Path(td) / "ablage"
     dienst = D.Dienst(str(basis), ablage=str(ablage))
     dienst.ks_prog = str(ROOT / "source_code")
+    _ganz_je_fall(dienst, {ids[f["id"]] for f in S.faelle_lesen() if f.get("uebung") and f["id"] in ids})
     srv = D.server(dienst, "127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/?uebung", ids
+
+
+def _ganz_je_fall(dienst, mit_ganz):
+    """Wie die EXE-Kette (soll_faelle.exe_ist): „ganzes Diktat“ nur bei Soll-Fällen mit Feld „uebung“, sonst gilt der
+    Ordi-Weg, für den ihr Soll geschrieben ist."""
+    import befund_kette as BK
+    echt_dienst = dienst.nur_befund
+
+    def je_fall(tag, fid, ereignisse, version=None, *a, **k):
+        fassung = BK.fassung(dienst.ks_quelle(version)[0])
+        fassung.__dict__.pop("nur_befund", None)
+        if fid not in mit_ganz:
+            echt = fassung.nur_befund
+
+            def ohne_ganz(ereignisse, leistungen, ibl=None, senf=None, uebung=None, **kw):
+                return echt(ereignisse, leistungen, ibl, senf=senf, **kw)
+            # der Dienst reicht „uebung“ nur weiter, wenn die Funktion den Namen kennt
+            ohne_ganz.__code__ = ohne_ganz.__code__.replace(co_varnames=tuple(
+                "_aus" if v == "uebung" else v for v in ohne_ganz.__code__.co_varnames))
+            fassung.nur_befund = ohne_ganz
+        return echt_dienst(tag, fid, ereignisse, version, *a, **k)
+    dienst.nur_befund = je_fall
 
 
 def soll_abfangen(ctx):

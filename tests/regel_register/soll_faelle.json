@@ -20792,6 +20792,8 @@
   },
   {
    "id": "GANZ-ERGAENZEN-NACH-FERTIG",
+   "browser": false,
+   "browser_grund": "Browser-Probe kann „Fertig“ nur als letztes Ereignis; geprüft in der EXE-Kette",
    "herkunft": "Georg Riegler 25.12.2026 20:00 („Wichtig ist primär das die Struktur steht und immer funktioniert“) – kaiscribe-ganzes-diktat-n1, nachgestellt: Weiterdiktieren nach „Fertig“; Antwort der KI aufgezeichnet, Soll geprüft",
    "regeln": [
     "ganzes-diktat-struktur"
@@ -21273,6 +21275,8 @@
   },
   {
    "id": "GANZ-HANDKORREKTUR",
+   "browser": false,
+   "browser_grund": "Browser-Probe setzt keinen von Hand geänderten Befund (basis); geprüft in der EXE-Kette",
    "herkunft": "Georg Riegler 25.12.2026 20:00 („Wichtig ist primär das die Struktur steht und immer funktioniert“) – kaiscribe-ganzes-diktat-n1, nachgestellt: Handkorrektur bleibt; Antwort der KI aufgezeichnet, Soll geprüft",
    "regeln": [
     "ganzes-diktat-struktur"
