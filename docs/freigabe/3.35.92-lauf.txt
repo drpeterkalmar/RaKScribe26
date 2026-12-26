@@ -1,0 +1,9 @@
+Freigabe-Lauf 3.35.92 rc=0 (Durchsicht Handy rc=0, PC rc=0)
+[2026-12-26 10:37:25] START pid 62515 Stand 13b49a5 VERSION 3.35.92 Python 3.14.10
+[2026-12-26 10:37:41] Browser frei - Durchsicht Handy (vorschlag) startet
+[2026-12-26 10:39:23] ENDE Durchsicht Handy rc=0
+[2026-12-26 10:39:39] Durchsicht PC (langsam) startet
+[2026-12-26 10:42:07] ENDE Durchsicht PC rc=0
+[2026-12-26 10:42:22] Browser frei - freigabe.py pruefen startet (Stand 13b49a5)
+FREIGABE 3.35.92 FREIGEGEBEN
+[2026-12-26 11:34:09] ENDE pruefen rc=0

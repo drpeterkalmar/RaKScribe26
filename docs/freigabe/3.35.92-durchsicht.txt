@@ -1,0 +1,28 @@
+GERUEST 20991212 prog {"faelle": 513, "mit_geruest": 508, "ibl": 24, "kompakt": 513, "voll": 513, "ausgeblendet": 0, "fehler": 0, "ibl_neu_gerechnet": 0, "ibl_neu_fehler": 0}
+── vorschlag
+OK  Vorschlag-Knöpfe ganz sichtbar
+OK  Knopf „übernehmen“ (1 von 2)
+OK  „Rückgängig“ nach übernehmen
+OK  Knopf „einarbeiten“ einzeln → ✓ eingearbeitet
+OK  „Rückgängig“ nach einarbeiten
+OK  Sprache „Vorschlag n einarbeiten“
+ZEIT alle_einarbeiten s=11.2
+OK  Knopf „alle einarbeiten“
+OK  Sprache „Vorschlag einarbeiten“ (alle)
+OK  danach weiterdiktieren (anderer Grad ersetzt)
+OK  keine Fehler im Browser
+DURCHSICHT handy GRUEN
+[testkosten] durchsicht.py: 5 Aufrufe, 91.104 Token Input (davon 76.170 aus Cache), 5.150 Output = 0.193 $ | Job „kaiscribe-gross-schnell-n1“ gesamt 3.01 $ von 5.00 $
+GERUEST 20991212 prog {"faelle": 513, "mit_geruest": 508, "ibl": 24, "kompakt": 513, "voll": 513, "ausgeblendet": 0, "fehler": 0, "ibl_neu_gerechnet": 0, "ibl_neu_fehler": 0}
+── langsam
+OK  nach 22 s: „wird noch geordnet …“ statt fertig
+ZEIT langsam s=48 ['⟳ Befund wird noch geordnet …', '✓ fertig']
+OK  Ergebnis kommt von selbst nach, mit dem Nachdiktat
+OK  Handänderung während des Ordnens bleibt stehen
+MELDUNG Von Hand geändert – bleibt so. „⟲ Neu ordnen“ ordnet den Befund mit deiner Änderung
+OK  danach ⟲ Neu ordnen: geordnet, Handtext noch da
+ZEIT ausfall s=13.7 ['⟳ wird eingearbeitet (1)', '⟳ Befund wird noch geordnet …', '⟳ Befund wird noch geordnet … (KI antwortet nicht, Versuch 2)', '⟳ Befund wird noch geordnet …', '✓ fertig']
+OK  KI kurz weg: kommt trotzdem geordnet nach
+OK  keine Fehler im Browser
+DURCHSICHT pc GRUEN
+[testkosten] durchsicht.py: 20 Aufrufe, 379.979 Token Input (davon 304.680 aus Cache), 12.626 Output = 0.676 $ | Job „kaiscribe-gross-schnell-n1“ gesamt 3.68 $ von 5.00 $
