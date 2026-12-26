@@ -74,7 +74,40 @@ SATZ = {
     "freiberg": (F, "Köhler-Freiberg Stadium 2 des MTP-Gelenkes 2.", "Köhler-Freiberg II"),
     "bamic": (M, "2b Verletzung des M. biceps femoris nach BAMIC.", "Verletzung des M. biceps femoris"),
 }
-check("B: jeder Eintrag hat hier ein Diktat", set(SATZ) == set(JE), set(SATZ) ^ set(JE))
+AB, MG, UG = "Abdomen leer stehend", "Magenröntgen", "Intravenöse Urographie"
+SATZ.update({
+    "pilon": (S, "Pilonfraktur.", "Pilon"), "talushals": (S, "Talushalsfraktur.", "Talushals"), "tillaux": (S, "Tillaux-Fraktur.", "Tillaux"),
+    "calcaneus-extra": (F, "Extraartikuläre Calcaneusfraktur.", "Extraartikuläre"), "pseudo-jones": (F, "Pseudo-Jones-Fraktur.", "Pseudo-Jones"),
+    "chopart": (F, "Chopart-Verletzung.", "Chopart"), "os-subtibiale": (S, "Os subtibiale.", "subtibiale"),
+    "os-subfibulare": (S, "Os subfibulare.", "subfibulare"), "brodie": (K, "Brodie-Abszess der distalen Femurmetaphyse.", "Brodie"),
+    "seronegativ": (HG, "Seronegative Spondyloarthropathie.", "eronegative"),
+    "seronegativ-grad": (HG, "Seronegative Spondyloarthropathie Grad 2.", "Grad II"),
+    "dickdarmileus": (AB, "Dickdarmileus.", "Dickdarmileus"), "volvulus": (AB, "Sigmavolvulus.", "Sigmavolvulus"),
+    "megakolon": (AB, "Toxisches Megakolon.", "Megakolon"), "pfortadergas": (AB, "Pfortadergas.", "Pfortadergas"),
+    "achilles-midportion": ("Sonographie der Achillessehne rechts", "Midportion-Tendinopathie der Achillessehne.", "ortion"),
+    "ulkus-maligne": (MG, "Malignes Magenulkus an der kleinen Kurvatur.", "ulkus"), "linitis": (MG, "Linitis plastica.", "Linitis"),
+    "magenkarzinom-polypoes": (MG, "Polypöses Magenkarzinom.", "karzinom"), "magenlymphom": (MG, "Magenlymphom.", "ymphom"),
+    "urolithiasis": (UG, "Nephrolithiasis links.", "ithiasis"), "doppelniere": (UG, "Doppelniere links.", "Doppelniere"),
+    "pes-planovalgus": (F, "Pes planovalgus/Knick-Senkfuß.", "planovalgus"),
+    "fussgewoelbe-abgeflacht": (F, "Abgeflachtes Fußgewölbe.", "Fußgewölbe"),
+})
+# Teil 2 (kaiscribe-gelerntes-einbauen-n2): das Diktat je Eintrag steht als Soll-Fall LB2-* im Regel-Register
+# (dort mit ganzem Befund geprüft); hier zusätzlich dieselben Gegenproben wie für Teil 1.
+SATZ2 = {}
+for f in json.loads((ROOT / "tests/regel_register/soll_faelle.json").read_text(encoding="utf-8"))["faelle"]:
+    if f["id"].startswith("LB2-"):
+        for t in re.findall(r"^## (?!Befund|Ergebnis)(.+)$", f["soll"], re.M):
+            for s in re.split(r"(?<=[^\d]\.)\s+", " ".join(e.get("text", "") for e in f["ereignisse"])):
+                r = sb.klassifikation(s, t)
+                if r and r["id"] not in SATZ and r["id"] in JE:
+                    SATZ2.setdefault(r["id"], (t, s, r["befund"]))
+check("B: jeder Eintrag hat ein Diktat", set(SATZ) | set(SATZ2) == set(JE), sorted((set(SATZ) | set(SATZ2)) ^ set(JE)))
+for i, (t, s, b) in SATZ2.items():
+    check(f"B2 {i}: „{s}“", b.endswith(".") and "{" not in b, b)
+    for v in ("Kein Hinweis auf ", "Verdacht auf "):
+        check(f"C2 {i}: „{v}…“ bleibt wörtlich", sb.klassifikation(v + s, t) is None, sb.klassifikation(v + s, t))
+    fremd = "Hand rechts in 2 Ebenen" if re.search("thorax|abdomen|lunge|magen|nieren|schädel|wirbel|becken", t, re.I) else "Thorax in 2 Ebenen"
+    check(f"C2 {i}: falsche Region bleibt wörtlich", sb.klassifikation(s, fremd) is None, sb.klassifikation(s, fremd))
 SONST = re.compile(r"weichteil|erguss|syndesmos|stabil", re.I)
 for i, (t, s, w) in SATZ.items():
     r = sb.klassifikation(s, t)
@@ -86,7 +119,7 @@ for i, (t, s, w) in SATZ.items():
     if JE[i].get("typen") and i != "bamic":
         o = re.sub(r"\s*(?:Typ|Stadium|Grad)?\s*(?<![\wL/])(?:\d|B)(?=\s*(?:\.|nach|des))", "", s, count=1)
         r = sb.klassifikation(o, t)
-        check(f"C {i}: ohne Typ „{o}“ bleibt wörtlich", o != s and r is None, r)
+        check(f"C {i}: ohne Typ „{o}“ bekommt keinen Typ", o != s and (r is None or (i == "seronegativ-grad" and r["id"] == "seronegativ")), r)
 # diktierte Typen: jeder Typ gibt genau seinen eigenen Text
 for i, vor in (("pipkin", "Pipkin {}."), ("garden", "Garden {}."), ("weber", "Weber {}."), ("slac", "SLAC-Wrist Stadium {}."),
                ("berndt-harty", "Berndt und Harty {}."), ("lichtman", "Lichtman {}.")):

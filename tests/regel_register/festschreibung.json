@@ -192,6 +192,67 @@
   "lb-sufe",
   "lb-trochantaer",
   "lb-weber",
+  "lb2-abdomen",
+  "lb2-achillessehne",
+  "lb2-aggravation-hoeren",
+  "lb2-ansonsten-oberarm",
+  "lb2-arthritis",
+  "lb2-begriffe-fest",
+  "lb2-blockade-plexus",
+  "lb2-bws-funktion",
+  "lb2-ccd-winkel",
+  "lb2-crista-keros",
+  "lb2-distales-fragment",
+  "lb2-drucklaesion",
+  "lb2-ergebnis-punkte",
+  "lb2-fersensporn",
+  "lb2-fraktur-normalsatz",
+  "lb2-fraktur-ohne-grad",
+  "lb2-fussfehlstellungen",
+  "lb2-gicht-lipom",
+  "lb2-hals-lymphknoten",
+  "lb2-herzkammer",
+  "lb2-imt",
+  "lb2-jersey-finger",
+  "lb2-kennmuskulatur",
+  "lb2-kiefergelenk",
+  "lb2-knie-tunnel",
+  "lb2-lws-schraeg",
+  "lb2-maessige-osteophyten",
+  "lb2-magen",
+  "lb2-mallet-finger",
+  "lb2-nerv-ergebnis",
+  "lb2-nerv-luxation",
+  "lb2-nof-brodie-ocd",
+  "lb2-ohne-seitendifferenz",
+  "lb2-ossikel",
+  "lb2-parotis",
+  "lb2-pharyngozele",
+  "lb2-plaque-tiefe",
+  "lb2-pleuraerguss-hoehe",
+  "lb2-pneumoperitoneum",
+  "lb2-sakroiliitis",
+  "lb2-sakrum-linien",
+  "lb2-schreibweisen",
+  "lb2-segmente",
+  "lb2-seite-titel",
+  "lb2-southwick",
+  "lb2-spitze-projektion",
+  "lb2-sprunggelenk-fuss-fraktur",
+  "lb2-ssp-riss",
+  "lb2-stauung",
+  "lb2-steuerwoerter",
+  "lb2-syndesmosenruptur",
+  "lb2-syndesmosenverletzung",
+  "lb2-terry-thomas",
+  "lb2-thorax",
+  "lb2-tvt",
+  "lb2-uebriges-mediastinum",
+  "lb2-unkovertebral",
+  "lb2-urographie",
+  "lb2-videoschluckakt",
+  "lb2-weichteil-lipom",
+  "lb2-wie-diktiert",
   "leitsatz-arzt-diktiert-nur-saetze",
   "lektor-schalter-aus",
   "lernen-w47-hws-titel",
@@ -466,8 +527,8 @@
    "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
   },
   "NB-KORRIGIERE": {
-   "fp": "394f24249553ea07",
-   "vermerk": ""
+   "fp": "39114ed3a90c4656",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "NB-STREICHE": {
    "fp": "7d75270ba84c4f6b",
@@ -814,8 +875,8 @@
    "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
   },
   "RH123-DIAGNOSE-BESCHREIBT": {
-   "fp": "c2a383eea4e643f7",
-   "vermerk": ""
+   "fp": "43cc66e2843ae349",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "DIAGNOSE-BESCHREIBT-KNIE-GERING-LINKS": {
    "fp": "7641db2cf0e90516",
@@ -902,8 +963,8 @@
    "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
   },
   "NB-STUFE3-ERGEBNIS-PATHO": {
-   "fp": "9fd6d1a9b1c6cf58",
-   "vermerk": ""
+   "fp": "070aa951243b04a3",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Befund beschreibt die Aerobilie (Lehrbuch Juli)"
   },
   "NB-STUFE3-FINGER-STEUERWORT": {
    "fp": "96e28391f423aa9e",
@@ -918,16 +979,16 @@
    "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NS-1NERV": {
-   "fp": "1f42b0eff9315d5c",
-   "vermerk": ""
+   "fp": "c26e131653425e42",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli)"
   },
   "NS-3NERVEN": {
    "fp": "d56fff95e819aada",
    "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
   },
   "NS-BDS": {
-   "fp": "dadd256c80c15e83",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+   "fp": "a37b70cb06fc891b",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli) | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
   },
   "NS-BLOCKADE-FOTO-1612": {
    "fp": "c92bb87b0e62539e",
@@ -942,8 +1003,8 @@
    "vermerk": ""
   },
   "VS-NB-BEFUND-UNVERAENDERT": {
-   "fp": "246242aa17723d06",
-   "vermerk": ""
+   "fp": "9d1dc661eec539cc",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Befund beschreibt die Aerobilie (Lehrbuch Juli)"
   },
   "NB-N3-ORGAN-STEATOSE": {
    "fp": "f019542214f76dcb",
@@ -1446,16 +1507,16 @@
    "vermerk": ""
   },
   "NB-N11-COX-BETONT": {
-   "fp": "b3bce28f3a8ceb51",
-   "vermerk": ""
+   "fp": "389fba9e7695263b",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "NB-N11-COX-BETONT-KP": {
    "fp": "2477bb27a6ee41a4",
    "vermerk": ""
   },
   "NB-N11-GON-MEDIAL-LATERAL-GANZBEIN": {
-   "fp": "2af76c29d171d3b6",
-   "vermerk": ""
+   "fp": "7f307a9cbe0888c3",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "NB-N11-GON-MEDIAL-LATERAL-KP": {
    "fp": "058c34d85612e1f2",
@@ -1494,8 +1555,8 @@
    "vermerk": ""
   },
   "ERGEBNIS-KOMMAKETTE-EINZEL": {
-   "fp": "3fd7c74a31239caf",
-   "vermerk": ""
+   "fp": "bf6203b4935d14a5",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "ERGEBNIS-EIN-PUNKT-KOMMA": {
    "fp": "a41b3fb32a42c3ae",
@@ -1790,8 +1851,8 @@
    "vermerk": ""
   },
   "NSE-RH22-COX-ISG-BDS": {
-   "fp": "1824a98787700885",
-   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
+   "fp": "885b686e0706eac3",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
   },
   "NSE-RH22-COX-ISG-BDS-KP": {
    "fp": "d0c4685abeedd02a",
@@ -1814,16 +1875,16 @@
    "vermerk": ""
   },
   "NSE-KOMBI-BECKEN-HUEFTE-LI": {
-   "fp": "b0dafd93966c7743",
-   "vermerk": ""
+   "fp": "cf65f54a94e4c226",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "NSE-KOMBI-BECKEN-HUEFTE-LI-KP": {
    "fp": "3e2daebbc9db632c",
    "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1: kp-Kombi – Hüftkopf-Sätze im Becken-Fließtext neben Coxarthrose links raus (Gate normalsatz-endgueltig)"
   },
   "NSE-KOMBI-SCHULTER-KNIE": {
-   "fp": "c9f63036410c843f",
-   "vermerk": ""
+   "fp": "4f7e0d9c93401ef4",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "NSE-KOMBI-SCHULTER-KNIE-KP": {
    "fp": "7c5c99f654930e15",
@@ -1954,8 +2015,8 @@
    "vermerk": ""
   },
   "RH16-SENF-NACHDIKTAT-VERSCHMELZEN": {
-   "fp": "d7188b76505d0734",
-   "vermerk": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Vermehrte Überdachung beider Hüftköpfe.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
+   "fp": "11a5706db891c5fa",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Vermehrte Überdachung beider Hüftköpfe.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
   },
   "RH17-MAMMASONO-PUNKTE-MM": {
    "fp": "ac9a1f6233058866",
@@ -1966,8 +2027,8 @@
    "vermerk": ""
   },
   "RH22-COX-KL-JE-SEITE-SENF": {
-   "fp": "eef42bd18f6adf7d",
-   "vermerk": "Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Steiles Pfannendach links.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
+   "fp": "98288aa3eeb78c01",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Steiles Pfannendach links.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
   },
   "RH23-TEP-LOCKERUNG-PNEU": {
    "fp": "47d5668b35a93e97",
@@ -2062,8 +2123,8 @@
    "vermerk": ""
   },
   "S56-DIAGNOSE-WOERTLICH": {
-   "fp": "f25bbb4140d61e4c",
-   "vermerk": ""
+   "fp": "afcd14d0e9e51e3e",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "S56-FRAKTUR-AC-SATZ": {
    "fp": "b1342cc6ba8d793b",
@@ -2290,44 +2351,44 @@
    "vermerk": ""
   },
   "GANZ-RH3": {
-   "fp": "32ab9252e6221b25",
-   "vermerk": ""
+   "fp": "94c04a40a725499a",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: nur Regel-Zuordnung 3d/3e ergänzt, Soll unverändert"
   },
   "GANZ-RH12-PNEUMOTHORAX": {
-   "fp": "2ea88cf95cff53e9",
-   "vermerk": ""
+   "fp": "8afc290c32b92c73",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: nur Regel-Zuordnung 3d/3e ergänzt, Soll unverändert"
   },
   "GANZ-RH14-VERGLEICH": {
    "fp": "ea59375b408bde3c",
    "vermerk": ""
   },
   "GANZ-RH22-WURST": {
-   "fp": "8a8d8df1e182b530",
-   "vermerk": ""
+   "fp": "678563626238b31f",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "GANZ-RH25-EIN-PUNKT": {
-   "fp": "4fca95767de98735",
-   "vermerk": ""
+   "fp": "75f7929361af8dba",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: nur Regel-Zuordnung 3d/3e ergänzt, Soll unverändert"
   },
   "GANZ-ERGAENZEN-NACH-FERTIG": {
-   "fp": "bfa661e7a3c24dbb",
-   "vermerk": ""
+   "fp": "abcc829b7f5f0484",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "GANZ-LETZTE-GILT": {
-   "fp": "7621886673960aed",
-   "vermerk": ""
+   "fp": "7f61a8e292bc9d6f",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "GANZ-VORSCHLAG-AENDERN": {
    "fp": "3c314c7e5895c061",
    "vermerk": ""
   },
   "GANZ-HANDKORREKTUR": {
-   "fp": "647883cd88d6dea8",
-   "vermerk": ""
+   "fp": "155be086a5110c14",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "WA-STREICHE-SATZREST": {
-   "fp": "ba593b464880e554",
-   "vermerk": ""
+   "fp": "8723e2a46cfef885",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "WA-NORMALSATZ-NICHT-ERGEBNIS": {
    "fp": "8c6cf9877f84f8cd",
@@ -2382,20 +2443,20 @@
    "vermerk": ""
   },
   "KNIE-ERGUSS-EINARBEITEN": {
-   "fp": "feac57d3e6308831",
-   "vermerk": ""
+   "fp": "caa8b9d9a6781145",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "KNIE-ERGUSS-DIKTIERT-WIE-EINARBEITEN": {
-   "fp": "8835cda7b5d989f6",
-   "vermerk": ""
+   "fp": "cc125787c3ca3da2",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "KNIE-ERGUSS-EINARBEITEN-ANDERER-GRAD": {
    "fp": "0be5ed3c391f281d",
    "vermerk": ""
   },
   "KOMBI-LWS-KNIE-EINARBEITEN": {
-   "fp": "af62b186bc439f15",
-   "vermerk": ""
+   "fp": "ee709fb29f949691",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "KNIE-FISSUR-NUR-EINZELN": {
    "fp": "7d9fa25019e5a85f",
@@ -2438,8 +2499,8 @@
    "vermerk": ""
   },
   "WL-RG-159B9198C4": {
-   "fp": "3e3cc98dcbdc1512",
-   "vermerk": ""
+   "fp": "9eefd6c6c01d87a5",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "WL-RG-84E3679A58": {
    "fp": "4b2ec8b23119c01d",
@@ -2522,8 +2583,8 @@
    "vermerk": ""
   },
   "LB-SAKRUM-1": {
-   "fp": "4ea7fd9b5f9df565",
-   "vermerk": ""
+   "fp": "75363aca8f35b49e",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Ergebnis „Bild einer Sakrumfraktur links.“ nach Georgs Lehrbuch-Regel vom Juli"
   },
   "LB-SAKRUM-GEGEN-1": {
    "fp": "ead09703457ed5c7",
@@ -2683,6 +2744,758 @@
   },
   "LB-GANZ-WEBER-KP-FALL": {
    "fp": "a2134bbba0c354c1",
+   "vermerk": ""
+  },
+  "LB2-LWS-SCHRAEG-1": {
+   "fp": "b755742a6e48a07b",
+   "vermerk": ""
+  },
+  "LB2-LWS-SCHRAEG-2": {
+   "fp": "9d3fa0243103782f",
+   "vermerk": ""
+  },
+  "LB2-LWS-SCHRAEG-3": {
+   "fp": "21da31a48be6e35d",
+   "vermerk": ""
+  },
+  "LB2-LWS-SCHRAEG-GEGEN-1": {
+   "fp": "838160c2138ac24f",
+   "vermerk": ""
+  },
+  "LB2-BWS-FUNKTION-1": {
+   "fp": "cd1cba806fe83b40",
+   "vermerk": ""
+  },
+  "LB2-BWS-FUNKTION-2": {
+   "fp": "fa4f4aa76bf2dd6a",
+   "vermerk": ""
+  },
+  "LB2-BWS-FUNKTION-3": {
+   "fp": "a3cb33f98948c82c",
+   "vermerk": ""
+  },
+  "LB2-BWS-FUNKTION-GEGEN-1": {
+   "fp": "1ff0e2ecd10cfbc1",
+   "vermerk": ""
+  },
+  "LB2-KNIE-TUNNEL-1": {
+   "fp": "700020adf2a18ba4",
+   "vermerk": ""
+  },
+  "LB2-KNIE-TUNNEL-2": {
+   "fp": "d746b1e1a7ebb746",
+   "vermerk": ""
+  },
+  "LB2-KNIE-TUNNEL-3": {
+   "fp": "ca862f43fffcb703",
+   "vermerk": ""
+  },
+  "LB2-KNIE-TUNNEL-GEGEN-1": {
+   "fp": "87adc3324ed01f05",
+   "vermerk": ""
+  },
+  "LB2-SSP-RISS-1": {
+   "fp": "dd7461f94ec4e479",
+   "vermerk": ""
+  },
+  "LB2-SSP-RISS-2": {
+   "fp": "aaa93326d4e812dd",
+   "vermerk": ""
+  },
+  "LB2-SSP-RISS-3": {
+   "fp": "249c86bb52b75a54",
+   "vermerk": ""
+  },
+  "LB2-SSP-RISS-GEGEN-1": {
+   "fp": "653f59755279bd7b",
+   "vermerk": ""
+  },
+  "LB2-SSP-RISS-GEGEN-2": {
+   "fp": "6302b5a4cf524bf4",
+   "vermerk": ""
+  },
+  "LB2-HALS-LYMPHKNOTEN-1": {
+   "fp": "4a2197ca5648ba95",
+   "vermerk": ""
+  },
+  "LB2-HALS-LYMPHKNOTEN-GEGEN-1": {
+   "fp": "0b076bea7ef5d61d",
+   "vermerk": ""
+  },
+  "LB2-DRUCKLAESION-1": {
+   "fp": "f1d78e2cf128c4ed",
+   "vermerk": ""
+  },
+  "LB2-DRUCKLAESION-GEGEN-1": {
+   "fp": "863fa678ad007dc4",
+   "vermerk": ""
+  },
+  "LB2-ANSONSTEN-OBERARM-1": {
+   "fp": "bc7ae1a2f71ada3f",
+   "vermerk": ""
+  },
+  "LB2-ANSONSTEN-OBERARM-GEGEN-1": {
+   "fp": "ed6dca16fbbbd20a",
+   "vermerk": ""
+  },
+  "LB2-KENNMUSKULATUR-1": {
+   "fp": "fecd1d7c4fed645c",
+   "vermerk": ""
+  },
+  "LB2-KENNMUSKULATUR-2": {
+   "fp": "3109f77b2e3ce77e",
+   "vermerk": ""
+  },
+  "LB2-KENNMUSKULATUR-GEGEN-1": {
+   "fp": "45a7e45eacacaf08",
+   "vermerk": ""
+  },
+  "LB2-SAKROILIITIS-1": {
+   "fp": "222747b7f7669b1c",
+   "vermerk": ""
+  },
+  "LB2-SAKROILIITIS-GEGEN-1": {
+   "fp": "6240017977620aff",
+   "vermerk": ""
+  },
+  "LB2-SAKRUM-LINIEN-1": {
+   "fp": "e32450553cd6cba1",
+   "vermerk": ""
+  },
+  "LB2-SAKRUM-LINIEN-GEGEN-1": {
+   "fp": "aa65b7b96724e16a",
+   "vermerk": ""
+  },
+  "LB2-MALLET-FINGER-1": {
+   "fp": "1ab4338a06b26876",
+   "vermerk": ""
+  },
+  "LB2-MALLET-FINGER-GEGEN-1": {
+   "fp": "d7a101884184b9ca",
+   "vermerk": ""
+  },
+  "LB2-JERSEY-FINGER-1": {
+   "fp": "aa2fca90e883e6e8",
+   "vermerk": ""
+  },
+  "LB2-JERSEY-FINGER-GEGEN-1": {
+   "fp": "a493f083fb432ff6",
+   "vermerk": ""
+  },
+  "LB2-SOUTHWICK-1": {
+   "fp": "28097244fff9b253",
+   "vermerk": ""
+  },
+  "LB2-SOUTHWICK-GEGEN-1": {
+   "fp": "0504774d729b26d4",
+   "vermerk": ""
+  },
+  "LB2-FERSENSPORN-1": {
+   "fp": "6e98da2fa637fded",
+   "vermerk": ""
+  },
+  "LB2-FERSENSPORN-GEGEN-1": {
+   "fp": "6c98bca5567637e4",
+   "vermerk": ""
+  },
+  "LB2-PHARYNGOZELE-1": {
+   "fp": "189bd4ade8ae8f25",
+   "vermerk": ""
+  },
+  "LB2-PHARYNGOZELE-GEGEN-1": {
+   "fp": "381381bde483de31",
+   "vermerk": ""
+  },
+  "LB2-MAESSIGE-OSTEOPHYTEN-1": {
+   "fp": "059d7cbc7bc1d12d",
+   "vermerk": ""
+  },
+  "LB2-MAESSIGE-OSTEOPHYTEN-2": {
+   "fp": "10a9f2d1a88ccdb3",
+   "vermerk": ""
+  },
+  "LB2-MAESSIGE-OSTEOPHYTEN-3": {
+   "fp": "71d81d239f9977f0",
+   "vermerk": ""
+  },
+  "LB2-MAESSIGE-OSTEOPHYTEN-GEGEN-1": {
+   "fp": "850b8bda65654815",
+   "vermerk": ""
+  },
+  "LB2-OHNE-SEITENDIFFERENZ-1": {
+   "fp": "9de91fa006dbe254",
+   "vermerk": ""
+  },
+  "LB2-OHNE-SEITENDIFFERENZ-GEGEN-1": {
+   "fp": "82ba5bca331b71bd",
+   "vermerk": ""
+  },
+  "LB2-CRISTA-KEROS-1": {
+   "fp": "d17665e8d9d089fa",
+   "vermerk": ""
+  },
+  "LB2-CRISTA-KEROS-2": {
+   "fp": "1a9e1b2a7cdfd963",
+   "vermerk": ""
+  },
+  "LB2-CRISTA-KEROS-3": {
+   "fp": "373563339d64d2ab",
+   "vermerk": ""
+  },
+  "LB2-CRISTA-KEROS-GEGEN-1": {
+   "fp": "31313040217c8c11",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-1": {
+   "fp": "9b9efa1b63a6551d",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-2": {
+   "fp": "9af1d5a5fff5b771",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-3": {
+   "fp": "845a4d00e1a2c8f7",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-4": {
+   "fp": "614f853a9a79bae2",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-5": {
+   "fp": "0f962cc7658717cf",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-6": {
+   "fp": "42666d51a39f1f9d",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-GEGEN-1": {
+   "fp": "508d651f3aa36369",
+   "vermerk": ""
+  },
+  "LB2-SPRUNGGELENK-FUSS-FRAKTUR-GEGEN-2": {
+   "fp": "b899313085494251",
+   "vermerk": ""
+  },
+  "LB2-OSSIKEL-1": {
+   "fp": "58510bffff87489b",
+   "vermerk": ""
+  },
+  "LB2-OSSIKEL-GEGEN-1": {
+   "fp": "f154cb5a55b910e9",
+   "vermerk": ""
+  },
+  "LB2-SYNDESMOSENRUPTUR-1": {
+   "fp": "90e434b07e6af373",
+   "vermerk": ""
+  },
+  "LB2-SYNDESMOSENRUPTUR-GEGEN-1": {
+   "fp": "915d4ff36c80337f",
+   "vermerk": ""
+  },
+  "LB2-GICHT-LIPOM-1": {
+   "fp": "566f23215a868c2f",
+   "vermerk": ""
+  },
+  "LB2-GICHT-LIPOM-2": {
+   "fp": "182bcf339a3f4c76",
+   "vermerk": ""
+  },
+  "LB2-GICHT-LIPOM-GEGEN-1": {
+   "fp": "b207f3a20d28bd9d",
+   "vermerk": ""
+  },
+  "LB2-NOF-BRODIE-OCD-1": {
+   "fp": "52ca654cc21ab1a2",
+   "vermerk": ""
+  },
+  "LB2-NOF-BRODIE-OCD-2": {
+   "fp": "a70b713248a4e935",
+   "vermerk": ""
+  },
+  "LB2-NOF-BRODIE-OCD-3": {
+   "fp": "8288a94251328e1e",
+   "vermerk": ""
+  },
+  "LB2-NOF-BRODIE-OCD-GEGEN-1": {
+   "fp": "96a00c61b0d7b8b5",
+   "vermerk": ""
+  },
+  "LB2-ARTHRITIS-1": {
+   "fp": "3661f0ce5f86f042",
+   "vermerk": ""
+  },
+  "LB2-ARTHRITIS-2": {
+   "fp": "87a10b6f33c65735",
+   "vermerk": ""
+  },
+  "LB2-ARTHRITIS-GEGEN-1": {
+   "fp": "9a5460bc05385500",
+   "vermerk": ""
+  },
+  "LB2-TERRY-THOMAS-1": {
+   "fp": "0be0bb2b2ac84b2c",
+   "vermerk": ""
+  },
+  "LB2-TERRY-THOMAS-GEGEN-1": {
+   "fp": "5a3a5b1ba8a60bff",
+   "vermerk": ""
+  },
+  "LB2-THORAX-1": {
+   "fp": "54ec09a6858f0b08",
+   "vermerk": ""
+  },
+  "LB2-THORAX-2": {
+   "fp": "ec1afcdea8aaed30",
+   "vermerk": ""
+  },
+  "LB2-THORAX-3": {
+   "fp": "5b2faf4ee0ebbf60",
+   "vermerk": ""
+  },
+  "LB2-THORAX-GEGEN-1": {
+   "fp": "5425f46483b4c908",
+   "vermerk": ""
+  },
+  "LB2-THORAX-GEGEN-2": {
+   "fp": "08245f833ad61d5a",
+   "vermerk": ""
+  },
+  "LB2-ABDOMEN-1": {
+   "fp": "94fa086378e1e98f",
+   "vermerk": ""
+  },
+  "LB2-ABDOMEN-2": {
+   "fp": "7d9a0f0a43ae842c",
+   "vermerk": ""
+  },
+  "LB2-ABDOMEN-GEGEN-1": {
+   "fp": "909f4e729633e439",
+   "vermerk": ""
+  },
+  "LB2-ABDOMEN-GEGEN-2": {
+   "fp": "28229d6e76566004",
+   "vermerk": ""
+  },
+  "LB2-MAGEN-1": {
+   "fp": "7cada2e996f2a800",
+   "vermerk": ""
+  },
+  "LB2-MAGEN-GEGEN-1": {
+   "fp": "8876061eb2dabc70",
+   "vermerk": ""
+  },
+  "LB2-UROGRAPHIE-1": {
+   "fp": "097a4ef9c0a42cc9",
+   "vermerk": ""
+  },
+  "LB2-UROGRAPHIE-2": {
+   "fp": "bce2eed7409d64f8",
+   "vermerk": ""
+  },
+  "LB2-UROGRAPHIE-GEGEN-1": {
+   "fp": "af655e044a021e73",
+   "vermerk": ""
+  },
+  "LB2-WEICHTEIL-LIPOM-1": {
+   "fp": "3285f14e2fb635dc",
+   "vermerk": ""
+  },
+  "LB2-WEICHTEIL-LIPOM-GEGEN-1": {
+   "fp": "d689e7eaba6ea60e",
+   "vermerk": ""
+  },
+  "LB2-SCHREIBWEISEN-1": {
+   "fp": "da8d50e49510db91",
+   "vermerk": ""
+  },
+  "LB2-SCHREIBWEISEN-2": {
+   "fp": "94ba437dc3c2732e",
+   "vermerk": ""
+  },
+  "LB2-SCHREIBWEISEN-3": {
+   "fp": "0d93e5ee379a5604",
+   "vermerk": ""
+  },
+  "LB2-SCHREIBWEISEN-4": {
+   "fp": "a7346b37128199de",
+   "vermerk": ""
+  },
+  "LB2-SCHREIBWEISEN-5": {
+   "fp": "ede8d359e5ee25b2",
+   "vermerk": ""
+  },
+  "LB2-SCHREIBWEISEN-6": {
+   "fp": "c8bcd67d56e67907",
+   "vermerk": ""
+  },
+  "LB2-SCHREIBWEISEN-GEGEN-1": {
+   "fp": "3ce82a8d80385799",
+   "vermerk": ""
+  },
+  "LB2-SEGMENTE-1": {
+   "fp": "067560279f461ed8",
+   "vermerk": ""
+  },
+  "LB2-SEGMENTE-2": {
+   "fp": "11fc303b3369aad0",
+   "vermerk": ""
+  },
+  "LB2-SEGMENTE-GEGEN-1": {
+   "fp": "19eb6e43cb46e60d",
+   "vermerk": ""
+  },
+  "LB2-DISTALES-FRAGMENT-1": {
+   "fp": "cd055468c71aa500",
+   "vermerk": ""
+  },
+  "LB2-DISTALES-FRAGMENT-GEGEN-1": {
+   "fp": "0f7700416ec3c829",
+   "vermerk": ""
+  },
+  "LB2-FUSSFEHLSTELLUNGEN-1": {
+   "fp": "3cc6429acea3cf01",
+   "vermerk": ""
+  },
+  "LB2-FUSSFEHLSTELLUNGEN-2": {
+   "fp": "39a92d1f38fa95e0",
+   "vermerk": ""
+  },
+  "LB2-FUSSFEHLSTELLUNGEN-3": {
+   "fp": "56a768de98a94832",
+   "vermerk": ""
+  },
+  "LB2-FUSSFEHLSTELLUNGEN-GEGEN-1": {
+   "fp": "60ce773333c86a3a",
+   "vermerk": ""
+  },
+  "LB2-FUSSFEHLSTELLUNGEN-GEGEN-2": {
+   "fp": "501c004d1d96b8e0",
+   "vermerk": ""
+  },
+  "LB2-STAUUNG-1": {
+   "fp": "6e9f3cc3980bcfe0",
+   "vermerk": ""
+  },
+  "LB2-STAUUNG-GEGEN-1": {
+   "fp": "1bffd2b7fec9df49",
+   "vermerk": ""
+  },
+  "LB2-PLEURAERGUSS-HOEHE-1": {
+   "fp": "743eda3ce0f823fe",
+   "vermerk": ""
+  },
+  "LB2-PLEURAERGUSS-HOEHE-GEGEN-1": {
+   "fp": "93a349d6f89ca82e",
+   "vermerk": ""
+  },
+  "LB2-SPITZE-PROJEKTION-1": {
+   "fp": "69fff665453faa80",
+   "vermerk": ""
+  },
+  "LB2-SPITZE-PROJEKTION-2": {
+   "fp": "81b24592a2ab6015",
+   "vermerk": ""
+  },
+  "LB2-SPITZE-PROJEKTION-GEGEN-1": {
+   "fp": "777afb2b504e3ef0",
+   "vermerk": ""
+  },
+  "LB2-UEBRIGES-MEDIASTINUM-1": {
+   "fp": "45cc680f9d256029",
+   "vermerk": ""
+  },
+  "LB2-UEBRIGES-MEDIASTINUM-GEGEN-1": {
+   "fp": "e365c1a956cf08ff",
+   "vermerk": ""
+  },
+  "LB2-VIDEOSCHLUCKAKT-1": {
+   "fp": "6eeabf6c72133042",
+   "vermerk": ""
+  },
+  "LB2-VIDEOSCHLUCKAKT-2": {
+   "fp": "f5ef0664f03cf5ff",
+   "vermerk": ""
+  },
+  "LB2-VIDEOSCHLUCKAKT-GEGEN-1": {
+   "fp": "589b7f8fb083adbb",
+   "vermerk": ""
+  },
+  "LB2-TVT-1": {
+   "fp": "76d6dddf2c53a476",
+   "vermerk": ""
+  },
+  "LB2-TVT-GEGEN-1": {
+   "fp": "bb5ec93593678c0f",
+   "vermerk": ""
+  },
+  "LB2-PLAQUE-TIEFE-1": {
+   "fp": "f3d5f48009fa64e4",
+   "vermerk": ""
+  },
+  "LB2-PLAQUE-TIEFE-GEGEN-1": {
+   "fp": "1e71a3a84c344539",
+   "vermerk": ""
+  },
+  "LB2-PLAQUE-TIEFE-GEGEN-2": {
+   "fp": "a63ddfd4b439c621",
+   "vermerk": ""
+  },
+  "LB2-IMT-1": {
+   "fp": "77dc939609557fe1",
+   "vermerk": ""
+  },
+  "LB2-IMT-GEGEN-1": {
+   "fp": "b1302997cd1ae50d",
+   "vermerk": ""
+  },
+  "LB2-ACHILLESSEHNE-1": {
+   "fp": "342009cb800d098b",
+   "vermerk": ""
+  },
+  "LB2-ACHILLESSEHNE-2": {
+   "fp": "bb433019a32abc69",
+   "vermerk": ""
+  },
+  "LB2-ACHILLESSEHNE-GEGEN-1": {
+   "fp": "5396c79f743ef876",
+   "vermerk": ""
+  },
+  "LB2-ACHILLESSEHNE-GEGEN-2": {
+   "fp": "00906aa87b553734",
+   "vermerk": ""
+  },
+  "LB2-ERGEBNIS-PUNKTE-1": {
+   "fp": "3cfae709ce88d0d8",
+   "vermerk": ""
+  },
+  "LB2-ERGEBNIS-PUNKTE-2": {
+   "fp": "a6eac13af197b06e",
+   "vermerk": ""
+  },
+  "LB2-ERGEBNIS-PUNKTE-GEGEN-1": {
+   "fp": "850561a52c7504a6",
+   "vermerk": ""
+  },
+  "LB2-FRAKTUR-OHNE-GRAD-1": {
+   "fp": "7951d423b10e365f",
+   "vermerk": ""
+  },
+  "LB2-FRAKTUR-OHNE-GRAD-GEGEN-1": {
+   "fp": "1430dc0c8e64f74f",
+   "vermerk": ""
+  },
+  "LB2-STEUERWOERTER-1": {
+   "fp": "c51f575739375ff9",
+   "vermerk": ""
+  },
+  "LB2-STEUERWOERTER-2": {
+   "fp": "6688ac5b92538b01",
+   "vermerk": ""
+  },
+  "LB2-STEUERWOERTER-3": {
+   "fp": "f40dd07c8b1226fe",
+   "vermerk": ""
+  },
+  "LB2-STEUERWOERTER-GEGEN-1": {
+   "fp": "fe557ccd54db6693",
+   "vermerk": ""
+  },
+  "LB2-BLOCKADE-PLEXUS-1": {
+   "fp": "8e61145fba618a43",
+   "vermerk": ""
+  },
+  "LB2-BLOCKADE-PLEXUS-2": {
+   "fp": "1d86ae70880e4d7a",
+   "vermerk": ""
+  },
+  "LB2-BLOCKADE-PLEXUS-GEGEN-1": {
+   "fp": "64ca486c182f7109",
+   "vermerk": ""
+  },
+  "LB2-KIEFERGELENK-1": {
+   "fp": "87c270dc99fcba2c",
+   "vermerk": ""
+  },
+  "LB2-KIEFERGELENK-GEGEN-1": {
+   "fp": "9299f726b3b21a0f",
+   "vermerk": ""
+  },
+  "LB2-UNKOVERTEBRAL-1": {
+   "fp": "c4888b6618b17657",
+   "vermerk": ""
+  },
+  "LB2-UNKOVERTEBRAL-GEGEN-1": {
+   "fp": "43fb426f227b677a",
+   "vermerk": ""
+  },
+  "LB2-CCD-WINKEL-1": {
+   "fp": "a0f1713a94c1ce9a",
+   "vermerk": ""
+  },
+  "LB2-CCD-WINKEL-2": {
+   "fp": "da3f3752259b6d6f",
+   "vermerk": ""
+  },
+  "LB2-CCD-WINKEL-GEGEN-1": {
+   "fp": "f97dcc6e449799da",
+   "vermerk": ""
+  },
+  "LB2-SYNDESMOSENVERLETZUNG-1": {
+   "fp": "573e16df65a0fd8e",
+   "vermerk": ""
+  },
+  "LB2-SYNDESMOSENVERLETZUNG-GEGEN-1": {
+   "fp": "1ee6c106ae08cf26",
+   "vermerk": ""
+  },
+  "LB2-PNEUMOPERITONEUM-1": {
+   "fp": "538c54a5fbbef976",
+   "vermerk": ""
+  },
+  "LB2-PNEUMOPERITONEUM-GEGEN-1": {
+   "fp": "b376e2a8c6a639c4",
+   "vermerk": ""
+  },
+  "LB2-BEGRIFFE-FEST-1": {
+   "fp": "a0cb93fa218cc1d0",
+   "vermerk": ""
+  },
+  "LB2-BEGRIFFE-FEST-2": {
+   "fp": "908cf77dcf33f482",
+   "vermerk": ""
+  },
+  "LB2-BEGRIFFE-FEST-3": {
+   "fp": "e205a3d07e17eac3",
+   "vermerk": ""
+  },
+  "LB2-BEGRIFFE-FEST-GEGEN-1": {
+   "fp": "67e1ab89d861226f",
+   "vermerk": ""
+  },
+  "LB2-NERV-ERGEBNIS-1": {
+   "fp": "47cc0e3c69ccfc9a",
+   "vermerk": ""
+  },
+  "LB2-NERV-ERGEBNIS-2": {
+   "fp": "ead34ffafb785a36",
+   "vermerk": ""
+  },
+  "LB2-NERV-ERGEBNIS-3": {
+   "fp": "114f4162f984fd10",
+   "vermerk": ""
+  },
+  "LB2-NERV-ERGEBNIS-4": {
+   "fp": "32660bd273579ff6",
+   "vermerk": ""
+  },
+  "LB2-NERV-ERGEBNIS-GEGEN-1": {
+   "fp": "9632de86c332f87a",
+   "vermerk": ""
+  },
+  "LB2-NERV-ERGEBNIS-GEGEN-2": {
+   "fp": "b0216d0f7f0bd700",
+   "vermerk": ""
+  },
+  "LB2-NERV-ERGEBNIS-GEGEN-3": {
+   "fp": "7403cbca66517b25",
+   "vermerk": ""
+  },
+  "LB2-AGGRAVATION-HOEREN-1": {
+   "fp": "78a44dedb06f49da",
+   "vermerk": ""
+  },
+  "LB2-AGGRAVATION-HOEREN-GEGEN-1": {
+   "fp": "b0dcc7c17d1d1110",
+   "vermerk": ""
+  },
+  "LB2-NERV-LUXATION-1": {
+   "fp": "dd7d52b86724e590",
+   "vermerk": ""
+  },
+  "LB2-NERV-LUXATION-GEGEN-1": {
+   "fp": "25073969aca88a0d",
+   "vermerk": ""
+  },
+  "LB2-HERZKAMMER-1": {
+   "fp": "c52f01b98e8d8be4",
+   "vermerk": ""
+  },
+  "LB2-HERZKAMMER-2": {
+   "fp": "aeeb260f977fdc61",
+   "vermerk": ""
+  },
+  "LB2-HERZKAMMER-GEGEN-1": {
+   "fp": "ee94cc0f9b0f127f",
+   "vermerk": ""
+  },
+  "LB2-PAROTIS-1": {
+   "fp": "6611e45e6501d1e8",
+   "vermerk": ""
+  },
+  "LB2-PAROTIS-2": {
+   "fp": "283035a4c59285a7",
+   "vermerk": ""
+  },
+  "LB2-PAROTIS-GEGEN-1": {
+   "fp": "a6ec40ca6c45899d",
+   "vermerk": ""
+  },
+  "LB2-WIE-DIKTIERT-1": {
+   "fp": "3f3a62c3f5b60f8d",
+   "vermerk": ""
+  },
+  "LB2-WIE-DIKTIERT-2": {
+   "fp": "bfc893bb3e3bac64",
+   "vermerk": ""
+  },
+  "LB2-WIE-DIKTIERT-3": {
+   "fp": "a4f6994ccc9e5e64",
+   "vermerk": ""
+  },
+  "LB2-WIE-DIKTIERT-4": {
+   "fp": "08d7fe8468bbfda7",
+   "vermerk": ""
+  },
+  "LB2-WIE-DIKTIERT-5": {
+   "fp": "441e646f779e2dc4",
+   "vermerk": ""
+  },
+  "LB2-WIE-DIKTIERT-GEGEN-1": {
+   "fp": "da7783d43fbe5a0c",
+   "vermerk": ""
+  },
+  "LB2-SEITE-TITEL-1": {
+   "fp": "1dc5ac735e78d6de",
+   "vermerk": ""
+  },
+  "LB2-SEITE-TITEL-GEGEN-1": {
+   "fp": "faf1383a77cc7b06",
+   "vermerk": ""
+  },
+  "LB2-FRAKTUR-NORMALSATZ-1": {
+   "fp": "d9535b5e61750676",
+   "vermerk": ""
+  },
+  "LB2-FRAKTUR-NORMALSATZ-2": {
+   "fp": "8622f84c49ab6773",
+   "vermerk": ""
+  },
+  "LB2-FRAKTUR-NORMALSATZ-GEGEN-1": {
+   "fp": "e929c7650541e73e",
+   "vermerk": ""
+  },
+  "LB2-KP-1": {
+   "fp": "4fa4236d4afd2dff",
+   "vermerk": ""
+  },
+  "LB2-KP-2": {
+   "fp": "b974e85dc6d818d3",
+   "vermerk": ""
+  },
+  "LB2-KP-3": {
+   "fp": "5e3cf97fa83931c6",
    "vermerk": ""
   }
  },
