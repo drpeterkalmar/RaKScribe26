@@ -179,6 +179,10 @@ r = hoer(ST, "Stearosis Patis", antwort='{"gemeint":"diese","satz":"Geringgradig
 check("B8 KI erfindet Grad → verworfen, „Grad nochmal“", "gering" not in r["diktat"].lower() and "Grad" in r["nochmal"], r)
 r = hoer(COX, "mäßiggradige Coxblubbose links", antwort='{"gemeint":"diese","satz":"mäßiggradige Coxarthrose rechts"}')
 check("B9 KI ändert Seite → verworfen", "rechts" not in r["diktat"], r)
+r = hoer(ST, "Zustand nach Kolezüstektomi", antwort='{"gemeint":"andere","satz":"Zustand nach Cholezystektomie"}')
+check("B gleich gesprochen, nur falsch geschrieben: richtige Schreibweise, andere Diagnose bleibt gemeldet", r["diktat"] == "Zustand nach Cholezystektomie" and r["andere"], r)
+r = hoer(ST, "Zustand nach Kolezüstektomi", antwort='{"gemeint":"andere","satz":"Mäßiggradige Steatosis hepatis"}')
+check("B andere Diagnose: nicht umgebogen", r["diktat"] == "Zustand nach Kolezüstektomi", r)
 r = hoer(ST, "Blubber Patis", antwort="kaputt")
 check("B10 kaputte KI-Antwort: Gehörtes bleibt", r["diktat"] == "Blubber Patis", r)
 krumm = [(z["key"], r["diktat"]) for z in Z if not z.get("wort") for r in [WH.verstehen(z, z["sag"], Z)] if r["diktat"] != z["sag"] or r["andere"] or r["nochmal"] or "prompt" in r]

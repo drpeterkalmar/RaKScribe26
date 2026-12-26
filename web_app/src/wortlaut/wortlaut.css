@@ -39,7 +39,7 @@ body { margin: 0; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-ser
   border: 1px solid #b9c0d0; border-radius: 10px; }
 .wl-text { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 6px 8px 12px;
   text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
-.wl-text span { min-width: 0; overflow-wrap: anywhere; }
+.wl-text span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .wl-text small { flex: 0 0 auto; max-width: 40%; color: #556; font-size: 13px; text-align: right; }
 .wl-knopf { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 4px 8px; font: inherit; color: #1b1f27; background: #f7f7fa; border: 1px solid #ccd;
   border-radius: 10px; cursor: pointer; touch-action: manipulation; }
@@ -81,5 +81,7 @@ body { margin: 0; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-ser
 @media (max-width: 760px) {
   .wl-z { grid-template-columns: 34px minmax(0, 1fr); }
   .wl-erg { grid-column: 2; }
+  .wl-text, .wl-verstanden { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .wl-text small, .wl-verstanden small { max-width: none; text-align: left; }
   .wl-fp { margin-left: 0; width: 100%; }
 }

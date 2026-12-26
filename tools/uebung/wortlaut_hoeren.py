@@ -257,6 +257,11 @@ def _antwort(text):
     return d if isinstance(d, dict) else {}
 
 
+def gleich_klang(a, b):
+    """Dasselbe gesprochen, nur anders geschrieben („Kolezüstektomi“ = „Cholezystektomie“)."""
+    return klang(a) == klang(b)
+
+
 def verstehen(z, diktat, zeilen=(), ks=None, satz="", antwort=None):
     """Gehörtes gegen die Zeile lesen → {"diktat", "paare", "nochmal": ["Grad" …], "andere", "unklar": [Wörter], "prompt"?}."""
     lex = lexikon(ks)
@@ -286,6 +291,8 @@ def verstehen(z, diktat, zeilen=(), ks=None, satz="", antwort=None):
                     neu = s
             elif d.get("gemeint") == "andere":
                 aus["andere"] = "?"
+            if s and neu != s and not geaendert(neu, s) and gleich_klang(neu, s):       # klingt gleich = nur die Schreibweise, kein Umbiegen
+                neu = s
         aus["unklar"] = unbekannt(neu, lex)
     aus["diktat"] = neu
     aus["paare"] = paare(t, neu)
