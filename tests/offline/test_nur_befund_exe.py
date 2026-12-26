@@ -70,6 +70,7 @@ with F._eingesetzt():
     import nb_sitzung as NBS  # noqa: E402
     import nur_befund as NB  # noqa: E402
     import befund_regeln as br  # noqa: E402
+    import befund_texte as BT  # noqa: E402
     import seitenregel as SR  # noqa: E402
 
     # ── P Paritäts-Gate über alle NB-Soll-Fälle ──
@@ -108,9 +109,10 @@ with F._eingesetzt():
             exe = (s.stand if evs else s.start()).als_dict()
             ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf, antworten={})   # wie der Browser
             soll_ok = S.norm(br.ergebnis_nummerieren(exe["text"])) == S.norm(f.get("soll"))
-            if f.get("soll_mit_ki") or f.get("uebung"):   # GANZ-*: Soll gilt mit ganzem Diktat (nur Übung) –
+            if f.get("soll_mit_ki") or f.get("uebung") or f.get("texte"):   # TX-*: Soll gilt mit den bestätigten Texten (nur Übung); GANZ-*: Soll gilt mit ganzem Diktat (nur Übung) –
                 # RH43: Soll enthält die Diagnose→Beschreibung (Attrappe) – Soll über
                 soll_ok = S.vergleichen(f, S.exe_ist(F, f))[0]   # die EXE-Kette mit Antworten, Parität ohne KI wie oben
+                BT.QUELLE.set(None)              # nächster Fall: EXE wieder ohne Übungs-Texte
             if gleich(exe, ueb) and soll_ok:
                 ok_n += 1
             else:
