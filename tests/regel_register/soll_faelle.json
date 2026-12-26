@@ -33750,6 +33750,8 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose beidseits. Das Os sacrum ist unauffällig. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Unauffällige Weichteile.\n\n## Ergebnis\n1. Mäßige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose beidseits.\n3. Geringe Symphysenarthrose.",
+   "soll_mit_ki": true,
+   "soll_geaendert": "Georg Riegler 26.12.2026 (20:06): Soll-Text unverändert, nur Prüf-Kennzeichen ergänzt – die Symphysen-Beschreibung stammt aus dem Beschreibungs-Schritt",
    "soll_ziel": null,
    "soll_fertig": false
   },

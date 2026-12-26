@@ -82,6 +82,10 @@ SF = Soll-Fall, T = Offline-Test. Neue Fälle: `LB3-TITEL-BELEGT-*`, `LB3-NORMAL
 Bau von 3.35.98 grün. Freigabe-Prüfung läuft seit 26.12.2026 23:34 am Mac und spielt bei Grün nach 15 Minuten Ruhe selbst ein. Kontrolle und Lehrbuch-Status: Folgejob `kaiscribe-gelerntes-einbauen-n3-abschluss`.
 Ordi: kein eigener Tausch; die Tausch-Jobs nehmen die neueste freigegebene Version (Stichtag 03.01.2027 20:00).
 
+Für den Folgejob:
+- GitHub „Tests“ zu d83e35b (3.35.98) ist **rot**: Schritt `test_nur_befund_exe.py`, ein einziger Fall (`LB3-NORMALSAETZE-BELEGT-1`, 733/734). EXE und Übung rechneten gleich; beim Prüffall fehlte `soll_mit_ki` (sein Soll enthält die Beschreibung aus dem KI-Schritt der Attrappe). Nachgetragen, Code unverändert, danach lokal am Stand 3.35.99 ganz grün. Es zählt daher der Tests-Lauf zum Commit mit diesem Nachtrag, auch wegen der Schritte, die nach dem roten Schritt nicht mehr liefen.
+- Auf main steht inzwischen 3.35.99 (e224f7b, anderer Job, enthält 3.35.98 ganz; EXE-Bau lief um 23:45 noch). Zeigt „Morgen“ in der Übung 3.35.99, ist dieser Auftrag damit erfüllt; 3.35.98 dann nicht noch einmal freigeben.
+
 ## Abschluss
 Diktierte Diagnosen wie „Magengeschwür“ oder „Rippenprellung“ gehen nicht mehr verloren.
 Deine fünf Entscheidungen vom 26.12. abends sind eingebaut, zum Beispiel: Mäßige Spondylose L4/L5 ergibt im Befund „Deutliche Spondylophyten an den Wirbelkörperkanten L4/L5.“, die Diagnose steht nur im Ergebnis.
