@@ -4,7 +4,7 @@
 Zwischendienst auf 127.0.0.1 (Testschlüssel, Kostenbuch tools/testkosten.py) – so lassen sich auch langsame/kaputte Antworten
 nachstellen. Keine Berührung der echten Übung.   durchsicht.py [--nur zeit,karpfen,…] [--bilder ORDNER] [--handy]
 Mit --echt: dieselben Zeitmessungen in der echten Übung (Tag 23.12.2026, nur lesen: Abgabe/Korrektur sind gesperrt)."""
-import argparse, difflib, http.server, json, os, pathlib, re, sys, tempfile, threading, time, urllib.error, urllib.request
+import argparse, difflib, hashlib, http.server, json, os, pathlib, re, sys, tempfile, threading, time, urllib.error, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "tools" / "uebung"), str(ROOT / "tools")]
 os.environ.setdefault("KAISCRIBE_TEST_JOB", "kaiscribe-gross-schnell-n1")
@@ -19,7 +19,7 @@ ap.add_argument("--bilder", default="/tmp/grossschnell_bilder")
 ap.add_argument("--handy", action="store_true")
 ap.add_argument("--echt", action="store_true")
 ap.add_argument("--attrappe", action="store_true", help="feste KI-Antworten der Soll-Fälle, keine Kosten")
-ap.add_argument("--antworten", default="", help="JSON {Prompt ab <abschnitt>: aufgezeichnete KI-Antwort}, keine Kosten")
+ap.add_argument("--antworten", default="", help="JSON {SHA-256 der Frage ab <abschnitt>: aufgezeichnete KI-Antwort}, keine Kosten")
 ap.add_argument("--laeufe", type=int, default=2)
 a = ap.parse_args()
 a.attrappe = a.attrappe or bool(a.antworten)
@@ -116,7 +116,7 @@ with sync_playwright() as p:
             t = c if isinstance(c, str) else "".join(x.get("text", "") for x in c)
             rest = t[t.index("\n<abschnitt>\n"):] if "\n<abschnitt>\n" in t else t
             # Browser schickt festen Teil und Rest als eigene Blöcke: Vergleich ohne Rand-Leerraum
-            ant = next((v for k, v in AUFN.items() if k.strip() == rest.strip()), None)
+            ant = AUFN.get(hashlib.sha256(rest.strip().encode()).hexdigest())
             KI["rufe"].append("aufgezeichnet" if ant else "UNBEKANNTE FRAGE")
             if not ant:
                 print("FRAGE", rest[:6000], flush=True)
