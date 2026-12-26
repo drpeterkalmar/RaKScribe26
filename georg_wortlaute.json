@@ -2,6 +2,114 @@
  "_doc": "Bestätigte Wortlaute aus dem Reiter „Wortlautliste“ der KaiScribe-Übung (kaiscribe-wortlaut-training-n1, Georg Riegler 20.12.2026: „damit du dir diese merken kannst“). Je Eintrag: Kürzel, Region/Struktur/Befund (Zeile der Wortlautliste), Untersuchung (Vorlage), Diktat, bestätigte Beschreibung + Ergebnis, Quelle/Datum und die bestätigten Antworten des Beschreibungs-Schritts je Abschnitt (schluessel = beschreibung.abschnitt_schluessel). Genutzt von source_code/beschreibung.py: gleicher Abschnitt + gleiches Diktat → bestätigte Antwort ohne KI (geprüft wie jede KI-Antwort); sonst als Ordi-Wortlaut im Prompt. Neu nur über python3 tools/wortlaut/training.py regeln (mit Soll-Fall + Regel-Register `wortlaut-training-georg`). Rücknahme: \"aktiv\": false (nie löschen).",
  "eintraege": [
   {
+   "id": "wl-rg-07e986d308",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "LWS",
+   "struktur": "Lendenwirbelsäule",
+   "befund": "Hyperlordose",
+   "vorlage": "lendenwirbelsäule_in_2_ebenen",
+   "leistung": {
+    "kurz": "lws",
+    "text": "LWS 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "lendenwirbelsäule_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradige lumbosacrale Hyperlordose",
+   "beschreibung": "Mäßiggradige lumbosacrale Hyperlordose.",
+   "ergebnis": "Mäßiggradige lumbosacrale Hyperlordose.",
+   "normal_weg": [
+    "Normale Lordose der Lendenwirbelsäule.",
+    "Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht."
+   ],
+   "abschnitte": [],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 8)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94"
+  },
+  {
+   "id": "wl-rg-0bd63f82b6",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "Ganzbein",
+   "struktur": "Beinachse",
+   "befund": "Achsabweichung",
+   "vorlage": "ganzbeinaufnahme_im_stand",
+   "leistung": {
+    "kurz": "uex1",
+    "text": "Untere Extremit.steh.Ganzaufn.1",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "ganzbeinaufnahme_im_stand",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Die Beinachse verläuft 6 mm medial der Kniegelenksmitte.",
+   "beschreibung": "Die Beinachse verläuft 6 mm medial der Kniegelenksmitte.",
+   "ergebnis": "Die Beinachse verläuft 6 mm medial der Kniegelenksmitte.",
+   "normal_weg": [],
+   "abschnitte": [],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94"
+  },
+  {
+   "id": "wl-rg-0e95e32c7e",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Fuß",
+   "struktur": "Großzehengrundgelenk",
+   "befund": "Hallux valgus",
+   "vorlage": "fuß_in_2_ebenen",
+   "leistung": {
+    "kurz": "fuss",
+    "text": "Fuß rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "fuß_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradiger Hallux valgus rechts",
+   "beschreibung": "Mäßiggradige Valgusstellung der Großzehe im Grundgelenk.",
+   "ergebnis": "Mäßiggradiger Hallux valgus rechts.",
+   "normal_weg": [],
+   "abschnitte": [
+    {
+     "schluessel": "5fbc58a946307599b09f31f27390e5f800d4ba9617b1e9c39b19c41d9292c833",
+     "antwort": "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"Mäßiggradige Valgusstellung der Großzehe im Grundgelenk.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 3)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "regel": {
+    "untersuchung": "fuss in 2 ebenen",
+    "kern": [
+     "hallux",
+     "valgus"
+    ],
+    "bleibt": [
+     "Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln."
+    ],
+    "weg": [],
+    "saetze": [
+     {
+      "teil": "N",
+      "alt": "Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.",
+      "neu": "Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal."
+     }
+    ]
+   },
+   "aus_grund": "Widerspricht georg-fuss-winkel-1512 (Georg 15.12.2026: bei Hallux valgus Gelenkwinkel/Stellung der Phalangen streichen) – Fähigkeiten-Paritätstest fuss-winkel-streichen rot"
+  },
+  {
    "id": "wl-rg-159b9198c4",
    "aktiv": true,
    "kuerzel": "rg",
@@ -38,6 +146,290 @@
    "fassung": "3.35.82"
   },
   {
+   "id": "wl-rg-17bf88b465",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Abdomen",
+   "struktur": "Pankreas",
+   "befund": "Eingeschränkte Beurteilbarkeit",
+   "vorlage": "sonografie_abdomen_komplett",
+   "leistung": {
+    "kurz": "abd",
+    "text": "Abdomen",
+    "appc": "",
+    "modalitaet": "Sonographie",
+    "seite": null,
+    "vorlage": "sonografie_abdomen_komplett",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Das Pankreas darmgasüberlagert und nicht suffizient einsehbar.",
+   "beschreibung": "Das Pankreas darmgasüberlagert und nicht suffizient einsehbar.",
+   "ergebnis": "Unauffällig.",
+   "normal_weg": [
+    "Das Pancreas sonomorphologisch unauffällig."
+   ],
+   "abschnitte": [],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 3)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Unauffällig."
+  },
+  {
+   "id": "wl-rg-1fbc64c9ce",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "Thorax",
+   "struktur": "Aorta",
+   "befund": "Aortensklerose",
+   "vorlage": "thorax_in_2_ebenen",
+   "leistung": {
+    "kurz": "thorax",
+    "text": "Thorax 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "thorax_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Aortensklerose",
+   "beschreibung": "Sklerosezeichen der Aorta.",
+   "ergebnis": "Aortensklerose.",
+   "normal_weg": [],
+   "abschnitte": [
+    {
+     "schluessel": "aa98e2bf20c564bccdf1b12ee7a0cbb1ea22d7dca657d352ca7622eb6e2596fe",
+     "antwort": "{\"ersetzen\": [{\"nr\": 5, \"neu\": \"Sklerosezeichen der Aorta.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "regel": {
+    "untersuchung": "thorax in 2 ebenen",
+    "kern": [
+     "aortenskleros"
+    ],
+    "bleibt": [],
+    "weg": [],
+    "saetze": [
+     {
+      "teil": "N",
+      "alt": "Der Herz-Gefäßschatten normal konfiguriert.",
+      "neu": "Ansonst der Herz-Gefäßschatten normal konfiguriert."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wl-rg-2485c08451",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Knie",
+   "struktur": "Femoropatellargelenk",
+   "befund": "Femoropatellararthrose",
+   "vorlage": "kniegelenk_in_2_ebenen",
+   "leistung": {
+    "kurz": "knie",
+    "text": "Kniegelenk rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "kniegelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradige Femoropatellararthrose rechts",
+   "beschreibung": "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
+   "ergebnis": "Mäßiggradige Femoropatellararthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "normal_weg": [
+    "Normale Form und Stellung der dargestellten Skelettabschnitte.",
+    "Die Gelenkflächen sind normal geformt und kongruent.",
+    "Der Gelenkspalt ist allseits normal weit."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "e9d5f887f6089d5a518b7451dd7004488135e4b0d6a13d62643fa47e804cae48",
+     "antwort": "{\"ersetzen\": [], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.89",
+   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+  },
+  {
+   "id": "wl-rg-32a51c63e9",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Gefäß-Duplex",
+   "struktur": "Intima-Media-Komplex",
+   "befund": "Intima-Media-Dicke",
+   "vorlage": "sonografie_halsgefaesse",
+   "leistung": {
+    "kurz": "dupl",
+    "text": "Duplex Halsgefäße",
+    "appc": "",
+    "modalitaet": "Sonographie",
+    "seite": null,
+    "vorlage": "sonografie_halsgefaesse",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Die Intima-Media-Dicke beträgt beidseits 6 mm.",
+   "beschreibung": "Die Intima-Media-Dicke beträgt beidseits 6 mm.",
+   "ergebnis": "Unauffällig.",
+   "normal_weg": [
+    "Der Intima-Media-Komplex mit < 0,9 mm im Normbereich gelegen."
+   ],
+   "abschnitte": [],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "regel": {
+    "untersuchung": "farbcodierte duplex sonografie der halsgefaesse",
+    "kern": [
+     "intima",
+     "media",
+     "dicke"
+    ],
+    "bleibt": [],
+    "weg": [
+     "Der Intima-Media-Komplex mit < 0,9 mm im Normbereich gelegen."
+    ],
+    "saetze": [
+     {
+      "teil": "E",
+      "alt": "Die Intima-Media-Dicke beträgt beidseits 6 mm.",
+      "neu": "Unauffällig."
+     }
+    ]
+   },
+   "aus_grund": "Intima-Media-Dicke 6 mm mit Ergebnis 'Unauffällig' und ohne Normwert-Satz – medizinisch fraglich (vermutlich 0,6 mm), erst von Georg bestätigen"
+  },
+  {
+   "id": "wl-rg-39f77dfa56",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "Knie",
+   "struktur": "Recessus suprapatellaris",
+   "befund": "Gelenkserguss",
+   "vorlage": "kniegelenk_in_2_ebenen",
+   "leistung": {
+    "kurz": "knie",
+    "text": "Kniegelenk rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "kniegelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradiger Gelenkerguss im Kniegelenk rechts",
+   "beschreibung": "Mäßiggradiger Gelenkerguss.",
+   "ergebnis": "Mäßiggradiger Gelenkerguss im Kniegelenk rechts.",
+   "normal_weg": [],
+   "abschnitte": [
+    {
+     "schluessel": "b8f8c4680a65548a74a7d251586dcdb2d6d6e0adf31400cf7467fab2a8cd4ea6",
+     "antwort": "{\"ersetzen\": [{\"nr\": 10, \"neu\": \"Mäßiggradiger Gelenkerguss.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 4)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94"
+  },
+  {
+   "id": "wl-rg-5d7cd0f23a",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "LWS",
+   "struktur": "Wirbelsäule",
+   "befund": "Skoliotische Fehlhaltung",
+   "vorlage": "lendenwirbelsäule_in_2_ebenen",
+   "leistung": {
+    "kurz": "lws",
+    "text": "LWS 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "lendenwirbelsäule_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Angedeutet rechtskonvexe skoliotische Fehlhaltung.",
+   "beschreibung": "Angedeutet rechtskonvexe Seitausbiegung.",
+   "ergebnis": "Angedeutet rechtskonvexe skoliotische Fehlhaltung.",
+   "normal_weg": [
+    "Normale Lordose der Lendenwirbelsäule.",
+    "Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "312eddab5fd33274908bdffe12f7f2edfc65bcb3bf412a9c93790c2b78304cff",
+     "antwort": "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"Angedeutet rechtskonvexe Seitausbiegung.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 9)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.89"
+  },
+  {
+   "id": "wl-rg-759ba40481",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Abdomen",
+   "struktur": "Harnblase",
+   "befund": "Füllungszustand",
+   "vorlage": "sonografie_abdomen_komplett",
+   "leistung": {
+    "kurz": "abd",
+    "text": "Abdomen",
+    "appc": "",
+    "modalitaet": "Sonographie",
+    "seite": null,
+    "vorlage": "sonografie_abdomen_komplett",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Die Harnblase mäßiggradig gefüllt.",
+   "beschreibung": "Die Harnblase mäßiggradig gefüllt. Soweit beurteilbar glatt begrenzt und endoluminal unauffällig.",
+   "ergebnis": "",
+   "normal_weg": [
+    "Die Harnblase glatt begrenzt, endoluminal unauffällig."
+   ],
+   "abschnitte": [],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "regel": {
+    "untersuchung": "sonografie des abdomens",
+    "kern": [
+     "harnblas",
+     "gefuellt"
+    ],
+    "bleibt": [],
+    "weg": [
+     "Die Harnblase glatt begrenzt, endoluminal unauffällig."
+    ],
+    "saetze": [
+     {
+      "teil": "E",
+      "alt": "Die Harnblase mäßiggradig gefüllt.",
+      "neu": ""
+     },
+     {
+      "teil": "B",
+      "alt": "",
+      "neu": "Soweit beurteilbar glatt begrenzt und endoluminal unauffällig."
+     }
+    ],
+    "satz": "Die Harnblase mäßiggradig gefüllt."
+   },
+   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: fällt weg: Die Harnblase mäßiggradig gefüllt. | fällt weg: Die Harnblase glatt begrenzt, endoluminal unauffällig."
+  },
+  {
    "id": "wl-rg-84e3679a58",
    "aktiv": true,
    "kuerzel": "rg",
@@ -71,6 +463,280 @@
    "quelle": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2)",
    "datum": "2026-12-25",
    "fassung": "3.35.82"
+  },
+  {
+   "id": "wl-rg-8c937ef833",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Knie",
+   "struktur": "Kniegelenk femorotibial",
+   "befund": "Gonarthrose",
+   "vorlage": "kniegelenk_in_2_ebenen",
+   "leistung": {
+    "kurz": "knie",
+    "text": "Kniegelenk rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "kniegelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradige Gonarthrose rechts",
+   "beschreibung": "Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
+   "ergebnis": "Mäßiggradige Gonarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "normal_weg": [
+    "Normale Form und Stellung der dargestellten Skelettabschnitte.",
+    "Die Gelenkflächen sind normal geformt und kongruent.",
+    "Der Gelenkspalt ist allseits normal weit."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "27abe5801dbf81f08570b80f83a2d76a52a0dab2644846386dbdf44a2952403c",
+     "antwort": "{\"ersetzen\": [], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 5)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+  },
+  {
+   "id": "wl-rg-989c775a72",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Hüfte/Becken",
+   "struktur": "Becken",
+   "befund": "Beckenschiefstand",
+   "vorlage": "beckenübersicht_stehend",
+   "leistung": {
+    "kurz": "becken",
+    "text": "Beckenübersicht stehend",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "beckenübersicht_stehend",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Beckenschiefstand nach rechts um 6 mm",
+   "beschreibung": "Beckenschiefstand nach rechts um 6 mm.",
+   "ergebnis": "Geringgradiger, nicht siginifikanter, Beckenschiefstand nach rechts um 6 mm.",
+   "normal_weg": [
+    "Anatomisch normale und symmetrische Form des Beckenskeletts.",
+    "Beide Beckenschaufeln stehen gleichhoch."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "17c693384256829c5ab6623d8bdc3aa74d41ab06676f7a738925ebd89d83996b",
+     "antwort": "{\"ersetzen\": [], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Automatisch übernommen Nr. 1)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "regel": {
+    "untersuchung": "beckenuebersicht stehend",
+    "kern": [
+     "beckenschiefstand"
+    ],
+    "bleibt": [],
+    "weg": [],
+    "saetze": [
+     {
+      "teil": "E",
+      "alt": "Beckenschiefstand nach rechts um 6 mm.",
+      "neu": "Geringgradiger, nicht siginifikanter, Beckenschiefstand nach rechts um 6 mm."
+     }
+    ]
+   },
+   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Geringgradiger, nicht siginifikanter, Beckenschiefstand nach rechts um 6 mm."
+  },
+  {
+   "id": "wl-rg-a39e74cc02",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Hüfte/Becken",
+   "struktur": "Hüftgelenk",
+   "befund": "Hüft-TEP",
+   "vorlage": "hüftgelenk_in_2_ebenen",
+   "leistung": {
+    "kurz": "hüb",
+    "text": "Hüfte rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "hüftgelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "Status post Hüft-TEP rechts",
+   "beschreibung": "Liegende Hüfttotalendoprothese rechts.",
+   "ergebnis": "Status post Hüft-TEP rechts.",
+   "normal_weg": [
+    "Anatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne.",
+    "Der CCD-Winkel ist im Normbereich.",
+    "Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt.",
+    "Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "447152729e840e9826efee4111d4c273a94698b0792e86a783791dcec278ba20",
+     "antwort": "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"Liegende Hüfttotalendoprothese rechts.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 6)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "aus_grund": "Befund 'Liegende Hüfttotalendoprothese' widerspricht Soll-Fall HF-RG-HUEFTE-HTB (Georg 26.12.: Befund 'Status post Hüft-TEP')"
+  },
+  {
+   "id": "wl-rg-a847b36d13",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "Abdomen",
+   "struktur": "Leber",
+   "befund": "Steatosis hepatis",
+   "vorlage": "sonografie_abdomen_komplett",
+   "leistung": {
+    "kurz": "abd",
+    "text": "Abdomen",
+    "appc": "",
+    "modalitaet": "Sonographie",
+    "seite": null,
+    "vorlage": "sonografie_abdomen_komplett",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradige Steatosis hepatis",
+   "beschreibung": "Mäßiggradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe.",
+   "ergebnis": "Mäßiggradige Steatosis hepatis.",
+   "normal_weg": [
+    "Die Leber von normaler Form, Größe und Struktur."
+   ],
+   "abschnitte": [],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94"
+  },
+  {
+   "id": "wl-rg-af28923d6c",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "LWS",
+   "struktur": "Facettengelenke",
+   "befund": "Facettengelenksarthrose",
+   "vorlage": "lendenwirbelsäule_in_2_ebenen",
+   "leistung": {
+    "kurz": "lws",
+    "text": "LWS 2 Ebenen",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": null,
+    "vorlage": "lendenwirbelsäule_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradige Facettengelenksarthrosen L4 L5",
+   "beschreibung": "Übernimm hier die Beschreibung der Facettengelenksarthrose. Mäßiggradige Facettengelenksarthrosen L4/L5.",
+   "ergebnis": "Mäßiggradige Facettengelenksarthrosen L4/L5.",
+   "normal_weg": [
+    "Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
+    "Die kleinen Wirbelgelenke sind ohne Auffälligkeiten."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "fbe933fc27cd7b0691ca12b351ca1237c1f1a1c6193e99337aec38853f992a22",
+     "antwort": "{\"ersetzen\": [{\"nr\": 5, \"neu\": \"Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Automatisch übernommen Nr. 7)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "regel": {
+    "untersuchung": "lendenwirbelsaeule in 2 ebenen",
+    "kern": [
+     "facettengelenkarthros"
+    ],
+    "bleibt": [],
+    "weg": [],
+    "saetze": [
+     {
+      "teil": "B",
+      "alt": "Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert.",
+      "neu": "Übernimm hier die Beschreibung der Facettengelenksarthrose."
+     }
+    ]
+   },
+   "aus_grund": "Gesprochene Anweisung 'Übernimm hier die Beschreibung …' steht als Befundsatz drin"
+  },
+  {
+   "id": "wl-rg-dd8a298284",
+   "aktiv": true,
+   "kuerzel": "rg",
+   "region": "Knie",
+   "struktur": "Kniegelenk",
+   "befund": "Gelenkserguss",
+   "vorlage": "kniegelenk_in_2_ebenen",
+   "leistung": {
+    "kurz": "knie",
+    "text": "Kniegelenk rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "kniegelenk_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "mäßiggradiger Gelenkerguss im Kniegelenk rechts",
+   "beschreibung": "Mäßiggradiger Gelenkerguss.",
+   "ergebnis": "Mäßiggradiger Gelenkerguss im Kniegelenk rechts.",
+   "normal_weg": [],
+   "abschnitte": [
+    {
+     "schluessel": "b8f8c4680a65548a74a7d251586dcdb2d6d6e0adf31400cf7467fab2a8cd4ea6",
+     "antwort": "{\"ersetzen\": [{\"nr\": 10, \"neu\": \"Mäßiggradiger Gelenkerguss.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94"
+  },
+  {
+   "id": "wl-rg-f4b06daff5",
+   "aktiv": false,
+   "kuerzel": "rg",
+   "region": "Fuß",
+   "struktur": "Calcaneus",
+   "befund": "Fersensporn",
+   "vorlage": "fuß_in_2_ebenen",
+   "leistung": {
+    "kurz": "fuss",
+    "text": "Fuß rechts",
+    "appc": "",
+    "modalitaet": "Röntgen",
+    "seite": "rechts",
+    "vorlage": "fuß_in_2_ebenen",
+    "ohne_vorlage": false,
+    "bekannt": true
+   },
+   "diktat": "dorsaler Fersensporn rechts",
+   "beschreibung": "Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus.",
+   "ergebnis": "Dorsaler Fersensporn rechts.",
+   "normal_weg": [
+    "Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.",
+    "Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung."
+   ],
+   "abschnitte": [
+    {
+     "schluessel": "a1982443901bca1314905d524a2e7edcd0b2fab92bef5c785434fa59d978a138",
+     "antwort": "{\"ersetzen\": [{\"nr\": 1, \"neu\": \"Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus.\"}, {\"nr\": 4, \"neu\": \"Knöcherne Ausziehung dorsal am Calcaneus.\"}], \"ergaenzen\": []}"
+    }
+   ],
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
+   "datum": "2026-12-26",
+   "fassung": "3.35.94",
+   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus."
   },
   {
    "id": "wl-rg-f73494e6d5",

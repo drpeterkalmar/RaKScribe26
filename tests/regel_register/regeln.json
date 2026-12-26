@@ -5185,14 +5185,21 @@
   },
   {
    "id": "wortlaut-training-georg",
-   "titel": "Bestätigte Wortlaute aus dem Reiter „Wortlautliste“ der Übung: gleiche Untersuchung + gleiches Diktat → bestätigte Beschreibung + Ergebnis ohne KI (beschreibung.georg_antwort), sonst als Ordi-Wortlaut im Prompt; 3 Zeilen",
-   "quelle": "Georg Riegler 25.12.2026 Wortlaut-Training (Reiter Wortlautliste der KaiScribe-Übung) – kaiscribe-wortlaut-training-n1",
-   "datum": "2026-12-25",
+   "titel": "Bestätigte Wortlaute aus dem Reiter „Wortlautliste“ der Übung: gleiche Untersuchung + gleiches Diktat → bestätigte Beschreibung + Ergebnis ohne KI (beschreibung.georg_antwort), sonst als Ordi-Wortlaut im Prompt; 10 Zeilen",
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der KaiScribe-Übung) – kaiscribe-wortlaut-training-n1",
+   "datum": "2026-12-26",
    "status": "ergänzt",
    "pruefwort": {
     "georg_wortlaute.json": [
+     "wl-rg-07e986d308",
+     "wl-rg-0bd63f82b6",
      "wl-rg-159b9198c4",
+     "wl-rg-1fbc64c9ce",
+     "wl-rg-39f77dfa56",
+     "wl-rg-5d7cd0f23a",
      "wl-rg-84e3679a58",
+     "wl-rg-a847b36d13",
+     "wl-rg-dd8a298284",
      "wl-rg-f73494e6d5"
     ],
     "source_code/beschreibung.py": [
