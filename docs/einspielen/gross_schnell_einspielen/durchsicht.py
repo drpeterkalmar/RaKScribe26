@@ -19,8 +19,10 @@ ap.add_argument("--bilder", default="/tmp/grossschnell_bilder")
 ap.add_argument("--handy", action="store_true")
 ap.add_argument("--echt", action="store_true")
 ap.add_argument("--attrappe", action="store_true", help="feste KI-Antworten der Soll-Fälle, keine Kosten")
+ap.add_argument("--antworten", default="", help="JSON {Prompt ab <abschnitt>: aufgezeichnete KI-Antwort}, keine Kosten")
 ap.add_argument("--laeufe", type=int, default=2)
 a = ap.parse_args()
+a.attrappe = a.attrappe or bool(a.antworten)
 nur = set(filter(None, a.nur.split(",")))
 BILD = pathlib.Path(a.bilder)
 BILD.mkdir(parents=True, exist_ok=True)
@@ -105,6 +107,24 @@ with sync_playwright() as p:
     if not a.attrappe:
         ctx.unroute("https://api.anthropic.com/**")
         ctx.add_init_script(UMLEITEN)
+    if a.antworten:   # aufgezeichnete echte KI-Antworten (nur bei wörtlich gleicher Frage)
+        AUFN = json.load(open(a.antworten, encoding="utf-8"))
+
+        def nachspiel(route):
+            j = json.loads(route.request.post_data or "{}")
+            c = j["messages"][0]["content"] if j.get("messages") else ""
+            t = c if isinstance(c, str) else "".join(x.get("text", "") for x in c)
+            rest = t[t.index("\n<abschnitt>\n"):] if "\n<abschnitt>\n" in t else t
+            # Browser schickt festen Teil und Rest als eigene Blöcke: Vergleich ohne Rand-Leerraum
+            ant = next((v for k, v in AUFN.items() if k.strip() == rest.strip()), None)
+            KI["rufe"].append("aufgezeichnet" if ant else "UNBEKANNTE FRAGE")
+            if not ant:
+                print("FRAGE", rest[:6000], flush=True)
+            route.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="application/json", body=json.dumps(
+                {"type": "message", "role": "assistant", "stop_reason": "end_turn", "usage": {"input_tokens": 1, "output_tokens": 1},
+                 "content": [{"type": "text", "text": ant or "keine Antwort"}]}))
+        ctx.unroute("https://api.anthropic.com/**")
+        ctx.route("https://api.anthropic.com/**", nachspiel)
     if a.echt:   # Georgs Abgaben und Korrekturen nie verändern
         for pfad in ("**/api/abgabe*", "**/api/korrektur*", "**/api/sp/**", "**/api/nbziel*"):
             ctx.route(pfad, lambda r: r.abort() if r.request.method != "GET" else r.continue_())
