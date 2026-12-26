@@ -816,8 +816,8 @@ def klassifikation_ganz(teile, diktat, normal, norm):
 _W0, _W1 = r"(?<![\wäöüß])", r"(?![\wäöüß])"
 _WS_G1 = r"(?:(?:gering|mäßig|mässig|mittel|hoch)-?(?:gradig)?|leicht(?:gradig)?|moderat|deutlich|ausgeprägt|schwer|beginnend|inzipient|minimal|diskret)"
 _WS_G = rf"(?:{_WS_G1}(?:e[nrms]?)?-?\s+bis\s+)?{_WS_G1}(?:e[nrms]?)?(?:\s+ausgeprägt(?:e[nrms]?)?)?"
-_WS_N = (r"(?P<o>osteochondros(?:en?|is)(?:\s+intervertebralis)?)|(?P<d>dis[ck]opathien?)|"
-         r"(?P<s>spondylos(?:en?|is)(?:\s+deformans)?)|(?P<f>(?:facetten?gelenk?s?|spondyl)-?arthros(?:en?|is))|"
+_WS_N = (r"(?P<o>osteochondros(?:en?|is|ezeichen)(?:\s+intervertebralis)?)|(?P<d>dis[ck]opathien?)|"
+         r"(?P<s>spondylos(?:en?|is|ezeichen)(?:\s+deformans)?)|(?P<f>(?:facetten?gelenk?s?|spondyl)-?arthros(?:en?|is))|"
          r"(?P<u>un[ck]overtebral(?:gelenk?s?)?-?arthros(?:en?|is))")
 _WS_WK = r"(?:C|Th|T|L|S)\s?\d{1,2}"
 _WS_SG = rf"{_WS_WK}(?:\s*(?:/|-|–|bis|zu|auf|versus|gegenüber)?\s*(?:C|Th|T|L|S)?\s?\d{{1,2}})?"
