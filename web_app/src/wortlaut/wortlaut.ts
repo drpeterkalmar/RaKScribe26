@@ -4,6 +4,8 @@
 // Ergebnis in der Zeile. Nächste Zeile antippen = vorige bestätigt. Falsch → dieselbe Zeile nochmal (letztes Diktat gilt).
 // Ändern (kaiscribe-wortlaut-antippen-n1, Georg 25.12.2026): Normalsatz antippen = bleibt ↔ fällt weg; Beschreibungs-/Ergebnis-
 // satz antippen = nur diesen Satz neu diktieren. Beides bestätigt die Zeile nicht und startet nie die Zeilen-Aufnahme.
+// Jeder Satz (kaiscribe-wortlaut-frei-n1, Georg 26.12.2026): 🎤 neu sprechen · ✎ schreiben (Feld an Ort und Stelle, leer = fällt
+// weg) · „+ Satz“ · „trotzdem behalten/weg“ · „Zurück“ · Hörfehler werden gegen die Zeile verstanden („gehört → verstanden“).
 // Test: web_app/wortlaut_test.mjs (ohne Netz/Browser).
 
 export type Zeile = { z: number; nr: string; region: string; struktur?: string; befund: string; grad?: string; art?: string;
@@ -11,10 +13,18 @@ export type Zeile = { z: number; nr: string; region: string; struktur?: string; 
 export type Blatt = { name: string; zeilen: Zeile[] };
 export type Liste = { blaetter: Blatt[]; leistungen: Record<string, { text?: string }>; stand?: string };
 export type ZeilenStand = { bestaetigt?: boolean; diktat?: string; beschreibung?: string; ergebnis?: string; normal_weg?: string[];
-  zeit?: string; hinweise?: string[]; versuche?: number; b?: string[]; e?: string[]; normal?: Normalsatz[]; fehlt?: string[] };
-/** Normalsatz der Untersuchung: steht im Befund oder fällt weg; als = eingeschränkte Fassung („Ansonsten …“). */
-export type Normalsatz = { satz: string; weg: boolean; als?: string };
-export type Teil = 'B' | 'E';
+  zeit?: string; hinweise?: string[]; versuche?: number; b?: string[]; e?: string[]; normal?: Normalsatz[]; fehlt?: string[];
+  zurueck?: boolean; verstanden?: Verstanden[]; pruefen?: string[] };
+/** Normalsatz der Untersuchung: steht im Befund oder fällt weg; als = eingeschränkte Fassung („Ansonsten …“); neu = eigener Satz statt
+ *  der Vorlage; trotzdem = Wahl gegen den Vorschlag der Automatik. */
+export type Normalsatz = { satz: string; weg: boolean; als?: string; neu?: string; trotzdem?: boolean };
+/** Beschreibung, Ergebnis, Normalsatz. */
+export type Teil = 'B' | 'E' | 'N';
+/** Gehörtes, das gegen die Zeile verstanden wurde; ganz = alles Gehörte dieser Aufnahme, satz = '' für das Zeilen-Diktat. */
+export type Verstanden = { gehoert: string; verstanden: string; ganz: string; teil: Teil | ''; satz: string };
+export type Paare = { ganz: string; paare: [string, string][] };
+export type Verstehen = { diktat: string; paare: [string, string][]; nochmal: string[]; andere: string; unklar: string[]; prompt?: string };
+export type Geaendert = { ok: boolean; meldung: string; trotzdem?: boolean; zeile: ZeilenStand };
 export type Stand = Record<string, ZeilenStand>;
 export type KetteErgebnis = { fassung?: string; text: string; hinweise: string[]; prompts: { id: string; prompt: string }[];
   system_beschreibung?: string; beschreibung: string; ergebnis: string; normal_weg: string[]; titel?: string; untersuchung?: string;
@@ -134,18 +144,28 @@ export class WortlautDienst {
     return this.rufen<KetteErgebnis>('/api/wortlaut/befund', { key, diktat, antworten });
   }
   speichern(d: { key: string; blatt: string; roh: string; diktat: string; beschreibung: string; ergebnis: string; text: string;
-    normal_weg: string[]; hinweise: string[]; fassung?: string; ms: number; antworten?: Antworten; b?: string[]; e?: string[] }) {
+    normal_weg: string[]; hinweise: string[]; fassung?: string; ms: number; antworten?: Antworten; b?: string[]; e?: string[]; verstanden?: Paare }) {
     return this.rufen<{ ok: boolean; versuche: number; zeile?: ZeilenStand }>('/api/wortlaut/speichern', d);
   }
   /** Normalsatz umschalten. */
-  umschalten(key: string, satz: string, soll: 'bleibt' | 'weg') {
-    return this.rufen<{ ok: boolean; meldung: string; zeile: ZeilenStand }>('/api/wortlaut/aendern', { key, satz, soll });
+  umschalten(key: string, satz: string, soll: 'bleibt' | 'weg', trotzdem = false) {
+    return this.rufen<Geaendert>('/api/wortlaut/aendern', { key, satz, soll, ...(trotzdem ? { trotzdem } : {}) });
   }
-  /** Einen Beschreibungs-/Ergebnissatz durch das neu Diktierte ersetzen. */
-  satzNeu(key: string, teil: Teil, alt: string, neu: string, roh: string) {
-    return this.rufen<{ ok: boolean; meldung: string; zeile: ZeilenStand }>('/api/wortlaut/aendern', { key, teil, alt, neu, roh });
+  /** Einen Satz durch das neu Diktierte ersetzen (alt '' = neuer Satz). */
+  satzNeu(key: string, teil: Teil, alt: string, neu: string, roh: string, dazu: { verstanden?: Paare; ohne_verstehen?: boolean } = {}) {
+    return this.rufen<Geaendert>('/api/wortlaut/aendern', { key, teil, alt, neu, roh, ...dazu });
   }
-  bestaetigen(key: string) { return this.rufen<{ ok: boolean }>('/api/wortlaut/bestaetigen', { key }); }
+  /** Geschriebener Satz: gilt genau so; leer = Satz fällt weg. */
+  satzSchreiben(key: string, teil: Teil, alt: string, neu: string) {
+    return this.rufen<Geaendert>('/api/wortlaut/aendern', { key, teil, alt, neu, schreiben: true });
+  }
+  /** Stand vor der letzten Änderung. */
+  zurueck(key: string) { return this.rufen<Geaendert>('/api/wortlaut/aendern', { key, zurueck: true }); }
+  /** Erkanntes gegen die Zeile verstehen; kommt ein prompt zurück, mit dessen Antwort nochmals rufen. */
+  verstehen(key: string, diktat: string, satz = '', antwort?: string) {
+    return this.rufen<Verstehen>('/api/wortlaut/verstehen', { key, diktat, satz, ...(antwort === undefined ? {} : { antwort }) });
+  }
+  bestaetigen(key: string) { return this.rufen<{ ok: boolean; pruefen?: string[] }>('/api/wortlaut/bestaetigen', { key }); }
   /** STT-Deckel der Übung: Rest abfragen (0) bzw. Sekunden buchen. */
   stt(sekunden: number) { return this.rufen<{ stt_rest_s: number }>('/api/stt', { sekunden }); }
   /** Übungsfälle (zurück): Einmal-Code für die andere Seite. */
@@ -161,8 +181,25 @@ export function codeAusHash(hash: string): string | null {
 /** Was sagen: fertiger, sprechbarer Satz mit Grad und Seite statt Platzhaltern. */
 export const sagText = (z: Zeile): string => (z.wort ? `Sag: ${z.befund}` : z.sag ? `Sag z. B.: ${z.sag}` : '');
 
-/** „Grad und Seite fehlen – nochmal antippen“ bzw. ''. */
-export const fehltText = (fehlt?: string[]): string => (!fehlt?.length ? '' : `${fehlt.join(' und ')} ${fehlt.length > 1 ? 'fehlen' : 'fehlt'} – nochmal antippen`);
+/** „Grad und Seite nochmal sagen“ bzw. '' (nie geraten, nie ergänzt). */
+export const fehltText = (...fehlt: (string[] | undefined)[]): string => {
+  const w = [...new Set(fehlt.flatMap(f => f || []))];
+  return w.length ? `${w.join(' und ')} nochmal sagen` : '';
+};
+
+/** Hinweise aus dem Verstehen: andere Diagnose gesprochen bzw. Wort nicht sicher verstanden. */
+export const hoerText = (v: Verstehen | null): string => (!v ? '' : v.andere ? 'Andere Diagnose gehört – so übernommen, wie gesprochen'
+  : v.unklar.length ? `Nicht sicher verstanden: ${v.unklar.join(', ')}` : '');
+
+/** Verstandenes je Aufnahme zusammengefasst: „gehört: HTB → verstanden: H-TEP“. */
+export function verstandenGruppen(v?: Verstanden[]): (Verstanden & { text: string })[] {
+  const m = new Map<string, Verstanden & { text: string }>();
+  for (const x of v || []) {
+    const id = `${x.teil}|${x.satz}|${x.ganz}`, t = `gehört: ${x.gehoert} → verstanden: ${x.verstanden}`, g = m.get(id);
+    if (g) g.text += ` · ${t}`; else m.set(id, { ...x, text: t });
+  }
+  return [...m.values()];
+}
 
 /** Sofort-Anzeige nach dem Antippen (der Dienst rechnet nach und hat das letzte Wort). */
 export const umgeschaltet = (s: ZeilenStand, satz: string): ZeilenStand => ({ ...s, normal: (s.normal || []).map(n => (n.satz === satz ? { ...n, weg: !n.weg } : n)) });

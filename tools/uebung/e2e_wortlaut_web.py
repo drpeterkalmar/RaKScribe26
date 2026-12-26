@@ -6,7 +6,9 @@ Stille → die Pause beendet die Aufnahme). Spracherkennung (chirp_3) und Claude
 Befund-Kette ist echt (nur_befund der Repo-Fassung). Geprüft: Anmelden, Blatt wählen, Zeile antippen → Aufnahme läuft
 sofort → Pause stoppt → Beschreibung + Ergebnis in der Zeile (Zeit Stopp → Anzeige ≤ 2 s), nächste Zeile antippen → vorige
 grün + gespeichert, Fortschritt, Ändern (kaiscribe-wortlaut-antippen-n1): Normalsatz antippen schaltet um (keine Aufnahme, keine
-Bestätigung), EIN Satz neu diktiert ersetzt nur diesen, neu laden → Stand bleibt, auch in der grünen Zeile änderbar, harte Sperre 0 Versuche, Handy-Größe (Touch). Bildschirmfotos in --bilder.
+Bestätigung), EIN Satz neu diktiert ersetzt nur diesen, neu laden → Stand bleibt, auch in der grünen Zeile änderbar, harte Sperre 0 Versuche.
+Jeder Satz (kaiscribe-wortlaut-frei-n1): schreiben, Esc, leer speichern, „+ Satz“ geschrieben/gesprochen, „Zurück“, „trotzdem behalten“,
+Normalsatz umschreiben, Neuladen behält alles, Hörfehler „HTB“ → H-TEP und zurück, Handy-Größe (Touch). Bildschirmfotos in --bilder.
 
   /usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy] [--bilder DIR]
 """
@@ -29,6 +31,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 DIKTAT = "Mäßiggradige Steatosis hepatis."
 SATZ_NEU = "Mäßiggradig echoreiches Leberparenchym."
+EIGEN = "Mein satz mit 1,5 cm genau so"
 
 
 # Kunst-Mikrofon: 1,2 s Ton (Sprache), 2,6 s Stille, immer wieder. (Chromes Datei-Mikrofon setzt headless sekundenlang aus –
@@ -171,13 +174,15 @@ def main():
                     pg.wait_for_timeout(100)
                 fehler.append(was)
                 return False
+            def tipp(x):
+                (x.tap if a.handy else x.click)()
             milz = pg.locator(z1 + " .wl-normal", has_text="Milz").first
             milz_t = milz.locator("span").inner_text()
             n_stt = len(stt_rufe)
-            hoehe = milz.bounding_box()["height"]
+            hoehe = min(x.bounding_box()[m] for x in [milz.locator(".wl-text")] + milz.locator(".wl-knopf").all() for m in ("height", "width"))
             if hoehe < 44:
                 fehler.append(f"Touch-Ziel zu klein ({hoehe:.0f} px)")
-            (milz.tap if a.handy else milz.click)()
+            tipp(milz.locator(".wl-text"))
             warte(lambda: milz_t in ablage()["normal_weg"], "Umschalten nicht gespeichert")
             if milz.get_attribute("data-weg") != "1" or pg.get_attribute(z1, "data-art") != "neu" or pg.query_selector("[data-art=aufnahme], .wl-satz-an"):
                 fehler.append("Umschalten: Anzeige/Aufnahme/Bestätigung falsch " + str(pg.get_attribute(z1, "data-art")))
@@ -188,7 +193,7 @@ def main():
             e_vor = ablage()
             satz = pg.locator(z1 + " .wl-satz[data-teil=B]").first
             alt_b = satz.locator("span").inner_text()
-            (satz.tap if a.handy else satz.click)()
+            tipp(satz.locator(".wl-sprechen"))
             pg.wait_for_selector(z1 + " .wl-satz-an", timeout=3000)
             if a.bilder:
                 pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2b_satz.png"))
@@ -199,11 +204,64 @@ def main():
                 fehler.append("Satz neu diktiert: mehr als dieser Satz geändert " + json.dumps(e_neu, ensure_ascii=False)[:400])
             if len(stt_rufe) != n_stt + 1:
                 fehler.append(f"Umschalten darf keine Aufnahme starten (STT {len(stt_rufe) - n_stt})")
+            # ── schreiben: Enter gilt genau so, Esc verwirft, + Satz, leer = weg, Zurück, trotzdem behalten, Normalsatz ersetzen ──
+            def satz_mit(t, teil):
+                return pg.locator(z1 + f" .wl-satz[data-teil={teil}]", has_text=t).first
+
+            def tippe(knopf, text, taste="Enter"):
+                tipp(knopf)
+                f = pg.locator(z1 + " .wl-feld textarea")
+                f.wait_for(timeout=3000)
+                vor = f.input_value()
+                f.fill(text)
+                if a.bilder and text == EIGEN:
+                    pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2d_schreiben.png"))
+                if taste:
+                    f.press(taste)
+                else:
+                    tipp(pg.locator(z1 + " .wl-fertig"))
+                return vor
+            n_stt = len(stt_rufe)
+            vor = tippe(satz_mit(SATZ_NEU, "B").locator(".wl-schreiben"), "Verworfen.", "Escape")
+            if vor != SATZ_NEU:
+                fehler.append("Schreibfeld nicht mit dem Satz vorbelegt: " + vor)
+            tippe(satz_mit(SATZ_NEU, "B").locator(".wl-schreiben"), EIGEN)
+            warte(lambda: EIGEN + "." in ablage()["beschreibung"] and SATZ_NEU not in ablage()["text"], "Geschriebener Satz nicht gespeichert")
+            if "Verworfen" in json.dumps(ablage(), ensure_ascii=False):
+                fehler.append("Esc verwirft nicht")
+            tippe(pg.locator(z1 + " [data-plus=E] .wl-schreiben"), "Zusatz im Ergebnis", None)
+            warte(lambda: "Zusatz im Ergebnis." in ablage()["ergebnis"], "+ Satz (geschrieben) nicht gespeichert")
+            tippe(satz_mit("Zusatz im Ergebnis.", "E").locator(".wl-schreiben"), "")
+            warte(lambda: "Zusatz" not in ablage()["text"], "Leer speichern: Satz bleibt")
+            pg.wait_for_timeout(300)
+            tipp(pg.locator(z1 + " .wl-zurueck"))
+            warte(lambda: "Zusatz im Ergebnis." in ablage()["ergebnis"], "Zurück stellt den Satz nicht her")
+            weg = pg.locator(z1 + " .wl-normal[data-weg='1']", has_text="Leber").first
+            weg_t = weg.locator("span").inner_text()
+            tipp(weg.locator(".wl-text"))
+            pg.wait_for_selector(z1 + " .wl-trotzdem", timeout=5000)
+            if weg_t in ablage()["text"]:
+                fehler.append("Vorschlag der Automatik fehlt: Satz ohne „trotzdem“ im Text")
+            if a.bilder:
+                pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2e_trotzdem.png"))
+            tipp(pg.locator(z1 + " .wl-trotzdem"))
+            warte(lambda: weg_t in ablage()["text"] and weg_t not in ablage()["normal_weg"], "trotzdem behalten nicht gespeichert")
+            n3 = pg.locator(z1 + " .wl-normal[data-weg='0']").last
+            n3_t = n3.locator("span").inner_text()
+            tippe(n3.locator(".wl-schreiben"), "Mein eigener Normalsatz.")
+            warte(lambda: "Mein eigener Normalsatz." in ablage()["text"] and n3_t not in ablage()["text"], "Normalsatz nicht ersetzt")
+            if len(stt_rufe) != n_stt or ablage()["bestaetigt"]:
+                fehler.append("Schreiben darf weder aufnehmen noch bestätigen")
+            antwort["stt"] = "Gallenblase unauffällig."
+            tipp(pg.locator(z1 + " [data-plus=B] .wl-sprechen"))
+            pg.wait_for_selector(z1 + " .wl-satz-an", timeout=3000)
+            warte(lambda: "Gallenblase unauffällig." in ablage()["beschreibung"], "+ Satz (gesprochen) nicht gespeichert")
+            behalten = [EIGEN + ".", "Zusatz im Ergebnis.", weg_t, "Mein eigener Normalsatz.", "Gallenblase unauffällig."]
             antwort["stt"] = DIKTAT
             # neu laden → Stand bleibt
             pg.reload()
             pg.wait_for_selector(z1 + " .wl-normal", timeout=20000)
-            if SATZ_NEU not in pg.inner_text(z1) or pg.locator(z1 + " .wl-normal", has_text=milz_t).first.get_attribute("data-weg") != "1":
+            if any(x not in pg.inner_text(z1) for x in behalten) or pg.locator(z1 + " .wl-normal", has_text=milz_t).first.get_attribute("data-weg") != "1":
                 fehler.append("Nach dem Neuladen fehlt die Änderung")
             if a.bilder:
                 pg.locator(z1).screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_2c_geaendert.png"))
@@ -217,7 +275,7 @@ def main():
                 pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_3_gruen.png"))
             # grüne Zeile weiter änderbar, bleibt grün
             m2 = pg.locator(z1 + " .wl-normal", has_text=milz_t).first
-            (m2.tap if a.handy else m2.click)()
+            tipp(m2.locator(".wl-text"))
             warte(lambda: milz_t not in ablage()["normal_weg"] and ablage()["bestaetigt"], "Grüne Zeile: Änderung nicht gespeichert/nicht mehr bestätigt")
             sperre = pg.evaluate("() => (window.__uebungSperre || []).length")
             fp1 = pg.inner_text("[data-testid=fortschritt]")
@@ -235,6 +293,27 @@ def main():
                 fehler.append(f"Stopp → Anzeige {t_stopp_anzeige:.1f} s > 2 s")
             if len(stt_rufe) < 2:
                 fehler.append("Spracherkennung nicht aufgerufen")
+            # ── Hörfehler: gehört HTB → verstanden H-TEP, ein Tipp nimmt es zurück ──
+            blatt, zt = next((i, x["key"]) for i, bl in enumerate(WM.liste()["blaetter"]) for x in bl["zeilen"] if "hüft-tep" in x["key"].lower())
+            z3 = f'.wl-z[data-key="{zt}"]'
+            tipp(pg.locator(".wl-reiter button").nth(blatt))
+            pg.wait_for_selector(z3)
+            antwort["stt"] = "Status post HTB rechts."
+            tipp(pg.locator(z3 + " .wl-was"))
+            pg.wait_for_selector(z3 + " [data-testid=verstanden]", timeout=25000)
+            t3 = pg.inner_text(z3)
+            if "gehört: HTB → verstanden: H-TEP" not in t3 or "Status post H-TEP rechts" not in t3:
+                fehler.append("Hörfehler nicht verstanden: " + t3[:300])
+            hol = lambda: json.load(open(os.path.join(basis, "wortlaut", "rg.json"), encoding="utf-8"))["zeilen"].get(zt) or {}  # noqa: E731
+            warte(lambda: "H-TEP" in hol().get("diktat", "") and hol().get("paare"), "Hörfehler-Paar nicht gespeichert")
+            if a.bilder:
+                pg.screenshot(path=os.path.join(a.bilder, f"wortlaut_{'handy' if a.handy else 'pc'}_4_gehoert.png"))
+            pg.wait_for_selector(z3 + "[data-art=neu]", timeout=10000)
+            tipp(pg.locator(z3 + " [data-testid=verstanden]").first)
+            warte(lambda: "HTB" in hol().get("diktat", "") and not hol().get("paare"), "Verstandenes nicht zurückgenommen")
+            sperre = pg.evaluate("() => (window.__uebungSperre || []).length")
+            if sperre:
+                fehler.append(f"Sperre hat {sperre} Versuche abgefangen (Hörfehler-Teil)")
             b.close()
         srv.shutdown()
         srv.server_close()

@@ -3,7 +3,7 @@
 //   cd web_app && node --experimental-strip-types --no-warnings wortlaut_test.mjs
 import { readFileSync } from 'node:fs';
 import { PausenWaechter, PAUSE_MS, OHNE_SPRACHE_MS, MAX_AUFNAHME_MS, rmsVon, fortschritt, blattFortschritt, naechsteOffene, zeilenArt,
-  zeilenHinweise, wortGetroffen, WortlautDienst, codeAusHash, sagText, fehltText, umgeschaltet } from './src/wortlaut/wortlaut.ts';
+  zeilenHinweise, wortGetroffen, WortlautDienst, codeAusHash, sagText, fehltText, umgeschaltet, hoerText, verstandenGruppen } from './src/wortlaut/wortlaut.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -43,7 +43,7 @@ const h = zeilenHinweise(z('a', { befund: 'Steatosis hepatis', beschreibung: 'Er
 check(h[0] === 'Steatosis hepatis' && h.includes('Echogenität') && h.includes('Leberparenchyms') && !h.some(x => x.includes('<')), 'STT-Hinweise: Befund + Fachwörter, ohne Platzhalter', h);
 check(wortGetroffen('Transparenzminderungen', 'Randständige Transparenzminderungen.') && !wortGetroffen('Transparenzminderungen', 'Transparenz Minderungen'), 'Wörter-Blatt: Wort getroffen?');
 check(sagText(z('a', { sag: 'Mäßiggradige Steatosis hepatis.' })) === 'Sag z. B.: Mäßiggradige Steatosis hepatis.' && sagText({ ...z('w'), wort: true, befund: 'hautparallel' }) === 'Sag: hautparallel', 'Zeile zeigt einen fertigen Satz statt Platzhaltern');
-check(fehltText(['Grad', 'Seite']) === 'Grad und Seite fehlen – nochmal antippen' && fehltText(['Seite']) === 'Seite fehlt – nochmal antippen' && fehltText([]) === '' && fehltText(undefined) === '', 'Hinweis Grad/Seite fehlt');
+check(fehltText(['Grad', 'Seite']) === 'Grad und Seite nochmal sagen' && fehltText(['Seite'], ['Seite']) === 'Seite nochmal sagen' && fehltText([]) === '' && fehltText(undefined) === '', 'Hinweis Grad/Seite fehlt');
 {
   const s0 = { diktat: 'x', bestaetigt: true, normal: [{ satz: 'A.', weg: true }, { satz: 'B.', weg: false }] };
   const s1 = umgeschaltet(s0, 'A.');
@@ -71,6 +71,15 @@ await d.satzNeu('k', 'B', 'Alt.', 'Neu.', 'neu');
 check(rufe[3][0].endsWith('/api/wortlaut/aendern') && rufe[3][3].soll === 'bleibt' && rufe[4][3].teil === 'B' && rufe[4][3].alt === 'Alt.' && rufe[4][3].neu === 'Neu.', 'Ändern: Normalsatz bzw. EIN Satz an den eigenen Dienst', rufe.slice(3));
 check(rufe[1][0] === 'https://dexa.example.ts.net:8555/api/wortlaut/bestaetigen' && rufe[1][2] === 'Bearer T1' && rufe[1][3].key === 'abdomen|leber|steatosis hepatis', 'Bestätigen mit Token an den eigenen Dienst', rufe[1]);
 check(rufe[2][3].diktat === 'Diktat.' && rufe[2][0].endsWith('/api/wortlaut/befund'), 'Befund: Diktat an die Kette des Dienstes');
+await d.umschalten('k', 'S.', 'bleibt', true); await d.satzSchreiben('k', 'N', 'S.', ''); await d.zurueck('k'); await d.verstehen('k', 'HTB', '', '{}');
+check(rufe[5][3].trotzdem === true && !('trotzdem' in rufe[3][3]) && rufe[6][3].schreiben === true && rufe[6][3].neu === '' && rufe[7][3].zurueck === true
+  && rufe[8][0].endsWith('/api/wortlaut/verstehen') && rufe[8][3].antwort === '{}', 'trotzdem / schreiben (leer) / Zurück / verstehen', rufe.slice(5));
+{
+  const p = (gehoert, verstanden, ganz) => ({ gehoert, verstanden, ganz, teil: '', satz: '' });
+  const g = verstandenGruppen([p('HTB', 'H-TEP', 'x'), p('mäßig gerade', 'mäßiggradig', 'x'), p('a', 'b', 'y')]);
+  check(g.length === 2 && g[0].text === 'gehört: HTB → verstanden: H-TEP · gehört: mäßig gerade → verstanden: mäßiggradig' && verstandenGruppen(undefined).length === 0, 'gehört → verstanden, je Aufnahme ein Knopf', g);
+  check(hoerText({ andere: 'Meniskusriss', unklar: ['x'] }).startsWith('Andere Diagnose') && hoerText({ andere: '', unklar: ['HTB'] }).includes('HTB') && hoerText(null) === '', 'Hinweis andere Diagnose / unklar');
+}
 let msg = '';
 try { await d.liste(); } catch (e) { msg = e.message; }
 check(msg === 'Die Wortlautliste ist gerade ausgeschaltet', 'Schalter aus → klare Meldung', msg);
@@ -83,6 +92,7 @@ check(/onClick=\{\(\) => void tippen\(z\)\}/.test(app) && /stoppenRef\.current\(
 check(/bestaetigen\(vorige\)/.test(app), 'nächste Zeile antippen bestätigt die vorige');
 check(/transcribeFullAudioWithGoogle/.test(app) && /applyMisheard/.test(app), 'gleiche Spracherkennung (chirp_3) + Fehlhör-Liste wie die Übung');
 check(/versucheAnthropic\('gen'/.test(app), 'Beschreibungs-Schritt: Claude wie in der Übung');
+check(/feldFertig\(\)/.test(app) && /ev\.key === 'Escape'/.test(app) && /trotzdem behalten/.test(app) && /trotzdem weg/.test(app) && /\+ Satz/.test(app), 'jeder Satz: schreiben, trotzdem, + Satz');
 const css = readFileSync(new URL('./src/wortlaut/wortlaut.css', import.meta.url), 'utf8');
 check(/min-height: 64px/.test(css) && /min-height: 44px/.test(css), 'Touch-Ziele groß (Zeile ≥ 64 px, Reiter ≥ 44 px)');
 const haupt = readFileSync(new URL('./index.html', import.meta.url), 'utf8') + readFileSync(new URL('./src/App.tsx', import.meta.url), 'utf8');

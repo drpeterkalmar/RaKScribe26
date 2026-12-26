@@ -35,15 +35,33 @@ body { margin: 0; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-ser
 .wl-fehlt { background: #ffe9c7; border: 1px solid #e0a84a; border-radius: 8px; padding: 6px 10px; color: #6b3f00; font-weight: 600; }
 .wl-aendern { display: flex; flex-direction: column; gap: 6px; cursor: default; }
 .wl-aendern .wl-lbl { margin-top: 4px; }
-.wl-satz { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left;
-  font: inherit; color: #1b1f27; background: #fff; border: 1px solid #b9c0d0; border-radius: 10px; cursor: pointer; touch-action: manipulation; }
-.wl-satz span { min-width: 0; overflow-wrap: anywhere; }
-.wl-satz small { flex: 0 0 auto; max-width: 40%; color: #556; font-size: 13px; text-align: right; }
+.wl-satz { display: flex; align-items: stretch; flex-wrap: wrap; width: 100%; min-height: 44px; color: #1b1f27; background: #fff;
+  border: 1px solid #b9c0d0; border-radius: 10px; }
+.wl-text { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 6px 8px 12px;
+  text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+.wl-text span { min-width: 0; overflow-wrap: anywhere; }
+.wl-text small { flex: 0 0 auto; max-width: 40%; color: #556; font-size: 13px; text-align: right; }
+.wl-knopf { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 4px 8px; font: inherit; color: #1b1f27; background: #f7f7fa; border: 1px solid #ccd;
+  border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+.wl-satz > .wl-sprechen, .wl-satz > .wl-schreiben { background: none; border: 0; border-left: 1px solid #e1e3ea; border-radius: 0; font-size: 18px; }
+.wl-plus { border-style: dashed; color: #556; }
+.wl-satz > .wl-trotzdem { flex: 1 0 100%; border: 0; border-top: 1px solid #b9c0d0; border-radius: 0 0 10px 10px; font-weight: 600; background: #eef5ff; }
+.wl-feld { display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-feld textarea { flex: 1 1 100%; width: 100%; min-height: 64px; padding: 8px 12px; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1b1f27; background: #fff; border: 2px solid #1b1f27; border-radius: 10px; resize: vertical; user-select: text; -webkit-user-select: text; }
+.wl-feld .wl-knopf { flex: 1; }
+.wl-knopf.wl-fertig { background: #1b1f27; color: #fff; border-color: #1b1f27; font-weight: 600; }
+.wl-zurueck { align-self: flex-start; padding: 4px 14px; margin-top: 4px; }
+.wl-verstanden { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; text-align: left; font: inherit;
+  color: #1b1f27; background: #eef5ff; border: 1px solid #7aa7e8; border-radius: 10px; cursor: pointer; }
+.wl-verstanden span { min-width: 0; overflow-wrap: anywhere; }
+.wl-verstanden small { flex: 0 0 auto; max-width: 35%; color: #556; font-size: 13px; text-align: right; }
+.wl-pruefen { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: default; }
 .wl-satz-an { border-color: #b00020; box-shadow: 0 0 0 3px rgba(176,0,32,.18); background: #fff5f6; }
-.wl-satz-an small { color: #b00020; font-weight: 700; }
+.wl-satz-an .wl-sprechen { color: #b00020; font-weight: 700; }
 .wl-normal small { color: #0b6e4f; font-weight: 600; }
 .wl-weg { background: #f6f1ea; border-style: dashed; }
-.wl-weg span { text-decoration: line-through; color: #6d665c; }
+.wl-weg .wl-text span { text-decoration: line-through; color: #6d665c; }
 .wl-weg small { color: #8a4b00; }
 .wl-hinweis { color: #8a4b00; font-size: 13px; }
 .wl-zeit { color: #aab; font-size: 12px; }
