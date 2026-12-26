@@ -404,8 +404,9 @@ def cmd_stt(a):
 
 
 # ── Regeln (Repo) ────────────────────────────────────────────────────────────────────────────────────────────────
-def regel_eintraege(stand, liste=None, bis=None):
-    """Bestätigte Zeilen (rg + kp) → Einträge für die Satz-Bibliothek (art „georg“). Je Kürzel+Zeile der letzte Stand."""
+def regel_eintraege(stand, liste=None, bis=None, offen=None):
+    """kaiscribe-wortlaut-frei-n1: Zeilen mit unbekanntem Wort oder verschiedenem Grad/Seite in Beschreibung und Ergebnis werden nicht
+    übernommen – sie kommen nach offen [(kuerzel, key, [Hinweise])]. Bestätigte Zeilen (rg + kp) → Einträge für die Satz-Bibliothek (art „georg“). Je Kürzel+Zeile der letzte Stand."""
     liste = liste or json.load(open(LISTE, encoding="utf-8"))
     zeilen = {z["key"]: z for b in liste["blaetter"] for z in b["zeilen"]}
     aus = []
@@ -420,8 +421,25 @@ def regel_eintraege(stand, liste=None, bis=None):
                 continue
             if _fehlt(z, e.get("diktat")) and not (e.get("wahl") or e.get("saetze")):
                 continue                     # ohne Grad/Seite diktiert = „nochmal“, noch keine Regel (wortlaut-antippen-n1)
+            h = _unstimmig(e)
+            if h:
+                if offen is not None:
+                    offen.append((k, key, h))
+                continue
             aus.append({"kuerzel": k, "key": key, "zeile": z, "e": e})
     return aus
+
+
+def _unstimmig(e):
+    sys.path.insert(0, UEBUNG)
+    import wortlaut_hoeren as WH  # noqa: PLC0415
+    return WH.unstimmig(e, os.path.join(REPO, "source_code"))
+
+
+def offen_melden(offen):
+    """Bestätigt, aber noch keine Regel: je Zeile der Grund (steht auch im Einspiel-Auftrag)."""
+    for k, key, h in offen:
+        print(f"WORTLAUT NICHT_UEBERNOMMEN {k} {key}: {'; '.join(h)}")
 
 
 def _fehlt(z, diktat):
@@ -438,7 +456,9 @@ def cmd_regeln(a):
     sys.path.insert(0, HIER)
     import training_regeln as TR  # noqa: PLC0415
     bis = a[a.index("--bis") + 1] if "--bis" in a else None
-    neu = TR.uebernehmen(regel_eintraege(stand_laden(), bis=bis))
+    nicht = []
+    neu = TR.uebernehmen(regel_eintraege(stand_laden(), bis=bis, offen=nicht))
+    offen_melden(nicht)
     print(f"WORTLAUT REGELN neu={neu['neu']} geaendert={neu['geaendert']} soll={neu['soll']} ohne_soll={neu['ohne_soll']}")
     return 0
 
@@ -471,8 +491,10 @@ def cmd_nacht(a):
         alt = json.load(open(marke, encoding="utf-8"))
     except (OSError, ValueError):
         alt = {}
-    offen = [r for r in regel_eintraege(stand) if alt.get(r["kuerzel"] + "|" + r["key"]) != _fp(r["e"])]
+    nicht = []
+    offen = [r for r in regel_eintraege(stand, offen=nicht) if alt.get(r["kuerzel"] + "|" + r["key"]) != _fp(r["e"])]
     print(f"WORTLAUT OFFEN {len(offen)}")
+    offen_melden(nicht)
     if offen and "--ohne-auftrag" not in a:
         auftrag_anlegen(len(offen))
     return 0

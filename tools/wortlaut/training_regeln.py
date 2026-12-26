@@ -64,7 +64,7 @@ def regel(f, leistung, kuerzel, e, ein):
     g = (f.nur_befund([], [dict(leistung)], None, kuerzel=kuerzel) or {}).get("text") or ""
     titel = next((z[3:].strip() for z in g.split("\n") if z.startswith("## ")), "")
     return f.wortlaut_regeln(lambda WR: WR.regel_bauen(titel, g, e.get("text") or "", ein["diktat"], ein["befund"], ein["struktur"],
-                                                              w.get("bleibt") or [], w.get("weg") or [], ss))
+                                                              w.get("bleibt") or [], w.get("weg") or [], ss, w.get("trotzdem") or []))
 
 
 def _datum(e):
@@ -136,6 +136,8 @@ def uebernehmen(eintraege, leistungen=None):
         fehlt = [x for x in (ein["beschreibung"], ein["ergebnis"]) if x and _n(x) not in txt]
         if ein.get("regel"):                       # umgeschaltet: satzweise prüfen (ein behaltener Normalsatz steht dazwischen)
             fehlt = [x for t in (ein["beschreibung"], ein["ergebnis"]) for x in _saetze(t) if x not in txt]
+            fehlt += [s["neu"] for s in ein["regel"]["saetze"] if s["teil"] == "N" and _n(s["neu"]) not in txt]
+            fehlt += ["fällt weg: " + s["alt"] for s in ein["regel"]["saetze"] if s["alt"] and not s["neu"] and _n(s["alt"]) in txt]
             fehlt += [x for x in ein["regel"]["bleibt"] if _n(x) not in txt] + ["fällt weg: " + x for x in ein["regel"]["weg"] if _n(x) in txt]
         if fehlt:
             ein["aktiv"] = False

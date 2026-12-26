@@ -117,7 +117,7 @@ def ks_dateien(wurzel):
 
 # kaiscribe-wortlaut-training-n1: Reiter „Wortlautliste“ = eigenständiges Modul – kommt nur mit, wenn seine Dateien da sind
 # (spurlos entfernbar: Dateien löschen, nächstes einspielen spiegelt prog ohne sie)
-WORTLAUT_PROG = ('wortlaut_modul.py', 'wortlaut_liste.json')
+WORTLAUT_PROG = ('wortlaut_modul.py', 'wortlaut_hoeren.py', 'wortlaut_liste.json')
 
 
 def wortlaut_web_bauen(ziel):

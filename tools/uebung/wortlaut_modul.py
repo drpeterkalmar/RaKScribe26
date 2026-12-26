@@ -24,6 +24,12 @@ keine Patientendaten): je Zeile letzter Stand + bis zu 10 Versuche (STT-Rohtext,
 weg; Beschreibungs-/Ergebnissatz antippen und neu diktieren = nur dieser Satz (POST /api/wortlaut/aendern). Gerechnet mit
 source_code/wortlaut_regeln.py (gleicher Code wie die Kette der Ordi), gespeichert sofort: „kette“ = Ergebnis der Kette
 (unverändert), „wahl“/„saetze“ = was der Arzt geändert hat, beschreibung/ergebnis/normal_weg/text = gültiger Stand.
+Frei ändern (kaiscribe-wortlaut-frei-n1, Georg 26.12.2026 „wenn ich jede Zeile ändern könnte“ … „reinschreiben“): jeder Satz –
+Beschreibung, Ergebnis, Normalsatz – sprechen ODER schreiben, leer = fällt weg, „+ Satz“, „Zurück“ (verlauf). Die Automatik bleibt der
+Vorschlag; „trotzdem“ stellt die Wahl des Arztes darüber. Hörfehler: POST /api/wortlaut/verstehen (wortlaut_hoeren.py). Eintrag:
+  wahl {bleibt, weg, trotzdem} · saetze [{teil B|E|N, alt ("" = dazu), neu ("" = weg), q gesprochen|geschrieben}] ·
+  verstanden [{gehoert, verstanden, ganz, teil, satz}] · paare [{gehoert, richtig, zeile, quelle, bestaetigt, zeit}] (liest
+  der Auftrag „Hörfehler im echten Diktat“) · verlauf [Stand vor den letzten Änderungen].
 HARTE SPERRE wie der Dienst: keine ausgehende Verbindung, kein Unterprozess (tests/offline/test_wortlaut_modul.py).
 """
 from __future__ import annotations
@@ -35,11 +41,16 @@ import os
 import re
 import threading
 
+import wortlaut_hoeren as WH
+
 HIER = os.path.dirname(os.path.abspath(__file__))
 LISTE = os.path.join(HIER, "wortlaut_liste.json")
 WEB = os.path.join(HIER, "wortlaut_web")
 SCHALTER = "wortlaut_aus.txt"
 MAX_VERSUCHE = 10
+MAX_PAARE = 40
+MAX_VERLAUF = 5
+_STAND_FELDER = ("diktat", "roh", "kette", "hinweise", "abschnitte", "fassung", "wahl", "saetze", "verstanden", "bestaetigt")
 _KEY_RE = re.compile(r"^[^\x00-\x1f]{1,300}$")
 _SPERRE = threading.Lock()
 _CACHE: dict = {}
@@ -175,16 +186,22 @@ def _rechnen(dienst, z, e, geruest):
 
     def fn(WR):
         text = k["text"]
-        if w.get("bleibt") or w.get("weg") or ss:
+        if w.get("bleibt") or w.get("weg") or w.get("trotzdem") or ss:
             text = WR.wahl_anwenden(text, geruest, e.get("diktat") or "", WR.kern_aus(e.get("diktat") or "", z.get("befund") or "",
                                                                                      z.get("struktur") or ""),
-                                    w.get("bleibt") or [], w.get("weg") or [], ss, e.get("kuerzel"))
+                                    w.get("bleibt") or [], w.get("weg") or [], ss, e.get("kuerzel"), w.get("trotzdem") or [])
+        elif geruest:
+            text = WR.fuellung_text(text, geruest, e.get("diktat") or "", e.get("kuerzel"))
         return text, WR.normalsaetze(text, geruest) if geruest else []
     r = _wr(dienst, fn)
     text, normal = r if r else (k["text"], [])
     als = {n["als"] for n in normal if n["als"]}
-    neu = {(s["teil"], s["alt"]): s["neu"] for s in ss}
-    return (text, [neu.get(("B", s), s) for s in k["b"] if s not in als], [neu.get(("E", s), s) for s in k["e"]], normal)
+    neu = {(s["teil"], s["alt"]): s["neu"] for s in ss if s["alt"]}
+    tz = set(w.get("trotzdem") or [])
+    normal = [dict(n, **({"neu": neu[("N", n["satz"])], "weg": False, "als": ""} if ("N", n["satz"]) in neu else {}),
+                   **({"trotzdem": True} if n["satz"] in tz else {})) for n in normal]
+    return (text, *([s for s in [neu.get((t, s), s) for s in alt if s not in als] + [s["neu"] for s in ss if s["teil"] == t and not s["alt"]]
+                     if s] for t, alt in (("B", k["b"]), ("E", k["e"]))), normal)
 
 
 def _uebernehmen(e, r):
@@ -203,6 +220,9 @@ def ansicht(dienst, k, key, e):
     if not z or z.get("wort"):
         return aus
     aus["fehlt"] = fehlt(z, e.get("diktat"))
+    aus["zurueck"] = bool(e.get("verlauf"))
+    aus["verstanden"] = e.get("verstanden") or []
+    aus["pruefen"] = _unstimmig(dienst, e) if e.get("gefragt") and not e.get("bestaetigt") else []
     try:
         _t, aus["b"], aus["e"], aus["normal"] = _rechnen(dienst, z, dict(e, kuerzel=k), geruest_text(dienst, k, z))
     except Exception:   # noqa: BLE001 – ohne Satz-Ansicht bleibt die Zeile wie gespeichert lesbar
@@ -223,6 +243,48 @@ def _liste_str(x, n=20, laenge=400):
     return [str(s)[:laenge] for s in x[:n] if str(s).strip()] if isinstance(x, list) else None
 
 
+def _ks(dienst):
+    q = dienst.ks_quelle(None)[0] if dienst is not None else None
+    return q or None
+
+
+def _unstimmig(dienst, e):
+    try:
+        return WH.unstimmig(e, _ks(dienst))
+    except Exception:   # noqa: BLE001 – nur ein Hinweis, darf nie eine Zeile blockieren
+        return []
+
+
+def _merken(e):
+    """Stand vor der Änderung für „Zurück“."""
+    return (list(e.get("verlauf") or []) + [{x: e[x] for x in _STAND_FELDER if x in e}])[-MAX_VERLAUF:]
+
+
+def _verstanden(body, satz="", teil=""):
+    """Vom Browser zurückgegebene Paare aus /verstehen → [{gehoert, verstanden, ganz, teil, satz}]."""
+    v = body.get("verstanden")
+    if not isinstance(v, dict) or not isinstance(v.get("paare"), list):
+        return []
+    return [{"gehoert": str(p[0])[:200], "verstanden": str(p[1])[:200], "ganz": str(v.get("ganz") or "")[:2000], "teil": teil, "satz": satz}
+            for p in v["paare"][:6] if isinstance(p, (list, tuple)) and len(p) == 2]
+
+
+def _paar(e, key, gehoert, richtig, quelle):
+    """Paar (gehört, richtig) mitschreiben – ein Paar je gehörtem Text, das jüngste gilt."""
+    g, r = " ".join(gehoert.split()), " ".join(richtig.split())
+    if not g or not r or g.rstrip(".").lower() == r.rstrip(".").lower():
+        return
+    e["paare"] = ([p for p in e.get("paare") or [] if p.get("gehoert") != g] +
+                  [{"gehoert": g[:400], "richtig": r[:400], "zeile": key, "quelle": quelle, "bestaetigt": bool(e.get("bestaetigt")),
+                    "zeit": _jetzt()}])[-MAX_PAARE:]
+
+
+def _paare_weg(e, verstanden):
+    """Automatik zurückgenommen → deren unbestätigte Paare zählen nicht."""
+    g = {v.get("gehoert") for v in verstanden}
+    e["paare"] = [p for p in e.get("paare") or [] if not (p.get("quelle") == "automatisch" and p.get("gehoert") in g)]
+
+
 def speichern(dienst, k, key, body):
     basis, z = dienst.basis, zeile(key)
     if not z:
@@ -232,7 +294,8 @@ def speichern(dienst, k, key, body):
     with _SPERRE:
         d = stand_lesen(basis, k)
         e = d["zeilen"].get(key) or {}
-        versuche = list(e.get("versuche") or [])
+        versuche, alt_v = list(e.get("versuche") or []), e.get("verstanden") or []
+        n_ = [x for x in e.get("saetze") or [] if x.get("teil") == "N"]            # eigener Satz statt der Vorlage bleibt
         versuche.append({"roh": s("roh"), "diktat": s("diktat"), "zeit": _jetzt(), "ms": _zahl(body.get("ms"))})
         e = {"blatt": s("blatt", 80), "befund": z.get("befund", ""), "vorschlag": " ".join(
                 x for x in (z.get("beschreibung"), z.get("ergebnis")) if x),
@@ -243,11 +306,17 @@ def speichern(dienst, k, key, body):
              "abschnitte": _abschnitte({str(a)[:64]: v[:60000] for a, v in list((body.get("antworten") or {}).items())[:8]
                                         if isinstance(v, str)} if isinstance(body.get("antworten"), dict) else {}),
              "fassung": s("fassung", 20), "zeit": _jetzt(), "bestaetigt": False,
-             "versuche": versuche[-MAX_VERSUCHE:], **({"wahl": e["wahl"]} if e.get("wahl") else {})}   # Wahl bleibt
+             "versuche": versuche[-MAX_VERSUCHE:], **({"wahl": e["wahl"]} if e.get("wahl") else {}),   # Wahl bleibt
+             **({"saetze": n_} if n_ else {}), **({"paare": e["paare"]} if e.get("paare") else {}),
+             **({"verlauf": _merken(dict(e, kette=_kette(e)))} if (e.get("diktat") or "").strip() and not z.get("wort") else {})}
+        e["verstanden"] = _verstanden(body)
+        _paare_weg(e, alt_v)
+        for v in e["verstanden"]:
+            _paar(e, key, v["gehoert"], v["verstanden"], "automatisch")
         if not z.get("wort"):
             e["kette"] = dict(_kette(e), **{x: v for x, v in (("b", _liste_str(body.get("b"))), ("e", _liste_str(body.get("e"))))
                                             if v is not None})
-            if e.get("wahl"):
+            if e.get("wahl") or n_:
                 _uebernehmen(e, _rechnen(dienst, z, dict(e, kuerzel=k), ger))
         d["zeilen"][key] = e
         _stand_schreiben(basis, k, d)
@@ -259,9 +328,76 @@ def _satz_form(t):
     return (t[:1].upper() + t[1:] + ("" if t.endswith((".", "!", "?")) else ".")) if t else ""
 
 
+def _geschrieben(t):
+    """Getippt: gilt genau so, nur Leerzeichen und Schlusspunkt (ohne KI, ohne Fehlhör-Liste)."""
+    t = " ".join(re.sub(r"[⚠⟦⟧]", " ", str(t or "")).split()).lstrip("# ")[:400].strip()
+    return t + ("" if not t or t.endswith((".", "!", "?")) else ".")
+
+
+def _normal_wahl(dienst, z, e, ger, satz, soll, trotzdem):
+    """Normalsatz umschalten → Meldung ("" = gilt) oder None (Satz gibt es nicht). Ändert e["wahl"]/e["saetze"]."""
+    rechne = lambda **x: _rechnen(dienst, z, dict(e, **x), ger)[3]  # noqa: E731
+    ist = lambda n: next(x["weg"] for x in n if x["satz"] == satz)  # noqa: E731
+    if satz not in [n["satz"] for n in rechne()]:
+        return None
+    w = {x: [s for s in (e.get("wahl") or {}).get(x) or [] if s != satz] for x in ("bleibt", "weg", "trotzdem")}
+    ss = [s for s in e.get("saetze") or [] if not (s["teil"] == "N" and s["alt"] == satz)]
+    if ist(rechne(wahl=w, saetze=ss)) != (soll == "weg"):     # zurück auf die Kette = keine Wahl
+        w[soll].append(satz)
+        if ist(rechne(wahl=w, saetze=ss)) != (soll == "weg"):
+            if not trotzdem:
+                return "Passt nicht zum Befund – bleibt draußen" if soll == "bleibt" else "Selbst diktiert – bleibt"
+            w["trotzdem"].append(satz)
+            if ist(rechne(wahl=w, saetze=ss)) != (soll == "weg"):
+                return "Geht hier nicht"
+    if not w["trotzdem"]:
+        del w["trotzdem"]
+    e["wahl"], e["saetze"] = w, ss
+    return ""
+
+
+def _satz_aendern(e, z, key, body):
+    """Satz umschreiben/neu sprechen/dazu/weg → True bzw. None. Ändert e."""
+    teil, alt, schreiben = body.get("teil"), str(body.get("alt") or ""), bool(body.get("schreiben"))
+    neu = _geschrieben(body.get("neu")) if schreiben else _satz_form(body.get("neu"))
+    if teil not in ("B", "E", "N") or (not neu and (not schreiben or not alt)):
+        return None
+    q = "geschrieben" if schreiben else "gesprochen"
+    ss = [dict(s) for s in e.get("saetze") or []]
+    if teil == "N":
+        ss = [s for s in ss if not (s["teil"] == "N" and s["alt"] == alt)]
+        w = {x: [s for s in v if s != alt] for x, v in (e.get("wahl") or {}).items()}
+        if neu != alt:
+            ss.append({"teil": "N", "alt": alt, "neu": neu, "q": q})
+        e["wahl"] = w
+    else:
+        s = next((s for s in ss if s["teil"] == teil and s["neu"] and s["neu"] == alt), None)
+        if s is None and alt and alt not in e["kette"].get({"B": "b", "E": "e"}[teil], []):
+            return None
+        if s is None:
+            ss.append({"teil": teil, "alt": alt, "neu": neu, "q": q})
+        else:
+            s.update(neu=neu, q=q)
+        ss = [s for s in ss if s["neu"] != s["alt"]]
+        vorher = (s or {}).get("alt") or alt
+        if vorher and neu and not body.get("ohne_verstehen"):
+            _paar(e, key, vorher, neu, "Georg " + q if e["kuerzel"] == "rg" else e["kuerzel"] + " " + q)
+    e["saetze"] = ss
+    alt_v = [v for v in e.get("verstanden") or [] if v.get("satz") == alt and v.get("teil") == teil]
+    if alt_v and body.get("ohne_verstehen"):
+        _paare_weg(e, alt_v)
+    neu_v = [] if schreiben or not neu else _verstanden(body, neu, teil)
+    e["verstanden"] = [v for v in e.get("verstanden") or [] if v not in alt_v] + neu_v
+    for v in neu_v:
+        _paar(e, key, v["gehoert"], v["verstanden"], "automatisch")
+    e["versuche"] = (list(e.get("versuche") or []) + [{"roh": str(body.get("roh") or "")[:4000], "diktat": neu, "teil": teil, "q": q,
+                                                       "zeit": _jetzt()}])[-MAX_VERSUCHE:]
+    return True
+
+
 def aendern(dienst, k, key, body):
-    """Ein Normalsatz (satz + soll „bleibt“/„weg“) oder EIN Beschreibungs-/Ergebnissatz (teil „B“/„E“, alt, neu) → (Eintrag,
-    Meldung) bzw. None. Bestätigt/offen bleibt, wie es war; der letzte Stand gilt."""
+    """EINE Änderung an der Zeile → (Eintrag, Meldung) bzw. None. Bestätigt/offen bleibt, wie es war; der letzte Stand gilt.
+    {satz, soll „bleibt“/„weg“, trotzdem?} · {teil B/E/N, alt ("" = + Satz), neu ("" = weg, nur geschrieben), schreiben?} · {zurueck}"""
     z = zeile(key)
     if not z or z.get("wort"):
         return None
@@ -271,54 +407,70 @@ def aendern(dienst, k, key, body):
         e = d["zeilen"].get(key)
         if not e or not (e.get("diktat") or "").strip():
             return None
-        e = dict(e, kette=_kette(e))
-        meldung = ""
-        if body.get("soll") in ("bleibt", "weg"):
-            satz, soll = str(body.get("satz") or ""), body["soll"]
-            vorher = _rechnen(dienst, z, dict(e, kuerzel=k), ger)[3]
-            if satz not in [n["satz"] for n in vorher]:
+        e = dict(e, kette=_kette(e), kuerzel=k)
+        verlauf = _merken(e)
+        if body.get("zurueck"):
+            v = list(e.get("verlauf") or [])
+            if not v:
                 return None
-            w = {x: [s for s in (e.get("wahl") or {}).get(x) or [] if s != satz] for x in ("bleibt", "weg")}
-            ohne = _rechnen(dienst, z, dict(e, kuerzel=k, wahl=w), ger)[3]
-            if next(n["weg"] for n in ohne if n["satz"] == satz) != (soll == "weg"):     # zurück auf die Kette = keine Wahl
-                w[soll].append(satz)
-            r = _rechnen(dienst, z, dict(e, kuerzel=k, wahl=w), ger)
-            if next(n["weg"] for n in r[3] if n["satz"] == satz) != (soll == "weg"):
-                return e, ("Passt nicht zum Befund – bleibt draußen" if soll == "bleibt" else "Selbst diktiert – bleibt")
-            e["wahl"] = w
+            _paare_weg(e, [x for x in e.get("verstanden") or [] if x not in (v[-1].get("verstanden") or [])])
+            for x in _STAND_FELDER:
+                e.pop(x, None)
+            e.update(v[-1], verlauf=v[:-1])
         else:
-            teil, alt, neu = body.get("teil"), str(body.get("alt") or ""), _satz_form(body.get("neu"))
-            ss = [dict(s) for s in e.get("saetze") or []]
-            s = next((s for s in ss if s["teil"] == teil and s["neu"] == alt), None)
-            if not neu or (s is None and alt not in e["kette"].get({"B": "b", "E": "e"}.get(teil), [])):
-                return None
-            if s is None:
-                ss.append({"teil": teil, "alt": alt, "neu": neu})
+            if body.get("soll") in ("bleibt", "weg"):
+                m = _normal_wahl(dienst, z, e, ger, str(body.get("satz") or ""), body["soll"], bool(body.get("trotzdem")))
+                if m is None:
+                    return None
+                if m:
+                    e.pop("kuerzel")
+                    return e, m
             else:
-                s["neu"] = neu
-            e["saetze"] = [s for s in ss if s["neu"] != s["alt"]]
-            e["versuche"] = (list(e.get("versuche") or []) + [{"roh": str(body.get("roh") or "")[:4000], "diktat": neu, "teil": teil,
-                                                               "zeit": _jetzt()}])[-MAX_VERSUCHE:]
-            r = _rechnen(dienst, z, dict(e, kuerzel=k), ger)
+                if body.get("teil") == "N" and str(body.get("alt") or "") not in [n["satz"] for n in _rechnen(dienst, z, e, ger)[3]]:
+                    return None
+                if body.get("teil") == "N" and not str(body.get("neu") or "").strip() and body.get("schreiben"):     # leer = fällt weg
+                    if _normal_wahl(dienst, z, e, ger, str(body["alt"]), "weg", True) is None:
+                        return None
+                elif not _satz_aendern(e, z, key, body):
+                    return None
+            e["verlauf"] = verlauf
+        r = _rechnen(dienst, z, e, ger)
+        e.pop("kuerzel")
         e["zeit"] = _jetzt()
         if e.get("bestaetigt"):
             e["bestaetigt_zeit"] = e["zeit"]
         d["zeilen"][key] = _uebernehmen(e, r)
         _stand_schreiben(dienst.basis, k, d)
-    return e, meldung
+    return e, ""
 
 
-def bestaetigen(basis, k, key):
+def bestaetigen(basis, k, key, dienst=None):
+    """Zeile bestätigen → True, False (nichts da) oder Hinweise (Liste: noch offen gelassen; nochmals bestätigen gilt)."""
     with _SPERRE:
         d = stand_lesen(basis, k)
         e = d["zeilen"].get(key)
         if not e or not (e.get("diktat") or "").strip():
             return False
         if not e.get("bestaetigt"):
+            h = _unstimmig(dienst, e) if dienst is not None else []
+            if h and e.get("gefragt") != h:
+                e["gefragt"] = h
+                _stand_schreiben(basis, k, d)
+                return h
             e["bestaetigt"] = True
             e["bestaetigt_zeit"] = _jetzt()
+            for p in e.get("paare") or []:
+                p["bestaetigt"] = True
             _stand_schreiben(basis, k, d)
     return True
+
+
+def verstehen(dienst, k, key, body):
+    """Erkanntes gegen die Zeile lesen (vor der Kette bzw. vor dem Ersetzen eines Satzes) → siehe wortlaut_hoeren.verstehen."""
+    z = zeile(key)
+    ant = body.get("antwort")
+    return WH.verstehen(z, str(body.get("diktat") or "")[:2000], [x for x in (_CACHE.get("zeilen") or {}).values()], _ks(dienst),
+                        str(body.get("satz") or "")[:400], str(ant)[:4000] if ant is not None else None)
 
 
 def _zahl(x):
@@ -456,12 +608,14 @@ def befund(dienst, k, key, diktat, antworten):
         _abschnitt_merken(p["id"], p["prompt"])
     if aus["prompts"]:
         aus["system_beschreibung"] = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
+    voll = (_wr(dienst, lambda WR: WR.fuellung_text(aus["text"], g, diktat, k)) if g else None) or aus["text"]
     bereiche = [tuple(x) for k2 in ("diktiert", "gekoppelt") for x in st.get(k2) or []
                 if isinstance(x, (list, tuple)) and len(x) == 2]
-    aus["normal"] = (_wr(dienst, lambda WR: WR.normalsaetze(aus["text"], g)) if g else None) or []
+    aus["normal"] = (_wr(dienst, lambda WR: WR.normalsaetze(voll, g)) if g else None) or []
     aus.update(auswerten(aus["text"], g, bereiche, [n["als"] for n in aus["normal"] if n["als"]]))
     if aus["normal"]:
         aus["normal_weg"] = [n["satz"] for n in aus["normal"] if n["weg"]]
+    aus["text"] = voll
     aus["fehlt"] = fehlt(z, diktat)
     return aus
 
@@ -551,9 +705,15 @@ def post(h, pfad, body):
         if r is None:
             return h._json(409, {"fehler": "satz"})
         d.zaehler.zaehlen(k, "wortlaut_aendern")
-        return h._json(200, {"ok": not r[1], "meldung": r[1], "zeile": ansicht(d, k, key, r[0])})
+        return h._json(200, {"ok": not r[1], "meldung": r[1], "trotzdem": bool(r[1]) and not body.get("trotzdem"), "zeile": ansicht(d, k, key, r[0])})
+    if pfad == "/api/wortlaut/verstehen":
+        if not str(body.get("diktat") or "").strip():
+            return h._json(400, {"fehler": "eingabe"})
+        return h._json(200, verstehen(d, k, key, body))
     if pfad == "/api/wortlaut/bestaetigen":
-        ok = bestaetigen(d.basis, k, key)
+        ok = bestaetigen(d.basis, k, key, d)
+        if isinstance(ok, list):
+            return h._json(200, {"ok": False, "pruefen": ok})
         if ok:
             d.zaehler.zaehlen(k, "wortlaut_bestaetigt")
         return h._json(200 if ok else 409, {"ok": ok})

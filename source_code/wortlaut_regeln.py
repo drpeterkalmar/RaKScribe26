@@ -7,17 +7,26 @@ georg_wortlaute.json; hier wird sie angewendet – in der Übungsliste (sofort, 
 Ordi und Übung (nur_befund._rendern_kern, direkt VOR dem Schlussschritt Normalsatz-Abgleich), also EIN Code für beide.
 
 regel = {"untersuchung": Titel ohne Seite, "kern": [Diagnose-Wörter ohne Grad/Seite/Höhe/Zahl], "bleibt": [Normalsatz …],
-         "weg": [Normalsatz …], "saetze": [{"teil": "B"|"E", "alt": Satz der Kette, "neu": Satz des Arztes}]}
+         "weg": [Normalsatz …], "saetze": [{"teil": "B"|"E"|"N", "alt": Satz der Kette, "neu": Satz des Arztes}],
+         "trotzdem": [Normalsatz …], "satz": Diagnosesatz der Zeile}
+saetze (kaiscribe-wortlaut-frei-n1, Georg 26.12.2026 „wenn ich jede Zeile ändern könnte“): alt leer = „+ Satz“, neu leer = Satz fällt
+weg, teil N = eigener Satz statt des Vorlagensatzes alt. trotzdem = Wahl gegen den Vorschlag der Automatik („trotzdem behalten“/
+„trotzdem weg“, Georg 26.12.2026 09:15 „Falls es einmal nicht stimmt muss ich es ändern können“).
 
 Sicherheit:
 - gleiche Untersuchung UND diktierte, nicht verneinte Diagnose; Grad und Seite sind egal (nur für bleibt/weg).
-- „bleibt“ nur für Sätze der Vorlage dieser Untersuchung. Ein ANDERER Befund, der dem Satz widerspricht, gewinnt; danach läuft
-  immer der Normalsatz-Abgleich (harter Widerspruch, z. B. „Gelenkspalt normal weit“ neben Coxarthrose → Satz fällt).
-- „weg“ nimmt nie einen diktierten Satz heraus.
+- „bleibt“ nur für Sätze der Vorlage dieser Untersuchung. Eine ANDERE Diagnose im selben Befund, die dem Satz widerspricht,
+  gewinnt immer (Regel normalsatz-endgueltig, Georg 20.12.2026) – auch über „trotzdem“ und über eigene Sätze statt der Vorlage.
+- Ohne „trotzdem“ entscheidet danach der Normalsatz-Abgleich (harter Widerspruch, z. B. „Gelenkspalt normal weit“ neben Coxarthrose
+  → Satz fällt). Mit „trotzdem“ gilt die Wahl des Arztes gegen SEINE eigene Diagnose der Zeile: der Satz bleibt stehen.
+- „weg“ nimmt einen selbst diktierten Satz nur mit „trotzdem“ heraus (er hat genau das in der Zeile so entschieden).
+- „+ Satz“ und „Satz fällt weg“ gelten nur, wenn heute derselbe Diagnosesatz diktiert ist (gleicher Grad, Seite von heute); der
+  letzte Ergebnispunkt fällt nie.
 - „saetze“: nur wenn genau der ersetzte Satz wieder dasteht (gleicher Grad); Seite kommt aus dem heutigen Satz, Grad/Zahl/neue
   Befunde müssen im heutigen Diktat stehen – sonst bleibt der Satz der Kette.
+- Harnblase: der Füllungszustand allein („mäßiggradig gefüllt“) nimmt „glatt begrenzt, endoluminal unauffällig“ nicht mehr heraus.
 - nur Kürzel aus nur_befund_regeln.json → wortlaut_antippen.kuerzel (rg; kp aus).
-Tests: tests/offline/test_wortlaut_antippen.py
+Tests: tests/offline/test_wortlaut_antippen.py, tests/offline/test_wortlaut_frei.py
 """
 from __future__ import annotations
 
@@ -37,6 +46,9 @@ _FUELL = {"der", "die", "das", "des", "dem", "den", "ein", "eine", "einer", "ein
           "bild", "art", "hoehe", "bereich", "befund"}
 _VERNEINT = re.compile(r"(?<![\wäöüß])(?:kein\w*|ohne|nicht|frei\s+von|ausschluss)(?![\wäöüß])", re.I)
 _ANDERS = re.compile(r"(?<![\wäöüß])(?:zustand\s+nach|status\s+post|z\.\s?n\.|st\.\s?p\.|verdacht|fraglich\w*|v\.\s?a\.)", re.I)
+_STATUS = re.compile(r"(?<![\wäöüß])(?:zustand\s+nach|status\s+post|z\.\s?n\.|st\.\s?p\.)", re.I)
+_TEP = re.compile(r"(?<![\wäöüß])(h|hüft|k|knie)(?:gelenks?)?[-\s]?(?:tep|totalendoprothesen?|endoprothesen?)(?![\wäöüß])", re.I)
+_FUELLUNG = re.compile(r"^(?:die\s+)?harnblase\s+(?:ist\s+)?(?:(?!mit\b|von\b|durch\b|kaum\b|nicht\b|un|kein)[\wäöüß-]+\s+){0,3}gefüllt$", re.I)
 _EINSCHR = re.compile(r"^(?:ansonsten|im\s+übrigen|sonst|übrige[nrs]?)\s+", re.I)
 _KOPF = re.compile(r"^\s*[A-ZÄÖÜ][\wäöüß-]{1,30}:\s+")
 
@@ -66,7 +78,8 @@ def _stamm(w):
 
 def kern_woerter(satz):
     """Inhaltswörter ohne Grad, Seite, Höhe, Strahl, Zahl (normalisiert, ohne Beugung)."""
-    t = _SEITE_VORN.sub(" ", _ohne_kl(satz))
+    t = _TEP.sub(lambda m: " hüfttep " if m.group(1).lower()[0] == "h" else " knietep ", _ohne_kl(satz))
+    t = _SEITE_VORN.sub(" ", _STATUS.sub(" ", t))
     t = _SEITE.sub(" ", t)
     for muster, fl in ((sb.HOEHE, 0), (sb.STRAHL, re.I), (r"\b" + sb.ZAHL, re.I), (r"\b" + sb.GRAD + r"\b", re.I)):
         t = re.sub(muster, " ", t, flags=fl)
@@ -79,8 +92,9 @@ def kern_woerter(satz):
 
 def kern(satz, befund="", struktur=""):
     """Diagnose-Kern eines diktierten Satzes: trifft er den Namen der Listen-Zeile („Coxarthrose“, „Arthrose“ + „STT-Gelenk“),
-    nur diese Wörter – sonst alle Inhaltswörter."""
+    nur diese Wörter – sonst alle Inhaltswörter. „Status post …“/„Zustand nach …“ zählt als eigenes Kennwort STATUS."""
     d = kern_woerter(satz)
+    st = [STATUS] if d and _STATUS.search(satz or "") else []
 
     def treffer(name):
         aus = []
@@ -93,19 +107,25 @@ def kern(satz, befund="", struktur=""):
         return aus or None
     k = treffer(befund)
     if not k:
-        return d
+        return st + d
     for x in treffer(struktur) or []:
         if x not in k:
             k.append(x)
-    return k
+    return st + k
+
+
+STATUS = "status post"
 
 
 def passt(k, satz):
     """Diagnose-Kern steht (nicht verneint, gleicher Status) in diesem diktierten Satz."""
-    if not k or _VERNEINT.search(satz or "") or _ANDERS.search(satz or ""):
+    if not k or _VERNEINT.search(satz or ""):
+        return False
+    rest = _STATUS.sub(" ", satz or "") if STATUS in k else satz or ""
+    if _ANDERS.search(rest) or (STATUS in k and not _STATUS.search(satz or "")):
         return False
     w = kern_woerter(satz)
-    return all(x in w for x in k)
+    return all(x in w for x in k if x != STATUS)
 
 
 # ───────────────────────────── Sätze eines Abschnitts ─────────────────────────────
@@ -182,6 +202,103 @@ def _widerspricht(x, andere):
     return any(br.widerspruch_saetze(x, br.widerspruch_befunde(b)) for b in andere)
 
 
+def _frei(x, andere, titel=""):
+    """Keine ANDERE Diagnose des Befunds widerspricht Satz x (auch nicht der Normalsatz-Abgleich, nur mit den anderen gerechnet)."""
+    if _widerspricht(x, andere):
+        return False
+    if not andere:
+        return True
+    w = {y for y in kern_woerter(x) if len(y) >= 7}
+    if any(w & set(kern_woerter(b)) and not ng.vorlagen_normalsatz(b) and not _VERNEINT.search(b) for b in andere):
+        return False                                       # dieselbe Struktur anders beschrieben („Verschmälerung des Gelenkspalts“)
+    zeilen = "\n".join(andere)
+    neu, _h = ng.normalsatz_abgleich(f"## {titel or 'Untersuchung'}\n\n## Befund\n{x}\n{zeilen}\n\n## Ergebnis\n{zeilen}", None,
+                                     geschuetzt=andere, immer=True)
+    return norm(x) in {norm(y) for t in ng._abschnitte(neu) for _z, _a, _e, y in _saetze(t, ng._rest_abschnitt(t)[0])}
+
+
+def _ersetzen(t, idx_teil, alt, neu):
+    """Satz alt im Befund (0)/Ergebnis (1) durch neu ersetzen (leer = heraus) → True, wenn er da war."""
+    for zi, a, e, y in _saetze(t, ng._rest_abschnitt(t)[idx_teil]):
+        nr = ng._NUM.match(y)
+        rumpf = y[nr.end():] if nr else y
+        if norm(rumpf) != norm(alt) and not (idx_teil == 0 and _variante(alt, rumpf)):
+            continue
+        z = t["zeilen"][zi]
+        if neu:
+            t["zeilen"][zi] = z[:a] + (nr.group(0) if nr else "") + neu + z[e:]
+        elif idx_teil:
+            if not (z[:a] + z[e:]).strip():
+                del t["zeilen"][zi]
+            else:
+                t["zeilen"][zi] = (z[:a] + z[e:]).strip()
+        else:
+            _heraus(t, zi, a, e)
+        return True
+    return False
+
+
+def _dazu(t, g, teil, neu):
+    """„+ Satz“: Beschreibung hinter den letzten Satz, der nicht aus der Vorlage ist; Ergebnis als weiterer Punkt. Schon da → nichts."""
+    i = 0 if teil == "B" else 1
+    idx = ng._rest_abschnitt(t)[i]
+    da = _saetze(t, idx)
+    if norm(neu) in {norm(y) for _z, _a, _e, y in da}:
+        return False
+    if teil == "B":
+        vorlage = {norm(x[3]) for x in _saetze(g, ng._rest_abschnitt(g)[0])} if g else set()
+        eigene = [s for s in da if norm(s[3]) not in vorlage and not any(_variante(v, s[3]) for v in vorlage)]
+        if eigene:
+            zi, _a, e, _y = eigene[-1]
+            z = t["zeilen"][zi]
+            t["zeilen"][zi] = (z[:e].rstrip() + " " + neu + " " + z[e:].lstrip()).strip()
+            return True
+    ei = next((k for k, z in enumerate(t["zeilen"]) if z.strip().lower().rstrip(":") == ("## befund" if i == 0 else "## ergebnis")), None)
+    ziel = (da[-1][0] + 1) if da and i else (ei + 1 if ei is not None else (len(t["zeilen"]) if i else 1))
+    t["zeilen"].insert(ziel, neu)
+    return True
+
+
+def fuellung(teile, gt, dikt, titel_egal=False):
+    """Georg 26.12.2026 (Zeile Harnblase/Füllungszustand): „Die Harnblase mäßiggradig gefüllt.“ sagt nur etwas über die Füllung –
+    der Normalsatz „Die Harnblase glatt begrenzt, endoluminal unauffällig.“ bleibt, solange kein anderer Blasen-Befund da ist.
+    Ändert teile → [Normalsätze, die stehen bleiben]."""
+    fest = []
+    f = [d for d in dikt if _FUELLUNG.match(norm(d))]
+    if not f or any(re.search(r"blase|harnstau|restharn", d, re.I) for d in dikt if d not in f):
+        return fest
+    for t in teile:
+        g = _abschnitt_zu(gt, t["titel"]) or (gt[0] if titel_egal and len(gt) == 1 and len(teile) == 1 else None)
+        if g is None:
+            continue
+        bef, erg = ng._rest_abschnitt(t)
+        da = _saetze(t, bef)
+        voll = next((s for s in da if _FUELLUNG.match(norm(s[3]))), None)
+        if voll is None or any(re.search(r"blase", y, re.I) and not _FUELLUNG.match(norm(y)) for _z, _a, _e, y in _saetze(t, erg)):
+            continue
+        for _z, _a, _e, x in _saetze(g, ng._rest_abschnitt(g)[0]):
+            if not re.match(r"(?:die\s+)?harnblase\b", x, re.I) or not re.search(r"unauffällig|glatt", x, re.I):
+                continue
+            if any(re.match(r"(?:die\s+)?harnblase\b", y, re.I) and norm(y) != norm(x) and not _FUELLUNG.match(norm(y)) for _q, _r, _s, y in da):
+                continue
+            if norm(x) not in {norm(s[3]) for s in da}:
+                z = t["zeilen"][voll[0]]
+                t["zeilen"][voll[0]] = (z[:voll[2]].rstrip() + " " + x + " " + z[voll[2]:].lstrip()).strip()
+                da = _saetze(t, ng._rest_abschnitt(t)[0])
+            fest.append(x)
+    return fest
+
+
+def fuellung_text(text, geruest, diktat, kuerzel=None):
+    """Übungsliste: dasselbe auf einen fertigen Text (die live-Fassung kann älter sein). Ohne Anlass Zeichen für Zeichen gleich."""
+    if not an(kuerzel):
+        return text
+    teile = ng._abschnitte(text)
+    vor = [list(t["zeilen"]) for t in teile]
+    fuellung(teile, ng._abschnitte(geruest or ""), br_saetze(diktat), True)
+    return _text(teile) if [t["zeilen"] for t in teile] != vor else text
+
+
 def satz_uebertragen(alt, neu, heute, diktat):
     """Neu diktierter Satz des Arztes für den heutigen Satz `heute` (gleich `alt` bis auf die Seite) → Satz oder None.
     Nie Grad, Seite, Zahl oder einen neuen Befund aus dem Übungsdiktat übernehmen."""
@@ -213,15 +330,18 @@ def _text(teile):
     return "\n\n\n".join(re.sub(r"\n{3,}", "\n\n", "\n".join(t["zeilen"])).strip() for t in teile).strip()
 
 
-def _anwenden(t, g, dikt, k, bleibt, weg, saetze):
-    """Eine Regel auf einen Abschnitt → ([behaltene Normalsätze], [neue Sätze])."""
+def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=""):
+    """Eine Regel auf einen Abschnitt → ([behaltene Normalsätze], [neue Sätze]). trotzdem: Wahl gegen den Vorschlag; Sätze, die der
+    Schlussschritt deshalb stehen lassen muss, kommen nach trotz. satz: Diagnosesatz der Zeile (für „+ Satz“/„fällt weg“)."""
+    tz = {norm(x) for x in trotzdem}
+    trotz = [] if trotz is None else trotz
     fest, neue = [], []
     d_n = {norm(d) for d in dikt}
     vorlage = {norm(x[3]) for x in _saetze(g, ng._rest_abschnitt(g)[0])} if g else set()
     bef, erg = ng._rest_abschnitt(t)
     andere = [d for d in dikt if not passt(k, d)] + [x for _z, _a, _e, x in _saetze(t, erg) if not passt(k, x)]
     for x in weg:
-        if norm(x) not in vorlage or norm(x) in d_n:
+        if norm(x) not in vorlage or (norm(x) in d_n and norm(x) not in tz):
             continue
         for zi, a, e, y in reversed(_saetze(t, ng._rest_abschnitt(t)[0])):
             if norm(y) == norm(x) or _variante(x, y):
@@ -237,7 +357,35 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze):
         elif norm(x) not in {norm(s[3]) for s in da} and not _hinein(t, g, x):
             continue
         fest.append(norm(x))
+        if norm(x) in tz and _frei(x, andere, t["titel"]):
+            trotz.append(x)
+    dd = [d for d in dikt if passt(k, d)]
+    heute = next((d for d in dd if satz and satz_uebertragen(satz, satz, d, " ".join(dd)) is not None), None)
     for s in saetze:
+        s_alt, s_neu = s.get("alt") or "", s.get("neu") or ""
+        if s.get("teil") == "N":
+            n = satz_uebertragen(s_alt, s_neu, s_alt, " ".join(dd)) if s_neu and norm(s_alt) in vorlage else None
+            if n is None or not (_frei(n, andere, t["titel"]) and _frei(s_alt, andere, t["titel"])):
+                continue
+            if not any(norm(y[3]) == norm(s_alt) or _variante(s_alt, y[3]) for y in _saetze(t, ng._rest_abschnitt(t)[0])):
+                _hinein(t, g, s_alt)
+            if _ersetzen(t, 0, s_alt, n):
+                neue.append(n)
+                trotz.append(n)
+            continue
+        if not s_alt:
+            n = satz_uebertragen(satz, s_neu, heute, " ".join(dd)) if heute and s_neu else None
+            if n and _frei(n, andere, t["titel"]) and _dazu(t, g, s.get("teil"), n):
+                neue.append(n)
+            continue
+        if not s_neu:
+            i = 0 if s.get("teil") == "B" else 1
+            alle = _saetze(t, ng._rest_abschnitt(t)[i])
+            ziel = next((y for _z, _a, _e, y in alle if heute and satz_uebertragen(s_alt, s_alt, ng._NUM.sub("", y), " ".join(dd))), None)
+            rest = [y for tl in ng._rest_abschnitt(t) for _z, _a, _e, y in _saetze(t, tl) if y is not ziel]
+            if ziel and (i == 0 or len(alle) > 1) and any(passt(k, y) for y in rest):
+                _ersetzen(t, i, ng._NUM.sub("", ziel), "")
+            continue
         for zi, a, e, y in _saetze(t, ng._rest_abschnitt(t)[0 if s.get("teil") == "B" else 1]):
             nr = ng._NUM.match(y)
             rumpf = y[nr.end():] if nr else y
@@ -251,9 +399,10 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze):
     return fest, neue
 
 
-def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None):
+def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None):
     """Bestätigte Regeln auf den Stand der Kette → (intern, behaltene Normalsätze (normiert), neue Sätze). Ohne passende Regel
-    bleibt der Text Zeichen für Zeichen gleich."""
+    bleibt der Text Zeichen für Zeichen gleich. trotz (Liste) bekommt Sätze, die der Normalsatz-Abgleich danach stehen lässt."""
+    trotz = [] if trotz is None else trotz
     if not an(kuerzel) or not (intern or "").strip() or not dikt:
         return intern, [], []
     if eintraege is None:
@@ -263,7 +412,7 @@ def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None):
     regeln = [e for e in eintraege if isinstance(e.get("regel"), dict) and str(e.get("kuerzel") or "").lower() == k_
               and e["regel"].get("kern")]
     if not regeln:
-        return intern, [], []
+        return _nur_fuellung(intern, geruest, dikt, trotz)
     # genauere Diagnose und jüngere Bestätigung zuletzt = gewinnt
     regeln.sort(key=lambda e: (len(e["regel"]["kern"]), str(e.get("datum") or ""), str(e.get("id") or "")))
     teile, gt = ng._abschnitte(intern), ng._abschnitte(geruest or "")
@@ -276,26 +425,37 @@ def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None):
         g = _abschnitt_zu(gt, t["titel"])
         if g is None or not hier:
             continue
-        stand, saetze, k_alle = {}, [], []
+        stand, mit = {}, []
         for e in regeln:
             r = e["regel"]
             if titel_schluessel(t["titel"]) != titel_schluessel(r.get("untersuchung")) or not any(passt(r["kern"], d) for d in hier):
                 continue
             for x in r.get("weg") or []:
-                stand[norm(x)] = (x, "weg", r["kern"])
+                stand[norm(x)] = (x, "weg", r)
             for x in r.get("bleibt") or []:
-                stand[norm(x)] = (x, "bleibt", r["kern"])
-            saetze += r.get("saetze") or []
-            k_alle.append(r["kern"])
+                stand[norm(x)] = (x, "bleibt", r)
+            mit.append(r)
         vorher = list(t["zeilen"])
-        for x, was, k in stand.values():
-            f, _n = _anwenden(t, g, hier, k, [x] if was == "bleibt" else [], [x] if was == "weg" else [], [])
+        for x, was, r in stand.values():
+            f, _n = _anwenden(t, g, hier, r["kern"], [x] if was == "bleibt" else [], [x] if was == "weg" else [], [],
+                              r.get("trotzdem") or [], trotz)
             fest += f
-        if saetze:
-            _f, n = _anwenden(t, g, hier, k_alle[-1], [], [], saetze)
-            neue += n
+        for r in mit:
+            if r.get("saetze"):
+                _f, n = _anwenden(t, g, hier, r["kern"], [], [], r["saetze"], (), trotz, r.get("satz") or "")
+                neue += n
         getan = getan or t["zeilen"] != vorher
-    return (_text(teile) if getan else intern), fest, neue
+    aus = _text(teile) if getan else intern
+    aus, f, _n = _nur_fuellung(aus, geruest, dikt, trotz)
+    return aus, fest + f, neue
+
+
+def _nur_fuellung(intern, geruest, dikt, trotz):
+    teile = ng._abschnitte(intern)
+    vor = [list(t["zeilen"]) for t in teile]
+    f = fuellung(teile, ng._abschnitte(geruest or ""), dikt)
+    trotz += f
+    return (_text(teile) if [t["zeilen"] for t in teile] != vor else intern), [norm(x) for x in f], []
 
 
 def vom_arzt_behalten(satz, diagnose):
@@ -305,20 +465,53 @@ def vom_arzt_behalten(satz, diagnose):
                for e in bs.georg_eintraege() if isinstance(e.get("regel"), dict))
 
 
-def wahl_anwenden(text, geruest, diktat, k, bleibt=(), weg=(), saetze=(), kuerzel=None):
-    """Übungsliste: Antippen/neu Diktiertes auf den angezeigten Text (eine Untersuchung) – gleicher Weg wie anwenden(), danach
-    der Normalsatz-Abgleich. saetze gelten hier wörtlich (der Arzt hat genau diesen Satz gerade ersetzt). → Text."""
+def wahl_anwenden(text, geruest, diktat, k, bleibt=(), weg=(), saetze=(), kuerzel=None, trotzdem=()):
+    """Übungsliste: Antippen/Umschreiben/neu Diktiertes auf den angezeigten Text (eine Untersuchung) – gleicher Weg wie anwenden(),
+    danach der Normalsatz-Abgleich. saetze gelten hier wörtlich (der Arzt hat genau diesen Satz gerade geändert). → Text."""
     teile, gt = ng._abschnitte(text), ng._abschnitte(geruest or "")
     dikt = br_saetze(diktat)
+    trotz = fuellung(teile, gt, dikt, True) if an(kuerzel) else []
     for t in teile:
         g = _abschnitt_zu(gt, t["titel"]) or (gt[0] if len(gt) == 1 and len(teile) == 1 else None)
-        if g is not None:
-            _anwenden(t, g, dikt, k, list(bleibt), list(weg), [])
-    neu = _text(teile) if bleibt or weg else text
+        if g is None:
+            continue
+        tz = {norm(x) for x in trotzdem}
+        _anwenden(t, g, dikt, k, [x for x in bleibt if norm(x) not in tz], list(weg), [], trotzdem)
+        for x in [x for x in bleibt if norm(x) in tz]:          # „trotzdem behalten“: gegen jeden Widerspruch
+            _vorlage_hinein(t, g, x)
+            trotz.append(x)
+        for s in saetze:
+            if s.get("teil") == "N" and s.get("neu") and _vorlage_hinein(t, g, s["alt"]):
+                _ersetzen(t, 0, s["alt"], s["neu"])
+    neu = _text(teile)
     for s in saetze:
-        neu = _satz_tauschen(neu, s)
-    neu, _h = ng.normalsatz_abgleich(neu, kuerzel, geschuetzt=dikt + [s["neu"] for s in saetze])
+        if s.get("teil") != "N" and s.get("alt"):
+            neu = _satz_tauschen(neu, s)
+    dazu = [s for s in saetze if s.get("teil") != "N" and not s.get("alt") and s.get("neu")]
+    if dazu:
+        teile = ng._abschnitte(neu)
+        for s in dazu:
+            if teile:
+                _dazu(teile[0], gt[0] if gt else None, s["teil"], s["neu"])
+        neu = _text(teile)
+    if any(s.get("teil") == "E" and not (s.get("alt") and s.get("neu")) for s in saetze):
+        neu = br.ergebnis_nummerieren(neu)
+    eigene = [x for s in saetze for x in [s["neu"]] + br_saetze(s["neu"]) if x]
+    neu, _h = ng.normalsatz_abgleich(neu, kuerzel, geschuetzt=dikt + eigene + trotz, entschieden=[norm(x) for x in trotz + eigene])
     return neu
+
+
+def _vorlage_hinein(t, g, x):
+    """Vorlagensatz x steht (wieder) wörtlich im Befund."""
+    da = _saetze(t, ng._rest_abschnitt(t)[0])
+    if norm(x) in {norm(y[3]) for y in da}:
+        return True
+    v = next((y for y in da if _variante(x, y[3])), None)
+    if v:
+        z = t["zeilen"][v[0]]
+        t["zeilen"][v[0]] = z[:v[1]] + x + z[v[2]:]
+        return True
+    return _hinein(t, g, x)
 
 
 def br_saetze(text):
@@ -327,6 +520,10 @@ def br_saetze(text):
 
 def _satz_tauschen(text, s):
     teile = ng._abschnitte(text)
+    if not s["neu"]:                                            # Satz fällt weg
+        for t in teile:
+            if _ersetzen(t, 0 if s.get("teil") == "B" else 1, s.get("alt") or "", ""):
+                return _text(teile)
     for t in teile:
         for zi, a, e, y in _saetze(t, ng._rest_abschnitt(t)[0 if s.get("teil") == "B" else 1]):
             nr = ng._NUM.match(y)
@@ -341,9 +538,10 @@ def _satz_tauschen(text, s):
 
 
 def diagnosesatz(diktat):
-    """Erster diktierter Befundsatz (kein Normalsatz, nicht verneint, kein „Zustand nach …“) oder None."""
-    return next((x for x in br_saetze(diktat) if ng.ergebnisrelevant_nb_schwach(x) and not ng.vorlagen_normalsatz(x)
-                 and not _VERNEINT.search(x) and not _ANDERS.search(x)), None)
+    """Erster diktierter Befundsatz (kein Normalsatz, nicht verneint); „Status post …“ nur, wenn es keinen anderen gibt. Sonst None."""
+    da = [x for x in br_saetze(diktat) if ng.ergebnisrelevant_nb_schwach(x) and not ng.vorlagen_normalsatz(x) and not _VERNEINT.search(x)]
+    return next((x for x in da if not _ANDERS.search(x)), None) or \
+        next((x for x in da if _STATUS.search(x) and not _ANDERS.search(_STATUS.sub(" ", x))), None)
 
 
 def kern_aus(diktat, befund="", struktur=""):
@@ -351,7 +549,7 @@ def kern_aus(diktat, befund="", struktur=""):
     return kern(d, befund, struktur) if d else []
 
 
-def regel_bauen(titel, geruest, text, diktat, befund, struktur, bleibt, weg, saetze):
+def regel_bauen(titel, geruest, text, diktat, befund, struktur, bleibt, weg, saetze, trotzdem=()):
     """Bestätigte Zeile → regel (None, wenn nichts Übertragbares gewählt ist). Übernommen wird, was im bestätigten Text wirklich
     so steht: „bleibt“ nur, wenn der Satz dasteht, „weg“ nur, wenn er fehlt."""
     ist = {norm(n["satz"]): n["weg"] for n in normalsaetze(text, geruest)}
@@ -359,4 +557,9 @@ def regel_bauen(titel, geruest, text, diktat, befund, struktur, bleibt, weg, sae
          "bleibt": [x for x in bleibt if ist.get(norm(x)) is False],
          "weg": [x for x in weg if ist.get(norm(x)) is True],
          "saetze": [{x: s[x] for x in ("teil", "alt", "neu")} for s in saetze]}
+    tz = [x for x in trotzdem if x in r["bleibt"] or x in r["weg"]]
+    if tz:
+        r["trotzdem"] = tz
+    if any(s["teil"] != "N" and not (s["alt"] and s["neu"]) for s in r["saetze"]):
+        r["satz"] = diagnosesatz(diktat) or ""
     return r if r["kern"] and (r["bleibt"] or r["weg"] or r["saetze"]) else None

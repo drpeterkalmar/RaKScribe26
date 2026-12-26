@@ -2860,10 +2860,11 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         st.beschreibungen = list(b.beschreibungen)
         st.prompts = list(b.prompts)
         st.hinweise_beschreibung = list(b.hinweise)
-    entschieden = []
+    entschieden, trotz = [], []
     if wr is not None and bs is not None and intern_neu.strip() and wr.an(kuerzel):
         # kaiscribe-wortlaut-antippen-n1 (Georg 25.12.2026 „fällt weg ändern“): bestätigte Wahl je Untersuchung + Diagnose
-        intern_neu, entschieden, n_ = wr.anwenden(intern_neu, intern, dikt, kuerzel)
+        intern_neu, entschieden, n_ = wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz)
+        entschieden = list(entschieden) + [wr.norm(x) for x in trotz]      # kaiscribe-wortlaut-frei-n1: „trotzdem behalten“
         gek = gek + n_
     if m_idx:                                   # Mammo-Abschnitte wieder an ihre Stelle
         rest_t, k, zus = ng._abschnitte(intern_neu), 0, []
@@ -2883,7 +2884,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # Struktur/Seite raus bzw. gekürzt; diktierte Sätze bleiben (Widerspruch dort → Prüfzeile)
     intern_neu, ns_h = ng.normalsatz_abgleich(intern_neu, kuerzel,
                                               geschuetzt=[_um(s.text, um) for s in D if s.herkunft != "senf"]
-                                              + [op[2] for op in ops if op[0] == "ersetzen" and op[2]],
+                                              + [op[2] for op in ops if op[0] == "ersetzen" and op[2]] + trotz,
                                               entschieden=entschieden)
     if _ansage_an(kuerzel):                    # RH11 (Georg 25.12.2026): auffällige Funktionsaufnahmen ↔ Normalsätze
         dik_an = [schreibweisen_nb(_um(s.text, um)) for s in D]
