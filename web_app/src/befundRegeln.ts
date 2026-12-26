@@ -2808,7 +2808,7 @@ export function ursula2011(report: string, templates?: VorlagenMap): [string, st
   let out = zeilen.join('\n');
   const regeln: [string, RegExp, (m: string, ...g: string[]) => string][] = [
     ['Prozent', PROZENTIG, (_m, z, e) => z + '%ig' + (e || '')],
-    ['trochantär', TROCHANTER, (m, vor, t, endung) => (!vor && t === 'T' && !endung) ? m : vor + t + 'rochantär' + (endung || '')],
+    ['trochantär', TROCHANTER, (m, vor, t, endung) => (!vor && t === 'T' && (!endung || endung === 'en')) ? m : vor + t + 'rochantär' + (endung || '')],
     ['Verkalkung', VERKLAKUNG, (_m, v, rest) => v + 'erkalk' + rest],
     ['Th + Zahl', TH_WIRBEL, (_m, n) => 'Th' + n],
   ];

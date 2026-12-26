@@ -6853,14 +6853,14 @@
     "randkonturen sind einschließlich der grund",
     "abschlussplatten",
     "kein nachweis von dis[ck]opath",
-   "bandscheibenf[aä]cher"
+    "bandscheibenf[aä]cher"
    ],
    "d": [
     "zwischenwirbelr[aä]um",
     "bandscheibenr[aä]um",
     "spatien intervertebral",
     "kein nachweis von dis[ck]opath",
-   "bandscheibenf[aä]cher"
+    "bandscheibenf[aä]cher"
    ],
    "s": [
     "randkonturen",
@@ -6872,5 +6872,1287 @@
    ],
    "u": []
   }
- }
+ },
+ "einteilungen_doc": "kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31/17:36/18:59): Merkmalsliste für die Vorschlagszeile (klassifikation_erkennen.py, Schalter klassifikation_erkennen). einteilungen: kontext/und = Satz, in dem die Merkmale stehen; stufen = [Grad, alle Merkmale, keines davon, Begründung], „§“ = im ganzen Abschnitt suchen; ein Klick hängt die Einteilung an den Ergebnis-Punkt (zeile). beschreibung_vorschlag: seltene Diagnosen, Klick setzt auch den Beschreibungssatz ein. Ohne Klick ändert nichts davon den Befund.",
+ "einteilungen": [
+  {
+   "id": "garden",
+   "name": "Garden",
+   "form": "Garden {g}",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "kontext": "femurhals|schenkelhals|collum\\s+femoris",
+   "und": "fraktur",
+   "zeile": "femurhals|schenkelhals|collum",
+   "nie": "trochant|kindlich",
+   "stufen": [
+    [
+     "IV",
+     [
+      "(?:komplett|vollständig)\\w*\\s+(?:disloziert|dislokation|verschoben|abgewichen)"
+     ],
+     [],
+     "vollständig disloziert"
+    ],
+    [
+     "III",
+     [
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus"
+     ],
+     [
+      "(?:komplett|vollständig)\\w*\\s+(?:disloziert|dislokation|verschoben|abgewichen)",
+      "undisloziert"
+     ],
+     "Varuskippung, teilweise disloziert"
+    ],
+    [
+     "III",
+     [
+      "(?:teilweise|partiell|inkomplett|gering\\w*|leicht\\w*)\\s+(?:disloziert|dislokation|verschoben)"
+     ],
+     [
+      "(?:komplett|vollständig)\\w*\\s+(?:disloziert|dislokation|verschoben|abgewichen)",
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus"
+     ],
+     "teilweise disloziert"
+    ],
+    [
+     "III",
+     [
+      "(?<!un)disloziert|\\bdislokation|(?<!un)verschoben"
+     ],
+     [
+      "(?:komplett|vollständig)\\w*\\s+(?:disloziert|dislokation|verschoben|abgewichen)",
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus",
+      "(?:teilweise|partiell|inkomplett|gering\\w*|leicht\\w*)\\s+(?:disloziert|dislokation|verschoben)"
+     ],
+     "wenn teilweise disloziert"
+    ],
+    [
+     "IV",
+     [
+      "(?<!un)disloziert|\\bdislokation|(?<!un)verschoben"
+     ],
+     [
+      "(?:komplett|vollständig)\\w*\\s+(?:disloziert|dislokation|verschoben|abgewichen)",
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus",
+      "(?:teilweise|partiell|inkomplett|gering\\w*|leicht\\w*)\\s+(?:disloziert|dislokation|verschoben)"
+     ],
+     "wenn vollständig disloziert"
+    ],
+    [
+     "I",
+     [
+      "impakt|impaktion|eingestaucht",
+      "valgus|nach\\s+lateral\\s+(?:ab|ver)?(?:ge)?kipp|(?:abkippung|verkippung|kippung)\\s+nach\\s+lateral"
+     ],
+     [
+      "(?:komplett|vollständig)\\w*\\s+(?:disloziert|dislokation|verschoben|abgewichen)",
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus"
+     ],
+     "in Valgusstellung impaktiert"
+    ],
+    [
+     "I",
+     [
+      "\\binkomplette?\\w*[\\s,]+(?:\\w+\\s+){0,3}(?:\\w*fraktur)"
+     ],
+     [
+      "(?:komplett|vollständig)\\w*\\s+(?:disloziert|dislokation|verschoben|abgewichen)",
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus",
+      "(?<!un)disloziert|\\bdislokation|(?<!un)verschoben",
+      "impakt|eingestaucht"
+     ],
+     "inkomplette Fraktur"
+    ],
+    [
+     "II",
+     [
+      "\\bkomplette?\\w*[\\s,]+(?:\\w+\\s+){0,3}(?:\\w*fraktur)",
+      "undisloziert"
+     ],
+     [
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus",
+      "\\binkomplett"
+     ],
+     "komplett, nicht disloziert"
+    ],
+    [
+     "I",
+     [
+      "undisloziert"
+     ],
+     [
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus",
+      "valgus|nach\\s+lateral\\s+(?:ab|ver)?(?:ge)?kipp|(?:abkippung|verkippung|kippung)\\s+nach\\s+lateral",
+      "\\b(?:in)?komplett"
+     ],
+     "wenn die Fraktur inkomplett ist"
+    ],
+    [
+     "II",
+     [
+      "undisloziert"
+     ],
+     [
+      "(?:abkippung|verkippung|abgekippt|verkippt|kippung|gekippt)\\s+nach\\s+medial|nach\\s+medial\\s+(?:ab|ver)?(?:ge)?kipp|medial\\w*\\s+(?:ab|ver)?kipp|varus",
+      "valgus|nach\\s+lateral\\s+(?:ab|ver)?(?:ge)?kipp|(?:abkippung|verkippung|kippung)\\s+nach\\s+lateral",
+      "\\b(?:in)?komplett"
+     ],
+     "wenn die Fraktur komplett ist"
+    ]
+   ]
+  },
+  {
+   "id": "pipkin",
+   "name": "Pip+kin",
+   "form": "Pipkin {g}",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "kontext": "femurkopf|hüftkopf|caput\\s+femoris",
+   "und": "fraktur",
+   "zeile": "femurkopf|hüftkopf|caput",
+   "stufen": [
+    [
+     "IV",
+     [
+      "§fraktur\\w*\\s+(?:\\w+\\s+){0,4}(?:a[cz]etabul\\w*|pfanne\\w*)|a[cz]etabulum-?\\s*fraktur"
+     ],
+     [],
+     "dazu Fraktur des Acetabulums"
+    ],
+    [
+     "III",
+     [
+      "§fraktur\\w*\\s+(?:\\w+\\s+){0,4}(?:femurhals|schenkelhals)\\w*|(?:femurhals|schenkelhals)-?\\s*fraktur"
+     ],
+     [
+      "§a[cz]etabulum-?\\s*fraktur|fraktur\\w*\\s+(?:\\w+\\s+){0,4}a[cz]etabul"
+     ],
+     "dazu Fraktur des Femurhalses"
+    ],
+    [
+     "I",
+     [
+      "(?:kaudal|unterhalb)\\s+(?:von\\s+)?(?:der\\s+)?fovea"
+     ],
+     [
+      "§(?:a[cz]etabulum|femurhals|schenkelhals)-?\\s*fraktur"
+     ],
+     "kaudal der Fovea capitis"
+    ],
+    [
+     "II",
+     [
+      "(?:kranial|oberhalb)\\s+(?:von\\s+)?(?:der\\s+)?fovea"
+     ],
+     [
+      "§(?:a[cz]etabulum|femurhals|schenkelhals)-?\\s*fraktur"
+     ],
+     "kranial der Fovea capitis"
+    ]
+   ]
+  },
+  {
+   "id": "judet",
+   "name": "Judet|Letournel",
+   "form": "Judet/Letournel: {g}",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "kontext": "a[cz]etabul|hüftpfanne",
+   "und": "fraktur",
+   "zeile": "a[cz]etabul|hüftpfanne",
+   "stufen": [
+    [
+     "Querfraktur",
+     [
+      "ilioischial",
+      "iliopektineal|iliopectineal"
+     ],
+     [],
+     "beide Linien unterbrochen, Darmbeinanteil des Pfannendachs erhalten"
+    ],
+    [
+     "beide Pfeiler",
+     [
+      "ilioischial",
+      "iliopektineal|iliopectineal"
+     ],
+     [],
+     "beide Linien unterbrochen, Pfannendach vom Darmbein getrennt"
+    ],
+    [
+     "hinterer Pfeiler",
+     [
+      "ilioischial"
+     ],
+     [
+      "iliopektineal|iliopectineal"
+     ],
+     "ilioischiale Linie unterbrochen"
+    ],
+    [
+     "vorderer Pfeiler",
+     [
+      "iliopektineal|iliopectineal"
+     ],
+     [
+      "ilioischial"
+     ],
+     "iliopektineale Linie unterbrochen"
+    ],
+    [
+     "hintere Wand",
+     [
+      "(?:hinter|posterior)\\w*\\s+(?:a[cz]etabulum-?\\s*|pfannen-?\\s*)?(?:rand|wand)"
+     ],
+     [
+      "ilioischial|iliopektineal|iliopectineal",
+      "(?:vorder|anterior)\\w*\\s+(?:a[cz]etabulum-?\\s*|pfannen-?\\s*)?(?:rand|wand)"
+     ],
+     "hinterer Pfannenrand"
+    ],
+    [
+     "vordere Wand",
+     [
+      "(?:vorder|anterior)\\w*\\s+(?:a[cz]etabulum-?\\s*|pfannen-?\\s*)?(?:rand|wand)"
+     ],
+     [
+      "ilioischial|iliopektineal|iliopectineal",
+      "(?:hinter|posterior)\\w*\\s+(?:a[cz]etabulum-?\\s*|pfannen-?\\s*)?(?:rand|wand)"
+     ],
+     "vorderer Pfannenrand"
+    ]
+   ]
+  },
+  {
+   "id": "mayo",
+   "name": "Mayo",
+   "form": "Mayo: {g}",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "kontext": "s[kc]a(?:ph|f)oid|kahnbein|naviculare",
+   "und": "fraktur",
+   "zeile": "s[kc]aphoid|kahnbein|naviculare",
+   "nie": "pseudarthrose",
+   "stufen": [
+    [
+     "distaler Tuberkel",
+     [
+      "tuberkel|tuberculum"
+     ],
+     [],
+     "Fraktur am distalen Tuberkel"
+    ],
+    [
+     "distale Gelenkfläche",
+     [
+      "distal\\w*\\s+gelenkfläche"
+     ],
+     [
+      "tuberkel|tuberculum"
+     ],
+     "Fraktur an der distalen Gelenkfläche"
+    ],
+    [
+     "distales Drittel",
+     [
+      "distal\\w*\\s+(?:drittel|pol)"
+     ],
+     [
+      "tuberkel|tuberculum",
+      "distal\\w*\\s+gelenkfläche",
+      "mittler",
+      "proximal"
+     ],
+     "Fraktur im distalen Drittel"
+    ],
+    [
+     "mittleres Drittel",
+     [
+      "mittler\\w*\\s+drittel|taille"
+     ],
+     [
+      "distal\\w*\\s+(?:drittel|pol)",
+      "proximal\\w*\\s+(?:drittel|pol)"
+     ],
+     "Fraktur im mittleren Drittel"
+    ],
+    [
+     "proximales Drittel",
+     [
+      "proximal\\w*\\s+(?:drittel|pol)"
+     ],
+     [
+      "mittler",
+      "distal\\w*\\s+(?:drittel|pol)"
+     ],
+     "Fraktur im proximalen Drittel"
+    ]
+   ]
+  },
+  {
+   "id": "eaton",
+   "name": "Eaton",
+   "form": "Stadium {g} nach Eaton und Littler",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal|finger|daumen",
+   "kontext": "rhizarthrose|daumensattelgelenk|cmc-?\\s*(?:gelenk\\s*)?(?:1|i)\\b",
+   "und": "arthrose|subluxation|osteophyt",
+   "zeile": "rhizarthrose|daumensattelgelenk",
+   "nie_zeile": "k\\s*&\\s*l|kellgren",
+   "stufen": [
+    [
+     "IV",
+     [
+      "§stt-?\\s*(?:gelenk\\s*)?s?-?\\s*arthrose|arthrose\\w*\\s+(?:\\w+\\s+){0,3}stt|s[kc]aphotrape\\w*[^.]*arthrose"
+     ],
+     [],
+     "mit STT-Arthrose"
+    ],
+    [
+     "III",
+     [
+      "osteophyt\\w*\\s+(?:\\w+\\s+){0,2}(?:über|mehr\\s+als|größer\\s+als|größer)\\s+2\\s*mm"
+     ],
+     [
+      "§\\bstt\\b"
+     ],
+     "Osteophyten über 2 mm, STT-Gelenk frei"
+    ],
+    [
+     "II",
+     [
+      "osteophyt\\w*\\s+(?:\\w+\\s+){0,2}(?:unter|bis|kleiner\\s+als|weniger\\s+als)\\s+(?:zu\\s+)?2\\s*mm"
+     ],
+     [
+      "§\\bstt\\b"
+     ],
+     "Osteophyten bis 2 mm"
+    ]
+   ]
+  },
+  {
+   "id": "lichtman",
+   "name": "Lichtman+",
+   "form": "Stadium {g} nach Lichtman",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "kontext": "lunatum|kienböck|lunatummalazie",
+   "und": "sklero|kollaps|kollabiert|fraktur|abgeflacht|höhengemindert",
+   "zeile": "lunatum|kienböck|lunatummalazie",
+   "nie": "luxation|zyste\\w*\\s+im",
+   "stufen": [
+    [
+     "IV",
+     [
+      "kollaps|kollabiert",
+      "§(?:perilunär\\w*|interkarpal\\w*|radiokarpal\\w*)\\s+arthrose"
+     ],
+     [],
+     "Kollaps des Os lunatum mit perilunärer Arthrose"
+    ],
+    [
+     "IIIc",
+     [
+      "koronal\\w*\\s+(?:\\w+\\s+){0,2}fraktur|fraktur\\w*\\s+(?:\\w+\\s+){0,3}koronal"
+     ],
+     [
+      "§perilunär\\w*\\s+arthrose"
+     ],
+     "koronale Fraktur des Os lunatum"
+    ],
+    [
+     "IIIb",
+     [
+      "kollaps|kollabiert",
+      "§(?:karpal\\w*\\s+(?:instabilität|kollaps)|vermehrt\\w*\\s+flexions\\w*|rotationsfehlstellung)"
+     ],
+     [
+      "§perilunär\\w*\\s+arthrose",
+      "koronal"
+     ],
+     "Kollaps mit karpaler Instabilität"
+    ],
+    [
+     "II",
+     [
+      "sklero"
+     ],
+     [
+      "kollaps|kollabiert|fraktur|abgeflacht|höhengemindert"
+     ],
+     "Sklerosierung ohne Kollaps"
+    ]
+   ]
+  },
+  {
+   "id": "slac",
+   "name": "slac",
+   "form": "SLAC Stadium {g}",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "kontext": "slac|s[kc]apholun\\w*\\s+(?:dissoziation|distanz|bandruptur|instabilität)|sl-?\\s*(?:dissoziation|band|distanz)",
+   "zeile": "slac|arthrose",
+   "braucht": "arthrose",
+   "nie": "pseudarthrose|snac",
+   "stufen": [
+    [
+     "IV",
+     [
+      "§radiokarpal\\w*",
+      "§interkarpal\\w*"
+     ],
+     [],
+     "radiokarpale und interkarpale Arthrose"
+    ],
+    [
+     "III",
+     [
+      "§(?:[kc]apitolun|lunokapit|lunocapit)\\w*"
+     ],
+     [
+      "§interkarpal"
+     ],
+     "kapitolunäre Arthrose"
+    ],
+    [
+     "II",
+     [
+      "§(?:gesamt\\w*\\s+)?(?:radios[kc]aphoid\\w*)\\s*(?:gelenk\\w*|arthrose)?"
+     ],
+     [
+      "§[kc]apitolun|lunokapit|lunocapit",
+      "§styloid",
+      "§interkarpal"
+     ],
+     "Arthrose des gesamten radioskaphoidalen Gelenkes"
+    ],
+    [
+     "I",
+     [
+      "§styloid"
+     ],
+     [
+      "§[kc]apitolun|lunokapit|lunocapit",
+      "§interkarpal",
+      "§gesamt"
+     ],
+     "Arthrose am Processus styloideus radii"
+    ]
+   ]
+  },
+  {
+   "id": "snac",
+   "name": "snac",
+   "form": "SNAC Stadium {g}",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "kontext": "snac|pseudarthrose",
+   "und": "snac|s[kc]aphoid|kahnbein|naviculare",
+   "zeile": "snac|pseudarthrose",
+   "braucht": "(?<!pseud)arthrose",
+   "nie": "slac",
+   "stufen": [
+    [
+     "III",
+     [
+      "§(?:[kc]apitolun|lunokapit|lunocapit)\\w*"
+     ],
+     [],
+     "skaphokapitale und lunokapitale Arthrose"
+    ],
+    [
+     "II",
+     [
+      "§s[kc]apho[kc]apit\\w*|(?:zwischen\\s+)?(?:os\\s+)?s[kc]aphoideum\\s+und\\s+(?:os\\s+)?[kc]apitatum"
+     ],
+     [
+      "§[kc]apitolun|lunokapit|lunocapit"
+     ],
+     "zusätzlich skaphokapitale Arthrose"
+    ],
+    [
+     "I",
+     [
+      "§styloid"
+     ],
+     [
+      "§[kc]apit"
+     ],
+     "Arthrose am Processus styloideus radii"
+    ]
+   ]
+  },
+  {
+   "id": "le-fort",
+   "name": "le[\\s-]*fort",
+   "form": "Le Fort {g}",
+   "titel": "schädel|nasen|orbita|mittelgesicht|nnh|nebenhöhlen|jochbogen|kiefer",
+   "kontext": "fraktur",
+   "zeile": "fraktur",
+   "stufen": [
+    [
+     "III",
+     [
+      "§jochbogen|jochbein",
+      "§orbita",
+      "§frontonasal|nasenwurzel|transversal"
+     ],
+     [
+      "§pyramid"
+     ],
+     "transversal durch Orbita und Jochbogen"
+    ],
+    [
+     "II",
+     [
+      "§pyramid"
+     ],
+     [
+      "§jochbogen"
+     ],
+     "pyramidale Fraktur"
+    ],
+    [
+     "II",
+     [
+      "§infraorbital|inferior\\w*\\s+orbitarand|orbitaboden",
+      "§frontonasal|nasenwurzel|nasenbein",
+      "§kieferhöhle|sinus\\s+maxillaris|maxilla"
+     ],
+     [
+      "§jochbogen",
+      "§pyramid"
+     ],
+     "Nasenwurzel, unterer Orbitarand und Kieferhöhlenwand"
+    ],
+    [
+     "I",
+     [
+      "§horizontal|quer",
+      "§maxilla|oberkiefer|alveolarfortsatz"
+     ],
+     [
+      "§orbita|jochbogen|frontonasal|pyramid"
+     ],
+     "horizontal durch den Oberkiefer"
+    ]
+   ]
+  },
+  {
+   "id": "berndt-harty",
+   "name": "Berndt?",
+   "form": "Stadium {g} nach Berndt und Harty",
+   "titel": "fuß|fuss|sprunggelenk|zehe|talus|calcane",
+   "kontext": "talus",
+   "und": "osteochondr|dissecans|dissekat",
+   "zeile": "osteochondr|dissecans|dissekat",
+   "stufen": [
+    [
+     "V",
+     [
+      "zyst"
+     ],
+     [
+      "\\bdisloziert|teilweise"
+     ],
+     "mit subchondraler Zyste"
+    ],
+    [
+     "II",
+     [
+      "(?:teilweise|partiell|inkomplett)\\s+(?:ab)?gelöst"
+     ],
+     [
+      "zyst"
+     ],
+     "Fragment teilweise abgelöst"
+    ],
+    [
+     "III",
+     [
+      "(?:vollständig|komplett)\\s+(?:ab)?gelöst",
+      "undisloziert"
+     ],
+     [
+      "zyst"
+     ],
+     "Fragment vollständig abgelöst, nicht disloziert"
+    ],
+    [
+     "IV",
+     [
+      "\\bdisloziert|dislokation|gelenkkörper"
+     ],
+     [
+      "zyst",
+      "undisloziert"
+     ],
+     "Fragment disloziert"
+    ],
+    [
+     "I",
+     [
+      "impaktion|impression|kompression"
+     ],
+     [
+      "zyst|gelöst|fragment"
+     ],
+     "subchondrale Impaktion"
+    ]
+   ]
+  },
+  {
+   "id": "freiberg",
+   "name": "smillie",
+   "form": "Stadium {g} nach Smillie",
+   "titel": "fuß|fuss|sprunggelenk|zehe|talus|calcane|vorfuß",
+   "kontext": "metatarsal|mtk|mfk|mittelfußköpf|köhler-?\\s*freiberg|freiberg",
+   "und": "köhler|freiberg|osteonekrose",
+   "zeile": "köhler|freiberg|osteonekrose",
+   "stufen": [
+    [
+     "V",
+     [
+      "§arthrose",
+      "§deform"
+     ],
+     [],
+     "deformiertes Köpfchen mit Arthrose"
+    ],
+    [
+     "IV",
+     [
+      "§gelenkkörper"
+     ],
+     [
+      "§arthrose"
+     ],
+     "freier Gelenkkörper"
+    ],
+    [
+     "III",
+     [
+      "§depression|eingesunken",
+      "§projektion|randanbau|überstehend"
+     ],
+     [
+      "§gelenkkörper|arthrose"
+     ],
+     "zentrale Depression mit Randprojektionen"
+    ],
+    [
+     "II",
+     [
+      "§abflachung|abgeflacht"
+     ],
+     [
+      "§gelenkkörper|arthrose|depression|fissur"
+     ],
+     "zentrale Abflachung"
+    ],
+    [
+     "I",
+     [
+      "§fissur"
+     ],
+     [
+      "§abflachung|abgeflacht|depression|gelenkkörper|arthrose"
+     ],
+     "Fissurfraktur"
+    ]
+   ]
+  },
+  {
+   "id": "postacchini",
+   "name": "postac+hini",
+   "form": "Typ {g} nach Postacchini",
+   "titel": "steißbein|coccy",
+   "kontext": "steißbein|coccy|angul|abgewinkelt|abwinkel|abknick|abgeknickt|krümmung",
+   "zeile": "steißbein|coccy|angul|abgewinkelt|abwinkel|abknick|abgeknickt|krümmung",
+   "nie": "fraktur",
+   "stufen": [
+    [
+     "VI",
+     [
+      "skolio|lateral\\w*\\s+(?:abweichung|deviation)"
+     ],
+     [],
+     "seitliche Abweichung"
+    ],
+    [
+     "V",
+     [
+      "(?:posterior|dorsal)\\w*\\s+(?:angul|abwinkel|abknick)\\w*|nach\\s+(?:posterior|dorsal)\\s+(?:ge|ab)\\w*"
+     ],
+     [
+      "skolio"
+     ],
+     "nach dorsal abgewinkelt"
+    ],
+    [
+     "IV",
+     [
+      "angul|abwinkel|abknick|abgewinkelt|abgeknickt",
+      "subluxation|subluxiert"
+     ],
+     [
+      "(?:posterior|dorsal)\\w*\\s+(?:angul|abwinkel|abknick)|nach\\s+(?:posterior|dorsal)",
+      "skolio"
+     ],
+     "abgewinkelt mit Subluxation"
+    ],
+    [
+     "III",
+     [
+      "(?:spitzwink|akut|scharf)\\w*\\s+(?:\\w+\\s+){0,2}(?:angul|abwinkel|abknick|abgewinkelt|abgeknickt)"
+     ],
+     [
+      "subluxation|subluxiert",
+      "(?:posterior|dorsal)",
+      "skolio"
+     ],
+     "spitzwinkelig nach ventral, keine Subluxation"
+    ],
+    [
+     "II",
+     [
+      "(?:ausgeprägt|verstärkt|vermehrt|deutlich)\\w*\\s+(?:\\w+\\s+){0,2}krümmung"
+     ],
+     [
+      "angul|abwinkel|abknick|abgewinkelt|abgeknickt|subluxation",
+      "dorsal|posterior",
+      "skolio"
+     ],
+     "ausgeprägte ventrale Krümmung"
+    ]
+   ]
+  },
+  {
+   "id": "pedret",
+   "name": "Pedret",
+   "form": "Pedret {g}",
+   "titel": "gastrocnemius|wade|unterschenkel",
+   "kontext": "gastrocnemius|aponeuros|myoaponeurot",
+   "und": "ruptur|läsion|verletzung|riss|einriss|muskelfaserriss",
+   "zeile": "gastrocnemius|aponeuros|myoaponeurot|ruptur",
+   "nie": "soleus",
+   "art": "pedret",
+   "stufen": []
+  },
+  {
+   "id": "hawkins",
+   "name": "Hawkins|Canale",
+   "form": "Hawkins {g}",
+   "titel": "fuß|fuss|sprunggelenk|zehe|talus|calcane|unterschenkel",
+   "kontext": "talushals|collum\\s+tali",
+   "und": "fraktur",
+   "zeile": "talushals|collum\\s+tali",
+   "stufen": [
+    [
+     "IV",
+     [
+      "§(?:sub)?luxation|(?:sub)?luxiert",
+      "§talonavikular"
+     ],
+     [],
+     "mit Beteiligung des Talonavikulargelenkes"
+    ],
+    [
+     "III",
+     [
+      "§(?:sub)?luxation|(?:sub)?luxiert",
+      "§ober\\w*\\s+(?:und\\s+unter\\w*\\s+)?sprunggelenk|tibiotalar|\\bosg\\b|unter\\w*\\s+und\\s+ober\\w*\\s+sprunggelenk"
+     ],
+     [
+      "§talonavikular"
+     ],
+     "Luxation im unteren und oberen Sprunggelenk"
+    ],
+    [
+     "II",
+     [
+      "§(?:sub)?luxation|(?:sub)?luxiert",
+      "§unter\\w*\\s+sprunggelenk|subtalar|\\busg\\b"
+     ],
+     [
+      "§talonavikular",
+      "§ober\\w*\\s+(?:und\\s+unter\\w*\\s+)?sprunggelenk|tibiotalar|\\bosg\\b|unter\\w*\\s+und\\s+ober\\w*\\s+sprunggelenk"
+     ],
+     "(Sub-)Luxation im unteren Sprunggelenk"
+    ],
+    [
+     "I",
+     [
+      "undisloziert"
+     ],
+     [
+      "§luxation|luxiert|subluxation|subluxiert"
+     ],
+     "nicht disloziert"
+    ]
+   ]
+  },
+  {
+   "id": "keros",
+   "name": "Keros",
+   "form": "Crista-Klassifikation Typ {g} nach Keros",
+   "titel": "nasen|nebenhöhl|nnh|schädel",
+   "art": "keros",
+   "stufen": []
+  },
+  {
+   "id": "hach",
+   "name": "Hach",
+   "form": "Hach {g}",
+   "titel": "varizen|venen|bein|unterschenkel",
+   "art": "hach",
+   "stufen": []
+  },
+  {
+   "id": "ceap",
+   "name": "CEAP",
+   "form": "CEAP {g}",
+   "titel": "varizen|venen|bein|unterschenkel",
+   "art": "ceap",
+   "kontext": "variz|varik|krampfader|stammvarik|veneninsuffizienz|venös\\w*\\s+insuffizienz|reflux",
+   "zeile": "variz|varik|krampfader|insuffizienz|reflux",
+   "stufen": [
+    [
+     "C6",
+     [
+      "§(?:florid|offen|aktiv)\\w*\\s+(?:ulkus|ulcus|ulzer)|(?<!abgeheiltes )(?<!abgeheilter )(?<!abgeheiltem )(?:ulcus|ulkus)\\s+cruris"
+     ],
+     [
+      "§abgeheilt|vernarbt"
+     ],
+     "offenes Ulkus"
+    ],
+    [
+     "C5",
+     [
+      "§(?:abgeheilt|vernarbt)\\w*\\s+(?:ulkus|ulcus|ulzer)"
+     ],
+     [
+      "§(?:florid|offen|aktiv)\\w*\\s+(?:ulkus|ulcus|ulzer)"
+     ],
+     "abgeheiltes Ulkus"
+    ],
+    [
+     "C4b",
+     [
+      "§lipodermatosklerose|atrophie\\s+blanche"
+     ],
+     [
+      "§ulkus|ulcus|ulzer"
+     ],
+     "Lipodermatosklerose oder Atrophie blanche"
+    ],
+    [
+     "C4a",
+     [
+      "§hyperpigmentier|pigmentierung|purpura\\s+jaune|stauungsekzem|stauungsdermatitis|ekzem"
+     ],
+     [
+      "§ulkus|ulcus|ulzer|lipodermato|atrophie\\s+blanche"
+     ],
+     "Pigmentierung oder Ekzem"
+    ],
+    [
+     "C3",
+     [
+      "§(?:unterschenkel|knöchel|bein)-?\\s*ödem|ödem\\w*"
+     ],
+     [
+      "§ulkus|ulcus|ulzer|lipodermato|atrophie\\s+blanche|pigment|ekzem|purpura"
+     ],
+     "Ödem"
+    ]
+   ]
+  },
+  {
+   "id": "bamic",
+   "name": "BAMIC|british\\s+athletics",
+   "form": "BAMIC {g}",
+   "titel": "muskel|muskulatur|oberschenkel|unterschenkel|wade|leiste|becken",
+   "art": "bamic",
+   "kontext": "myofaszial|myotendin|intratendin|muskelsehn",
+   "und": "ruptur|läsion|verletzung|riss|ödem",
+   "zeile": "ruptur|läsion|verletzung|riss|myofaszial|myotendin|intratendin",
+   "stufen": []
+  }
+ ],
+ "beschreibung_vorschlag": [
+  {
+   "id": "barton-dorsal",
+   "ausloeser": "barton(?:-?\\s*fraktur)?",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Intraartikuläre distale Radiusfraktur mit dorsaler Dislokation der Gelenkfläche.",
+   "ergebnis": "Barton-Fraktur",
+   "grund": "nach dorsal",
+   "weg": [
+    "konturunterbrechung",
+    "gelenkflächen sind",
+    "kortikalen randkonturen"
+   ],
+   "auto": "",
+   "nicht": "palmar|volar|umgekehrt|reversed?",
+   "klasse": "",
+   "erg_zeile": "barton(?:-?\\s*fraktur)?",
+   "gruppe": "barton"
+  },
+  {
+   "id": "barton-palmar",
+   "ausloeser": "(?:palmare?\\s+|volare?\\s+|umgekehrte\\s+|reversed?\\s+)?barton(?:-?\\s*fraktur)?",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Intraartikuläre distale Radiusfraktur mit palmarer Dislokation der Gelenkfläche.",
+   "ergebnis": "Palmare Barton-Fraktur",
+   "grund": "nach palmar",
+   "weg": [
+    "konturunterbrechung",
+    "gelenkflächen sind",
+    "kortikalen randkonturen"
+   ],
+   "auto": "",
+   "nicht": "dorsal",
+   "klasse": "",
+   "erg_zeile": "(?:palmare?\\s+|volare?\\s+|umgekehrte\\s+|reversed?\\s+)?barton(?:-?\\s*fraktur)?",
+   "gruppe": "barton"
+  },
+  {
+   "id": "garden-1",
+   "ausloeser": "garden[\\s-]*(?:typ\\s*|grad\\s*)?(?:1|i|eins)(?![\\wäöüß])",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "befund": "Inkomplette Fraktur des Femurhalses mit Impaktion in Valgusstellung.",
+   "ergebnis": "Schenkelhalsfraktur Garden I",
+   "grund": "Beschreibung mit Valgus-Impaktion",
+   "weg": [
+    "kortikalen randkonturen",
+    "anatomisch normale form des hüftgelenk"
+   ],
+   "auto": "inkomplette, nicht dislozierte fraktur",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "garden"
+  },
+  {
+   "id": "snac-3",
+   "ausloeser": "snac(?:\\s*-?\\s*wrist)?[\\s,-]*(?:stadium\\s*|grad\\s*|typ\\s*)?(?:3|iii|drei)(?![\\wäöüß])",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Pseudarthrose des Os scaphoideum mit Arthrose am Processus styloideus radii sowie skaphokapital und lunokapital.",
+   "ergebnis": "SNAC-Wrist Stadium 3",
+   "grund": "Beschreibung zum Stadium 3",
+   "weg": [
+    "normal weite gelenkspalten",
+    "gelenkspalten sind allseits normal weit",
+    "gelenkflächen sind",
+    "konturunterbrechung"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "snac"
+  },
+  {
+   "id": "lichtman-1",
+   "ausloeser": "(?:(?:lichtman+|lunatummalazie|kienböck)[\\s,-]*(?:stadium\\s*|grad\\s*|typ\\s*)?(?:1|i|eins)(?![\\wäöüß])|stadium\\s*(?:1|i)\\s+nach\\s+lichtman+)",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Os lunatum radiologisch unauffällig.",
+   "ergebnis": "Lunatummalazie Lichtman I",
+   "grund": "Beschreibung zum Stadium I",
+   "weg": [],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "lichtman|lunatummalazie|kienböck"
+  },
+  {
+   "id": "lichtman-3a",
+   "ausloeser": "(?:(?:lichtman+|lunatummalazie|kienböck)[\\s,-]*(?:stadium\\s*|grad\\s*|typ\\s*)?(?:3|iii)\\s?a(?![\\wäöüß])|stadium\\s*(?:3|iii)\\s?a\\s+nach\\s+lichtman+)",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Kollaps des Os lunatum ohne vermehrte Flexionsstellung des Os scaphoideum.",
+   "ergebnis": "Lunatummalazie Lichtman IIIa",
+   "grund": "ohne vermehrte Flexionsstellung des Os scaphoideum",
+   "weg": [
+    "nach form, größe und anzahl regelrechte abbildung"
+   ],
+   "auto": "^kollaps des os lunatum\\.?$",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "lichtman|lunatummalazie|kienböck",
+   "winkel": [
+    0,
+    60
+   ]
+  },
+  {
+   "id": "lichtman-3b",
+   "ausloeser": "(?:(?:lichtman+|lunatummalazie|kienböck)[\\s,-]*(?:stadium\\s*|grad\\s*|typ\\s*)?(?:3|iii)\\s?b(?![\\wäöüß])|stadium\\s*(?:3|iii)\\s?b\\s+nach\\s+lichtman+)",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Kollaps des Os lunatum mit vermehrter Flexionsstellung des Os scaphoideum.",
+   "ergebnis": "Lunatummalazie Lichtman IIIb",
+   "grund": "mit vermehrter Flexionsstellung des Os scaphoideum",
+   "weg": [
+    "nach form, größe und anzahl regelrechte abbildung"
+   ],
+   "auto": "^kollaps des os lunatum mit karpaler instabilität",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "lichtman|lunatummalazie|kienböck",
+   "winkel": [
+    60.01,
+    180
+   ]
+  },
+  {
+   "id": "sufe",
+   "ausloeser": "(?:epiphys[ie]o?e?lysis\\s+capitis\\s+femoris|epiphyseolysis\\s+capitis\\s+femoris|hüftkopfepiphysenlösung)",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "befund": "Dislokation der Femurkopfepiphyse gegenüber dem Femurhals nach dorsomedial.",
+   "ergebnis": "Epiphysiolysis capitis femoris",
+   "grund": "Abrutsch nach dorsomedial",
+   "weg": [
+    "anatomisch normale form des hüftgelenk",
+    "normal geformten hüftk",
+    "artikulierenden flächen sind kongruent"
+   ],
+   "auto": "^dislokation der femurkopfepiphyse gegenüber dem femurhals",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "(?:epiphys[ie]o?e?lysis\\s+capitis\\s+femoris|epiphyseolysis\\s+capitis\\s+femoris|hüftkopfepiphysenlösung)",
+   "art": "sufe"
+  },
+  {
+   "id": "perthes-1",
+   "ausloeser": "(?:morbus\\s+|m\\.\\s*)?(?:legg-?\\s*calvé-?\\s*)?perthes",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "befund": "Verkleinerte, verdichtete Femurkopfepiphyse.",
+   "ergebnis": "Morbus Perthes",
+   "grund": "Frühphase, keine Fragmentierung",
+   "weg": [
+    "anatomisch normale form des hüftgelenk",
+    "normal geformten hüftk",
+    "artikulierenden flächen sind kongruent",
+    "normal konfigurierte, glatte gelenkflächen"
+   ],
+   "auto": "",
+   "nicht": "fragment",
+   "klasse": "",
+   "erg_zeile": "(?:morbus\\s+|m\\.\\s*)?(?:legg-?\\s*calvé-?\\s*)?perthes",
+   "gruppe": "perthes"
+  },
+  {
+   "id": "perthes-2",
+   "ausloeser": "(?:morbus\\s+|m\\.\\s*)?(?:legg-?\\s*calvé-?\\s*)?perthes",
+   "titel": "hüft|becken|femur|oberschenkel|coxa",
+   "befund": "Verkleinerte, verdichtete Femurkopfepiphyse mit Fragmentierung.",
+   "ergebnis": "Morbus Perthes{s}, Fragmentationsstadium",
+   "grund": "Fragmentationsstadium",
+   "weg": [
+    "anatomisch normale form des hüftgelenk",
+    "normal geformten hüftk",
+    "artikulierenden flächen sind kongruent",
+    "normal konfigurierte, glatte gelenkflächen"
+   ],
+   "auto": "",
+   "nicht": "früh|initial|kondens",
+   "klasse": "",
+   "erg_zeile": "(?:morbus\\s+|m\\.\\s*)?(?:legg-?\\s*calvé-?\\s*)?perthes",
+   "gruppe": "perthes"
+  },
+  {
+   "id": "impaktion",
+   "ausloeser": "ulnar\\w*\\s+impaktions?-?\\s*syndrom|ulnokarpal\\w*\\s+impaktions?-?\\s*syndrom",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Subchondrale Sklerosierung und Zysten am ulnaren Os lunatum, am Os triquetrum und an der distalen Ulna.",
+   "ergebnis": "Ulnares Impaktionssyndrom",
+   "grund": "Beschreibung zur Diagnose",
+   "weg": [
+    "mineralgehalt und knochenstruktur"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "ulnar\\w*\\s+impaktions?-?\\s*syndrom|ulnokarpal\\w*\\s+impaktions?-?\\s*syndrom"
+  },
+  {
+   "id": "impingement-ulna",
+   "ausloeser": "ulnar\\w*\\s+impingement-?\\s*(?:syndrom)?",
+   "titel": "hand|radius|unterarm|naviculare|skaphoid|karpal",
+   "befund": "Verkürzte distale Ulna mit subchondraler Sklerosierung am angrenzenden distalen Radius.",
+   "ergebnis": "Ulnares Impingement-Syndrom",
+   "grund": "Beschreibung zur Diagnose",
+   "weg": [
+    "neutralstellung der ulna",
+    "ulna-?varianz",
+    "mineralgehalt und knochenstruktur"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "ulnar\\w*\\s+impingement-?\\s*(?:syndrom)?"
+  },
+  {
+   "id": "scheuermann",
+   "ausloeser": "(?:morbus\\s+|m\\.\\s*)?scheuermann",
+   "titel": "wirbelsäule|\\blws|\\bbws",
+   "befund": "Vermehrte Kyphose mit Keilform sowie vermehrter Zuschärfung der Abschlussplatten von zumindest 3 Wirbelkörpern.",
+   "ergebnis": "Morbus Scheuermann",
+   "grund": "Kriterien nach Sørensen",
+   "weg": [
+    "nach anzahl, form",
+    "(?:normal|harmonisch|regelrecht|physiologisch|unauffällig)\\w*\\s+(?:\\w+\\s+)?\\w*(?:kyphose|lordose)",
+    "(?:wirbelkörper|bwk)[^.]*regelrecht",
+    "(?:abschluss|grund|deck|end)-?\\s?(?:und\\s+\\w+)?platten",
+    "(?:grund|deck)-\\s*und"
+   ],
+   "auto": "",
+   "nicht": "bild\\s+eines",
+   "klasse": "",
+   "erg_zeile": "(?:morbus\\s+|m\\.\\s*)?scheuermann"
+  },
+  {
+   "id": "hawkins-i",
+   "ausloeser": "hawkins[\\s-]*(?:typ\\s*|grad\\s*)?(?:1|i|eins)(?![\\wäöüß])",
+   "titel": "fuß|fuss|sprunggelenk|zehe|talus|calcane|unterschenkel",
+   "befund": "Nicht dislozierte Fraktur des Talushalses.",
+   "ergebnis": "Talushalsfraktur Hawkins I",
+   "grund": "Beschreibung zu Hawkins I",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "auto": "^fraktur durch den talushals",
+   "nicht": "talusdom",
+   "klasse": "",
+   "erg_zeile": "hawkins|talushals"
+  },
+  {
+   "id": "hawkins-ii",
+   "ausloeser": "hawkins[\\s-]*(?:typ\\s*|grad\\s*)?(?:2|ii|zwei)(?![\\wäöüß])",
+   "titel": "fuß|fuss|sprunggelenk|zehe|talus|calcane|unterschenkel",
+   "befund": "Fraktur des Talushalses mit Subluxation oder Luxation im unteren Sprunggelenk.",
+   "ergebnis": "Talushalsfraktur Hawkins II",
+   "grund": "Beschreibung zu Hawkins II",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "auto": "^fraktur durch den talushals",
+   "nicht": "talusdom",
+   "klasse": "",
+   "erg_zeile": "hawkins|talushals"
+  },
+  {
+   "id": "hawkins-iii",
+   "ausloeser": "hawkins[\\s-]*(?:typ\\s*|grad\\s*)?(?:3|iii|drei)(?![\\wäöüß])",
+   "titel": "fuß|fuss|sprunggelenk|zehe|talus|calcane|unterschenkel",
+   "befund": "Fraktur des Talushalses mit Subluxation oder Luxation im unteren und oberen Sprunggelenk.",
+   "ergebnis": "Talushalsfraktur Hawkins III",
+   "grund": "Beschreibung zu Hawkins III",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "auto": "^fraktur durch den talushals",
+   "nicht": "talusdom",
+   "klasse": "",
+   "erg_zeile": "hawkins|talushals"
+  },
+  {
+   "id": "hawkins-iv",
+   "ausloeser": "hawkins[\\s-]*(?:typ\\s*|grad\\s*)?(?:4|iv|vier)(?![\\wäöüß])",
+   "titel": "fuß|fuss|sprunggelenk|zehe|talus|calcane|unterschenkel",
+   "befund": "Fraktur des Talushalses mit Subluxation oder Luxation im unteren und oberen Sprunggelenk sowie im Talonavikulargelenk.",
+   "ergebnis": "Talushalsfraktur Hawkins IV",
+   "grund": "Beschreibung zu Hawkins IV",
+   "weg": [
+    "konturunterbrechung"
+   ],
+   "auto": "^fraktur durch den talushals",
+   "nicht": "talusdom",
+   "klasse": "",
+   "erg_zeile": "hawkins|talushals"
+  },
+  {
+   "id": "pedret-1",
+   "ausloeser": "pedret[\\s-]*(?:typ\\s*|grad\\s*)?(?:1)(?![\\wäöüß])",
+   "titel": "gastrocnemius|wade|unterschenkel",
+   "befund": "Läsion am myoaponeurotischen Übergang des medialen M. gastrocnemius.",
+   "ergebnis": "Läsion des medialen M. gastrocnemius Pedret 1",
+   "grund": "Beschreibung zu Pedret 1",
+   "weg": [
+    "muskelfaserruptur",
+    "muskelfasern unauffällig",
+    "erhaltener regelrechter faserausrichtung",
+    "aponeurose[^.]*(?:intakt|unauffällig|regelrecht|erhalten)"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "pedret"
+  },
+  {
+   "id": "pedret-2a",
+   "ausloeser": "pedret[\\s-]*(?:typ\\s*|grad\\s*)?(?:2\\s?a)(?![\\wäöüß])",
+   "titel": "gastrocnemius|wade|unterschenkel",
+   "befund": "Läsion der Aponeurose des medialen M. gastrocnemius über weniger als 50 % der Breite.",
+   "ergebnis": "Läsion des medialen M. gastrocnemius Pedret 2A",
+   "grund": "Beschreibung zu Pedret 2A",
+   "weg": [
+    "muskelfaserruptur",
+    "muskelfasern unauffällig",
+    "erhaltener regelrechter faserausrichtung",
+    "aponeurose[^.]*(?:intakt|unauffällig|regelrecht|erhalten)"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "pedret"
+  },
+  {
+   "id": "pedret-2b",
+   "ausloeser": "pedret[\\s-]*(?:typ\\s*|grad\\s*)?(?:2\\s?b)(?![\\wäöüß])",
+   "titel": "gastrocnemius|wade|unterschenkel",
+   "befund": "Läsion der Aponeurose des medialen M. gastrocnemius über mehr als 50 % der Breite.",
+   "ergebnis": "Läsion des medialen M. gastrocnemius Pedret 2B",
+   "grund": "Beschreibung zu Pedret 2B",
+   "weg": [
+    "muskelfaserruptur",
+    "muskelfasern unauffällig",
+    "erhaltener regelrechter faserausrichtung",
+    "aponeurose[^.]*(?:intakt|unauffällig|regelrecht|erhalten)"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "pedret"
+  },
+  {
+   "id": "pedret-3",
+   "ausloeser": "pedret[\\s-]*(?:typ\\s*|grad\\s*)?(?:3)(?![\\wäöüß])",
+   "titel": "gastrocnemius|wade|unterschenkel",
+   "befund": "Läsion der freien Gastrocnemius-Aponeurose.",
+   "ergebnis": "Läsion des medialen M. gastrocnemius Pedret 3",
+   "grund": "Beschreibung zu Pedret 3",
+   "weg": [
+    "muskelfaserruptur",
+    "muskelfasern unauffällig",
+    "erhaltener regelrechter faserausrichtung",
+    "aponeurose[^.]*(?:intakt|unauffällig|regelrecht|erhalten)"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "pedret"
+  },
+  {
+   "id": "pedret-4",
+   "ausloeser": "pedret[\\s-]*(?:typ\\s*|grad\\s*)?(?:4)(?![\\wäöüß])",
+   "titel": "gastrocnemius|wade|unterschenkel",
+   "befund": "Läsion der Aponeurose des medialen M. gastrocnemius und der freien Gastrocnemius-Aponeurose.",
+   "ergebnis": "Läsion des medialen M. gastrocnemius Pedret 4",
+   "grund": "Beschreibung zu Pedret 4",
+   "weg": [
+    "muskelfaserruptur",
+    "muskelfasern unauffällig",
+    "erhaltener regelrechter faserausrichtung",
+    "aponeurose[^.]*(?:intakt|unauffällig|regelrecht|erhalten)"
+   ],
+   "auto": "",
+   "nicht": "",
+   "klasse": "",
+   "erg_zeile": "pedret"
+  }
+ ]
 }

@@ -143,6 +143,21 @@
   "ibl-squirrel-achse",
   "ibl-squirrel-diktat",
   "ibl-text-immer",
+  "ke-castellvi",
+  "ke-genant",
+  "ke-genant-rueck",
+  "ke-grundsatz",
+  "ke-meyerding",
+  "ke-neer",
+  "ke-ohne",
+  "ke-rockwood",
+  "ke-salter-harris",
+  "ke-scheuermann",
+  "ke-selten-beschreibung",
+  "ke-vorschlag-einteilungen",
+  "ke-vorschlag-garden",
+  "ke-weber",
+  "ke-weber-c-distanz",
   "kein-platzhalter",
   "kl-0",
   "kl-1",
@@ -2567,8 +2582,8 @@
    "vermerk": ""
   },
   "LB-TROCHANTAER-1": {
-   "fp": "646b7fc91ea59476",
-   "vermerk": ""
+   "fp": "8d7633a90ce9fd78",
+   "vermerk": "Georg 26.12.2026 – kaiscribe-klassifikation-erkennen-n1: Hauptwort „Trochanteren“ wird nicht mehr zu „Trochantären“"
   },
   "LB-TROCHANTAER-GEGEN-1": {
    "fp": "276d842a616479d4",
@@ -4052,6 +4067,626 @@
   },
   "WL-RG-1FBC64C9CE": {
    "fp": "c5b6b79ed835e35e",
+   "vermerk": ""
+  },
+  "KE-GENANT-1": {
+   "fp": "5cb12260797b22b3",
+   "vermerk": ""
+  },
+  "KE-GENANT-2": {
+   "fp": "3dc20405f000641f",
+   "vermerk": ""
+  },
+  "KE-GENANT-3": {
+   "fp": "659d73175f96853b",
+   "vermerk": ""
+  },
+  "KE-GENANT-4": {
+   "fp": "be2cb9fa845f17b7",
+   "vermerk": ""
+  },
+  "KE-GENANT-5": {
+   "fp": "f49e6cdfc7fbf304",
+   "vermerk": ""
+  },
+  "KE-GENANT-6": {
+   "fp": "6526beb6dc2ed3a9",
+   "vermerk": ""
+  },
+  "KE-GENANT-7": {
+   "fp": "6f2c8ba5a7db643e",
+   "vermerk": ""
+  },
+  "KE-GENANT-8": {
+   "fp": "0c015ced437a2d9e",
+   "vermerk": ""
+  },
+  "KE-GENANT-9": {
+   "fp": "b2a5c75f58d99396",
+   "vermerk": ""
+  },
+  "KE-GENANT-10": {
+   "fp": "73081b80da89c1da",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-1": {
+   "fp": "5be40ebcff745328",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-2": {
+   "fp": "ba0c2bf9a354af12",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-3": {
+   "fp": "ed948425c04f4251",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-4": {
+   "fp": "842190cd19cf59d2",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-5": {
+   "fp": "3a28ca557357e186",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-6": {
+   "fp": "4161ba8ddef12730",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-7": {
+   "fp": "9856bafab3116020",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-8": {
+   "fp": "3d8b16d6b1ea157b",
+   "vermerk": ""
+  },
+  "KE-GENANT-GEGEN-9": {
+   "fp": "85e3a250fb31faf4",
+   "vermerk": ""
+  },
+  "KE-GENANT-RUECK-1": {
+   "fp": "746546d9cff11a78",
+   "vermerk": ""
+  },
+  "KE-GENANT-RUECK-2": {
+   "fp": "d00240a0eecdb141",
+   "vermerk": ""
+  },
+  "KE-GENANT-RUECK-3": {
+   "fp": "3aa77f1521a3609a",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-1": {
+   "fp": "80e32f9517e77ca9",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-2": {
+   "fp": "ce793f71e6612040",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-3": {
+   "fp": "2355aab68ee1e80e",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-4": {
+   "fp": "be8ffd4c4b0549b7",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-5": {
+   "fp": "35b23bff262ea24a",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-6": {
+   "fp": "6ef15c32047f1b29",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-GEGEN-1": {
+   "fp": "706534767bd5e745",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-GEGEN-2": {
+   "fp": "0d740cf90eea4aa4",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-GEGEN-3": {
+   "fp": "8e9376a1502f0be7",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-GEGEN-4": {
+   "fp": "0c3d16efd1a88974",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-GEGEN-5": {
+   "fp": "669217bf3d220ccf",
+   "vermerk": ""
+  },
+  "KE-MEYERDING-GEGEN-6": {
+   "fp": "2e39ec740ffcadcd",
+   "vermerk": ""
+  },
+  "KE-WEBER-1": {
+   "fp": "f3609a6b3991c5b0",
+   "vermerk": ""
+  },
+  "KE-WEBER-2": {
+   "fp": "25a13d9c2776524d",
+   "vermerk": ""
+  },
+  "KE-WEBER-3": {
+   "fp": "481b043373dd2d28",
+   "vermerk": ""
+  },
+  "KE-WEBER-GEGEN-1": {
+   "fp": "9fa2ebf1af5cf6be",
+   "vermerk": ""
+  },
+  "KE-WEBER-GEGEN-2": {
+   "fp": "1c4544f6f5010ffb",
+   "vermerk": ""
+  },
+  "KE-WEBER-GEGEN-3": {
+   "fp": "7db6262af2c3d9d0",
+   "vermerk": ""
+  },
+  "KE-WEBER-C-DISTANZ-1": {
+   "fp": "be41085e7e740c2f",
+   "vermerk": ""
+  },
+  "KE-WEBER-C-DISTANZ-2": {
+   "fp": "bfae723831cbe102",
+   "vermerk": ""
+  },
+  "KE-WEBER-C-DISTANZ-3": {
+   "fp": "f9d535236fb56ee7",
+   "vermerk": ""
+  },
+  "KE-WEBER-C-DISTANZ-GEGEN-1": {
+   "fp": "5ee2ff57bab9f8b6",
+   "vermerk": ""
+  },
+  "KE-WEBER-C-DISTANZ-GEGEN-2": {
+   "fp": "0f438fcd46d2fa6f",
+   "vermerk": ""
+  },
+  "KE-WEBER-C-DISTANZ-GEGEN-3": {
+   "fp": "0646eb97194f5cc7",
+   "vermerk": ""
+  },
+  "KE-SALTER-HARRIS-1": {
+   "fp": "8dff978fa7ad7c81",
+   "vermerk": ""
+  },
+  "KE-SALTER-HARRIS-2": {
+   "fp": "3c16bde8eb63d6c1",
+   "vermerk": ""
+  },
+  "KE-SALTER-HARRIS-3": {
+   "fp": "5b6fa88bf151edee",
+   "vermerk": ""
+  },
+  "KE-SALTER-HARRIS-4": {
+   "fp": "61aa986c763575f7",
+   "vermerk": ""
+  },
+  "KE-SALTER-HARRIS-GEGEN-1": {
+   "fp": "5128eea93717d084",
+   "vermerk": ""
+  },
+  "KE-SALTER-HARRIS-GEGEN-2": {
+   "fp": "cf17017bc1671a9d",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-1": {
+   "fp": "7891041acf557ff2",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-2": {
+   "fp": "966fd8abab615690",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-3": {
+   "fp": "6578a1752dea385a",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-4": {
+   "fp": "f2a4c78774e9f508",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-5": {
+   "fp": "31d4c74a44b59568",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-6": {
+   "fp": "32e32895fa0c90a8",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-GEGEN-1": {
+   "fp": "8e0aaa649b43964d",
+   "vermerk": ""
+  },
+  "KE-CASTELLVI-GEGEN-2": {
+   "fp": "bfee3fb2d4c12e41",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-1": {
+   "fp": "041b777cbb5bb83e",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-2": {
+   "fp": "98831e372f586c1f",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-3": {
+   "fp": "8a0240cbe2359f7a",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-4": {
+   "fp": "c79a2f13888000c6",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-5": {
+   "fp": "31bb1a212aa89cd3",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-6": {
+   "fp": "f9619d82810716ae",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-7": {
+   "fp": "4efb31e4cfb764d1",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-GEGEN-1": {
+   "fp": "39547e7e3df6a8d1",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-GEGEN-2": {
+   "fp": "1720a5acabfa23e6",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-GEGEN-3": {
+   "fp": "05ccd4b33bfdf096",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-GEGEN-4": {
+   "fp": "38203f219bc66006",
+   "vermerk": ""
+  },
+  "KE-ROCKWOOD-GEGEN-5": {
+   "fp": "358a453c43522735",
+   "vermerk": ""
+  },
+  "KE-OHNE-1": {
+   "fp": "5a8eeca4e4ca49f1",
+   "vermerk": ""
+  },
+  "KE-OHNE-2": {
+   "fp": "e12c699eab31bf5b",
+   "vermerk": ""
+  },
+  "KE-OHNE-3": {
+   "fp": "7c98faf5081e2523",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-1": {
+   "fp": "b91fc5ef1d08cb29",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-2": {
+   "fp": "5feb8c68291bdfc5",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-3": {
+   "fp": "855e8a613ae4cd72",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-4": {
+   "fp": "df98b3ef304fd04d",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-GEGEN-1": {
+   "fp": "8315084d68b11f8e",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-GEGEN-2": {
+   "fp": "83577eab5df41226",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-GEGEN-3": {
+   "fp": "400c6facbcd301b9",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-GEGEN-4": {
+   "fp": "fdf76f0643ed22bc",
+   "vermerk": ""
+  },
+  "KE-SCHALTER-KP-1": {
+   "fp": "9ff59665ed8e8e97",
+   "vermerk": ""
+  },
+  "KE-SCHALTER-ORDI-1": {
+   "fp": "cfa4081788b45876",
+   "vermerk": ""
+  },
+  "KE-SCHALTER-KP-2": {
+   "fp": "d0dcce76b4c3d16e",
+   "vermerk": ""
+  },
+  "KE-SCHALTER-ORDI-2": {
+   "fp": "53ef0aa8b13afad6",
+   "vermerk": ""
+  },
+  "KE-SCHALTER-KP-3": {
+   "fp": "3b3c859cb2ec6666",
+   "vermerk": ""
+  },
+  "KE-SCHALTER-ORDI-3": {
+   "fp": "820c7938a3a12dc7",
+   "vermerk": ""
+  },
+  "KE-NEER-1": {
+   "fp": "21297aaa8e3fa5e8",
+   "vermerk": ""
+  },
+  "KE-NEER-2": {
+   "fp": "a1decab3440da119",
+   "vermerk": ""
+  },
+  "KE-NEER-3": {
+   "fp": "6e5d0e0e7c857126",
+   "vermerk": ""
+  },
+  "KE-NEER-4": {
+   "fp": "e2fb7531d656872a",
+   "vermerk": ""
+  },
+  "KE-NEER-5": {
+   "fp": "c729c4c147630018",
+   "vermerk": ""
+  },
+  "KE-NEER-GEGEN-1": {
+   "fp": "b6105e2bf2ebb721",
+   "vermerk": ""
+  },
+  "KE-NEER-GEGEN-2": {
+   "fp": "af7261316eefd7cc",
+   "vermerk": ""
+  },
+  "KE-NEER-GEGEN-3": {
+   "fp": "9829e2c16fda0960",
+   "vermerk": ""
+  },
+  "KE-NEER-GEGEN-4": {
+   "fp": "5b7e34fa9fef5288",
+   "vermerk": ""
+  },
+  "KE-NEER-GEGEN-5": {
+   "fp": "72a2709f21488323",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-GARDEN-5": {
+   "fp": "4cf79b8f0397c000",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-1": {
+   "fp": "ba3ca624154b730c",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-2": {
+   "fp": "bb00d2ead0ff0e2a",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-3": {
+   "fp": "d029de92c61335ac",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-4": {
+   "fp": "8b5cd00db563113a",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-5": {
+   "fp": "2dd4362e4bdfa073",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-6": {
+   "fp": "9aff685c30892277",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-7": {
+   "fp": "a5d442ed800ec3ea",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-8": {
+   "fp": "7b4ecdb8ea0c016d",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-9": {
+   "fp": "995c6117d0b75640",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-10": {
+   "fp": "77c693bf15214c3f",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-11": {
+   "fp": "61825a3af8ce3fc0",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-12": {
+   "fp": "f814ce3d1f99d335",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-13": {
+   "fp": "1857bfc1170931cc",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-14": {
+   "fp": "5ddc4b46de8d9864",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-15": {
+   "fp": "47b392e02c5974c9",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-16": {
+   "fp": "3225b15540f2a8d8",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-17": {
+   "fp": "561bd0d2c2d10abb",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-18": {
+   "fp": "c4ba583378def9e7",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-19": {
+   "fp": "5c2f8b898259fe7b",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-1": {
+   "fp": "9fdccfc4e10c3581",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-2": {
+   "fp": "672c919f1fab1e6d",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-3": {
+   "fp": "8e164e7d70916610",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-4": {
+   "fp": "06fdcd88451f19b6",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-5": {
+   "fp": "6ca40237750d7b3a",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-6": {
+   "fp": "51a7faea8b621cf6",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-7": {
+   "fp": "97daa9f481bb735d",
+   "vermerk": ""
+  },
+  "KE-SELTEN-BESCHREIBUNG-GEGEN-8": {
+   "fp": "c81d0387f0a2a3f8",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-1": {
+   "fp": "d4629266cef630d3",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-2": {
+   "fp": "9e25a17bcb2c97b7",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-3": {
+   "fp": "b7499928c5a3e176",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-4": {
+   "fp": "045c198e6ba7ce3b",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-5": {
+   "fp": "52108051da12092e",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-6": {
+   "fp": "6be4f0330c994833",
+   "vermerk": ""
+  },
+  "KE-SCHEUERMANN-1": {
+   "fp": "a16a0206799b0acb",
+   "vermerk": ""
+  },
+  "KE-SCHEUERMANN-2": {
+   "fp": "9002fa5877a891ac",
+   "vermerk": ""
+  },
+  "KE-SCHEUERMANN-3": {
+   "fp": "c8517fd6701911b1",
+   "vermerk": ""
+  },
+  "KE-SCHEUERMANN-GEGEN-1": {
+   "fp": "1e765c3292938a04",
+   "vermerk": ""
+  },
+  "KE-SCHEUERMANN-GEGEN-2": {
+   "fp": "d9980cca237b203d",
+   "vermerk": ""
+  },
+  "KE-SCHEUERMANN-GEGEN-3": {
+   "fp": "060d6432e03ee907",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-1": {
+   "fp": "a5b0e0d7d80508f3",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-2": {
+   "fp": "f22509cafe363ea9",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-3": {
+   "fp": "c27b7d9c17642560",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-4": {
+   "fp": "0590cf15c49666ad",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-5": {
+   "fp": "820b385354805880",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-6": {
+   "fp": "7665d2720091cf09",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-7": {
+   "fp": "cddd79698b7f0426",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-8": {
+   "fp": "a50d17cfcfd739fb",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-9": {
+   "fp": "d020ba438330f642",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-10": {
+   "fp": "a85b481c3d94efed",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-11": {
+   "fp": "73f646245e859c1f",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-12": {
+   "fp": "e8996f0215d54c2a",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-13": {
+   "fp": "4ed628d631e01dfe",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-14": {
+   "fp": "06faede0c5db5b13",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-15": {
+   "fp": "e2cb34534c5f36c0",
+   "vermerk": ""
+  },
+  "KE-VORSCHLAG-EINTEILUNGEN-16": {
+   "fp": "e91392fa788adf8e",
    "vermerk": ""
   }
  },

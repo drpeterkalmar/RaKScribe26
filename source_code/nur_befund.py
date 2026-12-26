@@ -54,6 +54,10 @@ try:                                   # ganzes Diktat → Befund (kaiscribe-gan
     import ganzes_diktat as gd
 except ImportError:                    # pragma: no cover
     gd = None
+try:                                   # Grad aus der Beschreibung + Vorschlagszeile (kaiscribe-klassifikation-erkennen-n1)
+    import klassifikation_erkennen as ke
+except ImportError:                    # pragma: no cover
+    ke = None
 try:
     import misheard as mh              # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (nur person_*)
 except ImportError:                    # pragma: no cover
@@ -240,6 +244,17 @@ def klassifikation_an(kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in (regeln().get("klassifikation_wortlaut") or {}).get("kuerzel") or []]
 
 
+def klassifikation_erkennen_an(kuerzel=None):
+    """kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31): Grad aus der Beschreibung + Vorschlagszeile?
+    Schalter klassifikation_erkennen: „uebung“ (rg) und „ordi“ (leer = aus) getrennt, wie ganzes_diktat."""
+    if ke is None or gd is None:
+        return False
+    e = regeln().get("klassifikation_erkennen") or {}
+    u = gd.UEBUNG.get()
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+
+
 _HF_KLEIN = re.compile(r"⟨([^⟩]*)⟩")
 
 
@@ -382,6 +397,7 @@ _LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "statu
 # Gilt im Befund UND im Ergebnis (RH78: die Fibroostosen stehen dadurch auch im Befund – Nachtrag 13.3).
 _LAUF_KUERZEL = contextvars.ContextVar("nb_lauf_kuerzel", default=None)
 _LAUF_HAND = contextvars.ContextVar("nb_lauf_hand", default=False)     # Grundlage = von Hand geänderter Stand (ganzes_diktat)
+_LAUF_KLASS = contextvars.ContextVar("nb_lauf_klass", default=None)   # klassifikation_erkennen.Lauf (Klicks, „ohne Genant“) oder None = aus
 _LAUF_BILD = contextvars.ContextVar("nb_lauf_bild", default=None)   # Senf-Ablage (Seitenmarker) dieses Laufs
 
 
@@ -2286,6 +2302,7 @@ class Stand:
     beschreibungen: List[dict] = field(default_factory=list)  # … {titel, diktat, alt, neu} → Tagesliste (Wortlaut → Tabelle)
     hinweise_beschreibung: List[str] = field(default_factory=list)
     ganzes_diktat: dict = field(default_factory=dict)        # {weg, pruefen, fehler} (ganzes_diktat.py) → Prüfzeilen Schreibraum
+    klass_vorschlag: List[dict] = field(default_factory=list)  # Vorschlagszeile [{id, text, grund, aktiv, gruppe, titel, rueck}] – nie im Befund
     leistung_pruefen: List[str] = field(default_factory=list)  # Stufe „bild“: nur die CAS-Leistung widerspricht → Schreibraum
 
     def als_dict(self):
@@ -2344,7 +2361,7 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
 
 
 def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="", ziel_start=None, senf=None,
-                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None, bild=None):
+                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None, bild=None, alter=None, hand=False):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern.
     bild = Senf-Ablage im Rohzustand (Seitenmarker, auch solange der Senf läuft; None = senf) – nur Stufe „bild“."""
@@ -2355,12 +2372,17 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
         intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
     marke = _LAUF_BILD.set(bild if isinstance(bild, dict) else senf)
     marke_h = _LAUF_HAND.set(bool((basis or "").strip()))
+    marke_g = ke.HAND.set(bool(hand or (basis or "").strip())) if ke is not None else None
+    marke_a = ke.ALTER.set(alter) if ke is not None else None      # Meyerding aus mm nur bei Erwachsenen
     try:
         st = rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
                      vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
     finally:
         _LAUF_BILD.reset(marke)
         _LAUF_HAND.reset(marke_h)
+        if ke is not None:
+            ke.ALTER.reset(marke_a)
+            ke.HAND.reset(marke_g)
     if vt and vt not in st.hinweise:
         st.hinweise.append(vt)
     # Nachtrag 9/10: Diktat ohne Vorlage → Hinweis je Leistung ohne Vorlage; Sammelposten wie „24/30“ bleiben still
@@ -2377,6 +2399,13 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
 
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
              leistungen=None, antworten=None, kuerzel=None):
+    lauf = None
+    if klassifikation_erkennen_an(kuerzel):    # Hörvarianten, „ohne Genant“, Klicks der Vorschlagszeile
+        ereignisse, lauf = ke.vorbereiten(ereignisse)
+    else:
+        ereignisse = [e for e in ereignisse or [] if (e or {}).get("art") != "klass"]
+    marke_k = _LAUF_KLASS.set(lauf)
+    marke_e = sb.ERKENNEN.set(lauf is not None) if sb is not None else None
     intern, ereignisse = ng.aufnahmen_ansage(intern, ereignisse, templates, kuerzel)   # „mit Schrägaufnahmen“, „Tunnelaufnahme“
     marke = _LAUF_KUERZEL.set(kuerzel)
     marke_an = _AN_TITEL.set(_an_titel_setzen(intern))
@@ -2388,6 +2417,9 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         _AN_EINHEIT.reset(marke_eh)
         _AN_TITEL.reset(marke_an)
         _LAUF_KUERZEL.reset(marke)
+        _LAUF_KLASS.reset(marke_k)
+        if sb is not None:
+            sb.ERKENNEN.reset(marke_e)
 
 
 def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
@@ -3058,6 +3090,16 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                      for t in ("befund", "ergebnis")] + [re.sub(r"^\s*\d+\.\s+", "", z) for z in intern_neu.split("\n")
                                                         if z not in alt_z and re.search(r" bis (?:C|Th|L|S)\d+\.$", z)]
         st.beschrieben = [hausform(x, hf_dikt, kuerzel, teil="befund") for x in st.beschrieben or []]
+    lauf_k = _LAUF_KLASS.get()
+    if lauf_k is not None and intern_neu.strip():   # kaiscribe-klassifikation-erkennen-n1: eindeutiger Grad ins Ergebnis, Rest nur Vorschlag
+        n_quelle = "" if ke.HAND.get() else intern      # von Hand Geschriebenes ist kein Normalsatz (nur nie automatisch)
+        nm_a = ng.normal_saetze(templates, n_quelle)
+        nm = nm_a | (ng.normal_saetze({}, hausform("\n".join(vor_hf[u:o] for u, o in ng.graue_stellen(vor_hf, nm_a)), hf_dikt, kuerzel))
+                     if intern_neu != vor_hf else set())
+        intern_neu, k_neu, st.klass_vorschlag = ke.anwenden(
+            intern_neu, hf_dikt, lauf_k, nm, alter=ke.ALTER.get(), hand=ke.HAND.get(), teile_fn=gd._teile, text_fn=gd.text_aus,
+            abgleich=lambda t, g: ng.normalsatz_abgleich(t, kuerzel, geschuetzt=hf_dikt + g)[0], norm=ng._norm)
+        gek = gek + k_neu
     st.intern = intern_neu
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)

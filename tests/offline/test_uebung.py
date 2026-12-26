@@ -484,7 +484,14 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  # Aufrufer (EXE-Weiche bzw. Browser); eigene Sperre direkt darunter
                  "beschreibung",
                  # kaiscribe-nervensono-n1: Nervendiktat §15 – reine Funktionen (nur re/dataclasses/typing)
-                 "nervensono"}, nb_imp)
+                 "nervensono",
+                 # kaiscribe-klassifikation-erkennen-n1: Grad aus der Beschreibung – reine Textregeln, eigene Sperre direkt darunter
+                 "klassifikation_erkennen"}, nb_imp)
+_kem = ast.parse((ROOT / "source_code" / "klassifikation_erkennen.py").read_text(encoding="utf-8"))
+_ke_imp = {a.name.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: klassifikation_erkennen nur Stdlib + Satz-Bibliothek (ohne Netz/Unterprozess/Dateien)",
+      _ke_imp <= {"__future__", "contextvars", "re", "dataclasses", "typing", "satz_bibliothek"}, _ke_imp)
 _nsm = ast.parse((ROOT / "source_code" / "nervensono.py").read_text(encoding="utf-8"))
 _ns_imp = {a.name.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.ImportFrom) and n.module}
@@ -500,7 +507,8 @@ sbm = ast.parse((ROOT / "source_code" / "satz_bibliothek.py").read_text(encoding
 sb_imp = {a.name.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: satz_bibliothek nur Stdlib (ohne Netz/Unterprozess)",
-      sb_imp <= {"normalgeruest", "__future__", "json", "os", "re", "sys", "threading", "unicodedata", "datetime", "befund_texte"}, sb_imp)
+      sb_imp <= {"normalgeruest", "__future__", "json", "os", "re", "sys", "threading", "unicodedata", "datetime", "befund_texte",
+                 "contextvars", "klassifikation_erkennen"}, sb_imp)   # Sperre siehe oben
 btm = ast.parse((ROOT / "source_code" / "befund_texte.py").read_text(encoding="utf-8"))
 bt_imp = {a.name.split(".")[0] for n in ast.walk(btm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(btm) if isinstance(n, ast.ImportFrom) and n.module}

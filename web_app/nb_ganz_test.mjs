@@ -1,6 +1,6 @@
 // nb_ganz_test.mjs — Web: Lauf „ganzes Diktat“ der Übung (kaiscribe-gross-schnell-n1, Karte #949), ohne Netz.
 //   cd web_app && node --experimental-strip-types --no-warnings nb_ganz_test.mjs   (läuft in tests/offline/test_ganzes_diktat.py mit)
-import { NbGanz, schnellster, nbStatus } from './src/nurBefund.ts';
+import { NbGanz, schnellster, nbStatus, klassMitnehmen, klassErgaenzen } from './src/nurBefund.ts';
 import { endgueltig, OhneKi } from './src/llmAnbieter.ts';
 
 let fail = 0;
@@ -55,5 +55,14 @@ for (const grund of ['Schlüssel', 'HTTP 401']) {
 const s = x => nbStatus({ aufnahme: false, pause: false, offen: 0, eolVorgemerkt: false, ...x });
 check(s({ ordnet: true }).includes('wird noch geordnet') && s({ ordnet: true, versuche: 2, eolVorgemerkt: true }).includes('Versuch 3) · EOL vorgemerkt')
   && s({ ungeordnet: true }).includes('noch nicht geordnet') && s({}) === '✓ fertig' && s({ offen: 2, ordnet: true }).includes('eingearbeitet (2)'), 'Statuszeile: nie „fertig“, solange nicht geordnet');
+{ // kaiscribe-klassifikation-erkennen-n1: Vorschlagszeile – nach einer Handänderung bleibt Übernommenes zurücknehmbar
+  const k = { id: '0:garden:garden-iii', text: 'Garden III', grund: 'Varuskippung', gruppe: '0:garden:', titel: '', rueck: { e_neu: ['x (Garden III).'], e_alt: ['x.'] } };
+  const m = klassMitnehmen([{ ...k, aktiv: true }, { ...k, id: '0:mayo:x', aktiv: false }]);
+  check(m.length === 1 && m[0].fest && m[0].an && m[0].rueck.e_alt[0] === 'x.' && m[0].v.text === 'Garden III' && klassMitnehmen(undefined).length === 0, 'nur Übernommenes wird mitgenommen', m);
+  const ab = klassErgaenzen(m, { art: 'klass', id: k.id, an: false, text: '' });
+  check(ab.fest && !ab.an && ab.rueck === m[0].rueck, 'Rücknahme nach Handänderung bringt die Angaben mit', ab);
+  const neu = { art: 'klass', id: '0:mayo:x', an: true, text: '' };
+  check(klassErgaenzen(m, neu) === neu && klassErgaenzen([], ab) === ab && klassErgaenzen(m, { art: 'diktat', text: 'a' }).art === 'diktat', 'alles andere bleibt, wie es ist');
+}
 console.log(fail ? `${fail} FEHLER` : 'ALLE OK');
 process.exit(fail ? 1 : 0);

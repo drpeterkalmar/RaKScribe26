@@ -2592,5 +2592,12 @@
     "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ – kaiscribe-gelerntes-einbauen-n3"
    }
   ]
+ },
+ "klassifikation_erkennen": {
+  "_doc": "kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:02/17:25/17:31/17:36/18:59): A) legt das Diktat den Grad eindeutig fest, steht er in Klammer am Ergebnis-Punkt (Genant, Meyerding, Weber, Salter-Harris, Castellvi, Neer, Rockwood); umgekehrt Genant/Castellvi/Neer/Rockwood → Beschreibung; Weber C → „Die tibiofibulare Distanz ist erweitert wie bei Syndesmosenruptur.“ B) alle anderen Einteilungen nur als Vorschlagszeile, Klick übernimmt, zweiter Klick nimmt zurück (Merkmale: satz_bibliothek.json einteilungen / beschreibung_vorschlag). uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus, bis Georg es nach dem Üben freigibt). kp nur mit Peters Wort.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": []
  }
 }

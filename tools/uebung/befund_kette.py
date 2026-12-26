@@ -309,7 +309,7 @@ class Fassung:
 
 
 def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel="", basis="", ziel=None,
-                senf=None, antworten=None, uebung=False, texte=None):
+                senf=None, antworten=None, uebung=False, texte=None, alter=None):
     """kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): „Nur Befund“ wie die EXE – Befund rechts = nur_befund.rendern
     (Gerüst beim Öffnen bzw. basis = von Hand geänderter Stand + Ereignisse). Kein Modell, 0 $.
     → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
@@ -343,6 +343,10 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             kw["antworten"] = antworten   # diagnose-beschreibung-n1: KI-Beschreibung (ältere Fassungen ohne)
         if "kuerzel" in nb.fall_rendern.__code__.co_varnames:   # nervensono-n1: Arzt-Schalter (ältere Fassungen ohne)
             kw["kuerzel"] = str(kuerzel or "").strip().lower()
+        if alter is not None and "alter" in nb.fall_rendern.__code__.co_varnames:   # klassifikation-erkennen-n1: Meyerding aus mm ab 18
+            kw["alter"] = alter
+        if basis.strip() and "hand" in nb.fall_rendern.__code__.co_varnames:   # Vorschlagszeile nach einer Handänderung
+            kw["hand"] = True
         gd = getattr(nb, "gd", None)
         if gd is not None:        # kaiscribe-ganzes-diktat-n1: Schalter je Ort und angemeldetem Kürzel (Übung an, Ordi aus) – Soll-Fälle = Ordi
             gd.UEBUNG.set(uebung or False)

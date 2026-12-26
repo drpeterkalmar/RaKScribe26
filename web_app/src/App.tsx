@@ -61,7 +61,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
+import { nbAktiv, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 
@@ -1412,6 +1412,7 @@ export default function App() {
   const [nbTippen, setNbTippen] = useState<string>('');
   const [nbMarke, setNbMarke] = useState<{ alt: string; nr: number; von: number; bis: number } | null>(null);
   const nbMarkeRef = useLatest(nbMarke);
+  const nbKlassRef = useRef<NbKlass[]>([]);          // Vorschlagszeile des gezeigten Stands (klassifikation-erkennen-n1)
   const nbEvRef = useRef<NbEreignis[]>([]);          // eingearbeitete Ereignisse dieses Falls
   const nbBasisRef = useRef<string>('');             // von Hand geänderter Stand ('' = Gerüst des Falls)
   const nbLetzterRef = useRef<string | null>(null);  // zuletzt von KaiScribe gesetzter Text (≠ Feld → von Hand geändert)
@@ -1570,7 +1571,7 @@ export default function App() {
     const vorher = structuredReportRef.current;
     if (!vorschau && vorher !== st.text) rueckRef.current = vorher;
     structuredReportRef.current = st.text;
-    nbLetzterRef.current = st.text;
+    nbLetzterRef.current = st.text; nbKlassRef.current = st.klass_vorschlag || [];
     if (!vorschau) nbUngeordnetSetzen(['ohne_ki', 'alt'].includes(st.ganzes_diktat?.weg || ''));
     setStructuredReport(st.text);
     setNbStand(vorschau ? { ...st, meldungen: nbStand?.meldungen || [] } : st);
@@ -1589,13 +1590,14 @@ export default function App() {
     if (m) setStatusText(m);
   };
   /** Ein Ereignis einarbeiten (Reihenfolge bleibt, auch wenn die Spracherkennung der Abschnitte parallel läuft). */
-  const nbRechnen = async (ev: NbEreignis) => {
+  const nbRechnen = async (ev0: NbEreignis) => {
     const d = ueDienstRef.current, f = ueFallRef.current;
     if (!d || !f) return;
     if (nbLetzterRef.current !== null && structuredReportRef.current !== nbLetzterRef.current) {
       nbBasisRef.current = structuredReportRef.current;   // von Hand geändert: das ist ab jetzt die Grundlage
-      nbEvRef.current = [];
+      nbEvRef.current = klassMitnehmen(nbKlassRef.current);
     }
+    const ev = klassErgaenzen(nbEvRef.current, ev0);
     const evs = [...nbEvRef.current, ev];
     const basis = nbBasisRef.current, ant = nbAntRef.current;
     ganzNochmal(ant);
@@ -1817,7 +1819,7 @@ export default function App() {
   /** Neuer Fall: Ereignisse leeren, gemerktes Ziel, Grau-Marken des Gerüsts. */
   const nbFallStart = (tag: string, id: string) => {
     nbGanzAus(); nbGanzStandRef.current = null; nbUngeordnetSetzen(false);
-    nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
+    nbKlassRef.current = []; nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
     nbOffenSetzen(0); nbEolRef.current = new EolVormerkung(); setNbEolVor(false); nbFertigRef.current = false;
     setNbMarke(null); nbAuswahlRef.current = null; setNbStand(null); setNbTippen('');
     setNbZiel(nbZielGemerkt); nbZielServerRef.current = nbZielGemerkt;
@@ -2478,6 +2480,14 @@ export default function App() {
           </div>
           {nbAn && (
             <div className="nb-unten">
+              {(nbStand?.klass_vorschlag || []).map(k => (   /* Georg 26.12.2026: „du schlägst uns die adäquate Klassifikation vor“ */
+                <button key={k.id} className={`nb-klass ${k.aktiv ? 'on' : ''}`} aria-pressed={k.aktiv} disabled={!ueFall || status === 'processing'}
+                  title={k.aktiv ? 'Übernommen – noch ein Klick nimmt es zurück' : 'Ein Klick übernimmt in den Befund – ohne Klick kommt nichts hinein'}
+                  onMouseDown={e => e.preventDefault()}
+                  onClick={() => nbSchritt(Promise.resolve({ art: 'klass', id: k.id, an: !k.aktiv, text: '' }))}>
+                  {k.aktiv ? '✓ Übernommen' : 'Vorschlag'}{k.titel && ` ${k.titel}`}: {k.text} <span className="muted">({k.grund})</span>
+                </button>
+              ))}
               {(nbStand?.notizen || []).map((n, i) => <div key={'n' + i} className="nb-notiz">📝 Notiz fürs Sekretariat: {n}</div>)}
               {(nbStand?.hinweise || []).map((h, i) => <div key={'h' + i} className="nb-hinweis">{h}</div>)}
               {pruefzeilen(structuredReport).map((z, i) => (   /* Georg 20.12.: Prüfzeile entfernbar (× = erledigt) */

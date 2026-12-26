@@ -291,6 +291,8 @@ class Dienst:
             kw["uebung"] = kuerzel
         if kuerzel and WM is not None and "texte" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # „Alle Befunde“ (rg)
             kw["texte"] = WM.befund_quelle(self.basis, kuerzel)
+        if isinstance(roh.get("alter"), (int, float)) and "alter" in BK.fassung(quelle).nur_befund.__code__.co_varnames:
+            kw["alter"] = roh["alter"]     # klassifikation-erkennen-n1: Meyerding aus mm nur bei Erwachsenen
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
@@ -323,6 +325,7 @@ class Dienst:
         if isinstance(g, dict) and g:                  # kaiscribe-ganzes-diktat-n1: Prüfpunkte (nur Schreibraum)
             erg["ganzes_diktat"] = {"weg": str(g.get("weg") or ""), "fehler": len(g.get("fehler") or []),
                                     "pruefen": [K.anzeige_maske(str(h), namen, geb) for h in g.get("pruefen") or []]}
+        erg["klass_vorschlag"] = _maske_tief(erg.get("klass_vorschlag") or [], lambda x: K.anzeige_maske(x, namen, geb))
         if erg.get("prompts"):
             erg["system_beschreibung"] = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
         try:
@@ -555,6 +558,31 @@ def _nb_antworten(roh):
     return out
 
 
+def _maske_tief(x, f):
+    """Alle Texte einer verschachtelten Liste maskieren (Vorschlagszeile, klassifikation-erkennen-n1); Schlüssel bleiben."""
+    if isinstance(x, str):
+        return f(x)
+    if isinstance(x, dict):
+        return {k: (v if k in ("id", "gruppe") else _maske_tief(v, f)) for k, v in x.items()}
+    return [_maske_tief(v, f) for v in x] if isinstance(x, (list, tuple)) else x
+
+
+def _klass_ereignis(e):
+    """Klick auf die Vorschlagszeile (klassifikation-erkennen-n1): nur bekannte Felder, gekürzt → Ereignis oder None."""
+    kid = str(e.get("id") or "")
+    if not re.fullmatch(r"\d{1,3}:[\wäöüß-]{1,40}:[\wäöüß-]{0,80}(?::[A-Z]{3}\d{1,2})?", kid):
+        return None
+    x = {"art": "klass", "id": kid, "an": bool(e.get("an")), "text": ""}
+    if e.get("fest"):
+        r, v = (e.get(k) if isinstance(e.get(k), dict) else {} for k in ("rueck", "v"))
+        zeilen = lambda k: [str(y)[:1000] for y in (r.get(k) if isinstance(r.get(k), list) else [])[:40]]  # noqa: E731
+        x.update(fest=True, rueck={"titel": str(r.get("titel") or "")[:300], "e_alt": zeilen("e_alt"), "e_neu": zeilen("e_neu"), "b_neu": zeilen("b_neu"),
+                                   "b_weg": [[str(y[0])[:1000], str(y[1])[:1000]] for y in (r.get("b_weg") if isinstance(r.get("b_weg"), list) else [])[:40]
+                                             if isinstance(y, list) and len(y) == 2]},
+                 v={k: str(v.get(k) or "")[:600] for k in ("text", "grund", "gruppe", "titel")})
+    return x
+
+
 def _ereignisse(ev):
     """Nur-Befund-Ereignisse prüfen (art/text/alt/nr; grundgeruest-bau-c: ton [von, bis] s + Wortzeitstempel) → Liste
     oder None (Eingabefehler)."""
@@ -562,6 +590,12 @@ def _ereignisse(ev):
         return None
     out = []
     for e in ev:
+        if isinstance(e, dict) and e.get("art") == "klass":
+            k = _klass_ereignis(e)
+            if k is None:
+                return None
+            out.append(k)
+            continue
         if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen", "pruef_weg"):
             return None
         x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}

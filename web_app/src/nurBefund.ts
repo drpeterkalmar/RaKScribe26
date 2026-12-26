@@ -8,7 +8,23 @@ import regelnJson from '../../nur_befund_regeln.json' with { type: 'json' };
 // grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
 export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
 export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }
-  | { art: 'pruef_weg'; zeile: string; text: string }) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+  | { art: 'pruef_weg'; zeile: string; text: string } | NbKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+
+// kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31): Vorschlagszeile „Garden III (Varuskippung, …)“ –
+// ein Klick übernimmt, der zweite nimmt zurück. Rechnet klassifikation_erkennen.py DER Fassung; nie Teil des Befundtexts.
+export type NbRueck = { titel?: string; e_alt?: string[]; e_neu?: string[]; b_neu?: string[]; b_weg?: [string, string][] };
+export type NbKlass = { id: string; text: string; grund: string; aktiv: boolean; gruppe: string; titel: string; rueck: NbRueck; fest?: boolean };
+export type NbKlick = { art: 'klass'; id: string; an: boolean; text: string; fest?: boolean; rueck?: NbRueck; v?: { text: string; grund: string; gruppe: string; titel: string } };
+
+/** Befund von Hand geändert (= neue Grundlage): schon Übernommenes steht darin fest, bleibt aber zurücknehmbar. */
+export const klassMitnehmen = (l: NbKlass[] | undefined): NbKlick[] => (l || []).filter(k => k.aktiv).map(k => (
+  { art: 'klass', id: k.id, an: true, text: '', fest: true, rueck: k.rueck, v: { text: k.text, grund: k.grund, gruppe: k.gruppe, titel: k.titel } }));
+/** Klick auf etwas, das schon fest in der Grundlage steht → Rücknahme-Angaben mitgeben. */
+export const klassErgaenzen = (evs: NbEreignis[], ev: NbEreignis): NbEreignis => {
+  if (ev.art !== 'klass' || ev.fest) return ev;
+  const f = [...evs].reverse().find((e): e is NbKlick => e.art === 'klass' && e.id === ev.id && !!e.fest);
+  return f ? { ...ev, fest: true, rueck: f.rueck, v: f.v } : ev;
+};
 
 /** Rote Prüfzeilen („⚠ …“) des Befunds – je eine ×-Schaltfläche (≡ nur_befund.pruefzeilen). */
 export const pruefzeilen = (text: string): string[] => (text || '').split('\n').map(z => z.trim()).filter(z => z.startsWith('⚠'));
@@ -22,6 +38,7 @@ export type NbStand = {
   // kaiscribe-diagnose-beschreibung-n1: fehlende KI-Antworten (Diagnose → Beschreibung) und ergänzte Sätze
   prompts?: NbPrompt[]; system_beschreibung?: string; beschrieben?: string[];
   beschreibungen?: { titel: string; diktat: string; alt: string; neu: string }[];
+  klass_vorschlag?: NbKlass[];
   ganzes_diktat?: { weg?: string; pruefen?: string[]; fehler?: number };   // kaiscribe-ganzes-diktat-n1 (Prüfpunkte → Schreibraum)
 };
 export type NbPrompt = { id: string; prompt: string; modell?: string; effort?: string; ganz?: boolean };

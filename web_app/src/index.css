@@ -525,6 +525,10 @@ html.kp-modus body { color: #1F2328; }
 .nb-marke-info { color: #f0d000; }
 .nb-unten { display: flex; flex-direction: column; gap: 4px; padding: 6px 14px; border-top: 1px solid var(--line); font-size: 13px; }
 .nb-notiz { color: #9ad29a; }
+/* Vorschlagszeile Klassifikation: klein, nie im Befund; Klick übernimmt, zweiter Klick nimmt zurück */
+.nb-klass { display: block; width: fit-content; max-width: 100%; margin: 2px 0; font-size: 0.85em; text-align: left; padding: 2px 8px; border: 1px dashed #5b8fb9; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.nb-klass.on { border-style: solid; border-color: #4f9a5b; }
+.nb-klass:disabled { opacity: 0.55; cursor: default; }
 .nb-hinweis { color: var(--text-muted); }
 .nb-tippen { width: 100%; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); padding: 0 10px; font: inherit; }
 .nb-ziel.schreibraum { border-color: #f0b429; color: #f0b429; }

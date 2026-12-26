@@ -15,6 +15,7 @@ IMMER an beiden Stellen + Fixture.
   prompt_version / waehle_prompt   Versionierte Prompt-Datei: eine lokale Datei, die älter
                               als der eingebaute Prompt ist, gewinnt nicht mehr still.
 """
+import functools as _functools
 import re
 
 # ── Prompt-Versionierung ─────────────────────────────────────────────────────
@@ -907,6 +908,7 @@ def _vorrang_laden():
     return _VORRANG
 
 
+@_functools.lru_cache(maxsize=16384)        # rein (Text → Text); je Rendern zehntausendfach mit denselben Vorlagensätzen
 def vorlage_normalisieren(text):
     """klein, ä→ae, ö→oe, ü→ue, ß→ss, Akzente weg, ph→f, alles außer a-z0-9 → Leerzeichen."""
     t = (text or "").lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
@@ -1310,6 +1312,12 @@ _ORDINAL_NACH = re.compile(r"\s+(?:erstens|zweitens|drittens|viertens|fünftens|
 
 
 def saetze_mit_lage(text, ordinal=False):
+    """→ _saetze_mit_lage (gemerkt; immer eine eigene Liste)."""
+    return list(_saetze_mit_lage(text or "", ordinal))
+
+
+@_functools.lru_cache(maxsize=8192)
+def _saetze_mit_lage(text, ordinal=False):
     """Text → [(start, ende)] je Satz (nicht nach Abkürzungen wie „bzw.“, „a.-p.“, „z. B.“; Zeilen sind Grenzen).
     ordinal=True: „des 3. Fingers“ bleibt ein Satz (Zahl + Punkt nach Artikel/Präposition, danach ein Wort)."""
     out, start, i, n = [], 0, 0, len(text or "")
@@ -3630,8 +3638,8 @@ _TH_WIRBEL = re.compile(r"(?<![A-Za-zÄÖÜäöüß])T[Hh][ \t]?(1[0-2]|[1-9])(?
 
 def _trochantaer(m):
     vor, t, endung = m.group(1), m.group(2), m.group(3) or ""
-    if not vor and t == "T" and not endung:
-        return m.group(0)                # „Trochanter major“ (Nomen) bleibt
+    if not vor and t == "T" and endung in ("", "en"):
+        return m.group(0)                # Nomen: „Trochanter major“, „beide Trochanteren“
     return vor + t + "rochantär" + endung
 
 

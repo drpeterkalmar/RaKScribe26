@@ -139,7 +139,10 @@ def exe_ist(f, fall):
         kw = {"uebung": fall["uebung"]} if fall.get("uebung") else {}     # ganzes-diktat-n1: angemeldetes Kürzel der Übung
         if fall.get("texte"):                       # wortlaut-alle-befunde-n1: bestätigte Texte des angemeldeten Arztes
             kw["texte"] = fall["texte"]
-        for _r in range(6 if kw else 3):
+        runden = 6 if kw else 3
+        if fall.get("alter") is not None:           # klassifikation-erkennen-n1: Alter aus den Leistungsdaten (Meyerding aus mm)
+            kw["alter"] = fall["alter"]
+        for _r in range(runden):
             st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
                               senf=fall.get("senf"), antworten=ant, basis=fall.get("basis") or "", **kw) or {}
             offen = [p for p in st.get("prompts") or [] if p["id"] not in ant]
@@ -157,6 +160,8 @@ def exe_ist(f, fall):
                "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
         if "soll_ganz" in fall:                     # Weg + Prüfpunkte des ganzen Diktats
             aus["ganz"] = dict(st.get("ganzes_diktat") or {}, fehler=None)
+        if "soll_vorschlag" in fall:                # klassifikation-erkennen-n1: Vorschlagszeile („✓ “ = übernommen)
+            aus["vorschlag"] = vorschlag_ist(st)
         if "soll_risiko" in fall:                   # kaiscribe-seitenregel-n1: Prüfzeilen im Schreibraum (Gründe)
             aus["risiko"] = risiko_ist(f, st, [dict(e) for e in fall.get("ereignisse") or []], leist, kz)
         if "soll_schreibplatz" in fall:             # grundgeruest-bau-c §12: Schreibarbeitsplatz aus demselben Stand
@@ -277,6 +282,11 @@ def _seitenregel_modus(f, m):
         sr.TEST_MODUS = m
 
 
+def vorschlag_ist(st):
+    """Vorschlagszeile als Texte: „Garden III (Varuskippung)“, übernommen mit „✓ “ davor."""
+    return [("✓ " if v.get("aktiv") else "") + f"{v['text']} ({v['grund']})" for v in st.get("klass_vorschlag") or []]
+
+
 def risiko_ist(f, st, ereignisse, leistungen, kuerzel):
     """Gründe der Schreibraum-Prüfzeilen (schreibplatz.risiko der Fassung) für den Endstand."""
     sp = f.schreibplatz()
@@ -330,6 +340,8 @@ def vergleichen(fall, ist):
     if "soll_standardisiert" in fall and [list(x) for x in ist.get("standardisiert") or []] != \
             [list(x) for x in fall["soll_standardisiert"]]:
         return False, f"Tagesliste (alt → Standard) ≠ Soll: {ist.get('standardisiert')}"
+    if "soll_vorschlag" in fall and list(ist.get("vorschlag") or []) != list(fall["soll_vorschlag"]):
+        return False, f"Vorschlagszeile ≠ Soll: {ist.get('vorschlag')}"
     if "soll_risiko" in fall and list(ist.get("risiko") or []) != list(fall["soll_risiko"]):
         return False, f"Schreibraum-Prüfzeilen ≠ Soll: {ist.get('risiko')}"
     if "soll_ganz" in fall:                             # kaiscribe-ganzes-diktat-n1: {weg, pruefen}

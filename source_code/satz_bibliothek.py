@@ -20,6 +20,7 @@ Test: tests/offline/test_satz_bibliothek.py (je Eintrag ein Soll-Fall: satz_bibl
 """
 from __future__ import annotations
 
+import contextvars
 import json
 import os
 import re
@@ -446,6 +447,11 @@ _KL_STOPP = {"einer", "eines", "einem", "durch", "zwischen", "sowie", "rechts", 
              "gegenüber", "beiden", "beide", "komplette", "inkomplette"}
 
 
+# kaiscribe-klassifikation-erkennen-n1 (Georg 26.12.2026 17:31): auch Genant, Castellvi, Neer, Rockwood → Beschreibung;
+# nur an, wenn nur_befund.klassifikation_erkennen_an() für diesen Lauf gilt (nur_befund._rendern setzt den Wert)
+ERKENNEN = contextvars.ContextVar("sb_klass_erkennen", default=False)
+
+
 def _staemme(s):
     """Inhaltswörter als 5-Buchstaben-Stämme; Zusammensetzungen zählen über ihren Bestandteil (Fibulafraktur ~ Fibula)."""
     return {w[:5] for w in re.findall(r"[a-zäöüß]{5,}", (s or "").lower().replace("scaph", "skaph")) if w not in _KL_STOPP}
@@ -581,6 +587,11 @@ def klassifikation(satz, titel, andere=()):
     ag = _aggravation(s, titel)
     if ag:
         return ag
+    if ERKENNEN.get():
+        import klassifikation_erkennen as ke      # noqa: PLC0415
+        neu = ke.typ_beschreibung(s, titel, andere)
+        if neu:
+            return neu
     ssp = _ssp_riss(s, titel)
     if ssp or len(s) > 160:
         return ssp
@@ -729,9 +740,13 @@ _KL_ANSAGE = re.compile(                                          # „Hüfte re
     r"Nasenbein|Gesichtsschädel|Steißbein)\s+(?:(rechts|links)\s*[,:]?\s+)?(?=[A-ZÄÖÜ])", re.I)
 
 
+_KL_ANSAGE_NEU = re.compile(r"^(?:röntgen\s+)?(?:Schulter\w*|AC-?\s*Gelenk|Oberarm|Lendenwirbelsäule|Brustwirbelsäule)\s+"
+                            r"(?:(rechts|links)\s*[,:]?\s+)?(?=[A-ZÄÖÜ])", re.I)
+
+
 def kl_mit_ansage(s, titel, andere):
     k = klassifikation(s, titel, andere)
-    m = None if k else _KL_ANSAGE.match(s)
+    m = None if k else _KL_ANSAGE.match(s) or (_KL_ANSAGE_NEU.match(s) if ERKENNEN.get() else None)
     if not m:
         return k
     ts, seite = set(re.findall(r"rechts|links", (titel or "").lower())), (m.group(1) or "").lower()

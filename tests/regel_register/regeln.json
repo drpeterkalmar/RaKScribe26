@@ -5264,7 +5264,7 @@
   },
   {
    "id": "lb-grundsatz",
-   "titel": "Georgs Lehrbuch im Befund: Diagnose mit Typ/Grad diktiert → Befund bekommt nur, was der Typ laut Definition heißt, das Ergebnis die Diagnose mit Klassifikation und Seite; widersprechende Normalsätze fallen weg. Typ, Grad, Seite, Winkel, Ursache, Therapie nie ergänzen; ohne Typ, bei Verneinung, Verdacht, falscher Region oder eigener Beschreibung bleibt der Satz wie diktiert. Gilt am Ordi und im ganzen Diktat der Übung, Mammo/DEXA nie.",
+   "titel": "Georgs Lehrbuch im Befund: Diagnose mit Typ/Grad diktiert → Befund bekommt nur, was der Typ laut Definition heißt, das Ergebnis die Diagnose mit Klassifikation und Seite; widersprechende Normalsätze fallen weg. Typ, Grad, Seite, Winkel, Ursache, Therapie nie ergänzen; ohne Typ, bei Verneinung, Verdacht, falscher Region oder eigener Beschreibung bleibt der Satz wie diktiert. Gilt am Ordi und im ganzen Diktat der Übung, Mammo/DEXA nie. Vermerk Georg 26.12.2026 17:31: gelockert für die Regeln ke-*, sonst gilt der Satz weiter.",
    "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
    "datum": "2026-12-26",
    "status": "ergänzt",
@@ -5490,7 +5490,7 @@
   },
   {
    "id": "lb-meyerding",
-   "titel": "Listhese nach Meyerding I–V: Befund beschreibt den Anteil der Wirbelkörpertiefe, Ergebnis Höhe und Grad. Ohne diktierten Grad wird keiner ergänzt; ein diktiertes Maß in mm bleibt die Beschreibung.",
+   "titel": "Listhese nach Meyerding I–V: Befund beschreibt den Anteil der Wirbelkörpertiefe, Ergebnis Höhe und Grad. Ohne diktierten Grad wird keiner ergänzt; ein diktiertes Maß in mm bleibt die Beschreibung. Vermerk Georg 26.12.2026 17:31: Grad aus Prozent bzw. mm, wo klassifikation_erkennen an ist (ke-meyerding).",
    "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
    "datum": "2026-12-26",
    "status": "ergänzt",
@@ -5530,7 +5530,7 @@
   },
   {
    "id": "lb-weber",
-   "titel": "Weber A/B/C: Fibulafraktur unter-, auf Höhe oder oberhalb des Sprunggelenkspalts; Syndesmose nur, wenn diktiert.",
+   "titel": "Weber A/B/C: Fibulafraktur unter-, auf Höhe oder oberhalb des Sprunggelenkspalts; Syndesmose nur, wenn diktiert. Vermerk Georg 26.12.2026 18:59: Bei „Weber C“ kommt die erweiterte tibiofibulare Distanz dazu, wo klassifikation_erkennen an ist (ke-weber-c-distanz).",
    "quelle": "Georg Riegler, Lehrbuch Juli 2026 + 26.12.2026 „Du sollst es schon in Kaiscribe einbauen. Das ist ja der Sinn dahinter.“ – kaiscribe-gelerntes-einbauen-n1",
    "datum": "2026-12-26",
    "status": "ergänzt",
@@ -6704,6 +6704,211 @@
    "pruefwort": {
     "nur_befund_regeln.json": [
      "knie-seitlich"
+    ]
+   }
+  },
+  {
+   "id": "ke-grundsatz",
+   "titel": "Klassifikation aus der Beschreibung: automatisch nur, wenn das Diktat den Grad eindeutig festlegt; Verneinung, Verdacht, Vorbefund, Widerspruch oder Handänderung → kein automatischer Grad, Diktiertes wird nie überschrieben. Vorschläge stehen nie in Befund, CAS, Vidierung oder Export. BI-RADS/ACR und reine Messwerte nie.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def anwenden("
+    ],
+    "source_code/nur_befund.py": [
+     "def klassifikation_erkennen_an("
+    ],
+    "nur_befund_regeln.json": [
+     "\"klassifikation_erkennen\""
+    ],
+    "tests/offline/test_klassifikation_erkennen.py": [
+     "Schalter"
+    ]
+   }
+  },
+  {
+   "id": "ke-genant",
+   "titel": "Genant aus der Höhenminderung in Prozent: 20–25 % = 1, 26–40 % = 2, über 40 % = 3, unter 20 % kein Grad. Automatisch nur BWK 4 bis LWK 4, jeder Wirbel eigener Grad, außerhalb davon höchstens als Vorschlag.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _genant("
+    ]
+   }
+  },
+  {
+   "id": "ke-genant-rueck",
+   "titel": "„Genant 2 L1“ → Befund nennt die Höhenminderung des Grades (1: etwa 20–25 %, 2: etwa 26–40 %, 3: mehr als 40 %) mit Wirbel; Hinterkante, Form, frisch/alt werden nie ergänzt.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _t_genant("
+    ]
+   }
+  },
+  {
+   "id": "ke-meyerding",
+   "titel": "Meyerding aus dem Diktat, nur Anterolisthese: bis 25 % = I, 26–50 % = II, 51–75 % = III, 76–100 % = IV, darüber V. Aus mm nur LWS und ab 18 Jahren: bis 6 mm = I automatisch, ab 7 mm nur Vorschlag. Bei Funktionsaufnahmen zählt der größte Wert.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _meyerding("
+    ]
+   }
+  },
+  {
+   "id": "ke-weber",
+   "titel": "Weber aus der Höhe der Fibulafraktur zur Syndesmose: unterhalb = A, auf Höhe = B, oberhalb = C.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _weber("
+    ]
+   }
+  },
+  {
+   "id": "ke-weber-c-distanz",
+   "titel": "„Weber C“ diktiert → „Die tibiofibulare Distanz ist erweitert wie bei Syndesmosenruptur.“ kommt automatisch dazu; entfällt bei unauffälliger oder selbst beschriebener Distanz. Ohne das Wort „Weber C“ ist der Satz nur ein Vorschlag.",
+   "quelle": "Georg Riegler 26.12.2026 18:59 („… demzufolge machst du einen Vorschlag wie wir es beschreiben und klassifizieren könnten.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "_WEB_C_SATZ"
+    ]
+   }
+  },
+  {
+   "id": "ke-salter-harris",
+   "titel": "Salter-Harris aus den beteiligten Anteilen: nur Fuge = I, Fuge + Metaphyse = II, Fuge + Epiphyse = III, alle drei = IV; V nie automatisch.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _salter("
+    ]
+   }
+  },
+  {
+   "id": "ke-castellvi",
+   "titel": "Castellvi: Querfortsatz ab 19 mm = I, Gelenkbildung mit dem Sakrum = II, knöcherne Fusion = III, je eine Seite II und III = IV; a einseitig, b beidseitig, ohne diktierte Seite kein Buchstabe. Umgekehrt wird der diktierte Typ beschrieben.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _castellvi("
+    ]
+   }
+  },
+  {
+   "id": "ke-neer",
+   "titel": "Neer am proximalen Humerus: Segment zählt nur bei mehr als 1 cm oder mehr als 45° als disloziert, Teile = dislozierte Segmente + 1; ausdrücklich nicht disloziert = 1-Part. Die Zahl der Fragmente ist kein Neer-Typ.",
+   "quelle": "Georg Riegler 26.12.2026 17:36 („Nimm Neer und Rockwood noch zur Gruppe A auf. Alle anderen die wir schon haben in die Vorschlagzeile“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _neer("
+    ]
+   }
+  },
+  {
+   "id": "ke-rockwood",
+   "titel": "Rockwood aus der Zunahme des korakoklavikulären Abstands: unter 25 % = II (nur mit erweitertem AC-Gelenk), 25–100 % = III, über 100 % = V; Klavikula nach dorsal = IV, unter Akromion/Korakoid = VI. Typ I nie, mm oder Schaftbreite nur Vorschlag, Tossy wird nie umgerechnet.",
+   "quelle": "Georg Riegler 26.12.2026 17:36 („Nimm Neer und Rockwood noch zur Gruppe A auf. Alle anderen die wir schon haben in die Vorschlagzeile“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _rockwood("
+    ]
+   }
+  },
+  {
+   "id": "ke-ohne",
+   "titel": "„ohne <Name>“ („ohne Genant“) lässt den Grad weg, auch nachträglich diktiert, und steht selbst nie im Befund.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _ohne_rx("
+    ]
+   }
+  },
+  {
+   "id": "ke-vorschlag-garden",
+   "titel": "Vorschlagszeile Garden: Abkippung nach medial/Varus = III, komplett disloziert = IV, nie automatisch. Klick setzt den Typ ins Ergebnis, zweiter Klick nimmt ihn zurück.",
+   "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"einteilungen\""
+    ]
+   }
+  },
+  {
+   "id": "ke-vorschlag-einteilungen",
+   "titel": "Vorschlagszeile für alle übrigen Einteilungen (Pipkin, Judet, Mayo, Eaton, Lichtman, SLAC, SNAC, Keros, Le Fort, Berndt/Harty, Freiberg, Postacchini, BAMIC, Pedret, Hawkins, Hach, CEAP), nur aus fester Merkmalsliste und diktierten Merkmalen; ohne Klick steht nichts im Befund.",
+   "quelle": "Georg Riegler 26.12.2026 17:36 („Nimm Neer und Rockwood noch zur Gruppe A auf. Alle anderen die wir schon haben in die Vorschlagzeile“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"einteilungen\""
+    ]
+   }
+  },
+  {
+   "id": "ke-selten-beschreibung",
+   "titel": "Seltene Diagnosen (Barton, Garden I, SNAC III, Lichtman I/IIIa/IIIb, Epiphysiolysis capitis femoris, Perthes, ulnares Impaktions- und Impingement-Syndrom, Hawkins, Pedret): Vorschlagszeile mit Beschreibung UND Klassifikation; Klick setzt beides ein und streicht widersprechende Normalsätze, zweiter Klick nimmt alles zurück. AO/OTA-Codes werden nie vorgeschlagen oder abgeleitet (Georg Riegler 26.12.2026 20:21), diktierte bleiben wörtlich stehen.",
+   "quelle": "Georg Riegler 26.12.2026 18:59 („… demzufolge machst du einen Vorschlag wie wir es beschreiben und klassifizieren könnten.“) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"beschreibung_vorschlag\""
+    ]
+   }
+  },
+  {
+   "id": "ke-scheuermann",
+   "titel": "Morbus Scheuermann: Vorschlagssatz „Vermehrte Kyphose mit Keilform sowie vermehrter Zuschärfung der Abschlussplatten von zumindest 3 Wirbelkörpern.“ Winkel nur, wenn diktiert.",
+   "quelle": "Georg Riegler 26.12.2026 19:58 (Wortlaut Scheuermann) – kaiscribe-klassifikation-erkennen-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter klassifikation_erkennen (Übung: rg, Ordi: leer = aus); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"beschreibung_vorschlag\"",
+     "Vermehrte Kyphose mit Keilform sowie vermehrter Zuschärfung"
     ]
    }
   }

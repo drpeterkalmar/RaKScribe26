@@ -339,6 +339,8 @@ jobs:
         run: python tests/offline/test_uebung_paritaet_ausgabe.py
       - name: Übung – Nachtlauf Korrekturen (Soll-Fall-Kandidat, Normalsatz-/Wort-Vorschlag, markiert, gesehen) (kaiscribe-uebung-korrekturen-1912-n1)
         run: python tests/offline/test_uebung_korrekturen_nacht.py
+      - name: Klassifikation aus der Beschreibung + Vorschlagszeile – Schalter nur rg/Übung, Merkmalslisten, Klick/Rücknahme (kaiscribe-klassifikation-erkennen-n1)
+        run: python tests/offline/test_klassifikation_erkennen.py
       - name: Soll-Fälle je Regel – EXE-Kette wörtlich, Übung-Gerüst beim Öffnen, jede Regel mit Fall (Georg 12.12.2026)
         run: python tests/offline/test_soll_faelle.py
       - name: Nervensonographie im ganzen System (rg+kp, Ergebnis je Untersuchung seit RH43) (kaiscribe-diagnose-beschreibung-n5)
