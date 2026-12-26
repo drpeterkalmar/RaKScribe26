@@ -341,6 +341,10 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
         gd = getattr(nb, "gd", None)
         if gd is not None:        # kaiscribe-ganzes-diktat-n1: Schalter je Ort und angemeldetem Kürzel (Übung an, Ordi aus) – Soll-Fälle = Ordi
             gd.UEBUNG.set(uebung or False)
+            # kaiscribe-gross-schnell-n1: diktiert Georg den Fall eines anderen Arztes (RH23/RH11 = kp-Fälle), gelten beim
+            # Einarbeiten SEINE Schalter (Ansagen teilen, Hörfehler, …) – nur für Kürzel mit ganzem Diktat (rg; kp unverändert)
+            if "kuerzel" in kw and isinstance(uebung, str) and uebung and gd.an("", uebung):
+                kw["kuerzel"] = uebung.strip().lower()
         if hasattr(nb, "fall_rendern"):   # kaiscribe-nur-befund-exe-n1: derselbe Aufruf wie die EXE (nb_sitzung)
             st = nb.fall_rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None,
                                  ibl_saetze, ziel_start=ziel, **kw)

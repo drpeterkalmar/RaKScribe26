@@ -196,6 +196,14 @@ check("E10 alte Abgabe (eine Antwort für alles) gilt weiter", not F.nur_befund(
       [dict(x) for x in FAELLE[R11]["leistungen"]], [dict(x) for x in FAELLE[R11]["ibl"]] or None, vorbefund=FAELLE[R11].get("vorbefund"),
       kuerzel="rg", senf=FAELLE[R11].get("senf"), basis=FAELLE[R11].get("basis") or "", uebung="rg",
       antworten={p["id"]: SF.attrappe(p["prompt"]) for p in ganz})["prompts"])
+# In der echten Übung ist RH23 ein Fall von kp, diktiert von rg: es gelten rg-Schalter (Ansagen teilen → 3 Teile); kp bleibt wie bisher
+def _teile(fall, arzt, angemeldet):
+    x = FAELLE[fall]
+    st = F.nur_befund([dict(e) for e in x["ereignisse"]], [dict(y) for y in x["leistungen"]], [dict(y) for y in x["ibl"]] or None,
+                      vorbefund=x.get("vorbefund"), kuerzel=arzt, senf=x.get("senf"), basis="", uebung=angemeldet, antworten={})
+    return sum(1 for p in st["prompts"] if p.get("ganz"))
+check("E12 kp-Fall, rg angemeldet: RH23 in 3 Teilen", _teile("GANZ-RH23", "kp", "rg") == 3, _teile("GANZ-RH23", "kp", "rg"))
+check("E13 kp angemeldet: kein ganzes Diktat", _teile("GANZ-RH23", "kp", "kp") == 0)
 node = shutil.which("node")
 if node:
     r = subprocess.run([node, "--experimental-strip-types", "--no-warnings", "nb_ganz_test.mjs"], cwd=ROOT / "web_app", capture_output=True, text=True, timeout=60)
