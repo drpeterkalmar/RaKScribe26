@@ -2101,7 +2101,7 @@ _REGION_TEIL = (
     r"nase|neben|höhle|joch|bogen|sella|felsen|schläfen|gehirn|hirn|kiefer|zahn|zähne|schild|weich|teil|gewebe|gefäß|gefäss|gefaess|"
     r"arterien?|venen?|carotis|karotis|carotiden|karotiden|vertebral(?:is|en)?|extremität|poplitea|nerv|nervus|nervi|plexus|"
     r"medianus|ulnaris|radialis|ischiadi[ck]us|peroneus|tibialis|femoralis|pudendus|muskel|muskulatur|gastro[ck]nemius|"
-    r"gastro[ck]nemii|lymph|knoten|station|region|knochen|dichte|ösophagus|oesophagus|speiseröhre|schluck|akt|brei|magen|"
+    r"gastro[ck]nemii|lymph|knoten|station|region|knochen|dichte|ösophagus|oesophagus|speiseröhre|video|schluck|akt|brei|magen|"
     r"duodenum|darm|dünn|dick|kolon|colon|waden?|kubital|cubital|"
     # Untersuchung/Technik
     r"aufnahme|übersicht|serie|untersuchung|kontrolle|röntgen|roentgen|fern|sono|sonographie|sonografie|sonograph?isch|"
