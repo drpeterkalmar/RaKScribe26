@@ -5795,6 +5795,38 @@
    ]
   },
   {
+   "id": "maisonneuve-malleolus",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "mai?son+eu?ve?-?\\s*fraktur\\s+(?:mit|und|sowie)\\s+(?:einer\\s+|zusätzlicher\\s+)?(?:fraktur\\s+des\\s+(?:medialen\\s+malleolus|malleolus\\s+medialis|innenknöchels)|innenknöchelfraktur)",
+   "befund": {
+    "": "Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose. Fraktur des medialen Malleolus."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026; geändert Georg Riegler 26.12.2026 20:06 „alle 5 ja.“",
+   "weg": [
+    "konturunterbrechung",
+    "konfiguration der malleolengabel"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex",
+   "vorrang": 1
+  },
+  {
+   "id": "maisonneuve-band",
+   "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
+   "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
+   "name": "mai?son+eu?ve?-?\\s*fraktur\\s+(?:mit|und|sowie)\\s+(?:einer\\s+|zusätzlicher\\s+)?(?:medialer?n?\\s+bandruptur|ruptur\\s+des\\s+(?:lig(?:amentum|\\.)?\\s+deltoideum|deltabandes|medialen\\s+bandes)|deltabandruptur)",
+   "befund": {
+    "": "Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose. Mediale Bandruptur."
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026; geändert Georg Riegler 26.12.2026 20:06 „alle 5 ja.“",
+   "weg": [
+    "konturunterbrechung",
+    "konfiguration der malleolengabel"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex",
+   "vorrang": 1
+  },
+  {
    "id": "maisonneuve",
    "lehrbuch": "sprunggelenk-und-fuss-frakturen-beschreibung-je-diagnose",
    "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",

@@ -1208,6 +1208,7 @@ class Live:
     befehl: str = ""
     intern: str = ""                                      # Stand vor ergebnis_b (je Abschnitt ein Ergebnis; nur_befund)
     umgeschrieben: dict = field(default_factory=dict)     # RH43: diktierter Satz → ohne Regionswort (nur_befund)
+    platziert: set = field(default_factory=set)           # n3: Wirbelsäulen-Beschreibung steht schon richtig (nicht verschieben)
 
 
 def _abschnitte(intern):
@@ -4513,6 +4514,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     if alle_punkte and _NB_WEITER and _SCHULTER_SONO.search(b.text):
         _schulter_vorlage(teile, b.text, templates)
     diktiert_saetze = []                        # (abschnitt-idx, zeilen-idx, satz)
+    platziert = set()
     umgeschrieben = {}                          # RH43: diktierter Satz → Satz ohne Regionswort
     aktuell = None
     relevant = ergebnisrelevant_nb if alle_punkte else ergebnisrelevant
@@ -4728,6 +4730,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 umgeschrieben[s] = rumpf
                 if abw:
                     hinweise.append(f"„{s[:50]}“ – Seite „{abw}“ weicht vom Titel ab, im Text weggelassen (bitte prüfen)")
+        tausch = ""
         klass, text_wl = None, False            # text_wl: Georgs bestätigter Text aus „Alle Befunde“ (nur Übung) – immer ein Befund
         erg_wl = ""                             # kaiscribe-rh76-n1: eigener Ergebnis-Wortlaut (Tendinose/Kalk Röntgen)
         if alle_punkte and _NB_WEITER:
@@ -4740,8 +4743,11 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if alle_punkte and _NB_WEITER and not erg_wl:   # rh9: Emphysem-Wortlaut / Beschreibung + Bewertung trennen
             klass = klassifikation_wortlaut(rumpf, teile[i]["titel"], [x for x in nb_saetze if x != s], nb_kuerzel)
             if klass:                           # kaiscribe-gelerntes-einbauen-n1: Typ → Beschreibung, Diagnose ins Ergebnis
-                rumpf, erg_wl = klass["befund"], klass["ergebnis"]
-                umgeschrieben[s] = rumpf
+                # kaiscribe-gelerntes-einbauen-n3: Wirbelsäule – das diktierte Wort sucht die Stelle (Höhe, HWS/LWS-Zeile,
+                # Normalsätze), die Beschreibung ersetzt es erst am Ende des Schritts („Wirbelkörperkanten“ träfe sonst alles)
+                tausch = klass["befund"] if klass.get("tausch") else ""
+                rumpf, erg_wl = (rumpf if rumpf.endswith(".") else rumpf.rstrip(" ,;") + ".") if tausch else klass["befund"], klass["ergebnis"]
+                umgeschrieben[s] = tausch or rumpf
                 text_wl = klass["id"].startswith("text:")
         if alle_punkte and _NB_WEITER and not erg_wl and not text_wl:
             ew = emphysem_wortlaut(rumpf, teile[i]["titel"]) or befund_bewertung(rumpf, teile[i]["titel"])
@@ -4944,6 +4950,13 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             for x in einh:
                 t["erg_letzt"] = t.get("erg_letzt", erg[0]) + 1
                 t["zeilen"].insert(t["erg_letzt"], x)
+        if tausch:
+            for zi in _rest_abschnitt(t)[0]:
+                if rumpf in t["zeilen"][zi]:
+                    t["zeilen"][zi] = t["zeilen"][zi].replace(rumpf, tausch, 1)
+                    rumpf = tausch
+                    platziert.add(tausch)
+                    break
         if ord_n and erg:
             t.setdefault("ord", []).append((rumpf, ord_n))
         diktiert_saetze.append(rumpf)
@@ -5023,7 +5036,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
     if b.alles or b.rest:
         grau = []                               # alles bestätigt: nichts mehr „nur eingesetzt“
     return Live(text=text, diktiert=diktiert, grau=grau, hinweise=hinweise, befehl=b.name, intern=intern_neu,
-                umgeschrieben=umgeschrieben)
+                umgeschrieben=umgeschrieben, platziert=platziert)
 
 
 def _ibl_im_diktat(zeile, diktat):

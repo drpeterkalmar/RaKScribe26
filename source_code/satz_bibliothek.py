@@ -943,7 +943,7 @@ def ws_beschreibung(satz, titel, andere=()):
         texte[-1] = x + (" " if not rest.startswith(",") else "") + (re.sub(r"^mit\s", "sowie ", rest, flags=re.I) if re.search(r"(?<!\w)mit\s", x) else rest) + "."
     ww = ng.wirbelsaeule_wortlaut(s + ".", titel)
     return {"id": "ws-" + "".join(sorted(arten)), "befund": " ".join(dict.fromkeys(texte)), "ergebnis": ww[1] if ww else s[:1].upper() + s[1:] + ".",
-            "weg": list(dict.fromkeys(weg)), "zusatz": rest}
+            "weg": list(dict.fromkeys(weg)), "zusatz": rest, "tausch": True}
 
 
 # ── kaiscribe-wortlaut-alle-befunde-n1 (Georg 26.12.2026): dahinter Georgs bestätigte Texte aus „Alle Befunde“ – im Einzelbefund

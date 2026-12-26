@@ -2992,12 +2992,14 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         # deterministisch VOR dem KI-Schritt, damit der Ordi-Wortlaut der Tabelle nie von der KI abhängt
         vor_gr = intern_neu
         normal_menge = ng.normal_saetze(templates, intern)
-        intern_neu = bs.grundregeln_nb(intern_neu, " ".join(dikt), templates, normal_menge)
+        # n3: die eingesetzte Wirbelsäulen-Beschreibung ist keine „eigene“ – sonst flog „Verdacht auf Spondylose …“ daneben raus
+        normal_gr = set(normal_menge) | {bs._n(x) for z in (getattr(lv, "platziert", None) or ()) for x in bs._saetze(z)}
+        intern_neu = bs.grundregeln_nb(intern_neu, " ".join(dikt), templates, normal_gr)
         gek = gek + bs.neue_saetze(vor_gr, intern_neu)
     g_erg = None
     if prot is not None and intern_neu.strip():
         g_erg = _ganzes_diktat(st, prot, intern, intern_neu, ops, templates, cas, ibl_saetze, vb_ctx, kuerzel, normal_menge,
-                               dikt, antworten, [m_teile[i] for i in sorted(m_idx)] if m_idx else [])
+                               dikt, antworten, [m_teile[i] for i in sorted(m_idx)] if m_idx else [], normal_gr=normal_gr)
     if g_erg is not None and g_erg.intern:
         intern_neu = g_erg.intern
         gek = gek + g_erg.neu
@@ -3101,7 +3103,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
 
 
 def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ctx, kuerzel, normal_menge, dikt, antworten,
-                   mammo=()):
+                   mammo=(), normal_gr=()):
     """kaiscribe-ganzes-diktat-n1: ganzes Diktat → Befund (ganzes_diktat.schritt) auf dem regelbasierten Stand alt (Titel,
     Reihenfolge, Rückfall). None = nicht zuständig (nichts diktiert, Mammo/DEXA/Nervensono, „Nur Text“, ohne Gerüst)."""
     log = prot.log()
@@ -3122,7 +3124,7 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         fest = [s for s in ibl_saetze or () if isinstance(s, str) and "Skoliose" in s]
         for s in fest:
             t = t.replace(s, s.replace("Skoliose", "Sko\u200bliose"))
-        t = bs.grundregeln_nb(t, " ".join(dikt), templates, normal_menge).replace("Sko\u200bliose", "Skoliose")
+        t = bs.grundregeln_nb(t, " ".join(dikt), templates, normal_gr or normal_menge).replace("Sko\u200bliose", "Skoliose")
         t = marke_rest(intern, schreibweisen_nb(t))
         t = tep_lockerung(t) if _tep_lockerung_an(kuerzel) else t
         return ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]
@@ -3499,7 +3501,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
                            aufzaehlen=ng.aufzaehlung_an(kuerzel),
                            normalsatz=ng.normalsatz_raus_an(kuerzel))   # kaiscribe-normalsatz-raus-allgemein-n1   # kaiscribe-ergebnis-aufzaehlung-n1
         um = getattr(lv, "umgeschrieben", None) or {}
-        neu = normalsatz_ersetzen(lv.intern or intern, [_um(_mit_punkt(s), um) for s in D])
+        neu = normalsatz_ersetzen(lv.intern or intern, [x for x in (_um(_mit_punkt(s), um) for s in D) if x not in lv.platziert])
     else:
         neu = (intern or "").strip()
     nur_text_erg = set()
