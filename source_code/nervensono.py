@@ -469,7 +469,7 @@ def _kennmuskulatur(body, nerv_id, saetze):
 
 _AM_OBERARM = re.compile(r"Am gesamten Oberarm (regelrechtes Kaliber des N\. \w+ ohne Nachweis einer faszikulären oder nervalen "
                          r"Auftreibung\.)")
-_ANDERER_ORT = re.compile(r"unterarm|karpal|carpal|handgelenk|\bhand\b|sulcus|kubital|cubital|guyon|supinator|frohse|wartenberg|"
+_ANDERER_ORT = re.compile(r"unterarm|karpal|carpal|handgelenk|\bhand\b|sulcus|kubital|cubital|guyon|supinator|frohse|wartenberg|epicondyl|"
                           r"ramus|ellen|ellbogen|pronator|thenar|daumen|finger|musk|\bm\.|syndrom", re.I)
 
 
@@ -935,7 +935,8 @@ DIAGNOSEN = [
       r"Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament[^.]*?(?:\([^)]*\))?\.",
       r"Die Osborne Faszie/das Retinaculum unauffällig\."], ""),
     (r"luxation|subluxation|schnapp", "ulnaris",
-     [r"Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion\."], ""),
+     [r"Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion\.",
+      r"Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris[^.]*?(?:\([^)]*\))?\."], ""),
     (r"guyon", "ulnaris",
      [r"In der Loge de Guyon unauffällige Darstellung des Nervs[^.]*?(?:\([^)]*\))?\.",
       r"Kein Nachweis einer sekundären Affektion des Nervs\."], ""),

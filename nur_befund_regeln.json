@@ -2111,6 +2111,22 @@
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
     "ersatz": "\\1Karpaltunnelsyndrom\\2."
+   },
+   {
+    "id": "herzkammer-vergroessert",
+    "wo": "befund",
+    "titel": "thorax|herz",
+    "muster": "[ ]?Der Herz-Gefäßschatten normal konfiguriert\\.",
+    "ersatz": "",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne|unauffällig|regelrecht|normal))[^.\\n]*(?:(?:vergrößer\\w*|dilat\\w*|erweiter\\w*)\\s+(?:des\\s+|der\\s+)?(?:linken|rechten|beider)?\\s*(?:vorh[oö]f|ventrikel)|(?:links|rechts)(?:ventrikul|atri)\\w*\\s+(?:vergrößer|dilat|erweiter)|(?:vorh[oö]f\\w*|ventrikel)\\s+(?:ist\\s+)?(?:vergrößert|dilatiert|erweitert))"
+   },
+   {
+    "id": "parotistumor-echotextur",
+    "wo": "befund",
+    "titel": "halsweichteil",
+    "muster": "Die Glandula parotis und Glandula submandibularis mit homogener Echotextur\\.",
+    "ersatz": "Die Glandula submandibularis mit homogener Echotextur.",
+    "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne|unauffällig|regelrecht|normal))[^.\\n]*(?:(?:warthin|pleomorph|tumor|raumforder)[^.\\n]*parotis|parotis[^.\\n]*(?:warthin|pleomorph|tumor|raumforder))"
    }
   ],
   "diktat": [
@@ -2378,6 +2394,11 @@
     "id": "feste-regeln-juli",
     "muster": "(?<![\\wäöüß])dxa(?![\\wäöüß])",
     "ersatz": "DEXA"
+   },
+   {
+    "id": "akklimation-aggravation",
+    "muster": "(?<![\\wäöüß])ak+l[ie]mation(?![\\wäöüß])",
+    "ersatz": "Aggravation"
    }
   ],
   "segmente": {

@@ -5603,6 +5603,870 @@
      "Eigennamen"
     ]
    }
+  },
+  {
+   "id": "lb2-lws-schraeg",
+   "titel": "LWS Schrägaufnahmen allein oder mit 2 Ebenen: eigener Titel und Georgs eigener Normalbefund (Leistungstext oder Ansage).",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10585), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"lws-schraeg\""
+    ],
+    "source_code/normalgeruest.py": [
+     "def aufnahmen_"
+    ]
+   }
+  },
+  {
+   "id": "lb2-bws-funktion",
+   "titel": "BWS Funktionsaufnahmen allein oder mit 2 Ebenen: eigener Titel und Georgs eigener Normalbefund.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10545), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"bws-funktion\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-knie-tunnel",
+   "titel": "Tunnel-/Rosenbergaufnahme Knie allein oder mit 2 Ebenen: eigener Titel und Georgs eigener Normalbefund.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31367), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"knie-tunnel\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-ssp-riss",
+   "titel": "Supraspinatus-Riss nach Georgs Schema (Drittel, Lage, zwei Maße anterior-posterior und longitudinal); „transmurale inkomplette Ruptur“ bleibt so; nur was diktiert ist.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 37443, 37471, 37487), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "def _ssp_riss("
+    ]
+   }
+  },
+  {
+   "id": "lb2-hals-lymphknoten",
+   "titel": "Auffällige Halslymphknoten (Entrundung, fehlender Fetthilus, anarchische Vaskularisation, Level wie diktiert): „Ansonsten kein Hinweis …“, der volle Normalsatz bleibt nicht daneben stehen.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 37543, 37535), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"hals-lymphknoten\""
+    ],
+    "nur_befund_regeln.json": [
+     "\"id\": \"hals-lymphknoten-ansonsten\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-drucklaesion",
+   "titel": "Nerv: „Druckläsion“ statt „Traktionsschaden“ (nur Nervensonographie).",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 38655), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "Druckläsion"
+    ]
+   }
+  },
+  {
+   "id": "lb2-ansonsten-oberarm",
+   "titel": "Nach einer Auffälligkeit am Oberarm nie „Am gesamten Oberarm …“, sondern „Ansonsten am Oberarm (und entlang …)“ hinter dem diktierten Satz.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 38679), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "def _ansonsten_oberarm("
+    ]
+   }
+  },
+  {
+   "id": "lb2-kennmuskulatur",
+   "titel": "Kennmuskulatur: alle Muskeln gleich betroffen → ein Satz; nur einzelne → deren Satz, die anderen getrennt unauffällig.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 38687, 38171), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "def _kennmuskulatur("
+    ]
+   }
+  },
+  {
+   "id": "lb2-sakroiliitis",
+   "titel": "Sakroiliitis im Ergebnis als „Bild wie bei … Sakroiliitis“; widersprechende Normalsätze der ISG fallen weg.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10851), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"sakroiliitis\""
+    ],
+    "nur_befund_regeln.json": [
+     "\"id\": \"bild-wie-bei-sakroiliitis\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-sakrum-linien",
+   "titel": "„Lineae transversae ossis sacri“ (Einzahl Linea transversa) statt „arcuäre Linien“; Sakrumfraktur im Ergebnis „Bild einer …“.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10870), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"lineae-transversae\"",
+     "\"id\": \"linea-transversa\"",
+     "\"id\": \"bild-einer-sakrumfraktur\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-mallet-finger",
+   "titel": "Mallet-Finger im Ergebnis zuerst, dann die Beschreibung.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 19256), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"mallet-finger\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-jersey-finger",
+   "titel": "Jersey-Finger: Befund Ausriss der Flexor-digitorum-profundus-Sehne an der Volarbasis der Phalanx distalis.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 19260), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"jersey-finger\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-southwick",
+   "titel": "Southwick-Winkel nur im Befund, nie im Ergebnis.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 22943), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"southwick-nie-im-ergebnis\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-fersensporn",
+   "titel": "Fersensporn: „Plantarer/Dorsaler Fersensporn“ ist Standard; diktiertes „Calcaneussporn“ bleibt stehen.",
+   "quelle": "Georg Riegler 26.12.2026 „ja passt“ (Gegencheck-Punkte 1–5, Telegram 31429, 26.12.) – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB2-FERSENSPORN-1"
+    ]
+   }
+  },
+  {
+   "id": "lb2-pharyngozele",
+   "titel": "Immer „Pharyngozele“, „Pharyngocele“ wird korrigiert.",
+   "quelle": "Georg Riegler 26.12.2026 „ja passt“ (Gegencheck-Punkte 1–5, Telegram 32247, 26.12.) – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"pharyngozele\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-maessige-osteophyten",
+   "titel": "Mäßiggradige Arthrose bzw. Kellgren & Lawrence Grad 3: „mäßige Osteophyten“ statt „multiple Osteophyten“, alle Gelenke; selbst diktiertes „multiple Osteophyten“ bleibt.",
+   "quelle": "Georg Riegler 26.12.2026 „ja passt“ (Gegencheck-Punkte 1–5, Telegram 31751, 26.12.) – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"kl3-maessige-osteophyten\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-ohne-seitendifferenz",
+   "titel": "„ohne Nachweis einer Seitendifferenz“ steht nie mehr im Normaltext; selbst diktiert bleibt es.",
+   "quelle": "Georg Riegler 26.12.2026 „ja passt“ (Gegencheck-Punkte 1–5, Telegram 18832, 26.12.) – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"ohne-seitendifferenz\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-crista-keros",
+   "titel": "Nasennebenhöhlen: Ergebnis „Crista-Klassifikation Typ <n> nach Keros.“; „Christa“, „Kerostyp“ werden dazu; der Typ wird nie geraten.",
+   "quelle": "Georg Riegler 26.12.2026 „ja passt“ (Gegencheck-Punkte 1–5, Telegram 32199, 26.12.) – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"crista-keros\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-sprunggelenk-fuss-fraktur",
+   "titel": "Sprunggelenk/Fuß: Maisonneuve, Pilon, Talushals, Tillaux, Triplane, Calcaneus (extra-/intraartikulär, Typ A/B/C), Jones, Pseudo-Jones, Lisfranc, Chopart – Befund nur die Definition; Böhler/Gissane-Normwerte nie im Befund.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31417, 31484, 31496, 31510, 31453), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"maisonneuve\"",
+     "\"id\": \"pilon\"",
+     "\"id\": \"talushals\"",
+     "\"id\": \"tillaux\"",
+     "\"id\": \"triplane\"",
+     "\"id\": \"calcaneus-extra\"",
+     "\"id\": \"calcaneus-intra\"",
+     "\"id\": \"calcaneus-abc\"",
+     "\"id\": \"pseudo-jones\"",
+     "\"id\": \"jones\"",
+     "\"id\": \"lisfranc\"",
+     "\"id\": \"chopart\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-ossikel",
+   "titel": "Os trigonum, Os subtibiale, Os subfibulare: akzessorischer Knochenkern mit seiner Lage.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31417), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"os-trigonum\"",
+     "\"id\": \"os-subtibiale\"",
+     "\"id\": \"os-subfibulare\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-syndesmosenruptur",
+   "titel": "Syndesmosenruptur: erweiterter tibiofibularer Clear Space und verminderter Overlap; die ordnungsgemäße Malleolengabel fällt weg.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31927), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"syndesmosenruptur\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-gicht-lipom",
+   "titel": "Gichttophus und intraossäres Lipom (auch „in loco typico“): Befund nur die Definition.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31500, 31490), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"gichttophus\"",
+     "\"id\": \"intraossaeres-lipom\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-nof-brodie-ocd",
+   "titel": "Non-ossifying Fibroma immer mit (NOF), Stadium nach Ritschl nur wenn diktiert; Brodie-Abszess; Osteochondrosis dissecans.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31459, 31465, 31905), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"nof\"",
+     "\"id\": \"nof-ritschl\"",
+     "\"id\": \"brodie\"",
+     "\"id\": \"ocd\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-arthritis",
+   "titel": "Rheumatoide Arthritis/seronegative Spondyloarthropathie: „Zeichen einer …“, Grad nur wenn diktiert, Erosionen und Fehlstellungen nie dazu.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31453, 31983, 31992), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"ra\"",
+     "\"id\": \"ra-grad\"",
+     "\"id\": \"seronegativ\"",
+     "\"id\": \"seronegativ-grad\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-terry-thomas",
+   "titel": "Terry-Thomas-Zeichen = erweiterter scapholunärer Abstand; der Normalsatz zur Stellung der Handwurzelknochen fällt weg.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 18880, 18890), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"terry-thomas\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-thorax",
+   "titel": "Pneumothorax, Spannungspneumothorax, Kardiomegalie: Beschreibung laut Definition, widersprechende Normalsätze weg; Größe und Therapie nie dazu.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32035, 32054, 32110), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"pneumothorax\"",
+     "\"id\": \"spannungspneu\"",
+     "\"id\": \"kardiomegalie\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-abdomen",
+   "titel": "Dünn-/Dickdarmileus, Volvulus, Megakolon, Aerobilie, Pfortadergas; „Pneumobilie“ heißt „Aerobilie“.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32142, 32168), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"duenndarmileus\"",
+     "\"id\": \"dickdarmileus\"",
+     "\"id\": \"ileus\"",
+     "\"id\": \"volvulus\"",
+     "\"id\": \"megakolon\"",
+     "\"id\": \"aerobilie\"",
+     "\"id\": \"pfortadergas\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-magen",
+   "titel": "Magen: gutartiges/bösartiges Ulkus, Linitis plastica, polypöses Karzinom, Lymphom – Beschreibung laut Definition.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 33453), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"ulkus-benigne\"",
+     "\"id\": \"ulkus-maligne\"",
+     "\"id\": \"linitis\"",
+     "\"id\": \"magenkarzinom-polypoes\"",
+     "\"id\": \"magenlymphom\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-urographie",
+   "titel": "Urographie: Konkrement, Abgangsenge, Markschwammniere, Doppelniere; Hydronephrose wie diktiert, Grad nie ergänzt.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 35495, 35503), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"urolithiasis\"",
+     "\"id\": \"abgangsenge\"",
+     "\"id\": \"markschwammniere\"",
+     "\"id\": \"doppelniere\"",
+     "\"id\": \"hydronephrose\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-weichteil-lipom",
+   "titel": "Weichteil-Lipom in der Sonographie: fettäquivalente Läsion; Vaskularisation nur, wenn diktiert.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 39525), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"weichteil-lipom\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-schreibweisen",
+   "titel": "Schreibweisen Juli/August: teardrop, Fraktur des Nasenskeletts, dorsale Angulation, Pronator-quadratus-Zeichen, Segond-Fraktur, Orthopantomogramm, HTEP, Arthro-Broström, Intermetatarsalbursitis, Operationssitus, Nervendehiszenz.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10658, 39405, 39443, 38572, 39403, 31453), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"schreibweisen-juli\"",
+     "\"id\": \"august-begriffe\""
+    ],
+    "source_code/nervensono.py": [
+     "Nervendehiszenz"
+    ]
+   }
+  },
+  {
+   "id": "lb2-segmente",
+   "titel": "Gleiche Diagnose mit gleichem Grad in angrenzenden Segmenten = ein Ergebnis-Punkt „… L4 bis S1.“; anderer Grad oder Lücke bleibt getrennt.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10601), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _segmente_zusammen("
+    ]
+   }
+  },
+  {
+   "id": "lb2-distales-fragment",
+   "titel": "„distales Fragment“ statt „Distalfragment“, Satzstellung „Dislokation des distalen Fragmentes um X nach …“.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 26794, 31405), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"distales-fragment\"",
+     "\"id\": \"fragment-satzstellung\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-fussfehlstellungen",
+   "titel": "Fünf Fußfehlstellungen in Georgs Schreibweise mit Schrägstrich; abgeflachtes Fußgewölbe nur beim Pes planovalgus; Pes transversoplanus = zwei Punkte (31770).",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31755, 31873, 31865), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"fussfehlstellungen\""
+    ],
+    "satz_bibliothek.json": [
+     "\"id\": \"pes-planovalgus\"",
+     "\"id\": \"fussgewoelbe-abgeflacht\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-stauung",
+   "titel": "„Stauung Grad I/II/III“ mit römischer Zahl.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32074, 32126), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"stauung-grad-roemisch\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-pleuraerguss-hoehe",
+   "titel": "„Um x Wirbelkörper hoch ansteigender Pleuraerguss“, der freie Sinus fällt weg.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32078, 32116), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"pleuraerguss-hoehe\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-spitze-projektion",
+   "titel": "Katheter und Sonden „mit der Spitze in Projektion auf …“; ohne diktierte Lage kein Zusatz.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32090, 32179), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"spitze-in-projektion\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-uebriges-mediastinum",
+   "titel": "Hiläre Lymphknoten: „Das übrige Mediastinum normweit.“",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32120), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"uebriges-mediastinum\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-videoschluckakt",
+   "titel": "„VISA“ und „Wieder-Schluckakt“ = Videoschluckakt.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 35515), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"videoschluckakt\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-tvt",
+   "titel": "Bei Venen immer TVT, nie DVT.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 39549), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"tvt-nie-dvt\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-plaque-tiefe",
+   "titel": "Plaque: Tiefe statt Fläche, „26 mm“ = 2,6 mm (Länge, Strecke, Durchmesser bleiben); der Normalsatz folgt danach mit „Ansonsten“.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 36082, 36109), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"plaque-tiefe\"",
+     "\"id\": \"hals-duplex-ansonsten\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-imt",
+   "titel": "Intima-Media: Befund „Der Intima-Media-Komplex mit bis zu X mm verdickt.“, Ergebnis „Intima-Media-Hyperplasie bis X mm.“",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 36480), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"imt-hyperplasie\"",
+     "\"id\": \"imt-verdickt\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-achillessehne",
+   "titel": "Achillessehne: spindelförmige Auftreibung = Mid-Portion-Tendinose, verdickte Enthese = Enthesiopathie; „Ansonst sind die Sehnenfasern parallel …“; Titel immer Sonographie.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 37395, 37407, 37375), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"id\": \"achilles-enthese\"",
+     "\"id\": \"achilles-spindel\"",
+     "\"id\": \"achilles-midportion\""
+    ],
+    "nur_befund_regeln.json": [
+     "\"id\": \"achilles-ansonst-parallel\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-ergebnis-punkte",
+   "titel": "Je „neue Zeile“ ein eigener Ergebnis-Punkt; das Ergebnis fehlt nie; Querschnittsflächen stehen nie im Ergebnis.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 7033b, 38053, 39433), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB2-ERGEBNIS-PUNKTE-1"
+    ]
+   }
+  },
+  {
+   "id": "lb2-fraktur-ohne-grad",
+   "titel": "Frakturen bekommen nie von selbst „gering/mäßig/hochgradig“; selbst Diktiertes bleibt.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10930), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB2-FRAKTUR-OHNE-GRAD-1"
+    ]
+   }
+  },
+  {
+   "id": "lb2-steuerwoerter",
+   "titel": "„korrigiere … statt …“ ersetzt das Vorherige; „Punkt“ ist Satzzeichen, nie „Polyp“; „Fibroostose“ und Erguss wie diktiert.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31977, 35087, 282755), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB2-STEUERWOERTER-1"
+    ]
+   }
+  },
+  {
+   "id": "lb2-blockade-plexus",
+   "titel": "Blockade mit Standardtext und nur dem diktierten Medikament; Plexus und Nerven „Hochauflösende Sonographie“; nicht diktierte Querschnitte fallen weg, diktierte mit Normwert.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 38143, 39505, 38171, 38582, 38633, 39361), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "Hochauflösende Sonographie"
+    ]
+   }
+  },
+  {
+   "id": "lb2-kiefergelenk",
+   "titel": "Kiefergelenksarthrose: „Keine degenerativen Veränderungen“ bleibt nicht daneben stehen.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31.07.), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"kiefergelenk-degenerativ\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-unkovertebral",
+   "titel": "„Unkooperative Gelenksarthrose“, „ungearbeiteter Parallelkeil-Linksatrose“, „Unkrobatetale“ = Unkovertebralgelenksarthrose; der Normalsatz nennt die Unkovertebralgelenke dann nicht mehr.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 7031), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"feste-regeln-juli\"",
+     "\"id\": \"unkovertebral-normal\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-ccd-winkel",
+   "titel": "„CCD-Winkel“ statt „Schenkelhalswinkel“; mit diktiertem Winkel fällt „Der CCD-Winkel ist im Normbereich“ weg; Protrusio ohne „regelrechte Stellung in der Pfanne“.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10798, 407641), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"ccd-winkel-diktiert\"",
+     "\"id\": \"protrusio-stellung\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-syndesmosenverletzung",
+   "titel": "Syndesmosenverletzung: „ordnungsgemäße Konfiguration der Malleolengabel“ fällt weg.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 31919), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"syndesmosenverletzung\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-pneumoperitoneum",
+   "titel": "Pneumoperitoneum/freie Luft: „Kein Nachweis freier Luft“ fällt weg.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32086), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"pneumoperitoneum\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-begriffe-fest",
+   "titel": "„Nonrezent“ statt „nicht rezent“, „flachbogige linkskonvexe Skoliose“ statt „Flachprofil nach links“, „Digitus quintus varus“ statt „Schneiderballen“, „DEXA“ statt „DXA“.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 37425, 63041, 269858, 135646), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"feste-regeln-juli\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-nerv-ergebnis",
+   "titel": "Nerv: Einengung im Sulcus = Sulcus-nervi-ulnaris-Syndrom, Verdickung in der Loge de Guyon = Loge-de-Guyon-Syndrom, Einengung des N. cutaneus femoris lateralis = Meralgia paraesthetica, Kompression des N. medianus im Karpaltunnel = Karpaltunnelsyndrom (Grad wie diktiert); Befund bleibt die Beschreibung.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 38175, 38647, 38693, 39467), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"nerv-sulcus-syndrom\"",
+     "\"id\": \"nerv-guyon-syndrom\"",
+     "\"id\": \"nerv-meralgia\"",
+     "\"id\": \"nerv-karpaltunnel\""
+    ],
+    "source_code/nervensono.py": [
+     "def _nerv_vor_struktur("
+    ]
+   }
+  },
+  {
+   "id": "lb2-aggravation-hoeren",
+   "titel": "Hörfehler „Akklimation“ = „Aggravation“.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10362), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"akklimation-aggravation\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-nerv-luxation",
+   "titel": "Luxation des N. ulnaris: „Anatomisch regelrechter Verlauf des Nervs am Sulcus“ fällt weg, der Befund steht an dieser Stelle, der Oberarm bleibt unverändert.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 38175), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "epicondyl|"
+    ]
+   }
+  },
+  {
+   "id": "lb2-herzkammer",
+   "titel": "Vergrößerter Vorhof oder Ventrikel: „Der Herz-Gefäßschatten normal konfiguriert“ fällt weg; sonst bleibt es wie diktiert.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 32054), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"herzkammer-vergroessert\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-parotis",
+   "titel": "Parotistumor (Warthin, pleomorphes Adenom): nur das Diktierte, keine Beschreibung dazu; die homogene Echotextur der Parotis fällt weg.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 37539), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"id\": \"parotistumor-echotextur\""
+    ]
+   }
+  },
+  {
+   "id": "lb2-wie-diktiert",
+   "titel": "Bleibt genau wie diktiert, ohne Zusatz: Verlagerung des Fettpolsters, Cartilage-Interface-Zeichen, septische Arthritis, Lagebezeichnungen (dorsal, palmar, kranial, proximal …), Hydronephrose-Grad.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 18880, 37447, 31453, 18846, 35503), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB2-WIE-DIKTIERT-1"
+    ]
+   }
+  },
+  {
+   "id": "lb2-seite-titel",
+   "titel": "Diktierte Seite steht in der Überschrift, wenn die Leistung keine nennt.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 19264), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB2-SEITE-TITEL-1"
+    ]
+   }
+  },
+  {
+   "id": "lb2-fraktur-normalsatz",
+   "titel": "Fraktur: der widersprechende Normalsatz steht nie davor, „glatte und scharfe Kontur“ nie ohne „Im Übrigen“ (heutige Fassung vom Dezember geht vor).",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 27753, 31967, 28215), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter hausform, klassifikation_wortlaut, aufnahmen_vorlagen in nur_befund_regeln.json); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB2-FRAKTUR-NORMALSATZ-1"
+    ]
+   }
   }
  ],
  "verworfen": [

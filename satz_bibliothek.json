@@ -6019,7 +6019,7 @@
   },
   {
    "id": "syndesmosenruptur",
-   "lehrbuch": "",
+   "lehrbuch": "telegram-31927",
    "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
    "name": "(?:ruptur\\s+der\\s+(?:distalen\\s+)?syndesmose|syndesmosen-?\\s*(?:ruptur|sprengung))",
    "befund": {
