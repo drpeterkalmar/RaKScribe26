@@ -3540,7 +3540,7 @@
     ],
     "source_code/nur_befund.py": [
      "b = bs.schritt(intern_neu, dikt, normal_menge, antworten, kuerzel=kuerzel)",
-     "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_menge)"
+     "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_gr)"
     ],
     "source_code/nb_sitzung.py": [
      "def beschreiben(self, st, modell):",
