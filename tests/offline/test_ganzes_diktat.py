@@ -9,6 +9,8 @@ Aufgezeichnete Antworten: Soll-Fälle GANZ-* (tests/regel_register/soll_faelle.j
 import copy
 import json
 import pathlib
+import shutil
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -119,10 +121,14 @@ st, ps = lauf(R11, runden=1)
 check("B1 ohne Antwort: Prompt mit eigenem Modell, regelbasierter Stand sichtbar",
       ps[0].get("ganz") and ps[0].get("modell") == "claude-opus-5-6" and "## Ergebnis" in st["text"], ps[:1])
 gut = json.dumps(FAELLE[R11]["ganz"][0]["antwort"], ensure_ascii=False)
+st, ps = lauf(R11, lambda p, n: gut if "<nur_teil>" not in p else "kein JSON")
+check("B2a ein Teil kaputt → ein Aufruf für alles → guter Befund", st["ganzes_diktat"]["weg"] == "neu" and len(ps) == 3, (st["ganzes_diktat"], len(ps)))
+_ta, gd.teile_an = gd.teile_an, lambda: False          # ab hier ein Aufruf für alles (ohne Ansagen, Ordi)
 st, ps = lauf(R11, lambda p, n: "kein JSON" if n == 0 else gut)
 check("B2 kaputte Antwort → Reparatur → guter Befund", st["ganzes_diktat"]["weg"] == "repariert" and st["text"] and len(ps) == 2, st["ganzes_diktat"])
 st, ps = lauf(R11, lambda p, n: "kein JSON")
 check("B3 zweimal kaputt → regelbasierter Weg, genau 2 Aufrufe für das ganze Diktat", st["ganzes_diktat"]["weg"] == "alt" and sum(1 for p in ps if p.get("ganz")) == 2, (st["ganzes_diktat"], len(ps)))
+gd.teile_an = _ta
 schlecht = copy.deepcopy(FAELLE[R11]["ganz"][0]["antwort"])
 schlecht["abschnitte"].popitem()
 st, ps = lauf(R11, lambda p, n: json.dumps(schlecht, ensure_ascii=False))
@@ -151,6 +157,51 @@ A, B = "Geringe Gonarthrose medial.", "Geringer Gelenkserguss."
 check("D1 Rückgängig nimmt den letzten Satz zurück", diktat(A, B, "Rückgängig.") == A, diktat(A, B, "Rückgängig."))
 check("D2 „Streiche Erguss“ steht als Anweisung da", "[Anweisung] Streiche Erguss" in diktat(A, B, "Streiche Erguss."), diktat(A, B, "Streiche Erguss."))
 check("D3 „Befund neu ordnen“ löst einen neuen Lauf aus", diktat(A) != diktat(A, "Befund neu ordnen."))
+
+# ── E Teile gleichzeitig + Browser-Ablauf (kaiscribe-gross-schnell-n1, Karte #949) ──
+with F._eingesetzt():
+    N = {"x"}
+
+    def lage(teile, *diktat, art="diktat"):
+        t = gd.text_aus([{"titel": a, "befund": b, "ergebnis": e, "nl": set(range(1, len(b)))} for a, b, e in teile])
+        return gd.Lage(t, t, N, log=[{"art": art, "text": x} for x in diktat])
+    ZWEI = [("Lendenwirbelsäule in 2 Ebenen", ["LWK regelrecht."], ["Unauffällig."]), ("Beckenübersicht stehend", ["Hüften regelrecht."], ["Unauffällig."])]
+    WS = [("Gesamte Wirbelsäule", ["Skoliose der BWS von 17°.", "HWS:", "HWK regelrecht.", "BWS:", "BWK regelrecht.", "LWS:", "LWK regelrecht."],
+           ["Skoliose der BWS.", "Anmerkung: Weitere Winkel."])]
+
+    def keys(l):
+        return [(t["key"], len(t["saetze"])) for t in gd.aufteilen(l) or []]
+    check("E1 „LWS. … Becken. …“ → zwei Aufrufe", keys(lage(ZWEI, "LWS. Geringe Osteochondrose L4/L5.", "Becken. Geringe Coxarthrose beidseits.")) == [("A", 2), ("B", 2)])
+    check("E2 ohne Ansage steht die Zuordnung nicht fest → ein Aufruf", not keys(lage(ZWEI, "Geringe Osteochondrose L4/L5.", "Geringe Coxarthrose beidseits.")))
+    check("E3 Anweisung/Vorschlag → ein Aufruf", not keys(lage(ZWEI, "LWS. Geringe Osteochondrose.", "Becken. Coxarthrose.", art="anweisung")))
+    check("E4 Thorax ≠ Hemithorax", [gd._ansage_ziel(x, ["Thorax in 2 Ebenen", "Knöcherner Hemithorax rechts"]) for x in
+                                     ("Thorax.", "Hemithorax.", "Knöcherner Hemithorax.", "Pneumothorax rechts.")] == [0, 1, 1, None])
+    lw = lage(WS, "HWS. Osteochondrose C5/C6.", "LWS. Hyperlordose.")
+    plan = gd.aufteilen(lw)
+    check("E5 ganze WS → HWS/BWS/LWS, nur diktierte rechnen", [(t["teil"], bool(t["saetze"])) for t in plan or []] == [("HWS", True), ("BWS", False), ("LWS", True)], plan)
+    j = json.loads(gd.zusammenfuehren(lw, plan, [
+        '{"abschnitte":{"A1":{"befund":[2,"Neu HWS."],"ergebnis":["Osteochondrose C5/C6."]}},"gehoert":[],"pruefen":[]}', None,
+        '{"abschnitte":{"A3":{"befund":[6,"Neu LWS.",7],"ergebnis":["Hyperlordose der LWS."]}},"gehoert":[],"pruefen":[]}']))["abschnitte"]["A"]
+    check("E6 zusammengesetzt: Reihenfolge und Messung bleiben", j == {"befund": [1, 2, "Neu HWS.", 4, 5, 6, "Neu LWS.", 7],
+          "ergebnis": ["Osteochondrose C5/C6.", 8, "Hyperlordose der LWS."]}, j)
+    check("E7 ein Teil unlesbar → None (ein Aufruf für alles)", gd.zusammenfuehren(lw, plan, ["Quatsch", None, "{}"]) is None)
+st, ps = lauf(R11)
+check("E8 RH11: Übung rechnet zwei Teile, Befund wie aufgezeichnet", sum("<nur_teil>" in p["prompt"] for p in ps) == 2, len(ps))
+_st, ps = lauf(R11, uebung=False)
+check("E9 Ordi: kein Teil-Aufruf", not any("<nur_teil>" in p["prompt"] for p in ps))
+gd.teile_an, _ta = (lambda: False), gd.teile_an
+_st, ganz = lauf(R11)
+gd.teile_an = _ta
+check("E10 alte Abgabe (eine Antwort für alles) gilt weiter", not F.nur_befund([dict(e) for e in FAELLE[R11]["ereignisse"]],
+      [dict(x) for x in FAELLE[R11]["leistungen"]], [dict(x) for x in FAELLE[R11]["ibl"]] or None, vorbefund=FAELLE[R11].get("vorbefund"),
+      kuerzel="rg", senf=FAELLE[R11].get("senf"), basis=FAELLE[R11].get("basis") or "", uebung="rg",
+      antworten={p["id"]: SF.attrappe(p["prompt"]) for p in ganz})["prompts"])
+node = shutil.which("node")
+if node:
+    r = subprocess.run([node, "--experimental-strip-types", "--no-warnings", "nb_ganz_test.mjs"], cwd=ROOT / "web_app", capture_output=True, text=True, timeout=60)
+    check("E11 Browser-Ablauf (nb_ganz_test.mjs)", r.returncode == 0, (r.stdout + r.stderr)[-600:])
+else:
+    print("– E11 übersprungen (kein node)")
 
 print("\nFEHLER:", fails)
 sys.exit(1 if fails else 0)

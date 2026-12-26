@@ -63,6 +63,11 @@ export const kategorie = (e: unknown): string => {
   }
   return 'Netz';
 };
+/** Hilft Warten? Nein bei fehlendem Schlüssel, HTTP 4xx (außer 408/429) und Maske – dann nicht endlos versuchen (NbGanz). */
+export const endgueltig = (e: unknown): boolean => {
+  const g = e instanceof OhneKi ? e.grund : kategorie(e);
+  return g === 'Schlüssel' || g === 'Maske unsicher' || /^HTTP 4(?!08|29)/.test(g);
+};
 /** Zweiter Versuch nur bei Netz/Frist/HTTP 429/5xx/overloaded, Rueckfall, Maske — nicht ohne Schlüssel, nicht HTTP 4xx. */
 export const zweiterVersuchSinnvoll = (e: unknown): boolean => {
   if (e instanceof HttpFehler) return e.status === 429 || e.status >= 500;

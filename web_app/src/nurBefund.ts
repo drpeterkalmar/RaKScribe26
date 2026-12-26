@@ -56,52 +56,88 @@ export async function nbBeschreiben(st: NbStand, antworten: NbAntworten, rechnen
  *  die gerechnet wird; id = Prompt, der gerade beim Modell ist (gleicher Prompt nach „Fertig“ → kein zweiter Aufruf). */
 export class NbGanz<E> {
   readonly ctrl = new AbortController();
-  id = '';
+  ids = new Set<string>();   // Prompts, die gerade beim Modell sind (mehrere Teile gleichzeitig)
   evs: E[];
+  fehler = 0;                // misslungene Versuche in Folge (Anzeige; ab 1 darf die zweite EOL trotzdem abgeben)
   constructor(evs: E[]) { this.evs = evs; }
   abbrechen() { this.ctrl.abort(); }
-  /** Neuer Stand desselben Falls: braucht er genau die Antwort, die schon unterwegs ist? → weiterlaufen lassen. */
+  /** Neuer Stand desselben Falls: braucht er genau die Antworten, die schon unterwegs sind? → weiterlaufen lassen. */
   passt(st: NbStand, evs: E[]): boolean {
-    if (this.ctrl.signal.aborted || !this.id || !st.prompts?.some(p => p.ganz && p.id === this.id)) return false;
+    const offen = (st.prompts || []).filter(p => p.ganz);
+    if (this.ctrl.signal.aborted || !offen.length || !offen.every(p => this.ids.has(p.id))) return false;
     this.evs = evs;
     return true;
   }
-  /** Antworten holen (Entwurf, höchstens eine Reparatur) → fertiger Stand; null = abgebrochen. Nach fristMs bzw. beim ersten
-   *  Fehler ohne KI: der regelbasierte Befund bleibt, die Prüfzeile kommt in den Schreibraum. Blockiert das Diktat nie. */
+  /** Antworten holen (Teile gleichzeitig, danach höchstens eine Reparatur) → fertiger Stand; null = abgebrochen.
+   *  kaiscribe-gross-schnell-n1 (Karte #949): KEINE Frist – der regelbasierte Zwischenstand ist nie der Endstand. Fehlt die
+   *  Antwort, wird mit Pausen weiter versucht (melden → Anzeige). Nur ein Fehler, der sich durch Warten nicht ändert
+   *  (kein Schlüssel, HTTP 4xx …: endgueltig), endet ohne KI. Blockiert das Diktat nie. */
   async lauf(st: NbStand, antworten: NbAntworten, rechnen: (evs: E[], a: NbAntworten) => Promise<NbStand>,
-    modell: (p: NbPrompt, system: string, signal: AbortSignal) => Promise<string | null>, fristMs = 30000): Promise<NbStand | null> {
-    const zeit = new AbortController();
-    const weg = () => zeit.abort();
-    this.ctrl.signal.addEventListener('abort', weg);
-    const uhr = setTimeout(weg, fristMs);
-    let fehler = '';
+    modell: (p: NbPrompt, system: string, signal: AbortSignal) => Promise<string | null>,
+    o: { zweitMs?: number; pausenMs?: number[]; endgueltig?: (e: unknown) => boolean; melden?: () => void } = {}): Promise<NbStand | null> {
+    const pausen = o.pausenMs || [2000, 5000, 10000, 20000, 30000];
+    const zu = () => this.ctrl.signal.aborted;
+    const beharrlich = async <T>(ruf: () => Promise<T>, hoechstens = Infinity): Promise<T> => {
+      for (let n = 0; ; n++) {
+        try {
+          const x = await ruf();
+          if (n) { this.fehler = 0; o.melden?.(); }
+          return x;
+        } catch (e: unknown) {
+          if (zu() || o.endgueltig?.(e) || n + 1 >= hoechstens) throw e;
+          this.fehler = Math.max(this.fehler, n + 1); o.melden?.();
+          await warte(pausen[Math.min(n, pausen.length - 1)], this.ctrl.signal);
+          if (zu()) throw e;
+        }
+      }
+    };
     try {
-      for (let r = 0; r < 6 && !this.ctrl.signal.aborted; r++) {
+      for (let r = 0; r < 6 && !zu(); r++) {
         const offen = (st.prompts || []).filter(p => !(p.id in antworten));
         if (!offen.length) break;
-        for (const p of offen) {
-          this.id = p.id;
-          let a: string | null = null;
-          if (!fehler) {
-            try {
-              a = await Promise.race([modell(p, st.system_beschreibung || BESCHREIBUNG_SYSTEM, zeit.signal),
-                new Promise<never>((_, nein) => { zeit.signal.addEventListener('abort', () => nein(new Error('Frist')), { once: true }); })]);
-              if (a === null) fehler = 'kein Anthropic';
-            } catch (e: unknown) { fehler = (e instanceof Error ? e.name : 'ki_fehler').slice(0, 40); }
-          }
-          if (this.ctrl.signal.aborted) return null;
-          antworten[p.id] = a === null ? { ohne_ki: fehler, ganz: true } : a;
-        }
-        this.id = '';
+        this.ids = new Set(offen.map(p => p.id));
+        await Promise.all(offen.map(async p => {
+          let a: NbAntworten[string];
+          try {
+            const t = await beharrlich(() => schnellster(sig => modell(p, st.system_beschreibung || BESCHREIBUNG_SYSTEM, sig),
+              o.zweitMs ?? 10000, this.ctrl.signal));
+            a = t === null ? { ohne_ki: 'kein Anthropic', ganz: true } : t;
+          } catch (e: unknown) { a = { ohne_ki: (e instanceof Error ? e.name : 'ki_fehler').slice(0, 40), ganz: true }; }
+          if (!zu()) antworten[p.id] = a;
+        }));
+        if (zu()) return null;
         let evs: E[];
-        do { evs = this.evs; st = await rechnen(evs, antworten); } while (evs !== this.evs);
+        do { evs = this.evs; st = await beharrlich(() => rechnen(evs, antworten), 8); } while (evs !== this.evs && !zu());
+        this.ids = new Set();
       }
-      return this.ctrl.signal.aborted ? null : st;
-    } finally {
-      clearTimeout(uhr);
-      this.ctrl.signal.removeEventListener('abort', weg);
+      return zu() ? null : st;
+    } catch (e: unknown) {
+      if (zu()) return null;
+      throw e;
     }
   }
+}
+const warte = (ms: number, signal: AbortSignal): Promise<void> => new Promise(ok => {
+  const uhr = setTimeout(ok, ms);
+  signal.addEventListener('abort', () => { clearTimeout(uhr); ok(); }, { once: true });
+});
+/** Ein Aufruf; ist nach zweitMs keine Antwort da, läuft ein zweiter daneben, die erste gute Antwort zählt (einzelne Aufrufe
+ *  hängen gemessen bis 50 s, der gleiche Aufruf braucht sonst 3–15 s). Fehler erst, wenn alle laufenden gescheitert sind. */
+export function schnellster<T>(ruf: (signal: AbortSignal) => Promise<T>, zweitMs: number, signal: AbortSignal): Promise<T> {
+  return new Promise<T>((ok, nein) => {
+    const c = new AbortController();
+    let offen = 0, aus = false;
+    const ende = (f: () => void) => { if (aus) return; aus = true; clearTimeout(uhr); signal.removeEventListener('abort', ab); f(); c.abort(); };
+    const ab = () => ende(() => nein(new Error('Abgebrochen')));
+    const start = () => {
+      if (aus) return;
+      offen++;
+      ruf(c.signal).then(x => ende(() => ok(x)), e => { offen--; if (!offen) ende(() => nein(e)); });
+    };
+    const uhr = setTimeout(start, zweitMs);
+    signal.addEventListener('abort', ab);
+    if (signal.aborted) ab(); else start();
+  });
 }
 /** War die KI nicht erreichbar: beim nächsten Diktat/„Neu ordnen“ wieder versuchen (statt für immer ohne KI). */
 export const ganzNochmal = (a: NbAntworten): void => {
@@ -179,12 +215,18 @@ export class EolVormerkung {
   }
 }
 
-/** Statuszeile §1: „● Aufnahme“ / „⟳ wird eingearbeitet (n)“ / „EOL vorgemerkt“ / „✓ fertig“. */
-export function nbStatus(o: { aufnahme: boolean; pause: boolean; offen: number; eolVorgemerkt: boolean }): string {
+/** Statuszeile §1: „● Aufnahme“ / „⟳ wird eingearbeitet (n)“ / „EOL vorgemerkt“ / „✓ fertig“. ordnet = die KI liest noch das
+ *  ganze Diktat (versuche = misslungene Anläufe), ungeordnet = KI nicht erreichbar → nie „fertig“ (kaiscribe-gross-schnell-n1). */
+export function nbStatus(o: { aufnahme: boolean; pause: boolean; offen: number; eolVorgemerkt: boolean; ordnet?: boolean; versuche?: number;
+  ungeordnet?: boolean }): string {
+  if (o.ordnet && o.offen <= 0) {
+    return '⟳ Befund wird noch geordnet …' + (o.versuche ? ` (KI antwortet nicht, Versuch ${o.versuche + 1})` : '')
+      + (o.eolVorgemerkt ? ' · EOL vorgemerkt' : '');
+  }
   if (o.eolVorgemerkt) return `⟳ wird eingearbeitet (${Math.max(1, o.offen)}) · EOL vorgemerkt`;
   if (o.offen > 0) return `⟳ wird eingearbeitet (${o.offen})`;
   if (o.aufnahme) return o.pause ? '❚❚ Pause – alles eingearbeitet' : '● Aufnahme';
-  return '✓ fertig';
+  return o.ungeordnet ? '⚠ noch nicht geordnet – „⟲ Neu ordnen“' : '✓ fertig';
 }
 
 /** Marken für die formatierte Ansicht (wie uebung.markenEinsetzen): \u0001 grau, \u0002 diktiert, \u0004 automatisch

@@ -57,7 +57,7 @@ import { SpeechMikeVerbindung, webHid, BELEGUNG, ledFuer, sendefaehig } from './
 import { diktatAnzeige, type Abschnitt } from './segmente.ts';
 // Umbau Schritt 9 (Gutachten P2-8): 16 kHz Int16 schon im Audio-Callback, WAV per Ausschnitt
 import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav } from './audio.ts';
-import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig, versucheAnthropic } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
+import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig, versucheAnthropic, endgueltig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
@@ -1419,6 +1419,11 @@ export default function App() {
   const nbGanzRef = useRef<NbGanz<NbEreignis> | null>(null);      // laufender KI-Lauf „ganzes Diktat“ (blockiert das Diktat nie)
   const nbGanzStandRef = useRef<NbStand | null>(null);             // fertig, während gerade weitergesprochen wird → danach zeigen
   const [nbGanzLaeuft, setNbGanzLaeuft] = useState<boolean>(false);
+  const [nbGanzVersuche, setNbGanzVersuche] = useState<number>(0);   // KI antwortet nicht: wievielter Versuch
+  // kaiscribe-gross-schnell-n1: KI nicht erreichbar → der Zwischenstand gilt nie als fertig; erst die zweite EOL gibt ihn ab
+  const [nbUngeordnet, setNbUngeordnet] = useState<boolean>(false);
+  const nbUngeordnetRef = useRef<boolean>(false);      // true = nächste EOL warnt zuerst
+  const nbUngeordnetSetzen = (u: boolean) => { nbUngeordnetRef.current = u; setNbUngeordnet(u); };
   const nbKetteRef = useRef<Promise<void>>(Promise.resolve());
   const nbEolRef = useRef<EolVormerkung>(new EolVormerkung());
   const nbAufnahmeRef = useRef<boolean>(false);
@@ -1566,6 +1571,7 @@ export default function App() {
     if (!vorschau && vorher !== st.text) rueckRef.current = vorher;
     structuredReportRef.current = st.text;
     nbLetzterRef.current = st.text;
+    if (!vorschau) nbUngeordnetSetzen(['ohne_ki', 'alt'].includes(st.ganzes_diktat?.weg || ''));
     setStructuredReport(st.text);
     setNbStand(vorschau ? { ...st, meldungen: nbStand?.meldungen || [] } : st);
     setReportView('formatiert');
@@ -1614,30 +1620,37 @@ export default function App() {
     }
   };
   // ── kaiscribe-ganzes-diktat-n1: die KI liest das ganze Diktat, sobald ein Abschnitt fertig ist (Diktatpause) – weiter diktieren
-  //    geht sofort; EOL/Vorschau warten auf das Ergebnis (höchstens die Frist, dann regelbasierter Befund + Prüfzeile)
-  const nbGanzAus = () => { nbGanzRef.current?.abbrechen(); nbGanzRef.current = null; setNbGanzLaeuft(false); };
+  //    geht sofort; EOL/Vorschau warten auf das Ergebnis (ohne Frist: der regelbasierte Stand
+  //    ist nur Zwischenstand, kaiscribe-gross-schnell-n1)
+  const nbGanzAus = () => { nbGanzRef.current?.abbrechen(); nbGanzRef.current = null; setNbGanzLaeuft(false); setNbGanzVersuche(0); };
   /** offene Schritte inkl. KI-Lauf (für EOL, Vorschau, „✓ fertig“) */
   const nbAlle = () => nbOffenRef.current + (nbGanzRef.current ? 1 : 0);
   const nbGanzStart = (st0: NbStand, evs: NbEreignis[], basis: string) => {
     const d = ueDienstRef.current, f = ueFallRef.current, tag = ueTagRef.current, ant = nbAntRef.current;
     if (!d || !f) return;
     const g = new NbGanz<NbEreignis>(evs);
-    nbGanzRef.current = g; setNbGanzLaeuft(true);
-    setStatusText('⟳ Befund wird geordnet …');
+    nbGanzRef.current = g; setNbGanzLaeuft(true); setNbGanzVersuche(0);
+    setStatusText('⟳ Befund wird noch geordnet …');
     const ki = kiAnbieterAusSpeicher();
     void g.lauf(st0, ant, (e, a) => d.nurBefund(tag, f.id, e, basis, a),
       (p, sys, signal) => versucheAnthropic('gen', p.prompt, sys,
-        ki ? { ...ki, anbieter: 'anthropic', fristMs: 20000, ...(p.modell ? { modell: p.modell } : {}), ...(p.effort ? { effort: p.effort } : {}) } : ki, undefined, signal))
+        ki ? { ...ki, anbieter: 'anthropic', fristMs: 60000, ...(p.modell ? { modell: p.modell } : {}), ...(p.effort ? { effort: p.effort } : {}) } : ki, undefined, signal),
+      { zweitMs: (st0.prompts?.length || 0) > 1 ? 10000 : 15000, endgueltig,
+        melden: () => { if (nbGanzRef.current === g) setNbGanzVersuche(g.fehler); } })
       .then(st => {
         if (!st || nbGanzRef.current !== g || f !== ueFallRef.current) return;
-        if (structuredReportRef.current !== nbLetzterRef.current || nbEvRef.current !== g.evs) return;   // inzwischen von Hand geändert
+        if (structuredReportRef.current !== nbLetzterRef.current) {   // inzwischen von Hand geändert: nichts überschreiben
+          setStatusText('Von Hand geändert – bleibt so. „⟲ Neu ordnen“ ordnet den Befund mit deiner Änderung');
+          return;
+        }
+        if (nbEvRef.current !== g.evs) return;
         nbGanzStandRef.current = st;
         if (!nbVorschauRef.current) nbGanzZeigen();      // während des Sprechens steht die Live-Vorschau → nach dem Abschnitt
       })
-      .catch((err: unknown) => { if (nbGanzRef.current === g) setStatusText('⚠ Befund nicht neu geordnet: ' + fehlermeldung(err)); })
+      .catch((err: unknown) => { if (nbGanzRef.current === g) { nbUngeordnetSetzen(true); setStatusText('⚠ Befund noch nicht geordnet: ' + fehlermeldung(err)); } })
       .finally(() => {
         if (nbGanzRef.current !== g) return;
-        nbGanzRef.current = null; setNbGanzLaeuft(false);
+        nbGanzRef.current = null; setNbGanzLaeuft(false); setNbGanzVersuche(0);
         nbNachSchritt();
       });
   };
@@ -1647,7 +1660,8 @@ export default function App() {
     if (!st || structuredReportRef.current !== nbLetzterRef.current) return;
     nbAnwenden(st);
     const n = st.ganzes_diktat?.pruefen?.length || 0;
-    setStatusText(st.ganzes_diktat?.weg === 'ohne_ki' ? '⚠ KI nicht erreichbar – Befund ohne KI eingearbeitet, bitte prüfen'
+    setStatusText(st.ganzes_diktat?.weg === 'ohne_ki' ? '⚠ KI nicht erreichbar – Befund noch NICHT geordnet: „⟲ Neu ordnen“ versucht es noch einmal'
+      : st.ganzes_diktat?.weg === 'alt' ? '⚠ Befund ließ sich nicht sicher ordnen – bitte prüfen oder „⟲ Neu ordnen“'
       : n ? `Befund geordnet – ${n} Punkt(e) zum Prüfen im Schreibraum: ${st.ganzes_diktat?.pruefen?.[0] || ''}` : '✓ Befund geordnet');
   };
   /** nach jedem Schritt: fertiges KI-Ergebnis zeigen, vorgemerkte EOL/Vorschau ausführen */
@@ -1678,8 +1692,16 @@ export default function App() {
   // SpeechMike Stop (= Pause) → EOL hing sonst für immer (kein offener Abschnitt mehr, der später noch einmal prüft)
   const nbFertigPruefen = (zu = false) => {
     const auf = !zu && (statusRef.current === 'recording' || statusRef.current === 'paused');
-    if (!auf && nbEolRef.current.eingearbeitet(nbAlle())) { setNbEolVor(false); void nbAbgeben(); }
+    if (!auf && nbEolRef.current.eingearbeitet(nbAlle())) {
+      setNbEolVor(false);
+      if (nbUngeordnetRef.current) nbUngeordnetMelden(); else void nbAbgeben();
+    }
     else if (!nbAlle() && !auf) setStatusText(s0 => (s0.startsWith('⟳') ? '✓ fertig' : s0));
+  };
+  /** EOL bei nicht geordnetem Befund: nicht still abgeben – erst die nächste EOL gibt ihn auf Wunsch trotzdem ab. */
+  const nbUngeordnetMelden = () => {
+    nbUngeordnetRef.current = false;
+    setStatusText('⚠ Befund ist noch nicht geordnet – „⟲ Neu ordnen“, oder EOL noch einmal = trotzdem abgeben');
   };
   const nbAbgeben = async () => {
     if (!structuredReportRef.current.trim()) { setStatusText('Noch kein Befund'); return; }
@@ -1693,6 +1715,13 @@ export default function App() {
       void stopRecording(true);
       return;
     }
+    // EOL schon vorgemerkt und nur die KI antwortet nicht: zweite EOL = trotzdem abgeben (Prüfzeile im Schreibraum)
+    if (nbEolRef.current.vorgemerkt && !nbOffenRef.current && nbGanzRef.current?.fehler) {
+      nbGanzAus(); nbEolRef.current.vorgemerkt = false; setNbEolVor(false);
+      void nbAbgeben();
+      return;
+    }
+    if (!nbAlle() && nbUngeordnetRef.current) { nbUngeordnetMelden(); return; }
     if (nbEolRef.current.eol(nbAlle()) === 'vorgemerkt') {
       setNbEolVor(true); setStatusText('EOL vorgemerkt – wird ausgeführt, sobald alles eingearbeitet ist');
       return;
@@ -1787,7 +1816,7 @@ export default function App() {
   };
   /** Neuer Fall: Ereignisse leeren, gemerktes Ziel, Grau-Marken des Gerüsts. */
   const nbFallStart = (tag: string, id: string) => {
-    nbGanzAus(); nbGanzStandRef.current = null;
+    nbGanzAus(); nbGanzStandRef.current = null; nbUngeordnetSetzen(false);
     nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
     nbOffenSetzen(0); nbEolRef.current = new EolVormerkung(); setNbEolVor(false); nbFertigRef.current = false;
     setNbMarke(null); nbAuswahlRef.current = null; setNbStand(null); setNbTippen('');
@@ -1799,7 +1828,7 @@ export default function App() {
   };
   const nbZuruecksetzen = () => {   // ⋯ → Reset: Gerüst des Falls, alle Ereignisse weg (Strg+Z = Stand davor)
     if (!ueFallRef.current) return;
-    nbGanzAus(); nbGanzStandRef.current = null;
+    nbGanzAus(); nbGanzStandRef.current = null; nbUngeordnetSetzen(false);
     nbEvRef.current = []; nbBasisRef.current = ''; nbLetzterRef.current = null;
     const d = ueDienstRef.current, f = ueFallRef.current;
     void d?.nurBefund(ueTagRef.current, f.id, []).then(st => { nbAnwenden(st); setStatusText('Gerüst wiederhergestellt'); });
@@ -2396,7 +2425,8 @@ export default function App() {
                 : <button className="btn btn-ghost btn-sm nb-sm-verbinden" onClick={() => void smRef.current?.verbinden()}
                     title="SpeechMike mit dem Browser verbinden (einmal erlauben)"><Headset size={14} /> SpeechMike verbinden</button>)}
               <span className={`nb-zustand ${nbOffen > 0 || nbGanzLaeuft || nbEolVor ? 'laeuft' : status === 'recording' ? 'auf' : ''}`}>
-                {nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen + (nbGanzLaeuft ? 1 : 0), eolVorgemerkt: nbEolVor })}
+                {nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen, eolVorgemerkt: nbEolVor,
+                  ordnet: nbGanzLaeuft, versuche: nbGanzVersuche, ungeordnet: nbUngeordnet })}
               </span>
               {nbMarke && <span className="nb-marke-info">Ersetzt markierten Text ({nbMarke.alt.length} Zeichen)</span>}
               <span className="nb-meldung">{statusText}</span>

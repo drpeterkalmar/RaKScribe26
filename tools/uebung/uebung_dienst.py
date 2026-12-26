@@ -446,6 +446,10 @@ class Dienst:
             if st and st.get("text", "").strip() == befund.strip():
                 stand = {k: st.get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen", "ganzes_diktat")
                          if k != "ganzes_diktat" or st.get(k)}
+                g = stand.get("ganzes_diktat") or {}
+                if g.get("weg") == "wartet":     # gross-schnell-n1: trotz fehlender KI abgegeben → Prüfzeile im Schreibraum
+                    stand["ganzes_diktat"] = dict(g, weg="ohne_ki", pruefen=[
+                        "KI nicht erreichbar – Befund nach dem bisherigen Weg, Schreibraum bitte ganz prüfen"])
             elif st:
                 stand = {"notizen": st.get("notizen") or []}
         except Exception:   # noqa: BLE001 – Schreibplatz ist Zusatz, die Abgabe gilt trotzdem

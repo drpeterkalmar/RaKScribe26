@@ -366,6 +366,152 @@ def prompt(lage):
     return "\n".join(z) + "\n"
 
 
+# ───────────────────────────── Teile gleichzeitig (kaiscribe-gross-schnell-n1) ─────────────────────────────
+# Karte #949 (Abnahme 26.12.2026): große Untersuchungen (ganze WS, LWS + Becken) brauchten in einem Aufruf bis 35 s. Hat der
+# Arzt jede Untersuchung bzw. Region angesagt („LWS. … Becken. …“), steht die Zuordnung fest → je Teil ein eigener Aufruf,
+# alle gleichzeitig; die Prüfung läuft danach über den GANZEN Befund, eine Reparatur bleibt ein Aufruf für alles.
+_TEIL = """
+<nur_teil>
+Dieser Aufruf schreibt NUR {was}. Die übrigen Teile werden gleichzeitig getrennt geschrieben.
+Vom Diktat gehören genau diese Sätze hierher:
+{saetze}
+{grenze}Antworte im selben JSON-Format, "abschnitte" enthält nur den Schlüssel "{key}".
+</nur_teil>
+"""
+_WS_NAME = {"hws": "HWS", "bws": "BWS", "lws": "LWS"}
+_FUELL = {"der", "die", "das", "des", "und", "in", "im", "mit", "röntgen", "eine", "zwei", "ebenen", "a.p", "seitlich"}
+
+
+def _ansage_ziel(satz, ziele):
+    """„LWS.“ / „Sonographie des Abdomens.“ / „Sprunggelenk, …“ → Index des einzigen passenden Ziels, sonst None.
+    ziele = [Titel]. Jedes Wort der Ansage muss Anfang eines Titelworts sein (Thorax ≠ Hemithorax)."""
+    m = re.match(r"^\s*([A-ZÄÖÜa-zäöüß.\- ]{2,70}?)\s*(?:[:,]\s|[.:]?\s*$)", satz)
+    if not m:
+        return None
+    kopf_ = m.group(1)
+    w = [x for x in re.findall(r"[a-zäöüß]+", kopf_.lower()) if x not in _FUELL]
+    if not w or len(w) > 4:
+        return None
+    treffer = []
+    for i, t in enumerate(ziele):
+        tw = re.findall(r"[a-zäöüß]+", t.lower()) + [k for k, rx in _WS.items() if re.search(rx, t, re.I)]
+        if all(any(y.startswith(x) or (len(x) >= 6 and y.startswith(x.rstrip("esn")) and len(x.rstrip("esn")) >= 5) for y in tw) for x in w):
+            treffer.append(i)
+    return treffer[0] if len(treffer) == 1 else None
+
+
+def _nach_ansage(lage, ziele):
+    """Diktatsätze je Ziel, wenn die Ansagen alles eindeutig zuordnen, sonst None. Sätze vor der ersten Ansage gehören
+    zum ersten Ziel – nur wenn alle anderen angesagt sind."""
+    saetze = [x["text"][a:e].strip() for x in lage.log for a, e in br.saetze_mit_lage(x["text"])]
+    out, akt, angesagt = [[] for _ in ziele], None, set()
+    for s in saetze:
+        if not s:
+            continue
+        k = _ansage_ziel(s, ziele)
+        if k is not None:
+            akt = k
+            angesagt.add(k)
+        elif akt is None:
+            akt = 0
+        out[akt].append(s)
+    if not angesagt or (0 not in angesagt and len(angesagt) < len(ziele) - 1):
+        return None
+    if saetze and out[0] and _ansage_ziel(saetze[0], ziele) is None and len(angesagt - {0}) < len(ziele) - 1:
+        return None
+    return out
+
+
+def teile_an():
+    """Nur in der Übung und nur mit Schalter ganzes_diktat.teile (Ordi-Weg unverändert)."""
+    return bool(UEBUNG.get()) and bool(einstellung().get("teile"))
+
+
+def aufteilen(lage):
+    """→ [{key, abschnitt, teil, saetze, b, e, was}] mit mindestens zwei diktierten Teilen, sonst None (ein Aufruf)."""
+    if lage.fremd or not lage.log or any(x["art"] != "diktat" for x in lage.log):
+        return None
+    if len(lage.abschnitte) > 1:
+        je = _nach_ansage(lage, [a["titel"] for a in lage.abschnitte])
+        if je is None:
+            return None
+        out = [{"key": a["key"], "abschnitt": a["key"], "teil": "", "saetze": s, "b": a["b"], "e": a["e"],
+                "was": f"die Untersuchung [{a['key']}] {a['titel']}"} for a, s in zip(lage.abschnitte, je)]
+    elif lage.abschnitte:
+        a = lage.abschnitte[0]
+        kopf_nr = {}                                   # „HWS:“/„BWS:“/„LWS:“ als eigene Zeilen des Gerüsts
+        for i, n in enumerate(a["b"]):
+            m = re.fullmatch(r"\s*(HWS|BWS|LWS):\s*", lage.saetze[n]["text"])
+            if m:
+                kopf_nr.setdefault(m.group(1).lower(), i)
+        regionen = sorted(kopf_nr, key=kopf_nr.get)
+        if len(regionen) < 2:
+            return None
+        je = _nach_ansage(lage, [_WS_NAME[r] for r in regionen])
+        if je is None:
+            return None
+        vor = a["b"][:kopf_nr[regionen[0]]]
+        out = []
+        for i, r in enumerate(regionen):
+            bis = kopf_nr[regionen[i + 1]] if i + 1 < len(regionen) else len(a["b"])
+
+            def meins(n, r=r):                         # Messung/Ergebnis einer Region (z. B. IB-Lab-Skoliose der BWS)
+                da = [k for k, rx in _WS.items() if re.search(rx, lage.saetze[n]["text"], re.I)]
+                return da == [r]
+            b = [n for n in vor if meins(n)] + a["b"][kopf_nr[r]:bis]
+            out.append({"key": f"{a['key']}{i + 1}", "abschnitt": a["key"], "teil": _WS_NAME[r], "saetze": je[i], "b": b,
+                        "e": [n for n in a["e"] if meins(n)],
+                        "was": f"den Teil {_WS_NAME[r]} der Untersuchung [{a['key']}] {a['titel']}"})
+    else:
+        return None
+    return out if sum(bool(t["saetze"]) for t in out) >= 2 else None
+
+
+def prompt_teil(p, t):
+    grenze = ""
+    if t["teil"]:
+        grenze = (f"\"befund\": nur die Sätze dieses Teils, beginnend mit der Zeile „{t['teil']}:“ – vorhandene Nummern dieses Teils: "
+                  f"{', '.join(map(str, t['b']))}.\n\"ergebnis\": nur die Diagnosen der {t['teil']}"
+                  + (f" (vorhandene Nummern: {', '.join(map(str, t['e']))})" if t["e"] else "") + "; nenne im Ergebnis die Region, wenn "
+                  "kein Segment dabeisteht.\n")
+    return p + _TEIL.format(was=t["was"], saetze=re.sub(r"(\d\.)\n", r"\1 ", "\n".join(t["saetze"])), grenze=grenze, key=t["key"])
+
+
+def zusammenfuehren(lage, plan, antworten):
+    """Antworten der Teile (roh, None = nicht diktierter Teil) → eine Antwort wie aus einem Aufruf (JSON-Text). Unlesbar → None."""
+    ges = {"abschnitte": {}, "gehoert": [], "pruefen": []}
+    ws = {}
+    for t, roh in zip(plan, antworten):
+        x = {}
+        if roh is not None:
+            a = lesen(roh)
+            if a is None:
+                return None
+            if t["teil"] and t["key"] not in a["abschnitte"] and t["abschnitt"] in a["abschnitte"]:
+                return roh                             # Antwort für die ganze Untersuchung (Attrappe/gespeicherte Antwort)
+            x = a["abschnitte"].get(t["key"]) or {}
+            ges["gehoert"] += [y for y in a["gehoert"] if y not in ges["gehoert"]]
+            ges["pruefen"] += [y for y in a["pruefen"] if y not in ges["pruefen"]]
+        if t["teil"]:
+            fremd = {n for u in plan if u is not t for n in u["b"] + u["e"]}
+            ws.setdefault(t["abschnitt"], []).append(
+                {k: [y for y in x.get(k, t[s]) if not (isinstance(y, int) and y in fremd)] for k, s in (("befund", "b"), ("ergebnis", "e"))})
+        elif x:
+            ges["abschnitte"][t["key"]] = x
+    for key, teile in ws.items():
+        a = next(y for y in lage.abschnitte if y["key"] == key)
+        alle_b, alle_e = [y for x in teile for y in x["befund"]], [y for x in teile for y in x["ergebnis"]]
+        mein_b, mein_e = {n for t in plan for n in t["b"]}, {n for t in plan for n in t["e"]}
+        erste = next(i for i, n in enumerate(a["b"]) if re.fullmatch(r"\s*(?:HWS|BWS|LWS):\s*", lage.saetze[n]["text"]))
+        vor = [n for n in a["b"][:erste] if n in alle_b or n not in mein_b]        # Sätze vor der ersten Region bleiben vorn
+        rest = [n for n in a["e"] if n not in mein_e and lage.saetze[n]["art"] != "N"]   # „Anmerkung: …“ am Schluss
+        if not alle_e:
+            rest = [n for n in a["e"] if n not in mein_e]
+        ges["abschnitte"][key] = {"befund": vor + [y for y in alle_b if y not in vor],
+                                  "ergebnis": alle_e + [n for n in rest if n not in alle_e]}
+    return json.dumps(ges, ensure_ascii=False)
+
+
 # ───────────────────────────── Antwort ─────────────────────────────
 def lesen(text):
     t = re.sub(r"^```[a-zA-Z]*\s*|\s*```\s*$", "", (text or "").strip())
@@ -900,7 +1046,18 @@ def schritt(lage, antworten, nachlauf, alt_intern):
         h = [f"Hörfehler berichtigt: „{x}“ → „{y}“" for x, y in a["gehoert"] if not _nur_schreibweise(x, y)]
         return intern, f, a["pruefen"][:2] + h[:3], a
 
-    r1 = holen(p)
+    plan = aufteilen(lage) if teile_an() and bs.schluessel(p) not in antworten else None   # alte Abgabe: ganze Antwort da
+    if plan:
+        teil = [holen(prompt_teil(p, t)) if t["saetze"] else None for t in plan]
+        if res.prompts:
+            res.weg = "wartet"
+            return res
+        aus = next((x for x in teil if isinstance(x, dict)), None)
+        r1 = aus if aus is not None else zusammenfuehren(lage, plan, [None if x is None else str(x) for x in teil])
+        if r1 is None:                                         # ein Teil unlesbar → ein Aufruf für alles
+            r1 = holen(p)
+    else:
+        r1 = holen(p)
     if r1 is None:
         res.weg = "wartet"
         return res
