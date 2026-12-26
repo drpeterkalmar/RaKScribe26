@@ -4458,7 +4458,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/stt_risiko.py": [
-     "def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False):",
+     "def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False, person=\"\"):",
      "def aktiv(kuerzel, regeln):"
     ],
     "source_code/schreibplatz.py": [

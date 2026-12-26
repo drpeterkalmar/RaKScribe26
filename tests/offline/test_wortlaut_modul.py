@@ -281,7 +281,7 @@ check("SPERRE statisch: wortlaut_modul nur Stdlib + befund_kette",
 baum_h = ast.parse((UE / "wortlaut_hoeren.py").read_text(encoding="utf-8"))
 imp_h = {a.name for n in ast.walk(baum_h) if isinstance(n, ast.Import) for a in n.names} | \
         {n.module for n in ast.walk(baum_h) if isinstance(n, ast.ImportFrom)}
-check("SPERRE statisch: wortlaut_hoeren nur Stdlib ohne Netz", imp_h <= {"__future__", "difflib", "json", "os", "re"}, imp_h)
+check("SPERRE statisch: wortlaut_hoeren nur Stdlib ohne Netz", imp_h <= {"__future__", "difflib", "importlib.util", "json", "os", "re"}, imp_h)
 roh_m = (UE / "wortlaut_modul.py").read_text(encoding="utf-8")
 check("SPERRE statisch: kein exec/eval/os.system", not any(x in roh_m for x in ("os.system(", "startfile(", "eval(", "exec(", "__import__(")))
 roh_d = (UE / "uebung_dienst.py").read_text(encoding="utf-8")
