@@ -21507,6 +21507,69 @@
    "soll_fertig": false
   },
   {
+   "id": "WF-EIGENER-SATZ",
+   "herkunft": "Georg Riegler 26.12.2026 („wenn ich jede Zeile ändern könnte“) – kaiscribe-wortlaut-frei-n1; erfundene Wahl: eigener Weichteil-Satz statt des Vorlagensatzes",
+   "regeln": [
+    "wortlaut-jeder-satz-aenderbar"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Gonarthrose links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "wortlaut_regeln": [
+    {
+     "id": "wl-rg-probe",
+     "aktiv": true,
+     "kuerzel": "rg",
+     "datum": "2026-12-26",
+     "region": "Knie",
+     "befund": "Gonarthrose",
+     "regel": {
+      "untersuchung": "kniegelenk in 2 ebenen",
+      "kern": [
+       "gonarthros"
+      ],
+      "bleibt": [
+       "Normale Form und Stellung der dargestellten Skelettabschnitte.",
+       "Der Gelenkspalt ist allseits normal weit."
+      ],
+      "weg": [
+       "Normale Breite der Kompakta."
+      ],
+      "saetze": [
+       {
+        "teil": "N",
+        "alt": "Unauffällige Weichteile.",
+        "neu": "Weichteile altersentsprechend."
+       }
+      ],
+      "satz": "Hochgradige Gonarthrose links."
+     }
+    }
+   ],
+   "browser": false,
+   "browser_grund": "bestätigte Wahl kommt aus georg_wortlaute.json, nicht aus dem Fall",
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Weichteile altersentsprechend.\n\n## Ergebnis\nHochgradige Gonarthrose links (Arthrose Grad 4 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
    "id": "RH1-VORSCHLAG-UEBERNEHMEN",
    "herkunft": "Georg 25.12.2026 (Übung RH1, „eine option wo du den text auch mitänderst“) – kaiscribe-vorschlag-einarbeiten-n1",
    "regeln": [

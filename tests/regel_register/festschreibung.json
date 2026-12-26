@@ -311,6 +311,7 @@
   "wid-ki-pathologie",
   "widerspruch-andere-seite",
   "wortlaut-bleibt-faellt-weg",
+  "wortlaut-jeder-satz-aenderbar",
   "wortlaut-normalsatz-nie-ergebnis",
   "wortlaut-streiche-ganzer-satz",
   "wortlaut-training-georg"
@@ -2309,6 +2310,10 @@
   },
   "WA-WAHL-JE-DIAGNOSE": {
    "fp": "83118507e47f7173",
+   "vermerk": ""
+  },
+  "WF-EIGENER-SATZ": {
+   "fp": "f123f144ab88f4cb",
    "vermerk": ""
   },
   "RH1-VORSCHLAG-UEBERNEHMEN": {
