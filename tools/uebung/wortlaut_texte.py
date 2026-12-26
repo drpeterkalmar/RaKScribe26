@@ -104,7 +104,8 @@ def text(d, key, wort=False):
     weg = {daten()["normal"][key_l(key)][i] for i in st.get("w") or []} if st.get("w") else set()
     weg = (weg - set(w.get("bleibt") or [])) | set(w.get("weg") or [])
     return {"q": q, "b": b, "e": e, "n": [[s, s in weg and s not in ns, ns.get(s, "")] for s in normal(key)],
-            "bestaetigt": bool(t.get("bestaetigt", bool(g))), "zurueck": bool(t.get("verlauf")), **({"kl": 1} if st.get("kl") else {})}
+            "bestaetigt": bool(t.get("bestaetigt", bool(g))), "zurueck": bool(t.get("verlauf")), **({"kl": 1} if st.get("kl") else {}),
+            **({"s": st["s"]} if st.get("s") and b == st["b"] else {})}
 
 
 def key_l(key):

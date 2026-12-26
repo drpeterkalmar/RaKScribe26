@@ -32,7 +32,7 @@ export type KetteErgebnis = { fassung?: string; text: string; hinweise: string[]
 export type Antworten = Record<string, string | { ohne_ki: string }>;
 
 /** „Alle Befunde“ (kaiscribe-wortlaut-alle-befunde-n1, Georg 26.12.2026, nur rg): Text je Zeile; n = [Normalsatz, fällt weg, eigener Satz]. */
-export type Text = { q: string; b: string[]; e: string[]; n: [string, boolean, string][]; bestaetigt: boolean; zurueck: boolean; kl?: number };
+export type Text = { q: string; b: string[]; e: string[]; n: [string, boolean, string][]; bestaetigt: boolean; zurueck: boolean; kl?: number; s?: [string, string][] };
 export type Aussprache = { ok: boolean; gehoert: string; gelernt: [string, string][]; hinweis: string; zeit?: string };
 export type Alle = { reihe: string[]; texte: Record<string, Text>; aussprache: Record<string, Aussprache>; geuebt: string[] };
 export type TextRuf = { was: 'passt' | 'zurueck' } | { was: 'satz'; teil: 'B' | 'E'; alt: string; neu: string; schreiben?: boolean }

@@ -80,6 +80,7 @@ export const TextZeile = memo(function TextZeile({ z, t, nr, an, offen, meldung,
       </div>
       <div className="wl-erg wl-aendern">
         {saetze('B', t.b)}
+        {t.s?.map(([g, x]) => <div key={g} className="wl-satz wl-stufe" data-stufe={g}><span className="wl-text"><b>{g}: </b><Satz t={x} /></span></div>)}
         {saetze('E', t.e)}
         {t.n.length > 0 && (
           <button type="button" className="wl-nlbl" aria-expanded={alle} onClick={() => setAlle(!alle)}>

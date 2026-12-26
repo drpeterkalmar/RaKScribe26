@@ -5800,9 +5800,9 @@
    "titel": "fuß|fuss|sprunggelenk|zehe|calcane|unterschenkel",
    "name": "mai?son+eu?ve?-?\\s*fraktur",
    "befund": {
-    "": "Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose sowie Fraktur des medialen Malleolus oder medialer Bandruptur."
+    "": "Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose."
    },
-   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026; geändert Georg Riegler 26.12.2026 20:06 „alle 5 ja.“",
    "weg": [
     "konturunterbrechung",
     "konfiguration der malleolengabel"
@@ -6157,10 +6157,16 @@
    "befund": {
     "": "Zeichen einer rheumatoiden Arthritis {ort}."
    },
-   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026; Normalsätze Georg Riegler 26.12.2026 20:06 „alle 5 ja.“",
    "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
    "erg_form": "Zeichen einer rheumatoiden Arthritis {ort}",
-   "weg": [],
+   "weg": [
+    "^mineralgehalt und knochenstruktur",
+    "knochenstruktur\\w*[^.]*(?:regelrecht|unauffällig|normal)",
+    "gelenkbildende\\w* fläche",
+    "gelenkfläche\\w*[^.]*(?:normal|kongruent|glatt|regelrecht|regulär)",
+    "artikulierende\\w* fläche"
+   ],
    "titel_nicht": "sono|ultraschall|duplex"
   },
   {
@@ -6175,12 +6181,18 @@
     "IV": "Zeichen einer rheumatoiden Arthritis (Grad IV) {ort}.",
     "V": "Zeichen einer rheumatoiden Arthritis (Grad V) {ort}."
    },
-   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026; Normalsätze Georg Riegler 26.12.2026 20:06 „alle 5 ja.“",
    "typen": true,
    "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
    "typwort_noetig": true,
    "erg_form": "Zeichen einer rheumatoiden Arthritis (Grad {t}) {ort}",
-   "weg": [],
+   "weg": [
+    "^mineralgehalt und knochenstruktur",
+    "knochenstruktur\\w*[^.]*(?:regelrecht|unauffällig|normal)",
+    "gelenkbildende\\w* fläche",
+    "gelenkfläche\\w*[^.]*(?:normal|kongruent|glatt|regelrecht|regulär)",
+    "artikulierende\\w* fläche"
+   ],
    "titel_nicht": "sono|ultraschall|duplex"
   },
   {
@@ -6191,10 +6203,16 @@
    "befund": {
     "": "Zeichen einer seronegativen Spondyloarthropathie {ort}."
    },
-   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026; Normalsätze Georg Riegler 26.12.2026 20:06 „alle 5 ja.“",
    "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
    "erg_form": "Zeichen einer seronegativen Spondyloarthropathie {ort}",
-   "weg": [],
+   "weg": [
+    "^mineralgehalt und knochenstruktur",
+    "knochenstruktur\\w*[^.]*(?:regelrecht|unauffällig|normal)",
+    "gelenkbildende\\w* fläche",
+    "gelenkfläche\\w*[^.]*(?:normal|kongruent|glatt|regelrecht|regulär)",
+    "artikulierende\\w* fläche"
+   ],
    "titel_nicht": "sono|ultraschall|duplex"
   },
   {
@@ -6209,13 +6227,37 @@
     "IV": "Zeichen einer seronegativen Spondyloarthropathie (Grad IV) {ort}.",
     "V": "Zeichen einer seronegativen Spondyloarthropathie (Grad V) {ort}."
    },
-   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
+   "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026; Normalsätze Georg Riegler 26.12.2026 20:06 „alle 5 ja.“",
    "typen": true,
    "ort": "(?:(?:am|an\\s+der|des|der|im|in\\s+der)\\s+(?:(?:distalen|proximalen|medialen|lateralen|rechten|linken)\\s+)*[A-ZÄÖÜ][\\wäöüß-]+(?:\\s+(?:[IVX]+|\\d)(?![\\wäöüß]))?)",
    "typwort_noetig": true,
    "erg_form": "Zeichen einer seronegativen Spondyloarthropathie (Grad {t}) {ort}",
-   "weg": [],
+   "weg": [
+    "^mineralgehalt und knochenstruktur",
+    "knochenstruktur\\w*[^.]*(?:regelrecht|unauffällig|normal)",
+    "gelenkbildende\\w* fläche",
+    "gelenkfläche\\w*[^.]*(?:normal|kongruent|glatt|regelrecht|regulär)",
+    "artikulierende\\w* fläche"
+   ],
    "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "septische-arthritis",
+   "lehrbuch": "arthritis-rheumatoid-seronegativ-septisch",
+   "titel": "fuß|fuss|hand|finger|zehe|sprunggelenk|knie|schulter|ell|hüft|becken",
+   "titel_nicht": "sono|ultraschall|duplex",
+   "name": "septische[rn]?\\s+arthritis",
+   "befund": {
+    "": "{satz}"
+   },
+   "weg": [
+    "^mineralgehalt und knochenstruktur",
+    "knochenstruktur\\w*[^.]*(?:regelrecht|unauffällig|normal)",
+    "gelenkbildende\\w* fläche",
+    "gelenkfläche\\w*[^.]*(?:normal|kongruent|glatt|regelrecht|regulär)",
+    "artikulierende\\w* fläche"
+   ],
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“"
   },
   {
    "id": "terry-thomas",
@@ -6691,6 +6733,63 @@
     "fußgewölbe ist regulär"
    ],
    "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
+   "id": "kiefergelenk-gering",
+   "lehrbuch": "kiefergelenksarthrose",
+   "titel": "kiefergelenk",
+   "titel_nicht": "sono|ultraschall|\\bmr\\b|\\bct\\b",
+   "name": "(?:gering(?:e|gradige)|leicht(?:e|gradige))[nr]?\\s+(?:degenerative\\s+)?(?:kiefergelenk?s?-?\\s*arthrose|arthrose\\s+(?:des|der|im|am)\\s+(?:rechten\\s+|linken\\s+)?kiefergelenk\\w*)",
+   "befund": {
+    "": "Gelenksinkongruenz und Abflachung des Kieferköpfchens."
+   },
+   "weg": [
+    "gelenk\\w*[^.]*(?:kongruent|normal|regelrecht)",
+    "kieferköpfchen",
+    "keine degenerativen veränderungen(?!,)"
+   ],
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“"
   }
- ]
+ ],
+ "wirbelsaeule": {
+  "_doc": "kaiscribe-gelerntes-einbauen-n3 (Georg 26.12.2026 20:06/20:15): Befund = Beschreibung, Diagnose nur im Ergebnis; Grad/Höhe nur aus dem Diktat (satz_bibliothek.ws_beschreibung). Gilt nur, wo klassifikation_wortlaut an ist (rg).",
+  "aktiv": true,
+  "titel": "wirbelsäule|\\b[hbl]ws\\b",
+  "titel_nicht": "\\bmr\\b|\\bct\\b|magnetreson|computertomo|sono|dexa|densito",
+  "osteochondrose": "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit Sklerosierung der Deck- und Grundplatten.",
+  "diskopathie": "<Grad> Verschmälerung des Intervertebralraums <Höhe>.",
+  "facettengelenksarthrose": "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung.",
+  "spondylose": {
+   "gering": "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>.",
+   "mäßig": "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>.",
+   "hochgradig": "Große, teils überbrückende Spondylophyten <Höhe>.",
+   "": "Spondylophyten an den Wirbelkörperkanten <Höhe>.",
+   "zwischen": "<Grad> Spondylophytenbildung an den Wirbelkörperkanten <Höhe>."
+  },
+  "weg": {
+   "o": [
+    "zwischenwirbelr[aä]um",
+    "bandscheibenr[aä]um",
+    "spatien intervertebral",
+    "randkonturen sind einschließlich der grund",
+    "abschlussplatten",
+    "kein nachweis von dis[ck]opath"
+   ],
+   "d": [
+    "zwischenwirbelr[aä]um",
+    "bandscheibenr[aä]um",
+    "spatien intervertebral",
+    "kein nachweis von dis[ck]opath"
+   ],
+   "s": [
+    "randkonturen",
+    "abschlussplatten"
+   ],
+   "f": [
+    "kleinen (?:zwischen)?wirbelgelenke",
+    "kein nachweis von facettengelenk"
+   ],
+   "u": []
+  }
+ }
 }

@@ -810,6 +810,142 @@ def klassifikation_ganz(teile, diktat, normal, norm):
     return gesetzt, fehlt
 
 
+# ── kaiscribe-gelerntes-einbauen-n3 (Georg 26.12.2026 20:06 „alle 5 ja.“ und 20:15 „s3 und f2 mäßig immer nur wenn mäßig genannt
+# wird ansonst gering oder hochgradig.“): Wirbelsäule (Röntgen) – im Befund steht die Beschreibung, die Diagnose nur im Ergebnis.
+# Grad, Höhe und Seite kommen nur aus dem Diktat; ohne diktierten Grad kein Gradwort. Texte: satz_bibliothek.json → wirbelsaeule.
+_W0, _W1 = r"(?<![\wäöüß])", r"(?![\wäöüß])"
+_WS_G1 = r"(?:(?:gering|mäßig|mässig|mittel|hoch)-?(?:gradig)?|leicht(?:gradig)?|moderat|deutlich|ausgeprägt|schwer|beginnend|inzipient|minimal|diskret)"
+_WS_G = rf"(?:{_WS_G1}(?:e[nrms]?)?-?\s+bis\s+)?{_WS_G1}(?:e[nrms]?)?(?:\s+ausgeprägt(?:e[nrms]?)?)?"
+_WS_N = (r"(?P<o>osteochondros(?:en?|is)(?:\s+intervertebralis)?)|(?P<d>dis[ck]opathien?)|"
+         r"(?P<s>spondylos(?:en?|is)(?:\s+deformans)?)|(?P<f>(?:facetten?gelenk?s?|spondyl)-?arthros(?:en?|is))|"
+         r"(?P<u>un[ck]overtebral(?:gelenk?s?)?-?arthros(?:en?|is))")
+_WS_WK = r"(?:C|Th|T|L|S)\s?\d{1,2}"
+_WS_SG = rf"{_WS_WK}(?:\s*(?:/|-|–|bis|zu|auf|versus|gegenüber)?\s*(?:C|Th|T|L|S)?\s?\d{{1,2}})?"
+_WS_SGL = rf"{_WS_SG}(?:\s*(?:,|und|sowie|bis)\s*{_WS_SG})*"
+_WS_LAGE = r"(?:gesamten?|unteren?|mittleren?|oberen?|distalen?|proximalen?|cervikalen|zervikalen|thorakalen|lumbalen|lumbosakralen)"
+_WS_REG = (rf"(?:(?:in|an|im\s+bereich)\s+)?(?:der|den|des|dem|allen|mehreren)\s+(?:{_WS_LAGE}(?:(?:\s+und|,|\s+bis)\s+{_WS_LAGE})*\s+)?"
+           r"(?:HWS|BWS|LWS|(?:Hals|Brust|Lenden)wirbelsäule|Wirbelsäule|Segmente?n?s?|Höhen|Etagen)")
+_WS_BETONT = rf"(?:,?\s*(?:am\s+stärksten|(?:punctum\s+maximum|mit\s+betonung|vor\s+allem|betont)(?:\s+(?:in|im|von|auf))?)(?:\s+(?:höhe|segment))?\s+(?:{_WS_SGL}|{_WS_REG}))"
+_WS_H = re.compile(rf"\s*(?P<h>(?:(?:in|auf)\s+(?:der\s+)?höhe\s+(?:von\s+)?|(?:im|in\s+den)\s+segment(?:en)?\s+|zwischen\s+)?(?:{_WS_SGL}|{_WS_REG})"
+                   rf"{_WS_BETONT}?|{_WS_BETONT})(?P<se>\s+(?:rechts|links|beidseits))?{_W1}", re.I)
+_WS_T = re.compile(rf"\s*(?:(?:eine[rmn]?|die|den|der)\s+)?(?:(?P<g>{_WS_G})\s+)?(?P<a>(?:(?:degenerative|deformierende|multisegmentale|ventrale|dorsale|"
+                   rf"rechtsseitige|linksseitige|beidseitige)[nrs]?\s+)*)(?:{_WS_N}){_W1}", re.I)
+_WS_TR = re.compile(r"\s*(?:,\s*(?:und\s+|sowie\s+|mit\s+)?|(?:und|sowie|mit|samt|bei)\s+)", re.I)
+_WS_BESCHR = {                                                    # eigene Beschreibung des Arztes zur selben Diagnose
+    "o": r"(?:intervertebral|zwischenwirbel|bandscheiben)\w*[^.]*(?:verschmäler|erniedrig|höhenminder|höhengemindert|niedrig|reduzier)|"
+         r"(?:verschmäler|erniedrig|höhenminder|höhengemindert|höhenreduzier)\w*[^.]*(?:intervertebral|zwischenwirbel|bandscheib)|bandscheiben\w*höhenminderung",
+    "s": r"spondylophyt|randzacken|osteophyt|knochenausziehung|randausziehung|randzuschärfung",
+    "f": r"(?:wirbel|facetten)gelenk\w*[^.]*(?:verschmäler|sklerosier|hypertroph)|(?:verschmäler|sklerosier|hypertroph)\w*[^.]*(?:wirbel|facetten)gelenk"}
+_WS_BESCHR["d"] = _WS_BESCHR["o"]
+
+
+def _ws_grad(g):
+    """Diktierter Grad → „Geringe“/„Mäßiggradige“/„Geringe bis mäßige“ (nur die Endung wird angepasst)."""
+    if not g:
+        return ""
+    return re.sub(r"\s+", " ", " bis ".join(x if x.endswith(("e", "-")) else re.sub(r"e[nrms]$", "", x) + "e" for x in re.split(r"\s+bis\s+", g.strip().lower())))
+
+
+def _ws_stufe(g):
+    """„gering“ | „mäßig“ | „hochgradig“ | „“ (kein Grad) | None (Zwischenstufe/anderes Wort → „<Grad> Spondylophytenbildung …“)."""
+    if not g:
+        return ""
+    m = re.fullmatch(r"(?:(gering|leicht)|(mäßig|mässig|mittel|moderat)|(hoch|schwer|ausgeprägt))(?:gradig)?e(?:\s+ausgeprägte)?", g)
+    return None if not m else "gering" if m.group(1) else "mäßig" if m.group(2) else "hochgradig"
+
+
+def _ws_hoehen(t):
+    return {re.sub(r"\D", "", x) for x in re.findall(r"(?:C|Th|T|L|S)\s?\d{1,2}", t or "")}
+
+
+def ws_beschreibung(satz, titel, andere=()):
+    """„Mäßige Spondylose L3 bis L5.“ im Wirbelsäulen-Röntgen → {"befund": „Deutliche Spondylophyten an den Wirbelkörperkanten L3
+    bis L5.“, "ergebnis": wie diktiert, …} oder None (Satz bleibt wörtlich: Verneinung, Verdacht, Vorbefund, eigene Beschreibung,
+    unbekannter Rest)."""
+    c = daten().get("wirbelsaeule") or {}
+    if not c.get("aktiv") or not re.search(c["titel"], titel or "", re.I) or re.search(c["titel_nicht"], titel or "", re.I):
+        return None
+    import normalgeruest as ng                                   # noqa: PLC0415 (lädt dieses Modul)
+    s = " ".join((satz or "").split()).strip().rstrip(".").strip()
+    s = ng._WS_SEG_GESPROCHEN.sub(lambda m: f"{m.group(1)}{m.group(2)}/{m.group(3)}{m.group(4)}" if ng._ws_nachbar(m) else m.group(0), s)
+    if not s or len(s) > 260 or "." in s or _KL_NICHT.search(s):
+        return None
+    teile, pos, rest = [], 0, ""
+    while pos < len(s):
+        tr = _WS_TR.match(s, pos) if teile else None
+        m = _WS_T.match(s, tr.end() if tr else pos)
+        if m and (tr or not teile):
+            art = next(k for k in "odsfu" if m.group(k))
+            t = {"art": art, "g": _ws_grad(m.group("g")), "a": (m.group("a") or "").lower(), "h": "", "se": "", "wort": m.group(0).strip(),
+                 "und": bool(tr) and not re.search("mit|bei|samt", tr.group(0), re.I)}
+            pos = m.end()
+            h = _WS_H.match(s, pos)
+            if h:
+                t["h"], t["se"] = h.group("h").strip(), (h.group("se") or "").strip()
+                pos = h.end()
+            elif re.match(r"\s+(?:rechts|links|beidseits)(?=\s*(?:$|,|mit|und|sowie))", s[pos:], re.I):
+                x = re.match(r"\s+(\w+)", s[pos:])
+                t["se"], pos = x.group(1), pos + x.end()
+            teile.append(t)
+            continue
+        rest = s[pos:].strip()
+        break
+    if not teile or all(t["art"] == "u" for t in teile):
+        return None
+    if rest and (not re.match(r"(?:mit|ohne|bei)\s|,\s*(?:mit|ohne|bei|vor\s+allem)\s", rest, re.I)
+                 or re.search(r"fraktur|listhes|arthros|spondylos|chondros|pathie|verschmäler|sklerosier|spondylophyt|osteophyt|höhenminder|\d\s*(?:mm|cm|%)", rest, re.I)):
+        return None
+    for i in range(len(teile) - 2, -1, -1):                      # „Osteochondrose und Spondylose L4/L5“: Höhe gilt für beide
+        if not teile[i]["h"] and teile[i + 1]["h"] and teile[i + 1]["und"]:
+            teile[i]["h"], teile[i]["se"] = teile[i + 1]["h"], teile[i]["se"] or teile[i + 1]["se"]
+            teile[i]["geerbt"] = True
+    for i in range(1, len(teile)):                                # „Geringe Osteochondrose und Spondylose“: Grad gilt für beide
+        if not teile[i]["g"] and teile[i]["und"] and (teile[i - 1].get("geerbt") or not teile[i - 1]["h"]):
+            teile[i]["g"] = teile[i - 1]["g"]
+    arten = {t["art"] for t in teile}
+    texte, weg = [], []
+    for t in teile:
+        if t["art"] == "d" and any(x["art"] == "o" and x["h"] == t["h"] for x in teile):
+            continue                                             # „Osteochondrose und Diskopathie L5/S1“: ein Satz
+        hs = _ws_hoehen(t["h"])
+        for x in andere or ():
+            x = " ".join((x or "").split())
+            if t["art"] in _WS_BESCHR and x and x.rstrip(". ") != s and re.search(_WS_BESCHR[t["art"]], x, re.I) and not re.search(
+                    r"(?<!\w)(?:kein\w*|ohne|nicht)(?!\w)", x, re.I) and (not hs or not _ws_hoehen(x) or hs & _ws_hoehen(x)):
+                return None                                      # selbst beschrieben: geht vor, nie doppelt
+        mehr = len(re.findall(r"/|bis|–", t["h"])) > 1 or bool(re.search(r"(?<!\w)(?:bis|der|den|des|allen|mehreren|betont)(?!\w)", t["h"], re.I)) \
+            or bool(re.search(r"(?:chondros|pathi)en(?!\w)|multisegmental", t["wort"], re.I)) or bool(re.search(_WS_WK + r"\s*-\s*" + _WS_WK, t["h"], re.I))
+        lage = " ".join(x for x in (re.sub(r"^(?=(?:der|des)\s)", "", t["h"]), t["se"]) if x)
+        if re.match(r",?\s*(?:betont|vor\s+allem|punctum|mit\s+betonung|am\s+st)", lage, re.I):
+            lage = "\0, " + lage.lstrip(", ")
+        g, stufe = t["g"], _ws_stufe(t["g"])
+        if "multisegmental" in t["a"] and not t["h"]:
+            lage = ("in mehreren Segmenten " + lage).strip()
+        se = re.search(r"(rechts|links|beid)seitig", t["a"])
+        if se and not t["se"]:
+            lage = (lage + " " + {"beid": "beidseits"}.get(se.group(1), se.group(1))).strip()
+        if t["art"] == "u":                                      # nicht entschieden: wie diktiert
+            x = ("" if re.match(_WS_G1, t["wort"], re.I) or not g else g + " ") + t["wort"] + " " + lage
+        elif t["art"] == "s":
+            kanten = "an den " + ("ventralen " if "ventral" in t["a"] else "dorsalen " if "dorsal" in t["a"] else "") + "Wirbelkörperkanten"
+            x = (c["spondylose"]["zwischen"].replace("<Grad>", g) if stufe is None else c["spondylose"][stufe]).replace(
+                "an den Wirbelkörperkanten", kanten).replace("<Höhe>", lage)
+        else:
+            x = c[{"o": "osteochondrose", "d": "diskopathie", "f": "facettengelenksarthrose"}[t["art"]]].replace("<Grad>", g).replace("<Höhe>", lage)
+            if mehr:
+                x = x.replace("des Intervertebralraums", "der Intervertebralräume")
+        x = re.sub(r"(betont[^.]*?)\s+mit\s", r"\1, mit ", x)
+        x = re.sub(r"\s+([.,])", r"\1", re.sub(r"\s+", " ", x.replace("\0", ""))).strip().rstrip(".")
+        texte.append(x[:1].upper() + x[1:] + ".")
+        weg += c["weg"].get(t["art"], [])
+    if rest:
+        x = texte[-1].rstrip(".")
+        texte[-1] = x + (" " if not rest.startswith(",") else "") + (re.sub(r"^mit\s", "sowie ", rest, flags=re.I) if re.search(r"(?<!\w)mit\s", x) else rest) + "."
+    ww = ng.wirbelsaeule_wortlaut(s + ".", titel)
+    return {"id": "ws-" + "".join(sorted(arten)), "befund": " ".join(dict.fromkeys(texte)), "ergebnis": ww[1] if ww else s[:1].upper() + s[1:] + ".",
+            "weg": list(dict.fromkeys(weg)), "zusatz": rest}
+
+
 # ── kaiscribe-wortlaut-alle-befunde-n1 (Georg 26.12.2026): dahinter Georgs bestätigte Texte aus „Alle Befunde“ – im Einzelbefund
 # und im ganzen Diktat. Ohne Quelle (Ordi, kp) liefert befund_texte nichts → Zeichen für Zeichen wie vorher.
 _klass_buch = klassifikation
@@ -819,4 +955,4 @@ def klassifikation(satz, titel, andere=()):
     k = _bt.treffer(satz, titel, andere)
     if k and k.get("eigen") and not re.search(r"kellgren|(?<!\w)(?:typ|stadium|grad)\s*[\dIV]", satz or ""):
         return k                       # selbst umformuliert geht vor dem Buch; ein gesagter Klassifikationsgrad bleibt beim Buch
-    return _klass_buch(satz, titel, andere) or k
+    return _klass_buch(satz, titel, andere) or ws_beschreibung(satz, titel, andere) or k

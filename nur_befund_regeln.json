@@ -2540,6 +2540,51 @@
       "satz": "^Regelrechte Weichteile"
      }
     ]
+   },
+   {
+    "id": "knie-seitlich",
+    "grund": "kniegelenk_in_2_ebenen",
+    "titel_grund": "^Kniegelenke?(?: rechts| links| beidseits)? in 2 Ebenen",
+    "region": "Knie",
+    "region_wort": "knie|kniegelenke?s?",
+    "leistung": "(?!.*(?:ebenen|a\\.?\\s?p\\b|axial|defil|tunnel|rosenberg|frik|stehend))(?:röntgen\\s+)?(?:(?:knie\\w*\\s+(?:(?:re|li|rechts|links|beidseits|bds)\\.?\\s+)?(?:streng\\s+)?(?:seitl(?:ich)?|lateral))|(?:(?:streng\\s+)?(?:seitliche[rs]?|laterale[rs]?)\\s+(?:aufnahme\\s+(?:des\\s+)?)?knie))",
+    "wort": "(?:(?:streng\\s+)?(?:seitliche|laterale)[rn]?\\s+(?:knie-?)?aufnahmen?)",
+    "titel_wort": "seitlich",
+    "kombi": {
+     "titel": "-"
+    },
+    "allein": {
+     "titel": "Seitliche Aufnahme des Kniegelenkes",
+     "befund": "Patella in regelrechter Position. Normale Form und Stellung der dargestellten Skelettabschnitte in der seitlichen Projektion. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Kein Hinweis auf einen Gelenkserguss im Recessus suprapatellaris. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.",
+     "ergebnis": "Unauffälliger Befund."
+    },
+    "weg": [
+     {
+      "wenn": "fraktur|ausriss|infraktion|fissur",
+      "satz": "^Glatte und scharfe Kontur der Kortikalis"
+     },
+     {
+      "wenn": "erguss",
+      "satz": "^Kein Hinweis auf einen Gelenkserguss"
+     },
+     {
+      "wenn": "verkalk|chondrokalz|gelenkk(?:ö|oe)rper",
+      "satz": "^Keine intra- oder periartikulären"
+     },
+     {
+      "wenn": "osteopor|osteopen|mineralgehalt",
+      "satz": "^Mineralgehalt und Knochenstruktur"
+     },
+     {
+      "wenn": "patella\\s*(?:hoch|tief|lateral)|patella (?:alta|baja)|patellahoch|patellatief",
+      "satz": "^Patella in regelrechter Position"
+     },
+     {
+      "wenn": "weichteilschwell|bakerzyste|baker-zyste",
+      "satz": "^Unauffällige Weichteile"
+     }
+    ],
+    "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ – kaiscribe-gelerntes-einbauen-n3"
    }
   ]
  }
