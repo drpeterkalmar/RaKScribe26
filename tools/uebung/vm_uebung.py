@@ -117,7 +117,9 @@ def ks_dateien(wurzel):
 
 # kaiscribe-wortlaut-training-n1: Reiter „Wortlautliste“ = eigenständiges Modul – kommt nur mit, wenn seine Dateien da sind
 # (spurlos entfernbar: Dateien löschen, nächstes einspielen spiegelt prog ohne sie)
-WORTLAUT_PROG = ('wortlaut_modul.py', 'wortlaut_hoeren.py', 'wortlaut_liste.json')
+WORTLAUT_PROG = ('wortlaut_modul.py', 'wortlaut_hoeren.py', 'wortlaut_liste.json', 'wortlaut_texte.py', 'wortlaut_texte.json', 'wortlaut_worte.txt')
+# Aussprache-Lernen: dieselbe Einordnung wie der Nachtlauf (tools/fehlhoer)
+WORTLAUT_FEHL = ('kern.py', 'person_lernen.py')
 
 
 def wortlaut_web_bauen(ziel):
@@ -174,6 +176,8 @@ def paket(t):
         if wl_web:                                      # Reiter „Wortlautliste“ (eigenständiges Modul)
             for n in WORTLAUT_PROG:
                 zf.write(os.path.join(HIER, n), 'prog/' + n)
+            for n in WORTLAUT_FEHL:
+                zf.write(os.path.join(os.path.dirname(HIER), 'fehlhoer', n), 'prog/' + n)
             for d, _s, fs in os.walk(wl_web):
                 for f in fs:
                     p = os.path.join(d, f)

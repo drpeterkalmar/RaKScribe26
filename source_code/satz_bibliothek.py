@@ -816,4 +816,7 @@ _klass_buch = klassifikation
 
 
 def klassifikation(satz, titel, andere=()):
-    return _klass_buch(satz, titel, andere) or _bt.treffer(satz, titel, andere)
+    k = _bt.treffer(satz, titel, andere)
+    if k and k.get("eigen") and not re.search(r"kellgren|(?<!\w)(?:typ|stadium|grad)\s*[\dIV]", satz or ""):
+        return k                       # selbst umformuliert geht vor dem Buch; ein gesagter Klassifikationsgrad bleibt beim Buch
+    return _klass_buch(satz, titel, andere) or k

@@ -25,12 +25,13 @@ QUELLE: contextvars.ContextVar = contextvars.ContextVar("befund_texte", default=
 _W = r"A-Za-zÄÖÜäöüß"
 _REGION = {
     "lws": r"LWS|lendenwirbel", "hws": r"HWS|halswirbel", "bws": r"BWS|brustwirbel",
-    "wirbelsäule gesamt": r"wirbelsäule", "hüfte/becken": r"hüft|becken|sacroiliac|iliosakral|ISG", "knie": r"knie|patella",
+    "wirbelsäule gesamt": r"wirbelsäule", "hüfte/becken": r"hüft|becken|sacroiliac|iliosa[kc]ral|ISG|SI-Gelenk", "knie": r"knie|patella",
     "fuß": r"fuß|fuss|füße|zehe|calcaneus|sprunggelenk|OSG", "hand": r"hand|finger|daumen|hände",
     "schulter": r"schulter|clavic|klavik", "ellbogen/unterarm": r"ell(?:en)?bogen|unterarm", "thorax": r"thorax|lunge|rippe",
     "abdomen": r"abdom|oberbauch|unterbauch|niere", "schädel/gesicht": r"schädel|gesicht|nase|nebenhöhl|panorama|zahn|kiefer|NNH",
-    "gefäß-duplex": r"duplex|carotis|gefäß|venen|arterien", "weichteil-sono": r"weichteil", "schilddrüse/hals": r"schilddrüse|hals",
-    "nerven-sono": r"nerv|karpal", "ganzbein": r"ganzbein|beinachse|beinganz",
+    "gefäß-duplex": r"duplex|carotis|gefäß|venen|arterien", "weichteil-sono": r"weichteil|bewegungsapparat", "schilddrüse/hals": r"schilddrüse|hals",
+    "nerven-sono": r"nerv|karpal", "ganzbein": r"ganzbein|beinachse|beinganz|ganzaufn",
+    "phlebo": r"phlebogr", "schluckakt": r"schluck|ösoph|oesoph",
 }
 _NICHT = re.compile(
     r"(?<![\wäöüß])(?:kein\w*|ohne|verdacht\w*|v\.?\s?a|fraglich\w*|möglich\w*|dd|differen[tz]\w*|ausschlu\w+|konsolidiert\w*|verheilt\w*|"
@@ -342,7 +343,7 @@ def _region_passt(z, titel):
     if z["_titel"] is None or not z["_titel"].search(titel or ""):
         return False
     r = z["region"]
-    ganz = re.search(r"ganzbein|beinachse|beinganz", titel or "", re.I)
+    ganz = re.search(r"ganzbein|beinachse|beinganz|ganzaufn", titel or "", re.I)
     if (r == "ganzbein") != bool(ganz):
         return False
     if r == "wirbelsäule gesamt" and re.search(r"LWS|HWS|BWS|lenden|hals|brust", titel or "", re.I):
@@ -353,7 +354,9 @@ def _region_passt(z, titel):
 
 
 def _finden(satz, titel):
-    """→ (Zeile, zerlegtes Diktat, "vor"|"rueck") oder None; bei zwei verschiedenen Ergebnissen None."""
+    """→ (Zeile, zerlegtes Diktat, "vor"|"rueck") oder None. Beschreibung → Diagnose nur, wenn keine andere Zeile (auch
+    unbestätigt) dieselbe Beschreibung mit anderer Diagnose hat. Diagnose → Beschreibung: die bestätigte Zeile, bei mehreren die
+    dem Satz ähnlichste, sonst die häufigste (Reihenfolge der Quelle)."""
     funde = []
     d0 = zerlegen(satz)
     for z in _index():
@@ -376,8 +379,7 @@ def _finden(satz, titel):
     funde = [f for f in vor if (f[1]["kern"] - f[0]["_rw"]) in f[0]["_genau"]] or vor or funde      # Ergebnistext vor bloßem Namen
     if not funde:
         return None
-    erg = {(f[0]["_ke"], _norm(f[0]["_b"])) if vor else f[0]["_ke"] for f in funde}
-    if len(erg) > 1:
+    if not vor and len({f[0]["_ke"] for f in funde}) > 1:
         return None
     aktiv = [f for f in funde if f[0].get("aktiv")]
     return max(aktiv, key=lambda f: difflib.SequenceMatcher(None, _norm(satz), _norm(f[0]["_e"])).ratio()) if aktiv else None
@@ -402,7 +404,7 @@ def _einer(s, titel, andere):
     n = re.findall(rf"[{_W}-]+", d["rest"])
     m = re.search(rf"(?<![\w{_W}-]){_G}(e[rs]?)\s", s, re.I)
     d = dict(d, satz=d["rest"] if n else "", endung=m.group(1) if m else None)
-    if d["werte"] and "<Wert>" not in z["_b"]:
+    if d["werte"] and "<Wert>" not in z["_b"] + (z["_e"] if weg == "vor" else ""):
         return None
     if weg == "vor" and _gleich_beschrieben(z, andere, titel):
         return None
@@ -418,17 +420,18 @@ def _einer(s, titel, andere):
         e = e[:1].upper() + e[1:]
     if weg == "rueck":
         b = s[:1].upper() + s[1:] + "."
-    if b is None or e is None or _neues(e, s) or (weg == "vor" and _neues(b, s)):
+    if b is None or e is None or _neues(e, s) or (weg == "vor" and _neues(b, s, False)):   # Verneinung in der bestätigten Beschreibung ist gelesen und gewollt
         return None
     return {"id": "text:" + z["key"], "befund": b, "ergebnis": e, "zusatz": "", "titel": titel,
+            **({"eigen": True} if z.get("eigen") else {}),
             "weg": [r"^\s*(?:[\wÄÖÜäöüß/ -]{2,30}:\s*)?" + r"\s+".join(re.escape(w) for w in re.sub(r"^[^:]{2,30}:\s*", "", x).rstrip(". ").split()) + r"\s*\.?\s*$"
                     for x in z.get("weg") or []]}
 
 
-def _neues(text, satz):
+def _neues(text, satz, nein=True):
     """Was der Arzt nicht gesagt hat: Verneinung („nicht signifikanter …“ aus einem Beispiel mit anderem Maß), Grad, Zahl."""
     rx = r"(?<![\wäöüß])(?:nicht|kein\w*|ohne)(?![\wäöüß])"
-    if re.search(rx, text or "", re.I) and not re.search(rx, satz or "", re.I):
+    if nein and re.search(rx, text or "", re.I) and not re.search(rx, satz or "", re.I):
         return True
     if set(re.findall(r"\d+", text or "")) - set(re.findall(r"\d+", satz or "")):
         return True
@@ -489,3 +492,52 @@ def treffer(satz, titel, andere=()):
         return None
     return {"id": "+".join(x["id"] for x in ks), "befund": " ".join(x["befund"] for x in ks), "ergebnis": s[:1].upper() + s[1:] + ".",
             "weg": [w for x in ks for w in x["weg"]], "zusatz": ""}
+
+
+# ───────────────────────────── Befehl „Beschreibung übernehmen“ ─────────────────────────────
+# „(Die) Beschreibung (der/des …) übernehmen“, „Übernimm (hier) die Beschreibung …“ – Befehl, nie Befundtext
+BEFEHL = re.compile(r"(?<![\wäöüß])(?:(?:bitte\s+)?(?:die\s+)?beschreibung(?P<a>\s+(?:de[rs]|für|von|zur|zum)\s+[^.!?]{3,60}?|\s+hier)?\s+"
+                    r"(?:hier\s+)?(?:übernehmen|einsetzen|übernimm)|(?:bitte\s+)?(?:übernimm|übernehme|setze?)\s+(?:bitte\s+|hier\s+)*(?:die\s+)?"
+                    r"beschreibung(?P<b>\s+(?:de[rs]|für|von|zur|zum)\s+[^.!?]{3,60}?)?(?:\s+(?:hier\s+)?ein)?)\s*(?:[.!?]|$)", re.I)
+
+
+def befehl(text):
+    """→ (Text ohne den Befehl, genannte Diagnose oder "") bzw. None, wenn kein Befehl drin steht."""
+    m = BEFEHL.search(text or "")
+    if not m:
+        return None
+    was = re.sub(r"^\s*(?:de[rs]|für|von|zur|zum)\s+|\s*hier\s*$", "", (m.group("a") or m.group("b") or "")).strip()
+    return " ".join((text[:m.start()] + " " + text[m.end():]).split()), was
+
+
+def befehl_ausfuehren(ereignisse, titel):
+    """Übungsdiktat: der Befehl steht nie im Befund. Die genannte (sonst die davor diktierte) Diagnose bekommt ihre hinterlegte
+    Beschreibung, auch wenn sie noch nicht mit „Passt“ bestätigt ist. → Ereignisse (dieselben, wenn kein Befehl vorkommt)."""
+    q = QUELLE.get()
+    if not q or not any(befehl((e or {}).get("text")) for e in ereignisse or []):
+        return ereignisse
+    aus, frei, davor = [], set(), ""
+    alle = [dict(z, aktiv=True) for z in q.get("texte") or []]
+    for e in ereignisse:
+        e = dict(e or {})
+        while befehl(e.get("text")):
+            m = BEFEHL.search(e["text"])
+            rest, was = befehl(e["text"])
+            vorher = (davor + " " + e["text"][:m.start()]).strip()
+            letzter = [x for x in re.split(r"(?<=[.!?])\s+", vorher) if x.strip(" .")][-1:]
+            QUELLE.set(dict(q, texte=alle))
+            try:
+                k = treffer(was or (letzter[0] if letzter else ""), titel)
+            finally:
+                QUELLE.set(q)
+            if k:
+                frei |= {x[5:] for x in k["id"].split("+")}
+                if was and not zerlegen(was)["kern"] <= zerlegen(vorher)["kern"]:      # Diagnose nur im Befehl genannt
+                    rest = (e["text"][:m.start()].strip() + " " + was[:1].upper() + was[1:] + ". " + e["text"][m.end():].strip()).strip()
+            e["text"] = rest
+        davor = (davor + " " + str(e.get("text") or "")).strip()
+        if e.get("text") or "text" not in e:
+            aus.append(e)
+    if frei:
+        QUELLE.set(dict(q, texte=[dict(z, aktiv=z.get("aktiv") or z["key"] in frei) for z in q["texte"]]))
+    return aus

@@ -321,6 +321,8 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
         if "befund_texte" in self.namen:   # wortlaut-alle-befunde-n1: bestätigte Texte + sofort gelernte Hörfehler (nur Übung)
             import befund_texte as bt  # noqa: PLC0415
             bt.QUELLE.set(texte or None)
+            if texte:
+                ereignisse = bt.befehl_ausfuehren(ereignisse, " ".join(str((x or {}).get("text") or "") for x in leistungen or []))
         ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None
         if basis.strip():
             intern, ibl_saetze = nb.intern_aus_text(basis), []

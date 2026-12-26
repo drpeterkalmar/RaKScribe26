@@ -42,6 +42,7 @@ import re
 import threading
 
 import wortlaut_hoeren as WH
+import wortlaut_texte as WT
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 LISTE = os.path.join(HIER, "wortlaut_liste.json")
@@ -53,6 +54,7 @@ MAX_VERLAUF = 5
 _STAND_FELDER = ("diktat", "roh", "kette", "hinweise", "abschnitte", "fassung", "wahl", "saetze", "verstanden", "bestaetigt")
 _KEY_RE = re.compile(r"^[^\x00-\x1f]{1,300}$")
 _SPERRE = threading.Lock()
+_SPERRE_TEXT = threading.Lock()
 _CACHE: dict = {}
 
 REITER_JS = r"""/* Reiter „Wortlautliste“ (kaiscribe-wortlaut-training-n1) – vom Übungsdienst eingehängt, nur wenn das Modul an ist. */
@@ -120,6 +122,7 @@ def liste():
             _CACHE["liste"] = json.load(f)
         _CACHE["liste_mt"] = mt
         _CACHE["zeilen"] = {z["key"]: z for b in _CACHE["liste"].get("blaetter") or [] for z in b.get("zeilen") or []}
+        WT.zeilen_setzen(_CACHE["zeilen"])
     return _CACHE["liste"]
 
 
@@ -621,6 +624,77 @@ def befund(dienst, k, key, diktat, antworten):
 
 
 # ───────────────────────────── HTTP ─────────────────────────────
+# ───────────────────────────── „Alle Befunde“ + Aussprache (rg, wortlaut_texte.py) ─────────────────────────────
+def befund_quelle(basis, k):
+    """Bestätigte Texte und sofort gelernte Hörfehler des angemeldeten Arztes für das Übungsdiktat (None = wie bisher)."""
+    if not aktiv(basis) or not liste():
+        return None
+    return WT.befund_quelle(_stand_pfad(basis, k), k, lambda: stand_lesen(basis, k))
+
+
+def _text_regel(dienst, k, key):
+    """Gewählte/umformulierte Normalsätze einer Zeile → Regel wie in georg_wortlaute.json (Diagnose-Kern + Untersuchung)."""
+    z = zeile(key)
+
+    def bauen(e):
+        g = geruest_text(dienst, k, z)
+        titel = next((x[3:].strip() for x in g.split("\n") if x.startswith("## ")), "")
+        kern = _wr(dienst, lambda WR: (WR.titel_schluessel(titel), WR.kern_aus(z.get("sag") or "", z.get("befund") or "", z.get("struktur") or "")))
+        if not titel or not kern or not kern[1]:
+            return None
+        w = e.get("wahl") or {}
+        return {"untersuchung": kern[0], "kern": kern[1], "bleibt": list(w.get("bleibt") or []), "weg": list(w.get("weg") or []),
+                "saetze": [{"teil": "N", "alt": a, "neu": n} for a, n in (e.get("nsatz") or {}).items()]}
+    return bauen
+
+
+def _text(dienst, k, key, body):
+    regel = _text_regel(dienst, k, key)
+    if body.get("was") in ("normal", "normalsatz", "passt"):
+        geruest_text(dienst, k, zeile(key))                         # rechnet außerhalb der Sperre vor
+    with _SPERRE_TEXT:
+        d = stand_lesen(dienst.basis, k)
+        m = WT.aendern(d, key, dict(body, zeit=_jetzt()), regel)
+        if m is None:
+            return None
+        if key in (d.get("texte") or {}) or body.get("was") == "zurueck":
+            with _SPERRE:
+                neu = stand_lesen(dienst.basis, k)
+                neu["texte"] = d["texte"]
+                _stand_schreiben(dienst.basis, k, neu)
+                d = neu
+    return {"text": WT.text(d, key), "meldung": m}
+
+
+def _aussprache(dienst, k, key, body):
+    if body.get("entlernen"):
+        with _SPERRE:
+            d = stand_lesen(dienst.basis, k)
+            a = WT.entlernen(d, key, body["entlernen"])
+            if a:
+                _stand_schreiben(dienst.basis, k, d)
+    else:
+        t = str(body.get("diktat") or "").strip()[:600]
+        if not t:
+            return None
+        ks = _ks(dienst)
+        feste = ((WH.lexikon(ks) and _json(os.path.join(ks, "misheard_words.json"))) or {}) if ks else {}
+        regeln = [r for r in list(feste.get("rules") or []) + list(((feste.get("person") or {}).get(k) or {}).get("rules") or []) if r.get("mode") == "auto"]
+        with _SPERRE:
+            d = stand_lesen(dienst.basis, k)
+            a = WT.lernen(d, key, t, _jetzt(), regeln, WH.lexikon(ks) if ks else frozenset(), lambda x: WH._person(x, k, ks))  # noqa: SLF001
+            _stand_schreiben(dienst.basis, k, d)
+    return {"aussprache": a, "geuebt": WT.geuebt(d)} if a else None
+
+
+def _json(p):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
 def get(h, pfad, q):
     d = h.dienst
     if not aktiv(d.basis):
@@ -636,8 +710,9 @@ def get(h, pfad, q):
             if li is None:
                 return h._json(404, {"fehler": "keine Liste"})
             d.zaehler.zaehlen(k, "wortlaut_liste")
-            return h._json(200, {"liste": li, "stand": stand_kurz(d, k, stand_lesen(d.basis, k)), "kuerzel": k,
-                                 "stt_rest_s": d.zaehler.stt_rest_s(k)})
+            st = stand_lesen(d.basis, k)
+            return h._json(200, {"liste": li, "stand": stand_kurz(d, k, st), "kuerzel": k, "stt_rest_s": d.zaehler.stt_rest_s(k),
+                                 **({"alle": WT.fuer_browser(st)} if WT.an(k) else {})})
         return h._json(404, {"fehler": "pfad"})
     return _statisch(h, pfad)
 
@@ -706,6 +781,12 @@ def post(h, pfad, body):
             return h._json(409, {"fehler": "satz"})
         d.zaehler.zaehlen(k, "wortlaut_aendern")
         return h._json(200, {"ok": not r[1], "meldung": r[1], "trotzdem": bool(r[1]) and not body.get("trotzdem"), "zeile": ansicht(d, k, key, r[0])})
+    if pfad in ("/api/wortlaut/text", "/api/wortlaut/aussprache"):
+        r = (_text if pfad.endswith("text") else _aussprache)(d, k, key, body) if WT.an(k) else None
+        if r is None:
+            return h._json(409, {"fehler": "satz"})
+        d.zaehler.zaehlen(k, "wortlaut_text" if pfad.endswith("text") else "wortlaut_aussprache")
+        return h._json(200, r)
     if pfad == "/api/wortlaut/verstehen":
         if not str(body.get("diktat") or "").strip():
             return h._json(400, {"fehler": "eingabe"})

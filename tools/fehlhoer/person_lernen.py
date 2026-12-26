@@ -67,6 +67,9 @@ def sammeln(kuerzel, ordi, basis, anwenden, bekannt, maske=None):
     w = _json(os.path.join(basis, "wortlaut", kuerzel + ".json")) or {}
     zeilen = w.get("zeilen") or []
     alle = wortlaut_paare(list(zeilen.values()) if isinstance(zeilen, dict) else zeilen) + uebung_paare(basis, kuerzel)
+    # beim Aussprache-Üben sofort Gelerntes (tools/uebung/wortlaut_texte.lernen): der Nachtlauf prüft es und nimmt es in die feste Liste
+    alle += [{"nr": f"a{i}", "stt": h, "final": r["mean"], "quelle": "wortlaut"} for i, r in enumerate(w.get("hoerfehler") or [])
+             if r.get("mode") == "auto" for h in r["hear"]]
     alle += [dict(p, quelle="ordi") for p in ordi]
     alle = [dict(p, kuerzel=kuerzel, stt=anwenden(p["stt"])) for p in alle]
     quelle = {p["nr"]: p["quelle"] for p in alle}
