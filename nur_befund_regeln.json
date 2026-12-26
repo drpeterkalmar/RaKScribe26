@@ -2132,17 +2132,17 @@
   "diktat": [
    {
     "id": "stauung-grad-roemisch",
-    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:1|eins|I)(?![\\wäöüß°,])",
+    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:1|eins|I)(?![\\wäöüß°,]|\\s*(?:bis|-|–|/)\\s*[\\dIVe])",
     "ersatz": "\\1 Grad I"
    },
    {
     "id": "stauung-grad-roemisch",
-    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:2|zwei|II)(?![\\wäöüß°,])",
+    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:2|zwei|II)(?![\\wäöüß°,]|\\s*(?:bis|-|–|/)\\s*[\\dIVe])",
     "ersatz": "\\1 Grad II"
    },
    {
     "id": "stauung-grad-roemisch",
-    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:3|drei|III)(?![\\wäöüß°,])",
+    "muster": "(?<![\\wäöüß])(stauung)(?:s-?\\s*grad(?:es)?|\\s+grad(?:es)?|\\s+\\d\\.\\s*grades)\\s*(?:3|drei|III)(?![\\wäöüß°,]|\\s*(?:bis|-|–|/)\\s*[\\dIVe])",
     "ersatz": "\\1 Grad III"
    },
    {
@@ -2402,8 +2402,8 @@
    }
   ],
   "segmente": {
-   "_doc": "Gleiche Diagnose mit gleichem Grad in angrenzenden Segmenten → EIN Ergebnis-Punkt „… L4 bis S1.“",
-   "diagnosen": "osteochondrose|diskopathie|chondrose|spondylose|spondylarthrose|facettengelenks?-?arthrose|un[ck]o\\w*arthrose|retrospondylophyt|höhenminderung"
+   "_doc": "Gleiche Diagnose mit gleichem Grad in angrenzenden Segmenten → EIN Ergebnis-Punkt „… L4 bis S1.“ Facettengelenks-/Spondylarthrosen bleiben „L4/L5 und L5/S1“ (Georg 19.12.2026, RH8)",
+   "diagnosen": "osteochondrose|diskopathie|chondrose|spondylose|un[ck]o\\w*arthrose|retrospondylophyt|höhenminderung"
   }
  },
  "aufnahmen_vorlagen": {

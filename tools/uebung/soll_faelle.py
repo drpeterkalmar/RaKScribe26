@@ -232,6 +232,11 @@ def kompakt_ist(f, fall, leist, ibl, vb, kz):
     import paritaet as P  # noqa: PLC0415
     with f._eingesetzt(), tempfile.TemporaryDirectory() as td:
         import kompakt as kp  # noqa: PLC0415
+        try:   # Kompakt = nur Ordi: Übungs-Merker eines vorherigen Falls im selben Lauf nicht mitnehmen
+            import ganzes_diktat as gd  # noqa: PLC0415
+            gd.UEBUNG.set(False)
+        except (ImportError, AttributeError):
+            pass
         ctx, a = P.ordi_kontext(f, leist, ibl, vb, kz, lambda _p: "", td, befundstand=fall.get("befundstand"))
         bs = f.ibl.aus_liste([dict(x) for x in a.ibl]) if (a.ibl and f.ibl is not None) else []
         senf = fall.get("senf")
