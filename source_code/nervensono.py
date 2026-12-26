@@ -1167,7 +1167,7 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     eingesetzt = oberarm + eingesetzt + muskel
     rest = [s for s in a.saetze if s not in eingesetzt]
     intern = f"## {t}\n\n## Befund\n{body}\n\n## Ergebnis\n{_SENTINEL}"
-    erg_punkte = [s for s in eingesetzt if patho(s) and s not in muskel] + muskel_erg
+    erg_punkte = [s for s in eingesetzt if patho(s) and not ng.verneint_nur_ort(s) and s not in muskel] + muskel_erg
     if rest:
         lv = ng.live_stand(intern, " ".join(s if s.rstrip().endswith((".", "!", "?")) else s + "." for s in rest),
                            templates, None, (), alle_punkte=True)
@@ -1179,7 +1179,7 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     nach = []
     for x in rest:
         kern = re.sub(r"\W+", " ", x.lower()).split()[:4]
-        if patho(x) and not _EINGRIFF.search(x) and not all(w in erg_jetzt for w in kern):
+        if patho(x) and not ng.verneint_nur_ort(x) and not _EINGRIFF.search(x) and not all(w in erg_jetzt for w in kern):
             nach.append(_erg_ohne_csa(x))
     if erg_punkte or nach:
         erg_punkte = [_erg_ohne_csa(x) for x in erg_punkte]

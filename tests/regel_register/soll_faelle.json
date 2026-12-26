@@ -31826,6 +31826,2736 @@
    "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund.",
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Osteochondrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Osteochondrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Mäßige Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Osteochondrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Osteochondrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Hochgradige Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Osteochondrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-4",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nOsteochondrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-5",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Diskopathie C5/C6."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums C5/C6. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Diskopathie C5/C6.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-6",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Diskopathie C5/C6."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Mäßige Verschmälerung des Intervertebralraums C5/C6. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Diskopathie C5/C6.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-7",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Diskopathie C5/C6."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Hochgradige Verschmälerung des Intervertebralraums C5/C6. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Diskopathie C5/C6.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-8",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Diskopathie C5/C6."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums C5/C6. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nDiskopathie C5/C6.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-9",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Spondylose L3/L4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten L3/L4. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Spondylose L3/L4.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-10",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Spondylose L3/L4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Deutliche Spondylophyten an den Wirbelkörperkanten L3/L4. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Spondylose L3/L4.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-11",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondylose L3/L4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Große, teils überbrückende Spondylophyten L3/L4. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Spondylose L3/L4.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-12",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Spondylose L3/L4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Spondylophyten an den Wirbelkörperkanten L3/L4. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nSpondylose L3/L4.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-13",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "brustwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Spondylose Th8/Th9."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten Th8/Th9. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nGeringe Spondylose Th8/Th9.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-14",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "brustwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Spondylose Th8/Th9."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Deutliche Spondylophyten an den Wirbelkörperkanten Th8/Th9. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nMäßige Spondylose Th8/Th9.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-15",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "brustwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondylose Th8/Th9."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Große, teils überbrückende Spondylophyten Th8/Th9. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nHochgradige Spondylose Th8/Th9.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-16",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "brustwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "brustwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Spondylose Th8/Th9."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Spondylophyten an den Wirbelkörperkanten Th8/Th9. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nSpondylose Th8/Th9.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-17",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Facettengelenksarthrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Facettengelenksarthrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-18",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Facettengelenksarthrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Mäßige Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Facettengelenksarthrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-19",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Facettengelenksarthrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Hochgradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Facettengelenksarthrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-20",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Facettengelenksarthrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nFacettengelenksarthrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-21",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Spondylarthrose C4/C5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke C4/C5 mit subchondraler Sklerosierung. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Spondylarthrose C4/C5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-22",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Spondylarthrose C4/C5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Mäßige Gelenkspaltverschmälerung der kleinen Wirbelgelenke C4/C5 mit subchondraler Sklerosierung. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Spondylarthrose C4/C5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-23",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondylarthrose C4/C5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Hochgradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke C4/C5 mit subchondraler Sklerosierung. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Spondylarthrose C4/C5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-24",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "halswirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Spondylarthrose C4/C5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Gelenkspaltverschmälerung der kleinen Wirbelgelenke C4/C5 mit subchondraler Sklerosierung. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nSpondylarthrose C4/C5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-25",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mittelgradige Spondylose L3/L4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Deutliche Spondylophyten an den Wirbelkörperkanten L3/L4. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMittelgradige Spondylose L3/L4.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-26",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe bis mäßige Spondylose L3/L4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Geringe bis mäßige Spondylophytenbildung an den Wirbelkörperkanten L3/L4. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe bis mäßige Spondylose L3/L4.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-27",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Facettengelenksarthrose L4/L5 mit Foramenstenose beidseits."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Mäßige Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung sowie Foramenstenose beidseits. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Facettengelenksarthrose L4/L5 mit Foramenstenose beidseits.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-28",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "wirbelsäule gesamt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Osteochondrose L5/S1."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nNormaler Achsenverlauf. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig.\nLWS:\nAnnähernd achsengerechte Stellung. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Mäßige Verschmälerung des Intervertebralraums L5/S1 mit Sklerosierung der Deck- und Grundplatten. Kein Nachweis von Facettengelenksarthrosen.\n\n## Ergebnis\nMäßige Osteochondrose L5/S1.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-29",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hws und lws",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hws_und_lws",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondylose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## HWS und LWS\n\n## Befund\nHWS:\nNormaler Achsenverlauf. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die Bandscheibenräume normal hoch. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nLWS:\nAnnähernd achsengerechte Stellung. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Große, teils überbrückende Spondylophyten L4/L5. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\nHochgradige Spondylose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Osteochondrose L4/L5. Höhengeminderter Intervertebralraum L4/L5 mit Sklerosierung der Grundplatten."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Höhengeminderter Intervertebralraum L4/L5 mit Sklerosierung der Grundplatten.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Osteochondrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-GEGEN-2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Osteochondrose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Keine Osteochondrose.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-GEGEN-3",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdacht auf Spondylose L2/L3."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Verdacht auf Spondylose L2/L3. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nVerdacht auf Spondylose L2/L3.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-GEGEN-4",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Spondylose L3/L4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßige Spondylose L3/L4. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßige Spondylose L3/L4.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WS-BESCHREIBUNG-GEGEN-5",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-ws-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Osteochondrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Hochgradige Osteochondrose L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Osteochondrose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-KIEFERGELENK-GERING-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-kiefergelenk-gering"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "röntgen kiefergelenke beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "röntgen_kiefergelenke_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Kiefergelenksarthrose rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Röntgen beider Kiefergelenke\n\n## Befund\nDie Fossae mandibulares regelrecht ausgebildet. Gelenksinkongruenz und Abflachung des Kieferköpfchens rechts. Keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Kiefergelenksarthrose rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-KIEFERGELENK-GERING-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-kiefergelenk-gering"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "röntgen kiefergelenke beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "röntgen_kiefergelenke_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Kiefergelenksarthrose rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Röntgen beider Kiefergelenke\n\n## Befund\nDie Fossae mandibulares regelrecht ausgebildet. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Kiefergelenksarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-KIEFERGELENK-GERING-GEGEN-2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-kiefergelenk-gering"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "röntgen kiefergelenke beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "röntgen_kiefergelenke_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Kiefergelenksarthrose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Röntgen beider Kiefergelenke\n\n## Befund\nDie Gelenkköpfchen der Mandibula beidseits normal konfiguriert, glatt und scharf begrenzt. Die Fossae mandibulares regelrecht ausgebildet. Gelenkspalt beidseits normal weit und seitengleich. Keine degenerativen Veränderungen, keine Verkalkungen oder Frakturlinien. Mineralgehalt und Knochenstruktur regelrecht. Keine Kiefergelenksarthrose. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung beider Kiefergelenke.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAISONNEUVE-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-maisonneuve"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Maisonneuve-Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormal weiter Gelenkspalt. Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMaisonneuve-Fraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAISONNEUVE-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-maisonneuve"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Maisonneuve-Fraktur mit Fraktur des medialen Malleolus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose. Fraktur des medialen Malleolus. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMaisonneuve-Fraktur mit Fraktur des medialen Malleolus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAISONNEUVE-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-maisonneuve"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Maisonneuve-Fraktur mit medialer Bandruptur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormal weiter Gelenkspalt. Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose. Mediale Bandruptur. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMaisonneuve-Fraktur mit medialer Bandruptur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAISONNEUVE-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-maisonneuve"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdacht auf Maisonneuve-Fraktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormal weiter Gelenkspalt. Verdacht auf Maisonneuve-Fraktur. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nVerdacht auf Maisonneuve-Fraktur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAGEN-GENITIV-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-magen-genitiv"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Malignes Magenulkus der kleinen Kurvatur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Unregelmäßiger, flacher Krater innerhalb des Magenlumens an der kleinen Kurvatur. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nMalignes Magenulkus der kleinen Kurvatur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAGEN-GENITIV-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-magen-genitiv"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Benignes Magenulkus des Antrums."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Kontrastmittelausstülpung über die Magenkontur mit glatten radiären Falten im Antrum. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nBenignes Magenulkus des Antrums.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAGEN-GENITIV-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-magen-genitiv"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Magenlymphom der großen Kurvatur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Verdickte Magenfalten mit mehreren nodulären Füllungsdefekten an der großen Kurvatur. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nMagenlymphom der großen Kurvatur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAGEN-GENITIV-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-magen-genitiv"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein malignes Magenulkus der kleinen Kurvatur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Regelrechte Einmündung in einen normal gelegenen mittelweiten Magen mit glatten Konturen sowie unauffälligem Schleimhautrelief. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar. Kein malignes Magenulkus der kleinen Kurvatur.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MAGEN-GENITIV-GEGEN-2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-magen-genitiv"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Malignes Magenulkus der kleinen Kurvatur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Regelrechte Einmündung in einen normal gelegenen mittelweiten Magen mit glatten Konturen sowie unauffälligem Schleimhautrelief. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar. Malignes Magenulkus der kleinen Kurvatur.\n\n## Ergebnis\nMalignes Magenulkus der kleinen Kurvatur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-VERNEINT-NIE-ERGEBNIS-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-verneint-nie-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Verdickung des N. ulnaris in der Loge de Guyon."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nKeine Verdickung des N. ulnaris in der Loge de Guyon. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-VERNEINT-NIE-ERGEBNIS-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-verneint-nie-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdickung des N. ulnaris im Sulcus. Keine Verdickung des N. ulnaris in der Loge de Guyon."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Verdickung des N. ulnaris im Sulcus. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nKeine Verdickung des N. ulnaris in der Loge de Guyon. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nVerdickung des N. ulnaris im Sulcus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-VERNEINT-NIE-ERGEBNIS-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-verneint-nie-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdickung des N. ulnaris in der Loge de Guyon."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nVerdickung des N. ulnaris in der Loge de Guyon. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nLoge-de-Guyon-Syndrom.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WIBERG-PATELLATILT-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-wiberg-patellatilt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen mit patella axial rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen_mit_patella_axial",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Patella Typ Wiberg III. Patellatilt lateral."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patellatilt lateral. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Patella Typ Wiberg III. Unauffällige Weichteile.\n\n## Ergebnis\n1. Patella Typ Wiberg III.\n2. Patellatilt lateral.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WIBERG-PATELLATILT-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-wiberg-patellatilt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen mit patella axial rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen_mit_patella_axial",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Patellatilt."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen mit Patella axial\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position, in der axialen Aufnahme zentriert im femoralen Gleitlager. Femoropatellarer Gelenkspalt normal weit. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Patellatilt. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-WIBERG-PATELLATILT-GEGEN-2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-wiberg-patellatilt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Knie rechts geringer Erguss."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Geringer Erguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nGeringer Erguss.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MORTISE-AUFNAHME-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-mortise-aufnahme"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sprunggelenk rechts mit Mortise View. Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des oberen Sprunggelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MORTISE-AUFNAHME-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-mortise-aufnahme"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sprunggelenk rechts mit Mortise View. Fraktur des Außenknöchels."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormal weiter Gelenkspalt. Fraktur des Außenknöchels. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nFraktur des Außenknöchels.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-MORTISE-AUFNAHME-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-mortise-aufnahme"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sprunggelenk rechts. Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des oberen Sprunggelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-TITEL-BELEGT-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-titel-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Coxarthrose beidseits."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Coxarthrose beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-TITEL-BELEGT-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-titel-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Tendinose der Supraspinatussehne."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Schultergelenkes rechts\n\n## Befund\nGeringe Tendinose der Supraspinatussehne. Die Sehne regelrecht im Sulcus intertubercularis verankert ohne Nachweis einer (Sub)Luxation in Außen- oder Innenrotation. Die Biceps-Pulleys erscheinen intakt. Das Rotatorenintervall unauffällig ohne Nachweis einer vermehrten Flüssigkeitsimbibition oder Fettgewebsobliteration. Die Subscapularissehne und die Infraspinatussehne intakt ohne Nachweis einer Tendinose oder einer Rissbildung. Soweit sonomorphologisch fassbar regelrechte Darstellung des subacromialen Raums. Die Supraspinatusehne gleitet regelrecht bei Armabduktion durch den subacromialen Raum. Kein Nachweis eines Gelenksergusses im posterioren Recessus. Der Spinglenoidale Notch unauffällig. Die Bursa subacromialis-subdeltoidea ohne Wandverdickung oder vermehrter Flüssigkeitsansammlung. Das Lig. acromioclaviculare nicht verdickt. Kein Nachweis eines Step-sign (Anschieben der Bursa subacromialis-subdeltoidea am Acromion) bei aktiver und passiver Armabduktion. Das AC-Gelenk regelrecht ohne Nachweis einer Gelenkshypertrophie oder einer vermehrten Vaskularisation. Der Gelenksspalt bei Kompression stabil.\n\n## Ergebnis\nGeringe Tendinose der Supraspinatussehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-TITEL-BELEGT-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-titel-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie dorsaler oberschenkel rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_dorsaler_oberschenkel",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie der dorsalen Oberschenkelmuskulatur rechts\n\n## Befund\nEs erfolgt eine Darstellung sämtlicher dorsaler Oberschenkelmuskeln und Sehnen vom Tuber ischiadicum bis distal zum Sehnenansatz unter Ruhebedingungen sowie unter aktiver und passiver Knieflexion. Regelrechte Echogenität ohne Nachweis einer Sehnenverdickung sämtlicher Sehnenursprünge am Tuber ischiadicum (gemeinsame Sehne des M. biceps femoris/M. semitendinosus; M. semimembranosus; ischiocondylärer Anteil M. adductor magnus). Kein Nachweis einer Hypervaskularisation. An der proximalen Membran des M. semimembranosus keine Auffälligkeiten. Die intramuskulären Sehnenanteile der proximalen Sehnen sind glatt begrenzt. Kein Nachweis einer Muskelfaserruptur. Regelrechter Ansatz des Caput longum der Bicepssehne am Caput breve. Die distalen intramuskulären Sehnen glatt begrenzt. Der Sehnenansatz des M. biceps femoris, M. semimembranosus (insbesondere die direkten Zügel) sowie des M. semitendinosus mit regelrechter Echogenität.\n\n## Ergebnis\nRegelrechte Darstellung der dorsalen Oberschenkelmuskulatur rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-TITEL-BELEGT-4",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-titel-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie unterschenkel rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_unterschenkel",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Unterschenkels rechts\n\n## Befund\nHaut und Subkutis: Sonographisch unauffällige Darstellung der Haut und der Subkutis des Unterschenkels. Kein Nachweis einer Schwellung, eines Hämatoms oder einer Flüssigkeitsansammlung.\nMuskulatur: Die dargestellte Muskulatur des Unterschenkels mit homogenem, echonormalem Parenchym und erhaltener Fibrillenstruktur. Keine fokalen Läsionen, keine Fibrose oder Kalkablagerungen.\nSehnen: Regelrechte Darstellung der einsehbaren Sehnen mit glatter, kontinuierlicher Fibrillenstruktur ohne Verdickung oder Rupturzeichen.\nGefäße: Keine raumfordernden Strukturen, kein Nachweis einer pathologischen Flüssigkeitsansammlung im untersuchten Bereich.\n\n## Ergebnis\nRegelrechte Darstellung des Unterschenkels rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-TITEL-BELEGT-5",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-titel-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Knie rechts unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-TITEL-BELEGT-6",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-titel-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sprunggelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des oberen Sprunggelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-TITEL-BELEGT-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-titel-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "schultergelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Schulter rechts unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Mineralgehalt und Knochenstruktur sind normal. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Schultergelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßige Coxarthrose rechts. Geringe ISG-Arthrose beidseits. Geringe Symphysenarthrose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose beidseits. Das Os sacrum ist unauffällig. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Unauffällige Weichteile.\n\n## Ergebnis\n1. Mäßige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose beidseits.\n3. Geringe Symphysenarthrose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "iliosakralgelenke a-p",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "iliosakralgelenke_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "ISG-Arthrose beidseits."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nIhre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. SI-Gelenksarthrose beidseits. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nSI-Gelenksarthrose beidseits.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Linkskonvexe Skoliose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nLinkskonvexe Skoliose. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nLinkskonvexe Skoliose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-4",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "wirbelsäule gesamt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Skoliose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nSkoliose. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die Bandscheibenräume normal hoch. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Spatien intervertebralia und Canalis spinalis normal weit.\nLWS:\nAnzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Die Abschlussplatten und Corticalis allseits regelrecht. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\nSkoliose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-5",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Plantarer Fersensporn."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPlantarer Fersensporn.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-6",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das AC-Gelenk ist altersentsprechend."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Schultergelenkes rechts\n\n## Befund\nRegelrechte Darstellung des Caput longum des M. biceps brachii ohne Nachweis einer Tendinose oder einer Tendovaginitis. Die Sehne regelrecht im Sulcus intertubercularis verankert ohne Nachweis einer (Sub)Luxation in Außen- oder Innenrotation. Die Biceps-Pulleys erscheinen intakt. Das Rotatorenintervall unauffällig ohne Nachweis einer vermehrten Flüssigkeitsimbibition oder Fettgewebsobliteration. Die Subscapularissehne, Supraspinatussehne und die Infraspinatussehne intakt ohne Nachweis einer Tendinose oder einer Rissbildung. Soweit sonomorphologisch fassbar regelrechte Darstellung des subacromialen Raums. Die Supraspinatusehne gleitet regelrecht bei Armabduktion durch den subacromialen Raum. Kein Nachweis eines Gelenksergusses im posterioren Recessus. Der Spinglenoidale Notch unauffällig. Die Bursa subacromialis-subdeltoidea ohne Wandverdickung oder vermehrter Flüssigkeitsansammlung. Das Lig. acromioclaviculare nicht verdickt. Kein Nachweis eines Step-sign (Anschieben der Bursa subacromialis-subdeltoidea am Acromion) bei aktiver und passiver Armabduktion. Das AC-Gelenk regelrecht ohne Nachweis einer Gelenkshypertrophie oder einer vermehrten Vaskularisation. Der Gelenksspalt bei Kompression stabil. Das AC-Gelenk ist altersentsprechend.\n\n## Ergebnis\nRegelrechte Darstellung der Schulter rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Fersensporn."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Kein Fersensporn. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-NORMALSAETZE-BELEGT-GEGEN-2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-normalsaetze-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "lendenwirbelsäule in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Skoliose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Keine Skoliose.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-ARTHRITIS-NORMAL-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-arthritis-normal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hand in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rheumatoide Arthritis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Zeichen einer rheumatoiden Arthritis. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\nZeichen einer rheumatoiden Arthritis.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-ARTHRITIS-NORMAL-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-arthritis-normal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hand in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Seronegative Arthritis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Seronegative Arthritis. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\nSeronegative Arthritis.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-ARTHRITIS-NORMAL-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-arthritis-normal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Septische Arthritis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Septische Arthritis. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nSeptische Arthritis.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-ARTHRITIS-NORMAL-4",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-arthritis-normal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hand in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rheumatoide Arthritis. Erosionen am Metacarpalköpfchen II. Gelenknahe Osteoporose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Erosionen am Metacarpalköpfchen II. Normale Breite der Kompakta. Zeichen einer rheumatoiden Arthritis. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Gelenknahe Osteoporose. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\n1. Zeichen einer rheumatoiden Arthritis.\n2. Erosionen am Metacarpalköpfchen II.\n3. Gelenknahe Osteoporose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-ARTHRITIS-NORMAL-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-arthritis-normal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hand in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Hinweis auf rheumatoide Arthritis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind anatomisch normal geformt und glatt begrenzt. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Kein Hinweis auf rheumatoide Arthritis. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung der Hand rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-ARTHRITIS-NORMAL-GEGEN-2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-arthritis-normal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "hand in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hand_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rheumatoide Arthritis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Hand rechts in 2 Ebenen\n\n## Befund\nDas dargestellte Handskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal. Der Mineralgehalt und die Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalisbegrenzung ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind anatomisch normal geformt und glatt begrenzt. Die Gelenkspalten sind allseits normal weit. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Rheumatoide Arthritis. Unauffällige Abbildung der Weichteile.\n\n## Ergebnis\nRheumatoide Arthritis.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pes transversoplanus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nAbgeflachtes Fußgewölbe. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Pes transversus/Spreizfuß. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Pes transversus/Spreizfuß.\n2. Pes planovalgus/Knick-Senkfuß.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "thorax in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Atelektase im rechten Unterlappen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Atelektase im rechten Unterlappen. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nAtelektase im rechten Unterlappen.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Komplette Ruptur der Supraspinatussehne."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Schultergelenkes rechts\n\n## Befund\nRegelrechte Darstellung des Caput longum des M. biceps brachii ohne Nachweis einer Tendinose oder einer Tendovaginitis. Die Sehne regelrecht im Sulcus intertubercularis verankert ohne Nachweis einer (Sub)Luxation in Außen- oder Innenrotation. Die Biceps-Pulleys erscheinen intakt. Das Rotatorenintervall unauffällig ohne Nachweis einer vermehrten Flüssigkeitsimbibition oder Fettgewebsobliteration. Die Subscapularissehne und die Infraspinatussehne intakt ohne Nachweis einer Tendinose oder einer Rissbildung. Komplette Ruptur der Supraspinatussehne. Soweit sonomorphologisch fassbar regelrechte Darstellung des subacromialen Raums. Die Supraspinatusehne gleitet regelrecht bei Armabduktion durch den subacromialen Raum. Kein Nachweis eines Gelenksergusses im posterioren Recessus. Der Spinglenoidale Notch unauffällig. Die Bursa subacromialis-subdeltoidea ohne Wandverdickung oder vermehrter Flüssigkeitsansammlung. Das Lig. acromioclaviculare nicht verdickt. Kein Nachweis eines Step-sign (Anschieben der Bursa subacromialis-subdeltoidea am Acromion) bei aktiver und passiver Armabduktion. Das AC-Gelenk regelrecht ohne Nachweis einer Gelenkshypertrophie oder einer vermehrten Vaskularisation. Der Gelenksspalt bei Kompression stabil.\n\n## Ergebnis\nKomplette Ruptur der Supraspinatussehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-4",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Tendinosis calcarea der Supraspinatussehne mit einem 8 mm großen Kalkdepot."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Schultergelenkes rechts\n\n## Befund\nRegelrechte Darstellung des Caput longum des M. biceps brachii ohne Nachweis einer Tendinose oder einer Tendovaginitis. Die Sehne regelrecht im Sulcus intertubercularis verankert ohne Nachweis einer (Sub)Luxation in Außen- oder Innenrotation. Die Biceps-Pulleys erscheinen intakt. Das Rotatorenintervall unauffällig ohne Nachweis einer vermehrten Flüssigkeitsimbibition oder Fettgewebsobliteration. Die Subscapularissehne und die Infraspinatussehne intakt ohne Nachweis einer Tendinose oder einer Rissbildung. Tendinosis calcarea der Supraspinatussehne mit einem 8 mm großen Kalkdepot. Soweit sonomorphologisch fassbar regelrechte Darstellung des subacromialen Raums. Die Supraspinatusehne gleitet regelrecht bei Armabduktion durch den subacromialen Raum. Kein Nachweis eines Gelenksergusses im posterioren Recessus. Der Spinglenoidale Notch unauffällig. Die Bursa subacromialis-subdeltoidea ohne Wandverdickung oder vermehrter Flüssigkeitsansammlung. Das Lig. acromioclaviculare nicht verdickt. Kein Nachweis eines Step-sign (Anschieben der Bursa subacromialis-subdeltoidea am Acromion) bei aktiver und passiver Armabduktion. Das AC-Gelenk regelrecht ohne Nachweis einer Gelenkshypertrophie oder einer vermehrten Vaskularisation. Der Gelenksspalt bei Kompression stabil.\n\n## Ergebnis\nTendinosis calcarea der Supraspinatussehne mit einem 8 mm großen Kalkdepot.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-5",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "aszendierende pressphlebographie rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "aszendierende_pressphlebographie",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Insuffiziente Cockett-Venen II und III. Insuffiziente Dodd-Vene."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Aszendierende Pressphlebographie des rechten Beins\n\n## Befund\nAnlegen einer Staubinde in der Knöchelregion. Punktion einer Fußrückenvene sowie Applikation von 50 ml Kontrastmittel. Danach Öffnen der Staubinde sowie neuerliche Applikation von 50 ml über das oberflächliche Venensystem.\nDie tiefen Unterschenkelvenen paarig angelegt, unauffällig kontrastiert. Die V. poplitea sowie die V. femoralis superficialis regelrecht verlaufend, zeigen unauffälligen Klappenapparat. Freier Abstrom über die Beckenvenen. Beim Pressen kein retrograder Blutstrom im Bereich der V. saphena magna bzw. parva nachweisbar. Insuffiziente Cockett-Venen II und III. Insuffiziente Dodd-Vene.\n\n## Ergebnis\nInsuffiziente Cockett-Venen II und III. Insuffiziente Dodd-Vene.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-6",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "ellbogengelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "ellbogengelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kortikalisunregelmäßigkeit am Epicondylus lateralis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Ellbogengelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung von distalem Humerus, Ulna und Radius. Mineralgehalt und Knochenstruktur sind regelrecht. Kortikalisunregelmäßigkeit am Epicondylus lateralis. Die artikulierenden Gelenkflächen sind regelrecht konfiguriert, glatt und scharf begrenzt und stehen allseits normal weit zueinander. Keine intra- oder periartikulären Verkalkungen. Unauffällige Darstellung des Weichteilmantels.\n\n## Ergebnis\nKortikalisunregelmäßigkeit am Epicondylus lateralis.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-7",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Calcaneusneigungswinkel 10°."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Calcaneusneigungswinkel 10°. Die Weichteile sind unauffällig.\n\n## Ergebnis\nCalcaneusneigungswinkel 10°.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-8",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "thorax in 2 ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdichtung im rechten Unterfeld, vereinbar mit einem Infiltrat."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Verdichtung im rechten Unterfeld, vereinbar mit einem Infiltrat. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerdichtung im rechten Unterfeld, vereinbar mit einem Infiltrat.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Pes transversoplanus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Kein Pes transversus/Spreizfuß. Kein Pes planovalgus/Knick-Senkfuß. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-GEGEN-2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "fuß in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdacht auf Pes transversoplanus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Verdacht auf Pes transversus/Spreizfuß. Verdacht auf Pes planovalgus/Knick-Senkfuß. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Verdacht auf Pes transversus/Spreizfuß.\n2. Verdacht auf Pes planovalgus/Knick-Senkfuß.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-BEFUNDE-BELEGT-GEGEN-3",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-befunde-belegt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "ellbogengelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "ellbogengelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Kortikalisunregelmäßigkeit am Epicondylus lateralis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Ellbogengelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung von distalem Humerus, Ulna und Radius. Mineralgehalt und Knochenstruktur sind regelrecht. Kompakta und Kortikalis sind nach Breite und Kontur ordnungsgemäß. Die artikulierenden Gelenkflächen sind regelrecht konfiguriert, glatt und scharf begrenzt und stehen allseits normal weit zueinander. Keine intra- oder periartikulären Verkalkungen. Keine Kortikalisunregelmäßigkeit am Epicondylus lateralis. Unauffällige Darstellung des Weichteilmantels.\n\n## Ergebnis\nRegelrechter Befund des Ellbogens.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-KNIE-SEITLICH-1",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-knie-seitlich"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "Knie seitlich re",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Seitliche Aufnahme des Kniegelenkes rechts\n\n## Befund\nPatella in regelrechter Position. Normale Form und Stellung der dargestellten Skelettabschnitte in der seitlichen Projektion. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Kein Hinweis auf einen Gelenkserguss im Recessus suprapatellaris. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-KNIE-SEITLICH-2",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-knie-seitlich"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Seitliche Aufnahme des Kniegelenkes rechts. Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-KNIE-SEITLICH-3",
+   "herkunft": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ / 20:15 – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-knie-seitlich"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "Knie seitlich re",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gelenkserguss."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Seitliche Aufnahme des Kniegelenkes rechts\n\n## Befund\nPatella in regelrechter Position. Normale Form und Stellung der dargestellten Skelettabschnitte in der seitlichen Projektion. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Keine intra- oder periartikulären Verkalkungen. Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nGelenkserguss.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "LB3-KNIE-SEITLICH-GEGEN-1",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n3",
+   "regeln": [
+    "lb3-knie-seitlich"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

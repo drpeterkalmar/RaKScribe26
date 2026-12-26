@@ -2378,6 +2378,11 @@
    },
    {
     "id": "feste-regeln-juli",
+    "muster": "(?<![\\wäöüß])((?:kein\\w*|ohne|verdacht|v\\.\\s?a\\.|fraglich\\w*)(?![\\wäöüß])[^.;,:]{0,40}?)\\bpes\\s+trans-?\\s*verso-?\\s*planus(\\s+(?:rechts|links|beidseits))?(?![\\wäöüß])",
+    "ersatz": "\\1Pes transversus/Spreizfuß\\2. \\1Pes planovalgus/Knick-Senkfuß\\2"
+   },
+   {
+    "id": "feste-regeln-juli",
     "muster": "(?<![\\wäöüß])pes\\s+trans-?\\s*verso-?\\s*planus(\\s+(?:rechts|links|beidseits))?(?![\\wäöüß])",
     "ersatz": "Pes transversus/Spreizfuß\\1. Pes planovalgus/Knick-Senkfuß\\1"
    },
@@ -2548,7 +2553,7 @@
     "region": "Knie",
     "region_wort": "knie|kniegelenke?s?",
     "leistung": "(?!.*(?:ebenen|a\\.?\\s?p\\b|axial|defil|tunnel|rosenberg|frik|stehend))(?:röntgen\\s+)?(?:(?:knie\\w*\\s+(?:(?:re|li|rechts|links|beidseits|bds)\\.?\\s+)?(?:streng\\s+)?(?:seitl(?:ich)?|lateral))|(?:(?:streng\\s+)?(?:seitliche[rs]?|laterale[rs]?)\\s+(?:aufnahme\\s+(?:des\\s+)?)?knie))",
-    "wort": "(?:(?:streng\\s+)?(?:seitliche|laterale)[rn]?\\s+(?:knie-?)?aufnahmen?)",
+    "wort": "(?:(?:streng\\s+)?(?:seitliche|laterale)[rn]?\\s+(?:knie-?)?aufnahmen?(?:\\s+(?:des|vom)\\s+(?:rechten\\s+|linken\\s+)?knie(?:gelenke?s?)?s?)?|knie(?:gelenke?s?)?\\s+(?:(?:rechts|links)\\s+)?(?:streng\\s+)?seitlich(?!\\w))",
     "titel_wort": "seitlich",
     "kombi": {
      "titel": "-"

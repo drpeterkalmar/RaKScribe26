@@ -5588,6 +5588,20 @@
    "titel_nicht": "sono|ultraschall|duplex"
   },
   {
+   "id": "patellatilt",
+   "lehrbuch": "kniegelenk-radiologische-pathologien-und-review-strategie",
+   "titel": "knie|patella|unterschenkel|oberschenkel",
+   "name": "patella-?\\s*tilt(?:\\s+(?:nach\\s+)?(?:lateral|medial))?|(?:lateraler|medialer)\\s+patella-?\\s*tilt",
+   "befund": {
+    "": "{satz}"
+   },
+   "quelle": "Georg Riegler, Juli 2026 (Telegram 31393: Wiberg-Typ, Patellatilt), kaiscribe-gelerntes-einbauen-n3",
+   "weg": [
+    "zentriert im femoralen gleitlager"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex"
+  },
+  {
    "id": "le-fort",
    "lehrbuch": "le-fort-frakturen-gesichtsschaedelverletzungen",
    "titel": "schädel|nasen|orbita|mittelgesicht|nnh|nebenhöhlen|jochbogen|kiefer",
@@ -6292,6 +6306,39 @@
    "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“"
   },
   {
+   "id": "seronegative-arthritis",
+   "lehrbuch": "arthritis-rheumatoid-seronegativ-septisch",
+   "titel": "fuß|fuss|hand|finger|zehe|sprunggelenk|knie|schulter|ell|hüft|becken",
+   "titel_nicht": "sono|ultraschall|duplex",
+   "name": "seronegative[rn]?\\s+arthritis",
+   "befund": {
+    "": "{satz}"
+   },
+   "weg": [
+    "^mineralgehalt und knochenstruktur",
+    "knochenstruktur\\w*[^.]*(?:regelrecht|unauffällig|normal)",
+    "gelenkbildende\\w* fläche",
+    "gelenkfläche\\w*[^.]*(?:normal|kongruent|glatt|regelrecht|regulär)",
+    "artikulierende\\w* fläche"
+   ],
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“"
+  },
+  {
+   "id": "kortikalis-unregelmaessig-ellbogen",
+   "lehrbuch": "ellbogen",
+   "titel": "ell[eb]",
+   "titel_nicht": "sono|ultraschall|duplex",
+   "name": "(?:kortikalis-?\\s*unregelmäßigkeit(?:en)?|unregelmäßigkeit(?:en)?\\s+der\\s+kortikalis)",
+   "befund": {
+    "": "{satz}"
+   },
+   "weg": [
+    "kortikalis[^.]*(?:ordnungsgemäß|regelrecht|glatt|unauffällig)"
+   ],
+   "ort": "(?:am|an\\s+der|des|der|im|im\\s+bereich)\\s+[^.,;]+",
+   "quelle": "Georg Riegler, Juli 2026 (Telegram 111294), kaiscribe-gelerntes-einbauen-n3"
+  },
+  {
    "id": "terry-thomas",
    "lehrbuch": "skaphoidfraktur-zusatzzeichen-fettpolster-und-terry-thomas",
    "titel": "hand|skaphoid|karpal|naviculare",
@@ -6546,7 +6593,7 @@
     "": "Kontrastmittelausstülpung über die Magenkontur mit glatten radiären Falten {ort}."
    },
    "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
-   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "ort": "(?:(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?|der\\s+|des\\s+)(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrums?|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
    "weg": [
     "magen mit glatten konturen"
    ],
@@ -6561,7 +6608,7 @@
     "": "Unregelmäßiger, flacher Krater innerhalb des Magenlumens {ort}."
    },
    "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
-   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "ort": "(?:(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?|der\\s+|des\\s+)(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrums?|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
    "weg": [
     "magen mit glatten konturen"
    ],
@@ -6591,7 +6638,7 @@
     "": "Polypöser Füllungsdefekt im Magen {ort}."
    },
    "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
-   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "ort": "(?:(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?|der\\s+|des\\s+)(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrums?|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
    "weg": [
     "magen mit glatten konturen"
    ],
@@ -6606,7 +6653,7 @@
     "": "Verdickte Magenfalten mit mehreren nodulären Füllungsdefekten {ort}."
    },
    "quelle": "Georg Riegler, Lehrbuch Juli/August 2026; Einbau 26.12.2026",
-   "ort": "(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrum|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
+   "ort": "(?:(?:an|im|in)\\s+(?:der\\s+|dem\\s+)?|der\\s+|des\\s+)(?:kleinen\\s+kurvatur|großen\\s+kurvatur|antrums?|corpus|korpus|fundus|kardia|pylorus|magenhinterwand|magenvorderwand)(?:\\s+des\\s+magens)?",
    "weg": [
     "magen mit glatten konturen"
    ],

@@ -1341,6 +1341,8 @@ def regionswort_weg(satz, titel):
     rest = " ".join(worte[i:]).lstrip(",;: ").strip()
     if not re.search(r"[A-Za-zÄÖÜäöüß]{3,}", rest) or _nur_region(rest):
         return s
+    if re.match(r"typ\b", rest, re.I) and diagnose_bleibt_an():   # „Patella Typ Wiberg III.“: ohne „Patella“ fehlt, was Typ III ist
+        return s
     ts = titel_seite(titel)
     if seite and seite != ts:
         rest = seite.capitalize() + " " + rest
@@ -1571,6 +1573,18 @@ _RELEVANT_ZUSATZ = re.compile(
     r"ulna[\s-]*(?:minus|plus)",                     # kaiscribe-rh76-n1 (RH76): Ulna-Minus/Plus-Variante = eigener Punkt
     re.I)
 _RELEVANT_NEG = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,30}$", re.I)
+
+
+# kaiscribe-gelerntes-einbauen-n3 (rg): einfacher verneinter Satz ohne Gegensatz; Ortswörter aus br._PATHO sind kein Befund
+_NEG_NUR_ORT = re.compile(r"\s*(?:kein(?:e|en|er|em)?|ohne)\b(?![^.]*\b(?:aber|jedoch|sondern|außer|mehr)\b)[^,;:]*$", re.I)
+_ORT_STICHWORT = re.compile(r"n\. ulnaris|(?:loge\s+(?:de\s+)?)?guyon\w*|anconeus|epitrochlear\w*|axill[aä]r\w*|\bvenen?\b", re.I)
+
+
+def verneint_nur_ort(satz):
+    """„Keine Verdickung des N. ulnaris in der Loge de Guyon.“: nur der Ort steht in den Stichwortlisten → nie ein
+    Ergebnispunkt (rg). Zuordnung/Austausch des Normalsatzes im Befund bleiben unverändert."""
+    return bool(_NEG_NUR_ORT.match(satz or "")) and diagnose_bleibt_an() \
+        and not ergebnisrelevant(_ORT_STICHWORT.sub(" ", satz))
 
 
 def ergebnisrelevant(satz):
@@ -2136,8 +2150,20 @@ def diagnose_bleibt_an():
         return False
 
 
+_MIT_MORTISE = re.compile(r",?\s*\b(?:mit|in|inklusive)?\s*\bmortise[-\s]*(?:view|aufnahme|projektion)?\b", re.I)
+
+
+# „Seitliche Aufnahme des Kniegelenkes rechts.“ / „Knie rechts a.-p. und seitlich.“ = Aufnahme, kein Befund (rg)
+_AUFNAHME_ANSAGE = re.compile(r"\b(?:streng\s+)?(?:seitliche|laterale)[rn]?\s+(?:rechte\s+|linke\s+)?aufnahmen?\b"
+                              r"|\ba\.?\s?-?\s?p\.?\s*(?:und|/|\+)\s*(?:streng\s+)?seitlich\b(?=\s*[.,]?\s*$)", re.I)
+
+
 def _nur_region(satz):
     """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
+    if _MIT_MORTISE.search(satz or "") and diagnose_bleibt_an():  # „Sprunggelenk rechts mit Mortise View.“ = Aufnahme, kein Befund
+        satz = _MIT_MORTISE.sub(" ", satz)
+    if _AUFNAHME_ANSAGE.search(satz or "") and diagnose_bleibt_an():
+        satz = _AUFNAHME_ANSAGE.sub(" ", satz)
     worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
     worte = [w for w in worte if w]
     # n6 (Gutachter g1 RH7): „Gallenblasenkonkrement.“ ist ein Befund, keine Abschnittswahl (Region steckt nur im Wort)
@@ -4919,6 +4945,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         # (z. B. „erosive Knochenveränderung“, „Gefäßsklerose“); vorher stand er nur im Befund
         ist_punkt = bool(erg_wl) or relevant(rumpf) or wid or (alle_punkte and ord_n and not _nur_normal(rumpf)
                                                and not re.match(r"(?:kein|keine|ohne|im übrigen|ansonsten)\b", rumpf, re.I))
+        if ist_punkt and not erg_wl and not ord_n and verneint_nur_ort(rumpf):
+            ist_punkt = False
         if alle_punkte and ord_n and nf_punkt and not t.get("erg_ersetzt"):
             ist_punkt = True                    # n8 (Gutachter g3 RH92): diktierter Neuroforamen-Punkt ist das Ergebnis
                                                 # der Schräg-/Neuroforamenaufnahmen (statt „Regelrechte Darstellung der HWS.“)

@@ -6534,6 +6534,171 @@
      "\"diagnose_bleibt\""
     ]
    }
+  },
+  {
+   "id": "lb3-ws-beschreibung",
+   "titel": "Osteochondrose, Diskopathie, Spondylose, Facettengelenksarthrose/Spondylarthrose: Im Befund steht Georgs Beschreibung, die Diagnose nur im Ergebnis; Grad, Höhe und Seite nur aus dem Diktat, ohne diktierten Grad kein Gradwort; eigene Beschreibung des Arztes geht vor; Verneinung/Verdacht/Vorbefund wörtlich; widersprechende Normalsätze fallen weg.",
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ (Punkt 2), Georg Riegler 26.12.2026 20:15 „s3 und f2 mäßig immer nur wenn mäßig genannt wird ansonst gering oder hochgradig.“ – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "def ws_beschreibung("
+    ],
+    "satz_bibliothek.json": [
+     "\"wirbelsaeule\""
+    ]
+   }
+  },
+  {
+   "id": "lb3-kiefergelenk-gering",
+   "titel": "Geringe Kiefergelenksarthrose: Befund „Gelenksinkongruenz und Abflachung des Kieferköpfchens.“",
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ (Punkt 1) – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "Gelenksinkongruenz und Abflachung des Kieferköpfchens."
+    ]
+   }
+  },
+  {
+   "id": "lb3-maisonneuve",
+   "titel": "Maisonneuve: Befund nur „Fraktur der proximalen Fibula mit Verletzung der distalen Syndesmose.“; Fraktur des medialen Malleolus bzw. mediale Bandruptur nur, wenn diktiert.",
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ (Punkt 4) – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"maisonneuve\"",
+     "\"maisonneuve-malleolus\"",
+     "\"maisonneuve-band\""
+    ]
+   }
+  },
+  {
+   "id": "lb3-magen-genitiv",
+   "titel": "Ort im Genitiv („Malignes Magenulkus der kleinen Kurvatur“, „… des Antrums“) bekommt dieselbe Beschreibung wie „an der …“; Ergebnis wie diktiert.",
+   "quelle": "Georg Riegler, Juli 2026 (Lehrbuch Magenulkus/-karzinom/-lymphom), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "„Malignes Magenulkus der kleinen Kurvatur“ → im Befund"
+    ]
+   }
+  },
+  {
+   "id": "lb3-verneint-nie-ergebnis",
+   "titel": "Ein verneinter Satz, der nur einen Ort nennt („Keine Verdickung des N. ulnaris in der Loge de Guyon“), steht im Befund, nie im Ergebnis.",
+   "quelle": "Georg Riegler, Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“, Auftrag Teil 3 – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def verneint_nur_ort("
+    ]
+   }
+  },
+  {
+   "id": "lb3-wiberg-patellatilt",
+   "titel": "„Patella Typ Wiberg III“ bleibt vollständig; Patellatilt steht im Befund und Ergebnis, „zentriert im femoralen Gleitlager“ fällt weg.",
+   "quelle": "Georg Riegler, Juli 2026 (Telegram 31393), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"patellatilt\""
+    ],
+    "source_code/normalgeruest.py": [
+     "ohne „Patella“ fehlt, was Typ III ist"
+    ]
+   }
+  },
+  {
+   "id": "lb3-mortise-aufnahme",
+   "titel": "„Sprunggelenk mit Mortise View“ ist die Aufnahme, nie Befund oder Ergebnis; Titel „Sprunggelenk … in 2 Ebenen“.",
+   "quelle": "Georg Riegler, Juli 2026 (Telegram 31413) und 15.12.2026 („Wir machen immer Mortise view aber nennen es Sprunggelenk in 2 Ebenen“) – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "_MIT_MORTISE"
+    ]
+   }
+  },
+  {
+   "id": "lb3-titel-belegt",
+   "titel": "Titel: Beckenübersicht stehend; „Sonographie des Schultergelenkes“ und Muskel-Sonographie ohne „Hochauflösend“; nur Gelenk genannt = Röntgen; Ebenen immer im Titel; Mammasonographie immer beidseits.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10619, 37479, 37503, 38112, 63259, 63518); Peter Kalmar (119020); Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB3-TITEL-BELEGT-1"
+    ]
+   }
+  },
+  {
+   "id": "lb3-normalsaetze-belegt",
+   "titel": "Kellgren/Lawrence nur beim Hüftgelenk, nicht bei ISG/Symphyse; „Unauffällige Weichteile.“; ISG-Arthrose ohne „regulär geformt“; Skoliose ohne Achsen-Normalsatz; Fersensporn ohne Kortikalis-Normalsatz; „Das AC-Gelenk ist altersentsprechend.“ bleibt.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10637, 10814, 10843, 284715, 284739, 355751); Peter Kalmar (143453); Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB3-NORMALSAETZE-BELEGT-1"
+    ]
+   }
+  },
+  {
+   "id": "lb3-arthritis-normal",
+   "titel": "Rheumatoide, seronegative, septische Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und gelenkbildenden Flächen fallen weg; Osteoporose und Erosionen nur, wenn diktiert.",
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ (Punkt 3) – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "satz_bibliothek.json": [
+     "\"septische-arthritis\"",
+     "\"ra-grad\""
+    ]
+   }
+  },
+  {
+   "id": "lb3-befunde-belegt",
+   "titel": "Pes transversoplanus = Pes transversus/Spreizfuß + Pes planovalgus/Knick-Senkfuß; Atelektase, Rotatorenmanschettenruptur, Tendinosis calcarea mit mm, Perforansvenen nach Cockett/Boyd/Dodd, Ellbogen-Kortikalis und Calcaneuswinkel stehen in Befund und Ergebnis wie diktiert; „vereinbar mit“ steht nie ohne die Veränderung.",
+   "quelle": "Georg Riegler, Juni–August 2026 (Telegram 10531, 31770, 32047, 35525, 37435, 111271, 111294, 284340); Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "tests/regel_register/soll_faelle.json": [
+     "LB3-BEFUNDE-BELEGT-1"
+    ]
+   }
+  },
+  {
+   "id": "lb3-knie-seitlich",
+   "titel": "Seitliche Knieaufnahme allein: eigener Titel und eigener Normaltext; ersetzt „laterale Knieaufnahme nicht einbauen“.",
+   "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ (Punkt 5) – kaiscribe-gelerntes-einbauen-n3",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "knie-seitlich"
+    ]
+   }
   }
  ],
  "verworfen": [

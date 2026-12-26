@@ -678,6 +678,10 @@ def klassifikation(satz, titel, andere=()):
             ort_b = ""
     else:
         ort_b = ort
+        g = re.match(r"(der|des)\s+(.+)$", ort, re.I) if e["lehrbuch"] == "magen-ulkus-karzinom-lymphom" else None
+        if g:                                                    # „Malignes Magenulkus der kleinen Kurvatur“ → im Befund
+            w = re.sub(r"^antrums$", "Antrum", g.group(2), flags=re.I)   # „an der …“/„im Antrum“, Ergebnis wie diktiert
+            ort_b = ("im " if g.group(1).lower() == "des" else "an der ") + w
         if e.get("ort_zahl") and ort:
             ort_b = re.search(r"(?:[IVX]+|\d+)$", ort).group(0)
     for rx, x in (e.get("ort_wort") or {}).items():              # „Subkapitale Schenkelhalsfraktur Garden III“
