@@ -1,0 +1,12 @@
+Freigabe-Lauf 3.35.96 rc=0 e2e=gruen
+[2026-12-26 20:05:25] START pid 51485 Stand 64cb4a0 VERSION 3.35.96 Python 3.14.10
+[2026-12-26 20:05:25] Freigabe 3.35.95 läuft noch - warte
+[2026-12-26 20:15:27] Freigabe 3.35.95 läuft noch - warte
+[2026-12-26 20:25:44] Browser frei - e2e startet
+[2026-12-26 20:25:56] e2e alle-pc rc=0: E2E_ALLE_BEFUNDE GRUEN
+[2026-12-26 20:26:06] e2e alle-handy rc=0: E2E_ALLE_BEFUNDE GRUEN
+[2026-12-26 20:26:31] e2e wortlaut rc=0: E2E_WORTLAUT GRUEN
+[2026-12-26 20:26:31] E2E FERTIG rc=0/0/0
+[2026-12-26 20:26:47] Browser frei - freigabe.py pruefen startet (Stand 64cb4a0)
+FREIGABE 3.35.96 FREIGEGEBEN
+[2026-12-26 21:33:44] ENDE pruefen rc=0
