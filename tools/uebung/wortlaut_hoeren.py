@@ -290,8 +290,8 @@ def verstehen(z, diktat, zeilen=(), ks=None, satz="", antwort=None, kuerzel=""):
     aus = {"diktat": t, "paare": [], "nochmal": [], "andere": "", "unklar": []}
     if not t or z.get("wort"):
         return aus
-    neu = _grad_regel(z, _person(t, kuerzel, ks), lex)
-    nah = _klang_regel(z, neu, lex)
+    neu = _grad_regel(z, t, lex)
+    nah = _person(_klang_regel(z, neu, lex), kuerzel, ks)       # die Wörter der Zeile gehen vor
     aus["andere"] = andere_diagnose(z, nah, zeilen)
     if not aus["andere"]:
         neu = nah

@@ -2,6 +2,11 @@
 
 Neueste oben. Nachtlauf `tools/fehlhoer/nacht.py` (kaiscribe-fehlhoer-lernen-n1): auto = wird ersetzt, hint = nur rote Prüfzeile.
 
+## 2026-12-26a (persönliche Hörfehler, kaiscribe-hoerfehler-rg-n1)
+Neuer Zweig `person.rg`: gilt nur für Dr. Riegler, ältere Fassungen ignorieren ihn. auto = wird ersetzt, hint = Wortlaut bleibt,
+Prüfzeile nur im Schreibraum. Von Hand aus Wortlautliste, Übung und 93 Ordi-Diktaten; ab jetzt ergänzt der Nachtlauf
+(`tools/fehlhoer/person_lernen.py`). Prüfung: `tests/offline/test_hoerfehler_person.py`.
+
 ## 2026-12-25a (kaiscribe-wortlaut-training, von Hand)
 +1 auto (Regex): „keiner dorsaler/plantarer Fersensporn“ → „kleiner …“ (Georg, Wortlaut-Training, 2× gleich verhört).
 Dieselbe Ersetzung im Nur-Befund-Weg (`nur_befund._STT_NB`).

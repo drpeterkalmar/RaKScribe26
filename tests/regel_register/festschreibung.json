@@ -129,6 +129,7 @@
   "gws-ap-normaltext",
   "gws-seitlich-vorlage",
   "hippo-ergebnis-becken",
+  "hoerfehler-person",
   "ibl-bld-laenger",
   "ibl-frog",
   "ibl-hersteller-ausschluss",
@@ -1673,8 +1674,8 @@
    "vermerk": ""
   },
   "RH36-SONO-ABD-LK": {
-   "fp": "a1933e544d943de7",
-   "vermerk": ""
+   "fp": "d85e657493277882",
+   "vermerk": "Georg 26.12.2026: verhörte Wörter nicht wörtlich übernehmen – „semim suspects“ → „semi-suspekt“ (persönliche Hörfehler, kaiscribe-hoerfehler-rg-n1)"
   },
   "RH36-SONO-ABD-LK-KP": {
    "fp": "b6ab4f54f307c807",
@@ -2418,6 +2419,18 @@
   },
   "WL-RG-84E3679A58": {
    "fp": "4b2ec8b23119c01d",
+   "vermerk": ""
+  },
+  "HF-RG-FUSS-KERINGER": {
+   "fp": "a8a0e22fc0a20755",
+   "vermerk": ""
+  },
+  "HF-RG-HUEFTE-HTB": {
+   "fp": "36274c278f228e4f",
+   "vermerk": ""
+  },
+  "HF-RG-FUSS-UNSICHER": {
+   "fp": "8555cf3dfa8a370e",
    "vermerk": ""
   }
  },

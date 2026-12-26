@@ -13055,10 +13055,12 @@
    "regeln": [
     "rh36-regionswort-sono",
     "rh2-steatose-wortlaut",
-    "rh36-titel-befehle"
+    "rh36-titel-befehle",
+    "hoerfehler-person"
    ],
    "herkunft": "Georg Riegler 19.12.2026 (Übung, Nachträge 4–7/11a an kaiscribe-rh76-n1), Peter 19.12. 19:53 „Bitte Kompaktmodus mitverbessern.“ – kaiscribe-rh76-n2, Soll von Hand geprüft – Übung RH1 18.12. (Georgs RH36-Nachtrag): „Sonographie Abdomen mäßiggradige Steatosis hepatis …“ + Kurzform periphere Lymphknotenstationen",
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßiggradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Geringe Pankreas Lipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\n1. Mäßiggradige Steatosis hepatis.\n2. Geringe Pankreas Lipomatose.\n\n\n## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nEs zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. Einzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel. Unauffällige Lymphknoten an sämtlichen Lymphknotenstationen.\n\n## Ergebnis\nEinzelne als semim suspects zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel."
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nMäßiggradig erhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Geringe Pankreas Lipomatose. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\n1. Mäßiggradige Steatosis hepatis.\n2. Geringe Pankreas Lipomatose.\n\n\n## Sonographie der peripheren Lymphknotenstationen\n\n## Befund\nEs zeigen sich mehrere normgroße, längsovalär konfigurierte Lymphknoten mit regelrechtem Fetthilus. Einzelne als semi-suspekt zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel. Unauffällige Lymphknoten an sämtlichen Lymphknotenstationen.\n\n## Ergebnis\nEinzelne als semi-suspekt zu wertende Lymphknoten mit einer maximalen Größe von 16 mm x 6 mm beidseits zervikal im Kieferwinkel.",
+   "soll_geaendert": "Georg 26.12.2026: verhörte Wörter nicht wörtlich übernehmen – „semim suspects“ → „semi-suspekt“ (persönliche Hörfehler, kaiscribe-hoerfehler-rg-n1)"
   },
   {
    "id": "RH36-SONO-ABD-LK-KP",
@@ -22877,6 +22879,96 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogige linkskonvexe Seitausbiegung. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nFlachbogige linkskonvexe Skoliose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "HF-RG-FUSS-KERINGER",
+   "herkunft": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1, Wortlaut aus seinen Diktaten, Soll von Hand geprüft",
+   "regeln": [
+    "hoerfehler-person"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keringer dorsaler Fersensporn"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Geringer dorsaler Fersensporn. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nGeringer dorsaler Fersensporn.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "HF-RG-HUEFTE-HTB",
+   "herkunft": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1, Wortlaut aus seinen Diktaten, Soll von Hand geprüft",
+   "regeln": [
+    "hoerfehler-person"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hüre",
+     "text": "Hüfte rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Status post HTB rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nStatus post Hüft-TEP rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Unauffällige Weichteile.\n\n## Ergebnis\nStatus post Hüft-TEP rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "HF-RG-FUSS-UNSICHER",
+   "herkunft": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1, Wortlaut aus seinen Diktaten, Soll von Hand geprüft",
+   "regeln": [
+    "hoerfehler-person"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "keiner freier Erguss"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Keiner freier Erguss. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts.",
    "soll_ziel": null,
    "soll_fertig": false
   }

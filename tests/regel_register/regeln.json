@@ -5226,6 +5226,33 @@
      "A6"
     ]
    }
+  },
+  {
+   "id": "hoerfehler-person",
+   "titel": "Georgs Aussprache: Sicher verhörte Wörter („Keringer“, „HTB“, „mässige kargeste“) werden im Diktat durch das Gemeinte ersetzt und bekommen die richtige Beschreibung. Seite, Grad, Höhe, Zahl und Verneinung nur, wenn eindeutig – sonst Wortlaut und Prüfzeile „gehört ‹…› – gemeint ‹…›?“ nur im Schreibraum. Die KI kennt seine Hörfehler als Muster. Die Liste lernt jede Nacht aus Wortlautliste, Übung und Ordi weiter. Mammo/DEXA nie.",
+   "quelle": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": "Schalter hoerfehler_person (rg); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/misheard.py": [
+     "def person_anwenden(",
+     "PERSON_ZEILE"
+    ],
+    "source_code/nur_befund.py": [
+     "def hoerfehler_kuerzel("
+    ],
+    "source_code/ganzes_diktat.py": [
+     "def klang_block("
+    ],
+    "tools/fehlhoer/person_lernen.py": [
+     "def einordnen("
+    ],
+    "tests/offline/test_hoerfehler_person.py": [
+     "B1",
+     "D4"
+    ]
+   }
   }
  ],
  "verworfen": [
