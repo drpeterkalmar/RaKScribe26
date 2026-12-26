@@ -3,7 +3,7 @@ neben KaiScribe.exe legen. Die EXE lädt beim Start die Liste mit der höchsten 
 source_code/misheard.load) – ohne Datei auf X: gilt die gebündelte.
 
   py -3.12 vm_verteilen.py verteilen <quelle.json>   prüfen, alte Datei sichern (.vor-<version>), atomar ersetzen, zurücklesen
-  py -3.12 vm_verteilen.py uebung <quelle.json>      dieselbe Liste in die Übung (prog\ks; wird dort bei Änderung neu gelesen)
+  py -3.12 vm_verteilen.py uebung <quelle.json>      dieselbe Liste in alle Fassungen der Übung (wird dort bei Änderung neu gelesen)
   py -3.12 vm_verteilen.py zurueck                   letzte Sicherung zurück (keine → Datei weg = gebündelte Liste)
   py -3.12 vm_verteilen.py stand                     Version auf X: + ob die EXE mode 'hint' kennt
 Ausgabe: FH_JSON_BEGIN/END, nur Versionen/Zähler.
@@ -14,7 +14,7 @@ import os
 import sys
 
 ZIEL = r"X:\KaiScribe\Programm\misheard_words.json"
-UEBUNG = r"C:\RaK\kaiscribe_uebung\prog\ks\misheard_words.json"
+UEBUNG = r"C:\RaK\kaiscribe_uebung"
 LOG = r"X:\KaiScribe\Programm\rakscribe.log"
 
 
@@ -93,17 +93,26 @@ def verteilen(quelle):
 
 
 def uebung(quelle):
-    """Nur vorwärts (höhere version) und nur, wenn die Übung den Zweig person schon kennt."""
-    neu = lesen(quelle)
-    if not os.path.exists(UEBUNG):
-        return {"ergebnis": "Übung fehlt"}
-    alt = lesen(UEBUNG)
-    if "person" not in alt or str(alt["version"]) >= str(neu["version"]):
-        return {"ergebnis": "unveraendert", "version": alt["version"]}
-    with open(quelle, "rb") as f, open(UEBUNG + ".neu", "wb") as g:
-        g.write(f.read())
-    os.replace(UEBUNG + ".neu", UEBUNG)
-    return {"ergebnis": "verteilt", "vorher": alt["version"], "version": lesen(UEBUNG)["version"]}
+    """In jede Fassung der Übung (prog\\ks und versionen\\<tag>\\_ks – „Heute live“ rechnet mit der eigenen Kopie). Nur
+    vorwärts (höhere version) und nur, wo die Fassung den Zweig person schon kennt; ältere bleiben, wie sie waren."""
+    neu, aus_ = lesen(quelle), {}
+    ziele = [os.path.join(UEBUNG, "prog", "ks")] + sorted(glob.glob(os.path.join(UEBUNG, "versionen", "*", "_ks")))
+    for o in ziele:
+        p = os.path.join(o, "misheard_words.json")
+        if not os.path.exists(p):
+            continue
+        name = os.path.relpath(o, UEBUNG).replace(os.sep, "/")
+        try:
+            alt = lesen(p)
+            if "person" not in alt or str(alt["version"]) >= str(neu["version"]):
+                continue
+            with open(quelle, "rb") as f, open(p + ".neu", "wb") as g:
+                g.write(f.read())
+            os.replace(p + ".neu", p)
+            aus_[name] = [alt["version"], lesen(p)["version"]]
+        except (OSError, ValueError) as e:             # eine Fassung darf die anderen nicht aufhalten
+            aus_[name] = "Fehler " + type(e).__name__
+    return {"ergebnis": "verteilt" if aus_ else "unveraendert", "fassungen": aus_}
 
 
 def zurueck_():

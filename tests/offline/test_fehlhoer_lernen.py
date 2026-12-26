@@ -297,10 +297,13 @@ check("P5 Einbau nur im Zweig des Arztes, Version steigt, gemeinsame Liste bleib
       and n1["version"] > PD["version"] and zz1["neu_auto"] == 1 and rufe == [2] and not any(zz2.values()), (n1, rufe, prot1))
 import vm_verteilen  # noqa: E402
 with tempfile.TemporaryDirectory() as tmp:
-    a_, b_ = os.path.join(tmp, "a.json"), os.path.join(tmp, "b.json")
-    kern.schreiben_json(a_, PD)
+    a_, b_ = [os.path.join(tmp, *x, "misheard_words.json") for x in
+              (("prog", "ks"), ("versionen", "3.9.2", "_ks"), ("versionen", "3.9.1", "_ks"))], os.path.join(tmp, "b.json")
+    for i_, z_ in enumerate(a_):
+        os.makedirs(os.path.dirname(z_))
+        kern.schreiben_json(z_, PD if i_ < 2 else {k: v for k, v in PD.items() if k != "person"})
     kern.schreiben_json(b_, n1)
-    vm_verteilen.UEBUNG = a_
+    vm_verteilen.UEBUNG = tmp
     v1, v2 = vm_verteilen.uebung(b_), vm_verteilen.uebung(b_)
     kern.schreiben_json(b_, dict(n1, version="9", person={"rg": {"rules": [{"hear": ["x"], "mean": "y", "mode": "llm"}]}}))
     try:
@@ -308,8 +311,10 @@ with tempfile.TemporaryDirectory() as tmp:
         kaputt = False
     except ValueError:
         kaputt = True
-check("P6 Übung bekommt die Liste, nur vorwärts; unvollständige persönliche Regel wird abgelehnt",
-      v1["ergebnis"] == "verteilt" and v2["ergebnis"] == "unveraendert" and kaputt, (v1, v2))
+    f_ = [json.load(open(z_, encoding="utf-8"))["version"] for z_ in a_]
+check("P6 Übung bekommt die Liste in jede Fassung mit persönlicher Liste (auch „Heute live“), nur vorwärts; unvollständige persönliche Regel wird abgelehnt",
+      v1["ergebnis"] == "verteilt" and v2["ergebnis"] == "unveraendert" and kaputt
+      and f_ == [n1["version"], n1["version"], PD["version"]], (v1, v2, f_))
 
 # ── D. echte Liste ───────────────────────────────────────────────────────────────────────────────────────────────────
 check("D1 echte Liste: nur Modi auto/llm/hint, jede Regel mit hear+mean",
