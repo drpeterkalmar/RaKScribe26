@@ -63,19 +63,22 @@ Allgemeine Lösung = erster Punkt von n3 (rg). Für kp fragt Karte 955 Peter.
 ## Prüfung
 - Gates grün, auch beim Zusammenführen. Alle 765 Soll-Fälle grün. kp alt/neu über 245 Fälle verglichen: gleich; ein abweichender Fall ist ein Artefakt des Testwerkzeugs.
 - Übrige Offline-Tests grün bis auf `test_ibl_altfall` und `test_untersuchungen_ruecklauf`. Beide waren schon im Stand davor (`54e17b8`) rot, hier nicht behoben.
-- EXE-Bau 3.35.95 grün. GitHub-Tests und Windows-UI-Test liefen bei Berichtsschluss noch.
+- EXE-Bau 3.35.95 grün. GitHub-Ergebnis: siehe „Stand Übung“.
 
 ## Stand Übung und Ordi
-- Freigabe-Prüfung läuft am Mac seit 26.12. 18:59 (`/tmp/freigabe-3.35.95.log`). Nur bei Grün und nach 15 Minuten Ruhe spielt dasselbe Skript in die Übung ein. **Bei Berichtsschluss noch nicht in der Übung.**
-- Folgejob `kaiscribe-gelerntes-einbauen-n2-abschluss` (ab 20:45): Kontrolle, Live-Probe, Lehrbuch-Status, Meldung an Georg. Bis dahin steht kein Lehrbuch-Eintrag auf „aktiv“.
+- **3.35.95 ist seit 26.12.2026 20:22 in der Übung** (Kontrolle 20:46–21:10, Job n2-abschluss): Freigabe rc=0 (20:04), Parität 1227/1227, Einspielen rc=0 (20:24).
+- Live-Probe auf der Übung (nur gelesen): live = 3.35.95, 241 von 241 LB-/LB2-Fällen wie im Soll. `LB-GANZ-SLAC` weicht in `vmprobe.py` nur ab, weil die Probe die aufgezeichnete KI-Antwort nicht mitgibt; mit ihr gleich.
+- GitHub zu 39fc672: EXE-Bau und Windows-UI-Test grün, **Tests rot** (`test_wortlaut_antippen` C2/D1). Ursache: ein in der Wortlautliste neu gewählter Satz passte nicht mehr zur Beschreibung mit „mäßigen Osteophyten“. Behoben in 3.35.96, in 3.35.95 noch drin.
+- 3.35.96 war in GitHub ebenfalls rot, nur im Test: `test_nur_befund_exe` P1 prüfte die TX-Fälle ohne ihre bestätigten Texte. Test korrigiert (9b73a41). GitHub-Tests auf main seit 21:16 grün.
+- Lehrbuch: 27 Einträge auf `aktiv`, `lehrbuch.py pruefen` ohne Problem. `magen-ulkus-karzinom-lymphom` bleibt „notiert“ bis n3.
+- **Abweichung vom Auftrag:** Kiefergelenksarthrose, Osteochondrose/Diskopathie, Spondylose und Facettengelenksarthrose stehen nicht auf `gegencheck`, sondern weiter auf „notiert“. Georg hat sie am 26.12. um 20:06 und 20:15 entschieden (Lehrbuch: `fuenf-entscheidungen-vom-26-12-abends-kiefergelenk-wirbelsae`), sie warten also auf den Einbau, nicht auf einen Gegencheck.
+- **Offen:** Diese fünf Entscheidungen (auch Arthritis, Maisonneuve, seitliche Knieaufnahme) sind nicht gebaut und stehen in keinem Auftrag; der Text von n3 ist älter und schließt die seitliche Knieaufnahme noch aus.
 - Folgejob `kaiscribe-gelerntes-einbauen-n3`: verschwindende Diagnosen, 38 Prüffälle, Kleinigkeiten.
 - Ordi: kein eigener Tausch. Die drei Tausch-Jobs haben den Nachtrag: neueste Version nur, wenn bis 03.01.2027 20:00 freigegeben und in der Übung fehlerfrei, sonst die ältere.
 - Rückweg: Kürzel-Listen der drei Schalter leeren, oder in der Übung die Vorversion wählen.
 
 ## Abschluss
-1. 90 der 97 offenen Regeln sind eingebaut. Offen: seitliche Knieaufnahme, Schluckakt (5, Aufgabe 767), Knochentumore. 38 ältere Regeln bekommen noch einen eigenen Prüffall.
-2. „Tunnelaufnahme rechts unauffällig“ → eigener Titel und dein Normalbefund. „Pneumothorax rechts apikal“ → „Abhebung der Pleura visceralis apikal rechts“. „Lisfranc-Verletzung“ → „Erweiterung der Basis des Os metatarsale I–II, verdächtig auf Lisfranc-Verletzung“.
-3. Übung: noch nicht drin. Die Prüfung läuft, bei Grün kommt es heute Abend, du bekommst eine Meldung. Ordi ab 4.1. abends, wenn in der Übung kein Fehler auftaucht, sonst nach dem 7.1.
-4. Achtung, alter Fehler: Diktierst du nur ein Wort wie „Magengeschwür.“, „Rippenprellung rechts.“ oder „Lungenatelektase links.“, fällt es weg und es steht „Unauffälliger Befund“. Bis zur Korrektur (nächster Auftrag) bitte dort hinschauen.
-5. Bitte gegenchecken, heute → Lehrbuch. Geringe Kiefergelenksarthrose: „Osteophyten, Spaltverschmälerung, Randzuschärfung“ → „Gelenksinkongruenz und Abflachung des Kieferköpfchens“. „Mäßige Osteochondrose L4/L5“ → „Mäßige Verschmälerung des Intervertebralraums mit Sklerosierung“, ebenso bei Diskopathie, Spondylose und Facetten?
-6. Rheumatoide Arthritis: „Gelenkflächen regelrecht“ bleibt daneben stehen → weglassen? Maisonneuve: „Malleolusfraktur oder mediale Bandruptur“ → nur, wenn diktiert? Für die seitliche Knieaufnahme liegt ein Textvorschlag im Bericht, soll ich ihn schicken?
+Deine gelernten Regeln (3.35.95) sind seit heute, 20:22 Uhr, in der Übung. Bitte die Seite einmal neu laden.
+Geprüft: Alle 241 Prüffälle zu deinen Regeln stimmen dort. 27 Lehrbuch-Einträge stehen jetzt auf „aktiv“, Magen folgt nach der Korrektur der verschwindenden Diagnosen.
+Ein Fehler ist noch drin: Ein in der Wortlautliste neu gewählter Satz zur mäßigen Arthrose („mit mäßigen Osteophyten“) wird im Übungsdiktat nicht übernommen. Die nächste Version behebt das.
+Deine fünf Entscheidungen von heute Abend sind notiert, aber noch nicht eingebaut. Soll ich sie einbauen?
