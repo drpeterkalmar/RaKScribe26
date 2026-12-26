@@ -1,0 +1,8 @@
+Freigabe-Lauf 3.35.93 rc=0
+[2026-12-26 11:10:03] START pid 66504 Stand f742c63 VERSION 3.35.93 Python 3.14.10
+[2026-12-26 11:10:03] Freigabe 3.35.92 läuft noch - warte
+[2026-12-26 11:20:04] Freigabe 3.35.92 läuft noch - warte
+[2026-12-26 11:30:06] Freigabe 3.35.92 läuft noch - warte
+[2026-12-26 11:35:23] Browser frei - freigabe.py pruefen startet (Stand 5070763)
+FREIGABE 3.35.93 FREIGEGEBEN
+[2026-12-26 12:26:45] ENDE pruefen rc=0
