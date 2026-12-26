@@ -1,0 +1,5 @@
+Freigabe-Lauf 3.35.94 rc=0
+[2026-12-26 15:47:01] START pid 26000 Stand b172ddf VERSION 3.35.94 Python 3.14.10
+[2026-12-26 15:47:16] Browser frei - freigabe.py pruefen startet (Stand b172ddf)
+FREIGABE 3.35.94 FREIGEGEBEN
+[2026-12-26 16:37:25] ENDE pruefen rc=0
