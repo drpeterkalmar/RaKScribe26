@@ -18,6 +18,7 @@ ap.add_argument("--nur", default="")
 ap.add_argument("--bilder", default="/tmp/grossschnell_bilder")
 ap.add_argument("--handy", action="store_true")
 ap.add_argument("--echt", action="store_true")
+ap.add_argument("--attrappe", action="store_true", help="feste KI-Antworten der Soll-Fälle, keine Kosten")
 ap.add_argument("--laeufe", type=int, default=2)
 a = ap.parse_args()
 nur = set(filter(None, a.nur.split(",")))
@@ -79,7 +80,8 @@ class Zwischen(http.server.BaseHTTPRequestHandler):
             pass
 
 
-TK._anthropic_key()      # Schlüssel vorab holen (Vaultwarden braucht ~10 s, verfälscht sonst die erste Messung)
+if not a.attrappe:
+    TK._anthropic_key()  # Schlüssel vorab holen (Vaultwarden braucht ~10 s, verfälscht sonst die erste Messung)
 zw = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Zwischen)
 threading.Thread(target=zw.serve_forever, daemon=True).start()
 UMLEITEN = """(() => { const f = window.fetch.bind(window);
@@ -100,8 +102,9 @@ with sync_playwright() as p:
     ctx = b.new_context(bypass_csp=True, **(dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) if a.handy
                                             else dict(viewport={"width": 1500, "height": 950})))
     E.soll_abfangen(ctx)
-    ctx.unroute("https://api.anthropic.com/**")
-    ctx.add_init_script(UMLEITEN)
+    if not a.attrappe:
+        ctx.unroute("https://api.anthropic.com/**")
+        ctx.add_init_script(UMLEITEN)
     if a.echt:   # Georgs Abgaben und Korrekturen nie verändern
         for pfad in ("**/api/abgabe*", "**/api/korrektur*", "**/api/sp/**", "**/api/nbziel*"):
             ctx.route(pfad, lambda r: r.abort() if r.request.method != "GET" else r.continue_())
