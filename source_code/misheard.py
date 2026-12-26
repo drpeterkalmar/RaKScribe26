@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 
 _FILE = "misheard_words.json"
 
@@ -138,3 +139,78 @@ def prompt_block(data, only_llm=True):
         lines += [_fmt(r) for r in hint]
     lines.append("</stt_hinweise>")
     return "\n".join(lines)
+
+
+# ───────────── Persönliche Hörfehler (kaiscribe-hoerfehler-rg-n1, Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein
+# diktieren lernst“) ─────────────
+# Zweig "person" → {kürzel: {"rules": […]}} derselben Datei, gleiche Felder wie rules. auto = ersetzen, hint = Wortlaut
+# bleibt (Schreibraum-Prüfzeile + Paar für die KI). Nachts kommen neue dazu → Datei wird bei Änderung neu gelesen.
+PERSON_ZEILE = "gehört ‹{gehoert}› – gemeint ‹{mean}›?"
+_PERSON = {"schau": 0.0, "stand": None, "daten": {}, "regeln": {}}
+
+
+def _person_basis():
+    return os.path.dirname(sys.executable) if getattr(sys, "frozen", False) else os.path.dirname(os.path.abspath(__file__))
+
+
+def person_regeln(kuerzel, daten=None):
+    """→ {"auto": [(regex, ersatz)], "hint": [(regex, regel)], "paare": [(gehört, gemeint, sicher)]} für ein Kürzel."""
+    k = str(kuerzel or "").strip().lower()
+    if daten is None:
+        jetzt = time.monotonic()
+        if _PERSON["stand"] is None or jetzt - _PERSON["schau"] > (600 if getattr(sys, "frozen", False) else 15):
+            basis, stand = _person_basis(), []
+            for p in _candidates(basis):
+                try:
+                    stand.append((p, os.path.getmtime(p)))
+                except OSError:
+                    pass
+            if stand != _PERSON["stand"]:
+                _PERSON.update(stand=stand, daten=load(basis), regeln={})
+            _PERSON["schau"] = jetzt
+        if k in _PERSON["regeln"]:
+            return _PERSON["regeln"][k]
+        daten = _PERSON["daten"]
+        out = _PERSON["regeln"][k] = _person_bauen(daten, k)
+        return out
+    return _person_bauen(daten, k)
+
+
+def _person_bauen(daten, k):
+    p = (daten.get("person") or {}).get(k)
+    regeln = (p.get("rules") or []) if k and isinstance(p, dict) else []
+    out = {"auto": [], "hint": [], "paare": []}
+    for r in regeln:
+        try:
+            auto = compile_rules({"rules": [r]})
+            hint = [(_regex(r, h), r) for h in r["hear"]] if r.get("mode") == "hint" else []
+            paare = [(s, r.get("mean_show") or r["mean"], r.get("mode") == "auto") for s in r.get("show") or r["hear"]]
+        except (KeyError, TypeError, re.error):
+            continue                                     # eine kaputte Regel darf nie das Diktat stören
+        out["auto"] += auto
+        out["hint"] += hint
+        out["paare"] += paare if auto or hint else []
+    return out
+
+
+def person_anwenden(text, kuerzel, daten=None):
+    """Sichere Hörfehler dieses Arztes ersetzen. Großer Anfangsbuchstabe bleibt groß."""
+    t = text or ""
+    for rx, ersatz in person_regeln(kuerzel, daten)["auto"]:
+        def f(m, e=ersatz):
+            neu = m.expand(e)
+            return neu[:1].upper() + neu[1:] if m.group(0)[:1].isupper() else neu
+        t = rx.sub(f, t)
+    return re.sub(r"[ \t]*\.[ \t]*\.(?=[ \t]|$)|[ \t]+\.(?=[ \t]|$)", ".", t) if t != (text or "") else t
+
+
+def person_hinweise(text, kuerzel, daten=None):
+    """Unsichere Hörfehler im Text → [(gehört, gemeint)]; ersetzt wird nichts. Was eine sichere Regel löst, zählt nicht."""
+    out, t = [], person_anwenden(text, kuerzel, daten)
+    for rx, r in person_regeln(kuerzel, daten)["hint"]:
+        m = rx.search(t)
+        if m:
+            x = (" ".join(m.group(0).split()), r.get("mean_show") or r["mean"])
+            if x not in out:
+                out.append(x)
+    return out

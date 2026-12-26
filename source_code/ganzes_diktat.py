@@ -280,7 +280,8 @@ def _zuordnen(titel, basis):
 class Lage:
     """Ausgangslage eines Laufs: Abschnitte (Titel vom regelbasierten Weg), nummerierte Sätze, Diktat."""
 
-    def __init__(self, basis_intern, alt_intern, normal, ibl_saetze=(), log=(), hand=False, fremd=""):
+    def __init__(self, basis_intern, alt_intern, normal, ibl_saetze=(), log=(), hand=False, fremd="", klang=()):
+        self.klang = klang                       # Hörfehler-Paare des diktierenden Arztes (misheard.person_regeln)
         self.fremd = fremd                       # Abschnitte mit eigenen Regeln (Mammo …): nicht für die KI, nur für die Prüfung
         self.basis = _teile(basis_intern)
         self.alt = _teile(alt_intern)
@@ -333,8 +334,27 @@ def _n(s):
     return bs._n(s)
 
 
+_KLANG_NIE = re.compile(r"\bk(?:l)?ein|\brechts|\blinks|beidseit|\bbds", re.I)      # Verneinung/Seite entscheidet nie der Klang
+
+
+def klang_block(paare):
+    """kaiscribe-hoerfehler-rg-n1 (Georg 26.12.2026): „so klingt Dr. Riegler“ – seine Hörfehler als Muster für neue. Steht im
+    festen Anfang (Cache); ohne Paare byte-gleich wie bisher. paare = misheard.person_regeln()["paare"]."""
+    z = []
+    for gehoert, gemeint, _sicher in paare or ():
+        x = f"„{gehoert}“ = „{gemeint}“"
+        if not _KLANG_NIE.search(gehoert + " " + gemeint) and x not in z:
+            z.append(x)
+    if not z:
+        return ""
+    return ("\n## SO KLINGT DIESER ARZT (bekannte Hörfehler der Spracherkennung)\n" + "; ".join(z[-60:]) + ".\n"
+            "Klingt eine Stelle ähnlich und ergibt wörtlich keinen Sinn, schreib die gemeinte Diagnose mit ihrer richtigen Beschreibung "
+            "(unter \"gehoert\" nennen), nicht den falsch gehörten Wortlaut. Bei Zweifel, und bei Seite, Grad, Höhe, Zahl und Verneinung "
+            "immer: Wortlaut lassen und unter \"pruefen\" nennen.\n")
+
+
 def prompt(lage):
-    z = [kopf().rstrip("\n"), "<abschnitt>"]
+    z = [(kopf() + klang_block(lage.klang)).rstrip("\n"), "<abschnitt>"]
     for a in lage.abschnitte:
         z.append(f"[{a['key']}] {a['titel'] or '(ohne Titel)'}")
         z.append("Befund:")

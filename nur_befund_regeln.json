@@ -1870,6 +1870,12 @@
    "rg"
   ]
  },
+ "hoerfehler_person": {
+  "_doc": "kaiscribe-hoerfehler-rg-n1 (Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!! … soll nicht 1:1 der verstandene Satz rauskommen sondern genau die richtige Beschreibung“): persönliche Hörfehler-Liste (misheard_words.json → person.<kürzel>, lernt nachts). Sichere Hörfehler werden im Diktat ersetzt, unsichere (Seite, Verneinung, mehrere Ziele) bleiben wörtlich und stehen nur im Schreibraum „gehört ‹…› – gemeint ‹…›?“; beim ganzen Diktat bekommt die KI die Paare. kuerzel = Ärzte mit dieser Regel (rg; kp nur mit Peters Wort). Mammo/DEXA nie. Rückweg: Liste leeren.",
+  "kuerzel": [
+   "rg"
+  ]
+ },
  "wortlaut_antippen": {
   "_doc": "kaiscribe-wortlaut-antippen-n1 (Georg Riegler 25.12.2026 19:17 „Ich möchte beispielsweise fällt weg ändern“): bestätigte Wahl „bleibt/fällt weg“ und neu diktierte Sätze aus der Wortlautliste (georg_wortlaute.json → regel) gelten je Untersuchung + Diagnose (source_code/wortlaut_regeln.py); dazu die zwei Kettenfehler vom 25.12.: „Streiche <Wort>“ lässt keinen Satzrest ohne Subjekt stehen, ein wörtlich diktierter Normalsatz der Vorlage kommt nicht ins Ergebnis. Nur rg – für kp schaltet Peter ein.",
   "kuerzel": [

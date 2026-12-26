@@ -452,7 +452,8 @@ def risiko(f, kuerzel="rg", ohne_schalter=False):
     except ImportError:
         sr_an = False
     out = stt_risiko.pruefen(zeilen(f["text"], f.get("stand"), f.get("ereignisse")), f.get("leistungen"), " ".join(zeit) or None,
-                             seitenregel=sr_an)
+                             seitenregel=sr_an, person=nb.hoerfehler_kuerzel(kuerzel, [z["text"] for z in zeilen(f["text"], f.get("stand"),
+                                                                                       f.get("ereignisse")) if z.get("herkunft") == "titel"]))
     for x in out:
         x["anzeige"] = stt_risiko.anzeige(x)
     return out

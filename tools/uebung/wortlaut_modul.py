@@ -470,7 +470,7 @@ def verstehen(dienst, k, key, body):
     z = zeile(key)
     ant = body.get("antwort")
     return WH.verstehen(z, str(body.get("diktat") or "")[:2000], [x for x in (_CACHE.get("zeilen") or {}).values()], _ks(dienst),
-                        str(body.get("satz") or "")[:400], str(ant)[:4000] if ant is not None else None)
+                        str(body.get("satz") or "")[:400], str(ant)[:4000] if ant is not None else None, kuerzel=k)
 
 
 def _zahl(x):

@@ -11,6 +11,7 @@ Nur Standardbibliothek, keine Verbindung, kein Unterprozess. Tests: tests/offlin
 from __future__ import annotations
 
 import difflib
+import importlib.util
 import json
 import os
 import re
@@ -262,14 +263,34 @@ def gleich_klang(a, b):
     return klang(a) == klang(b)
 
 
-def verstehen(z, diktat, zeilen=(), ks=None, satz="", antwort=None):
+_PERSON: dict = {}
+
+
+def _person(text, kuerzel, ks=None):
+    """Gelernte sichere Hörfehler dieses Arztes (misheard_words.json → person, dieselbe Liste wie im echten Diktat)."""
+    ort = next((o for o in (ks, os.path.join(HIER, "ks"), os.path.join(os.path.dirname(os.path.dirname(HIER)), "source_code"))
+                if o and os.path.isfile(os.path.join(o, "misheard.py"))), None)
+    if not kuerzel or not ort:
+        return text
+    try:
+        if ort not in _PERSON:
+            sp = importlib.util.spec_from_file_location("_wh_misheard", os.path.join(ort, "misheard.py"))
+            m = importlib.util.module_from_spec(sp)
+            sp.loader.exec_module(m)
+            _PERSON[ort] = m
+        return _PERSON[ort].person_anwenden(text, kuerzel)
+    except Exception:   # noqa: BLE001 – ältere Fassung ohne persönliche Liste: wie gehört
+        return text
+
+
+def verstehen(z, diktat, zeilen=(), ks=None, satz="", antwort=None, kuerzel=""):
     """Gehörtes gegen die Zeile lesen → {"diktat", "paare", "nochmal": ["Grad" …], "andere", "unklar": [Wörter], "prompt"?}."""
     lex = lexikon(ks)
     t = " ".join((diktat or "").split())
     aus = {"diktat": t, "paare": [], "nochmal": [], "andere": "", "unklar": []}
     if not t or z.get("wort"):
         return aus
-    neu = _grad_regel(z, t, lex)
+    neu = _grad_regel(z, _person(t, kuerzel, ks), lex)
     nah = _klang_regel(z, neu, lex)
     aus["andere"] = andere_diagnose(z, nah, zeilen)
     if not aus["andere"]:

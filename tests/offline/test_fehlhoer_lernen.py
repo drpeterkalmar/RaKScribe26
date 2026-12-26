@@ -12,6 +12,7 @@ Aufruf: python3 tests/offline/test_fehlhoer_lernen.py  (node für den TS-Teil im
 """
 import datetime as dt
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -246,6 +247,69 @@ u2 = nacht.urteilen([kand("glutealsenen", "glutealsehnen", kontexte=[{"gehoert":
                     llm=lambda s, t: gesehen.append(t) or "[]")
 check("C4 Ziffernfolge ≥ 5 im Prompt → kein Aufruf", u2 == {} and gesehen == [])
 check("C5 Urteil-Fehler → keine Urteile (dann keine neue Regel)", nacht.urteilen(KD, llm=lambda s, t: 1 / 0) == {})
+
+# ── P. persönliche Hörfehler (kaiscribe-hoerfehler-rg-n1) ────────────────────────────────────────────────────────────
+import tempfile  # noqa: E402
+import person_lernen as PL  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    os.makedirs(os.path.join(tmp, "wortlaut"))
+    os.makedirs(os.path.join(tmp, "schreibplatz", "20261225", "rg"))
+    json.dump({"zeilen": [{"diktat": "Status post Hüft-TEP rechts", "bestaetigt": True, "paare": [{"gehoert": "Gonartose", "richtig": "Gonarthrose", "bestaetigt": True}, {"gehoert": "Coxartose", "richtig": "Coxarthrose"}],
+                           "versuche": [{"roh": "Status post Hüfttip rechts"}, {"roh": "Status post Hüft-TEP rechts"}]},
+                          {"diktat": "Quatschwort links", "versuche": [{"roh": "Quatschwart links"}]}]},
+              open(os.path.join(tmp, "wortlaut", "rg.json"), "w", encoding="utf-8"))
+    json.dump({"zustand": "abgegeben", "fassungen": [{"text": "Zarte Verkalkung der Glutealsehnen links.",
+                                                       "ereignisse": [{"text": "zarte Verkalkung der Glutealsennen links"}]}]},
+              open(os.path.join(tmp, "schreibplatz", "20261225", "rg", "1.json"), "w", encoding="utf-8"))
+    FREMD = {"hüfttip", "gonartose", "glutealsennen", "chundrokalzinose", "hypostose"}
+    pk = PL.sammeln("rg", [{"nr": "o1", "stt": "keine Chundrokalzinose rechts", "final": "keine Chondrokalzinose rechts"},
+                           {"nr": "o2", "stt": "der linke Zeh unauffällig", "final": "der rechte Zeh unauffällig"}],
+                    tmp, lambda t: t, lambda w: w.lower() not in FREMD)
+pp = {k["hear"]: k for k in pk}
+check("P1 Quellen: Paare + Versuche bestätigter Zeilen, Übungs-Abgabe, Ordi – unbestätigte Zeile nie",
+      {k: v["quelle"] for k, v in pp.items()} == {"hüfttip": "wortlaut", "gonartose": "wortlaut", "glutealsennen": "übung",
+                                                  "chundrokalzinose": "ordi"}, pp)
+check("P2 ein Mal genügt, wenn das Gehörte kein Wort ist und das Urteil „Fehlhörer“ lautet",
+      PL.einordnen(pp["glutealsennen"], "fehlhoerer", [])[0] == "auto" and PL.einordnen(pp["hüfttip"], "fehlhoerer", [])[0] == "auto"
+      and PL.einordnen(pp["glutealsennen"], "unklar", [])[0] is None and PL.einordnen(pp["glutealsennen"], None, [])[0] is None)
+pk1 = lambda h, m, **kw: dict(kand(h, m, n=1), **dict({"quelle": "wortlaut", "fremd": False, "im_final": 0}, **kw))  # noqa: E731
+check("P3 Seite, Zahl, Verneinung, bekanntes Wort, Gegenteil-Vorsilbe → nie automatisch",
+      all(PL.einordnen(pk1(h, m, **kw), "fehlhoerer", [])[0] in ("hint", None) for h, m, kw in (
+          ("rechtszeitig", "rechtsseitig", {}), ("keiner fersensporn", "kleiner fersensporn", {}), ("loslösung", "auslösung", {}),
+          ("hypostose", "hyperostose", {"fremd": True}), ("linkser", "rechter", {"fremd": True}), ("elfa", "elf", {"fremd": True}))))
+check("P4 Gehörtes steht in einem Endtext → nicht automatisch; schon gelernt → nicht noch einmal",
+      PL.einordnen(pk1("htb", "hüft-tep", fremd=True, im_final=1, quelle="ordi"), "fehlhoerer", [])[0] is None
+      and PL.einordnen(pk1("glutealsennen", "glutealsehnen", fremd=True), "fehlhoerer", [{"hear": ["Glutealsennen"], "mean": "x"}])[0] is None
+      and PL.einordnen(pk1("aaaaaab", "aaaaaac", fremd=True, ziel_fremd=True), "fehlhoerer", [])[0] is None)
+PD = {"version": "2026-12-26a", "rules": [{"hear": ["a"], "mean": "b", "mode": "auto"}], "person": {"_doc": "x", "rg": {"rules": []}}}
+E1 = {"person": {"rg": {"kandidaten": [pp["glutealsennen"], pp["chundrokalzinose"]], "rueckfall": []}, "kp": {"kandidaten": [pp["hüfttip"]]}}}
+nacht_urteilen = nacht.urteilen
+rufe = []
+nacht.urteilen = lambda k, llm=None: rufe.append(len(k)) or {0: ("fehlhoerer", ""), 1: ("inhaltlich", "")}
+with tempfile.TemporaryDirectory() as tmp:
+    altw, nacht.W = nacht.W, tmp
+    n1, prot1, zz1 = nacht.person_lauf(".", E1, PD, frozenset(), [])
+    n2, _p, zz2 = nacht.person_lauf(".", E1, n1, frozenset(), [])
+    nacht.W = altw
+nacht.urteilen = nacht_urteilen
+check("P5 Einbau nur im Zweig des Arztes, Version steigt, gemeinsame Liste bleibt; beurteilte Paare nicht noch einmal gefragt",
+      [r["mean"] for r in n1["person"]["rg"]["rules"]] == ["Glutealsehnen"] and n1["rules"] == PD["rules"] and "kp" not in n1["person"]
+      and n1["version"] > PD["version"] and zz1["neu_auto"] == 1 and rufe == [2] and not any(zz2.values()), (n1, rufe, prot1))
+import vm_verteilen  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    a_, b_ = os.path.join(tmp, "a.json"), os.path.join(tmp, "b.json")
+    kern.schreiben_json(a_, PD)
+    kern.schreiben_json(b_, n1)
+    vm_verteilen.UEBUNG = a_
+    v1, v2 = vm_verteilen.uebung(b_), vm_verteilen.uebung(b_)
+    kern.schreiben_json(b_, dict(n1, version="9", person={"rg": {"rules": [{"hear": ["x"], "mean": "y", "mode": "llm"}]}}))
+    try:
+        vm_verteilen.uebung(b_)
+        kaputt = False
+    except ValueError:
+        kaputt = True
+check("P6 Übung bekommt die Liste, nur vorwärts; unvollständige persönliche Regel wird abgelehnt",
+      v1["ergebnis"] == "verteilt" and v2["ergebnis"] == "unveraendert" and kaputt, (v1, v2))
 
 # ── D. echte Liste ───────────────────────────────────────────────────────────────────────────────────────────────────
 check("D1 echte Liste: nur Modi auto/llm/hint, jede Regel mit hear+mean",

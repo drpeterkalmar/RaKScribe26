@@ -20,6 +20,11 @@ Schalter: nur_befund_regeln.json → stt_risiko (kuerzel: ["rg"], kp aus bis Pet
 """
 import re
 
+try:
+    import misheard as _mh       # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler
+except ImportError:              # pragma: no cover
+    _mh = None
+
 _SEITE_RE = re.compile(r"(?<![\wäöüß])(rechts|rechte[nmrs]?|links|linke[nmrs]?|beidseits|beidseitig\w*|bds|re|li)(?![\wäöüß])\.?", re.I)
 # nur eindeutige Verneinungswörter zählen für den Umkehr-Vergleich (unauffällig/regelrecht sind Wertungen, keine Verneinung)
 _NEG_WORT = re.compile(r"(?<![\wäöüß])(kein\w*|ohne|nicht|nie|nirgend\w*|fehlt\w*|negativ\w*)(?![\wäöüß])", re.I)
@@ -110,9 +115,11 @@ def seite_aus_leistungen(leistungen, titel=()):
     return s
 
 
-def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False):
+def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False, person=""):
     """Stellen (schreibplatz.zeilen) + Leistungen [{text, seite}] (+ zweite Erkennung als Text) → Funde.
     seitenregel=True (kaiscribe-seitenregel-n1, nur Stufe „voll“): Titel-Seite ↔ Leistung (Punkte 1–3) als Prüfzeile.
+    person (kaiscribe-hoerfehler-rg-n1) = Kürzel, dessen Hörfehler-Liste gilt: sichere Ersetzungen sind kein Fund (der Rohtext
+    wird gleich gelesen), unsichere werden als „gehört ‹…› – gemeint ‹…›?“ gemeldet.
     Fund: {art, nr, zeile, satz, grund, ton: [[von, bis]…], original}"""
     funde = []
     titel = [z["text"] for z in zeilen if z.get("herkunft") == "titel"]
@@ -141,6 +148,11 @@ def pruefen(zeilen, leistungen=None, zweit=None, seitenregel=False):
             if m and not re.search(r"(?:der|den|im)\s(?:unteren|oberen|mittleren|gesamten)\s\S*\s?$", text[:m.start()], re.I):
                 fund("hoerfehler", z, text, f"„{m.group(0)}“ – vermutlich „{vorschlag.format(**m.groupdict())}“, bitte nachhören")
         orig = z.get("vergleich") or z.get("original") or ""
+        if person and _mh is not None:
+            orig = _mh.person_anwenden(orig, person)
+            for gehoert, gemeint in _mh.person_hinweise(text, person) or (
+                    _mh.person_hinweise(orig, person) if _gleicher_satz(orig, text) else []):
+                fund("hoerfehler", z, text, _mh.PERSON_ZEILE.format(gehoert=gehoert, mean=gemeint))
         if not orig or not _gleicher_satz(orig, text):
             continue            # kein verlässlich zugeordneter Rohtext (kurze Fragmente wie „1.“, Umformuliertes) → nicht raten
         # (a2) Seite gegen den diktierten Rohtext

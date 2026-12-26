@@ -11,6 +11,8 @@ Ablauf „lauf“:
      maskierte Kurz-Kontexte) + Rückfall gelernter Regeln. Texte/Audio bleiben auf der VM.
   3. Urteil je Kandidat per Claude Sonnet 5.6 medium, Konto A (claude_llm, Abo), nur maskierte Kurz-Kontexte –
      „Fehlhörer / inhaltlich / Schreibweise / unklar“. Ohne Urteil keine neue Regel (nächste Nacht wieder).
+     Dazu je Arzt im Zweig "person" (nur rg) die persönlichen Hörfehler aus Wortlautliste, Übung und Ordi (person_lernen.py);
+     schon beurteilte Paare werden gemerkt (W/person_urteile.json) und nicht jede Nacht neu gefragt.
   4. kern.einordnen (auto nur eindeutig, sonst hint) + Rückfall → misheard_words.json (version hoch, source „auto-lernen
      JJJJ-MM-TT (n×, kp/rg)“), misheard_tests.json (Testfall je neuer auto-Regel), misheard_aenderungen.md.
   5. Gates (misheard_test.py PY+TS, test_fehlhoer_lernen.py) – rot → nichts übernehmen, Kanban „tun“.
@@ -95,7 +97,7 @@ def vm_lauf(r, skript, args=(), frist=600):
 
 def vm_hochladen(r, extra=()):
     sh(["ssh", "-o", "BatchMode=yes", "dexa-rakauto", f"if not exist {VM_DIR} mkdir {VM_DIR}"], timeout=60, check=False)
-    dateien = [os.path.join(r, "tools", "fehlhoer", x) for x in ("kern.py", "vm_sammeln.py", "vm_verteilen.py")]
+    dateien = [os.path.join(r, "tools", "fehlhoer", x) for x in ("kern.py", "person_lernen.py", "vm_sammeln.py", "vm_verteilen.py")]
     dateien += [os.path.join(r, "source_code", "misheard.py"), os.path.join(r, "misheard_words.json"),
                 os.path.join(r, "tools", "vm", "x_lauf_huelle.ps1")]
     sh(["scp", "-q", "-o", "BatchMode=yes", *dateien, *extra, VM_SCP], timeout=300)
@@ -194,7 +196,7 @@ def aenderungen_md(r, version, alt, prot, zahl, ergebnis):
 
 def gates(r):
     env = dict(os.environ, PATH=NODE + ":" + os.environ.get("PATH", ""))
-    for t in ("tests/offline/misheard_test.py", "tests/offline/test_fehlhoer_lernen.py"):
+    for t in ("tests/offline/misheard_test.py", "tests/offline/test_fehlhoer_lernen.py", "tests/offline/test_hoerfehler_person.py"):
         x = sh([sys.executable, t], cwd=r, timeout=300, check=False, env=env)
         if x.returncode:
             return f"{t} rot: {(x.stdout + x.stderr)[-300:]}"
@@ -239,6 +241,43 @@ def kanban(text):
 def stand_schreiben(d):
     with open(os.path.join(W, "stand.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
+
+
+def person_lauf(r, e, daten, fw, keep, merken=True):
+    """Persönliche Hörfehler einbauen → (daten, protokoll, zahl). Fehler hier halten den übrigen Nachtlauf nicht auf."""
+    import kern
+    import person_lernen as PL
+    datei = os.path.join(W, "person_urteile.json")
+    try:
+        gemerkt = json.load(open(datei, encoding="utf-8"))
+    except (OSError, ValueError):
+        gemerkt = {}
+    prot, summe = [], {"neu_auto": 0, "neu_hint": 0, "auf_hint": 0, "entfernt": 0}
+    for kz, x in (e.get("person") or {}).items():
+        if x.get("fehler"):
+            log(f"PERSON {kz}: {x['fehler']}")
+        if not isinstance((daten.get("person") or {}).get(kz), dict):
+            continue
+        schl = lambda k: f"{kz}|{k['hear']}|{k['mean']}|{k['n']}"  # noqa: E731
+        kand = [k for k in x.get("kandidaten") or [] if schl(k) not in gemerkt][:PL.MAX_JE_ARZT]
+        regeln, neu = daten["person"][kz].get("rules") or [], []
+        for i, (urteil, grund) in (urteilen(kand) if kand else {}).items():
+            k = kand[i]
+            mode, gr = PL.einordnen(k, urteil, regeln + daten["rules"], fw, keep)
+            gemerkt[schl(k)] = [urteil, mode, time.strftime("%Y-%m-%d")]
+            log(f"PERSON {kz} {k['quelle']} {k['n']}× „{k['hear']}“ → „{k['mean']}“: {urteil} ({grund}) → {mode or '-'} {gr}")
+            if mode:
+                neu.append({"kand": k, "mode": mode, "gruende": gr, "urteil": urteil})
+        rueck = {i: z for z in x.get("rueckfall") or [] for i, rr in enumerate(regeln)
+                 if rr.get("hear") == z.get("hear") and rr.get("mean") == z.get("mean")}
+        daten, p1, z1 = PL.einbauen(daten, kz, neu, rueck)
+        prot += p1
+        for k in summe:
+            summe[k] += z1[k]
+    if merken:
+        with open(datei, "w", encoding="utf-8") as f:
+            json.dump(gemerkt, f, ensure_ascii=False, indent=1)
+    return daten, prot, summe
 
 
 def lauf(a):
@@ -288,6 +327,12 @@ def lauf(a):
             if rr.get("hear") == z.get("hear") and rr.get("mean") == z.get("mean"):
                 rueck[idx] = z
     neu_d, prot, zahl = kern.einbauen(alt, neu, rueck)
+    try:
+        neu_d, p1, z1 = person_lauf(r, e, neu_d, fw, keep, merken=not a.trocken)
+        prot, st["person"] = prot + p1, z1
+        zahl = {k: v + z1[k] for k, v in zahl.items()}
+    except Exception as f1:   # noqa: BLE001
+        log(f"PERSON Fehler: {type(f1).__name__}: {str(f1)[:200]}")
     st["aenderungen"] = zahl
     st["protokoll"] = prot
     for z in prot:
@@ -325,6 +370,11 @@ def lauf(a):
         log(f"X: {x}")
         if x.get("fehler"):
             raise RuntimeError("X: " + x["fehler"])
+    if not (a.trocken or a.ohne_x):     # Übung: gleiche Liste, wirkt dort sofort (misheard.person_regeln liest bei Änderung neu)
+        kern.schreiben_json(os.path.join(W, "uebung_liste.json"), daten)
+        sh(["scp", "-q", "-o", "BatchMode=yes", os.path.join(W, "uebung_liste.json"), VM_SCP], timeout=120)
+        st["uebung"] = vm_lauf(r, "vm_verteilen.py", ["uebung", VM_DIR + "\\uebung_liste.json"], 300)
+        log(f"ÜBUNG: {st['uebung']}")
     st["ok"] = True
     st["ende"] = time.strftime("%Y-%m-%d %H:%M:%S")
     stand_schreiben(st)

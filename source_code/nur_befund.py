@@ -54,6 +54,10 @@ try:                                   # ganzes Diktat → Befund (kaiscribe-gan
     import ganzes_diktat as gd
 except ImportError:                    # pragma: no cover
     gd = None
+try:
+    import misheard as mh              # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (nur person_*)
+except ImportError:                    # pragma: no cover
+    mh = None
 
 # Regel 3q im Nur-Befund-Weg (Georg 18.12.2026, Rückfrage C3): „Bild wie bei …“ und „vereinbar mit …“ WIE DIKTIERT – kein
 # Austausch in beide Richtungen (der Nur-Befund-Weg übernimmt den diktierten Satz wörtlich, georg-diktat-woertlich).
@@ -209,6 +213,29 @@ def stt_nb(t):
     for rx, f in _STT_NB:
         t = rx.sub(f, t)
     return t
+
+
+# kaiscribe-hoerfehler-rg-n1 (Georg 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst … nicht 1:1 der verstandene
+# Satz … sondern genau die richtige Beschreibung“): persönliche Hörfehler-Liste (misheard_words.json → person.<kürzel>)
+_PERSON_NICHT = re.compile(r"mamma|mammogra|tomosynth", re.I)
+_PERSON_DEXA = re.compile(r"dexa|osteodensito|knochendichte|densitometr", re.I)
+
+
+def hoerfehler_kuerzel(kuerzel=None, titel=None):
+    """Wessen Hörfehler gelten in diesem Lauf? → Kürzel oder "" (Schalter hoerfehler_person; nie Mammo/DEXA). In der
+    Übung zählt, wer angemeldet ist, nicht der Arzt des Falls."""
+    u = gd.UEBUNG.get() if gd is not None else False
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+    titel = _AN_TITEL.get() if titel is None else titel
+    if not k or mh is None or any(_PERSON_NICHT.search(t) for t in titel) or (titel and all(_PERSON_DEXA.search(t) for t in titel)):
+        return ""
+    return k if k in [str(x).strip().lower() for x in (regeln().get("hoerfehler_person") or {}).get("kuerzel") or []] else ""
+
+
+def hoerfehler(t):
+    """Sichere Hörfehler des diktierenden Arztes ersetzen (ohne Lauf-Kürzel, bei anderen Ärzten: unverändert)."""
+    k = hoerfehler_kuerzel()
+    return mh.person_anwenden(t, k) if k else t
 
 
 # Nachtrag 10/11 (RH20): ein Diktat ganz ohne Satzzeichen („Zwerchfellhochstand rechts … Phrenikusparese mäßiggradig
@@ -441,7 +468,7 @@ def saetze(text, teilen=True):
     # kaiscribe-t1-punkt-n1: Transcribe 1 VERBATIM schreibt auch „Skoliose Punkt.“ – das ließ _PUNKT_WORT stehen
     t = br.stt_woerter(" ".join((text or "").split()))
     t = _DOPPELPUNKT.sub(":", _PUNKT_WORT.sub(".", _KOMMA_WORT.sub(",", t)))
-    t = klammer_befehle(stt_nb(t))                  # kaiscribe-uebung-korrekturen-20261220-rh9
+    t = klammer_befehle(stt_nb(hoerfehler(t)))                  # kaiscribe-uebung-korrekturen-20261220-rh9
     t = _ZEILE_WORT.sub(lambda m: ". " if m.end() < len(t) else ".", t).replace(".. ", ". ")
     t = _nr_fugen(t)                    # kaiscribe-senf-korrigieren-pruefzeile-n1: „Senf.2“, „korrigiere.3“, „Senf Punkt 2“
     out = []
@@ -2958,7 +2985,8 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         return ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]
     if ng.ist_b(alt):
         return None
-    lage = gd.Lage(basis, alt, normal_menge, ibl_saetze, log, hand=_LAUF_HAND.get(), fremd=fremd)
+    lage = gd.Lage(basis, alt, normal_menge, ibl_saetze, log, hand=_LAUF_HAND.get(), fremd=fremd,
+                   klang=mh.person_regeln(hoerfehler_kuerzel(kuerzel))["paare"] if hoerfehler_kuerzel(kuerzel) else ())
     g = gd.schritt(lage, antworten, nachlauf, alt)
     st.prompts = list(g.prompts)
     return g

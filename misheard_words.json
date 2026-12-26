@@ -7,7 +7,7 @@
   "show / mean_show = Anzeige-Texte für den Prompt bei Regex-Regeln. group 'jargon' = Praxis-Kürzel (eigener Prompt-Abschnitt). Reihenfolge zählt.",
   "Kandidaten für neue Einträge: /usr/bin/python3 tools/misheard_mine.py (aus Benchmark-Läufen). Pflicht nach jeder Änderung: /usr/bin/python3 tests/offline/misheard_test.py (prüft Python UND TypeScript-Engine gegen misheard_tests.json)."
  ],
- "version": "2026-12-25a",
+ "version": "2026-12-26a",
  "rules": [
   {
    "hear": [
@@ -1032,5 +1032,611 @@
    "mode": "auto",
    "source": "kaiscribe-wortlaut-training 25.12.2026 (Georg, 2× gleich verhört)"
   }
- ]
+ ],
+ "person": {
+  "_doc": [
+   "kaiscribe-hoerfehler-rg-n1 (Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst“): Hörfehler EINES Arztes, gleiche Felder wie rules. Eigener Zweig, damit ältere EXE/Web sie nicht kennen und nie bei einem anderen Arzt anwenden. Engine: misheard.person_* (Aufruf nur im Nur-Befund-Weg, nur bei der Ansage des genannten Arztes, nie Mammo/DEXA; Schalter nur_befund_regeln.json → hoerfehler_person).",
+   "auto = das Gehörte ist an dieser Stelle kein möglicher Befundtext → ersetzen. hint = unsicher (Seite, Verneinung, mehrere Ziele) → Wortlaut bleibt, der Schreibraum bekommt „gehört ‹…› – gemeint ‹…›?“, die KI beim ganzen Diktat die Paare. Lernt nachts weiter (tools/fehlhoer). Pflicht nach Änderung: tests/offline/test_hoerfehler_person.py."
+  ],
+  "rg": {
+   "rules": [
+    {
+     "hear": [
+      "m(?:äß|äss|ass)ige?\\s*-?\\s*(?:gerade|grade|karge(?:ste)?)(?!\\s+(?:gehen|stehen)(?!\\w))(?=\\s+(?-i:[a-zäöü]\\w*(?:[^s]t|gen|ben|hen))(?!\\w))"
+     ],
+     "mean": "mäßiggradig",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "mäßig gerade gefüllt"
+     ],
+     "mean_show": "mäßiggradig gefüllt"
+    },
+    {
+     "hear": [
+      "m(?:äß|äss|ass)ige?\\s*-?\\s*(?:gerade?|grade|grad|kargeste|kargste|karge)(?!\\s+(?:gehen|stehen|haltung|stellung)(?!\\w))(?!\\s*(?:\\d|[IVX]+(?!\\w)|eins|zwei|drei|vier|fünf|celsius|links|rechts|nach|bis))(?=\\s+\\w)"
+     ],
+     "mean": "mäßiggradige",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "mäßig gerade",
+      "mäßige kargeste"
+     ],
+     "mean_show": "mäßiggradige"
+    },
+    {
+     "hear": [
+      "m(?:äß|äss|ass)ige?\\s*-?\\s*(?:gerade|grade|karge(?:ste)?)([rnsm])"
+     ],
+     "mean": "mäßiggradige$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "mäßig gerader"
+     ],
+     "mean_show": "mäßiggradiger"
+    },
+    {
+     "hear": [
+      "(gering|hoch|mittel)e?\\s*-?\\s*(?:gerade|grade|karge(?:ste)?)(?!\\s+(?:gehen|stehen)(?!\\w))(?=\\s+(?-i:[a-zäöü]\\w*(?:[^s]t|gen|ben|hen))(?!\\w))"
+     ],
+     "mean": "$1gradig",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "gering gerade gefüllt"
+     ],
+     "mean_show": "geringgradig gefüllt"
+    },
+    {
+     "hear": [
+      "(gering|hoch|mittel)e?\\s*-?\\s*(?:gerade?|grade|grad|kargeste|kargste|karge)(?!\\s+(?:gehen|stehen|haltung|stellung)(?!\\w))(?!\\s*(?:\\d|[IVX]+(?!\\w)|eins|zwei|drei|vier|fünf|celsius|links|rechts|nach|bis))(?=\\s+\\w)"
+     ],
+     "mean": "$1gradige",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "gering gerade",
+      "mittel grade"
+     ],
+     "mean_show": "geringgradige"
+    },
+    {
+     "hear": [
+      "(gering|hoch|mittel)e?\\s*-?\\s*(?:gerade|grade|karge(?:ste)?)([rnsm])"
+     ],
+     "mean": "$1gradige$2",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "gering gerader"
+     ],
+     "mean_show": "geringgradiger"
+    },
+    {
+     "hear": [
+      "punktm(?:äß|äss|ass)ig\\s*-?\\s*gradig(\\w*)"
+     ],
+     "mean": ". Mäßiggradig$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "punktmäßig gradige"
+     ],
+     "mean_show": ". Mäßiggradige"
+    },
+    {
+     "hear": [
+      "[kc]eringer?\\s*-?\\s*gradig(\\w*)"
+     ],
+     "mean": "geringgradig$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Keringer gradige"
+     ],
+     "mean_show": "geringgradige"
+    },
+    {
+     "hear": [
+      "[kc]ering(\\w*)"
+     ],
+     "mean": "gering$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Keringer",
+      "Keringe"
+     ],
+     "mean_show": "geringer / geringe"
+    },
+    {
+     "hear": [
+      "keiner(?=\\s+(?-i:[a-zäöü]\\w{3,}er)\\s+(?-i:[A-ZÄÖÜ]\\w*(?:[Ss]porn|[Oo]steophyt|[Pp]olyp)))"
+     ],
+     "mean": "kleiner",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "keiner dorsaler Fersensporn",
+      "keiner plantarer Kalkaneussporn"
+     ],
+     "mean_show": "kleiner …"
+    },
+    {
+     "hear": [
+      "(?<=status\\spost\\s)H[\\s-]?T(?:[\\s-]?[BP])?(?!\\w)"
+     ],
+     "mean": "Hüft-TEP",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Status post HTB",
+      "Status post HT"
+     ],
+     "mean_show": "Status post Hüft-TEP"
+    },
+    {
+     "hear": [
+      "H[\\s-]?TB"
+     ],
+     "mean": "Hüft-TEP",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "HTB"
+     ],
+     "mean_show": "Hüft-TEP"
+    },
+    {
+     "hear": [
+      "(?<=lockerungszeichen\\s)(und|oder)\\s+(?:als|ins|nicht)\\s+(?:materialbruch(?:e?s)?|material(?=\\s*(?:[.,;]|$)))"
+     ],
+     "mean": "$1 eines Materialbruchs",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Lockerungszeichen und ins Materialbruch",
+      "Lockerungszeichen oder nicht Material"
+     ],
+     "mean_show": "Lockerungszeichen oder eines Materialbruchs"
+    },
+    {
+     "hear": [
+      "kein\\s+Nachweis\\s+in\\s+der(?=\\s+periprothetischen\\s+fraktur)"
+     ],
+     "mean": "kein Nachweis einer",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "kein Nachweis in der periprothetischen Fraktur"
+     ],
+     "mean_show": "kein Nachweis einer periprothetischen Fraktur"
+    },
+    {
+     "hear": [
+      "mit\\s+(?:dargestellte[rn]?|der\\s+gestellte[rn]?|der\\s+gestrigen?)(?=\\s+(?:gefäß\\w*|[ao]th?ero\\w*|arterio\\w*|vaskul\\w*))"
+     ],
+     "mean": "mitdargestellte",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "mit der gestrigen Gefäßsklerose",
+      "mit dargestellte Gefäßsklerose"
+     ],
+     "mean_show": "mitdargestellte Gefäßsklerose"
+    },
+    {
+     "hear": [
+      "gefäßgips(e?)"
+     ],
+     "mean": "Gefäßclips",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Gefäßgips"
+     ],
+     "mean_show": "Gefäßclips"
+    },
+    {
+     "hear": [
+      "glutealsenn?en(\\w*)"
+     ],
+     "mean": "Glutealsehnen$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Glutealsennen"
+     ],
+     "mean_show": "Glutealsehnen"
+    },
+    {
+     "hear": [
+      "bandscheinf(ach\\w*|äch\\w*)"
+     ],
+     "mean": "Bandscheibenf$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Bandscheinfach"
+     ],
+     "mean_show": "Bandscheibenfach"
+    },
+    {
+     "hear": [
+      "sigelenks?arthrose(\\w*)"
+     ],
+     "mean": "SI-Gelenksarthrose$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Sigelenksarthrose"
+     ],
+     "mean_show": "SI-Gelenksarthrose"
+    },
+    {
+     "hear": [
+      "gelenarthrose(\\w*)"
+     ],
+     "mean": "Gelenksarthrose$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Gelenarthrose"
+     ],
+     "mean_show": "Gelenksarthrose"
+    },
+    {
+     "hear": [
+      "LC[\\s-]*winkel"
+     ],
+     "mean": "LCE-Winkel",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "LC-Winkel"
+     ],
+     "mean_show": "LCE-Winkel"
+    },
+    {
+     "hear": [
+      "frakturs?\\s+spalt(en|es)?"
+     ],
+     "mean": "Frakturspalt$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Frakturs Spalten"
+     ],
+     "mean_show": "Frakturspalten"
+    },
+    {
+     "hear": [
+      "mehr\\s+fragmentär(\\w*)"
+     ],
+     "mean": "mehrfragmentär$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Mehr fragmentäre"
+     ],
+     "mean_show": "mehrfragmentäre"
+    },
+    {
+     "hear": [
+      "fibrosto(?:s|z)e(\\w*)"
+     ],
+     "mean": "Fibroostose$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Fibrostose"
+     ],
+     "mean_show": "Fibroostose"
+    },
+    {
+     "hear": [
+      "an(?:thro|there|thero)listh?ese(\\w*)"
+     ],
+     "mean": "Anterolisthese$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Anthrolisthese"
+     ],
+     "mean_show": "Anterolisthese"
+    },
+    {
+     "hear": [
+      "regellrecht(\\w*)"
+     ],
+     "mean": "regelrecht$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "regellrechte"
+     ],
+     "mean_show": "regelrechte"
+    },
+    {
+     "hear": [
+      "periarthikulär(\\w*)"
+     ],
+     "mean": "periartikulär$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "periarthikulär"
+     ],
+     "mean_show": "periartikulär"
+    },
+    {
+     "hear": [
+      "semim\\s+suspe[ck]ts?(e[nrsm]?)?"
+     ],
+     "mean": "semi-suspekt$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "semim suspekt"
+     ],
+     "mean_show": "semi-suspekt"
+    },
+    {
+     "hear": [
+      "befund\\s+konstanz(?!\\s*punkt)"
+     ],
+     "mean": "Befundkonstanz",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Befund Konstanz"
+     ],
+     "mean_show": "Befundkonstanz"
+    },
+    {
+     "hear": [
+      "vermehrtes\\s+klausur"
+     ],
+     "mean": "vermehrte Sklerosierung",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "vermehrtes Klausur"
+     ],
+     "mean_show": "vermehrte Sklerosierung"
+    },
+    {
+     "hear": [
+      "fibrosierung(?=\\s+(?:im|am|der|des)\\s+(?:\\w+\\s+){0,3}\\w*(?:sehnen?ansatz|ansatz|sehne))"
+     ],
+     "mean": "Fibroostose",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Fibrosierung am Sehnenansatz"
+     ],
+     "mean_show": "Fibroostose am Sehnenansatz"
+    },
+    {
+     "hear": [
+      "rechtszeitig"
+     ],
+     "mean": "rechtsseitig",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "rechtszeitig"
+     ],
+     "mean_show": "rechtsseitig"
+    },
+    {
+     "hear": [
+      "(?<=\\smm\\s)rechtzeitig"
+     ],
+     "mean": "rechtsseitig",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "5 mm rechtzeitig"
+     ],
+     "mean_show": "5 mm rechtsseitig"
+    },
+    {
+     "hear": [
+      "(?:neue\\s+zelle|neu\\s?zelle)(?!\\s*(?:n|in|im|mit)(?!\\w))"
+     ],
+     "mean": "neue Zeile",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "neue Zelle",
+      "Neuzelle"
+     ],
+     "mean_show": "neue Zeile"
+    },
+    {
+     "hear": [
+      "TT(?=\\s*(?::|doppelpunkt|\\{doppelpunkt\\}))"
+     ],
+     "mean": "DD",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "TT:"
+     ],
+     "mean_show": "DD:"
+    },
+    {
+     "hear": [
+      "neuzeitlich\\w*(?=\\s+[\\wäöü])"
+     ],
+     "mean": "neue Zeile",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "neuzeitliche"
+     ],
+     "mean_show": "neue Zeile"
+    },
+    {
+     "hear": [
+      "(?<=gut\\s)ein\\s+separiere"
+     ],
+     "mean": "einsehbare",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "gut ein separiere"
+     ],
+     "mean_show": "gut einsehbare"
+    },
+    {
+     "hear": [
+      "kalkifikation(\\w*)"
+     ],
+     "mean": "Kalzifikation$1",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Kalkifikation"
+     ],
+     "mean_show": "Kalzifikation"
+    },
+    {
+     "hear": [
+      "befund\\s*konstanz\\s*punkt"
+     ],
+     "mean": "Befundkonstanz.",
+     "mode": "auto",
+     "regex": true,
+     "show": [
+      "Befund Konstanzpunkt"
+     ],
+     "mean_show": "Befundkonstanz."
+    },
+    {
+     "hear": [
+      "keiner(?=\\s+(?-i:[a-zäöü]\\w{3,}er)\\s+(?-i:[A-ZÄÖÜ]))"
+     ],
+     "mean": "kleiner / kein",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "keiner … (Hauptwort)"
+     ],
+     "mean_show": "kleiner / kein"
+    },
+    {
+     "hear": [
+      "keines(?=\\s+(?-i:[a-zäöü]\\w{3,}es)\\s+(?-i:[A-ZÄÖÜ]))"
+     ],
+     "mean": "kleines / kein",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "keines … (Hauptwort)"
+     ],
+     "mean_show": "kleines / kein"
+    },
+    {
+     "hear": [
+      "keiner(?=\\s+(?-i:[A-ZÄÖÜ]\\w*(?:sporn|osteophyt|polyp|erguss)))"
+     ],
+     "mean": "kleiner / kein",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "keiner Fersensporn"
+     ],
+     "mean_show": "kleiner / kein"
+    },
+    {
+     "hear": [
+      "(?:de)?m(?:äß|äss|ass)ig\\s+gerade\\s+gehen"
+     ],
+     "mean": "mäßiggradige",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "mäßig gerade gehen"
+     ],
+     "mean_show": "mäßiggradige"
+    },
+    {
+     "hear": [
+      "laterotorales(?:\\s+der)?"
+     ],
+     "mean": "laterodorsal des",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "laterotorales der"
+     ],
+     "mean_show": "laterodorsal des"
+    },
+    {
+     "hear": [
+      "os?teo\\s+überlegst"
+     ],
+     "mean": "Os tibiale externum",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "Osteo überlegst"
+     ],
+     "mean_show": "Os tibiale externum"
+    },
+    {
+     "hear": [
+      "hypostose"
+     ],
+     "mean": "Hyperostose",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "Hypostose"
+     ],
+     "mean_show": "Hyperostose"
+    },
+    {
+     "hear": [
+      "loslösung(?=\\s+beträgt)"
+     ],
+     "mean": "Loge / Ausgangsstelle",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "Loslösung"
+     ],
+     "mean_show": "Loge / Ausgangsstelle"
+    },
+    {
+     "hear": [
+      "tuberculus"
+     ],
+     "mean": "Tuberculum",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "Tuberculus"
+     ],
+     "mean_show": "Tuberculum"
+    },
+    {
+     "hear": [
+      "beisetz"
+     ],
+     "mean": "beidseits",
+     "mode": "hint",
+     "regex": true,
+     "show": [
+      "Beisetz"
+     ],
+     "mean_show": "beidseits"
+    }
+   ]
+  }
+ }
 }

@@ -25,11 +25,13 @@ for _p in (r"C:\RaK\kaiscribe_lernen\prog\bruecke", r"C:\RaK\kaiscribe_lernen\pr
         sys.path.insert(0, _p)
 import kern  # noqa: E402
 import misheard  # noqa: E402
+import person_lernen  # noqa: E402
 
 DB = r"C:\RaK\kaiscribe_lernen\daten\lernen.db"
 NAMEN = os.path.expandvars(r"%LOCALAPPDATA%\chirp_fw\namen_cache.json")
 DE50K = [r"C:\RaK\chirp_fw\prog\de_50k.txt", os.path.join(HIER, "de_50k.txt")]
 LOG = r"X:\KaiScribe\Programm\rakscribe.log"
+UEBUNG = r"C:\RaK\kaiscribe_uebung"
 A = sys.argv[1:]
 SEIT = A[A.index("--seit") + 1] if "--seit" in A else "20261110"
 LISTE = A[A.index("--liste") + 1] if "--liste" in A else os.path.join(HIER, "misheard_words.json")
@@ -98,9 +100,10 @@ def main():
             "SELECT nr, benutzer, kuerzel_cas, erst_zeit, stt, final FROM faelle WHERE status='final' AND stt IS NOT NULL "
             "AND stt<>'' AND final IS NOT NULL AND final<>'' AND erst_zeit >= ?", (seit,)):
         kz = (ben or kc or "?").strip().lower()
-        paare.append({"nr": nr, "kuerzel": kz, "stt": misheard.apply(stt, comp), "final": fin})
+        paare.append({"nr": nr, "kuerzel": kz, "stt": misheard.person_anwenden(misheard.apply(stt, comp), kz, liste),
+                      "final": fin})
         rpaare.append({"nr": nr, "erst_datum": time.strftime("%Y-%m-%d", time.localtime(ez)), "stt_roh": stt,
-                       "final": fin})
+                       "final": fin, "kuerzel": kz})
     d["paare"] = len(paare)
     d["paare_kuerzel"] = {k: sum(1 for p in paare if p["kuerzel"] == k) for k in sorted({p["kuerzel"] for p in paare})}
     if paare:
@@ -136,22 +139,50 @@ def main():
     else:
         roh = kern.kandidaten(paare, maske=maske,
                               min_diktate=int(A[A.index("--min") + 1]) if "--min" in A else kern.MIN_DIKTATE)
-    kand, n_name = [], 0
-    for k in roh:
-        if any(ist_name(w) for w in kern.woerter(k["hear"] + " " + k["mean"])):
-            n_name += 1
-            continue
-        k["kontexte"] = [c for c in k["kontexte"] if c.get("gehoert") and c.get("endtext")]
-        kand.append(k)
-    d["kandidaten"] = kand
-    d["verworfen_name"] = n_name
+    n_name = 0
+
+    def ohne_namen(roh):
+        nonlocal n_name
+        kand = []
+        for k in roh:
+            if any(ist_name(w) for w in kern.woerter(k["hear"] + " " + k["mean"])):
+                n_name += 1
+                continue
+            k["kontexte"] = [c for c in k["kontexte"] if c.get("gehoert") and c.get("endtext")]
+            kand.append(k)
+        return kand
+    d["kandidaten"] = ohne_namen(roh)
     # Rückfall gelernter Regeln (Regel 5): Schlüssel = gehört + Ziel (Index kann sich zwischen den Läufen verschieben)
     def anwenden(text, regeln):
         return misheard.apply(text, misheard.compile_rules({"rules": regeln}))
     rf = kern.rueckfall(rpaare, liste, anwenden)
     d["rueckfall"] = [dict(z, hear=liste["rules"][i]["hear"], mean=liste["rules"][i]["mean"]) for i, z in rf.items()]
+    # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (Wortlautliste, Übung, Ordi) – nur Kürzel im Zweig "person"
+    d["person"] = {}
+    ziffern = re.compile(r"\d{5,}|\b\d{1,2}\.\d{1,2}\.")
+    for kz in [k for k, v in (liste.get("person") or {}).items() if isinstance(v, dict)]:
+        try:
+            ph = misheard_person(kz, liste, comp, wb, [p for p in paare if p["kuerzel"] == kz], maske)
+            regeln = liste["person"][kz].get("rules") or []
+            rp = kern.rueckfall([dict(p, stt_roh=misheard.apply(p["stt_roh"], comp)) for p in rpaare if p["kuerzel"] == kz],
+                                {"rules": regeln}, anwenden)
+            d["person"][kz] = {"kandidaten": [k for k in ohne_namen(ph) if not ziffern.search(json.dumps(k, ensure_ascii=False))],
+                               "rueckfall": [dict(z, hear=regeln[i]["hear"], mean=regeln[i]["mean"]) for i, z in rp.items()]}
+        except Exception as e:   # noqa: BLE001 – die gemeinsame Liste lernt trotzdem weiter
+            d["person"][kz] = {"kandidaten": [], "rueckfall": [], "fehler": f"{type(e).__name__}: {str(e)[:120]}"}
+    d["verworfen_name"] = n_name
     d["hint_exe"] = hint_exe()
     ausgabe(d)
+
+
+def misheard_person(kz, liste, comp, wb, ordi, maske):
+    sys.path.insert(0, os.path.join(UEBUNG, "prog"))
+    import wortlaut_hoeren as wh   # Wortschatz der Vorlagen/Satz-Bibliothek
+    lex = wh.lexikon(os.path.join(UEBUNG, "prog", "ks"))
+    if len(lex) < 2000 or len(wb) < 10000:
+        raise RuntimeError("Wortschatz fehlt")
+    return person_lernen.sammeln(kz, ordi, UEBUNG, lambda t: misheard.person_anwenden(misheard.apply(t, comp), kz, liste),
+                                 lambda w: w.lower() in wb or wh.bekannt(w, lex), maske)
 
 
 if __name__ == "__main__":
