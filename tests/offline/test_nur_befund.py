@@ -95,7 +95,7 @@ check("B4 Marken: diktiert farbig, Rest grau", s["diktiert"] and s["grau"] and s
 # ── C Korrektur zieht Beschreibung und Ergebnis mit ──
 s = nb(["Geringgradige Gonarthrose medial.", "Korrigiere mäßiggradige statt geringgradige."])
 # diagnose-beschreibung-n1 (Georg 16.12.2026): Befund = Beschreibung (K&L-Standardsatz), Ergebnis = Diagnose + Seite + K&L
-KL3 = "Medial mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+KL3 = "Medial mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung."
 ERG3 = "Mäßiggradige Gonarthrose rechts medial (Arthrose Grad 3 nach Kellgren & Lawrence)."
 check("C1 korrigiere → Befund UND Ergebnis", KL3 in bef(s["text"]) and erg(s["text"]) == ERG3
       and "Korrigiere" not in s["text"], s["text"])

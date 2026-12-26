@@ -162,7 +162,7 @@ with F._eingesetzt():
     st = s.ereignis(NBS.ereignis_aus(TD), s.letzter)
     bef, erg = st.text.split("## Befund", 1)[1].split("## Ergebnis")[0], st.text.rsplit("## Ergebnis", 1)[1]
     satz = "Mäßige medial betonte Femoropatellararthrose rechts"
-    kl3 = "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+    kl3 = "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung."
     check("T1 Testdiktat: Beschreibung (K&L Grad 3, femoropatellar) im Befund, Diagnose wörtlich + K&L im Ergebnis, nicht rot",
           kl3 in bef and "arthrose" not in bef.lower() and erg.strip().startswith(satz + " (Arthrose Grad 3 nach Kellgren")
           and not st.rot, st.text)
