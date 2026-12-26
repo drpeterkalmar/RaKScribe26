@@ -3,7 +3,8 @@
 //   cd web_app && node --experimental-strip-types --no-warnings wortlaut_test.mjs
 import { readFileSync } from 'node:fs';
 import { PausenWaechter, PAUSE_MS, OHNE_SPRACHE_MS, MAX_AUFNAHME_MS, rmsVon, fortschritt, blattFortschritt, naechsteOffene, zeilenArt,
-  zeilenHinweise, wortGetroffen, WortlautDienst, codeAusHash, sagText, fehltText, umgeschaltet, hoerText, verstandenGruppen } from './src/wortlaut/wortlaut.ts';
+  zeilenHinweise, wortGetroffen, WortlautDienst, codeAusHash, sagText, fehltText, umgeschaltet, hoerText, verstandenGruppen,
+  textFortschritt, geuebtFortschritt, naechsteUngeuebte, ersteSeite } from './src/wortlaut/wortlaut.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -79,6 +80,21 @@ check(rufe[5][3].trotzdem === true && !('trotzdem' in rufe[3][3]) && rufe[6][3].
   const g = verstandenGruppen([p('HTB', 'H-TEP', 'x'), p('mäßig gerade', 'mäßiggradig', 'x'), p('a', 'b', 'y')]);
   check(g.length === 2 && g[0].text === 'gehört: HTB → verstanden: H-TEP · gehört: mäßig gerade → verstanden: mäßiggradig' && verstandenGruppen(undefined).length === 0, 'gehört → verstanden, je Aufnahme ein Knopf', g);
   check(hoerText({ andere: 'Meniskusriss', unklar: ['x'] }).startsWith('Andere Diagnose') && hoerText({ andere: '', unklar: ['HTB'] }).includes('HTB') && hoerText(null) === '', 'Hinweis andere Diagnose / unklar');
+}
+// ── „Alle Befunde“ (nur Text) + Aussprache (kaiscribe-wortlaut-alle-befunde-n1) ──
+{
+  const t = (bestaetigt) => ({ q: 'vorschlag', b: [], e: [], n: [], bestaetigt, zurueck: false });
+  const a = { reihe: ['a', 'b', 'c'], texte: { a: t(true), b: t(false), c: t(false) }, aussprache: {}, geuebt: ['a'] };
+  check(JSON.stringify(textFortschritt(a)) === '{"erledigt":1,"gesamt":3}' && ersteSeite(a) === 41, 'Alle Befunde: Fortschritt, erste offene Zeile im Bild');
+  const g = new Set(['a', 'c']);
+  check(JSON.stringify(geuebtFortschritt([...b2.zeilen, z('a')], g)) === '{"erledigt":2,"gesamt":4}' && naechsteUngeuebte(b2, g, 'a') === 'd' && naechsteUngeuebte(b2, new Set(['a', 'c', 'd', 'e']), 'a') === null,
+    'Aussprache: geübt je Schlüssel einmal, nächste ungeübte Zeile');
+  const vorher = rufe.length;
+  await d.text('k', { was: 'passt' }); await d.text('k', { was: 'satz', teil: 'B', alt: 'Alt.', neu: 'Neu.' });
+  await d.aussprache('k', { diktat: 'HTB' }); await d.aussprache('k', { entlernen: 'HTB' });
+  const x = rufe.slice(vorher);
+  check(x[0][0].endsWith('/api/wortlaut/text') && x[0][3].was === 'passt' && x[1][3].teil === 'B' && x[2][0].endsWith('/api/wortlaut/aussprache')
+    && x[2][3].diktat === 'HTB' && !('was' in x[2][3]) && x[3][3].entlernen === 'HTB', 'Text und Aussprache gehen getrennte Wege', x);
 }
 let msg = '';
 try { await d.liste(); } catch (e) { msg = e.message; }

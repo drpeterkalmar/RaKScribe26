@@ -30489,6 +30489,502 @@
    "soll": "## Nasennebenhöhlen\n\n## Befund\nDie Nasennebenhöhlen und die Nasenhaupthöhle sind bei mittelständigem Nasenseptum regelrecht geformt und symmetrisch angelegt. Sie weisen eine normale Pneumatisation und Strahlentransparenz auf. Die Konturen sind glatt und scharf abgrenzbar. Das mitdargestellte Schädelskelett ist unauffällig. Keine röntgenschattengebenden Fremdkörper. Keros Typ 2.\n\n## Ergebnis\nKeros Typ 2.",
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "TX-DIAGNOSE",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "texte-beide-richtungen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Spondylose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Spondylophytenbildung L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßiggradige Spondylose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-BESCHREIBUNG",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "texte-beide-richtungen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondylophytenbildung L2/L3."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Hochgradige Spondylophytenbildung L2/L3. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Spondylose L2/L3.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-BEIDES",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "texte-beide-richtungen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondylophytenbildung L4/L5. Mäßiggradige Spondylose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Hochgradige Spondylophytenbildung L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Mäßiggradige Spondylose L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Hochgradige Spondylophytenbildung L4/L5.\n2. Mäßiggradige Spondylose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-VERNEINT",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "texte-beide-richtungen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Spondylose."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Keine Spondylose.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-OHNE-PASST",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "texte-beide-richtungen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Spondylose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": false,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Spondylose L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßiggradige Spondylose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-KP-OHNE-QUELLE",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "texte-beide-richtungen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Spondylose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Spondylose L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßiggradige Spondylose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-BEFEHL",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "texte-befehl-uebernehmen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Spondylose L4/L5. Die Beschreibung der Spondylose übernehmen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Spondylophytenbildung L4/L5. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßiggradige Spondylose L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-HOERFEHLER",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "aussprache-sofort-lernen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondilophütenbildung L2/L3."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": [
+     {
+      "hear": [
+       "Spondilophütenbildung"
+      ],
+      "mean": "Spondylophytenbildung",
+      "mode": "auto",
+      "source": "aussprache 2026-12-26",
+      "zeile": "lws|wirbelkörper|spondylose"
+     }
+    ]
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Hochgradige Spondylophytenbildung L2/L3. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Spondylose L2/L3.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "TX-HOERFEHLER-NICHT-GELERNT",
+   "herkunft": "synthetisch – kaiscribe-wortlaut-alle-befunde-n1",
+   "regeln": [
+    "aussprache-sofort-lernen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochgradige Spondilophütenbildung L2/L3."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Hochgradige Spondilophütenbildung L2/L3.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nHochgradige Spondilophütenbildung L2/L3.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

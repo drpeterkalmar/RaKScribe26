@@ -4765,7 +4765,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                         or (_NB_WEITER and _NB_SCHLUSS.match(rumpf.strip())):   # n7 (RH114): „Zweitens sonst keine
                     teile[i]["bestaetigt"] = True                                  # Auffälligkeiten.“
                     continue
-        if alle_punkte and _NB_ORGAN and _NB_WEITER and not relevant(rumpf) and (
+        if alle_punkte and _NB_ORGAN and _NB_WEITER and not text_wl and not relevant(rumpf) and (
                 not br.has_pathology(rumpf) or (vn_an and vorlagen_normalsatz(rumpf))):
             # n9 (Gutachter g5 kp RH81/RH80/RH6): diktierter Normalsatz – auch mit „Zweitens“ und ohne Regionswort –
             # ersetzt den Normalsatz desselben Organs/Gefäßes wörtlich (vorher standen beide nebeneinander)

@@ -6467,6 +6467,56 @@
      "LB2-FRAKTUR-NORMALSATZ-1"
     ]
    }
+  },
+  {
+   "id": "texte-beide-richtungen",
+   "titel": "Bestätigter Text aus „Alle Befunde“ gilt im Übungsdiktat in beide Richtungen: Diagnose → Beschreibung dazu, Beschreibung → Diagnose ins Ergebnis, beides diktiert → wie diktiert; Seite, Höhe, Grad nur aus dem Diktat; vor „Passt“ gilt nichts",
+   "quelle": "Georg Riegler 26.12.2026 17:50–18:11 („das eine ist die Diagnose das andere der Befundtext. Das muss in beide Richtungen funktionieren“, „ja baue es“; kaiscribe-wortlaut-alle-befunde-n1)",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def treffer(",
+     "def _fuellen("
+    ],
+    "tools/uebung/befund_kette.py": [
+     "bt.QUELLE.set(texte or None)"
+    ]
+   }
+  },
+  {
+   "id": "texte-befehl-uebernehmen",
+   "titel": "„(Die) Beschreibung (der …) übernehmen“ ist ein Befehl: setzt die hinterlegte Beschreibung ein, steht nie im Befund, wird nie gelernt",
+   "quelle": "Georg Riegler 26.12.2026 17:50–18:11 („das eine ist die Diagnose das andere der Befundtext. Das muss in beide Richtungen funktionieren“, „ja baue es“; kaiscribe-wortlaut-alle-befunde-n1)",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def befehl_ausfuehren("
+    ],
+    "tools/uebung/wortlaut_texte.py": [
+     "def befehl("
+    ]
+   }
+  },
+  {
+   "id": "aussprache-sofort-lernen",
+   "titel": "Übrige Reiter der Wortlautliste nur Aussprache: falsch Gehörtes wird sofort gelernt (nur, was kein sinnvolles Wort ist; nie Seite, Zahl, Grad, Höhe, Verneinung), der Text ändert sich dabei nie, ein anderer Satz lernt nichts",
+   "quelle": "Georg Riegler 26.12.2026 17:50–18:11 („das eine ist die Diagnose das andere der Befundtext. Das muss in beide Richtungen funktionieren“, „ja baue es“; kaiscribe-wortlaut-alle-befunde-n1)",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "tools/uebung/wortlaut_texte.py": [
+     "def lernen(",
+     "def _geschuetzt("
+    ],
+    "source_code/befund_texte.py": [
+     "def hoerfehler("
+    ]
+   }
   }
  ],
  "verworfen": [

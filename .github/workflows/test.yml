@@ -319,6 +319,8 @@ jobs:
         run: python tests/offline/test_wortlaut_antippen.py
       - name: Wortlautliste – jeden Satz schreiben/sprechen, „trotzdem“, Zurück, Hörfehler verstehen (kaiscribe-wortlaut-frei-n1)
         run: python tests/offline/test_wortlaut_frei.py
+      - name: Wortlautliste – „Alle Befunde“ nur Text, Aussprache lernt sofort, Texte in beide Richtungen (kaiscribe-wortlaut-alle-befunde-n1)
+        run: python tests/offline/test_wortlaut_texte.py
       - name: Übung – Reiter „Wortlautliste“ Web (Pause stoppt, nächste offene Zeile, Sperre) (kaiscribe-wortlaut-training-n1)
         working-directory: web_app
         run: node --experimental-strip-types --no-warnings wortlaut_test.mjs

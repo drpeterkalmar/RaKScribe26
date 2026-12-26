@@ -389,7 +389,9 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=
         for zi, a, e, y in _saetze(t, ng._rest_abschnitt(t)[0 if s.get("teil") == "B" else 1]):
             nr = ng._NUM.match(y)
             rumpf = y[nr.end():] if nr else y
-            n = satz_uebertragen(s.get("alt") or "", s.get("neu") or "", rumpf, " ".join(d for d in dikt if passt(k, d))) if norm(rumpf) else None
+            if "mit multiplen Osteophyten" in rumpf:         # die Hausform „mäßigen“ (rg) setzt die Kette erst danach ein
+                s_alt = s_alt.replace("mit mäßigen Osteophyten", "mit multiplen Osteophyten")
+            n = satz_uebertragen(s_alt, s.get("neu") or "", rumpf, " ".join(d for d in dikt if passt(k, d))) if norm(rumpf) else None
             if n is None:
                 continue
             z = t["zeilen"][zi]

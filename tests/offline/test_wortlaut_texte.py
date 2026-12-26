@@ -100,6 +100,13 @@ r = diktat("Keine Spondylose")
 check("C Gegenprobe: verneint → keine Beschreibung", "Spondylophytenbildung" not in r, r)
 r = diktat(SATZ, uebung="rg")
 check("C auch im ganzen Diktat", "Mäßiggradige Spondylophytenbildung L4/L5." in r, r)
+r = diktat(SATZ, k="kp", uebung="rg")
+check("C kp-Fall, rg angemeldet: Georgs Texte gelten", "Mäßiggradige Spondylophytenbildung L4/L5." in r, r)
+ST = "abdomen|leber|steatosis hepatis"
+text(ST, was="passt")
+r = diktat("Mäßiggradige Steatosis hepatis", l="abd")
+check("C bestätigter Text ist kein Normalsatz: Ergebnis = Diagnose, nie „Unauffälliger Befund“",
+      "Steatosis hepatis" in ergebnis(r) and "Unauffälliger" not in ergebnis(r), r)
 check("C kp unverändert", WM.befund_quelle(D.basis, "kp") is None and diktat(SATZ, k="kp", mit=False) == F.nur_befund(
     [{"art": "diktat", "text": SATZ}], [dict(T.LEISTUNGEN["lws"])], None, kuerzel="kp")["text"])
 

@@ -48,6 +48,7 @@
   "7",
   "8",
   "9",
+  "aussprache-sofort-lernen",
   "cas-andere-art-nicht-diktiert",
   "diagnose-beschreibt",
   "diagnose-name-woertlich",
@@ -375,6 +376,8 @@
   "senf-ohne-wort",
   "stellung-zuerst",
   "stt-risiko-schreibraum",
+  "texte-befehl-uebernehmen",
+  "texte-beide-richtungen",
   "uebung-geruest-neuer-befund",
   "uebung-paritaet-gate",
   "uebung-ueberschriften-fett",
@@ -3496,6 +3499,42 @@
   },
   "LB2-KP-3": {
    "fp": "5e3cf97fa83931c6",
+   "vermerk": ""
+  },
+  "TX-DIAGNOSE": {
+   "fp": "cc6f2d09f668c2f3",
+   "vermerk": ""
+  },
+  "TX-BESCHREIBUNG": {
+   "fp": "a794fc4876e387b8",
+   "vermerk": ""
+  },
+  "TX-BEIDES": {
+   "fp": "2e030f7752dcef43",
+   "vermerk": ""
+  },
+  "TX-VERNEINT": {
+   "fp": "76f5fc4a13974552",
+   "vermerk": ""
+  },
+  "TX-OHNE-PASST": {
+   "fp": "d040d4fe6a0ecde1",
+   "vermerk": ""
+  },
+  "TX-KP-OHNE-QUELLE": {
+   "fp": "86534f87e2763d92",
+   "vermerk": ""
+  },
+  "TX-BEFEHL": {
+   "fp": "9c6657fc0749c078",
+   "vermerk": ""
+  },
+  "TX-HOERFEHLER": {
+   "fp": "902e111b3dd8fec3",
+   "vermerk": ""
+  },
+  "TX-HOERFEHLER-NICHT-GELERNT": {
+   "fp": "7286204601531c12",
    "vermerk": ""
   }
  },

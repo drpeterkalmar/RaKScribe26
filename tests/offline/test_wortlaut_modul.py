@@ -277,7 +277,7 @@ baum = ast.parse((UE / "wortlaut_modul.py").read_text(encoding="utf-8"))
 imp = {a.name for n in ast.walk(baum) if isinstance(n, ast.Import) for a in n.names} | \
       {n.module for n in ast.walk(baum) if isinstance(n, ast.ImportFrom)}
 check("SPERRE statisch: wortlaut_modul nur Stdlib + befund_kette",
-      imp <= {"__future__", "datetime", "json", "mimetypes", "os", "re", "threading", "hashlib", "befund_kette", "wortlaut_hoeren"}, imp)
+      imp <= {"__future__", "datetime", "json", "mimetypes", "os", "re", "threading", "hashlib", "befund_kette", "wortlaut_hoeren", "wortlaut_texte"}, imp)
 baum_h = ast.parse((UE / "wortlaut_hoeren.py").read_text(encoding="utf-8"))
 imp_h = {a.name for n in ast.walk(baum_h) if isinstance(n, ast.Import) for a in n.names} | \
         {n.module for n in ast.walk(baum_h) if isinstance(n, ast.ImportFrom)}
@@ -286,7 +286,7 @@ roh_m = (UE / "wortlaut_modul.py").read_text(encoding="utf-8")
 check("SPERRE statisch: kein exec/eval/os.system", not any(x in roh_m for x in ("os.system(", "startfile(", "eval(", "exec(", "__import__(")))
 roh_d = (UE / "uebung_dienst.py").read_text(encoding="utf-8")
 check("EIGENSTÄNDIG: Dienst kennt das Modul nur über die Haken (Import optional, zustaendig/get/post/index_einhaengen)",
-      roh_d.count("WM.") == 5 and "except ImportError" in roh_d and "WM = None" in roh_d, roh_d.count("WM."))
+      roh_d.count("WM.") == 6 and "except ImportError" in roh_d and "WM = None" in roh_d, roh_d.count("WM."))
 for d_ in ("uebung.ts", "App.tsx", "nurBefund.ts", "uebungKette.ts"):
     check(f"EIGENSTÄNDIG: web_app/src/{d_} kennt den Reiter nicht", "wortlaut" not in (ROOT / "web_app" / "src" / d_).read_text(encoding="utf-8").lower())
 vm = (UE / "vm_uebung.py").read_text(encoding="utf-8")

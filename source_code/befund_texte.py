@@ -204,7 +204,7 @@ def _fuellen(vorlage, d, titel, befundteil):
                 else (" " if eh[:1] not in ("°", "%", "") else "") + eh), t, count=1)
     elif n:
         t = re.sub(r"\s*\([^()]*<Wert>[^()]*\)", "", t)
-        t = re.sub(r"<Wert>\s?(?:mm|cm)\s+(?:große[rns]?|messende[rns]?)\s+", "", t)
+        t = re.sub(r"(?:bis\s+)?(?:maximal\s+)?<Wert>\s?(?:mm|cm)?\s+(?:große[rns]?|messende[rns]?)\s+", "", t)
         t = re.sub(r"\s+(?:um|mit|von)\s+<Wert>\s?(?:mm|cm|°)?", "", t)
         if "<Wert>" in t:
             return None
@@ -249,6 +249,10 @@ def _fuellen(vorlage, d, titel, befundteil):
         if "<Seite>" in t:
             if re.search(r"(?:des|der|dem)\s+<Seite>", t) and s == "beidseits":
                 return None
+            t = re.sub(r"((?:im|am)\s+)<Seite>(?=\s+[A-ZÄÖÜ])", lambda m: m.group(1) + ("rechten" if s == "rechts" else "linken"), t, flags=re.I) \
+                if s != "beidseits" else t
+            t = re.sub(r"(^|\.\s+)(Der|Die|Das)\s+<Seite>(?=\s+[A-ZÄÖÜ])", lambda m: f"{m.group(1)}{m.group(2)} {'rechte' if s == 'rechts' else 'linke'}", t) \
+                if s != "beidseits" else t
             t = re.sub(r"((?:des|der|dem)\s+)<Seite>", lambda m: m.group(1) + ("rechten" if s == "rechts" else "linken"), t)
             t = t.replace("<Seite>", s)
         elif not re.search(rf"(?<!\w){s}(?!\w)" if s != "beidseits" else r"(?<!\w)(?:beid|bds)", t, re.I):
@@ -260,6 +264,8 @@ def _fuellen(vorlage, d, titel, befundteil):
     g = list(d["grade"])
     if len(g) > max(n, 1):
         return None
+    if g and not n and re.match(re.escape(g[0]), t, re.I):          # Vorlage nennt den Grad schon („Diskrete Rotation …“)
+        g = []
     if g and not n:
         t = "<Grad> " + (t[:1].lower() + t[1:] if re.match(r"[A-ZÄÖÜ][a-zäöüß]+(?:e[rs]?|t)\s+(?:[A-ZÄÖÜ][a-zäöüß]{3}|[a-zäöüß]{4,}(?:e|er|es)\s)", t) else t)
         n = 1
@@ -280,6 +286,7 @@ def _fuellen(vorlage, d, titel, befundteil):
             e = {"e": "er", "er": "em", "es": "em"}[e] if not _PLURAL.search((re.findall(rf"[A-ZÄÖÜ][{_W}-]+", danach) or [""])[0]) else "en"
         satzanfang = not t[:i].strip() or t[:i].rstrip().endswith(".")
         t = t[:i] + (w[:1].upper() + w[1:] if satzanfang else w) + e + danach
+    t = re.sub(r"(?<!\w)(auf Höhe|in Höhe) (?:auf|in) Höhe(?!\w)", r"\1", t)
     t = re.sub(r"\s+([.,;)])", r"\1", re.sub(r"\s{2,}", " ", t)).strip()
     if "<" in t or not re.search(rf"[{_W}]{{3}}", t):
         return None

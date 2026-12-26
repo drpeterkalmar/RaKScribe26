@@ -137,6 +137,8 @@ def exe_ist(f, fall):
         # diagnose-beschreibung-n1: Beschreibungs-Schritt an wie in EXE und Übung (Antworten von der Attrappe, ≡ Browser)
         ant = {}
         kw = {"uebung": fall["uebung"]} if fall.get("uebung") else {}     # ganzes-diktat-n1: angemeldetes Kürzel der Übung
+        if fall.get("texte"):                       # wortlaut-alle-befunde-n1: bestätigte Texte des angemeldeten Arztes
+            kw["texte"] = fall["texte"]
         for _r in range(6 if kw else 3):
             st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
                               senf=fall.get("senf"), antworten=ant, basis=fall.get("basis") or "", **kw) or {}
