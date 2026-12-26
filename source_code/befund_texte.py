@@ -1,0 +1,491 @@
+"""Bestätigte Texte aus „Alle Befunde“ in beide Richtungen (kaiscribe-wortlaut-alle-befunde-n1, Georg Riegler 26.12.2026).
+
+Georg: „das eine ist die Diagnose das andere der Befundtext. Das muss in beide Richtungen funktionieren.“
+  Diagnose diktiert      → Beschreibung in den Befund, Diagnose ins Ergebnis
+  Beschreibung diktiert  → Diagnose ins Ergebnis, wenn genau eine passt
+  beides diktiert        → wie diktiert (hier: None)
+Grad, Seite, Höhe und Maß kommen NUR aus dem Diktat. Was hier nicht restlos verstanden wird (ein fremdes Wort im Satz,
+Verneinung, Verdacht, Zustand nach …, zwei mögliche Diagnosen), bleibt wörtlich wie diktiert.
+
+Quelle ist eine Contextvar (QUELLE), die nur der Übungsdienst setzt (befund_kette): bestätigte Zeilen des angemeldeten Arztes.
+Ohne Quelle – Ordi, kp – liefert jede Funktion nichts, der Text bleibt Zeichen für Zeichen gleich.
+  QUELLE = {"texte": [{key, region, befund, b, e, namen: [..], weg: [Satz ..], aktiv, grad}], "regeln": [Einträge für
+            wortlaut_regeln], "hoerfehler": [Regeln wie misheard_words.json → person]}
+Einhängen: satz_bibliothek.klassifikation (Dateiende) – damit gilt es im Einzelbefund und im ganzen Diktat gleich.
+Tests: tests/offline/test_befund_texte.py
+"""
+from __future__ import annotations
+
+import contextvars
+import difflib
+import re
+
+QUELLE: contextvars.ContextVar = contextvars.ContextVar("befund_texte", default=None)
+
+_W = r"A-Za-zÄÖÜäöüß"
+_REGION = {
+    "lws": r"LWS|lendenwirbel", "hws": r"HWS|halswirbel", "bws": r"BWS|brustwirbel",
+    "wirbelsäule gesamt": r"wirbelsäule", "hüfte/becken": r"hüft|becken|sacroiliac|iliosakral|ISG", "knie": r"knie|patella",
+    "fuß": r"fuß|fuss|füße|zehe|calcaneus|sprunggelenk|OSG", "hand": r"hand|finger|daumen|hände",
+    "schulter": r"schulter|clavic|klavik", "ellbogen/unterarm": r"ell(?:en)?bogen|unterarm", "thorax": r"thorax|lunge|rippe",
+    "abdomen": r"abdom|oberbauch|unterbauch|niere", "schädel/gesicht": r"schädel|gesicht|nase|nebenhöhl|panorama|zahn|kiefer|NNH",
+    "gefäß-duplex": r"duplex|carotis|gefäß|venen|arterien", "weichteil-sono": r"weichteil", "schilddrüse/hals": r"schilddrüse|hals",
+    "nerven-sono": r"nerv|karpal", "ganzbein": r"ganzbein|beinachse|beinganz",
+}
+_NICHT = re.compile(
+    r"(?<![\wäöüß])(?:kein\w*|ohne|verdacht\w*|v\.?\s?a|fraglich\w*|möglich\w*|dd|differen[tz]\w*|ausschlu\w+|konsolidiert\w*|verheilt\w*|"
+    r"operiert\w*|bekannt\w*|vergleich\w*|unverändert\w*|vor(?:aufnahme|untersuchung|befund)\w*|oder|bzw|eher|empfohlen|falls|regelrecht\w*|"
+    r"unauffällig\w*|normal\w*|altersentsprechend\w*|zunahme|abnahme|progredien\w*|neu)(?![\wäöüß])|\?|:", re.I)
+_STATUS = re.compile(r"(?<![\wäöüß])(?:zustand\s+nach|status\s+post|z\.\s?n\.?|st\.\s?p\.?|liegende\w*)(?![\wäöüß])", re.I)
+# Grad-Wörter: Stamm, gebeugt nur, was hier steht. „bis“ verbindet zwei Stufen zu einer Angabe.
+_G = (r"(?:(?:gering|mäßig|mässig|mittel|hoch|höher|höchst|leicht)gradig|mäßig|mässig|gering(?:fügig)?|leicht|deutlich|stark|ausgeprägt|"
+      r"schwer|massiv|fortgeschritten|beginnend|inzipient|initial|diskret|minimal|dezent|zart|klein|groß|flachbogig|angedeutet|grenzwertig)")
+_GRAD = re.compile(rf"(?<![\w{_W}-])(?:(?:gering|mäßig|mässig|mittel)-?\s+bis\s+)?{_G}(e[nrms]?)?(?:\s+bis\s+{_G}(?:e[nrms]?)?)?(?![\w{_W}])", re.I)
+_FLACH = re.compile(r"(?<![\wäöüß])flach(?=\s+(?:(?:rechts|links)-?\s?)?(?:konvex|s-förmig))", re.I)
+_WIRBEL = r"(?:HWK|BWK|LWK|SWK|Th|C|L|S)\s?\d{1,2}(?:\s?[/-]\s?(?:HWK|BWK|LWK|SWK|Th|C|L|S)?\s?\d{1,2})?"
+_ABSCHN = (r"(?:(?:in|an|auf)\s+)?(?:de[rn]|allen|beiden|mehreren)?\s*(?:(?:ober|unter|mittler|caudal|kaudal|cranial|kranial)e[nr]\s+)?"
+           r"(?:LWS|BWS|HWS|Segmenten|Etagen|Lendenwirbelsäule|Brustwirbelsäule|Halswirbelsäule)(?:-?\s?(?:Abschnitte?n?|Drittels?|Segmente?n?))?")
+_HOEHE = re.compile(rf"(?<![\w{_W}])(?:(?:in\s+(?:den\s+)?Höhen?|auf\s+Höhe|im\s+Segment|in\s+den\s+Segmenten|bei|von)\s+)?{_WIRBEL}"
+                    rf"(?:\s*(?:,|und|sowie|bis|gegenüber|zu|-|/)\s*{_WIRBEL})*(?![\w{_W}])|"
+                    rf"(?<![\w{_W}]){_ABSCHN}(?![\w{_W}])|(?<![\w{_W}])(?:multisegmental|mehrsegmental|lumbosacral|lumbosakral)(?![\w{_W}])")
+_KONVEX = re.compile(r"(rechts|links)\s*-?\s*(?=konvex)", re.I)
+_SEITE = re.compile(r"(?<![\wäöüß])(?:(?:auf\s+der\s+)?(rechts|links|beidseits|beiderseits|bds\.?|rechtsseitig|linksseitig|beidseitig)(?:e[nrms]?)?"
+                    r"|(rechte|linke)[nrms]?(?:\s+Seite)?)(?![\wäöüß])", re.I)
+_WERT = re.compile(rf"(?<![\w{_W}.,/])(?:ca\.\s*)?(\d+(?:[.,]\d+)?(?:\s?[x×]\s?\d+(?:[.,]\d+)?)*)\s?(mm|cm|°|%ige[rnms]?|%|Grad(?!\s?\d)|Jahren?|Monaten?)?(?![\w{_W}])")
+_STRAHL = re.compile(rf"(?<![\w{_W}])(?:Strahl\s+)?((?:Dig(?:itus|iti|\.)?\s*)?(?:VIII|VII|VI|IV|V|III|II|I|[1-5]\.)(?:\s*(?:,|und|bis|-)\s*(?:IV|V|III|II|I|[1-5]\.))*)"
+                     rf"(?:\s*(?:Strahls?|Zehe|Finger))?(?![\w{_W}])")
+_KL = re.compile(r"\s*\(?(?:Arthrose\s+)?(?:Grad\s*(?:\d|I{1,3}|IV)\s*)?(?:nach\s+)?Kellgren\s*(?:&|und|-)?\s*Lawrence(?:\s*Grad\s*\d)?\)?", re.I)
+_FUELL = set("der die das des dem den ein eine einer eines einem einen und sowie mit bei im in am an auf von vom zur zum nach um ist sind zeigt "
+             "zeigen sich liegt vor besteht bestehen findet finden als jeweils bild einem zeichen degenerativ deformierend mitabgebildet".split())
+_LEER_KERN = {"unauffällig", "regelrecht", "normal", "befund", "veränderung", "technik", "messwert"}
+_ERSATZ = ((r"ß", "ss"), (r"disko", "disco"), (r"chondrosis", "chondros"), (r"sakr", "sacr"), (r"kaud", "caud"), (r"kran", "cran"), (r"koxar", "coxar"),
+           (r"kort", "cort"), (r"gelenkss?palt", "gelenkspalt"), (r"gelenks", "gelenk"), (r"zwischenwirbelr[aä]um", "intervertebralraum"), (r"räum", "raum"),
+           (r"phytenbildung", "phyt"), (r"patholog", "path"), (r"spondylosis?\s+deformans", "spondylose"))
+_PARTIZIP = re.compile(r"^(?:erhöht|vermehrt|vermindert|verstärkt|vertieft|verdickt|abgeflacht|eingeengt|elongiert|verbreitert|reduziert|erweitert|gefüllt|"
+                       r"verschmälert|verkleinert|verlängert|verkürzt|lateralisiert)")
+_ART = (("e", r"(?:ung|ose|ie|itis|keit|heit|tion|enz|anz|ität|zyste|haltung|stellung|minderung|sklerose|lyse|plasie|pathie|listhese|schwellung|zunahme|"
+              r"lateralisation|asphärizität|valga|vara|profunda|situation|schwiele|plaque|stenose|aufhellung|läsion|minderbelüftung|"
+              r"impression|exostose|koprostase|atrophie|bildung|adhärenz|bronchitis\S*|diastase|kyphose|lordose|osteopenie|einengung)"),
+        ("er", r"(?:erguss|hochstand|schiefstand|sporn|meteorismus|valgus|varus|aspekt|buckel|schatten|verlauf|kontakt|knochenabbau|schaltknochen|knochen|"
+               r"grad|typ|versatz|hochstand|tiefstand|patellasporn)"),
+        ("es", r"(?:ödem|emphysem|syndrom|zeichen(?=\s*$)|konkrement|hämatom|glenoid|lipom|bürzel)"))
+_PLURAL = re.compile(r"(?:osen|ungen|ien|phyten|zeichen|zysten|schwielen|konkremente|ektasen|verdichtungen|läsionen|stenosen|adhärenzen|ausziehungen|"
+                     r"isationen|ationen|exostosen|bänder)$", re.I)
+
+
+def an():
+    return QUELLE.get() is not None
+
+
+def regeln():
+    """Wahl „bleibt/fällt weg“ der bestätigten Zeilen als Einträge für wortlaut_regeln."""
+    return list((QUELLE.get() or {}).get("regeln") or [])
+
+
+def hoerfehler(kuerzel):
+    """Sofort gelernte Hörfehler des angemeldeten Arztes (Form wie misheard_words.json → person.<k>.rules)."""
+    q = QUELLE.get() or {}
+    return list(q.get("hoerfehler") or []) if q and str(q.get("arzt") or "") == str(kuerzel or "").strip().lower() else []
+
+
+# ───────────────────────────── Satz zerlegen ─────────────────────────────
+def _norm(t):
+    t = " ".join((t or "").lower().split())
+    for rx, x in _ERSATZ:
+        t = re.sub(rx, x, t)
+    return t
+
+
+def _stamm(w):
+    return re.sub(r"(?:en|er|es|em|e|n|s)$", "", w) if len(w) > 5 else w
+
+
+def _kern(t):
+    aus = set()
+    for w in re.findall(r"[a-zäöü]+", _norm(re.sub(r"<[^>]*>", " ", t))):
+        s = _stamm(w)
+        if len(w) >= 2 and w not in _FUELL and s not in _FUELL:
+            aus.add(s)
+    return frozenset(aus)
+
+
+def _region_wort(region):
+    return {"lws": ("lws", "lendenwirbelsäule"), "bws": ("bws", "brustwirbelsäule"), "hws": ("hws", "halswirbelsäule")}.get(region, ())
+
+
+def zerlegen(satz):
+    """Diktatsatz → {grade, seite, konvex, hoehen, werte, strahl, kern} (kern = Inhaltswörter ohne all das)."""
+    t = " " + _KL.sub(" ", " ".join((satz or "").split()).rstrip(". ")) + " "
+    d = {"grade": [], "seiten": [], "konvex": "", "hoehen": [], "werte": [], "strahl": [], "status": bool(_STATUS.search(t))}
+
+    def raus(rx, wohin, wert):
+        nonlocal t
+        for m in rx.finditer(t):
+            wohin.append(wert(m))
+        t = rx.sub(" ", t)
+    m = _KONVEX.search(t)
+    if m:
+        d["konvex"] = m.group(1).lower()
+        t = _KONVEX.sub("", t)
+    t = _FLACH.sub("flachbogige", t)
+    raus(_HOEHE, d["hoehen"], lambda m: " ".join(m.group(0).split()))
+    raus(_WERT, d["werte"], lambda m: (m.group(1), m.group(2) or ""))
+    raus(_SEITE, d["seiten"], lambda m: _seite(m.group(0)))
+    raus(_GRAD, d["grade"], lambda m: _grad(m.group(0)))
+    d["rest"] = t
+    d["kern"] = _kern(_STATUS.sub(" status ", t))
+    return d
+
+
+def _seite(x):
+    x = x.lower()
+    return "rechts" if "recht" in x else "links" if "link" in x else "beidseits"
+
+
+def _grad(x):
+    x = " ".join(x.split()).replace("ässig", "äßig")
+    w = x.split()
+    w[-1] = re.sub(r"(?<=[a-zäöüß]{4})e[nrms]?$|(?<=klein)e[nrms]?$|(?<=zart)e[nrms]?$|(?<=groß)e[nrms]?$", "", w[-1])
+    return " ".join(w).lower()
+
+
+# ───────────────────────────── Vorlage füllen ─────────────────────────────
+def _endung(danach, bezug):
+    """Beugung des Grads nach dem, was in der Vorlage folgt → „e“/„er“/„es“/„“ oder None (unklar → Satz bleibt wörtlich)."""
+    w = re.findall(rf"<[^>]*>\w*|[{_W}-]+", danach)
+    if not w:
+        return ""
+    n = None
+    for i, x in enumerate(w[:5]):
+        if x.startswith("<Seite>konvex"):
+            return re.sub(r"^.*konvex", "", x)
+        if x.startswith("<"):
+            continue
+        if x[:1].islower():
+            if i == 0 and _PARTIZIP.match(x):
+                return ""
+            m = re.search(r"(e[rs]?)$", x)
+            if m and x not in ("eine", "der", "die", "das"):
+                return m.group(1)
+            if x in ("und", "mit", "der", "des", "am", "an", "im"):
+                return ""
+            continue
+        n = x
+        break
+    if n is None:
+        return ""
+    if _PLURAL.search(n):
+        return "e"
+    kern = n.split("-")[-1]
+    for y in (n, kern):
+        for e, rx in _ART:
+            if re.search(rx + r"$", y, re.I):
+                return e
+    if bezug and _norm(n) in _norm(bezug.get("satz", "")):
+        return bezug.get("endung")
+    return None
+
+
+def _fuellen(vorlage, d, titel, befundteil):
+    """Vorlage mit den Angaben des Diktats → Text oder None. Nicht Diktiertes entfällt samt Bindewort."""
+    t = re.sub(r"<Höhe>\s+gegenüber\s+<Höhe>", "<Höhe>", vorlage or "").strip()
+    if re.search(r"<(?!Grad|Seite|Höhe|Wert|Strahl)", t):
+        return None
+    # Maß
+    n = len(re.findall("<Wert>", t))
+    if n and d["werte"]:
+        if n != len(d["werte"]):
+            return None
+        for z, einheit in d["werte"]:
+            t = re.sub(r"<Wert>(\s?)(mm|cm|°|%(?:ige[rnms]?)?)?", lambda m, z=z, eh=einheit: z + (
+                (m.group(1) if m.group(2) and m.group(2)[0] not in "°%" else "") + m.group(2) if m.group(2) and (not eh or eh == "Grad" or m.group(2)[0] == eh[0])
+                else (" " if eh[:1] not in ("°", "%", "") else "") + eh), t, count=1)
+    elif n:
+        t = re.sub(r"\s*\([^()]*<Wert>[^()]*\)", "", t)
+        t = re.sub(r"<Wert>\s?(?:mm|cm)\s+(?:große[rns]?|messende[rns]?)\s+", "", t)
+        t = re.sub(r"\s+(?:um|mit|von)\s+<Wert>\s?(?:mm|cm|°)?", "", t)
+        if "<Wert>" in t:
+            return None
+    # Höhe
+    n = len(re.findall("<Höhe>", t))
+    h = list(d["hoehen"])
+    if n and h:
+        if n != len(h):
+            return None
+        for x in h:
+            ohne = t.replace("<Höhe>", "", 1)
+            t = ohne if re.search(r"[HBL]WS$", x) and re.search(rf"(?<!\w){x[-3:]}(?!\w)", ohne) else t.replace("<Höhe>", x, 1)
+        t = re.sub(r"\b(des|der|von|am)\s+(?:in Höhe|bei|von)\s+", r"\1 ", t)
+    elif n:
+        t = re.sub(r"\s+(?:des|der|von|am)?\s*<Höhe>", "", t)
+        if "<Höhe>" in t:
+            return None
+    elif h:
+        dazu = [x for x in h if not _hoehe_steht(x, t, titel)]
+        if len(dazu) == 1 and re.search(r"\d", dazu[0]) and re.search(r"\s(?:in\s+)?der\s+[HBL]WS(?!\w)", t):
+            t = re.sub(r"\s(?:in\s+)?der\s+[HBL]WS(?!\w)", " " + dazu[0], t, count=1)
+        elif dazu:
+            t = _anhaengen(t, " ".join(dazu))
+    # Strahl
+    if "<Strahl>" in t:
+        if d["strahl"]:
+            t = t.replace("<Strahl>", d["strahl"][0])
+        else:
+            t = re.sub(r"\s*<Strahl>\.?", "", t)
+    # Seite
+    if "<Seite>konvex" in t:
+        if not d["konvex"]:
+            return None
+        t = re.sub(r"(^|[.]\s+)?<Seite>(?=konvex)", lambda m: (m.group(1) or "") + d["konvex"], t)
+    elif d["konvex"]:
+        return None
+    s = d["seiten"][0] if d["seiten"] else ""
+    ts = set(re.findall(r"rechts|links|beidseits", (titel or "").lower()))
+    if s and befundteil and ts == {s} and not re.search(r"(?:des|der|dem|nach)\s+<Seite>", t):
+        t = re.sub(r"\s*<Seite>", "", t)                          # Titel nennt die Seite schon
+    elif s:
+        if "<Seite>" in t:
+            if re.search(r"(?:des|der|dem)\s+<Seite>", t) and s == "beidseits":
+                return None
+            t = re.sub(r"((?:des|der|dem)\s+)<Seite>", lambda m: m.group(1) + ("rechten" if s == "rechts" else "linken"), t)
+            t = t.replace("<Seite>", s)
+        elif not re.search(rf"(?<!\w){s}(?!\w)" if s != "beidseits" else r"(?<!\w)(?:beid|bds)", t, re.I):
+            t = _anhaengen(t, s)
+    else:
+        t = re.sub(r"\s+(?:nach\s+)?<Seite>|\s*\(<Seite>\)|<Seite>\s+", "", t)
+    # Grad
+    n = len(re.findall("<Grad>", t))
+    g = list(d["grade"])
+    if len(g) > max(n, 1):
+        return None
+    if g and not n:
+        t = "<Grad> " + (t[:1].lower() + t[1:] if re.match(r"[A-ZÄÖÜ][a-zäöüß]+(?:e[rs]?|t)\s+(?:[A-ZÄÖÜ][a-zäöüß]{3}|[a-zäöüß]{4,}(?:e|er|es)\s)", t) else t)
+        n = 1
+    while "<Grad>" in t:
+        i = t.index("<Grad>")
+        danach = t[i + 6:]
+        if not g:
+            t = t[:i] + danach.lstrip()
+            continue
+        w = g.pop(0)
+        e = "" if w == "angedeutet" and re.match(r"\s*(?:rechts|links)?konvex|\s*(?:rechts|links)konvex", danach) else \
+            _endung(re.split(r"[.,;(]", danach)[0], d)
+        if w == "flachbogig" and re.match(r"\s*(?:rechts|links)konvexe", danach):
+            e = re.match(r"\s*(?:rechts|links)konvex(e[rns]?)", danach).group(1)
+        if e is None:
+            return None
+        if e and re.match(r"\s*[A-ZÄÖÜ]", danach) and re.search(r"(?<!\w)(?:mit|bei|von|nach|zu)\s+$", t[:i]):        # „mit angedeuteter Kyphose“
+            e = {"e": "er", "er": "em", "es": "em"}[e] if not _PLURAL.search((re.findall(rf"[A-ZÄÖÜ][{_W}-]+", danach) or [""])[0]) else "en"
+        satzanfang = not t[:i].strip() or t[:i].rstrip().endswith(".")
+        t = t[:i] + (w[:1].upper() + w[1:] if satzanfang else w) + e + danach
+    t = re.sub(r"\s+([.,;)])", r"\1", re.sub(r"\s{2,}", " ", t)).strip()
+    if "<" in t or not re.search(rf"[{_W}]{{3}}", t):
+        return None
+    t = re.sub(r"(^|(?<=[a-zäöüß)]\.\s))([a-zäöü])", lambda m: m.group(1) + m.group(2).upper(), t)
+    return t if t.endswith((".", "!")) else t + "."
+
+
+def _hoehe_steht(x, t, titel):
+    """Abschnitt („der HWS“, „in mehreren Segmenten“) steht schon in der Vorlage oder im Titel; Wirbelhöhen nie."""
+    if _norm(x) in _norm(t):
+        return True
+    if re.search(r"mehreren|segmental", x):
+        return bool(re.search(r"mehreren|segmental", t))
+    if re.search(r"(?:ober|unter|mittler|caudal|kaudal|cranial|kranial|drittel|\d)", x, re.I):
+        return False
+    rx = next((rx for k, rx in (("HWS|hals", r"HWS|hals"), ("BWS|brust", r"BWS|brust"), ("LWS|lend|lumbos", r"LWS|lend|lumbos")) if re.search(k, x, re.I)), None)
+    return bool(rx and re.search(rx, t + " " + (titel or ""), re.I))
+
+
+def _anhaengen(t, x):
+    """Seite/Höhe ohne Platz in der Vorlage: ans Ende des ersten Satzes, vor eine Klammer."""
+    m = re.search(r"\s*(?:\([^()]*\))?\s*(?:\.(?=\s|$)|$)", t)
+    return t[:m.start()] + " " + x + t[m.start():]
+
+
+# ───────────────────────────── Zeilen ─────────────────────────────
+_CACHE: dict = {}
+
+
+def _ohne_wert(x):
+    x = re.sub(r"\s*\([^()]*<Wert>[^()]*\)|<Wert>\s?(?:mm|cm)\s+(?:große[rns]?|messende[rns]?)\s+|\s+(?:um|mit|von)\s+<Wert>\s?(?:mm|cm|°|%)?", " ", x)
+    return re.sub(r"<Wert>\s?(?:mm|cm|°|%)?", " ", x)
+
+
+def _index():
+    q = QUELLE.get() or {}
+    texte = q.get("texte") or []
+    if not texte:
+        return ()
+    if _CACHE.get("von") is texte:
+        return _CACHE["index"]
+    aus = []
+    for z in texte:
+        b, e = " ".join(z.get("b") or []), " ".join(z.get("e") or [])
+        rw = {_stamm(_norm(x)) for x in _region_wort(z.get("region"))}
+        strahl = "<Strahl>" in b + e
+
+        def kerne(xs):
+            ks = {zerlegen(y)["kern"] - rw for x in xs if x for y in (x, _ohne_wert(x))}
+            return {k for k in ks if k and not k <= _LEER_KERN}
+        genau = kerne([e])
+        vor = genau | kerne(z.get("namen") or [])
+        kb = kerne([b]) - vor if b and not re.search(r"\.\s+[A-ZÄÖÜ<]", b) else set()
+        aus.append(dict(z, _b=b, _e=e, _ke=zerlegen(e)["kern"], _genau=genau, _vor=vor, _rueck=kb, _rw=rw,
+                        _titel=re.compile(_REGION[z["region"]], re.I) if z.get("region") in _REGION else None,
+                        _strahl=strahl, _status=bool(_STATUS.search(e))))
+    _CACHE.update(von=texte, index=tuple(aus))
+    return _CACHE["index"]
+
+
+def _region_passt(z, titel):
+    if z["_titel"] is None or not z["_titel"].search(titel or ""):
+        return False
+    r = z["region"]
+    ganz = re.search(r"ganzbein|beinachse|beinganz", titel or "", re.I)
+    if (r == "ganzbein") != bool(ganz):
+        return False
+    if r == "wirbelsäule gesamt" and re.search(r"LWS|HWS|BWS|lenden|hals|brust", titel or "", re.I):
+        return False
+    if r in ("weichteil-sono", "schilddrüse/hals", "gefäß-duplex", "nerven-sono") and re.search(r"röntgen|ebene", titel or "", re.I):
+        return False
+    return True
+
+
+def _finden(satz, titel):
+    """→ (Zeile, zerlegtes Diktat, "vor"|"rueck") oder None; bei zwei verschiedenen Ergebnissen None."""
+    funde = []
+    d0 = zerlegen(satz)
+    for z in _index():
+        if not _region_passt(z, titel):
+            continue
+        d = dict(d0)
+        if z["_strahl"]:
+            m = _STRAHL.search(d["rest"])
+            if m:
+                d.update(strahl=[" ".join(m.group(1).split())])
+                d["kern"] = _kern(_STATUS.sub(" status ", d["rest"][:m.start()] + " " + d["rest"][m.end():]))
+        k = d["kern"] - z["_rw"]
+        if not k or d["status"] != z["_status"]:
+            continue
+        if k in z["_vor"]:
+            funde.append((z, d, "vor"))
+        elif k in z["_rueck"]:
+            funde.append((z, d, "rueck"))
+    vor = [f for f in funde if f[2] == "vor"]
+    funde = [f for f in vor if (f[1]["kern"] - f[0]["_rw"]) in f[0]["_genau"]] or vor or funde      # Ergebnistext vor bloßem Namen
+    if not funde:
+        return None
+    erg = {(f[0]["_ke"], _norm(f[0]["_b"])) if vor else f[0]["_ke"] for f in funde}
+    if len(erg) > 1:
+        return None
+    aktiv = [f for f in funde if f[0].get("aktiv")]
+    return max(aktiv, key=lambda f: difflib.SequenceMatcher(None, _norm(satz), _norm(f[0]["_e"])).ratio()) if aktiv else None
+
+
+def _gleich_beschrieben(z, andere, titel):
+    """Der Arzt sagt die andere Hälfte selbst (Diagnose UND Beschreibung) → wie diktiert."""
+    for a in andere:
+        ka = zerlegen(a)["kern"] - z["_rw"]
+        if ka in z["_vor"] or any(len(ka & x) * 2 > len(x) for x in z["_rueck"]):
+            return True
+    return False
+
+
+def _einer(s, titel, andere):
+    f = _finden(s, titel)
+    if not f:
+        return None
+    z, d, weg = f
+    if z.get("grad") and d["grade"] != [z["grad"]]:               # Arthrose-Text gilt nur für die Stufe, für die er bestätigt ist
+        return None
+    n = re.findall(rf"[{_W}-]+", d["rest"])
+    m = re.search(rf"(?<![\w{_W}-]){_G}(e[rs]?)\s", s, re.I)
+    d = dict(d, satz=d["rest"] if n else "", endung=m.group(1) if m else None)
+    if d["werte"] and "<Wert>" not in z["_b"]:
+        return None
+    if weg == "vor" and _gleich_beschrieben(z, andere, titel):
+        return None
+    if weg == "rueck" and any(zerlegen(a)["kern"] - z["_rw"] in z["_vor"] for a in andere):
+        return None
+    b = _fuellen(z["_b"], d, titel, True)
+    e = _fuellen(z["_e"], d, titel, False) if z["_e"] else ""
+    kd = d["kern"] - z["_rw"]
+    if weg == "vor" and kd < z["_ke"] - z["_rw"] and re.search(r"(?<!\w)(?:und|sowie|mit)(?!\w)|,", z["_e"]):
+        e = s[:1].upper() + s[1:] + "."                             # nie eine zweite Diagnose dazu („Osteochondrose“ ≠ „… und Discopathie“)
+    if weg == "vor" and e and not re.search(r"degenerativ|deformierend", s, re.I):
+        e = re.sub(r"(?<!\w)(?:degenerativ|deformierend)e[rs]?\s+", "", e, flags=re.I)
+        e = e[:1].upper() + e[1:]
+    if weg == "rueck":
+        b = s[:1].upper() + s[1:] + "."
+    if b is None or e is None or _neues(e, s) or (weg == "vor" and _neues(b, s)):
+        return None
+    return {"id": "text:" + z["key"], "befund": b, "ergebnis": e, "zusatz": "", "titel": titel,
+            "weg": [r"^\s*(?:[\wÄÖÜäöüß/ -]{2,30}:\s*)?" + r"\s+".join(re.escape(w) for w in re.sub(r"^[^:]{2,30}:\s*", "", x).rstrip(". ").split()) + r"\s*\.?\s*$"
+                    for x in z.get("weg") or []]}
+
+
+def _neues(text, satz):
+    """Was der Arzt nicht gesagt hat: Verneinung („nicht signifikanter …“ aus einem Beispiel mit anderem Maß), Grad, Zahl."""
+    rx = r"(?<![\wäöüß])(?:nicht|kein\w*|ohne)(?![\wäöüß])"
+    if re.search(rx, text or "", re.I) and not re.search(rx, satz or "", re.I):
+        return True
+    if set(re.findall(r"\d+", text or "")) - set(re.findall(r"\d+", satz or "")):
+        return True
+    sd = {_seite(m.group(0)) for m in _SEITE.finditer(satz or "")} | {m.group(1).lower() for m in _KONVEX.finditer(satz or "")}
+    st = {_seite(m.group(0)) for m in _SEITE.finditer(text or "")} | {m.group(1).lower() for m in _KONVEX.finditer(text or "")}
+    return bool(set(_grade(text)) - set(_grade(satz)) or st - sd)
+
+
+def _grade(t):
+    return [x for m in _GRAD.finditer(_FLACH.sub("flachbogige", t or "")) for x in _grad(m.group(0)).split(" bis ")]
+
+
+def ergebnis_dazu(punkte, neu):
+    """Ganzes Diktat: Diagnose als eigener Punkt, außer die KI nennt sie schon (auch in einem gemeinsamen Punkt)."""
+    if not neu:
+        return punkte
+    k = _kern(_GRAD.sub(" ", _HOEHE.sub(" ", _SEITE.sub(" ", neu))))
+    if any(k <= _kern(x) for x in punkte):
+        return punkte
+    return [x for x in punkte if not re.match(r"\s*(?:(?:im\s+übrigen\s+)?(?:unauffällig|regelrecht|altersentsprechend)\w*)\b", x, re.I)] + [neu]
+
+
+def vorlage_aus(text):
+    """Text mit Beispiel-Angaben („Mäßiggradige Spondylophytenbildung L3/L4 rechts.“) → Vorlage mit Platzhaltern. Grad, Seite,
+    Höhe und Maß werden nie fest gemerkt – sie kommen immer aus dem Diktat; nicht Diktiertes entfällt."""
+    t = _KONVEX.sub("<Seite>", _FLACH.sub("flachbogige", " ".join((text or "").split())))
+    t = re.sub(rf"(?<![\w{_W}])(?:in\s+Höhe\s+|auf\s+Höhe\s+)?{_WIRBEL}(?:\s*(?:,|und|sowie|bis|gegenüber|-)\s*{_WIRBEL})*(?![\w{_W}])", "<Höhe>", t)
+    t = re.sub(r"(?<![\w.,])\d+(?:[.,]\d+)?(?=\s?(?:mm|cm|°|%))", "<Wert>", t)
+    t = re.sub(r"(?<![\wäöüß])(der|des|dem|die|das)\s+(?:rechte|linke)[nrms]?(?![\wäöüß])", r"\1 <Seite>", t)
+    t = re.sub(r"(?<![\wäöüß])(?:rechts|links|beidseits|beiderseits|bds\.?)(?![\wäöüß])", "<Seite>", t)
+    return _GRAD.sub("<Grad>", t)
+
+
+def treffer(satz, titel, andere=()):
+    """Wie satz_bibliothek.klassifikation: {"id", "befund", "ergebnis", "weg", "zusatz"} oder None (Satz bleibt wörtlich)."""
+    if QUELLE.get() is None:
+        return None
+    s = " ".join((satz or "").split()).strip().rstrip(".").strip()
+    if not s or len(s) > 220 or _NICHT.search(_KL.sub(" ", s)) or re.search(r"mamma|mammogra|dexa|densito|osteodens", titel or "", re.I):
+        return None
+    andere = [" ".join(x.split()).rstrip(". ") for x in andere if x and " ".join(x.split()).rstrip(". ") != s]
+    k = _einer(s, titel, andere)
+    if k:
+        return k
+    # „Mäßiggradige Spondylose und Osteochondrose L4/5“: jede Diagnose bekommt ihre Beschreibung, das Ergebnis bleibt wie diktiert
+    teile = [x.strip() for x in re.split(rf"\s*,\s*(?:und\s+|sowie\s+)?|\s+(?:und|sowie)\s+(?!{_WIRBEL})", s) if x.strip()]
+    if not 2 <= len(teile) <= 4:
+        return None
+    ende = zerlegen(teile[-1])
+    for i, x in enumerate(teile[:-1]):                            # „… und … L4/L5 rechts“: Höhe und Seite am Ende gelten für alle
+        f, dx = _finden(x, titel), zerlegen(x)
+        if f and "<Höhe>" in f[0]["_b"] and not dx["hoehen"] and len(ende["hoehen"]) == 1:
+            teile[i] += " " + ende["hoehen"][0]
+        if f and "<Seite>" in f[0]["_b"] and "<Seite>konvex" not in f[0]["_b"] and not dx["seiten"] and len(ende["seiten"]) == 1:
+            teile[i] += " " + ende["seiten"][0]
+    ks = [_einer(x, titel, andere) for x in teile]
+    if any(x is None or "text:" not in x["id"] for x in ks) or len({x["id"] for x in ks}) != len(ks):
+        return None
+    return {"id": "+".join(x["id"] for x in ks), "befund": " ".join(x["befund"] for x in ks), "ergebnis": s[:1].upper() + s[1:] + ".",
+            "weg": [w for x in ks for w in x["weg"]], "zusatz": ""}

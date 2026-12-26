@@ -26,6 +26,8 @@ import re
 import threading
 import unicodedata
 
+import befund_texte as _bt
+
 _HIER = os.path.dirname(os.path.abspath(__file__))
 _CACHE: dict = {}
 _LOKAL = threading.local()          # „Satz N falsch“ im laufenden Befund (vor dem Schreiben der Schalter-Datei)
@@ -759,7 +761,9 @@ def klassifikation_ganz(teile, diktat, normal, norm):
                     drin[alt[0]], e_da = k["ergebnis"], True
                     drin = [x for j, x in enumerate(drin) if j not in alt[1:]]
             if not e_da:
-                if k["ergebnis"] not in drin:
+                if k["ergebnis"] not in drin and k["id"].startswith("text:"):   # „Alle Befunde“: Name ist dem Arzt bekannt
+                    drin = _bt.ergebnis_dazu(drin, k["ergebnis"])
+                elif k["ergebnis"] not in drin:
                     fehlt.append((t["titel"], k["ergebnis"]))
                     continue
             t["ergebnis"] = drin
@@ -804,3 +808,12 @@ def klassifikation_ganz(teile, diktat, normal, norm):
             t["befund"], t["nl"] = [x for _n, x in aus], {j for j, (n, _x) in enumerate(aus) if n}
             gesetzt += [neu] + [x for x in drin if (klassifikation(x, t["titel"]) or {}).get("id") == k["id"] or x == k["ergebnis"]]
     return gesetzt, fehlt
+
+
+# ── kaiscribe-wortlaut-alle-befunde-n1 (Georg 26.12.2026): dahinter Georgs bestätigte Texte aus „Alle Befunde“ – im Einzelbefund
+# und im ganzen Diktat. Ohne Quelle (Ordi, kp) liefert befund_texte nichts → Zeichen für Zeichen wie vorher.
+_klass_buch = klassifikation
+
+
+def klassifikation(satz, titel, andere=()):
+    return _klass_buch(satz, titel, andere) or _bt.treffer(satz, titel, andere)

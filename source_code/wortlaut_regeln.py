@@ -407,7 +407,8 @@ def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None):
         return intern, [], []
     if eintraege is None:
         import beschreibung as bs  # noqa: PLC0415
-        eintraege = bs.georg_eintraege()
+        import befund_texte as bt  # noqa: PLC0415
+        eintraege = bs.georg_eintraege() + bt.regeln()             # „Alle Befunde“ (nur Übung): bestätigte Wahl gilt sofort
     k_ = str(kuerzel).strip().lower()
     regeln = [e for e in eintraege if isinstance(e.get("regel"), dict) and str(e.get("kuerzel") or "").lower() == k_
               and e["regel"].get("kern")]

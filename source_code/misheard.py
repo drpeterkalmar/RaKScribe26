@@ -18,6 +18,11 @@ import re
 import sys
 import time
 
+try:
+    import befund_texte as bt         # kaiscribe-wortlaut-alle-befunde-n1: sofort Gelerntes aus der Übung
+except ImportError:                   # einzeln geladen (wortlaut_hoeren): nur die feste Liste
+    bt = None
+
 _FILE = "misheard_words.json"
 
 
@@ -168,12 +173,22 @@ def person_regeln(kuerzel, daten=None):
             if stand != _PERSON["stand"]:
                 _PERSON.update(stand=stand, daten=load(basis), regeln={})
             _PERSON["schau"] = jetzt
-        if k in _PERSON["regeln"]:
-            return _PERSON["regeln"][k]
-        daten = _PERSON["daten"]
-        out = _PERSON["regeln"][k] = _person_bauen(daten, k)
-        return out
+        if k not in _PERSON["regeln"]:
+            _PERSON["regeln"][k] = _person_bauen(_PERSON["daten"], k)
+        return _person_sofort(_PERSON["regeln"][k], k)
     return _person_bauen(daten, k)
+
+
+def _person_sofort(fest, k):
+    """Beim Aussprache-Üben eben Gelerntes dazu (befund_texte.QUELLE, nur Übung) – gilt bis zum Nachtlauf neben der festen Liste."""
+    neu = bt.hoerfehler(k) if bt is not None else []
+    if not neu:
+        return fest
+    marke = json.dumps([k, neu], sort_keys=True, ensure_ascii=False)
+    if _PERSON.get("sofort", ("", None))[0] != marke:
+        _PERSON["sofort"] = (marke, _person_bauen({"person": {k: {"rules": neu}}}, k))
+    dazu = _PERSON["sofort"][1]
+    return {x: fest[x] + dazu[x] for x in fest}
 
 
 def _person_bauen(daten, k):

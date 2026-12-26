@@ -309,7 +309,7 @@ class Fassung:
 
 
 def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel="", basis="", ziel=None,
-                senf=None, antworten=None, uebung=False):
+                senf=None, antworten=None, uebung=False, texte=None):
     """kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): „Nur Befund“ wie die EXE – Befund rechts = nur_befund.rendern
     (Gerüst beim Öffnen bzw. basis = von Hand geänderter Stand + Ereignisse). Kein Modell, 0 $.
     → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
@@ -318,6 +318,9 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
     n = self._normal(leistungen, ibl_liste, vorbefund, kuerzel, nur_befund=True)
     with self._eingesetzt():
         import nur_befund as nb  # noqa: PLC0415
+        if "befund_texte" in self.namen:   # wortlaut-alle-befunde-n1: bestätigte Texte + sofort gelernte Hörfehler (nur Übung)
+            import befund_texte as bt  # noqa: PLC0415
+            bt.QUELLE.set(texte or None)
         ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None
         if basis.strip():
             intern, ibl_saetze = nb.intern_aus_text(basis), []

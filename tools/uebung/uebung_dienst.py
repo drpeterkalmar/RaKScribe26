@@ -289,6 +289,8 @@ class Dienst:
             kw["antworten"] = antworten
         if kuerzel and "uebung" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # ganzes-diktat-n1: Schalter je Kürzel
             kw["uebung"] = kuerzel
+        if kuerzel and WM is not None and "texte" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # „Alle Befunde“ (rg)
+            kw["texte"] = WM.befund_quelle(self.basis, kuerzel)
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
