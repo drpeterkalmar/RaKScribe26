@@ -284,6 +284,9 @@ with sync_playwright() as p:
         oeffnen(fid)
         v = text()
         n = pg.locator(".nb-senf-punkt").count()
+        raus = pg.evaluate("""() => [...document.querySelectorAll('.nb-senf-knopf')].map(e => e.getBoundingClientRect())
+            .filter(r => r.right > document.documentElement.clientWidth || r.left < 0).length""")
+        check("Vorschlag-Knöpfe ganz sichtbar", raus == 0, raus)
         pg.locator(uebern).first.click()
         fertig()
         t = text()
@@ -341,7 +344,7 @@ with sync_playwright() as p:
         KI["warten"] = 8.0
         sagen(diktat("GANZ-RH11"))
         time.sleep(4)
-        h = text() + "\nHandnotiz ABC."
+        h = text().replace("## Befund\n", "## Befund\nHandnotiz ABC. ", 1)
         pg.click(".seg button:text-is('Bearbeiten')")
         pg.fill(".editor-report", h)
         s, zs = fertig()

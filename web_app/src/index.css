@@ -548,6 +548,11 @@ html.kp-modus body { color: #1F2328; }
 .nb-senf-knopf { font-size: 0.85em; padding: 1px 8px; border: 1px solid #8f7d3a; border-radius: 4px; background: #ffffff; color: #2b2610; cursor: pointer; }
 .nb-senf-knopf:hover:not(:disabled) { background: #f3e7b5; }
 .nb-senf-knopf:disabled { opacity: 0.55; cursor: default; }
+@media (max-width: 700px) {
+  /* kaiscribe-gross-schnell-n1: Vorschlag am Handy – Text eigene Zeile, Knöpfe darunter (sonst „falsch“ rechts abgeschnitten) */
+  .nb-senf-punkt { flex-wrap: wrap; }
+  .nb-senf-text { flex: 1 1 calc(100% - 4em); min-width: 0; overflow-wrap: anywhere; }
+}
 
 /* kaiscribe-grundgeruest-bau-c §12: Schreibraum (Übung) – Farben nur in der Ansicht, nie nach CAS */
 .sp-overlay { position: fixed; inset: 0; z-index: 60; background: var(--bg, #0f1115); color: var(--text); display: flex; flex-direction: column; }
