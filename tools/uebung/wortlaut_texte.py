@@ -523,6 +523,7 @@ _FACETTEN = ("mit vermehrter subchondraler Sklerosierung und Hypertrophie der Ge
 _SYM, _SYM_N = "Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt.", "Das Iliosakralgelenk regelrecht und normal weit."
 _DORN = ("Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
          "Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert.")
+SYM_SATZ = "<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt."
 SPINA = "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe> (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes."
 ERGUSS_SATZ = "Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens."
 _SPINA_KEY = "lws|sacrum|spina bifida occulta"
@@ -553,6 +554,9 @@ def richtigstellen(d):
     if u and u.get("b") == ["<Grad> uncovertebrale Gelenksarthrose <Höhe>."]:
         u["b"] = ["<Grad> Randosteophyten der Unkovertebralgelenke <Höhe>."]
     s = tt.get("hüfte/becken|symphyse|degenerative veränderungen")
+    if s and s.get("b") == ["<Grad> degenerative Veränderungen des Symphysenspalts."]:                     # Georg 27.12.2026 19:49 („1. ja.“)
+        alt = _kopie(s)
+        s.update(b=[SYM_SATZ], gruppe=True, verlauf=(list(s.get("verlauf") or []) + [alt])[-MAX_VERLAUF:], zeit="2026-12-27T19:49:00")
     if s and not s.get("nsatz"):
         w = {x: [y for y in v if y != _SYM] for x, v in (s.get("wahl") or {}).items()}
         s["wahl"] = {x: v for x, v in w.items() if v}

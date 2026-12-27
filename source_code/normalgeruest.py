@@ -4381,6 +4381,14 @@ def _uebungstexte_an():
     return bt.an()
 
 
+def platten_rest(*a):
+    import befund_texte as bt    # noqa: PLC0415
+    text, neu = bt.platten_rest(*a)
+    text, neu2 = bt.dorn_rest(text, a[2], a[3], a[4])
+    text, neu3 = bt.haltung_rest(text, a[2], a[3], a[4])
+    return text, neu + neu2 + neu3
+
+
 def _emphysem_jeder_grad(s, titel):
     """Georg 27.12.2026 19:26: dieselbe Beschreibung bei jeder Gradangabe („mäßig ausgeprägter“, „gering bis mäßiggradiger“) – nur Übung
     (befund_texte.QUELLE), Ordi und kp unverändert."""

@@ -2366,7 +2366,7 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
 
 
 def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="", ziel_start=None, senf=None,
-                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None, bild=None, alter=None, hand=False):
+                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None, bild=None, alter=None, hand=False, geschlecht=None):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern.
     bild = Senf-Ablage im Rohzustand (Seitenmarker, auch solange der Senf läuft; None = senf) – nur Stufe „bild“."""
@@ -2379,6 +2379,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     marke_h = _LAUF_HAND.set(bool((basis or "").strip()))
     marke_g = ke.HAND.set(bool(hand or (basis or "").strip())) if ke is not None else None
     marke_a = ke.ALTER.set(alter) if ke is not None else None      # Meyerding aus mm nur bei Erwachsenen
+    marke_s = ke.GESCHLECHT.set(geschlecht) if ke is not None else None      # … über die Wirbeltiefe von Frauen/Männern
     try:
         st = rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
                      vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
@@ -2387,6 +2388,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
         _LAUF_HAND.reset(marke_h)
         if ke is not None:
             ke.ALTER.reset(marke_a)
+            ke.GESCHLECHT.reset(marke_s)
             ke.HAND.reset(marke_g)
     if vt and vt not in st.hinweise:
         st.hinweise.append(vt)
@@ -3101,6 +3103,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                      for t in ("befund", "ergebnis")] + [re.sub(r"^\s*\d+\.\s+", "", z) for z in intern_neu.split("\n")
                                                         if z not in alt_z and re.search(r" bis (?:C|Th|L|S)\d+\.$", z)]
         st.beschrieben = [hausform(x, hf_dikt, kuerzel, teil="befund") for x in st.beschrieben or []]
+    if intern_neu.strip() and not _LAUF_HAND.get() and ng._uebungstexte_an():      # kaiscribe-wortlaut-zusammenfassen-n1 (RH31, nur Übung)
+        intern_neu, p_neu = ng.platten_rest(intern_neu, intern, hf_dikt, gd._teile, gd.text_aus)
+        gek = gek + p_neu
+        ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu]
     lauf_k = _LAUF_KLASS.get()
     if lauf_k is not None and intern_neu.strip():   # kaiscribe-klassifikation-erkennen-n1: eindeutiger Grad ins Ergebnis, Rest nur Vorschlag
         n_quelle = "" if ke.HAND.get() else intern      # von Hand Geschriebenes ist kein Normalsatz (nur nie automatisch)

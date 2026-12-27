@@ -937,6 +937,8 @@ def ws_beschreibung(satz, titel, andere=()):
     eigen = _bt.ws_texte()                                       # „Alle Befunde“ (nur Übung): bestätigte Einzelsätze gehen vor
     s = " ".join((satz or "").split()).strip().rstrip(".").strip()
     s = ng._WS_SEG_GESPROCHEN.sub(lambda m: f"{m.group(1)}{m.group(2)}/{m.group(3)}{m.group(4)}" if ng._ws_nachbar(m) else m.group(0), s)
+    if eigen:                                                    # derselbe Name anders gebeugt („uncovertebrale Gelenksarthrose“)
+        s = _bt.UNKO_LANG.sub("Unkovertebralgelenksarthrose", s)
     if not s or len(s) > 260 or "." in s or _KL_NICHT.search(s):
         return None
     teile, pos, rest = [], 0, ""

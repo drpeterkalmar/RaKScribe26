@@ -293,6 +293,8 @@ class Dienst:
             kw["texte"] = WM.befund_quelle(self.basis, kuerzel)
         if isinstance(roh.get("alter"), (int, float)) and "alter" in BK.fassung(quelle).nur_befund.__code__.co_varnames:
             kw["alter"] = roh["alter"]     # klassifikation-erkennen-n1: Meyerding aus mm nur bei Erwachsenen
+        if roh.get("geschlecht") and "geschlecht" in BK.fassung(quelle).nur_befund.__code__.co_varnames:
+            kw["geschlecht"] = str(roh["geschlecht"])
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)

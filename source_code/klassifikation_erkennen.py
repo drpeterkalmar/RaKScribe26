@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 import satz_bibliothek as sb
 
 ALTER = contextvars.ContextVar("nb_klass_alter", default=None)       # Alter in Jahren (Leistungsdaten des Falls) oder None
+GESCHLECHT = contextvars.ContextVar("nb_klass_geschlecht", default=None)     # „w“ | „m“ (Leistungsdaten des Falls) oder None
 HAND = contextvars.ContextVar("ke_hand", default=False)       # Grundlage = von Hand geänderter Stand (Übung reicht dafür nur den Text)
 
 _NICHT_TITEL = re.compile(r"mamm|dexa|densito|knochendichte", re.I)
@@ -365,11 +366,27 @@ _LIST = r"(?:antero|ventro)listhes\w*|ventralgleiten|ventralverschiebung|spondyl
 
 
 def _segment(t):
-    m = re.search(r"(?<![\wäöüß])(c|th|l|hwk|bwk|lwk|hw|bw|lw)\s?(\d{1,2})(?:\s*(?:/|-|–|gegenüber|gegen|zu|auf|über|und)\s*(?:dem\s+)?(?:c|th|l|s|hwk|bwk|lwk|swk|hw|bw|lw|sw)?\s?(\d{1,2}))?", t)
+    m = re.search(r"(?<![\wäöüß])(c|th|l|hwk|bwk|lwk|hw|bw|lw)\s?(\d{1,2})(?:\s*(?:/|-|–|gegenüber|gegen|versus|vs\.?|zu|auf|über|und)\s*(?:dem\s+)?(?:c|th|l|s|hwk|bwk|lwk|swk|hw|bw|lw|sw)?\s?(\d{1,2}))?", t)
     if not m:
         return None
     r = m.group(1)[0]
     return ("L" if r == "l" else "C" if r in "ch" else "T") + m.group(2)
+
+
+# Mittlere sagittale Tiefe der Deckplatte des unteren Wirbels in mm, Frauen/Männer (CT, 150 Erwachsene, PMC7886465, Tabelle 2, uEPL)
+_TIEFE = {"L2": (30.47, 34.46), "L3": (32.44, 35.92), "L4": (32.93, 36.26), "L5": (33.17, 36.57), "S1": (30.83, 33.27)}
+
+
+def _meyerding_mm(mm, seg, geschlecht):
+    """Millimeter → Grad 0…4 über die mittlere Tiefe des UNTEREN Wirbels (Georg 27.12.2026 19:49); ohne Geschlecht das Mittel beider.
+    Ohne Höhe nur, wenn alle Wirbel denselben Grad ergeben, sonst None."""
+    unten = {"L1": "L2", "L2": "L3", "L3": "L4", "L4": "L5", "L5": "S1", "L6": "S1"}.get(seg)
+    if seg and not unten:
+        return None
+    g = str(geschlecht or "").strip().lower()[:1]
+    tiefe = lambda x: x[0] if g in ("w", "f") else x[1] if g == "m" else sum(x) / 2  # noqa: E731
+    gs = {grad_von((p, p), (25.5, 50, 75, 100)) for p in (mm / tiefe(_TIEFE[u]) * 100 for u in ([unten] if unten else _TIEFE))}
+    return gs.pop() if len(gs) == 1 else None
 
 
 def _meyerding(a):
@@ -414,16 +431,12 @@ def _meyerding(a):
             continue
         mm = max(x["mm"], default=0)
         lws = seg[:1] == "L" or (not seg and re.search(r"lendenwirbel|\blws", a.titel, re.I))
-        if not mm or not lws or (isinstance(a.alter, (int, float)) and a.alter < 18):
-            continue
-        if mm <= 6:
-            out.append(Fund("meyerding", "Meyerding", "Meyerding Grad I", f"{mm:g} mm".replace(".", ",") + " Versatz",
-                            auto=x["ger"] and x["dikt"] and isinstance(a.alter, (int, float)), wk=wk, satz=x["satz"].roh, **kopf))
-        else:
-            gs = sorted({grad_von((p, p), (25.5, 50, 75, 100)) for p in (mm / 40 * 100, mm / 30 * 100)})[:2]
-            for g in gs:
-                out.append(Fund("meyerding", "Meyerding", f"Meyerding Grad {['I', 'II', 'III', 'IV', 'V'][g]}",
-                                f"{mm:g} mm".replace(".", ",") + " Versatz, aus der Wirbeltiefe geschätzt", wk=wk, satz=x["satz"].roh, **kopf))
+        if not mm or not lws or not isinstance(a.alter, (int, float)) or a.alter < 18 or not (x["ger"] and x["dikt"]):
+            continue                                             # Kinder, unbekanntes Alter, Richtung nicht gesagt: kein Grad, auch kein Vorschlag
+        g = _meyerding_mm(mm, seg, GESCHLECHT.get())
+        if g is not None:
+            out.append(Fund("meyerding", "Meyerding", f"Meyerding Grad {['I', 'II', 'III', 'IV', 'V'][g]}", f"{mm:g} mm".replace(".", ",") + " Versatz",
+                            auto=True, wk=wk, satz=x["satz"].roh, **kopf))
     return out
 
 

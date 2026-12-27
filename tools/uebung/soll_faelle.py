@@ -142,6 +142,8 @@ def exe_ist(f, fall):
         runden = 6 if kw else 3
         if fall.get("alter") is not None:           # klassifikation-erkennen-n1: Alter aus den Leistungsdaten (Meyerding aus mm)
             kw["alter"] = fall["alter"]
+        if fall.get("geschlecht"):
+            kw["geschlecht"] = fall["geschlecht"]
         for _r in range(runden):
             st = f.nur_befund([dict(e) for e in fall.get("ereignisse") or []], leist, ibl, vorbefund=vb, kuerzel=kz,
                               senf=fall.get("senf"), antworten=ant, basis=fall.get("basis") or "", **kw) or {}

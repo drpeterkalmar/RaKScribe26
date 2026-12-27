@@ -1003,6 +1003,7 @@ def _klassifikationen(intern, lage):
     if not lage.klass_an:
         return intern
     import satz_bibliothek as sb     # noqa: PLC0415
+    intern = sb._bt.gleiche_namen(intern)                        # nur Übung: dieselbe Diagnose, andere Schreibung („uncovertebrale Gelenksarthrose“)
     teile = _teile(intern)
     dikt = [d[a:e].strip() for d in lage.diktat() for a, e in br.saetze_mit_lage(d, ordinal=True)]
     gesetzt, lage.klass_fehlt = sb.klassifikation_ganz(teile, dikt, lage.normal, _n)
