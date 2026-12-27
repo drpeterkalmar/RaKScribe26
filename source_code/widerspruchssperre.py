@@ -22,7 +22,7 @@ _AUS = re.compile(r"mammo|mamma|brust(?!wirbel)|tomosynth|dexa|knochendichte|ost
 _NORMAL = re.compile(r"regelrecht|\bnormal\w*|normweit|normgroß|unauffällig|ohne auffällig|keine auffällig|glatt|intakt|\bfrei(e|er)?\b"
                      r"|o\. ?B\.|\bkein\w*\b|regulär|kongruen|ordnungsgemäß|harmonisch|altersentsprechend|gleichhoch|scharf|erhalten"
                      r"|achsengerecht|median|nicht (ausgeweitet|verdickt|vergrößert|erweitert)|homogen|symmetrisch|stabil|konkrementfrei"
-                     r"|im normbereich|gut\w* (komprimierbar|entfaltbar|schluck)|neutralstellung|unter die horizontale|normgerecht|physiologisch", re.I)
+                     r"|im normbereich|gut\w* (komprimierbar|entfaltbar|schluck)|neutralstellung|unter die horizontale|normgerecht|physiologisch|(?<!nicht )mittelständig", re.I)
 _REST = re.compile(r"\bansonst(en)?\b|\bübrige[nrsm]?\b|\bsonst\b|abgesehen von", re.I)
 _UNSICHER = re.compile(r"\b(v\. ?a\.|verdacht|verdächtig|dd\b|differenzialdiagn|differentialdiagn|fraglich\w*|ausschluss|ausgeschlossen"
                        r"|kontrolle|empfohlen|empfehl\w*|verlauf(skontrolle)?|voruntersuchung|voraufnahme|klinisch)", re.I)

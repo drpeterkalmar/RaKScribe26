@@ -378,7 +378,9 @@ with tempfile.TemporaryDirectory() as td:
     tok = post("/api/anmelden", {"kuerzel": "rg", "kennwort": "x-rg"})["token"]
     rh = ids["NB-T"]
     j = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "ereignisse": [{"art": "diktat", "text": "Geringgradige Gonarthrose medial. Notiz: bitte anrufen."}]}, tok)
-    direkt = nb(["Geringgradige Gonarthrose medial. Notiz: bitte anrufen."])
+    import wortlaut_modul as WM  # noqa: E402
+    _quelle = WM.befund_quelle(td, "rg")
+    direkt = nb(["Geringgradige Gonarthrose medial. Notiz: bitte anrufen."], uebung="rg", texte=_quelle)  # der Dienst rechnet als Übung (Widerspruchssperre)
     check("H1 /api/nurbefund ≡ EXE-Kette (nur_befund der Fassung)", j["text"] == direkt["text"] and j["notizen"] == ["Bitte anrufen"]
           and "intern" not in j, j)
     check("H2 Ziel ohne Wahl = Vidierliste", get("/api/nbziel", tok)["ziel"] == "vidierliste")
@@ -403,7 +405,7 @@ with tempfile.TemporaryDirectory() as td:
     check("I1 Dienst: Senf-Punkte nummeriert + STT-Hinweise (ohne Befundänderung beim Öffnen)",
           [x["nr"] for x in jb["senf"]] == [1, 2, 3] and "Gonarthrose" in jb["stt_hinweise"] and "Senf" not in jb["text"], jb.get("senf"))
     jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": [{"art": "diktat", "text": "Senf 1 übernehmen. Senf 2 falsch."}]}, tok)
-    direkt = nb(["Senf 1 übernehmen. Senf 2 falsch."], senf=SENF)
+    direkt = nb(["Senf 1 übernehmen. Senf 2 falsch."], senf=SENF, uebung="rg", texte=_quelle)
     check("I2 Dienst ≡ EXE-Kette (Senf)", jb["text"] == direkt["text"] and jb["senf"][0]["uebernommen"] and jb["senf"][1]["falsch"], jb)
     jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": [{"art": "diktat", "text": "Unverändert zur Voruntersuchung."}]}, tok)
     check("I3 Dienst: „unverändert“ mit Vorbefund aus haus.json", "Unveränderter Befund im Vergleich zur Voruntersuchung vom 04.05.2023." in jb["text"]
