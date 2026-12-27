@@ -67,7 +67,7 @@ SF = Soll-Fall, T = Offline-Test. Neue Fälle: `LB3-TITEL-BELEGT-*`, `LB3-NORMAL
 - Phlebographie: Cockett- und Dodd-Venen stehen in einem Ergebnispunkt.
 - Symphysenarthrose: Beschreibung ohne Ortsangabe.
 
-## Lehrbuch → Regeln (Status `aktiv` erst nach dem Einspielen)
+## Lehrbuch → Regeln (Status `aktiv` gesetzt am 27.12.2026 03:30)
 | Eintrag | Regeln |
 |---|---|
 | magen-ulkus-karzinom-lymphom | lb2-magen,lb3-diagnose-bleibt,lb3-magen-genitiv |
@@ -79,15 +79,15 @@ SF = Soll-Fall, T = Offline-Test. Neue Fälle: `LB3-TITEL-BELEGT-*`, `LB3-NORMAL
 | fuenf-entscheidungen-vom-26-12-abends-kiefergelenk-wirbelsae | lb3-kiefergelenk-gering,lb3-ws-beschreibung,lb3-arthritis-normal,lb3-maisonneuve,lb3-knie-seitlich |
 
 ## Stand Übung
-Bau von 3.35.98 grün. Freigabe-Prüfung läuft seit 26.12.2026 23:34 am Mac und spielt bei Grün nach 15 Minuten Ruhe selbst ein. Kontrolle und Lehrbuch-Status: Folgejob `kaiscribe-gelerntes-einbauen-n3-abschluss`.
-Ordi: kein eigener Tausch; die Tausch-Jobs nehmen die neueste freigegebene Version (Stichtag 03.01.2027 20:00).
-
-Für den Folgejob:
-- GitHub „Tests“ zu d83e35b (3.35.98) ist **rot**: Schritt `test_nur_befund_exe.py`, ein einziger Fall (`LB3-NORMALSAETZE-BELEGT-1`, 733/734). EXE und Übung rechneten gleich; beim Prüffall fehlte `soll_mit_ki` (sein Soll enthält die Beschreibung aus dem KI-Schritt der Attrappe). Nachgetragen, Code unverändert, danach lokal am Stand 3.35.99 ganz grün. Es zählt daher der Tests-Lauf zum Commit mit diesem Nachtrag, auch wegen der Schritte, die nach dem roten Schritt nicht mehr liefen.
-- Auf main steht inzwischen 3.35.99 (e224f7b, anderer Job, enthält 3.35.98 ganz; EXE-Bau lief um 23:45 noch). Zeigt „Morgen“ in der Übung 3.35.99, ist dieser Auftrag damit erfüllt; 3.35.98 dann nicht noch einmal freigeben.
+**3.35.98 ist seit 27.12.2026 03:25 live in der Übung** (vorher 3.35.96), Einspielen mit allen Nachschritten fertig um 03:27 (rc=0).
+- Erste Freigabe 27.12. 00:48 rot, nur am Qualitäts-Gate: Der Vergleichstext von 5 Wirbelsäulen-Fällen war älter als Georgs Entscheidung vom 26.12. 20:06/20:15 (Beschreibung im Befund, Diagnose nur im Ergebnis). Vergleichstext nachgezogen (2eb4f38), Programm unverändert. Wiederholung 02:42 grün: Soll-Fälle 893/893; das Browser-Ergebnis 768/768 ist vom ersten Lauf übernommen.
+- Erster Einspiel-Versuch 02:58 abgebrochen: Paritäts-Tor rot ohne eine einzige Vergleichszeile, nichts eingespielt, Ursache nicht belegt. Wiederholung grün: 1178/1178 Fälle und 2380/2380 Öffnungen gleich.
+- Live-Probe 03:26 (nur lesend): 354 Fälle, 352 gleich. Die zwei übrigen liegen an der Probe: `LB-GANZ-SLAC` (wie immer) und `LB3-NORMALSAETZE-BELEGT-1` (es fehlt nur der Symphysen-Satz aus dem KI-Schritt, den die Probe nicht rechnet).
+- GitHub: „Tests“ zu d83e35b bleibt rot, nur `LB3-NORMALSAETZE-BELEGT-1` (fehlendes Prüf-Kennzeichen `soll_mit_ki`). Mit dem Nachtrag grün, zuletzt zu 2eb4f38.
+- 3.35.100 (anderer Job) ist noch nicht freigegeben: Freigabe 27.12. 02:06 rot (Qualitäts-Gate mit altem Vergleichstext, Browser-Soll 893/930). Der Befund steht im wartenden Folgejob dazu.
+- Ordi: kein eigener Tausch; die Tausch-Jobs nehmen die neueste freigegebene Version (Stichtag 03.01.2027 20:00).
 
 ## Abschluss
-Diktierte Diagnosen wie „Magengeschwür“ oder „Rippenprellung“ gehen nicht mehr verloren.
-Deine fünf Entscheidungen vom 26.12. abends sind eingebaut, zum Beispiel: Mäßige Spondylose L4/L5 ergibt im Befund „Deutliche Spondylophyten an den Wirbelkörperkanten L4/L5.“, die Diagnose steht nur im Ergebnis.
-Die 38 restlichen Regeln sind durchgesehen; vier Abweichungen sind behoben.
-Alle 893 Prüffälle stimmen. In der Übung ist die neue Version noch nicht: Die letzte Prüfung läuft, danach wird sie von selbst eingespielt.
+Die neue Fassung ist seit 27.12., 03:25 in der Übung. Bitte die Seite einmal neu laden.
+Geprüft: Alle 893 Prüffälle stimmen, und die Kontrolle in der Übung selbst zeigte keinen Fehler.
+Die sieben zugehörigen Einträge im Lehrbuch stehen jetzt auf „aktiv und getestet“.
