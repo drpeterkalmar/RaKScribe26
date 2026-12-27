@@ -43534,6 +43534,1214 @@
    "soll_fertig": false
   },
   {
+   "id": "TZ-RH11-GANZ",
+   "herkunft": "Georg Riegler 27.12.2026 – kaiscribe-wortlaut-zusammenfassen-n1, Diktat wörtlich; Antwort der KI aufgezeichnet, Soll geprüft",
+   "regeln": [
+    "texte-in-jedem-weg",
+    "spina-bifida-occulta-beschreibung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS Doppelpunkt Spina bifida occulta S1 mäßiggradige Osteochondrose L3 bis S1 Anterolisthese L5 versus S1 mit 9 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelsäule|skoliose",
+      "region": "lws",
+      "befund": "Skoliose",
+      "b": [
+       "<Grad> <Seite>konvexe Seitausbiegung."
+      ],
+      "e": [
+       "<Grad> <Seite>konvexe Skoliose."
+      ],
+      "namen": [
+       "Skoliose",
+       "Flachbogig rechtskonvexe Skoliose."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelsäule|skoliose"
+     },
+     {
+      "key": "lws|facettengelenke|spondylarthrose",
+      "region": "lws",
+      "befund": "Spondylarthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Spondylarthrosen <Höhe>."
+      ],
+      "namen": [
+       "Spondylarthrose",
+       "Spondylarthrosen L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "lws|facettengelenke|facettengelenksarthrose",
+      "region": "lws",
+      "befund": "Facettengelenksarthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Facettengelenksarthrosen <Höhe>."
+      ],
+      "namen": [
+       "Facettengelenksarthrose",
+       "Mäßiggradige Facettengelenksarthrosen L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "lws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Discopathie <Höhe>."
+      ],
+      "namen": [
+       "Osteochondrose",
+       "Mäßiggradige Osteochondrose und Discopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "ws": "o"
+     },
+     {
+      "key": "lws|sacrum|spina bifida occulta",
+      "region": "lws",
+      "befund": "Spina bifida occulta",
+      "b": [
+       "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe> (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes."
+      ],
+      "e": [
+       "Spina bifida occulta <Höhe>."
+      ],
+      "namen": [
+       "Spina bifida occulta",
+       "Spina bifida occulta L4/L5."
+      ],
+      "rueck": [
+       "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|sacrum|spina bifida occulta"
+     },
+     {
+      "key": "hws|facettengelenke|arthrose",
+      "region": "lws",
+      "befund": "Arthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Spondylarthrose <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylarthrose C5/C6."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "bws|wirbelsäule|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylose."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "wie_diktiert": true,
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "wirbelsäule gesamt|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylosis deformans <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylosis deformans L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "wie_diktiert": true,
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "hws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose C5/C6."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "wirbelsäule gesamt|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Diskopathie <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose und Diskopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "bws|bandscheibenfach|osteochondrose und discopathie",
+      "region": "lws",
+      "befund": "Osteochondrose und Discopathie",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrosen und Diskopathien <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrosen und Diskopathien Th7/Th8."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     }
+    ],
+    "regeln": [
+     {
+      "id": "text:hws|facettengelenke|arthrose",
+      "kuerzel": "rg",
+      "datum": "2026-12-27",
+      "regel": {
+       "untersuchung": "halswirbelsaeule in 2 ebenen",
+       "kern": [
+        "spondylarthros"
+       ],
+       "bleibt": [],
+       "weg": [],
+       "saetze": [
+        {
+         "teil": "N",
+         "alt": "Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten.",
+         "neu": "Die Unkovertebralgelenke sind ohne Auffälligkeiten."
+        }
+       ]
+      }
+     },
+     {
+      "id": "text:lws|sacrum|spina bifida occulta",
+      "kuerzel": "rg",
+      "datum": "2026-12-27",
+      "regel": {
+       "untersuchung": "lendenwirbelsaeule in 2 ebenen",
+       "kern": [
+        "spina",
+        "bifida",
+        "occulta"
+       ],
+       "bleibt": [],
+       "weg": [],
+       "saetze": [
+        {
+         "teil": "N",
+         "alt": "Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
+         "neu": "Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert."
+        }
+       ]
+      }
+     }
+    ],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "ganz": [
+    {
+     "diktat": "Spina bifida occulta S1.\nMäßiggradige Osteochondrose L3 bis S1.\nAnterolisthese L5 versus S1 mit 9 mm.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         1,
+         "Anterolisthese L5 gegenüber S1 um 9 mm.",
+         "Die übrigen LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht.",
+         3,
+         "Mäßiggradige Verschmälerung der Intervertebralräume L3 bis S1 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten.",
+         "Ansonsten sind die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.",
+         "Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes.",
+         "Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert.",
+         6,
+         "Normale Weite der übrigen Zwischenwirbelräume und des Spinalkanals.",
+         8
+        ],
+        "ergebnis": [
+         "Spina bifida occulta S1.",
+         "Mäßiggradige Osteochondrose L3 bis S1.",
+         "Anterolisthese L5 gegenüber S1."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     }
+    }
+   ],
+   "soll_ganz": {
+    "weg": "neu"
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Anterolisthese L5/S1 um 9 mm. Die übrigen LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Verschmälerung der Intervertebralräume L3 bis S1 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten. Ansonsten sind die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes. Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der übrigen Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Spina bifida occulta S1.\n2. Mäßiggradige Osteochondrose L3 bis S1.\n3. Anterolisthese L5/S1."
+  },
+  {
+   "id": "TZ-RH11-EINZEL",
+   "herkunft": "Georg Riegler 27.12.2026 – kaiscribe-wortlaut-zusammenfassen-n1, Soll geprüft",
+   "regeln": [
+    "texte-in-jedem-weg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS Doppelpunkt Spina bifida occulta S1 mäßiggradige Osteochondrose L3 bis S1 Anterolisthese L5 versus S1 mit 9 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelsäule|skoliose",
+      "region": "lws",
+      "befund": "Skoliose",
+      "b": [
+       "<Grad> <Seite>konvexe Seitausbiegung."
+      ],
+      "e": [
+       "<Grad> <Seite>konvexe Skoliose."
+      ],
+      "namen": [
+       "Skoliose",
+       "Flachbogig rechtskonvexe Skoliose."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelsäule|skoliose"
+     },
+     {
+      "key": "lws|facettengelenke|spondylarthrose",
+      "region": "lws",
+      "befund": "Spondylarthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Spondylarthrosen <Höhe>."
+      ],
+      "namen": [
+       "Spondylarthrose",
+       "Spondylarthrosen L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "lws|facettengelenke|facettengelenksarthrose",
+      "region": "lws",
+      "befund": "Facettengelenksarthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Facettengelenksarthrosen <Höhe>."
+      ],
+      "namen": [
+       "Facettengelenksarthrose",
+       "Mäßiggradige Facettengelenksarthrosen L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "lws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Discopathie <Höhe>."
+      ],
+      "namen": [
+       "Osteochondrose",
+       "Mäßiggradige Osteochondrose und Discopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "ws": "o"
+     },
+     {
+      "key": "lws|sacrum|spina bifida occulta",
+      "region": "lws",
+      "befund": "Spina bifida occulta",
+      "b": [
+       "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe> (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes."
+      ],
+      "e": [
+       "Spina bifida occulta <Höhe>."
+      ],
+      "namen": [
+       "Spina bifida occulta",
+       "Spina bifida occulta L4/L5."
+      ],
+      "rueck": [
+       "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|sacrum|spina bifida occulta"
+     },
+     {
+      "key": "hws|facettengelenke|arthrose",
+      "region": "lws",
+      "befund": "Arthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Spondylarthrose <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylarthrose C5/C6."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "bws|wirbelsäule|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylose."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "wie_diktiert": true,
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "wirbelsäule gesamt|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylosis deformans <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylosis deformans L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "wie_diktiert": true,
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "hws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose C5/C6."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "wirbelsäule gesamt|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Diskopathie <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose und Diskopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "bws|bandscheibenfach|osteochondrose und discopathie",
+      "region": "lws",
+      "befund": "Osteochondrose und Discopathie",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrosen und Diskopathien <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrosen und Diskopathien Th7/Th8."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     }
+    ],
+    "regeln": [
+     {
+      "id": "text:hws|facettengelenke|arthrose",
+      "kuerzel": "rg",
+      "datum": "2026-12-27",
+      "regel": {
+       "untersuchung": "halswirbelsaeule in 2 ebenen",
+       "kern": [
+        "spondylarthros"
+       ],
+       "bleibt": [],
+       "weg": [],
+       "saetze": [
+        {
+         "teil": "N",
+         "alt": "Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten.",
+         "neu": "Die Unkovertebralgelenke sind ohne Auffälligkeiten."
+        }
+       ]
+      }
+     },
+     {
+      "id": "text:lws|sacrum|spina bifida occulta",
+      "kuerzel": "rg",
+      "datum": "2026-12-27",
+      "regel": {
+       "untersuchung": "lendenwirbelsaeule in 2 ebenen",
+       "kern": [
+        "spina",
+        "bifida",
+        "occulta"
+       ],
+       "bleibt": [],
+       "weg": [],
+       "saetze": [
+        {
+         "teil": "N",
+         "alt": "Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
+         "neu": "Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert."
+        }
+       ]
+      }
+     }
+    ],
+    "hoerfehler": []
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Mäßiggradige Verschmälerung der Intervertebralräume L3 bis S1 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes. Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert. Anterolisthese L5/S1 mit 9 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Spina bifida occulta S1.\n2. Mäßiggradige Osteochondrose L3 bis S1.\n3. Anterolisthese L5/S1 mit 9 mm."
+  },
+  {
+   "id": "TZ-RH11-FREIE-KI",
+   "herkunft": "Georg Riegler 27.12.2026 – kaiscribe-wortlaut-zusammenfassen-n1, Diktat wörtlich (LWS-Teil), KI-Antwort mit freier Formulierung wie in RH11, Soll geprüft",
+   "regeln": [
+    "texte-in-jedem-weg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS Doppelpunkt Spina bifida occulta S1 mäßiggradige Osteochondrose L3 bis S1 Anterolisthese L5 versus S1 mit 8 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|wirbelsäule|skoliose",
+      "region": "lws",
+      "befund": "Skoliose",
+      "b": [
+       "<Grad> <Seite>konvexe Seitausbiegung."
+      ],
+      "e": [
+       "<Grad> <Seite>konvexe Skoliose."
+      ],
+      "namen": [
+       "Skoliose",
+       "Flachbogig rechtskonvexe Skoliose."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelsäule|skoliose"
+     },
+     {
+      "key": "lws|facettengelenke|spondylarthrose",
+      "region": "lws",
+      "befund": "Spondylarthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Spondylarthrosen <Höhe>."
+      ],
+      "namen": [
+       "Spondylarthrose",
+       "Spondylarthrosen L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "lws|facettengelenke|facettengelenksarthrose",
+      "region": "lws",
+      "befund": "Facettengelenksarthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Facettengelenksarthrosen <Höhe>."
+      ],
+      "namen": [
+       "Facettengelenksarthrose",
+       "Mäßiggradige Facettengelenksarthrosen L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "lws|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose <Höhe>."
+      ],
+      "namen": [
+       "Spondylose",
+       "Mäßiggradige Spondylose."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "lws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Discopathie <Höhe>."
+      ],
+      "namen": [
+       "Osteochondrose",
+       "Mäßiggradige Osteochondrose und Discopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "ws": "o"
+     },
+     {
+      "key": "lws|sacrum|spina bifida occulta",
+      "region": "lws",
+      "befund": "Spina bifida occulta",
+      "b": [
+       "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe> (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes."
+      ],
+      "e": [
+       "Spina bifida occulta <Höhe>."
+      ],
+      "namen": [
+       "Spina bifida occulta",
+       "Spina bifida occulta L4/L5."
+      ],
+      "rueck": [
+       "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|sacrum|spina bifida occulta"
+     },
+     {
+      "key": "hws|facettengelenke|arthrose",
+      "region": "lws",
+      "befund": "Arthrose",
+      "b": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze."
+      ],
+      "e": [
+       "<Grad> Spondylarthrose <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylarthrose C5/C6."
+      ],
+      "rueck": [
+       "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|facettengelenke|spondylarthrose",
+      "ws": "f"
+     },
+     {
+      "key": "bws|wirbelsäule|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylose."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylose."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "wie_diktiert": true,
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "wirbelsäule gesamt|wirbelkörper|spondylose",
+      "region": "lws",
+      "befund": "Spondylose",
+      "b": [
+       "Spondylophyten an den Wirbelkörperkanten <Höhe>."
+      ],
+      "e": [
+       "<Grad> Spondylosis deformans <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Spondylosis deformans L4/L5."
+      ],
+      "rueck": [
+       "<Grad> Spondylophytenbildung <Höhe>."
+      ],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylose",
+      "stufen": {
+       "gering": [
+        "Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten <Höhe>."
+       ],
+       "mäßig": [
+        "Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>."
+       ],
+       "hoch": [
+        "Große, teils überbrückende Spondylophyten <Höhe>."
+       ]
+      },
+      "wie_diktiert": true,
+      "ws": "s",
+      "grad_ergebnis": true
+     },
+     {
+      "key": "hws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose C5/C6."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "wirbelsäule gesamt|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Diskopathie <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose und Diskopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "bws|bandscheibenfach|osteochondrose und discopathie",
+      "region": "lws",
+      "befund": "Osteochondrose und Discopathie",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrosen und Diskopathien <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrosen und Diskopathien Th7/Th8."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     }
+    ],
+    "regeln": [
+     {
+      "id": "text:hws|facettengelenke|arthrose",
+      "kuerzel": "rg",
+      "datum": "2026-12-27",
+      "regel": {
+       "untersuchung": "halswirbelsaeule in 2 ebenen",
+       "kern": [
+        "spondylarthros"
+       ],
+       "bleibt": [],
+       "weg": [],
+       "saetze": [
+        {
+         "teil": "N",
+         "alt": "Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten.",
+         "neu": "Die Unkovertebralgelenke sind ohne Auffälligkeiten."
+        }
+       ]
+      }
+     },
+     {
+      "id": "text:lws|sacrum|spina bifida occulta",
+      "kuerzel": "rg",
+      "datum": "2026-12-27",
+      "regel": {
+       "untersuchung": "lendenwirbelsaeule in 2 ebenen",
+       "kern": [
+        "spina",
+        "bifida",
+        "occulta"
+       ],
+       "bleibt": [],
+       "weg": [],
+       "saetze": [
+        {
+         "teil": "N",
+         "alt": "Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
+         "neu": "Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert."
+        }
+       ]
+      }
+     }
+    ],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "ganz": [
+    {
+     "diktat": "Spina bifida occulta S1.\nMäßiggradige Osteochondrose L3 bis S1.\nAnterolisthese L5 versus S1 mit 8 mm.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         "Fehlender knöcherner Bogenschluss S1.",
+         "Mäßiggradige Verschmälerung der Intervertebralräume L3 bis S1 mit subchondraler Sklerosierung der Abschlussplatten.",
+         "Ventralverschiebung L5/S1 um 8 mm.",
+         8
+        ],
+        "ergebnis": [
+         "Spina bifida occulta S1.",
+         "Mäßiggradige Osteochondrose L3 bis S1.",
+         "Anterolisthese L5/S1 von 8 mm."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     }
+    }
+   ],
+   "soll_ganz": {
+    "weg": "neu"
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes. Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert. Mäßiggradige Verschmälerung der Intervertebralräume L3 bis S1 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten. Ventralverschiebung L5/S1 um 8 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Spina bifida occulta S1.\n2. Mäßiggradige Osteochondrose L3 bis S1.\n3. Anterolisthese L5/S1 von 8 mm."
+  },
+  {
    "id": "TZ-RH1-GANZ",
    "herkunft": "Georg Riegler 27.12.2026 – kaiscribe-wortlaut-zusammenfassen-n1, Diktat wörtlich; Antwort der KI aufgezeichnet, Soll geprüft",
    "regeln": [

@@ -584,24 +584,42 @@ def aufzaehlung(satz, titel, kennt=None):
     fein = [y for x in grob or [s] for y in _ohne_satzzeichen(x, kennt)]
     if len(fein) < 2:
         return None
-    fein = [x[:1].upper() + x[1:] + "." for x in fein]
+    fein = [x[:1].upper() + x[1:] + ("" if re.search(r"(?:doppelpunkt|:)$", x, re.I) else ".") for x in fein]      # „… Beckenübersicht Doppelpunkt“
     return [kopf + fein[0]] + fein[1:]
 
 
+def _anfang(w, i):
+    """Kann an Wort i eine neue Aussage beginnen? Hauptwort oder Gradwort, davor kein Bindewort und kein gebeugtes Eigenschaftswort."""
+    if i == 0:
+        return True
+    vor = w[i - 1]
+    if _KEIN_ANFANG.match(vor) or _KEIN_ANFANG.match(w[i]) or vor[:1].islower() and re.search(r"(?:e[nrsm]?|gradig|^bis)$", vor) and vor.lower() != "doppelpunkt" or re.fullmatch(r"\d+(?:[.,]\d+)?", vor):
+        return False
+    if re.match(rf"{_WIRBEL}$|(?:HWS|BWS|LWS)$", w[i]):
+        return False
+    return bool(w[i][:1].isupper() and len(w[i]) > 4 or _GRAD.match(" ".join(w[i:i + 3])))
+
+
 def _ohne_satzzeichen(s, kennt):
-    """„Mäßig ausgeprägter Emphysemaspekt Infiltrat im rechten Unterlappen“ (kein Satzzeichen gehört): Grenze nur dort, wo links und
-    rechts je eine bekannte Diagnose vollständig steht."""
+    """„Spina bifida occulta S1 mäßiggradige Osteochondrose L3 bis S1 Anterolisthese L5 versus S1 …“ (kein Satzzeichen gehört): jede
+    vollständig bekannte Diagnose wird ein eigener Satz, was nicht erkannt wird, bleibt dazwischen wörtlich stehen."""
     w = s.rstrip(". ").split()
-    if not 2 <= len(w) <= 24 or _NICHT.search(s) or kennt(" ".join(w)):
+    if len(w) < 2 or kennt(" ".join(w)):
         return [s]
-    for i in range(1, len(w)):
-        rechts = " ".join(w[i:])
-        if (w[i][:1].isupper() or _GRAD.match(rechts)) and not _KEIN_ANFANG.match(w[i - 1]) and not re.search(r"e[nrsm]?$", w[i - 1] if w[i - 1][:1].islower() else "") \
-                and kennt(" ".join(w[:i])):
-            r = _ohne_satzzeichen(rechts, kennt)
-            if len(r) > 1 or kennt(rechts):
-                return [" ".join(w[:i])] + r
-    return [s]
+    grenzen = [i for i in range(len(w)) if _anfang(w, i)] + [len(w)]
+    aus, offen, i = [], 0, 0
+    while i < len(w):
+        j = next((j for j in reversed(grenzen) if i < j <= i + 14 and i in grenzen and not _NICHT.search(" ".join(w[i:j])) and kennt(" ".join(w[i:j]))), None)
+        if j is None:
+            i += 1
+            continue
+        if offen < i:
+            aus.append(" ".join(w[offen:i]))
+        aus.append(" ".join(w[i:j]))
+        offen = i = j
+    if offen < len(w):
+        aus.append(" ".join(w[offen:]))
+    return aus if len(aus) > 1 else [s]
 
 
 def _aufteilen(s, titel, kennt):
@@ -692,6 +710,20 @@ def gleiche_zeile(a, b, titel):
     if ha and hb and ha != hb or da["seiten"] and db["seiten"] and da["seiten"] != db["seiten"] or _NICHT.search(a):
         return False
     return any(da["kern"] - z["_rw"] in z["_rueck"] | z["_vor"] and db["kern"] - z["_rw"] in z["_rueck"] for z in _index() if z.get("aktiv") and _region_passt(z, titel))
+
+
+def freie_fassung(befund, frei, neu, diktat, titel, staemme):
+    """Zu einer nur als Diagnose diktierten Aussage mit bestätigtem Text darf keine freie KI-Formulierung stehen bleiben (Georg 27.12.2026
+    19:44, RH11). → Nummer des Satzes, der dieselbe Höhe nennt und zu keinem diktierten Satz und keiner anderen bestätigten Zeile gehört."""
+    hoehe = lambda x: {re.sub(r"\s", "", y) for y in zerlegen(x)["hoehen"] if re.search(r"\d", y)}  # noqa: E731
+    h = hoehe(neu)
+    if not h:
+        return None
+    fremd = [k for x in diktat for k in [staemme(x)] if k]
+    aus = [j for j in frei if hoehe(befund[j]) == h and not any(len(staemme(befund[j]) & k) >= max(1, len(staemme(befund[j])) / 2) for k in fremd)
+           and not any(zerlegen(befund[j])["kern"] - z["_rw"] in z["_rueck"] for z in _index() if z.get("aktiv") and _region_passt(z, titel))
+           and not re.search(r"ansonsten|übrig|regelrecht|unauffällig|(?<!\w)kein", befund[j], re.I)]
+    return aus[0] if len(aus) == 1 else None
 
 
 def ergebnis_einzeln(punkte, ganz):

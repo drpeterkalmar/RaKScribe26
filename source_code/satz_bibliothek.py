@@ -853,6 +853,8 @@ def klassifikation_ganz(teile, diktat, normal, norm):
                         ziel, neu = j, t["befund"][j]
                     else:
                         ziel = j
+            if ziel is None and _bt.an():                         # freie Formulierung der KI an derselben Höhe („Fehlender Bogenschluss S1.“)
+                ziel = _bt.freie_fassung(t["befund"], frei, k["befund"], saetze, t["titel"], _staemme)
             if ziel is None and not k["zusatz"]:                  # andere Worte der KI: genau ein neuer Satz, der sonst niemandem gehört
                 rest = [j for j in frei if not (_staemme(t["befund"][j]) & fremd) and not re.search(
                     r"ansonsten|sonst|übrig|normal|regelrecht|unauffällig|(?<!\w)kein|ordnungsgemäß", t["befund"][j], re.I)]
@@ -1016,7 +1018,7 @@ def ws_beschreibung(satz, titel, andere=()):
         texte[-1] = x + (" " if not rest.startswith(",") else "") + (re.sub(r"^mit\s", "sowie ", rest, flags=re.I) if re.search(r"(?<!\w)mit\s", x) else rest) + "."
     ww = ng.wirbelsaeule_wortlaut(s + ".", titel)
     return {"id": "ws-" + "".join(sorted(arten)), "befund": " ".join(dict.fromkeys(texte)), "ergebnis": ww[1] if ww else s[:1].upper() + s[1:] + ".",
-            "weg": list(dict.fromkeys(weg)), "zusatz": rest, "tausch": True}
+            "weg": list(dict.fromkeys(weg)), "zusatz": rest, "tausch": True, **({"bestaetigt": True} if arten <= set(eigen) else {})}
 
 
 # ── kaiscribe-wortlaut-zehn-saetze-n1 (Georg Riegler 27.12.2026 08:02 „2. Wenn es nur den Hallux valgus betrifft ja. … 3. Passt.
@@ -1102,8 +1104,8 @@ def klassifikation(satz, titel, andere=()):
     k = _bt.treffer(satz, titel, andere)
     if k:                              # dieselbe Wirbelsäulen-Beschreibung: widersprechende Normalsätze fallen wie dort weg
         w = ws_beschreibung(satz, titel, andere)
-        if w and w["befund"] == k["befund"]:
-            k = dict(k, weg=list(dict.fromkeys(list(k["weg"]) + w["weg"])))
+        if w and (w["befund"] == k["befund"] or w.get("bestaetigt") and not k.get("rueck")):      # dort auch Mehrzahl („Intervertebralräume L3 bis S1“)
+            k = dict(k, befund=w["befund"], weg=list(dict.fromkeys(list(k["weg"]) + w["weg"])))
     if k and k.get("eigen") and not re.search(r"kellgren|(?<!\w)(?:typ|stadium|grad)\s*[\dIV]", satz or ""):
         return k                       # selbst umformuliert geht vor dem Buch; ein gesagter Klassifikationsgrad bleibt beim Buch
     h = hausbefund(satz, titel, andere)
