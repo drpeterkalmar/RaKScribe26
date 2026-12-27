@@ -1,0 +1,533 @@
+{
+ "_doc": "Zeilen der Wortlautliste, die dieselbe Diagnose sind (kaiscribe-wortlaut-zusammenfassen-n1, Georg Riegler 27.12.2026 18:47/18:59): je Gruppe EINE Zeile in „Alle Befunde“ (erste = häufigste), gilt für alle ihre Untersuchungen; die Normalsätze bleiben je Untersuchung. auch = gilt auch in diesen Untersuchungen ohne eigene Zeile. ws = Baustein für Kombinationen der Wirbelsäule (satz_bibliothek.ws_beschreibung). kombi = wird aus den Einzelsätzen zusammengesetzt und nicht mehr eigens abgefragt.",
+ "gruppen": [
+  {
+   "name": "Spondylose",
+   "ws": "s",
+   "keys": [
+    "lws|wirbelkörper|spondylose",
+    "hws|halswirbelsäule|spondylose",
+    "bws|wirbelsäule|spondylose",
+    "wirbelsäule gesamt|wirbelkörper|spondylose",
+    "thorax|wirbelsäule|spondylose"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Skoliose",
+   "keys": [
+    "lws|wirbelsäule|skoliose",
+    "bws|wirbelsäule|skoliose",
+    "hws|halswirbelsäule|skoliose",
+    "wirbelsäule gesamt|wirbelsäule|skoliose"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Nearthrosis interspinosa (Baastrup)",
+   "keys": [
+    "lws|dornfortsätze|nearthrosis interspinosa",
+    "wirbelsäule gesamt|dornfortsätze|nearthrosis interspinosa",
+    "lws|dornfortsätze|arthrosis interspinalis baastrup",
+    "bws|processus spinosi|baastrup-syndrom"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Osteochondrose",
+   "ws": "o",
+   "keys": [
+    "lws|bandscheibenfach|osteochondrose",
+    "hws|bandscheibenfach|osteochondrose",
+    "wirbelsäule gesamt|bandscheibenfach|osteochondrose",
+    "bws|bandscheibenfach|osteochondrose",
+    "hws|bandscheibenfach|osteochondrose und discopathie",
+    "bws|bandscheibenfach|osteochondrose und discopathie",
+    "hws|halswirbelsäule|osteochondrose und discopathie",
+    "hüfte/becken|lendenwirbelsäule|osteochondrose"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Facettengelenksarthrose, Spondylarthrose",
+   "ws": "f",
+   "keys": [
+    "lws|facettengelenke|spondylarthrose",
+    "lws|facettengelenke|facettengelenksarthrose",
+    "hws|facettengelenke|arthrose",
+    "wirbelsäule gesamt|facettengelenke|spondylarthrose",
+    "bws|facettengelenke|spondylarthrose"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Unkovertebralarthrose",
+   "ws": "u",
+   "keys": [
+    "hws|uncovertebralgelenke|arthrose"
+   ],
+   "auch": [
+    "hws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Chondrose",
+   "keys": [
+    "lws|bandscheibenfach|chondrose",
+    "hws|bandscheibenfach|chondrose",
+    "wirbelsäule gesamt|bandscheibenfach|chondrose"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Diskopathie",
+   "ws": "d",
+   "keys": [
+    "lws|bandscheibenfach|discopathie",
+    "hws|bandscheibenfach|discopathie",
+    "wirbelsäule gesamt|bandscheibenfach|diskopathie",
+    "bws|bandscheibenfach|diskopathie"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Bandscheibenfachhöhenminderung",
+   "keys": [
+    "hws|bandscheibenfach|bandscheibenfachhöhenminderung",
+    "bws|bandscheibenfach|bandscheibenfachhöhenminderung"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Anterolisthese",
+   "keys": [
+    "lws|wirbelkörper|anterolisthese",
+    "hws|halswirbelsäule|anterolisthese",
+    "wirbelsäule gesamt|wirbelsäule|anterolisthesis"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Retrolisthese",
+   "keys": [
+    "lws|wirbelkörper|retrolisthese",
+    "hws|halswirbelsäule|retrolisthese",
+    "wirbelsäule gesamt|wirbelsäule|retrolisthesis"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Skoliotische Fehlhaltung",
+   "keys": [
+    "lws|wirbelsäule|skoliotische fehlhaltung",
+    "bws|wirbelsäule|skoliotische fehlhaltung"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Schiefhaltung",
+   "keys": [
+    "hws|halswirbelsäule|schiefhaltung",
+    "lws|wirbelsäule|schräghaltung"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Streckhaltung der LWS/BWS",
+   "keys": [
+    "lws|lendenwirbelsäule|streckhaltung",
+    "bws|wirbelsäule|streckhaltung"
+   ]
+  },
+  {
+   "name": "Streckfehlhaltung der HWS",
+   "keys": [
+    "hws|halswirbelsäule|streckfehlhaltung",
+    "wirbelsäule gesamt|halswirbelsäule|streckfehlhaltung"
+   ]
+  },
+  {
+   "name": "Lumbosakrale Hyperlordose",
+   "keys": [
+    "lws|lendenwirbelsäule|hyperlordose",
+    "wirbelsäule gesamt|lendenwirbelsäule|hyperlordose",
+    "bws|wirbelsäule|hyperlordose"
+   ]
+  },
+  {
+   "name": "Hyperkyphose der BWS",
+   "keys": [
+    "bws|wirbelsäule|hyperkyphose",
+    "wirbelsäule gesamt|brustwirbelsäule|hyperkyphose",
+    "thorax|wirbelsäule|hyperkyphose"
+   ]
+  },
+  {
+   "name": "Rotationsfehlhaltung",
+   "keys": [
+    "lws|wirbelsäule|rotationsfehlhaltung",
+    "bws|wirbelsäule|rotationsfehlhaltung",
+    "hws|halswirbelsäule|rotationsfehlhaltung"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Osteopenie",
+   "keys": [
+    "lws|knochen|kalksalzminderung",
+    "bws|knochen|osteopenie",
+    "fuß|knochen|osteopenie",
+    "hws|knochenstruktur|kalksalzminderung",
+    "wirbelsäule gesamt|knochen|osteopenie"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Spondylotischer Schaltknochen",
+   "keys": [
+    "hws|halswirbelsäule|spondylotischer schaltknochen",
+    "lws|wirbelkörper|spondylotischer schaltknochen"
+   ],
+   "auch": [
+    "hws",
+    "bws",
+    "lws",
+    "wirbelsäule gesamt"
+   ]
+  },
+  {
+   "name": "Spina bifida occulta",
+   "keys": [
+    "lws|sacrum|spina bifida occulta",
+    "wirbelsäule gesamt|sakrum|spina bifida occulta"
+   ],
+   "auch": [
+    "sakrum"
+   ]
+  },
+  {
+   "name": "Foramen arcuale",
+   "keys": [
+    "hws|atlas|foramen arcuale",
+    "wirbelsäule gesamt|atlas|foramen arcuale"
+   ]
+  },
+  {
+   "name": "Lumbosakraler Übergangswirbel",
+   "keys": [
+    "lws|lendenwirbelsäule|lumbosakraler übergangswirbel",
+    "hüfte/becken|lumbosacraler übergang|übergangswirbel"
+   ]
+  },
+  {
+   "name": "Verkalkung des Ligamentum nuchae",
+   "keys": [
+    "hws|ligamentum nuchae|verkalkung",
+    "wirbelsäule gesamt|ligamentum nuchae|verkalkung"
+   ]
+  },
+  {
+   "name": "Bewegungseinschränkung in Anteflexion",
+   "keys": [
+    "lws|lendenwirbelsäule|bewegungseinschränkung",
+    "hws|halswirbelsäule|bewegungseinschränkung"
+   ]
+  },
+  {
+   "name": "Atlantodentalarthrose",
+   "keys": [
+    "hws|atlantodentalgelenk|arthrose",
+    "wirbelsäule gesamt|atlantodentalgelenk|arthrose"
+   ]
+  },
+  {
+   "name": "Zustand nach Cholezystektomie",
+   "keys": [
+    "lws|gallenblase|zustand nach cholezystektomie",
+    "wirbelsäule gesamt|gallenblase|zustand nach cholezystektomie"
+   ]
+  },
+  {
+   "name": "Beckenschiefstand",
+   "keys": [
+    "hüfte/becken|becken|beckenschiefstand",
+    "ganzbein|becken|beckenschiefstand",
+    "wirbelsäule gesamt|becken|beckenschiefstand",
+    "lws|becken|beckenschiefstand"
+   ]
+  },
+  {
+   "name": "Beinverkürzung",
+   "keys": [
+    "hüfte/becken|bein|beinlängendifferenz",
+    "ganzbein|bein|beinverkürzung",
+    "wirbelsäule gesamt|bein|beinverkürzung"
+   ]
+  },
+  {
+   "name": "SI-Gelenksarthrose",
+   "keys": [
+    "hüfte/becken|isg|si-gelenksarthrose",
+    "lws|iliosakralgelenk|si-gelenksarthrose",
+    "ganzbein|sakroiliakalgelenke|sakroiliakalgelenksarthrose",
+    "wirbelsäule gesamt|iliosakralgelenke|arthrose"
+   ]
+  },
+  {
+   "name": "Gefäßverkalkung",
+   "keys": [
+    "lws|gefäße|gefäßverkalkung",
+    "knie|gefäße|gefäßverkalkung",
+    "hüfte/becken|gefäße|gefäßverkalkung",
+    "fuß|gefäße|gefäßverkalkung",
+    "wirbelsäule gesamt|gefäße|gefäßverkalkung",
+    "ganzbein|gefäße|gefäßverkalkung",
+    "hand|gefäße|gefäßverkalkung",
+    "bws|gefäße|gefäßverkalkung"
+   ]
+  },
+  {
+   "name": "Hüftkopftiefstand",
+   "keys": [
+    "hüfte/becken|hüftkopf|hüftkopftiefstand",
+    "ganzbein|hüftgelenk|femurkopfhochstand"
+   ]
+  },
+  {
+   "name": "Hüft-TEP",
+   "keys": [
+    "hüfte/becken|hüftgelenk|hüft-tep",
+    "ganzbein|hüftgelenk|hüft-tep",
+    "knie|hüftgelenk|h-tep",
+    "lws|hüftgelenk|zustand nach hüft-tep"
+   ]
+  },
+  {
+   "name": "Coxarthrose",
+   "keys": [
+    "hüfte/becken|hüftgelenk|coxarthrose",
+    "ganzbein|hüftgelenk|coxarthrose",
+    "abdomen|hüftgelenk|coxarthrose"
+   ]
+  },
+  {
+   "name": "Gonarthrose",
+   "keys": [
+    "knie|kniegelenk femorotibial|gonarthrose",
+    "knie|kniegelenk|gonarthrose",
+    "ganzbein|kniegelenk femorotibial|gonarthrose"
+   ]
+  },
+  {
+   "name": "Femoropatellararthrose",
+   "keys": [
+    "knie|femoropatellargelenk|femoropatellararthrose",
+    "ganzbein|femoropatellargelenk|femoropatellararthrose"
+   ]
+  },
+  {
+   "name": "Osteochondrosis pubis",
+   "keys": [
+    "hüfte/becken|symphyse|osteochondrose",
+    "ganzbein|symphyse|osteochondrosis pubis"
+   ]
+  },
+  {
+   "name": "Wiberg-Klassifikation (Patella)",
+   "keys": [
+    "knie|patella|wiberg-klassifikation",
+    "ganzbein|patella|wiberg-klassifikation"
+   ]
+  },
+  {
+   "name": "Coxa valga",
+   "keys": [
+    "hüfte/becken|hüftgelenk|coxa valga",
+    "ganzbein|hüftgelenk|coxa valga"
+   ]
+  },
+  {
+   "name": "Osteopenischer Knochenaspekt",
+   "keys": [
+    "knie|knochen|osteopenie",
+    "hand|knochen|osteopenie",
+    "schulter|knochen|osteopenie",
+    "hüfte/becken|knochen|osteopenie",
+    "sonstige|knochen|osteopenie"
+   ]
+  },
+  {
+   "name": "Degenerative Veränderungen",
+   "keys": [
+    "thorax|skelett|degenerative veränderungen",
+    "abdomen|skelett|degenerative veränderungen"
+   ]
+  },
+  {
+   "name": "Voruntersuchungsvergleich",
+   "keys": [
+    "lws|allgemein|voruntersuchungsvergleich",
+    "hüfte/becken|allgemein|voruntersuchungsvergleich",
+    "thorax|allgemein|voruntersuchungsvergleich",
+    "knie|allgemein|voruntersuchungsvergleich",
+    "bws|allgemein|voruntersuchungsvergleich",
+    "fuß|allgemein|voruntersuchungsvergleich",
+    "hand|allgemein|voruntersuchungsvergleich",
+    "schilddrüse/hals|allgemein|voruntersuchungsvergleich",
+    "sonstige|allgemein|voruntersuchungsvergleich",
+    "ellbogen/unterarm|allgemein|voruntersuchungsvergleich",
+    "wirbelsäule gesamt|allgemein|voruntersuchungsvergleich",
+    "weichteil-sono|allgemein|voruntersuchungsvergleich"
+   ]
+  },
+  {
+   "name": "Eingeschränkte Beurteilbarkeit",
+   "keys": [
+    "abdomen|allgemein|eingeschränkte beurteilbarkeit",
+    "abdomen|abdomen|eingeschränkte beurteilbarkeit"
+   ]
+  },
+  {
+   "name": "Enthesiopathie",
+   "keys": [
+    "knie|patella|enthesiopathie",
+    "ganzbein|patella|enthesiopathie"
+   ]
+  },
+  {
+   "name": "Weichteilschwellung",
+   "keys": [
+    "fuß|weichteile|weichteilschwellung",
+    "hand|weichteile|weichteilschwellung"
+   ]
+  },
+  {
+   "name": "Voruntersuchungsvergleich",
+   "keys": [
+    "gefäß-duplex|allgemein|voruntersuchungsvergleich",
+    "nerven-sono|allgemein|voruntersuchungsvergleich"
+   ]
+  },
+  {
+   "name": "Voruntersuchungsvergleich",
+   "keys": [
+    "schulter|allgemein|voruntersuchungsvergleich",
+    "schädel/gesicht|allgemein|voruntersuchungsvergleich"
+   ]
+  },
+  {
+   "name": "Messwert",
+   "keys": [
+    "lws|allgemein|messwert",
+    "knie|allgemein|messwert"
+   ]
+  },
+  {
+   "name": "Gelenkerguss im Kniegelenk",
+   "keys": [
+    "knie|kniegelenk|gelenkserguss",
+    "knie|recessus suprapatellaris|gelenkserguss"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex|\\bmr\\b|\\bct\\b|magnetres|computertomo"
+  },
+  {
+   "name": "Lipohämarthros im Kniegelenk",
+   "keys": [
+    "knie|kniegelenk|lipohämarthros"
+   ],
+   "titel_nicht": "sono|ultraschall|duplex|\\bmr\\b|\\bct\\b|magnetres|computertomo"
+  }
+ ],
+ "kombi": [
+  "hws|halswirbelsäule|osteochondrose, uncovertebralarthrose und spondylose",
+  "hws|halswirbelsäule|uncovertebralarthrose und spondylarthrose",
+  "hws|halswirbelsäule|osteochondrose, discopathie und uncovertebralarthrose",
+  "hws|halswirbelsäule|osteochondrose und uncovertebralarthrose",
+  "hws|halswirbelsäule|osteochondrose und spondylose",
+  "hws|halswirbelsäule|osteochondrose, discopathie und spondylose",
+  "hws|halswirbelsäule|osteochondrose, uncovertebralarthrose, spondylarthrose und spondylose",
+  "hws|halswirbelsäule|chondrose und uncovertebralarthrose",
+  "hws|halswirbelsäule|discopathie und spondylose",
+  "hws|halswirbelsäule|chondrose, uncovertebralarthrose und spondylose",
+  "hws|halswirbelsäule|discopathie und uncovertebralarthrose",
+  "hws|halswirbelsäule|osteochondrose, uncovertebralarthrose und spondylarthrose",
+  "hws|halswirbelsäule|skoliose und streckfehlhaltung",
+  "bws|wirbelsäule|osteochondrose und spondylose",
+  "bws|bandscheibenfach|osteochondrose und spondylose",
+  "bws|bandscheibenfach|bandscheibenfachhöhenminderung und spondylose",
+  "bws|wirbelsäule|spondylose und osteochondrose",
+  "lws|facettengelenke|spondylarthrose mit foramenstenose",
+  "wirbelsäule gesamt|uncovertebralgelenke|arthrose"
+ ]
+}

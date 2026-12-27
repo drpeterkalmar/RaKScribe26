@@ -2182,7 +2182,7 @@ def _weichteil_ansonsten(t, bef, rumpf):
     …“), sonst widerspricht „Normale Weichteile.“ dem Befund. → True, wenn geändert."""
     if re.match(r"(?:kein\w*|ohne|nicht|im übrigen|ansonsten)\b", rumpf or "", re.I):
         return False
-    if not any(not _RELEVANT_NEG.search(rumpf[:m.start()]) for m in _WT_BEFUND.finditer(rumpf or "")) \
+    if not _ERGUSS_KNIE.match(rumpf or "") and not any(not _RELEVANT_NEG.search(rumpf[:m.start()]) for m in _WT_BEFUND.finditer(rumpf or "")) \
             or _WT_ORGAN.search(rumpf or ""):
         return False
     for zi in bef:
@@ -2319,10 +2319,14 @@ def _wid_treffer_nb(z, treffer, wid, diktiert):
     return out
 
 
+# Georg 27.12.2026 19:22: Beschreibung des Kniegelenksergusses – „weichteildicht“ ist hier die Dichte, kein Weichteilbefund
+_ERGUSS_KNIE = re.compile(r"Vermehrte weichteildichte Verschattung des Recessus suprapatellaris", re.I)
+
+
 def _vor_weichteil_einfuegen(zeile, satz):
     """Regel 6 (Weichteil-Satz ans Textende): steht am Ende der Zeile ein Weichteil-Normalsatz, kommt der neue Satz davor."""
     lage = br.saetze_mit_lage(zeile, ordinal=True)
-    if lage and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]) and re.search(r"weichteil", satz, re.I) \
+    if lage and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]) and re.search(r"weichteil", satz, re.I) and not _ERGUSS_KNIE.match(satz) \
             and ergebnisrelevant_nb_schwach(satz) \
             and not re.search(r"hilus|hili\b|lappen|lunge|mediastin", satz, re.I):   # rh9 RH10: „Weichteilverdichtung am Hilus“
         # pathologischer Weichteil-Befund („Weichteilschwellung“) ersetzt den Weichteil-Normalsatz (kein Widerspruch)
@@ -4372,6 +4376,25 @@ def ist_thorax(titel):
     return bool(_THORAX_TITEL.search(titel or "")) and not _THORAX_NICHT.search(titel or "")
 
 
+def _emphysem_jeder_grad(s, titel):
+    """Georg 27.12.2026 19:26: dieselbe Beschreibung bei jeder Gradangabe („mäßig ausgeprägter“, „gering bis mäßiggradiger“) – nur Übung
+    (befund_texte.QUELLE), Ordi und kp unverändert."""
+    import befund_texte as bt    # noqa: PLC0415
+    if not bt.an():
+        return None
+    m = re.match(r"^(?P<g>[a-zäöüß]+-?(?:\s+bis\s+[a-zäöüß]+)?(?:\s+ausgeprägt\w*)?)\s+(?P<l>lungen)?emphysem(?P<a>[\s-]*aspekt)?\.?$", s, re.I)
+    if not m:
+        return None
+    w = [re.sub(r"(?<=[a-zäöüß]{4})(?:e[nrsm]?)$", "", x) for x in m.group("g").lower().replace("-", " ").split()]
+    if any(x != "bis" and x not in _EMPH_GRAD for x in w):
+        return None
+    g = " ".join(w)
+    g = g[:1].upper() + g[1:]
+    retro = " und erweitertem Retrosternalraum" if _SEITBILD.search(titel or "") else ""
+    return (f"{g}er Emphysemaspekt mit abgeflachtem Zwerchfell{retro} sowie vermehrter Lungentransparenz.",
+            f"{g}er Emphysemaspekt." if m.group("a") else f"{g}es Lungenemphysem.")
+
+
 def emphysem_wortlaut(satz, titel):
     """→ (Befund-Satz, Ergebnis-Satz) oder None."""
     if not ist_thorax(titel):
@@ -4379,7 +4402,7 @@ def emphysem_wortlaut(satz, titel):
     s = " ".join((satz or "").split()).strip()
     m = _EMPHYSEM.match(s)
     if not m:
-        return None
+        return _emphysem_jeder_grad(s, titel)
     g = (m.group("grad") or "").lower()
     if g and g not in _EMPH_GRAD:
         g2 = re.sub(r"(?:e[nrs]?|er|es)$", "", g)
@@ -5145,8 +5168,10 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                     if n == len(treffer) - 1:   # an der Stelle des spezifischsten (letzten) Normalsatzes
                         stuecke.append(rumpf)
                         # wid-erguss (Skill, Georg): „Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“
-                        if alle_punkte and re.search(r"erguss", rumpf, re.I) and re.search(r"weichteil", weg_text, re.I) \
-                                and not re.search(r"weichteil", rumpf, re.I):
+                        # „Vermehrte weichteildichte Verschattung des Recessus suprapatellaris …“ (Georg 27.12.2026) = Erguss, kein Weichteil-Satz
+                        if alle_punkte and re.search(r"weichteil", weg_text, re.I) and (
+                                re.search(r"erguss", rumpf, re.I) and not re.search(r"weichteil", rumpf, re.I)
+                                or _ERGUSS_KNIE.match(rumpf)):
                             stuecke.append(" Ansonsten unauffällige Weichteile.")
                     pos = e
                 stuecke.append(z[pos:])

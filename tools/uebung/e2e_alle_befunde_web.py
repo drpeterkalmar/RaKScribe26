@@ -3,7 +3,7 @@
 
 Aufbau wie e2e_wortlaut_web.py (Übungsdienst im Prozess, Kunst-Mikrofon, Spracherkennung abgefangen). Geprüft: erster Reiter
 ist „Alle Befunde“, „Passt“/Satz schreiben/„Zurück“ gespeichert, andere Reiter: Falsch Gehörtes sofort gelernt, Text gleich,
-anderer Satz lernt nichts, „stimmt nicht? antippen“ nimmt es zurück.
+anderer Satz lernt nichts, „stimmt nicht? antippen“ nimmt es zurück. Dazu Suche, Grad, Seite, weitere Beschreibungen, Kommentar.
 
   /usr/bin/python3 tools/uebung/e2e_alle_befunde_web.py [--handy] [--bilder DIR]
 """
@@ -115,6 +115,64 @@ def main():
             pg.reload()
             pg.wait_for_selector(z)
             check("nach dem Neuladen noch bestätigt", "gilt im Diktat" in pg.inner_text(z))
+            # ── zusammengefasst, Suche, Grad, Seite, weitere Beschreibungen, Kommentar (kaiscribe-wortlaut-zusammenfassen-n1) ──
+            pg.fill(".wl-suche input", "Symphyse")
+            sy = '.wl-z[data-key="hüfte/becken|symphyse|osteochondrose"]'
+            check("Suche „Symphyse“ zeigt nur Passendes", warte(lambda: bool(pg.query_selector(sy)) and pg.locator(".wl-tz").count() < 12), pg.locator(".wl-tz").count())
+            pg.fill(".wl-suche input", "Facettengelenk")
+            fa = '.wl-z[data-key="lws|facettengelenke|spondylarthrose"]'
+            check("Facettengelenke stehen einmal da", warte(lambda: bool(pg.query_selector(fa))) and pg.locator('.wl-tz[data-key*="facettengelenke"]').count() == 1)
+            check("Grad, Seite, Kommentar erst nach Antippen", not pg.query_selector(fa + " [data-testid=grad]") and not pg.query_selector(fa + " [data-testid=kommentare]"))
+            check("Normalsätze je Untersuchung", pg.locator(fa + " .wl-nblock").count() >= 4, pg.locator(fa + " .wl-nblock").count())
+            pg.click(fa + " [data-testid=mehr]")
+            pg.click(fa + " [data-testid=grad] button:text-is('gering')")
+            check("Grad antippen → Vorschau", warte(lambda: "Geringgradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke" in pg.inner_text(fa)), pg.inner_text(fa))
+            pg.click(fa + " [data-testid=seite] button:text-is('rechts')")
+            check("Seite antippen → Vorschau, Text bleibt", warte(lambda: "rechts" in pg.inner_text(fa + " [data-testid=vorschau]")) and "Seite" not in (
+                (ablage().get("texte") or {}).get("lws|facettengelenke|spondylarthrose") or {}))
+            pg.locator(fa + " .wl-satz[data-teil=B] .wl-schreiben").first.click()
+            pg.fill(fa + " .wl-feld textarea", "Diskrete Verschmälerung der kleinen Wirbelgelenke.")
+            pg.press(fa + " .wl-feld textarea", "Enter")
+            check("eigener Satz nur für „gering“", warte(lambda: ((ablage().get("texte") or {}).get("lws|facettengelenke|spondylarthrose") or {}).get("stufen", {}).get("gering")
+                                                       == ["Diskrete Verschmälerung der kleinen Wirbelgelenke."]), ablage().get("texte"))
+            pg.click(fa + " [data-testid=grad] button:text-is('ohne')")
+            bild("3_extra")
+            erg = pg.locator(fa + " .wl-satz[data-teil=E]").first.inner_text()
+            pg.click(fa + " [data-testid=weitere]")
+            neu = pg.locator(fa + " [data-testid=weitereliste] button span").first.inner_text()
+            bild("4_weitere")
+            pg.locator(fa + " [data-testid=weitereliste] button").first.click()
+            check("weitere Beschreibung ersetzt, Ergebnis bleibt", warte(lambda: neu in pg.locator(fa + " .wl-satz[data-teil=B]").first.inner_text())
+                  and pg.locator(fa + " .wl-satz[data-teil=E]").first.inner_text() == erg, pg.inner_text(fa))
+            pg.click(fa + " .wl-zurueck")
+            check("„Zurück“ holt die Beschreibung wieder", warte(lambda: neu not in pg.locator(fa + " .wl-satz[data-teil=B]").first.inner_text()))
+            vor_k = json.dumps(ablage().get("texte"), sort_keys=True)
+            pg.click(fa + " [data-plus=K] .wl-schreiben")
+            pg.fill(fa + " .wl-feld textarea", "Bitte kürzer.")
+            pg.press(fa + " .wl-feld textarea", "Enter")
+            check("Kommentar geschrieben, Text unberührt", warte(lambda: "Bitte kürzer." in pg.inner_text(fa) and bool(ablage().get("kommentare")))
+                  and json.dumps(ablage().get("texte"), sort_keys=True) == vor_k, ablage().get("kommentare"))
+            gehoert["t"] = "Kommentar gesprochen."
+            pg.click(fa + " [data-plus=K] .wl-sprechen")
+            check("Kommentar gesprochen", warte(lambda: "Kommentar gesprochen." in pg.inner_text(fa)), pg.inner_text(fa))
+            kid = next(iter(ablage()["kommentare"].values()))[0]["id"]
+            os.makedirs(os.path.join(basis, "wortlaut", "eingang"), exist_ok=True)
+            with open(os.path.join(basis, "wortlaut", "eingang", "rg-probe.json"), "w", encoding="utf-8") as f:
+                json.dump({"antworten": [{"id": kid, "antwort": "Vorschlag unten.", "zeit": "2026-12-27T21:00:00", "vorschlag": ["Kurzer Satz <Höhe>."]}]}, f)
+            pg.reload()
+            pg.wait_for_selector(".wl-suche input")
+            pg.fill(".wl-suche input", "Facettengelenk")
+            pg.wait_for_selector(fa)
+            check("Zeile mit Kommentar erkennbar", "💬 2" in pg.inner_text(fa + " [data-testid=mehr]"), pg.inner_text(fa))
+            pg.click(fa + " [data-testid=mehr]")
+            check("Antwort mit Vorschlag steht darunter, gilt noch nicht", "Vorschlag unten." in pg.inner_text(fa + " [data-testid=antwort]")
+                  and "Kurzer Satz" not in pg.locator(fa + " .wl-satz[data-teil=B]").first.inner_text())
+            pg.click(fa + " [data-testid=vorschlagneu] button")
+            check("„Passt“ beim Vorschlag → gilt", warte(lambda: "Kurzer Satz" in pg.locator(fa + " .wl-satz[data-teil=B]").first.inner_text()))
+            bild("5_kommentar")
+            pg.fill(".wl-suche input", "")
+            breite = pg.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            check("nichts ragt seitlich hinaus", breite <= 1, breite)
             # ── übrige Reiter: nur Aussprache ──
             pg.locator(".wl-reiter button").nth(blatt + 1).click()
             s = f'.wl-z[data-key="{sp}"]'

@@ -25,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import threading
 
@@ -326,7 +327,10 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
                 ereignisse = bt.befehl_ausfuehren(ereignisse, lt)
                 if hasattr(bt, "auflisten"):       # wortlaut-zusammenfassen-n1: mehrere Diagnosen in einem Satz einzeln
                     import satz_bibliothek as sb  # noqa: PLC0415
-                    ereignisse = bt.auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt))
+                    import normalgeruest as ng  # noqa: PLC0415
+                    tx = "Thorax in 2 Ebenen" if re.search("thorax", lt, re.I) else ""
+                    ereignisse = bt.auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt) or tx and (
+                        sb.klassifikation(x, tx) or ng.emphysem_wortlaut(x, tx) and {"id": "emphysem"}))
         ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None
         if basis.strip():
             intern, ibl_saetze = nb.intern_aus_text(basis), []

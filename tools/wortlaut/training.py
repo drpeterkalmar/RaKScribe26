@@ -152,6 +152,14 @@ def cmd_beispiele(a):
     return 0
 
 
+def zusatz_zeilen(alt=None):
+    """Zeilen, die Georg selbst bestellt hat und die nicht im Sheet stehen (zusatz) – bleiben beim Neubau der Liste erhalten."""
+    if alt is None:
+        with open(LISTE, encoding="utf-8") as f:
+            alt = json.load(f)
+    return {b["name"]: [z for z in b["zeilen"] if z.get("zusatz")] for b in alt.get("blaetter") or []}
+
+
 def liste_bauen(werte, meta=None):
     """Sheet-Werte {Blatt: [[Kopf…], [Zeile…]]} → Liste für den Reiter. Blätter in der Sheet-Reihenfolge, ohne Erklärung/
     Mammo/DEXA; Spalten der Original-Varianten/Beispiele (maskierte Originalsätze) fallen weg (keine Patientennähe)."""
@@ -198,6 +206,8 @@ def liste_bauen(werte, meta=None):
                            "schwierig": _zelle(z, sp.get("Hinweis (KI)")).startswith("⚠"),
                            "key": schluessel(region, struktur, befund), "l": leistung_fuer(region, struktur)})
         if zeilen:
+            da = {z["key"] for z in zeilen}
+            zeilen += [dict(z, nr=str(len(zeilen) + i)) for i, z in enumerate(zusatz_zeilen().get(b) or [], 1) if z["key"] not in da]
             blaetter.append({"name": b, "zeilen": beispiele_setzen(zeilen)})
     return {"_doc": "Wortlautliste für den Reiter „Wortlautliste“ der KaiScribe-Übung (kaiscribe-wortlaut-training-n1). "
                     "Aus dem Sheet „KaiScribe Wortlaut-Liste 12/2025–12/2026“ (nur Wortlaut-Vorschläge, ohne Original-"

@@ -84,3 +84,4 @@ rakscribe-stt-key.json
 !/georg_wortlaute.json
 !tools/uebung/wortlaut_liste.json
 !tools/uebung/wortlaut_texte.json
+!tools/uebung/wortlaut_gruppen.json

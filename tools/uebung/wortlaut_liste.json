@@ -5422,6 +5422,22 @@
 "key": "knie|allgemein|messwert",
 "l": "knie",
 "sag": "6 mm."
+},
+{
+"z": 9002,
+"nr": "36",
+"region": "Knie",
+"struktur": "Kniegelenk",
+"befund": "Lipohämarthros",
+"grad": "–",
+"beschreibung": "Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens und Fett-Flüssigkeitsspiegel.",
+"ergebnis": "Lipohämarthros im Kniegelenk <Seite>.",
+"n": "",
+"schwierig": false,
+"key": "knie|kniegelenk|lipohämarthros",
+"l": "knie",
+"sag": "Lipohämarthros im Kniegelenk rechts.",
+"zusatz": true
 }
 ]
 },
@@ -7417,6 +7433,22 @@
 "key": "thorax|wirbelsäule|hyperkyphose",
 "l": "thorax",
 "sag": "Hyperkyphose der BWS."
+},
+{
+"z": 9001,
+"nr": "38",
+"region": "Thorax",
+"struktur": "Lunge",
+"befund": "Infiltrat",
+"grad": "–",
+"beschreibung": "Fleckförmige Verdichtungen <Ort>.",
+"ergebnis": "V.a. Infiltrat <Ort>.",
+"n": "",
+"schwierig": false,
+"key": "thorax|lunge|infiltrat",
+"l": "thorax",
+"sag": "Infiltrat im rechten Unterlappen.",
+"zusatz": true
 }
 ]
 },

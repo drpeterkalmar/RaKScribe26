@@ -75,7 +75,7 @@ check("A1 jede Zeile genau einmal (zusammengefasst), Kombinationen nicht mehr ei
 check("A1 absteigend nach Häufigkeit", n == sorted(n, reverse=True), n[:20])
 check("A2 jede Zeile hat eine Quelle, Vorschlag markiert", {t["q"] for t in a["texte"].values()} <= {"vorschlag", "lehrbuch", "bibliothek", "bisher", "georg"}
       and any(t["q"] == "vorschlag" for t in a["texte"].values()), {t["q"] for t in a["texte"].values()})
-check("A2 nichts ist ohne Georg bestätigt", {k for k in a["reihe"] if a["texte"][k]["bestaetigt"]} == {"lws|sacrum|spina bifida occulta"})   # diese hat er bestellt (27.12.2026 19:07)
+check("A2 nichts ist ohne Georg bestätigt", {k for k in a["reihe"] if a["texte"][k]["bestaetigt"]} == {"lws|sacrum|spina bifida occulta", "knie|kniegelenk|gelenkserguss", "knie|kniegelenk|lipohämarthros", "thorax|lunge|infiltrat"})   # bestellt 27.12.2026 19:07–19:26
 s = a["texte"][SP]
 check("A4 Spondylose: Beschreibung + Ergebnis, Vorschlag", s["b"] == ["Spondylophyten an den Wirbelkörperkanten <Höhe>."] and s["e"] == ["<Grad> Spondylose <Höhe>."]
       and s["q"] == "vorschlag", s)

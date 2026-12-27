@@ -602,6 +602,8 @@ def klassifikation(satz, titel, andere=()):
     if not funde or (len(funde) > 1 and funde[0][0].get("vorrang", 0) == funde[1][0].get("vorrang", 0)):
         return None                                              # nichts oder mehrdeutig
     e, (a, b, typ, zusatz) = funde[0]
+    if e.get("uebung") and _bt.an():                             # neuer Wortlaut, der erst in der Übung gilt (Ordi unverändert)
+        e = dict(e, **e["uebung"])
     if e.get("name_zuerst"):                                     # Ergebnis: Diagnose zuerst, dann die diktierte Beschreibung
         rest = re.sub(r"(?:^|(?<=\s))(?:im\s+sinne\s+eine[rs]|vereinbar\s+mit(?:\s+einem)?|bei|mit|ein(?:es|em)?)$", "", s[:a].strip(" ,(–-"),
                       flags=re.I).strip(" ,(–-")
@@ -723,6 +725,9 @@ def klassifikation(satz, titel, andere=()):
         if e.get("erg_deutsch") and re.search(e["erg_deutsch"][0], s, re.I):      # deutsch diktiert bleibt deutsch
             erg[0] = erg[0].replace(e["erg_deutsch"][1], e["erg_deutsch"][2])
         seite_e = "" if am_ort else seite
+        if e.get("erg_seite_titel") and not seite:               # „Lipohämarthros im Kniegelenk rechts.“: Seite der Untersuchung
+            tt = set(re.findall(r"(?<![\wäöüß])(?:rechts|links)(?![\wäöüß])", (titel or "").lower()))
+            seite_e = tt.pop() if len(tt) == 1 else ""
     else:
         seite_e = seite
     anh = (zus if zus.startswith(",") else " " + zus) if zus else ""
@@ -756,11 +761,26 @@ def kl_mit_ansage(s, titel, andere):
     return klassifikation(rest + (" " + seite if seite and not re.search(r"rechts|links|beidseits", rest, re.I) else ""), titel, andere)
 
 
+def _normal_weg_ganz(t, muster, normal, norm):
+    """Normalsätze, denen die eingesetzte Beschreibung widerspricht, aus dem fertigen KI-Stand nehmen (Zeilenumbrüche bleiben)."""
+    aus, nl = [], False
+    for j, x in enumerate(t["befund"]):
+        n = j in (t.get("nl") or ())
+        if norm(x) in normal and any(re.search(rx, x, re.I) for rx in muster):
+            nl = nl or n
+            continue
+        aus.append([n or nl, x])
+        nl = False
+    t["befund"], t["nl"] = [x for _n, x in aus], {j for j, (n, _x) in enumerate(aus) if n}
+
+
 def klassifikation_ganz(teile, diktat, normal, norm):
     """Ganzes Diktat (Übung): dieselben Beschreibungen im fertigen KI-Stand. teile = [{titel, befund, ergebnis, nl}], wird
     geändert. → (eingesetzte Texte, Prüfungen [(Titel, Ergebnis)]: diktiert, aber im Ergebnis nicht wiedergefunden)."""
     saetze = [re.sub(r"^[^:]{0,40}:\s*", "", x).strip() for x in diktat if x and x.strip()]
     gesetzt, fehlt = [], []
+    for t in teile:
+        gesetzt += _bt.infiltrat_woertlich(t["befund"], t["titel"], saetze)
     for s in saetze:
         andere = [x for x in saetze if x != s]
         treffer = [(t, k) for t in teile for k in [kl_mit_ansage(s, t["titel"], andere)] if k]
@@ -782,6 +802,10 @@ def klassifikation_ganz(teile, diktat, normal, norm):
             if k.get("normal_erg"):                               # nichts Auffälliges: nur, wenn sonst kein Punkt da ist
                 drin, e_da = [x for x in drin if not re.match(r"unauffällig|regelrecht|normal", x, re.I)
                               and not (klassifikation(x, t["titel"]) or {}).get("normal_erg")] or [k["ergebnis"]], True
+            if k.get("rueck"):                                    # nur die Beschreibung diktiert: sie gehört nicht noch einmal ins Ergebnis
+                drin = [x for x in drin if not _bt.dieselbe_beschreibung(x, k["befund"])]
+            if not e_da and _bt.an() and _bt.ergebnis_einzeln(drin, k["ergebnis"]):
+                e_da = True                                       # die KI nennt jede Diagnose als eigenen Punkt
             if not e_da:
                 if k["ergebnis"] not in drin and k["id"].startswith("text:"):   # „Alle Befunde“: Name ist dem Arzt bekannt
                     drin = _bt.ergebnis_dazu(drin, k["ergebnis"])
@@ -791,6 +815,26 @@ def klassifikation_ganz(teile, diktat, normal, norm):
             t["ergebnis"] = drin
             st, fremd = _staemme(k["befund"]), set().union(*[_staemme(x) for x in andere]) if andere else set()
             ziel, neu = None, k["befund"]
+            if _bt.an():                                          # andere Fassung derselben Beschreibung („Spondylophyten …“ neben „Kleine, spitze …“)
+                saetze_k = _bt.saetze(k["befund"])
+                da = {norm(x) for x in t["befund"]}
+                weg_j = [j for j, x in enumerate(t["befund"]) if norm(x) not in normal and norm(x) not in {norm(y) for y in saetze_k}
+                         and any(_bt.gleiche_zeile(x, y, t["titel"]) for y in saetze_k)]
+                if len(saetze_k) > 1 or all(norm(y) in da for y in saetze_k):
+                    rest = [y for y in saetze_k if norm(y) not in da]
+                    for j in weg_j:                               # Satz für Satz: jede Beschreibung an die Stelle ihrer Fassung der KI
+                        y = next((y for y in rest if _bt.gleiche_zeile(t["befund"][j], y, t["titel"])), None)
+                        t["befund"][j] = y or ""
+                        rest = [z for z in rest if z != y]
+                    nl_alt = t.get("nl") or set()
+                    behalten = [j for j, x in enumerate(t["befund"]) if x]
+                    t["befund"], t["nl"] = [t["befund"][j] for j in behalten], {n for n, j in enumerate(behalten) if j in nl_alt}
+                    if not rest:
+                        gesetzt += saetze_k + [x for x in drin if x == k["ergebnis"] or (klassifikation(x, t["titel"]) or {}).get("id") == k["id"]]
+                        _normal_weg_ganz(t, k["weg"], normal, norm)
+                        continue
+                    k = dict(k, befund=" ".join(rest))
+                    neu = k["befund"]
             frei = [j for j, x in enumerate(t["befund"]) if norm(x) not in normal]
             for j in frei:
                 kx = klassifikation(t["befund"][j], t["titel"])
@@ -1052,6 +1096,9 @@ _klass_buch = klassifikation
 
 
 def klassifikation(satz, titel, andere=()):
+    k = _bt.infiltrat(satz, titel, andere)
+    if k:
+        return k
     k = _bt.treffer(satz, titel, andere)
     if k:                              # dieselbe Wirbelsäulen-Beschreibung: widersprechende Normalsätze fallen wie dort weg
         w = ws_beschreibung(satz, titel, andere)

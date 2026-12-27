@@ -193,7 +193,7 @@ def _endung(danach, bezug):
     return None
 
 
-def _fuellen(vorlage, d, titel, befundteil):
+def _fuellen(vorlage, d, titel, befundteil, grad_dazu=True):
     """Vorlage mit den Angaben des Diktats → Text oder None. Nicht Diktiertes entfällt samt Bindewort."""
     t = re.sub(r"<Höhe>\s+gegenüber\s+<Höhe>", "<Höhe>", vorlage or "").strip()
     if re.search(r"<(?!Grad|Seite|Höhe|Wert|Strahl)", t):
@@ -271,6 +271,8 @@ def _fuellen(vorlage, d, titel, befundteil):
     if len(g) > max(n, 1):
         return None
     if g and not n and re.match(re.escape(g[0]), t, re.I):          # Vorlage nennt den Grad schon („Diskrete Rotation …“)
+        g = []
+    if g and not n and not grad_dazu:                               # Beschreibung bewusst ohne Grad: er steht nur im Ergebnis
         g = []
     if g and not n:
         t = "<Grad> " + (t[:1].lower() + t[1:] if re.match(r"[A-ZÄÖÜ][a-zäöüß]+(?:e[rs]?|t)\s+(?:[A-ZÄÖÜ][a-zäöüß]{3}|[a-zäöüß]{4,}(?:e|er|es)\s)", t) else t)
@@ -357,7 +359,7 @@ def _index():
 
 
 def _region_passt(z, titel):
-    if z["_titel"] is None or not z["_titel"].search(titel or ""):
+    if z["_titel"] is None or not z["_titel"].search(titel or "") or z.get("titel_nicht") and re.search(z["titel_nicht"], titel or "", re.I):
         return False
     r = z["region"]
     ganz = re.search(r"ganzbein|beinachse|beinganz|ganzaufn", titel or "", re.I)
@@ -436,7 +438,7 @@ def _einer(s, titel, andere):
     if weg == "rueck" and any(d["grade"] and (d["kern"] - z["_rw"], d["grade"]) == (x["kern"] - z["_rw"], x["grade"]) for x in map(zerlegen, z["_stufen"].values())) \
             or weg == "rueck" and (d["kern"] - z["_rw"]) in z["_nur_stufe"]:
         de = dict(d, grade=[])                                    # „Deutliche Spondylophyten …“ beschreibt, nennt aber keinen Grad
-    b = _fuellen(vb, db, titel, True)
+    b = _fuellen(vb, db, titel, True, not (z.get("grad_ergebnis") and vb == z["_b"]))
     e = _fuellen(z["_e"], de, titel, False) if z["_e"] else ""
     kd = d["kern"] - z["_rw"]
     if weg == "vor" and kd < z["_ke"] - z["_rw"] and re.search(r"(?<!\w)(?:und|sowie|mit)(?!\w)|,", z["_e"]):
@@ -448,9 +450,15 @@ def _einer(s, titel, andere):
         b = s[:1].upper() + s[1:] + "."
     elif z.get("wie_diktiert"):                                   # Beschreibung gilt aus einer anderen Untersuchung: Name und Maß wie gesagt
         e = s[:1].upper() + s[1:] + "."
-    if b is None or e is None or _neues(e, s) or (weg == "vor" and _neues(b, s, False, vb)):   # Verneinung in der bestätigten Beschreibung ist gelesen und gewollt
+    ts = set(re.findall(r"rechts|links", (titel or "").lower()))
+    if e and z.get("seite_titel") and len(ts) == 1 and not d["seiten"] and "<Seite>" in z["_e"]:
+        e = e.rstrip(".") + " " + ts.pop() + "."                  # Seite der Untersuchung, wenn keine diktiert ist
+        ss = s + " " + e.rstrip(".").rsplit(" ", 1)[1]
+    else:
+        ss = s
+    if b is None or e is None or _neues(e, ss) or (weg == "vor" and _neues(b, s, False, vb)):   # Verneinung in der bestätigten Beschreibung ist gelesen und gewollt
         return None
-    return {"id": "text:" + z["key"], "befund": b, "ergebnis": e, "zusatz": "", "titel": titel,
+    return {"id": "text:" + z["key"], "befund": b, "ergebnis": e, "zusatz": "", "titel": titel, **({"rueck": True} if weg == "rueck" else {}),
             **({"eigen": True} if z.get("eigen") else {}),
             "weg": [r"^\s*(?:[\wÄÖÜäöüß/ -]{2,30}:\s*)?" + r"\s+".join(re.escape(w) for w in re.sub(r"^[^:]{2,30}:\s*", "", x).rstrip(". ").split()) + r"\s*\.?\s*$"
                     for x in z.get("weg") or []]}
@@ -570,6 +578,33 @@ def aufzaehlung(satz, titel, kennt=None):
     („Osteochondrose, Spondylose L4/L5“), bleibt der Satz ganz: die Höhe gilt dann für beide."""
     s = _segmente(" ".join((satz or "").split()).rstrip(". "))
     kennt = kennt or (lambda x: treffer(x, titel))
+    m = re.match(r"[\wÄÖÜäöüß /-]{2,40}?(?::|\s+doppelpunkt)\s+", s, re.I)      # „Thorax Doppelpunkt …“: die Ansage bleibt davor
+    kopf, s = (m.group(0), s[m.end():]) if m else ("", s)
+    grob = _aufteilen(s, titel, kennt)
+    fein = [y for x in grob or [s] for y in _ohne_satzzeichen(x, kennt)]
+    if len(fein) < 2:
+        return None
+    fein = [x[:1].upper() + x[1:] + "." for x in fein]
+    return [kopf + fein[0]] + fein[1:]
+
+
+def _ohne_satzzeichen(s, kennt):
+    """„Mäßig ausgeprägter Emphysemaspekt Infiltrat im rechten Unterlappen“ (kein Satzzeichen gehört): Grenze nur dort, wo links und
+    rechts je eine bekannte Diagnose vollständig steht."""
+    w = s.rstrip(". ").split()
+    if not 2 <= len(w) <= 24 or _NICHT.search(s) or kennt(" ".join(w)):
+        return [s]
+    for i in range(1, len(w)):
+        rechts = " ".join(w[i:])
+        if (w[i][:1].isupper() or _GRAD.match(rechts)) and not _KEIN_ANFANG.match(w[i - 1]) and not re.search(r"e[nrsm]?$", w[i - 1] if w[i - 1][:1].islower() else "") \
+                and kennt(" ".join(w[:i])):
+            r = _ohne_satzzeichen(rechts, kennt)
+            if len(r) > 1 or kennt(rechts):
+                return [" ".join(w[:i])] + r
+    return [s]
+
+
+def _aufteilen(s, titel, kennt):
     teile = [re.sub(r"^(?:und|sowie)\s+", "", x.strip()) for x in re.split(r",\s+", s)]
     if len(teile) < 2 or _NICHT.search(s) or str((kennt(s) or {}).get("id") or "").startswith("ws-") or any(len(x) < 5 or _KEIN_ANFANG.match(x) for x in teile):
         return None
@@ -578,22 +613,54 @@ def aufzaehlung(satz, titel, kennt=None):
         return None
     if not any(kennt(x) for x in teile):
         return None
-    return [x[:1].upper() + x[1:] + "." for x in teile]
+    return teile
+
+
+def _saetze(t):
+    return [x for x in re.split(r"(?<=[a-zäöüß0-9)][.!?])\s+(?=[A-ZÄÖÜ])", (t or "").strip()) if x.strip()]
 
 
 def auflisten(ereignisse, titel, kennt=None):
-    """Übungsdiktat: Aufzählungen in jedem diktierten Satz auflösen (→ dieselben Ereignisse, wenn nichts zu teilen ist)."""
+    """Übungsdiktat: jede Diagnose als eigener Satz; beschreibt der Arzt sein Infiltrat in einem zweiten Satz selbst, werden beide einer.
+    → dieselben Ereignisse, wenn nichts zu ändern ist."""
     if QUELLE.get() is None:
         return ereignisse
+    weiss = kennt or (lambda x: treffer(x, titel))
+
+    def segment(x):                                               # „L4 L5“ → „L4/L5“, wo der Satz dadurch erkannt wird
+        y = _segmente(x)
+        return y if y != x and weiss(y.rstrip(". ")) else x
+    je = [[y for x in _saetze(e.get("text")) for y in (aufzaehlung(x, titel, kennt) or [segment(x)])] if (e or {}).get("art") == "diktat" else None for e in ereignisse or []]
+    if re.search(r"thorax|lunge", titel or "", re.I):
+        _infiltrat_verbinden(je)
     aus = []
-    for e in ereignisse or []:
-        t = (e or {}).get("text")
-        if (e or {}).get("art") == "diktat" and "," in (t or ""):
-            neu = [" ".join(aufzaehlung(x, titel, kennt) or [x]) for x in re.split(r"(?<=[a-zäöüß0-9)][.!?])\s+(?=[A-ZÄÖÜ])", t.strip())]
-            if " ".join(neu) != " ".join(re.split(r"\s+", t.strip())):
-                e = dict(e, text=" ".join(neu))
+    for e, neu in zip(ereignisse or [], je):
+        if neu is not None and " ".join(neu) != " ".join((e.get("text") or "").split()):
+            if not neu:
+                continue
+            e = dict(e, text=" ".join(neu))
         aus.append(e)
     return aus
+
+
+def _infiltrat_verbinden(je):
+    """„Infiltrat im rechten Unterlappen. Streifige Verdichtung im rechten Unterlappen.“ → „Streifige Verdichtung im rechten Unterlappen im
+    Sinne eines Infiltrats.“ – nur bei genau einem schlichten Infiltrat und genau einer Beschreibung derselben Stelle."""
+    alle = [(li, n, x) for li in je if li is not None for n, x in enumerate(li)]
+    inf = [(li, x, i) for li, _n, x in alle for i in [_inf_zerlegen(x)] if i]
+    if len(inf) != 1 or inf[0][2]["beschr"] or inf[0][2]["zusatz"]:
+        return
+    li, x, i = inf[0]
+    b = [(l2, y) for l2, _n, y in alle if y is not x and not re.search("infiltrat", y, re.I) and _INF_BESCHR.search(y) and not _INF_NICHT.search(y)
+         and not re.search(r"\d|:", y) and _inf_gleicher_ort(i["ort"], y)]
+    if len(b) != 1:
+        return
+    l2, y = b[0]
+    t = y.strip(" .") + (" " + i["ort"] if i["ort"] and not _inf_ort_aus(y) else "")
+    adj = " ".join(re.sub(r"(?:es|en|er|e)$", "", a) + "en" for a in i["adj"])
+    li[li.index(x)] = t + (" im Sinne von " + (re.sub("en( |$)", r"en\1", adj) + " " if adj else "") + "Infiltraten." if i["mehrzahl"]
+                          else " im Sinne eines " + (adj + " " if adj else "") + "Infiltrats.")
+    l2.remove(y)
 
 
 def wortlaute(titel):
@@ -601,7 +668,10 @@ def wortlaute(titel):
     aus = {}
     for z in _index():
         if z.get("aktiv") and z["_b"] and z["_vor"] and _region_passt(z, titel):
-            zeile = f"- {z['befund']} (bestätigt): Befundtext „{z['_b']}“" + (f" · Ergebnis „{z['_e']}“" if z["_e"] else "")
+            zeile = f"- {z['befund']} (bestätigt): Befundtext „{z['_b']}“" + "".join(f" (bei „{g}“: „{x}“)" for g, x in z["_stufen"].items()) + (
+                f" · Ergebnis „{z['_e']}“" if z["_e"] else "")
+            if z["key"] == INFILTRAT:
+                zeile += " – nur wenn schlicht diktiert; eigene Beschreibung des Arztes geht vor; „kein Infiltrat“, Verlauf und „DD Infiltrat“ bleiben wörtlich"
             for k in z["_vor"]:
                 aus.setdefault(k, zeile)
     return aus
@@ -611,9 +681,168 @@ def diagnose_kern(name):
     return zerlegen(name)["kern"]
 
 
+def saetze(t):
+    return re.findall(r"\S.*?[a-zäöüß0-9)][.!?](?=\s+[A-ZÄÖÜ]|$)", t or "") or [t]
+
+
+def gleiche_zeile(a, b, titel):
+    """Zwei Befundsätze, die dieselbe Diagnose nur anders beschreiben (auch der bloße Name) – Höhen dürfen sich nicht widersprechen."""
+    da, db = zerlegen(a), zerlegen(b)
+    ha, hb = {re.sub(r"\s", "", x) for x in da["hoehen"] if re.search(r"\d", x)}, {re.sub(r"\s", "", x) for x in db["hoehen"] if re.search(r"\d", x)}
+    if ha and hb and ha != hb or da["seiten"] and db["seiten"] and da["seiten"] != db["seiten"] or _NICHT.search(a):
+        return False
+    return any(da["kern"] - z["_rw"] in z["_rueck"] | z["_vor"] and db["kern"] - z["_rw"] in z["_rueck"] for z in _index() if z.get("aktiv") and _region_passt(z, titel))
+
+
+def ergebnis_einzeln(punkte, ganz):
+    """Kombination „A, B und C L4/L5.“ steht als einzelne Punkte da?"""
+    teile = [_kern(_GRAD.sub(" ", _HOEHE.sub(" ", _SEITE.sub(" ", x)))) for x in re.split(rf",\s+(?:und\s+|sowie\s+)?|\s+(?:und|sowie|mit)\s+(?!{_WIRBEL})", ganz.rstrip(". "))]
+    return len(teile) > 1 and all(t and any(t <= _kern(p) for p in punkte) for t in teile)
+
+
+def dieselbe_beschreibung(a, b):
+    ka, kb = zerlegen(a)["kern"], zerlegen(b)["kern"]
+    return len(ka) > 1 and (ka <= kb or len(ka) > 2 and len(ka & kb) >= 0.7 * len(ka))
+
+
 def _braucht_hoehe(satz, titel):
     f = _finden(satz, titel)
     return bool(f and "<Höhe>" in f[0]["_b"] + f[0]["_e"])
+
+
+ERGUSS = "knie|kniegelenk|gelenkserguss"
+LIPO = "knie|kniegelenk|lipohämarthros"
+INFILTRAT = "thorax|lunge|infiltrat"
+_LIPO = re.compile(r"lipo-?\s?hämarthros|fett-?\s?flüssigkeits-?\s?spiegel", re.I)
+LIPO_SATZ = "Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens und Fett-Flüssigkeitsspiegel."
+
+
+# ───────────────────────────── Infiltrat (Georg 27.12.2026 19:26) ─────────────────────────────
+# „bei Infiltrat im Ergebnis immer: V.a. Infiltrat … und in der Beschreibung: fleckförmige Verdichtungen im … ausser man sagt beim Infiltrat
+# dezitiert was anderes in der Beschreibung.“ Beide Sätze stehen in der Zeile „Infiltrat“ (änderbar). Ort und Seite nur aus dem Diktat.
+_INF_NICHT = re.compile(r"(?<![\wäöüß])(?:kein\w*|ohne|nicht|dd|differen[tz]\w*|ausschlu\w+|ausgeschlossen|rück\w*|regredien\w*|progredien\w*|zunahme|abnahme|"
+                        r"zunehmend\w*|abnehmend\w*|zustand|status|z\.\s?n|st\.\s?p|bekannt\w*|unverändert\w*|konstant\w*|vergleich\w*|verlauf\w*|vor(?:aufnahme|untersuchung|befund)\w*|"
+                        r"abgeheilt\w*|residu\w*|narb\w*|konsolidiert\w*|aufgelöst\w*|oder|bzw|beziehungsweise|eher|am\s+ehesten|fraglich\w*|möglich\w*|falls|neu\w*|weiterhin|"
+                        r"nachweisbar|abgrenzbar|empfohlen|kontrolle)(?![\wäöüß])|\?", re.I)
+_INF_TITEL = re.compile(r"^(?:röntgen\s+(?:des\s+)?)?thorax\b|\blungen?\b", re.I)
+_INF_TITEL_NICHT = re.compile(r"hemithorax|rippe|\bct\b|\bmr\b|sono|computertomo|magnetres", re.I)
+_INF_ORT_W = (r"(?:im|in|am|an|der|des|den|dem|beide[rn]?|rechte[nrs]?|linke[nrs]?|rechts|links|beidseits|bds\.?|basal\w*|api[ck]al\w*|basoapikal\w*|zentral\w*|peripher\w*|"
+              r"(?:para|peri|supra|infra)?hil[äa]r\w*|parakardial\w*|para[ck]ardial\w*|retro[ck]ardial\w*|dorsal\w*|dorsobasal\w*|laterobasal\w*|mediobasal\w*|ventral\w*|lateral\w*|medial\w*|"
+              r"anterior\w*|posterior\w*|paravertebral\w*|pleuranah\w*|(?:ober|mittel|unter)(?:lappen|geschoss|feld|feldes)s?|lungen(?:ober|mittel|unter)?(?:lappen|feld|hälfte|spitze|basis|abschnitt)\w*|"
+              r"(?:ober|mittel|unter)(?:e[nrs]?|lere[nrs]?)|(?:mittlere|untere|obere)[nrs]?|lingula|lunge|segment\w*|s\s?\d{1,2}|\d{1,2}|bereich|von|bis|übergang\w*|zum|und|sowie|hilus|sinus|randwinkel|abschnitt\w*)")
+_INF_ORT = re.compile(rf"(?:{_INF_ORT_W}(?:[\s,/]+|$))+", re.I)
+_INF_DESK = r"(?:verdichtung|verschattung|transparenzminderung|trübung|eintrübung|zeichnungsvermehrung|strukturvermehrung|konsolidierung)"
+_INF_BESCHR = re.compile(rf"\w*{_INF_DESK}(?:en)?(?![\wäöüß])", re.I)
+_INF_ADJ = re.compile(r"(?:grob|fein|klein|groß)?(?:fleck|streif|fläch|konfluier|milchglas|retikul|nodul|diffus|wolk|homogen|inhomogen|strähn)\w*$", re.I)
+_INF_BEW = re.compile(r"\s*,?\s+(?:(?:im|in)\s+sinne?\s+(?:von|eine[rs])|vereinbar\s+mit|kompatibel\s+mit|passend\s+zu|verdächtig\s+auf|(?:als\s+)?(?:zeichen|ausdruck)\s+eine[rs]|"
+                      r"(?:bild\s+)?wie\s+bei|bei|(?:mit\s+)?(?:v\.?\s?a\.?|verdacht)(?:\s+auf)?)(?:\s+eine[mnrs]?)?\s+(?=(?:[a-zäöüß-]+\s+){0,2}infiltrat)", re.I)
+_INF_KOPF = re.compile(r"^(?:(?:v\.?\s?a\.?|verdacht)(?:\s+auf)?\s+)?(?:eine?n?\s+)?(?P<adj>(?:[a-zäöüß-]+\s+){0,2}?)(?P<n>infiltrat(?:en|e|s)?)(?=$|[\s,])\s*,?\s*(?P<rest>.*)$", re.I)
+
+
+def _inf_ort(t):
+    """Ortsangabe am Anfang von t → (Ort, Rest)."""
+    m = _INF_ORT.match(t)
+    ort = re.sub(r"\s+(?:und|sowie|von|bis)$|[\s,]+$", "", m.group(0)) if m else ""
+    return ort, t[len(ort):].strip(" ,")
+
+
+def _inf_nominativ(t):
+    """„flächiger Transparenzminderung“ → „flächige Transparenzminderung“ (nach „mit“)."""
+    return re.sub(rf"(?<![\wäöüß])([a-zäöüß-]+?)(?:er|en)(?=\s+(?:[a-zäöüß-]+(?:er|en)\s+)?\w*{_INF_DESK})", r"\1e", t, flags=re.I)
+
+
+def _inf_zerlegen(satz):
+    """→ {ort, adj, mehrzahl, beschr, zusatz} oder None (nicht verstanden, verneint, DD, Verlauf → wie diktiert)."""
+    s = " ".join((satz or "").split()).strip(" .")
+    if not re.search(r"infiltrat", s, re.I) or _INF_NICHT.search(s) or len(re.findall(r"infiltrat", s, re.I)) != 1:
+        return None
+    vor, m = "", _INF_BEW.search(s)
+    if m and _INF_BESCHR.search(s[:m.start()]):
+        vor, s = s[:m.start()].strip(" ,"), s[m.end():]
+    k = _INF_KOPF.match(s)
+    if not k:
+        teile = re.split(r",\s+", s)                              # „Streifige Verdichtung rechts basal, Infiltrat“
+        if len(teile) == 2 and _INF_BESCHR.search(teile[0]) and not vor:
+            vor, k = teile[0], _INF_KOPF.match(teile[1])
+        if not k:
+            return None
+    adj, rest, zusatz = k.group("adj").split(), k.group("rest"), ""
+    ort, rest = _inf_ort(rest)
+    if rest:
+        z = re.match(r"(?:mit|und|sowie|bei|als)\s+(.+)$", rest, re.I)
+        if _INF_BESCHR.search(rest) and not vor:
+            vor = _inf_nominativ(re.sub(r"^(?:mit|und|sowie|bei|als)\s+", "", rest, flags=re.I))
+        elif z and re.match(r"mit\s", rest, re.I):
+            zusatz = rest
+        else:
+            return None
+    if vor and not ort:
+        o = re.search(rf"(?<![\wäöüß])(?=(?:im|in|am|an|rechts|links|beidseits|basal|api[ck]al|perihil|parahil|retro)\b){_INF_ORT.pattern}$", vor, re.I)
+        ort = o.group(0).strip() if o else ""
+    return {"ort": ort, "adj": adj, "mehrzahl": k.group("n").lower().startswith("infiltrate"), "beschr": vor, "zusatz": zusatz}
+
+
+def infiltrat(satz, titel, andere=()):
+    """Thorax-Röntgen, bestätigte Zeile „Infiltrat“ (nur Übung) → {"befund", "ergebnis", …} oder None."""
+    if QUELLE.get() is None or not _INF_TITEL.search(titel or "") or _INF_TITEL_NICHT.search(titel or ""):
+        return None
+    z = next((x for x in (QUELLE.get().get("texte") or []) if x["key"] == INFILTRAT and x.get("aktiv")), None)
+    if not z:
+        return None
+    s = " ".join((satz or "").split()).strip(" .")
+    i, vb, ve = _inf_zerlegen(s), " ".join(z["b"]), " ".join(z["e"])
+    if i is None:                                                 # Rückweg: genau die hinterlegte Beschreibung
+        m = re.match(re.escape(re.sub(r"\s*<Ort>|\.$", "", vb)).replace("Verdichtungen", "Verdichtung(?:en)?") + r"(?=$|\s)", s, re.I)
+        ort, rest = _inf_ort(s[m.end():].strip()) if m else ("", "x")
+        if not m or rest or _INF_NICHT.search(s) or any(re.search("infiltrat", x or "", re.I) for x in andere):
+            return None
+        i = {"ort": ort, "adj": [], "mehrzahl": False, "beschr": s, "zusatz": ""}
+    ort = i["ort"]
+    adj_b = [a for a in i["adj"] if _INF_ADJ.match(a)]
+    if i["beschr"]:
+        b = i["beschr"]
+        if ort and not re.search(re.escape(ort), b, re.I) and not _inf_ort_aus(b):
+            b += " " + ort
+        ort = ort or _inf_ort_aus(b)
+    else:
+        b = vb.replace(" <Ort>", " " + ort if ort else "").rstrip(".")
+        if adj_b:                                                 # „Streifiges Infiltrat …“: sein Wort statt „Fleckförmige“
+            b = re.sub(r"^Fleckförmige", re.sub(r"e[nrms]?$", "", adj_b[0]).capitalize() + "e", b)
+    if i["zusatz"] and i["zusatz"].lower() not in b.lower():
+        b += " " + i["zusatz"]
+    adj = " ".join(re.sub(r"(?:es|en|er|e)$", "", a.lower()) + ("e" if i["mehrzahl"] else "es") for a in i["adj"] if a not in adj_b)
+    e = ve.replace(" <Ort>", " " + ort if ort else "").rstrip(".")
+    e = re.sub(r"Infiltrat(?![\wäöüß])", (adj + " " if adj else "") + ("Infiltrate" if i["mehrzahl"] else "Infiltrat"), e, count=1)
+    if i["zusatz"] and re.search(r"erguss|stauung|atelektas|dystelektas|einschmelz|abszess|fraktur|pneumothorax|kardiomegal", i["zusatz"], re.I):
+        e += " " + i["zusatz"]
+    gross = lambda x: x[:1].upper() + x[1:] + "."  # noqa: E731
+    return {"id": "text:" + INFILTRAT, "befund": gross(b), "ergebnis": gross(e), "weg": [], "zusatz": "", "titel": titel}
+
+
+def infiltrat_woertlich(befund, titel, diktat):
+    """Ganzes Diktat: „Infiltrat … rückgebildet“ und „DD Infiltrat“ bleiben wie diktiert – die KI darf daraus keine „fleckförmigen
+    Verdichtungen“ machen. Ändert die Satzliste befund. → [eingesetzter Satz]"""
+    if QUELLE.get() is None or not _INF_TITEL.search(titel or "") or _INF_TITEL_NICHT.search(titel or "") or any(re.search("fleckförmig", x, re.I) for x in diktat):
+        return []
+    alle = [x for x in diktat if re.search("infiltrat", x, re.I)]
+    woertlich = [x for x in alle if _inf_zerlegen(x) is None and not re.match(r"\s*(?:kein|ohne)", x, re.I)]
+    j = [i for i, x in enumerate(befund) if re.search("fleckförmig", x, re.I)]
+    if len(alle) == len(woertlich) == len(j) == 1:
+        befund[j[0]] = woertlich[0][:1].upper() + woertlich[0][1:].rstrip(". ") + "."
+        return [befund[j[0]]]
+    return []
+
+
+def _inf_ort_aus(t):
+    o = [m for m in _INF_ORT.finditer(t) if re.search(r"rechts|links|beid|recht|link|lappen|basal|api|hil|lingula|kardial|feld|geschoss", m.group(0), re.I)]
+    return re.sub(r"\s+(?:und|sowie|von|bis)$|[\s,]+$", "", o[-1].group(0)) if o else ""
+
+
+def _inf_gleicher_ort(a, satz):
+    """Beschreibung und Infiltrat meinen dieselbe Stelle (oder eine Seite nennt keinen Ort)."""
+    b = _inf_ort_aus(satz)
+    w = lambda x: {re.sub(r"(?:en|er|es|em|e|n|s)$", "", y) for y in re.findall(r"[a-zäöü]{4,}", x.lower())}  # noqa: E731
+    return not a or not b or w(a) <= w(b) or w(b) <= w(a)
 
 
 def treffer(satz, titel, andere=()):
@@ -629,6 +858,8 @@ def treffer(satz, titel, andere=()):
     andere = [" ".join(x.split()).rstrip(". ") for x in andere if x and " ".join(x.split()).rstrip(". ") != s]
     k = _einer(s, titel, andere)
     if k:
+        if k["id"] == "text:" + ERGUSS and any(_LIPO.search(a) and not _NICHT.search(a) for a in andere):
+            k["befund"] = LIPO_SATZ                               # beides diktiert: im Befund nur der Lipohämarthros-Satz (Georg 27.12.2026)
         return k
     # „Mäßiggradige Spondylose und Osteochondrose L4/5“: jede Diagnose bekommt ihre Beschreibung, das Ergebnis bleibt wie diktiert
     teile = [x.strip() for x in re.split(rf"\s*,\s*(?:und\s+|sowie\s+)?|\s+(?:und|sowie)\s+(?!{_WIRBEL})", s) if x.strip()]
@@ -644,6 +875,8 @@ def treffer(satz, titel, andere=()):
     ks = [_einer(x, titel, andere) for x in teile]
     if any(x is None or "text:" not in x["id"] for x in ks) or len({x["id"] for x in ks}) != len(ks):
         return None
+    if any(x["befund"] == LIPO_SATZ for x in ks):
+        ks = [x for x in ks if x["id"] != "text:" + ERGUSS]
     return {"id": "+".join(x["id"] for x in ks), "befund": " ".join(x["befund"] for x in ks), "ergebnis": s[:1].upper() + s[1:] + ".",
             "weg": [w for x in ks for w in x["weg"]], "zusatz": ""}
 

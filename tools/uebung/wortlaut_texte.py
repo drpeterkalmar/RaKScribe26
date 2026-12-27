@@ -140,7 +140,7 @@ def gruppe(d, key):
             if key in anders:
                 return {"key": key, "keys": [key], "name": "", "getrennt": True}
             keys = [k for k in keys if k not in anders]
-    return {"key": keys[0], "keys": keys, "name": g["name"], "ws": g.get("ws") or "", "auch": g.get("auch") or []}
+    return {"key": keys[0], "keys": keys, "name": g["name"], "ws": g.get("ws") or "", "auch": g.get("auch") or [], "titel_nicht": g.get("titel_nicht") or ""}
 
 
 def haupt(d):
@@ -524,6 +524,7 @@ _SYM, _SYM_N = "Das Iliosakralgelenk und der Symphysenspalt sind normal weit, gl
 _DORN = ("Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
          "Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert.")
 SPINA = "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe> (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes."
+ERGUSS_SATZ = "Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens."
 _SPINA_KEY = "lws|sacrum|spina bifida occulta"
 STAND_NR = 1
 
@@ -533,8 +534,8 @@ def _regel_n(alt, untersuchung, kern_, von, nach):
 
 
 def richtigstellen(d):
-    """Georgs Aufträge vom 27.12.2026 (18:56–19:07) an schon gespeicherten Zeilen: Tippfehler, „kleinen“, Unkovertebral- und
-    Symphysensatz, Spina bifida occulta als bestätigt. Einmal je Ablage (richtig = STAND_NR), sonst wird nichts angefasst. → geändert?"""
+    """Georgs Aufträge vom 27.12.2026 (18:56–19:26) an schon gespeicherten Zeilen: Tippfehler, „kleinen“, Unkovertebral- und
+    Symphysensatz; Spina bifida occulta, Gelenkerguss, Lipohämarthros und Infiltrat als bestätigt. Einmal je Ablage (richtig = STAND_NR), sonst wird nichts angefasst. → geändert?"""
     if (d.get("richtig") or 0) >= STAND_NR:
         return False
     tt = d.setdefault("texte", {})
@@ -562,6 +563,16 @@ def richtigstellen(d):
     if _SPINA_KEY not in tt and _SPINA_KEY in daten()["zeilen"]:
         tt[_SPINA_KEY] = {"b": [SPINA], "e": ["Spina bifida occulta <Höhe>."], "nsatz": {_DORN[0]: _DORN[1]}, "bestaetigt": True, "gruppe": True, "verlauf": [],
                           "regel": _regel_n(None, "lendenwirbelsaeule in 2 ebenen", ["spina", "bifida", "occulta"], *_DORN), "zeit": "2026-12-27T19:07:00"}
+    k = tt.get(_bt().ERGUSS)
+    if k and k.get("b") in (["<Grad> Gelenkerguss im Recessus suprapatellaris."], ["<Grad> Gelenkerguss im Kniegelenk."]):
+        alt = _kopie(k)
+        k.update(b=[ERGUSS_SATZ], gruppe=True, verlauf=(list(k.get("verlauf") or []) + [alt])[-MAX_VERLAUF:], zeit="2026-12-27T19:22:00")
+    elif not k and _bt().ERGUSS in daten()["zeilen"]:
+        tt[_bt().ERGUSS] = {"b": [ERGUSS_SATZ], "e": ["<Grad> Gelenkerguss im Kniegelenk <Seite>."], "bestaetigt": True, "gruppe": True, "verlauf": [], "zeit": "2026-12-27T19:22:00"}
+    for key, zeit in ((_bt().LIPO, "2026-12-27T19:22:00"), (_bt().INFILTRAT, "2026-12-27T19:26:00")):
+        st = daten()["zeilen"].get(key)
+        if st and key not in tt:
+            tt[key] = {"b": list(st["b"]), "e": list(st["e"]), "bestaetigt": True, "verlauf": [], "zeit": zeit}
     d["richtig"] = STAND_NR
     return True
 
@@ -578,7 +589,7 @@ def hinterlegt(d, key, name=""):
 
 # ───────────────────────────── ins Übungsdiktat ─────────────────────────────
 # Geläufige zweite Beschreibung derselben Diagnose (Texte vor Georgs Wortlaut vom 26.12.2026) – führt weiter zur Diagnose
-_RUECK = ((SPINA, "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe>."), ("Spondylophyten an den Wirbelkörperkanten <Höhe>.", "<Grad> Spondylophytenbildung <Höhe>."),
+_RUECK = ((ERGUSS_SATZ, "<Grad> Gelenkerguss im Recessus suprapatellaris."), (SPINA, "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe>."), ("Spondylophyten an den Wirbelkörperkanten <Höhe>.", "<Grad> Spondylophytenbildung <Höhe>."),
           ("<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung.",
            "<Grad> Gelenksspaltverschmälerung der Facettengelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenkfortsätze."),
           ("<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze.",
@@ -609,13 +620,14 @@ def befund_quelle(pfad, k_, lesen):
                       "namen": [_bt().ohne_region(z.get("befund") or ""), z.get("sag") or ""] if eigen else [_bt().ohne_region(z.get("sag") or z.get("befund") or "")],
                       "rueck": [r for a, r in _RUECK if s["b"] == [a]], "weg": list(w.get("weg") or []) if eigen else [], "aktiv": s["aktiv"],
                       "eigen": s["eigen"] and (s["b"] != hs["b"] or e not in (std["e"], [_bt().ohne_region(x) for x in std["e"]]) or s["stufen"] != _stufen_vor(hs)), "gruppe": g["key"],
-                      **({"stufen": s["stufen"]} if s["stufen"] else {}), **({} if (_eigen(d, key) or {}).get("ok") or (tt.get(g["key"]) or {}).get("e_neu") else {"wie_diktiert": True}), **({"ws": g["ws"]} if g.get("ws") else {})})
+                      **({"stufen": s["stufen"]} if s["stufen"] else {}), **({} if (_eigen(d, key) or {}).get("ok") or (tt.get(g["key"]) or {}).get("e_neu") else {"wie_diktiert": True}), **({"ws": g["ws"]} if g.get("ws") else {}), **({"titel_nicht": g["titel_nicht"], "seite_titel": True} if g.get("titel_nicht") else {}),
+                      **({"grad_ergebnis": True} if s["eigen"] and "<Grad>" in " ".join(e) and "<Grad>" not in " ".join(s["b"]) else {})})
     for g in haupt(d) + [dict(gruppe(d, k), kombi=True) for k in _gr()["kombi"] if k in _CACHE["zeilen"]]:
         s = stand_von(d, g)
         for k in g["keys"]:                                                   # Normalsatz-Wahl gilt auch bei Kellgren-Zeilen
             if (tt.get(k) or {}).get("regel"):
                 regeln.append({"id": "text:" + k, "kuerzel": k_, "datum": tt[k].get("zeit") or "", "regel": tt[k]["regel"]})
-        if not s["b"] or s.get("kl") and s["b"] == daten()["zeilen"][g["key"]]["b"] or any("<K&L>" in x or "<Ort>" in x for x in s["b"]):
+        if not s["b"] or s.get("kl") and s["b"] == daten()["zeilen"][g["key"]]["b"] or any("<K&L>" in x or "<Ort>" in x for x in s["b"]) and g["key"] != _bt().INFILTRAT:
             continue                                                          # Arthrosen: Beschreibung nach dem gesagten Kellgren-Grad macht die Kette
         # Früher in den einzelnen Reitern Bestätigtes ohne eigenes Ergebnis („Unauffällig.“) regeln die Hausbefunde
         s["aktiv"] = s["bestaetigt"] and (s["eigen"] or bool(s["e"]) and not re.match(r"unauffällig", " ".join(s["e"]), re.I))

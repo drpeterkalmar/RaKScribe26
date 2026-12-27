@@ -5515,7 +5515,14 @@
    "befund": {
     "": "Fett-Flüssigkeits-Spiegel im Recessus suprapatellaris."
    },
-   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026",
+   "uebung": {
+    "befund": {
+     "": "Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens und Fett-Flüssigkeitsspiegel."
+    },
+    "erg_form": "Lipohämarthros im Kniegelenk",
+    "erg_seite_titel": true
+   },
+   "quelle": "Georg Riegler, Lehrbuch Juli 2026; Einbau 26.12.2026; neuer Wortlaut (uebung) Georg 27.12.2026 19:22",
    "weg": [],
    "titel_nicht": "sono|ultraschall|duplex"
   },

@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { PausenWaechter, PAUSE_MS, OHNE_SPRACHE_MS, MAX_AUFNAHME_MS, rmsVon, fortschritt, blattFortschritt, naechsteOffene, zeilenArt,
   zeilenHinweise, wortGetroffen, WortlautDienst, codeAusHash, sagText, fehltText, umgeschaltet, hoerText, verstandenGruppen,
-  textFortschritt, geuebtFortschritt, naechsteUngeuebte, ersteSeite } from './src/wortlaut/wortlaut.ts';
+  textFortschritt, geuebtFortschritt, naechsteUngeuebte, ersteSeite, ortId, textRuf, suchen, weitereBeschreibungen } from './src/wortlaut/wortlaut.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -85,6 +85,20 @@ check(rufe[5][3].trotzdem === true && !('trotzdem' in rufe[3][3]) && rufe[6][3].
 {
   const t = (bestaetigt) => ({ q: 'vorschlag', b: [], e: [], n: [], bestaetigt, zurueck: false });
   const a = { reihe: ['a', 'b', 'c'], texte: { a: t(true), b: t(false), c: t(false) }, aussprache: {}, geuebt: ['a'] };
+  // ── eine Zeile je Diagnose (kaiscribe-wortlaut-zusammenfassen-n1) ──
+  const zz = new Map([['s', z('s', { region: 'Hüfte/Becken', struktur: 'Symphyse', befund: 'Osteochondrose' })], ['i', z('i', { region: 'Hüfte/Becken', struktur: 'ISG', befund: 'SI-Gelenksarthrose' })],
+    ['l', z('l', { region: 'LWS', struktur: 'Facettengelenke', befund: 'Spondylarthrose' })], ['n', z('n', { region: 'LWS', struktur: 'Facettengelenke', befund: 'Arthrose' })], ['o', z('o', { region: 'LWS', struktur: 'Knochen', befund: 'Osteopenie' })]]);
+  const tx = (b, extra = {}) => ({ q: 'lehrbuch', b: [b], e: [], n: [], bestaetigt: false, zurueck: false, ...extra });
+  const gr = { reihe: ['s', 'i', 'l', 'n', 'o'], aussprache: {}, geuebt: [], texte: { s: tx('Sklerosierung am Symphysenspalt.'), i: tx('Gelenkspalt der SI-Gelenke.'),
+    l: tx('Verschmälerung.', { name: 'Facettengelenksarthrose, Spondylarthrose', reg: ['LWS', 'HWS'], str: ['Facettengelenke'], mehr: [['Arthrose (HWS)', 'Lehrbuch', ['Alte Fassung.']]] }),
+    n: tx('Andere Fassung.'), o: tx('Strähnige Kalksalzminderung.'), x: tx('Nebenzeile', { bestaetigt: true }) } };
+  check(textFortschritt(gr).gesamt === 5 && textFortschritt(gr).erledigt === 0, 'Fortschritt zählt Diagnosen, nicht Nebenzeilen', textFortschritt(gr));
+  check(suchen(gr, zz, 'symphyse').join() === 's' && suchen(gr, zz, 'Fazetten').length === 0 && suchen(gr, zz, 'facetten hws').join() === 'l' && suchen(gr, zz, '').length === 5, 'Suche: Diagnose, Struktur, Beschreibung, Untersuchung');
+  const wb = weitereBeschreibungen(gr, zz, 'l');
+  check(wb.map(x => x.saetze[0]).join('|') === 'Alte Fassung.|Andere Fassung.|Strähnige Kalksalzminderung.' && wb[1].gleich && !wb[2].gleich, 'weitere Beschreibungen: gleiche Diagnose, gleiche Struktur, dann Rest der Region', wb);
+  check(textRuf({ teil: 'K', alt: '' }, 'Bitte kürzer.', true).was === 'kommentar' && textRuf({ teil: 'E', alt: 'x', grad: 'hoch' }, 'y').grad === undefined
+    && textRuf({ teil: 'B', alt: 'x', grad: 'hoch' }, 'y').grad === 'hoch' && textRuf({ teil: 'N', alt: 's', fuer: 'k' }, 'y').fuer === 'k', 'Kommentar wird nie Befundtext; Grad nur bei der Beschreibung');
+  check(ortId({ teil: 'N', alt: 's', fuer: 'a' }) !== ortId({ teil: 'N', alt: 's', fuer: 'b' }), 'gleicher Normalsatz in zwei Untersuchungen ist nicht dieselbe Stelle');
   check(JSON.stringify(textFortschritt(a)) === '{"erledigt":1,"gesamt":3}' && ersteSeite(a) === 41, 'Alle Befunde: Fortschritt, erste offene Zeile im Bild');
   const g = new Set(['a', 'c']);
   check(JSON.stringify(geuebtFortschritt([...b2.zeilen, z('a')], g)) === '{"erledigt":2,"gesamt":4}' && naechsteUngeuebte(b2, g, 'a') === 'd' && naechsteUngeuebte(b2, new Set(['a', 'c', 'd', 'e']), 'a') === null,

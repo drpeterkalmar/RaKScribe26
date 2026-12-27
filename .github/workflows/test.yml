@@ -324,6 +324,9 @@ jobs:
       - name: Übung – Reiter „Wortlautliste“ Web (Pause stoppt, nächste offene Zeile, Sperre) (kaiscribe-wortlaut-training-n1)
         working-directory: web_app
         run: node --experimental-strip-types --no-warnings wortlaut_test.mjs
+      - name: Anzeige „Formatiert“ – Nummern im Ergebnis wie im Befund, auch mit Farbmarken (Georg 27.12.2026, RH8)
+        working-directory: web_app
+        run: node --experimental-strip-types --no-warnings bericht_html_test.mjs
       - name: Übung – Versionen umschalten + automatisch aktuell (kaiscribe-uebung-versionen-n1)
         run: python tests/offline/test_uebung_versionen.py
       - name: Übung – Gerüst wie in der Ordi, Fälle für kp+rg, Lösung ohne Vergleich (kaiscribe-uebung-ordi-setting-n1)
