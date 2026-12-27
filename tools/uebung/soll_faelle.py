@@ -78,13 +78,21 @@ def attrappe_beschreibung(prompt):
     return json.dumps({"ersetzen": ers, "ergaenzen": []}, ensure_ascii=False)
 
 
+def _dikt_gleich(d):
+    """Vergleichsform eines Diktats: Mit den bestätigten Texten (Übung) steht das Gleiten vereinheitlicht im Auftrag („um 3 mm“)."""
+    d = re.sub(r"\b(?:mit|von|um)\s+(?=\d+(?:,\d+)?\s*mm\b)", "um ", d)
+    d = re.sub(r"(?<=[CLTS]\d)\s*(?:/|gegenüber|\s)\s*(?=[CLTS]\d)", "/", d)
+    d = re.sub(r"uncovertebrale Gelenksarthrose|Uncovertebral(?:gelenks)?arthrose", "Unkovertebralgelenksarthrose", d)
+    return " ".join(re.sub(r"[,.\s]+", " ", d).split()).lower()
+
+
 def attrappe_ganz(prompt):
     """kaiscribe-ganzes-diktat-n1: feste Antwort eines Falls mit Feld „ganz“ ([{diktat, antwort, reparatur}], diktat = Inhalt
     von <diktat> wörtlich). Ohne solchen Fall unbrauchbar → der regelbasierte Befund bleibt (Ordi-Wortlaut, Schalter aus)."""
     d = prompt.rsplit("<diktat>", 1)[1].split("</diktat>")[0].strip()
     for fall in faelle_lesen():
         for g in fall.get("ganz") or []:
-            if g["diktat"].strip() == d:
+            if _dikt_gleich(g["diktat"]) == _dikt_gleich(d):
                 return json.dumps(g["reparatur"] if "<pruefung>" in prompt and g.get("reparatur") else g["antwort"],
                                   ensure_ascii=False)
     return "keine Antwort"
@@ -316,6 +324,11 @@ def schreibplatz_ist(f, st, ereignisse):
                 y for y in st.get("text", "").split("\n") if not y.strip().startswith("⚠")).strip("\n").replace("\n\n\n", "\n\n"),
             "sperre_version": gesperrt and d2["version"] == 2 and "neue Fassung v2" in d2["hinweis"],
             "schalter_aus": not sp.aktiv("CASWS04", os.path.join(os.path.dirname(os.path.abspath(__file__)), "gibt-es-nicht.json"))}
+
+
+def soll_uebung(fall):
+    """Soll-Befundfeld in der Übung: mit den bestätigten Texten der Wortlautliste (nur rg) – „soll_texte“, wenn sie den Fall ändern."""
+    return fall.get("soll_texte") or fall.get("soll")
 
 
 def vergleichen(fall, ist):

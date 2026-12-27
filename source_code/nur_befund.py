@@ -1743,6 +1743,18 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
                     saetze.pop(k)
             elif d2 not in saetze:
                 saetze.append(d2)
+        # Bestätigte Texte (nur Übung): Beschreibung und Diagnose haben kein gemeinsames Wort („Verschattung des Recessus …“ /
+        # „Kleiner Gelenkerguss“) → die Diagnose im heutigen Ergebnis zählt selbst als diktiert
+        erg_text_heute = []
+        if ng._uebungstexte_an():
+            for i in erg_i:
+                z = t["zeilen"][i].strip()
+                if z and not z.startswith("⚠") and z not in ibl_erg and _vb_relevant(z) and not ng._norm(z) in {ng._norm(x) for x in dikt_hier}:
+                    erg_text_heute.append(z)
+            for z in erg_text_heute:
+                wid = br.widerspruch_befunde(z)
+                if wid:
+                    saetze = [s for s in saetze if s in dikt_hier or not br.widerspruch_saetze(s, wid)]
         mess_alt = [x for x in mess_alt if x in saetze]     # rh9-n2: vom Diktat ersetzt → heute diktiert, kein Altwert
         bef_neu = [" ".join(saetze).strip()] if saetze else []
         bef_neu += [z for z in ibl_zeilen if z.strip() and z not in bef_neu]
@@ -1797,7 +1809,7 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
         erg_vb = [x for x in erg_vb if not any(_teilt_nomen(x, d) for d in dikt_path)]   # Grad: Kopplung gleicht an
         erg_heute = [t["zeilen"][i].strip() for i in erg_i if t["zeilen"][i].strip()]
         erg_dikt = [z for z in erg_heute if any(_norm_satz(z) == _norm_satz(d) or _norm_satz(d) in _norm_satz(z)
-                                                for d in dikt_hier)]
+                                                for d in dikt_hier) or z in erg_text_heute]
         erg_ibl = [z for z in erg_heute if ibl_saetze and ng.iblb_zeile(z, ibl_saetze) and z not in erg_dikt]
         punkte = erg_vb + [z for z in erg_dikt + erg_ibl if z not in erg_vb]
         if not any(_vb_relevant(p) or _norm_satz(p) in bib_erg for p in punkte):

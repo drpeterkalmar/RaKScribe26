@@ -4387,6 +4387,8 @@ def platten_rest(*a):
     text, neu2 = bt.dorn_rest(text, a[2], a[3], a[4])
     text, neu3 = bt.haltung_rest(text, a[2], a[3], a[4])
     text, neu4 = bt.listhese_rest(text, a[2], a[3], a[4])
+    if not re.search(r"(?m)^## Befund\n+## Ergebnis", a[0]):   # Abschnitt nur mit Ergebnis (Osteodensitometrie): kein leerer Befund-Kopf dazu
+        text = re.sub(r"(?m)^## Befund\n+(?=## Ergebnis)", "", text)
     return text, neu + neu2 + neu3 + neu4
 
 

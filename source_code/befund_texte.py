@@ -585,6 +585,22 @@ def _segmente(t):
     return _SEG_GESPROCHEN.sub(f, t)
 
 
+# Was nach dem Teilen allein stehen darf, ohne selbst hinterlegt zu sein: ein Hauptwort, das eine Diagnose oder ein Befund ist. „Abrutschwinkel
+# 35 Grad“, „Fragment teilweise abgelöst“, „umgekehrt schräg verlaufend“, „Hawkins 3“, „Geringe“ gehören zur Diagnose daneben.
+_AUSSAGE = re.compile(rf"(?<![{_W}])[{_W}-]*(?:osen?|osis|itis|itiden|pathien?|fraktur(?:en)?|fissur(?:en)?|ruptur(?:en)?|listhes(?:en?|is)|lysen?|lysis|erguss|ergüsse|"
+                      r"ödeme?|zysten?|sporn|sporne|phyten|haltung|fehlstellung|schwellung|verdichtung(?:en)?|verschattung(?:en)?|infiltrate?|stauung|emphysem|kardiomegalie|"
+                      r"elongation|atelektasen?|plasien?|valgus|vara|valga|varus|planus|schiefstand|hochstand|hernien?|tumor(?:en)?|metastasen?|läsion(?:en)?|einengung|"
+                      r"verschmälerung(?:en)?|verkalkung(?:en)?|ossifikation(?:en)?|bifida(?:\s+occulta)?|baastrup|veränderung(?:en)?|sklerosierung(?:en)?|luxation|subluxation|"
+                      r"prothese|endoprothese|fremdkörper|konkremente?|usuren?|erosion(?:en)?|dehiszenz|impression(?:en)?|protrusion(?:en)?|degeneration(?:en)?|fibroostosen?)(?![\wäöüß])", re.I)
+
+
+def _allein(x, kennt):
+    """Darf dieser Teil als eigener Satz stehen?"""
+    x = x.strip()
+    return bool(kennt(x.rstrip(". ")) or _AUSSAGE.search(x) or re.search(r"(?<!\w)(?:kein|unauffällig|regelrecht|normal)", x, re.I) and re.search(r"[A-ZÄÖÜ]\w{2}", x)) \
+        and not re.search(r"^[,;]|[,;]$", x)
+
+
 def aufzaehlung(satz, titel, kennt=None):
     """Satz mit mehreren Diagnosen → [Einzelsätze] oder None. Getrennt wird nur am Komma und nur, wenn mindestens ein Teil
     eine Beschreibung hat; zusammengehörige Wirbelsäulen-Diagnosen („ws-“) setzt ws_beschreibung als Ganzes um. Fehlt einem Teil die Höhe, die ein späterer nennt
@@ -597,7 +613,7 @@ def aufzaehlung(satz, titel, kennt=None):
     fein = [y for x in grob or [s] for y in _ohne_satzzeichen(x, kennt)]
     if len(fein) < 2:
         return None
-    fein = [x[:1].upper() + x[1:] + ("" if re.search(r"(?:doppelpunkt|:)$", x, re.I) else ".") for x in fein]      # „… Beckenübersicht Doppelpunkt“
+    fein = [x[:1].upper() + x[1:] + ("" if re.search(r"(?:doppelpunkt|:|\.)$", x, re.I) else ".") for x in fein]      # „… Beckenübersicht Doppelpunkt“
     return [kopf + fein[0]] + fein[1:]
 
 
@@ -634,17 +650,26 @@ def _ohne_satzzeichen(s, kennt):
         offen = i = j
     if offen < len(w):
         aus.append(" ".join(w[offen:]))
-    return aus if len(aus) > 1 else [s]
+    return aus if len(aus) > 1 and all(_allein(x, kennt) for x in aus) else [s]
 
 
 def _aufteilen(s, titel, kennt):
-    teile = [re.sub(r"^(?:und|sowie)\s+", "", x.strip()) for x in re.split(r",\s+", s)]
-    if len(teile) < 2 or _NICHT.search(s) or str((kennt(s) or {}).get("id") or "").startswith("ws-") or any(len(x) < 5 or _KEIN_ANFANG.match(x) for x in teile):
+    teile = []
+    for x in re.split(r",\s+", s):                                # „Spondylolisthesis vera …, sowie Anterolisthese …“: bleibt ein Satz, wenn der erste Teil nicht hinterlegt ist
+        y = re.sub(r"^(?:und|sowie)\s+", "", x.strip())
+        if teile and y != x.strip() and not kennt(teile[-1]):
+            teile[-1] += ", " + x.strip()
+        else:
+            teile.append(y)
+    if len(teile) < 2 or any(re.fullmatch(r"[A-ZÄÖÜ][a-zäöüß]+-(?:Fraktur|Läsion|Deformität)", x) for x in teile[1:]) or _NICHT.search(s) or str((kennt(s) or {}).get("id") or "").startswith("ws-") or any(len(x) < 5 or _KEIN_ANFANG.match(x) for x in teile):
         return None
     z = [zerlegen(x) for x in teile]
     if any(not x["kern"] for x in z) or any(not a["hoehen"] and any(b["hoehen"] for b in z[i + 1:]) and _braucht_hoehe(teile[i], titel) for i, a in enumerate(z)):
         return None
-    if not any(kennt(x) for x in teile):
+    bekannt = [kennt(x) for x in teile]
+    if not any(bekannt) or not all(_allein(x, kennt) for x in teile):
+        return None
+    if kennt(s) and len({str(k.get("id")) for k in bekannt if k}) < 2:      # „…, Colles-Fraktur“: der ganze Satz ist EINE hinterlegte Diagnose
         return None
     return teile
 

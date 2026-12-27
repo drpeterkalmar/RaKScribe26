@@ -406,10 +406,10 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
             pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));"
                                  " return b && !b.disabled; }", timeout=180000)
         text, fett = feld_lesen(pg)
-        ok = S.norm(text) == S.norm(fa["soll"])
-        titel = len([z for z in S.norm(fa["soll"]).split("\n") if z.startswith("## ")])
+        ok = S.norm(text) == S.norm(S.soll_uebung(fa))
+        titel = len([z for z in S.norm(S.soll_uebung(fa)).split("\n") if z.startswith("## ")])
         check(f"S {fa['id']} ({rh}): gerendertes Befundfeld wörtlich = Soll", ok,
-              "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(fa["soll"]))
+              "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(S.soll_uebung(fa)))
         check(f"S {fa['id']}: Titel fett (Formatiert)", fett >= 1 or titel == 0, fett)
         aus.append({"id": fa["id"], "rh": rh, "ok": ok, "grund": "" if ok else "Befundfeld ≠ Soll", "text": text, "fett": fett})
         pg.screenshot(path=str(SHOTS / f"soll_{fa['id']}.png"), full_page=True)
@@ -433,7 +433,7 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
                 pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
                 pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
             gruende = []
-            if S.norm(text) != S.norm(fa["soll"]):
+            if S.norm(text) != S.norm(S.soll_uebung(fa)):
                 gruende.append("Befundfeld ≠ Soll")
             if "soll_notizen" in fa and x.get("notizen") != list(fa["soll_notizen"]):
                 gruende.append(f"Notizen ≠ Soll: {x.get('notizen')}")
@@ -462,7 +462,7 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
                     gruende.append("Schreibraum: Knopf „Rückfrage an Arzt“ fehlt")
             ok = not gruende
             check(f"S {fa['id']} ({rh}, Nur Befund): Befundfeld/Notiz/Ziel/EOL = Soll", ok,
-                  "; ".join(gruende) + "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(fa["soll"]))
+                  "; ".join(gruende) + "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(S.soll_uebung(fa)))
             aus.append({"id": fa["id"], "rh": rh, "ok": ok, "grund": "; ".join(gruende), "text": text, "fett": fett})
             pg.screenshot(path=str(SHOTS / f"soll_{fa['id']}.png"), full_page=True)
             if fa.get("soll_fertig"):      # nach der Abgabe (EOL) frisch laden, damit der nächste Fall frei wählbar ist

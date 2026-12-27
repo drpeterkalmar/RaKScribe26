@@ -577,8 +577,8 @@
    "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
   },
   "NB-EOL-VORGEMERKT": {
-   "fp": "f1f327a0a7f00007",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+   "fp": "25426d1e910d1abe",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-KORRIGIERE": {
    "fp": "39114ed3a90c4656",
@@ -593,8 +593,8 @@
    "vermerk": ""
   },
   "NB-MARKIERUNG": {
-   "fp": "09e5b0422657d3ad",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+   "fp": "781e0cfb6e0e9289",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-KOPPLUNG-ERGEBNIS": {
    "fp": "275df75b936183d9",
@@ -609,8 +609,8 @@
    "vermerk": ""
   },
   "NB-LEISTE": {
-   "fp": "2bf1778671462fd8",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+   "fp": "832e2e7a72e6c952",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-NOTIZ-ZIEL": {
    "fp": "04e9d7cf66ff15a5",
@@ -621,20 +621,20 @@
    "vermerk": ""
   },
   "NB-SENF-ALLE": {
-   "fp": "319f8e2d324e916f",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+   "fp": "0005d11bb85c7754",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-SENF-IN-DEN-TEXT": {
-   "fp": "597266b91ef96522",
-   "vermerk": ""
+   "fp": "aa3c260281810640",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-SENF-STT-SENFIN": {
-   "fp": "3cd7411b879eb2bc",
-   "vermerk": ""
+   "fp": "b76d1b62d3afc6ff",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-SENF-AM-ENDE": {
-   "fp": "3c3048a412a2c4f7",
-   "vermerk": ""
+   "fp": "2b6e7ee7b60891ed",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-SENF-FALSCH": {
    "fp": "de8052d4663cac80",
@@ -649,8 +649,8 @@
    "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
   },
   "NB-UNVERAENDERT-DIKTAT": {
-   "fp": "4f4062d05fb78f08",
-   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
+   "fp": "95ae61152b41e57c",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-UNVERAENDERT-TEIL": {
    "fp": "eb99a758dab6e21e",
@@ -709,8 +709,8 @@
    "vermerk": ""
   },
   "NB-SCHREIB-BEFEHLE-NOTIZ": {
-   "fp": "df113f53c892f9fb",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+   "fp": "e7028642893afb58",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-SCHREIB-MARKIERUNG": {
    "fp": "adceaf378dc44d10",
@@ -721,8 +721,8 @@
    "vermerk": ""
   },
   "NB-SCHREIB-GELB": {
-   "fp": "a8a8740d16d79eb9",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“)"
+   "fp": "c4bb6eafddef252c",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-BIB-UNVERAENDERT": {
    "fp": "2ef90f692b1745db",
@@ -1025,8 +1025,8 @@
    "vermerk": ""
   },
   "NB-STUFE3-VERLAUF-ERGUSS": {
-   "fp": "92a5d1b1d0334ab9",
-   "vermerk": ""
+   "fp": "21baf7572add69af",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-BIB-REST-1712": {
    "fp": "d49f7a0ab0f723bd",
@@ -1353,8 +1353,8 @@
    "vermerk": ""
   },
   "NB-N7-SCHLUSS-NAECHSTE-UNTERSUCHUNG": {
-   "fp": "be1d2e7372bf647b",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "51b5a31cfdb5a315",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-N7-SCHLUSS-VERNEINUNG-BLEIBT": {
    "fp": "abbac96dbf2a5853",
@@ -1373,12 +1373,12 @@
    "vermerk": ""
   },
   "NB-N7-DEXA-KOMBI-ERGEBNIS": {
-   "fp": "009d45fda9875401",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "d4e1a4f25a2890b8",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-N7-HWS-SCHWESTER-ABSCHNITT": {
-   "fp": "961f19ccfecf590c",
-   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
+   "fp": "90b3a8e5e8868c41",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-N8-WEICHTEIL-ANSONSTEN": {
    "fp": "0be40f02d3f1630a",
@@ -1409,8 +1409,8 @@
    "vermerk": ""
   },
   "NB-N8-HWS-NEUROFORAMEN-PUNKT": {
-   "fp": "ef287a997098387d",
-   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
+   "fp": "f72422b7d3554e8d",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-N8-KL-SOWIE": {
    "fp": "7194dc8d6d28d386",
@@ -1577,8 +1577,8 @@
    "vermerk": ""
   },
   "NB-N11-DENS-ATLANTODENTAL": {
-   "fp": "b82ce6238439ba5a",
-   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
+   "fp": "f5ea96a7d8372a6c",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-N11-PROTHESE-FREMDKOERPER": {
    "fp": "0772ea4cc9bcc5c6",
@@ -1609,8 +1609,8 @@
    "vermerk": ""
   },
   "ERGEBNIS-KOMMAKETTE-EINZEL": {
-   "fp": "bf6203b4935d14a5",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "fp": "7504ce63651d17ab",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "ERGEBNIS-EIN-PUNKT-KOMMA": {
    "fp": "a41b3fb32a42c3ae",
@@ -1797,8 +1797,8 @@
    "vermerk": ""
   },
   "NS-HWS-FUNKTION-BEWEGUNG": {
-   "fp": "3cb43d3583d2f6d7",
-   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
+   "fp": "76e7b6edd51d0c83",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NS-HWS-FUNKTION-BEWEGUNG-KP": {
    "fp": "c52287ea91790345",
@@ -1821,8 +1821,8 @@
    "vermerk": ""
   },
   "RH8-WS-WORTLAUT": {
-   "fp": "8332a82df335e92c",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "6f74ad9c82fd79ef",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH8-WS-WORTLAUT-KP": {
    "fp": "febb3fca95b121dc",
@@ -1881,20 +1881,20 @@
    "vermerk": ""
   },
   "NB-PUNKT-STREICHEN": {
-   "fp": "92e2abca9a3c0ffa",
-   "vermerk": ""
+   "fp": "4954fc281dc9bcee",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-SENF-AUSSER": {
-   "fp": "db64d649a937d8af",
-   "vermerk": ""
+   "fp": "bf01e9d4d9427b6b",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-SENF-OHNE-TEIL": {
    "fp": "5b359a791d60f5c8",
    "vermerk": ""
   },
   "NB-STREICHE-WORTGRUPPE": {
-   "fp": "d18532f06f5bb6ff",
-   "vermerk": ""
+   "fp": "4f02d6b2354bb0da",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-PRUEFZEILE-WEG": {
    "fp": "42b64cc05c5e2fce",
@@ -1953,8 +1953,8 @@
    "vermerk": ""
   },
   "RH9-EMPHYSEM-INFILTRAT-STEATOSE": {
-   "fp": "cd2a5e99175fe940",
-   "vermerk": ""
+   "fp": "34dc171638588dfa",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH9-EMPHYSEM-GERING-ASPEKT": {
    "fp": "8f65c6ec99998fff",
@@ -2009,8 +2009,8 @@
    "vermerk": ""
   },
   "RFS-RH10-BEWERTUNG": {
-   "fp": "9a7f5fe23ae61cd1",
-   "vermerk": ""
+   "fp": "48c1081f86eb5a31",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RFS-RH16-FIBROOSTOSE-STT-KP": {
    "fp": "4e0230cd5901aefb",
@@ -2085,8 +2085,8 @@
    "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "RH23-TEP-LOCKERUNG-PNEU": {
-   "fp": "47d5668b35a93e97",
-   "vermerk": ""
+   "fp": "7e86556efbf9ccf1",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH25-FRAKTUR-PSEUDARTHROSE": {
    "fp": "5b5d13c64528a2c2",
@@ -2105,8 +2105,8 @@
    "vermerk": ""
   },
   "SEITE-AUS-RG-WIE-HEUTE": {
-   "fp": "4dcc5285756a418f",
-   "vermerk": ""
+   "fp": "fa171bd307bbc88a",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "SEITE-AUS-KP-WIE-HEUTE": {
    "fp": "2c01f6a1350b3a96",
@@ -2297,28 +2297,28 @@
    "vermerk": ""
   },
   "A2512-RH23-KOMMA": {
-   "fp": "8048cd37371587f5",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "a9b3198ca6a9b942",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH23-OHNE": {
-   "fp": "68d2038419aab3f2",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "df1622ea16b6fb84",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH23-PUNKT": {
-   "fp": "8d46f66422e4dc26",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "10f0a620abe6cead",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH23-DOPPELPUNKT": {
-   "fp": "696c3a014e0da99b",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "52dc15d2ccc8ca60",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH23-SATZ": {
-   "fp": "6e86c660effcdf1c",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "0d45af2b3f14805c",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH23-LANG": {
-   "fp": "644a61e78ff83148",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "2d249a8768d1cf88",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH23-GEGEN": {
    "fp": "6a904d29e6e4886c",
@@ -2329,8 +2329,8 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-RH23": {
-   "fp": "98ac3732edbe506d",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli)"
+   "fp": "019dc37ee97b7bc6",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH3-1": {
    "fp": "bb0be4308c818795",
@@ -2365,44 +2365,44 @@
    "vermerk": ""
   },
   "A2512-RH11": {
-   "fp": "7ac7b84f1451177d",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "be976048e00bbef1",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH11-PUNKT": {
-   "fp": "b14ef9a650498827",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "83d7047f5ed95522",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH11-AUFG": {
-   "fp": "38aeb3011d8af5d5",
-   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
+   "fp": "cbb12c888223ceaa",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH11-NORM": {
-   "fp": "6585b8041c634af3",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "c89bfe3f6e3ffc73",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-HWSF": {
-   "fp": "9fc5d63a008a86f1",
-   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
+   "fp": "f5f5253fd29d6ff7",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-HWSF2": {
-   "fp": "1d2a4d56af03b5d0",
-   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
+   "fp": "49027a4ea57986e4",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-LWSF": {
-   "fp": "c51e86b1d11aba45",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "5325fdd10144b9e3",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-ND-ANDERE-SEITE": {
    "fp": "982ca82e8db78b1b",
    "vermerk": ""
   },
   "GANZ-RH11": {
-   "fp": "2e8c4be05f6493f4",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "15a2517fcbf83188",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "GANZ-RH23": {
-   "fp": "2d3e62ed002780d5",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Diktat kommt jetzt als „Unkovertebralgelenksarthrose“ an (Schreibweise), Soll unverändert"
+   "fp": "b0ed762511b5eecd",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Diktat kommt jetzt als „Unkovertebralgelenksarthrose“ an (Schreibweise), Soll unverändert; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "GANZ-RH3": {
    "fp": "94c04a40a725499a",
@@ -2457,36 +2457,36 @@
    "vermerk": ""
   },
   "RH1-VORSCHLAG-UEBERNEHMEN": {
-   "fp": "3bfa0f0dcf1124ee",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "c68a4479befac25a",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-VORSCHLAG-EINARBEITEN-EINZELN": {
-   "fp": "b521bc076f4d0eeb",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "4994e666af6f0d9e",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-VORSCHLAG-EINARBEITEN-ALLE": {
-   "fp": "74f2f0288d2c055e",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "5dfae5a875280e76",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-VORSCHLAG-EINARBEITEN-SENF-WORT": {
-   "fp": "2e1cd13270cc3aab",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "bd1a62b30067cb92",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-ERST-UEBERNEHMEN-DANN-EINARBEITEN": {
-   "fp": "849d412b8fe73392",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "139d14c460b27997",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-EINARBEITEN-RUECKGAENGIG": {
-   "fp": "fcd5a2099611b34c",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "cb24e114802ea8cc",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-EINARBEITEN-DANN-ANDERER-GRAD": {
-   "fp": "461bc58e6e9ccd84",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "ca99bb76335f7a64",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-ANDERER-GRAD-DANN-EINARBEITEN": {
-   "fp": "2670f66e0523223a",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "b0dfb9258a3127d0",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "RH1-LISTHESIS-DIKTIERT": {
    "fp": "075787db086631d2",
@@ -2497,24 +2497,24 @@
    "vermerk": ""
   },
   "KNIE-ERGUSS-EINARBEITEN": {
-   "fp": "caa8b9d9a6781145",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "fp": "4e63058c01d62d4f",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "KNIE-ERGUSS-DIKTIERT-WIE-EINARBEITEN": {
-   "fp": "cc125787c3ca3da2",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "fp": "98816137c8c16989",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "KNIE-ERGUSS-EINARBEITEN-ANDERER-GRAD": {
-   "fp": "0be5ed3c391f281d",
-   "vermerk": ""
+   "fp": "676e4973c0380ed4",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "KOMBI-LWS-KNIE-EINARBEITEN": {
-   "fp": "ddeaa74c4589f135",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "fp": "9a02da9304148398",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "KNIE-FISSUR-NUR-EINZELN": {
-   "fp": "7d9fa25019e5a85f",
-   "vermerk": ""
+   "fp": "5809e164a98402c6",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "KNIE-FISSUR-EINZELN-EINARBEITEN": {
    "fp": "c73779e94512ca2d",
@@ -2709,16 +2709,16 @@
    "vermerk": ""
   },
   "LB-MEYERDING-GEGEN-1": {
-   "fp": "f31e9f9c454d2628",
-   "vermerk": ""
+   "fp": "ed15026e18819504",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB-AGGRAVATION-1": {
    "fp": "3d22d832b09aedb9",
    "vermerk": ""
   },
   "LB-AGGRAVATION-GEGEN-1": {
-   "fp": "93e1ef1ade10b659",
-   "vermerk": ""
+   "fp": "b968d1cc36b724ce",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB-BAASTRUP-1": {
    "fp": "e46d3063d67c4dce",
@@ -3189,16 +3189,16 @@
    "vermerk": ""
   },
   "LB2-SEGMENTE-1": {
-   "fp": "8825ddb91b8e286d",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "e9cfe3a25dec9ad5",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-SEGMENTE-2": {
-   "fp": "d2882d5fa99ad271",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "f8d1abd2772ed7f9",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-SEGMENTE-GEGEN-1": {
-   "fp": "68f8c7393ea810d8",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "f4d0cf6e6d75a926",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-DISTALES-FRAGMENT-1": {
    "fp": "cd055468c71aa500",
@@ -3345,12 +3345,12 @@
    "vermerk": ""
   },
   "LB2-STEUERWOERTER-2": {
-   "fp": "6688ac5b92538b01",
-   "vermerk": ""
+   "fp": "56fbe209b5ee365b",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-STEUERWOERTER-3": {
-   "fp": "f40dd07c8b1226fe",
-   "vermerk": ""
+   "fp": "0a711e10901e372b",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-STEUERWOERTER-GEGEN-1": {
    "fp": "fe557ccd54db6693",
@@ -3457,12 +3457,12 @@
    "vermerk": ""
   },
   "LB2-AGGRAVATION-HOEREN-1": {
-   "fp": "78a44dedb06f49da",
-   "vermerk": ""
+   "fp": "bbca9f0ff00c8631",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-AGGRAVATION-HOEREN-GEGEN-1": {
-   "fp": "b0dcc7c17d1d1110",
-   "vermerk": ""
+   "fp": "a3b34cffd74da9aa",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-NERV-LUXATION-1": {
    "fp": "dd7d52b86724e590",
@@ -3701,20 +3701,20 @@
    "vermerk": ""
   },
   "LB3-WS-BESCHREIBUNG-1": {
-   "fp": "79d6c90cbbd0b631",
-   "vermerk": ""
+   "fp": "03180cff51ca57a8",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB3-WS-BESCHREIBUNG-2": {
-   "fp": "2b36098cd3a72cd5",
-   "vermerk": ""
+   "fp": "662a2f17d9ca3f26",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB3-WS-BESCHREIBUNG-3": {
-   "fp": "9088169b15ef36f2",
-   "vermerk": ""
+   "fp": "e557d7578ef6de78",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB3-WS-BESCHREIBUNG-4": {
-   "fp": "e67cc6dd41d84404",
-   "vermerk": ""
+   "fp": "83d049963727750f",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB3-WS-BESCHREIBUNG-5": {
    "fp": "4a9182d62be150ce",
@@ -3817,8 +3817,8 @@
    "vermerk": ""
   },
   "LB3-WS-BESCHREIBUNG-GEGEN-1": {
-   "fp": "593cf252ae2e686d",
-   "vermerk": ""
+   "fp": "4fe720c67f9872ad",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB3-WS-BESCHREIBUNG-GEGEN-2": {
    "fp": "783e1f3035fd89f7",
@@ -4033,8 +4033,8 @@
    "vermerk": ""
   },
   "LB3-BEFUNDE-BELEGT-8": {
-   "fp": "7e86be58d928f526",
-   "vermerk": ""
+   "fp": "6fda31b80fe38223",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB3-BEFUNDE-BELEGT-GEGEN-1": {
    "fp": "e65f8f385bff8ec4",
@@ -4057,8 +4057,8 @@
    "vermerk": ""
   },
   "LB3-KNIE-SEITLICH-3": {
-   "fp": "a3ede0305f14b57f",
-   "vermerk": ""
+   "fp": "acfffffeb57ce0a8",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB3-KNIE-SEITLICH-GEGEN-1": {
    "fp": "f03011fde3238867",
@@ -4073,12 +4073,12 @@
    "vermerk": ""
   },
   "WL-RG-DD8A298284": {
-   "fp": "f3c90ecf1394c851",
-   "vermerk": ""
+   "fp": "07feda80b034a144",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "WL-RG-39F77DFA56": {
-   "fp": "e416009a208b50b4",
-   "vermerk": ""
+   "fp": "f396839958b7ed54",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "WL-RG-07E986D308": {
    "fp": "a79a3d14a36e4bb3",
@@ -5009,12 +5009,12 @@
    "vermerk": ""
   },
   "SR3-HWS-FF-GLEITEN": {
-   "fp": "fe9458a8914da781",
-   "vermerk": "Georg 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Gleiten bei Anteflexion diktiert → auch „Physiologisches Treppenphänomen …“ fällt weg"
+   "fp": "15570c57984eeb78",
+   "vermerk": "Georg 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Gleiten bei Anteflexion diktiert → auch „Physiologisches Treppenphänomen …“ fällt weg; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "SR3-HWS-FF-OSTEOCHONDROSE": {
-   "fp": "99d71675095f0b3e",
-   "vermerk": ""
+   "fp": "b78917b80739a27d",
+   "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "SR3-HWS-FF-FORAMENSTENOSE": {
    "fp": "c9e2cbed008149dd",
