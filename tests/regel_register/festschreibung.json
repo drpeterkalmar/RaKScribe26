@@ -58,6 +58,7 @@
   "faehigkeiten-paritaet",
   "fraktur-normalsatz-bleibt",
   "freigabe-erst-nach-soll",
+  "fuss-gelenkwinkel-material",
   "fuss-stellung-kopplung",
   "ganzes-diktat-struktur",
   "georg-abstufung-etage",
@@ -906,8 +907,8 @@
    "vermerk": ""
   },
   "RH59-FUSS-ARTHRODESE-KOPPLUNG": {
-   "fp": "cea062828b48c95c",
-   "vermerk": ""
+   "fp": "631f04a864b4b384",
+   "vermerk": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1"
   },
   "RH59-FUSS-OHNE-ARTHRODESE": {
    "fp": "97fcefbac0653a7e",
@@ -1970,8 +1971,8 @@
    "vermerk": ""
   },
   "RFS-FUSS-FERSENSPORN-PRUEFZEILE": {
-   "fp": "0fbe432585183f05",
-   "vermerk": ""
+   "fp": "d0f662f49cc688d3",
+   "vermerk": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1"
   },
   "RFS-DEXA-BEURTEILUNG-KP": {
    "fp": "8a481aff70a0fec6",
@@ -5035,6 +5036,70 @@
   },
   "SR3-GANZ-HWS-FF-GLEITEN": {
    "fp": "367150239ea31c88",
+   "vermerk": ""
+  },
+  "FGW-FUSS-ARTHRODESE": {
+   "fp": "e32f070d05c5adc1",
+   "vermerk": ""
+  },
+  "FGW-FUSS-SCHRAUBE": {
+   "fp": "a6061fcc21955711",
+   "vermerk": ""
+  },
+  "FGW-FUSS-HALLUX": {
+   "fp": "f6c93b13393af16f",
+   "vermerk": ""
+  },
+  "FGW-FUSS-HALLUX-ARTHRODESE": {
+   "fp": "ddc528e4646fe3cc",
+   "vermerk": ""
+  },
+  "FGW-FUSS-LUXATION": {
+   "fp": "4de1fc81bf1261f7",
+   "vermerk": ""
+  },
+  "FGW-FUSS-PLANUS": {
+   "fp": "a8775749191d6ca4",
+   "vermerk": ""
+  },
+  "FGW-FUSS-KEINE-FEHLSTELLUNG": {
+   "fp": "0a7f386e1f348aeb",
+   "vermerk": ""
+  },
+  "FGW-FUSS-ARTHRODESE-KP": {
+   "fp": "a042651b7b8950aa",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-ARTHRODESE": {
+   "fp": "7f60469023b0445d",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-SCHRAUBE": {
+   "fp": "4f4f9126891c69c3",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-HALLUX": {
+   "fp": "6a8a7471a9530003",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-HALLUX-ARTHRODESE": {
+   "fp": "e74beda9e9dbd677",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-LUXATION": {
+   "fp": "a7d3ecd0bd1b8c11",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-PLANUS": {
+   "fp": "03d271981543a5fa",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-KEINE-FEHLSTELLUNG": {
+   "fp": "cf08b1a7c83f5780",
+   "vermerk": ""
+  },
+  "FGW-SPRUNGFUSS-ARTHRODESE-KP": {
+   "fp": "57dfadaa41b3854e",
    "vermerk": ""
   }
  },
