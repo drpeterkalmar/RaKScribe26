@@ -6957,8 +6957,8 @@
   },
   {
    "id": "zs-fersensporn-dorsal",
-   "titel": "Dorsaler Fersensporn: „Das Fußskelett … normal, abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus.“, Kortikalis-Normalsatz entfällt, Gelenkwinkel bleiben; mit weiterem Calcaneus-Befund kein „abgesehen vom“.",
-   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "titel": "Dorsaler Fersensporn: „Das Fußskelett … normal, abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus.“, Kortikalis-Normalsatz entfällt, Gelenkwinkel bleiben; mit weiterem Calcaneus-Befund kein „abgesehen vom“. Gilt ebenso für „Sprunggelenk in 2 Ebenen mit Fuß“; der Satz zur Malleolengabel bleibt dort der Normalsatz.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1 · Kombination: kaiscribe-hallux-sprunggelenk-fuss-n1",
    "datum": "2026-12-27",
    "status": "ergänzt",
    "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
@@ -6970,7 +6970,8 @@
      "fersensporn_dorsal"
     ],
     "source_code/wortlaut_regeln.py": [
-     "abgesehen vom"
+     "abgesehen vom",
+     "def _ki_fassung_zurueck("
     ]
    }
   },
@@ -6994,8 +6995,8 @@
   },
   {
    "id": "zs-hallux-valgus",
-   "titel": "Nur bei Hallux valgus: „Ansonst das Fußskelett … normal. Das Fußgewölbe ist regulär ausgebildet.“ ohne „bei ordnungsgemäßen Gelenkwinkeln“, Beschreibung „Valgusstellung der Großzehe im Grundgelenk.“; bei anderen Fußbefunden bleibt der Gelenkwinkel-Satz.",
-   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "titel": "Nur bei Hallux valgus: „Ansonst das Fußskelett … normal. Das Fußgewölbe ist regulär ausgebildet.“ ohne „bei ordnungsgemäßen Gelenkwinkeln“, Beschreibung „Valgusstellung der Großzehe im Grundgelenk.“; bei anderen Fußbefunden bleibt der Gelenkwinkel-Satz. Gilt ebenso für „Sprunggelenk in 2 Ebenen mit Fuß“.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1 · Kombination: kaiscribe-hallux-sprunggelenk-fuss-n1",
    "datum": "2026-12-27",
    "status": "ergänzt",
    "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
@@ -7007,7 +7008,9 @@
      "hallux_valgus"
     ],
     "source_code/wortlaut_regeln.py": [
-     "br.fuss_winkel_befund(b)"
+     "br.fuss_winkel_befund(b)",
+     "KOMBI = {",
+     "def _reihenfolge("
     ]
    }
   },

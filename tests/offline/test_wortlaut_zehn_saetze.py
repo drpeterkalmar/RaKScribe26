@@ -86,6 +86,34 @@ for d, b, x in (
     ok(ant and len(re.findall(r"Fußskelett[^.]*normal", bf)) == 1 and bf.count("Fußgewölbe") == 1 and ("ordnungsgemäßen Gelenkwinkeln" in bf) == ("Hallux" not in d)
        and ("abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus." in bf and "Kortikalis" not in bf) == ("Fersensporn" in d), f"echte KI-Antwort „{d}“", bf)
 
+# kaiscribe-hallux-sprunggelenk-fuss-n1: dieselben Sätze bei „Sprunggelenk mit ganzem Fuß“ (aufgezeichnete ECHTE Antworten)
+SPF = {"kurz": "sprufur", "text": "Sprunggelenk re.u.ganzer Fuß", "appc": "", "modalitaet": "Röntgen", "seite": "rechts",
+       "vorlage": "sprunggelenk_mit_fuss", "ohne_vorlage": False, "bekannt": True}
+SK = "nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal"
+MALL = "Normale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel."
+for d, b, x in (
+        ('mäßiggradiger Hallux valgus rechts', ['Mäßiggradige Valgusstellung der Großzehe im Grundgelenk.', 'Ansonsten normale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel.', 2, 3, 'Das übrige Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.', 'Das Fußgewölbe ist regulär ausgebildet bei ansonsten ordnungsgemäßen Gelenkwinkeln.', 6, 7, 8, 9, 10, 11], ['Mäßiggradiger Hallux valgus rechts.']),
+        ('dorsaler Fersensporn rechts', ['Normale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel, abgesehen vom dorsalen Calcaneus.', 2, 3, 'Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus.', 'Knöcherne Ausziehung dorsal am Calcaneus.', 5, 6, 7, 8, 9, 10, 11], ['Dorsaler Fersensporn rechts.']),
+        ('Hallux valgus.', ['Normale Form und Stellung im oberen Sprunggelenk bei ordnungsgemäßer Konfiguration der Malleolengabel.', 2, 3, 'Das Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.', 'Valgusstellung der Großzehe im Grundgelenk.', 5, 6, 7, 8, 9, 10, 11], ['Hallux valgus rechts.']),
+        ('Fraktur Metatarsale 5 rechts', ['Fraktur des Os metatarsale V.', 'Ansonsten normale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel.', 2, 3, 'Das übrige Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.', 5, 6, 'Im Übrigen weisen sie eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf.', 8, 9, 10, 11], ['Fraktur Metatarsale V rechts.'])):
+    ant, ev = {}, [{"art": "diktat", "text": d}]
+    for _ in range(4):
+        t = f.nur_befund(ev, [SPF], None, kuerzel="rg", uebung="rg", antworten=ant)
+        neu = [p for p in (t.get("prompts") or t.get("offen") or []) if p.get("id") not in ant]
+        if not neu:
+            break
+        for p in neu:
+            ganz = p["prompt"].lstrip().startswith("Du schreibst aus dem ganzen")
+            ant[p["id"]] = json.dumps({"abschnitte": {"A": {"befund": b, "ergebnis": x}}, "gehoert": [], "pruefen": []} if ganz else {"ersetzen": [], "ergaenzen": []})
+    bf = t["text"].partition("## Ergebnis")[0]
+    if "Hallux" in d:
+        gut = f"Ansonst das Fußskelett {SK}. Das Fußgewölbe ist regulär ausgebildet. Die mit" in bf and "Gelenkwinkel" not in bf and bf.index("Valgusstellung") < bf.index("Ansonst das")
+    else:
+        gut = "Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln." in bf
+    if "Fersensporn" in d:
+        gut = gut and MALL in bf and bf.count("abgesehen vom") == 1 and f"Das Fußskelett ist {SK}, abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus." in bf
+    ok(ant and gut and len(re.findall(r"Fußskelett[^.]*normal", bf)) == 1 and bf.count("Fußgewölbe") == 1, f"Sprunggelenk mit Fuß, echte KI-Antwort „{d}“", bf)
+
 sys.path.insert(0, os.path.join(REPO, "tools", "wortlaut"))
 import training_regeln as TR  # noqa: E402
 bv = {"berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (x)"}

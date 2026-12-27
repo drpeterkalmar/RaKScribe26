@@ -41557,6 +41557,186 @@
    "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nFacettengelenksarthrosen L4/L5.",
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-SPRUNGFUSS-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-hallux-sprunggelenk-fuss-n1 (Sprunggelenk mit ganzem Fuß)",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradiger Hallux valgus rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Mäßiggradige Valgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nMäßiggradiger Hallux valgus rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-SPRUNGFUSS-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-hallux-sprunggelenk-fuss-n1 (Sprunggelenk mit ganzem Fuß)",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fraktur Metatarsale 5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Fraktur Metatarsale 5. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nFraktur Metatarsale 5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-SPRUNGFUSS-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-hallux-sprunggelenk-fuss-n1 (Sprunggelenk mit ganzem Fuß)",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux valgus. Pes planus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Valgusstellung der Großzehe im Grundgelenk. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Pes planus. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Hallux valgus.\n2. Pes planus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-SPRUNGFUSS-KP",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-hallux-sprunggelenk-fuss-n1 (Sprunggelenk mit ganzem Fuß) (kp unverändert)",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradiger Hallux valgus rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Mäßiggradiger Hallux valgus rechts. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nMäßiggradiger Hallux valgus rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FERSENSPORN-SPRUNGFUSS-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-hallux-sprunggelenk-fuss-n1 (Sprunggelenk mit ganzem Fuß)",
+   "regeln": [
+    "zs-fersensporn-dorsal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Dorsaler Fersensporn rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Knöcherne Ausziehung dorsal am Calcaneus. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nDorsaler Fersensporn rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FERSENSPORN-SPRUNGFUSS-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-hallux-sprunggelenk-fuss-n1 (Sprunggelenk mit ganzem Fuß)",
+   "regeln": [
+    "zs-fersensporn-dorsal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Plantarer Fersensporn rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Plantarer Fersensporn rechts. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPlantarer Fersensporn rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

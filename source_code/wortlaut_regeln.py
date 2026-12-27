@@ -355,6 +355,67 @@ def _worte(x):
     return set(re.findall(r"\w+", norm(x))) - _FUELL
 
 
+# kaiscribe-hallux-sprunggelenk-fuss-n1 (Georg 27.12.2026 08:02): die Kombination enthält die Fußsätze wörtlich → gleiche Regeln
+_SEITEN = {"rechts", "links", "beidseits"}
+KOMBI = {"sprunggelenk in 2 ebenen mit fuss": "fuss in 2 ebenen"}
+
+
+def _gilt_fuer(titel, r, regeln):
+    """Regel gilt für diese Untersuchung – auch in der Kombination, außer der Arzt hat dort dieselbe Diagnose eigens bestätigt."""
+    t, u = titel_schluessel(titel), titel_schluessel(r.get("untersuchung"))
+    return t == u or (KOMBI.get(t) == u and not any(titel_schluessel(e["regel"].get("untersuchung")) == t
+                                                    and set(e["regel"]["kern"]) == set(r["kern"]) for e in regeln))
+
+
+def _ki_fassung_zurueck(t, g, s_alt, n, d_n):
+    """Umformulierungen der KI rund um den Normalsatz s_alt (Arztsatz: n) zurück auf die Vorlage: „Das übrige Fußskelett ist …“,
+    „… bei ansonsten ordnungsgemäßen Gelenkwinkeln“; und der Zusatz „abgesehen vom …“ steht nur in n, nicht auch in anderen Sätzen."""
+    zusatz = _worte(n) - _worte(s_alt) - _SEITEN if "abgesehen" in _worte(n) else set()
+    normal = [x[3] for x in _saetze(g, ng._rest_abschnitt(g)[0])]
+    for zi, a, e, y in reversed(_saetze(t, ng._rest_abschnitt(t)[0])):
+        if norm(y) in d_n or norm(y) in {norm(x) for x in normal} or norm(y) == norm(n):
+            continue
+        w = _worte(y) - {"übrige"}
+        x = s_alt if w == _worte(s_alt) else None
+        if x is None and zusatz and zusatz <= w:
+            x = next((x for x in normal if norm(x) != norm(s_alt) and w - zusatz - _SEITEN == _worte(x) - _SEITEN), None)
+        if x is None:
+            continue
+        if norm(x) in {norm(v[3]) for v in _saetze(t, ng._rest_abschnitt(t)[0])}:
+            _heraus(t, zi, a, e)
+        else:
+            z = t["zeilen"][zi]
+            t["zeilen"][zi] = z[:a] + x + z[e:]
+
+
+def _dahinter(t, x, y):
+    """Satz x gehört hinter Satz y: steht er davor, wandert er direkt dahinter."""
+    def lage(z):
+        return next((s for s in _saetze(t, ng._rest_abschnitt(t)[0]) if norm(s[3]) == norm(z)), None)
+    sx, sy = lage(x), lage(y)
+    if not sx or not sy or sx[:2] > sy[:2]:
+        return
+    _heraus(t, *sx[:3])
+    zi, _a, e, _y = lage(y)
+    z = t["zeilen"][zi]
+    t["zeilen"][zi] = (z[:e].rstrip() + " " + sx[3] + " " + z[e:].lstrip()).strip()
+
+
+def _reihenfolge(t, g, saetze, neue, beschreibung):
+    """„Ansonst …“ steht hinter der Beschreibung der Diagnose, eigene Sätze untereinander in der Folge der Vorlage."""
+    lage = [norm(x[3]) for x in _saetze(g, ng._rest_abschnitt(g)[0])]
+    eigene = [(lage.index(norm(s["alt"])), s["neu"]) for s in saetze
+              if s.get("teil") == "N" and s.get("neu") and norm(s.get("alt")) in lage and norm(s["neu"]) in {norm(x) for x in neue}]
+    for _i, x in eigene:
+        if re.match(r"ansonst", x, re.I):
+            for y in beschreibung:
+                _dahinter(t, x, y)
+    eigene.sort()
+    for (i, x), (j, y) in zip(eigene, eigene[1:]):
+        if j == i + 1:
+            _dahinter(t, y, x)
+
+
 def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=""):
     """Eine Regel auf einen Abschnitt → ([behaltene Normalsätze], [neue Sätze]). trotzdem: Wahl gegen den Vorschlag; Sätze, die der
     Schlussschritt deshalb stehen lassen muss, kommen nach trotz. satz: Diagnosesatz der Zeile (für „+ Satz“/„fällt weg“)."""
@@ -393,6 +454,7 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=
             if n is None or not (_frei(n, andere, t["titel"]) and _frei(s_alt, andere, t["titel"])):
                 continue
             # kaiscribe-wortlaut-zehn-saetze-n1: hat die KI denselben Satz schon (gekürzt oder fertig umgestellt), steht er nur einmal da
+            _ki_fassung_zurueck(t, g, s_alt, n, d_n)
             for zi, a, e, y in reversed(_saetze(t, ng._rest_abschnitt(t)[0])):
                 if _verkuerzt(s_alt, y) and norm(y) != norm(n) and norm(y) not in d_n:
                     _heraus(t, zi, a, e)
@@ -474,7 +536,7 @@ def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None, ur
         stand, mit = {}, []
         for e in regeln:
             r = e["regel"]
-            if titel_schluessel(t["titel"]) != titel_schluessel(r.get("untersuchung")) or not any(passt(r["kern"], d) for d in hier):
+            if not _gilt_fuer(t["titel"], r, regeln) or not any(passt(r["kern"], d) for d in hier):
                 continue
             for x in r.get("weg") or []:
                 stand[norm(x)] = (x, "weg", r)
@@ -490,6 +552,7 @@ def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None, ur
             if r.get("saetze"):
                 _f, n = _anwenden(t, g, hier, r["kern"], [], [], r["saetze"], (), trotz, r.get("satz") or "")
                 neue += n
+                _reihenfolge(t, g, r["saetze"], n, [x for x, d in urs.items() if passt(r["kern"], d)])
         getan = getan or t["zeilen"] != vorher
     aus = _text(teile) if getan else intern
     aus, f, _n = _nur_fuellung(aus, geruest, dikt, trotz)
