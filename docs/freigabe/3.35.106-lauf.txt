@@ -1,0 +1,5 @@
+Freigabe-Lauf 3.35.106 rc=0
+[2026-12-27 16:21:56] START pid 1479 Stand 1e9dc02 VERSION 3.35.106 Python 3.14.10
+[2026-12-27 16:22:12] Browser frei - freigabe.py pruefen startet (Stand 1e9dc02)
+FREIGABE 3.35.106 FREIGEGEBEN
+[2026-12-27 17:53:09] ENDE pruefen rc=0
