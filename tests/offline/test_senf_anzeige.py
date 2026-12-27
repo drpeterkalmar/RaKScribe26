@@ -411,6 +411,7 @@ an = antwort("s1")
 check("EOL: Antwort/Nachvollzug an die Brücke ohne Senf", an.get("status") == "fertig"
       and "RH 12" not in json.dumps(an, ensure_ascii=False), str(an)[:300])
 laeufe = mod.CFG.lauf_ordner
+S.pump(app, lambda: not any(n.endswith(".tmp") for _w, _d, ns in os.walk(laeufe) for n in ns), 5)     # Lauf-Datei fertig geschrieben
 lauf_text = "".join(open(os.path.join(w, n), encoding="utf-8").read() for w, _, ns in os.walk(laeufe) for n in ns) \
     if os.path.isdir(laeufe) else ""
 check("Lauf-Datei ohne Senf", lauf_text and "RH 12" not in lauf_text, lauf_text[:100])

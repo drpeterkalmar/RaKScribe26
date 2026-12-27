@@ -22,6 +22,8 @@ sys.path.insert(0, str(HIER))
 import exe_stubs as S  # noqa: E402
 
 mod = S.lade_rakscribe()
+# Der Erkenner-Ersatz liefert hier nichts: sein „Knie rechts unauffällig“ kam sonst manchmal in den Live-Stand (rund 3 % rot)
+mod.speech_client = S.FakeSpeechClient(S.streaming_stub(antworten=()))
 mod.keys_ready = lambda: True
 mod._get_stt_access_token = lambda: "token"
 mod._fokus_ist_eigenes_fenster = lambda: False
