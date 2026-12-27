@@ -440,6 +440,7 @@
   "wid-erguss",
   "wid-ki-pathologie",
   "widerspruch-andere-seite",
+  "widerspruchssperre",
   "wortlaut-bleibt-faellt-weg",
   "wortlaut-eine-zeile-je-diagnose",
   "wortlaut-jeder-satz-aenderbar",
@@ -3585,8 +3586,8 @@
    "vermerk": ""
   },
   "TX-HOERFEHLER-NICHT-GELERNT": {
-   "fp": "7286204601531c12",
-   "vermerk": ""
+   "fp": "5515c4b617d58e9a",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB3-DIAGNOSE-BLEIBT-1": {
    "fp": "a56940384228f74c",
@@ -5125,8 +5126,8 @@
    "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-RH11-FREIE-KI": {
-   "fp": "b7b7592279656add",
-   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
+   "fp": "286296da853d402e",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "TZ-RH1-GANZ": {
    "fp": "904aaae0ffd79364",
@@ -5201,8 +5202,8 @@
    "vermerk": ""
   },
   "TZ-GRAD-BWS-GANZ": {
-   "fp": "7bbcd7a79308dc33",
-   "vermerk": ""
+   "fp": "f673c3cc0ab16121",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "TZ-SPINA-OHNE-HOEHE": {
    "fp": "90603ffe3f0c9bd8",
@@ -5213,16 +5214,16 @@
    "vermerk": ""
   },
   "TZ-SPINA-RUECK": {
-   "fp": "f44a626a8d88d5ca",
-   "vermerk": ""
+   "fp": "135cfa39831905ce",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "TZ-SPINA-PARAMEDIAN": {
    "fp": "59b26b5399df0180",
    "vermerk": ""
   },
   "TZ-SPINA-SPONDYLOLYSE": {
-   "fp": "837f5e6ee532bbac",
-   "vermerk": ""
+   "fp": "565abd1bcdc28c3f",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "TZ-RH8-GANZ": {
    "fp": "58e15f4a9ae01c0e",
@@ -5418,6 +5419,30 @@
   },
   "TZ-PLATTEN-KI-REST": {
    "fp": "b34a16311efba88a",
+   "vermerk": ""
+  },
+  "WS-RH31-HWS": {
+   "fp": "a812eb7043c1639d",
+   "vermerk": ""
+  },
+  "WS-DENS-EROSION": {
+   "fp": "06797a7968ca0d75",
+   "vermerk": ""
+  },
+  "WS-SINTERUNG": {
+   "fp": "52f26ec3a9e6df27",
+   "vermerk": ""
+  },
+  "WS-UNBEKANNT": {
+   "fp": "c4297a9762a08fa2",
+   "vermerk": ""
+  },
+  "WS-THORAX": {
+   "fp": "ec99256a78034756",
+   "vermerk": ""
+  },
+  "WS-VERNEINT": {
+   "fp": "3ad0e91c7c0b7a48",
    "vermerk": ""
   }
  },
