@@ -395,7 +395,8 @@ with tempfile.TemporaryDirectory() as td:
           and json.loads(zj[0].read_text(encoding="utf-8")) == {"ziel": "schreibraum", "notizen": ["Bitte anrufen"]}, zj)
     j3 = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rh, "basis": j["text"].replace("medial", "lateral").replace("Medial", "Lateral"),
                                  "ereignisse": [{"art": "diktat", "text": "Kleiner Gelenkerguss."}]}, tok)
-    check("H6 nach Änderung von Hand: geänderter Stand ist die Basis", "Lateral" in j3["text"] and "Kleiner Gelenkerguss." in j3["text"], j3["text"])
+    check("H6 nach Änderung von Hand: geänderter Stand ist die Basis", "Lateral" in j3["text"] and "Recessus suprapatellaris mit Verlagerung" in j3["text"]
+          and "Kleiner Gelenkerguss im Kniegelenk rechts." in j3["text"], j3["text"])
     # ── Teil B über den Dienst: Senf aus roh.json, Vorbefund aus haus.json, Sammeln je Tag ──
     rb = ids["NB-TB"]
     jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": []}, tok)

@@ -451,7 +451,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
       bk_imp <= {"__future__", "hashlib", "json", "os", "sys", "threading", "befund_regeln", "cas_vorlagen", "gemini",
                  "llm_anbieter", "pipeline", "ibl_bausteine", "misheard",
                  "befundfeld", "normalgeruest", "nur_befund",
-                 "schreibplatz",
+                 "schreibplatz", "re", "satz_bibliothek", "befund_texte",   # wortlaut-zusammenfassen-n1: reine Textregeln (Sperre unten)
                  "voruntersuchung",   # §14 besprochenes-bauen-n2: Mammo-Gerüst-Prüfzeile erkennen (ohne Netz)
                  "wortlaut_regeln",   # kaiscribe-wortlaut-antippen-n1: reine Textregeln
                  "befund_texte",   # kaiscribe-wortlaut-alle-befunde-n1: reine Textregeln (Stdlib, siehe unten)
@@ -502,7 +502,11 @@ bs_imp = {a.name.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.Impor
     {n.module.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: beschreibung ohne Netz (Stdlib + Befund-Regeln)",
       bs_imp <= {"__future__", "hashlib", "json", "os", "re", "sys", "befund_regeln", "normalgeruest", "satz_bibliothek",
-                 "nur_befund"}, bs_imp)
+                 "nur_befund", "befund_texte"}, bs_imp)
+_bt_m = ast.parse((ROOT / "source_code" / "befund_texte.py").read_text(encoding="utf-8"))
+_bt_imp = {a.name.split(".")[0] for n in ast.walk(_bt_m) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_bt_m) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: befund_texte nur Stdlib ohne Netz/Dateien", _bt_imp <= {"__future__", "contextvars", "difflib", "re"}, _bt_imp)
 sbm = ast.parse((ROOT / "source_code" / "satz_bibliothek.py").read_text(encoding="utf-8"))
 sb_imp = {a.name.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(sbm) if isinstance(n, ast.ImportFrom) and n.module}

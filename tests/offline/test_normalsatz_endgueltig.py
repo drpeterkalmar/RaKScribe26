@@ -59,6 +59,7 @@ OHNE = {
     ("nb_sitzung", "spickzettel"): "Hilfe", ("nb_sitzung", "status_text"): "Statuszeile",
     ("nb_sitzung", "titel_am_cursor"): "Titel lesen", ("nb_sitzung", "tooltip"): "Hilfe",
     ("nb_sitzung", "vorschau_an"): "Schalter", ("nb_sitzung", "vorschau_heraus"): "Vorschau-Ansicht",
+    ("normalgeruest", "emphysem_wortlaut"): "nur Erkennung: ist der Satz ein Emphysem? (auflisten, Text bleibt)",
     ("normalgeruest", "aktiv"): "Schalter", ("normalgeruest", "graue_stellen"): "Markierung",
     ("normalgeruest", "mammo_an"): "Schalter", ("normalgeruest", "mammo_auftrag"): "Schalter",
     ("normalgeruest", "mammo_maske_aus"): "Mammo-Maske (eigene Regeln §14)", ("normalgeruest", "normal_saetze"): "Menge",
