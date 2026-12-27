@@ -4038,10 +4038,11 @@
   },
   {
    "id": "RH59-FUSS-ARTHRODESE-KOPPLUNG",
-   "herkunft": "Georg 16.12.2026 RH59 rg Fuß rechts, Nur-Befund-Weg (Transcribe 1: „Gelenkspaltpunkt“, Arthrodese hinten angehängt, Stellung/Gelenkwinkel blieben), maskiert, „Sto sehr“ schon als „Knöchern“",
+   "herkunft": "Georg 16.12.2026 RH59 rg Fuß rechts, Nur-Befund-Weg (Transcribe 1: „Gelenkspaltpunkt“, Arthrodese hinten angehängt, Stellung/Gelenkwinkel blieben), maskiert, „Sto sehr“ schon als „Knöchern“ · Gewölbesatz wieder vollständig: Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
    "regeln": [
     "fuss-stellung-kopplung",
-    "punkt-satzende"
+    "punkt-satzende",
+    "fuss-gelenkwinkel-material"
    ],
    "georg_fall": false,
    "leistungen": [
@@ -4057,7 +4058,7 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube. Kein Nachweis von Lockerungszeichen oder eines Materialbruchs. Knöchern durchbauter Gelenkspalt. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspalt. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspalt.\n2. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube. Kein Nachweis von Lockerungszeichen oder eines Materialbruchs. Knöchern durchbauter Gelenkspalt. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspalt. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Osteophyten-Randsaumbildungen am ehemaligen Gelenkspalt.\n2. Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube.",
    "art": "nurbefund",
    "ereignisse": [
     {
@@ -4068,7 +4069,8 @@
      "art": "diktat",
      "text": "Zustand nach Arthrodese des Großzehengrundgelenks rechts mit Platte und Zugschraube Punkt Kein Nachweis von Lockerungszeichen oder eines Materialbruchs Punkt"
     }
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1"
   },
   {
    "id": "RH59-FUSS-OHNE-ARTHRODESE",
@@ -14796,7 +14798,8 @@
     "normalsatz-endgueltig"
    ],
    "herkunft": "kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln“): Übungs-Neurechnung seit 03.12., Übung kp RH59 16.12. – Gate meldet „Fußskelett … normal“ neben Fersensporn, der Abgleich (Wortlaut-Tabelle) lässt den Satz: Rest-Widerspruch → Prüfzeile (Georg entscheidet das Paar); Soll von Hand geprüft",
-   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn von 5 mm. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen.\n2. Plantarer Fersensporn von 5 mm.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn von 5 mm. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Zustand nach Arthrodese des Großzehengrundgelenks (MTP I) rechts mit Platte und Zugschraube, Material ohne erkennbare Lockerungszeichen.\n2. Plantarer Fersensporn von 5 mm.",
    "soll_hinweise": [
     "Plantarer Fersensporn von 5 mm"
    ]
@@ -43049,6 +43052,486 @@
      }
     }
    ]
+  },
+  {
+   "id": "FGW-FUSS-ARTHRODESE",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Arthrodese im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Zustand nach Arthrodese im Großzehengrundgelenk. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nZustand nach Arthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-FUSS-SCHRAUBE",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Eine Schraube im Os metatarsale I."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Eine Schraube im Os metatarsale I. Die Weichteile sind unauffällig. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen.\n\n## Ergebnis\nEine Schraube im Os metatarsale I.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-FUSS-HALLUX",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux valgus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nValgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-FUSS-HALLUX-ARTHRODESE",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux valgus. Zustand nach Arthrodese im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nValgusstellung der Großzehe im Grundgelenk. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Zustand nach Arthrodese im Großzehengrundgelenk. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Hallux valgus.\n2. Zustand nach Arthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-FUSS-LUXATION",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Luxation im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nLuxation im Großzehengrundgelenk. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nLuxation im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-FUSS-PLANUS",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pes planus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Pes planus. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPes planus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-FUSS-KEINE-FEHLSTELLUNG",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Arthrodese im Großzehengrundgelenk. Keine Fehlstellung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Arthrodese im Großzehengrundgelenk. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Keine Fehlstellung. Die Weichteile sind unauffällig.\n\n## Ergebnis\nArthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-FUSS-ARTHRODESE-KP",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1 (kp unverändert)",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fussr",
+     "text": "Fuß re.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Arthrodese im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese im Großzehengrundgelenk. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nZustand nach Arthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-ARTHRODESE",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Arthrodese im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Zustand nach Arthrodese im Großzehengrundgelenk. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nZustand nach Arthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-SCHRAUBE",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Eine Schraube im Os metatarsale I."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Eine Schraube im Os metatarsale I. Die Weichteile sind unauffällig. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen.\n\n## Ergebnis\nEine Schraube im Os metatarsale I.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-HALLUX",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux valgus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Valgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-HALLUX-ARTHRODESE",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux valgus. Zustand nach Arthrodese im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Valgusstellung der Großzehe im Grundgelenk. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Zustand nach Arthrodese im Großzehengrundgelenk. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Hallux valgus.\n2. Zustand nach Arthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-LUXATION",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Luxation im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nGlatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Luxation im Großzehengrundgelenk. Das Fußgewölbe ist regulär ausgebildet. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nLuxation im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-PLANUS",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pes planus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Pes planus. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPes planus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-KEINE-FEHLSTELLUNG",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Arthrodese im Großzehengrundgelenk. Keine Fehlstellung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Arthrodese im Großzehengrundgelenk. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Keine Fehlstellung. Die Weichteile sind unauffällig.\n\n## Ergebnis\nArthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "FGW-SPRUNGFUSS-ARTHRODESE-KP",
+   "herkunft": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1 (kp unverändert)",
+   "regeln": [
+    "fuss-gelenkwinkel-material"
+   ],
+   "leistungen": [
+    {
+     "kurz": "sprufur",
+     "text": "Sprunggelenk re.u.ganzer Fuß",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_mit_fuss",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Arthrodese im Großzehengrundgelenk."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Zustand nach Arthrodese im Großzehengrundgelenk. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nZustand nach Arthrodese im Großzehengrundgelenk.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

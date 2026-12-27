@@ -181,9 +181,27 @@ for c in F["stt_woerter_anschluss"]["faelle"]:
 
 print("── PY: Fuß-Winkel – Stellungs-/Gewölbesatz weg (standardbefunde-ruecklauf-n2, Georg 15.12.2026)")
 for c in F["fuss_winkel"]["faelle"]:
-    g = br.fuss_winkel_streichen(c["in"], c["diktat"])[0]
+    g = br.fuss_winkel_streichen(c["in"], c["diktat"], c.get("winkel_bleibt", False))[0]
     check(g == c["out"], f"fuß-winkel: {c['name']}", g)
-    check(br.fuss_winkel_streichen(g, c["diktat"])[0] == g, f"fuß-winkel zweimal gleich: {c['name'][:40]}", "nicht idempotent")
+    check(br.fuss_winkel_streichen(g, c["diktat"], c.get("winkel_bleibt", False))[0] == g, f"fuß-winkel zweimal gleich: {c['name'][:40]}", "nicht idempotent")
+
+# kaiscribe-fuss-gelenkwinkel-n1: auch nach dem Modell steht der Satzteil wieder da – nie bei Hallux valgus/Fehlstellung
+_VOR = "## Fuß\n\n## Befund\nDas Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. {0}\n\n## Ergebnis\n{0}"
+_KI = _VOR.replace(" bei ordnungsgemäßen Gelenkwinkeln", "")
+for _d, _zurueck in (("Arthrodese im Großzehengrundgelenk.", True), ("Eine Schraube im Os metatarsale I.", True), ("Hallux valgus. Arthrodese.", False),
+                     ("Arthrodese. Luxation der Kleinzehe.", False), ("Arthrodese. Keine Luxation.", True), ("Plantarer Fersensporn.", False)):
+    g = br.fuss_winkel_zurueck(_KI.format(_d), _VOR.format(_d), _d)
+    check(g == (_VOR if _zurueck else _KI).format(_d), f"gelenkwinkel nach dem Modell: {_d}", g)
+
+_F = "Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen normal."
+_L = "## Fuß\n\n## Befund\nAufgehobene Artikulation. Das Fußgewölbe ist regulär ausgebildet{}.\n\n## Ergebnis\nLuxation im Großzehengrundgelenk."
+check(br.fuss_winkel_zurueck(_VOR.format("Arthrodese.") + "\n\n" , _VOR.format("Arthrodese."), "Arthrodese.").count("Gelenkwinkeln") == 1, "gelenkwinkel nicht doppelt")
+g = br.fuss_winkel_zurueck(_VOR.format("Arthrodese. " + _F), _VOR.format("Arthrodese."), "Arthrodese.")
+check("Ansonsten ist das Fußskelett nach Form, Größe und Anzahl der Phalangen normal." in g, "Stellung fällt aus dem umgestellten Form-Satz", g)
+g = br.fuss_winkel_zurueck(_VOR.format("Hallux valgus. " + _F), _VOR.format("Hallux valgus."), "Hallux valgus.")
+check(_F in g, "Hallux valgus: Form-Satz unverändert", g)
+g = br.fuss_winkel_zurueck(_L.format(" bei ordnungsgemäßen Gelenkwinkeln"), _VOR.format("Luxation."), "Luxation im Großzehengrundgelenk.")
+check(g == _L.format(""), "Luxation nur noch im Ergebnis: Gelenkwinkel fallen weg", g)
 
 print("── PY: EXE-Prompt-Auswahl (waehle_prompt)")
 NEU = "<!-- RAKSCRIBE_PROMPT_VERSION: 2026-10-05-a -->\nNEU"

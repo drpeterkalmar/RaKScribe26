@@ -1585,6 +1585,12 @@ FUSS_STELLUNG = re.compile(
     r"arthrodes|versteif|ankylos|osteosynth|(?<![a-zäöüß])(?:zug)?schrauben?(?![a-zäöüß])|(?<![a-zäöüß])platten?(?![a-zäöüß])|"
     r"kirschner|k-dr[aä]ht|fehlstellung|achs(?:en)?(?:fehlstellung|abweichung|knick)|subluxation|luxation|fehlverheil|"
     r"in\s+(?:fehl|valgus|varus|beuge|streck|krallen|hammer)[a-zäöüß]*stellung")
+# kaiscribe-fuss-gelenkwinkel-n1 (Georg Riegler 27.12.2026 15:35 „Ja“): Arthrodese und Osteosynthesematerial nehmen bei ihm nur
+# noch „Stellung“ weg – „bei ordnungsgemäßen Gelenkwinkeln“ bleibt (winkel_bleibt, Schalter nur_befund_regeln.json
+# fuss_gelenkwinkel). Weg nur noch bei diesen Wörtern: Fehlstellung/Luxation – und Hallux valgus, auch „Hallux-valgus-Operation“.
+FUSS_FEHLSTELLUNG = re.compile(
+    r"fehlstellung|achs(?:en)?(?:abweichung|knick)|luxation|fehlverheil|hallux[\s-]+valg|"
+    r"in\s+(?:valgus|varus|beuge|streck|krallen|hammer)[a-zäöüß]*stellung")
 _FS_MATERIAL = re.compile(r"arthrodes|osteosynth|implantat|material|lockerung|schraube|platte|draht|durchbau|konsolid|"
                           r"versteif|fusion", re.I)
 _FS_FORM = re.compile(r"((?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)" + _FW_BDS + r" (?:ist|sind)" + _FW_BDS
@@ -1600,10 +1606,10 @@ def _fs_form_neu(m):
     return m.group(1) + (" und Anzahl" if m.group(0)[len(m.group(1)):].startswith(", Anzahl") else "") + m.group(2)
 
 
-def fuss_stellung_befund(text):
+def fuss_stellung_befund(text, muster=None):
     """Erste nicht verneinte Arthrodese/Osteosynthese/Fehlstellung im Text (klein) oder None."""
     for satz in re.split(r"(?<=[.!?;\n])\s*", (text or "").lower()):
-        for m in FUSS_STELLUNG.finditer(satz):
+        for m in (muster or FUSS_STELLUNG).finditer(satz):
             if not _FW_VERNEINT.search(satz[:m.start()]):
                 return m.group(0)
     return None
@@ -1666,9 +1672,19 @@ def _fs_verschieben(zeilen, a, e):
     return "verschoben (Fuß-Stellung): " + " ".join(stuecke)[:60]
 
 
-def fuss_stellung_koppeln(report, diktat):
+def _fs_fehlstellung(zeilen, a, e, diktat):
+    """Diktat UND Untersuchung (Befund ab Zeile a oder ihr Ergebnis) nennen eine Fehlstellung/Luxation (FUSS_FEHLSTELLUNG)."""
+    if not fuss_stellung_befund(diktat, FUSS_FEHLSTELLUNG):
+        return False
+    ende = next((i for i in range(e, len(zeilen)) if re.match(r"##\s", zeilen[i]) and not re.match(r"##\s*Ergebnis", zeilen[i], re.I)),
+                len(zeilen))
+    return any(fuss_stellung_befund(z, FUSS_FEHLSTELLUNG) for z in zeilen[a:ende])
+
+
+def fuss_stellung_koppeln(report, diktat, winkel_bleibt=False):
     """→ (report, Änderungen): Fuß-Vorlage bei diktierter Arthrodese/Osteosynthese/Fehlstellung – „Stellung“ und „bei
-    ordnungsgemäßen Gelenkwinkeln“ weg, auslösender Satz an die passende Stelle (siehe FUSS_STELLUNG)."""
+    ordnungsgemäßen Gelenkwinkeln“ weg, auslösender Satz an die passende Stelle (siehe FUSS_STELLUNG). winkel_bleibt (Georg):
+    die Gelenkwinkel nur bei Fehlstellung/Luxation (FUSS_FEHLSTELLUNG)."""
     if not report or "## Befund" not in report or not fuss_stellung_befund(diktat):
         return report, []
     zeilen = report.split("\n")
@@ -1678,12 +1694,13 @@ def fuss_stellung_koppeln(report, diktat):
             continue                                         # Arthrodese gehört zu einem anderen Abschnitt
         if _fs_anker(zeilen, a, e) is None:
             continue                                         # keine Fuß-Vorlage (Form-/Gewölbesatz)
+        bleibt = winkel_bleibt and not _fs_fehlstellung(zeilen, a, e, diktat)
         for i in range(a, e):
             z = zeilen[i]
             for rx, neu, was in ((_FS_FORM, _fs_form_neu, "„Stellung“ weg"),
                                  (_FS_GEWOELBE, r"\1.", "„bei ordnungsgemäßen Gelenkwinkeln“ weg"),
                                  (_FS_VORFUSS, "", "Stellungssatz Vorfuß weg")):
-                if rx.search(z):
+                if rx.search(z) and not (bleibt and rx is _FS_GEWOELBE):
                     z = rx.sub(neu, z)
                     aend.append("eingeschränkt (Fuß-Stellung): " + was)
             if z != zeilen[i]:
@@ -1696,14 +1713,52 @@ def fuss_stellung_koppeln(report, diktat):
     return "\n".join(z for z in zeilen if z != _FS_LEER), aend
 
 
-def fuss_winkel_streichen(report, diktat):
+_FS_GEWOELBE_KURZ = re.compile(r"((?:Das Fu(?:ß|ss)gewölbe|Die Fu(?:ß|ss)gewölbe)" + _FW_BDS + r" (?:ist|sind)" + _FW_BDS
+                               + r" regulär ausgebildet)\.")
+
+
+# Form-Satz, wie ihn das Modell umstellt: „Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen …“
+_FS_FORM_KI = re.compile(r"((?:^|(?<=[.!?] ))[^.\n]*[Ff]u(?:ß|ss)skelett[^.\n]*? nach Form[^.\n]*?)(?:, Anzahl und Stellung| und Stellung)"
+                         r"( der[^.\n]*\.)")
+
+
+def fuss_winkel_zurueck(report, vorher, diktat):
+    """→ report nach dem Modell (nur Untersuchungen, deren Gewölbesatz in vorher, dem Stand davor, stand; nicht bei auffälliger
+    Winkelmessung): Arthrodese/Material → „bei ordnungsgemäßen Gelenkwinkeln“ steht (wieder) da, „Stellung“ im Form-Satz fällt
+    auch aus dem umgestellten Satz; Fehlstellung/Luxation → der Satzteil fällt weg, auch wenn das Modell die Diagnose im Befund
+    umschreibt („Aufgehobene Artikulation …“) und sie nur noch im Ergebnis dieser Untersuchung steht."""
+    if not report or "Gelenkwinkel" not in (vorher or "") + report or fuss_winkel_befund(diktat):
+        return report
+    zeilen = report.split("\n")
+    alt = (vorher or "").split("\n")
+    ab, ab_alt = _abschnitt(zeilen, "befund"), _abschnitt(alt, "befund")
+    if len(ab) != len(ab_alt):
+        return report
+    je_unters = sum(bool(re.match(r"##\s*Ergebnis", z, re.I)) for z in zeilen) == len(ab)   # kein gesammeltes Ergebnis
+    for (a, e), (a0, e0) in zip(ab, ab_alt):
+        if not any(re.search(r"Fu(?:ß|ss)gewölbe", z) for z in alt[a0:e0]):
+            continue
+        if _fs_fehlstellung(zeilen, a, e, diktat):
+            if je_unters or any(fuss_stellung_befund(z, FUSS_FEHLSTELLUNG) for z in zeilen[a:e]):
+                for i in range(a, e):
+                    zeilen[i] = _FS_GEWOELBE.sub(r"\1.", zeilen[i])
+            continue
+        if not any(fuss_stellung_befund(z) for z in zeilen[a:e]) or not any(_FS_GEWOELBE.search(z) for z in alt[a0:e0]):
+            continue
+        for i in range(a, e):
+            zeilen[i] = _FS_GEWOELBE_KURZ.sub(r"\1 bei ordnungsgemäßen Gelenkwinkeln.", zeilen[i])
+            zeilen[i] = _FS_FORM_KI.sub(_fs_form_neu, zeilen[i])
+    return "\n".join(zeilen)
+
+
+def fuss_winkel_streichen(report, diktat, winkel_bleibt=False):
     """→ (report, Änderungen): Stellungs- und Gewölbesatz der Fuß-Vorlagen weg, wenn das Diktat eine auffällige
     Winkelmessung nennt (nur im Befundteil; sonst unverändert). kaiscribe-rh59-punkt-senf-kopplung-n1: sonst bei
     diktierter Arthrodese/Osteosynthese/Fehlstellung fuss_stellung_koppeln (einschränken + Satz an die Stelle)."""
     if not report or "## Befund" not in report:
         return report, []
     if not fuss_winkel_befund(diktat):
-        return fuss_stellung_koppeln(report, diktat)
+        return fuss_stellung_koppeln(report, diktat, winkel_bleibt)
     zeilen = report.split("\n")
     aend = []
     for a, e in _abschnitt(zeilen, "befund"):

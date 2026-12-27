@@ -1012,6 +1012,15 @@ def kombi_zusammen(intern, templates):
     return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip(), aend
 
 
+def fuss_gelenkwinkel_an(kuerzel=None):
+    """Klassischer Weg: Schalter fuss_gelenkwinkel (nur_befund.fuss_gelenkwinkel_an)."""
+    try:
+        import nur_befund as _nb   # noqa: PLC0415 (nur_befund importiert dieses Modul)
+        return _nb.fuss_gelenkwinkel_an(kuerzel)
+    except Exception:              # noqa: BLE001 — ohne Regeldatei: wie bisher
+        return False
+
+
 def _aufnahmen_regeln(kuerzel=None, alle=False):
     """nur_befund_regeln.json → aufnahmen_vorlagen.vorlagen (nur Kürzel mit Schalter; alle=True: unabhängig davon)."""
     try:

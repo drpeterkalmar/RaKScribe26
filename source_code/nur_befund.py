@@ -373,6 +373,11 @@ def _schalter_kuerzel(eintrag, kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in (eintrag or {}).get("kuerzel") or []]
 
 
+def fuss_gelenkwinkel_an(kuerzel=None):
+    """kaiscribe-fuss-gelenkwinkel-n1 (Georg 27.12.2026): „bei ordnungsgemäßen Gelenkwinkeln“ bleibt bei Arthrodese/Material."""
+    return _schalter_kuerzel(regeln().get("fuss_gelenkwinkel"), kuerzel)
+
+
 def hoerfehler(t):
     """Sichere Hörfehler des diktierenden Arztes ersetzen (ohne Lauf-Kürzel, bei anderen Ärzten: unverändert)."""
     k = hoerfehler_kuerzel()
@@ -3030,7 +3035,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         normal_menge = ng.normal_saetze(templates, intern)
         # n3: die eingesetzte Wirbelsäulen-Beschreibung ist keine „eigene“ – sonst flog „Verdacht auf Spondylose …“ daneben raus
         normal_gr = set(normal_menge) | {bs._n(x) for z in (getattr(lv, "platziert", None) or ()) for x in bs._saetze(z)}
-        intern_neu = bs.grundregeln_nb(intern_neu, " ".join(dikt), templates, normal_gr)
+        intern_neu = bs.grundregeln_nb(intern_neu, " ".join(dikt), templates, normal_gr, fuss_gelenkwinkel_an(kuerzel))
         gek = gek + bs.neue_saetze(vor_gr, intern_neu)
     g_erg = None
     if prot is not None and intern_neu.strip():
@@ -3046,6 +3051,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         pass                                   # Live-Anzeige bleibt der regelbasierte Stand, bis das Modell geantwortet hat
     elif antworten is not None and bs is not None and intern_neu.strip():
         b = bs.schritt(intern_neu, dikt, normal_menge, antworten, kuerzel=kuerzel)
+        if fuss_gelenkwinkel_an(kuerzel) and not _LAUF_HAND.get():
+            b.intern = br.fuss_winkel_zurueck(b.intern, intern_neu, " ".join(dikt))
         intern_neu = b.intern
         gek = gek + b.neu
         st.beschrieben = list(b.neu)
@@ -3170,7 +3177,9 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         fest = [s for s in ibl_saetze or () if isinstance(s, str) and "Skoliose" in s]
         for s in fest:
             t = t.replace(s, s.replace("Skoliose", "Sko\u200bliose"))
-        t = bs.grundregeln_nb(t, " ".join(dikt), templates, normal_gr or normal_menge).replace("Sko\u200bliose", "Skoliose")
+        t = bs.grundregeln_nb(t, " ".join(dikt), templates, normal_gr or normal_menge, fuss_gelenkwinkel_an(kuerzel)).replace("Sko\u200bliose", "Skoliose")
+        if fuss_gelenkwinkel_an(kuerzel) and not _LAUF_HAND.get():      # auch die KI kürzt den Gewölbesatz nicht
+            t = br.fuss_winkel_zurueck(t, alt, " ".join(dikt))
         t = marke_rest(intern, schreibweisen_nb(t))
         t = tep_lockerung(t) if _tep_lockerung_an(kuerzel) else t
         t = ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]

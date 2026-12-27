@@ -53,6 +53,12 @@ _KOPF = {}
 # Regel-Blöcke des klassischen Prompts, die die Beschreibung steuern (gleicher Wortlaut wie der Okt/Nov-Weg)
 _BLOECKE = (("## KONFLIKT-REGELN", "## ERGEBNIS-REGELN"), ("## GRUNDREGELN DR. RIEGLER", "## VERBOTENE MUSTER"))
 
+_FUSS = ("Fuß (Georg, RH59): bei Arthrodese oder Fehlstellung entfallen „Stellung“ im Form-Satz und „bei ordnungsgemäßen "
+         "Gelenkwinkeln“ („Das Fußgewölbe ist regulär ausgebildet.“).")
+# kaiscribe-fuss-gelenkwinkel-n1 (Georg 27.12.2026 15:35): nur bei ihm, der Auftrag der anderen bleibt Zeichen für Zeichen gleich
+_FUSS_WINKEL_BLEIBT = ("Fuß (Georg, 27.12.2026): bei Arthrodese oder Osteosynthesematerial entfällt nur „Stellung“ im Form-Satz, der "
+                       "Gewölbesatz „… bei ordnungsgemäßen Gelenkwinkeln.“ bleibt vollständig; bei Fehlstellung oder Luxation "
+                       "entfällt beides („Das Fußgewölbe ist regulär ausgebildet.“).")
 AUFTRAG = ANFANG + """ (Dr. Riegler). Der Arzt diktiert nur Diagnosen bzw. Befundsätze; \
 KaiScribe hat sie schon in den Befund eingearbeitet (Titel, Normaltext der Vorlage, Ergebnis). Deine EINZIGE Aufgabe: \
 Wo eine diktierte Diagnose im Befundtext nur als Diagnose-Name steht oder ein Normalsatz der Vorlage ihr widerspricht, \
@@ -165,6 +171,11 @@ def georg_an(kuerzel):
     """Bestätigte Wortlaute für dieses Kürzel? (kaiscribe-wortlaut-antippen-n1: Schalter wortlaut_antippen, rg; kp aus.
     Ohne Kürzel – alte Aufrufer/Tests – wie bisher.)"""
     return kuerzel is None or ng.wortlaut_an(kuerzel)
+
+
+def _winkel_bleibt(kuerzel):
+    import nur_befund as nb  # noqa: PLC0415
+    return nb.fuss_gelenkwinkel_an(kuerzel)
 
 
 def georg_antwort(prompt):
@@ -354,8 +365,9 @@ def _ordi_wortlaute(titel, max_n=60, georg=True):
     return out
 
 
-def prompt_bauen(titel, saetze, ergebnis, diktat, roh=None, georg=True):
-    z = [kopf(roh).rstrip("\n"), "<abschnitt>", f"Titel: {titel or '(ohne Titel)'}", "Befund-Sätze:"]
+def prompt_bauen(titel, saetze, ergebnis, diktat, roh=None, georg=True, winkel_bleibt=False):
+    k = kopf(roh).rstrip("\n")
+    z = [k.replace(_FUSS, _FUSS_WINKEL_BLEIBT) if winkel_bleibt else k, "<abschnitt>", f"Titel: {titel or '(ohne Titel)'}", "Befund-Sätze:"]
     for s in saetze:
         z.append(f"[{s['nr']}] ({s['art']}) {s['text']}")
     z.append("Ergebnis:")
@@ -653,7 +665,7 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None, kuerzel=None):
             continue
         if not any(s["art"] == "DIAGNOSE" for s in saetze) and not any(_patho(x) for x in ergebnis):
             continue
-        p = prompt_bauen(titel, saetze, ergebnis, dikt, roh, georg=georg_an(kuerzel))
+        p = prompt_bauen(titel, saetze, ergebnis, dikt, roh, georg=georg_an(kuerzel), winkel_bleibt=bool(kuerzel) and _winkel_bleibt(kuerzel))
         k = schluessel(p)
         if k not in antworten:
             g = georg_antwort(p) if georg_an(kuerzel) else None   # wortlaut-training-n1: bestätigter Wortlaut für genau diesen Abschnitt → ohne KI
@@ -718,14 +730,14 @@ def schritt(intern, diktiert, normal, antworten=None, roh=None, kuerzel=None):
 
 
 # ───────────────────────────── Fähigkeiten-Parität (feste Regeln des klassischen Wegs) ─────────────────────────────
-def grundregeln_nb(intern, diktat, templates=None, normal=()):
+def grundregeln_nb(intern, diktat, templates=None, normal=(), winkel_bleibt=False):
     """br.grundregeln (klassischer Weg nach der KI: K&L-Klammer im Ergebnis + K&L-Standardsatz im Befund je Diagnose,
     Schulter-Reihenfolge, Verlauf zuerst, HIPPO ≥ 10 mm, Nerv unauffällig …) auf den Nur-Befund-Stand. Titel bleiben
     (Gerüst), Ergebnis-Nummern macht der Aufrufer (br.ergebnis_nummerieren). Fehler → Stand unverändert."""
     if not (diktat or "").strip() or not (intern or "").strip():
         return intern
     try:
-        neu, _aend = br.fuss_winkel_streichen(intern, diktat)      # Georg 15.12.2026: Fuß-Winkel → Stellung/Gewölbe weg
+        neu, _aend = br.fuss_winkel_streichen(intern, diktat, winkel_bleibt)      # Georg 15.12.2026: Fuß-Winkel → Stellung/Gewölbe weg
         neu, _aend = br.grundregeln(neu, diktat, templates, ws_kurz=False)
     except Exception:                     # noqa: BLE001 – feste Regeln dürfen den Befund nie kaputt machen
         return intern

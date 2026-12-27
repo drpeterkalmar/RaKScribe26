@@ -2417,6 +2417,12 @@
    "diagnosen": "osteochondrose|diskopathie|chondrose|spondylose|un[ck]o\\w*arthrose|retrospondylophyt|höhenminderung"
   }
  },
+ "fuss_gelenkwinkel": {
+  "_doc": "kaiscribe-fuss-gelenkwinkel-n1 (Georg Riegler 27.12.2026 15:35 „Ja“ auf „Soll dort wieder ‚… bei ordnungsgemäßen Gelenkwinkeln‘ stehen, sodass es nur beim Hallux valgus wegfällt?“): Fuß / Sprunggelenk mit Fuß – bei Arthrodese, Versteifung, Platte, Schraube, Draht bleibt „Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.“ vollständig; „Stellung“ im Form-Satz fällt weiter weg. Hallux valgus, Fehlstellung/Luxation und auffällige Winkel wie bisher. kuerzel = Ärzte mit dieser Regel (kp unverändert). Gilt in klassisch, Nur Befund und Web.",
+  "kuerzel": [
+   "rg"
+  ]
+ },
  "aufnahmen_vorlagen": {
   "_doc": "kaiscribe-gelerntes-einbauen-n2 (Georg 14.07./24.07.2026, Telegram 10585/10545/31367, Einbau-Auftrag 26.12.2026): zusätzliche Aufnahmen mit eigenem Normalbefund von Georg. Nennt der Leistungstext (leistung) oder eine Ansage im Diktat (wort) die Aufnahme, wird im Abschnitt grund (Vorlagen-Schlüssel, titel_grund = Muster des Titels) Titel + Normaltext + Normal-Ergebnis getauscht (normalgeruest.aufnahmen_*). kombi = zusammen mit der Untersuchung in 2 Ebenen, allein = nur diese Aufnahme (Leistungstext beginnt damit bzw. „nur …“). dazu = diese Sätze kommen hinzu, wenn der Abschnitt schon verändert ist (nie überschreiben). Ohne Kürzel in kuerzel ändert sich nichts (kp aus). weg = widerspricht eine diktierte Aussage (wenn) dem Normalsatz (satz), fällt er weg bzw. wird zu ersatz; der Befund steht dann an seiner Stelle. {s} = Seite des Titels.",
   "kuerzel": [

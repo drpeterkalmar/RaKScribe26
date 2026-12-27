@@ -67,7 +67,7 @@ FAELLE = [
     {"id": "fersensporn", "leist": CALC_R, "diktat": ["Plantarer Fersensporn."],
      "muss": ["plantar|Plantar"], "nicht": ["links"], "ki": True},
     {"id": "RH59-arthrodese", "leist": FUSS_L, "diktat": ["Zustand nach Arthrodese des Großzehengrundgelenkes."],
-     "muss": ["rthrodese|Großzehengrundgelenk|MTP"], "nicht": ["ordnungsgemäßen Gelenkwinkeln", "knöchern"], "ki": True},
+     "muss": ["rthrodese|Großzehengrundgelenk|MTP", "regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln"], "nicht": ["knöchern"], "ki": True},
     {"id": "hallux-valgus", "leist": FUSS_R, "diktat": ["Hallux valgus."],
      "muss": ["algus|Valgus|Großzehe|Os metatarsale I"], "nicht": ["links"], "ki": True},
     {"id": "mehrere-diagnosen", "leist": KNIE_R,

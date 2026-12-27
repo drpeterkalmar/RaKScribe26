@@ -1092,6 +1092,11 @@ const FUSS_STELLUNG = new RegExp(
   'arthrodes|versteif|ankylos|osteosynth|(?<![a-zäöüß])(?:zug)?schrauben?(?![a-zäöüß])|(?<![a-zäöüß])platten?(?![a-zäöüß])|' +
   'kirschner|k-dr[aä]ht|fehlstellung|achs(?:en)?(?:fehlstellung|abweichung|knick)|subluxation|luxation|fehlverheil|' +
   'in\\s+(?:fehl|valgus|varus|beuge|streck|krallen|hammer)[a-zäöüß]*stellung', 'gu');
+// kaiscribe-fuss-gelenkwinkel-n1 (Georg 27.12.2026 15:35): Arthrodese/Osteosynthesematerial lassen bei ihm „bei ordnungsgemäßen
+// Gelenkwinkeln“ stehen (winkelBleibt). Sync: befund_regeln.py FUSS_FEHLSTELLUNG, Fälle „fuss_winkel“ mit winkel_bleibt.
+const FUSS_FEHLSTELLUNG = new RegExp(
+  'fehlstellung|achs(?:en)?(?:abweichung|knick)|luxation|fehlverheil|hallux[\\s-]+valg|' +
+  'in\\s+(?:valgus|varus|beuge|streck|krallen|hammer)[a-zäöüß]*stellung', 'gu');
 const FS_MATERIAL = /arthrodes|osteosynth|implantat|material|lockerung|schraube|platte|draht|durchbau|konsolid|versteif|fusion/iu;
 const FS_FORM = new RegExp('((?:Das Fu(?:ß|ss)skelett|Die Fu(?:ß|ss)skelette)' + FW_BDS + ' (?:ist|sind)' + FW_BDS +
   ' nach Form[^.\\n]*?)(, Anzahl und Stellung| und Stellung)( der[^.\\n]*\\.)', 'u');
@@ -1100,9 +1105,9 @@ const FS_GEWOELBE = new RegExp('((?:Das Fu(?:ß|ss)gewölbe|Die Fu(?:ß|ss)gewö
 const FS_VORFUSS = /Die Stellung der Phalangen im Vergleich zu den Ossa metatarsalia ist ordnungsgemäß\.[ \t]*/u;
 const FS_LEER = '\x00';
 
-export function fussStellungBefund(text: string): string | null {
+export function fussStellungBefund(text: string, muster: RegExp = FUSS_STELLUNG): string | null {
   for (const satz of (text || '').toLowerCase().split(/(?<=[.!?;\n])\s*/u)) {
-    for (const m of satz.matchAll(FUSS_STELLUNG)) {
+    for (const m of satz.matchAll(muster)) {
       if (!FW_VERNEINT.test(satz.slice(0, m.index))) return m[0];
     }
   }
@@ -1155,13 +1160,21 @@ function fsVerschieben(zeilen: string[], a: number, e: number): string | null {
   return 'verschoben (Fuß-Stellung): ' + stuecke.join(' ').slice(0, 60);
 }
 
-export function fussStellungKoppeln(report: string, diktat: string): [string, string[]] {
+function fsFehlstellung(zeilen: string[], a: number, e: number, diktat: string): boolean {
+  if (!fussStellungBefund(diktat, FUSS_FEHLSTELLUNG)) return false;
+  let ende = e;
+  while (ende < zeilen.length && (!/^##\s/u.test(zeilen[ende]) || /^##\s*Ergebnis/iu.test(zeilen[ende]))) ende++;
+  return zeilen.slice(a, ende).some((z) => fussStellungBefund(z, FUSS_FEHLSTELLUNG) !== null);
+}
+
+export function fussStellungKoppeln(report: string, diktat: string, winkelBleibt = false): [string, string[]] {
   if (!report || !report.includes('## Befund') || !fussStellungBefund(diktat)) return [report, []];
   const zeilen = report.split('\n');
   const aend: string[] = [];
   for (const [a, e] of abschnitt(zeilen, 'befund')) {
     if (!zeilen.slice(a, e).some((z) => fussStellungBefund(z) !== null)) continue;   // anderer Abschnitt
     if (fsAnker(zeilen, a, e) === null) continue;                                     // keine Fuß-Vorlage
+    const bleibt = winkelBleibt && !fsFehlstellung(zeilen, a, e, diktat);
     for (let i = a; i < e; i++) {
       let z = zeilen[i];
       if (FS_FORM.test(z)) {
@@ -1169,7 +1182,7 @@ export function fussStellungKoppeln(report: string, diktat: string): [string, st
           g1 + (mitte.startsWith(', Anzahl') ? ' und Anzahl' : '') + g2);
         aend.push('eingeschränkt (Fuß-Stellung): „Stellung“ weg');
       }
-      if (FS_GEWOELBE.test(z)) {
+      if (!bleibt && FS_GEWOELBE.test(z)) {
         z = z.replace(new RegExp(FS_GEWOELBE.source, 'gu'), '$1.');
         aend.push('eingeschränkt (Fuß-Stellung): „bei ordnungsgemäßen Gelenkwinkeln“ weg');
       }
@@ -1186,9 +1199,9 @@ export function fussStellungKoppeln(report: string, diktat: string): [string, st
   return [zeilen.filter((z) => z !== FS_LEER).join('\n'), aend];
 }
 
-export function fussWinkelStreichen(report: string, diktat: string): [string, string[]] {
+export function fussWinkelStreichen(report: string, diktat: string, winkelBleibt = false): [string, string[]] {
   if (!report || !report.includes('## Befund')) return [report, []];
-  if (!fussWinkelBefund(diktat)) return fussStellungKoppeln(report, diktat);
+  if (!fussWinkelBefund(diktat)) return fussStellungKoppeln(report, diktat, winkelBleibt);
   const zeilen: (string | null)[] = report.split('\n');
   const aend: string[] = [];
   for (const [a, e] of abschnitt(zeilen as string[], 'befund')) {

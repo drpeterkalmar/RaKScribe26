@@ -8,6 +8,7 @@ import { splitRegionen, nachbearbeiten, befundeZusammenfuegen, ergebnisMitSeite,
 import { isPureNormalFinding } from './normalbypass.ts';
 import { diktatLog } from './protokoll.ts';
 import { bloecke, blockText, umbauSegment, umbauBlock, titelUebernehmen, vorrang, saetze, fehlende, ergaenzen, pruefzeile, streichen, ergebnisFehlt, verneintVorrang } from './befundfeld.ts';
+import { fussGelenkwinkelAn } from './nurBefund.ts';
 import { ORDI_BAUSTEINE, befundBaustein, nurBaustein, bericht as bausteinBericht, vorlage as bausteinVorlage, kiHinweis, saetzeEinsetzen, type Bausteine } from './bausteine.ts';
 
 export type PipelineKontext = GenKontext & {
@@ -16,6 +17,7 @@ export type PipelineKontext = GenKontext & {
   displayNames: string[];
   bausteine?: Bausteine;  // v3.3: Ordi-Textbausteine (Standard: ordi_bausteine.json)
   pruefzeilen?: (zeilen: string[]) => void;   // kaiscribe-nummern-zeller-n1: rote Prüfzeilen (Satz nicht übernommen) anzeigen
+  kuerzel?: string;   // kaiscribe-fuss-gelenkwinkel-n1: angemeldeter Arzt (Übung); fehlt = ohne persönliche Regeln
   misheardHinweise?: (text: string) => string[];   // kaiscribe-fehlhoer-lernen-n1: Fehlhör-Liste mode 'hint' → rote Prüfzeilen
 };
 
@@ -82,7 +84,7 @@ const befundFuerSegmentKern = async (seg: string, ctx: PipelineKontext, umbau = 
   // v3.15.5: übrig gebliebene widersprechende Normalsätze → „Im Übrigen …“, Befund/Ergebnis nennen den Befund
   const nb = nachbearbeiten(validatedReport);
   // standardbefunde-ruecklauf-n2 (Georg 15.12.2026): auffällige Fuß-Winkelmessung → Stellungs-/Gewölbesatz weg (Sync: pipeline.py)
-  const [fw] = fussWinkelStreichen(weg.length ? streichen(nb, weg) : nb, seg);
+  const [fw] = fussWinkelStreichen(weg.length ? streichen(nb, weg) : nb, seg, fussGelenkwinkelAn(ctx.kuerzel));
   const [bereinigt, aend] = widersprucheBereinigen(fw, seg, wid);
   if (aend.length) console.log(`[WIDERSPRUCH] ${aend.length} Korrektur(en) nach der KI`);
   // v3.18.13 (Peter 14.11.2026, #314): Abschnitt nennt selbst einen Befund ↔ Normalsatz daneben, fremder Vorlagensatz (Sync: pipeline.py)

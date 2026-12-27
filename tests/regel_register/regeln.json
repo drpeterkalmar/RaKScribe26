@@ -3495,7 +3495,7 @@
      "export function fussWinkelStreichen"
     ],
     "source_code/pipeline.py": [
-     "br.fuss_winkel_streichen(out, seg)"
+     "br.fuss_winkel_streichen(out, seg,"
     ],
     "web_app/src/pipeline.ts": [
      "fussWinkelStreichen("
@@ -3504,21 +3504,21 @@
   },
   {
    "id": "fuss-stellung-kopplung",
-   "titel": "Fuß in 2 Ebenen / Vorfuß / Sprunggelenk mit Fuß – Grundgerüst-Kopplung: Nennen Diktat UND Befundteil des Fuß-Abschnitts (nicht verneint) eine Arthrodese/Versteifung, Osteosynthese (Platte, Schraube, Draht) oder Fehlstellung/Luxation, fällt „Stellung“ im Form-Satz weg („nach Form, Größe und Anzahl der Phalangen …“), „bei ordnungsgemäßen Gelenkwinkeln“ fällt weg („Das Fußgewölbe ist regulär ausgebildet.“), beim Vorfuß der Stellungssatz der Phalangen. Der auslösende Satz steht mit seinen Material-/Durchbau-Sätzen („Kein Nachweis von Lockerungszeichen …“, „Knöchern durchbauter Gelenkspalt.“) direkt hinter dem Gewölbe- bzw. Form-Satz statt hinten angehängt. Deterministisch, EXE (klassisch + Nur Befund) = Web; auffällige Winkelmessung streicht wie bisher beide Sätze ganz (georg-fuss-winkel-1512).",
+   "titel": "Fuß in 2 Ebenen / Vorfuß / Sprunggelenk mit Fuß – Grundgerüst-Kopplung: Nennen Diktat UND Befundteil des Fuß-Abschnitts (nicht verneint) eine Arthrodese/Versteifung, Osteosynthese (Platte, Schraube, Draht) oder Fehlstellung/Luxation, fällt „Stellung“ im Form-Satz weg („nach Form, Größe und Anzahl der Phalangen …“), „bei ordnungsgemäßen Gelenkwinkeln“ fällt weg („Das Fußgewölbe ist regulär ausgebildet.“), beim Vorfuß der Stellungssatz der Phalangen. Der auslösende Satz steht mit seinen Material-/Durchbau-Sätzen („Kein Nachweis von Lockerungszeichen …“, „Knöchern durchbauter Gelenkspalt.“) direkt hinter dem Gewölbe- bzw. Form-Satz statt hinten angehängt. Deterministisch, EXE (klassisch + Nur Befund) = Web; auffällige Winkelmessung streicht wie bisher beide Sätze ganz (georg-fuss-winkel-1512). Bei Georg (rg) bleiben die Gelenkwinkel seit 27.12.2026 bei Arthrodese/Osteosynthese stehen (fuss-gelenkwinkel-material); die Fassung hier gilt weiter für kp.",
    "quelle": "Georg 16.12.2026 ~09:3x RH59 rg Fuß rechts (Foto: Normaltext komplett, „Zustand nach Arthrodese …“ angehängt; „Stellung … normal“ und „ordnungsgemäßen Gelenkwinkeln“ müssen bei Arthrodese/Osteophyten ersetzt bzw. angepasst werden), kaiscribe-rh59-punkt-senf-kopplung-n1",
    "datum": "2026-12-17",
    "status": "ergänzt",
    "pruefwort": {
     "source_code/befund_regeln.py": [
-     "def fuss_stellung_koppeln(report, diktat):",
-     "return fuss_stellung_koppeln(report, diktat)"
+     "def fuss_stellung_koppeln(report, diktat, winkel_bleibt=False):",
+     "return fuss_stellung_koppeln(report, diktat, winkel_bleibt)"
     ],
     "web_app/src/befundRegeln.ts": [
-     "export function fussStellungKoppeln(report: string, diktat: string): [string, string[]] {",
-     "return fussStellungKoppeln(report, diktat);"
+     "export function fussStellungKoppeln(report: string, diktat: string, winkelBleibt = false): [string, string[]] {",
+     "return fussStellungKoppeln(report, diktat, winkelBleibt);"
     ],
     "source_code/beschreibung.py": [
-     "br.fuss_winkel_streichen(intern, diktat)"
+     "br.fuss_winkel_streichen(intern, diktat, winkel_bleibt)"
     ],
     "befund_regeln_fixtures.json": [
      "Kopplung RH59 Fuß: Arthrodese angehängt"
@@ -3540,7 +3540,7 @@
     ],
     "source_code/nur_befund.py": [
      "b = bs.schritt(intern_neu, dikt, normal_menge, antworten, kuerzel=kuerzel)",
-     "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_gr)"
+     "intern_neu = bs.grundregeln_nb(intern_neu, \" \".join(dikt), templates, normal_gr, fuss_gelenkwinkel_an(kuerzel))"
     ],
     "source_code/nb_sitzung.py": [
      "def beschreiben(self, st, modell):",
@@ -3587,8 +3587,8 @@
      "python tests/offline/test_faehigkeiten_paritaet.py"
     ],
     "source_code/beschreibung.py": [
-     "def grundregeln_nb(intern, diktat, templates=None, normal=()):",
-     "br.fuss_winkel_streichen(intern, diktat)",
+     "def grundregeln_nb(intern, diktat, templates=None, normal=(), winkel_bleibt=False):",
+     "br.fuss_winkel_streichen(intern, diktat, winkel_bleibt)",
      "br.grundregeln(neu, diktat, templates, ws_kurz=False)"
     ]
    }
@@ -7071,6 +7071,39 @@
     "nur_befund_regeln.json": [
      "hws-neuroforamina",
      "hand-kahnbein"
+    ]
+   }
+  },
+  {
+   "id": "fuss-gelenkwinkel-material",
+   "titel": "Fuß in 2 Ebenen / Sprunggelenk in 2 Ebenen mit Fuß (Georg): Bei Arthrodese, Versteifung, Platte, Schraube oder Draht bleibt „Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.“ vollständig; „Stellung“ im Form-Satz fällt weiter weg, die Materialsätze stehen direkt dahinter. Ohne Gelenkwinkel nur bei Hallux valgus (auch zusammen mit Arthrodese/Material) sowie bei diktierter Fehlstellung/Luxation; auffällige Winkel/Fußform (georg-fuss-winkel-1512) wie bisher. Gilt klassisch, Nur Befund (auch nach der KI) und Web.",
+   "quelle": "Georg Riegler 27.12.2026 15:35 („Ja“: „bei ordnungsgemäßen Gelenkwinkeln“ fällt nur beim Hallux valgus weg) – kaiscribe-fuss-gelenkwinkel-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter fuss_gelenkwinkel); kp unverändert, schaltet nur Peter ein",
+   "pruefwort": {
+    "nur_befund_regeln.json": [
+     "\"fuss_gelenkwinkel\": {"
+    ],
+    "source_code/befund_regeln.py": [
+     "FUSS_FEHLSTELLUNG = re.compile(",
+     "def fuss_winkel_zurueck("
+    ],
+    "source_code/nur_befund.py": [
+     "br.fuss_winkel_zurueck(t, alt, \" \".join(dikt))",
+     "br.fuss_winkel_zurueck(b.intern, intern_neu, \" \".join(dikt))"
+    ],
+    "source_code/beschreibung.py": [
+     "_FUSS_WINKEL_BLEIBT"
+    ],
+    "source_code/pipeline.py": [
+     "ng.fuss_gelenkwinkel_an("
+    ],
+    "web_app/src/pipeline.ts": [
+     "fussGelenkwinkelAn(ctx.kuerzel)"
+    ],
+    "befund_regeln_fixtures.json": [
+     "Hallux valgus + Arthrodese: beide Sätze weg"
     ]
    }
   }

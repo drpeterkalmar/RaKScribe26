@@ -569,6 +569,7 @@ export default function App() {
     misheard: { compiled: MISHEARD_COMPILED, block: MISHEARD_PROMPT_BLOCK },
     misheardHinweise: (text: string) => misheardHinweisZeilen(text, MISHEARD),   // kaiscribe-fehlhoer-lernen-n1
     templates, vorrang: vorrangData as VorrangDaten, displayNames: DISPLAY_NAMES,
+    kuerzel: ueAngemeldet,
   });
   // v3.5.0: Steht der Cursor im Befund-Editor (und ist ein Befund da), wird das nächste Diktat dort eingefügt.
   // Aufruf VOR dem Fokuswechsel (F10-keydown bzw. mousedown auf dem Aufnahme-Knopf).

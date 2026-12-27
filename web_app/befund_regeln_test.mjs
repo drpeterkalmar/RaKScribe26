@@ -81,7 +81,7 @@ for (const c of F.stt_woerter_befund.faelle) {
 // kaiscribe-punkt-satzende-n1: Satzzeichen-Wort am Anfang einer Ergänzung
 for (const c of F.stt_woerter_anschluss.faelle) { const g = sttWoerterAnschluss(c.vor, c.in); check(g === c.out, 'stt-anschluss: ' + JSON.stringify([c.vor.slice(-20), c.in]), g); }
 // standardbefunde-ruecklauf-n2 (Georg 15.12.2026): Fuß-Winkel – Stellungs-/Gewölbesatz weg
-for (const c of F.fuss_winkel.faelle) { const g = fussWinkelStreichen(c.in, c.diktat)[0]; check(g === c.out, 'fuß-winkel: ' + c.name, g); check(fussWinkelStreichen(g, c.diktat)[0] === g, 'fuß-winkel zweimal: ' + c.name.slice(0, 40), 'nicht idempotent'); }
+for (const c of F.fuss_winkel.faelle) { const g = fussWinkelStreichen(c.in, c.diktat, c.winkel_bleibt)[0]; check(g === c.out, 'fuß-winkel: ' + c.name, g); check(fussWinkelStreichen(g, c.diktat, c.winkel_bleibt)[0] === g, 'fuß-winkel zweimal: ' + c.name.slice(0, 40), 'nicht idempotent'); }
 for (const c of F.prompt_version) { const g = [promptVersion(c.in), stripPromptMarker(c.in)]; check(g[0] === c.version && g[1] === c.stripped, 'version: ' + c.in.slice(0, 40), g); }
 console.log(`${n - fail}/${n} PASS (TS)`);
 process.exit(fail ? 1 : 0);

@@ -361,6 +361,9 @@ export function spTempo(stufen: number[], jetzt: number, richtung: 1 | -1): numb
 const VORSCHAU_MUSTER = R.vorschau?.muster ? new RegExp(R.vorschau.muster, 'i') : null;
 /** Vorschau für dieses Kürzel? (nur_befund_regeln.json → vorschau.kuerzel; rg an, kp aus) */
 export const vorschauAn = (kuerzel: string): boolean => (R.vorschau?.kuerzel || []).map(k => k.toLowerCase()).includes((kuerzel || '').trim().toLowerCase());
+/** Fuß: „bei ordnungsgemäßen Gelenkwinkeln“ bleibt bei Arthrodese/Material? (fuss_gelenkwinkel.kuerzel; ≡ nur_befund.fuss_gelenkwinkel_an) */
+export const fussGelenkwinkelAn = (kuerzel?: string): boolean =>
+  (regelnJson.fuss_gelenkwinkel?.kuerzel || []).includes((kuerzel || '').trim().toLowerCase());
 /** Sprachbefehl „Vorschau“/„Druckansicht“ nur als eigener Satz aus dem Abschnitt nehmen → [Rest, gefunden] (≡ vorschau_heraus). */
 export function vorschauHeraus(text: string): [string, boolean] {
   if (!VORSCHAU_MUSTER) return [text || '', false];
