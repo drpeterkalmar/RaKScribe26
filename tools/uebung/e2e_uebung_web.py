@@ -160,8 +160,9 @@ def _ganz_je_fall(dienst, mit_ganz):
         if fid not in mit_ganz:
             echt = fassung.nur_befund
 
-            def ohne_ganz(ereignisse, leistungen, ibl=None, senf=None, uebung=None, **kw):
-                return echt(ereignisse, leistungen, ibl, senf=senf, **kw)
+            # „texte“ muss in der Signatur stehen, sonst reicht der Dienst die bestätigten Texte nicht durch
+            def ohne_ganz(ereignisse, leistungen, ibl=None, senf=None, uebung=None, texte=None, **kw):
+                return echt(ereignisse, leistungen, ibl, senf=senf, texte=texte, **kw)
             # der Dienst reicht „uebung“ nur weiter, wenn die Funktion den Namen kennt
             ohne_ganz.__code__ = ohne_ganz.__code__.replace(co_varnames=tuple(
                 "_aus" if v == "uebung" else v for v in ohne_ganz.__code__.co_varnames))
