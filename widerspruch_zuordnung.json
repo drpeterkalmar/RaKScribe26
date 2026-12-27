@@ -621,7 +621,7 @@
     {"id": "hernie", "r": "hernie|herniert|bruchsack|bruchpforte|reposition", "t": ["hernie"]},
     {"id": "diastase", "r": "(rektus|rectus)diastas", "t": ["diastase"]},
     {"id": "lymph", "r": "lymphkn\\w*[^.;]*(vergröß|suspekt|patholog)|(vergröß|suspekt|patholog)\\w*[^.;]*lymphkn|lymphaden", "t": ["lymph"]},
-    {"id": "muskel-genannt", "r": "(läsion|ruptur|riss)\\w*[^.;]*(\\bM\\. |aponeuros|muskel)|pedret", "t": ["muskel", "allg"]},
+    {"id": "muskel-genannt", "r": "(läsion|ruptur|riss)\\w*[^.;]*(\\bM\\. |aponeuros|muskel)", "t": ["muskel", "allg"], "nicht": "klassifikation|beurteilbarkeit"},
     {"id": "ringband", "r": "ringband|\\bA1\\b", "t": ["sehne"]},
     {"id": "herd-genannt", "r": "läsion\\w*[^.;]*(flanke|subkut|cutan|kutan|gesäß|rücken|bauchwand)|fettäquivalent", "t": ["herd", "solide"]},
     {"id": "band", "r": "(zerrung|riss|ruptur|verdickung)\\w*[^.;]*(ligament|kapsel|\\bband)", "t": ["allg"]},

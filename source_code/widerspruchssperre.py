@@ -298,8 +298,8 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
     # Sätze, die weder aus einer Vorlage stammen noch einen eigenen Eintrag haben, sind Beschreibungen – nie anfassen
     # („Kontrastmittelausstülpung … mit glatten radiären Falten“). Vorlagensatz kann als Teil in einem längeren stecken.
     fremd = lambda s: bool(vorlage) and _norm(s) not in teilsaetze
-    teilsaetze = vorlage and _teilsaetze(vorlage)
-    eigen = lambda s, f: hand and not (_norm(s) in vorlage and any(_norm(x["s"]) in dikt for x in f))
+    teilsaetze = _teilsaetze(vorlage) if vorlage else ()
+    eigen = lambda s, f: hand and not (_norm(s) in teilsaetze and any(_norm(x["s"]) in dikt for x in f))
     gid, g = gruppe(t["titel"])
     if g is None:
         return None, [], [], []

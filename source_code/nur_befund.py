@@ -81,7 +81,8 @@ def _vorlagensaetze(templates):
     k = (id(templates), len(templates or {}))
     if k not in _VORLAGENSAETZE:
         _VORLAGENSAETZE.clear()
-        _VORLAGENSAETZE[k] = (templates, ng.normal_saetze(templates))     # templates festhalten: id bleibt eindeutig
+        roh = {z.strip() for t in (templates or {}).values() if isinstance(t, dict) for q in ("body", "ergebnis") for z in (t.get(q) or "").split("\n") if z.strip()}
+        _VORLAGENSAETZE[k] = (templates, frozenset(ng.normal_saetze(templates)) | roh)     # templates festhalten: id bleibt eindeutig
     return _VORLAGENSAETZE[k][1]
 
 
