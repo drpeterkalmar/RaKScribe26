@@ -4,6 +4,7 @@ neben einem Befund, dem er widerspricht. EINE Schlussprüfung für jeden Ausgang
 
 Zuordnung NUR in widerspruch_zuordnung.json (Repo-Wurzel, EXE: neben der Vorlagen-Datei):
 - normal: Normalsatz → genannte Strukturen; betroffene Teile fallen weg, sonst „Ansonsten …“ oder der ganze Satz weg
+- woerter: Wort im Normalsatz → Struktur (für Sätze ohne eigenen Eintrag unter „normal“)
 - diagnosen: Diagnose → betroffene Strukturen
 Diktiertes wird nie verändert – dort nur eine Prüfzeile. Verneintes, Verdacht, Verlauf, andere Seite/Höhe zählen nicht.
 Unbekannte Diagnose: der nächste Normalsatz bekommt „Ansonsten“ + Prüfzeile. Mammographie/DEXA sind ausgenommen.
@@ -26,7 +27,8 @@ _REST = re.compile(r"\bansonst(en)?\b|\bübrige[nrsm]?\b|\bsonst\b|abgesehen von
 _UNSICHER = re.compile(r"\b(v\. ?a\.|verdacht|verdächtig|dd\b|differenzialdiagn|differentialdiagn|fraglich\w*|ausschluss|ausgeschlossen"
                        r"|kontrolle|empfohlen|empfehl\w*|verlauf(skontrolle)?|voruntersuchung|voraufnahme|klinisch)", re.I)
 _ZN = re.compile(r"(zustand nach|z\. ?n\.|status post|st\. ?p\.|stattgehabt|konsolidiert)(?![^;]*\b(mit|sowie)\b)[^;]*$", re.I)
-_NEG = re.compile(r"\b(kein\w*|ohne|weder|nicht)\b(?!.*(\bmit\b|\baber\b|\bsowie\b|\bjedoch\b|;))[^;]*$", re.I)
+_NEG = re.compile(r"\b(kein\w*|ohne|weder|nicht|frei von)\b(?!.*(\bmit\b|\baber\b|\bsowie\b|\bjedoch\b|;))[^;]*$", re.I)
+_NEG_INNEN = re.compile(r"\b(kein\w*|ohne|weder|nicht|frei von)\b(?!.*(\bmit\b|\baber\b|\bsowie\b|\bjedoch\b))", re.I)
 _NICHT_ADJ = re.compile(r"\bnicht[ -]?(dislo[kz]\w*|signifikant\w*|relevant\w*|aktiviert\w*|frisch\w*|vollständig\w*|konsolidiert\w*|sicher|mehr)", re.I)
 _NEG_NACH = re.compile(r"^[^,;.]*\b(nicht (nachweisbar|erkennbar|abgrenzbar|vorhanden|fassbar|sichtbar|zu erkennen)|ausgeschlossen)", re.I)
 _BLOCK = re.compile(r"^(HWS|BWS|LWS|Rechts|Links|Rechte Seite|Linke Seite)\s*:", re.I)
@@ -67,8 +69,9 @@ def daten():
             n["_n"] = k(n["nicht"]) if n.get("nicht") else None
             n["_f"] = [(t, k(m), w) for t, m, w in n.get("f", [])]
             n["_m"] = k(n["m"]) if n.get("m") else n["_r"]
+        g["_w"] = [(k(r), t) for r, t in g.get("woerter", [])]
         for x in g["diagnosen"]:
-            x["_r"] = k(x["r"])
+            x["_r"] = k(x["r"].replace("[^.;]*", r"(?:[^.;]|(?<=\b[VNMA])\.)*"))  # „V. saphena“ trennt keinen Satz
             x["_n"] = k(x["nicht"]) if x.get("nicht") else None
     d["_neutral"] = [k(x) for x in d.get("neutral", [])]
     return d
@@ -107,6 +110,11 @@ def _gilt(s, m, zn):
         return False
     if _UNSICHER.search(vor[-60:]):
         return False
+    # verneint innerhalb des Treffers („Supraspinatussehne intakt ohne Nachweis einer Tendinose“): nur der Teil davor zählt
+    innen = _NICHT_ADJ.sub(lambda x: "_" * len(x.group()), m.group())
+    neg = _NEG_INNEN.search(innen)
+    if neg and not m.re.search(m.group()[:neg.start()]):
+        return False
     return bool(zn) or not _ZN.search(s[:m.start()])
 
 
@@ -143,7 +151,9 @@ def _normal_eintrag(satz, g):
     for n in g["normal"]:
         if n["_r"].search(s) and not (n["_n"] and n["_n"].search(s)):
             return n
-    return None
+    # Sätze der Nebenvorlagen ohne eigenen Eintrag: Strukturen aus den genannten Wörtern, eingeschränkt mit „Ansonsten“
+    t = {x for r, ts in g["_w"] if r.search(s) for x in ts}
+    return {"t": sorted(t), "_f": [], "_m": re.compile(""), "auto": True} if t else None
 
 
 def _n_tags(satz, n):
@@ -152,7 +162,8 @@ def _n_tags(satz, n):
 
 def ist_normal(satz, g, titel=""):
     """Normalsatz? Ja, wenn normal formuliert und keine (nicht verneinte) Diagnose darin steht."""
-    return bool(_NORMAL.search(satz)) and not diagnosen(satz, g, titel)[0]
+    n = _NORMAL.search(satz) or any(n.get("immer") and n["_r"].search(satz) for n in g["normal"])
+    return bool(n) and not diagnosen(satz, g, titel)[0]
 
 
 def neutral(satz):
@@ -212,6 +223,8 @@ def einschraenken(satz, n, treffer, seiten):
     for muster, ersatz in n.get("restm", []):
         if re.search(muster, satz, re.I):
             return ersatz
+    if n.get("auto"):
+        return ansonsten(satz) or ""
     return n.get("rest", "")
 
 
