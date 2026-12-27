@@ -30,6 +30,7 @@ DATENSCHUTZ = "Bitte ohne Namen, Geburtsdatum oder Nummern. Dieser Kommentar wur
 SYSTEM = """Du wertest Kommentare eines Radiologen zu EINER Zeile seiner Wortlautliste aus (Diagnose, Beschreibung im Befund, Ergebnis).
 Antworte NUR mit JSON-Liste: [{"id": "...", "antwort": "...", "vorschlag": [], "grad": "", "frage": ""}]
 - antwort: höchstens zwei kurze Sätze, einfaches Deutsch, ohne Anrede und ohne Technik-Wörter. Nichts versprechen, was nicht im Vorschlag steht.
+  Der Vorschlag gilt erst, wenn der Arzt „Passt“ antippt: nie schreiben, dass etwas schon geändert ist („Vorschlag: …“).
 - vorschlag: nur wenn der Kommentar eine andere Beschreibung DIESER Zeile will: die ganze neue Beschreibung als Liste von Sätzen. Platzhalter
   <Grad>, <Seite>, <Höhe>, <Wert> genau so weiterverwenden, nie einen festen Grad, eine feste Seite oder Höhe. Nichts dazuerfinden: nur ändern,
   was der Kommentar verlangt. Sonst [].
@@ -84,20 +85,21 @@ def auswerten(d, text_von, name_von, llm, sauber, zeit):
             antworten.append({"id": x["id"], "antwort": DATENSCHUTZ, "zeit": zeit})
             continue
         t = text_von(key)
-        zeilen.append({"id": x["id"], "diagnose": name_von(key), "beschreibung": t.get("b") or [], "ergebnis": t.get("e") or [], "kommentar": x["text"]})
-        orte[x["id"]] = key
+        kurz = f"k{len(orte) + 1}"                                # nie die Zeit-ID: ihre lange Ziffernfolge hält die Patientendaten-Sperre auf
+        zeilen.append({"id": kurz, "diagnose": name_von(key), "beschreibung": t.get("b") or [], "ergebnis": t.get("e") or [], "kommentar": x["text"]})
+        orte[kurz] = (x["id"], key)
     if not zeilen:
         return antworten, fragen
     m = re.search(r"\[.*\]", llm(SYSTEM, json.dumps(zeilen, ensure_ascii=False, indent=1)), re.S)
     for a in json.loads(m.group(0)) if m else []:
         if not isinstance(a, dict) or a.get("id") not in orte or not str(a.get("antwort") or "").strip():
             continue
-        key = orte.pop(a["id"])
+        kid, key = orte.pop(a["id"])
         t = text_von(key)
         v = [" ".join(str(s).split()) for s in a.get("vorschlag") or [] if str(s).strip()]
         if _platzhalter(v) - _platzhalter(t.get("b")) - _platzhalter(t.get("e")) - {"<Grad>", "<Seite>", "<Höhe>"}:
             v = []                                                # erfundener Platzhalter
-        antworten.append({"id": a["id"], "antwort": str(a["antwort"]).strip(), "zeit": zeit, "vorschlag": v, "grad": a.get("grad") or ""})
+        antworten.append({"id": kid, "antwort": str(a["antwort"]).strip(), "zeit": zeit, "vorschlag": v, "grad": a.get("grad") or ""})
         if str(a.get("frage") or "").strip():
             fragen.append(name_von(key) + ": " + " ".join(str(a["frage"]).split()))
     return antworten, fragen

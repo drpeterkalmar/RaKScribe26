@@ -21,20 +21,21 @@ def check(name, ok, detail=""):
 
 
 T = {"b": ["<Grad> Randosteophyten <Höhe>."], "e": ["<Grad> Testarthrose <Höhe>."]}
-D = {"kommentare": {"k1": [{"id": "1", "text": "kürzer bitte"}, {"id": "2", "text": "alt", "antwort": "erledigt"}], "k2": [{"id": "3", "text": "auch bei allen anderen Gelenken"}],
-                    "k3": [{"id": "4", "text": "Herr Mustermann, geboren 01.02.1950"}, {"id": "5", "text": "mit Zusatz"}]}}
+D = {"kommentare": {"k1": [{"id": "20261227214343-1", "text": "kürzer bitte"}, {"id": "20261227214343-2", "text": "alt", "antwort": "erledigt"}], "k2": [{"id": "20261227214343-3", "text": "auch bei allen anderen Gelenken"}],
+                    "k3": [{"id": "20261227214343-4", "text": "Herr Mustermann, geboren 01.02.1950"}, {"id": "20261227214343-5", "text": "mit Zusatz"}]}}
 gesehen = []
 
 
 def llm(_s, t):
     gesehen.append(t)
-    return "Hier: " + json.dumps([{"id": "1", "antwort": "Kürzer geht so:", "vorschlag": ["Randosteophyten <Höhe>."], "grad": "", "frage": ""},
-                                  {"id": "3", "antwort": "Das geht über diese Zeile hinaus, ich frage nach.", "vorschlag": [], "frage": "Soll das für alle Gelenke gelten?"},
-                                  {"id": "5", "antwort": "So:", "vorschlag": ["Osteophyten <Erfunden>."]}, {"id": "99", "antwort": "fremd"}])
+    return "Hier: " + json.dumps([{"id": "k1", "antwort": "Kürzer geht so:", "vorschlag": ["Randosteophyten <Höhe>."], "grad": "", "frage": ""},
+                                  {"id": "k2", "antwort": "Das geht über diese Zeile hinaus, ich frage nach.", "vorschlag": [], "frage": "Soll das für alle Gelenke gelten?"},
+                                  {"id": "k3", "antwort": "So:", "vorschlag": ["Osteophyten <Erfunden>."]}, {"id": "k9", "antwort": "fremd"}])
 
 
 a, f = K.auswerten(D, lambda _k: T, lambda k: k.upper(), llm, ki.sauber, "2026-12-28T06:00:00")
-j = {x["id"]: x for x in a}
+j = {x["id"].replace("20261227214343-", ""): x for x in a}
+check("was hinausgeht, kommt durch die Patientendaten-Sperre", ki.sauber(gesehen[0]), gesehen[0])
 check("nur Kommentare ohne Antwort, fremde IDs verworfen", set(j) == {"1", "3", "4", "5"}, j)
 check("Personendaten gehen nie hinaus", "Mustermann" not in gesehen[0] and j["4"]["antwort"] == K.DATENSCHUTZ)
 check("Vorschlag bleibt Vorschlag, erfundener Platzhalter fällt weg", j["1"]["vorschlag"] == ["Randosteophyten <Höhe>."] and j["5"]["vorschlag"] == [], j)
