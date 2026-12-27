@@ -71,7 +71,7 @@ def daten():
             n["_m"] = k(n["m"]) if n.get("m") else n["_r"]
         g["_w"] = [(k(r), t) for r, t in g.get("woerter", [])]
         for x in g["diagnosen"]:
-            x["_r"] = k(x["r"].replace("[^.;]*", r"(?:[^.;]|(?<=\b[VNMA])\.)*"))  # „V. saphena“ trennt keinen Satz
+            x["_r"] = k(x["r"].replace("[^.;]*", r"(?:[^.;]|(?<=\b[VNMA])\.|(?<=\d)\.)*"))  # „V. saphena“, „10. Rippe“ trennen keinen Satz
             x["_n"] = k(x["nicht"]) if x.get("nicht") else None
     d["_neutral"] = [k(x) for x in d.get("neutral", [])]
     return d
@@ -181,7 +181,7 @@ def _klein(s):
 
 def ansonsten(s):
     """Allgemeine Einschränkung eines Normalsatzes; None = geht sprachlich nicht."""
-    m = re.match(r"^([A-ZÄÖÜ][\wäöüß\- ]{2,40}: )(.+)$", s)
+    m = re.match(r"^([A-ZÄÖÜ][\wäöüß\- ]{2,40}(?:\([^()]{2,40}\))?: )(.+)$", s)
     if m:
         r = ansonsten(_gross(m.group(2)))
         return m.group(1) + r if r else None
@@ -237,7 +237,11 @@ def _elemente(t):
     out = []
     for j, y in enumerate(t["befund"]):
         for i, x in enumerate(_TRENN.split(y)):
-            out.append([j in t["nl"] and i == 0, x])
+            # „Fraktur der 10. | Rippe rechts“, „des N. | ulnaris“: Punkt einer Zahl oder Abkürzung ist kein Satzende
+            if out and not (j in t["nl"] and i == 0) and (x[:1].islower() or re.search(r"\b(der|des|am|im|und|bis|an|die|–|-) ?\d{1,2}\.$", out[-1][1])):
+                out[-1][1] += " " + x
+            else:
+                out.append([j in t["nl"] and i == 0, x])
     return out
 
 
@@ -251,8 +255,20 @@ def _bloecke(z):
     return out
 
 
+_ABTEIL = {"m": re.compile(r"\bmedial(?!e?s? betont)", re.I), "l": re.compile(r"\blateral(?!e?s? betont)", re.I), "f": re.compile(r"femoro-?patell|retropatell", re.I)}
+
+
+def _anderes_abteil(satz, befund):
+    """„Lateral normal weiter Gelenkspalt.“ neben „mediale Gonarthrose“: anderes Gelenkfach, kein Widerspruch."""
+    eig = next((k for k, r in _ABTEIL.items() if r.match(satz)), None)
+    sonst = {k for k, r in _ABTEIL.items() if r.search(befund)}
+    return bool(eig and sonst and eig not in sonst and not re.search(r"betont|pangon|trikompart|alle\w* kompart", befund, re.I))
+
+
 def _passt(f, block, titel_seg, satz=""):
     """Betrifft Befund f den Normalsatz in diesem Block (Höhe bzw. Seite)?"""
+    if _anderes_abteil(satz, f["s"]):
+        return False
     if f["seiten"] and _seiten(satz) and not f["seiten"] & _seiten(satz):       # „Der linke Sinus frei.“ neben „Erguss rechts“
         return False
     if block in ("R", "L"):
@@ -265,9 +281,24 @@ def _norm(s):
     return re.sub(r"[^\wäöüß]+", " ", re.sub(r"^\s*\d+\.\s+", "", s or "").lower()).strip()
 
 
+@functools.lru_cache(maxsize=4)
+def _teilsaetze(vorlage):
+    """Vorlagensätze (schon klein, ohne Satzzeichen) samt „Rechts: …“/„Ansonsten …“-freier Fassung und Einzelsätzen."""
+    out = set()
+    for x in vorlage:
+        for y in _TRENN.split(x):
+            n = _norm(re.sub(r"^(rechts|links|hws|bws|lws)\s*:\s*", "", y, flags=re.I))
+            out |= {_norm(y), n, "rechts " + n, "links " + n}
+    return out
+
+
 def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
     """Ein Untersuchungsteil → (Elemente oder None, neue Sätze, Hinweise, offene Widersprüche). hand: nur Vorlagensätze
     (vorlage) neben einem gerade DIKTIERTEN Befund (dikt) werden geändert, alles andere bekommt eine Prüfzeile."""
+    # Sätze, die weder aus einer Vorlage stammen noch einen eigenen Eintrag haben, sind Beschreibungen – nie anfassen
+    # („Kontrastmittelausstülpung … mit glatten radiären Falten“). Vorlagensatz kann als Teil in einem längeren stecken.
+    fremd = lambda s: bool(vorlage) and _norm(s) not in teilsaetze
+    teilsaetze = vorlage and _teilsaetze(vorlage)
     eigen = lambda s, f: hand and not (_norm(s) in vorlage and any(_norm(x["s"]) in dikt for x in f))
     gid, g = gruppe(t["titel"])
     if g is None:
@@ -298,7 +329,7 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
         if (kopf and not s[kopf.end():].strip()) or _REST.search(s) or not ist_normal(s, g, titel):
             continue
         n = _normal_eintrag(s, g)
-        if n is None:
+        if n is None or n.get("auto") and fremd(s):
             continue
         nt = _n_tags(s, n)
         hit = [f for f in funde if f["tags"] & nt and _passt(f, block[i], segm, s)]
@@ -323,7 +354,7 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
         if f["tags"]:
             continue
         kand = [i for i, (_n, s) in enumerate(z) if ist_normal(s, g, titel) and not _REST.search(s) and i not in aktion
-                and not _BLOCK.fullmatch(s) and (_norm(s) not in fest) and _passt(f, block[i], segm, s)]
+                and not _BLOCK.fullmatch(s) and not fremd(s) and (_norm(s) not in fest) and _passt(f, block[i], segm, s)]
         if any(_REST.search(s) for _n, s in z[f["i"] + 1:f["i"] + 2]) and f["wo"] == "b":
             continue
         nach = [i for i in kand if f["wo"] == "b" and i > f["i"]] or kand[::-1]
@@ -349,7 +380,7 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
     for i, (neu, ziel) in sorted(aktion.items()):
         if neu:
             neu_s.append(neu)
-            if ziel >= 0 and neu not in anhang.setdefault(ziel, []):
+            if ziel >= 0 and neu not in anhang.setdefault(ziel, []) and not any(_norm(neu) == _norm(s) for _n, s in z):
                 anhang[ziel].append(neu)
     uebertrag = False
     for i, (n0, s) in enumerate(z):
@@ -423,7 +454,7 @@ def pruefen(text, teile_fn, text_fn, geschuetzt=(), hand=False, vorlage=()):
     if not (text or "").strip():
         return text, [], []
     fest = {_norm(x) for s in geschuetzt or () for x in [s] + re.split(r"(?<=[a-zäöüß)]\.)\s+", s or "") if x}
-    vorlage = {_norm(x) for x in vorlage or ()} if hand else ()
+    vorlage = frozenset(vorlage or ())
     teile, neu, hinweise, geaendert = teile_fn(text), [], [], False
     for t in teile:
         z, n, h, _o = _teil_pruefen(t, fest, hand, vorlage, fest)

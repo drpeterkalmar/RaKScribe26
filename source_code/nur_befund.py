@@ -73,6 +73,18 @@ _HIER = os.path.dirname(os.path.abspath(__file__))
 _REGELN: Dict = {}
 
 
+_VORLAGENSAETZE = {}
+
+
+def _vorlagensaetze(templates):
+    """Sätze aller Vorlagen für die Widerspruchssperre – je Vorlagen-Datei nur einmal berechnet."""
+    k = (id(templates), len(templates or {}))
+    if k not in _VORLAGENSAETZE:
+        _VORLAGENSAETZE.clear()
+        _VORLAGENSAETZE[k] = (templates, ng.normal_saetze(templates))     # templates festhalten: id bleibt eindeutig
+    return _VORLAGENSAETZE[k][1]
+
+
 def _regeln_datei():
     """nur_befund_regeln.json: neben dem Code (Übungs-Fassung prog/ks), eine Ebene höher (Repo-Wurzel wie templates.json)
     oder im EXE-Bündel (PyInstaller --add-data)."""
@@ -3135,7 +3147,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         gek = gek + k_neu
     if ws is not None and intern_neu.strip() and ng._uebungstexte_an() and ws.an(kuerzel):   # kaiscribe-widerspruchssperre-n1: ganz am Schluss
         intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz, hand=bool(_LAUF_HAND.get()),
-                                           vorlage=ng.normal_saetze(templates) if _LAUF_HAND.get() else ())
+                                           vorlage=_vorlagensaetze(templates))
         gek = gek + w_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h
     st.intern = intern_neu
