@@ -1,0 +1,5 @@
+Freigabe-Lauf 3.35.100 rc=0
+[2026-12-27 05:15:38] START pid 11262 Stand 258d4df VERSION 3.35.100 Python 3.14.10
+[2026-12-27 05:15:54] Browser frei - freigabe.py pruefen startet (Stand 258d4df)
+FREIGABE 3.35.100 FREIGEGEBEN
+[2026-12-27 06:39:39] ENDE pruefen rc=0
