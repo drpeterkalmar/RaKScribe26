@@ -115,20 +115,21 @@ e1 = I.einsetzen(bericht("beckenübersicht_stehend"), B52, diktat="Becken.")
 e2 = I.einsetzen(e1.report, B52, diktat="Becken.")
 check("Fall 52: zweites Einsetzen ändert nichts", e1.report == e2.report, e2.report)
 
-# ── Fall 61 in „Beckenübersicht und Hüfte“: nur die Zeile ersetzt ──
+# ── Fall 61 in „Beckenübersicht und Hüfte“ (Fließtext seit Georg 27.12.2026): wie „Beckenübersicht stehend“ ──
 e = I.einsetzen(bericht("beckenübersicht_und_hüfte"), B61, diktat="Becken und Hüfte.")
-check("Beckenübersicht und Hüfte: Zeile „Beckenschiefstand: Keiner. …“ durch die HIPPO-Sätze ersetzt",
-      "## Befund\nGeringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm, rechts länger.\n"
-      "Skelett: Symmetrische Beckenform." in e.report and "Beckenschiefstand: Keiner" not in e.report, e.report)
+check("Beckenübersicht und Hüfte: HIPPO-Sätze am Anfang, Form-/Schaufel-/CCD-/Deckungssatz weg",
+      "## Befund\nGeringer Beckenschiefstand von 9 mm, rechts tieferstehend. Beinlängendifferenz von 3 mm, rechts länger. "
+      "Mineralgehalt und Knochenstruktur sind regelrecht." in e.report and "gleich hoch" not in e.report
+      and "CCD-Winkel ist im" not in e.report and "kongruent" not in e.report, e.report)
 
 # ── Fall 54: einseitige Prothese ──
 B54 = baustein(54)
 e = I.einsetzen(bericht("beckenübersicht_mit_einseitiger_hüftprothese"), B54, diktat="Becken, Prothese links.")
-check("Fall 54 (Prothese links): nur die Zeile ersetzt, Prothesen-Ergebnis bleibt als 2. Punkt",
+check("Fall 54 (Prothese links): HIPPO-Sätze am Anfang, Prothesen-Ergebnis bleibt als 2. Punkt",
       "## Befund\nGeringer Beckenschiefstand von 4 mm, rechts tieferstehend. Beinlängendifferenz von 6 mm, rechts länger. "
-      "Der LCE-Winkel beträgt rechts 23°.\nSkelett:" in e.report
-      and e.report.endswith("## Ergebnis\n1. Grenzwertige Überdachung des rechten Hüftkopfes.\n2. Regelrechte Lage der "
-                            "Hüftprothese ohne Lockerungszeichen.\nLCE = lateraler Center-Edge-Winkel nach Wiberg. " + ENDE),
+      "Der LCE-Winkel beträgt rechts 23°. Mineralgehalt" in e.report
+      and e.report.endswith("## Ergebnis\n1. Grenzwertige Überdachung des rechten Hüftkopfes.\n2. Unauffällige HTEP.\n"
+                            "LCE = lateraler Center-Edge-Winkel nach Wiberg. " + ENDE),
       e.report)
 check("Fall 54: Prothesen-Prüfzeile des Abholers in der Anzeige",
       any("Hüftprothese" in h and "prüfen" in h for h in I.anzeige_hinweise(B54)), I.anzeige_hinweise(B54))

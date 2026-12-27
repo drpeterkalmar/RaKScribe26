@@ -7045,6 +7045,34 @@
      "intima_media_ab_mm"
     ]
    }
+  },
+  {
+   "id": "georg-standardbefunde-ruecklauf-n3-2712",
+   "titel": "Georgs acht Antworten zu den Standardbefunden: (1) „Beckenübersicht und Hüfte“ = sein Beckentext + sein Hüfttext, doppelte Sätze einmal, Seite der Hüfte aus Leistung/Diktat; auch bei Becken + Hüfte als zwei Leistungen. (2) „Beckenübersicht stehend“ unverändert. (3) Becken mit einseitiger Hüftprothese: sein Text ohne „beidseits“, Seite aus Leistung/Diktat, ohne belegte Seite „einseitiger“ (nie geraten); beidseitig bleibt „beidseits“; der Satz zur nicht operierten Hüfte bleibt. (4) Ganzaufnahme Wirbelsäule: keine Skoliose im Normalbefund. (5) „Iliosakralgelenke a.-p.“ (Standard), nur mit einer belegten Seite „Iliosakralgelenk <Seite> a.-p.“, Text und Ergebnis passend. (6) Skaphoidaufnahme = Text der Kahnbeinserie. (7) Ein gemeinsamer Befund: HWS + Funktion + Neuroforamina, LWS + Funktion + Schrägaufnahmen, Handgelenk + Kahnbeinserie (rg); auffällige Funktionsaufnahme → „Regelrechte Stellung/Ausbiegung“, Treppenphänomen, Bandscheibenfächer und „Bewegungsdiagramm: Normal“ fallen weg, das Diktierte steht unter „Bewegungsdiagramm:“; „Keine pathologische Ventral-/Dorsalverschiebung“ bleibt nach rh11-funktion-auffaellig, solange kein Gleiten diktiert ist. (8) Schilddrüse: sein Text ohne Volumen; diktierte Volumina wörtlich.",
+   "quelle": "Georg Riegler 27.12.2026 08:24 „1. Ja, 2. Beckenübersicht stehend, 3. Wenn nur einseitig beidseits natürlich streichen, 4. Raus, 5. Wenn beide mehrzahl, meist sind es beide, 6. Ja, 7. Ja, 8. Ja“, 08:26 „Ja gleich bauen und aktualisieren“; Sheet Standardbefunde Röntgen Z18, Z32, Z47, Z48, Z53–Z56, Ultraschall Z2 – standardbefunde-ruecklauf-n3",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "pruefwort": {
+    "templates.json": [
+     "der Iliosakralgelenke",
+     "Becken a.-p. (im Stand) mit einseitiger Hüftprothese"
+    ],
+    "source_code/befund_regeln.py": [
+     "def isg_zahl"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "isgZahl"
+    ],
+    "source_code/normalgeruest.py": [
+     "def tep_seite_setzen",
+     "def isg_ansage",
+     "def _nsa_foramen_bleibt"
+    ],
+    "nur_befund_regeln.json": [
+     "hws-neuroforamina",
+     "hand-kahnbein"
+    ]
+   }
   }
  ],
  "verworfen": [

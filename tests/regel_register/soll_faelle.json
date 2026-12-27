@@ -2975,7 +2975,8 @@
     }
    ],
    "kuerzel": "rg",
-   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nDie Gelenkflächen des Iliosakralgelenkes sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung der Iliosakralgelenke."
+   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nDie Gelenkflächen der Iliosakralgelenke sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung der Iliosakralgelenke.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "STB-RO-OBERSCHENKEL_IN_2_EBENEN",
@@ -5831,8 +5832,8 @@
     "nachbefund-nur-offene"
    ],
    "georg_fall": true,
-   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.\n\n\n## Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung.\nHWK: Anzahl, Form, Struktur und Kontur unauffällig. Spatien intervertebralia normal weit.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.\n\n\n## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.",
-   "soll_geaendert": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.\n\n\n## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NB-STUFE3-ERGEBNIS-PATHO",
@@ -7369,10 +7370,11 @@
      "bekannt": true
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Gelenkflächen glatt und kongruent, Gelenkspalten normal weit. Keine Coxarthrosezeichen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes rechts.",
+   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes rechts.",
    "nicht_hinweise": [
     "Seite weder"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "TSK-BECKEN-HUEFTEN-BDS-OEFFNEN",
@@ -7403,10 +7405,11 @@
      "bekannt": true
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Gelenkflächen glatt und kongruent, Gelenkspalten normal weit. Keine Coxarthrosezeichen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes beidseits.",
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes beidseits.",
    "nicht_hinweise": [
     "Seite weder"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "TSK-BECKEN-HUEFT-TEP-LI-OEFFNEN",
@@ -7437,10 +7440,11 @@
      "bekannt": true
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\nHüft-TEP (prothetisch versorgt): Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Regelrechte knöcherne Integration. Ungehinderte Abduktion.\nWeichteile: Keine pathologischen Verkalkungen.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach linksseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP links.",
    "nicht_hinweise": [
     "Seite weder"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "TSK-KNIE-LI-OEFFNEN",
@@ -7526,11 +7530,12 @@
      "text": "Seite links."
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\nHüft-TEP (prothetisch versorgt): Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Regelrechte knöcherne Integration. Ungehinderte Abduktion.\nWeichteile: Keine pathologischen Verkalkungen.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach linksseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP links.",
    "nicht_hinweise": [
     "Seite weder"
    ],
-   "soll_ziel": null
+   "soll_ziel": null,
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "FK-LWS-CAS-FUNKTION-OEFFNEN",
@@ -9338,8 +9343,8 @@
      "text": "Zweitens kein Nachweis einer Neuroforamenstenose."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Geringgradige Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringgradige Osteochondrose C5/C6.\n\n\n## Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung.\nHWK: Ansonsten Anzahl, Form, Struktur und Kontur unauffällig.\nPars interarticularis und Processus articulares: Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit. Kein Nachweis einer Neuroforamenstenose.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.\n\n## Ergebnis\nKein Nachweis einer Neuroforamenstenose.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae. Geringgradige Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit. Kein Nachweis einer Neuroforamenstenose.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringgradige Osteochondrose C5/C6.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NB-N8-WEICHTEIL-ANSONSTEN",
@@ -9679,8 +9684,8 @@
      "text": "Drittens kein Nachweis einer Neuroforamenstenose."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Mäßiggradige Unkovertebralgelenksarthrose C5/C6. Geringgradige Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradige Osteochondrose C5/C6.\n2. Mäßiggradige Unkovertebralgelenksarthrose C5/C6.\n\n\n## Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule\n\n## Befund\nHWS: Regelrechte Stellung.\nHWK: Ansonsten Anzahl, Form, Struktur und Kontur unauffällig.\nPars interarticularis und Processus articulares: Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit. Kein Nachweis einer Neuroforamenstenose.\nWeichteilschatten: Unauffällig, ohne pathologische Verkalkungen oder Fremdkörper.\n\n## Ergebnis\nKein Nachweis einer Neuroforamenstenose.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae. Geringgradige Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten. Mäßiggradige Unkovertebralgelenksarthrose C5/C6.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit. Kein Nachweis einer Neuroforamenstenose.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradige Osteochondrose C5/C6.\n2. Mäßiggradige Unkovertebralgelenksarthrose C5/C6.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NB-N8-KL-SOWIE",
@@ -9708,7 +9713,8 @@
      "text": "Hochgradige Coxarthrose links sowie geringgradig rechts."
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Links aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Hochgradige Coxarthrose links (Arthrose Grad 4 nach Kellgren & Lawrence).\n2. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Links aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Hochgradige Coxarthrose links (Arthrose Grad 4 nach Kellgren & Lawrence).\n2. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NB-N8-LK-ANSONSTEN-DIKTIERT",
@@ -10425,7 +10431,8 @@
      "text": "Zweitens im Übrigen unauffälliger Befund."
     }
    ],
-   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Kein Infiltratnachweis. Mäßige fibrotisch- emphysematische Lungengerüstveränderungen. Keine Stauungszeichen. Kein Pleuraerguss. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMäßige fibrotisch- emphysematische Lungengerüstveränderungen.\n\n\n## Sonografie Schilddrüse\n\n## Befund\nVerglichen zur Voruntersuchung stationärer 9 mm bzw. 6 mm großer in erster Linie Adenomknoten im linken Schilddrüsenlappen. Schilddrüse: Unverändert insgesamt verkleinertes Organ (6 ml). Isthmus unauffällig.\nParenchym: Ansonsten homogen, echonormal. Keine Mehrperfusion in der Farbdoppler-Sonografie.\nUmgebung: Keine pathologisch vergrößerten Hals-Lymphknoten. Gute Schluckverschieblichkeit.\n\n## Ergebnis\n1. Verglichen zur Voruntersuchung stationärer 9 mm bzw. 6 mm großer in erster Linie Adenomknoten im linken Schilddrüsenlappen.\n2. Gute Schluckverschieblichkeit.\n\n\n## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Unveränderte Cholezystolithiasis ohne Hinweis auf Cholezystitis oder Cholestase. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nUnveränderte Cholezystolithiasis ohne Hinweis auf Cholezystitis oder Cholestase.\n\n\n## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nDie Arteria carotis externa, Arteria carotis interna und Arteria carotis communis kommen beidseits sonomorphologisch unauffällig zur Darstellung. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar. Der Intima-Media-Komplex mit < 0,9 mm im Normbereich gelegen.\n\n## Ergebnis\nUnauffälliger Befund."
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Kein Infiltratnachweis. Mäßige fibrotisch- emphysematische Lungengerüstveränderungen. Keine Stauungszeichen. Kein Pleuraerguss. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMäßige fibrotisch- emphysematische Lungengerüstveränderungen.\n\n\n## Sonografie Schilddrüse\n\n## Befund\nVerglichen zur Voruntersuchung stationärer 9 mm bzw. 6 mm großer in erster Linie Adenomknoten im linken Schilddrüsenlappen. Der Isthmus normal breit. Gute Schluckverschieblichkeit. Farbdopplersonographisch keine Auffälligkeiten. Unverändert insgesamt verkleinertes Organ (6 ml).\n\n## Ergebnis\nVerglichen zur Voruntersuchung stationärer 9 mm bzw. 6 mm großer in erster Linie Adenomknoten im linken Schilddrüsenlappen.\n\n\n## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Unveränderte Cholezystolithiasis ohne Hinweis auf Cholezystitis oder Cholestase. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Der Uterus von normaler Form, Größe und Struktur.\n\n## Ergebnis\nUnveränderte Cholezystolithiasis ohne Hinweis auf Cholezystitis oder Cholestase.\n\n\n## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nDie Arteria carotis externa, Arteria carotis interna und Arteria carotis communis kommen beidseits sonomorphologisch unauffällig zur Darstellung. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar. Der Intima-Media-Komplex mit < 0,9 mm im Normbereich gelegen.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NB-N9-SONO-TITEL-SEITEN",
@@ -11247,8 +11254,8 @@
      "text": "Atlantodentalarthrose. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung. Kein pathologisches Wirbelgleiten."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Der Spinalkanal ist normal weit.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten. Verschmälerung der Intervertebralräume C5/C6 und C6/C7 mit Sklerosierung der Deck- und Grundplatten sowie Bewegungseinschränkung.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Mineralgehalt und Knochenstruktur sind unauffällig. Atlantodentalarthrose. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Der Spinalkanal ist normal weit.\nHWS: Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Kein pathologisches Wirbelgleiten. Verschmälerung der Intervertebralräume C5/C6 und C6/C7 mit Sklerosierung der Deck- und Grundplatten sowie Bewegungseinschränkung.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Atlantodentalarthrose.\n2. Osteochondrose C5/C6 und C6/C7 mit Bewegungseinschränkung.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NB-N11-PROTHESE-FREMDKOERPER",
@@ -12939,8 +12946,8 @@
      "text": "Osteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten sowie Bewegungseinschränkung in Anteflexion. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nOsteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten sowie Bewegungseinschränkung in Anteflexion. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nOsteochondrose C5/C6 mit Bewegungseinschränkung in Anteflexion.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NS-HWS-FUNKTION-BEWEGUNG-KP",
@@ -13991,8 +13998,8 @@
      "text": "geringgradige Coxarthrose links und mäßiggradige rechts geringe kaudal betonte Sakroiliakalgelenksarthrose beidseits geringe Fibroostosen am Trochanter major beidseits"
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Geringe Fibroostosen am Trochanter major beidseits.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung.\nGeringe kaudal betonte SI-Gelenksarthrose beidseits.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.",
-   "soll_geaendert": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe Fibroostosen am Trochanter major beidseits. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Keine intra- oder periartikulären Verkalkungen. Geringe kaudal betonte SI-Gelenksarthrose beidseits. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NSE-RH22-COX-ISG-BDS-KP",
@@ -14024,10 +14031,10 @@
      "text": "geringgradige Coxarthrose links und mäßiggradige rechts geringe kaudal betonte Sakroiliakalgelenksarthrose beidseits geringe Fibroostosen am Trochanter major beidseits"
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Geringe Fibroostosen am Trochanter major beidseits.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.\nGeringe kaudal betonte SI-Gelenksarthrose beidseits.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.",
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe Fibroostosen am Trochanter major beidseits. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung. Keine intra- oder periartikulären Verkalkungen. Geringe kaudal betonte SI-Gelenksarthrose beidseits. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.",
    "browser": false,
    "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)",
-   "soll_geaendert": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NSE-RH22-COX-ISG-LINKS",
@@ -14057,8 +14064,8 @@
      "text": "Geringgradige Coxarthrose links. Geringe Sakroiliakalgelenksarthrose links."
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nGeringe SI-Gelenksarthrose links.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links.",
-   "soll_geaendert": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose links. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NSE-RH22-COX-ISG-LINKS-KP",
@@ -14089,10 +14096,10 @@
      "text": "Geringgradige Coxarthrose links. Geringe Sakroiliakalgelenksarthrose links."
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nGeringe SI-Gelenksarthrose links.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links.",
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Geringe SI-Gelenksarthrose links. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Geringe SI-Gelenksarthrose links.",
    "browser": false,
    "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)",
-   "soll_geaendert": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NSE-RH12-PNEUMOTHORAX",
@@ -14215,8 +14222,8 @@
      "text": "Mäßiggradige Coxarthrose links."
     }
    ],
-   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\nMäßiggradige Coxarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).",
-   "soll_geaendert": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nMäßiggradige Coxarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "NSE-KOMBI-BECKEN-HUEFTE-LI-KP",
@@ -15742,8 +15749,8 @@
     "rh9-senf-verschmelzen"
    ],
    "herkunft": "Georg Riegler 20.12.2026 (Übung, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2 (VM-Abgabe maskiert, Soll = Ausgabe nach Fix, von Hand geprüft) – angepasst: Georg 26.12.2026 (kaiscribe-gelerntes-einbauen-n2)",
-   "soll": "## Kniegelenk beidseits in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits. Normale Breite der Kompakta. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits.\n2. Geringgradige Gonarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n\n## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, links tieferstehend. Beinlängendifferenz von 6 mm, links länger. Der LCE-Winkel beträgt links 40°. Der AI-Winkel beträgt rechts −2°.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Links mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Vermehrte Überdachung beider Hüftköpfe.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "soll_geaendert": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Vermehrte Überdachung beider Hüftköpfe.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
+   "soll": "## Kniegelenk beidseits in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits. Normale Breite der Kompakta. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. 5 mm Fibroostose am Quadrizepssehnenansatz beidseits.\n2. Geringgradige Gonarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n\n\n## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 4 mm, links tieferstehend. Beinlängendifferenz von 6 mm, links länger. Der LCE-Winkel beträgt links 40°. Der AI-Winkel beträgt rechts −2°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Links mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Geringgradige Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Vermehrte Überdachung beider Hüftköpfe.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg, AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "RH17-MAMMASONO-PUNKTE-MM",
@@ -16084,8 +16091,8 @@
     "rh9-marke-rest"
    ],
    "herkunft": "Georg Riegler 20.12.2026 (Übung, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2 (VM-Abgabe maskiert, Soll = Ausgabe nach Fix, von Hand geprüft) – angepasst: Georg 26.12.2026 (kaiscribe-gelerntes-einbauen-n2)",
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 3 mm, rechts tieferstehend. Beinlängendifferenz von 19 mm, rechts länger. Der AI-Winkel beträgt links 12°.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Geringe Fibroostosen am Trochanter major beidseits.\nHüftgelenke: Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung.\nGeringe kaudal betonte SI-Gelenksarthrose beidseits.\nSymphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.\n5. Steiles Pfannendach links.\n6. Beinlängendifferenz von 19 mm, rechts länger.\nAnmerkung: AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "soll_geaendert": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Steiles Pfannendach links.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 3 mm, rechts tieferstehend. Beinlängendifferenz von 19 mm, rechts länger. Der AI-Winkel beträgt links 12°. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe Fibroostosen am Trochanter major beidseits. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Keine intra- oder periartikulären Verkalkungen. Geringe kaudal betonte SI-Gelenksarthrose beidseits. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.\n5. Steiles Pfannendach links.\n6. Beinlängendifferenz von 19 mm, rechts länger.\nAnmerkung: AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "RH23-TEP-LOCKERUNG-PNEU",
@@ -16826,13 +16833,14 @@
    "seitenregel_modus": "voll",
    "browser": false,
    "soll_risiko": [],
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\nGeringgradige Coxarthrose beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nGeringgradige Coxarthrose beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).",
    "nicht_hinweise": [
     "Seite Leistung",
     "Leistung beidseits",
     "Leistung einseitig",
     "Seite: diktiert"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "SEITE-P4-GANZBEIN-KNIE",
@@ -18165,7 +18173,8 @@
      }
     ]
    },
-   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Coxarthrose links.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\nCoxarthrose links."
+   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Coxarthrose links. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nCoxarthrose links.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "BILD-BECKEN-HUEFTE-SEITENLOS",
@@ -18229,10 +18238,11 @@
      }
     ]
    },
-   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nRegelrechter Sitz der Prothese. Coxarthrose links.\nHüft-TEP (prothetisch versorgt): Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Regelrechte knöcherne Integration. Ungehinderte Abduktion.\nWeichteile: Keine pathologischen Verkalkungen.\n\n## Ergebnis\n1. Regelrechter Sitz der Prothese.\n2. Coxarthrose links.",
+   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach einseitiger Hüft-Totalendoprothese (Hüft-TEP). Regelrechter Sitz der Prothese. Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nCoxarthrose links.\n\n## Ergebnis\n1. Regelrechter Sitz der Prothese.\n2. Coxarthrose links.",
    "nicht_hinweise": [
     "Seite weder in der CAS-Leistung"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "BILD-GANZBEIN-KNIE",
@@ -19495,7 +19505,8 @@
     "rh11-funktion-auffaellig"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Anterolisthese L4/L5 mit 4 mm.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Aufgehobenes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Aufgehobenes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Anterolisthese L4/L5 mit 4 mm.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens."
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Anterolisthese L4/L5 mit 4 mm.\nBewegungsdiagramm: Aufgehobenes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Aufgehobenes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Anterolisthese L4/L5 mit 4 mm.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "A2512-RH11-NORM",
@@ -19569,8 +19580,8 @@
     "rh11-funktion-auffaellig"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\n2. Osteochondrose C5/C6.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\n2. Osteochondrose C5/C6.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "A2512-HWSF2",
@@ -19600,8 +19611,8 @@
     "rh11-funktion-auffaellig"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\n2. Osteochondrose C5/C6.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\n\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\n2. Osteochondrose C5/C6.",
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "A2512-LWSF",
@@ -20599,23 +20610,26 @@
          1,
          2,
          3,
-         5,
+         4,
          "Geringe Fibroostosen am Trochanter major beidseits.",
-         "Ansonsten kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.",
-         "Hüftgelenke: Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
+         "Ansonsten sind die kortikalen Randkonturen normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen.",
+         "Ordnungsgemäße Stellung des rechten Hüftkopfes.",
+         "Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
          "Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.",
+         8,
          "Geringe kaudal betonte SI-Gelenksarthrose beidseits.",
-         "Symphysenspalt: Normal weit, glatt und scharf begrenzt.",
-         10
+         "Der Symphysenspalt ist normal weit, glatt und scharf begrenzt.",
+         10,
+         11
         ],
         "ergebnis": [
-         "Mäßiggradige Coxarthrose rechts.",
-         "Geringgradige Coxarthrose links.",
+         "Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+         "Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).",
          "Geringe kaudal betonte SI-Gelenksarthrose beidseits.",
          "Geringe Fibroostosen am Trochanter major beidseits.",
-         11,
          12,
-         13
+         13,
+         14
         ]
        }
       },
@@ -20629,23 +20643,26 @@
          1,
          2,
          3,
-         5,
+         4,
          "Geringe Fibroostosen am Trochanter major beidseits.",
-         "Ansonsten kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.",
-         "Hüftgelenke: Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
+         "Ansonsten sind die kortikalen Randkonturen normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen.",
+         "Ordnungsgemäße Stellung des rechten Hüftkopfes.",
+         "Rechts mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
          "Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.",
-         "Iliosakralgelenke: Geringe, kaudal betonte degenerative Veränderungen der SI-Gelenke beidseits.",
-         "Symphysenspalt: Normal weit, glatt und scharf begrenzt.",
-         10
+         8,
+         "Geringe, kaudal betonte degenerative Veränderungen der SI-Gelenke beidseits.",
+         "Der Symphysenspalt ist normal weit, glatt und scharf begrenzt.",
+         10,
+         11
         ],
         "ergebnis": [
-         "Mäßiggradige Coxarthrose rechts.",
-         "Geringgradige Coxarthrose links.",
+         "Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+         "Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).",
          "Geringe kaudal betonte SI-Gelenksarthrose beidseits.",
          "Geringe Fibroostosen am Trochanter major beidseits.",
-         11,
          12,
-         13
+         13,
+         14
         ]
        }
       },
@@ -20735,11 +20752,11 @@
     "zeit": "2026-12-18T08:50:10",
     "senf_befund": "unauffaellig"
    },
-   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 3 mm, rechts tieferstehend. Beinlängendifferenz von 19 mm, rechts länger. Der AI-Winkel beträgt links 12°. Mineralgehalt und Knochenstruktur regelrecht. Geringe Fibroostosen am Trochanter major beidseits. Ansonsten kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen. Hüftgelenke: Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Iliosakralgelenke: Geringe, kaudal betonte degenerative Veränderungen der SI-Gelenke beidseits. Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.\n5. Steiles Pfannendach links.\n6. Beinlängendifferenz von 19 mm, rechts länger.\nAnmerkung: AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nGeringer Beckenschiefstand von 3 mm, rechts tieferstehend. Beinlängendifferenz von 19 mm, rechts länger. Der AI-Winkel beträgt links 12°. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe Fibroostosen am Trochanter major beidseits. Ansonsten sind die kortikalen Randkonturen normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Ordnungsgemäße Stellung des rechten Hüftkopfes. Rechts mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Links geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Geringe, kaudal betonte degenerative Veränderungen der SI-Gelenke beidseits. Der Symphysenspalt ist normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\n1. Mäßiggradige Coxarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Geringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence).\n3. Geringe kaudal betonte SI-Gelenksarthrose beidseits.\n4. Geringe Fibroostosen am Trochanter major beidseits.\n5. Steiles Pfannendach links.\n6. Beinlängendifferenz von 19 mm, rechts länger.\nAnmerkung: AI = Acetabulumindex nach Tönnis. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
    "soll_ganz": {
     "weg": "repariert"
    },
-   "soll_geaendert": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "GANZ-RH25-EIN-PUNKT",
@@ -24937,9 +24954,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen mit zusätzlichen Schrägaufnahmen\n\n## Befund\nHarmonische Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander normal. Mineralgehalt und Knochenstruktur sind regelrecht. Die Abgänge der Bogenwurzeln und die Dorn-, Quer- und Gelenkfortsätze sind regulär konfiguriert. Die Zwischenwirbelräume und der Spinalkanal sind normal weit. Spondylolyse L5 beidseits. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander. In den abgebildeten Weichteilen kein Hinweis auf Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nSpondylolyse L5 beidseits.",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit zusätzlichen Schrägaufnahmen\n\n## Befund\nHarmonische Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander normal. Mineralgehalt und Knochenstruktur sind regelrecht. Die Abgänge der Bogenwurzeln und die Dorn-, Quer- und Gelenkfortsätze sind regulär konfiguriert. Die Zwischenwirbelräume und der Spinalkanal sind normal weit. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander. Spondylolyse L5 beidseits. In den abgebildeten Weichteilen kein Hinweis auf Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nSpondylolyse L5 beidseits.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "LB2-LWS-SCHRAEG-3",
@@ -25057,9 +25075,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Brustwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Die mitdargestellten Anteile der Rippen sind unauffällig. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper. Physiologische, gleichgerichtete Form der Diskusräume bei den Beugeaufnahmen. Eingeschränkte Beweglichkeit. In den abgebildeten Weichteilen keine röntgenschattengebenden Fremdkörper.\n\n## Ergebnis\nEingeschränkte Beweglichkeit.",
+   "soll": "## Brustwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nHarmonische Kyphose der Brustwirbelsäule. Die BWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Die mitdargestellten Anteile der Rippen sind unauffällig. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper. Eingeschränkte Beweglichkeit. In den abgebildeten Weichteilen keine röntgenschattengebenden Fremdkörper.\n\n## Ergebnis\nEingeschränkte Beweglichkeit.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "LB2-BWS-FUNKTION-3",
@@ -25717,9 +25736,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nDie Gelenkflächen des Iliosakralgelenkes sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper. Keine Sakroiliitis.\n\n## Ergebnis\nRegelrechte Darstellung der Iliosakralgelenke.",
+   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nDie Gelenkflächen der Iliosakralgelenke sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper. Keine Sakroiliitis.\n\n## Ergebnis\nRegelrechte Darstellung der Iliosakralgelenke.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   {
    "id": "LB2-SAKRUM-LINIEN-1",
@@ -41737,6 +41757,1108 @@
    "soll": "## Sprunggelenk rechts in 2 Ebenen mit Fuß\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel. Glatte und scharfe Abgrenzung der kongruenten Gelenkflächen. Normal weiter Gelenkspalt. Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Plantarer Fersensporn rechts. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPlantarer Fersensporn rechts.",
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "SR3-BUEH-KOMBI-RE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 1 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes rechts."
+  },
+  {
+   "id": "SR3-BUEH-EINE-LEISTUNG",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 1 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bühü",
+     "text": "Becken + Hüften bds. axial",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_und_hüfte",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes beidseits."
+  },
+  {
+   "id": "SR3-BUEH-KOMBI-LI",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 1 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hül",
+     "text": "Hüftgelenk links",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes links."
+  },
+  {
+   "id": "SR3-BUEH-KP",
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 1 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bühü",
+     "text": "Becken + Hüften bds. axial",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_und_hüfte",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft",
+   "soll": "## Beckenübersicht und Hüfte beidseits\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens und des Hüftgelenkes beidseits."
+  },
+  {
+   "id": "SR3-BUEST-UNVERAENDERT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 2 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens."
+  },
+  {
+   "id": "SR3-TEP-RE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 3 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüpr",
+     "text": "Hüfte re./Endoproth.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht und Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach rechtsseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP rechts."
+  },
+  {
+   "id": "SR3-TEP-LI",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 3 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüpl",
+     "text": "Hüfte li./Endoproth.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "links",
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach linksseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP links."
+  },
+  {
+   "id": "SR3-TEP-BDS",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 3 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüpb",
+     "text": "Hüfte bds./Endoproth.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach beidseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen beidseits in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Beidseits ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP bds."
+  },
+  {
+   "id": "SR3-TEP-OHNE-SEITE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 3 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Beckenübersicht und Hüftgelenk in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach einseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP."
+  },
+  {
+   "id": "SR3-TEP-SEITE-DIKTIERT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 3 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "HTEP links unauffällig."
+    }
+   ],
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach linksseitiger Hüft-Totalendoprothese (Hüft-TEP). HTEP links unauffällig. Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens. Unauffällige HTEP links."
+  },
+  {
+   "id": "SR3-TEP-NACHBARSEITE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 3 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "bü",
+     "text": "Becken",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringgradige Coxarthrose links."
+    }
+   ],
+   "soll": "## Beckenübersicht und Hüftgelenk links in 2 Ebenen\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach einseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nGeringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung.\n\n## Ergebnis\nGeringgradige Coxarthrose links (Arthrose Grad 2 nach Kellgren & Lawrence)."
+  },
+  {
+   "id": "SR3-WS-GANZ-AP",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 4 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws",
+     "text": "WS Ganzaufn. ap + stl. geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzaufnahme_der_wirbelsäule_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nNormaler Achsenverlauf. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die Bandscheibenräume normal hoch. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Spatien intervertebralia und Canalis spinalis normal weit.\nLWS:\nAnnähernd achsengerechte Stellung. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Die Abschlussplatten und Corticalis allseits regelrecht. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\nRegelrechte Darstellung der Wirbelsäule."
+  },
+  {
+   "id": "SR3-WS-GANZ-SEITLICH",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 4 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws2",
+     "text": "Gesamte Wirbelsäule seitl.geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "wirbelsäule_gesamt",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nNormaler Achsenverlauf. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die Bandscheibenräume normal hoch. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Spatien intervertebralia und Canalis spinalis normal weit.\nLWS:\nAnnähernd achsengerechte Stellung. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Die Abschlussplatten und Corticalis allseits regelrecht. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\nRegelrechte Darstellung der Wirbelsäule."
+  },
+  {
+   "id": "SR3-WS-GANZ-KP",
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 4 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws",
+     "text": "WS Ganzaufn. ap + stl. geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzaufnahme_der_wirbelsäule_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft",
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nNormaler Achsenverlauf. Alle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die Bandscheibenräume normal hoch. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Spatien intervertebralia und Canalis spinalis normal weit.\nLWS:\nAnnähernd achsengerechte Stellung. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Die Abschlussplatten und Corticalis allseits regelrecht. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\nRegelrechte Darstellung der Wirbelsäule."
+  },
+  {
+   "id": "SR3-WS-GANZ-SKOLIOSE-DIKTIERT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 4 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "gws",
+     "text": "WS Ganzaufn. ap + stl. geteilt",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "ganzaufnahme_der_wirbelsäule_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Linkskonvexe Skoliose der LWS mit einem Cobb-Winkel von 12 Grad."
+    }
+   ],
+   "soll": "## Gesamte Wirbelsäule\n\n## Befund\nHWS:\nAlle Wirbelkörper von normaler Form und Höhe. Die Knochenstruktur unauffällig. Die Bandscheibenräume normal hoch. Die kleinen Zwischenwirbelgelenke ohne Auffälligkeiten. Der Cervicalkanal normal weit. Der Dens median, die Kopfgelenke o. B.\nBWS:\nHarmonische Kyphose. Wirbelkörper nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur unauffällig. Spatien intervertebralia und Canalis spinalis normal weit.\nLWS:\nLinkskonvexe Skoliose der LWS mit einem Cobb-Winkel von 12 Grad. Anzahl und Höhe der Lendenwirbelkörper regelrecht. Das dorsale Alignement ist erhalten. Die Abschlussplatten und Corticalis allseits regelrecht. Kein Nachweis von Facettengelenksarthrosen. Kein Nachweis von Discopathien.\n\n## Ergebnis\nLinkskonvexe Skoliose der LWS mit einem Cobb-Winkel von 12 Grad."
+  },
+  {
+   "id": "SR3-ISG-OHNE-SEITE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 5 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "isg",
+     "text": "Iliosacralgelenke",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "iliosakralgelenke_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nDie Gelenkflächen der Iliosakralgelenke sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung der Iliosakralgelenke."
+  },
+  {
+   "id": "SR3-ISG-RECHTS",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 5 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "isgr",
+     "text": "Iliosacralgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "iliosakralgelenke_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Iliosakralgelenk rechts a.-p.\n\n## Befund\nDie Gelenkflächen des Iliosakralgelenkes sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Iliosakralgelenkes rechts."
+  },
+  {
+   "id": "SR3-ISG-LINKS-DIKTAT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 5 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "isg",
+     "text": "Iliosacralgelenke",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "iliosakralgelenke_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Iliosakralgelenk links unauffällig."
+    }
+   ],
+   "soll": "## Iliosakralgelenk links a.-p.\n## Befund\nDie Gelenkflächen des Iliosakralgelenkes sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung des Iliosakralgelenkes links."
+  },
+  {
+   "id": "SR3-ISG-BEIDE-DIKTIERT",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 5 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "isg",
+     "text": "Iliosacralgelenke",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "iliosakralgelenke_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Iliosakralgelenk rechts unauffällig. Iliosakralgelenk links unauffällig."
+    }
+   ],
+   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nDie Gelenkflächen der Iliosakralgelenke sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nRegelrechte Darstellung der Iliosakralgelenke."
+  },
+  {
+   "id": "SR3-ISG-SAKROILIITIS-GEGEN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 5 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "isg",
+     "text": "Iliosacralgelenke",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "iliosakralgelenke_a-p",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sakroiliitis beidseits."
+    }
+   ],
+   "soll": "## Iliosakralgelenke a.-p.\n\n## Befund\nSakroiliitis beidseits. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.\n\n## Ergebnis\nSakroiliitis beidseits."
+  },
+  {
+   "id": "SR3-SKAPHOID",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 6 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "skap",
+     "text": "Skaphoidaufnahme rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "skaphoidaufnahme",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Skaphoidaufnahme rechts\n\n## Befund\nForm, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind normal geformt sowie glatt und scharf begrenzt. Die mitabgebildeten Skelettanteile sind unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Os scaphoideum rechts."
+  },
+  {
+   "id": "SR3-KAHNBEIN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 6 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "kahnr",
+     "text": "Kahnbeinserie rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "naviculareserie",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Kahnbeinserie rechts\n\n## Befund\nForm, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind normal geformt sowie glatt und scharf begrenzt. Die mitabgebildeten Skelettanteile sind unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Os scaphoideum rechts."
+  },
+  {
+   "id": "SR3-HWS-FUNKTION",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fhws",
+     "text": "Funktionsaufnahmen HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS. Kein Hinweis auf eine segmentale Instabilität."
+  },
+  {
+   "id": "SR3-HWS-FORAMINA",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS."
+  },
+  {
+   "id": "SR3-HWS-FUNKTION-FORAMINA",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der HWS. Kein Hinweis auf eine segmentale Instabilität."
+  },
+  {
+   "id": "SR3-HWS-FF-AUFFAELLIG",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nEingeschränkte Beweglichkeit in Anteflexion und Retroflexion."
+  },
+  {
+   "id": "SR3-LWS-FS-INSTABIL",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lwss",
+     "text": "LWS mit Schrägaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Instabilität L4/L5."
+    }
+   ],
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Schrägaufnahmen\n\n## Befund\nHarmonische Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander normal. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt begrenzt. Die Abgänge der Bogenwurzeln und die Dorn-, Quer- und Gelenkfortsätze sind regulär konfiguriert. Die Zwischenwirbelräume und der Spinalkanal sind normal weit. Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander.\nBewegungsdiagramm: Instabilität L4/L5.\nIn den abgebildeten Weichteilen kein Hinweis auf Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nInstabilität L4/L5."
+  },
+  {
+   "id": "SR3-HWS-FF-GLEITEN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ventrolisthese C4 gegenüber C5 von 3 mm bei Anteflexion."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Ventrolisthese C4/C5 von 3 mm bei Anteflexion.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nVentrolisthese C4/C5 von 3 mm bei Anteflexion."
+  },
+  {
+   "id": "SR3-HWS-FF-OSTEOCHONDROSE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrose C5/C6."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae. Verschmälerung des Intervertebralraums C5/C6 mit Sklerosierung der Deck- und Grundplatten.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nOsteochondrose C5/C6."
+  },
+  {
+   "id": "SR3-HWS-FF-FORAMENSTENOSE",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Foramenstenose C5/C6 rechts."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Regelrechte Stellung in maximaler Ante- und Retroflexion. Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae. Foramenstenose C5/C6 rechts.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\n\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nForamenstenose C5/C6 rechts."
+  },
+  {
+   "id": "SR3-LWS-FUNKTION-SCHRAEG",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lwss",
+     "text": "LWS mit Schrägaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Schrägaufnahmen\n\n## Befund\nHarmonische Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander normal. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt begrenzt. Die Abgänge der Bogenwurzeln und die Dorn-, Quer- und Gelenkfortsätze sind regulär konfiguriert. Die Zwischenwirbelräume und der Spinalkanal sind normal weit. Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nIn den abgebildeten Weichteilen kein Hinweis auf Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nRegelrechte Darstellung der LWS. Regelrechte Darstellung der Interartikularportionen der LWK. Kein Hinweis auf eine segmentale Instabilität."
+  },
+  {
+   "id": "SR3-LWS-FS-AUFFAELLIG",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lwss",
+     "text": "LWS mit Schrägaufnahmen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion."
+    }
+   ],
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Schrägaufnahmen\n\n## Befund\nHarmonische Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander normal. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt begrenzt. Die Abgänge der Bogenwurzeln und die Dorn-, Quer- und Gelenkfortsätze sind regulär konfiguriert. Die Zwischenwirbelräume und der Spinalkanal sind normal weit. Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.\nIn den abgebildeten Weichteilen kein Hinweis auf Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nEingeschränkte Beweglichkeit in Anteflexion und Retroflexion."
+  },
+  {
+   "id": "SR3-HANDGELENK-KAHNBEIN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hagr",
+     "text": "Handgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "kahnr",
+     "text": "Kahnbeinserie rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "naviculareserie",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Handgelenk rechts in 2 Ebenen und Kahnbeinserie\n\n## Befund\nNach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes. Die Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Form, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Die mitabgebildeten Anteile von Radius, Ulna und der Metakarpalia sind unauffällig. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nRegelrechte Darstellung des Handgelenkes rechts. Regelrechte Darstellung des Os scaphoideum."
+  },
+  {
+   "id": "SR3-HANDGELENK-KAHNBEIN-FRAKTUR",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hagr",
+     "text": "Handgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "handgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "kahnr",
+     "text": "Kahnbeinserie rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "naviculareserie",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Nicht dislozierte Fraktur des Os scaphoideum rechts."
+    }
+   ],
+   "soll": "## Handgelenk rechts in 2 Ebenen und Kahnbeinserie\n\n## Befund\nDie Stellung der einzelnen Handwurzelknochen zueinander, zu den Metakarpalia sowie zu Radius und Ulna ist ordnungsgemäß. Die Gelenkflächen sind regulär geformt. Normal weite Gelenkspalten. Nicht dislozierte Fraktur des Os scaphoideum rechts. Die Scapholunäre Distanz regelrecht. Neutralstellung der Ulna. Regelrechte Weichteilverhältnisse ohne röntgenschattengebende Fremdkörper oder Verkalkungen.\n\n## Ergebnis\nNicht dislozierte Fraktur des Os scaphoideum rechts."
+  },
+  {
+   "id": "SR3-SCHILDDRUESE-OHNE-VOLUMEN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 8 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "ussd",
+     "text": "Sono Schilddrüse",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_schilddrüse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Sonografie Schilddrüse\n\n## Befund\nBeide Schilddrüsenlappen von normaler Form und Größe. Der Isthmus normal breit. Gute Schluckverschieblichkeit. Farbdopplersonographisch keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund."
+  },
+  {
+   "id": "SR3-SCHILDDRUESE-MIT-VOLUMEN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 8 (standardbefunde-ruecklauf-n3), Soll geprüft",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "ussd",
+     "text": "Sono Schilddrüse",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": null,
+     "vorlage": "sonografie_schilddrüse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Volumen des rechten Schilddrüsenlappens 8 ml, des linken 7 ml."
+    }
+   ],
+   "soll": "## Sonografie Schilddrüse\n\n## Befund\nVolumen des rechten Schilddrüsenlappens 8 ml, des linken 7 ml. Der Isthmus normal breit. Gute Schluckverschieblichkeit. Farbdopplersonographisch keine Auffälligkeiten.\n\n## Ergebnis\nVolumen des rechten Schilddrüsenlappens 8 ml, des linken 7 ml."
   }
  ]
 }

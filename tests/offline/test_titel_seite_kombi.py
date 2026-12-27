@@ -174,7 +174,7 @@ for zif in (1, 2):                                  # HIPPO an der Becken- bzw. 
           titel(g.text) == ["Beckenübersicht und Hüftgelenk rechts in 2 Ebenen"], titel(g.text))
     check(f"HIPPO (Ziffer {zif}): Beckenschiefstand-Satz im Befund", "Beckenschiefstand von 7 mm" in befund(g.text),
           befund(g.text))
-    check(f"HIPPO (Ziffer {zif}): ISG/Symphyse bleibt", "Iliosakralgelenke und Symphysenspalt" in befund(g.text),
+    check(f"HIPPO (Ziffer {zif}): ISG/Symphyse bleibt", "Das Iliosakralgelenk und der Symphysenspalt" in befund(g.text),
           befund(g.text))
     check(f"HIPPO (Ziffer {zif}): HIPPO-Ergebnis als Ergebnis", ergebnis(g.text).startswith("Grenzwertige Überdachung"),
           ergebnis(g.text))
@@ -189,6 +189,7 @@ for alt, neu in (("## Hüftprothese", "## Hüftgelenk in 2 Ebenen"), ("## Hüftp
                  ("## Becken a.-p. (im Stand) mit beidseitiger Hüftprothese",
                   "## Beckenübersicht und Hüftgelenke beidseits in 2 Ebenen"),
                  ("## Beckenübersicht mit einseitiger Hüftprothese", "## Beckenübersicht und Hüftgelenk in 2 Ebenen"),
+                 ("## Becken a.-p. (im Stand) mit einseitiger Hüftprothese", "## Beckenübersicht und Hüftgelenk in 2 Ebenen"),
                  ("## Hüftgelenk rechts in 2 Ebenen", "## Hüftgelenk rechts in 2 Ebenen"),
                  ("## Kniegelenk links in 2 Ebenen", "## Kniegelenk links in 2 Ebenen")):
     check(f"titel_normieren: {alt[3:]} → {neu[3:]}", ng.titel_normieren(alt + "\n\n## Befund\nx")[0].split("\n")[0] == neu,

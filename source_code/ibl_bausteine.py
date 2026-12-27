@@ -2037,6 +2037,12 @@ def _hippo_befund(block, saetze, alte=()):
     return block
 
 
+def _hippo_tep_rest(satz):
+    """„Regelrechte Darstellung des Beckens. Unauffällige HTEP links.“ (Georg 27.12.2026): HIPPO ersetzt nur die Aussage zum
+    Becken, die zur Prothese bleibt."""
+    return " ".join(m for m in re.findall(r"[^.]*\bHTEP\b[^.]*\.?(?:s\.)?", satz or "")).strip()
+
+
 def _hippo_ergebnis(zeilen, a, punkte, schluss, b, hinweise, normal=_HIPPO_ERG_NORMAL, weg=()):
     """HIPPO-Punkt als ERSTER Punkt, Normal-Ergebnis des Beckens/der Hüfte entfällt (nur mit Punkt), derselbe Punkt nie
     doppelt, Schlussanmerkung ohne Nummer ganz unten. → Zeilen mehr. normal: Normal-Ergebnis der Region, weg: eigene Punkte
@@ -2054,6 +2060,9 @@ def _hippo_ergebnis(zeilen, a, punkte, schluss, b, hinweise, normal=_HIPPO_ERG_N
             continue
         if punkte and z[:1] not in (" ", "\t") and ergebnis_normal([t]) and normal.search(t):
             hinweise.append(f"{b.name}: „{_kurz(t)}“ durch das IB-Lab-Ergebnis ersetzt")
+            tep = _hippo_tep_rest(t)
+            if tep:
+                rest.append(tep)
             continue
         rest.append(z)
     neu = br.ergebnis_nummerieren("## Ergebnis\n" + "\n".join(list(punkte) + rest + ([schluss] if schluss else []))
@@ -2126,7 +2135,8 @@ def _hippo_geruest(b, titel, vorlage=None, vorlage_ergebnis=""):
     bt = b.befundtext
     becken = list(bt.get("ergebnis_becken") or [])     # kaiscribe-rho-regel-becken-n1: ≥ 10 mm als eigene Punkte
     punkte = [bt["ergebnis"]] if bt["ergebnis"] else ([vorlage_ergebnis] if vorlage_ergebnis and not becken else [])
-    punkte += becken + ([bt["schluss"]] if bt["schluss"] else [])
+    tep = [_hippo_tep_rest(vorlage_ergebnis)] if vorlage_ergebnis not in punkte and _hippo_tep_rest(vorlage_ergebnis) else []
+    punkte += becken + tep + ([bt["schluss"]] if bt["schluss"] else [])
     if vorlage:
         rumpf = "\n".join(vorlage.split("\n")[1:]).strip("\n")
         if rumpf.strip():

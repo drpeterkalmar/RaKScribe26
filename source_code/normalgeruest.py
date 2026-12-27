@@ -744,13 +744,16 @@ def tep_seite_aus_diktat(intern, saetze):
 # „Iliosakralgelenk rechts a.-p.“ als eigener Satz = gesprochener Titel (eine Seite belegt), kein Befundsatz. Ein bloßer
 # einseitiger Befund („Arthrose des ISG rechts“) macht den Titel nicht einseitig – meist sind beide aufgenommen (Georg).
 _ISG_ANSAGE = re.compile(r"(?:^|(?<=[.!?\n])\s*)(?:röntgen\s+(?:de[sr]\s+)?)?(?:iliosa[kc]ralgelenke?s?|sa[kc]roiliakalgelenke?s?|isg)\s+"
-                         r"(?P<seite>rechts|links)(?:\s+(?:a\.?\s?-?\s?p\b\.?|ap\b))?\s*(?:[.:,\n]|$)\s*", re.I)
+                         r"(?P<seite>rechts|links)(?:\s+(?:a\.?\s?-?\s?p\b\.?|ap\b))?(?:\s+(?:unauffällig|regelrecht|normal))?\s*(?:[.:,\n]|$)\s*", re.I)
+_ISG_SEITEN = re.compile(r"(?<![a-zäöü])(rechts|links|beid(?:seit|e)|bds)", re.I)
 
 
 def isg_ansage(intern, ereignisse):
     """→ (intern, ereignisse): Titel nach der gesprochenen Untersuchung, die Ansage wird kein Befundsatz."""
     if not re.search(r"(?m)^## Iliosakralgelenke a\.-p\.\s*$", intern or ""):
         return intern, ereignisse
+    if len({m.lower() for ev in ereignisse or [] for m in _ISG_SEITEN.findall((ev or {}).get("text") or "")}) > 1:
+        return intern, ereignisse                 # beide Seiten genannt → Mehrzahl (Georg 27.12.2026: „meist sind es beide“)
     out = []
     for ev in ereignisse or []:
         text = (ev or {}).get("text") or ""
@@ -1076,6 +1079,7 @@ def _aufnahme_tauschen(intern, r, templates, allein=False):
 
 
 _AUF_NEG = re.compile(r"(?<![a-zäöüß])(?:kein\w*|ohne|nicht|unauffällig\w*|regelrecht\w*|normal\w*|empfohlen)(?![a-zäöüß])", re.I)
+_AUF_NICHT_DISLOZIERT = re.compile(r"\bnicht[- ](?:dislozierte?|verschobene?)\w*|\bohne\s+(?:\w+\s+)?(?:dislokation|verschiebung)\b", re.I)
 
 
 def aufnahmen_abgleich(intern, diktiert, kuerzel=None):
@@ -1086,7 +1090,8 @@ def aufnahmen_abgleich(intern, diktiert, kuerzel=None):
     if not regeln_:
         return intern
     dik = [z[a:e].strip() for d in diktiert or () for z in (d or "").split("\n") for a, e in br.saetze_mit_lage(z)]
-    dik = [d for d in dik if d and not _AUF_NEG.search(d)]
+    # „Nicht dislozierte Fraktur“, „Fraktur ohne Dislokation“ ist ein Befund, keine Verneinung (Georg 27.12.2026, Punkt 7)
+    dik = [d for d in dik if d and not _AUF_NEG.search(_AUF_NICHT_DISLOZIERT.sub("", d))]
     teile, neu = _abschnitte(intern), False
     for t in teile:
         r = next((r for r in regeln_ if r.get("titel_abgleich") and re.search(r["titel_abgleich"], t["titel"], re.I)
@@ -2152,7 +2157,7 @@ def _weichteil_satz(s):
     return not br.has_pathology(s) or bool(re.match(r"\s*(?:regelrechte|unauffällige|normale)\s+weichteil\w*\s+ohne\b", s or "",
                                                     re.I)) \
         or bool(re.match(r"\s*weichteil\w*\s*:\s*unauffällig\w*,?\s+ohne\b", s or "", re.I)) \
-        or bool(re.match(r"\s*im bereich der weichteile kein\w*\b", s or "", re.I))       # Georg 27.12.2026: Beckentext
+        or bool(re.match(r"\s*(?:im bereich der weichteile|in den abgebildeten weichteilen) kein\w*\b", s or "", re.I))       # Georg 27.12.2026: Beckentext
 
 
 _WT_BEFUND = re.compile(r"tendinosis\s+calcarea|kalkdepot|verkalk|kalzifi|gef[äa]ß-?sklerose|gefässsklerose|arteriosklerose|"
@@ -4595,12 +4600,25 @@ def funktionsaufnahmen_abgleich(text, diktiert):
             if pos:
                 r_ = re.sub(r"[ \t]{2,}", " ", "".join(aus) + rest[pos:]).strip()
                 t["zeilen"][zi], neu = ((kopf.rstrip() + " " + r_).strip() if r_ else ""), True
+        bew = [x for x in auff if not re.search(r"(?:ose|itis|listhes\w*|fraktur)\b", x, re.I)]
+        if zeile is None:                          # „Verschmälerung … sowie Bewegungseinschränkung …“ bleibt bei den Bandscheiben
+            bew = [x for x in bew if not re.search(r"verschmäler|sklerosier|osteophyt|zwischenwirbelr|intervertebralr", x, re.I)]
+        if zeile is None and bew and "funktionsaufnahmen" in t["titel"].lower() and not cv.regionen(t["titel"]) & {"bws"}:
+            # die ganze Zeile „Bewegungsdiagramm: …“ ist schon weg (Kombination mit Schrägaufnahmen/Neuroforamina): wieder
+            # anlegen, hinter der letzten Zeile der Funktionsaufnahmen (Georg 27.12.2026, Punkt 7)
+            nach = [zi for zi in bef if re.match(r"\s*(?:HWS|LWS|Bandscheibenfächer):", t["zeilen"][zi])]
+            wt = [zi for zi in bef if re.search(r"weichteil", t["zeilen"][zi], re.I)]
+            if nach or wt and any(not t["zeilen"][zi].strip() for zi in bef):   # nur wo eben Zeilen weggefallen sind
+                zeile = nach[-1] + 1 if nach else wt[-1]
+                t["zeilen"].insert(zeile, "Bewegungsdiagramm:")
+                bef = [zi + (zi >= zeile) for zi in bef] + [zeile]
+                bef.sort()
         if zeile is not None and auff:             # diktierte Bewegung in die Zeile „Bewegungsdiagramm:“
             fest = next((zi for zi in bef if zi != zeile and not re.match(r"\s*[A-Za-zÄÖÜäöüß][\wäöüß-]*:", t["zeilen"][zi])), None)
             for d in [x for x in gleit if x not in auff and x in t["zeilen"][zeile] and fest is not None]:
                 t["zeilen"][zeile] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zeile].replace(d, "", 1)).strip()   # nur die
                 t["zeilen"][fest], neu = t["zeilen"][fest].rstrip() + " " + d, True      # Bewegung gehört ins Diagramm
-            for d in [x for x in auff if not re.search(r"(?:ose|itis|listhes\w*|fraktur)\b", x, re.I)]:
+            for d in bew:
                 for zi in bef:
                     if zi != zeile and d in t["zeilen"][zi]:
                         t["zeilen"][zi] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zi].replace(d, "", 1)).strip()
@@ -4609,7 +4627,7 @@ def funktionsaufnahmen_abgleich(text, diktiert):
             for zi in sorted(bef, reverse=True):
                 if not t["zeilen"][zi].strip() or re.fullmatch(r"\s*[\wäöüß-]+:\s*", t["zeilen"][zi]) and (
                         zi == zeile or cv.regionen(t["zeilen"][zi])) and len(bef) > 1 and not (
-                        zi + 1 in bef and cv.regionen(t["zeilen"][zi])):
+                        zi + 1 in bef and cv.regionen(t["zeilen"][zi]) and "mit funktionsaufnahmen" not in t["titel"].lower()):
                     del t["zeilen"][zi]
     return "\n".join("\n".join(t["zeilen"]) for t in teile) if neu else text
 
