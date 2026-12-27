@@ -68,12 +68,12 @@ _ERSATZ = ((r"ß", "ss"), (r"disko", "disco"), (r"chondrosis", "chondros"), (r"s
            (r"phytenbildung", "phyt"), (r"patholog", "path"), (r"spondylosis?\s+deformans", "spondylose"))
 _PARTIZIP = re.compile(r"^(?:erhöht|vermehrt|vermindert|verstärkt|vertieft|verdickt|abgeflacht|eingeengt|elongiert|verbreitert|reduziert|erweitert|gefüllt|"
                        r"verschmälert|verkleinert|verlängert|verkürzt|lateralisiert)")
-_ART = (("e", r"(?:ung|ose|ie|itis|keit|heit|tion|enz|anz|ität|zyste|haltung|stellung|minderung|sklerose|lyse|plasie|pathie|listhese|schwellung|zunahme|"
+_ART = (("e", r"(?:ung|ose|osis|ie|itis|keit|heit|tion|enz|anz|ität|zyste|haltung|stellung|minderung|sklerose|lyse|plasie|pathie|listhese|schwellung|zunahme|"
               r"lateralisation|asphärizität|valga|vara|profunda|situation|schwiele|plaque|stenose|aufhellung|läsion|minderbelüftung|"
-              r"impression|exostose|koprostase|atrophie|bildung|adhärenz|bronchitis\S*|diastase|kyphose|lordose|osteopenie|einengung)"),
-        ("er", r"(?:erguss|hochstand|schiefstand|sporn|meteorismus|valgus|varus|aspekt|buckel|schatten|verlauf|kontakt|knochenabbau|schaltknochen|knochen|"
+              r"impression|kompression|coxa|situation|milz|tiefe|pforte|dentitio|exostose|koprostase|atrophie|bildung|adhärenz|bronchitis\S*|diastase|kyphose|lordose|osteopenie|einengung)"),
+        ("er", r"(?:erguss|hallux|(?:keil|block|übergangs)wirbel|aszites|sludge|hochstand|schiefstand|sporn|meteorismus|valgus|varus|aspekt|buckel|schatten|verlauf|kontakt|knochenabbau|schaltknochen|knochen|"
                r"grad|typ|versatz|hochstand|tiefstand|patellasporn)"),
-        ("es", r"(?:ödem|emphysem|syndrom|zeichen(?=\s*$)|konkrement|hämatom|glenoid|lipom|bürzel)"))
+        ("es", r"(?:(?<![a-zäöüß])os|divertikel|leaking|ödem|emphysem|syndrom|zeichen(?=\s*$)|konkrement|hämatom|glenoid|lipom|bürzel)"))
 _PLURAL = re.compile(r"(?:osen|ungen|ien|phyten|zeichen|zysten|schwielen|konkremente|ektasen|verdichtungen|läsionen|stenosen|adhärenzen|ausziehungen|"
                      r"isationen|ationen|exostosen|bänder)$", re.I)
 

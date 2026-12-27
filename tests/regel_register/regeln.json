@@ -7106,6 +7106,171 @@
      "Hallux valgus + Arthrodese: beide Sätze weg"
     ]
    }
+  },
+  {
+   "id": "texte-in-jedem-weg",
+   "titel": "Bestätigte Texte gelten sofort in jedem Weg (ganzes Diktat, Einzelbefund, Korrektur), auch wenn mehrere Diagnosen in einem Satz stehen („Facettengelenksarthrose L3 L4, Osteochondrose L5 S1, Spina bifida occulta S1“) oder ohne Satzzeichen aufeinanderfolgen; auch früher in den einzelnen Reitern Bestätigtes. Der KI-Auftrag nennt die bestätigten statt der alten Wortlaute.",
+   "quelle": "Georg Riegler 27.12.2026 18:49/19:08 (Übung RH1, RH8) – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def auflisten(",
+     "def aufzaehlung(",
+     "def wortlaute("
+    ],
+    "tools/uebung/befund_kette.py": [
+     "bt.auflisten(ereignisse, lt"
+    ],
+    "tests/offline/test_wortlaut_zusammenfassen.py": [
+     "alle bestätigten Zeilen"
+    ]
+   }
+  },
+  {
+   "id": "texte-feste-woerter-kein-grad",
+   "titel": "„kleine Wirbelgelenke“, „Kleine, spitze …“, „Große, teils …“ sind keine Gradangabe; „<Grad> vermehrte …“ wird „Geringgradig vermehrte …“",
+   "quelle": "Georg Riegler 27.12.2026 18:56 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "_GROESSE = re.compile(",
+     "(?:becken|(?:zwischen)?wirbelgelenk)"
+    ]
+   }
+  },
+  {
+   "id": "wortlaut-eine-zeile-je-diagnose",
+   "titel": "Wortlautliste: jede Diagnose steht einmal und gilt für HWS, BWS, LWS und Wirbelsäule gesamt, Normalsätze je Untersuchung; der jüngste bestätigte Text gilt, inhaltlich verschieden Bestätigtes bleibt getrennt; im Ergebnis steht der diktierte Name. Kommentare, Grad- und Seitenknöpfe wirken nie auf den Befund.",
+   "quelle": "Georg Riegler 27.12.2026 18:47/18:56/18:59 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "tools/uebung/wortlaut_gruppen.json": [
+     "Facettengelenksarthrose, Spondylarthrose"
+    ],
+    "tools/uebung/wortlaut_texte.py": [
+     "def gruppe(",
+     "def kommentar(",
+     "def vorschau(",
+     "def richtigstellen("
+    ]
+   }
+  },
+  {
+   "id": "wortlaut-kombi-aus-einzelsaetzen",
+   "titel": "Kombinationen der Wirbelsäule („Osteochondrose, Unkovertebralarthrose und Spondylarthrose C5/C6“) werden aus den bestätigten Einzelsätzen zusammengesetzt; Zusätze wie Foramenstenosen bleiben",
+   "quelle": "Georg Riegler 27.12.2026 18:59 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def ws_texte(",
+     "def ws_satz("
+    ],
+    "source_code/satz_bibliothek.py": [
+     "eigen = _bt.ws_texte()"
+    ]
+   }
+  },
+  {
+   "id": "wortlaut-satz-je-grad",
+   "titel": "Je Grad kann ein eigener Satz gelten (Spondylose vorbelegt); ohne eigenen Satz der allgemeine mit dem diktierten Grad. Der Grad kommt nur aus dem Diktat.",
+   "quelle": "Georg Riegler 27.12.2026 18:56/18:59 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def stufe("
+    ],
+    "tools/uebung/wortlaut_texte.py": [
+     "def _stufen_vor("
+    ]
+   }
+  },
+  {
+   "id": "spina-bifida-occulta-beschreibung",
+   "titel": "Spina bifida occulta: Befund „Mediane Spaltbildung im Bereich des Processus spinosus <Höhe> (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes.“, danach „Ansonsten sind die Abgänge der Bogenwurzeln …“; diktiertes „paramedian“ und Spondylolyse bleiben wie diktiert",
+   "quelle": "Georg Riegler 27.12.2026 19:02/19:07 („Schreib mediane.“) – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "tools/uebung/wortlaut_texte.py": [
+     "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe>"
+    ]
+   }
+  },
+  {
+   "id": "knie-gelenkerguss-lipohaemarthros",
+   "titel": "Kniegelenk Röntgen: Gelenkerguss → „Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens.“, Lipohämarthros zusätzlich „… und Fett-Flüssigkeitsspiegel.“; Grad nur im Ergebnis; beides diktiert → nur der Lipohämarthros-Satz; „Ansonsten unauffällige Weichteile.“ bleibt; nie Sonographie, verneint/V. a. wie bisher",
+   "quelle": "Georg Riegler 27.12.2026 19:22 („Gleich übernehmen.“) – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "LIPO_SATZ = "
+    ],
+    "satz_bibliothek.json": [
+     "Lipohämarthros im Kniegelenk"
+    ],
+    "tools/uebung/wortlaut_texte.py": [
+     "ERGUSS_SATZ = "
+    ]
+   }
+  },
+  {
+   "id": "thorax-infiltrat-va",
+   "titel": "Thorax-Röntgen: Infiltrat → Befund „Fleckförmige Verdichtungen <Ort>.“, Ergebnis immer „V.a. Infiltrat <Ort>.“; eigene Beschreibung des Arztes geht vor, „mit Aerobronchogramm“ kommt dazu, „pneumonisches“ bleibt; „kein Infiltrat“, Verlauf und „DD Infiltrat“ wie diktiert; Ort nur aus dem Diktat",
+   "quelle": "Georg Riegler 27.12.2026 19:26 („Infiltratund Emphysem einbauen“) – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def infiltrat(",
+     "def infiltrat_woertlich("
+    ],
+    "tools/uebung/wortlaut_liste.json": [
+     "thorax|lunge|infiltrat"
+    ]
+   }
+  },
+  {
+   "id": "thorax-emphysem-jeder-grad",
+   "titel": "Emphysem: die Beschreibung vom 20.12.2026 kommt bei jeder Gradangabe („mäßig ausgeprägter“, „gering bis mäßiggradiger“), der Zwerchfell-Normalsatz fällt weg",
+   "quelle": "Georg Riegler 27.12.2026 19:26 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "def _emphysem_jeder_grad("
+    ]
+   }
+  },
+  {
+   "id": "anzeige-nummern-wie-befund",
+   "titel": "Ansicht „Formatiert“: die Nummern im Ergebnis kommen immer aus dem Befundtext, auch wenn einzelne Nummern farbig markiert sind (Punkt 4 stand als „1.“)",
+   "quelle": "Georg Riegler 27.12.2026 19:22 (Übung RH8) – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "web_app/src/berichtHtml.ts": [
+     "const OL = "
+    ],
+    "web_app/bericht_html_test.mjs": [
+     "RH8: Nummern 1–3 markiert"
+    ]
+   }
   }
  ],
  "verworfen": [

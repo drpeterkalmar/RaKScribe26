@@ -4376,11 +4376,15 @@ def ist_thorax(titel):
     return bool(_THORAX_TITEL.search(titel or "")) and not _THORAX_NICHT.search(titel or "")
 
 
+def _uebungstexte_an():
+    import befund_texte as bt    # noqa: PLC0415
+    return bt.an()
+
+
 def _emphysem_jeder_grad(s, titel):
     """Georg 27.12.2026 19:26: dieselbe Beschreibung bei jeder Gradangabe („mäßig ausgeprägter“, „gering bis mäßiggradiger“) – nur Übung
     (befund_texte.QUELLE), Ordi und kp unverändert."""
-    import befund_texte as bt    # noqa: PLC0415
-    if not bt.an():
+    if not _uebungstexte_an():
         return None
     m = re.match(r"^(?P<g>[a-zäöüß]+-?(?:\s+bis\s+[a-zäöüß]+)?(?:\s+ausgeprägt\w*)?)\s+(?P<l>lungen)?emphysem(?P<a>[\s-]*aspekt)?\.?$", s, re.I)
     if not m:
@@ -5155,6 +5159,8 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
         if erg_wl and _TEND_SKLEROSE.match(rumpf):  # kaiscribe-rh76-n1: Sklerose am Sehnenansatz ist örtlich – Mineralgehalt/
             wid = [w_ for w_ in wid if w_.get("id") != "sklerose"]   # Knochenstruktur-Normalsatz bleibt (Kortikalis fällt)
         ersetzt = bool(leber_echo and bef and _leber_echo_ersetzen(t, bef, rumpf))
+        if klass and _uebungstexte_an() and any(rumpf in t["zeilen"][zi] for zi in bef):
+            ersetzt = True                      # Erguss + Lipohämarthros: dieselbe Beschreibung steht schon da, nur das Ergebnis kommt dazu
         for zi in ([] if ersetzt else bef):
             z = t["zeilen"][zi]
             treffer = br.widerspruch_saetze(z, wid) if wid else []

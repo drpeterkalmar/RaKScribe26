@@ -48,6 +48,7 @@
   "7",
   "8",
   "9",
+  "anzeige-nummern-wie-befund",
   "aussprache-sofort-lernen",
   "cas-andere-art-nicht-diktiert",
   "diagnose-beschreibt",
@@ -176,6 +177,7 @@
   "kl-markierung-ersetzen",
   "kl-rh38",
   "kl-wann",
+  "knie-gelenkerguss-lipohaemarthros",
   "kombi-ein-titel",
   "konvexitaet-skoliose-versatz",
   "kp-funktion-ein-abschnitt",
@@ -404,10 +406,15 @@
   "senf-gliederung-mehrere",
   "senf-ohne-oberen-strich",
   "senf-ohne-wort",
+  "spina-bifida-occulta-beschreibung",
   "stellung-zuerst",
   "stt-risiko-schreibraum",
   "texte-befehl-uebernehmen",
   "texte-beide-richtungen",
+  "texte-feste-woerter-kein-grad",
+  "texte-in-jedem-weg",
+  "thorax-emphysem-jeder-grad",
+  "thorax-infiltrat-va",
   "uebung-geruest-neuer-befund",
   "uebung-paritaet-gate",
   "uebung-ueberschriften-fett",
@@ -430,8 +437,11 @@
   "wid-ki-pathologie",
   "widerspruch-andere-seite",
   "wortlaut-bleibt-faellt-weg",
+  "wortlaut-eine-zeile-je-diagnose",
   "wortlaut-jeder-satz-aenderbar",
+  "wortlaut-kombi-aus-einzelsaetzen",
   "wortlaut-normalsatz-nie-ergebnis",
+  "wortlaut-satz-je-grad",
   "wortlaut-streiche-ganzer-satz",
   "wortlaut-training-georg",
   "zs-beckenschiefstand",
@@ -5100,6 +5110,198 @@
   },
   "FGW-SPRUNGFUSS-ARTHRODESE-KP": {
    "fp": "57dfadaa41b3854e",
+   "vermerk": ""
+  },
+  "TZ-RH1-GANZ": {
+   "fp": "50fd9c64bf9b7ef6",
+   "vermerk": ""
+  },
+  "TZ-RH1-EINZEL": {
+   "fp": "f76e70b61d67f3ff",
+   "vermerk": ""
+  },
+  "TZ-KLEINE-WIRBELGELENKE": {
+   "fp": "05b3c86273ec280c",
+   "vermerk": ""
+  },
+  "TZ-PUBIS-GRAD": {
+   "fp": "a3edaa10ee388a1d",
+   "vermerk": ""
+  },
+  "TZ-PUBIS-RUECK": {
+   "fp": "01638faa62338980",
+   "vermerk": ""
+  },
+  "TZ-SYMPHYSE-NORMALSATZ": {
+   "fp": "26c605e772dea39d",
+   "vermerk": ""
+  },
+  "TZ-FACETTEN-HWS": {
+   "fp": "f2e2c2cff1c7d962",
+   "vermerk": ""
+  },
+  "TZ-SPONDYL-BWS": {
+   "fp": "cebb9f1fcb15b508",
+   "vermerk": ""
+  },
+  "TZ-FACETTEN-RUECK": {
+   "fp": "fac20e20b0b234ce",
+   "vermerk": ""
+  },
+  "TZ-OSTEO-HWS-GANZ": {
+   "fp": "fc7a4d49c6941a83",
+   "vermerk": ""
+  },
+  "TZ-KOMBI-HWS": {
+   "fp": "faa30c365045b0f3",
+   "vermerk": ""
+  },
+  "TZ-KOMBI-FORAMEN": {
+   "fp": "f0f768d30c931961",
+   "vermerk": ""
+  },
+  "TZ-KOMBI-GRADE-GANZ": {
+   "fp": "ed7a3c2260a386f3",
+   "vermerk": ""
+  },
+  "TZ-UNKO": {
+   "fp": "2aa1db7e4210f52e",
+   "vermerk": ""
+  },
+  "TZ-GRAD-MAESSIG": {
+   "fp": "a35fd6993b6f28a0",
+   "vermerk": ""
+  },
+  "TZ-GRAD-OHNE": {
+   "fp": "c8fb46c7964044e4",
+   "vermerk": ""
+  },
+  "TZ-GRAD-ZWISCHEN": {
+   "fp": "2a8d55368e79b668",
+   "vermerk": ""
+  },
+  "TZ-GRAD-RUECK": {
+   "fp": "6483bb08c99c7233",
+   "vermerk": ""
+  },
+  "TZ-GRAD-BWS-GANZ": {
+   "fp": "7bbcd7a79308dc33",
+   "vermerk": ""
+  },
+  "TZ-SPINA-OHNE-HOEHE": {
+   "fp": "90603ffe3f0c9bd8",
+   "vermerk": ""
+  },
+  "TZ-SPINA-GWS": {
+   "fp": "74fd3ef5f017b9a6",
+   "vermerk": ""
+  },
+  "TZ-SPINA-RUECK": {
+   "fp": "f44a626a8d88d5ca",
+   "vermerk": ""
+  },
+  "TZ-SPINA-PARAMEDIAN": {
+   "fp": "59b26b5399df0180",
+   "vermerk": ""
+  },
+  "TZ-SPINA-SPONDYLOLYSE": {
+   "fp": "837f5e6ee532bbac",
+   "vermerk": ""
+  },
+  "TZ-RH8-GANZ": {
+   "fp": "58e15f4a9ae01c0e",
+   "vermerk": ""
+  },
+  "TZ-ERGUSS": {
+   "fp": "85a97c2dbaad8318",
+   "vermerk": ""
+  },
+  "TZ-LIPO": {
+   "fp": "cd3f6cb70926c59b",
+   "vermerk": ""
+  },
+  "TZ-ERGUSS-LIPO": {
+   "fp": "d4729dc1be58e7e9",
+   "vermerk": ""
+  },
+  "TZ-ERGUSS-RUECK": {
+   "fp": "9b84fa6fd6012242",
+   "vermerk": ""
+  },
+  "TZ-LIPO-RUECK": {
+   "fp": "7a5d6c10aa5d0f59",
+   "vermerk": ""
+  },
+  "TZ-ERGUSS-VERNEINT": {
+   "fp": "e3a3f9ecd4908171",
+   "vermerk": ""
+  },
+  "TZ-ERGUSS-VA": {
+   "fp": "af6b108f3e1e10ed",
+   "vermerk": ""
+  },
+  "TZ-RH3-GANZ": {
+   "fp": "e88970b507eafc57",
+   "vermerk": ""
+  },
+  "TZ-RH3-EINZEL": {
+   "fp": "89ef01f3f9db1e68",
+   "vermerk": ""
+  },
+  "TZ-RH6-GANZ": {
+   "fp": "5297900870651e8c",
+   "vermerk": ""
+  },
+  "TZ-RH6-EINZEL": {
+   "fp": "44f3960d9b38fbd2",
+   "vermerk": ""
+  },
+  "TZ-INF-EIGEN-GANZ": {
+   "fp": "cb22e4876486ff6b",
+   "vermerk": ""
+  },
+  "TZ-INF-EIGEN": {
+   "fp": "4bdb469df1ee637e",
+   "vermerk": ""
+  },
+  "TZ-INF-AERO-GANZ": {
+   "fp": "714affab0fd920bb",
+   "vermerk": ""
+  },
+  "TZ-INF-AERO": {
+   "fp": "3ef2df88f906905e",
+   "vermerk": ""
+  },
+  "TZ-INF-PNEUMONISCH": {
+   "fp": "85e890316f899efb",
+   "vermerk": ""
+  },
+  "TZ-INF-VERNEINT": {
+   "fp": "958b6bcb2c1993de",
+   "vermerk": ""
+  },
+  "TZ-INF-VERLAUF-GANZ": {
+   "fp": "a24726e3f41cae49",
+   "vermerk": ""
+  },
+  "TZ-INF-VERLAUF": {
+   "fp": "f429826257b9dcc3",
+   "vermerk": ""
+  },
+  "TZ-INF-OHNE-ORT": {
+   "fp": "d12b5ba50430ce72",
+   "vermerk": ""
+  },
+  "TZ-INF-BEIDSEITS": {
+   "fp": "4ac038fe85404790",
+   "vermerk": ""
+  },
+  "TZ-EMPH-GERING": {
+   "fp": "f198cef4338a7c7d",
+   "vermerk": ""
+  },
+  "TZ-EMPH-DEUTLICH": {
+   "fp": "232abbcb341b6ae1",
    "vermerk": ""
   }
  },

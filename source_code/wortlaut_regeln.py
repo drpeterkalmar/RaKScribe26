@@ -342,6 +342,12 @@ def _text(teile):
     return "\n\n\n".join(re.sub(r"\n{3,}", "\n\n", "\n".join(t["zeilen"])).strip() for t in teile).strip()
 
 
+def _fast_gleich(x, y):
+    """„… die Dorn- und Querfortsätze ordnungsgemäß konfiguriert.“ ≈ „… die Dorn-, Quer- und Gelenkfortsätze …“ (Fassung der KI)."""
+    import difflib  # noqa: PLC0415
+    return difflib.SequenceMatcher(None, norm(x), norm(y)).ratio() >= 0.8
+
+
 def _verkuerzt(x, y):
     """Satz y = Normalsatz x mit weggelassenen Wörtern (die KI des ganzen Diktats nimmt etwa nur „Stellung“ heraus)."""
     wx, wy = re.findall(r"\w+", norm(x)), re.findall(r"\w+", norm(y))
@@ -459,7 +465,7 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=
             # kaiscribe-wortlaut-zehn-saetze-n1: hat die KI denselben Satz schon (gekürzt oder fertig umgestellt), steht er nur einmal da
             _ki_fassung_zurueck(t, g, s_alt, n, d_n)
             for zi, a, e, y in reversed(_saetze(t, ng._rest_abschnitt(t)[0])):
-                if _verkuerzt(s_alt, y) and norm(y) != norm(n) and norm(y) not in d_n:
+                if norm(y) != norm(n) and norm(y) not in d_n and (_verkuerzt(s_alt, y) or bt.an() and norm(y) != norm(s_alt) and _fast_gleich(y, n)):
                     _heraus(t, zi, a, e)
             da = [y[3] for y in _saetze(t, ng._rest_abschnitt(t)[0]) if norm(y[3]) != norm(s_alt)]
             y = next((y for y in da if norm(y) == norm(n)), None) or next(
