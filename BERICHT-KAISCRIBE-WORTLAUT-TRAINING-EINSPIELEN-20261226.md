@@ -1,8 +1,11 @@
 # Wortlaut-Training einspielen (26.12.2026)
 
-**Stand: auf main seit 3.35.99 (enthalten in 3.35.100). Übung noch nicht aufgefrischt**: Freigabe + Einspielen von
-3.35.100 laufen losgelöst am Mac (`/tmp/freigabe-3.35.100.sh`, nach 3.35.98). Nachkontrolle:
-`kaiscribe-wortlaut-training-nachkontrolle-20261227` (27.12. ab 09:00). Ordi-Tausch: die wartenden Tausch-Aufträge.
+**Stand (nachgesehen 27.12.2026, 09:07): auf main seit 3.35.99 und seit 27.12., 07:03 in der Übung (3.35.100).**
+Die erste Freigabe (02:06) war rot: 5 veraltete Vergleichstexte und das Browser-Prüfwerkzeug, nicht das Programm
+(behoben mit 2eb4f38 und 258d4df). Zweiter Lauf grün um 06:39 (1.055/1.055 Soll-Fälle, 927/927 im Browser),
+„EINSPIELEN FERTIG rc=0“ um 07:05. Ordi-Tausch: die wartenden Tausch-Aufträge.
+Die 10 damals nicht übernommenen Zeilen sind inzwischen auf main (3.35.102, `kaiscribe-wortlaut-zehn-saetze-n1`);
+dieser Auftrag prüft und spielt sie selbst ein. Der Abschnitt „Nicht übernommen“ und der Abschluss unten sind Stand 26.12.
 
 ## Übernommen
 7 neue Zeilen aktiv (zusammen mit den 3 vom 25.12. sind es 10).
