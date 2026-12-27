@@ -75,6 +75,16 @@ def _datum(e):
         return dt.date.today()
 
 
+def _berichtigt_gilt(vorher, e):
+    """Von Georg nachträglich (Chat) berichtigter Eintrag gilt, bis er die Zeile danach selbst wieder ändert
+    (kaiscribe-wortlaut-zehn-saetze-n1): sonst holt der Nachtlauf den überholten Stand der Liste zurück."""
+    m = re.search(r"(\d\d)\.(\d\d)\.(\d{4}) (?:\d\d:\d\d/)*(\d\d:\d\d)", str((vorher or {}).get("berichtigt") or ""))
+    if not m:
+        return False
+    zeit = max(str(e.get("bestaetigt_zeit") or ""), str(e.get("zeit") or ""))
+    return zeit <= f"{m[3]}-{m[2]}-{m[1]}T{m[4]}:59"
+
+
 def uebernehmen(eintraege, leistungen=None):
     """eintraege = training.regel_eintraege(...) → Repo-Dateien schreiben. → Zähler {neu, geaendert, soll, ohne_soll, liste}."""
     import befund_kette as BK  # noqa: PLC0415
@@ -95,6 +105,8 @@ def uebernehmen(eintraege, leistungen=None):
             continue
         d = _datum(e)
         eid = eintrag_id(k, r["key"])
+        if _berichtigt_gilt(alt.get(eid), e):
+            continue
         ein = {"id": eid, "aktiv": True, "kuerzel": k, "region": z.get("region") or e.get("region") or "",
                "struktur": z.get("struktur") or "", "befund": z.get("befund") or e.get("befund") or "",
                "vorlage": L.get("vorlage"), "leistung": dict(L), "diktat": e["diktat"].strip(),

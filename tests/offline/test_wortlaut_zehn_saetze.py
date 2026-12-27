@@ -66,5 +66,10 @@ for mehr, soll in (([], ["Unauffällig."]), (["Steatosis hepatis."], ["Steatosis
     t = [{"titel": ABD, "befund": ["Die Milz o. B.", P] + mehr, "ergebnis": [P] + mehr, "nl": set()}]
     sb.klassifikation_ganz(t, [P] + mehr, set(), gd._n)
     ok(t[0]["ergebnis"] == soll and P in t[0]["befund"], f"ganzes Diktat, Pankreas{' + ' + mehr[0] if mehr else ''}: Ergebnis {soll}", t)
+sys.path.insert(0, os.path.join(REPO, "tools", "wortlaut"))
+import training_regeln as TR  # noqa: E402
+bv = {"berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (x)"}
+ok(TR._berichtigt_gilt(bv, {"zeit": "2026-12-26T17:08:45", "bestaetigt_zeit": "2026-12-26T17:08:51"}) and not TR._berichtigt_gilt(bv, {"zeit": "2026-12-27T09:00:00"})
+   and not TR._berichtigt_gilt({}, {"zeit": "2026-12-26T17:08:45"}) and not TR._berichtigt_gilt(None, {}), "Nachtlauf: Berichtigung gilt, bis Georg die Zeile danach selbst ändert")
 print("FEHLER:" if fehler else "alles grün", fehler or "")
 sys.exit(1 if fehler else 0)
