@@ -376,6 +376,19 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
 Fassung.nur_befund = _nb_fassung
 
 
+def _ws_abgabe(self, befund, kuerzel):
+    """kaiscribe-widerspruchssperre-n1: letzte Prüfung beim Abgeben → Prüfzeilen für den Schreibraum (ältere Fassungen: [])."""
+    if "widerspruchssperre" not in self.namen:
+        return []
+    with self._eingesetzt():
+        import nur_befund as nb  # noqa: PLC0415
+        import widerspruchssperre as ws  # noqa: PLC0415
+        return ws.abgabe_pruefen(nb.intern_aus_text(befund), nb.gd._teile) if ws.an(kuerzel) else []
+
+
+Fassung.widerspruch_abgabe = _ws_abgabe
+
+
 def _sp_modul(self):
     """kaiscribe-grundgeruest-bau-c (§12 Schreibarbeitsplatz): schreibplatz.py DER Fassung (wie nur_befund), ältere
     Fassungen ohne das Modul → die aus diesem Repo (reine Anzeige-Logik, ändert keinen Befund)."""

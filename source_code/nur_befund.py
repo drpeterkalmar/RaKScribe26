@@ -3134,7 +3134,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             abgleich=lambda t, g: ng.normalsatz_abgleich(t, kuerzel, geschuetzt=hf_dikt + g)[0], norm=ng._norm)
         gek = gek + k_neu
     if ws is not None and intern_neu.strip() and ng._uebungstexte_an() and ws.an(kuerzel):   # kaiscribe-widerspruchssperre-n1: ganz am Schluss
-        intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz, hand=bool(_LAUF_HAND.get()))
+        intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz, hand=bool(_LAUF_HAND.get()),
+                                           vorlage=ng.normal_saetze(templates) if _LAUF_HAND.get() else ())
         gek = gek + w_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h
     st.intern = intern_neu

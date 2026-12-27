@@ -35,7 +35,7 @@ _BLOCK = re.compile(r"^(HWS|BWS|LWS|Rechts|Links|Rechte Seite|Linke Seite)\s*:",
 _SEG = (("h", re.compile(r"\bC\d|\bHWS\b|\bHWK|zervi[ck]al|[ck]ervi[ck]al|\bdens\b|atlant|halswirbel", re.I)),
         ("b", re.compile(r"\bTh\d|\bBWS\b|\bBWK|thora[ck]al|brustwirbel", re.I)),
         ("l", re.compile(r"\bL\d|\bS1\b|\bLWS\b|\bLWK|lumb|lendenwirbel", re.I)))
-_AUFFAELLIG = re.compile(r"(osen?|ose|itis|itiden|iasis|pathien?|zysten?|tumor\w*|om|ome|fraktur\w*|ruptur\w*|läsion\w*|defekt\w*|erguss\w*"
+_AUFFAELLIG = re.compile(r"(osen?|ose|itis|itiden|iasis|pathien?|zysten?|tumor\w*|(?<!str)om|ome|fraktur\w*|ruptur\w*|läsion\w*|defekt\w*|erguss\w*"
                          r"|verdickung\w*|verschmälerung\w*|verbreiterung\w*|verkalkung\w*|verdichtung\w*|verschattung\w*|vermehrung"
                          r"|minderung\w*|stenosen?|insuffizienz\w*|schwellung\w*|raumforderung\w*|fehlstellung\w*|erweiterung\w*|hernien?"
                          r"|atrophien?|dysplasien?|hypoplasien?|nekrosen?|ödem\w*|schwielen?|unregelmäßigkeit\w*)\b", re.I)
@@ -228,7 +228,8 @@ def einschraenken(satz, n, treffer, seiten):
     return n.get("rest", "")
 
 
-_TRENN = re.compile(r"(?<=[a-zäöüßS]\.) (?=(?:Die|Der|Das|Ansonsten|Mineralgehalt|Kein|Keine) [A-ZÄÖÜa-zäöü])")
+_TRENN = re.compile(r"(?:(?<=[a-zäöüß]{4}\.)(?<!inkl\.)(?<!evtl\.)(?<!Proc\.)(?<!Ligg\.)(?<!caud\.)(?<!kran\.)(?<!prox\.)(?<!dist\.)|(?<=o\. B\.)|(?<=o\.B\.)"
+                    r"|(?<=[a-zäöüßS]\.)(?=\s(?:Die|Der|Das|Ansonsten|Mineralgehalt|Kein|Keine) )) (?=[A-ZÄÖÜ][a-zäöüß]{2})")
 
 
 def _elemente(t):
@@ -250,8 +251,10 @@ def _bloecke(z):
     return out
 
 
-def _passt(f, block, titel_seg):
+def _passt(f, block, titel_seg, satz=""):
     """Betrifft Befund f den Normalsatz in diesem Block (Höhe bzw. Seite)?"""
+    if f["seiten"] and _seiten(satz) and not f["seiten"] & _seiten(satz):       # „Der linke Sinus frei.“ neben „Erguss rechts“
+        return False
     if block in ("R", "L"):
         return not f["seiten"] or block.lower() in f["seiten"]
     seg = {block} if block in ("h", "b", "l") else titel_seg
@@ -262,8 +265,10 @@ def _norm(s):
     return re.sub(r"[^\wäöüß]+", " ", re.sub(r"^\s*\d+\.\s+", "", s or "").lower()).strip()
 
 
-def _teil_pruefen(t, fest, hand):
-    """Ein Untersuchungsteil → (Elemente oder None, neue Sätze, Hinweise, offene Widersprüche)."""
+def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
+    """Ein Untersuchungsteil → (Elemente oder None, neue Sätze, Hinweise, offene Widersprüche). hand: nur Vorlagensätze
+    (vorlage) neben einem gerade DIKTIERTEN Befund (dikt) werden geändert, alles andere bekommt eine Prüfzeile."""
+    eigen = lambda s, f: hand and not (_norm(s) in vorlage and any(_norm(x["s"]) in dikt for x in f))
     gid, g = gruppe(t["titel"])
     if g is None:
         return None, [], [], []
@@ -296,12 +301,12 @@ def _teil_pruefen(t, fest, hand):
         if n is None:
             continue
         nt = _n_tags(s, n)
-        hit = [f for f in funde if f["tags"] & nt and _passt(f, block[i], segm)]
+        hit = [f for f in funde if f["tags"] & nt and _passt(f, block[i], segm, s)]
         if not hit:
             continue
         offen.append((s, hit[0]["s"], hit[0]["ids"]))
         treffer = set().union(*(f["tags"] & nt for f in hit))
-        if hand or _norm(s) in fest:
+        if eigen(s, hit) or _norm(s) in fest:
             hinweise.append(f"Normalsatz „{s}“ neben „{hit[0]['s']}“ – bitte prüfen")
             continue
         seiten = set().union(*(f["seiten"] or {"r", "l"} for f in hit))
@@ -318,13 +323,13 @@ def _teil_pruefen(t, fest, hand):
         if f["tags"]:
             continue
         kand = [i for i, (_n, s) in enumerate(z) if ist_normal(s, g, titel) and not _REST.search(s) and i not in aktion
-                and not _BLOCK.fullmatch(s) and (_norm(s) not in fest) and _passt(f, block[i], segm)]
+                and not _BLOCK.fullmatch(s) and (_norm(s) not in fest) and _passt(f, block[i], segm, s)]
         if any(_REST.search(s) for _n, s in z[f["i"] + 1:f["i"] + 2]) and f["wo"] == "b":
             continue
         nach = [i for i in kand if f["wo"] == "b" and i > f["i"]] or kand[::-1]
         if not nach:
             continue
-        if not hand:
+        if not eigen(z[nach[0]][1], [f]):
             for i in nach:
                 neu = ansonsten(z[i][1])
                 if neu:
@@ -389,19 +394,25 @@ def _prueflinien_zurueck(alt, neu):
     return "\n".join(z for a in absch for z in a)
 
 
-def pruefen(text, teile_fn, text_fn, geschuetzt=(), hand=False):
-    """Schlussprüfung → (Text, neue Sätze, Hinweise). hand=True: von Hand geändert – nur Prüfzeilen, Text bleibt."""
+def pruefen(text, teile_fn, text_fn, geschuetzt=(), hand=False, vorlage=()):
+    """Schlussprüfung → (Text, neue Sätze, Hinweise). hand=True: Grundlage von Hand geändert (siehe _teil_pruefen)."""
     if not (text or "").strip():
         return text, [], []
     fest = {_norm(x) for s in geschuetzt or () for x in [s] + re.split(r"(?<=[a-zäöüß)]\.)\s+", s or "") if x}
+    vorlage = {_norm(x) for x in vorlage or ()} if hand else ()
     teile, neu, hinweise, geaendert = teile_fn(text), [], [], False
     for t in teile:
-        z, n, h, _o = _teil_pruefen(t, fest, hand)
+        z, n, h, _o = _teil_pruefen(t, fest, hand, vorlage, fest)
         hinweise += [x for x in h if x not in hinweise]
-        if z is not None and not hand:
+        if z is not None:
             t["befund"], t["nl"], geaendert = [s for _n, s in z], {j for j, (n0, _s) in enumerate(z) if n0}, True
             neu += n
     return (_prueflinien_zurueck(text, text_fn(teile)) if geaendert else text), neu, hinweise[:1]
+
+
+def abgabe_pruefen(text, teile_fn):
+    """Beim Abgeben: Prüfzeilen für den Schreibraum zu offenen Widersprüchen (der Text bleibt, nichts hält auf)."""
+    return [f"Prüfen: Normalsatz „{n}“ neben „{b}“" for n, b, _i in widersprueche(text, teile_fn)][:3]
 
 
 def widersprueche(text, teile_fn):

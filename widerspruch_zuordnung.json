@@ -35,9 +35,11 @@
     {"r": "^die bandscheibenräume (sind )?normal hoch|kein nachweis von discopathien", "t": ["disk"]},
     {"r": "^der (spinal|cervical|zervikal)kanal", "t": ["kanal"]},
     {"r": "kein nachweis von facettengelenksarthrosen", "t": ["facette"]},
+    {"r": "^regelrechte darstellung des dens axis\\.$", "t": ["dens"]},
     {"r": "^regelrechte darstellung des dens axis", "t": ["dens", "atlanto"], "wenn": [[["atlanto"], "Regelrechte Darstellung des Dens axis."], [["dens"], "Unauffällige Atlantoaxialgelenke."]]},
     {"r": "^der dens median, die kopfgelenke", "t": ["dens", "atlanto"], "wenn": [[["atlanto"], "Der Dens median."], [["dens"], "Die Kopfgelenke o. B."]]},
-    {"r": "^der dens median\\.|^unauffällige atlantoaxial", "t": ["dens"]},
+    {"r": "^der dens median\\.", "t": ["dens"]},
+    {"r": "^unauffällige atlantoaxial|^die kopfgelenke o", "t": ["atlanto"]},
     {"r": "^die prävertebralen weichteile", "t": ["weichteil"], "rest": "Die prävertebralen Weichteile ansonsten unauffällig."},
     {"r": "^die paravertebralen weichteile", "t": ["weichteil"], "rest": "Die paravertebralen Weichteile ansonsten unauffällig."}
    ],
@@ -48,24 +50,24 @@
     {"id": "spondylose", "r": "spondylos(?!yn)|spondylosis|spondylophyt|syndesmophyt|randzacken|knochenausziehung|zuschärfung|schaltknochen|osteophyt|parasyndesmo", "t": ["kontur"]},
     {"id": "facetten", "r": "spondylarthros|spondylarthrit|facetten(gelenks?)?-?(arthros|hypertroph)|(kleinen )?(zwischen)?wirbelgelenke?\\b[^.;]*(verschmäl|skleros|arthro|degener|hypertroph)|(verschmäl|skleros|arthro|degener)\\w*[^.;]*(kleinen? (zwischen)?wirbelgelenk|facetten)|hypertrophie der gelenk", "t": ["facette"]},
     {"id": "unkovertebral", "r": "(un[ck]overtebral|unc?k?-)[^.;]*arthros|un[ck]arthros|(un[ck]overtebral)[^.;]*(degener|osteophyt|skleros)", "t": ["unko"]},
-    {"id": "atlantodental", "r": "(atlanto-?(dental|axial|okzipital)|kopfgelenk)\\w*[^.;]*(arthros|degener|verschmäl|distanz|erweiter)|(arthros|degener)[^.;]*(atlanto|kopfgelenk)", "t": ["atlanto"]},
+    {"id": "atlantodental", "r": "(atlanto-?(dental|axial|okzipital)|kopfgelenk)\\w*[^.;]*(arthros|degener|verschmäl|distanz|erweiter)|(arthros|degener)[^.;]*(atlanto|kopfgelenk)|arthroti\\w*[^.;]*(atlanto|kopfgelenk)", "t": ["atlanto"]},
     {"id": "c2-rotation", "r": "(rotation|verrotation|rotationsfehlst)[^.;]*\\b(c ?2|axis)\\b|\\b(c ?2|axis)\\b[^.;]*rotation", "t": ["stellung", "atlanto"]},
     {"id": "dens", "r": "dens\\w*[^.;]*(fraktur|dezentr|lateralis)|fraktur[^.;]*\\bdens\\b|basilär\\w* impression", "t": ["dens"]},
-    {"id": "gleiten", "r": "listhes|wirbelgleiten|gefügestör|versatz|instabil|laterolisth", "t": ["stellung"]},
+    {"id": "gleiten", "r": "listhes|wirbelgleiten|gefügestör|versatz|instabil|laterolisth|(ventral|dorsal)verschiebung", "t": ["stellung"]},
     {"id": "lyse", "r": "spondylolys|interartikulär\\w*[^.;]*(spalt|defekt)", "t": ["bogen"]},
-    {"id": "blockwirbel", "r": "blockwirbel|fusion der wirbelkörper", "t": ["form", "disk"]},
+    {"id": "blockwirbel", "r": "blockwirbel|fusion der wirbelkörper|verschmelzung der (wirbelk|hwk|bwk|lwk)", "t": ["form", "disk"]},
     {"id": "uebergangswirbel", "r": "übergangswirbel|sakralisation|lumbalisation|(vier|sechs)gliedrig|hemivertebra|schmetterlingswirbel", "t": ["anzahl", "form"]},
     {"id": "keilform", "r": "keilwirbel|keilförmig|(wirbelkörper|wk)[^.;]*(höhenmind|höhengemind|verformt)|höhenminderung[^.;]*(wirbelkörper|[hbl]wk)|sinterung|fischwirbel|scheuermann", "t": ["form", "groesse"], "zn": true},
-    {"id": "wk-fraktur", "r": "(wirbelkörper|[hbl]wk|kompressions|berstungs|deckplatten|grundplatten)\\w*[^.;]*(fraktur|impression)|fraktur[^.;]*(wirbelkörper|[hbl]wk)", "t": ["form", "groesse", "kontur"]},
+    {"id": "wk-fraktur", "r": "(wirbelkörper|[hbl]wk|kompressions|berstungs|deckplatten|grundplatten)\\w*[^.;]*(fraktur|impression)|fraktur[^.;]*(wirbelkörper|[hbl]wk)|einsenkung[^.;]*platte", "t": ["form", "groesse", "kontur"]},
     {"id": "schmorl", "r": "schmorl|scheuermann", "t": ["kontur"]},
-    {"id": "haltung", "r": "streck(fehl)?(haltung|stellung)|steilstell|hyperlordos|hyperkyphos|rundrücken|kyphosier|kyphotisch|(?<!harmonische )(?<!normale )(?<!physiologische )(?<!regelrechte )(?<!regelrechter )\\bkyphose\\b|schiefhaltung|schräghaltung|fehlhaltung|fehlstatik|sko(lio|\\u200blio)|flachrücken|hohlrücken|verstärkte (lordos|kyphos)|(aufgehoben|abgeflacht|vermindert)\\w*[^.;]*(lordos|kyphos)|(lordos|kyphos)\\w*[^.;]*(aufgehoben|abgeflacht|vermindert|verstärkt)", "t": ["haltung"], "zn": true},
+    {"id": "haltung", "r": "streck(fehl)?(haltung|stellung)|steilstell|hyperlordos|hyperkyphos|rundrücken|kyphosier|kyphotisch|(?<!harmonische )(?<!normale )(?<!physiologische )(?<!regelrechte )(?<!regelrechter )\\bkyphose\\b|schiefhaltung|schräghaltung|fehlhaltung|fehlstatik|sko(lio|\\u200blio)|flachrücken|hohlrücken|verstärkte (lordos|kyphos)|(aufgehoben|abgeflacht|vermindert)\\w*[^.;]*(lordos|kyphos)|(lordos|kyphos)\\w*[^.;]*(aufgehoben|abgeflacht|vermindert|verstärkt)|(?<!keine )(?<!ohne )seitausbiegung|(verstärkt|akzentuiert)\\w*[^.;]*(lordos|kyphos)|abflachung[^.;]*(lordos|kyphos)", "t": ["haltung"], "zn": true},
     {"id": "kanal", "r": "(spinal|cervical|zervikal|wirbel)kanal\\w*[^.;]*(steno|eng|einge)|spinal(kanal)?stenos|einengung des (spinal|wirbel)", "t": ["kanal"]},
     {"id": "mineral", "r": "osteopen|osteopor|kalksalz|demineral|hämangiom|metastas|osteoly|osteoblast|knochenzyst|aufhellung|kompaktainsel|strähnig|rarefizier", "t": ["mineral"]},
     {"id": "bogenspalt", "r": "spina bifida|spaltbildung|bogenschlussst", "t": ["bogen", "fortsatz"]},
     {"id": "fortsatz", "r": "baastrup|interspin|kissing|(dorn|quer|gelenk)fortsatz\\w*[^.;]*(fraktur|hypertroph|skleros|kontakt)|(fraktur|kontakt|skleros|prominen)\\w*[^.;]*(processus|dornfort|querfort|tuberculum)|halsrippe|megatransvers", "t": ["fortsatz"]},
     {"id": "kostotransversal", "r": "([ck]ostotransvers|[ck]ostovertebral)\\w*[^.;]*(arthro|degener|skleros|verschmäl)|(arthro|degener|skleros)\\w*[^.;]*([ck]ostotransvers|[ck]ostovertebral)", "t": ["kostog"]},
     {"id": "verkalkung", "r": "verkalk|kalzifik|(aorten|gefäß|arterio|athero|[ck]arotis)-?(skleros|verkalk)|\\bplaque|weichteil\\w*[^.;]*(schwell|verbreiter|verdick)|retropharyng|konkrement", "t": ["weichteil"]},
-    {"id": "ohne-normalsatz", "r": "foramen arcuale|fora(men|mina)|bewegung|beweglich|funktionsaufn|anteflexion|cobb|rippe|beckenschief|bein(verkürz|länge)|si-gelenk|iliosakral|symphys|hüft|coxarthros|cholezyst|spondylodese|osteosynth|kyphoplast|vertebroplast|cage|schraub|laminektomie|bandscheibenprothese|clips?\\b", "t": []}
+    {"id": "ohne-normalsatz", "r": "foramen arcuale|fora(men|mina)|bewegung|beweglich|funktionsaufn|anteflexion|cobb|rippe|beckenschief|bein(verkürz|länge)|si-gelenk|iliosakral|symphys|hüft|coxarthros|cholezyst|spondylodese|osteosynth|kyphoplast|vertebroplast|cage|schraub|laminektomie|bandscheibenprothese|clips?\\b|(fünf|zwölf|sieben)gliedrig", "t": []}
    ],
    "woerter": [
     ["anzahl", ["anzahl"]],
@@ -112,7 +114,7 @@
     ["mastoid|felsenbein", ["mastoid"]]
    ],
    "diagnosen": [
-    {"id": "septum", "r": "septumdeviation|(nasen)?septum\\w*[^.;]*(deviation|abweich|verbieg)|septumsporn", "t": ["septum"]},
+    {"id": "septum", "r": "septumdeviation|(nasen)?septum\\w*[^.;]*(deviation|abweich|verbieg)|septumsporn|abweich\\w*[^.;]*septum", "t": ["septum"]},
     {"id": "nnh-form", "r": "(sinus|höhle)\\w*[^.;]*(hypoplas|aplas|asymm)|(hypoplas|aplas)\\w*[^.;]*(sinus|höhle)", "t": ["nnhform"]},
     {"id": "sinusitis", "r": "sinusitis|(verschatt|schleimhautschwell|sekret|spiegel|polyp|retentionszyst)\\w*", "t": ["pneu"]},
     {"id": "fraktur", "r": "fraktur|infraktion|fissur(?!a)|stufenbildung", "t": ["fraktur", "kontur"]},
@@ -158,6 +160,7 @@
     {"r": "^(ansonst(en)? )?(das |das dargestellte )?(fuß|hand|vorfuß)skelett (ist )?nach", "f": [["form", "Form", "Form"], ["groesse", "Größe", "Größe"], ["anzahl", "Anzahl", "Anzahl"], ["stellung", "Stellung", "Stellung"]], "m": "^(.*? nach )(.*?)( der Phalangen.*)$", "satz": "\\1{}\\3"},
     {"r": "^das fußgewölbe ist regulär ausgebildet\\.?$", "t": ["gewoelbe"]},
     {"r": "^das fußgewölbe ist regulär", "t": ["gewoelbe", "winkel"], "wenn": [[["winkel"], "Das Fußgewölbe ist regulär ausgebildet."]]},
+    {"r": "^die gelenkbildenden flächen sind regelrecht geformt, glatt und scharf begrenzt\\.$", "t": ["gflaeche"]},
     {"r": "^die (gelenkbildenden flächen|artikulierenden gelenkflächen) sind regelrecht", "t": ["gflaeche", "gspalt"], "wenn": [[["gflaeche"], "Die gelenkbildenden Flächen stehen normal weit zueinander."], [["gspalt"], "Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt."]]},
     {"r": "^die gelenkbildenden flächen stehen", "t": ["gspalt"]},
     {"r": "^normale form und stellung der dargestellten skelettabschnitte bei", "t": ["form", "stellung", "malleolen"], "wenn": [[["malleolen"], "Normale Form und Stellung der dargestellten Skelettabschnitte."], [["form"], "Normale Stellung der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel."], [["stellung"], "Normale Form der dargestellten Skelettabschnitte bei ordnungsgemäßer Konfiguration der Malleolengabel."]]},
@@ -191,27 +194,29 @@
     {"id": "lockerung", "r": "locker\\w*|aufhellungssa[u]m|materialbruch|zementbruch|sinterung", "t": ["locker"], "nicht": "gelenkmaus"},
     {"id": "sternoklavikular", "r": "sterno[kc]lavi[ck]\\w*[^.;]*(arthro|degener|verschmäl|luxat)|(arthro|degener|luxat)\\w*[^.;]*sterno[ck]lavi", "t": ["sc"]},
     {"id": "bandstabilitaet", "r": "talusvorschub\\w*[^.;]*(vermehr|erhöh|patholog)|(vermehr|erhöh|patholog)\\w*[^.;]*(talusvorschub|öffnungswinkel|taluskipp|aufklappbar)|bandläsion|bandruptur", "t": ["bandstab"]},
-    {"id": "arthrose", "r": "(?<!äm)arthros(?!kop)|arthriti|gelenks?spalt\\w*[^.;]*(verschmäl|aufgebraucht|aufgehoben|vermindert)|(verschmäl|höhengemindert)\\w*[^.;]*gelenks?spalt|osteophyt|hallux rigidus", "t": ["gflaeche", "gspalt"], "nicht": "\\bSI-|ISG|sa[ck]roilia|iliosa[ck]ral|symphys|pubi|AC-Gelenk|LWS|HWS|BWS|osteochondros|spondyl"},
+    {"id": "arthrose", "r": "(?<!äm)arthros(?!kop)|arthriti|gelenks?spalt\\w*[^.;]*(verschmäl|aufgebraucht|aufgehoben|vermindert)|(verschmäl|höhengemindert)\\w*[^.;]*gelenks?spalt|osteophyt|hallux rigidus|arthroti\\w*|degenerative veränderungen (im|des|in)\\b", "t": ["gflaeche", "gspalt"], "nicht": "\\bSI-|ISG|sa[ck]roilia|iliosa[ck]ral|symphys|pubi|AC-Gelenk|LWS|HWS|BWS|osteochondros|spondyl"},
     {"id": "subchondral", "r": "subchondral\\w*[^.;]*(skleros|zyst)", "t": ["gflaeche"], "nicht": "\\bSI-|ISG|sa[ck]roilia|iliosa[ck]ral|symphys"},
+    {"id": "arthrose-genannt", "r": "(cox|gon|om|rhiz|kubital|cubital|radio[ck]arpal|hüftgelenks|kniegelenks|sprunggelenks|schultergelenks|ellbogengelenks|grundgelenks|mittelgelenks|endgelenks|sattelgelenks|talonavicular|lisfranc|chopart)-?arthros(?!kop)", "t": ["gflaeche", "gspalt"]},
+    {"id": "isg-spalt", "r": "(\\bSI-|ISG|sa[ck]roilia|iliosa[ck]ral)\\w*[^.;]*(arthros|verschmäl|ankylos|arthriti)|sa[ck]roilii?tis|(arthros|arthriti)\\w*[^.;]*(\\bSI-|ISG|sa[ck]roilia|iliosa[ck]ral)", "t": ["gspalt:iliosakralgelenke a", "gflaeche:iliosakralgelenke a"]},
     {"id": "isg", "r": "(\\bSI-|ISG|SI-Gelenk|sa[ck]roilia[ck]al|iliosa[ck]ral)\\w*[^.;]*(arthros|skleros|degener|verschmäl|ankylos|arthriti|unregelm|tiefer)|sa[ck]roilii?tis|(skleros|arthros|degener)\\w*[^.;]*(\\bSI-|ISG|sa[ck]roilia|iliosa[ck]ral)", "t": ["isg"]},
-    {"id": "symphyse", "r": "(symphys|pubi[sc])\\w*[^.;]*(arthros|chondros|degener|skleros|verschmäl|erweiter|ruptur|sprengung)|(arthros|chondros|degener|skleros)\\w*[^.;]*(symphys|pubi[sc])", "t": ["symphyse"]},
+    {"id": "symphyse", "r": "(symphys|pubi[sc])\\w*[^.;]*(arthros|chondros|degener|skleros|verschmäl|erweiter|ruptur|sprengung)|(arthros|chondros|degener|skleros)\\w*[^.;]*(symphys|pubi[sc])|arthroti\\w*[^.;]*(symphys|pubi[sc])", "t": ["symphyse"]},
     {"id": "sakrum", "r": "massa lateralis|übergangswirbel|sa[ck]rum\\w*[^.;]*(fraktur|skleros|bifida)|spina bifida|fraktur[^.;]*sa[ck]rum", "t": ["sacrum", "symmetrie"]},
     {"id": "beckenschiefstand", "r": "becken(schief|tief|hoch)stand|tiefertreten|beckenschaufel\\w*[^.;]*(ungleich|asymm|höher|tiefer)|beckenasymm|horizontal stehende becken", "t": ["schaufel", "symmetrie"]},
-    {"id": "ac-arthrose", "r": "ac-gelenk\\w*[^.;]*(arthros|degener|hypertroph|verschmäl)|a[ck]romio[ck]lavi[ck]ular[^.;]*arthros", "t": ["ac"]},
+    {"id": "ac-arthrose", "r": "ac-gelenk\\w*[^.;]*(arthros|degener|hypertroph|verschmäl)|a[ck]romio[ck]lavi[ck]ular[^.;]*arthros|(arthro|degener)\\w*[^.;]*(ac-gelenk|a[ck]romio[ck]lavi)", "t": ["ac"]},
     {"id": "ac-luxation", "r": "ac-gelenk\\w*[^.;]*(sprengung|(?<!sub)luxation|erweiter|tossy|rockwood)|tossy|rockwood", "t": ["ac", "acstellung"]},
-    {"id": "knochenansatz", "r": "enthesio|fibro-?osto|sporn|ansatztendin|haglund|randausziehung|exosto|osteochondrom|talusnase|kortikale unregelm|ausziehung|zuschärfung|stufenbildung|osteom\\b|periost|usur|erosion", "t": ["kontur"]},
+    {"id": "knochenansatz", "r": "enthesio|fibro-?osto|sporn|ansatztendin|haglund|randausziehung|exosto|osteochondrom|talusnase|kortikale unregelm|ausziehung|zuschärfung|stufenbildung|osteom\\b|periost|usur|erosion|verstärkte sklerosierung[^.;]*(tuberculum|tuberositas|ansatz)", "t": ["kontur"]},
     {"id": "fraktur", "r": "fraktur|infraktion|fissur|bruchlinie|abriss|absprengung|avulsion", "t": ["kontur"], "nicht": "keine frakt"},
-    {"id": "hueft-form", "r": "\\bcam\\b|cam-|asphäri|offset|herniation|coxa magna|perthes|kopfnekros|entrund|epiphys", "t": ["kopfform", "kontur", "hueft"]},
-    {"id": "pfanne", "r": "pfannendach|pincer|überdachung|coxa profunda|protrusio|dysplas|hypoplas|dezentrier|steilstellung", "t": ["pfanne", "deckung", "form", "hueft"], "nicht": "regelrechte überdachung|gute überdachung"},
-    {"id": "kopfstellung", "r": "kopf(hoch|tief)stand|subluxation|(?<!keine )luxation|dezentriert", "t": ["kopfstellung", "artikulation", "stellung"]},
-    {"id": "ccd", "r": "coxa (valga|vara)|ccd-winkel\\w*[^.;]*(vermehrt|vermindert|erhöht)|antetorsion", "t": ["ccd"]},
+    {"id": "hueft-form", "r": "\\bcam\\b|cam-|asphäri|offset|herniation|coxa magna|perthes|kopfnekros|entrund|epiphys|taillierung", "t": ["kopfform", "kontur", "hueft"]},
+    {"id": "pfanne", "r": "pfannendach|pincer|überdachung|coxa profunda|protrusio|dysplas|hypoplas|dezentrier|steilstellung|vertiefte\\w* (hüft)?pfanne", "t": ["pfanne", "deckung", "form", "hueft"], "nicht": "regelrechte überdachung|gute überdachung"},
+    {"id": "kopfstellung", "r": "kopf(hoch|tief)stand|subluxation|(?<!keine )luxation|dezentriert|tieferstehend|kopf\\w*[^.;]*höherstehend|hochstand des humeruskopf", "t": ["kopfstellung", "artikulation", "stellung"]},
+    {"id": "ccd", "r": "coxa (valga|vara)|ccd-winkel\\w*[^.;]*(vermehrt|vermindert|erhöht)|antetorsion|(verkleiner|vergrößer)\\w*[^.;]*schenkelhalswinkel|schenkelhalswinkel\\w*[^.;]*(verkl|vergr)", "t": ["ccd"]},
     {"id": "prothese-huefte", "r": "h-tep|hüft-?tep|hüftt|hüft(gelenks?)?-?(total|endo|prothes)|hemiprothes", "t": ["kopfform", "pfanne", "hueft", "gflaeche:hüft|becken", "gspalt:hüft|becken", "deckung", "kongruenz"], "zn": true},
     {"id": "prothese", "r": "(knie|schulter|sprunggelenks?|sattelgelenks?|ellbogen)\\w*-?\\w*-?(tep|prothes|endopro)|schulterprothes|arthrodese|endoprothes", "t": ["gflaeche", "gspalt", "knie"], "zn": true, "nicht": "hüft|h-tep"},
     {"id": "patella", "r": "patella\\w*[^.;]*(lateralis|tilt|tiefstand|hochstand|alta|baja|kipp|luxation)|(lateralis|tilt|kippung|verkippung|tiefstand|hochstand)\\w*[^.;]*patella|aufgeklappter medialer patellof|patellofemoral[^.;]*(aufgeklappt|asymm)", "t": ["patella"]},
     {"id": "patella-spalt", "r": "patella-?\\w*[^.;]*tilt|(tilt|verkippung)\\w*[^.;]*patella|aufgeklappter medialer patellof|patellofemoral[^.;]*(aufgeklappt|asymm)", "t": ["gspalt:knie"]},
     {"id": "patella-form", "r": "patellakonfiguration|wiberg|patella (bi|multi)partita", "t": []},
-    {"id": "gewoelbe", "r": "pes (planus|cavus|trans|plano|valgus|adduct)|senkfuß|knickfuß|plattfuß|hohlfuß|spreizfuß|abgeflachtes fußgewölbe|knick-", "t": ["gewoelbe", "winkel", "stellung"]},
-    {"id": "fehlstellung", "r": "hallux valgus|valgusstellung|varusstellung|(varus|valgus)(fehl|stell|abw)|fehlstellung|hammerzeh|krallenzeh|klauenzeh|digitus (quintus )?varus|metatarsus|achsabweich|(genu|genua) (var|valg)|dislo[kz]|achsenfehl", "t": ["stellung", "achse", "winkel"], "nicht": "nicht dislo|nichtdislo|ohne dislo"},
+    {"id": "gewoelbe", "r": "pes (planus|cavus|trans|plano|valgus|adduct)|senkfuß|knickfuß|plattfuß|hohlfuß|spreizfuß|abgeflachtes fußgewölbe|knick-|abflachung[^.;]*gewölbe|divergierend\\w*[^.;]*metatars", "t": ["gewoelbe", "winkel", "stellung"]},
+    {"id": "fehlstellung", "r": "hallux valgus|valgusstellung|varusstellung|(varus|valgus)(fehl|stell|abw)|fehlstellung|hammerzeh|krallenzeh|klauenzeh|digitus (quintus )?varus|metatarsus|achsabweich|(genu|genua) (var|valg)|dislo[kz]|achsenfehl|(flexions|extensions|subluxations)stellung", "t": ["stellung", "achse", "winkel"], "nicht": "nicht dislo|nichtdislo|ohne dislo"},
     {"id": "beinachse", "r": "beinachse verläuft|(medial|lateral) der kniegelenksmitte", "t": ["achse"]},
     {"id": "variante-anzahl", "r": "akzessor|os (peron|supranav|tibiale|trigon|acet|styl|naviculare)|fabella|zweigliedrig|bipartit|zweigeteilt|sesam|(poly|oligo|syn)daktyl|coalitio|amputation|zustand nach resektion", "t": ["anzahl"], "zn": true},
     {"id": "variante-form", "r": "zweigliedrig|coalitio|amputation|brachy|synost|deform|abgeflacht\\w* glenoid|(typ iii|typ 3)[^.;]*bigliani|hakenförm|os acet|glenoid\\w*[^.;]*(abgeflacht|dysplas)", "t": ["form"], "zn": true},
@@ -226,7 +231,7 @@
     {"id": "mineral", "r": "osteopen|osteopor|kalksalz|demineral|osteoly|zyst(e|isch)|skleroseareal|kompaktainsel|enostos|enchondrom|metastas|paget|aufhellung|osteonekros|hämangiom|knocheninfarkt|knochenmarks", "t": ["mineral"], "nicht": "baker|subchondral"},
     {"id": "kompakta", "r": "kompakta\\w*[^.;]*(verdick|verschmäl)|kortikalisverdick", "t": ["kompakta", "kontur"]},
     {"id": "nachbar", "r": "rippenfraktur|clavi[ck]ula\\w*[^.;]*fraktur|s[ck]apula\\w*[^.;]*fraktur", "t": ["nachbar"]},
-    {"id": "ohne-normalsatz", "r": "beinverkürz|beinlängendiff|\\bIUP\\b|intrauterin|clips?\\b|bruchpforte|lws|bws|hws|impingement|bigliani|kreuzband|osteosynthes|schraube|platte\\b|nagel|kirschner|zuggurt|(ai|lce|sulcus|mtp|hallux|intermetatarsal|calcaneus)\\w*-?\\w*winkel|score|knochendichte|bouchard|heberden", "t": []}
+    {"id": "ohne-normalsatz", "r": "beinverkürz|beinlängendiff|\\bIUP\\b|intrauterin|clips?\\b|bruchpforte|lws|bws|hws|impingement|bigliani|kreuzband|osteosynthes|schraube|platte\\b|nagel|kirschner|zuggurt|(ai|lce|sulcus|mtp|hallux|intermetatarsal|calcaneus)\\w*-?\\w*winkel|score|knochendichte|bouchard|heberden|intervertebralraum|zwischenwirbelraum", "t": []}
    ],
    "woerter": [
     ["lockerung|materialversagen|knöcherne integration", ["locker"]],
@@ -280,18 +285,18 @@
    ],
    "diagnosen": [
     {"id": "zwerchfell-lage", "r": "zwerchfell\\w*[^.;]*(hochstand|tiefstand|abgeflacht|abflach|relaxation|parese)|(hochstand|abgeflacht\\w*|abflachung|tiefstand)[^.;]*zwerchfell", "t": ["zw_lage"]},
-    {"id": "emphysem", "r": "(?<!haut)(?<!weichteil)emphysem(?!atisch)|überbläh|lungenüberbläh", "t": ["zw_lage", "lunge"], "nicht": "weichteilemphysem|hautemphysem"},
+    {"id": "emphysem", "r": "(?<!haut)(?<!weichteil)emphysem|überbläh|lungenüberbläh", "t": ["zw_lage", "lunge"], "nicht": "weichteilemphysem|hautemphysem"},
     {"id": "zwerchfell-kontur", "r": "zwerchfell\\w*[^.;]*(buckel|unscharf|adhärenz|zelt)|zwerchfellhernie|hiatushernie", "t": ["zw_kontur"]},
-    {"id": "sinus", "r": "(randwinkel|sinus|pleura)\\w*[^.;]*(erguss|adhärenz|adhäsion|verschatt|verstrich|schwiele)|randwinkelerguss|pleuraerguss|\\bergüsse?\\b|\\berguss\\b|empyem", "t": ["sinus"], "nicht": "pleuraspitzen|apikal|pleuroperi"},
+    {"id": "sinus", "r": "(randwinkel|sinus|pleura)\\w*[^.;]*(erguss|adhärenz|adhäsion|verschatt|verstrich|schwiele)|randwinkelerguss|pleuraerguss|\\bergüsse?\\b|\\berguss\\b|empyem|flüssigkeit im (randwinkel|sinus)", "t": ["sinus"], "nicht": "pleuraspitzen|apikal|pleuroperi"},
     {"id": "lunge-umschrieben", "r": "infiltrat|atelektas|dystelektas|minderbelüft|verdichtung|verschattung|rundherd|raumforderung|narb|granulom|pneumonie|pneumoni|streifig|tumor|kaverne|bronchiektas|pneumothorax|pleuraspitzen|apikale pleura|lobus venae|konsolidier|kompression", "t": ["lunge_um"], "nicht": "weichteil|verdichtungen? der (rippe|bws)"},
-    {"id": "lunge-diffus", "r": "bronchiti|lungengerüst|fibros|fibrotisch|stauung|druckerhöh|gefäßzeichnung\\w*[^.;]*(vermehrt|verstärkt)|umverteil|interstitiell|lungenödem|bronchialwand|perihil\\w*[^.;]*(vermehr|zeichnung)|transparenz\\w*[^.;]*(vermehr|erhöh|vermind)|vermehrter lungentransp", "t": ["lunge"]},
-    {"id": "herz", "r": "herz\\w*[^.;]*(verbreiter|breit|vergrößer|dilat|betont|betonung)|kardiomegal|linksventrikul|rechtsventrikul|aortenelong|elongation|aortenektas|aneurysma|verbreiterung des herz|perikarderguss|vitium|breiter herz", "t": ["herz"], "nicht": "normbereich"},
+    {"id": "lunge-diffus", "r": "bronchiti|lungengerüst|fibros|fibrotisch|stauung|druckerhöh|gefäßzeichnung\\w*[^.;]*(vermehrt|verstärkt)|umverteil|interstitiell|lungenödem|bronchialwand|perihil\\w*[^.;]*(vermehr|zeichnung)|transparenz\\w*[^.;]*(vermehr|erhöh|vermind)|vermehrter lungentransp|gerüstzeichnung|(verdickung|verdickt)\\w*[^.;]*bronchial|bronchial\\w*[^.;]*(verdick|zeichnung)", "t": ["lunge"]},
+    {"id": "herz", "r": "herz\\w*[^.;]*(verbreiter|breit|vergrößer|dilat|betont|betonung)|kardiomegal|linksventrikul|rechtsventrikul|aortenelong|elongation|aortenektas|aneurysma|verbreiterung des herz|perikarderguss|vitium|breiter herz|elongiert\\w*[^.;]*aorta|aorta\\w*[^.;]*elongiert", "t": ["herz"], "nicht": "normbereich"},
     {"id": "herz-umschrieben", "r": "aorten?\\w*[^.;]*skleros|aortensklerose|fettbürzel|pleuroperi[ck]ardial|aorta\\w*[^.;]*verkalk|koronarverkalk|klappenersatz", "t": ["herz_um"]},
     {"id": "mediastinum", "r": "mediastin\\w*[^.;]*(verbreiter|raumford|verlager)|struma|lymphknotenvergr|hil\\w*[^.;]*(vergröß|verbreiter|lymph)|trachea\\w*[^.;]*(verlager|einge)", "t": ["mediastinum"]},
     {"id": "weichteil", "r": "pectus|weichteil\\w*[^.;]*(emphysem|schwell|verkalk)|hautemphysem|trichterbrust|kielbrust|mastektom", "t": ["weichteil"], "zn": true},
     {"id": "rippe", "r": "rippen?\\w*[^.;]*fraktur|fraktur[^.;]*(rippe|sternum|clavi)|rippenserienfraktur", "t": ["rippe"]},
     {"id": "mineral", "r": "osteopen|osteopor|osteoly|metastas", "t": ["mineral"]},
-    {"id": "ohne-normalsatz", "r": "schrittmacher|sternotom|sternalcercl|cerclage|port|katheter|zvk|tubus|defibrill|\\bICD\\b|tracheobronchialskl|bws|hws|lws|wirbel|skelett|spondyl|osteochondr|skolio|kyphos|clip|halsrippe|gabelrippe|schulter|normbereich|akzessor", "t": []}
+    {"id": "ohne-normalsatz", "r": "schrittmacher|sternotom|sternalcercl|cerclage|port|katheter|zvk|tubus|defibrill|\\bICD\\b|tracheobronchialskl|bws|hws|lws|wirbel|skelett|spondyl|osteochondr|skolio|kyphos|clip|halsrippe|gabelrippe|schulter|normbereich|akzessor|generator|sonden?\\b", "t": []}
    ]
   },
   "roeabd": {
@@ -344,19 +349,19 @@
    ],
    "diagnosen": [
     {"id": "leber", "r": "steatos|hepato(megal|path)|zirrh|cirrh|leber\\w*[^.;]*(erhöht|zyst|hämang|metast|echogen|verfett|vergr|raumf|verkalk|läsion|herd|fnh|plump|abger)|(zyst|hämang|metast|raumford|verkalk|echogenität)\\w*[^.;]*leber|minderverfett|mehrverfett|steatohep|segment\\b[^.;]*(zyst|hämang)", "t": ["leber"]},
-    {"id": "gallenblase", "r": "cholezyst|cholelith|gallenblase\\w*[^.;]*(polyp|kollab|stein(?!frei)|kontrah|konkrem(?!entfrei)|wand|sludge|septier|adenomyom|gefüllt)|(polyp|konkrement|sludge|stein|adenomyomat)\\w*[^.;]*gallenblase|gallenblasen(polyp|stein|sludge|sediment|konkr)|gallenstein|adenomyomatos", "t": ["gb"], "zn": true, "nicht": "gallenblasenbett"},
+    {"id": "gallenblase", "r": "cholezyst|cholelith|gallenblase\\w*[^.;]*(polyp|kollab|stein(?!frei)|kontrah|konkrem(?!entfrei)|wand|sludge|septier|adenomyom|gefüllt)|(polyp|konkrement|sludge|stein|adenomyomat)\\w*[^.;]*gallenblase|gallenblasen(polyp|stein|sludge|sediment|konkr)|gallenstein|adenomyomatos|raumforderung[^.;]*gallenblase|gallenblase\\w*[^.;]*(entfernt|raumford)", "t": ["gb"], "zn": true, "nicht": "gallenblasenbett"},
     {"id": "gallenwege", "r": "(gallenweg|gallengäng|dhc|choledoch)\\w*[^.;]*(erweiter|ausgeweitet|dilat|konkrem|stein)|cholestas|choledocholith|aerobil", "t": ["gw"], "nicht": "nicht ausgeweitet|nicht erweitert"},
     {"id": "nebenmilz", "r": "nebenmilz", "t": ["nebenmilz"]},
     {"id": "milz", "r": "splenomeg|splenekt|milz\\w*[^.;]*(groß|vergröß|zyst|hämang|verkalk|infarkt)|(groß|vergröß)\\w* milz", "t": ["milz"], "zn": true, "nicht": "nebenmilz"},
     {"id": "pankreas", "r": "pan[ck]reas\\w*[^.;]*(lipom|überlager|nicht[^.;]*einseh|atroph|zyst|raumf|verkalk|echogen|verbreiter|gang)|pan[ck]reatit", "t": ["pankreas"], "zn": true},
-    {"id": "niere", "r": "(niere|renal)\\w*[^.;]*(zyst|atroph|vergr|verkl|stein|konkr|angiom|raumf|verschmäl|zysten|schrumpf|tumor|fehlt|agenes)|(zyst|angiomyolip|konkrement|raumford|stein)\\w*[^.;]*niere|nieren(zyst|stein|konkr)|nephro(lith|ptos|path)|schrumpfn|nephrekt|angiomyolip|hufeisenn|doppelniere|renkulier", "t": ["niere"], "zn": true},
+    {"id": "niere", "r": "(niere|renal)\\w*[^.;]*(zyst|atroph|vergr|verkl|stein|konkr|angiom|raumf|verschmäl|zysten|schrumpf|tumor|fehlt|agenes)|(zyst|angiomyolip|konkrement|raumford|stein)\\w*[^.;]*niere|nieren(zyst|stein|konkr)|nephro(lith|ptos|path)|schrumpfn|nephrekt|angiomyolip|hufeisenn|doppelniere|renkulier|(verkleiner|vergrößer|atroph)\\w*[^.;]*niere|ohne nierengewebe|leere nierenloge", "t": ["niere"], "zn": true},
     {"id": "reflexband", "r": "parapelvin|harnstau|hydroneph|nierenbecken\\w*[^.;]*(ektas|erweit|dilat|ampull)|ektasie\\w*[^.;]*nierenbeck", "t": ["reflex", "niere"]},
-    {"id": "aorta", "r": "aorten?\\w*[^.;]*(skleros|ektas|aneurys|elong|plaque|verkalk)|aortensklerose|aneurys|arterioskler|atheroskler|bauchaortenan", "t": ["aorta"], "nicht": "carotis"},
+    {"id": "aorta", "r": "aorten?\\w*[^.;]*(skleros|ektas|aneurys|elong|plaque|verkalk)|aortensklerose|aneurys|arterioskler|atheroskler|bauchaortenan|(verkalk|erweiter|sklero)\\w*[^.;]*aorta", "t": ["aorta"], "nicht": "carotis"},
     {"id": "cava", "r": "(vena )?cava\\w*[^.;]*(erweit|gestaut|thromb)", "t": ["cava"]},
     {"id": "blase", "r": "harnblase\\w*[^.;]*(gefüllt|divertik|wandverd|balken|entleert|leer|konkrem|polyp|tumor)|blasen(diver|wandv|tumor|stein)|restharn|katheter", "t": ["blase"], "nicht": "glatt begrenzt"},
     {"id": "lymph", "r": "lymphknoten\\w*[^.;]*(vergröß|suspekt|patholog)|lymphadenopath|para(iliakal|iliacal)\\w*[^.;]*raumf", "t": ["lymph"]},
     {"id": "uterus", "r": "uterus\\w*[^.;]*(myom|retro|ante|vergröß|vertiert|flekt)|myom|hysterekt|(retro|ante)(flekt|vert)|genitale\\w*[^.;]*überlager", "t": ["uterus"], "zn": true},
-    {"id": "ohne-normalsatz", "r": "aszites|freie flüssig|meteoris|hernie|herniert|rektusdiast|rectusdiast|darmgas|kopro|beurteilbar|beurteilung|prostata|adnex|carotis|arthros|skelett|pleuraerg|divertikul|appendi|hoden", "t": []}
+    {"id": "ohne-normalsatz", "r": "aszites|freie flüssig|meteoris|hernie|herniert|rektusdiast|rectusdiast|darmgas|kopro|beurteilbar|beurteilung|prostata|adnex|carotis|arthros|skelett|pleuraerg|divertikul|appendi|hoden|linea alba|umbili[ck]", "t": []}
    ]
   },
   "sosch": {
@@ -378,14 +383,14 @@
     {"r": "^der gelenksspalt bei kompression", "t": ["acspalt"]}
    ],
    "diagnosen": [
-    {"id": "bizeps", "r": "bi[cz]eps\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*bi[cz]eps|bi[cz]eps\\w*[^.;]*(tendovag|tenosyn|flüssigk|fehl)|(tendovag|tenosyn)\\w*[^.;]*bi[cz]eps", "t": ["bizeps"], "nicht": "pulley"},
+    {"id": "bizeps", "r": "bi[cz]eps\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*bi[cz]eps|bi[cz]eps\\w*[^.;]*(tendovag|tenosyn|flüssigk|fehl)|(tendovag|tenosyn)\\w*[^.;]*bi[cz]eps|strukturveränder\\w*[^.;]*bi[cz]eps|bi[cz]eps\\w*[^.;]*strukturveränder", "t": ["bizeps"], "nicht": "pulley"},
     {"id": "bizepslage", "r": "bi[cz]eps\\w*[^.;]*luxat|(sub)?luxation\\w*[^.;]*bi[cz]eps", "t": ["bizepslage", "pulley"]},
     {"id": "pulley", "r": "pulley\\w*[^.;]*(läsion|ruptur|riss)", "t": ["pulley"]},
     {"id": "intervall", "r": "rotatorenintervall\\w*[^.;]*(verdick|flüssig|oblit)|kapsulitis|frozen", "t": ["intervall"]},
-    {"id": "subscapularis", "r": "subs[ck]apular\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*subs[ck]apular", "t": ["subscap"]},
-    {"id": "supraspinatus", "r": "supraspinat\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*supraspinat", "t": ["supra", "raum"]},
-    {"id": "infraspinatus", "r": "infraspinat\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*infraspinat", "t": ["infra", "raum"]},
-    {"id": "manschette", "r": "rotatorenmans\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*(rotatorenmans)|tendinosis calcarea|kalkdepot", "t": ["subscap", "supra", "infra", "raum"], "nicht": "supraspinat|infraspinat|subs[ck]apular"},
+    {"id": "subscapularis", "r": "subs[ck]apular\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*subs[ck]apular|strukturveränder\\w*[^.;]*subs[ck]ap|subs[ck]ap\\w*[^.;]*strukturveränder", "t": ["subscap"]},
+    {"id": "supraspinatus", "r": "supraspinat\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*supraspinat|strukturveränder\\w*[^.;]*supraspinat|supraspinat\\w*[^.;]*strukturveränder", "t": ["supra", "raum"]},
+    {"id": "infraspinatus", "r": "infraspinat\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*infraspinat|strukturveränder\\w*[^.;]*infraspinat|infraspinat\\w*[^.;]*strukturveränder", "t": ["infra", "raum"]},
+    {"id": "manschette", "r": "rotatorenmans\\w*[^.;]*(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)|(tendin|tendop|enthesio|ruptur|\\briss|verkalk|al[ck]area|verdick|degener|atroph|kalkdepot|ausdünn|defekt|retrak|läsion)\\w*[^.;]*(rotatorenmans)|tendinosis calcarea|kalkdepot|strukturveränder\\w*[^.;]*rotatorenmans", "t": ["subscap", "supra", "infra", "raum"], "nicht": "supraspinat|infraspinat|subs[ck]apular"},
     {"id": "bursitis", "r": "bursitis|bursa\\w*[^.;]*(verdick|flüssig|erguss|verbreit)", "t": ["bursa", "raum"]},
     {"id": "impingement", "r": "impingement", "t": ["raum", "gleiten", "step"]},
     {"id": "stepsign", "r": "step-?sign|anschieben der bursa", "t": ["step", "gleiten"]},
@@ -415,15 +420,15 @@
    "diagnosen": [
     {"id": "meralgia", "r": "meralgia|direkten kontakt zum knochen|direkt über die (asis|spina)", "t": ["asis"]},
     {"id": "thenarast", "r": "thenarast\\w*[^.;]*(radial|trans|sub)", "t": ["thenarast"]},
-    {"id": "kompression", "r": "(?<!nicht durch das )(kompress|komprim|eingeengt|einengung|kompressionssyndrom)|(karpaltunnel|kubitaltunnel|sulcus-nervi-ulnaris|loge)-?syndrom|\\bCTS\\b(?!-)", "t": ["kompr"]},
+    {"id": "kompression", "r": "(?<!nicht durch das )(kompress|komprim|eingeengt|einengung|kompressionssyndrom)|(karpaltunnel|kubitaltunnel|sulcus-nervi-ulnaris|loge)-?syndrom|\\bCTS\\b(?!-)|druckläsion|abflachung\\w*[^.;]*nerv", "t": ["kompr"]},
     {"id": "verdickung", "r": "(verdickung|auftreibung|kaliberver)\\w*", "t": ["kaliber"], "nicht": "karpalkanal|karpaltunnel|sulcus|bursa|retinaculum|thenar"},
     {"id": "kontinuitaet", "r": "durchtrenn|kontinuitätsunt|neurom|ruptur", "t": ["kont", "kaliber"]},
-    {"id": "muskel", "r": "atroph|denerv|echogenitätssteig", "t": ["muskel"]},
+    {"id": "muskel", "r": "atroph|denerv|echogenitätssteig|volumenminderung", "t": ["muskel"]},
     {"id": "sehne", "r": "tendovagin|tenosynov|bursitis", "t": ["sehne"]},
     {"id": "affektion", "r": "sekundäre\\w* affektion", "t": ["affektion"]},
     {"id": "schnappen", "r": "schnapp|subluxation|luxation", "t": ["schnappen"]},
     {"id": "zusatz", "r": "zusatzmuskel|anconaeus epitr", "t": ["zusatz"]},
-    {"id": "ohne-normalsatz", "r": "tinel|narb|querschnitt|verdick|spaltung|release|vorverlager|teilt sich|syndrom|motilität|variante", "t": []}
+    {"id": "ohne-normalsatz", "r": "tinel|narb|querschnitt|verdick|spaltung|release|vorverlager|teilt sich|syndrom|motilität|variante|gespalten", "t": []}
    ]
   },
   "duplex": {
@@ -439,8 +444,8 @@
     {"id": "imt", "r": "intima-?media\\w*(-?(hyperplas|verdick|verbreit)|[^.;]*(hyperplas|verdick|verbreit|vermehrt|erhöht|beträgt))|(verdick|verbreit)\\w*[^.;]*intima", "t": ["imt"], "nicht": "normbereich"},
     {"id": "imt-carotis", "r": "intima-?media\\w*[^.;]*(hyperplas|verdick|verbreit)", "t": ["carotis"]},
     {"id": "carotis", "r": "plaque|(arterio|athero)skler|elongation|kinking|coiling|dissektion|aneurys", "t": ["carotis"], "nicht": "vertebralis"},
-    {"id": "stenose", "r": "stenose|verschluss|okklusion|steal|dissektion", "t": ["flow", "carotis"], "nicht": "vertebralis|keine hämodyn"},
-    {"id": "vertebralis", "r": "vertebralis\\w*[^.;]*(hypopl|steno|verschl|aplas|retrograd|fehl)|(hypopl|steno|verschl|aplas)\\w*[^.;]*vertebralis|subclavian", "t": ["vert"]},
+    {"id": "stenose", "r": "stenose|verschluss|okklusion|steal|dissektion|einengung[^.;]*\\b(ac[ice]|carotis|vertebral)", "t": ["flow", "carotis"], "nicht": "vertebralis|keine hämodyn"},
+    {"id": "vertebralis", "r": "vertebralis\\w*[^.;]*(hypopl|steno|verschl|aplas|retrograd|fehl)|(hypopl|steno|verschl|aplas)\\w*[^.;]*vertebralis|subclavian|kaliberschwach\\w*[^.;]*vertebral", "t": ["vert"]},
     {"id": "ohne-normalsatz", "r": "clearance|lymphknoten|struma", "t": []}
    ]
   },
@@ -467,7 +472,7 @@
     {"id": "hyoid", "r": "(einge|vermind|reduz|verzög|unvoll)\\w*[^.;]*(hyoid|larynxheb|larynxelev)|hyoid\\w*[^.;]*(einge|vermind|unvoll|reduz)", "t": ["hyoid"]},
     {"id": "epiglottis", "r": "(asymm|einge|unvoll|fehlend|vermind|inkompl)\\w*[^.;]*epiglottis|epiglottis\\w*[^.;]*(asymm|einge|unvoll|fehlt|nicht unter|vermind|inkompl)", "t": ["epiglottis"]},
     {"id": "sphinkter", "r": "dyskinesie|krikopharyng|[ck]ri[ck]opharyng|sphin[ck]ter\\w*[^.;]*(verzög|unvoll|gestört|dysfunk|insuff)|(verzög|unvoll|gestört)\\w*[^.;]*sphin[ck]ter", "t": ["sphinkter"]},
-    {"id": "peristaltik", "r": "achalas|spasmus|tertiär|presby|korkenzieher|motilität|peristaltik\\w*[^.;]*(gestört|vermind|verlang|einge)|hypomotil", "t": ["peristaltik"]},
+    {"id": "peristaltik", "r": "achalas|spasmus|tertiär|presby|korkenzieher|motilität|peristaltik\\w*[^.;]*(gestört|vermind|verlang|einge)|hypomotil|peristaltik\\w*[^.;]*(herabgesetzt|reduziert)|(herabgesetzt|vermindert|reduziert)\\w*[^.;]*peristaltik", "t": ["peristaltik"]},
     {"id": "oesophagus", "r": "achalas|spasmus|korkenzieher|hernie|schatzki|\\bweb\\b|stenos|striktur|divertikel|impression|ösophagit|oesophagit|tumor|varize|ulkus|pelott|ektas|dilat|wandunreg", "t": ["oeso"], "nicht": "[ck]ri[ck]opharyng|magen"},
     {"id": "reflux", "r": "reflux", "t": ["reflux"]},
     {"id": "magen", "r": "(magen|gastri|kaskaden)\\w*[^.;]*(ulkus|ptose|polyp|tumor|kaskad)|gastritis|kaskadenmagen|hernie", "t": ["magen"]},
@@ -500,11 +505,11 @@
     {"id": "thrombose-allgemein", "r": "beinvenenthromb|\\bTVT\\b|throm(bo|bus)\\w*|postthromb|(chronisch\\w*)?[^.;]*verschluss", "t": ["us", "pf", "becken"], "nicht": "poplitea|femoral|leitvene|unterschenkelvene|fibularis|tibialis|ilia[ck]|beckenven|muskelven|soleus|gastrocn|phlebit|saphena|varikophl|oberflächl"},
     {"id": "muskelvenen", "r": "(muskelven|soleus|gastro[ck]nem)\\w*[^.;]*throm|throm\\w*[^.;]*(muskelven|soleus|gastro[ck])", "t": ["mv"]},
     {"id": "doppelt", "r": "gedoppelt|doppelt angelegt|doppelanl", "t": ["pfvar"]},
-    {"id": "magna", "r": "(insuff|vari[ck]|rezidiv|reflux|throm)\\w*[^.;]*magna|magna\\w*[^.;]*(insuff|vari[ck]|reflux|throm)|stammvari[ck]\\w*(?!.*(parva|magna))", "t": ["magna"]},
-    {"id": "parva", "r": "(insuff|vari[ck]|rezidiv|reflux|throm)\\w*[^.;]*parva|parva\\w*[^.;]*(insuff|vari[ck]|reflux|throm)", "t": ["parva"]},
+    {"id": "magna", "r": "(insuff|vari[ck]|rezidiv|reflux|throm)\\w*[^.;]*magna|magna\\w*[^.;]*(insuff|vari[ck]|reflux|throm)|stammvari[ck]\\w*(?!.*(parva|magna))|retrograd\\w*[^.;]*magna|varizen im leistenbereich|leistenrezidiv", "t": ["magna"]},
+    {"id": "parva", "r": "(insuff|vari[ck]|rezidiv|reflux|throm)\\w*[^.;]*parva|parva\\w*[^.;]*(insuff|vari[ck]|reflux|throm)|retrograd\\w*[^.;]*parva", "t": ["parva"]},
     {"id": "perforans", "r": "perforans\\w*[^.;]*insuff|insuff\\w*[^.;]*perforans", "t": ["perf"]},
     {"id": "seitenast", "r": "seitenast\\w*vari|retikulär", "t": ["seitenast"]},
-    {"id": "ohne-normalsatz", "r": "ödem|bakerzyst|baker|accessoria|stauung|lymph|kollateral", "t": []}
+    {"id": "ohne-normalsatz", "r": "ödem|bakerzyst|baker|accessoria|stauung|lymph|kollateral|fossa poplitea", "t": []}
    ]
   },
   "schilddruese": {
@@ -546,6 +551,8 @@
   "weichteil-sono": {
    "titel": "sono|ultraschall",
    "normal": [
+    {"r": "^keine soliden raumforderungen\\.$", "t": ["solide"]},
+    {"r": "^keine zysten\\.$", "t": ["zyste"]},
     {"r": "^keine umschriebenen herdbefunde", "f": [["herd", "Herdbefunde", "umschriebenen Herdbefunde"], ["zyste", "Zysten", "Zysten"], ["solide", "soliden Raumforderungen", "soliden Raumforderungen"]], "satz": "Keine {}.", "m": "^Keine"}
    ],
    "woerter": [
@@ -572,12 +579,12 @@
     {"id": "haematom", "r": "hämatom|suffus|einblut", "t": ["haematom", "fluessig", "allg"]},
     {"id": "fluessig", "r": "erguss|flüssigkeits(ansamml|saum|kollekt)|freie flüssig|ödem|schwellung", "t": ["fluessig", "haematom", "allg"]},
     {"id": "muskel", "r": "(muskel|faser|faszien?|aponeuros|myotend)\\w*[^.;]*(riss|rupt|verletz|läsion|zerrung|narbe|atroph|defekt)|(riss|ruptur|zerrung|narbe|atroph)\\w*[^.;]*(muskel|\\bM\\. |apon)", "nicht": "klassifikation|beurteilbarkeit", "t": ["muskel", "allg"]},
-    {"id": "sehne", "r": "tendin|tendop|tendovag|enthesio|sehne\\w*[^.;]*(verdick|auftreib|rupt|riss|echoarm|degen)|(verdick|rupt|teilrupt|partialrupt)\\w*[^.;]*sehne", "t": ["sehne"]},
+    {"id": "sehne", "r": "(?<!semi)(?<!myo)tendin|tendop|tendovag|enthesio|sehne\\w*[^.;]*(verdick|auftreib|rupt|riss|echoarm|degen)|(verdick|rupt|teilrupt|partialrupt)\\w*[^.;]*sehne", "t": ["sehne"]},
     {"id": "vask", "r": "hypervask|neoangio|neovask|vermehrte vask", "t": ["vask"]},
     {"id": "kalk", "r": "verkalk|sporn|kalzifik", "t": ["kalk"]},
     {"id": "bursa", "r": "bursitis|bursa\\w*[^.;]*(erguss|erweit|verdick|gefüllt)", "t": ["bursa"]},
     {"id": "haglund", "r": "haglund", "t": ["haglund"]},
-    {"id": "hernie", "r": "hernie|herniert|bruchsack|bruchpforte", "t": ["hernie"]},
+    {"id": "hernie", "r": "hernie|herniert|bruchsack|bruchpforte|reposition", "t": ["hernie"]},
     {"id": "diastase", "r": "(rektus|rectus)diastas", "t": ["diastase"]},
     {"id": "lymph", "r": "lymphkn\\w*[^.;]*(vergröß|suspekt|patholog)|(vergröß|suspekt|patholog)\\w*[^.;]*lymphkn|lymphaden", "t": ["lymph"]},
     {"id": "ohne-normalsatz", "r": "injektion|blockade|präparat|osteopen|skolio|arthros|strecksehnenfach|doppelkontrast|früherkennung|FCDS", "t": []}

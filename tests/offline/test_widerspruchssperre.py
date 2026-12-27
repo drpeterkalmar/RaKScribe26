@@ -1,0 +1,284 @@
+"""Gate Widerspruchssperre (kaiscribe-widerspruchssperre-n1, Georg Riegler 27.12.2026): Kein Normalsatz steht uneingeschränkt neben
+einem Befund, dem er widerspricht. Ein einziger Widerspruch blockiert die Version. Synthetische Eingaben, ohne KI.
+
+  A Zuordnung: jede Diagnose der Wortlautliste ist zugeordnet, jede Vorlage ohne Befund bleibt Zeichen für Zeichen
+  B Kreuztest: jede Diagnose (je Grad, Seite, Höhe) × alle Normalsätze ALLER Vorlagen ihrer Region, Wirbelsäule × HWS/BWS/LWS/gesamt
+  C ganze Kette: jede Diagnose als Diktat über Fassung.nur_befund; mit --voll i n auch jeder Grad, jede Seite, jede Höhe, jeder Name
+  D eigene Gegenliste UNAB (von Hand, unabhängig von der Zuordnung)
+  E gemeldete Fälle (RH1, RH3, RH6, RH8, RH11, RH31), F Grenzen (verneint, Seite, Höhe, Z. n., Hand, Abgabe, kp, Mammo)
+Aufruf: python3 tests/offline/test_widerspruchssperre.py [--voll i n]"""
+import collections
+import functools
+import json
+import pathlib
+import re
+import sys
+import tempfile
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+for d_ in ("tools/uebung", "tools/wortlaut", "source_code"):
+    sys.path.insert(0, str(ROOT / d_))
+import befund_kette as BK  # noqa: E402
+import wortlaut_modul as WM  # noqa: E402
+import wortlaut_texte as WT  # noqa: E402
+
+fails = 0
+
+
+def check(name, ok, detail=""):
+    global fails
+    print(("✅" if ok else "❌"), name, "" if ok else str(detail)[:3000])
+    fails += (not ok)
+
+
+F = BK.fassung(str(ROOT / "source_code"))
+F.nur_befund([], [], None, kuerzel="rg")
+with F._eingesetzt():
+    import nur_befund as NB  # noqa: E402
+W, GD = NB.ws, NB.gd
+
+
+class Dienst:
+    def __init__(self):
+        self.basis = tempfile.mkdtemp()
+
+    def manifest(self):
+        return None
+
+    def ks_quelle(self, version=None):
+        return str(ROOT / "source_code"), "prog"
+
+
+D = Dienst()
+L = WM.liste()["leistungen"]
+Q = WM.befund_quelle(D.basis, "rg")
+Z = WT.daten()["zeilen"]
+T = json.loads((ROOT / "templates.json").read_text(encoding="utf-8"))
+HOEHE = {"hws": "C5/C6", "bws": "Th7/Th8", "lws": "L4/L5"}
+WS = ("hws", "bws", "lws", "gws")
+OHNE_DIAGNOSE = re.compile(r"technik|messwert|segmentangabe|gliederung|empfehlung|hinweis|beurteil", re.I)
+
+
+def titel(lst):
+    v = lst.get("vorlage")
+    return (T.get(v) or {}).get("display_name") or lst["text"]
+
+
+def rechne(texte, l, kuerzel="rg", **mehr):
+    lst = [dict(L[x]) for x in ([l] if isinstance(l, str) else l)]
+    kw = dict(kuerzel=kuerzel, antworten={})
+    if kuerzel == "rg":
+        kw.update(texte=Q, uebung="rg")
+    kw.update(mehr)
+    return F.nur_befund([{"art": "diktat", "text": x} for x in ([texte] if isinstance(texte, str) else texte)], lst, None, **kw)
+
+
+def saetze(text):
+    b, _, e = text.partition("## Ergebnis")
+    f = lambda x: [y.strip() for z in x.split("\n") if not z.startswith("## ")
+                   for y in re.split(r"(?<=[a-zäöüßA-Z)“\d][.])\s+(?=[A-ZÄÖÜ])", z) if y.strip()]
+    return f(b), f(e)
+
+
+REST = re.compile(r"ansonst|übrig|\bsonst|abgesehen|soweit", re.I)
+# D: Diagnose (im Befund oder Ergebnis) → dieser Normalsatz darf nicht uneingeschränkt daneben stehen
+UNAB = [(k, re.compile(d, re.I), re.compile(n, re.I)) for k, d, n in (
+    ("Osteochondrose/Platten", r"osteochondrose(?!.*(pubis|symph|femor|tal|knie))", r"einschließlich der (grund|deck)-? ?.*glatt"),
+    ("Bandscheibe/Höhe", r"osteochondrose .*[CLT]h?\d|[dc]is[ck]opathie", r"bandscheibenräume .*(normal|regelrecht)"),
+    ("Spondylose/Kanten", r"\bspondylose", r"randkonturen.*glatt"),
+    ("Spondylarthrose/Wirbelgelenke", r"spondylarthrose|facettengelenksarthrose", r"(zwischen)?wirbelgelenke .*(ohne auff|unauff|regelrecht)"),
+    ("Unkovertebral", r"un[ck]overtebral(gelenks)?arthrose", r"un[ck]overtebralgelenke .*(ohne auff|unauff)"),
+    ("Gleiten/Stellung", r"listhese|listhesis", r"stellung zueinander regelrecht|form, größe und stellung"),
+    ("Haltung/Lordose", r"skoliose|streckfehlhaltung|steilstellung|hyperlordose|hyperkyphose", r"^(normale|harmonische|regelrechte) (lordose|kyphose)"),
+    ("Kompression/Form", r"(kompressions|berstungs)fraktur|keilwirbel", r"(hwk|bwk|lwk|wirbelkörper) .*form, ?größe"),
+    ("Baastrup/Dornfortsätze", r"baastrup|nearthrosis inter", r"dorn-.*fortsätze .*ordnungsgemäß"),
+    ("Spinalkanal", r"spinalkanalstenose|vertebrostenose", r"spinalkanal .*normal"),
+    ("Osteoporose/Mineral", r"osteoporose|osteopenie", r"mineralgehalt .*(unauff|normal|regelrecht)"),
+    ("Emphysem/Zwerchfell", r"^(?!.*(haut|weichteil)).*emphysem", r"zwerchfell.*(regelrecht|normal|in höhe)"),
+    ("Infiltrat/Lunge", r"\binfiltrat|pneumonie|rundherd|atelektase", r"(lunge|lungenfelder|lungenparenchym).*(frei|unauff|regelrecht|kein\w* (infil|verd))"),
+    ("Pleuraerguss/Winkel", r"pleuraerguss|randwinkelerguss", r"(randwinkel|sinus).* frei|kein\w* .*erguss"),
+    ("Herz", r"kardiomegalie|cor .*(dilat|vergr)|herzvergr", r"herz.*(normal|regelrecht|unauff)"),
+    ("Arthrose/Gelenkspalt", r"(gon|cox|om)arthrose", r"gelenks?spalt\w* .*(normal|regelrecht)|gelenkflächen .*glatt"),
+    ("SI-Gelenke", r"(isg|si-gelenks?|iliosa[ck]ral\w*)-?arthrose|sakroiliitis", r"(iliosakral|si-|sa[ck]roilia[ck]al)gelenke? .*(regelrecht|unauff|normal)"),
+    ("Kniegelenkerguss/Weichteile", r"gelenks?erguss|hämarthros", r"weichteil.* (unauff|regelrecht|ohne)"),
+    ("Steatose/Leber", r"steatos|hepatopathie|hepatomegalie", r"^(die )?leber .*(normal|homogen|regelrecht)"),
+    ("Gallenstein", r"cholezystolithiasis|cholelithiasis|gallenblasenpolyp", r"gallenblase .*(konkrementfrei|unauff|ohne)"),
+    ("Milz", r"splenomegalie", r"^(die )?milz .*normal"),
+    ("Niere", r"nephrolithiasis|nierenzyste|schrumpfniere|harnstau", r"^(beide |die )?nieren .*(normal|unauff|ohne|regelrecht)"),
+    ("Supraspinatus", r"(tendin\w*|ruptur) .*supraspinatus", r"supraspinatussehne .*(intakt|regelrecht|unauff)|^regelrechte darstellung der .*supraspinatus"),
+    ("Struma", r"\bstruma", r"schilddrüse .*(normal groß|normgroß|regelrecht)|beide lappen .*normal"),
+    ("Thrombose", r"beinvenenthrombose", r"^(?!oberfl).*(ven\w+) .*(frei|gut|vollständig) ?(durchgängig|komprimierbar)"),
+    ("Septum", r"septumdeviation", r"septum .*(median|mittelständig|gerade)"),
+    ("Sinusitis", r"sinusitis", r"(nasennebenhöhlen|sinus) .*(frei|regelrecht pneum|lufthaltig)"),
+    ("Patella", r"patella\w* .*(lateralis|tilt)|patellalateralisation", r"patella .*(zentriert|regelrecht|mittelständig)"),
+    ("Fußgewölbe", r"pes (planus|cavus|trans)|senkfuß|spreizfuß", r"fußgewölbe .*(regelrecht|normal|erhalten)|^(normales|regelrechtes) fußgewölbe"),
+)]
+
+
+def unabhaengig(text):
+    """Gegenliste + Ergebniszeile: „Unauffälliger Befund“ neben einer Diagnose."""
+    out = []
+    for t in GD._teile(text):
+        if W.gruppe(t["titel"])[0] is None:
+            continue
+        el = W._elemente(t)
+        bf, bl = [s for _n, s in el], W._bloecke(el)
+        for_seg = {} if "gesamt" not in t["titel"].lower() else {s: {b} for s, b in zip(bf, bl) if b in ("h", "b", "l")}
+        if not for_seg and W._segmente(t["titel"]) and len(W._segmente(t["titel"])) == 1:
+            for_seg = {s: W._segmente(t["titel"]) for s in bf}
+        for name, d, n in UNAB:
+            da = [s for s in bf + t["ergebnis"] if d.search(s) and not re.search(r"\b(kein|ohne|z\. ?n\.|zustand nach)", s, re.I)]
+            for s in bf:
+                m = n.search(s)
+                da_h = [x for x in da if not (for_seg.get(s) and W._segmente(x) and not for_seg[s] & W._segmente(x))
+                        and not (W._seiten(x) and W._seiten(s) and not W._seiten(x) & W._seiten(s))]
+                if da_h and m and not REST.search(s) and not d.search(s):
+                    out.append((name, da_h[0], s))
+    return out
+
+
+def ergebnis_falsch(text):
+    _b, e = saetze(text)
+    norm = [x for x in e if re.search(r"^(\d+\. )?(unauffällige[rs]?|regelrechte[rs]?|normale[rs]?) (darstellung|befund|\w*befund)", x, re.I) and not REST.search(x)]
+    return [(x, y) for x in norm for y in e if y != x and len(y) > 4 and not re.search(r"unauff|regelrecht|normal|kein|ohne", y, re.I)][:1]
+
+
+def satz(s, z, grad="Mäßiggradige", seite="rechts", h=None):
+    s = re.sub(r"<Höhe>", h or HOEHE.get(z["l"], "L4/L5"), s).replace("<Seite>", seite).replace("<Wert>", "6")
+    return re.sub(r"\s+([.,])", r"\1", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s.replace("<Grad>", grad)))).strip()
+
+
+def titel_zeile(k):
+    return titel(L[WM.zeile(k)["l"]])
+
+
+VOLL = "--voll" in sys.argv
+if VOLL:
+    I, N = (int(x) for x in sys.argv[sys.argv.index("--voll") + 1:][:2])
+KEYS = sorted(Z)
+
+if not VOLL:
+    # ── A ──
+    unb = []
+    for k in KEYS:
+        z = WM.zeile(k)
+        t = titel_zeile(k)
+        i, g = W.gruppe(t)
+        if OHNE_DIAGNOSE.search(k):
+            continue
+        for s in Z[k]["b"] + Z[k]["e"] + [x[1] for x in Z[k].get("s", [])]:
+            s = satz(s, z)
+            _t, _i, bekannt = W.diagnosen(s, g, t) if g else (0, 0, False)
+            if s and not bekannt and not W.neutral(s) and not W._NORMAL.search(s) and not W._AUFFAELLIG.search(s) and not W._ZN.search(s):
+                unb.append((k, s))
+    check(f"A1 jede Diagnose der Wortlautliste ist zugeordnet ({len(KEYS)} Zeilen)", not unb, unb[:10])
+    fund, geprueft = [], 0
+    for k, v in T.items():
+        t = v.get("display_name") or ""
+        i, g = W.gruppe(t)
+        if g is None:
+            continue
+        geprueft += 1
+        text = NB.intern_aus_text(f"## {t}\n{v['body']}\n\n## Ergebnis\n{v.get('ergebnis') or ''}") if hasattr(NB, "intern_aus_text") else v["body"]
+        r = W.pruefen(text, GD._teile, GD.text_aus)
+        if r[0] != text or r[2]:
+            fund.append((k, r[1], r[2]))
+    fund = [x for x in fund if "prothese" not in x[0]]
+    check(f"A2 {geprueft} Vorlagen ohne Befund bleiben unverändert", not fund and geprueft > 100, fund[:10])
+    leer = [l for l in L if (lambda a: W.pruefen(a, GD._teile, GD.text_aus)[0] != a)(rechne([], l)["text"])]
+    check("A3 31 Untersuchungen ohne Diktat: nichts eingeschränkt", not leer and len(L) == 31, leer)
+
+    # ── B ── (nur Tempo: gleiche Sätze nicht mehrfach lesen)
+    echt_d, echt_n, gr = W.diagnosen, W._normal_eintrag, {id(g): g for g in W.daten()["gruppen"].values()}
+    c_d = functools.lru_cache(None)(lambda s, g, t: echt_d(s, gr[g], t))
+    c_n = functools.lru_cache(None)(lambda s, g: echt_n(s, gr[g]))
+    W.diagnosen, W._normal_eintrag = (lambda s, g, t="": c_d(s, id(g), t)), (lambda s, g: c_n(s, id(g)))
+    t0 = time.time()
+    norm = collections.defaultdict(dict)       # Gruppe → Vorlage → Normalsätze (einzeln)
+    for k, v in T.items():
+        t = v.get("display_name") or ""
+        i, g = W.gruppe(t)
+        if g is None:
+            continue
+        for y in (x for zl in v["body"].split("\n")[1:] for x in W._TRENN.split(zl.strip())):
+            if y and W.ist_normal(y, g, t):
+                norm[i].setdefault(t, []).append(y)
+    paare, offen, gegen = 0, [], []
+    gesehen = set()
+    for k in KEYS:
+        z = WM.zeile(k)
+        i, g = W.gruppe(titel_zeile(k))
+        if g is None or OHNE_DIAGNOSE.search(k):
+            continue
+        for h in (HOEHE.values() if i == "ws" else (None,)):
+            for grad in ("Hochgradige",):              # Grade und Seiten vollständig in Teil C --voll
+                for seite in ("rechts", "beidseits"):
+                    b = " ".join(satz(x, z, grad, seite, h) for x in Z[k]["b"])
+                    e = " ".join(satz(x, z, grad, seite, h) for x in Z[k]["e"])
+                    if (i, b, e) in gesehen:
+                        continue
+                    gesehen.add((i, b, e))
+                    for t, ns in norm[i].items():
+                        if i == "skelett" and t != titel_zeile(k) and not set(re.findall(r"\w{4,}", t.lower())) & set(re.findall(r"\w{4,}", (titel_zeile(k) + " " + z["region"]).lower())) - {"ebenen", "rechts", "links"}:
+                            continue
+                        teil = {"titel": t, "befund": [b] + list(ns), "nl": set(range(len(ns) + 1)), "ergebnis": [e] if e else []}
+                        paare += len(ns)
+                        neu = W._teil_pruefen(teil, set(), False)[0]
+                        if neu is not None:
+                            teil["befund"], teil["nl"] = [s for _n, s in neu], {j for j, (n0, _s) in enumerate(neu) if n0}
+                        offen += [(k, t, o[0]) for o in W._teil_pruefen(teil, set(), False)[3]]
+                        gegen += [(k, t) + u for u in unabhaengig("\n".join([f"## {t}"] + teil["befund"] + ["", "## Ergebnis"] + teil["ergebnis"]))]
+                        if b not in " ".join(teil["befund"]):
+                            offen.append((k, t, "BEFUND VERLOREN " + b))
+    check(f"B1 Kreuztest {paare} Paare Befund × Normalsatz: 0 Widersprüche ({time.time() - t0:.0f} s)", not offen and paare > 30000, (len(offen), offen[:8]))
+    check("B2 Gegenliste über dieselben Paare: 0", not gegen, (len(gegen), collections.Counter(x[2] for x in gegen), gegen[:8]))
+
+# ── C ──
+laeufe, offen, gegen, erg, weg = 0, [], [], [], []
+an_alt = W.an
+AUFGABEN = []
+for k in KEYS:
+    z = WM.zeile(k)
+    if not VOLL:
+        AUFGABEN.append((k, z["sag"], z["l"]))
+        continue
+    var = {z["sag"]}
+    for g in ("Geringgradig", "Hochgradig"):
+        var.add(re.sub(r"Mäßiggradig", g, z["sag"]))
+    for s in list(var):
+        if re.search(r"\brechts\b", s):
+            var |= {re.sub(r"\brechts\b", "links", s), re.sub(r"\brechts\b", "beidseits", s)}
+    if z["l"] in WS:
+        for s in list(var):
+            ohne = re.sub(r"\s+(C|Th|L)\d+(/(C|Th|L|S)\d+)?(?=\W|$)", "", s)
+            var.add(ohne)
+        for s in sorted(var):
+            for l in WS:
+                hs = HOEHE.values() if l == "gws" else (HOEHE[l],)
+                for h in hs:
+                    AUFGABEN.append((k, re.sub(r"\b(C|Th|L)\d+/(C|Th|L|S)\d+", h, s), l))
+    else:
+        AUFGABEN += [(k, s, z["l"]) for s in sorted(var)]
+AUFGABEN = list(dict.fromkeys(AUFGABEN))
+if VOLL:
+    AUFGABEN = AUFGABEN[I::N]
+for k, s, l in AUFGABEN:
+    r = rechne(s, l)["text"]
+    laeufe += 1
+    offen += [(k, l, s) + o[:2] for o in W.widersprueche(r, GD._teile)]
+    gegen += [(k, l, s) + u for u in unabhaengig(r)]
+    erg += [(k, l, s) + u for u in ergebnis_falsch(r)]
+    if VOLL:                                   # nichts Diktiertes verschwindet: Vergleich ohne Sperre
+        W.an = lambda _k: False
+        a = rechne(s, l)["text"]
+        W.an = an_alt
+        g = W.gruppe(titel(L[l]))[1]
+        n = {x for y in saetze(r) for x in y}
+        weg += [(k, l, x) for y in saetze(a) for x in y if x not in n and g and not W.ist_normal(x, g, titel(L[l])) and not W._NORMAL.search(x) and not REST.search(x)]
+check(f"C1 ganze Kette, {laeufe} Diktate: 0 Widersprüche", not offen, (len(offen), offen[:8]))
+check("C2 Gegenliste: 0", not gegen, (len(gegen), collections.Counter(x[3] for x in gegen), gegen[:8]))
+check("C3 Ergebnis nennt nie „unauffällig“ neben einer Diagnose", not erg, (len(erg), erg[:8]))
+if VOLL:
+    check("C4 kein diktierter Befund verschwindet", not weg, (len(weg), weg[:8]))
+sys.exit(1 if fails else 0) if VOLL else None

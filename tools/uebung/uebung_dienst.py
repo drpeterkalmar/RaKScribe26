@@ -459,6 +459,10 @@ class Dienst:
                         "KI nicht erreichbar – Befund nach dem bisherigen Weg, Schreibraum bitte ganz prüfen"])
             elif st:
                 stand = {"notizen": st.get("notizen") or []}
+            quelle, _f = self.ks_quelle(version)
+            ws_h = BK.fassung(quelle).widerspruch_abgabe(befund, kuerzel) if quelle else []   # kaiscribe-widerspruchssperre-n1
+            if ws_h:
+                stand = dict(stand or {}, notizen=list((stand or {}).get("notizen") or []) + ws_h)
         except Exception:   # noqa: BLE001 – Schreibplatz ist Zusatz, die Abgabe gilt trotzdem
             stand = None
         with self.lock:
