@@ -486,7 +486,14 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  # kaiscribe-nervensono-n1: Nervendiktat §15 – reine Funktionen (nur re/dataclasses/typing)
                  "nervensono",
                  # kaiscribe-klassifikation-erkennen-n1: Grad aus der Beschreibung – reine Textregeln, eigene Sperre direkt darunter
-                 "klassifikation_erkennen"}, nb_imp)
+                 "klassifikation_erkennen",
+                 # kaiscribe-widerspruchssperre-n1: Schlussprüfung – reine Textregeln, liest nur widerspruch_zuordnung.json
+                 "widerspruchssperre"}, nb_imp)
+_wsm = ast.parse((ROOT / "source_code" / "widerspruchssperre.py").read_text(encoding="utf-8"))
+_ws_imp = {a.name.split(".")[0] for n in ast.walk(_wsm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_wsm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: widerspruchssperre nur Stdlib (ohne Netz/Unterprozess)",
+      _ws_imp <= {"__future__", "functools", "json", "os", "re", "sys"}, _ws_imp)
 _kem = ast.parse((ROOT / "source_code" / "klassifikation_erkennen.py").read_text(encoding="utf-8"))
 _ke_imp = {a.name.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.ImportFrom) and n.module}

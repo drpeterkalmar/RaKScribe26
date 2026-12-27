@@ -58,6 +58,10 @@ try:                                   # Grad aus der Beschreibung + Vorschlagsz
     import klassifikation_erkennen as ke
 except ImportError:                    # pragma: no cover
     ke = None
+try:                                   # Widerspruchssperre (kaiscribe-widerspruchssperre-n1)
+    import widerspruchssperre as ws
+except ImportError:                    # pragma: no cover
+    ws = None
 try:
     import misheard as mh              # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (nur person_*)
 except ImportError:                    # pragma: no cover
@@ -3129,6 +3133,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             intern_neu, hf_dikt, lauf_k, nm, alter=ke.ALTER.get(), hand=ke.HAND.get(), teile_fn=gd._teile, text_fn=gd.text_aus,
             abgleich=lambda t, g: ng.normalsatz_abgleich(t, kuerzel, geschuetzt=hf_dikt + g)[0], norm=ng._norm)
         gek = gek + k_neu
+    if ws is not None and intern_neu.strip() and ng._uebungstexte_an() and ws.an(kuerzel):   # kaiscribe-widerspruchssperre-n1: ganz am Schluss
+        intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz, hand=bool(_LAUF_HAND.get()))
+        gek = gek + w_neu
+        ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h
     st.intern = intern_neu
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
@@ -3203,6 +3211,8 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         t = ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]
         if _ansage_an(kuerzel):                # standardbefunde-ruecklauf-n3 (Georg 27.12.2026, Punkt 7): auch die KI darf neben einer
             t = ng.funktionsaufnahmen_abgleich(t, [schreibweisen_nb(x) for x in neu])   # auffälligen Funktionsaufnahme keinen Normalsatz lassen
+        if ws is not None and ng._uebungstexte_an() and ws.an(kuerzel) and not _LAUF_HAND.get():     # kaiscribe-widerspruchssperre-n1
+            t = ws.pruefen(t, gd._teile, gd.text_aus, geschuetzt=dikt)[0]
         return t
     if ng.ist_b(alt):
         return None
