@@ -7329,6 +7329,22 @@
      "_GLEICH_SYM = "
     ]
    }
+  },
+  {
+   "id": "widerspruchssperre",
+   "titel": "Ein Normalsatz steht nie uneingeschränkt neben einem Befund, dem er widerspricht (ganz KaiScribe außer Mammographie und DEXA): feste Zuordnung Diagnose → Strukturen → Normalsatz, der Satz wird gekürzt, eingeschränkt („Ansonsten …“) oder fällt weg; unbekannte Diagnose: Normalsatz eingeschränkt und rote Prüfzeile; Schlussprüfung bei jedem Ausgang, von Hand Geändertes bleibt.",
+   "quelle": "Georg Riegler 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/widerspruchssperre.py": [
+     "def pruefen(text"
+    ],
+    "source_code/nur_befund.py": [
+     "ws.pruefen(intern_neu"
+    ]
+   }
   }
  ],
  "verworfen": [

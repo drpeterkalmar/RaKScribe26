@@ -309,6 +309,21 @@ for n, l, d, weg_ in (("RH1 LWS", "lws", "Mäßige Osteochondrose L5/S1.", r"(?<
     r = rechne(d, l)["text"]
     check(f"E3 {n}: kein Widerspruch", not re.search(weg_, r) and not W.widersprueche(r, GD._teile) and not unabhaengig(r), r)
 
+# Fund einer unabhängigen Durchsicht mit frei erfundenen Diktaten (27.12.2026): je Fall darf der Normalsatz nicht uneingeschränkt stehen
+for l, d, weg_ in (("hws", "Erosion am Dens axis.", r"Darstellung des Dens axis"),
+                   ("lws", "Sakralisation L5 und Osteochondrose L4/L5.", r"(?<!Ansonsten sind )[Dd]ie Abgänge der Bogenwurzeln"),
+                   ("lws", "Osteoporotische Sinterung LWK 2 und LWK 3.", r"(?<!Ansonsten )[Dd]ie kortikalen Randkonturen"),
+                   ("lws", "Hypertrophe Facettengelenke L4 bis S1.", r"Wirbelgelenke sind ohne"),
+                   ("becken", "Femurkopfnekrose links.", r"Mineralgehalt und Knochenstruktur sind regelrecht|glatte Gelenkflächen"),
+                   ("thorax", "Verbreitertes oberes Mediastinum.", r"Mediastinum normweit"),
+                   ("schultr", "Hill-Sachs-Delle.", r"^Normale Form der|Gelenkflächen sind regelrecht"),
+                   ("soschr", "Bizepssehne luxiert.", r"Sulcus intertubercularis verankert|Pulleys erscheinen intakt")):
+    r = rechne(d, l)["text"].split("## Befund\n")[1]
+    check(f"E4 {d}", not re.search(weg_, r) and d[:-1].split()[-1] in r, r)
+# Wort ohne eigenen Eintrag: über die genannte Struktur zugeordnet; ganz unbekannt: Prüfzeile
+r = rechne("Bizarre Formation am Spinalkanal.", "hws")
+check("E5 unbekannte Beschreibung trifft den Satz ihrer Struktur", "Der Spinalkanal ist normal weit" not in r["text"], r["text"])
+
 # ── F Grenzen ──
 HWS_N = "Normale Lordose der HWS. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Bandscheibenräume sind normal hoch."
 for n, s in (("verneint", "Kein Nachweis einer Osteochondrose."), ("Verdacht", "Verdacht auf Osteochondrose C5/C6."), ("andere Höhe", "Osteochondrose L4/L5."),

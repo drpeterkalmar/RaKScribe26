@@ -316,8 +316,10 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
             se = _seiten(s)
             if se and t_seite and not se & t_seite:
                 continue
-            if tags or not (bekannt or neutral(s) or _NORMAL.search(s) or _UNSICHER.search(s) or _ZN.search(s + " ")) \
-                    and _AUFFAELLIG.search(s):
+            offen_s = not (tags or bekannt or neutral(s) or _NORMAL.search(s) or _UNSICHER.search(s) or _ZN.search(s + " "))
+            if offen_s and wo == "b" and (_AUFFAELLIG.search(s) or fremd(s)):     # unbekannt: über die genannte Struktur zuordnen
+                tags, ids = {x for r, ts in g["_w"] if r.search(s) for x in ts}, ["wort"]
+            if tags or offen_s and (_AUFFAELLIG.search(s) or wo == "b" and fremd(s)):
                 funde.append({"wo": wo, "i": i, "s": s, "tags": tags, "ids": ids, "seiten": se,
                               "seg": _segmente(s) if gid == "ws" else set()})
     if not funde:
@@ -350,13 +352,26 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
             ziel = -1
         aktion[i] = (neu, ziel if ziel > i else -1)
     # unbekannte Diagnose: nie uneingeschränkt stehen lassen
+    vorne, vorzug = {}, {}
+    im_befund = {_norm(f["s"]) for f in funde if f["wo"] == "b"}
     for f in funde:
-        if f["tags"]:
+        if f["tags"] or f["wo"] == "e" and _norm(f["s"]) in im_befund:
             continue
         kand = [i for i, (_n, s) in enumerate(z) if ist_normal(s, g, titel) and not _REST.search(s) and i not in aktion
                 and not _BLOCK.fullmatch(s) and not fremd(s) and (_norm(s) not in fest) and _passt(f, block[i], segm, s)]
         if any(_REST.search(s) for _n, s in z[f["i"] + 1:f["i"] + 2]) and f["wo"] == "b":
             continue
+        if f["wo"] == "b" and not hand:      # vor den ersten Normalsatz seines Abschnitts: „Ansonsten“ gilt dann für alle folgenden
+            b = block[f["i"]]
+            if b not in vorne:
+                k0 = next((i for i in kand if i < f["i"] and block[i] == b and not _BLOCK.match(z[i][1]) and ansonsten(z[i][1])), None)
+                if k0 is not None:
+                    vorne[b] = k0
+                    aktion[k0] = (ansonsten(z[k0][1]), -1)
+            if vorne.get(b, f["i"]) < f["i"]:
+                vorzug.setdefault(vorne[b], []).append(f["i"])
+                hinweise.append(f"„{f['s']}“ ist noch keinem Normalsatz zugeordnet – Normalsätze bitte prüfen")
+                continue
         nach = [i for i in kand if f["wo"] == "b" and i > f["i"]] or kand[::-1]
         if not nach:
             continue
@@ -385,6 +400,12 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
     uebertrag = False
     for i, (n0, s) in enumerate(z):
         neu, ziel = aktion.get(i, (s, -1))
+        for j in vorzug.get(i, []):
+            out.append([n0 or uebertrag, z[j][1]])
+            n0 = uebertrag = False
+        if any(i in x for x in vorzug.values()):
+            uebertrag = uebertrag or n0
+            continue
         if i in aktion and (not neu or ziel >= 0):
             uebertrag = uebertrag or n0
         else:
