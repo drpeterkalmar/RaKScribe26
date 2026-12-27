@@ -109,9 +109,12 @@ Nach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handg
 Ergebnis:
 Regelrechte Darstellung des Handgelenkes rechts. Regelrechte Darstellung des Os scaphoideum.
 
+## Einspielen (Teil 2, Zwischenstand 27.12.2026, ca. 14:20)
+- 3.35.103 ist fertig (live seit 14:05), am Mac lief keine andere Freigabe.
+- Tag 3.35.105 auf c534655, Windows-Bau grün, GitHub-Release „Latest“ = 3.35.105 (EXE sha256 74341972096799e564276103d57f14523ebc8c96f75187f4d662ce4f38dda316).
+- Freigabeprüfung am Mac läuft seit 14:15; sie spielt bei Grün selbst in die Übung ein (spätestens 22:00).
+- Offen (Folgeauftrag `standardbefunde-ruecklauf-n3-einspielen-n2`, ab ca. 15:47): Stand lesen, Probe an der laufenden Übung, Zweig `freigabe-3.35.105` prüfen, Karten #829/#782, /tmp/standard105 am Mac entfernen.
+
 ## Abschluss
-Deine acht Antworten zu den Standardbefunden sind eingebaut und geprüft, aber noch nicht in der Übung.
-Das Einspielen ist eingereiht und startet nach der letzten Prüfung im Browser, sobald in der Übung 15 Minuten Ruhe ist. Du bekommst dann eine Meldung.
-In der Ordi fehlen alle acht Punkte noch, frühestens kommen sie mit dem Tausch am Montag, 4. Jänner, ab 17:35.
-Die zusammengesetzten Texte (Becken mit Hüfte; HWS, LWS und Handgelenk mit Zusatzaufnahmen) kannst du danach in der Übung nachlesen: Untersuchungen gemeinsam wählen und „unauffällig“ diktieren.
-Eine Rückfrage zur Schilddrüse: Wenn du das Volumen diktierst, entfällt derzeit der Satz „Beide Schilddrüsenlappen von normaler Form und Größe“. Soll er daneben stehen bleiben?
+Deine acht Punkte sind noch nicht in der Übung. Die Prüfung im Browser läuft seit 14:15 und dauert etwa zwei Stunden.
+Ist sie grün, spielt sie selbst ein. Die Bestätigung mit Uhrzeit bekommst du danach in diesen Chat.
