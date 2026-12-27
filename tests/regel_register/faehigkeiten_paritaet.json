@@ -331,6 +331,22 @@
     "E:Hallux valgus"
    ],
    "nicht": [
+    "ordnungsgemäßen Gelenkwinkeln"
+   ],
+   "grund": "Georg Riegler 27.12.2026 08:02: bei Hallux valgus allein bleibt „Ansonst das Fußskelett … normal. Das Fußgewölbe ist regulär ausgebildet.“ (zs-hallux-valgus)",
+   "status": "da"
+  },
+  {
+   "id": "fuss-winkel-streichen-pes-planus",
+   "regel": "georg-fuss-winkel-1512",
+   "untersuchung": "FUSS_R",
+   "diktat": [
+    "Pes planus."
+   ],
+   "muss": [
+    "E:Pes planus"
+   ],
+   "nicht": [
     "ordnungsgemäßen Gelenkwinkeln",
     "Stellung der Phalangen"
    ],

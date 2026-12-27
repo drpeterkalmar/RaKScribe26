@@ -60,7 +60,7 @@
   },
   {
    "id": "wl-rg-0e95e32c7e",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Fuß",
    "struktur": "Großzehengrundgelenk",
@@ -95,19 +95,22 @@
      "hallux",
      "valgus"
     ],
-    "bleibt": [
-     "Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln."
-    ],
+    "bleibt": [],
     "weg": [],
     "saetze": [
      {
       "teil": "N",
       "alt": "Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.",
       "neu": "Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal."
+     },
+     {
+      "teil": "N",
+      "alt": "Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln.",
+      "neu": "Das Fußgewölbe ist regulär ausgebildet."
      }
     ]
    },
-   "aus_grund": "Widerspricht georg-fuss-winkel-1512 (Georg 15.12.2026: bei Hallux valgus Gelenkwinkel/Stellung der Phalangen streichen) – Fähigkeiten-Paritätstest fuss-winkel-streichen rot"
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-159b9198c4",
@@ -147,7 +150,7 @@
   },
   {
    "id": "wl-rg-17bf88b465",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Abdomen",
    "struktur": "Pankreas",
@@ -173,7 +176,7 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 3)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Unauffällig."
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-1fbc64c9ce",
@@ -224,7 +227,7 @@
   },
   {
    "id": "wl-rg-2485c08451",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Knie",
    "struktur": "Femoropatellargelenk",
@@ -241,7 +244,7 @@
     "bekannt": true
    },
    "diktat": "mäßiggradige Femoropatellararthrose rechts",
-   "beschreibung": "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
+   "beschreibung": "Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung.",
    "ergebnis": "Mäßiggradige Femoropatellararthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
    "normal_weg": [
     "Normale Form und Stellung der dargestellten Skelettabschnitte.",
@@ -257,11 +260,11 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2)",
    "datum": "2026-12-26",
    "fassung": "3.35.89",
-   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-32a51c63e9",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Gefäß-Duplex",
    "struktur": "Intima-Media-Komplex",
@@ -277,8 +280,8 @@
     "ohne_vorlage": false,
     "bekannt": true
    },
-   "diktat": "Die Intima-Media-Dicke beträgt beidseits 6 mm.",
-   "beschreibung": "Die Intima-Media-Dicke beträgt beidseits 6 mm.",
+   "diktat": "Die Intima-Media-Dicke beträgt beidseits 0,6 mm.",
+   "beschreibung": "Die Intima-Media-Dicke beträgt beidseits 0,6 mm.",
    "ergebnis": "Unauffällig.",
    "normal_weg": [
     "Der Intima-Media-Komplex mit < 0,9 mm im Normbereich gelegen."
@@ -287,26 +290,7 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "regel": {
-    "untersuchung": "farbcodierte duplex sonografie der halsgefaesse",
-    "kern": [
-     "intima",
-     "media",
-     "dicke"
-    ],
-    "bleibt": [],
-    "weg": [
-     "Der Intima-Media-Komplex mit < 0,9 mm im Normbereich gelegen."
-    ],
-    "saetze": [
-     {
-      "teil": "E",
-      "alt": "Die Intima-Media-Dicke beträgt beidseits 6 mm.",
-      "neu": "Unauffällig."
-     }
-    ]
-   },
-   "aus_grund": "Intima-Media-Dicke 6 mm mit Ergebnis 'Unauffällig' und ohne Normwert-Satz – medizinisch fraglich (vermutlich 0,6 mm), erst von Georg bestätigen"
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-39f77dfa56",
@@ -377,7 +361,7 @@
   },
   {
    "id": "wl-rg-759ba40481",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Abdomen",
    "struktur": "Harnblase",
@@ -395,7 +379,7 @@
    },
    "diktat": "Die Harnblase mäßiggradig gefüllt.",
    "beschreibung": "Die Harnblase mäßiggradig gefüllt. Soweit beurteilbar glatt begrenzt und endoluminal unauffällig.",
-   "ergebnis": "",
+   "ergebnis": "Unauffällig.",
    "normal_weg": [
     "Die Harnblase glatt begrenzt, endoluminal unauffällig."
    ],
@@ -403,31 +387,7 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "regel": {
-    "untersuchung": "sonografie des abdomens",
-    "kern": [
-     "harnblas",
-     "gefuellt"
-    ],
-    "bleibt": [],
-    "weg": [
-     "Die Harnblase glatt begrenzt, endoluminal unauffällig."
-    ],
-    "saetze": [
-     {
-      "teil": "E",
-      "alt": "Die Harnblase mäßiggradig gefüllt.",
-      "neu": ""
-     },
-     {
-      "teil": "B",
-      "alt": "",
-      "neu": "Soweit beurteilbar glatt begrenzt und endoluminal unauffällig."
-     }
-    ],
-    "satz": "Die Harnblase mäßiggradig gefüllt."
-   },
-   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: fällt weg: Die Harnblase mäßiggradig gefüllt. | fällt weg: Die Harnblase glatt begrenzt, endoluminal unauffällig."
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-84e3679a58",
@@ -466,7 +426,7 @@
   },
   {
    "id": "wl-rg-8c937ef833",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Knie",
    "struktur": "Kniegelenk femorotibial",
@@ -483,7 +443,7 @@
     "bekannt": true
    },
    "diktat": "mäßiggradige Gonarthrose rechts",
-   "beschreibung": "Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung.",
+   "beschreibung": "Mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung.",
    "ergebnis": "Mäßiggradige Gonarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
    "normal_weg": [
     "Normale Form und Stellung der dargestellten Skelettabschnitte.",
@@ -499,11 +459,11 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 5)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Mäßiggradige Gelenksspaltverschmälerung mit multiplen Osteophyten und subchondraler Sklerosierung."
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-989c775a72",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Hüfte/Becken",
    "struktur": "Becken",
@@ -521,7 +481,7 @@
    },
    "diktat": "Beckenschiefstand nach rechts um 6 mm",
    "beschreibung": "Beckenschiefstand nach rechts um 6 mm.",
-   "ergebnis": "Geringgradiger, nicht siginifikanter, Beckenschiefstand nach rechts um 6 mm.",
+   "ergebnis": "Geringgradiger, nicht signifikanter Beckenschiefstand nach rechts um 6 mm.",
    "normal_weg": [
     "Anatomisch normale und symmetrische Form des Beckenskeletts.",
     "Beide Beckenschaufeln stehen gleichhoch."
@@ -535,26 +495,11 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Automatisch übernommen Nr. 1)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "regel": {
-    "untersuchung": "beckenuebersicht stehend",
-    "kern": [
-     "beckenschiefstand"
-    ],
-    "bleibt": [],
-    "weg": [],
-    "saetze": [
-     {
-      "teil": "E",
-      "alt": "Beckenschiefstand nach rechts um 6 mm.",
-      "neu": "Geringgradiger, nicht siginifikanter, Beckenschiefstand nach rechts um 6 mm."
-     }
-    ]
-   },
-   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Geringgradiger, nicht siginifikanter, Beckenschiefstand nach rechts um 6 mm."
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-a39e74cc02",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Hüfte/Becken",
    "struktur": "Hüftgelenk",
@@ -588,7 +533,7 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 6)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "aus_grund": "Befund 'Liegende Hüfttotalendoprothese' widerspricht Soll-Fall HF-RG-HUEFTE-HTB (Georg 26.12.: Befund 'Status post Hüft-TEP')"
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-a847b36d13",
@@ -621,7 +566,7 @@
   },
   {
    "id": "wl-rg-af28923d6c",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "LWS",
    "struktur": "Facettengelenke",
@@ -638,7 +583,7 @@
     "bekannt": true
    },
    "diktat": "mäßiggradige Facettengelenksarthrosen L4 L5",
-   "beschreibung": "Übernimm hier die Beschreibung der Facettengelenksarthrose. Mäßiggradige Facettengelenksarthrosen L4/L5.",
+   "beschreibung": "Mäßiggradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung.",
    "ergebnis": "Mäßiggradige Facettengelenksarthrosen L4/L5.",
    "normal_weg": [
     "Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
@@ -653,22 +598,7 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Automatisch übernommen Nr. 7)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "regel": {
-    "untersuchung": "lendenwirbelsaeule in 2 ebenen",
-    "kern": [
-     "facettengelenkarthros"
-    ],
-    "bleibt": [],
-    "weg": [],
-    "saetze": [
-     {
-      "teil": "B",
-      "alt": "Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert.",
-      "neu": "Übernimm hier die Beschreibung der Facettengelenksarthrose."
-     }
-    ]
-   },
-   "aus_grund": "Gesprochene Anweisung 'Übernimm hier die Beschreibung …' steht als Befundsatz drin"
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-dd8a298284",
@@ -704,7 +634,7 @@
   },
   {
    "id": "wl-rg-f4b06daff5",
-   "aktiv": false,
+   "aktiv": true,
    "kuerzel": "rg",
    "region": "Fuß",
    "struktur": "Calcaneus",
@@ -736,7 +666,23 @@
    "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1)",
    "datum": "2026-12-26",
    "fassung": "3.35.94",
-   "aus_grund": "Kette gibt den bestätigten Wortlaut nicht wieder: Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus."
+   "regel": {
+    "untersuchung": "fuss in 2 ebenen",
+    "kern": [
+     "dorsal",
+     "fersenspor"
+    ],
+    "bleibt": [],
+    "weg": [],
+    "saetze": [
+     {
+      "teil": "N",
+      "alt": "Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.",
+      "neu": "Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus."
+     }
+    ]
+   },
+   "berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (kaiscribe-wortlaut-zehn-saetze-n1)"
   },
   {
    "id": "wl-rg-f73494e6d5",

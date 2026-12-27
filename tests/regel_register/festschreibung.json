@@ -431,7 +431,14 @@
   "wortlaut-jeder-satz-aenderbar",
   "wortlaut-normalsatz-nie-ergebnis",
   "wortlaut-streiche-ganzer-satz",
-  "wortlaut-training-georg"
+  "wortlaut-training-georg",
+  "zs-beckenschiefstand",
+  "zs-fersensporn-dorsal",
+  "zs-hallux-valgus",
+  "zs-harnblase",
+  "zs-hueft-tep",
+  "zs-intima-media",
+  "zs-pankreas"
  ],
  "inventar": {
   "E1": "fest",
@@ -2218,8 +2225,8 @@
    "vermerk": ""
   },
   "BILD-FUSS-SEITENLOS": {
-   "fp": "a5af416ffe0f723c",
-   "vermerk": ""
+   "fp": "796d4909c7e5c489",
+   "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "BILD-KEIN-MARKER": {
    "fp": "3722c7cb8700f766",
@@ -2538,12 +2545,12 @@
    "vermerk": ""
   },
   "HF-RG-FUSS-KERINGER": {
-   "fp": "a8a0e22fc0a20755",
-   "vermerk": ""
+   "fp": "37dd3e9070cb061d",
+   "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "HF-RG-HUEFTE-HTB": {
-   "fp": "36274c278f228e4f",
-   "vermerk": ""
+   "fp": "1a9628617c7df777",
+   "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "HF-RG-FUSS-UNSICHER": {
    "fp": "8555cf3dfa8a370e",
@@ -3186,8 +3193,8 @@
    "vermerk": ""
   },
   "LB2-FUSSFEHLSTELLUNGEN-1": {
-   "fp": "3cc6429acea3cf01",
-   "vermerk": ""
+   "fp": "f8ddd53a309cd743",
+   "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "LB2-FUSSFEHLSTELLUNGEN-2": {
    "fp": "39a92d1f38fa95e0",
@@ -3202,8 +3209,8 @@
    "vermerk": ""
   },
   "LB2-FUSSFEHLSTELLUNGEN-GEGEN-2": {
-   "fp": "501c004d1d96b8e0",
-   "vermerk": ""
+   "fp": "67e15467ceefaa38",
+   "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "LB2-STAUUNG-1": {
    "fp": "6e9f3cc3980bcfe0",
@@ -3298,16 +3305,16 @@
    "vermerk": ""
   },
   "LB2-ERGEBNIS-PUNKTE-1": {
-   "fp": "3cfae709ce88d0d8",
-   "vermerk": ""
+   "fp": "641ba8e040cfc058",
+   "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "LB2-ERGEBNIS-PUNKTE-2": {
    "fp": "a6eac13af197b06e",
    "vermerk": ""
   },
   "LB2-ERGEBNIS-PUNKTE-GEGEN-1": {
-   "fp": "850561a52c7504a6",
-   "vermerk": ""
+   "fp": "406e6485fbbccdf3",
+   "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "LB2-FRAKTUR-OHNE-GRAD-1": {
    "fp": "7951d423b10e365f",
@@ -4687,6 +4694,170 @@
   },
   "KE-VORSCHLAG-EINTEILUNGEN-16": {
    "fp": "e91392fa788adf8e",
+   "vermerk": ""
+  },
+  "WL-RG-0E95E32C7E": {
+   "fp": "d656eceaaf4ca470",
+   "vermerk": ""
+  },
+  "WL-RG-17BF88B465": {
+   "fp": "abe95cd2e10a8e41",
+   "vermerk": ""
+  },
+  "WL-RG-2485C08451": {
+   "fp": "d314937af80886f6",
+   "vermerk": ""
+  },
+  "WL-RG-32A51C63E9": {
+   "fp": "3f9aab25d954b901",
+   "vermerk": ""
+  },
+  "WL-RG-759BA40481": {
+   "fp": "7b37fadc7709918a",
+   "vermerk": ""
+  },
+  "WL-RG-8C937EF833": {
+   "fp": "3c1e9d5feac0340e",
+   "vermerk": ""
+  },
+  "WL-RG-989C775A72": {
+   "fp": "13e4f884a891d6ad",
+   "vermerk": ""
+  },
+  "WL-RG-A39E74CC02": {
+   "fp": "6fcd8dfcb99bca00",
+   "vermerk": ""
+  },
+  "WL-RG-AF28923D6C": {
+   "fp": "04a715038b0fda19",
+   "vermerk": ""
+  },
+  "WL-RG-F4B06DAFF5": {
+   "fp": "fb4e650dc65709ad",
+   "vermerk": ""
+  },
+  "ZS-PANKREAS-1": {
+   "fp": "06e8dfcf26d90982",
+   "vermerk": ""
+  },
+  "ZS-PANKREAS-GEGEN-1": {
+   "fp": "c70eb3c6438ecc93",
+   "vermerk": ""
+  },
+  "ZS-PANKREAS-KP": {
+   "fp": "60e4dc61a46d1df0",
+   "vermerk": ""
+  },
+  "ZS-HARNBLASE-GEGEN-1": {
+   "fp": "5930dc05d8e5185c",
+   "vermerk": ""
+  },
+  "ZS-HARNBLASE-1": {
+   "fp": "5b457f0df0b9058c",
+   "vermerk": ""
+  },
+  "ZS-FERSENSPORN-GEGEN-1": {
+   "fp": "c6f85dc2dd7710fb",
+   "vermerk": ""
+  },
+  "ZS-FERSENSPORN-GEGEN-2": {
+   "fp": "63c18cfd260054a4",
+   "vermerk": ""
+  },
+  "ZS-FERSENSPORN-1": {
+   "fp": "ae3aa5fab21b5133",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-1": {
+   "fp": "619af242f9cc3cf3",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-2": {
+   "fp": "c3948e8b59466322",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-GEGEN-1": {
+   "fp": "e832701b7dd6d439",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-GEGEN-2": {
+   "fp": "afc5830863e9babe",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-GEGEN-3": {
+   "fp": "07980bb4588a6df8",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-GEGEN-4": {
+   "fp": "fc04bc2cdd28e90d",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-3": {
+   "fp": "8a5f0a31868b7c2e",
+   "vermerk": ""
+  },
+  "ZS-BECKEN-KP": {
+   "fp": "9de501b14a0cf57f",
+   "vermerk": ""
+  },
+  "ZS-HALLUX-1": {
+   "fp": "ceba4618bff803d5",
+   "vermerk": ""
+  },
+  "ZS-HALLUX-GEGEN-1": {
+   "fp": "99adf15c1fece4c8",
+   "vermerk": ""
+  },
+  "ZS-HALLUX-GEGEN-2": {
+   "fp": "1aa2a9e76f7b349b",
+   "vermerk": ""
+  },
+  "ZS-HALLUX-GEGEN-3": {
+   "fp": "fefc8b5d9889a7b0",
+   "vermerk": ""
+  },
+  "ZS-HALLUX-GEGEN-4": {
+   "fp": "c5f40e0a90f601ec",
+   "vermerk": ""
+  },
+  "ZS-HUEFTTEP-GEGEN-1": {
+   "fp": "e120d07e1885f090",
+   "vermerk": ""
+  },
+  "ZS-HUEFTTEP-GEGEN-2": {
+   "fp": "4c7933d647fbcc09",
+   "vermerk": ""
+  },
+  "ZS-INTIMA-GEGEN-1": {
+   "fp": "6295dee17b50db68",
+   "vermerk": ""
+  },
+  "ZS-INTIMA-GEGEN-2": {
+   "fp": "791507693267fc25",
+   "vermerk": ""
+  },
+  "ZS-INTIMA-1": {
+   "fp": "86dc164021f17b15",
+   "vermerk": ""
+  },
+  "ZS-GONARTHROSE-GEGEN-1": {
+   "fp": "63ce01b3f4293549",
+   "vermerk": ""
+  },
+  "ZS-GONARTHROSE-GEGEN-2": {
+   "fp": "28d391ced1eaf55c",
+   "vermerk": ""
+  },
+  "ZS-FEMOROPATELLAR-GEGEN-1": {
+   "fp": "8a8542b077a49628",
+   "vermerk": ""
+  },
+  "ZS-FACETTEN-GEGEN-1": {
+   "fp": "c4cec877840a7971",
+   "vermerk": ""
+  },
+  "ZS-FACETTEN-GEGEN-2": {
+   "fp": "dd0c2f8ee0d970ba",
    "vermerk": ""
   }
  },

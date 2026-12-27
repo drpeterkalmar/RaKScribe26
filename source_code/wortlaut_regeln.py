@@ -24,7 +24,8 @@ Sicherheit:
   letzte Ergebnispunkt fällt nie.
 - „saetze“: nur wenn genau der ersetzte Satz wieder dasteht (gleicher Grad); Seite kommt aus dem heutigen Satz, Grad/Zahl/neue
   Befunde müssen im heutigen Diktat stehen – sonst bleibt der Satz der Kette.
-- Harnblase: der Füllungszustand allein („mäßiggradig gefüllt“) nimmt „glatt begrenzt, endoluminal unauffällig“ nicht mehr heraus.
+- Harnblase: der Füllungszustand allein („mäßiggradig gefüllt“) macht aus „glatt begrenzt, endoluminal unauffällig“ den Satz
+  „Soweit beurteilbar glatt begrenzt und endoluminal unauffällig.“ (Georg 27.12.2026 08:02 „3. Passt.“).
 - nur Kürzel aus nur_befund_regeln.json → wortlaut_antippen.kuerzel (rg; kp aus).
 Tests: tests/offline/test_wortlaut_antippen.py, tests/offline/test_wortlaut_frei.py
 """
@@ -48,7 +49,7 @@ _VERNEINT = re.compile(r"(?<![\wäöüß])(?:kein\w*|ohne|nicht|frei\s+von|aussc
 _ANDERS = re.compile(r"(?<![\wäöüß])(?:zustand\s+nach|status\s+post|z\.\s?n\.|st\.\s?p\.|verdacht|fraglich\w*|v\.\s?a\.)", re.I)
 _STATUS = re.compile(r"(?<![\wäöüß])(?:zustand\s+nach|status\s+post|z\.\s?n\.|st\.\s?p\.)", re.I)
 _TEP = re.compile(r"(?<![\wäöüß])(h|hüft|k|knie)(?:gelenks?)?[-\s]?(?:tep|totalendoprothesen?|endoprothesen?)(?![\wäöüß])", re.I)
-_FUELLUNG = re.compile(r"^(?:die\s+)?harnblase\s+(?:ist\s+)?(?:(?!mit\b|von\b|durch\b|kaum\b|nicht\b|un|kein)[\wäöüß-]+\s+){0,3}gefüllt$", re.I)
+_FUELLUNG = sb.HARNBLASE_GEFUELLT
 _EINSCHR = re.compile(r"^(?:ansonsten|im\s+übrigen|sonst|übrige[nrs]?)\s+", re.I)
 _KOPF = re.compile(r"^\s*[A-ZÄÖÜ][\wäöüß-]{1,30}:\s+")
 
@@ -206,6 +207,10 @@ def _frei(x, andere, titel=""):
     """Keine ANDERE Diagnose des Befunds widerspricht Satz x (auch nicht der Normalsatz-Abgleich, nur mit den anderen gerechnet)."""
     if _widerspricht(x, andere):
         return False
+    if re.search(r"fuß(?:gewölbe|skelett)", x, re.I) and any(br.fuss_winkel_befund(b) or br.fuss_stellung_befund(b) for b in andere):
+        return False                                       # Pes planus, Arthrodese … neben Hallux valgus: Regel georg-fuss-winkel-1512
+    if re.search(r"abgesehen vom[^.]*calcaneus", x, re.I) and any(re.search(r"fersenspor|[ck]al[ck]an", b, re.I) for b in andere):
+        return False                                       # auch plantar etwas: „abgesehen vom dorsalen Calcaneus“ stimmt nicht
     if not andere:
         return True
     w = {y for y in kern_woerter(x) if len(y) >= 7}
@@ -261,9 +266,11 @@ def _dazu(t, g, teil, neu):
 
 def fuellung(teile, gt, dikt, titel_egal=False):
     """Georg 26.12.2026 (Zeile Harnblase/Füllungszustand): „Die Harnblase mäßiggradig gefüllt.“ sagt nur etwas über die Füllung –
-    der Normalsatz „Die Harnblase glatt begrenzt, endoluminal unauffällig.“ bleibt, solange kein anderer Blasen-Befund da ist.
-    Ändert teile → [Normalsätze, die stehen bleiben]."""
+    der Normalsatz „Die Harnblase glatt begrenzt, endoluminal unauffällig.“ bleibt, solange kein anderer Blasen-Befund da ist –
+    seit 27.12.2026 (Georg 08:02 „3. Passt.“) als „Soweit beurteilbar glatt begrenzt und endoluminal unauffällig.“ gleich hinter
+    der Füllung. Ändert teile → [Sätze, die stehen bleiben]."""
     fest = []
+    soweit = (sb.daten().get("hausbefunde") or {}).get("harnblase_soweit") or ""
     f = [d for d in dikt if _FUELLUNG.match(norm(d))]
     if not f or any(re.search(r"blase|harnstau|restharn", d, re.I) for d in dikt if d not in f):
         return fest
@@ -281,11 +288,16 @@ def fuellung(teile, gt, dikt, titel_egal=False):
                 continue
             if any(re.match(r"(?:die\s+)?harnblase\b", y, re.I) and norm(y) != norm(x) and not _FUELLUNG.match(norm(y)) for _q, _r, _s, y in da):
                 continue
-            if norm(x) not in {norm(s[3]) for s in da}:
-                z = t["zeilen"][voll[0]]
-                t["zeilen"][voll[0]] = (z[:voll[2]].rstrip() + " " + x + " " + z[voll[2]:].lstrip()).strip()
+            neu = soweit or x
+            if neu != x:
+                _ersetzen(t, 0, x, "")
                 da = _saetze(t, ng._rest_abschnitt(t)[0])
-            fest.append(x)
+                voll = next(s for s in da if _FUELLUNG.match(norm(s[3])))
+            if norm(neu) not in {norm(s[3]) for s in da}:
+                z = t["zeilen"][voll[0]]
+                t["zeilen"][voll[0]] = (z[:voll[2]].rstrip() + " " + neu + " " + z[voll[2]:].lstrip()).strip()
+                da = _saetze(t, ng._rest_abschnitt(t)[0])
+            fest.append(neu)
     return fest
 
 
@@ -401,9 +413,11 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=
     return fest, neue
 
 
-def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None):
+def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None, ursprung=None):
     """Bestätigte Regeln auf den Stand der Kette → (intern, behaltene Normalsätze (normiert), neue Sätze). Ohne passende Regel
-    bleibt der Text Zeichen für Zeichen gleich. trotz (Liste) bekommt Sätze, die der Normalsatz-Abgleich danach stehen lässt."""
+    bleibt der Text Zeichen für Zeichen gleich. trotz (Liste) bekommt Sätze, die der Normalsatz-Abgleich danach stehen lässt.
+    ursprung: eingesetzte Beschreibung → diktierter Satz (die Diagnose steht nur dort: „Valgusstellung der Großzehe …“)."""
+    urs = {norm(k): v for k, v in (ursprung or {}).items()}            # Diktat ohne Schlusspunkt gilt genauso
     trotz = [] if trotz is None else trotz
     if not an(kuerzel) or not (intern or "").strip() or not dikt:
         return intern, [], []
@@ -425,6 +439,7 @@ def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None):
     for t in teile:
         a, pos = pos, pos + len(t["zeilen"])
         hier = bs._diktat_im_abschnitt(zeilen, a, pos, dikt) or (list(dikt) if len(teile) == 1 else [])
+        hier = [urs.get(norm(d), d) for d in hier]
         g = _abschnitt_zu(gt, t["titel"])
         if g is None or not hier:
             continue

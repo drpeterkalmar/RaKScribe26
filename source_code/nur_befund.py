@@ -3051,7 +3051,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     entschieden, trotz = [], []
     if wr is not None and bs is not None and intern_neu.strip() and wr.an(kuerzel):
         # kaiscribe-wortlaut-antippen-n1 (Georg 25.12.2026 „fällt weg ändern“): bestätigte Wahl je Untersuchung + Diagnose
-        intern_neu, entschieden, n_ = wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz)
+        intern_neu, entschieden, n_ = wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz, ursprung={v: k for k, v in um.items()})
         entschieden = list(entschieden) + [wr.norm(x) for x in trotz]      # kaiscribe-wortlaut-frei-n1: „trotzdem behalten“
         gek = gek + n_
     if m_idx:                                   # Mammo-Abschnitte wieder an ihre Stelle
@@ -3172,6 +3172,7 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         return ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]
     if ng.ist_b(alt):
         return None
+    normal_menge = set(normal_menge) | {ng._norm(x) for z in intern.split("\n") for a, e in br.saetze_mit_lage(z) for x in gd.ob_saetze(z[a:e])}
     lage = gd.Lage(basis, alt, normal_menge, ibl_saetze, log, hand=_LAUF_HAND.get(), fremd=fremd,
                    klang=mh.person_regeln(hoerfehler_kuerzel(kuerzel))["paare"] if hoerfehler_kuerzel(kuerzel) else ())
     lage.klass_an = klassifikation_an(kuerzel)

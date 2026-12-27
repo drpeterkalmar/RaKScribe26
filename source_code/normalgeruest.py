@@ -4939,7 +4939,7 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
             _prothese_fremdkoerper(t, bef, rumpf)
             _nb_neg_thema(t, bef, rumpf)
         if alle_punkte and erg and not (relevant(rumpf) or wid) and ergebnisrelevant_nb_schwach(rumpf) \
-                and not (vn_an and vorlagen_normalsatz(rumpf)):
+                and not (klass and klass.get("normal_erg")) and not (vn_an and vorlagen_normalsatz(rumpf)):
             t.setdefault("schwach", []).append(rumpf)
         # kaiscribe-diagnose-beschreibung-n3: „Zweitens …“ ist ein ausdrücklicher Ergebnispunkt – auch ohne Stichwort
         # (z. B. „erosive Knochenveränderung“, „Gefäßsklerose“); vorher stand er nur im Befund
@@ -4952,6 +4952,10 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                                                 # der Schräg-/Neuroforamenaufnahmen (statt „Regelrechte Darstellung der HWS.“)
         if alle_punkte and erg and t.get("erg_ersetzt") and _zugehoerig_anhaengen(t, rumpf):
             ist_punkt = False                   # georg-zusammengehoerig: Teil des Fraktur-Punkts, kein eigener
+        if klass and klass.get("normal_erg"):   # kaiscribe-wortlaut-zehn-saetze-n1 (Georg 27.12.2026): „Pankreas … nicht
+            ist_punkt = False                   # einsehbar.“ → „Unauffällig.“, solange sonst nichts Auffälliges diktiert ist
+            if erg and not t.get("erg_ersetzt"):
+                t["zeilen"][erg[0]] = erg_wl
         if text_wl and not erg_wl and klass.get("eigen"):
             ist_punkt = False                   # Ergebnis in „Alle Befunde“ selbst gelöscht: nur Beschreibung
         # kaiscribe-ergebnis-aufzaehlung-n1: Komma-Kette „in einer Wurst“ → je eigenständige Aussage ein Ergebnispunkt

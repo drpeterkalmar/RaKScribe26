@@ -6873,6 +6873,18 @@
    "u": []
   }
  },
+ "hausbefunde": {
+  "_doc": "kaiscribe-wortlaut-zehn-saetze-n1 (Georg Riegler 27.12.2026 08:02/08:07): bestätigte Sätze für jeden Grad, jede Seite, jeden Wert (satz_bibliothek.hausbefund). Beckenschiefstand: bis einschließlich 10 mm mit Zusatz, ab 11 mm ohne; Intima-Media unter 0,9 mm unauffällig. Gilt nur, wo klassifikation_wortlaut an ist (rg).",
+  "aktiv": true,
+  "fersensporn_dorsal": "Knöcherne Ausziehung dorsal am Calcaneus.",
+  "hallux_valgus": "Valgusstellung der Großzehe im Grundgelenk.",
+  "hueft_tep": "Liegende Hüfttotalendoprothese.",
+  "beckenschiefstand_zusatz": "Geringgradiger, nicht signifikanter",
+  "beckenschiefstand_bis_mm": 10,
+  "intima_media_ab_mm": 0.9,
+  "harnblase_soweit": "Soweit beurteilbar glatt begrenzt und endoluminal unauffällig.",
+  "unauffaellig": "Unauffällig."
+ },
  "einteilungen_doc": "kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31/17:36/18:59): Merkmalsliste für die Vorschlagszeile (klassifikation_erkennen.py, Schalter klassifikation_erkennen). einteilungen: kontext/und = Satz, in dem die Merkmale stehen; stufen = [Grad, alle Merkmale, keines davon, Begründung], „§“ = im ganzen Abschnitt suchen; ein Klick hängt die Einteilung an den Ergebnis-Punkt (zeile). beschreibung_vorschlag: seltene Diagnosen, Klick setzt auch den Beschreibungssatz ein. Ohne Klick ändert nichts davon den Befund.",
  "einteilungen": [
   {

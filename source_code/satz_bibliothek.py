@@ -772,13 +772,16 @@ def klassifikation_ganz(teile, diktat, normal, norm):
             e_da, drin = False, list(t["ergebnis"])
             for j, x in enumerate(drin):
                 kx = klassifikation(x, t["titel"])
-                if kx and kx["id"] == k["id"]:
+                if kx and kx["id"] == k["id"] and not k.get("normal_erg"):
                     drin[j], e_da = kx["ergebnis"], True
             if k["id"] == "listhese-aggravation" and not e_da:
                 alt = [j for j, x in enumerate(drin) if re.search(r"listhese|aggravation", x, re.I)]
                 if alt:
                     drin[alt[0]], e_da = k["ergebnis"], True
                     drin = [x for j, x in enumerate(drin) if j not in alt[1:]]
+            if k.get("normal_erg"):                               # nichts Auffälliges: nur, wenn sonst kein Punkt da ist
+                drin, e_da = [x for x in drin if not re.match(r"unauffällig|regelrecht|normal", x, re.I)
+                              and not (klassifikation(x, t["titel"]) or {}).get("normal_erg")] or [k["ergebnis"]], True
             if not e_da:
                 if k["ergebnis"] not in drin and k["id"].startswith("text:"):   # „Alle Befunde“: Name ist dem Arzt bekannt
                     drin = _bt.ergebnis_dazu(drin, k["ergebnis"])
@@ -792,7 +795,7 @@ def klassifikation_ganz(teile, diktat, normal, norm):
             for j in frei:
                 kx = klassifikation(t["befund"][j], t["titel"])
                 if kx and kx["id"] == k["id"]:
-                    ziel, neu = j, kx["befund"]
+                    ziel, neu = j, (k if k["id"].startswith("hb-") else kx)["befund"]   # Hausbefund: Wert, Seite, Wortlaut wie diktiert
                     break
                 if norm(t["befund"][j]) == norm(k["befund"]):
                     ziel = j
@@ -965,6 +968,77 @@ def ws_beschreibung(satz, titel, andere=()):
             "weg": list(dict.fromkeys(weg)), "zusatz": rest, "tausch": True}
 
 
+# ── kaiscribe-wortlaut-zehn-saetze-n1 (Georg Riegler 27.12.2026 08:02 „2. Wenn es nur den Hallux valgus betrifft ja. … 3. Passt.
+# 4. 0,6mm, 5 ja“ und 08:07 „1-6 passt. … 1: mäßig. 2. Ab 11mm“): bestätigte Sätze der Wortlautliste, die für jeden Grad, jede Seite
+# und jeden Wert gelten. Grad, Seite und Zahl nur aus dem Diktat; alles, was über den schlichten Satz hinausgeht, bleibt wörtlich.
+# Texte: satz_bibliothek.json → hausbefunde. Normalsätze (bleibt/weg/eigener Satz): georg_wortlaute.json → regel.
+_HB_G = r"(?:(?:eine[rmn]?\s+)?(?P<g>" + _WS_G + r")\s+)?"
+_HB_SE = r"(?:\s+(?P<se>rechts|links|beidseits))?"
+_HB_ST = r"(?P<st>status\s+post|zustand\s+nach|st\.\s?p\.|z\.\s?n\.)\s+"
+_HB_FERSE = re.compile(rf"{_HB_G}dorsale[rn]?\s+(?:fersen|[ck]al[ck]aneus)-?sporn{_HB_SE}", re.I)
+_HB_HALLUX = re.compile(rf"{_HB_G}hallux\s+valgus(?:-?(?:fehl)?stellung)?{_HB_SE}", re.I)
+_HB_TEP = re.compile(rf"{_HB_ST}(?:implantation\s+eine[rs]\s+)?(?:h-|hüft-?\s?(?:gelenks?-?\s?)?)(?:tep|totalendoprothesen?){_HB_SE}", re.I)
+_HB_SCHIEF = re.compile(r"beckenschiefstand(?:\s+nach\s+(?:rechts|links))?\s+(?:um|von)\s+(?:ca\.\s+|etwa\s+)?(\d+(?:[.,]\d+)?)\s*(mm|cm|millimetern?|zentimetern?)"
+                        r"(?:\s+nach\s+(?:rechts|links)|,?\s+(?:rechts|links)\s+tiefer(?:stehend)?)?", re.I)
+_HB_IMT = re.compile(r"(?:(?:der|die|das)\s+)?intima-?\s?media-?\s?(?:dicke|komplex)(?:\s+(?:beträgt|misst|mit|von|bis|zu|maximal|ca\.|beidseits|beiderseits|"
+                     r"rechts|links|und|jeweils|eine(?:r)?\s+(?:dicke|breite)|\d+(?:[.,]\d+)?|mm|cm|millimetern?|zentimetern?))+", re.I)
+_HB_PANKREAS = re.compile(r"(?:das\s+)?pan[ck]reas\s+(?:(?:ist|darmgas\w*|gas\w*|überlager\w*|bei|durch|wegen|aufgrund|und|daher|somit|deutlich|teilweise|"
+                          r"partiell|nur|nicht|eingeschränkt|suffizient|ausreichend|vollständig|sicher|von|darm|luft\w*|meteorismus)[\s,]+)*"
+                          r"(?:einsehbar|beurteilbar|darstellbar|überlagert|darmgasüberlagert)", re.I)
+
+
+HARNBLASE_GEFUELLT = re.compile(r"^(?:die\s+)?harnblase\s+(?:ist\s+)?(?:(?!mit\b|von\b|durch\b|kaum\b|nicht\b|un|kein)[\wäöüß-]+\s+){0,3}gefüllt$", re.I)
+
+
+def _hb_mm(zahl, einheit):
+    return round(float(zahl.replace(",", ".")) * (10 if einheit.lower()[0] in "cz" else 1), 3)      # 0,09 cm = 0,9 mm
+
+
+def hausbefund(satz, titel, andere=()):
+    """Schlichter diktierter Satz → {"befund", "ergebnis", …} wie klassifikation() oder None (Satz bleibt wie diktiert).
+    normal_erg = nichts Auffälliges: „Unauffällig.“ steht nur da, wenn sonst kein Ergebnispunkt kommt."""
+    c = daten().get("hausbefunde") or {}
+    s = " ".join((satz or "").split()).strip().rstrip(".").strip()
+    if not c.get("aktiv") or not s or len(s) > 160 or re.search(r"mamma|mammogra|dexa|densito", titel or "", re.I):
+        return None
+    tl, rest = (titel or "").lower(), " ".join(andere or ()).lower()
+
+    def aus(kennung, befund, ergebnis=None, weg=(), **mehr):
+        e = s[:1].upper() + s[1:] + "."
+        return dict({"id": "hb-" + kennung, "befund": befund or e, "ergebnis": ergebnis or e, "weg": list(weg), "zusatz": "", "tausch": True}, **mehr)
+
+    def text(m, vorlage):
+        """<Grad> und Seite aus dem Diktat; die Seite entfällt, wenn der Titel genau sie schon nennt."""
+        g, se = _ws_grad(m.group("g")), (m.group("se") or "").lower()
+        x = (g + " " + vorlage[:1].lower() + vorlage[1:]) if g and not re.match(r"[A-ZÄÖÜ]\w*(?:ung|ose)\b", vorlage) else (g + " " + vorlage).strip()
+        x = x[:1].upper() + x[1:]
+        return x.rstrip(".") + (" " + se if se and set(re.findall(r"rechts|links|beidseits", tl)) != {se} else "") + "."
+    if re.search(r"fuß|fuss|ferse|[ck]al[ck]aneus|zehe|hallux", tl):
+        m = _HB_FERSE.fullmatch(s)
+        if m and not re.search(r"ausziehung[^.]*[ck]al[ck]aneus|[ck]al[ck]aneus[^.]*ausziehung", rest):
+            return aus("fersensporn-dorsal", text(m, c["fersensporn_dorsal"]))
+        m = _HB_HALLUX.fullmatch(s)
+        if m and not re.search(r"valgus-?(?:fehl)?stellung|winkel", rest):
+            return aus("hallux-valgus", text(m, c["hallux_valgus"]))
+    if re.search(r"becken|hüft", tl):
+        m = _HB_TEP.fullmatch(s)
+        if m and not re.search(r"prothese|\btep\b", tl) and not re.search(r"(?:liegende|intakte|regelrecht)\w*[^.]*(?:prothese|tep)", rest):
+            return aus("hueft-tep", c["hueft_tep"].rstrip(".") + (" " + m.group("se").lower() if m.group("se") else "") + ".")
+        m = _HB_SCHIEF.fullmatch(s) if "becken" in tl else None
+        if m and 0 < _hb_mm(*m.groups()[:2]) <= c["beckenschiefstand_bis_mm"]:
+            return aus("beckenschiefstand", "", c["beckenschiefstand_zusatz"] + " " + s[:1].upper() + s[1:] + ".")
+    if re.search(r"hals|carotis|karotis", tl) and _HB_IMT.fullmatch(s):
+        werte = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:(mm|cm|millimetern?|zentimetern?)|(?=.*?\s(mm|cm|millimetern?|zentimetern?)))", s, re.I)
+        if werte:
+            normal = all(0 < _hb_mm(z, a or b) < c["intima_media_ab_mm"] for z, a, b in werte)
+            return aus("intima-media", "", c["unauffaellig"] if normal else None, ["intima-media"], **({"normal_erg": True} if normal else {}))
+    if re.search(r"abdom|oberbauch", tl) and _HB_PANKREAS.fullmatch(s) and re.search(r"nicht|eingeschränkt|überlager|nur", s, re.I):
+        return aus("pankreas", "", c["unauffaellig"], normal_erg=True)
+    if re.search(r"abdom|bauch|harn|niere|blase|becken", tl) and HARNBLASE_GEFUELLT.match(s):
+        return aus("harnblase", "", c["unauffaellig"], normal_erg=True)     # „Soweit beurteilbar …“ setzt wortlaut_regeln.fuellung
+    return None
+
+
 # ── kaiscribe-wortlaut-alle-befunde-n1 (Georg 26.12.2026): dahinter Georgs bestätigte Texte aus „Alle Befunde“ – im Einzelbefund
 # und im ganzen Diktat. Ohne Quelle (Ordi, kp) liefert befund_texte nichts → Zeichen für Zeichen wie vorher.
 _klass_buch = klassifikation
@@ -974,6 +1048,9 @@ def klassifikation(satz, titel, andere=()):
     k = _bt.treffer(satz, titel, andere)
     if k and k.get("eigen") and not re.search(r"kellgren|(?<!\w)(?:typ|stadium|grad)\s*[\dIV]", satz or ""):
         return k                       # selbst umformuliert geht vor dem Buch; ein gesagter Klassifikationsgrad bleibt beim Buch
+    h = hausbefund(satz, titel, andere)
+    if h:
+        return h
     b = _klass_buch(satz, titel, andere) or ws_beschreibung(satz, titel, andere)
     if not b and k and andere and ws_beschreibung(satz, titel):
         return None                    # der Arzt beschreibt die Wirbelsäulen-Diagnose selbst → wie diktiert, nie doppelt

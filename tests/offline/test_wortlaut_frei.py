@@ -243,17 +243,18 @@ t, _ = kette("hüb", "Status post H-TEP links.", seite="links", text="Hüfte lin
 check("C7 Wahl gilt auch bei „Status post …“", "Weichteile altersentsprechend." in t, t)
 check("C8 … aber nicht ohne TEP", "Weichteile altersentsprechend." not in kette("hüb", "Mäßiggradige Coxarthrose rechts.")[0])
 regeln_setzen([])
+SOWEIT = "Soweit beurteilbar glatt begrenzt und endoluminal unauffällig."
 for d_ in ("Die Harnblase mäßiggradig gefüllt.", "Die Harnblase gut gefüllt."):
     t, _ = kette("abd", d_)
-    check(f"C9 „{d_}“: „glatt begrenzt, endoluminal unauffällig“ bleibt", BLASE in t and d_ in t and t.count("glatt begrenzt, endoluminal") == 1, t)
+    check(f"C9 „{d_}“: „{SOWEIT}“ (Georg 27.12.2026 08:02 „3. Passt.“)", BLASE not in t and d_ + " " + SOWEIT in t and t.count("endoluminal") == 1, t)
 for d_ in ("Die Harnblase mäßiggradig gefüllt. Konkrement in der Harnblase.", "Die Harnblase leer.", "Harnblasenwandverdickung. Die Harnblase gut gefüllt."):
     t, _ = kette("abd", d_)
     check(f"C10 „{d_}“: Normalsatz fällt weiter", BLASE not in t, t)
 check("C11 kp Harnblase unverändert", BLASE not in kette("abd", "Die Harnblase gut gefüllt.", "kp")[0])
 e = diktieren(HB, "Die Harnblase mäßiggradig gefüllt.")
-check("C12 Übung: Harnblase bleibt „glatt begrenzt“, Beschreibung = Füllung", BLASE not in e["normal_weg"] and e["b"] == ["Die Harnblase mäßiggradig gefüllt."] and BLASE in gesp(HB)["text"], e)
+check("C12 Übung: Harnblase „Soweit beurteilbar …“ gleich hinter der Füllung", "Die Harnblase mäßiggradig gefüllt. " + SOWEIT in gesp(HB)["text"] and "Die Harnblase mäßiggradig gefüllt." in e["b"], (e["b"], e["normal_weg"]))
 tippen(HB, "B", "Die Harnblase mäßiggradig gefüllt.", "Die Harnblase wenig gefüllt.")
-check("C13 … auch nach einer Änderung", BLASE in gesp(HB)["text"] and "wenig gefüllt" in gesp(HB)["text"], gesp(HB)["text"])
+check("C13 … auch nach einer Änderung", "Die Harnblase wenig gefüllt. " + SOWEIT in gesp(HB)["text"], gesp(HB)["text"])
 
 # ── D Übernahme ──
 st = {"rg": {TEP: {"diktat": "Status post HTB rechts", "beschreibung": "Status post Hüft-TEP rechts.", "ergebnis": "Status post HTB rechts.", "bestaetigt": True},

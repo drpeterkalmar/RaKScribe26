@@ -5144,7 +5144,7 @@
      "def satz_uebertragen("
     ],
     "source_code/nur_befund.py": [
-     "wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz)"
+     "wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz"
     ],
     "tests/offline/test_wortlaut_antippen.py": [
      "C1 {g} Coxarthrose {seite}",
@@ -5185,21 +5185,31 @@
   },
   {
    "id": "wortlaut-training-georg",
-   "titel": "Bestätigte Wortlaute aus dem Reiter „Wortlautliste“ der Übung: gleiche Untersuchung + gleiches Diktat → bestätigte Beschreibung + Ergebnis ohne KI (beschreibung.georg_antwort), sonst als Ordi-Wortlaut im Prompt; 10 Zeilen",
-   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der KaiScribe-Übung) – kaiscribe-wortlaut-training-n1",
-   "datum": "2026-12-26",
+   "titel": "Bestätigte Wortlaute aus dem Reiter „Wortlautliste“ der Übung: gleiche Untersuchung + gleiches Diktat → bestätigte Beschreibung + Ergebnis ohne KI (beschreibung.georg_antwort), sonst als Ordi-Wortlaut im Prompt; 20 Zeilen",
+   "quelle": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der KaiScribe-Übung) – kaiscribe-wortlaut-training-n1 · Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
    "status": "ergänzt",
    "pruefwort": {
     "georg_wortlaute.json": [
      "wl-rg-07e986d308",
      "wl-rg-0bd63f82b6",
+     "wl-rg-0e95e32c7e",
      "wl-rg-159b9198c4",
+     "wl-rg-17bf88b465",
      "wl-rg-1fbc64c9ce",
+     "wl-rg-2485c08451",
+     "wl-rg-32a51c63e9",
      "wl-rg-39f77dfa56",
      "wl-rg-5d7cd0f23a",
+     "wl-rg-759ba40481",
      "wl-rg-84e3679a58",
+     "wl-rg-8c937ef833",
+     "wl-rg-989c775a72",
+     "wl-rg-a39e74cc02",
      "wl-rg-a847b36d13",
+     "wl-rg-af28923d6c",
      "wl-rg-dd8a298284",
+     "wl-rg-f4b06daff5",
      "wl-rg-f73494e6d5"
     ],
     "source_code/beschreibung.py": [
@@ -6909,6 +6919,127 @@
     "satz_bibliothek.json": [
      "\"beschreibung_vorschlag\"",
      "Vermehrte Kyphose mit Keilform sowie vermehrter Zuschärfung"
+    ]
+   }
+  },
+  {
+   "id": "zs-pankreas",
+   "titel": "Pankreas nicht/eingeschränkt einsehbar: der diktierte Satz ersetzt den Pankreas-Normalsatz, die Milz bleibt; Ergebnis „Unauffällig.“, wenn sonst nichts Auffälliges diktiert ist, sonst nur die andere Diagnose.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "_HB_PANKREAS",
+     "normal_erg"
+    ],
+    "source_code/ganzes_diktat.py": [
+     "def ob_saetze("
+    ]
+   }
+  },
+  {
+   "id": "zs-harnblase",
+   "titel": "Harnblase, nur Füllungszustand diktiert: „<Füllung> Soweit beurteilbar glatt begrenzt und endoluminal unauffällig.“, Ergebnis „Unauffällig.“, wenn sonst nichts Auffälliges; ein diktierter Blasenbefund hat Vorrang.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/wortlaut_regeln.py": [
+     "def fuellung("
+    ],
+    "satz_bibliothek.json": [
+     "harnblase_soweit"
+    ]
+   }
+  },
+  {
+   "id": "zs-fersensporn-dorsal",
+   "titel": "Dorsaler Fersensporn: „Das Fußskelett … normal, abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus.“, Kortikalis-Normalsatz entfällt, Gelenkwinkel bleiben; mit weiterem Calcaneus-Befund kein „abgesehen vom“.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "_HB_FERSE"
+    ],
+    "satz_bibliothek.json": [
+     "fersensporn_dorsal"
+    ],
+    "source_code/wortlaut_regeln.py": [
+     "abgesehen vom"
+    ]
+   }
+  },
+  {
+   "id": "zs-beckenschiefstand",
+   "titel": "Beckenschiefstand mit Wert bis einschließlich 10 mm: im Ergebnis „Geringgradiger, nicht signifikanter Beckenschiefstand …“; ab 11 mm (1,2 cm = 12 mm), ohne Wert oder mit diktiertem Grad kein Zusatz, nie von selbst „signifikant“.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "_HB_SCHIEF",
+     "def _hb_mm("
+    ],
+    "satz_bibliothek.json": [
+     "beckenschiefstand_bis_mm",
+     "beckenschiefstand_zusatz"
+    ]
+   }
+  },
+  {
+   "id": "zs-hallux-valgus",
+   "titel": "Nur bei Hallux valgus: „Ansonst das Fußskelett … normal. Das Fußgewölbe ist regulär ausgebildet.“ ohne „bei ordnungsgemäßen Gelenkwinkeln“, Beschreibung „Valgusstellung der Großzehe im Grundgelenk.“; bei anderen Fußbefunden bleibt der Gelenkwinkel-Satz.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "_HB_HALLUX"
+    ],
+    "satz_bibliothek.json": [
+     "hallux_valgus"
+    ],
+    "source_code/wortlaut_regeln.py": [
+     "br.fuss_winkel_befund(b)"
+    ]
+   }
+  },
+  {
+   "id": "zs-hueft-tep",
+   "titel": "„Status post Hüft-TEP <Seite>“ (auch HTB/H-TEP): Befund „Liegende Hüfttotalendoprothese <Seite>.“, Ergebnis wie diktiert.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "_HB_TEP"
+    ],
+    "satz_bibliothek.json": [
+     "hueft_tep"
+    ]
+   }
+  },
+  {
+   "id": "zs-intima-media",
+   "titel": "Intima-Media-Dicke: Zahl wörtlich wie diktiert (nie umrechnen); unter 0,9 mm Ergebnis „Unauffällig.“, wenn sonst nichts; ab 0,9 mm nie von selbst unauffällig.",
+   "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": "nur für Riegler (Schalter klassifikation_wortlaut bzw. wortlaut_antippen); für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/satz_bibliothek.py": [
+     "_HB_IMT"
+    ],
+    "satz_bibliothek.json": [
+     "intima_media_ab_mm"
     ]
    }
   }

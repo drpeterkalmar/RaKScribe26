@@ -241,8 +241,13 @@ def _teile(intern):
             akt["ergebnis"].append(bs._NUM.sub("", s).strip())
         else:
             akt["nl"].add(len(akt["befund"]))              # hier beginnt eine Zeile („HWS:“, „Symphysenspalt: …“)
-            akt["befund"] += [z[a:e].strip() for a, e in br.saetze_mit_lage(z) if z[a:e].strip()]
+            akt["befund"] += [x for a, e in br.saetze_mit_lage(z) for x in ob_saetze(z[a:e])]
     return out
+
+
+def ob_saetze(satz):
+    """„Die Milz o. B. Das Pancreas …“ = zwei Sätze – sonst fällt mit dem Pankreas auch die Milz weg (Georg 27.12.2026)."""
+    return [x.strip() for x in re.split(r"(?<=o\.\sB\.|.o\.B\.)\s+(?=[A-ZÄÖÜ])", satz) if x.strip()]
 
 
 def text_aus(teile):

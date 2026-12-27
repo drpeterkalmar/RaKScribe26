@@ -17763,7 +17763,7 @@
   },
   {
    "id": "BILD-FUSS-SEITENLOS",
-   "herkunft": "Peter Kalmar 22.12.2026 („Es soll einfach die untersuchte Seite sein“) + Georg Riegler 22.12.2026 07:28 („Ja“) – kaiscribe-seite-aus-plaza-bild-n1, nachgestellt, Soll von Hand geprüft – Fuß: Seite nie allein aus dem Bild",
+   "herkunft": "Peter Kalmar 22.12.2026 („Es soll einfach die untersuchte Seite sein“) + Georg Riegler 22.12.2026 07:28 („Ja“) – kaiscribe-seite-aus-plaza-bild-n1, nachgestellt, Soll von Hand geprüft – Fuß: Seite nie allein aus dem Bild · Wortlaut nachgezogen: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
    "regeln": [
     "seite-bild-seitenlos"
    ],
@@ -17810,10 +17810,13 @@
      }
     ]
    },
-   "soll": "## Fuß in 2 Ebenen\n\n## Befund\nHallux valgus. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus.",
+   "soll": "## Fuß in 2 Ebenen\n\n## Befund\nValgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus.",
    "soll_hinweise": [
     "Seite weder in der CAS-Leistung noch im Diktat"
-   ]
+   ],
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   {
    "id": "BILD-KEIN-MARKER",
@@ -22949,7 +22952,7 @@
   },
   {
    "id": "HF-RG-FUSS-KERINGER",
-   "herkunft": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1, Wortlaut aus seinen Diktaten, Soll von Hand geprüft",
+   "herkunft": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1, Wortlaut aus seinen Diktaten, Soll von Hand geprüft · Wortlaut nachgezogen: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
    "regeln": [
     "hoerfehler-person"
    ],
@@ -22973,13 +22976,14 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Fuß in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Geringer dorsaler Fersensporn. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nGeringer dorsaler Fersensporn.",
+   "soll": "## Fuß in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe knöcherne Ausziehung dorsal am Calcaneus. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nGeringer dorsaler Fersensporn.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   {
    "id": "HF-RG-HUEFTE-HTB",
-   "herkunft": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1, Wortlaut aus seinen Diktaten, Soll von Hand geprüft",
+   "herkunft": "Georg Riegler 26.12.2026 „Wichtig ist dass du dir mein diktieren lernst!!“ – kaiscribe-hoerfehler-rg-n1, Wortlaut aus seinen Diktaten, Soll von Hand geprüft · Wortlaut nachgezogen: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
    "regeln": [
     "hoerfehler-person"
    ],
@@ -23003,9 +23007,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nStatus post Hüft-TEP rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Unauffällige Weichteile.\n\n## Ergebnis\nStatus post Hüft-TEP rechts.",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nLiegende Hüfttotalendoprothese rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Unauffällige Weichteile.\n\n## Ergebnis\nStatus post Hüft-TEP rechts.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   {
    "id": "HF-RG-FUSS-UNSICHER",
@@ -27944,7 +27949,7 @@
   },
   {
    "id": "LB2-FUSSFEHLSTELLUNGEN-1",
-   "herkunft": "Georgs Lehrbuch und Rückmeldungen Juni–August 2026 – kaiscribe-gelerntes-einbauen-n2",
+   "herkunft": "Georgs Lehrbuch und Rückmeldungen Juni–August 2026 – kaiscribe-gelerntes-einbauen-n2 · Wortlaut nachgezogen: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
    "regeln": [
     "lb2-fussfehlstellungen"
    ],
@@ -27968,9 +27973,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus. Abgeflachtes Fußgewölbe. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Hallux rigidus. Pes transversus/Spreizfuß. Pes cavus. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Hallux valgus.\n2. Hallux rigidus.\n3. Pes transversus/Spreizfuß.\n4. Pes planovalgus/Knick-Senkfuß.\n5. Pes cavus.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nValgusstellung der Großzehe im Grundgelenk. Abgeflachtes Fußgewölbe. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Hallux rigidus. Pes transversus/Spreizfuß. Pes cavus. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Hallux valgus.\n2. Hallux rigidus.\n3. Pes transversus/Spreizfuß.\n4. Pes planovalgus/Knick-Senkfuß.\n5. Pes cavus.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   {
    "id": "LB2-FUSSFEHLSTELLUNGEN-2",
@@ -28064,7 +28070,7 @@
   },
   {
    "id": "LB2-FUSSFEHLSTELLUNGEN-GEGEN-2",
-   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n2 · Wortlaut nachgezogen: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
    "regeln": [
     "lb2-fussfehlstellungen"
    ],
@@ -28088,9 +28094,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux valgus. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nValgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   {
    "id": "LB2-STAUUNG-1",
@@ -28784,7 +28791,7 @@
   },
   {
    "id": "LB2-ERGEBNIS-PUNKTE-1",
-   "herkunft": "Georgs Lehrbuch und Rückmeldungen Juni–August 2026 – kaiscribe-gelerntes-einbauen-n2",
+   "herkunft": "Georgs Lehrbuch und Rückmeldungen Juni–August 2026 – kaiscribe-gelerntes-einbauen-n2 · Wortlaut nachgezogen: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
    "regeln": [
     "lb2-ergebnis-punkte"
    ],
@@ -28808,9 +28815,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nMäßiger Hallux valgus. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Mäßiger Hallux valgus.\n2. Plantarer Fersensporn.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nMäßige Valgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Mäßiger Hallux valgus.\n2. Plantarer Fersensporn.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   {
    "id": "LB2-ERGEBNIS-PUNKTE-2",
@@ -28844,7 +28852,7 @@
   },
   {
    "id": "LB2-ERGEBNIS-PUNKTE-GEGEN-1",
-   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n2",
+   "herkunft": "Gegenprobe – kaiscribe-gelerntes-einbauen-n2 · Wortlaut nachgezogen: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
    "regeln": [
     "lb2-ergebnis-punkte"
    ],
@@ -28868,9 +28876,10 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
-   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nMäßiger Hallux valgus. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nMäßiger Hallux valgus.",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nMäßige Valgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nMäßiger Hallux valgus.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   {
    "id": "LB2-FRAKTUR-OHNE-GRAD-1",
@@ -40312,6 +40321,1240 @@
    "soll_vorschlag": [
     "✓ CEAP C3 (Ödem)"
    ],
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-0E95E32C7E",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 3) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "mäßiggradiger Hallux valgus rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nMäßiggradige Valgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nMäßiggradiger Hallux valgus rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-17BF88B465",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 3) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das Pankreas darmgasüberlagert und nicht suffizient einsehbar."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pankreas darmgasüberlagert und nicht suffizient einsehbar. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffällig.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-2485C08451",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "mäßiggradige Femoropatellararthrose rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Femoropatellar mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Femoropatellararthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-32A51C63E9",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "dupl",
+     "text": "Duplex Halsgefäße",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Intima-Media-Dicke beträgt beidseits 0,6 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nDie Arteria carotis externa, Arteria carotis interna und Arteria carotis communis kommen beidseits sonomorphologisch unauffällig zur Darstellung. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar. Die Intima-Media-Dicke beträgt beidseits 0,6 mm.\n\n## Ergebnis\nUnauffällig.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-759BA40481",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 2) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Harnblase mäßiggradig gefüllt."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase mäßiggradig gefüllt. Soweit beurteilbar glatt begrenzt und endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffällig.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-8C937EF833",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 5) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "mäßiggradige Gonarthrose rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Gonarthrose rechts (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-989C775A72",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Automatisch übernommen Nr. 1) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach rechts um 6 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach rechts um 6 mm. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradiger, nicht signifikanter Beckenschiefstand nach rechts um 6 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-A39E74CC02",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 6) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hüb",
+     "text": "Hüfte rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Status post Hüft-TEP rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nLiegende Hüfttotalendoprothese rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Unauffällige Weichteile.\n\n## Ergebnis\nStatus post Hüft-TEP rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-AF28923D6C",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Automatisch übernommen Nr. 7) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "mäßiggradige Facettengelenksarthrosen L4 L5"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Mäßiggradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nMäßiggradige Facettengelenksarthrosen L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "WL-RG-F4B06DAFF5",
+   "herkunft": "Georg Riegler 26.12.2026 Wortlaut-Training (Reiter Wortlautliste der Übung, Blatt Kurzliste Georg Nr. 1) · berichtigt/bestätigt: Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "dorsaler Fersensporn rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Knöcherne Ausziehung dorsal am Calcaneus. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nDorsaler Fersensporn rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-PANKREAS-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-pankreas"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das Pankreas darmgasüberlagert und nicht suffizient einsehbar. Cholezystolithiasis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Cholezystolithiasis. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pankreas darmgasüberlagert und nicht suffizient einsehbar. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nCholezystolithiasis.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-PANKREAS-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-pankreas"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zystische Raumforderung im Pankreas."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Zystische Raumforderung im Pankreas. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nZystische Raumforderung im Pankreas.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-PANKREAS-KP",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1 (kp unverändert)",
+   "regeln": [
+    "zs-pankreas"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das Pankreas darmgasüberlagert und nicht suffizient einsehbar."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pankreas darmgasüberlagert und nicht suffizient einsehbar. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nDas Pankreas darmgasüberlagert und nicht suffizient einsehbar.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "browser": false,
+   "browser_grund": "kp angemeldet zeigt die Übung Kompakt, keine Nur-Befund-Ansicht; als rg angemeldet gälte der rg-Schalter. Geprüft in der EXE-Kette und im Übungsdienst mit uebung=kp"
+  },
+  {
+   "id": "ZS-HARNBLASE-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-harnblase"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Harnblase mäßiggradig gefüllt. Harnblasenwandverdickung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase mäßiggradig gefüllt. Parailiacal beidseits keine Auffälligkeiten. Harnblasenwandverdickung.\n\n## Ergebnis\nHarnblasenwandverdickung.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HARNBLASE-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-harnblase"
+   ],
+   "leistungen": [
+    {
+     "kurz": "abd",
+     "text": "Abdomen",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_abdomen_komplett",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Harnblase mäßiggradig gefüllt. Steatosis hepatis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nErhöhte Echogenität des Leberparenchyms. Die Leber ansonsten von normaler Form und Größe. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase mäßiggradig gefüllt. Soweit beurteilbar glatt begrenzt und endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nSteatosis hepatis.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FERSENSPORN-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-fersensporn-dorsal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Dorsaler Fersensporn. Plantarer Fersensporn."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Knöcherne Ausziehung dorsal am Calcaneus. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Plantarer Fersensporn. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Dorsaler Fersensporn.\n2. Plantarer Fersensporn.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FERSENSPORN-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-fersensporn-dorsal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Plantarer Fersensporn rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Plantarer Fersensporn rechts. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nPlantarer Fersensporn rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FERSENSPORN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-fersensporn-dorsal"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringer dorsaler Fersensporn links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Geringe knöcherne Ausziehung dorsal am Calcaneus links. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nGeringer dorsaler Fersensporn links.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach rechts um 6 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach rechts um 6 mm. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradiger, nicht signifikanter Beckenschiefstand nach rechts um 6 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach links um 10 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach links um 10 mm. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradiger, nicht signifikanter Beckenschiefstand nach links um 10 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach rechts um 11 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach rechts um 11 mm. Unauffällige Weichteile.\n\n## Ergebnis\nBeckenschiefstand nach rechts um 11 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach rechts um 1,2 cm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach rechts um 1,2 cm. Unauffällige Weichteile.\n\n## Ergebnis\nBeckenschiefstand nach rechts um 1,2 cm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-GEGEN-3",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach rechts. Unauffällige Weichteile.\n\n## Ergebnis\nBeckenschiefstand nach rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-GEGEN-4",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradiger Beckenschiefstand nach rechts um 8 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Mäßiggradiger Beckenschiefstand nach rechts um 8 mm. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradiger Beckenschiefstand nach rechts um 8 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-3",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach links um 0,8 cm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach links um 0,8 cm. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradiger, nicht signifikanter Beckenschiefstand nach links um 0,8 cm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-BECKEN-KP",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1 (kp unverändert)",
+   "regeln": [
+    "zs-beckenschiefstand"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Beckenschiefstand nach rechts um 6 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nMineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Beckenschiefstand nach rechts um 6 mm. Unauffällige Weichteile.\n\n## Ergebnis\nBeckenschiefstand nach rechts um 6 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "browser": false,
+   "browser_grund": "kp angemeldet zeigt die Übung Kompakt, keine Nur-Befund-Ansicht; als rg angemeldet gälte der rg-Schalter. Geprüft in der EXE-Kette und im Übungsdienst mit uebung=kp"
+  },
+  {
+   "id": "ZS-HALLUX-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux valgus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nValgusstellung der Großzehe im Grundgelenk. Ansonst das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux valgus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux rigidus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nHallux rigidus. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nHallux rigidus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fraktur Metatarsale 5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Fraktur Metatarsale 5. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Die Weichteile sind unauffällig.\n\n## Ergebnis\nFraktur Metatarsale 5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-GEGEN-3",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Hallux valgus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nDas Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal. Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Kein Hallux valgus. Die Weichteile sind unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung des Fußskeletts rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HALLUX-GEGEN-4",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-hallux-valgus"
+   ],
+   "leistungen": [
+    {
+     "kurz": "fuss",
+     "text": "Fuß rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "fuß_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hallux valgus. Pes planus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Fuß rechts in 2 Ebenen\n\n## Befund\nValgusstellung der Großzehe im Grundgelenk. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die gelenkbildenden Flächen sind regelrecht geformt, glatt und scharf begrenzt und stehen normal weit zueinander. Keine intra- und periartikulären Verkalkungen. Pes planus. Die Weichteile sind unauffällig.\n\n## Ergebnis\n1. Hallux valgus.\n2. Pes planus.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HUEFTTEP-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-hueft-tep"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hüb",
+     "text": "Hüfte rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Hüft-TEP rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nLiegende Hüfttotalendoprothese rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Unauffällige Weichteile.\n\n## Ergebnis\nZustand nach Hüft-TEP rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-HUEFTTEP-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-hueft-tep"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hüb",
+     "text": "Hüfte rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Status post Hüft-TEP rechts. Lockerungssaum am Schaft."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nLiegende Hüfttotalendoprothese rechts. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Lockerungssaum am Schaft. Unauffällige Weichteile.\n\n## Ergebnis\nStatus post Hüft-TEP rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-INTIMA-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-intima-media"
+   ],
+   "leistungen": [
+    {
+     "kurz": "dupl",
+     "text": "Duplex Halsgefäße",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Intima-Media-Dicke beträgt beidseits 6 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nDie Arteria carotis externa, Arteria carotis interna und Arteria carotis communis kommen beidseits sonomorphologisch unauffällig zur Darstellung. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar. Die Intima-Media-Dicke beträgt beidseits 6 mm.\n\n## Ergebnis\nDie Intima-Media-Dicke beträgt beidseits 6 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-INTIMA-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-intima-media"
+   ],
+   "leistungen": [
+    {
+     "kurz": "dupl",
+     "text": "Duplex Halsgefäße",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Intima-Media-Dicke beträgt beidseits 0,9 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nDie Arteria carotis externa, Arteria carotis interna und Arteria carotis communis kommen beidseits sonomorphologisch unauffällig zur Darstellung. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar. Die Intima-Media-Dicke beträgt beidseits 0,9 mm.\n\n## Ergebnis\nDie Intima-Media-Dicke beträgt beidseits 0,9 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-INTIMA-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "zs-intima-media"
+   ],
+   "leistungen": [
+    {
+     "kurz": "dupl",
+     "text": "Duplex Halsgefäße",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_halsgefaesse",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Intima-Media-Dicke rechts 0,7 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Farbcodierte Duplex-Sonographie der Halsgefäße\n\n## Befund\nDie Arteria carotis externa, Arteria carotis interna und Arteria carotis communis kommen beidseits sonomorphologisch unauffällig zur Darstellung. Farbdopplersonographisch in allen Gefäßabschnitten normaler Flow nachweisbar. Auch im Bereich der Arteria vertebralis beidseits normaler antegrader Flow nachweisbar. Intima-Media-Dicke rechts 0,7 mm.\n\n## Ergebnis\nUnauffällig.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-GONARTHROSE-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "geringgradige Gonarthrose rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-GONARTHROSE-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "hochgradige Gonarthrose rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Aufgehobener Gelenksspalt mit ausgeprägter subchondraler Sklerosierung, Zystenbildung und ausgeprägten Osteophyten. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nHochgradige Gonarthrose rechts (Arthrose Grad 4 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FEMOROPATELLAR-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "geringgradige Femoropatellararthrose rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Femoropatellar geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringgradige Femoropatellararthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FACETTEN-GEGEN-1",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "geringgradige Facettengelenksarthrosen L4 L5"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringgradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringgradige Facettengelenksarthrosen L4/L5.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ZS-FACETTEN-GEGEN-2",
+   "herkunft": "Georg Riegler 27.12.2026 08:02/08:07 – kaiscribe-wortlaut-zehn-saetze-n1",
+   "regeln": [
+    "wortlaut-training-georg"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Facettengelenksarthrosen L4 L5"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Gelenkspaltverschmälerung der kleinen Wirbelgelenke L4/L5 mit subchondraler Sklerosierung. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nFacettengelenksarthrosen L4/L5.",
    "soll_ziel": null,
    "soll_fertig": false
   }
