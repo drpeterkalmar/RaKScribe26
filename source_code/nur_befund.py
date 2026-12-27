@@ -3173,7 +3173,10 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         t = bs.grundregeln_nb(t, " ".join(dikt), templates, normal_gr or normal_menge).replace("Sko\u200bliose", "Skoliose")
         t = marke_rest(intern, schreibweisen_nb(t))
         t = tep_lockerung(t) if _tep_lockerung_an(kuerzel) else t
-        return ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]
+        t = ng.normalsatz_abgleich(t, kuerzel, geschuetzt=dikt + list(neu))[0]
+        if _ansage_an(kuerzel):                # standardbefunde-ruecklauf-n3 (Georg 27.12.2026, Punkt 7): auch die KI darf neben einer
+            t = ng.funktionsaufnahmen_abgleich(t, [schreibweisen_nb(x) for x in neu])   # auffälligen Funktionsaufnahme keinen Normalsatz lassen
+        return t
     if ng.ist_b(alt):
         return None
     normal_menge = set(normal_menge) | {ng._norm(x) for z in intern.split("\n") for a, e in br.saetze_mit_lage(z) for x in gd.ob_saetze(z[a:e])}

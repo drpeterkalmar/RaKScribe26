@@ -4576,6 +4576,9 @@ def funktionsaufnahmen_abgleich(text, diktiert):
         hier = [d for d in dik if any(d in t["zeilen"][zi] for zi in range(1, len(t["zeilen"])))]
         auff = [d for d in hier if funktion_auffaellig(d)]
         gleit = [d for d in hier if _FA_GLEITEN.search(d) and not _FA_NEG.search(" " + d[:_FA_GLEITEN.search(d).start() + 1])]
+        # Gleiten IN Ante-/Retroflexion diktiert (nicht „ohne Aggravation …“) → auch kein „Physiologisches Treppenphänomen“
+        gleit_bew = any(re.search(r"(?<![a-zäöü])(?:ante|retro|re)?(?:flexion|klination)|inklination", d, re.I)
+                        and not re.search(r"(?:kein\w*|ohne)\s+(?:\w+\s+)?(?:aggravat|zunahme|verstärk|änderung)", d, re.I) for d in gleit)
         if not bef or not (auff or gleit):
             continue
         zeile = None
@@ -4593,7 +4596,7 @@ def funktionsaufnahmen_abgleich(text, diktiert):
             for a, e in br.saetze_mit_lage(rest, ordinal=True):
                 x = rest[a:e].strip()
                 weg = (auff and (_FA_NORMAL.match(x) or _FA_NORMAL_INSTABIL.match(x))) \
-                    or (gleit and _FA_KEIN_GLEITEN.match(x))
+                    or (gleit and (_FA_KEIN_GLEITEN.match(x) or gleit_bew and re.match(r"Physiologisches Treppenphänomen", x)))
                 if weg:
                     aus.append(rest[pos:a])
                     pos = e
@@ -4626,7 +4629,7 @@ def funktionsaufnahmen_abgleich(text, diktiert):
         if neu:
             for zi in sorted(bef, reverse=True):
                 if not t["zeilen"][zi].strip() or re.fullmatch(r"\s*[\wäöüß-]+:\s*", t["zeilen"][zi]) and (
-                        zi == zeile or cv.regionen(t["zeilen"][zi])) and len(bef) > 1 and not (
+                        zi == zeile or t["zeilen"][zi].strip() == "Bandscheibenfächer:" or cv.regionen(t["zeilen"][zi])) and len(bef) > 1 and not (
                         zi + 1 in bef and cv.regionen(t["zeilen"][zi]) and "mit funktionsaufnahmen" not in t["titel"].lower()):
                     del t["zeilen"][zi]
     return "\n".join("\n".join(t["zeilen"]) for t in teile) if neu else text

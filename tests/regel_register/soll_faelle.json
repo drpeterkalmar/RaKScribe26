@@ -42589,7 +42589,8 @@
      "text": "Ventrolisthese C4 gegenüber C5 von 3 mm bei Anteflexion."
     }
    ],
-   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion. Ventrolisthese C4/C5 von 3 mm bei Anteflexion.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nVentrolisthese C4/C5 von 3 mm bei Anteflexion."
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Ventrolisthese C4/C5 von 3 mm bei Anteflexion.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nVentrolisthese C4/C5 von 3 mm bei Anteflexion.",
+   "soll_geaendert": "Georg 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Gleiten bei Anteflexion diktiert → auch „Physiologisches Treppenphänomen …“ fällt weg"
   },
   {
    "id": "SR3-HWS-FF-OSTEOCHONDROSE",
@@ -42859,6 +42860,195 @@
     }
    ],
    "soll": "## Sonografie Schilddrüse\n\n## Befund\nVolumen des rechten Schilddrüsenlappens 8 ml, des linken 7 ml. Der Isthmus normal breit. Gute Schluckverschieblichkeit. Farbdopplersonographisch keine Auffälligkeiten.\n\n## Ergebnis\nVolumen des rechten Schilddrüsenlappens 8 ml, des linken 7 ml."
+  },
+  {
+   "id": "SR3-GANZ-HWS-FF-AUFFAELLIG",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft; Antwort der KI aufgezeichnet",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nHWS: Keine pathologische Ventral- oder Dorsalverschiebung einzelner Vertebrae.\nBewegungsdiagramm: Gesamthaft eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Eingeschränkte Beweglichkeit der HWS in Anteflexion und Retroflexion.\n2. Kein Hinweis auf eine segmentale Instabilität.",
+   "uebung": "rg",
+   "soll_ganz": {
+    "weg": "neu"
+   },
+   "ganz": [
+    {
+     "diktat": "Eingeschränkte Beweglichkeit in Anteflexion und Retroflexion.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         "Gesamthaft eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.",
+         15,
+         16,
+         17,
+         18
+        ],
+        "ergebnis": [
+         "Eingeschränkte Beweglichkeit der HWS in Anteflexion und Retroflexion.",
+         "Kein Hinweis auf eine segmentale Instabilität."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "SR3-GANZ-HWS-FF-GLEITEN",
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "herkunft": "Georg Riegler 27.12.2026 08:24, Antwort 7 (standardbefunde-ruecklauf-n3), Soll geprüft; Antwort der KI aufgezeichnet",
+   "regeln": [
+    "georg-standardbefunde-ruecklauf-n3-2712"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hwsmf",
+     "text": "HWS ap u. seitl. incl.Funktion",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "fora",
+     "text": "Foramina int. HWS",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "schrägaufnahme_der_halswirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ventrolisthese C4 gegenüber C5 von 3 mm bei Anteflexion."
+    }
+   ],
+   "soll": "## Halswirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Neuroforaminaaufnahmen\n\n## Befund\nNormale Lordose der HWS. Die übrigen HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken. Bei Anteflexion Ventrolisthese C4/C5 von 3 mm.\nBandscheibenfächer: Reguläre Form bei beiden Beugeaufnahmen.\nPars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.\nDie prävertebralen Weichteile unauffällig.\n\n## Ergebnis\nVentrolisthese C4/C5 von 3 mm bei Anteflexion.",
+   "uebung": "rg",
+   "soll_ganz": {
+    "weg": "repariert"
+   },
+   "ganz": [
+    {
+     "diktat": "Ventrolisthese C4 gegenüber C5 von 3 mm bei Anteflexion.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         1,
+         "Die übrigen HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht.",
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         "HWS: Bei Anteflexion Ventrolisthese C4 gegenüber C5 von 3 mm. Ansonsten regelrechte Stellung in maximaler Ante- und Retroflexion.",
+         "Ansonsten physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion.",
+         "Keine pathologische Ventral- oder Dorsalverschiebung der übrigen Vertebrae.",
+         13,
+         14,
+         15,
+         16,
+         17,
+         18
+        ],
+        "ergebnis": [
+         "Ventrolisthese C4 gegenüber C5 von 3 mm bei Anteflexion."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     },
+     "reparatur": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         1,
+         "Die übrigen HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht.",
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         "Bei Anteflexion Ventrolisthese C4 gegenüber C5 von 3 mm.",
+         "Ansonsten regelrechte Stellung in maximaler Ante- und Retroflexion.",
+         "Ansonsten physiologisches Treppenphänomen der Wirbelkörper-Hinterkanten bei Anteflexion.",
+         "Keine pathologische Ventral- oder Dorsalverschiebung der übrigen Vertebrae.",
+         13,
+         14,
+         15,
+         16,
+         17,
+         18
+        ],
+        "ergebnis": [
+         "Ventrolisthese C4 gegenüber C5 von 3 mm bei Anteflexion."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     }
+    }
+   ]
   }
  ]
 }

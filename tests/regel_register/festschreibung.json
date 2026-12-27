@@ -4994,8 +4994,8 @@
    "vermerk": ""
   },
   "SR3-HWS-FF-GLEITEN": {
-   "fp": "e98453cb1b28ea7a",
-   "vermerk": ""
+   "fp": "fe9458a8914da781",
+   "vermerk": "Georg 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Gleiten bei Anteflexion diktiert → auch „Physiologisches Treppenphänomen …“ fällt weg"
   },
   "SR3-HWS-FF-OSTEOCHONDROSE": {
    "fp": "99d71675095f0b3e",
@@ -5027,6 +5027,14 @@
   },
   "SR3-SCHILDDRUESE-MIT-VOLUMEN": {
    "fp": "1a191cfc5dea407d",
+   "vermerk": ""
+  },
+  "SR3-GANZ-HWS-FF-AUFFAELLIG": {
+   "fp": "2276d25353dbf0d8",
+   "vermerk": ""
+  },
+  "SR3-GANZ-HWS-FF-GLEITEN": {
+   "fp": "367150239ea31c88",
    "vermerk": ""
   }
  },
