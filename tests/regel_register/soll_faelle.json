@@ -44850,10 +44850,10 @@
    "soll_ganz": {
     "weg": "neu"
    },
-   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes. Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert. Mäßiggradige Verschmälerung der Intervertebralräume L3 bis S1 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Anterolisthese L5/S1 um 8 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Spina bifida occulta S1.\n2. Mäßiggradige Osteochondrose L3 bis S1.\n3. Anterolisthese L5/S1 um 8 mm (Meyerding Grad II).",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes. Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert. Mäßiggradige Verschmälerung der Intervertebralräume L3 bis S1 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Anterolisthese L5/S1 um 8 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Spina bifida occulta S1.\n2. Mäßiggradige Osteochondrose L3 bis S1.\n3. Anterolisthese L5/S1 um 8 mm (Meyerding Grad II).",
    "alter": 50,
    "geschlecht": "w",
-   "soll_geaendert": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
+   "soll_geaendert": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   {
    "id": "TZ-RH1-GANZ",
@@ -51869,9 +51869,10 @@
     }
    ],
    "soll_ganz": {
-    "weg": "repariert"
+    "weg": "neu"
    },
-   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogige rechtskonvexe Seitausbiegung. Die BWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten. Ansonsten sind die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Geringgradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze. Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\n1. Flachbogige rechtskonvexe Skoliose.\n2. Geringgradige Spondylose der BWS.\n3. Geringgradige Facettengelenksarthrosen der BWS."
+   "soll": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nFlachbogige rechtskonvexe Seitausbiegung. Die BWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten. Ansonsten sind die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Geringgradige Gelenkspaltverschmälerung der kleinen Wirbelgelenke mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze. Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert. Regelrechte Form der Kostotransversal- und Kostovertebralgelenke. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\n\n## Ergebnis\n1. Flachbogige rechtskonvexe Skoliose.\n2. Geringgradige Spondylose der BWS.\n3. Geringgradige Facettengelenksarthrosen der BWS.",
+   "soll_geaendert": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   {
    "id": "TZ-SPINA-OHNE-HOEHE",
@@ -53030,7 +53031,8 @@
     ],
     "hoerfehler": []
    },
-   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nSpina bifida occulta S1."
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Mediane Spaltbildung im Bereich des Processus spinosus S1 (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes. Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nSpina bifida occulta S1.",
+   "soll_geaendert": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   {
    "id": "TZ-SPINA-PARAMEDIAN",
@@ -53788,7 +53790,8 @@
     ],
     "hoerfehler": []
    },
-   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Spondylolyse L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nSpondylolyse L5."
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Spondylolyse L5. Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nSpondylolyse L5.",
+   "soll_geaendert": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   {
    "id": "TZ-RH8-GANZ",
