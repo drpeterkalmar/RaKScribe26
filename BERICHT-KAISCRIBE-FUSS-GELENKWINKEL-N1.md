@@ -1,10 +1,10 @@
 # Fuß: Gelenkwinkel fallen nur beim Hallux valgus weg (kaiscribe-fuss-gelenkwinkel-n1)
-Stand 27.12.2026, ca. 16:30. Version **3.35.106** (Commit 1e9dc02) auf main. **Noch nicht in der Übung**: Prüfung am Mac, Einspielen und Beleg macht der eingereihte Auftrag `kaiscribe-fuss-gelenkwinkel-n1-einspielen` (nach `standardbefunde-ruecklauf-n3-einspielen-n2`).
+Stand 27.12.2026, 18:25. Version **3.35.106** (Commit 1e9dc02) auf main und **seit 27.12. rund 18:10 in der Übung** (Teil 2 unten).
 
 ## Abschluss
-Beim Fuß steht mit Arthrodese, Platte, Schraube oder Draht künftig wieder: „Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Zustand nach Arthrodese …“ Beim Hallux valgus und bei Fehlstellung oder Luxation fallen die Gelenkwinkel weiter weg.
-In der Übung ist es noch nicht: Version 3.35.106 ist fertig, das Einspielen ist eingereiht, danach kommt eine eigene Meldung.
-Zweifelsfall: Bei „Zustand nach Hallux-valgus-Operation mit Schrauben“ bleiben die Gelenkwinkel wie bisher weg.
+Bei Arthrodese, Platte, Schraube oder Draht steht jetzt wieder: „Das Fußgewölbe ist regulär ausgebildet bei ordnungsgemäßen Gelenkwinkeln. Zustand nach Arthrodese …“
+Seit heute rund 18:10 in der Übung (Version 3.35.106), bitte die Seite neu laden. Hallux valgus, Fehlstellung und Luxation bleiben ohne Gelenkwinkel.
+Zweifelsfall: „Zustand nach Hallux-valgus-Operation mit Schrauben“ bleibt wie bisher ohne Gelenkwinkel.
 
 ## Was geändert ist (nur rg, Schalter `fuss_gelenkwinkel` in nur_befund_regeln.json)
 - Arthrodese, Versteifung, Osteosynthese, Platte, Schraube, Draht: Gewölbesatz bleibt vollständig, „Stellung“ fällt weiter weg, Reihenfolge der Materialsätze unverändert.
@@ -22,7 +22,7 @@ Zweifelsfall: Bei „Zustand nach Hallux-valgus-Operation mit Schrauben“ bleib
 - IB-Lab-FROG-Texte und kp alt gegen neu: gleich.
 - 16 neue Soll-Fälle (FGW-…), 10 neue Regel-Fälle. Nachgezogen mit Vermerk „Georg 27.12.2026 15:35“: RH59-FUSS-ARTHRODESE-KOPPLUNG und RFS-FUSS-FERSENSPORN-PRUEFZEILE (Arthrodese + Fersensporn, gleicher Satzteil). Neue Regel `fuss-gelenkwinkel-material`.
 - Alle Soll-Fälle und Offline-Prüfungen beim Zusammenführen grün. GitHub-Tests: grün.
-- Noch offen: Oberflächenprüfung am Mac und Probe an der laufenden Übung (Folgeauftrag). Trockenlauf der Probe am Hetzner: 42 Fälle, 0 rot.
+- Trockenlauf der Probe am Hetzner: 42 Fälle, 0 rot.
 
 ## Zweifelsfälle (unverändert gelassen)
 - „Zustand nach Hallux-valgus-Operation mit Schrauben“: Gelenkwinkel bleiben weg, weil Hallux valgus genannt ist.
@@ -32,3 +32,11 @@ Zweifelsfall: Bei „Zustand nach Hallux-valgus-Operation mit Schrauben“ bleib
 Kein eigener Tausch. Geht mit dem geplanten Tausch am 04.01.2027 mit, wenn bis 03.01. 20:00 fehlerfrei in der Übung.
 
 Arbeitsordner: ~/cj/work/kaiscribe-fuss-gelenkwinkel-n1 (breit.py Vergleich, echt.py echte KI, live_server.py Beleg, teil2.md Folgeauftrag).
+
+## Einspielen (Teil 2, 27.12.2026)
+- GitHub-Tests zu 1e9dc02 grün, Tag 3.35.106, Windows-Bau grün, Release „Latest“ = 3.35.106.
+- Freigabeprüfung am Mac 16:22 bis 17:53 grün, Zweig `freigabe-3.35.106` (3dd2f7e) auf origin.
+- `EINSPIELEN FERTIG rc=0` um 18:11 (Einspielen, Gerüst, Beleg, Lage je 0).
+- Probe an der laufenden Übung 18:18: live 3.35.106, 42 Fälle, 0 rot. Übungsseite HTTP 200.
+- Lehrbuch `fuss-gelenkwinkel-fallen-nur-beim-hallux-valgus-weg` auf „aktiv“ (Regeln `fuss-gelenkwinkel-material`, `fuss-stellung-kopplung`).
+- `/tmp/fuss106` am Mac entfernt.
