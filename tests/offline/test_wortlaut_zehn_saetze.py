@@ -66,6 +66,26 @@ for mehr, soll in (([], ["Unauffällig."]), (["Steatosis hepatis."], ["Steatosis
     t = [{"titel": ABD, "befund": ["Die Milz o. B.", P] + mehr, "ergebnis": [P] + mehr, "nl": set()}]
     sb.klassifikation_ganz(t, [P] + mehr, set(), gd._n)
     ok(t[0]["ergebnis"] == soll and P in t[0]["befund"], f"ganzes Diktat, Pankreas{' + ' + mehr[0] if mehr else ''}: Ergebnis {soll}", t)
+# Aufgezeichnete ECHTE Antworten des ganzen Diktats (Sonnet 5.6, 27.12.2026): Fußskelett-Satz genau einmal, Rest wie bestätigt
+FL = next(e["leistung"] for e in EINTR if e["befund"] == "Hallux valgus")
+for d, b, x in (
+        ('mäßiggradiger Hallux valgus rechts', ['Das Fußskelett ist nach Form, Größe und Anzahl der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.', 'Mäßiggradige Valgusstellung der Großzehe im Grundgelenk.', 2, 3, 4, 5, 6, 7, 8], ['Mäßiggradiger Hallux valgus rechts.']),
+        ('dorsaler Fersensporn rechts', ['Das Fußskelett ist nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus.', 'Knöcherne Ausziehung dorsal am Calcaneus.', 2, 3, 4, 5, 6, 7, 8], ['Dorsaler Fersensporn rechts.']),
+        ('Geringer Hallux valgus rechts. Dorsaler Fersensporn rechts.', ['Geringe Valgusstellung der Großzehe im Grundgelenk.', 'Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal, abgesehen vom dorsalen Calcaneus.', 'Knöcherne Ausziehung dorsal am Calcaneus.', 2, 3, 4, 5, 6, 7, 8], ['Geringer Hallux valgus rechts.', 'Dorsaler Fersensporn rechts.']),
+        ('Hallux valgus. Fraktur Metatarsale 5.', ['Valgusstellung der Großzehe im Grundgelenk. Fraktur des Os metatarsale V.', 'Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal.', 'Das Fußgewölbe ist regulär ausgebildet.', 3, 'Ansonsten glatte und scharfe Abgrenzbarkeit der normal breiten Kortikalis ohne pathologische Konturunterbrechung.', 5, 6, 7, 8], ['Hallux valgus rechts.', 'Fraktur des Os metatarsale V rechts.'])):
+    e, ant = [{"art": "diktat", "text": d}], {}
+    for _ in range(4):
+        t = f.nur_befund(e, [FL], None, kuerzel="rg", uebung="rg", antworten=ant)
+        neu = [p for p in (t.get("prompts") or t.get("offen") or []) if p.get("id") not in ant]
+        if not neu:
+            break
+        for p in neu:
+            ganz = p["prompt"].lstrip().startswith("Du schreibst aus dem ganzen")
+            ant[p["id"]] = json.dumps({"abschnitte": {"A": {"befund": b, "ergebnis": x}}, "gehoert": [], "pruefen": []} if ganz else {"ersetzen": [], "ergaenzen": []})
+    bf = t["text"].partition("## Ergebnis")[0]
+    ok(ant and len(re.findall(r"Fußskelett[^.]*normal", bf)) == 1 and bf.count("Fußgewölbe") == 1 and ("ordnungsgemäßen Gelenkwinkeln" in bf) == ("Hallux" not in d)
+       and ("abgesehen vom dorsalen Calcaneus. Knöcherne Ausziehung dorsal am Calcaneus." in bf and "Kortikalis" not in bf) == ("Fersensporn" in d), f"echte KI-Antwort „{d}“", bf)
+
 sys.path.insert(0, os.path.join(REPO, "tools", "wortlaut"))
 import training_regeln as TR  # noqa: E402
 bv = {"berichtigt": "Georg Riegler 27.12.2026 08:02/08:07 (x)"}

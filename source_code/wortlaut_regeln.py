@@ -342,6 +342,19 @@ def _text(teile):
     return "\n\n\n".join(re.sub(r"\n{3,}", "\n\n", "\n".join(t["zeilen"])).strip() for t in teile).strip()
 
 
+def _verkuerzt(x, y):
+    """Satz y = Normalsatz x mit weggelassenen Wörtern (die KI des ganzen Diktats nimmt etwa nur „Stellung“ heraus)."""
+    wx, wy = re.findall(r"\w+", norm(x)), re.findall(r"\w+", norm(y))
+    return wy != wx and wy[:2] == wx[:2] and set(wy) <= set(wx) | {"und", "ansonst", "ansonsten", "sonst"} and len(wy) >= 0.7 * len(wx)
+
+
+_FUELL = {"ist", "sind", "und", "ansonst", "ansonsten", "sonst", "im", "übrigen"}
+
+
+def _worte(x):
+    return set(re.findall(r"\w+", norm(x))) - _FUELL
+
+
 def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=""):
     """Eine Regel auf einen Abschnitt → ([behaltene Normalsätze], [neue Sätze]). trotzdem: Wahl gegen den Vorschlag; Sätze, die der
     Schlussschritt deshalb stehen lassen muss, kommen nach trotz. satz: Diagnosesatz der Zeile (für „+ Satz“/„fällt weg“)."""
@@ -378,6 +391,21 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=
         if s.get("teil") == "N":
             n = satz_uebertragen(s_alt, s_neu, s_alt, " ".join(dd)) if s_neu and norm(s_alt) in vorlage else None
             if n is None or not (_frei(n, andere, t["titel"]) and _frei(s_alt, andere, t["titel"])):
+                continue
+            # kaiscribe-wortlaut-zehn-saetze-n1: hat die KI denselben Satz schon (gekürzt oder fertig umgestellt), steht er nur einmal da
+            for zi, a, e, y in reversed(_saetze(t, ng._rest_abschnitt(t)[0])):
+                if _verkuerzt(s_alt, y) and norm(y) != norm(n) and norm(y) not in d_n:
+                    _heraus(t, zi, a, e)
+            da = [y[3] for y in _saetze(t, ng._rest_abschnitt(t)[0]) if norm(y[3]) != norm(s_alt)]
+            y = next((y for y in da if norm(y) == norm(n)), None) or next(
+                (y for y in da if _worte(y) >= _worte(n) and norm(y) not in d_n and norm(y) not in vorlage), None)
+            if y:                                              # „Ansonsten ist das Fußskelett … normal, abgesehen vom dorsalen Calcaneus.“
+                _ersetzen(t, 0, s_alt, "")
+                if _worte(y) == _worte(n) and norm(y) != norm(n):
+                    _ersetzen(t, 0, y, n)
+                    y = n
+                neue.append(y)
+                trotz.append(y)
                 continue
             if not any(norm(y[3]) == norm(s_alt) or _variante(s_alt, y[3]) for y in _saetze(t, ng._rest_abschnitt(t)[0])):
                 _hinein(t, g, s_alt)

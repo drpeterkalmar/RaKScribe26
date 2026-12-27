@@ -1016,7 +1016,7 @@ def hausbefund(satz, titel, andere=()):
     if re.search(r"fuß|fuss|ferse|[ck]al[ck]aneus|zehe|hallux", tl):
         m = _HB_FERSE.fullmatch(s)
         if m and not re.search(r"ausziehung[^.]*[ck]al[ck]aneus|[ck]al[ck]aneus[^.]*ausziehung", rest):
-            return aus("fersensporn-dorsal", text(m, c["fersensporn_dorsal"]))
+            return aus("fersensporn-dorsal", text(m, c["fersensporn_dorsal"]), None, ["kortikalis"])
         m = _HB_HALLUX.fullmatch(s)
         if m and not re.search(r"valgus-?(?:fehl)?stellung|winkel", rest):
             return aus("hallux-valgus", text(m, c["hallux_valgus"]))
