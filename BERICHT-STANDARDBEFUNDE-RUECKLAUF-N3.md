@@ -1,6 +1,6 @@
 # Bericht: Georgs acht Antworten zu den Standardbefunden (standardbefunde-ruecklauf-n3)
 
-Stand 27.12.2026, 12:00. Version **3.35.105** (Commit c534655) ist auf main. **Noch nicht in der Übung**: Einspielen samt Beleg macht der eingereihte Auftrag `standardbefunde-ruecklauf-n3-einspielen`. Er startet, sobald das laufende Einspielen von 3.35.103 fertig ist.
+Stand 27.12.2026, 12:00. Version **3.35.105** (Commit c534655) ist auf main. **Seit 27.12. rund 16:00 in der Übung** (siehe Teil 2 unten; die Abschnitte „Noch offen“ und „Karten“ sind damit überholt).
 
 ## Umgesetzt
 1. Becken + Hüftgelenk: ein zusammengesetzter Text (unten).
@@ -115,6 +115,14 @@ Regelrechte Darstellung des Handgelenkes rechts. Regelrechte Darstellung des Os 
 - Freigabeprüfung am Mac läuft seit 14:15; sie spielt bei Grün selbst in die Übung ein (spätestens 22:00).
 - Offen (Folgeauftrag `standardbefunde-ruecklauf-n3-einspielen-n2`, ab ca. 15:47): Stand lesen, Probe an der laufenden Übung, Zweig `freigabe-3.35.105` prüfen, Karten #829/#782, /tmp/standard105 am Mac entfernen.
 
+## Einspielen abgeschlossen (27.12.2026, 16:10)
+- Freigabeprüfung 3.35.105 im Browser grün (15:45), Zweig `freigabe-3.35.105` (e54e9b7) ist auf origin.
+- Eingespielt, `EINSPIELEN FERTIG rc=0` um 16:03 (Einspielen, Gerüst, Beleg, Lage je 0).
+- Probe an der laufenden Übung 16:08: live 3.35.105, 34 Fälle, 0 rot. Übungsseite antwortet (HTTP 200).
+- Karten #829 und #782 erledigt. `/tmp/standard105` am Mac entfernt.
+
 ## Abschluss
-Deine acht Punkte sind noch nicht in der Übung. Die Prüfung im Browser läuft seit 14:15 und dauert etwa zwei Stunden.
-Ist sie grün, spielt sie selbst ein. Die Bestätigung mit Uhrzeit bekommst du danach in diesen Chat.
+Deine acht Punkte gelten seit heute rund 16 Uhr in der Übung, bitte die Seite neu laden. Alle 34 Probefälle dazu stimmen.
+Am Ordi kommen sie frühestens mit dem Tausch am 4. Jänner ab 17:35.
+Die zusammengesetzten Texte (Punkt 1 und 7) stehen nicht im Sheet: Du siehst sie in der Übung, wenn du einen Fall mit diesen Leistungen befundest.
+Eine Frage zur Schilddrüse: Soll „Beide Schilddrüsenlappen von normaler Form und Größe“ stehen bleiben, wenn du ein Volumen diktierst? Derzeit ersetzt das Volumen den Satz.
