@@ -112,6 +112,7 @@
   "georg-sono-bursa",
   "georg-standardbefunde-roentgen-1512",
   "georg-standardbefunde-ruecklauf-n2-1612",
+  "georg-standardbefunde-ruecklauf-n3-2712",
   "georg-strahl-nummer",
   "georg-stt-2311",
   "georg-stt-vokabular",
@@ -769,8 +770,8 @@
    "vermerk": ""
   },
   "STB-RO-ILIOSAKRALGELENKE_A-P": {
-   "fp": "b80b2833c9b505a7",
-   "vermerk": ""
+   "fp": "34c580c7ac877f76",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "STB-RO-OBERSCHENKEL_IN_2_EBENEN": {
    "fp": "bfa6b42ab53846b4",
@@ -997,8 +998,8 @@
    "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2-uebung: Diktat „… der mittleren BWS“ verlängert – die Modell-Attrappe gab nur „Geringe Spondylose.“ (19 Zeichen) zurück, Web-App und EXE verwerfen Befundtext ≤ 20 Zeichen als unvollständig (report_complete/isCompleteReport) → Browser „ohne KI“; Zweck des Falls unverändert"
   },
   "NBF-CAS-AUSFALL": {
-   "fp": "a0d4e96f074e49da",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+   "fp": "6707c774397b81d0",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NB-STUFE3-ERGEBNIS-PATHO": {
    "fp": "070aa951243b04a3",
@@ -1177,16 +1178,16 @@
    "vermerk": ""
   },
   "TSK-BECKEN-HUEFTE-RE-OEFFNEN": {
-   "fp": "6200a09639d28b91",
-   "vermerk": ""
+   "fp": "d1fd8c09350afd13",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "TSK-BECKEN-HUEFTEN-BDS-OEFFNEN": {
-   "fp": "dbc165bf45320666",
-   "vermerk": ""
+   "fp": "1e2599bc71efcae9",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "TSK-BECKEN-HUEFT-TEP-LI-OEFFNEN": {
-   "fp": "a1567cec13a333bb",
-   "vermerk": ""
+   "fp": "9e2afe6e2b2aa0ff",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "TSK-KNIE-LI-OEFFNEN": {
    "fp": "c6d5be39d04dcfc6",
@@ -1197,8 +1198,8 @@
    "vermerk": ""
   },
   "TSK-BECKEN-HUEFT-OP-SEITE-LINKS": {
-   "fp": "fed32ff93610f28e",
-   "vermerk": ""
+   "fp": "f07cb205b9f1ba05",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "FK-LWS-CAS-FUNKTION-OEFFNEN": {
    "fp": "7bfec0d1b0a17844",
@@ -1361,8 +1362,8 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "NB-N7-HWS-SCHWESTER-ABSCHNITT": {
-   "fp": "6811ffe7f858c212",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "961f19ccfecf590c",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NB-N8-WEICHTEIL-ANSONSTEN": {
    "fp": "0be40f02d3f1630a",
@@ -1393,12 +1394,12 @@
    "vermerk": ""
   },
   "NB-N8-HWS-NEUROFORAMEN-PUNKT": {
-   "fp": "f343019f5f44a238",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "ef287a997098387d",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NB-N8-KL-SOWIE": {
-   "fp": "3b131bda1e2c2e00",
-   "vermerk": ""
+   "fp": "7194dc8d6d28d386",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NB-N8-LK-ANSONSTEN-DIKTIERT": {
    "fp": "0c270cf42f936b6a",
@@ -1477,8 +1478,8 @@
    "vermerk": "19.12.2026 kaiscribe-diagnose-beschreibung-n11 (Gutachter g7 kp RH34): Atlantodentalarthrose streicht „Regelrechte Darstellung des Dens axis.“"
   },
   "NB-N9-SD-KNOTEN-PARENCHYM-KP": {
-   "fp": "d9fc805aae7682a7",
-   "vermerk": ""
+   "fp": "75a24ca09a2ac087",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NB-N9-SONO-TITEL-SEITEN": {
    "fp": "d3d5aa6385810c4b",
@@ -1561,8 +1562,8 @@
    "vermerk": ""
   },
   "NB-N11-DENS-ATLANTODENTAL": {
-   "fp": "d03fe1d0fd1ad9fb",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "b82ce6238439ba5a",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NB-N11-PROTHESE-FREMDKOERPER": {
    "fp": "0772ea4cc9bcc5c6",
@@ -1781,8 +1782,8 @@
    "vermerk": ""
   },
   "NS-HWS-FUNKTION-BEWEGUNG": {
-   "fp": "702c1f7e2a377599",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "3cb43d3583d2f6d7",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NS-HWS-FUNKTION-BEWEGUNG-KP": {
    "fp": "c52287ea91790345",
@@ -1889,20 +1890,20 @@
    "vermerk": ""
   },
   "NSE-RH22-COX-ISG-BDS": {
-   "fp": "885b686e0706eac3",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
+   "fp": "174bb0d312d1e7df",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NSE-RH22-COX-ISG-BDS-KP": {
-   "fp": "d0c4685abeedd02a",
-   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Coxarthrose je Seite beschrieben + K&L-Grad je Seite, ISG-Arthrose eigener Punkt, Symphysenspalt bleibt (kp: Aufzählung Peter 19.12.2026)"
+   "fp": "fbc3da0143761659",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NSE-RH22-COX-ISG-LINKS": {
-   "fp": "2a40c02ac2d127f2",
-   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
+   "fp": "77c16415aedd4da6",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NSE-RH22-COX-ISG-LINKS-KP": {
-   "fp": "8d8ac015725a5390",
-   "vermerk": "Georg 20.12.2026 09:51 (Nachtrag 12, RH22): Symphysenspalt bleibt stehen, wenn nur das ISG diktiert ist (Regel rh9-marke-rest), sonst wörtlich gleich"
+   "fp": "3299112ab9f4993d",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NSE-RH12-PNEUMOTHORAX": {
    "fp": "8363891cc0c79be5",
@@ -1913,8 +1914,8 @@
    "vermerk": ""
   },
   "NSE-KOMBI-BECKEN-HUEFTE-LI": {
-   "fp": "cf65f54a94e4c226",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "fp": "70edb34f23cc06bf",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "NSE-KOMBI-BECKEN-HUEFTE-LI-KP": {
    "fp": "3e2daebbc9db632c",
@@ -2053,8 +2054,8 @@
    "vermerk": ""
   },
   "RH16-SENF-NACHDIKTAT-VERSCHMELZEN": {
-   "fp": "11a5706db891c5fa",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Vermehrte Überdachung beider Hüftköpfe.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
+   "fp": "570ae46d741650cc",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "RH17-MAMMASONO-PUNKTE-MM": {
    "fp": "ac9a1f6233058866",
@@ -2065,8 +2066,8 @@
    "vermerk": ""
   },
   "RH22-COX-KL-JE-SEITE-SENF": {
-   "fp": "98288aa3eeb78c01",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“ | Georg 25.12.2026 (Nachtrag zu RH11/RH3: jede Diagnose bleibt im Ergebnis, Komma-Diktat je Aussage ein Satz) – kaiscribe-ws-regionswort-ergebnis-n1: „Steiles Pfannendach links.“ steht zusätzlich zur diktierten Coxarthrose im Ergebnis (vorher verloren)"
+   "fp": "933607fd6da637ce",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "RH23-TEP-LOCKERUNG-PNEU": {
    "fp": "47d5668b35a93e97",
@@ -2137,8 +2138,8 @@
    "vermerk": ""
   },
   "SEITE-P4-BECKEN-HUEFTE": {
-   "fp": "abd6e92383730e22",
-   "vermerk": ""
+   "fp": "2b6c33a066571172",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "SEITE-P4-GANZBEIN-KNIE": {
    "fp": "5308f81e9275e111",
@@ -2253,12 +2254,12 @@
    "vermerk": ""
   },
   "BILD-BECKEN-HUEFTE": {
-   "fp": "1eebcfb940a359db",
-   "vermerk": ""
+   "fp": "25dbd4755347948c",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "BILD-BECKEN-HUEFTE-SEITENLOS": {
-   "fp": "b4d9fb6397a2bd70",
-   "vermerk": ""
+   "fp": "d5607c86c0fe4e96",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "BILD-GANZBEIN-KNIE": {
    "fp": "8b5412dc566a4762",
@@ -2357,20 +2358,20 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-RH11-AUFG": {
-   "fp": "6566ded92551cc47",
-   "vermerk": ""
+   "fp": "38aeb3011d8af5d5",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "A2512-RH11-NORM": {
    "fp": "6585b8041c634af3",
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
   },
   "A2512-HWSF": {
-   "fp": "4ec01c0c6cf18f66",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "9fc5d63a008a86f1",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "A2512-HWSF2": {
-   "fp": "8de93e1f4e4eaffb",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "1d2a4d56af03b5d0",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "A2512-LWSF": {
    "fp": "c51e86b1d11aba45",
@@ -2401,8 +2402,8 @@
    "vermerk": ""
   },
   "GANZ-RH22-WURST": {
-   "fp": "678563626238b31f",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
+   "fp": "9fd7f7f2b61ba906",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "GANZ-RH25-EIN-PUNKT": {
    "fp": "75f7929361af8dba",
@@ -2789,8 +2790,8 @@
    "vermerk": ""
   },
   "LB2-LWS-SCHRAEG-2": {
-   "fp": "9d3fa0243103782f",
-   "vermerk": ""
+   "fp": "3aee6a2ab35069eb",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "LB2-LWS-SCHRAEG-3": {
    "fp": "21da31a48be6e35d",
@@ -2805,8 +2806,8 @@
    "vermerk": ""
   },
   "LB2-BWS-FUNKTION-2": {
-   "fp": "fa4f4aa76bf2dd6a",
-   "vermerk": ""
+   "fp": "ecaa7495b6fa39ad",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "LB2-BWS-FUNKTION-3": {
    "fp": "a3cb33f98948c82c",
@@ -2893,8 +2894,8 @@
    "vermerk": ""
   },
   "LB2-SAKROILIITIS-GEGEN-1": {
-   "fp": "6240017977620aff",
-   "vermerk": ""
+   "fp": "326453fa6fb1281f",
+   "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten"
   },
   "LB2-SAKRUM-LINIEN-1": {
    "fp": "e32450553cd6cba1",
@@ -4882,6 +4883,150 @@
   },
   "ZS-FERSENSPORN-SPRUNGFUSS-GEGEN-1": {
    "fp": "9b33c3a5a6b3fc39",
+   "vermerk": ""
+  },
+  "SR3-BUEH-KOMBI-RE": {
+   "fp": "9e16588ce78034f9",
+   "vermerk": ""
+  },
+  "SR3-BUEH-EINE-LEISTUNG": {
+   "fp": "57112ddc209b44a8",
+   "vermerk": ""
+  },
+  "SR3-BUEH-KOMBI-LI": {
+   "fp": "bc61681e89378330",
+   "vermerk": ""
+  },
+  "SR3-BUEH-KP": {
+   "fp": "a02056083b935ca7",
+   "vermerk": ""
+  },
+  "SR3-BUEST-UNVERAENDERT": {
+   "fp": "f4d0ddd278b01c71",
+   "vermerk": ""
+  },
+  "SR3-TEP-RE": {
+   "fp": "260abfd6fea09cad",
+   "vermerk": ""
+  },
+  "SR3-TEP-LI": {
+   "fp": "af3828f8da2b66e0",
+   "vermerk": ""
+  },
+  "SR3-TEP-BDS": {
+   "fp": "5189e12cd213df5f",
+   "vermerk": ""
+  },
+  "SR3-TEP-OHNE-SEITE": {
+   "fp": "071646278a42effe",
+   "vermerk": ""
+  },
+  "SR3-TEP-SEITE-DIKTIERT": {
+   "fp": "fd3ed348eeb56877",
+   "vermerk": ""
+  },
+  "SR3-TEP-NACHBARSEITE": {
+   "fp": "1cd930d4c8704141",
+   "vermerk": ""
+  },
+  "SR3-WS-GANZ-AP": {
+   "fp": "042253d028b20d0e",
+   "vermerk": ""
+  },
+  "SR3-WS-GANZ-SEITLICH": {
+   "fp": "3cccf1ea482ae275",
+   "vermerk": ""
+  },
+  "SR3-WS-GANZ-KP": {
+   "fp": "97613b9fe4613b0f",
+   "vermerk": ""
+  },
+  "SR3-WS-GANZ-SKOLIOSE-DIKTIERT": {
+   "fp": "6e67c81da68aa3f8",
+   "vermerk": ""
+  },
+  "SR3-ISG-OHNE-SEITE": {
+   "fp": "50ab9427b86a31db",
+   "vermerk": ""
+  },
+  "SR3-ISG-RECHTS": {
+   "fp": "95b7485d3e06d59b",
+   "vermerk": ""
+  },
+  "SR3-ISG-LINKS-DIKTAT": {
+   "fp": "1511af39d94a900c",
+   "vermerk": ""
+  },
+  "SR3-ISG-BEIDE-DIKTIERT": {
+   "fp": "0bbec2fb96c0cf2f",
+   "vermerk": ""
+  },
+  "SR3-ISG-SAKROILIITIS-GEGEN": {
+   "fp": "be962f4bf186fc95",
+   "vermerk": ""
+  },
+  "SR3-SKAPHOID": {
+   "fp": "f1ca370ccfd58d40",
+   "vermerk": ""
+  },
+  "SR3-KAHNBEIN": {
+   "fp": "c16e7707cb7c5f45",
+   "vermerk": ""
+  },
+  "SR3-HWS-FUNKTION": {
+   "fp": "fbc2caf233173356",
+   "vermerk": ""
+  },
+  "SR3-HWS-FORAMINA": {
+   "fp": "a31388c4848bb58e",
+   "vermerk": ""
+  },
+  "SR3-HWS-FUNKTION-FORAMINA": {
+   "fp": "4803f112ef500be8",
+   "vermerk": ""
+  },
+  "SR3-HWS-FF-AUFFAELLIG": {
+   "fp": "9f0ad265aad3caf9",
+   "vermerk": ""
+  },
+  "SR3-LWS-FS-INSTABIL": {
+   "fp": "7acd66a989551c2c",
+   "vermerk": ""
+  },
+  "SR3-HWS-FF-GLEITEN": {
+   "fp": "e98453cb1b28ea7a",
+   "vermerk": ""
+  },
+  "SR3-HWS-FF-OSTEOCHONDROSE": {
+   "fp": "99d71675095f0b3e",
+   "vermerk": ""
+  },
+  "SR3-HWS-FF-FORAMENSTENOSE": {
+   "fp": "c9e2cbed008149dd",
+   "vermerk": ""
+  },
+  "SR3-LWS-FUNKTION-SCHRAEG": {
+   "fp": "e50bab660197bec9",
+   "vermerk": ""
+  },
+  "SR3-LWS-FS-AUFFAELLIG": {
+   "fp": "8f1580773484c442",
+   "vermerk": ""
+  },
+  "SR3-HANDGELENK-KAHNBEIN": {
+   "fp": "d6aa500d913ac478",
+   "vermerk": ""
+  },
+  "SR3-HANDGELENK-KAHNBEIN-FRAKTUR": {
+   "fp": "4980546d706fffeb",
+   "vermerk": ""
+  },
+  "SR3-SCHILDDRUESE-OHNE-VOLUMEN": {
+   "fp": "1adcd500bf78f371",
+   "vermerk": ""
+  },
+  "SR3-SCHILDDRUESE-MIT-VOLUMEN": {
+   "fp": "1a191cfc5dea407d",
    "vermerk": ""
   }
  },
