@@ -394,6 +394,30 @@ def _prueflinien_zurueck(alt, neu):
     return "\n".join(z for a in absch for z in a)
 
 
+def _absaetze_zurueck(alt, neu):
+    """Leerzeilen zwischen Absätzen des Befunds (text_aus schreibt nur Zeilen) an ihre Stelle zurück."""
+    absatz, nr, kopf = [], 0, lambda z: z.startswith("## ")
+    for z in alt.split("\n"):
+        if not z.strip():
+            nr += 1
+        elif not kopf(z):
+            absatz.append((nr, z))
+    out, vor = [], None
+    for z in neu.split("\n"):
+        nr = None
+        if z.strip() and not kopf(z):
+            for s in re.split(r"(?<=\.) ", z):
+                k = [n for n, y in absatz if s in y]
+                if k:
+                    nr = next((n for n in k if vor is None or n >= vor), k[-1])
+                    break
+            if nr is not None and vor is not None and nr != vor and out and out[-1].strip() and not kopf(out[-1]):
+                out.append("")
+        out.append(z)
+        vor = nr if nr is not None else (None if kopf(z) and "Befund" not in z else vor)
+    return "\n".join(out)
+
+
 def pruefen(text, teile_fn, text_fn, geschuetzt=(), hand=False, vorlage=()):
     """Schlussprüfung → (Text, neue Sätze, Hinweise). hand=True: Grundlage von Hand geändert (siehe _teil_pruefen)."""
     if not (text or "").strip():
@@ -407,7 +431,7 @@ def pruefen(text, teile_fn, text_fn, geschuetzt=(), hand=False, vorlage=()):
         if z is not None:
             t["befund"], t["nl"], geaendert = [s for _n, s in z], {j for j, (n0, _s) in enumerate(z) if n0}, True
             neu += n
-    return (_prueflinien_zurueck(text, text_fn(teile)) if geaendert else text), neu, hinweise[:1]
+    return (_prueflinien_zurueck(text, _absaetze_zurueck(text, text_fn(teile))) if geaendert else text), neu, hinweise[:1]
 
 
 def abgabe_pruefen(text, teile_fn):

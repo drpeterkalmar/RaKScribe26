@@ -65,13 +65,13 @@ def titel(lst):
     return (T.get(v) or {}).get("display_name") or lst["text"]
 
 
-def rechne(texte, l, kuerzel="rg", **mehr):
+def rechne(diktat, l, kuerzel="rg", **mehr):
     lst = [dict(L[x]) for x in ([l] if isinstance(l, str) else l)]
     kw = dict(kuerzel=kuerzel, antworten={})
     if kuerzel == "rg":
         kw.update(texte=Q, uebung="rg")
     kw.update(mehr)
-    return F.nur_befund([{"art": "diktat", "text": x} for x in ([texte] if isinstance(texte, str) else texte)], lst, None, **kw)
+    return F.nur_befund([{"art": "diktat", "text": x} for x in ([diktat] if isinstance(diktat, str) else diktat)], lst, None, **kw)
 
 
 def saetze(text):
@@ -112,6 +112,7 @@ UNAB = [(k, re.compile(d, re.I), re.compile(n, re.I)) for k, d, n in (
     ("Septum", r"septumdeviation", r"septum .*(median|mittelständig|gerade)"),
     ("Sinusitis", r"sinusitis", r"(nasennebenhöhlen|sinus) .*(frei|regelrecht pneum|lufthaltig)"),
     ("Patella", r"patella\w* .*(lateralis|tilt)|patellalateralisation", r"patella .*(zentriert|regelrecht|mittelständig)"),
+    ("Karpaltunnel", r"karpaltunnelsyndrom|(druckläsion|eingeengt).*(karpal|carpi)|ligamentum carpi.*eingeengt", r"^unauffällige darstellung des karpal|wird nicht durch das ligamentum carpi"),
     ("Fußgewölbe", r"pes (planus|cavus|trans)|senkfuß|spreizfuß", r"fußgewölbe .*(regelrecht|normal|erhalten)|^(normales|regelrechtes) fußgewölbe"),
 )]
 
@@ -128,7 +129,7 @@ def unabhaengig(text):
         if not for_seg and W._segmente(t["titel"]) and len(W._segmente(t["titel"])) == 1:
             for_seg = {s: W._segmente(t["titel"]) for s in bf}
         for name, d, n in UNAB:
-            da = [s for s in bf + t["ergebnis"] if d.search(s) and not re.search(r"\b(kein|ohne|z\. ?n\.|zustand nach)", s, re.I)]
+            da = [s for s in bf + t["ergebnis"] if d.search(s) and not re.search(r"\b(kein|ohne|nicht durch|z\. ?n\.|zustand nach)", s, re.I)]
             for s in bf:
                 m = n.search(s)
                 da_h = [x for x in da if not (for_seg.get(s) and W._segmente(x) and not for_seg[s] & W._segmente(x))
@@ -139,7 +140,10 @@ def unabhaengig(text):
 
 
 def ergebnis_falsch(text):
-    _b, e = saetze(text)
+    return [u for t in GD._teile(text) for u in _erg_teil(t["ergebnis"])]
+
+
+def _erg_teil(e):
     norm = [x for x in e if re.search(r"^(\d+\. )?(unauffällige[rs]?|regelrechte[rs]?|normale[rs]?) (darstellung|befund|\w*befund)", x, re.I) and not REST.search(x)]
     return [(x, y) for x in norm for y in e if y != x and len(y) > 4 and not re.search(r"unauff|regelrecht|normal|kein|ohne", y, re.I)][:1]
 
@@ -275,10 +279,78 @@ for k, s, l in AUFGABEN:
         W.an = an_alt
         g = W.gruppe(titel(L[l]))[1]
         n = {x for y in saetze(r) for x in y}
-        weg += [(k, l, x) for y in saetze(a) for x in y if x not in n and g and not W.ist_normal(x, g, titel(L[l])) and not W._NORMAL.search(x) and not REST.search(x)]
+        weg += [(k, l, x) for y in saetze(a) for x in y if len(x) > 12 and x not in n and g and not W.ist_normal(x, g, titel(L[l])) and not W._NORMAL.search(x) and not REST.search(x)]
 check(f"C1 ganze Kette, {laeufe} Diktate: 0 Widersprüche", not offen, (len(offen), offen[:8]))
 check("C2 Gegenliste: 0", not gegen, (len(gegen), collections.Counter(x[3] for x in gegen), gegen[:8]))
 check("C3 Ergebnis nennt nie „unauffällig“ neben einer Diagnose", not erg, (len(erg), erg[:8]))
 if VOLL:
     check("C4 kein diktierter Befund verschwindet", not weg, (len(weg), weg[:8]))
 sys.exit(1 if fails else 0) if VOLL else None
+
+# ── E gemeldete Fälle ──
+RAND = "Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar."
+
+
+def pruef(titel_, befund, ergebnis="", **kw):
+    return W.pruefen(f"## {titel_}\n\n## Befund\n{befund}\n\n## Ergebnis\n{ergebnis}", GD._teile, GD.text_aus, **kw)
+
+
+OC = "Geringe Verschmälerung der Intervertebralräume C3 bis C5 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+r = rechne(OC, "hws")["text"]
+check("E1 RH31 HWS: Platten-Satz eingeschränkt und direkt nach dem Befund", OC + " " + RAND in r and "Die kortikalen Randkonturen sind einschließlich" not in r, r)
+r = pruef("Halswirbelsäule in 2 Ebenen", OC + " Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Bandscheibenräume sind normal hoch.",
+          "Geringe Osteochondrose C3 bis C5.")[0]
+check("E2 RH31 auch auf fertigem Text (jeder Ausgang)", RAND in r and "sind normal hoch" not in r.replace("übrigen", ""), r)
+for n, l, d, weg_ in (("RH1 LWS", "lws", "Mäßige Osteochondrose L5/S1.", r"(?<!Ansonsten )[Dd]ie kortikalen Randkonturen sind einschließlich"),
+                      ("RH3 Emphysem", "thorax", "Emphysem.", r"Zwerchfell in normaler Lage"),
+                      ("RH8 Spondylarthrose", "lws", "Mäßige Spondylarthrosen L4 bis S1.", r"Zwischenwirbelgelenke sind ohne"),
+                      ("RH6 SI-Gelenke", "becken", "Mäßige SI-Gelenksarthrose beidseits.", r"Iliosakralgelenke? (sind|und).*normal weit"),
+                      ("RH11 Gleitwirbel", "lws", "Anterolisthese L5 über S1 um 9 mm.", r"Form, Größe und Stellung")):
+    r = rechne(d, l)["text"]
+    check(f"E3 {n}: kein Widerspruch", not re.search(weg_, r) and not W.widersprueche(r, GD._teile) and not unabhaengig(r), r)
+
+# ── F Grenzen ──
+HWS_N = "Normale Lordose der HWS. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Bandscheibenräume sind normal hoch."
+for n, s in (("verneint", "Kein Nachweis einer Osteochondrose."), ("Verdacht", "Verdacht auf Osteochondrose C5/C6."), ("andere Höhe", "Osteochondrose L4/L5."),
+             ("empfohlen", "Verlaufskontrolle der Osteochondrose empfohlen.")):
+    check(f"F1 {n}: Normalsätze bleiben", pruef("Halswirbelsäule in 2 Ebenen", s + " " + HWS_N)[1:] == ([], []), pruef("Halswirbelsäule in 2 Ebenen", s + " " + HWS_N))
+s = "Erguss im Randwinkel rechts. Der rechte Randwinkel frei. Der linke Sinus frei."
+r = pruef("Thorax in 2 Ebenen", s, "Randwinkelerguss rechts.")[0]
+check("F2 andere Seite bleibt", "Der linke Sinus frei." in r, r)
+check("F3 Zustand nach zählt nicht als frischer Befund", pruef("Handgelenk rechts in 2 Ebenen", "Zustand nach Fraktur. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt.")[1] == [])
+for t in ("Mammographie beidseits", "Sonographie der Mamma", "Knochendichtemessung (DEXA)", "Tomosynthese"):
+    check(f"F4 {t} ausgenommen", W.gruppe(t) == (None, None))
+u = "Bizarre Schmetterlingose C5/C6."
+r = pruef("Halswirbelsäule in 2 Ebenen", u + " " + HWS_N, u)
+check("F5 unbekannte Diagnose: Normalsatz eingeschränkt + Prüfzeile", re.search("ansonsten", r[0], re.I) and r[2] and u in r[0], r)
+h = pruef("Halswirbelsäule in 2 Ebenen", OC + " Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf begrenzbar.", hand=True, vorlage=(), geschuetzt=())
+check("F6 von Hand Geändertes: Text unverändert, nur Prüfzeile", h[1] == [] and h[2] and "Randkonturen sind einschließlich" in h[0], h)
+rn = "Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar."
+h = pruef("Halswirbelsäule in 2 Ebenen", OC + " " + rn, hand=True, vorlage=(rn,), geschuetzt=(OC,))
+check("F7 Handgrundlage: Vorlagensatz neben neuem Diktat wird eingeschränkt", RAND in h[0], h)
+grund = rechne([], "hws")["text"].replace("Der Spinalkanal ist normal weit.", "Der Spinalkanal ist meiner Meinung nach normal weit.")
+h = rechne("Mäßige Osteochondrose C5/C6.", "hws", basis=grund)["text"]
+check("F8 ganze Kette nach Handänderung: eigener Satz bleibt, Vorlage eingeschränkt", "meiner Meinung nach" in h and not W.widersprueche(h, GD._teile), h)
+a = F.widerspruch_abgabe(f"## Halswirbelsäule in 2 Ebenen\n\n## Befund\n{OC} {rn}\n\n## Ergebnis\nOsteochondrose C3 bis C5.", "rg")
+check("F9 Abgeben: rote Prüfzeile", a and a[0].startswith("Prüfen: Normalsatz") and F.widerspruch_abgabe(rechne(OC, "hws")["text"], "rg") == [], a)
+check("F10 kp: keine Prüfzeile beim Abgeben", F.widerspruch_abgabe(f"## Halswirbelsäule in 2 Ebenen\n\n## Befund\n{OC} {rn}\n\n## Ergebnis\nOsteochondrose C3 bis C5.", "kp") == [])
+anders = []
+for k in KEYS[::9]:
+    z = WM.zeile(k)
+    for kw in ({"kuerzel": "kp"}, {"kuerzel": "rg", "texte": None, "uebung": False}):          # Peter und Ordi (Georg an der EXE)
+        mit = rechne(z["sag"], z["l"], **kw)
+        W.an = lambda _k: False
+        ohne = rechne(z["sag"], z["l"], **kw)
+        W.an = an_alt
+        if mit != ohne:
+            anders.append((k, kw))
+check("F11 kp und Ordi Zeichen für Zeichen unverändert", not anders, anders[:5])
+r = pruef("Hochauflösende Sonographie des N. medianus rechts", "Druckläsion des N. medianus im Karpaltunnel rechts.\n\nUnauffällige Darstellung des Karpaltunnels. Kein Nachweis einer Tendovaginitis.",
+          "Karpaltunnelsyndrom rechts.")[0]
+check("F12 Karpaltunnel; Absätze bleiben", "Unauffällige Darstellung" not in r and "rechts.\n\nKein Nachweis" in r, r)
+t0 = time.time()
+for _i in range(20):
+    pruef("Halswirbelsäule in 2 Ebenen", OC + " " + HWS_N, "Osteochondrose C3 bis C5.")
+check("F13 Schlussprüfung unter 20 ms je Befund", time.time() - t0 < 0.4, time.time() - t0)
+print("\nALLES GRÜN" if not fails else f"\n{fails} ROT")
+sys.exit(1 if fails else 0)

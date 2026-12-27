@@ -404,6 +404,15 @@
   "nerv": {
    "titel": "nerv|\\bN\\. |plexus|ultraschall-gezielte",
    "normal": [
+    {"r": "^unauffällige darstellung des karpaltunnels", "t": ["karpal", "kompr"], "wenn": [[["kompr"], "Ansonsten unauffällige Darstellung des Karpaltunnels."]]},
+    {"r": "^der nervus medianus wird nicht (durch das ligamentum carpi.*)$", "t": ["karpal", "kompr"], "wenn": [[["kompr"], "Der Nervus medianus wird ansonsten nicht \\1"]]},
+    {"r": "^anatomisch regelrechter (verlauf des nervs am musculus pronator.*)$", "t": ["pronator", "kompr"], "wenn": [[["kompr"], "Ansonsten anatomisch regelrechter \\1"]]},
+    {"r": "^anatomisch regelrechter (verlauf des nervs am sulcus.*)$", "t": ["sulcus", "kompr", "kaliber"], "wenn": [[["kompr", "kaliber"], "Ansonsten anatomisch regelrechter \\1"]]},
+    {"r": "^kein (nachweis einer nervenkompression am medialen septum.*)$", "t": ["osborne", "kompr"], "wenn": [[["kompr"], "Ansonsten kein \\1"]]},
+    {"r": "^die osborne faszie/das retinaculum unauffällig", "t": ["osborne"]},
+    {"r": "^keine (kompression des nervs durch die osborne.*)$", "t": ["osborne", "kompr"], "wenn": [[["kompr"], "Ansonsten keine \\1"]]},
+    {"r": "^in der loge de guyon (unauffällige.*)$", "t": ["guyon", "kompr"], "wenn": [[["kompr"], "In der Loge de Guyon ansonsten \\1"]]},
+    {"r": "^am posterioren tarsaltunnel stellt sich der n\\. tibialis (regelrecht dar.*)$", "t": ["tarsal", "kompr"], "wenn": [[["kompr"], "Am posterioren Tarsaltunnel stellt sich der N. tibialis ansonsten \\1"]]},
     {"r": "verläuft weit medial der asis|nerven-knochenkontakt", "t": ["asis"], "immer": true},
     {"r": "thenarast entspringt infraligamentär vom medianen", "t": ["thenarast"], "immer": true}
    ],
@@ -418,6 +427,12 @@
     ["zusatzmuskel", ["zusatz"]]
    ],
    "diagnosen": [
+    {"id": "am-karpaltunnel", "r": "(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)\\w*[^.;]*([kc]arpalkanal|karpaltunnel|ligamentum carpi)|([kc]arpalkanal|karpaltunnel|ligamentum carpi)\\w*[^.;]*(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)|\\bCTS\\b(?!-)", "t": ["karpal"], "nicht": "sehne"},
+    {"id": "am-pronator", "r": "(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)\\w*[^.;]*(pronator)|(pronator)\\w*[^.;]*(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)", "t": ["pronator"]},
+    {"id": "am-sulcus", "r": "(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)\\w*[^.;]*(sulcus)|(sulcus)\\w*[^.;]*(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)|kubitaltunnelsyndrom", "t": ["sulcus"]},
+    {"id": "am-osborne", "r": "(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)\\w*[^.;]*(osborne|septum intermusc)|(osborne|septum intermusc)\\w*[^.;]*(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)", "t": ["osborne"]},
+    {"id": "am-guyon", "r": "(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)\\w*[^.;]*(guyon)|(guyon)\\w*[^.;]*(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)", "t": ["guyon"]},
+    {"id": "am-tarsaltunnel", "r": "(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)\\w*[^.;]*(tarsaltunnel)|(tarsaltunnel)\\w*[^.;]*(kompress|komprim|eingeengt|einengung|druckläsion|abflachung|verdick|auftreib|syndrom)", "t": ["tarsal"]},
     {"id": "meralgia", "r": "meralgia|direkten kontakt zum knochen|direkt über die (asis|spina)", "t": ["asis"]},
     {"id": "thenarast", "r": "thenarast\\w*[^.;]*(radial|trans|sub)", "t": ["thenarast"]},
     {"id": "kompression", "r": "(?<!nicht durch das )(kompress|komprim|eingeengt|einengung|kompressionssyndrom)|(karpaltunnel|kubitaltunnel|sulcus-nervi-ulnaris|loge)-?syndrom|\\bCTS\\b(?!-)|druckläsion|abflachung\\w*[^.;]*nerv", "t": ["kompr"]},
