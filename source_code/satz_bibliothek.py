@@ -888,6 +888,7 @@ def ws_beschreibung(satz, titel, andere=()):
     if not c.get("aktiv") or not re.search(c["titel"], titel or "", re.I) or re.search(c["titel_nicht"], titel or "", re.I):
         return None
     import normalgeruest as ng                                   # noqa: PLC0415 (lädt dieses Modul)
+    eigen = _bt.ws_texte()                                       # „Alle Befunde“ (nur Übung): bestätigte Einzelsätze gehen vor
     s = " ".join((satz or "").split()).strip().rstrip(".").strip()
     s = ng._WS_SEG_GESPROCHEN.sub(lambda m: f"{m.group(1)}{m.group(2)}/{m.group(3)}{m.group(4)}" if ng._ws_nachbar(m) else m.group(0), s)
     if not s or len(s) > 260 or "." in s or _KL_NICHT.search(s):
@@ -946,7 +947,13 @@ def ws_beschreibung(satz, titel, andere=()):
         se = re.search(r"(rechts|links|beid)seitig", t["a"])
         if se and not t["se"]:
             lage = (lage + " " + {"beid": "beidseits"}.get(se.group(1), se.group(1))).strip()
-        if t["art"] == "u":                                      # nicht entschieden: wie diktiert
+        if eigen.get(t["art"]):
+            x = _bt.ws_satz(eigen[t["art"]], g, lage, c["spondylose"] if t["art"] == "s" else None)
+            if t["art"] == "s" and "Wirbelkörperkanten" in x and re.search("ventral|dorsal", t["a"]) and not re.search("ventral|dorsal", x):
+                x = x.replace("Wirbelkörperkanten", ("ventralen" if "ventral" in t["a"] else "dorsalen") + " Wirbelkörperkanten", 1)
+            if mehr and t["art"] in "od":
+                x = x.replace("des Intervertebralraums", "der Intervertebralräume")
+        elif t["art"] == "u":                                    # nicht entschieden: wie diktiert
             x = ("" if re.match(_WS_G1, t["wort"], re.I) or not g else g + " ") + t["wort"] + " " + lage
         elif t["art"] == "s":
             kanten = "an den " + ("ventralen " if "ventral" in t["a"] else "dorsalen " if "dorsal" in t["a"] else "") + "Wirbelkörperkanten"
@@ -1046,6 +1053,10 @@ _klass_buch = klassifikation
 
 def klassifikation(satz, titel, andere=()):
     k = _bt.treffer(satz, titel, andere)
+    if k:                              # dieselbe Wirbelsäulen-Beschreibung: widersprechende Normalsätze fallen wie dort weg
+        w = ws_beschreibung(satz, titel, andere)
+        if w and w["befund"] == k["befund"]:
+            k = dict(k, weg=list(dict.fromkeys(list(k["weg"]) + w["weg"])))
     if k and k.get("eigen") and not re.search(r"kellgren|(?<!\w)(?:typ|stadium|grad)\s*[\dIV]", satz or ""):
         return k                       # selbst umformuliert geht vor dem Buch; ein gesagter Klassifikationsgrad bleibt beim Buch
     h = hausbefund(satz, titel, andere)

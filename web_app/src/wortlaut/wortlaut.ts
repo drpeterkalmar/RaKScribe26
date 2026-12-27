@@ -19,7 +19,7 @@ export type ZeilenStand = { bestaetigt?: boolean; diktat?: string; beschreibung?
  *  der Vorlage; trotzdem = Wahl gegen den Vorschlag der Automatik. */
 export type Normalsatz = { satz: string; weg: boolean; als?: string; neu?: string; trotzdem?: boolean };
 /** Beschreibung, Ergebnis, Normalsatz. */
-export type Teil = 'B' | 'E' | 'N';
+export type Teil = 'B' | 'E' | 'N' | 'K';      // K = Kommentar an Hermes (nur erster Reiter)
 /** Gehörtes, das gegen die Zeile verstanden wurde; ganz = alles Gehörte dieser Aufnahme, satz = '' für das Zeilen-Diktat. */
 export type Verstanden = { gehoert: string; verstanden: string; ganz: string; teil: Teil | ''; satz: string };
 export type Paare = { ganz: string; paare: [string, string][] };
@@ -32,14 +32,69 @@ export type KetteErgebnis = { fassung?: string; text: string; hinweise: string[]
 export type Antworten = Record<string, string | { ohne_ki: string }>;
 
 /** „Alle Befunde“ (kaiscribe-wortlaut-alle-befunde-n1, Georg 26.12.2026, nur rg): Text je Zeile; n = [Normalsatz, fällt weg, eigener Satz]. */
-export type Text = { q: string; b: string[]; e: string[]; n: [string, boolean, string][]; bestaetigt: boolean; zurueck: boolean; kl?: number; s?: [string, string][] };
+export type Normal = [string, boolean, string];
+export type Grad = 'gering' | 'mäßig' | 'hoch';
+export const GRADE: Grad[] = ['gering', 'mäßig', 'hoch'];
+export type Kommentar = { id: string; text: string; zeit: string; antwort?: string; antwort_zeit?: string; vorschlag?: string[]; grad?: Grad; angenommen?: string };
+/** Eine Zeile = eine Diagnose (kaiscribe-wortlaut-zusammenfassen-n1, Georg 27.12.2026): nn = Normalsätze je Untersuchung [Name, Zeile, Sätze],
+ *  stufen = eigener Satz je Grad, mehr = andere Beschreibungen derselben Diagnose [Diagnose, Herkunft, Sätze], name/reg/str/anzahl der Gruppe. */
+export type Text = { q: string; b: string[]; e: string[]; n: Normal[]; bestaetigt: boolean; zurueck: boolean; kl?: number;
+  nn?: [string, string, Normal[]][]; stufen?: Partial<Record<Grad, string[]>>; mehr?: [string, string, string[]][]; kommentare?: Kommentar[];
+  name?: string; reg?: string[]; str?: string[]; anzahl?: number };
 export type Aussprache = { ok: boolean; gehoert: string; gelernt: [string, string][]; hinweis: string; zeit?: string };
 export type Alle = { reihe: string[]; texte: Record<string, Text>; aussprache: Record<string, Aussprache>; geuebt: string[] };
-export type TextRuf = { was: 'passt' | 'zurueck' } | { was: 'satz'; teil: 'B' | 'E'; alt: string; neu: string; schreiben?: boolean }
-  | { was: 'normal'; satz: string } | { was: 'normalsatz'; satz: string; neu: string; schreiben?: boolean };
+export type TextRuf = { was: 'passt' | 'zurueck' } | { was: 'satz'; teil: 'B' | 'E'; alt: string; neu: string; schreiben?: boolean; grad?: Grad }
+  | { was: 'normal'; satz: string; fuer?: string } | { was: 'normalsatz'; satz: string; neu: string; schreiben?: boolean; fuer?: string }
+  | { was: 'beschreibung'; saetze: string[]; grad?: Grad } | { was: 'kommentar'; text: string } | { was: 'kommentar_weg' | 'vorschlag'; id: string };
+/** Stelle in einer Zeile: Satz (alt '' = neuer Satz), dazu der gewählte Grad bzw. die Untersuchung des Normalsatzes. */
+export type Ort = { teil: Teil; alt: string; grad?: Grad; fuer?: string };
+export const ortId = (o: Ort): string => `${o.teil}|${o.grad || ''}|${o.fuer || ''}|${o.alt}`;
+/** Gesprochenes/Geschriebenes an einer Stelle → Aufruf. Ein Kommentar wird nie Befundtext. */
+export function textRuf(o: Ort, neu: string, schreiben = false): TextRuf {
+  const s = schreiben ? { schreiben: true } : {};
+  if (o.teil === 'K') return { was: 'kommentar', text: neu };
+  if (o.teil === 'N') return { was: 'normalsatz', satz: o.alt, neu, ...s, ...(o.fuer ? { fuer: o.fuer } : {}) };
+  return { was: 'satz', teil: o.teil, alt: o.alt, neu, ...s, ...(o.grad && o.teil === 'B' ? { grad: o.grad } : {}) };
+}
+
+const suchNorm = (s: string): string => s.toLowerCase().replace(/<[^>]*>/g, ' ').replace(/ß/g, 'ss').replace(/k/g, 'c').replace(/ph/g, 'f').replace(/[^a-zäöü0-9]+/g, ' ').trim();
+/** Suchfeld: jedes Wort muss vorkommen – in Diagnose, Struktur, Untersuchung oder Beschreibung. */
+export function suchen(a: Alle, zeilen: Map<string, Zeile>, frage: string): string[] {
+  const w = suchNorm(frage).split(' ').filter(Boolean);
+  if (!w.length) return a.reihe;
+  return a.reihe.filter(k => {
+    const z = zeilen.get(k), t = a.texte[k];
+    if (!z || !t) return false;
+    const heu = suchNorm([z.befund, z.sag, z.struktur, z.region, t.name, ...(t.reg || []), ...(t.str || []), ...t.b, ...t.e, ...Object.values(t.stufen || {}).flat(),
+      ...(t.mehr || []).map(m => m[0])].join(' '));
+    return w.every(x => heu.includes(x));
+  });
+}
+
+export type Weitere = { diagnose: string; herkunft: string; saetze: string[]; gleich: boolean };
+const HERKUNFT: Record<string, string> = { georg: 'von dir bestätigt', lehrbuch: 'Lehrbuch', bibliothek: 'Satzbibliothek', bisher: 'aus bisherigen Befunden', vorschlag: 'Vorschlag' };
+/** Andere Beschreibungen, die passen könnten: erst dieselbe Diagnose, dann dieselbe Struktur, dann der Rest der Region. */
+export function weitereBeschreibungen(a: Alle, zeilen: Map<string, Zeile>, key: string): Weitere[] {
+  const t = a.texte[key], z = zeilen.get(key);
+  if (!t || !z || t.kl) return [];
+  const da = new Set([t.b.join(' '), ...Object.values(t.stufen || {}).map(x => x.join(' '))]), reg = new Set(t.reg || [z.region]);
+  const str = new Set((t.str || [z.struktur || '']).map(suchNorm).filter(x => x && x !== 'allgemein'));
+  const eigene: Weitere[] = [], gleiche: Weitere[] = [], rest: Weitere[] = [];
+  const dazu = (ziel: Weitere[], x: Weitere) => { const s = x.saetze.join(' '); if (s && !da.has(s)) { da.add(s); ziel.push(x); } };
+  for (const [diagnose, herkunft, saetze] of t.mehr || []) dazu(eigene, { diagnose, herkunft, saetze, gleich: true });
+  const andere = a.reihe.filter(k => k !== key && a.texte[k] && !a.texte[k].kl && zeilen.get(k) && (a.texte[k].reg || [zeilen.get(k)!.region]).some(r => reg.has(r)));
+  const istGleich = (k: string) => (a.texte[k].str || [zeilen.get(k)!.struktur || '']).some(x => str.has(suchNorm(x)));
+  for (const gleich of [true, false]) {
+    for (const k of andere) {
+      if (istGleich(k) !== gleich) continue;
+      dazu(gleich ? gleiche : rest, { diagnose: a.texte[k].name || zeilen.get(k)!.befund, herkunft: HERKUNFT[a.texte[k].q] || '', saetze: a.texte[k].b, gleich });
+    }
+  }
+  return [...eigene, ...gleiche, ...rest];
+}
 
 export const textFortschritt = (a: Alle): { erledigt: number; gesamt: number } => {
-  const t = Object.values(a.texte);
+  const t = a.reihe.map(k => a.texte[k]).filter(Boolean);
   return { erledigt: t.filter(x => x.bestaetigt).length, gesamt: t.length };
 };
 export function geuebtFortschritt(zeilen: Zeile[], geuebt: Set<string>): { erledigt: number; gesamt: number } {
@@ -191,6 +246,8 @@ export class WortlautDienst {
   bestaetigen(key: string) { return this.rufen<{ ok: boolean; pruefen?: string[] }>('/api/wortlaut/bestaetigen', { key }); }
   /** „Alle Befunde“: eine Änderung am Text der Zeile. */
   text(key: string, d: TextRuf) { return this.rufen<{ text: Text; meldung: string }>('/api/wortlaut/text', { key, ...d }); }
+  /** Fertiger Satz mit Beispiel-Grad/-Seite – nur Anzeige. */
+  vorschau(key: string, grad: string, seite: string) { return this.rufen<{ b: string[]; e: string[] }>('/api/wortlaut/vorschau', { key, grad, seite }); }
   /** Übrige Reiter: Gesprochenes lernen bzw. eben Gelerntes zurücknehmen – ändert nie den Text. */
   aussprache(key: string, d: { diktat: string } | { entlernen: string }) {
     return this.rufen<{ aussprache: Aussprache; geuebt: string[] }>('/api/wortlaut/aussprache', { key, ...d });

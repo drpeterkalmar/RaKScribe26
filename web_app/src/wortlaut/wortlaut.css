@@ -96,3 +96,18 @@ body { margin: 0; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-ser
   .wl-text small, .wl-verstanden small { max-width: none; text-align: left; }
   .wl-fp { margin-left: 0; width: 100%; }
 }
+.wl-suche { display: flex; align-items: center; gap: 10px; padding: 0 10px 6px; }
+.wl-suche input { flex: 1 1 auto; max-width: 520px; min-height: 44px; padding: 6px 12px; font: inherit; border: 1px solid #b9c0d0; border-radius: 10px; }
+.wl-suche span { color: #556; }
+.wl-mehrknopf { margin-top: 8px; text-align: left; font-size: 14px; }
+.wl-mitk .wl-mehrknopf { border-color: #7aa7e8; background: #eef5ff; }
+.wl-extra, .wl-komm, .wl-weitere, .wl-nblock { display: flex; flex-direction: column; gap: 6px; }
+.wl-extra { padding-bottom: 4px; }
+.wl-wahlen { display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-wahl.an { background: #1b1f27; color: #fff; border-color: #1b1f27; }
+.wl-vorschau { background: #f6f1ea; border-radius: 10px; padding: 8px 12px; }
+.wl-vorschau small, .wl-weitere > small, .wl-komm small { color: #556; font-size: 13px; }
+.wl-kommentar { background: #eef5ff; border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+.wl-kweg { float: right; }
+.wl-antwort { border-left: 3px solid #0b6e4f; padding-left: 10px; }
+.wl-vorschlagneu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

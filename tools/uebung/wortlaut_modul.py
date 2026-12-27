@@ -138,9 +138,12 @@ def stand_lesen(basis, k):
     try:
         with open(_stand_pfad(basis, k), encoding="utf-8") as f:
             d = json.load(f)
-        return d if isinstance(d, dict) and isinstance(d.get("zeilen"), dict) else {"zeilen": {}}
+        d = d if isinstance(d, dict) and isinstance(d.get("zeilen"), dict) else {"zeilen": {}}
     except (OSError, ValueError):
-        return {"zeilen": {}}
+        d = {"zeilen": {}}
+    if WT.an(k) and liste():
+        WT.richtigstellen(d)                                         # einmalige Korrekturen vom 27.12.2026, mit dem nächsten Schreiben fest
+    return d
 
 
 def _stand_schreiben(basis, k, d):
@@ -649,24 +652,53 @@ def _text_regel(dienst, k, key):
 
 
 def _text(dienst, k, key, body):
-    regel = _text_regel(dienst, k, key)
+    regel = lambda kk, e: _text_regel(dienst, k, kk)(e)  # noqa: E731
     if body.get("was") in ("normal", "normalsatz", "passt"):
-        geruest_text(dienst, k, zeile(key))                         # rechnet außerhalb der Sperre vor
+        for kk in {key, str(body.get("fuer") or key)} & set(_CACHE["zeilen"]):
+            geruest_text(dienst, k, zeile(kk))                      # rechnet außerhalb der Sperre vor
     with _SPERRE_TEXT:
         d = stand_lesen(dienst.basis, k)
         neu = str(body.get("neu") or "")
         if neu and not body.get("schreiben"):                       # gesprochen: schon gelernte Aussprache gilt auch hier
             neu = WT.gelernt(WH._person(neu, k, _ks(dienst)), d)    # noqa: SLF001
-        m = WT.aendern(d, key, dict(body, neu=neu, zeit=_jetzt()), regel)
+        komm = body.get("was") in ("kommentar", "kommentar_weg", "vorschlag")
+        m = WT.kommentar(d, key, dict(body, zeit=_jetzt())) if komm else WT.aendern(d, key, dict(body, neu=neu, zeit=_jetzt()), regel)
         if m is None:
             return None
-        if key in (d.get("texte") or {}) or body.get("was") == "zurueck":
-            with _SPERRE:
-                neu = stand_lesen(dienst.basis, k)
-                neu["texte"] = d["texte"]
-                _stand_schreiben(dienst.basis, k, neu)
-                d = neu
+        with _SPERRE:
+            neu = stand_lesen(dienst.basis, k)
+            neu["texte"] = d["texte"]
+            if komm:
+                neu["kommentare"] = d["kommentare"]
+            _stand_schreiben(dienst.basis, k, neu)
+            d = neu
     return {"text": WT.text(d, key), "meldung": m}
+
+
+def eingang(dienst, k):
+    """Antworten der täglichen Kommentar-Auswertung: Dateien <basis>\\wortlaut\\eingang\\<k>-*.json. Nur der Dienst schreibt sie – unter seiner
+    Sperre – in die Ablage; eine gleichzeitige Eingabe des Arztes kann so nie überschrieben werden."""
+    ordner = os.path.join(dienst.basis, "wortlaut", "eingang")
+    try:
+        namen = sorted(n for n in os.listdir(ordner) if re.match(rf"^{re.escape(k)}-[\w.-]+\.json$", n))
+    except OSError:
+        return 0
+    n = 0
+    for name in namen:
+        p = os.path.join(ordner, name)
+        try:
+            with open(p, encoding="utf-8-sig") as f:
+                j = json.load(f)
+        except (OSError, ValueError):
+            continue
+        with _SPERRE_TEXT, _SPERRE:
+            d = stand_lesen(dienst.basis, k)
+            x = WT.antworten_eintragen(d, j.get("antworten"))
+            if x:
+                _stand_schreiben(dienst.basis, k, d)
+            n += x
+        os.remove(p)
+    return n
 
 
 def _aussprache(dienst, k, key, body):
@@ -713,6 +745,8 @@ def get(h, pfad, q):
             if li is None:
                 return h._json(404, {"fehler": "keine Liste"})
             d.zaehler.zaehlen(k, "wortlaut_liste")
+            if WT.an(k):
+                eingang(d, k)
             st = stand_lesen(d.basis, k)
             return h._json(200, {"liste": li, "stand": stand_kurz(d, k, st), "kuerzel": k, "stt_rest_s": d.zaehler.stt_rest_s(k),
                                  **({"alle": WT.fuer_browser(st)} if WT.an(k) else {})})
@@ -784,6 +818,9 @@ def post(h, pfad, body):
             return h._json(409, {"fehler": "satz"})
         d.zaehler.zaehlen(k, "wortlaut_aendern")
         return h._json(200, {"ok": not r[1], "meldung": r[1], "trotzdem": bool(r[1]) and not body.get("trotzdem"), "zeile": ansicht(d, k, key, r[0])})
+    if pfad == "/api/wortlaut/vorschau":
+        return h._json(200, WT.vorschau(stand_lesen(d.basis, k), key, str(body.get("grad") or ""), str(body.get("seite") or ""))) if WT.an(k) \
+            and not zeile(key).get("wort") else h._json(409, {"fehler": "satz"})
     if pfad in ("/api/wortlaut/text", "/api/wortlaut/aussprache"):
         r = (_text if pfad.endswith("text") else _aussprache)(d, k, key, body) if WT.an(k) else None
         if r is None:

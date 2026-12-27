@@ -68,12 +68,14 @@ def ergebnis(t):
 
 # ── A: Liste ──
 a = WT.fuer_browser(stand())
-n = [int(re.sub(r"\D", "", str(Z[k].get("n") or "0").split("(")[0]) or 0) for k in a["reihe"] if not Z[k].get("wort")]
-check("A1 jede Zeile einmal, alle Schlüssel", sorted(a["reihe"]) == sorted(Z) and len(set(a["reihe"])) == len(a["reihe"]), len(a["reihe"]))
+n = [a["texte"][k].get("anzahl", int(re.sub(r"\D", "", str(Z[k].get("n") or "0").split("(")[0]) or 0)) for k in a["reihe"]]
+gr = json.loads((ROOT / "tools/uebung/wortlaut_gruppen.json").read_text(encoding="utf-8"))
+drin = [x for k in a["reihe"] for x in WT.gruppe(stand(), k)["keys"]]
+check("A1 jede Zeile genau einmal (zusammengefasst), Kombinationen nicht mehr eigens", sorted(drin + gr["kombi"]) == sorted(k for k, z in Z.items() if not z.get("wort")), len(drin))
 check("A1 absteigend nach Häufigkeit", n == sorted(n, reverse=True), n[:20])
-check("A2 jede Zeile hat eine Quelle, Vorschlag markiert", {t["q"] for t in a["texte"].values()} <= {"vorschlag", "lehrbuch", "bibliothek", "bisher"}
+check("A2 jede Zeile hat eine Quelle, Vorschlag markiert", {t["q"] for t in a["texte"].values()} <= {"vorschlag", "lehrbuch", "bibliothek", "bisher", "georg"}
       and any(t["q"] == "vorschlag" for t in a["texte"].values()), {t["q"] for t in a["texte"].values()})
-check("A2 nichts ist ohne Georg bestätigt", not any(t["bestaetigt"] for t in a["texte"].values()))
+check("A2 nichts ist ohne Georg bestätigt", {k for k in a["reihe"] if a["texte"][k]["bestaetigt"]} == {"lws|sacrum|spina bifida occulta"})   # diese hat er bestellt (27.12.2026 19:07)
 s = a["texte"][SP]
 check("A4 Spondylose: Beschreibung + Ergebnis, Vorschlag", s["b"] == ["Spondylophyten an den Wirbelkörperkanten <Höhe>."] and s["e"] == ["<Grad> Spondylose <Höhe>."]
       and s["q"] == "vorschlag", s)
@@ -112,8 +114,8 @@ check("C kp unverändert", WM.befund_quelle(D.basis, "kp") is None and diktat(SA
     [{"art": "diktat", "text": SATZ}], [dict(T.LEISTUNGEN["lws"])], None, kuerzel="kp")["text"])
 
 # ── A3: ändern, Normalsätze, Zurück ──
-j = text(SP, was="satz", teil="B", alt="Spondylophyten an den Wirbelkörperkanten <Höhe>.", neu="<Grad> ventrale Spondylophyten <Höhe>", schreiben=True)
-check("A3 Satz schreiben", j["text"]["b"] == ["<Grad> ventrale Spondylophyten <Höhe>."] and j["text"]["q"] == "georg", j)
+j = text(SP, was="satz", teil="B", grad="mäßig", alt="Deutliche Spondylophyten an den Wirbelkörperkanten <Höhe>.", neu="Mäßige ventrale Spondylophyten <Höhe>", schreiben=True)
+check("A3 Satz je Grad schreiben", j["text"]["stufen"]["mäßig"] == ["Mäßige ventrale Spondylophyten <Höhe>."] and j["text"]["b"] == s["b"] and j["text"]["q"] == "georg", j)
 r = diktat(SATZ)
 check("C geänderter Text gilt im Diktat", "ventrale Spondylophyten L4/L5." in r, r)
 nn = [x[0] for x in j["text"]["n"] if not x[1]]

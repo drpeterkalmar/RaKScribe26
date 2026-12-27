@@ -322,7 +322,11 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             import befund_texte as bt  # noqa: PLC0415
             bt.QUELLE.set(texte or None)
             if texte:
-                ereignisse = bt.befehl_ausfuehren(ereignisse, " ".join(str((x or {}).get("text") or "") for x in leistungen or []))
+                lt = " ".join(str((x or {}).get("text") or "") for x in leistungen or [])
+                ereignisse = bt.befehl_ausfuehren(ereignisse, lt)
+                if hasattr(bt, "auflisten"):       # wortlaut-zusammenfassen-n1: mehrere Diagnosen in einem Satz einzeln
+                    import satz_bibliothek as sb  # noqa: PLC0415
+                    ereignisse = bt.auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt))
         ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None
         if basis.strip():
             intern, ibl_saetze = nb.intern_aus_text(basis), []

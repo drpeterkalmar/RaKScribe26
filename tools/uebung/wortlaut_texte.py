@@ -32,10 +32,12 @@ import kern  # noqa: E402
 import person_lernen as PL  # noqa: E402
 
 DATEI = os.path.join(HIER, "wortlaut_texte.json")
+GRUPPEN = os.path.join(HIER, "wortlaut_gruppen.json")
 KUERZEL = frozenset(("rg",))
 MAX_VERLAUF = 8
 _CACHE: dict = {}
-_FELDER = ("b", "e", "wahl", "nsatz", "regel", "bestaetigt")
+_FELDER = ("b", "e", "stufen", "wahl", "nsatz", "regel", "bestaetigt", "gruppe", "e_neu")
+
 
 def an(k):
     return k in KUERZEL and daten() is not None
@@ -87,25 +89,178 @@ def _von_georg(e):
     return {"b": b, "e": [bt.vorlage_aus(s) for s in erg]} if b or erg else None
 
 
-def text(d, key, wort=False):
-    """Gültiger Stand einer Zeile für „Alle Befunde“ → {q, b, e, n: [[Satz, weg, neu]], bestaetigt, zurueck} (None = Einzelwort)."""
-    st = (daten()["zeilen"]).get(key)
-    if st is None or wort:
-        return None
+# ───────────────────────────── eine Diagnose = eine Zeile (kaiscribe-wortlaut-zusammenfassen-n1, Georg 27.12.2026) ─────────────────────────────
+_STUFE = {"geringe": "gering", "mäßige": "mäßig", "hochgradige": "hoch"}
+STUFEN = ("gering", "mäßig", "hoch")
+
+
+def _gr():
+    """{key: Gruppe} und die Kombinationen (wortlaut_gruppen.json) – Zeilen ohne Gruppe stehen für sich."""
+    try:
+        mt = os.path.getmtime(GRUPPEN)
+    except OSError:
+        return {"von": {}, "kombi": frozenset()}
+    if (_CACHE.get("gr") or {}).get("mt") != mt:
+        with open(GRUPPEN, encoding="utf-8") as f:
+            j = json.load(f)
+        _CACHE["gr"] = {"mt": mt, "von": {k: g for g in j["gruppen"] for k in g["keys"]}, "kombi": frozenset(j["kombi"])}
+    return _CACHE["gr"]
+
+
+def _eigen(d, key):
+    """Was der Arzt in genau dieser Zeile bestätigt hat → {b, e, stufen, zeit} oder None."""
+    st = daten()["zeilen"][key]
     t = (d.get("texte") or {}).get(key) or {}
-    g = _von_georg((d.get("zeilen") or {}).get(key))
     if "b" in t:
-        b, e, q = t["b"], t["e"], "georg"
-    elif g and not st.get("kl"):
-        b, e, q = g["b"] or st["b"], g["e"], "georg"
+        return {"b": t["b"], "e": t["e"], "stufen": t.get("stufen") or {}, "zeit": t.get("zeit") or "", "ok": bool(t.get("bestaetigt"))}
+    z = (d.get("zeilen") or {}).get(key)
+    g = _von_georg(z)
+    if not g:
+        return None
+    return {"b": st["b"] if st.get("kl") or not g["b"] else g["b"], "e": st["e"] if st.get("kl") else g["e"], "stufen": {},
+            "zeit": z.get("bestaetigt_zeit") or z.get("zeit") or "", "ok": True, "alt": True}
+
+
+def _inhalt(e):
+    return _bt().zerlegen(" ".join(e["b"]))["kern"]
+
+
+def gruppe(d, key):
+    """Zeilen, die zu key gehören: {key: Hauptzeile, keys, name, ws, auch}. Verschieden Bestätigtes derselben Diagnose bleibt
+    getrennt (nie selbst entschieden) – außer der Arzt hat die gemeinsame Zeile inzwischen selbst bearbeitet."""
+    g = _gr()["von"].get(key)
+    if not g:
+        return {"key": key, "keys": [key], "name": ""}
+    keys = [k for k in g["keys"] if k in daten()["zeilen"]]
+    if not ((d.get("texte") or {}).get(keys[0]) or {}).get("gruppe"):
+        ok = [(e["zeit"], k, _inhalt(e)) for k in keys for e in [_eigen(d, k)] if e and e["ok"] and e["b"]]
+        if len({x[2] for x in ok}) > 1:
+            jung = max(ok, key=lambda x: x[0])[2]
+            anders = [k for _z, k, i in ok if i != jung]
+            if key in anders:
+                return {"key": key, "keys": [key], "name": "", "getrennt": True}
+            keys = [k for k in keys if k not in anders]
+    return {"key": keys[0], "keys": keys, "name": g["name"], "ws": g.get("ws") or "", "auch": g.get("auch") or []}
+
+
+def haupt(d):
+    """Alle Zeilen von „Alle Befunde“: je Diagnose eine, Kombinationen nur, wenn der Arzt sie schon bestätigt hat."""
+    kombi, aus, da = _gr()["kombi"], [], set()
+    for k, z in _CACHE["zeilen"].items():
+        if z.get("wort") or k not in daten()["zeilen"] or k in da:
+            continue
+        if k in kombi and not (_eigen(d, k) or {}).get("ok"):
+            continue
+        g = gruppe(d, k)
+        da.update(g["keys"])
+        aus.append(g)
+    return sorted(aus, key=lambda g: -sum(_zahl_n(_CACHE["zeilen"][k]) for k in g["keys"]))
+
+
+def konflikte(d):
+    """Hauptzeilen, die nur deshalb getrennt stehen, weil Verschiedenes bestätigt ist."""
+    return [g["key"] for g in haupt(d) if g.get("getrennt")]
+
+
+def _stufen_vor(st):
+    """Vorbelegte Sätze je Grad (Spondylose, Georg 26.12.2026)."""
+    return {_STUFE[a]: [b] for a, b in st.get("s") or [] if a in _STUFE}
+
+
+def stand_von(d, g):
+    """Gültiger Text der Diagnose → {q, b, e, stufen, bestaetigt, eigen, kl}. Der jüngste bestätigte gilt."""
+    tt, st = d.get("texte") or {}, daten()["zeilen"][g["key"]]
+    alle = {k: e for k in g["keys"] for e in [_eigen(d, k)] if e}
+    h = alle.get(g["key"])
+    if h and (tt.get(g["key"]) or {}).get("gruppe"):
+        jung = h
     else:
-        b, e, q = st["b"], st["e"], "georg" if g else st["q"]
+        ok = [e for e in alle.values() if e["ok"]] or list(alle.values())
+        jung = max(ok, key=lambda e: e["zeit"]) if ok else None
+    vor = _stufen_vor(st)
+    b = jung["b"] if jung else st["b"]
+    stufen = {k: v for k, v in dict(vor, **(jung or {}).get("stufen", {})).items() if v}
+    return {"q": "georg" if jung else st["q"], "b": b, "e": h["e"] if h else st["e"], "stufen": stufen,
+            "bestaetigt": any(e["ok"] for e in alle.values()) or any((tt.get(k) or {}).get("bestaetigt") for k in g["keys"]), "eigen": bool(jung and not jung.get("alt")),
+            **({"kl": 1} if st.get("kl") else {})}
+
+
+def ergebnis_von(d, g, key, stand):
+    """Ergebnis einer Zeile der Gruppe: der Name dieser Zeile – außer der Arzt hat das Ergebnis der gemeinsamen Zeile geändert."""
+    if key != g["key"] and ((d.get("texte") or {}).get(g["key"]) or {}).get("e_neu"):
+        return [_bt().ohne_region(x) for x in stand["e"]]
+    e = _eigen(d, key)
+    return e["e"] if e else daten()["zeilen"][key]["e"]
+
+
+def _normal_stand(d, key):
+    """Normalsätze der Untersuchung einer Zeile → [[Satz, fällt weg, eigener Satz]]."""
+    st, t = daten()["zeilen"][key], (d.get("texte") or {}).get(key) or {}
     w, ns = t.get("wahl") or {}, t.get("nsatz") or {}
-    weg = {daten()["normal"][key_l(key)][i] for i in st.get("w") or []} if st.get("w") else set()
+    weg = {normal(key)[i] for i in st.get("w") or []} if normal(key) else set()
     weg = (weg - set(w.get("bleibt") or [])) | set(w.get("weg") or [])
-    return {"q": q, "b": b, "e": e, "n": [[s, s in weg and s not in ns, ns.get(s, "")] for s in normal(key)],
-            "bestaetigt": bool(t.get("bestaetigt", bool(g))), "zurueck": bool(t.get("verlauf")), **({"kl": 1} if st.get("kl") else {}),
-            **({"s": st["s"]} if st.get("s") and b == st["b"] else {})}
+    return [[s, s in weg and s not in ns, ns.get(s, "")] for s in normal(key)]
+
+
+def _untersuchungen(g):
+    """Je Untersuchung der Gruppe eine Zeile (die häufigste) → [key]."""
+    aus = {}
+    for k in g["keys"]:
+        aus.setdefault(key_l(k) or k, k)
+    return list(aus.values())
+
+
+def text(d, key, wort=False, kurz=False):
+    """Gültiger Stand für „Alle Befunde“ → {q, b, e, n: [[Satz, weg, neu]], nn je Untersuchung, stufen, …} (None = Einzelwort)."""
+    if daten()["zeilen"].get(key) is None or wort:
+        return None
+    g = gruppe(d, key)
+    s = stand_von(d, g)
+    aus = {"q": s["q"], "b": s["b"], "e": ergebnis_von(d, g, key, s), "n": [], "bestaetigt": s["bestaetigt"], "zurueck": False, **({"kl": 1} if s.get("kl") else {})}
+    if kurz:
+        return aus
+    tt, zz = d.get("texte") or {}, _CACHE["zeilen"]
+    aus.update(n=_normal_stand(d, key), zurueck=any((tt.get(k) or {}).get("verlauf") for k in g["keys"]))
+    if s["stufen"]:
+        aus["stufen"] = s["stufen"]
+    u = _untersuchungen(g)
+    if len(u) > 1:
+        aus["nn"] = [[zz[k]["region"], k, _normal_stand(d, k)] for k in u if normal(k)]
+    if len(g["keys"]) > 1:
+        aus.update(name=g["name"], reg=list(dict.fromkeys(zz[k]["region"] for k in g["keys"])), anzahl=sum(_zahl_n(zz[k]) for k in g["keys"]),
+                   str=list(dict.fromkeys(zz[k].get("struktur") or "" for k in g["keys"])))
+    m = _varianten(g, s["b"])
+    if m:
+        aus["mehr"] = m
+    k = [x for y in g["keys"] for x in (d.get("kommentare") or {}).get(y) or []]
+    if k:
+        aus["kommentare"] = k
+    return aus
+
+
+_HERKUNFT = {"georg": "von dir bestätigt", "lehrbuch": "Lehrbuch", "bibliothek": "Satzbibliothek", "bisher": "aus bisherigen Befunden", "vorschlag": "Vorschlag"}
+
+
+def _varianten(g, jetzt):
+    """Andere Beschreibungen derselben Diagnose → [[Diagnose, Herkunft, [Sätze]]]."""
+    aus, da = [], {" ".join(jetzt)}
+    for k in g["keys"]:
+        z, st = _CACHE["zeilen"][k], daten()["zeilen"][k]
+        alt = z.get("beschreibung") or ""
+        for q, b in ((st["q"], [] if st.get("kl") else st["b"]), ("bisher", _saetze(alt) if alt and not re.search(r"[⟨⟦„\[]|(?<!\w)(?:nach|ersetzt)\s[^.]*:", alt) else [])):
+            t = " ".join(b)
+            if b and t not in da:
+                da.add(t)
+                aus.append([f"{z['befund']} ({z['region']})", _HERKUNFT[q], b])
+    return aus
+
+
+def _bekannte_saetze(d):
+    if _CACHE.get("bekannt_von") is not _CACHE["zeilen"]:
+        _CACHE.update(bekannt_von=_CACHE["zeilen"], bekannt={s for k in daten()["zeilen"] for s in daten()["zeilen"][k]["b"]}
+                      | {s for k, z in _CACHE["zeilen"].items() for s in _saetze(z.get("beschreibung") or "")})
+    return _CACHE["bekannt"] | {s for t in (d.get("texte") or {}).values() for x in [t] + list(t.get("verlauf") or []) for s in x.get("b") or []} | {
+        s for k in (d.get("zeilen") or {}) if k in daten()["zeilen"] for s in (_eigen(d, k) or {"b": []})["b"]}
 
 
 def key_l(key):
@@ -124,22 +279,25 @@ def zeilen_setzen(zeilen):
                                  for w in kern.woerter(re.sub(r"<[^>]*>", " ", str(z.get(f) or "")))} for n in ("alle",)})
 
 
+def _zahl_n(z):
+    m = re.search(r"\d+", str(z.get("n") or "").replace(".", "").replace(" ", ""))
+    return int(m.group(0)) if m else 0
+
+
 def reihenfolge():
     """Alle Zeilen, häufigste zuerst (Zahl der Befunde), Einzelwörter am Ende."""
-    def n(z):
-        m = re.search(r"\d+", str(z.get("n") or "").replace(".", "").replace(" ", ""))
-        return int(m.group(0)) if m else 0
     if _CACHE.get("reihe_von") is not _CACHE["zeilen"]:
         zz = list(_CACHE["zeilen"].items())
         pos = {k: i for i, (k, _z) in enumerate(zz)}
-        _CACHE.update(reihe_von=_CACHE["zeilen"], reihe=[k for k, z in sorted(zz, key=lambda x: (bool(x[1].get("wort")), -n(x[1]), pos[x[0]]))])
+        _CACHE.update(reihe_von=_CACHE["zeilen"], reihe=[k for k, z in sorted(zz, key=lambda x: (bool(x[1].get("wort")), -_zahl_n(x[1]), pos[x[0]]))])
     return _CACHE["reihe"]
 
 
 def fuer_browser(d):
-    """Alles für die Seite (rg): Reihenfolge, Text je Zeile, Aussprache-Stand, geübte Zeilen."""
-    zz = _CACHE["zeilen"]
-    return {"reihe": reihenfolge(), "texte": {k: t for k, z in zz.items() for t in [text(d, k, z.get("wort"))] if t},
+    """Alles für die Seite (rg): je Diagnose eine Zeile (reihe), Text je Zeile (auch der Aussprache-Reiter), Aussprache-Stand."""
+    zz, reihe = _CACHE["zeilen"], [g["key"] for g in haupt(d)]
+    voll = set(reihe)
+    return {"reihe": reihe, "texte": {k: t for k, z in zz.items() for t in [text(d, k, z.get("wort"), k not in voll)] if t},
             "aussprache": d.get("aussprache") or {}, "geuebt": geuebt(d)}
 
 
@@ -148,80 +306,264 @@ def _platzhalter(t):
     return re.sub(r"<(?!(?:Grad|Seite|Höhe|Wert|Strahl|K&L|Ort)>)|(?<!Grad)(?<!Seite)(?<!Höhe)(?<!Wert)(?<!Strahl)(?<!K&L)(?<!Ort)>", " ", t)
 
 
-def _form(neu):
+def _form(neu, grad=True):
     t = " ".join(re.sub(r"[⚠⟦⟧#]", " ", _platzhalter(str(neu or ""))).split())[:400].strip()
     if not t:
         return ""
-    t = _bt().vorlage_aus(t)
+    t = _bt().vorlage_aus(t, grad)
     t = t[:1].upper() + t[1:]
+    t = re.sub(r"^<Grad> (Vermehrt|Verstärkt|Erhöht|Vermindert|Verschmälert)", lambda m: "<Grad> " + m.group(1).lower(), t)
     return t if t.endswith((".", "!", "?")) else t + "."
 
 
-def aendern(d, key, body, regel=None):
-    """„Alle Befunde“: EINE Änderung (was: passt | satz | normal | normalsatz | zurueck) → "" (gilt), Meldung oder None (Eingabe).
-    Jede Änderung gilt sofort (kein zweites Bestätigen). regel(eintrag) baut die Regel für gewählte Normalsätze."""
-    st = daten()["zeilen"].get(key)
-    if st is None:
+def _kopie(e):
+    return json.loads(json.dumps({x: e[x] for x in _FELDER if x in e}, ensure_ascii=False))
+
+
+def aendern(d, key, body, regel=None, frei=False):
+    """„Alle Befunde“: EINE Änderung (was: passt | satz | beschreibung | normal | normalsatz | zurueck) → "" (gilt), Meldung oder None
+    (Eingabe). Jede Änderung gilt sofort (kein zweites Bestätigen) und für die ganze Diagnose; Normalsätze je Untersuchung (fuer).
+    grad (gering|mäßig|hoch): eigener Satz nur für diesen Grad. regel(key, eintrag) baut die Regel für gewählte Normalsätze."""
+    if daten()["zeilen"].get(key) is None:
         return None
-    tt = d.setdefault("texte", {})
-    alt, jetzt, was = tt.get(key) or {}, text(d, key), body.get("was")
-    e = {"b": list(alt.get("b", jetzt["b"])), "e": list(alt.get("e", jetzt["e"])), "wahl": {x: list(v) for x, v in (alt.get("wahl") or {}).items()},
-         "nsatz": dict(alt.get("nsatz") or {}), "regel": alt.get("regel"), "bestaetigt": True}
-    verlauf = (list(alt.get("verlauf") or []) + [{x: alt[x] for x in _FELDER if x in alt}])[-MAX_VERLAUF:]
-    meldung = ""
+    tt, g, was = d.setdefault("texte", {}), gruppe(d, key), body.get("was")
     if was == "zurueck":
-        if not alt.get("verlauf"):
-            return None
-        e, verlauf = dict(alt["verlauf"][-1]), alt["verlauf"][:-1]
-    elif was == "passt":
+        return _zurueck(tt, g, body)
+    key, jetzt = g["key"], stand_von(d, g)
+    vorher = {k: _kopie(tt[k]) for k in g["keys"] if k in tt}
+    alt, grad = tt.get(key) or {}, body.get("grad") or ""
+    if grad and grad not in STUFEN:
+        return None
+    e = {"b": list(jetzt["b"]), "e": list(jetzt["e"]), "stufen": {k: list(v) for k, v in jetzt["stufen"].items()}, "bestaetigt": True,
+         **{x: json.loads(json.dumps(alt[x])) for x in ("wahl", "nsatz", "regel", "e_neu") if x in alt}, **({"gruppe": True} if len(g["keys"]) > 1 else {})}
+    if (alt.get("stufen") or {}).items():
+        e["stufen"].update({k: v for k, v in alt["stufen"].items() if not v})
+    ziel, meldung, dazu = "b", "", {}
+
+    def liste_von(teil):
+        if teil == "E":
+            return e["e"]
+        return e["stufen"].get(grad) or list(e["b"]) if grad else e["b"]
+
+    def setzen(teil, liste):
+        if teil == "E":
+            e.update(e=liste, e_neu=True)
+        elif grad:
+            e["stufen"][grad] = liste
+        else:
+            e["b"] = liste
+    if was == "passt":
         if not e["b"] and not e["e"]:
             return "Noch kein Text – bitte sprechen oder schreiben"
+    elif was == "beschreibung":
+        b = [str(x) for x in body.get("saetze") or [] if str(x).strip()][:6]
+        if not b or not frei and not set(b) <= _bekannte_saetze(d):
+            return None
+        setzen("B", b)
+        meldung = "Beschreibung übernommen"
     elif was == "satz":
         teil, a = body.get("teil"), str(body.get("alt") or "")
         if teil not in ("B", "E"):
             return None
-        liste = e["b" if teil == "B" else "e"]
+        liste = list(liste_von(teil))
         bf = befehl(str(body.get("neu") or ""))
         if bf is not None:                                                    # Befehl: hinterlegte Beschreibung, nie der Satz selbst
             b = hinterlegt(d, key, bf[1])
             if not b:
                 return "Dazu ist keine Beschreibung hinterlegt"
-            e["b"], meldung = list(b), "Beschreibung übernommen"
+            setzen("B", list(b))
+            meldung = "Beschreibung übernommen"
         else:
-            neu = _form(body.get("neu"))
+            neu = _form(body.get("neu"), not (grad and teil == "B"))
             if a and a not in liste or not neu and (not a or not body.get("schreiben")):
                 return None
             i = liste.index(a) if a else len(liste)
             liste[i:i + 1] = [neu] if neu else []
+            setzen(teil, liste)
     elif was in ("normal", "normalsatz"):
+        ziel, fuer = "n", body.get("fuer") or key
         s = str(body.get("satz") or "")
-        if s not in normal(key):
+        if fuer not in g["keys"] or s not in normal(fuer):
             return None
-        for v in e["wahl"].values():
-            if s in v:
-                v.remove(s)
-        war = next(x[1] for x in jetzt["n"] if x[0] == s)
-        e["nsatz"].pop(s, None)
-        if was == "normalsatz" and _form(body.get("neu")):
-            if _form(body.get("neu")) != s:
-                e["nsatz"][s] = _form(body.get("neu"))
-            else:
-                e["wahl"].setdefault("bleibt", []).append(s)
-        else:
-            soll = "weg" if was == "normalsatz" else "bleibt" if war else "weg"
-            stat = s in {normal(key)[i] for i in st.get("w") or []}
-            if (soll == "weg") != stat:
-                e["wahl"].setdefault(soll, []).append(s)
+        for k in [k for k in g["keys"] if key_l(k) == key_l(fuer)]:           # dieselbe Untersuchung unter jedem Namen der Diagnose
+            x = e if k == key else dict(_kopie(tt.get(k) or {}), bestaetigt=True)
+            _normal_aendern(d, k, x, s, body, next(n[1] for n in _normal_stand(d, fuer) if n[0] == s), fuer)
+            x["regel"] = regel(k, x) if regel and (any((x.get("wahl") or {}).values()) or x.get("nsatz")) else None
+            dazu[k] = x
     else:
         return None
-    if was in ("normal", "normalsatz", "passt"):
-        e["regel"] = regel(e) if regel and (any(e["wahl"].values()) or e["nsatz"]) else None
-    e = {x: v for x, v in e.items() if x in _FELDER and (v or x in ("b", "e", "bestaetigt"))}
-    if was == "zurueck" and not e and not verlauf:
-        tt.pop(key, None)
+    if was == "passt":
+        e["regel"] = regel(key, e) if regel and (any((e.get("wahl") or {}).values()) or e.get("nsatz")) else None
+    verlauf = (list(alt.get("verlauf") or []) + [{"alle": vorher} if len(g["keys"]) > 1 else vorher.get(key, {})])[-MAX_VERLAUF:]
+    zeit = body.get("zeit") or ""
+    for k, x in dazu.items():
+        if k != key:                                                          # Text der Nebenzeile bleibt, ihre Zeit auch
+            tt[k] = dict(_sauber(x), **{y: tt[k][y] for y in ("verlauf", "zeit") if y in (tt.get(k) or {})})
+    tt[key] = dict(_sauber(e), verlauf=verlauf, zeit=zeit)
+    return meldung if ziel == "b" else ""
+
+
+def _sauber(e):
+    return {x: v for x, v in e.items() if x in _FELDER and (v or x in ("b", "e", "bestaetigt"))}
+
+
+def _normal_aendern(d, k, x, s, body, war, fuer):
+    w, ns = x.setdefault("wahl", {}), x.setdefault("nsatz", {})
+    for v in w.values():
+        if s in v:
+            v.remove(s)
+    ns.pop(s, None)
+    was, neu = body.get("was"), _form(body.get("neu")) if body.get("was") == "normalsatz" else ""
+    if neu and neu != s:
+        ns[s] = neu
+        return
+    soll = "bleibt" if neu else "weg" if was == "normalsatz" else "bleibt" if war else "weg"
+    stat = s in {normal(k)[i] for i in daten()["zeilen"][k].get("w") or []}
+    if (soll == "weg") != stat or neu:
+        w.setdefault(soll, []).append(s)
+
+
+def _zurueck(tt, g, body):
+    key = g["key"]
+    if not (tt.get(key) or {}).get("verlauf"):                                # Eingaben von vor dem Zusammenfassen: jüngste Zeile zuerst
+        mit = [k for k in g["keys"] if (tt.get(k) or {}).get("verlauf")]
+        if not mit:
+            return None
+        key = max(mit, key=lambda k: tt[k].get("zeit") or "")
+    verlauf, stand = tt[key]["verlauf"][:-1], tt[key]["verlauf"][-1]
+    if "alle" in stand:
+        for k in g["keys"]:
+            if k != key:
+                if k in stand["alle"]:
+                    tt[k] = dict(stand["alle"][k], **{y: tt[k][y] for y in ("verlauf", "zeit") if y in (tt.get(k) or {})})
+                else:
+                    tt.pop(k, None)
+        stand = stand["alle"].get(key) or {}
+    if stand or verlauf:
+        tt[key] = dict(stand, verlauf=verlauf, zeit=body.get("zeit") or "")
     else:
-        tt[key] = dict(e, verlauf=verlauf, zeit=body.get("zeit") or "")
-    return meldung
+        tt.pop(key, None)
+    return ""
+
+
+# ───────────────────────────── Kommentar an Hermes ─────────────────────────────
+# Eigener Bereich „kommentare“ {Hauptzeile: [{id, text, zeit, antwort, antwort_zeit, vorschlag: [Sätze], angenommen}]} – nie Befund, nie
+# Regel, nie Aussprache: befund_quelle, lernen und der Nachtlauf lesen ihn nicht.
+MAX_KOMMENTARE = 30
+
+
+def kommentar(d, key, body):
+    """was: kommentar (neu) | kommentar_weg (id) | vorschlag (id, „Passt“ zum Vorschlag) → "" | Meldung | None."""
+    if daten()["zeilen"].get(key) is None:
+        return None
+    g, kk = gruppe(d, key), d.setdefault("kommentare", {})
+    if body.get("was") == "kommentar":
+        t = " ".join(str(body.get("text") or "").split())[:600]
+        if not t:
+            return None
+        liste = kk.setdefault(g["key"], [])
+        zeit = body.get("zeit") or ""
+        liste.append({"id": f"{re.sub(r'[^0-9]', '', zeit)}-{len(liste) + 1}", "text": t, "zeit": zeit})
+        del liste[:-MAX_KOMMENTARE]
+        return ""
+    ort, x = next(((k, x) for k in g["keys"] for x in kk.get(k) or [] if x["id"] == str(body.get("id") or "")), (None, None))
+    if x is None:
+        return None
+    if body["was"] == "kommentar_weg":
+        kk[ort].remove(x)
+        if not kk[ort]:
+            del kk[ort]
+        return ""
+    if not x.get("vorschlag") or x.get("angenommen"):
+        return None
+    m = aendern(d, g["key"], {"was": "beschreibung", "saetze": x["vorschlag"], "zeit": body.get("zeit"), "grad": x.get("grad") or ""}, frei=True)
+    if m is not None:                                                         # neuer Wortlaut gilt erst hier, mit dem „Passt“ des Arztes
+        x["angenommen"] = body.get("zeit") or ""
+    return m
+
+
+def antworten_eintragen(d, antworten):
+    """Antworten der täglichen Auswertung unter ihren Kommentar → Zahl. Ändert nie einen Text; nur ein Vorschlag kommt dazu."""
+    n = 0
+    for a in antworten or []:
+        x = next((x for l in (d.get("kommentare") or {}).values() for x in l if x["id"] == a.get("id")), None)
+        if x is None or x.get("antwort") or not str(a.get("antwort") or "").strip():
+            continue
+        grad = a.get("grad") if a.get("grad") in STUFEN else ""
+        v = [_form(s, not grad) for s in a.get("vorschlag") or [] if str(s).strip()][:6]
+        x.update(antwort=str(a["antwort"])[:900], antwort_zeit=a.get("zeit") or "", **({"vorschlag": v} if v else {}), **({"grad": grad} if grad and v else {}))
+        n += 1
+    return n
+
+
+def vorschau(d, key, grad, seite):
+    """Fertiger Satz mit Beispiel-Grad/-Seite (nur Anzeige; im Befund kommt beides aus dem Diktat) → {b, e}."""
+    g = gruppe(d, key)
+    s = stand_von(d, g)
+    bt, w = _bt(), {"gering": "geringgradig", "mäßig": "mäßiggradig", "hoch": "hochgradig"}.get(grad, "")
+    seiten = [seite] if seite in ("rechts", "links", "beidseits") else []
+
+    def fertig(t, eigen, befund):
+        x = {"grade": [] if eigen and "<Grad>" not in t or not w else [w], "seiten": seiten, "konvex": seite if seite in ("rechts", "links") else "", "hoehen": [], "werte": [],
+             "strahl": [], "satz": "", "endung": None}
+        if "<Seite>konvex" not in t:
+            x["konvex"] = ""
+        if "<Grad>" not in t:
+            x["grade"] = []
+        return bt._fuellen(re.sub(r"\s*\((?:Arthrose )?(?:Grad )?<K&L>[^)]*\)", "", t), x, "", befund) or t  # noqa: SLF001
+    eigen = s["stufen"].get(grad)
+    return {"b": [] if s.get("kl") else [fertig(t, bool(eigen), True) for t in (eigen or s["b"])], "e": [fertig(t, False, False) for t in s["e"]]}
+
+
+# ───────────────────────────── Richtigstellung bestehender Eingaben (einmal) ─────────────────────────────
+_KW = ("der <Grad> Wirbelgelenke", "der kleinen Wirbelgelenke")
+_TIPP = (("teilweilsem", "teilweisem"), ("Inkogruenz", "Inkongruenz"), ("Symphsenspalt", "Symphysenspalt"), ("mit Osteophytären", "mit osteophytären"),
+         ("Trochanter major<Seite>", "Trochanter major <Seite>"), ("<Grad> Vermehrte", "<Grad> vermehrte"), _KW)
+_FACETTEN = ("mit vermehrter subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze", "mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze")
+_SYM, _SYM_N = "Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt.", "Das Iliosakralgelenk regelrecht und normal weit."
+_DORN = ("Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert.",
+         "Ansonsten sind die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze ordnungsgemäß konfiguriert.")
+SPINA = "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe> (fehlende Fusion der Wirbelbögen) ohne relevante Aufweitung des Interpedikularabstandes."
+_SPINA_KEY = "lws|sacrum|spina bifida occulta"
+STAND_NR = 1
+
+
+def _regel_n(alt, untersuchung, kern_, von, nach):
+    return dict(alt or {"untersuchung": untersuchung, "kern": kern_}, bleibt=[], weg=[], saetze=[{"teil": "N", "alt": von, "neu": nach}])
+
+
+def richtigstellen(d):
+    """Georgs Aufträge vom 27.12.2026 (18:56–19:07) an schon gespeicherten Zeilen: Tippfehler, „kleinen“, Unkovertebral- und
+    Symphysensatz, Spina bifida occulta als bestätigt. Einmal je Ablage (richtig = STAND_NR), sonst wird nichts angefasst. → geändert?"""
+    if (d.get("richtig") or 0) >= STAND_NR:
+        return False
+    tt = d.setdefault("texte", {})
+
+    def neu(t, key):
+        for a, b in _TIPP + ((_FACETTEN,) if "facettengelenk" in key else ()):
+            t = t.replace(a, b)
+        return t
+    for key, t in tt.items():
+        for x in [t] + list(t.get("verlauf") or []):
+            for f in ("b", "e"):
+                if f in x:
+                    x[f] = [neu(s, key) for s in x[f]]
+    u = tt.get("hws|uncovertebralgelenke|arthrose")
+    if u and u.get("b") == ["<Grad> uncovertebrale Gelenksarthrose <Höhe>."]:
+        u["b"] = ["<Grad> Randosteophyten der Unkovertebralgelenke <Höhe>."]
+    s = tt.get("hüfte/becken|symphyse|degenerative veränderungen")
+    if s and not s.get("nsatz"):
+        w = {x: [y for y in v if y != _SYM] for x, v in (s.get("wahl") or {}).items()}
+        s["wahl"] = {x: v for x, v in w.items() if v}
+        s["nsatz"] = {_SYM: _SYM_N}
+        s["regel"] = _regel_n(s.get("regel"), "beckenuebersicht stehend", ["degenerativ", "veraenderung", "symfys"], _SYM, _SYM_N)
+        if not s["wahl"]:
+            del s["wahl"]
+    if _SPINA_KEY not in tt and _SPINA_KEY in daten()["zeilen"]:
+        tt[_SPINA_KEY] = {"b": [SPINA], "e": ["Spina bifida occulta <Höhe>."], "nsatz": {_DORN[0]: _DORN[1]}, "bestaetigt": True, "gruppe": True, "verlauf": [],
+                          "regel": _regel_n(None, "lendenwirbelsaeule in 2 ebenen", ["spina", "bifida", "occulta"], *_DORN), "zeit": "2026-12-27T19:07:00"}
+    d["richtig"] = STAND_NR
+    return True
 
 
 def hinterlegt(d, key, name=""):
@@ -236,14 +578,16 @@ def hinterlegt(d, key, name=""):
 
 # ───────────────────────────── ins Übungsdiktat ─────────────────────────────
 # Geläufige zweite Beschreibung derselben Diagnose (Texte vor Georgs Wortlaut vom 26.12.2026) – führt weiter zur Diagnose
-_RUECK = (("Spondylophyten an den Wirbelkörperkanten <Höhe>.", "<Grad> Spondylophytenbildung <Höhe>."),
+_RUECK = ((SPINA, "Mediane Spaltbildung im Bereich des Processus spinosus <Höhe>."), ("Spondylophyten an den Wirbelkörperkanten <Höhe>.", "<Grad> Spondylophytenbildung <Höhe>."),
           ("<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung.",
-           "<Grad> Gelenksspaltverschmälerung der Facettengelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenkfortsätze."))
+           "<Grad> Gelenksspaltverschmälerung der Facettengelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenkfortsätze."),
+          ("<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung und Hypertrophie der Gelenksfortsätze.",
+           "<Grad> Gelenkspaltverschmälerung der kleinen Wirbelgelenke <Höhe> mit subchondraler Sklerosierung."))
 
 
-def befund_quelle(pfad, k, lesen):
+def befund_quelle(pfad, k_, lesen):
     """→ befund_texte.QUELLE des angemeldeten Arztes oder None. Gleicher Stand → dasselbe Objekt (die Kette merkt sich ihren Index)."""
-    if not an(k) or not _CACHE.get("zeilen"):
+    if not an(k_) or not _CACHE.get("zeilen"):
         return None
     try:
         marke = (pfad, os.stat(pfad).st_mtime_ns, _CACHE.get("mt"))
@@ -251,24 +595,40 @@ def befund_quelle(pfad, k, lesen):
         marke = (pfad, 0, _CACHE.get("mt"))
     if (_CACHE.get("quelle") or (None,))[0] == marke:
         return _CACHE["quelle"][1]
-    d, texte, regeln = lesen(), [], []
-    for key in reihenfolge():                              # häufigste zuerst – entscheidet bei gleichem Diktatsatz
-        z = _CACHE["zeilen"][key]
-        t = text(d, key, z.get("wort"))
-        if not t or t.get("kl") and "b" not in ((d.get("texte") or {}).get(key) or {}):
-            continue                                       # Arthrosen: Beschreibung nach dem gesagten Kellgren-Grad macht die Kette
-        x = (d.get("texte") or {}).get(key) or {}
-        kl = t.get("kl") and t["b"] == daten()["zeilen"][key]["b"]
-        if x.get("regel"):
-            regeln.append({"id": "text:" + key, "kuerzel": k, "datum": x.get("zeit") or "", "regel": x["regel"]})
-        if kl or not t["b"] or any("<K&L>" in s or "<Ort>" in s for s in t["b"]):
-            continue
-        texte.append({"key": key, "region": key.split("|")[0], "befund": z.get("befund") or "", "b": t["b"],
-                      "e": [re.sub(r"\s*\((?:<Grad> nach )?<K&L>\)", "", s) for s in t["e"]], "namen": [z.get("befund") or "", z.get("sag") or ""],
-                      "rueck": [r for a, r in _RUECK if t["b"] == [a]],
-                      "weg": list((x.get("wahl") or {}).get("weg") or []), "aktiv": bool(x.get("bestaetigt")),
-                      "eigen": "b" in x and (x["b"], x["e"]) != (daten()["zeilen"][key]["b"], daten()["zeilen"][key]["e"])})
-    q = {"arzt": k, "texte": texte, "regeln": regeln, "hoerfehler": list(d.get("hoerfehler") or [])}
+    d, texte, regeln, da = lesen(), [], [], set()
+    tt, auch = d.get("texte") or {}, []
+
+    def dazu(key, region, g, s, e, eigen=False):
+        z, da_ = _CACHE["zeilen"][key], (g["key"], region, tuple(_bt().ohne_region(x) for x in e))
+        if da_ in da and not eigen:
+            return
+        da.add(da_)
+        w = (tt.get(key) or {}).get("wahl") or {}
+        std, hs = daten()["zeilen"][key], daten()["zeilen"][g["key"]]
+        texte.append({"key": key, "region": region, "befund": z.get("befund") or "", "b": s["b"], "e": [re.sub(r"\s*\((?:<Grad> nach )?<K&L>\)", "", x) for x in e],
+                      "namen": [_bt().ohne_region(z.get("befund") or ""), z.get("sag") or ""] if eigen else [_bt().ohne_region(z.get("sag") or z.get("befund") or "")],
+                      "rueck": [r for a, r in _RUECK if s["b"] == [a]], "weg": list(w.get("weg") or []) if eigen else [], "aktiv": s["aktiv"],
+                      "eigen": s["eigen"] and (s["b"] != hs["b"] or e not in (std["e"], [_bt().ohne_region(x) for x in std["e"]]) or s["stufen"] != _stufen_vor(hs)), "gruppe": g["key"],
+                      **({"stufen": s["stufen"]} if s["stufen"] else {}), **({} if (_eigen(d, key) or {}).get("ok") or (tt.get(g["key"]) or {}).get("e_neu") else {"wie_diktiert": True}), **({"ws": g["ws"]} if g.get("ws") else {})})
+    for g in haupt(d) + [dict(gruppe(d, k), kombi=True) for k in _gr()["kombi"] if k in _CACHE["zeilen"]]:
+        s = stand_von(d, g)
+        for k in g["keys"]:                                                   # Normalsatz-Wahl gilt auch bei Kellgren-Zeilen
+            if (tt.get(k) or {}).get("regel"):
+                regeln.append({"id": "text:" + k, "kuerzel": k_, "datum": tt[k].get("zeit") or "", "regel": tt[k]["regel"]})
+        if not s["b"] or s.get("kl") and s["b"] == daten()["zeilen"][g["key"]]["b"] or any("<K&L>" in x or "<Ort>" in x for x in s["b"]):
+            continue                                                          # Arthrosen: Beschreibung nach dem gesagten Kellgren-Grad macht die Kette
+        # Früher in den einzelnen Reitern Bestätigtes ohne eigenes Ergebnis („Unauffällig.“) regeln die Hausbefunde
+        s["aktiv"] = s["bestaetigt"] and (s["eigen"] or bool(s["e"]) and not re.match(r"unauffällig", " ".join(s["e"]), re.I))
+        if g.get("kombi") and s["bestaetigt"]:
+            continue                                                          # steht schon als eigene Zeile oben
+        for k in g["keys"]:
+            dazu(k, k.split("|")[0], g, s, ergebnis_von(d, g, k, s), True)
+        auch.append((g, s))
+    for g, s in auch:                                                         # gilt für die ganze Wirbelsäule: auch wo es keine eigene Zeile gibt
+        for r in g.get("auch") or []:
+            for k in g["keys"]:
+                dazu(k, r, g, s, [_bt().ohne_region(x) for x in ergebnis_von(d, g, k, s)])
+    q = {"arzt": k_, "texte": texte, "regeln": regeln, "hoerfehler": list(d.get("hoerfehler") or [])}
     _CACHE["quelle"] = (marke, q)
     return q
 

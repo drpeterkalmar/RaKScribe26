@@ -343,8 +343,12 @@ def _ordi_wortlaute(titel, max_n=60, georg=True):
     except Exception:            # noqa: BLE001 – ohne Bibliothek wie vorher
         return []
     out = []
+    import befund_texte as bt    # noqa: PLC0415 – „Alle Befunde“ (nur Übung): bestätigte Texte zuerst, ältere derselben Diagnose weg
+    neu = bt.wortlaute(titel) if georg else {}
+    out += list(dict.fromkeys(neu.values()))[:max_n]
+    alt = lambda e: bool(neu) and bt.diagnose_kern(e.get("befund")) in neu  # noqa: E731
     for e in (georg_eintraege() if georg else []):   # wortlaut-training-n1: bestätigte Wortlaute der Region zuerst
-        if reg and e.get("region") == reg and str(e.get("beschreibung") or "").strip():
+        if reg and e.get("region") == reg and str(e.get("beschreibung") or "").strip() and not alt(e):
             erg = str(e.get("ergebnis") or "").strip()
             out.append(f"- {e.get('befund')} (bestätigt, Diktat „{e.get('diktat')}“): Befundtext „{e['beschreibung'].strip()}“"
                        + (f" · Ergebnis „{erg}“" if erg else ""))
@@ -356,7 +360,7 @@ def _ordi_wortlaute(titel, max_n=60, georg=True):
         if not reg:
             continue
         b = str(e.get("beschreibung") or "").strip()
-        if not b:
+        if not b or alt(e):
             continue
         erg = str(e.get("ergebnis") or "").strip()
         out.append(f"- {e.get('befund')}: Befundtext „{b}“" + (f" · Ergebnis „{erg}“" if erg else ""))

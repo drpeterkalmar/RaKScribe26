@@ -117,7 +117,7 @@ def ks_dateien(wurzel):
 
 # kaiscribe-wortlaut-training-n1: Reiter „Wortlautliste“ = eigenständiges Modul – kommt nur mit, wenn seine Dateien da sind
 # (spurlos entfernbar: Dateien löschen, nächstes einspielen spiegelt prog ohne sie)
-WORTLAUT_PROG = ('wortlaut_modul.py', 'wortlaut_hoeren.py', 'wortlaut_liste.json', 'wortlaut_texte.py', 'wortlaut_texte.json', 'wortlaut_worte.txt')
+WORTLAUT_PROG = ('wortlaut_modul.py', 'wortlaut_hoeren.py', 'wortlaut_liste.json', 'wortlaut_texte.py', 'wortlaut_texte.json', 'wortlaut_gruppen.json', 'wortlaut_worte.txt')
 # Aussprache-Lernen: dieselbe Einordnung wie der Nachtlauf (tools/fehlhoer)
 WORTLAUT_FEHL = ('kern.py', 'person_lernen.py')
 

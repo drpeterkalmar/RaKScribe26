@@ -31,7 +31,7 @@ _REGION = {
     "abdomen": r"abdom|oberbauch|unterbauch|niere", "schädel/gesicht": r"schädel|gesicht|nase|nebenhöhl|panorama|zahn|kiefer|NNH",
     "gefäß-duplex": r"duplex|carotis|gefäß|venen|arterien", "weichteil-sono": r"weichteil|bewegungsapparat", "schilddrüse/hals": r"schilddrüse|hals",
     "nerven-sono": r"nerv|karpal", "ganzbein": r"ganzbein|beinachse|beinganz|ganzaufn",
-    "phlebo": r"phlebogr", "schluckakt": r"schluck|ösoph|oesoph",
+    "sakrum": r"sacrum|sakrum|kreuzbein|steißbein", "phlebo": r"phlebogr", "schluckakt": r"schluck|ösoph|oesoph",
 }
 _NICHT = re.compile(
     r"(?<![\wäöüß])(?:kein\w*|ohne|verdacht\w*|v\.?\s?a|fraglich\w*|möglich\w*|dd|differen[tz]\w*|ausschlu\w+|konsolidiert\w*|verheilt\w*|"
@@ -41,8 +41,11 @@ _STATUS = re.compile(r"(?<![\wäöüß])(?:zustand\s+nach|status\s+post|z\.\s?n\
 # Grad-Wörter: Stamm, gebeugt nur, was hier steht. „bis“ verbindet zwei Stufen zu einer Angabe.
 _G = (r"(?:(?:gering|mäßig|mässig|mittel|hoch|höher|höchst|leicht)gradig|mäßig|mässig|gering(?:fügig)?|leicht|deutlich|stark|ausgeprägt|"
       r"schwer|massiv|fortgeschritten|beginnend|inzipient|initial|diskret|minimal|dezent|zart|klein|groß|flachbogig|angedeutet|grenzwertig)")
-# „6 mm große …“, „kleines Becken“, „minimaler T-Wert“ sind kein Grad
-_GRAD = re.compile(rf"(?<![\w{_W}-])(?<!mm\s)(?<!cm\s)(?!klein\w*\s+becken|minimale\s+t-wert)(?:(?:gering|mäßig|mässig|mittel)-?\s+bis\s+)?{_G}(e[nrms]?)?(?:\s+bis\s+{_G}(?:e[nrms]?)?)?(?![\w{_W}])", re.I)
+# „6 mm große …“, „kleines Becken“, „die kleinen Wirbelgelenke“, „minimaler T-Wert“ sind kein Grad (feste Verbindungen)
+_GRAD = re.compile(rf"(?<![\w{_W}-])(?<!mm\s)(?<!cm\s)(?!klein\w*\s+(?:becken|(?:zwischen)?wirbelgelenk)|minimale\s+t-wert)(?:(?:gering|mäßig|mässig|mittel)-?\s+bis\s+)?{_G}(e[nrms]?)?(?:\s+bis\s+{_G}(?:e[nrms]?)?)?(?![\w{_W}])", re.I)
+# Größenwort als Teil der Beschreibung („Kleine, spitze Knochenausziehungen“, „mit vereinzelten kleinen Zysten“, „grenzwertig groß“):
+# nur am Satzanfang direkt vor dem Befund steht es für den Grad („Kleiner Patellasporn“)
+_GROESSE = re.compile(r"(?:klein|groß|zart)(?:e[nrms]?)?$", re.I)
 _FLACH = re.compile(r"(?<![\wäöüß])flach(?=\s+(?:(?:rechts|links)-?\s?)?(?:konvex|s-förmig))", re.I)
 _WIRBEL = r"(?:HWK|BWK|LWK|SWK|Th|C|L|S)\s?\d{1,2}(?:\s?[/-]\s?(?:HWK|BWK|LWK|SWK|Th|C|L|S)?\s?\d{1,2})?"
 _ABSCHN = (r"(?:(?:in|an|auf)\s+)?(?:de[rn]|allen|beiden|mehreren)?\s*(?:(?:ober|unter|mittler|caudal|kaudal|cranial|kranial)e[nr]\s+)?"
@@ -157,6 +160,8 @@ def _endung(danach, bezug):
     w = re.findall(rf"<[^>]*>\w*|[{_W}-]+", danach)
     if not w:
         return ""
+    if _PARTIZIP.match(w[0].lower()):                             # „Geringgradig vermehrte Sklerosierung“
+        return ""
     n = None
     for i, x in enumerate(w[:5]):
         if x.startswith("<Seite>konvex"):
@@ -193,6 +198,7 @@ def _fuellen(vorlage, d, titel, befundteil):
     t = re.sub(r"<Höhe>\s+gegenüber\s+<Höhe>", "<Höhe>", vorlage or "").strip()
     if re.search(r"<(?!Grad|Seite|Höhe|Wert|Strahl)", t):
         return None
+    t = re.sub(r"(<Grad>\s+)([A-ZÄÖÜ]\w+)", lambda m: m.group(1) + (m.group(2)[:1].lower() + m.group(2)[1:] if _PARTIZIP.match(m.group(2).lower()) else m.group(2)), t)
     # Maß
     n = len(re.findall("<Wert>", t))
     if n and d["werte"]:
@@ -339,8 +345,11 @@ def _index():
             return {k for k in ks if k and not k <= _LEER_KERN}
         genau = kerne([e])
         vor = genau | kerne(z.get("namen") or [])
-        kb = kerne([b] + list(z.get("rueck") or [])) - vor if b and not re.search(r"\.\s+[A-ZÄÖÜ<]", b) else set()
-        aus.append(dict(z, _b=b, _e=e, _ke=zerlegen(e)["kern"], _genau=genau, _vor=vor, _rueck=kb, _rw=rw,
+        eine = lambda x: x and not re.search(r"\.\s+[A-ZÄÖÜ<]", x)  # noqa: E731
+        kb = kerne(([b] if eine(b) else []) + (list(z.get("rueck") or []) if eine(b) else [])) - vor
+        st = {g: " ".join(x) for g, x in (z.get("stufen") or {}).items() if x}
+        ks = {k for x in st.values() if eine(x) for k in kerne([x])} - vor - kb          # eigener Satz je Grad führt auch zur Diagnose
+        aus.append(dict(z, _b=b, _e=e, _ke=zerlegen(e)["kern"], _genau=genau, _vor=vor, _rueck=kb | ks, _nur_stufe=ks, _stufen=st, _rw=rw, _gruppe=z.get("gruppe") or zerlegen(e)["kern"],
                         _titel=re.compile(_REGION[z["region"]], re.I) if z.get("region") in _REGION else None,
                         _strahl=strahl, _status=bool(_STATUS.search(e))))
     _CACHE.update(von=texte, index=tuple(aus))
@@ -387,9 +396,11 @@ def _finden(satz, titel):
     funde = [f for f in vor if (f[1]["kern"] - f[0]["_rw"]) in f[0]["_genau"]] or vor or funde      # Ergebnistext vor bloßem Namen
     if not funde:
         return None
-    if not vor and len({f[0]["_ke"] for f in funde}) > 1:
+    if not vor and len({f[0]["_gruppe"] for f in funde}) > 1:
         return None
     aktiv = [f for f in funde if f[0].get("aktiv")]
+    if not vor and aktiv and aktiv[0][0].get("gruppe"):          # eine Diagnose mit mehreren Namen: der geläufigste der Region
+        return aktiv[0]
     return max(aktiv, key=lambda f: difflib.SequenceMatcher(None, _norm(satz), _norm(f[0]["_e"])).ratio()) if aktiv else None
 
 
@@ -418,8 +429,15 @@ def _einer(s, titel, andere):
         return None
     if weg == "rueck" and any(zerlegen(a)["kern"] - z["_rw"] in z["_vor"] for a in andere):
         return None
-    b = _fuellen(z["_b"], d, titel, True)
-    e = _fuellen(z["_e"], d, titel, False) if z["_e"] else ""
+    vb, db, de = z["_b"], d, d
+    eigen = z["_stufen"].get(stufe(d["grade"]) or "") if weg == "vor" else None
+    if eigen:                                                     # eigener Satz für diesen Grad: das Gradwort steht schon darin
+        vb, db = eigen, d if "<Grad>" in eigen else dict(d, grade=[])
+    if weg == "rueck" and any(d["grade"] and (d["kern"] - z["_rw"], d["grade"]) == (x["kern"] - z["_rw"], x["grade"]) for x in map(zerlegen, z["_stufen"].values())) \
+            or weg == "rueck" and (d["kern"] - z["_rw"]) in z["_nur_stufe"]:
+        de = dict(d, grade=[])                                    # „Deutliche Spondylophyten …“ beschreibt, nennt aber keinen Grad
+    b = _fuellen(vb, db, titel, True)
+    e = _fuellen(z["_e"], de, titel, False) if z["_e"] else ""
     kd = d["kern"] - z["_rw"]
     if weg == "vor" and kd < z["_ke"] - z["_rw"] and re.search(r"(?<!\w)(?:und|sowie|mit)(?!\w)|,", z["_e"]):
         e = s[:1].upper() + s[1:] + "."                             # nie eine zweite Diagnose dazu („Osteochondrose“ ≠ „… und Discopathie“)
@@ -428,7 +446,9 @@ def _einer(s, titel, andere):
         e = e[:1].upper() + e[1:]
     if weg == "rueck":
         b = s[:1].upper() + s[1:] + "."
-    if b is None or e is None or _neues(e, s) or (weg == "vor" and _neues(b, s, False)):   # Verneinung in der bestätigten Beschreibung ist gelesen und gewollt
+    elif z.get("wie_diktiert"):                                   # Beschreibung gilt aus einer anderen Untersuchung: Name und Maß wie gesagt
+        e = s[:1].upper() + s[1:] + "."
+    if b is None or e is None or _neues(e, s) or (weg == "vor" and _neues(b, s, False, vb)):   # Verneinung in der bestätigten Beschreibung ist gelesen und gewollt
         return None
     return {"id": "text:" + z["key"], "befund": b, "ergebnis": e, "zusatz": "", "titel": titel,
             **({"eigen": True} if z.get("eigen") else {}),
@@ -436,7 +456,7 @@ def _einer(s, titel, andere):
                     for x in z.get("weg") or []]}
 
 
-def _neues(text, satz, nein=True):
+def _neues(text, satz, nein=True, vorlage=""):
     """Was der Arzt nicht gesagt hat: Verneinung („nicht signifikanter …“ aus einem Beispiel mit anderem Maß), Grad, Zahl."""
     rx = r"(?<![\wäöüß])(?:nicht|kein\w*|ohne)(?![\wäöüß])"
     if nein and re.search(rx, text or "", re.I) and not re.search(rx, satz or "", re.I):
@@ -445,7 +465,7 @@ def _neues(text, satz, nein=True):
         return True
     sd = {_seite(m.group(0)) for m in _SEITE.finditer(satz or "")} | {m.group(1).lower() for m in _KONVEX.finditer(satz or "")}
     st = {_seite(m.group(0)) for m in _SEITE.finditer(text or "")} | {m.group(1).lower() for m in _KONVEX.finditer(text or "")}
-    return bool(set(_grade(text)) - set(_grade(satz)) or st - sd)
+    return bool(set(_grade(text)) - set(_grade(satz)) - set(_grade(vorlage)) or st - sd)
 
 
 def _grade(t):
@@ -462,15 +482,138 @@ def ergebnis_dazu(punkte, neu):
     return [x for x in punkte if not re.match(r"\s*(?:(?:im\s+übrigen\s+)?(?:unauffällig|regelrecht|altersentsprechend)\w*)\b", x, re.I)] + [neu]
 
 
-def vorlage_aus(text):
+def vorlage_aus(text, grad=True):
     """Text mit Beispiel-Angaben („Mäßiggradige Spondylophytenbildung L3/L4 rechts.“) → Vorlage mit Platzhaltern. Grad, Seite,
-    Höhe und Maß werden nie fest gemerkt – sie kommen immer aus dem Diktat; nicht Diktiertes entfällt."""
+    Höhe und Maß werden nie fest gemerkt – sie kommen immer aus dem Diktat; nicht Diktiertes entfällt. grad=False: eigener Satz
+    für genau einen Grad („Deutliche Spondylophyten …“) – das Gradwort gehört dort zum Satz."""
     t = _KONVEX.sub("<Seite>", _FLACH.sub("flachbogige", " ".join((text or "").split())))
     t = re.sub(rf"(?<![\w{_W}])(?:in\s+Höhe\s+|auf\s+Höhe\s+)?{_WIRBEL}(?:\s*(?:,|und|sowie|bis|gegenüber|-)\s*{_WIRBEL})*(?![\w{_W}])", "<Höhe>", t)
     t = re.sub(r"(?<![\w.,])\d+(?:[.,]\d+)?(?=\s?(?:mm(?!²)|cm(?!²)|°|%))", "<Wert>", t)
     t = re.sub(r"(?<![\wäöüß])(der|des|dem|die|das)\s+(?:rechte|linke)[nrms]?(?![\wäöüß])", r"\1 <Seite>", t)
     t = re.sub(r"(?<![\wäöüß])(?:rechts|links|beidseits|beiderseits|bds\.?)(?![\wäöüß])", "<Seite>", t)
-    return _GRAD.sub("<Grad>", t)
+    if not grad:
+        return t
+
+    def g(m):
+        w, danach = m.group(0), t[m.end():]
+        fest = _GROESSE.match(w) and (danach.startswith(",") or not re.search(r"(?:^|[.:]\s+)$", t[:m.start()]))
+        return w if fest else "<Grad>"
+    return _GRAD.sub(g, t)
+
+
+def ohne_region(text):
+    """„Skoliose der HWS.“ → „Skoliose.“ (Ergebnis einer Diagnose, die für die ganze Wirbelsäule gilt)."""
+    return re.sub(r"\s+(?:der|in\s+der)\s+[HBL]WS(?!\w)", "", text or "")
+
+
+def stufe(grade):
+    """Diktierter Grad → „gering“ | „mäßig“ | „hoch“ | „“ (keiner) | None (Zwischenstufe, anderes Wort)."""
+    if not grade:
+        return ""
+    m = re.fullmatch(r"(?:(gering|leicht)|(mäßig|mittel)|(hoch|schwer|ausgeprägt))(?:gradig)?", grade[0]) if len(grade) == 1 else None
+    return None if not m else "gering" if m.group(1) else "mäßig" if m.group(2) else "hoch"
+
+
+def _woertlich_beschrieben(s, titel):
+    k = zerlegen(s)["kern"]
+    return any(k - z["_rw"] in z["_rueck"] and _region_passt(z, titel) for z in _index() if z.get("aktiv"))
+
+
+def ws_texte():
+    """Bestätigte Einzelsätze der Wirbelsäule {art: Satz bzw. {Grad: Satz}} – aus ihnen setzt satz_bibliothek.ws_beschreibung
+    auch Kombinationen zusammen („Osteochondrose, Unkovertebralarthrose und Spondylarthrose C5/C6“)."""
+    aus = {}
+    for z in (QUELLE.get() or {}).get("texte") or []:
+        if z.get("ws") and z.get("aktiv") and z["ws"] not in aus:
+            aus[z["ws"]] = dict({g: " ".join(x) for g, x in (z.get("stufen") or {}).items() if x}, **{"": " ".join(z["b"])})
+    return aus
+
+
+def ws_satz(texte, g, lage, spondylose=None):
+    """Bestätigter Einzelsatz mit Grad („Mäßige“) und Lage („C5/C6 rechts“) aus dem Diktat; eigener Satz je Grad geht vor."""
+    w = _grad(g) if g else ""
+    st = stufe([w]) if w else ""
+    if st is None and spondylose:                                 # „geringe bis mäßige“: Zwischenstufe wie bisher
+        x = spondylose["zwischen"]
+    else:
+        x = texte.get(st or "") or texte[""]
+    x = x if "<Höhe>" in x or not lage else _anhaengen(x, "<Höhe>")
+    x = re.sub(r"\s+(?:nach\s+)?<(?:Seite|Strahl)>", "", x)
+    if g and "<Grad>" in x:
+        rest = x[x.index("<Grad>") + 6:].lstrip()
+        if _PARTIZIP.match(rest.lower()):                         # „Mäßig vermehrte …“
+            x = x.replace("<Grad> " + rest[:1], (w[:1].upper() + w[1:] if x.startswith("<Grad>") else w) + " " + rest[:1].lower(), 1)
+        elif not x.startswith("<Grad>"):
+            x = x.replace("<Grad>", g[:1].lower() + g[1:], 1)
+    x = x.replace("<Grad>", g if g and "<Grad>" in x[:7] else "").replace("<Höhe>", lage)
+    return re.sub(r"\s+", " ", x).strip()
+
+
+# Mehrere Diagnosen in EINEM Satz („Mäßiggradige Facettengelenksarthrose L3 L4, geringgradige Osteochondrose L5 S1, Spina bifida
+# occulta S1.“, Georg 27.12.2026 RH1): jede ist ein eigener Satz, sonst greift keine einzige bestätigte Beschreibung.
+_SEG_GESPROCHEN = re.compile(r"(?<![\w/])(C|Th|L|S)\s?(\d{1,2})\s+(C|Th|L|S)\s?(\d{1,2})(?![\w/])")
+_KEIN_ANFANG = re.compile(r"(?:mit|ohne|bei|im|in|am|an|auf|vor|nach|von|vom|zu|zum|zur|der|die|das|des|dem|den|und|sowie|oder|bzw|wie|als|betont|"
+                          r"rechts|links|beidseits|teils|teilweise|vereinbar|passend|bis|ca|etwa|kein\w*|nicht|dd|eher|vor\s+allem)(?![\wäöüß])", re.I)
+
+
+def _segmente(t):
+    def f(m):
+        a, n, b, k = m.group(1), int(m.group(2)), m.group(3), int(m.group(4))
+        nachbar = a == b and k == n + 1 or (a, n, b, k) in {("C", 7, "Th", 1), ("Th", 12, "L", 1), ("L", 5, "S", 1), ("L", 6, "S", 1)}
+        return f"{a}{n}/{b}{k}" if nachbar else m.group(0)
+    return _SEG_GESPROCHEN.sub(f, t)
+
+
+def aufzaehlung(satz, titel, kennt=None):
+    """Satz mit mehreren Diagnosen → [Einzelsätze] oder None. Getrennt wird nur am Komma und nur, wenn mindestens ein Teil
+    eine Beschreibung hat; zusammengehörige Wirbelsäulen-Diagnosen („ws-“) setzt ws_beschreibung als Ganzes um. Fehlt einem Teil die Höhe, die ein späterer nennt
+    („Osteochondrose, Spondylose L4/L5“), bleibt der Satz ganz: die Höhe gilt dann für beide."""
+    s = _segmente(" ".join((satz or "").split()).rstrip(". "))
+    kennt = kennt or (lambda x: treffer(x, titel))
+    teile = [re.sub(r"^(?:und|sowie)\s+", "", x.strip()) for x in re.split(r",\s+", s)]
+    if len(teile) < 2 or _NICHT.search(s) or str((kennt(s) or {}).get("id") or "").startswith("ws-") or any(len(x) < 5 or _KEIN_ANFANG.match(x) for x in teile):
+        return None
+    z = [zerlegen(x) for x in teile]
+    if any(not x["kern"] for x in z) or any(not a["hoehen"] and any(b["hoehen"] for b in z[i + 1:]) and _braucht_hoehe(teile[i], titel) for i, a in enumerate(z)):
+        return None
+    if not any(kennt(x) for x in teile):
+        return None
+    return [x[:1].upper() + x[1:] + "." for x in teile]
+
+
+def auflisten(ereignisse, titel, kennt=None):
+    """Übungsdiktat: Aufzählungen in jedem diktierten Satz auflösen (→ dieselben Ereignisse, wenn nichts zu teilen ist)."""
+    if QUELLE.get() is None:
+        return ereignisse
+    aus = []
+    for e in ereignisse or []:
+        t = (e or {}).get("text")
+        if (e or {}).get("art") == "diktat" and "," in (t or ""):
+            neu = [" ".join(aufzaehlung(x, titel, kennt) or [x]) for x in re.split(r"(?<=[a-zäöüß0-9)][.!?])\s+(?=[A-ZÄÖÜ])", t.strip())]
+            if " ".join(neu) != " ".join(re.split(r"\s+", t.strip())):
+                e = dict(e, text=" ".join(neu))
+        aus.append(e)
+    return aus
+
+
+def wortlaute(titel):
+    """Bestätigte Texte der Untersuchung für den KI-Auftrag: {Kern der Diagnose: Zeile} – ersetzen dort ältere Wortlaute."""
+    aus = {}
+    for z in _index():
+        if z.get("aktiv") and z["_b"] and z["_vor"] and _region_passt(z, titel):
+            zeile = f"- {z['befund']} (bestätigt): Befundtext „{z['_b']}“" + (f" · Ergebnis „{z['_e']}“" if z["_e"] else "")
+            for k in z["_vor"]:
+                aus.setdefault(k, zeile)
+    return aus
+
+
+def diagnose_kern(name):
+    return zerlegen(name)["kern"]
+
+
+def _braucht_hoehe(satz, titel):
+    f = _finden(satz, titel)
+    return bool(f and "<Höhe>" in f[0]["_b"] + f[0]["_e"])
 
 
 def treffer(satz, titel, andere=()):
@@ -478,7 +621,10 @@ def treffer(satz, titel, andere=()):
     if QUELLE.get() is None:
         return None
     s = " ".join((satz or "").split()).strip().rstrip(".").strip()
-    if not s or len(s) > 220 or _NICHT.search(_KL.sub(" ", s)) or re.search(r"mamma|mammogra|dexa|densito|osteodens", titel or "", re.I):
+    nicht = _NICHT.search(_KL.sub(" ", s))
+    if nicht and nicht.group(0) not in "?:" and _woertlich_beschrieben(s, titel):
+        nicht = None                                              # die bestätigte Beschreibung sagt selbst „ohne …“
+    if not s or len(s) > 260 or nicht or re.search(r"mamma|mammogra|dexa|densito|osteodens", titel or "", re.I):
         return None
     andere = [" ".join(x.split()).rstrip(". ") for x in andere if x and " ".join(x.split()).rstrip(". ") != s]
     k = _einer(s, titel, andere)

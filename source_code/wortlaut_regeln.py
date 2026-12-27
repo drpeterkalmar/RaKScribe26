@@ -426,6 +426,9 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=
     vorlage = {norm(x[3]) for x in _saetze(g, ng._rest_abschnitt(g)[0])} if g else set()
     bef, erg = ng._rest_abschnitt(t)
     andere = [d for d in dikt if not passt(k, d)] + [x for _z, _a, _e, x in _saetze(t, erg) if not passt(k, x)]
+    import befund_texte as bt    # noqa: PLC0415
+    if bt.an():                  # nur Übung: „Unkovertebralarthrose und Spondylarthrose C5/C6“ – auch die andere Hälfte des Satzes widerspricht
+        andere += [y for d in dikt if passt(k, d) for y in re.split(r",\s*|\s+(?:und|sowie|mit)\s+", d) if len(y) > 7 and not passt(k, y)]
     for x in weg:
         if norm(x) not in vorlage or (norm(x) in d_n and norm(x) not in tz):
             continue
