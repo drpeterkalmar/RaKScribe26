@@ -724,9 +724,9 @@ def platten_rest(text, vorlage, dikt, teile_fn, text_fn):
         sonst = [j for j, x in enumerate(b) if _PLATTEN_SONST.match(x)]
         if t["titel"] not in hatte or not auff or not (normal or sonst or any(re.search("sklerosier|unschärfe", b[j], re.I) for j in auff)):
             continue
-        if not normal and len(sonst) == 1 and sonst[0] > auff[-1] and not re.match("die ", b[sonst[0]], re.I) and (
-                sonst[0] > auff[-1] + 1 or not re.search("platten", b[sonst[0]], re.I)):
-            continue                        # schon eingeschränkt; direkt dahinter mit Platten → Georgs Wortlaut (_PLATTEN_REST)
+        if not normal and len(sonst) == 1 and sonst[0] > auff[-1] and not re.match("die ", b[sonst[0]], re.I) and \
+                not re.search("platten", b[sonst[0]], re.I):
+            continue                        # schon eingeschränkt; mit Platten → Georgs Wortlaut (_PLATTEN_REST) direkt hinter der Beschreibung
         aus, nl, beginn = [], set(), False
         for j, x in enumerate(b):
             beginn = beginn or j in (t.get("nl") or ())

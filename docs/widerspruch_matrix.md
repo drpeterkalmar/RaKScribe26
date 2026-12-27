@@ -2,7 +2,7 @@
 
 Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widersprechender Normalsatz der Vorlage erkannt und nach der KI eingeschränkt (Befund im Befundtext, Ergebnis nennt ihn), – = die Vorlage hat für diesen Befund keinen widersprechenden Normalsatz (Ergebnis trotzdem geprüft), ✗ = Fehler, leer = Kategorie passt nicht zur Region. Gegenprobe je Vorlage (ohne bzw. mit verneintem Befund): Text Zeichen für Zeichen unverändert.
 
-**105 Vorlagen/Bausteine · 1110 Kombinationen · ✓ 761 · – 349 · ✗ 0 · Gegenproben 216/216 unverändert · Web = EXE: ja**
+**105 Vorlagen/Bausteine · 1110 Kombinationen · ✓ 762 · – 348 · ✗ 0 · Gegenproben 216/216 unverändert · Web = EXE: ja**
 
 | Vorlage | fibroostose | exostose | osteophyt | arthrose | spondylose | osteochondrose | spondylarthrose | unkovertebralarthrose | baastrup | dish | verkalkung | chondrokalzinose | accessorium | enostose | zyste | fraktur | fehlstellung | osteopenie | skoliose | sklerose |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -74,8 +74,8 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | daumensattelprothese | – | – | – | – |  |  |  |  |  |  | – | – | – | – | – | – | – | – |  | – |
 | knieprothese | – | – | – | – |  |  |  |  |  |  | – | – |  | – | – | – | ✓ | – |  | – |
 | hüftprothese | ✓ | ✓ | – | – |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | – |  | ✓ |
-| beckenübersicht_und_hüfte | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| beckenübersicht_mit_einseitiger_hüftprothese | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | – |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| beckenübersicht_und_hüfte | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| beckenübersicht_mit_einseitiger_hüftprothese | – | – | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | beckenübersicht_mit_beidseitiger_hüftprothese | – | – | – | – |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | wirbelsäule_gesamt | ✓ |  |  |  | ✓ | ✓ | ✓ | – |  |  |  |  |  | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |
 | hws_und_lws | ✓ |  |  |  | ✓ | ✓ | ✓ | – |  |  |  |  |  | ✓ | ✓ | ✓ |  | – | ✓ | ✓ |
