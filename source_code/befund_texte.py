@@ -678,7 +678,7 @@ def auflisten(ereignisse, titel, kennt=None):
 
 
 _PLATTEN_NORMAL = re.compile(r"^die\s+kortikalen\s+randkonturen\s+sind\s+einschließlich\s+der\s+(?:grund-\s+und\s+deck|deck-\s+und\s+grund)platten\s+glatt\s+und\s+scharf\s+abgrenzbar\.?$", re.I)
-_PLATTEN_SONST = re.compile(r"^(?:ansonsten?|sonst|im\s+übrigen)\b.*\brandkonturen\b.*platten\b", re.I)
+_PLATTEN_SONST = re.compile(r"^(?:ansonsten?|sonst|im\s+übrigen|die\s+übrigen)\b[^,;]*\brandkonturen\b[^,;]*(?:platten\b|\bglatt\s+und\s+scharf\b)", re.I)
 _PLATTEN_AUFF = re.compile(r"(?:deck|grund|abschluss)platten?\b", re.I)
 _PLATTEN_WAS = re.compile(r"sklerosier|unschärfe|unscharf|unregelmäßig|erosi|arrodier|destru|impression|impressionen|einbruch|eingebrochen|einsenkung|schmorl|fraktur|höhenminder", re.I)
 _PLATTEN_REST = "Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar."
@@ -699,6 +699,9 @@ def platten_rest(text, vorlage, dikt, teile_fn, text_fn):
         sonst = [j for j, x in enumerate(b) if _PLATTEN_SONST.match(x)]
         if t["titel"] not in hatte or not auff or not (normal or sonst or any(re.search("sklerosier|unschärfe", b[j], re.I) for j in auff)):
             continue
+        if not normal and len(sonst) == 1 and sonst[0] > auff[-1] and not re.match("die ", b[sonst[0]], re.I) and (
+                sonst[0] > auff[-1] + 1 or not re.search("platten", b[sonst[0]], re.I)):
+            continue                        # schon eingeschränkt; direkt dahinter mit Platten → Georgs Wortlaut (_PLATTEN_REST)
         aus, nl, beginn = [], set(), False
         for j, x in enumerate(b):
             beginn = beginn or j in (t.get("nl") or ())

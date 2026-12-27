@@ -20147,7 +20147,9 @@
    "soll_ganz": {
     "weg": "neu"
    },
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Diktat kommt jetzt als „Unkovertebralgelenksarthrose“ an (Schreibweise), Soll unverändert"
+   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Diktat kommt jetzt als „Unkovertebralgelenksarthrose“ an (Schreibweise), Soll unverändert",
+   "browser": false,
+   "browser_grund": "bestätigte Texte am Übungsdienst: „Anterolisthese … um 16 mm“ statt „mit“; EXE-Kette prüft den Fall"
   },
   {
    "id": "GANZ-RH3",
@@ -58224,6 +58226,241 @@
    "alter": 50,
    "geschlecht": "w",
    "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Fragliche Anterolisthese L5/S1 um 9 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nFragliche Anterolisthese L5/S1 um 9 mm."
+  },
+  {
+   "id": "TZ-PLATTEN-KI-REST",
+   "herkunft": "Georg Riegler 27.12.2026 – kaiscribe-wortlaut-zusammenfassen-n1-einspielen: echte KI schrieb den Rest-Satz zu den Randkonturen selbst („Die übrigen …“), er stand dann doppelt",
+   "regeln": [
+    "platten-nie-uneingeschraenkt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS Doppelpunkt geringgradige Osteochondrose L4/L5."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Discopathie <Höhe>."
+      ],
+      "namen": [
+       "Osteochondrose",
+       "Mäßiggradige Osteochondrose und Discopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "ws": "o"
+     },
+     {
+      "key": "lws|dornfortsätze|nearthrosis interspinosa",
+      "region": "lws",
+      "befund": "Nearthrosis interspinosa",
+      "b": [
+       "Vermehrte Sklerosierung der Processus spinosi mit teilweisem interspinalem Kontakt der Processus spinosi <Höhe>."
+      ],
+      "e": [
+       "Arthrosis interspinalis Baastrup <Höhe>."
+      ],
+      "namen": [
+       "Nearthrosis interspinosa",
+       "Arthrosis interspinalis Baastrup L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|dornfortsätze|nearthrosis interspinosa"
+     },
+     {
+      "key": "lws|dornfortsätze|arthrosis interspinalis baastrup",
+      "region": "lws",
+      "befund": "Arthrosis interspinalis Baastrup",
+      "b": [
+       "Vermehrte Sklerosierung der Processus spinosi mit teilweisem interspinalem Kontakt der Processus spinosi <Höhe>."
+      ],
+      "e": [
+       "Arthrosis interspinalis Baastrup <Höhe>."
+      ],
+      "namen": [
+       "Arthrosis interspinalis Baastrup",
+       "Arthrosis interspinalis Baastrup L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|dornfortsätze|nearthrosis interspinosa",
+      "wie_diktiert": true
+     },
+     {
+      "key": "hws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose C5/C6."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "wirbelsäule gesamt|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Diskopathie <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose und Diskopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "bws|bandscheibenfach|osteochondrose und discopathie",
+      "region": "lws",
+      "befund": "Osteochondrose und Discopathie",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrosen und Diskopathien <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrosen und Diskopathien Th7/Th8."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "wie_diktiert": true,
+      "ws": "o"
+     },
+     {
+      "key": "wirbelsäule gesamt|dornfortsätze|nearthrosis interspinosa",
+      "region": "lws",
+      "befund": "Nearthrosis interspinosa",
+      "b": [
+       "Vermehrte Sklerosierung der Processus spinosi mit teilweisem interspinalem Kontakt der Processus spinosi <Höhe>."
+      ],
+      "e": [
+       "Nearthrosis interspinosa <Höhe> (Morbus Baastrup)."
+      ],
+      "namen": [
+       "Nearthrosis interspinosa L4/L5 (Morbus Baastrup)."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|dornfortsätze|nearthrosis interspinosa",
+      "wie_diktiert": true
+     },
+     {
+      "key": "bws|processus spinosi|baastrup-syndrom",
+      "region": "lws",
+      "befund": "Baastrup-Syndrom",
+      "b": [
+       "Vermehrte Sklerosierung der Processus spinosi mit teilweisem interspinalem Kontakt der Processus spinosi <Höhe>."
+      ],
+      "e": [
+       "Baastrup-Syndrom <Höhe>."
+      ],
+      "namen": [
+       "Baastrup-Syndrom Th7/Th8."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|dornfortsätze|nearthrosis interspinosa",
+      "wie_diktiert": true
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "alter": 60,
+   "geschlecht": "w",
+   "uebung": "rg",
+   "ganz": [
+    {
+     "diktat": "Geringgradige Osteochondrose L4/L5.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         1,
+         2,
+         3,
+         "Geringgradige Verschmälerung des Intervertebralraums L4/L5 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten.",
+         "Die übrigen kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.",
+         5,
+         6,
+         7,
+         8
+        ],
+        "ergebnis": [
+         "Geringgradige Osteochondrose L4/L5."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     }
+    }
+   ],
+   "soll_ganz": {
+    "weg": "neu"
+   },
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Geringgradige Verschmälerung des Intervertebralraums L4/L5 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringgradige Osteochondrose L4/L5."
   }
  ]
 }
