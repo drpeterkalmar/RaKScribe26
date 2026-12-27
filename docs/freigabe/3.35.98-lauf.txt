@@ -1,0 +1,7 @@
+Freigabe-Lauf 3.35.98 (Wiederholung b) rc=0
+[2026-12-27 02:14:21] START pid 91692 Stand 5284ed4 VERSION 3.35.98 Python 3.14.10
+[2026-12-27 02:14:21] freigabe-3.35.100(b).sh läuft noch - warte
+[2026-12-27 02:17:21] Vorgänger beendet
+[2026-12-27 02:17:37] WEG Übernahme: Browser-Ergebnis des Vorgängers grün (768/768) - freigabe.py pruefen --browser-json startet (Stand 5284ed4)
+FREIGABE 3.35.98 FREIGEGEBEN
+[2026-12-27 02:42:37] ENDE pruefen rc=0
