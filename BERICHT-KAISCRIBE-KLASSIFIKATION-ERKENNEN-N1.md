@@ -38,18 +38,18 @@ AO/OTA bleibt draußen (Georg 20:21), für später vorgemerkt. Diktierte Codes b
 - „Weichteilschwellung lateral.“ von Hand eingetragen, dann weiter diktiert: wird zu „Ansonsten weichteilschwellung lateral.“
 
 ## Stand Übung
-Stand 27.12.2026, 05:20: noch nicht in der Übung, dort läuft 3.35.98.
-- Freigabe um 02:06 rot, zwei Gründe. (1) 5 veraltete Vergleichstexte zur Wirbelsäule, behoben (2eb4f38). (2) 37 rote Browser-Fälle.
-- Die 37 lagen am Prüfwerkzeug, nicht am Programm: Es führte Klicks auf die Vorschlagszeile nicht aus (33 Fälle, auch KE-WEBER-C-DISTANZ-2), gab jedem Fall das Alter 60 und meldete kp-Fälle als rg an.
-- Behoben in 258d4df: Klicks werden ausgeführt, Alter je Fall, Vorschlagszeile wird mit dem Soll verglichen. Drei kp-Fälle laufen nicht mehr im Browser, weil kp dort Kompakt sieht; sie bleiben in der EXE-Kette. Programm-Code und Version unverändert.
-- Nachgeprüft: Übungsdienst 155/155 KE-Fälle = Soll (ohne Browser); im Browser 69/69 KE-Fälle grün.
-- Volle Freigabe samt Einspielen läuft seit 05:15 am Mac (`/tmp/freigabe-3.35.100c.log`), danach Live-Probe, Klick-Probe und Lehrbuch-Status im Folgejob `kaiscribe-klassifikation-erkennen-n1-abschluss2` (ab 07:15).
+**3.35.100 ist seit 27.12.2026, 07:03 in der Übung** (nachgesehen 07:16 bis 07:24).
+- Freigabe 06:39 grün: 1.055/1.055 Soll-Fälle, 927/927 im Browser, Vergleich mit den gespiegelten Tagen 1.178/1.178 gleich (33 Lücken, nur Hinweis). Tests, Bau und Windows-Test auf GitHub grün.
+- Live-Probe in der eingespielten Fassung: 149/149 KE-Fälle = Soll. Mit kp als Benutzer: 0 von 149 mit Vorschlagszeile (rg: 60).
+- Klick-Probe in der echten Übung (rg, ohne Abgabe): Garden III wird vorgeschlagen, ohne Klick steht nichts im Befund, der Klick setzt „(Garden III)“ ins Ergebnis, der zweite Klick stellt den alten Text wieder her. Der erste Lauf war rot, weil das Prüfskript die Tagesliste zu früh las; das Skript ist berichtigt.
+- Bei kp zeigte der Browser keine Vorschlagszeile, das Skript sah dort aber auch keinen Befundtext. Der Beleg für kp ist daher die Live-Probe.
+- Frühere rote Freigabe (02:06): 5 veraltete Vergleichstexte (2eb4f38) und 37 Browser-Fälle, die am Prüfwerkzeug lagen (258d4df). Programm-Code unverändert.
 
-## Lehrbuch → Regeln (Status `aktiv` erst nach dem Einspielen)
+## Lehrbuch → Regeln (Status `aktiv` seit 27.12.2026, 07:23)
 klassifikationen-automatisch-oder-nur-auf-nennung: ke-grundsatz,ke-genant,ke-genant-rueck,ke-meyerding,ke-weber,ke-weber-c-distanz,ke-salter-harris,ke-castellvi,ke-neer,ke-rockwood,ke-ohne,ke-vorschlag-garden,ke-vorschlag-einteilungen,ke-selten-beschreibung,ke-scheuermann
+Der Eintrag „Weber C und seltene Klassifikationen: Wortlaut“ bleibt auf „notiert“: Punkt 13 (AO/OTA) ist bewusst nicht gebaut.
 
 ## Abschluss
-Die Klassifikation aus der Beschreibung ist noch nicht in der Übung. Dort läuft weiter 3.35.98.
-Die erste Prüfung war rot. Es lag am Prüfwerkzeug und an fünf veralteten Vergleichstexten, nicht am Programm. Beides ist behoben, die 69 nachgeprüften Fälle samt Klick auf die Vorschlagszeile sind im Browser grün.
-Die volle Prüfung läuft seit 05:15. Ist sie grün, wird 3.35.100 eingespielt, sobald in der Übung 15 Minuten Ruhe ist.
-Danach folgt die Klick-Probe in der echten Übung. Ab 07:15 wird nachgesehen, dann kommt die endgültige Meldung.
+Die Klassifikation aus der Beschreibung ist seit heute, 27.12., 07:03 in der Übung (3.35.100, nur für rg). Bitte die Seite einmal neu laden.
+Alle 1.055 Prüffälle sind grün, 927 davon auch im Browser.
+Die Klick-Probe in der echten Übung ist grün: „Garden III“ wird vorgeschlagen, kommt erst mit dem Klick ins Ergebnis und verschwindet beim zweiten Klick wieder.
