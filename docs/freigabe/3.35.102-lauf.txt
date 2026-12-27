@@ -1,0 +1,5 @@
+Freigabe-Lauf 3.35.102 rc=0
+[2026-12-27 08:56:36] START pid 38908 Stand 8b03468 VERSION 3.35.102 Python 3.14.10
+[2026-12-27 08:56:52] Browser frei - freigabe.py pruefen startet (Stand 8b03468)
+FREIGABE 3.35.102 FREIGEGEBEN
+[2026-12-27 10:23:35] ENDE pruefen rc=0
