@@ -1956,8 +1956,8 @@ def _koala_geruest(b, titel, vorlage=None):
 #     artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen.“ (Hüfte: „Anatomisch normale
 #     Form des Hüftgelenkes …“, „… guter Deckung des Hüftkopfes durch die Pfanne.“); die HIPPO-Sätze stehen am Anfang, danach
 #     „Mineralgehalt und Knochenstruktur sind regelrecht. …“.
-#   - „Beckenübersicht und Hüfte“ und die Prothesen-Vorlagen: nur die Zeile „Beckenschiefstand: Keiner. Keine signifikante
-#     Beinlängendifferenz.“ wird durch die HIPPO-Sätze ersetzt.
+#   - „Beckenübersicht und Hüfte“ und einseitige Prothese (seit Georg 27.12.2026 Fließtext): wie „Beckenübersicht stehend“;
+#     Vorlagen mit eigener Zeile „Beckenschiefstand: Keiner. …“: nur diese Zeile wird durch die HIPPO-Sätze ersetzt.
 #   - Ein verbleibender Vorlagensatz, der einer HIPPO-Diagnose widerspricht („Regelrechte Abbildung beider Pfannendächer.“
 #     neben einer Hüftdysplasie) → rote Prüfzeile, am Text wird nichts geändert.
 #   - Ergebnis: der HIPPO-Punkt als ERSTER Punkt, das Normal-Ergebnis („Regelrechte Darstellung des Beckens.“) entfällt dann,

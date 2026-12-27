@@ -84,6 +84,30 @@ export function titelMitSeite(titel: string, raw: string): string {
   return titel + ' ' + seite;
 }
 
+// Sync befund_regeln.isg_zahl (Georg 27.12.2026 „Wenn beide mehrzahl, meist sind es beide“): „Iliosakralgelenke a.-p.“ (beide bzw.
+// ohne Seite, nie „beidseits“ dahinter), nur eine Seite „Iliosakralgelenk rechts a.-p.“ samt Normalsatz und Ergebnis
+const ISG_TITEL = /^##\s+Iliosa[kc]ralgelenke?(?:\s+(rechts|links|beidseits))?\s+a\.?-?\s?p\.?(?:\s+(rechts|links|beidseits))?\s*:?\s*$/i;
+export function isgZahl(report: string): string {
+  if (!(report || '').toLowerCase().includes('iliosa')) return report;
+  let seite = '', drin = false;
+  return report.split('\n').map(z => {
+    const k = z.trim();
+    if (k.startsWith('## ') && !['befund', 'ergebnis'].includes(k.slice(3).trim().replace(/:+$/, '').toLowerCase())) {
+      const m = ISG_TITEL.exec(k);
+      drin = m !== null;
+      if (!m) return z;
+      seite = (m[1] || m[2] || '').toLowerCase();
+      if (seite === 'beidseits') seite = '';
+      return seite ? `## Iliosakralgelenk ${seite} a.-p.` : '## Iliosakralgelenke a.-p.';
+    }
+    if (drin && seite) {
+      return z.split('Die Gelenkflächen der Iliosakralgelenke sind').join('Die Gelenkflächen des Iliosakralgelenkes sind')
+        .replace(/Regelrechte Darstellung der Iliosakralgelenke(?: (?:rechts|links))?\./g, `Regelrechte Darstellung des Iliosakralgelenkes ${seite}.`);
+    }
+    return drin ? z.split('Regelrechte Darstellung der Iliosakralgelenke beidseits.').join('Regelrechte Darstellung der Iliosakralgelenke.') : z;
+  }).join('\n');
+}
+
 // ── Regionen-Trenner ─────────────────────────────────────────────────────────
 export const REGIONEN: [string, string][] = [
   ["schulter", "schulter(?:gelenk)?"],

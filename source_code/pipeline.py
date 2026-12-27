@@ -130,7 +130,7 @@ def bypass_befund(raw, template_data, seite=None, erzwingen=False):
     tpl_lines = template_data['body'].split('\n')
     tpl_title = br.titel_mit_seite(detect.derive_untersuchungs_titel(raw, tpl_lines[0].strip().rstrip(':')), mit_seite)
     tpl_body = '\n'.join(tpl_lines[1:])
-    return f"## {tpl_title}\n\n## Befund\n{tpl_body}\n\n## Ergebnis\n{ergebnis}"
+    return br.isg_zahl(f"## {tpl_title}\n\n## Befund\n{tpl_body}\n\n## Ergebnis\n{ergebnis}")
 
 
 def gen_prompt(raw, template_data, prompt, hinweise="", beispiele="", cas_block="", ibl_block=""):
@@ -258,6 +258,7 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
         if neu != out:
             ctx.log(f"[CAS] Seite laut CAS ({wahl.leistung.kurz}) in die Überschrift")
             out = neu
+    out = br.isg_zahl(out)   # Georg 27.12.2026: Iliosakralgelenke (beide) bzw. Iliosakralgelenk <Seite> a.-p.
     if not normal:   # v3.18.4: Bypass (Vorlage ohne KI) braucht keinen K&L-Wächter
         seite = wahl.leistung.seite if (wahl is not None and wahl.leistung is not None) else ""
         out = _kl_waechter(out, seg, template_key, ctx, seite, behalten=koala)
@@ -272,7 +273,7 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
         seite = br.wid_seite(seg[max(0, m.start() - 50):m.end() + 30]) if m else ""
         seite = seite or (wahl.leistung.seite if wahl is not None and wahl.leistung is not None
                           and wahl.leistung.seite in ("rechts", "links") else "")
-        out = re.sub(r"(?m)^## Beckenübersicht mit einseitiger Hüftprothese[^\n]*$",
+        out = re.sub(r"(?m)^## (?:Beckenübersicht|Becken a\.-p\. \(im Stand\)) mit einseitiger Hüftprothese[^\n]*$",
                      "## Becken sowie Hüftgelenk in 2 Ebenen" + (f" {seite}" if seite else "") + " nach Hüft-TEP", out, count=1)
     if template_key in cv.PHLEBO.values() and not normal:
         # kaiscribe-phlebo-bibliothek-an-n1 (Georg 14.12.2026 „Passt“): Wächter der Satz-Bibliothek nach der KI –
@@ -475,7 +476,7 @@ _KOMBI_SIGNAL = re.compile(KOMBI_LISTE["becken_huefte"]["signal"], re.I)
 _PROTHESE_DIKTAT = re.compile(r"(?<![a-zäöüß])tep(?![a-zäöüß])|prothes|endoprothes", re.I)
 
 
-_KOMBI_KOPF = {KOMBI_BECKEN_HUEFTE: "## Beckenübersicht und Hüfte", KOMBI_PROTHESE: "## Beckenübersicht mit einseitiger Hüftprothese"}
+_KOMBI_KOPF = {KOMBI_BECKEN_HUEFTE: "## Beckenübersicht und Hüfte", KOMBI_PROTHESE: "## Becken a.-p. (im Stand) mit einseitiger Hüftprothese"}
 
 
 def _untersuchungs_titel(z):

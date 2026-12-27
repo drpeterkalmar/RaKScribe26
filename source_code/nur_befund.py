@@ -2406,6 +2406,7 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
         ereignisse = [e for e in ereignisse or [] if (e or {}).get("art") != "klass"]
     marke_k = _LAUF_KLASS.set(lauf)
     marke_e = sb.ERKENNEN.set(lauf is not None) if sb is not None else None
+    intern, ereignisse = ng.isg_ansage(intern, ereignisse)       # „Iliosakralgelenk rechts a.-p.“ = Titel (Georg 27.12.2026)
     intern, ereignisse = ng.aufnahmen_ansage(intern, ereignisse, templates, kuerzel)   # „mit Schrägaufnahmen“, „Tunnelaufnahme“
     marke = _LAUF_KUERZEL.set(kuerzel)
     marke_an = _AN_TITEL.set(_an_titel_setzen(intern))
@@ -2961,8 +2962,11 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # kaiscribe-titel-seite-becken-hueft-kombi-n1 (Georg 18.12.2026): Titel ohne Seite (CAS ohne Seite) → Seite aus den
     # diktierten Sätzen dieser Region (genau eine, nie raten); Titel nie „Hüftprothese“
     intern_neu, _aend = ng.titel_normieren(intern_neu)
-    intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, [s.text for s in D if s.herkunft not in _VORSCHLAG]
-                                                  + [op[2] for op in ops if op[0] == "ersetzen" and op[2]])
+    dikt_s = [s.text for s in D if s.herkunft not in _VORSCHLAG] + [
+        op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+    intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, dikt_s)
+    intern_neu = ng.tep_becken_ergebnis(ng.tep_satz_ort(ng.tep_seite_aus_diktat(intern_neu, dikt_s + ng.nur_seite(ereignisse)),
+                                                       dikt_s))
     um = getattr(lv, "umgeschrieben", None) or {}      # RH43: diktierter Satz → ohne Regionswort (so steht er im Befund)
     # kaiscribe-seitenregel-n1 (Georg 21.12.2026): Seiten-Regel je Kürzel (Schalter seitenregel.modus, rg + kp „aus“ =
     # unverändert); „diktat“ = nur die diktierte Seite zählt, „voll“ = harte Regel 1–4 (Prüfzeilen nur im Schreibraum)

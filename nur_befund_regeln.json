@@ -2436,7 +2436,8 @@
      "titel": "Lendenwirbelsäule in 2 Ebenen mit zusätzlichen Schrägaufnahmen",
      "befund": "Harmonische Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander normal. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt begrenzt. Die Abgänge der Bogenwurzeln und die Dorn-, Quer- und Gelenkfortsätze sind regulär konfiguriert. Die Zwischenwirbelräume und der Spinalkanal sind normal weit. Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander. In den abgebildeten Weichteilen kein Hinweis auf Fremdkörper oder Verkalkungen.",
      "dazu": "Regelrechte Ausbildung der Interartikularportionen und der Wirbelbögen ohne Nachweis eines spaltförmigen Defektes. Die Processus articulares sind anatomisch normal geformt. Die artikulierenden Flächen sind glatt und scharf abgrenzbar und stehen normal weit zueinander.",
-     "ergebnis": "Regelrechte Darstellung der LWS. Regelrechte Darstellung der Interartikularportionen der LWK."
+     "ergebnis": "Regelrechte Darstellung der LWS. Regelrechte Darstellung der Interartikularportionen der LWK.",
+     "titel_funktion": "Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Schrägaufnahmen"
     },
     "allein": {
      "titel": "Schrägaufnahmen der Lendenwirbelsäule",
@@ -2469,7 +2470,8 @@
       "wenn": "listhes|ventralverschieb|dorsalverschieb|gleit",
       "satz": "^Reguläre Stellung der LWS"
      }
-    ]
+    ],
+    "titel_abgleich": "^Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen und Schrägaufnahmen"
    },
    {
     "id": "bws-funktion",
@@ -2590,6 +2592,72 @@
      }
     ],
     "quelle": "Georg Riegler 26.12.2026 20:06 „alle 5 ja.“ – kaiscribe-gelerntes-einbauen-n3"
+   },
+   {
+    "id": "hws-neuroforamina",
+    "grund": "halswirbelsäule_in_2_ebenen",
+    "titel_grund": "^Halswirbelsäule in 2 Ebenen",
+    "region": "HWS",
+    "region_wort": "hws|halswirbelsäule",
+    "leistung": "foramin|foramen|schräg|schraeg|schrg",
+    "wort": "(?:zusätzliche[nr]?\\s+)?(?:neuro-?\\s?foram(?:en|ina)-?\\s*aufnahmen?|schräg-?\\s*aufnahmen?)",
+    "titel_wort": "neuroforam",
+    "titel_abgleich": "^(?:Halswirbelsäule in 2 Ebenen mit .*Neuroforaminaaufnahmen|Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule)",
+    "abgleich_alle": true,
+    "kombi": {
+     "titel_dazu": " mit Neuroforaminaaufnahmen",
+     "dazu": "Pars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.",
+     "ergebnis": "Regelrechte Darstellung der HWS."
+    },
+    "allein": {
+     "titel_dazu": " mit Neuroforaminaaufnahmen",
+     "dazu": "Pars interarticularis und Processus articulares: Anatomisch normal geformt, glatt und scharf konturiert. Artikulierende Flächen normal weit zueinander.\nForamina intervertebralia: Normal geformt und regelrecht weit.",
+     "ergebnis": "Regelrechte Darstellung der HWS."
+    },
+    "weg": [
+     {
+      "wenn": "foramenstenos|foraminastenos|foramens?einengung|foraminalstenos|foraminale\\s+(?:stenos|enge)|(?:foram\\w*)[^.]{0,40}(?:eingeengt|verengt|einengung|enge\\b|stenos)|(?:einengung|stenos\\w*|enge)\\s+(?:de[sr]\\s+)?(?:neuro)?foram",
+      "satz": "^(?:Foramina intervertebralia: )?Normal geformt und regelrecht weit"
+     },
+     {
+      "wenn": "facettengelenk|facettenarthro|wirbelgelenk|spondylarthro|processus\\s+articular|gelenkfortsatz",
+      "satz": "^(?:Pars interarticularis und Processus articulares: )?Anatomisch normal geformt, glatt und scharf"
+     },
+     {
+      "wenn": "facettengelenk|facettenarthro|wirbelgelenk|spondylarthro|processus\\s+articular|gelenkfortsatz",
+      "satz": "^Artikulierende Flächen normal weit"
+     }
+    ],
+    "quelle": "Georg Riegler 27.12.2026 08:24 „7. Ja“ (Sheet Standardbefunde Röntgen Z18) – standardbefunde-ruecklauf-n3"
+   },
+   {
+    "id": "hand-kahnbein",
+    "grund": "handgelenk_in_2_ebenen",
+    "titel_grund": "^Handgelenk(?: rechts| links| beidseits)? in 2 Ebenen",
+    "region": "Handgelenk",
+    "region_wort": "handgelenke?s?",
+    "leistung": "navic|kahnbein|s[kc]aphoid",
+    "wort": "(?:kahnbein|navi[ck]ular(?:e)?|s[kc]aphoid)-?\\s*(?:serie|aufnahmen?)",
+    "titel_wort": "kahnbein",
+    "titel_abgleich": "(?:^|und )(?:Kahnbeinserie|Skaphoidaufnahme)",
+    "abgleich_alle": true,
+    "kombi": {
+     "titel_dazu": " und Kahnbeinserie",
+     "dazu": "Form, Größe und Stellung des Os scaphoideum sind normal.",
+     "ergebnis": "Regelrechte Darstellung des Handgelenkes{s}. Regelrechte Darstellung des Os scaphoideum."
+    },
+    "allein": {
+     "titel": "Kahnbeinserie",
+     "befund": "Form, Größe und Stellung des Os scaphoideum sind normal. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Nachweis einer pathologischen Konturunterbrechung. Die Gelenkflächen sind normal geformt sowie glatt und scharf begrenzt. Die mitabgebildeten Skelettanteile sind unauffällig. Unauffällige Weichteile.",
+     "ergebnis": "Regelrechte Darstellung des Os scaphoideum{s}."
+    },
+    "weg": [
+     {
+      "wenn": "(?:s[kc]aphoid|navi[ck]ular|kahnbein)\\w*[^.]*(?:fraktur|fissur|pseud(?:o|)arthros|nekros|infraktion|ausriss|disloz|zyst|fehlstell|deform)|(?:fraktur|fissur|pseudarthros|pseudoarthros|nekros|infraktion|ausriss|zyst\\w*|deform\\w*)[^.]*(?:s[kc]aphoid|navi[ck]ular|kahnbein)",
+      "satz": "^Form, Größe und Stellung des Os scaphoideum"
+     }
+    ],
+    "quelle": "Georg Riegler 27.12.2026 08:24 „7. Ja“ (Sheet Standardbefunde Röntgen Z32) – standardbefunde-ruecklauf-n3"
    }
   ]
  },

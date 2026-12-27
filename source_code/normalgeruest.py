@@ -559,7 +559,7 @@ HUEFT_TITEL = "Hüftgelenk{seite} in 2 Ebenen"
 SEITE_FEHLT = "{name}: Seite weder in der CAS-Leistung noch im Diktat – bitte prüfen (wird nicht geraten)"
 _SEITE = r"(?:\s+(?P<seite>rechts|links|beidseits))?"
 _KOMBI_ALT = re.compile(r"^(?:Beckenübersicht und Hüfte|Beckenübersicht und Hüftgelenke?|Beckenübersicht mit einseitiger "
-                        r"Hüftprothese|Becken a\.-p\. \(im Stand\) mit beidseitiger Hüftprothese|Beckenübersicht mit "
+                        r"Hüftprothese|Becken a\.-p\. \(im Stand\) mit (?:einseitiger|beidseitiger) Hüftprothese|Beckenübersicht mit "
                         r"beidseitiger Hüftprothese)" + _SEITE + r"(?:\s+in 2 Ebenen)?$"
                         # klassischer Weg (br.KOMBI_TITEL, Grundregel in der IB-Lab-Kette des Gerüsts) bzw. Prothesen-Kombi
                         r"|^Becken sowie Hüftgelenke? in 2 Ebenen" + _SEITE.replace("seite", "seite2")
@@ -582,7 +582,7 @@ def kombi_titel(seite=""):
 def titel_normieren(intern):
     """Titel nie „Hüftprothese …“ (→ „Hüftgelenk <Seite> in 2 Ebenen“), Kombi-Vorlagen → Kombi-Titel mit Seite.
     → (intern, [Änderung …])."""
-    zeilen, aend = (intern or "").split("\n"), []
+    zeilen, aend = br.isg_zahl(intern or "").split("\n"), []     # Georg 27.12.2026: ISG Mehrzahl bzw. Einzahl mit Seite
     for i, z in enumerate(zeilen):
         if not _ist_titel(z) or z.strip()[3:].strip() == br.RHO_TITEL:
             continue
@@ -663,6 +663,104 @@ def titel_seite_aus_diktat(intern, saetze):
         zeilen[i] = "## " + neu
         aend.append(f"{t} → {neu}")
     return "\n".join(zeilen), aend
+
+
+# standardbefunde-ruecklauf-n3 (Georg 27.12.2026 08:24, Becken mit einseitiger Hüftprothese): Georgs Satz „Zustand nach
+# beidseitiger Hüft-Totalendoprothese“ → mit der belegten Seite der Prothese (Leistung/Diktat), sonst „einseitiger“
+_TEP_EIN = "Zustand nach einseitiger Hüft-Totalendoprothese"
+_TEP_ERG = re.compile(r"Unauffällige HTEP\.")
+_TEP_ZUSTAND = re.compile(r"Zustand nach (?:ein|rechts|links)seitiger Hüft-Totalendoprothese \(Hüft-TEP\)\.")
+_TEP_ANDERE = "Hüftgelenk (nicht prothetisch versorgt):"
+_TEP_ANDERE_SATZ = "Glatte Gelenkflächen mit normal weitem Gelenkspalt."
+_TEP_NUR_NENNUNG = re.compile(r"(?:(?:zustand nach|z\.\s?n\.)\s+)?(?:\w+seitiger\s+)?(?:hüft-?\s?)?(?:totalendo)?(?:tep|prothese)\s*(?:rechts|links)?\s*"
+                              r"(?:regelrecht|unauffällig|o\.\s?b)?\.?", re.I)
+
+
+def tep_seite_setzen(intern, seite):
+    """Seite der einseitigen Hüftprothese (rechts/links) in Normalsatz und Normal-Ergebnis; ohne Seite unverändert."""
+    if seite not in ("rechts", "links") or _TEP_EIN not in (intern or ""):
+        return intern
+    teile = _abschnitte(intern)
+    for t in teile:
+        if any(_TEP_EIN in z for z in t["zeilen"]):
+            t["zeilen"] = [_TEP_ERG.sub(f"Unauffällige HTEP {seite}.", z.replace(
+                _TEP_EIN, f"Zustand nach {seite}seitiger Hüft-Totalendoprothese")) for z in t["zeilen"]]
+    return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip()
+
+
+def tep_becken_ergebnis(intern):
+    """Die Seite gehört zu Hüfte/Prothese, nie zum Becken: „Regelrechte Darstellung des Beckens rechts. Unauffällige HTEP“."""
+    return re.sub(r"(Regelrechte Darstellung des Beckens) (?:rechts|links|beidseits)(\. Unauffällige HTEP)", r"\1\2", intern or "")
+
+
+def tep_satz_ort(intern, saetze):
+    """Diktierter Satz zur Prothese ersetzt nicht den Normalsatz der NICHT operierten Hüfte, er steht beim Prothesen-Text
+    (bloße Nennung „TEP rechts.“ statt „Zustand nach …“, sonst dahinter)."""
+    if not _TEP_ZUSTAND.search(intern or ""):
+        return intern
+    zeilen = intern.split("\n")
+    for d in [x.strip() for x in saetze or [] if x.strip() and _PROTHESE_WORT.search(x)]:
+        j = next((j for j, z in enumerate(zeilen) if _TEP_ZUSTAND.search(z)), None)
+        i = next((i for i, z in enumerate(zeilen) if j is not None and i > j and z.strip().startswith(d)), None)
+        if i is None or any(re.match(r"##\s", z) for z in zeilen[j:i]):
+            continue
+        rest = zeilen[i].strip()[len(d):].strip()
+        zeilen[i] = rest if rest and "Keine Coxarthrosezeichen" not in rest else (
+            f"{_TEP_ANDERE} {_TEP_ANDERE_SATZ} {rest or 'Keine Coxarthrosezeichen.'}")
+        m = _TEP_ZUSTAND.search(zeilen[j])
+        neu = d if _TEP_NUR_NENNUNG.fullmatch(d) else m.group(0) + " " + d
+        zeilen[j] = zeilen[j][:m.start()] + neu + zeilen[j][m.end():]
+    return "\n".join(zeilen)
+
+
+def tep_seite_leistung(leistungen, templates):
+    """Seite der Prothesen-Leistung(en) laut CAS: genau eine Seite, sonst "" (nie raten)."""
+    s = set()
+    for d in leistungen or []:
+        l = _leistung_von(d if isinstance(d, dict) else vars(d), templates or {})
+        if l is not None and l.vorlage == "hüftprothese":
+            s.add(l.seite if l.seite in ("rechts", "links") else "")
+    return s.pop() if len(s) == 1 else ""
+
+
+_NUR_SEITE = re.compile(r"\s*(?:seite\s*:?\s+)?(?:rechts|links)\s*\.?\s*$", re.I)      # „Seite links.“ zur Prothesen-Aufnahme
+
+
+def nur_seite(ereignisse):
+    """Gesprochene Seiten-Ansagen („Seite links.“) – sie sind kein Befundsatz, belegen aber die Seite der Prothese."""
+    return [s for ev in ereignisse or [] if (ev or {}).get("art", "diktat") == "diktat"
+            for s in re.split(r"(?<=[.!?])\s+|\n", ev.get("text") or "") if _NUR_SEITE.match(s)]
+
+
+def tep_seite_aus_diktat(intern, saetze):
+    """Seite der Prothese aus dem Diktat: nur, wenn Sätze mit „TEP/Prothese“ genau eine Seite nennen („Coxarthrose links“ sagt
+    nichts über die Prothese – nie raten)."""
+    if _TEP_EIN not in (intern or ""):
+        return intern
+    seiten = set().union(*[_satz_seite(s) for s in saetze or [] if _PROTHESE_WORT.search(s) or _NUR_SEITE.match(s)] or [set()])
+    return tep_seite_setzen(intern, seiten.pop()) if len(seiten) == 1 else intern
+
+
+# „Iliosakralgelenk rechts a.-p.“ als eigener Satz = gesprochener Titel (eine Seite belegt), kein Befundsatz. Ein bloßer
+# einseitiger Befund („Arthrose des ISG rechts“) macht den Titel nicht einseitig – meist sind beide aufgenommen (Georg).
+_ISG_ANSAGE = re.compile(r"(?:^|(?<=[.!?\n])\s*)(?:röntgen\s+(?:de[sr]\s+)?)?(?:iliosa[kc]ralgelenke?s?|sa[kc]roiliakalgelenke?s?|isg)\s+"
+                         r"(?P<seite>rechts|links)(?:\s+(?:a\.?\s?-?\s?p\b\.?|ap\b))?\s*(?:[.:,\n]|$)\s*", re.I)
+
+
+def isg_ansage(intern, ereignisse):
+    """→ (intern, ereignisse): Titel nach der gesprochenen Untersuchung, die Ansage wird kein Befundsatz."""
+    if not re.search(r"(?m)^## Iliosakralgelenke a\.-p\.\s*$", intern or ""):
+        return intern, ereignisse
+    out = []
+    for ev in ereignisse or []:
+        text = (ev or {}).get("text") or ""
+        m = _ISG_ANSAGE.search(text) if (ev or {}).get("art", "diktat") == "diktat" and text else None
+        if m:
+            intern = br.isg_zahl(re.sub(r"(?m)^## Iliosakralgelenke a\.-p\.\s*$", f"## Iliosakralgelenk {m.group('seite').lower()} a.-p.", intern))
+            rest = text[m.end():]
+            ev = dict(ev, text=text[:m.start()] + (" " if text[:m.start()].strip() else "") + rest[:1].upper() + rest[1:])
+        out.append(ev)
+    return intern, out
 
 
 def _leistung_von(d, templates):
@@ -829,6 +927,88 @@ def funktion_zusammen(intern):
     return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip(), aend
 
 
+# standardbefunde-ruecklauf-n3 (Georg Sheet Z18/Z32, 27.12.2026 08:24 „7. Ja“): zwei Untersuchungen im selben Auftrag, für die
+# Georg EINEN Kombinationsbefund will – zusammengesetzt aus seinen Einzeltexten, jeder Satz nur einmal, nichts neu formuliert.
+# grund/zusatz = Muster der Titel, dazu = Anfänge der Zusatz-Sätze, die es im Grund-Text nicht gibt, davor = vor diesem Satz.
+KOMBI_ZWEI = (
+    {"grund": re.compile(r"^Halswirbelsäule in 2 Ebenen(?P<funktion> mit Funktionsaufnahmen)?$", re.I),
+     "zusatz": re.compile(r"^Schrägaufnahme/Neuroforaminaaufnahmen der Halswirbelsäule$", re.I),
+     "titel": lambda m, _s: "Halswirbelsäule in 2 Ebenen" + (" mit Funktionsaufnahmen und Neuroforaminaaufnahmen" if m.group("funktion")
+                                                             else " mit Neuroforaminaaufnahmen"),
+     "dazu": re.compile(r"^(?:Pars interarticularis und Processus articulares:|Foramina intervertebralia:)", re.I)},
+    {"grund": re.compile(r"^Handgelenk(?: (?P<seite>rechts|links|beidseits))? in 2 Ebenen$", re.I),
+     "zusatz": re.compile(r"^Kahnbeinserie(?: (?P<seite>rechts|links|beidseits))?$", re.I),
+     "titel": lambda _m, s: f"Handgelenk{' ' + s if s else ''} in 2 Ebenen und Kahnbeinserie",
+     "dazu": re.compile(r"^Form, Größe und Stellung des Os scaphoideum", re.I),
+     "nach": re.compile(r"^Die Stellung der einzelnen Handwurzelknochen", re.I)},
+)
+_KOMBI_VORLAGEN = (("halswirbelsäule_in_2_ebenen", "schrägaufnahme_der_halswirbelsäule"), ("handgelenk_in_2_ebenen", "naviculareserie"))
+
+
+def _seite_paar(a, b):
+    """Gemeinsame Seite zweier Untersuchungen: gleich bzw. eine ohne Seite → (True, Seite), sonst (False, "")."""
+    a, b = (a or "").lower(), (b or "").lower()
+    return (True, a or b) if not a or not b or a == b else (False, "")
+
+
+def kombi_zusammen(intern, templates):
+    """HWS (mit Funktion) + Neuroforamina bzw. Handgelenk + Kahnbeinserie → EIN Abschnitt. → (intern, [Änderung …])."""
+    teile, aend = _abschnitte(intern), []
+    norm = {_norm(z[a:e]) for g in _KOMBI_VORLAGEN for z in ((templates or {}).get(g[1]) or {}).get("body", "").split("\n")[1:]
+            for a, e in br.saetze_mit_lage(z)}
+    for r in KOMBI_ZWEI:
+        a = [(t, m) for t in teile for m in [r["grund"].match(t["titel"])] if m]
+        b = [(t, m) for t in teile for m in [r["zusatz"].match(t["titel"])] if m]
+        if len(a) != 1 or len(b) != 1:
+            continue
+        (ta, ma), (tb, mb) = a[0], b[0]
+        ok, seite = _seite_paar(ma.groupdict().get("seite"), mb.groupdict().get("seite"))
+        if not ok:
+            continue
+        ba, ea = _teil_befund_ergebnis(ta)
+        bb, eb = _teil_befund_ergebnis(tb)
+        dazu = []                                      # Zusatz-Sätze bzw. Eigenes (IB Lab, Vorbefund); Gleiches nur einmal
+        for z in bb:
+            if r["dazu"].match(z.strip()) and not r.get("nach"):
+                dazu.append(z)
+                continue
+            x = " ".join(z[p:e].strip() for p, e in br.saetze_mit_lage(z)
+                         if r["dazu"].match(z[p:e].strip()) or _norm(z[p:e]) not in norm)
+            if x and not re.fullmatch(r"[\wäöüß-]+:", x):
+                dazu.append(x)
+        if r.get("nach"):
+            for i, z in enumerate(ba):
+                st = [z[p:e].strip() for p, e in br.saetze_mit_lage(z)]
+                j = next((j for j, x in enumerate(st) if r["nach"].match(x)), None)
+                if j is not None:
+                    ba[i], dazu = " ".join(st[:j + 1] + dazu + st[j + 1:]), []
+                    break
+        wt = [z for z in ba if re.match(r"\s*(?:die\s+)?\w*\s*weichteil", z, re.I)]
+        ba = [z for z in ba if z not in wt]
+        erg, gesehen = [], set()
+        for z in ea + eb:
+            for x, e in br.saetze_mit_lage(z.strip()):
+                s = z.strip()[x:e].strip()
+                k = br.vorlage_normalisieren(s)
+                if s and k not in gesehen:
+                    gesehen.add(k)
+                    erg.append(s)
+        titel = r["titel"](ma, seite)
+        if seite and ma.groupdict().get("seite") is None:
+            erg = [re.sub(r"^(Regelrechte Darstellung des Handgelenkes)\.$", rf"\1 {seite}.", x) for x in erg]
+        if r.get("nach"):                              # Seite steht im Titel und beim Handgelenk
+            erg = [re.sub(r"^(Regelrechte Darstellung des Os scaphoideum) (?:rechts|links|beidseits)\.$", r"\1.", x) for x in erg]
+        neu = {"titel": titel, "zeilen": [f"## {titel}", "", "## Befund"] + ba + dazu + wt
+               + (["", "## Ergebnis", " ".join(erg)] if erg else [])}
+        i = min(teile.index(ta), teile.index(tb))
+        teile = [t for t in teile if t is not ta and t is not tb]
+        teile.insert(i, neu)
+        aend.append(f"{ta['titel']} + {tb['titel']} → {titel}")
+    if not aend:
+        return intern, []
+    return "\n\n\n".join("\n".join(t["zeilen"]).strip() for t in teile).strip(), aend
+
+
 def _aufnahmen_regeln(kuerzel=None, alle=False):
     """nur_befund_regeln.json → aufnahmen_vorlagen.vorlagen (nur Kürzel mit Schalter; alle=True: unabhängig davon)."""
     try:
@@ -864,6 +1044,9 @@ def _aufnahme_tauschen(intern, r, templates, allein=False):
             if x.strip():
                 rest.append(x)
         bef = [v["befund"]] + rest
+    elif "\n" in v.get("dazu", ""):                              # eigene Zeilen („Foramina intervertebralia: …“)
+        i = next((i for i, z in enumerate(bef) if re.match(r"\s*(?:die\s+)?\w*\s*weichteil", z, re.I)), len(bef))
+        bef = bef[:i] + v["dazu"].split("\n") + bef[i:]
     elif v.get("dazu"):
         i = next((i for i, z in enumerate(bef) if re.search(r"weichteil", z, re.I)), None)
         if i is None:
@@ -875,6 +1058,17 @@ def _aufnahme_tauschen(intern, r, templates, allein=False):
     else:
         return intern, False
     s_ = " " + seite.group(1).lower() if seite else ""
+    if v.get("titel_funktion") and FUNKTION_ZUSATZ.strip().lower() in t["titel"].lower():
+        # Georg Sheet Z47 (27.12.2026 „7. Ja“): LWS + Funktion + Schrägaufnahmen = EIN Befund, Weichteilsatz zuletzt
+        titel = v["titel_funktion"]
+        w = [z[a:e].strip() for z in bef[:1] for a, e in br.saetze_mit_lage(z) if re.search(r"weichteil", z[a:e], re.I)]
+        if w and rein and len(bef) > 1:
+            bef = [bef[0].replace(w[0], "").strip()] + bef[1:] + w[:1]
+        satz = re.findall(r"[^.]+\.", v["ergebnis"])
+        hat_e = {_norm(x) for x in satz}
+        eig = [z[a:e].strip() for z in erg for a, e in br.saetze_mit_lage(z)]
+        if any(_norm(x) in hat_e for x in eig):
+            erg = [" ".join([x.strip() for x in satz] + [x for x in eig if _norm(x) not in hat_e])]
     if _norm(re.sub(r"\s+(?:rechts|links|beidseits)(?=\.)", "", " ".join(erg))) in ("", _norm(grund.get("ergebnis") or "")):
         erg = [v["ergebnis"].replace("{s}", s_)]
     t["zeilen"] = [f"## {titel}", "", "## Befund"] + bef + ["", "## Ergebnis"] + erg
@@ -888,13 +1082,15 @@ def aufnahmen_abgleich(intern, diktiert, kuerzel=None):
     """Normalsätze der zusätzlichen Aufnahme, denen ein diktierter Befund widerspricht, fallen weg (bzw. „ersatz“);
     der Befund rückt an die Stelle des Normalsatzes, wenn er hinter dem Weichteil-Satz stünde."""
     regeln_ = _aufnahmen_regeln(kuerzel)
+    regeln_ = regeln_ + [r for r in _aufnahmen_regeln(alle=True) if r.get("abgleich_alle") and r not in regeln_]
     if not regeln_:
         return intern
     dik = [z[a:e].strip() for d in diktiert or () for z in (d or "").split("\n") for a, e in br.saetze_mit_lage(z)]
     dik = [d for d in dik if d and not _AUF_NEG.search(d)]
     teile, neu = _abschnitte(intern), False
     for t in teile:
-        r = next((r for r in regeln_ if t["titel"].lower().startswith(tuple(
+        r = next((r for r in regeln_ if r.get("titel_abgleich") and re.search(r["titel_abgleich"], t["titel"], re.I)
+                  or t["titel"].lower().startswith(tuple(
             (r[k].get("titel") or "\0").lower() for k in ("kombi", "allein"))) or (r["kombi"].get("titel_dazu")
             and t["titel"].lower().endswith(r["kombi"]["titel_dazu"].lower()))), None)
         if r is None:
@@ -930,6 +1126,20 @@ def aufnahmen_leistung(intern, leistungen, templates, kuerzel=None):
     return intern
 
 
+_FUNKTION_WORT = r"f[iu]nktions?-?\s*aufnahmen?"
+
+
+def _zwei_ansagen(text, wort):
+    """„LWS mit Funktionsaufnahmen und Schrägaufnahmen.“ → „LWS mit Funktionsaufnahmen. Schrägaufnahmen.“ (beide Reihenfolgen,
+    auch „Funktions- und Schrägaufnahmen“); nur eine Aufzählung von Aufnahmen, nie ein Befundsatz."""
+    ende = r"(?=\s*(?:$|[.,:!\n]))"
+    und = r"\s*(?:,|,?\s*(?:und|sowie|plus))\s+(?:mit\s+)?"
+    text = re.sub(rf"(?i)(mit\s+)f[iu]nktions?-?{und}({wort}){ende}", r"\1Funktionsaufnahmen. \2", text)
+    text = re.sub(rf"(?i)(mit\s+{_FUNKTION_WORT}){und}({wort}){ende}", r"\1. \2", text)
+    m = re.search(rf"(?i)(mit\s+{wort}){und}({_FUNKTION_WORT}){ende}", text)
+    return text[:m.end(1)] + ". " + text[m.start(m.lastindex):] if m else text
+
+
 def aufnahmen_ansage(intern, ereignisse, templates, kuerzel=None):
     """Angesagte zusätzliche Aufnahme im Diktat („LWS in 2 Ebenen mit Schrägaufnahmen.“, „Tunnelaufnahme rechts
     unauffällig.“) → Gerüst mit dem passenden Normalbefund, die Ansage selbst wird nie ein Befundsatz. Nur eine Ansage:
@@ -941,6 +1151,9 @@ def aufnahmen_ansage(intern, ereignisse, templates, kuerzel=None):
     for ev in ereignisse or []:
         text = (ev or {}).get("text") or ""
         if (ev or {}).get("art", "diktat") == "diktat" and text:
+            for r in regeln_:                                   # „mit Funktions- und Schrägaufnahmen“ = zwei Ansagen
+                if any(re.search(r["titel_grund"], t["titel"], re.I) for t in _abschnitte(intern)):
+                    text = _zwei_ansagen(text, r["wort"])
             for r in regeln_:
                 if not any(re.search(r["titel_grund"], t["titel"], re.I) for t in _abschnitte(intern)):
                     continue
@@ -986,7 +1199,8 @@ def titel_funktion(intern, region=""):
         return intern, ""
     t = zeilen[kand[0]].strip()[3:].strip()
     if "funktion" not in t.lower():
-        t = t + FUNKTION_ZUSATZ
+        m = re.match(r"^(\w+ in 2 Ebenen) mit (?:zusätzlichen )?((?:Schräg|Neuroforamina)aufnahmen)$", t, re.I)
+        t = f"{m.group(1)}{FUNKTION_ZUSATZ} und {m.group(2)}" if m else t + FUNKTION_ZUSATZ
         zeilen[kand[0]] = "## " + t
     return "\n".join(zeilen), t
 
@@ -1000,6 +1214,10 @@ def abschnitte_zahl(unters):
         n -= sum(1 for x in v if x == BECKEN_VORLAGE or x in HUEFT_VORLAGEN) - 1
     for grund, funk in cv.FUNKTION_VORLAGEN.values():
         if grund in v and funk in v:
+            n -= 1
+    for grund, zusatz in _KOMBI_VORLAGEN:              # HWS + Neuroforamina, Handgelenk + Kahnbeinserie = EIN Abschnitt
+        a, b = ([l for l in unters or [] if getattr(l, "vorlage", None) == x] for x in (grund, zusatz))
+        if len(a) == len(b) == 1 and _seite_paar(getattr(a[0], "seite", ""), getattr(b[0], "seite", ""))[0]:
             n -= 1
     return n
 
@@ -1053,6 +1271,9 @@ def geruest(leistungen, templates, ctx=None, ibl_bausteine=None, weg=(), mammo=F
         intern = ns.geruest_anpassen(intern, cas)
     intern, _t_aend = titel_normieren(intern)     # Georg 18.12.2026: nie „Hüftprothese“, Kombi-Titel mit Seite
     intern, _f_aend = funktion_zusammen(intern)   # Nachtrag 1: Funktionsaufnahmen = Titel-Zusatz der Wirbelsäule
+    intern, _z_aend = kombi_zusammen(intern, templates)      # Georg 27.12.2026: HWS + Neuroforamina, Handgelenk + Kahnbein
+    if kombi and _TEP_EIN in intern:                         # Georg 27.12.2026: Seite der Hüftprothese laut Leistung
+        intern = tep_becken_ergebnis(tep_seite_setzen(intern, tep_seite_leistung(leistungen, templates)))
     intern = aufnahmen_leistung(intern, roh or unters, templates, getattr(ctx, "kuerzel", None))   # Georg 26.12.2026
     hinweise += [h for h in seite_fehlt(intern) if h not in hinweise]
     # kaiscribe-normalsatz-endgueltig-n1: Gerüst beim Öffnen (IB-Lab-/Vorbefund-Befunde) → Normalsatz-Abgleich
@@ -1930,7 +2151,8 @@ def _weichteil_satz(s):
         return False
     return not br.has_pathology(s) or bool(re.match(r"\s*(?:regelrechte|unauffällige|normale)\s+weichteil\w*\s+ohne\b", s or "",
                                                     re.I)) \
-        or bool(re.match(r"\s*weichteil\w*\s*:\s*unauffällig\w*,?\s+ohne\b", s or "", re.I))   # n7 (RH92) Schräg-HWS
+        or bool(re.match(r"\s*weichteil\w*\s*:\s*unauffällig\w*,?\s+ohne\b", s or "", re.I)) \
+        or bool(re.match(r"\s*im bereich der weichteile kein\w*\b", s or "", re.I))       # Georg 27.12.2026: Beckentext
 
 
 _WT_BEFUND = re.compile(r"tendinosis\s+calcarea|kalkdepot|verkalk|kalzifi|gef[äa]ß-?sklerose|gefässsklerose|arteriosklerose|"
@@ -3919,6 +4141,18 @@ def _einheit_mm(text, kuerzel, h):
     return text, h
 
 
+# Georg 27.12.2026 (HWS + Neuroforamina als EIN Befund): die Zeilen der Neuroforaminaaufnahme widerlegt nur, was die Foramina,
+# die Gelenkfortsätze oder die Bogenwurzel betrifft – nicht eine Osteochondrose („Intervertebralraum“ ≠ „intervertebralia“)
+_NSA_FORAMEN = (
+    (re.compile(r"Pars interarticularis und Processus articulares:", re.I),
+     re.compile(r"facett|spond\w*arthr|artik|wirbelgelenk|gelenkfortsatz|lyse|listhes|pars\b|fraktur|spaltform|spaltbildung", re.I)),
+    (re.compile(r"Foramina intervertebralia:", re.I), re.compile(r"foram", re.I)))
+
+
+def _nsa_foramen_bleibt(zeile, eigen):
+    return any(kopf.match(zeile) and not any(rx.search(b) for b in eigen) for kopf, rx in _NSA_FORAMEN)
+
+
 def _normalsatz_abgleich(text, geschuetzt, entschieden=()):
     teile = _abschnitte(text)
     if not teile:
@@ -3958,6 +4192,8 @@ def _normalsatz_abgleich(text, geschuetzt, entschieden=()):
                 rumpf = _MARKE.sub("", xs) if _MARKE.match(xs) else xs
                 if not xs or _nsa_befund(xs) or any(xs in b or b in xs for b in eigen):
                     continue
+                if _nsa_foramen_bleibt(z.strip(), eigen):
+                    continue                   # Georg 27.12.2026: Neuroforamina-Zeilen bleiben neben Osteochondrose & Co.
                 neu, p_ = (None, None)
                 e_ = eigen
                 if _NSA_KONTUR.search(xs):     # Kortikalis glatt bleibt neben Arthrose-/K&L-Beschreibung (Georg-Soll)
@@ -4279,13 +4515,19 @@ def thorax_organ(satz):
 _FA_BEWEGUNG = re.compile(r"(?:(?:eingeschränkt|vermindert|reduziert|gehemmt|aufgehoben|verringert)\w*\s+(?:[a-zäöüß]+\s+)?"
                           r"(?:bewegungsausma|beweglichkeit|beweglichkeits|ausbiegung|flexion|anteflexion|retroflexion|reklination|"
                           r"inklination)|(?:bewegungsausma\w*|beweglichkeit)\b[^.]{0,60}(?:eingeschränkt|vermindert|reduziert|"
-                          r"gehemmt|aufgehoben|verringert)|bewegungseinschränkung|hypomobil|blockierung)", re.I)
+                          r"gehemmt|aufgehoben|verringert)|(?:eingeschränkt|vermindert|reduziert|aufgehoben)\w*\s+(?:beugefähigkeit|bewegungsumfang|"
+                          r"funktion)|(?:in|bei|unter)\s+(?:inklination|reklination|anteflexion|retroflexion|flexion|extension)\b[^.]{0,40}"
+                          r"(?:zunehm|zunahme|verstärk)|(?:zunehmend|zunahme|verstärkt)\w*\s+(?:in|bei|unter)\s+(?:maximaler\s+)?"
+                          r"(?:inklination|reklination|anteflexion|retroflexion|flexion|extension)|bewegungseinschränkung|hypomobil|blockierung)", re.I)
 _FA_INSTABIL = re.compile(r"instabil|gefügelockerung|hypermobil", re.I)
 _FA_GLEITEN = re.compile(r"listhes|gleiten|wirbelgleit|versatz|ventralverschieb|dorsalverschieb|ventralverlager|dorsalverlager|"
                          r"instabil|gefügelockerung|ventralversatz|retroposition", re.I)
 _FA_NEG = re.compile(r"(?:^|\s)(?:kein\w*|ohne|nicht)\s", re.I)
 _FA_NORMAL = re.compile(r"^(?:Regelrechte Ausbiegung\b|Das Bewegungsdiagramm ist normal|Regelrechte Stellung in maximaler\b)", re.I)
-_FA_NORMAL_INSTABIL = re.compile(r"^(?:Physiologische, gleichgerichtete Form|Physiologisches Treppenphänomen)\b", re.I)
+# Georg 27.12.2026 (standardbefunde-ruecklauf-n3): auffällige Funktionsaufnahme → KEIN Normalsatz dazu bleibt stehen, auch
+# Treppenphänomen und Bandscheibenfächer nicht (bisher nur bei Instabilität)
+_FA_NORMAL_INSTABIL = re.compile(r"^(?:Physiologische, gleichgerichtete Form|Physiologisches Treppenphänomen|Reguläre Form bei beiden "
+                                 r"Beugeaufnahmen)\b", re.I)
 _FA_KEIN_GLEITEN = re.compile(r"^Keine pathologischen? Ventral-?\s*(?:oder|und|bzw\.)\s*Dorsal", re.I)
 
 
@@ -4338,14 +4580,14 @@ def funktionsaufnahmen_abgleich(text, diktiert):
             kopf, rest = (m.group(0), z[m.end():]) if m else ("", z)
             if re.match(r"\s*Bewegungsdiagramm:", z, re.I):
                 zeile = zi
-                n_ = re.match(r"\s*normal(?:\.\s*|\s*$)", rest, re.I)
+                n_ = re.match(r"\s*(?:normal|Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7)(?:\.\s*|\s*$)", rest, re.I)
                 if auff and n_:
                     t["zeilen"][zi], neu = (kopf.rstrip() + " " + rest[n_.end():]).rstrip(), True
                 continue
             aus, pos = [], 0
             for a, e in br.saetze_mit_lage(rest, ordinal=True):
                 x = rest[a:e].strip()
-                weg = (auff and (_FA_NORMAL.match(x) or (_FA_NORMAL_INSTABIL.match(x) and any(_FA_INSTABIL.search(d) for d in auff)))) \
+                weg = (auff and (_FA_NORMAL.match(x) or _FA_NORMAL_INSTABIL.match(x))) \
                     or (gleit and _FA_KEIN_GLEITEN.match(x))
                 if weg:
                     aus.append(rest[pos:a])

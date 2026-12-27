@@ -156,6 +156,37 @@ def titel_mit_seite(titel, raw):
     return titel + " " + seite
 
 
+# standardbefunde-ruecklauf-n3 (Georg 27.12.2026 08:24 „Wenn beide mehrzahl, meist sind es beide“): ISG-Röntgen – beide bzw.
+# ohne Seitenangabe „Iliosakralgelenke a.-p.“ (nie „beidseits“ dahinter), nur eine Seite „Iliosakralgelenk rechts a.-p.“
+# samt Normalsatz und Ergebnis in der Einzahl (Sync: befundRegeln.ts isgZahl)
+_ISG_TITEL = re.compile(r"^##\s+Iliosa[kc]ralgelenke?(?:\s+(rechts|links|beidseits))?\s+a\.?-?\s?p\.?(?:\s+(rechts|links|beidseits))?\s*:?\s*$",
+                        re.I)
+
+
+def isg_zahl(report):
+    """Abschnitt „Iliosakralgelenke a.-p. <Seite>“ → Titel/Normalsatz/Ergebnis in Mehrzahl (beide) bzw. Einzahl mit Seite."""
+    if "iliosa" not in (report or "").lower():
+        return report
+    out, seite, drin = [], "", False
+    for z in report.split("\n"):
+        k = z.strip()
+        if k.startswith("## ") and k[3:].strip().rstrip(":").lower() not in ("befund", "ergebnis"):
+            m = _ISG_TITEL.match(k)
+            drin = m is not None
+            if drin:
+                seite = (m.group(1) or m.group(2) or "").lower()
+                seite = "" if seite == "beidseits" else seite
+                z = f"## Iliosakralgelenk {seite} a.-p." if seite else "## Iliosakralgelenke a.-p."
+        elif drin and seite:
+            z = z.replace("Die Gelenkflächen der Iliosakralgelenke sind", "Die Gelenkflächen des Iliosakralgelenkes sind")
+            z = re.sub(r"Regelrechte Darstellung der Iliosakralgelenke(?: (?:rechts|links))?\.",
+                       f"Regelrechte Darstellung des Iliosakralgelenkes {seite}.", z)
+        elif drin:
+            z = z.replace("Regelrechte Darstellung der Iliosakralgelenke beidseits.", "Regelrechte Darstellung der Iliosakralgelenke.")
+        out.append(z)
+    return "\n".join(out)
+
+
 # ── Regionen-Trenner ─────────────────────────────────────────────────────────
 # Gruppe → Wortformen (ganze Wörter). Teilstrukturen derselben Untersuchung (Finger in der
 # Hand, Zehe im Fuß) teilen sich die Gruppe → trennen nicht. Regionen ohne Seite (Wirbelsäule, Becken, Thorax …):

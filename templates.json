@@ -66,7 +66,7 @@
   },
   "iliosakralgelenke_a-p": {
     "display_name": "Iliosakralgelenke a.-p.",
-    "body": "Iliosakralgelenke a.-p.\n\nDie Gelenkflächen des Iliosakralgelenkes sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.",
+    "body": "Iliosakralgelenke a.-p.\n\nDie Gelenkflächen der Iliosakralgelenke sind regulär geformt. Ihre kortikalen Randkonturen sind normal breit, glatt und scharf begrenzt ohne pathologische Konturunterbrechung. Der Gelenkspalt ist allseits normal weit. Die mitdargestellten Anteile des Os ilium und Os sacrum sind anatomisch normal und symmetrisch geformt. Mineralgehalt und Knochenstruktur sind regelrecht. Unauffällige Darstellung der Weichteile ohne Hinweis auf Verkalkungen oder röntgenschattengebende Fremdkörper.",
     "ergebnis": "Regelrechte Darstellung der Iliosakralgelenke."
   },
   "kreuzbein_und_steißbein_in_2_ebenen": {
@@ -416,8 +416,8 @@
   },
   "sonografie_schilddrüse": {
     "display_name": "Sonografie Schilddrüse",
-    "body": "Sonografie Schilddrüse\n\nSchilddrüse: Beide Lappen normal groß, seitensymmetrisch. Isthmus unauffällig.\nParenchym: Homogen, echonormal. Keine fokalen Läsionen (Knoten oder Zysten). Keine Mehrperfusion in der Farbdoppler-Sonografie.\nUmgebung: Keine pathologisch vergrößerten Hals-Lymphknoten.",
-    "ergebnis": "Unauffälliger Befund der Schilddrüse."
+    "body": "Sonografie Schilddrüse\n\nBeide Schilddrüsenlappen von normaler Form und Größe. Der Isthmus normal breit. Gute Schluckverschieblichkeit. Farbdopplersonographisch keine Auffälligkeiten.",
+    "ergebnis": "Unauffälliger Befund."
   },
   "durchleuchtung:_ösophagus-breischluck": {
     "display_name": "Durchleuchtung: Ösophagus-Breischluck",
@@ -589,13 +589,13 @@
   },
   "beckenübersicht_und_hüfte": {
     "display_name": "Beckenübersicht und Hüfte",
-    "body": "Beckenübersicht und Hüfte\n\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nHüftgelenke: Gelenkflächen glatt und kongruent, Gelenkspalten normal weit. Keine Coxarthrosezeichen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nWeichteile: Unauffällig.",
+    "body": "Beckenübersicht und Hüfte\n\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.",
     "ergebnis": "Regelrechte Darstellung des Beckens und des Hüftgelenkes."
   },
   "beckenübersicht_mit_einseitiger_hüftprothese": {
-    "display_name": "Beckenübersicht mit einseitiger Hüftprothese",
-    "body": "Beckenübersicht mit einseitiger Hüftprothese\n\nBeckenschiefstand: Keiner. Keine signifikante Beinlängendifferenz.\nSkelett: Symmetrische Beckenform. Mineralgehalt und Knochenstruktur regelrecht. Kortikale Randkonturen glatt und scharf begrenzt, ohne pathologische Unterbrechungen.\nIliosakralgelenke und Symphysenspalt: Normal weit, glatt und scharf begrenzt.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.\nHüft-TEP (prothetisch versorgt): Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Regelrechte knöcherne Integration. Ungehinderte Abduktion.\nWeichteile: Keine pathologischen Verkalkungen.",
-    "ergebnis": "Regelrechte Lage der Hüftprothese ohne Lockerungszeichen."
+    "display_name": "Becken a.-p. (im Stand) mit einseitiger Hüftprothese",
+    "body": "Becken a.-p. (im Stand) mit einseitiger Hüftprothese\n\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleich hoch. Mineralgehalt und Knochenstruktur sind regelrecht. Zustand nach einseitiger Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation). Ungehinderte Abduktion. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum und die mitdargestellten Anteile der LWS sind unauffällig. Im Bereich der Weichteile keine pathologischen Verkalkungen oder röntgenschattengebende Fremdkörper.\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.",
+    "ergebnis": "Regelrechte Darstellung des Beckens. Unauffällige HTEP."
   },
   "beckenübersicht_mit_beidseitiger_hüftprothese": {
     "display_name": "Becken a.-p. (im Stand) mit beidseitiger Hüftprothese",
