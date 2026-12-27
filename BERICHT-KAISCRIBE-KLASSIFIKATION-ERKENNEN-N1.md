@@ -38,16 +38,18 @@ AO/OTA bleibt draußen (Georg 20:21), für später vorgemerkt. Diktierte Codes b
 - „Weichteilschwellung lateral.“ von Hand eingetragen, dann weiter diktiert: wird zu „Ansonsten weichteilschwellung lateral.“
 
 ## Stand Übung
-Noch nicht in der Übung. Freigabe-Prüfung und Einspielen sind am Mac gestartet; sie warten auf 3.35.98 und 3.35.99 und auf 15 Minuten Ruhe. Kontrolle samt Klick-Probe und Lehrbuch-Status: `kaiscribe-klassifikation-erkennen-n1-abschluss`.
+Stand 27.12.2026, 05:20: noch nicht in der Übung, dort läuft 3.35.98.
+- Freigabe um 02:06 rot, zwei Gründe. (1) 5 veraltete Vergleichstexte zur Wirbelsäule, behoben (2eb4f38). (2) 37 rote Browser-Fälle.
+- Die 37 lagen am Prüfwerkzeug, nicht am Programm: Es führte Klicks auf die Vorschlagszeile nicht aus (33 Fälle, auch KE-WEBER-C-DISTANZ-2), gab jedem Fall das Alter 60 und meldete kp-Fälle als rg an.
+- Behoben in 258d4df: Klicks werden ausgeführt, Alter je Fall, Vorschlagszeile wird mit dem Soll verglichen. Drei kp-Fälle laufen nicht mehr im Browser, weil kp dort Kompakt sieht; sie bleiben in der EXE-Kette. Programm-Code und Version unverändert.
+- Nachgeprüft: Übungsdienst 155/155 KE-Fälle = Soll (ohne Browser); im Browser 69/69 KE-Fälle grün.
+- Volle Freigabe samt Einspielen läuft seit 05:15 am Mac (`/tmp/freigabe-3.35.100c.log`), danach Live-Probe, Klick-Probe und Lehrbuch-Status im Folgejob `kaiscribe-klassifikation-erkennen-n1-abschluss2` (ab 07:15).
 
 ## Lehrbuch → Regeln (Status `aktiv` erst nach dem Einspielen)
 klassifikationen-automatisch-oder-nur-auf-nennung: ke-grundsatz,ke-genant,ke-genant-rueck,ke-meyerding,ke-weber,ke-weber-c-distanz,ke-salter-harris,ke-castellvi,ke-neer,ke-rockwood,ke-ohne,ke-vorschlag-garden,ke-vorschlag-einteilungen,ke-selten-beschreibung,ke-scheuermann
 
 ## Abschluss
-Die Klassifikation aus der Beschreibung ist fertig gebaut, in der Übung aber noch nicht. Die letzte Prüfung läuft, danach wird sie eingespielt, sobald dort 15 Minuten Ruhe ist.
-Automatisch gehen Genant, Meyerding, Weber, Salter-Harris, Castellvi, Neer und Rockwood.
-„Fraktur L1, Höhenminderung 30 Prozent, dorsale Wirbelkörperkante intakt.“ ergibt „Fraktur des LWK 1 (Genant Grad 2).“ Mit „ohne Genant“ bleibt der Grad weg.
-„Querverlaufende Fraktur des Femurhalses mit Abkippung nach medial.“ zeigt „Garden III“ als Vorschlagszeile: Klick übernimmt, zweiter Klick nimmt zurück.
-In 566 alten Übungsdiktaten kam keine einzige falsche automatische Einteilung vor.
-Nicht dabei: AO/OTA (für später vorgemerkt), Rockwood I und Meyerding ab 7 mm; Letzteres kommt nur als Vorschlag.
-Bitte gegenprüfen: Rockwood II unter 25 %, III bis 100 %, V darüber; Neer erst ab mehr als 1 cm oder 45°; Garden III schon bei Abkippung nach medial; Triplane als Salter-Harris IV.
+Die Klassifikation aus der Beschreibung ist noch nicht in der Übung. Dort läuft weiter 3.35.98.
+Die erste Prüfung war rot. Es lag am Prüfwerkzeug und an fünf veralteten Vergleichstexten, nicht am Programm. Beides ist behoben, die 69 nachgeprüften Fälle samt Klick auf die Vorschlagszeile sind im Browser grün.
+Die volle Prüfung läuft seit 05:15. Ist sie grün, wird 3.35.100 eingespielt, sobald in der Übung 15 Minuten Ruhe ist.
+Danach folgt die Klick-Probe in der echten Übung. Ab 07:15 wird nachgesehen, dann kommt die endgültige Meldung.
