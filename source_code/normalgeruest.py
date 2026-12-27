@@ -4386,7 +4386,8 @@ def platten_rest(*a):
     text, neu = bt.platten_rest(*a)
     text, neu2 = bt.dorn_rest(text, a[2], a[3], a[4])
     text, neu3 = bt.haltung_rest(text, a[2], a[3], a[4])
-    return text, neu + neu2 + neu3
+    text, neu4 = bt.listhese_rest(text, a[2], a[3], a[4])
+    return text, neu + neu2 + neu3 + neu4
 
 
 def _emphysem_jeder_grad(s, titel):

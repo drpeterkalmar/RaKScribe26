@@ -408,11 +408,14 @@ def _meyerding(a):
         if len(ist) > 1:
             continue
         seg = _segment(t) or ""
-        x = fund.setdefault(seg, {"proz": set(), "mm": [], "satz": s, "ger": False, "dikt": True})
+        x = fund.setdefault(seg, {"proz": set(), "mm": [], "satz": s, "ger": False, "dikt": True, "mm_dikt": False})
         x["ger"] = x["ger"] or bool(re.search(r"antero|ventro|ventral", ist[0]))
         x["dikt"] = x["dikt"] and s.dikt
         x["proz"] |= {grad_von(p, (25.5, 50, 75, 100)) for p in werte(t)}
-        x["mm"] += [w[1] if w[1] < 1e5 else w[0] + 1 for w in werte(t, "mm")] + [w[1] * 10 for w in werte(t, "cm") if w[1] < 1e5]
+        mm = [w[1] if w[1] < 1e5 else w[0] + 1 for w in werte(t, "mm")] + [w[1] * 10 for w in werte(t, "cm") if w[1] < 1e5]
+        if s.dikt:                                               # Maße zählen nur aus dem Diktat, nicht aus Sätzen der KI
+            x["mm"] += mm
+            x["mm_dikt"] = x["mm_dikt"] or bool(mm)
     if len(fund) == 1:
         x = next(iter(fund.values()))
         for t, s in nur_mm:
@@ -431,7 +434,7 @@ def _meyerding(a):
             continue
         mm = max(x["mm"], default=0)
         lws = seg[:1] == "L" or (not seg and re.search(r"lendenwirbel|\blws", a.titel, re.I))
-        if not mm or not lws or not isinstance(a.alter, (int, float)) or a.alter < 18 or not (x["ger"] and x["dikt"]):
+        if not mm or not lws or not isinstance(a.alter, (int, float)) or a.alter < 18 or not (x["ger"] and (x["dikt"] or x["mm_dikt"])):
             continue                                             # Kinder, unbekanntes Alter, Richtung nicht gesagt: kein Grad, auch kein Vorschlag
         g = _meyerding_mm(mm, seg, GESCHLECHT.get())
         if g is not None:

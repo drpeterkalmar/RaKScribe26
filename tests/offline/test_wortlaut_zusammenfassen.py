@@ -242,5 +242,35 @@ for t in ("Kein Infiltrat", "Infiltrat im linken Unterlappen rückgebildet", "Dy
     check(f"Infiltrat bleibt wie diktiert: {t}", bt._inf_zerlegen(t) is None, bt._inf_zerlegen(t))
 lk = {z["key"]: z for b in WM.liste()["blaetter"] for z in b["zeilen"] if z.get("zusatz")}
 check("Neubau der Liste behält die bestellten Zeilen", set(lk) == {IN, "knie|kniegelenk|lipohämarthros"} and {z["key"] for v in T.zusatz_zeilen().values() for z in v} == set(lk))
+# ── Nachträge 27.12.2026 19:44–19:51 (RH11, RH31): gleiche Namen, Deck-/Grundplatten, Symphyse, Meyerding aus mm ──
+d = stand()
+BA = "lws|dornfortsätze|nearthrosis interspinosa"
+d["texte"][BA] = zeile("Vermehrte Sklerosierung der Processus spinosi mit teilweisem interspinalem Kontakt der Processus spinosi <Höhe>.", "Arthrosis interspinalis Baastrup <Höhe>.", "2026-12-27T18:31:55")
+ablegen(d)
+for n in ("Morbus Baastrup", "Baastrup", "Baastrup-Phänomen", "Baastrup-Syndrom", "Kissing spine", "Nearthrosis interspinosa", "Arthrosis interspinosa", "Arthrosis interspinalis"):
+    for h in (" L1 bis S1", ""):
+        r = einzel(n + h + ".")
+        check(f"Baastrup: {n}{h}", f"teilweisem interspinalem Kontakt der Processus spinosi{h}. Ansonsten sind die Abgänge" in r and ergebnis(r).strip() == n + h + ".", r)
+for t in ("Kein Morbus Baastrup.", "V.a. Morbus Baastrup L4/L5.", "Morbus Baastrup fraglich.", "Zustand nach Morbus Baastrup L4/L5."):
+    r = einzel(t)
+    check(f"bleibt wie diktiert: {t}", "Kontakt der Processus" not in r and ergebnis(r).strip() in (t, "Regelrechte Darstellung der LWS."), r)
+REST = "Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar."
+for l in ("hws", "bws", "lws"):
+    for h in ({"hws": "C3 bis C5", "bws": "Th7/Th8", "lws": "L4/L5"}[l],):
+        for name, r in (("einzeln", einzel(f"Geringe Osteochondrose {h}.", l)), ("ganzes Diktat", ganz(f"Geringe Osteochondrose {h}.", [f"Geringe Osteochondrose {h}."], T.LEISTUNGEN[l]))):
+            check(f"Deck-/Grundplatten {l} {name}", f"Unschärfe der Deck- und Grundplatten. {REST}" in r and "Randkonturen sind einschließlich" not in r, r)
+r = einzel("Kein Hinweis auf Osteochondrose.")
+check("ohne auffällige Platte bleibt der Normalsatz", "Randkonturen sind einschließlich" in r and REST not in r, r)
+r = einzel("Streck-Keilhaltung, geringe Osteochondrose und uncovertebrale Gelenksarthrose C3 bis C5.", "hws")
+check("RH31 HWS", "1. Streck-Keilhaltung." in r and "Randosteophyten der Unkovertebralgelenke C3 bis C5." in r and "Normale Lordose" not in r, r)
+check("Symphyse: neuer Satz, alter im Verlauf", s[SD]["b"] == [WT.SYM_SATZ] and s[SD]["verlauf"][-1]["b"] == ALT["texte"][SD]["b"], s[SD])
+for t, g in (("Mäßiggradige degenerative Veränderungen des Symphysenspalts.", "Mäßiggradig vermehrte"), ("Degenerative Veränderungen der Symphyse.", "Vermehrte"), ("Symphysenspaltveränderungen.", "Vermehrte")):
+    r = einzel(t, leist=WM.liste()["leistungen"][WM.zeile(SD)["l"]])
+    check(f"Symphyse: {t}", f"Das Iliosakralgelenk regelrecht und normal weit. {g} Sklerosierung der angrenzenden Knochenkonturen" in r and "egenerative Veränderungen der Symphyse." in ergebnis(r) and "Symphysenspalt sind" not in r, r)
+for t, g, soll in (("Anterolisthese L5 versus S1 mit 9 mm", "w", "Anterolisthese L5/S1 um 9 mm (Meyerding Grad II)."), ("Anterolisthese L4 gegenüber L5 um 9 mm.", "m", "Anterolisthese L4/L5 um 9 mm (Meyerding Grad I)."),
+                   ("Retrolisthese L4/L5 um 9 mm.", "m", "Retrolisthese L4/L5 um 9 mm."), ("Anterolisthese L5/S1 um 9 mm, ohne Meyerding.", "w", "Anterolisthese L5/S1 um 9 mm.")):
+    r = einzel(t, uebung="rg", alter=50, geschlecht=g)
+    check(f"Meyerding aus mm: {t} ({g})", ergebnis(r).strip() == soll, r)
+
 print("ALLES GRÜN" if not fails else f"{fails} FEHLER")
 sys.exit(1 if fails else 0)

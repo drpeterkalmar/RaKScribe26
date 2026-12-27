@@ -1008,7 +1008,12 @@ def _klassifikationen(intern, lage):
     dikt = [d[a:e].strip() for d in lage.diktat() for a, e in br.saetze_mit_lage(d, ordinal=True)]
     gesetzt, lage.klass_fehlt = sb.klassifikation_ganz(teile, dikt, lage.normal, _n)
     lage.klass = {_n(x) for x in gesetzt}
-    return text_aus(teile) if gesetzt else intern
+    intern = text_aus(teile) if gesetzt else intern
+    if sb._bt.an():                                              # Rest-Sätze vor der Prüfung, sonst hält sie den Normalsatz für einen Widerspruch
+        for fn in (sb._bt.dorn_rest, sb._bt.haltung_rest, sb._bt.listhese_rest):
+            intern, neu = fn(intern, dikt, _teile, text_aus)
+            lage.klass |= {_n(x) for x in neu}
+    return intern
 
 
 def _fester_wortlaut(intern, lage):

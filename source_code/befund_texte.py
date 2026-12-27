@@ -622,7 +622,9 @@ def _ohne_satzzeichen(s, kennt):
     grenzen = [i for i in range(len(w)) if _anfang(w, i)] + [len(w)]
     aus, offen, i = [], 0, 0
     while i < len(w):
-        j = next((j for j in reversed(grenzen) if i < j <= i + 14 and i in grenzen and not _NICHT.search(" ".join(w[i:j])) and kennt(" ".join(w[i:j]))), None)
+        vor = re.sub(r"(?i)(?<!\w)(?:unauffällig|regelrecht|normal)\w*|:", " ", " ".join(w[offen:i]))      # „Kein Morbus Baastrup“, „V. a. …“
+        j = None if _NICHT.search(vor) or _STATUS.search(vor) else next(
+            (j for j in reversed(grenzen) if i < j <= i + 14 and i in grenzen and not (j < len(w) and _NICHT.match(w[j]) and not re.match("unauff|regelr|normal|kein|ohne", w[j], re.I)) and not _NICHT.search(" ".join(w[i:j])) and kennt(" ".join(w[i:j]))), None)
         if j is None:
             i += 1
             continue
@@ -781,6 +783,39 @@ def haltung_rest(text, dikt, teile_fn, text_fn):
 def _listhese(t):
     """„Anterolisthese L5 versus S1 mit 9 mm“ → „Anterolisthese L5/S1 um 9 mm“ (Georg 27.12.2026 19:49)."""
     return _LISTH_MM.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}/{m.group(4)}{m.group(5)} um ", gleiche_namen(t))
+
+
+_LISTH_SATZ = re.compile(r"(?P<d>(?:.*\s)?(?:antero|ventro|retro)listhes(?:e|is))\s+(?P<h>(?:C|Th|L)\d{1,2}/(?:C|Th|L|S)\d{1,2})(?P<m>\s+um\s+(?:ca\.\s+|etwa\s+)?\d+(?:[.,]\d+)?\s?(?:mm|cm))\.?$", re.I)
+
+
+def listhese_rest(text, dikt, teile_fn, text_fn):
+    """Diktiertes Maß der Listhese steht auch im Ergebnis („Anterolisthese L5/S1 um 9 mm“); im Befund dasselbe,
+    nie ein geschätzter Prozentwert."""
+    saetze_ = [(m, " ".join(x.split()).rstrip(".") + ".") for x in dikt for m in [_LISTH_SATZ.match(" ".join(x.split()))] if m]
+    if not saetze_:
+        return text, []
+    teile, neu = teile_fn(text), []
+    prozent = any(re.search(r"%|prozent", x, re.I) for x in dikt)
+    for t in teile:
+        for teil in ("befund", "ergebnis"):                       # „… von 8 mm“, „L5 gegenüber S1 mit 8 mm“ der KI
+            for j, x in enumerate(t[teil]):
+                y = _listhese(x)
+                if y != x:
+                    t[teil][j] = y
+                    neu.append(y)
+        for m, satz in saetze_:
+            art = re.search(r"antero|ventro|retro", m["d"], re.I).group(0)
+            gleich = lambda x, a=art, h=m["h"]: re.search(a + "listhes", x, re.I) and h.lower() in _listhese(x).lower().replace(" gegenüber ", "/")  # noqa: E731
+            for j, x in enumerate(t["ergebnis"]):
+                if gleich(x) and not re.search(r"\d\s?(?:mm|cm)", x) and re.fullmatch(r"[^.,;]*" + re.escape(m["h"]) + r"\.?", x.replace(" gegenüber ", "/"), re.I):
+                    t["ergebnis"][j] = satz
+                    neu.append(satz)
+            for j, x in enumerate(t["befund"]):
+                frei = art.lower() != "retro" and re.match(r"ventral(?:verschiebung|versatz|gleiten)\s", x, re.I) and m["h"].lower() in x.lower() and x not in dikt
+                if frei or gleich(x) and not prozent and re.search(r"%|prozent", x, re.I):      # die KI umschreibt oder schätzt
+                    t["befund"][j] = satz
+                    neu.append(satz)
+    return (text_fn(teile), neu) if neu else (text, neu)
 
 
 def _infiltrat_verbinden(je):

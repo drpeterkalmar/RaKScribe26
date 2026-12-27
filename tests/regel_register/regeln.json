@@ -6767,7 +6767,7 @@
   },
   {
    "id": "ke-meyerding",
-   "titel": "Meyerding aus dem Diktat, nur Anterolisthese: bis 25 % = I, 26–50 % = II, 51–75 % = III, 76–100 % = IV, darüber V. Aus mm nur LWS und ab 18 Jahren: bis 6 mm = I automatisch, ab 7 mm nur Vorschlag. Bei Funktionsaufnahmen zählt der größte Wert.",
+   "titel": "Meyerding aus dem Diktat, nur Anterolisthese: bis 25 % = I, 26–50 % = II, 51–75 % = III, 76–100 % = IV, darüber V. Aus mm siehe meyerding-aus-mm-immer (Georg 27.12.2026: kein Vorschlag mehr). Bei Funktionsaufnahmen zählt der größte Wert.",
    "quelle": "Georg Riegler 26.12.2026 17:02/17:25/17:31 („ja einbauen. Meyerding so übernehmen.“) – kaiscribe-klassifikation-erkennen-n1",
    "datum": "2026-12-26",
    "status": "ergänzt",
@@ -7269,6 +7269,64 @@
     ],
     "web_app/bericht_html_test.mjs": [
      "RH8: Nummern 1–3 markiert"
+    ]
+   }
+  },
+  {
+   "id": "meyerding-aus-mm-immer",
+   "titel": "Anterolisthese der LWS mit Maß in mm oder cm, Erwachsene: der Meyerding-Grad steht immer im Ergebnis (Maß geteilt durch die mittlere Tiefe der Deckplatte des unteren Wirbels, Frauen/Männer; CT-Werte PMC7886465). Diktierter Grad/Prozent geht vor, „ohne Meyerding“ lässt ihn weg; Retrolisthese, Kinder, unbekanntes Alter, HWS/BWS, verneint/fraglich ohne Grad. Im Befund nur das Maß.",
+   "quelle": "Georg Riegler 27.12.2026 19:49 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "def _meyerding_mm(",
+     "_TIEFE = "
+    ]
+   }
+  },
+  {
+   "id": "platten-nie-uneingeschraenkt",
+   "titel": "HWS, BWS, LWS: Ist eine Deck- oder Grundplatte auffällig, bleibt der Normalsatz nie uneingeschränkt stehen; nach der Beschreibung folgt „Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.“",
+   "quelle": "Georg Riegler 27.12.2026 19:50 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def platten_rest(",
+     "_PLATTEN_REST = "
+    ]
+   }
+  },
+  {
+   "id": "texte-gleiche-namen",
+   "titel": "Alle Namen derselben Diagnose ergeben denselben bestätigten Satz (Morbus Baastrup, Baastrup, -Phänomen, -Syndrom, Kissing spine, Nearthrosis/Arthrosis interspinosa/interspinalis; uncovertebrale Gelenksarthrose = Unkovertebralarthrose), mit und ohne Höhe; im Ergebnis steht der diktierte Name.",
+   "quelle": "Georg Riegler 27.12.2026 19:50 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "_GLEICH = (",
+     "def gleiche_namen("
+    ]
+   }
+  },
+  {
+   "id": "symphyse-degenerativ-beschreibung",
+   "titel": "Degenerative Veränderungen der Symphyse/des Symphysenspalts: Befund „<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt.“, Normalsatz „Das Iliosakralgelenk regelrecht und normal weit.“, Ergebnis „<Grad> degenerative Veränderungen der Symphyse.“; Grad nur aus dem Diktat.",
+   "quelle": "Georg Riegler 27.12.2026 19:49 – kaiscribe-wortlaut-zusammenfassen-n1",
+   "datum": "2026-12-27",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "tools/uebung/wortlaut_texte.py": [
+     "SYM_SATZ = "
+    ],
+    "source_code/befund_texte.py": [
+     "_GLEICH_SYM = "
     ]
    }
   }

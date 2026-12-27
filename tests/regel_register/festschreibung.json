@@ -292,6 +292,7 @@
   "listhesis-stellung-normalsatz",
   "mammo-sono-im-befund",
   "mehrfach-untersuchung",
+  "meyerding-aus-mm-immer",
   "nachbefund-nur-offene",
   "nb-befund-vorschau",
   "nb-diktat-ohne-vorlage-bleibt",
@@ -352,6 +353,7 @@
   "phlebo-km-standard",
   "phlebo-satzbibliothek",
   "phlebo-vorlage-cas",
+  "platten-nie-uneingeschraenkt",
   "punkt-satzende",
   "qualitaet-gate",
   "rh10-ergebnis-nur-diagnose",
@@ -409,9 +411,11 @@
   "spina-bifida-occulta-beschreibung",
   "stellung-zuerst",
   "stt-risiko-schreibraum",
+  "symphyse-degenerativ-beschreibung",
   "texte-befehl-uebernehmen",
   "texte-beide-richtungen",
   "texte-feste-woerter-kein-grad",
+  "texte-gleiche-namen",
   "texte-in-jedem-weg",
   "thorax-emphysem-jeder-grad",
   "thorax-infiltrat-va",
@@ -4189,12 +4193,12 @@
    "vermerk": ""
   },
   "KE-MEYERDING-4": {
-   "fp": "be8ffd4c4b0549b7",
-   "vermerk": ""
+   "fp": "1113733b360f16a5",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "KE-MEYERDING-5": {
-   "fp": "35b23bff262ea24a",
-   "vermerk": ""
+   "fp": "b81fafaaea52d326",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "KE-MEYERDING-6": {
    "fp": "6ef15c32047f1b29",
@@ -4205,8 +4209,8 @@
    "vermerk": ""
   },
   "KE-MEYERDING-GEGEN-2": {
-   "fp": "0d740cf90eea4aa4",
-   "vermerk": ""
+   "fp": "fd9ec5dabcf4ca2e",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "KE-MEYERDING-GEGEN-3": {
    "fp": "8e9376a1502f0be7",
@@ -5113,24 +5117,24 @@
    "vermerk": ""
   },
   "TZ-RH11-GANZ": {
-   "fp": "394651e35451da52",
-   "vermerk": ""
+   "fp": "608091af6b6cb4fd",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-RH11-EINZEL": {
-   "fp": "fab5f97f5c25365c",
-   "vermerk": ""
+   "fp": "876b9cd3ee870103",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-RH11-FREIE-KI": {
-   "fp": "48ead6a528546abb",
-   "vermerk": ""
+   "fp": "b7b7592279656add",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-RH1-GANZ": {
-   "fp": "50fd9c64bf9b7ef6",
-   "vermerk": ""
+   "fp": "904aaae0ffd79364",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-RH1-EINZEL": {
-   "fp": "f76e70b61d67f3ff",
-   "vermerk": ""
+   "fp": "7575072c3f961249",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-KLEINE-WIRBELGELENKE": {
    "fp": "05b3c86273ec280c",
@@ -5161,20 +5165,20 @@
    "vermerk": ""
   },
   "TZ-OSTEO-HWS-GANZ": {
-   "fp": "fc7a4d49c6941a83",
-   "vermerk": ""
+   "fp": "08803dae54a4486f",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-KOMBI-HWS": {
-   "fp": "faa30c365045b0f3",
-   "vermerk": ""
+   "fp": "f676b56bd11cfde5",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-KOMBI-FORAMEN": {
    "fp": "f0f768d30c931961",
    "vermerk": ""
   },
   "TZ-KOMBI-GRADE-GANZ": {
-   "fp": "ed7a3c2260a386f3",
-   "vermerk": ""
+   "fp": "de110080b4dedb66",
+   "vermerk": "Georg 27.12.2026 19:49/19:50 – kaiscribe-wortlaut-zusammenfassen-n1"
   },
   "TZ-UNKO": {
    "fp": "2aa1db7e4210f52e",
@@ -5314,6 +5318,102 @@
   },
   "TZ-EMPH-DEUTLICH": {
    "fp": "232abbcb341b6ae1",
+   "vermerk": ""
+  },
+  "TZ-RH31-HWS-GANZ": {
+   "fp": "d7debf3139615f28",
+   "vermerk": ""
+  },
+  "TZ-RH31-LWS-GANZ": {
+   "fp": "70243d31f661f3d3",
+   "vermerk": ""
+  },
+  "TZ-RH11-BECKEN": {
+   "fp": "b1b40c05c1509b6e",
+   "vermerk": ""
+  },
+  "TZ-SYM-OHNE-GRAD": {
+   "fp": "f2731d6935a29b1e",
+   "vermerk": ""
+  },
+  "TZ-SYM-NAME": {
+   "fp": "723df712b2df6724",
+   "vermerk": ""
+  },
+  "TZ-BAA-PHAENOMEN": {
+   "fp": "6609883198f417c4",
+   "vermerk": ""
+  },
+  "TZ-BAA-KISSING": {
+   "fp": "1d9e03bad07b6a96",
+   "vermerk": ""
+  },
+  "TZ-BAA-OHNE-HOEHE": {
+   "fp": "911d663cb4fc4cce",
+   "vermerk": ""
+  },
+  "TZ-BAA-VERNEINT": {
+   "fp": "b0026ef9a591cd9f",
+   "vermerk": ""
+  },
+  "TZ-MEY-L5S1-W-7": {
+   "fp": "e63172c4cee4552b",
+   "vermerk": ""
+  },
+  "TZ-MEY-L5S1-W-8": {
+   "fp": "c78670ec41ed2238",
+   "vermerk": ""
+  },
+  "TZ-MEY-L5S1-M-8": {
+   "fp": "83d364b37005bc08",
+   "vermerk": ""
+  },
+  "TZ-MEY-L5S1-M-9": {
+   "fp": "3599a4ece0910802",
+   "vermerk": ""
+  },
+  "TZ-MEY-L4L5-W-8": {
+   "fp": "411b6c954c382a2f",
+   "vermerk": ""
+  },
+  "TZ-MEY-L4L5-W-9": {
+   "fp": "41845295cd99554e",
+   "vermerk": ""
+  },
+  "TZ-MEY-L4L5-M-9": {
+   "fp": "a4a74a5cb9fa7d2e",
+   "vermerk": ""
+  },
+  "TZ-MEY-L4L5-M-10": {
+   "fp": "4ab90ed2f7770998",
+   "vermerk": ""
+  },
+  "TZ-MEY-VERSUS": {
+   "fp": "4758d379ecf2a4fe",
+   "vermerk": ""
+  },
+  "TZ-MEY-GEGENUEBER-CM": {
+   "fp": "95f4a114ce31b8e4",
+   "vermerk": ""
+  },
+  "TZ-MEY-OHNE-GESCHLECHT": {
+   "fp": "b1e460aa7e9fa54e",
+   "vermerk": ""
+  },
+  "TZ-MEY-GEGEN-DIKTIERT": {
+   "fp": "ff84883bc1982150",
+   "vermerk": ""
+  },
+  "TZ-MEY-GEGEN-OHNE": {
+   "fp": "e4dc1993ca6726d0",
+   "vermerk": ""
+  },
+  "TZ-MEY-GEGEN-ALTER": {
+   "fp": "06c74c008b230884",
+   "vermerk": ""
+  },
+  "TZ-MEY-GEGEN-FRAGLICH": {
+   "fp": "2678a8829824fc00",
    "vermerk": ""
   }
  },
