@@ -126,6 +126,7 @@ def soll_aufbauen(td):
         sys.exit("Web-Bau rot " + r.stderr[-500:])
     (basis / "konten.json").write_text(json.dumps({"kp": K.kennwort_hash("probe-kp"), "rg": K.kennwort_hash("probe-rg")}))
     ids = S.basis_bauen(str(basis))
+    _alter_je_fall(basis, S, ids)
     ablage = pathlib.Path(td) / "ablage"
     dienst = D.Dienst(str(basis), ablage=str(ablage))
     dienst.ks_prog = str(ROOT / "source_code")
@@ -133,6 +134,18 @@ def soll_aufbauen(td):
     srv = D.server(dienst, "127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/?uebung", ids
+
+
+def _alter_je_fall(basis, S, ids):
+    """Nur-Befund-Fälle: Alter wie im Soll-Fall (ohne Angabe unbekannt, wie soll_faelle.exe_ist) – basis_bauen setzt für das
+    Gerüst überall 60, damit rechnete der Dienst z. B. Meyerding aus mm auch bei „Alter 12“ (3.35.100, KE-MEYERDING-GEGEN)."""
+    p = pathlib.Path(basis) / "daten" / S.SOLL_TAG / "roh.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    alter = {ids[f["id"]]: f.get("alter") for f in S.faelle_lesen() if f.get("art") == "nurbefund" and f["id"] in ids}
+    for r in d["faelle"]:
+        if r["id"] in alter:
+            r["alter"] = alter[r["id"]]
+    p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
 
 
 def _ganz_je_fall(dienst, mit_ganz):
@@ -239,7 +252,52 @@ def _nb_markieren(pg, alt, nr=0):
     return ok
 
 
+def _klass_klick(pg, e, antworten):
+    """Klick auf die Vorschlagszeile (klassifikation-erkennen-n1): Zeile über die Kennung der letzten Dienst-Antwort finden
+    (Reihenfolge der Knöpfe = klass_vorschlag), klicken, Zustand prüfen → "" oder Grund."""
+    liste = (antworten[-1].json() if antworten else {}).get("klass_vorschlag") or []
+    i = next((n for n, k in enumerate(liste) if k.get("id") == e["id"]), None)
+    knoepfe = pg.locator(".nb-klass")
+    if i is None or knoepfe.count() != len(liste):
+        return f"Vorschlagszeile nicht da: {e['id']} ({knoepfe.count()} Knöpfe)"
+    if (knoepfe.nth(i).get_attribute("aria-pressed") == "true") == bool(e.get("an")):
+        return f"Vorschlagszeile schon im Zielzustand: {e['id']}"
+    knoepfe.nth(i).click(timeout=10000)
+    _nb_warten(pg)
+    liste = antworten[-1].json().get("klass_vorschlag") or []
+    if not any(k.get("id") == e["id"] and bool(k.get("aktiv")) == bool(e.get("an")) for k in liste):
+        return f"Klick ohne Wirkung: {e['id']}"
+    return ""
+
+
+def _klass_lesen(pg):
+    """Vorschlagszeilen, wie sie dastehen → [(übernommen?, Text)]."""
+    k = pg.locator(".nb-klass")
+    return [(k.nth(i).get_attribute("aria-pressed") == "true", " ".join(k.nth(i).inner_text().split())) for i in range(k.count())]
+
+
+def _klass_gleich(ist, soll):
+    """Soll-Zeilen („✓ “ = übernommen) = angezeigte Zeilen (davor „Vorschlag …: “ bzw. „✓ Übernommen …: “)."""
+    return len(ist) == len(soll) and all(
+        an == s.startswith("✓ ") and t.startswith("✓ Übernommen" if an else "Vorschlag")
+        and t.endswith(": " + " ".join(s.removeprefix("✓ ").split())) for (an, t), s in zip(ist, soll))
+
+
 def nb_soll_fall(pg, fa):
+    """Soll-Fall Nur Befund; schreibt dabei die Antworten des Dienstes mit (Kennungen der Vorschlagszeile)."""
+    antworten = []
+
+    def merken(r):
+        if r.url.endswith("/api/nurbefund") and r.request.method == "POST" and r.status == 200:
+            antworten.append(r)
+    pg.on("response", merken)
+    try:
+        return _nb_soll_fall(pg, fa, antworten)
+    finally:
+        pg.remove_listener("response", merken)
+
+
+def _nb_soll_fall(pg, fa, antworten):
     """kaiscribe-grundgeruest-bau-a: Ereignisse wie diktiert in die Nur-Befund-Zeile tippen (Markierung im Befund +
     Satz), dann Befundfeld/Notizen/Ziel/EOL lesen. „Fertig“ (EOL) als letztes Ereignis: Befundfeld davor lesen, danach
     muss die Abgabe erfolgt sein."""
@@ -255,12 +313,18 @@ def nb_soll_fall(pg, fa):
     if eol:
         evs = evs[:-1]
     for e in evs:
+        if e.get("art") == "klass":
+            grund = _klass_klick(pg, e, antworten)
+            if grund:
+                return feld_lesen(pg)[0], 0, {"grund": grund}
+            continue
         if e.get("art") == "ersetzen" and not _nb_markieren(pg, e["alt"], e.get("nr", 0)):
             return "", 0, {"grund": f"Markierung nicht gefunden: {e['alt'][:40]}"}
         pg.fill(".nb-tippen", e["text"])
         pg.press(".nb-tippen", "Enter")
         _nb_warten(pg)
     text, fett = feld_lesen(pg)
+    vorschlag = _klass_lesen(pg)
     notizen = [x.replace("📝 Notiz fürs Sekretariat:", "").strip() for x in pg.locator(".nb-notiz").all_inner_texts()]
     senf_nr = [int(t) for t in pg.locator(".nb-senf-punkt .nb-senf-nr").all_inner_texts() if t.strip().isdigit()]   # Teil B §8
     senf_falsch = [int(t) for t in pg.locator(".nb-senf-punkt.falsch .nb-senf-nr").all_inner_texts() if t.strip().isdigit()]
@@ -275,7 +339,8 @@ def nb_soll_fall(pg, fa):
             abgegeben = True
         except Exception:  # noqa: BLE001
             abgegeben = False
-    return text, fett, {"notizen": notizen, "ziel": ziel, "abgegeben": abgegeben, "senf_nr": senf_nr, "senf_falsch": senf_falsch}
+    return text, fett, {"notizen": notizen, "ziel": ziel, "abgegeben": abgegeben, "senf_nr": senf_nr, "senf_falsch": senf_falsch,
+                        "vorschlag": vorschlag}
 
 
 def schreibraum_lesen(pg, rh):
@@ -372,6 +437,8 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
                 gruende.append("Befundfeld ≠ Soll")
             if "soll_notizen" in fa and x.get("notizen") != list(fa["soll_notizen"]):
                 gruende.append(f"Notizen ≠ Soll: {x.get('notizen')}")
+            if "soll_vorschlag" in fa and not x.get("grund") and not _klass_gleich(x.get("vorschlag") or [], fa["soll_vorschlag"]):
+                gruende.append(f"Vorschlagszeile ≠ Soll: {x.get('vorschlag')}")
             if fa.get("soll_ziel") and x.get("ziel") != fa["soll_ziel"]:
                 gruende.append(f"Ziel ≠ Soll: {x.get('ziel')}")
             if isinstance(fa.get("senf"), dict) and not x.get("senf_nr"):

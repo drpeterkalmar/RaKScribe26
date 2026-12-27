@@ -37634,6 +37634,8 @@
   },
   {
    "id": "KE-SCHALTER-KP-1",
+   "browser": false,
+   "browser_grund": "kp angemeldet zeigt die Übung Kompakt, keine Nur-Befund-Ansicht; als rg angemeldet gälte der rg-Schalter. Geprüft in der EXE-Kette und im Übungsdienst mit uebung=kp",
    "herkunft": "Gegenprobe: kp angemeldet → aus – kaiscribe-klassifikation-erkennen-n1",
    "regeln": [
     "ke-grundsatz"
@@ -37697,6 +37699,8 @@
   },
   {
    "id": "KE-SCHALTER-KP-2",
+   "browser": false,
+   "browser_grund": "kp angemeldet zeigt die Übung Kompakt, keine Nur-Befund-Ansicht; als rg angemeldet gälte der rg-Schalter. Geprüft in der EXE-Kette und im Übungsdienst mit uebung=kp",
    "herkunft": "Gegenprobe: kp angemeldet → aus – kaiscribe-klassifikation-erkennen-n1",
    "regeln": [
     "ke-grundsatz"
@@ -37760,6 +37764,8 @@
   },
   {
    "id": "KE-SCHALTER-KP-3",
+   "browser": false,
+   "browser_grund": "kp angemeldet zeigt die Übung Kompakt, keine Nur-Befund-Ansicht; als rg angemeldet gälte der rg-Schalter. Geprüft in der EXE-Kette und im Übungsdienst mit uebung=kp",
    "herkunft": "Gegenprobe: kp angemeldet → aus – kaiscribe-klassifikation-erkennen-n1",
    "regeln": [
     "ke-grundsatz"
