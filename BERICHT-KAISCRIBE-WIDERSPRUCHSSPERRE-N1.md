@@ -33,3 +33,15 @@ Gebaut, geprüft, auf main. **Noch nicht in der Übung**; das macht `kaiscribe-w
 
 ## Regel (Register)
 widerspruchssperre
+
+## Einspielen (28.12.2026, 01:05 bis 01:35)
+**Zum Berichtszeitpunkt noch nicht in der Übung** (live: 3.35.106).
+
+- Version **3.35.109** (Tag auf bf1e4e7) mit Wortlautliste und Widerspruchssperre; Windows-Bau angestoßen.
+- 3.35.108 wird nicht eingespielt: Zwei Soll-Fälle waren bei der Testkorrektur ohne neuen Vermerk geändert worden, die Festschreibung ist damit rot (am Mac nachgeprüft). Vermerk nachgetragen, Erwartungen unverändert.
+- Kreuztest auf dem Stand: 54.021 Paare und 642 Diktate, 0 Widersprüche. Browser-Soll-Fälle ohne Browser mit den Texten von rg: 0 rot.
+- Echte KI (RH31 HWS und LWS, Rippenfraktur, Coxarthrose, unbekannte Diagnose; 0,15 $): kein Widerspruch, kein diktierter Befund verloren.
+- Gefunden und behoben: „Streck-Steilhaltung“ war der Sperre unbekannt (unnötiges „ansonsten“ und Prüfzeile). Testfall F14.
+- Freigabe am Mac seit 01:22 (/tmp/freigabe-3.35.109.log): Browser-Probe Sperre PC und Handy (`tools/uebung/e2e_widerspruch.py`, noch nie gelaufen), volle Freigabe, 15 Minuten Ruhe, Sicherung von rg.json, Einspielen bis 07:00.
+- Rest (Ergebnis, Abgleich, Beleg an der Übung, Lehrbuch-Status, Abschluss): `kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n3`, Nachtrag gesetzt, Start 04:00.
+
