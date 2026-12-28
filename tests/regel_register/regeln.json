@@ -6537,11 +6537,10 @@
   },
   {
    "id": "lb3-diagnose-bleibt",
-   "titel": "Ein diktiertes Wort wählt nur dann den Abschnitt, wenn es ganz aus Körper-/Untersuchungsteilen besteht („Kniegelenk rechts.“); jede andere Zusammensetzung mit einer Region („Magengeschwür“, „Rippenprellung“) ist ein Befund und bleibt stehen.",
-   "quelle": "Georg Riegler 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“, Auftrag Teil 1 – kaiscribe-gelerntes-einbauen-n3",
+   "titel": "Ein diktiertes Wort wählt nur dann den Abschnitt, wenn es ganz aus Körper-/Untersuchungsteilen besteht („Kniegelenk rechts.“); jede andere Zusammensetzung mit einer Region („Magengeschwür“, „Rippenprellung“) ist ein Befund und bleibt stehen. Gilt für rg (Nur Befund) und kp (Kompakt); Prüf-Hinweis nur in der Oberfläche, nie im Befundtext.",
+   "quelle": "Georg Riegler 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“, Auftrag Teil 1 – kaiscribe-gelerntes-einbauen-n3; kp: Peter 18.12.2026 „kp bitte auch an der kaiscribe evolution teilhaben lassen“, Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ – kaiscribe-kp-diagnose-bleibt-n1 (Karte 955)",
    "datum": "2026-12-26",
    "status": "ergänzt",
-   "nur_rg": "nur für Riegler; für kp aus, schaltet nur Peter ein (Karte 955)",
    "pruefwort": {
     "source_code/normalgeruest.py": [
      "def _region_wort(",

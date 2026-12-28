@@ -3,7 +3,7 @@
 
 1. Jedes Titelwort der Vorlagen ist ein bekanntes Regions-/Untersuchungswort (neue Vorlage mit neuem Wort → hier rot,
    dann normalgeruest._REGION_TEIL ergänzen – sonst stünde die Ansage als Befund im Text).
-2. Diagnose-Wörter mit einer Region darin sind nie Abschnittswahl; ohne Schalter (kp) bleibt es wie bisher.
+2. Diagnose-Wörter mit einer Region darin sind nie Abschnittswahl; ohne Schalter bleibt es wie früher.
 3. Sicherung nur_befund.diktat_fehlt: normales Ergebnis + verschwundener Satz → Prüf-Hinweis, sonst Ruhe."""
 import json
 import os
@@ -15,8 +15,10 @@ sys.path.insert(0, os.path.join(REPO, "source_code"))
 import cas_vorlagen as cv        # noqa: E402
 import normalgeruest as ng       # noqa: E402
 import nur_befund as nb          # noqa: E402
+import kompakt as kp             # noqa: E402
 
 fehler = []
+_AN = ng.diagnose_bleibt_an
 
 
 def ok(b, was):
@@ -47,7 +49,8 @@ for s in ("Kniegelenk rechts.", "Beckenübersicht stehend.", "HWS in 2 Ebenen.",
           "Kniegelnk rechts.", "Iliosakralgelenke.", "Schultergelenk rechts.", "Kniegelenk mit Patella-Defilee-Aufnahmen."):
     ok(ng._nur_region(s), f"Ansage „{s}“ wählt den Abschnitt nicht mehr")
 ng.diagnose_bleibt_an = lambda: False
-ok(ng._nur_region("Magengeschwür."), "ohne Schalter (kp) muss es wie bisher bleiben")
+ok(ng._nur_region("Magengeschwür."), "ohne Schalter muss es wie früher bleiben")
+ng.diagnose_bleibt_an = _AN
 
 N = "## Magen\n\n## Befund\nRegelrechter Magen.\n\n## Ergebnis\nUnauffälliger Befund."
 ok(len(nb.diktat_fehlt(["Teleangiektasie."], {}, N)) == 1, "Sicherung meldet den verschwundenen Satz nicht")
@@ -56,7 +59,22 @@ ok(not nb.diktat_fehlt(["Teleangiektasie."], {}, N.replace("Magen.\n\n## E", "Ma
 ok(not nb.diktat_fehlt(["Teleangiektasie."], {"Teleangiektasie.": "Regelrechter Magen."}, N), "umgeschriebener Satz steht da")
 ok(not nb.diktat_fehlt(["Kniegelenk rechts.", "Unauffällig.", "Kein Hinweis auf Tumor."], {}, N), "Ansage/Normal-Diktat meldet")
 an = json.load(open(os.path.join(REPO, "nur_befund_regeln.json"), encoding="utf-8"))["diagnose_bleibt"]["kuerzel"]
-ok("rg" in an, "Schalter diagnose_bleibt ohne rg")
+ok({"rg", "kp"} <= set(an), "Schalter diagnose_bleibt ohne rg/kp")
+
+# 4. kaiscribe-kp-diagnose-bleibt-n1 (Karte 955): kp nur dieser Teil – Georgs Reste, sein Wortlaut und die Widerspruchssperre
+#    bleiben bei ihm; der Prüf-Hinweis steht in Kompakt nur in der Oberfläche (Stand.hinweise), nie im Befundtext.
+R = json.load(open(os.path.join(REPO, "nur_befund_regeln.json"), encoding="utf-8"))
+R["widerspruchssperre"] = json.load(open(os.path.join(REPO, "widerspruch_zuordnung.json"), encoding="utf-8"))
+for k in ("diagnose_bleibt_zusatz", "klassifikation_wortlaut", "hausform", "widerspruchssperre"):
+    ok("rg" in R[k]["kuerzel"] and "kp" not in R[k]["kuerzel"], f"Schalter {k} darf nicht für kp gelten")
+hinweis = nb._FEHLT_HINWEIS.format("Teleangiektasie")
+echt, nb.diktat_fehlt = nb.diktat_fehlt, lambda *a: [hinweis]
+try:
+    st = kp.kette_rechnen(N, [{"art": "diktat", "text": "Magen."}], {}, kuerzel="kp")
+finally:
+    nb.diktat_fehlt = echt
+ok(hinweis in st.hinweise, "Kompakt (kp): Prüf-Hinweis fehlt in der Oberfläche")
+ok("Diktiert, steht" not in kp.kette_anzeige(st.text), "Kompakt (kp): Prüf-Hinweis steht im Befundtext")
 
 print("❌ ROT" if fehler else "✅ Diagnose bleibt: ok")
 sys.exit(1 if fehler else 0)

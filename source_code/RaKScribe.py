@@ -4921,7 +4921,7 @@ class RaKScribeApp(ctk.CTk):
                           text_color=RECORDING_RED if any("bitte prüfen" in h or "nicht in den CAS-Leistungen" in h
                                                           for h in self._cas_hinweise) else WARN_AMBER)
         if self._cas_hinweise:  # Prüfzeilen mit Diktat-Wortlaut („…“) nur als Zahl ins Protokoll (Umbau Schritt 23)
-            log("[CAS] Hinweis: " + " | ".join("Prüfzeile Satz-Zuordnung" if h.startswith("„") else
+            log("[CAS] Hinweis: " + " | ".join("Prüfzeile Satz-Zuordnung" if h.startswith(("„", "Diktiert, steht")) else
                                                "Prüfzeile unbekannter Begriff (Satz nicht übernommen)"
                                                if " nicht übernommen – " in h else h for h in self._cas_hinweise))
 

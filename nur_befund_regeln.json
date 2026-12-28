@@ -1899,7 +1899,14 @@
   ]
  },
  "diagnose_bleibt": {
-  "_doc": "kaiscribe-gelerntes-einbauen-n3 (Georg Riegler 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“): Abschnittswahl ist ein diktiertes Wort nur, wenn es ganz aus Körper-/Untersuchungsteilen besteht (normalgeruest._REGION_TEIL). Jedes andere Wort mit Region darin („Magengeschwür“, „Rippenprellung“) ist ein Befund und bleibt stehen. Dazu Sicherung: steht etwas Diktiertes weder im Befund noch im Ergebnis und das Ergebnis ist normal → Prüf-Hinweis. kuerzel = Ärzte mit dieser Regel (rg; kp erst mit Peters Wort, Karte 955). Rückweg: Liste leeren.",
+  "_doc": "kaiscribe-gelerntes-einbauen-n3 (Georg Riegler 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“): Abschnittswahl ist ein diktiertes Wort nur, wenn es ganz aus Körper-/Untersuchungsteilen besteht (normalgeruest._REGION_TEIL). Jedes andere Wort mit Region darin („Magengeschwür“, „Rippenprellung“) ist ein Befund und bleibt stehen. Dazu Sicherung: steht etwas Diktiertes weder im Befund noch im Ergebnis und das Ergebnis ist normal → Prüf-Hinweis. kuerzel = Ärzte mit dieser Regel (rg seit 26.12.2026; kp seit kaiscribe-kp-diagnose-bleibt-n1, Peter 18.12.2026 „kp bitte auch an der kaiscribe evolution teilhaben lassen“ und 19.12.2026 „Bitte kompaktmodus mitverbessern“, Karte 955). Der Prüf-Hinweis steht nur in der Oberfläche (Stand.hinweise → Kompakt-Fußleiste), nie im Befundtext. Rückweg: Kürzel herausnehmen.",
+  "kuerzel": [
+   "kp",
+   "rg"
+  ]
+ },
+ "diagnose_bleibt_zusatz": {
+  "_doc": "Lehrbuch-Reste aus kaiscribe-gelerntes-einbauen-n3 (Teil 2/3), die bis 3.35.114 am Schalter diagnose_bleibt hingen: „mit Mortise View“ und „seitliche Aufnahme“ sind Ansage, „Patella Typ …“ behält das Wort Patella, ein verneinter Satz mit Ort („Keine Verdickung des N. ulnaris in der Loge de Guyon“) steht nie im Ergebnis. Georgs Vorgaben, daher nur rg; für kp nicht freigegeben (Karte 955 umfasst nur Teil 1).",
   "kuerzel": [
    "rg"
   ]

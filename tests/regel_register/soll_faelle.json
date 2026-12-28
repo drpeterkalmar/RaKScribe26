@@ -32338,9 +32338,308 @@
    ],
    "art": "nurbefund",
    "kuerzel": "kp",
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nLeberraumforderung. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nLeberraumforderung.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Peter 18.12.2026 „kp bitte auch an der kaiscribe evolution teilhaben lassen“ und Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ – kaiscribe-kp-diagnose-bleibt-n1 (Karte 955): Diagnose bleibt jetzt auch bei kp stehen"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-1",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – Diagnose aus einem Wort bleibt in Kompakt stehen",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Magengeschwür."
+    }
+   ],
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Regelrechte Einmündung in einen normal gelegenen mittelweiten Magen mit glatten Konturen sowie unauffälligem Schleimhautrelief. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar. Magengeschwür.\n\n## Ergebnis\nMagengeschwür.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-GEGEN-1",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – reines Ansagewort: Befund bleibt normal",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Magen."
+    }
+   ],
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Regelrechte Einmündung in einen normal gelegenen mittelweiten Magen mit glatten Konturen sowie unauffälligem Schleimhautrelief. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-GEGEN-2",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – verneint: Ergebnis bleibt normal",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kein Magengeschwür."
+    }
+   ],
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Regelrechte Einmündung in einen normal gelegenen mittelweiten Magen mit glatten Konturen sowie unauffälligem Schleimhautrelief. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar. Kein Magengeschwür.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-GEGEN-3",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – ohne Diktat: Vorschlag beim Öffnen unverändert",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "oesophagus magenduodenum doppelkontrast",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "oesophagus_magenduodenum_doppelkontrast",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Oesophagus-Magenduodenum in Doppelkontrast\n\n## Befund\nNormale Oesophagus-Passage. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Regelrechte Einmündung in einen normal gelegenen mittelweiten Magen mit glatten Konturen sowie unauffälligem Schleimhautrelief. Gute Umformung. Der Bulbus duodeni gut entfaltbar, glatt begrenzt. Der Pylorus median gelegen. Die C-Schleife ohne Auffälligkeiten. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-2",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – Diagnose mit Seite bleibt in Kompakt stehen",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "knöcherner hemithorax rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rippenprellung rechts."
+    }
+   ],
+   "soll": "## Knöcherner Hemithorax rechts\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Hinweis auf pathologische Konturunterbrechung. Normale Breite der Kompakta. Anatomisch normale Form der Kostovertebral- bzw. Kostotransversalgelenke. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal. Rippenprellung rechts.\n\n## Ergebnis\nRippenprellung rechts.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-GEGEN-4",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – Ansage mit Seite: Befund bleibt normal",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "knöcherner hemithorax rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Rippen rechts."
+    }
+   ],
+   "soll": "## Knöcherner Hemithorax rechts\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Hinweis auf pathologische Konturunterbrechung. Normale Breite der Kompakta. Anatomisch normale Form der Kostovertebral- bzw. Kostotransversalgelenke. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nUnauffälliger Befund des knöchernen Hemithorax.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-GEGEN-5",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – ohne Diktat: Vorschlag beim Öffnen unverändert",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "knöcherner hemithorax rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Knöcherner Hemithorax rechts\n\n## Befund\nDas dargestellte Thoraxskelett ist nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Begrenzung der Kortikalis ohne Hinweis auf pathologische Konturunterbrechung. Normale Breite der Kompakta. Anatomisch normale Form der Kostovertebral- bzw. Kostotransversalgelenke. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nUnauffälliger Befund des knöchernen Hemithorax.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-GEGEN-6",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – „Thorax.“ bleibt Ansage",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Thorax."
+    }
+   ],
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-3",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – Ansage und Diagnose hintereinander",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Thorax. Lungenatelektase links."
+    }
+   ],
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Lungenatelektase links. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nLungenatelektase links.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
+  },
+  {
+   "id": "KP-DIAGNOSE-BLEIBT-GEGEN-7",
+   "herkunft": "Peter 19.12.2026 „Bitte kompaktmodus mitverbessern“ (Karte 955) – kaiscribe-kp-diagnose-bleibt-n1, Fall erfunden – ohne Diktat: Vorschlag beim Öffnen unverändert",
+   "regeln": [
+    "lb3-diagnose-bleibt",
+    "kp-gemeinsame-kette"
+   ],
+   "art": "kompakt",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [],
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "browser": false,
+   "browser_grund": "Kompakt-Kette nur in der EXE-Kette geprüft (die Browser-Probe öffnet Diktat-Fälle als rg bzw. kp nur beim Öffnen)"
   },
   {
    "id": "LB3-WS-BESCHREIBUNG-1",

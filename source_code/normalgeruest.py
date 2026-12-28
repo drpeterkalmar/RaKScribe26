@@ -1576,7 +1576,7 @@ def regionswort_weg(satz, titel):
     rest = " ".join(worte[i:]).lstrip(",;: ").strip()
     if not re.search(r"[A-Za-zÄÖÜäöüß]{3,}", rest) or _nur_region(rest):
         return s
-    if re.match(r"typ\b", rest, re.I) and diagnose_bleibt_an():   # „Patella Typ Wiberg III.“: ohne „Patella“ fehlt, was Typ III ist
+    if re.match(r"typ\b", rest, re.I) and diagnose_zusatz_an():   # „Patella Typ Wiberg III.“: ohne „Patella“ fehlt, was Typ III ist
         return s
     ts = titel_seite(titel)
     if seite and seite != ts:
@@ -1818,7 +1818,7 @@ _ORT_STICHWORT = re.compile(r"n\. ulnaris|(?:loge\s+(?:de\s+)?)?guyon\w*|anconeu
 def verneint_nur_ort(satz):
     """„Keine Verdickung des N. ulnaris in der Loge de Guyon.“: nur der Ort steht in den Stichwortlisten → nie ein
     Ergebnispunkt (rg). Zuordnung/Austausch des Normalsatzes im Befund bleiben unverändert."""
-    return bool(_NEG_NUR_ORT.match(satz or "")) and diagnose_bleibt_an() \
+    return bool(_NEG_NUR_ORT.match(satz or "")) and diagnose_zusatz_an() \
         and not ergebnisrelevant(_ORT_STICHWORT.sub(" ", satz))
 
 
@@ -2381,13 +2381,23 @@ def _region_wort(w):
                                and difflib.SequenceMatcher(None, w, x).ratio() >= 0.9 for x in _REGION_WORTE_VOLL)
 
 
-def diagnose_bleibt_an():
-    """Schalter nur_befund_regeln.json diagnose_bleibt (rg; kp nur mit Peters Wort)."""
+def _nb_schalter(name):
     try:
         import nur_befund as _nb   # noqa: PLC0415 (nur_befund importiert dieses Modul)
-        return bool(_nb._schalter_kuerzel(_nb.regeln().get("diagnose_bleibt") or {}, None))
+        return bool(_nb._schalter_kuerzel(_nb.regeln().get(name) or {}, None))
     except Exception:              # noqa: BLE001 — ältere Fassung/ohne Regeldatei: wie bisher
         return False
+
+
+def diagnose_bleibt_an():
+    """Schalter nur_befund_regeln.json diagnose_bleibt (rg; kp seit kaiscribe-kp-diagnose-bleibt-n1, Karte 955)."""
+    return _nb_schalter("diagnose_bleibt")
+
+
+def diagnose_zusatz_an():
+    """Schalter diagnose_bleibt_zusatz: Georgs Lehrbuch-Reste aus gelerntes-einbauen-n3 (Mortise/seitliche Aufnahme als
+    Ansage, „Patella Typ …“, verneinter Ort nie im Ergebnis) – nur rg."""
+    return _nb_schalter("diagnose_bleibt_zusatz")
 
 
 _MIT_MORTISE = re.compile(r",?\s*\b(?:mit|in|inklusive)?\s*\bmortise[-\s]*(?:view|aufnahme|projektion)?\b", re.I)
@@ -2400,9 +2410,9 @@ _AUFNAHME_ANSAGE = re.compile(r"\b(?:streng\s+)?(?:seitliche|laterale)[rn]?\s+(?
 
 def _nur_region(satz):
     """Satz nennt nur die Region (+ Füllwörter/Seite), z. B. „Kniegelenk rechts.“ – kein Befund."""
-    if _MIT_MORTISE.search(satz or "") and diagnose_bleibt_an():  # „Sprunggelenk rechts mit Mortise View.“ = Aufnahme, kein Befund
+    if _MIT_MORTISE.search(satz or "") and diagnose_zusatz_an():  # „Sprunggelenk rechts mit Mortise View.“ = Aufnahme, kein Befund
         satz = _MIT_MORTISE.sub(" ", satz)
-    if _AUFNAHME_ANSAGE.search(satz or "") and diagnose_bleibt_an():
+    if _AUFNAHME_ANSAGE.search(satz or "") and diagnose_zusatz_an():
         satz = _AUFNAHME_ANSAGE.sub(" ", satz)
     worte = [w.strip(",.;:()").lower() for w in (satz or "").split()]
     worte = [w for w in worte if w]
