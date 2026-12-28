@@ -26,6 +26,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HIER))
 BASIS = r"C:\RaK\kaiscribe_uebung\wortlaut"
 MAX_JE_LAUF = 20
+STUECK = 1600
 DATENSCHUTZ = "Bitte ohne Namen, Geburtsdatum oder Nummern. Dieser Kommentar wurde deshalb nicht ausgewertet."
 SYSTEM = """Du wertest Kommentare eines Radiologen zu EINER Zeile seiner Wortlautliste aus (Diagnose, Beschreibung im Befund, Ergebnis).
 Antworte NUR mit JSON-Liste: [{"id": "...", "antwort": "...", "vorschlag": [], "grad": "", "frage": ""}]
@@ -59,14 +60,21 @@ def holen(arzt):
 
 
 def ablegen(arzt, antworten, zeit):
-    """Erst .tmp, dann umbenennen: der Dienst liest nie eine halbe Datei."""
+    """In Stücken (Windows nimmt über ssh nur gut 8000 Zeichen je Befehl), dann .tmp umbenennen: der Dienst liest nie eine halbe Datei."""
     ordner = BASIS + "\\eingang"
     ziel = ordner + "\\" + arzt + "-" + re.sub("[^0-9]", "", zeit) + ".json"
     b = base64.b64encode(json.dumps({"antworten": antworten}, ensure_ascii=False).encode("utf-8")).decode()
-    aus = vm("New-Item -ItemType Directory -Force '" + ordner + "' | Out-Null; [IO.File]::WriteAllBytes('" + ziel + ".tmp',[Convert]::FromBase64String('" + b
-             + "')); Move-Item -Force '" + ziel + ".tmp' '" + ziel + "'; 'ABGELEGT'")
-    if "ABGELEGT" not in aus:
-        raise RuntimeError("Antwort nicht abgelegt")
+    stuecke = [b[i:i + STUECK] for i in range(0, len(b), STUECK)]
+    for n, teil in enumerate(stuecke):
+        ps = "$ErrorActionPreference='Stop'; "
+        if not n:
+            ps += "New-Item -ItemType Directory -Force '" + ordner + "' | Out-Null; "
+        ps += "[IO.File]::" + ("AppendAllText" if n else "WriteAllText") + "('" + ziel + ".b64','" + teil + "'); "
+        if n == len(stuecke) - 1:
+            ps += ("[IO.File]::WriteAllBytes('" + ziel + ".tmp',[Convert]::FromBase64String([IO.File]::ReadAllText('" + ziel + ".b64'))); "
+                   "Move-Item -Force '" + ziel + ".tmp' '" + ziel + "'; Remove-Item -Force '" + ziel + ".b64'; ")
+        if "ABGELEGT" not in vm(ps + "'ABGELEGT'"):
+            raise RuntimeError("Antwort nicht abgelegt")
 
 
 def neue(d):
