@@ -16,7 +16,7 @@ import { compileMisheard, misheardPromptBlock, applyMisheard, misheardHinweisZei
 import genPromptRaw from '../../radiology_prompt.txt?raw';
 // Umbau Schritt 21 (Gutachten P2-12): Versionsnummer aus der Datei /VERSION (eine Quelle für EXE, Web, Release)
 import appVersionRaw from '../../VERSION?raw';
-import { stripPromptMarker, ergebnisLueckenlos, nummernEdits, editsAnwenden, cursorNachEdits, sttWoerterBefund, sttWoerterAnschluss, type VorrangDaten } from './befundRegeln';
+import { stripPromptMarker, setUnnumUebung, ergebnisLueckenlos, nummernEdits, editsAnwenden, cursorNachEdits, sttWoerterBefund, sttWoerterAnschluss, type VorrangDaten } from './befundRegeln';
 import vorrangData from '../../vorlagen_vorrang.json';
 // Umbau Schritt 17: Vorlagen-Erkennung + Befundtitel (src/detect.ts); Bypass/Regeln nutzt src/pipeline.ts
 import { type TemplatesMap } from './detect.ts';
@@ -1351,6 +1351,7 @@ export default function App() {
   const ueStoppRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [ueAngemeldet, setUeAngemeldet] = useState<string>('');
   const [ueKuerzel, setUeKuerzel] = useState<string>(() => localStorage.getItem('uebung_kuerzel') || 'kp');
+  useEffect(() => { setUnnumUebung(UEBUNG_BASIS !== null && ueKuerzel === 'rg'); }, [ueKuerzel]);   // Übung rg: Vergleich und Beurteilbarkeit ohne Nummer (Georg 28.12.2026)
   const [ueKennwort, setUeKennwort] = useState<string>('');
   const [ueFehler, setUeFehler] = useState<string>('');
   const [ueTage, setUeTage] = useState<string[]>([]);

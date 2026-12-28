@@ -438,6 +438,20 @@
   "vorbefund-mammo-uebernahme",
   "vorbefund-standard-zustand-nach",
   "vorschlag-einarbeiten",
+  "wd-abdomen-ohne-arthrose",
+  "wd-beurteilbarkeit",
+  "wd-erguss-ganzbein",
+  "wd-genant-deckplatte",
+  "wd-hueft-tep-knie",
+  "wd-iblab-vorrang",
+  "wd-intima-media-grad",
+  "wd-knie-tep",
+  "wd-meyerding-beschreibung",
+  "wd-normvarianten",
+  "wd-nur-diktiertes",
+  "wd-symphyse",
+  "wd-vergleich",
+  "wd-widerspruch-liste",
   "wid-erguss",
   "wid-ki-pathologie",
   "widerspruch-andere-seite",
@@ -644,24 +658,24 @@
    "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "NB-UNVERAENDERT": {
-   "fp": "efac04a82dc813a2",
-   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
+   "fp": "e08cd39b68e90cbf",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NB-TAGESLISTE-ORDI": {
-   "fp": "8400ea99a443c4ee",
-   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
+   "fp": "dfca0230c815de91",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NB-UNVERAENDERT-DIKTAT": {
    "fp": "95ae61152b41e57c",
    "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-UNVERAENDERT-TEIL": {
-   "fp": "eb99a758dab6e21e",
-   "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1 (Georg „Normalsatzprüfung muss immer greifen“): Ganzbein „Gelenkspalten: Allseits regelrechte Weiten“ neben Gonarthrose raus | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss · Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
+   "fp": "89868e1ff25731de",
+   "vermerk": "20.12.2026 kaiscribe-normalsatz-endgueltig-n1 (Georg „Normalsatzprüfung muss immer greifen“): Ganzbein „Gelenkspalten: Allseits regelrechte Weiten“ neben Gonarthrose raus | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss · Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NB-UNVERAENDERT-MESSWERTE": {
-   "fp": "e2888a8ce9ab08bb",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss · Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
+   "fp": "5723eecb62d3b029",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss · Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NB-UNVERAENDERT-NACHLADEN": {
    "fp": "ce0b302d35f28e32",
@@ -728,16 +742,16 @@
    "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026: Schreibraum-Erwartung mit seinem bestätigten Gelenkerguss-Satz ergänzt (Nachtrag 28.12.2026, Grunderwartung unverändert)"
   },
   "NB-BIB-UNVERAENDERT": {
-   "fp": "2ef90f692b1745db",
-   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
+   "fp": "2febd7a1a6154237",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NB-BIB-SATZ-FALSCH": {
-   "fp": "713d5c8b2e96e9c0",
-   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "742f50ac537720be",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NB-BIB-SENF": {
-   "fp": "9b1678e989a8c80a",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende)"
+   "fp": "c8f86bb4b02e0b34",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): Regel 6 (Weichteil-Satz ans Textende); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "RH107-LAMA-ALTERSGRENZE": {
    "fp": "dfe5c1662f3740e7",
@@ -1032,8 +1046,8 @@
    "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "NB-BIB-REST-1712": {
-   "fp": "d49f7a0ab0f723bd",
-   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm)"
+   "fp": "4aba76a4c632793e",
+   "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NS-1NERV": {
    "fp": "c26e131653425e42",
@@ -1404,8 +1418,8 @@
    "vermerk": ""
   },
   "NB-N8-LK-RAUMFORDERUNG": {
-   "fp": "a00c4c117f68961f",
-   "vermerk": ""
+   "fp": "1b6c64d311129057",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NB-N8-HUEFTE-BEIDSEITS-TEP": {
    "fp": "3ef10b7a8bc8abdf",
@@ -2052,24 +2066,24 @@
    "vermerk": ""
   },
   "RH14-BEFUNDKONSTANZ-VERGLEICH": {
-   "fp": "2c534b267b55d234",
-   "vermerk": ""
+   "fp": "1d95a13d11013254",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "RH14-NUR-VERGLEICHSSATZ": {
-   "fp": "1e0ef25cd1cc6686",
-   "vermerk": ""
+   "fp": "3202dd0c84da2587",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "RH14-BEFUND-KONSTANZ-STT": {
-   "fp": "df39191b289f9e23",
-   "vermerk": ""
+   "fp": "c4f3acb4e115b9c9",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "RH14-KEINE-WESENTLICHE-AENDERUNG": {
    "fp": "934a4b3de9954c45",
    "vermerk": ""
   },
   "RH14-IDEM": {
-   "fp": "62f9e5c1be885bbd",
-   "vermerk": ""
+   "fp": "93bec9d47d24a93b",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "RH16-SENF-NACHDIKTAT-VERSCHMELZEN": {
    "fp": "118b9f9871fd7d76",
@@ -2416,8 +2430,8 @@
    "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: nur Regel-Zuordnung 3d/3e ergänzt, Soll unverändert; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "GANZ-RH14-VERGLEICH": {
-   "fp": "ea59375b408bde3c",
-   "vermerk": ""
+   "fp": "5bef5ba627eafb1b",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "GANZ-RH22-WURST": {
    "fp": "8c1184122930363e",
@@ -3036,8 +3050,8 @@
    "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-OSSIKEL-1": {
-   "fp": "58510bffff87489b",
-   "vermerk": ""
+   "fp": "d151a4ff33800cc0",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "LB2-OSSIKEL-GEGEN-1": {
    "fp": "f154cb5a55b910e9",
@@ -3300,8 +3314,8 @@
    "vermerk": ""
   },
   "LB2-IMT-1": {
-   "fp": "77dc939609557fe1",
-   "vermerk": ""
+   "fp": "8fe36e700fd17e83",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "LB2-IMT-GEGEN-1": {
    "fp": "b1302997cd1ae50d",
@@ -3952,8 +3966,8 @@
    "vermerk": ""
   },
   "LB3-NORMALSAETZE-BELEGT-1": {
-   "fp": "f81ee2165aac3dff",
-   "vermerk": "Georg Riegler 26.12.2026 (20:06): Soll-Text unverändert, nur Prüf-Kennzeichen ergänzt – die Symphysen-Beschreibung stammt aus dem Beschreibungs-Schritt; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "19c50335ec478779",
+   "vermerk": "Georg Riegler 26.12.2026 (20:06): Soll-Text unverändert, nur Prüf-Kennzeichen ergänzt – die Symphysen-Beschreibung stammt aus dem Beschreibungs-Schritt; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "LB3-NORMALSAETZE-BELEGT-2": {
    "fp": "37f7243461883c37",
@@ -4852,8 +4866,8 @@
    "vermerk": ""
   },
   "ZS-INTIMA-GEGEN-2": {
-   "fp": "791507693267fc25",
-   "vermerk": ""
+   "fp": "695cc501b778bc9a",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "ZS-INTIMA-1": {
    "fp": "3cf8b2e2ff0ca825",
@@ -5144,16 +5158,16 @@
    "vermerk": ""
   },
   "TZ-PUBIS-GRAD": {
-   "fp": "a3edaa10ee388a1d",
-   "vermerk": ""
+   "fp": "ce79c8faa29c0ac7",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "TZ-PUBIS-RUECK": {
-   "fp": "01638faa62338980",
-   "vermerk": ""
+   "fp": "cd77b1d640fda3b0",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "TZ-SYMPHYSE-NORMALSATZ": {
-   "fp": "26c605e772dea39d",
-   "vermerk": ""
+   "fp": "f42bb50bb236a30a",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "TZ-FACETTEN-HWS": {
    "fp": "f2e2c2cff1c7d962",
@@ -5332,16 +5346,16 @@
    "vermerk": ""
   },
   "TZ-RH11-BECKEN": {
-   "fp": "b1b40c05c1509b6e",
-   "vermerk": ""
+   "fp": "892531ccb9654b79",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "TZ-SYM-OHNE-GRAD": {
-   "fp": "f2731d6935a29b1e",
-   "vermerk": ""
+   "fp": "2d2ba82484ae60d0",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "TZ-SYM-NAME": {
-   "fp": "723df712b2df6724",
-   "vermerk": ""
+   "fp": "ca23abbe36e47e5e",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "TZ-BAA-PHAENOMEN": {
    "fp": "6609883198f417c4",
@@ -5501,6 +5515,346 @@
   },
   "BA-GRUNDSATZ": {
    "fp": "39bcbcbc3f75ecaf",
+   "vermerk": ""
+  },
+  "WD-OPT-ARTERIO": {
+   "fp": "853a60c453e393c7",
+   "vermerk": ""
+  },
+  "WD-OPT-ARTERIO-GESAGT": {
+   "fp": "58b02c31805420ab",
+   "vermerk": ""
+  },
+  "WD-OPT-MILZ-WERT": {
+   "fp": "d3a7ed40980f566a",
+   "vermerk": ""
+  },
+  "WD-OPT-MILZ-OHNE": {
+   "fp": "67ed41310efdd2d9",
+   "vermerk": ""
+  },
+  "WD-OPT-TYP": {
+   "fp": "61bdd8f1fe308d28",
+   "vermerk": ""
+  },
+  "WD-OPT-TYP-FEHLT": {
+   "fp": "59b3c0729848e475",
+   "vermerk": ""
+  },
+  "WD-OPT-SEHNE-FEHLT": {
+   "fp": "a9076f5ee038e2aa",
+   "vermerk": ""
+  },
+  "WD-OPT-SEHNE": {
+   "fp": "3219e31443266cca",
+   "vermerk": ""
+  },
+  "WD-OPT-HERNIE": {
+   "fp": "0a3aa3681bcd03f1",
+   "vermerk": ""
+  },
+  "WD-OPT-HERNIE-GESAGT": {
+   "fp": "f2fc9d42d236764e",
+   "vermerk": ""
+  },
+  "WD-OPT-TWERT": {
+   "fp": "56db52c2b28cfa00",
+   "vermerk": ""
+  },
+  "WD-OPT-TWERT-OSTEOPENIE": {
+   "fp": "e01d32d6af1e2255",
+   "vermerk": ""
+  },
+  "WD-OPT-FRIST": {
+   "fp": "5ebc0aef9552b588",
+   "vermerk": ""
+  },
+  "WD-OPT-FRIST-FEHLT": {
+   "fp": "18ff0444da9c6f5a",
+   "vermerk": ""
+  },
+  "WD-OPT-BIRADS": {
+   "fp": "99152a193e9e0606",
+   "vermerk": ""
+  },
+  "WD-OPT-BIRADS-FEHLT": {
+   "fp": "314dd6d2770dafa8",
+   "vermerk": ""
+  },
+  "WD-DENS": {
+   "fp": "b787e6031902b910",
+   "vermerk": ""
+  },
+  "WD-DENS-GEGEN": {
+   "fp": "98523c36873ec545",
+   "vermerk": ""
+  },
+  "WD-NIERE": {
+   "fp": "1aee5857e9384786",
+   "vermerk": ""
+  },
+  "WD-NIERE-GEGEN": {
+   "fp": "a39d2e2f40423ef0",
+   "vermerk": ""
+  },
+  "WD-HALLUX-GEWOELBE": {
+   "fp": "3cd2092b5dc500a4",
+   "vermerk": ""
+  },
+  "WD-HALLUX-GEGEN": {
+   "fp": "d7bde33d7410bea1",
+   "vermerk": ""
+  },
+  "WD-IMT-06": {
+   "fp": "c09cd430422b6127",
+   "vermerk": ""
+  },
+  "WD-IMT-09": {
+   "fp": "7dd3b6742fd2dff8",
+   "vermerk": ""
+  },
+  "WD-IMT-10": {
+   "fp": "bc6f31a1dc9619f0",
+   "vermerk": ""
+  },
+  "WD-IMT-13": {
+   "fp": "b29678425de888d0",
+   "vermerk": ""
+  },
+  "WD-IMT-14": {
+   "fp": "04b28b07ef22ac45",
+   "vermerk": ""
+  },
+  "WD-IMT-18": {
+   "fp": "c6c8db9e83142b66",
+   "vermerk": ""
+  },
+  "WD-IMT-19": {
+   "fp": "2124f986389d239d",
+   "vermerk": ""
+  },
+  "WD-IMT-6-MM": {
+   "fp": "d964cd3936bddfde",
+   "vermerk": ""
+  },
+  "WD-IMT-SEITEN": {
+   "fp": "d01ec2399ed3be6c",
+   "vermerk": ""
+  },
+  "WD-IMT-ZWISCHEN": {
+   "fp": "a3bdd6e1e2251286",
+   "vermerk": ""
+  },
+  "WD-IMT-GRAD-DIKTIERT": {
+   "fp": "97d48d4c1e94efbc",
+   "vermerk": ""
+  },
+  "WD-IMT-HYPERPLASIE-OHNE-GRAD": {
+   "fp": "86f667486e986b7a",
+   "vermerk": ""
+  },
+  "WD-NV-FABELLA": {
+   "fp": "d6e2604ad4d59750",
+   "vermerk": ""
+  },
+  "WD-NV-TRIGONUM": {
+   "fp": "fb933f25066f9b17",
+   "vermerk": ""
+  },
+  "WD-NV-SESAM": {
+   "fp": "db2ff134ed9c77c6",
+   "vermerk": ""
+  },
+  "WD-NV-MIT-DIAGNOSE": {
+   "fp": "05b06b99ba5dda53",
+   "vermerk": ""
+  },
+  "WD-NV-FRAKTUR": {
+   "fp": "9318de3f32902b16",
+   "vermerk": ""
+  },
+  "WD-NV-RIPPE": {
+   "fp": "fbc442bc96190184",
+   "vermerk": ""
+  },
+  "WD-NV-RIPPENPAAR": {
+   "fp": "5da1697013b3e3d7",
+   "vermerk": ""
+  },
+  "WD-NV-UEBERGANG": {
+   "fp": "904f635f26173986",
+   "vermerk": ""
+  },
+  "WD-NV-ACETABULI": {
+   "fp": "ca4a6bdcf864d735",
+   "vermerk": ""
+  },
+  "WD-NV-ULNA": {
+   "fp": "6703e39a036b2bf2",
+   "vermerk": ""
+  },
+  "WD-GENANT-PROZENT": {
+   "fp": "ae06668445391487",
+   "vermerk": ""
+  },
+  "WD-GENANT-OHNE": {
+   "fp": "880b173b083e842d",
+   "vermerk": ""
+  },
+  "WD-GENANT-UNFALL": {
+   "fp": "a634c310fcd6dd8c",
+   "vermerk": ""
+  },
+  "WD-GENANT-STURZ": {
+   "fp": "3757c4ea1940a4ca",
+   "vermerk": ""
+  },
+  "WD-GENANT-KEIN-TRAUMA": {
+   "fp": "36b38b8f63498638",
+   "vermerk": ""
+  },
+  "WD-SYM-PUBIS": {
+   "fp": "33288ab442ee6840",
+   "vermerk": ""
+  },
+  "WD-SYM-DEGEN": {
+   "fp": "3847224168e0b6a5",
+   "vermerk": ""
+  },
+  "WD-SYM-BESCHREIBUNG": {
+   "fp": "dc61ffe4078db20f",
+   "vermerk": ""
+  },
+  "WD-SYM-ISG": {
+   "fp": "e22c684779f97ec1",
+   "vermerk": ""
+  },
+  "WD-SYM-FREI": {
+   "fp": "b7000533f2172d73",
+   "vermerk": ""
+  },
+  "WD-SYM-SPRENGUNG": {
+   "fp": "ae07ef71e87abdac",
+   "vermerk": ""
+  },
+  "WD-SYM-NORMAL": {
+   "fp": "de6832d1d719817f",
+   "vermerk": ""
+  },
+  "WD-VGL-PROGREDIENZ": {
+   "fp": "105030b2ac89f848",
+   "vermerk": ""
+  },
+  "WD-VGL-REGREDIENZ": {
+   "fp": "ae02ccae3574b3e4",
+   "vermerk": ""
+  },
+  "WD-VGL-KONSTANZ-OHNE-VB": {
+   "fp": "3df8568eb96117e0",
+   "vermerk": ""
+  },
+  "WD-VGL-OHNE-DATUM": {
+   "fp": "be94b1cb86715a20",
+   "vermerk": ""
+  },
+  "WD-VGL-ANDERER-SATZ": {
+   "fp": "a48704e2cc036d29",
+   "vermerk": ""
+  },
+  "WD-BEURT-ALLEIN": {
+   "fp": "12cac88d5fbb7766",
+   "vermerk": ""
+  },
+  "WD-BEURT-PUNKTE": {
+   "fp": "6a028e78a9d05111",
+   "vermerk": "Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
+  },
+  "WD-BEURT-OHNE-URSACHE": {
+   "fp": "eaa771285492f89c",
+   "vermerk": ""
+  },
+  "WD-BEURT-NUR-ORGAN": {
+   "fp": "dbb6deae0b0838a3",
+   "vermerk": ""
+  },
+  "WD-IBL-PLANUS": {
+   "fp": "129d5212775fcc85",
+   "vermerk": ""
+  },
+  "WD-IBL-PLANUS-NICHT-GEMESSEN": {
+   "fp": "51b1fbed45c5eee5",
+   "vermerk": ""
+  },
+  "WD-IBL-OHNE": {
+   "fp": "a96b5f599b841b28",
+   "vermerk": ""
+  },
+  "WD-IBL-ACHSE": {
+   "fp": "d1da51f7390f9b7c",
+   "vermerk": ""
+  },
+  "WD-IBL-ACHSE-WERT": {
+   "fp": "b0a9f96d0bf3839d",
+   "vermerk": ""
+  },
+  "WD-IBL-ACHSE-ANDERS": {
+   "fp": "88457116f0196322",
+   "vermerk": ""
+  },
+  "WD-TEP": {
+   "fp": "330cb14d40458898",
+   "vermerk": ""
+  },
+  "WD-TEP-OHNE-STATUS": {
+   "fp": "b5e62288f8202304",
+   "vermerk": ""
+  },
+  "WD-TEP-LOCKERUNG": {
+   "fp": "b182407991dfa2b9",
+   "vermerk": ""
+  },
+  "WD-TEP-FRAKTUR": {
+   "fp": "1fc14022d19fb74e",
+   "vermerk": ""
+  },
+  "WD-HTEP-LISTE": {
+   "fp": "e743b1347ea8b02c",
+   "vermerk": ""
+  },
+  "WD-HTEP-KNIE": {
+   "fp": "05a085eecfd5154d",
+   "vermerk": ""
+  },
+  "WD-HTEP-KNIE-GEGEN": {
+   "fp": "d525c6967eea9d38",
+   "vermerk": ""
+  },
+  "WD-HTEP-GANZBEIN": {
+   "fp": "9f8710bd22a87bbd",
+   "vermerk": ""
+  },
+  "WD-LISTHESE": {
+   "fp": "19eaa9f9cfce88b2",
+   "vermerk": ""
+  },
+  "WD-LISTHESE-PROZENT": {
+   "fp": "598dc6d0e4680215",
+   "vermerk": ""
+  },
+  "WD-LISTHESE-OHNE": {
+   "fp": "7a97fc20a4456155",
+   "vermerk": ""
+  },
+  "WD-ERGUSS-GANZBEIN": {
+   "fp": "8b71344309046f08",
+   "vermerk": ""
+  },
+  "WD-ERGUSS-GANZBEIN-KEIN": {
+   "fp": "aaa42b6a8b387574",
+   "vermerk": ""
+  },
+  "WD-ABDOMEN-ARTHROSE": {
+   "fp": "1ca6620b20250fc6",
    "vermerk": ""
   }
  },

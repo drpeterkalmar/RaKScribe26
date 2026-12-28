@@ -1013,6 +1013,8 @@ def _klassifikationen(intern, lage):
         for fn in (sb._bt.dorn_rest, sb._bt.haltung_rest, sb._bt.listhese_rest):
             intern, neu = fn(intern, dikt, _teile, text_aus)
             lage.klass |= {_n(x) for x in neu}
+        intern, neu = sb._bt.durchsicht(intern, dikt, text_aus(lage.basis))
+        lage.klass |= {_n(x) for x in neu}
     return intern
 
 

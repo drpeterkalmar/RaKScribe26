@@ -18,6 +18,11 @@ IMMER an beiden Stellen + Fixture.
 import functools as _functools
 import re
 
+try:
+    import befund_texte as _bt        # Übungs-Schalter (QUELLE); ohne das Modul gilt überall der Ordi-Stand
+except ImportError:
+    _bt = None
+
 # ── Prompt-Versionierung ─────────────────────────────────────────────────────
 _MARKER_RE = re.compile(r"<!--\s*RAKSCRIBE_PROMPT_VERSION:\s*([\w.\-]+)\s*-->[ \t]*\r?\n?")
 
@@ -324,6 +329,25 @@ _UNNUM_RE = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hü
                        r"|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)"
                        r"|^(?:ACR|BI-?RADS)\s*:"
                        r"|^Anmerkung:", re.I)   # kaiscribe-georg-2011-n1 (Punkt 9): „Anmerkung: …“-Block
+
+
+_UNNUM_BASIS = _UNNUM_RE
+
+
+class _Unnummeriert:
+    """Ergebniszeile ohne Nummer? In der Übung (rg) dazu Befundprogredienz/-regredienz und die eingeschränkte Beurteilbarkeit
+    (kaiscribe-wortlaut-durchsicht-n1, Georg 28.12.2026); kp und Ordi wie bisher. Sync: befundRegeln.ts UNNUM_RE."""
+
+    @staticmethod
+    def match(s):
+        m = _UNNUM_BASIS.match(s)
+        if m or not _uebungstexte_an():
+            return m
+        return _bt.UNNUMMERIERT.match(s)
+
+
+_UNNUM_RE = _Unnummeriert()
+
 
 _SATZENDE = (".", "!", "?", ":", ";")
 _WERT_ZEILE = re.compile(r"^(?:ACR|BI-?RADS)\s*:\s*\S{1,6}$", re.I)   # Sync: befundRegeln.ts WERT_ZEILE
@@ -1342,13 +1366,17 @@ _ORDINAL_NACH = re.compile(r"\s+(?:erstens|zweitens|drittens|viertens|fünftens|
                            r"achtens|neuntens|zehntens)\b", re.I)
 
 
+def _uebungstexte_an():
+    return _bt is not None and _bt.an()
+
+
 def saetze_mit_lage(text, ordinal=False):
-    """→ _saetze_mit_lage (gemerkt; immer eine eigene Liste)."""
-    return list(_saetze_mit_lage(text or "", ordinal))
+    """→ _saetze_mit_lage (gemerkt; immer eine eigene Liste). In der Übung ist auch „Rudimentäre 12. Rippe“ ein Satz."""
+    return list(_saetze_mit_lage(text or "", ordinal, _uebungstexte_an()))
 
 
 @_functools.lru_cache(maxsize=8192)
-def _saetze_mit_lage(text, ordinal=False):
+def _saetze_mit_lage(text, ordinal=False, rippe=False):
     """Text → [(start, ende)] je Satz (nicht nach Abkürzungen wie „bzw.“, „a.-p.“, „z. B.“; Zeilen sind Grenzen).
     ordinal=True: „des 3. Fingers“ bleibt ein Satz (Zahl + Punkt nach Artikel/Präposition, danach ein Wort)."""
     out, start, i, n = [], 0, 0, len(text or "")
@@ -1360,6 +1388,10 @@ def _saetze_mit_lage(text, ordinal=False):
             start = i + 1
         elif ch in ".!?" and (i + 1 == n or text[i + 1] in " \n"):
             wort = re.split(r"[\s(/]", text[start:i])[-1].lower().strip("-.")
+            if rippe and ch == "." and re.fullmatch(r"\d{1,2}", wort or "-") and re.match(r" Ripp", text[i + 1:i + 6]) \
+                    and not re.search(r"(?:grad|typ|stadium|stufe|ziffer)\s+\d+$", text[start:i], re.I):
+                i += 1                          # kaiscribe-wortlaut-durchsicht-n1: „Rudimentäre 12. Rippe“, „eines rudimentären 12. Rippenpaares“
+                continue
             if ordinal and ch == "." and re.fullmatch(r"\d{1,2}", wort or "-"):
                 davor = re.split(r"\s+", text[start:i].strip())
                 if len(davor) >= 2 and davor[-2].lower().strip(",.") in _ORDINAL_VOR \

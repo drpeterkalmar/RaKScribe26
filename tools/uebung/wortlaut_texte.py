@@ -303,7 +303,9 @@ def fuer_browser(d):
 
 def _platzhalter(t):
     """Geschriebenes: nur bekannte Platzhalter dürfen spitze Klammern behalten."""
-    return re.sub(r"<(?!(?:Grad|Seite|Höhe|Wert|Strahl|K&L|Ort)>)|(?<!Grad)(?<!Seite)(?<!Höhe)(?<!Wert)(?<!Strahl)(?<!K&L)(?<!Ort)>", " ", t)
+    t = re.sub(r"[\[⟦⟨](Grad|Seite|Höhe|Wert|Strahl|Datum)[\]⟧⟩]", r"<\1>", t)
+    t = re.sub(r"(?<!\w)vom Datum(?!\w)", "vom <Datum>", t)
+    return re.sub(r"<(?!(?:Grad|Seite|Höhe|Wert|Strahl|K&L|Ort|Datum|Typ|Sehne)>)|(?<!Grad)(?<!Seite)(?<!Höhe)(?<!Wert)(?<!Strahl)(?<!K&L)(?<!Ort)(?<!Datum)(?<!Typ)(?<!Sehne)>", " ", t)
 
 
 def _form(neu, grad=True):

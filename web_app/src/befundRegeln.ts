@@ -212,7 +212,17 @@ const BULLET_RE = /^\s*[-*•–]\s+/;
 // v3.19.8 (Georg 17.11.2026, IB Lab FROG): ebenso „Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS …“.
 // v3.19.13 (Georg 18.11.2026, IB Lab HIPPO): auch „LCE = …“ / „AI = …“ / „CCD = …“. Sync: befund_regeln.py _UNNUM_RE
 // kaiscribe-schulter-ergebnis-n1 (Punkt 65): unnummeriert nur die Einleitung „Vergleich zur Voruntersuchung vom …:“
-export const UNNUM_RE = /^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hüft-Knie-Sprunggelenk-Winkel|^Weitere Winkelmessungen sind den KI-Auswertungsbildern|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)|^(?:ACR|BI-?RADS)\s*:|^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor|^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.]+)?\s*,?\s+(?:befundkonstanz|befund\s+konstan|konstanter\s+befund|unverändert|keine\s+(?:wesentliche\s+)?(?:befund)?änderung|im\s+wesentlichen\s+unverändert|gleichbleibend|stationär|stabil)[^\n]{0,40}$|^Anmerkung:/i;  // rh9-n2 Vergleichssatz unnummeriert (Georg 20.12.2026); kaiscribe-georg-2011-n1 (Punkt 9); ACR/BIRADS kein Punkt (kaiscribe-uebung-geruest-fehlt-n1)
+const UNNUM_BASIS = /^(?:im\s+)?vergleich\s+zu[rm]?\s+vor[^\n]*:$|^HKA = Hüft-Knie-Sprunggelenk-Winkel|^Weitere Winkelmessungen sind den KI-Auswertungsbildern|^(?:LCE|AI|CCD) = (?:lateraler Center-Edge|Acetabulumindex|Caput-Collum)|^(?:ACR|BI-?RADS)\s*:|^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor|^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.]+)?\s*,?\s+(?:befundkonstanz|befund\s+konstan|konstanter\s+befund|unverändert|keine\s+(?:wesentliche\s+)?(?:befund)?änderung|im\s+wesentlichen\s+unverändert|gleichbleibend|stationär|stabil)[^\n]{0,40}$|^Anmerkung:/i;  // rh9-n2 Vergleichssatz unnummeriert (Georg 20.12.2026); kaiscribe-georg-2011-n1 (Punkt 9); ACR/BIRADS kein Punkt (kaiscribe-uebung-geruest-fehlt-n1)
+// kaiscribe-wortlaut-durchsicht-n1 (Georg 28.12.2026): in der Übung (rg) stehen auch Befundprogredienz/-regredienz und die eingeschränkte
+// Beurteilbarkeit ohne Nummer vor dem ersten Punkt; kp und Ordi wie bisher. Sync: befund_texte.py UNNUMMERIERT, befund_regeln.py _Unnummeriert
+const UNNUM_UEBUNG = new RegExp([
+  String.raw`^(?:im\s+)?vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.\s]+)?\s*,?\s+(?:[a-zäöüß]+e\s+)?befund\s?(?:progredienz|regredienz|konstanz)\.?$`,
+  String.raw`^(?:[a-zäöüß]+\s+)?eingeschränkte\s+beurteilbarkeit(?:\s*,?\s+(?:aufgrund|wegen|bei|durch|infolge)\s[^.;:]{3,80})?\.?$`,
+  String.raw`^(?:aufgrund|wegen|bei|durch|infolge)\s+[^.;:]{3,60}\s+eingeschränkte\s+beurteilbarkeit\.?$`,
+  String.raw`^soweit\s+bei\s+eingeschränkter\s+beurteilbarkeit[^.;:]{0,90}\s+beurteilbar\s+unauffälliger\s+befund\.?$`].join('|'), 'i');
+let unnumUebung = false;
+export const setUnnumUebung = (an: boolean): void => { unnumUebung = an; };
+export const UNNUM_RE = { test: (z: string): boolean => UNNUM_BASIS.test(z) || (unnumUebung && UNNUM_UEBUNG.test(z)) };
 
 // v3.7.4 (Georg 09.10.): Ergebnis-Punkt beginnt groß und endet mit Punkt. Sync: befund_regeln.py satzform
 const SATZENDE = /[.!?:;]$/;

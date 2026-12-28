@@ -43,6 +43,7 @@ HERMES_PY = os.path.expanduser("~/.hermes/hermes-agent/venv/bin/python")
 
 OHNE = {"Erklärung", "Mammo", "DEXA"}           # Nachtrag 1 Punkt 5: Mammo/DEXA ausblenden (Wortlaut-Auto nie Mammo/DEXA)
 OHNE_REGION = {"Mammo", "DEXA"}
+OHNE_ZEILE = {("abdomen", "coxarthrose")}        # Georg 28.12.2026: Arthrose gehört nicht zum Abdomen
 SPALTE_DATUM = "Georg bestätigt"
 SPALTE_WORTLAUT = "Georg-Wortlaut"
 
@@ -195,7 +196,7 @@ def liste_bauen(werte, meta=None):
                 continue
             struktur = _zelle(z, sp.get("Struktur"))
             befund = _zelle(z, sp.get("Befund"))
-            if not befund:
+            if not befund or (region.lower(), befund.lower()) in OHNE_ZEILE:
                 continue
             beschr = _zelle(z, sp.get("Vorschlag Beschreibung")) or _zelle(z, sp.get("Standard-Beschreibung"))
             erg = _zelle(z, sp.get("Vorschlag Ergebnis")) or _zelle(z, sp.get("Ergebnis (gekoppelt)"))

@@ -2492,6 +2492,16 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
             sb.ERKENNEN.reset(marke_e)
 
 
+_VGL_DATUM = re.compile(r"^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)\s+vom\s+\d[\d.\s]*\d\s*,?\s+befund\s?konstanz\.?$", re.I)
+
+
+def _befehl_mit_vorbefund(vorbefund):
+    """„Im Vergleich zur Voruntersuchung vom 03.05.2025 Befundkonstanz.“ ohne vorhandenen Vorbefund ist ein diktierter Satz, kein Befehl:
+    er stünde sonst nirgends (kaiscribe-wortlaut-durchsicht-n1, nur Übung)."""
+    fehlt = ng._uebungstexte_an() and not (isinstance(vorbefund, dict) and str(vorbefund.get("text") or "").strip())
+    return lambda s: None if fehlt and _VGL_DATUM.match(" ".join((s or "").split())) else globals()["befehl"](s)
+
+
 def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
                   leistungen=None, antworten=None, kuerzel=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
@@ -2500,6 +2510,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     Teil B: senf = Senf-Ablage des Falls (§8 „Senf n übernehmen“), vorbefund = Vorbefund der Brücke (§9 „unverändert“),
     leistungen = CAS-Leistungen (Senf-Titel, Mammo)."""
     st = Stand(ziel=ziel_start if ziel_start in ZIELE else None)
+    befehl = _befehl_mit_vorbefund(vorbefund)
     intern = mammo_sperre_anwenden(intern, senf)   # §14: Vorschlag auffällig / Vara ≥ 76 → kein Mammo-Vorbefund
     punkte = senf_punkte(senf, leistungen) if senf else []
     st.stt_hinweise = senf_stt_hinweise(senf, leistungen) if senf else []

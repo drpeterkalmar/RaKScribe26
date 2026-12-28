@@ -7032,7 +7032,7 @@
   },
   {
    "id": "zs-intima-media",
-   "titel": "Intima-Media-Dicke: Zahl wörtlich wie diktiert (nie umrechnen); unter 0,9 mm Ergebnis „Unauffällig.“, wenn sonst nichts; ab 0,9 mm nie von selbst unauffällig.",
+   "titel": "Intima-Media-Dicke: Zahl wörtlich wie diktiert (nie umrechnen); unter 0,9 mm Ergebnis „Unauffällig.“, wenn sonst nichts; ab 0,9 mm nie von selbst unauffällig. In der Übung gilt seit 28.12.2026 wd-intima-media-grad (0,9 mm ist normal, ab 1,0 mm Grad).",
    "quelle": "Georg Riegler 27.12.2026 08:02/08:07 („1. Welche 6 Sätze? 2. Wenn es nur den Hallux valgus betrifft ja. Alle anderen Winkel nein. 3. Passt. 4. 0,6mm, 5 ja“ / „1-6 passt. … 1: mäßig. 2. Ab 11mm“) – kaiscribe-wortlaut-zehn-saetze-n1",
    "datum": "2026-12-27",
    "status": "ergänzt",
@@ -7316,7 +7316,7 @@
   },
   {
    "id": "symphyse-degenerativ-beschreibung",
-   "titel": "Degenerative Veränderungen der Symphyse/des Symphysenspalts: Befund „<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt.“, Normalsatz „Das Iliosakralgelenk regelrecht und normal weit.“, Ergebnis „<Grad> degenerative Veränderungen der Symphyse.“; Grad nur aus dem Diktat.",
+   "titel": "Degenerative Veränderungen der Symphyse/des Symphysenspalts: Befund „<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt.“, Normalsatz „Das Iliosakralgelenk regelrecht und normal weit.“, Ergebnis seit 28.12.2026 „<Grad> symphysäre Osteochondrose.“ (wd-symphyse); Grad nur aus dem Diktat.",
    "quelle": "Georg Riegler 27.12.2026 19:49 – kaiscribe-wortlaut-zusammenfassen-n1",
    "datum": "2026-12-27",
    "status": "ergänzt",
@@ -7383,6 +7383,212 @@
     ],
     "tests/offline/test_birads_auswahl.py": [
      "Schalter"
+    ]
+   }
+  },
+  {
+   "id": "wd-nur-diktiertes",
+   "titel": "Bestätigte Texte: Zahl, Frist, Typ, Sehne nur aus dem Diktat. „[…]“ in einer Vorlage steht nur im Befund, wenn dieser Teil diktiert ist (mit Platzhalter: wenn der Wert diktiert ist); <Typ> und <Sehne> kommen aus dem Diktat, ohne Sehne „Rotatorenmanschette“. Nie ein leerer Platzhalter im Befund.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def _nur_gesagtes(",
+     "def _r_platzhalter("
+    ]
+   }
+  },
+  {
+   "id": "wd-widerspruch-liste",
+   "titel": "Eigener Wortlaut eines Normalsatzes je Diagnose: Atlantodentalarthrose ohne „unauffällige Atlantoaxialgelenke“, Nierenzyste mit „Ansonsten beide Nieren …“, Hallux valgus mit „Das Fußgewölbe ist regulär ausgebildet.“ (ohne Gelenkwinkel).",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def regeln("
+    ]
+   }
+  },
+  {
+   "id": "wd-intima-media-grad",
+   "titel": "Intima-Media-Dicke: bis einschließlich 0,9 mm normal; 1,0–1,3 mm geringe, 1,4–1,8 mm mäßiggradige, ab 1,9 mm hochgradige Intima-Media-Hyperplasie im Ergebnis (Seite und Wert wie diktiert). Zahlen nie umrechnen: zwischen 0,9 und 1,0 mm und über 5 mm bleibt der Satz wörtlich; diktierter Grad geht vor. Ersetzt in der Übung die Grenze aus zs-intima-media.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def intima(",
+     "IMT_MAX"
+    ],
+    "source_code/satz_bibliothek.py": [
+     "_bt.intima(s)"
+    ]
+   }
+  },
+  {
+   "id": "wd-normvarianten",
+   "titel": "Fabella, zweigeteiltes Sesambein, Os trigonum, Os peroneum und Os tibiale externum stehen nur in der Beschreibung, nie im Ergebnis (außer mit eigenem Befund wie Fraktur). Übergangswirbel, rudimentäre 12. Rippe, Os acetabuli und Ulna-Variante kommen ins Ergebnis. „12. Rippe“ ist kein Satzende.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def _r_normvariante("
+    ],
+    "source_code/befund_regeln.py": [
+     "rippe=False"
+    ]
+   }
+  },
+  {
+   "id": "wd-genant-deckplatte",
+   "titel": "Genant auch bei Deck-/Grundplattenimpression: nur mit diktierter Prozentangabe, nie bei Unfall, Sturz oder Trauma im Diktat (auch „Arbeitsunfall“, „Treppensturz“).",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/klassifikation_erkennen.py": [
+     "platten-?\\s?impression",
+     "unfall"
+    ]
+   }
+  },
+  {
+   "id": "wd-symphyse",
+   "titel": "Abnützung an der Symphyse: im Ergebnis immer „<Grad> symphysäre Osteochondrose“, nie „Osteochondrosis pubis“; auch wenn nur die Beschreibung diktiert ist. Sprengung, Fraktur, Entzündung, Tumor zählen nicht.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "SYM_DIAGNOSE",
+     "def _r_symphyse("
+    ]
+   }
+  },
+  {
+   "id": "wd-vergleich",
+   "titel": "„Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz/-progredienz/-regredienz.“ bei jeder Untersuchung: im Befund zuerst, im Ergebnis derselbe Satz ohne Nummer vor den Punkten. Ohne Datum entfällt „vom …“; ohne vorhandenen Vorbefund geht der diktierte Satz nicht verloren.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def _r_vergleich(",
+     "UNNUMMERIERT"
+    ],
+    "source_code/befund_regeln.py": [
+     "class _Unnummeriert"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "setUnnumUebung"
+    ]
+   }
+  },
+  {
+   "id": "wd-beurteilbarkeit",
+   "titel": "Abdomen, eingeschränkte Beurteilbarkeit: im Ergebnis kein eigener Punkt, sondern ohne Nummer vor dem ersten; sonst nichts Auffälliges → „Soweit bei eingeschränkter Beurteilbarkeit aufgrund von <Ursache> beurteilbar unauffälliger Befund.“ Ursache nur, wenn diktiert.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def _r_beurteilbarkeit("
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "UNNUM_UEBUNG"
+    ]
+   }
+  },
+  {
+   "id": "wd-iblab-vorrang",
+   "titel": "Hat IB Lab Fußgewölbe, Vorfuß oder Beinachse gemessen, gelten seine Beschreibung und seine Diagnose; der diktierte Satz zum selben Befund steht nicht noch einmal daneben. Misst IB Lab etwas anderes, bleibt das Diktat stehen, die gemessene Beinachse kommt dazu.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def _r_iblab("
+    ]
+   }
+  },
+  {
+   "id": "wd-knie-tep",
+   "titel": "Knie-TEP (jede Schreibweise, auch ohne „Status post“): Beschreibung immer mit Stellung, Lockerungszeichen, Materialbruch und periprothetischer Fraktur; was das Diktat davon anders beschreibt, fällt weg.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def _r_prothese(",
+     "_TEP_NAMEN"
+    ]
+   }
+  },
+  {
+   "id": "wd-hueft-tep-knie",
+   "titel": "Hüft-TEP: Die Normalsätze zum Knie bleiben, wenn das Knie mituntersucht wird (Knie, Knie mit Patella axial, Ganzbein).",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "huefte = _uebungstexte_an()"
+    ]
+   }
+  },
+  {
+   "id": "wd-meyerding-beschreibung",
+   "titel": "Anterolisthese der LWS: Beschreibung aus der Wortlautliste, im Ergebnis Höhe, Maß und Meyerding-Grad aus dem Diktat – auch wenn im Befund „Ventralverschiebung …“ statt des diktierten Worts steht.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def beschreibungen("
+    ],
+    "source_code/klassifikation_erkennen.py": [
+     "sb._bt.beschreibungen("
+    ]
+   }
+  },
+  {
+   "id": "wd-erguss-ganzbein",
+   "titel": "Kniegelenkserguss in der Ganzbeinaufnahme: derselbe Standardsatz wie beim Knie.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "tools/uebung/wortlaut_texte.json": [
+     "\"ganzbein|kniegelenk|kniegelenkserguss\""
+    ]
+   }
+  },
+  {
+   "id": "wd-abdomen-ohne-arthrose",
+   "titel": "Beim Abdomen gibt es keine Arthrose-Zeile in der Wortlautliste; Diktiertes bleibt wörtlich.",
+   "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "tools/wortlaut/training.py": [
+     "OHNE_ZEILE"
     ]
    }
   }

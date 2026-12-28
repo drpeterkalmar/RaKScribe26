@@ -1084,6 +1084,9 @@ def hausbefund(satz, titel, andere=()):
             return aus("beckenschiefstand", "", c["beckenschiefstand_zusatz"] + " " + s[:1].upper() + s[1:] + ".")
     if re.search(r"hals|carotis|karotis", tl) and _HB_IMT.fullmatch(s):
         werte = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:(mm|cm|millimetern?|zentimetern?)|(?=.*?\s(mm|cm|millimetern?|zentimetern?)))", s, re.I)
+        if werte and _bt.an():                                    # Übung: bis 0,9 mm normal, ab 1,0 mm Hyperplasie mit Grad (Georg 28.12.2026)
+            e = _bt.intima(s)
+            return aus("intima-media", "", c["unauffaellig"] if e == "" else e, ["intima-media"], **({"normal_erg": True} if e == "" else {}))
         if werte:
             normal = all(0 < _hb_mm(z, a or b) < c["intima_media_ab_mm"] for z, a, b in werte)
             return aus("intima-media", "", c["unauffaellig"] if normal else None, ["intima-media"], **({"normal_erg": True} if normal else {}))

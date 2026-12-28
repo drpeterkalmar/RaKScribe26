@@ -23,7 +23,7 @@ _BLOCK = re.compile(
     r"versorgt\w*|osteosynthe\w*|bekannt\w*|vergleich\w*|unverändert\w*|vor(?:aufnahme|untersuchung|befund|bestehend)\w*|früher\w*|"
     r"zuvor|damals|oder|bzw|eher|ausschlu\w+|falls|kontrolle|empfohlen|nicht\s+(?:sicher|eindeutig|beurteilbar)\w*)(?![\wäöüß])|\?", re.I)
 _ALT = re.compile(r"(?<![\wäöüß])(?:alte?[rnsm]?|konsolidiert\w*|verheilt\w*)(?![\wäöüß])", re.I)
-_TRAUMA = re.compile(r"(?<![\wäöüß])(?:trauma\w*|posttraumat\w*|unfall\w*|sturz\w*|gestürzt|autounfall)(?![\wäöüß])", re.I)
+_TRAUMA = re.compile(r"(?<![\wäöüß])(?:[\wäöüß]*traumat?\w*|[\wäöüß-]*unfall\w*|[\wäöüß-]*sturz\w*|gestürzt\w*|gestolpert)(?![\wäöüß])", re.I)
 _TRAUMA_KEIN = re.compile(r"(?<![\wäöüß])(?:kein\w*|ohne|nicht)\s+(?:\w+\s+){0,2}(?:trauma\w*|unfall\w*|sturz\w*)|atraumat\w*", re.I)
 _ROEM = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6}
 _WORT = {"eins": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6}
@@ -295,11 +295,11 @@ def _diktiert(satz, dikt_n, dikt_st):
 
 
 # ───────────────────────────── A: feste Regeln ─────────────────────────────
-_FRAKT = re.compile(r"fraktur|gebrochen|sinter|kompress|keilwirbel|einbruch|eingebrochen", re.I)
+_FRAKT = re.compile(r"fraktur|(?:deck|grund|abschluss)platten-?\s?impression|gebrochen|sinter|kompress|keilwirbel|einbruch|eingebrochen", re.I)
 _HOEHE = re.compile(r"höhen|sinter|kompr|gemindert|reduzier|abgeflacht|höhe\b", re.I)
-_GEN_NIE = re.compile(r"berstung|chance|spaltbruch|spaltfraktur|patholog|metast|tumor|osteolys|scheuermann|filia", re.I)
+_GEN_NIE = re.compile(r"berstung|chance|spaltbruch|spaltfraktur|patholog|metast|tumor|osteolys|scheuermann|schmorl|filia", re.I)
 _GEN_GRUND = {1: "20–25 % Höhenminderung", 2: "26–40 % Höhenminderung", 3: "über 40 % Höhenminderung"}
-_GEN_ZEILE_RX = r"fraktur|gebrochen|sinter|kompress|keilwirbel|höhenminder|einbruch"
+_GEN_ZEILE_RX = r"fraktur|platten-?\s?impression|gebrochen|sinter|kompress|keilwirbel|höhenminder|einbruch"
 _WS = re.compile(r"wirbel|\bhws|\bbws|\blws|thorax|rippen", re.I)
 
 
@@ -1234,7 +1234,7 @@ def anwenden(intern, dikt, lauf, normal, alter=None, hand=False, teile_fn=None, 
                 and not any(re.search(r"\bweber\b", x, re.I) and _block(x) for x in dikt):
             nach = next((x for x in t["befund"] if re.search(_FIB, x, re.I) and _norm(x) not in normal), None)
             _befund_rein(t, _WEB_C_SATZ, _WEB_WEG, normal, nach=nach, name=r"\bweber\b")
-        a = _abschnitt_bauen(i, t, dikt, normal, alter)
+        a = _abschnitt_bauen(i, t, dikt, normal, alter, um=sb._bt.beschreibungen(dikt, t["titel"]))
         if len(t["ergebnis"]) > 1:                               # nur der Name ohne Grad ist kein Ergebnis
             t["ergebnis"] = [z for z in t["ergebnis"] if not re.fullmatch("(?:" + "|".join(namen.values()) + r")(?:-?\s?klassifikation)?\.?", z.strip(), re.I)] or t["ergebnis"]
         if "alle" in lauf.ohne:

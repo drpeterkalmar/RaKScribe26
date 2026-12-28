@@ -2730,12 +2730,18 @@ def _prothese_normalsaetze(t, bef, rumpf):
     if not _PROTHESE.search(rumpf) or re.match(r"(?:kein|keine|ohne)\b", rumpf, re.I):
         return False
     einseitig = br.wid_seite(rumpf) in ("rechts", "links") or not re.search(r"beid|bds", rumpf, re.I)
+    # kaiscribe-wortlaut-durchsicht-n1 (Georg 28.12.2026, Antwort 2, nur Übung): eine Hüft-TEP ändert am mituntersuchten Knie nichts
+    huefte = _uebungstexte_an() and re.search(r"hüft|(?<!\w)h-?tep", rumpf, re.I) and not re.search(r"knie|(?<!\w)k-?tep", rumpf, re.I)
+    if huefte and re.search(r"knie", t["titel"] or "", re.I) and not re.search(r"hüft|becken|bein", t["titel"] or "", re.I):
+        return False
     gesetzt = False
     for zi in bef:
         z = t["zeilen"][zi]
         neu, pos = [], 0
         for a, e in br.saetze_mit_lage(z, ordinal=True):
             x = z[a:e]
+            if huefte and re.match(r"\s*knie", z, re.I):
+                continue
             if _NATIV_GELENK.search(x) and _ORGAN_NORMAL.search(x + " regelrecht" if re.search(r"kongruen|normal|normbereich|regelrecht|"
                                                                                                 r"glatt|ordnungsgem|neutralstellung",
                                                                                                 x, re.I)
@@ -4387,9 +4393,10 @@ def platten_rest(*a):
     text, neu2 = bt.dorn_rest(text, a[2], a[3], a[4])
     text, neu3 = bt.haltung_rest(text, a[2], a[3], a[4])
     text, neu4 = bt.listhese_rest(text, a[2], a[3], a[4])
+    text, neu5 = bt.durchsicht(text, a[2], a[1])
     if not re.search(r"(?m)^## Befund\n+## Ergebnis", a[0]):   # Abschnitt nur mit Ergebnis (Osteodensitometrie): kein leerer Befund-Kopf dazu
         text = re.sub(r"(?m)^## Befund\n+(?=## Ergebnis)", "", text)
-    return text, neu + neu2 + neu3 + neu4
+    return text, neu + neu2 + neu3 + neu4 + neu5
 
 
 def _emphysem_jeder_grad(s, titel):

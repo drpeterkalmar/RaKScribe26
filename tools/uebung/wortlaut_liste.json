@@ -6858,21 +6858,6 @@
 "key": "abdomen|bauchwand|umbilikalhernie",
 "l": "abd",
 "sag": "Kleine Umbilicalhernie."
-},
-{
-"z": 54,
-"nr": "53",
-"region": "Abdomen",
-"struktur": "Hüftgelenk",
-"befund": "Coxarthrose",
-"grad": "<Grad>, <Seite>",
-"beschreibung": "<Grad> Coxarthrose.",
-"ergebnis": "<Grad> Coxarthrose <Seite>.",
-"n": "5",
-"schwierig": true,
-"key": "abdomen|hüftgelenk|coxarthrose",
-"l": "abd",
-"sag": "Mäßiggradige Coxarthrose rechts."
 }
 ]
 },

@@ -31,7 +31,10 @@ import sys
 _VERGLEICHSSATZ = re.compile(r"^(?:im\s+übrigen\s+)?unveränderter\s+befund\s+im\s+vergleich\s+zu[rm]?\s+vor"
                              r"|^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.]+)?\s*,?\s+"
                              r"(?:befundkonstanz|befund\s+konstan|konstanter\s+befund|unverändert|keine\s+(?:wesentliche\s+)?"
-                             r"(?:befund)?änderung|im\s+wesentlichen\s+unverändert|gleichbleibend|stationär|stabil)[^\n]{0,40}$", re.I)
+                             r"(?:befund)?änderung|im\s+wesentlichen\s+unverändert|gleichbleibend|stationär|stabil)[^\n]{0,40}$"
+                             # kaiscribe-wortlaut-durchsicht-n1 (Georg 28.12.2026): auch Progredienz/Regredienz und eingeschränkte Beurteilbarkeit
+                             r"|^im\s+vergleich\s+zur\s+voruntersuchung(?:\s+vom\s+[\d.]+)?\s+(?:[a-zäöüß]+e\s+)?befund(?:progredienz|regredienz)\.?$"
+                             r"|^(?:[a-zäöüß]+\s+)?eingeschränkte\s+beurteilbarkeit\b[^.;:]{0,90}\.?$|^soweit\s+bei\s+eingeschränkter\s+beurteilbarkeit\b", re.I)
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HIER))

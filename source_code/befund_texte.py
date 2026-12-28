@@ -60,6 +60,12 @@ _WERT = re.compile(rf"(?<![\w{_W}.,/])(?:ca\.\s*)?(\d+(?:[.,]\d+)?(?:\s?[x×]\s?
 _STRAHL = re.compile(rf"(?<![\w{_W}])(?:Strahl\s+)?((?:Dig(?:itus|iti|\.)?\s*)?(?:VIII|VII|VI|IV|V|III|II|I|[1-5]\.)(?:\s*(?:,|und|bis|-)\s*(?:IV|V|III|II|I|[1-5]\.))*)"
                      rf"(?:\s*(?:Strahls?|Zehe|Finger))?(?![\w{_W}])")
 _KL = re.compile(r"\s*\(?(?:Arthrose\s+)?(?:Grad\s*(?:\d|I{1,3}|IV)\s*)?(?:nach\s+)?Kellgren\s*(?:&|und|-)?\s*Lawrence(?:\s*Grad\s*\d)?\)?", re.I)
+# kaiscribe-wortlaut-durchsicht-n1 (Georg 28.12.2026 13:51/13:54): „[…]“ in einer Vorlage steht nur im Befund, wenn es diktiert ist – mit
+# Platzhalter darin, wenn der Wert diktiert ist. <Typ> und <Sehne> kommen wie Grad und Seite nur aus dem Diktat.
+_OPT = re.compile(r"\[([^\[\]]+)\]")
+_TYP = re.compile(rf"(?<![\w{_W}])(?:VI|IV|V|I{{1,3}})(?![\w{_W}]|\.\w)")
+_SEHNE_W = r"(?:Supra(?:spinatus)?|Infra(?:spinatus)?|Subs[ck]apularis|Bi[cz]eps|Teres[\s-]minor)"
+_SEHNE = re.compile(rf"(?:(?:an|in|im\s+bereich)\s+)?(?:der|des)\s+((?:langen\s+)?(?:{_SEHNE_W}-?\s*(?:,|und|sowie)\s+)*{_SEHNE_W}-?\s?sehnen?|Rotatorenmanschette)(?![\w{_W}])", re.I)
 _FUELL = set("der die das des dem den ein eine einer eines einem einen und sowie mit bei im in am an auf von vom zur zum nach um ist sind zeigt "
              "zeigen sich liegt vor besteht bestehen findet finden als jeweils bild einem zeichen degenerativ deformierend mitabgebildet".split())
 _LEER_KERN = {"unauffällig", "regelrecht", "normal", "befund", "veränderung", "technik", "messwert"}
@@ -78,15 +84,27 @@ _PLURAL = re.compile(r"(?:osen|ungen|ien|phyten|zeichen|zysten|schwielen|konkrem
                      r"isationen|ationen|exostosen|bänder)$", re.I)
 
 
+# Namen der abgenützten Symphyse → eine Diagnose (Georg 28.12.2026: der Name „Osteochondrosis pubis“ gilt nicht mehr)
+_SYM_NAMEN = (r"(?:(?:(?:degenerative|arthrotische)[nrs]?\s+veränderung(?:en)?|degeneration(?:en)?|(?:osteo-?)?arthrosen?|osteochondros(?:e|en|is))\s+"
+              r"(?:der|des|an\s+der|am|in\s+der|im|im\s+bereich\s+(?:der|des))\s+symphys(?:e|is|en(?:gelenk\w*|spalt\w*)?)(?:\s+pubi(?:ca|s))?|"
+              r"osteochondros(?:is|e)\s+pubis|symphysäre[nrs]?\s+osteochondros(?:e|en|is)|symphysen(?:gelenks|spalt)?-?(?:arthrosen?|osteochondrosen?)|"
+              r"(?:degenerative[nrs]?\s+)?symphysen(?:spalt)?-?(?:veränderung(?:en)?|degeneration(?:en)?))(?![\wäöüß])")
+_SYM_RX = re.compile(r"(?<![\wäöüß-])" + _SYM_NAMEN, re.I)
+SYM_DIAGNOSE = "symphysäre Osteochondrose"
+
 # Namen derselben Diagnose → ein Wort (Georg 27.12.2026 19:50: „Baastrup wird nicht beschrieben“); im Ergebnis steht der diktierte Name
 _GLEICH = ((re.compile(r"(?:(?:ne)?arthros(?:is|en?)\s+interspin(?:os[aä]|alis|ale|osum)|interspinal-?arthrosen?|kissing[\s-]*spines?|"
                        r"(?:(?:morbus|m\.)\s+)?baastrup(?:sche[rsn]?\s+(?:krankheit|erkrankung))?(?:[\s-]*(?:syndroms?|phänomens?|zeichen))?)(?![\wäöüß])", re.I), "baastrup"),
            (re.compile(r"(?:un[ck]overtebral(?:gelenk?s?)?-?\s?arthrosen?|un[ck]overtebrale[rn]?\s+(?:gelenk?s-?)?arthrosen?|"
                        r"arthrosen?\s+der\s+un[ck]overtebralgelenke)(?![\wäöüß])", re.I), "unkovertebralarthrose"))
-_GLEICH_SYM = (re.compile(r"(?:degenerative[nrs]?\s+)?veränderung(?:en)?\s+(?:(?:der|des|am|an\s+der|in\s+der|im|im\s+bereich\s+(?:der|des))\s+)symphys(?:e|is|en(?:gelenks?|spalt(?:e?s)?))(?:\s+pubica)?(?![\wäöüß])|"
-                          r"(?:degenerative[nrs]?\s+)?symphysen(?:spalt)?-?veränderung(?:en)?(?![\wäöüß])|degeneration(?:en)?\s+(?:der|des)\s+symphys(?:e|enspalt(?:e?s)?)(?![\wäöüß])", re.I),
-               "veränderung symphyse")                            # Ergebnis hier immer „… degenerative Veränderungen der Symphyse.“
+_GLEICH_SYM = (_SYM_RX, "osteochondrosis pubis")
 UNKO_LANG = re.compile(r"un[ck]overtebrale[rn]?\s+(?:gelenk?s-?)?arthrosen?(?![\wäöüß])", re.I)
+
+
+_TEP_NAMEN = re.compile(r"(?:(?:liegende|einliegende|implantierte|intakte)[rsn]?\s+)?(?<![\wäöüß-])(?:knie-?\s?(?:gelenks?-?\s?)?(?:tep|total-?(?:endo)?prothesen?|endoprothesen?)|k-tep)(?![\wäöüß])", re.I)
+_TEP_NEIN = re.compile(r"\s*,?\s+(?:und\s+)?(?:kein\w*|ohne)\s+[^,.]*(?:lockerung|materialbruch|periprothet)\w*[^,.]*$", re.I)      # sagt die hinterlegte Beschreibung selbst
+_TEP_GUT = re.compile(r"\s+in\s+(?:regelrechter|guter|korrekter|achsengerechter|anatomischer)\s+(?:stellung|lage|position)$", re.I)
+KNIE_TEP = "knie|kniegelenk|knie-tep"
 
 
 def an():
@@ -95,7 +113,13 @@ def an():
 
 def regeln():
     """Wahl „bleibt/fällt weg“ der bestätigten Zeilen als Einträge für wortlaut_regeln."""
-    return list((QUELLE.get() or {}).get("regeln") or [])
+    aus = []
+    for e in (QUELLE.get() or {}).get("regeln") or []:
+        r = e.get("regel") or {}
+        if "|symphyse|" in str(e.get("id") or "") and set(r.get("kern") or []) & {"osteochondrosi", "osteochondros", "symfys", "arthros"}:
+            e = dict(e, regel=dict(r, kern=["symfysaer", "osteochondros"]))      # im Diktat steht jetzt immer „symphysäre Osteochondrose“
+        aus.append(e)
+    return aus
 
 
 def hoerfehler(kuerzel):
@@ -107,7 +131,7 @@ def hoerfehler(kuerzel):
 # ───────────────────────────── Satz zerlegen ─────────────────────────────
 def _norm(t):
     t = " ".join((t or "").lower().split())
-    for rx, x in _GLEICH + (_GLEICH_SYM,):
+    for rx, x in _GLEICH + (_GLEICH_SYM, (_TEP_NAMEN, "knietep")):
         t = rx.sub(x, t)
     for rx, x in _ERSATZ:
         t = re.sub(rx, x, t)
@@ -150,7 +174,7 @@ def zerlegen(satz):
     raus(_WERT, d["werte"], lambda m: (m.group(1), m.group(2) or ""))
     raus(_SEITE, d["seiten"], lambda m: _seite(m.group(0)))
     raus(_GRAD, d["grade"], lambda m: _grad(m.group(0)))
-    d["rest"] = t
+    d["rest"], d["gesagt"] = t, satz or ""
     d["kern"] = _kern(_STATUS.sub(" status ", t))
     return d
 
@@ -206,12 +230,33 @@ def _endung(danach, bezug):
     return None
 
 
+_EIGENSCHAFT = re.compile(r"(?:är|al|isch|ig|iv|ös|ar|ell)e[rs]?$")      # „<Grad> Symphysäre Osteochondrose“ → „Mäßiggradige symphysäre …“
+
+
+def _nur_gesagtes(vorlage, d):
+    """„[…]“ der Vorlage: mit Platzhalter nur mit diktiertem Wert, sonst nur, wenn jedes Inhaltswort im Diktat steht."""
+    if "[" not in vorlage:
+        return vorlage
+    werte = {"Grad": d["grade"], "Seite": d["seiten"] or d["konvex"], "Höhe": d["hoehen"], "Wert": d["werte"], "Strahl": d["strahl"], "Typ": d.get("typ"), "Sehne": d.get("sehne")}
+    gesagt = _kern(d.get("gesagt") or "")
+
+    def f(m):
+        ph = re.findall(r"<([^>]+)>", m.group(1))
+        k = _kern(m.group(1))
+        return m.group(1) if (all(werte.get(x) for x in ph) if ph else k and k <= gesagt) else ""
+    return re.sub(r"\s+(?=[.,;])", "", re.sub(r"\s{2,}", " ", _OPT.sub(f, vorlage))).strip()
+
+
 def _fuellen(vorlage, d, titel, befundteil, grad_dazu=True):
     """Vorlage mit den Angaben des Diktats → Text oder None. Nicht Diktiertes entfällt samt Bindewort."""
-    t = re.sub(r"<Höhe>\s+gegenüber\s+<Höhe>", "<Höhe>", vorlage or "").strip()
+    t = re.sub(r"<Höhe>\s+gegenüber\s+<Höhe>", "<Höhe>", _nur_gesagtes(vorlage or "", d)).strip()
+    if "<Typ>" in t and d.get("typ"):
+        t = t.replace("<Typ>", d["typ"])
+    t = t.replace("<Sehne>", d.get("sehne") or "Rotatorenmanschette")
     if re.search(r"<(?!Grad|Seite|Höhe|Wert|Strahl)", t):
         return None
-    t = re.sub(r"(<Grad>\s+)([A-ZÄÖÜ]\w+)", lambda m: m.group(1) + (m.group(2)[:1].lower() + m.group(2)[1:] if _PARTIZIP.match(m.group(2).lower()) else m.group(2)), t)
+    t = re.sub(r"(<Grad>\s+)([A-ZÄÖÜ]\w+)(?=(\s+[A-ZÄÖÜ])?)", lambda m: m.group(1) + (m.group(2)[:1].lower() + m.group(2)[1:] if _PARTIZIP.match(
+        m.group(2).lower()) or m.group(3) and _EIGENSCHAFT.search(m.group(2)) else m.group(2)), t)
     # Maß
     n = len(re.findall("<Wert>", t))
     if n and d["werte"]:
@@ -220,7 +265,7 @@ def _fuellen(vorlage, d, titel, befundteil, grad_dazu=True):
         for z, einheit in d["werte"]:
             t = re.sub(r"<Wert>(\s?)(mm|cm|°|%(?:ige[rnms]?)?)?", lambda m, z=z, eh=einheit: z + (
                 (m.group(1) if m.group(2) and m.group(2)[0] not in "°%" else "") + m.group(2) if m.group(2) and (not eh or eh == "Grad" or m.group(2)[0] == eh[0])
-                else (" " if eh[:1] not in ("°", "%", "") else "") + eh), t, count=1)
+                else (" " if eh[:1] not in ("°", "%", "") else "") + eh + m.group(1)), t, count=1)
     elif n:
         t = re.sub(r"\s*\([^()]*<Wert>[^()]*\)", "", t)
         t = re.sub(r"(?:bis\s+)?(?:maximal\s+)?<Wert>\s?(?:mm|cm)?\s+(?:große[rns]?|messende[rns]?)\s+", "", t)
@@ -356,7 +401,7 @@ def _index():
         strahl = "<Strahl>" in b + e
 
         def kerne(xs):
-            ks = {zerlegen(y)["kern"] - rw for x in xs if x for y in (x, _ohne_wert(x))}
+            ks = {zerlegen(y)["kern"] - rw for x0 in xs if x0 for x in {_OPT.sub(r"\1", x0), _OPT.sub(" ", x0)} for y in (x, _ohne_wert(x))}
             return {k for k in ks if k and not k <= _LEER_KERN}
         genau = kerne([e])
         vor = genau | kerne(z.get("namen") or [])
@@ -366,7 +411,7 @@ def _index():
         ks = {k for x in st.values() if eine(x) for k in kerne([x])} - vor - kb          # eigener Satz je Grad führt auch zur Diagnose
         aus.append(dict(z, _b=b, _e=e, _ke=zerlegen(e)["kern"], _genau=genau, _vor=vor, _rueck=kb | ks, _nur_stufe=ks, _stufen=st, _rw=rw, _gruppe=z.get("gruppe") or zerlegen(e)["kern"],
                         _titel=re.compile(_REGION[z["region"]], re.I) if z.get("region") in _REGION else None,
-                        _strahl=strahl, _status=bool(_STATUS.search(e))))
+                        _strahl=strahl, _typ="<Typ>" in b + e, _sehne="<Sehne>" in b + e, _status=bool(_STATUS.search(e))))
     _CACHE.update(von=texte, index=tuple(aus))
     return _CACHE["index"]
 
@@ -400,7 +445,16 @@ def _finden(satz, titel):
             if m:
                 d.update(strahl=[" ".join(m.group(1).split())])
                 d["kern"] = _kern(_STATUS.sub(" status ", d["rest"][:m.start()] + " " + d["rest"][m.end():]))
+        for f, da, rx, gr in (("typ", z["_typ"], _TYP, 0), ("sehne", z["_sehne"], _SEHNE, 1)):
+            m = rx.search(d["rest"]) if da else None
+            if m:
+                d[f] = " ".join(m.group(gr).split())
+                d["kern"] = _kern(_STATUS.sub(" status ", d["rest"][:m.start()] + " " + d["rest"][m.end():]))
         k = d["kern"] - z["_rw"]
+        if z["key"] == KNIE_TEP and d["status"] != z["_status"]:   # „Knie-TEP rechts.“ ohne „Status post“: dieselbe Diagnose (Georg 28.12.2026)
+            if k - {_stamm("status")} == {"knietep"}:
+                funde.append((z, dict(d, wort=True), "vor"))
+            continue
         if not k or d["status"] != z["_status"]:
             continue
         if k in z["_vor"]:
@@ -411,7 +465,7 @@ def _finden(satz, titel):
     funde = [f for f in vor if (f[1]["kern"] - f[0]["_rw"]) in f[0]["_genau"]] or vor or funde      # Ergebnistext vor bloßem Namen
     if not funde:
         return None
-    if not vor and len({f[0]["_gruppe"] for f in funde}) > 1:
+    if not vor and len({f[0]["_gruppe"] for f in funde}) > 1 and len({f[0]["_e"] for f in funde if f[0].get("aktiv")} | {"" for f in funde if not f[0].get("aktiv")}) > 1:
         return None
     aktiv = [f for f in funde if f[0].get("aktiv")]
     if not vor and aktiv and aktiv[0][0].get("gruppe"):          # eine Diagnose mit mehreren Namen: der geläufigste der Region
@@ -445,14 +499,18 @@ def _einer(s, titel, andere):
     if weg == "rueck" and any(zerlegen(a)["kern"] - z["_rw"] in z["_vor"] for a in andere):
         return None
     vb, db, de = z["_b"], d, d
+    vb = re.sub(r"\[([^\[\]]*\.)\]", lambda m: m.group(0) if _kern(m.group(1)) <= _kern(s) else "", vb).strip()      # ganzer Satz „[….]“: steht sonst selbst im Diktat
     eigen = z["_stufen"].get(stufe(d["grade"]) or "") if weg == "vor" else None
     if eigen:                                                     # eigener Satz für diesen Grad: das Gradwort steht schon darin
         vb, db = eigen, d if "<Grad>" in eigen else dict(d, grade=[])
     if weg == "rueck" and any(d["grade"] and (d["kern"] - z["_rw"], d["grade"]) == (x["kern"] - z["_rw"], x["grade"]) for x in map(zerlegen, z["_stufen"].values())) \
             or weg == "rueck" and (d["kern"] - z["_rw"]) in z["_nur_stufe"]:
         de = dict(d, grade=[])                                    # „Deutliche Spondylophyten …“ beschreibt, nennt aber keinen Grad
-    b = _fuellen(vb, db, titel, True, not (z.get("grad_ergebnis") and vb == z["_b"]))
+    b = _fuellen(vb, db, titel, True, not (z.get("grad_ergebnis") and vb == z["_b"])) if _nur_gesagtes(vb, db) else s[:1].upper() + s[1:] + "."
     e = _fuellen(z["_e"], de, titel, False) if z["_e"] else ""
+    e = _sym_name(e) if e else e
+    if d.get("wort"):
+        e = s[:1].upper() + s[1:] + "."
     kd = d["kern"] - z["_rw"]
     if weg == "vor" and kd < z["_ke"] - z["_rw"] and re.search(r"(?<!\w)(?:und|sowie|mit)(?!\w)|,", z["_e"]):
         e = s[:1].upper() + s[1:] + "."                             # nie eine zweite Diagnose dazu („Osteochondrose“ ≠ „… und Discopathie“)
@@ -540,6 +598,12 @@ def _woertlich_beschrieben(s, titel):
     return any(k - z["_rw"] in z["_rueck"] and _region_passt(z, titel) for z in _index() if z.get("aktiv"))
 
 
+def _in_klammer(s, titel):
+    """Der Arzt sagt den „[…]“-Teil einer bestätigten Diagnose dazu („…, derzeit ohne hämodynamische Wirksamkeit“)."""
+    k = zerlegen(s)["kern"]
+    return any("[" in z["_b"] + z["_e"] and k - z["_rw"] in z["_vor"] and _region_passt(z, titel) for z in _index() if z.get("aktiv"))
+
+
 def ws_texte():
     """Bestätigte Einzelsätze der Wirbelsäule {art: Satz bzw. {Grad: Satz}} – aus ihnen setzt satz_bibliothek.ws_beschreibung
     auch Kombinationen zusammen („Osteochondrose, Unkovertebralarthrose und Spondylarthrose C5/C6“)."""
@@ -622,7 +686,7 @@ def _anfang(w, i):
     if i == 0:
         return True
     vor = w[i - 1]
-    if _KEIN_ANFANG.match(vor) or _KEIN_ANFANG.match(w[i]) or vor[:1].islower() and re.search(r"(?:e[nrsm]?|gradig|^bis)$", vor) and vor.lower() != "doppelpunkt" or re.fullmatch(r"\d+(?:[.,]\d+)?", vor):
+    if _KEIN_ANFANG.match(vor) or _KEIN_ANFANG.match(w[i]) or re.search(r"\d\s?%(?:ige[rnms]?)?$", vor) or vor[:1].islower() and re.search(r"(?:e[nrsm]?|gradig|^bis)$", vor) and vor.lower() != "doppelpunkt" or re.fullmatch(r"\d+(?:[.,]\d+)?", vor):
         return False
     if re.match(rf"{_WIRBEL}$|(?:HWS|BWS|LWS)$", w[i]):
         return False
@@ -773,8 +837,23 @@ _LISTH_MM = re.compile(r"((?:antero|ventro|retro|spondylo)listhes(?:e|is)\s+)(?:
                        r"(?:dem\s+)?(C|Th|L|S)\s?(\d{1,2}),?\s+(?:mit|um|von)\s+(?:(?:einem\s+)?(?:versatz\s+)?(?:von\s+|um\s+)?)?(?=(?:ca\.\s+|etwa\s+)?\d+(?:[.,]\d+)?\s?(?:mm|cm)(?!\w))", re.I)
 
 
-_SYM_NAME = re.compile(r"((?:degenerative|arthrotische)[nrs]?\s+veränderung(?:en)?)\s+(?:des|am|im|im\s+bereich\s+des)\s+symphysenspalt(?:e?s)?(?![\wäöüß])", re.I)
-_SYM_WORT = re.compile(r"(?:degenerative[nrs]?\s+)?symphysen(?:spalt)?-?veränderung(?:en)?(?![\wäöüß])", re.I)
+_SYM_ERSATZ = re.compile(r"(?P<a>(?<![\wäöüß-])[\wäöüß-]+(?:gradig|gering|mäßig|leicht|deutlich|ausgeprägt)?e[nr]\s+)?(?<![\wäöüß-])(?P<n>" + _SYM_NAMEN + r")(?!\s*(?:,|und|sowie)\s+(?:de[rs]|beide[rn]?|am)\s)", re.I)
+
+
+def _sym_name(t):
+    """„Osteochondrosis pubis“, „degenerative Veränderungen der Symphyse“ … → „symphysäre Osteochondrose“ (Georg 28.12.2026)."""
+    def f(m):
+        a, n = m.group("a") or "", SYM_DIAGNOSE
+        davor = t[:m.start()] + a
+        if re.search(r"grad|gering|mäßig|leicht|deutlich|ausgeprägt", a, re.I):       # „mit geringen degenerativen Veränderungen …“
+            a = re.sub(r"en(\s+)$", r"er\1", a)
+            n = "symphysärer Osteochondrose"
+        elif re.search(r"(?<!\w)(?:mit|bei|einer|von|zu)\s+$", davor, re.I):
+            n = "symphysärer Osteochondrose"
+        if not davor.strip() or re.search(r"[.:]\s+$", davor):
+            n = n[:1].upper() + n[1:]
+        return a + n
+    return _SYM_ERSATZ.sub(f, t or "")
 
 
 def gleiche_namen(t):
@@ -782,7 +861,7 @@ def gleiche_namen(t):
     if QUELLE.get() is None:
         return t
     t = UNKO_LANG.sub(lambda m: "Unkovertebralgelenksarthrose" + ("n" if m.group(0).endswith("n") else ""), t or "")
-    return _SYM_WORT.sub("degenerative Veränderungen der Symphyse", _SYM_NAME.sub(r"\1 der Symphyse", t))
+    return _sym_name(t)
 
 
 _HALTUNG = re.compile(rf"(?:{_G}(?:e[nrms]?)?\s+)?(?:(?:streck|steil|keil|fehl)-?\s?(?:und\s+)?)?(?:streck|steil|keil)-?(?:fehl)?(?:haltung|stellung)(?:\s+der\s+(?:HWS|BWS|LWS))?\.?$", re.I)
@@ -816,6 +895,13 @@ def _listhese(t):
 _LISTH_SATZ = re.compile(r"(?P<d>(?:.*\s)?(?:antero|ventro|retro)listhes(?:e|is))\s+(?P<h>(?:C|Th|L)\d{1,2}/(?:C|Th|L|S)\d{1,2})(?P<m>\s+um\s+(?:ca\.\s+|etwa\s+)?\d+(?:[.,]\d+)?\s?(?:mm|cm))\.?$", re.I)
 
 
+def beschreibungen(dikt, titel):
+    """Bestätigte Beschreibungen der diktierten Diagnosen: sie stehen für das Diktat („Ventralverschiebung L4/L5 um 7 mm.“)."""
+    if QUELLE.get() is None:
+        return []
+    return [k["befund"] for x in dikt if x for k in [treffer(_listhese(x), titel)] if k]
+
+
 def listhese_rest(text, dikt, teile_fn, text_fn):
     """Diktiertes Maß der Listhese steht auch im Ergebnis („Anterolisthese L5/S1 um 9 mm“); im Befund dasselbe,
     nie ein geschätzter Prozentwert."""
@@ -831,6 +917,7 @@ def listhese_rest(text, dikt, teile_fn, text_fn):
                 if y != x:
                     t[teil][j] = y
                     neu.append(y)
+        fest = {_listhese(x) for x in beschreibungen(dikt, t["titel"])}      # bestätigter Wortlaut des Arztes bleibt im Befund
         for m, satz in saetze_:
             art = re.search(r"antero|ventro|retro", m["d"], re.I).group(0)
             gleich = lambda x, a=art, h=m["h"]: re.search(a + "listhes", x, re.I) and h.lower() in _listhese(x).lower().replace(" gegenüber ", "/")  # noqa: E731
@@ -839,11 +926,437 @@ def listhese_rest(text, dikt, teile_fn, text_fn):
                     t["ergebnis"][j] = satz
                     neu.append(satz)
             for j, x in enumerate(t["befund"]):
+                if x in fest:
+                    continue
                 frei = art.lower() != "retro" and re.match(r"ventral(?:verschiebung|versatz|gleiten)\s", x, re.I) and m["h"].lower() in x.lower() and x not in dikt
                 if frei or gleich(x) and not prozent and re.search(r"%|prozent", x, re.I):      # die KI umschreibt oder schätzt
                     t["befund"][j] = satz
                     neu.append(satz)
     return (text_fn(teile), neu) if neu else (text, neu)
+
+
+# ───────────────────────────── Schlussregeln (kaiscribe-wortlaut-durchsicht-n1) ─────────────────────────────
+# Georgs Antworten und Kommentare vom 28.12.2026 zur Durchsicht der Wortlautliste. Nur
+# Übung (QUELLE); arbeitet zeilenweise auf dem fertigen Text, damit Absätze, Anmerkungen und Prüfzeilen an ihrer Stelle bleiben.
+_AUS_TITEL = re.compile(r"mamma|mammogra|dexa|densito|osteodens|knochendichte", re.I)
+_NORMAL_ERG = re.compile(r"^(?:\d+\.\s+)?(?:(?:im\s+übrigen|ansonsten|sonst)\s+)?(?:unauffällig|regelrecht|altersentsprechend|normalbefund|normale?r?\s+befund)\w*(?![^.]*(?:fehlstellung|ose\b|fraktur))", re.I)
+_NR = re.compile(r"^\s*\d{1,2}\.\s+(?!Ripp)")
+
+# Normvarianten, die nur in der Beschreibung stehen (Antwort 3). Übergangswirbel, rudimentäre 12. Rippe, Os acetabuli, Ulna-Variante: Ergebnis.
+_NV = re.compile(r"(?<![\wäöüß])(?:fabella\w*|os\s+trigonum|os\s+peron(?:a?e)um|os\s+tibiale\s+externum|os\s+sesamoideum\s+(?:bi|multi)partitum|"
+                 r"(?:zwei|mehr)geteilt\w*\s+(?:\w+\s+){0,3}\w*sesam\w*|(?:bi|multi)partit\w*\s+(?:\w+\s+){0,3}\w*sesam\w*|\w*sesam\w*\s+(?:bi|multi)partit\w*)(?![\wäöüß])", re.I)
+_NV_BEIWORT = re.compile(r"(?<![\wäöüß-])(?:kleine?[rsn]?|zarte?[rsn]?|große?[rsn]?|akzessorische?[rsn]?|variantenhafte?[rsn]?|mediale?[rsn]?|laterale?[rsn]?|rechts|links|beidseits|beidseitig\w*|"
+                         r"als|anatomische?|normvarianten?|im\s+sinne\s+einer|eine?[srn]?|am|des|der|die|das|fuß\w*|hallux|sesam\w*|vorhanden|mit|\d+(?:[.,]\d+)?|mm|cm)(?![\wäöüß-])|[(),.\d]", re.I)
+
+_VGL = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?P<v>\s+vom\s+\d[\d.\s]*\d{2,4})?\s*,?\s+(?P<g>[a-zäöüß]+e\s+)?befund\s?(?P<w>konstanz|progredienz|regredienz)\.?$", re.I)
+_VGL_ALT = re.compile(r"^unveränderter\s+befund\s+im\s+vergleich\s+zur\s+voruntersuchung(?P<v>\s+vom\s+[\d.]+\d)?\.?$", re.I)
+_BEURT = re.compile(r"^(?:(?P<vor>(?:aufgrund|wegen|bei|durch|infolge)\s+(?:von\s+|eines\s+|des\s+)?[^.;:]{3,60}?)\s+)?(?:(?:ist\s+)?(?:die\s+)?)?(?P<g>[a-zäöüß]+(?:gradig)?e?\s+)?eingeschränkte\s+beurteilbarkeit"
+                    r"(?P<u>\s*,?\s+(?:aufgrund|wegen|bei|durch|infolge)\s+[^.;:]{3,80})?\.?$", re.I)
+_BEURT_TITEL = re.compile(r"abdom|bauch|niere|harn|leber|becken(?=.*(?:sono|ultraschall))|sono\w*\s+(?:des\s+)?beckens", re.I)
+UNNUMMERIERT = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?:\s+vom\s+[\d.\s]+)?\s*,?\s+(?:[a-zäöüß]+e\s+)?befund\s?(?:progredienz|regredienz|konstanz)\.?$|"
+                          r"^(?:[a-zäöüß]+\s+)?eingeschränkte\s+beurteilbarkeit(?:\s*,?\s+(?:aufgrund|wegen|bei|durch|infolge)\s[^.;:]{3,80})?\.?$|"
+                          r"^(?:aufgrund|wegen|bei|durch|infolge)\s+[^.;:]{3,60}\s+eingeschränkte\s+beurteilbarkeit\.?$|"
+                          r"^soweit\s+bei\s+eingeschränkter\s+beurteilbarkeit[^.;:]{0,90}\s+beurteilbar\s+unauffälliger\s+befund\.?$", re.I)      # Sync: befundRegeln.ts UNNUM_UEBUNG
+
+_SYM_AUFF = re.compile(r"skleros|verschmäler|randzack|randzuschärf|osteophyt|unregelmäß|degenerat|arthro|osteochondro|ausziehung|zyst", re.I)
+_SYM_NIE = re.compile(r"fraktur|fissur|spreng|diastase|ruptur|klaff|erweiter|verbreiter|locker|infekt|entzünd|itis\b|ödem|tumor|metast|osteolys|(?<!skl)erosi|destru|platte\b|osteosynth|verschraub|"
+                      r"(?<!\w)(?:kein\w*|ohne|unauffällig\w*|regelrecht\w*|normal\w*|nicht)(?!\w)|v\.\s?a|verdacht|fraglich", re.I)
+_LOCKER = re.compile(r"locker|aufhellungs(?:zone|saum)|lyse|osteolys|resorptions", re.I)
+
+
+def _grad_wort(mm):
+    return "gering" if mm < 1.4 else "mäßiggradig" if mm < 1.9 else "hochgradig"
+
+
+def _imt_mm(zahl, einheit):
+    return round(float(zahl.replace(",", ".")) * (10 if einheit.lower()[0] in "cz" else 1), 3)
+
+
+IMT_MAX = 5.0                                                     # darüber ist es kein Zehntel-Wert mehr („9 mm“): nichts daraus ableiten, nie umrechnen
+
+
+def intima(s):
+    """Diktierter Satz zur Intima-Media-Dicke → "" (bis 0,9 mm normal), Ergebnis-Satz (ab 1,0 mm) oder None (bleibt wie diktiert).
+    Zahl, Einheit und Seite wie gesagt; 1,0–1,3 gering, 1,4–1,8 mäßiggradig, ab 1,9 hochgradig (Georg 28.12.2026, Antwort 1)."""
+    werte = [(m.group(1), m.group(2) or "", m.start()) for m in re.finditer(r"(?<![\w.,])(\d+(?:[.,]\d+)?)\s*(mm|cm|millimeter\w*|zentimeter\w*)?", s, re.I)]
+    eh = next((e for _z, e, _p in reversed(werte) if e), "")
+    if not werte or not eh:
+        return None
+    werte = [(z, e or next((x for _z, x, p2 in werte if x and p2 > p), eh), p) for z, e, p in werte]
+    mm = [_imt_mm(z, e) for z, e, _p in werte]
+    if any(not 0 < x <= IMT_MAX for x in mm):
+        return None
+    if max(mm) <= 0.9:
+        return ""
+    if max(mm) < 1.0:
+        return None
+    kurz = lambda i: f"{werte[i][0]} {'cm' if werte[i][1].lower()[0] in 'cz' else 'mm'}"  # noqa: E731
+    seiten = [_seite(m.group(0)) for m in _SEITE.finditer(s)]
+    g = [_grad_wort(x) if x >= 1.0 else "" for x in mm]
+    name = "Intima-Media-Hyperplasie"
+    if len(werte) == 2 and sorted(seiten) == ["links", "rechts"]:
+        if g[0] and g[0] == g[1]:
+            t = f"{g[0]}e {name} beidseits ({seiten[0]} bis {kurz(0)}, {seiten[1]} bis {kurz(1)})"
+        else:
+            t = " und ".join(f"{g[i]}e {name} {seiten[i]} (bis {kurz(i)})" for i in (0, 1) if g[i])
+    else:
+        i = mm.index(max(mm))
+        se = "beidseits" if len(set(seiten)) == 2 else seiten[0] if len(set(seiten)) == 1 else ""
+        t = f"{g[i]}e {name}{' ' + se if se else ''} (bis {kurz(i)})"
+    return t[:1].upper() + t[1:] + "."
+
+
+class _Teil:
+    """Ein Abschnitt des Befundtexts mit den Zeilennummern von Befund und Ergebnis."""
+
+    def __init__(self, titel):
+        self.titel, self.b, self.e, self.kopf = titel, [], [], None
+
+    def saetze(self, z):
+        return [(i, x) for i in self.b if z[i].strip() and not z[i].lstrip().startswith("⚠") for x in _satzliste(z[i])]
+
+    def punkte(self, z):
+        return [i for i in self.e if z[i].strip() and not z[i].lstrip().startswith(("⚠", "Anmerkung:")) and not re.match(r"\s*(?:Weitere Winkelmessungen|HKA =|LCE =|AI =|CCD =)", z[i])]
+
+
+def _satzliste(zeile):
+    import befund_regeln as br    # noqa: PLC0415
+    return [zeile[a:e].strip() for a, e in br.saetze_mit_lage(zeile, ordinal=True) if zeile[a:e].strip()]
+
+
+def _lesen(z):
+    out, sek = [], ""
+    for i, x in enumerate(z):
+        s = x.strip()
+        if s.lower().rstrip(":") in ("## befund", "## ergebnis"):
+            if not out:
+                out.append(_Teil(""))
+            sek = "e" if "ergebnis" in s.lower() else "b"
+            if sek == "e":
+                out[-1].kopf = i
+        elif s.startswith("## "):
+            out.append(_Teil(s[3:].strip()))
+            sek = ""
+        elif out and sek:
+            getattr(out[-1], sek).append(i)
+    return out
+
+
+def _satz_raus(zeile, satz):
+    i = zeile.find(satz)
+    return zeile if i < 0 else re.sub(r"[ \t]{2,}", " ", zeile[:i] + zeile[i + len(satz):]).strip()
+
+
+def durchsicht(text, dikt, vorlage=""):
+    """→ (Text, [neue Sätze]). vorlage = Gerüst des Falls (Normal-Ergebnis und IB-Lab-Sätze)."""
+    if QUELLE.get() is None or not (text or "").strip():
+        return text, []
+    z, neu = text.split("\n"), []
+    vz = (vorlage or "").split("\n")
+    v_teile = {t.titel: t for t in _lesen(vz)}
+    for t in _lesen(z):
+        if _AUS_TITEL.search(t.titel) or t.kopf is None:
+            continue
+        v = v_teile.get(t.titel) or next((x for k, x in v_teile.items() if len(v_teile) == 1), None)
+        for regel in (_r_symphyse, _r_intima, _r_iblab, _r_prothese, _r_nur_beschreibung, _r_normvariante, _r_beurteilbarkeit, _r_vergleich, _r_platzhalter):
+            regel(t, z, neu, dikt, v, vz)
+    aus = "\n".join(x for x in z if x is not None)
+    return (aus, [x for x in dict.fromkeys(neu) if x]) if aus != text else (text, [])
+
+
+def _erg_setzen(t, z, i, x):
+    """Ergebniszeile i ersetzen („“ = weg)."""
+    if x:
+        m = _NR.match(z[i])
+        z[i] = (m.group(0) if m else "") + x
+    else:
+        z[i] = None
+        t.e.remove(i)
+
+
+def _erg_dazu(t, z, x, vorne=False):
+    """Neuer Ergebnispunkt: vor dem ersten bzw. nach dem letzten Punkt; ein Normal-Ergebnis fällt weg."""
+    p = t.punkte(z)
+    if not p:
+        z[t.kopf] = z[t.kopf] + "\n" + x
+    elif vorne:
+        z[p[0]] = x + "\n" + z[p[0]]
+    elif all(_NORMAL_ERG.match(z[i]) for i in p):
+        z[p[0]] = x
+    else:
+        z[p[-1]] = z[p[-1]] + "\n" + x
+
+
+def _r_symphyse(t, z, neu, dikt, v, vz):
+    """Auffälligkeit an der Symphyse: im Ergebnis immer „<Grad> symphysäre Osteochondrose“, „Osteochondrosis pubis“ nie."""
+    if not re.search("symphys|pubis", "\n".join(z[i] for i in t.b + t.e), re.I):
+        return
+    for i in list(t.b + t.e):
+        x = _sym_name(z[i]) if not z[i].lstrip().startswith("⚠") else z[i]
+        if x != z[i]:
+            alt = _satzliste(z[i])
+            z[i] = x
+            neu += [y for y in _satzliste(x) if y not in alt]
+    da = [i for i in t.punkte(z) if SYM_DIAGNOSE.lower() in z[i].lower()]
+    for i in t.punkte(z):                                         # nur die Beschreibung diktiert: sie steht im Befund, das Ergebnis nennt die Diagnose
+        x = _NR.sub("", z[i]).strip()
+        if i in da or not re.search("symphys", x, re.I) or not _SYM_AUFF.search(x) or _SYM_NIE.search(x) or re.search(r",|\bund\b(?=.*(?:SI-|iliosakral|hüft|becken))|SI-Gelenk|hüft|[ck]oxarthr", x, re.I):
+            continue
+        g = _grade(x)
+        n = (g[0] + "e " if len(g) == 1 and re.search(r"gradig$|^(?:gering|mäßig|deutlich|leicht|ausgeprägt|beginnend|diskret)$", g[0]) else "") + SYM_DIAGNOSE + "."
+        n = n[:1].upper() + n[1:]
+        _erg_setzen(t, z, i, "" if da else n)
+        if not da:
+            da.append(i)
+            neu.append(n)
+    ganz = [i for i in t.punkte(z) if re.fullmatch(rf"(?:[a-zäöüß]+e\s+(?:bis\s+[a-zäöüß]+e\s+)?)?{SYM_DIAGNOSE}\.?", _NR.sub("", z[i]).strip(), re.I)]
+    if len(ganz) > 1:                                             # zwei Namen derselben Diagnose diktiert: ein Punkt, der mit Grad
+        behalten = next((i for i in ganz if len(_NR.sub("", z[i]).split()) > 2), ganz[0])
+        for i in ganz:
+            if i != behalten and _NR.sub("", z[i]).strip().lower() in (_NR.sub("", z[behalten]).strip().lower(), SYM_DIAGNOSE.lower() + "."):
+                _erg_setzen(t, z, i, "")
+    isg = [(i, x) for i, x in t.saetze(z) if re.match(r"das iliosakralgelenk (?:ist )?(?:regelrecht|normal weit)", x, re.I)]
+    for i, x in isg[1:]:                                          # derselbe Normalsatz in zwei Fassungen
+        z[i] = _satz_raus(z[i], x)
+    if not da and not any(re.search("symphys", z[i], re.I) for i in t.punkte(z)):
+        geruest = {x for i in (v.b if v else []) for x in _satzliste(vz[i])}
+        if any(re.search("symphys", x, re.I) and _SYM_AUFF.search(x) and not _SYM_NIE.search(x) and x not in geruest and re.search(
+                "skleros|unregelmäß|verschmäler|osteophyt|randz", x, re.I) for _i, x in t.saetze(z)) and all(_NORMAL_ERG.match(z[i]) for i in t.punkte(z)):
+            n = SYM_DIAGNOSE[:1].upper() + SYM_DIAGNOSE[1:] + "."
+            _erg_dazu(t, z, n)
+            neu.append(n)
+
+
+def _r_intima(t, z, neu, dikt, v, vz):
+    """„Intima-Media-Hyperplasie bis 1,2 mm.“ ohne diktierten Grad: der Grad folgt aus dem diktierten Wert."""
+    if any(re.search(r"intima\S*\s*(?:media\S*\s*)?hyperplas", z[i], re.I) for i in t.punkte(z)):
+        for i in t.punkte(z):                                     # die Beschreibung ist kein zweiter Punkt
+            if re.fullmatch(r"(?:\d+\.\s+)?(?:der|die)\s+intima-?\s?media-?\s?(?:komplex|dicke)[^.;]*(?:verdickt|verbreitert|\d\s?(?:mm|cm))\.?", z[i].strip(), re.I):
+                _erg_setzen(t, z, i, "")
+    for i in t.punkte(z):
+        x = _NR.sub("", z[i]).strip()
+        m = re.fullmatch(r"(?:beidseitige\s+)?intima-?\s?(?:media-?\s?)?hyperplasie(?P<r>[^.;]*?(?:bis|von|mit|auf)[^;]*?\d+(?:[.,]\d+)?\s?(?:mm|cm)[^;]*?)\.?", x, re.I)
+        w = re.findall(r"(\d+(?:[.,]\d+)?)\s?(mm|cm)", x)
+        if not m or len(w) != 1 or re.search("plaque|stenose|verkalk", x, re.I) or not 1.0 <= _imt_mm(*w[0]) <= IMT_MAX:
+            continue
+        n = _grad_wort(_imt_mm(*w[0])) + "e " + (x if x[:1].isupper() and re.match("intima", x, re.I) else x[:1].lower() + x[1:])
+        _erg_setzen(t, z, i, n[:1].upper() + n[1:])
+        neu.append(n[:1].upper() + n[1:])
+
+
+_IBL_ART = (                                                       # IB Lab misst dasselbe: Muster der Messung | der Diagnose/Beschreibung aus dem Diktat
+    ("planus", r"abgeflachtes\s+längsgewölbe|pes\s+(?:plano|planus)", r"pes\s+planus|platt-?fuß|senk-?fuß|abflachung\s+des\s+(?:fuß)?-?(?:längs)?-?gewölbes|abgeflachtes\s+(?:fuß)?(?:längs)?gewölbe"),
+    ("spreiz", r"metatarsus\s+primus\s+varus|intermetatarsalwinkel[^.]*vergrößert|vergrößert\w*\s+intermetatarsalwinkel|spreizfuß|pes\s+transvers", r"(?:pes\s+transversus\s*/\s*)?spreiz-?fuß(?:stellung)?|pes\s+transversus|divergierende\s+stellung\s+der\s+ossa\s+metatarsalia"),
+    ("varus", r"varusfehlstellung", r"varus-?(?:fehlstellung|achse|abweichung)|genu\s+varum|varische\s+achs\w+|beinachse\s+[^.]*medial\s+der\s+kniegelenksmitte"),
+    ("valgus", r"valgusfehlstellung", r"valgus-?(?:fehlstellung|achse|abweichung)|genu\s+valgum|valgische\s+achs\w+|beinachse\s+[^.]*lateral\s+der\s+kniegelenksmitte"))
+_MARKE_Z = re.compile(r"^[A-ZÄÖÜ][\wäöüß ]{2,30}:\s+")
+_IBL_BEIWORT = re.compile(rf"(?<![{_W}-]){_G}(?:e[nrms]?)?(?![{_W}])|(?<![{_W}])(?:rechts|links|beidseits|beidseitig\w*|bds|die|der|des|im|am|an|bei|einer?|eine?s?|linken?|rechten?|kniegelenk\w*|knie|fuß\w*|bein\w*|"
+                          rf"verläuft|achs\w*|etwa|ca|um|mit|von|mm|cm|vorliegend\w*|bild)(?![{_W}])|[\d.,()°/ -]", re.I)
+
+
+def _r_iblab(t, z, neu, dikt, v, vz):
+    """IB Lab hat Fußgewölbe, Vorfuß oder Beinachse gemessen: seine Beschreibung und seine Diagnose gehen vor, der eigene Satz zum selben
+    Befund steht nicht noch einmal daneben (Georg 28.12.2026). Misst IB Lab etwas anderes, bleibt das Diktat."""
+    if v is None or not re.search(r"fuß|fuss|bein|ganzaufn|extremit", t.titel, re.I):
+        return
+    mess = lambda x: bool(re.search(r"\d\s?°|HKA|MAD", x))  # noqa: E731
+    vb = [x for i in v.b for x in _satzliste(vz[i])]
+    ve = [_NR.sub("", vz[i]).strip() for i in v.punkte(vz)]
+    ibl_b, ibl_e = [x for x in vb if mess(x)], [x for x in ve if not _NORMAL_ERG.match(x) or mess(x)]
+    if not ibl_b and not any(mess(x) for x in ibl_e):
+        return
+    for _art, rx_ibl, rx in _IBL_ART:
+        alle = " ".join(ibl_b + ibl_e)
+        m = re.search(rx_ibl, alle, re.I)
+        if not m:
+            continue
+        ziel = next((x for x in ibl_e if re.search(rx_ibl, x, re.I) or re.search(rx, x, re.I)), "")
+        seite_i = {_seite(y.group(0)) for x in ibl_b + ibl_e if re.search(rx_ibl, x, re.I) for y in _SEITE.finditer(x)}
+
+        def eigen(x):
+            x = _MARKE_Z.sub("", x)
+            se = {_seite(y.group(0)) for y in _SEITE.finditer(x)}
+            return x not in vb and not mess(x) and re.search(rx, x, re.I) and not _NICHT.search(x) and (
+                not se or not seite_i or se <= seite_i or "beidseits" in seite_i) and not _IBL_BEIWORT.sub("", re.sub(rx, "", x, flags=re.I)).strip()
+        weg_b = [(i, x) for i, x in t.saetze(z) if eigen(x)]
+        weg_e = [i for i in t.punkte(z) if eigen(_NR.sub("", z[i]).strip())]
+        gleich = [i for i in weg_e if _NR.sub("", z[i]).strip() == ziel]
+        weg_e = [i for i in weg_e if i not in gleich] + gleich[1:]
+        da = [i for i in t.punkte(z) if ziel and ziel.rstrip(".").lower() in z[i].lower()]
+        if ziel and not da and (weg_e or weg_b):                  # die Kopplung hatte den gemessenen Punkt schon durch das Diktat ersetzt
+            if weg_e:
+                _erg_setzen(t, z, weg_e.pop(0), ziel)
+            else:
+                _erg_dazu(t, z, ziel)
+            neu.append(ziel)
+            da = [0]
+        for i, x in weg_b:
+            m = _MARKE_Z.match(x)
+            z[i] = _satz_raus(z[i], x[m.end():] if m else x)
+            if m and z[i].strip() == m.group(0).strip():          # „Gelenke:“ stand nur für diesen Satz: Zeile der Vorlage zurück
+                z[i] = next((vz[j] for j in v.b if vz[j].startswith(m.group(0).strip())), None)
+                if z[i] is None:
+                    t.b.remove(i)
+                    continue
+            for y in [y for y in ibl_b if re.search(rx_ibl, y, re.I)]:
+                if not any(y in z[j] for j in t.b):
+                    z[i] = (z[i] + " " + y).strip()
+        if da:
+            for i in weg_e:
+                _erg_setzen(t, z, i, "")
+    achse = r"beinachse|(?:varus|valgus)-?(?:fehlstellung|achse|abweichung)|genu\s+(?:varum|valgum)"
+    for y in ibl_e:                                               # gemessene Beinachse steht immer da, auch wenn das Diktat etwas anderes sagt
+        if mess(y) and re.search(achse, y, re.I) and any(re.search(achse, x, re.I) for x in dikt) and not any(y.rstrip(".") in z[i] for i in t.punkte(z)):
+            _erg_dazu(t, z, y)
+            neu.append(y)
+
+
+def _r_prothese(t, z, neu, dikt, v, vz):
+    """„Intakte Knie-Totalendoprothese … ohne Nachweis von Lockerungszeichen oder eines Materialbruchs. Kein Nachweis einer periprothetischen Fraktur.“
+    gilt nur, soweit das Diktat nichts davon beschreibt."""
+    alle = t.saetze(z)
+    for i, x in [(i, x) for n, (i, x) in enumerate(alle) if re.match(r"kein nachweis einer periprothetischen fraktur", x, re.I) and x in [y for _i, y in alle[:n]]]:
+        j = z[i].rfind(x)
+        z[i] = re.sub(r"[ \t]{2,}", " ", z[i][:j] + z[i][j + len(x):]).strip()
+    fest = next(((i, x) for i, x in alle if re.search(r"prothese[^.]*ohne\s+nachweis\s+von\s+lockerungszeichen\s+oder\s+eines\s+materialbruchs", x, re.I)), None)
+    if not fest:
+        return
+    i, x = fest
+    kf = next((y for _j, y in alle if re.match(r"kein\s+nachweis\s+einer\s+periprothetischen\s+fraktur", y, re.I)), "")
+    rest = [y for y in dikt if y.strip(" .") not in (x.strip(" ."), kf.strip(" ."))]
+    ja = lambda rx: any(re.search(rx, y, re.I) and not re.search(r"(?<!\w)(?:kein\w*|ohne|nicht)(?!\w)", y, re.I) for y in rest)  # noqa: E731
+    nein = lambda rx: any(re.search(rx, y, re.I) and re.search(r"(?<!\w)(?:kein\w*|ohne)(?!\w)", y, re.I) for y in rest)  # noqa: E731
+    lo, ma, fr, st = _LOCKER.pattern, r"material(?:bruch|ermüd|fraktur)|implantatbruch|gebrochen", r"periprothet\w*\s+fraktur|fraktur|infraktion", r"fehlstellung|disloka|luxation|versatz|abkippung|einsinken|subsidenz"
+    l_weg, m_weg = ja(lo) or nein(lo), ja(ma) or nein(r"material")
+    y = x
+    if l_weg and m_weg:
+        y = re.sub(r"\s+ohne\s+nachweis\s+von\s+lockerungszeichen\s+oder\s+eines\s+materialbruchs", "", y, flags=re.I)
+    elif l_weg:
+        y = re.sub(r"von\s+lockerungszeichen\s+oder\s+eines", "eines", y, flags=re.I)
+    elif m_weg:
+        y = re.sub(r"\s+oder\s+eines\s+materialbruchs", "", y, flags=re.I)
+    if ja(lo) or ja(ma) or ja(fr) or ja(st):
+        y = re.sub(r"^intakte\s+(\w)", lambda m: m.group(1).upper(), y, flags=re.I)
+    if ja(st):
+        y = re.sub(r"\s+in\s+regelrechter\s+stellung", "", y, flags=re.I)
+    if y != x:
+        z[i] = z[i].replace(x, y, 1)
+        neu.append(y)
+    if kf and (ja(fr) or nein(r"fraktur")):
+        for j in t.b:
+            z[j] = _satz_raus(z[j], kf) if kf in z[j] else z[j]
+
+
+def _r_nur_beschreibung(t, z, neu, dikt, v, vz):
+    """Sätze, die eine bestätigte Diagnose als „[….]“ zur Beschreibung zählt, sind selbst diktiert nie ein eigener Ergebnispunkt."""
+    nur = {_norm(m.group(1)).strip(" .") for y in _index() if y.get("aktiv") and "[" in y["_b"] and _region_passt(y, t.titel) for m in re.finditer(r"\[([^\[\]]*\.)\]", y["_b"])}
+    for i in t.punkte(z) if nur else []:
+        if len(t.punkte(z)) > 1 and _norm(_NR.sub("", z[i])).strip(" .") in nur:
+            _erg_setzen(t, z, i, "")
+
+
+def _r_normvariante(t, z, neu, dikt, v, vz):
+    """Fabella, zweigeteiltes Sesambein, Os trigonum, Os peroneum, Os tibiale externum: nur Beschreibung, nie Ergebnispunkt."""
+    for i in t.punkte(z):
+        m0 = _NR.match(z[i])
+        x = z[i][m0.end():].strip() if m0 else z[i].strip()
+        if not _NV.search(x) or _NICHT.search(_NV_BEIWORT.sub(" ", x)):
+            continue
+        teile = re.split(r"\s*(?:,|;|(?<!\w)und(?!\w)|(?<!\w)sowie(?!\w))\s+", x.rstrip(". "))
+        frei = [y for y in teile if y and not (_NV.search(y) and not _NV_BEIWORT.sub("", _NV.sub("", y)).strip())]
+        if len(frei) == len(teile):
+            continue
+        if frei:
+            n = ", ".join(frei[:-1]) + (" und " if len(frei) > 1 else "") + frei[-1] + "."
+            _erg_setzen(t, z, i, n[:1].upper() + n[1:])
+            neu.append(n[:1].upper() + n[1:])
+            continue
+        if len(t.punkte(z)) > 1:
+            _erg_setzen(t, z, i, "")
+        else:                                                     # nichts Auffälliges bleibt: Ergebnis der Vorlage
+            n = next((_NR.sub("", vz[j]).strip() for j in (v.punkte(vz) if v else []) if _NORMAL_ERG.match(vz[j])), "Unauffällig.")
+            _erg_setzen(t, z, i, n)
+            neu.append(n)
+
+
+def _r_beurteilbarkeit(t, z, neu, dikt, v, vz):
+    """Abdomen, „eingeschränkte Beurteilbarkeit aufgrund von Meteorismus“: im Ergebnis kein eigener Punkt, sondern vor dem ersten; sonst
+    nichts Auffälliges → „Soweit bei eingeschränkter Beurteilbarkeit … beurteilbar unauffälliger Befund.“ Ursache nur, wenn diktiert."""
+    if not _BEURT_TITEL.search(t.titel):
+        return
+    x = next((y for _i, y in t.saetze(z) if _BEURT.match(y)), "") or next((_NR.sub("", z[i]).strip() for i in t.punkte(z) if _BEURT.match(_NR.sub("", z[i]).strip())), "")
+    if not x:
+        return
+    for i in t.punkte(z):
+        if (_BEURT.match(_NR.sub("", z[i]).strip()) or z[i].startswith("Soweit bei eingeschränkter Beurteilbarkeit")) and len(t.punkte(z)) > 1:
+            _erg_setzen(t, z, i, "")
+    p = t.punkte(z)
+    rest = [i for i in p if not _NORMAL_ERG.match(z[i]) and not z[i].startswith("Soweit bei eingeschränkter Beurteilbarkeit") and not _BEURT.match(_NR.sub("", z[i]).strip()) and not _VGL.match(_NR.sub("", z[i]).strip()) and not _VGL_ALT.match(_NR.sub("", z[i]).strip())]
+    if rest:
+        n = x.rstrip(". ") + "."
+        z[rest[0]] = n + "\n" + z[rest[0]]
+    else:
+        m = _BEURT.match(x)
+        u = " ".join((m.group("u") or m.group("vor") or "").strip(" ,").split())
+        u = re.sub(r"^(?:bei|infolge\s+von|(?:wegen|durch)(?=\s+[A-ZÄÖÜ]\S*$))\s+(?!de[rsnm]\s|eine[rsnm]?\s)", "aufgrund von ", u[:1].lower() + u[1:])
+        n = "Soweit bei eingeschränkter Beurteilbarkeit" + (" " + u if u else "") + " beurteilbar unauffälliger Befund."
+        ziel = next((i for i in p if not _VGL.match(_NR.sub("", z[i]).strip()) and not _VGL_ALT.match(_NR.sub("", z[i]).strip())), None)
+        if ziel is None:
+            _erg_dazu(t, z, n)
+        else:
+            z[ziel] = n
+    neu.append(n)
+
+
+def _r_vergleich(t, z, neu, dikt, v, vz):
+    """„Im Vergleich zur Voruntersuchung vom <Datum> Befundkonstanz/-progredienz/-regredienz.“ bei jeder Untersuchung: im Befund zuerst, im
+    Ergebnis derselbe Satz ohne Nummer vor den Punkten. Ohne Datum fehlt nur „vom …“."""
+    def form(x):
+        x = _NR.sub("", x).strip()
+        m = _VGL.match(x)
+        if m:
+            g = (m.group("g") or "").strip()
+            return f"Im Vergleich zur Voruntersuchung{' vom ' + ''.join(m.group('v').split()[1:]) if m.group('v') else ''} {g + ' ' if g else ''}Befund{m.group('w').lower()}."
+        m = _VGL_ALT.match(x)
+        return f"Im Vergleich zur Voruntersuchung{m.group('v') or ''} Befundkonstanz." if m else ""
+    in_b = [(i, x) for i, x in t.saetze(z) if form(x)]
+    in_e = [i for i in t.punkte(z) if form(z[i])]
+    if not in_b and not in_e:
+        return
+    n = form(z[in_e[0]] if in_e else in_b[0][1])
+    if len(in_b) > 1 and len({form(x) for _i, x in in_b}) > 1 or len(in_e) > 1:
+        return                                                    # verschieden diktiert: nichts entscheiden
+    erste = next(iter(t.saetze(z)), (None, ""))
+    if not (len(in_b) == 1 and in_b[0] == erste and erste[1] == n):
+        for i, x in in_b:
+            z[i] = _satz_raus(z[i], x)
+        bz = [i for i in t.b if z[i] and z[i].strip() and not z[i].lstrip().startswith("⚠")]
+        if bz:
+            z[bz[0]] = n + (" " if not re.match(r"[\wäöüßÄÖÜ -]{3,40}:", z[bz[0]]) else "\n") + z[bz[0]].lstrip()
+        elif t.b:
+            z[t.b[0]] = n + ("\n" + z[t.b[0]] if z[t.b[0]] else "")
+        neu.append(n)
+    if in_e:
+        z[in_e[0]] = None
+        t.e.remove(in_e[0])
+    _erg_dazu(t, z, n, vorne=True)
+    neu.append(n)
+
+
+_PH = re.compile(r"[⟨⟦]\s*[\w&-]+\s*[⟩⟧]|<(?:Grad|Seite|Höhe|Wert|Strahl|Typ|Sehne|Datum|Ort|K&L)>")
+
+
+def _r_platzhalter(t, z, neu, dikt, v, vz):
+    """Nie ein leerer Platzhalter im Befund: was die KI unausgefüllt übernimmt, entfällt samt Bindewort."""
+    leer = {"grade": [], "seiten": [], "konvex": "", "hoehen": [], "werte": [], "strahl": [], "satz": "", "endung": None}
+    for i in t.b + t.e:
+        if z[i] is None or not _PH.search(z[i]):
+            continue
+        for x in [y for w in z[i].split("\n") for y in _satzliste(w) if _PH.search(y)]:
+            y = re.sub(r"\s+vom\s+[<⟦⟨]\s*Datum\s*[>⟧⟩]", "", x)
+            y = (_fuellen(re.sub(r"⟦|⟨", "<", re.sub(r"⟧|⟩", ">", y)), leer, t.titel, i in t.b) or "") if _PH.search(y) else y
+            z[i] = z[i].replace(x, y, 1).strip()
+            neu.append(y)
 
 
 def _infiltrat_verbinden(je):
@@ -873,6 +1386,8 @@ def wortlaute(titel):
         if z.get("aktiv") and z["_b"] and z["_vor"] and _region_passt(z, titel):
             zeile = f"- {z['befund']} (bestätigt): Befundtext „{z['_b']}“" + "".join(f" (bei „{g}“: „{x}“)" for g, x in z["_stufen"].items()) + (
                 f" · Ergebnis „{z['_e']}“" if z["_e"] else "")
+            if "[" in z["_b"] + z["_e"]:
+                zeile += " – was in […] steht, nur wenn diktiert; die Klammern selbst nie schreiben"
             if z["key"] == INFILTRAT:
                 zeile += " – nur wenn schlicht diktiert; eigene Beschreibung des Arztes geht vor; „kein Infiltrat“, Verlauf und „DD Infiltrat“ bleiben wörtlich"
             for k in z["_vor"]:
@@ -1067,13 +1582,21 @@ def treffer(satz, titel, andere=()):
     if QUELLE.get() is None:
         return None
     s = " ".join((satz or "").split()).strip().rstrip(".").strip()
+    s_ganz = ""
+    kurz = _TEP_GUT.sub("", _TEP_NEIN.sub("", s))
+    if kurz != s and _TEP_NAMEN.search(kurz):
+        s_ganz, s = s, kurz
     nicht = _NICHT.search(_KL.sub(" ", s))
-    if nicht and nicht.group(0) not in "?:" and _woertlich_beschrieben(s, titel):
+    if nicht and nicht.group(0) not in "?:" and (_woertlich_beschrieben(s, titel) or _in_klammer(s, titel)):
         nicht = None                                              # die bestätigte Beschreibung sagt selbst „ohne …“
+    if _BEURT.match(s):                                           # gilt für die ganze Untersuchung, nicht für ein Organ mit diesem Namen („Adnexen“)
+        return None
     if not s or len(s) > 260 or nicht or re.search(r"mamma|mammogra|dexa|densito|osteodens", titel or "", re.I):
         return None
     andere = [" ".join(x.split()).rstrip(". ") for x in andere if x and " ".join(x.split()).rstrip(". ") != s]
     k = _einer(s, titel, andere)
+    if k and s_ganz:                                              # „Status post Knie-TEP, keine Lockerungszeichen“: Ergebnis wie diktiert
+        k["ergebnis"] = s_ganz[:1].upper() + s_ganz[1:] + "."
     if k:
         if k["id"] == "text:" + ERGUSS and any(_LIPO.search(a) and not _NICHT.search(a) for a in andere):
             k["befund"] = LIPO_SATZ                               # beides diktiert: im Befund nur der Lipohämarthros-Satz (Georg 27.12.2026)
