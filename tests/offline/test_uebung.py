@@ -487,6 +487,8 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "beschreibung",
                  # kaiscribe-nervensono-n1: Nervendiktat §15 – reine Funktionen (nur re/dataclasses/typing)
                  "nervensono",
+                 # kaiscribe-nerven-diagnose-n1: Diagnose aus der Beschreibung – reine Textregeln, eigene Sperre unten
+                 "nerv_diagnose",
                  # kaiscribe-klassifikation-erkennen-n1: Grad aus der Beschreibung – reine Textregeln, eigene Sperre direkt darunter
                  "klassifikation_erkennen",
                  # kaiscribe-birads-auswahl-n1: Merkmal-Auswahl – reine Textregeln, der Katalog wird übergeben; eigene Sperre unten
@@ -511,7 +513,11 @@ _nsm = ast.parse((ROOT / "source_code" / "nervensono.py").read_text(encoding="ut
 _ns_imp = {a.name.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nervensono nur Stdlib (ohne Netz/Unterprozess)",
-      _ns_imp <= {"__future__", "re", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest"}, _ns_imp)
+      _ns_imp <= {"__future__", "re", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest", "befund_texte"}, _ns_imp)
+_ndm = ast.parse((ROOT / "source_code" / "nerv_diagnose.py").read_text(encoding="utf-8"))
+_nd_imp = {a.name.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono"}, _nd_imp)
 bsm = ast.parse((ROOT / "source_code" / "beschreibung.py").read_text(encoding="utf-8"))
 bs_imp = {a.name.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.ImportFrom) and n.module}
