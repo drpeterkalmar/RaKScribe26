@@ -53,3 +53,9 @@ widerspruchssperre
 - Montagssperre: Das Skript wartet bis 09:00; ein Wachprozess am Mac (PID 86963) stoppt es um 06:10, falls es dann nicht einspielbereit ist.
 - **Fund, schon in 3.35.106 (nicht von der Sperre):** Bei rg nimmt der Normalsatz-Abgleich beim Nachdiktat auch einen von Hand eingefügten Satz heraus, wenn er einem Normalsatz gleicht (nachgestellt: „Die kortikalen Randkonturen …“, dann „Spondylarthrose C5 C6“). kp nicht betroffen.
 - Offen: Abgleich, Beleg, Kommentar-Probe am Übungsserver, Lehrbuch-Status, Abschluss → `kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n4`.
+
+## Einspielen (Teil 5, 28.12.2026, 06:30 bis 07:40)
+- 3.35.109 und 3.35.110 waren in der Browser-Probe rot; nichts davon wurde eingespielt.
+- Ursachen: Leerzeile zwischen Ergebnispunkten, „Ansonsten“ an der zweiten Hüfte bei Prothese (3.35.110); Gerüst beim Öffnen ohne Schlussprüfung, der Browser hielt es für von Hand geändert (3.35.111, Test `test_geruest_gleich_nurbefund.py`).
+- 3.35.111: sechs früher rote Fälle 6/6 grün, Widerspruchs-Probe 12/12, volle Freigabe läuft am Mac (`/tmp/freigabe-3.35.111.log`), Einspielen frühestens 09:30.
+- Offen (`…-einspielen-n5`): Beleg, Abgleich, Kommentar-Probe, Lehrbuch-Status, Abschluss. Handsatz-Fund als Kanban-Karte (tun).
