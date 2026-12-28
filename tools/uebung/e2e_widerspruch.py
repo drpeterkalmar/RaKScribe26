@@ -12,12 +12,12 @@ fehler = []
 def check(n, ok, d=""):
     print("OK " if ok else "ROT", n, "" if ok else str(d)[:900], flush=True)
     if not ok: fehler.append(n)
-with tempfile.TemporaryDirectory() as td:
-    srv, url, ids = E.soll_aufbauen(td)
-    rh = ids['FK-HWS-DIKTAT-MIT-FUNKTION']
-    key = E.falscher_schluessel()
-    for handy in (False, True):
-        g = "Handy" if handy else "PC"
+key = E.falscher_schluessel()
+for handy in (False, True):
+    g = "Handy" if handy else "PC"
+    with tempfile.TemporaryDirectory() as td:     # je Gerät frisch: nach der PC-Abgabe stünde am Handy „Korrigieren“
+        srv, url, ids = E.soll_aufbauen(td)
+        rh = ids['FK-HWS-DIKTAT-MIT-FUNKTION']
         with sync_playwright() as p:
             b = p.chromium.launch(args=["--mute-audio", "--use-angle=metal", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
             ger = dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) if handy else dict(viewport={"width": 1500, "height": 900})
@@ -89,6 +89,6 @@ with tempfile.TemporaryDirectory() as td:
                 check(f"{g} Ablauf", False, f"{type(e).__name__}: {e}")
                 pg.screenshot(path=f"/tmp/ws_probe_{g}_fehler.png", full_page=True)
             b.close()
-    srv.shutdown()
+        srv.shutdown()
 print("FEHLER:", len(fehler))
 sys.exit(1 if fehler else 0)
