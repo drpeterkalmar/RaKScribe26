@@ -1,6 +1,6 @@
 # Nervensonographie: Diagnose aus der Beschreibung (kaiscribe-nerven-diagnose-n1)
 
-Stand 28.12.2026: gebaut und auf main, **noch nicht in der Übung**. Einspielen = Folgeauftrag `kaiscribe-nerven-diagnose-n1-einspielen`.
+Stand 28.12.2026: gebaut und auf main, **noch nicht in der Übung** (Version 3.35.117). Einspielen = Folgeauftrag `kaiscribe-nerven-diagnose-n1-einspielen`.
 Gilt nur in der Übung für rg; kp und Ordi rechnen gleich wie vorher (220 Vergleichsläufe alt/neu ohne Übungstexte, kein Unterschied).
 
 ## Gebaut
