@@ -85,9 +85,30 @@ Georg 28.12.2026, 06:46: „Ansonsten“ bei Fraktur und Skoliose. Gebaut und au
 - Freigabe 3.35.111 endete 08:39 rot, nur am VM-Gate: 73 Abweichungen „oeffnen … rg: Text“. Das ist der oben behobene Vergleich Übung/EXE; mit 3.35.112 auf der VM noch nicht geprüft. Nichts eingespielt.
 - Freigabe und Einspielen: `kaiscribe-widerspruchssperre-n3-ansonsten-einspielen` (eingereiht, Prio 1). `kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n5` hat einen Nachtrag und startet frühestens 13:00, damit nie zwei Freigaben laufen.
 
-## Abschluss
+## Abschluss (Stand vor dem Einspielen)
 Noch nicht in der Übung: Die neue Fassung ist fertig, die letzte Prüfung und das Einspielen laufen als eigener Auftrag, frühestens heute ab 09:30.
 Bruch: „Nicht dislozierte Fraktur der Basis des 5. Mittelfußknochens rechts. Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung … normal.“
 Skoliose: „Rechtskonvexe Skoliose der BWS. Ansonsten harmonische Kyphose der Brustwirbelsäule.“ An HWS und LWS: „Ansonsten normale Lordose …“
 Betrifft ein Befund die Kyphose oder Lordose selbst (z. B. Streckhaltung), fällt der Satz weg, auch neben einer Skoliose.
 Unbekannte Diagnosen bleiben zur Probe wie besprochen. Es fehlt noch die Probe mit der echten KI.
+
+# Bericht kaiscribe-widerspruchssperre-n3-ansonsten-einspielen (28.12.2026)
+
+**3.35.112 läuft seit 28.12.2026, 10:51 in der Übung.** Nur Übung; kp und Ordi unverändert.
+
+- **Release:** Tag 3.35.112 auf ab3d462, Windows-Bau, Tests und Windows-UI-Test grün. Der Tausch am 04.01. nimmt nur freigegebene, in der Übung fehlerfreie Versionen, das Release ändert daran nichts.
+- **Freigabe:** vollständig und ungekürzt, grün um 10:29, auch das VM-Gate (Beleg: Zweig `freigabe-3.35.112`). Vorher sechs Browser-Fälle und Widerspruchs-Probe (PC und Handy) grün.
+- **Einspielen:** 10:30 bis 10:53, rc 0. `rg.json` vorher gesichert (`.vor-3.35.112-20261228`), nachher Eintrag für Eintrag gleich (22 Texte, 21 Zeilen). Rückweg 3.35.106.
+- **Beleg live:** Version 3.35.112, Seite 200. Fünf erfundene Diktate über die laufende Fassung mit dem Textstand von rg, ohne und mit echter KI (ganzes Diktat, 0,39 $): Bruch „Ansonsten ist das Fußskelett …“; BWS „Ansonsten harmonische Kyphose …“; LWS „Ansonsten normale Lordose …“; „Skoliose und Streckhaltung“ ohne Lordosesatz; „Keine Skoliose“ lässt den Satz unverändert. Kein doppelter Form-, Kyphose- oder Lordosesatz, kein verlorener Befund.
+- **Lehrbuch:** „Ansonsten …“ auf aktiv (v2).
+
+**Beobachtet, nicht geändert:**
+- Mit KI steht beim Bruch vor dem „Ansonsten“-Satz noch „Im Übrigen glatte und scharfe Begrenzung der normal breiten Kortikalis ohne pathologische Konturunterbrechung.“
+- Ohne KI (Rückfallweg) fällt bei Skoliose der Satz „Die BWK/LWK sind nach Anzahl, Form und Größe regelrecht“ ganz weg, schon seit 3.35.106. Mit KI bleibt er.
+
+## Abschluss
+Seit heute 10:51 in der Übung (Seite neu laden).
+Bruch: „Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung … normal.“ Skoliose: „Ansonsten harmonische Kyphose der Brustwirbelsäule.“ (LWS: „Ansonsten normale Lordose …“)
+Betrifft ein Befund die Kyphose oder Lordose selbst (z. B. Streckhaltung), fällt der Satz auch neben einer Skoliose weg.
+Noch offen: Beim Bruch steht davor noch „Im Übrigen glatte … Kortikalis ohne … Konturunterbrechung“; soll das so bleiben?
+Unbekannte Diagnosen laufen weiter zur Probe; in der Ordination ist noch nichts geändert.
