@@ -454,8 +454,9 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
                 sr = schreibraum_lesen(pg, rh)
                 if sr.get("grund"):
                     gruende.append(sr["grund"])
+                soll_sp = {**fa["soll_schreibplatz"], **fa.get("soll_schreibplatz_texte", {})}   # mit bestätigten Texten
                 for k in ("diktiert", "ersetzt", "umformuliert", "gelb"):
-                    if k in fa["soll_schreibplatz"] and sr.get(k) != fa["soll_schreibplatz"][k]:
+                    if k in soll_sp and sr.get(k) != soll_sp[k]:
                         gruende.append(f"Schreibraum {k} ≠ Soll: {sr.get(k)}")
                 if not sr.get("grund") and not sr.get("standard"):
                     gruende.append("Schreibraum: keine Standard-Stellen")
