@@ -79,3 +79,15 @@ Georg 28.12.2026, 06:46: „Ansonsten“ bei Fraktur und Skoliose. Gebaut und au
 - Offline-Tests ohne die Fenster-Tests (`*_ui.py`): rot nur `test_ibl_altfall`, `test_live_anzeige_aus`, `test_maske_ablauf`, `test_sm_waechter_absturz` (alle vier ohne diese Änderung ebenso rot) und `test_untersuchungen_ruecklauf` (laut Bericht n1 schon vorher rot).
 - `soll_faelle.py` endet weiter mit „ROT“ wegen zweier Zusatzprüfungen, die auch vorher rot waren: „Normalsatz widerspricht Diagnose“ 12 (vorher 11; neu ist `WS-SKOLIOSE-GWS`, der Satz „Wirbelkörper nach Anzahl, Form, Größe und Stellung …“ neben Skoliose der gesamten Wirbelsäule, bestehendes Verhalten) und eine Nummerierung (`A2512-LWSF`).
 - Nicht gelaufen: Browser und echte KI (beides im Folgeauftrag), keine Kosten.
+
+## Einspielen n3 (Stand 28.12.2026, 08:55)
+- Version **3.35.112** auf main (ab3d462), enthält 3.35.111.
+- Freigabe 3.35.111 endete 08:39 rot, nur am VM-Gate: 73 Abweichungen „oeffnen … rg: Text“. Das ist der oben behobene Vergleich Übung/EXE; mit 3.35.112 auf der VM noch nicht geprüft. Nichts eingespielt.
+- Freigabe und Einspielen: `kaiscribe-widerspruchssperre-n3-ansonsten-einspielen` (eingereiht, Prio 1). `kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n5` hat einen Nachtrag und startet frühestens 13:00, damit nie zwei Freigaben laufen.
+
+## Abschluss
+Noch nicht in der Übung: Die neue Fassung ist fertig, die letzte Prüfung und das Einspielen laufen als eigener Auftrag, frühestens heute ab 09:30.
+Bruch: „Nicht dislozierte Fraktur der Basis des 5. Mittelfußknochens rechts. Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung … normal.“
+Skoliose: „Rechtskonvexe Skoliose der BWS. Ansonsten harmonische Kyphose der Brustwirbelsäule.“ An HWS und LWS: „Ansonsten normale Lordose …“
+Betrifft ein Befund die Kyphose oder Lordose selbst (z. B. Streckhaltung), fällt der Satz weg, auch neben einer Skoliose.
+Unbekannte Diagnosen bleiben zur Probe wie besprochen. Es fehlt noch die Probe mit der echten KI.
