@@ -59835,6 +59835,37 @@
    },
    "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals. Keine Skoliose.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
    "soll_hinweise": []
+  },
+  {
+   "id": "BA-GRUNDSATZ",
+   "herkunft": "Georg Riegler 28.12.2026 – kaiscribe-birads-auswahl-n1 (Fall erfunden)",
+   "regeln": [
+    "ba-grundsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Ultraschall",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Herd links, 2 Uhr, 8 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herd links, 2 Uhr, 8 mm.\n\n## Ergebnis\nHerd links, 2 Uhr, 8 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

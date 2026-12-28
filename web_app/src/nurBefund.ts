@@ -4,11 +4,12 @@
 // EOL-Vormerkung, Markierung, Marken. Regeln/Leiste/Spickzettel: nur_befund_regeln.json (eine Stelle).
 // Test: web_app/nur_befund_test.mjs, E2E: tools/uebung/e2e_uebung_web.py --soll (NB-Fälle) / --nurbefund.
 import regelnJson from '../../nur_befund_regeln.json' with { type: 'json' };
+import type { BrKlick, NbBirads } from './biradsAuswahl.ts';
 
 // grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
 export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
 export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }
-  | { art: 'pruef_weg'; zeile: string; text: string } | NbKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+  | { art: 'pruef_weg'; zeile: string; text: string } | NbKlick | BrKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
 
 // kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31): Vorschlagszeile „Garden III (Varuskippung, …)“ –
 // ein Klick übernimmt, der zweite nimmt zurück. Rechnet klassifikation_erkennen.py DER Fassung; nie Teil des Befundtexts.
@@ -39,6 +40,7 @@ export type NbStand = {
   prompts?: NbPrompt[]; system_beschreibung?: string; beschrieben?: string[];
   beschreibungen?: { titel: string; diktat: string; alt: string; neu: string }[];
   klass_vorschlag?: NbKlass[];
+  birads?: NbBirads;   // kaiscribe-birads-auswahl-n1: Auswahlzeilen (fehlt = keine Mammo/nicht rg/keine Merkmal-Datei)
   ganzes_diktat?: { weg?: string; pruefen?: string[]; fehler?: number };   // kaiscribe-ganzes-diktat-n1 (Prüfpunkte → Schreibraum)
 };
 export type NbPrompt = { id: string; prompt: string; modell?: string; effort?: string; ganz?: boolean };

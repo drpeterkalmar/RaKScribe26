@@ -229,6 +229,8 @@ export class UebungDienst {
   /** → Vidierliste / → Schreibraum: zuletzt gewählte Einstellung je Kürzel (zentral, an jedem Gerät gleich). */
   nbZiel() { return this.rufen<{ ziel: NbZiel }>('/api/nbziel'); }
   nbZielSetzen(ziel: NbZiel) { return this.rufen<{ ziel: NbZiel }>('/api/nbziel', { method: 'POST', body: JSON.stringify({ ziel }) }); }
+  /** Knopf „BI-RADS ein/aus“ je Kürzel merken (kaiscribe-birads-auswahl-n1). */
+  biradsSetzen(an: boolean) { return this.rufen<{ an: boolean }>('/api/birads', { method: 'POST', body: JSON.stringify({ an }) }); }
   /** Befund wie in der Ordi: Diktat + bisherige Modell-Antworten → fehlende Prompts oder fertiger Befund (uebungKette.ts). */
   // kaiscribe-knie-ganzbein-n1: geruest = unberührtes IB-Lab-Gerüst beim Diktat-Start (EXE-Modus GERUEST)
   befund(tag: string, id: string, diktat: string, antworten: KetteAntworten, geruest = '') {

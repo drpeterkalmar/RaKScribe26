@@ -54,6 +54,10 @@ try:                                   # ganzes Diktat → Befund (kaiscribe-gan
     import ganzes_diktat as gd
 except ImportError:                    # pragma: no cover
     gd = None
+try:                                   # Merkmal-Auswahl bei der Brust-Auffälligkeit (kaiscribe-birads-auswahl-n1, nur Übung)
+    import birads_auswahl as ba
+except ImportError:                    # alte Fassung ohne Modul
+    ba = None
 try:                                   # Grad aus der Beschreibung + Vorschlagszeile (kaiscribe-klassifikation-erkennen-n1)
     import klassifikation_erkennen as ke
 except ImportError:                    # pragma: no cover
@@ -280,6 +284,16 @@ def klassifikation_erkennen_an(kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
 
 
+def birads_auswahl_an(kuerzel=None):
+    """kaiscribe-birads-auswahl-n1 (Georg Riegler 28.12.2026 09:47): Auswahlzeile bei der Brust-Auffälligkeit? Schalter
+    birads_auswahl: „uebung“ (rg), „ordi“ (leer = aus). Zusätzlich braucht es die Merkmal-Datei, die nur der Übungsdienst hat."""
+    if ba is None or gd is None:
+        return False
+    e, u = regeln().get("birads_auswahl") or {}, gd.UEBUNG.get()
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or "").strip().lower()
+    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+
+
 _HF_KLEIN = re.compile(r"⟨([^⟩]*)⟩")
 
 
@@ -428,6 +442,7 @@ _LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "statu
 _LAUF_KUERZEL = contextvars.ContextVar("nb_lauf_kuerzel", default=None)
 _LAUF_HAND = contextvars.ContextVar("nb_lauf_hand", default=False)     # Grundlage = von Hand geänderter Stand (ganzes_diktat)
 _LAUF_KLASS = contextvars.ContextVar("nb_lauf_klass", default=None)   # klassifikation_erkennen.Lauf (Klicks, „ohne Genant“) oder None = aus
+_LAUF_BIRADS = contextvars.ContextVar("nb_lauf_birads", default=None)   # birads_auswahl.Lauf oder None = aus
 _LAUF_BILD = contextvars.ContextVar("nb_lauf_bild", default=None)   # Senf-Ablage (Seitenmarker) dieses Laufs
 
 
@@ -2345,6 +2360,7 @@ class Stand:
     hinweise_beschreibung: List[str] = field(default_factory=list)
     ganzes_diktat: dict = field(default_factory=dict)        # {weg, pruefen, fehler} (ganzes_diktat.py) → Prüfzeilen Schreibraum
     klass_vorschlag: List[dict] = field(default_factory=list)  # Vorschlagszeile [{id, text, grund, aktiv, gruppe, titel, rueck}] – nie im Befund
+    birads: dict = field(default_factory=dict)      # {zeilen, pruef} Auswahlzeilen (birads_auswahl.py) – nie im Befund; {} = aus
     leistung_pruefen: List[str] = field(default_factory=list)  # Stufe „bild“: nur die CAS-Leistung widerspricht → Schreibraum
 
     def als_dict(self):
@@ -2403,15 +2419,23 @@ def rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=N
 
 
 def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="", ziel_start=None, senf=None,
-                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None, bild=None, alter=None, hand=False, geschlecht=None):
+                 vorbefund=None, leistungen=None, antworten=None, kuerzel=None, bild=None, alter=None, hand=False, geschlecht=None,
+                 birads=None):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern.
+    birads = Merkmal-Katalog des Übungsdienstes (kaiscribe-birads-auswahl-n1; None = Auswahl aus, so immer in der EXE).
     bild = Senf-Ablage im Rohzustand (Seitenmarker, auch solange der Senf läuft; None = senf) – nur Stufe „bild“."""
     vt = ""
     if (basis or "").strip():
         intern, ibl_saetze = intern_aus_text(basis), []
     elif leistungen:   # n12 (RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage
         intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
+    b_lauf = None
+    if birads and birads_auswahl_an(kuerzel):
+        ereignisse, intern, b_lauf = ba.vorbereiten(ereignisse, intern, birads)
+    elif any((e or {}).get("art") == "birads" for e in ereignisse or []):
+        ereignisse = [e for e in ereignisse if (e or {}).get("art") != "birads"]
+    marke_b = _LAUF_BIRADS.set(b_lauf)
     marke = _LAUF_BILD.set(bild if isinstance(bild, dict) else senf)
     marke_h = _LAUF_HAND.set(bool((basis or "").strip()))
     marke_g = ke.HAND.set(bool(hand or (basis or "").strip())) if ke is not None else None
@@ -2421,6 +2445,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
         st = rendern(intern, ereignisse or [], templates, cas, ibl_saetze, ziel_start=ziel_start, senf=senf,
                      vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
     finally:
+        _LAUF_BIRADS.reset(marke_b)
         _LAUF_BILD.reset(marke)
         _LAUF_HAND.reset(marke_h)
         if ke is not None:
@@ -3175,11 +3200,24 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                                            weg=[op[1] for op in ops if op[0] in ("streiche", "ersetzen", "wort_weg") and isinstance(op[1], str)] + ws_weg)
         gek = gek + w_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h
+    b_ohne = intern_neu
+    lauf_b = _LAUF_BIRADS.get()
+    b_titel = ba.titel_ohne(leistungen) if lauf_b is not None else ""
+    if lauf_b is not None and intern_neu.strip() and (mammo_teile(intern_neu)[1] or b_titel):   # kaiscribe-birads-auswahl-n1: ganz am Schluss
+        try:
+            b_dikt = [x for s in D if s.herkunft not in _VORSCHLAG for x in (s.text, _um(s.text, um))] + [
+                op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+            b_text, b_neu, st.birads = ba.anwenden(intern_neu, b_dikt, lauf_b, br.saetze_mit_lage, b_titel)
+            intern_neu, gek = b_text, gek + [n for _a, n in b_neu]
+        except Exception:   # noqa: BLE001 – die Auswahl ist Zusatz, der Befund gilt immer
+            st.birads = {}
     st.intern = intern_neu
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
     # RH43 (Georg 18.12.2026): rg → Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung), sonst Variante (b)
     st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
+    if st.birads:
+        st.birads["zeilen"] = ba.lage(st.birads["zeilen"], st.text)
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung) + nd_h
     st.leistung_pruefen = seitenregel.leistung_pruefen(intern_neu, kuerzel, _LAUF_BILD.get(), leistungen)
     if g_erg is not None:                      # Prüfzeilen nur für Schreibraum/Vidierung, nie im Befundtext
@@ -3193,7 +3231,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]
     if ng.diagnose_bleibt_an() and g_erg is None:     # kaiscribe-gelerntes-einbauen-n3: Diktiertes geht nie still verloren
-        fehlt = diktat_fehlt([s.text for s in D if s.herkunft == "diktat"], um, st.text)
+        fehlt = diktat_fehlt([s.text for s in D if s.herkunft == "diktat"], um,
+                             st.text if b_ohne == intern_neu else br.ergebnis_nummerieren(ng.ergebnis_anzeige(b_ohne, kuerzel)))
         st.hinweise += [h for h in fehlt if h not in st.hinweise]
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None

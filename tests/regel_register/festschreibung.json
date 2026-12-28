@@ -50,6 +50,7 @@
   "9",
   "anzeige-nummern-wie-befund",
   "aussprache-sofort-lernen",
+  "ba-grundsatz",
   "cas-andere-art-nicht-diktiert",
   "diagnose-beschreibt",
   "diagnose-name-woertlich",
@@ -5496,6 +5497,10 @@
   },
   "WS-SKOLIOSE-KEINE": {
    "fp": "9463764cd4872930",
+   "vermerk": ""
+  },
+  "BA-GRUNDSATZ": {
+   "fp": "39bcbcbc3f75ecaf",
    "vermerk": ""
   }
  },

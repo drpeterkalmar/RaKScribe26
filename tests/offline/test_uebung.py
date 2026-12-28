@@ -438,8 +438,8 @@ roh_d = (UE / "uebung_dienst.py").read_text(encoding="utf-8")
 import re as _re  # noqa: E402
 api = sorted(set(_re.findall(r'(?:u\.path|pfad) == "(/api/[a-z]+)"', roh_d)))
 check("SPERRE: Dienst kennt genau diese Endpunkte (n2: /api/korrektur, versionen-n1: /api/version, "
-      "cas-leistungen-n1: /api/befund, grundgeruest-bau-a: /api/nurbefund + /api/nbziel)",
-      api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/befund", "/api/faelle", "/api/fall", "/api/korrektur",
+      "cas-leistungen-n1: /api/befund, grundgeruest-bau-a: /api/nurbefund + /api/nbziel, birads-auswahl-n1: /api/birads)",
+      api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/befund", "/api/birads", "/api/faelle", "/api/fall", "/api/korrektur",
               "/api/live", "/api/loesung", "/api/nbziel", "/api/nurbefund", "/api/status", "/api/stt", "/api/tage",
               "/api/version", "/api/word"], api)
 # cas-leistungen-n1: befund_kette.py selbst importiert nur Stdlib + den KaiScribe-Code der Fassung (der kein Netz öffnet,
@@ -489,6 +489,8 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "nervensono",
                  # kaiscribe-klassifikation-erkennen-n1: Grad aus der Beschreibung – reine Textregeln, eigene Sperre direkt darunter
                  "klassifikation_erkennen",
+                 # kaiscribe-birads-auswahl-n1: Merkmal-Auswahl – reine Textregeln, der Katalog wird übergeben; eigene Sperre unten
+                 "birads_auswahl",
                  # kaiscribe-widerspruchssperre-n1: Schlussprüfung – reine Textregeln, liest nur widerspruch_zuordnung.json
                  "widerspruchssperre"}, nb_imp)
 _wsm = ast.parse((ROOT / "source_code" / "widerspruchssperre.py").read_text(encoding="utf-8"))
@@ -501,6 +503,10 @@ _ke_imp = {a.name.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.Imp
     {n.module.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: klassifikation_erkennen nur Stdlib + Satz-Bibliothek (ohne Netz/Unterprozess/Dateien)",
       _ke_imp <= {"__future__", "contextvars", "re", "dataclasses", "typing", "satz_bibliothek"}, _ke_imp)
+_bam = ast.parse((ROOT / "source_code" / "birads_auswahl.py").read_text(encoding="utf-8"))
+_ba_imp = {a.name.split(".")[0] for n in ast.walk(_bam) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_bam) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: birads_auswahl nur Stdlib (ohne Netz/Unterprozess/Dateien)", _ba_imp <= {"hashlib", "re", "dataclasses"}, _ba_imp)
 _nsm = ast.parse((ROOT / "source_code" / "nervensono.py").read_text(encoding="utf-8"))
 _ns_imp = {a.name.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.ImportFrom) and n.module}

@@ -111,6 +111,10 @@ class Dienst:
         self.satz_aus_pfad = os.path.join(basis, "satz_bibliothek_aus.json")
         os.environ["KAISCRIBE_SATZ_AUS"] = self.satz_aus_pfad
         self._manifest = (None, None)
+        # kaiscribe-birads-auswahl-n1 (Georg 28.12.2026): Merkmal-Datei (nur hier, nie im Repo – Rechte) + Knopf ein/aus je Kürzel
+        self.birads_pfad = os.path.join(self.daten, "birads_auswahl.json")
+        self.birads_an_pfad = os.path.join(basis, "birads_auswahl_an.json")
+        self._birads = (None, None)
 
     def manifest(self):
         p = os.path.join(self.versionen, "versionen.json")
@@ -295,6 +299,8 @@ class Dienst:
             kw["alter"] = roh["alter"]     # klassifikation-erkennen-n1: Meyerding aus mm nur bei Erwachsenen
         if roh.get("geschlecht") and "geschlecht" in BK.fassung(quelle).nur_befund.__code__.co_varnames:
             kw["geschlecht"] = str(roh["geschlecht"])
+        if kuerzel and "birads" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # birads-auswahl-n1 (Fassung entscheidet)
+            kw["birads"] = self.birads_katalog()
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
@@ -328,6 +334,9 @@ class Dienst:
             erg["ganzes_diktat"] = {"weg": str(g.get("weg") or ""), "fehler": len(g.get("fehler") or []),
                                     "pruefen": [K.anzeige_maske(str(h), namen, geb) for h in g.get("pruefen") or []]}
         erg["klass_vorschlag"] = _maske_tief(erg.get("klass_vorschlag") or [], lambda x: K.anzeige_maske(x, namen, geb))
+        b = erg.pop("birads", None)
+        if b:                                          # fehlt = kein Knopf (kp, keine Mammo, keine Merkmal-Datei)
+            erg["birads"] = dict(_maske_tief(b, lambda x: K.anzeige_maske(x, namen, geb)), an=self.birads_an(kuerzel))
         if erg.get("prompts"):
             erg["system_beschreibung"] = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
         try:
@@ -422,6 +431,52 @@ class Dienst:
                 json.dump(d, f, ensure_ascii=False, indent=1)
             os.replace(tmp, self.nb_ziel_pfad)
 
+    # ── kaiscribe-birads-auswahl-n1 ──
+    def birads_katalog(self):
+        """Merkmal-Datei (gemerkt, neu gelesen bei Änderung) oder None = Funktion aus."""
+        try:
+            mt = os.path.getmtime(self.birads_pfad)
+            if self._birads[0] != mt:
+                with open(self.birads_pfad, encoding="utf-8-sig") as f:
+                    self._birads = (mt, json.load(f))
+        except (OSError, ValueError):
+            return None
+        return self._birads[1] if isinstance(self._birads[1], dict) else None
+
+    def birads_an(self, kuerzel):
+        """Knopf „BI-RADS ein/aus“ des Kürzels (an jedem Gerät gleich); nie geschaltet = ein."""
+        try:
+            with open(self.birads_an_pfad, encoding="utf-8") as f:
+                return bool((json.load(f).get(kuerzel) or {}).get("an", True))
+        except (OSError, ValueError, AttributeError):
+            return True
+
+    def birads_an_setzen(self, kuerzel, an):
+        import datetime as _dt  # noqa: PLC0415
+        with self.lock:
+            try:
+                with open(self.birads_an_pfad, encoding="utf-8") as f:
+                    d = json.load(f)
+                d = d if isinstance(d, dict) else {}
+            except (OSError, ValueError):
+                d = {}
+            d[kuerzel] = {"an": bool(an), "zeit": _dt.datetime.now().isoformat(timespec="seconds")}
+            tmp = self.birads_an_pfad + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, self.birads_an_pfad)
+
+    def birads_pruefen(self, tag, fid, kuerzel, befund, st, version):
+        """Abgabe: Prüfzeilen „Normalsatz neben Auffälligkeit“ für den Schreibraum – nur, wenn der Knopf ein ist."""
+        b = (st or {}).get("birads") or {}
+        if not b or not self.birads_an(kuerzel):
+            return []
+        if st.get("text", "").strip() != befund.strip():      # von Hand geändert → der abgegebene Text zählt
+            ev = [{"art": "birads", "id": z["id"], "an": True, "fest": True, "text": "", "anker": z["anker"], "satz_neu": z["satz"],
+                   "mod": z["mod"], "wahl": z["wahl"]} for z in b.get("zeilen") or []]
+            b = (self.nur_befund(tag, fid, ev, version, basis=befund, kuerzel=kuerzel) or {}).get("birads") or {}
+        return list(b.get("pruef") or [])
+
     # ── kaiscribe-grundgeruest-bau-c §12: Schreibarbeitsplatz (Übung zuerst; Damen-PCs erst nach Georgs Freigabe) ──
     def sp_pfad(self, tag, kuerzel, fid, endung=".json"):
         if not (K.TAG_RE.match(tag) and K.FALL_RE.match(fid) and re.fullmatch(r"[a-z]{1,6}", kuerzel or "")):
@@ -461,6 +516,7 @@ class Dienst:
                 stand = {"notizen": st.get("notizen") or []}
             quelle, _f = self.ks_quelle(version)
             ws_h = BK.fassung(quelle).widerspruch_abgabe(befund, kuerzel) if quelle else []   # kaiscribe-widerspruchssperre-n1
+            ws_h = list(ws_h or []) + self.birads_pruefen(tag, fid, kuerzel, befund, st, version)     # kaiscribe-birads-auswahl-n1
             if ws_h:
                 stand = dict(stand or {}, notizen=list((stand or {}).get("notizen") or []) + ws_h)
         except Exception:   # noqa: BLE001 – Schreibplatz ist Zusatz, die Abgabe gilt trotzdem
@@ -569,8 +625,28 @@ def _maske_tief(x, f):
     if isinstance(x, str):
         return f(x)
     if isinstance(x, dict):
-        return {k: (v if k in ("id", "gruppe") else _maske_tief(v, f)) for k, v in x.items()}
+        return {k: (v if k in ("id", "gruppe", "wahl") else _maske_tief(v, f)) for k, v in x.items()}
     return [_maske_tief(v, f) for v in x] if isinstance(x, (list, tuple)) else x
+
+
+def _birads_ereignis(e):
+    """Klick auf die Merkmal-Auswahl (birads-auswahl-n1): nur bekannte Felder, gekürzt → Ereignis oder None."""
+    kid, wort = str(e.get("id") or ""), r"[\w-]{1,40}"
+    a = e.get("anker") if isinstance(e.get("anker"), dict) else {}
+    if not re.fullmatch(r"[0-9a-f]{16}", kid):
+        return None
+    x = {"art": "birads", "id": kid, "an": bool(e.get("an")), "text": "",
+         "anker": {**{k: str(a.get(k) or "")[:n] for k, n in (("satz", 2000), ("art", 20), ("seite", 12), ("uhr", 4))},
+                   "k": a["k"] if type(a.get("k")) is int and 0 <= a["k"] < 50 else 0}}
+    if e.get("fest"):
+        w = e.get("wahl") if isinstance(e.get("wahl"), dict) else {}
+        x.update(fest=True, satz_neu=str(e.get("satz_neu") or "")[:4000], mod=str(e.get("mod") or "")[:8],
+                 wahl={k: [str(y)[:40] for y in v[:30]] for k, v in list(w.items())[:30] if re.fullmatch(wort, str(k)) and isinstance(v, list)})
+        return x
+    if not re.fullmatch(wort, str(e.get("merkmal") or "")) or not re.fullmatch(wort, str(e.get("wert") or "")):
+        return None
+    x.update(merkmal=str(e["merkmal"]), wert=str(e["wert"]))
+    return x
 
 
 def _klass_ereignis(e):
@@ -596,8 +672,8 @@ def _ereignisse(ev):
         return None
     out = []
     for e in ev:
-        if isinstance(e, dict) and e.get("art") == "klass":
-            k = _klass_ereignis(e)
+        if isinstance(e, dict) and e.get("art") in ("klass", "birads"):
+            k = _klass_ereignis(e) if e["art"] == "klass" else _birads_ereignis(e)
             if k is None:
                 return None
             out.append(k)
@@ -1037,6 +1113,11 @@ class Handler(BaseHTTPRequestHandler):
             if erg is None:
                 return self._json(409, {"fehler": "kein Gerüst"})
             return self._json(200, erg)
+        if u.path == "/api/birads":                # kaiscribe-birads-auswahl-n1: Knopf „BI-RADS ein/aus“, je Kürzel gemerkt
+            if not isinstance(body.get("an"), bool):
+                return self._json(400, {"fehler": "eingabe"})
+            d.birads_an_setzen(k, body["an"])
+            return self._json(200, {"an": body["an"]})
         if u.path == "/api/nbziel":
             # Einstellung → Vidierliste/→ Schreibraum: IMMER die letzte merken (Georg 12.12.), je Kürzel zentral
             z = str(body.get("ziel") or "")

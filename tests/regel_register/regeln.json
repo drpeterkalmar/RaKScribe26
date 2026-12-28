@@ -7363,6 +7363,28 @@
      "\"weich\": [\"bruch\"]"
     ]
    }
+  },
+  {
+   "id": "ba-grundsatz",
+   "titel": "Merkmal-Auswahl bei der diktierten Brust-Auffälligkeit (Mammographie/Mammasonographie): Zeile direkt darunter, nie im Befund; nur Klick oder Diktat ergänzt etwas, zweiter Klick nimmt zurück; Knopf ein/aus auch während des Diktats, aus = alles wie bisher. Seite, Uhrzeit, Maße, Ergebnis und BI-RADS/ACR bleiben, nie ein Wert als Vorschlag. Merkmallisten nie im Repo.",
+   "quelle": "Georg Riegler 28.12.2026 09:43/09:47 – kaiscribe-birads-auswahl-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "Schalter birads_auswahl (Übung: rg, Ordi: leer = aus) und Merkmal-Datei am Übungsserver; für kp aus, schaltet nur Peter ein",
+   "pruefwort": {
+    "source_code/birads_auswahl.py": [
+     "def anwenden("
+    ],
+    "source_code/nur_befund.py": [
+     "def birads_auswahl_an("
+    ],
+    "nur_befund_regeln.json": [
+     "\"birads_auswahl\""
+    ],
+    "tests/offline/test_birads_auswahl.py": [
+     "Schalter"
+    ]
+   }
   }
  ],
  "verworfen": [

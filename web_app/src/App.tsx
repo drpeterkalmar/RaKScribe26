@@ -65,6 +65,7 @@ import { nbAktiv, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, toolt
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 import { reportToHtml } from './berichtHtml.ts';
+import { biradsMitnehmen, biradsKlick, biradsZeile, biradsStelle, biradsPlatz, biradsEinsetzen, type NbBirads } from './biradsAuswahl.ts';
 
 // Types: Template / TemplatesMap in src/detect.ts
 
@@ -556,13 +557,14 @@ export default function App() {
 
   // Klick/Markierung in der formatierten Ansicht → Text-Ansicht (bearbeitbar) mit Cursor an derselben Stelle
   const formatiertAngeklickt = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as Element).closest?.('.br-zeile')) return;   // Klick auf die BI-RADS-Auswahl ist kein Bearbeiten
     const md = structuredReportRef.current;
     const sel = window.getSelection();
     const knoten = (n: Node | null) => {
       if (!n || n.nodeType !== Node.TEXT_NODE) return null;
       const alle: Node[] = [];
       const w = document.createTreeWalker(e.currentTarget, NodeFilter.SHOW_TEXT);
-      for (let t = w.nextNode(); t; t = w.nextNode()) alle.push(t);
+      for (let t = w.nextNode(); t; t = w.nextNode()) if (!t.parentElement?.closest('.br-zeile')) alle.push(t);   // Auswahlzeilen sind kein Befundtext
       const i = alle.indexOf(n);
       if (i < 0) return null;
       const txt = n.textContent ?? '';
@@ -1389,6 +1391,10 @@ export default function App() {
   const [nbMarke, setNbMarke] = useState<{ alt: string; nr: number; von: number; bis: number } | null>(null);
   const nbMarkeRef = useLatest(nbMarke);
   const nbKlassRef = useRef<NbKlass[]>([]);          // Vorschlagszeile des gezeigten Stands (klassifikation-erkennen-n1)
+  // kaiscribe-birads-auswahl-n1: Auswahlzeilen des gezeigten Stands, Knopf ein/aus (am Server gemerkt), aufgeklappte „mehr“
+  const nbBiradsRef = useRef<NbBirads | undefined>(undefined);
+  const [brAn, setBrAn] = useState<boolean>(true);
+  const [brMehr, setBrMehr] = useState<string[]>([]);
   const nbEvRef = useRef<NbEreignis[]>([]);          // eingearbeitete Ereignisse dieses Falls
   const nbBasisRef = useRef<string>('');             // von Hand geänderter Stand ('' = Gerüst des Falls)
   const nbLetzterRef = useRef<string | null>(null);  // zuletzt von KaiScribe gesetzter Text (≠ Feld → von Hand geändert)
@@ -1547,7 +1553,7 @@ export default function App() {
     const vorher = structuredReportRef.current;
     if (!vorschau && vorher !== st.text) rueckRef.current = vorher;
     structuredReportRef.current = st.text;
-    nbLetzterRef.current = st.text; nbKlassRef.current = st.klass_vorschlag || [];
+    nbLetzterRef.current = st.text; nbKlassRef.current = st.klass_vorschlag || []; nbBiradsRef.current = st.birads;
     if (!vorschau) nbUngeordnetSetzen(['ohne_ki', 'alt'].includes(st.ganzes_diktat?.weg || ''));
     setStructuredReport(st.text);
     setNbStand(vorschau ? { ...st, meldungen: nbStand?.meldungen || [] } : st);
@@ -1571,7 +1577,7 @@ export default function App() {
     if (!d || !f) return;
     if (nbLetzterRef.current !== null && structuredReportRef.current !== nbLetzterRef.current) {
       nbBasisRef.current = structuredReportRef.current;   // von Hand geändert: das ist ab jetzt die Grundlage
-      nbEvRef.current = klassMitnehmen(nbKlassRef.current);
+      nbEvRef.current = [...klassMitnehmen(nbKlassRef.current), ...biradsMitnehmen(nbBiradsRef.current)];
     }
     const ev = klassErgaenzen(nbEvRef.current, ev0);
     const evs = [...nbEvRef.current, ev];
@@ -1795,13 +1801,15 @@ export default function App() {
   /** Neuer Fall: Ereignisse leeren, gemerktes Ziel, Grau-Marken des Gerüsts. */
   const nbFallStart = (tag: string, id: string) => {
     nbGanzAus(); nbGanzStandRef.current = null; nbUngeordnetSetzen(false);
+    nbBiradsRef.current = undefined; setBrMehr([]);
     nbKlassRef.current = []; nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
     nbOffenSetzen(0); nbEolRef.current = new EolVormerkung(); setNbEolVor(false); nbFertigRef.current = false;
     setNbMarke(null); nbAuswahlRef.current = null; setNbStand(null); setNbTippen('');
     setNbZiel(nbZielGemerkt); nbZielServerRef.current = nbZielGemerkt;
     const d = ueDienstRef.current;
     void d?.nurBefund(tag, id, []).then(st => {
-      if (ueFallRef.current?.id === id && structuredReportRef.current === st.text) { setNbStand(st); nbLetzterRef.current = st.text; }
+      if (ueFallRef.current?.id === id && st.birads) setBrAn(st.birads.an);
+      if (ueFallRef.current?.id === id && structuredReportRef.current === st.text) { setNbStand(st); nbLetzterRef.current = st.text; nbBiradsRef.current = st.birads; }
     }).catch(() => undefined);
   };
   const nbZuruecksetzen = () => {   // ⋯ → Reset: Gerüst des Falls, alle Ereignisse weg (Strg+Z = Stand davor)
@@ -1813,24 +1821,48 @@ export default function App() {
   };
   const nbLeisteRef = useLatest(nbLeiste);
   // §2 Live während des Sprechens: laufender Abschnitt als Vorschau (nicht gemerkt), entprellt wie der Live-Check
+  const nbVorschauRechnen = (nochmal = false) => {
+    const d = ueDienstRef.current, f = ueFallRef.current;
+    if (!d || !f || nbOffenRef.current > 0 || structuredReportRef.current !== nbLetzterRef.current) return;
+    const live = chunkTranscriptsRef.current.slice(nbChunkVonRef.current).join(' ').trim();
+    if (!live || (live === nbVorschauRef.current && !nochmal)) return;
+    nbVorschauRef.current = live;
+    const m = nbMarkeRef.current;
+    void d.nurBefund(ueTagRef.current, f.id, [...nbEvRef.current, nbEreignisAus(applyMisheard(live, MISHEARD_COMPILED), m)], nbBasisRef.current, nbAntRef.current)
+      .then(st => {
+        if (nbOffenRef.current > 0 || statusRef.current !== 'recording' || f !== ueFallRef.current
+          || structuredReportRef.current !== nbLetzterRef.current) return;
+        nbAnwenden(st, true);
+      }).catch(() => undefined);
+  };
   useEffect(() => {
     if (!UEBUNG_BASIS || !nbAufnahmeRef.current || status !== 'recording') return;
-    const t = window.setTimeout(() => {
-      const d = ueDienstRef.current, f = ueFallRef.current;
-      if (!d || !f || nbOffenRef.current > 0 || structuredReportRef.current !== nbLetzterRef.current) return;
-      const live = chunkTranscriptsRef.current.slice(nbChunkVonRef.current).join(' ').trim();
-      if (!live || live === nbVorschauRef.current) return;
-      nbVorschauRef.current = live;
-      const m = nbMarkeRef.current;
-      void d.nurBefund(ueTagRef.current, f.id, [...nbEvRef.current, nbEreignisAus(applyMisheard(live, MISHEARD_COMPILED), m)], nbBasisRef.current, nbAntRef.current)
-        .then(st => {
-          if (nbOffenRef.current > 0 || statusRef.current !== 'recording' || f !== ueFallRef.current
-            || structuredReportRef.current !== nbLetzterRef.current) return;
-          nbAnwenden(st, true);
-        }).catch(() => undefined);
-    }, LIVE_MS);
+    const t = window.setTimeout(() => nbVorschauRechnen(), LIVE_MS);
     return () => window.clearTimeout(t);
   }, [transcript, status]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // ── kaiscribe-birads-auswahl-n1 (Georg 28.12.2026): Auswahlzeile bei der Auffälligkeit, Knopf ein/aus ──
+  const brUmschalten = () => {   // nur Anzeige + Merken: kein Rechenschritt, Aufnahme/Cursor/Befund bleiben unberührt
+    const an = !brAn;
+    setBrAn(an);
+    void ueDienstRef.current?.biradsSetzen(an).catch(() => undefined);
+  };
+  const brKlick = (e: React.MouseEvent<HTMLElement>) => {
+    const k = (e.target as Element).closest?.('button[data-z]') as HTMLButtonElement | null;
+    const z = k && nbStand?.birads?.zeilen[Number(k.dataset.z)];
+    if (!k || !z || k.disabled) return;
+    if (k.dataset.mehr) { setBrMehr(l => l.includes(z.id) ? l.filter(x => x !== z.id) : [...l, z.id]); return; }
+    const ev = biradsKlick(z, k.dataset.m || '', k.dataset.w || '');
+    if (!ev) { setStatusText('Diktiertes Merkmal – anderes Merkmal antippen oder neu diktieren'); return; }
+    nbSchritt(Promise.resolve(ev));
+    if (statusRef.current === 'recording') void nbKetteRef.current.then(() => nbVorschauRechnen(true));   // gerade Gesprochenes bleibt sichtbar
+  };
+  const brZeilen = nbAn && brAn ? nbStand?.birads?.zeilen || [] : [];
+  const brInline = reportView === 'formatiert' && !!structuredReport && nbStand?.text === structuredReport;
+  const brHtml = (i: number, titel: boolean) => {
+    const z = brZeilen[i];
+    return z ? biradsZeile(z, i, { mehr: brMehr.includes(z.id), aus: !ueFall || status === 'processing', titel: titel || brZeilen.some((y, j) => j !== i && y.satz === z.satz && y.nr === z.nr) }) : '';
+  };
+  const brUnten = brZeilen.map((z, i) => ({ z, i })).filter(({ z }) => !brInline || biradsStelle(structuredReport, z) < 0);
   const uebungLoesung = async () => {
     const d = ueDienstRef.current, f = ueFallRef.current;
     if (!d || !f) return;
@@ -2406,6 +2438,12 @@ export default function App() {
                 {nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen, eolVorgemerkt: nbEolVor,
                   ordnet: nbGanzLaeuft, versuche: nbGanzVersuche, ungeordnet: nbUngeordnet })}
               </span>
+              {nbStand?.birads && (   /* kaiscribe-birads-auswahl-n1: jederzeit ein/aus, die Aufnahme läuft weiter */
+                <button className={`btn btn-ghost btn-sm br-schalter ${brAn ? 'on' : ''}`} aria-pressed={brAn} onMouseDown={e => e.preventDefault()} onClick={brUmschalten}
+                  title={brAn ? 'Auswahlzeile bei Auffälligkeiten ausblenden – Gewähltes bleibt im Befund' : 'Bei jeder diktierten Auffälligkeit die passenden Merkmale zum Antippen zeigen'}>
+                  BI-RADS {brAn ? 'ein' : 'aus'}
+                </button>
+              )}
               {nbMarke && <span className="nb-marke-info">Ersetzt markierten Text ({nbMarke.alt.length} Zeichen)</span>}
               <span className="nb-meldung">{statusText}</span>
             </div>
@@ -2439,12 +2477,13 @@ export default function App() {
           <div className="nb-feld">
           {reportView === 'formatiert' ? (
             structuredReport
-              ? <div className="report-view" tabIndex={0} onKeyDown={strgZ} title="Klicken zum Bearbeiten oder um an dieser Stelle zu diktieren" onMouseUp={formatiertAngeklickt} dangerouslySetInnerHTML={{ __html: reportToHtml(
+              ? <div className="report-view" tabIndex={0} onKeyDown={strgZ} title="Klicken zum Bearbeiten oder um an dieser Stelle zu diktieren" onMouseUp={formatiertAngeklickt} onClick={brKlick}
+                onMouseDown={e => { if ((e.target as Element).closest?.('.br-zeile')) e.preventDefault(); }} dangerouslySetInnerHTML={{ __html: biradsEinsetzen(reportToHtml(
                 nbAn && nbStand && nbStand.text === structuredReport
-                  ? nbMarken(structuredReport, { grau: nbStand.grau, diktiert: nbStand.diktiert, gekoppelt: nbStand.gekoppelt, rot: nbStand.rot,
-                    markiert: nbMarke ? (() => { let i = -1; for (let k = 0; k <= nbMarke.nr; k++) { i = structuredReport.indexOf(nbMarke.alt, i + 1); if (i < 0) break; } return i >= 0 ? [[i, i + nbMarke.alt.length] as [number, number]] : []; })() : [] })
+                  ? biradsPlatz(nbMarken(structuredReport, { grau: nbStand.grau, diktiert: nbStand.diktiert, gekoppelt: nbStand.gekoppelt, rot: nbStand.rot,
+                    markiert: nbMarke ? (() => { let i = -1; for (let k = 0; k <= nbMarke.nr; k++) { i = structuredReport.indexOf(nbMarke.alt, i + 1); if (i < 0) break; } return i >= 0 ? [[i, i + nbMarke.alt.length] as [number, number]] : []; })() : [] }), structuredReport, brZeilen)
                   : liveMarken && liveMarken.text === structuredReport
-                ? markenEinsetzen(structuredReport, liveMarken.grau, liveMarken.diktiert) : structuredReport) }} />
+                ? markenEinsetzen(structuredReport, liveMarken.grau, liveMarken.diktiert) : structuredReport), i => brHtml(i, false)) }} />
               : <div className="report-view report-empty">Der strukturierte Befund erscheint hier nach dem Diktat und wird automatisch kopiert.</div>
           ) : (
             <textarea ref={reportEditorRef} value={structuredReport} onChange={e => setStructuredReport(e.target.value)} onKeyDown={strgZ}
@@ -2456,6 +2495,10 @@ export default function App() {
           </div>
           {nbAn && (
             <div className="nb-unten">
+              {brUnten.map(({ z, i }) => (   /* beim Bearbeiten steht die Auswahl unter dem Feld, sonst direkt unter dem Satz */
+                <div key={z.id} className="br-unten" onMouseDown={e => e.preventDefault()} onClick={brKlick} dangerouslySetInnerHTML={{ __html: brHtml(i, true) }} />
+              ))}
+              {nbAn && brAn && (nbStand?.birads?.pruef || []).map(h => <div key={h} className="nb-hinweis br-pruef">⚠ {h}</div>)}
               {(nbStand?.klass_vorschlag || []).map(k => (   /* Georg 26.12.2026: „du schlägst uns die adäquate Klassifikation vor“ */
                 <button key={k.id} className={`nb-klass ${k.aktiv ? 'on' : ''}`} aria-pressed={k.aktiv} disabled={!ueFall || status === 'processing'}
                   title={k.aktiv ? 'Übernommen – noch ein Klick nimmt es zurück' : 'Ein Klick übernimmt in den Befund – ohne Klick kommt nichts hinein'}
