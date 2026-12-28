@@ -91,6 +91,8 @@ UNAB = [(k, re.compile(d, re.I), re.compile(n, re.I)) for k, d, n in (
     ("Unkovertebral", r"un[ck]overtebral(gelenks)?arthrose", r"un[ck]overtebralgelenke .*(ohne auff|unauff)"),
     ("Gleiten/Stellung", r"listhese|listhesis", r"stellung zueinander regelrecht|form, größe und stellung"),
     ("Haltung/Lordose", r"skoliose|streckfehlhaltung|steilstellung|hyperlordose|hyperkyphose", r"^(normale|harmonische|regelrechte) (lordose|kyphose)"),
+    ("Haltung selbst/Ansonsten", r"streckfehlhaltung|streckhaltung|steilstellung|hyperlordose|hyperkyphose", r"^ansonsten (normale|harmonische|regelrechte) (lordose|kyphose)"),
+    ("Fraktur/Form", r"^(?!.*(rippe|klavik|clavic|s[ck]apula|wirbel|[hbl]wk|dens|fortsatz|platten|status post)).*fraktur", r"^(skelett: )?(anatomisch )?(normale|regelrechte)( und symmetrische)? form (und stellung )?(de[rs]|von|am)|skelett (ist )?nach .*form"),
     ("Kompression/Form", r"(kompressions|berstungs)fraktur|keilwirbel", r"(hwk|bwk|lwk|wirbelkörper) .*form, ?größe"),
     ("Baastrup/Dornfortsätze", r"baastrup|nearthrosis inter", r"dorn-.*fortsätze .*ordnungsgemäß"),
     ("Spinalkanal", r"spinalkanalstenose|vertebrostenose", r"spinalkanal .*normal"),
@@ -134,7 +136,7 @@ def unabhaengig(text):
                 m = n.search(s)
                 da_h = [x for x in da if not (for_seg.get(s) and W._segmente(x) and not for_seg[s] & W._segmente(x))
                         and not (W._seiten(x) and W._seiten(s) and not W._seiten(x) & W._seiten(s))]
-                if da_h and m and not REST.search(s) and not d.search(s):
+                if da_h and m and (not REST.search(s) or name.endswith("/Ansonsten")) and not d.search(s):
                     out.append((name, da_h[0], s))
     return out
 
@@ -379,5 +381,49 @@ alt = "## Lendenwirbelsäule\n\n## Befund\nLordose normal.\n\nBewegungsdiagramm:
 neu = alt.replace("Lordose normal.\n\n", "Lordose normal.\n")
 h = W._absaetze_zurueck(alt, neu)
 check("F16 keine Leerzeile zwischen Ergebnispunkten", h.split("## Ergebnis")[1] == alt.split("## Ergebnis")[1] and "normal.\n\nBewegungsdiagramm" in h, h)
+
+# ── G Georg 28.12.2026: Fraktur → „Ansonsten normale Form …“, Skoliose → „Ansonsten harmonische Kyphose/Lordose …“ (kaiscribe-widerspruchssperre-n3) ──
+FUSS_F = "Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung der Phalangen, Ossa metatarsalia und der Fußwurzelknochen normal."
+HAND_F = "Ansonsten ist das dargestellte Handskelett nach Form, Größe, Anzahl und Stellung der Phalangen und Metakarpalia sowie der Handwurzelknochen normal."
+for l, d, soll in (("fuss", "Nicht dislozierte Fraktur der Basis des 5. Mittelfußknochens.", FUSS_F),
+                   ("fuss", "Nicht dislozierte Fraktur des Os naviculare.", FUSS_F),
+                   ("hand", "Nicht dislozierte Kahnbeinfraktur.", HAND_F),
+                   ("hgl", "Nicht dislozierte Fraktur des Os scaphoideum.", "Ansonsten nach Form, Größe und Anzahl regelrechte Abbildung der Skelettanteile des Handgelenkes."),
+                   ("fuss", "Dislozierte Fraktur des 5. Mittelfußknochens.", FUSS_F.replace(", Anzahl und Stellung", " und Anzahl")),
+                   ("knie", "Nicht dislozierte Fraktur der Patella.", "Ansonsten normale Form und Stellung der dargestellten Skelettabschnitte."),
+                   ("knie", "Dislozierte Fraktur der Patella.", "Ansonsten normale Form der dargestellten Skelettabschnitte."),
+                   ("schultr", "Subkapitale Humerusfraktur.", "Ansonsten normale Form der am Schultergelenk beteiligten Skelettabschnitte."),
+                   ("uex1", "Dislozierte Fraktur der Tibia.", "Ansonsten regelrechte Form des Beines."),
+                   ("bws", "Rechtskonvexe Skoliose der BWS.", "Ansonsten harmonische Kyphose der Brustwirbelsäule."),
+                   ("lws", "Linkskonvexe Skoliose der LWS.", "Ansonsten normale Lordose der Lendenwirbelsäule."),
+                   ("hws", "Skoliose.", "Ansonsten normale Lordose der HWS."),
+                   ("lws", "Skoliotische Fehlhaltung.", "Ansonsten normale Lordose der Lendenwirbelsäule."),
+                   ("lws", "Linkskonvexe Seitausbiegung.", "Ansonsten normale Lordose der Lendenwirbelsäule."),
+                   ("gws", "Linkskonvexe Skoliose der BWS.", "Ansonsten harmonische Kyphose.")):
+    x = rechne(d, l)
+    b = x["text"].split("## Befund\n")[1].split("## Ergebnis")[0]
+    check(f"G1 {l} {d}", d + " " + soll in b and b.count(soll[10:40]) == 1 and not re.match(r"ansonsten", b, re.I)
+          and not any("Normalsatz" in h for h in x.get("hinweise") or []), (b, x.get("hinweise")))
+LK = re.compile(r"(normale|harmonische) (lordose|kyphose)", re.I)
+for l, d in (("lws", "Skoliose und Streckhaltung."), ("lws", ["Skoliose.", "Streckhaltung."]), ("lws", "Streckhaltung."), ("hws", "Skoliose. Steilhaltung."), ("bws", "Kyphoskoliose."),
+             ("bws", "Skoliose. Hyperkyphose."), ("bws", "Skoliose. Rundrücken."), ("lws", "Skoliose mit abgeflachter Lordose."), ("lws", "Skoliose. Verstärkte Lordose."),
+             ("bws", "Skoliose. Morbus Scheuermann mit vermehrter Kyphose."), ("bws", ["Skoliose.", "Streiche harmonische Kyphose."])):
+    r = rechne(d, l)["text"]
+    check(f"G2 {l} {d}: Kyphose/Lordose-Satz weg", not LK.search(r) and "⚠" not in r, r)
+for l, d, bleibt in (("lws", "Keine Skoliose.", "Normale Lordose der Lendenwirbelsäule."), ("bws", "Kein Hinweis auf Skoliose.", "Harmonische Kyphose der Brustwirbelsäule."),
+                     ("knie", "Keine Fraktur.", "Normale Form und Stellung der dargestellten"), ("fuss", "Kein Nachweis einer Fraktur.", "Das Fußskelett ist nach Form"),
+                     ("fuss", "Plantarer Fersensporn.", "Das Fußskelett ist nach Form"), ("gws", "Linkskonvexe Skoliose der LWS.", "\nHarmonische Kyphose.")):
+    r = rechne(d, l)["text"]
+    check(f"G3 {l} {d}: Satz unverändert", bleibt in r and "nsonsten" not in r, r)
+r = rechne("Rippenfraktur.", "schultr")["text"]
+check("G4 Rippenfraktur an der Schulter: wie bisher", "nsonsten normale Form" not in r, r)
+r = rechne("Streckhaltung.", "bws", basis=rechne("Skoliose.", "bws")["text"].replace("Der Spinalkanal", "Der  Spinalkanal"))["text"]
+check("G5 Nachdiktat Streckhaltung nimmt auch den eingeschränkten Satz weg", not LK.search(r), r)
+r = pruef("Lendenwirbelsäule in 2 Ebenen", "Skoliose. Ansonsten normale Lordose der Lendenwirbelsäule. Streckhaltung.", "Skoliose.")[0]
+check("G6 auch auf fertigem Text", not LK.search(r) and "Skoliose. Streckhaltung." in r, r)
+r = rechne("Skoliose.", "gws")["text"]
+check("G7 Wirbelsäule gesamt ohne Höhe: Kyphose eingeschränkt in ihrem Abschnitt", "BWS:\nAnsonsten harmonische Kyphose. Wirbelkörper" in r, r)
+r = rechne("Skoliose. Harmonische Lordose.", "lws")
+check("G8 selbst Diktiertes bleibt, nichts doppelt", "Harmonische Lordose." in r["text"] and "nsonsten" not in r["text"] and not any("Normalsatz" in h for h in r.get("hinweise") or []), r["text"])
 print("\nALLES GRÜN" if not fails else f"\n{fails} ROT")
 sys.exit(1 if fails else 0)

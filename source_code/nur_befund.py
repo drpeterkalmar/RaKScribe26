@@ -2487,6 +2487,16 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     def aktuell():
         return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel)
 
+    ws_weg = []                                # „Streiche harmonische Kyphose“: kommt dann auch nicht als „Ansonsten …“ zurück
+
+    def ws_schon_weg(wort):
+        if ws is None or not (ng._uebungstexte_an() and ws.an(kuerzel)) or not ws.zurueck_moeglich(intern, wort, gd._teile):
+            return False
+        ws_weg.append(wort)
+        rueck.append(lambda: ws_weg.pop())
+        st.meldungen.append(f"✓ Gestrichen: „{wort}“")
+        return True
+
     def senf_rein(nummern, ordnung, alle=False, ausser=(), ein=False):
         if not punkte:
             st.meldungen.append("⚠ Vorschlag ist (noch) nicht da – nichts übernommen")
@@ -2837,6 +2847,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                         ops.append(("streiche", treffer[0], None, None, ordnung))
                         rueck.append(lambda: ops.pop())
                         st.meldungen.append(f"✓ Gestrichen: „{treffer[0]}“")
+                    elif not treffer and ws_schon_weg(b.wort):
+                        pass
                     else:
                         g = "nicht gefunden" if not treffer else f"{len(treffer)} Sätze passen"
                         st.rot.append(f"{PRUEF}„Streiche {b.wort}-Satz“: {g} – bitte klären")
@@ -2963,6 +2975,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     ops.append(("wort_weg", b.alt, None, None, ordnung))
                     rueck.append(lambda: ops.pop())
                     st.meldungen.append(f"✓ Gestrichen: „{b.alt}“ (Befund + Ergebnis)")
+                elif ws_schon_weg(b.alt):
+                    pass
                 else:
                     st.rot.append(f"{PRUEF}Streichen „{b.alt}“: nicht gefunden – bitte klären")
                     st.meldungen.append(f"⚠ Streichen „{b.alt}“: nicht gefunden")
@@ -3156,7 +3170,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         gek = gek + k_neu
     if ws is not None and intern_neu.strip() and ng._uebungstexte_an() and ws.an(kuerzel):   # kaiscribe-widerspruchssperre-n1: ganz am Schluss
         intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz, hand=bool(_LAUF_HAND.get()),
-                                           vorlage=_vorlagensaetze(templates))
+                                           vorlage=_vorlagensaetze(templates),
+                                           grundlage="" if any(op[0] in ("nur_text", "unveraendert") for op in ops) else intern,
+                                           weg=[op[1] for op in ops if op[0] in ("streiche", "ersetzen", "wort_weg") and isinstance(op[1], str)] + ws_weg)
         gek = gek + w_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h
     st.intern = intern_neu

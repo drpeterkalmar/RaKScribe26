@@ -4,6 +4,7 @@ neben einem Befund, dem er widerspricht. EINE Schlussprüfung für jeden Ausgang
 
 Zuordnung NUR in widerspruch_zuordnung.json (Repo-Wurzel, EXE: neben der Vorlagen-Datei):
 - normal: Normalsatz → genannte Strukturen; betroffene Teile fallen weg, sonst „Ansonsten …“ oder der ganze Satz weg
+  weich: diese Strukturen lassen den Satz ganz, nur „Ansonsten“ davor (Georg 28.12.2026: Fraktur → Form, Skoliose → Kyphose/Lordose)
 - woerter: Wort im Normalsatz → Struktur (für Sätze ohne eigenen Eintrag unter „normal“)
 - diagnosen: Diagnose → betroffene Strukturen
 Diktiertes wird nie verändert – dort nur eine Prüfzeile. Verneintes, Verdacht, Verlauf, andere Seite/Höhe zählen nicht.
@@ -158,7 +159,11 @@ def _normal_eintrag(satz, g):
 
 
 def _n_tags(satz, n):
-    return {t for t, r, _w in n["_f"] if r.search(satz)} if n["_f"] else set(n["t"])
+    return ({t for t, r, _w in n["_f"] if r.search(satz)} if n["_f"] else set(n["t"])) | _weich(n)
+
+
+def _weich(n):
+    return set(n.get("weich", ())) or ({"bruch"} & set(n["t"]) if n.get("auto") else set())
 
 
 def ist_normal(satz, g, titel=""):
@@ -195,6 +200,20 @@ def ansonsten(s):
     return f"{m.group(1)} ansonsten {m.group(2)}" if m else None
 
 
+_VORN_REST = re.compile(r"^ansonsten (?:(ist|sind) )?", re.I)
+_WEICH_WORT = re.compile(r"\bform\b|geformt|lordose|kyphose|krümmung|haltung", re.I)
+
+
+def ansonsten_vorn(s):
+    """Form-, Kyphose- und Lordosesatz neben Fraktur bzw. Skoliose: „Ansonsten“ steht vorne, der Wortlaut bleibt
+    („Ansonsten normale Form …“, „Ansonsten ist das Fußskelett nach Form …“; Georg 28.12.2026)."""
+    m = re.match(r"^((?:Das|Die|Der|Form)\b.+?) (ist|sind) (.+)$", s)
+    if m:
+        x = m.group(1)
+        return f"Ansonsten {m.group(2)} {x if x.startswith('Form') else _klein(x)} {m.group(3)}"
+    return "Ansonsten " + _klein(s) if s.startswith("Nach ") else ansonsten(s)
+
+
 def _aufzaehlung(w):
     return w[0] if len(w) == 1 else ", ".join(w[:-1]) + " und " + w[-1]
 
@@ -205,6 +224,10 @@ def einschraenken(satz, n, treffer, seiten):
     if p:
         r = einschraenken(p.group(2), n, treffer, seiten)
         return p.group(1) + r if r else ""
+    weich = _weich(n)
+    if treffer & weich:
+        r = einschraenken(satz, n, treffer - weich, seiten) if treffer - weich else satz
+        return ansonsten_vorn(r) or "" if r and _WEICH_WORT.search(r) and not _REST.search(r) else r
     if n["_f"]:
         da = [(t, w) for t, r, w in n["_f"] if r.search(satz)]
         rest = [w for t, w in da if t not in treffer]
@@ -293,7 +316,65 @@ def _teilsaetze(vorlage):
     return out
 
 
-def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
+_MARKE_VORN = re.compile(r"^([A-ZÄÖÜ][\wäöüß-]+: )")
+
+
+def _ohne_ansonsten(s):
+    """„Ansonsten harmonische Kyphose.“ → „Harmonische Kyphose.“; „Ansonsten ist das …“ → „Das … ist …“ (nur zum Vergleichen)."""
+    return _gross(_VORN_REST.sub("", s))
+
+
+def _zurueckholen(z, grund, funde, g, titel, segm, erlaubt):
+    """Georg 28.12.2026: Der Normalsatz zur Form (neben Fraktur) bzw. zur Kyphose/Lordose (neben Skoliose) bleibt. Frühere Schritte
+    nehmen ihn ganz heraus – hier kommt er aus der Grundlage hinter den Befund zurück, die Prüfung danach setzt „Ansonsten“ davor.
+    → neue Elemente oder None."""
+    neu_z, dazu = [list(x) for x in z], False
+    for blk, s0 in grund:
+        if _REST.search(s0) or not ist_normal(s0, g, titel):
+            continue
+        n = _normal_eintrag(s0, g)
+        weich = _weich(n) if n else set()
+        nt = _n_tags(s0, n) if n else set()
+        hit = [f for f in funde if f["tags"] & nt and _passt(f, blk, segm, s0)]
+        hinter = [f["s"] for f in hit if f["wo"] == "b" and f["tags"] & weich]
+        if not hinter or not erlaubt(s0, hit):
+            continue
+        rest = einschraenken(s0, n, set().union(*(f["tags"] & nt for f in hit)), {"r", "l"})
+        if not rest or not _WEICH_WORT.search(rest):
+            continue
+        bl = _bloecke(neu_z)
+        achse = re.compile(r"lordos|kyphos", re.I) if "skoliose" in weich else None
+
+        def schon(x):
+            if achse:
+                return bool(achse.search(x))
+            nx = _normal_eintrag(_ohne_ansonsten(x), g)
+            return _norm(x) == _norm(s0) or bool(nx and _weich(nx) & weich and (_REST.search(x) or nx is n) and _WEICH_WORT.search(x))
+        if any(b == blk and schon(x) for b, (_n, x) in zip(bl, neu_z) if not _BLOCK.fullmatch(x)):
+            continue
+        stellen = [i for i, (_n, x) in enumerate(neu_z) if x in hinter]
+        im_block = [i for i in stellen if bl[i] == blk]
+        if im_block:
+            i = im_block[-1]
+            m = _MARKE_VORN.match(s0)
+            if m and neu_z[i][1].startswith(m.group(1)):          # „Extremität: Fraktur. …“: Beschriftung nicht doppelt
+                s0 = _gross(s0[m.end():])
+            neu_z.insert(i + 1, [False, s0])
+        else:                                                     # Wirbelsäule gesamt: Skoliose steht schon in einem Abschnitt darüber
+            i = next((i for i, b in enumerate(bl) if b == blk), None)
+            if i is None or not stellen or stellen[-1] > i:
+                continue
+            kopf = bool(_BLOCK.fullmatch(neu_z[i][1].strip()))
+            if kopf and i + 1 < len(neu_z):
+                neu_z.insert(i + 1, [neu_z[i + 1][0], s0])
+                neu_z[i + 2][0] = False
+            else:
+                continue
+        dazu = True
+    return neu_z if dazu else None
+
+
+def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
     """Ein Untersuchungsteil → (Elemente oder None, neue Sätze, Hinweise, offene Widersprüche). hand: nur Vorlagensätze
     (vorlage) neben einem gerade DIKTIERTEN Befund (dikt) werden geändert, alles andere bekommt eine Prüfzeile."""
     # Sätze, die weder aus einer Vorlage stammen noch einen eigenen Eintrag haben, sind Beschreibungen – nie anfassen
@@ -304,7 +385,7 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
     gid, g = gruppe(t["titel"])
     if g is None:
         return None, [], [], []
-    titel, z = t["titel"], _elemente(t)
+    titel, z = t["titel"], _elemente(t) if t.get("_z") is None else t["_z"]
     segm = _segmente(titel) if gid == "ws" else set()
     segm = segm if len(segm) == 1 else set()
     t_seite = _seiten(titel)
@@ -325,6 +406,12 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
                               "seg": _segmente(s) if gid == "ws" else set()})
     if not funde:
         return None, [], [], []
+    if grund:
+        z0 = _elemente(grund)
+        zz = _zurueckholen(z, [(b, s) for b, (_n, s) in zip(_bloecke(z0), z0) if not fremd(s)], funde, g, titel, segm,
+                           lambda s, f: not eigen(s, f) and _norm(s) not in fest)
+        if zz is not None:
+            return _teil_pruefen(dict(t, _z=zz), fest, hand, vorlage, dikt)
     block = _bloecke(z)
     # „Hüftgelenk (nicht prothetisch versorgt): …“ beschreibt die andere Seite – die Prothese schränkt dort nichts ein
     andere, in_andere = [], False
@@ -335,6 +422,17 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
     aktion, hinweise, offen = {}, [], []
     for i, (_n, s) in enumerate(z):
         kopf = _BLOCK.match(s)
+        if _VORN_REST.match(s) and not kopf:           # schon eingeschränkt, aber der Satz stimmt gar nicht mehr (Skoliose, dann Streckhaltung)
+            s0 = _ohne_ansonsten(s)
+            n = _normal_eintrag(s0, g)
+            hit = [f for f in funde if n and _weich(n) and f["tags"] & _n_tags(s0, n) - _weich(n) and _passt(f, block[i], segm, s0)]
+            if hit and not einschraenken(s0, n, set().union(*(f["tags"] & _n_tags(s0, n) for f in hit)), {"r", "l"}):
+                offen.append((s, hit[0]["s"], hit[0]["ids"]))
+                if eigen(s0, hit) or _norm(s) in fest:
+                    hinweise.append(f"Normalsatz „{s}“ neben „{hit[0]['s']}“ – bitte prüfen")
+                else:
+                    aktion[i] = ("", -1)
+                continue
         if (kopf and not s[kopf.end():].strip()) or _REST.search(s) or not ist_normal(s, g, titel):
             continue
         n = _normal_eintrag(s, g)
@@ -346,6 +444,8 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
             continue
         offen.append((s, hit[0]["s"], hit[0]["ids"]))
         treffer = set().union(*(f["tags"] & nt for f in hit))
+        if _norm(s) in fest and treffer <= _weich(n):  # selbst diktiert: „Skoliose. Harmonische Kyphose.“ ist kein Widerspruch
+            continue
         if eigen(s, hit) or _norm(s) in fest:
             hinweise.append(f"Normalsatz „{s}“ neben „{hit[0]['s']}“ – bitte prüfen")
             continue
@@ -482,15 +582,52 @@ def _absaetze_zurueck(alt, neu):
     return "\n".join(out)
 
 
-def pruefen(text, teile_fn, text_fn, geschuetzt=(), hand=False, vorlage=()):
-    """Schlussprüfung → (Text, neue Sätze, Hinweise). hand=True: Grundlage von Hand geändert (siehe _teil_pruefen)."""
+def _weg_passt(satz, wort):
+    a, b = _norm(satz), _norm(_VORN_REST.sub("", str(wort or "").strip()))
+    return bool(b) and (b in a or a in b)
+
+
+def zurueck_moeglich(grundlage, wort, teile_fn):
+    """Meint „Streiche <wort>“ einen Form-, Kyphose- oder Lordosesatz der Grundlage, den _zurueckholen zurückbringen könnte?"""
+    for t in teile_fn(grundlage or ""):
+        g = gruppe(t["titel"])[1]
+        for _n, s in _elemente(t) if g else ():
+            n = _normal_eintrag(s, g) if _WEICH_WORT.search(s) and _weg_passt(s, wort) else None
+            if n and _weich(n):
+                return True
+    return False
+
+
+_SEITENWORT = re.compile(r"\b(rechts|links|beidseits|rechter|linker|rechtes|linkes|beider?)\b", re.I)
+
+
+def _grundteil(t, i, teile, grund):
+    """Abschnitt der Grundlage zu diesem Abschnitt: gleicher Titel, sonst gleicher Titel ohne Seite."""
+    ohne = lambda x: " ".join(_SEITENWORT.sub(" ", x or "").lower().split())
+    for k in (lambda x: x, ohne):
+        p = [y for y in grund if k(y["titel"]) == k(t["titel"])]
+        if len(p) == 1:
+            return p[0]
+        if p and len(grund) == len(teile) and grund[i] in p:
+            return grund[i]
+    return None
+
+
+def pruefen(text, teile_fn, text_fn, geschuetzt=(), hand=False, vorlage=(), grundlage="", weg=()):
+    """Schlussprüfung → (Text, neue Sätze, Hinweise). hand=True: Grundlage von Hand geändert (siehe _teil_pruefen).
+    grundlage: Befundfeld vor dem Diktat (siehe _zurueckholen); weg: Sätze, die der Arzt selbst gestrichen oder ersetzt hat."""
     if not (text or "").strip():
         return text, [], []
     fest = {_norm(x) for s in geschuetzt or () for x in [s] + re.split(r"(?<=[a-zäöüß)]\.)\s+", s or "") if x}
     vorlage = frozenset(vorlage or ())
     teile, neu, hinweise, geaendert = teile_fn(text), [], [], False
-    for t in teile:
-        z, n, h, _o = _teil_pruefen(t, fest, hand, vorlage, fest)
+    grund, weg = teile_fn(grundlage) if (grundlage or "").strip() else [], [x for x in weg or () if _norm(x)]
+    for i, t in enumerate(teile):
+        gt = _grundteil(t, i, teile, grund)
+        if gt and weg:
+            z = [(j in gt["nl"], x) for j, x in enumerate(gt["befund"]) if not any(_weg_passt(x, w) for w in weg)]
+            gt = dict(gt, nl={j for j, (n0, _x) in enumerate(z) if n0}, befund=[x for _n0, x in z])
+        z, n, h, _o = _teil_pruefen(t, fest, hand, vorlage, fest, gt)
         hinweise += [x for x in h if x not in hinweise]
         if z is not None:
             t["befund"], t["nl"], geaendert = [s for _n, s in z], {j for j, (n0, _s) in enumerate(z) if n0}, True
