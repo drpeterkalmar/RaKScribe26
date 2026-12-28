@@ -2,12 +2,8 @@
 Stand 27.12.2026. Gebaut und geprüft, **noch nicht in der Übung** (Einspielen = Folgeauftrag `kaiscribe-wortlaut-zusammenfassen-n1-einspielen`).
 
 ## Abschluss
-Die neue Wortlautliste ist fertig und wird heute Nacht in die Übung eingespielt. Vorher läuft noch die volle Prüfung. Du bekommst Bescheid, dann bitte die Seite neu laden.
-Die Liste hat dann 519 statt 640 Zeilen, 36 davon sind erledigt.
-Nach Antippen einer Zeile findest du Kommentar, weitere Beschreibungen, Grad und Seite. Das Suchfeld ist oben.
-Deine bestätigten Texte fehlten, weil mehrere Diagnosen in einem Satz nicht zerlegt wurden: 18 von 21 griffen dann nicht. Im Test mit deinem echten Stand greifen jetzt alle.
-Spina bifida occulta hat deinen Satz im Befund und steht als eigener Punkt im Ergebnis.
-Auf Kommentare antworte ich einmal täglich um 06:30. Ein Vorschlag gilt erst, wenn du „Passt“ antippst.
+Die neue Wortlautliste ist noch nicht in der Übung. Die erste Prüfung heute Nacht war rot, der Fehler lag im Test selbst, nicht in der Liste. Er ist behoben.
+Die Prüfung läuft seit 1 Uhr neu und spielt bei Erfolg bis spätestens 5 Uhr von selbst ein. Danach kommt eine eigene Rückmeldung von mir, dann bitte die Seite neu laden.
 
 ## Ursachen
 - Bestätigte Texte griffen nicht: `befund_texte`/`satz_bibliothek.klassifikation` rechnen je Satz. „A L3/L4, B L5/S1, C S1.“ war ein Satz und passte zu keiner Zeile; dazu standen im KI-Auftrag noch die alten Wortlaute. Jetzt zerlegt `befund_texte.auflisten` das Diktat vor beiden Wegen (auch ohne Satzzeichen), und der KI-Auftrag nennt die bestätigten Texte. Freie KI-Formulierungen derselben Aussage werden ersetzt.
