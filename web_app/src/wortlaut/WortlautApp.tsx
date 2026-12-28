@@ -281,7 +281,7 @@ export default function WortlautApp() {
       if (v?.nochmal.length) { setStatus(fehltText(v.nochmal) + ' – der Satz ist unverändert'); return; }
       const j = await dienst.satzNeu(key, teil, alt, v?.diktat || diktat, roh, paareVon(v, diktat));
       standSetzen(key, j.zeile);
-      setStatus(hoerText(v));
+      setStatus(j.meldung || hoerText(v));
     } catch (e) { setStatus(''); setFehler(fehlermeldung(e)); }
   };
 

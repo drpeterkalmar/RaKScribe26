@@ -432,6 +432,9 @@ def aendern(dienst, k, key, body):
                     e.pop("kuerzel")
                     return e, m
             else:
+                if not body.get("schreiben") and WT.befehl(str(body.get("neu") or "")) is not None:   # gesprochene Anweisung ist kein Befundsatz
+                    e.pop("kuerzel")
+                    return e, "Das war eine Anweisung, kein Befundsatz – der Satz ist unverändert"
                 if body.get("teil") == "N" and str(body.get("alt") or "") not in [n["satz"] for n in _rechnen(dienst, z, e, ger)[3]]:
                     return None
                 if body.get("teil") == "N" and not str(body.get("neu") or "").strip() and body.get("schreiben"):     # leer = fällt weg

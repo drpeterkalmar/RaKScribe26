@@ -385,6 +385,8 @@ def aendern(d, key, body, regel=None, frei=False):
         s = str(body.get("satz") or "")
         if fuer not in g["keys"] or s not in normal(fuer):
             return None
+        if was == "normalsatz" and not body.get("schreiben") and befehl(str(body.get("neu") or "")) is not None:
+            return "Das war eine Anweisung, kein Befundsatz – der Satz ist unverändert"
         for k in [k for k in g["keys"] if key_l(k) == key_l(fuer)]:           # dieselbe Untersuchung unter jedem Namen der Diagnose
             x = e if k == key else dict(_kopie(tt.get(k) or {}), bestaetigt=True)
             _normal_aendern(d, k, x, s, body, next(n[1] for n in _normal_stand(d, fuer) if n[0] == s), fuer)
