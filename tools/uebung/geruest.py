@@ -213,6 +213,16 @@ class Ks:
         return self.pl.Kontext(templates=self.templates, display_names=self.display, prompt="", llm=lambda _p: "",
                                log=lambda *a: None, cas=cas, ibl=ik if ik else None, **kw)
 
+    def sperre(self, g, text, k):
+        """Widerspruchssperre wie in „Nur Befund“ (rg), sonst hält der Browser das Gerüst für von Hand geändert."""
+        try:
+            import nur_befund as nbm  # noqa: PLC0415 (Fassung liegt schon im sys.path)
+            if not hasattr(nbm, "geruest_sperre") or not nbm.aktiv(k, getattr(self.cfg, "nur_befund", None)):
+                return text
+            return nbm.geruest_sperre(g.intern, self.templates, k) or text
+        except Exception:   # noqa: BLE001
+            return text
+
     def fall(self, roh, kuerzel_liste, ablage, rechner):
         """roh (spiegel roh.json) → {kürzel: {ansicht, text, senf, ibl, hinweise}} (unmaskiert) + IB-Lab-Zähler."""
         senf_d = senf_ohne_vara(roh.get("senf")) if isinstance(roh.get("senf"), dict) else None
@@ -268,6 +278,7 @@ class Ks:
                         hinweise = [f"Gerüst nicht gebaut ({type(ex).__name__})"]
                 if g is not None:
                     text, hinweise, normal = g.text, list(g.hinweise), True
+                    text = self.sperre(g, text, k)
                     if kw.get("mammo") and fertig:   # §14: Vorschlag auffällig → kein Vorbefund schon beim Öffnen (= EXE-Sitzung
                         try:                          # nur_befund._rendern; Browser übernimmt den Stand nur bei gleichem Text)
                             import nur_befund as nbm  # noqa: PLC0415

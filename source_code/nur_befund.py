@@ -86,6 +86,14 @@ def _vorlagensaetze(templates):
     return _VORLAGENSAETZE[k][1]
 
 
+def geruest_sperre(intern, templates, kuerzel):
+    """Gerüst beim Öffnen der Übung durch dieselbe Schlussprüfung wie „Nur Befund“ → Anzeigetext oder None (unverändert)."""
+    if ws is None or not (intern or "").strip() or not ws.an(kuerzel):
+        return None
+    neu = ws.pruefen(intern, gd._teile, gd.text_aus, vorlage=_vorlagensaetze(templates))[0]
+    return None if neu == intern else br.ergebnis_nummerieren(ng.ergebnis_anzeige(neu, kuerzel))
+
+
 def _regeln_datei():
     """nur_befund_regeln.json: neben dem Code (Übungs-Fassung prog/ks), eine Ebene höher (Repo-Wurzel wie templates.json)
     oder im EXE-Bündel (PyInstaller --add-data)."""
