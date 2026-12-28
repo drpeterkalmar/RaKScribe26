@@ -165,11 +165,20 @@ auch von zuhause mit der Web-App.“
     Neue Liste aus dem Sheet: `python3 tools/wortlaut/training.py liste`. Tests: `tests/offline/test_wortlaut_modul.py`,
     `web_app/wortlaut_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_wortlaut_web.py [--handy]` (kp) und `e2e_alle_befunde_web.py [--handy]` (rg).
 
+## Merkmal-Auswahl bei der Brust-Auffälligkeit (kaiscribe-birads-auswahl-n1, Georg 28.12.2026)
+
+Mammographie/Mammasonographie, nur rg: Auswahlzeile unter dem diktierten Satz, Knopf „BI-RADS ein/aus“ (`birads_auswahl_an.json`,
+je Kürzel, Startwert ein). Rechnet `source_code/birads_auswahl.py`, Schalter `nur_befund_regeln.json` → `birads_auswahl`.
+**Die Merkmale stehen aus Rechtsgründen nie im Repo**, nur in `C:\RaK\kaiscribe_uebung\daten\birads_auswahl.json` (Erzeuger und Sicherung
+am Hetzner `~/.hermes/work/birads_auswahl/`: `bauen.py`, `probe.py`, `fuzz.py`). Aufbau der Datei: Kopf von `birads_auswahl.py`. Fehlt
+sie, ist die Funktion aus. Der Dienst liest sie bei Änderung neu, ohne Neustart. Tests: `tests/offline/test_birads_auswahl.py`,
+`web_app/birads_auswahl_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_birads.py [--bilder DIR]` (PC + Handy, erfundene Merkmale).
+
 ## Harte Sperre (Code, keine Einstellung)
 
 - Web: `sperreEinrichten()` vor dem ersten Render – Zwischenablage, sendBeacon, WebSocket, window.open und jedes
   fetch/XHR-Ziel außer STT/Befund-KI/Drive-Schlüssel/Übungsdienst werden abgefangen und gezählt (`uebung_test.mjs`).
-- Dienst: neue Wege seit n2 `POST /api/korrektur` und seit versionen-n1 `GET/POST /api/version` (Wahl je Kürzel) (schreibt nur neben die eigene Abgabe; Test kennt die
+- Dienst: seit birads-auswahl-n1 `POST /api/birads` (Knopf je Kürzel), seit n2 `POST /api/korrektur` und seit versionen-n1 `GET/POST /api/version` (Wahl je Kürzel) (schreibt nur neben die eigene Abgabe; Test kennt die
   vollständige Endpunkt-Liste). Keine ausgehende Verbindung, kein Unterprozess, kein CAS/Brücke/Roboter/Plaza/ELGA/SpeechMagic-Import
   (`tests/offline/test_uebung.py`, 0 Aufrufe abgefangen). Der Spiegel lässt nur `SET TRANSACTION READ ONLY` + SELECT +
   ROLLBACK zu.

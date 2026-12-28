@@ -116,6 +116,8 @@ check("B … nach dem Antippen die Sono-Merkmale", u2[0]["mod"] == "sono" and an
 u3 = zeilen(rechne(["Sonographie: Herd links 2 Uhr, 8 mm, echoarm.", "Mammographisch dichter Herd rechts, 9 mm."], BEIDE))
 check("B Mammo- und Sono-Herd: je eigene Liste", sorted(z["mod"] for z in u3) == ["mammo", "sono"], u3)
 check("B Folgesatz gehört zur selben Auffälligkeit", [an(z) for z in zeilen(rechne(["Herd links, 8 mm.", "Der Herd ist zackig umrandet."]))] == [{"rand": ["zackig"]}])
+b = zeilen(rechne(["Herd links, 8 mm, mit Faltenwurf und Mikroverkalkungen.", "Der Herd ist zackig umrandet."], MA))
+check("B „mit … und Verkalkungen“: Begleitbefunde beim Herd, Verkalkungen mit eigener Zeile", [z["anker"]["art"] for z in b] == ["herd", "kalk"] and an(b[0]).get("dazu") == ["falten", "kalk"], b)
 check("B Verneintes Merkmal ist nicht markiert", "farbe" not in an(zeilen(rechne(["Herd links, 8 mm, nicht blau."]))[0]))
 
 

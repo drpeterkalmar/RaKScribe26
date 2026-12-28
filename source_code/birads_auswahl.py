@@ -82,7 +82,7 @@ class Fund:
     k: int = 0                   # wievielte Auffälligkeit in diesem Satz
     id: str = ""
     folge: list = field(default_factory=list)      # Folgesätze ohne eigene Auffälligkeit („Echoarm.“, „Der Herd ist …“)
-    mit: str = ""
+    mit: str = ""                # „… mit Verkalkungen“ (steht im Teil der nächsten Auffälligkeit)
     wahl: dict = field(default_factory=dict)
     neu: str = ""
     hinweis: str = ""
@@ -168,6 +168,11 @@ def _rx(wert):
             y = r"\s+".join(re.escape(z) for z in str(x).split())
             out.append((x, re.compile(r"(?<![\wäöüÄÖÜß])(?P<s>" + y + ")(?P<e>" + _ENDE + r")(?![\wäöüÄÖÜß])", re.I)))
     return out
+
+
+def _mit(f, merkmale):
+    """Diktiertes hinter „mit …“, das zur nächsten Auffälligkeit gerechnet ist: nur Begleitendes, nie deren Eigenschaftswörter."""
+    return _diktiert(f.mit, [m for m in merkmale if not any(w.get("adj") for w in m["werte"])]) if f.mit else {}
 
 
 def _merkmale(katalog, mod, art):
@@ -483,16 +488,20 @@ def finden(intern, saetze_fn, diktiert, katalog, anker=(), titel=""):
                 zuletzt = None
                 continue
             treffer = _funde_im_satz(satz)
-            if len(treffer) == 1 and zuletzt is not None and zuletzt.art == treffer[0][2] and not _ORT.search(kern) \
+            if treffer and zuletzt is not None and zuletzt.art == treffer[0][2] and not re.search(r"\d\s*(?:mm|cm|Uhr)", kern, re.I) \
+                    and _seite(kern) in ("", zuletzt.seite) \
                     and re.search(r"(?:^|\s)(?:der|die|das|dieser|diese|dieses)\s+(?:[a-zäöüß]+\s+){0,2}$", satz[:treffer[0][0]], re.I):
                 zuletzt.folge.append(satz)
-                continue
+                treffer = treffer[1:]             # „Der Herd zeigt Verkalkungen“: die Verkalkungen bekommen ihre eigene Zeile
+                if not treffer:
+                    continue
             if not treffer:
                 if zuletzt is not None and not _NOMEN.search(kern) and not _EMPF.search(kern):
                     zuletzt.folge.append(satz)
                     if not zuletzt.mod and _SONO.search(satz):
                         zuletzt.mod = "sono"
                 continue
+            erster = None
             for k, (n0, n1, art, form, s0, s1) in enumerate(treffer):
                 teil = satz[s0:s1]
                 mod = nur
@@ -506,10 +515,14 @@ def finden(intern, saetze_fn, diktiert, katalog, anker=(), titel=""):
                 x0, x1 = _stueck(satz, n0)
                 nah = satz[max(x0, s0):min(x1, s1)]
                 f = Fund(i, a, e, satz, n0, n1, art, form, s0, s1, mod, nr, _seite(nah) or _seite(teil) or _seite(kern), _uhr(nah) or _uhr(teil), k)
-                if k + 1 < len(treffer) and re.match(r"mit\s", satz[s1:]):       # „Herd … mit Verkalkungen“: Begleitbefund UND eigene Zeile
-                    f.mit = satz[s1:treffer[k + 1][5]]
+                if k + 1 < len(treffer) and re.search(r"(?<![\wäöüß])mit\s", satz[n1:treffer[k + 1][0]]):       # „Herd … mit Verkalkungen“: Begleitbefund UND eigene Zeile
+                    j = k + 1
+                    while j + 1 < len(treffer) and not _ORT.search(satz[treffer[j][1]:treffer[j + 1][0]]):
+                        j += 1
+                    f.mit = satz[s1:treffer[j][5]]
                 funde.append(f)
-                zuletzt = f if len(treffer) == 1 else None
+                erster = f if not k else erster
+            zuletzt = erster if len(treffer) == 1 or erster.mit else None
     zahl = {}
     for f in funde:
         b = f"{f.art}|{norm(f.satz)}|{f.k}"
@@ -611,15 +624,15 @@ def anwenden(intern, diktiert, lauf, saetze_fn, titel=""):
                 continue
             merkmale = _merkmale(kat, f.mod, f.art)
             fremd = _diktiert(" ".join(f.folge), merkmale) if f.folge else {}
+            for k, v in _mit(f, merkmale).items():
+                fremd.setdefault(k, []).extend(v)
             namen = {m["id"]: m for m in merkmale}
             for mid in list(f.wahl):              # im Folgesatz diktiert („Echoarm.“): dort ändern, nie zwei Angaben nebeneinander
                 betrifft = ([] if namen[mid].get("mehrfach") else [mid]) + list(namen[mid].get("statt") or [])
                 if any(x in fremd for x in betrifft):
                     f.wahl.pop(mid)
-                    f.hinweis = f"„{namen[mid]['name']}“ ist im nächsten Satz diktiert – bitte dort ändern"
+                    f.hinweis = f"„{namen[mid]['name']}“ ist weiter hinten diktiert – bitte dort ändern"
             teil = f.satz[f.s0:f.s1]
-            for k, v in (_diktiert(f.mit, [m for m in merkmale if m.get("mehrfach")]) if f.mit else {}).items():
-                fremd.setdefault(k, []).extend(v)
             schon = _diktiert(teil, merkmale, f.satz[f.n0:f.n1])
             neu = {k: [w for w in v if w not in {x[0] for x in schon.get(k, []) + fremd.get(k, [])}] for k, v in f.wahl.items()}
             neu = {k: v for k, v in neu.items() if v}
@@ -663,7 +676,7 @@ def anwenden(intern, diktiert, lauf, saetze_fn, titel=""):
                 continue
         dik = _diktiert(f.satz[f.s0:f.s1], merkmale, f.satz[f.n0:f.n1])
         dazu = list(_diktiert(" ".join(f.folge), merkmale).items())
-        dazu += list(_diktiert(f.mit, [m for m in merkmale if m.get("mehrfach")]).items()) if f.mit else []
+        dazu += list(_mit(f, merkmale).items())
         for k, v in dazu:
             dik.setdefault(k, []).extend(v)
         for m in merkmale:
