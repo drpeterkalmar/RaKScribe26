@@ -59,3 +59,23 @@ widerspruchssperre
 - Ursachen: Leerzeile zwischen Ergebnispunkten, „Ansonsten“ an der zweiten Hüfte bei Prothese (3.35.110); Gerüst beim Öffnen ohne Schlussprüfung, der Browser hielt es für von Hand geändert (3.35.111, Test `test_geruest_gleich_nurbefund.py`).
 - 3.35.111: sechs früher rote Fälle 6/6 grün, Widerspruchs-Probe 12/12, volle Freigabe läuft am Mac (`/tmp/freigabe-3.35.111.log`), Einspielen frühestens 09:30.
 - Offen (`…-einspielen-n5`): Beleg, Abgleich, Kommentar-Probe, Lehrbuch-Status, Abschluss. Handsatz-Fund als Kanban-Karte (tun).
+
+# Bericht kaiscribe-widerspruchssperre-n3-ansonsten (28.12.2026)
+
+Georg 28.12.2026, 06:46: „Ansonsten“ bei Fraktur und Skoliose. Gebaut und auf main; **noch nicht in der Übung**, das macht `kaiscribe-widerspruchssperre-n3-ansonsten-einspielen`.
+
+- **Fraktur** (auch nicht verschoben): Der Formsatz der Vorlage bleibt und steht als „Ansonsten …“ direkt nach dem Frakturbefund. Verschoben: ohne „Stellung“. Rippenfraktur, Klavikula-/Skapulafraktur an der Schulter und Fersensporn wie bisher.
+- **Skoliose, skoliotische Fehlhaltung, Seitausbiegung:** „Ansonsten harmonische Kyphose …“ (BWS), „Ansonsten normale Lordose …“ (HWS, LWS; Adjektiv wie in der Vorlage). Betrifft ein Befund die Kyphose oder Lordose selbst, fällt der Satz weg, auch bei einem späteren Nachdiktat.
+- **Unbekannte Diagnose:** Verfahren wie gebaut.
+- **Umsetzung:** In `widerspruch_zuordnung.json` gibt es je Normalsatz `weich` (der Satz bleibt, nur „Ansonsten“ davor). Frühere Schritte nehmen diese Sätze ganz heraus; `_zurueckholen` holt sie aus dem Befundfeld vor dem Diktat zurück. „Streiche harmonische Kyphose“ gilt weiter. Zwei „Ansonsten“ hintereinander: das zweite heißt „Im Übrigen“.
+- **Mitgefunden:** „Fraktur des Os naviculare“ galt als Zusatzknochen, dadurch fehlte „Anzahl“. Behoben.
+- **Prüfgleichheit Übung/EXE beim Öffnen:** `paritaet.py` meldete seit 3.35.111 zwei Fälle als ungleich (RH456, RH474), weil die Sperre nur in der Übung gilt. Der Vergleich rechnet die Sperre jetzt für rg mit ein und verlangt weiter Zeichengleichheit.
+
+## Prüfung
+- Kreuztest: 54.021 Paare und 642 Diktate, 0 Widersprüche; Gegenliste um „Fraktur/Form“ und „Haltung selbst/Ansonsten“ erweitert. Neue Prüfungen G1 bis G8.
+- Soll-Fälle: 1.251 von 1.251 grün, 885 von 885 mit den Texten von rg. 13 neue Fälle `WS-…`.
+- Vorher/nachher: 117 Soll-Texte geändert, nach Satzpaaren gruppiert durchgesehen. Geändert sind nur Sätze zu Form, Kyphose und Lordose, mit einer Ausnahme: Bei `LB2-SCHREIBWEISEN-1` (Radiusfraktur mit Pronatorzeichen) steht jetzt der Stellungssatz mit „Ansonsten“ hinter dem unbekannten Zeichen, weil der Formsatz hinter die Fraktur gewandert ist.
+- kp und Ordi: Stichprobe (jede 9. Zeile der Wortlautliste) Zeichen für Zeichen gleich.
+- Offline-Tests ohne die Fenster-Tests (`*_ui.py`): rot nur `test_ibl_altfall`, `test_live_anzeige_aus`, `test_maske_ablauf`, `test_sm_waechter_absturz` (alle vier ohne diese Änderung ebenso rot) und `test_untersuchungen_ruecklauf` (laut Bericht n1 schon vorher rot).
+- `soll_faelle.py` endet weiter mit „ROT“ wegen zweier Zusatzprüfungen, die auch vorher rot waren: „Normalsatz widerspricht Diagnose“ 12 (vorher 11; neu ist `WS-SKOLIOSE-GWS`, der Satz „Wirbelkörper nach Anzahl, Form, Größe und Stellung …“ neben Skoliose der gesamten Wirbelsäule, bestehendes Verhalten) und eine Nummerierung (`A2512-LWSF`).
+- Nicht gelaufen: Browser und echte KI (beides im Folgeauftrag), keine Kosten.

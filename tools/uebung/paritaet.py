@@ -28,6 +28,7 @@ import json
 import os
 import re
 import sys
+import types
 import tempfile
 import zipfile
 
@@ -358,6 +359,10 @@ def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None,
             except Exception as ex:   # noqa: BLE001
                 z["abweichend"].append(f"{fid}/{k}: EXE-Weg {type(ex).__name__}")
                 continue
+            if soll["text"].strip() != ist.strip() and soll["ansicht"] != "kompakt" and hasattr(ks, "sperre"):
+                # Widerspruchssperre (Georg 27./28.12.2026) gilt nur in der Übung: gleich ist hier „EXE-Text durch dieselbe Schlussprüfung“
+                with f._eingesetzt():
+                    soll["text"] = ks.sperre(types.SimpleNamespace(intern=soll["text"]), soll["text"], k)
             if soll["text"].strip() == ist.strip():
                 z["gleich"] += 1
             else:
