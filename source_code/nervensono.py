@@ -171,6 +171,7 @@ _KOPF_FUELL = {"hochauflösende", "hochaufloesende", "nervensonographie", "nerve
                # kaiscribe-nervensono-n1-vm (echte Ordi-Befunde 2026): „Hochauflösender Ultraschall N. ulnaris rechts“
                "hochauflösender", "hochauflösenden", "hochaufloesender", "hochaufloesenden", "ultraschalls",
                "infrapatellaris"}
+_LOGE = {"loge", "de", "loge-de-", "loge-de"}    # „Loge-de-Guyon-Syndrom“ (nerven-diagnose-n1, nur Übung)
 _SEITE_RE = re.compile(r"(?<![a-zäöüß])(rechts|rechte[nrsm]?|re\.|links|linke[nrsm]?|li\.|beidseits|beidseitig\w*|bds\.?|"
                        r"beide[nr]?\s+seiten)(?![a-zäöüß])", re.I)
 _UNAUF = re.compile(r"(?<![a-zäöüß])(?:un[\s-]?auf+[\s-]?f?(?:ä|ae|a|e)l+i?e?g\w*|o\.?\s?b\.|ohne\s+(?:path\w*\s+)?befund|"
@@ -285,7 +286,8 @@ def _kopf_nerv(satz):
     # kaiscribe-diagnose-beschreibung-n3 (Stufe 5): Grad vor der Diagnose („Mäßiggradiges Karpaltunnelsyndrom links …“)
     # zählt wie ein Füllwort – vorher „Nerv nicht erkannt“, kein Ergebnis
     diag = bool(_DIAGNOSE_NAME.search(s[n.start:n.ende + 12]))
-    if any(w.lower().rstrip(".") not in _KOPF_FUELL and not (diag and _GRAD_VOR.match(w)) for w in _woerter(vor)):
+    fuell = _KOPF_FUELL | _LOGE if diag and _uebung() else _KOPF_FUELL
+    if any(w.lower().rstrip(".") not in fuell and not (diag and _GRAD_VOR.match(w)) for w in _woerter(vor)):
         return None
     return n
 
@@ -473,6 +475,43 @@ _ANDERER_ORT = re.compile(r"unterarm|karpal|carpal|handgelenk|\bhand\b|sulcus|ku
                           r"ramus|ellen|ellbogen|pronator|thenar|daumen|finger|musk|\bm\.|syndrom", re.I)
 
 
+_LIG_CARPI = re.compile(r"(?:ligament\w*|lig\.)\s*carpi|osborne|retina[ck]ulum|septum", re.I)
+
+
+def _uebung():
+    """Nur Übung (kaiscribe-nerven-diagnose-n1, Georg 28.12.2026): angemeldeter Arzt mit bestätigten Texten; Ordi und kp unverändert."""
+    try:
+        import befund_texte as bt   # noqa: PLC0415
+        return bt.an()
+    except ImportError:             # pragma: no cover
+        return False
+
+
+def nachdiktat_hand(intern, diktat, cas=None):
+    """Nachdiktat in einen von Hand geänderten Nervenbefund (nerven-diagnose-n1, nur Übung): Der Text bleibt, das Diktat kommt dazu –
+    sofern es keinen neuen Nerv und keinen Eingriff bringt (dann wie bisher eigene Abschnitte)."""
+    if not _uebung():
+        return False
+    da = [t for t, x in _geruest_teile(intern) if nerv_finden(t) is not None and _geruest_eingriff(t) is None and "## Befund" in x]
+    if not da:
+        return False
+    wer = {(nerv_finden(t).id, seite_finden(t)) for t in da}
+    for a in planen(diktat, None, ()).abschnitte:
+        if a.art == "blockade" or a.art == "nerv" and not any(a.nerv.id == i and a.seite in ("", sd) for i, sd in wer) \
+                or a.art == "unbekannt" and unbekannter_nerv(" ".join(a.saetze)):
+            return False
+    return True
+
+
+def _ohne_oberarm(saetze):
+    """„Der Nerv wird durch das Ligamentum carpi transversum eingeengt.“ nennt seinen Ort; eine Verdickung ohne Ortsangabe daneben gehört
+    dorthin, nicht an den Oberarm (setzt nerv_diagnose ein)."""
+    if not _uebung():
+        return saetze
+    ort = [s for s in saetze if _LIG_CARPI.search(s) or re.search(r"[kc]arpal|sulcus|guyon", s, re.I)]
+    return [s for s in saetze if s not in ort and (not ort or re.search(r"oberarm", s, re.I))]
+
+
 def _ansonsten_oberarm(body, nerv_id, saetze):
     """Lehrbuch „Ansonsten am Oberarm“ (Georg 04.08.2026): nach einer diktierten Auffälligkeit am Oberarm (oder ohne
     Ortsangabe) nie „Am gesamten Oberarm …“. Radialis: „Ansonsten am Oberarm und entlang …“. → (body, eingesetzte)."""
@@ -564,6 +603,10 @@ def planen(diktat, cas=None, geruest_teile=()):
 
     for k_s, s in enumerate(_satz_zerlegen(diktat)):
         s = begriffe(s)
+        if _uebung():
+            if len(re.findall(r"(?<![a-zäöüß])" + _GRAD_WORT + r"(?![a-zäöüß])", s, re.I)) < 2:
+                s = _BEIDE.sub("beidseits", s)   # „rechts und links geringgradig eingeengt“ (nerven-diagnose-n1)
+            s = re.sub(r"\bLoge[\s-]+de[\s-]+Guyon[\s-]+(?:Kompressions)?syndrom", "Loge-de-Guyon-Syndrom", s, flags=re.I)
         # kaiscribe-diagnose-beschreibung-n4 (selbst üben RH82/RH84): „Zweitens …“ ist ein Steuerwort (eigener Punkt), nie
         # Befundtext – vorher stand „Zweitens hochgradige Ringband-Stenose …“ wörtlich als 3. Ergebnispunkt
         mo = _ORDINAL_ANFANG.match(s)
@@ -780,8 +823,25 @@ def planen(diktat, cas=None, geruest_teile=()):
         if akt.art == "nerv" and _ist_unauffaellig(s):
             akt.unauffaellig = True
             continue
+        if akt.art == "nerv" and _uebung():
+            # kaiscribe-nerven-diagnose-n1: „Kompression des N. ulnaris im Sulcus.“ nach dem N. medianus = Abschnitt des N. ulnaris;
+            # „Links wird der Nerv …“ nach dem rechten Nerv = Abschnitt links
+            mg = _BEFUND_DES_NERVS.match(s)
+            n4 = nerv_finden(s[mg.end(1):]) if mg is not None else None
+            sd4 = {seite_norm(m.group(1)) for m in _SEITE_RE.finditer(s)}
+            sd4 = sd4.pop() if len(sd4) == 1 else ""
+            if n4 is not None and n4.id != akt.nerv.id:
+                finde_oder_neu("nerv", n4, sd4)
+            elif sd4 in ("rechts", "links") and akt.seite in ("rechts", "links") and sd4 != akt.seite and akt.seite_aus != "cas" \
+                    and not _EIGENE_STRUKTUR.search(re.sub(r"(?:ligament\w*|lig\.)\s*carpi", "", s, flags=re.I)):
+                finde_oder_neu("nerv", akt.nerv, sd4)
         akt.saetze.append(s)
     nerven = [a for a in p.abschnitte if a.art == "nerv"]
+    if _uebung():
+        for a in nerven:                         # „… rechts geringgradig, links hochgradig eingeengt“ = beide Seiten diktiert
+            if a.seite != "beidseits" and any(_grad_je_seite(s) for s in a.saetze) \
+                    and not any(b is not a and b.nerv.id == a.nerv.id for b in nerven):
+                a.seite, a.seite_aus = "beidseits", "diktat"
     if len(nerven) == 1:
         # n9 (Gutachter g5 RH82): Befund ohne Nerv VOR dem einzigen Nerv („Deutliche Verdickung des Tractus iliotibialis …
         # Zweitens unauffälliger Befund am N. peroneus links.“) gehört in dessen Abschnitt (Georg) – kein eigener
@@ -805,6 +865,10 @@ def planen(diktat, cas=None, geruest_teile=()):
             for sd in ("rechts", "links"):
                 b = Abschnitt(art="nerv", nerv=a.nerv, seite=sd, unauffaellig=a.unauffaellig, seite_aus=a.seite_aus)
                 for s in a.saetze:
+                    je = _grad_je_seite(s) if _uebung() else None
+                    if je:
+                        b.saetze.append(je[sd])
+                        continue
                     for teil in _seiten_teile(s):
                         ts = seite_finden(teil)
                         if ts in ("", "beidseits", sd):
@@ -821,6 +885,39 @@ def planen(diktat, cas=None, geruest_teile=()):
             neu.append(a)
     p.abschnitte = neu
     return p
+
+
+_GRAD_WORT = (r"(?:(?:gering|mäßig|mittel|hoch|leicht)-?\s+bis\s+)?(?:gering|mäßig|mässig|mittel|hoch|leicht|schwer|stark|deutlich|diskret|minimal|"
+              r"marginal|ausgeprägt|beginnend)(?:gradig)?(?:e[nrsm]?)?")
+_BEFUND_DES_NERVS = re.compile(r"^((?:" + _GRAD_WORT + r"\s+)?(?:druckläsion|kompression|einengung|einklemmung|verdickung|auftreibung|schwellung)\s+"
+                               r"(?:des|vom)\s+(?:(?:rechten|linken)\s+)?)(?:nervus|n\.)\s", re.I)
+_JE_SEITE = re.compile(r"\b(rechts|links)\s+(" + _GRAD_WORT + r")\s*,?\s*(?:und\s+|sowie\s+|,\s*)?\s*(rechts|links)\s+(" + _GRAD_WORT + r")(?![a-zäöüß])", re.I)
+_JE_SEITE_LANG = re.compile(r"\b(rechts|links)\b((?:(?!\b(?:rechts|links)\b)[^.;])*?)\s+(" + _GRAD_WORT + r")\s*,?\s*(?:und\s+|sowie\s+)?\s*"
+                            r"(rechts|links)\s+(" + _GRAD_WORT + r")(?=\s+[a-zäöüß])", re.I)
+_BEIDE = re.compile(r"\b(?:rechts\s+(?:und|sowie|wie)\s+links|links\s+(?:und|sowie|wie)\s+rechts)\b", re.I)
+_JE_SEITE_DIAG = re.compile(r"^\W*(" + _GRAD_WORT + r")\s+(.+?)\s+(rechts|links)\s*,?\s*(?:und\s+|sowie\s+)?(" + _GRAD_WORT + r")(?:\s+(.+?))?\s+(rechts|links)\W*$", re.I)
+
+
+def _grad_je_seite(satz):
+    """Je Seite ein eigener Grad in einem Satz → {„rechts“: Satz, „links“: Satz} (ohne Seite, die steht im Titel) oder None."""
+    m = _JE_SEITE.search(satz or "")
+    if m is not None and m.group(1).lower() != m.group(3).lower():
+        aus = {}
+        for k in (1, 3):
+            t = " ".join((re.sub(r"\s*\bbeidseits\b", "", satz[:m.start()]) + m.group(k + 1).lower() + satz[m.end():]).split())
+            aus[m.group(k).lower()] = t[:1].upper() + t[1:]
+        return aus
+    m = _JE_SEITE_LANG.search(satz or "")        # „N. medianus rechts wird … geringgradig, links hochgradig eingeengt.“
+    if m is not None and m.group(1).lower() != m.group(4).lower():
+        vor, nach = satz[:m.start()], satz[m.end():]
+        aus = {m.group(k).lower(): " ".join(f"{vor}{m.group(2)} {m.group(g).lower()}{nach}".split()) for k, g in ((1, 3), (4, 5))}
+        return {k: re.sub(r"^[,:\s]+", "", t)[:1].upper() + re.sub(r"^[,:\s]+", "", t)[1:] for k, t in aus.items()}
+    m = _JE_SEITE_DIAG.match(satz or "")
+    if m is not None and m.group(3).lower() != m.group(6).lower() and (not m.group(5) or m.group(5).lower() in m.group(2).lower()
+                                                                       or m.group(2).lower() in m.group(5).lower()):
+        return {m.group(3).lower(): f"{m.group(1)[:1].upper() + m.group(1)[1:]} {m.group(2)}.",
+                m.group(6).lower(): f"{m.group(4)[:1].upper() + m.group(4)[1:]} {m.group(2)}."}
+    return None
 
 
 def _seiten_teile(satz):
@@ -1162,7 +1259,7 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     body = br.csa_bereinigen(_vorlage_body(templates, key))
     nid = a.nerv.id if a.nerv else ""
     body, muskel, muskel_erg = _kennmuskulatur(body, nid, a.saetze)
-    body, oberarm = _ansonsten_oberarm(body, nid, [s for s in a.saetze if s not in muskel])
+    body, oberarm = _ansonsten_oberarm(body, nid, _ohne_oberarm([s for s in a.saetze if s not in muskel]))
     body, eingesetzt = _diagnose_einsetzen(body, nid, [s for s in a.saetze if s not in muskel and s not in oberarm])
     eingesetzt = oberarm + eingesetzt + muskel
     rest = [s for s in a.saetze if s not in eingesetzt]
@@ -1326,6 +1423,8 @@ def stand(intern, diktat, templates, cas=None):
             continue
         if any(titel(a, templates) == gt for a in p.abschnitte):
             continue
+        if _uebung() and gt.endswith(" beidseits") and {f"{gt[:-10]} rechts", f"{gt[:-10]} links"} & {titel(a, templates) for a in p.abschnitte}:
+            continue                             # nerven-diagnose-n1: beidseits gebucht, je Seite diktiert – kein drittes „Unauffälliger Befund.“
         teile.append(geruest_anpassen(gx, cas))
     st.intern = "\n\n\n".join(x.strip() for x in teile if x.strip()).strip()
     st.hinweise = list(dict.fromkeys(st.hinweise))

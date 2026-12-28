@@ -6377,7 +6377,7 @@
   },
   {
    "id": "lb2-nerv-ergebnis",
-   "titel": "Nerv: Einengung im Sulcus = Sulcus-nervi-ulnaris-Syndrom, Verdickung in der Loge de Guyon = Loge-de-Guyon-Syndrom, Einengung des N. cutaneus femoris lateralis = Meralgia paraesthetica, Kompression des N. medianus im Karpaltunnel = Karpaltunnelsyndrom (Grad wie diktiert); Befund bleibt die Beschreibung.",
+   "titel": "Nerv: Einengung im Sulcus = Sulcus-nervi-ulnaris-Syndrom, Verdickung in der Loge de Guyon = Loge-de-Guyon-Syndrom, Einengung des N. cutaneus femoris lateralis = Meralgia paraesthetica, Kompression des N. medianus im Karpaltunnel = Karpaltunnelsyndrom (Grad wie diktiert); Befund bleibt die Beschreibung. Übung seit 28.12.2026: bloße Verdickung ergibt keine Diagnose mehr (nd-ulnaris, nd-verdickung).",
    "quelle": "Georg Riegler, Juni–August 2026 (Telegram 38175, 38647, 38693, 39467), Auftrag 26.12.2026 „alles andere was ich dir beigebracht habe muss mitkommen“ – kaiscribe-gelerntes-einbauen-n2",
    "datum": "2026-12-26",
    "status": "ergänzt",
@@ -7588,6 +7588,126 @@
    "pruefwort": {
     "tools/wortlaut/training.py": [
      "OHNE_ZEILE"
+    ]
+   }
+  },
+  {
+   "id": "nd-karpaltunnel",
+   "titel": "Einengung/Kompression des N. medianus im Karpaltunnel bzw. durch das Ligamentum carpi transversum = „<Grad> Karpaltunnelsyndrom <Seite>.“ im Ergebnis, auch bei „der Nerv“; Grad und Seite nur aus dem Diktat.",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "_NERV_ZU = {",
+     "def ergebnis("
+    ]
+   }
+  },
+  {
+   "id": "nd-ulnaris",
+   "titel": "N. ulnaris: Einengung im Sulcus oder an der Osborne-Faszie = Sulcus-nervi-ulnaris-Syndrom, in der Loge de Guyon = Loge-de-Guyon-Syndrom; bestätigte Ergebnissätze der Wortlautliste gehen vor.",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "def _hinterlegt(",
+     "Loge-de-Guyon-Syndrom"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nicht_uebung\": true"
+    ]
+   }
+  },
+  {
+   "id": "nd-verdickung",
+   "titel": "Verdickung des Nervs (mm²) steht im Befund bei der Einengung, nicht extra im Ergebnis; allein ergibt sie keine Diagnose und bleibt als diktierter Befund stehen.",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "def _dick("
+    ]
+   }
+  },
+  {
+   "id": "nd-thenarast",
+   "titel": "Motorischer Thenarast nicht erwähnt → Normalsatz fällt weg; erwähnt → wie diktiert.",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "def _thenarast("
+    ]
+   }
+  },
+  {
+   "id": "nd-sortieren",
+   "titel": "Beim Nerv wird gemischt diktiert: Beschreibung und Maße in den Befund, Diagnose ins Ergebnis. Diktierte Diagnose geht vor und steht genau einmal; andere Befunde bleiben.",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "def _sammeln(",
+     "def _rest("
+    ]
+   }
+  },
+  {
+   "id": "nd-nichts-ableiten",
+   "titel": "Verneinung, Verdacht, fraglich, Zustand nach Operation am Nerv: keine Diagnose abgeleitet, Diktiertes bleibt (nach Operation mit Prüfhinweis).",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "_UNSICHER = ",
+     "NACH_OP = "
+    ]
+   }
+  },
+  {
+   "id": "nd-zuordnung",
+   "titel": "„Der Nerv“ gehört zum Nerv und zur Seite des eigenen Abschnitts; beidseits je Seite der eigene Grad. Nicht eindeutig → nichts abgeleitet, Prüfhinweis außerhalb des Befunds.",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "UNKLAR = "
+    ],
+    "source_code/nervensono.py": [
+     "def _grad_je_seite("
+    ]
+   }
+  },
+  {
+   "id": "nd-nachdiktat",
+   "titel": "Nachdiktat beim Nerv: Einengung nachgereicht ergibt die Diagnose, anderer Grad ersetzt den früheren; gleicher Satz bei anderer Seite oder anderem Nerv ist ein eigener Befund.",
+   "quelle": "Georg Riegler 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "def nachdiktierbar("
+    ],
+    "source_code/nur_befund.py": [
+     "def _nd_nerv("
+    ],
+    "source_code/nervensono.py": [
+     "def nachdiktat_hand("
     ]
    }
   }

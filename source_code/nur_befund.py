@@ -42,6 +42,10 @@ try:                                   # Nervensono (kaiscribe-nervensono-n1)
     import nervensono as ns
 except ImportError:                    # pragma: no cover
     ns = None
+try:                                   # Nerv: Diagnose aus der Beschreibung (kaiscribe-nerven-diagnose-n1, nur Übung)
+    import nerv_diagnose as nvd
+except ImportError:                    # alte Fassung ohne Modul
+    nvd = None
 try:                                   # bestätigte Wahl „bleibt/fällt weg“ (kaiscribe-wortlaut-antippen-n1)
     import wortlaut_regeln as wr
 except ImportError:                    # pragma: no cover
@@ -308,6 +312,7 @@ def hausform(text, diktat="", kuerzel=None, teil=None):
         return text
     diktat = "\n".join(diktat) if not isinstance(diktat, str) else diktat
     zeilen, titel, wo = text.split("\n"), "", teil or "befund"
+    uebung = nvd is not None and ng._uebungstexte_an()
     for i, z in enumerate(zeilen):
         st = z.strip()
         if st.startswith("## "):
@@ -320,6 +325,8 @@ def hausform(text, diktat="", kuerzel=None, teil=None):
         if not st or st.startswith("⚠"):
             continue
         for r in h.get("regeln") or []:
+            if r.get("nicht_uebung") and uebung:   # nerven-diagnose-n1: in der Übung entscheidet nerv_diagnose
+                continue
             if r.get("aktiv", True) is False or r.get("wo", "beide") not in ("beide", wo) \
                     or (r.get("titel") and titel and not re.search(r["titel"], titel, re.I)) \
                     or (r.get("nicht_wenn") and re.search(r["nicht_wenn"], diktat, re.I)) \
@@ -2172,7 +2179,7 @@ _ND_FUELL = {"zeichen", "aspekt", "veränderung", "veränderungen", "bereich", "
 def _nd_schluessel(satz):
     s = " ".join((satz or "").split()).rstrip(".!? ")
     if not s or re.match(r"(?:kein\w*|ohne|nicht|sonst|ansonsten|im\s+übrigen|unauffällig\w*|regelrecht\w*|normal\w*)\b", s, re.I) \
-            or br._VERLAUF.search(s) or not ng.ergebnisrelevant_nb(s):
+            or br._VERLAUF.search(s) or not (ng.ergebnisrelevant_nb(s) or nvd is not None and ng._uebungstexte_an() and nvd.nachdiktierbar(s)):
         return None
     kopf = _ND_KOPF_ENDE.split(s, maxsplit=1)[0]
     worte = re.findall(r"[A-Za-zÄÖÜäöüß][\wäöüß-]*", re.sub(r"-\s*(?=(?:zeichen|aspekt)\b)", "", kopf, flags=re.I))
@@ -2223,6 +2230,22 @@ def _nd_seite(D, k):
     return ""
 
 
+def _nd_nerv(D, k):
+    """Nerv und Seite, bei denen Satz k diktiert wurde (nerven-diagnose-n1, nur Übung) – „Verdickung im Karpaltunnel.“ rechts und
+    links sind zwei Befunde, keine Dopplung."""
+    if ns is None or not ng._uebungstexte_an():
+        return "", ""
+    nerv = ""
+    for x in reversed(D[:k + 1]):
+        n = ns.nerv_finden(x.text)
+        if n is not None and nerv and n.id != nerv:
+            break
+        nerv = n.id if n is not None else nerv
+        if nerv and ns.seite_finden(x.text):
+            return nerv, ns.seite_finden(x.text)
+    return nerv, ""
+
+
 def _nachdiktat(D, satz, ordnung):
     """→ (Index des früheren Satzes, Hinweis oder "") oder None (neuer Befund)."""
     n = _nd_schluessel(satz)
@@ -2233,6 +2256,8 @@ def _nachdiktat(D, satz, ordnung):
     treffer = []
     for k, x in enumerate(D):
         if x.herkunft != "diktat" or x.nur_ergebnis:
+            continue
+        if any(a and b and a != b for a, b in zip(_nd_nerv(D2, k), _nd_nerv(D2, len(D)))):
             continue
         if x.ordnung[0] == ordnung[0]:                 # dasselbe Diktat: nur die wörtliche Dopplung an derselben Stelle
             if _norm_satz(x.text) == _norm_satz(satz) and (_nd_ort(D2, k) == ort or not _an_mehrteilig()):
@@ -3182,6 +3207,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         st.meldungen.append("⟳ Vorbefund-Brief sehr groß – wird nachgeladen")
     hf_dikt = [s.text for s in D if s.herkunft not in _VORSCHLAG] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
     intern_neu = ng.aufnahmen_abgleich(intern_neu, [schreibweisen_nb(_um(s.text, um)) for s in D], kuerzel)   # Schräg-/Tunnelaufnahme
+    nd_pz = []
     vor_hf = intern_neu                        # kaiscribe-gelerntes-einbauen-n2: Hausform (rg) als letzter Schritt
     intern_neu = hausform(intern_neu, hf_dikt, kuerzel)
     if intern_neu != vor_hf:
@@ -3194,6 +3220,13 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         intern_neu, p_neu = ng.platten_rest(intern_neu, intern, hf_dikt, gd._teile, gd.text_aus)
         gek = gek + p_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu]
+    if intern_neu.strip() and nvd is not None and ng._uebungstexte_an():       # Nerv (Georg 28.12.2026): Beschreibung und Ergebnis sortieren
+        intern_neu, nd_neu, nd_pz = nvd.anwenden(intern_neu, hf_dikt, cas, hand=_hand_stand())
+        if nd_neu or nd_pz:
+            gek = gek + nd_neu
+            if lv is not None:                 # „Ergebnis nicht diktiert“ gilt nicht mehr, wenn dort jetzt die Diagnose steht
+                fertig = {t.split("\n", 1)[0] for t in re.split(r"(?m)^## (?!Befund|Ergebnis)", intern_neu) if "## Ergebnis" in t}
+                lv.hinweise = [h for h in lv.hinweise if not any(h.startswith(f"{t}: Ergebnis nicht diktiert") for t in fertig)]
     lauf_k = _LAUF_KLASS.get()
     if lauf_k is not None and intern_neu.strip():   # kaiscribe-klassifikation-erkennen-n1: eindeutiger Grad ins Ergebnis, Rest nur Vorschlag
         n_quelle = "" if ke.HAND.get() else intern      # von Hand Geschriebenes ist kein Normalsatz (nur nie automatisch)
@@ -3230,6 +3263,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if st.birads:
         st.birads["zeilen"] = ba.lage(st.birads["zeilen"], st.text)
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung) + nd_h
+    st.hinweise += [h for h in nd_pz if h not in st.hinweise]
     st.leistung_pruefen = seitenregel.leistung_pruefen(intern_neu, kuerzel, _LAUF_BILD.get(), leistungen)
     if g_erg is not None:                      # Prüfzeilen nur für Schreibraum/Vidierung, nie im Befundtext
         st.ganzes_diktat = {"weg": g_erg.weg, "pruefen": list(g_erg.pruefen), "fehler": [list(x) for x in g_erg.fehler]}
@@ -3653,6 +3687,11 @@ def mammo_sperre_anwenden(intern, senf):
     return _teile_text(teile)
 
 
+def _hand_stand():
+    """Grundlage ist ein von Hand geänderter Text (EXE: basis, Übung: hand)."""
+    return bool(_LAUF_HAND.get() or ke is not None and ke.HAND.get())
+
+
 def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None, kuerzel=None):
     """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live)."""
     def _mit_punkt(s):
@@ -3662,7 +3701,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
     diktat = " ".join(((s.kopf + ": ") if s.kopf and id(s) not in wdh else "") + _mit_punkt(s) for s in D)
     lv = None
     um = {}
-    if diktat.strip() and ns is not None and (ns.aktiv(cas, kuerzel) or (not (intern or "").strip()
+    if diktat.strip() and ns is not None and not (_hand_stand() and ns.nachdiktat_hand(intern, diktat, cas)) and (ns.aktiv(cas, kuerzel) or (not (intern or "").strip()
                                                     and ns.diktat_ist_nerv(diktat, kuerzel))):
         # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono – je diktiertem Nerv ein eigener Abschnitt (Titel +
         # Normaltext der Einzel-Vorlage), Blockade eigener Abschnitt, Ergebnis nur aus dem Diktat

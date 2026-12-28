@@ -308,6 +308,14 @@
   "nb-selbst-ueben-1712",
   "nb-stehender-befund-bleibt",
   "nb-vorbefund-nachgekommen",
+  "nd-karpaltunnel",
+  "nd-nachdiktat",
+  "nd-nichts-ableiten",
+  "nd-sortieren",
+  "nd-thenarast",
+  "nd-ulnaris",
+  "nd-verdickung",
+  "nd-zuordnung",
   "nervensono-system",
   "nie-dexa-vorlage",
   "normalsatz-endgueltig",
@@ -1054,20 +1062,20 @@
    "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli)"
   },
   "NS-3NERVEN": {
-   "fp": "a701dce7c5e80eb1",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "4f0e34f20ac86828",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NS-BDS": {
-   "fp": "20d2f0b1ab5de741",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli) | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "52daa3a59485f074",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli) | 18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NS-BLOCKADE-FOTO-1612": {
    "fp": "c92bb87b0e62539e",
    "vermerk": ""
   },
   "NS-DIAGNOSTIK-BLOCKADE": {
-   "fp": "ab53dfeab6dd062b",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "b968da80db9aabb5",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NS-UNBEKANNT": {
    "fp": "e64788f797ebf460",
@@ -1114,8 +1122,8 @@
    "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: nach der Plaque folgt der Normalsatz mit „Ansonsten“ (Lehrbuch, Telegram 36082/36109)"
   },
   "NS-VM-KOPFZEILE": {
-   "fp": "66bd9292c97baffc",
-   "vermerk": ""
+   "fp": "fe222875e2e23062",
+   "vermerk": "Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NS-VM-BLOCKADE-BEFUND": {
    "fp": "c11380ac05d2047d",
@@ -1130,8 +1138,8 @@
    "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "NS-VM-KTS-BDS": {
-   "fp": "9103d60c6f514206",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "0c3d20574c6c1837",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NS-VM-UNAUF-AM": {
    "fp": "3656e2ea9c165567",
@@ -1326,8 +1334,8 @@
    "vermerk": ""
   },
   "NS-N4-ZWEITENS": {
-   "fp": "2e26ba77f5348449",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "216f462ac72d8224",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NS-N4-UNBEKANNT-NUMMERIERT": {
    "fp": "409dfdee26ab3c14",
@@ -1486,16 +1494,16 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "NB-N9-RINGBAND-EIGEN": {
-   "fp": "51d3b5da52032c25",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "8707a49e9bf1c088",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NB-N9-FINGER-SONO": {
    "fp": "93a2edadebefceb7",
    "vermerk": ""
   },
   "NB-N9-MERALGIE-VERLAUF": {
-   "fp": "ac224a2914ec6f0f",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "07c8f75336735839",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "NB-N9-ARMVENEN-KP": {
    "fp": "f9a590c975d51e61",
@@ -2906,8 +2914,8 @@
    "vermerk": ""
   },
   "LB2-ANSONSTEN-OBERARM-GEGEN-1": {
-   "fp": "ed6dca16fbbbd20a",
-   "vermerk": ""
+   "fp": "d4a0550ec87a1382",
+   "vermerk": "Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-KENNMUSKULATUR-1": {
    "fp": "0f3bb46b41e386e3",
@@ -3198,8 +3206,8 @@
    "vermerk": ""
   },
   "LB2-SCHREIBWEISEN-6": {
-   "fp": "f80e7a9715e72ecc",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "98612e364294728a",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-SCHREIBWEISEN-GEGEN-1": {
    "fp": "520daf04a6c7c6df",
@@ -3342,8 +3350,8 @@
    "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "LB2-ERGEBNIS-PUNKTE-2": {
-   "fp": "ec619003c9c69624",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "6a76475ac436609c",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-ERGEBNIS-PUNKTE-GEGEN-1": {
    "fp": "406e6485fbbccdf3",
@@ -3382,8 +3390,8 @@
    "vermerk": ""
   },
   "LB2-BLOCKADE-PLEXUS-GEGEN-1": {
-   "fp": "64ca486c182f7109",
-   "vermerk": ""
+   "fp": "d6b12016d3e8847b",
+   "vermerk": "Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-KIEFERGELENK-1": {
    "fp": "ca2bf107afa49a05",
@@ -3450,16 +3458,16 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB2-NERV-ERGEBNIS-2": {
-   "fp": "8c412b3174dc024d",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "d5483c94806c2ac9",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-NERV-ERGEBNIS-3": {
    "fp": "630ef0fc0a080faf",
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB2-NERV-ERGEBNIS-4": {
-   "fp": "388bd34f454537f2",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "27ed554cc74ec444",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-1": {
    "fp": "9632de86c332f87a",
@@ -3470,8 +3478,8 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: verneinter Satz steht nicht mehr im Ergebnis (Auftrag n3, Teil 3)"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-3": {
-   "fp": "d4d8ed7445f74540",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "3c38184172b851f9",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-AGGRAVATION-HOEREN-1": {
    "fp": "bbca9f0ff00c8631",
@@ -3950,8 +3958,8 @@
    "vermerk": ""
   },
   "LB3-VERNEINT-NIE-ERGEBNIS-GEGEN-1": {
-   "fp": "b33e93ee257eb391",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "8bb8735a065f3f61",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB3-WIBERG-PATELLATILT-1": {
    "fp": "a11edf1f4c300a6c",
@@ -5895,6 +5903,174 @@
   },
   "WD-ABDOMEN-ARTHROSE": {
    "fp": "1ca6620b20250fc6",
+   "vermerk": ""
+  },
+  "ND-KTS-GRAD": {
+   "fp": "94d50181d9f2a5d4",
+   "vermerk": ""
+  },
+  "ND-KTS-OHNE-GRAD": {
+   "fp": "829c6775eaa94ce8",
+   "vermerk": ""
+  },
+  "ND-KTS-SEITE-NUR-CAS": {
+   "fp": "4e629bedfe73a4c4",
+   "vermerk": ""
+  },
+  "ND-KTS-SEITE-DIKTIERT": {
+   "fp": "335436e82dbc1740",
+   "vermerk": ""
+  },
+  "ND-KTS-EIN-SATZ": {
+   "fp": "8f6f0d87edcd9b4b",
+   "vermerk": ""
+  },
+  "ND-KTS-GRAD-GEHOERT-VERDICKUNG": {
+   "fp": "54240224e74c713c",
+   "vermerk": ""
+  },
+  "ND-KTS-BDS-VERSCHIEDEN": {
+   "fp": "a0b4de01d07a07e0",
+   "vermerk": ""
+  },
+  "ND-KTS-BDS-GLEICH": {
+   "fp": "9739baa538bae976",
+   "vermerk": ""
+  },
+  "ND-NUR-VERDICKUNG": {
+   "fp": "c52be7c8d1100ff0",
+   "vermerk": ""
+  },
+  "ND-VERNEINT": {
+   "fp": "6689673e792d0926",
+   "vermerk": ""
+  },
+  "ND-VERNEINT-ABER-VERDICKT": {
+   "fp": "2605a2a435707d96",
+   "vermerk": ""
+  },
+  "ND-VERDACHT": {
+   "fp": "c43bf10b164a3448",
+   "vermerk": ""
+  },
+  "ND-FRAGLICH": {
+   "fp": "c03498a3d560498c",
+   "vermerk": ""
+  },
+  "ND-NACH-RELEASE": {
+   "fp": "5f385ab6a839b33d",
+   "vermerk": ""
+  },
+  "ND-NACH-FRAKTUR": {
+   "fp": "5ea09051ca8c622b",
+   "vermerk": ""
+  },
+  "ND-THENARAST-DIKTIERT": {
+   "fp": "15cb03174f1ed61c",
+   "vermerk": ""
+  },
+  "ND-THENARAST-NORMAL-DIKTIERT": {
+   "fp": "313667974c189b8e",
+   "vermerk": ""
+  },
+  "ND-THENARAST-NICHT-ERWAEHNT": {
+   "fp": "65124684941022aa",
+   "vermerk": ""
+  },
+  "ND-DIAGNOSE-DAZU": {
+   "fp": "5f7062f249415524",
+   "vermerk": ""
+  },
+  "ND-DIAGNOSE-ALLEIN": {
+   "fp": "036e7a0bafbc4369",
+   "vermerk": ""
+  },
+  "ND-DIAGNOSE-MIT-MASS": {
+   "fp": "c0af809b257a4be9",
+   "vermerk": ""
+  },
+  "ND-ANDERE-BEFUNDE": {
+   "fp": "af0c04e8798118ff",
+   "vermerk": ""
+  },
+  "ND-ATROPHIE-BLEIBT": {
+   "fp": "5d2fbbcc91b993d8",
+   "vermerk": ""
+  },
+  "ND-SULCUS": {
+   "fp": "eccfbb1ad4eb6727",
+   "vermerk": ""
+  },
+  "ND-SULCUS-OHNE-SEITE": {
+   "fp": "86283fa0e8e4dc59",
+   "vermerk": ""
+  },
+  "ND-SULCUS-NUR-VERDICKUNG": {
+   "fp": "0751a6c0118b1645",
+   "vermerk": ""
+  },
+  "ND-SULCUS-VERNEINT": {
+   "fp": "9907de25a91936bb",
+   "vermerk": ""
+  },
+  "ND-SULCUS-VORVERLAGERT": {
+   "fp": "ddbce604735c3bd0",
+   "vermerk": ""
+  },
+  "ND-SULCUS-DIAGNOSE-DAZU": {
+   "fp": "7f8092ec7f850d91",
+   "vermerk": ""
+  },
+  "ND-OSBORNE": {
+   "fp": "12ae291114e302e3",
+   "vermerk": ""
+  },
+  "ND-OSBORNE-BESTAETIGT": {
+   "fp": "cdf4ca7051c2790d",
+   "vermerk": ""
+  },
+  "ND-GUYON": {
+   "fp": "3472972f887850f9",
+   "vermerk": ""
+  },
+  "ND-GUYON-NUR-VERDICKUNG": {
+   "fp": "eca58b5af73a613e",
+   "vermerk": ""
+  },
+  "ND-GUYON-DIAGNOSE": {
+   "fp": "d4f4755ba3359cca",
+   "vermerk": ""
+  },
+  "ND-ZWEI-NERVEN": {
+   "fp": "300949db87ed0190",
+   "vermerk": ""
+  },
+  "ND-ZWEI-NERVEN-GENITIV": {
+   "fp": "2bf0e5cbfb2a4b43",
+   "vermerk": ""
+  },
+  "ND-FALSCHER-NERV": {
+   "fp": "0b42910a3454cec9",
+   "vermerk": ""
+  },
+  "ND-OHNE-NERV": {
+   "fp": "8e89cd6684ff11ee",
+   "vermerk": ""
+  },
+  "ND-NACHDIKTAT-DAZU": {
+   "fp": "815e63a02e67a5d9",
+   "vermerk": ""
+  },
+  "ND-NACHDIKTAT-GRAD": {
+   "fp": "736f0cb023acb43a",
+   "vermerk": ""
+  },
+  "ND-NACHDIKTAT-ANDERE-SEITE": {
+   "fp": "4b1cdd16423c16bc",
+   "vermerk": ""
+  },
+  "ND-MIT-ROENTGEN": {
+   "fp": "9726d8edd69aa063",
    "vermerk": ""
   }
  },

@@ -466,7 +466,7 @@
     {"id": "meralgia", "r": "meralgia|direkten kontakt zum knochen|direkt über die (asis|spina)", "t": ["asis"]},
     {"id": "thenarast", "r": "thenarast\\w*[^.;]*(radial|trans|sub)", "t": ["thenarast"]},
     {"id": "kompression", "r": "(?<!nicht durch das )(kompress|komprim|eingeengt|einengung|kompressionssyndrom)|(karpaltunnel|kubitaltunnel|sulcus-nervi-ulnaris|loge)-?syndrom|\\bCTS\\b(?!-)|druckläsion|abflachung\\w*[^.;]*nerv", "t": ["kompr"]},
-    {"id": "verdickung", "r": "(verdickung|auftreibung|kaliberver)\\w*", "t": ["kaliber"], "nicht": "karpalkanal|karpaltunnel|sulcus|bursa|retinaculum|thenar"},
+    {"id": "verdickung", "r": "(verdickung|auftreibung|kaliberver)\\w*", "t": ["kaliber"], "nicht": "karpalkanal|karpaltunnel|sulcus|guyon|bursa|retinaculum|thenar"},
     {"id": "kontinuitaet", "r": "durchtrenn|kontinuitätsunt|neurom|ruptur", "t": ["kont", "kaliber"]},
     {"id": "muskel", "r": "atroph|denerv|echogenitätssteig|volumenminderung", "t": ["muskel"]},
     {"id": "sehne", "r": "tendovagin|tenosynov|bursitis", "t": ["sehne"]},

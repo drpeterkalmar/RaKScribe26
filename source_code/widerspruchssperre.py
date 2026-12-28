@@ -578,7 +578,7 @@ def _absaetze_zurueck(alt, neu):
         if kopf(z):
             abschnitt += 1
         if z.strip() and not kopf(z):
-            for s in re.split(r"(?<=\.) ", re.sub(r"^\s*\d+\.\s+", "", z)):
+            for s in re.split(r"(?<=\.)(?<!\bN\.) ", re.sub(r"^\s*\d+\.\s+", "", z)):
                 k = [n for a, n, y in absatz if a == abschnitt and s in y]
                 if k:
                     nr = next((n for n in k if vor is None or n >= vor), k[-1])

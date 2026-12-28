@@ -2070,14 +2070,14 @@
     "wenn": "(?:^|[.\\n])(?!\\s*(?:kein|ohne))[^.\\n]*(?:pneumoperitoneum|freie\\s+luft)"
    },
    {
-    "id": "nerv-sulcus-syndrom",
+    "id": "nerv-sulcus-syndrom", "nicht_uebung": true,
     "wo": "ergebnis",
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*ulnaris)(?=[^\\n]*(?:einengung|kompression|kompressionssyndrom|einklemmung)[^\\n]*sulcus)(?![^\\n]*guyon)[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
     "ersatz": "\\1Sulcus-nervi-ulnaris-Syndrom\\2."
    },
    {
-    "id": "nerv-guyon-syndrom",
+    "id": "nerv-guyon-syndrom", "nicht_uebung": true,
     "wo": "ergebnis",
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*(?:ulnaris|nerv))(?=[^\\n]*(?:verdickung|verdickt|auftreibung|(?:einengung|kompression|kompressionssyndrom|einklemmung))[^\\n]*guyon)(?![^\\n]*sulcus)[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
@@ -2091,35 +2091,35 @@
     "ersatz": "\\1Meralgia paraesthetica\\2."
    },
    {
-    "id": "nerv-karpaltunnel",
+    "id": "nerv-karpaltunnel", "nicht_uebung": true,
     "wo": "ergebnis",
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:geringe|leichte)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
     "ersatz": "\\1Geringes Karpaltunnelsyndrom\\2."
    },
    {
-    "id": "nerv-karpaltunnel",
+    "id": "nerv-karpaltunnel", "nicht_uebung": true,
     "wo": "ergebnis",
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:mäßige|mäßiggradige)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
     "ersatz": "\\1Mäßiges Karpaltunnelsyndrom\\2."
    },
    {
-    "id": "nerv-karpaltunnel",
+    "id": "nerv-karpaltunnel", "nicht_uebung": true,
     "wo": "ergebnis",
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:deutliche)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
     "ersatz": "\\1Deutliches Karpaltunnelsyndrom\\2."
    },
    {
-    "id": "nerv-karpaltunnel",
+    "id": "nerv-karpaltunnel", "nicht_uebung": true,
     "wo": "ergebnis",
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:hochgradige)\\s+(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
     "ersatz": "\\1Hochgradiges Karpaltunnelsyndrom\\2."
    },
    {
-    "id": "nerv-karpaltunnel",
+    "id": "nerv-karpaltunnel", "nicht_uebung": true,
     "wo": "ergebnis",
     "titel": "nerv|n\\. |ulnaris|medianus|cutaneus",
     "muster": "(?im)^(\\d+\\.\\s*)?(?![^\\n]*(?:kein|ohne|verdacht|fraglich|nicht|zustand|syndrom|meralgi))(?=[^\\n]*medianus)(?:einengung|kompression|kompressionssyndrom|einklemmung)(?=[^\\n]*karpal(?:tunnel|kanal))[^\\n]*?(\\s(?:rechts|links|beidseits))?\\.?$",
