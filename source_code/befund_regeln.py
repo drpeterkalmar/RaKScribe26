@@ -1375,6 +1375,10 @@ def saetze_mit_lage(text, ordinal=False):
     return list(_saetze_mit_lage(text or "", ordinal, _uebungstexte_an()))
 
 
+if _bt is not None:
+    _bt.SATZLAGE = saetze_mit_lage
+
+
 @_functools.lru_cache(maxsize=8192)
 def _saetze_mit_lage(text, ordinal=False, rippe=False):
     """Text → [(start, ende)] je Satz (nicht nach Abkürzungen wie „bzw.“, „a.-p.“, „z. B.“; Zeilen sind Grenzen).

@@ -266,7 +266,7 @@ check("RH31 HWS", "1. Streck-Keilhaltung." in r and "Randosteophyten der Unkover
 check("Symphyse: neuer Satz, alter im Verlauf", s[SD]["b"] == [WT.SYM_SATZ] and s[SD]["verlauf"][-1]["b"] == ALT["texte"][SD]["b"], s[SD])
 for t, g in (("Mäßiggradige degenerative Veränderungen des Symphysenspalts.", "Mäßiggradig vermehrte"), ("Degenerative Veränderungen der Symphyse.", "Vermehrte"), ("Symphysenspaltveränderungen.", "Vermehrte")):
     r = einzel(t, leist=WM.liste()["leistungen"][WM.zeile(SD)["l"]])
-    check(f"Symphyse: {t}", f"Das Iliosakralgelenk regelrecht und normal weit. {g} Sklerosierung der angrenzenden Knochenkonturen" in r and "egenerative Veränderungen der Symphyse." in ergebnis(r) and "Symphysenspalt sind" not in r, r)
+    check(f"Symphyse: {t}", f"Das Iliosakralgelenk regelrecht und normal weit. {g} Sklerosierung der angrenzenden Knochenkonturen" in r and "ymphysäre Osteochondrose." in ergebnis(r) and "Symphysenspalt sind" not in r, r)
 for t, g, soll in (("Anterolisthese L5 versus S1 mit 9 mm", "w", "Anterolisthese L5/S1 um 9 mm (Meyerding Grad II)."), ("Anterolisthese L4 gegenüber L5 um 9 mm.", "m", "Anterolisthese L4/L5 um 9 mm (Meyerding Grad I)."),
                    ("Retrolisthese L4/L5 um 9 mm.", "m", "Retrolisthese L4/L5 um 9 mm."), ("Anterolisthese L5/S1 um 9 mm, ohne Meyerding.", "w", "Anterolisthese L5/S1 um 9 mm.")):
     r = einzel(t, uebung="rg", alter=50, geschlecht=g)

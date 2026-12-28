@@ -1019,9 +1019,11 @@ class _Teil:
         return [i for i in self.e if z[i].strip() and not z[i].lstrip().startswith(("⚠", "Anmerkung:")) and not re.match(r"\s*(?:Weitere Winkelmessungen|HKA =|LCE =|AI =|CCD =)", z[i])]
 
 
+SATZLAGE = None                                                   # befund_regeln trägt hier seine Satztrennung ein (dieses Modul lädt nichts nach)
+
+
 def _satzliste(zeile):
-    import befund_regeln as br    # noqa: PLC0415
-    return [zeile[a:e].strip() for a, e in br.saetze_mit_lage(zeile, ordinal=True) if zeile[a:e].strip()]
+    return [zeile[a:e].strip() for a, e in SATZLAGE(zeile, ordinal=True) if zeile[a:e].strip()] if SATZLAGE else _saetze(zeile)
 
 
 def _lesen(z):

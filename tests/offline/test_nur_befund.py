@@ -408,7 +408,7 @@ with tempfile.TemporaryDirectory() as td:
     direkt = nb(["Senf 1 übernehmen. Senf 2 falsch."], senf=SENF, uebung="rg", texte=_quelle)
     check("I2 Dienst ≡ EXE-Kette (Senf)", jb["text"] == direkt["text"] and jb["senf"][0]["uebernommen"] and jb["senf"][1]["falsch"], jb)
     jb = post("/api/nurbefund", {"tag": S.SOLL_TAG, "id": rb, "ereignisse": [{"art": "diktat", "text": "Unverändert zur Voruntersuchung."}]}, tok)
-    check("I3 Dienst: „unverändert“ mit Vorbefund aus haus.json", "Unveränderter Befund im Vergleich zur Voruntersuchung vom 04.05.2023." in jb["text"]
+    check("I3 Dienst: „unverändert“ mit Vorbefund aus haus.json", jb["text"].count("Im Vergleich zur Voruntersuchung vom 04.05.2023 Befundkonstanz.") >= 2
           and jb["standardisiert"], jb["text"])
     import datetime as _dt  # noqa: PLC0415
     sammel = json.loads((basis / "teil_b" / (_dt.date.today().isoformat() + ".json")).read_text(encoding="utf-8"))

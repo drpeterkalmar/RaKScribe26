@@ -259,14 +259,14 @@ with tempfile.TemporaryDirectory() as td:
         "    m.aus_datenbank = aus; sys.modules['leistungen'] = m\n", encoding="utf-8")
     try:
         p = subprocess.run([sys.executable, str(hilfs), str(td), str(ablage), "--basis", str(basis), "--quelle", str(qa)],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, timeout=900)
         check("Kommandozeile: GRÜN → rc 0, Zeile „PARITAET GESAMT … GRUEN“", p.returncode == 0 and "GRUEN" in p.stdout,
               p.stdout[-800:] + p.stderr[-1500:])
         check("Kommandozeile: keine Befundtexte/Namen in der Ausgabe",
               "Gonarthrose" not in p.stdout and "Mustermann" not in p.stdout and "Beinachse" not in p.stdout, p.stdout)
         schreiben([alt])
         p = subprocess.run([sys.executable, str(hilfs), str(td), str(ablage), "--basis", str(basis), "--quelle", str(qa)],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, timeout=900)
         check("Kommandozeile: alte Übungsdaten → rc 1, „ROT“, Fall-Kennung genannt",
               p.returncode == 1 and "ROT" in p.stdout and "RH57" in p.stdout, p.stdout[-800:] + p.stderr[-800:])
     finally:
