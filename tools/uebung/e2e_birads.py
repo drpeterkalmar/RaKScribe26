@@ -17,7 +17,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.dirname(HIER)]
 import e2e_uebung_web as E  # noqa: E402
 import soll_faelle as S  # noqa: E402
-from e2e_wortlaut_web import MIKRO, schluessel  # noqa: E402
+from e2e_wortlaut_web import MIKRO  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 FALL = "BA-GRUNDSATZ"
@@ -58,7 +58,7 @@ def lauf(handy, bilder):
             try:
                 pg.goto(url + "&nurbefund=1")
                 pg.locator(".uebung-balken").wait_for(timeout=20000)
-                key = json.dumps(schluessel())
+                key = E.falscher_schluessel()
                 if handy:
                     kd = os.path.join(td, "k.json")
                     pathlib.Path(kd).write_text(key)
@@ -98,7 +98,12 @@ def lauf(handy, bilder):
                 anmelden()
                 oeffnen()
                 sch = pg.locator(".br-schalter")
-                check(f"{g} 1 Knopf sichtbar, Startwert ein, noch keine Zeile", sch.count() == 1 and "ein" in sch.inner_text() and not pg.locator(".br-zeile").count())
+                try:
+                    sch.wait_for(timeout=8000)
+                except Exception:   # noqa: BLE001 – Prüfung 1 meldet es
+                    pass
+                check(f"{g} 1 Knopf sichtbar, Startwert ein, noch keine Zeile", sch.count() == 1 and "ein" in sch.inner_text() and not pg.locator(".br-zeile").count(),
+                      (sch.count(), sch.all_inner_texts(), pg.locator(".br-zeile").count()))
                 tippen(D1)
                 check(f"{g} 2 Zeile direkt unter dem Satz (im selben Absatz), Diktiertes markiert",
                       pg.locator(".report-view p .br-zeile").count() == 1 and pg.locator(".br-w.on").all_inner_texts() == ["blau"])
