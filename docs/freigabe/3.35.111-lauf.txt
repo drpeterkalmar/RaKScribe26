@@ -1,0 +1,22 @@
+Freigabe-Lauf 3.35.111 rc=1
+[2026-12-28 07:03:20] START pid 10170 Stand f16ef99 VERSION 3.35.111 Python 3.14.10
+[2026-12-28 07:03:35] Browser frei - freigabe.py pruefen startet (Stand f16ef99)
+[2026-12-28 07:04:17] SECHS rc=0
+SOLL_BROWSER {"faelle": 6, "gruen": 6}
+FEHLER: 0
+[2026-12-28 07:05:18] WSPROBE rc=0
+OK  PC 1 Diktat: kein uneingeschränkter Randkonturen-/Bandscheibensatz, keine Prüfzeile im Text 
+OK  PC 2 Nachdiktat: Handsatz bleibt unverändert 
+OK  PC 2b Handsatz neben dem Befund steht im Feld 
+OK  PC 3 Abgegeben + Korrigieren: Handsatz unverändert, keine Prüfzeile im Text 
+OK  PC 4 Schreibraum: rote Prüfzeile sichtbar 
+OK  PC 5 Schreibraum-Text ohne Prüfzeile, Handsatz da 
+OK  Handy 1 Diktat: kein uneingeschränkter Randkonturen-/Bandscheibensatz, keine Prüfzeile im Text 
+OK  Handy 2 Nachdiktat: Handsatz bleibt unverändert 
+OK  Handy 2b Handsatz neben dem Befund steht im Feld 
+OK  Handy 3 Abgegeben + Korrigieren: Handsatz unverändert, keine Prüfzeile im Text 
+OK  Handy 4 Schreibraum: rote Prüfzeile sichtbar 
+OK  Handy 5 Schreibraum-Text ohne Prüfzeile, Handsatz da 
+FEHLER: 0
+FREIGABE 3.35.111 NICHT FREIGEGEBEN: VM-Gate rot
+[2026-12-28 08:39:10] ENDE pruefen rc=1
