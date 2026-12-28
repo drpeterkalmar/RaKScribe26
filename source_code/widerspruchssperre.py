@@ -31,6 +31,7 @@ _NEG = re.compile(r"\b(kein\w*|ohne|weder|nicht|frei von)\b(?!.*(\bmit\b|\baber\
 _NEG_INNEN = re.compile(r"\b(kein\w*|ohne|weder|nicht|frei von)\b(?!.*(\bmit\b|\baber\b|\bsowie\b|\bjedoch\b))", re.I)
 _NICHT_ADJ = re.compile(r"\bnicht[ -]?(dislo[kz]\w*|signifikant\w*|relevant\w*|aktiviert\w*|frisch\w*|vollständig\w*|konsolidiert\w*|sicher|mehr)", re.I)
 _NEG_NACH = re.compile(r"^[^,;.]*\b(nicht (nachweisbar|erkennbar|abgrenzbar|vorhanden|fassbar|sichtbar|zu erkennen)|ausgeschlossen)", re.I)
+_PROTHESE = re.compile(r"prothe|TEP\b", re.I)
 _BLOCK = re.compile(r"^(HWS|BWS|LWS|Rechts|Links|Rechte Seite|Linke Seite)\s*:", re.I)
 _SEG = (("h", re.compile(r"\bC\d|\bHWS\b|\bHWK|zervi[ck]al|[ck]ervi[ck]al|\bdens\b|atlant|halswirbel", re.I)),
         ("b", re.compile(r"\bTh\d|\bBWS\b|\bBWK|thora[ck]al|brustwirbel", re.I)),
@@ -325,6 +326,12 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
     if not funde:
         return None, [], [], []
     block = _bloecke(z)
+    # „Hüftgelenk (nicht prothetisch versorgt): …“ beschreibt die andere Seite – die Prothese schränkt dort nichts ein
+    andere, in_andere = [], False
+    for n0, s in z:
+        in_andere = "(nicht prothetisch versorgt)" in s or in_andere and not n0
+        andere.append(in_andere)
+    gilt = lambda f, i: not (andere[i] and _PROTHESE.search(f["s"]))
     aktion, hinweise, offen = {}, [], []
     for i, (_n, s) in enumerate(z):
         kopf = _BLOCK.match(s)
@@ -334,7 +341,7 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
         if n is None or n.get("auto") and fremd(s):
             continue
         nt = _n_tags(s, n)
-        hit = [f for f in funde if f["tags"] & nt and _passt(f, block[i], segm, s)]
+        hit = [f for f in funde if f["tags"] & nt and gilt(f, i) and _passt(f, block[i], segm, s)]
         if not hit:
             continue
         offen.append((s, hit[0]["s"], hit[0]["ids"]))
@@ -358,7 +365,7 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=()):
         if f["tags"] or f["wo"] == "e" and _norm(f["s"]) in im_befund:
             continue
         kand = [i for i, (_n, s) in enumerate(z) if ist_normal(s, g, titel) and not _REST.search(s) and i not in aktion
-                and not _BLOCK.fullmatch(s) and not fremd(s) and (_norm(s) not in fest) and _passt(f, block[i], segm, s)]
+                and not _BLOCK.fullmatch(s) and not fremd(s) and gilt(f, i) and (_norm(s) not in fest) and _passt(f, block[i], segm, s)]
         if any(_REST.search(s) for _n, s in z[f["i"] + 1:f["i"] + 2]) and f["wo"] == "b":
             continue
         if f["wo"] == "b" and not hand:      # vor den ersten Normalsatz seines Abschnitts: „Ansonsten“ gilt dann für alle folgenden
@@ -449,17 +456,22 @@ def _prueflinien_zurueck(alt, neu):
 def _absaetze_zurueck(alt, neu):
     """Leerzeilen zwischen Absätzen des Befunds (text_aus schreibt nur Zeilen) an ihre Stelle zurück."""
     absatz, nr, kopf = [], 0, lambda z: z.startswith("## ")
+    abschnitt = 0       # nur im selben Abschnitt suchen: Ergebniszeilen stehen oft wörtlich auch im Befund
     for z in alt.split("\n"):
         if not z.strip():
             nr += 1
-        elif not kopf(z):
-            absatz.append((nr, z))
-    out, vor = [], None
+        elif kopf(z):
+            abschnitt += 1
+        else:
+            absatz.append((abschnitt, nr, z))
+    out, vor, abschnitt = [], None, 0
     for z in neu.split("\n"):
         nr = None
+        if kopf(z):
+            abschnitt += 1
         if z.strip() and not kopf(z):
-            for s in re.split(r"(?<=\.) ", z):
-                k = [n for n, y in absatz if s in y]
+            for s in re.split(r"(?<=\.) ", re.sub(r"^\s*\d+\.\s+", "", z)):
+                k = [n for a, n, y in absatz if a == abschnitt and s in y]
                 if k:
                     nr = next((n for n in k if vor is None or n >= vor), k[-1])
                     break

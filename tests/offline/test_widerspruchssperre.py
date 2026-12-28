@@ -371,5 +371,13 @@ r = rechne("Streck-Steilhaltung.", "hws")
 check("F14 Steilhaltung ist zugeordnet: Lordose weg, HWK uneingeschränkt, keine Prüfzeile",
       "ansonsten" not in r["text"] and "Normale Lordose" not in r["text"] and not any("Normalsatz" in h for h in r.get("hinweise") or []),
       (r["text"], r.get("hinweise")))
+h = pruef("Beckenübersicht und Hüftgelenk rechts in 2 Ebenen",
+          "Zustand nach rechtsseitiger Hüft-Totalendoprothese (Hüft-TEP).\nHüftgelenk (nicht prothetisch versorgt): Glatte Gelenkflächen mit normal weitem Gelenkspalt. Keine Coxarthrosezeichen.",
+          "Unauffällige HTEP rechts.")[0]
+check("F15 Prothese schränkt die andere Hüfte nicht ein", "Glatte Gelenkflächen" in h and "Ansonsten glatte Gelenkflächen" not in h, h)
+alt = "## Lendenwirbelsäule\n\n## Befund\nLordose normal.\n\nBewegungsdiagramm: Segmentale Instabilität L4/L5.\n\n## Ergebnis\n1. Segmentale Instabilität L4/L5.\n2. Osteochondrose L4/L5."
+neu = alt.replace("Lordose normal.\n\n", "Lordose normal.\n")
+h = W._absaetze_zurueck(alt, neu)
+check("F16 keine Leerzeile zwischen Ergebnispunkten", h.split("## Ergebnis")[1] == alt.split("## Ergebnis")[1] and "normal.\n\nBewegungsdiagramm" in h, h)
 print("\nALLES GRÜN" if not fails else f"\n{fails} ROT")
 sys.exit(1 if fails else 0)
