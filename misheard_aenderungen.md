@@ -2,6 +2,10 @@
 
 Neueste oben. Nachtlauf `tools/fehlhoer/nacht.py` (kaiscribe-fehlhoer-lernen-n1): auto = wird ersetzt, hint = nur rote Prüfzeile.
 
+## 2026-12-28a (2026-12-28 04:00, vorher 2026-12-26b)
+Grundlage: 107 Diktate mit Chirp-Text ({'kp': 14, 'rg': 93}), 2026-11-16 bis 2026-12-18; 0 Kandidaten. Neu auto 0, neu hint 1, auf hint 0, entfernt 0.
+- rg: neu hint: „Füßchenspaltveränderungen“ → „Symphysenspaltveränderungen 3“ (1×, rg; Zahl/Grad/Wirbelhöhe)
+
 ## 2026-12-26a (persönliche Hörfehler, kaiscribe-hoerfehler-rg-n1)
 Neuer Zweig `person.rg`: gilt nur für Dr. Riegler, ältere Fassungen ignorieren ihn. auto = wird ersetzt, hint = Wortlaut bleibt,
 Prüfzeile nur im Schreibraum. Von Hand aus Wortlautliste, Übung und 93 Ordi-Diktaten; ab jetzt ergänzt der Nachtlauf

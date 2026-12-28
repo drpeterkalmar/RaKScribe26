@@ -7,7 +7,7 @@
   "show / mean_show = Anzeige-Texte für den Prompt bei Regex-Regeln. group 'jargon' = Praxis-Kürzel (eigener Prompt-Abschnitt). Reihenfolge zählt.",
   "Kandidaten für neue Einträge: /usr/bin/python3 tools/misheard_mine.py (aus Benchmark-Läufen). Pflicht nach jeder Änderung: /usr/bin/python3 tests/offline/misheard_test.py (prüft Python UND TypeScript-Engine gegen misheard_tests.json)."
  ],
- "version": "2026-12-26b",
+ "version": "2026-12-28a",
  "rules": [
   {
    "hear": [
@@ -1925,6 +1925,25 @@
       "Beisetz"
      ],
      "mean_show": "beidseits"
+    },
+    {
+     "hear": [
+      "Füßchenspaltveränderungen"
+     ],
+     "mean": "Symphysenspaltveränderungen 3",
+     "mode": "hint",
+     "source": "auto-lernen 2026-12-28 (1×, rg)",
+     "lernen": {
+      "datum": "2026-12-28",
+      "n": 1,
+      "kuerzel": {
+       "rg": 1
+      },
+      "urteil": "fehlhoerer",
+      "gruende": [
+       "zahl"
+      ]
+     }
     }
    ]
   }
