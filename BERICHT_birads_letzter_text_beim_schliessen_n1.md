@@ -114,7 +114,55 @@ in `X:\KaiScribe\Programm\config.ini` oder sofort `X:\KaiScribe\Bruecke\birads_v
 - Rückweg: `VM_SSH_HOST=dexa-vm-admin python3 tools/buero/vm_tausch_hetzner.py zurueck --trotzdem` (auf 3.35.81), danach am
   Büro-PC das KaiScribe-Fenster neu starten. Skripte: `~/cj/work/birads-letzter-text/abn82/`.
 
+## Teil 3: erste echte Fälle (28.12.2026, nur gelesen)
+**Versionen:** Wächter 3.35.84 mit „BI-RADS mitlesen alle“ läuft auf allen vier PCs (CASWS08, CASWS10, RAKCLIENT04 seit 28.12. früh,
+CASWS14 seit 24.12.). Vorbelegung auf X: 1.1.6 (nicht 1.1.5, Stand 24.12. 15:49); belegt gelaufen an CASWS08.
+Für CASWS10 und RAKCLIENT04 gibt es noch keine Protokollzeile mit 1.1.6, weil dort niemand Mammo diktiert hat.
+
+**Wer hat befundet?** Laut CAS am 28.12. nur ben17 (28 Erstbefunde, alle an CASWS08; 79 Zweitbefunde). kp zuletzt am 23.12.,
+rg und die übrigen Ärzte seit dem Tausch gar nicht. Für sie gibt es daher **noch keinen Fall**; das ist kein Fehlerbeleg.
+
+**ben17: 30 Mammo-Diktate, davon 28 mit Eintrag im CAS-Mammafenster**
+
+| Feld | vorgedrückt | wie in CAS gespeichert | falsch |
+|---|---|---|---|
+| Mammo-Knopf | 21 | 21 | 0 |
+| ACR | 12 | 12 | 0 |
+| Sono-Knopf (reine Sonographie, diktiert „Sono BIRADS 3“) | 1 | 1 | 0 |
+
+Damit der Vergleich nicht nur zeigt, dass der Arzt den Vorschlag stehen ließ, wurden alle Werte auch gegen den endgültigen Text in der
+SpeechMagic-Datei geprüft: 30 von 30 gleich gelesen, also ging beim Schließen nichts verloren.
+
+Ganz ohne Vorbelegung blieben 8 Diktate:
+
+| Anzahl | Grund |
+|---|---|
+| 2 | BI-RADS 3 bei Mammo+Sono ohne Zuordnung (gespeichert einmal 3/3, einmal 2/3: zu Recht offen) |
+| 1 | „Biopsie“ im Ergebnis, Arzt entscheidet |
+| 1 | zwei verschiedene Werte im Text (3, später Rückstufung 2) |
+| 1 | SpeechMagic schrieb „BIRADS Seide“ statt „zwei“; wird nicht geraten |
+| 1 | Arzt bediente das Fenster schon |
+| 2 | kein BI-RADS im Text, auch kein Eintrag im Mammafenster |
+
+- ACR blieb bei 9 der 21 Mammo-Fälle offen: 4× hat SpeechMagic „ACR“ verstümmelt („A 22“, „C2“, „A 23“), 5× bediente der Arzt das
+  Fenster schon (dann drückt die Software absichtlich nicht weiter).
+- Sono-Knopf: bei Mammo+Sono nie gedrückt. Nur bei BI-RADS 1 darf er es nach der Regel (Gesamt 1 heißt beide 1); in den 3 Fällen kam
+  der Arzt zuvor.
+- Alter der letzten Lesung: Median 327 ms, größtes 506 ms, kein „unsicher“. Das ist mehr als die rund 100 ms der Messung am Büro-PC.
+  Eine Zahl, die erst in der letzten halben Sekunde kommt, könnte also fehlen; in den 30 Fällen kam das nicht vor.
+- rakscribe.log: alle 30 „nur mitgelesen“; kein Senf, kein IB Lab, keine andere Einfügung.
+- Zweitbefund: 79 bei ben17, dazu keine einzige Protokollzeile, also nichts vorgedrückt.
+- 1.1.6-Regel „letzte Angabe im Text“: griff 4×, 3× vorgedrückt und richtig, 1× BI-RADS 3 ohne Zuordnung.
+
+**Offen:** An CASWS14 fehlt das Brücken-Skript unter `C:\KaiScribe\Py` („Brücken-Skript fehlt“, 24.12.; nur Testfälle). RaK-Start richtet
+KaiScribe dort nicht ein. Solange das so ist, wird an diesem PC nichts vorgedrückt. Seit 21.12. ist dort kein echtes Mammo-Diktat im
+BI-RADS-Protokoll.
+
+Nichts geändert, kein Rückweg nötig. Zweite und letzte Kontrolle für kp, rg und die übrigen Ärzte: `…-n4-kontrolle`, ab 04.01.2027 20:30.
+Skripte und Ausgaben: `~/cj/work/birads-letzter-text/k3_2812/`.
+
 ## Abschluss
-3.35.82 ist auf X: eingespielt und am Büro-PC für Peter und Georg getestet: Die kurz vor „Fertig stellen“ ergänzte Zahl kommt an. Andere PCs: ab dem nächsten CAS-Start.
-Nach dem Tausch gab es am Büro-PC 14 Minuten lang Fehlerfenster; behoben durch Neustart von KaiScribe.
-Ob CAS die Knöpfe richtig vordrückt, wird an den ersten echten Fällen ab 28.12. geprüft.
+Erster Praxistag 28.12.: ben17 mit 30 Diktaten, 34 Werte vorgedrückt, alle richtig, keiner falsch. Im Zweifel blieb das Feld leer.
+Peter, Georg und die anderen Ärzte hatten seit dem Umstellen noch keine Mammo, daher noch kein Fall.
+Bei keinem Zweitbefund wurde etwas vorgedrückt, und es wurde nirgends sonst Text eingefügt.
+Nächste Kontrolle am 4. Jänner abends.
