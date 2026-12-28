@@ -1,7 +1,5 @@
 Freigabe-Lauf 3.35.108 rc=1
-[2026-12-27 21:32:35] START pid 40060 Stand 2f0094b VERSION 3.35.108 Python 3.14.10
-[2026-12-27 21:32:35] anderer Browser-/Übungs-Lauf aktiv - warte
-[2026-12-27 21:42:37] anderer Browser-/Übungs-Lauf aktiv - warte
-[2026-12-27 21:45:53] Browser frei - freigabe.py pruefen startet (Stand 2f0094b)
-FREIGABE 3.35.108 NICHT FREIGEGEBEN: Browser-Probe Soll rot
-[2026-12-27 23:10:10] ENDE pruefen rc=1
+[2026-12-28 01:02:46] START pid 66395 Stand 78e9aa9 VERSION 3.35.108 Python 3.14.10
+[2026-12-28 01:03:01] Browser frei - freigabe.py pruefen startet (Stand 78e9aa9)
+FREIGABE 3.35.108 NICHT FREIGEGEBEN: Festschreibung rot: ❌ Soll-Fall NB-SCHREIB-BEFEHLE-NOTIZ geändert ohne neuen Vermerk „Georg <TT.MM.JJJJ> …“ in soll_geaendert; ❌ Soll-Fall NB-SCHREIB-GELB geändert ohne neuen Vermerk „Georg <TT.MM.JJJJ> …“ in soll_geaendert
+[2026-12-28 02:26:55] ENDE pruefen rc=1

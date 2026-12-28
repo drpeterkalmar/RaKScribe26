@@ -1,8 +1,8 @@
 {
  "version": "3.35.108",
- "commit": "2f0094b9f228511792ad97dd985b8247ed0903ee",
- "code_stand": "0d18e35282c0-49b5a10d099b-22ca437cdca2-6f0922384f77",
- "zeit": "2026-12-27T23:10:09",
+ "commit": "78e9aa985728803b5168c79468fe2962d002b861",
+ "code_stand": "0d18e35282c0-c8cd99a1bcc2-22ca437cdca2-6f0922384f77",
+ "zeit": "2026-12-28T02:26:55",
  "soll_exe": {
   "faelle": 1232,
   "gruen": 1232,
@@ -10,9 +10,9 @@
  },
  "browser_soll": {
   "faelle": 1024,
-  "gruen": 951
+  "gruen": 1024
  },
- "festschreibung": true,
+ "festschreibung": false,
  "regel_register": true,
  "diagnose_beschreibung": true,
  "faehigkeiten_paritaet": true,
@@ -26,15 +26,15 @@
    "PARITAET 20261210 faelle=42 gleich=42 abweichend=0 luecken=1 alt=0 fehler=0",
    "PARITAET OEFFNEN 20261209 faelle=74 gleich=74 abweichend=0 luecken=0 fehlt=0",
    "PARITAET 20261209 faelle=36 gleich=36 abweichend=0 luecken=0 alt=0 fehler=0",
-   "PARITAET OEFFNEN 20261116 faelle=318 gleich=318 abweichend=0 luecken=0 fehlt=0",
-   "PARITAET 20261116 faelle=159 gleich=159 abweichend=0 luecken=5 alt=0 fehler=0",
-   "PARITAET OEFFNEN 20261113 faelle=176 gleich=176 abweichend=0 luecken=0 fehlt=0",
-   "PARITAET 20261113 faelle=85 gleich=85 abweichend=0 luecken=5 alt=0 fehler=0",
+   "PARITAET OEFFNEN 20261112 faelle=364 gleich=364 abweichend=0 luecken=0 fehlt=0",
+   "PARITAET 20261112 faelle=181 gleich=181 abweichend=0 luecken=8 alt=0 fehler=0",
+   "PARITAET OEFFNEN 20261111 faelle=216 gleich=216 abweichend=0 luecken=0 fehlt=0",
+   "PARITAET 20261111 faelle=108 gleich=108 abweichend=0 luecken=5 alt=0 fehler=0",
    "PARITAET GERUEST faelle=3 gleich=3 abweichend=0 fehler=0",
    "PARITAET SOLL faelle=1232 gruen=1232 rot=[]",
-   "PARITAET OHNE_VORLAGE {\"FDVPriv\": 10, \"volokneu\": 10, \"usob\": 9, \"volukneu\": 6, \"dxaneu\": 4, \"kahn\": 4, \"phlebo2\": 4, \"phlebol\": 3, \"abd\": 3, \"vol2neu\": 3, \"usubm\": 2, \"fdexa\": 2, \"usbot50\": 1, \"fdexa2\": 1, \"phlebor\": 1}",
+   "PARITAET OHNE_VORLAGE {\"volokneu\": 10, \"usob\": 10, \"FDVPriv\": 9, \"volukneu\": 5, \"kahn\": 4, \"vol2neu\": 4, \"phlebo2\": 4, \"dxaneu\": 3, \"abd\": 3, \"usubm\": 2, \"usbot50\": 2, \"phlebol\": 2, \"fdexa\": 1, \"fdexa2\": 1, \"usaort\": 1, \"pr�p\": 1, \"phlebor\": 1, \"pa2\": 1}",
    "PARITAET GRUND keiner",
-   "PARITAET GESAMT {\"tage\": 12, \"faelle\": 1178, \"gleich\": 1178, \"abweichend\": 0, \"luecken\": 33, \"alt\": 0, \"fehler\": 0, \"oeffnen_faelle\": 2380, \"oeffnen_gleich\": 2380, \"oeffnen_abweichend\": 0, \"oeffnen_luecken\": 0} GRUEN (L�cken nur Hinweis)"
+   "PARITAET GESAMT {\"tage\": 12, \"faelle\": 1223, \"gleich\": 1223, \"abweichend\": 0, \"luecken\": 36, \"alt\": 0, \"fehler\": 0, \"oeffnen_faelle\": 2466, \"oeffnen_gleich\": 2466, \"oeffnen_abweichend\": 0, \"oeffnen_luecken\": 0} GRUEN (L�cken nur Hinweis)"
   ]
  },
  "georg_faelle": [
@@ -142,5 +142,5 @@
   }
  ],
  "freigegeben": false,
- "grund": "Browser-Probe Soll rot"
+ "grund": "Festschreibung rot: ❌ Soll-Fall NB-SCHREIB-BEFEHLE-NOTIZ geändert ohne neuen Vermerk „Georg <TT.MM.JJJJ> …“ in soll_geaendert; ❌ Soll-Fall NB-SCHREIB-GELB geändert ohne neuen Vermerk „Georg <TT.MM.JJJJ> …“ in soll_geaendert"
 }
