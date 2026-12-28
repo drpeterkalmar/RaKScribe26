@@ -5,6 +5,7 @@ sys.path[:0] = ['tools/uebung', 'tools']
 import e2e_uebung_web as E
 import soll_faelle as S
 from playwright.sync_api import sync_playwright
+ZUSATZ = "Zusatz von Hand: Halsrippe nicht nachweisbar."
 HAND = "Die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar."
 FERTIG = "() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));  return b && !b.disabled; }"
 fehler = []
@@ -37,7 +38,8 @@ with tempfile.TemporaryDirectory() as td:
                 pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
                 pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
                 pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
-                pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
+                if handy: pg.select_option("select[aria-label='Fall']", value=rh)   # am Handy Auswahl statt Liste
+                else: pg.locator(".uebung-fall", has_text=re.compile(r"^\s*" + re.escape(rh) + r"\b")).first.click()
                 pg.wait_for_selector(".nb-tippen", timeout=15000); E._nb_warten(pg)
                 def tippen(t):
                     pg.fill(".nb-tippen", t); pg.press(".nb-tippen", "Enter"); E._nb_warten(pg); time.sleep(1.5)
@@ -45,24 +47,32 @@ with tempfile.TemporaryDirectory() as td:
                 t1 = E.feld_lesen(pg)[0]
                 check(f"{g} 1 Diktat: kein uneingeschränkter Randkonturen-/Bandscheibensatz, keine Prüfzeile im Text",
                       "Osteochondrose" in t1 and "Prüfen" not in t1 and not re.search(r"(?m)(^|\. )Die kortikalen Randkonturen einschließlich", t1), t1)
-                pg.click(".seg button:text-is('Bearbeiten')")
-                ed = pg.locator(".editor-report")
-                alt = ed.input_value()
-                neu = alt.replace("\n\n## Ergebnis", " " + HAND + "\n\n## Ergebnis", 1)
-                ed.fill(neu); time.sleep(1)
-                pg.click(".seg button:text-is('Formatiert')"); time.sleep(1)
+                def von_hand(satz):
+                    pg.click(".seg button:text-is('Bearbeiten')")
+                    ed = pg.locator(".editor-report")
+                    alt = ed.input_value()
+                    neu = alt.replace("\n\n## Ergebnis", " " + satz + "\n\n## Ergebnis", 1)
+                    assert neu != alt, "Handsatz nicht eingefügt: " + repr(alt)
+                    ed.fill(neu); time.sleep(1)
+                    t = ed.input_value()
+                    pg.click(".seg button:text-is('Formatiert')"); time.sleep(1)
+                    return t
+                von_hand(ZUSATZ)
                 tippen("Geringe Spondylarthrose C5 C6.")
                 pg.click(".seg button:text-is('Bearbeiten')")
                 t2 = pg.locator(".editor-report").input_value()
-                check(f"{g} 2 Nachdiktat: Handsatz bleibt unverändert", HAND in t2 and "Spondylarthrose" in t2 and "Prüfen" not in t2, t2)
+                check(f"{g} 2 Nachdiktat: Handsatz bleibt unverändert", ZUSATZ in t2 and "Spondylarthrose" in t2 and "Prüfen" not in t2, t2)
                 pg.click(".seg button:text-is('Formatiert')")
+                # nach dem letzten Diktat: der Abgleich beim Nachdiktat (schon vor der Sperre) nähme diesen Satz sonst heraus
+                t3 = von_hand(HAND)
+                check(f"{g} 2b Handsatz neben dem Befund steht im Feld", ". " + HAND in t3 or " " + HAND in t3, t3)
                 pg.wait_for_function(FERTIG, timeout=60000)
                 if handy: pg.click(".uebung-handyleiste button:has-text('Abgabe')")
                 else: pg.click("button:has-text('Abgeben')")
                 pg.wait_for_selector("text=Abgelegt:", state="attached", timeout=30000)
                 pg.wait_for_selector(".uebung-korr", timeout=15000)
                 korr = "\n".join(x.input_value() for x in pg.locator(".cas-text").all())
-                check(f"{g} 3 Abgegeben + Korrigieren: Handsatz unverändert, keine Prüfzeile im Text", HAND in korr and "Prüfen" not in korr, korr)
+                check(f"{g} 3 Abgegeben + Korrigieren: Handsatz unverändert, keine Prüfzeile im Text", HAND in korr and ZUSATZ in korr and "Prüfen" not in korr, korr)
                 if pg.locator(".uebung-korr-gate .gate-close").count(): pg.click(".uebung-korr-gate .gate-close")
                 pg.click("button[aria-label='Menü']"); pg.click("button.uebung-schreibraum")
                 pg.wait_for_selector(".sp-overlay", timeout=10000)
@@ -73,7 +83,7 @@ with tempfile.TemporaryDirectory() as td:
                 check(f"{g} 4 Schreibraum: rote Prüfzeile sichtbar", rot.count() > 0 and rot.first.is_visible() and farbe == "rgb(176, 0, 32)",
                       (farbe, pg.locator(".sp-haupt").inner_text()[:600]))
                 stext = pg.locator(".sp-text").inner_text()
-                check(f"{g} 5 Schreibraum-Text ohne Prüfzeile, Handsatz da", "Prüfen:" not in stext and "kortikalen Randkonturen" in stext, stext[:600])
+                check(f"{g} 5 Schreibraum-Text ohne Prüfzeile, Handsatz da", "Prüfen:" not in stext and HAND in stext and ZUSATZ in stext, stext[:600])
                 pg.screenshot(path=f"/tmp/ws_probe_{g}.png", full_page=True)
             except Exception as e:
                 check(f"{g} Ablauf", False, f"{type(e).__name__}: {e}")
