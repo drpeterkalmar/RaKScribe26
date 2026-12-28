@@ -1,7 +1,7 @@
 # Wortlautliste: Diagnosen zusammenfassen, Kommentar, Auswahl, Grad und Seite (kaiscribe-wortlaut-zusammenfassen-n1)
 Stand 27.12.2026. Gebaut und geprüft, **noch nicht in der Übung** (Einspielen = Folgeauftrag `kaiscribe-wortlaut-zusammenfassen-n1-einspielen`).
 
-## Abschluss
+## Stand früher
 Die neue Wortlautliste ist noch nicht in der Übung. Die erste Prüfung heute Nacht war rot, der Fehler lag im Test selbst, nicht in der Liste. Er ist behoben.
 Die Prüfung läuft seit 1 Uhr neu und spielt bei Erfolg bis spätestens 5 Uhr von selbst ein. Danach kommt eine eigene Rückmeldung von mir, dann bitte die Seite neu laden.
 
@@ -46,3 +46,17 @@ Ergebnis der Freigabe, Beleg an der laufenden Übung, Abgleich danach, Kommentar
 - Nach der Korrektur 71/73 grün; 2 Schreibraum-Erwartungen (Gelenkerguss) auf die bestätigten Texte ergänzt (`soll_schreibplatz_texte`).
 - Freigabe 3.35.108 um 01:02 am Mac neu gestartet (Stand 78e9aa9 = 2f0094b + Testkorrektur, Version unverändert; erstes Log: /tmp/freigabe-3.35.108-lauf1.log). Schritte 2 bis 7 übernimmt `…-einspielen-n3`.
 
+## Einspiel-Abschluss n5 (28.12.2026, 13:10)
+- Live 3.35.112 (enthält 3.35.111), Seite 200. 3.35.109 und .110 waren rot (Leerzeile im Ergebnis, TEP „Ansonsten“, Gerüst beim Öffnen ohne Sperre), 3.35.111 am VM-Gate; nichts davon eingespielt. 3.35.113 liegt auf main, Einspielen ist ein eigener Auftrag.
+- Live-Beleg: 18 Abweichungen (lokal mit neuerem Stand 21). Mit dem Textstand von 10:30 sind es 0 (38 Einträge), die Abweichungen stammen also aus Georgs 95 neuen Texten von heute. Kein Rückweg. Ein Teil sind echte Fehler (Karte #973), ein Teil Lücken des Belegs (Zeilen ohne eigenen Beschreibungstext).
+- Sperre an der laufenden Fassung ohne KI: HWS, LWS, Fraktur, Arthrose, unbekannte Diagnose ohne widersprechenden Normalsatz.
+- Abgleich gegen die Sicherung vor 3.35.112 (gleich der vor 3.35.108; eine vor 3.35.111 gibt es nicht): 11 geändert, 3 neu, nichts fehlt.
+- Kommentar-Probe zuerst rot: Ablege-Befehl länger als die Windows-Grenze, scheiterte still. Behoben (0ce0b19, in Stücken, mit Test), Probe grün, Cron-Klon nachgezogen. Die Cron-Zeile bleibt.
+- Lehrbuch: fünf Einträge auf aktiv. /tmp/wlz108 bis wlz111 am Mac entfernt.
+
+## Abschluss
+Seit heute 10:51 in der Übung (Seite neu laden): Wortlautliste und Widerspruchssperre, für alle Untersuchungen außer Mammographie und Knochendichte.
+Geprüft: 54.021 Paare und 642 Diktate ohne Widerspruch. Die Liste hat 519 Zeilen, 101 davon sind erledigt (Stand 13:01).
+Bestätigte Texte fehlten früher, weil mehrere Diagnosen in einem Satz nicht zerlegt wurden.
+Kommentare werden täglich um 06:30 beantwortet, ein Vorschlag gilt erst mit „Passt“. Ein Fehler, der die Antworten verschluckt hätte, ist behoben.
+Noch offen: Einige heute neu bestätigte Texte greifen noch nicht, z. B. bei Symphyse und Anterolisthese (der Satz steht dort doppelt). Das ist als eigene Aufgabe notiert, bitte solche Befunde kurz gegenlesen.

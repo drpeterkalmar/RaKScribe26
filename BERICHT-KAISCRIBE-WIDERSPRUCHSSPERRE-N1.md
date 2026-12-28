@@ -85,7 +85,7 @@ Georg 28.12.2026, 06:46: „Ansonsten“ bei Fraktur und Skoliose. Gebaut und au
 - Freigabe 3.35.111 endete 08:39 rot, nur am VM-Gate: 73 Abweichungen „oeffnen … rg: Text“. Das ist der oben behobene Vergleich Übung/EXE; mit 3.35.112 auf der VM noch nicht geprüft. Nichts eingespielt.
 - Freigabe und Einspielen: `kaiscribe-widerspruchssperre-n3-ansonsten-einspielen` (eingereiht, Prio 1). `kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n5` hat einen Nachtrag und startet frühestens 13:00, damit nie zwei Freigaben laufen.
 
-## Abschluss (Stand vor dem Einspielen)
+## Stand früher (Stand vor dem Einspielen)
 Noch nicht in der Übung: Die neue Fassung ist fertig, die letzte Prüfung und das Einspielen laufen als eigener Auftrag, frühestens heute ab 09:30.
 Bruch: „Nicht dislozierte Fraktur der Basis des 5. Mittelfußknochens rechts. Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung … normal.“
 Skoliose: „Rechtskonvexe Skoliose der BWS. Ansonsten harmonische Kyphose der Brustwirbelsäule.“ An HWS und LWS: „Ansonsten normale Lordose …“
@@ -106,9 +106,24 @@ Unbekannte Diagnosen bleiben zur Probe wie besprochen. Es fehlt noch die Probe m
 - Mit KI steht beim Bruch vor dem „Ansonsten“-Satz noch „Im Übrigen glatte und scharfe Begrenzung der normal breiten Kortikalis ohne pathologische Konturunterbrechung.“
 - Ohne KI (Rückfallweg) fällt bei Skoliose der Satz „Die BWK/LWK sind nach Anzahl, Form und Größe regelrecht“ ganz weg, schon seit 3.35.106. Mit KI bleibt er.
 
-## Abschluss
+## Stand früher
 Seit heute 10:51 in der Übung (Seite neu laden).
 Bruch: „Ansonsten ist das Fußskelett nach Form, Größe, Anzahl und Stellung … normal.“ Skoliose: „Ansonsten harmonische Kyphose der Brustwirbelsäule.“ (LWS: „Ansonsten normale Lordose …“)
 Betrifft ein Befund die Kyphose oder Lordose selbst (z. B. Streckhaltung), fällt der Satz auch neben einer Skoliose weg.
 Noch offen: Beim Bruch steht davor noch „Im Übrigen glatte … Kortikalis ohne … Konturunterbrechung“; soll das so bleiben?
 Unbekannte Diagnosen laufen weiter zur Probe; in der Ordination ist noch nichts geändert.
+
+## Einspiel-Abschluss n5 (28.12.2026, 13:10)
+- Live 3.35.112 (enthält 3.35.111), Seite 200. 3.35.109 und .110 waren rot (Leerzeile im Ergebnis, TEP „Ansonsten“, Gerüst beim Öffnen ohne Sperre), 3.35.111 am VM-Gate; nichts davon eingespielt. 3.35.113 liegt auf main, Einspielen ist ein eigener Auftrag.
+- Live-Beleg: 18 Abweichungen (lokal mit neuerem Stand 21). Mit dem Textstand von 10:30 sind es 0 (38 Einträge), die Abweichungen stammen also aus Georgs 95 neuen Texten von heute. Kein Rückweg. Ein Teil sind echte Fehler (Karte #973), ein Teil Lücken des Belegs (Zeilen ohne eigenen Beschreibungstext).
+- Sperre an der laufenden Fassung ohne KI: HWS, LWS, Fraktur, Arthrose, unbekannte Diagnose ohne widersprechenden Normalsatz.
+- Abgleich gegen die Sicherung vor 3.35.112 (gleich der vor 3.35.108; eine vor 3.35.111 gibt es nicht): 11 geändert, 3 neu, nichts fehlt.
+- Kommentar-Probe zuerst rot: Ablege-Befehl länger als die Windows-Grenze, scheiterte still. Behoben (0ce0b19, in Stücken, mit Test), Probe grün, Cron-Klon nachgezogen. Die Cron-Zeile bleibt.
+- Lehrbuch: fünf Einträge auf aktiv. /tmp/wlz108 bis wlz111 am Mac entfernt.
+
+## Abschluss
+Seit heute 10:51 in der Übung (Seite neu laden): Wortlautliste und Widerspruchssperre, für alle Untersuchungen außer Mammographie und Knochendichte.
+Geprüft: 54.021 Paare und 642 Diktate ohne Widerspruch. Die Liste hat 519 Zeilen, 101 davon sind erledigt (Stand 13:01).
+Bestätigte Texte fehlten früher, weil mehrere Diagnosen in einem Satz nicht zerlegt wurden.
+Kommentare werden täglich um 06:30 beantwortet, ein Vorschlag gilt erst mit „Passt“. Ein Fehler, der die Antworten verschluckt hätte, ist behoben.
+Noch offen: Einige heute neu bestätigte Texte greifen noch nicht, z. B. bei Symphyse und Anterolisthese (der Satz steht dort doppelt). Das ist als eigene Aufgabe notiert, bitte solche Befunde kurz gegenlesen.
