@@ -44,3 +44,9 @@ texte-in-jedem-weg, texte-feste-woerter-kein-grad, texte-gleiche-namen, platten-
 
 ## Offen (Folgeauftrag kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n2)
 Ergebnis der Freigabe, Beleg an der laufenden Übung, Abgleich danach, Kommentar-Probe am Übungsserver, Lehrbuch-Status, Abschluss. Andere Einspielaufträge (z. B. Widerspruchssperre) erst danach.
+
+## Einspielen (Teil 3, 28.12.2026, 00:45 bis 01:10)
+- Erste Freigabe rot: 73 von 1024 Browser-Fällen ohne bestätigte Texte. Ursache im Testskript (`e2e_uebung_web.py`, Hülle ohne „ganzes Diktat“ hatte kein Feld `texte`), nicht im Programm. Ohne Browser und direkt im Übungsdienst kamen die Texte an.
+- Nach der Korrektur 71/73 grün; 2 Schreibraum-Erwartungen (Gelenkerguss) auf die bestätigten Texte ergänzt (`soll_schreibplatz_texte`).
+- Freigabe 3.35.108 um 01:02 am Mac neu gestartet (Stand 78e9aa9 = 2f0094b + Testkorrektur, Version unverändert; erstes Log: /tmp/freigabe-3.35.108-lauf1.log). Schritte 2 bis 7 übernimmt `…-einspielen-n3`.
+
