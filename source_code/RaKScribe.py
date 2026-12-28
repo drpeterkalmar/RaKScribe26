@@ -6748,6 +6748,9 @@ class RaKScribeApp(ctk.CTk):
         self.kp_version.pack(side="right", padx=(4, 2))
         self.kp_kopf_label = ctk.CTkLabel(self.kp_kopf, text="KaiScribe", font=kf, text_color=KP_TEXT, height=20, anchor="w")
         self.kp_kopf_label.pack(side="left", padx=(8, 4), fill="x", expand=True)
+        # Kanban #712: Fragestellung „laut Schein“, nur gepackt wenn vorhanden (Höhe des Kopfs ist fest)
+        self.kp_schein_label = ctk.CTkLabel(self.kp_kopf, text="", font=(UI_FONT, 11), text_color=KP_LEISE, height=20,
+                                            width=10, anchor="w")
         for w in (self.kp_lampe, self.kp_version):
             w.bind("<Enter>", lambda e: self._kp_tipp(True), add="+")
             w.bind("<Leave>", lambda e: self._kp_tipp(False), add="+")
@@ -7059,7 +7062,62 @@ class RaKScribeApp(ctk.CTk):
                 lbl.configure(text=text)
             except Exception:
                 pass
+        self._kp_schein_start(a)
+        self._kp_schein_zeigen()
         self._kp_fuss_ordnen()
+
+    # ── Kanban #712: Fragestellung „laut Schein“ (kompakt.schein_frage) – eigenes Label, nie Teil von _kp_kopf/Befund ──
+    def _kp_schein_start(self, a):
+        """Je Auftrag einmal: Schein-Datei im Hintergrund lesen (nur Kompaktansicht). Auftrag zu → Frage weg."""
+        aid = a.auftrag_id if a is not None and getattr(self, "_kompakt", False) else None
+        if aid == getattr(self, "_kp_schein_aid", None):
+            return
+        self._kp_schein_aid, self._kp_schein_text = aid, ""
+        ordner = getattr(CFG, "schein_ordner", _kp.SCHEIN_ORDNER_STANDARD)
+        if aid is not None and _senf.ordner_kandidaten(ordner):
+            self._kp_schein_lesen(aid, a.nr, ordner, _kp.SCHEIN_VERSUCHE)
+
+    def _kp_schein_lesen(self, aid, nr, ordner, rest):
+        if aid != getattr(self, "_kp_schein_aid", None):
+            return                           # Auftrag zu Ende oder ein neuer offen
+        lauf = {"art": None, "d": None}
+
+        def arbeit():
+            try:
+                art, lauf["d"] = _senf.lesen(ordner, nr)
+            except Exception:
+                art = "aus"
+            lauf["art"] = art
+        t0 = time.time()
+        _senf._thread_starten(arbeit)
+
+        def schauen():
+            if aid != getattr(self, "_kp_schein_aid", None):
+                return
+            if lauf["art"] is None and time.time() - t0 <= _senf.LESE_FRIST_S:
+                self.after(_senf.PRUEF_MS, schauen)
+                return
+            if lauf["art"] == "da":
+                self._kp_schein_text = _kp.schein_frage(lauf["d"])
+                log(f"[SCHEIN] {nr}: Fragestellung {len(self._kp_schein_text)} Zeichen")
+                self._kp_schein_zeigen()
+            elif lauf["art"] == "fehlt" and rest > 1:   # noch nicht gelesen; kein Laufwerk/zäh → nicht weiter fragen
+                self.after(_kp.SCHEIN_NOCHMAL_S * 1000, lambda: self._kp_schein_lesen(aid, nr, ordner, rest - 1))
+        self.after(_senf.PRUEF_MS, schauen)
+
+    def _kp_schein_zeigen(self):
+        lbl = getattr(self, "kp_schein_label", None)
+        if lbl is None:
+            return
+        try:
+            text = _kp.frage_kurz(getattr(self, "_kp_schein_text", ""), getattr(self, "_kp_kopf", ""))
+            lbl.configure(text=text)
+            if text:
+                lbl.pack(side="left", padx=(0, 4))
+            else:
+                lbl.pack_forget()
+        except Exception:
+            log_exception("[SCHEIN] Anzeige")
 
     def _kp_mammo(self):
         a = getattr(self, "_cas", None)

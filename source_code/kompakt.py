@@ -123,6 +123,33 @@ def kopf_text(nr, labels):
     return " · ".join(teile)
 
 
+# ───────────── Fragestellung „laut Schein“ in der Kopfzeile (ris-mods kanban-technik-rest-n4, Kanban #712) ─────────────
+# Der Zuweisungsschein-Leser auf der VM legt je Diktat X:\\KaiScribe\\Daten\\schein\\<Diktatnummer>.json ab: {format: 1, nr,
+# frage, zeit} – nur bei sicher gelesener Frage. KaiScribe liest nur und zeigt nur: nie in Diktat, Befund, Zwischenablage
+# oder an CAS, im Log nur die Zeichenzahl. Kein Laufwerk/keine Datei → Kopfzeile wie bisher.
+SCHEIN_ORDNER_STANDARD = _senf.SENF_ORDNER_STANDARD[:-len("senf")] + "schein"
+SCHEIN_KOPF_ZEICHEN = 74        # Kopf + Frage zusammen (Fenster ≈ 560 px, 9 pt, rechts Version + Lämpchen)
+SCHEIN_MIN_ZEICHEN = 12         # bleibt weniger Platz: Frage weglassen statt Bruchstück
+SCHEIN_NOCHMAL_S = 60           # Schein kann nach dem Öffnen gelesen werden
+SCHEIN_VERSUCHE = 10
+
+
+def schein_frage(d):
+    """Inhalt der Schein-Datei → Fragestellung (einzeilig) oder „“."""
+    if not isinstance(d, dict) or d.get("format") != 1 or not isinstance(d.get("frage"), str):
+        return ""
+    return " ".join(d["frage"].split())
+
+
+def frage_kurz(frage, kopf):
+    """„laut Schein: …“ für den Rest der Kopfzeile, zu Langes mit „…“ gekürzt; kein Platz → „“."""
+    frage = " ".join(str(frage or "").split())
+    platz = SCHEIN_KOPF_ZEICHEN - len(kopf or "") - len("laut Schein: ")
+    if not frage or platz < SCHEIN_MIN_ZEICHEN:
+        return ""
+    return "laut Schein: " + (frage if len(frage) <= platz else frage[:platz - 1].rstrip(" ,;:-–") + "…")
+
+
 # ───────────────────────────── Senf → Blöcke je Untersuchung ─────────────────────────────
 _LABEL = re.compile(r"^\s*(Befund|Nebenbefunde?|Ergebnis|Beurteilung)\s*:\s*", re.I)
 _OHNE_BEFUND = re.compile(r"\b([Oo])hne Befund\b")

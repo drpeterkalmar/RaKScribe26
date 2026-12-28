@@ -54,6 +54,23 @@ def befund_teil(text):
     return text.split("## Ergebnis")[0]
 
 
+# ───────────────────────────── Kanban #712: Fragestellung „laut Schein“ ─────────────────────────────
+import senf_anzeige as SA  # noqa: E402
+import config as CF  # noqa: E402
+check("Schein: Ordner neben der Senf-Ablage, config gleich", K.SCHEIN_ORDNER_STANDARD == "X:\\KaiScribe\\Daten\\schein"
+      == CF.load_config("gibt_es_nicht.ini").schein_ordner, K.SCHEIN_ORDNER_STANDARD)
+check("Schein: SCHEIN_ORDNER = aus → kein Ordner", SA.ordner_kandidaten("aus") == [])
+check("Schein: Format 1 → einzeilig; fremdes Format, falscher Typ, leer → „“",
+      K.schein_frage({"format": 1, "frage": " Gonarthrose?\n Erguss? "}) == "Gonarthrose? Erguss?"
+      and not any(K.schein_frage(d) for d in (None, [], {}, {"format": 2, "frage": "x"}, {"format": 1, "frage": 3},
+                                              {"format": 1, "frage": ""})))
+_kopf = "RH 44 · Fuß beidseits"
+check("Schein: kurz → ganz, lang → mit … gekürzt, Kopf + Frage nie länger als die Grenze",
+      K.frage_kurz("Gonarthrose?", _kopf) == "laut Schein: Gonarthrose?" and K.frage_kurz("Schmerz " * 40, _kopf).endswith("…")
+      and all(len(_kopf) + len(K.frage_kurz("w" * n, _kopf)) <= K.SCHEIN_KOPF_ZEICHEN for n in range(1, 200)))
+check("Schein: langer Kopf → Frage weg statt Bruchstück", K.frage_kurz("Gonarthrose?", "R" * 60) == ""
+      and K.frage_kurz("", _kopf) == "")
+
 # ───────────────────────────── Ansicht ─────────────────────────────
 check("Ansicht: kp → kompakt, rg → voll (Standardliste kp), KP groß geschrieben → kompakt",
       K.ansicht("kp", ["kp"]) == K.KOMPAKT and K.ansicht("rg", ["kp"]) == K.VOLL and K.ansicht("KP", ["kp"]) == K.KOMPAKT)

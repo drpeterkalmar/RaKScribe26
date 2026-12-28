@@ -47,6 +47,9 @@ os.makedirs(SENF)
 mod.CFG.senf_ordner = SENF
 mod.CFG.senf_anzeige = ["kp"]
 mod.CFG.kompakt = ["kp"]
+SCHEIN = os.path.join(tempfile.mkdtemp(prefix="rks_kp_schein_"), "schein")
+os.makedirs(SCHEIN)
+mod.CFG.schein_ordner = SCHEIN
 mod.CFG.lauf_ordner = os.path.join(tempfile.mkdtemp(prefix="rks_kp_laeufe_"), "laeufe")
 mod.CFG.sm_senf = []
 
@@ -134,7 +137,7 @@ def neue_app():
     app.cas_band, app.cas_label, app.main_container = W(), S.FakeWidget(), S.FakeWidget()
     app.senf_zeile, app.senf_box = W(), W()
     app.senf_box.delete = app.senf_box.insert = lambda *a, **k: None
-    for n in ("kp_birads", "kp_frage_leiste", "kp_status", "kp_kopf_label", "kp_tipp"):
+    for n in ("kp_birads", "kp_frage_leiste", "kp_status", "kp_kopf_label", "kp_schein_label", "kp_tipp"):
         setattr(app, n, W())
     app._kp_bereit = True          # Kompaktansicht verfügbar (Oberfläche als Attrappe)
     app._kp_widgets = True         # → Dialog-Weiche leitet in die Fußleiste
@@ -425,6 +428,65 @@ check("… nach 10 min rot („nach 10 min noch nichts“)", z["ibl"] == kp.FEHL
       (z, g))
 mod._ibl.hat_inhalt = _hat
 app._cas = None
+
+
+# ───────────────────────────── 8. Kanban #712: Fragestellung „laut Schein“ in der Kopfzeile ─────────────────────────────
+def schein(nr, frage="Marknagel-Frage?", d=None):
+    with open(os.path.join(SCHEIN, nr + ".json"), "w", encoding="utf-8") as f:
+        json.dump(d or {"format": 1, "nr": nr, "frage": frage, "zeit": "2026-12-05T08:00:00"}, f, ensure_ascii=False)
+
+
+LOGS = []
+_log = mod.log
+mod.log = lambda *a, **k: (LOGS.append(" ".join(map(str, a))), _log(*a, **k))[1]
+app = neue_app()
+TEXTE = []
+app.kp_schein_label.configure = lambda **k: TEXTE.append(k.get("text"))
+schein("20261205050")
+auftrag("20261205050", "s1")
+leistungen("s1", "20261205050", [FUSS2])
+app._cas_einmal()
+takt(app, 0.5)
+app._cas_einmal()
+takt(app, 0.5)
+check("8: Frage steht klein in der Kopfzeile („laut Schein: …“)", app.kp_schein_label.sichtbar
+      and TEXTE[-1] == "laut Schein: Marknagel-Frage?", TEXTE)
+check("8: nicht in Kopf-Wert, Befundfeld, Log", "Marknagel" not in app._kp_kopf and "Marknagel" not in app.result_text.text
+      and not any("Marknagel" in z for z in LOGS) and any("[SCHEIN] 20261205050" in z for z in LOGS))
+app._kp_uebernehmen()
+if app._cas is not None:
+    app._kp_uebernehmen()
+takt(app, 0.3)
+check("8: nichts davon an CAS; Fall zu → Frage weg", ergebnis("20261205050") and "Marknagel" not in ergebnis("20261205050")
+      and not app.kp_schein_label.sichtbar and TEXTE[-1] == "", (ergebnis("20261205050"), TEXTE[-1]))
+auftrag("20261205051", "s2")
+app._cas_einmal()
+takt(app, 0.5)
+check("8: keine Datei → Kopfzeile wie bisher", app._kompakt and not app.kp_schein_label.sichtbar)
+schein("20261205051", "Nachgekommen?")
+nachladen(app)
+takt(app, 0.5)
+check("8: Schein nachträglich gelesen → erscheint", app.kp_schein_label.sichtbar and TEXTE[-1] == "laut Schein: Nachgekommen?")
+_lesen = senf.lesen
+senf.lesen = lambda o, nr, **k: (time.sleep(3), ("da", {"format": 1, "frage": "zu spaet"}))[1] if o == SCHEIN else _lesen(o, nr, **k)
+app.cas_abbrechen()
+takt(app, 0.3)
+auftrag("20261205052", "s3")
+t0 = time.time()
+app._cas_einmal()
+check("8: zähes Laufwerk hält das Öffnen nicht auf", time.time() - t0 < 1.0 and app._cas is not None)
+takt(app, 1.5)
+check("8: … nach 1 s aufgegeben, keine Frage", not app.kp_schein_label.sichtbar)
+senf.lesen = _lesen
+app.cas_abbrechen()
+takt(app, 0.3)
+schein("20261205053")
+auftrag("20261205053", "s4", benutzer="rg")
+app._cas_einmal()
+takt(app, 0.5)
+check("8: Vollansicht (rg) liest keinen Schein", app._cas is not None and not app.kp_schein_label.sichtbar)
+app._cas = None
+mod.log = _log
 
 print("\n" + ("✅ alle Prüfungen bestanden" if not fails else f"❌ {fails} FAIL"))
 sys.exit(1 if fails else 0)

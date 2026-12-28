@@ -69,6 +69,8 @@ class Config:
     # nur für Kürzel in SENF_ANZEIGE (Standard kp; „aus“ = niemand). SENF_ORDNER = Ablage der VM (nur lesend).
     senf_anzeige: List[str] = field(default_factory=lambda: ["kp"])
     senf_ordner: str = _senf.SENF_ORDNER_STANDARD
+    # Kanban #712: Fragestellung „laut Schein“ in der Kompakt-Kopfzeile; Ablage der VM (nur lesend), „aus“ = nie zeigen
+    schein_ordner: str = _senf.SENF_ORDNER_STANDARD[:-len("senf")] + "schein"
     # senf-ibl-speechmagic-paste-n1 (Peter 21.11.2026): Senf / auffällige IB-Lab-Sätze automatisch ins SpeechMagic-Fenster,
     # nur für diese Kürzel (Standard kp, „aus“ = niemand); zusätzlich zentrale Freigabe-Datei (sm_einfuegen.py).
     sm_senf: List[str] = field(default_factory=lambda: ["kp"])
@@ -266,6 +268,7 @@ def load_config(path):
     if "SENF_ANZEIGE" in sek:
         cfg.senf_anzeige = _senf.kuerzel_liste(sek.get("SENF_ANZEIGE", ""))  # kp | kp, mh | [kp] | aus
     cfg.senf_ordner = (sek.get("SENF_ORDNER", "") or cfg.senf_ordner).strip().strip('"')
+    cfg.schein_ordner = (sek.get("SCHEIN_ORDNER", "") or cfg.schein_ordner).strip().strip('"')
     if "SM_SENF" in sek:
         cfg.sm_senf = _senf.kuerzel_liste(sek.get("SM_SENF", ""))      # kp | kp, mh | aus
     if "SM_IBL" in sek:
