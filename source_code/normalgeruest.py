@@ -2326,6 +2326,11 @@ _ERGUSS_KNIE = re.compile(r"Vermehrte weichteildichte Verschattung des Recessus 
 def _vor_weichteil_einfuegen(zeile, satz):
     """Regel 6 (Weichteil-Satz ans Textende): steht am Ende der Zeile ein Weichteil-Normalsatz, kommt der neue Satz davor."""
     lage = br.saetze_mit_lage(zeile, ordinal=True)
+    if lage and re.search(r"weichteil", satz, re.I) and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]) \
+            and ergebnisrelevant_nb_schwach(re.sub(r"^\s*[\wäöüß ]{2,30}:\s*", "", zeile[lage[-1][0]:lage[-1][1]])):
+        # kaiscribe-kp-diagnose-bleibt-n1: der letzte Satz ist selbst ein Weichteil-BEFUND (diktiert/von Hand), kein
+        # Normalsatz – nie ersetzen, der neue Satz kommt dahinter
+        return zeile.rstrip() + " " + satz
     if lage and _weichteil_satz(zeile[lage[-1][0]:lage[-1][1]]) and re.search(r"weichteil", satz, re.I) and not _ERGUSS_KNIE.match(satz) \
             and ergebnisrelevant_nb_schwach(satz) \
             and not re.search(r"hilus|hili\b|lappen|lunge|mediastin", satz, re.I):   # rh9 RH10: „Weichteilverdichtung am Hilus“
@@ -2451,7 +2456,7 @@ def _marke_bef(t, bef, rumpf, block=None):
     reg = cv.regionen(rumpf) - {"weichteile"}
     if block is not None:      # kaiscribe-ws-regionswort-ergebnis-n1: Wirbelhöhe > Region im Satz > angesagte Region
         reg = wirbel_region(rumpf) or reg or set(block)
-    if not reg:
+    if not reg or not bef:
         return bef
     marke, zu = None, {}
     for zi in bef:
@@ -2509,7 +2514,8 @@ def _nur_normal(satz):
 
 
 def _rest_abschnitt(t):
-    """Befund-/Ergebnis-Zeilen eines Abschnitts → (befund_idx, ergebnis_idx) Listen der Inhaltszeilen."""
+    """Befund-/Ergebnis-Zeilen eines Abschnitts → (befund_idx, ergebnis_idx) Listen der Inhaltszeilen. „⚠ …“-Zeilen des
+    Befundteils zählen nicht (kaiscribe-kp-diagnose-bleibt-n1): ein dort angehängter Satz ginge bei EOL mit ihnen weg."""
     bef, erg, sek = [], [], None
     for i, z in enumerate(t["zeilen"]):
         s = z.strip().lower().rstrip(":")
@@ -2517,8 +2523,8 @@ def _rest_abschnitt(t):
             sek = "b"
         elif s == "## ergebnis":
             sek = "e"
-        elif z.strip() and i:
-            (bef if sek == "b" else erg if sek == "e" else bef).append(i)
+        elif z.strip() and i and (sek == "e" or not z.strip().startswith("⚠")):
+            (erg if sek == "e" else bef).append(i)
     return bef, erg
 
 
@@ -5257,7 +5263,10 @@ def live_stand(intern, diktat, templates, cas=None, ibl_saetze=(), alle_punkte=F
                 t["zeilen"][letzte] = (_vor_weichteil_einfuegen(t["zeilen"][letzte], rumpf) if alle_punkte
                                        else t["zeilen"][letzte].rstrip() + " " + rumpf)
             else:
-                t["zeilen"].insert(1, rumpf)
+                nur_pz = next((k for k, z in enumerate(t["zeilen"]) if k and z.strip().startswith("⚠") and k not in erg), None)
+                t["zeilen"].insert(1 if nur_pz is None else nur_pz, rumpf)
+                if nur_pz is not None:          # Befundteil besteht nur aus Prüfzeilen: Satz davor, Zeilennummern neu
+                    bef, erg = _rest_abschnitt(t)
         if alle_punkte and _NB_WEITER and bef:
             _weichteil_ansonsten(t, bef, rumpf)
             _schulter_normal(t, bef, rumpf)

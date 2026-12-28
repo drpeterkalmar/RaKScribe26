@@ -280,7 +280,12 @@ check("7: Diktat ohne Cursor über die Kette: Satz im Fuß-Befund, Peters Zeilen
       # kaiscribe-normalsatz-endgueltig-n1 (Georg 20.12.2026): „Die Weichteile sind unauffällig.“ neben der
       # Weichteilschwellung geht über die Kette raus (Normalsatz-Abgleich), alles andere bleibt
       and all(z.replace(" Die Weichteile sind unauffällig.", "") in t7 for z in peter.split("\n")
-              if z.strip() and not z.startswith("## Ergebnis"))
+              if z.strip() and not z.startswith("## Ergebnis")
+              # kaiscribe-kp-diagnose-bleibt-n1 (Karte 955): der Satz geht nicht mehr als „Ansage“ verloren, also steht er
+              # im Ergebnis anstelle von „Regelrechte Darstellung …“ – und nie an einer „⚠“-Zeile (fiele bei EOL weg)
+              and not z.startswith("Regelrechte Darstellung"))
+      and "Weichteilschwellung am Vorfuß" in t7.split("## Ergebnis")[1] and "Regelrechte" not in t7.split("## Ergebnis")[1]
+      and not any("Zusätzlich" in z for z in t7.split("\n") if z.startswith("⚠"))
       and "Weichteile sind unauffällig" not in t7.split("## Ergebnis")[0]
       and t7.count("⚠") >= n5 and UMBAU == [] and len(MODELL) == n_mod, (t7[-500:], UMBAU, MODELL[n_mod:]))
 check("7: Kompakt-Feld: eine Leerzeile zwischen den Abschnitten, Ergebnis nummeriert wie immer", "\n\n\n" not in t7, t7)

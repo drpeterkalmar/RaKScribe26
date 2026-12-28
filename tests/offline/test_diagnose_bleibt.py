@@ -76,5 +76,23 @@ finally:
 ok(hinweis in st.hinweise, "Kompakt (kp): Prüf-Hinweis fehlt in der Oberfläche")
 ok("Diktiert, steht" not in kp.kette_anzeige(st.text), "Kompakt (kp): Prüf-Hinweis steht im Befundtext")
 
+# Steht am Ende des Befundteils eine „⚠“-Zeile, kommt der diktierte Satz davor (an ihr angehängt ginge er bei EOL weg)
+V = ("## Fuß beidseits in 2 Ebenen\n\n## Befund\n{}⚠ Prüfen: Vorschlag auffällig – Befund bitte diktieren\n\n"
+     "## Ergebnis\nRegelrechte Darstellung des Fußskeletts beidseits.")
+BEF = "Das Fußskelett ist normal. Die Weichteile sind unauffällig.\n\nVon Hand: Weichteilschwellung am Vorfuß.\n"
+for vor in (BEF, ""):
+    for satz in ("Plantarer Fersensporn rechts.", "Zusätzlich Weichteilschwellung am Vorfuß.", "Hallux valgus links."):
+        t = kp.kette_rechnen(V.format(vor), [{"art": "diktat", "text": satz}], {}, kuerzel="kp").text
+        eol = nb.ohne_pruefzeilen(t).split("## Ergebnis")
+        ok(satz in eol[0] and satz in eol[1], f"„{satz}“ fehlt nach dem Weglassen der Prüfzeilen: {t}")
+        ok("⚠ Prüfen: Vorschlag auffällig – Befund bitte diktieren\n" in t, f"Prüfzeile verändert: {t}")
+        ok(not vor or "Von Hand: Weichteilschwellung am Vorfuß." in eol[0], f"„{satz}“ verdrängt den Satz von Hand: {t}")
+# Gegenfall: der Weichteil-NORMALsatz wird weiterhin ersetzt bzw. „ansonsten“, eine Ansage ändert nichts
+t = kp.kette_rechnen(V.format("Knochen normal. Die Weichteile sind unauffällig.\n"),
+                     [{"art": "diktat", "text": "Weichteilschwellung am Vorfuß."}], {}, kuerzel="kp").text
+ok("Weichteile sind unauffällig" not in t and "Weichteilschwellung am Vorfuß." in t.split("⚠")[0], t)
+t = kp.kette_rechnen(V.format(BEF), [{"art": "diktat", "text": "Fuß beidseits."}], {}, kuerzel="kp").text
+ok("Regelrechte Darstellung" in t and "Fuß beidseits.\n" not in t, t)
+
 print("❌ ROT" if fehler else "✅ Diagnose bleibt: ok")
 sys.exit(1 if fehler else 0)

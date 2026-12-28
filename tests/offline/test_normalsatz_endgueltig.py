@@ -38,6 +38,7 @@ WEITER = {("nur_befund", "fall_rendern"): "rendern", ("nur_befund", "rendern"): 
           ("nb_sitzung", "Sitzung"): "fall_rendern"}
 # Aufrufe ohne (neuen) Befundtext – je mit Grund
 OHNE = {
+    ("kompakt", "frage_kurz"): "Kopfzeile (Fragestellung laut Schein)", ("kompakt", "schein_frage"): "liest Schein-Datei",
     ("kompakt", "ansicht"): "Ansicht-Schalter", ("kompakt", "herkunft_text"): "Herkunft-Anzeige",
     ("kompakt", "ibl_erwartet"): "Lämpchen", ("kompakt", "ibl_zustand"): "Lämpchen", ("kompakt", "kette_an"): "Schalter",
     ("kompakt", "kette_fall"): "Schalter", ("kompakt", "kopf_text"): "Kopfzeile", ("kompakt", "lampe"): "Lämpchen",
