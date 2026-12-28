@@ -419,7 +419,7 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
         in_andere = "(nicht prothetisch versorgt)" in s or in_andere and not n0
         andere.append(in_andere)
     gilt = lambda f, i: not (andere[i] and _PROTHESE.search(f["s"]))
-    aktion, hinweise, offen = {}, [], []
+    aktion, hinweise, offen, form_neu = {}, [], [], set()
     for i, (_n, s) in enumerate(z):
         kopf = _BLOCK.match(s)
         if _VORN_REST.match(s) and not kopf:           # schon eingeschränkt, aber der Satz stimmt gar nicht mehr (Skoliose, dann Streckhaltung)
@@ -458,8 +458,12 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
         else:
             ziel = -1
         aktion[i] = (neu, ziel if ziel > i else -1)
+        if treffer & _weich(n):
+            form_neu.add(neu)
     # unbekannte Diagnose: nie uneingeschränkt stehen lassen
     vorne, vorzug = {}, {}
+    # steht der erste Normalsatz schon als „Ansonsten normale Form …“ hinter der Fraktur, übernimmt der nächste seine Stelle
+    ein = lambda s: ansonsten(s) or (ansonsten_vorn(s) if form_neu else None)
     im_befund = {_norm(f["s"]) for f in funde if f["wo"] == "b"}
     for f in funde:
         if f["tags"] or f["wo"] == "e" and _norm(f["s"]) in im_befund:
@@ -471,10 +475,10 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
         if f["wo"] == "b" and not hand:      # vor den ersten Normalsatz seines Abschnitts: „Ansonsten“ gilt dann für alle folgenden
             b = block[f["i"]]
             if b not in vorne:
-                k0 = next((i for i in kand if i < f["i"] and block[i] == b and not _BLOCK.match(z[i][1]) and ansonsten(z[i][1])), None)
+                k0 = next((i for i in kand if i < f["i"] and block[i] == b and not _BLOCK.match(z[i][1]) and ein(z[i][1])), None)
                 if k0 is not None:
                     vorne[b] = k0
-                    aktion[k0] = (ansonsten(z[k0][1]), -1)
+                    aktion[k0] = (ein(z[k0][1]), -1)
             if vorne.get(b, f["i"]) < f["i"]:
                 vorzug.setdefault(vorne[b], []).append(f["i"])
                 hinweise.append(f"„{f['s']}“ ist noch keinem Normalsatz zugeordnet – Normalsätze bitte prüfen")
@@ -520,6 +524,10 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
             uebertrag = False
         for x in anhang.get(i, []):
             out.append([False, x])
+    for (_v, vor), z1 in zip(out, out[1:]):               # nie zweimal „Ansonsten“ hintereinander neben einem Form-/Kyphose-/Lordosesatz
+        if z1[1] in neu_s and vor.startswith("Ansonsten ") and z1[1].startswith("Ansonsten ") and {vor, z1[1]} & form_neu:
+            neu_s.append("Im Übrigen " + z1[1][len("Ansonsten "):])
+            z1[1] = neu_s[-1]
     return out, neu_s, hinweise, offen
 
 

@@ -7345,6 +7345,24 @@
      "ws.pruefen(intern_neu"
     ]
    }
+  },
+  {
+   "id": "widerspruch-ansonsten-form-haltung",
+   "titel": "Fraktur (auch nicht verschoben): der Normalsatz zur Form der betroffenen Region bleibt mit „Ansonsten …“ davor, direkt nach dem Frakturbefund (verschoben: ohne „Stellung“). Skoliose, skoliotische Fehlhaltung, Seitausbiegung: „Ansonsten harmonische Kyphose …“ (BWS) bzw. „Ansonsten normale/harmonische Lordose …“ (HWS, LWS) nach dem Skoliosebefund; betrifft ein Befund die Kyphose/Lordose selbst (Streck-/Steilhaltung, Hyperkyphose, abgeflachte oder verstärkte Lordose), fällt der Satz weg. Nur rg in der Übung.",
+   "quelle": "Georg Riegler 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": true,
+   "pruefwort": {
+    "source_code/widerspruchssperre.py": [
+     "def _zurueckholen(",
+     "def ansonsten_vorn("
+    ],
+    "widerspruch_zuordnung.json": [
+     "\"weich\": [\"skoliose\"]",
+     "\"weich\": [\"bruch\"]"
+    ]
+   }
   }
  ],
  "verworfen": [

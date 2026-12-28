@@ -440,6 +440,7 @@
   "wid-erguss",
   "wid-ki-pathologie",
   "widerspruch-andere-seite",
+  "widerspruch-ansonsten-form-haltung",
   "widerspruchssperre",
   "wortlaut-bleibt-faellt-weg",
   "wortlaut-eine-zeile-je-diagnose",
@@ -638,8 +639,8 @@
    "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "NB-SENF-FALSCH": {
-   "fp": "de8052d4663cac80",
-   "vermerk": ""
+   "fp": "ef282d02adf6d82f",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "NB-UNVERAENDERT": {
    "fp": "efac04a82dc813a2",
@@ -1290,8 +1291,8 @@
    "vermerk": ""
   },
   "NB-GEORG1812-FRAKTUR-DISLOKATION": {
-   "fp": "41cf35e0f355535c",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "746d4315887af0b2",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "NB-GEORG1812-TVT-ANSONSTEN": {
    "fp": "cb9c114f1c42b86f",
@@ -1354,8 +1355,8 @@
    "vermerk": ""
   },
   "NB-N7-SCHLUSS-NAECHSTE-UNTERSUCHUNG": {
-   "fp": "51b5a31cfdb5a315",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
+   "fp": "233dc745b8dc7108",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "NB-N7-SCHLUSS-VERNEINUNG-BLEIBT": {
    "fp": "abbac96dbf2a5853",
@@ -1766,8 +1767,8 @@
    "vermerk": ""
   },
   "RH8-RG-LISTHESE-ERGEBNIS": {
-   "fp": "c223e1c62125f249",
-   "vermerk": ""
+   "fp": "b3a547886ead277a",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "NS-MAMMASONO-ZYSTEN-FIBROADENOM": {
    "fp": "d243a556daff89ca",
@@ -1978,8 +1979,8 @@
    "vermerk": ""
   },
   "RFS-LWS-HOEHENMINDERUNG": {
-   "fp": "a45e095f2d9bce5d",
-   "vermerk": ""
+   "fp": "bde3c0a01ffe274b",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "RFS-INSUFFIZIENZPUNKT": {
    "fp": "c03049e07cb0f678",
@@ -2090,12 +2091,12 @@
    "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "RH25-FRAKTUR-PSEUDARTHROSE": {
-   "fp": "5b5d13c64528a2c2",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: „Nonrezent“ statt „nicht rezent“ (Lehrbuch, Telegram 37425); widersprechende Normalsätze neben der Fraktur weg"
+   "fp": "42de79ae58e44723",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: „Nonrezent“ statt „nicht rezent“ (Lehrbuch, Telegram 37425); widersprechende Normalsätze neben der Fraktur weg; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "RH25-FRAKTUR-DISLOKATION": {
-   "fp": "aa88283e2204b4f7",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: „Nonrezent“ statt „nicht rezent“ (Lehrbuch, Telegram 37425); widersprechende Normalsätze neben der Fraktur weg"
+   "fp": "540ae6fbf7b7dc1c",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: „Nonrezent“ statt „nicht rezent“ (Lehrbuch, Telegram 37425); widersprechende Normalsätze neben der Fraktur weg; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "RH23-SEITE-AUS-DIKTAT": {
    "fp": "76b5068a3813a8b9",
@@ -2182,12 +2183,12 @@
    "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "S56-FRAKTUR-AC-SATZ": {
-   "fp": "b1342cc6ba8d793b",
-   "vermerk": ""
+   "fp": "8f9a353169bb3618",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "S56-KONVEXITAET-SKOLIOSE": {
-   "fp": "667010a2fcec0149",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "b293ac5e4a7a576b",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "BILD-LEISTUNG-FALSCH-RG": {
    "fp": "73b47b058929b5f9",
@@ -2322,12 +2323,12 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat) | Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Schreibweise „Unkovertebralgelenksarthrose“ (Lehrbuch Juli); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)"
   },
   "A2512-RH23-GEGEN": {
-   "fp": "6a904d29e6e4886c",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "ac35bf18d172765c",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "A2512-RH23-GEGEN2": {
-   "fp": "9a99df38cf3fe6f4",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat)"
+   "fp": "a6163ead3bcb8c46",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "A2512-RH23": {
    "fp": "34e1052020dd3f4b",
@@ -2518,8 +2519,8 @@
    "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "KNIE-FISSUR-EINZELN-EINARBEITEN": {
-   "fp": "c73779e94512ca2d",
-   "vermerk": ""
+   "fp": "509b895d9caa1d16",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "RH1-EINARBEITEN-KP": {
    "fp": "27c44150666eab49",
@@ -2550,16 +2551,16 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026 19:50: Rest-Satz zu den Randkonturen direkt hinter der Beschreibung (Übung)"
   },
   "WL-RG-F73494E6D5": {
-   "fp": "d74c44b218144616",
-   "vermerk": ""
+   "fp": "293cac9210403e0f",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "WL-RG-159B9198C4": {
    "fp": "9eefd6c6c01d87a5",
    "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“"
   },
   "WL-RG-84E3679A58": {
-   "fp": "4b2ec8b23119c01d",
-   "vermerk": ""
+   "fp": "61a036801c51fbef",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "HF-RG-FUSS-KERINGER": {
    "fp": "37dd3e9070cb061d",
@@ -2574,36 +2575,36 @@
    "vermerk": ""
   },
   "LB-PIPKIN-1": {
-   "fp": "d4519cdb071c8df6",
-   "vermerk": ""
+   "fp": "c8a13da8ea57316f",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-PIPKIN-GEGEN-1": {
-   "fp": "be719be328a81069",
-   "vermerk": ""
+   "fp": "a978de335b8e2ae8",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-PIPKIN-GEGEN-2": {
    "fp": "ffa6d32a7b964771",
    "vermerk": ""
   },
   "LB-GARDEN-1": {
-   "fp": "c18b167eece3647c",
-   "vermerk": ""
+   "fp": "4e307d7fbeafc562",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-GARDEN-2": {
-   "fp": "5f62a51d2e87fa07",
-   "vermerk": ""
+   "fp": "bdaa76fc12a08a31",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-GARDEN-GEGEN-1": {
    "fp": "15f137e80efd8620",
    "vermerk": ""
   },
   "LB-SCHENKELHALS-HOEHE-1": {
-   "fp": "0a8031c74dd74b77",
-   "vermerk": ""
+   "fp": "38aefc73a5e61513",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-SCHENKELHALS-HOEHE-GEGEN-1": {
-   "fp": "dbab6b5f4c5abfe3",
-   "vermerk": ""
+   "fp": "99710680e12e02f3",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-TROCHANTAER-1": {
    "fp": "8d7633a90ce9fd78",
@@ -2630,16 +2631,16 @@
    "vermerk": ""
   },
   "LB-JUDET-1": {
-   "fp": "1efd6b8c8212b529",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "dde164f60d1f0c59",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-JUDET-GEGEN-1": {
-   "fp": "b5921a81bbea279f",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "1f369466ec524e4d",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-SAKRUM-1": {
-   "fp": "6628a52c7e646e80",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Ergebnis „Bild einer Sakrumfraktur links.“ nach Georgs Lehrbuch-Regel vom Juli; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "69c030e522ffc9f9",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: Ergebnis „Bild einer Sakrumfraktur links.“ nach Georgs Lehrbuch-Regel vom Juli; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-SAKRUM-GEGEN-1": {
    "fp": "ead09703457ed5c7",
@@ -2654,16 +2655,16 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB-HANDGELENK-1": {
-   "fp": "8203eeca730cb289",
-   "vermerk": ""
+   "fp": "609804e0005a5d5e",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-HANDGELENK-GEGEN-1": {
-   "fp": "c9a51e50b12abc5e",
-   "vermerk": ""
+   "fp": "238bc49d657bf5e6",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-HANDGELENK-GEGEN-2": {
-   "fp": "36e7d275b3391955",
-   "vermerk": ""
+   "fp": "2f5dc94710046510",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-LICHTMAN-1": {
    "fp": "28ceedccc6b1d6db",
@@ -2686,8 +2687,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB-KNIE-1": {
-   "fp": "1310806e34bdf695",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "38edd89019bcb0dd",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-KNIE-2": {
    "fp": "6509547ef23cc4bb",
@@ -2730,20 +2731,20 @@
    "vermerk": ""
   },
   "LB-WEBER-1": {
-   "fp": "438c693cc5bdfc8e",
-   "vermerk": ""
+   "fp": "3e2e1d072f8bd45b",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-WEBER-GEGEN-1": {
-   "fp": "611b5645e2122d6c",
-   "vermerk": ""
+   "fp": "4698c9c82174a7ed",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-WEBER-GEGEN-2": {
    "fp": "a96e632e4af397a3",
    "vermerk": ""
   },
   "LB-SALTER-HARRIS-1": {
-   "fp": "15253c798062701c",
-   "vermerk": ""
+   "fp": "84d6fba65695b90b",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-SALTER-HARRIS-GEGEN-1": {
    "fp": "4e6d75cca5824983",
@@ -2778,8 +2779,8 @@
    "vermerk": ""
   },
   "LB-GRUNDSATZ-GEGEN-2": {
-   "fp": "8a2919e8dee7360b",
-   "vermerk": ""
+   "fp": "c758489ffe5b6c33",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-GRUNDSATZ-GEGEN-3": {
    "fp": "2e5e22b0eba2fc75",
@@ -2790,8 +2791,8 @@
    "vermerk": ""
   },
   "LB-EIGENNAMEN-2": {
-   "fp": "a6483c0842ee9a00",
-   "vermerk": ""
+   "fp": "c3b517eef3c2b26b",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB-GANZ-SLAC": {
    "fp": "6d759e249452e501",
@@ -3002,24 +3003,24 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-1": {
-   "fp": "0304e4cae888cbd5",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Maisonneuve: Malleolus/Bandruptur nur, wenn diktiert; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "052cc9643610270d",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Maisonneuve: Malleolus/Bandruptur nur, wenn diktiert; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-2": {
-   "fp": "9af1d5a5fff5b771",
-   "vermerk": ""
+   "fp": "2566fff0b315f101",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-3": {
-   "fp": "845a4d00e1a2c8f7",
-   "vermerk": ""
+   "fp": "147a351b5ede7948",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-4": {
-   "fp": "614f853a9a79bae2",
-   "vermerk": ""
+   "fp": "eb9f1fe4a51ed7fd",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-5": {
-   "fp": "0f962cc7658717cf",
-   "vermerk": ""
+   "fp": "4b5cb0841faef0d9",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-6": {
    "fp": "42666d51a39f1f9d",
@@ -3030,8 +3031,8 @@
    "vermerk": ""
   },
   "LB2-SPRUNGGELENK-FUSS-FRAKTUR-GEGEN-2": {
-   "fp": "b899313085494251",
-   "vermerk": ""
+   "fp": "c85a0e55390a2ec0",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-OSSIKEL-1": {
    "fp": "58510bffff87489b",
@@ -3162,16 +3163,16 @@
    "vermerk": ""
   },
   "LB2-SCHREIBWEISEN-1": {
-   "fp": "462cf2be4d4e0acc",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "3d9bc594e83305fd",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SCHREIBWEISEN-2": {
-   "fp": "cf7b3a2061625c21",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "3c23e86912bf7016",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SCHREIBWEISEN-3": {
-   "fp": "895e900891bc1f0e",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "2a001d67dd8204b6",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SCHREIBWEISEN-4": {
    "fp": "a7346b37128199de",
@@ -3186,8 +3187,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB2-SCHREIBWEISEN-GEGEN-1": {
-   "fp": "3ce82a8d80385799",
-   "vermerk": ""
+   "fp": "520daf04a6c7c6df",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SEGMENTE-1": {
    "fp": "e9cfe3a25dec9ad5",
@@ -3202,12 +3203,12 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-DISTALES-FRAGMENT-1": {
-   "fp": "cd055468c71aa500",
-   "vermerk": ""
+   "fp": "df25d40a6092519a",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-DISTALES-FRAGMENT-GEGEN-1": {
-   "fp": "0f7700416ec3c829",
-   "vermerk": ""
+   "fp": "8155e2d065ffed89",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-FUSSFEHLSTELLUNGEN-1": {
    "fp": "5c9edd4227393094",
@@ -3334,12 +3335,12 @@
    "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "LB2-FRAKTUR-OHNE-GRAD-1": {
-   "fp": "7951d423b10e365f",
-   "vermerk": ""
+   "fp": "f8a710ac76838b98",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-FRAKTUR-OHNE-GRAD-GEGEN-1": {
-   "fp": "1430dc0c8e64f74f",
-   "vermerk": ""
+   "fp": "3ee6c064acedfa1f",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-STEUERWOERTER-1": {
    "fp": "c51f575739375ff9",
@@ -3414,20 +3415,20 @@
    "vermerk": ""
   },
   "LB2-BEGRIFFE-FEST-1": {
-   "fp": "a0cb93fa218cc1d0",
-   "vermerk": ""
+   "fp": "8270637928e6a0b9",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-BEGRIFFE-FEST-2": {
-   "fp": "908cf77dcf33f482",
-   "vermerk": ""
+   "fp": "791aa400c413762f",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-BEGRIFFE-FEST-3": {
    "fp": "e205a3d07e17eac3",
    "vermerk": ""
   },
   "LB2-BEGRIFFE-FEST-GEGEN-1": {
-   "fp": "67e1ab89d861226f",
-   "vermerk": ""
+   "fp": "f8508b0d6c3e9181",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-NERV-ERGEBNIS-1": {
    "fp": "a5efa360f65481a1",
@@ -3498,8 +3499,8 @@
    "vermerk": ""
   },
   "LB2-WIE-DIKTIERT-1": {
-   "fp": "3f3a62c3f5b60f8d",
-   "vermerk": ""
+   "fp": "2029ee038bd29919",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-WIE-DIKTIERT-2": {
    "fp": "3aebe8d0a8ad8e87",
@@ -3518,24 +3519,24 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB2-WIE-DIKTIERT-GEGEN-1": {
-   "fp": "da7783d43fbe5a0c",
-   "vermerk": ""
+   "fp": "91abbbb33835a0c9",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SEITE-TITEL-1": {
-   "fp": "1dc5ac735e78d6de",
-   "vermerk": ""
+   "fp": "e76019c4a7de39d8",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-SEITE-TITEL-GEGEN-1": {
-   "fp": "faf1383a77cc7b06",
-   "vermerk": ""
+   "fp": "1a0982b29ed479c5",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-FRAKTUR-NORMALSATZ-1": {
-   "fp": "d9535b5e61750676",
-   "vermerk": ""
+   "fp": "ad8be41d992ec854",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-FRAKTUR-NORMALSATZ-2": {
-   "fp": "8622f84c49ab6773",
-   "vermerk": ""
+   "fp": "763d4fa13f87e625",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-FRAKTUR-NORMALSATZ-GEGEN-1": {
    "fp": "e929c7650541e73e",
@@ -3850,16 +3851,16 @@
    "vermerk": ""
   },
   "LB3-MAISONNEUVE-1": {
-   "fp": "7359471880d505ef",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "70da1c3036c23d97",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB3-MAISONNEUVE-2": {
-   "fp": "0c0f1428a6d3b194",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "b0c3b0c54f0378a9",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB3-MAISONNEUVE-3": {
-   "fp": "8ffb25ce113c1f87",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "58f9bb5a11bf0448",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB3-MAISONNEUVE-GEGEN-1": {
    "fp": "7b49202f7235c4cb",
@@ -3914,8 +3915,8 @@
    "vermerk": ""
   },
   "LB3-MORTISE-AUFNAHME-2": {
-   "fp": "b705e337bcd37a03",
-   "vermerk": ""
+   "fp": "c24ab741603906b8",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB3-MORTISE-AUFNAHME-GEGEN-1": {
    "fp": "e5c56556b0bb65d6",
@@ -3958,12 +3959,12 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB3-NORMALSAETZE-BELEGT-3": {
-   "fp": "cbcb94212439d7fb",
-   "vermerk": ""
+   "fp": "10c3b45cc1d1d909",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB3-NORMALSAETZE-BELEGT-4": {
-   "fp": "bed0e45b12bf76df",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "20086190249bc09b",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB3-NORMALSAETZE-BELEGT-5": {
    "fp": "1db733aa03c15dbd",
@@ -4086,8 +4087,8 @@
    "vermerk": ""
   },
   "WL-RG-5D7CD0F23A": {
-   "fp": "0f0a3b3a1541ee90",
-   "vermerk": ""
+   "fp": "566e4a91b2075a08",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "WL-RG-1FBC64C9CE": {
    "fp": "f211c23be9b29653",
@@ -4230,76 +4231,76 @@
    "vermerk": ""
   },
   "KE-WEBER-1": {
-   "fp": "f3609a6b3991c5b0",
-   "vermerk": ""
+   "fp": "cbf394af8a45daec",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-2": {
-   "fp": "25a13d9c2776524d",
-   "vermerk": ""
+   "fp": "786019ae22c3e3a8",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-3": {
-   "fp": "481b043373dd2d28",
-   "vermerk": ""
+   "fp": "7a3f010043bf56cc",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-GEGEN-1": {
-   "fp": "9fa2ebf1af5cf6be",
-   "vermerk": ""
+   "fp": "5c4d51c3e5178d2d",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-GEGEN-2": {
    "fp": "1c4544f6f5010ffb",
    "vermerk": ""
   },
   "KE-WEBER-GEGEN-3": {
-   "fp": "7db6262af2c3d9d0",
-   "vermerk": ""
+   "fp": "9174938ed76e7213",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-C-DISTANZ-1": {
-   "fp": "6d1b5f7d271d7ed7",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "27c5942f3b8ca9c9",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-C-DISTANZ-2": {
-   "fp": "f13bc6163b8acccf",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "f4a65592ebe2e77b",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-C-DISTANZ-3": {
-   "fp": "f9d535236fb56ee7",
-   "vermerk": ""
+   "fp": "eda895f58416ce3a",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-C-DISTANZ-GEGEN-1": {
-   "fp": "5ee2ff57bab9f8b6",
-   "vermerk": ""
+   "fp": "db74eb3c0004513a",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-C-DISTANZ-GEGEN-2": {
-   "fp": "b4366aceed010d6e",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "19eead46d24d5bd6",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-WEBER-C-DISTANZ-GEGEN-3": {
-   "fp": "0646eb97194f5cc7",
-   "vermerk": ""
+   "fp": "211336af3667b1b9",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SALTER-HARRIS-1": {
-   "fp": "8dff978fa7ad7c81",
-   "vermerk": ""
+   "fp": "55e789ab5701f48c",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SALTER-HARRIS-2": {
-   "fp": "3c16bde8eb63d6c1",
-   "vermerk": ""
+   "fp": "d611f321acd0daab",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SALTER-HARRIS-3": {
-   "fp": "5b6fa88bf151edee",
-   "vermerk": ""
+   "fp": "06e5e59dd67698b0",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SALTER-HARRIS-4": {
-   "fp": "61aa986c763575f7",
-   "vermerk": ""
+   "fp": "0295dbeb8c576752",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SALTER-HARRIS-GEGEN-1": {
-   "fp": "5128eea93717d084",
-   "vermerk": ""
+   "fp": "e00393828fe2a0c4",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SALTER-HARRIS-GEGEN-2": {
-   "fp": "cf17017bc1671a9d",
-   "vermerk": ""
+   "fp": "43291273d68c6ba1",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-CASTELLVI-1": {
    "fp": "2675bace6c3a3b02",
@@ -4390,32 +4391,32 @@
    "vermerk": ""
   },
   "KE-OHNE-3": {
-   "fp": "7c98faf5081e2523",
-   "vermerk": ""
+   "fp": "6a2e94d02ebeab6a",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-1": {
-   "fp": "b91fc5ef1d08cb29",
-   "vermerk": ""
+   "fp": "13aede4d535f8860",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-2": {
-   "fp": "5feb8c68291bdfc5",
-   "vermerk": ""
+   "fp": "3353d664203a3bed",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-3": {
-   "fp": "855e8a613ae4cd72",
-   "vermerk": ""
+   "fp": "daf3612dee42ed26",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-4": {
-   "fp": "df98b3ef304fd04d",
-   "vermerk": ""
+   "fp": "d5884dc187003736",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-GEGEN-1": {
-   "fp": "8315084d68b11f8e",
-   "vermerk": ""
+   "fp": "4ea06c9f1db78030",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-GEGEN-2": {
-   "fp": "83577eab5df41226",
-   "vermerk": ""
+   "fp": "7d06679a37357a4f",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-GEGEN-3": {
    "fp": "400c6facbcd301b9",
@@ -4438,72 +4439,72 @@
    "vermerk": ""
   },
   "KE-SCHALTER-ORDI-2": {
-   "fp": "53ef0aa8b13afad6",
-   "vermerk": ""
+   "fp": "a76aefa77e408179",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SCHALTER-KP-3": {
    "fp": "3b3c859cb2ec6666",
    "vermerk": ""
   },
   "KE-SCHALTER-ORDI-3": {
-   "fp": "820c7938a3a12dc7",
-   "vermerk": ""
+   "fp": "f22aed6380720940",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-1": {
-   "fp": "21297aaa8e3fa5e8",
-   "vermerk": ""
+   "fp": "8c2d1744eeaf0ea6",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-2": {
-   "fp": "a1decab3440da119",
-   "vermerk": ""
+   "fp": "b8bc304baf892843",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-3": {
-   "fp": "6e5d0e0e7c857126",
-   "vermerk": ""
+   "fp": "938f12d607cb71b6",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-4": {
-   "fp": "6b20caa91611475c",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "d17a14014abb4ff0",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-5": {
-   "fp": "c729c4c147630018",
-   "vermerk": ""
+   "fp": "438bf3c3c8c9f7fe",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-GEGEN-1": {
-   "fp": "b6105e2bf2ebb721",
-   "vermerk": ""
+   "fp": "f423fc6109111473",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-GEGEN-2": {
-   "fp": "af7261316eefd7cc",
-   "vermerk": ""
+   "fp": "ad1c73e7cb7ed448",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-GEGEN-3": {
-   "fp": "9829e2c16fda0960",
-   "vermerk": ""
+   "fp": "00cc144809cda1c0",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-GEGEN-4": {
-   "fp": "5b7e34fa9fef5288",
-   "vermerk": ""
+   "fp": "09c6701dd38b0ef5",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-NEER-GEGEN-5": {
-   "fp": "72a2709f21488323",
-   "vermerk": ""
+   "fp": "c4d7503245616bf0",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-GARDEN-5": {
-   "fp": "4cf79b8f0397c000",
-   "vermerk": ""
+   "fp": "06900150771b0fac",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-1": {
-   "fp": "b933c3a2c42ef758",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "0ca75abe206be705",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-2": {
-   "fp": "7a803c850b6ada22",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "40bc1d4abee9be6b",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-3": {
-   "fp": "d029de92c61335ac",
-   "vermerk": ""
+   "fp": "9154a65c1ca363f3",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-4": {
    "fp": "8b5cd00db563113a",
@@ -4534,8 +4535,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "KE-SELTEN-BESCHREIBUNG-11": {
-   "fp": "61825a3af8ce3fc0",
-   "vermerk": ""
+   "fp": "72af13651401d3e8",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-12": {
    "fp": "4b325359928cdcea",
@@ -4554,12 +4555,12 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "KE-SELTEN-BESCHREIBUNG-16": {
-   "fp": "3225b15540f2a8d8",
-   "vermerk": ""
+   "fp": "8f64e88ea82e5aff",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-17": {
-   "fp": "561bd0d2c2d10abb",
-   "vermerk": ""
+   "fp": "70cf363a65827d3a",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-18": {
    "fp": "4fde86a578063f50",
@@ -4578,20 +4579,20 @@
    "vermerk": ""
   },
   "KE-SELTEN-BESCHREIBUNG-GEGEN-3": {
-   "fp": "8e164e7d70916610",
-   "vermerk": ""
+   "fp": "d7d7da43f45368b7",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-GEGEN-4": {
    "fp": "06fdcd88451f19b6",
    "vermerk": ""
   },
   "KE-SELTEN-BESCHREIBUNG-GEGEN-5": {
-   "fp": "6ca40237750d7b3a",
-   "vermerk": ""
+   "fp": "0575c3d0f5978360",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-GEGEN-6": {
-   "fp": "51a7faea8b621cf6",
-   "vermerk": ""
+   "fp": "891b13a3422b9b0d",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SELTEN-BESCHREIBUNG-GEGEN-7": {
    "fp": "97daa9f481bb735d",
@@ -4606,8 +4607,8 @@
    "vermerk": ""
   },
   "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-2": {
-   "fp": "9e25a17bcb2c97b7",
-   "vermerk": ""
+   "fp": "bb9d9e6c37108be2",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-3": {
    "fp": "ded46642a66a6e1d",
@@ -4622,8 +4623,8 @@
    "vermerk": ""
   },
   "KE-VORSCHLAG-EINTEILUNGEN-GEGEN-6": {
-   "fp": "b10085053e410130",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "f91f9d758b72eded",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-SCHEUERMANN-1": {
    "fp": "a16a0206799b0acb",
@@ -4650,16 +4651,16 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "KE-VORSCHLAG-EINTEILUNGEN-1": {
-   "fp": "a5b0e0d7d80508f3",
-   "vermerk": ""
+   "fp": "49563b6a5b36d24c",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-EINTEILUNGEN-2": {
-   "fp": "f22509cafe363ea9",
-   "vermerk": ""
+   "fp": "db0d1641f4f56413",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-EINTEILUNGEN-3": {
-   "fp": "c27b7d9c17642560",
-   "vermerk": ""
+   "fp": "76def461e92c336b",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "KE-VORSCHLAG-EINTEILUNGEN-4": {
    "fp": "0590cf15c49666ad",
@@ -4826,8 +4827,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "ZS-HALLUX-GEGEN-2": {
-   "fp": "1aa2a9e76f7b349b",
-   "vermerk": ""
+   "fp": "1da934972faa6e0b",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "ZS-HALLUX-GEGEN-3": {
    "fp": "fefc8b5d9889a7b0",
@@ -4882,8 +4883,8 @@
    "vermerk": ""
   },
   "ZS-HALLUX-SPRUNGFUSS-GEGEN-1": {
-   "fp": "52528bf25dfa8031",
-   "vermerk": ""
+   "fp": "3b5250cfbea52dbf",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "ZS-HALLUX-SPRUNGFUSS-GEGEN-2": {
    "fp": "c003326293e58eca",
@@ -5034,8 +5035,8 @@
    "vermerk": ""
   },
   "SR3-HANDGELENK-KAHNBEIN-FRAKTUR": {
-   "fp": "4980546d706fffeb",
-   "vermerk": ""
+   "fp": "592f04575e8a78c7",
+   "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "SR3-SCHILDDRUESE-OHNE-VOLUMEN": {
    "fp": "1adcd500bf78f371",
@@ -5202,8 +5203,8 @@
    "vermerk": ""
   },
   "TZ-GRAD-BWS-GANZ": {
-   "fp": "f673c3cc0ab16121",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "073416a43050e7b2",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten"
   },
   "TZ-SPINA-OHNE-HOEHE": {
    "fp": "90603ffe3f0c9bd8",
@@ -5443,6 +5444,58 @@
   },
   "WS-VERNEINT": {
    "fp": "3ad0e91c7c0b7a48",
+   "vermerk": ""
+  },
+  "WS-BRUCH-MT5": {
+   "fp": "383f103532afc9eb",
+   "vermerk": ""
+  },
+  "WS-BRUCH-KAHNBEIN-FUSS": {
+   "fp": "3b3b28eb21670752",
+   "vermerk": ""
+  },
+  "WS-BRUCH-KAHNBEIN-HAND": {
+   "fp": "24a4b483482241b3",
+   "vermerk": ""
+  },
+  "WS-BRUCH-VERSCHOBEN": {
+   "fp": "de2af0b085409132",
+   "vermerk": ""
+  },
+  "WS-BRUCH-KEINER": {
+   "fp": "fb8d06a3938b1759",
+   "vermerk": ""
+  },
+  "WS-SKOLIOSE-BWS": {
+   "fp": "55284284e2afab4c",
+   "vermerk": ""
+  },
+  "WS-SKOLIOSE-LWS": {
+   "fp": "51b8f550f5b6048e",
+   "vermerk": ""
+  },
+  "WS-SKOLIOSE-HWS": {
+   "fp": "f0b8feea0bf12aca",
+   "vermerk": ""
+  },
+  "WS-SKOLIOSE-FEHLHALTUNG": {
+   "fp": "1c54181f1eb80986",
+   "vermerk": ""
+  },
+  "WS-SKOLIOSE-GWS": {
+   "fp": "7feaf157a98c3b44",
+   "vermerk": ""
+  },
+  "WS-SKOLIOSE-STRECK": {
+   "fp": "dafa9f5c337b9a68",
+   "vermerk": ""
+  },
+  "WS-STRECK-ALLEIN": {
+   "fp": "d2328191617dfd8d",
+   "vermerk": ""
+  },
+  "WS-SKOLIOSE-KEINE": {
+   "fp": "9463764cd4872930",
    "vermerk": ""
   }
  },
