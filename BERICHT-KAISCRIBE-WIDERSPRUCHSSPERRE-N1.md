@@ -45,3 +45,11 @@ widerspruchssperre
 - Freigabe am Mac seit 01:22 (/tmp/freigabe-3.35.109.log): Browser-Probe Sperre PC und Handy (`tools/uebung/e2e_widerspruch.py`, noch nie gelaufen), volle Freigabe, 15 Minuten Ruhe, Sicherung von rg.json, Einspielen bis 07:00.
 - Rest (Ergebnis, Abgleich, Beleg an der Übung, Lehrbuch-Status, Abschluss): `kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n3`, Nachtrag gesetzt, Start 04:00.
 
+
+## Einspielen (Teil 4, 28.12.2026, 04:00 bis 04:20)
+- 3.35.108 endete wie erwartet nur an der Festschreibung rot (alle übrigen Gates grün).
+- Erste Freigabe 3.35.109 rot an der neuen Browser-Probe: drei Fehler im Prüfskript (Handsatz gleich einem Normalsatz, Fallwahl am Handy, gemeinsamer Testserver für PC und Handy). Nur `tools/uebung/e2e_widerspruch.py` geändert, Version bleibt 3.35.109.
+- Danach Probe PC und Handy 12/12 grün; volle Freigabe seit 04:10 am Mac. GitHub „Tests“ und Windows-Bau zu bf1e4e7 grün, Release „Latest“ = 3.35.109.
+- Montagssperre: Das Skript wartet bis 09:00; ein Wachprozess am Mac (PID 86963) stoppt es um 06:10, falls es dann nicht einspielbereit ist.
+- **Fund, schon in 3.35.106 (nicht von der Sperre):** Bei rg nimmt der Normalsatz-Abgleich beim Nachdiktat auch einen von Hand eingefügten Satz heraus, wenn er einem Normalsatz gleicht (nachgestellt: „Die kortikalen Randkonturen …“, dann „Spondylarthrose C5 C6“). kp nicht betroffen.
+- Offen: Abgleich, Beleg, Kommentar-Probe am Übungsserver, Lehrbuch-Status, Abschluss → `kaiscribe-wortlaut-zusammenfassen-n1-einspielen-n4`.
