@@ -2352,6 +2352,7 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
+   "soll_schreibplatz_texte": {"diktiert": ["Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens."], "ersetzt": []},
    "soll_schreibplatz": {
     "diktiert": [
      "Mäßiger Gelenkerguss."
@@ -2540,6 +2541,7 @@
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
+   "soll_schreibplatz_texte": {"diktiert": ["Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens."]},
    "soll_schreibplatz": {
     "diktiert": [
      "Kleiner Gelenkerguss."
