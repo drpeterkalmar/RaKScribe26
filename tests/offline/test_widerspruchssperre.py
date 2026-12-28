@@ -367,5 +367,9 @@ t0 = time.time()
 for _i in range(20):
     pruef("Halswirbelsäule in 2 Ebenen", OC + " " + HWS_N, "Osteochondrose C3 bis C5.")
 check("F13 Schlussprüfung unter 20 ms je Befund", time.time() - t0 < 0.4, time.time() - t0)
+r = rechne("Streck-Steilhaltung.", "hws")
+check("F14 Steilhaltung ist zugeordnet: Lordose weg, HWK uneingeschränkt, keine Prüfzeile",
+      "ansonsten" not in r["text"] and "Normale Lordose" not in r["text"] and not any("Normalsatz" in h for h in r.get("hinweise") or []),
+      (r["text"], r.get("hinweise")))
 print("\nALLES GRÜN" if not fails else f"\n{fails} ROT")
 sys.exit(1 if fails else 0)
