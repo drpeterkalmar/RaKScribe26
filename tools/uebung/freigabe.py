@@ -133,7 +133,7 @@ def pruefen(ohne_vm=False, browser_json=None):
         # 21.12.2026 (403 Fälle brauchen > 3000 s): Ergebnis eines vollen, selbst gestarteten Laufs (rc 0) auf demselben Code übernehmen
         bj, rc_s, aus_s = browser_json, 0, "(Ergebnis eines vorherigen vollen Browser-Soll-Laufs übernommen)"
     else:
-        rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 12000)   # 28.12.: über 106 min, 6000 s reichten nicht (19.12.: 1500 s, 21.12.: 3000 s)
+        rc_s, aus_s = _lauf(["/usr/bin/python3", "tools/uebung/e2e_uebung_web.py", "--soll", "--soll-json", bj], 18000)   # 28.12.: über 106 min, 6000 s reichten nicht (19.12.: 1500 s, 21.12.: 3000 s)
     browser = json.load(open(bj, encoding="utf-8")) if os.path.isfile(bj) else []
     if rc_s or not browser or not all(b["ok"] for b in browser):
         grund.append("Browser-Probe Soll rot")
