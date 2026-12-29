@@ -2474,9 +2474,13 @@ def _tep_normalsatz(x):
 
 def tep_lockerung(intern):
     teile = ng._abschnitte(intern)
+    # kaiscribe-handsatz-wortlaut-n1 (nur Übung rg): der Normalsatz „(kein periprothetischer Aufhellungssaum …)“ löschte sich selbst
+    selbst = gd is not None and gd.UEBUNG.get() == "rg"
+    auff = lambda z: _TEP_AUFH.search(z) if not selbst else any(_TEP_AUFH.search(z[a:e]) and not _tep_normalsatz(z[a:e])  # noqa: E731
+                                                                for a, e in br.saetze_mit_lage(z))
     for t in teile:
         bef_i, erg_i = ng._rest_abschnitt(t)
-        if not any(_TEP_AUFH.search(t["zeilen"][i]) for i in bef_i + erg_i):
+        if not any(auff(t["zeilen"][i]) for i in bef_i + erg_i):
             continue
         for i in bef_i:
             z = t["zeilen"][i]

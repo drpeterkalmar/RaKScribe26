@@ -955,7 +955,7 @@ _NV_BEIWORT = re.compile(r"(?<![\wäöüß-])(?:kleine?[rsn]?|zarte?[rsn]?|groß
                          r"als|anatomische?|normvarianten?|im\s+sinne\s+einer|eine?[srn]?|am|des|der|die|das|fuß\w*|hallux|sesam\w*|vorhanden|mit|\d+(?:[.,]\d+)?|mm|cm)(?![\wäöüß-])|[(),.\d]", re.I)
 
 _VGL = re.compile(r"^(?:im\s+)?vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)(?P<v>\s+vom\s+\d[\d.\s]*\d{2,4})?\s*,?\s+(?P<g>[a-zäöüß]+e\s+)?befund\s?(?P<w>konstanz|progredienz|regredienz)\.?$", re.I)
-_VGL_ALT = re.compile(r"^unveränderter\s+befund\s+im\s+vergleich\s+zur\s+voruntersuchung(?P<v>\s+vom\s+[\d.]+\d)?\.?$", re.I)
+_VGL_ALT = re.compile(r"^(?:unveränderter\s+befund\s+im\s+vergleich|unverändert(?:er\s+befund)?|konstanter\s+befund|befundkonstanz|idente?r?\s+befund)\s+zu[rm]\s+(?:voruntersuchung|voraufnahme|vorbefund)(?P<v>\s+vom\s+[\d.]+\d)?\.?$", re.I)
 _BEURT = re.compile(r"^(?:(?P<vor>(?:aufgrund|wegen|bei|durch|infolge)\s+(?:von\s+|eines\s+|des\s+)?[^.;:]{3,60}?)\s+)?(?:(?:ist\s+)?(?:die\s+)?)?(?P<g>[a-zäöüß]+(?:gradig)?e?\s+)?eingeschränkte\s+beurteilbarkeit"
                     r"(?P<u>\s*,?\s+(?:aufgrund|wegen|bei|durch|infolge)\s+[^.;:]{3,80})?\.?$", re.I)
 _BEURT_TITEL = re.compile(r"abdom|bauch|niere|harn|leber|becken(?=.*(?:sono|ultraschall))|sono\w*\s+(?:des\s+)?beckens", re.I)

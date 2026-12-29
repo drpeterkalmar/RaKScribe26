@@ -294,6 +294,18 @@ class Dienst:
         return {"text": text, "pruefsumme": hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:16], "stand": stand,
                 "datum": datum, "quelle": "cas" if beispiel else "kaiscribe", "beispiel": beispiel}
 
+    def fall_offen(self, tag, fall, kuerzel, version=None):
+        """Karte beim Öffnen. rg: das Gerüst ist derselbe Text wie „Nur Befund“ ohne Diktat (Seite aus dem Bild, Prüfzeile,
+        TEP-Satz, Widerspruchssperre) – sonst hält der Browser es für von Hand geändert (kaiscribe-handsatz-wortlaut-n1, #969)."""
+        karte = K.fall_mit_geruest(K.fall_ohne_loesung(fall), self.geruest(tag, version), kuerzel, version)
+        if kuerzel in GERUEST_WIE_NB and karte.get("geruest_normal") and karte.get("geruest"):
+            try:
+                st = self.nur_befund(tag, str(fall.get("id") or ""), [], version, kuerzel=kuerzel) or {}
+                karte["geruest"] = str(st.get("text") or "") or karte["geruest"]
+            except Exception as ex:   # noqa: BLE001 – dann das vorgerechnete Gerüst wie bisher
+                print(f"Gerüst wie Nur Befund: {type(ex).__name__}", file=sys.stderr)
+        return karte
+
     def bestand_an(self, kuerzel, version=None):
         """Schalter der gewählten Fassung (nachdiktat.an): Knopf „Aus Vidierliste öffnen“ zeigen?"""
         quelle, _f = self.ks_quelle(version)
@@ -654,6 +666,7 @@ def herkunft(handler, lan_an):
     return "tailscale"
 
 
+GERUEST_WIE_NB = ("rg",)     # kaiscribe-handsatz-wortlaut-n1: Gerüst beim Öffnen = „Nur Befund“ ohne Diktat
 MAX_TON = 9_000_000          # grundgeruest-bau-c: Ton einer Abgabe (16 kHz mono, ≈ 4,5 min)
 
 
@@ -957,7 +970,7 @@ class Handler(BaseHTTPRequestHandler):
             # des angemeldeten Kürzels (kp Kompakt-Vorschlag, rg IB-Lab-Gerüst)
             v = self._version_der_anfrage(k)
             return self._json(200, {"tag": tag, "variante": var,
-                                    "fall": K.fall_mit_geruest(K.fall_ohne_loesung(f), d.geruest(tag, v), k, v)})
+                                    "fall": d.fall_offen(tag, f, k, v)})
         if pfad == "/api/bestand":                    # nachdiktat-vidierliste-n1: geschriebener Befund zum Ändern
             if not d.bestand_an(k, self._version_der_anfrage(k)):
                 return self._json(409, {"fehler": "in dieser Version nicht eingeschaltet"})
