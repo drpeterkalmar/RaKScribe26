@@ -176,6 +176,13 @@ for name, ue, a in (("Regelweg", False, None), ("KI lässt es stehen", "rg", ki(
     st = lauf(THORAX, [V], ue, a, basis=B, senf=None)
     check(f"E1 {name}", "BWS mit linksbetonten Spondylophyten." in st["text"] and "Kleine Zysten links." in erg(st["text"]) and "verkalkt" not in st["text"], st["text"])
 
+# ── E2 „Der/Die … ist …“: die Aussage zum Gestrichenen geht mit, eine weitere Aussage bleibt oder wird gemeldet ──
+for satz, was, soll in (("Der CCD-Winkel ist im Normbereich.", "CCD-Winkel", ("", "")),
+                        ("Der CCD-Winkel ist im Normbereich, deutliche Coxarthrose links.", "CCD-Winkel", ("Deutliche Coxarthrose links.", "")),
+                        ("Der Erguss ist gering und die Bursa ist verdickt.", "Erguss", ("Die Bursa ist verdickt.", "")),
+                        ("Die Zysten sowie die Osteochondrose sind unverändert.", "Zysten", ("", "die Osteochondrose sind unverändert"))):
+    check(f"E2 {satz}", nb.streichen_satz(satz, was) == soll, nb.streichen_satz(satz, was))
+
 # ── F Ordi (ohne bestätigte Texte) und kp: heutiger Weg ──
 for kz in ("rg", "kp"):
     x = lauf(KNIE, ["Vorschlag 1 übernehmen.", "Den Gelenkerguss weglassen."], q=None, kz=kz)["text"]

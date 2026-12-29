@@ -1019,6 +1019,7 @@ class _Teil:
         return [i for i in self.e if z[i].strip() and not z[i].lstrip().startswith(("⚠", "Anmerkung:")) and not re.match(r"\s*(?:Weitere Winkelmessungen|HKA =|LCE =|AI =|CCD =)", z[i])]
 
 
+KLASSE = None                                                     # satz_bibliothek trägt hier klassifikation ein
 SATZLAGE = None                                                   # befund_regeln trägt hier seine Satztrennung ein (dieses Modul lädt nichts nach)
 
 
@@ -1755,8 +1756,7 @@ def _std_satz(x, quellen, titel):
 
 
 def _id(satz, titel):
-    import satz_bibliothek as sb  # noqa: PLC0415
-    k = sb.klassifikation(satz.rstrip(". ") + ".", titel)
+    k = (KLASSE or treffer)(satz.rstrip(". ") + ".", titel)
     return k["id"] if k and not k.get("rueck") else ""
 
 
@@ -1779,8 +1779,7 @@ def _std_grund(satz, titel):
         return ""
     if re.search(r"(?:cox|gon|om|rhiz|patell?ar|radiokarpal|gelenks?)-?arthros|^\W*(?:\S+\s+)?arthros", satz, re.I) and not re.search(
             r"facett|spondyl|unko|unco|wirbel|\bSI-|\bIS-|ISG|iliosa|sa[ck]roil", satz, re.I):
-        import befund_regeln as br  # noqa: PLC0415
-        return "" if br.kl_adjektiv_grade(satz) or br.kl_grade(satz) else OHNE_GRAD
+        return "" if zerlegen(satz)["grade"] or _KL.search(satz) else OHNE_GRAD
     k = zerlegen(satz)["kern"]
     return OHNE_ANGABE if any(z.get("aktiv") and _region_passt(z, titel) and k - z["_rw"] in z["_vor"] for z in _index()) else OHNE_SATZ
 
@@ -1824,10 +1823,11 @@ def weglassen(t):
     return re.sub(r"(?<=\.\s)[a-zäöü]", lambda m: m.group(0).upper(), re.sub(r"\s+\.", ".", aus))
 
 
-def ansagen(ereignisse, titel, uebernommen=None):
+def ansagen(ereignisse, titel, uebernommen=None, schritte=None):
     """Ansagen des Arztes auflösen → (Ereignisse, Prüfhinweise). „Standardbeschreibung übernehmen“ wird zum Diktat der genannten
     Diagnose; die Beschreibung setzt danach das Programm aus der Liste ein (treffer). Ohne bestätigten Satz bleibt die Diagnose,
-    wie sie gesagt ist, mit Prüfhinweis. uebernommen(text) → Sätze der im Text übernommenen Vorschläge (Seite/Höhe von dort)."""
+    wie sie gesagt ist, mit Prüfhinweis. uebernommen(text) → Sätze der im Text übernommenen Vorschläge (Seite/Höhe von dort);
+    schritte(text) → [(Satz, Befehlsart oder "")]. Aufruf über nur_befund.ansagen."""
     q = QUELLE.get()
     if not q or not ereignisse:
         return ereignisse, []
@@ -1850,7 +1850,7 @@ def ansagen(ereignisse, titel, uebernommen=None):
                 e["text"] = t if t.strip(" .") else ""
             gesagt += (uebernommen(t) if uebernommen else []) + _saetze_v(t)
         aus.append(e)
-    marken = _ohne_zurueckgenommene(aus, marken)
+    marken = _ohne_zurueckgenommene(aus, marken, schritte)
     frei, dazu = [m[1] for m in marken if m[3]], [m[4] for m in marken if m[4]]
     if frei or dazu:                                              # ohne bestätigten Satz: der Name selbst ist der Text – die KI erfindet nichts dazu
         marke = (id(q.get("texte")), tuple(dict.fromkeys(frei)), tuple(z["key"] + z["e"][0] for z in dazu))
@@ -1891,16 +1891,14 @@ def _std_aufloesen(t, m, e, titel, gesagt, uebernommen, marken, aus):
     return " ".join(z for z in ((vor + ("" if vor[-1:] in ".!?:" else ".")) if vor else "", " ".join(neu), nach) if z)
 
 
-def _ohne_zurueckgenommene(ereignisse, marken):
+def _ohne_zurueckgenommene(ereignisse, marken, schritte):
     """„Rückgängig“ nach der Ansage nimmt auch ihren Hinweis und ihre Zeile zurück."""
-    if not marken or not any(re.search("rückgängig|rueckgaengig", str(e.get("text") or ""), re.I) for e in ereignisse):
+    if not marken or not schritte or not any(re.search("rückgängig|rueckgaengig", str(e.get("text") or ""), re.I) for e in ereignisse):
         return marken
-    import nur_befund as nb  # noqa: PLC0415
     stapel, weg = [], set()
     for n, e in enumerate(ereignisse):
-        for s in nb.saetze(str(e.get("text") or ""), teilen=False):
-            b = nb.befehl(s)
-            if b is not None and b.art == "rueckgaengig":
+        for s, art in schritte(str(e.get("text") or "")):
+            if art == "rueckgaengig":
                 weg |= stapel.pop() if stapel else set()
             else:
                 stapel.append({i for i, m in enumerate(marken) if m[0] == n and m[1] and _norm(m[1]).rstrip(". ") == _norm(s).rstrip(". ")})
@@ -1913,15 +1911,12 @@ def wie_gesagt(satz):
 
 
 def _saetze_v(t):
-    import befund_regeln as br  # noqa: PLC0415
-    return [y.strip() for a, e in br.saetze_mit_lage(t or "", ordinal=True) for y in re.split(r"(?<=[a-zäöüß][:;])\s+|,\s+", t[a:e]) if y.strip(" .")]
+    return [y.strip() for x in _satzliste(t or "") for y in re.split(r"(?<=[a-zäöüß][:;])\s+|,\s+", x) if y.strip(" .")]
 
 
 def ohne_satz(text, satz):
     """text ohne diesen Satz bzw. ohne den Ergebnis-Satz derselben Diagnose → Text."""
-    import befund_regeln as br  # noqa: PLC0415
     k = lambda x: zerlegen(re.sub(r"-?zeichen(?![\wäöüß])", "", x, flags=re.I))["kern"]  # noqa: E731
     ks = k(satz)
-    alle = [text[a:e].strip() for a, e in br.saetze_mit_lage(text or "", ordinal=True)]
-    return " ".join(x for x in alle if x and _norm(x).rstrip(". ") != _norm(satz).rstrip(". ") and not (k(x) and k(x) <= ks))
+    return " ".join(x for x in _satzliste(text or "") if _norm(x).rstrip(". ") != _norm(satz).rstrip(". ") and not (k(x) and k(x) <= ks))
 

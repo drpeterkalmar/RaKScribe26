@@ -7888,7 +7888,7 @@
    "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
    "pruefwort": {
     "source_code/befund_texte.py": [
-     "def ansagen(ereignisse, titel, uebernommen=None):"
+     "def ansagen(ereignisse, titel, uebernommen=None, schritte=None):"
     ]
    }
   },

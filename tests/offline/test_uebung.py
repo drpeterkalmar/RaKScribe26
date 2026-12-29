@@ -478,6 +478,7 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  # grundgeruest-bau-b: Senf-Gliederung (kompakt.senf_stand, nur Lesen der übergebenen Ablage) und die
                  # Mammo-Regel (voruntersuchung.mammo_uebernehmen) – beide reine Funktionen ohne Netz/Unterprozess
                  "kompakt", "voruntersuchung",
+                 "befund_texte",   # senf-ansage-prueffaelle-n1: Ansagen auflösen (nur Stdlib, siehe unten)
                  # wortlaut-auto-uebernahme-n1: Satz-Bibliothek (Lesen satz_bibliothek.json + Schalter-Datei, ohne Netz)
                  "satz_bibliothek",
                  # kaiscribe-ganzes-diktat-n1: ganzes Diktat → Befund (Prompt bauen, Antwort prüfen; das Netz macht der Aufrufer)

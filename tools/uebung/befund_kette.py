@@ -325,9 +325,8 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             bt.QUELLE.set(texte or None)
             if texte:
                 lt = " ".join(str((x or {}).get("text") or "") for x in leistungen or [])
-                if hasattr(bt, "ansagen"):         # senf-ansage-prueffaelle-n1: „Standardbeschreibung übernehmen“, „… weglassen“
-                    pk = nb.senf_punkte(senf, list(leistungen or [])) if senf else []
-                    ereignisse, ansage_h = bt.ansagen(ereignisse, lt, lambda t: nb.uebernommene_saetze(t, pk))
+                if hasattr(nb, "ansagen"):         # senf-ansage-prueffaelle-n1: „Standardbeschreibung übernehmen“, „… weglassen“
+                    ereignisse, ansage_h = nb.ansagen(ereignisse, lt, senf, list(leistungen or []))
                 ereignisse = bt.befehl_ausfuehren(ereignisse, lt)
                 if hasattr(bt, "auflisten"):       # wortlaut-zusammenfassen-n1: mehrere Diagnosen in einem Satz einzeln
                     import satz_bibliothek as sb  # noqa: PLC0415

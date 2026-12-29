@@ -1123,3 +1123,6 @@ def klassifikation(satz, titel, andere=()):
     if not b and k and andere and ws_beschreibung(satz, titel):
         return None                    # der Arzt beschreibt die Wirbelsäulen-Diagnose selbst → wie diktiert, nie doppelt
     return b or k
+
+
+_bt.KLASSE = klassifikation             # senf-ansage-prueffaelle-n1: „Standardbeschreibung übernehmen“ fragt dieselbe Zuordnung

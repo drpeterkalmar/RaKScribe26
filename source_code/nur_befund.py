@@ -1477,6 +1477,14 @@ def uebernommene_saetze(text, punkte):
     return aus
 
 
+def ansagen(ereignisse, titel, senf=None, leistungen=None):
+    """befund_texte.ansagen mit den Vorschlägen des Falls (senf-ansage-prueffaelle-n1, nur Übung) → (Ereignisse, Prüfhinweise)."""
+    import befund_texte as bt    # noqa: PLC0415
+    punkte = senf_punkte(senf, leistungen) if senf else []
+    return bt.ansagen(ereignisse, titel, lambda t: uebernommene_saetze(t, punkte),
+                      lambda t: [(s, b.art if b is not None else "") for s in saetze(t, teilen=False) for b in [befehl(s)]])
+
+
 def senf_stt_hinweise(senf, leistungen=None, max_n=60):
     """STT-Hinweisliste aus den Senf-Fachwörtern (Phrasen für die Spracherkennung): Hauptwörter ≥ 6 Zeichen und
     Fachbegriffe der Senf-Punkte, je einmal, höchstens max_n. Ohne Befundinhalt außerhalb dieses Falls."""
@@ -4057,7 +4065,7 @@ def _teil_weg(text, teil):
 _ST_ARTIKEL = re.compile(r"^(?:(?:die|den|das|der|dem|des|eine[nrms]?|ein|alle|bitte|aber|noch)\s+)+", re.I)
 _ST_ADVERB = (r"(?!(?:mit|ohne|und|sowie|oder|bei|in|im|am|an|auf|aus|von|vom|zu|zum|zur|nach|durch|bis|ist|sind|war|zeigt|nicht|kein|aber|betont|rechts|links|"
               r"beidseits|medial|lateral|ventral|dorsal|cm|mm|der|die|das|des|dem|den|ein|eine[nrms]?|keine[nrms]?)(?:\s|$))[a-zäöüß]{3,}(?<!en)(?<!er)(?<!em)(?<!e)")
-_ST_BEIWORT = re.compile(r"(?<![\wäöüßÄÖÜ-])(?!(?:die|der|den|dem|des|eine[nrms]?|keine[nrms]?|mit|ohne|unter|über|hinter|neben|bei|sowie|oder|aber)\s)"
+_ST_BEIWORT = re.compile(r"(?<![\wäöüßÄÖÜ-])(?!(?:[Dd](?:ie|er|en|em|es)|[Ee]ine[nrms]?|[Kk]eine[nrms]?|mit|ohne|unter|über|hinter|neben|bei|sowie|oder|aber)\s)"
                          r"((?:" + _ST_ADVERB + r"\s+)?[a-zäöüß][\wäöüß-]*(?:e|en|er|es|em)|^[A-ZÄÖÜ][a-zäöüß-]+(?:e|en|er|es|em)(?=\s+$)|"
                          r"^(?:Klein|Groß|Gering|Mäßig|Deutlich|Multipl|Ausgeprägt|Zart|Grob)[a-zäöüß]*(?=\s*,))\s*,?\s*$")
 _ST_BLEIBT = ((re.compile(r"spondylophyt", re.I), re.compile(r"spondylo(?:se|sis)", re.I)),)     # Beschreibung ↔ Diagnose: steht die Diagnose, bleibt sie beschrieben
@@ -4115,6 +4123,12 @@ def streichen_satz(satz, was, umfeld=""):
         n = n[ort.end():]
     v2 = re.sub(r"(?:\s*,)?\s*(?:mit|und|sowie|bei|samt|inklusive)?(?:\s+(?:de[rnms]|die|das|eine[rnms]?))?$", "", v)
     anfang = not v2.strip(" ,;")
+    if re.fullmatch(r"(?:der|die|das|ein|eine)\s*", v2, re.I):        # „Der CCD-Winkel ist im Normbereich.“ – die Aussage geht mit
+        m = re.search(r"(?:,|\s(?:und|sowie))\s+((?:(?!,|\s(?:und|sowie)\s).)*[A-ZÄÖÜ][a-zäöüß]{3,}.*)$", n)      # weitere Aussage im selben Satz bleibt
+        rest = m.group(1).strip(" ,;.") if m else ""
+        if not rest or re.match(r"\s*(?:und|sowie)\s", n) or _ST_PRAEP.match(rest) and not re.match(r"(?:der|die|das)\s", rest, re.I):
+            return "", rest                       # nicht sicher trennbar → Prüfhinweis
+        return rest[:1].upper() + rest[1:] + ".", ""
     if anfang:
         rest = n.strip(" ,;.")
         m = re.match(r"(?:mit|bei|ohne)\s+(.+)$", rest)
@@ -4122,7 +4136,7 @@ def streichen_satz(satz, was, umfeld=""):
             return "", rest
         rest = re.sub(r"^(?:und|sowie)\s+", "", rest)
         neu = rest[:1].upper() + rest[1:] + "."
-        return ("", "") if _st_leer(neu) or _ST_PRAEP.match(rest) else (neu, "")
+        return ("", "") if _st_leer(neu) else ("", rest) if _ST_PRAEP.match(rest) and re.match(r"\s*(?:,|und\s|sowie\s)", n) else ("", "") if _ST_PRAEP.match(rest) else (neu, "")
     weg_, n = v[len(v2):].strip(" ,").lower(), n.strip()
     if re.match(r"(?:,|und\s|sowie\s)", n) and re.match(r"(?:mit|bei|samt)(?!\w)", weg_):
         v2, n = v2 + " " + weg_.split()[0], re.sub(r"^(?:,|und|sowie)\s*", "", n)        # „mit A, B und C“ ohne A → „mit B und C“
