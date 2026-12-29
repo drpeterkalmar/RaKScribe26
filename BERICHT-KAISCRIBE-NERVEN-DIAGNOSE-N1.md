@@ -1,6 +1,6 @@
 # Nervensonographie: Diagnose aus der Beschreibung (kaiscribe-nerven-diagnose-n1)
 
-Stand 28.12.2026: gebaut und auf main, **noch nicht in der Übung** (Version 3.35.117). Einspielen = Folgeauftrag `kaiscribe-nerven-diagnose-n1-einspielen`.
+Stand 29.12.2026: **in der Übung** (Version 3.35.117). Gebaut am 28.12.2026.
 Gilt nur in der Übung für rg; kp und Ordi rechnen gleich wie vorher (220 Vergleichsläufe alt/neu ohne Übungstexte, kein Unterschied).
 
 ## Gebaut
@@ -22,9 +22,16 @@ Gilt nur in der Übung für rg; kp und Ordi rechnen gleich wie vorher (220 Vergl
 - **Nicht gelaufen:** volle Freigabe mit ganzem Browser-Lauf und VM-Gate (Folgeauftrag). Die Browser-Grenze in `freigabe.py` steht jetzt auf 12000 s, 6000 s reichten nicht.
 - Kein KI-Aufruf, 0 $.
 
+## Einspielen und Beleg (29.12.2026, `kaiscribe-nerven-diagnose-n1-einspielen`)
+- 3.35.117 war schon über `kaiscribe-wortlaut-durchsicht-n1-einspielen` freigegeben („Latest“) und in der Übung. Keine zweite Freigabe, kein Tausch.
+- Eingespielter Stand, 27 erfundene Diktate als rg auf dem Übungsserver: Ergebnis wie beschrieben. Osborne-Faszie ergibt den bestätigten Satz der Liste. kp in allen 27 Fällen gleich wie mit 3.35.113.
+- Laufender Dienst, als rg angemeldet, Version 3.35.117, an einem Nervenfall: Karpaltunnel mit Grad ohne Seite, nur Verdickung, Verneinung, Nachdiktat, Sulcus, Loge de Guyon richtig. Nichts gespeichert, kein KI-Aufruf.
+- Prüfsummen vorher/nachher gleich (Wortlautliste, Abgaben, Schreibplatz, Übungstag 20260927, Ablage rg).
+- Lehrbuch: Eintrag aktiv, 8 Regeln `nd-…`. Ordi und kp nicht angefasst.
+
 ## Abschluss
-Beim Nerv macht KaiScribe aus deiner Beschreibung jetzt die Diagnose. Es ist fertig gebaut, aber noch nicht in der Übung; das Einspielen ist beauftragt und kommt nach der vollen Prüfung.
-Beispiel: „Der Nerv wird durch das Ligamentum carpi transversum geringgradig eingeengt.“ Vorher stand dieser Satz im Ergebnis, jetzt steht dort „Geringgradiges Karpaltunnelsyndrom.“ Verdickung und mm² bleiben im Befund beim Karpaltunnel.
-Gleich gebaut sind Sulcus-nervi-ulnaris-Syndrom und Loge-de-Guyon-Syndrom. Grad und Seite kommen nur aus deinem Diktat. Den Thenarast-Satz gibt es nur, wenn du ihn erwähnst.
-Bei Verneinung, Verdacht oder nach einer Operation leitet KaiScribe nichts ab.
-Nur Verdickung ergibt keine Diagnose; sie steht dann ohne mm² im Ergebnis, damit dort nicht nichts steht. Wenn du das anders willst, sag es.
+Beim Nerv macht KaiScribe jetzt aus deiner Beschreibung die Diagnose. Das ist seit 29.12. in der Übung.
+Beispiel: „Der Nerv wird durch das Ligamentum carpi transversum geringgradig eingeengt.“ Vorher stand dieser Satz im Ergebnis, jetzt „Geringgradiges Karpaltunnelsyndrom.“
+Gleich geht es bei Sulcus und Loge de Guyon. Seite und Grad kommen nur aus deinem Diktat. Bei Verneinung, Verdacht oder nach Operation wird nichts abgeleitet.
+Nur Verdickung steht ohne mm² im Ergebnis, ohne Diagnose. Wenn du das anders willst, sag es.
+Offen ist nichts.
