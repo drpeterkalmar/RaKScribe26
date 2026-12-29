@@ -130,7 +130,9 @@ def soll_aufbauen(td):
     ablage = pathlib.Path(td) / "ablage"
     dienst = D.Dienst(str(basis), ablage=str(ablage))
     dienst.ks_prog = str(ROOT / "source_code")
-    _ganz_je_fall(dienst, {ids[f["id"]] for f in S.faelle_lesen() if f.get("uebung") and f["id"] in ids},
+    # klassische rg-Fälle: beim Öffnen rechnet der echte Dienst „Nur Befund“ mit Kürzel rg (Dienst.fall_offen) – nicht strippen
+    _ganz_je_fall(dienst, {ids[f["id"]] for f in S.faelle_lesen()
+                           if (f.get("uebung") or (not f.get("art") and (f.get("kuerzel") or "rg") == "rg")) and f["id"] in ids},
                   {ids[f["id"]] for f in S.faelle_lesen() if f.get("kuerzel") == "kp" and not f.get("uebung") and f.get("art") == "nurbefund" and f["id"] in ids})
     srv = D.server(dienst, "127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -412,6 +414,10 @@ def schreibraum_lesen(pg, rh):
         return {"grund": f"Schreibraum nicht lesbar ({schritt}): {type(e).__name__}"}
 
 
+# rg öffnet seit 3.35.124 mit dem „Nur Befund“-Text (#969): ohne Seitenvergleich entfällt der Zusatz (Lehrbuch 2)
+OEFFNEN_WIE_NB = {"STB-RO-KARPALTUNNELAUFNAHME": (" ohne Nachweis einer Seitendifferenz", "")}
+
+
 def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
     """Je Soll-Fall: Fall öffnen → Befundfeld beim Öffnen bzw. nach „Befund aus Text“ wörtlich = Soll? → Liste.
     Nur-Befund-Fälle (art nurbefund) danach auf der Seite mit Nur Befund (nb_seite() lädt sie neu und meldet an).
@@ -440,10 +446,11 @@ def soll_lauf(pg, ids, ergebnis_datei, nur="", nb_seite=None, kp_seite=None):
             pg.wait_for_function("() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Abgeben'));"
                                  " return b && !b.disabled; }", timeout=180000)
         text, fett = feld_lesen(pg)
-        ok = S.norm(text) == S.norm(S.soll_uebung(fa))
+        soll = S.soll_uebung(fa).replace(*OEFFNEN_WIE_NB.get(fa["id"], ("", "")))
+        ok = S.norm(text) == S.norm(soll)
         titel = len([z for z in S.norm(S.soll_uebung(fa)).split("\n") if z.startswith("## ")])
         check(f"S {fa['id']} ({rh}): gerendertes Befundfeld wörtlich = Soll", ok,
-              "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(S.soll_uebung(fa)))
+              "\n--- IST ---\n" + S.norm(text) + "\n--- SOLL ---\n" + S.norm(soll))
         check(f"S {fa['id']}: Titel fett (Formatiert)", fett >= 1 or titel == 0, fett)
         aus.append({"id": fa["id"], "rh": rh, "ok": ok, "grund": "" if ok else "Befundfeld ≠ Soll", "text": text, "fett": fett})
         pg.screenshot(path=str(SHOTS / f"soll_{fa['id']}.png"), full_page=True)
