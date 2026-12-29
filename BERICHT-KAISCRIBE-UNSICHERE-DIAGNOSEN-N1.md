@@ -1,6 +1,6 @@
 # Unsichere und klare Diagnosen im Ergebnis (kaiscribe-unsichere-diagnosen-n1)
 
-Stand 29.12.2026: gebaut und auf main, **noch nicht in der Übung** (Version 3.35.118). Einspielen = Folgeauftrag `kaiscribe-unsichere-diagnosen-n1-einspielen`.
+Stand 29.12.2026: gebaut und seit 29.12. **in der Übung** (Version 3.35.118, Release „Latest“).
 Gilt nur in der Übung für rg; kp und Ordi rechnen gleich wie vorher (458 Vergleichsläufe alt/neu ohne Übungstexte, kein Unterschied).
 
 ## Gebaut
@@ -27,9 +27,17 @@ Gilt nur in der Übung für rg; kp und Ordi rechnen gleich wie vorher (458 Vergl
 - Am Mac rot und schon bei den vorigen Aufträgen als rot vermerkt: ibl_altfall, live_anzeige_aus, maske_ablauf, sm_waechter_absturz, untersuchungen_ruecklauf.
 - Nicht geprüft: echte Antworten des Modells. Mögliche Antworten sind nachgestellt (Beschreibung ohne Diagnose, nur Diagnose, ergänztes „Bild wie bei“/„Verdacht auf“).
 
+## Einspielen und Beleg (29.12.2026, `kaiscribe-unsichere-diagnosen-n1-einspielen`)
+- Freigabe 3.35.118 grün. Erster Browser-Lauf 1049 von 1050: eine kp-Gegenprobe lief im Test als rg. Test korrigiert (kp-Fälle werden mit kp-Regeln gerechnet), die 56 kp-Fälle neu gelaufen (56 grün), die übrigen 994 Ergebnisse aus dem ersten Lauf übernommen (Programmcode unverändert). Alle anderen Prüfungen samt Server-Gate neu gelaufen.
+- Server-Gate: 1076 von 1076 Fällen gleich, Soll-Fälle 1482 von 1482.
+- Wortlautliste: nur die zwei Zeilen Inguinalhernie und Chondrokalzinose geändert (Stand davor gesichert). Abgaben, Schreibplatz, Übungstag 20260927 und Ablage prüfsummengleich.
+- Laufende Übung als rg, erfundene Diktate, nichts gespeichert, kein KI-Aufruf: alle Gruppen, „wie bei“, V. a., DD, bekannt, Zustand nach, Verneinung, Ein-/Mehrzahl, zwei Diagnosen, Nachdiktat, Infiltrat wie festgelegt. Anlassfall 20261223 RH14 nachgerechnet: „Bild wie bei Mykoplasmenpneumonie.“, Beschreibung nur im Befund.
+- kp auf dem Server in allen 93 Fällen gleich wie mit 3.35.117. Sechs Vergleiche mit Georgs echter Liste weichen vom erfundenen Soll nur in Beschreibungstexten ab.
+- Lehrbuch: Eintrag aktiv, 9 Regeln `ud-…`. Ordi und kp nicht angefasst.
+
 ## Abschluss
-Die Diagnosen stehen im Ergebnis jetzt in deiner Form. Fertig gebaut, aber noch nicht in der Übung; das Einspielen ist beauftragt und kommt nach der vollen Prüfung.
-„Bild wie bei Sarkoidose.“ · „Suspekt auf das Vorliegen eines Nierentumors links.“ · „Kompatibel mit einem Leberhämangiom.“ · „Inguinalhernie rechts.“
-Sagst du „wie bei“, steht immer „Bild wie bei“, und die Beschreibung steht nur im Befund. V. a., DD, bekannt, Zustand nach und Verneinung bleiben, wie du sie diktierst.
-Infiltrat bleibt „V.a. Infiltrat“. Eine Pneumonie ohne Erreger bleibt, wie du sie diktierst, sie steht in keiner Gruppe.
-Beschreibst du etwas und nennst die Diagnose im nächsten Satz ohne „wie bei“, bleiben beide im Ergebnis. Wenn du das anders willst, sag es.
+Deine Form für Diagnosen im Ergebnis ist jetzt in der Übung.
+Beispiele: „Bild wie bei Sarkoidose.“ · „Suspekt auf das Vorliegen eines Nierentumors rechts.“ · „Kompatibel mit Lebermetastasen.“ · „Inguinalhernie rechts.“
+Sagst du „wie bei“, steht immer „Bild wie bei“, und die Beschreibung bleibt nur im Befund; dein Fall mit der Mykoplasmenpneumonie ergibt das jetzt so.
+V. a., DD, bekannt, Zustand nach und Verneinung bleiben, wie du sie diktierst; Infiltrat bleibt „V.a. Infiltrat“.
+Offen: Nennst du die Diagnose erst im nächsten Satz ohne „wie bei“, bleiben Beschreibung und Diagnose im Ergebnis. Wenn du das anders willst, sag es.
