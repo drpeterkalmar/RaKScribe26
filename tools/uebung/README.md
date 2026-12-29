@@ -174,6 +174,11 @@ am Hetzner `~/.hermes/work/birads_auswahl/`: `bauen.py`, `probe.py`, `fuzz.py`).
 sie, ist die Funktion aus. Der Dienst liest sie bei Änderung neu, ohne Neustart. Tests: `tests/offline/test_birads_auswahl.py`,
 `web_app/birads_auswahl_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_birads.py [--bilder DIR]` (PC + Handy, erfundene Merkmale).
 
+**Befund aus der Vidierliste ändern** (kaiscribe-nachdiktat-vidierliste-n1, Georg 29.12.2026, nur rg): `source_code/nachdiktat.py`, `/api/bestand`
+liefert den geschriebenen Text (Beispielfall: roh.json „bestand“, sonst die eigene Abgabe samt Korrektur). Beispieltag:
+`nachdiktat_beispiele.py --ziel <Ordner> --tag JJJJMMTT` (fünf erfundene Fälle, vorhandene Tage bleiben unberührt). Rückweg:
+`nur_befund_regeln.json` → `nachdiktat.uebung` leeren. Test `tests/offline/test_nachdiktat.py`, Soll-Fälle mit Regel `nachdiktat-vidierliste`.
+
 **Brustfälle beim Öffnen** (kaiscribe-uebung-mamma-geruest-oeffnen-n1, Georg 29.12.2026): In „Nur Befund“ gelten bei Brustfällen die Schalter
 des angemeldeten Arztes, nicht die des damaligen (`Fassung.mammo_sicht`, wie `geruest.py`). `/api/live` (klassische Ansicht) meldet bei
 Brustfällen weiter „kein Gerüst“ (409), das ist gewollt: „Nur Befund“ nimmt `/api/nurbefund`. Test `tests/offline/test_uebung_mamma_oeffnen.py`;
