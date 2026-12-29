@@ -9,7 +9,7 @@ import type { BrKlick, NbBirads } from './biradsAuswahl.ts';
 // grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
 export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
 export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }
-  | { art: 'pruef_weg'; zeile: string; text: string } | NbKlick | BrKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+  | { art: 'pruef_weg'; zeile: string; text: string } | { art: 'nd_neu'; text: string } | NbKlick | BrKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
 
 // kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31): Vorschlagszeile „Garden III (Varuskippung, …)“ –
 // ein Klick übernimmt, der zweite nimmt zurück. Rechnet klassifikation_erkennen.py DER Fassung; nie Teil des Befundtexts.
@@ -27,6 +27,9 @@ export const klassErgaenzen = (evs: NbEreignis[], ev: NbEreignis): NbEreignis =>
   return f ? { ...ev, fest: true, rueck: f.rueck, v: f.v } : ev;
 };
 
+/** Feld von Hand geändert, nachdem „Befund neu“ galt: es bleibt dabei (≡ nb_sitzung.Sitzung.nach_hand). */
+export const ndNachHand = (st: NbStand | null | undefined): NbEreignis[] => (st?.nachdiktat?.neu ? [{ art: 'nd_neu', text: '' }] : []);
+
 /** Rote Prüfzeilen („⚠ …“) des Befunds – je eine ×-Schaltfläche (≡ nur_befund.pruefzeilen). */
 export const pruefzeilen = (text: string): string[] => (text || '').split('\n').map(z => z.trim()).filter(z => z.startsWith('⚠'));
 export type NbStand = {
@@ -41,6 +44,7 @@ export type NbStand = {
   beschreibungen?: { titel: string; diktat: string; alt: string; neu: string }[];
   klass_vorschlag?: NbKlass[];
   birads?: NbBirads;   // kaiscribe-birads-auswahl-n1: Auswahlzeilen (fehlt = keine Mammo/nicht rg/keine Merkmal-Datei)
+  nachdiktat?: { aktiv?: boolean; neu?: boolean; gesperrt?: boolean };   // kaiscribe-nachdiktat-vidierliste-n1: bestehender Befund aus der Vidierliste
   ganzes_diktat?: { weg?: string; pruefen?: string[]; fehler?: number };   // kaiscribe-ganzes-diktat-n1 (Prüfpunkte → Schreibraum)
 };
 export type NbPrompt = { id: string; prompt: string; modell?: string; effort?: string; ganz?: boolean };
@@ -167,7 +171,9 @@ export type NbZiel = 'vidierliste' | 'schreibraum';
 export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string; schalter?: string };
 
 const R = regelnJson as unknown as { kuerzel_standard: string[]; leiste: LeistenZeichen[]; spickzettel_sprache: [string, string][];
-  vorschau?: { kuerzel?: string[]; muster?: string }; ganzes_diktat?: { uebung?: string[] } };
+  vorschau?: { kuerzel?: string[]; muster?: string }; ganzes_diktat?: { uebung?: string[] }; nachdiktat?: { uebung?: string[] } };
+/** Nachdiktat aus der Vidierliste für dieses Kürzel in der Übung? (≡ nachdiktat.an) */
+export const ndAn = (kuerzel: string): boolean => (R.nachdiktat?.uebung || []).includes((kuerzel || '').trim().toLowerCase());
 /** Ganzes Diktat lesen für dieses Kürzel in der Übung? (≡ ganzes_diktat.an) */
 export const ganzAn = (kuerzel: string): boolean => (R.ganzes_diktat?.uebung || []).includes((kuerzel || '').trim().toLowerCase());
 export const LEISTE: LeistenZeichen[] = R.leiste.filter(z => !z.schalter);

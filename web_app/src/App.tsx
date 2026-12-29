@@ -61,7 +61,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
+import { nbAktiv, ndAn, ndNachHand, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 import { reportToHtml } from './berichtHtml.ts';
@@ -294,6 +294,7 @@ export default function App() {
   const ergLetztRef = useRef<number | null>(null);                  // Cursor hinter dem zuletzt Eingefügten
   const ergVorherRef = useRef<string | null>(null);                 // Strg+Z: Stand vor der ganzen Ergänzung
   const ergEolRef = useRef(false);                                  // Einfügen kam von EOL → „EOL nochmals“
+  const ueWortgleichRef = useRef(false);                            // Übung: bestehender Befund aus der Vidierliste im Feld (nachdiktat-vidierliste-n1)
   const [cursorSetzen, setCursorSetzen] = useState<[number, number] | null>(null);  // nach Render in den Editor
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [pendingCopyText, setPendingCopyText] = useState<string>('');
@@ -594,7 +595,7 @@ export default function App() {
     const t = window.setTimeout(() => {
       if (beschaeftigt(statusRef.current)) return;
       const akt = structuredReportRef.current;
-      const e = nummernEdits(akt, nummernStandRef.current);
+      const e = ueWortgleichRef.current ? [] : nummernEdits(akt, nummernStandRef.current);   // bestehender Befund (nachdiktat): jedes Zeichen bleibt
       const neu = e.length ? editsAnwenden(akt, e) : akt;
       nummernStandRef.current = neu;
       if (!e.length) return;
@@ -1367,6 +1368,7 @@ export default function App() {
     && !!ueFall?.geruest_normal;
   const nbAnRef = useLatest(nbAn);
   const [nbStand, setNbStand] = useState<NbStand | null>(null);
+  const nbNdRef = useRef<NbStand | null>(null);
   const nbAntRef = useRef<NbAntworten>({});   // diagnose-beschreibung-n1: KI-Antworten des Falls (Beschreibung aus Diagnose)
   const nbSttRef = useLatest<string[] | undefined>(nbStand?.stt_hinweise);   // Teil B §8: Senf-Fachwörter für die Spracherkennung
   const [nbOffen, setNbOffen] = useState<number>(0);
@@ -1496,10 +1498,13 @@ export default function App() {
     const d = ueDienstRef.current;
     if (!d || statusRef.current !== 'ready') { setStatusText('Erst die laufende Aufnahme/Verarbeitung beenden'); return; }
     handleReset();
+    d.bestandSetzen(''); ueWortgleichRef.current = false; nbNdRef.current = null;
     setUeErgebnis(null); setUeLoesung(null); setUeKorr(null);
     try {
       const fall = (await d.fall(ueTag, id)).fall;
       setUeFall(fall);
+      // kaiscribe-nachdiktat-vidierliste-n1: Beispielfall kommt aus der Vidierliste → der geschriebene Befund steht gleich da
+      if (ueFaelle.find(x => x.id === id)?.vidierliste && nbAktiv(ueAngemeldet, window.location.href)) { await ndOeffnen(ueTag, id); return; }
       // kaiscribe-uebung-ordi-setting-n1 (Georg 08.12.: „Das Setting muss gleich sein wie in der Arbeit“): das Gerüst, das
       // der Arzt am Diktier-PC beim Öffnen sieht, steht schon im Befundfeld (Reset = dieses Gerüst); das Diktat ergänzt es
       const g = geruestText(fall);
@@ -1532,17 +1537,19 @@ export default function App() {
         nbJetzt ? { ziel: nbZielRef.current, notizen: nbStand?.notizen || [], ereignisse: nbEvRef.current,   // bau-c §12
           ...(nbBasisRef.current ? { basis: nbBasisRef.current } : {}),
           ...(nbStand?.ganzes_diktat?.weg ? { antworten: nbAntRef.current } : {}) } : {});
+      if (j.nichts) { setStatusText(j.hinweis || 'Nichts geändert'); return; }   // nachdiktat-vidierliste-n1: EOL ohne Änderung schreibt nichts
+      const abgelegt = j.befund ?? text;
       // grundgeruest-bau-c §12: ganze Aufnahme (Datei vollständig, auch Sprachbefehle) zur Schreibplatz-Fassung ablegen
       const ton = pufferRef.current.ansicht();
       if (nbJetzt && j.sp_version && ton.length > 1600) {
         void d.spTonHoch(ueTag, f.id, j.sp_version, wavFromInt16(ton)).catch(() => setStatusText('⚠ Ton für den Schreibraum nicht abgelegt'));
       }
-      setUeErgebnis({ ablage: j.ablage, zahlen: j.zahlen, befund: text });
+      setUeErgebnis({ ablage: j.ablage, zahlen: j.zahlen, befund: abgelegt });
       setUeFaelle(l => l.map(x => x.id === f.id ? { ...x, abgegeben: true, korrigiert: false } : x));
       setBefundWartet(false);
-      setStatusText(`Übung abgelegt (${j.ablage}) – nichts gesendet`);
+      setStatusText(j.hinweis || (d.bestand ? `Übung: bisherige Fassung ersetzt (${j.ablage}) – alte bleibt gesichert` : `Übung abgelegt (${j.ablage}) – nichts gesendet`));
       // gleich danach: Korrigieren-Ansicht (Peter 30.11.: alles am Handy/Heim-PC, Word nur noch optional)
-      setUeKorr({ abgegeben: text, gespeichert: null, fassungen: 0, zeit: null, abschnitte: abschnitte(text), meldung: '' });
+      setUeKorr({ abgegeben: abgelegt, gespeichert: null, fassungen: 0, zeit: null, abschnitte: abschnitte(abgelegt), meldung: '' });
     } catch (err) {
       setStatusText('Übung: Abgabe fehlgeschlagen – ' + fehlermeldung(err));
     }
@@ -1555,6 +1562,8 @@ export default function App() {
     if (!vorschau && vorher !== st.text) rueckRef.current = vorher;
     structuredReportRef.current = st.text;
     nbLetzterRef.current = st.text; nbKlassRef.current = st.klass_vorschlag || []; nbBiradsRef.current = st.birads;
+    ueWortgleichRef.current = !!st.nachdiktat?.aktiv && !st.nachdiktat.neu;
+    nbNdRef.current = st;
     if (!vorschau) nbUngeordnetSetzen(['ohne_ki', 'alt'].includes(st.ganzes_diktat?.weg || ''));
     setStructuredReport(st.text);
     setNbStand(vorschau ? { ...st, meldungen: nbStand?.meldungen || [] } : st);
@@ -1578,7 +1587,7 @@ export default function App() {
     if (!d || !f) return;
     if (nbLetzterRef.current !== null && structuredReportRef.current !== nbLetzterRef.current) {
       nbBasisRef.current = structuredReportRef.current;   // von Hand geändert: das ist ab jetzt die Grundlage
-      nbEvRef.current = [...klassMitnehmen(nbKlassRef.current), ...biradsMitnehmen(nbBiradsRef.current)];
+      nbEvRef.current = [...ndNachHand(nbNdRef.current), ...klassMitnehmen(nbKlassRef.current), ...biradsMitnehmen(nbBiradsRef.current)];
     }
     const ev = klassErgaenzen(nbEvRef.current, ev0);
     const evs = [...nbEvRef.current, ev];
@@ -1808,12 +1817,31 @@ export default function App() {
     setNbMarke(null); nbAuswahlRef.current = null; setNbStand(null); setNbTippen('');
     setNbZiel(nbZielGemerkt); nbZielServerRef.current = nbZielGemerkt;
     const d = ueDienstRef.current;
-    void d?.nurBefund(tag, id, []).then(st => {
+    if (id) void d?.nurBefund(tag, id, []).then(st => {
       if (ueFallRef.current?.id === id && st.birads) setBrAn(st.birads.an);
       if (ueFallRef.current?.id === id && structuredReportRef.current === st.text) { setNbStand(st); nbLetzterRef.current = st.text; nbBiradsRef.current = st.birads; }
       // kaiscribe-uebung-mamma-geruest-oeffnen-n1: schon weitergeschrieben/gesprochen → nur der Knopf „BI-RADS ein/aus“, Text bleibt
       else if (ueFallRef.current?.id === id && st.birads) setNbStand(x => x ?? st);
     }).catch(() => undefined);
+  };
+  /** kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026): Fall aus der Vidierliste – der geschriebene Befund steht schon da,
+   *  diktiert wird nur die Änderung. Rechnet source_code/nachdiktat.py der Fassung (wie die EXE mit der Brücke). */
+  const ndOeffnen = async (tag: string, id: string) => {
+    const d = ueDienstRef.current;
+    if (!d || statusRef.current !== 'ready') { setStatusText('Erst die laufende Aufnahme/Verarbeitung beenden'); return; }
+    try {
+      const b = await d.bestandHolen(tag, id);
+      if (ueFallRef.current?.id !== id) return;
+      nbFallStart('', '');
+      d.bestandSetzen(b.text);
+      setUeErgebnis(null); setUeKorr(null);
+      const st = await d.nurBefund(tag, id, []);
+      if (ueFallRef.current?.id !== id) return;
+      setLiveMarken(null); liveLetzterRef.current = null;
+      if (!st.nachdiktat?.aktiv) { d.bestandSetzen(''); nbAnwenden(st); setStatusText('Diese Untersuchung wird wie bisher befundet (Mammographie/Knochendichte)'); return; }
+      nbAnwenden(st);
+      setStatusText(st.hinweise[0] || 'Bestehender Befund geladen');
+    } catch (err) { d.bestandSetzen(''); setUeFehler(fehlermeldung(err)); setStatusText('Aus der Vidierliste nicht geöffnet – ' + fehlermeldung(err)); }
   };
   const nbZuruecksetzen = () => {   // ⋯ → Reset: Gerüst des Falls, alle Ereignisse weg (Strg+Z = Stand davor)
     if (!ueFallRef.current) return;
@@ -2306,6 +2334,7 @@ export default function App() {
                 <button key={f.id} role="listitem" className={`uebung-fall ${ueFall?.id === f.id ? 'on' : ''}`}
                   onClick={() => void uebungFallWaehlen(f.id)} disabled={status !== 'ready'}>
                   <strong>{f.id}</strong> <span className="muted">{f.zeit || ''}</span> {f.abgegeben ? <Check size={13} /> : null}
+                  {f.vidierliste ? <span className="muted">Vidierliste: {f.vidierliste}</span> : null}
                   {f.korrigiert ? <Pencil size={12} aria-label="korrigiert" /> : null}
                   <span className="uebung-fall-text">{(f.untersuchungen || []).join('; ') || '—'} · {f.alter ?? '?'} J. {f.geschlecht || ''}</span>
                 </button>
@@ -2447,6 +2476,15 @@ export default function App() {
                   BI-RADS {brAn ? 'ein' : 'aus'}
                 </button>
               )}
+              {ueFall && !nbStand?.nachdiktat?.aktiv && ndAn(ueAngemeldet) && ueFaelle.find(x => x.id === ueFall.id)?.abgegeben && (
+                <button className="btn btn-ghost btn-sm nd-oeffnen" disabled={status !== 'ready'} onMouseDown={e => e.preventDefault()} onClick={() => void ndOeffnen(ueTag, ueFall.id)}
+                  title="Der abgegebene Befund steht wieder da wie beim „Diktieren“ aus der Vidierliste – nur die Änderung diktieren">Aus Vidierliste öffnen</button>
+              )}
+              {nbStand?.nachdiktat?.aktiv && !nbStand.nachdiktat.neu && (
+                <button className="btn btn-ghost btn-sm nd-neu" disabled={status === 'processing'} onMouseDown={e => e.preventDefault()}
+                  onClick={() => nbSchritt(Promise.resolve({ art: 'diktat', text: 'Befund neu.' }))}
+                  title="Alles neu diktieren: leeres Gerüst. Der bisherige Befund wird erst mit EOL ersetzt, „Rückgängig“ holt ihn zurück">Befund neu</button>
+              )}
               {nbMarke && <span className="nb-marke-info">Ersetzt markierten Text ({nbMarke.alt.length} Zeichen)</span>}
               <span className="nb-meldung">{statusText}</span>
             </div>
@@ -2466,7 +2504,7 @@ export default function App() {
                 onMouseDown={e => e.preventDefault()} onClick={() => setNbMenue(m => !m)}>⋯</button>
               {nbMenue && (
                 <div className="nb-menue" role="menu">
-                  <button role="menuitem" onClick={() => { setNbMenue(false); nbZuruecksetzen(); }}>Reset (Gerüst)</button>
+                  <button role="menuitem" onClick={() => { setNbMenue(false); nbZuruecksetzen(); }}>{nbStand?.nachdiktat?.aktiv ? 'Reset (bestehender Befund)' : 'Reset (Gerüst)'}</button>
                   <button role="menuitem" onClick={() => { setNbMenue(false); befundLeeren(); }}>Clear all</button>
                   <button role="menuitem" onClick={() => { setNbMenue(false); void befundUmbauenKnopf(); }}>Restructure (KI)</button>
                   {vorschauAn(ueAngemeldet) && <button role="menuitem" onClick={() => { setNbMenue(false); druckOeffnen(); }}

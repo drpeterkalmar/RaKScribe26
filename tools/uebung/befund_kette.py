@@ -323,13 +323,36 @@ class Fassung:
                 "hinweise": hinweise, "befehl": befehl}
 
 
+def _texte_vorarbeit(nb, ereignisse, leistungen, senf):
+    """Vorarbeit mit den bestätigten Texten (Module der Fassung sind eingesetzt) → (Ereignisse, Ansage-Hinweise)."""
+    import befund_texte as bt  # noqa: PLC0415
+    lt, ansage_h = " ".join(str((x or {}).get("text") or "") for x in leistungen or []), []
+    if hasattr(nb, "ansagen"):         # senf-ansage-prueffaelle-n1: „Standardbeschreibung übernehmen“, „… weglassen“
+        ereignisse, ansage_h = nb.ansagen(ereignisse, lt, senf, list(leistungen or []))
+    ereignisse = bt.befehl_ausfuehren(ereignisse, lt)
+    if hasattr(bt, "auflisten"):       # wortlaut-zusammenfassen-n1: mehrere Diagnosen in einem Satz einzeln
+        import satz_bibliothek as sb  # noqa: PLC0415
+        import normalgeruest as ng  # noqa: PLC0415
+        tx = "Thorax in 2 Ebenen" if re.search("thorax", lt, re.I) else ""
+        ereignisse = bt.auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt) or tx and (
+            sb.klassifikation(x, tx) or ng.emphysem_wortlaut(x, tx) and {"id": "emphysem"}))
+    return ereignisse, ansage_h
+
+
 def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=None, kuerzel="", basis="", ziel=None,
-                senf=None, antworten=None, uebung=False, texte=None, alter=None, geschlecht=None, birads=None):
+                senf=None, antworten=None, uebung=False, texte=None, alter=None, geschlecht=None, birads=None, bestand=None):
     """kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): „Nur Befund“ wie die EXE – Befund rechts = nur_befund.rendern
     (Gerüst beim Öffnen bzw. basis = von Hand geänderter Stand + Ereignisse). Kein Modell, 0 $.
     → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
     if "nur_befund" not in self.namen:
         return None
+    if bestand and "nachdiktat" in self.namen:      # kaiscribe-nachdiktat-vidierliste-n1: Fall kommt aus der Vidierliste
+        with self._eingesetzt():
+            import cas_auftrag as ca  # noqa: PLC0415
+            leistungen, b = ca.mit_bestand(leistungen, bestand, kuerzel, uebung or False)
+        if b is not None:
+            return _nd_fassung(self, ereignisse, leistungen, b, bestand.get("ibl", ibl_liste), ibl_liste, vorbefund, kuerzel, basis,
+                               ziel, senf, antworten, uebung, texte, alter, geschlecht)
     n = self._normal(leistungen, ibl_liste, vorbefund, kuerzel, nur_befund=True)
     ansage_h = []
     with self._eingesetzt():
@@ -338,16 +361,7 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             import befund_texte as bt  # noqa: PLC0415
             bt.QUELLE.set(texte or None)
             if texte:
-                lt = " ".join(str((x or {}).get("text") or "") for x in leistungen or [])
-                if hasattr(nb, "ansagen"):         # senf-ansage-prueffaelle-n1: „Standardbeschreibung übernehmen“, „… weglassen“
-                    ereignisse, ansage_h = nb.ansagen(ereignisse, lt, senf, list(leistungen or []))
-                ereignisse = bt.befehl_ausfuehren(ereignisse, lt)
-                if hasattr(bt, "auflisten"):       # wortlaut-zusammenfassen-n1: mehrere Diagnosen in einem Satz einzeln
-                    import satz_bibliothek as sb  # noqa: PLC0415
-                    import normalgeruest as ng  # noqa: PLC0415
-                    tx = "Thorax in 2 Ebenen" if re.search("thorax", lt, re.I) else ""
-                    ereignisse = bt.auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt) or tx and (
-                        sb.klassifikation(x, tx) or ng.emphysem_wortlaut(x, tx) and {"id": "emphysem"}))
+                ereignisse, ansage_h = _texte_vorarbeit(nb, ereignisse, leistungen, senf)
         ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None
         if basis.strip():
             intern, ibl_saetze = nb.intern_aus_text(basis), []
@@ -408,6 +422,68 @@ def _mammo_anzeige(self, text, kuerzel):
 
 
 Fassung.mammo_anzeige = _mammo_anzeige
+
+
+def _nd_fassung(self, ereignisse, leistungen, b, ibl_alle, ibl_liste, vorbefund, kuerzel, basis, ziel, senf, antworten, uebung,
+                texte, alter, geschlecht):
+    """kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026): bestehender Befund wie die EXE (nb_sitzung.Sitzung mit bestand
+    → nachdiktat.rendern) – dieselben Gerüste, dieselbe Rechnung. b = cas_auftrag.mit_bestand."""
+    kz = str(kuerzel or "").strip().lower()
+    ansage_h = []
+
+    def grund(leist, ibl):
+        n = self._normal(leist, ibl, vorbefund, kuerzel, nur_befund=True)
+        g = n[1] if n is not None else None
+        with self._eingesetzt():
+            ctx = self.kontext(leist, ibl, lambda _p: "", vorbefund, kuerzel)
+        return {"intern": g.intern if g is not None else "", "cas": ctx.cas, "leistungen": list(leist),
+                "ibl_saetze": [z for zs in (g.ibl.eingesetzt.values() if g is not None and g.ibl is not None else []) for z in zs]}
+    neu = grund(b["alle"], ibl_alle)
+    offen = grund(leistungen, ibl_liste) if b.get("offen") else None
+    with self._eingesetzt():
+        import nachdiktat as nd  # noqa: PLC0415
+        import nur_befund as nb  # noqa: PLC0415
+        if "befund_texte" in self.namen:
+            import befund_texte as bt  # noqa: PLC0415
+            bt.QUELLE.set(texte or None)
+
+        def vorbereiten(ev):
+            if not texte:
+                return ev
+            ev, h = _texte_vorarbeit(nb, ev, b["alle"], senf)
+            ansage_h.extend(x for x in h if x not in ansage_h)
+            return ev
+        gd = getattr(nb, "gd", None)
+        if gd is not None:
+            gd.UEBUNG.set(uebung or False)
+            if isinstance(uebung, str) and uebung and gd.an("", uebung):
+                kz = uebung.strip().lower()
+        st = nd.rendern(b, ereignisse or [], self.templates, basis=basis, kuerzel=kz, offen=offen, neu=neu, vorbereiten=vorbereiten,
+                        ziel_start=ziel, senf=senf, vorbefund=vorbefund, antworten=antworten, alter=alter, geschlecht=geschlecht)
+    d = st.als_dict()
+    if ansage_h:
+        d["hinweise"] = list(d.get("hinweise") or []) + [h for h in ansage_h if h not in (d.get("hinweise") or [])]
+    return d
+
+
+def _nd_eol(self, info, feld):
+    """Was schickt EOL (nachdiktat.eol der Fassung)? – wie RaKScribe._nd_eol."""
+    with self._eingesetzt():
+        import nachdiktat as nd  # noqa: PLC0415
+        return nd.eol(info, feld)
+
+
+def _nd_an(self, kuerzel):
+    """Nachdiktat für dieses angemeldete Kürzel eingeschaltet? (ältere Fassung ohne Modul: nein)"""
+    if "nachdiktat" not in self.namen:
+        return False
+    with self._eingesetzt():
+        import nachdiktat as nd  # noqa: PLC0415
+        return nd.an(kuerzel, kuerzel)
+
+
+Fassung.nachdiktat_eol = _nd_eol
+Fassung.nachdiktat_an = _nd_an
 
 
 def _ws_abgabe(self, befund, kuerzel):

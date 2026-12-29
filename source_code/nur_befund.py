@@ -2438,9 +2438,10 @@ class Stand:
     klass_vorschlag: List[dict] = field(default_factory=list)  # Vorschlagszeile [{id, text, grund, aktiv, gruppe, titel, rueck}] – nie im Befund
     birads: dict = field(default_factory=dict)      # {zeilen, pruef} Auswahlzeilen (birads_auswahl.py) – nie im Befund; {} = aus
     leistung_pruefen: List[str] = field(default_factory=list)  # Stufe „bild“: nur die CAS-Leistung widerspricht → Schreibraum
+    nachdiktat: dict = field(default_factory=dict)  # nachdiktat.py: bestehender Befund aus der Vidierliste (fehlt in als_dict = nicht aktiv)
 
     def als_dict(self):
-        return dict(self.__dict__)
+        return {k: v for k, v in self.__dict__.items() if k != "nachdiktat" or v}
 
 
 @dataclass

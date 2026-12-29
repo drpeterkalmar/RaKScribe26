@@ -223,7 +223,7 @@ class Sitzung:
     """Nur-Befund-Stand eines Falls (≡ App.tsx nbFallStart/nbRechnen/nbZuruecksetzen). Keine Oberfläche, kein Modell."""
 
     def __init__(self, intern, templates, cas=None, ibl_saetze=(), ziel=None, senf=None, vorbefund=None,
-                 leistungen=None, kuerzel="", nr="", bild=None):
+                 leistungen=None, kuerzel="", nr="", bild=None, bestand=None, neu=None):
         self.intern, self.templates, self.cas = intern, templates, cas
         self.ibl_saetze = list(ibl_saetze or [])
         self.ziel_start = ziel if ziel in nb.ZIELE else None
@@ -241,8 +241,18 @@ class Sitzung:
         self.ziel_dienst = self.ziel_start   # zuletzt vom Stand gemeldetes Ziel („zur Korrektur“ diktiert)
         self.antworten = {}          # diagnose-beschreibung-n1: KI-Antworten (Diagnose → Beschreibung) dieses Falls
         self.ki_offen = 0            # … laufende KI-Aufrufe (EOL wartet wie auf einen offenen Abschnitt)
+        # kaiscribe-nachdiktat-vidierliste-n1: vorhandener Befund (cas_auftrag.mit_bestand) + Gerüst aus allen Leistungen
+        # {intern, cas, ibl_saetze, leistungen}; None = Weg wie bisher
+        self.bestand, self.neu = bestand, neu
 
     def rechnen(self, ereignisse, basis=None):
+        if self.bestand is not None:
+            import nachdiktat as nd   # noqa: PLC0415
+            offen = {"intern": self.intern, "cas": self.cas, "ibl_saetze": self.ibl_saetze,
+                     "leistungen": self.leistungen} if self.bestand.get("offen") else None
+            return nd.rendern(self.bestand, list(ereignisse), self.templates, basis=self.basis if basis is None else basis,
+                              kuerzel=self.kuerzel, offen=offen, neu=self.neu, ziel_start=self.ziel_start, senf=self.senf,
+                              vorbefund=self.vorbefund, antworten=self.antworten, bild=self.bild)
         return nb.fall_rendern(self.intern, list(ereignisse), self.templates, self.cas, self.ibl_saetze,
                                basis=self.basis if basis is None else basis, ziel_start=self.ziel_start,
                                senf=self.senf, vorbefund=self.vorbefund, leistungen=self.leistungen,
@@ -303,7 +313,7 @@ class Sitzung:
     def ereignis(self, ev, feld):
         """Ein Ereignis einarbeiten. feld = jetziger Text im Befundfeld (von Hand geändert → neue Grundlage)."""
         if self.hand_geaendert(feld):
-            self.basis, self.ereignisse = feld, []
+            self.basis, self.ereignisse = feld, self.nach_hand()
         # kaiscribe-ganzes-diktat-n1: KI war nicht erreichbar → beim nächsten Diktat/„Neu ordnen“ wieder versuchen
         self.antworten = {k: a for k, a in self.antworten.items() if not (isinstance(a, dict) and a.get("ganz"))}
         if feld and "punkt" in str(ev.get("text") or "").lower():
@@ -314,6 +324,11 @@ class Sitzung:
         if ev.get("art") == "ersetzen":
             self.marke = None
         return st
+
+    def nach_hand(self):
+        """Feld von Hand geändert → neue Ereignisliste; galt „Befund neu“, bleibt es dabei (nachdiktat.rendern)."""
+        nd = getattr(self.stand, "nachdiktat", None) or {}
+        return [{"art": "nd_neu"}] if nd.get("neu") else []
 
     def vorschau(self, text, feld):
         """§2 laufender Abschnitt als Vorschau (nicht gemerkt). None = jetzt keine Vorschau (Feld von Hand geändert)."""

@@ -124,7 +124,8 @@ export function sperreEinrichten(w: Record<string, unknown>, dienst: string): Ve
 
 // ───────────────────────────── Dienst ─────────────────────────────
 export type Leistung = { kurz?: string; text?: string; modalitaet?: string | null };
-export type UebungFallKurz = { id: string; zeit?: string; untersuchungen?: string[]; alter?: number | null; geschlecht?: string; abgegeben?: boolean; korrigiert?: boolean };
+export type UebungFallKurz = { id: string; zeit?: string; untersuchungen?: string[]; alter?: number | null; geschlecht?: string; abgegeben?: boolean; korrigiert?: boolean;
+  /** kaiscribe-nachdiktat-vidierliste-n1: Beispielfall „kommt aus der Vidierliste“ (Kurztext, was zu üben ist) */ vidierliste?: string };
 export type UebungFall = UebungFallKurz & {
   leistungen?: Leistung[]; ibl?: { modul: string; text: string }[]; senf?: string | null;
   vorbefund?: { datum?: string; kurz?: string; text?: string } | null; zuweisung?: string | null; hinweise?: string[];
@@ -215,8 +216,8 @@ export class UebungDienst {
   // kaiscribe-grundgeruest-bau-a: Nur-Befund gibt Ziel (Vidierliste/Schreibraum) + Notizen fürs Sekretariat mit (nie im Befund)
   // grundgeruest-bau-c §12: Nur-Befund gibt zusätzlich die Ereignisse (mit Ton-Zeiten) + Basis mit → Schreibplatz-Fassung
   abgabe(tag: string, id: string, befund: string, diktat: string, extra: { ziel?: string; notizen?: string[]; ereignisse?: NbEreignis[]; basis?: string; antworten?: KetteAntworten } = {}) {
-    return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen; sp_version?: number }>('/api/abgabe',
-      { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...extra, ...(this.probe ? { probe: true } : {}) }) });
+    return this.rufen<{ ok: boolean; ablage: string; versuch: number; zahlen?: Zahlen; sp_version?: number; nichts?: boolean; hinweis?: string; befund?: string }>('/api/abgabe',
+      { method: 'POST', body: JSON.stringify({ tag, id, befund, diktat, ...extra, ...(this.bestand ? { bestand: this.bestand } : {}), ...(this.probe ? { probe: true } : {}) }) });
   }
   /** kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Befund der Nur-Befund-Ansicht = nur_befund.rendern der Fassung im
    *  Dienst (Gerüst + Ereignisse; basis = von Hand geänderter Stand). Kein Modell. */
@@ -224,7 +225,13 @@ export class UebungDienst {
   // st.prompts zurück, nbBeschreiben in nurBefund.ts holt sie beim Modell)
   nurBefund(tag: string, id: string, ereignisse: NbEreignis[], basis = '', antworten?: KetteAntworten) {
     return this.rufen<NbStand>('/api/nurbefund', { method: 'POST', body: JSON.stringify({ tag, id, ereignisse, ...(basis ? { basis } : {}),
-      ...(antworten ? { antworten } : {}) }) });
+      ...(antworten ? { antworten } : {}), ...(this.bestand ? { bestand: this.bestand } : {}) }) });
+  }
+  /** kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026): gelesene Fassung des geschriebenen Befunds; '' = Fall wie bisher. */
+  bestand = '';
+  bestandSetzen(text: string) { this.bestand = text; }
+  bestandHolen(tag: string, id: string) {
+    return this.rufen<{ text: string; stand?: { vidiert?: boolean }; beispiel?: boolean }>(`/api/bestand?tag=${tag}&id=${encodeURIComponent(id)}`);
   }
   /** → Vidierliste / → Schreibraum: zuletzt gewählte Einstellung je Kürzel (zentral, an jedem Gerät gleich). */
   nbZiel() { return this.rufen<{ ziel: NbZiel }>('/api/nbziel'); }

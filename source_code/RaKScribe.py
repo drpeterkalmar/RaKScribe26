@@ -67,6 +67,7 @@ import nur_befund as _nbf  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Rechnung (g
 import seitenregel as _sr  # kaiscribe-seite-aus-plaza-bild-n1: Seite aus dem R/L-Marker der Plaza-Bilder (Stufe „bild“)
 import nb_sitzung as _nbs  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ablauf der EXE (Tk-frei)
 import druckansicht as _druck  # kaiscribe-besprochenes-bauen-n1: Befund-Vorschau (Druckansicht) vor EOL, nur Ansicht
+import nachdiktat as _nd  # kaiscribe-nachdiktat-vidierliste-n1: bestehenden Befund aus der Vidierliste per Diktat ändern
 import nachbefund as _nachb  # kaiscribe-nachbefund-n1: Gerüst nur aus den noch nicht befundeten Leistungen (Konzept §16)
 import types as _types
 import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
@@ -3563,6 +3564,8 @@ class RaKScribeApp(ctk.CTk):
         gesprochenes „Punkt“/„Komma“/„Doppelpunkt“ … am Zeilen-/Satzende wird zum Zeichen, egal auf welchem Weg es ins
         Feld kam (Ergänzung ohne Neuaufbau, getippt, Lektor, Senf …). Zeichen für Zeichen (Fett/Cursor bleiben).
         → Anzahl geänderter Stellen."""
+        if self._nd_wortgleich():            # kaiscribe-nachdiktat-vidierliste-n1: bestehender Text bleibt Zeichen für Zeichen
+            return 0
         try:
             text = self.result_text.get("1.0", "end-1c")
             edits = br.stt_woerter_edits(text)
@@ -3701,6 +3704,8 @@ class RaKScribeApp(ctk.CTk):
         Aufnahme/Pause/Verarbeitung/Mammo-Maske: eine laufende Ergänzung fügt an gemerkten Stellen ein, Restructure
         verwirft bei „währenddessen geändert“ – dann in 1 s erneut versuchen. → True, wenn etwas geändert wurde."""
         self._nummern_after = None
+        if self._nd_wortgleich():            # bestehender Befund aus der Vidierliste: nummeriert nur nachdiktat.py
+            return False
         if not sofort and (self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING)
                            or getattr(self, "_maske_lauf", False) or getattr(self, "_erg_offen", 0)):
             try:
@@ -4766,6 +4771,9 @@ class RaKScribeApp(ctk.CTk):
         liste = self._cas_kanal.leistungen_lesen(self._cas)
         if liste is None:
             return
+        if getattr(self._cas, "bestand", None) is not None and not getattr(self, "_nb_fall_an", False):
+            liste = self._cas.bestand["vorher"]       # alte Ansicht/Kompakt: Weg wie bisher (nachdiktat nur in Nur Befund)
+            self._cas.nachbefund, self._cas.bestand = getattr(liste, "nachbefund", None), None
         self._cas.leistungen = liste
         log(f"[CAS] Leistungen {self._cas.nr}: " + (", ".join(
             f"{l.get('kurz')}({'-' if l.get('ohne_vorlage') else (l.get('vorlage') or '?')})" for l in liste) or "keine"))
@@ -4779,6 +4787,9 @@ class RaKScribeApp(ctk.CTk):
         self._cas_band_zeigen()
         self._ibl_geruest_pruefen()             # v3.14.0: mit den Leistungen bekommt das Gerüst die richtigen Titel
         self._maske_pruefen()                   # v3.15.0: Mammographie-Leistung → Mammo-Maske
+        if getattr(self, "_nb", None) is None and getattr(self._cas, "bestand", None) is not None:
+            # kaiscribe-nachdiktat-vidierliste-n1: Leistung ohne Vorlage – der bestehende Befund wird trotzdem gezeigt
+            self._nb_geruest(self._cas, _types.SimpleNamespace(intern="", ibl=None, text="", hinweise=[]))
         if getattr(self, "_nb", None) is None:  # kaiscribe-nur-befund-exe-n1: kein Gerüst (Mammo/DEXA/…) → alte Ansicht
             self._nb_ohne_geruest()
         self._plaza_mitlauf("offen")            # kaiscribe-geruest-n2: Plaza-Mitlauf (nur Protokoll, Hintergrund)
@@ -5447,6 +5458,9 @@ class RaKScribeApp(ctk.CTk):
                                          command=self._nb_ziel_umschalten, **kopf_kw)
         if self._nb_schreibraum_an():
             self.nb_ziel_btn.pack(side="right", padx=(6, 0))
+        self.nb_neu_btn = ctk.CTkButton(self.nb_kopf, text="Befund neu", width=100, command=self._nd_befund_neu, **kopf_kw)
+        _Tipp(self.nb_neu_btn, "Alles neu diktieren: leeres Gerüst aus allen Leistungen\nDer bisherige Befund wird erst mit EOL "
+                               "ersetzt\nSprache: „Befund neu“ · „Rückgängig“ holt ihn zurück")
         _Tipp(self.nb_ziel_btn, "Ziel dieses Befunds: Vidierliste oder Schreibraum\nbleibt als Ihre Einstellung gemerkt "
                                 "(alle PCs)\nSprache: „Zur Korrektur“ / „Direkt vidieren“")
         self.nb_notiz_label = ctk.CTkLabel(rc, text="", font=(UI_FONT, 12, "bold"), text_color=WARN_AMBER, anchor="w",
@@ -5559,6 +5573,10 @@ class RaKScribeApp(ctk.CTk):
             if s is not None:
                 self.nb_ziel_btn.configure(text=_nbf.ZIEL_NAME.get(s.ziel, s.ziel),
                                            text_color=WARN_AMBER if s.ziel == _nbf.ZIEL_SCHREIBRAUM else TEXT_PRIMARY)
+            if self._nd_wortgleich():      # kaiscribe-nachdiktat-vidierliste-n1: nur bei bestehendem Befund
+                self.nb_neu_btn.pack(side="right", padx=(6, 0))
+            else:
+                self.nb_neu_btn.pack_forget()
             knopf = self.nb_knoepfe.get("fertig")
             if knopf is not None:     # ⏎ grau, solange noch eingearbeitet wird (EOL wird dann vorgemerkt)
                 knopf.configure(text_color=TEXT_MUTED if (offen or z == _js.PROCESSING) else READY_GREEN)
@@ -5618,7 +5636,8 @@ class RaKScribeApp(ctk.CTk):
             s = _nbs.Sitzung(g.intern, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(), ibl_saetze,
                              ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
                                    else _nbf.ZIEL_VIDIERLISTE), senf=self._nb_senf(), vorbefund=vb,
-                             leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr, bild=self._senf_bild())
+                             leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr, bild=self._senf_bild(),
+                             **self._nd_sitzung(a, g, ibl_saetze))
             st = s.start()
         except Exception:
             log_exception("[NURBEFUND] Sitzung nicht gestartet – alte Ansicht")
@@ -5634,9 +5653,73 @@ class RaKScribeApp(ctk.CTk):
             self._stand_erst = self._ibl_geruest_text
         log(f"[NURBEFUND] {a.nr} ({kz}): Nur Befund an – Gerüst {len(st.text)} Zeichen, Ziel {s.ziel}, "
             f"Senf {'ja' if s.senf else 'nein'}, Vorbefund {'ja' if vb else 'nein'}")
+        if st.nachdiktat:
+            self._kurzhinweis(st.hinweise[0], 8000)
+            return True
         self._kurzhinweis("Nur Befund: Befund steht schon da – diktieren Sie nur Abweichungen · Pause/Stopp = einarbeiten"
                           " · ⏎/EOL = fertig", 6000)
         return True
+
+    # ── kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026 „Ja so bauen“): Befund aus der Vidierliste ändern ──
+    def _nd_sitzung(self, a, g, ibl_saetze):
+        """Zusatz für die Sitzung: bestehender Befund + Gerüst aus ALLEN Leistungen („Befund neu“). {} = wie bisher."""
+        b = getattr(a, "bestand", None)
+        if b is None:
+            return {}
+        if not b.get("offen"):
+            return {"bestand": b, "neu": {"intern": g.intern, "cas": self._cas_hinweis_fuer_lauf(), "ibl_saetze": ibl_saetze,
+                                          "leistungen": list(a.leistungen or [])}}
+        alle = list(b["alle"])
+        cas = _cv.CasHinweis(alle, RADIOLOGY_TEMPLATES)
+        bs = _ibl.aus_liste([dict(x) for x in (a.ibl_alle or [])]) if a.ibl_alle and self._ibl_an() else []
+        ik = _ibl.IblKontext(bs, cas_leistungen=alle) if bs else None
+        ctx = _pipeline_kontext(cas, ik if ik else None, a)
+        ctx.log = log
+        n = _ng.geruest(alle, RADIOLOGY_TEMPLATES, ctx, bs if ik else None)
+        return {"bestand": b, "neu": {"intern": n.intern if n is not None else "", "cas": cas, "leistungen": alle,
+                                      "ibl_saetze": [z for zs in (n.ibl.eingesetzt.values() if n is not None and n.ibl is not None
+                                                                  else []) for z in zs]}}
+
+    def _nd_info(self):
+        """Stand.nachdiktat der offenen Sitzung ({} = kein bestehender Befund)."""
+        s = getattr(self, "_nb", None)
+        return (getattr(getattr(s, "stand", None), "nachdiktat", None) or {}) if s is not None and self._nb_aktiv() else {}
+
+    def _nd_wortgleich(self):
+        """Steht der bestehende Befund im Feld? Dann ändert kein Automatismus etwas daran (Nummern, Satzzeichen, IB Lab)."""
+        i = self._nd_info()
+        return bool(i) and not i.get("neu")
+
+    def _nd_befund_neu(self):
+        if self._nd_info():
+            self._nb_schritt(_nbs.ereignis_aus("Befund neu."), "Knopf Befund neu")
+
+    def _nd_eol(self, text):
+        """EOL mit bestehendem Befund → (weiter?, Text, Felder für „fertig“). None = kein bestehender Befund (Weg wie bisher).
+        Nichts geändert → Auftrag zurück ohne Text; vidiert → nichts abgelegt, der Text bleibt stehen."""
+        i = self._nd_info()
+        if not i:
+            return None
+        e = _nd.eol(i, text)
+        log(f"[CAS] EOL Nachdiktat: {e['aktion']}" + (f" ({e['korrektur']['art']})" if e.get("korrektur") else ""))
+        if e["aktion"] == "gesperrt":
+            self._kurzhinweis("⚠ " + e["hinweis"], 12000)
+            return False, text, {}
+        if e["aktion"] == "nichts":
+            nr = self._cas.nr
+            try:
+                self._cas_kanal.antworten(self._cas, "abgebrochen", grund="ohne_aenderung")
+            except OSError:
+                log_exception("[CAS] Rückgabe ohne Änderung nicht gemeldet")
+            self._job.ereignis("eol")
+            self._cas_beenden()
+            self._felder_leeren()
+            self._bestaetigung_zeigen(f"✓  {nr}: nichts geändert – der Befund bleibt, wie er ist")
+            self._nach_cas_minimieren()
+            return False, text, {}
+        if e.get("hinweis"):
+            self._nd_nachricht = e["hinweis"]
+        return True, e["text"], ({"korrektur": e["korrektur"]} if e["aktion"] == "korrektur" else {})
 
     def _nb_vorbefund_nachgekommen(self, a, vb):
         """kaiscribe-rh58-mammo-vb-fehlt-n1 (RH58/RH74 18.12.2026, Georg: „kein Vorbefund übernommen“, obwohl Vorschlag und
@@ -5744,7 +5827,7 @@ class RaKScribeApp(ctk.CTk):
         try:
             if kompakt:       # kp-evolution-kompakt-n1: Kompakt-Feld (nummeriert, eine Leerzeile zwischen Untersuchungen)
                 anzeige = _kp.kette_anzeige(anzeige)
-            edits = br.nummern_edits(anzeige, None)
+            edits = [] if st.nachdiktat and not st.nachdiktat.get("neu") else br.nummern_edits(anzeige, None)
             if edits:
                 anzeige = br.edits_anwenden(anzeige, edits)
         except Exception:
@@ -6131,10 +6214,12 @@ class RaKScribeApp(ctk.CTk):
         s.eol.vorgemerkt = False
         return False
 
-    def _eol_extra(self):
+    def _eol_extra(self, korrektur=None):
         """Zusatz-Felder der fertig-Antwort: Nur Befund (Ziel/Notizen) + kaiscribe-nachbefund-n1 „nachbefund“ {befundet,
         offen} – die Brücke hängt den Nachtrag an den vorhandenen Befund an (ältere Brücken übergehen die Felder)."""
         extra = self._nb_eol_extra()
+        if korrektur:                        # kaiscribe-nachdiktat-vidierliste-n1: ersetzt die gelesene Fassung (Prüfsumme)
+            return dict(extra or {}, korrektur=korrektur)
         st = getattr(getattr(self, "_cas", None), "nachbefund", None)
         nb = st.eol_extra() if st is not None else None
         if nb:
@@ -6229,7 +6314,10 @@ class RaKScribeApp(ctk.CTk):
     def _nb_menue(self):
         m = tk.Menu(self, tearoff=0, bg=BGC_ELEV, fg=TEXT_PRIMARY, activebackground=BGC_CARD, activeforeground="#FFFFFF",
                     selectcolor=MENU_HAKEN, bd=0, font=(UI_FONT, 11))
-        m.add_command(label="Reset (Gerüst des Falls)", command=self._nb_zuruecksetzen)
+        if self._nd_wortgleich():
+            m.add_command(label="Befund neu (alles neu diktieren)", command=self._nd_befund_neu)
+        m.add_command(label="Reset (bestehender Befund)" if self._nd_info() else "Reset (Gerüst des Falls)",
+                      command=self._nb_zuruecksetzen)
         m.add_command(label="Clear all", command=self.befund_leeren)
         m.add_command(label="Restructure", command=self.befund_umbauen)
         m.add_separator()
@@ -6454,6 +6542,8 @@ class RaKScribeApp(ctk.CTk):
         einen Befund, der in DIESEM Auftrag entstanden ist (Text von vorher, z. B. nach „Abbrechen“ stehen geblieben,
         bekommt die Werte erst beim nächsten INS, nie per Knopf)."""
         a = getattr(self, "_cas", None)
+        if self._nd_wortgleich():            # im bestehenden Befund setzt niemand Werte nach
+            return []
         if (a is None or getattr(self, "_ibl_lauf_auftrag", None) != a.auftrag_id
                 or not self.result_text.get("1.0", "end-1c").strip()
                 or self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING)):
@@ -8034,16 +8124,23 @@ class RaKScribeApp(ctk.CTk):
             return
         self._ibl_eol_ok = False
         text = self._nb_pruef_eol(text)   # kaiscribe-senf-korrigieren-pruefzeile-n1: ⚠-Zeilen nie nach CAS
-        text = _cas.titel_sichern(text)   # kaiscribe-georg-2011-n1 (RH 67): Titel auch ohne „## “ als Überschrift
-        text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))   # kaiscribe-nummern-zeller-n1: CAS-Brief lückenlos
-        text = br.stt_woerter_befund(text)   # kaiscribe-punkt-satzende-n1: letzte Stelle vor der Brücke (Feld schon in _eol_vorbereiten)
+        wortgleich = self._nd_wortgleich()
+        nd = self._nd_eol(text)              # kaiscribe-nachdiktat-vidierliste-n1 (None = kein bestehender Befund)
+        if nd is not None:
+            weiter, text, nd_extra = nd
+            if not weiter:
+                return
+        if not wortgleich:                   # im bestehenden Befund bleibt jedes Zeichen, wie es ist
+            text = _cas.titel_sichern(text)   # kaiscribe-georg-2011-n1 (RH 67): Titel auch ohne „## “ als Überschrift
+            text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))   # kaiscribe-nummern-zeller-n1: CAS-Brief lückenlos
+            text = br.stt_woerter_befund(text)   # kaiscribe-punkt-satzende-n1: letzte Stelle vor der Brücke (Feld schon in _eol_vorbereiten)
         pcm = self._cas_pcm()
         self._ibl_eol_pruefen(text)
         try:
             test = self._cas_test or text == _cas.TESTBEFUND
             self._cas_kanal.ergebnis_schreiben(a, text, pcm, self.samplerate, test=test,
                                                nachvollzug=None if test else getattr(self, "_cas_nachvollzug", None),
-                                               extra=self._eol_extra())   # kaiscribe-nur-befund-exe-n1: Ziel/Notizen
+                                               extra=self._eol_extra((nd[2] if nd else {}).get("korrektur")))   # kaiscribe-nur-befund-exe-n1: Ziel/Notizen
         except OSError as e:
             log_exception("[CAS] Ergebnis nicht geschrieben")
             kopiert = self.copy_formatted_report()
@@ -8064,7 +8161,8 @@ class RaKScribeApp(ctk.CTk):
         self._job.ereignis("eol")
         self._cas_beenden()
         self._felder_leeren()
-        self._kurzhinweis(f"An CAS übergeben: Diktat {a.nr} – bereit", 6000)
+        self._kurzhinweis(getattr(self, "_nd_nachricht", "") or f"An CAS übergeben: Diktat {a.nr} – bereit", 6000)
+        self._nd_nachricht = ""
         titel = befund_titel(text)
         self._bestaetigung_zeigen(f"✓  An CAS übergeben: {a.nr}" + (f"  ·  {titel}" if titel else ""))
         self._nach_cas_minimieren()
@@ -8891,6 +8989,7 @@ def init_runtime():
     for w in CFG.warnungen:
         print(f"[INIT] WARNUNG: {w}")
     LLM_PROVIDER, LLM_MODEL, API_KEY = CFG.llm_provider, CFG.llm_model, CFG.api_key
+    _nd.AN_ORDI = list(getattr(CFG, "nachdiktat", []) or [])   # kaiscribe-nachdiktat-vidierliste-n1 (Standard aus)
     _nachb.AN = list(getattr(CFG, "nachbefund", ["rg"]))   # kaiscribe-nachbefund-n1: Kürzel (Standard rg, aus = niemand)
     _ns.einstellen(CFG.nervensono)    # kaiscribe-nervensono-n1: Arzt-Schalter Nervendiktat (rg an, kp aus)
     print(f"[INIT] Konfiguration: LLM {LLM_PROVIDER} / {LLM_MODEL}")

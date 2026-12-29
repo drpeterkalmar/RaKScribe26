@@ -1855,6 +1855,13 @@
    "rg"
   ]
  },
+ "nachdiktat": {
+  "_doc": "kaiscribe-nachdiktat-vidierliste-n1 (Georg Riegler 29.12.2026 06:34 „Ja so bauen“): geschriebener, nicht vidierter Befund aus der Vidierliste – aktueller Text steht schon da, nur die Änderung diktieren, „Befund neu“ = leeres Gerüst, EOL ersetzt die alte Fassung (source_code/nachdiktat.py). uebung = angemeldete Kürzel in der Übung; Ordi: config.ini NACHDIKTAT (Standard aus). Rückweg: uebung leeren.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": []
+ },
  "ganzes_diktat": {
   "_doc": "kaiscribe-ganzes-diktat-n1 (Georg Riegler 25.12.2026 19:47 „Versetz dich in meine Lage ich diktiere und du sollst einen schönen befund rausbekommen“, 20:00 „Wichtig ist primär das die Struktur steht und immer funktioniert“): die KI liest das GANZE Diktat und füllt das Gerüst (ganzes_diktat.py); Titel/Reihenfolge/Nummerierung macht der Code, danach harte Prüfung ohne KI, ein Reparaturversuch, sonst Prüfzeile im Schreibraum. uebung/ordi = Kürzel je Ort. Ordi erst mit Georgs Ja; kp nur mit Peters Wort. teile = nur Übung: angesagte Untersuchungen/Regionen gleichzeitig rechnen (kaiscribe-gross-schnell-n1, Karte #949). Rückweg: Kürzel herausnehmen (dann regelbasierter Weg wie 3.35.84).",
   "uebung": [

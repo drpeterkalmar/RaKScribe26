@@ -102,6 +102,9 @@ class Config:
     # der Brücke aus der CAS-Datenbank), Hinweis „… bereits befundet am …“. Je Kürzel (Georg 17.12. 14:00: rg an, kp aus):
     # NACHBEFUND = rg (Standard) | kp, rg | alle | aus (→ wie bisher, alle Leistungen).
     nachbefund: List[str] = field(default_factory=lambda: ["rg"])   # Kürzel; „alle“ = ["*"]; aus = []
+    # kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026): bestehenden Befund aus der Vidierliste per Diktat ändern
+    # (nachdiktat.py; braucht die Brücke mit Schalter „nachdiktat“). NACHDIKTAT = aus (Standard) | rg | alle.
+    nachdiktat: List[str] = field(default_factory=list)
     # Phase 2 (Plaza-Mitlauf, 1 Woche nur protokollieren): Pfad der Serienliste des Tages (VM-Export, nur lesen); leer = aus
     plaza_mitlauf: str = r"X:\KaiScribe\Daten\plaza"
     # kaiscribe-stt-tagesdeckel-n1 (Peter 24.11.2026): harter Tagesdeckel Google-Spracherkennung je PC in Minuten Audio
@@ -290,6 +293,9 @@ def load_config(path):
     if "NACHBEFUND" in sek:              # kaiscribe-nachbefund-n1: an (Standard) | aus (Rückweg: Gerüst aus allen Leistungen)
         roh = str(sek.get("NACHBEFUND", "") or "").strip().lower()
         cfg.nachbefund = ["*"] if roh in ("alle", "*", "an", "ja") else _senf.kuerzel_liste(roh, standard=())
+    if "NACHDIKTAT" in sek:              # kaiscribe-nachdiktat-vidierliste-n1: aus (Standard) | rg | alle
+        roh = str(sek.get("NACHDIKTAT", "") or "").strip().lower()
+        cfg.nachdiktat = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())
     if "GERUEST_AUS" in sek:             # kaiscribe-geruest-unauffaellig-plaza-n1: rg | alle | (leer = niemand)
         roh = str(sek.get("GERUEST_AUS", "") or "").strip().lower()
         cfg.geruest_aus = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())

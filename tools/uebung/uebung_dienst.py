@@ -31,6 +31,7 @@ Protokoll: nur Zähler (zaehler.json), nie Inhalte.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import mimetypes
 import os
@@ -272,7 +273,54 @@ class Dienst:
         erg["fassung"] = fassung
         return erg
 
-    def nur_befund(self, tag, fid, ereignisse, version=None, basis="", kuerzel="", antworten=None):
+    # ── kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026 „Ja so bauen“): Fall „kommt aus der Vidierliste“ ──
+    def _roh(self, tag, fid):
+        return next((r for r in ((self._json_tag(tag, "roh.json") or {}).get("faelle") or [])
+                     if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
+
+    def bestand(self, tag, fid, kuerzel):
+        """Geschriebener Befund dieses Falls → {text, pruefsumme, stand, datum, quelle, beispiel} oder None: Beispielfall mit
+        eigenem Text (roh.json „bestand“, bleibt immer gleich – beliebig oft übbar), sonst die eigene letzte Abgabe."""
+        b = self._roh(tag, fid).get("bestand")
+        if isinstance(b, dict) and str(b.get("text") or "").strip():
+            text, stand, datum, beispiel = str(b["text"]), dict(b.get("stand") or {}), str(b.get("datum") or ""), True
+        else:
+            ab = self.abgaben.get((kuerzel, tag, fid))
+            if not ab or not str(ab.get("befund") or "").strip():
+                return None
+            text, stand, datum, beispiel = str(ab["befund"]), {"geschrieben": True}, "", False
+        return {"text": text, "pruefsumme": hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:16], "stand": stand,
+                "datum": datum, "quelle": "cas" if beispiel else "kaiscribe", "beispiel": beispiel}
+
+    def bestand_an(self, kuerzel, version=None):
+        """Schalter der gewählten Fassung (nachdiktat.an): Knopf „Aus Vidierliste öffnen“ zeigen?"""
+        quelle, _f = self.ks_quelle(version)
+        return bool(quelle) and BK.fassung(quelle).nachdiktat_an(kuerzel)
+
+    def nachdiktat_abgabe(self, tag, fid, kuerzel, befund, ereignisse, basis, version, antworten, gelesen):
+        """EOL mit bestehendem Befund (nachdiktat.eol der Fassung + Prüfung der Brücke unmittelbar vor dem Ablegen) →
+        (Text | None, Fehlertext, HTTP-Code). None + 200 = nichts geändert."""
+        st = self.nur_befund(tag, fid, ereignisse, version, basis=basis, kuerzel=kuerzel, antworten=antworten, bestand=gelesen)
+        info = (st or {}).get("nachdiktat")
+        if not info:
+            return befund, "", 200                  # Fassung ohne Nachdiktat / ausgenommen → Abgabe wie bisher
+        quelle, _f = self.ks_quelle(version)
+        e = BK.fassung(quelle).nachdiktat_eol(info, befund)
+        if e["aktion"] == "nichts":
+            return None, e["hinweis"], 200
+        if e["aktion"] == "gesperrt":
+            return None, e["hinweis"], 409
+        jetzt = self.bestand(tag, fid, kuerzel) or {}
+        if str(jetzt.get("text") or "").strip() != str(gelesen).strip():
+            if str(jetzt.get("text") or "").strip() == e["text"].strip():
+                return None, "Dieser Befund liegt schon so da", 200
+            return None, "Der Befund wurde inzwischen geändert – nichts abgelegt, bitte den Fall neu öffnen", 409
+        text = e["text"]
+        if e["aktion"] == "nachbefund":              # die Brücke hängt den Nachtrag unten an den vorhandenen Befund
+            text = info["alt"] + "\n\n\n" + text
+        return text, e.get("hinweis") or "", 200
+
+    def nur_befund(self, tag, fid, ereignisse, version=None, basis="", kuerzel="", antworten=None, bestand=None):
         """kaiscribe-grundgeruest-bau-a: Befund rechts in der Nur-Befund-Ansicht (rg) mit nur_befund der Fassung (wie die
         EXE, ohne Modell) → dict (maskiert) oder None. ziel_start = zuletzt gemerkte Einstellung des Kürzels."""
         quelle, fassung = self.ks_quelle(version)
@@ -304,6 +352,11 @@ class Dienst:
             kw["geschlecht"] = str(roh["geschlecht"])
         if kuerzel and "birads" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # birads-auswahl-n1 (Fassung entscheidet)
             kw["birads"] = self.birads_katalog()
+        if bestand and "bestand" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # nachdiktat-vidierliste-n1
+            da = self.bestand(tag, fid, kuerzel) or {}
+            kw["bestand"] = {"text": str(bestand), "pruefsumme": hashlib.sha256(str(bestand).strip().encode("utf-8")).hexdigest()[:16],
+                             "stand": da.get("stand") or {}, "datum": da.get("datum") or "", "quelle": da.get("quelle") or "cas",
+                             "ibl": kette.get("ibl")}
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=mk or str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
@@ -315,6 +368,8 @@ class Dienst:
             for x in ("grau", "diktiert", "gekoppelt", "rot", "standard"):
                 erg[x] = []
         erg["text"] = t
+        if isinstance(erg.get("nachdiktat"), dict):
+            erg["nachdiktat"] = dict(erg["nachdiktat"], offen=K.anzeige_maske(str(erg["nachdiktat"].get("offen") or ""), namen, geb))
         erg.pop("intern", None)
         for x in ("hinweise", "notizen", "meldungen", "stt_hinweise"):
             erg[x] = [K.anzeige_maske(str(h), namen, geb) for h in erg.get(x) or []]
@@ -504,7 +559,7 @@ class Dienst:
         os.makedirs(os.path.dirname(p), exist_ok=True)
         sp.speichern(p, d)
 
-    def sp_abgabe(self, tag, fid, kuerzel, befund, ereignisse, basis="", version=None, antworten=None):
+    def sp_abgabe(self, tag, fid, kuerzel, befund, ereignisse, basis="", version=None, antworten=None, bestand=None):
         """Nur-Befund-Abgabe → neue Fassung im Schreibarbeitsplatz (Bereiche aus nur_befund, wenn das Feld = Rechenstand,
         sonst Herkunft über den Satz-Vergleich). → Version oder None."""
         sp = self.sp_modul(version)
@@ -512,7 +567,7 @@ class Dienst:
             return None
         stand = None
         try:
-            st = self.nur_befund(tag, fid, ereignisse, version, basis=basis, kuerzel=kuerzel, antworten=antworten)
+            st = self.nur_befund(tag, fid, ereignisse, version, basis=basis, kuerzel=kuerzel, antworten=antworten, bestand=bestand)
             if st and st.get("text", "").strip() == befund.strip():
                 stand = {k: st.get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen", "ganzes_diktat")
                          if k != "ganzes_diktat" or st.get(k)}
@@ -686,7 +741,7 @@ def _ereignisse(ev):
                 return None
             out.append(k)
             continue
-        if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen", "pruef_weg"):
+        if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen", "pruef_weg", "nd_neu"):
             return None
         x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}
         if x["art"] == "pruef_weg":            # kaiscribe-senf-korrigieren-pruefzeile-n1: × an einer roten Prüfzeile
@@ -877,7 +932,8 @@ class Handler(BaseHTTPRequestHandler):
                        "alter": f.get("alter"), "geschlecht": f.get("geschlecht"), "art": K.fall_arten(f),
                        "abgegeben": (k, tag, f["id"]) in d.abgaben or self._abgabe_datei(tag, k, f["id"]) is not None,
                        "korrigiert": (k, tag, f["id"]) in d.abgaben
-                       and os.path.isfile(self._korrektur_pfad(d.abgaben[(k, tag, f["id"])]))}
+                       and os.path.isfile(self._korrektur_pfad(d.abgaben[(k, tag, f["id"])])),
+                       **({"vidierliste": str(f["vidierliste"])} if f.get("vidierliste") else {})}   # nachdiktat: Beispielfall
                       for f in s.get("faelle") or [] if not art or art in K.fall_arten(f)]   # ordi-setting-n1: kp UND rg
             return self._json(200, {"tag": tag, "variante": var, "faelle": faelle, "senf_fehlt": s.get("senf_fehlt", 0),
                                     "art": art or None})
@@ -894,6 +950,11 @@ class Handler(BaseHTTPRequestHandler):
             v = self._version_der_anfrage(k)
             return self._json(200, {"tag": tag, "variante": var,
                                     "fall": K.fall_mit_geruest(K.fall_ohne_loesung(f), d.geruest(tag, v), k, v)})
+        if pfad == "/api/bestand":                    # nachdiktat-vidierliste-n1: geschriebener Befund zum Ändern
+            if not d.bestand_an(k, self._version_der_anfrage(k)):
+                return self._json(409, {"fehler": "in dieser Version nicht eingeschaltet"})
+            b = d.bestand(tag, fid, k)
+            return self._json(200, b) if b else self._json(404, {"fehler": "noch kein geschriebener Befund"})
         if pfad == "/api/loesung":
             ab = d.abgaben.get((k, tag, fid))
             if not ab:
@@ -1117,11 +1178,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(404, {"fehler": "fall"})
             try:
                 erg = d.nur_befund(tag, fid, ereignisse, self._version_der_anfrage(k, body), basis=basis, kuerzel=k,
-                                   antworten=antworten)
+                                   antworten=antworten, bestand=str(body.get("bestand") or "")[:60000])
             except Exception as ex:   # noqa: BLE001
                 return self._json(500, {"fehler": "nurbefund", "art": type(ex).__name__})
             if erg is None:
                 return self._json(409, {"fehler": "kein Gerüst"})
+            if erg.get("nachdiktat"):               # der Browser braucht nur die Schalter, den Text hat er schon
+                erg["nachdiktat"] = {x: erg["nachdiktat"].get(x) for x in ("aktiv", "neu", "gesperrt")}
             return self._json(200, erg)
         if u.path == "/api/birads":                # kaiscribe-birads-auswahl-n1: Knopf „BI-RADS ein/aus“, je Kürzel gemerkt
             if not isinstance(body.get("an"), bool):
@@ -1144,6 +1207,20 @@ class Handler(BaseHTTPRequestHandler):
             f = d.fall(tag, var, fid, k)
             if not f:
                 return self._json(404, {"fehler": "fall"})
+            gelesen, nd_hinweis = str(body.get("bestand") or "")[:60000], ""
+            if gelesen.strip():                      # nachdiktat-vidierliste-n1: bestehenden Befund ändern (Prüfung wie die Brücke)
+                ev = _ereignisse(body.get("ereignisse") or [])
+                if ev is None:
+                    return self._json(400, {"fehler": "eingabe"})
+                try:
+                    neu, nd_hinweis, code = d.nachdiktat_abgabe(tag, fid, k, befund, ev, str(body.get("basis") or "")[:60000],
+                                                                self._version_der_anfrage(k, body),
+                                                                _nb_antworten(body.get("antworten")) or None, gelesen)
+                except Exception as ex:   # noqa: BLE001
+                    return self._json(500, {"fehler": "nachdiktat", "art": type(ex).__name__})
+                if neu is None:
+                    return self._json(code, {"fehler": nd_hinweis} if code != 200 else {"ok": False, "nichts": True, "hinweis": nd_hinweis})
+                befund = neu
             try:
                 ordner = d.ablage_ordner(tag, k)
             except OSError:
@@ -1181,11 +1258,12 @@ class Handler(BaseHTTPRequestHandler):
                 if ev is not None:
                     try:
                         sp_v = d.sp_abgabe(tag, fid, k, befund, ev, str(body.get("basis") or "")[:60000], version,
-                                           antworten=_nb_antworten(body.get("antworten")) or None)
+                                           antworten=_nb_antworten(body.get("antworten")) or None, bestand=gelesen)
                     except (OSError, ValueError):
                         sp_v = None
             return self._json(200, {"ok": True, "ablage": os.path.basename(stamm) + ".docx", "versuch": n,
-                                    "version": version, **({"sp_version": sp_v} if sp_v else {})})
+                                    "version": version, **({"sp_version": sp_v} if sp_v else {}),
+                                    **({"befund": befund, "hinweis": nd_hinweis} if gelesen.strip() else {})})
         if u.path == "/api/schreibplatz/aktion":
             # grundgeruest-bau-c §12: öffnen (Schreibkraft) / erledigt / Rückfrage an Arzt / Nachdiktat nach EOL (Sperre)
             tag, fid, art = str(body.get("tag") or ""), str(body.get("id") or ""), str(body.get("aktion") or "")
