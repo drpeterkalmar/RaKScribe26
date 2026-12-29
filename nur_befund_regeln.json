@@ -511,6 +511,13 @@
    "rg"
   ]
  },
+ "mammo_befundkonstanz": {
+  "_doc": "kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026 09:33/10:03 „Bauen“): Brustfall mit Mammographie – diktierte Befundkonstanz (alle Formeln wie sonst) → „Im Vergleich zum <Datum des Vorbefunds> Befundkonstanz.“ vorn im Absatz Mammographie, danach der Vorbefund wörtlich; ein diktiertes Datum gilt, ohne Datum „zur Voruntersuchung“; nie ein Vergleich im Ergebnis, nie zwei Vergleiche. Die Zeile „Prüfen: Vorbefund vom … übernommen“ steht nie im Befund, die Herkunft klein daneben. Ohne passenden Vorbefund bleibt „Befund bitte diktieren“. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus).",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": []
+ },
  "tagesliste_ordi": {
   "_doc": "§9 Tagesliste „alter Wortlaut → Standard“ auch aus der Ordi (kaiscribe-besprochenes-bauen-n3, Georg 12.12.2026 „am Ende des Tages schickst du uns eine Liste“): die EXE sammelt beim „Unverändert zur Voruntersuchung“ jede Standardisierung maskiert (nur Wortlaut + Fall-Kennung mit Prüfsumme, keine Nr/Namen) in X:\\KaiScribe\\Daten\\tagesliste\\<Tag>_<PC>.json – gleiches Format wie die Übung (teil_b). Abends EINE Liste aus Übung + Ordi (tools/uebung/tagesliste_vorbefund.py, auf der VM: vm_uebung.py tagesliste). kuerzel = Ärzte, deren EXE sammelt (rg an; kp an seit kaiscribe-kp-evolution-kompakt-n1 – „Unverändert zur Voruntersuchung“ geht bei kp über die Kompakt-Kette).",
   "kuerzel": [

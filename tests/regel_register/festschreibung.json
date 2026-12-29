@@ -291,6 +291,7 @@
   "lektor-schalter-aus",
   "lernen-w47-hws-titel",
   "listhesis-stellung-normalsatz",
+  "mamma-befundkonstanz",
   "mamma-oeffnen",
   "mammo-sono-im-befund",
   "mehrfach-untersuchung",
@@ -1163,32 +1164,32 @@
    "vermerk": ""
   },
   "NB-MAMMO-OEFFNEN": {
-   "fp": "2ab2c5ed86dc6c7c",
-   "vermerk": ""
+   "fp": "6432709b1a30aa6c",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-NUR-MAMMOGRAPHIE": {
-   "fp": "6f5efecadf5e95ce",
-   "vermerk": ""
+   "fp": "6660f14c6aa13358",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-DIKTAT-SONO": {
-   "fp": "79a434d1625e0c42",
-   "vermerk": ""
+   "fp": "490e81f5901cd46d",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-BIRADS4": {
-   "fp": "438ce5a1e3a244dd",
-   "vermerk": ""
+   "fp": "2ab7096357546bfb",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-NEU-OHNE-BIRADS": {
-   "fp": "079837afdc663e65",
-   "vermerk": ""
+   "fp": "0b3575ad3cc413db",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-UNVERAENDERT": {
-   "fp": "291d88f9e5b80048",
-   "vermerk": ""
+   "fp": "39c410b9e42800ac",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-ERGEBNIS-DIKTIERT": {
-   "fp": "47a4e148d0ea75e6",
-   "vermerk": ""
+   "fp": "76e9536b3692cc77",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-VB-BIRADS3": {
    "fp": "ecfad2655f502ad6",
@@ -1271,12 +1272,12 @@
    "vermerk": ""
   },
   "NB-MAMMO-RH58-VB-UEBER-SONO": {
-   "fp": "ef9190bb4dee3aeb",
-   "vermerk": ""
+   "fp": "c34df8fbbc428376",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-RH74-UNVERAENDERT": {
-   "fp": "02380b7350d311ed",
-   "vermerk": ""
+   "fp": "4221b681999ecab5",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“, Befundkonstanz mit Datum (nur Übung rg)"
   },
   "NB-MAMMO-OHNE-VB-GRUND": {
    "fp": "1e8e9621dbc845e9",
@@ -6623,12 +6624,12 @@
    "vermerk": ""
   },
   "MO-FREMDER-FALL-OEFFNEN": {
-   "fp": "2d2af14e6b50a577",
-   "vermerk": ""
+   "fp": "12b0497d57e823b5",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“ (nur Übung rg)"
   },
   "MO-FREMDER-FALL-DIKTAT": {
-   "fp": "e9f7ba6afe7f483e",
-   "vermerk": ""
+   "fp": "8e1720677f232bf5",
+   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“ (nur Übung rg)"
   },
   "MO-FREMDER-FALL-OHNE-VB": {
    "fp": "03cc257f9c909e1d",
@@ -6636,6 +6637,50 @@
   },
   "MO-FREMDER-FALL-SONO": {
    "fp": "78e828ca4944cee8",
+   "vermerk": ""
+  },
+  "MK-BEFUNDKONSTANZ": {
+   "fp": "699d4ecee2776ba5",
+   "vermerk": ""
+  },
+  "MK-ZWEIMAL-GETRENNT": {
+   "fp": "aeb996bd453a4669",
+   "vermerk": ""
+  },
+  "MK-OHNE-SONO": {
+   "fp": "0a147a538c044eb0",
+   "vermerk": ""
+  },
+  "MK-ALTER-VERGLEICH": {
+   "fp": "f60b37b537a4e495",
+   "vermerk": ""
+  },
+  "MK-EIGENES-DATUM": {
+   "fp": "a31f95e08aab1fa2",
+   "vermerk": ""
+  },
+  "MK-KEIN-DATUM": {
+   "fp": "10b012728042b0f1",
+   "vermerk": ""
+  },
+  "MK-HERD-DAZU": {
+   "fp": "ab1088cb18a9308d",
+   "vermerk": ""
+  },
+  "MK-OHNE-VERGLEICH": {
+   "fp": "54a717b6451deddd",
+   "vermerk": ""
+  },
+  "MK-BIRADS-3": {
+   "fp": "fa1855df02f97573",
+   "vermerk": ""
+  },
+  "MK-VORSCHLAG-AUFFAELLIG": {
+   "fp": "c73bb8cc049f9279",
+   "vermerk": ""
+  },
+  "MK-OHNE-VORBEFUND": {
+   "fp": "98008721b8199f83",
    "vermerk": ""
   }
  },

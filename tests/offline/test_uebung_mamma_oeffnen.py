@@ -75,6 +75,7 @@ with tempfile.TemporaryDirectory() as td:
     # A
     for name, sid in BRUST.items():
         exe = S.exe_ist(fa, dict(copy.deepcopy(SOLL[sid]), kuerzel="rg", art=None, diktat="", ereignisse=[]))["text"]
+        exe = fa.mammo_anzeige(exe, "rg")      # mammo-befundkonstanz-n1: in der Übung (rg) ohne die Zeile „Vorbefund vom … übernommen“
         for arzt in ("rg", "kp", "yy"):
             fid = f"{name}/{arzt}"
             g, st = vor[ids[fid]]["rg"], nb(fid)
@@ -89,9 +90,10 @@ with tempfile.TemporaryDirectory() as td:
             check(f"B {fid}: kein BI-RADS-Wert dazugekommen", set(werte(t1)) <= set(werte(t0)), t1)
             check(f"B {fid}: wie beim eigenen Fall", t1 == nb(f"{name}/rg", SATZ).get("text"), t1)
     for n in ("Screening mit Vorbefund", "Mammo + Sono gemeinsam"):
-        t = nb(f"{n}/kp", SATZ).get("text", "")
-        check(f"B {n}/kp: Vorbefund mit roter Prüfzeile bleibt nach dem ersten Satz", "⚠ Prüfen: Vorbefund vom" in t
-              and "Involutiver Drüsenkörper." in t, t)
+        st = nb(f"{n}/kp", SATZ)
+        t = st.get("text", "")
+        check(f"B {n}/kp: Vorbefund bleibt nach dem ersten Satz, seine Herkunft steht neben dem Befund", "Prüfen: Vorbefund vom" not in t
+              and "Involutiver Drüsenkörper." in t and any(h.startswith("Text stammt vom Vorbefund vom") for h in st["hinweise"]), st)
     for n in ("ohne Vorbefund", "Vorbefund ab BI-RADS 3", "auffälliger Vorschlag"):
         t = nb(f"{n}/kp").get("text", "")
         check(f"A {n}/kp: nur „Befund bitte diktieren“, kein BI-RADS-Wert", "Befund bitte diktieren" in t and "## Ergebnis" not in t

@@ -7954,6 +7954,28 @@
      "nach dem ersten Satz"
     ]
    }
+  },
+  {
+   "id": "mamma-befundkonstanz",
+   "titel": "Übung, Nur Befund, Mammographie (rg): diktierte Befundkonstanz („im Vergleich zur Voruntersuchung Befundkonstanz“, „unverändert“, „idem“, „keine Änderung“ …) → „Im Vergleich zum <Datum der Voruntersuchung> Befundkonstanz.“ zuerst im Absatz Mammographie, danach der Vorbefund wörtlich (auch alte Tippfehler); Sonographie, Ergebnis, ACR und BI-RADS aus dem Vorbefund. Diktiertes Datum gilt (weicht es ab: Hinweis daneben), ohne Datum „zur Voruntersuchung“, nie geraten; alter Vergleich im übernommenen Text wird ersetzt, nie zwei, nie im Ergebnis. Die Zeile „Prüfen: Vorbefund vom … übernommen – bitte prüfen“ steht nie im Befund, „Text stammt vom Vorbefund vom …“ klein daneben. Ohne passenden Vorbefund (keiner, ab BI-RADS 3, auffälliger Vorschlag, Vara ≥ 76) bleibt „Befund bitte diktieren“, nichts wird übernommen.",
+   "quelle": "Georg Riegler 29.12.2026 09:33 (Übung 17.12. RH6) und 10:03 „Bauen“ – kaiscribe-mammo-befundkonstanz-n1",
+   "datum": "2026-12-29",
+   "status": "ergänzt",
+   "nur_rg": "Schalter mammo_befundkonstanz (Übung rg, Ordi leer = aus); kp, Röntgen, Mamma-Sono allein und Sono anderer Regionen unverändert",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def mammo_vergleich("
+    ],
+    "source_code/voruntersuchung.py": [
+     "def vergleich_einsetzen("
+    ],
+    "nur_befund_regeln.json": [
+     "\"mammo_befundkonstanz\""
+    ],
+    "tests/offline/test_mammo_befundkonstanz.py": [
+     "Prüfzeile auf keinem Weg"
+    ]
+   }
   }
  ],
  "verworfen": [

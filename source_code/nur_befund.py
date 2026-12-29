@@ -302,6 +302,22 @@ def birads_auswahl_an(kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
 
 
+def mammo_konstanz_an(kuerzel=None, uebung=None):
+    """kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026): Vergleichssatz mit Datum bei der Mammographie, Prüfzeile
+    „Vorbefund vom … übernommen“ nie im Befund? Schalter mammo_befundkonstanz: „uebung“ (rg), „ordi“ (leer = aus)."""
+    u = uebung if uebung is not None else ((gd.UEBUNG.get() if gd is not None else False) or ng._uebungstexte_an())
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or "").strip().lower()
+    e = regeln().get("mammo_befundkonstanz") or {}
+    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+
+
+def mammo_anzeige(text, kuerzel=None, uebung=None):
+    """Befundtext für jeden Weg nach außen (Anzeige, Abgabe, Korrigieren, Kopie, Druck): ohne die Zeile „Vorbefund vom …
+    übernommen“ (Schalter aus → unverändert)."""
+    import voruntersuchung as vu  # noqa: PLC0415
+    return vu.ohne_marke(text) if text and mammo_konstanz_an(kuerzel, uebung) else text
+
+
 _HF_KLEIN = re.compile(r"⟨([^⟩]*)⟩")
 
 
@@ -1706,7 +1722,7 @@ def _vb_relevant(s):
 
 
 def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(), templates=None, leistungen=None,
-                          je=False, satz=None):
+                          je=False, satz=None, mk=None):
     """§9 „Unverändert zur Voruntersuchung“ (Georg 12.12.: „alles standardisiert“) auf die Abschnitte (alle bzw. nur die
     mit diesen Regionen, „Knie unverändert“): Vorbefund nach Region zerlegt, Sätze im Ordi-Wortlaut (vorbefund_standard,
     fast gleich einem Normalsatz der heutigen Vorlage → Vorlagen-Satz), Titel von heute, Messwerte von heute (IB Lab;
@@ -1715,6 +1731,12 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
     es: aus dem Text abgeleitet) mit Konsistenzprüfung. Mammographie: eigene Regel (voruntersuchung.mammo_uebernehmen).
     → (intern, info) info = {pruef: [Zeilen], standard: [(alt, neu)], abschnitte: n, nachladen: bool}."""
     info = {"pruef": [], "standard": [], "abschnitte": 0, "nachladen": False}
+    if mk and not (isinstance(vb, dict) and (vb.get("brief_gross") or BRIEF_GROSS in str(vb.get("text") or "").lower())):   # kaiscribe-mammo-befundkonstanz-n1: Mammo-Abschnitte zuerst, eigene Regel
+        intern, info["mammo"] = mammo_vergleich(intern, vb, mk, satz, regionen, diktiert, templates, leistungen)
+        if not [t for t in ng._abschnitte(intern) if t["titel"] and t["titel"] != br.RHO_TITEL and not _ist_mammo_teil(t)
+                and (not regionen or cv.regionen(t["titel"]) & set(regionen))]:
+            info["pruef"] += info["mammo"]["pruef"]
+            return intern, info
     text = str((vb or {}).get("text") or "") if isinstance(vb, dict) else ""
     if not text.strip():
         info["pruef"].append(PRUEF + "Keine Voruntersuchung vorhanden – „unverändert“ nicht übernommen")
@@ -1736,6 +1758,9 @@ def unveraendert_anwenden(intern, vb, regionen=None, diktiert=(), ibl_saetze=(),
             continue
         reg = cv.regionen(t["titel"])
         if regionen and not (reg & set(regionen)):
+            continue
+        if mk and "mamma" in reg:
+            info["abschnitte"] += 1
             continue
         sek_text = "\n".join(t["zeilen"])
         if "mamma" in reg and any(vu.ist_geruest_pruefzeile(z) for z in t["zeilen"]):
@@ -2546,11 +2571,44 @@ def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=
 _VGL_DATUM = re.compile(r"^im\s+vergleich\s+zu[rm]?\s+(?:voruntersuchung|voraufnahme|vorbefund)\s+vom\s+\d[\d.\s]*\d\s*,?\s+befund\s?konstanz\.?$", re.I)
 
 
-def _befehl_mit_vorbefund(vorbefund):
+def _befehl_mit_vorbefund(vorbefund, mk=None):
     """„Im Vergleich zur Voruntersuchung vom 03.05.2025 Befundkonstanz.“ ohne vorhandenen Vorbefund ist ein diktierter Satz, kein Befehl:
     er stünde sonst nirgends (kaiscribe-wortlaut-durchsicht-n1, nur Übung)."""
     fehlt = ng._uebungstexte_an() and not (isinstance(vorbefund, dict) and str(vorbefund.get("text") or "").strip())
-    return lambda s: None if fehlt and _VGL_DATUM.match(" ".join((s or "").split())) else globals()["befehl"](s)
+    alt = lambda s: None if fehlt and _VGL_DATUM.match(" ".join((s or "").split())) else globals()["befehl"](s)  # noqa: E731
+    if not mk:
+        return alt
+    import voruntersuchung as vu  # noqa: PLC0415
+
+    def neu(s):
+        b = alt(s)
+        if b is None:
+            v = vu.vergleich_diktat(s)
+            if v and not v["rest"] and (mk["nur"] or v["label"]):
+                return Befehl("unveraendert", regionen=frozenset({"mamma"}) if v["label"] else frozenset())
+        return b
+    return neu
+
+
+def _vu_hinweis(datum):
+    import voruntersuchung as vu  # noqa: PLC0415
+    return vu.marke_hinweis(datum)
+
+
+def _vergleich_teilen(liste, mk):
+    """„Im Vergleich zur Voruntersuchung Befundkonstanz, BI-RADS 2.“ → Vergleich + übriges Diktat (nur Mammographie)."""
+    if not mk:
+        return liste
+    import voruntersuchung as vu  # noqa: PLC0415
+    out = []
+    for s in liste:
+        v = vu.vergleich_diktat(s)
+        if v and v["rest"] and (mk["nur"] or v["label"]):
+            i = s.rstrip(" .!?").lower().rfind(v["rest"].rstrip(".").lower())
+            out += [re.sub(r"[\s,;]+(?:und|sowie|bei)?[\s,;]*$", "", s[:i], flags=re.I) + ".", v["rest"]]
+        else:
+            out.append(s)
+    return out
 
 
 def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
@@ -2561,11 +2619,15 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     Teil B: senf = Senf-Ablage des Falls (§8 „Senf n übernehmen“), vorbefund = Vorbefund der Brücke (§9 „unverändert“),
     leistungen = CAS-Leistungen (Senf-Titel, Mammo)."""
     st = Stand(ziel=ziel_start if ziel_start in ZIELE else None)
-    befehl = _befehl_mit_vorbefund(vorbefund)
+    mk_an = bool(mammo_teile(intern)[1]) and mammo_konstanz_an(kuerzel)      # kaiscribe-mammo-befundkonstanz-n1
+    if mk_an and _hand_stand():
+        intern = mammo_marke_zurueck(intern, vorbefund, leistungen, templates)
     intern = mammo_sperre_anwenden(intern, senf)   # §14: Vorschlag auffällig / Vara ≥ 76 → kein Mammo-Vorbefund
+    mk = mammo_konstanz_stand(intern, vorbefund, senf, leistungen, templates) if mk_an else None
+    befehl = _befehl_mit_vorbefund(vorbefund, mk)
     punkte = senf_punkte(senf, leistungen) if senf else []
     st.stt_hinweise = senf_stt_hinweise(senf, leistungen) if senf else []
-    vb_ctx = {"vb": vorbefund, "leistungen": leistungen}
+    vb_ctx = {"vb": vorbefund, "leistungen": leistungen, "mk": mk}
     D: List[_Satz] = []
     ops = []                                   # Overlays auf intern: ("ersetzen", alt, neu, nr) / ("streiche", wort) / ("seite", ziel)
     nd_h: List[str] = []                       # Nachdiktat: Zusatz aus dem früheren Satz, der jetzt fehlt
@@ -2857,7 +2919,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             text = " ".join(s for s in saetze(text, teilen=False) if befehl(s) is not None)
             if not text:
                 continue
-        for si, s in enumerate(saetze(text) if prot is None else prot.saetze(saetze(text), befehl, ev)):
+        for si, s in enumerate(_vergleich_teilen(saetze(text), mk) if prot is None
+                                else prot.saetze(_vergleich_teilen(saetze(text), mk), befehl, ev)):
             ordnung = (ei, si)
             b = befehl(s)
             if b is None:
@@ -3125,7 +3188,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             elif b.art == "unveraendert":
                 ops.append(("unveraendert", b.regionen or None, s, None, ordnung))
                 rueck.append(lambda: ops.pop())
-                st.meldungen.append("✓ Unverändert zur Voruntersuchung" + (f" ({b.wort})" if b.wort else "")
+                st.meldungen.append("✓ Vergleich notiert – kein Vorbefund übernommen" if mk and mk["nur"] and mk["art"] == "kein" else
+                                    "✓ Unverändert zur Voruntersuchung" + (f" ({b.wort})" if b.wort else "")
                                     + " – Vorbefund übernommen, Titel und Messwerte von heute")
 
     # ── Endstand ──
@@ -3316,7 +3380,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
     # RH43 (Georg 18.12.2026): rg → Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung), sonst Variante (b)
-    st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
+    st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(mammo_anzeige(intern_neu, kuerzel) if mk_an else intern_neu, kuerzel))
     if st.birads:
         st.birads["zeilen"] = ba.lage(st.birads["zeilen"], st.text)
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung) + nd_h
@@ -3339,8 +3403,13 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         st.hinweise += [h for h in fehlt if h not in st.hinweise]
     if lv is not None and not lv.text and not lv.hinweise:
         lv = None
+    m_vgl = vb_info.get("mammo") or {}         # kaiscribe-mammo-befundkonstanz-n1: Herkunft klein neben dem Befund
+    if mk and (mk["marke"] or m_vgl.get("marke")):
+        st.hinweise.append(_vu_hinweis(mk["datum"]))
+    if m_vgl.get("hinweis"):
+        st.hinweise.append(m_vgl["hinweis"])
     st.diktiert = _bereiche(st.text, [_um(s.text, um) for s in D if s.herkunft not in _VORSCHLAG]
-                            + [op[2] for op in ops if op[0] == "ersetzen"])
+                            + [op[2] for op in ops if op[0] == "ersetzen"] + [m_vgl.get("satz") or ""])
     st.standard = _bereiche(st.text, [_um(s.text, um) if s.herkunft == "einarb" else s.text for s in D if s.herkunft in _VORSCHLAG] + [s.erg for s in D if s.erg])
     uebernommen = {s.nr for s in D if s.herkunft in _VORSCHLAG}
     falsch = {x["nr"] for x in st.senf_falsch}
@@ -3745,6 +3814,83 @@ def mammo_sperre_anwenden(intern, senf):
     return _teile_text(teile)
 
 
+def mammo_marke_zurueck(intern, vb, leistungen, templates):
+    """Von Hand geänderter Text trägt das (ausgeblendete) Kennzeichen „Vorbefund vom … übernommen“ nicht mehr: steht noch
+    Text des Vorbefunds im Mammo-Abschnitt, kommt es zurück (Sperre und Einarbeitung wirken wie davor)."""
+    import voruntersuchung as vu  # noqa: PLC0415
+    teile, idx = mammo_teile(intern)
+    if not idx or any(z.strip().startswith("⚠ Prüfen: ") and "Vorbefund" in z and "übernommen" in z for i in idx for z in teile[i]["zeilen"]):
+        return intern
+    befund, _erg, ok, _g = vu.mammo_geruest(vb, list(leistungen or []), templates)
+    if not ok:
+        return intern
+    alt = [vu._norm(x) for z in befund[1:] for a, e in br.saetze_mit_lage(z) for x in [re.sub(r"^[^:.]{3,40}:\s*", "", z[a:e])]]
+    for i in idx:
+        z = teile[i]["zeilen"]
+        n = vu._norm(" ".join(z))
+        if any(len(x) > 11 and x in n for x in alt):
+            k = next((j for j, x in enumerate(z) if x.strip().lower().rstrip(":") == "## befund"), 0)
+            z.insert(k + 1, befund[0])
+            return _teile_text(teile)
+    return intern
+
+
+def mammo_konstanz_stand(intern, vb, senf, leistungen, templates):
+    """Ausgangslage für den Vergleichssatz (vor jedem Diktat) → {art: "vb" (Vorbefund gilt) | "kein" (keiner bzw. gesperrt),
+    datum, marke: steht der Vorbefund im Text?} oder None (keine Mammographie heute, z. B. Mamma-Sono allein)."""
+    import voruntersuchung as vu  # noqa: PLC0415
+    teile, idx = mammo_teile(intern)
+    if not idx or not any(str((x if isinstance(x, dict) else vars(x)).get("vorlage") or "").startswith("mammographie")
+                          for x in leistungen or []):
+        return None
+    z = [x for i in idx for x in teile[i]["zeilen"]]
+    marke = any(vu.ist_vb_marke(x) for x in z)
+    ok = marke or (not any(vu.ist_kein_vb(x) for x in z) and not vu.senf_sperre(senf)
+                   and vu.mammo_geruest(vb, list(leistungen or []), templates)[2])
+    d = vu.datum_kurz((vb or {}).get("datum")) if ok and isinstance(vb, dict) else ""
+    return {"art": "vb" if ok else "kein", "datum": d if re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", d) else "", "marke": marke,
+            "vb": bool(isinstance(vb, dict) and str(vb.get("text") or "").strip()), "nur": len(idx) == len([t for t in teile if t["titel"]])}
+
+
+def mammo_vergleich(intern, vb, mk, satz, regionen=None, diktiert=(), templates=None, leistungen=None):
+    """kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026): „Im Vergleich zum <Datum> Befundkonstanz.“ + Vorbefund.
+    Ohne passenden Vorbefund bleibt „Befund bitte diktieren“ stehen, nichts wird übernommen. → (intern, info)."""
+    import voruntersuchung as vu  # noqa: PLC0415
+    info = {"pruef": [], "satz": "", "hinweis": "", "marke": False}
+    teile, idx = mammo_teile(intern)
+    if regionen and "mamma" not in regionen:
+        return intern, info
+    v = vu.vergleich_diktat(satz)
+    if v is None:                                 # „Mammographie und Sonographie unverändert.“
+        m = re.search(vu._K_FORMEL, str(satz or ""), re.I)
+        v = {"wort": vu._k_wort(m.group(0)) if m else "unveränderter Befund", "datum": None}
+    vgl, info["hinweis"] = vu.vergleich_satz(v, mk["datum"])
+    for i in idx:
+        z = teile[i]["zeilen"]
+        kein = [k for k, x in enumerate(z) if vu.ist_kein_vb(x)]
+        if mk["art"] == "kein":
+            if not mk["vb"] and not v["datum"]:
+                info["pruef"].append(PRUEF + "Keine Voruntersuchung vorhanden – „unverändert“ nicht übernommen")
+                continue
+            if kein and not re.search(r"konstan|vergleich", str(satz or ""), re.I):
+                # Georg 18.12.2026 (Rückfrage C4): ein kurzes „Unverändert.“ reicht als eigener Satz statt der roten Zeile
+                s_u = " ".join(str(satz or "").split()).strip()
+                vgl = s_u[:1].upper() + s_u[1:] + ("" if s_u.endswith((".", "!", "?")) else ".")
+                z[kein[0]] = vgl
+            else:
+                teile[i]["zeilen"] = vu.vergleich_einsetzen(z, vgl, diktiert)
+            info["satz"] = vgl
+            continue
+        if not any(x.strip() and not x.strip().startswith(("#", "⚠")) for x in z):      # von Hand geleert → Vorbefund neu
+            befund, erg, ok, _g = vu.mammo_geruest(vb, list(leistungen or []), templates)
+            if ok:
+                z = [z[0], "", "## Befund"] + "\n".join(befund).split("\n") + (["", "## Ergebnis"] + erg if erg else [])
+                info["marke"] = True
+        teile[i]["zeilen"] = vu.vergleich_einsetzen(z, vgl, diktiert)
+        info["satz"] = vgl
+    return _teile_text(teile), info
+
+
 def _hand_stand():
     """Grundlage ist ein von Hand geänderter Text (EXE: basis, Übung: hand)."""
     return bool(_LAUF_HAND.get() or ke is not None and ke.HAND.get())
@@ -3838,7 +3984,9 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         elif art == "unveraendert":
             ctx = vb_ctx or {}
             neu, inf = unveraendert_anwenden(neu, ctx.get("vb"), a, [_um(_mit_punkt(s), um) for s in D], ibl_saetze, templates,
-                                             ctx.get("leistungen"), je=ng.ergebnis_je_an(kuerzel), satz=b)
+                                             ctx.get("leistungen"), je=ng.ergebnis_je_an(kuerzel), satz=b, mk=ctx.get("mk"))
+            if inf.get("mammo"):
+                vb_info["mammo"] = inf["mammo"]
             vb_info["pruef"] += [p for p in inf["pruef"] if p not in vb_info["pruef"]]
             vb_info["standard"] += inf["standard"]
             vb_info["nachladen"] = vb_info["nachladen"] or inf["nachladen"]

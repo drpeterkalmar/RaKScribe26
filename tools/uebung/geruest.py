@@ -285,6 +285,9 @@ class Ks:
                             text = nbm.mammo_sperre_anwenden(text, fertig)
                         except Exception:   # noqa: BLE001
                             pass
+                    if kw.get("mammo"):              # kaiscribe-mammo-befundkonstanz-n1: wie /api/nurbefund ohne die Prüfzeile
+                        import nur_befund as nbm  # noqa: PLC0415
+                        text = nbm.mammo_anzeige(text, k, uebung=True) if hasattr(nbm, "mammo_anzeige") else text
                 try:
                     e = self.ibl.geruest(bausteine_k, leist, self.templates) if (mit_inhalt_k and g is None) else None
                     if e is not None:

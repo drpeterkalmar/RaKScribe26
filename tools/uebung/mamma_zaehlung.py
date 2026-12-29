@@ -16,23 +16,43 @@ import uebung_dienst as D  # noqa: E402
 import uebung_kern as K  # noqa: E402
 
 
-def grund(text):
+def grund(text, hinweise=()):
     """Art des Gerüsts beim Öffnen – nur die Klasse, kein Inhalt."""
-    if "⚠ Prüfen: Vorbefund vom" in text:
+    if "⚠ Prüfen: Vorbefund vom" in text or any(str(h).startswith("Text stammt vom Vorbefund") for h in hinweise):
         return "Vorbefund übernommen"
     if "Befund bitte diktieren" in text:
         return "Befund bitte diktieren"
     return "Normaltext (Mamma-Sono allein) oder andere Untersuchung"
 
 
+SATZ = "Im Vergleich zur Voruntersuchung Befundkonstanz."
+
+
+def konstanz(d, tag, fid, version, kuerzel, st, iso):
+    """kaiscribe-mammo-befundkonstanz-n1: Fall mit übernommenem Vorbefund + Diktat „… Befundkonstanz“ (nichts wird gespeichert) →
+    Liste der erfüllten Prüfungen (nur Namen)."""
+    x = d.nur_befund(tag, fid, [{"art": "diktat", "text": SATZ}], version, kuerzel=kuerzel) or {}
+    t = str(x.get("text") or "")
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(iso or "").strip()[:10])
+    soll = f"Mammographie: Im Vergleich zum {m[3]}.{m[2]}.{m[1]} Befundkonstanz." if m else "Mammographie: " + SATZ
+    erg = t.split("## Ergebnis", 1)[-1] if "## Ergebnis" in t else ""
+    werte = lambda y: re.findall(r"(?:ACR|BI-?RADS):.*", y)  # noqa: E731
+    return [n for n, ok in (("datum_bekannt", bool(m)), ("datum_stimmt", soll in t), ("ein_vergleich", len(re.findall(
+        r"(?:im vergleich|verglichen)\s+(?:mit|zur|zum|zu)\s+(?:der\s+|dem\s+)?(?:vor|\d)", t, re.I)) == 1),
+        ("ohne_pruefzeile", not re.search(r"Prüfen: Vorbefund vom", t + st["text"])), ("ergebnis_ohne_vergleich", not re.search(r"im vergleich|verglichen", erg, re.I)),
+        ("acr_birads_gleich", werte(t) == werte(st["text"]))) if ok]
+
+
 def zaehlen(d, version=None, kuerzel="rg", tage=None):
     d.teil_b_sammeln = d.satz_falsch_schalten = lambda *a, **k: None      # nur lesen
     quelle, fassung = d.ks_quelle(version)
     f = BK.fassung(quelle)
+    kz = collections.Counter()
     z, art, ohne, aerzte = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
     tage = tage or K.tage(os.path.join(d.basis, "daten"))
     for tag in tage:
         vor = (d.geruest(tag, version) or {}).get("faelle") or {}
+        haus = {str(x.get("id") or ""): x for x in (d._json_tag(tag, "haus.json") or {}).get("faelle") or []}
         for r in (d._json_tag(tag, "roh.json") or {}).get("faelle") or []:
             fid = str(r.get("id") or "")
             if not f.mammo_sicht(r.get("leistungen"), kuerzel):
@@ -48,8 +68,11 @@ def zaehlen(d, version=None, kuerzel="rg", tage=None):
             z["knopf"] += bool(st and "birads" in st)
             if st and str(st.get("text") or "").strip():
                 z["mit_geruest"] += 1
-                art[grund(st["text"])] += 1
+                art[grund(st["text"], st.get("hinweise") or [])] += 1
                 z["gleich_vorgerechnet"] += st["text"].strip() == str(v.get("text") or "").strip()
+                if grund(st["text"], st.get("hinweise") or []) == "Vorbefund übernommen":
+                    kz["faelle"] += 1
+                    kz.update(konstanz(d, tag, fid, version, kuerzel, st, ((haus.get(fid) or {}).get("vorbefund") or {}).get("datum")))
                 if not v:
                     z["ohne_vorgerechnete_datei"] += 1
             elif any("bereits befundet" in str(h) for h in v.get("hinweise") or []):
@@ -57,7 +80,7 @@ def zaehlen(d, version=None, kuerzel="rg", tage=None):
             else:
                 ohne["Gerüst leer" if st else "kein Gerüst"] += 1
     return {"fassung": fassung, "tage": len(tage), **{k: z[k] for k in ("brustfaelle", "mit_geruest", "knopf", "gleich_vorgerechnet",
-            "ohne_vorgerechnete_datei")}, "aerzte": dict(aerzte), "art": dict(art), "ohne": dict(ohne)}
+            "ohne_vorgerechnete_datei")}, "aerzte": dict(aerzte), "art": dict(art), "ohne": dict(ohne), "befundkonstanz": dict(kz)}
 
 
 if __name__ == "__main__":

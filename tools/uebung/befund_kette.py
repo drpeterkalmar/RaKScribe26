@@ -240,7 +240,10 @@ class Fassung:
             with self._eingesetzt():
                 try:
                     import voruntersuchung as vu  # noqa: PLC0415
-                    if hasattr(vu, "ist_geruest_pruefzeile") and any(vu.ist_geruest_pruefzeile(z)
+                    if hasattr(vu, "ist_vb_marke"):      # mammo-befundkonstanz-n1: das Gerüst zeigt die Zeile nicht mehr
+                        import nur_befund as nb  # noqa: PLC0415
+                        geruest = nb.mammo_marke_zurueck(geruest, vorbefund, leistungen, self.templates)
+                    if hasattr(vu, "ist_geruest_pruefzeile") and any(vu.ist_geruest_pruefzeile(z) or getattr(vu, "ist_vb_marke", bool)(z)
                                                                      for z in geruest.split("\n")):
                         geruest = ""
                 except ImportError:
@@ -393,6 +396,18 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
 
 
 Fassung.nur_befund = _nb_fassung
+
+
+def _mammo_anzeige(self, text, kuerzel):
+    """kaiscribe-mammo-befundkonstanz-n1: früher abgegebener Text ohne die Zeile „Vorbefund vom … übernommen“ (nur Anzeige)."""
+    if not text or "nur_befund" not in self.namen:
+        return text
+    with self._eingesetzt():
+        import nur_befund as nb  # noqa: PLC0415
+        return nb.mammo_anzeige(text, kuerzel, uebung=kuerzel) if kuerzel and hasattr(nb, "mammo_anzeige") else text
+
+
+Fassung.mammo_anzeige = _mammo_anzeige
 
 
 def _ws_abgabe(self, befund, kuerzel):

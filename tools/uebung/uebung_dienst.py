@@ -353,6 +353,11 @@ class Dienst:
         erg["fassung"] = fassung
         return erg
 
+    def anzeige_text(self, text, kuerzel):
+        """kaiscribe-mammo-befundkonstanz-n1: ältere Abgaben im Korrigieren-Fenster ohne die Prüfzeile (Datei bleibt, wie sie ist)."""
+        quelle, _f = self.ks_quelle(None)
+        return BK.fassung(quelle).mammo_anzeige(text, kuerzel) if quelle and text and "Vorbefund vom" in text else text
+
     def teil_b_sammeln(self, tag, fid, kuerzel, erg):
         """grundgeruest-bau-b: „Senf n falsch“ (§8) und „alter Wortlaut → Standard“ (§9) je Tag sammeln – ohne
         Patientendaten (nur Fall-Kennung RHn, Kürzel, Senf-/Vorbefund-Wortlaut maskiert). Tagesliste: tagesliste_vorbefund.py."""
@@ -897,6 +902,7 @@ class Handler(BaseHTTPRequestHandler):
             echt = f.get("loesung") or ""
             kj = K.korrektur_lesen(self._korrektur_pfad(ab))
             korr = kj.get("korrigiert") if kj else None
+            ab, korr = dict(ab, befund=d.anzeige_text(ab["befund"], k)), d.anzeige_text(korr, k)
             # NACHTRAG Georg 09.12.: die Lösung (damals vidierter Befund) weiter zeigen, aber NICHT vergleichen – keine
             # Unterschieds-Markierung, keine Gegenüberstellung. Für ältere Bauten (Versionswahl) kommen Abgabe/Korrektur
             # als unmarkierter Text, ohne Prozentzahl.
@@ -910,7 +916,8 @@ class Handler(BaseHTTPRequestHandler):
             if not ab:
                 return self._json(403, {"fehler": "erst abgeben"})
             kj = K.korrektur_lesen(self._korrektur_pfad(ab))
-            return self._json(200, {"abgegeben": ab["befund"], "korrigiert": kj.get("korrigiert") if kj else None,
+            return self._json(200, {"abgegeben": d.anzeige_text(ab["befund"], k),
+                                    "korrigiert": d.anzeige_text(kj.get("korrigiert"), k) if kj else None,
                                     "fassungen": len(kj["fassungen"]) if kj else 0, "zeit": kj.get("zeit") if kj else None,
                                     "ablage": os.path.basename(ab["datei"]), "versuch": ab.get("versuch", 1)})
         if pfad in ("/api/schreibplatz", "/api/schreibplatz/ton"):

@@ -105,8 +105,8 @@ def lauf(handy, bilder):
                 except Exception:   # noqa: BLE001 – Prüfung O1 meldet es
                     pass
                 t0 = E.feld_lesen(pg)[0]
-                soll = next(f["soll"] for f in S.faelle_lesen() if f["id"] == OEFFNEN)
-                check(f"{g} O1 Öffnen: Text = Soll (Vorbefund mit Prüfzeile), Knopf ein, keine Auswahlzeile", S.norm(t0) == S.norm(soll)
+                soll = next(S.soll_uebung(f) for f in S.faelle_lesen() if f["id"] == OEFFNEN)
+                check(f"{g} O1 Öffnen: Text = Soll (Vorbefund ohne Prüfzeile), Knopf ein, keine Auswahlzeile", S.norm(t0) == S.norm(soll)
                       and sch.count() == 1 and "ein" in sch.inner_text() and not pg.locator(".br-zeile").count(), (t0, sch.count()))
                 if bilder:
                     pg.screenshot(path=os.path.join(bilder, f"birads_{g}_oeffnen.png"), full_page=True)

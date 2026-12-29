@@ -844,6 +844,218 @@ def mammo_ohne_vorbefund(abschnitt, grund):
     return f"{titel}\n\n## Befund\n" + GERUEST_KEIN_VB.format(grund=f" ({grund})" if grund else "")
 
 
+# ── kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026, nur Übung rg, Schalter mammo_befundkonstanz): diktierte
+# Befundkonstanz → „Im Vergleich zum <Datum des Vorbefunds> Befundkonstanz.“ vorn im Absatz Mammographie, danach der
+# Vorbefund wörtlich. Die Zeile „Vorbefund vom … übernommen“ bleibt nur innen als Kennzeichen (Sperre, mammo_live).
+_K_ZAHL = r"\d{1,2}\.\s?\d{1,2}\.\s?(?:\d{4}|\d{2})(?!\d)"
+_K_DATUM = (r"(?:" + _K_ZAHL + r"|(?:\d{1,2}\.\s?)?" + mk._MONAT + r"\s+(?:\d{4}|\d{2})(?!\d)|\d{1,2}/(?:19|20)\d{2}|(?:19|20)\d{2}(?!\d))")
+_K_VOR = r"(?:" + _NOMEN_MZ + r"|" + _NOMEN + r"|Vorbildern?)(?![\wäöüß])"
+_K_ART = r"(?:(?:der|dem|den|die|einer|einem|unserer|unserem)\s+)?(?P<alt{n}>(?:letzten|vorigen|früheren|vorangegangenen|auswärtigen|externen)\s+)?"
+_K_BEZUG = (_K_ART + r"(?:(?P<vor{n}>" + _K_VOR + r")|(?P<unt{n}>(?:Untersuchung|Aufnahme|Mammo[gG]ra(?:ph|f)ie|Befund)(?:en|n)?(?![\wäöüß])))?\s*"
+            r"(?:(?:vom|von|aus(?:\s+dem\s+Jahre?)?|im\s+Jahre?|am)\s+)?(?P<dat{n}>\(?" + _K_DATUM + r"\)?(?:\s*(?:und|,)\s*" + _K_DATUM + r")*)?")
+_K_KOPF = r"(?:(?:im\s+)?vergleich|verglichen)\s+(?:mit|zur|zum|zu)\s+" + _K_BEZUG
+_K_FORMEL = (r"(?:befund\s*konstan[tz]|konstanter\s+befund|status\s+idem|idem|wie\s+(?:im\s+|in\s+der\s+)?vor(?:befundet|befund|untersuchung)|"
+             r"(?:vor)?befund\s+unverändert|keine\s+(?:wesentliche\s+)?(?:befund)?(?:ver)?änderung|"
+             r"(?:im\s+wesentlichen\s+|beidseits\s+|weiterhin\s+)?(?:unverändert|gleichbleibend|stationär|stabil)(?:er\s+befund|\s+beidseits)?)(?![\wäöüß])")
+_K_VERB = r"(?:(?:besteht|bestehen|zeigt|zeigen|findet|finden|ergibt|ergeben|ist|sind|hat|haben|liegt|liegen|lässt|lassen|stellt|stellen|erscheint|erscheinen)(?![\wäöüß]))"
+_K_LABEL = re.compile(r"^mammogra(?:ph|f)ie(?:\s+(?:beidseits|bds\.?))?\s*(?::|,|\s(?=(?:im\s+vergleich|verglichen|befund\s*konstan)))\s*", re.I)
+_K_VORN = re.compile(r"^" + _K_KOPF.replace("{n}", "1") + r"\s*[,:]?\s*(?:" + _K_VERB + r"\s+(?:sich\s+)?(?:eine?\s+)?)?(?P<f1>" + _K_FORMEL + r")", re.I)
+_K_HINTEN = re.compile(r"^(?P<f2>" + _K_FORMEL + r")(?:\s*,?\s*(?:(?:im\s+vergleich\s+|verglichen\s+)?(?:mit|zur|zum|zu|gegenüber)\s+)" + _K_BEZUG.replace("{n}", "2") + r")?", re.I)
+_K_KOPF_RX = re.compile(r"^" + _K_KOPF.replace("{n}", "3"), re.I)
+_K_MITTE = re.compile(r"\s*,?\s+" + _K_KOPF.replace("{n}", "4"), re.I)
+_K_WERT = re.compile(r"^\s*[,;]?\s*(?:und\s+|sowie\s+|bei\s+)?(?=ACR\b|BI-?\s?RADS\b)", re.I)
+_K_WEITER = re.compile(r"^\s*(?:[,;]\s*(?:und\s+|sowie\s+)?|(?:und|sowie)\s+)(?=\S)", re.I)
+_K_LIEGT_VOR = re.compile(r"\b(?:zum|vergleich\w*|liegt|liegen|vor|eine?|die|der|vom|von|aus|wurden?|wird|werden|herangezogen|mit|und)\b|[\W_]", re.I)
+_K_TEILWORT = re.compile(r"^(?:im\s+wesentlichen\s+|beidseits\s+|weiterhin\s+)?(?:unverändert|gleichbleibend|stationär|stabil)(?:\s+beidseits)?$", re.I)
+_K_MONATE = ("jä", "fe", "mär", "ap", "mai", "jun", "jul", "au", "se", "ok", "no", "de")
+
+
+def _k_bezug_ok(m, n):
+    """Vergleich mit einer Voruntersuchung (nie „im Vergleich zur Gegenseite“)?"""
+    return bool(m.group(f"vor{n}") or m.group(f"dat{n}") or (m.group(f"unt{n}") and m.group(f"alt{n}")))
+
+
+def _k_datum(roh):
+    """Diktiertes Datum → (Anzeige, (Jahr, Monat, Tag) mit None für nicht Gesagtes) oder None."""
+    r = " ".join(str(roh or "").strip(" ()").split())
+    if not r:
+        return None
+    m = re.fullmatch(r"(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{2,4})", r)
+    if m:
+        t, mo, j = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.fullmatch(r"(?:(\d{1,2})\.\s?)?([A-Za-zäÄ]+)\.?\s+(\d{2,4})", r)
+        if m:
+            w = m.group(2).lower().replace("januar", "jänner").replace("jan", "jän")
+            t, j = int(m.group(1) or 0) or None, int(m.group(3))
+            mo = next((i for i, x in enumerate(_K_MONATE, 1) if w.startswith(x)), None)
+        else:
+            m = re.fullmatch(r"(?:(\d{1,2})/)?(\d{4})", r)
+            if not m:
+                return r, (None, None, None)          # zwei Daten o. Ä.: wie diktiert
+            t, mo, j = None, int(m.group(1) or 0) or None, int(m.group(2))
+    j = j + 2000 if j < 100 else j
+    return (f"{t:02d}.{mo:02d}.{j}" if t and mo else r), (j, mo, t)
+
+
+def _k_wort(f):
+    """Diktierte Formel im Wortlaut, grammatisch passend hinter „Im Vergleich zum …“."""
+    w = " ".join(f.lower().split())
+    if re.search(r"konstan|idem|^wie ", w):
+        return "Befundkonstanz"
+    if w.startswith("keine"):
+        return re.sub(r"(befund)?(ver)?änderung", lambda m: m.group(0)[:1].upper() + m.group(0)[1:], w)
+    zusatz = "im Wesentlichen " if "im wesentlichen" in w else "weiterhin " if "weiterhin" in w else ""
+    return zusatz + re.search(r"unverändert|gleichbleibend|stationär|stabil", w).group(0) + "er Befund"
+
+
+def vergleich_diktat(satz):
+    """Diktierter Vergleich mit der Voruntersuchung („Im Vergleich zur Voruntersuchung vom … Befundkonstanz“, „Befund Konstanz“,
+    „idem“, „keine Änderung“ …) → {wort, datum: (Anzeige, Teile)|None, rest: übriges Diktat, label} oder None."""
+    s = re.sub(r"[\s.!?;,]+$", "", " ".join(str(satz or "").split()))
+    lm = _K_LABEL.match(s)
+    s = s[lm.end():] if lm else s
+    m = _K_VORN.match(s)
+    if m and _k_bezug_ok(m, 1):
+        f, d, bezug = m.group("f1"), m.group("dat1"), True
+    else:
+        m = _K_HINTEN.match(s)
+        if not m:
+            return None
+        f, d, bezug = m.group("f2"), m.group("dat2"), _k_bezug_ok(m, 2)
+        if not bezug and m.end() != m.end("f2"):
+            return None
+    rest = s[m.end():]
+    if rest.strip():
+        w = _K_WERT.match(rest)
+        if not w and bezug and not _K_TEILWORT.match(f.strip()):      # „… stationär, glatt begrenzter Herd“ ist ein eigener Befund
+            w = _K_WEITER.match(rest)
+        if not w:
+            return None
+        rest = rest[w.end():].strip()
+        rest = rest[:1].upper() + rest[1:] + "."
+    return {"wort": _k_wort(f), "datum": _k_datum(d), "rest": rest.strip(), "label": bool(lm)}
+
+
+def vergleich_satz(v, datum=""):
+    """→ (Vergleichssatz, Hinweis neben dem Befund oder ""). Diktiertes Datum gilt, sonst das des Vorbefunds, nie geraten."""
+    d = datum if re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", datum or "") else ""
+    hinweis, dd = "", v.get("datum")
+    if dd:
+        anzeige, teile = dd
+        soll = tuple(int(x) for x in reversed(d.split("."))) if d else (None, None, None)
+        if d and (not any(teile) or any(a and a != b for a, b in zip(teile, soll))):
+            hinweis = f"Diktiertes Vergleichsdatum {anzeige}, Vorbefund vom {d} – bitte prüfen"
+        kopf = f"Im Vergleich {'zum' if re.match(r'[0-9]{1,2}[.]', anzeige) else 'zu'} {anzeige}"
+    else:
+        kopf = f"Im Vergleich zum {d}" if d else "Im Vergleich zur Voruntersuchung"
+    return f"{kopf} {v['wort']}.", hinweis
+
+
+def _k_saetze(text):
+    """Sätze; „vom 14.11. 2019“ und „vom 3. Mai 2022“ bleiben beisammen."""
+    out = []
+    for a, e in br.saetze_mit_lage(text, ordinal=True):
+        s = text[a:e].strip()
+        if out and re.search(r"\d\.$", out[-1]) and re.match(r"(?:(?:19|20)\d{2}(?!\d)|" + mk._MONAT + r")", s, re.I):
+            out[-1] += " " + s
+        elif s:
+            out.append(s)
+    return out
+
+
+def _ohne_vergleich(text, schutz=()):
+    """Alte Vergleiche mit früheren Untersuchungen heraus, der übrige Wortlaut bleibt. Diktierte Sätze (schutz) bleiben ganz."""
+    out = []
+    for s in _k_saetze(text):
+        n = _norm(s)
+        if any(n and (n in x or x in n) for x in schutz):
+            out.append(s)
+            continue
+        v = vergleich_diktat(s)
+        if v and not v["rest"]:
+            continue
+        m = _K_KOPF_RX.match(s)
+        if m and _k_bezug_ok(m, 3):
+            r = s[m.end():].strip(" ,:;.")
+            if not r:
+                continue
+            s = ("Es " + r if re.match(_K_VERB, r, re.I) else r[:1].upper() + r[1:]) + "."
+        elif re.search(r"\bzum\s+vergleich\b", s, re.I) and not _K_LIEGT_VOR.sub("", re.sub(_K_DATUM + r"|" + _K_VOR, " ", s, flags=re.I)).strip():
+            continue
+        else:
+            s = _K_MITTE.sub(lambda m: "" if _k_bezug_ok(m, 4) else m.group(0), s)
+        out.append(s)
+    return " ".join(out)
+
+
+def ist_vb_marke(z):
+    """Kennzeichen „Vorbefund vom … übernommen“ (auch ohne Datum)?"""
+    return bool(re.match(r"\s*⚠\s*Prüfen:\s*Vorbefund\s+vom\s+(?:\S+\s+)?übernommen", str(z or "")))
+
+
+def ist_kein_vb(z):
+    return str(z or "").strip().startswith(GERUEST_KEIN_VB.split("{grund}")[0])
+
+
+def ohne_marke(text):
+    """Anzeige, Abgabe, Kopie, Druck: ohne das Kennzeichen."""
+    return "\n".join(z for z in str(text or "").split("\n") if not ist_vb_marke(z))
+
+
+def marke_hinweis(datum):
+    return f"Text stammt vom Vorbefund vom {datum}" if datum else "Text stammt vom Vorbefund"
+
+
+def vergleich_einsetzen(zeilen, satz, diktiert=(), definition=None):
+    """Vergleichssatz an den Anfang des Absatzes Mammographie (fehlt er: an seiner Stelle neu), alte Vergleiche des
+    übernommenen Textes heraus – auch im Ergebnis (dort nie ein Vergleich). zeilen = Mammo-Abschnitt (intern)."""
+    felder = _m_felder(_mammo_def(definition))
+    ordnung = [f[0] for f in felder]
+    schutz = [x for x in (_norm(_m_label(d, felder)[1]) for d in diktiert or ()) if x]
+    kopf, bef, erg, ziel = [], [], [], None
+    for z in zeilen:
+        k = z.strip().lower().rstrip(":")
+        if k in ("## befund", "## ergebnis"):
+            ziel = bef if k == "## befund" else erg
+            continue
+        (kopf if ziel is None else ziel).append(z)
+    rot = [z for z in bef if z.strip().startswith("⚠")]
+    absaetze, akt = [], None                       # [Feld|None, Überschrift, Text]
+    for z in bef:
+        t = z.strip()
+        if t.startswith("⚠"):
+            continue
+        fid, rest = _m_label(t, felder)
+        if not t:
+            akt = None
+        elif akt is None or fid:
+            akt = [fid, t[:len(t) - len(rest)].strip() if fid else "", rest.strip() if fid else t]
+            absaetze.append(akt)
+        else:
+            akt[2] += " " + t
+    for a in absaetze:
+        neu = _ohne_vergleich(a[2], schutz)
+        a[2] = neu if neu or a[0] == "mammographie" else a[2]
+    m = next((a for a in absaetze if a[0] == "mammographie"), None)
+    if m is None:
+        m = ["mammographie", dict((f[0], f[1]) for f in felder).get("mammographie", "Mammographie") + ":", ""]
+        pos = next((i for i, a in enumerate(absaetze) if a[0] in ordnung and ordnung.index(a[0]) > ordnung.index("mammographie")),
+                   len(absaetze))
+        absaetze.insert(pos, m)
+    m[2] = (satz + " " + m[2]).strip()
+    punkte = [z for z in erg if z.strip()]
+    text_p = [z for z in punkte if not _M_WERT_ZEILE.match(z)]
+    neu_p = [(z, _ohne_vergleich(re.sub(r"^\s*\d+\.\s+", "", z), schutz)) for z in text_p]
+    if text_p and not any(n for _z, n in neu_p):      # Ergebnis war nur ein Vergleich: Aussage bleibt, ohne Datum
+        v = vergleich_diktat(re.sub(r"^\s*\d+\.\s+", "", text_p[0]))
+        neu_p = [(text_p[0], (v["wort"][:1].upper() + v["wort"][1:] + ".") if v else text_p[0])]
+    erg_neu = [n for _z, n in neu_p if n] + [z for z in punkte if _M_WERT_ZEILE.match(z)]
+    out = ["\n".join(kopf).rstrip(), "", "## Befund"] + rot
+    out += "\n\n".join(f"{a[1]} {a[2]}".strip() for a in absaetze if a[2].strip()).split("\n")
+    return out + (["", "## Ergebnis"] + erg_neu if erg_neu else [])
+
+
 # ───────────────────────────── Einstieg für pipeline.py ─────────────────────────────
 def anwenden(report, raw, vb, leistungen, vorlagen, templates, mammo=True, definition=None, log=None):
     """Teil 2 (nur mammo=True, d. h. nicht kp) und danach Teil 1. → (report, [Prüfzeilen])."""
