@@ -130,7 +130,8 @@ def soll_aufbauen(td):
     ablage = pathlib.Path(td) / "ablage"
     dienst = D.Dienst(str(basis), ablage=str(ablage))
     dienst.ks_prog = str(ROOT / "source_code")
-    _ganz_je_fall(dienst, {ids[f["id"]] for f in S.faelle_lesen() if f.get("uebung") and f["id"] in ids})
+    _ganz_je_fall(dienst, {ids[f["id"]] for f in S.faelle_lesen() if f.get("uebung") and f["id"] in ids},
+                  {ids[f["id"]] for f in S.faelle_lesen() if f.get("kuerzel") == "kp" and not f.get("uebung") and f.get("art") == "nurbefund" and f["id"] in ids})
     srv = D.server(dienst, "127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/?uebung", ids
@@ -148,9 +149,10 @@ def _alter_je_fall(basis, S, ids):
     p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
 
 
-def _ganz_je_fall(dienst, mit_ganz):
+def _ganz_je_fall(dienst, mit_ganz, kp_faelle=frozenset()):
     """Wie die EXE-Kette (soll_faelle.exe_ist): „ganzes Diktat“ nur bei Soll-Fällen mit Feld „uebung“, sonst gilt der
-    Ordi-Weg, für den ihr Soll geschrieben ist."""
+    Ordi-Weg, für den ihr Soll geschrieben ist.
+    kp_faelle: die Seite ist als rg angemeldet (kp hat im Test-Aufbau kein Nur Befund), gerechnet wird mit den kp-Regeln."""
     import befund_kette as BK
     echt_dienst = dienst.nur_befund
 
@@ -167,6 +169,8 @@ def _ganz_je_fall(dienst, mit_ganz):
             ohne_ganz.__code__ = ohne_ganz.__code__.replace(co_varnames=tuple(
                 "_aus" if v == "uebung" else v for v in ohne_ganz.__code__.co_varnames))
             fassung.nur_befund = ohne_ganz
+        if fid in kp_faelle:
+            k["kuerzel"] = "kp"
         return echt_dienst(tag, fid, ereignisse, version, *a, **k)
     dienst.nur_befund = je_fall
 
