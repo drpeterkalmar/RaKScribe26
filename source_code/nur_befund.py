@@ -22,6 +22,7 @@ Tests: tests/offline/test_nur_befund.py, Soll-Fälle NB-* (tests/regel_register/
 from __future__ import annotations
 
 import contextvars
+import dataclasses
 import difflib
 import json
 import os
@@ -74,6 +75,10 @@ try:                                   # Widerspruchssperre (kaiscribe-widerspru
     import widerspruchssperre as ws
 except ImportError:                    # pragma: no cover
     ws = None
+try:                                   # Satz-Bibliothek Schluckakt (kaiscribe-schluckakt-frei-n1, Georg 29.12.2026)
+    import schluckakt as sk
+except ImportError:                    # alte Fassung ohne Modul
+    sk = None
 try:
     import misheard as mh              # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (nur person_*)
 except ImportError:                    # pragma: no cover
@@ -3205,6 +3210,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, dikt_s)
     intern_neu = ng.tep_becken_ergebnis(ng.tep_satz_ort(ng.tep_seite_aus_diktat(intern_neu, dikt_s + ng.nur_seite(ereignisse)),
                                                        dikt_s))
+    sk_saetze = list(lv.nachgezogen) if getattr(lv, "schluck", None) is not None else []    # freigegebene Schluckakt-Sätze
     um = getattr(lv, "umgeschrieben", None) or {}      # RH43: diktierter Satz → ohne Regionswort (so steht er im Befund)
     # kaiscribe-seitenregel-n1 (Georg 21.12.2026): Seiten-Regel je Kürzel (Schalter seitenregel.modus, rg + kp „aus“ =
     # unverändert); „diktat“ = nur die diktierte Seite zählt, „voll“ = harte Regel 1–4 (Prüfzeilen nur im Schreibraum)
@@ -3254,12 +3260,15 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # klassische Weg, deterministisch geprüft); Ergebnis/Titel bleiben, neue Sätze farbig wie „gekoppelt“ (§6)
     # §14: Mammo hat ihre eigene Regel – Diagnose→Beschreibung (Grundregeln, KI) nie im Mammo-Abschnitt
     m_teile, m_idx = mammo_teile(intern_neu)
+    sk_weg = getattr(lv, "schluck", None)
+    if sk_weg is not None:                     # Schluckakt mit Bibliothekssätzen: fertig, keine KI (Georgs Wortlaut 29.12.2026)
+        m_idx = sorted(set(m_idx) | set(schluck_teile(intern_neu)[1]))
     if m_idx:
         intern_neu = _teile_text([t for i, t in enumerate(m_teile) if i not in m_idx])
     if bs is not None and m_idx and not intern_neu.strip():
         pass
     elif bs is not None:
-        dikt = [_um(s.text, um) for s in D if s.herkunft != "senf"] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+        dikt = [_um(s.text, um) for s in D if s.herkunft != "senf" and _norm_satz(s.text) not in (sk_weg or ())] + [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
         dikt += [x for x in basis_ein["saetze"] if x not in dikt]   # Vorschlag stand schon im Befundtext → dort einarbeiten
         # Fähigkeiten-Parität (Georg 16.12.2026 „Das darf auch nie wieder raus“): die festen Regeln des klassischen Wegs
         # (br.grundregeln: K&L-Klammer + K&L-Standardsatz je Diagnose, Schulter-Reihenfolge, Verlauf zuerst …) auch hier –
@@ -3273,7 +3282,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     g_erg = None
     if prot is not None and intern_neu.strip():
         g_erg = _ganzes_diktat(st, prot, intern, intern_neu, ops, templates, cas, ibl_saetze, vb_ctx, kuerzel, normal_menge,
-                               dikt, antworten, [m_teile[i] for i in sorted(m_idx)] if m_idx else [], normal_gr=normal_gr)
+                               dikt, antworten, [m_teile[i] for i in sorted(m_idx)] if m_idx else [], normal_gr=normal_gr, ohne=sk_weg)
     if g_erg is not None and g_erg.intern:
         intern_neu = g_erg.intern
         gek = gek + g_erg.neu
@@ -3316,7 +3325,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # Struktur/Seite raus bzw. gekürzt; diktierte Sätze bleiben (Widerspruch dort → Prüfzeile)
     intern_neu, ns_h = ng.normalsatz_abgleich(intern_neu, kuerzel,
                                               geschuetzt=[_um(s.text, um) for s in D if s.herkunft != "senf"]
-                                              + [op[2] for op in ops if op[0] == "ersetzen" and op[2]] + trotz,
+                                              + [op[2] for op in ops if op[0] == "ersetzen" and op[2]] + trotz + sk_saetze,
                                               entschieden=entschieden)
     if _ansage_an(kuerzel):                    # RH11 (Georg 25.12.2026): auffällige Funktionsaufnahmen ↔ Normalsätze
         dik_an = [schreibweisen_nb(_um(s.text, um)) for s in D]
@@ -3357,7 +3366,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             abgleich=lambda t, g: ng.normalsatz_abgleich(t, kuerzel, geschuetzt=hf_dikt + g)[0], norm=ng._norm)
         gek = gek + k_neu
     if ws is not None and intern_neu.strip() and ng._uebungstexte_an() and ws.an(kuerzel):   # kaiscribe-widerspruchssperre-n1: ganz am Schluss
-        intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz, hand=bool(_LAUF_HAND.get()),
+        intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz + sk_saetze, hand=bool(_LAUF_HAND.get()),
                                            vorlage=_vorlagensaetze(templates),
                                            grundlage="" if any(op[0] in ("nur_text", "unveraendert") for op in ops) else intern,
                                            weg=[op[1] for op in ops if op[0] in ("streiche", "ersetzen", "wort_weg") and isinstance(op[1], str)] + ws_weg)
@@ -3433,10 +3442,13 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
 
 
 def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ctx, kuerzel, normal_menge, dikt, antworten,
-                   mammo=(), normal_gr=()):
+                   mammo=(), normal_gr=(), ohne=None):
     """kaiscribe-ganzes-diktat-n1: ganzes Diktat → Befund (ganzes_diktat.schritt) auf dem regelbasierten Stand alt (Titel,
     Reihenfolge, Rückfall). None = nicht zuständig (nichts diktiert, Mammo/DEXA/Nervensono, „Nur Text“, ohne Gerüst)."""
     log = prot.log()
+    if ohne:                                   # Schluckakt-Bibliothek (kaiscribe-schluckakt-frei-n1): schon fertig, die KI sieht diese Sätze nicht
+        log = [dict(x, text=" ".join(z for z in sk.saetze(x["text"]) if _norm_satz(z) not in ohne)) if x.get("art") == "diktat" else x for x in log]
+        log = [x for x in log if x.get("art") != "diktat" or x["text"].strip()]
     if not log or not (intern or "").strip() or any(op[0] == "nur_text" for op in ops):
         return None
     # Mammo/Mamma-Sono/DEXA behalten ihre eigenen Regeln: ihre Abschnitte sieht die KI nicht (fremd = nur für die Prüfung)
@@ -3446,6 +3458,8 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
     basis = _intern_stand(intern, [], [op for op in ops if op[0] == "unveraendert"], templates, cas, ibl_saetze, vb_ctx=vb_ctx,
                           kuerzel=kuerzel)
     b_teile, b_idx = mammo_teile(basis)
+    if ohne is not None:
+        b_idx = sorted(set(b_idx) | set(schluck_teile(basis)[1]))
     if b_idx:
         basis = _teile_text([t for i, t in enumerate(b_teile) if i not in b_idx])
 
@@ -3898,8 +3912,87 @@ def _hand_stand():
     return bool(_LAUF_HAND.get() or ke is not None and ke.HAND.get())
 
 
+# ───────────── kaiscribe-schluckakt-frei-n1 (Georg 29.12.2026, Karte #767): Satz-Bibliothek Schluckakt/Ösophagus ─────────────
+_SCHLUCK_BEZUG = re.compile(r"(?:oe|ö)soph|schluck|speiseröhre", re.I)
+_SCHLUCK_ALLGEMEIN = frozenset(("hiatushernie", "stenose", "osteophyten", "divertikel", "web"))
+
+
+def schluck_teile(intern):
+    """→ (Abschnitte, Indizes der Schluckakt-/Breischluck-Abschnitte; Magen-Duodenum, CT, MR … zählen nicht)."""
+    teile = ng._abschnitte(intern)
+    return teile, [i for i, t in enumerate(teile) if sk.zustaendig(t["titel"])]
+
+
+def _schluck_lesen(stand, D):
+    """Diktierte Sätze → (D für den bisherigen Weg, Treffer, umgeschrieben, verbrauchte Sätze) oder None = Bibliothek nicht
+    zuständig (kein eindeutiger Schluckakt-Abschnitt, nichts sicher verstanden). Vorschläge und „Ergebnis: …“ bleiben, wie sie sind."""
+    if sk is None or not D or not sk.aktiv():
+        return None
+    teile, idx = schluck_teile(stand)
+    if len(idx) != 1:
+        return None
+    kombi = len([t for t in teile if t["titel"]]) > 1
+
+    def rein(s):
+        return s.herkunft == "diktat" and not (s.nur_ergebnis or s.kopf or s.erg or s.rest)
+    dran = [i for i, s in enumerate(D) if rein(s)]
+    gelesen = sk.lesen([D[i].text for i in dran], fest=[s.text for s in D if not rein(s) and s.herkunft not in _VORSCHLAG],
+                       nur=(lambda t: t["id"] not in _SCHLUCK_ALLGEMEIN or t.get("bezug") or bool(_SCHLUCK_BEZUG.search(t["satz"]))) if kombi else None)
+    treffer = [t for g in gelesen for t in g["treffer"] if not t.get("doppelt")]
+    if not treffer or _hand_stand() and not sk.passt(teile[idx[0]]["zeilen"], treffer):
+        return None                            # von Hand geänderter Befund ohne den Normalsatz → wörtlich wie bisher
+    neu, um, weg = list(D), {}, set()
+    for i, g in zip(dran, gelesen):
+        if g["rest"] == D[i].text:
+            continue
+        if g["rest"]:
+            neu[i] = dataclasses.replace(D[i], text=g["rest"])
+        else:
+            neu[i] = None
+            weg.add(_norm_satz(D[i].text))
+        if g["treffer"]:
+            k = " ".join(D[i].text.split())
+            um[k if k.endswith((".", "!", "?")) else k + "."] = sk.befundsatz(g["treffer"][0])
+    # derselbe Befund noch einmal als „Ergebnis: Kleine Hiatushernie.“ → steht schon in Befund und Ergebnis
+    da = [(t["id"], t["werte"]) for t in treffer]
+    for i, s in enumerate(D):
+        if neu[i] is not None and i not in dran and s.herkunft == "diktat" and not (s.kopf or s.rest):
+            g = sk.lesen([re.sub(r"^\s*ergebnis\s*:?\s*", "", s.text, flags=re.I)])[0]
+            if g["treffer"] and not g["rest"] and all((t["id"], t["werte"]) in da for t in g["treffer"]):
+                neu[i] = None
+                weg.add(_norm_satz(s.text))
+    return [s for s in neu if s is not None], treffer, um, weg
+
+
+def _schluck_einsetzen(neu, treffer):
+    """Bibliothekssätze in den Schluckakt-Abschnitt; Ergebnis: Bibliothekspunkte nach Rang, dann die übrigen, Normal-Ergebnis weg."""
+    teile, idx = schluck_teile(neu)
+    if len(idx) != 1:
+        return None
+    t = teile[idx[0]]
+    t["zeilen"] = sk.in_abschnitt(t["zeilen"], treffer)
+    return _teile_text(teile), [sk.befundsatz(x) for x in treffer] + sk.punkte(treffer)
+
+
 def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None, kuerzel=None):
-    """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live)."""
+    """_intern_stand_kern; beim Schluckakt kommen sicher verstandene Pathologien als freigegebener Satz aus der Bibliothek."""
+    k = dict(mit_live=mit_live, vb_ctx=vb_ctx, kuerzel=kuerzel)
+    if sk is not None and D and sk.aktiv() and sk.kandidat([s.text for s in D if s.herkunft == "diktat"]):
+        stand = intern
+        if not (intern or "").strip():         # Vorlage kommt erst aus dem Diktat („Videoschluckakt. Kleine Hiatushernie.“)
+            stand = _intern_stand_kern(intern, D, [], templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel)
+        g = _schluck_lesen(stand, D)
+        if g is not None:
+            erg = _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, schluck=g, **k)
+            if erg is not None:
+                return erg
+    return _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, **k)
+
+
+def _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None, kuerzel=None, schluck=None):
+    """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live). schluck = _schluck_lesen:
+    nur dessen Restsätze gehen den bisherigen Weg, die Treffer kommen danach aus der Bibliothek (None = kein Abschnitt dafür)."""
+    D_alle, D = D, schluck[0] if schluck else D
     def _mit_punkt(s):
         return s.text if s.text.rstrip().endswith((".", "!", "?")) else s.text.rstrip() + "."
     # eingearbeitete Vorschlag-Sätze stehen einzeln: der Untersuchungsname nur vor dem ersten eines Punkts (wie beim Übernehmen)
@@ -3949,6 +4042,17 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         neu = _ergebnis_rest(neu, D)
     nachgezogen = []
     vb_info = {"pruef": [], "standard": [], "nachladen": False}
+    if schluck:
+        fertig = _schluck_einsetzen(neu, schluck[1])
+        if fertig is None:
+            return None
+        neu, nachgezogen = fertig
+        um = dict(um, **schluck[2])
+        lv = lv if lv is not None else ng.Live()
+        lv.umgeschrieben, lv.schluck = um, schluck[3]
+        lv.hinweise = [h for h in lv.hinweise if not re.match(r".{0,120}: Ergebnis nicht diktiert", h)]
+        vb_info["pruef"] += [PRUEF + z for z in sk.pruefzeilen(schluck[1])]
+    D = D_alle                                 # die Nummern der Befehle zählen über alle diktierten Sätze
     for art, a, b, nr, _o in ops:
         if art == "ersetzen":
             wo = finden(neu, a, nr)

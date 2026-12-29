@@ -498,7 +498,14 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  # kaiscribe-birads-auswahl-n1: Merkmal-Auswahl – reine Textregeln, der Katalog wird übergeben; eigene Sperre unten
                  "birads_auswahl",
                  # kaiscribe-widerspruchssperre-n1: Schlussprüfung – reine Textregeln, liest nur widerspruch_zuordnung.json
-                 "widerspruchssperre"}, nb_imp)
+                 "widerspruchssperre",
+                 # kaiscribe-schluckakt-frei-n1: Satz-Bibliothek Schluckakt – reine Textregeln, liest nur schluckakt_saetze.json
+                 "schluckakt", "dataclasses"}, nb_imp)
+_skm = ast.parse((ROOT / "source_code" / "schluckakt.py").read_text(encoding="utf-8"))
+_sk_imp = {a.name.split(".")[0] for n in ast.walk(_skm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_skm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: schluckakt nur Stdlib (ohne Netz/Unterprozess)",
+      _sk_imp <= {"__future__", "functools", "json", "os", "re", "sys"}, _sk_imp)
 _wsm = ast.parse((ROOT / "source_code" / "widerspruchssperre.py").read_text(encoding="utf-8"))
 _ws_imp = {a.name.split(".")[0] for n in ast.walk(_wsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_wsm) if isinstance(n, ast.ImportFrom) and n.module}

@@ -6483,7 +6483,8 @@
      "text": "Gastrooesophagealer Reflux im Wasser-Siphon-Test."
     }
    ],
-   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Gastrooesophagealer Reflux im Wasser-Siphon-Test.\n\n## Ergebnis\nGastrooesophagealer Reflux im Wasser-Siphon-Test."
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar, jedoch im Rahmen des Wasser-Siphon-Tests ein gastrooesophagealer Reflux erkennbar.\n\n## Ergebnis\nGastrooesophagealer Reflux im Rahmen des Wasser-Siphon-Tests.",
+   "soll_geaendert": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   {
    "id": "NB-N3-SONO-ALLGEMEIN",
@@ -9350,7 +9351,8 @@
      "text": "Gastrooesophagealer Reflux im Wasser-Siphon-Test."
     }
    ],
-   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nDer Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Gastrooesophagealer Reflux im Wasser-Siphon-Test.\n\n## Ergebnis\nGastrooesophagealer Reflux im Wasser-Siphon-Test."
+   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nDer Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar, jedoch im Rahmen des Wasser-Siphon-Tests ein gastrooesophagealer Reflux erkennbar.\n\n## Ergebnis\nGastrooesophagealer Reflux im Rahmen des Wasser-Siphon-Tests.",
+   "soll_geaendert": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   {
    "id": "NB-N7-DEXA-KOMBI-ERGEBNIS",
@@ -10935,7 +10937,8 @@
      "text": "Kleine Hiatushernie mit gastrooesophagealem Reflux in Kopftieflage sowie im Wasser-Siphon-Test. 2 cm weites Oesophagusdivertikel im distalen Drittel. Kleine Pharyngozelen beidseits."
     }
    ],
-   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. 2 cm weites Oesophagusdivertikel im distalen Drittel. Kleine Hiatushernie mit gastrooesophagealem Reflux in Kopftieflage sowie im Wasser-Siphon-Test. Kleine Pharyngozelen beidseits.\n\n## Ergebnis\n1. Kleine Hiatushernie mit gastrooesophagealem Reflux in Kopftieflage sowie im Wasser-Siphon-Test.\n2. 2 cm weites Oesophagusdivertikel im distalen Drittel.\n3. Kleine Pharyngozelen beidseits."
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Laterale Pharyngozelen beidseits. Die Oesophagusperistaltik regelrecht. 2 cm weites Oesophagusdivertikel im distalen Drittel. Kleine Hiatushernie mit gastrooesophagealem Reflux in Kopftieflage sowie im Wasser-Siphon-Test.\n\n## Ergebnis\n1. Kleine laterale Pharyngozelen beidseits.\n2. Kleine Hiatushernie mit gastrooesophagealem Reflux in Kopftieflage sowie im Wasser-Siphon-Test.\n3. 2 cm weites Oesophagusdivertikel im distalen Drittel.",
+   "soll_geaendert": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   {
    "id": "NB-N10-FRAKTUR-FORM-KP",
@@ -67773,10 +67776,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nRefluxösophagitis. Der Oesophagus ansonsten in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild.\n\n## Ergebnis\nBild wie bei Refluxösophagitis.",
+   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nDer Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, mit Zeichen einer Refluxoesophagitis.\n\n## Ergebnis\nBild wie bei Refluxoesophagitis.",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_hinweise": []
+   "soll_hinweise": [],
+   "soll_geaendert": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   {
    "id": "UD-ACHALASIE",
@@ -67812,10 +67816,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nBei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar. Auch im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux erkennbar. Mäßige Achalasie. Der Oesophagus ansonsten in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild.\n\n## Ergebnis\nBild wie bei mäßiger Achalasie.",
+   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nBild einer mäßigen Achalasie. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar. Auch im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux erkennbar.\n\n## Ergebnis\nBild wie bei mäßiger Achalasie.",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_hinweise": []
+   "soll_hinweise": [],
+   "soll_geaendert": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   {
    "id": "UD-PARTIALRUPTUR",
@@ -81004,6 +81009,312 @@
    "ereignisse": [],
    "soll_eol": "wie_bisher",
    "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider oder zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten.\n\n## Ergebnis\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-DREI",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleines Zenker-Divertikel mit 8 mm. Geringe postdeglutitive Aspiration ohne Hustenreflex, Rosenbek 8. Reflux im Wasser-Siphon-Test bis ins proximale Drittel."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Geringe postdeglutitive Aspiration von Kontrastmittel in die Trachea ohne adäquaten Hustenreiz (Rosenbek Score 8). Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Es zeigt sich ein kleines Zenker'sches Divertikel mit 8 mm. Die Oesophagusperistaltik regelrecht. Der Oesophagus ansonsten in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar, jedoch im Rahmen des Wasser-Siphon-Tests ein gastrooesophagealer Reflux bis ins proximale Oesophagusdrittel erkennbar.\n\n## Ergebnis\n1. Geringe postdeglutitive Aspiration ohne adäquaten Hustenreiz (Rosenbek Score 8).\n2. Kleines Zenker'sches Divertikel mit 8 mm.\n3. Gastrooesophagealer Reflux im Rahmen des Wasser-Siphon-Tests.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-DREI-KP",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleines Zenker-Divertikel mit 8 mm. Geringe postdeglutitive Aspiration ohne Hustenreflex, Rosenbek 8. Reflux im Wasser-Siphon-Test bis ins proximale Drittel."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Geringe postdeglutitive Aspiration von Kontrastmittel in die Trachea ohne adäquaten Hustenreiz (Rosenbek Score 8). Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Es zeigt sich ein kleines Zenker'sches Divertikel mit 8 mm. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar, jedoch im Rahmen des Wasser-Siphon-Tests ein gastrooesophagealer Reflux bis ins proximale Oesophagusdrittel erkennbar.\n\n## Ergebnis\n1. Geringe postdeglutitive Aspiration ohne adäquaten Hustenreiz (Rosenbek Score 8).\n2. Kleines Zenker'sches Divertikel mit 8 mm.\n3. Gastrooesophagealer Reflux im Rahmen des Wasser-Siphon-Tests.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-VERNEINT",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Penetration und Aspiration nicht nachweisbar."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation sowie im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux nachweisbar. Penetration und Aspiration nicht nachweisbar.\n\n## Ergebnis\nPenetration und Aspiration nicht nachweisbar.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-VERDACHT",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verdacht auf Achalasie."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation sowie im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux nachweisbar. Verdacht auf Achalasie.\n\n## Ergebnis\nVerdacht auf Achalasie.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-ZUSTAND-NACH",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zustand nach Zenker-Operation."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation sowie im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux nachweisbar. Zustand nach Zenker-Operation.\n\n## Ergebnis\nZustand nach Zenker-Operation.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-BEKANNT",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Bekannte Hiatushernie, unverändert."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Die Oesophagusperistaltik regelrecht. Bei Kopftieflagerung sowie unter Provokation sowie im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux nachweisbar. Bekannte Hiatushernie, unverändert. Der Oesophagus ansonsten in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild.\n\n## Ergebnis\nBekannte Hiatushernie, unverändert.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-VALLECULAE",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Retention in den Valleculae beidseits."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Geringe Kontrastmittelretention in den Valleculae beidseits. Die Oesophagusperistaltik regelrecht. Der Oesophagus in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation sowie im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nGeringe Kontrastmittelretention in den Valleculae beidseits.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-BREISCHLUCK-ACHALASIE",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "OES",
+     "text": "Oesophagus (Schluckakt)",
+     "vorlage": "durchleuchtung:_ösophagus-breischluck",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Achalasie mit Dilatation auf 4 cm. Kleine Hiatushernie."
+    }
+   ],
+   "soll": "## Durchleuchtung: Ösophagus-Breischluck\n\n## Befund\nBild einer mäßiggradigen Achalasie mit Dilatation des Oesophagus auf bis zu 4 cm. Es zeigt sich eine kleine Hiatushernie. Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar. Auch im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux erkennbar.\n\n## Ergebnis\n1. Bild wie bei mäßiggradiger Achalasie.\n2. Kleine Hiatushernie.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "SKB-SPASMUS",
+   "herkunft": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "schluckakt-satzbibliothek"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "leistungen": [
+    {
+     "kurz": "VISA",
+     "text": "Videokinematographie des Schluckaktes",
+     "vorlage": "videokinematographie_schluckakt",
+     "modalitaet": "Röntgen"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Diffuser Ösophagusspasmus."
+    }
+   ],
+   "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Bild eines diffusen Oesophagusspasmus. Der Oesophagus ansonsten in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation sowie im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nBild eines diffusen Oesophagusspasmus.",
    "soll_ziel": null,
    "soll_fertig": false
   }

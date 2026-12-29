@@ -8008,6 +8008,31 @@
      "Zeichen für Zeichen gleich"
     ]
    }
+  },
+  {
+   "id": "schluckakt-satzbibliothek",
+   "titel": "Schluckakt/Ösophagus-Breischluck: Satz-Bibliothek (24 Pathologien, Wortlaut = ergebnisse/schluckakt_pathobausteine_vorschlag.md) AN: jede sicher verstandene Pathologie steht mit dem freigegebenen Satz an ihrer Stelle im Befund und als Punkt im Ergebnis, mehrere nach Wichtigkeit gereiht, ohne KI. Verneintes, Fragliches (V. a., DD, möglich), Bekanntes, Früheres und alles nicht sicher Verstandene bleibt wörtlich wie diktiert. Grad, Größe, Seite, Höhe nur wenn diktiert. Kein Schlusssatz „Sonst unauffälliger Befund.“ (nicht freigegeben). Magen-Duodenum, CT, MR und andere Untersuchungen unverändert. In der Übung (rg) gilt im Ergebnis weiter die Form vom 28.12.2026 („Bild wie bei Achalasie.“).",
+   "quelle": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1",
+   "datum": "2026-12-29",
+   "status": "ergänzt",
+   "pruefwort": {
+    "schluckakt_saetze.json": [
+     "\"aktiv\": true",
+     "\"freigabe\": \"Georg 29.12.2026\""
+    ],
+    "source_code/schluckakt.py": [
+     "def in_abschnitt(zeilen, treffer, d=None):"
+    ],
+    "source_code/nur_befund.py": [
+     "def _schluck_lesen(stand, D):"
+    ],
+    "source_code/pipeline.py": [
+     "sk.in_abschnitt(out.split"
+    ],
+    "tests/offline/test_schluckakt_kette.py": [
+     "24 Pathologien × 2 Vorlagen"
+    ]
+   }
   }
  ],
  "verworfen": [

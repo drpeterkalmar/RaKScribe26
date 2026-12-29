@@ -1,0 +1,268 @@
+{
+  "_doc": [
+    "Satz-Bibliothek Schluckakt/Ösophagus (Job kaiscribe-schluckakt-pathobausteine-n1, Georg 11.12.2026: „keinen eigenen Textbaustein pro Krankheitsbild … Befundtexte merken … mehrere Pathologien in einen Befund … Grundstruktur bleibt“).",
+    "Grundstruktur = Normalvorlage der Leistung (templates.json / ordi_bausteine.json). Jede diktierte Pathologie ersetzt genau ihren Normalsatz (ersetzt) bzw. kommt nach ihm dazu (nach). Mehrere Pathologien → alle; Ergebnis nach Rang, ab 2 Punkten nummeriert.",
+    "Wortlaut: eigene Befunde (CAS, 9.905 Briefe 2002–2026, nur SELECT, maskiert gezählt) haben Vorrang; Internet nur dort, wo eigene Befunde fehlen (quelle.internet).",
+    "Platzhalter {…} und ⟨optionale Teile⟩: ein optionaler Teil erscheint nur, wenn alle Platzhalter darin aus dem Diktat befüllt sind. Grad/Seite/Größe/Höhe nur, wenn diktiert. Nie verschärfen.",
+    "Freigabe Georg 29.12.2026 (Karte #767 „a) passt, freischalten“). aktiv=false schaltet die Bibliothek wieder ab (Kette wie vorher).",
+    "woerter/muss (kaiscribe-schluckakt-frei-n1): Ein Satz kommt nur aus der Bibliothek, wenn JEDES diktierte Wort verstanden ist (allgemeine Wörter + woerter der Pathologie + Werte) und jede Angabe im Ergebnis-Text wieder vorkommt. Sonst bleibt der diktierte Satz wörtlich (V. a., DD, bekannt, unverändert, Zustand nach, fremde Wörter). muss = Wort, das dabei sein muss."
+  ],
+  "aktiv": true,
+  "freigabe": "Georg 29.12.2026",
+  "slots": {
+    "oral": "(?:Die orale Boluskontrolle intakt|Normale orale Boluskontrolle)\\.",
+    "velum": "(?:Reguläre (?:Elevation|Hebung) des weichen Gaumens)\\.",
+    "hyoid": "(?:Die Hebung von Hyoid und Larynx regelrecht|Normale Hebung des Zungenbeines und des Larynx)\\.",
+    "epiglottis": "(?:Die Kippung der Epiglottis unter die Horizontale|Bei Einleitung des Schluckaktes normale Kippung der Epiglottis)\\.",
+    "sphincter": "(?:Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig|Zeitgerechte Öffnung des oberen Oesophagussphinkters)\\.",
+    "peristaltik": "(?:Die Oesophagusperistaltik regelrecht|Normale propulsive Peristaltik und zeitgerechte Öffnung des unteren Sphinkters)\\.",
+    "oesophagus": "(?:Der (?:übrige )?Oesophagus (?:ansonsten )?in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild|Organische Wandver-?änderungen am\\s*Oesophagus oder Hypopharynx nicht nachzuweisen|Unbehinderte\\s*Kontrastmittelpassage durch den Oesophagus)\\.",
+    "reflux": "(?:Bei Kopftieflagerung sowie unter (?:Provokation|Husten und Pressen)(?: sowie im Rahmen des Wasser-Siphon-Tests)? kein gastrooesophagealer Reflux nachweisbar\\.(?:\\s*Auch im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux erkennbar\\.)?|Im Liegen (?:keine Hiatushernie, )?kein gastro-oeso-?phagealer Reflux\\.)"
+  },
+  "uebrig": {
+    "oesophagus": ["Der Oesophagus in allen Abschnitten", "Der übrige Oesophagus in allen Abschnitten"]
+  },
+  "ergebnis_normal": "^(?:Unauffälliger Befund|Unauffälliger Video-Schluckakt|Unauffälliges Schluckaktröntgen)\\.$",
+  "pathologien": [
+    {
+      "id": "achalasie", "name": "Achalasie", "rang": 1,
+      "muster": "\\bachalasie",
+      "woerter": "achalasie|bild|(?:oe|ö)sophagus|speiseröhre",
+      "ersetzt": "peristaltik",
+      "streicht": ["oesophagus"],
+      "befund": "Bild einer ⟨{grad_en} ⟩Achalasie{zusatz}.",
+      "zusatz": [
+        ["dilat|erweiter", " mit Dilatation des Oesophagus⟨ auf bis zu {groesse}⟩", "dilatation|dilatierte[rmn]?|erweiterte[rmn]?|erweiterung|auf|bis|zu"],
+        ["gehemmter? relaxation", " mit gehemmter Relaxation des oesophagogastralen Sphincters", "gehemmter?|relaxation|(?:oe|ö)sophagogastralen|gastro(?:oe|ö)sophagealen|sphin[ck]ters"],
+        ["vogelschnabel", " mit glatter, spitz zulaufender Engstellung des oesophagogastralen Übergangs („Vogelschnabel“)", "vogelschnabel(?:artiger?)?|engstellung"],
+        ["pooling", " mit Kontrastmittel-Pooling im Oesophagus", "(?:kontrastmittel)?pooling|kontrastmittel"]
+      ],
+      "ergebnis": "⟨{Grad_e} ⟩Achalasie.",
+      "quelle": {"eigene": "Ergebnis rg 1× „Mäßiggradige Achalasie.“, rg „Bild einer … Achalasie mit Dilatation des Oesophagus …“, uk 9× „Befund spricht für Achalasie.“ (Achalasie in 103 Ergebnissen, meist Altbefunde)", "internet": ["https://radiopaedia.org/articles/achalasia", "https://de.wikipedia.org/wiki/Achalasie"]}
+    },
+    {
+      "id": "aspiration", "name": "Aspiration", "rang": 1,
+      "muster": "\\b(?:kontrastmittel-?)?aspiration\\b",
+      "woerter": "(?:kontrastmittel)?aspiration|kontrastmittel|trachea|stille",
+      "nach": "epiglottis",
+      "befund": "⟨{Grad_e} ⟩⟨{zeit_e} ⟩Aspiration von Kontrastmittel in die Trachea⟨ {husten}⟩⟨ (Rosenbek Score {pas})⟩.",
+      "ergebnis": "⟨{Grad_e} ⟩⟨{zeit_e} ⟩Aspiration⟨ {husten}⟩⟨ (Rosenbek Score {pas})⟩.",
+      "quelle": {"eigene": "Befund kp 3× „Intradeglutitive Aspiration geringer Kontrastmittelmengen in die Trachea.“, rg „… ohne adäquaten Hustenreiz“; Ergebnis kp 4× „Geringe postdeglutitive Aspiration (Rosenbek Score [Zahl]).“, kp 4× „Geringe intradeglutitive Aspiration (Rosenbek Score [Zahl]).“", "internet": ["https://radiopaedia.org/articles/penetration-aspiration-scale"]}
+    },
+    {
+      "id": "penetration", "name": "Penetration", "rang": 3,
+      "muster": "\\b(?:kontrastmittel-?)?penetration\\b",
+      "woerter": "(?:kontrastmittel)?penetration|kontrastmittel|supraglottischen|larynx",
+      "nach": "epiglottis",
+      "befund": "⟨{Grad_e} ⟩⟨{zeit_e} ⟩Penetration von Kontrastmittel in den supraglottischen Larynx⟨ {husten}⟩⟨ (Rosenbek Score {pas})⟩.",
+      "ergebnis": "⟨{Grad_e} ⟩⟨{zeit_e} ⟩Penetration in den supraglottischen Larynx⟨ (Rosenbek Score {pas})⟩.",
+      "quelle": {"eigene": "po 6× Befund, 5× Ergebnis „Geringe intradeglutitive Kontrastmittelpenetration in den supraglottischen Larynx.“; rg „Penetration von Kontrastmittel ohne adäquaten Hustenreiz“", "internet": ["https://radiopaedia.org/articles/penetration-aspiration-scale"]}
+    },
+    {
+      "id": "zenker", "name": "Zenker-Divertikel", "rang": 2,
+      "muster": "\\bzenker",
+      "woerter": "zenker(?:'?sche[sn]?|divertikels?)?|divertikels?|größe",
+      "nach": "sphincter",
+      "befund": "Es zeigt sich ein ⟨{grad_es} ⟩Zenker'sches Divertikel⟨ mit {groesse}⟩{zusatz}.",
+      "zusatz": [
+        ["retention", " mit Kontrastmittelretention", "(?:kontrastmittel)?retention|kontrastmittel"],
+        ["spontan\\w*[ -]?entleer|entleert sich spontan", " mit Spontanentleerung", "spontanentleerung|spontane[rn]?|spontan|entleerung|entleert"]
+      ],
+      "ergebnis": "⟨{Grad_es} ⟩Zenker'sches Divertikel⟨ mit {groesse}⟩.",
+      "quelle": {"eigene": "Ergebnis kp 12× „Kleines Zenker'sches Divertikel.“ (insgesamt 18×), Befund kp „Es zeigt sich ein [Größe] mm großes Zenker'sches Divertikel.“, rg „Kleiner Zenker-Divertikel mit [Größe] mm.“; Zenker in 331 Ergebnissen", "internet": ["https://radiopaedia.org/articles/zenker-diverticulum", "https://de.wikipedia.org/wiki/Zenker-Divertikel"]}
+    },
+    {
+      "id": "sphincter", "name": "Öffnungsstörung/Dyskinesie des oberen Sphincters", "rang": 4,
+      "muster": "dyskinesie|sphin[ck]ters?\\b[^.;]{0,40}(?:verzögert|inkomplett|unvollständig)|(?:verzögert|inkomplett|unvollständig)\\w*[^.;]{0,30}öffnung",
+      "woerter": "dyskinesie|dyskinesia|(?:pharyngo-?)?(?:oe|ö)sophageale[rn]?|pharyngo(?:oe|ö)sophageale[rn]?|obere[rn]?|(?:(?:oe|ö)sophagus)?sphin[ck]ters?|öffnet|öffnung|sich|(?:zeit)?verzögerte?|inkomplette?|unvollständige?", "muss": "sphin[ck]ter",
+      "ersetzt": "sphincter",
+      "befund": "Der pharyngooesophageale Sphincter öffnet ⟨{grad} ⟩{oeffnung}.",
+      "ergebnis": "⟨{Grad_e} ⟩Dyskinesie des pharyngooesophagealen Sphincters⟨ ({oeffnung_kurz})⟩.",
+      "quelle": {"eigene": "Befund uk 35× „Der pharyngooesophageale Sphincter öffnet verzögert und inkomplett.“, rg 2× „… öffnet deutlich zeitverzögert und nicht vollständig.“; Ergebnis rg „Geringgradige/Mäßiggradige Dyskinesie des pharyngooesophagealen Sphincters.“, uk 7× „Dyskinesie des oberen Oesophagussphincters (verzögerte Öffnung).“", "internet": []}
+    },
+    {
+      "id": "crico_bar", "name": "Krikopharyngeus-Impression (cricopharyngeal bar)", "rang": 6,
+      "muster": "cri[ck]o|kri[ck]o|\\bbar\\b",
+      "woerter": "cricopharyngeal(?:e|er|en)?|krikopharyngeale?|[ck]ri[ck]opharyngeus|musculus|m|bar|impression|(?:oe|ö)sophagus|speiseröhre|(?:oe|ö)sophagushinterwand|hinterwand|durch", "muss": "\\bbar\\b|impression",
+      "nach": "sphincter",
+      "befund": "⟨{Grad_e} ⟩Impression der Oesophagushinterwand durch den Musculus cricopharyngeus („cricopharyngeal bar“)⟨ auf Höhe {hoehe}⟩.",
+      "ergebnis": "⟨{Grad_e} ⟩krikopharyngeale Impression („cricopharyngeal bar“).",
+      "quelle": {"eigene": "po 5× „Relativ tiefe Impression durch den oberen Oesophagussphincter.“, po 3× „Tiefe Impression der Oesophagushinterwand durch den oberen Oesophagussphincter.“ (kp/rg: 0)", "internet": ["https://radiopaedia.org/articles/cricopharyngeal-bar"]}
+    },
+    {
+      "id": "retention", "name": "Retention Valleculae/Recessus piriformes", "rang": 5,
+      "muster": "\\b(?:kontrastmittel-?)?retention\\b|\\b(?:kontrastmittel-?)?residuen\\b|\\bkontrastmittelreste?\\b",
+      "woerter": "(?:kontrastmittel)?retention|(?:kontrastmittel)?residuen|kontrastmittelreste?|kontrastmittel|valle[ck]ulae?n?|recessus|sinus|piriformi?e?s|pharynx|pharyngeale", "muss": "valle[ck]ul|piriform|pharyn",
+      "nicht_wenn": "zenker|achalas|divertikel",
+      "nach": "sphincter",
+      "befund": "⟨{Grad_e} ⟩Kontrastmittelretention {orte}.",
+      "ergebnis": "⟨{Grad_e} ⟩Kontrastmittelretention {orte}.",
+      "quelle": {"eigene": "rg „Geringe Kontrastmittelretention in den Valleculae.“, rg „Kontrastmittelretention in den Valleculae und im Recessus piriformis beidseits.“ (Ergebnis), kp „Pharyngeale KM-Retention“", "internet": []}
+    },
+    {
+      "id": "boluskontrolle", "name": "Orale Boluskontrolle vermindert", "rang": 7,
+      "muster": "\\bboluskontrolle",
+      "woerter": "orale[rn]?|boluskontrolle|verminderte?|reduzierte?|eingeschränkte?|herabgesetzte?", "muss": "vermindert|reduziert|eingeschränkt|herabgesetzt",
+      "ersetzt": "oral",
+      "befund": "Die orale Boluskontrolle ⟨{grad} ⟩vermindert.",
+      "ergebnis": "⟨{Grad} ⟩verminderte orale Boluskontrolle.",
+      "quelle": {"eigene": "rg Befund „Die orale Boluskontrolle vermindert.“, Ergebnis rg „Etwas reduzierte orale Boluskontrolle.“, kp „Gestörte orale Bolusführung“", "internet": []}
+    },
+    {
+      "id": "leaking", "name": "Leaking (vorzeitiges Abgleiten)", "rang": 7,
+      "muster": "\\b(?:kontrastmittel-?)?leaking\\b",
+      "woerter": "(?:kontrastmittel)?leaking|orales|kontrastmittels?|pharynx|vor|auslösung|willkürlichen|schluckaktes",
+      "nach": "oral",
+      "befund": "⟨{Grad_es} ⟩Kontrastmittel-Leaking in den Pharynx vor Auslösung des Schluckaktes.",
+      "ergebnis": "⟨{Grad_es} ⟩orales Kontrastmittel-Leaking.",
+      "quelle": {"eigene": "rg „Geringgradiges Kontrastmittel-Leaking vor Auslösung des willkürlichen Schluckaktes.“, rg „Leaking des Kontrastmittels in den Pharynx.“, Ergebnis rg „Geringes orales Kontrastmittel-Leaking.“, andere 3× „Geringgradiges orales Leaking.“", "internet": []}
+    },
+    {
+      "id": "ausloesung", "name": "Verzögerte Schluckauslösung", "rang": 7,
+      "muster": "(?:auslösung|triggerung|schluckreflex)[^.;]{0,30}verzögert|verzögert\\w*[^.;]{0,20}(?:auslösung|triggerung|schluckreflex)",
+      "woerter": "(?:schluck)?auslösung|triggerung|(?:zeit)?verzögerte?|schluckreflex(?:es)?|schluckakte?s?|willkürlichen",
+      "nach": "oral",
+      "befund": "⟨{Grad} ⟩zeitverzögerte Auslösung des willkürlichen Schluckaktes.",
+      "ergebnis": "⟨{Grad} ⟩zeitverzögerte Auslösung des willkürlichen Schluckaktes.",
+      "quelle": {"eigene": "rg Befund+Ergebnis „Zeitverzögerte Auslösung des willkürlichen Schluckaktes.“, rg „Deutlich zeitverzögerte …“, uk 3× „Die Triggerung etwas verzögert.“", "internet": []}
+    },
+    {
+      "id": "hyoid", "name": "Hebung Hyoid/Larynx eingeschränkt", "rang": 7,
+      "muster": "(?:hyoid|zungenbein|larynx|kehlkopf)[^.;]{0,40}(?:eingeschränkt|vermindert|reduziert)|(?:eingeschränkt|vermindert|reduziert)\\w*[^.;]{0,20}(?:hebung|elevation)",
+      "woerter": "hyoid|zungenbeine?s?|larynx|kehlkopfe?s?|hebung|elevation|eingeschränkte?|verminderte?|reduzierte?", "muss": "(?=.*(?:hyoid|zungenbein))(?=.*(?:larynx|kehlkopf))(?=.*(?:hebung|elevation))",
+      "ersetzt": "hyoid",
+      "befund": "Die Hebung von Hyoid und Larynx ⟨{grad} ⟩eingeschränkt.",
+      "ergebnis": "⟨{Grad} ⟩eingeschränkte Hebung von Hyoid und Larynx.",
+      "quelle": {"eigene": "uk 9× „Die Hebung von Hyoid und Larynx eingeschränkt.“, uk 3× „… etwas eingeschränkt.“", "internet": []}
+    },
+    {
+      "id": "epiglottis", "name": "Epiglottiskippung gestört", "rang": 7,
+      "muster": "epiglottis[^.;]{0,50}(?:asymmetr|verzögert|vermindert|eingeschränkt|fehlend|nur bis)|(?:asymmetr|verzögert|vermindert|eingeschränkt|fehlend)\\w*[^.;]{0,30}(?:kippung|epiglottis)",
+      "woerter": "epiglottis|kippung|asymmetrische?|(?:zeit)?verzögerte?|verminderte?|eingeschränkte?|fehlende?|unter|horizontale|nur|bis|zur", "muss": "kippung",
+      "ersetzt": "epiglottis",
+      "befund": "{epiglottis_satz}",
+      "ergebnis": "{epiglottis_erg}",
+      "quelle": {"eigene": "uk 9× „Die Kippung der Epiglottis nur bis in die Horizontale.“, rg „Verminderte Kippung der Epiglottis unter die Horizontale.“, rg „Gering zeitverzögerte Kippung der Epiglottis unter die Horizontale.“, rg Ergebnis „Asymmetrische Kippung der Epiglottis.“", "internet": []}
+    },
+    {
+      "id": "pharyngozele", "name": "Laterale Pharyngozele", "rang": 8,
+      "muster": "pharyngozel",
+      "woerter": "pharyngozelen?|laterale",
+      "nach": "sphincter",
+      "befund": "{zele_befund}",
+      "ergebnis": "{zele_erg}",
+      "quelle": {"eigene": "Ergebnis uk 41× „Kleine Pharyngozele [Seite].“, kp 5× „Kleine Pharyngozelen beidseits.“, rg 4× „Laterale Pharyngozelen beidseits.“; Befund rg 3× „Laterale Pharyngozele [Seite] mit [Größe] mm.“", "internet": []}
+    },
+    {
+      "id": "tertiaer", "name": "Tertiäre Kontraktionen / Presbyösophagus / Korkenzieher", "rang": 4,
+      "muster": "\\btertiäre|\\bpresby|\\bkorkenzieher",
+      "woerter": "tertiäre|kontraktionen|(?:oe|ö)sophagus|speiseröhre|sinne|presby(?:oe|ö)sophagus|korkenzieher(?:(?:oe|ö)sophagus)?", "muss": "kontraktionen|presby|korkenzieher",
+      "ersetzt": "peristaltik",
+      "befund": "⟨{Grad_e} ⟩tertiäre Kontraktionen⟨ im {abschnitt} Oesophagus⟩{zusatz}.",
+      "zusatz": [
+        ["presby", " (Presbyoesophagus)", ""],
+        ["korkenzieher", " im Sinne eines Korkenzieher-Oesophagus", ""]
+      ],
+      "ergebnis": "⟨{Grad_e} ⟩tertiäre Kontraktionen⟨ des {abschnitt} Oesophagus⟩{zusatz}.",
+      "quelle": {"eigene": "kp 2× „Tertiäre Kontraktionen im mittleren und unteren Oesophagusdrittel.“, kp „… (Presbyoesophagus)“; Ergebnis kp 2× „Tertiäre Kontraktionen.“, kp „Tertiäre Kontraktionen des Oesophagus („Presbyoesophagus“) …“", "internet": ["https://radiopaedia.org/articles/presbyoesophagus", "https://radiopaedia.org/articles/corkscrew-oesophagus"]}
+    },
+    {
+      "id": "spasmus", "name": "Diffuser Ösophagusspasmus", "rang": 3,
+      "muster": "\\b(?:(?:oe|ö)sophagus)?spasmus",
+      "woerter": "diffuser?n?|(?:(?:oe|ö)sophagus)?spasmus|bild|(?:oe|ö)sophagus|speiseröhre", "muss": "(?=.*diffus)(?=.*(?:oe|ö)sophagus)",
+      "nicht_wenn": "kardiospasm",
+      "nach": "peristaltik",
+      "befund": "Bild eines diffusen Oesophagusspasmus.",
+      "ergebnis": "Bild eines diffusen Oesophagusspasmus.",
+      "quelle": {"eigene": "0 eigene Befundsätze mit bejahtem Spasmus (nur Verneinungen)", "internet": ["https://radiopaedia.org/articles/diffuse-oesophageal-spasm"]}
+    },
+    {
+      "id": "motilitaet", "name": "Motilitätsstörung / Peristaltik herabgesetzt", "rang": 5,
+      "muster": "motilitätsstörung|\\b(?:(?:oe|ö)sophagus)?peristaltik\\b[^.;]{0,30}(?:herabgesetzt|vermindert|abgeschwächt|reduziert)|(?:herabgesetzt|vermindert|abgeschwächt|reduziert)\\w*[^.;]{0,20}peristaltik",
+      "woerter": "(?:(?:oe|ö)sophagus)?motilitätsstörung|(?:(?:oe|ö)sophagus)?peristaltik|herabgesetzte?|verminderte?|abgeschwächte?|reduzierte?|(?:oe|ö)sophagus|speiseröhre", "muss": "(?:oe|ö)sophag|peristaltik|speiseröhre",
+      "nicht_wenn": "achalas",
+      "ersetzt": "peristaltik",
+      "befund": "Die Oesophagusperistaltik ⟨{grad} ⟩herabgesetzt.",
+      "ergebnis": "⟨{Grad_e} ⟩Oesophagusmotilitätsstörung.",
+      "quelle": {"eigene": "uk 5× „Die Oesophagusperistaltik herabgesetzt.“; Ergebnis uk 17× „Unspezifische Oesophagusmotilitätsstörung.“, uk 8× „Geringe unspezifische …“ („unspezifisch“ nur, wenn diktiert – nicht in der Vorlage)", "internet": []}
+    },
+    {
+      "id": "hiatushernie", "name": "Hiatushernie", "rang": 3,
+      "muster": "\\bhiatushernie|\\bhernie\\b|\\bgleithernie",
+      "woerter": "hiatushernie|hernie|(?:hiatus)?gleithernie|größe", "muss": "hiatus|gleit|para(?:oe|ö)soph|axial",
+      "nach": "oesophagus",
+      "befund": "Es zeigt sich eine ⟨{grad_e} ⟩⟨{groesse} weite ⟩⟨{typ_e} ⟩Hiatushernie.",
+      "ergebnis": "⟨{Grad_e} ⟩⟨{typ_e} ⟩Hiatushernie.",
+      "quelle": {"eigene": "Ergebnis kp 16× „Kleine Hiatushernie.“, kp 12× „Hiatushernie.“, rg 6× „Kleine axiale Hiatushernie.“; Befund kp 3× „Es zeigt sich eine [Größe] mm weite Hiatushernie.“, rg „[Größe] mm breite axiale Hiatushernie.“", "internet": ["https://radiopaedia.org/articles/hiatus-hernia", "https://de.wikipedia.org/wiki/Hiatushernie"]}
+    },
+    {
+      "id": "reflux", "name": "Gastroösophagealer Reflux", "rang": 5,
+      "muster": "\\breflux\\b",
+      "woerter": "reflux|gastro(?:-?o?e?|-?ö)?(?:oe|ö)sophagealer|gastro(?:oe|ö)sophagealer|(?:wasser)?siphon(?:tests?)?|wassersiphontests?|wasser|siphon|tests?|bei[m]?|unter|rahmen|kopftieflagerung|kopftieflage|provokation|provokationsmanövern|husten|pressen|ins", "muss": "siphon|kopftief|provokation|pressen",
+      "nicht_wenn": "refluxoesophagitis|refluxösophagitis",
+      "ersetzt": "reflux",
+      "befund": "{reflux_satz}",
+      "ergebnis": "{reflux_erg}",
+      "quelle": {"eigene": "Befund kp 143× „Im Rahmen des Wasser-Siphon-Tests jedoch spontaner Reflux bis ins proximale Oesophagusdrittel erkennbar.“, kp 21× „Bei Kopftieflagerung sowie unter Provokation kein gastrooesophagealer Reflux nachweisbar, jedoch im Rahmen des Wasser-Siphon-Tests ein gastrooesophagealer Reflux bis ins proximale Oesophagusdrittel erkennbar.“; Ergebnis kp 229× „Gastrooesophagealer Reflux im Rahmen des Wasser-Siphon-Tests.“, kp 34× „Geringer …“, uk 27× „Bei Kopftieflagerung sowie unter Provokation deutlicher gastrooesophagealer Reflux nachweisbar.“", "internet": []}
+    },
+    {
+      "id": "web", "name": "Web / Membran", "rang": 4,
+      "muster": "\\bweb\\b|\\bmembran\\b",
+      "woerter": "web|membran|(?:oe|ö)sophagus|speiseröhre", "muss": "\\bweb\\b|(?:oe|ö)soph",
+      "nicht_wenn": "membrana thyreo",
+      "nach": "oesophagus", "uebrig": true,
+      "befund": "⟨{Grad_es} ⟩Web im ⟨{abschnitt} ⟩Oesophagus.",
+      "ergebnis": "⟨{Grad_es} ⟩Web im ⟨{abschnitt} ⟩Oesophagus.",
+      "quelle": {"eigene": "rg „Web im proximalen Oesophagus.“, rg „Zartes Web …“", "internet": ["https://radiopaedia.org/articles/oesophageal-web"]}
+    },
+    {
+      "id": "schatzki", "name": "Schatzki-Ring", "rang": 4,
+      "muster": "\\bschatzki",
+      "woerter": "schatzki|ring|schatzkiring|(?:oe|ö)sophagogastralen|gastro(?:oe|ö)sophagealen|übergang",
+      "nach": "oesophagus", "uebrig": true,
+      "befund": "Schatzki-Ring am oesophagogastralen Übergang⟨ mit einer lichten Weite von {groesse}⟩.",
+      "ergebnis": "Schatzki-Ring⟨ mit einer lichten Weite von {groesse}⟩.",
+      "quelle": {"eigene": "0 eigene Sätze mit bejahtem Schatzki-Ring", "internet": ["https://radiopaedia.org/articles/schatzki-ring"]}
+    },
+    {
+      "id": "stenose", "name": "Stenose / Striktur", "rang": 2,
+      "muster": "\\b(?:(?:oe|ö)sophagus)?(?:stenose|striktur)\\b",
+      "woerter": "(?:(?:oe|ö)sophagus)?(?:stenose|striktur)|(?:oe|ö)sophagus|speiseröhre", "muss": "(?:oe|ö)soph|speiseröhre",
+      "nicht_wenn": "spondylophyt|osteophyt|schatzki|\\bweb\\b",
+      "nach": "oesophagus", "uebrig": true,
+      "befund": "⟨{Grad_e} ⟩{stenose_wort} des ⟨{abschnitt} ⟩Oesophagus⟨ auf Höhe {hoehe}⟩⟨ mit einer lichten Weite von {groesse}⟩.",
+      "ergebnis": "⟨{Grad_e} ⟩{stenose_wort} des ⟨{abschnitt} ⟩Oesophagus⟨ auf Höhe {hoehe}⟩.",
+      "quelle": {"eigene": "kp „… Stenose …“, kp Ergebnis „… stenose des oberen Oesophagus auf Höhe …“ (nur Einzelfälle, gekürzt)", "internet": []}
+    },
+    {
+      "id": "osteophyten", "name": "Impression durch HWS-Spondylophyten", "rang": 8,
+      "muster": "(?:spondylophyt|osteophyt)en\\b",
+      "woerter": "spondylophyten|osteophyten|impression|(?:oe|ö)sophagushinterwand|hinterwand|durch|hws|(?:oe|ö)sophagus|speiseröhre", "muss": "(?=.*impression)(?=.*(?:oe|ö)soph)",
+      "nach": "oesophagus",
+      "befund": "⟨{Grad_e} ⟩Impression der Oesophagushinterwand durch Spondylophyten⟨ auf Höhe {hoehe}⟩.",
+      "ergebnis": "⟨{Grad_e} ⟩Impression der Oesophagushinterwand durch Spondylophyten⟨ auf Höhe {hoehe}⟩.",
+      "quelle": {"eigene": "po/alt 16× „Flache Impressionen der Oesophagushinterwand im cervicalen Bereich durch Spondylophyten.“, Ergebnis 12× gleich; rg „… durch spondylophytäre Randzackenbildungen“", "internet": []}
+    },
+    {
+      "id": "divertikel", "name": "Ösophagusdivertikel (epiphrenisch/thorakal)", "rang": 4,
+      "muster": "\\b(?:(?:oe|ö)sophagus)?divertikels?\\b",
+      "woerter": "(?:(?:oe|ö)sophagus)?divertikels?|größe",
+      "nicht_wenn": "zenker|pharyngo-?\\s?(?:ö|oe)sophageal|killian|pharyngozel",
+      "nach": "oesophagus", "uebrig": true,
+      "befund": "Nachweis eines ⟨{groesse} großen ⟩⟨{lage_en} ⟩Oesophagusdivertikels{zusatz}.",
+      "zusatz": [["spontan\\w*[ -]?entleer|entleert sich spontan", " mit Spontanentleerung", "spontanentleerung|spontane[rn]?|spontan|entleerung|entleert"]],
+      "ergebnis": "⟨{groesse} großes ⟩⟨{lage_es} ⟩Oesophagusdivertikel.",
+      "unklar_ohne": "lage",
+      "quelle": {"eigene": "kp „Nachweis eines … Divertikels“, kp Ergebnis „[Größe] mm großes Oesophagusdivertikel …“ (nur Einzelfälle, gekürzt)", "internet": []}
+    },
+    {
+      "id": "oesophagitis", "name": "Ösophagitis", "rang": 4,
+      "muster": "\\b(?:reflux-?)?(?:oe|ö)sophagitis\\b",
+      "woerter": "(?:reflux)?(?:oe|ö)sophagitis|zeichen|als|vergröbert(?:e[ms]?)?|schleimhautrelief|(?:oe|ö)sophagus|speiseröhre",
+      "ersetzt": "oesophagus",
+      "befund": "Der Oesophagus in allen Abschnitten gut entfaltbar{relief}.",
+      "ergebnis": "Zeichen einer {oesophagitis_wort}.",
+      "quelle": {"eigene": "kp „Der Oesophagus in allen Abschnitten gut entfaltbar mit vergröbertem Schleimhautrelief als Zeichen der Oesophagitis.“, kp 2× Ergebnis „Zeichen der Refluxoesophagitis.“", "internet": []}
+    }
+  ]
+}

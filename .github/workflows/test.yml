@@ -70,6 +70,10 @@ jobs:
         run: python tests/offline/test_pipeline_exe.py
       - name: EXE-Mehr-Regionen-Befund
         run: python tests/offline/test_regionen.py
+      - name: Satz-Bibliothek Schluckakt – Erkennung, im Zweifel wörtlich (Georg 29.12.2026)
+        run: python tests/offline/test_schluckakt.py
+      - name: Satz-Bibliothek Schluckakt in der ganzen Kette (Georg 29.12.2026)
+        run: python tests/offline/test_schluckakt_kette.py
       - name: Mehrere Untersuchungen ohne Seite (LWS + Becken, Georg 19.11.2026)
         run: python tests/offline/test_mehrfach_seitenlos.py
       - name: Phlebographie – CAS-Leistung → Pressphlebographie je Seite, KM-Standard 50 + 50 ml (Georg 11.12.2026)

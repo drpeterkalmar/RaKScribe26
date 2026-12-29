@@ -68,6 +68,7 @@ Befundvorlagen/
 !nur_befund_regeln.json
 !satz_bibliothek.json
 !satz_bibliothek_tests.json
+!schluckakt_saetze.json
 
 # Web-App key injector - embeds private key, never commit
 web_app/public/inject-key.js

@@ -26,6 +26,7 @@ import normalbypass as nb
 import normalgeruest as ng
 import phlebo
 import protokoll
+import schluckakt as sk
 import voruntersuchung as vbf
 
 ORDI_BAUSTEINE = bs.laden()  # v3.3 (Peter 06.10.): gebündelt, keine Extradatei
@@ -169,7 +170,33 @@ def befund_fuer_segment(seg, ctx, wahl=None):
 
 
 def _befund_fuer_segment(seg, ctx, wahl=None):
-    """Ein Befund (## Titel / ## Befund / ## Ergebnis) für EIN Diktat-Segment = eine Region."""
+    """Ein Befund (## Titel / ## Befund / ## Ergebnis) für EIN Diktat-Segment = eine Region.
+    Schluckakt/Breischluck (kaiscribe-schluckakt-frei-n1, Georg 29.12.2026): sicher verstandene Pathologien stehen als
+    freigegebener Satz der Bibliothek da; die KI bekommt nur den Rest (bleibt nichts übrig: Vorlage ohne KI)."""
+    if ctx.umbau or not sk.aktiv() or not sk.kandidat([seg]):
+        return _befund_kern(seg, ctx, wahl)
+    if bs.befund_baustein(seg, ORDI_BAUSTEINE if ctx.bausteine is None else ctx.bausteine)[0]:
+        return _befund_kern(seg, ctx, wahl)
+    key = wahl.vorlage if wahl is not None else detect.detect_template(seg, ctx.templates)
+    vorlage = ctx.templates.get(key)
+    if not vorlage or not sk.zustaendig(vorlage["body"].split("\n")[0]):
+        return _befund_kern(seg, ctx, wahl)
+    g = sk.lesen([seg])[0]
+    treffer = [t for t in g["treffer"] if not t.get("doppelt")]
+    if not treffer:
+        return _befund_kern(seg, ctx, wahl)
+    # nur noch der Untersuchungsname (oder „sonst unauffällig“) übrig → Vorlage ohne KI
+    name = set(re.findall(r"\w+", (vorlage["display_name"] + " schluckakt schluckaktes videoschluckakt videokinematographie videokinematografie "
+                                   "breischluck ösophagusbreischluck ösophagus oesophagus röntgen durchleuchtung des der befund punkt").lower()))
+    leer = set(re.findall(r"\w+", g["rest"].lower())) <= name or ist_normalbefund(g["rest"], key, ctx.display_names)
+    out = _befund_kern(g["rest"], ctx, wahl, key=key, nur_vorlage=leer)
+    ctx.log(f"[SCHLUCKAKT] {len(treffer)} Satz/Sätze aus der Bibliothek: " + ", ".join(t["id"] for t in treffer)
+            + (" (ohne KI)" if leer else "") + "".join(" · " + z for z in sk.pruefzeilen(treffer)))
+    return br.ergebnis_nummerieren("\n".join(sk.in_abschnitt(out.split("\n"), treffer)))
+
+
+def _befund_kern(seg, ctx, wahl=None, key=None, nur_vorlage=False):
+    """key/nur_vorlage nur vom Schluckakt: Vorlage steht schon fest bzw. Normalbefund ohne KI."""
     bausteine = ORDI_BAUSTEINE if ctx.bausteine is None else ctx.bausteine
     b_key, b_rest = bs.befund_baustein(seg, bausteine)
     if b_key:  # v3.3 (Peter 06.10.): „Baustein Mammo 1“ → Ordi-Textbaustein statt Vorlage
@@ -194,11 +221,11 @@ def _befund_fuer_segment(seg, ctx, wahl=None):
         out = br.widersprueche_bereinigen(out, seg)[0]                                    # v3.15.5
         out = br.kurzsaetze_sichern(br.abschnitte_bereinigen(out, seg, ctx.templates)[0], seg)[0]   # v3.18.13, v3.16.6
         return _grundregeln(_kl_waechter(out, seg, template_key, ctx), seg, ctx)
-    template_key = wahl.vorlage if wahl is not None else detect.detect_template(seg, ctx.templates)
+    template_key = key or (wahl.vorlage if wahl is not None else detect.detect_template(seg, ctx.templates))
     template_data = ctx.templates.get(template_key) or ctx.templates["allgemein"]  # templates.json enthält „allgemein“
     bds = cv.beidseits(wahl)   # v3.15.4 (Peter 15.10.): CAS-Leistung beidseits → Befund IMMER beidseitig
     # kaiscribe-geruest-unauffaellig-plaza-n1: Abschnitt per Befehl „Alles/Rest unauffällig“ = Normalbefund ohne KI
-    normal = (ist_normalbefund(seg, template_key, ctx.display_names) or (wahl is not None and wahl.art == ng.NORMAL_ART)) \
+    normal = (nur_vorlage or ist_normalbefund(seg, template_key, ctx.display_names) or (wahl is not None and wahl.art == ng.NORMAL_ART)) \
         and not ctx.umbau   # Restructure: immer KI
     if normal:
         ctx.log(f"[BYPASS] Normalbefund erkannt: {protokoll.diktat(seg)}. Generiere direkt aus Template '{template_key}'.")

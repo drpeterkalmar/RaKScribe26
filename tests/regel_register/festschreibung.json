@@ -410,6 +410,7 @@
   "satz-bibliothek-auto",
   "satz-bibliothek-rest-1712",
   "satz-bibliothek-satz-falsch",
+  "schluckakt-satzbibliothek",
   "schulter-humeruskopf",
   "seite-bild-ausnahmen",
   "seite-bild-diktat-rot",
@@ -1129,8 +1130,8 @@
    "vermerk": ""
   },
   "NB-N3-REFLUX": {
-   "fp": "2607b55c09026986",
-   "vermerk": ""
+   "fp": "20c7896df7d0b7b6",
+   "vermerk": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   "NB-N3-SONO-ALLGEMEIN": {
    "fp": "9b60798c56e7f905",
@@ -1413,8 +1414,8 @@
    "vermerk": ""
   },
   "NB-N7-SCHLUCKAKT-REFLUX": {
-   "fp": "2b2796b21f3b3204",
-   "vermerk": ""
+   "fp": "2fdd1455c861aa22",
+   "vermerk": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   "NB-N7-DEXA-KOMBI-ERGEBNIS": {
    "fp": "d4e1a4f25a2890b8",
@@ -1581,8 +1582,8 @@
    "vermerk": ""
   },
   "NB-N10-PHARYNGOZELE-KP": {
-   "fp": "24efce1a38df3d8e",
-   "vermerk": ""
+   "fp": "f857a984fb2f3e25",
+   "vermerk": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   "NB-N10-FRAKTUR-FORM-KP": {
    "fp": "09ed76c96ca397a2",
@@ -6217,12 +6218,12 @@
    "vermerk": ""
   },
   "UD-REFLUXOESOPHAGITIS": {
-   "fp": "7e2bf03748511d01",
-   "vermerk": ""
+   "fp": "6e143dcab53db563",
+   "vermerk": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   "UD-ACHALASIE": {
-   "fp": "7199b01d523f49c5",
-   "vermerk": ""
+   "fp": "10ff211cd868f4c2",
+   "vermerk": "Georg Riegler 29.12.2026 „a) passt, freischalten“ (Karte #767) – kaiscribe-schluckakt-frei-n1: freigegebener Satz der Schluckakt-Bibliothek"
   },
   "UD-PARTIALRUPTUR": {
    "fp": "7cd78700f20e1bcb",
@@ -6786,6 +6787,42 @@
   },
   "ND-MAMMO-WIE-BISHER": {
    "fp": "93fd899ae554a882",
+   "vermerk": ""
+  },
+  "SKB-DREI": {
+   "fp": "9e28020e85c5bed9",
+   "vermerk": ""
+  },
+  "SKB-DREI-KP": {
+   "fp": "007fdcb036fe1504",
+   "vermerk": ""
+  },
+  "SKB-VERNEINT": {
+   "fp": "77507fdcc7d76bd9",
+   "vermerk": ""
+  },
+  "SKB-VERDACHT": {
+   "fp": "2e8dec3f30029d6e",
+   "vermerk": ""
+  },
+  "SKB-ZUSTAND-NACH": {
+   "fp": "dd6319103ba31f74",
+   "vermerk": ""
+  },
+  "SKB-BEKANNT": {
+   "fp": "a2887d8087b21d9a",
+   "vermerk": ""
+  },
+  "SKB-VALLECULAE": {
+   "fp": "3a29dc879f9d2c78",
+   "vermerk": ""
+  },
+  "SKB-BREISCHLUCK-ACHALASIE": {
+   "fp": "344e77a0e725a916",
+   "vermerk": ""
+  },
+  "SKB-SPASMUS": {
+   "fp": "ec4a4cbfac7c6185",
    "vermerk": ""
   }
  },
