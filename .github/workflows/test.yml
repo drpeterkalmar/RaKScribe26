@@ -362,6 +362,10 @@ jobs:
         run: python tests/offline/test_uebung_mamma_oeffnen.py
       - name: Mammographie – Befundkonstanz mit Datum, Vorbefund ohne Prüfzeile, Sperren, kp/Ordi unverändert (kaiscribe-mammo-befundkonstanz-n1)
         run: python tests/offline/test_mammo_befundkonstanz.py
+
+
+      - name: Übung – Befund aus der Vidierliste per Diktat ändern (kaiscribe-nachdiktat-vidierliste-n1)
+        run: python tests/offline/test_nachdiktat.py
       - name: Soll-Fälle je Regel – EXE-Kette wörtlich, Übung-Gerüst beim Öffnen, jede Regel mit Fall (Georg 12.12.2026)
         run: python tests/offline/test_soll_faelle.py
       - name: Soll-Fälle mit den bestätigten Texten der Wortlautliste (rg, wie der Übungsdienst) (kaiscribe-wortlaut-zusammenfassen-n1-einspielen)

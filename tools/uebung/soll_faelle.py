@@ -24,6 +24,7 @@ Exit 0 = alle Fälle gleich Soll und jede Regel abgedeckt.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -149,6 +150,8 @@ def exe_ist(f, fall):
         kw = {"uebung": fall["uebung"]} if fall.get("uebung") else {}     # ganzes-diktat-n1: angemeldetes Kürzel der Übung
         if fall.get("texte"):                       # wortlaut-alle-befunde-n1: bestätigte Texte des angemeldeten Arztes
             kw["texte"] = fall["texte"]
+        if fall.get("bestand"):                     # nachdiktat-vidierliste-n1: Fall kommt aus der Vidierliste (Feld der Brücke)
+            kw["bestand"] = bestand_feld(fall)
         runden = 6 if kw else 3
         if fall.get("alter") is not None:           # klassifikation-erkennen-n1: Alter aus den Leistungsdaten (Meyerding aus mm)
             kw["alter"] = fall["alter"]
@@ -164,12 +167,15 @@ def exe_ist(f, fall):
                 ant[p["id"]] = attrappe(p["prompt"])
         with f._eingesetzt():                       # Befundfeld nummeriert das Ergebnis ab 2 Punkten (wie EXE/Web, nummern-zeller)
             import befund_regeln as br  # noqa: PLC0415
-            text = br.ergebnis_nummerieren(st.get("text", ""))
+            nd = st.get("nachdiktat") or {}
+            text = st.get("text", "") if nd and not nd.get("neu") else br.ergebnis_nummerieren(st.get("text", ""))
         aus = {"text": text, "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
                "ziel": st.get("ziel"), "fertig": bool(st.get("fertig")),
                "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
                "satz_falsch": [x.get("nr") for x in st.get("satz_falsch") or []],          # Satz-Bibliothek „Satz N falsch“
                "standardisiert": [list(x) for x in st.get("standardisiert") or []]}       # §9 Tagesliste
+        if "soll_eol" in fall:                      # nachdiktat-vidierliste-n1: was EOL schickt (≡ RaKScribe._nd_eol)
+            aus["eol"] = f.nachdiktat_eol(nd, text)["aktion"] if nd else "wie_bisher"
         if "soll_ganz" in fall:                     # Weg + Prüfpunkte des ganzen Diktats
             aus["ganz"] = dict(st.get("ganzes_diktat") or {}, fehler=None)
         if "soll_vorschlag" in fall:                # klassifikation-erkennen-n1: Vorschlagszeile („✓ “ = übernommen)
@@ -333,8 +339,17 @@ def soll_uebung(fall):
     return fall.get("soll_texte") or fall.get("soll")
 
 
+def bestand_feld(fall):
+    """„bestand“ eines Soll-Falls → Feld, wie es die Brücke mitgibt (bruecke/bestand.py)."""
+    b = fall["bestand"]
+    return {"text": b["text"], "pruefsumme": hashlib.sha256(b["text"].strip().encode("utf-8")).hexdigest()[:16],
+            "stand": dict(b.get("stand") or {"geschrieben": True}), "datum": b.get("datum") or "", "quelle": "cas"}
+
+
 def vergleichen(fall, ist):
     """→ (grün?, Grund)."""
+    if "soll_eol" in fall and ist.get("eol", fall["soll_eol"]) != fall["soll_eol"]:
+        return False, f"EOL: {ist.get('eol')} statt {fall['soll_eol']}"
     if norm(ist.get("text")) != norm(fall.get("soll")):
         return False, "Befundfeld ≠ Soll"
     hin = " | ".join(ist.get("hinweise") or [])
@@ -478,12 +493,14 @@ def basis_bauen(ziel, quelle=None, faelle=None, tag=SOLL_TAG):
         roh.append({"id": fid, "nr": nr, "kuerzel": fa.get("kuerzel") or "rg", "alter": 60, "namen": [], "geb": None,
                     "leistungen": leist, "ibl_liste": [dict(x) for x in fa.get("ibl") or []],
                     "senf": fa.get("senf") if isinstance(fa.get("senf"), dict) else None,
-                    **({"befundstand": fa["befundstand"]} if fa.get("befundstand") is not None else {})})
+                    **({"befundstand": fa["befundstand"]} if fa.get("befundstand") is not None else {}),
+                    **({"bestand": fa["bestand"]} if fa.get("bestand") else {})})
         karte = {"id": fid, "kuerzel": fa.get("kuerzel") or "rg", "zeit": f"08:{i:02d}",
                  "untersuchungen": [str(x.get("text") or "") for x in leist], "leistungen":
                  [{k: x.get(k) for k in ("kurz", "text", "modalitaet", "seite", "vorlage")} for x in leist],
                  "alter": 60, "geschlecht": "w", "ibl": [], "senf": None, "loesung": "Soll-Fall " + fa["id"],
-                 "vorbefund": fa.get("vorbefund"), "hinweise": []}
+                 "vorbefund": fa.get("vorbefund"), "hinweise": [],
+                 **({"vidierliste": fa.get("vidierliste") or fa["id"]} if fa.get("bestand") else {})}
         anon.append(karte)
         haus.append(dict(karte, nr=nr, vorbefund=fa.get("vorbefund")))
     for name, liste in (("roh", roh), ("anonym", anon), ("haus", haus)):

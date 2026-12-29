@@ -79980,6 +79980,1030 @@
    "nicht_hinweise": [
     "Text stammt"
    ]
+  },
+  {
+   "id": "ND-OEFFNEN",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-OEFFNEN-SCHREIBKRAFT",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "ussch",
+     "text": "Sonographie Schulter re.",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Sonographie Schulter rechts\n\nLange Bizepssehne: zart , 4 mm ;  im Sulcus gelegen.\n- Supraspinatussehne: intakt (Schreibweise der Schreibkraft)\n\nAC-Gelenk: geringe Arthrose.\n\nErgebnis:\nGeringe AC-Gelenksarthrose\nVerlauf in 6 Wochen.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [],
+   "soll_eol": "nichts",
+   "soll": "## Sonographie Schulter rechts\n\n## Befund\nLange Bizepssehne: zart , 4 mm ;  im Sulcus gelegen.\n- Supraspinatussehne: intakt (Schreibweise der Schreibkraft)\n\nAC-Gelenk: geringe Arthrose.\n\n## Ergebnis\nGeringe AC-Gelenksarthrose\nVerlauf in 6 Wochen.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-ERSETZEN",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Quadrizepssehne durch Patellarsehne."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Patellarsehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-ERSETZEN-GRAD",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze mäßiggradige Gonarthrose durch hochgradige Gonarthrose."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Hochgradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n⚠ Prüfen: Grad im Ergebnis geändert – Beschreibung „Mäßige Gelenksspaltverschmälerung medial.“ steht unverändert im Befund",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-ERSETZEN-NICHT-DA",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Meniskusriss durch Meniskopathie."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n⚠ Prüfen: Ersetzen „Meniskusriss“ durch „Meniskopathie“: nicht gefunden – nichts geändert",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-ERSETZEN-MEHRDEUTIG",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\nRöntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Regelrechte durch Unauffällige."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\n## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\n## Ergebnis\nUnauffälliger Befund.\n\n⚠ Prüfen: Ersetzen „Regelrechte“ durch „Unauffällige“: steht 2× im Befund, nicht eindeutig – nichts geändert",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-ERSETZEN-SCHREIBKRAFT",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "ussch",
+     "text": "Sonographie Schulter re.",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Sonographie Schulter rechts\n\nLange Bizepssehne: zart , 4 mm ;  im Sulcus gelegen.\n- Supraspinatussehne: intakt (Schreibweise der Schreibkraft)\n\nAC-Gelenk: geringe Arthrose.\n\nErgebnis:\nGeringe AC-Gelenksarthrose\nVerlauf in 6 Wochen.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze 4 mm durch 6 mm."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Sonographie Schulter rechts\n\n## Befund\nLange Bizepssehne: zart , 6 mm ;  im Sulcus gelegen.\n- Supraspinatussehne: intakt (Schreibweise der Schreibkraft)\n\nAC-Gelenk: geringe Arthrose.\n\n## Ergebnis\nGeringe AC-Gelenksarthrose\nVerlauf in 6 Wochen.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-STATT",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Statt Quadrizepssehne Patellarsehne."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Patellarsehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-STREICHEN",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Streiche Verkalkung der Quadrizepssehne."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\nMäßiggradige Gonarthrose.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-PUNKT-KORRIGIEREN",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Korrigiere Punkt 2: Verkalkung der Patellarsehne."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Patellarsehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-PUNKT-STREICHEN",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Streiche Punkt 1."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\nVerkalkung der Quadrizepssehne.\n\n⚠ Prüfen: „Mäßiggradige Gonarthrose.“ im Ergebnis gestrichen – Beschreibung „Mäßige Gelenksspaltverschmälerung medial.“ steht noch im Befund",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-PUNKT-FEHLT",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Streiche Punkt 7."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n⚠ Prüfen: Punkt 7 nicht gefunden – nichts gestrichen",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-SATZ-DAZU",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fraktur der Patella."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\nFraktur der Patella.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n3. Fraktur der Patella.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-SATZ-WIDERSPRUCH",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkserguss."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kleiner Gelenkserguss. Regelrechte Stellung.\nAnsonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n3. Kleiner Gelenkserguss.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-SATZ-WIDERSPRUCH-ZURUECK",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkserguss."
+    },
+    {
+     "art": "diktat",
+     "text": "Rückgängig."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-SATZ-REGION",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\nRöntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Lendenwirbelsäule: Geringe Osteochondrose L5/S1."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\n## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Bandscheibenräume erhalten.\nGeringe Verschmälerung des Intervertebralraums L5/S1 mit Sklerosierung der Deck- und Grundplatten.\n\n## Ergebnis\nGeringe Osteochondrose L5/S1.\n\n⚠ Prüfen: „Bandscheibenräume erhalten.“ passt nicht mehr zu „Geringe Verschmälerung des Intervertebralraums L5/S1 mit Sklerosierung der Deck- und Grundplatten.“",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-SATZ-UNKLAR",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\nRöntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Osteoporose."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\n## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\n## Ergebnis\nUnauffälliger Befund.\n\n⚠ Prüfen: „Geringe Osteoporose“ nicht eingefügt: Untersuchung nicht erkennbar – bitte dazusagen",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-SATZ-FREMDE-REGION",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Handgelenk: Fraktur des Radius."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n⚠ Prüfen: „Handgelenk: Fraktur des Radius“ nicht eingefügt: gehört nicht zu „Röntgen des Kniegelenks rechts in 2 Ebenen“",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-NEU",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Befund neu."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringe Gonarthrose."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll_texte": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Normale Breite der Kompakta. Geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Ansonsten glatte und scharfe Kontur der Kortikalis. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Gonarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-NEU-ZURUECK",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Befund neu."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringe Gonarthrose."
+    },
+    {
+     "art": "diktat",
+     "text": "Rückgängig."
+    },
+    {
+     "art": "diktat",
+     "text": "Rückgängig."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-VIDIERT",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28",
+    "stand": {
+     "geschrieben": true,
+     "vidiert": true,
+     "text": "vidiert"
+    }
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Quadrizepssehne durch Patellarsehne."
+    }
+   ],
+   "soll_eol": "gesperrt",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Patellarsehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-VERGESSEN",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Lendenwirbelsäule: Geringe Osteochondrose L5/S1."
+    }
+   ],
+   "soll_eol": "nachbefund",
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Röntgen des Kniegelenks rechts in 2 Ebenen"
+      ],
+      "text": true,
+      "datum": "2026-12-28",
+      "kuerzel": "rg",
+      "quelle": "cas"
+     }
+    ]
+   },
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Geringe Verschmälerung des Intervertebralraums L5/S1 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Übrige Zwischenwirbelräume und Spinalkanal normal weit.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L5/S1.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-VERGESSEN-UND-AENDERN",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Lendenwirbelsäule: Geringe Osteochondrose L5/S1."
+    },
+    {
+     "art": "diktat",
+     "text": "Ersetze Quadrizepssehne durch Patellarsehne."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "befundstand": {
+    "pruefbar": true,
+    "befunde": [
+     {
+      "titel": [
+       "Röntgen des Kniegelenks rechts in 2 Ebenen"
+      ],
+      "text": true,
+      "datum": "2026-12-28",
+      "kuerzel": "rg",
+      "quelle": "cas"
+     }
+    ]
+   },
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Patellarsehne.\n\n\n## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Geringe Verschmälerung des Intervertebralraums L5/S1 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Übrige Zwischenwirbelräume und Spinalkanal normal weit.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L5/S1.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-KP-WIE-BISHER",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Quadrizepssehne durch Patellarsehne."
+    }
+   ],
+   "soll_eol": "wie_bisher",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n⚠ Prüfen: Korrigiert „Quadrizepssehne“ → „Patellarsehne“ nicht gefunden – bitte klären\n\n## Ergebnis\nRegelrechte Darstellung des Kniegelenkes rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-ORDI-AUS",
+   "browser": false,
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkserguss."
+    }
+   ],
+   "soll_eol": "wie_bisher",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nKleiner Gelenkserguss.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-WIE-BISHER",
+   "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "regeln": [
+    "nachdiktat-vidierliste"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits\n\nUnauffällig.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [],
+   "soll_eol": "wie_bisher",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider oder zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten.\n\n## Ergebnis\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

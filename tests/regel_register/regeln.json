@@ -7976,6 +7976,38 @@
      "Prüfzeile auf keinem Weg"
     ]
    }
+  },
+  {
+   "id": "nachdiktat-vidierliste",
+   "titel": "Übung, Nur Befund: Ein geschriebener, nicht vidierter Befund steht beim Öffnen aus der Vidierliste schon da. Diktiert wird nur die Änderung (Ersetze/Statt/Streiche/Punkt n/neuer Satz), alles andere bleibt Zeichen für Zeichen. „Befund neu“ = leeres Gerüst, „Rückgängig“ holt den alten Text. Nicht eindeutig = nichts geändert + rote Prüfzeile. EOL ersetzt nur die gelesene Fassung, vidiert = gesperrt, ohne Änderung wird nichts geschrieben. Eine vergessene Untersuchung kommt unten dazu.",
+   "quelle": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
+   "datum": "2026-12-29",
+   "status": "ergänzt",
+   "nur_rg": "Schalter nachdiktat (Übung rg; Ordi config.ini NACHDIKTAT, Standard aus); kp, klassische Ansicht, Mammographie, Mamma-Sono und Knochendichte unverändert",
+   "pruefwort": {
+    "source_code/nachdiktat.py": [
+     "def eol(info, feld):",
+     "_GEHOERT_ZU"
+    ],
+    "source_code/cas_auftrag.py": [
+     "def mit_bestand("
+    ],
+    "source_code/RaKScribe.py": [
+     "def _nd_wortgleich(self):"
+    ],
+    "tools/uebung/befund_kette.py": [
+     "def _nd_fassung("
+    ],
+    "tools/uebung/uebung_dienst.py": [
+     "def nachdiktat_abgabe("
+    ],
+    "web_app/src/App.tsx": [
+     "const ndOeffnen"
+    ],
+    "tests/offline/test_nachdiktat.py": [
+     "Zeichen für Zeichen gleich"
+    ]
+   }
   }
  ],
  "verworfen": [

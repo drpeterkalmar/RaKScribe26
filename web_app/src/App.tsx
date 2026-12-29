@@ -1504,7 +1504,7 @@ export default function App() {
       const fall = (await d.fall(ueTag, id)).fall;
       setUeFall(fall);
       // kaiscribe-nachdiktat-vidierliste-n1: Beispielfall kommt aus der Vidierliste → der geschriebene Befund steht gleich da
-      if (ueFaelle.find(x => x.id === id)?.vidierliste && nbAktiv(ueAngemeldet, window.location.href)) { await ndOeffnen(ueTag, id); return; }
+      if (ueFaelle.find(x => x.id === id)?.vidierliste && ndAn(ueAngemeldet) && nbAktiv(ueAngemeldet, window.location.href)) { await ndOeffnen(ueTag, id); return; }
       // kaiscribe-uebung-ordi-setting-n1 (Georg 08.12.: „Das Setting muss gleich sein wie in der Arbeit“): das Gerüst, das
       // der Arzt am Diktier-PC beim Öffnen sieht, steht schon im Befundfeld (Reset = dieses Gerüst); das Diktat ergänzt es
       const g = geruestText(fall);

@@ -551,7 +551,11 @@ class Helfer:
         # aus einem Normalsatz nur Gekürztes ist nichts Diktiertes
         b = [x for x in b if not any(nb._norm_satz(x) in nb._norm_satz(y) for y in b0)]
         e = [x for x in e1 if nb._norm_satz(x) not in alt]
-        return (b or ([] if e else [satz])), e
+        b, e = b or ([] if e else [satz]), list(e)
+        d = nb._diagnosen(satz)                      # eine diktierte Diagnose geht nie verloren (z. B. kein Gerüst zur Leistung)
+        if d and not d & nb._diagnosen(" ".join(b + e)):
+            e.append(_satz_form(_KOPF.sub("", satz)))
+        return b, e
 
 
 # ───────────────────────────── Schritte ─────────────────────────────
@@ -561,6 +565,10 @@ _VERB = re.compile(r"^(?:bitte\s+)?(?:ersetze|ersetz|ersetzen|korrigiere|korrigi
 _ARTIKEL = re.compile(r"^(?:(?:bitte|den|die|das|der|dem)\s+)*(?:(?:satz|text|teil|wort|wörter|begriff)\s+)?(?:(?:mit|über)\s+)?"
                       r"(?:(?:den|die|das|der|dem)\s+(?=\S))?", re.I)
 _STATT = re.compile(r"(?<![\wäöüß])(?:statt|anstatt|anstelle(?:\s+von)?)(?![\wäöüß])", re.I)
+_KOPF = re.compile(r"^[^:.,]{3,60}:\s+(?=\S)")
+# Beschreibung, die zu einer Diagnose gehört, ohne sie zu nennen (nur für Prüfzeilen, geändert wird sie nie)
+_GEHOERT_ZU = ((re.compile(r"arthrose|arthrot", re.I), re.compile(r"gelenk\w*spalt|osteophyt|sklerosierung|randzuschärfung", re.I)),
+               (re.compile(r"osteochondro|chondrose", re.I), re.compile(r"intervertebral|bandscheiben(?:raum|räum|fach|fäch)", re.I)))
 _KLAMMER = re.compile(r"\((?=[^)]*\bGrad\b)[^)]*\)")
 _GEHT_NICHT = ("geht beim Nachdiktieren nicht – „Ersetze … durch …“, „Streiche …“ oder „Befund neu“")
 
@@ -828,7 +836,8 @@ class Nachdiktat:
         for i in t.befund:
             for a, e in _saetze(z[i], 0):
                 s = z[i][a:e]
-                if s not in self.lage.diktiert and br.has_pathology(s) and (d & nb._diagnosen(s) or nb._familie_paar(s, alt)):
+                if s not in self.lage.diktiert and br.has_pathology(s) and (d & nb._diagnosen(s) or nb._familie_paar(s, alt)
+                                                                               or any(x.search(alt) and y.search(s) for x, y in _GEHOERT_ZU)):
                     return s
         return ""
 
