@@ -36,9 +36,12 @@ Georg (rg) öffnet einen geschriebenen, nicht vidierten Befund aus der Vidierlis
 ## Ausgenommen
 Mammographie, Mamma-Sonographie und Knochendichte: Verhalten wie bisher. Ebenso die klassische Ansicht und kp.
 
+## Beleg in der Übung (30.12.2026, 3.35.124)
+- Als rg an den Beispielfällen (Testeinträge): Text steht da, ersetzen, Satz dazu, streichen, „Befund neu“ + Rückgängig, vergessene Untersuchung, EOL; EOL ohne Änderung schreibt nichts. Ein abgegebener Testeintrag lässt sich wieder öffnen. kp hat die Funktion nicht.
+- Zwei Beispieltage: 27.12. (für die Abnahme benutzt) und 26.12. (unberührt, für Georg). Gerüste gerechnet. Ordi, Brücke, Formatierer unverändert.
+- Lehrbuch auf aktiv (nur Übung).
+
 ## Abschluss
-Georg, das Nachdiktieren aus der Vidierliste ist gebaut und geprüft. In der Übung ist es noch nicht, das Einspielen ist für heute Abend eingereiht.
-So probierst du es dann aus: einen der fünf Beispielfälle öffnen oder bei einem abgegebenen Fall „Aus Vidierliste öffnen“ drücken, nur die Änderung diktieren, EOL.
-Beispiel: „Ersetze Quadrizepssehne durch Patellarsehne.“ Aus „2. Verkalkung der Quadrizepssehne.“ wird „2. Verkalkung der Patellarsehne.“, sonst bleibt jedes Zeichen gleich. „Befund neu“ beginnt von vorne, „Rückgängig“ holt den alten Text zurück.
+Nachdiktieren aus der Vidierliste ist jetzt in der Übung. Nimm die fünf Beispielfälle am 26.12.
+Öffnen, nur die Änderung diktieren, EOL. Beispiel: „Ersetze Quadrizepssehne durch Patellarsehne.“
 Noch nicht dabei: Mammographie, Brust-Ultraschall und Knochendichte.
-Für den 04.01. ist es noch nicht reif: Es fehlen die Tage in der Übung und die Probe in CAS am Testpatienten (ab 02.01.).

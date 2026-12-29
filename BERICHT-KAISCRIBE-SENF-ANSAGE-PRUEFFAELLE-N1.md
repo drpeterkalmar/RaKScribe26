@@ -20,8 +20,14 @@ Gilt nur in der Übung für rg; kp und Ordi bleiben auf dem bisherigen Weg.
 - Am Mac rot, schon in früheren Aufträgen vermerkt: live_anzeige_aus, maske_ablauf, sm_waechter_absturz. `sm_nummer_nachtrag` war unter Last einmal rot, einzeln wiederholt grün.
 - Nicht gelaufen: Browser und echte Antworten des Modells (nachgestellt). Der volle Browser-Lauf gehört zur Freigabe.
 
+## Beleg in der Übung (30.12.2026, 3.35.124)
+- Freigabe 3.35.124 grün (Soll-Fälle 1583/1583 samt SA-…), Release Latest, eingespielt 29.12. 23:22.
+- Standardbeschreibung per Ansage an erfundenen Diktaten (Knie, LWS, ISG, Fersensporn, unbekannte Diagnose): Ansage nie im Befund, ohne bestätigten Satz Prüfhinweis; kp unverändert. Anlassfälle RH3/RH11 nur gelesen und nachgerechnet.
+- Streichen per Diktat ist über die Soll-Fälle der Freigabe belegt.
+- Die Regeln sa-… stehen nur im Regel-Register, nicht im Lehrbuch (dort kein Eintrag zum Umstellen).
+- Nebenbefund, schon in 3.35.118 so, als Karte angelegt: Zwerchfell-Normalsatz (Thorax) und „solide“ (Mamma-Sono) fallen in bestimmten Fällen weg.
+
 ## Abschluss
-Beide Abläufe vom 28.12. sind jetzt feste Prüffälle: Klappt einer nicht mehr, geht keine neue Version hinaus.
-Geprüft sind 40 erfundene Fälle: ganzer Punkt, halber Satz oder einzelnes Wort streichen, und die Standardbeschreibung mit und ohne Grad und Seite.
-Dabei fiel auf: Beim Streichen blieben manchmal Satzreste stehen oder ein zweiter Befund im selben Satz ging verloren. Das ist behoben, aber noch nicht in der Übung; das Einspielen ist beauftragt.
-Fehlt für eine Diagnose dein bestätigter Satz, wird nichts erfunden; du bekommst einen Hinweis neben dem Befund.
+Beides ist jetzt in der Übung: Du kannst einen Vorschlag per Diktat kürzen und „Standardbeschreibung übernehmen“ sagen.
+Die Ansage steht nie im Befund; fehlt dein bestätigter Satz, wird nichts erfunden und du siehst einen Hinweis.
+Offen: Manchmal fällt ein Normalsatz zu viel weg (Zwerchfell beim Thorax, „solide“ beim Brust-Ultraschall); das ist vorgemerkt.

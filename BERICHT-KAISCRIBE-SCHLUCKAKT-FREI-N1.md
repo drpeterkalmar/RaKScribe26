@@ -40,9 +40,11 @@ Neue Grundregel: im Zweifel wörtlich. Verneintes, Fragliches, Früheres und Sä
 - Abschalten: `"aktiv": false` in `schluckakt_saetze.json`, dann wie vorher.
 - Einzelfall-Sätze in Liste und Quellenangaben sind gekürzt, weil das Repo öffentlich ist.
 
+## Beleg in der Übung (30.12.2026, 3.35.124)
+- Diktat a): drei Sätze, drei nummerierte Ergebnispunkte. Verneint, Verdacht, Zustand nach, „bekannt“ bleiben wörtlich. „beidseits“ bleibt. Achalasie: rg „Bild wie bei …“, kp „Achalasie.“.
+- Lehrbuch auf aktiv. Ordi: Auftrag kaiscribe-schluckakt-frei-n1-ordi (ab 05.01.2027 17:35). Karte #767 fertig.
+
 ## Abschluss
-Diktierst du beim Schluckakt oder Breischluck eine der 24 Pathologien, steht dein freigegebener Satz im Befund und die Kurzform im Ergebnis.
-Beispiel: kleines Zenker-Divertikel mit 8 mm, geringe postdeglutitive Aspiration (Rosenbek 8) und Reflux im Wasser-Siphon-Test ergeben einen Befund und drei nummerierte Punkte im Ergebnis.
-Verneintes, Verdacht und Früheres bleiben so stehen, wie du es diktierst.
-Bei Achalasie und Refluxösophagitis steht in der Übung im Ergebnis „Bild wie bei …“, wie von dir am 28.12. festgelegt.
-In der Übung ist es noch nicht, das Einspielen ist für heute Abend beauftragt. Die Ordi bekommt es mit dem nächsten regulären Tausch nach dem 04.01.2027.
+Beim Schluckakt steht jetzt dein freigegebener Satz im Befund und die Kurzform im Ergebnis; das ist in der Übung.
+Beispiel: Zenker-Divertikel 8 mm, geringe Aspiration (Rosenbek 8) und Reflux im Wasser-Siphon-Test ergeben drei nummerierte Punkte.
+Die Ordi bekommt es mit dem nächsten regulären Tausch nach dem 04.01.2027.

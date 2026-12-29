@@ -23,8 +23,10 @@ Brustfälle der Übung öffnen für rg mit Gerüst, Vorbefund und Knopf „BI-RA
 - Volle Freigabe mit Browser-Soll-Lauf und VM-Gate, Release, Einspielen, Beleg an der laufenden Übung.
 - Zählung aller Brustfälle auf der VM (`mamma_zaehlung.py`, nur lesend, nur Zahlen).
 
+## Beleg in der Übung (30.12.2026, 3.35.124)
+- Zählung: 1327 Brustfälle, alle mit Gerüst und Knopf; 1301 gleich vorgerechnet. Die 26 Abweichungen: Text der Prüfzeile, „solide“ im Sono-Satz (bestehende Regel, Karte angelegt), Einheit. Angezeigt wird immer der live gerechnete Text.
+- Stichproben anderer Arzt (mit/ohne Vorbefund, Sono allein): Gerüst sofort, Titel und Vorbefund bleiben, Auswahlzeile da. Klick und Rücknahme im E2E grün. Karte #977 fertig.
+
 ## Abschluss
-Der Fehler ist gefunden und behoben, in der Übung ist es noch nicht; das Einspielen ist für heute Abend eingereiht.
-Dann stehen beim Öffnen eines Brustfalls Gerüst, unauffälliger Vorbefund und der Knopf „BI-RADS ein/aus“ sofort da.
-Betroffen waren Fälle, die damals ein anderer Arzt befundet hat. Dort verschwand nach dem ersten Satz auch der Vorbefund; das ist mit behoben.
-In wie vielen Fällen es klappt, zählen wir nach dem Einspielen.
+Beim Öffnen eines Brustfalls stehen jetzt Gerüst, Vorbefund (wenn vorhanden) und der Knopf „BI-RADS ein/aus“ sofort da, auch bei Fällen anderer Ärzte.
+Das klappt in allen 1327 Übungs-Brustfällen.

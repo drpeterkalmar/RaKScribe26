@@ -30,9 +30,12 @@ Mammographie: Befundkonstanz mit Datum der Voruntersuchung, Vorbefund ohne Prüf
 - Volle Freigabe mit Browser-Soll-Lauf und VM-Gate, Release, Einspielen.
 - Zählung auf der VM: `mamma_zaehlung.py` rechnet jetzt auch die Befundkonstanz je Fall durch (nur lesend, nur Zahlen, Feld `befundkonstanz`). Beleg RH6 vom 17.12.
 
+## Beleg in der Übung (30.12.2026, 3.35.124)
+- Zählung: 948 Brustfälle mit übernommenem Vorbefund; Datum richtig, ohne Prüfzeile, ACR/BIRADS gleich je 948. Ein Vergleich 930, Ergebnis ohne Vergleich 924: 23 davon durch eine weitere Untersuchung im selben Fall, 1 durch einen Vergleich, der schon im alten Ergebnis stand.
+- 20261217 RH6: Vergleich mit Datum vorn im Absatz Mammographie. E2E BI-RADS grün. kp und Röntgen unverändert.
+- Lehrbuch auf aktiv (nur Übung).
+
 ## Abschluss
-Gebaut und geprüft, in der Übung ist es noch nicht; das Einspielen ist für heute Abend eingereiht.
-Vorher: „Mammographie: Kein suspekter Herdbefund.“ Dein Satz zur Befundkonstanz ging verloren, darüber stand die Prüfzeile.
-Nachher: „Mammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund.“ Die Prüfzeile steht nie mehr im Befund, nur klein darunter, woher der Text stammt.
-Ohne passenden Vorbefund bleibt „Befund bitte diktieren“. Bei Brust-Ultraschall ohne Mammographie ändert sich nichts.
-In wie vielen Übungsfällen das Datum stimmt, zählen wir nach dem Einspielen.
+Ist in der Übung: „Mammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund.“
+Das Datum stimmt in allen 948 Übungsfällen mit Vorbefund, die Prüfzeile steht nicht mehr im Befund.
+Ohne passenden Vorbefund bleibt „Befund bitte diktieren“.
