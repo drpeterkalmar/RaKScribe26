@@ -7710,6 +7710,129 @@
      "def nachdiktat_hand("
     ]
    }
+  },
+  {
+   "id": "ud-bild-wie-bei",
+   "titel": "Diagnosen mit möglichen Differentialdiagnosen (Gruppe A) stehen im Ergebnis immer als „Bild wie bei …“, auch wenn nur die Diagnose diktiert ist.",
+   "quelle": "Georg Riegler 28.12.2026 14:23/14:44/17:08 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "# A – „Bild wie bei …“",
+     "\"Bild wie bei \" + t"
+    ]
+   }
+  },
+  {
+   "id": "ud-suspekt",
+   "titel": "Lungenmetastasen, Bronchuskarzinom, Nierentumor, Knochenmetastasen, Knochentumor: „Suspekt auf das Vorliegen …“ mit richtigem Artikel, Ein-/Mehrzahl und Seite nach dem Diktat.",
+   "quelle": "Georg Riegler 28.12.2026 14:44/17:08 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "# B – „Suspekt auf das Vorliegen …“",
+     "\"Suspekt auf das Vorliegen \" + "
+    ]
+   }
+  },
+  {
+   "id": "ud-kompatibel",
+   "titel": "Mediastinaler Tumor, Leberhämangiom, Lebermetastasen, Angiomyolipom der Niere, CRPS (Morbus Sudeck): „Kompatibel mit …“.",
+   "quelle": "Georg Riegler 28.12.2026 14:44 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "# C – „Kompatibel mit …“",
+     "\"Kompatibel mit \" + t"
+    ]
+   }
+  },
+  {
+   "id": "ud-direkt",
+   "titel": "Gallenblasenpolyp, Inguinalhernie, Lipom, Pronator-teres-Syndrom, Thoracic-Outlet-Syndrom, Neurom, Morbus Paget, Stressfraktur, Morbus Scheuermann: die Diagnose direkt, ohne „Bild wie bei“ und ohne „Verdacht auf“.",
+   "quelle": "Georg Riegler 28.12.2026 14:44/17:08 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "# D – die Diagnose selbst"
+    ]
+   }
+  },
+  {
+   "id": "ud-wie-bei",
+   "titel": "„wie bei <Diagnose>“ diktiert: im Ergebnis immer „Bild wie bei <Diagnose>.“, auch bei klaren Diagnosen und bestätigten Ergebnissätzen; Infiltrat bleibt „V.a. Infiltrat“.",
+   "quelle": "Georg Riegler 28.12.2026 14:17/14:25 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "def _wie(self, s, m):",
+     "infiltrat"
+    ]
+   }
+  },
+  {
+   "id": "ud-anders-diktiert",
+   "titel": "Etwas anderes diktiert (V. a., DD, suspekt, kompatibel, vereinbar, passend, bekannt, gesichert, Zustand nach, fraglich, Verneinung, Verlauf): bleibt wörtlich; Diagnose in keiner Gruppe: wie diktiert.",
+   "quelle": "Georg Riegler 28.12.2026 14:23 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "_ANDERS = re.compile("
+    ]
+   }
+  },
+  {
+   "id": "ud-beschreibung-nur-befund",
+   "titel": "Die Beschreibung zur Diagnose steht nur im Befund, nicht im Ergebnis; ein eigener Befund in der Beschreibung bleibt ein Ergebnispunkt.",
+   "quelle": "Georg Riegler 28.12.2026 14:17 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "def _befund(self):",
+     "eigen = ["
+    ]
+   }
+  },
+  {
+   "id": "ud-mehrere-diagnosen",
+   "titel": "Zwei Diagnosen in einem Satz: jede in ihrer Form, gleiche Form in einem Satz, verschiedene Formen als eigene Punkte; die Seite wird nie übertragen (Prüfhinweis).",
+   "quelle": "Georg Riegler 28.12.2026 14:44 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "def _glieder(s, titel):",
+     "SEITE = "
+    ]
+   }
+  },
+  {
+   "id": "ud-nur-aktuelles-diktat",
+   "titel": "Umgeformt wird nur, was im aktuellen Diktat steht; Vorbefund, übernommene Vorschläge und von Hand Geändertes bleiben.",
+   "quelle": "Georg Riegler 28.12.2026 17:08 – kaiscribe-unsichere-diagnosen-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/diagnose_form.py": [
+     "if _norm(s) in self.fest:"
+    ]
+   }
   }
  ],
  "verworfen": [

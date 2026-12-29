@@ -489,6 +489,8 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "nervensono",
                  # kaiscribe-nerven-diagnose-n1: Diagnose aus der Beschreibung – reine Textregeln, eigene Sperre unten
                  "nerv_diagnose",
+                 # kaiscribe-unsichere-diagnosen-n1: Form der Diagnose im Ergebnis – reine Textregeln, eigene Sperre unten
+                 "diagnose_form",
                  # kaiscribe-klassifikation-erkennen-n1: Grad aus der Beschreibung – reine Textregeln, eigene Sperre direkt darunter
                  "klassifikation_erkennen",
                  # kaiscribe-birads-auswahl-n1: Merkmal-Auswahl – reine Textregeln, der Katalog wird übergeben; eigene Sperre unten
@@ -518,6 +520,10 @@ _ndm = ast.parse((ROOT / "source_code" / "nerv_diagnose.py").read_text(encoding=
 _nd_imp = {a.name.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono"}, _nd_imp)
+_dfm = ast.parse((ROOT / "source_code" / "diagnose_form.py").read_text(encoding="utf-8"))
+_df_imp = {a.name.split(".")[0] for n in ast.walk(_dfm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_dfm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: diagnose_form nur Stdlib + Textregeln (ohne Netz/Dateien)", _df_imp <= {"__future__", "re", "befund_texte"}, _df_imp)
 bsm = ast.parse((ROOT / "source_code" / "beschreibung.py").read_text(encoding="utf-8"))
 bs_imp = {a.name.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(bsm) if isinstance(n, ast.ImportFrom) and n.module}

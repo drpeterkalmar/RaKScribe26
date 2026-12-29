@@ -629,6 +629,7 @@ def befund_quelle(pfad, k_, lesen):
                       "rueck": [r for a, r in _RUECK if s["b"] == [a]], "weg": list(w.get("weg") or []) if eigen else [], "aktiv": s["aktiv"],
                       "eigen": s["eigen"] and (s["b"] != hs["b"] or e not in (std["e"], [_bt().ohne_region(x) for x in std["e"]]) or s["stufen"] != _stufen_vor(hs)), "gruppe": g["key"],
                       **({"stufen": s["stufen"]} if s["stufen"] else {}), **({} if (_eigen(d, key) or {}).get("ok") or (tt.get(g["key"]) or {}).get("e_neu") else {"wie_diktiert": True}), **({"ws": g["ws"]} if g.get("ws") else {}), **({"titel_nicht": g["titel_nicht"], "seite_titel": True} if g.get("titel_nicht") else {}),
+                      **({"zeit": tt[key]["zeit"]} if str((tt.get(key) or {}).get("zeit") or "") > "2026-12-28T17:08" else {}),      # jünger als diagnose_form.STICHTAG: geht der Tabelle vor
                       **({"grad_ergebnis": True} if s["eigen"] and "<Grad>" in " ".join(e) and "<Grad>" not in " ".join(s["b"]) else {})})
     for g in haupt(d) + [dict(gruppe(d, k), kombi=True) for k in _gr()["kombi"] if k in _CACHE["zeilen"]]:
         s = stand_von(d, g)

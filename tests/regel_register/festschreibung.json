@@ -428,6 +428,15 @@
   "texte-in-jedem-weg",
   "thorax-emphysem-jeder-grad",
   "thorax-infiltrat-va",
+  "ud-anders-diktiert",
+  "ud-beschreibung-nur-befund",
+  "ud-bild-wie-bei",
+  "ud-direkt",
+  "ud-kompatibel",
+  "ud-mehrere-diagnosen",
+  "ud-nur-aktuelles-diktat",
+  "ud-suspekt",
+  "ud-wie-bei",
   "uebung-geruest-neuer-befund",
   "uebung-paritaet-gate",
   "uebung-ueberschriften-fett",
@@ -1326,8 +1335,8 @@
    "vermerk": ""
   },
   "NB-GEORG1812-BILD-WIE-BEI-WIE-DIKTIERT": {
-   "fp": "cc55858c61a00dc1",
-   "vermerk": ""
+   "fp": "b3850926bef4c398",
+   "vermerk": "Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "NB-GEORG1812-GESPERRT-UNVERAENDERT": {
    "fp": "537563e0669cff07",
@@ -1634,8 +1643,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)"
   },
   "ERGEBNIS-KOMMAKETTE-EINZEL": {
-   "fp": "7504ce63651d17ab",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
+   "fp": "685ad3467161bb1d",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: mäßiggradige Arthrose jetzt mit „mäßigen Osteophyten“ statt „multiplen“; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "ERGEBNIS-EIN-PUNKT-KOMMA": {
    "fp": "f189890b3c993450",
@@ -1646,8 +1655,8 @@
    "vermerk": "19.12.2026 kaiscribe-uebung-korrekturen-1912-n1 (Peter 19:53 „Bitte Kompaktmodus mitverbessern.“): kp – Ergebnis als Aufzählung wie rg (ergebnis_aufzaehlung [rg, kp]); Komma-Kette → je eigenständige Aussage ein Punkt · Georg 20.12.2026 09:55 (Nachtrag 13.3): Fibroostosen am Trochanter brauchen eine Beschreibung im Befund – Laufsatz-Teilung rh9-nummer-wurzel (kp: Aufzählung Peter 19.12.2026)"
   },
   "RH76-SEITE-ARTHROSE-ULNA": {
-   "fp": "1e12bac891fee912",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "6c98f606e69fe5e5",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "RH76-SEITE-GLEICH-KP": {
    "fp": "9b3ec00575e6f3bb",
@@ -2874,8 +2883,8 @@
    "vermerk": ""
   },
   "LB2-SSP-RISS-1": {
-   "fp": "1d6333348611a331",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "1d345526e7782574",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB2-SSP-RISS-2": {
    "fp": "da94407215d90000",
@@ -2890,8 +2899,8 @@
    "vermerk": ""
   },
   "LB2-SSP-RISS-GEGEN-2": {
-   "fp": "6302b5a4cf524bf4",
-   "vermerk": ""
+   "fp": "3afa9a2c623b12d4",
+   "vermerk": "Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB2-HALS-LYMPHKNOTEN-1": {
    "fp": "4a2197ca5648ba95",
@@ -3082,8 +3091,8 @@
    "vermerk": ""
   },
   "LB2-GICHT-LIPOM-GEGEN-1": {
-   "fp": "f4f473d6f2fb940b",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "df13b3bc596d0189",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB2-NOF-BRODIE-OCD-1": {
    "fp": "52ca654cc21ab1a2",
@@ -3102,12 +3111,12 @@
    "vermerk": ""
   },
   "LB2-ARTHRITIS-1": {
-   "fp": "6f5767511fdff7bf",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und Gelenkflächen weg"
+   "fp": "df3a447ed53f95b1",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und Gelenkflächen weg; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB2-ARTHRITIS-2": {
-   "fp": "a4e0da471440b7ff",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und Gelenkflächen weg; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "a6d9564d640b6168",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Arthritis: Normalsätze zu Mineralgehalt/Knochenstruktur und Gelenkflächen weg; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB2-ARTHRITIS-GEGEN-1": {
    "fp": "9a5460bc05385500",
@@ -3254,8 +3263,8 @@
    "vermerk": "Georg 27.12.2026 (08:02/08:07) – kaiscribe-wortlaut-zehn-saetze-n1: bestätigter Wortlaut (Hallux valgus, Fersensporn dorsal, Hüft-TEP)"
   },
   "LB2-STAUUNG-1": {
-   "fp": "6e9f3cc3980bcfe0",
-   "vermerk": ""
+   "fp": "3e20e924a52ebaae",
+   "vermerk": "Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB2-STAUUNG-GEGEN-1": {
    "fp": "1bffd2b7fec9df49",
@@ -3526,8 +3535,8 @@
    "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-WIE-DIKTIERT-2": {
-   "fp": "3aebe8d0a8ad8e87",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "e1e9d468f3f7660c",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB2-WIE-DIKTIERT-3": {
    "fp": "4faa7bf39ee40ac4",
@@ -4046,8 +4055,8 @@
    "vermerk": ""
   },
   "LB3-ARTHRITIS-NORMAL-1": {
-   "fp": "9cfa36a8796b53cb",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "3f67fe7e145d0bb6",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB3-ARTHRITIS-NORMAL-2": {
    "fp": "681e77d5cfd210a9",
@@ -4058,8 +4067,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "LB3-ARTHRITIS-NORMAL-4": {
-   "fp": "1b7c1aebb4777a8e",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "4b7a02e44fc55cbc",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "LB3-ARTHRITIS-NORMAL-GEGEN-1": {
    "fp": "55474df2c2682ce0",
@@ -5042,8 +5051,8 @@
    "vermerk": ""
   },
   "SR3-ISG-SAKROILIITIS-GEGEN": {
-   "fp": "be962f4bf186fc95",
-   "vermerk": ""
+   "fp": "38bd4ceeff155d1e",
+   "vermerk": "Georg 28.12.2026 (14:17–17:08) – kaiscribe-unsichere-diagnosen-n1: Diagnose im Ergebnis in der festgelegten Form"
   },
   "SR3-SKAPHOID": {
    "fp": "f1ca370ccfd58d40",
@@ -5598,8 +5607,8 @@
    "vermerk": ""
   },
   "WD-OPT-HERNIE": {
-   "fp": "0a3aa3681bcd03f1",
-   "vermerk": ""
+   "fp": "fce69c1a720dfab6",
+   "vermerk": "Georg 28.12.2026 (14:44) – kaiscribe-unsichere-diagnosen-n1: Inguinalhernie direkt"
   },
   "WD-OPT-HERNIE-GESAGT": {
    "fp": "f2fc9d42d236764e",
@@ -6071,6 +6080,378 @@
   },
   "ND-MIT-ROENTGEN": {
    "fp": "9726d8edd69aa063",
+   "vermerk": ""
+  },
+  "UD-MYKOPLASMEN": {
+   "fp": "48434c44ca9b6c96",
+   "vermerk": ""
+  },
+  "UD-VIRUS": {
+   "fp": "d977d2409dd431d2",
+   "vermerk": ""
+  },
+  "UD-COVID": {
+   "fp": "8f7a47d58a013d98",
+   "vermerk": ""
+  },
+  "UD-TUBERKULOSE": {
+   "fp": "e99fc0b301594abb",
+   "vermerk": ""
+  },
+  "UD-SARKOIDOSE": {
+   "fp": "f1c53667466c03a5",
+   "vermerk": ""
+  },
+  "UD-LUNGENFIBROSE": {
+   "fp": "ef4ed58a7184209a",
+   "vermerk": ""
+  },
+  "UD-INTERSTITIELL": {
+   "fp": "ba1d07564426ced2",
+   "vermerk": ""
+  },
+  "UD-SILIKOSE": {
+   "fp": "ad8531199e7853cc",
+   "vermerk": ""
+  },
+  "UD-ASBESTOSE": {
+   "fp": "a3b6810156c37caf",
+   "vermerk": ""
+  },
+  "UD-PERIKARDERGUSS": {
+   "fp": "28d825799f513f65",
+   "vermerk": ""
+  },
+  "UD-STAUUNG": {
+   "fp": "c3139434640ae57e",
+   "vermerk": ""
+  },
+  "UD-BRONCHITIS": {
+   "fp": "8292f8e218117135",
+   "vermerk": ""
+  },
+  "UD-PERIBRONCHITIS": {
+   "fp": "1ed083c4e2c1e4d0",
+   "vermerk": ""
+  },
+  "UD-SAKROILIITIS": {
+   "fp": "86bceaae78c20254",
+   "vermerk": ""
+  },
+  "UD-BECHTEREW": {
+   "fp": "a468b6a65a79fe4d",
+   "vermerk": ""
+  },
+  "UD-RHEUMATOID": {
+   "fp": "47cd3be999a93a15",
+   "vermerk": ""
+  },
+  "UD-PSORIASIS": {
+   "fp": "be1ebc73ac7d4514",
+   "vermerk": ""
+  },
+  "UD-GICHT": {
+   "fp": "4297341b8c2d693a",
+   "vermerk": ""
+  },
+  "UD-OSTEOMYELITIS": {
+   "fp": "d68fdc1f518fa68a",
+   "vermerk": ""
+  },
+  "UD-SPONDYLODISZITIS": {
+   "fp": "c3552ef01ccf86ba",
+   "vermerk": ""
+  },
+  "UD-HUEFTKOPFNEKROSE": {
+   "fp": "0ca7cb3a6f1e269b",
+   "vermerk": ""
+  },
+  "UD-FORESTIER": {
+   "fp": "d83940871ccee531",
+   "vermerk": ""
+  },
+  "UD-CHONDROKALZINOSE": {
+   "fp": "ce6cac69593a332f",
+   "vermerk": ""
+  },
+  "UD-CHOLEZYSTITIS": {
+   "fp": "929695bc2767722f",
+   "vermerk": ""
+  },
+  "UD-APPENDIZITIS": {
+   "fp": "022b30f7954dd703",
+   "vermerk": ""
+  },
+  "UD-PANKREATITIS": {
+   "fp": "f12e0be4a16ffe19",
+   "vermerk": ""
+  },
+  "UD-DIVERTIKULITIS": {
+   "fp": "b68b037a0c01ce9e",
+   "vermerk": ""
+  },
+  "UD-THYREOIDITIS": {
+   "fp": "44fbed189c47c21c",
+   "vermerk": ""
+  },
+  "UD-LEBERZIRRHOSE": {
+   "fp": "c03d635568c5d1b6",
+   "vermerk": ""
+  },
+  "UD-VASKULITIS": {
+   "fp": "cddb2df8cc72f811",
+   "vermerk": ""
+  },
+  "UD-RIESENZELLARTERIITIS": {
+   "fp": "c63284cf49c68024",
+   "vermerk": ""
+  },
+  "UD-REFLUXOESOPHAGITIS": {
+   "fp": "7e2bf03748511d01",
+   "vermerk": ""
+  },
+  "UD-ACHALASIE": {
+   "fp": "7199b01d523f49c5",
+   "vermerk": ""
+  },
+  "UD-PARTIALRUPTUR": {
+   "fp": "7cd78700f20e1bcb",
+   "vermerk": ""
+  },
+  "UD-ANSATZTENDINOSE": {
+   "fp": "7ac1b01b6c67294a",
+   "vermerk": ""
+  },
+  "UD-LUNGENMETASTASEN": {
+   "fp": "f1a70676e8ca8c56",
+   "vermerk": ""
+  },
+  "UD-LUNGENMETASTASE-EINZAHL": {
+   "fp": "e860939ad94c5ca8",
+   "vermerk": ""
+  },
+  "UD-BRONCHUSKARZINOM": {
+   "fp": "d100695fd314958e",
+   "vermerk": ""
+  },
+  "UD-NIERENTUMOR": {
+   "fp": "c6832637552d1a9e",
+   "vermerk": ""
+  },
+  "UD-NIERENTUMOR-OHNE-SEITE": {
+   "fp": "d5352ec443a0418d",
+   "vermerk": ""
+  },
+  "UD-KNOCHENMETASTASEN": {
+   "fp": "5f5106ce8742ea02",
+   "vermerk": ""
+  },
+  "UD-KNOCHENTUMOR": {
+   "fp": "29ac113a9a82181a",
+   "vermerk": ""
+  },
+  "UD-MEDIASTINALTUMOR": {
+   "fp": "ba1e93d495e44a47",
+   "vermerk": ""
+  },
+  "UD-LEBERHAEMANGIOM": {
+   "fp": "5f049a747894962c",
+   "vermerk": ""
+  },
+  "UD-LEBERHAEMANGIOME-MEHRZAHL": {
+   "fp": "ab2f7002f18902d4",
+   "vermerk": ""
+  },
+  "UD-LEBERMETASTASEN": {
+   "fp": "ddec5403c0953d5d",
+   "vermerk": ""
+  },
+  "UD-ANGIOMYOLIPOM": {
+   "fp": "94427fe9f8b37e73",
+   "vermerk": ""
+  },
+  "UD-CRPS": {
+   "fp": "ea5f9c3c4901b53b",
+   "vermerk": ""
+  },
+  "UD-INGUINALHERNIE": {
+   "fp": "4d14f9b10987e149",
+   "vermerk": ""
+  },
+  "UD-GALLENBLASENPOLYP": {
+   "fp": "05a543e56ce868a4",
+   "vermerk": ""
+  },
+  "UD-LIPOM": {
+   "fp": "0d90d8be102880b7",
+   "vermerk": ""
+  },
+  "UD-PRONATOR": {
+   "fp": "2b66c8ad14e941c4",
+   "vermerk": ""
+  },
+  "UD-OUTLET": {
+   "fp": "f7e4c13162e506ab",
+   "vermerk": ""
+  },
+  "UD-NEUROM": {
+   "fp": "c96cb41434d0ad83",
+   "vermerk": ""
+  },
+  "UD-PAGET": {
+   "fp": "18f230cf527c5b1d",
+   "vermerk": ""
+  },
+  "UD-STRESSFRAKTUR": {
+   "fp": "f6f52aaac21e9d31",
+   "vermerk": ""
+  },
+  "UD-SCHEUERMANN": {
+   "fp": "bfa4755e04f9b12b",
+   "vermerk": ""
+  },
+  "UD-WIE-HERNIE": {
+   "fp": "f5e480e3938a16a6",
+   "vermerk": ""
+  },
+  "UD-WIE-LIPOM": {
+   "fp": "c01f5428dfb4f581",
+   "vermerk": ""
+  },
+  "UD-WIE-ERGUSS-BESTAETIGT": {
+   "fp": "d6ad996d6b190fcf",
+   "vermerk": ""
+  },
+  "UD-BILD-WIE-ERGUSS": {
+   "fp": "eb4ede49e3cf714a",
+   "vermerk": ""
+  },
+  "UD-ERGUSS-OHNE-WIE": {
+   "fp": "8fe8ec1e7b5c4dc9",
+   "vermerk": ""
+  },
+  "UD-WIE-BRONCHUSKARZINOM": {
+   "fp": "5d613f88425e9fff",
+   "vermerk": ""
+  },
+  "UD-WIE-LEBERHAEMANGIOM": {
+   "fp": "581fe189e2da0ed7",
+   "vermerk": ""
+  },
+  "UD-WIE-OHNE-GRUPPE": {
+   "fp": "3c2f957f0c5d48a7",
+   "vermerk": ""
+  },
+  "UD-SATZ-DAVOR": {
+   "fp": "c3594bd90972e9ea",
+   "vermerk": ""
+  },
+  "UD-EIGENER-BEFUND-BLEIBT": {
+   "fp": "c4438ccb55df6a0a",
+   "vermerk": ""
+  },
+  "UD-VA": {
+   "fp": "4a26796597fb34aa",
+   "vermerk": ""
+  },
+  "UD-VERDACHT": {
+   "fp": "6a302041e3802155",
+   "vermerk": ""
+  },
+  "UD-DD": {
+   "fp": "bf8f5909364a9a20",
+   "vermerk": ""
+  },
+  "UD-DIAGNOSE-UND-DD": {
+   "fp": "f47a367ba80589c6",
+   "vermerk": ""
+  },
+  "UD-SUSPEKT": {
+   "fp": "dee9cbaba4f0c391",
+   "vermerk": ""
+  },
+  "UD-KOMPATIBEL": {
+   "fp": "ab183b331746da81",
+   "vermerk": ""
+  },
+  "UD-VEREINBAR": {
+   "fp": "45b37fca2dc2a654",
+   "vermerk": ""
+  },
+  "UD-PASSEND": {
+   "fp": "7c6c5c2e83fe02f6",
+   "vermerk": ""
+  },
+  "UD-BEKANNT": {
+   "fp": "f37d04e82f2987a7",
+   "vermerk": ""
+  },
+  "UD-GESICHERT": {
+   "fp": "8bcb606bb5a57f35",
+   "vermerk": ""
+  },
+  "UD-ZUSTAND-NACH": {
+   "fp": "93219e62bd8d4531",
+   "vermerk": ""
+  },
+  "UD-FRAGLICH": {
+   "fp": "bbd7d493be103fa5",
+   "vermerk": ""
+  },
+  "UD-VERNEINT": {
+   "fp": "ec6b1d6eb16be97c",
+   "vermerk": ""
+  },
+  "UD-VERLAUF": {
+   "fp": "bb7a5f294780a2ac",
+   "vermerk": ""
+  },
+  "UD-RUECKGEBILDET": {
+   "fp": "dc7b29634c0f40dd",
+   "vermerk": ""
+  },
+  "UD-KEINE-GRUPPE": {
+   "fp": "1b6b195936969480",
+   "vermerk": ""
+  },
+  "UD-ZWEI-FORMEN": {
+   "fp": "2a30302c319011a3",
+   "vermerk": ""
+  },
+  "UD-ZWEI-GLEICHE-FORM": {
+   "fp": "78b8d437f649e9e5",
+   "vermerk": ""
+  },
+  "UD-ODER": {
+   "fp": "8d8efe9bc1a217e7",
+   "vermerk": ""
+  },
+  "UD-SEITE-JE-DIAGNOSE": {
+   "fp": "c9cdde86f1e79e5a",
+   "vermerk": ""
+  },
+  "UD-SEITE-AM-ENDE": {
+   "fp": "27289cd8d8cddb4f",
+   "vermerk": ""
+  },
+  "UD-NACHDIKTAT": {
+   "fp": "a8b89152874c46da",
+   "vermerk": ""
+  },
+  "UD-NACHDIKTAT-WIE": {
+   "fp": "1f4bc11e5112ed14",
+   "vermerk": ""
+  },
+  "UD-SENF-EINARBEITEN": {
+   "fp": "1608c17564158339",
+   "vermerk": ""
+  },
+  "UD-SENF-UEBERNEHMEN": {
+   "fp": "35131988470a4975",
+   "vermerk": ""
+  },
+  "UD-HANDTEXT": {
+   "fp": "b541ce7c5342ec9f",
    "vermerk": ""
   }
  },

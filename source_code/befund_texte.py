@@ -1579,11 +1579,18 @@ def _inf_gleicher_ort(a, satz):
     return not a or not b or w(a) <= w(b) or w(b) <= w(a)
 
 
+_BILD_WIE = re.compile(r"^bild\s+wie\s+bei\s+(?:eine[rm]\s+)?", re.I)
+
+
 def treffer(satz, titel, andere=()):
     """Wie satz_bibliothek.klassifikation: {"id", "befund", "ergebnis", "weg", "zusatz"} oder None (Satz bleibt wörtlich)."""
     if QUELLE.get() is None:
         return None
     s = " ".join((satz or "").split()).strip().rstrip(".").strip()
+    m = _BILD_WIE.match(s)
+    if m and not re.search("infiltrat", s, re.I):                 # kaiscribe-unsichere-diagnosen-n1: „Bild wie bei <Diagnose>“ – Befund wie hinterlegt, Ergebnis wie diktiert
+        k = treffer(s[m.end():], titel, andere)
+        return dict(k, ergebnis=s[:1].upper() + s[1:] + ".") if k and "+" not in k["id"] else None
     s_ganz = ""
     kurz = _TEP_GUT.sub("", _TEP_NEIN.sub("", s))
     if kurz != s and _TEP_NAMEN.search(kurz):

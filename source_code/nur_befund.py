@@ -46,6 +46,10 @@ try:                                   # Nerv: Diagnose aus der Beschreibung (ka
     import nerv_diagnose as nvd
 except ImportError:                    # alte Fassung ohne Modul
     nvd = None
+try:                                   # Form der Diagnose im Ergebnis (kaiscribe-unsichere-diagnosen-n1, nur Übung rg)
+    import diagnose_form as df
+except ImportError:                    # alte Fassung ohne Modul
+    df = None
 try:                                   # bestätigte Wahl „bleibt/fällt weg“ (kaiscribe-wortlaut-antippen-n1)
     import wortlaut_regeln as wr
 except ImportError:                    # pragma: no cover
@@ -3244,6 +3248,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                                            weg=[op[1] for op in ops if op[0] in ("streiche", "ersetzen", "wort_weg") and isinstance(op[1], str)] + ws_weg)
         gek = gek + w_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h
+    if df is not None and intern_neu.strip() and ng._uebungstexte_an():      # Georg 28.12.2026: „Bild wie bei“, „Suspekt auf …“, „Kompatibel mit“, direkt
+        intern_neu, f_neu, f_pz = df.anwenden(intern_neu, hf_dikt, intern, ergaenzen=not any(op[0] in ("streiche", "wort_weg", "erg_zeile") for op in ops))
+        gek, nd_pz = gek + f_neu, nd_pz + f_pz
     b_ohne = intern_neu
     lauf_b = _LAUF_BIRADS.get()
     b_titel = ba.titel_ohne(leistungen) if lauf_b is not None else ""
