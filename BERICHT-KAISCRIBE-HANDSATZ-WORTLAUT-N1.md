@@ -1,4 +1,4 @@
-# Handsatz bleibt, bestätigte Wortlaute greifen überall (kaiscribe-handsatz-wortlaut-n1, 29.12.2026)
+# Handsatz bleibt, bestätigte Wortlaute greifen überall (v3.35.124, kaiscribe-handsatz-wortlaut-n1, 29.12.2026)
 
 Karten #969 und #973. Alles gilt nur in der Übung für rg; kp und Ordi bleiben gleich.
 
