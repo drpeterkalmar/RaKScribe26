@@ -7935,6 +7935,25 @@
      "_STD_REST = re.compile("
     ]
    }
+  },
+  {
+   "id": "mamma-oeffnen",
+   "titel": "Übung, Nur Befund: Ein Brustfall öffnet mit Gerüst (Vorbefund BI-RADS 1/2 bzw. „Befund bitte diktieren“) und Knopf „BI-RADS ein/aus“, egal wessen Fall es war. Es gelten die Schalter des angemeldeten Arztes, nicht die des damaligen; Titel und Vorbefund bleiben auch nach dem ersten diktierten Satz. Kein BI-RADS-Wert wird vorgeschlagen.",
+   "quelle": "Georg Riegler 29.12.2026 09:17 „Ja“ (Brustfälle öffnen mit Gerüst) – kaiscribe-uebung-mamma-geruest-oeffnen-n1",
+   "datum": "2026-12-29",
+   "status": "ergänzt",
+   "nur_rg": "Schalter mammo_geruest (rg); kp, klassische Ansicht, Röntgen, DEXA, Sono und Ordi unverändert",
+   "pruefwort": {
+    "tools/uebung/befund_kette.py": [
+     "def mammo_sicht(self, roh_leistungen, kuerzel):"
+    ],
+    "tools/uebung/uebung_dienst.py": [
+     "mk = kuerzel if BK.fassung(quelle).mammo_sicht("
+    ],
+    "tests/offline/test_uebung_mamma_oeffnen.py": [
+     "nach dem ersten Satz"
+    ]
+   }
   }
  ],
  "verworfen": [

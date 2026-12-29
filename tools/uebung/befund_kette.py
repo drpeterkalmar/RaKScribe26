@@ -140,6 +140,17 @@ class Fassung:
                         else ca.leistungen_aufbereiten(leist, befundstand))
         return leist
 
+    def mammo_sicht(self, roh_leistungen, kuerzel):
+        """kaiscribe-uebung-mamma-geruest-oeffnen-n1: Brustfall und das ANGEMELDETE Kürzel hat das Mammo-Gerüst (Schalter
+        mammo_geruest, rg)? Dann gelten in „Nur Befund“ seine Schalter, nicht die des damaligen Arztes (wie geruest.py)."""
+        if "normalgeruest" not in self.namen or not kuerzel:
+            return False
+        with self._eingesetzt():
+            import cas_vorlagen as cv  # noqa: PLC0415
+            import normalgeruest as ng  # noqa: PLC0415
+            return bool(hasattr(ng, "mammo_an") and ng.mammo_an(kuerzel) and ng.mammo_auftrag(
+                cv.CasHinweis([dict(x) for x in roh_leistungen or [] if isinstance(x, dict)], self.templates)))
+
     def ibl_aufbereiten(self, liste, leistungen):
         """kaiscribe-nachbefund-n1: IB-Lab-Bausteine befundeter Leistungen weg (wie Kanal.ibl_lesen der EXE)."""
         st = getattr(leistungen, "nachbefund", None)

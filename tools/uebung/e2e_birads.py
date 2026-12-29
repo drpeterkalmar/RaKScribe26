@@ -20,7 +20,8 @@ import soll_faelle as S  # noqa: E402
 from e2e_wortlaut_web import MIKRO  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-FALL = "BA-GRUNDSATZ"
+FALL = "MO-FREMDER-FALL-SONO"          # Fall eines anderen Arztes: vor 3.35.120 „kein Gerüst“, Knopf erst nach dem ersten Satz
+OEFFNEN = "MO-FREMDER-FALL-OEFFNEN"   # Mammographie + Sono mit Vorbefund BI-RADS 2 (erfunden)
 KAT = {"version": 1, "sono": {"herd": {"name": "Herd", "merkmale": [
     {"id": "form", "name": "Form", "haupt": True, "werte": [{"id": "wolkig", "text": "wolkig", "adj": "wolkig"}, {"id": "kantig", "text": "kantig", "adj": "kantig"}]},
     {"id": "farbe", "name": "Farbe", "haupt": True, "werte": [{"id": "blau", "text": "blau", "adj": "blau"}, {"id": "gruen", "text": "grün", "adj": "grün"}]},
@@ -75,7 +76,7 @@ def lauf(handy, bilder):
                     pg.click("button:has-text('Anmelden')")
                     pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
 
-                def oeffnen():
+                def oeffnen(rh=rh):
                     pg.select_option("select[aria-label='Übungstag']", S.SOLL_TAG)
                     pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
                     if handy:
@@ -96,8 +97,34 @@ def lauf(handy, bilder):
                     E._nb_warten(pg)
                     time.sleep(0.5)
                 anmelden()
-                oeffnen()
+                # kaiscribe-uebung-mamma-geruest-oeffnen-n1: Gerüst, Vorbefund und Knopf sofort, vor jedem Diktat
+                oeffnen(ids[OEFFNEN])
                 sch = pg.locator(".br-schalter")
+                try:
+                    sch.wait_for(timeout=8000)
+                except Exception:   # noqa: BLE001 – Prüfung O1 meldet es
+                    pass
+                t0 = E.feld_lesen(pg)[0]
+                soll = next(f["soll"] for f in S.faelle_lesen() if f["id"] == OEFFNEN)
+                check(f"{g} O1 Öffnen: Text = Soll (Vorbefund mit Prüfzeile), Knopf ein, keine Auswahlzeile", S.norm(t0) == S.norm(soll)
+                      and sch.count() == 1 and "ein" in sch.inner_text() and not pg.locator(".br-zeile").count(), (t0, sch.count()))
+                if bilder:
+                    pg.screenshot(path=os.path.join(bilder, f"birads_{g}_oeffnen.png"), full_page=True)
+                sch.click()
+                aus = "aus" in sch.inner_text()
+                sch.click()
+                check(f"{g} O2 Knopf vor dem ersten Satz bedienbar, Text unverändert", aus and "ein" in sch.inner_text() and E.feld_lesen(pg)[0] == t0)
+                tippen("Unauffällige Axillen beidseits.")
+                check(f"{g} O3 erster Satz: Titel und Vorbefund bleiben, keine Auswahlzeile", "Involutiver Drüsenkörper." in E.feld_lesen(pg)[0]
+                      and t0.split("\n")[0] in E.feld_lesen(pg)[0] and not pg.locator(".br-zeile").count(), E.feld_lesen(pg)[0])
+                tippen("Sonographie: Herd rechts, 5 Uhr, 6 mm.")
+                t1 = E.feld_lesen(pg)[0]
+                check(f"{g} O4 Herd: Auswahlzeile da", "5 Uhr" in t1 and pg.locator(".br-zeile").count() == 1, t1)
+                klick("wolkig")
+                t2 = E.feld_lesen(pg)[0]
+                klick("wolkig")
+                check(f"{g} O5 Klick ergänzt, zweiter Klick nimmt wörtlich zurück", "wolkiger Herd" in t2 and E.feld_lesen(pg)[0] == t1, (t2, E.feld_lesen(pg)[0]))
+                oeffnen()
                 try:
                     sch.wait_for(timeout=8000)
                 except Exception:   # noqa: BLE001 – Prüfung 1 meldet es

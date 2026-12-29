@@ -284,9 +284,12 @@ class Dienst:
         haus = next((r for r in ((self._json_tag(tag, "haus.json") or {}).get("faelle") or [])
                      if isinstance(r, dict) and str(r.get("id") or "") == fid), {})
         vb = haus.get("vorbefund") if isinstance(haus.get("vorbefund"), dict) else None
+        # kaiscribe-uebung-mamma-geruest-oeffnen-n1: Brustfall eines anderen Arztes → Schalter des Angemeldeten wie beim
+        # vorgerechneten Gerüst (geruest.py); sonst „kein Gerüst“ beim Öffnen und nach dem ersten Satz fehlten Titel + Vorbefund
+        mk = kuerzel if BK.fassung(quelle).mammo_sicht(roh.get("leistungen"), kuerzel) else ""
         # kaiscribe-nachbefund-n1: nur die offenen Leistungen (Befundstand des Falls, wie die EXE über die Brücke)
         leist = BK.fassung(quelle).leistungen(roh.get("leistungen"), roh.get("befundstand"),
-                                              kuerzel=str(roh.get("kuerzel") or ""))
+                                              kuerzel=mk or str(roh.get("kuerzel") or ""))
         senf = _senf_ohne_vara(roh.get("senf")) if isinstance(roh.get("senf"), dict) else None   # grundgeruest-bau-b §8
         kw = {"senf": senf} if "senf" in BK.fassung(quelle).nur_befund.__code__.co_varnames else {}
         if antworten is not None:          # diagnose-beschreibung-n1 (Fassung entscheidet, ob sie den Schritt kennt)
@@ -302,7 +305,7 @@ class Dienst:
         if kuerzel and "birads" in BK.fassung(quelle).nur_befund.__code__.co_varnames:   # birads-auswahl-n1 (Fassung entscheidet)
             kw["birads"] = self.birads_katalog()
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
-                                            kuerzel=str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
+                                            kuerzel=mk or str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)
         if erg is None:
             return None

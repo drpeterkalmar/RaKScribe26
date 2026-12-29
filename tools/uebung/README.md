@@ -174,6 +174,11 @@ am Hetzner `~/.hermes/work/birads_auswahl/`: `bauen.py`, `probe.py`, `fuzz.py`).
 sie, ist die Funktion aus. Der Dienst liest sie bei Änderung neu, ohne Neustart. Tests: `tests/offline/test_birads_auswahl.py`,
 `web_app/birads_auswahl_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_birads.py [--bilder DIR]` (PC + Handy, erfundene Merkmale).
 
+**Brustfälle beim Öffnen** (kaiscribe-uebung-mamma-geruest-oeffnen-n1, Georg 29.12.2026): In „Nur Befund“ gelten bei Brustfällen die Schalter
+des angemeldeten Arztes, nicht die des damaligen (`Fassung.mammo_sicht`, wie `geruest.py`). `/api/live` (klassische Ansicht) meldet bei
+Brustfällen weiter „kein Gerüst“ (409), das ist gewollt: „Nur Befund“ nimmt `/api/nurbefund`. Test `tests/offline/test_uebung_mamma_oeffnen.py`;
+Zählung über alle Tage, nur lesend, nur Zahlen: `mamma_zaehlung.py --basis <B> --version <V>`.
+
 ## Harte Sperre (Code, keine Einstellung)
 
 - Web: `sperreEinrichten()` vor dem ersten Render – Zwischenablage, sendBeacon, WebSocket, window.open und jedes

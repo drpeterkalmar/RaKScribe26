@@ -79304,6 +79304,149 @@
    ],
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "MO-FREMDER-FALL-OEFFNEN",
+   "herkunft": "Georg Riegler 29.12.2026 09:17 „Ja“ (Brustfälle öffnen mit Gerüst) – kaiscribe-uebung-mamma-geruest-oeffnen-n1",
+   "regeln": [
+    "mamma-oeffnen"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2",
+   "uebung": "rg",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "MO-FREMDER-FALL-DIKTAT",
+   "herkunft": "Georg Riegler 29.12.2026 09:17 „Ja“ (Brustfälle öffnen mit Gerüst) – kaiscribe-uebung-mamma-geruest-oeffnen-n1",
+   "regeln": [
+    "mamma-oeffnen"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": {
+    "datum": "2024-12-05",
+    "kurz": "MAMS",
+    "untersuchung": "Mammographie Screening",
+    "mammo": true,
+    "werte": {
+     "acr": "B",
+     "birads": "2"
+    },
+    "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Links bei 2 Uhr neue Zyste 4 mm."
+    }
+   ],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 05.12.2024 übernommen – bitte prüfen\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen. Links bei 2 Uhr neue Zyste 4 mm.\n\n## Ergebnis\n1. Mastopathie mit insuspekten Verkalkungen.\n2. Links bei 2 Uhr neue Zyste 4 mm.\nACR: B\nBIRADS: 2",
+   "uebung": "rg",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "MO-FREMDER-FALL-OHNE-VB",
+   "herkunft": "Georg Riegler 29.12.2026 09:17 „Ja“ (Brustfälle öffnen mit Gerüst) – kaiscribe-uebung-mamma-geruest-oeffnen-n1",
+   "regeln": [
+    "mamma-oeffnen"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "vorbefund": null,
+   "ereignisse": [],
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund vorhanden) – Befund bitte diktieren",
+   "uebung": "rg",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "MO-FREMDER-FALL-SONO",
+   "herkunft": "Georg Riegler 29.12.2026 09:17 „Ja“ (Brustfälle öffnen mit Gerüst) – kaiscribe-uebung-mamma-geruest-oeffnen-n1",
+   "regeln": [
+    "mamma-oeffnen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Ultraschall",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Herd links, 2 Uhr, 8 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "uebung": "rg",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herd links, 2 Uhr, 8 mm.\n\n## Ergebnis\nHerd links, 2 Uhr, 8 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

@@ -291,6 +291,7 @@
   "lektor-schalter-aus",
   "lernen-w47-hws-titel",
   "listhesis-stellung-normalsatz",
+  "mamma-oeffnen",
   "mammo-sono-im-befund",
   "mehrfach-untersuchung",
   "meyerding-aus-mm-immer",
@@ -6619,6 +6620,22 @@
   },
   "SA-STD-KI-ERFINDET": {
    "fp": "81e64ec4ba9d7c14",
+   "vermerk": ""
+  },
+  "MO-FREMDER-FALL-OEFFNEN": {
+   "fp": "2d2af14e6b50a577",
+   "vermerk": ""
+  },
+  "MO-FREMDER-FALL-DIKTAT": {
+   "fp": "e9f7ba6afe7f483e",
+   "vermerk": ""
+  },
+  "MO-FREMDER-FALL-OHNE-VB": {
+   "fp": "03cc257f9c909e1d",
+   "vermerk": ""
+  },
+  "MO-FREMDER-FALL-SONO": {
+   "fp": "78e828ca4944cee8",
    "vermerk": ""
   }
  },

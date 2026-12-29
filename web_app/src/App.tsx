@@ -1811,6 +1811,8 @@ export default function App() {
     void d?.nurBefund(tag, id, []).then(st => {
       if (ueFallRef.current?.id === id && st.birads) setBrAn(st.birads.an);
       if (ueFallRef.current?.id === id && structuredReportRef.current === st.text) { setNbStand(st); nbLetzterRef.current = st.text; nbBiradsRef.current = st.birads; }
+      // kaiscribe-uebung-mamma-geruest-oeffnen-n1: schon weitergeschrieben/gesprochen → nur der Knopf „BI-RADS ein/aus“, Text bleibt
+      else if (ueFallRef.current?.id === id && st.birads) setNbStand(x => x ?? st);
     }).catch(() => undefined);
   };
   const nbZuruecksetzen = () => {   // ⋯ → Reset: Gerüst des Falls, alle Ereignisse weg (Strg+Z = Stand davor)

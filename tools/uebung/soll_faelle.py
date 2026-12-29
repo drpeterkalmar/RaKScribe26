@@ -137,6 +137,8 @@ def exe_ist(f, fall):
     ibl = [dict(x) for x in fall.get("ibl") or []] or None
     vb = fall.get("vorbefund")
     kz = fall.get("kuerzel") or "rg"
+    if fall.get("art") == "nurbefund" and fall.get("uebung") and f.mammo_sicht(leist, fall["uebung"]):
+        kz = fall["uebung"]                         # mamma-geruest-oeffnen-n1: Brustfall eines anderen Arztes, wie Dienst
     diktat = fall.get("diktat") or ""
     if fall.get("befundstand") is not None and fall.get("art") in ("nurbefund", "live"):
         leist = f.leistungen(leist, fall.get("befundstand"), kuerzel=kz)   # kaiscribe-nachbefund-n1: wie Dienst
