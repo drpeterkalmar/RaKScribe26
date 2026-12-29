@@ -397,6 +397,13 @@
   "rho-eine-regel",
   "rho-osteopen",
   "rho-titel-nummer",
+  "sa-ansage-nie-text",
+  "sa-kuerzen",
+  "sa-ohne-satz",
+  "sa-rest-bleibt",
+  "sa-seite-aus-vorschlag",
+  "sa-standardbeschreibung",
+  "sa-weglassen",
   "satz-bibliothek-auto",
   "satz-bibliothek-rest-1712",
   "satz-bibliothek-satz-falsch",
@@ -6452,6 +6459,166 @@
   },
   "UD-HANDTEXT": {
    "fp": "b541ce7c5342ec9f",
+   "vermerk": ""
+  },
+  "SA-EIN-HALBSATZ": {
+   "fp": "8a4335bed5814b47",
+   "vermerk": ""
+  },
+  "SA-EIN-HALBSATZ-REST": {
+   "fp": "64203352c6f37bab",
+   "vermerk": ""
+  },
+  "SA-EIN-WORT": {
+   "fp": "255e854a205f15ef",
+   "vermerk": ""
+  },
+  "SA-EIN-STUFENTEXT": {
+   "fp": "1abaf72a458987a2",
+   "vermerk": ""
+  },
+  "SA-EIN-PUNKT": {
+   "fp": "ba2ba5d04cfd8997",
+   "vermerk": ""
+  },
+  "SA-EIN-WEGLASSEN": {
+   "fp": "be346485197f293e",
+   "vermerk": ""
+  },
+  "SA-EIN-LASS-WEG": {
+   "fp": "22c4f202242470d1",
+   "vermerk": ""
+  },
+  "SA-UEB-HALBSATZ": {
+   "fp": "192748cd291111c9",
+   "vermerk": ""
+  },
+  "SA-UEB-WORT": {
+   "fp": "2902040c36c1a750",
+   "vermerk": ""
+  },
+  "SA-UEB-SATZ": {
+   "fp": "1733321339ec9378",
+   "vermerk": ""
+  },
+  "SA-UEB-PUNKT": {
+   "fp": "aa6e8c844280fc54",
+   "vermerk": ""
+  },
+  "SA-STD-SENF-SEITE": {
+   "fp": "6f07ff13cc9c977f",
+   "vermerk": ""
+  },
+  "SA-STD-EINGEARBEITET": {
+   "fp": "8ab7afb57e743ce0",
+   "vermerk": ""
+  },
+  "SA-STD-OHNE-SEITE": {
+   "fp": "c0d85f6b29941ece",
+   "vermerk": ""
+  },
+  "SA-STD-HOEHE": {
+   "fp": "adfa91b50e23fa67",
+   "vermerk": ""
+  },
+  "SA-STD-NACH-DIKTAT": {
+   "fp": "80ad356a5fa5319e",
+   "vermerk": ""
+  },
+  "SA-STD-ERGUSS": {
+   "fp": "a9f6e9dd08a7455c",
+   "vermerk": ""
+  },
+  "SA-STD-SPORN": {
+   "fp": "1d0d921be5128725",
+   "vermerk": ""
+  },
+  "SA-STD-LEBER": {
+   "fp": "f9fd25a7d99fa59a",
+   "vermerk": ""
+  },
+  "SA-STD-SCHULTER": {
+   "fp": "f274ee6edf428695",
+   "vermerk": ""
+  },
+  "SA-STD-FEHLT": {
+   "fp": "6347ffac7ddd3219",
+   "vermerk": ""
+  },
+  "SA-STD-FEHLT-SENF": {
+   "fp": "b3af7f6c3834e2ae",
+   "vermerk": ""
+  },
+  "SA-STD-UNKLAR": {
+   "fp": "b5a1e4484d15b1d0",
+   "vermerk": ""
+  },
+  "SA-STD-V-MEHRERE": {
+   "fp": "6818a280ddded1d2",
+   "vermerk": ""
+  },
+  "SA-STD-V-BWS": {
+   "fp": "ec59bd86ea302aa6",
+   "vermerk": ""
+  },
+  "SA-STD-ZWEI": {
+   "fp": "2db9978da4873c90",
+   "vermerk": ""
+  },
+  "SA-EIN-WEGLASSEN-REGEL": {
+   "fp": "8a1909bb962d80af",
+   "vermerk": ""
+  },
+  "SA-EIN-LASS-WEG-REGEL": {
+   "fp": "0f06c6e27b164369",
+   "vermerk": ""
+  },
+  "SA-EIN-PUNKT-REGEL": {
+   "fp": "d7754209e7e8f98a",
+   "vermerk": ""
+  },
+  "SA-UEB-WORT-REGEL": {
+   "fp": "8690482f0919a298",
+   "vermerk": ""
+  },
+  "SA-UEB-PUNKT-REGEL": {
+   "fp": "42e76dd15f58af09",
+   "vermerk": ""
+  },
+  "SA-STD-SENF-SEITE-REGEL": {
+   "fp": "8fb514c588c62ec9",
+   "vermerk": ""
+  },
+  "SA-STD-OHNE-SEITE-REGEL": {
+   "fp": "44464d581bf01261",
+   "vermerk": ""
+  },
+  "SA-STD-ZWEI-REGEL": {
+   "fp": "b94923f34706e64f",
+   "vermerk": ""
+  },
+  "SA-STD-FEHLT-REGEL": {
+   "fp": "f15764f599e4f3be",
+   "vermerk": ""
+  },
+  "SA-STD-V-MEHRERE-REGEL": {
+   "fp": "ec0fd4a679f3c74b",
+   "vermerk": ""
+  },
+  "SA-EIN-KI-LAESST-STEHEN": {
+   "fp": "6339d5158c7ed2e5",
+   "vermerk": ""
+  },
+  "SA-UEB-KI-VERLIERT-REST": {
+   "fp": "54a2273fe86e601b",
+   "vermerk": ""
+  },
+  "SA-UEB-KI-BLEIBT-DABEI": {
+   "fp": "526a8826cea07cd5",
+   "vermerk": ""
+  },
+  "SA-STD-KI-ERFINDET": {
+   "fp": "81e64ec4ba9d7c14",
    "vermerk": ""
   }
  },

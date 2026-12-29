@@ -317,6 +317,7 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
     if "nur_befund" not in self.namen:
         return None
     n = self._normal(leistungen, ibl_liste, vorbefund, kuerzel, nur_befund=True)
+    ansage_h = []
     with self._eingesetzt():
         import nur_befund as nb  # noqa: PLC0415
         if "befund_texte" in self.namen:   # wortlaut-alle-befunde-n1: bestätigte Texte + sofort gelernte Hörfehler (nur Übung)
@@ -324,6 +325,9 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             bt.QUELLE.set(texte or None)
             if texte:
                 lt = " ".join(str((x or {}).get("text") or "") for x in leistungen or [])
+                if hasattr(bt, "ansagen"):         # senf-ansage-prueffaelle-n1: „Standardbeschreibung übernehmen“, „… weglassen“
+                    pk = nb.senf_punkte(senf, list(leistungen or [])) if senf else []
+                    ereignisse, ansage_h = bt.ansagen(ereignisse, lt, lambda t: nb.uebernommene_saetze(t, pk))
                 ereignisse = bt.befehl_ausfuehren(ereignisse, lt)
                 if hasattr(bt, "auflisten"):       # wortlaut-zusammenfassen-n1: mehrere Diagnosen in einem Satz einzeln
                     import satz_bibliothek as sb  # noqa: PLC0415
@@ -372,7 +376,10 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
         else:
             st = nb.rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None, ibl_saetze,
                             ziel_start=ziel, **kw)
-    return st.als_dict()
+    d = st.als_dict()
+    if ansage_h:                          # Prüfhinweis zur Ansage: neben dem Befund, nie darin
+        d["hinweise"] = list(d.get("hinweise") or []) + [h for h in ansage_h if h not in (d.get("hinweise") or [])]
+    return d
 
 
 Fassung.nur_befund = _nb_fassung

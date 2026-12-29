@@ -295,6 +295,8 @@ def _saetze_abschnitt(zeilen, a, e, normal, diktiert_n):
             n = _n(t)
             if any(n and d and (n == d or (len(d) > 12 and d in n)) for d in diktiert_n):
                 art = "DIAGNOSE" if _im_ergebnis(t, erg_n) else "DIKTIERT"
+                if art == "DIAGNOSE" and ng._uebungstexte_an() and _wie_gesagt(t):
+                    art = "DIKTIERT"                       # senf-ansage-prueffaelle-n1: ohne bestätigten Satz keine erfundene Beschreibung
                 if art == "DIAGNOSE" and hasattr(ng, "ws_wortlaut_satz") and ng.ws_wortlaut_satz(t):
                     art = "BESCHRIEBEN"     # kaiscribe-rh76-n2 (RH8): Wirbelsäulen-Diagnose mit Höhe = Ordi-Wortlaut
             elif n in normal:
@@ -305,6 +307,11 @@ def _saetze_abschnitt(zeilen, a, e, normal, diktiert_n):
                 art = "FEST"
             bef.append({"nr": len(bef) + 1, "zeile": i, "a": sa + lead, "e": se, "text": t, "art": art})
     return bef, erg
+
+
+def _wie_gesagt(t):
+    import befund_texte as bt    # noqa: PLC0415
+    return bt.wie_gesagt(t)
 
 
 def _im_ergebnis(t, erg_n):

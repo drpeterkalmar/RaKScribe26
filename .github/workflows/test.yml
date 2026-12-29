@@ -329,6 +329,8 @@ jobs:
         run: python tests/offline/test_nerv_diagnose.py
       - name: Form der Diagnose im Ergebnis – Zuordnung, Beugung, anders Diktiertes, Senf/Hand/Vorbefund, kp/Ordi unverändert (kaiscribe-unsichere-diagnosen-n1)
         run: python tests/offline/test_diagnose_form.py
+      - name: Vorschlag per Diktat kürzen, „Standardbeschreibung übernehmen“ – Sprechvarianten, falsche KI-Antworten, kp/Ordi unverändert (kaiscribe-senf-ansage-prueffaelle-n1)
+        run: python tests/offline/test_senf_ansage.py
       - name: Kommentare an Hermes – tägliche Auswertung (ohne neue Kommentare still, nur Eingangsdatei)
         run: python tests/offline/test_wortlaut_kommentare.py
       - name: Übung – Reiter „Wortlautliste“ Web (Pause stoppt, nächste offene Zeile, Sperre) (kaiscribe-wortlaut-training-n1)

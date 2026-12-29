@@ -113,7 +113,7 @@ class Protokoll:
 
     def __init__(self, D, rueck, punkte):
         self.D, self.rueck, self.punkte = D, rueck, {p.nr: p for p in punkte or []}
-        self.eintraege, self.offen = [], None
+        self.eintraege, self.offen, self.kuerzen = [], None, None
 
     def _dazu(self, art, text, **kw):
         if len(self.rueck) == self.offen[0]:             # Schritt ohne eigene Wirkung im alten Weg → trotzdem rücknehmbar
@@ -134,6 +134,7 @@ class Protokoll:
             ziel = self._ziel(b, (ev or {}).get("gesehen") or "")
             yield s
             if b is None:
+                self._vorschlag_kuerzen()
                 self._dazu("diktat", s if s.rstrip().endswith((".", "!", "?")) else s.rstrip() + ".")
             elif b.art == "rueckgaengig":
                 self.eintraege = [x for x in self.eintraege if x["tiefe"] <= len(self.rueck)]
@@ -161,13 +162,45 @@ class Protokoll:
                 k = next((i for i in range(len(self.eintraege) - 1, -1, -1) if self.eintraege[i]["art"] != "anweisung"), None)
                 if k is not None:                       # als Anweisung mit Wortlaut, damit Rückgängig den Satz zurückholt
                     self._dazu("weg", self.eintraege[k]["text"], von=k)
+            elif b.art == "punkt_streichen" and b.wort == "senf" and any(x["art"] in ("senf", "einarb") and x["nr"] in b.nummern for x in self.eintraege):
+                erst = True                              # senf-ansage-prueffaelle-n1: „Vorschlag 2 streichen“ = nie übernommen
+                for k in [k for k, x in enumerate(self.eintraege) if x["art"] in ("senf", "einarb") and x["nr"] in b.nummern]:
+                    if erst:
+                        self._dazu("weg", self.eintraege[k]["text"], von=k)
+                    else:
+                        self.eintraege.append({"art": "weg", "text": self.eintraege[k]["text"], "von": k, "tiefe": len(self.rueck)})
+                    erst = False
             elif b.art not in _WEG:
-                self._dazu("anweisung", (s.rstrip(". ") + "." + (f" (gemeint: „{ziel}“)" if ziel else "")))
+                bleibt, kw = self._bleibt(vor) if b.art == "streiche_text" else "", {}
+                if b.art == "streiche_text":
+                    kw = {"streicht": b.alt}
+                elif b.art in ("streiche_wort", "punkt_streichen") and (b.wort if b.art == "streiche_wort" else ziel):
+                    kw = {"streicht_satz": b.wort if b.art == "streiche_wort" else ziel, "satz_art": b.art}
+                self._dazu("anweisung", (s.rstrip(". ") + "." + (f" (gemeint: „{ziel}“)" if ziel else "") + bleibt), **kw)
+
+    def _vorschlag_kuerzen(self):
+        """Die im Vorschlag genannte Diagnose ist jetzt diktiert („Standardbeschreibung übernehmen“): dort steht nur noch der Rest."""
+        if self.kuerzen is None:
+            return
+        (nr, f), self.kuerzen = self.kuerzen, None
+        weg = {x["von"] for x in self.eintraege if x["art"] == "weg"}
+        for k in [k for k, x in enumerate(self.eintraege) if x["art"] in ("senf", "einarb") and x["nr"] == nr and k not in weg]:
+            x = self.eintraege[k]
+            t, e = f(x["text"]), f(x.get("erg") or "")
+            self.eintraege.append({"art": "weg", "text": x["text"], "von": k, "tiefe": len(self.rueck)})
+            if t or e:
+                self.eintraege.append(dict(x, text=t or e, erg=e if t else "", tiefe=len(self.rueck)))
+
+    def _bleibt(self, vor):
+        """Was vom gekürzten Satz stehen bleibt – das entscheidet das Programm, nicht die KI."""
+        alt = {id(x) for x in vor}
+        neu = [x for x in self.D if id(x) not in alt]
+        return f" (es bleibt: „{' '.join(dict.fromkeys(x.text for x in neu))}“)" if neu else ""
 
     @staticmethod
     def _ziel(b, gesehen):
         """„Korrigiere/Streiche Punkt 3“: Wortlaut des Punkts, wie der Arzt ihn gerade sieht (eindeutig, sonst "")."""
-        if b is None or b.art not in ("punkt_korrigieren", "punkt_streichen") or not gesehen:
+        if b is None or b.art not in ("punkt_korrigieren", "punkt_streichen") or b.wort == "senf" or not gesehen:
             return ""
         out = []
         for n in b.nummern:
@@ -323,9 +356,48 @@ class Lage:
                     self.saetze[nr] = {"nr": nr, "text": x["erg"], "art": "V", "sek": "e", "key": None}
                     x["nr_e"] = nr
         self.normal = normal
+        self.gekuerzt = {}                         # von Hand geänderter Satz, aus dem der Arzt etwas streicht → was davon bleibt
+        for x in self.log if hand else ():
+            if x.get("streicht") and "(es bleibt:" not in x["text"]:
+                import nur_befund as nb  # noqa: PLC0415
+                alles = self.quelle()
+                for n, y in self.saetze.items():
+                    if y["art"] in ("H", "N") and not _NEG.search(y["text"]):
+                        neu = self.gekuerzt.get(n, y["text"])
+                        for w in _ziele(x["streicht"]):
+                            neu = nb.streichen_text(neu, w, alles)[0]
+                        if neu != " ".join(y["text"].split()):
+                            self.gekuerzt[n] = neu
+                rest = list(dict.fromkeys(t for t in self.gekuerzt.values() if t))
+                if rest:
+                    x["text"] += f" (es bleibt: „{' '.join(rest)}“)"
+
+    def unantastbar(self):
+        """Normaltext und Messung (Vergleichsform) – ohne die von Hand geänderten Sätze, aus denen gestrichen wird."""
+        return ({_n(x["text"]) for x in self.saetze.values() if x["art"] in ("I", "N")} | self.normal) - {_n(self.saetze[n]["text"]) for n in self.gekuerzt}
 
     def diktat(self):
-        return [x["text"] for x in self.log if x["art"] == "diktat"] + [x.get("erg") or x["text"] for x in self.log if x["art"] == "einarb"]
+        return [t for a, f in (("diktat", lambda x: x["text"]), ("einarb", lambda x: x.get("erg") or x["text"]))
+                for i, x in enumerate(self.log) if x["art"] == a for t in [self.nach_streichen(i, f(x))] if t]
+
+    def streichungen(self, i=-1):
+        """[(Stelle, Gestrichenes)] nach Eintrag i, das danach nicht neu diktiert ist (senf-ansage-prueffaelle-n1)."""
+        import nur_befund as nb      # noqa: PLC0415
+        return [(j, w) for j, y in enumerate(self.log) if j > i and y.get("streicht") for w in _ziele(y["streicht"])
+                if not any(z["art"] == "diktat" and nb.finden(z["text"], w) for z in self.log[j + 1:])]
+
+    def nach_streichen(self, i, text):
+        """Text des Eintrags i ohne das, was der Arzt danach gestrichen hat."""
+        if not any(y.get("streicht") or y.get("streicht_satz") for y in self.log[i + 1:]):
+            return text
+        import nur_befund as nb      # noqa: PLC0415
+        x = self.log[i]
+        for y in self.log[i + 1:]:
+            for w in _ziele(y.get("streicht")):
+                text = nb.streichen_text(text, w, x["text"] + " " + (x.get("erg") or ""))[0]
+            if y.get("streicht_satz"):
+                text = " ".join(z for a, e in br.saetze_mit_lage(text) for z in [text[a:e].strip()] if z and not _satz_weg(z, y))
+        return text
 
     def anweisungen(self):
         return [x["text"] for x in self.log if x["art"] == "anweisung"]
@@ -334,6 +406,64 @@ class Lage:
         """Alles, woraus der Befund bestehen darf (Diktat, Anweisungen, feste Sätze)."""
         return " ".join([x["text"] + " " + (x.get("erg") or "") for x in self.log if x["art"] != "senf"]
                         + [s["text"] for s in self.saetze.values()])
+
+
+def _ziele(was):
+    import nur_befund as nb      # noqa: PLC0415
+    was = nb._ST_ARTIKEL.sub("", (was or "").strip(" .,;:"))
+    return [w for w in re.split(r"\s*,\s*|\s+(?:und|sowie)\s+", was) if w.strip()] if re.search(r"\s(?:und|sowie)\s|,", was) else [was] if was else []
+
+
+def _satz_weg(satz, y):
+    """Trifft „Streiche den Satz mit X“ / „Streiche Punkt 2“ (Wortlaut des Punkts) diesen Satz?"""
+    if y.get("satz_art") == "streiche_wort":
+        import nur_befund as nb      # noqa: PLC0415
+        return bool(nb.finden(satz, y["streicht_satz"]))
+    d = diagnosen(satz)
+    return _fast_gleich(satz, y["streicht_satz"]) or bool(d) and all(_dx_da(k, y["streicht_satz"]) for k, _w in d) \
+        and set(_SEGMENT.findall(satz)) == set(_SEGMENT.findall(y["streicht_satz"])) and bs._seiten(satz) <= bs._seiten(y["streicht_satz"])
+
+
+def _nur_beiwort(w, lage):
+    """Betrifft die Streichung nur Eigenschaftswörter? → diese, sonst "". („kantenverbindende Spondylophyten“ neben Spondylose)"""
+    import nur_befund as nb      # noqa: PLC0415
+    worte = w.split()
+    if not any(x[:1].isupper() for x in worte[1:] or worte):
+        return w if len(re.sub(r"[^a-zäöüß]", "", w.lower())) >= 6 and not nb.grad_wort(worte[-1]) and not bs._seiten(w) else ""
+    if len(worte) > 1 and any(b.search(worte[-1]) and d.search(lage.quelle()) for b, d in nb._ST_BLEIBT):
+        return " ".join(worte[:-1])
+    return ""
+
+
+def streichen_durchsetzen(intern, lage, alles=False):
+    """Gestrichenes steht nach der KI und nach den hinterlegten Beschreibungen nie im Befund. Eigenschaftswörter nimmt das Programm
+    sofort heraus; ganze Befunde (alles=True) erst, wenn auch die Reparatur sie stehen lässt. Normaltext und Messung bleiben."""
+    ziele = [z for _j, w in lage.streichungen() for z in [_nur_beiwort(w, lage) or (w if alles else "")] if z]
+    if not ziele:
+        return intern
+    import nur_befund as nb      # noqa: PLC0415
+    fest = lage.unantastbar()
+    teile, anders = _teile(intern), False
+    for t in teile:
+        for teil in ("befund", "ergebnis"):
+            nl, aus = set(), []
+            for j, satz in enumerate(t[teil]):
+                neu = satz
+                if _n(satz) not in fest and not _NEG.search(satz):
+                    for z in ziele:
+                        if neu and (alles or not nb.grad_wort(z.split()[-1])) and (_n(satz) not in lage.klass or _nur_beiwort(z, lage)):
+                            neu = nb.streichen_satz(neu, z, lage.quelle())[0]
+                if neu:
+                    if teil == "befund" and j in t["nl"]:
+                        nl.add(len(aus))
+                    aus.append(neu)
+                    if neu != satz and _n(satz) in lage.klass:
+                        lage.klass.add(_n(neu))
+                anders = anders or neu != satz
+            t[teil] = aus
+            if teil == "befund":
+                t["nl"] = nl
+    return text_aus(teile) if anders else intern
 
 
 def _n(s):
@@ -591,6 +721,12 @@ def zusammenbauen(lage, antwort):
                     neue_zeile = neue_zeile or bool(sa.get("nl"))
                     umbruch = sa["text"].endswith(":") and bool((lage.saetze.get(y + 1) or {}).get("nl"))
                     y = sa["text"]
+                    if sa["art"] == "V" and teil == "ergebnis":            # Vorschlag mit mehreren Diagnosen: je Diagnose ein Punkt
+                        *vorn, y = [y[a:e].strip() for a, e in br.saetze_mit_lage(y, ordinal=True)] or [y]
+                        for v in vorn:
+                            if _n(_punkt(v)) not in da:
+                                da.add(_n(_punkt(v)))
+                                out.append(_punkt(v))
                 y = _punkt(y)
                 if y and _n(y) not in da:           # wörtlich doppelt nie
                     da.add(_n(y))
@@ -638,7 +774,7 @@ _ANSAGE = re.compile(r"beckenübersicht|funktionsaufnahme|hemithorax|\bsono\b|\b
 _SEGMENT = re.compile(r"\b(?:HWK|BWK|LWK|C|Th|T|L|S)\s?(\d{1,2})\b")
 _ZAHL = re.compile(r"\d+(?:[.,]\d+)?")
 _ORDNUNG = re.compile(r"\b\d+(?=\.\s*(?:[A-ZÄÖÜ]|bis\b|und\b|,))|\b[IVX]+\b")      # 9./10. Rippe, Strahl II
-_HART = {"titel", "ansage", "wurst", "fehlt", "ort", "doppelt", "erfunden", "widerspruch", "fest", "leer", "form", "seite", "beschreibung", "mass"}
+_HART = {"titel", "ansage", "wurst", "fehlt", "ort", "doppelt", "erfunden", "widerspruch", "fest", "leer", "form", "seite", "beschreibung", "mass", "gestrichen", "verloren"}
 
 
 def _stamm(w):
@@ -889,9 +1025,14 @@ def pruefen(intern, lage, gehoert=()):
         for m in _MASS.finditer(d):
             if not anw and not spaeter and not _masse(m.group(0)) <= im_text:
                 _anhaengen(f, "mass", f"diktiertes Maß „{m.group(0)}“ steht nirgends im Befund")
+    _streichung_pruefen(f, teile, lage, alle_saetze, alle_erg)
     neu_n = _n(" ".join(s for t in teile for s in t["befund"] + t["ergebnis"]))
     dikt_alles = " ".join(diktat) + " " + anw                                                   # Festes bleibt
+    gestr_v = {x.get(k) for i, x in enumerate(lage.log) if x["art"] == "senf" and lage.nach_streichen(i, x["text"] + " " + (x.get("erg") or ""))
+               != x["text"] + " " + (x.get("erg") or "") for k in ("nr_b", "nr_e")}
     for s in lage.saetze.values():
+        if s["nr"] in gestr_v or s["nr"] in lage.gekuerzt:                                      # gekürzt: _streichung_pruefen
+            continue
         if s["art"] == "V" and _vorschlag_da(s["text"], alle_saetze):
             continue
         if s["art"] in ("I", "V", "H") and _n(s["text"]).rstrip(".") not in neu_n \
@@ -918,6 +1059,40 @@ def pruefen(intern, lage, gehoert=()):
     if br.einheiten_gemischt(" ".join(s for t in teile for s in t["befund"] + t["ergebnis"])):  # g) eine Einheit
         _anhaengen(f, "einheit", "mm und cm gemischt")
     return f
+
+
+def _streichung_pruefen(f, teile, lage, alle_saetze, alle_erg):
+    """senf-ansage-prueffaelle-n1 (Georg 28.12.2026): Genau das Gestrichene ist weg, alles nicht Genannte aus dem Vorschlag bleibt."""
+    str_ = lage.streichungen()
+    import nur_befund as nb      # noqa: PLC0415
+    fest = lage.unantastbar() | lage.klass
+    for _j, w in str_:
+        z = _nur_beiwort(w, lage) or w
+        if nb.grad_wort(z.split()[-1]) or bs._seiten(z) and len(z.split()) == 1:
+            continue
+        for t in teile:
+            for s in t["befund"] + t["ergebnis"]:
+                if _n(s) not in fest and not _NEG.search(s) and nb.finden(s, z):
+                    _anhaengen(f, "gestrichen", f"„{t['titel']}“: „{z}“ hat der Arzt gestrichen, es steht noch da: „{s}“")
+    for t in dict.fromkeys(lage.gekuerzt.values()):
+        if t and not any(_fast_gleich(t, y) for y in alle_saetze):
+            _anhaengen(f, "verloren", f"von Hand geänderter Satz: es bleibt „{t}“")
+    for i, x in enumerate(lage.log):
+        if x["art"] not in ("senf", "einarb"):
+            continue
+        spaeter = " ".join(y["text"] for y in lage.log[i + 1:] if y["art"] == "diktat")
+        if x["art"] == "senf" and not str_:                # unverändert übernommen: das prüft „fest“
+            continue
+        erg = lage.nach_streichen(i, x.get("erg") or "")
+        rest = [(r[a:e].strip(), wo) for r, wo in ((lage.nach_streichen(i, x["text"]), alle_saetze), (erg, [alle_erg])) for a, e in br.saetze_mit_lage(r)]
+        for s, wo in rest:
+            if not s or _bezug(s, spaeter) or any(_fast_gleich(s, y) for y in alle_saetze if wo is alle_saetze or y in alle_erg):
+                continue
+            if x["art"] == "einarb":                       # darf umformuliert sein: ein Hauptwort jedes Ergebnis-Satzes muss im Ergebnis wiederkommen
+                worte = [_stamm(y) for y in re.findall(r"[A-ZÄÖÜ][\wäöüß-]{4,}", s)]
+                if wo is alle_saetze or not worte or any(_dx_da(y, alle_erg) for y in worte):
+                    continue
+            _anhaengen(f, "verloren", f"aus dem Vorschlag fehlt, was der Arzt nicht gestrichen hat: „{s}“")
 
 
 def _gestrichen(d, anw):
@@ -1089,7 +1264,7 @@ def schritt(lage, antworten, nachlauf, alt_intern):
         if br.einheiten_gemischt(lage.quelle()):               # RH14 (Georg 20.12.2026): mm und cm erwähnt → immer mm
             intern = br.einheiten_angleichen(intern + "\n1 mm")[0][:-5]
             a["pruefen"] = [x for x in a["pruefen"] if not re.search(r"einheit\w*\s+gemischt|mm und cm", x, re.I)]
-        intern = _klassifikationen(_fester_wortlaut(intern, lage), lage)
+        intern = streichen_durchsetzen(_klassifikationen(_fester_wortlaut(intern, lage), lage), lage)
         f = pruefen(intern, lage, a["gehoert"])
         if unb:
             f.append(("form", f"unbekannte Satznummern {unb}"))
@@ -1126,6 +1301,11 @@ def schritt(lage, antworten, nachlauf, alt_intern):
             i2, f2, h2, _a2 = bauen(str(r2))
             if i2 is not None and (intern is None or gewicht(f2) <= gewicht(f)):
                 intern, f, h, weg = i2, f2, h2, "repariert"
+    if intern is not None and any(k == "gestrichen" for k, _x in f):       # auch die Reparatur ließ es stehen → das Programm streicht
+        i3 = streichen_durchsetzen(intern, lage, alles=True)
+        f3 = pruefen(i3, lage)
+        if gewicht(f3) < gewicht(f):
+            intern, f = i3, f3
     if f:
         _klassifikationen(alt_intern, lage)                    # nur zum Messen: Lehrbuch-Sätze des alten Stands gelten auch
         fa = pruefen(alt_intern, lage)

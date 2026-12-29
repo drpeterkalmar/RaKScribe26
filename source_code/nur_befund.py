@@ -1463,6 +1463,20 @@ def senf_punkte(senf, leistungen=None):
     return out
 
 
+def uebernommene_saetze(text, punkte):
+    """Sätze der Vorschläge, die ein Diktat-Abschnitt übernimmt oder einarbeitet (senf-ansage-prueffaelle-n1: Seite und Höhe für
+    „Standardbeschreibung übernehmen“)."""
+    aus = []
+    for s in saetze(text, teilen=False) if punkte and text else []:
+        b = befehl(s)
+        if b is None or b.art not in _SENF_ARTEN:
+            continue
+        for p in punkte:
+            if p.nr in b.nummern if b.art in ("senf_nr", "senf_ohne_teil") else p.nr not in b.nummern and not p.sperre:
+                aus += [z[a:e].strip() for z in (p.ergebnis, p.befund) if z for a, e in br.saetze_mit_lage(z)]
+    return aus
+
+
 def senf_stt_hinweise(senf, leistungen=None, max_n=60):
     """STT-Hinweisliste aus den Senf-Fachwörtern (Phrasen für die Spracherkennung): Hauptwörter ≥ 6 Zeichen und
     Fachbegriffe der Senf-Punkte, je einmal, höchstens max_n. Ohne Befundinhalt außerhalb dieses Falls."""
@@ -2552,6 +2566,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     def aktuell():
         return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel)
 
+    st_h: List[str] = []                       # beim Streichen mit weggefallene Satzteile (nur Übung)
     ws_weg = []                                # „Streiche harmonische Kyphose“: kommt dann auch nicht als „Ansonsten …“ zurück
 
     def ws_schon_weg(wort):
@@ -2788,6 +2803,21 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         alt_d = list(D)
         rueck.append(lambda a=alt_d: D.__setitem__(slice(None), a))
 
+    def im_vorschlag_ersetzen(von, satz, ordnung):
+        """senf-ansage-prueffaelle-n1 (nur Übung): Diagnose des Vorschlags wird zum Diktat, der übrige Vorschlag bleibt unberührt."""
+        import befund_texte as bt    # noqa: PLC0415
+        k = next((k for k, x in enumerate(D) if x.herkunft in _VORSCHLAG and bt.ohne_satz(x.text, von) != " ".join(x.text.split())), None)
+        if k is None:
+            return False
+        d_merken()
+        x = D[k]
+        t2, e2 = bt.ohne_satz(x.text, von), bt.ohne_satz(x.erg, von) if x.erg else ""
+        D[k:k + 1] = ([_Satz(t2 or e2, x.ordnung, x.nur_ergebnis or not t2, x.herkunft, x.kopf, e2 if t2 else "", x.nr)] if t2 or e2 else [])
+        D.append(_Satz(satz, ordnung))            # wie diktiert: Ansage und Anatomie bestimmen die Untersuchung
+        if prot is not None:
+            prot.kuerzen = (x.nr, lambda t: bt.ohne_satz(t, von))
+        return True
+
     for ei, ev in enumerate(ereignisse or []):
         art = (ev or {}).get("art") or "diktat"
         text = str((ev or {}).get("text") or "")
@@ -2824,6 +2854,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             b = befehl(s)
             if b is None:
                 nur_e = ergebnis_kopf(s)
+                von = next((v for n_, v in ev.get("statt") or [] if _norm_satz(n_) == _norm_satz(s)), "")
+                if von and im_vorschlag_ersetzen(von, s, ordnung):      # „Standardbeschreibung übernehmen“ zu einem Vorschlag
+                    st.saetze += 1
+                    continue
                 k_z = _zusatz_an_bezug(D, s) if not nur_e and _verschmelzen_an(kuerzel) else None
                 if k_z is not None:        # rh9-n2 (Georg 20.12.2026, Nachtrag 15, RH25): „keine wesentliche Pseudarthrose“
                     alt_z = D[k_z]         # gehört an den Fraktur-Satz (Befund + Ergebnis), kein eigener Punkt
@@ -3022,6 +3056,14 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                         beide = rueck[-2:]
                         del rueck[-2:]
                         rueck.append(lambda f=beide: (f[1](), f[0]()))
+            elif b.art == "streiche_text" and ng._uebungstexte_an() and (st_neu := streichen_in(D, b.alt)):
+                d_merken()                         # senf-ansage-prueffaelle-n1: genau das Genannte, der Satz bleibt ganz
+                D[:] = st_neu[0]
+                vor_h = list(st_h)
+                st_h.extend(f"„{x}“ stand beim Gestrichenen („{b.alt}“) und ist mit weggefallen – bitte prüfen" for x in st_neu[1])
+                letzte = rueck.pop()
+                rueck.append(lambda f=letzte, h=vor_h: (f(), st_h.__setitem__(slice(None), h)))
+                st.meldungen.append(f"✓ Gestrichen: „{b.alt}“ (Befund + Ergebnis)")
             elif b.art == "streiche_text":
                 kand = [i for i, x in enumerate(D) if finden(x.text, b.alt) or (x.erg and finden(x.erg, b.alt))]
                 if kand:
@@ -3279,6 +3321,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
     if ns_h and not any(h.startswith("Normalsatz „") for h in st.hinweise):     # höchstens EINE Normalsatz-Prüfzeile
         st.hinweise += ns_h
+    st.hinweise += [h for h in st_h if h not in st.hinweise]
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]
@@ -3346,7 +3389,7 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
     if ng.ist_b(alt):
         return None
     normal_menge = set(normal_menge) | {ng._norm(x) for z in intern.split("\n") for a, e in br.saetze_mit_lage(z) for x in gd.ob_saetze(z[a:e])}
-    lage = gd.Lage(basis, alt, normal_menge, ibl_saetze, log, hand=_LAUF_HAND.get(), fremd=fremd,
+    lage = gd.Lage(basis, alt, normal_menge, ibl_saetze, log, hand=_hand_stand(), fremd=fremd,
                    klang=mh.person_regeln(hoerfehler_kuerzel(kuerzel))["paare"] if hoerfehler_kuerzel(kuerzel) else ())
     lage.klass_an = klassifikation_an(kuerzel)
     g = gd.schritt(lage, antworten, nachlauf, alt)
@@ -3763,6 +3806,8 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
             neu = _erg_zeile_setzen(neu, a, b)
         elif art == "wort_weg":                     # „Streiche <Wortgruppe>“ in Befund + Ergebnis (nie Titel)
             weg_ = _wort_weg_satz if ng.wortlaut_an(kuerzel) else _wort_weg
+            if ng._uebungstexte_an():               # senf-ansage-prueffaelle-n1: auch im von Hand geänderten Befund bleibt der Satz ganz
+                weg_ = lambda z, w, zeile, um_=neu: streichen_zeile(z, w, um_)  # noqa: E731
             neu = "\n".join(z if (z.strip().startswith("#") or z.strip().startswith("⚠")) else weg_(z, a, zeile=True)
                             for z in neu.split("\n"))
         elif art == "seite":
@@ -4005,6 +4050,139 @@ def _teil_weg(text, teil):
     rest = text[r0:]                         # am Satzanfang: das Bindewort danach mit heraus
     m = re.match(r"\s*(?:,|;|und|sowie)\s*", rest, re.I)
     return _aufraeumen(text[:l0] + (rest[m.end():] if m else rest))
+
+
+# kaiscribe-senf-ansage-prueffaelle-n1 (Georg 28.12.2026, nur Übung): „Entferne die teilweise kantenverbindenden Spondylophyten“ ließ „… mit
+# linksbetonten.“ stehen, „Streiche kantenverbindend“ „… en Spondylophyten“. Gestrichen wird jetzt genau das Genannte, der Satz bleibt ganz.
+_ST_ARTIKEL = re.compile(r"^(?:(?:die|den|das|der|dem|des|eine[nrms]?|ein|alle|bitte|aber|noch)\s+)+", re.I)
+_ST_ADVERB = (r"(?!(?:mit|ohne|und|sowie|oder|bei|in|im|am|an|auf|aus|von|vom|zu|zum|zur|nach|durch|bis|ist|sind|war|zeigt|nicht|kein|aber|betont|rechts|links|"
+              r"beidseits|medial|lateral|ventral|dorsal|cm|mm|der|die|das|des|dem|den|ein|eine[nrms]?|keine[nrms]?)(?:\s|$))[a-zäöüß]{3,}(?<!en)(?<!er)(?<!em)(?<!e)")
+_ST_BEIWORT = re.compile(r"(?<![\wäöüßÄÖÜ-])(?!(?:die|der|den|dem|des|eine[nrms]?|keine[nrms]?|mit|ohne|unter|über|hinter|neben|bei|sowie|oder|aber)\s)"
+                         r"((?:" + _ST_ADVERB + r"\s+)?[a-zäöüß][\wäöüß-]*(?:e|en|er|es|em)|^[A-ZÄÖÜ][a-zäöüß-]+(?:e|en|er|es|em)(?=\s+$)|"
+                         r"^(?:Klein|Groß|Gering|Mäßig|Deutlich|Multipl|Ausgeprägt|Zart|Grob)[a-zäöüß]*(?=\s*,))\s*,?\s*$")
+_ST_BLEIBT = ((re.compile(r"spondylophyt", re.I), re.compile(r"spondylo(?:se|sis)", re.I)),)     # Beschreibung ↔ Diagnose: steht die Diagnose, bleibt sie beschrieben
+_ST_PRAEP = re.compile(r"^(?:mit|bei|ohne|der|des|dem|den|die|das|in|im|am|an|auf|von|vom|zu|zum|zur|nach|sowie|und|durch|ist|sind|betont|rechts|links|beidseits|"
+                       r"rechtsbetont|linksbetont|[LCST]\d|Th\d)(?![\wäöüß])", re.I)
+
+
+def _st_beiwort(text, a, e):
+    """Eigenschaftswort(e) [a:e] heraus, Komma und Großschreibung stimmen danach."""
+    v, n = text[:a].rstrip(), text[e:].lstrip()
+    m = re.search(r"(?:^|\s)" + _ST_ADVERB + r"$", v, re.I)
+    v = v[:m.start()].rstrip() if m else v
+    if n[:1] == ",":
+        n = n[1:].lstrip()
+    elif v[-1:] == "," and re.match(r"(?:[a-zäöüß-]+(?:e|en|er|es|em)\s+)*[A-ZÄÖÜ]", n):
+        v = v[:-1]
+    v = re.sub(r"\s+(?:und|sowie)$", "", v) if re.match(r"[A-ZÄÖÜ]", n) else v
+    t = (v + " " + n).strip()
+    return re.sub(r"\s+([.,;])", r"\1", t[:1].upper() + t[1:])
+
+
+def streichen_satz(satz, was, umfeld=""):
+    """EIN Satz ohne das Genannte → (Satz oder "", Rest, der mit wegfiel). umfeld = Text und Ergebnis desselben Punkts."""
+    was = _ST_ARTIKEL.sub("", " ".join((was or "").split()).strip(" .,;:"))
+    wo = finden(satz, was) if was else []
+    if not wo:                                   # „die linksbetonten Spondylophyten“, dazwischen steht noch ein Eigenschaftswort
+        w = was.split()
+        if len(w) > 1 and w[-1][:1].isupper() and all(x[:1].islower() for x in w[:-1]) and all(finden(satz, x) for x in w):
+            bleibt = any(b.search(w[-1]) and dx.search(satz + " " + umfeld) for b, dx in _ST_BLEIBT)
+            return streichen_satz(satz, " ".join(w[:-1]) if bleibt else w[-1], umfeld)
+        return satz, ""
+    a, e = wo[0]
+    while a > 0 and re.match(r"[\wäöüßÄÖÜ-]", satz[a - 1]):
+        a -= 1
+    while e < len(satz) and re.match(r"[\wäöüßÄÖÜ-]", satz[e]):
+        e += 1
+    st = satz[a:e]
+    worte = list(re.finditer(r"[\wäöüßÄÖÜ-]+", st))
+    nomen = [w for i, w in enumerate(worte) if w.group(0)[:1].isupper() and not (
+        a == 0 and i == 0 and (len(worte) > 1 and any(x.group(0)[:1].isupper() for x in worte[1:]) or re.match(r"\s*,?\s*(?:[a-zäöüß-]{3,}(?:s|e|en|er|es)\s+)*[A-ZÄÖÜ][a-zäöüß]", satz[e:]))
+        and re.search(r"(?:e|en|er|es)$", w.group(0)))]
+    if not nomen:
+        neu = _st_beiwort(satz, a, e) if re.match(r"\s*,?\s*(?:(?:und|sowie|" + _ST_ADVERB + r"|[a-zäöüß-]+(?:e|en|er|es|em))\s+)*[A-ZÄÖÜ]", satz[e:]) else _aufraeumen(satz[:a] + " " + satz[e:])
+        return ("", "") if _st_leer(neu) else streichen_satz(neu, was, umfeld) if finden(neu, was) and len(neu) < len(satz) else (neu, "")
+    for beschr, dx in _ST_BLEIBT:
+        if beschr.search(st) and len(worte) > 1 and dx.search(satz + " " + umfeld):
+            k = next(w for w in worte if beschr.search(w.group(0)))
+            if k.start() > 0:
+                return _st_beiwort(satz, a, a + k.start()), ""
+    while m := _ST_BEIWORT.search(satz[:a]):     # Eigenschaftswörter davor gehören zum Hauptwort
+        a = m.start(1)
+    v, n = satz[:a].rstrip(), satz[e:]           # „… der Aorta“, „… links“ hängt am Gestrichenen
+    ort = re.match(r"\s+(?:(?:de[rsmn]|im|in|am|an|rechts|links|beidseits|medial|lateral|ventral|dorsal|[LCST]\d\S*|Th\d\S*)(?![\wäöüß])[^,;.]*?)(?=\s+(?:mit|und|sowie|bei|ohne)\s|[,;.]|$)", n)
+    if ort:
+        n = n[ort.end():]
+    v2 = re.sub(r"(?:\s*,)?\s*(?:mit|und|sowie|bei|samt|inklusive)?(?:\s+(?:de[rnms]|die|das|eine[rnms]?))?$", "", v)
+    anfang = not v2.strip(" ,;")
+    if anfang:
+        rest = n.strip(" ,;.")
+        m = re.match(r"(?:mit|bei|ohne)\s+(.+)$", rest)
+        if m or not rest:
+            return "", rest
+        rest = re.sub(r"^(?:und|sowie)\s+", "", rest)
+        neu = rest[:1].upper() + rest[1:] + "."
+        return ("", "") if _st_leer(neu) or _ST_PRAEP.match(rest) else (neu, "")
+    weg_, n = v[len(v2):].strip(" ,").lower(), n.strip()
+    if re.match(r"(?:,|und\s|sowie\s)", n) and re.match(r"(?:mit|bei|samt)(?!\w)", weg_):
+        v2, n = v2 + " " + weg_.split()[0], re.sub(r"^(?:,|und|sowie)\s*", "", n)        # „mit A, B und C“ ohne A → „mit B und C“
+    elif re.match(r"(?:und|sowie)\s+de[rs]\s", n) and re.fullmatch(r"de[rs]", weg_):
+        n = re.sub(r"^\S+\s+", "", n)            # „der A und der B“ ohne A → „der B“
+    elif re.match(r"(?:und|sowie)(?!\w)", weg_) and n in (".", "") and "," in v2 and not re.search(r"\s(?:und|sowie)\s", v2[v2.rfind(","):]):
+        v2 = v2[:v2.rfind(",")] + " und" + v2[v2.rfind(",") + 1:]                         # „A, B und C“ ohne C → „A und B“
+    neu = _aufraeumen(v2 + " " + n)
+    neu = re.sub(r"(?<=[\wäöüß])\s+(?=[,;.])", "", neu)
+    return ("", "") if _st_leer(neu) else (neu if neu.endswith((".", "!", "?")) else neu + ".", "")
+
+
+def _st_leer(t):
+    w = re.findall(r"[A-Za-zÄÖÜäöüß][\wäöüß-]*", t or "")
+    return not any(len(x) > 3 and x[:1].isupper() for x in w) or bool(_ST_PRAEP.match(t)) and not re.match(r"(?:im|in|am|an|bei|der|die|das)\s", t, re.I) \
+        or bool(re.search(r"(?:^|\s)(?:ist|sind|zeigt|zeigen|war)\.?$", t)) or bool(re.fullmatch(r"\S+e[rs]?\s*\.?", t.strip()) and grad_wort(w[0]))
+
+
+def streichen_text(text, was, umfeld=""):
+    """streichen_satz über einen mehrsätzigen Text → (Text, mitgefallene Reste)."""
+    aus, reste = [], []
+    for a, e in br.saetze_mit_lage(text or "", ordinal=True):
+        s = text[a:e].strip()
+        neu, rest = (s, "") if re.match(r"(?:kein\w*|ohne)\s", s, re.I) else streichen_satz(s, was, umfeld or text)
+        aus += [neu] if neu else []
+        reste += [rest] if rest else []
+    return " ".join(aus), reste
+
+
+def streichen_zeile(zeile, was, umfeld):
+    """streichen_text für eine Befundfeld-Zeile (Nummer bleibt, leere Punkte verschwinden)."""
+    m = _NUMMER_VORN.match(zeile)
+    nr, text = (m.group(0), zeile[m.end():]) if m else ("", zeile)
+    if not finden(text, _ST_ARTIKEL.sub("", was)):
+        return zeile
+    t = streichen_text(text, was, umfeld)[0]
+    return nr + t if t else ""
+
+
+def streichen_in(D, was):
+    """→ (neue Satzliste, mitgefallene Reste) oder None (das Genannte steht in keinem diktierten/übernommenen Satz)."""
+    teile = [was]
+    if not any(streichen_text(x.text + " " + (x.erg or ""), was)[0] != " ".join((x.text + " " + (x.erg or "")).split()) for x in D):
+        teile = [t for t in re.split(r"\s*,\s*|\s+(?:und|sowie)\s+", was) if t.strip()]      # „Streiche A und B“
+        if len(teile) < 2:
+            return None
+    neu, reste, da = list(D), [], False
+    for w in teile:
+        aus = []
+        for x in neu:
+            um = x.text + " " + (x.erg or "")
+            (t2, r2), (e2, _r) = streichen_text(x.text, w, um), streichen_text(x.erg or "", w, um)
+            if t2 == " ".join(x.text.split()) and e2 == " ".join((x.erg or "").split()):
+                aus.append(x)
+                continue
+            da, reste = True, reste + [r for r in r2 if r not in reste]
+            if t2 or e2:
+                aus.append(_Satz(t2 or e2, x.ordnung, x.nur_ergebnis or not t2, x.herkunft, x.kopf, e2 if t2 else "", x.nr))
+        neu = aus
+    return (neu, reste) if da else None
 
 
 def _pz_norm(z):

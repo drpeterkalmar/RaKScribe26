@@ -794,6 +794,9 @@ def klassifikation_ganz(teile, diktat, normal, norm):
                 kx = klassifikation(x, t["titel"])
                 if kx and kx["id"] == k["id"] and not k.get("normal_erg"):
                     drin[j], e_da = kx["ergebnis"], True
+                    if _bt.an() and set(_bt.zerlegen(x)["seiten"]) - set(re.findall(r"rechts|links|beidseits", (" ".join(diktat) + " " + t["titel"]).lower())) \
+                            and not re.search(r"(?<![\wäöüß])(?:beid|bds|recht|link|bilateral)", " ".join(diktat), re.I):
+                        drin[j] = k["ergebnis"]                   # nie eine Seite, die niemand gesagt hat (senf-ansage-prueffaelle-n1)
             if k["id"] == "listhese-aggravation" and not e_da:
                 alt = [j for j, x in enumerate(drin) if re.search(r"listhese|aggravation", x, re.I)]
                 if alt:

@@ -80,7 +80,7 @@ _ART = (("e", r"(?:ung|ose|osis|ie|itis|keit|heit|tion|enz|anz|ität|zyste|haltu
         ("er", r"(?:erguss|hallux|(?:keil|block|übergangs)wirbel|aszites|sludge|hochstand|schiefstand|sporn|meteorismus|valgus|varus|aspekt|buckel|schatten|verlauf|kontakt|knochenabbau|schaltknochen|knochen|"
                r"grad|typ|versatz|hochstand|tiefstand|patellasporn)"),
         ("es", r"(?:(?<![a-zäöüß])os|divertikel|leaking|ödem|emphysem|syndrom|zeichen(?=\s*$)|konkrement|hämatom|glenoid|lipom|bürzel)"))
-_PLURAL = re.compile(r"(?:osen|ungen|ien|phyten|zeichen|zysten|schwielen|konkremente|ektasen|verdichtungen|läsionen|stenosen|adhärenzen|ausziehungen|"
+_PLURAL = re.compile(r"(?:osen|ungen|ien|phyten|zeichen|zysten|schwielen|konkremente|ektasen|verdichtungen|läsionen|stenosen|adhärenzen|ausziehungen|keiten|heiten|"
                      r"isationen|ationen|exostosen|bänder)$", re.I)
 
 
@@ -1677,3 +1677,251 @@ def befehl_ausfuehren(ereignisse, titel):
     if frei:
         QUELLE.set(dict(q, texte=[dict(z, aktiv=z.get("aktiv") or z["key"] in frei) for z in q["texte"]]))
     return aus
+
+
+# ───────────────────────────── Ansagen: „Standardbeschreibung übernehmen“, „… weglassen“ ─────────────────────────────
+# kaiscribe-senf-ansage-prueffaelle-n1 (Auftrag Georg Riegler 28.12.2026). Bis dahin
+# verstand nur die KI diese Ansagen; jetzt löst sie das Programm auf, bevor irgendetwas gerechnet wird. Nur Übung (QUELLE).
+_STD = r"standard-?\s?(?:be-?\s?schreib(?:ung(?:en)?|e)|texte?|s(?:atz|ätze)|formulierung(?:en)?|wortlaute?)"
+_STD_VERB = (r"(?:übernehmen|übernommen|übernimm|übernehme|verwenden|verwendet|verwende|einsetzen|eingesetzt|einfügen|einbauen|nehmen|nimm|nutzen|"
+             r"benutzen|benützen|schreiben|hinschreiben)")
+_STD_ART = r"(?:(?:bitte|hier|jeweils|wieder|die|den|das|eine|unsere|meine|deine)\s+)*"
+_STD_X = r"[^.!?;:]{3,90}?"
+_STD_VOR = r"(?:für|bei|zu|zum|zur|von|vom|der|des)"
+_STD_FORMEN = [re.compile(x, re.I) for x in (
+    rf"(?<![\wäöüß])(?:bitte\s+)?(?:für|bei|zu|zum|zur|von|vom)\s+(?P<x>{_STD_X})\s*,?\s+{_STD_ART}(?P<w>{_STD}|beschreibung)\s+(?:bitte\s+|hier\s+)*{_STD_VERB}(?![\wäöüß])",
+    rf"(?<![\wäöüß])(?:bitte\s+)?(?:übernimm|übernehme|verwende|nimm|nehme|nutze|benutze|setze?|schreibe?)\s+{_STD_ART}(?:für|bei|zu|zum|zur|von|vom)\s+(?P<x>{_STD_X})\s*,?\s+{_STD_ART}(?P<w>{_STD}|beschreibung)(?:\s+(?:hier\s+)?ein)?(?![\wäöüß])",
+    rf"(?<![\wäöüß]){_STD_ART}(?P<w>{_STD})\s+{_STD_VOR}\s+(?P<x>{_STD_X})\s+(?:bitte\s+|hier\s+)*{_STD_VERB}(?![\wäöüß])",
+    rf"(?<![\wäöüß])(?:bitte\s+)?(?:übernimm|übernehme|verwende|nimm|nehme|nutze|benutze|setze?|schreibe?)\s+{_STD_ART}(?P<w>{_STD})(?:\s+{_STD_VOR}\s+(?P<x>{_STD_X}))?(?:\s+(?:hier\s+)?ein)?(?=\s*(?:[.!?;]|$))",
+    rf"(?<![\wäöüß])(?:bitte\s+)?(?:für|bei|zu|zum|zur|von|vom)\s+(?P<x>{_STD_X})\s*,?\s+{_STD_ART}(?P<w>{_STD})(?=\s*(?:[.!?;,]|$))",
+    rf"(?<![\wäöüß]){_STD_ART}(?P<w>{_STD})(?:\s+{_STD_VOR}\s+(?P<x>{_STD_X}))?(?:\s+(?:bitte\s+|hier\s+)*{_STD_VERB})?(?=\s*(?:[.!?;,]|$))")]
+_STD_REST = re.compile(rf"[^.!?;]*(?<![\wäöüß]){_STD}(?![\wäöüß])[^.!?;]*[.!?;]?", re.I)
+OHNE_SATZ = "„{x}“: keine bestätigte Standardbeschreibung in der Wortlautliste – steht wie diktiert, bitte prüfen"
+OHNE_GRAD = "„{x}“: Standardbeschreibung braucht den Grad – steht wie diktiert, bitte prüfen"
+OHNE_ANGABE = "„{x}“: für die Standardbeschreibung fehlt eine Angabe (Grad, Seite, Höhe oder Maß) – steht wie diktiert, bitte prüfen"
+ERSETZT = "„{x}“ ist durch die Standardbeschreibung ersetzt ({s}) – bitte prüfen"
+NICHT_VERSTANDEN = "Ansage nicht verstanden, nichts übernommen: „{x}“ – bitte prüfen"
+
+
+def _std_finden(t):
+    """Erste Ansage im Text → (Anfang, Ende, Diagnose oder "") oder None."""
+    for rx in _STD_FORMEN:
+        m = rx.search(t)
+        if m:
+            x = re.sub(r"(?:\s+(?:bitte|hier|jeweils))+$|\s*,\s*$", "", (m.groupdict().get("x") or "").strip(" ,"), flags=re.I)
+            return m.start(), m.end(), x
+    return None
+
+
+def _nominativ(x):
+    """„den kleinen Gelenkerguss“ → „Kleiner Gelenkerguss“ (Beiwörter nach dem Hauptwort gebeugt), ohne Artikel."""
+    m = re.match(r"(de[nrms]|die|das|eine[nrms]?|ein)\s+", x, re.I)
+    art = m.group(1).lower() if m else ""
+    w = (x[m.end():] if m else x).split()
+    k = next((i for i, y in enumerate(w) if y[:1].isupper() and i), None) if w and re.search(r"e[nrms]?$", w[0]) else None
+    if k and all(re.search(r"e[nrms]?$", y) or y in ("und", "bis") or y.endswith("-") for y in w[:k]):
+        e = _endung(" ".join(w[k:]), None)
+        if e is None:
+            e = {"die": "e", "das": "es", "den": "er", "dem": "er", "der": "e"}.get(art)
+        if e:
+            w[:k] = [re.sub(r"e[nrms]?$", "", y) + e if re.search(r"e[nrms]?$", y) else y for y in w[:k]]
+    t = re.sub(r"(\s(?:und|sowie)|,)\s+(?:die|den|das|dem|der)\s+", r"\1 ", " ".join(w), flags=re.I)
+    return t[:1].upper() + t[1:]
+
+
+def _std_satz(x, quellen, titel):
+    """Genannte Diagnose + schon Gesagtes/Übernommenes derselben Diagnose → Satz mit Grad (Ansage vor Quelle), Seite und Höhe."""
+    ohne = lambda y: re.sub(r"-?zeichen(?![\wäöüß])", "", y, flags=re.I)  # noqa: E731 – „SI-Gelenksarthrose(zeichen)“ = dieselbe Sache
+    t, dx = _nominativ(x), zerlegen(ohne(x))
+    k = _id(t, titel)
+    for q in reversed(quellen):
+        dq = zerlegen(ohne(q))
+        if not dx["kern"] or not (dx["kern"] <= dq["kern"] or k and k == _id(q, titel)):
+            continue
+        neu = [f for f in ("grade", "seiten", "hoehen", "werte") if dx[f] and dx[f] != dq[f]]
+        if not neu and (dq["kern"] == dx["kern"] or k and k == _id(q, titel)):
+            return q.rstrip(". ") + ".", q
+        if not dx["grade"] and dq["grade"]:
+            g = re.search(rf"(?<![\w{_W}-]){_G}", q, re.I)
+            e = _endung(t, None) if g else None
+            if g and e is not None:
+                t = dq["grade"][0][:1].upper() + dq["grade"][0][1:] + e + " " + (t if re.match(r"[A-ZÄÖÜ][\w-]*(?:\s|$)", t) and not re.match(r"\S+e[rs]?\s+[A-ZÄÖÜ]", t) else t[:1].lower() + t[1:])
+        if not dx["hoehen"] and dq["hoehen"]:
+            t += " " + " ".join(dq["hoehen"])
+        if not dx["seiten"] and len(set(dq["seiten"])) == 1:
+            t += " " + dq["seiten"][0]
+        return t.rstrip(". ") + ".", q
+    return t.rstrip(". ") + ".", ""
+
+
+def _id(satz, titel):
+    import satz_bibliothek as sb  # noqa: PLC0415
+    k = sb.klassifikation(satz.rstrip(". ") + ".", titel)
+    return k["id"] if k and not k.get("rueck") else ""
+
+
+_ZEICHEN = re.compile(r"(?<=[\wäöüß])-?zeichen(?![\wäöüß])", re.I)
+
+
+def _zeichen_zeile(satz, titel):
+    """„SI-Gelenksarthrosezeichen“: die Liste kennt nur „SI-Gelenksarthrose“ → deren Zeile auch für diesen Namen, Ergebnis wie gesagt."""
+    if not _ZEICHEN.search(satz) or _id(satz, titel):
+        return None
+    ohne = _ZEICHEN.sub("", satz)
+    f = _finden(ohne, titel) if _id(ohne, titel).startswith("text:") else None
+    return dict({k: v for k, v in f[0].items() if not k.startswith("_")}, key=f[0]["key"] + "|zeichen", namen=[_nominativ(zerlegen(satz)["rest"].strip())], e=[satz],
+                wie_diktiert=True, eigen=True) if f else None
+
+
+def _std_grund(satz, titel):
+    """"" = hinterlegte Beschreibung da (Liste, Hausbefund, Kellgren-Tabelle mit Grad), sonst der Prüfhinweis."""
+    if _id(satz, titel):
+        return ""
+    if re.search(r"(?:cox|gon|om|rhiz|patell?ar|radiokarpal|gelenks?)-?arthros|^\W*(?:\S+\s+)?arthros", satz, re.I) and not re.search(
+            r"facett|spondyl|unko|unco|wirbel|\bSI-|\bIS-|ISG|iliosa|sa[ck]roil", satz, re.I):
+        import befund_regeln as br  # noqa: PLC0415
+        return "" if br.kl_adjektiv_grade(satz) or br.kl_grade(satz) else OHNE_GRAD
+    k = zerlegen(satz)["kern"]
+    return OHNE_ANGABE if any(z.get("aktiv") and _region_passt(z, titel) and k - z["_rw"] in z["_vor"] for z in _index()) else OHNE_SATZ
+
+
+def _einzelne(x, titel):
+    """„A und B“ → [A, B], wenn der Name nicht als Ganzes hinterlegt ist."""
+    if _id(_nominativ(x), titel):
+        return [x]
+    ks = [re.sub(r"^(?:für|bei|von|zu)\s+", "", y.strip(), flags=re.I) for y in re.split(rf"\s*,\s*(?:und\s+|sowie\s+)?|\s+(?:und|sowie)\s+(?!{_WIRBEL})", x) if y.strip()]
+    return ks if len(ks) > 1 and all(re.search(r"[A-ZÄÖÜ][\wäöüß-]{3}", y) for y in ks) else [x]
+
+
+_WEG_X = r"(?:(?:die|den|das|der)\s+)?(?:wort\s+)?(?P<x>[^.!?;:,]{3,80}?)"
+_WEG_FORMEN = (
+    re.compile(rf"(?<![\wäöüß])(?:bitte\s+)?(?:lass(?:e|en)?|nimm|nehme|nehmen)\s+(?:bitte\s+)?{_WEG_X}\s+(?:bitte\s+)?(?:weg|raus|heraus)(?![\wäöüß])", re.I),
+    re.compile(rf"(?:^|(?<=[.!?;:,]))\s*(?:(?:aber|und|bitte|dabei|jedoch)\s+)*{_WEG_X}\s+(?:bitte\s+)?(?:weglassen|weg\s+lassen|weglasse|streichen|entfernen|löschen|"
+               r"herausnehmen|rausnehmen|herausstreichen|rausstreichen)(?=\s*(?:[.!?;,]|$))", re.I))
+_WEG_NIE = re.compile(r"prüf|pruef|warn|rote[nr]?\s+zeile|(?<!\w)(?:zum|zur|beim|nach|vor|wurde|ist|sind|wird|kein\w*|nicht)(?!\w)", re.I)
+_WEG_MITTEN = re.compile(r"(?<=[\wäöüß])\s*,?\s+(?:und\s+|bitte\s+|aber\s+)?(?=(?:entferne|streiche|lösche)\s+\S)", re.I)
+
+
+def weglassen(t):
+    """„Lass X weg“, „X weglassen/streichen/entfernen“ → „Streiche X.“ (denselben Befehl versteht das Programm schon immer)."""
+    if not re.search(r"weg|raus|streich|entfern|lösch", t or "", re.I):
+        return t
+    aus = re.sub(r"(?<![\wäöüß])bitte\s+(entferne|streiche|lösche)\s+", r"\1 ", t, flags=re.I)
+    aus = re.sub(r"(?<![\wäöüß])(entferne|streiche|lösche)\s+(?:mir\s+)?bitte\s+", r"\1 ", aus, flags=re.I)
+    for rx in _WEG_FORMEN:
+        def f(m):
+            if _WEG_NIE.search(m.group("x")):
+                return m.group(0)
+            return ("" if re.search(r"^$|[.!?]\s*$", m.string[:m.start()]) else ".") + " Streiche " + m.group("x").strip() + "."
+        aus = rx.sub(f, aus)
+    if not re.search(r"(?:^|[.!?;:]\s*)(?:bitte\s+)?(?:entferne|streiche|lösche)\s", aus, re.I) or _WEG_MITTEN.search(aus):
+        aus = _WEG_MITTEN.sub(lambda m: m.group(0) if re.search(r"(?:^|[.!?;:]\s*)\S+$", aus[:m.start()]) and not re.search(
+            r"[,]", m.group(0)) and len(aus[:m.start()].split()) == 1 else ". ", aus)
+    if aus == t:
+        return t
+    aus = aus[:1].upper() + aus[1:]
+    aus = re.sub(r"\s*[,;:]?\s*\.(?:\s*[.,;])+|\s*[,;]\s*\.(?=\s)", ".", " ".join(aus.split()))
+    return re.sub(r"(?<=\.\s)[a-zäöü]", lambda m: m.group(0).upper(), re.sub(r"\s+\.", ".", aus))
+
+
+def ansagen(ereignisse, titel, uebernommen=None):
+    """Ansagen des Arztes auflösen → (Ereignisse, Prüfhinweise). „Standardbeschreibung übernehmen“ wird zum Diktat der genannten
+    Diagnose; die Beschreibung setzt danach das Programm aus der Liste ein (treffer). Ohne bestätigten Satz bleibt die Diagnose,
+    wie sie gesagt ist, mit Prüfhinweis. uebernommen(text) → Sätze der im Text übernommenen Vorschläge (Seite/Höhe von dort)."""
+    q = QUELLE.get()
+    if not q or not ereignisse:
+        return ereignisse, []
+    aus, gesagt, marken = [], [], []                              # marken = [(Ereignis, Satz, Hinweise, ohne bestätigten Satz?, Zeile)]
+    for e in ereignisse:
+        e = dict(e or {})
+        t = str(e.get("text") or "")
+        if (e.get("art") or "diktat") == "diktat" and t:
+            t = weglassen(t)
+            for _n in range(12):
+                m = _std_finden(t)
+                if m is None or not re.search(_STD, t[m[0]:m[1]], re.I) and not m[2]:
+                    break
+                t = _std_aufloesen(t, m, e, titel, gesagt, uebernommen, marken, aus)
+            r = _STD_REST.search(t)
+            if r:                                                 # Rest, den keine Form trifft: nie in den Befund
+                marken.append((len(aus), "", [NICHT_VERSTANDEN.format(x=r.group(0).strip(" .,;"))], False, None))
+                t = " ".join((t[:r.start()] + " " + t[r.end():]).split())
+            if t != str(e.get("text") or ""):
+                e["text"] = t if t.strip(" .") else ""
+            gesagt += (uebernommen(t) if uebernommen else []) + _saetze_v(t)
+        aus.append(e)
+    marken = _ohne_zurueckgenommene(aus, marken)
+    frei, dazu = [m[1] for m in marken if m[3]], [m[4] for m in marken if m[4]]
+    if frei or dazu:                                              # ohne bestätigten Satz: der Name selbst ist der Text – die KI erfindet nichts dazu
+        marke = (id(q.get("texte")), tuple(dict.fromkeys(frei)), tuple(z["key"] + z["e"][0] for z in dazu))
+        if (_CACHE.get("frei") or (None,))[0] != marke:           # gleiche Liste → gleicher Index (Aufbau dauert bei der echten Liste Sekunden)
+            zeilen = [{"key": f"ohne|{r}|{x}", "region": r, "befund": x.rstrip("."), "b": [x], "e": [x], "namen": [x.rstrip(".")], "rueck": [], "weg": [],
+                       "aktiv": True, "eigen": True, "wie_diktiert": True} for x in dict.fromkeys(frei) for r in _REGION]
+            _CACHE["frei"] = (marke, list(q.get("texte") or []) + zeilen + dazu, q)
+        QUELLE.set(dict(q, texte=_CACHE["frei"][1], ohne=sorted(set(frei))))
+    return [e for e in aus if e.get("text") or "text" not in e or (e.get("art") or "diktat") != "diktat"], list(dict.fromkeys(h for m in marken for h in m[2]))
+
+
+def _std_aufloesen(t, m, e, titel, gesagt, uebernommen, marken, aus):
+    """Eine gefundene Ansage in t → t mit der diktierten Diagnose an ihrer Stelle."""
+    a, b, x = m
+    vor, nach = t[:a].rstrip(" ,;"), t[b:].lstrip(" .,;!")
+    vorher = _saetze_v(vor)
+    quellen = gesagt + [y for y in (uebernommen(vor) if uebernommen else [])] + vorher
+    diktiert = {_norm(z).rstrip(". ") for z in vorher + [y for d in aus for y in _saetze_v(str(d.get("text") or ""))]}
+    if not x:
+        alle = [y for y in quellen if re.search(r"[A-ZÄÖÜ]", y) and not _NICHT.search(y)]
+        x = alle[-1].rstrip(". ") if alle else ""
+        if not x:
+            marken.append((len(aus), "", [NICHT_VERSTANDEN.format(x=" ".join(t[a:b].split()))], False, None))
+    neu = []
+    for y in _einzelne(x, titel) if x else []:
+        satz, von = _std_satz(y, quellen, titel)
+        zz = _zeichen_zeile(satz, titel)
+        grund = "" if zz else _std_grund(satz, titel)
+        h = [grund.format(x=satz.rstrip("."))] if grund else []
+        if _norm(satz).rstrip(". ") not in diktiert:
+            neu.append(satz)
+            if von:
+                e["statt"] = [*(e.get("statt") or []), (satz, von)]        # steht im Vorschlag: dort ersetzen, nicht dazustellen
+            rest = re.search(r"\s(?:mit|bei)\s.*[A-ZÄÖÜ].*$", von.rstrip(". "))
+            if rest and not grund and rest.group(0) not in satz:
+                h.append(ERSETZT.format(x=rest.group(0).strip(), s=satz.rstrip(".")))
+        marken.append((len(aus), satz, h, bool(grund), zz))
+    return " ".join(z for z in ((vor + ("" if vor[-1:] in ".!?:" else ".")) if vor else "", " ".join(neu), nach) if z)
+
+
+def _ohne_zurueckgenommene(ereignisse, marken):
+    """„Rückgängig“ nach der Ansage nimmt auch ihren Hinweis und ihre Zeile zurück."""
+    if not marken or not any(re.search("rückgängig|rueckgaengig", str(e.get("text") or ""), re.I) for e in ereignisse):
+        return marken
+    import nur_befund as nb  # noqa: PLC0415
+    stapel, weg = [], set()
+    for n, e in enumerate(ereignisse):
+        for s in nb.saetze(str(e.get("text") or ""), teilen=False):
+            b = nb.befehl(s)
+            if b is not None and b.art == "rueckgaengig":
+                weg |= stapel.pop() if stapel else set()
+            else:
+                stapel.append({i for i, m in enumerate(marken) if m[0] == n and m[1] and _norm(m[1]).rstrip(". ") == _norm(s).rstrip(". ")})
+    return [m for i, m in enumerate(marken) if i not in weg]
+
+
+def wie_gesagt(satz):
+    """Diagnose nach „Standardbeschreibung übernehmen“, zu der es keinen bestätigten Satz gibt: bleibt, wie sie gesagt ist."""
+    return any(_norm(satz).rstrip(". ") == _norm(x).rstrip(". ") for x in (QUELLE.get() or {}).get("ohne") or ())
+
+
+def _saetze_v(t):
+    import befund_regeln as br  # noqa: PLC0415
+    return [y.strip() for a, e in br.saetze_mit_lage(t or "", ordinal=True) for y in re.split(r"(?<=[a-zäöüß][:;])\s+|,\s+", t[a:e]) if y.strip(" .")]
+
+
+def ohne_satz(text, satz):
+    """text ohne diesen Satz bzw. ohne den Ergebnis-Satz derselben Diagnose → Text."""
+    import befund_regeln as br  # noqa: PLC0415
+    k = lambda x: zerlegen(re.sub(r"-?zeichen(?![\wäöüß])", "", x, flags=re.I))["kern"]  # noqa: E731
+    ks = k(satz)
+    alle = [text[a:e].strip() for a, e in br.saetze_mit_lage(text or "", ordinal=True)]
+    return " ".join(x for x in alle if x and _norm(x).rstrip(". ") != _norm(satz).rstrip(". ") and not (k(x) and k(x) <= ks))
+

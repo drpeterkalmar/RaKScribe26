@@ -7833,6 +7833,106 @@
      "if _norm(s) in self.fest:"
     ]
    }
+  },
+  {
+   "id": "sa-kuerzen",
+   "titel": "Aus einem übernommenen oder eingearbeiteten Vorschlag wird genau das Genannte gestrichen (ganzer Punkt, halber Satz, einzelnes Wort), der Satz bleibt ganz; steht die Spondylose noch da, fällt bei „… Spondylophyten“ nur das Eigenschaftswort. Auch die KI und die hinterlegten Texte bringen es nicht zurück.",
+   "quelle": "Georg Riegler 28.12.2026 14:12 – kaiscribe-senf-ansage-prueffaelle-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def streichen_satz(satz, was, umfeld=\"\"):"
+    ],
+    "source_code/ganzes_diktat.py": [
+     "def streichen_durchsetzen(intern, lage, alles=False):"
+    ]
+   }
+  },
+  {
+   "id": "sa-rest-bleibt",
+   "titel": "Nicht Genanntes aus dem Vorschlag bleibt in Befund und Ergebnis; fehlt es nach der KI, folgt die Reparatur, sonst ein Prüfhinweis.",
+   "quelle": "Georg Riegler 28.12.2026 14:12 – kaiscribe-senf-ansage-prueffaelle-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/ganzes_diktat.py": [
+     "def _streichung_pruefen(f, teile, lage, alle_saetze, alle_erg):"
+    ],
+    "source_code/nur_befund.py": [
+     "def im_vorschlag_ersetzen(von, satz, ordnung):"
+    ]
+   }
+  },
+  {
+   "id": "sa-weglassen",
+   "titel": "„… weglassen“, „lass … weg“, „… streichen“, „… entfernen“ wirken wie „Streiche …“, auch mitten im Diktat und für „Vorschlag 2“.",
+   "quelle": "Georg Riegler 28.12.2026 14:12 – kaiscribe-senf-ansage-prueffaelle-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def weglassen(t):"
+    ]
+   }
+  },
+  {
+   "id": "sa-standardbeschreibung",
+   "titel": "„Für … die Standardbeschreibung übernehmen/verwenden/einsetzen“: im Befund steht die bestätigte Beschreibung der Wortlautliste mit diktiertem Grad, im Ergebnis die Diagnose.",
+   "quelle": "Georg Riegler 28.12.2026 14:12 – kaiscribe-senf-ansage-prueffaelle-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def ansagen(ereignisse, titel, uebernommen=None):"
+    ]
+   }
+  },
+  {
+   "id": "sa-seite-aus-vorschlag",
+   "titel": "Seite, Höhe und Grad kommen aus der Ansage, sonst aus dem übernommenen Vorschlag; ohne beides keine Seite, auch nicht von der KI.",
+   "quelle": "Georg Riegler 28.12.2026 14:12 – kaiscribe-senf-ansage-prueffaelle-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "def _std_satz(x, quellen, titel):"
+    ],
+    "source_code/satz_bibliothek.py": [
+     "nie eine Seite, die niemand gesagt hat"
+    ]
+   }
+  },
+  {
+   "id": "sa-ohne-satz",
+   "titel": "Diagnose ohne bestätigten Satz: sie steht, wie sie gesagt ist, nichts wird erfunden, Prüfhinweis neben dem Befund.",
+   "quelle": "Georg Riegler 28.12.2026 14:12 – kaiscribe-senf-ansage-prueffaelle-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "OHNE_SATZ = "
+    ]
+   }
+  },
+  {
+   "id": "sa-ansage-nie-text",
+   "titel": "Die Ansage selbst steht nie im Befund; eine nicht verstandene Ansage wird zum Prüfhinweis.",
+   "quelle": "Georg Riegler 28.12.2026 14:12 – kaiscribe-senf-ansage-prueffaelle-n1",
+   "datum": "2026-12-28",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "_STD_REST = re.compile("
+    ]
+   }
   }
  ],
  "verworfen": [
