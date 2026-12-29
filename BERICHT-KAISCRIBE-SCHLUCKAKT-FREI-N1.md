@@ -1,6 +1,6 @@
 # Schluckakt: Satz-Bibliothek freigeschaltet (kaiscribe-schluckakt-frei-n1)
 
-Stand 29.12.2026: gebaut, geprüft und auf main, Version @@VERSION@@. **Noch nicht in der Übung und nicht auf der Ordi.**
+Stand 29.12.2026: gebaut, geprüft und auf main, Version 3.35.123. **Noch nicht in der Übung und nicht auf der Ordi.**
 Freigabe: Georg Riegler, 29.12.2026, Karte #767 („a) passt, freischalten“). Die Wortlaute sind unverändert übernommen.
 Einspielen und Beleg in der Übung: Nachtrag am Auftrag `kaiscribe-senf-ansage-prueffaelle-n1-einspielen` (heute Abend).
 
