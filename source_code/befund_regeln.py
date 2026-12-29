@@ -3071,6 +3071,12 @@ def _schulter_ordnen(L):
     return _umstellen(L, raus, anker[-1], neu)
 
 
+def _bestaetigt(satz, titel):
+    """Vom Arzt bestätigte Beschreibung (nur Übung, sonst nie): sie gilt vor dem festen Enthesiopathie-Satz (kaiscribe-handsatz-wortlaut-n1)."""
+    import befund_texte
+    return befund_texte.treffer(satz, titel) is not None
+
+
 def _enthesio(satz, dk):
     m = _ENTH_SATZ.match(satz)
     if not m or not m.group(2):
@@ -3244,7 +3250,7 @@ def _befund_ops(text, titel, dk, templates):
         for i, k in _flach(L):
             x = L[i][k]
             if _bejaht(x.lower(), _ENTH_RX) and not x.lower().startswith(("kein", "ohne")):
-                neu = _enthesio(x, dk)
+                neu = None if _bestaetigt(x, titel) else _enthesio(x, dk)
                 if neu and neu != x:
                     L[i][k] = neu
                     aend.append(f"Enthesiopathie beschreibend: {neu[:50]}")
@@ -3374,7 +3380,7 @@ def georg_2311(report, diktat="", templates=None):
                 aend.append(f"HIPPO ≥ 10 mm ins Ergebnis: {satz}")
         # 69/70: K&L je Diagnose
         if not schnitt and not _WS_TITEL.search(titel):
-            punkte, x = _kl_ergebnis(punkte, dk)
+            punkte, x = _kl_ergebnis(punkte, dk, titel)
             aend += x
         # 48c Schulter: Omarthrose → AC → Enthesiopathie
         if _SCHULTER_TITEL.search(titel) and not schnitt:
@@ -3441,7 +3447,15 @@ def georg_2311(report, diktat="", templates=None):
     return out, aend
 
 
-def _kl_ergebnis(punkte, dk):
+def _ohne_kl(t, titel, dk):
+    """Der Arzt hat für diese Arthrose einen eigenen Wortlaut ohne Kellgren-Grad bestätigt (nur Übung) und keinen Grad gesagt
+    → weder Klammer noch K&L-Standardsatz. Femorotibial nur, wenn die Eminentia diktiert ist (sonst gilt die Knie-Tabelle)."""
+    import befund_texte
+    k = befund_texte.treffer(t, titel)
+    return bool(k) and not re.search("kellgren", k["befund"] + k["ergebnis"], re.I) and ("femorotibial" not in t.lower() or "eminentia" in dk)
+
+
+def _kl_ergebnis(punkte, dk, titel=""):
     """69: „A links und B rechts“ → zwei Punkte; fehlt die K&L-Klammer einer DIKTIERTEN Arthrose mit Grad-Adjektiv, kommt
     sie dazu (diktierter Grad vor dem Adjektiv derselben Diagnose). Den falschen Grad korrigiert kl_bereinigen (70)."""
     if not dk or not arthrose_diktiert(dk):
@@ -3469,7 +3483,7 @@ def _kl_ergebnis(punkte, dk):
     for p in out:
         t = _punkt(p)
         if _KL_AUSNAHME.search(t) or not _ARTHROSE_KI.search(t) or _VERNEINT.search(t.split("rthros")[0]) \
-                or _KL_KI.search(t) or re.search(r"kellgren", t, re.I):
+                or _KL_KI.search(t) or re.search(r"kellgren", t, re.I) or not diktiert and _ohne_kl(t, titel, dk):
             fertig.append(p)
             continue
         g = diktiert[0] if len(diktiert) == 1 else (_kl_grad_zeile(t) if not diktiert else None)

@@ -447,6 +447,14 @@ def _kennmuskulatur(body, nerv_id, saetze):
                and not re.search(r"syndrom|supinator(?:loge|tunnel)|kompression|auftreib|nerv\b|nervus|(?<![a-zäöüß])n\.", s, re.I)]
     if not treffer:
         return body, [], []
+    if len(treffer) == 1 and _uebung():     # vom Arzt bestätigter Wortlaut (nur Übung): er nennt die betroffenen Muskeln selbst
+        import befund_texte as bt   # noqa: PLC0415
+        k = bt.treffer(treffer[0][0], f"Sonographie des Nervus {seite_finden(treffer[0][0])}")
+        betroffen = [x for rx, x in liste if k and re.search(rx, k["befund"], re.I)]
+        if betroffen:
+            frei = [x for _rx, x in liste if x not in betroffen]
+            text = k["befund"] + (" " + _muskel_kette(frei) + _MUSKEL_NORMAL if frei else "")
+            return body[:m.start()] + text + body[m.end():], [treffer[0][0]], [k["ergebnis"] or treffer[0][0]]
     # Aussage je Satz = alles hinter der Aufzählung der Muskeln („mit Atrophiezeichen“, „echoreich“)
     aussagen = []
     for s, ks in treffer:

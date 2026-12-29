@@ -1374,6 +1374,7 @@ def normalsatz_ersetzen(intern, diktiert):
     # „Keine Nachweis einer periprothetischen Fraktur.“ ersetzte den vorher diktierten „Kein Nachweis von Lockerungszeichen
     # und … Materialbruch.“ (gemeinsames Hauptwort „Nachweis“), der Satz ging verloren (Georg: nichts Diktiertes verloren)
     alle_d = {x.strip() for x in diktiert if x and x.strip()}
+    leer = {"bereich"} if ng._uebungstexte_an() else set()      # „im Bereich des …“ ist kein gemeinsames Thema (nur Übung)
     for t in teile:
         bef = []
         sek = None
@@ -1391,7 +1392,7 @@ def normalsatz_ersetzen(intern, diktiert):
             wo = next(((zi, z.find(d)) for zi in bef for z in [t["zeilen"][zi]] if d in z), None)
             if wo is None:
                 continue
-            n_d = [w.lower() for w in _nomen(d)]
+            n_d = [w.lower() for w in _nomen(d) if w.lower() not in leer]
             treffer = []
             for zi in bef:
                 z = t["zeilen"][zi]

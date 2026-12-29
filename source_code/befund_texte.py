@@ -77,7 +77,7 @@ _PARTIZIP = re.compile(r"^(?:erhöht|vermehrt|vermindert|verstärkt|vertieft|ver
 _ART = (("e", r"(?:ung|ose|osis|ie|itis|keit|heit|tion|enz|anz|ität|zyste|haltung|stellung|minderung|sklerose|lyse|plasie|pathie|listhese|schwellung|zunahme|"
               r"lateralisation|asphärizität|valga|vara|profunda|situation|schwiele|plaque|stenose|aufhellung|läsion|minderbelüftung|"
               r"impression|kompression|coxa|situation|milz|tiefe|pforte|dentitio|exostose|koprostase|atrophie|bildung|adhärenz|bronchitis\S*|diastase|kyphose|lordose|osteopenie|einengung)"),
-        ("er", r"(?:erguss|hallux|(?:keil|block|übergangs)wirbel|aszites|sludge|hochstand|schiefstand|sporn|meteorismus|valgus|varus|aspekt|buckel|schatten|verlauf|kontakt|knochenabbau|schaltknochen|knochen|"
+        ("er", r"(?:erguss|hallux|digitus|(?:keil|block|übergangs)wirbel|aszites|sludge|hochstand|schiefstand|sporn|meteorismus|valgus|varus|aspekt|buckel|schatten|verlauf|kontakt|knochenabbau|schaltknochen|knochen|"
                r"grad|typ|versatz|hochstand|tiefstand|patellasporn)"),
         ("es", r"(?:(?<![a-zäöüß])os|divertikel|leaking|ödem|emphysem|syndrom|zeichen(?=\s*$)|konkrement|hämatom|glenoid|lipom|bürzel)"))
 _PLURAL = re.compile(r"(?:osen|ungen|ien|phyten|zeichen|zysten|schwielen|konkremente|ektasen|verdichtungen|läsionen|stenosen|adhärenzen|ausziehungen|keiten|heiten|"
@@ -374,7 +374,7 @@ def _hoehe_steht(x, t, titel):
 
 def _anhaengen(t, x):
     """Seite/Höhe ohne Platz in der Vorlage: ans Ende des ersten Satzes, vor eine Klammer."""
-    m = re.search(r"\s*(?:\([^()]*\))?\s*(?:\.(?=\s|$)|$)", t)
+    m = re.search(r"\s*(?:\([^()]*\))?\s*(?:(?<!\s[A-Z])\.(?=\s|$)|$)", t)
     return t[:m.start()] + " " + x + t[m.start():]
 
 
@@ -602,6 +602,12 @@ def _in_klammer(s, titel):
     """Der Arzt sagt den „[…]“-Teil einer bestätigten Diagnose dazu („…, derzeit ohne hämodynamische Wirksamkeit“)."""
     k = zerlegen(s)["kern"]
     return any("[" in z["_b"] + z["_e"] and k - z["_rw"] in z["_vor"] and _region_passt(z, titel) for z in _index() if z.get("aktiv"))
+
+
+def _in_diagnose(s, titel, wort):
+    """Das bestätigte Ergebnis nennt das Wort selbst („Daumensattelgelenksprothese rechts in regelrechter Stellung“)."""
+    k = zerlegen(s)["kern"]
+    return any(_norm(wort) in _norm(z["_e"]).split() and k - z["_rw"] in z["_genau"] and _region_passt(z, titel) for z in _index() if z.get("aktiv"))
 
 
 def ws_texte():
@@ -1415,9 +1421,30 @@ def gleiche_zeile(a, b, titel):
     return any(da["kern"] - z["_rw"] in z["_rueck"] | z["_vor"] and db["kern"] - z["_rw"] in z["_rueck"] for z in _index() if z.get("aktiv") and _region_passt(z, titel))
 
 
+_VERSCHIEBUNG = re.compile(r"(?P<a>ventral|dorsal)verschiebung\s", re.I)
+
+
+def _verschiebung_stelle(befund, frei, neu):
+    """Bestätigt „Ventralverschiebung L5/S1 um 10 mm.“: es ersetzt „Anterolisthese L5 gegenüber S1 um etwa 30 %.“ der KI (kaiscribe-handsatz-wortlaut-n1, #973)."""
+    m = _VERSCHIEBUNG.search(neu)
+    h = re.search(_HOEHE_PAAR, neu, re.I)
+    if not (m and h):
+        return None
+    art = r"(?:antero|ventro)listhes|ventral(?:verschiebung|versatz|gleiten)" if m["a"].lower() == "ventral" else r"retrolisthes|dorsal(?:verschiebung|versatz)"
+    glatt = lambda x: re.sub(r"\s*(?:gegenüber|versus|auf|zu|/|-|–)\s*(?=(?:C|Th|L|S)\d)", "/", x, flags=re.I).lower()  # noqa: E731
+    aus = [j for j in frei if re.search(art, befund[j], re.I) and glatt(h.group(0)) in glatt(befund[j]) and not re.search(r"(?<!\w)kein|spondylolyse", befund[j], re.I)]
+    return aus[0] if len(aus) == 1 else None
+
+
+_HOEHE_PAAR = r"(?:C|Th|L)\d{1,2}/(?:C|Th|L|S)?\d{1,2}"
+
+
 def freie_fassung(befund, frei, neu, diktat, titel, staemme):
     """Zu einer nur als Diagnose diktierten Aussage mit bestätigtem Text darf keine freie KI-Formulierung stehen bleiben (Georg 27.12.2026
     19:44, RH11). → Nummer des Satzes, der dieselbe Höhe nennt und zu keinem diktierten Satz und keiner anderen bestätigten Zeile gehört."""
+    ziel = _verschiebung_stelle(befund, frei, neu)
+    if ziel is not None:
+        return ziel
     hoehe = lambda x: {re.sub(r"\s", "", y) for y in zerlegen(x)["hoehen"] if re.search(r"\d", y)}  # noqa: E731
     h = hoehe(neu)
     if not h:
@@ -1590,14 +1617,15 @@ def treffer(satz, titel, andere=()):
     s = " ".join((satz or "").split()).strip().rstrip(".").strip()
     m = _BILD_WIE.match(s)
     if m and not re.search("infiltrat", s, re.I):                 # kaiscribe-unsichere-diagnosen-n1: „Bild wie bei <Diagnose>“ – Befund wie hinterlegt, Ergebnis wie diktiert
-        k = treffer(s[m.end():], titel, andere)
+        k = treffer(s[m.end():], titel, andere) or _einer(s, titel, [x for x in andere if x and x.strip(" .") != s])      # der bestätigte Text heißt selbst „Bild wie bei …“
         return dict(k, ergebnis=s[:1].upper() + s[1:] + ".") if k and "+" not in k["id"] else None
     s_ganz = ""
     kurz = _TEP_GUT.sub("", _TEP_NEIN.sub("", s))
     if kurz != s and _TEP_NAMEN.search(kurz):
         s_ganz, s = s, kurz
     nicht = _NICHT.search(_KL.sub(" ", s))
-    if nicht and nicht.group(0) not in "?:" and (_woertlich_beschrieben(s, titel) or _in_klammer(s, titel)):
+    if nicht and nicht.group(0) not in "?:" and (
+            _woertlich_beschrieben(s, titel) or _in_klammer(s, titel) or _in_diagnose(s, titel, nicht.group(0))):
         nicht = None                                              # die bestätigte Beschreibung sagt selbst „ohne …“
     if _BEURT.match(s):                                           # gilt für die ganze Untersuchung, nicht für ein Organ mit diesem Namen („Adnexen“)
         return None
