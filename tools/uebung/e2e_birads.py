@@ -124,6 +124,12 @@ def lauf(handy, bilder):
                 t2 = E.feld_lesen(pg)[0]
                 klick("wolkig")
                 check(f"{g} O5 Klick ergänzt, zweiter Klick nimmt wörtlich zurück", "wolkiger Herd" in t2 and E.feld_lesen(pg)[0] == t1, (t2, E.feld_lesen(pg)[0]))
+                tippen("Im Vergleich zur Voruntersuchung Befundkonstanz.")      # kaiscribe-mammo-befundkonstanz-n1
+                t3, unten = E.feld_lesen(pg)[0], pg.locator(".nb-unten").inner_text()
+                check(f"{g} O6 Befundkonstanz: Vergleich mit Datum vorn, Herkunft nur unter dem Befund, keine Prüfzeile", "Mammographie: Im Vergleich zum 05.12.2024 Befundkonstanz. Beidseits" in t3
+                      and "5 Uhr" in t3 and "Text stammt vom Vorbefund vom 05.12.2024" in unten and "Text stammt" not in t3 and not re.search(r"Vorbefund vom \S+ übernommen", t3 + unten), (t3, unten))
+                if bilder:
+                    pg.screenshot(path=os.path.join(bilder, f"birads_{g}_konstanz.png"), full_page=True)
                 oeffnen()
                 try:
                     sch.wait_for(timeout=8000)

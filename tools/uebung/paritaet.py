@@ -363,6 +363,9 @@ def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None,
                 # Widerspruchssperre (Georg 27./28.12.2026) gilt nur in der Übung: gleich ist hier „EXE-Text durch dieselbe Schlussprüfung“
                 with f._eingesetzt():
                     soll["text"] = ks.sperre(types.SimpleNamespace(intern=soll["text"]), soll["text"], k)
+            if soll["text"].strip() != ist.strip() and soll["ansicht"] != "kompakt" and hasattr(f, "mammo_anzeige"):
+                # kaiscribe-mammo-befundkonstanz-n1: die Übung (rg) zeigt genau die Zeile „Vorbefund vom … übernommen“ nicht, der Rest ist gleich
+                soll["text"] = f.mammo_anzeige(soll["text"], k)
             if soll["text"].strip() == ist.strip():
                 z["gleich"] += 1
             else:

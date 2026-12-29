@@ -46,6 +46,8 @@ OHNE = {
     # kaiscribe-senf-korrigieren-pruefzeile-n1: EOL trennt nur „⚠“-Zeilen ab (Text sonst unverändert, schon abgeglichen)
     ("nur_befund", "pruefzeilen"): "liest Prüfzeilen", ("nur_befund", "pruef_notiz"): "Notiz-Format",
     ("nur_befund", "ansagen"): "löst Ansagen im Diktat auf (senf-ansage-prueffaelle-n1), der Befund entsteht danach in fall_rendern",
+    ("nur_befund", "mammo_anzeige"): "nimmt nur die Zeile „Vorbefund vom … übernommen“ aus dem fertigen Text (mammo-befundkonstanz-n1)",
+    ("nur_befund", "mammo_marke_zurueck"): "setzt nur diese Zeile als Kennzeichen zurück (Mammographie, eigene Regeln §14)",
     ("nur_befund", "ohne_pruefzeilen"): "nimmt nur ⚠-Zeilen aus dem fertigen Text",
     ("kompakt", "senf_auffaellig_schluessel"): "Schlüssel", ("kompakt", "senf_hat_vara"): "Schalter",
     ("kompakt", "senf_schluessel"): "Schlüssel", ("kompakt", "vara_erwartet"): "Lämpchen",

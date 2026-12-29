@@ -3380,7 +3380,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)
     # RH43 (Georg 18.12.2026): rg → Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung), sonst Variante (b)
-    st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(mammo_anzeige(intern_neu, kuerzel) if mk_an else intern_neu, kuerzel))
+    st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
+    st.text = mammo_anzeige(st.text, kuerzel) if mk_an else st.text       # „Vorbefund vom … übernommen“ nur innen
     if st.birads:
         st.birads["zeilen"] = ba.lage(st.birads["zeilen"], st.text)
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung) + nd_h
@@ -3984,7 +3985,7 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
         elif art == "unveraendert":
             ctx = vb_ctx or {}
             neu, inf = unveraendert_anwenden(neu, ctx.get("vb"), a, [_um(_mit_punkt(s), um) for s in D], ibl_saetze, templates,
-                                             ctx.get("leistungen"), je=ng.ergebnis_je_an(kuerzel), satz=b, mk=ctx.get("mk"))
+                                             ctx.get("leistungen"), mk=ctx.get("mk"), je=ng.ergebnis_je_an(kuerzel), satz=b)
             if inf.get("mammo"):
                 vb_info["mammo"] = inf["mammo"]
             vb_info["pruef"] += [p for p in inf["pruef"] if p not in vb_info["pruef"]]

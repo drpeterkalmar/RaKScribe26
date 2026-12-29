@@ -1,0 +1,38 @@
+# Bericht kaiscribe-mammo-befundkonstanz-n1 (29.12.2026)
+
+Mammographie: Befundkonstanz mit Datum der Voruntersuchung, Vorbefund ohne Prüfzeile (nur Übung, rg). **Gebaut und auf main, noch nicht in der Übung** (Teil 2 gebündelt mit `kaiscribe-senf-ansage-prueffaelle-n1-einspielen`).
+
+## Ursache
+- Stand der Vorbefund schon im Gerüst, übersprang `unveraendert_anwenden` den diktierten Satz ohne Meldung.
+- Weitere Lücke gefunden: Bei gesperrtem Vorbefund (auffälliger Vorschlag, Vara ab 76) wurde er nach einem diktierten Satz und „unverändert“ doch übernommen. In der Übung für rg behoben, in der Ordi besteht das weiter (Schalter aus).
+
+## Geändert
+- `voruntersuchung.py`: Vergleich erkennen (alle Formeln, „Befund Konstanz“ getrennt, eigenes Datum, BI-RADS im selben Satz), Satz bilden, alte Vergleiche aus dem übernommenen Text nehmen.
+- `nur_befund.py`: eigener Zweig für die Mammographie. Die Prüfzeile bleibt innen als Kennzeichen und kommt nie in den Text. Nach einer Handänderung wird das Kennzeichen wiederhergestellt, die Sperren greifen weiter.
+- Übung: vorgerechnetes Gerüst, Korrigieren-Fenster und Lösungsansicht ohne die Zeile. Gespeicherte Abgaben bleiben unverändert.
+- Schalter `mammo_befundkonstanz` in `nur_befund_regeln.json`: Übung rg, Ordi leer.
+
+## Entscheidungen
+- „Unverändert“ und „keine Änderung“ bleiben im Wortlaut („Im Vergleich zum … unveränderter Befund.“), nur „idem“ und „wie Vorbefund“ werden „Befundkonstanz“.
+- Aus einem alten Vergleichssatz mit Inhalt fällt nur der Vergleich weg, der Inhalt bleibt.
+- Ohne diktierten Vergleich bleibt der Vorbefundtext wie bisher, auch ein alter Vergleichssatz darin (mit dem Datum des Vorbefunds, seit 17.12.).
+- Gesperrter Vorbefund: „Befund bitte diktieren“ bleibt stehen, der diktierte Vergleich steht ohne Datum darunter. Nur das kurze „Unverändert.“ ersetzt die Zeile weiter (Georg 18.12.).
+- Nur Mamma-Sono ohne Mammographie: unverändert. Dort bewirkt „Befundkonstanz“ weiterhin nichts Sichtbares.
+
+## Geprüft
+- Neuer Test `test_mammo_befundkonstanz.py` (in GitHub Actions): alter Stand 63 rot, jetzt alle grün.
+- 11 neue Soll-Fälle `MK-…`, Regel `mamma-befundkonstanz`; 11 bestehende Soll-Fälle für die Übung angepasst (Vermerk Georg 29.12.2026).
+- Alle Soll-Fälle, Festschreibung, Regel-Register, Parität und die übrige Offline-Suite grün. Am Mac auf dem alten Stand genauso rot: live_anzeige_aus, maske_ablauf, sm_waechter_absturz; deploy_guard läuft hier nicht (yaml fehlt).
+- Browser-Probe `e2e_birads.py` PC und Handy 40/40. Kosten 0 $.
+- Nebenbei: `test_nur_befund_exe.py` war durch die Soll-Fälle `MO-…` (3.35.120) rot. Der Test rechnet diese Brustfälle jetzt wie der Übungsdienst.
+
+## Offen für Teil 2
+- Volle Freigabe mit Browser-Soll-Lauf und VM-Gate, Release, Einspielen.
+- Zählung auf der VM: `mamma_zaehlung.py` rechnet jetzt auch die Befundkonstanz je Fall durch (nur lesend, nur Zahlen, Feld `befundkonstanz`). Beleg RH6 vom 17.12.
+
+## Abschluss
+Gebaut und geprüft, in der Übung ist es noch nicht; das Einspielen ist für heute Abend eingereiht.
+Vorher: „Mammographie: Kein suspekter Herdbefund.“ Dein Satz zur Befundkonstanz ging verloren, darüber stand die Prüfzeile.
+Nachher: „Mammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund.“ Die Prüfzeile steht nie mehr im Befund, nur klein darunter, woher der Text stammt.
+Ohne passenden Vorbefund bleibt „Befund bitte diktieren“. Bei Brust-Ultraschall ohne Mammographie ändert sich nichts.
+In wie vielen Übungsfällen das Datum stimmt, zählen wir nach dem Einspielen.

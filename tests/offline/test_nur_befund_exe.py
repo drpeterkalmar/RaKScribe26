@@ -80,6 +80,8 @@ with F._eingesetzt():
         leist = [dict(x) for x in f.get("leistungen") or []]
         ibl = [dict(x) for x in f.get("ibl") or []] or None
         vb, kz, senf = f.get("vorbefund"), f.get("kuerzel") or "rg", f.get("senf")
+        if f.get("uebung") and F.mammo_sicht(leist, f["uebung"]):
+            kz = f["uebung"]                      # mamma-geruest-oeffnen-n1: Brustfall eines anderen Arztes, wie soll_faelle.exe_ist
         evs = [dict(e) for e in f.get("ereignisse") or []]
         # kaiscribe-ursula-1812-rh23-rh30-text-n1: Seiten-Regel-Fälle (kaiscribe-seitenregel-n1) rechnen mit ihrer Stufe –
         # EXE-Sitzung und Übung gleich (wie soll_faelle.exe_ist); ohne Angabe = Regeldatei
