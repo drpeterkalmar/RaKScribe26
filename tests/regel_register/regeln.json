@@ -8033,6 +8033,46 @@
      "24 Pathologien × 2 Vorlagen"
     ]
    }
+  },
+  {
+   "id": "hw-handsatz-bleibt",
+   "titel": "Ein von Hand in den Befund eingefügter Satz bleibt beim nächsten Diktat stehen, auch wenn er wie ein Normalsatz lautet; widerspricht er dem Diktat, warnt eine Prüfzeile.",
+   "quelle": "Georg Riegler 28.12.2026 – kaiscribe-handsatz-wortlaut-n1 (Kanban #969/#973)",
+   "datum": "2026-12-29",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg; kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "handsatz"
+    ]
+   }
+  },
+  {
+   "id": "hw-wortlaut-ueberall",
+   "titel": "Bestätigte Wortlaute greifen auch bei einzeln diktierter Diagnose, bei Symphyse und Listhese (nichts doppelt, Reihenfolge bleibt); „Unverändert zur Voruntersuchung“ = Befundkonstanz.",
+   "quelle": "Georg Riegler 28.12.2026 – kaiscribe-handsatz-wortlaut-n1 (Kanban #969/#973)",
+   "datum": "2026-12-29",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg; kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/befund_texte.py": [
+     "_VERSCHIEBUNG",
+     "_in_diagnose"
+    ]
+   }
+  },
+  {
+   "id": "hw-tep-normalsatz",
+   "titel": "Der Normalsatz zur Hüftprothese (kein Aufhellungssaum) löscht sich nicht selbst.",
+   "quelle": "Georg Riegler 28.12.2026 – kaiscribe-handsatz-wortlaut-n1 (Kanban #969/#973)",
+   "datum": "2026-12-29",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg; kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "_tep_normalsatz"
+    ]
+   }
   }
  ],
  "verworfen": [

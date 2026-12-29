@@ -135,6 +135,9 @@
   "gws-seitlich-vorlage",
   "hippo-ergebnis-becken",
   "hoerfehler-person",
+  "hw-handsatz-bleibt",
+  "hw-tep-normalsatz",
+  "hw-wortlaut-ueberall",
   "ibl-bld-laenger",
   "ibl-frog",
   "ibl-hersteller-ausschluss",
@@ -6823,6 +6826,50 @@
   },
   "SKB-SPASMUS": {
    "fp": "ec4a4cbfac7c6185",
+   "vermerk": ""
+  },
+  "HW-HAND-1": {
+   "fp": "40dc2f87c6e09b44",
+   "vermerk": ""
+  },
+  "HW-HAND-WIDERSPRUCH-2": {
+   "fp": "e2c27c0b0906541d",
+   "vermerk": ""
+  },
+  "HW-LWS-LISTHESE-1": {
+   "fp": "6353237ee255a528",
+   "vermerk": ""
+  },
+  "HW-SYMPHYSE-2": {
+   "fp": "3f63ed47145540a7",
+   "vermerk": ""
+  },
+  "HW-SPRUNGGELENK-3": {
+   "fp": "d5b9747f55b53908",
+   "vermerk": ""
+  },
+  "HW-TROCHANTER-4": {
+   "fp": "a3193c3b4a365f2a",
+   "vermerk": ""
+  },
+  "HW-PATELLA-5": {
+   "fp": "ff0e7f34d7129f51",
+   "vermerk": ""
+  },
+  "HW-TUBERCULUM-6": {
+   "fp": "7c57d523e3053e96",
+   "vermerk": ""
+  },
+  "HW-UNVERAENDERT-7": {
+   "fp": "0ccac7b2af95eb75",
+   "vermerk": ""
+  },
+  "HW-UNVERAENDERT-OHNE-8": {
+   "fp": "d8558b6ee050f1b8",
+   "vermerk": ""
+  },
+  "HW-TEP-1": {
+   "fp": "7d73b361d47ffcb9",
    "vermerk": ""
   }
  },

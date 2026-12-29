@@ -81317,6 +81317,986 @@
    "soll": "## Videokinematographie des Schluckaktes\n\n## Befund\nDie orale Boluskontrolle intakt. Reguläre Elevation des weichen Gaumens. Die Hebung von Hyoid und Larynx regelrecht. Die Kippung der Epiglottis unter die Horizontale. Der pharyngooesophageale Sphincter öffnet zeitgerecht und vollständig. Bild eines diffusen Oesophagusspasmus. Der Oesophagus ansonsten in allen Abschnitten gut entfaltbar, glatt begrenzt, zeigt unauffälliges Schleimhautbeschlagsbild. Bei Kopftieflagerung sowie unter Provokation sowie im Rahmen des Wasser-Siphon-Tests kein gastrooesophagealer Reflux nachweisbar.\n\n## Ergebnis\nBild eines diffusen Oesophagusspasmus.",
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "HW-HAND-1",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-handsatz-bleibt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "handsatz",
+     "text": "",
+     "saetze": [
+      "Die kortikalen Randkonturen glatt und scharf abgrenzbar."
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Spondylarthrose C5 C6."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "basis": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig. Die kortikalen Randkonturen glatt und scharf abgrenzbar.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Gelenkspaltverschmälerung der kleinen Wirbelgelenke C5/C6 mit subchondraler Sklerosierung. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig. Die kortikalen Randkonturen glatt und scharf abgrenzbar.\n\n## Ergebnis\nSpondylarthrose C5/C6.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-HAND-WIDERSPRUCH-2",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-handsatz-bleibt"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hws",
+     "text": "HWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "halswirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "handsatz",
+     "text": "",
+     "saetze": [
+      "Die kleinen Wirbelgelenke sind ohne Auffälligkeiten."
+     ]
+    },
+    {
+     "art": "diktat",
+     "text": "Spondylarthrose C5 C6."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "basis": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die Unkovertebralgelenke und kleinen Zwischenwirbelgelenke sind ohne Auffälligkeiten. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten.\n\n## Ergebnis\nRegelrechte Darstellung der HWS.",
+   "soll": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der HWS. Die HWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Gelenkspaltverschmälerung der kleinen Wirbelgelenke C5/C6 mit subchondraler Sklerosierung. Die Bandscheibenräume sind normal hoch. Der Spinalkanal ist normal weit. Regelrechte Darstellung des Dens axis mit unauffälligen Atlantoaxialgelenken.\nDie prävertebralen Weichteile unauffällig. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten.\n\n## Ergebnis\nSpondylarthrose C5/C6.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Normalsatz „Die kleinen Wirbelgelenke sind ohne Auffälligkeiten.“ neben „Gelenkspaltverschmälerung der kleinen Wirbelgelenke C5/C6 mit subchondraler Sklerosierung.“ – bitte prüfen"
+   ]
+  },
+  {
+   "id": "HW-LWS-LISTHESE-1",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L5/S1 um 10 mm."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringgradige Osteochondrose L5/S1."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "lws|bandscheibenfach|osteochondrose",
+      "region": "lws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Discopathie <Höhe>."
+      ],
+      "namen": [
+       "Osteochondrose",
+       "Mäßiggradige Osteochondrose und Discopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "ws": "o"
+     },
+     {
+      "key": "lws|wirbelkörper|anterolisthese",
+      "region": "lws",
+      "befund": "Anterolisthese",
+      "b": [
+       "Ventralverschiebung <Höhe> um <Wert> mm."
+      ],
+      "e": [
+       "Degenerative Anterolisthese <Höhe>."
+      ],
+      "namen": [
+       "Anterolisthese",
+       "Degenerative Anterolisthese L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|anterolisthese"
+     },
+     {
+      "key": "lws|wirbelkörper|retrolisthese",
+      "region": "lws",
+      "befund": "Retrolisthese",
+      "b": [
+       "Degenerative Dorsalverschiebung <Höhe>."
+      ],
+      "e": [
+       "Degenerative Retrolisthese <Höhe>."
+      ],
+      "namen": [
+       "Retrolisthese",
+       "Degenerative Retrolisthese L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|retrolisthese"
+     },
+     {
+      "key": "lws|wirbelkörper|spondylolyse mit anterolisthese",
+      "region": "lws",
+      "befund": "Spondylolyse mit Anterolisthese",
+      "b": [
+       "Spondylolyse der Pars interarticularis des <Höhe> mit Anterolisthese um <Wert> mm."
+      ],
+      "e": [
+       "Spondylolyse <Höhe> mit Anterolisthese."
+      ],
+      "namen": [
+       "Spondylolyse mit Anterolisthese",
+       "Spondylolyse L4/L5 mit Anterolisthese."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|spondylolyse mit anterolisthese"
+     },
+     {
+      "key": "lws|bandscheibenfach|osteochondrose",
+      "region": "bws",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Discopathie <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose und Discopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "ws": "o"
+     },
+     {
+      "key": "lws|bandscheibenfach|osteochondrose",
+      "region": "wirbelsäule gesamt",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> Verschmälerung des Intervertebralraums <Höhe> mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten."
+      ],
+      "e": [
+       "<Grad> Osteochondrose und Discopathie <Höhe>."
+      ],
+      "namen": [
+       "Mäßiggradige Osteochondrose und Discopathie L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "lws|bandscheibenfach|osteochondrose",
+      "ws": "o"
+     },
+     {
+      "key": "lws|wirbelkörper|anterolisthese",
+      "region": "bws",
+      "befund": "Anterolisthese",
+      "b": [
+       "Ventralverschiebung <Höhe> um <Wert> mm."
+      ],
+      "e": [
+       "Degenerative Anterolisthese <Höhe>."
+      ],
+      "namen": [
+       "Degenerative Anterolisthese L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|anterolisthese"
+     },
+     {
+      "key": "lws|wirbelkörper|retrolisthese",
+      "region": "bws",
+      "befund": "Retrolisthese",
+      "b": [
+       "Degenerative Dorsalverschiebung <Höhe>."
+      ],
+      "e": [
+       "Degenerative Retrolisthese <Höhe>."
+      ],
+      "namen": [
+       "Degenerative Retrolisthese L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|retrolisthese"
+     },
+     {
+      "key": "lws|wirbelkörper|retrolisthese",
+      "region": "wirbelsäule gesamt",
+      "befund": "Retrolisthese",
+      "b": [
+       "Degenerative Dorsalverschiebung <Höhe>."
+      ],
+      "e": [
+       "Degenerative Retrolisthese <Höhe>."
+      ],
+      "namen": [
+       "Degenerative Retrolisthese L4/L5."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "lws|wirbelkörper|retrolisthese"
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Geringgradige Verschmälerung des Intervertebralraums L5/S1 mit vermehrter Sklerosierung und Unschärfe der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Ventralverschiebung L5/S1 um 10 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Anterolisthese L5/S1 um 10 mm.\n2. Geringgradige Osteochondrose L5/S1.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-SYMPHYSE-2",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Osteochondrosis pubis."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "hüfte/becken|symphyse|osteochondrose",
+      "region": "hüfte/becken",
+      "befund": "Osteochondrose",
+      "b": [
+       "<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt."
+      ],
+      "e": [
+       "<Grad> symphysäre Osteochondrose."
+      ],
+      "namen": [
+       "Osteochondrose",
+       "Mäßiggradige Osteochondrosis pubis."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "hüfte/becken|symphyse|osteochondrose"
+     },
+     {
+      "key": "ganzbein|symphyse|osteochondrosis pubis",
+      "region": "ganzbein",
+      "befund": "Osteochondrosis pubis",
+      "b": [
+       "<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt."
+      ],
+      "e": [
+       "<Grad> symphysäre Osteochondrose."
+      ],
+      "namen": [
+       "Osteochondrosis pubis",
+       "Osteochondrosis pubis."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "hüfte/becken|symphyse|osteochondrose"
+     },
+     {
+      "key": "hüfte/becken|symphyse|degenerative veränderungen",
+      "region": "hüfte/becken",
+      "befund": "Degenerative Veränderungen",
+      "b": [
+       "<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt."
+      ],
+      "e": [
+       "<Grad> symphysäre Osteochondrose."
+      ],
+      "namen": [
+       "Degenerative Veränderungen",
+       "Mäßiggradige degenerative Veränderungen der Symphyse."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "hüfte/becken|symphyse|degenerative veränderungen"
+     },
+     {
+      "key": "lws|symphyse|degenerative veränderung",
+      "region": "lws",
+      "befund": "Degenerative Veränderung",
+      "b": [
+       "<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt."
+      ],
+      "e": [
+       "<Grad> symphysäre Osteochondrose."
+      ],
+      "namen": [
+       "Degenerative Veränderung",
+       "Mäßiggradige Degeneration der Symphyse."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "hüfte/becken|symphyse|degenerative veränderungen"
+     },
+     {
+      "key": "hüfte/becken|isg und symphyse|arthrose",
+      "region": "hüfte/becken",
+      "befund": "Arthrose",
+      "b": [
+       "<Grad> Gelenksspaltverschmälerung und subchondrale Sklerosierung mit teilweiser Inkongruenz der SI-Gelenke.",
+       "<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt."
+      ],
+      "e": [
+       "<Grad> SI-Gelenksarthrosen sowie symphysäre Osteochondrose."
+      ],
+      "namen": [
+       "Arthrose",
+       "Mäßiggradige SI-Gelenksarthrosen sowie Osteochondrosis pubis."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": true,
+      "gruppe": "hüfte/becken|isg und symphyse|arthrose"
+     },
+     {
+      "key": "hüfte/becken|symphyse|arthrose",
+      "region": "hüfte/becken",
+      "befund": "Arthrose",
+      "b": [
+       "<Grad> vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt."
+      ],
+      "e": [
+       "<Grad> symphysäre Osteochondrose."
+      ],
+      "namen": [
+       "Arthrose",
+       "Mäßiggradige Arthrose der Symphysis pubica."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": false,
+      "eigen": false,
+      "gruppe": "hüfte/becken|symphyse|arthrose",
+      "wie_diktiert": true
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Mäßiggradig vermehrte Sklerosierung der angrenzenden Knochenkonturen mit unregelmäßiger ossärer Berandung am Symphysenspalt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige symphysäre Osteochondrose.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-SPRUNGGELENK-3",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "osg",
+     "text": "Sprunggelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "sprunggelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Arthrose des oberen und unteren Sprunggelenks rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "fuß|sprunggelenke|arthrose",
+      "region": "fuß",
+      "befund": "Arthrose",
+      "b": [
+       "<Grad> arthrotische Veränderungen im oberen und unteren Sprunggelenk."
+      ],
+      "e": [
+       "<Grad> Arthrose des oberen und unteren Sprunggelenks <Seite>."
+      ],
+      "namen": [
+       "Arthrose",
+       "Mäßiggradige Arthrose des oberen und unteren Sprunggelenks rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "fuß|sprunggelenke|arthrose"
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Sprunggelenk rechts in 2 Ebenen\n\n## Befund\nMäßiggradige arthrotische Veränderungen im oberen und unteren Sprunggelenk. Die mitdargestellten Skelettabschnitte sind bezüglich Mineralgehalt und Knochenstruktur normal. Sie weisen eine glatte und scharfe Kortikalisbegrenzung ohne pathologische Konturunterbrechungen auf. Kein Hinweis auf intra- oder periartikuläre Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Arthrose des oberen und unteren Sprunggelenks rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-TROCHANTER-4",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "becken",
+     "text": "Beckenübersicht stehend",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "beckenübersicht_stehend",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Enthesiopathie am Trochanter major rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "hüfte/becken|trochanter major|enthesiopathie",
+      "region": "hüfte/becken",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Trochanter major."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie am Trochanter major <Seite>."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie am Trochanter major rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "hüfte/becken|trochanter major|enthesiopathie"
+     },
+     {
+      "key": "hüfte/becken|beckenskelett und trochanter major|enthesiopathie",
+      "region": "hüfte/becken",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Beckenskelett und am Trochanter major."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie am Beckenskelett und am Trochanter major <Seite>."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie am Beckenskelett und am Trochanter major rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "hüfte/becken|beckenskelett und trochanter major|enthesiopathie"
+     },
+     {
+      "key": "hüfte/becken|glutealsehnenansatz|enthesiopathie",
+      "region": "hüfte/becken",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Ansatzbereich der Glutealsehnen."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie am Glutealsehnenansatz <Seite>."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie am Glutealsehnenansatz rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": false,
+      "eigen": false,
+      "gruppe": "hüfte/becken|glutealsehnenansatz|enthesiopathie",
+      "wie_diktiert": true
+     },
+     {
+      "key": "hüfte/becken|beckenskelett|enthesiopathie",
+      "region": "hüfte/becken",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Beckenskelett."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie am Beckenskelett."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie am Beckenskelett."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": false,
+      "eigen": false,
+      "gruppe": "hüfte/becken|beckenskelett|enthesiopathie",
+      "wie_diktiert": true
+     },
+     {
+      "key": "hüfte/becken|crista iliaca|enthesiopathie",
+      "region": "hüfte/becken",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Beckenkamm."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie am Beckenkamm <Seite>."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie am Beckenkamm rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": false,
+      "eigen": false,
+      "gruppe": "hüfte/becken|crista iliaca|enthesiopathie",
+      "wie_diktiert": true
+     },
+     {
+      "key": "hüfte/becken|spina iliaca|enthesiopathie",
+      "region": "hüfte/becken",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung an der Spina iliaca."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie an der Spina iliaca <Seite>."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie an der Spina iliaca rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": false,
+      "eigen": false,
+      "gruppe": "hüfte/becken|spina iliaca|enthesiopathie",
+      "wie_diktiert": true
+     },
+     {
+      "key": "hüfte/becken|allgemein|enthesiopathie",
+      "region": "hüfte/becken",
+      "befund": "Enthesiopathie",
+      "b": [
+       "Enthesiopathische Veränderungen."
+      ],
+      "e": [],
+      "namen": [
+       "Enthesiopathie",
+       "Enthesiopathische Veränderungen."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": false,
+      "eigen": false,
+      "gruppe": "hüfte/becken|allgemein|enthesiopathie",
+      "wie_diktiert": true
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mäßiggradige kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Trochanter major rechts. Regelrechte Abbildung beider Pfannendächer. Ordnungsgemäße Stellung der normal geformten Hüftköpfe. Der CCD-Winkel ist im Normbereich. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung der Hüftköpfe durch die Pfannen. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Enthesiopathie am Trochanter major rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-PATELLA-5",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "knie",
+     "text": "Kniegelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Enthesiopathie am Oberrand der Patella rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "knie|patella|enthesiopathie",
+      "region": "knie",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Oberrand der Patella."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie am Oberrand der Patella <Seite>."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie am Oberrand der Patella rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "knie|patella|enthesiopathie"
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Mäßiggradige kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Oberrand der Patella. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßiggradige Enthesiopathie am Oberrand der Patella rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-TUBERCULUM-6",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "schultr",
+     "text": "Schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "schultergelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mäßiggradige Enthesiopathie am Tuberculum majus rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [
+     {
+      "key": "schulter|tuberculum majus|enthesiopathie",
+      "region": "schulter",
+      "befund": "Enthesiopathie",
+      "b": [
+       "<Grad> kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Tuberculum majus."
+      ],
+      "e": [
+       "<Grad> Enthesiopathie am Tuberculum majus <Seite>."
+      ],
+      "namen": [
+       "Enthesiopathie",
+       "Mäßiggradige Enthesiopathie am Tuberculum majus rechts."
+      ],
+      "rueck": [],
+      "weg": [],
+      "aktiv": true,
+      "eigen": false,
+      "gruppe": "schulter|tuberculum majus|enthesiopathie"
+     }
+    ],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Schultergelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form der am Schultergelenk beteiligten Skelettabschnitte. Der Humeruskopf steht in regelrechter Artikulation. Die Gelenkflächen sind regelrecht konturiert. Der Gelenkspalt ist allseits normal weit. Das AC-Gelenk ist altersentsprechend, keine Luxation. Mäßiggradige kortikale Unregelmäßigkeiten und vermehrte Sklerosierung am Tuberculum majus.\nUnauffällige Darstellung der übrigen angrenzenden Skelettanteile des Schultergürtels und des oberen Thoraxskeletts. Keine Kalzifikationen im Bereich der Rotatorenmanschette.\nNormale Weichteile.\n\n## Ergebnis\nMäßiggradige Enthesiopathie am Tuberculum majus rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Normalsatz „Normale Form der am Schultergelenk beteiligten Skelettabschnitte.“ neben „Mäßiggradige Enthesiopathie am Tuberculum majus…“ – bitte prüfen"
+   ]
+  },
+  {
+   "id": "HW-UNVERAENDERT-7",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung vom 3.5.2025."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nIm Vergleich zur Voruntersuchung vom 3.5.2025 Befundkonstanz. Normale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nIm Vergleich zur Voruntersuchung vom 3.5.2025 Befundkonstanz.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-UNVERAENDERT-OHNE-8",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-wortlaut-ueberall"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lws",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n⚠ Prüfen: Keine Voruntersuchung vorhanden – „unverändert“ nicht übernommen\n\n## Ergebnis\nRegelrechte Darstellung der LWS.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "HW-TEP-1",
+   "herkunft": "kaiscribe-handsatz-wortlaut-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "hw-tep-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "hür",
+     "text": "Hüftgelenk rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "hüftgelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "hüop",
+     "text": "Hüftgelenk bei Endoprothese",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "hüftprothese",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte bzw. Handsätze liegen am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "uebung": "rg",
+   "soll": "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne. Der CCD-Winkel ist im Normbereich. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, scharf und glatt abgrenzbar ohne pathologische Konturunterbrechungen. Normal konfigurierte, glatte Gelenkflächen mit allseits normal weitem Gelenkspalt. Die artikulierenden Flächen sind kongruent bei guter Deckung des Hüftkopfes durch die Pfanne. Unauffällige Weichteile.\n\n## Ergebnis\nRegelrechte Darstellung des Hüftgelenkes rechts.\n\n\n## Hüftgelenk in 2 Ebenen\n\n## Befund\nHüftgelenk: Zustand nach Hüft-Totalendoprothese (Hüft-TEP). Die Prothesenkomponenten (Pfanne und Schaft) liegen in regelrechter Stellung und Position. Kein Nachweis von Lockerungszeichen (kein periprothetischer Aufhellungssaum, keine Dislokation, keine Sinterung des Schaftes). Kein Anhaltspunkt für eine periprothetische Fraktur oder Luxation. Regelrechte knöcherne Integration bzw. intakter Zementmantel. Knochenstrukturen des Beckens und des Femurs, soweit erfasst, unauffällig.\n\n## Ergebnis\nRegelrechte Lage der Hüftprothese ohne Lockerungszeichen.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Hüftgelenk in 2 Ebenen: Seite weder in der CAS-Leistung noch im Diktat – bitte prüfen (wird nicht geraten)"
+   ]
   }
  ]
 }
