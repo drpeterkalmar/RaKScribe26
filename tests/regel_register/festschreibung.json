@@ -297,6 +297,7 @@
   "mehrfach-untersuchung",
   "meyerding-aus-mm-immer",
   "nachbefund-nur-offene",
+  "nachdiktat-vidierliste",
   "nb-befund-vorschau",
   "nb-diktat-ohne-vorlage-bleibt",
   "nb-ergebnis-aufzaehlung",
@@ -6681,6 +6682,110 @@
   },
   "MK-OHNE-VORBEFUND": {
    "fp": "98008721b8199f83",
+   "vermerk": ""
+  },
+  "ND-OEFFNEN": {
+   "fp": "58ae8ccfb9208ef0",
+   "vermerk": ""
+  },
+  "ND-OEFFNEN-SCHREIBKRAFT": {
+   "fp": "5004ec109ce55b63",
+   "vermerk": ""
+  },
+  "ND-ERSETZEN": {
+   "fp": "a2f3d311cb20131f",
+   "vermerk": ""
+  },
+  "ND-ERSETZEN-GRAD": {
+   "fp": "e1daca8a3da52c09",
+   "vermerk": ""
+  },
+  "ND-ERSETZEN-NICHT-DA": {
+   "fp": "41704cbc2dc1f5d9",
+   "vermerk": ""
+  },
+  "ND-ERSETZEN-MEHRDEUTIG": {
+   "fp": "5c2f822435285213",
+   "vermerk": ""
+  },
+  "ND-ERSETZEN-SCHREIBKRAFT": {
+   "fp": "3856ab244a2cb2f7",
+   "vermerk": ""
+  },
+  "ND-STATT": {
+   "fp": "fc8717950cb994da",
+   "vermerk": ""
+  },
+  "ND-STREICHEN": {
+   "fp": "4aff69e9e152c55c",
+   "vermerk": ""
+  },
+  "ND-PUNKT-KORRIGIEREN": {
+   "fp": "5a258a24021e0bbe",
+   "vermerk": ""
+  },
+  "ND-PUNKT-STREICHEN": {
+   "fp": "ca2c0978669c802d",
+   "vermerk": ""
+  },
+  "ND-PUNKT-FEHLT": {
+   "fp": "5bf04263cd834635",
+   "vermerk": ""
+  },
+  "ND-SATZ-DAZU": {
+   "fp": "a56051185248f3f8",
+   "vermerk": ""
+  },
+  "ND-SATZ-WIDERSPRUCH": {
+   "fp": "0cbd1e175f02466b",
+   "vermerk": "Georg 29.12.2026 Ja so bauen"
+  },
+  "ND-SATZ-WIDERSPRUCH-ZURUECK": {
+   "fp": "36592b4d150bb9c7",
+   "vermerk": ""
+  },
+  "ND-SATZ-REGION": {
+   "fp": "7e47549fafa33bba",
+   "vermerk": ""
+  },
+  "ND-SATZ-UNKLAR": {
+   "fp": "ac79e369116752dc",
+   "vermerk": ""
+  },
+  "ND-SATZ-FREMDE-REGION": {
+   "fp": "1d117b81a5a9944a",
+   "vermerk": ""
+  },
+  "ND-NEU": {
+   "fp": "db3448625c816020",
+   "vermerk": ""
+  },
+  "ND-NEU-ZURUECK": {
+   "fp": "1b2354f76050456d",
+   "vermerk": ""
+  },
+  "ND-VIDIERT": {
+   "fp": "80054767f5684138",
+   "vermerk": ""
+  },
+  "ND-VERGESSEN": {
+   "fp": "cb2045f058ec042a",
+   "vermerk": ""
+  },
+  "ND-VERGESSEN-UND-AENDERN": {
+   "fp": "a2c2814d8baf2217",
+   "vermerk": ""
+  },
+  "ND-KP-WIE-BISHER": {
+   "fp": "fbd5eaee260039ce",
+   "vermerk": ""
+  },
+  "ND-ORDI-AUS": {
+   "fp": "05442511d6fe74f4",
+   "vermerk": ""
+  },
+  "ND-MAMMO-WIE-BISHER": {
+   "fp": "93fd899ae554a882",
    "vermerk": ""
   }
  },

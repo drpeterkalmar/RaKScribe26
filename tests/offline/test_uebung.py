@@ -438,8 +438,8 @@ roh_d = (UE / "uebung_dienst.py").read_text(encoding="utf-8")
 import re as _re  # noqa: E402
 api = sorted(set(_re.findall(r'(?:u\.path|pfad) == "(/api/[a-z]+)"', roh_d)))
 check("SPERRE: Dienst kennt genau diese Endpunkte (n2: /api/korrektur, versionen-n1: /api/version, "
-      "cas-leistungen-n1: /api/befund, grundgeruest-bau-a: /api/nurbefund + /api/nbziel, birads-auswahl-n1: /api/birads)",
-      api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/befund", "/api/birads", "/api/faelle", "/api/fall", "/api/korrektur",
+      "cas-leistungen-n1: /api/befund, grundgeruest-bau-a: /api/nurbefund + /api/nbziel, birads-auswahl-n1: /api/birads, nachdiktat-vidierliste-n1: /api/bestand)",
+      api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/befund", "/api/bestand", "/api/birads", "/api/faelle", "/api/fall", "/api/korrektur",
               "/api/live", "/api/loesung", "/api/nbziel", "/api/nurbefund", "/api/status", "/api/stt", "/api/tage",
               "/api/version", "/api/word"], api)
 # cas-leistungen-n1: befund_kette.py selbst importiert nur Stdlib + den KaiScribe-Code der Fassung (der kein Netz öffnet,
@@ -456,6 +456,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "widerspruchssperre",   # kaiscribe-widerspruchssperre-n1: reine Textregeln (Stdlib, siehe unten)
                  "wortlaut_regeln",   # kaiscribe-wortlaut-antippen-n1: reine Textregeln
                  "befund_texte",   # kaiscribe-wortlaut-alle-befunde-n1: reine Textregeln (Stdlib, siehe unten)
+                 "nachdiktat",   # kaiscribe-nachdiktat-vidierliste-n1: reine Textregeln (Sperre in test_nachdiktat.py)
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
 for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py", "misheard.py"):

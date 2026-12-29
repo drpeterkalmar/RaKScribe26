@@ -2,6 +2,7 @@
 Die Wortlaute stehen als Soll-Fälle ND-…; hier: Wortgleichheit über viele Formen, Schalter, kp unverändert, EXE-Sitzung =
 Übung, Übungsdienst (Öffnen, EOL, inzwischen geändert, doppelt, vidiert) und die Beispielfälle. Erfundene Texte, kein Modell.
 Aufruf: python3 tests/offline/test_nachdiktat.py"""
+import ast
 import copy
 import itertools
 import json
@@ -109,6 +110,11 @@ with F._eingesetzt():
             check(f"C EXE-Sitzung = Übung: {i}", S.norm(s.stand.text) == S.norm(fa["soll"]), s.stand.text)
     finally:
         nd.AN_ORDI = []
+
+imp = {a.name for x in ast.walk(ast.parse((ROOT / "source_code" / "nachdiktat.py").read_text(encoding="utf-8")))
+       if isinstance(x, (ast.Import, ast.ImportFrom)) for a in x.names}
+check("C nachdiktat.py: reine Textregeln, kein Netz, kein Unterprozess, keine KI", not imp & {
+    "requests", "urllib", "socket", "subprocess", "gemini", "llm_anbieter", "pipeline", "os"}, imp)
 
 # ── D EOL ──
 info = {"alt": "A.\nB.", "pruefsumme": "0" * 16, "quelle": "cas", "gesperrt": False}

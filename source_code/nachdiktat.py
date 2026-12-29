@@ -553,7 +553,7 @@ class Helfer:
         e = [x for x in e1 if nb._norm_satz(x) not in alt]
         b, e = b or ([] if e else [satz]), list(e)
         d = nb._diagnosen(satz)                      # eine diktierte Diagnose geht nie verloren (z. B. kein Gerüst zur Leistung)
-        if d and not d & nb._diagnosen(" ".join(b + e)):
+        if d and not e and not d & nb._diagnosen(" ".join(b)):
             e.append(_satz_form(_KOPF.sub("", satz)))
         return b, e
 

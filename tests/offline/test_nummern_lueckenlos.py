@@ -209,7 +209,7 @@ check("Web: Befund-Änderung → entprellt (NUMMERN_ENTPRELLEN_MS = 300) nummern
       "Cursor über cursorNachEdits, nicht während der Verarbeitung",
       "const NUMMERN_ENTPRELLEN_MS = 300;" in app_tsx and "}, NUMMERN_ENTPRELLEN_MS);" in app_tsx
       and "setCursorSetzen([cursorNachEdits(ed.selectionStart, e), cursorNachEdits(ed.selectionEnd, e)])" in app_tsx
-      and "const e = nummernEdits(akt, nummernStandRef.current);" in app_tsx
+      and "const e = ueWortgleichRef.current ? [] : nummernEdits(akt, nummernStandRef.current);" in app_tsx
       and "if (beschaeftigt(status)) return;" in app_tsx)
 check("Web: alles, was kopiert/per EOL weitergeht, läuft durch ergebnisLueckenlos (copyTextToClipboard)",
       "const brief = sttWoerterBefund(ergebnisLueckenlos(text, nummernStandRef.current));" in app_tsx)

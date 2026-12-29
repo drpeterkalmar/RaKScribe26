@@ -80483,7 +80483,9 @@
    "soll_eol": "korrektur",
    "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kleiner Gelenkserguss. Regelrechte Stellung.\nAnsonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n3. Kleiner Gelenkserguss.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_texte": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Vermehrte weichteildichte Verschattung des Recessus suprapatellaris mit Verlagerung des suprapatellaren Fettstreifens. Regelrechte Stellung.\nAnsonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n3. Kleiner Gelenkerguss im Kniegelenk rechts.",
+   "soll_geaendert": "Georg 29.12.2026 Ja so bauen"
   },
   {
    "id": "ND-SATZ-WIDERSPRUCH-ZURUECK",
