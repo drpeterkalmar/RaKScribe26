@@ -743,6 +743,12 @@ def _ereignisse(ev):
                 return None
             out.append(k)
             continue
+        if isinstance(e, dict) and e.get("art") == "handsatz":     # kaiscribe-handsatz-wortlaut-n1: von Hand eingefügte Sätze
+            l_ = e.get("saetze")
+            if not isinstance(l_, list) or len(l_) > 200:
+                return None
+            out.append({"art": "handsatz", "text": "", "saetze": [str(x)[:2000] for x in l_]})
+            continue
         if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen", "pruef_weg", "nd_neu"):
             return None
         x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}

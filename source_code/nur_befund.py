@@ -297,6 +297,86 @@ def klassifikation_erkennen_an(kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
 
 
+HANDSAETZE = contextvars.ContextVar("nb_handsaetze", default=())   # nur Übung: vom Arzt ins Feld eingefügte Sätze (Browser)
+
+
+def handsatz_an(kuerzel=None):
+    """kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, #969): Schalter handsatz_bleibt („uebung“ rg, „ordi“ leer = aus)."""
+    if gd is None:
+        return False
+    e = regeln().get("handsatz_bleibt") or {}
+    u = gd.UEBUNG.get()
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+
+
+def _aehnlich(a, b):
+    wa, wb = ({w for w in re.findall(r"[a-zäöüß]{4,}", x.lower()) if not w.startswith("ansonst")} for x in (a, b))
+    return len(wa & wb) / max(1, min(len(wa), len(wb))) if len(wa & wb) >= 3 else 0.0
+
+
+def handsaetze(intern, ops, kuerzel, streichen):
+    """Von Hand in den Befund eingefügte NORMALsätze der Grundlage, die kein Befehl entfernt → [(Abschnitt, Satz)].
+    Auffälliges bleibt bei den bisherigen Regeln (die KI darf es mit dem neuen Diktat zusammenführen)."""
+    merk = {ng._norm(x) for h in HANDSAETZE.get() or () for y in str(h).split("\n") for a, e in br.saetze_mit_lage(y) for x in gd.ob_saetze(y[a:e])} \
+        if _hand_stand() and handsatz_an(kuerzel) and ws is not None else set()
+    if not merk or any(op[0] == "nur_text" for op in ops):
+        return []
+    out = [(i, s) for i, t in enumerate(gd._teile(intern)) for s in t["befund"]
+           if ng._norm(s) in merk and ws._NORMAL.search(s) and not ba_teil(t["titel"])]
+    if out and ops:
+        rest = {ng._norm(s) for t in gd._teile(streichen()) for s in t["befund"]}
+        out = [(i, s) for i, s in out if ng._norm(s) in rest]
+    return out
+
+
+def ba_teil(titel):
+    return bool(gd.NICHT.search(titel or ""))      # Mammo/Mamma-Sono/DEXA: eigene Regeln
+
+
+def handsaetze_halten(text, intern, hand, form=lambda s: s):
+    """Schlussschritt: ein Handsatz, den eine Normalsatz-Regel oder die KI herausgenommen hat, steht wieder da – an seinem Platz
+    zwischen den Nachbarsätzen; eine daraus gekürzte Fassung („Ansonsten …“) macht ihm Platz. → (Text, eingesetzte Sätze)"""
+    if not hand or not text.strip():
+        return text, []
+    alt, neu, dazu = gd._teile(intern), gd._teile(text), []
+    zu = {k: j for j, k in enumerate(gd._zuordnen([t["titel"] for t in neu], alt)) if k is not None}
+    for i, satz in hand:
+        if i not in zu:
+            continue
+        t, quelle, n = neu[zu[i]], alt[i]["befund"], ng._norm
+        bef, s = t["befund"], form(satz)
+        if n(satz) in map(n, bef) or n(s) in map(n, bef):
+            continue
+        fremd = {n(x) for x in quelle if n(x) != n(satz)}
+        k = next((k for k, x in enumerate(bef) if n(x) not in fremd and ws._NORMAL.search(x) and _aehnlich(x, s) >= 0.8), None)
+        if k is not None:
+            bef[k] = s
+        else:
+            q = [n(x) for x in quelle]
+            m, da = q.index(n(satz)), [n(form(x)) for x in bef]
+            da_roh = [n(x) for x in bef]
+            ort = lambda x: next((k for k, (u, v) in enumerate(zip(da, da_roh)) if x in (u, v)), None)  # noqa: E731
+            stelle = None
+            for d in range(1, len(q) + 1):
+                if m - d >= 0 and ort(q[m - d]) is not None:
+                    stelle = ort(q[m - d]) + 1
+                    break
+                if m + d < len(q) and ort(q[m + d]) is not None:
+                    stelle = ort(q[m + d])
+                    break
+            stelle = len(bef) if stelle is None else stelle
+            vorn = stelle in (t["nl"] or ()) and m in (alt[i]["nl"] or ()) or not stelle
+            t["nl"] = {x if x < stelle or x == stelle and vorn else x + 1 for x in t["nl"] or ()}
+            bef.insert(stelle, s)
+        dazu.append(s)
+    if not dazu:
+        return text, []
+    rot = [z for z in text.split("\n") if z.strip().startswith("⚠")]
+    out = gd.text_aus(neu)
+    return (_rot_einsetzen(out, rot) if rot else out), dazu
+
+
 def birads_auswahl_an(kuerzel=None):
     """kaiscribe-birads-auswahl-n1 (Georg Riegler 28.12.2026 09:47): Auswahlzeile bei der Brust-Auffälligkeit? Schalter
     birads_auswahl: „uebung“ (rg), „ordi“ (leer = aus). Zusätzlich braucht es die Merkmal-Datei, die nur der Übungsdienst hat."""
@@ -3365,6 +3445,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             intern_neu, hf_dikt, lauf_k, nm, alter=ke.ALTER.get(), hand=ke.HAND.get(), teile_fn=gd._teile, text_fn=gd.text_aus,
             abgleich=lambda t, g: ng.normalsatz_abgleich(t, kuerzel, geschuetzt=hf_dikt + g)[0], norm=ng._norm)
         gek = gek + k_neu
+    hand_s = handsaetze(intern, ops, kuerzel, lambda: _intern_stand(intern, [], ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel))
+    if hand_s:                                 # kaiscribe-handsatz-wortlaut-n1 (#969): von Hand Eingefügtes bleibt
+        intern_neu, h_neu = handsaetze_halten(intern_neu, intern, hand_s, lambda x: hausform(x, hf_dikt, kuerzel))
+        trotz = trotz + [s for _i, s in hand_s] + h_neu
     if ws is not None and intern_neu.strip() and ng._uebungstexte_an() and ws.an(kuerzel):   # kaiscribe-widerspruchssperre-n1: ganz am Schluss
         intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz + sk_saetze, hand=bool(_LAUF_HAND.get()),
                                            vorlage=_vorlagensaetze(templates),

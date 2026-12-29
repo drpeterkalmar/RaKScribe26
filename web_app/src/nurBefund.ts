@@ -9,7 +9,7 @@ import type { BrKlick, NbBirads } from './biradsAuswahl.ts';
 // grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
 export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
 export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }
-  | { art: 'pruef_weg'; zeile: string; text: string } | { art: 'nd_neu'; text: string } | NbKlick | BrKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+  | { art: 'pruef_weg'; zeile: string; text: string } | { art: 'nd_neu'; text: string } | { art: 'handsatz'; text: string; saetze: string[] } | NbKlick | BrKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
 
 // kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31): Vorschlagszeile „Garden III (Varuskippung, …)“ –
 // ein Klick übernimmt, der zweite nimmt zurück. Rechnet klassifikation_erkennen.py DER Fassung; nie Teil des Befundtexts.
@@ -30,12 +30,40 @@ export const klassErgaenzen = (evs: NbEreignis[], ev: NbEreignis): NbEreignis =>
 /** Feld von Hand geändert, nachdem „Befund neu“ galt: es bleibt dabei (≡ nb_sitzung.Sitzung.nach_hand). */
 export const ndNachHand = (st: NbStand | null | undefined): NbEreignis[] => (st?.nachdiktat?.neu ? [{ art: 'nd_neu', text: '' }] : []);
 
+/** kaiscribe-handsatz-wortlaut-n1 (#969): was seit dem letzten Stand von KaiScribe von Hand dazukam (zusammenhängende neue Sätze als ein
+ *  Stück) + früher Eingefügtes, das noch dasteht (letzter = Maschinenstände, auch der mit Strg+Z zurückgeholte) – die Fassung lässt diese Normalsätze beim nächsten Diktat stehen. */
+export const handsaetze = (st: NbStand | null | undefined, letzter: (string | null)[], feld: string, bisher: NbEreignis[]): NbEreignis[] => {
+  if (!st?.handsatz) return [];
+  const teile = (t: string) => (t || '').split('\n').map(z => z.trim()).filter(z => z && !/^(##|⚠)/.test(z))
+    .map(z => z.replace(/^\d+\.\s+/, '').split(/(?<=[.!?])\s+/));
+  const n = (x: string) => x.toLowerCase().replace(/\s+/g, ' ').trim();
+  const zahl = new Map<string, number>();
+  for (const l of letzter) {
+    const z = new Map<string, number>();
+    for (const x of teile(l || '').flat()) z.set(n(x), (z.get(n(x)) || 0) + 1);
+    z.forEach((k, x) => zahl.set(x, Math.max(k, zahl.get(x) || 0)));
+  }
+  const neu: string[] = [];
+  for (const z of teile(feld)) {
+    let block: string[] = [];
+    for (const x of z) {
+      const k = zahl.get(n(x)) || 0;
+      if (k) { zahl.set(n(x), k - 1); if (block.length) neu.push(block.join(' ')); block = []; }
+      else block.push(x);
+    }
+    if (block.length) neu.push(block.join(' '));
+  }
+  const alt = bisher.flatMap(e => e.art === 'handsatz' ? e.saetze : []).filter(x => n(feld).includes(n(x)));
+  const alle = [...new Set([...alt, ...neu])].slice(0, 200);
+  return alle.length ? [{ art: 'handsatz', text: '', saetze: alle }] : [];
+};
+
 /** Rote Prüfzeilen („⚠ …“) des Befunds – je eine ×-Schaltfläche (≡ nur_befund.pruefzeilen). */
 export const pruefzeilen = (text: string): string[] => (text || '').split('\n').map(z => z.trim()).filter(z => z.startsWith('⚠'));
 export type NbStand = {
   text: string; diktiert: [number, number][]; grau: [number, number][]; gekoppelt: [number, number][]; rot: [number, number][];
   hinweise: string[]; notizen: string[]; meldungen: string[]; ziel: 'vidierliste' | 'schreibraum' | null; fertig: boolean;
-  saetze: number; befehle: number; fassung?: string;
+  saetze: number; befehle: number; fassung?: string; handsatz?: boolean;
   // Teil B (kaiscribe-grundgeruest-bau-b): §8 Senf per Sprache, §9 „Unverändert zur Voruntersuchung“
   standard?: [number, number][]; senf?: SenfPunkt[]; einarbeiten?: boolean; senf_falsch?: { nr: number }[]; stt_hinweise?: string[];
   standardisiert?: [string, string][]; vorbefund_nachladen?: boolean;

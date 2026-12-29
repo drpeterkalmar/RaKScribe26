@@ -61,7 +61,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, ndAn, ndNachHand, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
+import { nbAktiv, ndAn, ndNachHand, handsaetze, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 import { reportToHtml } from './berichtHtml.ts';
@@ -1298,6 +1298,7 @@ export default function App() {
     const alt = rueckRef.current;
     if (alt === null || statusRef.current !== 'ready') return false;
     rueckRef.current = structuredReportRef.current;
+    nbRueckTextRef.current = alt;      // zurückgeholter Stand ist nichts von Hand Eingefügtes (handsaetze)
     setStructuredReport(alt);
     setStatusText('Vorheriger Stand zurück – Strg+Z noch einmal = wieder vor');
     return true;
@@ -1369,6 +1370,7 @@ export default function App() {
   const nbAnRef = useLatest(nbAn);
   const [nbStand, setNbStand] = useState<NbStand | null>(null);
   const nbNdRef = useRef<NbStand | null>(null);
+  const nbRueckTextRef = useRef<string | null>(null);   // mit Strg+Z zurückgeholter Stand (kaiscribe-handsatz-wortlaut-n1)
   const nbAntRef = useRef<NbAntworten>({});   // diagnose-beschreibung-n1: KI-Antworten des Falls (Beschreibung aus Diagnose)
   const nbSttRef = useLatest<string[] | undefined>(nbStand?.stt_hinweise);   // Teil B §8: Senf-Fachwörter für die Spracherkennung
   const [nbOffen, setNbOffen] = useState<number>(0);
@@ -1563,7 +1565,7 @@ export default function App() {
     structuredReportRef.current = st.text;
     nbLetzterRef.current = st.text; nbKlassRef.current = st.klass_vorschlag || []; nbBiradsRef.current = st.birads;
     ueWortgleichRef.current = !!st.nachdiktat?.aktiv && !st.nachdiktat.neu;
-    nbNdRef.current = st;
+    nbNdRef.current = st; nbRueckTextRef.current = null;
     if (!vorschau) nbUngeordnetSetzen(['ohne_ki', 'alt'].includes(st.ganzes_diktat?.weg || ''));
     setStructuredReport(st.text);
     setNbStand(vorschau ? { ...st, meldungen: nbStand?.meldungen || [] } : st);
@@ -1587,7 +1589,7 @@ export default function App() {
     if (!d || !f) return;
     if (nbLetzterRef.current !== null && structuredReportRef.current !== nbLetzterRef.current) {
       nbBasisRef.current = structuredReportRef.current;   // von Hand geändert: das ist ab jetzt die Grundlage
-      nbEvRef.current = [...ndNachHand(nbNdRef.current), ...klassMitnehmen(nbKlassRef.current), ...biradsMitnehmen(nbBiradsRef.current)];
+      nbEvRef.current = [...ndNachHand(nbNdRef.current), ...handsaetze(nbNdRef.current, [nbLetzterRef.current, nbRueckTextRef.current], nbBasisRef.current, nbEvRef.current), ...klassMitnehmen(nbKlassRef.current), ...biradsMitnehmen(nbBiradsRef.current)];
     }
     const ev = klassErgaenzen(nbEvRef.current, ev0);
     const evs = [...nbEvRef.current, ev];
@@ -1812,6 +1814,7 @@ export default function App() {
   const nbFallStart = (tag: string, id: string) => {
     nbGanzAus(); nbGanzStandRef.current = null; nbUngeordnetSetzen(false);
     nbBiradsRef.current = undefined; setBrMehr([]);
+    nbNdRef.current = null; nbRueckTextRef.current = null;
     nbKlassRef.current = []; nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
     nbOffenSetzen(0); nbEolRef.current = new EolVormerkung(); setNbEolVor(false); nbFertigRef.current = false;
     setNbMarke(null); nbAuswahlRef.current = null; setNbStand(null); setNbTippen('');
@@ -1819,6 +1822,7 @@ export default function App() {
     const d = ueDienstRef.current;
     if (id) void d?.nurBefund(tag, id, []).then(st => {
       if (ueFallRef.current?.id === id && st.birads) setBrAn(st.birads.an);
+      if (ueFallRef.current?.id === id) nbNdRef.current ??= st;      // schon vor dem ersten Diktat von Hand eingefügt
       if (ueFallRef.current?.id === id && structuredReportRef.current === st.text) { setNbStand(st); nbLetzterRef.current = st.text; nbBiradsRef.current = st.birads; }
       // kaiscribe-uebung-mamma-geruest-oeffnen-n1: schon weitergeschrieben/gesprochen → nur der Knopf „BI-RADS ein/aus“, Text bleibt
       else if (ueFallRef.current?.id === id && st.birads) setNbStand(x => x ?? st);

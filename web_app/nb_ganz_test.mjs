@@ -1,6 +1,6 @@
 // nb_ganz_test.mjs — Web: Lauf „ganzes Diktat“ der Übung (kaiscribe-gross-schnell-n1, Karte #949), ohne Netz.
 //   cd web_app && node --experimental-strip-types --no-warnings nb_ganz_test.mjs   (läuft in tests/offline/test_ganzes_diktat.py mit)
-import { NbGanz, schnellster, nbStatus, klassMitnehmen, klassErgaenzen } from './src/nurBefund.ts';
+import { NbGanz, schnellster, nbStatus, klassMitnehmen, klassErgaenzen, handsaetze } from './src/nurBefund.ts';
 import { endgueltig, OhneKi } from './src/llmAnbieter.ts';
 
 let fail = 0;
@@ -15,6 +15,17 @@ const dienst = (...soll) => async (_evs, a) => {
 };
 const o = { zweitMs: 1000, pausenMs: [5], endgueltig };
 
+{ // kaiscribe-handsatz-wortlaut-n1 (#969): welche Sätze kamen von Hand dazu?
+  const st = { handsatz: true }, m = '## Hüfte\n\n## Befund\nSatz eins ist glatt. Satz zwei ist frei.\n\n## Ergebnis\nRegelrecht.';
+  const hand = m.replace(' Satz zwei', ' Neu ist glatt. Auch neu. Satz zwei');
+  const e = handsaetze(st, [m, null], hand, []);
+  check(JSON.stringify(e) === '[{"art":"handsatz","text":"","saetze":["Neu ist glatt. Auch neu."]}]', 'eingefügte Sätze als ein Stück', e);
+  check(handsaetze(st, [hand, null], hand.replace('Auch neu.', 'Auch neu. Drittens.'), e)[0].saetze.length === 2, 'früher Eingefügtes bleibt gemerkt');
+  check(!handsaetze(st, [hand, null], m, e).length, 'von Hand wieder gelöscht → nicht mehr gemerkt');
+  check(handsaetze(st, [m.replace('Satz eins ist glatt. ', ''), null], m, [])[0].saetze[0] === 'Satz eins ist glatt.', 'gleichlautender Gerüstsatz wieder eingefügt');
+  check(!handsaetze(st, [m.replace('Satz eins ist glatt. ', ''), m], m, []).length, 'Strg+Z ist nichts von Hand Eingefügtes');
+  check(!handsaetze({}, [m, null], hand, []).length, 'Fassung ohne Schalter (kp) → nichts mitschicken');
+}
 { // Teile gleichzeitig
   const g = new NbGanz([1]); let auf = 0, max = 0;
   const st = await g.lauf({ prompts: P('a', 'b', 'c') }, {}, dienst('a', 'b', 'c'), async p => { max = Math.max(max, ++auf); await schlaf(20); auf--; return p.id; }, o);

@@ -346,6 +346,13 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
     → {text, intern, diktiert, grau, gekoppelt, rot, hinweise, notizen, meldungen, ziel, fertig, …} oder None."""
     if "nur_befund" not in self.namen:
         return None
+    # kaiscribe-handsatz-wortlaut-n1 (#969): Liste der von Hand eingefügten Sätze – kein Diktat-Ereignis, die Kette bekommt sie extra
+    hand_s = [str(x) for e in ereignisse or [] if (e or {}).get("art") == "handsatz" for x in e.get("saetze") or []]
+    ereignisse = [e for e in ereignisse or [] if (e or {}).get("art") != "handsatz"]
+    with self._eingesetzt():
+        import nur_befund as nb  # noqa: PLC0415
+        if hasattr(nb, "HANDSAETZE"):
+            nb.HANDSAETZE.set(tuple(hand_s) if uebung else ())
     if bestand and "nachdiktat" in self.namen:      # kaiscribe-nachdiktat-vidierliste-n1: Fall kommt aus der Vidierliste
         with self._eingesetzt():
             import cas_auftrag as ca  # noqa: PLC0415
@@ -404,6 +411,10 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             st = nb.rendern(intern, ereignisse or [], self.templates, ctx.cas if ctx is not None else None, ibl_saetze,
                             ziel_start=ziel, **kw)
     d = st.als_dict()
+    if uebung and hasattr(nb, "handsatz_an"):     # Browser schickt von Hand eingefügte Sätze nur, wenn die Fassung sie kennt
+        with self._eingesetzt():
+            if nb.handsatz_an(kw.get("kuerzel")):
+                d["handsatz"] = True
     if ansage_h:                          # Prüfhinweis zur Ansage: neben dem Befund, nie darin
         d["hinweise"] = list(d.get("hinweise") or []) + [h for h in ansage_h if h not in (d.get("hinweise") or [])]
     return d
