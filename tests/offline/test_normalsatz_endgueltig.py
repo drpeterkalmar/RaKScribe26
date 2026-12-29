@@ -44,6 +44,7 @@ OHNE = {
     ("kompakt", "kette_fall"): "Schalter", ("kompakt", "kopf_text"): "Kopfzeile", ("kompakt", "lampe"): "Lämpchen",
     ("kompakt", "lampe_text"): "Lämpchen", ("kompakt", "pruefzeilen"): "liest Prüfzeilen",
     # kaiscribe-senf-korrigieren-pruefzeile-n1: EOL trennt nur „⚠“-Zeilen ab (Text sonst unverändert, schon abgeglichen)
+    ("nur_befund", "handsatz_an"): "Schalter",
     ("nur_befund", "pruefzeilen"): "liest Prüfzeilen", ("nur_befund", "pruef_notiz"): "Notiz-Format",
     ("nur_befund", "ansagen"): "löst Ansagen im Diktat auf (senf-ansage-prueffaelle-n1), der Befund entsteht danach in fall_rendern",
     ("nur_befund", "mammo_anzeige"): "nimmt nur die Zeile „Vorbefund vom … übernommen“ aus dem fertigen Text (mammo-befundkonstanz-n1)",

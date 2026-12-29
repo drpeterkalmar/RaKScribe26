@@ -1370,7 +1370,7 @@ export default function App() {
   const nbAnRef = useLatest(nbAn);
   const [nbStand, setNbStand] = useState<NbStand | null>(null);
   const nbNdRef = useRef<NbStand | null>(null);
-  const nbRueckTextRef = useRef<string | null>(null);   // mit Strg+Z zurückgeholter Stand (kaiscribe-handsatz-wortlaut-n1)
+  const nbRueckTextRef = useRef<string | null>(null);   // mit Strg+Z zurückgeholter Stand (#969)
   const nbAntRef = useRef<NbAntworten>({});   // diagnose-beschreibung-n1: KI-Antworten des Falls (Beschreibung aus Diagnose)
   const nbSttRef = useLatest<string[] | undefined>(nbStand?.stt_hinweise);   // Teil B §8: Senf-Fachwörter für die Spracherkennung
   const [nbOffen, setNbOffen] = useState<number>(0);

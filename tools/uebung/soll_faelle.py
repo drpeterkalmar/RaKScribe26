@@ -407,7 +407,7 @@ def alle(quelle=None, pfad=SOLL):
             ok, grund = vergleichen(fall, ist)
         except Exception as ex:   # noqa: BLE001
             ist, ok, grund = {"text": "", "hinweise": []}, False, f"{type(ex).__name__}: {ex}"[:200]
-        aus.append({"id": fall["id"], "regeln": fall.get("regeln") or [], "ok": ok, "grund": grund, "ist": ist})
+        aus.append({"id": fall["id"], "regeln": fall.get("regeln") or [], "ok": ok, "grund": grund, "ist": ist, "ereignisse": fall.get("ereignisse")})
     return aus
 
 
@@ -433,6 +433,8 @@ def normalsatz_gate(erg, quelle=None):
                     continue
                 if "Normalsatz „" in hw and d.strip()[:40] in hw and x.strip()[:30] in hw:
                     continue
+                if "Normalsatz „" + x.strip()[:30] in hw and any(x.strip() in (y.get("saetze") or ()) for y in e.get("ereignisse") or []):
+                    continue                          # #969: von Hand eingefügter Satz bleibt, die Prüfzeile nennt ihn
                 out.append((e["id"], x, d))
         return out
 

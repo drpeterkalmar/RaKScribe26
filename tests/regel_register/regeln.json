@@ -2103,7 +2103,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/befund_regeln.py": [
-     "def _kl_ergebnis(punkte, dk):",
+     "def _kl_ergebnis(punkte, dk",
      "def _kl_befund(text, punkte, titel):",
      "K&L-Grad {ist} → {g} (Adjektiv derselben Diagnose)"
     ],

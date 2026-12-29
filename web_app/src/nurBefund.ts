@@ -30,7 +30,7 @@ export const klassErgaenzen = (evs: NbEreignis[], ev: NbEreignis): NbEreignis =>
 /** Feld von Hand geändert, nachdem „Befund neu“ galt: es bleibt dabei (≡ nb_sitzung.Sitzung.nach_hand). */
 export const ndNachHand = (st: NbStand | null | undefined): NbEreignis[] => (st?.nachdiktat?.neu ? [{ art: 'nd_neu', text: '' }] : []);
 
-/** kaiscribe-handsatz-wortlaut-n1 (#969): was seit dem letzten Stand von KaiScribe von Hand dazukam (zusammenhängende neue Sätze als ein
+/** #969: was seit dem letzten Stand von KaiScribe von Hand dazukam (zusammenhängende neue Sätze als ein
  *  Stück) + früher Eingefügtes, das noch dasteht (letzter = Maschinenstände, auch der mit Strg+Z zurückgeholte) – die Fassung lässt diese Normalsätze beim nächsten Diktat stehen. */
 export const handsaetze = (st: NbStand | null | undefined, letzter: (string | null)[], feld: string, bisher: NbEreignis[]): NbEreignis[] => {
   if (!st?.handsatz) return [];
