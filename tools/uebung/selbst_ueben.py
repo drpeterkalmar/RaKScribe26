@@ -458,7 +458,7 @@ def main():
         hinw = [h for h in st.get("hinweise") or [] if isinstance(h, str)]
         if any(h.startswith("Rho: kein Rho-Text") for h in hinw):
             # n11 (RH73): die Rho-Regel (rho-eine-regel, Georg 23.11.) lässt den diktierten Rho-Satz bewusst weg (Region
-            # nicht LWS / DEXA) – kein verlorenes Diktat, kein fehlender Ergebnispunkt
+            # nicht LWS/BWS / DEXA) – kein verlorenes Diktat, kein fehlender Ergebnispunkt
             rho_rx = re.compile(r"opportunistische\w*\s+knochen(?:dichte)?[\s-]*screening|abklärung\s+mittels\s+(?:dexa|dxa)", re.I)
             ds = [x for x in ds if not rho_rx.search(x)]
             punkte_p = [x for x in punkte if not rho_rx.search(x)]

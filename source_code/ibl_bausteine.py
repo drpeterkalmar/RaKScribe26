@@ -237,11 +237,11 @@ _RHO_REGION = re.compile(r"Rho analysierte:\s*([^–\-,.(]+)", re.I)
 
 def _rho_anzeigen(texte):
     """kaiscribe-rho-regel-becken-n1: Rho-Baustein in der Anzeige nach der EINEN Rho-Regel (br.rho_regel; die Anzeige kennt
-    keine DEXA → nur Score und Region). Score/Region nicht genannt → anzeigen (der Abholer ≥ 1.3.18 schickt nur LWS)."""
+    keine DEXA → nur Score und Region). Score/Region nicht genannt → anzeigen (der Abholer schickt nur LWS/BWS)."""
     t = " ".join(texte)
     ms, mr = _RHO_SCORE.search(t), _RHO_REGION.search(t)
     score = (ms.group(1) or ms.group(2)) if ms else "7"
-    lws = br._RHO_LWS.search(mr.group(1)) is not None if mr else True
+    lws = br._RHO_LWS_BWS.search(mr.group(1)) is not None if mr else True
     return br.rho_regel(score, lws, "frei")[0]
 # kaiscribe-georg-2011-n1 (Georg 20.11.2026, Punkt 21b, RH 69/92): KI-Hinweise (RBfracture „KI: Verdacht auf …“) sind nie ein
 # Ergebnispunkt und stehen nicht im Befund – sie bleiben nur als Hinweis für den Arzt (Anzeige).
@@ -341,11 +341,11 @@ def aus_liste(liste):
         if modul in NUR_ANZEIGE:
             # v3.19.10 (Georg 18.11.2026, RH 57): KaiScribe setzt von Rho nichts ein – weder „Rho-Score N von 10“ noch den
             # Entwurf des Abholers. Ein Rho-Text kommt nur bei Score ≥ 7, ohne DEXA in den letzten 2 Jahren und nur für
-            # die LWS; das prüft allein der Formatierer (ris-mods ibl_einfuegen, Screening-Baustein mit Georgs Wortlaut),
+            # LWS/BWS; das prüft allein der Formatierer (ris-mods ibl_einfuegen, Screening-Baustein mit Georgs Wortlaut),
             # KaiScribe kennt die DEXA-Vorgeschichte nicht. Die Hinweise bleiben (nur Anzeige). Ab Brücke 2.5.21 kommt Rho
             # schon ohne Text an; das hier deckt ältere Brücken ab.
             # kaiscribe-rho-regel-becken-n1 (Kanban #533, EINE Rho-Regel, RH 124 Handgelenk Score 9): auch die Anzeige ist
-            # ein Rho-Ausgang – Score < 7 oder Region nicht LWS → der Baustein fällt ganz weg (keine Hinweise).
+            # ein Rho-Ausgang – Score < 7 oder Region nicht LWS/BWS → der Baustein fällt ganz weg (keine Hinweise).
             if not _rho_anzeigen(befundteil + ergebnis + hinweise):
                 continue
             befundteil, ergebnis = [], []

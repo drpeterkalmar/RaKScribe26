@@ -777,14 +777,14 @@
     "report": "## Handgelenk links in 2 Ebenen\n\n## Befund\nKeine Fraktur. Mineralgehalt und Knochenstruktur regelrecht.\n\n## Ergebnis\nUnauffälliger Befund.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 9 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
     "dexa": "frei",
     "out": "## Handgelenk links in 2 Ebenen\n\n## Befund\nKeine Fraktur. Mineralgehalt und Knochenstruktur regelrecht.\n\n## Ergebnis\nUnauffälliger Befund.",
-    "grund": "Rho-Region nicht LWS"
+    "grund": "Rho-Region nicht LWS/BWS"
    },
    {
     "name": "Thorax Score 8 → kein Rho-Teil",
     "report": "## Thorax p.a.\n\n## Befund\nHerz normal groß.\n\n## Ergebnis\nUnauffälliger Befund.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 8 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
     "dexa": "frei",
     "out": "## Thorax p.a.\n\n## Befund\nHerz normal groß.\n\n## Ergebnis\nUnauffälliger Befund.",
-    "grund": "Rho-Region nicht LWS"
+    "grund": "Rho-Region nicht LWS/BWS"
    },
    {
     "name": "LWS Score 6 im Rho-Teil → kein Rho-Teil",
@@ -819,7 +819,42 @@
     "report": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale Form.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Handgelenk links in 2 Ebenen\n\n## Befund\nKeine Fraktur. Mineralgehalt und Knochenstruktur regelrecht.\n\n## Ergebnis\nUnauffälliger Befund.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 9 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
     "dexa": "frei",
     "out": "## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale Form.\n\n## Ergebnis\nRegelrechte Darstellung des Beckens.\n\n\n## Handgelenk links in 2 Ebenen\n\n## Befund\nKeine Fraktur. Mineralgehalt und Knochenstruktur regelrecht.\n\n## Ergebnis\nUnauffälliger Befund.",
-    "grund": "Rho-Region nicht LWS"
+    "grund": "Rho-Region nicht LWS/BWS"
+   },
+   {
+    "name": "BWS Score 8, DEXA frei → Rho-Teil bleibt (Georg 29.12.2026, #668)",
+    "report": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Kyphose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 8 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+    "dexa": "frei",
+    "out": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Kyphose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 8 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+    "grund": ""
+   },
+   {
+    "name": "BWS Score 6 → kein Rho-Teil",
+    "report": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Kyphose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 6 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+    "dexa": "frei",
+    "out": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Kyphose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.",
+    "grund": "Rho-Score 6 < 7"
+   },
+   {
+    "name": "BWS Score 8, DEXA im CAS-Auftrag → kein Rho-Teil",
+    "report": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Kyphose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 8 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+    "dexa": "gesperrt",
+    "out": "## Brustwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Kyphose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der BWS.",
+    "grund": "Knochendichte in den letzten 2 Jahren"
+   },
+   {
+    "name": "Kürzel „BWS seitlich“ im Titel Score 8 → bleibt",
+    "report": "## BWS seitlich\n\n## Befund\nNormale Lordose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 8 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+    "dexa": "frei",
+    "out": "## BWS seitlich\n\n## Befund\nNormale Lordose. Mineralgehalt und Knochenstruktur sind regelrecht.\n\n## Ergebnis\nRegelrechte Darstellung der LWS.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 8 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+    "grund": ""
+   },
+   {
+    "name": "HWS Score 9 → kein Rho-Teil",
+    "report": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nKeine Fraktur. Mineralgehalt und Knochenstruktur regelrecht.\n\n## Ergebnis\nUnauffälliger Befund.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 9 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+    "dexa": "frei",
+    "out": "## Halswirbelsäule in 2 Ebenen\n\n## Befund\nKeine Fraktur. Mineralgehalt und Knochenstruktur regelrecht.\n\n## Ergebnis\nUnauffälliger Befund.",
+    "grund": "Rho-Region nicht LWS/BWS"
    },
    {
     "name": "ohne Rho → unverändert",
@@ -872,7 +907,7 @@
     "dexa": "frei",
     "out": [
      false,
-     "Rho-Region nicht LWS"
+     "Rho-Region nicht LWS/BWS"
     ]
    },
    {

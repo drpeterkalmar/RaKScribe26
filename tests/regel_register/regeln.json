@@ -363,8 +363,8 @@
   },
   {
    "id": "rho-eine-regel",
-   "titel": "EINE Rho-Regel (Register „Rho-Ausgänge“): Rho erzeugt nur dann etwas Sichtbares, wenn Score ≥ 7 UND Region LWS UND keine DEXA in den 2 Jahren davor (DEXA-Leistung im CAS-Auftrag sperrt; sonst gilt das diktierte „Rho“ als Arzt-Auskunft). Ausgänge: diktierter Rho-Schlussbefund (rho_regel_anwenden), „Osteopenischer Knochenaspekt“ (hängt daran), Anzeige-Hinweise des IB-Lab-Rho-Bausteins (_rho_anzeigen). Score 6 / Hand / Thorax / DEXA → nichts (RH 124 Handgelenk Score 9)",
-   "quelle": "Georg Riegler 23.11.2026: „Das mit Rho haben wir schon immer gesagt. Die Regel muss sitzen!“ – Quelle ris-mods ibl/rho_regel.py 1.0.0 (cce497c), Register ris-mods ibl/RHO_REGEL.md; Kanban #533 (kaiscribe-rho-regel-becken-n1)",
+   "titel": "EINE Rho-Regel (Register „Rho-Ausgänge“): Rho erzeugt nur dann etwas Sichtbares, wenn Score ≥ 7 UND Region LWS oder BWS UND keine DEXA in den 2 Jahren davor (DEXA-Leistung im CAS-Auftrag sperrt; sonst gilt das diktierte „Rho“ als Arzt-Auskunft). Ausgänge: diktierter Rho-Schlussbefund (rho_regel_anwenden), „Osteopenischer Knochenaspekt“ (hängt daran), Anzeige-Hinweise des IB-Lab-Rho-Bausteins (_rho_anzeigen). Score 6 / Hand / Thorax / DEXA → nichts (RH 124 Handgelenk Score 9)",
+   "quelle": "Georg Riegler 23.11.2026: „Das mit Rho haben wir schon immer gesagt. Die Regel muss sitzen!“ – Quelle ris-mods ibl/rho_regel.py 1.0.0 (cce497c), Register ris-mods ibl/RHO_REGEL.md; Kanban #533 (kaiscribe-rho-regel-becken-n1); BWS: Georg Riegler 29.12.2026 „Ja“ (Kanban #668, rho-bws-befundtext-n1)",
    "datum": "2026-11-24",
    "status": "ergänzt",
    "pruefwort": {
@@ -390,7 +390,9 @@
     "befund_regeln_fixtures.json": [
      "RH 124: Handgelenk Score 9 → kein Rho-Teil (nicht LWS)",
      "LWS Score 6 im Rho-Teil → kein Rho-Teil",
-     "Thorax Score 8 → kein Rho-Teil"
+     "Thorax Score 8 → kein Rho-Teil",
+     "BWS Score 8, DEXA frei → Rho-Teil bleibt (Georg 29.12.2026, #668)",
+     "BWS Score 6 → kein Rho-Teil"
     ]
    },
    "notiz": "Neuer Rho-Ausgang in KaiScribe = Eintrag hier + Fixture „Score 6 erzeugt nichts“ (befund_regeln_test prüft das); ris-mods-Register RHO_REGEL.md verweist hierher."

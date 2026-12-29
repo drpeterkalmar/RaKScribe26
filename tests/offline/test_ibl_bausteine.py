@@ -239,6 +239,10 @@ RHO_LWS9 = dict(RHO_HAND, accno="T-0127", hinweise=["Rho analysierte: LWS – bi
 check("k2) Rho-Regel in der Anzeige: RH 124 Hand Score 9 und LWS Score 6 → kein Baustein; LWS Score 9 bleibt (nur Anzeige)",
       [b.accno for b in B(RHO_HAND, RHO_6, RHO_LWS9)] == ["T-0127"] and not B(RHO_LWS9)[0].befundteil
       and not B(RHO_LWS9)[0].ergebnis, [b.accno for b in B(RHO_HAND, RHO_6, RHO_LWS9)])
+RHO_BWS9 = dict(RHO_LWS9, accno="T-0128", hinweise=[h.replace("LWS", "BWS") for h in RHO_LWS9["hinweise"]])
+check("k3) Rho-Regel in der Anzeige: BWS Score 9 bleibt wie LWS (Georg 29.12.2026, #668), kein Text",
+      [b.accno for b in B(RHO_HAND, RHO_BWS9)] == ["T-0128"] and not B(RHO_BWS9)[0].befundteil
+      and not B(RHO_BWS9)[0].ergebnis, [b.accno for b in B(RHO_HAND, RHO_BWS9)])
 rep = bericht("Fuß rechts in 2 Ebenen", "Hallux valgus.", "Hallux valgus.")
 e1 = I.einsetzen(rep, B(FROG_D), diktat="Hallux valgus.")
 e2 = I.einsetzen(e1.report, B(FROG_BDS), diktat="Hallux valgus.", entfernen=e1.eingesetzt[("T-0021", "frog")])

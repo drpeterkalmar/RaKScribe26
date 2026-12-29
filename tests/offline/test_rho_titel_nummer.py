@@ -92,10 +92,10 @@ def ki_einzeln(p):
 BH = L("bhr", "Beckenübersicht + Hüfte re.", "beckenübersicht_und_hüfte", "rechts")
 erg = pl.befund_aus_diktat("Beckenübersicht und Hüfte rechts: mäßige Coxarthrose rechts, geringe Osteochondrose L5/S1 "
                            "miterfasst. Rho 8.", kontext(ki_einzeln, [BH], [hb]))
-# kaiscribe-rho-regel-becken-n1 (Kanban #533, EINE Rho-Regel): Becken/Hüfte ohne LWS → kein Rho-Teil, Hinweis
-check("Einzel Becken+Hüfte re + HIPPO + Rho 8: kein Rho-Teil (Rho-Regel: nur LWS), Hinweis in der Anzeige",
+# kaiscribe-rho-regel-becken-n1 (Kanban #533, EINE Rho-Regel): Becken/Hüfte ohne LWS/BWS → kein Rho-Teil, Hinweis
+check("Einzel Becken+Hüfte re + HIPPO + Rho 8: kein Rho-Teil (Rho-Regel: nur LWS/BWS), Hinweis in der Anzeige",
       br.RHO_TITEL not in erg.report and "(Rho)" not in erg.report
-      and any("Rho: kein Rho-Text – Rho-Region nicht LWS" in h for h in erg.cas_hinweise), (erg.report, erg.cas_hinweise))
+      and any("Rho: kein Rho-Text – Rho-Region nicht LWS/BWS" in h for h in erg.cas_hinweise), (erg.report, erg.cas_hinweise))
 LW = L("lws", "LWS", "lendenwirbelsäule_in_2_ebenen", None)
 
 

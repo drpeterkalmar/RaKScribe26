@@ -772,25 +772,26 @@ def rho_ans_ende(report):
 # kaiscribe-rho-regel-becken-n1 (Kanban #533, Georg 23.11.2026: „Das mit Rho haben wir schon immer gesagt. Die Regel muss
 # sitzen!“): EINE Rho-Regel für ALLE Rho-Ausgänge – dieselbe wie ris-mods ibl/rho_regel.py 1.0.0 (cce497c), Register
 # „Rho-Ausgänge“ ris-mods ibl/RHO_REGEL.md. Rho erzeugt nur dann etwas Sichtbares, wenn
-#     Score ≥ 7 (RHO_AB)  UND  Region LWS  UND  laut CAS keine Knochendichte (DEXA) in den 2 Jahren davor.
+#     Score ≥ 7 (RHO_AB)  UND  Region LWS oder BWS  UND  laut CAS keine Knochendichte (DEXA) in den 2 Jahren davor.
 # KaiScribe-Ausgänge (tests/regel_register/regeln.json „rho-eine-regel“): (1) diktierter Rho-Schlussbefund
 # (rho_einfuegen → rho_regel_anwenden), (2) „Osteopenischer Knochenaspekt“ (hängt am Schlussbefund), (3) Anzeige-Hinweise
 # des IB-Lab-Rho-Bausteins (ibl_bausteine.aus_liste, rho_regel mit dexa="frei", weil die Anzeige keine DEXA kennt).
 # KaiScribe kennt die DEXA-Vorgeschichte nicht: eine DEXA-Leistung im selben CAS-Auftrag sperrt („gesperrt“); sonst gilt
 # das Diktat „Rho“ als Auskunft des Arztes (Georgs Wortlaut „Da keine Knochendichtemessung aus den letzten 2 Jahren
-# vorliegt …“). Region: eine Untersuchung des Befunds ist die LWS (Titel). Score: diktierte Zahl; „Rho“ ohne Zahl = ≥ 7
+# vorliegt …“). Region: eine Untersuchung des Befunds ist die LWS oder BWS (Titel; BWS seit Georg 29.12.2026, Kanban #668,
+# rho-bws-befundtext-n1). Score: diktierte Zahl; „Rho“ ohne Zahl = ≥ 7
 # (Georg 13.10.). Sync: web_app/src/befundRegeln.ts rhoRegel/rhoRegelAnwenden (Fixtures „rho“ → „regel“).
-_RHO_LWS = re.compile(r"lendenwirbel|lumbal|(?<![a-zäöüß])lws(?![a-zäöüß])", re.I)
+_RHO_LWS_BWS = re.compile(r"lendenwirbel|lumbal|brustwirbel|(?<![a-zäöüß])[lb]ws(?![a-zäöüß])", re.I)
 
 
 def rho_regel(score, lws, dexa):
-    """Die Rho-Regel (= ris-mods rho_regel.pruefen). score: Zahl/Text 1–10 oder „≥7“; lws: bool; dexa: "frei" | "gesperrt"
+    """Die Rho-Regel (= ris-mods rho_regel.pruefen). score: Zahl/Text 1–10 oder „≥7“; lws: bool (Region LWS oder BWS); dexa: "frei" | "gesperrt"
     | "unklar". → (ja, grund) – grund ohne Patientendaten."""
     s = str(score if score is not None else "").strip().replace("≥", "").replace(" ", "")
     if not re.fullmatch(r"\d{1,2}", s) or not 1 <= int(s) <= 10:
         return False, "kein Rho-Score 1–10"
     if not lws:
-        return False, "Rho-Region nicht LWS"
+        return False, "Rho-Region nicht LWS/BWS"
     if int(s) < RHO_AB:
         return False, f"Rho-Score {int(s)} < {RHO_AB}"
     if dexa != "frei":
@@ -814,7 +815,7 @@ def rho_regel_anwenden(report, dexa="frei"):
     score = m.group(1) if m else "≥7"
     titel = [z.strip()[3:] for z in zeilen[:a] + zeilen[e:] if z.strip().startswith("## ")
              and z.strip()[3:].strip().lower().rstrip(":") not in ("befund", "ergebnis")]
-    ja, grund = rho_regel(score, any(_RHO_LWS.search(t) for t in titel), dexa)
+    ja, grund = rho_regel(score, any(_RHO_LWS_BWS.search(t) for t in titel), dexa)
     if ja:
         return report, ""
     rest = re.sub(r"\n{4,}", "\n\n\n", "\n".join(zeilen[:a] + zeilen[e:]).strip())
