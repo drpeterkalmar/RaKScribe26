@@ -19,7 +19,7 @@ import uebung_kern as K          # noqa: E402
 #   Karpaltunnel      „ohne Nachweis einer Seitendifferenz“ bleibt ohne Seitenvergleich weg (Lehrbuch 2)
 VORGERECHNET = {"BILD-LEISTUNG-FALSCH-RG", "BILD-FALSCH-DIKTAT-LEISTUNG-EINIG", "BILD-DIKTAT-GEGEN-BILD-HUEOP", "BILD-GEGEN-LEISTUNG-OHNE-DIKTAT-RG",
                 "BILD-HUEOP-OHNE-DIKTATSEITE-RG", "BILD-HUEOP-OEFFNEN-RG", "BILD-BECKEN-HUEFTE-SEITENLOS",
-                "LB2-OHNE-SEITENDIFFERENZ-1", "LB2-OHNE-SEITENDIFFERENZ-GEGEN-1"}
+                "LB2-OHNE-SEITENDIFFERENZ-1", "LB2-OHNE-SEITENDIFFERENZ-GEGEN-1", "LB2-KP-2"}
 
 ns = {"json": json, "pathlib": pathlib}
 for n in ast.parse((ROOT / "tools/uebung/e2e_uebung_web.py").read_text(encoding="utf-8")).body:
