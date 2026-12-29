@@ -288,7 +288,9 @@ class Dienst:
             ab = self.abgaben.get((kuerzel, tag, fid))
             if not ab or not str(ab.get("befund") or "").strip():
                 return None
-            text, stand, datum, beispiel = str(ab["befund"]), {"geschrieben": True}, "", False
+            kj = K.korrektur_lesen(ab["datei"].removesuffix(".docx") + ".korrektur.json") if ab.get("datei") else None
+            text = str((kj or {}).get("korrigiert") or ab["befund"])      # von Hand korrigiert = aktueller Text (wie Schreibkraft)
+            stand, datum, beispiel = {"geschrieben": True}, "", False
         return {"text": text, "pruefsumme": hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:16], "stand": stand,
                 "datum": datum, "quelle": "cas" if beispiel else "kaiscribe", "beispiel": beispiel}
 

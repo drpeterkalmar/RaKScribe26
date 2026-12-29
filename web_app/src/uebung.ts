@@ -188,7 +188,7 @@ export class UebungDienst {
     const r = await this.f(this.basis + pfad, { ...init, headers: kopf });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(({ 401: 'Bitte neu anmelden', 403: j.fehler === 'erst abgeben' ? 'Erst abgeben, dann Lösung' : j.fehler === 'wechsel abgelaufen' ? 'Bitte anmelden (Versionswechsel abgelaufen)' : 'Kennwort falsch',
-      429: 'Zu viele Versuche – 15 min gesperrt', 404: 'Nicht gefunden' } as Record<number, string>)[r.status] || `Übungsdienst: Fehler ${r.status}`);
+      429: 'Zu viele Versuche – 15 min gesperrt', 404: 'Nicht gefunden' } as Record<number, string>)[r.status] || (r.status === 409 && pfad === '/api/abgabe' && typeof j.fehler === 'string' ? j.fehler : `Übungsdienst: Fehler ${r.status}`));
     return j as T;
   }
 

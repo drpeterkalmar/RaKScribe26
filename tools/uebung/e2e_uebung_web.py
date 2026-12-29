@@ -344,8 +344,37 @@ def _nb_soll_fall(pg, fa, antworten):
             abgegeben = True
         except Exception:  # noqa: BLE001
             abgegeben = False
+    if fa.get("bestand") and fa.get("soll_eol") not in (None, "wie_bisher"):   # kaiscribe-nachdiktat-vidierliste-n1
+        grund = _nd_eol_probe(pg, fa["soll_eol"])
+        if grund:
+            return text, fett, {"grund": grund}
     return text, fett, {"notizen": notizen, "ziel": ziel, "abgegeben": abgegeben, "senf_nr": senf_nr, "senf_falsch": senf_falsch,
                         "vorschlag": vorschlag}
+
+
+def _nd_eol_probe(pg, soll):
+    """Befund aus der Vidierliste: EOL im Browser → Meldung je nach Soll (nichts/gesperrt/abgelegt), nach dem Ablegen lässt sich
+    der Fall über „Aus Vidierliste öffnen“ wieder öffnen. → Grund ("" = gut)."""
+    muster = {"nichts": "Nichts geändert", "gesperrt": "bereits vidiert bzw. gedruckt"}.get(soll, "bisherige Fassung ersetzt")
+    pg.fill(".nb-tippen", "Fertig.")
+    pg.press(".nb-tippen", "Enter")
+    if soll == "korrektur":            # „Befund neu“: die Attrappe ordnet das ganze Diktat nicht → gewohnte Warnung, zweite EOL
+        pg.wait_for_timeout(1500)
+        if pg.locator("text=EOL noch einmal = trotzdem abgeben").count():
+            pg.keyboard.press("F12")
+    try:
+        pg.wait_for_function("m => document.body.innerText.includes(m)", arg=muster, timeout=30000)
+    except Exception:  # noqa: BLE001
+        z = [x for x in pg.evaluate("() => document.body.innerText").split("\n") if re.search(r"abgelegt|Abgabe|EOL|vidiert|Übung:", x)]
+        return f"EOL: Meldung „{muster}“ fehlt ({' | '.join(z)[:400]})"
+    if soll not in ("nichts", "gesperrt"):
+        try:
+            for x in (".uebung-korr-gate .gate-close",):       # „Ergebnis der Übung“ liegt darüber
+                if pg.locator(x).count():
+                    pg.click(x, timeout=5000)
+        except Exception as e:  # noqa: BLE001
+            return f"Fenster nach EOL nicht schließbar ({type(e).__name__})"
+    return ""
 
 
 def schreibraum_lesen(pg, rh):
