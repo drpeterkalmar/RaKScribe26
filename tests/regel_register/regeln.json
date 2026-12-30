@@ -5104,7 +5104,25 @@
      "\"ganzes_diktat\""
     ]
    },
-   "nur_rg": "Schalter nur_befund_regeln.json → ganzes_diktat: Übung rg an, Ordi aus bis Georgs Ja, kp nur mit Peters Wort"
+   "nur_rg": "Schalter nur_befund_regeln.json → ganzes_diktat: Übung und Ordi rg an, kp nur mit Peters Wort"
+  },
+  {
+   "id": "ganzes-diktat-ordi",
+   "titel": "Ganzes Diktat auch in der Ordi (EXE): dieselben Regeln, Wortlautliste und Hörfehler wie in der Übung. Der regelbasierte Befund steht sofort da, die KI ordnet im Hintergrund; EOL wartet höchstens 20 Sekunden, zweites EOL sendet sofort, dann mit Prüfzeile und Ziel Schreibraum. Ein späteres Ergebnis kommt nur, solange nichts von Hand geändert und nichts abgeschickt ist. Ausschalten ohne neue EXE: ganzes_diktat.json auf X:",
+   "quelle": "Georg Riegler 26.12.2026 09:15 „Bezüglich Ordi ja“ und 09:18 „Am 7.1. Muss es funktionieren“ – kaiscribe-ganzes-diktat-ordi-n1",
+   "datum": "2026-12-26",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nb_sitzung.py": [
+     "def _beschreiben_ganz(",
+     "def ki_wartet(",
+     "def ganz_schalter("
+    ],
+    "nur_befund_regeln.json": [
+     "\"ordi_frist_s\""
+    ]
+   },
+   "nur_rg": "Schalter ganzes_diktat.ordi nur rg; Mammo/Mamma-Sono/DEXA allein wie bisher; kp nur mit Peters Wort"
   },
   {
    "id": "wortlaut-streiche-ganzer-satz",

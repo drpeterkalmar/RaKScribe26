@@ -31,6 +31,10 @@ import normalgeruest as ng
 ANFANG = "Du schreibst aus dem ganzen Diktat eines Radiologen den vollständigen Befund"   # = llm_anbieter/llmAnbieter.ts
 SYSTEM = "Du bist ein radiologischer Schreibassistent. Antworte nur mit JSON."
 UEBUNG = contextvars.ContextVar("ganzes_diktat_uebung", default=False)     # Übungsdienst: angemeldetes Kürzel (bzw. True)
+# kaiscribe-ganzes-diktat-ordi-n1 (Georg 26.12.2026 „Bezüglich Ordi ja“): Kürzel, für das die EXE-Sitzung gerade mit ganzem
+# Diktat rechnet (nb_sitzung.Sitzung.ort) – dann gelten dieselben Regeln wie in der Übung; "" = Ordi-Weg wie bisher
+ORDI = contextvars.ContextVar("ganzes_diktat_ordi", default="")
+_ORDI_AUS = set()                       # Rückweg ohne neue EXE: X:\KaiScribe\Daten\ganzes_diktat.json {"rg": "aus"}
 
 AUFTRAG = ANFANG + """ (österreichische Röntgenordination). Der Arzt \
 diktiert nur Diagnosen, oft alles in einem Zug mit Kommas, ohne „Punkt“ und ohne Ansage. Lies zuerst das GANZE Diktat, dann schreib.
@@ -231,7 +235,29 @@ def an(kuerzel, uebung=None):
     if isinstance(u, str) and u:                 # in der Übung zählt, wer angemeldet ist, nicht der Arzt des Falls
         k = u.strip().lower()
     ort = "uebung" if u else "ordi"
+    if not u and (k in _ORDI_AUS or uebung is None and not ORDI.get()):    # gerechnet wird in der Ordi nur in der EXE-Sitzung so
+        return False
     return bool(k) and k in [str(x).strip().lower() for x in e.get(ort) or []]
+
+
+def ordi_sperren(kuerzel, aus):
+    """Ordi-Schalter dieses Kürzels aus (True) bzw. wieder wie in nur_befund_regeln.json (False). Schaltet nie etwas ein."""
+    k = str(kuerzel or "").strip().lower()
+    if k:
+        (_ORDI_AUS.add if aus else _ORDI_AUS.discard)(k)
+
+
+def wie_uebung(kuerzel):
+    """Rechnet dieser Lauf mit den Regeln der Übung für dieses Kürzel? (Übungsdienst oder EXE mit ganzem Diktat)"""
+    return kuerzel in (UEBUNG.get(), ORDI.get())
+
+
+def ordi_frist():
+    """Sekunden, die EOL in der EXE höchstens auf die KI wartet (danach bisheriger Befund + Prüfzeile)."""
+    try:
+        return max(5.0, min(60.0, float(einstellung().get("ordi_frist_s") or 20)))
+    except (TypeError, ValueError):
+        return 20.0
 
 
 def modell():
@@ -579,8 +605,8 @@ def _nach_ansage(lage, ziele):
 
 
 def teile_an():
-    """Nur in der Übung und nur mit Schalter ganzes_diktat.teile (Ordi-Weg unverändert)."""
-    return bool(UEBUNG.get()) and bool(einstellung().get("teile"))
+    """Nur in der Übung bzw. in der EXE-Sitzung mit ganzem Diktat und nur mit Schalter ganzes_diktat.teile."""
+    return bool(UEBUNG.get() or ORDI.get()) and bool(einstellung().get("teile"))
 
 
 def aufteilen(lage):
@@ -1154,6 +1180,7 @@ def _diagnosen_getrennt(s):
 
 # ───────────────────────────── Schritt (prompts/antworten wie beschreibung.schritt) ─────────────────────────────
 HINWEIS_LAEUFT = "Befund wird aus dem ganzen Diktat geordnet …"
+HINWEIS_WARTET = "KI-Antwort kam nicht rechtzeitig – Befund nach dem bisherigen Weg, Schreibraum bitte ganz prüfen"
 HINWEIS_OHNE = "KI nicht erreichbar – Befund nach dem bisherigen Weg, Schreibraum bitte ganz prüfen"
 HINWEIS_REST = "Bitte prüfen: {was}"
 

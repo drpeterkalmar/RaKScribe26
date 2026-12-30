@@ -1863,11 +1863,14 @@
   "ordi": []
  },
  "ganzes_diktat": {
-  "_doc": "kaiscribe-ganzes-diktat-n1 (Georg Riegler 25.12.2026 19:47 „Versetz dich in meine Lage ich diktiere und du sollst einen schönen befund rausbekommen“, 20:00 „Wichtig ist primär das die Struktur steht und immer funktioniert“): die KI liest das GANZE Diktat und füllt das Gerüst (ganzes_diktat.py); Titel/Reihenfolge/Nummerierung macht der Code, danach harte Prüfung ohne KI, ein Reparaturversuch, sonst Prüfzeile im Schreibraum. uebung/ordi = Kürzel je Ort. Ordi erst mit Georgs Ja; kp nur mit Peters Wort. teile = nur Übung: angesagte Untersuchungen/Regionen gleichzeitig rechnen (kaiscribe-gross-schnell-n1, Karte #949). Rückweg: Kürzel herausnehmen (dann regelbasierter Weg wie 3.35.84).",
+  "_doc": "kaiscribe-ganzes-diktat-n1 (Georg Riegler 25.12.2026 19:47 „Versetz dich in meine Lage ich diktiere und du sollst einen schönen befund rausbekommen“, 20:00 „Wichtig ist primär das die Struktur steht und immer funktioniert“): die KI liest das GANZE Diktat und füllt das Gerüst (ganzes_diktat.py); Titel/Reihenfolge/Nummerierung macht der Code, danach harte Prüfung ohne KI, ein Reparaturversuch, sonst Prüfzeile im Schreibraum. uebung/ordi = Kürzel je Ort; Ordi rg mit Georgs Ja (26.12.2026 „Bezüglich Ordi ja“, kaiscribe-ganzes-diktat-ordi-n1), kp nur mit Peters Wort. In der Ordi gelten damit alle Regeln der Übung samt Wortlautliste (X:\\KaiScribe\\Daten\\befund_texte_rg.json); ordi_frist_s = so lange wartet EOL höchstens auf die KI, danach geht der bisherige Befund mit Prüfzeile. teile = angesagte Untersuchungen/Regionen gleichzeitig rechnen (kaiscribe-gross-schnell-n1, Karte #949). Rückweg: Kürzel herausnehmen (dann regelbasierter Weg wie 3.35.84); in der Ordi ohne neue EXE: X:\\KaiScribe\\Daten\\ganzes_diktat.json mit {\"rg\": \"aus\"}, gilt ab dem nächsten Fall.",
   "uebung": [
    "rg"
   ],
-  "ordi": [],
+  "ordi": [
+   "rg"
+  ],
+  "ordi_frist_s": 20,
   "modell": "claude-opus-5-6",
   "effort": "low",
   "teile": true
@@ -2696,11 +2699,13 @@
   "ordi": []
  },
  "handsatz_bleibt": {
-  "_doc": "kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, Kanban #969): ein von Hand in den Befund eingefügter Normalsatz bleibt beim nächsten Diktat stehen (Widerspruch → Prüfzeile). ordi leer = aus.",
+  "_doc": "kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, Kanban #969): ein von Hand in den Befund eingefügter Normalsatz bleibt beim nächsten Diktat stehen (Widerspruch → Prüfzeile). ordi rg seit kaiscribe-ganzes-diktat-ordi-n1, dort nur zusammen mit ganzes_diktat.",
   "uebung": [
    "rg"
   ],
-  "ordi": []
+  "ordi": [
+   "rg"
+  ]
  },
  "klassifikation_erkennen": {
   "_doc": "kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:02/17:25/17:31/17:36/18:59): A) legt das Diktat den Grad eindeutig fest, steht er in Klammer am Ergebnis-Punkt (Genant, Meyerding, Weber, Salter-Harris, Castellvi, Neer, Rockwood); umgekehrt Genant/Castellvi/Neer/Rockwood → Beschreibung; Weber C → „Die tibiofibulare Distanz ist erweitert wie bei Syndesmosenruptur.“ B) alle anderen Einteilungen nur als Vorschlagszeile, Klick übernimmt, zweiter Klick nimmt zurück (Merkmale: satz_bibliothek.json einteilungen / beschreibung_vorschlag). uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus, bis Georg es nach dem Üben freigibt). kp nur mit Peters Wort.",

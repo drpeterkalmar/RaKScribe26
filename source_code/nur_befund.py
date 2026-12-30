@@ -301,12 +301,15 @@ HANDSAETZE = contextvars.ContextVar("nb_handsaetze", default=())   # nur Übung:
 
 
 def handsatz_an(kuerzel=None):
-    """kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, #969): Schalter handsatz_bleibt („uebung“ rg, „ordi“ leer = aus)."""
+    """kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, #969): Schalter handsatz_bleibt („uebung“ rg, „ordi“ rg – dort nur
+    zusammen mit dem ganzen Diktat, damit dessen Rückweg auch das zurückstellt)."""
     if gd is None:
         return False
     e = regeln().get("handsatz_bleibt") or {}
     u = gd.UEBUNG.get()
     k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+    if not u and not gd.ORDI.get():
+        return False
     return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
 
 
@@ -390,7 +393,8 @@ def birads_auswahl_an(kuerzel=None):
 def mammo_konstanz_an(kuerzel=None, uebung=None):
     """kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026): Vergleichssatz mit Datum bei der Mammographie, Prüfzeile
     „Vorbefund vom … übernommen“ nie im Befund? Schalter mammo_befundkonstanz: „uebung“ (rg), „ordi“ (leer = aus)."""
-    u = uebung if uebung is not None else ((gd.UEBUNG.get() if gd is not None else False) or ng._uebungstexte_an())
+    u = uebung if uebung is not None else ((gd.UEBUNG.get() if gd is not None else False)
+                                           or ng._uebungstexte_an() and not (gd is not None and gd.ORDI.get()))
     k = str((u if isinstance(u, str) and u else None) or kuerzel or "").strip().lower()
     e = regeln().get("mammo_befundkonstanz") or {}
     return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
@@ -2475,7 +2479,7 @@ def _tep_normalsatz(x):
 def tep_lockerung(intern):
     teile = ng._abschnitte(intern)
     # kaiscribe-handsatz-wortlaut-n1 (nur Übung rg): der Normalsatz „(kein periprothetischer Aufhellungssaum …)“ löschte sich selbst
-    selbst = gd is not None and gd.UEBUNG.get() == "rg"
+    selbst = gd is not None and gd.wie_uebung("rg")
     auff = lambda z: _TEP_AUFH.search(z) if not selbst else any(_TEP_AUFH.search(z[a:e]) and not _tep_normalsatz(z[a:e])  # noqa: E731
                                                                 for a, e in br.saetze_mit_lage(z))
     for t in teile:

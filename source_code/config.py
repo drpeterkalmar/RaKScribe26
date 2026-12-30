@@ -127,6 +127,11 @@ class Config:
     nervensono: Optional[str] = None
     nur_befund_datei: str = "X:\\KaiScribe\\Daten\\nur_befund.json"
     nur_befund_ziel_datei: str = "X:\\KaiScribe\\Daten\\nur_befund_ziel.json"
+    # kaiscribe-ganzes-diktat-ordi-n1 (Georg 26.12.2026): Rückweg ohne neue EXE – {"rg": "aus"} → ab dem nächsten Fall wieder
+    # wie vor dem ganzen Diktat (schaltet nie ein: das macht nur nur_befund_regeln.json → ganzes_diktat.ordi).
+    ganzes_diktat_datei: str = "X:\\KaiScribe\\Daten\\ganzes_diktat.json"
+    # Wortlautliste + gelernte Hörfehler je Arzt ({k} = Kürzel), Auszug des Übungsdienstes; „aus“ = ohne
+    befund_texte_datei: str = "X:\\KaiScribe\\Daten\\befund_texte_{k}.json"
     # kaiscribe-schreibraum-umschalter-n1 (Georg 15.12.2026): Umschalter „→ Vidierliste / → Schreibraum“ nur sichtbar und
     # wirksam, wenn die Brücke/der Roboter ihn kann (ris-mods 2.5.46+). SCHREIBRAUM = an | aus (Standard aus: kein Knopf,
     # „zur Korrektur“ wirkungslos, Ziel immer Vidierliste – wie vor dem Umschalter).
@@ -315,6 +320,8 @@ def load_config(path):
     if "NERVENSONO" in sek:              # kaiscribe-nervensono-n1: rg | rg, kp | alle | aus (leer = Standard rg)
         cfg.nervensono = str(sek.get("NERVENSONO", "") or "").strip() or None
     cfg.nur_befund_datei = (sek.get("NUR_BEFUND_DATEI", "") or cfg.nur_befund_datei).strip().strip('"')
+    cfg.ganzes_diktat_datei = (sek.get("GANZES_DIKTAT_DATEI", "") or cfg.ganzes_diktat_datei).strip().strip('"')
+    cfg.befund_texte_datei = (sek.get("BEFUND_TEXTE_DATEI", "") or cfg.befund_texte_datei).strip().strip('"')
     cfg.nur_befund_ziel_datei = (sek.get("NUR_BEFUND_ZIEL_DATEI", "") or cfg.nur_befund_ziel_datei).strip().strip('"')
     r = str(sek.get("SCHREIBRAUM", "") or cfg.schreibraum).strip().lower()
     cfg.schreibraum = "an" if r in ("an", "ja", "1", "ein", "true") else "aus"

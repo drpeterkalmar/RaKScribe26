@@ -69,6 +69,7 @@ import nb_sitzung as _nbs  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ablauf der 
 import druckansicht as _druck  # kaiscribe-besprochenes-bauen-n1: Befund-Vorschau (Druckansicht) vor EOL, nur Ansicht
 import nachdiktat as _nd  # kaiscribe-nachdiktat-vidierliste-n1: bestehenden Befund aus der Vidierliste per Diktat ändern
 import nachbefund as _nachb  # kaiscribe-nachbefund-n1: Gerüst nur aus den noch nicht befundeten Leistungen (Konzept §16)
+import contextlib as _contextlib
 import types as _types
 import wachhund as _wh  # sm-waechter-eingefroren-n1: Wachhund von außen (Lebenszeichen alt / pid weg → Wächter neu)
 
@@ -1506,6 +1507,7 @@ class RaKScribeApp(ctk.CTk):
         self._maske_leeren()
         if not gast_selbsttest():   # v3.15.0: der Gast-Selbsttest fasst Peters Autostart nie an
             threading.Thread(target=self._autostart_nachziehen, daemon=True).start()
+            self.after(3000, self._nb_texte_vorladen)
         # v3.8.2 (Peter 12.10.): SpeechMike-Steuerung im Menü abschaltbar (z. B. wenn SpeechMagic die Tasten braucht)
         self.speechmike_var = tk.BooleanVar(value=bool(einstellung_lesen("speechmike", True)))
         if self.speechmike_var.get():
@@ -3703,6 +3705,10 @@ class RaKScribeApp(ctk.CTk):
         """Ergebnis lückenlos nummerieren. sofort = letzte Sicherung vor Kopieren/EOL/Brücke. Sonst nicht während
         Aufnahme/Pause/Verarbeitung/Mammo-Maske: eine laufende Ergänzung fügt an gemerkten Stellen ein, Restructure
         verwirft bei „währenddessen geändert“ – dann in 1 s erneut versuchen. → True, wenn etwas geändert wurde."""
+        with self._nb_ort():
+            return self._nummern_rechnen(sofort)
+
+    def _nummern_rechnen(self, sofort):
         self._nummern_after = None
         if self._nd_wortgleich():            # bestehender Befund aus der Vidierliste: nummeriert nur nachdiktat.py
             return False
@@ -3750,6 +3756,8 @@ class RaKScribeApp(ctk.CTk):
         self.result_text.delete("1.0", "end")
         self.result_text.insert("1.0", alt)
         self._rueck = jetzt
+        if getattr(self, "_nb", None) is not None:
+            self._nb.rueck_text = alt         # ganzes-diktat-ordi-n1: zurückgeholter KaiScribe-Stand ist kein eingefügter Satz
         log("[BEFUNDFELD] Strg+Z: vorheriger Stand zurück.")
         self._kurzhinweis("Vorheriger Stand zurück – Strg+Z noch einmal = wieder vor", 6000)
         return "break"
@@ -4179,7 +4187,8 @@ class RaKScribeApp(ctk.CTk):
         # kaiscribe-nummern-zeller-n1: kopiert wird nur lückenlos nummeriert (das Feld selbst nur in Ruhe – in der Pause
         # einer Ergänzung fügt das Weiter-Diktieren an gemerkten Stellen ein)
         self._nummern_jetzt()
-        md_text = br.ergebnis_lueckenlos(self.result_text.get("1.0", "end-1c"), getattr(self, "_nummern_stand", None)).strip()
+        with self._nb_ort():
+            md_text = br.ergebnis_lueckenlos(self.result_text.get("1.0", "end-1c"), getattr(self, "_nummern_stand", None)).strip()
         md_text = br.stt_woerter_befund(md_text)   # kaiscribe-punkt-satzende-n1: nie „… Punkt“ in die Zwischenablage
         if not md_text:
             return False
@@ -5367,6 +5376,58 @@ class RaKScribeApp(ctk.CTk):
         return bool(getattr(self, "_kompakt", False) and getattr(self, "_kp_kette", False)
                     and getattr(self, "_nb", None) is not None)
 
+    # ── kaiscribe-ganzes-diktat-ordi-n1 (Georg 26.12.2026): ganzes Diktat, Wortlautliste ──
+    def _nb_ort(self):
+        """Regeln des offenen Falls (Nummerieren wie in der Übung); ohne ganzes Diktat ohne Wirkung."""
+        s = getattr(self, "_nb", None)
+        return s.ort() if s is not None else _contextlib.nullcontext()
+
+    def _nb_datei(self, umgebung, feld, standard):
+        if os.environ.get("RAKSCRIBE_SELFTEST"):          # UI-Test/Abnahme: nie die Dateien der Ordi
+            return os.environ.get(umgebung) or getattr(CFG, feld + "_test", "aus")
+        p = str(getattr(CFG, feld, standard) or "")
+        return p if p.strip().lower() in ("aus", "-", "0", "nein") else _umzug.x_pfad(p)
+
+    def _nb_texte_holen(self, kz):
+        """Wortlautliste + Hörfehler im Hintergrund lesen (Index bauen dauert Sekunden) → Faden bzw. None."""
+        if _nbf.gd is None or not _nbf.gd.an(kz, uebung=False):
+            return None
+        pfad = self._nb_datei("KAISCRIBE_BEFUND_TEXTE_DATEI", "befund_texte_datei", _nbs.TEXTE_DATEI_STANDARD)
+
+        def lauf():
+            q = _nbs.texte_laden(pfad, kz, log)
+            self._nb_texte = dict(getattr(self, "_nb_texte", None) or {}, **{kz: q})
+            s = getattr(self, "_nb", None)
+            if s is not None and s.kuerzel == kz and s.texte is None and not s.ereignisse:
+                s.texte = q                               # kam knapp nach dem Öffnen: gilt ab dem ersten Abschnitt
+        t = threading.Thread(target=lauf, daemon=True)
+        t.start()
+        return t
+
+    def _nb_texte_vorladen(self):
+        try:
+            for kz in (_nbf.regeln().get("ganzes_diktat") or {}).get("ordi") or []:
+                self._nb_texte_holen(str(kz).strip().lower())
+        except Exception:
+            log_exception("[NURBEFUND] Wortlautliste vorladen")
+
+    def _nb_ganz_oeffnen(self, kz):
+        """Fall wird geöffnet: Rückweg-Datei lesen („aus“ → wie vor dem ganzen Diktat), Wortlaute bereitlegen (höchstens 2 s
+        warten) → Quelle für die Sitzung."""
+        try:
+            if not _nbs.ganz_schalter(self._nb_datei("KAISCRIBE_GANZES_DIKTAT_DATEI", "ganzes_diktat_datei",
+                                                     _nbs.GANZ_DATEI_STANDARD), kz):
+                return None
+            t = self._nb_texte_holen(kz)
+            if t is not None:
+                t.join(2.0)
+            q = (getattr(self, "_nb_texte", None) or {}).get(kz)
+            log(f"[NURBEFUND] ganzes Diktat an ({kz}), Wortlautliste {len(q['texte']) if q else 'fehlt'}")
+            return q
+        except Exception:
+            log_exception("[NURBEFUND] ganzes Diktat vorbereiten")
+            return None
+
     def _nb_schalter_pfad(self):
         if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NUR_BEFUND_DATEI"):
             return os.environ["KAISCRIBE_NUR_BEFUND_DATEI"]   # UI-Test/Abnahme: nie der Schalter der Ordi
@@ -5467,11 +5528,15 @@ class RaKScribeApp(ctk.CTk):
                                            justify="left")
         self.nb_leiste = ctk.CTkFrame(rc, fg_color=BGC_ELEV, width=48, corner_radius=10)
         self.nb_knoepfe = {}
-        for z in _nbs.leiste(getattr(getattr(self, "_cas", None), "benutzer", "")):
+        self._nb_schalter_knoepfe = []      # nur mit ganzem Diktat sichtbar (⟲), je Fall ein-/ausgeblendet
+        for z in _nbs.leiste(alle=True):
             b = ctk.CTkButton(self.nb_leiste, text=z.get("zeichen", "?"), width=38, height=38, corner_radius=8,
                               font=(UI_FONT, 17, "bold"), fg_color="transparent", hover_color=BGC_CARD,
                               text_color=TEXT_PRIMARY, command=lambda e=z.get("ereignis"): self._nb_leiste(e))
-            b.pack(padx=4, pady=(6, 0))
+            if z.get("schalter"):
+                self._nb_schalter_knoepfe.append(b)
+            else:
+                b.pack(padx=4, pady=(6, 0))
             _Tipp(b, _nbs.tooltip(z))
             self.nb_knoepfe[z.get("ereignis")] = b
         b = ctk.CTkButton(self.nb_leiste, text="⋯", width=38, height=38, corner_radius=8, font=(UI_FONT, 17, "bold"),
@@ -5567,8 +5632,19 @@ class RaKScribeApp(ctk.CTk):
                 txt = "Alte Ansicht für diesen Fall (kein Gerüst)" if getattr(self, "_cas", None) is not None else ""
             else:
                 txt = _nbs.status_text(z in (_js.RECORDING, _js.PAUSED), z == _js.PAUSED, offen, eol)
-            farbe = (RECORDING_RED if z == _js.RECORDING else WARN_AMBER if (offen or eol or z == _js.PAUSED)
+            ganz = s.ganz_status() if s is not None and s.ereignisse and not offen and not eol \
+                and z not in (_js.RECORDING, _js.PROCESSING) else ""
+            txt = ganz or txt
+            farbe = (RECORDING_RED if z == _js.RECORDING else WARN_AMBER if (offen or eol or z == _js.PAUSED or ganz[:1] in ("⟳", "⚠"))
                      else READY_GREEN)
+            an = bool(s is not None and s.ganz)
+            if an != getattr(self, "_nb_schalter_sichtbar", False):
+                self._nb_schalter_sichtbar = an
+                for b in self._nb_schalter_knoepfe:
+                    if an:
+                        b.pack(padx=4, pady=(6, 0), before=self.nb_knoepfe["fertig"])
+                    else:
+                        b.pack_forget()
             self.nb_status_label.configure(text=txt, text_color=farbe)
             if s is not None:
                 self.nb_ziel_btn.configure(text=_nbf.ZIEL_NAME.get(s.ziel, s.ziel),
@@ -5633,11 +5709,13 @@ class RaKScribeApp(ctk.CTk):
         try:
             ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
             vb = a.vorbefund() if hasattr(a, "vorbefund") else None
+            texte = self._nb_ganz_oeffnen(kz)
             s = _nbs.Sitzung(g.intern, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(), ibl_saetze,
                              ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
                                    else _nbf.ZIEL_VIDIERLISTE), senf=self._nb_senf(), vorbefund=vb,
                              leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr, bild=self._senf_bild(),
-                             **self._nd_sitzung(a, g, ibl_saetze))
+                             texte=texte, **self._nd_sitzung(a, g, ibl_saetze))
+            s.gilt = lambda: self._nb is s
             st = s.start()
         except Exception:
             log_exception("[NURBEFUND] Sitzung nicht gestartet – alte Ansicht")
@@ -5827,7 +5905,8 @@ class RaKScribeApp(ctk.CTk):
         try:
             if kompakt:       # kp-evolution-kompakt-n1: Kompakt-Feld (nummeriert, eine Leerzeile zwischen Untersuchungen)
                 anzeige = _kp.kette_anzeige(anzeige)
-            edits = [] if st.nachdiktat and not st.nachdiktat.get("neu") else br.nummern_edits(anzeige, None)
+            with self._nb_ort():
+                edits = [] if st.nachdiktat and not st.nachdiktat.get("neu") else br.nummern_edits(anzeige, None)
             if edits:
                 anzeige = br.edits_anwenden(anzeige, edits)
         except Exception:
@@ -5972,18 +6051,23 @@ class RaKScribeApp(ctk.CTk):
             return
         weiche = KI_GEN
         evs = s.ereignisse
-        s.ki_offen += 1
-        self._kurzhinweis("Beschreibung zur Diagnose wird ergänzt …", 6000)
+        lauf_nr = s.ki_beginnt(st)
+        if s.ganz:       # Diktieren und EOL hängen nie an der KI: nach der Frist gilt der Befund, der schon dasteht
+            self.after(int(max(0.0, s.ki_bis - time.monotonic()) * 1000) + 50, lambda: self._nb_frist_um(s, lauf_nr))
+        else:
+            self._kurzhinweis("Beschreibung zur Diagnose wird ergänzt …", 6000)
+
+        beginn = time.monotonic()
 
         def kein_gemini(_p, _s=None):
             raise RuntimeError("kein Gemini")            # Peter 23.11.2026 (ohne-gemini): nie Gemini-Rückfall → ohne KI
 
         def modell(prompt, system, p=None):
             if weiche is None or weiche.anbieter != "anthropic" or getattr(weiche, "sender", None) is None:
-                raise RuntimeError("kein Claude")       # Gemini-Handschalter / kein Schlüssel: nie Gemini → ohne KI
+                raise _nbs.KeineKI("kein Claude")       # Gemini-Handschalter / kein Schlüssel: nie Gemini → ohne KI
             if p and p.get("ganz"):                     # kaiscribe-ganzes-diktat-n1: eigenes Modell/Denktiefe, kurze Frist
                 return weiche(prompt, system, rolle="beschreibung", gemini=kein_gemini, modell=p.get("modell"),
-                              effort=p.get("effort"), frist=20)
+                              effort=p.get("effort"), frist=60 if s.ganz else 20)
             return weiche(prompt, system, rolle="beschreibung", gemini=kein_gemini)
 
         def lauf():
@@ -5995,11 +6079,15 @@ class RaKScribeApp(ctk.CTk):
             self.after(0, lambda: fertig(st2))
 
         def fertig(st2):
-            s.ki_offen = max(0, s.ki_offen - 1)
-            if st2 is not None and self._nb is s:
+            s.ki_fertig(lauf_nr)
+            if s.ganz and self._nb is s and (st2 is None or s.marke):
+                pass         # inzwischen weiter diktiert (jüngerer Lauf übernimmt) bzw. Überdiktieren läuft (→ _nb_nachholen)
+            elif st2 is not None and self._nb is s:
                 neu = s.beschreibung_uebernehmen(st2, evs, self.result_text.get("1.0", "end-1c"))
                 if neu is not None:
-                    log(f"[NURBEFUND] Beschreibung: {len(getattr(neu, 'beschrieben', []) or [])} Satz/Sätze ergänzt")
+                    weg = (getattr(neu, "ganzes_diktat", None) or {}).get("weg")
+                    log(f"[NURBEFUND] ganzes Diktat: {weg} nach {time.monotonic() - beginn:.1f} s, {len(s.ereignisse)} Ereignis(se)"
+                        if s.ganz else f"[NURBEFUND] Beschreibung: {len(getattr(neu, 'beschrieben', []) or [])} Satz/Sätze ergänzt")
                     self._nb_anwenden(neu, schritt=True)
                 else:
                     log("[NURBEFUND] Beschreibung verworfen – inzwischen weiter diktiert/von Hand geändert")
@@ -6008,6 +6096,21 @@ class RaKScribeApp(ctk.CTk):
             self._nb_kopf_aktualisieren()
 
         threading.Thread(target=lauf, daemon=True).start()
+
+    def _nb_frist_um(self, s, lauf_nr):
+        """KI-Frist um: vorgemerkte EOL geht mit dem Befund, der dasteht (+ Prüfzeile); sonst kommt das Ergebnis nach."""
+        if self._nb is not s or s._ki_lauf is not lauf_nr:
+            return
+        log("[NURBEFUND] ganzes Diktat: Frist um – der bisherige Befund gilt, Ergebnis kommt nach")
+        self._nb_nach_aufnahme()
+
+    def _nb_nachholen(self, s):
+        """Der Stand wartet noch auf die KI, aber kein Lauf ist unterwegs (Antwort kam während des Überdiktierens)."""
+        if s.ganz and s.ereignisse and not s.ki_laeuft() and not s.marke and s.nachgeholt is not s.ereignisse \
+                and (getattr(s.stand, "ganzes_diktat", None) or {}).get("weg") == "wartet" \
+                and not s.hand_geaendert(self.result_text.get("1.0", "end-1c")):
+            s.nachgeholt = s.ereignisse
+            self._nb_beschreiben(s.stand)
 
     def _nb_warten_abarbeiten(self):
         while getattr(self, "_nb_warten", None) and not getattr(self, "_erg_offen", 0) and self._nb is not None:
@@ -6108,8 +6211,10 @@ class RaKScribeApp(ctk.CTk):
         if getattr(self, "_nb_alt_wunsch", False):
             self._nb_alt_umsetzen()
             return
+        if s is not None and self._job.zustand in (_js.READY, _js.ERROR) and not getattr(self, "_erg_offen", 0):
+            self._nb_nachholen(s)
         if s is not None and self._job.zustand in (_js.READY, _js.ERROR) and not getattr(self, "_erg_offen", 0) \
-                and not getattr(s, "ki_offen", 0) and s.eol.eingearbeitet(0):
+                and not s.ki_wartet(self.result_text.get("1.0", "end-1c")) and s.eol.eingearbeitet(0):
             log("[NURBEFUND] alles eingearbeitet – vorgemerkte EOL wird ausgeführt")
             self.after(50, self.befund_fertig)
         self._nb_kopf_aktualisieren()
@@ -6120,7 +6225,9 @@ class RaKScribeApp(ctk.CTk):
         try:
             feld = self.result_text.get("1.0", "end-1c")
             erg = _types.SimpleNamespace(raw=getattr(self, "_nb_diktat", ""), report=feld, vorlagen=[], ibl=None)
-            self._cas_nachvollzug = _cas.nachvollzug(getattr(self, "_nb_diktat", ""), "", "nur_befund (ohne Modell)",
+            self._cas_nachvollzug = _cas.nachvollzug(getattr(self, "_nb_diktat", ""), "", "nur_befund (ohne Modell)" if not (self._nb is not None and self._nb.ganz)
+                                                     else "nur_befund (ganzes Diktat: " + str((getattr(self._nb.stand, "ganzes_diktat", None)
+                                                                                              or {}).get("weg") or "-") + ")",
                                                      "", "", _vorlagen_stand(), [], [], 0, app_version())
             self._lauf_protokollieren(erg, getattr(self, "_nb_diktat", ""), None, maske="nur_befund", warten=warten)
         except Exception:
@@ -6196,7 +6303,21 @@ class RaKScribeApp(ctk.CTk):
         if s is None:
             return False
         z = self._job.zustand
-        offen = getattr(self, "_erg_offen", 0) or len(getattr(self, "_nb_warten", []) or []) or getattr(s, "ki_offen", 0)
+        offen = getattr(self, "_erg_offen", 0) or len(getattr(self, "_nb_warten", []) or [])
+        if not offen and z in (_js.READY, _js.ERROR) and s.ki_wartet(self.result_text.get("1.0", "end-1c")):
+            jetzt = time.monotonic()
+            if s.ganz and s.eol.vorgemerkt and jetzt - getattr(self, "_nb_eol_seit", jetzt) >= 1.5:
+                log("[NURBEFUND] zweites EOL – Befund geht so, wie er dasteht (KI noch nicht fertig, Prüfzeile)")
+                s.eol.vorgemerkt = False
+                return False
+            if s.ganz and not s.eol.vorgemerkt:
+                self._nb_eol_seit = jetzt
+                s.eol.vorgemerkt = True
+                log("[NURBEFUND] EOL, Befund wird noch geordnet – vorgemerkt")
+                self._kurzhinweis("EOL vorgemerkt – Befund wird noch geordnet, geht dann von selbst · EOL noch einmal = sofort so senden", 9000)
+                self._nb_kopf_aktualisieren()
+                return True
+            offen = 1
         if z in (_js.RECORDING, _js.PAUSED):
             s.eol.vorgemerkt = True
             log("[NURBEFUND] EOL während der Aufnahme – vorgemerkt, Aufnahme wird beendet")
@@ -6238,14 +6359,19 @@ class RaKScribeApp(ctk.CTk):
                                                          list(getattr(a, "leistungen", None) or []))
         except Exception:
             log_exception("[SEITE] Leistungsseite nicht geprüft")
-        gd_st = getattr(getattr(getattr(self, "_nb", None), "stand", None), "ganzes_diktat", None) or {}
-        self._nb_eol_leistung = list(self._nb_eol_leistung) + list(gd_st.get("pruefen") or [])   # ganzes-diktat-n1 → Schreibraum
+        s = getattr(self, "_nb", None)
+        gp = s.ganz_pruefen() if s is not None else []      # ganzes-diktat-n1 → Schreibraum
+        offen = s is not None and s.ganz and (getattr(s.stand, "ganzes_diktat", None) or {}).get("weg") in ("wartet", "ohne_ki", "alt")
+        if offen and gp:                     # ganzes-diktat-ordi-n1: nicht fertig geordnet → Prüfzeile, Ziel Schreibraum
+            self._nb_eol_pruef = list(gp)
+        else:
+            self._nb_eol_leistung = list(self._nb_eol_leistung) + gp
         if not self._nb_aktiv() or getattr(self, "_kompakt", False):   # kp-Kompakt: Prüfzeilen-Schutz wie bisher (Peters Wort)
             return text
         pz = _nbf.pruefzeilen(text)
         if not pz:
             return text
-        self._nb_eol_pruef = pz
+        self._nb_eol_pruef = list(self._nb_eol_pruef) + pz
         log(f"[NURBEFUND] EOL: {len(pz)} offene Prüfzeile(n) aus dem Befundtext genommen → Schreibraum/Vidier-Ansicht")
         return _nbf.ohne_pruefzeilen(text)
 
@@ -6336,7 +6462,7 @@ class RaKScribeApp(ctk.CTk):
 
     def _nb_spickzettel(self):
         zeilen = [f"{a}  –  {b}" for a, b in _nbs.spickzettel()]
-        zeilen += ["", "Leiste: " + " · ".join(f"{z.get('zeichen')} {z.get('name')}" for z in _nbs.leiste()),
+        zeilen += ["", "Leiste: " + " · ".join(f"{z.get('zeichen')} {z.get('name')}" for z in _nbs.leiste(getattr(getattr(self, "_nb", None), "kuerzel", ""))),
                    "", _nbs.FALLS_ES_KLEMMT]
         messagebox.showinfo("Nur Befund – Sprachbefehle", "\n".join(zeilen))
 
@@ -6370,7 +6496,8 @@ class RaKScribeApp(ctk.CTk):
             return None
         try:
             feld = self.result_text.get("1.0", "end-1c")
-            text = _druck.text_aus_befund(feld, br.ergebnis_lueckenlos, br.stt_woerter_befund)
+            with self._nb_ort():
+                text = _druck.text_aus_befund(feld, br.ergebnis_lueckenlos, br.stt_woerter_befund)
             seiten = _druck.seiten(text, self._druck_kopf())
         except Exception:
             log_exception("[VORSCHAU] Rechnen")
@@ -8132,7 +8259,8 @@ class RaKScribeApp(ctk.CTk):
                 return
         if not wortgleich:                   # im bestehenden Befund bleibt jedes Zeichen, wie es ist
             text = _cas.titel_sichern(text)   # kaiscribe-georg-2011-n1 (RH 67): Titel auch ohne „## “ als Überschrift
-            text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))   # kaiscribe-nummern-zeller-n1: CAS-Brief lückenlos
+            with self._nb_ort():
+                text = br.ergebnis_lueckenlos(text, getattr(self, "_nummern_stand", None))   # kaiscribe-nummern-zeller-n1: CAS-Brief lückenlos
             text = br.stt_woerter_befund(text)   # kaiscribe-punkt-satzende-n1: letzte Stelle vor der Brücke (Feld schon in _eol_vorbereiten)
         pcm = self._cas_pcm()
         self._ibl_eol_pruefen(text)

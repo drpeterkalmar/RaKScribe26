@@ -15,15 +15,21 @@ anzeigt. Gerechnet wird ausschließlich mit nur_befund.fall_rendern – DERSELBE
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as _dt
 import json
 import os
+import queue
 import re
+import threading
+import time
 
 import nur_befund as nb
 
 SCHALTER_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\nur_befund.json"
 ZIEL_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\nur_befund_ziel.json"
+GANZ_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\ganzes_diktat.json"            # Rückweg ganzes Diktat ({"rg": "aus"}), ohne neue EXE
+TEXTE_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\befund_texte_{k}.json"      # Wortlautliste + Hörfehler (tools/uebung/befund_texte_export.py)
 AN, AUS = "an", "aus"
 _AN_WORTE = ("an", "ein", "ja", "1", "true", "neu", "nur befund", "nurbefund")
 _AUS_WORTE = ("aus", "nein", "0", "false", "alt", "alte ansicht")
@@ -94,6 +100,139 @@ def schalter_schreiben(pfad, kuerzel, wert, jetzt=None, wer=""):
     return d
 
 
+# ───────────── kaiscribe-ganzes-diktat-ordi-n1 (Georg 26.12.2026 „Bezüglich Ordi ja“): ganzes Diktat in der EXE ─────────────
+def ganz_schalter(pfad, kuerzel):
+    """Zentrale Datei beim Fall-Öffnen: {"rg": "aus"} → dieser und jeder weitere Fall rechnet wie vor dem ganzen Diktat.
+    „aus“ gewinnt immer; „an“, fehlend oder kaputt → es gilt nur_befund_regeln.json (die Datei schaltet nie ein). → an?"""
+    aus = schalter_wert(schalter_lesen(pfad), kuerzel) == AUS
+    if nb.gd is None:
+        return False
+    nb.gd.ordi_sperren(kuerzel, aus)
+    return nb.gd.an(kuerzel, uebung=False)
+
+
+_TEXTE = {}                                 # Pfad → (Änderungszeit, Größe, Quelle)
+_TEXTE_LOCK = threading.Lock()
+
+
+def texte_laden(pfad, kuerzel, log=None):
+    """Vom Arzt bestätigte Wortlaute + gelernte Hörfehler (Auszug des Übungsdienstes auf X:) → befund_texte.QUELLE. Gleiche
+    Datei → dasselbe Objekt (der Index wird nur einmal gebaut). Fehlt/kaputt → letzter guter Stand bzw. None (dann ohne
+    eigene Wortlaute, das ganze Diktat geht trotzdem)."""
+    k = str(kuerzel or "").strip().lower()
+    p = str(pfad or "").strip().strip('"').replace("{k}", k)
+    if not k or not p or p.lower() in ("aus", "-", "0", "nein"):
+        return None
+    with _TEXTE_LOCK:
+        alt = _TEXTE.get(p)
+        try:
+            s = os.stat(p)
+            if alt and alt[:2] == (s.st_mtime_ns, s.st_size):
+                return alt[2]
+            with open(p, encoding="utf-8-sig") as f:
+                d = json.load(f)
+            if d.get("arzt") != k or not isinstance(d.get("texte"), list) or not all(
+                    isinstance(x, dict) and x.get("key") and isinstance(x.get("b"), list) and isinstance(x.get("e"), list) for x in d["texte"]):
+                raise ValueError("Format")
+            q = {"arzt": k, "texte": d["texte"], "regeln": list(d.get("regeln") or []), "hoerfehler": list(d.get("hoerfehler") or [])}
+            _index_bauen(q)
+        except Exception as e:   # noqa: BLE001 – nie ein Diktat an dieser Datei scheitern lassen
+            if log:
+                log(f"[NURBEFUND] Wortlautliste {k} nicht gelesen ({type(e).__name__}) – " + ("letzter Stand" if alt else "ohne eigene Wortlaute"))
+            return alt[2] if alt else None
+        _TEXTE[p] = (s.st_mtime_ns, s.st_size, q)
+        if log:
+            log(f"[NURBEFUND] Wortlautliste {k}: {len(q['texte'])} Zeilen, {len(q['hoerfehler'])} Hörfehler, Stand {str(d.get('stand') or '?')[:16]}")
+        return q
+
+
+def _index_bauen(q):
+    """Index gleich hier bauen (dauert bei der echten Liste Sekunden) – im Hintergrund-Faden, nie beim ersten Diktat."""
+    import befund_texte as bt   # noqa: PLC0415
+    m = bt.QUELLE.set(q)
+    try:
+        bt._index()
+    finally:
+        bt.QUELLE.reset(m)
+
+
+class KeineKI(RuntimeError):
+    """Kein Schlüssel / Handschalter: Warten ändert nichts → sofort ohne KI (kein weiterer Versuch)."""
+
+
+PAUSEN = (2, 5, 10, 20, 30, 30)             # Sekunden zwischen Versuchen (≡ nurBefund.ts NbGanz), danach „ohne KI“
+ZWEIT_S = 10.0                              # so lange ohne Antwort → zweiter Aufruf daneben (einzelne hängen bis 50 s)
+
+
+def schnellster(ruf, zweit_s=None):
+    """Ein Aufruf; nach zweit_s ohne Antwort läuft ein zweiter daneben, die erste gute Antwort zählt (≡ nurBefund.ts)."""
+    q = queue.Queue()
+
+    def lauf():
+        try:
+            q.put((True, ruf()))
+        except BaseException as e:   # noqa: BLE001 – der Aufrufer entscheidet (auch Kostengrenze der Tests)
+            q.put((False, e))
+
+    def los():
+        threading.Thread(target=lauf, daemon=True).start()
+    los()
+    offen, zweit = 1, False
+    while True:
+        try:
+            ok, x = q.get(timeout=None if zweit else (ZWEIT_S if zweit_s is None else zweit_s))
+        except queue.Empty:
+            zweit, offen = True, offen + 1
+            los()
+            continue
+        offen -= 1
+        if ok:
+            return x
+        if not offen:
+            raise x
+
+
+def _versuche(e):
+    """Wie oft lohnt derselbe Aufruf insgesamt? 1 = Warten ändert nichts (Schlüssel, Maske, HTTP 4xx), 2 = Antwort kam, war
+    aber unbrauchbar (kostet jedes Mal), sonst Netz/Überlast: bis die Pausen aufgebraucht sind."""
+    t = str(getattr(e, "grund", "") or "")
+    if isinstance(e, KeineKI) or re.search(r"Schlüssel|Maske|HTTP 4(?!08|29)", t):
+        return 1
+    return 2 if re.search(r"Platzhalter|abgebrochen|unvollständig", t) else 99
+
+
+def handsaetze(letzter, feld, bisher=()):
+    """Von Hand ins Feld eingefügte Sätze: was in den letzten KaiScribe-Ständen (letzter) nicht vorkommt, zusammenhängend
+    als ein Stück, + früher Eingefügtes, das noch dasteht (≡ web_app/src/nurBefund.ts handsaetze)."""
+    def teile(t):
+        return [re.split(r"(?<=[.!?])\s+", re.sub(r"^\d+\.\s+", "", z)) for z in (x.strip() for x in (t or "").split("\n"))
+                if z and not re.match(r"##|⚠", z)]
+
+    def n(x):
+        return re.sub(r"\s+", " ", x.lower()).strip()
+    zahl = {}
+    for l in letzter:
+        z = {}
+        for x in (y for t in teile(l) for y in t):
+            z[n(x)] = z.get(n(x), 0) + 1
+        for x, k in z.items():
+            zahl[x] = max(k, zahl.get(x, 0))
+    neu = []
+    for z in teile(feld):
+        block = []
+        for x in z:
+            if zahl.get(n(x), 0):
+                zahl[n(x)] -= 1
+                if block:
+                    neu.append(" ".join(block))
+                block = []
+            else:
+                block.append(x)
+        if block:
+            neu.append(" ".join(block))
+    return list(dict.fromkeys([x for x in bisher if n(x) in n(feld)] + neu))[:200]
+
+
 _ALTE_ANSICHT = re.compile(r"^\s*(?:zur(?:ück\s+zur)?\s+|zurueck\s+zur\s+)?alten?\s+ansicht\s*[.!]?\s*$", re.I)
 
 
@@ -134,8 +273,11 @@ def vorschau_an(kuerzel):
 
 
 # ───────────────────────────── Oberfläche (≡ web_app/src/nurBefund.ts) ─────────────────────────────
-def leiste(kuerzel=""):
-    """Zeichen mit „schalter“ (⟲ Neu ordnen) nur, wo der Schalter in der Ordi an ist (ganzes_diktat.ordi)."""
+def leiste(kuerzel="", alle=False):
+    """Zeichen mit „schalter“ (⟲ Neu ordnen) nur, wo der Schalter in der Ordi an ist (ganzes_diktat.ordi). alle = auch die
+    übrigen (die EXE baut die Leiste vor dem ersten Fall und blendet sie je Fall ein)."""
+    if alle:
+        return list(nb.regeln().get("leiste") or [])
     an = nb.gd is not None and nb.gd.an(kuerzel, uebung=False)
     return [z for z in nb.regeln().get("leiste") or [] if not z.get("schalter") or an]
 
@@ -223,7 +365,7 @@ class Sitzung:
     """Nur-Befund-Stand eines Falls (≡ App.tsx nbFallStart/nbRechnen/nbZuruecksetzen). Keine Oberfläche, kein Modell."""
 
     def __init__(self, intern, templates, cas=None, ibl_saetze=(), ziel=None, senf=None, vorbefund=None,
-                 leistungen=None, kuerzel="", nr="", bild=None, bestand=None, neu=None):
+                 leistungen=None, kuerzel="", nr="", bild=None, bestand=None, neu=None, texte=None):
         self.intern, self.templates, self.cas = intern, templates, cas
         self.ibl_saetze = list(ibl_saetze or [])
         self.ziel_start = ziel if ziel in nb.ZIELE else None
@@ -244,15 +386,68 @@ class Sitzung:
         # kaiscribe-nachdiktat-vidierliste-n1: vorhandener Befund (cas_auftrag.mit_bestand) + Gerüst aus allen Leistungen
         # {intern, cas, ibl_saetze, leistungen}; None = Weg wie bisher
         self.bestand, self.neu = bestand, neu
+        # kaiscribe-ganzes-diktat-ordi-n1: ganzes Diktat (ganzes_diktat.ordi) → dieselben Regeln wie in der Übung. Nur
+        # Mammo/Mamma-Sono/DEXA → wie bisher. Gilt für den ganzen Fall (der Schalter wird nur beim Öffnen gelesen).
+        gd = nb.gd
+        lt = [str((x or {}).get("text") or "") for x in self.leistungen]
+        self.ganz = bool(gd is not None and gd.an(self.kuerzel, uebung=False) and not (lt and all(gd.NICHT.search(x) for x in lt)))
+        self.texte = texte           # Wortlautliste + Hörfehler (texte_laden); None = ohne eigene Wortlaute
+        self.hand = []               # von Hand eingefügte Sätze (handsatz_bleibt)
+        self.rueck_text = None       # von Strg+Z zurückgeholter KaiScribe-Stand (keine Handänderung)
+        self._lock = threading.RLock()
+        self._laufend = {}           # Prompt, der gerade beim Modell ist → (Event, Beginn)
+        self._ki_lauf, self.ki_bis = None, None
+        self.gilt = lambda: True     # Oberfläche: False = Fall geschlossen → keine weiteren Aufrufe
+        self.nachgeholt = None       # Ereignisse, für die ein liegen gebliebener Lauf schon nachgeholt wurde
+
+    @contextlib.contextmanager
+    def ort(self):
+        """Regeln dieses Falls gelten (Rechnen, Nummerieren). Ohne ganzes Diktat: nichts – Weg wie bisher."""
+        if not self.ganz:
+            yield
+            return
+        import befund_texte as bt   # noqa: PLC0415
+        m1 = nb.gd.ORDI.set(self.kuerzel)
+        m2 = bt.QUELLE.set(self.texte or bt.leer(self.kuerzel))
+        m3 = nb.HANDSAETZE.set(tuple(self.hand))
+        try:
+            yield
+        finally:
+            nb.HANDSAETZE.reset(m3)
+            bt.QUELLE.reset(m2)
+            nb.gd.ORDI.reset(m1)
 
     def rechnen(self, ereignisse, basis=None):
+        if not self.ganz:
+            return self._rechnen(ereignisse, basis)
+        import befund_texte as bt   # noqa: PLC0415
+        hinweise = []
+        with self.ort():
+            if self.bestand is not None:          # Vorarbeit nur fürs Gerüst (nachdiktat.rendern ruft sie je Teil auf)
+                leist = (self.neu or {}).get("leistungen") or self.leistungen
+
+                def vb(evs):
+                    evs, h = bt.vorarbeit(nb, evs, leist, self.senf)
+                    hinweise.extend(h)
+                    return evs
+                st = self._rechnen(ereignisse, basis, vorbereiten=vb)
+            else:
+                evs, h = bt.vorarbeit(nb, [dict(e) for e in ereignisse], self.leistungen, self.senf)
+                hinweise.extend(h)
+                st = self._rechnen(evs, basis)
+        dazu = [h for h in dict.fromkeys(hinweise) if h not in (st.hinweise or [])]
+        if dazu:
+            st.hinweise = list(st.hinweise or []) + dazu
+        return st
+
+    def _rechnen(self, ereignisse, basis=None, **kw):
         if self.bestand is not None:
             import nachdiktat as nd   # noqa: PLC0415
             offen = {"intern": self.intern, "cas": self.cas, "ibl_saetze": self.ibl_saetze,
                      "leistungen": self.leistungen} if self.bestand.get("offen") else None
             return nd.rendern(self.bestand, list(ereignisse), self.templates, basis=self.basis if basis is None else basis,
                               kuerzel=self.kuerzel, offen=offen, neu=self.neu, ziel_start=self.ziel_start, senf=self.senf,
-                              vorbefund=self.vorbefund, antworten=self.antworten, bild=self.bild)
+                              vorbefund=self.vorbefund, antworten=self.antworten, bild=self.bild, **kw)
         return nb.fall_rendern(self.intern, list(ereignisse), self.templates, self.cas, self.ibl_saetze,
                                basis=self.basis if basis is None else basis, ziel_start=self.ziel_start,
                                senf=self.senf, vorbefund=self.vorbefund, leistungen=self.leistungen,
@@ -261,6 +456,8 @@ class Sitzung:
     def beschreiben(self, st, modell):
         """diagnose-beschreibung-n1 (≡ nurBefund.ts nbBeschreiben): fehlende Antworten holen (modell(prompt, system) →
         Text, wirft bei „ohne KI“) und neu rechnen. Läuft im Hintergrund-Faden; gibt den neuen Stand zurück (oder st)."""
+        if self.ganz:
+            return self._beschreiben_ganz(st, modell)
         for _r in range(4 if any(p.get("ganz") for p in st.prompts or []) else 2):   # ganzes Diktat + eine Reparatur
             offen = [p for p in (st.prompts or []) if p["id"] not in self.antworten]
             if not offen:
@@ -274,6 +471,109 @@ class Sitzung:
             st = self.rechnen(self.ereignisse)
         return st
 
+    # ── ganzes Diktat: Antworten nebeneinander holen (≡ nurBefund.ts NbGanz.lauf) ──
+    def _beschreiben_ganz(self, st, modell, pausen=None):
+        """→ fertiger Stand oder None (inzwischen weiter diktiert / Fall zu: der jüngere Lauf übernimmt; was schon da ist
+        oder gerade kommt, verwendet er mit)."""
+        evs = self.ereignisse
+
+        def alt():
+            return self.ereignisse is not evs or not self.gilt()
+        for _r in range(6):
+            offen = [p for p in (st.prompts or []) if p["id"] not in self.antworten]
+            if not offen or alt():
+                break
+            faeden = [threading.Thread(target=self._holen, args=(p, modell, alt, pausen), daemon=True) for p in offen]
+            for f in faeden:
+                f.start()
+            for f in faeden:
+                f.join()
+            if alt():
+                return None
+            st = self.rechnen(evs)
+        return None if alt() else st
+
+    def _holen(self, p, modell, alt, pausen=None):
+        """Eine Antwort; ist derselbe Prompt schon unterwegs (z. B. nach „Fertig“), wird auf ihn gewartet."""
+        while not alt():
+            with self._lock:
+                if p["id"] in self.antworten:
+                    return
+                da = self._laufend.get(p["id"])
+                if da is None:
+                    da = self._laufend[p["id"]] = (threading.Event(), time.monotonic())
+                    break
+            da[0].wait(1.0)
+        else:
+            return
+        a = None
+        pausen = PAUSEN if pausen is None else pausen
+        try:
+            for n in range(len(pausen) + 1):
+                try:
+                    a = schnellster(lambda: modell(p["prompt"], BESCHREIBUNG_SYSTEM, p))
+                    break
+                except Exception as e:   # noqa: BLE001
+                    if n >= len(pausen) or n + 1 >= _versuche(e):
+                        a = {"ohne_ki": type(e).__name__[:40], **({"ganz": True} if p.get("ganz") else {})}
+                        break
+                bis = time.monotonic() + pausen[n]
+                while time.monotonic() < bis and not alt():
+                    time.sleep(0.05)
+                if alt():
+                    return
+        finally:
+            with self._lock:
+                if a is not None:
+                    self.antworten[p["id"]] = a
+                self._laufend.pop(p["id"], None)
+            da[0].set()
+
+    def ki_beginnt(self, st):
+        """Hintergrund-Lauf beginnt → Marke dafür. Frist (ganzes_diktat.ordi_frist_s) läuft ab dem ersten Aufruf für diese
+        Prompts: „Fertig“ gleich danach verlängert sie nicht."""
+        self.ki_offen += 1
+        lauf = object()
+        jetzt = time.monotonic()
+        with self._lock:
+            seit = [self._laufend[p["id"]][1] for p in st.prompts or [] if p["id"] in self._laufend]
+        self._ki_lauf = lauf
+        self.ki_bis = min(seit + [jetzt]) + nb.gd.ordi_frist() if self.ganz else None
+        return lauf
+
+    def ki_fertig(self, lauf):
+        self.ki_offen = max(0, self.ki_offen - 1)
+        if self._ki_lauf is lauf:
+            self._ki_lauf = None
+
+    def ki_laeuft(self):
+        """Wird für den jetzigen Stand gerade noch gerechnet?"""
+        return self._ki_lauf is not None if self.ganz else bool(self.ki_offen)
+
+    def ki_wartet(self, feld=None):
+        """Muss EOL noch auf die KI warten? Ohne ganzes Diktat wie bisher (bis der Aufruf zurück ist); mit ganzem Diktat
+        höchstens bis zur Frist und nie, wenn der Befund inzwischen von Hand geändert ist."""
+        if not self.ganz:
+            return bool(self.ki_offen)
+        return self._ki_lauf is not None and time.monotonic() < (self.ki_bis or 0) and not (feld is not None and self.hand_geaendert(feld))
+
+    def ganz_pruefen(self):
+        """Prüfzeilen des ganzen Diktats für EOL (Schreibraum): KI-Antwort fehlt noch, KI-Ausfall, nicht sicher eingeordnet."""
+        g = getattr(self.stand, "ganzes_diktat", None) or {}
+        if g.get("weg") == "wartet":
+            return [nb.gd.HINWEIS_WARTET] if self.ganz else []
+        return list(g.get("pruefen") or [])
+
+    def ganz_status(self):
+        """Statuszeile zum ganzen Diktat ("" = nichts zu sagen)."""
+        if not self.ganz:
+            return ""
+        weg = (getattr(self.stand, "ganzes_diktat", None) or {}).get("weg")
+        if self.ki_laeuft():
+            return "⟳ Befund wird noch geordnet …" + ("" if time.monotonic() < (self.ki_bis or 0) else " – EOL geht schon")
+        return {"neu": "✓ Befund geordnet", "repariert": "✓ Befund geordnet", "ohne_ki": "⚠ KI nicht erreichbar – ⟲ Neu ordnen",
+                "wartet": "⚠ Befund noch nicht geordnet – ⟲ Neu ordnen", "alt": "⚠ Befund nicht sicher geordnet – bitte prüfen"}.get(weg, "")
+
     def beschreibung_uebernehmen(self, st, ereignisse, feld):
         """Neuer Stand nach dem KI-Schritt nur, wenn inzwischen nichts passiert ist (gleiche Ereignisse, Feld unverändert)."""
         if ereignisse is not self.ereignisse or self.hand_geaendert(feld):
@@ -284,6 +584,7 @@ class Sitzung:
     def start(self):
         """Fall geöffnet: Gerüst gerendert (Marken grau), keine Ereignisse."""
         self.ereignisse, self.basis = [], ""
+        self.hand, self.rueck_text = [], None
         st = self.rechnen([])
         self.stand, self.letzter = st, st.text
         return st
@@ -313,9 +614,12 @@ class Sitzung:
     def ereignis(self, ev, feld):
         """Ein Ereignis einarbeiten. feld = jetziger Text im Befundfeld (von Hand geändert → neue Grundlage)."""
         if self.hand_geaendert(feld):
+            if self.ganz:                       # #969: eingefügter Normalsatz bleibt beim nächsten Diktat stehen
+                self.hand = handsaetze([self.letzter, self.rueck_text], feld, self.hand)
             self.basis, self.ereignisse = feld, self.nach_hand()
         # kaiscribe-ganzes-diktat-n1: KI war nicht erreichbar → beim nächsten Diktat/„Neu ordnen“ wieder versuchen
-        self.antworten = {k: a for k, a in self.antworten.items() if not (isinstance(a, dict) and a.get("ganz"))}
+        with self._lock:
+            self.antworten = {k: a for k, a in self.antworten.items() if not (isinstance(a, dict) and a.get("ganz"))}
         if feld and "punkt" in str(ev.get("text") or "").lower():
             ev = dict(ev, gesehen=feld)         # „Streiche Punkt 3“: der Punkt, den der Arzt gerade sieht
         evs = self.ereignisse + [ev]

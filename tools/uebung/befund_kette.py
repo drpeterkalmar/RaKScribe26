@@ -326,6 +326,8 @@ class Fassung:
 def _texte_vorarbeit(nb, ereignisse, leistungen, senf):
     """Vorarbeit mit den bestätigten Texten (Module der Fassung sind eingesetzt) → (Ereignisse, Ansage-Hinweise)."""
     import befund_texte as bt  # noqa: PLC0415
+    if hasattr(bt, "vorarbeit"):       # ab kaiscribe-ganzes-diktat-ordi-n1: dieselbe Funktion wie die EXE
+        return bt.vorarbeit(nb, ereignisse, leistungen, senf)
     lt, ansage_h = " ".join(str((x or {}).get("text") or "") for x in leistungen or []), []
     if hasattr(nb, "ansagen"):         # senf-ansage-prueffaelle-n1: „Standardbeschreibung übernehmen“, „… weglassen“
         ereignisse, ansage_h = nb.ansagen(ereignisse, lt, senf, list(leistungen or []))

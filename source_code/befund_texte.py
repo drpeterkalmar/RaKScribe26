@@ -111,6 +111,25 @@ def an():
     return QUELLE.get() is not None
 
 
+def leer(kuerzel):
+    """QUELLE ohne bestätigte Texte (es gelten die Regeln der Übung, aber keine eigenen Wortlaute)."""
+    return {"arzt": str(kuerzel or "").strip().lower(), "texte": [], "regeln": [], "hoerfehler": []}
+
+
+def vorarbeit(nb, ereignisse, leistungen, senf):
+    """Vorarbeit mit den bestätigten Texten → (Ereignisse, Ansage-Hinweise). EIN Weg für Übung (befund_kette) und EXE
+    (nb_sitzung, kaiscribe-ganzes-diktat-ordi-n1); QUELLE ist gesetzt."""
+    import normalgeruest as ng      # noqa: PLC0415
+    import satz_bibliothek as sb    # noqa: PLC0415
+    lt = " ".join(str((x or {}).get("text") or "") for x in leistungen or [])
+    ereignisse, ansage_h = nb.ansagen(ereignisse, lt, senf, list(leistungen or []))   # senf-ansage-prueffaelle-n1
+    ereignisse = befehl_ausfuehren(ereignisse, lt)
+    tx = "Thorax in 2 Ebenen" if re.search("thorax", lt, re.I) else ""                 # wortlaut-zusammenfassen-n1: je Diagnose einzeln
+    ereignisse = auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt) or tx and (
+        sb.klassifikation(x, tx) or ng.emphysem_wortlaut(x, tx) and {"id": "emphysem"}))
+    return ereignisse, ansage_h
+
+
 def regeln():
     """Wahl „bleibt/fällt weg“ der bestätigten Zeilen als Einträge für wortlaut_regeln."""
     aus = []
@@ -380,6 +399,7 @@ def _anhaengen(t, x):
 
 # ───────────────────────────── Zeilen ─────────────────────────────
 _CACHE: dict = {}
+_INDEX: list = []                       # [(texte-Liste, Index)] der letzten vier Listen
 
 
 def _ohne_wert(x):
@@ -392,8 +412,9 @@ def _index():
     texte = q.get("texte") or []
     if not texte:
         return ()
-    if _CACHE.get("von") is texte:
-        return _CACHE["index"]
+    for von, index in _INDEX:
+        if von is texte:
+            return index
     aus = []
     for z in texte:
         b, e = " ".join(z.get("b") or []), " ".join(z.get("e") or [])
@@ -412,8 +433,9 @@ def _index():
         aus.append(dict(z, _b=b, _e=e, _ke=zerlegen(e)["kern"], _genau=genau, _vor=vor, _rueck=kb | ks, _nur_stufe=ks, _stufen=st, _rw=rw, _gruppe=z.get("gruppe") or zerlegen(e)["kern"],
                         _titel=re.compile(_REGION[z["region"]], re.I) if z.get("region") in _REGION else None,
                         _strahl=strahl, _typ="<Typ>" in b + e, _sehne="<Sehne>" in b + e, _status=bool(_STATUS.search(e))))
-    _CACHE.update(von=texte, index=tuple(aus))
-    return _CACHE["index"]
+    index = tuple(aus)
+    _INDEX[:] = [(texte, index)] + _INDEX[:3]          # in einem Schritt ersetzt (EXE: Oberfläche und KI-Faden rechnen gleichzeitig)
+    return index
 
 
 def _region_passt(z, titel):

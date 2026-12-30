@@ -72,6 +72,9 @@ with F._eingesetzt():
     import befund_regeln as br  # noqa: E402
     import befund_texte as BT  # noqa: E402
     import seitenregel as SR  # noqa: E402
+    # kaiscribe-ganzes-diktat-ordi-n1: dieses Gate prüft den regelbasierten Weg (kp und Rückweg: Kürzel aus ganzes_diktat.ordi
+    # bzw. ganzes_diktat.json „aus“); die Ordi MIT ganzem Diktat prüft test_ganzes_diktat_ordi.py
+    NB.gd.ordi_sperren("rg", True)
 
     # ── P Paritäts-Gate über alle NB-Soll-Fälle ──
     faelle = [f for f in S.faelle_lesen() if f.get("art") == "nurbefund"]
