@@ -1,4 +1,4 @@
-# Ganzes Diktat in der Ordi für rg (kaiscribe-ganzes-diktat-ordi-n1, 30.12.2026)
+# Ganzes Diktat in der Ordi für rg (v3.35.125, kaiscribe-ganzes-diktat-ordi-n1, 30.12.2026)
 
 Teil 1: Programm und Prüfung. **Noch nicht live.** Übung, Tausch und Abnahme: `FOLGEJOB-KAISCRIBE-GANZES-DIKTAT-ORDI-N1.md`.
 Auftrag: Georg Riegler, 26.12.2026 09:15 „Bezüglich Ordi ja“; Termin 07.01.2027.
