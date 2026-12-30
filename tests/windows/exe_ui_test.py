@@ -1657,8 +1657,9 @@ cn("rg + Knie → Nur-Befund-Ansicht: Diktatfenster aus, Leiste links + Aufnahme
    and o.get("kopf_sichtbar") is True and "Aufnahme" in str(o.get("aufnahme_knopf")), json.dumps(o, ensure_ascii=False)[:500])
 cn("Gerüst beim Öffnen sichtbar (Titel, Normaltext, Ergebnis)", tn("offen").startswith("## Kniegelenk rechts")
    and "## Ergebnis" in tn("offen"), tn("offen")[:300])
-cn("Leiste: ✓ ≡ ⊘ S S✎ ⇄ ↶ ⏎ ⚠✕ (+ ⋯)", sorted(o.get("leiste") or []) == sorted(
-   ["unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "senf_einarbeiten", "seite_wechseln", "rueckgaengig", "fertig", "pruef_weg"]),
+# ab 3.35.125 ganzes Diktat in der Ordi für rg: dazu ⟲ Neu ordnen; ohne Schlüssel (hier) rechnet die EXE nach Regeln weiter
+cn("Leiste: ✓ ≡ ⊘ S S✎ ⇄ ↶ ⏎ ⚠✕ ⟲ (+ ⋯)", sorted(o.get("leiste") or []) == sorted(
+   ["neu_ordnen", "unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "senf_einarbeiten", "seite_wechseln", "rueckgaengig", "fertig", "pruef_weg"]),
    str(o.get("leiste")))
 te = tn("eingearbeitet")
 # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen Diagnose und du beschreibst“): diktierte Diagnose →
@@ -1668,7 +1669,7 @@ cn("Pause → Testdiagnose ohne INS eingearbeitet: Beschreibung im Befund, Diagn
    and SATZ_N_ERG in te.split("## Ergebnis")[-1] and gn("eingearbeitet", "ereignisse") == 1,
    te)
 cn("Statuszeile über dem Befund (Pause – alles eingearbeitet)", "Pause" in str(gn("eingearbeitet", "status"))
-   or "fertig" in str(gn("eingearbeitet", "status")), str(gn("eingearbeitet", "status")))
+   or "fertig" in str(gn("eingearbeitet", "status")) or "KI nicht erreichbar" in str(gn("eingearbeitet", "status")), str(gn("eingearbeitet", "status")))
 cn("Leiste ⇄: Seite überall links", "Kniegelenk links" in tn("seite") and "Femoropatellararthrose links" in tn("seite"),
    tn("seite")[:300])
 cn("Leiste ↶: wieder rechts", tn("zurueck") == te, tn("zurueck")[:300])
