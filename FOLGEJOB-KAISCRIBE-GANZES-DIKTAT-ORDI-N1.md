@@ -3,7 +3,7 @@
 Bericht Teil 1: BERICHT-KAISCRIBE-GANZES-DIKTAT-ORDI-N1.md (VERSION im Kopf). Termin: live und abgenommen bis Di 05.01.2027 abends, sicher am 07.01.
 Fest: VERBOTEN: CAS ändern, C-MOVE/C-GET/C-STORE, nichts hart beenden, Testpatient 451898 nie vidieren. Repo ist öffentlich: keine Patientendaten. Nie zwei Tausche oder Freigaben gleichzeitig. kp bleibt aus.
 
-## A – Übung und Freigabe (vor 03.01.2027 20:00)
+## A – Übung und Freigabe: ERLEDIGT 30.12.2026 mit 3.35.126 (siehe Bericht, Teil A)
 1. Neueste Version von main (mindestens die Version im Kopf des Berichts) freigeben: `tools/uebung/freigabe.py pruefen` ungekürzt samt VM-Gate und Browser-Lauf. Schon vorher rot: test_ibl_altfall, test_untersuchungen_ruecklauf.
 2. In der Übung einspielen: jeder Tag, nur Montag 06:30–09:30 ruht, erst nach 15 min ohne Eingabe von Georg. Seine Dateien vorher sichern, nachher vergleichen. Rückweg `vm_uebung.py zurueck`.
 3. Wortlautliste auf X: schreiben, auf der VM: `befund_texte_export.py --basis <Übungs-Basis> --arzt rg --ziel X:\KaiScribe\Daten\befund_texte_rg.json`, danach mit `--pruefen` (Exit 0). X: braucht `schtasks /it` (vm.sh). Täglich vor 07:00 und nach dem Nachtlernen wiederholen, am besten an die bestehende Morgenaufgabe der VM hängen. Exit 3 = Liste geschrumpft, alte bleibt: Ursache suchen.

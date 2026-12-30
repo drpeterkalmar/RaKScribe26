@@ -1,6 +1,6 @@
-# Ganzes Diktat in der Ordi für rg (v3.35.125, kaiscribe-ganzes-diktat-ordi-n1, 30.12.2026)
+# Ganzes Diktat in der Ordi für rg (v3.35.126, kaiscribe-ganzes-diktat-ordi-n1 und -uebung, 30.12.2026)
 
-Teil 1: Programm und Prüfung. **Noch nicht live.** Übung, Tausch und Abnahme: `FOLGEJOB-KAISCRIBE-GANZES-DIKTAT-ORDI-N1.md`.
+Programm, Prüfung und Übung (Teil A). **In der Ordi noch nicht live.** Tausch und Abnahme (Teil B, C): `FOLGEJOB-KAISCRIBE-GANZES-DIKTAT-ORDI-N1.md`.
 Auftrag: Georg Riegler, 26.12.2026 09:15 „Bezüglich Ordi ja“; Termin 07.01.2027.
 
 ## Was gilt
@@ -26,10 +26,26 @@ Auftrag: Georg Riegler, 26.12.2026 09:15 „Bezüglich Ordi ja“; Termin 07.01.
 - In etwa 1 von 20 Fällen lehnt die Prüfung eine brauchbare KI-Antwort ab. Dann steht der Befund nach Regeln da, unten „⚠ Befund nicht sicher geordnet – bitte prüfen“.
 - Schon vorher rot auf main: `test_ibl_altfall`, `test_untersuchungen_ruecklauf`.
 
+## Teil A: Übung und Freigabe (30.12.2026)
+**Version für den Tausch: 3.35.126.** Freigegeben: ja. Übungsfälle fehlerfrei: ja. Liste auf X: ja.
+
+- **Neu in 3.35.126** (Commit 1aab2b5): Ein Normalsatz steht im selben Abschnitt nicht mehr doppelt. Neben „Befundkonstanz“ steht kein „Regelrechte Darstellung“ mehr. Vergleich über 233 Fälle mit gespeicherten Antworten: 14 Texte anders, alle gewollt.
+- **Freigabe** 30.12. 11:10, ungekürzt: 1584/1584 Soll-Fälle, Browser 1092/1092, VM 935/935 und 1894/1894 beim Öffnen. Beleg: Zweig `freigabe-3.35.126`, `docs/freigabe/3.35.126.md`. Release 3.35.126 ist „Latest“.
+- **Windows-UI-Test der EXE** grün im zweiten Lauf. Der erste Lauf hatte zwei Abweichungen, beide nur veraltete Erwartungen im Test: der Knopf „Neu ordnen“ ist neu, und ohne Schlüssel meldet die EXE jetzt „KI nicht erreichbar“ und rechnet nach Regeln weiter. Test nachgezogen (510e3f7), EXE unverändert.
+- **In der Übung live** seit 30.12. 11:22, Rückweg 3.35.124. Georgs Wortlautliste vorher und nachher gleich (Prüfsumme), keine Eingabe überschrieben.
+- **Wortlautliste** `X:\KaiScribe\Daten\befund_texte_rg.json` geschrieben 30.12. 11:47, Gegenlesen Exit 0: 672 Zeilen, 356 bestätigt, 45 Regeln, 0 Hörfehler. Gelernte Hörfehler aus dem Nachtlauf stehen nicht hier, sondern in der Fehlhör-Liste.
+- **Tägliche Auffrischung:** VM-Aufgabe `\RaK\RaK KaiScribe Wortlautliste`, 06:40 (Nachtlernen ist 04:00), einmal von Hand gestartet: Ergebnis 0. Der erste Lauf von selbst ist am 31.12. um 06:40. Protokoll `C:\RaK\kaiscribe_wortliste\lauf.log`, Quelle `tools/uebung/wortliste_auffrischen.py`. Ändert sich `befund_texte_export.py`, muss die Kopie dort neu eingespielt werden.
+
+### Georgs Übungsfälle seit 26.12.
+- 5 Korrekturen, alle nur markiert ohne Textänderung. 19 Kommentare zur Wortlautliste vom 28.12., alle beantwortet, seither keine neuen.
+- 14 Fassungen mit Diktat, alle ursprünglich mit älteren Versionen gerechnet:
+  - 8 neu gerechnet mit echter KI oder Satzbibliothek (3.35.125): nichts Diktiertes verloren, keine falsche Beschreibung.
+  - Die übrigen nur nach Regeln neu gerechnet (3.35.126, Kostengrenze erreicht): keine Diagnose fehlt im Text. Einmal steht die Kardiomegalie beim knöchernen Hemithorax statt beim Thorax, mit Prüfzeile. Das betrifft nur den Weg ohne KI.
+- 12 Soll-Fälle mit echter KI (0,49 $): keine Diagnose verloren oder erfunden. Kosten des Auftrags gesamt 1,01 $, also 1 Cent über der Grenze von 1 $.
+- Offen, Karte #985: Bei Funktionsaufnahmen der LWS (Osteochondrose, Listhese) und beim Thorax fällt manchmal ein Normalsatz weg. Das war schon in älteren Versionen so, nichts Falsches steht da.
+
 ## Abschluss
-Ordi: noch nicht live. Das ganze Diktat ist fertig gebaut und am Rechner geprüft, aber noch nicht an einem echten Befundplatz. Einspielen ist für Mo, 4.1., ab 17:35 geplant, Reserve ist Di, 5.1.
-Neu für dich: KaiScribe liest auch in der Ordi dein ganzes Diktat, mit deiner Wortlautliste und den gelernten Hörfehlern. Was du von Hand änderst, bleibt.
-Wartezeit: Nach jeder Pause steht sofort ein Befund da, die geordnete Fassung kam im Test meist nach 3 bis 7 Sekunden. Nach 20 Sekunden ohne Antwort bleibt der erste Befund mit einem Hinweis stehen.
-Noch unsicher: In etwa 1 von 20 Testfällen kam „Befund nicht sicher geordnet – bitte prüfen“. Diese Befunde bitte genau lesen.
-Vorerst nur in der Übung: Grade aus Maßen (z. B. Weber, Meyerding), BI-RADS-Auswahl, Befundkonstanz bei der Mammographie, Befund aus der Vidierliste ändern.
-Abschalten geht ohne neue Version: Schreib Hermes „ganzes Diktat Ordi aus“.
+Die neue Version (3.35.126) ist geprüft und läuft seit heute in der Übung. In der Ordi ist sie noch nicht, der Tausch ist für Mo, 4.1., ab 17:35 geplant.
+In deinen Übungsfällen seit 26.12. ging mit der neuen Version nichts Diktiertes verloren. Einen Teil davon haben wir ohne KI nachgerechnet.
+Neu: Derselbe Normalsatz steht nicht mehr doppelt, und neben „Befundkonstanz“ steht kein „Regelrechte Darstellung“ mehr. Noch offen: Bei LWS mit Funktionsaufnahmen und beim Thorax fehlt manchmal ein Normalsatz.
+Deine Wortlautliste liegt für die Ordi bereit und wird jeden Morgen um 06:40 aufgefrischt.
