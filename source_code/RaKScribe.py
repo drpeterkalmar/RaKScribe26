@@ -6060,7 +6060,7 @@ class RaKScribeApp(ctk.CTk):
         beginn = time.monotonic()
 
         def kein_gemini(_p, _s=None):
-            raise RuntimeError("kein Gemini")            # Peter 23.11.2026 (ohne-gemini): nie Gemini-Rückfall → ohne KI
+            raise _nbs.KeineKI("kein Gemini")            # Peter 23.11.2026 (ohne-gemini): nie Gemini-Rückfall → ohne KI
 
         def modell(prompt, system, p=None):
             if weiche is None or weiche.anbieter != "anthropic" or getattr(weiche, "sender", None) is None:
@@ -6361,6 +6361,8 @@ class RaKScribeApp(ctk.CTk):
             log_exception("[SEITE] Leistungsseite nicht geprüft")
         s = getattr(self, "_nb", None)
         gp = s.ganz_pruefen() if s is not None else []      # ganzes-diktat-n1 → Schreibraum
+        if s is not None and s.ganz and isinstance(getattr(self, "_cas_nachvollzug", None), dict):    # Weg, wie er jetzt hinausgeht
+            self._cas_nachvollzug["modell"] = f"nur_befund (ganzes Diktat: {(getattr(s.stand, 'ganzes_diktat', None) or {}).get('weg') or '-'})"
         offen = s is not None and s.ganz and (getattr(s.stand, "ganzes_diktat", None) or {}).get("weg") in ("wartet", "ohne_ki", "alt")
         if offen and gp:                     # ganzes-diktat-ordi-n1: nicht fertig geordnet → Prüfzeile, Ziel Schreibraum
             self._nb_eol_pruef = list(gp)

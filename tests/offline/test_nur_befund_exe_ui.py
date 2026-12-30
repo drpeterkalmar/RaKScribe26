@@ -11,6 +11,8 @@ Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich b
  7  kp → alte Ansicht; Mammo → Nur-Befund-Gerüst (§14, Schalter mammo_geruest leer → alte Ansicht); zentraler
     Schalter rg=aus → alte Ansicht
  8  Notausgang ⋯ → „Alte Ansicht“ (Schalter geschrieben, sofort alt, nächster Fall alt) und Sprachbefehl „alte Ansicht“
+12  Ganzes Diktat in der Ordi (kaiscribe-ganzes-diktat-ordi-n1): Befund sofort, KI ordnet nach, EOL höchstens bis zur Frist,
+    zweites EOL sofort, Handänderung bleibt, KI-Ausfall. Teile 1–11 laufen mit der Rückweg-Datei {"rg": "aus"}.
  9  Fehler beim Einarbeiten → Abschnitt wörtlich angehängt (nichts geht verloren)
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_nur_befund_exe_ui.py"""
 import json
@@ -55,6 +57,11 @@ mod.CFG.geruest_aus = []
 mod.CFG.nur_befund = None
 mod.CFG.nur_befund_datei = SCHALTER
 mod.CFG.nur_befund_ziel_datei = ZIEL
+GANZ = os.path.join(DATEN, "ganzes_diktat.json")
+with open(GANZ, "w", encoding="utf-8") as f:
+    json.dump({"rg": "aus"}, f)
+mod.CFG.ganzes_diktat_datei = GANZ
+mod.CFG.befund_texte_datei = "aus"
 mod.CFG.schreibraum = "an"   # kaiscribe-schreibraum-umschalter-n1: Umschalter an (Teil 6b prüft „aus“)
 mod.CFG.team_ordner = tempfile.mkdtemp(prefix="rks_nb_team_")
 mod.CFG.lauf_ordner = os.path.join(tempfile.mkdtemp(prefix="rks_nb_laeufe_"), "laeufe")
@@ -591,6 +598,152 @@ check("11: neuer Fall → Diktat des vorigen Falls ist weg (nie mitprotokolliert
 app._nb_diktat, app._nb_protokolliert = "alt", False
 oeffnen(app, "20261215034", "n34", KNIE)
 check("11: Fallwechsel leert _nb_diktat", app._nb_diktat == "")
+
+# ───── 12. ganzes Diktat in der Ordi (kaiscribe-ganzes-diktat-ordi-n1, Georg 26.12.2026 „Bezüglich Ordi ja“) ─────
+import threading  # noqa: E402
+sys.path.insert(0, str(HIER.parents[1] / "tools" / "uebung"))
+import soll_faelle as SF  # noqa: E402
+
+os.remove(GANZ)
+FALL = next(f for f in SF.faelle_lesen() if f["id"] == "GANZ-RH25-EIN-PUNKT")
+SOLL_T = "7. bis 9. Rippe rechts"
+
+
+class Ki:
+    """KI-Weiche als Attrappe: antwortet erst, wenn „los“ gesetzt ist; fehler = Ausfall."""
+    anbieter, sender, namen, zuletzt = "anthropic", object(), [], "attrappe"
+
+    def __init__(self):
+        self.los, self.rufe, self.fehler = threading.Event(), 0, None
+
+    def __call__(self, prompt, *_a, **_k):
+        self.rufe += 1
+        self.los.wait(15)
+        if self.fehler:
+            raise self.fehler
+        return SF.attrappe("\n".join(z for z in prompt.split("\n") if not z.startswith("[Anweisung] Befund neu ordnen")))
+
+    def name(self):
+        return "attrappe"
+
+
+def fall12(nr, aid, text=None, ki=None):
+    global app
+    mod.KI_GEN = ki = ki or Ki()
+    app = neue_app()
+    oeffnen(app, nr, aid, FALL["leistungen"])
+    DIKTAT[0] = text or FALL["ereignisse"][0]["text"]
+    app.toggle_recording()
+    aufnehmen(app)
+    app.toggle_recording()
+    bis_ruhe(app)
+    return ki
+
+
+def gesendet(aid):
+    a = antwort(aid)
+    return a, (open(a["text_datei"], encoding="utf-8").read() if a.get("text_datei") else "")
+
+
+def stand12():
+    return (app._nb.stand.ganzes_diktat or {}).get("weg") if app._nb is not None else None
+
+
+alt_gen = mod.KI_GEN
+ki = fall12("20261230001", "g1")
+regel = app.result_text.text
+check("12: Fall rechnet mit dem ganzen Diktat, Befund steht sofort da, KI läuft im Hintergrund, Diktat frei",
+      app._nb.ganz and SOLL_T in regel and stand12() == "wartet" and ki.rufe == 1 and app._job.zustand == "READY", (stand12(), ki.rufe, regel))
+ki.los.set()
+S.pump(app, lambda: stand12() == "neu", 5)
+check("12: Antwort da → Befund wie in der Übung", stand12() == "neu" and SF.norm(app.result_text.text).split("## Ergebnis")[1]
+      == SF.norm(FALL["soll"]).split("## Ergebnis")[1] and "Kallusbildung" in bef(app.result_text.text), app.result_text.text)
+app.befund_fertig()
+S.pump(app, lambda: antwort("g1").get("status") == "fertig", 4)
+a, txt = gesendet("g1")
+check("12: EOL → Befund an CAS, keine Prüfzeile, Weg im Nachvollzug", a.get("status") == "fertig" and not a.get("pruefzeilen")
+      and a.get("ziel") == "vidierliste" and "ganzes Diktat: neu" in (a.get("nachvollzug") or {}).get("modell", ""), a)
+
+ki = fall12("20261230002", "g2")
+app.befund_fertig()
+S.pump(app, lambda: False, 0.3)
+check("12: EOL, während die KI rechnet → vorgemerkt, nichts gesendet", app._nb is not None and app._nb.eol.vorgemerkt and antwort("g2").get("status") != "fertig")
+ki.los.set()
+S.pump(app, lambda: antwort("g2").get("status") == "fertig", 5)
+a, txt = gesendet("g2")
+check("12: … geht von selbst mit dem geordneten Befund hinaus", a.get("status") == "fertig" and not a.get("pruefzeilen") and SOLL_T in txt, a)
+
+ki = fall12("20261230003", "g3")
+regel = app.result_text.text
+app.befund_fertig()
+S.pump(app, lambda: False, 0.2)
+app._nb.ki_bis = time.monotonic() - 1
+app._nb_frist_um(app._nb, app._nb._ki_lauf)
+S.pump(app, lambda: antwort("g3").get("status") == "fertig", 4)
+a, txt = gesendet("g3")
+check("12: Frist um → EOL geht mit dem Befund, der dasteht, Prüfzeile, Ziel Schreibraum", a.get("status") == "fertig" and SOLL_T in txt
+      and a.get("ziel") == "schreibraum" and len(a.get("pruefzeilen") or []) == 1 and "⚠" not in txt, a)
+ki.los.set()
+S.pump(app, lambda: False, 0.5)
+check("12: Antwort nach dem Absenden ändert nichts mehr", app._nb is None and not app.result_text.text.strip(), app.result_text.text)
+
+ki = fall12("20261230004", "g4")
+app.befund_fertig()
+S.pump(app, lambda: False, 0.1)
+app.befund_fertig()
+S.pump(app, lambda: False, 0.2)
+check("12: Doppelklick auf EOL sendet nicht versehentlich", antwort("g4").get("status") != "fertig")
+app._nb_eol_seit -= 2
+app.befund_fertig()
+S.pump(app, lambda: antwort("g4").get("status") == "fertig", 4)
+check("12: zweites EOL → geht sofort so hinaus, Prüfzeile", antwort("g4").get("status") == "fertig" and antwort("g4").get("pruefzeilen"), antwort("g4"))
+ki.los.set()
+
+ki = fall12("20261230005", "g5")
+app.result_text.text += " Von Hand."
+hand = app.result_text.text
+ki.los.set()
+S.pump(app, lambda: not app._nb.ki_laeuft(), 5)
+S.pump(app, lambda: False, 0.3)
+check("12: spätes Ergebnis nie über eine Handänderung", app.result_text.text == hand, app.result_text.text)
+app.befund_fertig()
+S.pump(app, lambda: antwort("g5").get("status") == "fertig", 4)
+a, txt = gesendet("g5")
+check("12: … und sie geht so hinaus", "Von Hand." in txt, a)
+
+ki = fall12("20261230006", "g6")
+regel = app.result_text.text
+ki.fehler = mod._la.OhneKi("Schlüssel", "beschreibung")
+ki.los.set()
+S.pump(app, lambda: stand12() == "ohne_ki", 5)
+check("12: KI-Ausfall → bisheriger Befund bleibt, Prüfzeile", stand12() == "ohne_ki" and app.result_text.text == regel, (stand12(), app.result_text.text))
+ki.fehler = None
+app._nb_leiste("neu_ordnen")
+S.pump(app, lambda: stand12() == "neu", 5)
+check("12: ⟲ Neu ordnen → jetzt geordnet", stand12() == "neu", stand12())
+geordnet = app.result_text.text
+app.toggle_recording()
+aufnehmen(app)
+DIKTAT[0] = "Kein Pneumothorax."
+app.toggle_recording()
+bis_ruhe(app)
+S.pump(app, lambda: not app._nb.ki_laeuft(), 5)
+check("12: danach weiter diktieren geht, nichts verloren", "Pneumothorax" in app.result_text.text and SOLL_T in app.result_text.text, app.result_text.text)
+app._nb_leiste("rueckgaengig")
+S.pump(app, lambda: not app._nb.ki_laeuft(), 5)
+S.pump(app, lambda: False, 0.2)
+check("12: ↶ Rückgängig → wieder der Befund davor", app.result_text.text == geordnet, app.result_text.text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+
+ki = Ki()
+mod.KI_GEN = ki
+app = neue_app()
+oeffnen(app, "20261230007", "g7", FALL["leistungen"], benutzer="kp")
+check("12: kp unverändert (kein ganzes Diktat, kein Aufruf)", not (app._nb is not None and app._nb.ganz) and not ki.rufe)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+mod.KI_GEN = alt_gen
 
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",
