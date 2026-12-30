@@ -8,6 +8,7 @@
  K  KI-Ausfall, Wiederholungen, zweiter Aufruf daneben, derselbe Auftrag nie doppelt.
  R  Rückweg „aus“ = regelbasierter Weg; kp unverändert; nur Mammo/DEXA → wie bisher.
  W  Wortlautliste (befund_texte_rg.json): laden, unverändert = dasselbe Objekt, kaputt/fehlt → letzter guter Stand.
+ X  Auszug der Wortlautliste aus dem Übungsstand: verlustfrei, nie durch eine leere Liste ersetzt.
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_ganzes_diktat_ordi.py"""
 import json
 import multiprocessing as mp
@@ -255,6 +256,31 @@ def main():
         pathlib.Path(echt).write_text(json.dumps(dict(q, arzt="kp")), encoding="utf-8")
         check("W Datei eines anderen Arztes wird nicht genommen", NBS.texte_laden(p, "rg") is a)
         check("W „aus“ → keine", NBS.texte_laden("aus", "rg") is None)
+
+    # ── X Auszug (tools/uebung/befund_texte_export.py): Übungsstand → Datei → EXE, inhaltsgleich ──
+    import befund_texte_export as BX
+    import wortlaut_modul as WM
+    import wortlaut_texte as WT
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "wortlaut"))
+        WM.liste()
+        keys = sorted(WT.daten()["zeilen"])[::7]
+        pathlib.Path(td, "wortlaut", "rg.json").write_text(json.dumps({"zeilen": {k: {"ok": True} for k in keys}}), encoding="utf-8")
+        q, ziel = WM.befund_quelle(td, "rg"), os.path.join(td, "aus.json")
+        rc = BX.schreiben(q, ziel, stand="2026-12-30T10:00:00")
+        geladen = NBS.texte_laden(ziel, "rg")
+        check("X geladen = Quelle der Übung (nichts verloren)", rc[0] == 0 and q["texte"] and geladen == q, (rc, len(q["texte"])))
+        check("X gleicher Inhalt in anderer Reihenfolge → nicht neu geschrieben",
+              BX.schreiben(dict(q, texte=q["texte"][::-1]), ziel)[1].startswith("aktuell"))
+        check("X --pruefen erkennt Abweichung, schreibt nicht", BX.schreiben(dict(q, texte=q["texte"][1:]), ziel, pruefen=True)[0] == 1
+              and NBS.texte_laden(ziel, "rg") is geladen)
+        check("X leere/geschrumpfte Liste ersetzt die gute nie", BX.schreiben(dict(q, texte=[]), ziel)[0] == 3
+              and BX.schreiben(dict(q, texte=q["texte"][:3]), ziel)[0] == 3 and NBS.texte_laden(ziel, "rg") is geladen)
+        try:
+            BX.auszug(dict(q, neu=1))
+            check("X unbekanntes Feld fällt auf", False)
+        except ValueError:
+            check("X unbekanntes Feld fällt auf", True)
 
 
 if __name__ == "__main__":
