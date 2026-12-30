@@ -24,14 +24,22 @@ Karten #969 und #973. Alles gilt nur in der Übung für rg; kp und Ordi bleiben 
 - 176 Offline-Tests: rot nur `test_ibl_altfall` und `test_untersuchungen_ruecklauf`, beide auch auf main rot. Ebenso schon vorher auf main: `soll_faelle.py` meldet 12 Normalsatz- und 13 Nummern-Hinweise.
 
 ## Nicht geprüft
-- Browser, echte KI, Freigabe und Parität: laufen am Mac im Folgeauftrag `kaiscribe-handsatz-wortlaut-n1-einspielen`. Dort auch der Live-Beleg und das Schließen der Karten.
+- Echte KI (im Browser-Beleg durch eine feste Antwort ersetzt).
+
+## Live-Beleg in der Übung (30.12.2026, Job kaiscribe-handsatz-wortlaut-n1-einspielen)
+3.35.124 war schon live (Freigabe aus dem Auftrag davor), daher keine zweite Freigabe und kein Einspielen. Browser an der laufenden Übung, erfundene Diktate, speichernde Aufrufe gesperrt (keiner kam vor).
+- a) HWS: Handsatz steht nach zwei Diktaten noch da; von Hand gelöscht bleibt er weg.
+- b) Widersprechender Handsatz bleibt, der Hinweis nennt ihn.
+- c) Hüft-TEP: Satz zu den Lockerungszeichen beim Öffnen da, kein „von Hand geändert“ mitgeschickt.
+- d) Ventralverschiebung genau einmal, Bandscheibensatz vor den Weichteilen; Symphyse, Trochanter, Sprunggelenk, Patella, Tuberculum, Befundkonstanz greifen.
+- e) kp: HWS-Fall öffnet wie gewohnt; drei Fälle gegen 3.35.118 verglichen, nur die Versionsnummer des Gerüsts ist anders.
+- Karten #969 und #973 geschlossen. Im Lehrbuch gibt es keine `hw-`Regeln, nichts umzustellen.
 
 ## Bekannt
 - „Gelenkerguss im Kniegelenk“: Im Befund steht der ausführliche Haussatz (Recessus suprapatellaris), nicht das bestätigte „<Grad> Gelenkerguss.“. Der Grad steht im Ergebnis. Nicht geändert, war nicht Teil der Karte.
 
 ## Abschluss
-In der Übung sind zwei Fehler behoben, sie sind aber noch nicht eingespielt.
-Ein von dir eingefügter Normalsatz bleibt beim nächsten Diktat stehen; widerspricht er dem Diktat, steht ein Hinweis dabei.
-Deine bestätigten Texte greifen jetzt auch bei Anterolisthese, Symphyse, Sprunggelenk, Trochanter, Patella, Tuberculum und „Unverändert zur Voruntersuchung“.
-Alle 1583 Prüffälle stimmen, kp und Ordi bleiben gleich.
-Einspielen und Probe im Browser sind als eigener Auftrag eingereiht.
+In der Übung bleibt ein von Hand eingefügter Satz jetzt beim nächsten Diktat stehen; widerspricht er dem Diktat, steht ein Hinweis dabei.
+Die bestätigten Texte greifen auch bei Anterolisthese, Symphyse, Sprunggelenk, Trochanter, Patella, Tuberculum und „Unverändert zur Voruntersuchung“.
+Belegt im Browser an Version 3.35.124 mit erfundenen Diktaten (ohne echte KI); kp ist unverändert.
+Offen ist dazu nichts, die Karten 969 und 973 sind geschlossen.
