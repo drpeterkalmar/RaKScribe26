@@ -45,6 +45,7 @@ OHNE = {
     ("kompakt", "lampe_text"): "Lämpchen", ("kompakt", "pruefzeilen"): "liest Prüfzeilen",
     # kaiscribe-senf-korrigieren-pruefzeile-n1: EOL trennt nur „⚠“-Zeilen ab (Text sonst unverändert, schon abgeglichen)
     ("nur_befund", "handsatz_an"): "Schalter",
+    ("nur_befund", "texte_vorarbeit"): "löst Ansagen/Aufzählungen im Diktat auf, der Befund entsteht danach in fall_rendern",
     ("nur_befund", "pruefzeilen"): "liest Prüfzeilen", ("nur_befund", "pruef_notiz"): "Notiz-Format",
     ("nur_befund", "ansagen"): "löst Ansagen im Diktat auf (senf-ansage-prueffaelle-n1), der Befund entsteht danach in fall_rendern",
     ("nur_befund", "mammo_anzeige"): "nimmt nur die Zeile „Vorbefund vom … übernommen“ aus dem fertigen Text (mammo-befundkonstanz-n1)",
@@ -57,6 +58,9 @@ OHNE = {
     ("kompakt", "einfuegungen_anwenden"): "fügt nur die Prüfzeilen von senf_nachtrag ein",
     ("kompakt", "wert_setzen"): "ACR/BI-RADS-Wert (Mammographie, eigene Regeln §14)",
     ("kompakt", "kette_anzeige"): "nur Format (Nummern, Leerzeilen) eines Stands der Kette (Abgleich davor)",
+    # kaiscribe-ganzes-diktat-ordi-n1: gerechnet wird in Sitzung/fall_rendern
+    ("nb_sitzung", "KeineKI"): "Fehlerklasse", ("nb_sitzung", "ganz_schalter"): "Schalter-Datei",
+    ("nb_sitzung", "texte_laden"): "liest die Wortlautliste",
     ("nb_sitzung", "alte_ansicht_heraus"): "Ansicht", ("nb_sitzung", "ansicht_an"): "Schalter",
     ("nb_sitzung", "ereignis_aus"): "Leisten-Ereignis", ("nb_sitzung", "leiste"): "Leiste",
     ("nb_sitzung", "leisten_text"): "Leiste", ("nb_sitzung", "marke_aus"): "Marke", ("nb_sitzung", "marken"): "Marken",

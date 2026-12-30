@@ -82297,6 +82297,70 @@
    "soll_hinweise": [
     "Hüftgelenk in 2 Ebenen: Seite weder in der CAS-Leistung noch im Diktat – bitte prüfen (wird nicht geraten)"
    ]
+  },
+  {
+   "id": "GANZ-ORDI-RIPPEN",
+   "herkunft": "Georg Riegler 26.12.2026 09:15 („Bezüglich Ordi ja“) – kaiscribe-ganzes-diktat-ordi-n1; läuft in der Übung und in tests/offline/test_ganzes_diktat_ordi.py durch die EXE-Sitzung: gleicher Text",
+   "regeln": [
+    "ganzes-diktat-ordi"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "ripr",
+     "text": "Rippen re.",
+     "appc": "1.1.0.3-5-3",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "knöcherner_hemithorax",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "999999999048",
+     "mammo": null
+    }
+   ],
+   "ibl": [],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "non-rezente Fraktur der 7. bis 9. Rippe rechts mit Kallusbildung Punkt keine wesentliche Pseudarthrose"
+    }
+   ],
+   "ganz": [
+    {
+     "diktat": "Non-rezente Fraktur der 7. bis 9. Rippe rechts mit Kallusbildung.\nKeine wesentliche Pseudarthrose.",
+     "antwort": {
+      "abschnitte": {
+       "A": {
+        "befund": [
+         "Fraktur der 7. bis 9. Rippe rechts mit Kallusbildung, keine wesentliche Pseudarthrose.",
+         "Ansonsten ist das dargestellte Thoraxskelett nach Form, Anzahl und Stellung der Rippen ordnungsgemäß.",
+         2,
+         "Mineralgehalt und Knochenstruktur sind im Übrigen regelrecht.",
+         "Ansonsten glatte und scharfe Begrenzung der Kortikalis ohne Hinweis auf pathologische Konturunterbrechung.",
+         "Im Übrigen normale Breite der Kompakta.",
+         6,
+         7,
+         8
+        ],
+        "ergebnis": [
+         "Nonrezente Fraktur der 7. bis 9. Rippe rechts mit Kallusbildung, ohne wesentliche Pseudarthrose."
+        ]
+       }
+      },
+      "gehoert": [],
+      "pruefen": []
+     }
+    }
+   ],
+   "soll": "## Knöcherner Hemithorax rechts\n\n## Befund\nFraktur der 7. bis 9. Rippe rechts mit Kallusbildung, keine wesentliche Pseudarthrose. Ansonsten ist das dargestellte Thoraxskelett nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Mineralgehalt und Knochenstruktur sind im Übrigen regelrecht. Ansonsten glatte und scharfe Begrenzung der Kortikalis ohne Hinweis auf pathologische Konturunterbrechung. Im Übrigen normale Breite der Kompakta. Anatomisch normale Form der Kostovertebral- bzw. Kostotransversalgelenke. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nNonrezente Fraktur der 7. bis 9. Rippe rechts mit Kallusbildung, ohne wesentliche Pseudarthrose.",
+   "soll_ganz": {
+    "weg": "neu"
+   },
+   "soll_texte": "## Knöcherner Hemithorax rechts\n\n## Befund\nFraktur der 7. bis 9. Rippe rechts mit Kallusbildung, keine wesentliche Pseudarthrose. Ansonsten ist das dargestellte Thoraxskelett nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Mineralgehalt und Knochenstruktur sind im Übrigen regelrecht. Ansonsten glatte und scharfe Begrenzung der Kortikalis ohne Hinweis auf pathologische Konturunterbrechung. Im Übrigen normale Breite der Kompakta. Ansonsten anatomisch normale Form der Kostovertebral- bzw. Kostotransversalgelenke. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nNonrezente Fraktur der 7. bis 9. Rippe rechts mit Kallusbildung, ohne wesentliche Pseudarthrose."
   }
  ]
 }

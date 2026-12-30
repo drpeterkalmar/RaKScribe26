@@ -116,20 +116,6 @@ def leer(kuerzel):
     return {"arzt": str(kuerzel or "").strip().lower(), "texte": [], "regeln": [], "hoerfehler": []}
 
 
-def vorarbeit(nb, ereignisse, leistungen, senf):
-    """Vorarbeit mit den bestätigten Texten → (Ereignisse, Ansage-Hinweise). EIN Weg für Übung (befund_kette) und EXE
-    (nb_sitzung, kaiscribe-ganzes-diktat-ordi-n1); QUELLE ist gesetzt."""
-    import normalgeruest as ng      # noqa: PLC0415
-    import satz_bibliothek as sb    # noqa: PLC0415
-    lt = " ".join(str((x or {}).get("text") or "") for x in leistungen or [])
-    ereignisse, ansage_h = nb.ansagen(ereignisse, lt, senf, list(leistungen or []))   # senf-ansage-prueffaelle-n1
-    ereignisse = befehl_ausfuehren(ereignisse, lt)
-    tx = "Thorax in 2 Ebenen" if re.search("thorax", lt, re.I) else ""                 # wortlaut-zusammenfassen-n1: je Diagnose einzeln
-    ereignisse = auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt) or tx and (
-        sb.klassifikation(x, tx) or ng.emphysem_wortlaut(x, tx) and {"id": "emphysem"}))
-    return ereignisse, ansage_h
-
-
 def regeln():
     """Wahl „bleibt/fällt weg“ der bestätigten Zeilen als Einträge für wortlaut_regeln."""
     aus = []

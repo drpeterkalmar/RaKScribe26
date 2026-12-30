@@ -427,12 +427,12 @@ class Sitzung:
                 leist = (self.neu or {}).get("leistungen") or self.leistungen
 
                 def vb(evs):
-                    evs, h = bt.vorarbeit(nb, evs, leist, self.senf)
+                    evs, h = nb.texte_vorarbeit(evs, leist, self.senf)
                     hinweise.extend(h)
                     return evs
                 st = self._rechnen(ereignisse, basis, vorbereiten=vb)
             else:
-                evs, h = bt.vorarbeit(nb, [dict(e) for e in ereignisse], self.leistungen, self.senf)
+                evs, h = nb.texte_vorarbeit([dict(e) for e in ereignisse], self.leistungen, self.senf)
                 hinweise.extend(h)
                 st = self._rechnen(evs, basis)
         dazu = [h for h in dict.fromkeys(hinweise) if h not in (st.hinweise or [])]

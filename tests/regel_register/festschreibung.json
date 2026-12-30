@@ -62,6 +62,7 @@
   "freigabe-erst-nach-soll",
   "fuss-gelenkwinkel-material",
   "fuss-stellung-kopplung",
+  "ganzes-diktat-ordi",
   "ganzes-diktat-struktur",
   "georg-abstufung-etage",
   "georg-anmerkung",
@@ -6870,6 +6871,10 @@
   },
   "HW-TEP-1": {
    "fp": "7d73b361d47ffcb9",
+   "vermerk": ""
+  },
+  "GANZ-ORDI-RIPPEN": {
+   "fp": "0241e0d18e6293f8",
    "vermerk": ""
   }
  },

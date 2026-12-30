@@ -1591,6 +1591,19 @@ def ansagen(ereignisse, titel, senf=None, leistungen=None):
                       lambda t: [(s, b.art if b is not None else "") for s in saetze(t, teilen=False) for b in [befehl(s)]])
 
 
+def texte_vorarbeit(ereignisse, leistungen, senf):
+    """Vorarbeit mit den bestätigten Texten → (Ereignisse, Ansage-Hinweise). EIN Weg für Übung (befund_kette) und EXE
+    (nb_sitzung, kaiscribe-ganzes-diktat-ordi-n1); befund_texte.QUELLE ist gesetzt."""
+    import befund_texte as bt    # noqa: PLC0415
+    lt = " ".join(str((x or {}).get("text") or "") for x in leistungen or [])
+    ereignisse, ansage_h = ansagen(ereignisse, lt, senf, list(leistungen or []))   # senf-ansage-prueffaelle-n1
+    ereignisse = bt.befehl_ausfuehren(ereignisse, lt)
+    tx = "Thorax in 2 Ebenen" if re.search("thorax", lt, re.I) else ""                 # wortlaut-zusammenfassen-n1: je Diagnose einzeln
+    ereignisse = bt.auflisten(ereignisse, lt, lambda x: sb.klassifikation(x, lt) or tx and (
+        sb.klassifikation(x, tx) or ng.emphysem_wortlaut(x, tx) and {"id": "emphysem"}))
+    return ereignisse, ansage_h
+
+
 def senf_stt_hinweise(senf, leistungen=None, max_n=60):
     """STT-Hinweisliste aus den Senf-Fachwörtern (Phrasen für die Spracherkennung): Hauptwörter ≥ 6 Zeichen und
     Fachbegriffe der Senf-Punkte, je einmal, höchstens max_n. Ohne Befundinhalt außerhalb dieses Falls."""
