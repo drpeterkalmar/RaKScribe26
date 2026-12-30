@@ -3478,6 +3478,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                                            weg=[op[1] for op in ops if op[0] in ("streiche", "ersetzen", "wort_weg") and isinstance(op[1], str)] + ws_weg)
         gek = gek + w_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h
+    if g_erg is not None and g_erg.intern:     # erst hier: die Sperre holt Normalsätze zurück, die die KI schon umschrieben hat
+        intern_neu = gd.doppelt_raus(intern_neu, list(dikt) + trotz)
     if df is not None and intern_neu.strip() and ng._uebungstexte_an():      # Georg 28.12.2026: „Bild wie bei“, „Suspekt auf …“, „Kompatibel mit“, direkt
         intern_neu, f_neu, f_pz = df.anwenden(intern_neu, hf_dikt, intern, ergaenzen=not any(op[0] in ("streiche", "wort_weg", "erg_zeile") for op in ops))
         gek, nd_pz = gek + f_neu, nd_pz + f_pz

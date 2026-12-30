@@ -211,5 +211,30 @@ if node:
 else:
     print("– E11 übersprungen (kein node)")
 
+# ── E Nichts doppelt (kaiscribe-ganzes-diktat-ordi-n1-uebung, echte KI-Antworten vom 30.12.2026) ──
+def mit_antwort(fid, antwort):
+    f = next(x for x in SF.faelle_lesen() if x["id"] == fid)
+    FAELLE[fid] = dict(f, ibl=f.get("ibl") or [])
+    return lauf(fid, lambda _p, _n: antwort)[0]
+
+
+_t = "## Hüftgelenk rechts in 2 Ebenen\n\n## Befund\nAnsonsten regelrechte Stellung des Hüftkopfes in der Pfanne. Frakturlinie am Femur. " \
+     "Anatomisch normale Form des Hüftgelenkes mit regelrechter Stellung des Hüftkopfes in der Pfanne.\n\n## Ergebnis\nFraktur."
+check("E Normalsatz, der schon in einem anderen steckt, nur einmal", gd.doppelt_raus(_t, ["Fraktur"]).count("Hüftkopfes in der Pfanne") == 1
+      and "## Befund\nFrakturlinie" in gd.doppelt_raus(_t, ["Fraktur"]), gd.doppelt_raus(_t, ["Fraktur"]))
+check("E diktierter Satz bleibt", gd.doppelt_raus(_t, ["Regelrechte Stellung des Hüftkopfes in der Pfanne."]) == _t)
+_t = "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nIm Vergleich zur Voruntersuchung vom 3.5.2025 Befundkonstanz. Vergleich zur " \
+     "Voruntersuchung vom 3.5.2025: Normale Lordose der Lendenwirbelsäule.\n\n## Ergebnis\nIm Vergleich zur Voruntersuchung vom 3.5.2025 " \
+     "Befundkonstanz.\nRegelrechte Darstellung der LWS."
+check("E Befundkonstanz: eine Vergleichszeile, kein „Regelrechte Darstellung“ daneben", gd.doppelt_raus(_t, ["Unverändert zur Voruntersuchung vom 3.5.2025."]) ==
+      _t.replace("Vergleich zur Voruntersuchung vom 3.5.2025: ", "").replace("\nRegelrechte Darstellung der LWS.", ""),
+      gd.doppelt_raus(_t, ["Unverändert zur Voruntersuchung vom 3.5.2025."]))
+check("E „regelrecht“ diktiert → bleibt im Ergebnis", "Regelrechte Darstellung" in gd.doppelt_raus(_t, ["LWS regelrecht, unverändert."]))
+_st = mit_antwort("KE-SELTEN-BESCHREIBUNG-GEGEN-6", json.dumps({"abschnitte": {"A": {"befund": [
+    "Intertrochantäre Frakturlinie am proximalen Femur mit Unterbrechung der Kortikalis.", "Ansonsten regelrechte Stellung des Hüftkopfes in der Pfanne.",
+    "Im Übrigen Mineralgehalt und Knochenstruktur regelrecht.", "Ansonsten die kortikalen Randkonturen normal breit, scharf und glatt abgrenzbar.", 5, 6, 7],
+    "ergebnis": ["Intertrochantäre Femurfraktur rechts, AO 31-A3."]}}, "gehoert": [], "pruefen": []}))
+check("E Hüftkopf-Satz nicht doppelt", _st["text"].count("Stellung des Hüftkopfes in der Pfanne") == 1 and "Frakturlinie" in _st["text"], _st["text"])
+
 print("\nFEHLER:", fails)
 sys.exit(1 if fails else 0)

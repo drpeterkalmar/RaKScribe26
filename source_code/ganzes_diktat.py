@@ -1275,6 +1275,51 @@ def _fester_wortlaut(intern, lage):
     return intern
 
 
+_KONSTANZ = re.compile(r"^Im Vergleich zur Voruntersuchung\b(?P<vom>[^:]*?)\s+Befundkonstanz\.$", re.I)
+_VERGLEICH_KOPF = re.compile(r"^Vergleich zur Voruntersuchung\b(?P<vom>[^:]*):\s*", re.I)
+_UEBRIG = re.compile(r"^(?:im [üu]brigen|ansonsten),?\s+", re.I)
+_NORMAL_KERN = re.compile(r"^(?:regelrecht|normal|unauffällig|ordnungsgemäß)", re.I)
+
+
+def _woerter(s):
+    """Wortfolge ohne Beugung („Regelrechte“ = „regelrechter“)."""
+    return " " + " ".join(re.sub(r"(?:e[nmrs]?|s)$", "", w) for w in re.findall(r"[\wäöüß]+", s.lower())) + " "
+
+
+def doppelt_raus(intern, diktat):
+    """kaiscribe-ganzes-diktat-ordi-n1-uebung: Aussagen, die im selben Abschnitt schon stehen, nicht noch einmal – Normalsatz
+    der KI, der wörtlich in einem anderen Satz steckt; „Vergleich zur Voruntersuchung …:“ und „Regelrechte Darstellung …“
+    neben „Im Vergleich zur Voruntersuchung … Befundkonstanz.“. Diktiertes bleibt immer."""
+    dikt, pos = _woerter(" ".join(diktat)), 0
+    for t in _teile(intern):
+        i = intern.find("## " + t["titel"], pos) if t["titel"] else pos
+        if i < 0:
+            continue
+        pos = i + 3
+        e = re.search(r"(?m)^## (?!Befund|Ergebnis)", intern[pos:])
+        ende = pos + e.start() if e else len(intern)
+        bef, sep, erg = intern[i:ende].partition("## Ergebnis")
+        for s in t["befund"]:
+            kern = _UEBRIG.sub("", s)
+            w = _woerter(kern)
+            if w.count(" ") >= 6 and _NORMAL_KERN.match(kern) and w not in dikt and any(
+                    z != s and w in _woerter(z) and not re.search(r"\b(?:kein\w*|nicht)\b", z, re.I) for z in t["befund"]):
+                bef = re.sub(r" ?" + re.escape(s), "", bef, count=1)
+                bef = re.sub(r"(?m)^ (?=[A-ZÄÖÜ])", "", bef)
+        k = next((m for m in map(_KONSTANZ.match, t["befund"] + t["ergebnis"]) if m), None)
+        if k:
+            for s in t["befund"]:
+                m = _VERGLEICH_KOPF.match(s)
+                if m and m.group("vom").strip() == k.group("vom").strip():
+                    bef = bef.replace(s, s[m.end():], 1)
+            if any(_KONSTANZ.match(s) for s in t["ergebnis"]) and "regelrecht" not in dikt:
+                for s in t["ergebnis"]:
+                    if s.startswith("Regelrechte Darstellung"):
+                        erg = re.sub(r"[ \n]?" + re.escape(s), "", erg, count=1)
+        intern = intern[:i] + bef + sep + erg + intern[ende:]
+    return intern
+
+
 def schritt(lage, antworten, nachlauf, alt_intern):
     """lage + antworten → Ergebnis. nachlauf(intern, neue Sätze) = feste Regeln nach der KI (K&L-Klammer, Schreibweisen,
     Normalsatz-Abgleich) – dieselben wie im regelbasierten Weg."""
