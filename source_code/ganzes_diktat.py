@@ -780,6 +780,8 @@ _DX = re.compile(
     r"variante|anomalie|lockerung|pseudarthrose|gelenkkörper|kardiomegalie|struma|varikose|"
     r"insuffizienz|schiefstand|fehlhaltung|fehlstellung|streckhaltung|osteolyse|enostose|exostose|varus|valgus|impingement)"
     r"(?:n|en|s)?(?:zeichen)?\b", re.I)
+_DX_MEHR = re.compile(r"\b[\wäöüß-]*(?:riss|läsion|malazie|raumforderung|tumor|rundherd|aneurysma|ödem|hämatom|syndrom|morbus)(?:e|en|s|es)?\b", re.I)
+_ERG_NORMAL = re.compile(r"^\s*(?:(?:altersentsprechend\s+)?(?:regelrecht|unauffällig|normal)\w*\b)", re.I)
 _NEG = re.compile(r"\b(?:kein\w*|ohne|nicht|nie|ausschluss|unauffällig\w*)\b", re.I)
 _ORT = (   # Diagnose/Höhe → Titel der richtigen Untersuchung
     (r"\bcoxarthr|\bacetabul|trochanter|labrum|femurkopf|\bhüft", r"hüft|becken|coxa"),
@@ -1045,6 +1047,12 @@ def pruefen(intern, lage, gehoert=()):
         ersatz = [b for a, b in gehoert if w.lower() in a.lower() or a.lower() in w.lower()]
         if not _dx_da(d, alle_erg) and not any(_dx_da(_stamm(x), alle_erg) for x in ersatz):
             _anhaengen(f, "fehlt", f"diktierte Diagnose „{w}“ steht in keinem Ergebnis")
+    erg_s = [s for t in teile for s in t["ergebnis"]]                                           # ganzes-diktat-ordi-n1: Riss diktiert,
+    if erg_s and not anw and not lage.fremd.strip() and all(_ERG_NORMAL.match(s) for s in erg_s):   # im Ergebnis steht nur „Regelrechte …“
+        for x in re.split(r"[,;.:]|\bsowie\b", " . ".join(diktat)):
+            m = _DX_MEHR.search(x)
+            if m and not _NEG.search(x):
+                _anhaengen(f, "fehlt", f"diktierte Diagnose „{m.group(0)}“ steht in keinem Ergebnis")
     im_text = _masse(" ".join(alle_saetze) + " " + lage.fremd)                                  # diktiertes Maß geht nicht verloren
     for i, d in enumerate(diktat):
         spaeter = [x for x in diktat[i + 1:] if _masse(x) and _bezug(x, d)]                     # neu gemessen: die letzte Angabe gilt

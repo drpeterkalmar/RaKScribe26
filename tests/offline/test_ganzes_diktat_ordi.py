@@ -8,6 +8,7 @@
  K  KI-Ausfall, Wiederholungen, zweiter Aufruf daneben, derselbe Auftrag nie doppelt.
  R  Rückweg „aus“ = regelbasierter Weg; kp unverändert; nur Mammo/DEXA → wie bisher.
  W  Wortlautliste (befund_texte_rg.json): laden, unverändert = dasselbe Objekt, kaputt/fehlt → letzter guter Stand.
+ M  „Muskelfaserriss …“ diktiert: der Befund mit „Regelrechte Darstellung“ im Ergebnis gewinnt nie gegen die KI-Antwort.
  X  Auszug der Wortlautliste aus dem Übungsstand: verlustfrei, nie durch eine leere Liste ersetzt.
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_ganzes_diktat_ordi.py"""
 import json
@@ -258,6 +259,15 @@ def main():
         check("W „aus“ → keine", NBS.texte_laden("aus", "rg") is None)
 
     # ── X Auszug (tools/uebung/befund_texte_export.py): Übungsstand → Datei → EXE, inhaltsgleich ──
+    fall = {"leistungen": [{"kurz": "x", "text": "sonografie gastrocnemius medialis rechts", "appc": "", "modalitaet": "Sonographie",
+                            "seite": "rechts", "vorlage": "sonografie_gastrocnemius_medialis", "ohne_vorlage": False, "bekannt": True}],
+            "ereignisse": [{"art": "diktat", "text": "Muskelfaserriss des Musculus gastrocnemius medialis, Pedret 2b."}]}
+    antwort = json.dumps({"abschnitte": {"A": {
+        "befund": [1, 2, 3, "Kontinuitätsunterbrechung von Muskelfasern des M. gastrocnemius medialis.",
+                   "Die übrigen Muskelanteile mit erhaltener regelrechter Faserausrichtung.", 8, 9, 10, 11],
+        "ergebnis": ["Muskelfaserriss des M. gastrocnemius medialis rechts, Typ 2B nach Pedret."]}}, "gehoert": [], "pruefen": []})
+    ist = O.durch(fall, lambda *_a: antwort)[1]["text"].split("## Ergebnis")[-1]
+    check("M diktierter Riss steht im Ergebnis", "Muskelfaserriss" in ist and "Regelrecht" not in ist, ist)
     import befund_texte_export as BX
     import wortlaut_modul as WM
     import wortlaut_texte as WT

@@ -400,7 +400,7 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
         if basis.strip() and "hand" in nb.fall_rendern.__code__.co_varnames:   # Vorschlagszeile nach einer Handänderung
             kw["hand"] = True
         gd = getattr(nb, "gd", None)
-        if gd is not None:        # kaiscribe-ganzes-diktat-n1: Schalter je Ort und angemeldetem Kürzel (Übung an, Ordi aus) – Soll-Fälle = Ordi
+        if gd is not None:        # kaiscribe-ganzes-diktat-n1: Schalter je Ort und angemeldetem Kürzel (Übung und Ordi: rg, sonst aus)
             gd.UEBUNG.set(uebung or False)
             # kaiscribe-gross-schnell-n1: diktiert Georg den Fall eines anderen Arztes (RH23/RH11 = kp-Fälle), gelten beim
             # Einarbeiten SEINE Schalter (Ansagen teilen, Hörfehler, …) – nur für Kürzel mit ganzem Diktat (rg; kp unverändert)
