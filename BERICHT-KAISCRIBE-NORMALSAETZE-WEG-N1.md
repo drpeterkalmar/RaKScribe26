@@ -1,4 +1,4 @@
-# Normalsätze bleiben stehen, wenn ihnen nichts widerspricht (kaiscribe-normalsaetze-weg-n1, 31.12.2026)
+# Normalsätze bleiben stehen, wenn ihnen nichts widerspricht (v3.35.129, kaiscribe-normalsaetze-weg-n1, 31.12.2026)
 
 Auftrag: Peter, Karte #985. Am Stand 3.35.128 nachgestellt, alle drei Fehler waren noch da.
 
