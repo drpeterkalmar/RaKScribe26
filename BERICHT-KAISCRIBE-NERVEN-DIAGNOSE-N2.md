@@ -39,10 +39,17 @@ Alle vier ohne Prüfhinweis und im geforderten Soll.
 - Diktiert Georg in der Übung einen Nervenfall eines anderen Arztes, hängt hinter den richtigen Abschnitten zusätzlich ein allgemeiner Normalabschnitt „Hochauflösende Nervensonographie“. Das war schon vorher so und ist an kaiscribe-nerven-diagnose-n3 übergeben.
 - Andere Nerven (N. radialis usw.) und der Zustand nach CTS-Release sind Auftrag kaiscribe-nerven-diagnose-n3.
 
+## Einspielen und Beleg (kaiscribe-nerven-diagnose-n2-einspielen, 31.12.2026)
+- Freigabe 3.35.130 am Mac um 23:03 grün (Beleg-Zweig `freigabe-3.35.130`): 1629 von 1629 Soll-Fällen, Browser 1107 von 1107, VM-Gate grün.
+- In der Übung live seit 23:18 Uhr. Prüfsummen von 121 Eingabe- und Falldateien vor und nach dem Einspielen gleich. Rückweg: `vm_uebung.py zurueck`.
+- Am Live-Stand nachgerechnet (nur Ja/Nein): 30 von 30 `NA-…`-Fälle grün, RH1 bis RH4 in allen Punkten erfüllt. Bei RH1 gilt das für das Diktat vom 31.12.; das Probediktat vom 28.12. nennt keine Seite und ergibt einen Prüfhinweis. Gegenprobe ohne Übungsarzt (dieselben vier Diktate als kp): gleich wie 3.35.129.
+- Zwei Lehrbuch-Einträge auf aktiv gesetzt (neueste Fassungen gelesen).
+- Ordi: Am Tausch-Auftrag wurde nichts geändert. Er nimmt nach seiner Regel die neueste freigegebene Version. Mit dem ganzen Diktat liest die Ordi für rg dieselbe Wortlautliste, dann wirken die Nerven-Regeln dort ebenfalls.
+
 ## Abschluss
-Beim Nervenschall wird jede Seite für sich gebaut. Thenarast, Motilität und Faserstruktur stehen nur mehr in der Beschreibung.
-RH1: Druckläsion jetzt beim Karpalkanal, links steht „Kein Nachweis eines Karpaltunnelsyndroms links“. RH2: rechts und links haben je eigenen Befund und eigenes Ergebnis, vorher war links leer.
-RH3: Schnapp-Satz weg, Luxation als Punkt 2 im Ergebnis, Loge de Guyon mit 5 mm² und Normwert. RH4: Atrophie und Tendovaginitis stehen im Ergebnis, „Korrigiere …“ wird ausgeführt und nicht mehr geschrieben.
-Alle vier Fälle stimmen in der Nachrechnung.
-Noch nicht in der Übung: Das Einspielen ist als eigener Auftrag eingereiht und startet erst, wenn du 15 Minuten nichts eingibst.
-Offen: RH7 bis RH9 und die anderen Nerven kommen im nächsten Auftrag.
+Seit 31.12. um 23:18 läuft es in der Übung: jede Seite für sich, Thenarast, Motilität und Faserstruktur nur mehr in der Beschreibung.
+RH1: Druckläsion beim Karpalkanal, links „Kein Nachweis eines Karpaltunnelsyndroms links“ (mit deinem Diktat vom 31.12.). RH2: rechts und links je eigener Befund und eigenes Ergebnis.
+RH3: kein Schnapp-Satz mehr, Luxation als Punkt 2, Loge de Guyon mit 5 mm² und Normwert. RH4: drei Ergebnispunkte, „Korrigiere“ wird ausgeführt und nicht geschrieben.
+Deine Eingaben sind unverändert.
+Nimmt der Ordi-Tausch am 4.1. diese oder eine neuere Version, gelten die Nervenregeln für dich auch an der Ordi.
+Offen: die anderen Nerven und weitere Fälle laufen in einem eigenen Auftrag.
