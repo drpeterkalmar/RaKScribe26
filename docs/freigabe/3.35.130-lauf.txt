@@ -1,0 +1,7 @@
+Freigabe-Lauf 3.35.130 rc=0
+[2026-12-31 21:26:59] START pid 1565 Stand f60ee83 VERSION 3.35.130 Python 3.14.10
+[2026-12-31 21:27:15] Browser frei - freigabe.py pruefen startet (Stand f60ee83)
+/private/tmp/wlz130/source_code/diagnose_form.py:112: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  D_("neurom", "D", r"(?:Morton-?\s?)?neurom", "n", "s", pl="(?:Morton-?\s?)?neurome", dpl="n"),
+FREIGABE 3.35.130 FREIGEGEBEN
+[2026-12-31 23:03:05] ENDE pruefen rc=0
