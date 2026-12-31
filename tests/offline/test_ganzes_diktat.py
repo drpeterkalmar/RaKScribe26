@@ -64,10 +64,13 @@ def _s(lage, antworten, nachlauf, alt):
 
 def arten(fid, *ersetzen):
     gd.schritt = _s
+    with F._eingesetzt():
+        import rho_auto  # noqa: PLC0415  Rho-Schlussbefund kommt erst nach dieser Prüfung dazu (Georg 31.12.2026)
+    rho_auto.AN = False
     try:
         st, _ = lauf(fid)
     finally:
-        gd.schritt = _o
+        gd.schritt, rho_auto.AN = _o, True
     t = st["intern"] if "intern" in st else st["text"]
     for a, b in ersetzen:
         assert a in t, (fid, a)

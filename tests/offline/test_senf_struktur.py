@@ -79,7 +79,10 @@ def mit(bloecke, rho=False, hippo=False):
     return z
 
 
-SOLL_SM = [PRUEF, ""] + mit(SOLL_BLOECKE, rho=True) + [VGL, R1]
+# kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026, bis auf Widerruf): im SpeechMagic-Fenster der ganze Rho-Schlussbefund
+# ganz am Ende statt der Kurzangabe im LWS-Ergebnis
+RHO_ENDE = [""] + M._ra.sm_block(9)
+SOLL_SM = [PRUEF, ""] + mit(SOLL_BLOECKE) + [VGL] + RHO_ENDE + [R1]
 SOLL_VOLL = [PRUEF, ""] + mit(SOLL_BLOECKE, rho=True, hippo=True) + [VGL]
 
 z = M.senf_zeilen(ablage(2, True), True)
@@ -88,7 +91,7 @@ check("SpeechMagic = Soll-Bild RH 109: Titel, Leerzeilen, Nebenbefund vor Ergebn
 check("… keine „[SENF]“-Marke vor den Zeilen, kein Kürzel-Kopf, Vergleich genau einmal",
       not any("[SENF" in x or " · " in x for x in z[1]) and sum(x.startswith("Vergleich") for x in z[1]) == 1)
 check("… IB-Lab-Zusatz steht in Befund und Ergebnis des Beckens, kein Sammelblock, keine „nicht genannt“-Zeile",
-      M.senf_zeilen(ablage(2, True), False)[1] == SOLL_VOLL + [R1], "\n".join(M.senf_zeilen(ablage(2, True), False)[1]))
+      M.senf_zeilen(ablage(2, True), False)[1] == [PRUEF, ""] + mit(SOLL_BLOECKE, hippo=True) + [VGL] + RHO_ENDE + [R1], "\n".join(M.senf_zeilen(ablage(2, True), False)[1]))
 zu, t = S.anzeige(ablage(2, True))
 check("Senf-Feld: genau dieselbe Gliederung, ohne Rahmen", zu == "fertig" and t.split("\n") == SOLL_VOLL, t)
 
@@ -197,11 +200,10 @@ t2 = api.texte["E100"].split("\n")
 # als eigene Zeilen in Befund und Ergebnis ihrer Untersuchung, der späte ⚠ ganz nach oben
 v2 = list(SOLL_BLOECKE)
 v2[-1:] = [UEB, v2[-1], UEB]
-v2[4:4] = ["Rho-Score 9/10."]
-check("v2 (Abgleich 2 min später): ⚠ ganz oben, Rho im LWS-Ergebnis, HIPPO in Befund/Ergebnis des Beckens",
-      t2 == ["Diktat vom Arzt.", "", PRUEF, ""] + v2 + [VGL, R1], "\n".join(t2))
+check("v2 (Abgleich 2 min später): ⚠ ganz oben, Rho-Schlussbefund als eigener Block am Ende, HIPPO in Befund/Ergebnis des Beckens",
+      t2 == ["Diktat vom Arzt.", "", PRUEF, ""] + v2 + RHO_ENDE + [VGL, R1], "\n".join(t2))
 check("… nie ein zweiter Rahmen, nichts doppelt", R0 not in t2 and t2.count(R1) == 1 and t2.count(PRUEF) == 1
-      and sum("Rho" in z for z in t2) == 1, t2)
+      and sum("(Rho)" in z for z in t2) == 1, t2)
 takte(40, 1.0)
 check("… weitere Takte fügen nichts mehr ein", api.texte["E100"].split("\n") == t2)
 

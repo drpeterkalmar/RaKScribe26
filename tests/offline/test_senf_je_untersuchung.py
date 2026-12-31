@@ -125,9 +125,9 @@ z = sm(I)
 check("IB Lab/Rho → Sammelblock „IB Lab / Rho:“ nach allen Untersuchungen (Soll-Bild RH 109)",
       z == ("fertig", ["bü:", "Befund: Coxa valga rechts. Coxarthrose li. gering", "Ergebnis:", "1. Coxa valga rechts.",
                        "2. Coxarthrose li. gering.", "Knie:", "Gonarthrose medial", "LWS:", "Osteochondrose L5/S1",
-                       "Ergebnis:", "1. Osteochondrose L5/S1.", "2. Rho-Score 8/10.", "IB Lab: KL 3 re."]), z)
-check("… SM_IBL aktiv: „IB Lab:“ weg, Rho nur im Ergebnis der LWS",
-      sm(I, True)[1][-1] == "2. Rho-Score 8/10.",
+                       "IB Lab: KL 3 re."] + M._ra.sm_block(8)), z)
+check("… SM_IBL aktiv: „IB Lab:“ weg, Rho-Schlussbefund am Ende (Georg 31.12.2026)",
+      sm(I, True)[1][-3:] == M._ra.sm_block(8),
       sm(I, True))
 # Vorrang: IB Lab hat den „unauffällig“-Block des Beckens ersetzt → Block entsteht aus der IB-Lab-Zeile
 VR = ablage("auffaellig", ["RH 102 · lws · Osteochondrose L5/S1", "(Senf zu HIPPO: unauffällig)"], [fall(1, "lws,bü")],

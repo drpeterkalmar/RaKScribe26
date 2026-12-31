@@ -20,6 +20,7 @@ einmal im LWS-/BWS-Ergebnis, ohne Prozentwerte; „ohne Voraufnahme“ entfällt
 import re
 
 import senf_anzeige as _senf
+from befund_regeln import RHO_TITEL
 
 ERGEBNIS_KOPF = "Ergebnis:"
 _LABEL = re.compile(r"^(Befund|Ergebnis|Nebenbefund)\s*:\s*", re.I)
@@ -461,7 +462,7 @@ def neuer_block(titel, zz):
     je = {a: [str(z) for z in zz if z.art == a] for a in ("befund", "nebenbefund")}
     punkte = [str(z) for z in zz if z.art in ("ergebnis", "ibl_ergebnis")]
     return ([titel + ":"] if titel else []) \
-        + ([f"Befund: {' '.join(je['befund'])}"] if je["befund"] else []) \
+        + ([("" if titel == RHO_TITEL else "Befund: ") + " ".join(je["befund"])] if je["befund"] else []) \
         + ([f"Nebenbefund: {' '.join(je['nebenbefund'])}"] if je["nebenbefund"] else []) \
         + ergebnis_zeilen(punkte) + [str(z) for z in zz if z.art == "zeile"]
 
@@ -536,7 +537,12 @@ def plan(zz, zs, von, bis):
     v = [str(z) for z in zz if z.art == "vergleich"]
     if v:
         dazu(bis, v)
-    return [(i, z) for i, _, z in sorted(out, key=lambda t: (-t[0], -t[1]))]
+    # gleiche Stelle (z. B. Punkt im letzten Block + neuer Block dahinter) → EIN Einfügen in der Reihenfolge oben: nach dem
+    # ersten stünde dort eine andere Zeile, das zweite fände seine Stelle nicht mehr (kaiscribe-rho-immer-automatisch-n1)
+    je = {}
+    for i, _, z in sorted(out, key=lambda t: (t[0], t[1])):
+        je.setdefault(i, []).extend(z)
+    return sorted(je.items(), key=lambda t: -t[0])
 
 
 def _strich(z):

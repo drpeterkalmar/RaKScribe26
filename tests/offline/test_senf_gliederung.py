@@ -184,6 +184,8 @@ D64 = ablage(NR, "lws,bü,fussl", TITEL, Z64)
 CALC = "Abgeflachtes Längsgewölbe mit einer Calcaneusneigung von 13°."
 IBL64 = ibl_ordner()
 frog(IBL64, NR, gewoelbe=[CALC], begriffe=["Pes planus"])
+# kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026, bis auf Widerruf): im SpeechMagic-Fenster der ganze Rho-Schlussbefund
+# ganz am Ende statt der Kurzangabe im LWS-Ergebnis
 # Wortlaut des Auftrags; die zwei ⚠-Zeilen stehen im vollen Wortlaut der VM (nie kürzen: Regel 6)
 SOLL = f"""{W1}
 {W2.replace("Senf ", "Vorschlag ", 1)}
@@ -194,7 +196,6 @@ Ergebnis:
 1. Geringe Retrolisthese L2 versus L3.
 2. Flachbogig rechtskonvexe Skoliose.
 3. Spondylarthrosen der unteren LWS.
-4. Rho-Score 8/10, Abklärung mittels DEXA empfohlen.
 
 Röntgen des Beckens:
 Befund: Geringer Beckenschiefstand mit Tiefstand links (stehend). Geringe SI-Gelenksarthrosezeichen.
@@ -208,6 +209,8 @@ Ergebnis:
 1. Pes planus links.
 2. Beugefehlstellung der Kleinzehen.
 3. Kleiner plantarer Fersensporn links.
+
+{chr(10).join(M._ra.sm_block(8))}
 ——— ——— ———"""
 
 for wer in ("kp", "rg"):
@@ -271,7 +274,7 @@ i = z.index("Röntgen des linken Fußes in 2 Ebenen:")
 check("C4 FROG kommt später: Sätze im Fuß-Block, kein eigener Block",
       z[i + 1:i + 8] == ["Befund: Beugefehlstellung der Kleinzehen. Kleiner plantarer Fersensporn links.", CALC, "Ergebnis:",
                          "1. Beugefehlstellung der Kleinzehen.", "2. Kleiner plantarer Fersensporn links.",
-                         "3. Pes planus links.", ENDE] and "IB Lab (" not in f.text, f.text)
+                         "3. Pes planus links.", ""] and f.text.rstrip().endswith("\n".join(M._ra.sm_block(8) + [ENDE])) and "IB Lab (" not in f.text, f.text)
 
 f = Fenster(D64, IBL64).takte()
 f.text = "Übernommen.\n" + M.ohne_marken(f.text)

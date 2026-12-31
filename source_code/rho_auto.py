@@ -28,7 +28,6 @@ _erledigt = False               # EXE: offener Fall hat schon eine Merkdatei (Te
 _AUS = ("aus", "nein", "0", "false")
 
 _ZEILE = re.compile(r"^(?:RH\s*\d*\s*·\s*)?Rho\s*:\s*Score\s*(\d{1,2})\s*/\s*10(?:\s+an\s+der\s+(LWS|BWS)\b)?", re.I)
-_SATZ = re.compile(r"(?:^\d{1,2}\.\s*)?Rho-Score\s*\d{1,2}\s*/\s*10(?:, Abklärung mittels DEXA empfohlen)?\.", re.I)
 _KOPF = f"## {br.RHO_TITEL}"
 
 
@@ -244,22 +243,61 @@ def sm_block(score):
 _SM_DA = re.compile(r"Knochendichtescreening|(?<![\w-])(?:Rho|Roh)(?:[\s-]*Score)?(?:\s+von)?\s*:?\s*\d{1,2}(?!\d)", re.I)
 
 
-def sm_zeilen(zeilen, senf, text="", bekannt=(), weg=False):
-    """Vorschlagszeilen (ohne Hinweis/Endzeile) + Rho-Schlussbefund ganz am Ende. text = Diktat im Fenster: selbst
-    diktiertes Rho gewinnt. bekannt = schon eingefügte Zeilen (dann ist der Text im Fenster unser eigener)."""
-    score = score_fuer(senf)
+def sm_art(senf, text="", bekannt=(), weg=False):
+    """→ (Kurzangabe ersetzen?, Zeilen des Schlussbefunds). text = Diktat im Fenster: selbst diktiertes Rho gewinnt.
+    bekannt = schon eingefügte Zeilen (dann ist der Text im Fenster unser eigener). weg = gestrichen/schon erledigt."""
+    score = beleg(senf) if an() else None
     if score is None:
-        return zeilen
-    eigen = SM_TITEL in bekannt
+        return False, []
     if weg:
-        return sm_ohne_kurz(zeilen)
-    if not eigen and SM_TITEL not in str(text or "") and _SM_DA.search(str(text or "")):
+        return True, []
+    t = str(text or "")
+    if SM_TITEL not in bekannt and SM_TITEL not in t and _SM_DA.search(t):
+        return False, []
+    return True, sm_block(score)
+
+
+_KURZSATZ = re.compile(r"(?:(?<=[.:·])\s+|^)Rho-Score\s*:?\s*\d{1,2}(?:\s*/\s*10)?[^.]*(?:\.|$)")
+
+
+def ohne_kurzsatz(t):
+    """Eigener Satz „Rho-Score 8/10, Abklärung mittels DEXA empfohlen.“ im Ergebnis des Vorschlags → weg (der
+    Schlussbefund sagt es ganz)."""
+    return _KURZSATZ.sub("", str(t or "")).rstrip() if "Rho-Score" in str(t or "") else str(t or "")
+
+
+def sm_ohne_rho(d):
+    """Kopie der Ablage ohne ihre Rho-Zeilen."""
+    def rein(zs):
+        aus = []
+        for z in zs or []:
+            t = str(z.get("text") if isinstance(z, dict) else z)
+            if _ZEILE.match(" ".join(t.split())):
+                continue
+            neu = ohne_kurzsatz(t)
+            if neu != t:
+                if not neu or re.search(r"(?:Befund|Ergebnis)\s*:\s*$", neu):
+                    continue                                 # Zeile bestand nur aus der Kurzangabe
+                z = dict(z, text=neu) if isinstance(z, dict) else neu
+            aus.append(z)
+        return aus
+
+    def eintrag(x):
+        return dict(x, **{k: rein(x[k]) for k in ("zeilen", "abgleich") if isinstance(x.get(k), list)}) if isinstance(x, dict) else x
+    d = eintrag(d)
+    e = d.get("eintraege")
+    if isinstance(e, dict):
+        d["eintraege"] = {k: eintrag(x) for k, x in e.items()}
+    elif isinstance(e, list):
+        d["eintraege"] = [eintrag(x) for x in e]
+    return d
+
+
+def sm_anhaengen(zeilen, block):
+    """Schlussbefund ganz ans Ende; Leerzeile davor nur im Aufbau mehrerer Untersuchungen (dort trennt sie die Blöcke)."""
+    if not block:
         return zeilen
-    rest = sm_ohne_kurz(zeilen)
-    while rest and not str(rest[-1]).strip():
-        rest.pop()
-    luecke = [""] if any(not str(z).strip() for z in rest) else []     # Leerzeile = Aufbau mehrerer Untersuchungen
-    return rest + luecke + sm_block(score)
+    return list(zeilen) + ([""] if any(not str(z).strip() for z in zeilen) else []) + block
 
 
 def sm_gestrichen(text, bekannt):
@@ -269,21 +307,6 @@ def sm_gestrichen(text, bekannt):
         return False
     return any(" ".join(str(z).split()) in da for z in bekannt
                if len(str(z)) > 15 and not str(z).startswith("[") and "Knochendichte" not in str(z))
-
-
-def sm_ohne_kurz(zeilen):
-    """Kurze Rho-Angaben („Rho: Score 8/10 …“, „Rho-Score 8/10, Abklärung …“) heraus – der volle Text ersetzt sie."""
-    out = []
-    for z in zeilen:
-        if _ZEILE.match(" ".join(str(z).split())):
-            continue
-        neu = _SATZ.sub("", str(z)) if _SATZ.search(str(z)) else z
-        if neu is not z and not re.sub(r"^\s*(?:Ergebnis\s*:|\d{1,2}\.)?\s*$", "", neu).strip():
-            continue
-        out.append(" ".join(neu.split()) if neu is not z else z)
-    # Kopf des Sammelblocks ohne Inhalt
-    return [z for i, z in enumerate(out) if not (re.match(r"^(?:IB Lab / )?Rho:$", str(z).strip())
-                                                 and (i + 1 >= len(out) or not str(out[i + 1]).strip()))]
 
 
 # ── Merkdatei: gestrichen bleibt gestrichen, auch am Schreibplatz ──

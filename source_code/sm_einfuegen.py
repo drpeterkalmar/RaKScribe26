@@ -594,6 +594,10 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
         return "nichts", []
     if d.get("weitere_laufen"):
         return "warten", []
+    # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): ganzer Rho-Schlussbefund ganz am Ende statt der Kurzangabe
+    rho_art, rho_block = _ra.sm_art(d, **(rho or {}))
+    if rho_art:
+        d = _ra.sm_ohne_rho(d)
     bef = str(d.get("befund") or "").strip().lower()
     zeilen = [z for z in (" ".join(str(x).split()) for x in (d.get("zeilen") or [])) if z and not _MESS.match(z)]
     az, zus = _senf.abgleich_extras(d)
@@ -614,7 +618,7 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
     # Ergebnis (Altformat) teilen sich wie bisher höchstens 6 Zeilen (senf_begrenzen)
     paare = [(x, i) for x, i in ((x, senf_kuerzen(senf_inhalt(x))) for x in zeilen) if i][:40]
     inhalt = dict(paare)
-    if not paare and bef not in _senf.STATUS_WORT:
+    if not paare and bef not in _senf.STATUS_WORT and not rho_block:
         return "nichts", []
     # senf-struktur-aufraeumen-n1: Leerzeile zwischen den Blöcken, Sammelblock „IB Lab / Rho:“, Vergleich einmal am Ende
     # kaiscribe-sm-becken-n1: im SpeechMagic-Rahmen keine Leerzeilen (Peter 15.12.: „Leerzeile im Block weg“)
@@ -638,8 +642,7 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
     # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile; seit 22.12.2026 ohne oberen Strich, nur noch die Endzeile
     _, ende = rahmen(rahmen_art)
     # senf-rahmen-ohne-wort-n1: kein „Senf“ im Befund – auch nicht in Texten der VM („(Senf zu …)“, „im Senf nicht genannt“)
-    # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): ganzer Rho-Schlussbefund statt der Kurzangabe, ganz am Ende
-    out = _ra.sm_zeilen(out, d, **(rho or {}))
+    out = _ra.sm_anhaengen(out, rho_block)
     return "fertig", [_senf.ohne_senf_wort(z) if z else "" for z in out] + [
         h for h in (hinweis_zeile(d),) if h] + [ende]
 
