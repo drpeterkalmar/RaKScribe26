@@ -7,8 +7,8 @@ Seite, Uhrzeit, Abstände, Maße, Ergebnis und BI-RADS/ACR bleiben unangetastet;
 
 Die Merkmallisten liegen NICHT hier (Rechte, Repo ist öffentlich): Datendatei am Übungsserver, vom Dienst übergeben. Ohne Datei =
 aus. Aufbau: {"mammo"|"sono": {"herd"|"kalk"|"asymmetrie"|"architektur"|"nonmass": {"name", "merkmale": [{"id", "name", "haupt",
-"mehrfach", "statt": [Merkmal-ids, die sich ausschließen], "werte": [{"id", "text", "unter", eins von "adj" (Grundform) | "nach"
-(nachgestellt) | "mit" (Dativ, nach „mit“), "syn": [diktierte Formen], "nomen": [Auffälligkeits-Wörter, die das schon sagen]}]}]}}}"""
+"mehrfach", "vorn" (steht im Satz vor den anderen, z. B. der Verlauf), "statt": [Merkmal-ids, die sich ausschließen], "werte": [{"id", "text", "unter", eins von "adj" (Grundform) | "nach"
+(nachgestellt) | "mit" (Dativ, nach „mit“), "syn": [diktierte Formen, „neu*“ = nur gebeugt], "nomen": [Auffälligkeits-Wörter, die das schon sagen]}]}]}}}"""
 import hashlib
 import re
 from dataclasses import dataclass, field
@@ -30,9 +30,34 @@ _WORT = [
     (r"(?:[A-ZÄÖÜ][a-zäöüß]*(?:verkalkung|kalzifikation)|Verkalkung|Kalzifikation|Mikrokalkgruppe|Mikrokalkgruppierung)en|Mikrokalkgruppen", "kalk", "p"),
     (r"Mikrokalk|Makrokalk", "kalk", "m"),
     (r"Asymmetrie", "asymmetrie", "f"), (r"Asymmetrien", "asymmetrie", "p"),
-    (r"Architekturstörung", "architektur", "f"), (r"Architekturstörungen", "architektur", "p")]
+    (r"Architekturstörung", "architektur", "f"), (r"Architekturstörungen", "architektur", "p"),
+    # kaiscribe-birads-auswahl-n2 (Georg Riegler 31.12.2026, RH19 „Herdläsion“ ohne Menü) + Wörter aus den Brustbefunden von rg/kp
+    (r"(?:(?:Rund)?[Hh]erd|Mamma|Brust)läsion", "herd", "f"), (r"(?:(?:Rund)?[Hh]erd|Mamma|Brust)läsionen", "herd", "p"),
+    (r"(?:(?:Rund)?[Hh]erd|Tumor|Raum)?[Ff]ormation", "herd", "f"), (r"(?:(?:Rund)?[Hh]erd|Tumor|Raum)?[Ff]ormationen", "herd", "p"),
+    (r"[Kk]notige[rn]?\s+Struktur", "herd", "f"), (r"[Kk]notige[rn]?\s+Strukturen", "herd", "p"),
+    (r"(?:Herd|Rund)?[Vv]erschattung", "herd", "f"), (r"(?:Herd|Rund)?[Vv]erschattungen", "herd", "p"),
+    (r"Tumor", "herd", "m"), (r"Tumoren?", "herd", "p"), (r"Tumors", "herd", "x"),
+    (r"(?:Milchgangs?)?[Pp]apillom", "herd", "n"), (r"(?:Milchgangs?)?[Pp]apillome", "herd", "p"), (r"(?:Milchgangs?)?[Pp]apillom(?:s|es|en)", "herd", "x"),
+    (r"(?:Fibro|Angio)?[Ll]ipom", "herd", "n"), (r"(?:Fibro|Angio)?[Ll]ipome", "herd", "p"), (r"(?:Fibro|Angio)?[Ll]ipom(?:s|es|en)", "herd", "x"),
+    (r"(?:Mamma|Brust)?[Kk]arzinom", "herd", "n"), (r"(?:Mamma|Brust)?[Kk]arzinome", "herd", "p"), (r"(?:Mamma|Brust)?[Kk]arzinom(?:s|es|en)", "herd", "x"),
+    (r"Blastomschatten|Fibroadenomknoten|Mammaknoten", "herd", "m"), (r"Echokomplex", "herd", "m"), (r"Echokomplexe", "herd", "p"),
+    (r"Verdichtungszone|Parenchymverdichtung", "herd", "f"), (r"Verdichtungszonen|Parenchymverdichtungen", "herd", "p"),
+    (r"Verdichtungsbezirk", "herd", "m"), (r"Verdichtungsbezirke", "herd", "p"), (r"Verdichtungsareal", "herd", "n"), (r"Verdichtungsareale", "herd", "p"),
+    (r"(?:Mikro|Makro)?[Vv]erkalkungsgruppe|Kalkgruppe", "kalk", "f"), (r"(?:Mikro|Makro)?[Vv]erkalkungsgruppen|Kalkgruppen", "kalk", "p"),
+    (r"Gefäßkalk", "kalk", "m"),
+    (r"(?:Rest)?(?:[Dd]rüsenkörper|[Dd]rüsen|[Pp]arenchym)asymmetrie", "asymmetrie", "f"),
+    (r"(?:Rest)?(?:[Dd]rüsenkörper|[Dd]rüsen|[Pp]arenchym)asymmetrien", "asymmetrie", "p"),
+    (r"(?:Architektur|Struktur|Parenchym)?[Dd]istorsion", "architektur", "f"), (r"(?:Architektur|Struktur|Parenchym)?[Dd]istorsionen", "architektur", "p")]
 _NOMEN = re.compile(_L + "(?:" + "|".join(f"(?P<w{i}>{w})" for i, (w, _a, _g) in enumerate(_WORT)) + ")" + _R)
 _KOMPLEX = re.compile(_L + r"(?:komplexe?[rnsm]?|kompliziert\w*|solide?[rnsm]?)" + _R, re.I)
+# Diagnose-Wörter: nie Vorgeschichte/Familie, nie bloße Deutung („vereinbar mit …“); Karzinom nur mit Maß oder Uhrzeit
+_DIAGNOSE = re.compile(r"karzinom|tumor(?!format)|papillom|lipom|fibroadenomknoten", re.I)
+_VORGESCHICHTE = re.compile(r"(?<![\wäöüß])(?:(?:Groß|Ur|Schwieger)?(?:mutter|tante|vater)|Oma|Schwester|Cousine|Tochter|Bruder|Nichte|\w*famili\w*|\w*anamnes\w*|erkrankt\w*|verstorben\w*|"
+                            r"operiert\w*|OP|\w*operation|Ablatio\w*|Mastektomie|Lumpektomie|\w*resektion\w*|\w*exstirpation\w*|\w*exzision\w*|\w*entfern[tu]\w*|BET|brusterhaltend\w*|Radiatio|bestrahlt\w*|Bestrahlung|\w*chemo\w*|\w*nachsorge|"
+                            r"Risiko\w*|BRCA\w*|Erstdiagnose|ED|damals|früher\w*|seinerzeit\w*|vormals|ehemal\w*|(?:vor|mit)\s+(?:\d+|\w+)\s+Jahr\w*|(?<!\.)(?<!seit\s)(?:19|20)\d\d)(?![\wäöüß])", re.I)
+_DEUTUNG = re.compile(r"(?<![\wäöüß])(?:Verdacht\s+auf|V\.\s?a\.?|DD:?|Differen[tz]ialdiagnos\w*:?|vereinbar\s+mit|kompatibel\s+mit|entsprechend|passend\s+zu|suspekt\s+auf|hinweisend\s+auf|"
+                      r"(?:Bild\s+)?wie\s+bei|in\s+erster\s+Linie|am\s+ehesten)(?![\wäöüß])[^,;.]{0,40}$", re.I)
+_ANGABEN = re.compile(r"\s*(?:Zuweisung\w*|\w*anamnese|Klinik|Klinische\s+Angaben?|Fragestellung|Indikation|Vorgeschichte)\s*:", re.I)
 
 _NEG = re.compile(_L + r"(?:kein\w*|ohne|nicht|weder|noch|Ausschluss|ausgeschlossen)" + _R, re.I)
 _NEG_NACH = re.compile(r"nicht\s+(?:mehr\s+)?(?:sicher\s+)?(?:abgrenz|nachweis|darstell|erkenn|sicht|vorhanden|nachzuweisen)|ausgeschlossen|ausschließ", re.I)
@@ -43,7 +68,7 @@ _ORT = re.compile(r"(?<![\wäöüß])(?:links|rechts|beidseits|bds|linke[rnsm]?|
 _ARTIKEL = re.compile(r"(?<![\wäöüß])(?:ein|eine[mnr]?|zwei|drei|mehrere|multiple|einzelne|weitere[rns]?)(?![\wäöüß])", re.I)
 _GEGEN = re.compile(r"(?<![\wäöüß])(?:aber|jedoch|hingegen|dagegen|sondern|bis\s+auf|außer|abgesehen)(?![\wäöüß])|;", re.I)
 _SONO = re.compile(r"echo|schall|sonogra|zyst|duplex|elastogra", re.I)
-_MAMMO = re.compile(r"mammogra|tomosynth|kalk|kalzifik|asymmetri|architektur|verdicht|herdschatten|dicht|dens(?![\wäöüß]*itom)|projektion|in\s+(?:nur\s+)?einer\s+Ebene", re.I)
+_MAMMO = re.compile(r"mammogra|tomosynth|kalk|kalzifik|asymmetri|architektur|verdicht|herdschatten|verschatt|blastomsch|distorsion|dicht|dens(?![\wäöüß]*itom)|projektion|in\s+(?:nur\s+)?einer\s+Ebene", re.I)
 _ENDE = r"(?:er|es|en|em|e)?"
 _VERB = re.compile(r"(?<![\wäöüß])(?:ist|sind|war|waren|wird|werden|zeigt|zeigen|findet|finden|fand|stellt|stellen|imponier\w+|misst|messen|besteht|bestehen|"
                    r"kommt|kommen|liegt|liegen|sieht|erkennt|hat|haben|weist|weisen|erscheint|entspricht|entsprechen|dass|der|die|das)(?![\wäöüß])", re.I)
@@ -92,6 +117,22 @@ def norm(s):
     return re.sub(r"[^\wäöüß]+", " ", str(s or "").lower()).strip()
 
 
+_HERDLAESION = re.compile(r"(?<![\wäöüÄÖÜß-])(rund)?herd(?:(?:el)?[-\s]?l[äei]sion|elesion|el\s+ist\s+schon)(en)?(?![\wäöüÄÖÜß-])(?!\s+ohne\s+Raumforderung)", re.I)
+
+
+def hoerfehler(ereignisse):
+    """„Herdlesion“, „Herdel ist schon“ → „Herdläsion“ (Georg, RH19 31.12.2026) – der Aufrufer prüft: nur Brustuntersuchung."""
+    um = lambda t: _HERDLAESION.sub(lambda m: ("Rundherdläsion" if m.group(1) else "Herdläsion") + (m.group(2) or ""), t)  # noqa: E731
+    return [dict(e, text=um(e["text"])) if isinstance(e, dict) and e.get("art") in ("diktat", "ersetzen") and isinstance(e.get("text"), str) else e
+            for e in ereignisse or []]
+
+
+def ist_brust(intern, leistungen):
+    """Steht im Fall eine Mammographie/Mammasonographie (Titel im Gerüst oder Leistung)?"""
+    t = [z[3:] for z in str(intern or "").split("\n") if z.startswith("## ")] + [str((x or {}).get("text") or "") for x in leistungen or []]
+    return any(_TITEL.search(x) and not _TITEL_NIE.search(x) for x in t)
+
+
 def _nr(m):
     return next(i for i in range(len(_WORT)) if m.group(f"w{i}"))
 
@@ -123,6 +164,11 @@ def _gilt(satz, m, art):
         return False
     if _NEG_NACH.search(satz[m.end():]) and not _ORT.search(teil):
         return False
+    if _DIAGNOSE.search(m.group(0)):
+        if _VORGESCHICHTE.search(satz) or _DEUTUNG.search(vor) and not re.search(r"\d\s*(?:mm|cm|Uhr)", teil, re.I):
+            return False
+        if re.search("karzinom", m.group(0), re.I) and not re.search(r"\d\s*(?:mm|cm|Uhr)", satz, re.I):
+            return False
     for rx in (_NEG, _FRUEHER):
         t = [x for x in rx.finditer(vor)]
         if not t:
@@ -139,12 +185,16 @@ def _gilt(satz, m, art):
 
 def _funde_im_satz(satz):
     """→ [(Wort-Anfang, -Ende, Art, Form, Teil-Anfang, Teil-Ende)]."""
+    if _ANGABEN.match(satz):
+        return []
     alle = [(m, *_WORT[_nr(m)][1:]) for m in _NOMEN.finditer(satz)]
     gut = []
     for m, art, form in alle:
         if not _gilt(satz, m, art):
             continue
-        if m.group(0) == "Knoten" and re.search(r"(?:zwei|drei|vier|mehrere|multiple|einzelne|[a-zäöüß]{3,}e)\s+$", satz[:m.start()]):
+        if gut and _DIAGNOSE.search(m.group(0)) and _DEUTUNG.search(satz[:m.start()]):
+            continue                              # „Herd …, vereinbar mit Papillom“: die Deutung ist keine zweite Auffälligkeit
+        if re.search(r"[Kk]noten$|Blastomschatten", m.group(0)) and re.search(r"(?:zwei|drei|vier|mehrere|multiple|einzelne|[a-zäöüß]{3,}e)\s+$", satz[:m.start()]):
             form = "p"
         gut.append((m, "herd" if art == "zyste" else art, form))
     out = []
@@ -165,8 +215,9 @@ def _rx(wert):
     out = []
     for x in [wert.get("adj") or wert.get("nach") or wert.get("mit")] + list(wert.get("syn") or []):
         if x:
+            x, ende = (x[:-1], _ENDE[:-1]) if str(x).endswith("*") else (x, _ENDE)
             y = r"\s+".join(re.escape(z) for z in str(x).split())
-            out.append((x, re.compile(r"(?<![\wäöüÄÖÜß])(?P<s>" + y + ")(?P<e>" + _ENDE + r")(?![\wäöüÄÖÜß])", re.I)))
+            out.append((x, re.compile(r"(?<![\wäöüÄÖÜß])(?P<s>" + y + ")(?P<e>" + ende + r")(?![\wäöüÄÖÜß])", re.I)))
     return out
 
 
@@ -282,7 +333,8 @@ def _stichwort(teil, wort, merkmale, dik, weg, neu, f):
                 mit.append(st[0] + st[1] if st else w["mit"])
     orte = [re.sub(r"^(?=\d)", "auf ", x) if re.search(r"Uhr", x, re.I) else x for _p, x in sorted(stellen["ort"])]
     orte = [x[:1].lower() + x[1:] if x.lower() in ("links", "rechts", "beidseits", "bds", "bds.", "auf", "bei") or re.match(r"(?:Auf|Bei|In|Um)\s", x) else x for x in orte]
-    s = " ".join(orte + ([", ".join(vor)] if vor else []) + [teil[wort[0]:wort[1]]])
+    nomen = teil[wort[0]:wort[1]]
+    s = " ".join(orte + ([", ".join(vor)] if vor else []) + [_klein(nomen) if nomen.startswith("Knotige") else nomen])
     s += "".join(", " + x for x in nach)
     s += (("," if nach else "") + " mit " + _reihe(mit)) if mit else ""
     for k in ("mam", "mass"):
@@ -351,10 +403,13 @@ def _einbauen(teil, f, merkmale, neu, allein):
     if vor:
         # zusammenhängende diktierte Merkmale direkt vor dem Wort: davor einsetzen
         p, dik_e = i, ""
-        d2 = sorted(((a, e, en) for l in _diktiert(t, merkmale).values() for _w, a, e, _s, en in l if a is not None and e <= i and en), reverse=True)
-        for a, e, en in d2:
+        d2 = sorted(((a, e, en, k) for k, l in _diktiert(t, merkmale).items() for _w, a, e, _s, en in l if a is not None and e <= i and en), reverse=True)
+        for a, e, en, k in d2:
             if t[e:p].strip(" ,") == "":
-                p, dik_e = a, dik_e or en
+                dik_e = dik_e or en
+                if namen[k].get("vorn"):          # „neu aufgetretene“ bleibt vorne: das Gewählte kommt dahinter
+                    break
+                p = a
         end = _endung(f, t[:p], dik_e)
         if end is None:
             zusatz_adj = vor
@@ -371,7 +426,7 @@ def _einbauen(teil, f, merkmale, neu, allein):
     zusatz = ""
     if zusatz_adj or zusatz_rest:
         grund = {"x": re.sub(r"(?:es|s|en)$", "", nomen)}.get(f.form, nomen)
-        kopf = {"m": "Der", "n": "Das", "f": "Die", "p": "Die", "x": "Das" if re.match("Fibro", nomen) else "Der"}[f.form] + " " + grund
+        kopf = {"m": "Der", "n": "Das", "f": "Die", "p": "Die", "x": "Das" if re.search("adenom|karzinom|papillom|lipom", nomen, re.I) else "Der"}[f.form] + " " + grund
         if not allein:
             kopf += (" " + f.seite if f.seite else "") + (f" auf {f.uhr} Uhr" if f.uhr else "")
         liste = zusatz_adj + (nach if zusatz_rest else [])
@@ -466,7 +521,7 @@ def finden(intern, saetze_fn, diktiert, katalog, anker=(), titel=""):
         if not s:
             absatz = zuletzt = None
             continue
-        if sek != "befund" or s.startswith("⚠") or not _TITEL.search(titel) or _TITEL_NIE.search(titel):
+        if sek != "befund" or s.startswith("⚠") or _ANGABEN.match(s) or not _TITEL.search(titel) or _TITEL_NIE.search(titel):
             continue
         fmod, ab0 = _felder(z)
         if fmod:
@@ -582,7 +637,7 @@ def _wahl_lesen(f, klicks, zu, katalog):
 
 def _titel(f):
     w = f.satz[f.n0:f.n1]
-    return " ".join(x for x in (re.sub(r"(?<=d)(?:es|en)$|(?<=[dnm])s$", "", w) if f.form == "x" else w, f.seite, f"{f.uhr} Uhr" if f.uhr else "") if x)
+    return " ".join(x for x in (re.sub(r"(?<=d)(?:es|en)$|(?<=[dnmr])s$", "", w) if f.form == "x" else w, f.seite, f"{f.uhr} Uhr" if f.uhr else "") if x)
 
 
 _NORMAL_WAS = {"herd": r"(?<![\wäöüß])(?:rund)?(?:herd|läsion|raumforder|knoten)", "kalk": r"kalk|kalzifik", "asymmetrie": r"asymmetri", "architektur": r"architekturstör", "nonmass": r"läsion"}

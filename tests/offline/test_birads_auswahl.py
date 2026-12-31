@@ -1,4 +1,4 @@
-"""Gate kaiscribe-birads-auswahl-n1 (Georg Riegler 28.12.2026 09:43/09:47): Auswahlzeile direkt bei der Brust-Auffälligkeit.
+"""Gate kaiscribe-birads-auswahl-n1/-n2 (Georg Riegler 28.12.2026 09:43/09:47): Auswahlzeile direkt bei der Brust-Auffälligkeit.
 
 Alle Merkmale hier sind ERFUNDEN: die echten Listen sind geschützt und liegen nur am Übungsserver (nie im Repo, auch nicht in Tests).
 A Schalter/Daten: nur Übung rg, Ordi leer, ohne oder mit kaputter Datei aus, kein echter Katalog im Repo.
@@ -194,6 +194,55 @@ vb = "## Mammasonographie beidseits\n\n## Befund\nMammasonographie: Herd rechts 
 check("D Übernommener Text ohne Diktat bekommt keine Zeile", not zeilen(rechne([], basis=vb)) and len(zeilen(rechne([D1], basis=vb))) == 1)
 f = ba.finden("## Mammasonographie\n\n## Befund\n" + D1 + " " + D1 + "\n\n## Ergebnis\n1. x", br.saetze_mit_lage, [D1], KAT)[0]
 check("D zwei gleiche Sätze: verschiedene Kennungen", len({x.id for x in f}) == 2)
+
+# ── F kaiscribe-birads-auswahl-n2 (Georg Riegler 31.12.2026, RH19): Menü auch bei „Herdläsion“ & Co., Hörfehler, Verlauf ──
+RH19 = "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts"
+VERLAUF = {"id": "verlauf", "name": "Verlauf", "haupt": True, "vorn": True, "werte": [    # kein Katalog-Merkmal, Georgs Wunsch
+    wert("neu", "neu aufgetreten", adj="neu aufgetreten", syn=["neu*"]), wert("konstant", adj="größenkonstant", syn=["stationär"]), wert("progredient", adj="größenprogredient"),
+    wert("regredient", adj="größenregredient")]}
+KATV = copy.deepcopy(KAT)
+for _m in ("mammo", "sono"):
+    KATV[_m]["herd"]["merkmale"].insert(0, VERLAUF)
+for name, vl in (("Mammasonographie", SO), ("Mammographie + Sono", BEIDE)):
+    r19 = rechne([RH19], vl, kat=KATV)
+    z19 = zeilen(r19)
+    check(f"F RH19 {name}: „Herdläsion“ geschrieben, Menü da, Sono-Liste, „neu aufgetreten“ markiert", "eu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts." in befund(r19)
+          and "Herdlesion" not in r19["text"] and len(z19) == 1 and z19[0]["mod"] == "sono" and an(z19[0]) == {"verlauf": ["neu"]}, (r19["text"], z19))
+    kv = [klick(z19[0], "verlauf", "progredient")]
+    g19 = rechne([RH19] + kv, vl, kat=KATV)
+    check(f"F RH19 {name}: Verlauf angetippt ersetzt, ohne Datum, Ergebnis bleibt", "rößenprogrediente Herdläsion mit 12 mm x 5 mm" in befund(g19) and "neu aufgetreten" not in befund(g19).lower()
+          and not re.search(r"\d\d\.\d\d\.\d{4}", g19["text"]) and g19["text"].split("## Ergebnis")[1:] == r19["text"].split("## Ergebnis")[1:], g19["text"])
+    check(f"F RH19 {name}: Rücknahme wörtlich", rechne([RH19] + kv + [klick(zeilen(g19)[0], "verlauf", "progredient", an=False)], vl, kat=KATV)["text"] == r19["text"])
+    check(f"F RH19 {name}: ohne Klick Befund wie ohne Menü", r19["text"] == rechne([RH19], vl, kat=None)["text"])
+f1 = rechne([RH19, klick(zeilen(rechne([RH19], kat=KATV))[0], "form", "wolkig")], kat=KATV)
+check("F „neu aufgetretene“ bleibt vorne", "eu aufgetretene wolkige Herdläsion mit 12 mm" in befund(f1), f1["text"])
+for h in ("Herdel ist schon rechts, 9 mm.", "Herdlesion rechts, 9 mm.", "Herd-Läsion rechts, 9 mm.", "Herd Läsion rechts, 9 mm."):
+    check(f"F Hörfehler „{h}“", "Herdläsion rechts, 9 mm." in befund(rechne([h])), rechne([h])["text"])
+check("F Hörfehler nur bei Brust, nur rg in der Übung", all("Herdlesion" in x["text"] for x in (
+    rechne(["Herdlesion rechts, 9 mm."], ("kniegelenk_in_2_ebenen", "Kniegelenk")), rechne(["Herdlesion rechts, 9 mm."], uebung="kp", kuerzel="kp"),
+    rechne(["Herdlesion rechts, 9 mm."], uebung=False))))
+check("F „Herd ist schon“ bleibt", "Herd ist schon" in ba.hoerfehler([{"art": "diktat", "text": "Der Herd ist schon länger bekannt."}])[0]["text"])
+
+JA = {"herd": ["Herdläsion", "Rundherdläsion", "Herdformation", "Formation", "Solide Formation", "Knotige Struktur", "Verschattung", "Herdverschattung", "Tumor", "Papillom", "Milchgangspapillom",
+               "Lipom", "Blastomschatten", "Fibroadenomknoten", "Mammaläsion", "Echokomplex", "Verdichtungszone", "Verdichtungsbezirk", "Verdichtungsareal", "Parenchymverdichtung", "Karzinom", "Mammakarzinom"],
+      "kalk": ["Verkalkungsgruppe", "Gefäßkalk"], "asymmetrie": ["Parenchymasymmetrie", "Drüsenkörperasymmetrie"], "architektur": ["Distorsion", "Architekturdistorsion"]}
+MEHR = [("Mehrere Herdläsionen links bis 9 mm.", "herd"), ("Mehrere solide Formationen links bis 9 mm.", "herd"), ("Mehrere knotige Strukturen links bis 9 mm.", "herd"), ("Zwei Papillome links, 5 mm.", "herd"),
+        ("Nachweis eines Lipoms links, 9 mm.", "herd"), ("Nachweis einer knotigen Struktur links, 9 mm.", "herd"), ("Verschattungen links bis 9 mm.", "herd"), ("Nachweis eines Tumors links, 9 mm.", "herd")]
+for t, art in [(f"{w} rechts 10 Uhr, 9 mm.", a) for a, ws_ in JA.items() for w in ws_] + MEHR:
+    st = rechne([t], MA)
+    z = zeilen(st)
+    check(f"F Menü: „{t}“", len(z) == 1 and z[0]["anker"]["art"] == art and st["text"] == rechne([t], MA, kat=None)["text"], (z, st["text"]))
+    w = t.split(" rechts")[0]
+    for nein in ([f"Kein Hinweis auf {w}.", f"Zustand nach {w} rechts.", f"{w} rechts nicht mehr nachweisbar."] if art in JA and w in JA[art] else []):
+        check(f"F Gegenprobe: „{nein}“", not zeilen(rechne([nein], MA)), zeilen(rechne([nein], MA)))
+for t in ("Großmutter an Mammakarzinom erkrankt.", "Mutter mit 45 Jahren Mammakarzinom rechts.", "Familienanamnese: Karzinom der Schwester.", "Anamnese: Tumor links.", "Mammakarzinom links 2019, 12 mm.",
+          "Mammakarzinom rechts operiert, damals 14 mm.", "Mammakarzinom rechts.", "Vereinbar mit Fibroadenomknoten.", "Verdacht auf Papillom.", "Tante väterlicherseits Mammakarzinom.",
+          "Kein Nachweis einer soliden oder zystischen Herdläsion.", "Beidseits kein Nachweis einer suspekten Herdläsion.", "Axilla links: Lymphknoten 8 mm.", "Biopsie der Herdläsion empfohlen."):
+    check(f"F keine Zeile: „{t}“", not zeilen(rechne([t], MA)), zeilen(rechne([t], MA)))
+check("F Deutung im selben Satz ist keine zweite Auffälligkeit", len(zeilen(rechne(["Herdläsion rechts 10 Uhr, 9 mm, vereinbar mit Papillom."], MA))) == 1)
+f2 = rechne(["Knotige Struktur links, 8 mm."])
+f2 = rechne(["Knotige Struktur links, 8 mm.", klick(zeilen(f2)[0], "form", "wolkig")])
+check("F „Knotige Struktur“ im umgestellten Satz klein", "Links wolkige knotige Struktur, 8 mm." in befund(f2), f2["text"])
 
 # ── E Übungsdienst: Merkmal-Datei, Knopf, Eingaben ──
 import tempfile  # noqa: E402

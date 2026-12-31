@@ -2623,6 +2623,8 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): Rho-Schlussbefund von selbst; KI und Regeln sehen ihn nie
     intern, ereignisse, r_lauf = ra.vorbereiten(intern, ereignisse, bool((basis or "").strip()), senf, cas)
     b_lauf = None
+    if birads_auswahl_an(kuerzel) and ba.ist_brust(intern, leistungen):     # birads-auswahl-n2: „Herdlesion“ → „Herdläsion“, nur Brust
+        ereignisse = ba.hoerfehler(ereignisse)
     if birads and birads_auswahl_an(kuerzel):
         ereignisse, intern, b_lauf = ba.vorbereiten(ereignisse, intern, birads)
     elif any((e or {}).get("art") == "birads" for e in ereignisse or []):

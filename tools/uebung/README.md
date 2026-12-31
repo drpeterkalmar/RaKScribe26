@@ -173,6 +173,9 @@ je Kürzel, Startwert ein). Rechnet `source_code/birads_auswahl.py`, Schalter `n
 am Hetzner `~/.hermes/work/birads_auswahl/`: `bauen.py`, `probe.py`, `fuzz.py`). Aufbau der Datei: Kopf von `birads_auswahl.py`. Fehlt
 sie, ist die Funktion aus. Der Dienst liest sie bei Änderung neu, ohne Neustart. Tests: `tests/offline/test_birads_auswahl.py`,
 `web_app/birads_auswahl_test.mjs`, Browser-Probe `/usr/bin/python3 tools/uebung/e2e_birads.py [--bilder DIR]` (PC + Handy, erfundene Merkmale).
+Seit kaiscribe-birads-auswahl-n2 (Georg 31.12.2026): Auslöser auch Herdläsion, Formation, knotige Struktur, Verschattung, Tumor, Papillom,
+Lipom, Distorsion u. a. (`_WORT`), Karzinom nur mit Maß/Uhrzeit und nie aus der Vorgeschichte; Hörfehler „Herdlesion“ nur bei Brust;
+Merkmal „Verlauf“ (`"vorn": true`) steht in der Merkmal-Datei, ohne neue Datei fehlt es nur in der Auswahl.
 
 **Befund aus der Vidierliste ändern** (kaiscribe-nachdiktat-vidierliste-n1, Georg 29.12.2026, nur rg): `source_code/nachdiktat.py`, `/api/bestand`
 liefert den geschriebenen Text (Beispielfall: roh.json „bestand“, sonst die eigene Abgabe samt Korrektur). Beispieltag:

@@ -7409,6 +7409,23 @@
    }
   },
   {
+   "id": "ba-ausloeser",
+   "titel": "Merkmal-Auswahl auch bei Herdläsion, Rundherdläsion, (Herd-)Formation, knotiger Struktur, Verschattung, Blastomschatten, Tumor, Papillom, Lipom, Fibroadenomknoten, Verkalkungsgruppe, Drüsenkörperasymmetrie, Distorsion samt Beugung; Karzinom nur mit Maß oder Uhrzeit, nie bei Vorgeschichte, Familienanamnese oder bloßer Deutung. Hörfehler „Herdlesion“, „Herdel ist schon“ → „Herdläsion“, nur Brust. Verlauf (neu aufgetreten, größenkonstant, -progredient, -regredient) nur auf Klick, ohne Datum.",
+   "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-birads-auswahl-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "Schalter birads_auswahl (Übung: rg, Ordi: leer = aus); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/birads_auswahl.py": [
+     "def hoerfehler(",
+     "_VORGESCHICHTE"
+    ],
+    "tests/offline/test_birads_auswahl.py": [
+     "RH19"
+    ]
+   }
+  },
+  {
    "id": "wd-nur-diktiertes",
    "titel": "Bestätigte Texte: Zahl, Frist, Typ, Sehne nur aus dem Diktat. „[…]“ in einer Vorlage steht nur im Befund, wenn dieser Teil diktiert ist (mit Platzhalter: wenn der Wert diktiert ist); <Typ> und <Sehne> kommen aus dem Diktat, ohne Sehne „Rotatorenmanschette“. Nie ein leerer Platzhalter im Befund.",
    "quelle": "Georg Riegler 28.12.2026 13:51/13:54 – kaiscribe-wortlaut-durchsicht-n1",

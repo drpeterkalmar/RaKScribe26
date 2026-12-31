@@ -84123,6 +84123,110 @@
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": []
+  },
+  {
+   "id": "BA-RH19-HERDLAESION",
+   "herkunft": "Georg Riegler 31.12.2026 21:02 (Übung 20261217 RH19) – kaiscribe-birads-auswahl-n2; Wortlaut RH19",
+   "regeln": [
+    "ba-ausloeser"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nSonographie: Neu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "BA-HOERFEHLER-HERDEL",
+   "herkunft": "Georg Riegler 31.12.2026 21:02 (Übung 20261217 RH19) – kaiscribe-birads-auswahl-n2; Hörfehler der Live-Anzeige",
+   "regeln": [
+    "ba-ausloeser"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Ultraschall",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Herdel ist schon rechts 10 Uhr, 9 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herdläsion rechts 10 Uhr, 9 mm.\n\n## Ergebnis\nHerdläsion rechts 10 Uhr, 9 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "BA-HOERFEHLER-ORDI",
+   "herkunft": "Georg Riegler 31.12.2026 21:02 (Übung 20261217 RH19) – kaiscribe-birads-auswahl-n2; Gegenprobe: ohne Übung rg (Ordi) unverändert",
+   "regeln": [
+    "ba-ausloeser"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Ultraschall",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Neu aufgetretene Herdlesion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdlesion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "browser": false,
+   "browser_grund": "Die Browser-Probe meldet sich als rg an, dort gilt die Korrektur; Gegenprobe Ordi/EXE nur in der EXE-Kette"
   }
  ]
 }

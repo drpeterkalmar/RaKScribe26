@@ -50,6 +50,7 @@
   "9",
   "anzeige-nummern-wie-befund",
   "aussprache-sofort-lernen",
+  "ba-ausloeser",
   "ba-grundsatz",
   "cas-andere-art-nicht-diktiert",
   "diagnose-beschreibt",
@@ -7067,6 +7068,18 @@
   },
   "NA-ENDKONTROLLE": {
    "fp": "13e1298da24325aa",
+   "vermerk": ""
+  },
+  "BA-RH19-HERDLAESION": {
+   "fp": "7524c1743ca58f2f",
+   "vermerk": ""
+  },
+  "BA-HOERFEHLER-HERDEL": {
+   "fp": "27c274ad1baf86bd",
+   "vermerk": ""
+  },
+  "BA-HOERFEHLER-ORDI": {
+   "fp": "6171e860201feb4f",
    "vermerk": ""
   }
  },

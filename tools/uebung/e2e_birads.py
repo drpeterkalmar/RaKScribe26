@@ -23,10 +23,13 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 FALL = "MO-FREMDER-FALL-SONO"          # Fall eines anderen Arztes: vor 3.35.120 „kein Gerüst“, Knopf erst nach dem ersten Satz
 OEFFNEN = "MO-FREMDER-FALL-OEFFNEN"   # Mammographie + Sono mit Vorbefund BI-RADS 2 (erfunden)
 KAT = {"version": 1, "sono": {"herd": {"name": "Herd", "merkmale": [
+    {"id": "verlauf", "name": "Verlauf", "haupt": True, "vorn": True, "werte": [      # birads-auswahl-n2: kein Katalog-Merkmal
+        {"id": "neu", "text": "neu aufgetreten", "adj": "neu aufgetreten"}, {"id": "progredient", "text": "größenprogredient", "adj": "größenprogredient"}]},
     {"id": "form", "name": "Form", "haupt": True, "werte": [{"id": "wolkig", "text": "wolkig", "adj": "wolkig"}, {"id": "kantig", "text": "kantig", "adj": "kantig"}]},
     {"id": "farbe", "name": "Farbe", "haupt": True, "werte": [{"id": "blau", "text": "blau", "adj": "blau"}, {"id": "gruen", "text": "grün", "adj": "grün"}]},
     {"id": "dazu", "name": "Dazu", "mehrfach": True, "werte": [{"id": "punkte", "text": "Pünktchen", "mit": "Pünktchen"}]}]}}}
 D1, D2 = "Herd links, 2 Uhr, 8 mm, blau.", "Herd rechts, 5 Uhr, 6 mm."
+RH19 = "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts"
 SOLL = "Links auf 2 Uhr wolkiger, blauer Herd, 8 mm."
 fehler = []
 
@@ -130,6 +133,19 @@ def lauf(handy, bilder):
                       and "5 Uhr" in t3 and "Text stammt vom Vorbefund vom 05.12.2024" in unten and "Text stammt" not in t3 and not re.search(r"Vorbefund vom \S+ übernommen", t3 + unten), (t3, unten))
                 if bilder:
                     pg.screenshot(path=os.path.join(bilder, f"birads_{g}_konstanz.png"), full_page=True)
+                # kaiscribe-birads-auswahl-n2 (Georg 31.12.2026, RH19): Menü bei „Herdläsion“ samt Hörfehler und Verlauf
+                oeffnen()
+                tippen(RH19)
+                t4 = E.feld_lesen(pg)[0]
+                check(f"{g} H1 RH19: „Herdläsion“ geschrieben, Menü da, „neu aufgetreten“ markiert", "eu aufgetretene Herdläsion mit 12 mm x 5 mm" in t4 and "Herdlesion" not in t4
+                      and pg.locator(".br-zeile").count() == 1 and pg.locator(".br-w.on").all_inner_texts() == ["neu aufgetreten"], (t4, pg.locator(".br-w.on").all_inner_texts()))
+                klick("progredient")
+                t5 = E.feld_lesen(pg)[0]
+                if bilder:
+                    pg.screenshot(path=os.path.join(bilder, f"birads_{g}_rh19.png"), full_page=True)
+                klick("progredient")
+                check(f"{g} H2 Verlauf angetippt und zurückgenommen", "rößenprogrediente Herdläsion mit 12 mm" in t5 and E.feld_lesen(pg)[0] == t4, (t5, E.feld_lesen(pg)[0]))
+                oeffnen(ids[OEFFNEN])      # anderer Fall dazwischen: der nächste Schritt beginnt mit leerem Fall
                 oeffnen()
                 try:
                     sch.wait_for(timeout=8000)
