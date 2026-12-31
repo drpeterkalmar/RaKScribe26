@@ -8146,6 +8146,139 @@
      "_SONO_VORGESCHICHTE"
     ]
    }
+  },
+  {
+   "id": "na-zerlegen",
+   "titel": "Nervensonographie: das Diktat wird – auch ohne Satzzeichen – zuerst in Einzelaussagen mit Seite zerlegt; „sowie geringgradig links“ und „beidseits“ werden je Seite ein ganzer Satz. Seite nur aus dem Diktat, sonst Prüfhinweis.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "def zerlegen(",
+     "SEITE_OFFEN",
+     "def _ellipsen("
+    ]
+   }
+  },
+  {
+   "id": "na-karpalkanal",
+   "titel": "Druckläsion, Einengung und Verdickung am Karpaltunnel stehen im Absatz Karpalkanal; der Pronator-Satz bleibt beim Oberarm, „ansonsten“ dort nur, wenn dort selbst etwas Auffälliges diktiert ist.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "def ordnen("
+    ],
+    "source_code/widerspruchssperre.py": [
+     "_NERV_ORT"
+    ]
+   }
+  },
+  {
+   "id": "na-nur-befund",
+   "titel": "Thenarast, Nervenmotilität und faszikuläre Struktur sind Beschreibung: nur im Befund am Karpalkanal bzw. genannten Ort, nie im Ergebnis.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "return \"T\"",
+     "return \"M\"",
+     "return \"F\""
+    ]
+   }
+  },
+  {
+   "id": "na-atrophie-tendovaginitis",
+   "titel": "Atrophie von Thenar/Lumbrikal und Tendovaginitis im Karpalkanal stehen im Befund und als eigener Ergebnispunkt; der Normalsatz dazu fällt ganz weg, „seitensymmetrisch“ auf beiden Seiten.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "def _muskulatur(",
+     "def gegenseite(",
+     "return \"TV\""
+    ]
+   }
+  },
+  {
+   "id": "na-luxation",
+   "titel": "Luxation des N. ulnaris = Schnappen: Normalsatz „kein Schnappen“ fällt ganz weg, die Luxation steht im Befund und als eigener Ergebnispunkt nach dem Sulcus-nervi-ulnaris-Syndrom; verneint bleibt der Normalsatz.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "kein nachweis eines schnappens",
+     "return \"LN\""
+    ]
+   }
+  },
+  {
+   "id": "na-guyon",
+   "titel": "Querschnittsfläche in der Loge de Guyon steht im Vorlagensatz mit Normwert < 6 mm²; ab 6 mm² nur das Maß mit Normwert, ohne „normal“ und ohne Diagnose. „Losregion“/„Losgegend“ = Loge de Guyon nur beim N. ulnaris.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "def _guyon(",
+     "region|gegend"
+    ]
+   }
+  },
+  {
+   "id": "na-mass-ort",
+   "titel": "Jedes Maß gehört zum Ort im selben Satzteil; mehrere Orte mit eigenem Maß in einem Satz werden getrennt.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "def _masse_trennen("
+    ]
+   }
+  },
+  {
+   "id": "na-endkontrolle",
+   "titel": "Endkontrolle je Seite: Krankhaftes aus dem Diktat, das im Befund oder Ergebnis dieser Seite fehlt, gibt einen Prüfhinweis außerhalb des Befunds.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "def kontrolle(",
+     "FEHLT"
+    ]
+   }
+  },
+  {
+   "id": "na-selbstkorrektur",
+   "titel": "„Korrigiere …“, „Korrektur: …“, „nein, …“ ersetzt in allen Untersuchungen den passenden Teil der vorigen Aussage und wird nie geschrieben; passt es nicht eindeutig, bleibt alles stehen und es kommt ein Prüfhinweis.",
+   "quelle": "Georg Riegler 31.12.2026 19:39–19:55 – kaiscribe-nerven-diagnose-n2",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/selbstkorrektur.py": [
+     "def anwenden(",
+     "HINWEIS"
+    ],
+    "source_code/nur_befund.py": [
+     "selbstkorrektur as skor"
+    ]
+   }
   }
  ],
  "verworfen": [

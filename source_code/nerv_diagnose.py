@@ -16,6 +16,7 @@ from __future__ import annotations
 import re
 
 import befund_texte as bt
+import nerv_aussagen as na
 import nervensono as ns
 
 _K = re.I
@@ -168,6 +169,10 @@ def nachdiktierbar(s):
     return any(o for o, _g in einengungen(s)) or "ja" in diagnosen(s).values()
 
 
+def _wort_verdickung(w):
+    return bool(re.match(r"verdickung|auftreibung|schwellung", w, _K))
+
+
 def _verdickt(s):
     m = _VERDICK.search(s)
     return bool(m) and not _verneint(s, m) and not re.search(r"sehne|bursa|muskel|muskulatur|retina[ck]ul|normal|regelrecht", s, _K)
@@ -289,6 +294,7 @@ class _Abschnitt:
         self.dikt, self.sd, klar = _plan(alle, cas, n, self.seite) if n else (alle, "", False)
         self.eigen = None if not mehrere else [_worte(x) for x in self.dikt] if klar else []     # mehrere Nerv-Abschnitte: nur eigene Sätze
         self.dw = [_worte(x) for x in self.dikt + alle]
+        self.aussagen = na.aufteilen(self.dikt, n)[1] if n else []     # nerven-diagnose-n2: Thenarast, Motilität, Atrophie, Luxation …
 
     def diktiert(self, s):
         w = _worte(s)
@@ -375,6 +381,20 @@ class _Abschnitt:
         m = list(_KOMPR.finditer(s)) + list(_VERDICK.finditer(s))
         return bool(m) and all(_verneint(s, x) for x in m) and not diagnosen(s) and not _ANDERER.search(s) and not _UNSICHER.search(s) \
             and not _NACH_OP.search(s) and self.diktiert(s)
+
+    def schluss(self):
+        """nerven-diagnose-n2: Aussagen mit festem Platz einsetzen, „ansonsten“ ordnen, Endkontrolle."""
+        if self.nerv not in ("medianus", "ulnaris"):
+            return
+        e = na.Einbau(self, self.aussagen)
+        if self.hand:                                         # von Hand Geschriebenes bleibt; nur Beschreibung nie ins Ergebnis
+            e.eigen = [x for x in self.aussagen if x[0] in ("T", "M", "F")]
+            e._ergebnis()
+            return
+        if self.aussagen:
+            e.laufen()
+        na.ordnen(self)
+        self.h += na.kontrolle(self, self.aussagen)
 
     # ── Befund ──
     def _kopf_weg(self):
@@ -473,6 +493,9 @@ class _Abschnitt:
         if not _orte(rest) and _verdickt(rest) and self._wort_dick(rest):    # ohne eigenen Ort bliebe offen, wo der Nerv verdickt ist
             return s
         x = re.match(r"(" + _GRAD + r")er\s+(verdickung|auftreibung|schwellung|kompression|einengung|einklemmung|druckläsion)\b(.*)$", rest, _K)
+        if x and _wort_verdickung(x.group(2)) and o in _BESCHR:    # nerven-diagnose-n2: Druckläsion am Ort „mit ausgeprägter Verdickung …“
+            b = fuellen((_hinterlegt(_ZEILE_DIAG.get(o, ""), "b") or _BESCHR[o]).replace(" <Seite>", ""), self._diag_grad(s, o), "")
+            return b.rstrip(".") + " mit " + rest
         if x:
             return _gross(f"{x.group(1)}e {_gross(x.group(2))}{x.group(3)}")
         if re.match(r"(?:verdickung|auftreibung|schwellung|kompression|einengung|einklemmung|druckläsion)\b", rest, _K):
@@ -616,7 +639,7 @@ def anwenden(text, dikt, cas=None, hand=False):
     dikt = [x for x in dikt or () if (x or "").strip()]
     if not bt.an() or not dikt or not (text or "").strip():
         return text, [], []
-    z, neu, h = text.split("\n"), [], []
+    z, neu, h, abschnitte = text.split("\n"), [], [], []
     teile = bt._lesen(z)
     mehrere = sum(1 for t in teile if ns.nerv_finden(t.titel)) > 1
     for t in teile:
@@ -627,15 +650,21 @@ def anwenden(text, dikt, cas=None, hand=False):
                 a = _Abschnitt(t, z, dikt, cas, mehrere, hand)
                 if a.nerv == "medianus":
                     a._thenarast()
+                a.schluss()
+                abschnitte.append(a)
                 neu += a.neu
+                h += a.h
                 continue
             k = max(i for i in t.b if z[i].strip())
             z[k] += "\n\n## Ergebnis"
             t.kopf = k
         a = _Abschnitt(t, z, dikt, cas, mehrere, hand)
         a.laufen()
+        a.schluss()
+        abschnitte.append(a)
         neu += a.neu
         h += a.h
+    neu += na.gegenseite(abschnitte, z)
     aus = "\n".join(x for x in z if x is not None)
     aus = re.sub(r"\n+## Ergebnis\n*(?=\n\n\n## |\Z)", "", aus) if "## Ergebnis" not in text else aus
     aus = re.sub(r"\n{4,}", "\n\n\n", aus)

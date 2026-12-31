@@ -80,6 +80,10 @@ try:                                   # Satz-Bibliothek Schluckakt (kaiscribe-s
     import schluckakt as sk
 except ImportError:                    # alte Fassung ohne Modul
     sk = None
+try:                                   # „Korrigiere …“, „nein, links“ (kaiscribe-nerven-diagnose-n2, nur Übung)
+    import selbstkorrektur as skor
+except ImportError:                    # alte Fassung ohne Modul
+    skor = None
 try:
     import misheard as mh              # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (nur person_*)
 except ImportError:                    # pragma: no cover
@@ -2704,6 +2708,9 @@ def _befehl_mit_vorbefund(vorbefund, mk=None):
     return neu
 
 
+_SKOR_MASS = re.compile(r"^\s*(?:korrigiere|korrigier|korrigieren|korrektur)\s*:?\s+(?:auf\s+)?\d+(?:[.,]\d+)?\s*(?:mm|cm|ml|ccm|grad|°|%)[²³23]?\W*$", re.I)
+
+
 def _vu_hinweis(datum):
     import voruntersuchung as vu  # noqa: PLC0415
     return vu.marke_hinweis(datum)
@@ -3033,10 +3040,30 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             text = " ".join(s for s in saetze(text, teilen=False) if befehl(s) is not None)
             if not text:
                 continue
-        for si, s in enumerate(_vergleich_teilen(saetze(text), mk) if prot is None
-                                else prot.saetze(_vergleich_teilen(saetze(text), mk), befehl, ev)):
+        liste_s, skor_an = _vergleich_teilen(saetze(text), mk), skor is not None and ng._uebungstexte_an()
+        if skor_an:                              # kaiscribe-nerven-diagnose-n2 (Georg 31.12.2026): „… rechts, nein links“
+            for k_s, (x_s, h_s) in enumerate([skor.im_satz(x) if befehl(x) is None else (x, []) for x in liste_s]):
+                liste_s[k_s] = x_s
+                st_h.extend(h for h in h_s if h not in st_h)
+        for si, s in enumerate(liste_s if prot is None else prot.saetze(liste_s, befehl, ev)):
             ordnung = (ei, si)
             b = befehl(s)
+            if skor_an and (b is None or b.art == "punkt_korrigieren" and _SKOR_MASS.match(s)) and skor.korrektur(s):    # „… Korrigiere im Karpalkanal.“
+                alt_k = D[-1] if D and D[-1].herkunft == "diktat" else None
+                neu_k = skor.anwenden(alt_k.text, s) if alt_k is not None else None
+                if neu_k:
+                    D[-1] = _Satz(neu_k, alt_k.ordnung, alt_k.nur_ergebnis, "diktat", alt_k.kopf)
+                    rueck.append(lambda w=alt_k: D.__setitem__(-1, w))
+                    st.meldungen.append(f"✓ Korrigiert: „{neu_k}“")
+                else:
+                    h_k = skor.HINWEIS.format(k=s.strip().rstrip("."))
+                    vor_h = list(st_h)
+                    st_h.extend([h_k] if h_k not in st_h else [])
+                    rueck.append(lambda h=vor_h: st_h.__setitem__(slice(None), h))
+                if prot is not None:
+                    prot.korrigiert(neu_k)
+                st.saetze += 1
+                continue
             if b is None:
                 nur_e = ergebnis_kopf(s)
                 von = next((v for n_, v in ev.get("statt") or [] if _norm_satz(n_) == _norm_satz(s)), "")

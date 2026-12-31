@@ -117,12 +117,15 @@ class Protokoll:
 
     def __init__(self, D, rueck, punkte):
         self.D, self.rueck, self.punkte = D, rueck, {p.nr: p for p in punkte or []}
-        self.eintraege, self.offen, self.kuerzen = [], None, None
+        self.eintraege, self.offen, self.kuerzen, self.korr = [], None, None, None
 
     def _dazu(self, art, text, **kw):
         if len(self.rueck) == self.offen[0]:             # Schritt ohne eigene Wirkung im alten Weg → trotzdem rücknehmbar
             self.rueck.append(lambda: None)
         self.eintraege.append(dict(kw, art=art, text=text, tiefe=len(self.rueck)))
+
+    def korrigiert(self, neu):
+        self.korr = (neu,)
 
     def markierung(self, alt, neu):
         self.offen = (len(self.rueck), "anweisung", f"Ersetze „{alt.strip()}“ durch „{neu.strip()}“.")
@@ -137,7 +140,13 @@ class Protokoll:
             self.offen = (tiefe,)
             ziel = self._ziel(b, (ev or {}).get("gesehen") or "")
             yield s
-            if b is None:
+            if self.korr is not None:                    # gesprochene Selbstkorrektur: der berichtigte Satz statt des alten
+                (neu,), self.korr = self.korr, None
+                k = next((i for i in range(len(self.eintraege) - 1, -1, -1) if self.eintraege[i]["art"] == "diktat"), None)
+                if neu and k is not None:
+                    self._dazu("weg", self.eintraege[k]["text"], von=k)
+                    self._dazu("diktat", neu if neu.rstrip().endswith((".", "!", "?")) else neu.rstrip() + ".")
+            elif b is None:
                 self._vorschlag_kuerzen()
                 self._dazu("diktat", s if s.rstrip().endswith((".", "!", "?")) else s.rstrip() + ".")
             elif b.art == "rueckgaengig":

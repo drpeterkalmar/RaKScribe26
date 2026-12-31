@@ -374,6 +374,16 @@ def _zurueckholen(z, grund, funde, g, titel, segm, erlaubt):
     return neu_z if dazu else None
 
 
+# N. medianus/ulnaris: nerv_diagnose/nerv_aussagen ordnen die Normalsätze je Ort – (Normalsatz eines anderen Orts, Befund an diesem Ort)
+_NERV_ORT = {"medianus": (re.compile(r"musculus pronator teres", re.I), re.compile(r"pronator|oberarm|axilla|ell(?:en)?bogen|ellenbeuge", re.I)),
+             "ulnaris": (re.compile(r"in der loge de guyon", re.I), re.compile(r"guyon", re.I))}
+_NERV_MUSKEL = re.compile(r"hypothenar|thenar(?!\s?-?ast)|lumbri[kc]al|adductor", re.I)
+
+
+def _muskeln(s):
+    return {m.lower().replace("c", "k") for m in _NERV_MUSKEL.findall(s)}
+
+
 def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
     """Ein Untersuchungsteil → (Elemente oder None, neue Sätze, Hinweise, offene Widersprüche). hand: nur Vorlagensätze
     (vorlage) neben einem gerade DIKTIERTEN Befund (dikt) werden geändert, alles andere bekommt eine Prüfzeile."""
@@ -404,6 +414,9 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
             if tags or offen_s and (_AUFFAELLIG.search(s) or wo == "b" and fremd(s)):
                 funde.append({"wo": wo, "i": i, "s": s, "tags": tags, "ids": ids, "seiten": se,
                               "seg": _segmente(s) if gid == "ws" else set()})
+    nerv = next((n for n in _NERV_ORT if gid == "nerv" and n in titel.lower()), "")
+    if nerv:                       # kaiscribe-nerven-diagnose-n2: Aussagen ohne Normalsatz (Motilität, Struktur …) hat nerv_diagnose gesetzt
+        funde = [f for f in funde if f["tags"]]
     if not funde:
         return None, [], [], []
     if grund:
@@ -442,8 +455,13 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
         hit = [f for f in funde if f["tags"] & nt and gilt(f, i) and _passt(f, block[i], segm, s)]
         if not hit:
             continue
+        if nerv and _muskeln(s) and all(_muskeln(f["s"]) and not _muskeln(f["s"]) & _muskeln(s) for f in hit):
+            continue                                   # Atrophie des Thenars neben unauffälligen Lumbrikalmuskeln: verschiedene Muskeln
         offen.append((s, hit[0]["s"], hit[0]["ids"]))
         treffer = set().union(*(f["tags"] & nt for f in hit))
+        if nerv and treffer == {"kompr"} and _NERV_ORT[nerv][0].search(s) and not any(_NERV_ORT[nerv][1].search(f["s"]) for f in hit):
+            offen.pop()                                # Druckläsion an einem anderen Ort: kein „ansonsten“ am Pronator bzw. in der Loge
+            continue
         if _norm(s) in fest and treffer <= _weich(n):  # selbst diktiert: „Skoliose. Harmonische Kyphose.“ ist kein Widerspruch
             continue
         if eigen(s, hit) or _norm(s) in fest:

@@ -609,7 +609,13 @@ def planen(diktat, cas=None, geruest_teile=()):
         akt = a
         return a
 
-    for k_s, s in enumerate(_satz_zerlegen(diktat)):
+    saetze = _satz_zerlegen(diktat)
+    if _uebung():                                # kaiscribe-nerven-diagnose-n2: erst Einzelaussagen mit Seite, dann je Seite bauen
+        import nerv_aussagen as na   # noqa: PLC0415
+        gebucht = {str(x or "").removeprefix("sonografie_nerv_") for x in cas_v}
+        saetze, h_na = na.zerlegen(saetze, next(iter(gebucht)) if len(gebucht) == 1 and gebucht <= {"medianus", "ulnaris"} else "")
+        p.hinweise += h_na
+    for k_s, s in enumerate(saetze):
         s = begriffe(s)
         if _uebung():
             if len(re.findall(r"(?<![a-zäöüß])" + _GRAD_WORT + r"(?![a-zäöüß])", s, re.I)) < 2:
@@ -1416,7 +1422,12 @@ def stand(intern, diktat, templates, cas=None):
             if a.nerv is None and a.eingriff == "blockade" and not any(NERV_UNKLAR[:18] in h for h in st.hinweise):
                 st.hinweise.append(NERV_UNKLAR.format(satz=(a.saetze[0] if a.saetze else "Blockade")[:80]))
             continue
+        eigen = []
+        if _uebung() and a.nerv is not None:     # nerven-diagnose-n2: Aussagen mit festem Platz setzt nerv_diagnose am Schluss ein
+            import nerv_aussagen as na   # noqa: PLC0415
+            a.saetze, eigen = na.aufteilen(a.saetze, a.nerv.id)
         teil, dikt = _abschnitt_intern(a, templates)
+        dikt = list(dikt) + [s for x, s in eigen if x != "L+"]
         if p.nummeriert:
             a._start = p.start_keys
             teil = _nummerierte_punkte(a, teil)

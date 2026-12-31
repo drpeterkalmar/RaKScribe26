@@ -491,6 +491,8 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "nervensono",
                  # kaiscribe-nerven-diagnose-n1: Diagnose aus der Beschreibung – reine Textregeln, eigene Sperre unten
                  "nerv_diagnose",
+                 # kaiscribe-nerven-diagnose-n2: Aussagen je Seite, gesprochene Selbstkorrektur – reine Textregeln, eigene Sperren unten
+                 "nerv_aussagen", "selbstkorrektur",
                  # kaiscribe-unsichere-diagnosen-n1: Form der Diagnose im Ergebnis – reine Textregeln, eigene Sperre unten
                  "diagnose_form",
                  # kaiscribe-klassifikation-erkennen-n1: Grad aus der Beschreibung – reine Textregeln, eigene Sperre direkt darunter
@@ -531,11 +533,16 @@ _nsm = ast.parse((ROOT / "source_code" / "nervensono.py").read_text(encoding="ut
 _ns_imp = {a.name.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nervensono nur Stdlib (ohne Netz/Unterprozess)",
-      _ns_imp <= {"__future__", "re", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest", "befund_texte"}, _ns_imp)
+      _ns_imp <= {"__future__", "re", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest", "befund_texte", "nerv_aussagen"}, _ns_imp)
 _ndm = ast.parse((ROOT / "source_code" / "nerv_diagnose.py").read_text(encoding="utf-8"))
 _nd_imp = {a.name.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.ImportFrom) and n.module}
-check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono"}, _nd_imp)
+check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono", "nerv_aussagen"}, _nd_imp)
+for _n2, _darf in (("nerv_aussagen", {"__future__", "re", "befund_texte", "nervensono", "nerv_diagnose"}), ("selbstkorrektur", {"__future__", "re"})):
+    _n2m = ast.parse((ROOT / "source_code" / f"{_n2}.py").read_text(encoding="utf-8"))
+    _n2_imp = {a.name.split(".")[0] for n in ast.walk(_n2m) if isinstance(n, ast.Import) for a in n.names} | \
+        {n.module.split(".")[0] for n in ast.walk(_n2m) if isinstance(n, ast.ImportFrom) and n.module}
+    check(f"SPERRE statisch: {_n2} nur Stdlib + Textregeln (ohne Netz/Dateien)", _n2_imp <= _darf, _n2_imp)
 _dfm = ast.parse((ROOT / "source_code" / "diagnose_form.py").read_text(encoding="utf-8"))
 _df_imp = {a.name.split(".")[0] for n in ast.walk(_dfm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_dfm) if isinstance(n, ast.ImportFrom) and n.module}
