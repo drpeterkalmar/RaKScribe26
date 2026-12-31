@@ -1,0 +1,475 @@
+{
+ "gesamt": {
+  "nerv": "gesamt",
+  "abschnitte": 203,
+  "saetze": 741,
+  "richtig": 365,
+  "falsch": 275,
+  "nur_ergebnis": 44,
+  "fehlt": 57,
+  "prozent": 49.3
+ },
+ "auffaellig": {
+  "nerv": "nur Auffälligkeiten",
+  "abschnitte": 155,
+  "saetze": 357,
+  "richtig": 219,
+  "falsch": 108,
+  "nur_ergebnis": 24,
+  "fehlt": 6,
+  "prozent": 61.3
+ },
+ "mit_ort": {
+  "nerv": "Satz nennt Ort/Muskel",
+  "abschnitte": 192,
+  "saetze": 464,
+  "richtig": 279,
+  "falsch": 132,
+  "nur_ergebnis": 29,
+  "fehlt": 24,
+  "prozent": 60.1
+ },
+ "ohne_ort": {
+  "nerv": "Satz ohne Ort/Muskel",
+  "abschnitte": 135,
+  "saetze": 277,
+  "richtig": 86,
+  "falsch": 143,
+  "nur_ergebnis": 15,
+  "fehlt": 33,
+  "prozent": 31.0
+ },
+ "eindeutig": {
+  "nerv": "Absatz eindeutig belegt",
+  "abschnitte": 195,
+  "saetze": 695,
+  "richtig": 337,
+  "falsch": 260,
+  "nur_ergebnis": 43,
+  "fehlt": 55,
+  "prozent": 48.5
+ },
+ "nerven": [
+  {
+   "nerv": "medianus",
+   "abschnitte": 55,
+   "saetze": 216,
+   "richtig": 105,
+   "falsch": 105,
+   "nur_ergebnis": 0,
+   "fehlt": 6,
+   "prozent": 48.6
+  },
+  {
+   "nerv": "ulnaris",
+   "abschnitte": 41,
+   "saetze": 148,
+   "richtig": 87,
+   "falsch": 49,
+   "nur_ergebnis": 7,
+   "fehlt": 5,
+   "prozent": 58.8
+  },
+  {
+   "nerv": "tibialis",
+   "abschnitte": 20,
+   "saetze": 73,
+   "richtig": 30,
+   "falsch": 23,
+   "nur_ergebnis": 13,
+   "fehlt": 7,
+   "prozent": 41.1
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "abschnitte": 25,
+   "saetze": 65,
+   "richtig": 10,
+   "falsch": 37,
+   "nur_ergebnis": 6,
+   "fehlt": 12,
+   "prozent": 15.4
+  },
+  {
+   "nerv": "peroneus",
+   "abschnitte": 17,
+   "saetze": 61,
+   "richtig": 41,
+   "falsch": 11,
+   "nur_ergebnis": 1,
+   "fehlt": 8,
+   "prozent": 67.2
+  },
+  {
+   "nerv": "cutaneus_femoris_lateralis",
+   "abschnitte": 13,
+   "saetze": 51,
+   "richtig": 46,
+   "falsch": 0,
+   "nur_ergebnis": 1,
+   "fehlt": 4,
+   "prozent": 90.2
+  },
+  {
+   "nerv": "radialis",
+   "abschnitte": 12,
+   "saetze": 45,
+   "richtig": 22,
+   "falsch": 20,
+   "nur_ergebnis": 2,
+   "fehlt": 1,
+   "prozent": 48.9
+  },
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "abschnitte": 6,
+   "saetze": 30,
+   "richtig": 3,
+   "falsch": 11,
+   "nur_ergebnis": 9,
+   "fehlt": 7,
+   "prozent": 10.0
+  },
+  {
+   "nerv": "ischiadicus",
+   "abschnitte": 7,
+   "saetze": 30,
+   "richtig": 9,
+   "falsch": 15,
+   "nur_ergebnis": 3,
+   "fehlt": 3,
+   "prozent": 30.0
+  },
+  {
+   "nerv": "femoralis",
+   "abschnitte": 5,
+   "saetze": 19,
+   "richtig": 10,
+   "falsch": 4,
+   "nur_ergebnis": 2,
+   "fehlt": 3,
+   "prozent": 52.6
+  },
+  {
+   "nerv": "pudendus",
+   "abschnitte": 1,
+   "saetze": 2,
+   "richtig": 1,
+   "falsch": 0,
+   "nur_ergebnis": 0,
+   "fehlt": 1,
+   "prozent": 50.0
+  },
+  {
+   "nerv": "plexus_cervicalis",
+   "abschnitte": 1,
+   "saetze": 1,
+   "richtig": 1,
+   "falsch": 0,
+   "nur_ergebnis": 0,
+   "fehlt": 0,
+   "prozent": 100.0
+  }
+ ],
+ "ergebnis": {
+  "punkte": 144,
+  "im_ergebnis": 99
+ },
+ "programmfehler": 0,
+ "haeufige_fehler": [
+  {
+   "nerv": "medianus",
+   "begriff": "Motilität",
+   "soll": "3",
+   "statt": "falsch 4",
+   "befunde": 14
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Karpaltunnel",
+   "soll": "3",
+   "statt": "falsch 4",
+   "befunde": 14
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Status post OP",
+   "soll": "3",
+   "statt": "falsch 4",
+   "befunde": 14
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Syndrom",
+   "soll": "3",
+   "statt": "falsch 4",
+   "befunde": 14
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Narbe",
+   "soll": "3",
+   "statt": "falsch 4",
+   "befunde": 8
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Karpaltunnel",
+   "soll": "3",
+   "statt": "falsch 1",
+   "befunde": 7
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Pronator teres",
+   "soll": "1",
+   "statt": "falsch 4",
+   "befunde": 6
+  },
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "begriff": "Leistenband/Leiste",
+   "soll": "1",
+   "statt": "falsch 2",
+   "befunde": 6
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Subclavius",
+   "soll": "2",
+   "statt": "falsch 1",
+   "befunde": 5
+  },
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "begriff": "(kein Begriff)",
+   "soll": "2",
+   "statt": "falsch 0",
+   "befunde": 5
+  },
+  {
+   "nerv": "ulnaris",
+   "begriff": "supraclaviculär",
+   "soll": "4",
+   "statt": "fehlt",
+   "befunde": 4
+  },
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "begriff": "(kein Begriff)",
+   "soll": "2",
+   "statt": "fehlt",
+   "befunde": 4
+  },
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "begriff": "(kein Begriff)",
+   "soll": "2",
+   "statt": "nur_ergebnis",
+   "befunde": 4
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Einengung/Kompression",
+   "soll": "3",
+   "statt": "falsch 4",
+   "befunde": 4
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Subclavius",
+   "soll": "2",
+   "statt": "falsch 3",
+   "befunde": 4
+  },
+  {
+   "nerv": "ulnaris",
+   "begriff": "Einengung/Kompression",
+   "soll": "1",
+   "statt": "falsch 4",
+   "befunde": 4
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Pectoralis minor",
+   "soll": "2",
+   "statt": "falsch 3",
+   "befunde": 4
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Status post OP",
+   "soll": "3",
+   "statt": "falsch 1",
+   "befunde": 4
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "(kein Begriff)",
+   "soll": "2",
+   "statt": "falsch 1",
+   "befunde": 4
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "(kein Begriff)",
+   "soll": "3",
+   "statt": "falsch 4",
+   "befunde": 4
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Verdickung/Auftreibung",
+   "soll": "1",
+   "statt": "fehlt",
+   "befunde": 3
+  },
+  {
+   "nerv": "ulnaris",
+   "begriff": "supraclaviculär",
+   "soll": "4",
+   "statt": "nur_ergebnis",
+   "befunde": 3
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "(kein Begriff)",
+   "soll": "1",
+   "statt": "falsch 4",
+   "befunde": 3
+  },
+  {
+   "nerv": "ischiadicus",
+   "begriff": "Faszikuläre Struktur",
+   "soll": "2",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Serratus/Trapezius",
+   "soll": "2",
+   "statt": "falsch 1",
+   "befunde": 3
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "(kein Begriff)",
+   "soll": "1",
+   "statt": "fehlt",
+   "befunde": 3
+  },
+  {
+   "nerv": "ulnaris",
+   "begriff": "(kein Begriff)",
+   "soll": "1",
+   "statt": "falsch 4",
+   "befunde": 3
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Atrophie",
+   "soll": "2",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Gefäß/Thrombose",
+   "soll": "2",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Variante",
+   "soll": "1",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "ischiadicus",
+   "begriff": "Narbe",
+   "soll": "2",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "ulnaris",
+   "begriff": "Ellenbeuge/Ellbogen",
+   "soll": "1",
+   "statt": "falsch 4",
+   "befunde": 3
+  },
+  {
+   "nerv": "femoralis",
+   "begriff": "Leistenband/Leiste",
+   "soll": "1",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "femoralis",
+   "begriff": "Querschnittsfläche (mm²)",
+   "soll": "1",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "ulnaris",
+   "begriff": "Osborne-Ligament/Faszie",
+   "soll": "1",
+   "statt": "falsch 4",
+   "befunde": 3
+  },
+  {
+   "nerv": "ulnaris",
+   "begriff": "Querschnittsfläche (mm²)",
+   "soll": "3",
+   "statt": "falsch 1",
+   "befunde": 3
+  },
+  {
+   "nerv": "medianus",
+   "begriff": "Syndrom",
+   "soll": "3",
+   "statt": "falsch 1",
+   "befunde": 3
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "begriff": "Einengung/Kompression",
+   "soll": "2",
+   "statt": "falsch 3",
+   "befunde": 3
+  },
+  {
+   "nerv": "radialis",
+   "begriff": "Sulcus nervi ulnaris",
+   "soll": "1",
+   "statt": "falsch 5",
+   "befunde": 3
+  },
+  {
+   "nerv": "radialis",
+   "begriff": "Querschnittsfläche (mm²)",
+   "soll": "1",
+   "statt": "falsch 5",
+   "befunde": 3
+  },
+  {
+   "nerv": "radialis",
+   "begriff": "Verdickung/Auftreibung",
+   "soll": "1",
+   "statt": "falsch 5",
+   "befunde": 3
+  },
+  {
+   "nerv": "tibialis",
+   "begriff": "Rr. plantares",
+   "soll": "6",
+   "statt": "nur_ergebnis",
+   "befunde": 3
+  }
+ ]
+}

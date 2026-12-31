@@ -1,0 +1,2721 @@
+{
+ "stand": "2026-12-31",
+ "auftrag": "kaiscribe-nerven-anatomie-n1",
+ "grundlage": "rg-Befunde, 80 % je Patient; Zählwerte = verschiedene Patienten, erst ab 3",
+ "anatomie_beleg": "aus Lehrbuchwissen gegengelesen, Fundstellen NICHT nachgeschlagen (kein Netzzugriff im Auftrag) – vor dem Bau belegen",
+ "muskelsatz": "atroph|verschmächt|verfett|ödem|denervation|echogenit|faszikulation|seitensymm|muskulatur (?:unauff|regel|normal|kräft)",
+ "regeln": [
+  "Georgs Lehrbuch und RH1–RH9 gehen vor Häufigkeit.",
+  "Ein Satz mit Ort gehört an diesen Ort; ein Maß gehört zum Ort desselben Satzteils.",
+  "Muskelname + Atrophie/Verfettung/Ödem/seitengleich = Muskelabsatz (außer beim Ulnaris Trizeps und Flexor carpi ulnaris als Engstelle).",
+  "Ein Satz ohne Ort bleibt beim vorigen Satz; gibt es keinen, entscheidet die Aussage (ohne_ort).",
+  "Nie als Notlösung an den Muskelabsatz hängen.",
+  "Diagnosen (Syndrom, Atrophie, Neurom, Tendovaginitis, Zustand nach OP) auch ins Ergebnis; Motilität, Thenarast und faszikuläre Struktur nur in den Befund.",
+  "Wird ein Befund diktiert, fällt der Normalsatz zur selben Aussage weg, die übrigen bleiben.",
+  "Ein im Satz erwähnter anderer Nerv eröffnet keine leere zweite Untersuchung."
+ ],
+ "nerven": {
+  "medianus": {
+   "vorlage": "sonografie_nerv_medianus",
+   "lernbefunde": 292,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Oberarm, Ellenbeuge, M. pronator teres",
+     "ort": "axill|oberarm|humer|pronator(?!\\s+quadr)|lacertus|struthers|ellenbeug|ellbog|ellenbog|epi[ck]ondyl|inteross\\w*\\s+ant|bi[cz]eps",
+     "muskel": "",
+     "ohne_ort": "scratch|knochenkontakt",
+     "aeste": [
+      "N. interosseus anterior"
+     ],
+     "engstellen": [
+      {
+       "name": "M. pronator teres",
+       "synonyme_hoerfehler": [
+        "Pronator-Loge",
+        "Lacertus fibrosus"
+       ],
+       "diagnose": "Pronator-teres-Syndrom"
+      },
+      {
+       "name": "N. interosseus anterior",
+       "synonyme_hoerfehler": [
+        "Interosseus-anterior-Syndrom",
+        "Kiloh-Nevin"
+       ],
+       "diagnose": "Interosseus-anterior-Syndrom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Kein Nachweis eines Nerven-Knochenkontaktes.",
+       "patienten": 232
+      },
+      {
+       "muster": "Positiver Scratch-Collapse-Test.",
+       "patienten": 4
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 16,
+      "saetze": [
+       {
+        "satz": "Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.",
+        "entfallen": 10
+       }
+      ]
+     }
+    },
+    {
+     "nr": 2,
+     "name": "Unterarm",
+     "ort": "unterarm(?!musk)",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 9,
+      "saetze": []
+     }
+    },
+    {
+     "nr": 3,
+     "name": "Karpaltunnel bis Endäste",
+     "ort": "karpal|carpal|carpi\\b|\\bcts\\b|thenarast|motorische\\w*\\s+ast|palmaris|hohlhand|endäste|digital|handgelenk|flexorensehn|flexorsehn|retina[ck]ul",
+     "muskel": "",
+     "ohne_ort": "mm²|querschnitt|verdick|auftreib|eingeengt|einengung|kompress|motil|gleitf|tendovag|bursit|synov|narb|status post|zustand nach|release|gespalten|postoperativ|faszikul|neurom|persist|geteilt|bifid|lumbri\\w+\\s+(?:im|in den)",
+     "aeste": [
+      "motorischer Thenarast",
+      "R. palmaris",
+      "Nn. digitales palmares"
+     ],
+     "engstellen": [
+      {
+       "name": "Karpaltunnel (Lig. carpi transversum)",
+       "synonyme_hoerfehler": [
+        "CTS",
+        "Karpalkanal",
+        "Karpalkanaleingang",
+        "Carpaltunnel",
+        "Retinaculum flexorum"
+       ],
+       "diagnose": "Karpaltunnelsyndrom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "< 12 mm²",
+     "diagnose": [],
+     "hinweis": "Motilität, Thenarast und faszikuläre Struktur nur im Befund. Tendovaginitis auch ins Ergebnis. Nach OP kein neues Karpaltunnelsyndrom ableiten.",
+     "haeufige_saetze": [
+      {
+       "muster": "Status post CTS-Release.",
+       "patienten": 42
+      },
+      {
+       "muster": "Es besteht ein Status post CTS-Release.",
+       "patienten": 24
+      },
+      {
+       "muster": "Der Nervus medianus wird gering durch das Ligamentum carpi transversum eingeengt.",
+       "patienten": 24
+      },
+      {
+       "muster": "Der Nervus medianus wird durch das Ligamentum carpi transversum eingeengt.",
+       "patienten": 17
+      },
+      {
+       "muster": "Der Nervus medianus wird mäßig durch das Ligamentum carpi transversum eingeengt.",
+       "patienten": 12
+      },
+      {
+       "muster": "Gute Nerv-Motilität.",
+       "patienten": 12
+      },
+      {
+       "muster": "Kein Nachweis einer suspekten Narbenbildung.",
+       "patienten": 8
+      },
+      {
+       "muster": "Der Nervus medianus wird deutlich durch das Ligamentum carpi transversum eingeengt.",
+       "patienten": 7
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 174,
+      "saetze": [
+       {
+        "satz": "Unauffällige Darstellung des Karpaltunnels.",
+        "entfallen": 161
+       },
+       {
+        "satz": "Die Querschnittsfläche (CSA) des N. medianus an seiner dicksten Stelle misst [CSA_Karpaltunnel] mm² (Normwert < 12 mm²).",
+        "entfallen": 168
+       },
+       {
+        "satz": "Der Nervus medianus wird nicht durch das Ligamentum carpi transversum eingeengt.",
+        "entfallen": 88
+       },
+       {
+        "satz": "Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal.",
+        "entfallen": 40
+       },
+       {
+        "satz": "Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus.",
+        "entfallen": 32
+       },
+       {
+        "satz": "Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.",
+        "entfallen": 22
+       }
+      ]
+     }
+    },
+    {
+     "nr": 4,
+     "name": "Muskeln",
+     "ort": "",
+     "muskel": "thenar(?!ast)|lumbri[ck]|handmusk|pronator\\s+quadratus|flexor\\s+(?:pollicis|digitorum)|abductor\\s+pollicis|opponens|unterarmmusk",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "Thenarmuskulatur",
+      "Mm. lumbricales I und II",
+      "M. pronator quadratus",
+      "M. flexor pollicis longus"
+     ],
+     "normwert": "",
+     "diagnose": [
+      "Atrophie der vom N. medianus versorgten Muskulatur"
+     ],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Die Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur mit geringen Atrophiezeichen.",
+       "patienten": 11
+      },
+      {
+       "muster": "Die Thenarmuskulatur seitensymmetrisch.",
+       "patienten": 5
+      },
+      {
+       "muster": "Kein Nachweis eines Neuroms.",
+       "patienten": 4
+      },
+      {
+       "muster": "Die Thenarmuskulatur mit geringen Atrophiezeichen.",
+       "patienten": 4
+      },
+      {
+       "muster": "Die Thenarmuskulatur mit mäßiggradigen Atrophiezeichen.",
+       "patienten": 3
+      },
+      {
+       "muster": "Die Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur mit mäßiggradigen Atrophiezeichen.",
+       "patienten": 3
+      },
+      {
+       "muster": "Kein Nachweis einer Restenose.",
+       "patienten": 3
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 85,
+      "saetze": [
+       {
+        "satz": "Die Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie.",
+        "entfallen": 76
+       },
+       {
+        "satz": "Kein Nachweis von Muskel-Faszikulationen.",
+        "entfallen": 78
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Unauffälliger Befund am Nervus medianus <Seite>.",
+     "patienten": 11
+    },
+    {
+     "muster": "Geringgradiges CTS <Seite>.",
+     "patienten": 5
+    },
+    {
+     "muster": "Deutliches CTS <Seite>.",
+     "patienten": 5
+    },
+    {
+     "muster": "Karpaltunnelsyndrom <Seite>.",
+     "patienten": 4
+    },
+    {
+     "muster": "Mäßiggradiges CTS <Seite>.",
+     "patienten": 4
+    },
+    {
+     "muster": "Geringe Atrophiezeichen der vom Nervus medianus versorgten Handmuskulatur <Seite>.",
+     "patienten": 3
+    },
+    {
+     "muster": "Kein Nachweis eines Neuroms.",
+     "patienten": 3
+    },
+    {
+     "muster": "Ansonsten unauffälliger Befund.",
+     "patienten": 3
+    },
+    {
+     "muster": "Mäßiggradiges Karpaltunnelsyndrom <Seite>.",
+     "patienten": 3
+    },
+    {
+     "muster": "Mäßiggradiges distal betontes Karpaltunnelsyndrom <Seite>.",
+     "patienten": 3
+    }
+   ],
+   "begriffe": {
+    "Knochenkontakt": {
+     "1": 234
+    },
+    "Karpaltunnel": {
+     "3": 176,
+     "ergebnis": 141,
+     "frei": 15,
+     "2/3": 13,
+     "3/4": 9,
+     "2": 5,
+     "4": 3
+    },
+    "Status post OP": {
+     "3": 91,
+     "ergebnis": 77,
+     "frei": 14,
+     "3/4": 8,
+     "2/3": 7,
+     "1": 5
+    },
+    "Narbe": {
+     "3": 69,
+     "ergebnis": 38,
+     "frei": 12,
+     "3/4": 8,
+     "2": 5,
+     "1": 4,
+     "4": 4,
+     "2/3": 3
+    },
+    "Einengung/Kompression": {
+     "3": 91,
+     "ergebnis": 20,
+     "2/3": 4,
+     "frei": 3
+    },
+    "Motilität": {
+     "3": 90,
+     "ergebnis": 16,
+     "frei": 6,
+     "2/3": 5,
+     "3/4": 4
+    },
+    "Tendovaginitis/Bursitis": {
+     "3": 26,
+     "ergebnis": 23,
+     "3/4": 4
+    },
+    "Thenar": {
+     "4": 85,
+     "ergebnis": 37,
+     "frei": 10,
+     "3": 9,
+     "3/4": 8
+    },
+    "Lumbrikal": {
+     "4": 78,
+     "ergebnis": 24,
+     "frei": 11,
+     "3/4": 7
+    },
+    "Echogenität/Ödem/Verfettung": {
+     "4": 24,
+     "ergebnis": 11,
+     "frei": 4,
+     "3": 3
+    },
+    "Atrophie": {
+     "4": 76,
+     "ergebnis": 69,
+     "frei": 12,
+     "3/4": 8
+    },
+    "Syndrom": {
+     "ergebnis": 125,
+     "3": 87,
+     "frei": 6,
+     "2/3": 6,
+     "3/4": 5,
+     "4": 3
+    },
+    "Querschnittsfläche (mm²)": {
+     "3": 102,
+     "1": 7,
+     "frei": 5,
+     "2/3": 4,
+     "2": 3
+    },
+    "Verdickung/Auftreibung": {
+     "3": 105,
+     "ergebnis": 15,
+     "1": 14,
+     "frei": 5,
+     "2": 4,
+     "2/3": 4,
+     "4": 3
+    },
+    "Oberarm": {
+     "1": 6,
+     "ergebnis": 3
+    },
+    "Faszikuläre Struktur": {
+     "3": 3
+    },
+    "Neurom/Kontinuität": {
+     "ergebnis": 19,
+     "3": 14,
+     "frei": 7,
+     "3/4": 4,
+     "4": 4
+    },
+    "Unterarm": {
+     "ergebnis": 15,
+     "4": 9,
+     "3": 8,
+     "frei": 6,
+     "2": 5,
+     "1/2": 3
+    },
+    "Ramus palmaris": {
+     "ergebnis": 10,
+     "3": 9,
+     "frei": 4
+    },
+    "Variante": {
+     "3": 12,
+     "ergebnis": 11
+    },
+    "Gefäß/Thrombose": {
+     "3": 14,
+     "ergebnis": 11
+    },
+    "Unterarmflexoren": {
+     "4": 9,
+     "ergebnis": 4
+    },
+    "Pronator teres": {
+     "1": 24,
+     "ergebnis": 14
+    },
+    "Hohlhand/Finger": {
+     "ergebnis": 5,
+     "3": 5
+    },
+    "N. interosseus anterior": {
+     "1": 5
+    },
+    "Pronator quadratus": {
+     "4": 7,
+     "1": 3
+    },
+    "Tinel/Scratch-Collapse": {
+     "1": 8
+    },
+    "Raumforderung/Ganglion": {
+     "ergebnis": 6,
+     "3": 4
+    },
+    "Ellenbeuge/Ellbogen": {
+     "1": 9,
+     "ergebnis": 5
+    },
+    "Leistenband/Leiste": {
+     "3": 7
+    },
+    "Thenarast": {
+     "3": 9
+    }
+   }
+  },
+  "ulnaris": {
+   "vorlage": "sonografie_nerv_ulnaris",
+   "lernbefunde": 253,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Oberarm und Sulcus nervi ulnaris",
+     "ort": "axill|oberarm|sulcus|kubital|cubital|septum|osborne|epi[ck]ondyl|tri[cz]eps|an[ck]on\\w+|ellbog|ellenbog|retina[ck]ul|köpfen\\s+des",
+     "muskel": "",
+     "ohne_ort": "mm²|querschnitt|verdick|auftreib|kompress|einengung|eingeengt|schnapp|luxat|luxier|vorverlager|status post|release|faszikul|epineur|narb",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "Sulcus nervi ulnaris",
+       "synonyme_hoerfehler": [
+        "Kubitaltunnel",
+        "SNUS"
+       ],
+       "diagnose": "Sulcus-nervi-ulnaris-Syndrom"
+      },
+      {
+       "name": "Osborne-Ligament/Faszie",
+       "synonyme_hoerfehler": [
+        "Osborn-Band",
+        "Retinaculum",
+        "zwischen den Köpfen des M. flexor carpi ulnaris"
+       ],
+       "diagnose": "Sulcus-nervi-ulnaris-Syndrom"
+      },
+      {
+       "name": "mediales Septum intermusculare",
+       "synonyme_hoerfehler": [],
+       "diagnose": ""
+      },
+      {
+       "name": "M. anconeus epitrochlearis (Variante)",
+       "synonyme_hoerfehler": [
+        "Anconaeus"
+       ],
+       "diagnose": ""
+      },
+      {
+       "name": "Schnappen/Luxation über den Epicondylus medialis",
+       "synonyme_hoerfehler": [
+        "Subluxation"
+       ],
+       "diagnose": "Luxation des N. ulnaris"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "< 8 bis 9 mm²",
+     "diagnose": [],
+     "hinweis": "Luxation = Schnappen: im Befund und als eigener Ergebnispunkt; der Normalsatz zum Schnappen fällt weg.",
+     "haeufige_saetze": [
+      {
+       "muster": "Geringe Kompression des Nervs durch die Osborne Faszie bei Armflexion.",
+       "patienten": 11
+      },
+      {
+       "muster": "Verdickung des Nervs am Sulcus mit einer Querschnittsfläche von # mm² (Normwert <# bis # mm²).",
+       "patienten": 9
+      },
+      {
+       "muster": "Kompression des Nervs durch die Osborne Faszie bei Armflexion.",
+       "patienten": 9
+      },
+      {
+       "muster": "Geringe Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.",
+       "patienten": 4
+      },
+      {
+       "muster": "Es besteht ein Status post submuskuläre Vorverlagerung des Nervus ulnaris.",
+       "patienten": 4
+      },
+      {
+       "muster": "Verdickung des Nervs am Sulcus nervi ulnaris mit einer Querschnittsfläche von # mm² (Normwert <# bis # mm²).",
+       "patienten": 4
+      },
+      {
+       "muster": "Es besteht ein Status post Release des Nervus ulnaris am Sulcus.",
+       "patienten": 4
+      },
+      {
+       "muster": "Kleiner Musculus anconaeus epitrochlearis als anatomische Variante.",
+       "patienten": 4
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 160,
+      "saetze": [
+       {
+        "satz": "Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris mit regelrechter Querschnittsfläche von [CSA_Sulcus] mm² (Normwert < 8 bis 9 mm²).",
+        "entfallen": 130
+       },
+       {
+        "satz": "Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris).",
+        "entfallen": 51
+       },
+       {
+        "satz": "Die Osborne Faszie/das Retinaculum unauffällig.",
+        "entfallen": 56
+       },
+       {
+        "satz": "Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion.",
+        "entfallen": 71
+       },
+       {
+        "satz": "Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.",
+        "entfallen": 105
+       }
+      ]
+     }
+    },
+    {
+     "nr": 2,
+     "name": "Unterarm und R. dorsalis",
+     "ort": "unterarm(?!musk)|r\\w*\\.?\\s+dorsalis|pisiforme",
+     "muskel": "",
+     "ohne_ort": "neurom",
+     "aeste": [
+      "R. dorsalis"
+     ],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Kein Nachweis eines Neuroms.",
+       "patienten": 7
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 11,
+      "saetze": [
+       {
+        "satz": "Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.",
+        "entfallen": 4
+       }
+      ]
+     }
+    },
+    {
+     "nr": 3,
+     "name": "Loge de Guyon",
+     "ort": "guyon|losregion|r\\w*\\.?\\s+(?:superfic|profund)|hamat|hohlhand|digital|kleinfinger",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [
+      "R. superficialis",
+      "R. profundus"
+     ],
+     "engstellen": [
+      {
+       "name": "Loge de Guyon",
+       "synonyme_hoerfehler": [
+        "Loge des Guyon",
+        "Guyon-Loge",
+        "Losregion"
+       ],
+       "diagnose": "Guyon-Logen-Syndrom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "< 6 mm²",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "# mm² (Normwert < # mm²).",
+       "patienten": 5
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 10,
+      "saetze": [
+       {
+        "satz": "In der Loge de Guyon unauffällige Darstellung des Nervs mit normaler Querschnittsfläche von [CSA_Guyon] mm² (Normwert < 6 mm²).",
+        "entfallen": 3
+       }
+      ]
+     }
+    },
+    {
+     "nr": 4,
+     "name": "Muskeln",
+     "ort": "",
+     "muskel": "thenar|lumbri[ck]|add?u[ck]tor\\s+pollicis|interossei|interossär|handmusk|flexor\\s+carpi\\s+uln.*(?:atroph|seitens)|flexor\\s+digitorum|unterarmmusk",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "Hypothenarmuskulatur",
+      "Mm. lumbricales III und IV",
+      "M. adductor pollicis",
+      "Mm. interossei"
+     ],
+     "normwert": "",
+     "diagnose": [
+      "Atrophie der vom N. ulnaris versorgten Muskulatur"
+     ],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Die Hypothenarmuskulatur seitensymmetrisch.",
+       "patienten": 8
+      },
+      {
+       "muster": "Unauffällige Darstellung des Plexus brachialis supraclaviculär <Seite>.",
+       "patienten": 7
+      },
+      {
+       "muster": "Die Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductur pollicis mit geringen Atrophiezeichen.",
+       "patienten": 5
+      },
+      {
+       "muster": "Die Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur seitensymmetrisch.",
+       "patienten": 3
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 77,
+      "saetze": [
+       {
+        "satz": "Die Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie.",
+        "entfallen": 69
+       },
+       {
+        "satz": "Kein Nachweis von Muskel-Faszikulationen.",
+        "entfallen": 71
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Unauffälliger Befund am Nervus ulnaris <Seite>.",
+     "patienten": 9
+    },
+    {
+     "muster": "Kein Nachweis eines Neuroms.",
+     "patienten": 4
+    },
+    {
+     "muster": "Geringe Atrophiezeichen der vom Nervus ulnaris versorgten Lumbricalmuskulatur <Seite>.",
+     "patienten": 3
+    },
+    {
+     "muster": "Geringes Sulcus nervi ulnaris-Syndrom <Seite>.",
+     "patienten": 3
+    },
+    {
+     "muster": "Mäßiggradiges Sulcus nervi ulnaris-Syndrom <Seite>.",
+     "patienten": 3
+    },
+    {
+     "muster": "Sonographisch unauffälliger Befund am Nervus ulnaris <Seite>.",
+     "patienten": 3
+    }
+   ],
+   "begriffe": {
+    "Verdickung/Auftreibung": {
+     "1": 121,
+     "ergebnis": 20,
+     "2": 9,
+     "4": 6,
+     "3": 6,
+     "frei": 4,
+     "1/2": 3,
+     "2/3": 3
+    },
+    "Neurom/Kontinuität": {
+     "ergebnis": 23,
+     "2": 12,
+     "1": 8,
+     "1/2": 6,
+     "frei": 4,
+     "3": 4,
+     "4": 3
+    },
+    "Narbe": {
+     "1": 27,
+     "ergebnis": 24,
+     "2": 7,
+     "frei": 5,
+     "3": 5,
+     "4": 4,
+     "2/3": 4,
+     "1/2": 4
+    },
+    "Sulcus nervi ulnaris": {
+     "1": 107,
+     "ergebnis": 72,
+     "1/2": 3
+    },
+    "Osborne-Ligament/Faszie": {
+     "1": 54
+    },
+    "Thenar": {
+     "4": 74,
+     "ergebnis": 10,
+     "3": 3
+    },
+    "Lumbrikal": {
+     "4": 76,
+     "ergebnis": 13
+    },
+    "Hypothenar": {
+     "4": 72,
+     "ergebnis": 10,
+     "3": 3
+    },
+    "Atrophie": {
+     "4": 70,
+     "ergebnis": 56,
+     "frei": 3
+    },
+    "Unterarm": {
+     "ergebnis": 6,
+     "1/2": 3
+    },
+    "Ramus dorsalis": {
+     "ergebnis": 9
+    },
+    "Querschnittsfläche (mm²)": {
+     "1": 117,
+     "3": 11,
+     "2": 4,
+     "1/2": 4
+    },
+    "Variante": {
+     "1": 13
+    },
+    "Status post OP": {
+     "ergebnis": 38,
+     "1": 36,
+     "2": 5,
+     "1/2": 3,
+     "3": 3
+    },
+    "Ellenbeuge/Ellbogen": {
+     "1": 74,
+     "ergebnis": 37,
+     "1/2": 4
+    },
+    "Schnappen/Luxation": {
+     "1": 50,
+     "ergebnis": 18
+    },
+    "supraclaviculär": {
+     "4": 19
+    },
+    "Syndrom": {
+     "ergebnis": 56
+    },
+    "Einengung/Kompression": {
+     "1": 79,
+     "ergebnis": 15,
+     "1/2": 5
+    },
+    "Unterarmflexoren": {
+     "1": 9,
+     "4": 8,
+     "ergebnis": 4,
+     "frei": 3
+    },
+    "Echogenität/Ödem/Verfettung": {
+     "4": 27,
+     "ergebnis": 5,
+     "1": 3
+    },
+    "Loge de Guyon": {
+     "ergebnis": 11,
+     "3": 7,
+     "2": 4,
+     "2/3": 4
+    },
+    "Oberarm": {
+     "1": 6,
+     "ergebnis": 5
+    },
+    "Ramus profundus": {
+     "3": 3
+    },
+    "Faszikuläre Struktur": {
+     "1": 10
+    },
+    "Ramus superficialis": {
+     "3": 3
+    },
+    "Interossei/Adductor pollicis": {
+     "4": 12,
+     "ergebnis": 7
+    },
+    "Trizeps": {
+     "1": 19,
+     "ergebnis": 5
+    },
+    "Raumforderung/Ganglion": {
+     "1": 3,
+     "ergebnis": 3
+    },
+    "Hohlhand/Finger": {
+     "ergebnis": 4,
+     "3": 3
+    },
+    "Epicondylus": {
+     "1": 34,
+     "ergebnis": 11
+    },
+    "Anconeus epitrochlearis": {
+     "1": 22,
+     "ergebnis": 11
+    },
+    "Karpaltunnel": {
+     "4": 3,
+     "ergebnis": 3
+    }
+   }
+  },
+  "radialis": {
+   "vorlage": "sonografie_nerv_radialis",
+   "lernbefunde": 56,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Oberarm und Sulcus nervi radialis",
+     "ort": "axill|oberarm|humer|sulcus|cutaneus\\s+(?:brachii|antebr)|plattenosteo",
+     "muskel": "",
+     "ohne_ort": "mm²|querschnitt|faszikul|verdick|auftreib|knochen",
+     "aeste": [
+      "N. cutaneus brachii lateralis inferior",
+      "N. cutaneus antebrachii posterior"
+     ],
+     "engstellen": [
+      {
+       "name": "Sulcus nervi radialis",
+       "synonyme_hoerfehler": [
+        "Radialisrinne"
+       ],
+       "diagnose": "Läsion des N. radialis im Sulcus"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "< 6 mm²",
+     "diagnose": [],
+     "hinweis": "„Sulcus nervi radialis“ nie zu „ulnaris“ ändern.",
+     "haeufige_saetze": [
+      {
+       "muster": "Kein Nachweis eines Knochen-Nervenkonfliktes im Sulcus n. radialis.",
+       "patienten": 24
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 9,
+      "saetze": [
+       {
+        "satz": "Am gesamten Oberarm regelrechtes Kaliber des N. radialis ohne Nachweis einer faszikulären oder nervalen Auftreibung (Querschnittsfläche Sulcus n. radialis: [CSA_Sulcus_Radialis] mm²; Normwert < 6 mm²).",
+        "entfallen": 9
+       }
+      ]
+     }
+    },
+    {
+     "nr": 2,
+     "name": "Aufteilung in der Ellenbeuge",
+     "ort": "aufteilung|teilt\\s+sich",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 3,
+      "saetze": []
+     }
+    },
+    {
+     "nr": 3,
+     "name": "R. profundus (N. interosseus posterior)",
+     "ort": "profund|inteross\\w*\\s+post|frohse|supinator(?:log|tun|syn)|recurrens|durch\\w*\\s+(?:den\\s+)?m\\w*\\.?\\s+supinator|strecksehnenfach|verliert\\s+sich|leash",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [
+      "R. profundus / N. interosseus posterior"
+     ],
+     "engstellen": [
+      {
+       "name": "Frohse-Arkade / Supinatorloge",
+       "synonyme_hoerfehler": [
+        "Frosé",
+        "Frose",
+        "Supinatortunnel"
+       ],
+       "diagnose": "Supinatorlogensyndrom"
+      },
+      {
+       "name": "A. radialis recurrens",
+       "synonyme_hoerfehler": [
+        "Leash of Henry"
+       ],
+       "diagnose": ""
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Ein Nerven-Arterien Konflikt mit der Arteria radialis recurrens lässt sich nicht abgrenzen.",
+       "patienten": 38
+      },
+      {
+       "muster": "Kein Nachweis einer Nervendehiszenz.",
+       "patienten": 3
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 38,
+      "saetze": [
+       {
+        "satz": "Der Nerv verliert sich distal des Musculus supinator.",
+        "entfallen": 11
+       },
+       {
+        "satz": "Am Handgelenk normale Darstellung des Nervs unterhalb des 4. Strecksehnenfaches.",
+        "entfallen": 24
+       },
+       {
+        "satz": "Kein Nachweis einer sekundären Nervenaffektion ebendort.",
+        "entfallen": 22
+       },
+       {
+        "satz": "Kein Nachweis einer höhergradigen Auftreibung des Nervs an der Frohse-Arkade.",
+        "entfallen": 7
+       },
+       {
+        "satz": "Beim Verlauf durch den M. supinator keine Auffälligkeiten.",
+        "entfallen": 11
+       }
+      ]
+     }
+    },
+    {
+     "nr": 4,
+     "name": "R. superficialis",
+     "ort": "superfic|wartenberg|radialseitig|tendovagin|dorsum",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [
+      "R. superficialis"
+     ],
+     "engstellen": [
+      {
+       "name": "distaler Unterarm",
+       "synonyme_hoerfehler": [
+        "Wartenberg"
+       ],
+       "diagnose": "Wartenberg-Syndrom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 5,
+     "name": "Muskeln",
+     "ort": "",
+     "muskel": "tri[cz]eps|supinator|brachioradial|extens|unterarmmusk|abductor\\s+pollicis",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "M. triceps brachii",
+      "M. brachioradialis",
+      "M. supinator",
+      "Handgelenksextensoren"
+     ],
+     "normwert": "",
+     "diagnose": [
+      "Atrophie/Denervationsödem der vom N. radialis versorgten Muskulatur"
+     ],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 6,
+      "saetze": [
+       {
+        "satz": "Der M. triceps brachii, M. supinator, M. brachioradialis sowie die Handgelenksextensoren seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie.",
+        "entfallen": 4
+       },
+       {
+        "satz": "Kein Nachweis von Muskel-Faszikulationen.",
+        "entfallen": 5
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [],
+   "begriffe": {
+    "Oberarm": {
+     "1": 8,
+     "ergebnis": 7
+    },
+    "Sulcus nervi radialis": {
+     "1": 25
+    },
+    "Querschnittsfläche (mm²)": {
+     "1": 8
+    },
+    "Verdickung/Auftreibung": {
+     "3": 13,
+     "1": 9,
+     "ergebnis": 6,
+     "4/5": 3
+    },
+    "Knochenkontakt": {
+     "1": 24
+    },
+    "A. radialis recurrens": {
+     "3": 38
+    },
+    "Gefäß/Thrombose": {
+     "3": 38
+    },
+    "Trizeps": {
+     "4/5": 9,
+     "5": 6
+    },
+    "Supinator": {
+     "3": 13,
+     "ergebnis": 11,
+     "4/5": 9,
+     "5": 5
+    },
+    "Brachioradialis": {
+     "4/5": 8,
+     "5": 5,
+     "ergebnis": 4,
+     "frei": 3
+    },
+    "Atrophie": {
+     "ergebnis": 15,
+     "4/5": 11,
+     "3": 7,
+     "5": 6
+    },
+    "Extensoren Unterarm": {
+     "4/5": 13,
+     "ergebnis": 8,
+     "5": 6
+    },
+    "Echogenität/Ödem/Verfettung": {
+     "4/5": 8,
+     "ergebnis": 6,
+     "5": 3
+    },
+    "Ramus profundus": {
+     "ergebnis": 9,
+     "3": 5
+    },
+    "Frohse/Supinatorloge": {
+     "ergebnis": 5,
+     "3": 4
+    },
+    "Ellenbeuge/Ellbogen": {
+     "frei": 6
+    },
+    "Unterarm": {
+     "frei": 6,
+     "ergebnis": 3
+    },
+    "Ramus superficialis": {
+     "frei": 9,
+     "ergebnis": 8,
+     "4/5": 6
+    },
+    "Narbe": {
+     "frei": 8,
+     "ergebnis": 6
+    },
+    "Neurom/Kontinuität": {
+     "3": 10,
+     "frei": 9,
+     "ergebnis": 6,
+     "1": 3
+    },
+    "Strecksehnenfach": {
+     "ergebnis": 3,
+     "frei": 3
+    },
+    "Epicondylus": {
+     "4/5": 4,
+     "ergebnis": 4
+    },
+    "Syndrom": {
+     "ergebnis": 3
+    },
+    "Status post OP": {
+     "ergebnis": 5,
+     "frei": 3
+    },
+    "Faszikuläre Struktur": {
+     "1": 5
+    },
+    "Axonotmesis/Neuropraxie": {
+     "ergebnis": 6
+    },
+    "Sulcus nervi ulnaris": {
+     "1": 4
+    }
+   }
+  },
+  "ischiadicus": {
+   "vorlage": "sonografie_nerv_ischiadicus",
+   "lernbefunde": 44,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Foramen infrapiriforme, M. piriformis",
+     "ort": "pirif|glut|außenrotator|obturator|gemell",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "M. piriformis",
+       "synonyme_hoerfehler": [
+        "Piriformis",
+        "Foramen infrapiriforme"
+       ],
+       "diagnose": "Piriformis-Syndrom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 2,
+     "name": "Ischiofemorale Distanz bis Aufteilung",
+     "ort": "ischio-?\\s?femoral|quadratus\\s+fem|tendin|sehne|oberschenkel(?!musk)|tuber|poplit|teilt\\s+sich",
+     "muskel": "",
+     "ohne_ort": "verdick|auftreib|mm²|querschnitt|faszikul|narb|neurom|status post|hämatom|raumford|kontinu",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "ischiofemorales Impingement",
+       "synonyme_hoerfehler": [],
+       "diagnose": "ischiofemorales Impingement"
+      },
+      {
+       "name": "Hamstring-Ansatz am Tuber ischiadicum",
+       "synonyme_hoerfehler": [
+        "Hamstring-Tendinose"
+       ],
+       "diagnose": "Hamstring-Tendinose"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 5,
+      "saetze": [
+       {
+        "satz": "Am gesamten Oberschenkel seitensymmetrisches Kaliber des Nervus ohne Nachweis einer faszikulären oder nervalen Verdickung.",
+        "entfallen": 3
+       }
+      ]
+     }
+    },
+    {
+     "nr": 3,
+     "name": "Muskeln",
+     "ort": "",
+     "muskel": "hamstring|bi[cz]eps\\s+fem|semi(?:tend|memb)|unterschenkel|muskulatur|gastrocn",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "Hamstring-Muskulatur (M. biceps femoris, semitendinosus, semimembranosus)"
+     ],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 8,
+      "saetze": [
+       {
+        "satz": "Die Hamstring-Muskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie.",
+        "entfallen": 6
+       },
+       {
+        "satz": "Kein Nachweis von Muskel-Faszikulationen.",
+        "entfallen": 6
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Unauffälliger Befund am Nervus ischiadicus <Seite>.",
+     "patienten": 3
+    }
+   ],
+   "begriffe": {
+    "Verdickung/Auftreibung": {
+     "2": 3,
+     "ergebnis": 3
+    },
+    "Narbe": {
+     "ergebnis": 3
+    },
+    "Hamstring-Ansatz": {
+     "3": 3
+    },
+    "Status post OP": {
+     "2": 5,
+     "ergebnis": 3
+    },
+    "Atrophie": {
+     "3": 8,
+     "ergebnis": 3
+    },
+    "dorsale Unterschenkelmuskulatur": {
+     "3": 3
+    },
+    "Bizeps/Brachialis": {
+     "2": 3
+    },
+    "Oberschenkel": {
+     "ergebnis": 3
+    },
+    "Raumforderung/Ganglion": {
+     "ergebnis": 3
+    }
+   }
+  },
+  "peroneus": {
+   "vorlage": "sonografie_nerv_peroneus",
+   "lernbefunde": 83,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Abgang bis Collum fibulae",
+     "ort": "collum|caput\\s+fib|fibula(?:e|k)|poplit|surae\\s+lat|ischiad|knie|peroneus\\s+communis",
+     "muskel": "",
+     "ohne_ort": "mm²|querschnitt|kompress|einengung|verdick|auftreib|faszikul|ganglion",
+     "aeste": [
+      "N. cutaneus surae lateralis"
+     ],
+     "engstellen": [
+      {
+       "name": "Collum fibulae",
+       "synonyme_hoerfehler": [
+        "Fibulaköpfchen",
+        "Fibulahals",
+        "Fibulatunnel"
+       ],
+       "diagnose": "Kompression des N. peroneus am Collum fibulae"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "< 13 mm²",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Der Nervus peroneus zeigt einen unauffälligen Verlauf vom Angang aus dem N. ischiadicus.",
+       "patienten": 7
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 11,
+      "saetze": [
+       {
+        "satz": "Der Nervus peroneus zeigt einen unauffälligen Verlauf vom Abgang aus dem N. ischiadicus bis distal des Collum fibulae ohne Nachweis einer faszikulären oder nervalen Auftreibung (Querschnittsfläche Collum fibulae: [CSA_Collum_Fibulae] mm²; Normwert < 13 mm²).",
+        "entfallen": 9
+       }
+      ]
+     }
+    },
+    {
+     "nr": 2,
+     "name": "R. superficialis",
+     "ort": "superfic|distale\\w*\\s+fibula|cutaneus\\s+dorsalis|durchtritt|faszie",
+     "muskel": "",
+     "ohne_ort": "narb|neurom",
+     "aeste": [
+      "R. superficialis",
+      "N. cutaneus dorsalis medialis",
+      "N. cutaneus dorsalis intermedius"
+     ],
+     "engstellen": [
+      {
+       "name": "Durchtritt durch die Unterschenkelfaszie",
+       "synonyme_hoerfehler": [
+        "Fasziendurchtritt"
+       ],
+       "diagnose": ""
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Kein Nachweis eines Neuroms.",
+       "patienten": 4
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 13,
+      "saetze": [
+       {
+        "satz": "Im weiteren Verlauf kein Nachweis eines Nerven-Knochenkonfliktes mit der distalen Fibula.",
+        "entfallen": 6
+       },
+       {
+        "satz": "Der Ramus superficialis teilt sich ca. 10 cm oberhalb des Sprunggelenks in einen Ramus cutaneus dorsalis medialis und intermedius.",
+        "entfallen": 6
+       },
+       {
+        "satz": "Entlang der Endäste keine Auffälligkeiten.",
+        "entfallen": 8
+       },
+       {
+        "satz": "Der Ramus superficialis lässt sich über seinen gesamten Verlauf verfolgen und zeigt keine nervale Verdickung.",
+        "entfallen": 3
+       },
+       {
+        "satz": "Der Durchtritt durch die tiefe Faszie des Unterschenkels im distalen Drittel stellt sich unauffällig dar.",
+        "entfallen": 5
+       }
+      ]
+     }
+    },
+    {
+     "nr": 3,
+     "name": "R. profundus",
+     "ort": "profund|sprunggelenk|\\bosg\\b|tarsaltun|fußrück|metatars",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [
+      "R. profundus"
+     ],
+     "engstellen": [
+      {
+       "name": "vorderer Tarsaltunnel",
+       "synonyme_hoerfehler": [
+        "anteriorer Tarsaltunnel"
+       ],
+       "diagnose": "vorderes Tarsaltunnelsyndrom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 5,
+      "saetze": [
+       {
+        "satz": "Kein Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.",
+        "entfallen": 3
+       }
+      ]
+     }
+    },
+    {
+     "nr": 4,
+     "name": "Muskeln",
+     "ort": "",
+     "muskel": "peron\\w*-?\\s?(?:und|musk|long|brev)|tibialis\\s+ant|unterschenkelmusk|extensor|muskulatur",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "Mm. peronei",
+      "M. tibialis anterior",
+      "Zehenstrecker, M. extensor digitorum brevis"
+     ],
+     "normwert": "",
+     "diagnose": [
+      "Atrophie der vom N. peroneus versorgten Muskulatur"
+     ],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 28,
+      "saetze": [
+       {
+        "satz": "Die Peroneal- und anteriore Unterschenkelmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie.",
+        "entfallen": 20
+       },
+       {
+        "satz": "Kein Nachweis von Muskel-Faszikulationen.",
+        "entfallen": 23
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Unauffälliger Befund am Nervus peroneus <Seite>.",
+     "patienten": 3
+    }
+   ],
+   "begriffe": {
+    "Collum/Caput fibulae": {
+     "1": 8,
+     "ergebnis": 7
+    },
+    "Querschnittsfläche (mm²)": {
+     "1": 8,
+     "3": 3
+    },
+    "Verdickung/Auftreibung": {
+     "ergebnis": 15,
+     "1": 10,
+     "2": 7,
+     "frei": 7,
+     "3": 3
+    },
+    "Neurom/Kontinuität": {
+     "ergebnis": 11,
+     "2": 10,
+     "frei": 8,
+     "3": 3
+    },
+    "Unterschenkel": {
+     "4": 16,
+     "ergebnis": 12,
+     "frei": 4
+    },
+    "Peronealmuskulatur": {
+     "4": 11
+    },
+    "Tibialis anterior/anteriore Muskulatur": {
+     "4": 27,
+     "ergebnis": 13,
+     "frei": 4
+    },
+    "Atrophie": {
+     "4": 24,
+     "ergebnis": 16,
+     "frei": 3
+    },
+    "Echogenität/Ödem/Verfettung": {
+     "4": 12,
+     "ergebnis": 5
+    },
+    "Narbe": {
+     "2": 12,
+     "ergebnis": 8,
+     "frei": 5
+    },
+    "Ramus profundus": {
+     "ergebnis": 12,
+     "frei": 8,
+     "3/4": 3
+    },
+    "Sprunggelenk": {
+     "frei": 6,
+     "ergebnis": 5,
+     "2": 3
+    },
+    "Ramus superficialis": {
+     "2": 7,
+     "ergebnis": 6,
+     "frei": 6
+    },
+    "Status post OP": {
+     "frei": 3,
+     "ergebnis": 3
+    },
+    "Intermetatarsal/Morton": {
+     "frei": 3,
+     "ergebnis": 3
+    },
+    "Syndrom": {
+     "ergebnis": 4
+    },
+    "Einengung/Kompression": {
+     "ergebnis": 3
+    }
+   }
+  },
+  "tibialis": {
+   "vorlage": "sonografie_nerv_tibialis",
+   "lernbefunde": 77,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Fossa poplitea",
+     "ort": "poplit|surae\\s+med|kniekehl|baker",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [
+      "N. cutaneus surae medialis"
+     ],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "< 24 mm²",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 3,
+      "saetze": [
+       {
+        "satz": "Der Nervus tibialis zeigt einen unauffälligen Verlauf vom Abgang aus dem N. ischiadicus bis distal der Fossa poplitea ohne Nachweis einer faszikulären oder nervalen Auftreibung (Querschnittsfläche Fossa poplitea: [CSA_Fossa_Poplitea] mm²; Normwert < 24 mm²).",
+        "entfallen": 3
+       }
+      ]
+     }
+    },
+    {
+     "nr": 2,
+     "name": "Unterschenkel",
+     "ort": "unterschenkel(?!musk)|soleus-?(?:arkade|bogen)|wade",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Kein Nachweis eines Nerven-Muskel/Faszien Konfliktes.",
+       "patienten": 43
+      }
+     ],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 3,
+     "name": "Posteriorer Tarsaltunnel",
+     "ort": "tarsaltun|calcane|kalkane|zusatzmusk|muskelbauch|malleol|ferse",
+     "muskel": "",
+     "ohne_ort": "mm²|querschnitt|eingeengt|einengung|ganglion|kompress|varize",
+     "aeste": [
+      "Rr. calcanei mediales"
+     ],
+     "engstellen": [
+      {
+       "name": "posteriorer Tarsaltunnel",
+       "synonyme_hoerfehler": [
+        "hinterer Tarsaltunnel"
+       ],
+       "diagnose": "Tarsaltunnelsyndrom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "< 14 mm²",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 12,
+      "saetze": [
+       {
+        "satz": "Am posterioren Tarsaltunnel stellt sich der N. tibialis regelrecht dar.",
+        "entfallen": 8
+       },
+       {
+        "satz": "Der Nerv misst hier [CSA_Tarsaltunnel] mm² (Normwert < 14 mm²) und ist demzufolge normbreit.",
+        "entfallen": 8
+       },
+       {
+        "satz": "Entlang der Rr. calcanei mediales keine Auffälligkeiten.",
+        "entfallen": 3
+       },
+       {
+        "satz": "Kein Nachweis einer Tendovaginitis an den Sehnen des posterioren Tarsaltunnels.",
+        "entfallen": 3
+       }
+      ]
+     }
+    },
+    {
+     "nr": 4,
+     "name": "Sustentaculum tali (Schnappen)",
+     "ort": "sustentac|tuberculum\\s+med",
+     "muskel": "",
+     "ohne_ort": "schnapp|flexions-\\s+und\\s+extens",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 4,
+      "saetze": []
+     }
+    },
+    {
+     "nr": 5,
+     "name": "Rr. plantares, Knot of Henry, Morton",
+     "ort": "plantar|henry|morton|metatars|interdig|zehe|digital",
+     "muskel": "",
+     "ohne_ort": "neurom|messend",
+     "aeste": [
+      "R. plantaris medialis",
+      "R. plantaris lateralis"
+     ],
+     "engstellen": [
+      {
+       "name": "Knot of Henry",
+       "synonyme_hoerfehler": [
+        "Master Knot"
+       ],
+       "diagnose": ""
+      },
+      {
+       "name": "Interdigitalraum (Morton)",
+       "synonyme_hoerfehler": [
+        "Morton III/IV"
+       ],
+       "diagnose": "Morton-Neurom"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 25,
+      "saetze": [
+       {
+        "satz": "Kein Nachweis eines Morton-Neuroms.",
+        "entfallen": 19
+       },
+       {
+        "satz": "Kein Nachweis einer Tendovaginitis am Knot of Henry.",
+        "entfallen": 3
+       }
+      ]
+     }
+    },
+    {
+     "nr": 6,
+     "name": "Muskeln",
+     "ort": "",
+     "muskel": "gastrocn|soleus|tri[cz]eps\\s+surae|flexor\\s+(?:digitorum|hallucis)\\s+brev|abductor|quadratus\\s+plant|fu(?:ß|ss)musk|unterschenkelmusk|muskulatur",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "dorsale Unterschenkelmuskulatur",
+      "kleine Fußmuskeln (M. abductor hallucis, M. flexor digitorum brevis)"
+     ],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Der Musculus flexor digitorum brevis seitensymmetrisch.",
+       "patienten": 6
+      },
+      {
+       "muster": "Kein Nachweis einer Atrophie.",
+       "patienten": 5
+      },
+      {
+       "muster": "Keine Atrophiezeichen.",
+       "patienten": 4
+      },
+      {
+       "muster": "Seitensymmetrische Darstellung des Musculus flexor digitorum brevis sowie des Musculus abductor hallucis.",
+       "patienten": 3
+      },
+      {
+       "muster": "Seitensymmetrische Darstellung des Musculus flexor digitorum brevis.",
+       "patienten": 3
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 16,
+      "saetze": [
+       {
+        "satz": "Die dorsale Unterschenkelmuskulatur sowie die kleinen Fußmuskeln seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie.",
+        "entfallen": 15
+       },
+       {
+        "satz": "Kein Nachweis von Muskel-Faszikulationen.",
+        "entfallen": 15
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Unauffälliger Befund am Nervus tibialis <Seite>.",
+     "patienten": 7
+    },
+    {
+     "muster": "# mm x # mm x # mm messendes Morton-Neurom in loco typico III/IV <Seite>.",
+     "patienten": 3
+    }
+   ],
+   "begriffe": {
+    "Intermetatarsal/Morton": {
+     "5": 19,
+     "ergebnis": 18,
+     "6": 5
+    },
+    "Neurom/Kontinuität": {
+     "5": 18,
+     "ergebnis": 15
+    },
+    "kleine Fußmuskeln": {
+     "6": 45,
+     "ergebnis": 8,
+     "5/6": 3
+    },
+    "Atrophie": {
+     "6": 32,
+     "ergebnis": 9,
+     "5/6": 3
+    },
+    "Tarsaltunnel": {
+     "ergebnis": 14,
+     "3": 9
+    },
+    "Querschnittsfläche (mm²)": {
+     "3": 8,
+     "5": 5,
+     "1": 3
+    },
+    "Verdickung/Auftreibung": {
+     "3": 8,
+     "5": 7,
+     "ergebnis": 7,
+     "6": 4,
+     "1": 3
+    },
+    "Rr. plantares": {
+     "ergebnis": 8,
+     "5": 6,
+     "4": 4,
+     "6": 3
+    },
+    "Hohlhand/Finger": {
+     "5": 6,
+     "ergebnis": 5
+    },
+    "Tendovaginitis/Bursitis": {
+     "5": 5,
+     "ergebnis": 5
+    },
+    "Syndrom": {
+     "ergebnis": 4
+    },
+    "Unterschenkel": {
+     "ergebnis": 3
+    },
+    "dorsale Unterschenkelmuskulatur": {
+     "6": 4,
+     "ergebnis": 4
+    },
+    "Raumforderung/Ganglion": {
+     "ergebnis": 4
+    },
+    "Echogenität/Ödem/Verfettung": {
+     "6": 8,
+     "ergebnis": 6
+    },
+    "Fossa poplitea": {
+     "1": 3
+    }
+   }
+  },
+  "femoralis": {
+   "vorlage": "sonografie_nerv_femoralis",
+   "lernbefunde": 31,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Leistenband (Kaliber)",
+     "ort": "leistenb|inguinal|psoas|ilia[ck]us|supralig",
+     "muskel": "",
+     "ohne_ort": "mm²|querschnitt|verdick|auftreib|faszikul|narb|hämatom",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Der Querschnitt des Nervs auf Höhe des Leistenbandes beträgt: ca. # mm².",
+       "patienten": 5
+      },
+      {
+       "muster": "Der Querschnitt des Nervs auf Höhe des Leistenbandes beträgt: # mm².",
+       "patienten": 4
+      }
+     ],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 2,
+     "name": "Kontinuität und Aufteilung",
+     "ort": "kontinuit|teilt\\s+sich|endäste|infralig",
+     "muskel": "",
+     "ohne_ort": "neurom|dehiszenz",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 3,
+     "name": "Muskeln",
+     "ort": "",
+     "muskel": "quadri[cz]|vastus|rectus|oberschenkelmusk|sartorius|muskulatur",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "M. quadriceps femoris (anteriore Oberschenkelmuskulatur)"
+     ],
+     "normwert": "",
+     "diagnose": [
+      "Atrophie der anterioren Oberschenkelmuskulatur"
+     ],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 8,
+      "saetze": [
+       {
+        "satz": "Die anteriore Oberschenkelmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie.",
+        "entfallen": 7
+       },
+       {
+        "satz": "Kein Nachweis von Muskel-Faszikulationen.",
+        "entfallen": 7
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Unauffälliger Befund am Nervus femoralis <Seite>.",
+     "patienten": 4
+    }
+   ],
+   "begriffe": {
+    "Leistenband/Leiste": {
+     "1": 14
+    },
+    "Querschnittsfläche (mm²)": {
+     "1": 13
+    },
+    "Quadrizeps/anteriore Oberschenkelmuskulatur": {
+     "3": 13,
+     "ergebnis": 7
+    },
+    "Oberschenkel": {
+     "3": 12,
+     "ergebnis": 8
+    },
+    "Atrophie": {
+     "3": 11,
+     "ergebnis": 10
+    },
+    "Echogenität/Ödem/Verfettung": {
+     "ergebnis": 3
+    },
+    "Verdickung/Auftreibung": {
+     "3": 5,
+     "1": 3
+    },
+    "Neurom/Kontinuität": {
+     "3": 3
+    }
+   }
+  },
+  "cutaneus_femoris_lateralis": {
+   "vorlage": "sonografie_nerv_femoralis_cutaneus_lateralis",
+   "lernbefunde": 55,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Verlauf an der ASIS bis zu den Endästen",
+     "ort": ".",
+     "muskel": "",
+     "ohne_ort": ".",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "Spina iliaca anterior superior (ASIS), Knochenkontakt",
+       "synonyme_hoerfehler": [
+        "ASIS",
+        "Leistenband"
+       ],
+       "diagnose": "Meralgia paraesthetica"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "Rein sensibel, kein Muskelabsatz.",
+     "haeufige_saetze": [
+      {
+       "muster": "Der Nervus femoris cutaneus lateralis verläuft über die ASIS und zeigt einen direkten Kontakt zum Knochen.",
+       "patienten": 14
+      },
+      {
+       "muster": "Entlang der keine Auffälligkeiten insbesondere kein NW eines Neuroms oder einer Kontinuitätsunterbrechung.",
+       "patienten": 7
+      },
+      {
+       "muster": "Kein Nachweis eines Neuroms.",
+       "patienten": 6
+      },
+      {
+       "muster": "Der Nervus femoris cutaneus lateralis verläuft direkt über die ASIS und zeigt einen direkten Kontakt zum Knochen.",
+       "patienten": 6
+      },
+      {
+       "muster": "Entlang der Endäste keine suspekten Auffälligkeiten.",
+       "patienten": 4
+      },
+      {
+       "muster": "Auf Höhe der ASIS ist der Nerv mit einer Querschnittsfläche von # mm² verdickt.",
+       "patienten": 3
+      },
+      {
+       "muster": "Auf Höhe der ASIS ist der Nerv mit einer Querschnittsfläche von # mm² deutlich verdickt.",
+       "patienten": 3
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 35,
+      "saetze": [
+       {
+        "satz": "Der Nervus femoris cutaneus lateralis verläuft weit medial der ASIS.",
+        "entfallen": 21
+       },
+       {
+        "satz": "Kein Nachweis eines Nerven-Knochenkontaktes.",
+        "entfallen": 21
+       },
+       {
+        "satz": "Der Nerv zeigt auf Höhe der ASIS ein seitensymmetrisches Kaliber und ist nicht verdickt.",
+        "entfallen": 22
+       },
+       {
+        "satz": "Ebendort keine suspekten Auffälligkeiten.",
+        "entfallen": 33
+       },
+       {
+        "satz": "Knapp distal der ASIS teilt sich der Nerv im Fett-Zwickel zwischen M. sartorius und M. tensor fasciae latae in seine Endäste.",
+        "entfallen": 4
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Ultraschall-gezielte Blockade durchgeführt.",
+     "patienten": 11
+    },
+    {
+     "muster": "Meralgia paraesthetica durch direkt über die Spina iliaca anterior superior verlaufenden Nervus femoris cutaneus lateralis <Seite>.",
+     "patienten": 4
+    }
+   ],
+   "begriffe": {
+    "ASIS": {
+     "1": 29,
+     "ergebnis": 17,
+     "frei": 3
+    },
+    "Knochenkontakt": {
+     "1": 25
+    },
+    "Querschnittsfläche (mm²)": {
+     "1": 15
+    },
+    "Verdickung/Auftreibung": {
+     "1": 29,
+     "ergebnis": 7,
+     "frei": 3
+    },
+    "Narbe": {
+     "1": 14,
+     "ergebnis": 8,
+     "frei": 3
+    },
+    "Neurom/Kontinuität": {
+     "1": 28,
+     "ergebnis": 6,
+     "frei": 3
+    },
+    "Syndrom": {
+     "ergebnis": 17
+    },
+    "Variante": {
+     "ergebnis": 3
+    },
+    "Glutealregion": {
+     "1": 3
+    },
+    "Atrophie": {
+     "1": 4
+    },
+    "Status post OP": {
+     "ergebnis": 4
+    },
+    "Leistenband/Leiste": {
+     "1": 7,
+     "ergebnis": 4
+    },
+    "Oberschenkel": {
+     "ergebnis": 3
+    }
+   }
+  },
+  "plexus_brachialis": {
+   "vorlage": "sonografie_plexus_brachialis",
+   "lernbefunde": 129,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Supraclaviculär (Wurzeln, Trunci)",
+     "ort": "supra\\w*vi[ck]ul|wurzel|\\bc\\s?[5-8]\\b|\\bth\\s?1\\b|trunc|s[ck]alen|halsripp|stummel|[ck]osto-?korp|tuberculum\\s+post|interskal|suprascap|supraspin|\\bc7\\b",
+     "muskel": "",
+     "ohne_ort": "mm²|echogenit|querschnitt",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "Skalenuslücke, Hals-/Stummelrippe, costokorpuläres Band",
+       "synonyme_hoerfehler": [
+        "Scalenuslücke",
+        "Lig. costocorporale"
+       ],
+       "diagnose": ""
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "Kein TOS ableiten, wenn es nicht diktiert ist.",
+     "haeufige_saetze": [
+      {
+       "muster": "Kräftige Skalenusmuskulatur.",
+       "patienten": 3
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 17,
+      "saetze": [
+       {
+        "satz": "Kein Nachweis einer Stummel- oder Halsrippe.",
+        "entfallen": 6
+       },
+       {
+        "satz": "Supraclaviculär regelrechtes Kaliber der Nervenwurzeln C5 - TH1 und normale Formation in die Trunci.",
+        "entfallen": 5
+       },
+       {
+        "satz": "Kein Nachweis einer nervalen Verdickung.",
+        "entfallen": 4
+       },
+       {
+        "satz": "Unauffällige Nerven-Echogenität.",
+        "entfallen": 5
+       },
+       {
+        "satz": "Die Kontinuität sämtlicher Fasern erhalten.",
+        "entfallen": 3
+       }
+      ]
+     }
+    },
+    {
+     "nr": 2,
+     "name": "Infraclaviculär (Faszikuli, costoclaviculärer Raum, Axilla)",
+     "ort": "infra\\w*vi[ck]ul|fas[cz]i[ck]ul(?:us|i)\\b|[ck]osto-?[ck]la|subclavi|axill|pe[ck]toral|langer|abdu[ck]tion|\\btos\\b|thorac|serrat",
+     "muskel": "",
+     "ohne_ort": "narb|stenose|thromb",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "costoclaviculärer Raum",
+       "synonyme_hoerfehler": [
+        "kostoklavikulär"
+       ],
+       "diagnose": "TOS nur, wenn diktiert"
+      },
+      {
+       "name": "M. pectoralis minor",
+       "synonyme_hoerfehler": [],
+       "diagnose": ""
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Der Musculus subclavicus seitensymetrisch und nicht hypertrophiert.",
+       "patienten": 102
+      },
+      {
+       "muster": "Kein Nachweis eines Langer´schen Muskelbauchs.",
+       "patienten": 98
+      },
+      {
+       "muster": "Seitensymmetrische Darstellung der Pektoralmuskulatur.",
+       "patienten": 6
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 14,
+      "saetze": [
+       {
+        "satz": "Der Musculus subclavius seitensymmetrisch und nicht hypertrophiert.",
+        "entfallen": 14
+       },
+       {
+        "satz": "Kein Nachweis einer suspekten perineuralen Narbenbildung.",
+        "entfallen": 14
+       },
+       {
+        "satz": "Kein Nachweis eines Langer'schen Muskelbauchs.",
+        "entfallen": 14
+       },
+       {
+        "satz": "Der costoclaviculäre Raum imponiert normweit.",
+        "entfallen": 6
+       },
+       {
+        "satz": "In Ruhe und bei Armabduktion (ca. 90°) kein NW einer signifikanten Stenose in der Arteria subclavia somit auch kein Nachweis eines arteriellen costoclaviculären TOS (Thoracic outlet syndroms).",
+        "entfallen": 5
+       },
+       {
+        "satz": "Im Verlauf Richtung Axilla unauffälliger Befund am Plexus.",
+        "entfallen": 4
+       },
+       {
+        "satz": "Seitensymmetrische Darstellung der Pectoralmuskulatur.",
+        "entfallen": 9
+       }
+      ]
+     }
+    },
+    {
+     "nr": 3,
+     "name": "Schluss: Nn. supraclaviculares (NB), Kennmuskulatur",
+     "ort": "nerv\\w*\\s+supra\\w*vi[ck]ul\\w*ares|kennmusk",
+     "muskel": "delto|bi[cz]eps|brachioradial|tri[cz]eps|thenar|kennmusk|extens|lumbri|infraspin|armmusk",
+     "ohne_ort": "neurom|faszikulation",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [
+      "C5 M. deltoideus",
+      "C6 M. biceps brachii / brachioradialis",
+      "C7 M. triceps brachii",
+      "C8/Th1 Thenar, Hypothenar"
+     ],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "Die Vorlage hat keinen Muskelabsatz; Georg schreibt die Kennmuskeln als eigenen Absatz an den Schluss.",
+     "haeufige_saetze": [
+      {
+       "muster": "Kein Nachweis von Muskel-Faszikulationen.",
+       "patienten": 6
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 16,
+      "saetze": [
+       {
+        "satz": "NB: Kein Nachweis eines Neuroms an den Ästen der Nervi supraclaviculares.",
+        "entfallen": 16
+       }
+      ]
+     }
+    }
+   ],
+   "ergebnis_haeufig": [
+    {
+     "muster": "Unauffälliger Befund am Plexus brachialis <Seite>.",
+     "patienten": 11
+    }
+   ],
+   "begriffe": {
+    "Verdickung/Auftreibung": {
+     "1": 7,
+     "2": 6,
+     "ergebnis": 5,
+     "3": 5
+    },
+    "Supra-/Infraspinatus": {
+     "ergebnis": 4
+    },
+    "Subclavius": {
+     "2": 113,
+     "ergebnis": 6
+    },
+    "supraclaviculär": {
+     "1": 25,
+     "ergebnis": 7
+    },
+    "Pectoralis minor": {
+     "2": 10,
+     "ergebnis": 3
+    },
+    "Gefäß/Thrombose": {
+     "2": 10,
+     "ergebnis": 3
+    },
+    "Einengung/Kompression": {
+     "ergebnis": 4,
+     "2": 3
+    },
+    "infraclaviculär": {
+     "ergebnis": 9,
+     "1/2": 3
+    },
+    "Neurom/Kontinuität": {
+     "3": 3,
+     "1": 3,
+     "ergebnis": 3
+    },
+    "Thenar": {
+     "3": 13
+    },
+    "Trizeps": {
+     "3": 14,
+     "ergebnis": 3
+    },
+    "Brachioradialis": {
+     "3": 15
+    },
+    "Bizeps/Brachialis": {
+     "3": 16,
+     "ergebnis": 3
+    },
+    "Deltoideus": {
+     "3": 17,
+     "ergebnis": 6
+    },
+    "Atrophie": {
+     "ergebnis": 20,
+     "3": 18,
+     "2/3": 3
+    },
+    "Echogenität/Ödem/Verfettung": {
+     "3": 13,
+     "ergebnis": 6
+    },
+    "Variante": {
+     "1": 5
+    },
+    "Status post OP": {
+     "ergebnis": 6,
+     "1": 5,
+     "2": 3
+    },
+    "Narbe": {
+     "2": 4,
+     "1": 4,
+     "ergebnis": 3
+    },
+    "Halsrippe/Band": {
+     "1": 8
+    },
+    "Axilla": {
+     "2": 8,
+     "3": 4,
+     "ergebnis": 3
+    },
+    "Syndrom": {
+     "ergebnis": 7
+    },
+    "Oberarm": {
+     "3": 3,
+     "ergebnis": 3
+    },
+    "Querschnittsfläche (mm²)": {
+     "1": 4
+    },
+    "Serratus/Trapezius": {
+     "2": 3
+    },
+    "Extensoren Unterarm": {
+     "3": 3
+    }
+   }
+  },
+  "plexus_cervicalis": {
+   "vorlage": "sonografie_plexus_cervicalis",
+   "lernbefunde": 4,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Mm. scaleni, M. sternocleidomastoideus, Punctum nervosum",
+     "ort": "s[ck]alen|sternocl|punctum",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 2,
+     "name": "Obere HWS",
+     "ort": "facett|hws|osteoph",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 3,
+     "name": "Aszendierende Äste C2–C3",
+     "ort": "aszend|auricul|occipit|transvers|c2",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 4,
+     "name": "Deszendierende Äste C3–C4",
+     "ort": "deszend|supra\\w*vi[ck]ul",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 5,
+     "name": "N. phrenicus",
+     "ort": "phreni|zwerchf",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    },
+    {
+     "nr": 6,
+     "name": "Hoffmann-Tinel",
+     "ort": "tinel|hoffmann",
+     "muskel": "",
+     "ohne_ort": "",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [],
+     "normalsatz_entfaellt": null
+    }
+   ],
+   "ergebnis_haeufig": [],
+   "begriffe": {}
+  },
+  "pudendus": {
+   "vorlage": "sonografie_nervus_pudendus",
+   "lernbefunde": 14,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Gluteal: Lig. sacrospinale/sacrotuberale, M. obturator internus",
+     "ort": ".",
+     "muskel": "",
+     "ohne_ort": ".",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "zwischen Lig. sacrospinale und Lig. sacrotuberale",
+       "synonyme_hoerfehler": [
+        "Alcock-Kanal"
+       ],
+       "diagnose": "Pudendusneuralgie nur, wenn diktiert"
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Der Musculus obturator internus erschein soweit einsehbar nicht hypertroph.",
+       "patienten": 6
+      }
+     ],
+     "normalsatz_entfaellt": null
+    }
+   ],
+   "ergebnis_haeufig": [],
+   "begriffe": {
+    "Obturator internus": {
+     "1": 6
+    }
+   }
+  },
+  "iliohypogastricus_ilioinguinalis": {
+   "vorlage": "sonografie_nervus_iliohypogastricus_ilioinguinalis",
+   "lernbefunde": 12,
+   "stationen": [
+    {
+     "nr": 1,
+     "name": "Inguinalregion, Leistenkanal",
+     "ort": "inguinal(?!is)|leiste|genitofem|hernie|pressversuch|kremaster",
+     "muskel": "",
+     "ohne_ort": "narb",
+     "aeste": [],
+     "engstellen": [
+      {
+       "name": "Leistenkanal, Narbe nach Hernien-OP",
+       "synonyme_hoerfehler": [],
+       "diagnose": ""
+      }
+     ],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Kein NW einer direkten oder indirekten Leistenhernie in Ruhe und im Pressversuch.",
+       "patienten": 8
+      }
+     ],
+     "normalsatz_entfaellt": {
+      "befunde_mit_auffaelligkeit": 3,
+      "saetze": []
+     }
+    },
+    {
+     "nr": 2,
+     "name": "Seitliche Bauchmuskulatur",
+     "ort": "entlang\\s+des\\s+nervus\\s+ilio|seitlich",
+     "muskel": "bauchmusk|obliqu|transversus",
+     "ohne_ort": "neurom",
+     "aeste": [],
+     "engstellen": [],
+     "muskeln": [],
+     "normwert": "",
+     "diagnose": [],
+     "hinweis": "",
+     "haeufige_saetze": [
+      {
+       "muster": "Der Ramus femoralis des N. genitofemoralis ist unauffällig.",
+       "patienten": 6
+      }
+     ],
+     "normalsatz_entfaellt": null
+    }
+   ],
+   "ergebnis_haeufig": [],
+   "begriffe": {
+    "Leistenband/Leiste": {
+     "1": 10,
+     "ergebnis": 8,
+     "2": 4
+    },
+    "Narbe": {
+     "ergebnis": 3
+    }
+   }
+  }
+ },
+ "ohne_vorlage": {
+  "saphenus": {
+   "stationen": [
+    "Oberschenkel / Adduktorenkanal",
+    "R. infrapatellaris am Knie",
+    "Unterschenkel bis Innenknöchel"
+   ],
+   "muskeln": [],
+   "diagnose": [
+    "Neurom oder Narbe, oft R. infrapatellaris nach Knie-OP"
+   ],
+   "lernbefunde": 18,
+   "haeufige_saetze": [
+    {
+     "muster": "Kein Nachweis von Komplikationen.",
+     "patienten": 7
+    },
+    {
+     "muster": "Die Patientin wird angehalten ein Schmerztagebuch zu führen.",
+     "patienten": 5
+    }
+   ],
+   "ergebnis_haeufig": []
+  },
+  "digitalis": {
+   "stationen": [
+    "Hohlhand bzw. Mittelfuß",
+    "Finger bzw. Zehe (radial-/ulnarseitig)"
+   ],
+   "muskeln": [],
+   "diagnose": [
+    "Neurom, Durchtrennung, Narbe; Morton-Neurom am Fuß"
+   ],
+   "lernbefunde": 16,
+   "haeufige_saetze": [
+    {
+     "muster": "Kein Nachweis eines Neuroms.",
+     "patienten": 4
+    }
+   ],
+   "ergebnis_haeufig": []
+  },
+  "suralis": {
+   "stationen": [
+    "Wade (Zusammenschluss der Hautäste)",
+    "distaler Unterschenkel",
+    "Außenknöchel, lateraler Fußrand"
+   ],
+   "muskeln": [],
+   "diagnose": [
+    "Neurom, Auftreibung, Narbe"
+   ],
+   "lernbefunde": 10,
+   "haeufige_saetze": [
+    {
+     "muster": "Kein Nachweis von Komplikationen.",
+     "patienten": 3
+    },
+    {
+     "muster": "Kein Nachweis eines Neuroms.",
+     "patienten": 3
+    }
+   ],
+   "ergebnis_haeufig": []
+  },
+  "genitofemoralis": {
+   "stationen": [
+    "R. femoralis am Leistenband",
+    "R. genitalis im Leistenkanal"
+   ],
+   "muskeln": [
+    "M. cremaster"
+   ],
+   "diagnose": [],
+   "lernbefunde": 5,
+   "haeufige_saetze": [
+    {
+     "muster": "Kein Nachweis von Komplikationen.",
+     "patienten": 3
+    }
+   ],
+   "ergebnis_haeufig": []
+  },
+  "occipitalis": {
+   "stationen": [
+    "M. obliquus capitis inferior",
+    "M. semispinalis capitis",
+    "Hinterhaupt"
+   ],
+   "muskeln": [],
+   "diagnose": [
+    "Narbe, Auftreibung"
+   ],
+   "lernbefunde": 5,
+   "haeufige_saetze": [],
+   "ergebnis_haeufig": []
+  },
+  "cutaneus_antebrachii": {
+   "stationen": [
+    "Oberarm",
+    "Ellenbeuge",
+    "Unterarm"
+   ],
+   "muskeln": [],
+   "diagnose": [],
+   "lernbefunde": 5,
+   "haeufige_saetze": [],
+   "ergebnis_haeufig": []
+  },
+  "plantaris": {
+   "stationen": [
+    "Tarsaltunnel",
+    "R. plantaris medialis / lateralis",
+    "Zehennerven"
+   ],
+   "muskeln": [
+    "kleine Fußmuskeln"
+   ],
+   "diagnose": [],
+   "lernbefunde": 4,
+   "haeufige_saetze": [],
+   "ergebnis_haeufig": []
+  }
+ }
+}

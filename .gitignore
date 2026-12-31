@@ -86,3 +86,6 @@ rakscribe-stt-key.json
 !tools/uebung/wortlaut_liste.json
 !tools/uebung/wortlaut_texte.json
 !tools/uebung/wortlaut_gruppen.json
+
+!tools/nerven/nervenkarte.json
+!tools/nerven/ausgangswert_*.json
