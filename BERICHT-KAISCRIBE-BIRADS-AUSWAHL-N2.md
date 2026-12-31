@@ -21,7 +21,7 @@ Bewusst ohne Menü: Ölzyste und einfache Zyste, Narbe, Hautfibrom, Hämatom/Ser
 - `test_birads_auswahl.py` grün: 151 neue Prüfungen (RH19 in Mamma-Sono und im gemeinsamen Befund, je Auslöser ein erfundener Fall mit drei Gegenproben, Vorgeschichte, Hörfehler, Verlauf, Rücknahme wörtlich).
 - Mit der echten Merkmal-Datei 17.467 Klick-Kombinationen, 0 Fehler (Zahlen, Ergebnis, Satzzeichen).
 - Neue Soll-Fälle `BA-RH19-HERDLAESION`, `BA-HOERFEHLER-HERDEL`, `BA-HOERFEHLER-ORDI` (Gegenprobe) und Regel `ba-ausloeser`.
-PRUEFSTAND
+- Grün außerdem: alle Soll-Fälle (EXE-Kette), Soll mit bestätigten Texten, Nur Befund, EXE-Weg, Übungsdienst, Gerüst, Brustfälle öffnen, Mammo-Befundkonstanz, Übungs-Parität, Festschreibung, Regel-Register. Nach dem Zusammenführen mit den Nerven-Änderungen (3.35.130) wiederholt: eigener Test, Nur Befund, Brustfälle öffnen, Parität, Festschreibung, Regel-Register, neue Soll-Fälle; die übrigen laufen in der Freigabe wieder.
 - **Nicht gelaufen** (leichte Spur, kein Browser): Browser-Probe PC und Handy (`e2e_birads.py`, um RH19 und Verlauf erweitert: H1, H2) und die volle Freigabe. Beides im Folgeauftrag.
 - Keine KI-Kosten.
 
