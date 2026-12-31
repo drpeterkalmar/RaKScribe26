@@ -1,4 +1,4 @@
-# Nachdiktat und Anweisungen im Diktat, alle Untersuchungen (kaiscribe-zusatzdiktat-n1, 01.01.2027)
+# Nachdiktat und Anweisungen im Diktat, alle Untersuchungen (v3.35.134, kaiscribe-zusatzdiktat-n1, 01.01.2027)
 
 Übung, rg und kp. Ordi unverändert (Schalter `saetze_einordnen` und `cursor_nachsatz` dort leer).
 
