@@ -26,14 +26,14 @@ Gilt für rg und kp; der Mamma-Teil nur für rg (kp schreibt Mammographien im Ko
 
 ## Frage an Georg
 Soll das auch bei der HWS mit Funktionsaufnahmen gelten, also „Bandscheibenfächer“ und „Bewegungsdiagramm: Normal“ neben Osteochondrose oder Listhese stehen bleiben?
-Karte #999.
+Dazu gibt es Karte #999.
 
 ## Stand 31.12.2026, 16:15
 - 3.35.129 ist freigegeben (15:49): 1599/1599 Soll-Fälle, 1107/1107 Browser-Fälle, Abgleich auf der VM 1035/1035. Beleg im Zweig `freigabe-3.35.129`. Windows-UI-Test und CI grün.
 - In der Übung live seit 16:02. Rückweg dort: 3.35.128.
 - Am Live-Stand nachgerechnet: die 15 neuen Fälle stimmen, und in den vier gemeldeten Übungsfällen (20261201 RH72, 20261124 RH154, 20261223 RH3 und RH11) steht der Normalsatz wieder; mit 3.35.128 fehlte er.
 - Ordi: Nachtrag beim Tausch am 04.01. ab 17:35 (`kaiscribe-ws-regionswort-ergebnis-n1-tausch`), Reserve 05.01. (`kaiscribe-schluckakt-frei-n1-ordi`). Zeitplan und Versionswahl unverändert.
-- Nebenbefund, schon vorher so: Bei „Mediastinalverbreiterung“ bleibt „Das Mediastinum normweit“ stehen. Eigene Karte, hier nicht geändert.
+- Nebenbefund, schon vorher so: Bei „Mediastinalverbreiterung“ bleibt „Das Mediastinum normweit“ stehen. Karte #1000, hier nicht geändert.
 
 ## Abschluss
 Alle drei gemeldeten Fehler sind behoben, seit heute 16:02 in der KaiScribe-Übung. In der Ordi kommt es beim geplanten Tausch am 04.01. ab 17:35 mit (Reserve 05.01.).
