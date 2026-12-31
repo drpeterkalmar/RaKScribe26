@@ -1,6 +1,6 @@
 # Bericht kaiscribe-birads-auswahl-n2 (31.12.2026)
 
-Menü auch bei „Herdläsion“ und vielen weiteren Wörtern, Hörfehler „Herdlesion“, neues Merkmal „Verlauf“. Nur Übung, nur rg. **Gebaut (Version VERSIONSNUMMER), noch nicht in der Übung** (Folgeauftrag `kaiscribe-birads-auswahl-n2-einspielen`). kp und Ordi unverändert.
+Menü auch bei „Herdläsion“ und vielen weiteren Wörtern, Hörfehler „Herdlesion“, neues Merkmal „Verlauf“. Nur Übung, nur rg. **Gebaut (Version 3.35.131), noch nicht in der Übung** (Folgeauftrag `kaiscribe-birads-auswahl-n2-einspielen`). kp und Ordi unverändert.
 
 ## Warum bei RH19 kein Menü kam
 „Herdlesion“ wurde falsch geschrieben, und auch das richtige Wort „Herdläsion“ stand nicht in der Auslöserliste.
