@@ -500,7 +500,14 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  # kaiscribe-widerspruchssperre-n1: Schlussprüfung – reine Textregeln, liest nur widerspruch_zuordnung.json
                  "widerspruchssperre",
                  # kaiscribe-schluckakt-frei-n1: Satz-Bibliothek Schluckakt – reine Textregeln, liest nur schluckakt_saetze.json
-                 "schluckakt", "dataclasses"}, nb_imp)
+                 "schluckakt", "dataclasses",
+                 # kaiscribe-rho-immer-automatisch-n1: Rho-Schlussbefund – Textregeln; Dateien nur in der EXE, eigene Sperre unten
+                 "rho_auto"}, nb_imp)
+_ram = ast.parse((ROOT / "source_code" / "rho_auto.py").read_text(encoding="utf-8"))
+_ra_imp = {a.name.split(".")[0] for n in ast.walk(_ram) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_ram) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: rho_auto nur Stdlib + Befund-Regeln (ohne Netz/Unterprozess)",
+      _ra_imp <= {"__future__", "json", "os", "re", "threading", "time", "befund_regeln"}, _ra_imp)
 _skm = ast.parse((ROOT / "source_code" / "schluckakt.py").read_text(encoding="utf-8"))
 _sk_imp = {a.name.split(".")[0] for n in ast.walk(_skm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_skm) if isinstance(n, ast.ImportFrom) and n.module}
