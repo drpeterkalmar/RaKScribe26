@@ -1,4 +1,4 @@
-# Nervensonographie: jeder Befund im Absatz seiner anatomischen Stelle, eine gemeinsame Nervenkarte (kaiscribe-nerven-anatomie-n2, 01.01.2027)
+# Nervensonographie: jeder Befund im Absatz seiner anatomischen Stelle, eine gemeinsame Nervenkarte (v3.35.133, kaiscribe-nerven-anatomie-n2, 01.01.2027)
 
 Auftrag: Georg Riegler, 31.12.2026 21:02 („alles ander auch einbauen“). Gilt nur in der Übung (rg). Der Ordi-Tausch am 04.01.2027 und dessen Version sind nicht berührt.
 
