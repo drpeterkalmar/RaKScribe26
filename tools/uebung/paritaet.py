@@ -366,6 +366,14 @@ def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None,
             if soll["text"].strip() != ist.strip() and soll["ansicht"] != "kompakt" and hasattr(f, "mammo_anzeige"):
                 # kaiscribe-mammo-befundkonstanz-n1: die Übung (rg) zeigt genau die Zeile „Vorbefund vom … übernommen“ nicht, der Rest ist gleich
                 soll["text"] = f.mammo_anzeige(soll["text"], k)
+            if soll["text"].strip() != ist.strip() and soll["ansicht"] != "kompakt" and "rho_auto" in f.namen:
+                # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): die EXE zeigt das Gerüst über die Nur-Befund-Sitzung, dort
+                # kommt der Rho-Schlussbefund von selbst dazu (RaKScribe._nb_anwenden → nur_befund, gleiche Funktion)
+                with f._eingesetzt():
+                    import rho_auto as ra  # noqa: PLC0415
+                    senf = G.senf_ohne_vara(r.get("senf")) if isinstance(r.get("senf"), dict) else None
+                    cas = f.cv.CasHinweis(f.leistungen(leist, r.get("befundstand"), kuerzel=k), f.templates)
+                    soll["text"] = ra.einsetzen(soll["text"], ra.score_fuer(senf, cas))
             if soll["text"].strip() == ist.strip():
                 z["gleich"] += 1
             else:
