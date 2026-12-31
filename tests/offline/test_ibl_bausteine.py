@@ -202,7 +202,8 @@ thorax = pl.br.rho_einfuegen(bericht("Thorax in 2 Ebenen", "Unauffällig.", "Una
 e = I.einsetzen(thorax, B(RHO_D), diktat="Thorax unauffällig. Rho 8.")
 check("j) Rho: diktierter Rho-Baustein bleibt, IB-Lab-Rho setzt nichts dazu (v3.19.10)", e.report == thorax, e.report)
 e = I.einsetzen(bericht("Thorax in 2 Ebenen", "Unauffällig.", "Unauffälliger Befund."), B(RHO_D), diktat="Thorax unauffällig.")
-check("   … v3.19.10 (Georg 18.11.2026, RH 57): ohne eigenen Rho-Text kommt NICHTS von Rho in den Befund",
+# seit 31.12.2026 (Georg, bis auf Widerruf) kommt der Rho-Text von selbst – aus rho_auto, nie aus dem IB-Lab-Baustein (Entwurf)
+check("   … der IB-Lab-Baustein selbst setzt NICHTS von Rho ein (Text nur aus rho_auto, Georg 31.12.2026)",
       "Rho" not in e.report and "Knochendichte" not in e.report and "DXA" not in e.report
       and e.report == bericht("Thorax in 2 Ebenen", "Unauffällig.", "Unauffälliger Befund.") and not e.eingesetzt, e.report)
 for s, region in ((6, "Thorax"), (7, "LWS"), (9, "LWS")):

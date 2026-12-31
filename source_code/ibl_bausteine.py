@@ -230,7 +230,8 @@ def _alter(d):
     return None
 
 
-NUR_ANZEIGE = {"rho"}               # v3.19.10: Module, von denen KaiScribe nie Text einsetzt (nur Hinweise in der Anzeige)
+NUR_ANZEIGE = {"rho"}               # v3.19.10: Module, deren BAUSTEIN nie Text liefert (Hinweise in der Anzeige); der
+#                                    Rho-Schlussbefund kommt seit 31.12.2026 von selbst aus rho_auto (Georg, bis auf Widerruf)
 _RHO_SCORE = re.compile(r"rho-score[- ](\d{1,2})\b|Score (\d{1,2}) von 10", re.I)
 _RHO_REGION = re.compile(r"Rho analysierte:\s*([^–\-,.(]+)", re.I)
 
@@ -339,6 +340,8 @@ def aus_liste(liste):
                                    if t not in hinweise]
             befundteil, ergebnis = [], []
         if modul in NUR_ANZEIGE:
+            # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026, bis auf Widerruf): der Rho-Text kommt von
+            # selbst – aber aus rho_auto (Beleg: Rho-Zeile der Senf-Ablage), nicht aus diesem Baustein. Bis 30.12.2026 galt:
             # v3.19.10 (Georg 18.11.2026, RH 57): KaiScribe setzt von Rho nichts ein – weder „Rho-Score N von 10“ noch den
             # Entwurf des Abholers. Ein Rho-Text kommt nur bei Score ≥ 7, ohne DEXA in den letzten 2 Jahren und nur für
             # LWS/BWS; das prüft allein der Formatierer (ris-mods ibl_einfuegen, Screening-Baustein mit Georgs Wortlaut),

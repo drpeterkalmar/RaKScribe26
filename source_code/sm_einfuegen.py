@@ -151,6 +151,7 @@ import time
 import traceback
 
 import ibl_bausteine as _ibl
+import rho_auto as _ra
 import senf_anzeige as _senf
 import senf_aufbau as _aufbau
 import umzug as _umzug
@@ -576,7 +577,7 @@ def nachtrag_anker(text, ende, eigene=()):
 
 
 def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=None, ibl_texte=None,
-                ibl_teile=None, drin=None):
+                ibl_teile=None, drin=None, rho=None):
     """Ablage-Inhalt (dict) → ("fertig", [Zeilen fürs Diktat]) | ("warten", []) | ("nichts", []).
     kaiscribe-senf-titel-n1 (Peter 30.11.2026): vor den Zeilen jeder Untersuchung genau eine Titelzeile
     „[SENF] LWS und Hüfte:“, unauffällig „[SENF] LWS: unauffällig“ (Untersuchung unbekannt: „[SENF] unauffällig“).
@@ -637,6 +638,8 @@ def senf_zeilen(d, ibl_an=False, leistungen=None, rahmen_art=None, ibl_module=No
     # Nachtrag 2: EIN Rahmen statt „[SENF] “ vor jeder Zeile; seit 22.12.2026 ohne oberen Strich, nur noch die Endzeile
     _, ende = rahmen(rahmen_art)
     # senf-rahmen-ohne-wort-n1: kein „Senf“ im Befund – auch nicht in Texten der VM („(Senf zu …)“, „im Senf nicht genannt“)
+    # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): ganzer Rho-Schlussbefund statt der Kurzangabe, ganz am Ende
+    out = _ra.sm_zeilen(out, d, **(rho or {}))
     return "fertig", [_senf.ohne_senf_wort(z) if z else "" for z in out] + [
         h for h in (hinweis_zeile(d),) if h] + [ende]
 
@@ -869,7 +872,7 @@ def ibl_stelle(senf):
     Ende des Inhalts (Index in senf)."""
     for i, z in enumerate(senf):
         z = " ".join(str(z).split())
-        if _senf.SAMMEL_TITEL.match(z) or _senf.ist_vergleich(z) or ist_hinweis(z):
+        if _senf.SAMMEL_TITEL.match(z) or _senf.ist_vergleich(z) or ist_hinweis(z) or z == _ra.SM_TITEL:
             return i
     return len(senf)
 
@@ -1257,6 +1260,8 @@ class Sitzung:
         self.mehrfach = False                   # … mehrere Untersuchungen (gegliederter Aufbau)
         self.eigen_hash = set()                 # … Prüfwerte früher eingefügter Zeilen (Merker) → eigene beim Lesen
         self.senf_laeuft = False                # … Senf-Ablage da, aber noch nicht fertig (SM_IBL wartet für HIPPO/KOALA)
+        self.rho_weg = None                     # Rho: Merkdatei da / gestrichen (None = noch nicht gelesen)
+        self.rho_da = False                     # Rho-Text steht im Fenster
         self.ibl_erledigt = set()
         self.ibl_naechst = 0.0
         self.text = ""
@@ -1935,6 +1940,26 @@ class Waechter:
         liste = self._ibl_liste(s)
         return None if liste is None else ibl_module_von(liste)
 
+    def _rho_ordner(self):
+        return getattr(self.cfg, "rho_merk_ordner", None) or _umzug.x_pfad(_ra.MERK_ORDNER_STANDARD)
+
+    def _rho_stand(self, s):
+        """kaiscribe-rho-immer-automatisch-n1: Schalter und Merkdatei einmal je Diktat lesen."""
+        if s.rho_weg is None:
+            _ra.schalter_lesen(getattr(self.cfg, "rho_auto_datei", None) or _umzug.x_pfad(_ra.DATEI_STANDARD))
+            s.rho_weg = _ra.merk_da(s.nr, self._rho_ordner())
+        return {"text": s.text, "bekannt": s.senf_bekannt, "weg": s.rho_weg}
+
+    def _rho_beobachten(self, s):
+        """Steht der Rho-Text im Fenster und streicht ihn der Arzt (übriger Vorschlag bleibt), kommt er nirgends wieder –
+        Merkdatei für den Formatierer am Schreibplatz."""
+        if _ra.SM_TITEL in (s.text or ""):
+            s.rho_da = True
+        elif s.rho_da and _ra.an() and _ra.sm_gestrichen(s.text, s.senf_bekannt | s.eigene):
+            s.rho_da, s.rho_weg = False, True
+            _ra.merken_hintergrund(s.nr, self._rho_ordner(), self.log)
+            self.log(f"[SM] {s.nr}: Rho-Text gestrichen – kommt nicht wieder")
+
     def _senf_zeilen(self, s, d):
         """senf_zeilen der Sitzung. Setzt s.mehrfach und s.misch_neu (ibl:-Schlüssel, deren Sätze in diesen Zeilen stehen –
         der Aufrufer übernimmt sie nach s.ibl_misch, wenn er die Zeilen wirklich einfügt)."""
@@ -1958,7 +1983,8 @@ class Waechter:
         drin = set()
         zust, zeilen = senf_zeilen(d, s.ibl_an, rahmen_art=self._rahmen_art(),
                                    ibl_module=None if liste is None else ibl_module_von(liste),
-                                   ibl_texte=ibl_texte_von(liste) if liste else None, ibl_teile=teile, drin=drin)
+                                   ibl_texte=ibl_texte_von(liste) if liste else None, ibl_teile=teile, drin=drin,
+                                   rho=self._rho_stand(s))
         if zust == "fertig":
             s.mehrfach, s.aufbau_klar = mehrfach(zeilen) or _aufbau.gemeinsam(d), True
             s.misch_neu = {k for k, _ in liste or [] if str(k).rsplit("_", 1)[-1].lower() in drin}
@@ -2749,6 +2775,7 @@ class Waechter:
             t = self.api.text(s.edit)
             if t is not None:
                 s.text_neu(t, jetzt)
+                self._rho_beobachten(s)
         if s.kontrolle is not None and jetzt >= s.kontrolle[0]:
             self._kontrollieren(s, jetzt)
         if s.nachkontrollen:

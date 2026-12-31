@@ -31,6 +31,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 import befund_regeln as br
+import rho_auto as ra
 import cas_vorlagen as cv
 import normalgeruest as ng
 import seitenregel
@@ -556,6 +557,7 @@ _LAUF_NICHT = {"grad", "typ", "stadium", "morbus", "zustand", "verdacht", "statu
 # Aufzählung (nur_befund_regeln.json ergebnis_aufzaehlung.kuerzel, rg + kp seit Peter 19.12. „Kompaktmodus mitverbessern“).
 # Gilt im Befund UND im Ergebnis (RH78: die Fibroostosen stehen dadurch auch im Befund – Nachtrag 13.3).
 _LAUF_KUERZEL = contextvars.ContextVar("nb_lauf_kuerzel", default=None)
+_LAUF_RHO = contextvars.ContextVar("nb_lauf_rho", default=None)         # rho_auto.Lauf (Rho-Schlussbefund von selbst)
 _LAUF_HAND = contextvars.ContextVar("nb_lauf_hand", default=False)     # Grundlage = von Hand geänderter Stand (ganzes_diktat)
 _LAUF_KLASS = contextvars.ContextVar("nb_lauf_klass", default=None)   # klassifikation_erkennen.Lauf (Klicks, „ohne Genant“) oder None = aus
 _LAUF_BIRADS = contextvars.ContextVar("nb_lauf_birads", default=None)   # birads_auswahl.Lauf oder None = aus
@@ -2614,6 +2616,8 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
         intern, ibl_saetze = intern_aus_text(basis), []
     elif leistungen:   # n12 (RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage
         intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
+    # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): Rho-Schlussbefund von selbst; KI und Regeln sehen ihn nie
+    intern, ereignisse, r_lauf = ra.vorbereiten(intern, ereignisse, bool((basis or "").strip()), senf, cas)
     b_lauf = None
     if birads and birads_auswahl_an(kuerzel):
         ereignisse, intern, b_lauf = ba.vorbereiten(ereignisse, intern, birads)
@@ -2622,6 +2626,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     marke_b = _LAUF_BIRADS.set(b_lauf)
     marke = _LAUF_BILD.set(bild if isinstance(bild, dict) else senf)
     marke_h = _LAUF_HAND.set(bool((basis or "").strip()))
+    marke_r = _LAUF_RHO.set(r_lauf)
     marke_g = ke.HAND.set(bool(hand or (basis or "").strip())) if ke is not None else None
     marke_a = ke.ALTER.set(alter) if ke is not None else None      # Meyerding aus mm nur bei Erwachsenen
     marke_s = ke.GESCHLECHT.set(geschlecht) if ke is not None else None      # … über die Wirbeltiefe von Frauen/Männern
@@ -2632,6 +2637,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
         _LAUF_BIRADS.reset(marke_b)
         _LAUF_BILD.reset(marke)
         _LAUF_HAND.reset(marke_h)
+        _LAUF_RHO.reset(marke_r)
         if ke is not None:
             ke.ALTER.reset(marke_a)
             ke.GESCHLECHT.reset(marke_s)
@@ -3494,6 +3500,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             intern_neu, gek = b_text, gek + [n for _a, n in b_neu]
         except Exception:   # noqa: BLE001 – die Auswahl ist Zusatz, der Befund gilt immer
             st.birads = {}
+    if _LAUF_RHO.get() is not None:            # kaiscribe-rho-immer-automatisch-n1: ganz am Ende, einmal
+        intern_neu = _LAUF_RHO.get().anwenden(intern_neu, "\n".join(s.text for s in D if s.herkunft not in _VORSCHLAG))
     st.intern = intern_neu
     # Befundfeld wie EXE/Web: Ergebnis ab 2 Punkten nummeriert (grundgeruest-bau-b: die Übung nummerierte nur nach, wenn
     # vorher schon nummeriert war – aus EINEM Normal-Punkt wurden zwei Befund-Punkte ohne „1./2.“)

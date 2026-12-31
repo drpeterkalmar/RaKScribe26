@@ -26,6 +26,7 @@ import normalbypass as nb
 import normalgeruest as ng
 import phlebo
 import protokoll
+import rho_auto as ra
 import schluckakt as sk
 import voruntersuchung as vbf
 
@@ -84,6 +85,8 @@ class Kontext:
     # kaiscribe-geruest-unauffaellig-plaza-n1 (Georg 11.12.2026): „Rest unauffällig“ → nicht diktierte CAS-Untersuchungen
     # bekommen ihren Normalbefund statt Streichen + Prüfzeile (normalgeruest.rest_ergaenzen); gesetzt nur vom Befehl
     rest_normal: bool = False
+    # kaiscribe-rho-immer-automatisch-n1: Rho-Score mit erfüllter Rho-Regel (rho_auto.score_fuer); None = kein Text von selbst
+    rho_auto: Optional[int] = None
     # kaiscribe-nervensono-n1: Arzt-Kürzel des Auftrags (Schalter NERVENSONO je Arzt); "" = unbekannt
     kuerzel: str = ""
 
@@ -676,6 +679,7 @@ def _vorbefund(erg, ctx, mammo=True):
 
 def _rho_dexa(ctx):
     """kaiscribe-rho-regel-becken-n1: DEXA-Auskunft für die Rho-Regel. KaiScribe kennt die DEXA der letzten 2 Jahre nicht –
+    seit 31.12.2026 (rho_auto) kommt der Text auch ohne Diktat, dort belegt die Senf-Ablage die 2 Jahre;
     eine DEXA-Leistung im selben CAS-Auftrag sperrt („gesperrt“), sonst gilt das diktierte „Rho“ als Arzt-Auskunft („frei“)."""
     cas = getattr(ctx, "cas", None)
     # kaiscribe-dexa-doppelt-rh60-n1: DEXA-Leistungen stehen nicht mehr in cas.alle (nie eine Vorlage), sondern in cas.dexa
@@ -691,6 +695,13 @@ def _osteopen(erg, ctx, diktat=None):
     kaiscribe-rho-regel-becken-n1 (Kanban #533): vorher die EINE Rho-Regel (Score ≥ 7, LWS, keine DEXA laut CAS) – nicht
     erfüllt → Rho-Teil raus, Hinweis in der Anzeige."""
     if erg.report:
+        if diktat is None and ctx.rho_auto and not erg.fehler and _rho_dexa(ctx) == "frei":
+            # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026, bis auf Widerruf): Rho-Text ohne Diktat „Rho“
+            _e, weg, selbst = ra.ansagen([{"text": erg.raw}])
+            if weg:
+                erg.report = ra.abtrennen(erg.report)[0]
+            elif not selbst:
+                erg.report = ra.einsetzen(erg.report, ctx.rho_auto, erg.raw)
         erg.report, grund = br.rho_regel_anwenden(erg.report, _rho_dexa(ctx))
         if grund:
             ctx.log(f"[RHO] kein Rho-Text – {grund} (Rho-Regel)")

@@ -65,6 +65,7 @@ import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster
 import absturz as _abs  # sm-waechter-eingefroren-n1: faulthandler + Ausnahme-Haken im Wächter-Prozess (Beleg nach Absturz)
 import nur_befund as _nbf  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Rechnung (gemeinsam mit der Übung)
 import seitenregel as _sr  # kaiscribe-seite-aus-plaza-bild-n1: Seite aus dem R/L-Marker der Plaza-Bilder (Stufe „bild“)
+import rho_auto as _ra  # kaiscribe-rho-immer-automatisch-n1: Rho-Schlussbefund von selbst (Georg 31.12.2026)
 import nb_sitzung as _nbs  # kaiscribe-nur-befund-exe-n1: Nur-Befund-Ablauf der EXE (Tk-frei)
 import druckansicht as _druck  # kaiscribe-besprochenes-bauen-n1: Befund-Vorschau (Druckansicht) vor EOL, nur Ansicht
 import nachdiktat as _nd  # kaiscribe-nachdiktat-vidierliste-n1: bestehenden Befund aus der Vidierliste per Diktat ändern
@@ -4076,7 +4077,9 @@ class RaKScribeApp(ctk.CTk):
             stt_roh = self.final_transcript  # v3.18.4: STT-Rohtext dieses Laufs (Nachvollziehbarkeit, nur CAS-Merkdatei)
             cas = self._cas_hinweis_fuer_lauf()  # v3.12.0: CAS-Leistungen als Vorrang-Hinweis (None = wie bisher)
             ibl = self._ibl_fuer_lauf()  # v3.13.0: IB-Lab-Bausteine, nach der KI wörtlich eingesetzt (None = wie bisher)
-            erg = _pl.befund_aus_diktat(self.final_transcript, _pipeline_kontext(cas, ibl, getattr(self, "_cas", None)), beim_start=lambda: self._ui(gen, lambda: (
+            ctx_l = _pipeline_kontext(cas, ibl, getattr(self, "_cas", None))
+            ctx_l.rho_auto = _ra.score_fuer(self._nb_senf(), cas)   # kaiscribe-rho-immer-automatisch-n1
+            erg = _pl.befund_aus_diktat(self.final_transcript, ctx_l, beim_start=lambda: self._ui(gen, lambda: (
                 self.result_text.delete("1.0", "end"),
                 self.result_text.insert("1.0", "... Befund wird geladen ...")
             )))
@@ -5854,6 +5857,37 @@ class RaKScribeApp(ctk.CTk):
         d = getattr(getattr(self, "_senf", None), "daten", None)
         return d if isinstance(d, dict) else None
 
+    # ── kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): Rho-Schlussbefund von selbst ──
+    def _rho_sehen(self, text):
+        """Stand der Rho-Text einmal im Feld, gilt er ab EOL als erledigt (Merkdatei) – auch wenn der Arzt ihn gestrichen hat."""
+        a = getattr(self, "_cas", None)
+        if a is not None and _ra.br.RHO_TITEL in (text or ""):
+            self._rho_gezeigt = a.nr
+
+    def _rho_nachgekommen(self):
+        """Rho-Bericht kommt nach dem Öffnen (Nur Befund), Befund noch unberührt → Gerüst einmal neu zeigen. Sonst zählt er
+        ab dem nächsten Abschnitt; Kompakt baut seinen Vorschlag selbst neu (_kp_senf_neu)."""
+        try:
+            a, s, d = getattr(self, "_cas", None), getattr(self, "_nb", None), self._nb_senf()
+            if a is None or s is None or d is None or getattr(self, "_kompakt", False) or str(getattr(s, "nr", "")) != str(a.nr) \
+                    or _ra.score_fuer(d, s.cas) is None or _ra.beleg(s.senf) is not None or getattr(s, "bestand", None) is not None \
+                    or self._job.zustand not in (_js.READY, _js.ERROR) or getattr(self, "_erg_offen", 0):
+                return
+            if s.ereignisse or s.basis or getattr(self, "_nb_warten", None) \
+                    or s.hand_geaendert(self.result_text.get("1.0", "end-1c")):
+                return
+            alt, s.senf = (s.stand.text if s.stand is not None else ""), d
+            st = s.start()
+            if st.text != alt:
+                self._nb_anwenden(st, schritt=False)
+                self._ibl_geruest_text = self.result_text.get("1.0", "end-1c")
+                self._live_letzter = self._stand_ks = self._ibl_geruest_text
+                if getattr(self, "_stand_erst_geruest", False):
+                    self._stand_erst = self._ibl_geruest_text
+                log(f"[RHO] {a.nr}: Rho-Bericht nachgekommen – Schlussbefund eingesetzt")
+        except Exception:
+            log_exception("[RHO] nachgekommener Bericht nicht übernommen – der Formatierer ergänzt ihn")
+
     def _senf_bild_neu(self):
         """Seitenmarker (neu) in der Ablage und Befund noch unberührt → Vorschlag/Gerüst einmal neu zeigen. Sonst nichts:
         ab dem nächsten Abschnitt zählen sie ohnehin. KaiScribe wartet nie darauf."""
@@ -5901,6 +5935,7 @@ class RaKScribeApp(ctk.CTk):
         """Stand ins Befundfeld (Ergebnis wie immer lückenlos nummeriert), Marken, Hinweise, Ziel/Fertig/Meldung."""
         s = self._nb
         anzeige = st.text
+        self._rho_sehen(anzeige)
         kompakt = self._kp_kette_aktiv()
         try:
             if kompakt:       # kp-evolution-kompakt-n1: Kompakt-Feld (nummeriert, eine Leerzeile zwischen Untersuchungen)
@@ -6834,6 +6869,9 @@ class RaKScribeApp(ctk.CTk):
             self._kurzhinweis(f"Neues CAS-Diktat {a.nr} abgelehnt – erst {self._cas.nr} mit EOL abschließen "
                               "oder im Band abbrechen", 10000)
             return
+        if not _ra.fall_oeffnen(a.nr, self._nb_datei("KAISCRIBE_RHO_AUTO_DATEI", "rho_auto_datei", _ra.DATEI_STANDARD),
+                                self._nb_datei("KAISCRIBE_RHO_MERK_ORDNER", "rho_merk_ordner", _ra.MERK_ORDNER_STANDARD)):
+            log("[RHO] Rho-Text von selbst ist zentral ausgeschaltet (rho_automatisch.json)")
         self._kp_ansicht_fuer(a)         # kaiscribe-kompakt-n1: Ansicht nach Kürzel (Frage danach schon im Kompaktfenster)
         if not (self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING) and self._nb_aktiv()):
             self._nb_fall_neu(a)         # kaiscribe-nur-befund-exe-n1: Ansicht nach Kürzel + zentralem Schalter
@@ -7635,6 +7673,7 @@ class RaKScribeApp(ctk.CTk):
                 except Exception:
                     pass
         self._kp_vorschlag_text = v.text
+        self._rho_sehen(v.text)
         self._kp_kette_start(a, v.text)       # kaiscribe-kp-evolution-kompakt-n1: gemeinsame Kette ab dem Vorschlag
         self._stand_ks, self._transkript_ks, self._fehl_stand = v.text, "", None
         if getattr(self, "_stand_erst", None) is None or getattr(self, "_kp_erst_vorschlag", False) \
@@ -8057,6 +8096,7 @@ class RaKScribeApp(ctk.CTk):
                                                 f"{v.zeitueberschreitungen}×)" if v.zeitueberschreitungen else ""))
             self._senf_zeigen(*anz)
         self._senf_bild_neu()
+        self._rho_nachgekommen()
         if weiter is not None:
             self.after(weiter, lambda: self._senf_takt(v))
 
@@ -8266,6 +8306,7 @@ class RaKScribeApp(ctk.CTk):
             text = br.stt_woerter_befund(text)   # kaiscribe-punkt-satzende-n1: letzte Stelle vor der Brücke (Feld schon in _eol_vorbereiten)
         pcm = self._cas_pcm()
         self._ibl_eol_pruefen(text)
+        rho_gezeigt = _ra.br.RHO_TITEL in text or getattr(self, "_rho_gezeigt", None) == a.nr
         try:
             test = self._cas_test or text == _cas.TESTBEFUND
             self._cas_kanal.ergebnis_schreiben(a, text, pcm, self.samplerate, test=test,
@@ -8281,6 +8322,9 @@ class RaKScribeApp(ctk.CTk):
             + (f", Aufnahme {len(pcm) / 2 / self.samplerate:.1f} s" if pcm else ", ohne Aufnahme"))
         if not test:
             self._eol_protokollieren(a, text)   # Kanban #824
+            if rho_gezeigt and _ra.an():     # kaiscribe-rho-immer-automatisch-n1: gestrichen bleibt gestrichen (Schreibplatz)
+                _ra.merken_hintergrund(a.nr, self._nb_datei("KAISCRIBE_RHO_MERK_ORDNER", "rho_merk_ordner",
+                                                            _ra.MERK_ORDNER_STANDARD), log)
         try:
             # kaiscribe-geruest-n3: Nur-Befund lässt das linke Feld leer → STT-Rohtext aus dem Nachvollzug nehmen
             self._plaza_mitlauf("befund", self.transcript_text.get("1.0", "end-1c") or self.final_transcript

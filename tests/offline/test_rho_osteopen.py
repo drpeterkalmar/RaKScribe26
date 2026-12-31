@@ -3,7 +3,8 @@ Mineralisations-Normalsatzes – in ALLEN Untersuchungen des Auftrags („Übera
 (KI-Attrappe mit den echten Vorlagen aus templates.json, CAS-Leistungen, IB-Lab-Baustein). Die Textregel selbst
 (EXE = Web) prüft befund_regeln_test.py (Fixtures „rho“ → „osteopen“).
   Score 6 → bleibt · 7 → ersetzt, kein Doppel · Mehrfach LWS + Becken Score 8 → beide · Diktat „Osteopenie“ → nichts ·
-  Rho gesperrt (DEXA < 2 J: KaiScribe setzt keinen Rho-Text, IB-Lab-Rho ist nur Anzeige) → nichts · Ergebnis bleibt ·
+  Rho gesperrt (DEXA < 2 J bzw. kein Beleg in der Senf-Ablage) → nichts · Ergebnis bleibt ·
+  (seit 31.12.2026, Georg, bis auf Widerruf: Rho-Text auch ohne Diktat → test_rho_immer_automatisch.py)
   Vorlagen: jede Röntgen-Vorlage mit Mineralisations-Normalsatz wird erfasst.
 Keine Patientendaten.  Aufruf: /usr/bin/python3 tests/offline/test_rho_osteopen.py"""
 import json, pathlib, re, sys
@@ -107,13 +108,20 @@ for d in ("LWS: Osteopenie, Osteochondrose L5/S1. Rho 8.", "LWS: Mineralgehalt v
     check(f"Diktat „{d[5:25]}…“: nichts ersetzt, kein „{O}“", "osteopenischer knochenaspekt" not in erg.report.lower(),
           erg.report)
 
-# ── Rho gesperrt / nur IB-Lab-Rho (DEXA < 2 J entscheidet der Formatierer): KaiScribe ersetzt nichts ──
+# ── Rho gesperrt / nur IB-Lab-Baustein ohne Beleg in der Senf-Ablage (DEXA < 2 J oder unbekannt): KaiScribe ersetzt nichts ──
 RHO_IBL = {"accno": "999001220011", "ziffer": 1, "modul": "rho", "name": "Rho", "modul_name": "16 Bit Rho", "version": 1,
            "befundteil": ["Rho-Score 8 von 10 (16 Bit Rho)."], "ergebnis": [], "hinweise": ["Rho analysierte: LWS"],
            "region": "lws"}
 erg = pl.befund_aus_diktat("LWS: Osteochondrose L5/S1.", kontext(ki_lws_bue, [LWS], [RHO_IBL]))
 check("IB-Lab-Rho 8 ohne Rho-Text (z. B. DEXA < 2 J): Normalsatz bleibt",
       mineral_normal(befund_teil(erg.report, T_LWS)) and "osteopenisch" not in erg.report.lower(), erg.report)
+
+# ── kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026, bis auf Widerruf): Regel belegt → ersetzt auch ohne Diktat „Rho“ ──
+k = kontext(ki_lws_bue, [LWS], [RHO_IBL])
+k.rho_auto = 8
+erg = pl.befund_aus_diktat("LWS: Osteochondrose L5/S1.", k)
+check("Rho 8 belegt, nicht diktiert: Rho-Text am Schluss und Normalsatz ersetzt",
+      erg.report.rstrip().endswith(br.RHO_ERGEBNIS) and not mineral_normal(befund_teil(erg.report, T_LWS)), erg.report)
 
 # ── Restructure: zweiter Umbau bleibt bei einem Ersatz ──
 erg = pl.befund_aus_diktat("LWS: Osteochondrose L5/S1. Rho 8.", kontext(ki_lws_bue))

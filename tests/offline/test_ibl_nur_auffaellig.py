@@ -223,9 +223,10 @@ for f in snap:
         continue   # LAMA seit Georg 17.11.2026 fester Ergebnistext statt Befundzeilen (test_ibl_bausteine: „LAMA …“)
     b = I.aus_liste(f["bausteine"])
     if f["name"] in ("rho", "rho_doppelt"):
-        # v3.19.10 (Georg 18.11.2026, RH 57): von Rho setzt KaiScribe nichts mehr ein (Text nur über den Formatierer)
+        # v3.19.10: der IB-Lab-Baustein (Entwurf) setzt von Rho nichts ein. Der Text kommt seit 31.12.2026 (Georg, bis auf
+        # Widerruf) von selbst aus rho_auto (test_rho_immer_automatisch.py)
         e = I.einsetzen(f["bericht"], b, diktat=f["diktat"], templates=T)
-        check(f"v3.19.10: {f['name']} – nichts von Rho eingesetzt, kein Gerüst, kein Prompt",
+        check(f"{f['name']}: aus dem Baustein nichts von Rho eingesetzt, kein Gerüst, kein Prompt",
               e.report == f["bericht"] and not e.zeilen and I.geruest(b, None, T) is None and I.prompt_block(b) == ""
               and I.auffaellige_zeilen(b) == [], e.report)
         continue

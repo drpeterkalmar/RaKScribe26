@@ -36,6 +36,7 @@ import befundfeld as _bf
 import cas_vorlagen as cv
 import nervensono as _ns
 import normalgeruest as _ng
+import rho_auto as _ra
 import seitenregel as _sr
 import senf_anzeige as _senf
 
@@ -1260,6 +1261,8 @@ def vorschlag(*args, **kwargs):
     v.text, seite_da = _sr.vorschlag_anpassen(v.text, bild_kz or kz, bild if isinstance(bild, dict) else kwargs.get("senf"), leist)
     for t in seite_da:
         v.hinweise = [h for h in v.hinweise if h != _ng.SEITE_FEHLT.format(name=t)]
+    # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): Rho-Schlussbefund steht schon im Vorschlag
+    v.text = _ra.einsetzen(v.text, _ra.score_fuer(kwargs.get("senf"), getattr(kwargs.get("ctx"), "cas", None)))
     v.hinweise = [w(h) for h in v.hinweise]
     v.senf_hinweise = [w(h) for h in v.senf_hinweise]
     v.senf_zeilen = [w(z) for z in v.senf_zeilen]
