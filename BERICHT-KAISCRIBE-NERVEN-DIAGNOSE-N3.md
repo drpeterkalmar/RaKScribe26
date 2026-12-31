@@ -1,4 +1,4 @@
-# Nervensonographie: Befund an seine Stelle, Anweisungen ausführen statt schreiben (kaiscribe-nerven-diagnose-n3, 31.12.2026)
+# Nervensonographie: Befund an seine Stelle, Anweisungen ausführen statt schreiben (v3.35.132, kaiscribe-nerven-diagnose-n3, 31.12.2026)
 
 Auftrag: Georg Riegler, 31.12.2026, vier Übungsfälle (RH5, RH7, RH8, RH9 vom 27.09.). Gilt nur in der Übung. Der Ordi-Tausch am 04.01.2027 und dessen Version sind nicht berührt; ohne Übung rechnet das Programm wie vorher (Vergleich alt/neu gleich).
 
