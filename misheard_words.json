@@ -7,7 +7,7 @@
   "show / mean_show = Anzeige-Texte für den Prompt bei Regex-Regeln. group 'jargon' = Praxis-Kürzel (eigener Prompt-Abschnitt). Reihenfolge zählt.",
   "Kandidaten für neue Einträge: /usr/bin/python3 tools/misheard_mine.py (aus Benchmark-Läufen). Pflicht nach jeder Änderung: /usr/bin/python3 tests/offline/misheard_test.py (prüft Python UND TypeScript-Engine gegen misheard_tests.json)."
  ],
- "version": "2026-12-28a",
+ "version": "2026-12-31a",
  "rules": [
   {
    "hear": [
@@ -200,9 +200,12 @@
   },
   {
    "hear": [
-    "Sulcus Nervi(?!\\s+ulnaris)"
+    "Sulcus Nervi(?!\\s+(?:N\\.\\s*)?[a-z]+(?:is|us|ea|ei|i)(?![a-zäöüß]))"
    ],
    "regex": true,
+   "nur_wenn": "ulnaris|[kc]ubital|guyon|osborne?|hypothenar",
+   "nicht_wenn": "radialis|medianus|tibialis|peron[ae]e?us|femoralis|ischiadicus|suralis|saphenus|plexus|axillaris",
+   "note": "nur beim N. ulnaris; steht schon ein Nervenname dahinter oder wird ein anderer Nerv untersucht, nichts einsetzen",
    "show": [
     "Sulcus Nervi"
    ],

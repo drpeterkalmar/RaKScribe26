@@ -84,6 +84,10 @@ try:                                   # „Korrigiere …“, „nein, links“
     import selbstkorrektur as skor
 except ImportError:                    # alte Fassung ohne Modul
     skor = None
+try:                                   # „Es betrifft … rechts“, „Ins Ergebnis kommt …“ (kaiscribe-nerven-diagnose-n3, nur Übung)
+    import steuersatz as stz
+except ImportError:                    # alte Fassung ohne Modul
+    stz = None
 try:
     import misheard as mh              # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (nur person_*)
 except ImportError:                    # pragma: no cover
@@ -902,6 +906,9 @@ def _einarbeiten_als_uebernehmen(s):
             return ""
     return re.sub(r"^(?:bitte\s+)?(?:alle[nr]?\s+)?(?=(?:den|die|das|ganz|gesamt|senf|semp?f|vorschl))|\balle\s+(?=übernehmen)", "",
                   kern, flags=re.I)
+
+
+_NERV_TITEL = re.compile(r"(?m)^##.*(?:nerv|plexus)", re.I)
 
 
 def befehl(satz) -> Optional[Befehl]:
@@ -2760,6 +2767,29 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         return _intern_stand(intern, D, ops, templates, cas, ibl_saetze, vb_ctx=vb_ctx, kuerzel=kuerzel)
 
     st_h: List[str] = []                       # beim Streichen mit weggefallene Satzteile (nur Übung)
+    # kaiscribe-nerven-diagnose-n3 (Georg 31.12.2026): Sätze an KaiScribe („Es betrifft das rechte Knie“) ausführen, nie schreiben
+    stz_an = stz is not None and ng._uebungstexte_an()
+    nerv_an = stz_an and ns is not None and (ns.aktiv(cas, kuerzel) or bool(_NERV_TITEL.search(intern or "")))
+    if stz_an:
+        befehl_alt = befehl
+
+        def befehl(s):                         # noqa: F811 – dieselbe Erkennung, dazu die Angaben zur Untersuchung
+            b0 = befehl_alt(s)
+            if b0 is not None:
+                return b0
+            a = stz.angabe(s)
+            return Befehl("angabe", seite=a[0], text=a[1]) if a is not None and angabe_ziel(a[0], a[1]) is not None else None
+
+    def angabe_ziel(seite, region):
+        """Titel, für den die Angabe gilt (Text), sonst None: Satz bleibt mit Prüfhinweis stehen (nie raten)."""
+        titel = [x["titel"] for x in ng._abschnitte(intern) if x["titel"]] or [x["titel"] for x in ng._abschnitte(aktuell()) if x["titel"]]
+        if nerv_an:
+            n = [x for x in titel if stz.passt(region, x)] if region else titel
+            return (n[0] if n else region) if seite or n and region else (region if seite else None)
+        t_p = [x for x in titel if stz.passt(region, x)] if region else [x for x in titel if cv.regionen(x) & cv.PAARIG or ng.titel_seite(x)]
+        if len(t_p) != 1 or seite and not (cv.regionen(t_p[0]) & cv.PAARIG or ng.titel_seite(t_p[0])):
+            return None
+        return None if seite and ng.titel_seite(t_p[0]) == "beidseits" != seite or seite == "beidseits" and ng.titel_seite(t_p[0]) in ("rechts", "links") else t_p[0]
     ws_weg = []                                # „Streiche harmonische Kyphose“: kommt dann auch nicht als „Ansonsten …“ zurück
 
     def ws_schon_weg(wort):
@@ -3047,6 +3077,11 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             for k_s, (x_s, h_s) in enumerate([skor.im_satz(x) if befehl(x) is None else (x, []) for x in liste_s]):
                 liste_s[k_s] = x_s
                 st_h.extend(h for h in h_s if h not in st_h)
+        if stz_an:
+            liste_s = stz.umschreiben(liste_s, befehl_alt, nerv_an)
+            for x_s in liste_s:                  # klingt wie eine Angabe, passt aber zu keinem Titel: Satz bleibt
+                if befehl(x_s) is None and stz.angabe(x_s) is not None and (h := stz.UNSICHER.format(s=x_s.strip().rstrip("."))) not in st_h:
+                    st_h.append(h)
         for si, s in enumerate(liste_s if prot is None else prot.saetze(liste_s, befehl, ev)):
             ordnung = (ei, si)
             b = befehl(s)
@@ -3177,6 +3212,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                 ops.append(("seite", ziel, None, None, ordnung))
                 rueck.append(lambda: ops.pop())
                 st.meldungen.append(f"✓ Seite {ziel or 'gewechselt'} – überall angepasst")
+            elif b.art == "angabe":
+                ops.append(("angabe", b.seite, b.text, angabe_ziel(b.seite, b.text) or "", ordnung))
+                rueck.append(lambda: ops.pop())
+                st.meldungen.append(f"✓ Angabe zur Untersuchung – nicht im Befund: „{s.strip().rstrip('.')}“")
             elif b.art in ("titel", "nur_text"):         # kaiscribe-rh76-n2 Nachtrag 5.3: Titel-Sprachbefehle
                 anker = (D[-1].text if D else None)
                 ops.append((b.art, b.text, anker, len(D), ordnung))
@@ -3298,6 +3337,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     st.meldungen.append(f"✓ Gestrichen: „{b.alt}“ (Befund + Ergebnis)")
                 elif ws_schon_weg(b.alt):
                     pass
+                elif nerv_an and stz.kennmuskel(b.alt, True).startswith("Kennmusk"):
+                    ops.append(("kenn_weg", None, None, None, ordnung))
+                    rueck.append(lambda: ops.pop())
+                    st.meldungen.append("✓ Kennmuskulatur: Normalsatz nicht im Befund")
                 else:
                     st.rot.append(f"{PRUEF}Streichen „{b.alt}“: nicht gefunden – bitte klären")
                     st.meldungen.append(f"⚠ Streichen „{b.alt}“: nicht gefunden")
@@ -3344,6 +3387,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     intern_neu, _aend = ng.titel_normieren(intern_neu)
     dikt_s = [s.text for s in D if s.herkunft not in _VORSCHLAG] + [
         op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+    ang = [(op[1], op[3]) for op in ops if op[0] == "angabe" and op[1]]
+    ang_s = [f"{re.sub(r'(?<![a-zäöüß])(?:rechts|links|beidseits)(?![a-zäöüß])', '', re.split(r' in (?:[0-9]|zwei)', z)[0]).strip()} {sd}." for sd, z in ang if z and not nerv_an]
+    if ang_s:
+        intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, ang_s)
     intern_neu, _aend = ng.titel_seite_aus_diktat(intern_neu, dikt_s)
     intern_neu = ng.tep_becken_ergebnis(ng.tep_satz_ort(ng.tep_seite_aus_diktat(intern_neu, dikt_s + ng.nur_seite(ereignisse)),
                                                        dikt_s))
@@ -3353,11 +3400,15 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # unverändert); „diktat“ = nur die diktierte Seite zählt, „voll“ = harte Regel 1–4 (Prüfzeilen nur im Schreibraum)
     intern_neu, _aend = seitenregel.titel_angleichen(
         intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft not in _VORSCHLAG]
-        + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel)
+        + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]] + [(x, x) for x in ang_s], kuerzel)
     # kaiscribe-seite-aus-plaza-bild-n1 (Peter + Georg 22.12.2026), Stufe „bild“: Mehrheit aus Plaza-Marker, Diktat, Leistung
     intern_neu, _aend, b_rot = seitenregel.bild_anwenden(
         intern_neu, [(s.text, _um(s.text, um)) for s in D if s.herkunft not in _VORSCHLAG]
-        + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]], kuerzel, _LAUF_BILD.get(), leistungen)
+        + [(op[2], op[2]) for op in ops if op[0] == "ersetzen" and op[2]] + [(x, x) for x in ang_s], kuerzel, _LAUF_BILD.get(), leistungen)
+    for sd, z in ang:                          # Angabe gegen den Titel (Leistung, Bild): nicht still übergehen
+        t_a = [x["titel"] for x in ng._abschnitte(intern_neu) if x["titel"] and (nerv_an or cv.regionen(x["titel"]) & cv.regionen(z))]
+        if t_a and not any(ng.titel_seite(x) in (sd, "beidseits") or sd == "beidseits" for x in t_a):
+            st_h.append(stz.WIDERSPRUCH.format(s=sd, t=f"„{t_a[0]}“"))
     intern_neu = _seite_doppelt_weg(intern_neu, um)
 
     def herkunft(satz):
@@ -3375,6 +3426,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     intern_neu, gek, rot_k = koppeln(intern_neu, herkunft)
     gek = list(getattr(lv, "nachgezogen", []) or []) + gek
     m_rot = [z for z in mammo_rot_zeilen(intern_neu) if z not in rot_k]   # §14: Mammo-Prüfzeilen stehen schon im Abschnitt
+    if stz_an:                        # „… nicht gefunden – bitte klären“ gehört neben den Befund, nie hinein (Georg 31.12.2026)
+        st_h.extend(h for h in (re.sub("^" + re.escape(PRUEF), "", x) for x in st.rot) if h not in st_h)
+        st.rot, quitt["bis"] = [], 0
     if quitt["alle"]:                 # „Prüfzeile weg“: alle bis dahin entstandenen Prüfzeilen erledigt (spätere bleiben)
         rot_k, m_rot, b_rot, vb_info["pruef"], st.rot = [], [], [], [], st.rot[quitt["bis"]:]
     st.rot = rot_k + m_rot + b_rot + [p for p in vb_info["pruef"] if p not in m_rot] + st.rot
@@ -3551,6 +3605,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     st.hinweise += [h for h in ng.seite_fehlt(intern_neu) if h not in st.hinweise]   # Georg 18.12.: Seite fehlt → rot
     if ns_h and not any(h.startswith("Normalsatz „") for h in st.hinweise):     # höchstens EINE Normalsatz-Prüfzeile
         st.hinweise += ns_h
+    if stz_an:                                 # Schluss-Gate: was an KaiScribe gerichtet war, steht nirgends unbemerkt im Befund (auch nach der KI)
+        st_h.extend(h for h in (stz.UNSICHER.format(s=x.rstrip(". ")) for x in stz.rest(st.text)) if h not in st_h)
     st.hinweise += [h for h in st_h if h not in st.hinweise]
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
@@ -4176,7 +4232,11 @@ def _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, mit_live=Fals
                                                     and ns.diktat_ist_nerv(diktat, kuerzel))):
         # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono – je diktiertem Nerv ein eigener Abschnitt (Titel +
         # Normaltext der Einzel-Vorlage), Blockade eigener Abschnitt, Ergebnis nur aus dem Diktat
-        lv = ns.live(intern, diktat, templates, cas)
+        merk = ns.NUR_ERGEBNIS.set(tuple(s.text for s in D if s.nur_ergebnis))
+        try:
+            lv = ns.live(intern, diktat, templates, cas, [(o_[1], o_[2] or "") for o_ in ops if o_[0] == "angabe"])
+        finally:
+            ns.NUR_ERGEBNIS.reset(merk)
         neu = lv.intern
     elif diktat.strip() and mammo_teile(intern)[1]:
         neu, lv = _mammo_stand(intern, D, templates, cas, ibl_saetze, (vb_ctx or {}).get("leistungen"),
@@ -4244,6 +4304,8 @@ def _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, mit_live=Fals
                             for z in neu.split("\n"))
         elif art == "seite":
             neu = seite_setzen(neu, a)
+        elif art == "kenn_weg":
+            neu = ns.kennmuskeln_weg(neu)
         elif art == "titel_ersetzen":
             neu, _t = ng.titel_wort_ersetzen(neu, a, b)
         elif art in ("titel", "nur_text"):

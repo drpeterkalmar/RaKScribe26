@@ -325,6 +325,15 @@
   "nb-selbst-ueben-1712",
   "nb-stehender-befund-bleibt",
   "nb-vorbefund-nachgekommen",
+  "nc-allgemein-gebucht",
+  "nc-angabe",
+  "nc-fremder-ort",
+  "nc-ins-ergebnis",
+  "nc-kein-tos",
+  "nc-kennmuskulatur",
+  "nc-ort",
+  "nc-schlusskontrolle",
+  "nc-streichen",
   "nd-karpaltunnel",
   "nd-nachdiktat",
   "nd-nichts-ableiten",
@@ -783,8 +792,8 @@
    "vermerk": ""
   },
   "NB-SCHREIB-GELB": {
-   "fp": "f82937bad7de3548",
-   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026: Schreibraum-Erwartung mit seinem bestätigten Gelenkerguss-Satz ergänzt (Nachtrag 28.12.2026, Grunderwartung unverändert)"
+   "fp": "9a08d193ac13aeef",
+   "vermerk": "17.12.2026 kaiscribe-diagnose-beschreibung-n2 (Stufe 3 Regelprüfung Nur-Befund-Weg): wid-erguss („Geringer Gelenkerguss. Ansonsten unauffällige Weichteile.“); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026: Schreibraum-Erwartung mit seinem bestätigten Gelenkerguss-Satz ergänzt (Nachtrag 28.12.2026, Grunderwartung unverändert); Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NB-BIB-UNVERAENDERT": {
    "fp": "2febd7a1a6154237",
@@ -1163,16 +1172,16 @@
    "vermerk": "Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
   },
   "NS-VM-BLOCKADE-BEFUND": {
-   "fp": "c11380ac05d2047d",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "db701d4a9c6a13bf",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NS-VM-NARBE-53B": {
    "fp": "7fe6be1ea02e1a95",
    "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
   },
   "NS-VM-BEFUND-AM": {
-   "fp": "ab819ee5a0ee1203",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "9b7d14217bf12181",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NS-VM-KTS-BDS": {
    "fp": "6694ab9541b311aa",
@@ -1375,8 +1384,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
   },
   "NS-N4-UNBEKANNT-NUMMERIERT": {
-   "fp": "409dfdee26ab3c14",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "6c3b0a74ed87b60c",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NB-N4-MAMMO-ZWEITENS": {
    "fp": "c089fc34da2b265f",
@@ -1527,8 +1536,8 @@
    "vermerk": "Georg 20.12.2026 17:57 „immer entweder mm oder cm“ (Regel rh9-einheit-mm): cm-Maße neben mm → mm, sonst wörtlich gleich"
   },
   "NB-N9-STRUKTUR-VOR-NERV": {
-   "fp": "7e6ff720ef05f43c",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "1f527a7f1bb25948",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NB-N9-RINGBAND-EIGEN": {
    "fp": "2765edd8f004a227",
@@ -1539,8 +1548,8 @@
    "vermerk": ""
   },
   "NB-N9-MERALGIE-VERLAUF": {
-   "fp": "8ff8c165150f892c",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "79b5c8753b0fe357",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NB-N9-ARMVENEN-KP": {
    "fp": "f9a590c975d51e61",
@@ -1963,8 +1972,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "NB-PUNKT-NICHT-DA": {
-   "fp": "f51641b8cf160cfc",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "e04e388709dde26b",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NSE-RH22-COX-ISG-BDS": {
    "fp": "174bb0d312d1e7df",
@@ -2939,28 +2948,28 @@
    "vermerk": ""
   },
   "LB2-DRUCKLAESION-1": {
-   "fp": "f1d78e2cf128c4ed",
-   "vermerk": ""
+   "fp": "cf24748c9e51c65a",
+   "vermerk": "Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "LB2-DRUCKLAESION-GEGEN-1": {
    "fp": "863fa678ad007dc4",
    "vermerk": ""
   },
   "LB2-ANSONSTEN-OBERARM-1": {
-   "fp": "bc7ae1a2f71ada3f",
-   "vermerk": ""
+   "fp": "bb909d0859fa68e1",
+   "vermerk": "Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "LB2-ANSONSTEN-OBERARM-GEGEN-1": {
    "fp": "d4a0550ec87a1382",
    "vermerk": "Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-KENNMUSKULATUR-1": {
-   "fp": "0f3bb46b41e386e3",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "aaa9b737e21673e3",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "LB2-KENNMUSKULATUR-2": {
-   "fp": "3109f77b2e3ce77e",
-   "vermerk": ""
+   "fp": "da81326961f664a6",
+   "vermerk": "Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "LB2-KENNMUSKULATUR-GEGEN-1": {
    "fp": "45a7e45eacacaf08",
@@ -3499,8 +3508,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
   },
   "LB2-NERV-ERGEBNIS-3": {
-   "fp": "630ef0fc0a080faf",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "b2470105aa320795",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "LB2-NERV-ERGEBNIS-4": {
    "fp": "8a55b1075ed103c3",
@@ -3515,8 +3524,8 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: verneinter Satz steht nicht mehr im Ergebnis (Auftrag n3, Teil 3)"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-3": {
-   "fp": "3c38184172b851f9",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
+   "fp": "4c1affe5ebf23487",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "LB2-AGGRAVATION-HOEREN-1": {
    "fp": "bbca9f0ff00c8631",
@@ -5967,8 +5976,8 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-KTS-BDS-VERSCHIEDEN": {
-   "fp": "44fa2013e61f6cf2",
-   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "517589f4ca5bf7cd",
+   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "ND-KTS-BDS-GLEICH": {
    "fp": "22fd9cb108caf60c",
@@ -5995,12 +6004,12 @@
    "vermerk": ""
   },
   "ND-NACH-RELEASE": {
-   "fp": "8ed5c7af2a964eb4",
-   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "7247408bfd5d300d",
+   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "ND-NACH-FRAKTUR": {
-   "fp": "115dd494e0d31b10",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "80ee9710af248d87",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "ND-THENARAST-DIKTIERT": {
    "fp": "0b1798dc49945298",
@@ -6047,12 +6056,12 @@
    "vermerk": ""
   },
   "ND-SULCUS-VERNEINT": {
-   "fp": "9907de25a91936bb",
-   "vermerk": ""
+   "fp": "3e58a27664939f39",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "ND-SULCUS-VORVERLAGERT": {
-   "fp": "498cf68ec90a87b7",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "13bec50a08e4ad7a",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "ND-SULCUS-DIAGNOSE-DAZU": {
    "fp": "2eeeacbf03e3dda9",
@@ -6063,20 +6072,20 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-OSBORNE-BESTAETIGT": {
-   "fp": "2f09ca6667d2ee33",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "076d211198eb4fe8",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "ND-GUYON": {
-   "fp": "3472972f887850f9",
-   "vermerk": ""
+   "fp": "7bf32425fff3f125",
+   "vermerk": "Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "ND-GUYON-NUR-VERDICKUNG": {
    "fp": "eca58b5af73a613e",
    "vermerk": ""
   },
   "ND-GUYON-DIAGNOSE": {
-   "fp": "d4f4755ba3359cca",
-   "vermerk": ""
+   "fp": "cd9a98ca4284a5ee",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "ND-ZWEI-NERVEN": {
    "fp": "9c160dddd21837a8",
@@ -6087,8 +6096,8 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-FALSCHER-NERV": {
-   "fp": "49535e2fbff78f98",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "ab6a1b7c588a2884",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "ND-OHNE-NERV": {
    "fp": "8e89cd6684ff11ee",
@@ -6315,12 +6324,12 @@
    "vermerk": ""
   },
   "UD-PRONATOR": {
-   "fp": "2b66c8ad14e941c4",
-   "vermerk": ""
+   "fp": "83e4b34c9ee2637f",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "UD-OUTLET": {
-   "fp": "f7e4c13162e506ab",
-   "vermerk": ""
+   "fp": "7585ec1180c223f6",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "UD-NEUROM": {
    "fp": "c96cb41434d0ad83",
@@ -6995,8 +7004,8 @@
    "vermerk": ""
   },
   "NA-OBERARM-GEGENPROBE": {
-   "fp": "ed7efe15f5c5401e",
-   "vermerk": ""
+   "fp": "315579b71c847722",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "NA-THENARAST-EINE-SEITE": {
    "fp": "d7360f1ab83f553f",
@@ -7080,6 +7089,98 @@
   },
   "BA-HOERFEHLER-ORDI": {
    "fp": "6171e860201feb4f",
+   "vermerk": ""
+  },
+  "NC-ANGABE-KNIE": {
+   "fp": "2ed9726df29818f1",
+   "vermerk": ""
+  },
+  "NC-ANGABE-SCHULTER-HINTEN": {
+   "fp": "e6eed0c0cfe09abd",
+   "vermerk": ""
+  },
+  "NC-ANGABE-PLEXUS": {
+   "fp": "cde91b8a67da29ab",
+   "vermerk": ""
+  },
+  "NC-ANGABE-WIDERSPRUCH": {
+   "fp": "856a08d86b2ee324",
+   "vermerk": ""
+  },
+  "NC-ANGABE-FRAKTUR-GEGENPROBE": {
+   "fp": "2a1543afcc2418aa",
+   "vermerk": ""
+  },
+  "NC-ANGABE-KOMPARTIMENT-GEGENPROBE": {
+   "fp": "9431cd490af33ed9",
+   "vermerk": ""
+  },
+  "NC-UNSICHER-ANDERE-REGION": {
+   "fp": "455738a71aa4dac8",
+   "vermerk": ""
+  },
+  "NC-STREICHEN-WEICHTEILE": {
+   "fp": "e4473186aa62eae9",
+   "vermerk": ""
+  },
+  "NC-STREICHEN-KENNMUSKELN": {
+   "fp": "f4c6fbee435a945a",
+   "vermerk": ""
+  },
+  "NC-STREICHEN-ENTFERNT-GEGENPROBE": {
+   "fp": "4f84205ce160aeae",
+   "vermerk": ""
+  },
+  "NC-INS-ERGEBNIS-KNIE": {
+   "fp": "e9223d2b67097c5b",
+   "vermerk": ""
+  },
+  "NC-INS-ERGEBNIS-NERV": {
+   "fp": "48eef445536f5f9c",
+   "vermerk": ""
+  },
+  "NC-ORT-PLEXUS": {
+   "fp": "45cf6e6be4147bd6",
+   "vermerk": ""
+  },
+  "NC-ORT-RADIALIS": {
+   "fp": "0907c505c066bf09",
+   "vermerk": ""
+  },
+  "NC-ORT-ULNARIS-OBERARM-GEGENPROBE": {
+   "fp": "0fccc0ff03f3901c",
+   "vermerk": ""
+  },
+  "NC-FREMDER-ORT": {
+   "fp": "657b373fe4aebe9a",
+   "vermerk": ""
+  },
+  "NC-SULCUS-RADIALIS-GEGENPROBE": {
+   "fp": "51291c1a8f46e610",
+   "vermerk": ""
+  },
+  "NC-KEIN-TOS": {
+   "fp": "c7168d7b94d3a0c5",
+   "vermerk": ""
+  },
+  "NC-TOS-DIKTIERT-GEGENPROBE": {
+   "fp": "365ee82809425280",
+   "vermerk": ""
+  },
+  "NC-KENNMUSKULATUR": {
+   "fp": "a5fcb907d7bb3b8e",
+   "vermerk": ""
+  },
+  "NC-KINNMUSKULATUR-GEGENPROBE": {
+   "fp": "55d242d76b7eb873",
+   "vermerk": ""
+  },
+  "NC-ALLGEMEIN-KP": {
+   "fp": "05ddc95543185f6c",
+   "vermerk": ""
+  },
+  "NC-ALLGEMEIN-OHNE-NERV-GEGENPROBE": {
+   "fp": "24b978ccddf8068b",
    "vermerk": ""
   }
  },

@@ -3150,12 +3150,20 @@ def _fraktur(L):
             ["Fraktur an die Stelle der Kortikalis-Beschreibung"])
 
 
+def _nerv_patho(x):
+    """Nervensonographie (nur Übung, nerven-diagnose-n3): „Auftreibung des N. radialis …“, „Costokorporeales Band … Nervenwurzeln“."""
+    if not re.search(r"\bN\. [a-z]|[Nn]erv", x or ""):
+        return False
+    import nervensono as ns   # noqa: PLC0415
+    return ns._uebung() and ns.patho(x)
+
+
 def _uebrigen_nur_nach_patho(L, templates):
     s = _saetze_von(L)
     aend = []
     for j in range(1, len(s)):
         m = UEBRIGEN_ANFANG.match(s[j])
-        if not m or any(_patho_satz(x) for x in s[:j]):
+        if not m or any(_patho_satz(x) or _nerv_patho(x) for x in s[:j]):
             continue
         rest = s[j][m.end():]
         if _WID_VERB.match(rest.split(" ", 1)[0].lower()):

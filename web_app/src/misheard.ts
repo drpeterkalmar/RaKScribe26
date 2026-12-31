@@ -12,6 +12,9 @@ export interface MisheardRule {
   mean: string;
   mode: 'auto' | 'llm' | 'hint';
   regex?: boolean;
+  /** Muster über den ganzen Text: Regel greift nur, wenn nur_wenn vorkommt und nicht_wenn nicht. Sync: misheard.py _bedingt. */
+  nur_wenn?: string;
+  nicht_wenn?: string;
   show?: string[];
   mean_show?: string;
   note?: string;
@@ -24,7 +27,7 @@ export interface MisheardFile {
   rules: MisheardRule[];
 }
 
-export interface Compiled { re: RegExp; repl: string }
+export interface Compiled { re: RegExp; repl: string; ja?: RegExp; nein?: RegExp }
 
 const B_LEFT = '(?<![\\p{L}\\p{N}_])';
 const B_RIGHT = '(?![\\p{L}\\p{N}_])';
@@ -39,7 +42,10 @@ export function compileMisheard(file: MisheardFile): Compiled[] {
   const out: Compiled[] = [];
   for (const r of file.rules) {
     if (r.mode !== 'auto') continue;
-    for (const h of r.hear) out.push({ re: regel(r, h, 'giu'), repl: r.mean });
+    for (const h of r.hear) out.push({
+      re: regel(r, h, 'giu'), repl: r.mean,
+      ...(r.nur_wenn ? { ja: new RegExp(r.nur_wenn, 'iu') } : {}), ...(r.nicht_wenn ? { nein: new RegExp(r.nicht_wenn, 'iu') } : {}),
+    });
   }
   return out;
 }
@@ -65,7 +71,10 @@ export function misheardHinweisZeilen(text: string, file: MisheardFile): string[
 
 export function applyMisheard(text: string, compiled: Compiled[]): string {
   let t = text;
-  for (const c of compiled) t = t.replace(c.re, c.repl);
+  for (const c of compiled) {
+    if ((c.ja && !c.ja.test(t)) || c.nein?.test(t)) continue;
+    t = t.replace(c.re, c.repl);
+  }
   return t;
 }
 

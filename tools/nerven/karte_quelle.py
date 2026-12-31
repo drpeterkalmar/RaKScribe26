@@ -3,7 +3,7 @@ Station-Nr. = Absatz der Vorlage (0 = Einleitung). „ort“/„muskel“ = Such
 Ortsangabe hierher gehört. Reihenfolge der Stationen = proximal → distal. Zahlen (Belege) ergänzt karte_bauen.py."""
 import json, os
 
-MUSKELSATZ = r"atroph|verschmächt|verfett|ödem|denervation|echogenit|faszikulation|seitensymm|muskulatur (?:unauff|regel|normal|kräft)"
+MUSKELSATZ = r"atroph|verschmächt|verfett|ödem|denervation|echogenit|echoreich|faszikulation|seitensymm|muskulatur (?:unauff|regel|normal|kräft)"
 
 
 def st(nr, name, ort="", muskel="", ohne_ort="", aeste=(), engstellen=(), muskeln=(), normwert="", diagnose=(), hinweis=""):

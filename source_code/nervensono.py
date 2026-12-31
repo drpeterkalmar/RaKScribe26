@@ -25,6 +25,7 @@ Tests: tests/offline/test_nervensono.py, Soll-Fälle NS-* (tests/regel_register/
 """
 from __future__ import annotations
 
+import contextvars
 import re
 from dataclasses import dataclass, field
 from typing import List, Optional
@@ -238,6 +239,32 @@ def unbekannter_nerv(text):
     if nerv_finden(m.group(0) + " " + (text or "")[m.end():m.end() + 30]) is not None:
         return ""
     return m.group(1)
+
+
+# Äste, die im Text der Vorlage selbst stehen (kaiscribe-nerven-diagnose-n3)
+_AESTE = {"plexus_brachialis": r"supra\s?(?:c|k)la(?:v|w)i(?:c|k)ular|supra\s?s(?:c|k)apular|thora(?:c|k|z)icus\s+longus",
+          "plexus_cervicalis": r"auri(?:c|k)ular|o(?:c|k)(?:c|z)ipitalis\s+minor|transversus\s+colli|supra\s?(?:c|k)la(?:v|w)i(?:c|k)ular|phreni(?:c|k)us",
+          "tibialis": r"plantar|digital|interdigital|morton|(?:c|k)al(?:c|k)ane", "iliohypogastricus": r"ilio\s?inguinal|genito\s?femoral",
+          "radialis": r"(?:c|k)utane?us\s+(?:ante)?brachii(?!\s+(?:lat|med))"}
+_AESTE = {k: re.compile(r"(?:(?:nerv(?:us|i|en)?|n\.|nn\.|r\.|rr\.|ram(?:us|i))\s*|(?=morton|\w*digital))(?:" + v + ")", re.I) for k, v in _AESTE.items()}
+
+
+def _ast_von(s, akt):
+    """Der Satz beschreibt einen Ast des laufenden Nervs auf derselben Seite (nicht nur „N. phrenicus rechts.“ = eigene Untersuchung)."""
+    rx = _AESTE.get(akt.nerv.id) if akt.nerv is not None else None
+    m = rx.search(s) if rx is not None else None
+    if m is None or not (patho(s) or _UNAUF.search(s)) or _EINGRIFF.search(s):
+        return False
+    sd = {seite_norm(x.group(1)) for x in _SEITE_RE.finditer(s)}
+    n = nerv_finden(s)
+    return (not sd or not akt.seite or sd == {akt.seite}) and (n is None or n.id == akt.nerv.id or n.vorlage is None or rx.search(s[max(0, n.start - 9):n.ende + 12]) is not None)
+
+
+def geordnet(titel):
+    """Abschnitt eines Nervs, dessen Normalsätze nerven_ort je Absatz selbst anpasst: spätere Abgleiche ändern dort nichts mehr
+    (Verdickung am Oberarm ändert den Satz zur Frohse-Arkade nicht). Prüfung: tests/offline/test_nerven_ort.py."""
+    n = nerv_finden(titel) if _uebung() else None
+    return n is not None and bool(n.vorlage)
 
 
 def seite_norm(w):
@@ -580,7 +607,7 @@ def _cas_seiten(cas):
     return out
 
 
-def planen(diktat, cas=None, geruest_teile=()):
+def planen(diktat, cas=None, geruest_teile=(), angaben=()):
     """Diktat → Plan (Abschnitte in Diktat-Reihenfolge, Prüfzeilen). geruest_teile = [(titel, text)] des Gerüsts
     (usnervbl: Blockade-Gerüst) – ein diktierter Blockade-Abschnitt ersetzt das Blockade-Gerüst."""
     p = Plan()
@@ -731,6 +758,9 @@ def planen(diktat, cas=None, geruest_teile=()):
             a.medikamente = (a.medikamente + " " + rest).strip()
             a.saetze.append(s)
             continue
+        if _uebung() and akt is not None and akt.art == "nerv" and _ast_von(s, akt):
+            akt.saetze.append(s)                 # „Neurom der Nervi supraclaviculares.“ nach dem Plexus: Ast = dessen Absatz, kein neuer Nerv
+            continue
         n = _kopf_nerv(s)
         if n is not None:
             rest, seite = _rest_nach_kopf(s, n)
@@ -868,6 +898,11 @@ def planen(diktat, cas=None, geruest_teile=()):
         a.saetze.append(x)
         p.abschnitte.append(a)
         p.hinweise.append(NERV_UNKLAR.format(satz=x[:80]))
+    for sd, reg in angaben or ():                # „Es betrifft den Plexus brachialis rechts“ (nerven-diagnose-n3): Seite der Untersuchung
+        n5 = nerv_finden(reg) if reg else None
+        for a in p.abschnitte:
+            if sd and a.art in ("nerv", "blockade") and not a.seite and (n5 is None or a.nerv is not None and a.nerv.id == n5.id):
+                a.seite, a.seite_aus = sd, "diktat"
     # Seite: CAS, wenn nicht diktiert (nur bei EINER Seite im CAS); sonst Prüfzeile
     for a in p.abschnitte:
         if a.art in ("nerv", "blockade") and not a.seite and cas_seite in ("rechts", "links", "beidseits"):
@@ -1092,6 +1127,8 @@ _PATHO_NERV = re.compile(r"verdick|auftreib|aufgetrieben|schwell|kompression|kom
                          r"status post|zustand nach|release|tinel|pathologisch|auffällig|affektion|\b(?:cts|kts|sus|tos)\b|"
                          r"stenose|tendovaginitis|tendinose|bursitis|erguss|ruptur|narbig|verzug|dehiszenz|echoreich|hyperechogen|"
                          r"echogenitätssteig|verfett", re.I)
+_PATHO_UEBUNG = re.compile(r"kontinuitätsunterbrech|unterbrochen|durchtrenn|abriss|abgerissen|ausriss|axonotmes|neur[ao]prax|neurotmes|hämatom|ummantel|"
+                           r"abgeflacht|abflachung|konflikt|motilitätsstör|druckläsion|kontakt\w*\s+zum\s+knochen|(?<!kein )knochenkontakt|direkt\s+über\s+(?:die|der)\s+(?:asis|spina)", re.I)       # nerven-diagnose-n3, nur Übung
 _VERNEINT = re.compile(r"(?:\bkein\w*|\bohne|\bnicht|frei von|ausschluss)\b[^.;]{0,40}$", re.I)
 
 
@@ -1101,6 +1138,8 @@ def patho(satz):
     for m in _PATHO_NERV.finditer(s):
         if not _VERNEINT.search(s[:m.start()]):
             return True
+    if _uebung() and any(not _VERNEINT.search(s[:m.start()]) for m in _PATHO_UEBUNG.finditer(s)):
+        return True
     try:
         import normalgeruest as ng   # noqa: PLC0415
         return ng.ergebnisrelevant(satz)
@@ -1263,7 +1302,24 @@ def _geruest_teile(intern):
     return [(t["titel"], "\n".join(t["zeilen"]).strip()) for t in ng._abschnitte(intern or "")]
 
 
+_OSBORNE_NORMAL = re.compile(r"(?<=\s)Keine (Kompression des Nervs durch die Osborne Faszie oder)")
+
+
 def _abschnitt_intern(a, templates, sentinel=True, live=None):
+    """Abschnitt bauen; N. ulnaris mit Befund im Sulcus (Übung): „Ansonsten keine Kompression … Osborne Faszie …“ im selben Absatz."""
+    intern, diktiert = _abschnitt_bauen(a, templates, sentinel, live)
+    if _uebung() and a.nerv is not None and a.nerv.id == "ulnaris":
+        teile = intern.split("\n\n")
+        for i, t in enumerate(teile):
+            m = _OSBORNE_NORMAL.search(t)
+            if m and any(re.search(r"sul[ck]us", x, re.I) and re.search(r"kompress|komprim|eingeengt|einengung|druckläsion|syndrom", x, re.I) and patho(x)
+                         for x in _satz_zerlegen(t[:m.start()]) + list(a.saetze)):
+                teile[i] = f"{t[:m.start()]}Ansonsten keine {m.group(1)}{t[m.end():]}"
+        intern = "\n\n".join(teile)
+    return intern, diktiert
+
+
+def _abschnitt_bauen(a, templates, sentinel=True, live=None):
     """Ein Nerv-Abschnitt: Titel + Normaltext + diktierte Sätze (Diagnose → Beschreibung, sonst live_stand: widersprechende
     Normalsätze ersetzen, sonst ans Ende) + Ergebnis (Sentinel, wenn noch keiner). → (intern, diktierte Sätze)."""
     import befund_regeln as br   # noqa: PLC0415
@@ -1272,6 +1328,10 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     key = a.nerv.vorlage if (a.nerv and a.nerv.vorlage) else ALLGEMEIN
     body = br.csa_bereinigen(_vorlage_body(templates, key))
     nid = a.nerv.id if a.nerv else ""
+    if nid and a.nerv.vorlage and a.saetze and nid not in ("medianus", "ulnaris") and _uebung():
+        e = _eingeordnet(a, t, body, a.saetze, a.saetze)
+        if e is not None:
+            return e
     body, muskel, muskel_erg = _kennmuskulatur(body, nid, a.saetze)
     body, oberarm = _ansonsten_oberarm(body, nid, _ohne_oberarm([s for s in a.saetze if s not in muskel]))
     body, eingesetzt = _diagnose_einsetzen(body, nid, [s for s in a.saetze if s not in muskel and s not in oberarm])
@@ -1279,6 +1339,10 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     rest = [s for s in a.saetze if s not in eingesetzt]
     intern = f"## {t}\n\n## Befund\n{body}\n\n## Ergebnis\n{_SENTINEL}"
     erg_punkte = [s for s in eingesetzt if patho(s) and not ng.verneint_nur_ort(s) and s not in muskel] + muskel_erg
+    if rest and nid in ("medianus", "ulnaris") and _uebung():     # nerven-diagnose-n3: der Rest nach der Nervenkarte
+        e = _eingeordnet(a, t, body, rest, a.saetze, [s for s in erg_punkte if s not in muskel_erg], muskel_erg)
+        if e is not None:
+            return e
     if rest:
         lv = ng.live_stand(intern, " ".join(s if s.rstrip().endswith((".", "!", "?")) else s + "." for s in rest),
                            templates, None, (), alle_punkte=True)
@@ -1302,6 +1366,22 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     kopf_i, sep_i, erg_i = intern.partition("## Ergebnis")
     intern = _csa_normwert(kopf_i, nid, a.saetze) + sep_i + erg_i
     return intern, list(a.saetze)
+
+
+NUR_ERGEBNIS = contextvars.ContextVar("nerv_nur_ergebnis", default=())     # „Ergebnis: …“ diktiert (nur_befund, nur Übung)
+
+
+def _eingeordnet(a, t, body, saetze, alle, vorne=(), muskel_erg=()):
+    """Nerven-diagnose-n3 (nur Übung): jede Aussage in den Absatz ihrer Stelle (nerven_ort). → (intern, diktierte Sätze) oder None."""
+    import nerven_ort as no   # noqa: PLC0415
+    e = no.einordnen(body, a.nerv.id, saetze, a.seite, NUR_ERGEBNIS.get())
+    if e is None:
+        return None
+    body, punkte, muskeln, hinw, ein = e
+    a.hinweise = hinw
+    kopf_i = _csa_normwert(f"## {t}\n\n## Befund\n{body}\n\n", a.nerv.id, list(alle) + ein)
+    erg = [_erg_ohne_csa(x) for x in vorne] + punkte + [no.kurz(no.glaetten(x), a.seite, a.nerv.id) for x in muskel_erg] + muskeln
+    return kopf_i + "## Ergebnis\n" + ("\n".join(dict.fromkeys(erg)) or _SENTINEL), [s for s in alle if s not in saetze] + ein
 
 
 def _satz_ende(satz):
@@ -1387,12 +1467,15 @@ def _ergebnis_fertig(intern_teil, a, rest_unauffaellig, hinweise, templates, ein
     return out.replace(_SENTINEL, "").rstrip()
 
 
-def stand(intern, diktat, templates, cas=None):
+_ALLG_TITEL = re.compile(r"^(?:hochauflösende[rn]?\s+)?(?:nerven(?:ultraschall|sonogra(?:ph|f)ie)|ultraschall\s+der\s+nerven)(?:\s+(?:rechts|links|beidseits))?$", re.I)
+
+
+def stand(intern, diktat, templates, cas=None, angaben=()):
     """Nur-Befund/klassischer Weg ohne KI: Gerüst intern (leer bzw. Blockade-Gerüst) + Diktat → Stand (intern, Prüfzeilen).
     Abschnitte in Diktat-Reihenfolge; ein nicht diktierter Gerüst-Abschnitt (Blockade-Gerüst ohne Blockade-Diktat) bleibt
     am Schluss stehen."""
     g_teile = _geruest_teile(intern)
-    p = planen(diktat, cas, g_teile)
+    p = planen(diktat, cas, g_teile, angaben)
     st = Stand(plan=p, hinweise=list(p.hinweise))
     teile = []
     blockade_diktiert = {a.eingriff for a in p.abschnitte if a.art == "blockade"}
@@ -1428,6 +1511,7 @@ def stand(intern, diktat, templates, cas=None):
             a.saetze, eigen = na.aufteilen(a.saetze, a.nerv.id)
         teil, dikt = _abschnitt_intern(a, templates)
         dikt = list(dikt) + [s for x, s in eigen if x != "L+"]
+        st.hinweise += getattr(a, "hinweise", [])
         if p.nummeriert:
             a._start = p.start_keys
             teil = _nummerierte_punkte(a, teil)
@@ -1444,6 +1528,10 @@ def stand(intern, diktat, templates, cas=None):
             continue
         if _uebung() and gt.endswith(" beidseits") and {f"{gt[:-10]} rechts", f"{gt[:-10]} links"} & {titel(a, templates) for a in p.abschnitte}:
             continue                             # nerven-diagnose-n1: beidseits gebucht, je Seite diktiert – kein drittes „Unauffälliger Befund.“
+        if _uebung() and not re.search(r" (?:rechts|links|beidseits)$", gt) and any(b.nerv is not None and titel(b, templates).startswith(gt.strip() + " ") for b in p.abschnitte):
+            continue                             # nerven-diagnose-n3: ohne Seite gebucht, Seite diktiert – kein zweiter, leerer Abschnitt desselben Nervs
+        if _uebung() and _ALLG_TITEL.match(gt.strip()) and any(b.nerv is not None for b in p.abschnitte):
+            continue                             # nerven-diagnose-n3: allgemeine Buchung, der Nerv hat seinen Abschnitt – kein leerer dahinter
         teile.append(geruest_anpassen(gx, cas))
     st.intern = "\n\n\n".join(x.strip() for x in teile if x.strip()).strip()
     st.hinweise = list(dict.fromkeys(st.hinweise))
@@ -1523,10 +1611,10 @@ def geruest_anpassen(intern, cas=None):
     return "\n\n\n".join(x.strip() for x in out).strip()
 
 
-def live(intern, diktat, templates, cas=None):
+def live(intern, diktat, templates, cas=None, angaben=()):
     """normalgeruest.Live für den Nur-Befund-Weg (intern, Anzeige, Prüfzeilen)."""
     import normalgeruest as ng   # noqa: PLC0415
-    s = stand(intern, diktat, templates, cas)
+    s = stand(intern, diktat, templates, cas, angaben)
     text = ng.ergebnis_b(s.intern)
     diktiert = []
     for x in s.diktiert:
@@ -1596,3 +1684,12 @@ def blockade_teil(a, templates):
 
 def unbekannt_teil(a, templates):
     return f"## {titel(a, templates)}\n\n## Befund\n" + " ".join(a.saetze)
+
+
+def kennmuskeln_weg(intern):
+    """„Kennmuskulatur bitte streichen“ (Georg 31.12.2026, nur Übung): Normalsätze zur Kennmuskulatur weg, Diktiertes bleibt. Hat die
+    Vorlage keinen Muskelabsatz (Plexus), ist nichts zu tun – ohne Prüfzeile."""
+    t = _MUSKEL_NORMALSATZ.sub("", intern or "")
+    if t != intern:
+        t = re.sub(r"[ \t]*Kein Nachweis von Muskel-Faszikulationen\.", "", t)
+    return re.sub(r"\n{3,}(?=## (?:Befund|Ergebnis))", "\n\n", re.sub(r"[ \t]+\n", "\n", t))

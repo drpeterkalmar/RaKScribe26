@@ -65,12 +65,26 @@ def _regex(r, h):
     return re.compile(r"(?<!\w)(?:" + core + r")(?!\w)", re.IGNORECASE)
 
 
+def _bedingt(repl, nur, nicht):
+    """nur_wenn/nicht_wenn (kaiscribe-nerven-diagnose-n3): Muster über den ganzen Text – die Regel greift nur, wenn das eine darin
+    vorkommt und das andere nicht. So wird nie ein Nerv eingesetzt, den der Arzt nicht untersucht. Sync: misheard.ts."""
+    ja, nein = (re.compile(x, re.IGNORECASE) if x else None for x in (nur, nicht))
+
+    def f(m):
+        if ja is not None and not ja.search(m.string) or nein is not None and nein.search(m.string):
+            return m.group(0)
+        return m.expand(repl)
+    return f
+
+
 def compile_rules(data):
     out = []
     for r in data.get("rules", []):
         if r.get("mode") != "auto":
             continue
         repl = re.sub(r"\$(\d)", r"\\\1", r["mean"])
+        if r.get("nur_wenn") or r.get("nicht_wenn"):
+            repl = _bedingt(repl, r.get("nur_wenn"), r.get("nicht_wenn"))
         for h in r["hear"]:
             out.append((_regex(r, h), repl))
     return out

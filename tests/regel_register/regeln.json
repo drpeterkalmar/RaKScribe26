@@ -3780,7 +3780,7 @@
      "_ns.leer_beim_oeffnen(l, getattr(ctx, \"kuerzel\", None))"
     ],
     "source_code/nur_befund.py": [
-     "lv = ns.live(intern, diktat, templates, cas)"
+     "lv = ns.live(intern, diktat, templates, cas"
     ],
     "source_code/pipeline.py": [
      "return _befund_nerven(raw, ctx)"
@@ -8294,6 +8294,131 @@
     ],
     "source_code/nur_befund.py": [
      "selbstkorrektur as skor"
+    ]
+   }
+  },
+  {
+   "id": "nc-angabe",
+   "titel": "Alle Untersuchungen: Sätze, die nur Seite oder Region der Untersuchung angeben („Es betrifft die rechte Seite“), stehen nie im Befund; die Angabe setzt den Titel, bei Widerspruch zur Buchung Prüfhinweis. Ein Befund mit Seite bleibt.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def angabe(",
+     "def passt(",
+     "WIDERSPRUCH"
+    ]
+   }
+  },
+  {
+   "id": "nc-streichen",
+   "titel": "Alle Untersuchungen: „… bitte aus dem Befund streichen“ wird ausgeführt und nie geschrieben; Befundsätze mit „entfernt“ bleiben.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def streichen("
+    ]
+   }
+  },
+  {
+   "id": "nc-ins-ergebnis",
+   "titel": "Alle Untersuchungen: „Ins Ergebnis kommt …“ schreibt nur den Inhalt, und nur ins Ergebnis.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def ergebnis("
+    ]
+   }
+  },
+  {
+   "id": "nc-schlusskontrolle",
+   "titel": "Schlusskontrolle: Bleibt ein Satz stehen, der an KaiScribe gerichtet ist, kommt ein Prüfhinweis neben dem Befund.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def rest(",
+     "UNSICHER"
+    ]
+   }
+  },
+  {
+   "id": "nc-ort",
+   "titel": "Nervensonographie, alle Vorlagen: jeder Befund steht im Absatz seiner Stelle, Muskelbefunde im Muskel-Absatz, Diagnosen nur im Ergebnis; Normalsätze der anderen Stellen bleiben.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerven_ort.py": [
+     "def einordnen(",
+     "def _muskeln("
+    ]
+   }
+  },
+  {
+   "id": "nc-fremder-ort",
+   "titel": "Nennt das Diktat eine Stelle, die nicht am untersuchten Nerv liegt, bleibt das Wort stehen und es kommt ein Prüfhinweis; „ulnaris“ wird nie eingesetzt, wenn schon ein Nerv dahinter steht oder ein anderer untersucht wird.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerven_ort.py": [
+     "_FREMD",
+     "def fremde_stelle("
+    ],
+    "source_code/misheard.py": [
+     "def _bedingt("
+    ]
+   }
+  },
+  {
+   "id": "nc-kein-tos",
+   "titel": "Ein Thoracic-Outlet-Syndrom wird nie aus der Beschreibung abgeleitet; es steht nur im Ergebnis, wenn es diktiert ist.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nerven_ort.py": [
+     "def einordnen("
+    ]
+   }
+  },
+  {
+   "id": "nc-kennmuskulatur",
+   "titel": "„Kinnmuskulatur“ heißt in der Nervensonographie Kennmuskulatur, sonst nirgends.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def kennmuskel("
+    ]
+   }
+  },
+  {
+   "id": "nc-allgemein-gebucht",
+   "titel": "Allgemein gebuchte Nervensonographie: hat der diktierte Nerv seinen Abschnitt, folgt kein leerer allgemeiner Abschnitt.",
+   "quelle": "Georg Riegler 31.12.2026 20:00–21:15 – kaiscribe-nerven-diagnose-n3",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "_ALLG_TITEL"
     ]
    }
   }

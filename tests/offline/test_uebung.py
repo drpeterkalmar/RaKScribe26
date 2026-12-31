@@ -459,7 +459,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "nachdiktat",   # kaiscribe-nachdiktat-vidierliste-n1: reine Textregeln (Sperre in test_nachdiktat.py)
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
-for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py", "misheard.py"):
+for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py", "misheard.py", "steuersatz.py", "nerven_ort.py", "nerven_karte.py"):
     _t = ast.parse((ROOT / "source_code" / _m).read_text(encoding="utf-8"))
     _imp = {a.name.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.Import) for a in n.names} | \
         {n.module.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.ImportFrom) and n.module}
@@ -471,7 +471,7 @@ nb_imp = {a.name.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.Impor
     {n.module.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
       nb_imp <= {"__future__", "contextvars", "difflib", "json", "os", "re", "sys", "datetime", "dataclasses", "typing", "misheard", "befund_regeln",
-                 "cas_vorlagen", "normalgeruest",
+                 "cas_vorlagen", "normalgeruest", "steuersatz",      # steuersatz (kaiscribe-nerven-diagnose-n3): re + cas_vorlagen
                  # kaiscribe-seitenregel-n1: Seiten-Regel (re + cas_vorlagen/normalgeruest/nur_befund, reine Funktionen)
                  "seitenregel",
                  "widerspruchssperre",   # kaiscribe-widerspruchssperre-n1: reine Textregeln (Stdlib, siehe unten)
@@ -519,7 +519,7 @@ _wsm = ast.parse((ROOT / "source_code" / "widerspruchssperre.py").read_text(enco
 _ws_imp = {a.name.split(".")[0] for n in ast.walk(_wsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_wsm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: widerspruchssperre nur Stdlib (ohne Netz/Unterprozess)",
-      _ws_imp <= {"__future__", "functools", "json", "os", "re", "sys"}, _ws_imp)
+      _ws_imp <= {"__future__", "functools", "json", "os", "re", "sys", "nervensono"}, _ws_imp)
 _kem = ast.parse((ROOT / "source_code" / "klassifikation_erkennen.py").read_text(encoding="utf-8"))
 _ke_imp = {a.name.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_kem) if isinstance(n, ast.ImportFrom) and n.module}
@@ -533,7 +533,7 @@ _nsm = ast.parse((ROOT / "source_code" / "nervensono.py").read_text(encoding="ut
 _ns_imp = {a.name.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nervensono nur Stdlib (ohne Netz/Unterprozess)",
-      _ns_imp <= {"__future__", "re", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest", "befund_texte", "nerv_aussagen"}, _ns_imp)
+      _ns_imp <= {"__future__", "re", "contextvars", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest", "befund_texte", "nerv_aussagen", "nerven_ort"}, _ns_imp)
 _ndm = ast.parse((ROOT / "source_code" / "nerv_diagnose.py").read_text(encoding="utf-8"))
 _nd_imp = {a.name.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.ImportFrom) and n.module}

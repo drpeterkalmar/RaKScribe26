@@ -4216,6 +4216,16 @@ def _nsa_foramen_bleibt(zeile, eigen):
     return any(kopf.match(zeile) and not any(rx.search(b) for b in eigen) for kopf, rx in _NSA_FORAMEN)
 
 
+def _nerv_geordnet(titel):
+    if not re.search(r"nerv|\bN\.|plexus", titel, re.I):
+        return False
+    try:
+        import nervensono as ns   # noqa: PLC0415
+        return ns.geordnet(titel)
+    except Exception:              # noqa: BLE001 — ältere Fassung: wie bisher
+        return False
+
+
 def _normalsatz_abgleich(text, geschuetzt, entschieden=()):
     teile = _abschnitte(text)
     if not teile:
@@ -4231,7 +4241,7 @@ def _normalsatz_abgleich(text, geschuetzt, entschieden=()):
     geaendert, pruef = False, []
     for k, t in enumerate(teile):
         bef, bs, ep = info[k]
-        if not bef or _NSA_MAMMO.search(t["titel"] or ""):
+        if not bef or _NSA_MAMMO.search(t["titel"] or "") or _nerv_geordnet(t["titel"] or ""):
             continue
         eigen = bs + (ep if not b_form else [])
         fremd = [x for j, (_b, bs_j, ep_j) in enumerate(info) if j != k for x in bs_j + ([] if b_form else ep_j)]

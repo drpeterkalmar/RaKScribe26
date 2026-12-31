@@ -484,6 +484,10 @@ def ergebnistext(a, s, nerv, seite):
     x = re.sub(r"^\s*zusätzlich(?:e[rsn]?)?\s+(?:(?:zeigt|zeigen|findet|finden|besteht|bestehen)\s+(?:sich\s+)?)?(?:eine?n?\s+)?", "", s, flags=_K).strip(" .")
     x = re.sub(r"\s+zusätzlich" + _NA, "", x, flags=_K)
     mit = lambda t: _punkt(t if not seite or ns.seite_finden(t) else f"{t} {seite}")   # noqa: E731
+    if a == "A":                                              # nerven-diagnose-n3: im Ergebnis die Diagnose, nicht die Zeichen; der Zusatz „vom N. … versorgt“ steht im Befund
+        x = re.sub(r"atrophiezeichen", "Atrophie", x, flags=_K)
+        x = re.sub(r"\s+vo[nm]\s+(?:nervus|n\.)\s+\w+\s+versorgten?(?=\s)", "", x, flags=_K)
+        x = re.sub(r"\bder\s+(\w+muskulatur)\s+und\s+(?=\w+muskulatur)", r"der \1 und der ", x, flags=_K)
     if a in ("A", "TV"):
         return mit(x)
     if a in ("L", "L+"):

@@ -335,6 +335,10 @@ jobs:
         run: python tests/offline/test_nerv_diagnose.py
       - name: Nerv – je Seite in Aussagen zerlegt, Selbstkorrektur, Luxation, Loge de Guyon, kp/Ordi unverändert (kaiscribe-nerven-diagnose-n2)
         run: python tests/offline/test_nerv_aussagen.py
+      - name: Nerv – jeder Befund im Absatz seiner Stelle, je Station jeder Vorlage ein Fall (kaiscribe-nerven-diagnose-n3)
+        run: python tests/offline/test_nerven_ort.py
+      - name: Sätze an KaiScribe ausführen, nie schreiben; kein Befundsatz geht verloren (kaiscribe-nerven-diagnose-n3)
+        run: python tests/offline/test_steuersatz.py
       - name: Form der Diagnose im Ergebnis – Zuordnung, Beugung, anders Diktiertes, Senf/Hand/Vorbefund, kp/Ordi unverändert (kaiscribe-unsichere-diagnosen-n1)
         run: python tests/offline/test_diagnose_form.py
       - name: Vorschlag per Diktat kürzen, „Standardbeschreibung übernehmen“ – Sprechvarianten, falsche KI-Antworten, kp/Ordi unverändert (kaiscribe-senf-ansage-prueffaelle-n1)

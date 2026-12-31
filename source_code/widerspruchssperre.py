@@ -384,6 +384,11 @@ def _muskeln(s):
     return {m.lower().replace("c", "k") for m in _NERV_MUSKEL.findall(s)}
 
 
+def _nerv_geordnet(titel):
+    import nervensono as ns   # noqa: PLC0415
+    return ns.geordnet(titel)
+
+
 def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
     """Ein Untersuchungsteil → (Elemente oder None, neue Sätze, Hinweise, offene Widersprüche). hand: nur Vorlagensätze
     (vorlage) neben einem gerade DIKTIERTEN Befund (dikt) werden geändert, alles andere bekommt eine Prüfzeile."""
@@ -394,6 +399,8 @@ def _teil_pruefen(t, fest, hand, vorlage=(), dikt=(), grund=None):
     eigen = lambda s, f: hand and not (_norm(s) in teilsaetze and any(_norm(x["s"]) in dikt for x in f))
     gid, g = gruppe(t["titel"])
     if g is None:
+        return None, [], [], []
+    if gid == "nerv" and not hand and _nerv_geordnet(t["titel"]):
         return None, [], [], []
     titel, z = t["titel"], _elemente(t) if t.get("_z") is None else t["_z"]
     segm = _segmente(titel) if gid == "ws" else set()

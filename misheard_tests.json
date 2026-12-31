@@ -22,8 +22,23 @@
    "out": "hypertropher M. anconeus epitrochlearis als Variante"
   },
   {
+   "in": "Nervus ulnaris, Sulcus Nervi mit 12 mm²",
+   "out": "Nervus ulnaris, Sulcus nervi ulnaris mit 12 mm²"
+  },
+  {
    "in": "Sulcus Nervi mit 12 mm²",
-   "out": "Sulcus nervi ulnaris mit 12 mm²"
+   "out": "Sulcus Nervi mit 12 mm²",
+   "keep": true
+  },
+  {
+   "in": "Nervus radialis, Auftreibung am Sulcus nervi radialis",
+   "out": "Nervus radialis, Auftreibung am Sulcus nervi radialis",
+   "keep": true
+  },
+  {
+   "in": "Nervus radialis, Auftreibung am Sulcus nervi",
+   "out": "Nervus radialis, Auftreibung am Sulcus nervi",
+   "keep": true
   },
   {
    "in": "Sulcus Nervi ulnaris unauffällig",
