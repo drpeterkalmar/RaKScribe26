@@ -118,14 +118,21 @@ class Protokoll:
     def __init__(self, D, rueck, punkte):
         self.D, self.rueck, self.punkte = D, rueck, {p.nr: p for p in punkte or []}
         self.eintraege, self.offen, self.kuerzen, self.korr = [], None, None, None
+        self.entfernt, self.dazu_anweisung = [], ""      # zusatzdiktat-n1: „Das Knie noch einmal“, Korrektur im sichtbaren Text
 
     def _dazu(self, art, text, **kw):
         if len(self.rueck) == self.offen[0]:             # Schritt ohne eigene Wirkung im alten Weg → trotzdem rücknehmbar
             self.rueck.append(lambda: None)
         self.eintraege.append(dict(kw, art=art, text=text, tiefe=len(self.rueck)))
 
-    def korrigiert(self, neu):
-        self.korr = (neu,)
+    def korrigiert(self, neu, alt=None):
+        self.korr = (neu, alt)
+
+    def _eintrag(self, text=None):
+        """Letzter noch geltender Diktat-Eintrag (mit diesem Wortlaut) → Index oder None."""
+        weg, n = {x["von"] for x in self.eintraege if x["art"] == "weg"}, lambda t: " ".join((t or "").split()).rstrip(" .").lower()
+        return next((i for i in range(len(self.eintraege) - 1, -1, -1) if self.eintraege[i]["art"] == "diktat" and i not in weg
+                     and (text is None or n(self.eintraege[i]["text"]) == n(text))), None)
 
     def markierung(self, alt, neu):
         self.offen = (len(self.rueck), "anweisung", f"Ersetze „{alt.strip()}“ durch „{neu.strip()}“.")
@@ -141,11 +148,20 @@ class Protokoll:
             ziel = self._ziel(b, (ev or {}).get("gesehen") or "")
             yield s
             if self.korr is not None:                    # gesprochene Selbstkorrektur: der berichtigte Satz statt des alten
-                (neu,), self.korr = self.korr, None
-                k = next((i for i in range(len(self.eintraege) - 1, -1, -1) if self.eintraege[i]["art"] == "diktat"), None)
+                (neu, alt), self.korr = self.korr, None
+                k = self._eintrag(alt) if neu else None
+                if self.dazu_anweisung:
+                    self._dazu("anweisung", self.dazu_anweisung)
+                    self.dazu_anweisung = ""
                 if neu and k is not None:
                     self._dazu("weg", self.eintraege[k]["text"], von=k)
                     self._dazu("diktat", neu if neu.rstrip().endswith((".", "!", "?")) else neu.rstrip() + ".")
+            elif b is not None and b.art == "neu_teil":
+                for i, t in enumerate(self.entfernt):
+                    k = self._eintrag(t)
+                    if k is not None:
+                        self.eintraege.append({"art": "weg", "text": self.eintraege[k]["text"], "von": k, "tiefe": len(self.rueck) + bool(getattr(self.rueck, "mit", None))})
+                self.entfernt = []
             elif b is None:
                 self._vorschlag_kuerzen()
                 self._dazu("diktat", s if s.rstrip().endswith((".", "!", "?")) else s.rstrip() + ".")

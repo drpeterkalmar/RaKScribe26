@@ -237,7 +237,7 @@ def _nerv_nennen(s, nerv):
 
 
 def _seite_dazu(s, seite):
-    if not seite or ns.seite_finden(s):
+    if not seite or ns.seite_finden(s) or ns.EMPFEHLUNG.get() and ns._EMPF.match(s):
         return s
     m = re.match(r"(?:Der|Die)\s+(?:N\.|Nn\.|Nervi|R\.|Ramus)(?:\s+[a-zäöüß]+(?:us|is|or|ares))+(?=\s)", s)
     if m:                                      # „Der N. phrenicus deutlich verdickt.“ → „Der N. phrenicus rechts deutlich verdickt.“

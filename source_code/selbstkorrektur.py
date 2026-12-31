@@ -65,8 +65,8 @@ def _angleichen(alt, neu):
     """Endung des alten Worts: „geringgradiges … Korrigiere mäßiggradig“ → „mäßiggradiges“; Großschreibung wie vorher."""
     for r in (_GRAD, _RICHTUNG):
         a, n = re.fullmatch(f"({r})({_END})", alt, _K), re.fullmatch(f"({r})({_END})", neu, _K)
-        if a and n and not n.group(2):
-            neu = neu + a.group(2)
+        if a and n and (a.group(2) or not n.group(2)):      # dasselbe Hauptwort folgt → derselbe Fall („im medialen Anteil“)
+            neu = n.group(1) + a.group(2)
     return neu[:1].upper() + neu[1:] if alt[:1].isupper() and _klasse(alt) in ("grad", "richtung") else neu
 
 
@@ -87,7 +87,7 @@ def _fenster(alt, neu):
             x, y = paare[k]
             if _kern(x) != _kern(y):
                 p, q = a[i + k][0] - von + zu, a[i + k][1] - von + zu
-                y = _angleichen(x.rstrip("."), y.rstrip("."))
+                y = _angleichen(x.rstrip("."), y.rstrip(".")) + ("." if k < len(n) - 1 and x[-1:] == y[-1:] == "." else "")     # „der 6. Rippe“
                 teil, zu = teil[:p] + y + teil[q:], zu + len(y) - (q - p)
         out.append((von, bis, teil))
     return out

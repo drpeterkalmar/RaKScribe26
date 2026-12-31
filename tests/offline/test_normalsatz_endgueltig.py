@@ -45,6 +45,7 @@ OHNE = {
     ("kompakt", "lampe_text"): "Lämpchen", ("kompakt", "pruefzeilen"): "liest Prüfzeilen",
     # kaiscribe-senf-korrigieren-pruefzeile-n1: EOL trennt nur „⚠“-Zeilen ab (Text sonst unverändert, schon abgeglichen)
     ("nur_befund", "handsatz_an"): "Schalter",
+    ("nur_befund", "ohne_punktrest"): "nimmt nur einen einzeln stehenden Punkt aus dem Stand vor dem Rechnen (zusatzdiktat-n1)",
     ("nur_befund", "texte_vorarbeit"): "löst Ansagen/Aufzählungen im Diktat auf, der Befund entsteht danach in fall_rendern",
     ("nur_befund", "pruefzeilen"): "liest Prüfzeilen", ("nur_befund", "pruef_notiz"): "Notiz-Format",
     ("nur_befund", "ansagen"): "löst Ansagen im Diktat auf (senf-ansage-prueffaelle-n1), der Befund entsteht danach in fall_rendern",

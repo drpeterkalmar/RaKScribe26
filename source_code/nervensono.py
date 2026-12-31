@@ -1471,12 +1471,16 @@ def _erg_ohne_csa(satz):
     return t if t.endswith(".") else t + "."
 
 
+EMPFEHLUNG = contextvars.ContextVar("nerv_empfehlung", default=False)      # zusatzdiktat-n1: „Kontrolle in 3 Monaten“ bekommt keine Seite
+_EMPF = re.compile(r"^(?:\d+\.\s*)?(?:Kontroll|Verlaufskontroll|Empfehl|(?:Ergänzend|Weiterführend|Zusätzlich)\w*\s.*(?:empf|MRT|CT\b)|.*\bempfohlen\b)", re.I)
+
+
 def _mit_seite(z, seite, a=None, einzeln=False):
     """Ergebnis-Punkt ohne Seite im Abschnitt einer Seite → Seite ans Ende („Karpaltunnelsyndrom.“ → „… rechts.“); nennt
     der Punkt weder Nerv noch Diagnose („Im Sulcus deutlich aufgetrieben.“) → Nerv + Seite davor („N. ulnaris rechts im
     Sulcus deutlich aufgetrieben.“)."""
     t = z.strip()
-    if not t:
+    if not t or EMPFEHLUNG.get() and _EMPF.match(t):
         return z
     if a is not None and a.nerv is not None and nerv_finden(t) is None and not _DIAGNOSE_WORT.search(t) \
             and not t.lower().startswith(("unauffällig", "ultraschall")) and not _EIGENE_STRUKTUR.search(t) \

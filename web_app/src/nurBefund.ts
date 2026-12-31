@@ -9,7 +9,8 @@ import type { BrKlick, NbBirads } from './biradsAuswahl.ts';
 // grundgeruest-bau-c §12: ton = Sekunden des Abschnitts in der Aufnahme, woerter = Wortzeitstempel (Schreibarbeitsplatz)
 export type NbTon = { ton?: [number, number]; woerter?: { w: string; von: number; bis: number }[] };
 export type NbEreignis = ({ art: 'diktat'; text: string } | { art: 'ersetzen'; alt: string; text: string; nr?: number }
-  | { art: 'pruef_weg'; zeile: string; text: string } | { art: 'nd_neu'; text: string } | { art: 'handsatz'; text: string; saetze: string[] } | NbKlick | BrKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
+  | { art: 'pruef_weg'; zeile: string; text: string } | { art: 'nd_neu'; text: string } | { art: 'doch'; text: string }
+  | { art: 'cursor'; text: string; pos: number } | { art: 'handsatz'; text: string; saetze: string[] } | NbKlick | BrKlick) & NbTon & { gesehen?: string };   // pruef_weg: × an einer roten Prüfzeile (kaiscribe-senf-korrigieren-pruefzeile-n1)
 
 // kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31): Vorschlagszeile „Garden III (Varuskippung, …)“ –
 // ein Klick übernimmt, der zweite nimmt zurück. Rechnet klassifikation_erkennen.py DER Fassung; nie Teil des Befundtexts.
@@ -48,6 +49,7 @@ export const handsaetze = (st: NbStand | null | undefined, letzter: (string | nu
     let block: string[] = [];
     for (const x of z) {
       const k = zahl.get(n(x)) || 0;
+      if (!/[a-zäöüß0-9]/i.test(x)) continue;   // einzelner „.“ nach dem Löschen ist kein eingefügter Satz
       if (k) { zahl.set(n(x), k - 1); if (block.length) neu.push(block.join(' ')); block = []; }
       else block.push(x);
     }
@@ -56,6 +58,21 @@ export const handsaetze = (st: NbStand | null | undefined, letzter: (string | nu
   const alt = bisher.flatMap(e => e.art === 'handsatz' ? e.saetze : []).filter(x => n(feld).includes(n(x)));
   const alle = [...new Set([...alt, ...neu])].slice(0, 200);
   return alle.length ? [{ art: 'handsatz', text: '', saetze: alle }] : [];
+};
+
+/** zusatzdiktat-n1: Cursor beim Start des Nachdiktats: Text, Stelle, letzter Stand von KaiScribe davor. */
+export type NbCursor = { text: string; pos: number; letzter: string };
+/** Dieselbe Stelle in einem inzwischen neu geordneten Text (Zeichen davor bzw. dahinter müssen genau einmal vorkommen); sonst null. */
+export const cursorAus = (text: string, c: NbCursor, letzter: string): NbCursor | null => {
+  if (text === c.text) return c;
+  for (const n of [60, 30, 15]) {
+    const v = c.text.slice(Math.max(0, c.pos - n), c.pos), h = c.text.slice(c.pos, c.pos + n);
+    for (const [s, dazu] of [[v, v.length], [h, 0]] as [string, number][]) {
+      const i = s.trim().length >= 12 ? text.indexOf(s) : -1;
+      if (i >= 0 && text.indexOf(s, i + 1) < 0) return { text, pos: i + dazu, letzter };
+    }
+  }
+  return null;
 };
 
 /** Rote Prüfzeilen („⚠ …“) des Befunds – je eine ×-Schaltfläche (≡ nur_befund.pruefzeilen). */
@@ -72,6 +89,8 @@ export type NbStand = {
   beschreibungen?: { titel: string; diktat: string; alt: string; neu: string }[];
   klass_vorschlag?: NbKlass[];
   birads?: NbBirads;   // kaiscribe-birads-auswahl-n1: Auswahlzeilen (fehlt = keine Mammo/nicht rg/keine Merkmal-Datei)
+  nicht?: { text: string; grund: string; inhalt: string }[];   // zusatzdiktat-n1: diktiert, aber nicht im Befund (nie Teil des Texts)
+  cursor?: { an?: boolean; pos?: number };                      // zusatzdiktat-n1: Nachdiktat an der Cursorstelle (source_code/nachsatz.py)
   nachdiktat?: { aktiv?: boolean; neu?: boolean; gesperrt?: boolean };   // kaiscribe-nachdiktat-vidierliste-n1: bestehender Befund aus der Vidierliste
   ganzes_diktat?: { weg?: string; pruefen?: string[]; fehler?: number };   // kaiscribe-ganzes-diktat-n1 (Prüfpunkte → Schreibraum)
 };
@@ -199,6 +218,7 @@ export type NbZiel = 'vidierliste' | 'schreibraum';
 export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; sprache: string; taste: string; ereignis: string; folgt?: string; schalter?: string };
 
 const R = regelnJson as unknown as { kuerzel_standard: string[]; leiste: LeistenZeichen[]; spickzettel_sprache: [string, string][];
+  handbuch?: { seiten: { zeilen?: { sagen: string; spick?: string }[] }[][] };
   vorschau?: { kuerzel?: string[]; muster?: string }; ganzes_diktat?: { uebung?: string[] }; nachdiktat?: { uebung?: string[] } };
 /** Nachdiktat aus der Vidierliste für dieses Kürzel in der Übung? (≡ nachdiktat.an) */
 export const ndAn = (kuerzel: string): boolean => (R.nachdiktat?.uebung || []).includes((kuerzel || '').trim().toLowerCase());
@@ -207,7 +227,12 @@ export const ganzAn = (kuerzel: string): boolean => (R.ganzes_diktat?.uebung || 
 export const LEISTE: LeistenZeichen[] = R.leiste.filter(z => !z.schalter);
 /** Leiste je Kürzel: Zeichen mit Schalter nur, wo er an ist. */
 export const leisteFuer = (kuerzel: string): LeistenZeichen[] => R.leiste.filter(z => !z.schalter || (z.schalter === 'ganzes_diktat' && ganzAn(kuerzel)));
-export const SPICKZETTEL: [string, string][] = R.spickzettel_sprache;
+/** Spickzettel und Handbuch kommen aus derselben Quelle: die Beispiele des Handbuchs (spick) stehen oben, dann alle weiteren Befehle. */
+export const SPICKZETTEL: [string, string][] = [
+  ...(R.handbuch?.seiten || []).flat().flatMap(a => a.zeilen || []).filter(z => z.spick).map(z => [`„${z.sagen}“`, z.spick] as [string, string]),
+  ...R.spickzettel_sprache];
+/** Kleines Handbuch (PDF, gebaut mit tools/handbuch/bauen.py) – liegt neben der App jeder Fassung. */
+export const HANDBUCH = `${import.meta.env?.BASE_URL || './'}handbuch.pdf`;
 export const ZIEL_NAME: Record<NbZiel, string> = { vidierliste: '→ Vidierliste', schreibraum: '→ Schreibraum' };
 
 /** Nur-Befund für dieses Kürzel? Standard laut Regeln (rg); ?nurbefund=0/1 in der Adresse übersteuert (Diagnose/Tests). */

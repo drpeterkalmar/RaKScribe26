@@ -4,6 +4,10 @@
  "kuerzel_standard": [
   "rg"
  ],
+ "kuerzel_uebung": [
+  "rg",
+  "kp"
+ ],
  "kompakt_kette": {
   "_doc": "Kompakt-Ansicht rechnet jedes Diktat über DIESELBE Kette wie Nur Befund (nur_befund.fall_rendern über nb_sitzung.Sitzung, kaiscribe-kp-evolution-kompakt-n1, Peter 18.12.2026): Grundlage = Kompakt-Vorschlag beim Öffnen (kompakt.vorschlag, unverändert), jede Pause/jeder Stopp arbeitet den Abschnitt ein (ohne INS, ohne Call-0-Korrektur, ohne KI-Umbau): Zuordnung nach Regionswort, Normalsatz ersetzen, Kopplung Beschreibung↔Ergebnis, Diagnose→Beschreibung, Sprachbefehle (befehle), „Vorschlag N übernehmen/falsch“, „Unverändert zur Voruntersuchung“, Notiz, Fertig; Markierung überdiktieren; Cursor ohne Markierung = wörtlich an der Stelle wie bisher. Oberfläche bleibt Kompakt (keine Leiste, kein Ziel-Knopf, eine Leerzeile zwischen den Untersuchungen). kuerzel = Ärzte mit Kompakt-Kette (kp an). Leere Liste = Rückweg (Ergänzung + „Nach Diktat neu strukturieren“).",
   "kuerzel": [
@@ -236,6 +240,502 @@
    "EOL (wartet, bis alles eingearbeitet ist)"
   ]
  ],
+ "handbuch": {
+  "_doc": "kaiscribe-zusatzdiktat-n1 (Georg Riegler 31.12.2026 20:24 „Wir brauchen dann auch ein kleines Handbuch/Gebrauchsanweisung mit den Wichtigsten Befehlen, zeichen etc.“): EINE Quelle für Handbuch (web_app/public/handbuch.pdf, gebaut mit tools/handbuch/bauen.py) und Spickzettel im Browser (Zeilen mit spick, dazu spickzettel_sprache). Jede Zeile mit fall ist ein Testfall: vorher diktiert, sagen gesprochen → alle Texte in ist stehen da, keiner aus weg (rg und kp, tests/offline/test_handbuch.py). uebung = vorerst nur in der Übung. Nach jeder Änderung PDF neu bauen.",
+  "titel": "KaiScribe – kurze Anleitung zum Diktieren",
+  "einleitung": "Gilt für rg und kp. Zeilen mit dem Zeichen {Ü} gehen vorerst nur in der Übung, alles andere auch in der Ordi.",
+  "seiten": [
+   [
+    {
+     "titel": "Fünf Befehle",
+     "text": "Am Satzanfang sagen, danach frei weitersprechen. Der Befehl selbst kommt nie in den Befund. Versteht KaiScribe ihn nicht, bleibt der Text, wie er ist, und unter dem Befund steht ein Hinweis.",
+     "zeilen": [
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Korrigiere hochgradig.",
+       "steht": "Hochgradige Gonarthrose",
+       "ist": [
+        "Hochgradige Gonarthrose"
+       ],
+       "weg": [
+        "Mäßige Gonarthrose"
+       ],
+       "uebung": true,
+       "spick": "tauscht im zuletzt diktierten Satz den passenden Teil"
+      },
+      {
+       "fall": "thorax",
+       "vorher": "Fraktur der 5. Rippe rechts.",
+       "sagen": "Korrigiere 6. Rippe.",
+       "steht": "Fraktur der 6. Rippe rechts",
+       "ist": [
+        "Fraktur der 6. Rippe rechts"
+       ],
+       "weg": [
+        "5. Rippe"
+       ],
+       "uebung": true
+      },
+      {
+       "fall": "medianus",
+       "vorher": "Mäßiggradiges Karpaltunnelsyndrom links.",
+       "sagen": "Korrigiere im Karpalkanal: hochgradig.",
+       "steht": "Hochgradiges Karpaltunnelsyndrom links",
+       "ist": [
+        "ochgradiges Karpaltunnelsyndrom"
+       ],
+       "weg": [
+        "äßiggradiges Karpaltunnelsyndrom"
+       ],
+       "uebung": true,
+       "spick": "mit Ort: ändert genau dort"
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose. Kniegelenkserguss.",
+       "sagen": "Streiche Kniegelenkserguss.",
+       "steht": "Erguss ist weg, auch im Ergebnis",
+       "ist": [
+        "Mäßige Gonarthrose"
+       ],
+       "weg": [
+        "Kniegelenkserguss"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Ergänze Bakerzyste.",
+       "steht": "Bakerzyste kommt dazu",
+       "ist": [
+        "Bakerzyste.",
+        "Mäßige Gonarthrose"
+       ],
+       "weg": [
+        "Ergänze"
+       ],
+       "uebung": true,
+       "spick": "schreibt den Zusatz an die passende Stelle"
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Titel Kniegelenk rechts in 3 Ebenen.",
+       "steht": "neue Überschrift",
+       "ist": [
+        "## Kniegelenk rechts in 3 Ebenen"
+       ],
+       "weg": [
+        "Titel"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose. Kniegelenkserguss.",
+       "sagen": "Rückgängig.",
+       "steht": "letzter Schritt ist zurück",
+       "ist": [],
+       "weg": [
+        "Kniegelenkserguss"
+       ],
+       "vorher2": true
+      }
+     ]
+    },
+    {
+     "titel": "Frei korrigieren und ergänzen",
+     "text": "Einfach weiterreden. KaiScribe ändert nur die gemeinte Stelle.",
+     "zeilen": [
+      {
+       "fall": "thorax",
+       "vorher": "Fraktur der 5. Rippe rechts.",
+       "sagen": "Nein, links.",
+       "steht": "Fraktur der 5. Rippe links",
+       "ist": [
+        "Fraktur der 5. Rippe links"
+       ],
+       "weg": [
+        "Rippe rechts",
+        "Nein"
+       ],
+       "uebung": true,
+       "spick": "verbessert das zuletzt Gesagte"
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose. Kniegelenkserguss.",
+       "sagen": "Streiche den letzten Satz.",
+       "steht": "Erguss ist weg",
+       "ist": [
+        "Mäßige Gonarthrose"
+       ],
+       "weg": [
+        "Kniegelenkserguss"
+       ]
+      },
+      {
+       "fall": "kniehuefte",
+       "vorher": "Kniegelenk: Mäßige Gonarthrose. Hüftgelenk: Geringe Coxarthrose.",
+       "sagen": "Beim Kniegelenk noch ein Erguss.",
+       "steht": "Erguss steht beim Knie, Hüfte bleibt",
+       "ist": [
+        "rguss",
+        "Geringe Coxarthrose"
+       ],
+       "weg": [
+        "noch ein"
+       ],
+       "uebung": true,
+       "spick": "Nachtrag kommt zur genannten Untersuchung"
+      },
+      {
+       "fall": "kniehuefte",
+       "vorher": "Kniegelenk: Mäßige Gonarthrose. Hüftgelenk: Geringe Coxarthrose.",
+       "sagen": "Das Kniegelenk noch einmal: Hochgradige Gonarthrose.",
+       "steht": "nur das Knie ist neu, Hüfte bleibt",
+       "ist": [
+        "Hochgradige Gonarthrose",
+        "Geringe Coxarthrose"
+       ],
+       "weg": [
+        "Mäßige Gonarthrose",
+        "noch einmal"
+       ],
+       "uebung": true,
+       "spick": "nur dieser Teil wird neu geschrieben"
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Es betrifft rechts.",
+       "steht": "nicht im Befund; passt die Seite nicht zum Titel, kommt ein Hinweis",
+       "ist": [
+        "Mäßige Gonarthrose"
+       ],
+       "weg": [
+        "Es betrifft"
+       ],
+       "uebung": true,
+       "spick": "Angabe zur Untersuchung, kein Befundtext"
+      }
+     ]
+    },
+    {
+     "titel": "Cursor und Markieren",
+     "text": "An die Stelle im Befund klicken oder Text markieren, dann diktieren. Alles andere bleibt unverändert.",
+     "zeilen": [
+      {
+       "fall": "medianus",
+       "vorher": "Mäßiggradiges Karpaltunnelsyndrom links.",
+       "sagen": "Kleine Zyste neben dem Nerv.",
+       "steht": "genau dort, wo der Cursor steht",
+       "ist": [
+        "Kleine Zyste neben dem Nerv."
+       ],
+       "weg": [],
+       "uebung": true,
+       "vorher_text": "Cursor beim Oberarm",
+       "cursor": "Oberarm",
+       "im_absatz": "Oberarm"
+      },
+      {
+       "fall": "medianus",
+       "vorher": "Mäßiggradiges Karpaltunnelsyndrom links.",
+       "sagen": "Im Karpalkanal zusätzlich eine Tendovaginitis.",
+       "steht": "beim Karpalkanal, auch wenn der Cursor woanders steht",
+       "ist": [
+        "endovaginitis"
+       ],
+       "weg": [],
+       "uebung": true,
+       "vorher_text": "Cursor beim Oberarm",
+       "cursor": "Oberarm",
+       "im_absatz": "arpal"
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Hochgradige",
+       "steht": "ersetzt genau das markierte Wort",
+       "ist": [
+        "Hochgradige Gonarthrose"
+       ],
+       "weg": [
+        "Mäßige Gonarthrose"
+       ],
+       "vorher_text": "„Mäßige“ ist markiert",
+       "marke": "Mäßige"
+      }
+     ]
+    },
+    {
+     "titel": "Wenn etwas falsch landet",
+     "kasten": [
+      "Sofort „Rückgängig“ sagen (oder ↶ oder Strg+Z). Dann noch einmal, am besten mit Ort: „Beim Kniegelenk …“.",
+      "Hilft das nicht: die Stelle im Befund markieren und neu diktieren oder tippen.",
+      "Im Zweifel bleibt der Text stehen, darunter steht ein Hinweis. Seite, Grad und Zahl werden nie geraten."
+     ]
+    }
+   ],
+   [
+    {
+     "titel": "Ergebnis und Seite",
+     "zeilen": [
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Ergebnis: Kontrolle in 6 Wochen.",
+       "steht": "steht unter Ergebnis",
+       "ist": [
+        "Kontrolle in 6 Wochen"
+       ],
+       "weg": [
+        "Ergebnis:"
+       ],
+       "im_ergebnis": "Kontrolle in 6 Wochen"
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose. Kniegelenkserguss.",
+       "sagen": "Streiche Punkt 2.",
+       "steht": "Punkt 2 samt Befundsatz ist weg",
+       "ist": [
+        "Mäßige Gonarthrose"
+       ],
+       "weg": [
+        "Kniegelenkserguss"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Seite rechts.",
+       "steht": "überall rechts: Titel, Befund, Ergebnis",
+       "ist": [
+        "## Kniegelenk rechts",
+        "Gonarthrose rechts"
+       ],
+       "weg": [
+        "links"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "",
+       "sagen": "Alles unauffällig.",
+       "steht": "ganzer Normalbefund",
+       "ist": [
+        "Regelrechte Darstellung"
+       ],
+       "weg": [
+        "Alles"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "Kniegelenkserguss.",
+       "sagen": "Rest unauffällig.",
+       "steht": "Erguss bleibt, der Rest ist normal",
+       "ist": [
+        "Kniegelenkserguss"
+       ],
+       "weg": [
+        "Rest"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Notiz: Bitte Voraufnahmen holen.",
+       "steht": "nur für das Sekretariat, nie im Befund",
+       "ist": [
+        "Mäßige Gonarthrose"
+       ],
+       "weg": [
+        "Voraufnahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "titel": "Vorschläge von KaiScribe",
+     "text": "Die nummerierte Liste neben dem Befund. Ohne Befehl oder Klick kommt nichts davon hinein.",
+     "zeilen": [
+      {
+       "fall": "vorschlag",
+       "vorher": "",
+       "sagen": "Vorschlag 2 übernehmen.",
+       "steht": "Punkt 2 steht im Befund und im Ergebnis",
+       "ist": [
+        "Kleiner Gelenkerguss im Recessus suprapatellaris"
+       ],
+       "weg": [
+        "Vorschlag"
+       ],
+       "vorher_text": "Punkt 2: kleiner Gelenkerguss"
+      },
+      {
+       "fall": "vorschlag",
+       "vorher": "",
+       "sagen": "Vorschlag einarbeiten.",
+       "steht": "alle Punkte, wie selbst diktiert (außer ⚠, Trauma und Tumor)",
+       "ist": [
+        "Kleiner Gelenkerguss im Recessus suprapatellaris",
+        "Geringgradige Gonarthrose medial"
+       ],
+       "weg": [
+        "Vorschlag",
+        "Fissur"
+       ],
+       "vorher_text": "mehrere Punkte"
+      },
+      {
+       "fall": "vorschlag",
+       "vorher": "Vorschlag 1 und 2 übernehmen.",
+       "sagen": "Vorschlag 2 weg.",
+       "steht": "Punkt 2 ist wieder heraus",
+       "ist": [
+        "Geringgradige Gonarthrose medial"
+       ],
+       "weg": [
+        "Gelenkerguss"
+       ],
+       "vorher_text": "1 und 2 übernommen"
+      }
+     ]
+    },
+    {
+     "titel": "Satzzeichen, die man sagen kann",
+     "text": "Satzzeichen setzt KaiScribe meist selbst. Sagen kann man: Punkt, Komma, Doppelpunkt, Klammer auf, Klammer zu, neue Zeile (beginnt einen neuen Satz).",
+     "zeilen": [
+      {
+       "fall": "knie",
+       "vorher": "",
+       "sagen": "Kleiner Erguss Komma keine Verkalkung Punkt",
+       "steht": "Kleiner Erguss, keine Verkalkung.",
+       "ist": [
+        "Kleiner Erguss, keine Verkalkung."
+       ],
+       "weg": [
+        "Komma",
+        "Punkt"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "",
+       "sagen": "Kleiner Schatten Klammer auf 5 mm Klammer zu",
+       "steht": "Kleiner Schatten (5 mm).",
+       "ist": [
+        "Kleiner Schatten (5 mm)."
+       ],
+       "weg": [
+        "Klammer"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "",
+       "sagen": "Verkalkung Doppelpunkt 5 mm",
+       "steht": "Verkalkung: 5 mm.",
+       "ist": [
+        "Verkalkung: 5 mm."
+       ],
+       "weg": [
+        "Doppelpunkt"
+       ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "",
+       "sagen": "Mäßige Gonarthrose neue Zeile Kniegelenkserguss",
+       "steht": "zwei eigene Sätze",
+       "ist": [
+        "2. Kniegelenkserguss"
+       ],
+       "weg": [
+        "neue Zeile"
+       ]
+      }
+     ],
+     "breit": true
+    },
+    {
+     "titel": "Zeichen und Farben",
+     "liste": [
+      [
+       "blau|Schrift blau",
+       "selbst diktiert"
+      ],
+      [
+       "grau|grau hinterlegt",
+       "Normalsatz der Vorlage"
+      ],
+      [
+       "gruen|grün hinterlegt",
+       "von KaiScribe passend dazu angeglichen, bitte lesen"
+      ],
+      [
+       "gelb|gelb hinterlegt",
+       "markiert, das nächste Diktat ersetzt es"
+      ],
+      [
+       "rot|⚠ rote Zeile",
+       "bitte prüfen; geht nie in den fertigen Befund"
+      ],
+      [
+       "knopf|×",
+       "an der roten Zeile: erledigt (oder sagen: „Prüfzeile weg“)"
+      ],
+      [
+       "text|Nicht im Befund: …",
+       "so gesagt, aber nicht geschrieben; „doch übernehmen“ holt es herein",
+       true
+      ],
+      [
+       "knopf|↶",
+       "letzter Schritt zurück"
+      ],
+      [
+       "knopf|⋯",
+       "weitere Befehle, Spickzettel und dieses Handbuch"
+      ]
+     ]
+    },
+    {
+     "titel": "Tasten",
+     "liste": [
+      [
+       "taste|Aufnahme (Record)",
+       "Aufnahme, Pause und weiter; jede Pause wird gleich eingearbeitet"
+      ],
+      [
+       "taste|Stop",
+       "Pause"
+      ],
+      [
+       "taste|EOL",
+       "Fertig: Befund abschließen"
+      ],
+      [
+       "taste|F1 am SpeechMike",
+       "Neu, der Befund wird geleert"
+      ],
+      [
+       "taste|F10 / F12",
+       "Tastatur: Aufnahme Start und Stopp / Fertig",
+       true
+      ],
+      [
+       "taste|Strg+Z",
+       "Rückgängig"
+      ]
+     ]
+    }
+   ]
+  ]
+ },
  "grade": {
   "1": {
    "stamm": "gering",
@@ -2695,6 +3195,18 @@
   "_doc": "kaiscribe-birads-auswahl-n1 (Georg Riegler 28.12.2026 09:43/09:47): Mammographie/Mammasonographie – direkt bei der diktierten Auffälligkeit eine Auswahlzeile, nie im Befund; Klick ergänzt, zweiter Klick nimmt zurück; Knopf „BI-RADS ein/aus“. Nie ein BI-RADS-Wert als Vorschlag, Ergebnis und Maße bleiben wie diktiert. Die Merkmale stehen NICHT im Repo (Rechte), sondern nur in der Datendatei am Übungsserver; ohne Datei = aus. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus).",
   "uebung": [
    "rg"
+  ],
+  "ordi": []
+ },
+ "saetze_einordnen": {
+  "_doc": "Sätze an KaiScribe ausführen statt schreiben, Befund/Angabe/Korrektur/Ergänzung/Neudiktat trennen (Georg Riegler 31.12.2026, kaiscribe-nerven-diagnose-n3 und kaiscribe-zusatzdiktat-n1). In der Übung immer an. „ordi“ = Ärzte in der EXE (nur mit ganzem Diktat): leer = wie bisher; erst auf Georgs ausdrückliches Wort und erst, wenn die EXE die Zeilen „Nicht im Befund“ anzeigt.",
+  "ordi": []
+ },
+ "cursor_nachsatz": {
+  "_doc": "kaiscribe-zusatzdiktat-n1 (Georg Riegler 31.12.2026 20:26 „Wenn ich was vom Karpalkanal sage gehört dass dort hin und alles andere vom text bleibt unberührt“): mit gesetztem Cursor nachdiktiert → genannter Ort bzw. genau die Cursorstelle, jeder andere Absatz bleibt Zeichen für Zeichen (source_code/nachsatz.py). uebung/ordi = Kürzel je Ort; Ordi erst mit Georgs Wort. Rückweg: Kürzel herausnehmen (dann zählt der Cursor nicht, wie bis 3.35.132).",
+  "uebung": [
+   "rg",
+   "kp"
   ],
   "ordi": []
  },

@@ -47,11 +47,12 @@ for s, soll in {
 check("Kinnmuskulatur nur beim Nerv", z.kennmuskel("Atrophie der Kinnmuskulatur.", True) == "Atrophie der Kennmuskulatur." and z.kennmuskel("Kinnmuskulatur.", False) == "Kinnmuskulatur.")
 
 # Schutzprobe 1: jeder Satz aller Soll-Fälle, den die Regel anfasst, steht hier mit Grund – neue Treffer machen rot
-ERLAUBT = {"Seite links.", "Den Gelenkerguss weglassen.", "Aortensklerose bitte streichen.", "Den Gelenkerguss bitte entfernen."}
+ERLAUBT = {"Seite links.", "Den Gelenkerguss weglassen.", "Aortensklerose bitte streichen.", "Den Gelenkerguss bitte entfernen.",
+           "Thorax entferne die teilweise kantenverbindenden Spondylophyten."}   # Streichbefehl mit Region davor: wird ausgeführt
 faelle = json.loads((ROOT / "tests/regel_register/soll_faelle.json").read_text(encoding="utf-8"))["faelle"]
 n, neu = 0, []
 for f in faelle:
-    if f["id"].startswith("NC-"):
+    if f["id"].startswith(("NC-", "ZD-")):
         continue
     for e in f.get("ereignisse") or []:
         t = e.get("text") or ""
@@ -63,7 +64,7 @@ check(f"Schutzprobe Diktate: {n} Sätze, kein Befundsatz verloren", n > 1500 and
 
 # Schutzprobe 2: kein Satz der Soll-Befunde und der Normaltexte klingt wie eine Anweisung
 # (bewusst unsicherer Soll-Fall: der Satz bleibt stehen, daneben steht der Hinweis)
-BEWUSST = {"Es betrifft das rechte Knie."}
+BEWUSST = {"Es betrifft das rechte Knie.", "Es betrifft links."}      # zweiter: ZD-DOCH, mit einem Klick bewusst übernommen
 n, neu = 0, []
 texte = [f.get("soll") or "" for f in faelle]
 

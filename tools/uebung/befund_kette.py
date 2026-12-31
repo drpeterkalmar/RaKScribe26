@@ -372,6 +372,10 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
             if texte:
                 ereignisse, ansage_h = _texte_vorarbeit(nb, ereignisse, leistungen, senf)
         ctx = self.kontext(leistungen, ibl_liste, lambda _p: "", vorbefund, kuerzel) if leistungen else None
+        if hasattr(nb, "GERUEST"):    # zusatzdiktat-n1: „Das Knie noch einmal“ nach einer Handänderung braucht das leere Gerüst
+            nb.GERUEST.set(n[1].intern if n is not None else "")
+            basis = nb.ohne_punktrest(basis) if uebung and basis.strip() else basis
+            nb.HANDTEXT.set(basis if basis.strip() else "")
         if basis.strip():
             intern, ibl_saetze = nb.intern_aus_text(basis), []
         elif n is not None:

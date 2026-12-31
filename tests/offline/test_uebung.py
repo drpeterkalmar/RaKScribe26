@@ -459,7 +459,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "nachdiktat",   # kaiscribe-nachdiktat-vidierliste-n1: reine Textregeln (Sperre in test_nachdiktat.py)
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
-for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py", "misheard.py", "steuersatz.py", "nerven_ort.py", "nerven_karte.py"):
+for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py", "misheard.py", "steuersatz.py", "nerven_ort.py", "nerven_karte.py", "nachsatz.py"):
     _t = ast.parse((ROOT / "source_code" / _m).read_text(encoding="utf-8"))
     _imp = {a.name.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.Import) for a in n.names} | \
         {n.module.split(".")[0] for n in ast.walk(_t) if isinstance(n, ast.ImportFrom) and n.module}
@@ -471,7 +471,7 @@ nb_imp = {a.name.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.Impor
     {n.module.split(".")[0] for n in ast.walk(nbm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
       nb_imp <= {"__future__", "contextvars", "difflib", "json", "os", "re", "sys", "datetime", "dataclasses", "typing", "misheard", "befund_regeln",
-                 "cas_vorlagen", "normalgeruest", "steuersatz",      # steuersatz (kaiscribe-nerven-diagnose-n3): re + cas_vorlagen
+                 "cas_vorlagen", "normalgeruest", "steuersatz", "nachsatz", "nachdiktat",      # nachsatz (kaiscribe-zusatzdiktat-n1): re + cas_vorlagen; steuersatz (kaiscribe-nerven-diagnose-n3): re + cas_vorlagen
                  # kaiscribe-seitenregel-n1: Seiten-Regel (re + cas_vorlagen/normalgeruest/nur_befund, reine Funktionen)
                  "seitenregel",
                  "widerspruchssperre",   # kaiscribe-widerspruchssperre-n1: reine Textregeln (Stdlib, siehe unten)

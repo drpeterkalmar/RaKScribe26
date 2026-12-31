@@ -7,6 +7,10 @@ Erkannt wird nach dem Satzbau, nicht nach einzelnen Sätzen:
   ein Befund („Die Fraktur betrifft …“), ist es ein Befundsatz und bleibt stehen.
 - Ergebnis: „Ins Ergebnis kommt …“ → nur der Inhalt, als „Ergebnis: …“.
 - Streichen: „Die Kennmuskulatur bitte vollständig aus dem Befund streichen“, „Nimm … heraus“ → „Streiche …“ (Befehl in nur_befund).
+- Ergänzung, Neudiktat, Korrektur mit Ort (kaiscribe-zusatzdiktat-n1, Georg 31.12.2026: „wir müssen etwas ergänzen, neu machen etc.“):
+  „Beim Thorax noch X“ → „Thorax: X“; „Das Knie noch einmal“ → nur der diktierte Teil Knie fällt weg (Steuer „neu_teil“);
+  „Korrigiere beim Thenarast: medialer Anteil“ → ort_korrektur(). Ein Satz, der mit Korrigiere/Streiche/Ergänze/Titel/Rückgängig
+  beginnt, wird nie geschrieben (BEFEHLSWORT); nicht verstanden → Zeile „Nicht im Befund“.
 Unsicher (andere Region, beide Seiten im Titel): Satz bleibt, Prüfhinweis neben dem Befund. rest(text) ist das Schluss-Gate.
 Tests: tests/offline/test_steuersatz.py, Soll-Fälle NC-*."""
 from __future__ import annotations
@@ -145,9 +149,201 @@ def streichen(satz):
     return _norm(re.sub(r"^(?:den|die|das|der|dem)\s+", "", x, flags=_K))
 
 
-def umschreiben(liste, befehl, nerv=False):
+# ───────────── kaiscribe-zusatzdiktat-n1 (Georg Riegler 31.12.2026): Ergänzung, Neudiktat, Korrektur mit Ort ─────────────
+BEFEHLSWORT = re.compile(r"^\s*(?:(?:und|dann|bitte|ich)\s+)*(?:korrigiere?n?|streichen?|streich|ergänzen?|ergänz|ergänzung\s*:|titel|überschrift|rückgängig)(?![a-zäöüß])", _K)
+_FRAGMENT = set("bei beim im in am an auf aus mit ohne und oder sowie der die das den dem des ein eine einen einer eines von vom zu zum zur nach vor über unter für als wie "
+                "ist sind wird werden dass weil aber auch noch dann also äh ähm hm mhm ja so".split())
+_WEITERHIN = re.compile(r"^(?:immer|nicht|kein\w*|sichtbar\w*|nachweisbar\w*|erkennbar\w*|abgrenzbar\w*|vorhanden\w*|erhalten\w*|normal\w*|regelrecht\w*|unauffällig\w*|"
+                        r"etwas|deutlich|gering|mäßig|im\s+norm\w*|in\s+der\s+norm|altersentsprechend\w*|zart\w*)\s*(?:sichtbar\w*|erkennbar\w*|abgrenzbar\w*|nachweisbar\w*|vorhanden\w*|erhalten\w*)?$", _K)
+_ORT = r"(?:[A-ZÄÖÜ][\wäöüß.-]*|(?:rechten?|linken?|N\.|M\.|Nervus|Musculus|de|obere[nrs]?|untere[nrs]?)\s+)"
+_DAZU = r"(?:noch|zusätzlich|außerdem|ausserdem|auch\s+noch|noch\s+zusätzlich|weiters|ergänzend|nachträglich)"
+_VORN = r"^(?:(?:und|ach\s+ja|ach|ja|moment|halt|so|also|bitte|dann)\s*,?\s+)*"
+_ERG_VORN = re.compile(_VORN + r"(?:ich\s+)?(?:(?:ergänzen?|ergänz)(?![a-zäöüß])|ergänzung(?=\s*:|\s+(?:zu[mr]?|beim?|für|in|im|am)\s)|nachtrag(?=\s*:|\s+(?:zu[mr]?|beim?)\s)|(?:füge?|fügen)(?=.*\s(?:hinzu|ein|dazu)$))"
+                       r"(?:\s*:)?(?:\s+(?:noch|bitte|auch|zusätzlich|folgendes))*\s*:?\s*(?P<x>.*)$", _K)
+_VERGESSEN = re.compile(_VORN + r"(?:ich\s+habe?\s+(?:noch\s+)?(?:etwas\s+)?vergessen|(?:noch\s+)?(?:etwas\s+)?vergessen(?:\s+habe?\s+ich)?(?:\s+noch)?)\s*(?P<k>[:,.]|(?=\s+(?:beim|bei|zum|zur|noch)\s))\s*(?P<x>\S.*)$", _K)
+_BEI_ORT = re.compile(r"^(?:noch\s+)?(?P<p>beim|bei\s+der|bei\s+den|zum|zur|am|im|an\s+der|in\s+der|in\s+den|auf|für\s+(?:das|die|den))\s+(?P<o>(?:(?:rechten?|linken?)\s+)?[A-ZÄÖÜ][\wäöüß.-]*(?:\s+(?:rechts|links))?)"
+                      r"(?P<z>\s*[:,]|\s+(?=\S)|$)\s*(?P<x>.*)$")
+_ZUSATZ_ORT = re.compile(_VORN + r"(?:noch\s+(?:etwas\s+)?|zusätzlich\s+|außerdem\s+)?(?:beim|bei\s+der|bei\s+den|zum|zur)\s+(?P<o>(?:(?:rechten?|linken?)\s+)?[A-Za-zÄÖÜäöüß-]+)"
+                         r"(?P<m>(?:\s*[:,]\s*|\s+)(?:" + _DAZU + r"|gibt\s+es(?:\s+(?:noch|auch|zusätzlich))+|(?:haben\s+wir|sehe?\s+ich|findet\s+sich|zeigt\s+sich|besteht|kommt)(?:\s+(?:noch|auch|zusätzlich|dazu))+)"
+                         r"(?:\s+(?:dazu|bitte|etwas))*\s*[:,]?|\s*:)\s*(?P<x>\S.*)$", _K)
+_NOCHMAL = r"(?:noch\s?ein\s?mal|noch\s?mals?|nochmals|von\s+vorne?|von\s+neuem|neu)"
+_DIKT = r"(?:diktieren|diktiert|diktiere(?:\s+ich)?|machen|beginnen|anfangen|ansagen|befunden|sagen|schreiben)"
+_NEU = re.compile(_VORN + r"(?:(?:ich\s+(?:diktiere?|mache?|sage?|befunde)|wir\s+(?:diktieren|machen|befunden))\s+)?(?:den|die|das|dem|der|beim|zum|am|gesamten|ganzen)?\s*(?P<o>(?:(?:ganze[nr]?|gesamte[nr]?|letzten?|rechte[ns]?|linke[ns]?)\s+)?"
+                  r"[A-Za-zÄÖÜäöüß-]+(?:\s+(?:rechts|links))?)\s*,?\s+(?:bitte\s+|jetzt\s+)?(?P<n>" + _NOCHMAL + r")(?:\s+(?:bitte|ganz|komplett))*(?P<v>\s+" + _DIKT + r")?(?P<z>\s*[:,.]\s*|\s+|$)(?P<x>.*)$", _K)
+_NEU2 = re.compile(_VORN + r"(?:noch\s?ein\s?mal|nochmals?|von\s+vorne)\s*(?:,|bitte)?\s*(?:zum|zur|das|die|den|der|beim)\s+(?P<o>[A-Za-zÄÖÜäöüß-]+(?:\s+(?:rechts|links))?)(?P<v>\s+" + _DIKT + r")?(?P<z>\s*[:,.]\s*|$)(?P<x>.*)$", _K)
+_KEIN_NEU = re.compile(r"(?:empfohlen|empfehl|kontroll|indiziert|untersuch|röntgen|durchführ|verlauf|wochen?|monat|tage|aufgetret|abgrenzbar|sichtbar|nachweis|gegenüber|zur\s+vor)", _K)
+_ALLES = re.compile(r"^(?:alles|(?:(?:ganze[nr]?|gesamte[nr]?)\s+)?(?:befund|diktat|text)|(?:das\s+)?ganze)$", _K)
+_LETZT = re.compile(r"^letzten?\s+(?:satz|sätze)$", _K)
+_KORR_ORT = re.compile(r"^\s*(?:(?:und|bitte|ich)\s+)*korrigiere?n?(?:\s+(?:bitte|mich|noch))*\s*[:,]?\s+(?P<p>beim|bei\s+der|bei\s+den|bei|am|an\s+der|im|in\s+der|in\s+den|auf|zum|zur)\s+(?P<r>\S.*)$", _K)
+_KEIN_ORT = re.compile(r"^(?:punkt|vorschlag|senf|nummer|nr|ergebnis|satz|\d)", _K)
+_BEF_INNEN = re.compile(r"\s*(?:[,;]\s*(?:und\s+|dann\s+|bitte\s+)*|\s(?:und|sowie|dann|bitte)\s+(?:(?:dann|bitte)\s+)*|\s)(?=(?:korrigiere|streiche|ergänze)\s+\S)", _K)
+_REGION_BEF = re.compile(r"^(?:(?:beim|zum|im|am)\s+)?(?P<o>[A-ZÄÖÜ][\wäöüß-]*)\s*[:,.]?\s+(?P<b>(?:bitte\s+)?(?:streiche|entferne|lösche|korrigiere|ergänze)\s+\S.*)$")
+
+
+class Steuer(str):
+    """Satz, der nur ausgeführt wird: art „neu_teil“ (ort) – steht nie im Befund."""
+    art = ort = ""
+    mit = False                                  # der Inhalt folgt im selben Satz (ein gemeinsamer Rückgängig-Schritt)
+
+    @classmethod
+    def neu(cls, satz, art, ort, mit=False):
+        x = cls(satz)
+        x.art, x.ort, x.mit = art, ort, mit
+        return x
+
+
+def fragment(satz):
+    """Abgebrochen („Bei.“, „und der“): nur Füllwörter, kein Inhalt."""
+    w = re.findall(r"[a-zäöüß]+", (satz or "").lower())
+    return bool(w) and len(w) <= 3 and not re.search(r"\d", satz) and all(x in _FRAGMENT for x in w)
+
+
+STREICHT_MARKE = re.compile(r"^\s*(?:bitte\s+)?(?:streichen?|löschen?|entfernen?)(?:\s+(?:das|dies(?:en|es|e)?|den|die))?(?:\s+(?:markierte[ns]?|text|satz|stelle|markierung|bitte))*\s*[.!]?\s*$", _K)
+
+
+def befehlssatz(satz):
+    return bool(BEFEHLSWORT.match(satz or "")) and not re.match(r"\s*titelsatz", satz, _K)
+
+
+def inhalt(satz):
+    """Befehlssatz ohne Befehlswort – das wird beim Zurückholen geschrieben, nie der Befehl selbst."""
+    s = _norm(satz)
+    if re.match(r"(?:bitte\s+)?(?:streich|titel|überschrift|rückgängig)", s, _K):
+        return ""
+    s = re.sub(BEFEHLSWORT.pattern + r"(?:\s+(?:bitte|mich|noch))*\s*[:,]?\s*", "", s, flags=_K)
+    return _punkt(s) if re.search(r"\w\w", s) else ""
+
+
+def _nominativ(x):
+    """„gibt es noch einen geringen Erguss“ → „geringer Erguss“."""
+    m = re.match(r"einen\s+((?:[a-zäöüß-]+en\s+)*)(?=[A-ZÄÖÜ])", x)
+    if m:
+        return re.sub(r"en\s", "er ", m.group(1)) + x[m.end():]
+    return re.sub(r"^eine?\s+(?=\S)", "", x)
+
+
+def ergaenzung(satz, titel):
+    """„Ergänze beim Thorax: X“, „Beim Thorax noch X“ → „Thorax: X.“ bzw. „X.“; None = keine Ergänzung, "" = unverständlich.
+    titel(ort) → True, wenn ort genau eine Untersuchung dieses Falls nennt."""
+    s = " ".join((satz or "").split()).strip(" .")
+    m = _VERGESSEN.match(s)
+    if m:
+        s = m.group("x").strip()
+        z = _ZUSATZ_ORT.match(s)
+        if not z:
+            return _mit_ort(re.sub(rf"^{_DAZU}\s+", "", s, flags=_K), titel)
+    m = _ERG_VORN.match(s)
+    if m:
+        x = re.sub(r"\s+(?:hinzu|ein|dazu)$", "", m.group("x"), flags=_K) if re.match(r".*?\bfüge", s, _K) else m.group("x")
+        x = x.strip(" ,:")
+        return _mit_ort(x, titel) if re.search(r"\w\w", x) else ""
+    m = _ZUSATZ_ORT.match(s)
+    if m and titel(m.group("o")) and not _WEITERHIN.match(m.group("x")):
+        x = m.group("x")
+        return f"{_ort(m.group('o'))}: {_punkt(_nominativ(x) if re.search('gibt|haben|seh|find|zeigt|besteht', m.group('m'), _K) else x)}"
+    return None
+
+
+def _ort(o):
+    o = re.sub(r"^(?:rechte[nrsm]?|linke[nrsm]?)\s+", "", o.strip(), flags=_K)
+    return o[:1].upper() + o[1:]
+
+
+def _mit_ort(x, titel):
+    m = _BEI_ORT.match(x)
+    if m and re.match(r"ergebnis$", m.group("o"), _K):
+        return "Ergebnis: " + _punkt(m.group("x")) if m.group("x") else ""
+    if m and m.group("x") and titel(m.group("o")):
+        y = re.sub(rf"^{_DAZU}\s*[:,]?\s+", "", m.group("x"), flags=_K)
+        return f"{_ort(m.group('o'))}: {_punkt(y)}"
+    if m and m.group("x") and ":" in m.group("z"):         # Ort im Körper („beim Thenarast: Narbe“): bleibt im Satz
+        return _punkt(re.sub(r"\s*:\s*", " ", x, count=1))
+    return _punkt(re.sub(rf"^{_DAZU}\s*[:,]?\s+", "", x, flags=_K))
+
+
+def neudiktat(satz, titel):
+    """„Das Knie noch einmal: X“ → (Ort, "X." oder ""), sonst None. Ort "*" = ganzer Befund, "-1" = letzter Satz."""
+    s = " ".join((satz or "").split()).strip(" .")
+    m = _NEU.match(s) or _NEU2.match(s)
+    if not m:
+        return None
+    o, x, v = m.group("o"), m.group("x").strip(), m.group("v")
+    alles, letzt = _ALLES.match(o), _LETZT.match(o)
+    if not (alles or letzt or titel(o)):
+        if not (o[:1].isupper() and (v or not x or ":" in m.group("z")) and not re.match(r"neu$", m.groupdict().get("n") or "", _K)):
+            return None
+    if x and not v and not re.search(r"[:,.]", m.group("z")) and _KEIN_NEU.search(x):
+        return None                                    # „Das Knie nochmals in 6 Wochen kontrollieren“
+    if re.match(r"neu$", m.groupdict().get("n") or "", _K) and x and not v and not re.search(r"[:.]", m.group("z")):
+        return None                                    # „Der Erguss neu aufgetreten“, „Knie neu dislozierte Fraktur“
+    if re.match(r"ordnen\b", x, _K):
+        return None
+    return ("*" if alles else "-1" if letzt else re.sub(r"\s+(?:rechts|links)$", "", _ort(o))), _punkt(x)
+
+
+def ort_korrektur(satz):
+    """„Korrigiere beim Thenarast: medialer Anteil“ → [(Ort, Neues)], wahrscheinlichste zuerst; [] = keine."""
+    m = _KORR_ORT.match(_norm(satz))
+    if not m or _KEIN_ORT.match(m.group("r")) or re.search(r"\s(?:durch|statt|anstatt|anstelle)\s", m.group("r"), _K):
+        return []
+    r = m.group("r")
+    k = re.match(r"^([^:,]{3,60}?)\s*[:,]\s*(\S.*)$", r)
+    if k:
+        return [(k.group(1), k.group(2))]
+    w = r.split()
+    return [(" ".join(w[:n]), " ".join(w[n:])) for n in range(min(3, len(w) - 1), 0, -1) if re.search(r"[A-ZÄÖÜ]", " ".join(w[:n]))]
+
+
+def korrektur_bei(satz):
+    """„Korrigiere beim/bei …“ nennt immer einen Ort; bei „im/am …“ kann es auch der neue Ort sein („im Karpalkanal“)."""
+    m = _KORR_ORT.match(_norm(satz))
+    return bool(m and re.match(r"bei", m.group("p"), _K) and ort_korrektur(satz))
+
+
+def _einzeln(s, befehl):
+    """Mehrere Befehle in einem Satz bzw. „Thorax entferne die …“ → je Befehl ein Satz."""
+    m = _REGION_BEF.match(s)
+    if m and (befehl(m.group("b")) is not None or streichen(m.group("b"))) and not befehlssatz(m.group("o")):
+        s = m.group("b")
+    teile = [x for x in _BEF_INNEN.split(s) if x and x.strip()]
+    if len(teile) < 2 or re.match(r"\s*(?:notiz|titel|überschrift)\b", s, _K):
+        return [s]
+    return [_punkt(x) for x in teile]
+
+
+def umschreiben(liste, befehl, nerv=False, titel=None, folge=None):
     """Diktierte Sätze → Sätze, in denen Anweisungen in der Form stehen, die nur_befund ausführt; Angaben stehen als eigener Satz.
-    befehl: vorhandene Befehlserkennung (was sie kennt, bleibt)."""
+    befehl: vorhandene Befehlserkennung (was sie kennt, bleibt). titel(ort): nennt ort genau eine Untersuchung des Falls?
+    folge: Merkliste [Ort] – nach „Das Knie noch einmal.“ gehört der nächste Satz dorthin."""
+    titel = titel or (lambda _o: False)
+    folge = folge if folge is not None else []
+    vor = []
+    for s in liste:
+        vor += _einzeln(s, befehl)
+    out = []
+    for s in vor:
+        b = befehl(s)
+        n = neudiktat(s, titel) if b is None else None
+        if n is not None:
+            out.append(Steuer.neu(s, "neu_teil", n[0], bool(n[1])))
+            folge[:] = [n[0]] if titel(n[0]) else []
+            if not n[1]:
+                continue
+            s, b = n[1], None
+        elif (b is None or b.art in ("ersetzen", "statt")) and not korrektur_bei(s):
+            e = ergaenzung(s, titel) if b is None else None
+            if e:
+                folge[:] = []
+                s = e
+        if folge and b is None and not befehlssatz(s) and not fragment(s):
+            s = s if re.match(r"[^:.]{2,40}:\s", s) else f"{folge[0]}: {s}"
+            folge[:] = []
+        out += _anweisungen([s], befehl, nerv)
+    return out
+
+
+def _anweisungen(liste, befehl, nerv=False):
+    """Angaben, „ins Ergebnis kommt …“, „bitte streichen“ (kaiscribe-nerven-diagnose-n3)."""
     out = []
     for s in liste:
         s = kennmuskel(s, nerv)
@@ -204,6 +400,6 @@ def rest(text):
         z = re.sub(r"^\s*(?:\d+\.|[-•])\s+", "", z)
         for a, e in br.saetze_mit_lage(z):
             s = z[a:e].strip()
-            if s and (angabe(s) is not None or any(_NICHT.match(_norm(x)) for x in _teile(s)) or ergebnis(s) or streichen(s) or re.search(r"(?:^|\s)(?:ins|im)\s+ergebnis\s+(?:kommt|kommen|schreib)", s, _K)):
+            if s and (befehlssatz(s) or angabe(s) is not None or any(_NICHT.match(_norm(x)) for x in _teile(s)) or ergebnis(s) or streichen(s) or re.search(r"(?:^|\s)(?:ins|im)\s+ergebnis\s+(?:kommt|kommen|schreib)", s, _K)):
                 out.append(s)
     return list(dict.fromkeys(out))

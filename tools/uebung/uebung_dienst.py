@@ -666,7 +666,7 @@ def herkunft(handler, lan_an):
     return "tailscale"
 
 
-GERUEST_WIE_NB = ("rg",)     # kaiscribe-handsatz-wortlaut-n1: Gerüst beim Öffnen = „Nur Befund“ ohne Diktat
+GERUEST_WIE_NB = ("rg", "kp")     # kaiscribe-handsatz-wortlaut-n1: Gerüst beim Öffnen = „Nur Befund“ ohne Diktat; kp seit kaiscribe-zusatzdiktat-n1
 MAX_TON = 9_000_000          # grundgeruest-bau-c: Ton einer Abgabe (16 kHz mono, ≈ 4,5 min)
 
 
@@ -762,13 +762,16 @@ def _ereignisse(ev):
                 return None
             out.append({"art": "handsatz", "text": "", "saetze": [str(x)[:2000] for x in l_]})
             continue
-        if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen", "pruef_weg", "nd_neu"):
+        if not isinstance(e, dict) or str(e.get("art") or "diktat") not in ("diktat", "ersetzen", "pruef_weg", "nd_neu", "doch", "cursor"):
             return None
         x = {"art": str(e.get("art") or "diktat"), "text": str(e.get("text") or "")[:4000]}
         if x["art"] == "pruef_weg":            # kaiscribe-senf-korrigieren-pruefzeile-n1: × an einer roten Prüfzeile
             x["zeile"] = str(e.get("zeile") or "")[:1000]
         if e.get("gesehen"):                   # ganzes-diktat-n1: rechte Seite beim Diktat („Streiche Punkt 3“)
             x["gesehen"] = str(e["gesehen"])[:8000]
+        if x["art"] == "cursor":               # zusatzdiktat-n1: Nachdiktat an der Cursorstelle – braucht den ganzen Text
+            x["gesehen"] = str(e.get("gesehen") or "")[:40000]
+            x["pos"] = e["pos"] if isinstance(e.get("pos"), int) and 0 <= e["pos"] <= 40000 else 0
         if x["art"] == "ersetzen":
             x["alt"] = str(e.get("alt") or "")[:4000]
             x["nr"] = int(e["nr"]) if isinstance(e.get("nr"), int) and 0 <= e["nr"] < 1000 else None

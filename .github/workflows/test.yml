@@ -339,6 +339,12 @@ jobs:
         run: python tests/offline/test_nerven_ort.py
       - name: Sätze an KaiScribe ausführen, nie schreiben; kein Befundsatz geht verloren (kaiscribe-nerven-diagnose-n3)
         run: python tests/offline/test_steuersatz.py
+      - name: Befund, Angabe, Korrektur, Ergänzung, Neudiktat, Anweisung richtig einordnen, kein Befundsatz verloren (kaiscribe-zusatzdiktat-n1)
+        run: python tests/offline/test_zusatzdiktat.py
+      - name: Nachdiktieren am Cursor – nur diese Stelle, alles andere Zeichen für Zeichen (kaiscribe-zusatzdiktat-n1)
+        run: python tests/offline/test_nachsatz.py
+      - name: Handbuch – jedes Beispiel wird wirklich gerechnet, PDF aktuell und höchstens 2 Seiten (kaiscribe-zusatzdiktat-n1)
+        run: python tests/offline/test_handbuch.py
       - name: Form der Diagnose im Ergebnis – Zuordnung, Beugung, anders Diktiertes, Senf/Hand/Vorbefund, kp/Ordi unverändert (kaiscribe-unsichere-diagnosen-n1)
         run: python tests/offline/test_diagnose_form.py
       - name: Vorschlag per Diktat kürzen, „Standardbeschreibung übernehmen“ – Sprechvarianten, falsche KI-Antworten, kp/Ordi unverändert (kaiscribe-senf-ansage-prueffaelle-n1)

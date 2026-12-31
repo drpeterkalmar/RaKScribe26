@@ -73,7 +73,7 @@ check("A6 Rückgängig holt das Gestrichene und den Hinweis zurück", lauf(KNIE,
       and not lauf(KNIE, ["Vorschlag 1 einarbeiten.", "Streiche Gonarthrose.", "Rückgängig."])["hinweise"])
 st = lauf(KNIE, ["Vorschlag 1 einarbeiten.", "Hydrozele weglassen."])
 check("A7 nicht vorhanden: Befund bleibt, Prüfhinweis neben dem Befund", "onarthrose" in st["text"] and "nicht gefunden" not in st["text"]
-      and any("nicht gefunden" in h for h in st["hinweise"]), alles(st))
+      and any("nicht gefunden" in h for h in st["hinweise"] + [x["grund"] for x in st.get("nicht") or []]), alles(st))
 
 with F._eingesetzt():
     import befund_texte as bt

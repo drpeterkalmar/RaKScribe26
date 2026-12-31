@@ -169,7 +169,7 @@ def exe_ist(f, fall):
             import befund_regeln as br  # noqa: PLC0415
             nd = st.get("nachdiktat") or {}
             text = st.get("text", "") if nd and not nd.get("neu") else br.ergebnis_nummerieren(st.get("text", ""))
-        aus = {"text": text, "hinweise": list(st.get("hinweise") or []), "notizen": list(st.get("notizen") or []),
+        aus = {"text": text, "hinweise": list(st.get("hinweise") or []) + [f"Nicht im Befund: „{x['text']}“ ({x['grund']})" for x in st.get("nicht") or []], "notizen": list(st.get("notizen") or []),
                "ziel": st.get("ziel"), "fertig": bool(st.get("fertig")),
                "senf_falsch": [x.get("nr") for x in st.get("senf_falsch") or []],          # grundgeruest-bau-b §8
                "satz_falsch": [x.get("nr") for x in st.get("satz_falsch") or []],          # Satz-Bibliothek „Satz N falsch“

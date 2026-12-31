@@ -8421,6 +8421,93 @@
      "_ALLG_TITEL"
     ]
    }
+  },
+  {
+   "id": "zd-einordnen",
+   "titel": "Alle Untersuchungen: Geschrieben wird nur Befund und Inhalt. Angaben zur Untersuchung, abgebrochene Wörter und Sätze an KaiScribe stehen nie im Befund, sondern daneben mit Grund; echte Befundsätze („Ergänzend MRT empfohlen“) bleiben, im Zweifel bleibt der Satz.",
+   "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, rg und kp (cursor_nachsatz); Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def umschreiben(",
+     "def fragment("
+    ]
+   }
+  },
+  {
+   "id": "zd-befehle",
+   "titel": "Fünf Befehle am Satzanfang (Korrigiere, Streiche, Ergänze, Titel, Rückgängig) werden ausgeführt und nie geschrieben, auch mit Ort („Korrigiere im Karpalkanal: …“); ist die Stelle nicht eindeutig oder nicht da, wird nichts geändert und es steht ein Hinweis daneben.",
+   "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, rg und kp (cursor_nachsatz); Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def ergaenzung(",
+     "def ort_korrektur("
+    ]
+   }
+  },
+  {
+   "id": "zd-neudiktat",
+   "titel": "„Das Kniegelenk noch einmal: …“ ersetzt nur die Untersuchung oder Region, die genannt ist; alle anderen bleiben.",
+   "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, rg und kp (cursor_nachsatz); Ordi unverändert",
+   "pruefwort": {
+    "source_code/steuersatz.py": [
+     "def neudiktat("
+    ]
+   }
+  },
+  {
+   "id": "zd-ergebnis-empfehlung",
+   "titel": "„Ergebnis: Kontrolle in 6 Wochen“ kommt nur ins Ergebnis, nicht in die Beschreibung; eine Empfehlung bekommt keine Seite angehängt.",
+   "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, rg und kp (cursor_nachsatz); Ordi unverändert",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "def _nur_ins_ergebnis("
+    ],
+    "source_code/nervensono.py": [
+     "EMPFEHLUNG"
+    ]
+   }
+  },
+  {
+   "id": "zd-doch",
+   "titel": "Was nicht in den Befund übernommen wurde, steht daneben und kommt mit einem Klick wörtlich hinein.",
+   "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, rg und kp (cursor_nachsatz); Ordi unverändert",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "if art == \"doch\":"
+    ]
+   }
+  },
+  {
+   "id": "zd-cursor",
+   "titel": "Nachdiktieren mit dem Cursor im Befund: Ort im Diktat vor Cursor vor allgemeiner Zuordnung; geändert wird nur diese Stelle und was zwingend daran hängt (Seite, Ergebnis), alles andere bleibt Zeichen für Zeichen, auch Handgetipptes.",
+   "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, rg und kp (cursor_nachsatz); Ordi unverändert",
+   "pruefwort": {
+    "source_code/nachsatz.py": [
+     "def rechnen(",
+     "def abschliessen("
+    ],
+    "nur_befund_regeln.json": [
+     "cursor_nachsatz"
+    ]
+   }
   }
  ],
  "verworfen": [

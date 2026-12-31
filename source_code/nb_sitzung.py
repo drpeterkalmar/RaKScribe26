@@ -221,6 +221,8 @@ def handsaetze(letzter, feld, bisher=()):
     for z in teile(feld):
         block = []
         for x in z:
+            if not re.search(r"\w", x):            # einzelner „.“ nach dem Löschen ist kein eingefügter Satz
+                continue
             if zahl.get(n(x), 0):
                 zahl[n(x)] -= 1
                 if block:

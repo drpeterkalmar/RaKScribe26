@@ -42,7 +42,7 @@ def pruefe(x):
     f, jede = FAELLE[x[0]], x[1]
     with F._eingesetzt():
         import befund_texte as bt  # noqa: PLC0415
-        for k in ("klassifikation_erkennen", "mammo_befundkonstanz"):
+        for k in ("klassifikation_erkennen", "mammo_befundkonstanz", "saetze_einordnen", "cursor_nachsatz"):   # in der Ordi aus, hier nur für den Vergleich an
             NB.regeln()[k]["ordi"] = ["rg"]
         if not f.get("texte"):
             bt.leer = lambda _k: None                    # Soll-Fall ohne Wortlautliste geschrieben
@@ -56,7 +56,8 @@ def pruefe(x):
             return f["id"], "kein Gerüst"
         if not s.ganz:
             return f["id"], "" if all(GD.NICHT.search(l["text"]) for l in f["leistungen"]) else "ganzes Diktat aus"
-        ok, grund = S.vergleichen({k: v for k, v in f.items() if k not in OHNE}, ist)
+        ok, grund = S.vergleichen({k: ([h for h in v if not h.startswith("Nicht im Befund")] if k == "soll_hinweise" else v)      # zeigt nur die Übung
+                                     for k, v in f.items() if k not in OHNE}, ist)
         return f["id"], "" if ok else grund + ": " + S.norm(ist["text"])[-300:]
 
 

@@ -519,6 +519,12 @@
   "wortlaut-satz-je-grad",
   "wortlaut-streiche-ganzer-satz",
   "wortlaut-training-georg",
+  "zd-befehle",
+  "zd-cursor",
+  "zd-doch",
+  "zd-einordnen",
+  "zd-ergebnis-empfehlung",
+  "zd-neudiktat",
   "zs-beckenschiefstand",
   "zs-fersensporn-dorsal",
   "zs-hallux-valgus",
@@ -7068,8 +7074,8 @@
    "vermerk": ""
   },
   "NA-KORREKTUR-UNKLAR": {
-   "fp": "eb801d516328e188",
-   "vermerk": ""
+   "fp": "43aa184b85200a30",
+   "vermerk": "Georg 31.12.2026 21:02 „alles ander auch einbauen“: nicht ausgeführte Korrektur steht neben dem Befund mit „doch übernehmen“ (kaiscribe-zusatzdiktat-n1)"
   },
   "NA-KORREKTUR-GEGENPROBE": {
    "fp": "597bc74b4191a2af",
@@ -7181,6 +7187,70 @@
   },
   "NC-ALLGEMEIN-OHNE-NERV-GEGENPROBE": {
    "fp": "24b978ccddf8068b",
+   "vermerk": ""
+  },
+  "ZD-ERGAENZEND-BLEIBT": {
+   "fp": "3406dcf29f5dacaf",
+   "vermerk": ""
+  },
+  "ZD-ANGABE": {
+   "fp": "6d6146b52c9253f9",
+   "vermerk": ""
+  },
+  "ZD-WORTREST": {
+   "fp": "ca2524fe599344b2",
+   "vermerk": ""
+  },
+  "ZD-KORREKTUR-ORT": {
+   "fp": "900023ffdd5227f0",
+   "vermerk": ""
+  },
+  "ZD-ERGAENZE": {
+   "fp": "2af8b9b2b420cd0d",
+   "vermerk": ""
+  },
+  "ZD-STREICHE-FEHLT": {
+   "fp": "2405e45ae620d435",
+   "vermerk": ""
+  },
+  "ZD-TITEL": {
+   "fp": "e362b91a8e2481e1",
+   "vermerk": ""
+  },
+  "ZD-NEUDIKTAT": {
+   "fp": "c7348e1eb572fcd6",
+   "vermerk": ""
+  },
+  "ZD-ERGEBNIS-EMPFEHLUNG": {
+   "fp": "98cc6b181921de73",
+   "vermerk": ""
+  },
+  "ZD-DOCH": {
+   "fp": "8e993e662f3473a6",
+   "vermerk": ""
+  },
+  "ZD-CURSOR": {
+   "fp": "ba29f40d2f27bc3f",
+   "vermerk": ""
+  },
+  "ZD-CURSOR-KNIE": {
+   "fp": "36d07cfeffa07297",
+   "vermerk": ""
+  },
+  "ZD-ERGAENZEND-BLEIBT-KP": {
+   "fp": "fcd4e60848b5d15a",
+   "vermerk": ""
+  },
+  "ZD-KORREKTUR-ORT-KP": {
+   "fp": "3a2f95979a2ac25a",
+   "vermerk": ""
+  },
+  "ZD-NEUDIKTAT-KP": {
+   "fp": "36d89a87c3570d22",
+   "vermerk": ""
+  },
+  "ZD-CURSOR-KP": {
+   "fp": "1f8c609ec34f8f1f",
    "vermerk": ""
   }
  },
