@@ -1,4 +1,4 @@
-# Rho immer automatisch in KaiScribe und SpeechMagic (rho-immer-automatisch-n1, 31.12.2026)
+# Rho immer automatisch in KaiScribe und SpeechMagic (v3.35.128, rho-immer-automatisch-n1, 31.12.2026)
 
 Auftrag: Georg Riegler, 31.12.2026 08:52: „Ändere meine Regel Rho muss immer überall automatisch in die Diktate rein. Bis auf Widerruf“.
 Ersetzt die Regel vom 18.11.2026 (KaiScribe schrieb den Rho-Text nur nach „Rho“ im Diktat).
