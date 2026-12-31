@@ -26,3 +26,16 @@ Code: `source_code/rho_auto.py` (Regel, Schalter, Merkdatei), Einbau in `nur_bef
 - Im SpeechMagic-Fenster bleibt ein selbst diktierter Normalsatz zum Mineralgehalt stehen. Diktiert der Arzt Rho dort erst nach dem Einsetzen, steht es zweimal da.
 - KaiScribe schreibt vor dem Ergebnissatz zusätzlich „mittels CE-zertifizierter, klinisch validierter KI-Software (Rho)“ (Georgs Wortlaut vom November). Der Text des Formatierers hat diesen Zusatz nicht; Titel und Empfehlung sind gleich.
 - IB Lab liefert seit 29.12. keine Rho-Werte. Bis wieder welche kommen, erscheint nirgends ein Text.
+
+## Stand 31.12.2026, 12:35
+- 3.35.128 ist freigegeben (12:17): 1584/1584 Soll-Fälle, 1092/1092 Browser-Fälle, Abgleich auf der VM 1035/1035. Beleg im Zweig `freigabe-3.35.128`.
+- In der Übung live seit 12:29. Rückweg dort: 3.35.126.
+- Ordi: Nachtrag beim Tausch am 04.01. ab 17:35 (`kaiscribe-ws-regionswort-ergebnis-n1-tausch`), Reserve 05.01. (`kaiscribe-schluckakt-frei-n1-ordi`). Zeitplan und Versionswahl unverändert.
+- Schreibplätze: `rho-satz-schreibplatz-n1-einspielen`, 31.12. ab 20:20. Kontrolle an echten Fällen 07.01.
+- Diktiertes Rho bei der BWS (#668, bf2536d) steckt in derselben Version.
+
+## Abschluss
+In der KaiScribe-Übung kommt der Rho-Text seit heute 12:29 von selbst. In der Ordi folgen heute Abend ab 20:20 die Schreibplätze, KaiScribe und das SpeechMagic-Fenster sollen am 04.01. ab 17:35 umgestellt werden (Reserve 05.01.).
+Bedingungen wie bisher: Score ab 7, LWS oder BWS, sicher keine DEXA in den letzten 2 Jahren. Sonst kommt kein Text.
+Selbst Diktiertes geht vor, und was Sie streichen, kommt nicht wieder. Nur im SpeechMagic-Fenster gilt: Wer Rho erst nach dem Einsetzen des Vorschlags diktiert, hat es doppelt.
+Geprüft ist das bisher nur an Testfällen: IB Lab liefert seit 29.12. keine Rho-Werte, und bis wieder welche kommen, erscheint kein Text. Die Kontrolle an echten Fällen ist für 07.01. geplant.
