@@ -1104,12 +1104,12 @@
    "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NS-1NERV": {
-   "fp": "c26e131653425e42",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli)"
+   "fp": "830e4bf3995e73ca",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "NS-3NERVEN": {
-   "fp": "576091f297db4244",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "aab30c25033f6079",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "NS-BDS": {
    "fp": "06c5299abb12582e",
@@ -1384,8 +1384,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
   },
   "NS-N4-UNBEKANNT-NUMMERIERT": {
-   "fp": "6c3b0a74ed87b60c",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
+   "fp": "3adba6c1bd08cca0",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "NB-N4-MAMMO-ZWEITENS": {
    "fp": "c089fc34da2b265f",
@@ -1536,8 +1536,8 @@
    "vermerk": "Georg 20.12.2026 17:57 „immer entweder mm oder cm“ (Regel rh9-einheit-mm): cm-Maße neben mm → mm, sonst wörtlich gleich"
   },
   "NB-N9-STRUKTUR-VOR-NERV": {
-   "fp": "1f527a7f1bb25948",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
+   "fp": "8cd3e349fea3f26f",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "NB-N9-RINGBAND-EIGEN": {
    "fp": "2765edd8f004a227",
@@ -3252,8 +3252,8 @@
    "vermerk": ""
   },
   "LB2-SCHREIBWEISEN-6": {
-   "fp": "89f7dfcb7dcdeed5",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "795347d958f67902",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "LB2-SCHREIBWEISEN-GEGEN-1": {
    "fp": "520daf04a6c7c6df",
@@ -3504,8 +3504,8 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
   },
   "LB2-NERV-ERGEBNIS-2": {
-   "fp": "d5483c94806c2ac9",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
+   "fp": "7abde6536d405808",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "LB2-NERV-ERGEBNIS-3": {
    "fp": "b2470105aa320795",
@@ -3524,8 +3524,8 @@
    "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: verneinter Satz steht nicht mehr im Ergebnis (Auftrag n3, Teil 3)"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-3": {
-   "fp": "4c1affe5ebf23487",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
+   "fp": "d96db09303eda6df",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "LB2-AGGRAVATION-HOEREN-1": {
    "fp": "bbca9f0ff00c8631",
@@ -4000,12 +4000,12 @@
    "vermerk": ""
   },
   "LB3-VERNEINT-NIE-ERGEBNIS-2": {
-   "fp": "eb747f275f543171",
-   "vermerk": ""
+   "fp": "bcf66aa08a9683eb",
+   "vermerk": "Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "LB3-VERNEINT-NIE-ERGEBNIS-GEGEN-1": {
-   "fp": "8bb8735a065f3f61",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1"
+   "fp": "ba32e7a18feaa10c",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
   },
   "LB3-WIBERG-PATELLATILT-1": {
    "fp": "a11edf1f4c300a6c",
@@ -6036,8 +6036,8 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-ANDERE-BEFUNDE": {
-   "fp": "ba816dc6ce0dd95d",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "19fb054203895c14",
+   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "ND-ATROPHIE-BLEIBT": {
    "fp": "913c166318cf9bba",
@@ -6052,16 +6052,16 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-SULCUS-NUR-VERDICKUNG": {
-   "fp": "0751a6c0118b1645",
-   "vermerk": ""
+   "fp": "a8889e9f14927125",
+   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "ND-SULCUS-VERNEINT": {
    "fp": "3e58a27664939f39",
    "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
   },
   "ND-SULCUS-VORVERLAGERT": {
-   "fp": "13bec50a08e4ad7a",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
+   "fp": "cdc02e75c1d24014",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "ND-SULCUS-DIAGNOSE-DAZU": {
    "fp": "2eeeacbf03e3dda9",
@@ -6080,8 +6080,8 @@
    "vermerk": "Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "ND-GUYON-NUR-VERDICKUNG": {
-   "fp": "eca58b5af73a613e",
-   "vermerk": ""
+   "fp": "78271c340d487727",
+   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "ND-GUYON-DIAGNOSE": {
    "fp": "cd9a98ca4284a5ee",
@@ -6096,8 +6096,8 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-FALSCHER-NERV": {
-   "fp": "ab6a1b7c588a2884",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
+   "fp": "09ec639e019f33de",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "ND-OHNE-NERV": {
    "fp": "8e89cd6684ff11ee",
@@ -7004,8 +7004,8 @@
    "vermerk": ""
   },
   "NA-OBERARM-GEGENPROBE": {
-   "fp": "315579b71c847722",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
+   "fp": "aaab564b0853debb",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "NA-THENARAST-EINE-SEITE": {
    "fp": "d7360f1ab83f553f",
@@ -7044,8 +7044,8 @@
    "vermerk": ""
   },
   "NA-LOSREGION-GEGENPROBE": {
-   "fp": "f7a6c14e27ab7e14",
-   "vermerk": ""
+   "fp": "b9471f29410d8aa4",
+   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "NA-MASS-JE-ORT": {
    "fp": "ae61b606d73465ea",
@@ -7136,8 +7136,8 @@
    "vermerk": ""
   },
   "NC-INS-ERGEBNIS-NERV": {
-   "fp": "48eef445536f5f9c",
-   "vermerk": ""
+   "fp": "6914882a49f53b46",
+   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "NC-ORT-PLEXUS": {
    "fp": "45cf6e6be4147bd6",
@@ -7152,8 +7152,8 @@
    "vermerk": ""
   },
   "NC-FREMDER-ORT": {
-   "fp": "657b373fe4aebe9a",
-   "vermerk": ""
+   "fp": "25cffe5b3687b89c",
+   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "NC-SULCUS-RADIALIS-GEGENPROBE": {
    "fp": "51291c1a8f46e610",

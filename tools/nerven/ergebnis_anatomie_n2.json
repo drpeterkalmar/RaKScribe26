@@ -1,0 +1,216 @@
+{
+ "gesamt": {
+  "nerv": "gesamt",
+  "abschnitte": 203,
+  "saetze": 741,
+  "richtig": 611,
+  "falsch": 101,
+  "nur_ergebnis": 11,
+  "fehlt": 18,
+  "prozent": 82.5
+ },
+ "auffaellig": {
+  "nerv": "nur Auffälligkeiten",
+  "abschnitte": 155,
+  "saetze": 357,
+  "richtig": 312,
+  "falsch": 33,
+  "nur_ergebnis": 6,
+  "fehlt": 6,
+  "prozent": 87.4
+ },
+ "mit_ort": {
+  "nerv": "Satz nennt Ort/Muskel",
+  "abschnitte": 192,
+  "saetze": 464,
+  "richtig": 404,
+  "falsch": 44,
+  "nur_ergebnis": 7,
+  "fehlt": 9,
+  "prozent": 87.1
+ },
+ "ohne_ort": {
+  "nerv": "Satz ohne Ort/Muskel",
+  "abschnitte": 135,
+  "saetze": 277,
+  "richtig": 207,
+  "falsch": 57,
+  "nur_ergebnis": 4,
+  "fehlt": 9,
+  "prozent": 74.7
+ },
+ "eindeutig": {
+  "nerv": "Absatz eindeutig belegt",
+  "abschnitte": 195,
+  "saetze": 695,
+  "richtig": 578,
+  "falsch": 91,
+  "nur_ergebnis": 9,
+  "fehlt": 17,
+  "prozent": 83.2
+ },
+ "nerven": [
+  {
+   "nerv": "medianus",
+   "abschnitte": 55,
+   "saetze": 216,
+   "richtig": 196,
+   "falsch": 17,
+   "nur_ergebnis": 1,
+   "fehlt": 2,
+   "prozent": 90.7
+  },
+  {
+   "nerv": "ulnaris",
+   "abschnitte": 41,
+   "saetze": 148,
+   "richtig": 132,
+   "falsch": 9,
+   "nur_ergebnis": 1,
+   "fehlt": 6,
+   "prozent": 89.2
+  },
+  {
+   "nerv": "tibialis",
+   "abschnitte": 20,
+   "saetze": 73,
+   "richtig": 45,
+   "falsch": 23,
+   "nur_ergebnis": 1,
+   "fehlt": 4,
+   "prozent": 61.6
+  },
+  {
+   "nerv": "plexus_brachialis",
+   "abschnitte": 25,
+   "saetze": 65,
+   "richtig": 54,
+   "falsch": 7,
+   "nur_ergebnis": 1,
+   "fehlt": 3,
+   "prozent": 83.1
+  },
+  {
+   "nerv": "peroneus",
+   "abschnitte": 17,
+   "saetze": 61,
+   "richtig": 51,
+   "falsch": 8,
+   "nur_ergebnis": 1,
+   "fehlt": 1,
+   "prozent": 83.6
+  },
+  {
+   "nerv": "cutaneus_femoris_lateralis",
+   "abschnitte": 13,
+   "saetze": 51,
+   "richtig": 48,
+   "falsch": 0,
+   "nur_ergebnis": 2,
+   "fehlt": 1,
+   "prozent": 94.1
+  },
+  {
+   "nerv": "radialis",
+   "abschnitte": 12,
+   "saetze": 45,
+   "richtig": 30,
+   "falsch": 15,
+   "nur_ergebnis": 0,
+   "fehlt": 0,
+   "prozent": 66.7
+  },
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "abschnitte": 6,
+   "saetze": 30,
+   "richtig": 17,
+   "falsch": 12,
+   "nur_ergebnis": 1,
+   "fehlt": 0,
+   "prozent": 56.7
+  },
+  {
+   "nerv": "ischiadicus",
+   "abschnitte": 7,
+   "saetze": 30,
+   "richtig": 20,
+   "falsch": 6,
+   "nur_ergebnis": 3,
+   "fehlt": 1,
+   "prozent": 66.7
+  },
+  {
+   "nerv": "femoralis",
+   "abschnitte": 5,
+   "saetze": 19,
+   "richtig": 15,
+   "falsch": 4,
+   "nur_ergebnis": 0,
+   "fehlt": 0,
+   "prozent": 78.9
+  },
+  {
+   "nerv": "pudendus",
+   "abschnitte": 1,
+   "saetze": 2,
+   "richtig": 2,
+   "falsch": 0,
+   "nur_ergebnis": 0,
+   "fehlt": 0,
+   "prozent": 100.0
+  },
+  {
+   "nerv": "plexus_cervicalis",
+   "abschnitte": 1,
+   "saetze": 1,
+   "richtig": 1,
+   "falsch": 0,
+   "nur_ergebnis": 0,
+   "fehlt": 0,
+   "prozent": 100.0
+  }
+ ],
+ "ergebnis": {
+  "punkte": 144,
+  "im_ergebnis": 106
+ },
+ "programmfehler": 0,
+ "haeufige_fehler": [
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "begriff": "Leistenband/Leiste",
+   "soll": "2",
+   "statt": "falsch 1",
+   "befunde": 4
+  },
+  {
+   "nerv": "tibialis",
+   "begriff": "Rr. plantares",
+   "soll": "6",
+   "statt": "falsch 5",
+   "befunde": 3
+  },
+  {
+   "nerv": "tibialis",
+   "begriff": "(kein Begriff)",
+   "soll": "6",
+   "statt": "falsch 5",
+   "befunde": 3
+  },
+  {
+   "nerv": "tibialis",
+   "begriff": "Neurom/Kontinuität",
+   "soll": "6",
+   "statt": "falsch 5",
+   "befunde": 3
+  },
+  {
+   "nerv": "iliohypogastricus_ilioinguinalis",
+   "begriff": "(kein Begriff)",
+   "soll": "2",
+   "statt": "falsch 1",
+   "befunde": 3
+  }
+ ]
+}

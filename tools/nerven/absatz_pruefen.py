@@ -41,9 +41,10 @@ def deckung(s, t):
     return n / len(a)
 
 
-def faelle(pfad):
+def faelle(pfad, menge="mess"):
+    """menge „mess“ = beiseitegelegte 20 %, „lern“ = die übrigen 80 % (nur dort wird entwickelt)."""
     for r in N.laden(pfad):
-        if not N.ist_mess(r["p"]):
+        if N.ist_mess(r["p"]) != (menge == "mess"):
             continue
         d = N.zerlegen(r)
         ab = [a for a in d["abschnitte"] if a["nerven"]]
@@ -107,7 +108,7 @@ def lauf(a):
     i, n = map(int, a.teil.split("/"))
     t0, z = time.time(), 0
     with open(a.aus, "a", encoding="utf-8") as f:
-        for k, (fid, ab, x, erg) in enumerate(faelle(a.daten)):
+        for k, (fid, ab, x, erg) in enumerate(faelle(a.daten, a.menge)):
             if k % n != i - 1:
                 continue
             nerv = ab["nerven"][0]
@@ -178,6 +179,7 @@ if __name__ == "__main__":
     p.add_argument("--quelle", default="source_code")
     p.add_argument("--weg", default="uebung", choices=["uebung", "ordi"])
     p.add_argument("--ergebnis", type=int, default=1)
+    p.add_argument("--menge", default="mess", choices=["mess", "lern"])
     p.add_argument("--json")
     a = p.parse_args()
     (lauf if a.was == "lauf" else bericht)(a)

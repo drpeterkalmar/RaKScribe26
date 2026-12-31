@@ -184,7 +184,7 @@ _REST = re.compile(r"^(?:und\s+)?(?:(?:der|die|das)\s+)?(?:rest(?:e|liche[nrs]?)
                    r"(?:un[\s-]?auf+[\s-]?f?(?:ä|ae|a|e)l+i?e?g\w*|o\.?\s?b\.?|ohne\s+befund|normal|regelrecht)\W*$", re.I)
 # kaiscribe-diagnose-beschreibung-n3: Ergebnispunkt mit eigener Struktur („Hochgradige Ringband-Stenose A1 I links“) bekommt
 # keinen Nerv davor (vorher „N. medianus links hochgradige Ringband-Stenose …“)
-_EIGENE_STRUKTUR = re.compile(r"sehne|ringband|muskel|musculus|\bm\.\s|gelenk|bursa|bursitis|ganglion|zyste|tendo|ligament|"
+_EIGENE_STRUKTUR = re.compile(r"sehne|ringband|muskel|muscul|\bmm?\.\s+(?=[a-z])|gelenk|bursa|bursitis|ganglion|zyste|tendo|ligament|"
                               r"faszie|fascie|lymphknoten|gefäß|arteri|vene|thromb|hämatom|ruptur|kapsel|erguss|injektion|"
                               r"infiltration|tractus|traktus|kapsul|aponeuro", re.I)
 _GRAD_VOR = re.compile(r"^(?:gering|mäßig|mässig|mittel|hoch|leicht|deutlich|beginnend|ausgeprägt|diskret|fortgeschritten|"
@@ -245,7 +245,9 @@ def unbekannter_nerv(text):
 _AESTE = {"plexus_brachialis": r"supra\s?(?:c|k)la(?:v|w)i(?:c|k)ular|supra\s?s(?:c|k)apular|thora(?:c|k|z)icus\s+longus",
           "plexus_cervicalis": r"auri(?:c|k)ular|o(?:c|k)(?:c|z)ipitalis\s+minor|transversus\s+colli|supra\s?(?:c|k)la(?:v|w)i(?:c|k)ular|phreni(?:c|k)us",
           "tibialis": r"plantar|digital|interdigital|morton|(?:c|k)al(?:c|k)ane", "iliohypogastricus": r"ilio\s?inguinal|genito\s?femoral",
-          "radialis": r"(?:c|k)utane?us\s+(?:ante)?brachii(?!\s+(?:lat|med))"}
+          "medianus": r"inteross\w*\s+ant|palmaris|digital", "ulnaris": r"dorsalis|digital",
+          "peroneus": r"(?:c|k)utane?us\s+(?:dorsal|surae)|surae\s+lat", "ischiadicus": r"(?:c|k)utane?us\s+femoris\s+post|femoris\s+post",
+          "radialis": r"inteross\w*\s+post|(?:c|k)utane?us\s+(?:ante)?brachii(?!\s+(?:lat|med))"}
 _AESTE = {k: re.compile(r"(?:(?:nerv(?:us|i|en)?|n\.|nn\.|r\.|rr\.|ram(?:us|i))\s*|(?=morton|\w*digital))(?:" + v + ")", re.I) for k, v in _AESTE.items()}
 
 
@@ -253,11 +255,41 @@ def _ast_von(s, akt):
     """Der Satz beschreibt einen Ast des laufenden Nervs auf derselben Seite (nicht nur „N. phrenicus rechts.“ = eigene Untersuchung)."""
     rx = _AESTE.get(akt.nerv.id) if akt.nerv is not None else None
     m = rx.search(s) if rx is not None else None
-    if m is None or not (patho(s) or _UNAUF.search(s)) or _EINGRIFF.search(s):
+    if m is None or not (patho(s) or _UNAUF.search(s) or len(s.split()) > 6) or _EINGRIFF.search(s):
         return False
     sd = {seite_norm(x.group(1)) for x in _SEITE_RE.finditer(s)}
     n = nerv_finden(s)
     return (not sd or not akt.seite or sd == {akt.seite}) and (n is None or n.id == akt.nerv.id or n.vorlage is None or rx.search(s[max(0, n.start - 9):n.ende + 12]) is not None)
+
+
+_NUR_NERV = re.compile(r"^\s*(?:(?:nervus|nerv|n\.|plexus)\s*)[^.,;:]*$", re.I)
+_ALLERWELT = re.compile(r"^(?:und|der|die|das|des|am|im|ist|sind|sich|stellt|stellen|zeigt|zeigen|ebenso|ebenfalls|auch|jeweils|sowie|ansonsten|sonst|übrigen?|insgesamt|sonographisch\w*|"
+                        r"sonografisch\w*|befunde?|darstellung|nerv\w*|nervus|n|un[\s-]?auf\w*|regelrecht\w*|normal\w*|ob|o|b|ohne|sowohl|alles|seite|gesamte?[nr]?|verlauf|bild|"
+                        r"rechts|links|beidseits|re|li|bds|linke[nr]?|rechte[nr]?|seine\w*|endäste\w*|abgehend\w*|kein\w*|auffälligkeit\w*|gegenseite)$", re.I)
+
+
+def _nur_unauffaellig(s, nerv=None):
+    """„Unauffälliger Befund.“, „Der Nerv unauffällig.“ – sagt nicht mehr als das Ergebnis. „Regelrechte Motilität.“, „Postoperativ
+    unauffälliger Befund.“ sagen mehr und bleiben im Befund (kaiscribe-nerven-anatomie-n2: keine Aussage geht verloren)."""
+    name = {w for w in re.findall(r"[a-zäöüß]{4,}", ((nerv.name + " " + str(nerv.id)) if nerv else "").lower())}
+    return all(_ALLERWELT.match(w) or w.lower() in name for w in re.findall(r"[A-Za-zÄÖÜäöüß]+", s or ""))
+
+
+def _im_abschnitt(s, akt, cas_v):
+    """Ein nur erwähnter anderer Nerv („Unauffällige Darstellung des Plexus brachialis supraclaviculär.“ im Befund des gebuchten N. ulnaris)
+    eröffnet keine leere zweite Untersuchung; der Satz steht am Schluss des Befunds (nerven_ort). Eigene Untersuchung bleibt: gebucht,
+    Überschrift („N. ulnaris rechts:“), „N. ulnaris rechts unauffällig.“ und ein krankhafter Befund an einem Nerv mit eigener Vorlage."""
+    v = akt.nerv.vorlage if akt.nerv is not None else None
+    if not v or v not in cas_v or _EINGRIFF.search(s) or ":" in re.sub(r"^\s*NB\s*:", "", s)[:70]:
+        return False
+    n = nerv_finden(s)
+    if n is None:
+        return bool(unbekannter_nerv(s)) and len(s.split()) > 4
+    if n.id == akt.nerv.id or n.vorlage in cas_v:
+        return False
+    if _NUR_NERV.match(s) and _nur_unauffaellig(s, n):
+        return False
+    return not (n.vorlage and patho(s)) and (patho(s) or bool(_UNAUF.search(s)) or len(s.split()) > 5)
 
 
 def geordnet(titel):
@@ -434,9 +466,9 @@ KENNMUSKELN = {
     "radialis": [(r"tri[cz]eps", "der M. triceps brachii"), (r"supinator", "der M. supinator"),
                  (r"brachioradialis", "der M. brachioradialis"), (r"handgelenksextensor|handgelenksstrecker",
                                                                   "die Handgelenksextensoren")],
-    "ulnaris": [(r"hypothenar", "die Hypothenarmuskulatur"),
+    "ulnaris": [(r"hypothen[ae]r", "die Hypothenarmuskulatur"),
                 (r"lumbri[ck]al", "die vom N. ulnaris versorgte Lumbricalmuskulatur"),
-                (r"adductor\s+pollicis", "der M. adductor pollicis")],
+                (r"add?u[ck]t[ou]r\s+pol+i[cz]is", "der M. adductor pollicis")],
     "medianus": [(r"(?<!hypo)thenar", "die Thenarmuskulatur"),
                  (r"lumbri[ck]al", "die vom N. medianus versorgte Lumbrikalmuskulatur")],
 }
@@ -583,7 +615,7 @@ def _csa_normwert(body, nerv_id, saetze):
 
 def _satz_zerlegen(text):
     import befund_regeln as br   # noqa: PLC0415
-    return [" ".join(text[a:e].split()) for a, e in br.saetze_mit_lage(text or "") if text[a:e].strip()]
+    return [" ".join(text[a:e].split()) for a, e in br.saetze_mit_lage(text or "", ordinal=_uebung()) if text[a:e].strip()]
 
 
 def _nur_fuell(s):
@@ -758,7 +790,8 @@ def planen(diktat, cas=None, geruest_teile=(), angaben=()):
             a.medikamente = (a.medikamente + " " + rest).strip()
             a.saetze.append(s)
             continue
-        if _uebung() and akt is not None and akt.art == "nerv" and _ast_von(s, akt):
+        if _uebung() and akt is not None and akt.art == "nerv" and (_ast_von(s, akt) or _im_abschnitt(s_orig, akt, cas_v)):
+            s = s_orig
             akt.saetze.append(s)                 # „Neurom der Nervi supraclaviculares.“ nach dem Plexus: Ast = dessen Absatz, kein neuer Nerv
             continue
         n = _kopf_nerv(s)
@@ -784,6 +817,8 @@ def planen(diktat, cas=None, geruest_teile=(), angaben=()):
                 # n6 (RH18): „Unauffälliger Befund am Plexus brachialis sowie am N. radialis, … links.“ – auch wenn ein
                 # Nervenname ein Stichwort trägt, ist der Satz ein Unauffällig-Satz (vorher kaputt „Brachialis sowie …“)
                 a.unauffaellig = True
+                if _uebung() and n.vorlage and _ist_unauffaellig(rest) and not _nur_unauffaellig(rest, n):
+                    a.saetze.append(s_orig)      # „N. medianus im Operationsgebiet unauffällig.“
                 if re.match(r"(?:sowie|und)\b", rest, re.I) and re.search(r"\b(?:nerv\w*|n\.|rami|ramus|plexus)(?!\w)",
                                                                          rest, re.I):
                     a.unauff_satz = s_orig.strip()   # n5 (RH105): zweiter Nerv/Ast bleibt im Ergebnis (wörtlich)
@@ -866,6 +901,8 @@ def planen(diktat, cas=None, geruest_teile=(), angaben=()):
             continue
         if akt.art == "nerv" and _ist_unauffaellig(s):
             akt.unauffaellig = True
+            if _uebung() and akt.nerv.vorlage and not _nur_unauffaellig(s, akt.nerv):
+                akt.saetze.append(s)
             continue
         if akt.art == "nerv" and _uebung():
             # kaiscribe-nerven-diagnose-n1: „Kompression des N. ulnaris im Sulcus.“ nach dem N. medianus = Abschnitt des N. ulnaris;
@@ -1140,6 +1177,8 @@ def patho(satz):
             return True
     if _uebung() and any(not _VERNEINT.search(s[:m.start()]) for m in _PATHO_UEBUNG.finditer(s)):
         return True
+    if _uebung() and re.search(r"musk\w*\s+(?:beidseits\s+)?seitensymmetrisch[\s.]*$", s, re.I):
+        return False                      # „Die Hypothenarmuskulatur seitensymmetrisch.“ sagt nichts Krankhaftes
     try:
         import normalgeruest as ng   # noqa: PLC0415
         return ng.ergebnisrelevant(satz)
@@ -1319,6 +1358,9 @@ def _abschnitt_intern(a, templates, sentinel=True, live=None):
     return intern, diktiert
 
 
+_SYNDROM = re.compile(r"syndrom|\b[kc]ts\b(?![\s-]*release)|\bsus\b", re.I)
+
+
 def _abschnitt_bauen(a, templates, sentinel=True, live=None):
     """Ein Nerv-Abschnitt: Titel + Normaltext + diktierte Sätze (Diagnose → Beschreibung, sonst live_stand: widersprechende
     Normalsätze ersetzen, sonst ans Ende) + Ergebnis (Sentinel, wenn noch keiner). → (intern, diktierte Sätze)."""
@@ -1333,14 +1375,18 @@ def _abschnitt_bauen(a, templates, sentinel=True, live=None):
         if e is not None:
             return e
     body, muskel, muskel_erg = _kennmuskulatur(body, nid, a.saetze)
-    body, oberarm = _ansonsten_oberarm(body, nid, _ohne_oberarm([s for s in a.saetze if s not in muskel]))
-    body, eingesetzt = _diagnose_einsetzen(body, nid, [s for s in a.saetze if s not in muskel and s not in oberarm])
+    if nid in ("medianus", "ulnaris") and _uebung():     # nerven-anatomie-n2: die Stelle bestimmt die Nervenkarte
+        oberarm = []
+        body, eingesetzt = _diagnose_einsetzen(body, nid, [s for s in a.saetze if s not in muskel and _SYNDROM.search(s)])
+    else:
+        body, oberarm = _ansonsten_oberarm(body, nid, _ohne_oberarm([s for s in a.saetze if s not in muskel]))
+        body, eingesetzt = _diagnose_einsetzen(body, nid, [s for s in a.saetze if s not in muskel and s not in oberarm])
     eingesetzt = oberarm + eingesetzt + muskel
     rest = [s for s in a.saetze if s not in eingesetzt]
     intern = f"## {t}\n\n## Befund\n{body}\n\n## Ergebnis\n{_SENTINEL}"
     erg_punkte = [s for s in eingesetzt if patho(s) and not ng.verneint_nur_ort(s) and s not in muskel] + muskel_erg
     if rest and nid in ("medianus", "ulnaris") and _uebung():     # nerven-diagnose-n3: der Rest nach der Nervenkarte
-        e = _eingeordnet(a, t, body, rest, a.saetze, [s for s in erg_punkte if s not in muskel_erg], muskel_erg)
+        e = _eingeordnet(a, t, body, a.saetze, a.saetze, [s for s in erg_punkte if s not in muskel_erg], muskel_erg, eingesetzt)
         if e is not None:
             return e
     if rest:
@@ -1371,10 +1417,10 @@ def _abschnitt_bauen(a, templates, sentinel=True, live=None):
 NUR_ERGEBNIS = contextvars.ContextVar("nerv_nur_ergebnis", default=())     # „Ergebnis: …“ diktiert (nur_befund, nur Übung)
 
 
-def _eingeordnet(a, t, body, saetze, alle, vorne=(), muskel_erg=()):
+def _eingeordnet(a, t, body, saetze, alle, vorne=(), muskel_erg=(), steht=()):
     """Nerven-diagnose-n3 (nur Übung): jede Aussage in den Absatz ihrer Stelle (nerven_ort). → (intern, diktierte Sätze) oder None."""
     import nerven_ort as no   # noqa: PLC0415
-    e = no.einordnen(body, a.nerv.id, saetze, a.seite, NUR_ERGEBNIS.get())
+    e = no.einordnen(body, a.nerv.id, saetze, a.seite, NUR_ERGEBNIS.get(), steht)
     if e is None:
         return None
     body, punkte, muskeln, hinw, ein = e
@@ -1435,6 +1481,7 @@ def _mit_seite(z, seite, a=None, einzeln=False):
     if a is not None and a.nerv is not None and nerv_finden(t) is None and not _DIAGNOSE_WORT.search(t) \
             and not t.lower().startswith(("unauffällig", "ultraschall")) and not _EIGENE_STRUKTUR.search(t) \
             and _OHNE_SUBJEKT.match(t) and seite_finden(t) in ("", seite):
+        t = re.sub(rf"\s+{seite}\.$", ".", t) if seite else t      # die Seite steht gleich vorn
         return f"{a.nerv.name}{(' ' + seite) if seite else ''} {t[0].lower() + t[1:]}"
     if seite_finden(t) or not seite:
         return z

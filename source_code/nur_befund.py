@@ -2574,6 +2574,7 @@ class _Satz:
     erg: str = ""                 # Senf: eigener Ergebnis-Satz (gekoppelt)
     nr: int = 0                   # Senf-Nummer
     rest: tuple = ()              # einarb: Ergebnis-Teile des Vorschlags, die der Befundsatz schon nennt (→ _ergebnis_rest)
+    block: bool = False           # „Ergebnis: …“ wörtlich diktiert: im Nervenabschnitt gehören die folgenden Sätze dazu
 
 
 def _bereiche(text, stuecke):
@@ -3144,6 +3145,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                     st.saetze += 1
                     continue
                 D.append(_Satz(nur_e or s, ordnung, bool(nur_e)))
+                if nur_e and re.search(r"(?:^|[.!?\n])\s*(?:Ergebnis|Beurteilung)\s*:?\s", text):
+                    D[-1].block = True      # nerven-anatomie-n2: „Ergebnis: 1. … 2. …“ – was danach diktiert ist, gehört dazu
                 rueck.append(lambda: D.pop())
                 st.saetze += 1
                 continue
@@ -3542,7 +3545,12 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         gek = gek + p_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu]
     if intern_neu.strip() and nvd is not None and ng._uebungstexte_an():       # Nerv (Georg 28.12.2026): Beschreibung und Ergebnis sortieren
-        intern_neu, nd_neu, nd_pz = nvd.anwenden(intern_neu, hf_dikt, cas, hand=_hand_stand())
+        merk_e = ns.NUR_ERGEBNIS.set(_nerv_ergebnis(D)) if ns is not None else None
+        try:
+            intern_neu, nd_neu, nd_pz = nvd.anwenden(intern_neu, hf_dikt, cas, hand=_hand_stand())
+        finally:
+            if merk_e is not None:
+                ns.NUR_ERGEBNIS.reset(merk_e)
         if nd_neu or nd_pz:
             gek = gek + nd_neu
             if lv is not None:                 # „Ergebnis nicht diktiert“ gilt nicht mehr, wenn dort jetzt die Diagnose steht
@@ -4217,6 +4225,22 @@ def _intern_stand(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb
     return _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, **k)
 
 
+def _nerv_ergebnis(D):
+    """Sätze, die nur ins Ergebnis gehören: „Ergebnis: X“ und in der Übung alles, was dahinter im selben Diktat folgt."""
+    aus, block, sonst = [], None, set()
+    for s in D:
+        if s.block and ng._uebungstexte_an():
+            block = s.ordnung[0]
+        if s.nur_ergebnis:
+            aus.append(s.text)
+        elif block is not None and s.herkunft == "diktat" and s.ordnung[0] == block:
+            if ns._satz_ende(s.text) not in sonst:            # wortgleich schon beschrieben: bleibt (auch) im Befund
+                aus.append(s.text)
+        else:
+            sonst.add(ns._satz_ende(s.text))
+    return tuple(aus)
+
+
 def _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, mit_live=False, vb_ctx=None, kuerzel=None, schluck=None):
     """intern + diktierte Sätze (live_stand) + Overlays → intern (bzw. (intern, Live) mit mit_live). schluck = _schluck_lesen:
     nur dessen Restsätze gehen den bisherigen Weg, die Treffer kommen danach aus der Bibliothek (None = kein Abschnitt dafür)."""
@@ -4232,7 +4256,7 @@ def _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, mit_live=Fals
                                                     and ns.diktat_ist_nerv(diktat, kuerzel))):
         # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono – je diktiertem Nerv ein eigener Abschnitt (Titel +
         # Normaltext der Einzel-Vorlage), Blockade eigener Abschnitt, Ergebnis nur aus dem Diktat
-        merk = ns.NUR_ERGEBNIS.set(tuple(s.text for s in D if s.nur_ergebnis))
+        merk = ns.NUR_ERGEBNIS.set(_nerv_ergebnis(D))
         try:
             lv = ns.live(intern, diktat, templates, cas, [(o_[1], o_[2] or "") for o_ in ops if o_[0] == "angabe"])
         finally:

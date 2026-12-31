@@ -13,7 +13,7 @@ NAME = {"cutaneus_femoris_lateralis": "cfl", "iliohypogastricus_ilioinguinalis":
 
 
 def tabelle():
-    return {NAME.get(n, n): [(s["nr"], s["name"], s["ort"], s["muskel"], s["ohne_ort"]) for s in st] for n, st in kq.KARTE.items()}
+    return {NAME.get(n, n): [(s["nr"], s["name"], s["ort"], s["muskel"], s["ohne_ort"], s["vorrang"], s["fest"]) for s in st] for n, st in kq.KARTE.items()}
 
 
 def text():
@@ -22,7 +22,7 @@ def text():
         z.append(f"    {n!r}: [")
         for nr, name, *m in st:
             z.append(f"        ({nr}, {name!r},")
-            z += [f"         {x!r}{')' if k == 2 else ''}," for k, x in enumerate(m)]
+            z += [f"         {x!r}{')' if k == 4 else ''}," for k, x in enumerate(m)]
         z.append("    ],")
     return "\n".join(z + ["}"])
 

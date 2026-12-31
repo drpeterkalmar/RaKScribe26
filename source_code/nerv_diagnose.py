@@ -352,7 +352,7 @@ class _Abschnitt:
             self._sammeln(o, funde.get(o, []), d)
         self._verneintes_weg()
         for i in t.punkte(z):                                 # das Maß steht in der Beschreibung
-            x = re.sub(r",?\s+(?:mit|auf|von|bis|bis\s+zu)\s+(?:ca\.\s+)?\d+(?:,\d+)?\s*mm²(?:\s*\([^()]*\))?", "", z[i])
+            x = re.sub(r",?\s+(?:mit|auf|von|bis|bis\s+zu)\s+(?:(?:ca\.|circa|etwa|bis\s+zu)\s+)*\d+(?:,\d+)?(?:\s*(?:bis|-|–)\s*\d+(?:,\d+)?)?\s*mm²(?:\s*\([^()]*\))?", "", z[i])
             if x != z[i] and _VERDICK.search(x) and self.diktiert(x):
                 z[i] = x
                 self.neu.append(_ohne_nr(x))
@@ -429,11 +429,18 @@ class _Abschnitt:
 
     def _hierher(self, s, o, einengung):
         """Gehört der diktierte Satz an diese Stelle? Einengung bzw. Verdickung am Ort; ohne Ortsangabe zur einzigen Einengung."""
-        if not self.diktiert(s) or _NACH_OP.search(s):
+        if not self.diktiert(s) or _NACH_OP.search(s) or self._woanders(s, o):
             return False
         if o in _orte(s) or o == "sulcus" and "osborne" in _orte(s) and "osborne" not in einengung:
             return self._dick(s) or any(x == o or o == "sulcus" for x, _g in einengungen(s))
         return bool(einengung) and self._dick(s) and not _orte(s) and not _WOANDERS.search(s) and _nerv_im(s) in ("", self.nerv)
+
+    def _woanders(self, s, o):
+        """nerven-anatomie-n2: „1 cm proximal der Loge de Guyon“ liegt laut Nervenkarte nicht in der Loge."""
+        import nerven_karte as nk   # noqa: PLC0415
+        hier = nk.station({"karpal": "Karpaltunnel", "guyon": "Loge de Guyon"}.get(o, "Sulcus nervi ulnaris"), self.nerv)[0]
+        n, grund = nk.station(s, self.nerv)
+        return grund == "ort" and n != hier
 
     @staticmethod
     def _wort_dick(s):
@@ -447,7 +454,8 @@ class _Abschnitt:
         """Verdickung und Einengung gemeinsam an die Stelle der Normalsätze; nur diktierte Diagnose → hinterlegte Beschreibung."""
         if _NERV_ZU[o] != self.nerv:
             return
-        her = [(i, s) for i, s in self.t.saetze(self.z) if s in [x for x, _g in funde] or self._hierher(s, o, [o] if funde or d else [])]
+        vorher = self.t.saetze(self.z)
+        her = [(i, s) for i, s in self.t.saetze(self.z) if not self._woanders(s, o) and s in [x for x, _g in funde] or self._hierher(s, o, [o] if funde or d else [])]
         nur_diag = [s for s, w in d if w == "ja" and s not in [x for _i, x in her] and not _KOMPR.search(_DIAG[o if o != "osborne" else "sulcus"].sub("", s))]
         texte = list(dict.fromkeys(s for _i, s in her))
         texte.sort(key=self._rang)
@@ -474,7 +482,7 @@ class _Abschnitt:
         self.neu += [x for x in ohne if x not in texte]
         block = " ".join(ohne)
         texte += ohne
-        self.z[st[0]] = self.z[st[0]].replace(st[1], block + " " + st[1], 1)
+        self.z[st[0]] = self.z[st[0]].replace(self._vor(st, vorher), block + " " + self._vor(st, vorher), 1)
         weg = {"k", "v"} if funde or nur_diag else {"v"} if any(self._wort_dick(s) for s in texte) else set()   # bloßes Maß: nur der Maßsatz weicht
         if any(_KOMPR.search(s) for s in texte):
             weg.add("k")
@@ -482,6 +490,13 @@ class _Abschnitt:
             for i, s in self.t.saetze(self.z):
                 if (w in weg or "querschnittsfläche" in r) and re.match(_VORN + r, s, _K) and not self._selbst(s):
                     self._raus(i, s)
+
+    def _vor(self, st, vorher):
+        """Satz, vor den die Beschreibung kommt: wo die diktierte Stelle stand, wenn das vor dem Normalsatz im selben Absatz war."""
+        alt, neu = [s for i, s in vorher if i == st[0]], [s for i, s in self.t.saetze(self.z) if i == st[0]]
+        weg = next((k for k, s in enumerate(alt) if s not in neu), None)
+        nach = next((s for s in alt[weg:] if s in neu), None) if weg is not None else None
+        return nach if nach and neu.index(nach) < neu.index(st[1]) else st[1]
 
     def _ohne_diagnose(self, s, o):
         """„Karpaltunnelsyndrom links, Querschnittsfläche 16 mm².“ → im Befund die Beschreibung mit dem Maß; „… mit deutlicher Einengung

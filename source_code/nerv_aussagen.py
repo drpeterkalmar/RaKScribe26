@@ -56,7 +56,7 @@ def _punkt(t):
 
 
 def _seiten(s):
-    return [ns.seite_norm(m.group(1)) for m in ns._SEITE_RE.finditer(re.sub(r"(?<=\w)seitige[nrsm]?", "", s))]
+    return [ns.seite_norm(m.group(1)) for m in ns._SEITE_RE.finditer(re.sub(r"(?<=\w)seitig(?:e[nrsm]?)?\b", "", s))]
 
 
 # ───────────────────────────── 1. Zerlegen ─────────────────────────────
@@ -165,6 +165,8 @@ def _stuecke(s, eigen):
             vor, sep = s[anf:m.start()], m.group(0)
             if m.start() == anf:
                 continue
+            if re.fullmatch(r"\s*(?:(?:rechts|links|beid)seit\w*|(?:auf\s+der\s+)?(?:rechten?|linken?)\s+seite)(?:\s+(?!" + _VERB + r")\w+){0,4}\s*", vor, _K) and not re.search(_LAESION + r"|unauff|regelrecht|eingeengt|verdickt", vor, _K):
+                continue                                      # „Linksseitig bereits in Ruheposition | geringe Subluxation …“: der Kopf bleibt dran
             # „Atrophie der Thenarmuskulatur und der Lumbrikalmuskulatur“, „Verdickung und Einengung“: eine Aussage; Adjektiv ohne Satzteil davor
             if re.search(_NB + r"(?:mit|bei|eine[rsnm]?|der|des|einer|trotz|durch|und|sowie|ohne|von|zur|im|am)\s*$", vor, _K):
                 continue
@@ -347,7 +349,7 @@ def _ohne_starr(teile, nerv):
             continue
         if w:
             wo = [w]
-            if re.match(r"\s*(?:auf\s+der\s+\w+\s+seite|rechts|links)" + _NA, s, _K) or re.match(r"\s*(?:nervus|n\.)\s*" + nerv + r"\s+" + w, s, _K):
+            if re.match(r"\s*(?:auf\s+der\s+\w+\s+seite|rechts|links)(?:seitig)?" + _NA, s, _K) or re.match(r"\s*(?:nervus|n\.)\s*" + nerv + r"\s+" + w, s, _K):
                 akt = w
             vor = w
         elif "beidseits" in sd:
@@ -375,8 +377,8 @@ _UNSICHER = re.compile(r"\bv\.\s?a\.|verdacht|\bdd\b|fraglich|möglich|eventuell
                        r"zustand\s+nach|z\.\s?n\.|status\s+post|operation|operier|release", _K)
 _ANDERE_SEHNE = re.compile(r"streck|extensor|quervain|ringband|\bA1\b|beugesehne\w*\s+(?:des\s+)?(?:fingers|daumens|[IVX]+)|strahl", _K)
 _MUSKELN = {"medianus": [(r"(?<!hypo)thenar(?!\s?-?ast)", "die Thenarmuskulatur"), (r"lumbri[kc]al", "die vom N. medianus versorgte Lumbrikalmuskulatur")],
-            "ulnaris": [(r"hypothenar", "die Hypothenarmuskulatur"), (r"lumbri[kc]al", "die vom N. ulnaris versorgte Lumbricalmuskulatur"),
-                        (r"adductor\s+pollicis|adduktor", "der M. adductor pollicis")]}
+            "ulnaris": [(r"hypothen[ae]r", "die Hypothenarmuskulatur"), (r"lumbri[kc]al", "die vom N. ulnaris versorgte Lumbricalmuskulatur"),
+                        (r"add?u[ck]t[ou]r\s+pol+i[cz]is|adduktor", "der M. adductor pollicis")]}
 
 
 _KEINE = re.compile(r"\s*(?:rechts\s+|links\s+)?keine?\s+(?:(?:nachweis|hinweis\w*|anhalt\w*|zeichen)\s+\w+\s+)?(?:muskel|thenar\w*|hypothenar\w*)?-?"
@@ -429,9 +431,15 @@ def aufteilen(saetze, nerv):
     if not bt.an() or nerv not in ("medianus", "ulnaris"):
         return list(saetze), []
     import nerv_diagnose as nd   # noqa: PLC0415
-    bleibt, eigen = [], []
+    import nerven_karte as nk   # noqa: PLC0415
+    import nerven_ort as no   # noqa: PLC0415
+    bleibt, eigen, ort = [], [], False
     for s in saetze:
         a = art(s, nerv)
+        # nerven-anatomie-n2: Motilität und Struktur gehören zur Stelle, von der gerade die Rede ist – die Nervenkarte ordnet sie ein
+        ort = ort or nk.station(s, nerv)[1] in ("ort", "fest") and not _VERNEINT.search(s)
+        if a in ("M", "F") and ort:
+            a, s = "", _punkt(_ohne_seite(s))
         if a == "DN" and any(nd.einengungen(x) or "ja" in nd.diagnosen(x).values() for x in saetze if x is not s):
             a = ""                                            # Widerspruch im Diktat: Prüfhinweis des bisherigen Wegs
         if a in ("", "L+"):
@@ -440,6 +448,10 @@ def aufteilen(saetze, nerv):
             def gleich(x):
                 return x[0] == a and (a in ("T", "G", "DN", "TV") or a in ("M", "F") and not _ORT_MASS.search(x[1] + s)
                                       or a == "A" and _muskeln(x[1], nerv) == _muskeln(s, nerv))
+            if no._nur(s, ns.NUR_ERGEBNIS.get()) and any(x[0] == a and (a != "A" or _muskeln(x[1], nerv) & _muskeln(s, nerv)) for x in eigen):
+                if a == "L+":
+                    eigen.append((a, _punkt(s)))
+                continue                                      # im Ergebnis wiederholt: die Beschreibung im Befund bleibt, wie sie diktiert ist
             eigen = [x for x in eigen if not gleich(x)] + [(a, _punkt(s))]
     return bleibt, eigen
 
@@ -485,6 +497,8 @@ def ergebnistext(a, s, nerv, seite):
     x = re.sub(r"\s+zusätzlich" + _NA, "", x, flags=_K)
     mit = lambda t: _punkt(t if not seite or ns.seite_finden(t) else f"{t} {seite}")   # noqa: E731
     if a == "A":                                              # nerven-diagnose-n3: im Ergebnis die Diagnose, nicht die Zeichen; der Zusatz „vom N. … versorgt“ steht im Befund
+        x = re.sub(r"(\bmit\s+(?:(?:\w+\s+bis|teils|teilweise)\s+)?\w+e)n(\s+)atrophiezeichen", r"\1r\2Atrophie", x, flags=_K)
+        x = re.sub(r"(?<=\w)atrophiezeichen", "atrophie", x, flags=_K)
         x = re.sub(r"atrophiezeichen", "Atrophie", x, flags=_K)
         x = re.sub(r"\s+vo[nm]\s+(?:nervus|n\.)\s+\w+\s+versorgten?(?=\s)", "", x, flags=_K)
         x = re.sub(r"\bder\s+(\w+muskulatur)\s+und\s+(?=\w+muskulatur)", r"der \1 und der ", x, flags=_K)
@@ -500,7 +514,7 @@ def ergebnistext(a, s, nerv, seite):
         v = re.match(r"^(?:der\s+(?:nerv|n\.\s*ulnaris|nervus\s+ulnaris)\s+)(sub)?luxiert\s*(.*)$", x, _K)
         if v:
             x = f"{'Subluxation' if v.group(1) else 'Luxation'} des N. ulnaris {v.group(2)}"
-        elif re.match(r"^(?:deutliche\s+|geringe\s+)?(?:sub)?luxation(?!\s+des)", x, _K):
+        elif re.match(r"^(?:deutliche\s+|geringe\s+)?(?:sub)?luxation(?![a-zäöüß]|\s+des)", x, _K):
             x = re.sub(r"^((?:\w+\s+)?(?:sub)?luxation)", r"\1 des N. ulnaris", x, count=1, flags=_K)
         return mit(" ".join(x.split()))
     if a == "DN":

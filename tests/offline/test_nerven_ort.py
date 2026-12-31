@@ -124,6 +124,26 @@ check("kein Thoracic-Outlet-Syndrom abgeleitet", not re.search(r"outlet|TOS", r[
 r = roh("Plexus brachialis rechts. Einengung im costoclaviculären Raum. Bild eines Thoracic-Outlet-Syndroms.", V["plexus_brachialis"])
 check("diktiertes Thoracic-Outlet-Syndrom steht im Ergebnis", re.search(r"outlet", r["text"].partition("## Ergebnis")[2], re.I), r["text"])
 
+# ── ein diktierter Satz wird nie vom nächsten verdrängt (erfundene Sätze) ──
+def teile(nerv, t, seite="rechts"):
+    return absaetze(roh(f"{NAME[nerv]} {seite}. {t}", V[nerv], seite))
+
+
+a, e = teile("ulnaris", "Hochgradige Druckläsion des Nervs im Sulcus nervi ulnaris mit einer Querschnittsfläche von 21 mm². In der Funktionsuntersuchung rechts keine Luxation des Nervs.")
+check("Druckläsion bleibt neben dem Motilitätssatz mit Seitenwort", "21 mm²" in a[1] and "ruckläsion" in a[1] and "Hochgradig" in e, (a, e))
+a, e = teile("ulnaris", "Deutliche Atrophie des Musculus adductor pollicis. Die Hypothenarmuskulatur seitensymmetrisch.")
+check("Atrophie bleibt neben dem unauffälligen Nachbarmuskel", re.search(r"Deutliche Atrophie des (?:M\.|Musculus) adductor pollicis", a[4]) and "Hypothenar" in a[4]
+      and "adductor pollicis ohne" not in a[4] and "seitensymm" not in e, (a, e))
+a, e = teile("medianus", "Kein fettiger Umbau.")
+check("„Kein fettiger Umbau“ löscht den Muskel-Normalsatz nicht", "Thenarmuskulatur" in a[4], a)
+a, e = teile("radialis", "Verdickung des Nervs am Oberarm mit ca. 10 bis 11 mm².")
+check("Maßspanne: ganz im Befund, ohne Rest im Ergebnis", "10 bis 11 mm²" in a[1] and "erdickung" in e and not re.search(r"\bca\b|\bmit\b|mm", e), (a, e))
+a, e = teile("plexus_brachialis", "Mäßiggradige Atrophie des Musculus pectoralis major sowie geringe angedeutete Atrophiezeichen der Musculi rhomboidei.")
+check("zwei Muskeln: beide im Befund und als eigene Punkte im Ergebnis", all(w in " ".join(a) and w in e for w in ("pectoralis major", "rhomboidei"))
+      and "Plexus brachialis rechts geringe" not in e, (a, e))
+a, e = teile("peroneus", "Verdickung des Nervs am Fibulaköpfchen. Kleine Zyste unklarer Lage. Deutliche Atrophie des Musculus tibialis anterior. Ödem der Subkutis.")
+check("vier Aussagen: keine verloren", all(w in " ".join(a) for w in ("erdickung", "Zyste", "Atrophie des M. tibialis anterior", "Ödem")), (a, e))
+
 # ── nur Übung ──
 for k in ("rg", "kp"):
     t = roh("N. radialis rechts. Geringe Verdickung des Nervs am Oberarm.", V["radialis"], q=None, k=k, uebung="")["text"]

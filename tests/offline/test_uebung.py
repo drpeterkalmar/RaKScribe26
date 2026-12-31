@@ -537,8 +537,8 @@ check("SPERRE statisch: nervensono nur Stdlib (ohne Netz/Unterprozess)",
 _ndm = ast.parse((ROOT / "source_code" / "nerv_diagnose.py").read_text(encoding="utf-8"))
 _nd_imp = {a.name.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.ImportFrom) and n.module}
-check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono", "nerv_aussagen"}, _nd_imp)
-for _n2, _darf in (("nerv_aussagen", {"__future__", "re", "befund_texte", "nervensono", "nerv_diagnose"}), ("selbstkorrektur", {"__future__", "re"})):
+check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono", "nerv_aussagen", "nerven_karte"}, _nd_imp)
+for _n2, _darf in (("nerv_aussagen", {"__future__", "re", "befund_texte", "nervensono", "nerv_diagnose", "nerven_karte", "nerven_ort"}), ("selbstkorrektur", {"__future__", "re"})):
     _n2m = ast.parse((ROOT / "source_code" / f"{_n2}.py").read_text(encoding="utf-8"))
     _n2_imp = {a.name.split(".")[0] for n in ast.walk(_n2m) if isinstance(n, ast.Import) for a in n.names} | \
         {n.module.split(".")[0] for n in ast.walk(_n2m) if isinstance(n, ast.ImportFrom) and n.module}
