@@ -492,7 +492,8 @@
         "muster": "(?<![a-zäöüß])kein[a-zäöüß0-9_]*[^.]{0,60}(?:verkalkung|kalzifikation|kalkdepot|kalkeinlagerung)|ohne (?:hinweis auf |nachweis von )?verkalkung"
       },
       "bandscheiben": {
-        "muster": "bandscheiben[a-zäöüß0-9_]*[^.]{0,40}(?:normal|regelrecht|physiologisch)|(?:zwischenwirbel|intervertebral)[a-zäöüß0-9_]*räume?[^.]{0,40}(?:normal|regelrecht)|(?<![a-zäöüß])normale?r? weite der zwischenwirbelräume|spatien intervertebralia[^.]{0,30}normal"
+        "muster": "bandscheiben[a-zäöüß0-9_]*[^.]{0,40}(?:normal|regelrecht|physiologisch)|(?:zwischenwirbel|intervertebral)[a-zäöüß0-9_]*räume?[^.]{0,40}(?:normal|regelrecht)|(?<![a-zäöüß])normale?r? weite der zwischenwirbelräume|spatien intervertebralia[^.]{0,30}normal",
+        "ausser": "gleichgerichtet"
       },
       "facetten": {
         "muster": "(?:zwischenwirbel|wirbel|facetten)gelenke[^.]{0,60}(?:ohne auffälligkeit|unauffällig|regelrecht)"
@@ -561,6 +562,7 @@
       "wirbelsaeule": "wirbelkörper|wirbelsäule|hwk|bwk|lwk|wirbel|bandscheib|zwischenwirbel|dornfortsatz|dornfortsätze|querfortsatz|gelenkfortsatz|bogenwurzel|unkovertebral|facetten|spinalkanal|neuroforam|dens|atlant|lordose|kyphose|achsenverlauf|columna|platae terminales|spatien|disci",
       "schaedel": "schädel|kalotte|schädelbasis|sella|schädelnäht|nnh|nasennebenh|gesichtsschädel|orbita|jochb|nasenbein|kiefer|mandibula|maxilla|zahn|zähne|planum",
       "thoraxskelett": "rippe|sternum|brustbein|hemithorax",
+      "thoraxorgane": "zwerchfell|herzschatten|herz-gefäßschatten|mediastin|lungenfeld|gefäßzeichnung",
       "gelenk": "gelenkfläche|gelenkflächen|artikulierende|gelenkbildende|gelenkspalt|gelenksspalt|gelenkkörper|gelenkr[äa]nd|gelenkkant|gelenkwinkel",
       "weichteile": "weichteil|muskulatur|weichteilmantel|haut|subcutis|cutis",
       "prothese": "prothes|tep|komponent|zementmantel|implantat|osteosynthese"

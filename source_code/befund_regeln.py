@@ -1493,11 +1493,16 @@ def wid_seite(t):
     return "rechts" if r else "links"
 
 
+_WID_THORAXORGANE = {"thoraxorgane"}
+
+
 def _wid_betrifft(sg, befund):
     """Betrifft ein Satz mit den Strukturgruppen sg die Lage des Befunds? Allgemeiner Satz (keine Gruppe) bzw. Befund
     ohne bekannte Lage → ja. Nennt der Satz eine bestimmte Struktur (z. B. Hüftgelenk), muss der Befund dort liegen
     (Fibroostose am Trochanter ≠ Hüftgelenk; ISG-Arthrose ≠ Hüftgelenke); nur „Gelenk“/„Weichteile“ → Kategorie passt."""
     fg = set(befund["gruppen"])
+    if sg == _WID_THORAXORGANE:                       # kaiscribe-normalsaetze-weg-n1: Zwerchfell/Herz/Mediastinum sind keine
+        return bool(sg & fg)                          # Knochen – „Fraktur der 8. Rippe“ (Lage nicht erkannt) trifft sie nicht
     if befund["global"] or not sg:
         return True
     sg_spez, fg_spez = sg - _WID_GENERISCH, fg - _WID_GENERISCH

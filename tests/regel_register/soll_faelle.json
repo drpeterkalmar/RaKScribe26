@@ -5385,7 +5385,8 @@
    "kuerzel": "kp",
    "browser": false,
    "browser_grund": "wie RH57-KP-OEFFNEN (Browser-Probe meldet sich als rg an; kp = kompakt.vorschlag)",
-   "soll": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Verdacht auf Fraktur im Bereich Rippe. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerdacht auf Fraktur im Bereich Rippe."
+   "soll": "## Röntgen des Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels. Verdacht auf Fraktur im Bereich Rippe.\n\n## Ergebnis\nVerdacht auf Fraktur im Bereich Rippe.",
+   "soll_geaendert": "Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: Zwerchfell und Herz bleiben neben dem Rippenverdacht"
   },
   {
    "id": "NBF-RH53-WS-TEILBEFUNDET",
@@ -16068,7 +16069,8 @@
     "rh9-nummer-wurzel"
    ],
    "herkunft": "Georg Riegler 20.12.2026 (Übung, Chat RaK Sonstiges, Nachträge 5–15) – kaiscribe-uebung-korrekturen-20261220-rh9-n2 (VM-Abgabe maskiert, Soll = Ausgabe nach Fix, von Hand geprüft)",
-   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Mäßiggradig degenerative Veränderungen im Bereich der mittleren BWS mit multiplen spondylophytären Randzackenbildungen. Zwerchfellhochstand rechts mit ca. 5 cm höher stehendem Zwerchfell. Kardiomegalie mit einem um ca. 2 cm erweitertem Herzschatten. Keine Stauungszeichen. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Zwerchfellhochstand rechts mit ca. 5 cm höher stehendem Zwerchfell kompatibel mit einer Phrenikusparese.\n2. Mäßiggradig degenerative Veränderungen im Bereich der mittleren BWS mit multiplen spondylophytären Randzackenbildungen.\n3. Kardiomegalie mit einem um ca. 2 cm erweitertem Herzschatten."
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Zwerchfellhochstand rechts mit ca. 5 cm höher stehendem Zwerchfell. Mäßiggradig degenerative Veränderungen im Bereich der mittleren BWS mit multiplen spondylophytären Randzackenbildungen. Kardiomegalie mit einem um ca. 2 cm erweitertem Herzschatten. Keine Stauungszeichen. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Zwerchfellhochstand rechts mit ca. 5 cm höher stehendem Zwerchfell kompatibel mit einer Phrenikusparese.\n2. Mäßiggradig degenerative Veränderungen im Bereich der mittleren BWS mit multiplen spondylophytären Randzackenbildungen.\n3. Kardiomegalie mit einem um ca. 2 cm erweitertem Herzschatten.",
+   "soll_geaendert": "Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: Reihenfolge wie diktiert (Zwerchfell zuerst)"
   },
   {
    "id": "RH22-COX-KL-JE-SEITE-SENF",
@@ -19557,8 +19559,8 @@
     "rh11-ibl-ergebnis-bleibt"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, Diktat wie erkannt, Soll von Hand geprüft",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\n\nBewegungsdiagramm: Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein); Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: keine Leerzeile vor dem Bewegungsdiagramm",
    "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Ansonsten die kortikalen Randkonturen glatt und scharf abgrenzbar. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
   },
   {
@@ -19682,8 +19684,8 @@
     "rh11-ibl-ergebnis-bleibt"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\n\nBewegungsdiagramm: Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.",
+   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein); Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: keine Leerzeile vor dem Bewegungsdiagramm",
    "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringgradig eingeschränktes Bewegungsausmaß in Anteflexion und Retroflexion.\n2. Geringe Osteochondrose L4/L5.\n3. Geringe Facettengelenksarthrose L5/S1.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Mineralgehalt und Knochenstruktur sind regelrecht. Beidseits geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Ansonsten die kortikalen Randkonturen glatt und scharf abgrenzbar. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen."
   },
   {
@@ -19770,9 +19772,9 @@
     "rh11-funktion-auffaellig"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\n\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L4/L5.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1",
-   "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L4/L5.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Ansonsten die kortikalen Randkonturen glatt und scharf abgrenzbar. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L4/L5.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence).",
+   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: Bandscheibenfächer bleiben neben Osteochondrose",
+   "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L4/L5.\n\n\n## Beckenübersicht stehend\n\n## Befund\nAnatomisch normale und symmetrische Form des Beckenskeletts. Beide Beckenschaufeln stehen gleichhoch. Mineralgehalt und Knochenstruktur sind regelrecht. Regelrechte Abbildung beider Pfannendächer. Der CCD-Winkel ist im Normbereich. Rechts geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Ansonsten die kortikalen Randkonturen glatt und scharf abgrenzbar. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\nGeringe Coxarthrose rechts (Arthrose Grad 2 nach Kellgren & Lawrence)."
   },
   {
    "id": "A2512-HWSF",
@@ -19867,8 +19869,8 @@
     "rh11-funktion-auffaellig"
    ],
    "herkunft": "Georg Riegler 25.12.2026 (Übung RH23/RH3/RH11, Brief samt Nachträgen) – kaiscribe-ws-regionswort-ergebnis-n1, nachgestellte Variante, Soll von Hand geprüft",
-   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\n\nBewegungsdiagramm: Segmentale Instabilität L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Segmentale Instabilität L4/L5.\n2. Osteochondrose L4/L5.",
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nBewegungsdiagramm: Segmentale Instabilität L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Segmentale Instabilität L4/L5.\n2. Osteochondrose L4/L5.",
+   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein); Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: keine Leerzeile vor dem Bewegungsdiagramm",
    "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.\nBewegungsdiagramm: Segmentale Instabilität L4/L5.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Segmentale Instabilität L4/L5.\n2. Osteochondrose L4/L5."
   },
   {
@@ -20186,12 +20188,12 @@
     "zeit": "2026-12-23T08:24:02",
     "senf_befund": "unauffaellig"
    },
-   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Osteopenischer Knochenaspekt. Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Die übrigen Zwischenwirbelräume und der Spinalkanal sind normal weit. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Die übrigen kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringe Osteochondrose L4/L5.\n2. Geringe Facettengelenksarthrose L5/S1.\n3. Geringgradige Bewegungseinschränkung der LWS in Anteflexion und Retroflexion.\n4. Kein Hinweis auf eine segmentale Instabilität.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Osteopenischer Knochenaspekt. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Ordnungsgemäße Stellung des linken Hüftkopfes. An beiden Hüftgelenken geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 7 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Osteopenischer Knochenaspekt. Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Die übrigen Zwischenwirbelräume und der Spinalkanal sind normal weit. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Die übrigen kleinen Wirbelgelenke sind ohne Auffälligkeiten. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringe Osteochondrose L4/L5.\n2. Geringe Facettengelenksarthrose L5/S1.\n3. Geringgradige Bewegungseinschränkung der LWS in Anteflexion und Retroflexion.\n4. Kein Hinweis auf eine segmentale Instabilität.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Osteopenischer Knochenaspekt. Die kortikalen Randkonturen sind normal breit, glatt und scharf abgrenzbar ohne pathologische Konturunterbrechungen. Ordnungsgemäße Stellung des linken Hüftkopfes. An beiden Hüftgelenken geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 7 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen.",
    "soll_ganz": {
     "weg": "neu"
    },
-   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 08:52 (bis auf Widerruf) – kaiscribe-rho-immer-automatisch-n1: Rho-Schlussbefund kommt von selbst",
-   "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Osteopenischer Knochenaspekt. Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die übrigen Zwischenwirbelräume und der Spinalkanal sind normal weit. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Die übrigen kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringe Osteochondrose L4/L5.\n2. Geringe Facettengelenksarthrose L5/S1.\n3. Geringgradige Bewegungseinschränkung der LWS in Anteflexion und Retroflexion.\n4. Kein Hinweis auf eine segmentale Instabilität.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Osteopenischer Knochenaspekt. Ansonsten ordnungsgemäße Stellung des linken Hüftkopfes. An beiden Hüftgelenken geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Ansonsten die kortikalen Randkonturen glatt und scharf abgrenzbar. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 7 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen."
+   "soll_geaendert": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 08:52 (bis auf Widerruf) – kaiscribe-rho-immer-automatisch-n1: Rho-Schlussbefund kommt von selbst; Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: diktierte Bewegung steht in der Zeile „Bewegungsdiagramm:“",
+   "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Osteopenischer Knochenaspekt. Die Abgänge der Bogenwurzeln, die Dorn- und Querfortsätze sind ordnungsgemäß konfiguriert. Geringe Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die übrigen Zwischenwirbelräume und der Spinalkanal sind normal weit. Geringe Gelenkspaltverschmälerung der kleinen Wirbelgelenke L5/S1 mit subchondraler Sklerosierung. Die übrigen kleinen Wirbelgelenke sind ohne Auffälligkeiten. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Geringgradig gesamthaft gehemmtes Bewegungsausmaß in Anteflexion und Retroflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Geringe Osteochondrose L4/L5.\n2. Geringe Facettengelenksarthrose L5/S1.\n3. Geringgradige Bewegungseinschränkung der LWS in Anteflexion und Retroflexion.\n4. Kein Hinweis auf eine segmentale Instabilität.\n\n\n## Beckenübersicht stehend\n\n## Befund\nGeringer Beckenschiefstand von 1 mm, links tieferstehend. Beinlängendifferenz von 4 mm, rechts länger. Der LCE-Winkel beträgt rechts 24°. Osteopenischer Knochenaspekt. Ansonsten ordnungsgemäße Stellung des linken Hüftkopfes. An beiden Hüftgelenken geringe Osteophytenbildung mit geringer Gelenksspaltverschmälerung und geringer Randzuschärfung. Ansonsten die kortikalen Randkonturen glatt und scharf abgrenzbar. Keine intra- oder periartikulären Verkalkungen. Das Iliosakralgelenk und der Symphysenspalt sind normal weit, glatt und scharf begrenzt. Das Os sacrum ist unauffällig. Unauffällige Weichteile.\n\n## Ergebnis\n1. Geringe Coxarthrosezeichen beidseits (Arthrose Grad 2 nach Kellgren & Lawrence).\n2. Grenzwertige Überdachung des rechten Hüftkopfes.\nAnmerkung: LCE = lateraler Center-Edge-Winkel nach Wiberg. Weitere Winkelmessungen sind den KI-Auswertungsbildern im PACS zu entnehmen.\n\n\n## Opportunistisches Knochendichtescreening (KI)\n\n## Befund\nOpportunistisches Knochendichtescreening mittels CE-zertifizierter, klinisch validierter KI-Software (Rho): Der Score von 7 (Skala 1–10) zeigt eine erhöhte Wahrscheinlichkeit für eine verminderte Knochendichte. Der Score korreliert in Studien eng mit dem DEXA-T-Score, ersetzt diesen jedoch nicht. Da keine Knochendichtemessung aus den letzten 2 Jahren vorliegt, wird eine weiterführende Abklärung mittels DEXA empfohlen.\n\n## Ergebnis\nOpportunistisches Knochendichtescreening auffällig. Abklärung mittels DEXA empfohlen."
   },
   {
    "id": "GANZ-RH23",
@@ -82364,6 +82366,540 @@
     "weg": "neu"
    },
    "soll_texte": "## Knöcherner Hemithorax rechts\n\n## Befund\nFraktur der 7. bis 9. Rippe rechts mit Kallusbildung, keine wesentliche Pseudarthrose. Ansonsten ist das dargestellte Thoraxskelett nach Form, Anzahl und Stellung der Rippen ordnungsgemäß. Normale Weite der Interkostalräume. Mineralgehalt und Knochenstruktur sind im Übrigen regelrecht. Ansonsten glatte und scharfe Begrenzung der Kortikalis ohne Hinweis auf pathologische Konturunterbrechung. Im Übrigen normale Breite der Kompakta. Ansonsten anatomisch normale Form der Kostovertebral- bzw. Kostotransversalgelenke. Normale Abbildung der Weichteile und der mitdargestellten Anteile von Lunge, Herz und Mediastinum. Kein Nachweis eines Pleuraergusses basal.\n\n## Ergebnis\nNonrezente Fraktur der 7. bis 9. Rippe rechts mit Kallusbildung, ohne wesentliche Pseudarthrose."
+  },
+  {
+   "id": "NW-THORAX-SPONDYLOSE-1",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-zwerchfell"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Spondylosis deformans der Brustwirbelsäule."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Spondylosis deformans der Brustwirbelsäule. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nSpondylosis deformans der Brustwirbelsäule.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NW-THORAX-SPONDYLOSE-1-KP",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-zwerchfell"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Spondylosis deformans der Brustwirbelsäule."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Spondylosis deformans der Brustwirbelsäule. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nSpondylosis deformans der Brustwirbelsäule.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NW-THORAX-RIPPE-2",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-zwerchfell"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fraktur der 8. Rippe links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Fraktur der 8. Rippe links. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nFraktur der 8. Rippe links.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NW-THORAX-ZWERCHFELL-3",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-zwerchfell"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zwerchfellhochstand rechts."
+    },
+    {
+     "art": "diktat",
+     "text": "Spondylosis deformans."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Zwerchfellhochstand rechts. Spondylosis deformans. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Zwerchfellhochstand rechts.\n2. Spondylosis deformans.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NW-LWS-BEIDES-1",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-lws-funktion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "999999999056",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrose L4/L5."
+    },
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L4/L5 um 5 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Anterolisthese L4/L5 um 5 mm.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Anterolisthese L4/L5 um 5 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Anterolisthese L4/L5 um 5 mm.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Anterolisthese L4/L5 um 5 mm."
+  },
+  {
+   "id": "NW-LWS-BEIDES-1-KP",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-lws-funktion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "999999999056",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrose L4/L5."
+    },
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L4/L5 um 5 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Osteochondrose L4/L5. Anterolisthese L4/L5 um 5 mm.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Anterolisthese L4/L5 um 5 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NW-LWS-OSTEOCHONDROSE-2",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-lws-funktion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "999999999056",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Osteochondrose L5/S1."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums L5/S1 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L5/S1.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Geringe Verschmälerung des Intervertebralraums L5/S1 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion. Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Osteochondrose L5/S1."
+  },
+  {
+   "id": "NW-LWS-OHNE-ZUNAHME-3",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-lws-funktion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "999999999056",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L4/L5 um 5 mm ohne Aggravation in Anteflexion."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nLWS: Regelrechte Ausbiegung bei seitlichen Aufnahmen in maximaler Retro- bzw. Anteflexion.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Normal. Anterolisthese L4/L5 um 5 mm ohne Aggravation in Anteflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nAnterolisthese L4/L5 um 5 mm ohne Aggravation in Anteflexion.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NW-LWS-ZUNAHME-4",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-lws-funktion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "999999999056",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Anterolisthese L4/L5 um 5 mm, in Anteflexion 8 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form und Größe regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die kortikalen Randkonturen sind einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nBandscheibenfächer: Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.\nBewegungsdiagramm: Anterolisthese L4/L5 um 5 mm, in Anteflexion 8 mm.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nAnterolisthese L4/L5 um 5 mm, in Anteflexion 8 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NW-LWS-EINGESCHRAENKT-5",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-lws-funktion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "lwsmf",
+     "text": "LWS mit Funktionaufnahmen",
+     "appc": "1.0.0.5-3-3",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "funktionsaufnahmen_der_lendenwirbelsäule",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1,
+     "accession": "999999999056",
+     "mammo": null
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteochondrose L4/L5."
+    },
+    {
+     "art": "diktat",
+     "text": "Eingeschränkte Beweglichkeit in Anteflexion."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Eingeschränkte Beweglichkeit in Anteflexion.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Lendenwirbelsäule in 2 Ebenen mit Funktionsaufnahmen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Verschmälerung des Intervertebralraums L4/L5 mit Sklerosierung der Deck- und Grundplatten. Ansonsten die kortikalen Randkonturen einschließlich der Grund- und Deckplatten glatt und scharf abgrenzbar.\nLWS: Keine pathologischen Ventral- oder Dorsalverlagerungen einzelner Wirbelkörper.\nBewegungsdiagramm: Eingeschränkte Beweglichkeit in Anteflexion.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\n1. Osteochondrose L4/L5.\n2. Eingeschränkte Beweglichkeit in Anteflexion."
+  },
+  {
+   "id": "NW-MAMMO-ERWAEHNT-1",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-sono-solide"
+   ],
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "2024-09-24",
+    "kurz": "MAMS",
+    "text": "Mammographie Screening\n\nInspektion und Palpation: Unauffällig.\n\nMammographie: Glatt begrenzte Rundschatten beidseits unverändert. Keine suspekten Verkalkungen.\n\nSonographie: Keine sonographische Entsprechung zu den mammographisch stationären Herdbefunden. Keine soliden oder zystischen Läsionen. Keine pathologischen, axillären Lymphknoten.\n\nErgebnis:\nGrößenstationäre benigne Herdbefunde beidseits.\nACR 2, BIRADS 2"
+   },
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 24.09.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Glatt begrenzte Rundschatten beidseits unverändert. Keine suspekten Verkalkungen.\n\nSonographie: Keine sonographische Entsprechung zu den mammographisch stationären Herdbefunden. Keine soliden oder zystischen Läsionen. Keine pathologischen, axillären Lymphknoten.\n\n## Ergebnis\nGrößenstationäre benigne Herdbefunde beidseits.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 24.09.2024 unveränderter Befund. Glatt begrenzte Rundschatten beidseits unverändert. Keine suspekten Verkalkungen.\n\nSonographie: Keine sonographische Entsprechung zu den mammographisch stationären Herdbefunden. Keine soliden oder zystischen Läsionen. Keine pathologischen, axillären Lymphknoten.\n\n## Ergebnis\nGrößenstationäre benigne Herdbefunde beidseits.\nACR: 2\nBIRADS: 2"
+  },
+  {
+   "id": "NW-MAMMO-NARBE-2",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-sono-solide"
+   ],
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "2024-09-24",
+    "kurz": "MAMS",
+    "text": "Mammographie Screening\n\nInspektion und Palpation: Blande Narbe rechts bei Zustand nach Mammakarzinom.\n\nMammographie: Benigne Verkalkungen links.\n\nSonographie: Verkalkte Narbenzone rechts. Kein Nachweis solider oder zystischer Läsionen. Physiologische axilläre Lymphknoten beidseits.\n\nErgebnis:\nBenigne Verkalkungen.\nACR 2, BIRADS 2"
+   },
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 24.09.2024 übernommen – bitte prüfen\nInspektion und Palpation: Blande Narbe rechts bei Zustand nach Mammakarzinom.\n\nMammographie: Benigne Verkalkungen links.\n\nSonographie: Verkalkte Narbenzone rechts. Kein Nachweis solider oder zystischer Läsionen. Physiologische axilläre Lymphknoten beidseits.\n\n## Ergebnis\nBenigne Verkalkungen.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Blande Narbe rechts bei Zustand nach Mammakarzinom.\n\nMammographie: Im Vergleich zum 24.09.2024 unveränderter Befund. Benigne Verkalkungen links.\n\nSonographie: Verkalkte Narbenzone rechts. Kein Nachweis solider oder zystischer Läsionen. Physiologische axilläre Lymphknoten beidseits.\n\n## Ergebnis\nBenigne Verkalkungen.\nACR: 2\nBIRADS: 2"
+  },
+  {
+   "id": "NW-MAMMO-WEITERE-3",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-sono-solide"
+   ],
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "2024-09-24",
+    "kurz": "MAMS",
+    "text": "Mammographie Screening\n\nInspektion und Palpation: Unauffällig.\n\nMammographie: Rundschatten links.\n\nSonographie: Fibroadenom links bei 3 Uhr 8 mm. Kein Nachweis weiterer solider oder zystischer Läsionen.\n\nErgebnis:\nFibroadenom links.\nACR 2, BIRADS 2"
+   },
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 24.09.2024 übernommen – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Rundschatten links.\n\nSonographie: Fibroadenom links bei 3 Uhr 8 mm. Kein Nachweis weiterer solider oder zystischer Läsionen.\n\n## Ergebnis\nFibroadenom links.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 24.09.2024 unveränderter Befund. Rundschatten links.\n\nSonographie: Fibroadenom links bei 3 Uhr 8 mm. Kein Nachweis weiterer solider oder zystischer Läsionen.\n\n## Ergebnis\nFibroadenom links.\nACR: 2\nBIRADS: 2"
+  },
+  {
+   "id": "NW-MAMMO-HERD-4",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-sono-solide"
+   ],
+   "leistungen": [
+    {
+     "kurz": "MAMS",
+     "text": "Mammographie Screening",
+     "vorlage": "mammographie_beidseits",
+     "mammo": "screening"
+    },
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fibroadenom links bei 3 Uhr."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "2024-09-24",
+    "kurz": "MAMS",
+    "text": "Mammographie Screening\n\nInspektion und Palpation: Unauffällig.\n\nMammographie: Glatt begrenzte Rundschatten beidseits unverändert. Keine suspekten Verkalkungen.\n\nSonographie: Keine sonographische Entsprechung zu den mammographisch stationären Herdbefunden. Keine soliden oder zystischen Läsionen. Keine pathologischen, axillären Lymphknoten.\n\nErgebnis:\nGrößenstationäre benigne Herdbefunde beidseits.\nACR 2, BIRADS 2"
+   },
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 24.09.2024 übernommen – bitte prüfen\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Glatt begrenzte Rundschatten beidseits unverändert. Keine suspekten Verkalkungen. Fibroadenom links bei 3 Uhr.\n\nSonographie: Keine zystischen Läsionen. Keine pathologischen, axillären Lymphknoten.\n\n## Ergebnis\n1. Größenstationäre benigne Herdbefunde beidseits.\n2. Fibroadenom links bei 3 Uhr.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Glatt begrenzte Rundschatten beidseits unverändert. Keine suspekten Verkalkungen. Fibroadenom links bei 3 Uhr.\n\nSonographie: Keine zystischen Läsionen. Keine pathologischen, axillären Lymphknoten.\n\n## Ergebnis\n1. Größenstationäre benigne Herdbefunde beidseits.\n2. Fibroadenom links bei 3 Uhr.\nACR: 2\nBIRADS: 2"
+  },
+  {
+   "id": "NW-MAMMO-ZYSTE-5",
+   "herkunft": "kaiscribe-normalsaetze-weg-n1 (#985), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nw-sono-solide"
+   ],
+   "leistungen": [
+    {
+     "kurz": "MASO",
+     "text": "Mammasonographie beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "modalitaet": "Sono"
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie: Einfache Zyste rechts 8 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Einfache Zyste rechts 8 mm.\n\n## Ergebnis\nEinfache Zyste rechts 8 mm.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
   }
  ]
 }

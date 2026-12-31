@@ -2,7 +2,7 @@
 
 Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widersprechender Normalsatz der Vorlage erkannt und nach der KI eingeschränkt (Befund im Befundtext, Ergebnis nennt ihn), – = die Vorlage hat für diesen Befund keinen widersprechenden Normalsatz (Ergebnis trotzdem geprüft), ✗ = Fehler, leer = Kategorie passt nicht zur Region. Gegenprobe je Vorlage (ohne bzw. mit verneintem Befund): Text Zeichen für Zeichen unverändert.
 
-**105 Vorlagen/Bausteine · 1110 Kombinationen · ✓ 762 · – 348 · ✗ 0 · Gegenproben 216/216 unverändert · Web = EXE: ja**
+**105 Vorlagen/Bausteine · 1110 Kombinationen · ✓ 756 · – 354 · ✗ 0 · Gegenproben 216/216 unverändert · Web = EXE: ja**
 
 | Vorlage | fibroostose | exostose | osteophyt | arthrose | spondylose | osteochondrose | spondylarthrose | unkovertebralarthrose | baastrup | dish | verkalkung | chondrokalzinose | accessorium | enostose | zyste | fraktur | fehlstellung | osteopenie | skoliose | sklerose |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | funktionsaufnahmen_der_halswirbelsäule | ✓ |  |  |  | – | – | – | – |  |  |  |  |  | – | – | ✓ |  | – | ✓ | – |
 | brustwirbelsäule_in_2_ebenen | ✓ |  |  |  | ✓ | ✓ | – |  |  | ✓ |  |  |  | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |
 | lendenwirbelsäule_in_2_ebenen | ✓ |  |  |  | ✓ | ✓ | ✓ |  | ✓ | ✓ |  |  |  | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |
-| funktionsaufnahmen_der_lendenwirbelsäule | – |  |  |  | – | ✓ | – |  | – | – |  |  |  | – | – | – |  | – | – | – |
+| funktionsaufnahmen_der_lendenwirbelsäule | – |  |  |  | – | – | – |  | – | – |  |  |  | – | – | – |  | – | – | – |
 | beckenübersicht_stehend | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | iliosakralgelenke_a-p | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | kreuzbein_und_steißbein_in_2_ebenen | – | – | ✓ | ✓ |  |  |  |  |  |  | – |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
@@ -50,7 +50,7 @@ Automatisch erzeugt von `tests/offline/widerspruch_matrix_test.py`. ✓ = widers
 | mittelfuß_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | vorfuß_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | zehe_in_2_ebenen | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | ✓ |  | – | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| abdomen_im_stand | ✓ |  |  |  | ✓ | ✓ | – |  | ✓ | ✓ |  |  |  | – | – | ✓ |  | – | – | – |
+| abdomen_im_stand | – |  |  |  | – | – | – |  | – | ✓ |  |  |  | – | – | – |  | – | – | – |
 | abdomen_im_liegen | ✓ |  |  |  | ✓ | ✓ | – |  | ✓ | ✓ |  |  |  | – | – | ✓ |  | – | – | – |
 | intravenöses_urogramm | ✓ |  |  |  | ✓ | ✓ | – |  | ✓ | ✓ |  |  |  | – | – | ✓ |  | – | – | – |
 | mr_des_thorax: | ✓ | ✓ |  |  |  |  |  |  |  |  | – |  |  | – | – | ✓ | ✓ | – |  | – |

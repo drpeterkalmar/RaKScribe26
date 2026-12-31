@@ -959,6 +959,8 @@ export function widSeite(t: string): string {
 }
 function widBetrifft(sg: Set<string>, b: WiderspruchBefund): boolean {
   const fg = new Set(b.gruppen);
+  // kaiscribe-normalsaetze-weg-n1: Zwerchfell/Herz/Mediastinum sind keine Knochen – Befund ohne erkannte Lage trifft sie nicht
+  if (sg.size === 1 && sg.has('thoraxorgane')) return fg.has('thoraxorgane');
   if (b.global || sg.size === 0) return true;
   const sgSpez = [...sg].filter(x => !WID_GENERISCH.has(x));
   const fgSpez = [...fg].filter(x => !WID_GENERISCH.has(x));

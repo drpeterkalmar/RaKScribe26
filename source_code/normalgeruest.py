@@ -3709,7 +3709,8 @@ _NSR_THEMEN = [(re.compile(n, re.I), re.compile(b, re.I)) for n, b in (
      r"weichteil\w*\s*(?:schwellung|verdick|ödem|verkalk|emphysem)|schwellung|ödem(?!at)|hämatom|serom|abszess|imbibier|"
      r"phlegmon|lipom|ganglion|raumforderung|hernie|tophus|tophi|fremdkörper"),
     (r"verkalkung|kalkdepot", r"verkalk|kalzifi|calcarea|kalkdepot|kalkeinlager"),
-    (r"zwischenwirbelr|bandscheibenf|spatien|intervertebral",
+    (r"zwischenwirbelr|bandscheibenf(?![^.]*gleichgerichtet)|spatien|intervertebral",   # kaiscribe-normalsaetze-weg-n1: „Bandscheibenfächer:
+     #  Physiologische, gleichgerichtete Form bei beiden Beugeaufnahmen.“ beschreibt die Bewegung, nicht die Höhe
      r"osteochondros|höhenminder|bandscheibenfach\w*\s+(?:\w+\s+){0,2}(?:verschmäl|erniedrig|vermindert)|diskopath|"
      r"discopath|chondrose|vakuumphänomen"),
     (r"bewegungsdiagramm:?\s*normal|regelrechte\s+ausbiegung|normale\s+winkelverhältnisse|"
@@ -3724,6 +3725,10 @@ _NSR_THEMEN = [(re.compile(n, re.I), re.compile(b, re.I)) for n, b in (
     (r"herz-?\s*gefäßschatten|herzschatten|herz\s+(?:normal|nicht|regelrecht)",
      r"herz\w*\s*(?:verbreiter|vergrößer|grenzwertig|konfigur)|kardiomegal|aorten\w*\s*(?:elong|sklero|ektas)|"
      r"elongiert\w*\s+aorta|blutumverteil|stauung|herzschatten\s+(?:\w+\s+){0,2}(?:verbreitert|grenzwertig)"),
+    # kaiscribe-normalsaetze-weg-n1: „Zwerchfell in normaler Lage“ fällt nur bei einem Befund AM Zwerchfell (vorher zufällig über Knochenbefunde)
+    (r"zwerchfell\w*\s+in\s+normaler\s+lage", r"zwerchfell\w*[-\s]*(?:\w+\s+){0,3}?(?:hochstand|tiefstand|hoch-?stehend|tief-?stehend|höher|tiefer|"
+     r"abgeflacht|abflach|buckel|parese|lähmung|hernie|ruptur|adhäs|unscharf|verschatt|verkalk|ausziehung|zipfel)|"
+     r"(?:höher|tiefer|hoch-?|tief-?)\s*stehend\w*\s+(?:\w+\s+)?(?:hemidiaphragma|zwerchfell)|phrenikusparese|relaxatio\w*\s+diaphrag"),
     (r"deckung\s+der\s+hüftk|deckung\s+des\s+hüftk|pfannendäch|pfannendach",
      r"überdach|dysplas|pfannendach\w*\s+(?:steil|flach)|\btep\b|prothes|coxa\s+(?:valga|vara|profunda)|pincer|protrusio"),
     (r"ccd-?\s*winkel", r"coxa\s+(?:valga|vara)|ccd-?\s*winkel\w*\s+(?:\w+\s+){0,2}(?:vergrößert|vermindert|erhöht|erniedrigt)"),
@@ -3748,6 +3753,22 @@ _NSR_MARKE_KEIN = re.compile(r"^\s*([A-ZÄÖÜ][\wäöüß-]{3,30}):\s*(?:kein|k
                              r"unauffällig)\s*\.?\s*$", re.I)
 
 
+# kaiscribe-normalsaetze-weg-n1 (#985): eine Listhese allein sagt nichts über die Bewegung – „Regelrechte Ausbiegung …“ und
+# „Bewegungsdiagramm: Normal.“ widersprechen ihr nur, wenn sie IN der Funktionsaufnahme gemessen ist oder dort zunimmt (so
+# auch in den Originalen: Versatz bzw. Anterolisthese ohne Aggravation neben „Bewegungsdiagramm normal“)
+_NSR_BEWEGUNG_N = re.compile(r"^\s*(?:LWS:\s*)?Regelrechte\s+Ausbiegung|Bewegungsdiagramm:?\s*normal\s*\.?\s*$", re.I)
+_NSR_GLEITEN = re.compile(r"\w*(?:gleitwirbel|olisthes)\w*", re.I)
+_NSR_IN_BEWEGUNG = re.compile(r"flexion|klination|aggrav|\bzunahme|zunehmend|verstärk|dynamisch|beugeaufnahm", re.I)
+_NSR_KEINE_ZUNAHME = re.compile(r"(?:\bkein\w*|\bohne|\bnicht)\s+(?:\w+\s+){0,3}?(?:aggrav|zunahme|zunehm|verstärk|änderung|dynami)|"
+                                r"\b(?:unverändert|konstant|gleichbleibend|stabil)\w*", re.I)
+
+
+def _listhese_ohne_bewegung(x, b):
+    """Normalsatz x zur Beweglichkeit neben einer Listhese b, die nicht in der Bewegung zunimmt → kein Widerspruch."""
+    return bool(_NSR_BEWEGUNG_N.search(x) and _NSR_GLEITEN.search(b)
+                and (not _NSR_IN_BEWEGUNG.search(b) or _NSR_KEINE_ZUNAHME.search(b)))
+
+
 def _thema_weg(x, befunde):
     """Regel 2c → True, wenn der Normalsatz x einem Befund im Abschnitt thematisch widerspricht."""
     if _NSR_THEMA_NICHT.search(x):
@@ -3770,6 +3791,8 @@ def _thema_weg(x, befunde):
         if not rn.search(_MARKE.sub("", x).strip() if rn.pattern.startswith("^") else x):
             continue
         for b in befunde:
+            if _listhese_ohne_bewegung(x, b) and not _bejaht(rb, _NSR_GLEITEN.sub("", b)):
+                continue
             if rb.pattern == "." or _bejaht(rb, b):
                 sb = br.wid_seite(b)
                 if xs and sb and xs != sb:
@@ -4632,10 +4655,11 @@ def funktion_auffaellig(satz):
     return bool(m) and not _FA_NEG.search(" " + s[:m.start() + 1])
 
 
-def funktionsaufnahmen_abgleich(text, diktiert):
+def funktionsaufnahmen_abgleich(text, diktiert, nur_lage=False):
     """HWS/LWS mit Funktionsaufnahmen: auffällig diktiert → „Bewegungsdiagramm: Normal.“ + „Regelrechte Ausbiegung …“ (HWS:
     „Regelrechte Stellung in maximaler …“; bei Instabilität auch Treppenphänomen/Bandscheibenfächer) weg, der diktierte Satz steht in der Zeile
-    „Bewegungsdiagramm:“. „Keine pathologischen Ventral-/Dorsalverlagerungen …“ bleibt, solange kein Gleiten diktiert ist."""
+    „Bewegungsdiagramm:“. „Keine pathologischen Ventral-/Dorsalverlagerungen …“ bleibt, solange kein Gleiten diktiert ist.
+    nur_lage (Kürzel ohne diese Regel, z. B. kp): kein Normalsatz fällt, nur die Listhese im Stand rückt aus der Zeile."""
     dik = [d.strip() if d.strip().endswith((".", "!", "?")) else d.strip() + "." for d in diktiert or () if (d or "").strip()]
     teile = _abschnitte(text)
     neu = False
@@ -4646,6 +4670,8 @@ def funktionsaufnahmen_abgleich(text, diktiert):
         hier = [d for d in dik if any(d in t["zeilen"][zi] for zi in range(1, len(t["zeilen"])))]
         auff = [d for d in hier if funktion_auffaellig(d)]
         gleit = [d for d in hier if _FA_GLEITEN.search(d) and not _FA_NEG.search(" " + d[:_FA_GLEITEN.search(d).start() + 1])]
+        if nur_lage:
+            auff = []
         # Gleiten IN Ante-/Retroflexion diktiert (nicht „ohne Aggravation …“) → auch kein „Physiologisches Treppenphänomen“
         gleit_bew = any(re.search(r"(?<![a-zäöü])(?:ante|retro|re)?(?:flexion|klination)|inklination", d, re.I)
                         and not re.search(r"(?:kein\w*|ohne)\s+(?:\w+\s+)?(?:aggravat|zunahme|verstärk|änderung)", d, re.I) for d in gleit)
@@ -4661,6 +4687,8 @@ def funktionsaufnahmen_abgleich(text, diktiert):
                 n_ = re.match(r"\s*(?:normal|Normale Winkelverhältnisse im Bereich HWK 2 bis HWK 7)(?:\.\s*|\s*$)", rest, re.I)
                 if auff and n_:
                     t["zeilen"][zi], neu = (kopf.rstrip() + " " + rest[n_.end():]).rstrip(), True
+                continue
+            if nur_lage:
                 continue
             aus, pos = [], 0
             for a, e in br.saetze_mit_lage(rest, ordinal=True):
@@ -4686,9 +4714,16 @@ def funktionsaufnahmen_abgleich(text, diktiert):
                 t["zeilen"].insert(zeile, "Bewegungsdiagramm:")
                 bef = [zi + (zi >= zeile) for zi in bef] + [zeile]
                 bef.sort()
+        if zeile is not None and not auff and "lws" in cv.regionen(t["titel"]) and re.match(    # kaiscribe-normalsaetze-weg-n1:
+                r"\s*Bewegungsdiagramm:\s*normal\b", t["zeilen"][zeile], re.I):       # Listhese im Stand gehört nicht hinter
+            fest = next((zi for zi in bef if zi != zeile and t["zeilen"][zi].strip()     # „Bewegungsdiagramm: Normal.“
+                         and not re.match(r"\s*[A-Za-zÄÖÜäöüß][\wäöüß-]*:", t["zeilen"][zi])), None)
+            for d in [x for x in dict.fromkeys(gleit) if fest is not None and x in t["zeilen"][zeile] and not _NSR_IN_BEWEGUNG.search(x)]:
+                t["zeilen"][zeile] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zeile].replace(d, "", 1)).strip()
+                t["zeilen"][fest], neu = t["zeilen"][fest].rstrip() + " " + d, True
         if zeile is not None and auff:             # diktierte Bewegung in die Zeile „Bewegungsdiagramm:“
             fest = next((zi for zi in bef if zi != zeile and not re.match(r"\s*[A-Za-zÄÖÜäöüß][\wäöüß-]*:", t["zeilen"][zi])), None)
-            for d in [x for x in gleit if x not in auff and x in t["zeilen"][zeile] and fest is not None]:
+            for d in [x for x in dict.fromkeys(gleit) if x not in auff and x in t["zeilen"][zeile] and fest is not None]:
                 t["zeilen"][zeile] = re.sub(r"[ \t]{2,}", " ", t["zeilen"][zeile].replace(d, "", 1)).strip()   # nur die
                 t["zeilen"][fest], neu = t["zeilen"][fest].rstrip() + " " + d, True      # Bewegung gehört ins Diagramm
             for d in bew:

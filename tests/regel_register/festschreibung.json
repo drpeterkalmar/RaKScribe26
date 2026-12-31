@@ -362,6 +362,9 @@
   "nur-befund-unveraendert-nachladen",
   "nur-befund-unveraendert-teil",
   "nur-befund-ziel",
+  "nw-lws-funktion",
+  "nw-sono-solide",
+  "nw-zwerchfell",
   "ohne-ki-pruefzeile",
   "panda-2sd",
   "panda-ifu",
@@ -1026,8 +1029,8 @@
    "vermerk": ""
   },
   "KP-RBFRACTURE-POSITIV": {
-   "fp": "b91c092934119074",
-   "vermerk": ""
+   "fp": "fb095bd581cf68de",
+   "vermerk": "Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: Zwerchfell und Herz bleiben neben dem Rippenverdacht"
   },
   "NBF-RH53-WS-TEILBEFUNDET": {
    "fp": "5e2ed99f02aedfd3",
@@ -2126,8 +2129,8 @@
    "vermerk": ""
   },
   "RH20-LAUFSATZ-NUMMERIERT": {
-   "fp": "06cace355c8624cb",
-   "vermerk": ""
+   "fp": "cbe5473507d07475",
+   "vermerk": "Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: Reihenfolge wie diktiert (Zwerchfell zuerst)"
   },
   "RH22-COX-KL-JE-SEITE-SENF": {
    "fp": "933607fd6da637ce",
@@ -2414,20 +2417,20 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
   },
   "A2512-RH11": {
-   "fp": "f9420adf73f52c33",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)"
+   "fp": "8cae3f5a23fc95b4",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein); Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: keine Leerzeile vor dem Bewegungsdiagramm"
   },
   "A2512-RH11-PUNKT": {
-   "fp": "2cd206a5fdba187c",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)"
+   "fp": "aa2a09276a6db683",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein); Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: keine Leerzeile vor dem Bewegungsdiagramm"
   },
   "A2512-RH11-AUFG": {
    "fp": "cbb12c888223ceaa",
    "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-RH11-NORM": {
-   "fp": "04092a19824215dc",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1"
+   "fp": "204f46b941a12f8e",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: Bandscheibenfächer bleiben neben Osteochondrose"
   },
   "A2512-HWSF": {
    "fp": "f5f5253fd29d6ff7",
@@ -2438,16 +2441,16 @@
    "vermerk": "Georg Riegler 27.12.2026 (08:24/08:26) – standardbefunde-ruecklauf-n3: Standardbefunde Becken/Hüfte, HWS/LWS-Kombinationen, Iliosakralgelenke nach seinen Antworten; Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "A2512-LWSF": {
-   "fp": "e0a386365a41106b",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein)"
+   "fp": "0d34b8eb2c0d0aaa",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 27.12.2026 (Testkorrektur 3.35.110: keine Leerzeile im Ergebnis; Prothese schränkt die andere Hüfte nicht ein); Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: keine Leerzeile vor dem Bewegungsdiagramm"
   },
   "A2512-ND-ANDERE-SEITE": {
    "fp": "982ca82e8db78b1b",
    "vermerk": ""
   },
   "GANZ-RH11": {
-   "fp": "dddb9ce952c52b24",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 08:52 (bis auf Widerruf) – kaiscribe-rho-immer-automatisch-n1: Rho-Schlussbefund kommt von selbst"
+   "fp": "c5898b3237d9ec80",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: Wirbelsäule: im Befund steht die Beschreibung, die Diagnose nur im Ergebnis (Grad nur aus dem Diktat); Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 08:52 (bis auf Widerruf) – kaiscribe-rho-immer-automatisch-n1: Rho-Schlussbefund kommt von selbst; Auftrag Peter 31.12.2026 (Karte #985) – kaiscribe-normalsaetze-weg-n1: diktierte Bewegung steht in der Zeile „Bewegungsdiagramm:“"
   },
   "GANZ-RH23": {
    "fp": "a8278cec89ce2e3e",
@@ -6875,6 +6878,66 @@
   },
   "GANZ-ORDI-RIPPEN": {
    "fp": "0241e0d18e6293f8",
+   "vermerk": ""
+  },
+  "NW-THORAX-SPONDYLOSE-1": {
+   "fp": "cd9382829a503a16",
+   "vermerk": ""
+  },
+  "NW-THORAX-SPONDYLOSE-1-KP": {
+   "fp": "16fc9fbc7368d424",
+   "vermerk": ""
+  },
+  "NW-THORAX-RIPPE-2": {
+   "fp": "743f6d5e5b16efc0",
+   "vermerk": ""
+  },
+  "NW-THORAX-ZWERCHFELL-3": {
+   "fp": "34966c9e2151f563",
+   "vermerk": ""
+  },
+  "NW-LWS-BEIDES-1": {
+   "fp": "29587f983d4d19c4",
+   "vermerk": ""
+  },
+  "NW-LWS-BEIDES-1-KP": {
+   "fp": "0d582d8511d274f1",
+   "vermerk": ""
+  },
+  "NW-LWS-OSTEOCHONDROSE-2": {
+   "fp": "0dde545ed9a0b971",
+   "vermerk": ""
+  },
+  "NW-LWS-OHNE-ZUNAHME-3": {
+   "fp": "44b11b1457f49bba",
+   "vermerk": ""
+  },
+  "NW-LWS-ZUNAHME-4": {
+   "fp": "f32912e69030b1c9",
+   "vermerk": ""
+  },
+  "NW-LWS-EINGESCHRAENKT-5": {
+   "fp": "9d0ccc1fd573aa48",
+   "vermerk": ""
+  },
+  "NW-MAMMO-ERWAEHNT-1": {
+   "fp": "d64d3df3f46c8fd4",
+   "vermerk": ""
+  },
+  "NW-MAMMO-NARBE-2": {
+   "fp": "61c21262f0ff7b9f",
+   "vermerk": ""
+  },
+  "NW-MAMMO-WEITERE-3": {
+   "fp": "21d3a382c87f8e44",
+   "vermerk": ""
+  },
+  "NW-MAMMO-HERD-4": {
+   "fp": "96b0bb2302085b88",
+   "vermerk": ""
+  },
+  "NW-MAMMO-ZYSTE-5": {
+   "fp": "88aa19f06f18c597",
    "vermerk": ""
   }
  },

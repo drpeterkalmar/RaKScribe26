@@ -3435,8 +3435,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                                               geschuetzt=[_um(s.text, um) for s in D if s.herkunft != "senf"]
                                               + [op[2] for op in ops if op[0] == "ersetzen" and op[2]] + trotz + sk_saetze,
                                               entschieden=entschieden)
-    if _ansage_an(kuerzel):                    # RH11 (Georg 25.12.2026): auffällige Funktionsaufnahmen ↔ Normalsätze
-        dik_an = [schreibweisen_nb(_um(s.text, um)) for s in D]
+    dik_an = [schreibweisen_nb(_um(s.text, um)) for s in D]
+    if not _ansage_an(kuerzel):                # kaiscribe-normalsaetze-weg-n1: „Bewegungsdiagramm: Normal.“ bleibt, Listhese in den Text
+        intern_neu = ng.funktionsaufnahmen_abgleich(intern_neu, dik_an, nur_lage=True)
+    else:                                      # RH11 (Georg 25.12.2026): auffällige Funktionsaufnahmen ↔ Normalsätze
         intern_neu = ng.herz_abgleich(ng.funktionsaufnahmen_abgleich(intern_neu, dik_an), dik_an)
     st.vorbefund_nachladen = bool(vb_info.get("nachladen"))
     if st.vorbefund_nachladen:
@@ -3669,15 +3671,38 @@ def komposita(text):
 _ZYSTE_DIKT = re.compile(r"zyste|zystisch|zysten", re.I)
 _SOLIDE_DIKT = re.compile(r"fibroadenom|\bherd|herdbefund|solide|\bläsion|raumforderung|(?<!lymph)knoten|tumor|karzinom|lipom|papillom", re.I)
 _VERNEINT_DIKT = re.compile(r"^\s*(?:kein|keine|ohne)\b|kein\w*\s+(?:nachweis|hinweis|anhalt)", re.I)
+# kaiscribe-normalsaetze-weg-n1 (#985): verneint auch mitten im Satz/hinter „Sonographie:“ („Keine sonographische Korrelation zu
+# den … Herdbefunden“); Vorgeschichte („Zustand nach Mammakarzinom“, „Mutter an … erkrankt“) ist kein Herd von heute
+_SONO_NEG_VOR = re.compile(r"(?<![\wäöüß])(?:kein\w*|ohne|nicht|ausschluss)(?![\wäöüß])[^.;]*$", re.I)
+_SONO_NEG_ENDE = re.compile(r"(?:^|\W)(?:,|jedoch|aber|sondern|allerdings|hingegen|sowie\s+(?:ein|mehrere))\s", re.I)
+_SONO_NEG_NACH = re.compile(r"^[^.;,]{0,60}\bnicht\s+(?:nachzuweisen|nachweisbar|abgrenzbar|erkennbar|darstellbar)", re.I)
+_SONO_VORGESCHICHTE = re.compile(r"(?:zustand nach|z\.?\s?n\.?|\bnach|status post|anamnes\w*|familiär\w*|mutter|schwester|tante|großmutter)"
+                                 r"\s[^.;,]{0,50}$", re.I)
+
+
+def _sono_bejaht(rx, satz):
+    """Trifft rx im Satz einen Befund von heute (weder verneint noch Vorgeschichte)?"""
+    s = satz or ""
+    for m in rx.finditer(s):
+        vor = s[:m.start()]
+        neg = _SONO_NEG_VOR.search(vor)
+        if neg and not _SONO_NEG_ENDE.search(neg.group(0)) or _SONO_NEG_NACH.search(s[m.end():]):
+            continue
+        if re.match(r"karzinom|tumor", m.group(0), re.I) and _SONO_VORGESCHICHTE.search(vor):
+            continue
+        return True
+    return False
+
+
 _SOL_ZYS = re.compile(r"(solide[rn]?) (?:oder|und|bzw\.?) (zystische[rn]?) (Läsionen|Raumforderung(?:en)?)", re.I)
 
 
 def _sono_widerspruch(zeilen):
     """Zeilen eines Befund-Abschnitts → Zeilen; Normalsatz-Teil „solider oder zystischer …“ passend zum Diktat kürzen."""
     rest = [s for z in zeilen for s in re.split(r"(?<=[.!?])\s+", z)
-            if not _SOL_ZYS.search(s) and not _VERNEINT_DIKT.search(s)]
-    zys = any(_ZYSTE_DIKT.search(s) for s in rest)
-    sol = any(_SOLIDE_DIKT.search(s) for s in rest)
+            if not _SOL_ZYS.search(s)]
+    zys = any(_sono_bejaht(_ZYSTE_DIKT, s) for s in rest)
+    sol = any(_sono_bejaht(_SOLIDE_DIKT, s) for s in rest)
     if not (zys or sol):
         return zeilen
     aus = []
@@ -3685,6 +3710,8 @@ def _sono_widerspruch(zeilen):
         teile = []
         for s in re.split(r"(?<=[.!?])\s+", z):
             m = _SOL_ZYS.search(s)
+            if m and re.search(r"(?<![\wäöüß])weitere\w*(?![\wäöüß])", s[:m.start()], re.I):
+                m = None               # „kein Nachweis weiterer solider oder zystischer Läsionen“ nimmt den Herd schon aus
             if m and zys and sol:
                 s = re.sub(r"\s*(?:ohne Nachweis|kein Nachweis einer?) " + re.escape(m.group(0)) + r"(?: oder (\w+))?",
                            lambda n: (" ohne Nachweis von " + n.group(1)) if n.group(1) else "", s)

@@ -5074,7 +5074,7 @@
    "status": "ergänzt",
    "pruefwort": {
     "source_code/normalgeruest.py": [
-     "def funktionsaufnahmen_abgleich(text, diktiert):"
+     "def funktionsaufnahmen_abgleich(text, diktiert"
     ]
    },
    "nur_rg": "kp-Weg nur mit Peters Wort – Schalter nur_befund_regeln.json → ansage_ueberall nur rg"
@@ -8092,6 +8092,58 @@
    "pruefwort": {
     "source_code/nur_befund.py": [
      "_tep_normalsatz"
+    ]
+   }
+  },
+  {
+   "id": "nw-zwerchfell",
+   "titel": "Zwerchfell-, Herz- und Mediastinumsatz im Thorax bleiben neben einem Knochenbefund (Spondylose, Rippe) stehen; der Zwerchfellsatz fällt nur bei einem Befund am Zwerchfell.",
+   "quelle": "Auftrag Peter 31.12.2026 (Kanban #985) – kaiscribe-normalsaetze-weg-n1; Beleg: Befunde Georg Riegler 11/2026 behalten diese Sätze",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "",
+   "pruefwort": {
+    "source_code/befund_regeln.py": [
+     "_WID_THORAXORGANE"
+    ],
+    "web_app/src/befundRegeln.ts": [
+     "thoraxorgane"
+    ],
+    "vorlagen_vorrang.json": [
+     "thoraxorgane"
+    ]
+   }
+  },
+  {
+   "id": "nw-lws-funktion",
+   "titel": "LWS mit Funktionsaufnahmen: Osteochondrose oder Listhese ohne Zunahme in der Bewegung lässt „Regelrechte Ausbiegung“, „Bandscheibenfächer“ und „Bewegungsdiagramm: Normal“ stehen; auffällige Funktionsaufnahme bleibt wie bisher (Regel rh11-funktion-auffaellig).",
+   "quelle": "Auftrag Peter 31.12.2026 (Kanban #985) – kaiscribe-normalsaetze-weg-n1; Beleg: Befunde Georg Riegler 11/2026 behalten diese Sätze",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "_listhese_ohne_bewegung"
+    ],
+    "satz_bibliothek.json": [
+     "gleichgerichtet"
+    ],
+    "widerspruch_zuordnung.json": [
+     "gleichgerichtete form"
+    ]
+   }
+  },
+  {
+   "id": "nw-sono-solide",
+   "titel": "Mamma-Sonographie: „solider oder zystischer Läsionen“ wird nur gekürzt, wenn ein Herd bzw. eine Zyste wirklich beschrieben ist – nicht bei verneinter Erwähnung, Vorgeschichte oder „weiterer“.",
+   "quelle": "Auftrag Peter 31.12.2026 (Kanban #985) – kaiscribe-normalsaetze-weg-n1; Beleg: Befunde Georg Riegler 11/2026 behalten diese Sätze",
+   "datum": "2026-12-31",
+   "status": "ergänzt",
+   "nur_rg": "Mammo/Mamma-Sono bleibt für kp im Kompakt-Weg (Peter 16./17.12.2026, siehe NB-MAMMO-KP-AUS); die Regel wirkt nur in der Nur-Befund-Kette.",
+   "pruefwort": {
+    "source_code/nur_befund.py": [
+     "_sono_bejaht",
+     "_SONO_VORGESCHICHTE"
     ]
    }
   }

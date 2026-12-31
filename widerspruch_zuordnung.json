@@ -21,6 +21,7 @@
    "normal": [
     {"r": "^(?:columna \\w+: )?(normale|harmonische|physiologische|regelrechte)\\b.*\\b(lordose|kyphose|krümmung|haltung)", "t": ["haltung"], "weich": ["skoliose"]},
     {"r": "normaler achsenverlauf|achsengerechte stellung", "t": ["haltung", "skoliose"]},
+    {"r": "^(?:bandscheibenfächer: )?physiologische, gleichgerichtete form", "t": []},
     {"r": "^((?:die )?(?:[hbl]wk|(?:hals|brust|lenden)?wirbelkörper)(?: sind)?) nach [^.]*regelrecht", "f": [["anzahl", "Anzahl", "Anzahl"], ["form", "Form", "Form"], ["groesse", "Größe", "Größe"], ["stellung", "Stellung", "Stellung zueinander"]], "satz": "\\1 nach {} regelrecht."},
     {"r": "^alle wirbelkörper von normaler (form|höhe)", "f": [["form", "Form", "Form"], ["groesse", "Höhe", "Höhe"]], "satz": "Alle Wirbelkörper von normaler {}."},
     {"r": "^(anzahl|höhe)\\b.* der lendenwirbelkörper regelrecht", "f": [["anzahl", "Anzahl", "Anzahl"], ["groesse", "Höhe", "Höhe"]], "satz": "{} der Lendenwirbelkörper regelrecht."},

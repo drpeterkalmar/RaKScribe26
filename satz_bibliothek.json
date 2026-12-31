@@ -6860,14 +6860,14 @@
     "randkonturen sind einschließlich der grund",
     "abschlussplatten",
     "kein nachweis von dis[ck]opath",
-    "bandscheibenf[aä]cher"
+    "bandscheibenf[aä]cher(?![^.]*gleichgerichtet)"
    ],
    "d": [
     "zwischenwirbelr[aä]um",
     "bandscheibenr[aä]um",
     "spatien intervertebral",
     "kein nachweis von dis[ck]opath",
-    "bandscheibenf[aä]cher"
+    "bandscheibenf[aä]cher(?![^.]*gleichgerichtet)"
    ],
    "s": [
     "randkonturen",
