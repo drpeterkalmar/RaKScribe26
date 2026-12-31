@@ -1,4 +1,4 @@
-# Nervensonographie: jede Seite für sich, jeder Satz an seinen Ort (kaiscribe-nerven-diagnose-n2, 31.12.2026)
+# Nervensonographie: jede Seite für sich, jeder Satz an seinen Ort (v3.35.130, kaiscribe-nerven-diagnose-n2, 31.12.2026)
 
 Auftrag: Georg Riegler, 31.12.2026, vier korrigierte Übungsfälle (RH1 bis RH4 vom 27.09.). Gilt nur in der Übung. Der Ordi-Tausch am 04.01.2027 und dessen Version sind nicht berührt.
 
