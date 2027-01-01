@@ -1,6 +1,6 @@
 # Bericht kaiscribe-birads-auswahl-n2 (31.12.2026)
 
-Menü auch bei „Herdläsion“ und vielen weiteren Wörtern, Hörfehler „Herdlesion“, neues Merkmal „Verlauf“. Nur Übung, nur rg. **Gebaut (Version 3.35.131), noch nicht in der Übung** (Folgeauftrag `kaiscribe-birads-auswahl-n2-einspielen`). kp und Ordi unverändert.
+Menü auch bei „Herdläsion“ und vielen weiteren Wörtern, Hörfehler „Herdlesion“, neues Merkmal „Verlauf“. Nur Übung, nur rg. **Seit 01.01.2027 02:19 in der Übung (Version 3.35.131).** kp und Ordi unverändert.
 
 ## Warum bei RH19 kein Menü kam
 „Herdlesion“ wurde falsch geschrieben, und auch das richtige Wort „Herdläsion“ stand nicht in der Auslöserliste.
@@ -25,10 +25,19 @@ Bewusst ohne Menü: Ölzyste und einfache Zyste, Narbe, Hautfibrom, Hämatom/Ser
 - **Nicht gelaufen** (leichte Spur, kein Browser): Browser-Probe PC und Handy (`e2e_birads.py`, um RH19 und Verlauf erweitert: H1, H2) und die volle Freigabe. Beides im Folgeauftrag.
 - Keine KI-Kosten.
 
+## Einspielen und Beleg (`kaiscribe-birads-auswahl-n2-einspielen`, 01.01.2027)
+- Browser-Probe `e2e_birads.py` PC und Handy: 44/44 grün, H1 und H2 auf Anhieb; am Handy nichts seitlich hinaus.
+- Freigabe 3.35.131 (Commit 34b7844) 01:56 grün: Soll EXE 1632/1632, Browser 1109/1109, Qualitäts- und VM-Gate grün. Beleg im Zweig `freigabe-3.35.131`.
+- Release „Latest“ 02:04, eingespielt 02:06–02:19 nach fast 5 Stunden ohne Eingabe. Gesichert unter `sicherung\vor-3.35.131`, 122 Prüfsummen vorher = nachher.
+- Merkmal-Datei danach getauscht, sha256 `65bfb719…`, alte in `sicherung\vor-3.35.131\daten`.
+- Beleg an der laufenden Übung (speichernde Aufrufe abgefangen): RH19 vom 17.12. öffnet mit Knopf „ein“; Pflichtdiktat → „Herdläsion“, Menü, „neu aufgetreten“ markiert; „größenprogredient“ angetippt und wörtlich zurückgenommen. Verschattung, Papillom, Distorsion mit Menü; Familienanamnese und Verneinung ohne. kp ohne Knopf und Menü. Eingaben vorher = nachher.
+- Nicht enthalten: 3.35.132 bis 3.35.134 (Nervenschall, Zusatzdiktat) kamen während der Freigabe bzw. waren beim Start noch rot; sie haben eigene Läufe.
+- Aufgefallen an RH19, nicht geändert: Neben der neuen Herdläsion bleiben „Sonographie: Beidseits keine Auffälligkeiten.“ und im Ergebnis „Unauffälliger Befund.“ stehen.
+
 ## Abschluss
-Es ist gebaut, aber noch nicht in der Übung. Es fehlt die Probe an PC und Handy, dann wird es eingespielt; die Meldung kommt hierher.
-Bei der Mammographie kam kein Menü, weil „Herdläsion“ nicht erkannt und als „Herdlesion“ geschrieben wurde. Beides ist behoben.
-Das Menü kommt dann auch bei Herdläsion, Formation, knotiger Struktur, Verschattung, Blastomschatten, Tumor, Papillom, Lipom, Verkalkungsgruppe und Distorsion.
-Neu im Menü ist „Verlauf“: neu aufgetreten, größenkonstant, größenprogredient, größenregredient.
-Der Knopf „BI-RADS ein/aus“ steht neben „Aufnahme starten“, gleich beim Öffnen eines Brustfalls.
-Offen: Bei einfachen Zysten, Narben und Hämatomen kommt kein Menü. Normalsätze und Ergebnis ändern sich nicht von selbst.
+Es ist seit heute 02:19 in der Übung, bitte die Seite neu laden. An RH19 geprüft.
+Das Menü kommt jetzt auch bei Herdläsion, Formation, knotiger Struktur, Verschattung, Blastomschatten, Tumor, Papillom, Lipom, Verkalkungsgruppe und Distorsion.
+Neu darin ist „Verlauf“: neu aufgetreten, größenkonstant, größenprogredient, größenregredient.
+Der Knopf „BI-RADS ein/aus“ steht neben „Aufnahme starten“.
+Offen: Kein Menü bei einfachen Zysten, Narben und Hämatomen.
+Bitte beachten: Bei RH19 bleiben „keine Auffälligkeiten“ und „Unauffälliger Befund“ neben dem neuen Herd stehen.
