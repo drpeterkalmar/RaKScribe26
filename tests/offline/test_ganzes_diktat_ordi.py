@@ -42,7 +42,7 @@ def pruefe(x):
     f, jede = FAELLE[x[0]], x[1]
     with F._eingesetzt():
         import befund_texte as bt  # noqa: PLC0415
-        for k in ("klassifikation_erkennen", "mammo_befundkonstanz", "saetze_einordnen", "cursor_nachsatz"):   # in der Ordi aus, hier nur für den Vergleich an
+        for k in ("klassifikation_erkennen", "mammo_befundkonstanz", "saetze_einordnen", "cursor_nachsatz", "mammo_herd"):   # in der Ordi aus, hier nur für den Vergleich an
             NB.regeln()[k]["ordi"] = ["rg"]
         if not f.get("texte"):
             bt.leer = lambda _k: None                    # Soll-Fall ohne Wortlautliste geschrieben

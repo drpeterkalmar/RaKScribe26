@@ -1011,6 +1011,13 @@
    "rg"
   ]
  },
+ "mammo_herd": {
+  "_doc": "kaiscribe-mammo-herd-normalsatz-n1 (Georg Riegler 01.01.2027, Regel vom 28.12.2026: Normalsatz nie gegen den Befund): Mammographie/Mammasonographie – ist eine Auffälligkeit diktiert (dieselben Auslöser wie birads_auswahl), weichen nicht diktierte Normalsätze derselben Seite in Befund und Ergebnis, der Herd steht im Ergebnis, ein übernommener BI-RADS-Wert wird geleert; Hinweis „BI-RADS bitte diktieren“ neben dem Befund. Diktiertes und von Hand Geändertes bleibt, ACR bleibt, nie ein Wert als Vorschlag. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus).",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": []
+ },
  "mammo_befundkonstanz": {
   "_doc": "kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026 09:33/10:03 „Bauen“): Brustfall mit Mammographie – diktierte Befundkonstanz (alle Formeln wie sonst) → „Im Vergleich zum <Datum des Vorbefunds> Befundkonstanz.“ vorn im Absatz Mammographie, danach der Vorbefund wörtlich; ein diktiertes Datum gilt, ohne Datum „zur Voruntersuchung“; nie ein Vergleich im Ergebnis, nie zwei Vergleiche. Die Zeile „Prüfen: Vorbefund vom … übernommen“ steht nie im Befund, die Herkunft klein daneben. Ohne passenden Vorbefund bleibt „Befund bitte diktieren“. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus).",
   "uebung": [

@@ -754,3 +754,253 @@ def lage(zeilen, text):
         z["nr"] = pos.get(z["satz"], 0)
         pos[z["satz"]] = z["nr"] + 1
     return [z for z in zeilen if text.count(z["satz"]) > z["nr"]]
+
+
+# ───────────── kaiscribe-mammo-herd-normalsatz-n1 (Georg Riegler 01.01.2027): Normalsätze weichen einem diktierten Herd ─────────────
+# Dieselben Auslöser wie die Auswahlzeile, ohne Katalog. Geändert wird nur NICHT Diktiertes (Vorlage, übernommener Vorbefund).
+_KEIN_WIDERSPRUCH = re.compile(r"(?<![\wäöüß])(?:ansonsten|im\s+übrigen|sonst\w*|weitere\w*|übrige\w*|zusätzlich\w*|bis\s+auf|abgesehen|außer)(?![\wäöüß])", re.I)
+_ORGAN = re.compile(r"axill|haut|(?<![\wäöüß])[ck]utis|mamille|areol|lymph|inspektion|palpation|tastbefund|implantat|prothes|pektoral|pector|thorax|milchg|gefäß|narbe", re.I)
+_G_WORT = re.compile(r"(?<![\wäöüß])(?:unauff?ällig\w*|regelrecht\w*|normal\w*|normbefund|o\.\s?B\.?)(?![\wäöüß])", re.I)
+_G_SACHE = re.compile(r"auff?älligkeit|besonderheit|malign|(?<!vor)befund|patholog|karzinom|tumor|bösartig", re.I)
+_K_HERD = r"(?<![\wäöüß])(?:(?:rund|tumor|raum)?(?:herd|formation)|läsion|raumforder|knoten|tumor|verdichtung|verschattung|solide[rnsm]?(?![\wäöüß]))"
+_K_SACHE = {"herd": _K_HERD, "nonmass": _K_HERD, "kalk": r"kalk|kalzifik", "asymmetrie": r"asymmetri", "architektur": r"architektur|distorsion"}
+_K_KOPF = re.compile(r"(?<![\wäöüß])(?P<neg>ohne|kein\w*)(?![\wäöüß])(?P<nw>\s+(?:sicher\w*\s+|eindeutig\w*\s+)?(?:Nachweis|Hinweise?n?|Anhalt\w*|Zeichen)(?![\wäöüß])(?:\s+(?:auf|für|von|eine[rs])(?![\wäöüß]))?)?\s+", re.I)
+_K_TRENN = re.compile(r"\s*,(?!\d)\s*(?:(?:und|oder|sowie|noch)\s+)?|\s+(?:oder|und|bzw\.?|sowie|noch)\s+", re.I)
+_K_ENDE = re.compile(r"(?:\s+(?:nachweisbar|abgrenzbar|erkennbar|sichtbar|darstellbar|vorhanden|nachzuweisen|abzugrenzen|erkennen|beidseits|bds\.?|links|rechts|mammographisch|sonographisch))+\s*$", re.I)
+_K_AUSSAGE = re.compile(r"(?<![\wäöüß])(?:frei|zart\w*|intakt\w*|glatt\w*|symmetrisch\w*|ohne|kein\w*)(?![\wäöüß])", re.I)
+_FUELL = re.compile(r"(?<![\wäöüß])(?:beidseits|bds\.?|links|rechts|linke[rnsm]?|rechte[rnsm]?|beide[rnsm]?|beiderseits|es|sich|zeigt|zeigen|findet|finden|fand|besteht|bestehen|ergibt|ergeben|ist|sind|derzeit|aktuell|weiterhin|insgesamt|auch|somit|"
+                    r"hier|dabei|in|im|an|der|die|das|den|und|sowie|mammographisch\w*|sonographisch\w*|echographisch\w*|mammae|mamma|brüsten?|brust|seiten?|mammographie|mammasonographie|sonographie|bereich)(?![\wäöüß])", re.I)
+_G_NOMEN = re.compile(r"(?<![\wäöüß])(?:\w*befund\w*|darstellung|mammogra\w*|\w*sonogra\w*|\w*parenchym\w*|drüsen\w*|mamma|mammae|brust|brüste|struktur\w*|verhältnisse|bild)(?![\wäöüß])", re.I)
+_BR_WERT = re.compile(r"(?:(?:mammo|sono)\w*-\s?)?BI-?\s?RADS\b(?:\s*[-:]?\s*(?:Kategorie|Klassifikation|Stufe|Grad|Typ)?)?\s*:?\s*(?:[0-6][abc]?|IV|V|VI|I{1,3})?(?![\wäöüß])(?:\s*(?:beidseits|bds\.?|links|rechts))?", re.I)
+_BR_ZEILE = re.compile(r"\s*BI-?\s?RADS\s*:\s*(?P<v>.*?)\s*$", re.I)
+
+
+def _leer(t):
+    return not re.sub(r"[\W_]+", "", _FUELL.sub(" ", t))
+
+
+def _satzteil_normal(t, seiten, grund):
+    """Satzteile ohne Verneinung: „Unauffälliger Befund“, „Regelrechte Darstellung des Drüsenparenchyms“ raus, Beschreibendes bleibt."""
+    out = []
+    for x in re.split(r"(,(?!\d)\s*|;\s*)", t):
+        g = _G_WORT.search(x)
+        if not g or not _trifft(x, seiten, grund) or _ORGAN.search(x) or re.match(r"[,;]", x):
+            out.append(x)
+        elif not (_G_NOMEN.search(x) or _leer(x[:g.start()] + x[g.end():])):
+            out.append(_gross(re.sub(r"\s{2,}", " ", x[:g.start()] + x[g.end():].lstrip())) if not x[:g.start()].strip() else x[:g.start()] + x[g.end():].lstrip())
+        else:
+            out.append("")
+    return re.sub(r"(?:[,;]\s*){2,}", ", ", "".join(out))
+
+
+def _trifft(t, seiten, grund=""):
+    s = _seite(t) or grund
+    return s in ("", "beidseits") or s in seiten or "beidseits" in seiten
+
+
+def normal_kuerzen(satz, arten, seiten, grund=""):
+    """Nicht diktierter Normalsatz neben einer Auffälligkeit (arten, seiten) → Satz ohne den widersprechenden Teil ("" = ganz weg)."""
+    if _KEIN_WIDERSPRUCH.search(satz) or not (_G_WORT.search(satz) or _K_KOPF.search(satz) or re.search(r"(?<![\wäöüß])weder(?![\wäöüß])", satz, re.I)):
+        return satz
+    punkt = (re.search(r"[.!?]\s*$", satz) or [""])[0].strip()
+    t = satz.rstrip()
+    t = t[:len(t) - len(punkt)] if punkt else t
+    was = re.compile("|".join(sorted({_K_SACHE[a] for a in arten})), re.I)
+    satz_s = _seite(satz) if not re.search(r"(?<![\wäöüß])links(?![\wäöüß]).*(?<![\wäöüß])rechts(?![\wäöüß])|(?<![\wäöüß])rechts(?![\wäöüß]).*(?<![\wäöüß])links(?![\wäöüß])", satz, re.I) else ""
+    if re.search(r"(?<![\wäöüß])weder(?![\wäöüß])", t, re.I):
+        return "" if was.search(t) and not _ORGAN.search(t) and _trifft(t, seiten, grund) else satz
+    stueck, pos, geaendert = [], 0, False
+    while True:
+        m = _K_KOPF.search(t, pos)
+        if not m:
+            stueck.append(("t", t[pos:]))
+            break
+        nx = _K_KOPF.search(t, m.end())
+        ende = nx.start() if nx else len(t)
+        sem = t.find(";", m.end(), ende)
+        ende = sem if sem >= 0 else ende
+        roh = t[m.end():ende]
+        schluss = re.search(r"[\s,]*(?:(?:und|sowie|oder)\s*)?$", roh).start() if nx else len(roh)
+        liste, tr, p = [], [], 0                  # Aufzählung hinter „ohne/kein“, endet vor dem nächsten eigenen Satzteil („, Axillen frei“)
+        for s in list(_K_TRENN.finditer(roh, 0, schluss)) + [None]:
+            e = s.start() if s else schluss
+            x = roh[p:e]
+            if liste and (_K_AUSSAGE.search(x) or _G_WORT.search(x) or _VERB.search(x) or _EMPF.search(x)):
+                break
+            liste.append(x)
+            tr.append(roh[e:s.end()] if s else "")
+            p = s.end() if s else schluss
+        else:
+            p = schluss
+        weiter = m.end() + (p if p >= schluss else p - len(tr[-1]))
+        nach = ""
+        e_ = _K_ENDE.search(liste[-1])
+        if e_:
+            liste[-1], nach = liste[-1][:e_.start()], liste[-1][e_.start():]
+        trifft = _trifft(t[pos:weiter], seiten, satz_s or grund)
+        weg = [trifft and not _ORGAN.search(x) and bool(was.search(x) and not re.match(r"\s*(?:einfache\w*\s+)?zystische\w*\s", x, re.I) or _G_SACHE.search(x) and not re.search(r"befund", x, re.I)
+                                                       or re.fullmatch(r"(?:[a-zäöüß]+\s+)*befund\w*\s*", x, re.I)) for x in liste]
+        vor = t[pos:m.start()]
+        if not any(weg):
+            stueck += [("t", vor), ("n", t[m.start():weiter], m)]
+        else:
+            geaendert = True
+            rest = [i for i, w in enumerate(weg) if not w]
+            stueck.append(("t", vor))
+            if rest:
+                neu = [liste[i] for i in rest]
+                if weg[0]:                        # „ohne suspekte Herde, Verkalkungen“ → „ohne suspekte Verkalkungen“, nie eine stärkere Aussage
+                    adj = re.match(r"(?:[a-zäöüß]+\s+)*", liste[0]).group(0)
+                    neu[0] = adj + neu[0] if adj and not re.match(r"[a-zäöüß]", neu[0]) else neu[0]
+                if weg[-1] and re.fullmatch(r"[a-zäöüß]+", neu[-1]):      # „zystischer oder solider Läsionen“ → „zystischer Läsionen“
+                    neu[-1] += " " + liste[-1].split()[-1]
+                if m.group("nw") or m.group("neg").lower() == "ohne" or not weg[0] \
+                        or m.group("neg").lower() == "keine" and re.match(r"[a-zäöüß]+en\s", neu[0]) and re.search(r"en\s*$", neu[0]):
+                    bind = next((x for x in reversed(tr) if x.strip(" ,")), " oder ").strip(" ,")
+                    stueck.append(("n", m.group(0) + (", ".join(neu[:-1]) + f" {bind} " if len(neu) > 1 else "") + neu[-1] + nach, m))
+        pos = weiter
+    # Reste zusammensetzen: bloßes „Beidseits“, „Es zeigt sich“ trägt nur mit Inhalt
+    out = ""
+    for i, x in enumerate(stueck):
+        if x[0] == "n":
+            kopf = out.strip(" ,;")
+            if re.match(r"ohne", x[1], re.I) and (not kopf or _leer(kopf)) and not (i and stueck[i - 1][1].strip(" ,;") == kopf and kopf and not geaendert):
+                if not x[2].group("nw"):
+                    continue                      # „ohne X“ trägt allein keinen Satz
+                out = (kopf + " " if kopf else "") + ("k" if kopf else "K") + "ein" + x[1][4:]
+            else:
+                out += x[1]
+            continue
+        neu = _satzteil_normal(x[1], seiten, satz_s or grund)
+        if neu != x[1]:
+            geaendert = True
+            s_ = re.match(r"\s*(beidseits|links|rechts)(?![\wäöüß])", x[1], re.I)
+            neu = s_.group(1) + " " if s_ and not neu.strip() and i + 1 < len(stueck) else neu
+        out += neu
+    if not geaendert:
+        return satz
+    out = re.sub(r"\s+([,;])", r"\1", re.sub(r"\s{2,}", " ", re.sub(r"(?:[,;]\s*){2,}", ", ", out))).strip(" ,;")
+    out = re.sub(r"\s+(?:und|sowie|oder|bei|mit)$", "", re.sub(r"^(?:und|sowie|oder)\s+", "", out))
+    return "" if _leer(out) else _gross(out) + punkt
+
+
+def _br_raus(satz):
+    """BI-RADS-Angabe aus einem nicht diktierten Satz nehmen; ACR bleibt."""
+    t = _BR_WERT.sub("", satz)
+    t = re.sub(r"(?:\s*[,;/]\s*|\s+(?:und|sowie|entsprechend)\s*)(?=[.,;]|$)", "", t)
+    t = re.sub(r"^\s*[,;/]\s*", "", re.sub(r"\s{2,}", " ", t)).strip()
+    return "" if _leer(t) else t
+
+
+def herd_abgleich(intern, saetze_fn, diktiert, erg_diktat=(), grund=None, hand=(), wert=False, ergaenzen=True, titel=""):
+    """Diktierte Auffälligkeit → widersprechende Normalsätze derselben Seite und ein übernommener BI-RADS-Wert weichen.
+    grund = Gerüst-Text, wenn die Grundlage von Hand geändert ist (nur dessen Sätze dürfen weichen); hand = eingefügte Sätze;
+    wert = BI-RADS diktiert; ergaenzen = Herd ins Ergebnis, wenn er dort fehlt. → (intern, [neue Zeilen], ausgelöst, Wert fehlt)"""
+    dn, en = [norm(x) for x in diktiert if norm(x)], {norm(x) for x in erg_diktat if norm(x)}
+    if not intern.strip() or not dn and grund is None:
+        return intern, [], False, False
+    ohne_kopf = {norm(re.sub(r"^\s*(?:[A-ZÄÖÜ][\wäöüß /-]{3,40}?\s*(?::|Doppelpunkt)\s*|(?:erstens|zweitens|drittens|viertens|fünftens)[\s,:]*)+", "", str(x))) for x in diktiert}
+    zu = {norm(x) for h in hand or () for y in str(h).split("\n") for x in [y] + [y[max(a, _felder(y)[1]):e] for a, e in saetze_fn(y)]} - {""}
+    gn = None if grund is None else {norm(y[max(a, _felder(y)[1]):e]) for y in grund.split("\n") for a, e in saetze_fn(y)}
+    zeilen, bloecke, akt = intern.split("\n"), [], None
+    akt = {"titel": titel, "z": [], "k": None}
+    bloecke.append(akt)
+    for z in zeilen:
+        kl = z.strip()[3:].strip().lower().rstrip(":") if z.strip().startswith("## ") else ""
+        if kl and kl not in ("befund", "ergebnis"):
+            akt = {"titel": z.strip()[3:], "z": []}
+            bloecke.append(akt)
+        akt["z"].append(z)
+    neue, aus, fehlt, out = [], False, False, []
+    for b in bloecke:
+        if not _TITEL.search(b["titel"]) or _TITEL_NIE.search(b["titel"]):
+            out += b["z"]
+            continue
+        saetze, sek = [], "befund"                # [Zeile, Anfang, Ende, Abschnitt, Satz, Seite der Zeile]
+        for i, z in enumerate(b["z"]):
+            s = z.strip()
+            if s.startswith("## "):
+                sek = "ergebnis" if s[3:].strip().lower().startswith("ergebnis") else "befund"
+                continue
+            if not s or s.startswith("⚠") or _ANGABEN.match(s):
+                continue
+            ab0 = max(_felder(z)[1], (re.match(r"\s*\d+\.\s+", z) or re.match("", z)).end())
+            zs = _seite(z[:ab0]) or _seite((re.match(r"\s*(?:\w+\s+)?(?:links|rechts|linke\w*|rechte\w*)(?:\s+\w+)?\s*:", z, re.I) or [""])[0])
+            saetze += [(i, max(a, ab0), e, sek, z[max(a, ab0):e], zs) for a, e in saetze_fn(z) if e > ab0]
+        im_text = {norm(x[4]) for x in saetze}
+
+        def dikt(n, art):
+            """Steht der Satz so im Diktat? Im Ergebnis zählt nur, was für das Ergebnis diktiert ist."""
+            if n in zu or gn is not None and n not in gn:
+                return True
+            if art == "ergebnis" and n not in dn:
+                return n in en or any(n in x for x in en)
+            return n in dn or n in ohne_kopf or any(n in x and not any(y and y != n and n in y and y in x for y in im_text) for x in dn)
+        funde = []
+        for i, a, e, art, s, zs in saetze:
+            n = norm(s)
+            if art != "befund" and any(x[3] == "befund" and norm(x[4]) == n for x in saetze):
+                continue
+            q = n and (n in dn or any((n in x or x in n) and min(len(n), len(x)) > 3 for x in dn) or any(_aehnlich(n, x) >= 0.7 for x in dn))
+            for n0, _n1, kind, _form, s0, s1 in _funde_im_satz(s) if q else []:
+                x0, x1 = _stueck(s, n0)
+                funde.append((kind, _seite(s[max(x0, s0):min(x1, s1)]) or _seite(s[s0:s1]) or _seite(s) or zs, s, art,
+                              bool(re.search(r"(?:^|\s)(?:der|die|das|dieser|diese|dieses)\s+(?:[a-zäöüß]+\s+){0,2}$", s[:n0], re.I))))
+        hand_herd = gn is not None and any(norm(x[4]) not in gn and _funde_im_satz(x[4]) for x in saetze)
+        if not funde:
+            if hand_herd and not any(re.search(r"BI-?\s?RADS\W*[0-6IV]", z, re.I) for z in b["z"]):
+                fehlt = True
+            out += b["z"]
+            continue
+        aus = True
+        genannt = {k: {f[1] for f in funde if f[0] == k and f[1]} for k, *_ in funde}
+        alt_herd = gn is not None and any(norm(x[4]) not in gn and norm(x[4]) not in dn and not any(norm(x[4]) in y for y in dn) and _funde_im_satz(x[4]) for x in saetze)
+        wert_bleibt = wert or alt_herd            # von Hand geänderte Grundlage mit Herd: der Wert dort ist gesetzt, nicht übernommen
+        gz = {z.strip() for z in (grund or "").split("\n")}
+        z_neu = list(b["z"])
+        for i, a, e, art, s, zs in sorted(saetze, key=lambda x: (-x[0], -x[1])):
+            z = z_neu[i]
+            if _BR_ZEILE.match(z):
+                if not wert_bleibt and (grund is None or z.strip() in gz):
+                    z_neu[i] = None
+                continue
+            if re.match(r"\s*ACR\s*:", z, re.I) or dikt(norm(s), art):
+                continue
+            t = s
+            if not wert_bleibt and _BR_WERT.search(t):
+                t = _br_raus(t)
+            for kind, seiten in genannt.items():
+                t = normal_kuerzen(t, [kind], seiten, zs) if t and not _ORGAN.search(z[:_felder(z)[1]]) else t    # „Inspektion und Palpation: …“ bleibt
+            if t != s:
+                z_neu[i] = (z[:a] + t + (z[e:] if t else z[e:].lstrip())).rstrip()
+                if t:
+                    neue.append(t)
+                kopf = z_neu[i][:_felder(z_neu[i])[1]] or (re.match(r"\s*\d+\.\s*", z_neu[i]) or [""])[0]
+                if not z_neu[i].strip() or z_neu[i].strip() in (kopf.strip(), "-") or _felder(z_neu[i] + " x")[1] >= len(z_neu[i].rstrip()) and z_neu[i].rstrip().endswith(":"):
+                    z_neu[i] = None
+        z_neu = [z for z in z_neu if z is not None]
+        erg = next((i for i, z in enumerate(z_neu) if z.strip().lower().rstrip(":") == "## ergebnis"), None)
+        if ergaenzen and not en and not any(f[3] == "ergebnis" for f in funde):
+            da = [z for z in z_neu[erg + 1:] if z.strip()] if erg is not None else []
+            da_f = {(k, _seite(z)) for z in da for _a, _b, k, *_ in _funde_im_satz(z)}
+            dazu = list(dict.fromkeys(f[2] for f in funde if not f[4] and (f[0], _seite(f[2])) not in da_f
+                                      and not any(norm(f[2]) in norm(z) or _aehnlich(f[2], z) >= 0.6 for z in da)))
+            if dazu:
+                if erg is None:
+                    while z_neu and not z_neu[-1].strip():
+                        z_neu.pop()
+                    z_neu += ["", "## Ergebnis"]
+                    erg = len(z_neu) - 1
+                w = next((i for i in range(erg + 1, len(z_neu)) if re.match(r"\s*(?:ACR|BI-?\s?RADS)\s*:", z_neu[i], re.I)), None)
+                w = w if w is not None else max([erg] + [i for i in range(erg + 1, len(z_neu)) if z_neu[i].strip()]) + 1
+                dazu = [_gross(x) for x in dazu]
+                z_neu[w:w] = dazu
+                neue += dazu
+        text = "\n".join(z_neu)
+        if "## Ergebnis" in text and not text.split("## Ergebnis", 1)[1].strip():
+            z_neu = text.split("## Ergebnis", 1)[0].rstrip().split("\n") + [""]
+        z_neu = re.sub(r"(?<=## Befund\n)\n+(?=[^\s#])", "", re.sub(r"\n{3,}(?=\S)", "\n\n", "\n".join(z_neu).rstrip("\n"))).split("\n") + [""] * (len(b["z"]) - len("\n".join(b["z"]).rstrip("\n").split("\n")))
+        if not wert and not any(re.search(r"BI-?\s?RADS\W*[0-6IV]", z, re.I) for z in z_neu if not z.strip().startswith("⚠")):
+            fehlt = True
+        out += z_neu
+    return "\n".join(out), neue, aus, fehlt

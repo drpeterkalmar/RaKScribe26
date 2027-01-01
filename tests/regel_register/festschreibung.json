@@ -297,6 +297,7 @@
   "lernen-w47-hws-titel",
   "listhesis-stellung-normalsatz",
   "mamma-befundkonstanz",
+  "mamma-herd-normalsatz",
   "mamma-oeffnen",
   "mammo-sono-im-befund",
   "mehrfach-untersuchung",
@@ -5614,8 +5615,8 @@
    "vermerk": ""
   },
   "BA-GRUNDSATZ": {
-   "fp": "39bcbcbc3f75ecaf",
-   "vermerk": ""
+   "fp": "606fb1fe35026c31",
+   "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   "WD-OPT-ARTERIO": {
    "fp": "853a60c453e393c7",
@@ -6670,8 +6671,8 @@
    "vermerk": ""
   },
   "MO-FREMDER-FALL-SONO": {
-   "fp": "78e828ca4944cee8",
-   "vermerk": ""
+   "fp": "c629e9034ca25e23",
+   "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   "MK-BEFUNDKONSTANZ": {
    "fp": "699d4ecee2776ba5",
@@ -6698,8 +6699,8 @@
    "vermerk": ""
   },
   "MK-HERD-DAZU": {
-   "fp": "ab1088cb18a9308d",
-   "vermerk": ""
+   "fp": "53966a2f055921ee",
+   "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   "MK-OHNE-VERGLEICH": {
    "fp": "54a717b6451deddd",
@@ -7086,12 +7087,12 @@
    "vermerk": ""
   },
   "BA-RH19-HERDLAESION": {
-   "fp": "7524c1743ca58f2f",
-   "vermerk": ""
+   "fp": "abddb6c2a7c47ad2",
+   "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   "BA-HOERFEHLER-HERDEL": {
-   "fp": "27c274ad1baf86bd",
-   "vermerk": ""
+   "fp": "14b647e442e9f0ea",
+   "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   "BA-HOERFEHLER-ORDI": {
    "fp": "6171e860201feb4f",
@@ -7252,6 +7253,34 @@
   "ZD-CURSOR-KP": {
    "fp": "1f8c609ec34f8f1f",
    "vermerk": ""
+  },
+  "MH-HERD-VORBEFUND-1": {
+   "fp": "0038b181ee140c0e",
+   "vermerk": ""
+  },
+  "MH-FREMDER-FALL-2": {
+   "fp": "dbe8a54cd38ea460",
+   "vermerk": ""
+  },
+  "MH-HERD-RECHTS-3": {
+   "fp": "911d4af4e020a89e",
+   "vermerk": ""
+  },
+  "MH-BIRADS-DIKTIERT-4": {
+   "fp": "1e986cf709fdcea3",
+   "vermerk": ""
+  },
+  "MH-ZYSTE-5": {
+   "fp": "005c0576863e7e79",
+   "vermerk": ""
+  },
+  "MH-UNAUFFAELLIG-6": {
+   "fp": "76d8c90d37ca2a5b",
+   "vermerk": ""
+  },
+  "MH-ORDI-UNVERAENDERT-7": {
+   "fp": "87b872c576b746bc",
+   "vermerk": "Georg 01.01.2027 (Brust: Normalsatz nie neben einem diktierten Herd) – kaiscribe-mammo-herd-normalsatz-n1"
   }
  },
  "entfernt": {}

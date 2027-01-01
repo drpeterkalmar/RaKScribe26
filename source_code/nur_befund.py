@@ -399,6 +399,39 @@ def birads_auswahl_an(kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
 
 
+def mammo_herd_an(kuerzel=None):
+    """kaiscribe-mammo-herd-normalsatz-n1 (Georg Riegler 01.01.2027): weichen Normalsätze und übernommener BI-RADS-Wert einem diktierten
+    Herd? Schalter mammo_herd: „uebung“ (rg), „ordi“ (leer = aus)."""
+    if ba is None or gd is None:
+        return False
+    e, u = regeln().get("mammo_herd") or {}, gd.UEBUNG.get()
+    k = str((u if isinstance(u, str) and u else None) or kuerzel or "").strip().lower()
+    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+
+
+BIRADS_FEHLT = "BI-RADS bitte diktieren"
+
+
+def mammo_herd_stand(st, intern, D, ops, um, leistungen):
+    """Schlussschritt Brust (Schalter mammo_herd): → (intern, neue Zeilen, BI-RADS fehlt). Der Hinweis steht neben dem Befund, nie darin."""
+    import voruntersuchung as vu  # noqa: PLC0415
+    mk = vu.mk
+    eigene = [s for s in D if s.herkunft not in _VORSCHLAG]
+    ers = [op[2] for op in ops if op[0] == "ersetzen" and op[2]]
+    dikt = [x for s in eigene for x in dict.fromkeys((s.text, _um(s.text, um)))] + ers
+    dikt += [mk.werte_aus_text(x)[0] for x in dikt if mk.werte_aus_text(x)[1]]
+    neu, zeilen, aus, fehlt = ba.herd_abgleich(
+        intern, br.saetze_mit_lage, dikt, [s.text for s in eigene if s.nur_ergebnis],
+        grund=(GERUEST.get() or None) if _hand_stand() else None, hand=HANDSAETZE.get() or (),
+        wert=any(mk.werte_aus_text(x)[1].get("birads") for x in dikt),
+        ergaenzen=not any(op[0] in ("streiche", "wort_weg", "erg_zeile", "nur_text") for op in ops), titel=ba.titel_ohne(leistungen))
+    if aus:
+        alt = (vu.MAMMO_PRUEF_BIRADS, vu.MAMMO_PRUEF_BIRADS_VB) + ((vu.MAMMO_PRUEF_ERG_FEHLT,) if zeilen and "## Ergebnis" in neu else ())
+        neu = "\n".join(z for z in neu.split("\n") if z.strip() not in alt)
+        st.rot = [r for r in st.rot if r.strip() not in alt]
+    return neu, zeilen, fehlt
+
+
 def mammo_konstanz_an(kuerzel=None, uebung=None):
     """kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026): Vergleichssatz mit Datum bei der Mammographie, Prüfzeile
     „Vorbefund vom … übernommen“ nie im Befund? Schalter mammo_befundkonstanz: „uebung“ (rg), „ordi“ (leer = aus)."""
@@ -3858,6 +3891,11 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if df is not None and intern_neu.strip() and ng._uebungstexte_an():      # Georg 28.12.2026: „Bild wie bei“, „Suspekt auf …“, „Kompatibel mit“, direkt
         intern_neu, f_neu, f_pz = df.anwenden(intern_neu, hf_dikt, intern, ergaenzen=not any(op[0] in ("streiche", "wort_weg", "erg_zeile") for op in ops))
         gek, nd_pz = gek + f_neu, nd_pz + f_pz
+    br_fehlt = False
+    if intern_neu.strip() and mammo_herd_an(kuerzel) and ba.ist_brust(intern_neu, leistungen):    # kaiscribe-mammo-herd-normalsatz-n1
+        intern_neu, h_neu, br_fehlt = mammo_herd_stand(st, intern_neu, D, ops, um, leistungen)
+        gek = gek + h_neu
+        br_fehlt = br_fehlt and not quitt["alle"]
     b_ohne = intern_neu
     lauf_b = _LAUF_BIRADS.get()
     b_titel = ba.titel_ohne(leistungen) if lauf_b is not None else ""
@@ -3894,6 +3932,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     st.hinweise += [h for h in st_h if h not in st.hinweise]
     if stz_an:                                 # nicht ausführbar ≠ erledigt: der Schreibraum zeigt es gelb (abgebrochen/Angabe = gewollt)
         st.klaeren = list(dict.fromkeys(st_h + [f"„{x['text'].rstrip('. ')}“: {x['grund']}" for x in st.nicht[quitt["neben"][1]:] if _OFFEN.search(x["grund"])]))
+    if br_fehlt:                               # Georg 01.01.2027: nie ein übernommener Wert neben einem Herd, nie einer als Vorschlag
+        st.hinweise += [BIRADS_FEHLT] if BIRADS_FEHLT not in st.hinweise else []
+        st.klaeren = list(dict.fromkeys(list(st.klaeren or []) + [BIRADS_FEHLT]))
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]

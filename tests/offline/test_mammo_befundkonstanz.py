@@ -98,8 +98,8 @@ check("A7 Ergebnis des Vorbefunds nur Vergleich: Aussage bleibt, kein Datum", er
 H = "Rechts oben außen neuer Herdbefund mit 6 mm."
 for reihe in ([SATZ, H], [H, SATZ]):
     s = nb(*reihe)
-    check("A8 zusätzlich diktierter Herd bleibt" + (" (vorher diktiert)" if reihe[0] == H else ""), absatz(s).startswith(NEU) and H in absatz(s) and H in erg(s)
-          and len(VGL.findall(s["text"])) == 1 and "BI-RADS nicht diktiert" in s["text"], s["text"])
+    check("A8 zusätzlich diktierter Herd bleibt" + (" (vorher diktiert)" if reihe[0] == H else ""), absatz(s).startswith(NEU) and H in absatz(s) and erg(s) == H + "\nACR: B"
+          and len(VGL.findall(s["text"])) == 1 and "BI-RADS bitte diktieren" in s["hinweise"], s["text"])   # Schalter mammo_herd (01.01.2027): Normalsatz und alter Wert weg
 s = nb("Sonographie: Im Vergleich zur Voruntersuchung größenkonstante Zyste rechts 4 mm.", SATZ)
 check("A9 selbst diktierter Vergleich in der Sonographie bleibt ganz", "Im Vergleich zur Voruntersuchung größenkonstante Zyste rechts 4 mm." in absatz(s, "Sonographie"), s["text"])
 s = nb(SATZ, leist=(MAM,))
@@ -183,7 +183,7 @@ hand = a["text"].replace("blande.", "blande (Hand).")
 s = nb(SATZ, basis=hand)
 check("E1 nochmals diktiert: ein Vergleich, Handänderung bleibt", absatz(s) == f"{NEU} Kein suspekter Herdbefund. Cutis und Subcutis blande (Hand).", s["text"])
 s = nb("Links neue Verkalkung.", basis=hand)
-check("E2 weiter diktiert: Prüfzeilen wie sonst, Hinweis bleibt", "neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund)" in s["text"] and not ZEILE.search(s["text"].replace("aus dem Vorbefund", ""))
+check("E2 weiter diktiert: Prüfzeilen wie sonst, Hinweis bleibt", "BI-RADS bitte diktieren" in s["hinweise"] and erg(s) == "Links neue Verkalkung.\nACR: B" and not ZEILE.search(s["text"])
       and any("Text stammt" in h for h in s["hinweise"]), (s["text"], s["hinweise"]))
 s = nb(basis=hand, senf=AUFF)
 check("E3 auffälliger Vorschlag kommt später: Sperre wirkt auch jetzt", "Befund bitte diktieren" in s["text"] and "Herdbefund" not in s["text"], s["text"])

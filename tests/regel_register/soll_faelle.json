@@ -60246,9 +60246,10 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "uebung": "rg",
-   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herd links, 2 Uhr, 8 mm.\n\n## Ergebnis\nHerd links, 2 Uhr, 8 mm.",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits kein Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herd links, 2 Uhr, 8 mm.\n\n## Ergebnis\nHerd links, 2 Uhr, 8 mm.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   {
    "id": "WD-OPT-ARTERIO",
@@ -79524,9 +79525,10 @@
    "art": "nurbefund",
    "kuerzel": "kp",
    "uebung": "rg",
-   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herd links, 2 Uhr, 8 mm.\n\n## Ergebnis\nHerd links, 2 Uhr, 8 mm.",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits kein Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herd links, 2 Uhr, 8 mm.\n\n## Ergebnis\nHerd links, 2 Uhr, 8 mm.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   {
    "id": "MK-BEFUNDKONSTANZ",
@@ -79853,12 +79855,13 @@
      "text": "Mammographie: Links oben außen neuer Herdbefund mit 6 mm. BI-RADS 2."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande. Links oben außen neuer Herdbefund mit 6 mm.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\n1. Unauffällige Mammae beidseits.\n2. Links oben außen neuer Herdbefund mit 6 mm.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Cutis und Subcutis blande. Links oben außen neuer Herdbefund mit 6 mm.\n\n## Ergebnis\nLinks oben außen neuer Herdbefund mit 6 mm.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 03.05.2024"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   {
    "id": "MK-OHNE-VERGLEICH",
@@ -84184,9 +84187,10 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nSonographie: Neu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nSonographie: Neu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   {
    "id": "BA-HOERFEHLER-HERDEL",
@@ -84215,9 +84219,10 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "uebung": "rg",
-   "soll": "## Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS nicht diktiert – bitte prüfen\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herdläsion rechts 10 Uhr, 9 mm.\n\n## Ergebnis\nHerdläsion rechts 10 Uhr, 9 mm.",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits kein Nachweis zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten. Herdläsion rechts 10 Uhr, 9 mm.\n\n## Ergebnis\nHerdläsion rechts 10 Uhr, 9 mm.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   {
    "id": "BA-HOERFEHLER-ORDI",
@@ -85902,6 +85907,362 @@
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": []
+  },
+  {
+   "id": "MH-HERD-VORBEFUND-1",
+   "herkunft": "kaiscribe-mammo-herd-normalsatz-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "mamma-herd-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.11.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.11.2025"
+   ]
+  },
+  {
+   "id": "MH-FREMDER-FALL-2",
+   "herkunft": "kaiscribe-mammo-herd-normalsatz-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "mamma-herd-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "vorbefund": {
+    "datum": "12.11.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.11.2025"
+   ]
+  },
+  {
+   "id": "MH-HERD-RECHTS-3",
+   "herkunft": "kaiscribe-mammo-herd-normalsatz-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "mamma-herd-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie: Solider Herd rechts bei 9 Uhr, 7 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.11.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Solider Herd rechts bei 9 Uhr, 7 mm.\n\n## Ergebnis\nSolider Herd rechts bei 9 Uhr, 7 mm.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.11.2025"
+   ]
+  },
+  {
+   "id": "MH-BIRADS-DIKTIERT-4",
+   "herkunft": "kaiscribe-mammo-herd-normalsatz-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "mamma-herd-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts"
+    },
+    {
+     "art": "diktat",
+     "text": "BI-RADS 4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.11.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS 4 diktiert – übernommene Teile des Vorbefunds bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B\nBIRADS: 4",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.11.2025"
+   ]
+  },
+  {
+   "id": "MH-ZYSTE-5",
+   "herkunft": "kaiscribe-mammo-herd-normalsatz-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "mamma-herd-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie: Einfache Zyste rechts 8 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.11.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei. Einfache Zyste rechts 8 mm.\n\n## Ergebnis\n1. Unauffälliger Befund.\n2. Einfache Zyste rechts 8 mm.\nACR: B\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.11.2025"
+   ]
+  },
+  {
+   "id": "MH-UNAUFFAELLIG-6",
+   "herkunft": "kaiscribe-mammo-herd-normalsatz-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "mamma-herd-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unverändert zur Voruntersuchung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.11.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 12.11.2025 unveränderter Befund. Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: B\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.11.2025"
+   ]
+  },
+  {
+   "id": "MH-ORDI-UNVERAENDERT-7",
+   "herkunft": "kaiscribe-mammo-herd-normalsatz-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "mamma-herd-normalsatz"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "usmo",
+     "text": "Ultraschall der Mamma",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Doppelpunkt neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.11.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
+   },
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: Vorbefund vom 12.11.2025 übernommen – bitte prüfen\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei. Neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\n1. Unauffälliger Befund.\n2. Neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [],
+   "soll_texte": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei. Neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\n1. Unauffälliger Befund.\n2. Neu aufgetretene Herdlesion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B\nBIRADS: 1",
+   "soll_geaendert": "Georg 01.01.2027 (Brust: Normalsatz nie neben einem diktierten Herd) – kaiscribe-mammo-herd-normalsatz-n1"
   }
  ]
 }

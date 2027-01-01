@@ -8508,6 +8508,28 @@
      "cursor_nachsatz"
     ]
    }
+  },
+  {
+   "id": "mamma-herd-normalsatz",
+   "titel": "Mammographie/Mammasonographie: Ist eine Auffälligkeit diktiert (dieselben Auslöser wie bei der Merkmal-Auswahl), weichen nicht diktierte Normalsätze derselben Seite in Befund und Ergebnis („Beidseits keine Auffälligkeiten“, „Unauffälliger Befund“); beidseitige weichen ganz, getrennt stehende Sätze zur anderen Seite bleiben. Der Herd steht im Ergebnis. Ein übernommener BI-RADS-Wert wird geleert, neben dem Befund steht „BI-RADS bitte diktieren“, nie im Befund; diktierter oder gewählter Wert und ACR bleiben, nie ein Wert als Vorschlag. Kein Auslöser: einfache Zyste, Narbe, Hämatom, Verneintes, Vorgeschichte. Diktiertes und von Hand Geschriebenes bleibt wörtlich.",
+   "quelle": "Georg Riegler 01.01.2027 09:29 (Regel vom 28.12.2026: Normalsatz nie gegen den Befund) – kaiscribe-mammo-herd-normalsatz-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter mammo_herd (Übung rg, Ordi leer = aus); kp unverändert",
+   "pruefwort": {
+    "source_code/birads_auswahl.py": [
+     "def herd_abgleich("
+    ],
+    "source_code/nur_befund.py": [
+     "def mammo_herd_an("
+    ],
+    "nur_befund_regeln.json": [
+     "\"mammo_herd\""
+    ],
+    "tests/offline/test_mammo_herd_normalsatz.py": [
+     "BI-RADS bitte diktieren"
+    ]
+   }
   }
  ],
  "verworfen": [
