@@ -1,4 +1,4 @@
-# Nerven und allgemeine Regeln vom 01.01.2027 (v@@V@@, kaiscribe-nerven-regeln-0101-n1)
+# Nerven und allgemeine Regeln vom 01.01.2027 (v3.35.148, kaiscribe-nerven-regeln-0101-n1)
 
 Auftrag: Georg Riegler, 01.01.2027 19:30, „bauen. als regel in der Übung und in der Ordi.“ Nur rg, Übung und Ordi mit derselben Rechnung; kp unverändert. **Noch nicht freigegeben und nicht eingespielt**, das macht `kaiscribe-uebung-0101-einspielen`.
 
