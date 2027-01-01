@@ -18,7 +18,14 @@ Nachgestellt (Offline-Test gegen den alten Stand: 19 Prüfungen rot, alle im neu
 
 ## Prüfungen
 - `test_nur_befund_exe_ui.py` mit neuem Teil 14: grün. 84 weitere Offline-Tests zur EXE: 82 grün; `test_ibl_altfall.py` rot, ohne die Änderung genauso; `test_uebung_paritaet.py` am Hetzner wegen Zeitgrenze nicht zu Ende, läuft in der CI bzw. Freigabe.
-- Windows-UI-Test: neue Fälle nb10/nb11 „Abbrechen in der Pause → nächster Fall mit Gerüst“.
+- CI-Lauf „Tests“ und EXE-Bau zu 150251e (v3.35.142): grün. EXE sha256 `313eedad4820a064c76eb77cd696bab77186de34a8c879147be27449b7b544fa`.
+- Windows-UI-Test mit der gebauten EXE: **grün** (Lauf 53176238368), samt neuer Fälle nb10/nb11 „Abbrechen in der Pause → nächster Fall mit Gerüst“ und der vorher roten BI-RADS-Prüfung. Zwei Läufe davor waren an einer Prüfung rot: Fehler im Test (doppelter Phasen-Name, das Testdiktat kam nicht an), nicht im Programm.
+
+## Stand der Auslieferung (01.01.2027, 19:15)
+- Volle Freigabe samt Einspielen in die Übung läuft seit 18:08 am Mac (gestartet von kaiscribe-ordi-gleichstand-n1-einspielen). Bisher grün: test_uebung_paritaet, test_nur_befund_exe. Rest (Browser, VM-Gate) noch **offen**, also noch nicht in der Übung.
+- Tauschauftrag kaiscribe-ws-regionswort-ergebnis-n1-tausch ist informiert: 3.35.142 oder neuer, nur wenn bis 04.01. 15:00 freigegeben und in der Übung, sonst Reserve 05./06.01.
+- Folgejob kaiscribe-abbrechen-pause-n1-einspielen prüft danach das Ergebnis und macht bei Rot weiter.
+- 3.35.143 (kaiscribe-startansicht-n1) enthält diese Behebung ebenfalls.
 
 ## Bewusst nicht geändert
 - Zieht die Brücke den Auftrag selbst zurück („Text bleibt stehen“), bleibt eine pausierte Aufnahme offen.
@@ -26,7 +33,8 @@ Nachgestellt (Offline-Test gegen den alten Stand: 19 Prüfungen rot, alle im neu
 - Fenster schließen während einer Aufnahme in Nur Befund fragt nicht nach.
 
 ## Abschluss
-Was war: Nach „Abbrechen“ in der Pause blieb die alte Aufnahme offen, der nächste Fall kam ohne Normalbefund, und die alte Aufnahme hing am neuen Patienten.
+Was war: Nach „Abbrechen“ in der Pause blieb die alte Aufnahme offen. Der nächste Fall kam ohne Normalbefund, und die alte Aufnahme hing am neuen Patienten.
 Jetzt: „Abbrechen“ beendet die Aufnahme, der nächste Fall beginnt frisch mit Normalbefund. Ist Diktiertes noch nicht im Befund, fragt KaiScribe vorher nach.
-Dazu behoben: Steht beim Öffnen eines Falls schon Text im Feld, wird er nicht mehr gelöscht.
-Ab wann: Zuerst in der Übung. In die Ordi mit dem Tausch am 04.01. abends, wenn bis 15:00 alle Prüfungen grün sind, sonst am 05. oder 06.01.
+Auch behoben: Steht beim Öffnen eines Falls schon Text im Feld, wird er nicht mehr gelöscht.
+Stand: Der Test mit dem fertigen Windows-Programm ist grün. Die große Schlussprüfung läuft noch, danach kommt die Version in die Übung.
+In der Ordi: am 04.01. abends, wenn bis 15:00 alles grün ist, sonst am 05. oder 06.01.
