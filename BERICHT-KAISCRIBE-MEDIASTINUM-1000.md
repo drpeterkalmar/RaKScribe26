@@ -1,4 +1,4 @@
-# KaiScribe: Mediastinum normweit trotz Verbreiterung (kaiscribe-mediastinum-1000, 02.01.2027)
+# KaiScribe: Mediastinum normweit trotz Verbreiterung (v3.35.149, kaiscribe-mediastinum-1000, 02.01.2027)
 
 ## Abschluss
 Wird beim Thoraxröntgen eine Mediastinalverbreiterung diktiert, steht „Das Mediastinum normweit.“ nicht mehr daneben im Befund.
