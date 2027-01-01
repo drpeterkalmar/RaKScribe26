@@ -3,10 +3,9 @@
 Auftrag: Georg Riegler, 01.01.2027 09:29, Kanban #1008. Gilt nur in der Übung für kp. rg, Ordi-Fassung, `templates.json` und Ordi-Tausch am 04.01.2027 unverändert.
 
 ## Abschluss
-Gebaut und geprüft, in der Übung ist es noch nicht; das Einspielen ist eingereiht.
-Peters heutige Kompakt-Ansicht in der Übung war in fünf Probediktaten schon richtig. Falsch rechnete bei Peter „Nur Befund“: Dort steht die Nervendiagnose jetzt im Ergebnis, und 90 statt 39 von 100 Sätzen stehen im richtigen Absatz.
-Bei Georg ändert sich nichts, Peter behält seine Vorlagentexte.
-Die Ordi ist bei Peter betroffen: Dort fehlt in 124 von 441 nachgerechneten Befunden mit diktiertem Ergebnis ein Ergebnissatz. Dort wurde nichts geändert.
+Seit 01.01., 16:43 Uhr, steht die Nervendiagnose bei Peter auch in „Nur Befund“ der Übung im Ergebnis; in seiner Kompakt-Ansicht war es schon richtig.
+Am laufenden Stand geprüft: alle 15 Probefälle stimmen, bei dir ändert sich dadurch nichts.
+In der Ordi ist Peter noch betroffen: Beim Nachrechnen alter Nervenbefunde fehlten 124 Ergebnissätze in 117 von 441 Befunden.
 
 ## Ursache
 1. Nervenkarte und Nervendiagnose hingen an der Textquelle (`befund_texte.QUELLE`). Die gibt es in der Übung nur für rg, bei kp ist sie leer.
@@ -39,3 +38,8 @@ Die Ordi ist bei Peter betroffen: Dort fehlt in 124 von 441 nachgerechneten Befu
 - In 2 Befunden steht ein Nebenbefund (Muskelschwund, Normvariante) bei rg im Ergebnis, bei kp nur im Befund. Im nachgerechneten Fall ist das Ergebnis dann leer, mit dem Hinweis „Ergebnis nicht diktiert – bitte prüfen“.
 - **Ansicht:** kp öffnet in der Übung derzeit die Kompakt-Ansicht (#1009), die über das Sprachmodell rechnet, nicht über „Nur Befund“. Dort mit echtem Claude geprüft, sechs erfundene Diktate (Medianus zweimal, Ulnaris, Tibialis, Peroneus, einmal unauffällig): Diagnose 5 von 5 im Ergebnis und im passenden Absatz, unauffällig bleibt unauffällig. Diese Ansicht war also nicht betroffen und ist nicht geändert. Die Korrektur wirkt, sobald kp „Nur Befund“ bekommt.
 - In der Ordi rechnet Peters Kompakt-Ansicht dagegen über dieselbe Kette wie „Nur Befund“ (seit 18.12.2026). Daher die Ordi-Zahl oben. Behebung dort gehört in `kaiscribe-ordi-gleichstand-kp-n1`.
+
+## Einspielen und Beleg (kaiscribe-nerven-kp-ergebnis-n1-einspielen, 01.01.2027)
+- Keine eigene Freigabe: 3.35.141 (42abd55, enthält 3.35.140) war durch `kaiscribe-nerven-normwerte-n1-einspielen` schon seit 16:43 in der Übung. Freigabe, Sicherung der Eingaben und Rückweg stehen im Bericht `BERICHT-KAISCRIBE-NERVEN-NORMWERTE-N1.md`. CI „Tests“ zu 42abd55 grün; der Windows-Oberflächentest der EXE ist rot (bekannter Fehler im Testskript, betrifft die Übung nicht).
+- Live-Fassung auf der VM (nur lesen): 15 von 15 Soll-Fällen `NKP-…` als kp ohne Textquelle zeichengleich. Dieselben Diktate als rg: 3.35.141 gleich 3.35.138 (Stand davor), 15 von 15, mit Serverliste, leerer und ohne Liste. Diese Diktate enthalten keine Maße, die neuen Normwerte greifen darin nicht.
+- Browser am Mac, echte Übung, angemeldet als kp, Kompakt-Ansicht, KI als Attrappe, Schreibzugriffe gesperrt: ein Medianus-Fall, Diagnose im Ergebnis. Belegt ist damit nur, dass die Oberfläche die Diagnose nicht verliert, nicht, was das echte Modell schreibt (dafür die Probe mit echtem Claude unter „Grenzen“).
