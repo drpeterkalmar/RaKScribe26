@@ -3,12 +3,10 @@
 Auftrag: Georg Riegler, 31.12.2026 21:02 („alles ander auch einbauen“). Gilt nur in der Übung (rg). Der Ordi-Tausch am 04.01.2027 und dessen Version sind nicht berührt.
 
 ## Abschluss
-Beim Nervenschall kommen jetzt 82 statt 49 von 100 Sätzen in denselben Absatz wie in deinen echten Befunden. Mein Ziel von 95 ist damit nicht erreicht.
-Verloren gegangen ist kein Befund (741 Sätze aus deinen Befunden geprüft).
-Am besten: Oberschenkel-Hautnerv 94, Medianus 91, Ulnaris 89. Am schwächsten: die Leistennerven mit 57, vorher 10.
-Der Rest sind meist Nebenbefunde ohne Ortsangabe, etwa eine Zyste oder Hernie. Fehlt die Stelle, rät KaiScribe nicht, der Hinweis steht neben dem Befund.
-In der Übung ist es noch nicht; das Einspielen ist eingereiht und wartet auf 15 Minuten ohne Eingabe von dir.
-Offen sind deine Antworten auf die neun Fragen vom Nervenblatt; bis dahin bleibt dort alles wie bisher.
+Die Nervenkarte läuft seit 01.01.2027 etwa 06:15 in der Übung und ist dort geprüft.
+Beim Nervenschall kommen jetzt 82 statt 49 von 100 Sätzen in denselben Absatz wie in deinen echten Befunden, dein Befundtext geht dabei nicht verloren (741 Sätze geprüft).
+Das Ziel von 95 ist nicht erreicht. Am schwächsten sind die Leistennerven mit 57 (vorher 10).
+Offen sind deine Antworten auf die neun Fragen vom Nervenblatt, bis dahin bleibt dort alles wie bisher. In der Ordi wurde nichts eingespielt.
 
 ## Was jetzt gilt
 - Ein Satz wird in Aussagen zerlegt; Ort oder Muskel bestimmt den Absatz. Folgesätze ohne Ort bleiben bei der zuletzt genannten Stelle.
@@ -59,3 +57,11 @@ Offen sind deine Antworten auf die neun Fragen vom Nervenblatt; bis dahin bleibt
 - Alle Offline-Tests gelaufen, rot nur test_ibl_altfall und test_untersuchungen_ruecklauf, beide schon vorher auf main rot. Nicht gelaufen am Hetzner: test_nur_befund_exe, test_uebung_paritaet, Browser-Prüfung (Folgeauftrag, Mac).
 - Ordi-Weg (ohne Übung), 406 Rechnungen alt gegen neu: 405 gleich, einmal fällt eine doppelte Seitenangabe weg.
 - Messwerte ohne Texte: `tools/nerven/ergebnis_anatomie_n2.json`. Rohdaten nur in `~/cj/work/`, nicht im Repo.
+
+## Einspielen und Beleg (01.01.2027)
+- Live in der Übung: 3.35.135 (287fe8d, enthält 3c192d7), seit etwa 06:15, Freigabe 05:58. Eingespielt von `kaiscribe-nerven-diagnose-n3-einspielen` (123 Dateien Prüfsummen, 0 Abweichungen); keine zweite Freigabe. Rückweg: `vm_uebung.py zurueck` (3.35.131).
+- Auf der VM mit der Live-Fassung, 08:02 bis 08:10, nur gelesen:
+  - `test_nerven_ort` ohne den Quellvergleich der Karte: alle Stationen und alle Zusatzfälle (keine Aussage verloren, Seite nie geraten, Ordi bisheriger Weg), 0 Fehler.
+  - RH1 bis RH5 und RH7 bis RH9: 8 von 8 zeilengleich mit den erwarteten Ausgaben.
+- Browser am Mac mit dem Code der Live-Version (287fe8d), lokaler Übungsdienst, erfundene Fälle Medianus, Ulnaris, Tibialis: Web gleich Programm, 3 von 3. Am Live-Dienst selbst wurde nichts abgegeben.
+- Die Messwerte oben stammen von 3.35.133 und wurden am Live-Stand nicht neu gerechnet.
