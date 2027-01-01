@@ -18,7 +18,8 @@ Bei vorhandenem unauffälligem Vorbefund (BI-RADS 1/2) wurden dessen Normalsätz
 - Neue Regel `mamma-herd-normalsatz`, sieben Soll-Fälle `MH-…` mit erfundenen Texten (Vorbefund, Fall von kp, nur rechts, BI-RADS diktiert, Zyste, unverändert, Ordi) und `test_mammo_herd_normalsatz.py` (in der CI).
 - Fünf alte Soll-Fälle mit Vermerk angepasst: `BA-GRUNDSATZ`, `BA-RH19-HERDLAESION`, `BA-HOERFEHLER-HERDEL`, `MO-FREMDER-FALL-SONO`, `MK-HERD-DAZU`; dazu drei Erwartungen in `test_mammo_befundkonstanz.py`.
 - Grün: alle Soll-Fälle (EXE-Kette), Soll mit bestätigten Texten, EXE ≡ Übung ≡ Soll, Widerspruchssperre voll (6 von 6 Teilen), ganzes Diktat Ordi, Übungsdienst, Festschreibung, Regel-Register und die übrigen Offline-Tests der CI.
-- **Nicht fertig gelaufen** am Hetzner (Zeitgrenze): `test_uebung_paritaet`, `test_qualitaet_gate`. **Nicht gelaufen:** Browser und volle Freigabe. Alles im Folgeauftrag.
+- CI „Tests“ zu 3.35.137 vollständig grün, darin auch Übungs-Parität und Qualitäts-Gate (am Hetzner an der Zeitgrenze abgebrochen).
+- **Nicht gelaufen:** Browser und volle Freigabe, beides im Folgeauftrag.
 - Keine KI-Kosten.
 
 ## Gut zu wissen
