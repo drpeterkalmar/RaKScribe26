@@ -98,6 +98,12 @@ with F._eingesetzt():
         SR.TEST_MODUS = f.get("seitenregel_modus")   # dieselbe Stufe auch für die hier geladene EXE-Sitzung
         try:
             s = sitzung(NBS, leist, ibl, vb, kz, senf)
+            if s is None and f.get("bestand"):    # Knochendichte allein aus der Vidierliste: die EXE öffnet trotzdem Nur Befund (RaKScribe._cas_leistungen_holen,
+                gut, grund = S.vergleichen(f, S.exe_ist(F, f))[:2]   # leeres Gerüst + bestehender Befund) → dieselbe Sitzung wie die Übung
+                ok_n += bool(gut)
+                if not gut:
+                    rot.append((f["id"], str(grund)[:200], False))
+                continue
             if s is None:                         # EXE: keine Sitzung (alte Ansicht) ≡ Übung: kein Nur-Befund
                 ueb = F.nur_befund([dict(e) for e in evs], leist, ibl, vorbefund=vb, kuerzel=kz, senf=senf, antworten={})   # wie der Browser
                 if ueb is None and not (f.get("soll") or "").strip():

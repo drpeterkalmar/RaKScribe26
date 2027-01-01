@@ -1994,6 +1994,8 @@ export default function App() {
       if (ueFallRef.current?.id !== id) return;
       setLiveMarken(null); liveLetzterRef.current = null;
       if (!st.nachdiktat?.aktiv) { d.bestandSetzen(''); nbAnwenden(st); setStatusText('Diese Untersuchung wird wie bisher befundet (Mammographie/Knochendichte)'); return; }
+      // kaiscribe-nachdiktat-mamma-dexa-n1: Knochendichte allein hat kein Gerüst – der geschriebene Befund öffnet trotzdem Nur Befund (wie die EXE)
+      setUeFall(f => f && f.id === id && !f.geruest_normal ? { ...f, geruest_normal: true } : f);
       nbAnwenden(st);
       setStatusText(st.hinweise[0] || 'Bestehender Befund geladen');
     } catch (err) { d.bestandSetzen(''); setUeFehler(fehlermeldung(err)); setStatusText('Aus der Vidierliste nicht geöffnet – ' + fehlermeldung(err)); }
@@ -2783,6 +2785,10 @@ export default function App() {
                   title={'Wohin geht dieser Befund? Klick wechselt (bleibt als Einstellung gemerkt).\nSprache: „Zur Korrektur“ (Schreibraum) / „Direkt vidieren“ (Vidierliste)'}>
                   {ZIEL_NAME[nbZiel]}
                 </button>
+              )}
+              {nbArzt && !nbSicht && ueFall && ndAn(ueAngemeldet) && ueFaelle.find(x => x.id === ueFall.id)?.abgegeben && (   /* Knochendichte allein: klassische Ansicht */
+                <button className="btn btn-ghost nd-oeffnen" disabled={status !== 'ready'} onClick={() => void ndOeffnen(ueTag, ueFall.id)}
+                  title="Der abgegebene Befund steht wieder da wie beim „Diktieren“ aus der Vidierliste – nur die Änderung diktieren">Aus Vidierliste öffnen</button>
               )}
               <button onClick={() => void befundFertig()} disabled={!ohneFall && (!structuredReport || !ueFall || (status !== 'ready' && !nbAn) || nbEolVor)} className="btn btn-primary">
                 <Check size={16} /> Abgeben <kbd>F12</kbd>
