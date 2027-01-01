@@ -274,6 +274,9 @@ def _ist_rueck(s):
 
 
 # Nachtrag an einem schon gezeigten Text (Cursor oder von Hand geänderter Befund)
+VERNEINT = re.compile(r"\s*(?:(?:derzeit|weiterhin|aktuell|beidseits|rechts|links)\s+)?(?:kein\w*|ohne|weder)(?![\wäöüß])", _K)     # „Kein Nachweis einer Herdläsion, einer Architekturstörung oder …“
+
+
 def _text_laesionen(text):
     """→ [{von, bis, satz, erg}] der Auffälligkeiten im Brust-Abschnitt des gezeigten Texts."""
     out, pos, erg, brust = [], 0, False, "## " not in text
@@ -288,7 +291,7 @@ def _text_laesionen(text):
             kopf = (_LABEL_RX.match(z) or re.match(r"\s*\d+\.\s+", z) or re.match("", z)).end()
             for a, e in br.saetze_mit_lage(z):
                 a = max(a, kopf)
-                if e > a and sp.funde(z[a:e]):
+                if e > a and sp.funde(z[a:e]) and not VERNEINT.match(z[a:e]):
                     out.append({"von": pos + a, "bis": pos + e, "satz": z[a:e], "erg": erg, "zeile": (pos, pos + len(z))})
         pos += len(z) + 1
     return out

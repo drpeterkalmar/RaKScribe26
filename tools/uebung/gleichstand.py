@@ -19,6 +19,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SCHALTER = {
     "nachdiktat": "Nachdiktat aus der Vidierliste ersetzt einen nicht vidierten Befund im CAS: in der Ordi erst nach grüner Abnahme am "
                   "Testpatienten (kaiscribe-nachdiktat-vidierliste-n1-abnahme); eingeschaltet wird mit NACHDIKTAT = rg in der config.ini",
+    "nachdiktat_mamma_dexa": "wie nachdiktat, für Brust und Knochendichte: in der Ordi erst nach dem 07.01.2027 und grüner Abnahme am Testpatienten; "
+                             "eingeschaltet wird mit NACHDIKTAT_MAMMA_DEXA = rg in der config.ini",
 }
 # A: Funktionen, die nur die Übung abfragen
 ABFRAGEN = {
@@ -26,6 +28,8 @@ ABFRAGEN = {
     "nur_befund.klassifikation_an": "fragt nur, wer angemeldet ist; in der Ordi gilt das Kürzel des Falls",
     "nur_befund._schalter_kuerzel": "fragt nur, wer angemeldet ist; in der Ordi gilt das Kürzel des Falls",
 }
+ABFRAGEN["nd_spezial.an"] = "Ordi über NACHDIKTAT_MAMMA_DEXA in der config.ini, siehe SCHALTER nachdiktat_mamma_dexa"
+ABFRAGEN["nachdiktat.aus_bruecke"] = "fragt den Ort nur, um in der Ordi zusätzlich die Zusage der Brücke (Feld mamma_dexa) zu verlangen"
 ABFRAGEN["nachdiktat.an"] = "Ordi über NACHDIKTAT in der config.ini, siehe SCHALTER nachdiktat"
 # B: Ereignisse des Browsers → so heißt der Weg in der EXE; None = Ausnahme mit Grund in EREIGNIS_OHNE
 EREIGNISSE = {

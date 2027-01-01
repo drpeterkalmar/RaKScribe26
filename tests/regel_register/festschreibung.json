@@ -319,7 +319,9 @@
   "na-selbstkorrektur",
   "na-zerlegen",
   "nachbefund-nur-offene",
+  "nachdiktat-brust",
   "nachdiktat-cursor",
+  "nachdiktat-knochendichte",
   "nachdiktat-vidierliste",
   "nb-befund-vorschau",
   "nb-diktat-ohne-vorlage-bleibt",
@@ -6831,8 +6833,8 @@
    "vermerk": ""
   },
   "ND-MAMMO-WIE-BISHER": {
-   "fp": "93fd899ae554a882",
-   "vermerk": ""
+   "fp": "600fd6ec6200b283",
+   "vermerk": "Georg 01.01.2027 „ja unbedingt alles einbauen“: Nachdiktat aus der Vidierliste gilt auch für die Brust, der geschriebene Befund steht da (kaiscribe-nachdiktat-mamma-dexa-n1)"
   },
   "SKB-DREI": {
    "fp": "9e28020e85c5bed9",
@@ -7472,6 +7474,138 @@
   },
   "ND-CURSOR-OHNE": {
    "fp": "80863383c060cba9",
+   "vermerk": ""
+  },
+  "ND-MAMMO-OEFFNEN": {
+   "fp": "4afa867586df3b10",
+   "vermerk": ""
+  },
+  "ND-MAMMO-HERD": {
+   "fp": "cb11694e7b93648f",
+   "vermerk": ""
+  },
+  "ND-MAMMO-HERD-BIRADS": {
+   "fp": "69a66ef2eab015c7",
+   "vermerk": ""
+  },
+  "ND-MAMMO-MASZ": {
+   "fp": "b613ae748e4f1370",
+   "vermerk": ""
+  },
+  "ND-MAMMO-MASZ-ZWEI-LAESIONEN": {
+   "fp": "315256cea60cca3e",
+   "vermerk": ""
+  },
+  "ND-MAMMO-BIRADS": {
+   "fp": "195e0cb596092034",
+   "vermerk": ""
+  },
+  "ND-MAMMO-BIRADS-CAS": {
+   "fp": "8c1ea66513ec48ea",
+   "vermerk": ""
+  },
+  "ND-MAMMO-SONO-WEG": {
+   "fp": "e9cb3552468f7e6c",
+   "vermerk": ""
+  },
+  "ND-MAMMO-SONO-WEG-ZURUECK": {
+   "fp": "fc21a286529672c4",
+   "vermerk": ""
+  },
+  "ND-MAMMO-EMPFEHLUNG": {
+   "fp": "a16c60c948dc9dca",
+   "vermerk": ""
+  },
+  "ND-MAMMO-ERSETZEN": {
+   "fp": "06f36c5548c68b77",
+   "vermerk": ""
+  },
+  "ND-MAMMO-ZWEITBEFUND": {
+   "fp": "e9cd67796cb2db1c",
+   "vermerk": ""
+  },
+  "ND-MAMMO-ZWEITBEFUND-BLEIBT": {
+   "fp": "0c3643d75950b3a5",
+   "vermerk": ""
+  },
+  "ND-MAMMO-VIDIERT": {
+   "fp": "97fc39e1be080b17",
+   "vermerk": ""
+  },
+  "ND-MAMMO-NEU": {
+   "fp": "cfcf4422a77c0f57",
+   "vermerk": ""
+  },
+  "ND-CURSOR-MAMMO": {
+   "fp": "3c6007f4c68c5a2a",
+   "vermerk": ""
+  },
+  "ND-CURSOR-MAMMO-BIRADS": {
+   "fp": "1c77c23a5bd75762",
+   "vermerk": ""
+  },
+  "ND-MASO-HERD": {
+   "fp": "0c0e82f36652bed8",
+   "vermerk": ""
+  },
+  "ND-MASO-BIRADS": {
+   "fp": "883e2dd65cc292c8",
+   "vermerk": ""
+  },
+  "ND-CURSOR-MASO": {
+   "fp": "c2611a0eb5488025",
+   "vermerk": ""
+  },
+  "ND-DEXA-OEFFNEN": {
+   "fp": "9a6b917906f10ee7",
+   "vermerk": ""
+  },
+  "ND-DEXA-ZUSATZ": {
+   "fp": "1f075ae1130b9257",
+   "vermerk": ""
+  },
+  "ND-DEXA-BEURTEILUNG": {
+   "fp": "6789e90f80f2e1c2",
+   "vermerk": ""
+  },
+  "ND-DEXA-WERT-ERSETZEN": {
+   "fp": "09e4041961cefee0",
+   "vermerk": ""
+  },
+  "ND-DEXA-WERT-STREICHEN": {
+   "fp": "8271c942e97f452e",
+   "vermerk": ""
+  },
+  "ND-DEXA-WIDERSPRUCH": {
+   "fp": "55dce3964c60559e",
+   "vermerk": ""
+  },
+  "ND-DEXA-T-WERT": {
+   "fp": "84140037965abd4a",
+   "vermerk": ""
+  },
+  "ND-DEXA-NEU": {
+   "fp": "218becd7af627fea",
+   "vermerk": ""
+  },
+  "ND-DEXA-NEU-ZURUECK": {
+   "fp": "6c2411ffcaf31344",
+   "vermerk": ""
+  },
+  "ND-CURSOR-DEXA": {
+   "fp": "dc7450ff4e3a84b7",
+   "vermerk": ""
+  },
+  "ND-CURSOR-DEXA-WERT": {
+   "fp": "93271751d0bc1535",
+   "vermerk": ""
+  },
+  "ND-DEXA-KOMBI": {
+   "fp": "466e49cd4892cdab",
+   "vermerk": ""
+  },
+  "ND-DEXA-KOMBI-UNKLAR": {
+   "fp": "3f9ec05afb9543db",
    "vermerk": ""
   },
   "NH-NOTIZ-AM-ENDE": {

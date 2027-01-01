@@ -15,7 +15,8 @@ Rückgängig umkehrbar. Lückenlose Ergebnis-Nummern nach Einfügen/Streichen si
 Feld „bestand“: {"text": <Befundteil>, "pruefsumme": <16 Hex>, "quelle": "cas"|"kaiscribe", "stand": {"geschrieben",
 "vidiert", "gedruckt", "gesperrt", "text"}, "datum", "kuerzel"}. Ohne Feld (ältere Brücke, Schalter aus) wie bisher.
 Schalter: nur_befund_regeln.json → nachdiktat (Übung: rg, Ordi: niemand) bzw. config.ini NACHDIKTAT (Ordi).
-Mammographie, Mamma-Sono und Knochendichte sind ausgenommen (Verhalten wie bisher).
+Mammographie, Mamma-Sono und Knochendichte: eigener Schalter nachdiktat_mamma_dexa bzw. config.ini NACHDIKTAT_MAMMA_DEXA und eigene
+Regeln (nd_spezial.py); ohne ihn sind sie ausgenommen (Verhalten wie bisher).
 Ereignis „cursor“ (kaiscribe-nachdiktat-cursor-n1, Georg 01.01.2027; Schalter cursor_nachsatz): das Diktat kommt genau an die
 Cursorstelle (nd_cursor.py), sonst ändert sich kein Zeichen; Befehle gelten weiter. Ohne Cursor wird ein einzelnes Wort ohne Ziel
 nie ein eigener Satz.
@@ -32,6 +33,7 @@ import befund_regeln as br
 import cas_vorlagen as cv
 import nachbefund as nbf
 import nd_cursor as ndc
+import nd_spezial as nds
 import normalgeruest as ng
 import nur_befund as nb
 import selbstkorrektur as skor
@@ -43,7 +45,7 @@ AN_ORDI = []          # config.ini NACHDIKTAT (RaKScribe setzt es beim Start); �
 HINWEIS = "Bestehender Befund{vom} – nur die Änderung diktieren · „Befund neu“ = alles neu"
 HINWEIS_VIDIERT = "Befund ist bereits {stand} – Nachdiktat kann nicht abgelegt werden"
 HINWEIS_OFFEN = "{titel}: noch nicht diktiert – wird mit der Änderung allein nicht angehängt"
-_AUSGENOMMEN = re.compile(r"mammo|mamma|tomosynth|dexa|osteodensito|knochendichte|densitometr", re.I)
+_AUSGENOMMEN = re.compile(r"mammo|mamma|tomosynth|dexa|osteodensito|knochendichte|densitometr|ganzkörperzusammensetzung", re.I)
 
 
 def an(kuerzel, uebung=None):
@@ -95,9 +97,26 @@ def zu_markdown(text):
     z = t.split("\n")
     if any(x.startswith("## ") for x in z):
         return t
-    out = []
+    out, kopf, dexa, brust = [], 0, False, False
     for i, x in enumerate(z):
-        if _ueberschrift(z, i):
+        if kopf:                                       # weitere Titelzeile der Knochendichte
+            kopf -= 1
+            out.append(x)
+            if not kopf:
+                out += ["", "## Befund"]
+            continue
+        n = nds.dexa_kopf(z, i)
+        if n:
+            out.append("## " + x.strip())
+            kopf, dexa, brust = n - 1, True, False
+            out += [] if kopf else ["", "## Befund"]
+            continue
+        if dexa and not nds.dexa_ende(z, i) or brust and nds.brust_label(x):   # „LWS:“, „Sonographie:“ sind dort Absätze, keine Untersuchung
+            titel = False
+        else:
+            titel = _ueberschrift(z, i)
+        if titel:
+            dexa, brust = False, nds.ist_brust_titel(x)
             out += ["## " + x.strip(), "", "## Befund"]
             continue
         if x.strip() == "" and out and out[-1] == "## Befund":
@@ -107,7 +126,7 @@ def zu_markdown(text):
 
 
 def ausgenommen(leistungen, text=""):
-    """Mammographie, Mamma-Sono, Knochendichte im Eintrag oder im Brief → Weg wie bisher."""
+    """Mammographie, Mamma-Sono, Knochendichte im Eintrag oder im Brief → ohne eigenen Schalter Weg wie bisher."""
     for l in leistungen or []:
         if isinstance(l, dict) and (cv.ist_dexa(l, l.get("vorlage")) or _AUSGENOMMEN.search(
                 f"{l.get('vorlage') or ''} {l.get('text') or ''}")):
@@ -120,12 +139,19 @@ def aus_bruecke(d, leistungen, kuerzel, uebung=None):
     """Feld „bestand“ der Brücke → geprüfter Bestand (dict) oder None (Schalter aus, Feld fehlt/leer, ausgenommen)."""
     if not isinstance(d, dict) or not an(kuerzel, uebung) or not norm(d.get("text")) or not str(d.get("pruefsumme") or ""):
         return None
+    zusatz = {}
     if ausgenommen(leistungen, d.get("text")):
-        return None
+        # Ordi: nur, wenn auch Brücke und Formatierer damit umgehen können (Feld mamma_dexa)
+        u = (nb.gd.UEBUNG.get() if nb.gd is not None else False) if uebung is None else uebung
+        if not nds.an(kuerzel, uebung) or not u and not d.get("mamma_dexa"):
+            return None
+        dx = [l for l in leistungen or [] if isinstance(l, dict) and cv.ist_dexa(l, l.get("vorlage"))]
+        zusatz = {"mamma_dexa": True, "nur_dexa": bool(dx) and len(dx) == len(leistungen),
+                  "birads_cas": dict(d["birads_cas"]) if isinstance(d.get("birads_cas"), dict) else {}}
     s = d.get("stand") if isinstance(d.get("stand"), dict) else {}
     zu = bool(s.get("vidiert") or s.get("gedruckt") or s.get("gesperrt"))
     return {"text": zu_markdown(d["text"]), "pruefsumme": str(d["pruefsumme"]), "quelle": str(d.get("quelle") or "cas"),
-            "datum": str(d.get("datum") or ""), "gesperrt": zu, "stand_text": str(s.get("text") or ("vidiert" if zu else ""))}
+            "datum": str(d.get("datum") or ""), "gesperrt": zu, "stand_text": str(s.get("text") or ("vidiert" if zu else "")), **zusatz}
 
 
 # ───────────────────────────── Aufbau eines Befunds (nur lesen, Zeilen bleiben) ─────────────────────────────
@@ -179,6 +205,9 @@ def lesen(zeilen):
         if not s:
             if sek == "e" and t.punkte:
                 sek = "r"
+            continue
+        if sek == "e" and nds._WERT_ZEILE.match(z) and nds.ist_brust_titel(t.titel):     # „ACR: 2“, „BIRADS: 1“ sind keine Punkte
+            t.rest.append(i)
             continue
         {"b": t.befund, "e": t.punkte, "r": t.rest}[sek].append(i)
     return teile
@@ -294,6 +323,9 @@ class Lage:
         self.zeilen = text.split("\n")
         self.rot, self.diktiert, self.folge = [], [], []
         self.notizen, self.ziel = [], None
+        self.hinweise = []                           # nd_spezial: Hinweise neben dem Befund
+        self.geleert, self.birads_neu = "", False    # nd_spezial: gelöschter alter BI-RADS, BI-RADS neu diktiert
+        self.nur_dexa = False                        # Text ohne Überschrift gehört zur Knochendichte
         self.reibung = []                            # [(Satz, Diktiertes)]: passt nicht mehr zusammen (nur Hinweis, nie geändert)
 
     def kopie(self):
@@ -392,6 +424,8 @@ def _folgen(l, k, neu, alt, vorlage):
     → Stelle (Zeile, Zeichen) des ersten betroffenen Satzes oder None; unsichere Fälle nur Prüfzeile."""
     stelle = None
     t = l.teile()[k]
+    if nds.ist_dexa_titel(t.titel) or not t.titel and l.nur_dexa:      # Knochendichte: nie eine Folgeänderung
+        return None
     kennt = ws.gruppe(t.titel)[1] is not None
     for i in reversed(t.befund):
         for a, e in reversed(_saetze(l.zeilen[i], _punkt_vorn(l.zeilen[i]))):
@@ -450,8 +484,8 @@ def _steht_anders(l, k, s):
     return ""
 
 
-def _punkt_dazu(l, k, satz):
-    """Ergebnis-Punkt anfügen (Normal-Ergebnis fällt weg)."""
+def _punkt_dazu(l, k, satz, normal_weg=True):
+    """Ergebnis-Punkt anfügen (Normal-Ergebnis fällt weg, außer normal_weg = False)."""
     teile = l.teile()
     ke, gemeinsam = _erg_teil(teile, k)
     t = teile[ke]
@@ -466,14 +500,14 @@ def _punkt_dazu(l, k, satz):
         return True
     if t.label in t.punkte:                              # „Ergebnis: Unauffällig.“ in einer Zeile
         v = _punkt_vorn(l.zeilen[t.label], True)
-        if len(t.punkte) == 1 and not gemeinsam and _ist_normal_ergebnis(l.zeilen[t.label][v:]):
+        if normal_weg and len(t.punkte) == 1 and not gemeinsam and _ist_normal_ergebnis(l.zeilen[t.label][v:]):
             l.zeilen[t.label] = l.zeilen[t.label][:v] + satz
         else:
             l.zeilen.insert(t.punkte[-1] + 1, satz)
         l.diktiert.append(satz)
         return True
     if not gemeinsam:
-        for i in reversed(t.punkte):
+        for i in reversed(t.punkte if normal_weg else []):
             if _ist_normal_ergebnis(l.zeilen[i][_punkt_vorn(l.zeilen[i]):]):
                 _zeile_weg(l, i)
         t = l.teile()[ke]
@@ -585,9 +619,7 @@ _FUEGE = re.compile(r"^(?:(?:bitte|und|dann)\s+)*(?:(?P<v>füge?n?)(?:\s+(?:bitt
                     r"(?P<w>ergänzen?)(?:\s+(?:bitte|noch|auch))*\s*:?\s+(?P<y>\S.*))$", re.I)
 _WORTREST = {"bei", "und", "im", "in", "der", "die", "das", "den", "dem", "des", "ein", "eine", "für", "als", "wie", "oder", "am", "an"}
 OHNE_ZIEL = "Stelle unklar – in den Text klicken und noch einmal diktieren"
-MESSWERT_ZU = "Messwerte der Knochendichte sind gesperrt"
-_MESSWERT = re.compile(r"[TZ]-?\s?(?:Score|Wert)|g/cm|(?<![A-Z])BMD|FRAX|TBS", re.I)
-_DEXA_TITEL = re.compile(r"dexa|osteodensito|knochendichte|densitometr", re.I)
+MESSWERT_ZU = nds.MESSWERT_ZU
 
 
 def _diktat_saetze(text):
@@ -613,12 +645,26 @@ def _ueber(z):
 
 
 def gesperrt(l, i, a, e):
-    """Liegt die Stelle in einem Satz mit Messwerten der Knochendichte? Die ändert kein Diktat (dahinter geht es weiter)."""
+    """Liegt die Stelle in Gesperrtem? Knochendichte: Überschrift, Zeilen mit Messwerten, Sätze mit Messwerten in der Beurteilung; Brust:
+    Zweitbefund. → Grund oder "". Die ändert kein Diktat (dahinter geht es weiter)."""
     t = next((t for t in l.teile() if t.kopf <= i < t.ende), None)
-    if t is None or i == t.kopf or not _DEXA_TITEL.search(t.titel):
-        return False
+    if t is None:
+        return ""
+    if nds.ist_brust_titel(t.titel):
+        return nds.ZWEIT_ZU if i in nds.zweit_zeilen(l.zeilen, t) else ""
+    if not (nds.ist_dexa_titel(t.titel) or not t.titel and l.nur_dexa):
+        return ""
     z = l.zeilen[i]
-    return any(_MESSWERT.search(z[x:y]) and x < max(e, a + 1) and a < y for x, y in _saetze(z, _punkt_vorn(z)))
+    if i == t.kopf or (t.label < 0 or i < t.label) and nds.dexa_zeile_zu(z):
+        return MESSWERT_ZU
+    return MESSWERT_ZU if any(nds.dexa_satz_zu(z[x:y]) and x < max(e, a + 1) and a < y for x, y in _saetze(z, _punkt_vorn(z))) else ""
+
+
+def frei(l, orte):
+    """Gesperrte Fundstellen zählen nicht → (freie Orte, Grund, wenn nur Gesperrtes übrig ist)."""
+    zu = [gesperrt(l, o.zeile, o.a, o.e) for o in orte]
+    gut = [o for o, g in zip(orte, zu) if not g]
+    return gut, "" if gut else next((g for g in zu if g), "")
 
 
 def _geruest_befehl(s):
@@ -638,6 +684,11 @@ class Nachdiktat:
         self.pos = None                              # Cursor im Text (Zeichen), solange am Cursor diktiert wird
         self.unten, self.nicht = [], []              # Zeilen unter dem Befund zum letzten Diktat („Eingefügt: …“, „Nicht im Befund: …“)
         self.schatz = ndc.wortschatz(helfer.templates)
+        self.lage.nur_dexa = bool(bestand.get("nur_dexa"))
+        self.spezial = nds.Spezial(self, _modul(), bestand, helfer.neu.get("leistungen")) if bestand.get("mamma_dexa") else None
+
+    def _bewacht(self, fn, was):
+        return self.spezial.bewacht(fn, was) if self.spezial is not None else fn()
 
     @property
     def lage(self):
@@ -673,13 +724,15 @@ class Nachdiktat:
         elif art == "pruef_weg":
             self.pruef_weg(ev.get("zeile"))
         elif art == "ersetzen":
-            self.markiert(str(ev.get("alt") or ""), ev.get("nr"), str(ev.get("text") or ""))
+            self._bewacht(lambda: self.markiert(str(ev.get("alt") or ""), ev.get("nr"), str(ev.get("text") or "")), str(ev.get("text") or ""))
         elif art == "diktat":
             self.aktuell = None
             for s in _diktat_saetze(ev.get("text")):
-                self.satz(s)
+                self._bewacht(lambda s=s: self.satz(s), s)
 
     def satz(self, s):
+        if self.spezial is not None and self.spezial.satz(s):
+            return None
         b = nb.befehl(s)
         if b is None:
             return self.neuer_satz(s)
@@ -753,7 +806,9 @@ class Nachdiktat:
             alt, orte = kurz, finden(self.lage.zeilen, teile, kurz)
         if len(orte) > 1 and self.aktuell is not None:
             orte = [o for o in orte if o.teil == self.aktuell] or orte
+        orte, zu = frei(self.lage, orte)
         wo, grund = eindeutig(self.lage.zeilen, orte, alt)
+        grund = zu or grund
         if grund:
             return self._pruef(f"Ersetzen „{alt}“ durch „{neu}“: {grund} – nichts geändert")
         alt_e = self.lage.zeilen[wo[0].zeile][wo[0].sa:wo[0].se] if len(wo) == 1 and wo[0].art == "e" else ""
@@ -854,8 +909,9 @@ class Nachdiktat:
                     sa, se = next(((x, y) for x, y in _saetze(z, vorn) if x <= ab2 < y), (vorn, len(z)))
                     if not alt.rstrip().endswith((".", "!", "?")) and neu.endswith("."):
                         neu = neu[:-1]
-                    if gesperrt(self.lage, za, ab2, ende):
-                        return self._pruef(f"„{neu}“ nicht eingesetzt – {MESSWERT_ZU}")
+                    zu = gesperrt(self.lage, za, ab2, ende)
+                    if zu:
+                        return self._pruef(f"„{neu}“ nicht eingesetzt – {zu}")
                     self.aendern([Ort(t, art, za, ab2, ende, sa, max(se, ende))], neu, allein=nb._nachsatz_ort(self.h.kuerzel))
                     self.meldungen.append(f"✓ Markierung ersetzt: „{neu}“")
                     return None
@@ -880,7 +936,8 @@ class Nachdiktat:
                     v = _punkt_vorn(z, i == t.label)
                     out.append(Ort(k, "e", i, v, len(z.rstrip()), v, len(z.rstrip())))
         if len(out) == 1:
-            return out[0], ""
+            zu = gesperrt(self.lage, out[0].zeile, out[0].a, out[0].e)
+            return (None, zu) if zu else (out[0], "")
         return None, ("nicht gefunden" if not out else f"gibt es {len(out)}× (mehrere Untersuchungen), nicht eindeutig")
 
     def _im_befund(self, o):
@@ -949,7 +1006,7 @@ class Nachdiktat:
             _nummern(l, k)
             t = l.teile()[k] if k < len(l.teile()) else None
             if t is not None and t.label >= 0 and not t.punkte and any(o.teil == k and o.art == "e" for o in orte):
-                l.rot.append(_pz(f"{t.titel or 'Befund'}: Ergebnis ist jetzt leer – bitte diktieren"))
+                l.rot.append(_pz(f"{t.titel.rstrip(',: ') or 'Befund'}: Ergebnis ist jetzt leer – bitte diktieren"))
         return l
 
     # ── Streichen ──
@@ -959,7 +1016,9 @@ class Nachdiktat:
         orte = [o for o in finden(self.lage.zeilen, teile, was) if o.art != "t"]
         if len(orte) > 1 and self.aktuell is not None:
             orte = [o for o in orte if o.teil == self.aktuell] or orte
+        orte, zu = frei(self.lage, orte)
         wo, grund = eindeutig(self.lage.zeilen, orte, was)
+        grund = zu or grund
         if grund:
             return self._pruef(f"Streichen „{was}“: {grund} – nichts gestrichen")
         neu, umfeld = {}, " ".join(self.lage.zeilen[o.zeile][o.sa:o.se] for o in wo)
@@ -979,8 +1038,10 @@ class Nachdiktat:
 
     def satz_weg(self, wort):
         orte = [o for o in finden(self.lage.zeilen, self.lage.teile(), _ARTIKEL.sub("", wort)) if o.art != "t"]
+        orte, zu = frei(self.lage, orte)
         je_satz = list({(o.zeile, o.sa): o for o in orte}.values())
         wo, grund = eindeutig(self.lage.zeilen, je_satz, wort)
+        grund = zu or grund
         if grund:
             return self._pruef(f"„Streiche {wort}-Satz“: {grund} – nichts gestrichen")
         self._saetze_weg(wo)
@@ -999,18 +1060,24 @@ class Nachdiktat:
 
         def los():
             if offen:
-                self.am_cursor(" ".join(offen))
+                x = " ".join(offen)
                 offen.clear()
+                self._bewacht(lambda: self.am_cursor(x), x)
         for s in _diktat_saetze(ev.get("text")):
             if stz.fragment(s) and not ndc.bruchstueck(s, self._aussage, self.schatz) or stz.fragment(s) and nb._falten(s.strip(" .")) in _WORTREST:
                 self.nicht.append({"text": s, "grund": "abgebrochen", "inhalt": ""})
             elif self.pos is not None and not self._befehl(s):
-                offen.append(s)
+                if self.spezial is None:
+                    offen.append(s)
+                    continue
+                los()
+                if not self._bewacht(lambda s=s: self.spezial.cursor_satz(s), s):
+                    offen.append(s)
             else:
                 los()
                 vorher, pos = self.lage.text, self.pos
                 if pos is None or not self._korrigiert(s):
-                    self.satz(s)
+                    self._bewacht(lambda s=s: self.satz(s), s)
                     if pos is not None and self.pos == pos:
                         self.pos = ndc.mitnehmen(vorher, self.lage.text, pos)
         los()
@@ -1048,8 +1115,17 @@ class Nachdiktat:
         """text genau an self.pos einsetzen; der Cursor steht danach dahinter."""
         self.saetze += 1
         i, c = _zeile_von(self.lage.text, self.pos)
-        if gesperrt(self.lage, i, c, c):
-            return self._pruef(f"„{text.rstrip('.')}“ nicht eingefügt – {MESSWERT_ZU}")
+        zu = gesperrt(self.lage, i, c, c)
+        if zu and c >= len(self.lage.zeilen[i].rstrip()) and not ndc.bruchstueck(text, self._aussage, self.schatz) and not nds._KOPFZEILE.match(self.lage.zeilen[i]) \
+                and not any(t.kopf == i for t in self.lage.teile()):
+            l = self._neu()                          # hinter einer gesperrten Zeile: eigene Zeile darunter, die Werte bleiben unberührt
+            l.zeilen.insert(i + 1, _satz_form(text))
+            l.diktiert.append(l.zeilen[i + 1])
+            self.pos = _zeichen(l.zeilen, i + 1, len(l.zeilen[i + 1]))
+            self._eingefuegt(l.zeilen[i + 1])
+            return None
+        if zu:
+            return self._pruef(f"„{text.rstrip('.')}“ nicht eingefügt – {zu}")
         l = self._neu()
         i, c, t = self._einsetzen(l, i, c, text)
         self.pos = _zeichen(l.zeilen, i, c)
@@ -1132,6 +1208,7 @@ class Nachdiktat:
         for y, t in kand:
             y = _ARTIKEL.sub("", y).strip(" ,:")
             orte = [o for o in finden(self.lage.zeilen, self.lage.teile(), y) if o.art != "t"]
+            orte = frei(self.lage, orte)[0] or orte
             if self.aktuell is not None and len(orte) > 1:
                 orte = [o for o in orte if o.teil == self.aktuell] or orte
             if not orte:
@@ -1151,8 +1228,9 @@ class Nachdiktat:
         return False
 
     def _fuege_bei(self, orte, t, wo):
-        if any(gesperrt(self.lage, o.zeile, o.e, o.e) for o in orte):
-            return self._pruef(f"„{t}“ nicht eingefügt – {MESSWERT_ZU}")
+        orte, zu = frei(self.lage, orte)
+        if zu:
+            return self._pruef(f"„{t}“ nicht eingefügt – {zu}")
         l, pos, x = self._neu(), None, t
         for o in sorted(orte, key=lambda q: (-q.zeile, -q.a)):
             i, c, x = self._einsetzen(l, o.zeile, o.e, t)
@@ -1172,6 +1250,9 @@ class Nachdiktat:
     # ── neuer Satz ──
     def ziel_teil(self, s):
         """Zu welcher Untersuchung gehört der Satz? → (Nr, "") oder (None, Grund) – nie raten."""
+        z = self.spezial.ziel(s, self.aktuell) if self.spezial is not None else None
+        if z is not None:
+            return z
         teile = self.lage.teile()
         kopf = s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s)
         reg, seite = cv.regionen(kopf), nb._seiten_wort(s)
@@ -1257,6 +1338,11 @@ def _neu_rest(s):
     return bool(m), (m.group("rest") or "") if m else ""
 
 
+def _modul():
+    import sys  # noqa: PLC0415 – dieses Modul selbst, unter welchem Namen es auch geladen ist
+    return sys.modules[__name__]
+
+
 def _schritte(ereignisse):
     """Ereignisse einzeln je Satz (Reihenfolge, Ton und Markierung bleiben): [(Ereignis, Satz | None)]."""
     for nr, ev in enumerate(ereignisse or []):
@@ -1316,6 +1402,10 @@ def _auf_bestand(ev, s, nd, offen_text):
     if s is None:
         return ev.get("art") == "pruef_weg" and nb._pz_norm(ev.get("zeile")) in [nb._pz_norm(r) for r in l.rot]
     b = nb.befehl(s)
+    if b is None and nd.spezial is not None and not any(nds.ist_dexa_titel(t.titel) or nds.ist_brust_titel(t.titel) for t in offen_t) \
+            and not any(cv.regionen(t.titel) & cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s)) for t in offen_t) \
+            and (nds._DEXA_SICHER.search(s) and nd.spezial.dexa_teile(l.teile()) or nds.bre._BRUST_WORT.search(s) and nd.spezial.brust_teile(l.teile())):
+        return True
     if b is None:
         reg = cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s))
         da = [t for t in l.teile() if cv.regionen(t.titel) & reg]
@@ -1343,6 +1433,8 @@ def rendern(bestand, ereignisse, templates, basis="", kuerzel="", offen=None, ne
     alle_ev = list(ereignisse or [])
     hand = bool((basis or "").strip())
     vorher, danach = _teile_ereignisse(alle_ev)
+    if danach is not None and bestand.get("mamma_dexa") and nds.ist_dexa_text(lesen, bestand):
+        return _neu_mit_dexa(bestand, danach, templates, kuerzel, neu, vb, kw)
     if danach is not None:                           # „Befund neu“: wie beim ersten Diktat, der alte Text bleibt gemerkt
         war_hand = hand and any((e or {}).get("art") == "nd_neu" for e in alle_ev)
         st = nb.fall_rendern(neu.get("intern") or "", vb(_je_abschnitt(danach)), templates, neu.get("cas"), neu.get("ibl_saetze") or (),
@@ -1352,7 +1444,7 @@ def rendern(bestand, ereignisse, templates, basis="", kuerzel="", offen=None, ne
         if bestand.get("gesperrt"):
             st.hinweise.insert(0, _hinweis(bestand)[0])
         st.nachdiktat = _info(bestand, neu=True)
-        return st
+        return _zweitbefund_bleibt(st, bestand) if bestand.get("mamma_dexa") else st
     halt = [z for z in (basis or "").split("\n") if z.strip().startswith("⚠")]
     text = norm(nb.ohne_pruefzeilen(basis)) if hand and not any((e or {}).get("art") == "nd_neu" for e in alle_ev) else bestand["text"]
     nd = Nachdiktat(dict(bestand, text=text), Helfer(templates, neu, kuerzel, vb))
@@ -1391,8 +1483,111 @@ def _je_abschnitt(schritte):
     return [{k: v for k, v in ev.items() if k != "_von"} for ev in out]
 
 
+def _extra(nd):
+    return nd.spezial.hinweise(nd.lage) if nd.spezial is not None else []
+
+
+def _zweitbefund_bleibt(st, bestand):
+    """„Befund neu“ bei der Brust: Zweitbefund und Befunderzeilen des alten Briefs bleiben wörtlich am Schluss stehen."""
+    zeilen = bestand["text"].split("\n")
+    zu = [zeilen[i] for t in lesen(zeilen) if nds.ist_brust_titel(t.titel) for i in sorted(nds.zweit_zeilen(zeilen, t))]
+    if zu and "\n".join(zu) not in st.text:
+        st.text = st.text.rstrip("\n") + "\n\n" + "\n".join(zu)
+        st.intern = (st.intern or "").rstrip("\n") + "\n\n" + "\n".join(zu)
+    return st
+
+
+def _neu_mit_dexa(bestand, danach, templates, kuerzel, neu, vb, kw):
+    """„Befund neu“ mit Knochendichte: dort wird nur der Text geleert, Messwerte bleiben; andere Untersuchungen wie beim ersten Diktat."""
+    def teilen(text):
+        """→ (übriger Text, DEXA-Text, DEXA steht vorne)"""
+        z = text.split("\n")
+        ts = lesen(z)
+        dx = [t for t in ts if nds.ist_dexa_titel(t.titel) or not t.titel and bestand.get("nur_dexa")]
+        if not dx:
+            return text, "", False
+        a, e = max(dx[0].kopf, 0), dx[0].ende
+        return norm("\n".join(z[:a] + z[e:])), norm("\n".join(z[a:e])), a == 0 and len(ts) > 1
+
+    def leeren(text):
+        l = Lage(text)
+        l.nur_dexa = bool(bestand.get("nur_dexa"))
+        for t in l.teile()[:1]:
+            weg = [i for i in t.befund + t.punkte + t.rest if i != t.label and not gesperrt(l, i, 0, len(l.zeilen[i]))]
+            l.zeilen = [z for i, z in enumerate(l.zeilen) if i not in weg]
+        return norm(l.text)
+    andere, fest, vorn = teilen(bestand["text"])
+    nd = Nachdiktat(dict(bestand, text=leeren(fest)), Helfer(templates, neu, kuerzel, vb))
+    if not andere.strip():
+        st = nb.Stand(ziel=kw.get("ziel_start") if kw.get("ziel_start") in nb.ZIELE else None)
+        for ev in _je_abschnitt(danach):
+            nd.ereignis(ev)
+        st.text = st.intern = _mit_rot(nd.lage.text, nd.lage.rot)
+        _fuellen(st, nd, [])
+        _marken(st, nd.lage)
+        pos = nd.pos
+    else:
+        mit, rest, letzte, pos = [], [], None, None
+        trenn = "\n\n\n"
+        for ev in danach:                            # jeden Satz der Knochendichte oder den anderen Untersuchungen zuordnen
+            art, s = ev.get("art", "diktat"), str(ev.get("text") or "")
+            if art == "cursor":
+                g = str(ev.get("gesehen") or "")
+                ga, gd_, gv = teilen(g)
+                a = g.find(gd_) if gd_ else -1
+                p = int(ev.get("pos") or 0)
+                if a >= 0 and a <= p <= a + len(gd_):
+                    mit.append(dict(ev, gesehen=gd_, pos=p - a))
+                    letzte = "d"
+                    continue
+                rest.append(dict(ev, gesehen=ga, pos=max(0, min(len(ga), p - (len(g) - len(ga) if gv else 0)))))
+                letzte = "r"
+                continue
+            if art == "ersetzen":
+                d = str(ev.get("alt") or "") in nd.lage.text and str(ev.get("alt") or "") not in andere
+            else:
+                b = nb.befehl(s)
+                if b is not None and b.art in ("ersetzen", "statt", "streiche_text", "streiche_wort"):
+                    w = _ARTIKEL.sub("", b.alt or b.wort or b.roh)
+                    x = Lage("\n".join([nd.lage.text] + [str(e.get("text") or "") for e in mit]))
+                    d = bool(finden(x.zeilen, x.teile(), w))
+                elif b is not None:
+                    d = letzte == "d" and b.art not in ("notiz", "zur_korrektur", "direkt_vidieren", "fertig")
+                else:
+                    d = bool(nds._DEXA_SICHER.search(s) or nds._DEXA_VIELL.search(s) and not cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s))
+                             or letzte == "d" and not cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s)) and nds._ERG_VORN.match(s))
+            (mit if d else rest).append(ev)
+            letzte = "d" if d else "r"
+        for ev in _je_abschnitt(mit):
+            nd.ereignis(ev)
+        st = nb.fall_rendern(neu.get("intern") or "", vb(_je_abschnitt(rest)), templates, neu.get("cas"), neu.get("ibl_saetze") or (),
+                             leistungen=neu.get("leistungen"), kuerzel=kuerzel, **kw)
+        dtext = _mit_rot(nd.lage.text, nd.lage.rot)
+        ab = len(dtext) + len(trenn) if vorn else 0
+        for x in ("diktiert", "grau", "gekoppelt", "rot", "standard"):
+            setattr(st, x, [[a + ab, e + ab] for a, e in getattr(st, x) or []])
+        p = (st.cursor or {}).get("pos")
+        pos = nd.pos + (0 if vorn else len(st.text) + len(trenn)) if letzte == "d" and nd.pos is not None else p + ab if p is not None else None
+        st.text = dtext + trenn + st.text if vorn else st.text + trenn + dtext
+        st.intern = st.text
+        _marken(st, nd.lage)
+        st.hinweise = [h for h in st.hinweise if h not in nbf_texte(neu.get("cas"))] + nd.unten + _extra(nd)
+        st.nicht = list(st.nicht or []) + nd.nicht
+        st.meldungen = list(st.meldungen) + list(nd.meldungen)
+        st.saetze += nd.saetze
+        st.befehle += nd.befehle
+    st.hinweise = ["Befund neu – Messwerte der Knochendichte bleiben, der übrige Text wird erst mit EOL ersetzt („Rückgängig“ holt ihn zurück)"] + st.hinweise
+    if bestand.get("gesperrt"):
+        st.hinweise.insert(0, _hinweis(bestand)[0])
+    # neu=False: Zeichen und Nummern der Messwerte ändert danach kein Automatismus; art_neu → EOL meldet „neu“
+    st.nachdiktat = _info(bestand, art_neu=True)
+    if nb._nachsatz_ort(kuerzel):
+        st.cursor = {"an": True, **({"pos": pos} if pos is not None else {})}
+    return st
+
+
 def _fuellen(st, nd, hinweise):
-    st.hinweise = list(hinweise) + nd.unten + nd.reibung_hinweise()
+    st.hinweise = list(hinweise) + nd.unten + nd.reibung_hinweise() + _extra(nd)
     st.nicht = list(nd.nicht)
     st.meldungen, st.notizen = list(nd.meldungen), list(nd.lage.notizen)
     st.ziel, st.fertig = nd.lage.ziel or st.ziel, nd.fertig
@@ -1407,7 +1602,8 @@ def _marken(st, l, ab=0):
 
 def _info(b, neu=False, **mehr):
     return {"aktiv": True, "neu": neu, "gesperrt": bool(b.get("gesperrt")), "pruefsumme": b.get("pruefsumme"),
-            "quelle": b.get("quelle"), "alt": b["text"], **mehr}
+            "quelle": b.get("quelle"), "alt": b["text"],
+            **({"mamma_dexa": True, "nur_dexa": bool(b.get("nur_dexa"))} if b.get("mamma_dexa") else {}), **mehr}
 
 
 def _mit_offenen(bestand, nd, alle_ev, vorher, templates, kuerzel, offen, vb, kw):
@@ -1459,7 +1655,7 @@ def _mit_offenen(bestand, nd, alle_ev, vorher, templates, kuerzel, offen, vb, kw
     for x in ("diktiert", "grau", "gekoppelt", "rot", "standard"):
         setattr(st, x, [[a + len(kopf), e + len(kopf)] for a, e in getattr(st, x) or []])
     st.text = kopf + offen_text
-    st.hinweise = _hinweis(bestand) + list(st.hinweise) + nd.unten + nd.reibung_hinweise()
+    st.hinweise = _hinweis(bestand) + list(st.hinweise) + nd.unten + nd.reibung_hinweise() + _extra(nd)
     st.nicht = list(st.nicht or []) + nd.nicht
     p = (st.cursor or {}).get("pos") if pos_offen else None
     p = nd.pos if p is None else p + len(kopf)
@@ -1480,6 +1676,9 @@ def eol(info, feld):
     korrektur ({pruefsumme, quelle, art})."""
     alt, text, hinweis = norm(info["alt"]), norm(nb.ohne_pruefzeilen(feld)), ""
     offen = norm(nb.ohne_pruefzeilen(info.get("offen") or ""))
+    g = nds.eol_gesperrt(Lage, lesen, info, text) if info.get("mamma_dexa") and text and text != alt else ""
+    if g:
+        return {"aktion": "gesperrt", "text": text, "hinweis": g}
     if text == alt or not text:
         return {"aktion": "nichts", "text": text, "hinweis": "Nichts geändert – der Befund bleibt, wie er ist"}
     if offen and not info.get("neu"):
@@ -1495,4 +1694,4 @@ def eol(info, feld):
                                                               "der Text bleibt stehen"}
     return {"aktion": "korrektur", "text": text, "hinweis": hinweis,
             "korrektur": {"pruefsumme": info.get("pruefsumme"), "quelle": info.get("quelle") or "cas",
-                          "art": "neu" if info.get("neu") else "aenderung"}}
+                          "art": "neu" if info.get("neu") or info.get("art_neu") else "aenderung"}}

@@ -9790,6 +9790,7 @@ def init_runtime():
         print(f"[INIT] WARNUNG: {w}")
     LLM_PROVIDER, LLM_MODEL, API_KEY = CFG.llm_provider, CFG.llm_model, CFG.api_key
     _nd.AN_ORDI = list(getattr(CFG, "nachdiktat", []) or [])   # kaiscribe-nachdiktat-vidierliste-n1 (Standard aus)
+    _nd.nds.AN_ORDI = list(getattr(CFG, "nachdiktat_mamma_dexa", []) or [])   # kaiscribe-nachdiktat-mamma-dexa-n1 (Standard aus)
     _nachb.AN = list(getattr(CFG, "nachbefund", ["rg"]))   # kaiscribe-nachbefund-n1: Kürzel (Standard rg, aus = niemand)
     _ns.einstellen(CFG.nervensono)    # kaiscribe-nervensono-n1: Arzt-Schalter Nervendiktat (rg an, kp aus)
     print(f"[INIT] Konfiguration: LLM {LLM_PROVIDER} / {LLM_MODEL}")

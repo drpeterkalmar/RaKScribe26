@@ -293,7 +293,8 @@ class Dienst:
             text = str((kj or {}).get("korrigiert") or ab["befund"])      # von Hand korrigiert = aktueller Text (wie Schreibkraft)
             stand, datum, beispiel = {"geschrieben": True}, "", False
         return {"text": text, "pruefsumme": hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:16], "stand": stand,
-                "datum": datum, "quelle": "cas" if beispiel else "kaiscribe", "beispiel": beispiel}
+                "datum": datum, "quelle": "cas" if beispiel else "kaiscribe", "beispiel": beispiel,
+                **({"birads_cas": dict(b["birads_cas"])} if beispiel and isinstance(b.get("birads_cas"), dict) else {})}
 
     def fall_offen(self, tag, fall, kuerzel, version=None):
         """Karte beim Öffnen. rg: das Gerüst ist derselbe Text wie „Nur Befund“ ohne Diktat (Seite aus dem Bild, Prüfzeile,
@@ -412,7 +413,7 @@ class Dienst:
             da = self.bestand(tag, fid, kuerzel) or {}
             kw["bestand"] = {"text": str(bestand), "pruefsumme": hashlib.sha256(str(bestand).strip().encode("utf-8")).hexdigest()[:16],
                              "stand": da.get("stand") or {}, "datum": da.get("datum") or "", "quelle": da.get("quelle") or "cas",
-                             "ibl": kette.get("ibl")}
+                             "ibl": kette.get("ibl"), **({"birads_cas": da["birads_cas"]} if da.get("birads_cas") else {})}
         erg = BK.fassung(quelle).nur_befund(ereignisse, leist, BK.fassung(quelle).ibl_aufbereiten(kette.get("ibl"), leist) or None, vorbefund=vb,
                                             kuerzel=mk or str(roh.get("kuerzel") or haus.get("kuerzel") or ""), basis=basis,
                                             ziel=self.nb_ziel(kuerzel), **kw)

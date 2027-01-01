@@ -86,8 +86,13 @@ with F._eingesetzt():
     bst = S.bestand_feld(KNIE)
     for wort, leist, text in (("Knochendichte", [DEXA], bst["text"]), ("Mammographie", SOLL["ND-MAMMO-WIE-BISHER"]["leistungen"], bst["text"]),
                               ("Mammographie im Brief", KNIE["leistungen"], "Mammographie beidseits\n\nUnauffällig.")):
-        l, b = ca.mit_bestand(copy.deepcopy(leist), dict(bst, text=text), "rg", "rg")
-        check(f"C {wort}: Weg wie bisher", b is None and l == leist)
+        ohne = nd.nds.an
+        nd.nds.an = lambda *_a, **_k: False            # eigener Schalter aus (nachdiktat_mamma_dexa) → ausgenommen
+        try:
+            l, b = ca.mit_bestand(copy.deepcopy(leist), dict(bst, text=text), "rg", "rg")
+        finally:
+            nd.nds.an = ohne
+        check(f"C {wort}: Schalter aus → Weg wie bisher", b is None and l == leist)
     check("C Ordi: Standard aus", nd.AN_ORDI == [] and config.Config().nachdiktat == [] and not nd.an("rg") and not nd.an("kp"))
     with tempfile.TemporaryDirectory() as td:
         for wert, soll in (("", []), ("aus", []), ("rg", ["rg"]), ("alle", ["*"])):

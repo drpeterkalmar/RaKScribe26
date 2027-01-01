@@ -8021,7 +8021,7 @@
    "quelle": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
    "datum": "2026-12-29",
    "status": "ergänzt",
-   "nur_rg": "Schalter nachdiktat (Übung rg; Ordi config.ini NACHDIKTAT, Standard aus); kp, klassische Ansicht, Mammographie, Mamma-Sono und Knochendichte unverändert",
+   "nur_rg": "Schalter nachdiktat (Übung rg; Ordi config.ini NACHDIKTAT, Standard aus); kp und klassische Ansicht unverändert. Brust und Knochendichte: eigener Schalter nachdiktat_mamma_dexa, siehe nachdiktat-brust und nachdiktat-knochendichte",
    "pruefwort": {
     "source_code/nachdiktat.py": [
      "def eol(info, feld):",
@@ -8044,6 +8044,48 @@
     ],
     "tests/offline/test_nachdiktat.py": [
      "Zeichen für Zeichen gleich"
+    ]
+   }
+  },
+  {
+   "id": "nachdiktat-brust",
+   "titel": "Nachdiktat aus der Vidierliste bei Mammographie und Brust-Ultraschall: nur das Angesprochene ändert sich, sonst bleibt jedes Zeichen. Georgs Brust-Regeln gelten auch hier: Größe in den Satz der Läsion, Wertung und Empfehlung nur ins Ergebnis, ACR und BI-RADS in eigenen Zeilen unter dem letzten Punkt, Abschnitt Sonographie samt Überschrift streichbar. ACR und BI-RADS ändert nur das Diktat, nie ein Vorschlag. Ein neuer verdächtiger Befund leert den alten BI-RADS und zeigt einen Hinweis. Weicht der BI-RADS im CAS ab, steht ein Hinweis, geändert wird dort nichts. Zweitbefund und Zweitbefunder sind gesperrt. Zwei Läsionen und keine Ortsangabe: nicht raten, Hinweis.",
+   "quelle": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter nachdiktat_mamma_dexa (Übung rg; Ordi config.ini NACHDIKTAT_MAMMA_DEXA zusammen mit NACHDIKTAT und der Zusage der Brücke, Standard aus, nicht vor dem 07.01.2027); kp unverändert",
+   "pruefwort": {
+    "source_code/nd_spezial.py": [
+     "def brust_satz(",
+     "def birads_leeren(",
+     "def zweit_zeilen("
+    ],
+    "nur_befund_regeln.json": [
+     "\"nachdiktat_mamma_dexa\""
+    ],
+    "tests/offline/test_nachdiktat_mamma_dexa.py": [
+     "Brust: nur das Angesprochene"
+    ]
+   }
+  },
+  {
+   "id": "nachdiktat-knochendichte",
+   "titel": "Nachdiktat aus der Vidierliste bei der Knochendichte: Überschrift, Werte, T- und Z-Wert, TBS, FRAX, Veränderung zum Vorwert, Tabellen, Bilder und QR-Code sind gesperrt, auch für Cursor, Markierung, „Ersetze …“, „Streiche …“, „Korrigiere Punkt n“ und von Hand (EOL legt dann nichts ab). Geändert wird nur der Text der Beurteilung und ein Zusatz. Passt das Diktat nicht zu den Messwerten, ändert sich nichts und ein Hinweis steht da. „Befund neu“ leert dort nur den Text.",
+   "quelle": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter nachdiktat_mamma_dexa (Übung rg; Ordi config.ini NACHDIKTAT_MAMMA_DEXA zusammen mit NACHDIKTAT und der Zusage der Brücke, Standard aus, nicht vor dem 07.01.2027); kp unverändert",
+   "pruefwort": {
+    "source_code/nd_spezial.py": [
+     "def dexa_widerspruch(",
+     "def fehlt_gesperrt(",
+     "def eol_gesperrt("
+    ],
+    "source_code/nachdiktat.py": [
+     "def _neu_mit_dexa("
+    ],
+    "tests/offline/test_nachdiktat_mamma_dexa.py": [
+     "Knochendichte: Messwerte bleiben"
     ]
    }
   },

@@ -30,11 +30,11 @@ def sitzung(leist, ibl=None, vb=None, senf=None, texte=None, bestand=None, kz="r
     assert not NB.gd.UEBUNG.get() and bt.QUELLE.get() is None, "EXE-Sitzung darf nie als Übung rechnen"
     b, neu, alle = None, None, leist
     if bestand:
-        ND.AN_ORDI = [kz]
+        ND.AN_ORDI = ND.nds.AN_ORDI = [kz]          # Brücke mit nachdiktat_mamma_dexa = Kürzel (Feld mamma_dexa)
         try:
-            leist, b = CA.mit_bestand(leist, S.bestand_feld({"bestand": bestand}), kz, False)
+            leist, b = CA.mit_bestand(leist, dict(S.bestand_feld({"bestand": bestand}), mamma_dexa=True), kz, False)
         finally:
-            ND.AN_ORDI = []
+            ND.AN_ORDI = ND.nds.AN_ORDI = []
 
     def grund(ls):
         n = F._normal(ls, ibl, vb, kz, nur_befund=True)

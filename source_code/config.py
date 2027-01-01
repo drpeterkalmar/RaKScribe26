@@ -105,6 +105,9 @@ class Config:
     # kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026): bestehenden Befund aus der Vidierliste per Diktat ändern
     # (nachdiktat.py; braucht die Brücke mit Schalter „nachdiktat“). NACHDIKTAT = aus (Standard) | rg | alle.
     nachdiktat: List[str] = field(default_factory=list)
+    # kaiscribe-nachdiktat-mamma-dexa-n1 (Georg 01.01.2027): dasselbe für Mammographie, Brust-Ultraschall und Knochendichte
+    # (nd_spezial.py), eigener Schalter; braucht NACHDIKTAT und in der Brücke nachdiktat_mamma_dexa. aus (Standard) | rg | alle.
+    nachdiktat_mamma_dexa: List[str] = field(default_factory=list)
     # Phase 2 (Plaza-Mitlauf, 1 Woche nur protokollieren): Pfad der Serienliste des Tages (VM-Export, nur lesen); leer = aus
     plaza_mitlauf: str = r"X:\KaiScribe\Daten\plaza"
     # kaiscribe-stt-tagesdeckel-n1 (Peter 24.11.2026): harter Tagesdeckel Google-Spracherkennung je PC in Minuten Audio
@@ -306,6 +309,9 @@ def load_config(path):
     if "NACHDIKTAT" in sek:              # kaiscribe-nachdiktat-vidierliste-n1: aus (Standard) | rg | alle
         roh = str(sek.get("NACHDIKTAT", "") or "").strip().lower()
         cfg.nachdiktat = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())
+    if "NACHDIKTAT_MAMMA_DEXA" in sek:   # kaiscribe-nachdiktat-mamma-dexa-n1: aus (Standard) | rg | alle
+        roh = str(sek.get("NACHDIKTAT_MAMMA_DEXA", "") or "").strip().lower()
+        cfg.nachdiktat_mamma_dexa = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())
     if "GERUEST_AUS" in sek:             # kaiscribe-geruest-unauffaellig-plaza-n1: rg | alle | (leer = niemand)
         roh = str(sek.get("GERUEST_AUS", "") or "").strip().lower()
         cfg.geruest_aus = ["*"] if roh in ("alle", "*") else _senf.kuerzel_liste(roh, standard=())

@@ -81071,7 +81071,8 @@
    "id": "ND-MAMMO-WIE-BISHER",
    "herkunft": "Georg Riegler 29.12.2026 06:34 „Ja so bauen“ – kaiscribe-nachdiktat-vidierliste-n1",
    "regeln": [
-    "nachdiktat-vidierliste"
+    "nachdiktat-vidierliste",
+    "nachdiktat-brust"
    ],
    "art": "nurbefund",
    "kuerzel": "rg",
@@ -81089,10 +81090,11 @@
     "datum": "2026-12-28"
    },
    "ereignisse": [],
-   "soll_eol": "wie_bisher",
-   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffälliger Inspektions- und Palpationsbefund. Axillen beidseits frei.\n\nMammasonographie: Beidseits regelrechte echographische Darstellung des Drüsenparenchyms ohne Nachweis solider oder zystischer Läsionen oder Architekturstörungen. Axillen beidseits frei, kein Nachweis pathologisch vergrößerter Lymphknoten.\n\n## Ergebnis\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+   "soll_eol": "nichts",
+   "soll": "## Mammographie beidseits\n\n## Befund\nUnauffällig.",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg 01.01.2027 „ja unbedingt alles einbauen“: Nachdiktat aus der Vidierliste gilt auch für die Brust, der geschriebene Befund steht da (kaiscribe-nachdiktat-mamma-dexa-n1)"
   },
   {
    "id": "SKB-DREI",
@@ -88025,6 +88027,1463 @@
    ],
    "soll_eol": "nichts",
    "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-OEFFNEN",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [],
+   "soll_eol": "nichts",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-HERD",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten. Mit 17 mm. Als suspekt zu werten. Biopsie empfohlen."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Neue unscharf begrenzte 17 mm große Herdläsion rechts im oberen äußeren Quadranten.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nNeue unscharf begrenzte 17 mm große Herdläsion rechts im oberen äußeren Quadranten. Die Veränderung als suspekt zu werten. Biopsie empfohlen.\nACR: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS 1 entfernt"
+   ]
+  },
+  {
+   "id": "ND-MAMMO-HERD-BIRADS",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten. Mit 17 mm. Als suspekt zu werten. Biopsie empfohlen. BI-RADS 4."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Neue unscharf begrenzte 17 mm große Herdläsion rechts im oberen äußeren Quadranten.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nNeue unscharf begrenzte 17 mm große Herdläsion rechts im oberen äußeren Quadranten. Die Veränderung als suspekt zu werten. Biopsie empfohlen.\nACR: 2\nBIRADS: 4",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-MASZ",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nNeue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten. Die Veränderung als suspekt zu werten.\nACR: 2\nBIRADS: 4",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mit 17 mm."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Neue unscharf begrenzte 17 mm große Herdläsion rechts im oberen äußeren Quadranten.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nNeue unscharf begrenzte 17 mm große Herdläsion rechts im oberen äußeren Quadranten. Die Veränderung als suspekt zu werten.\nACR: 2\nBIRADS: 4",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-MASZ-ZWEI-LAESIONEN",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten.\n\nSonographie: Echoarme Herdläsion links bei 9 Uhr. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\n1. Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten. Die Veränderung als suspekt zu werten.\n2. Echoarme Herdläsion links bei 9 Uhr.\nACR: 2\nBIRADS: 4",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mit 17 mm."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten.\n\nSonographie: Echoarme Herdläsion links bei 9 Uhr. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\n1. Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten. Die Veränderung als suspekt zu werten.\n2. Echoarme Herdläsion links bei 9 Uhr.\nACR: 2\nBIRADS: 4\n\n⚠ Prüfen: „Mit 17 mm“ nicht eingefügt: Läsion nicht eindeutig – bitte mit der Läsion zusammen diktieren oder in ihren Satz klicken",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-BIRADS",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "BI-RADS 2."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-BIRADS-CAS",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28",
+    "birads_cas": {
+     "birads": "1"
+    }
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "BI-RADS 2."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS im CAS: 1, im Befund: 2 – bitte im CAS prüfen"
+   ]
+  },
+  {
+   "id": "ND-MAMMO-SONO-WEG",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Sonographie bitte rauslöschen."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-SONO-WEG-ZURUECK",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Sonographie bitte rauslöschen."
+    },
+    {
+     "art": "diktat",
+     "text": "Rückgängig."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-EMPFEHLUNG",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kontrolle in 12 Monaten empfohlen."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund. Kontrolle in 12 Monaten empfohlen.\nACR: 2\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-ERSETZEN",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Symmetrisches durch Dichtes."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Dichtes Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-ZWEITBEFUND",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1\n\nErstbefunder:\tZweitbefunder:\nMuster\tBeispiel",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Beispiel durch Anders."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1\n\nErstbefunder:\tZweitbefunder:\nMuster\tBeispiel\n\n⚠ Prüfen: Ersetzen „Beispiel“ durch „Anders“: Zweitbefund ist gesperrt – nichts geändert",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MAMMO-ZWEITBEFUND-BLEIBT",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1\n\nErstbefunder:\tZweitbefunder:\nMuster\tBeispiel",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "BI-RADS 2."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 2\n\nErstbefunder:\tZweitbefunder:\nMuster\tBeispiel",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Zweitbefund ist schon eingetragen"
+   ]
+  },
+  {
+   "id": "ND-MAMMO-VIDIERT",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28",
+    "stand": {
+     "geschrieben": true,
+     "vidiert": true,
+     "text": "vidiert"
+    }
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "BI-RADS 2."
+    }
+   ],
+   "soll_eol": "gesperrt",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "bereits vidiert"
+   ]
+  },
+  {
+   "id": "ND-MAMMO-NEU",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Neue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nNeue unscharf begrenzte Herdläsion rechts im oberen äußeren Quadranten. Die Veränderung als suspekt zu werten.\nACR: 2\nBIRADS: 4",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Befund neu."
+    },
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund. ACR 2. BI-RADS 1."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Befund neu"
+   ]
+  },
+  {
+   "id": "ND-CURSOR-MAMMO",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Zarte Narbe rechts.",
+     "wo": "Symmetrisches Drüsenparenchym beidseits.",
+     "gesehen": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+     "pos": 200,
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Zarte Narbe rechts. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-MAMMO-BIRADS",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie beidseits",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "mammo": "kurativ"
+    },
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammographie beidseits und Mammasonographie beidseits, kurativ\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "BI-RADS 2.",
+     "wo": "Symmetrisches Drüsenparenchym",
+     "gesehen": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 1",
+     "pos": 189,
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: 2\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-MASO-HERD",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammasonographie beidseits\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Solide Herdläsion links bei 9 Uhr, 12 mm. Als suspekt zu werten."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nSonographie: Kein Nachweis einer zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär. Solide Herdläsion links bei 9 Uhr, 12 mm.\n\n## Ergebnis\nSolide Herdläsion links bei 9 Uhr, 12 mm. Die Veränderung als suspekt zu werten.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS 1 entfernt"
+   ]
+  },
+  {
+   "id": "ND-MASO-BIRADS",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammasonographie beidseits\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "BI-RADS 2."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-MASO",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-brust"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "usmam",
+     "text": "Mammasonographie beidseits",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Mammasonographie beidseits\n\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Echoreiches Fettgewebe.",
+     "wo": "zystischen Herdläsion.",
+     "gesehen": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+     "pos": 178,
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Echoreiches Fettgewebe. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund. BI-RADS 1 beidseits.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-OEFFNEN",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [],
+   "soll_eol": "nichts",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "nur Beurteilung und Zusatz"
+   ]
+  },
+  {
+   "id": "ND-DEXA-ZUSATZ",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zusätzlich degenerative Veränderungen der LWS."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\nZusätzlich degenerative Veränderungen der LWS.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-BEURTEILUNG",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Osteopenie durch geringe Osteopenie."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nGeringe Osteopenie bei beeinträchtigter Mikroarchitektur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-WERT-ERSETZEN",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze 0.912 durch 0.712."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\n\n⚠ Prüfen: Ersetzen „0.912“ durch „0.712“: Messwerte der Knochendichte sind gesperrt – nichts geändert",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-WERT-STREICHEN",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Streiche Trabekelscore."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\n\n⚠ Prüfen: Streichen „Trabekelscore“: Messwerte der Knochendichte sind gesperrt – nichts gestrichen",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-WIDERSPRUCH",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Osteopenie durch normale Knochendichte."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\n\n⚠ Prüfen: „Ersetze Osteopenie durch normale Knochendichte“ nicht übernommen – passt nicht zu den Messwerten (T-Wert −2,1)",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-T-WERT",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "T-Wert der LWS minus 3,1."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\n\n⚠ Prüfen: „T-Wert der LWS minus 3,1“ nicht eingefügt – passt nicht zu den Messwerten (T-Wert −3,1 steht nicht in den Messwerten)",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-NEU",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Befund neu."
+    },
+    {
+     "art": "diktat",
+     "text": "Osteopenie der LWS. Kontrolle in 2 Jahren."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie der LWS.\nKontrolle in 2 Jahren.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Messwerte der Knochendichte bleiben"
+   ]
+  },
+  {
+   "id": "ND-DEXA-NEU-ZURUECK",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Befund neu."
+    },
+    {
+     "art": "diktat",
+     "text": "Rückgängig."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-DEXA",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Der LWS",
+     "wo": "Osteopenie",
+     "gesehen": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+     "pos": 639,
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie der LWS bei beeinträchtigter Mikroarchitektur.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-DEXA-WERT",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Minus 3.",
+     "wo": "T-Wert von",
+     "gesehen": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+     "pos": 181,
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\n\n⚠ Prüfen: „Minus 3“ nicht eingefügt – Messwerte der Knochendichte sind gesperrt",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-KOMBI",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.\n\n\nOsteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ersetze Bandscheibenräume durch Zwischenwirbelräume."
+    },
+    {
+     "art": "diktat",
+     "text": "Knochendichte: Kontrolle in 2 Jahren."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Zwischenwirbelräume erhalten.\n\n## Ergebnis\nUnauffälliger Befund.\n\n\n## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\nKontrolle in 2 Jahren.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-KOMBI-UNKLAR",
+   "herkunft": "Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“ – kaiscribe-nachdiktat-mamma-dexa-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.\n\n\nOsteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Osteopenie der LWS."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\n## Ergebnis\nUnauffälliger Befund.\n\n\n## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\n\n⚠ Prüfen: „Osteopenie der LWS“ nicht eingefügt: passt zu Knochendichte und Röntgen – bitte die Untersuchung dazusagen",
    "soll_ziel": null,
    "soll_fertig": false
   },

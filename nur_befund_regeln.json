@@ -2397,6 +2397,13 @@
    "rg"
   ]
  },
+ "nachdiktat_mamma_dexa": {
+  "_doc": "kaiscribe-nachdiktat-mamma-dexa-n1 (Georg Riegler 01.01.2027 19:41 „ja unbedingt alles einbauen“): Nachdiktat aus der Vidierliste auch für Mammographie, Brust-Ultraschall und Knochendichte (source_code/nd_spezial.py), nur zusammen mit dem Schalter nachdiktat. uebung = angemeldete Kürzel in der Übung; Ordi: config.ini NACHDIKTAT_MAMMA_DEXA (Standard aus) und bruecke.ini nachdiktat_mamma_dexa – eigener Schalter, damit das übrige Nachdiktat unabhängig starten kann. Rückweg: uebung leeren.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": []
+ },
  "nachdiktat": {
   "_doc": "kaiscribe-nachdiktat-vidierliste-n1 (Georg Riegler 29.12.2026 06:34 „Ja so bauen“): geschriebener, nicht vidierter Befund aus der Vidierliste – aktueller Text steht schon da, nur die Änderung diktieren, „Befund neu“ = leeres Gerüst, EOL ersetzt die alte Fassung (source_code/nachdiktat.py). uebung = angemeldete Kürzel in der Übung; Ordi: config.ini NACHDIKTAT (Standard aus, begründete Ausnahme in tools/uebung/gleichstand.py: erst nach grüner Abnahme am Testpatienten). Rückweg: uebung leeren.",
   "uebung": [

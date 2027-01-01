@@ -349,7 +349,8 @@ def bestand_feld(fall):
     """„bestand“ eines Soll-Falls → Feld, wie es die Brücke mitgibt (bruecke/bestand.py)."""
     b = fall["bestand"]
     return {"text": b["text"], "pruefsumme": hashlib.sha256(b["text"].strip().encode("utf-8")).hexdigest()[:16],
-            "stand": dict(b.get("stand") or {"geschrieben": True}), "datum": b.get("datum") or "", "quelle": "cas"}
+            "stand": dict(b.get("stand") or {"geschrieben": True}), "datum": b.get("datum") or "", "quelle": "cas",
+            **{k: b[k] for k in ("birads_cas", "mamma_dexa") if b.get(k)}}
 
 
 def vergleichen(fall, ist):
