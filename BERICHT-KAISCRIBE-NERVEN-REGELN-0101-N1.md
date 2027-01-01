@@ -56,7 +56,12 @@ Stand: zusammengeführt mit den Brust-Regeln (3.35.146) und dem Nachdiktat Brust
 - Bei zwei gebuchten Untersuchungen und der Ansage „Kniegelenk rechts in 2 Ebenen.“ MIT Punkt danach kann der folgende Satz ohne KI im falschen Abschnitt landen. Das war schon vorher so und ist nicht geändert; ohne Punkt ist es jetzt richtig.
 - Der Knopf zur Auswahl des Nervs ist gerechnet und getestet, aber nicht im Browser oder in der EXE angeklickt.
 - Ob die Spracherkennung mit den neuen Begriffen besser hört, ist nicht gemessen.
-- Schon vorher so, auch auf main: ND-VERGESSEN, ND-VERGESSEN-UND-AENDERN und TZ-RH11-EINZEL stimmen nur, wenn im selben Programmlauf schon andere Fälle gerechnet wurden. Allein gerechnet fehlt bei TZ-RH11-EINZEL im Befund die Anterolisthese mit Maß. Nicht geändert, Karte im Kanban.
+- Schon vorher so, auch auf main: ND-VERGESSEN, ND-VERGESSEN-UND-AENDERN und TZ-RH11-EINZEL stimmen nur, wenn im selben Programmlauf schon andere Fälle gerechnet wurden. Allein gerechnet fehlt bei TZ-RH11-EINZEL im Befund die Anterolisthese mit Maß. Nicht geändert, Karte #1017 im Kanban.
+
+## Für kaiscribe-uebung-0101-einspielen
+1. Einspielen ab 3.35.148 (4cdff8a), darin auch die Brust-Regeln. CI „Tests“ dazu: Lauf 53212500870, lief beim Schreiben noch. Er enthält die Tests, die am Mac in die Zeitgrenze liefen.
+2. Browser-Test der Übung samt Auswahl „Nerv nicht erkannt, bitte wählen“ (Klick wählt, zweiter Klick nimmt zurück), Windows-Oberflächentest, volle Freigabe.
+3. Danach die vier Nerven-Diktate vom 27.09. (Übungsspeicher RH1 bis RH4) nur lesend nachrechnen.
 
 ## Abschluss
 Alle vier Nerven-Punkte von heute sind gebaut, für die Übung und die Ordi: die Ansage steht nie im Befund, der Nerv wird auch bei verhörter „Sonographie“ erkannt, Maße fallen ganz aus dem Ergebnis, Luxation, Osborne Faszie und Muskulatur wie besprochen.
