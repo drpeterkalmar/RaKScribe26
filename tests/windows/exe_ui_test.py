@@ -757,7 +757,7 @@ def fall_n(state, work, hwnd=None):
     # kaiscribe-abbrechen-pause-n1: Abbrechen in der Pause → Aufnahme zu, nächster Fall mit Gerüst, nichts vom alten Fall
     auftrag("20270101110", "nb10", [L_KNIE_N])
     n["ab_geruest"] = ph("cas_status#nb10", 1.0)
-    ph("chirp#" + TESTDIKTAT_N)
+    ph("chirp#" + TESTDIKTAT_N + "|")                # „|“: eigener Phasen-Name – den von nb1 gäbe wait_json sofort zurück
     ph("sm_RECORD#nb10a")
     ph("sm_RECORD#nb10b", 2.0)                      # Pause → eingearbeitet
     n["ab_pause"] = ph("cas_status#nb10c", 2.0)
