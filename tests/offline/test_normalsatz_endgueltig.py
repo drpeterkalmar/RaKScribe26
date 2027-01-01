@@ -63,7 +63,7 @@ OHNE = {
     ("nb_sitzung", "KeineKI"): "Fehlerklasse", ("nb_sitzung", "ganz_schalter"): "Schalter-Datei",
     ("nb_sitzung", "texte_laden"): "liest die Wortlautliste",
     # kaiscribe-ordi-gleichstand-n1
-    ("nb_sitzung", "funktionen_schalter"): "Schalter-Datei", ("nb_sitzung", "birads_laden"): "liest die Merkmaldatei",
+    ("nb_sitzung", "funktionen_schalter"): "Schalter-Datei", ("nb_sitzung", "ohne_vorlage_an"): "Schalter", ("nb_sitzung", "birads_laden"): "liest die Merkmaldatei",
     ("nb_sitzung", "birads_an_lesen"): "Schalter-Datei", ("nb_sitzung", "birads_an_schreiben"): "Schalter-Datei",
     ("nb_sitzung", "cursor_aus"): "sucht nur die Cursorstelle", ("nb_sitzung", "unten"): "Zeilen unter dem Befund (Anzeige)",
     ("nb_sitzung", "alte_ansicht_heraus"): "Ansicht", ("nb_sitzung", "ansicht_an"): "Schalter",
